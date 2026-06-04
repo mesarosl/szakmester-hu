@@ -1,11 +1,31 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { AdZone } from "@/components/shared/AdZone";
 import { MapPin, Clock, Star, Phone, Mail, Globe, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SEOHead } from "@/components/shared/SEOHead";
 import { PageHeroSlider } from "@/components/shared/PageHeroSlider";
-import { storesList, COUNTIES, type Store } from "@/lib/storesData";
+import { COUNTIES } from "@/lib/storesData";
+
+interface Store {
+  id: number;
+  name: string;
+  county: string;
+  city: string;
+  address: string;
+  phone?: string;
+  email?: string;
+  website?: string;
+  facebook?: string;
+  instagram?: string;
+  tiktok?: string;
+  whatsapp?: string;
+  viber?: string;
+  description: string;
+  rating?: string;
+  hours?: string;
+  image?: string;
+}
 
 const IMG = "/images/fagylalt_receptek_jegkrem_fagyi/";
 const FALLBACK_IMG = `${IMG}vaniliasfagyi_jegkremvaniliabol_fagyi_hideg_desszert_fagyi.com.webp`;
@@ -177,38 +197,46 @@ function SocialLinks({ store }: { store: Store }) {
   );
 }
 
-const storesJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  name: "Legjobb fagyizók Magyarországon",
-  description: "Magyarország legjobb fagyizói és cukrászdái egy helyen — elérhetőségekkel és megye szerint szűrve.",
-  url: "https://fagyi.com/uzletek",
-  itemListElement: storesList.map((s, i) => ({
-    "@type": "ListItem",
-    position: i + 1,
-    item: {
-      "@type": "IceCreamShop",
-      name: s.name,
-      address: { "@type": "PostalAddress", streetAddress: s.address, addressCountry: "HU" },
-      ...(s.rating ? { aggregateRating: { "@type": "AggregateRating", ratingValue: s.rating, bestRating: "5" } } : {}),
-      ...(s.hours ? { openingHours: s.hours } : {}),
-    },
-  })),
-};
-
 export default function Stores() {
+  const [storesList, setStoresList] = useState<Store[]>([]);
   const [selectedCounty, setSelectedCounty] = useState<string>("Összes");
   const [mobileDropdownOpen, setMobileDropdownOpen] = useState(false);
+
+  useEffect(() => {
+    fetch("/api/stores")
+      .then((r) => r.json())
+      .then((data: Store[]) => setStoresList(data))
+      .catch(() => null);
+  }, []);
+
+  const storesJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Legjobb fagyizók Magyarországon",
+    description: "Magyarország legjobb fagyizói és cukrászdái egy helyen — elérhetőségekkel és megye szerint szűrve.",
+    url: "https://fagyi.com/uzletek",
+    itemListElement: storesList.map((s, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": "IceCreamShop",
+        name: s.name,
+        address: { "@type": "PostalAddress", streetAddress: s.address, addressCountry: "HU" },
+        ...(s.rating ? { aggregateRating: { "@type": "AggregateRating", ratingValue: s.rating, bestRating: "5" } } : {}),
+        ...(s.hours ? { openingHours: s.hours } : {}),
+      },
+    })),
+  };
 
   const activeCounties = useMemo(() => {
     const used = new Set(storesList.map((s) => s.county));
     return COUNTIES.filter((c) => used.has(c));
-  }, []);
+  }, [storesList]);
 
   const filtered = useMemo(() => {
     if (selectedCounty === "Összes") return storesList;
     return storesList.filter((s) => s.county === selectedCounty);
-  }, [selectedCounty]);
+  }, [selectedCounty, storesList]);
 
   return (
     <>
