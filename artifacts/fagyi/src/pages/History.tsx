@@ -441,17 +441,27 @@ export default function History() {
             <p className="text-muted-foreground mb-6">
               Nézd meg ezt a rövid, könnyen érthető áttekintőt arról, hogyan lett a kínai jégdesszertből a ma ismert globális édesség.
             </p>
-            <div className="aspect-video rounded-2xl overflow-hidden shadow-xl border border-border">
-              <iframe
-                className="w-full h-full"
-                src="https://www.youtube.com/embed/AYc2gEIflwA?rel=0"
-                title="A fagylalt teljes története"
-                frameBorder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
+            <a
+              href="https://www.youtube.com/watch?v=AYc2gEIflwA"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block relative aspect-video rounded-2xl overflow-hidden shadow-xl border border-border group"
+            >
+              <img
+                src="/images/fagylalt_receptek_jegkrem_fagyi/gelato_olaszfagylalt_jegkrem_hazikeszitesu_hideg_desszert_fagyi.com.png"
+                alt="A fagylalt teljes története — videó"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 loading="lazy"
               />
-            </div>
+              <div className="absolute inset-0 bg-black/40 flex flex-col items-center justify-center gap-4">
+                <div className="w-20 h-20 rounded-full bg-white/90 flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform duration-300">
+                  <svg viewBox="0 0 24 24" className="w-10 h-10 text-red-600 fill-current ml-1">
+                    <path d="M8 5v14l11-7z"/>
+                  </svg>
+                </div>
+                <p className="text-white font-bold text-lg drop-shadow">Megtekintés YouTube-on →</p>
+              </div>
+            </a>
           </motion.section>
 
           <AdZone type="leaderboard" />
