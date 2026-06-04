@@ -171,7 +171,7 @@ const tips = [
       "-18°C ideális; a hőmérséklet-ingadozás rontja a textúrát",
       "Legjobb a fogyasztást legtöbb 2 héten belül befejezni",
     ],
-    image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_tarolas_doboz_tipp_helyes_tarolás_jegkrem_fagyi.com.webp",
+    image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_tarolas_doboz_tipp_helyes_tarolas_jegkrem_fagyi.com.webp",
   },
   {
       id: 10,
@@ -1026,7 +1026,7 @@ const tips = [
       "Magasság: tortony helyett inkább széles, alacsony elrendezés",
       "Friss fűszernövény szár: utolsó akcent, de funkcionális",
       ],
-      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_prezentacio_talalás_tipp_Instagram_jegkrem_fagyi.com.webp",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_prezentacio_talalas_tipp_Instagram_jegkrem_fagyi.com.webp",
     },
   {
       id: 71,
@@ -1068,7 +1068,7 @@ const tips = [
       "Hűtőben tárolt virágok frissen tarthatók néhány napig",
       "Fagylaltra tedd az utolsó pillanatban — ne olvadjon meg",
       ],
-      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_prezentacio_talalás_tipp_Instagram_jegkrem_fagyi.com.webp",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_prezentacio_talalas_tipp_Instagram_jegkrem_fagyi.com.webp",
     },
   {
       id: 74,
@@ -1110,7 +1110,7 @@ const tips = [
       "Karmelizált ostya: cukros bevonata ropogóssá teszi",
       "Ne tedd fel 30 perccel fogyasztás előtt — megpuhul",
       ],
-      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_prezentacio_talalás_tipp_Instagram_jegkrem_fagyi.com.webp",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_prezentacio_talalas_tipp_Instagram_jegkrem_fagyi.com.webp",
     },
   {
       id: 77,
@@ -1152,7 +1152,7 @@ const tips = [
       "Kontraszt: sárga coulis fekete tányéron ragyog",
       "Citromlé néhány csepp: frissebbé és élénkebbé teszi",
       ],
-      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_prezentacio_talalás_tipp_Instagram_jegkrem_fagyi.com.webp",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_prezentacio_talalas_tipp_Instagram_jegkrem_fagyi.com.webp",
     },
   {
       id: 80,
@@ -1390,7 +1390,7 @@ const tips = [
       "Felirat dátummal: ne feledd mikor készült",
       "Kisebb adagok külön: ne olvasztsd fel az egészet egyszerre",
       ],
-      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_tarolas_doboz_tipp_helyes_tarolás_jegkrem_fagyi.com.webp",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_tarolas_doboz_tipp_helyes_tarolas_jegkrem_fagyi.com.webp",
     },
   {
       id: 97,
@@ -1418,7 +1418,7 @@ const tips = [
       "Meleg gombócoló: gyors megoldás kemény fagyihoz",
       "Soha ne olvaszd mikrohullámú sütőben — egyenetlen melegítés",
       ],
-      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_tarolas_doboz_tipp_helyes_tarolás_jegkrem_fagyi.com.webp",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_tarolas_doboz_tipp_helyes_tarolas_jegkrem_fagyi.com.webp",
     },
   {
       id: 99,
@@ -1446,7 +1446,7 @@ const tips = [
       "Fagyasztás előtt hűts le teljesen az alapot",
       "Feolvasztáskor botmixerrel keverd simára majd gépelj",
       ],
-      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_tarolas_doboz_tipp_helyes_tarolás_jegkrem_fagyi.com.webp",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_tarolas_doboz_tipp_helyes_tarolas_jegkrem_fagyi.com.webp",
     },
   {
       id: 101,
@@ -1474,7 +1474,7 @@ const tips = [
       "Natúr ételszínek stabilabbak mint mesterséges alternatívák",
       "Spirulina és matcha szín fagyasztva is stabil marad",
       ],
-      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_tarolas_doboz_tipp_helyes_tarolás_jegkrem_fagyi.com.webp",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_tarolas_doboz_tipp_helyes_tarolas_jegkrem_fagyi.com.webp",
     },
   {
       id: 103,
@@ -1502,7 +1502,7 @@ const tips = [
       "Teli fagyasztó egyenletesebb hőmérsékletű mint félig üres",
       "Ajtó tömítő ellenőrzése: rossz tömítés folyamatos hőingást okoz",
       ],
-      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_tarolas_doboz_tipp_helyes_tarolás_jegkrem_fagyi.com.webp",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_tarolas_doboz_tipp_helyes_tarolas_jegkrem_fagyi.com.webp",
     },
   {
       id: 105,
