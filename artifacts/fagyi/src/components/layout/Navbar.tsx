@@ -116,7 +116,7 @@ export function Navbar() {
               )}
             </div>
           ))}
-          <Link href="/kontakt">
+          <Link href="/hirdetes">
             <Button
               className="rounded-full font-bold shadow-md hover:shadow-lg transition-all text-sm"
               data-testid="btn-nav-advertise"
@@ -168,7 +168,7 @@ export function Navbar() {
               )}
             </div>
           ))}
-          <Link href="/kontakt" className="mt-2">
+          <Link href="/hirdetes" className="mt-2">
             <Button className="w-full rounded-full font-bold" data-testid="btn-mobile-advertise">
               Hirdessen nálunk!
             </Button>

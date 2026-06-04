@@ -8,6 +8,7 @@ import Recipes from "@/pages/Recipes";
 import RecipeDetail from "@/pages/RecipeDetail";
 import Stores from "@/pages/Stores";
 import Contact from "@/pages/Contact";
+import Advertising from "@/pages/Advertising";
 import Flavors from "@/pages/Flavors";
 import Tips from "@/pages/Tips";
 import { Navbar } from "@/components/layout/Navbar";
@@ -28,6 +29,7 @@ function Router() {
           <Route path="/tippek" component={Tips} />
           <Route path="/uzletek" component={Stores} />
           <Route path="/kontakt" component={Contact} />
+          <Route path="/hirdetes" component={Advertising} />
           <Route component={NotFound} />
         </Switch>
       </main>

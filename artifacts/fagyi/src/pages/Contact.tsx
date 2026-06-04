@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Mail, MapPin, Phone, Megaphone, Send, Loader2 } from "lucide-react";
+import { Mail, MapPin, Phone, Megaphone, Send, Loader2, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -58,45 +58,44 @@ export default function Contact() {
   return (
     <>
       <SEOHead
-        title="Kapcsolat és Hirdetési Lehetőségek | fagyi.com"
-        description="Lépj kapcsolatba a fagyi.com csapatával! Hirdetési lehetőségek fagyizóknak és cukrászdáknak. Banner, doboz reklám és prémium csomag elérhető."
-        keywords="fagyi.com kapcsolat, hirdetés fagylalt oldalon, cukrászda hirdetés, fagyizó hirdetés, fagylalt portál hirdetés"
+        title="Kapcsolat | fagyi.com"
+        description="Lépj kapcsolatba a fagyi.com csapatával! Kérdés, javaslat, kedvenc fagyizó ajánlása — írj nekünk bármikor."
+        keywords="fagyi.com kapcsolat, fagylalt portál kapcsolat, írj nekünk, fagyi kérdés"
         canonical="/kontakt"
       />
     <div className="min-h-screen bg-white pt-24 pb-24">
-      <div className="container mx-auto px-4 max-w-6xl">
-        
+      <div className="container mx-auto px-4 max-w-5xl">
+
         <div className="text-center mb-16">
-          <motion.h1 
+          <motion.h1
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             className="text-4xl md:text-6xl font-serif font-bold text-foreground mb-6"
           >
             Lépj velünk <span className="text-primary italic">Kapcsolatba</span>
           </motion.h1>
-          <motion.p 
+          <motion.p
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.1 }}
             className="text-lg text-muted-foreground max-w-2xl mx-auto"
           >
-            Kérdésed van? Hirdetni szeretnél? Vagy csak megosztanád velünk a kedvenc fagyizód? Írj nekünk!
+            Kérdésed van? Javaslatod? Vagy csak szeretnéd megosztani velünk a kedvenc fagyizódat? Írj nekünk!
           </motion.p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-24">
-          
-          {/* Contact Info & Ads */}
-          <div className="lg:col-span-2 space-y-12">
-            
-            <motion.div 
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-20">
+
+          {/* Left: contact info + hirdetés CTA */}
+          <div className="lg:col-span-2 space-y-10">
+            <motion.div
               initial={{ x: -20, opacity: 0 }}
               animate={{ x: 0, opacity: 1 }}
               transition={{ delay: 0.2 }}
               className="space-y-6"
             >
               <h3 className="text-2xl font-serif font-bold text-foreground border-b border-border pb-4">Elérhetőségek</h3>
-              
+
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary flex-shrink-0">
                   <Mail className="w-6 h-6" />
@@ -108,7 +107,7 @@ export default function Contact() {
                   </a>
                 </div>
               </div>
-              
+
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center text-accent flex-shrink-0">
                   <Phone className="w-6 h-6" />
@@ -120,7 +119,7 @@ export default function Contact() {
                   </a>
                 </div>
               </div>
-              
+
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 rounded-full bg-secondary/20 flex items-center justify-center text-secondary-foreground flex-shrink-0">
                   <MapPin className="w-6 h-6" />
@@ -132,121 +131,102 @@ export default function Contact() {
               </div>
             </motion.div>
 
-            <motion.div 
+            {/* Hirdetés CTA card */}
+            <motion.a
+              href="/hirdetes"
               initial={{ x: -20, opacity: 0 }}
               animate={{ x: 0, opacity: 1 }}
-              transition={{ delay: 0.3 }}
-              className="bg-muted/30 rounded-3xl p-8 border border-border relative overflow-hidden"
+              transition={{ delay: 0.35 }}
+              className="block bg-gradient-to-br from-primary/90 to-accent/80 rounded-3xl p-7 text-white relative overflow-hidden group hover:shadow-xl transition-shadow"
             >
-              <div className="absolute top-0 right-0 p-6 opacity-10">
-                <Megaphone className="w-24 h-24 text-foreground" />
+              <div className="absolute top-0 right-0 p-5 opacity-10">
+                <Megaphone className="w-24 h-24" />
               </div>
-              <h3 className="text-2xl font-serif font-bold text-foreground mb-6 relative z-10">Hirdetési lehetőségek</h3>
-              <p className="text-sm text-muted-foreground mb-6 relative z-10">
-                Érj el havonta több tízezer édesszájú látogatót. Kínálatunk prémium hirdetési felületeket tartalmaz fagyizók és cukrászdák számára.
+              <p className="text-xs uppercase tracking-widest font-bold text-white/70 mb-3">Hirdetés</p>
+              <h3 className="text-xl font-serif font-bold mb-2 relative z-10">Hirdessen nálunk!</h3>
+              <p className="text-sm text-white/80 mb-4 relative z-10">
+                2025-ben indulóknak az <strong>első hónap ingyenes</strong> — nincs szerződés, nincs pótdíj.
               </p>
-              
-              <div className="space-y-4 relative z-10">
-                <div className="bg-white p-4 rounded-2xl border border-border shadow-sm flex justify-between items-center">
-                  <div>
-                    <h5 className="font-bold text-foreground">Kiemelt Banner</h5>
-                    <p className="text-xs text-muted-foreground">728x90, minden oldalon</p>
-                  </div>
-                  <span className="font-bold text-primary">15.000 Ft/hét</span>
-                </div>
-                <div className="bg-white p-4 rounded-2xl border border-border shadow-sm flex justify-between items-center">
-                  <div>
-                    <h5 className="font-bold text-foreground">Oldalsó Doboz</h5>
-                    <p className="text-xs text-muted-foreground">300x250, cikkek mellett</p>
-                  </div>
-                  <span className="font-bold text-primary">10.000 Ft/hét</span>
-                </div>
-                <div className="bg-primary text-primary-foreground p-4 rounded-2xl shadow-md flex justify-between items-center">
-                  <div>
-                    <h5 className="font-bold">Prémium Csomag</h5>
-                    <p className="text-xs text-white/80">Banner + PR Cikk + Térkép kiemelés</p>
-                  </div>
-                  <span className="font-bold text-white">45.000 Ft/hó</span>
-                </div>
-              </div>
-            </motion.div>
-
+              <span className="inline-flex items-center gap-1.5 text-sm font-bold bg-white text-primary px-4 py-2 rounded-full group-hover:bg-white/90 transition-colors relative z-10">
+                Árlistát megnézem <ChevronRight className="w-4 h-4" />
+              </span>
+            </motion.a>
           </div>
 
-          {/* Form */}
-          <motion.div 
+          {/* Right: Form */}
+          <motion.div
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.4 }}
             className="lg:col-span-3"
           >
             <Card className="border-0 shadow-2xl rounded-[2rem] bg-white overflow-hidden">
-              <div className="h-2 bg-gradient-to-r from-primary via-accent to-secondary"></div>
+              <div className="h-2 bg-gradient-to-r from-primary via-accent to-secondary" />
               <CardContent className="p-8 sm:p-12">
                 <h3 className="text-3xl font-serif font-bold text-foreground mb-8">Írj egy üzenetet</h3>
-                
+
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <div className="space-y-2">
                     <Label htmlFor="name" className="text-base font-bold">Neved</Label>
-                    <Input 
+                    <Input
                       id="name"
                       value={form.name}
                       onChange={handleChange}
-                      placeholder="Gombóc Artúr" 
-                      required 
+                      placeholder="Gombóc Artúr"
+                      required
                       disabled={loading}
                       className="rounded-xl px-4 py-6 bg-muted/20 border-muted-foreground/20 focus-visible:ring-primary"
                       data-testid="input-contact-name"
                     />
                   </div>
-                  
+
                   <div className="space-y-2">
                     <Label htmlFor="email" className="text-base font-bold">E-mail címed</Label>
-                    <Input 
+                    <Input
                       id="email"
                       value={form.email}
                       onChange={handleChange}
-                      type="email" 
-                      placeholder="artur@pelda.hu" 
-                      required 
+                      type="email"
+                      placeholder="artur@pelda.hu"
+                      required
                       disabled={loading}
                       className="rounded-xl px-4 py-6 bg-muted/20 border-muted-foreground/20 focus-visible:ring-primary"
                       data-testid="input-contact-email"
                     />
                   </div>
-                  
+
                   <div className="space-y-2">
                     <Label htmlFor="subject" className="text-base font-bold">Tárgy</Label>
-                    <Input 
+                    <Input
                       id="subject"
                       value={form.subject}
                       onChange={handleChange}
-                      placeholder="Miben segíthetünk?" 
-                      required 
+                      placeholder="Miben segíthetünk?"
+                      required
                       disabled={loading}
                       className="rounded-xl px-4 py-6 bg-muted/20 border-muted-foreground/20 focus-visible:ring-primary"
                       data-testid="input-contact-subject"
                     />
                   </div>
-                  
+
                   <div className="space-y-2">
                     <Label htmlFor="message" className="text-base font-bold">Üzenet</Label>
-                    <Textarea 
+                    <Textarea
                       id="message"
                       value={form.message}
                       onChange={handleChange}
-                      placeholder="Írd le a kérdésed, javaslatod..." 
+                      placeholder="Írd le a kérdésed, javaslatod..."
                       rows={6}
-                      required 
+                      required
                       disabled={loading}
                       className="rounded-xl px-4 py-4 bg-muted/20 border-muted-foreground/20 focus-visible:ring-primary resize-none"
                       data-testid="input-contact-message"
                     />
                   </div>
-                  
-                  <Button 
-                    type="submit" 
-                    size="lg" 
+
+                  <Button
+                    type="submit"
+                    size="lg"
                     disabled={loading}
                     className="w-full rounded-xl py-6 text-lg font-bold bg-foreground text-background hover:bg-primary transition-colors disabled:opacity-70"
                     data-testid="btn-contact-submit"
