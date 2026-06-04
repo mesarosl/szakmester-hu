@@ -3,6 +3,47 @@ import { SEOHead } from "@/components/shared/SEOHead";
 import { AdZone } from "@/components/shared/AdZone";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
+import { PageHeroSlider } from "@/components/shared/PageHeroSlider";
+
+const IMG = "/images/fagylalt_receptek_jegkrem_fagyi/";
+
+const TIPPEK_SLIDES = [
+  {
+    image: `${IMG}fagylaltkeszites_tipp_homero_technika_jegkrem_modszer_fagyi.com.png`,
+    tag: "Profik titkos fegyverei",
+    title: "Tippek & Trükkök",
+    subtitle: "A különbség a jó és a tökéletes fagylalt között néhány egyszerű trükk — tanulj a profiktól",
+    accent: "#f43f5e",
+  },
+  {
+    image: `${IMG}fagylaltkeszites_gepnelkul_tipp_hazijegkrem_gep_nelkul_modszer_fagyi.com.png`,
+    tag: "Gép nélkül",
+    title: "Krémes, Gép Nélkül Is",
+    subtitle: "3 kipróbált módszerrel fagylaltgép nélkül is krémes, jégkristály-mentes fagyit készíthetsz",
+    accent: "#7c3aed",
+  },
+  {
+    image: `${IMG}fagylalt_alapanyag_gyumolcs_tipp_friss_szezonalis_jegkrem_fagyi.com.png`,
+    tag: "Alapanyagok",
+    title: "Szezonális Gyümölcsök",
+    subtitle: "A legjobb fagylalt a legjobb alapanyagból készül — tudd, mikor melyiket kell begyűjteni",
+    accent: "#16a34a",
+  },
+  {
+    image: `${IMG}fagylalt_alapanyag_tejtermek_tipp_zsirtartalom_jegkrem_fagyi.com.png`,
+    tag: "Technika",
+    title: "Tejszín, Tojás, Arányok",
+    subtitle: "A zsírtartalom határozza meg a krémességet — megmutatjuk a tökéletes arányt",
+    accent: "#f59e0b",
+  },
+  {
+    image: `${IMG}fagylalt_jegkristaly_hiba_tipp_kristaly_javitas_jegkrem_fagyi.com.png`,
+    tag: "Hibakeresés",
+    title: "Miért Lett Jégkristályos?",
+    subtitle: "Okok és megoldások — mentsd meg a fagyid, mielőtt túl késő lenne",
+    accent: "#0ea5e9",
+  },
+];
 
 const tips = [
   {
@@ -1583,37 +1624,10 @@ export default function Tips() {
         jsonLd={tipsJsonLd}
       />
 
-      <div className="min-h-screen pt-24 pb-24 bg-background">
-        {/* Header */}
-        <div className="bg-gradient-to-br from-secondary/5 to-primary/5 py-20 mb-16 border-b border-border">
-          <div className="container mx-auto px-4 text-center">
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="text-primary font-bold uppercase tracking-widest text-sm mb-3"
-            >
-              Profik titkos fegyverei
-            </motion.p>
-            <motion.h1
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.05 }}
-              className="text-4xl md:text-6xl font-serif font-bold mb-6"
-            >
-              Tippek &amp; <span className="text-primary italic">Trükkök</span>
-            </motion.h1>
-            <motion.p
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.1 }}
-              className="text-lg text-muted-foreground max-w-2xl mx-auto"
-            >
-              A különbség a jó és a tökéletes fagylalt között néhány egyszerű trükk. Tanulj a profiktól.
-            </motion.p>
-          </div>
-        </div>
+      <div className="min-h-screen pb-24 bg-background">
+        <PageHeroSlider slides={TIPPEK_SLIDES} />
 
-        <div className="container mx-auto px-4">
+        <div className="container mx-auto px-4 pt-16">
           <AdZone type="leaderboard" />
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">

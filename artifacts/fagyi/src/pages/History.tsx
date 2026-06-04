@@ -1,4 +1,45 @@
 import { motion } from "framer-motion";
+import { PageHeroSlider } from "@/components/shared/PageHeroSlider";
+
+const IMG = "/images/fagylalt_receptek_jegkrem_fagyi/";
+
+const ENCIKLOPEDIA_SLIDES = [
+  {
+    image: `${IMG}aranytolcser_fagyi_luxus_jegkrem_arany_csillogo_tolcser_fagyi.com.png`,
+    tag: "Fagylalt Enciklopédia",
+    title: "A Fagylalt Teljes Története",
+    subtitle: "Kínai császároktól az olasz gelato forradalmon át a 97 milliárd dolláros globális iparig",
+    accent: "#d97706",
+  },
+  {
+    image: `${IMG}gelato_olaszfagylalt_jegkrem_hazikeszitesu_hideg_desszert_fagyi.com.png`,
+    tag: "1565 · Firenze",
+    title: "Bernardo Buontalenti — Az első Gelato",
+    subtitle: "A Mediciek udvari cukrásza teremtette meg a világ első valódi gelatóját a reneszánsz Firenzében",
+    accent: "#16a34a",
+  },
+  {
+    image: `${IMG}espressogelato_olaszfagyi_jegkremespressobol_kavesgelato_fagyi.com.png`,
+    tag: "Olasz Hagyomány",
+    title: "39\u00a0000 Gelateria Olaszországban",
+    subtitle: "Alacsonyabb levegő, intenzívebb íz — az olasz gelato millenniumos mestersége és 0 kompromisszum",
+    accent: "#1c1917",
+  },
+  {
+    image: `${IMG}vaniliasfagyi_jegkremvaniliabol_fagyi_hideg_desszert_fagyi.com.png`,
+    tag: "1843 · Amerika",
+    title: "A Fagylaltgép Születése",
+    subtitle: "Nancy M. Johnson szabadalma egyszer s mindenkorra forradalmasította az otthoni fagylaltkészítést",
+    accent: "#f59e0b",
+  },
+  {
+    image: `${IMG}hotfudgesundae_fagyi_jegkrem_melegcsoki_sundae_hideg_desszert_fagyi.com.png`,
+    tag: "Ma",
+    title: "97 Milliárd Dolláros Ipar",
+    subtitle: "Globális piac, helyi ízek — Magyarország 3\u00a0500 fagyizója és 999 házi recept vár rád",
+    accent: "#b45309",
+  },
+];
 import { SEOHead } from "@/components/shared/SEOHead";
 import { AdZone } from "@/components/shared/AdZone";
 import {
@@ -316,42 +357,7 @@ export default function History() {
 
       <div className="min-h-screen bg-white">
 
-        {/* ── Hero ─────────────────────────────────────────────────── */}
-        <div className="relative bg-gradient-to-br from-amber-700 via-orange-600 to-rose-600 text-white pt-32 pb-24 overflow-hidden">
-          <div
-            className="absolute inset-0 opacity-10"
-            style={{
-              backgroundImage:
-                "radial-gradient(circle at 20% 80%, white 1px, transparent 1px), radial-gradient(circle at 80% 20%, white 1px, transparent 1px)",
-              backgroundSize: "60px 60px",
-            }}
-          />
-          <div className="container mx-auto px-4 text-center relative z-10">
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="text-white/70 font-bold uppercase tracking-widest text-sm mb-3"
-            >
-              Fagylalt Enciklopédia
-            </motion.p>
-            <motion.h1
-              initial={{ y: 24, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.08 }}
-              className="text-5xl md:text-7xl font-sans font-bold mb-6 leading-tight"
-            >
-              A Fagylalt <span className="italic text-white/85">Teljes</span> Története
-            </motion.h1>
-            <motion.p
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.15 }}
-              className="text-xl text-white/80 max-w-3xl mx-auto"
-            >
-              Kínai császárok jégdesszertjétől az olasz gelato forradalmon át a horvát bevándorló fagyisokig — és egészen a 97 milliárd dolláros globális iparig. Minden, amit a fagylaltról tudni érdemes.
-            </motion.p>
-          </div>
-        </div>
+        <PageHeroSlider slides={ENCIKLOPEDIA_SLIDES} />
 
         <div className="container mx-auto px-4 py-16 max-w-5xl">
 

@@ -4,6 +4,47 @@ import { AdZone } from "@/components/shared/AdZone";
 import { MapPin, Clock, Star, Navigation } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SEOHead } from "@/components/shared/SEOHead";
+import { PageHeroSlider } from "@/components/shared/PageHeroSlider";
+
+const IMG = "/images/fagylalt_receptek_jegkrem_fagyi/";
+
+const UZLETEK_SLIDES = [
+  {
+    image: `${IMG}gelato_olaszfagylalt_jegkrem_hazikeszitesu_hideg_desszert_fagyi.com.png`,
+    tag: "Fagyizó Kalauz",
+    title: "Fagyizók & Cukrászdák",
+    subtitle: "Fedezd fel Magyarország legkedveltebb fagyizóit — értékelésekkel, nyitvatartással és elérhetőségekkel",
+    accent: "#16a34a",
+  },
+  {
+    image: `${IMG}epresfagyi_jegkremeperbol_fagyi_hideg_desszert_fagyi.com.png`,
+    tag: "Budapest",
+    title: "Prémium Gelateriák",
+    subtitle: "A főváros legfinomabb kézműves fagyizói — ahol minőség és szenvedély találkozik",
+    accent: "#f43f5e",
+  },
+  {
+    image: `${IMG}hotfudgesundae_fagyi_jegkrem_melegcsoki_sundae_hideg_desszert_fagyi.com.png`,
+    tag: "Vidék",
+    title: "Balatontól Debrecenig",
+    subtitle: "A nyár elmaradhatatlan rituáléja: tölcséres fagyi friss vízparton vagy a főtéren",
+    accent: "#b45309",
+  },
+  {
+    image: `${IMG}aranytolcser_fagyi_luxus_jegkrem_arany_csillogo_tolcser_fagyi.com.png`,
+    tag: "Prémium",
+    title: "Kézműves Mesterek",
+    subtitle: "Ahol a minőség nem kompromisszum — 6 kiemelt helyszín az ország legjobbjai közül",
+    accent: "#d97706",
+  },
+  {
+    image: `${IMG}malnasfagyi_jegkremmalnabol_fagyi_hideg_desszert_fagyi.com.png`,
+    tag: "Keress!",
+    title: "Találd meg a Legközelebbit",
+    subtitle: "Térképes listánkkal könnyedén megtalálod a hozzád legközelebb eső hűsítő pontokat",
+    accent: "#db2777",
+  },
+];
 
 const storesJsonLd = {
   "@context": "https://schema.org",
@@ -34,41 +75,10 @@ export default function Stores() {
         canonical="/uzletek"
         jsonLd={storesJsonLd}
       />
-    <div className="min-h-screen bg-muted/20 pt-24 pb-24">
-      {/* Header */}
-      <div className="bg-white border-b border-border py-12 mb-8">
-        <div className="container mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-8">
-          <div>
-            <motion.h1 
-              initial={{ x: -20, opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              className="text-4xl md:text-5xl font-serif font-bold text-foreground mb-4"
-            >
-              Fagyizók <span className="text-secondary-foreground italic">&</span> Cukrászdák
-            </motion.h1>
-            <motion.p 
-              initial={{ x: -20, opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              transition={{ delay: 0.1 }}
-              className="text-lg text-muted-foreground max-w-xl"
-            >
-              Fedezd fel Magyarország legkedveltebb fagyizóit. Térképes keresőnkkel könnyedén megtalálod a hozzád legközelebb eső hűsítő pontokat.
-            </motion.p>
-          </div>
-          <motion.div 
-            initial={{ scale: 0.9, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ delay: 0.2 }}
-            className="hidden md:block"
-          >
-            <div className="bg-secondary/20 text-secondary-foreground px-6 py-4 rounded-2xl font-bold font-serif text-xl border border-secondary/30">
-              🍦 6+ Kiemelt Helyszín
-            </div>
-          </motion.div>
-        </div>
-      </div>
+    <div className="min-h-screen bg-muted/20 pb-24">
+      <PageHeroSlider slides={UZLETEK_SLIDES} />
 
-      <div className="container mx-auto px-4">
+      <div className="container mx-auto px-4 pt-10">
         <div className="flex flex-col lg:flex-row gap-8">
           {/* Main Content */}
           <div className="flex-1 space-y-8">

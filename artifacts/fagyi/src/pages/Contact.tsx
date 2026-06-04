@@ -8,6 +8,47 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import { SEOHead } from "@/components/shared/SEOHead";
+import { PageHeroSlider } from "@/components/shared/PageHeroSlider";
+
+const IMG = "/images/fagylalt_receptek_jegkrem_fagyi/";
+
+const KONTAKT_SLIDES = [
+  {
+    image: `${IMG}vaniliasfagyi_jegkremvaniliabol_fagyi_hideg_desszert_fagyi.com.png`,
+    tag: "Kapcsolat",
+    title: "Lépj velünk Kapcsolatba",
+    subtitle: "Kérdésed van? Javaslatod? Kedvenc fagyizódat ajánlanád? Írj nekünk bármikor!",
+    accent: "#f59e0b",
+  },
+  {
+    image: `${IMG}epresfagyi_jegkremeperbol_fagyi_hideg_desszert_fagyi.com.png`,
+    tag: "Email",
+    title: "kontakt@fagyi.com",
+    subtitle: "Jellemzően 24 órán belül válaszolunk — hétvégén legkésőbb hétfőn",
+    accent: "#f43f5e",
+  },
+  {
+    image: `${IMG}gelato_olaszfagylalt_jegkrem_hazikeszitesu_hideg_desszert_fagyi.com.png`,
+    tag: "Ajánlj Fagyizót!",
+    title: "Ismersz Egy Remek Helyet?",
+    subtitle: "Oszd meg velünk a kedvenc fagyizódat — felvesszük a listára és kiemeljük az oldalon",
+    accent: "#16a34a",
+  },
+  {
+    image: `${IMG}csokoladefagyi_jegkremcsokoladebol_fagyi_hideg_desszert_fagyi.com.png`,
+    tag: "Visszajelzés",
+    title: "Hibát Találtál?",
+    subtitle: "A receptjeinkben vagy az oldal tartalmában — szólj nekünk, gyorsan javítjuk!",
+    accent: "#92400e",
+  },
+  {
+    image: `${IMG}malnasfagyi_jegkremmalnabol_fagyi_hideg_desszert_fagyi.com.png`,
+    tag: "Hirdetés",
+    title: "Hirdetési Érdeklődés?",
+    subtitle: "A Hirdessen nálunk! oldalon részletes csomagokat és az első INGYENES hónapot találod",
+    accent: "#db2777",
+  },
+];
 
 export default function Contact() {
   const { toast } = useToast();
@@ -63,26 +104,9 @@ export default function Contact() {
         keywords="fagyi.com kapcsolat, fagylalt portál kapcsolat, írj nekünk, fagyi kérdés"
         canonical="/kontakt"
       />
-    <div className="min-h-screen bg-white pt-24 pb-24">
-      <div className="container mx-auto px-4 max-w-5xl">
-
-        <div className="text-center mb-16">
-          <motion.h1
-            initial={{ y: 20, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            className="text-4xl md:text-6xl font-serif font-bold text-foreground mb-6"
-          >
-            Lépj velünk <span className="text-primary italic">Kapcsolatba</span>
-          </motion.h1>
-          <motion.p
-            initial={{ y: 20, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.1 }}
-            className="text-lg text-muted-foreground max-w-2xl mx-auto"
-          >
-            Kérdésed van? Javaslatod? Vagy csak szeretnéd megosztani velünk a kedvenc fagyizódat? Írj nekünk!
-          </motion.p>
-        </div>
+    <div className="min-h-screen bg-white pb-24">
+      <PageHeroSlider slides={KONTAKT_SLIDES} />
+      <div className="container mx-auto px-4 max-w-5xl pt-16">
 
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-20">
 

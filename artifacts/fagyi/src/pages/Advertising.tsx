@@ -8,6 +8,47 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import { SEOHead } from "@/components/shared/SEOHead";
+import { PageHeroSlider } from "@/components/shared/PageHeroSlider";
+
+const IMG = "/images/fagylalt_receptek_jegkrem_fagyi/";
+
+const HIRDETES_SLIDES = [
+  {
+    image: `${IMG}aranytolcser_fagyi_luxus_jegkrem_arany_csillogo_tolcser_fagyi.com.png`,
+    tag: "2026-ban az első hónap INGYEN",
+    title: "Hirdessen nálunk!",
+    subtitle: "Érje el Magyarország 50\u00a0000+ havi fagylaltrajongóját — prémium megjelenés, megfizethető áron",
+    accent: "#d97706",
+  },
+  {
+    image: `${IMG}espressogelato_olaszfagyi_jegkremespressobol_kavesgelato_fagyi.com.png`,
+    tag: "Forgalom",
+    title: "50\u00a0000+ Havi Látogató",
+    subtitle: "Magyarország legolvasottabb fagylaltos portálja — a legjobb célzott közönség az édes iparnak",
+    accent: "#1c1917",
+  },
+  {
+    image: `${IMG}hotfudgesundae_fagyi_jegkrem_melegcsoki_sundae_hideg_desszert_fagyi.com.png`,
+    tag: "Megjelenés",
+    title: "Banner · PR Cikk · Térkép",
+    subtitle: "Háromféle megjelenési csomag — az alap bannertől a komplex prémium csomagig",
+    accent: "#b45309",
+  },
+  {
+    image: `${IMG}gelato_olaszfagylalt_jegkrem_hazikeszitesu_hideg_desszert_fagyi.com.png`,
+    tag: "Ajánlat",
+    title: "Az Első Hónap Teljesen INGYEN",
+    subtitle: "2026-ban indulóknak — szerződés és pótdíj nélkül. Indítsa el ma, kockázat nélkül!",
+    accent: "#16a34a",
+  },
+  {
+    image: `${IMG}vaniliasfagyi_jegkremvaniliabol_fagyi_hideg_desszert_fagyi.com.png`,
+    tag: "Riport",
+    title: "Heti Statisztikák, Átláthatóan",
+    subtitle: "Kattintásszám, megjelenések, heti és havi riportok — mindig tudja, mit kap a pénzéért",
+    accent: "#f59e0b",
+  },
+];
 
 const PACKAGES = [
   {
@@ -138,47 +179,17 @@ export default function Advertising() {
         canonical="/hirdetes"
       />
       <div className="min-h-screen bg-white">
+        <PageHeroSlider slides={HIRDETES_SLIDES} />
 
-        {/* Hero */}
-        <div className="relative bg-gradient-to-br from-primary/95 via-primary to-accent/90 text-white pt-32 pb-20 overflow-hidden">
-          <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "radial-gradient(circle at 25% 50%, white 1px, transparent 1px), radial-gradient(circle at 75% 20%, white 1px, transparent 1px)", backgroundSize: "48px 48px" }} />
-          <div className="container mx-auto px-4 text-center relative z-10">
-            <motion.div
-              initial={{ opacity: 0, y: -16 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm border border-white/30 rounded-full px-5 py-2 text-sm font-bold mb-8"
-            >
-              <Zap className="w-4 h-4 fill-white" />
-              2026-ban indulóknak: az első hónap INGYEN
-            </motion.div>
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              className="text-5xl md:text-7xl font-serif font-bold mb-6 leading-tight"
-            >
-              Érje el a legtöbb<br />
-              <span className="italic text-white/90">fagylaltrajongót!</span>
-            </motion.h1>
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="text-xl text-white/85 max-w-2xl mx-auto mb-10"
-            >
-              A fagyi.com Magyarország legolvasottabb fagylaltos portálja. Hozza közelebb cukrászdáját vagy fagyizóját az éhes közönséghez.
-            </motion.p>
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.3 }}
-            >
+        {/* Free month CTA */}
+        <div className="bg-primary text-white py-6 text-center">
+          <div className="container mx-auto px-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <p className="font-bold text-lg">🎉 2026-ban indulóknak: az első hónap teljesen INGYEN</p>
               <a href="#kapcsolat">
-                <Button size="lg" className="rounded-full px-10 py-6 text-lg font-bold bg-white text-primary hover:bg-white/90 border-0 shadow-xl">
-                  Ingyenes hónapot kérek! <Gift className="ml-2 w-5 h-5" />
+                <Button size="sm" className="rounded-full px-6 font-bold bg-white text-primary hover:bg-white/90 border-0 shadow">
+                  Ingyenes hónapot kérek! <Gift className="ml-2 w-4 h-4" />
                 </Button>
               </a>
-            </motion.div>
           </div>
         </div>
 

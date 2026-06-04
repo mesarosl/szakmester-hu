@@ -3,6 +3,47 @@ import { Link } from "wouter";
 import { SEOHead } from "@/components/shared/SEOHead";
 import { AdZone } from "@/components/shared/AdZone";
 import { ArrowRight } from "lucide-react";
+import { PageHeroSlider } from "@/components/shared/PageHeroSlider";
+
+const IMG = "/images/fagylalt_receptek_jegkrem_fagyi/";
+
+const IZVILAG_SLIDES = [
+  {
+    image: `${IMG}vaniliasfagyi_jegkremvaniliabol_fagyi_hideg_desszert_fagyi.com.png`,
+    tag: "Kalauz",
+    title: "Az Ízek Világa",
+    subtitle: "Ismerd meg a legkedveltebb fagylalt ízeket — eredetüktől az ideális párosításokig",
+    accent: "#f59e0b",
+  },
+  {
+    image: `${IMG}csokoladefagyi_jegkremcsokoladebol_fagyi_hideg_desszert_fagyi.com.png`,
+    tag: "Csokoládé",
+    title: "Az Örök Klasszikus",
+    subtitle: "Belga étcsokoládétól a fehér csokiig — minden formában csodálatos és utánozhatatlan",
+    accent: "#92400e",
+  },
+  {
+    image: `${IMG}epresfagyi_jegkremeperbol_fagyi_hideg_desszert_fagyi.com.png`,
+    tag: "Eper",
+    title: "A Nyár Legigazibb Íze",
+    subtitle: "Édes, savas, friss — nyáron leszedett magyar eperből a legjobb. Gyümölcsös tökéletesség",
+    accent: "#f43f5e",
+  },
+  {
+    image: `${IMG}gelato_olaszfagylalt_jegkrem_hazikeszitesu_hideg_desszert_fagyi.com.png`,
+    tag: "Gelato",
+    title: "Szicíliai Mesterség",
+    subtitle: "Valódi Bronte-pisztáciával, kézzel — az olasz gelato 500 éves hagyománya vár rád",
+    accent: "#16a34a",
+  },
+  {
+    image: `${IMG}malnasfagyi_jegkremmalnabol_fagyi_hideg_desszert_fagyi.com.png`,
+    tag: "Bogyósok",
+    title: "Erdő Gyümölcsei",
+    subtitle: "Málna, szeder, áfonya — a természet legjobb nyáriízei fagylaltban is páratlanok",
+    accent: "#db2777",
+  },
+];
 
 const flavors = [
   {
@@ -182,37 +223,10 @@ export default function Flavors() {
         jsonLd={flavorJsonLd}
       />
 
-      <div className="min-h-screen pt-24 pb-24 bg-background">
-        {/* Header */}
-        <div className="bg-gradient-to-br from-primary/5 to-secondary/5 py-20 mb-16 border-b border-border">
-          <div className="container mx-auto px-4 text-center">
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="text-primary font-bold uppercase tracking-widest text-sm mb-3"
-            >
-              Kalauz a fagylalt ízek világában
-            </motion.p>
-            <motion.h1
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.05 }}
-              className="text-4xl md:text-6xl font-serif font-bold mb-6"
-            >
-              Az <span className="text-primary italic">Ízek</span> Világa
-            </motion.h1>
-            <motion.p
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.1 }}
-              className="text-lg text-muted-foreground max-w-2xl mx-auto"
-            >
-              Ismerd meg a legkedveltebb fagylalt ízeket — eredetüktől az ideális párosításokig. Kattints egy ízre, hogy megtaláld a hozzá tartozó recepteket!
-            </motion.p>
-          </div>
-        </div>
+      <div className="min-h-screen pb-24 bg-background">
+        <PageHeroSlider slides={IZVILAG_SLIDES} />
 
-        <div className="container mx-auto px-4">
+        <div className="container mx-auto px-4 pt-16">
           <AdZone type="leaderboard" />
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
