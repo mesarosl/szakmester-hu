@@ -1,7 +1,7 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronRight, IceCream, MapPin, Clock, ArrowRight } from "lucide-react";
+import { ChevronRight, IceCream, MapPin, Clock, ArrowRight, Play, ChevronLeft } from "lucide-react";
 import { AdZone } from "@/components/shared/AdZone";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -20,24 +20,234 @@ const homeJsonLd = {
   isPartOf: { "@type": "WebSite", name: "fagyi.com", url: "https://fagyi.com" },
 };
 
+const SLIDE_DURATION = 7000;
+
 const HERO_SLIDES = [
-  { image: "/images/hero-1.png", title: "A nyár íze", subtitle: "Epres csoda ropogós tölcsérben" },
-  { image: "/images/hero-2.png", title: "Krémes élvezet", subtitle: "Klasszikus vanília karamellel" },
-  { image: "/images/hero-3.png", title: "Pisztácia mennyország", subtitle: "Olasz életérzés" },
-  { image: "/images/hero-4.png", title: "Csokibomba", subtitle: "A csokoládé szerelmeseinek" },
-  { image: "/images/hero-5.png", title: "Frissítő gyümölcs", subtitle: "Jégkrémpálcikán" },
-  { image: "/images/hero-6.png", title: "Trópusi mangó", subtitle: "Selymes sorbet" },
+  {
+    type: "image" as const,
+    image: "/images/fagylalt_receptek_jegkrem_fagyi/epresfagyi_jegkremeperbol_fagyi_hideg_desszert_fagyi.com.png",
+    title: "A nyár íze",
+    subtitle: "Friss epres fagylalt ropogós waffle tölcsérben — 4 hozzávaló, végtelen öröm",
+    cta: "Recept megtekintése",
+    ctaLink: "/receptek?q=eper",
+    accent: "#f43f5e",
+    tag: null,
+    kenBurns: "zoom-in",
+  },
+  {
+    type: "video" as const,
+    image: "/images/fagylalt_receptek_jegkrem_fagyi/vaniliasfagyi_jegkremvaniliabol_fagyi_hideg_desszert_fagyi.com.png",
+    title: "Krémes tökéletesség",
+    subtitle: "Bourbon vanília · tojássárgája · tejszín — ez a klasszikus crème anglaise fagylalt titka",
+    cta: "Videós recept",
+    ctaLink: "/receptek/klasszikus-vanilias-fagylalt",
+    accent: "#f59e0b",
+    tag: "Videós recept",
+    kenBurns: "pan-right",
+  },
+  {
+    type: "image" as const,
+    image: "/images/fagylalt_receptek_jegkrem_fagyi/gelato_olaszfagylalt_jegkrem_hazikeszitesu_hideg_desszert_fagyi.com.png",
+    title: "Szicíliai pisztácia",
+    subtitle: "Eredeti bronte pisztáciából, sóval és olívaolajjal — az igazi olasz gelato",
+    cta: "Gelato receptek",
+    ctaLink: "/receptek?q=gelato",
+    accent: "#16a34a",
+    tag: "Gelato",
+    kenBurns: "zoom-out",
+  },
+  {
+    type: "video" as const,
+    image: "/images/fagylalt_receptek_jegkrem_fagyi/csokoladefagyi_jegkremcsokoladebol_fagyi_hideg_desszert_fagyi.com.png",
+    title: "Csokis szenvedély",
+    subtitle: "Valrhona étcsokoládé · espresso · tengeri só — az igazi csokifüggőknek",
+    cta: "Videós recept",
+    ctaLink: "/receptek?q=csokolade",
+    accent: "#92400e",
+    tag: "Videós recept",
+    kenBurns: "pan-left",
+  },
+  {
+    type: "image" as const,
+    image: "/images/fagylalt_receptek_jegkrem_fagyi/malnasfagyi_jegkremmalnabol_fagyi_hideg_desszert_fagyi.com.png",
+    title: "Bogyós nyárköszöntő",
+    subtitle: "Friss málnából gép nélkül is elkészíthető — gyors, krémes, ellenállhatatlan",
+    cta: "Gép nélküli receptek",
+    ctaLink: "/tippek",
+    accent: "#db2777",
+    tag: null,
+    kenBurns: "zoom-in",
+  },
+  {
+    type: "video" as const,
+    image: "/images/fagylalt_receptek_jegkrem_fagyi/hotfudgesundae_fagyi_jegkrem_melegcsoki_sundae_hideg_desszert_fagyi.com.png",
+    title: "Retró sundae csoda",
+    subtitle: "Meleg fudge szósz · tejszínhab · pirított mogyoró — egy gombócon minden egybe ér",
+    cta: "Sundae receptek",
+    ctaLink: "/receptek?q=sundae",
+    accent: "#b45309",
+    tag: "Videós recept",
+    kenBurns: "pan-right",
+  },
+  {
+    type: "image" as const,
+    image: "/images/fagylalt_receptek_jegkrem_fagyi/aranytolcser_fagyi_luxus_jegkrem_arany_csillogo_tolcser_fagyi.com.png",
+    title: "Arany tölcséres álom",
+    subtitle: "Prémium ehető arany · szürke waffle · csillogó gombóc — mert te megérdemled",
+    cta: "Prémium receptek",
+    ctaLink: "/receptek",
+    accent: "#d97706",
+    tag: "Prémium",
+    kenBurns: "zoom-out",
+  },
+  {
+    type: "video" as const,
+    image: "/images/fagylalt_receptek_jegkrem_fagyi/espressogelato_olaszfagyi_jegkremespressobol_kavesgelato_fagyi.com.png",
+    title: "Kávés reggeli csoda",
+    subtitle: "Ceremonial espresso · mascarpone · barnacukor — egy kanálban az egész Olaszország",
+    cta: "Videós recept",
+    ctaLink: "/receptek?q=kave",
+    accent: "#1c1917",
+    tag: "Videós recept",
+    kenBurns: "pan-left",
+  },
 ];
+
+function VideoParticles({ accent }: { accent: string }) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    canvas.width = canvas.offsetWidth;
+    canvas.height = canvas.offsetHeight;
+
+    const W = canvas.width;
+    const H = canvas.height;
+
+    const particles: Array<{
+      x: number; y: number; vx: number; vy: number;
+      size: number; life: number; maxLife: number; alpha: number;
+    }> = [];
+
+    const colors = [accent, "#ffffff", "#fde68a", "#fecdd3", "#fbcfe8"];
+
+    function spawn() {
+      for (let i = 0; i < 3; i++) {
+        particles.push({
+          x: Math.random() * W,
+          y: H + 10,
+          vx: (Math.random() - 0.5) * 1.2,
+          vy: -(0.5 + Math.random() * 1.5),
+          size: 2 + Math.random() * 4,
+          life: 0,
+          maxLife: 120 + Math.random() * 100,
+          alpha: 0.6 + Math.random() * 0.4,
+        });
+      }
+    }
+
+    let frame = 0;
+    let raf: number;
+
+    function draw() {
+      ctx!.clearRect(0, 0, W, H);
+
+      if (frame % 4 === 0) spawn();
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life++;
+
+        const progress = p.life / p.maxLife;
+        const a = p.alpha * (progress < 0.1 ? progress * 10 : progress > 0.7 ? (1 - progress) / 0.3 : 1);
+
+        ctx!.save();
+        ctx!.globalAlpha = a * 0.7;
+        ctx!.fillStyle = colors[Math.floor(Math.random() * colors.length)];
+        ctx!.beginPath();
+        ctx!.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx!.fill();
+        ctx!.restore();
+
+        if (p.life >= p.maxLife) particles.splice(i, 1);
+      }
+
+      frame++;
+      raf = requestAnimationFrame(draw);
+    }
+
+    draw();
+    return () => cancelAnimationFrame(raf);
+  }, [accent]);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      className="absolute inset-0 w-full h-full pointer-events-none z-10"
+    />
+  );
+}
+
+const kenBurnsVariants = {
+  "zoom-in": {
+    initial: { scale: 1.0, x: 0, y: 0 },
+    animate: { scale: 1.12, x: 0, y: 0 },
+  },
+  "zoom-out": {
+    initial: { scale: 1.12, x: 0, y: 0 },
+    animate: { scale: 1.0, x: 0, y: 0 },
+  },
+  "pan-right": {
+    initial: { scale: 1.08, x: "-3%", y: 0 },
+    animate: { scale: 1.08, x: "3%", y: 0 },
+  },
+  "pan-left": {
+    initial: { scale: 1.08, x: "3%", y: 0 },
+    animate: { scale: 1.08, x: "-3%", y: 0 },
+  },
+};
 
 export default function Home() {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [progress, setProgress] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const progressRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  const goTo = (idx: number) => {
+    setCurrentSlide(idx);
+    setProgress(0);
+  };
+
+  const goNext = () => goTo((currentSlide + 1) % HERO_SLIDES.length);
+  const goPrev = () => goTo((currentSlide - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
 
   useEffect(() => {
-    const timer = setInterval(() => {
+    if (isPaused) return;
+
+    setProgress(0);
+    const step = 100 / (SLIDE_DURATION / 50);
+
+    progressRef.current = setInterval(() => {
+      setProgress((p) => Math.min(p + step, 100));
+    }, 50);
+
+    timerRef.current = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 5000);
-    return () => clearInterval(timer);
-  }, []);
+      setProgress(0);
+    }, SLIDE_DURATION);
+
+    return () => {
+      if (progressRef.current) clearInterval(progressRef.current);
+      if (timerRef.current) clearInterval(timerRef.current);
+    };
+  }, [currentSlide, isPaused]);
 
   return (
     <>
@@ -50,72 +260,192 @@ export default function Home() {
       />
     <div className="min-h-screen">
       {/* Hero Slider */}
-      <section className="relative h-[80vh] min-h-[600px] w-full overflow-hidden bg-black">
+      <section
+        className="relative h-[85vh] min-h-[620px] w-full overflow-hidden bg-black"
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+      >
+        {/* Background slides */}
         <AnimatePresence mode="wait">
-          <motion.div
-            key={currentSlide}
-            initial={{ opacity: 0, scale: 1.05 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 1.2 }}
-            className="absolute inset-0"
-          >
-            <img 
-              src={HERO_SLIDES[currentSlide].image} 
-              alt="Ice cream" 
-              className="w-full h-full object-cover opacity-70"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-          </motion.div>
+          {(() => {
+            const slide = HERO_SLIDES[currentSlide];
+            const kb = kenBurnsVariants[slide.kenBurns as keyof typeof kenBurnsVariants];
+            return (
+              <motion.div
+                key={currentSlide}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 1.0 }}
+                className="absolute inset-0"
+              >
+                <motion.img
+                  src={slide.image}
+                  alt={slide.title}
+                  initial={kb.initial}
+                  animate={kb.animate}
+                  transition={{ duration: SLIDE_DURATION / 1000 + 1, ease: "linear" }}
+                  className="w-full h-full object-cover"
+                  style={{ opacity: 0.72 }}
+                />
+                {/* Gradient overlays */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/10" />
+                <div className="absolute inset-0 bg-gradient-to-r from-black/40 via-transparent to-transparent" />
+
+                {/* Video particle effect */}
+                {slide.type === "video" && <VideoParticles accent={slide.accent} />}
+
+                {/* Shimmer overlay for video slides */}
+                {slide.type === "video" && (
+                  <motion.div
+                    className="absolute inset-0 pointer-events-none"
+                    animate={{ opacity: [0, 0.04, 0, 0.03, 0] }}
+                    transition={{ duration: 0.12, repeat: Infinity, repeatDelay: 3 + Math.random() * 5 }}
+                    style={{ background: "linear-gradient(transparent 0%, rgba(255,255,255,0.15) 50%, transparent 100%)" }}
+                  />
+                )}
+              </motion.div>
+            );
+          })()}
         </AnimatePresence>
 
-        <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
-          <motion.h1 
-            initial={{ y: 30, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.3, duration: 0.8 }}
-            className="text-5xl md:text-7xl lg:text-8xl font-serif font-bold text-white drop-shadow-lg mb-4"
-          >
-            A tökéletes <span className="text-primary italic">gombóc</span>
-          </motion.h1>
-          <motion.p 
-            initial={{ y: 20, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.5, duration: 0.8 }}
-            className="text-lg md:text-2xl text-white/90 max-w-2xl font-light mb-8 drop-shadow-md"
-          >
-            Fedezd fel Magyarország legjobb fagyizóit és legfinomabb receptjeit egy helyen.
-          </motion.p>
-          <motion.div
-            initial={{ y: 20, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.7, duration: 0.8 }}
-            className="flex gap-4"
-          >
-            <Link href="/receptek">
-              <Button size="lg" className="rounded-full text-lg px-8 py-6 bg-primary hover:bg-primary/90 text-white border-0 shadow-[0_0_40px_-10px_rgba(244,63,94,0.8)]" data-testid="btn-hero-recipes">
-                Receptek <ChevronRight className="ml-2 w-5 h-5" />
-              </Button>
-            </Link>
-            <Link href="/uzletek">
-              <Button size="lg" variant="outline" className="rounded-full text-lg px-8 py-6 bg-white/10 backdrop-blur-md border-white/30 text-white hover:bg-white hover:text-black transition-all" data-testid="btn-hero-stores">
-                Fagyizót keresek
-              </Button>
-            </Link>
-          </motion.div>
+        {/* Left / Right arrows */}
+        <button
+          onClick={goPrev}
+          className="absolute left-4 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full bg-black/30 hover:bg-black/60 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white transition-all hover:scale-110"
+          aria-label="Előző"
+        >
+          <ChevronLeft className="w-6 h-6" />
+        </button>
+        <button
+          onClick={goNext}
+          className="absolute right-4 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full bg-black/30 hover:bg-black/60 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white transition-all hover:scale-110"
+          aria-label="Következő"
+        >
+          <ChevronRight className="w-6 h-6" />
+        </button>
+
+        {/* Center content — changes with each slide */}
+        <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6 z-20">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={`text-${currentSlide}`}
+              initial={{ opacity: 0, y: 28 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -18 }}
+              transition={{ duration: 0.65 }}
+              className="flex flex-col items-center"
+            >
+              {/* Tag badge */}
+              {HERO_SLIDES[currentSlide].tag && (
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: 0.15 }}
+                  className="flex items-center gap-2 mb-5 px-4 py-1.5 rounded-full text-sm font-bold text-white backdrop-blur-md border border-white/30"
+                  style={{ background: `${HERO_SLIDES[currentSlide].accent}cc` }}
+                >
+                  {HERO_SLIDES[currentSlide].type === "video" && (
+                    <motion.span
+                      animate={{ scale: [1, 1.25, 1] }}
+                      transition={{ duration: 1.2, repeat: Infinity }}
+                    >
+                      <Play className="w-3.5 h-3.5 fill-white" />
+                    </motion.span>
+                  )}
+                  {HERO_SLIDES[currentSlide].tag}
+                </motion.div>
+              )}
+
+              <h1 className="text-5xl md:text-7xl lg:text-8xl font-serif font-bold text-white drop-shadow-lg mb-5 leading-tight">
+                {HERO_SLIDES[currentSlide].title.split(" ").map((word, i, arr) =>
+                  i === arr.length - 1 ? (
+                    <span key={i} className="italic" style={{ color: HERO_SLIDES[currentSlide].accent }}> {word}</span>
+                  ) : (
+                    <span key={i}>{word} </span>
+                  )
+                )}
+              </h1>
+
+              <p className="text-base md:text-xl text-white/88 max-w-2xl font-light mb-9 drop-shadow-md leading-relaxed">
+                {HERO_SLIDES[currentSlide].subtitle}
+              </p>
+
+              <div className="flex flex-wrap gap-3 justify-center">
+                <Link href={HERO_SLIDES[currentSlide].ctaLink}>
+                  <Button
+                    size="lg"
+                    className="rounded-full text-base md:text-lg px-8 py-6 text-white border-0 shadow-2xl transition-all hover:scale-105"
+                    style={{ background: HERO_SLIDES[currentSlide].accent, boxShadow: `0 0 40px -8px ${HERO_SLIDES[currentSlide].accent}` }}
+                    data-testid="btn-hero-recipes"
+                  >
+                    {HERO_SLIDES[currentSlide].cta}
+                    {HERO_SLIDES[currentSlide].type === "video"
+                      ? <Play className="ml-2 w-4 h-4 fill-white" />
+                      : <ChevronRight className="ml-2 w-5 h-5" />}
+                  </Button>
+                </Link>
+                <Link href="/uzletek">
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    className="rounded-full text-base md:text-lg px-8 py-6 bg-white/10 backdrop-blur-md border-white/30 text-white hover:bg-white hover:text-black transition-all"
+                    data-testid="btn-hero-stores"
+                  >
+                    Fagyizót keresek
+                  </Button>
+                </Link>
+              </div>
+            </motion.div>
+          </AnimatePresence>
         </div>
-        
-        {/* Slide Indicators */}
-        <div className="absolute bottom-8 left-0 right-0 flex justify-center gap-3 z-20">
-          {HERO_SLIDES.map((_, idx) => (
-            <button
-              key={idx}
-              onClick={() => setCurrentSlide(idx)}
-              className={`w-3 h-3 rounded-full transition-all ${idx === currentSlide ? 'bg-primary scale-125' : 'bg-white/50 hover:bg-white/80'}`}
-              data-testid={`btn-slide-${idx}`}
-              aria-label={`Slide ${idx + 1}`}
+
+        {/* Bottom bar: progress + dots */}
+        <div className="absolute bottom-0 left-0 right-0 z-30">
+          {/* Progress bar */}
+          <div className="w-full h-[3px] bg-white/15">
+            <motion.div
+              className="h-full"
+              style={{ width: `${progress}%`, background: HERO_SLIDES[currentSlide].accent }}
+              transition={{ ease: "linear" }}
             />
-          ))}
+          </div>
+
+          {/* Slide dots */}
+          <div className="flex justify-center gap-2 py-4">
+            {HERO_SLIDES.map((slide, idx) => (
+              <button
+                key={idx}
+                onClick={() => goTo(idx)}
+                className="group flex items-center gap-1.5"
+                data-testid={`btn-slide-${idx}`}
+                aria-label={`Slide ${idx + 1}`}
+              >
+                {slide.type === "video" ? (
+                  <span className={`flex items-center justify-center w-6 h-6 rounded-full border transition-all ${
+                    idx === currentSlide
+                      ? "border-white bg-white/20 scale-110"
+                      : "border-white/40 bg-transparent group-hover:border-white/70"
+                  }`}>
+                    <Play className={`w-2.5 h-2.5 fill-white ${idx === currentSlide ? "opacity-100" : "opacity-50"}`} />
+                  </span>
+                ) : (
+                  <span className={`block rounded-full transition-all ${
+                    idx === currentSlide
+                      ? "w-6 h-2.5 scale-100"
+                      : "w-2.5 h-2.5 bg-white/40 group-hover:bg-white/70"
+                  }`}
+                    style={idx === currentSlide ? { background: HERO_SLIDES[currentSlide].accent } : {}}
+                  />
+                )}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Slide counter top-right */}
+        <div className="absolute top-6 right-6 z-30 text-white/60 text-sm font-mono backdrop-blur-sm bg-black/20 px-3 py-1 rounded-full border border-white/10">
+          {currentSlide + 1} / {HERO_SLIDES.length}
         </div>
       </section>
 
