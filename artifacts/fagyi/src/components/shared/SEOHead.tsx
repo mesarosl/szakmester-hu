@@ -37,6 +37,7 @@ export function SEOHead({
       <meta http-equiv="content-language" content="hu" />
       <meta name="language" content="Hungarian" />
       <meta name="geo.region" content="HU" />
+      <meta name="geo.placename" content="Budapest" />
       <meta name="geo.country" content="Hungary" />
       <link rel="canonical" href={canonicalUrl} />
       <link rel="alternate" hrefLang="hu" href={canonicalUrl} />
