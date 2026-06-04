@@ -1,5 +1,6 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { Mail, MapPin, Phone, Megaphone } from "lucide-react";
+import { Mail, MapPin, Phone, Megaphone, Send, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -10,14 +11,48 @@ import { SEOHead } from "@/components/shared/SEOHead";
 
 export default function Contact() {
   const { toast } = useToast();
+  const [loading, setLoading] = useState(false);
+  const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setForm(prev => ({ ...prev, [e.target.id]: e.target.value }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    toast({
-      title: "Üzenet elküldve!",
-      description: "Hamarosan felvesszük veled a kapcsolatot.",
-      duration: 5000,
-    });
+    setLoading(true);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      const data = await res.json();
+      if (res.ok) {
+        toast({
+          title: "Üzenet elküldve! 🍦",
+          description: "Hamarosan felvesszük veled a kapcsolatot.",
+          duration: 5000,
+        });
+        setForm({ name: "", email: "", subject: "", message: "" });
+      } else {
+        toast({
+          title: "Hiba történt",
+          description: data.error ?? "Kérjük próbáld újra, vagy írj közvetlenül a kontakt@fagyi.com-ra.",
+          variant: "destructive",
+          duration: 6000,
+        });
+      }
+    } catch {
+      toast({
+        title: "Hálózati hiba",
+        description: "Ellenőrizd az internetkapcsolatod, vagy írj közvetlenül a kontakt@fagyi.com-ra.",
+        variant: "destructive",
+        duration: 6000,
+      });
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -68,7 +103,9 @@ export default function Contact() {
                 </div>
                 <div>
                   <h4 className="font-bold text-foreground">Email cím</h4>
-                  <p className="text-muted-foreground">kontakt@fagyi.com</p>
+                  <a href="mailto:kontakt@fagyi.com" className="text-muted-foreground hover:text-primary transition-colors">
+                    kontakt@fagyi.com
+                  </a>
                 </div>
               </div>
               
@@ -78,7 +115,9 @@ export default function Contact() {
                 </div>
                 <div>
                   <h4 className="font-bold text-foreground">Telefonszám</h4>
-                  <p className="text-muted-foreground">+36 30 123 4567</p>
+                  <a href="tel:+36301234567" className="text-muted-foreground hover:text-primary transition-colors">
+                    +36 30 123 4567
+                  </a>
                 </div>
               </div>
               
@@ -150,9 +189,12 @@ export default function Contact() {
                   <div className="space-y-2">
                     <Label htmlFor="name" className="text-base font-bold">Neved</Label>
                     <Input 
-                      id="name" 
+                      id="name"
+                      value={form.name}
+                      onChange={handleChange}
                       placeholder="Gombóc Artúr" 
                       required 
+                      disabled={loading}
                       className="rounded-xl px-4 py-6 bg-muted/20 border-muted-foreground/20 focus-visible:ring-primary"
                       data-testid="input-contact-name"
                     />
@@ -161,10 +203,13 @@ export default function Contact() {
                   <div className="space-y-2">
                     <Label htmlFor="email" className="text-base font-bold">E-mail címed</Label>
                     <Input 
-                      id="email" 
+                      id="email"
+                      value={form.email}
+                      onChange={handleChange}
                       type="email" 
                       placeholder="artur@pelda.hu" 
                       required 
+                      disabled={loading}
                       className="rounded-xl px-4 py-6 bg-muted/20 border-muted-foreground/20 focus-visible:ring-primary"
                       data-testid="input-contact-email"
                     />
@@ -173,9 +218,12 @@ export default function Contact() {
                   <div className="space-y-2">
                     <Label htmlFor="subject" className="text-base font-bold">Tárgy</Label>
                     <Input 
-                      id="subject" 
+                      id="subject"
+                      value={form.subject}
+                      onChange={handleChange}
                       placeholder="Miben segíthetünk?" 
                       required 
+                      disabled={loading}
                       className="rounded-xl px-4 py-6 bg-muted/20 border-muted-foreground/20 focus-visible:ring-primary"
                       data-testid="input-contact-subject"
                     />
@@ -184,10 +232,13 @@ export default function Contact() {
                   <div className="space-y-2">
                     <Label htmlFor="message" className="text-base font-bold">Üzenet</Label>
                     <Textarea 
-                      id="message" 
+                      id="message"
+                      value={form.message}
+                      onChange={handleChange}
                       placeholder="Írd le a kérdésed, javaslatod..." 
                       rows={6}
                       required 
+                      disabled={loading}
                       className="rounded-xl px-4 py-4 bg-muted/20 border-muted-foreground/20 focus-visible:ring-primary resize-none"
                       data-testid="input-contact-message"
                     />
@@ -196,11 +247,23 @@ export default function Contact() {
                   <Button 
                     type="submit" 
                     size="lg" 
-                    className="w-full rounded-xl py-6 text-lg font-bold bg-foreground text-background hover:bg-primary transition-colors"
+                    disabled={loading}
+                    className="w-full rounded-xl py-6 text-lg font-bold bg-foreground text-background hover:bg-primary transition-colors disabled:opacity-70"
                     data-testid="btn-contact-submit"
                   >
-                    Üzenet Küldése
+                    {loading ? (
+                      <><Loader2 className="w-5 h-5 mr-2 animate-spin" /> Küldés...</>
+                    ) : (
+                      <><Send className="w-5 h-5 mr-2" /> Üzenet Küldése</>
+                    )}
                   </Button>
+
+                  <p className="text-xs text-center text-muted-foreground">
+                    Vagy írj közvetlenül:{" "}
+                    <a href="mailto:kontakt@fagyi.com" className="text-primary hover:underline font-semibold">
+                      kontakt@fagyi.com
+                    </a>
+                  </p>
                 </form>
               </CardContent>
             </Card>

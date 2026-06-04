@@ -7,7 +7,8 @@ import { SEOHead } from "@/components/shared/SEOHead";
 import { AdZone } from "@/components/shared/AdZone";
 import { IceCreamVideoModal } from "@/components/shared/IceCreamVideoModal";
 import { Button } from "@/components/ui/button";
-import { Clock, ChefHat, Users, ArrowLeft, Play, Share2, BookOpen } from "lucide-react";
+import { ShareModal } from "@/components/shared/ShareModal";
+import { Clock, ChefHat, Users, ArrowLeft, Play, BookOpen } from "lucide-react";
 
 export default function RecipeDetail() {
   const { slug } = useParams<{ slug: string }>();
@@ -165,14 +166,7 @@ export default function RecipeDetail() {
                 <div className="font-bold text-foreground">{recipe.category}</div>
               </div>
             </div>
-            <Button
-              variant="outline"
-              className="rounded-full flex items-center gap-2"
-              onClick={() => navigator.share?.({ title: recipe.title, url: window.location.href })}
-              data-testid="btn-share-recipe"
-            >
-              <Share2 className="w-4 h-4" /> Megosztás
-            </Button>
+            <ShareModal title={recipe.title} description={recipe.description} />
           </motion.div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
