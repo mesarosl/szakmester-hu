@@ -39,8 +39,8 @@ export function SEOHead({
       <meta name="geo.region" content="HU" />
       <meta name="geo.country" content="Hungary" />
       <link rel="canonical" href={canonicalUrl} />
-      <link rel="alternate" hreflang="hu" href={canonicalUrl} />
-      <link rel="alternate" hreflang="x-default" href={canonicalUrl} />
+      <link rel="alternate" hrefLang="hu" href={canonicalUrl} />
+      <link rel="alternate" hrefLang="x-default" href={canonicalUrl} />
 
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={description} />
