@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow">
+    
+    <title>Krémes Csoki Fagyi Recept Gép Nélkül | Fagyi.com</title>
+    <meta name="description" content="A tökéletes házi csoki fagyi recept gép nélkül. Mindössze 4 alapanyagból, elképesztően krémes és intenzív csokoládé ízű végeredmény. Próbáld ki!">
+    <link rel="canonical" href="https://fagyi.com">
+
+    <!-- GOOGLE RECEPT STRUKTURÁLT ADAT (SCHEMA.ORG) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Recipe",
+      "name": "Krémes Csoki Fagyi Gép Nélkül",
+      "image": [
+        "https://fagyi.comkepek/kremes-csoki-fagyi-gep-nelkul.jpg"
+      ],
+      "author": {
+        "@type": "Organization",
+        "name": "Fagyi.com"
+      },
+      "datePublished": "2026-06-05",
+      "description": "Mennyei, krémes házi csokoládéfagylalt, amihez nem szükséges fagyigép.",
+      "prepTime": "PT15M",
+      "cookTime": "PT0M",
+      "totalTime": "PT15M",
+      "keywords": "csoki fagyi recept, házi csoki fagyi, fagyi gép nélkül",
+      "recipeYield": "4 adag",
+      "recipeCategory": "Desszert",
+      "recipeCuisine": "Magyar",
+      "recipeIngredient": [
+        "400 ml habtejszín (behűtve)",
+        "1 doboz sűrített tej (kb. 400g)",
+        "50 g cukrozatlan jó minőségű kakaópor",
+        "100 g étcsokoládé (olvasztva)"
+      ]
+    }
+    </script>
+</head>
+<body>
+
+    <article>
+        <h1>Krémes Csoki Fagyi Recept Gép Nélkül</h1>
+        
+        <!-- Mappa és kép név szinkronban a keresőszavakkal -->
+        <img src="kepek/kremes-csoki-fagyi-gep-nelkul.jpg" alt="Házi készítésű krémes csokoládé fagylalt" title="Csoki fagyi gép nélkül">
+        
+        <h2>Hozzávalók a házi csoki fagyizáshoz</h2>
+        <ul>
+            <li>400 ml habtejszín</li>
+            <li>1 doboz sűrített tej</li>
+            <li>50 g kakaópor</li>
+        </ul>
+    </article>
+
+</body>
+</html>
