@@ -1146,6 +1146,126 @@ uri = "file://artifacts/fagyi/public/images/ai/meggyés_amarettós_fagylalt_rece
 type = "image"
 title = "generated_image"
 
+[[generated]]
+id = "B991xobPl9etzVujR1V_L"
+uri = "file://artifacts/fagyi/public/images/ai/tipp_tarolás_doboz_fagyi.com.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "7Lqi3UsvvMEWMjbyKgIve"
+uri = "file://artifacts/fagyi/public/images/ai/tipp_tarolás_folia_fagyi.com.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "NdP21w2i5H7PRX4WZ3Amr"
+uri = "file://artifacts/fagyi/public/images/ai/tipp_prezentacio_gomboc_fagyi.com.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "bKrKsqRNUR7A5zTtBXaBw"
+uri = "file://artifacts/fagyi/public/images/ai/tipp_prezentacio_talalás_fagyi.com.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "Kt8f5qcSFB_Ciex2TCA0z"
+uri = "file://artifacts/fagyi/public/images/ai/tipp_dieta_protein_fagyi.com.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "3hHAmp5jgh1hwiPtJUHlE"
+uri = "file://artifacts/fagyi/public/images/ai/tipp_dieta_cukorhelyettes_fagyi.com.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "c4A-3jIVoNqhLsJ29mSa2"
+uri = "file://artifacts/fagyi/public/images/ai/tipp_technika_adagoló_fagyi.com.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "V0jVcuTEBnVMgjkU5oq0o"
+uri = "file://artifacts/fagyi/public/images/ai/tipp_technika_levegoztes_fagyi.com.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "sGI9iCaLS01MrQdOolFI9"
+uri = "file://artifacts/fagyi/public/images/ai/tipp_prezentacio_diszites_fagyi.com.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "NaokwByCBOcCPb4-Zh8zC"
+uri = "file://artifacts/fagyi/public/images/ai/tipp_alapanyag_pure_fagyi.com.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "WFjhnXveXI2fms-mrv127"
+uri = "file://artifacts/fagyi/public/images/ai/tipp_technika_homero_fagyi.com.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "_ZDOfWXO6GURpKm1H9xj_"
+uri = "file://artifacts/fagyi/public/images/ai/tipp_technika_gep_fagyi.com.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "aGd0_D_XhArNgrPzk4r11"
+uri = "file://artifacts/fagyi/public/images/ai/tipp_gep_nelkul_fagyi.com.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "8rMSwCEM7Xub_sZBt4hux"
+uri = "file://artifacts/fagyi/public/images/ai/tipp_hibakeresés_kristaly_fagyi.com.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "ozbXqXl4XB9tptW6zz3BW"
+uri = "file://artifacts/fagyi/public/images/ai/tipp_hibakeresés_textura_fagyi.com.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "fAQ2PAKUAjS_q-PSLwTlZ"
+uri = "file://artifacts/fagyi/public/images/ai/tipp_alapanyag_gyumolcs_fagyi.com.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "jdN5-kSUqBRyQ3fthVwaW"
+uri = "file://artifacts/fagyi/public/images/ai/tipp_alapanyag_vanilia_fagyi.com.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "2FP8lEmIcW58ZNPX26ybl"
+uri = "file://artifacts/fagyi/public/images/ai/tipp_alapanyag_tejtermek_fagyi.com.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "F5IcDCZIGLqx8bigCg-Y3"
+uri = "file://artifacts/fagyi/public/images/ai/tipp_izesites_fuzszerek_fagyi.com.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "47bVOEnM1O9Y4StUna3K3"
+uri = "file://artifacts/fagyi/public/images/ai/tipp_izesites_extract_fagyi.com.png"
+type = "image"
+title = "generated_image"
+
 [[outputs]]
 id = "ZphrtlTtMIWmmGKOdHA86"
 uri = "file://fagylalt-fagyi-com.zip"
