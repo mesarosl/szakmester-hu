@@ -5,35 +5,35 @@ const IMG = "/images/fagylalt_receptek_jegkrem_fagyi/";
 
 const ENCIKLOPEDIA_SLIDES = [
   {
-    image: `${IMG}aranytolcser_fagyi_luxus_jegkrem_arany_csillogo_tolcser_fagyi.com.png`,
+    image: `${IMG}aranytolcser_fagyi_luxus_jegkrem_arany_csillogo_tolcser_fagyi.com.webp`,
     tag: "Fagylalt Enciklopédia",
     title: "A Fagylalt Teljes Története",
     subtitle: "Kínai császároktól az olasz gelato forradalmon át a 97 milliárd dolláros globális iparig",
     accent: "#d97706",
   },
   {
-    image: `${IMG}gelato_olaszfagylalt_jegkrem_hazikeszitesu_hideg_desszert_fagyi.com.png`,
+    image: `${IMG}gelato_olaszfagylalt_jegkrem_hazikeszitesu_hideg_desszert_fagyi.com.webp`,
     tag: "1565 · Firenze",
     title: "Bernardo Buontalenti — Az első Gelato",
     subtitle: "A Mediciek udvari cukrásza teremtette meg a világ első valódi gelatóját a reneszánsz Firenzében",
     accent: "#16a34a",
   },
   {
-    image: `${IMG}espressogelato_olaszfagyi_jegkremespressobol_kavesgelato_fagyi.com.png`,
+    image: `${IMG}espressogelato_olaszfagyi_jegkremespressobol_kavesgelato_fagyi.com.webp`,
     tag: "Olasz Hagyomány",
     title: "39\u00a0000 Gelateria Olaszországban",
     subtitle: "Alacsonyabb levegő, intenzívebb íz — az olasz gelato millenniumos mestersége és 0 kompromisszum",
     accent: "#1c1917",
   },
   {
-    image: `${IMG}vaniliasfagyi_jegkremvaniliabol_fagyi_hideg_desszert_fagyi.com.png`,
+    image: `${IMG}vaniliasfagyi_jegkremvaniliabol_fagyi_hideg_desszert_fagyi.com.webp`,
     tag: "1843 · Amerika",
     title: "A Fagylaltgép Születése",
     subtitle: "Nancy M. Johnson szabadalma egyszer s mindenkorra forradalmasította az otthoni fagylaltkészítést",
     accent: "#f59e0b",
   },
   {
-    image: `${IMG}hotfudgesundae_fagyi_jegkrem_melegcsoki_sundae_hideg_desszert_fagyi.com.png`,
+    image: `${IMG}hotfudgesundae_fagyi_jegkrem_melegcsoki_sundae_hideg_desszert_fagyi.com.webp`,
     tag: "Ma",
     title: "97 Milliárd Dolláros Ipar",
     subtitle: "Globális piac, helyi ízek — Magyarország 3\u00a0500 fagyizója és 999 házi recept vár rád",
@@ -448,7 +448,7 @@ export default function History() {
               className="block relative aspect-video rounded-2xl overflow-hidden shadow-xl border border-border group"
             >
               <img
-                src="/images/fagylalt_receptek_jegkrem_fagyi/gelato_olaszfagylalt_jegkrem_hazikeszitesu_hideg_desszert_fagyi.com.png"
+                src="/images/fagylalt_receptek_jegkrem_fagyi/gelato_olaszfagylalt_jegkrem_hazikeszitesu_hideg_desszert_fagyi.com.webp"
                 alt="A fagylalt teljes története — videó"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 loading="lazy"
@@ -480,7 +480,7 @@ export default function History() {
             <div className="grid md:grid-cols-2 gap-8 mb-10">
               <div>
                 <img
-                  src="/images/fagylalt_receptek_jegkrem_fagyi/gelato_olaszfagylalt_jegkrem_hazikeszitesu_hideg_desszert_fagyi.com.png"
+                  src="/images/fagylalt_receptek_jegkrem_fagyi/gelato_olaszfagylalt_jegkrem_hazikeszitesu_hideg_desszert_fagyi.com.webp"
                   alt="Kézműves gelato fagyizó vitrin — gombócok sorban"
                   className="w-full h-64 object-cover rounded-2xl shadow-lg"
                   loading="lazy"
@@ -734,15 +734,15 @@ export default function History() {
             <div className="grid md:grid-cols-3 gap-6 mb-8">
               {[
                 {
-                  src: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_prezentacio_gomboc_tipp_elegans_jegkrem_fagyi.com.png",
+                  src: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_prezentacio_gomboc_tipp_elegans_jegkrem_fagyi.com.webp",
                   caption: "Kézműves gelato-gombócok a hagyományos olasz vitrinben",
                 },
                 {
-                  src: "/images/fagylalt_receptek_jegkrem_fagyi/fagylaltkeszites_tipp_adagolo_technika_jegkrem_tanal_fagyi.com.png",
+                  src: "/images/fagylalt_receptek_jegkrem_fagyi/fagylaltkeszites_tipp_adagolo_technika_jegkrem_tanal_fagyi.com.webp",
                   caption: "Fagylalt kanalazás — így adagoltak régen és ma is a kézműves fagyizókban",
                 },
                 {
-                  src: "/images/fagylalt_receptek_jegkrem_fagyi/tolcseres_fagylalt_jegkrem_waffle_hideg_desszert_fagyi.com.png",
+                  src: "/images/fagylalt_receptek_jegkrem_fagyi/tolcseres_fagylalt_jegkrem_waffle_hideg_desszert_fagyi.com.webp",
                   caption: "Tölcséres fagylalt — az 1904-es találmány, amely örökre megváltoztatta az árusítást",
                 },
               ].map((img, i) => (

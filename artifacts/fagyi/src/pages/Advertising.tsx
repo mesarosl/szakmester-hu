@@ -14,35 +14,35 @@ const IMG = "/images/fagylalt_receptek_jegkrem_fagyi/";
 
 const HIRDETES_SLIDES = [
   {
-    image: `${IMG}aranytolcser_fagyi_luxus_jegkrem_arany_csillogo_tolcser_fagyi.com.png`,
+    image: `${IMG}aranytolcser_fagyi_luxus_jegkrem_arany_csillogo_tolcser_fagyi.com.webp`,
     tag: "2026-ban az első hónap INGYEN",
     title: "Hirdessen nálunk!",
     subtitle: "Érje el Magyarország 50\u00a0000+ havi fagylaltrajongóját — prémium megjelenés, megfizethető áron",
     accent: "#d97706",
   },
   {
-    image: `${IMG}espressogelato_olaszfagyi_jegkremespressobol_kavesgelato_fagyi.com.png`,
+    image: `${IMG}espressogelato_olaszfagyi_jegkremespressobol_kavesgelato_fagyi.com.webp`,
     tag: "Forgalom",
     title: "50\u00a0000+ Havi Látogató",
     subtitle: "Magyarország legolvasottabb fagylaltos portálja — a legjobb célzott közönség az édes iparnak",
     accent: "#1c1917",
   },
   {
-    image: `${IMG}hotfudgesundae_fagyi_jegkrem_melegcsoki_sundae_hideg_desszert_fagyi.com.png`,
+    image: `${IMG}hotfudgesundae_fagyi_jegkrem_melegcsoki_sundae_hideg_desszert_fagyi.com.webp`,
     tag: "Megjelenés",
     title: "Banner · PR Cikk · Térkép",
     subtitle: "Háromféle megjelenési csomag — az alap bannertől a komplex prémium csomagig",
     accent: "#b45309",
   },
   {
-    image: `${IMG}gelato_olaszfagylalt_jegkrem_hazikeszitesu_hideg_desszert_fagyi.com.png`,
+    image: `${IMG}gelato_olaszfagylalt_jegkrem_hazikeszitesu_hideg_desszert_fagyi.com.webp`,
     tag: "Ajánlat",
     title: "Az Első Hónap Teljesen INGYEN",
     subtitle: "2026-ban indulóknak — szerződés és pótdíj nélkül. Indítsa el ma, kockázat nélkül!",
     accent: "#16a34a",
   },
   {
-    image: `${IMG}vaniliasfagyi_jegkremvaniliabol_fagyi_hideg_desszert_fagyi.com.png`,
+    image: `${IMG}vaniliasfagyi_jegkremvaniliabol_fagyi_hideg_desszert_fagyi.com.webp`,
     tag: "Riport",
     title: "Heti Statisztikák, Átláthatóan",
     subtitle: "Kattintásszám, megjelenések, heti és havi riportok — mindig tudja, mit kap a pénzéért",

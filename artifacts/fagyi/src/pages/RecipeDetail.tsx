@@ -103,6 +103,8 @@ export default function RecipeDetail() {
           <img
             src={getRecipeImage(recipe)}
             alt={recipe.title}
+            loading="eager"
+            fetchPriority="high"
             className="w-full h-full object-cover opacity-80"
             width={1280}
             height={640}
@@ -201,6 +203,7 @@ export default function RecipeDetail() {
                     <img
                       src={getRecipeImage(recipe)}
                       alt={recipe.title}
+                      loading="lazy"
                       className="absolute inset-0 w-full h-full object-cover"
                     />
                     {/* Play overlay */}

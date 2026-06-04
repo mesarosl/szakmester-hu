@@ -9,35 +9,35 @@ const IMG = "/images/fagylalt_receptek_jegkrem_fagyi/";
 
 const IZVILAG_SLIDES = [
   {
-    image: `${IMG}vaniliasfagyi_jegkremvaniliabol_fagyi_hideg_desszert_fagyi.com.png`,
+    image: `${IMG}vaniliasfagyi_jegkremvaniliabol_fagyi_hideg_desszert_fagyi.com.webp`,
     tag: "Kalauz",
     title: "Az Ízek Világa",
     subtitle: "Ismerd meg a legkedveltebb fagylalt ízeket — eredetüktől az ideális párosításokig",
     accent: "#f59e0b",
   },
   {
-    image: `${IMG}csokoladefagyi_jegkremcsokoladebol_fagyi_hideg_desszert_fagyi.com.png`,
+    image: `${IMG}csokoladefagyi_jegkremcsokoladebol_fagyi_hideg_desszert_fagyi.com.webp`,
     tag: "Csokoládé",
     title: "Az Örök Klasszikus",
     subtitle: "Belga étcsokoládétól a fehér csokiig — minden formában csodálatos és utánozhatatlan",
     accent: "#92400e",
   },
   {
-    image: `${IMG}epresfagyi_jegkremeperbol_fagyi_hideg_desszert_fagyi.com.png`,
+    image: `${IMG}epresfagyi_jegkremeperbol_fagyi_hideg_desszert_fagyi.com.webp`,
     tag: "Eper",
     title: "A Nyár Legigazibb Íze",
     subtitle: "Édes, savas, friss — nyáron leszedett magyar eperből a legjobb. Gyümölcsös tökéletesség",
     accent: "#f43f5e",
   },
   {
-    image: `${IMG}gelato_olaszfagylalt_jegkrem_hazikeszitesu_hideg_desszert_fagyi.com.png`,
+    image: `${IMG}gelato_olaszfagylalt_jegkrem_hazikeszitesu_hideg_desszert_fagyi.com.webp`,
     tag: "Gelato",
     title: "Szicíliai Mesterség",
     subtitle: "Valódi Bronte-pisztáciával, kézzel — az olasz gelato 500 éves hagyománya vár rád",
     accent: "#16a34a",
   },
   {
-    image: `${IMG}malnasfagyi_jegkremmalnabol_fagyi_hideg_desszert_fagyi.com.png`,
+    image: `${IMG}malnasfagyi_jegkremmalnabol_fagyi_hideg_desszert_fagyi.com.webp`,
     tag: "Bogyósok",
     title: "Erdő Gyümölcsei",
     subtitle: "Málna, szeder, áfonya — a természet legjobb nyáriízei fagylaltban is páratlanok",
@@ -49,7 +49,7 @@ const flavors = [
   {
     name: "Vanília",
     emoji: "🍦",
-    image: "/images/fagylalt_receptek_jegkrem_fagyi/vaniliaiz_fagylalt_jegkrem_bourbon_hideg_desszert_fagyi.com.png",
+    image: "/images/fagylalt_receptek_jegkrem_fagyi/vaniliaiz_fagylalt_jegkrem_bourbon_hideg_desszert_fagyi.com.webp",
     searchQuery: "vanília",
     description: "A fagylalt anyja. Bourbon vanília, crème brûlée, vajas karamell jegyek.",
     pairings: ["Csokoládé szósz", "Friss eper", "Pirított mogyoró"],
@@ -62,7 +62,7 @@ const flavors = [
   {
     name: "Csokoládé",
     emoji: "🍫",
-    image: "/images/fagylalt_receptek_jegkrem_fagyi/csokoladeiz_fagylalt_jegkrem_etcsokolade_hideg_desszert_fagyi.com.png",
+    image: "/images/fagylalt_receptek_jegkrem_fagyi/csokoladeiz_fagylalt_jegkrem_etcsokolade_hideg_desszert_fagyi.com.webp",
     searchQuery: "csokoládé",
     description: "Belga étcsokoládétól a fehér csokiig — a csokoládé minden formában csodálatos.",
     pairings: ["Pirított mandula", "Málna", "Sós karamell"],
@@ -75,7 +75,7 @@ const flavors = [
   {
     name: "Eper",
     emoji: "🍓",
-    image: "/images/fagylalt_receptek_jegkrem_fagyi/eperiz_fagylalt_jegkrem_friss_eper_hideg_desszert_fagyi.com.png",
+    image: "/images/fagylalt_receptek_jegkrem_fagyi/eperiz_fagylalt_jegkrem_friss_eper_hideg_desszert_fagyi.com.webp",
     searchQuery: "eper",
     description: "Édes, savas és friss. Nyáron leszedett friss eperből a legjobb.",
     pairings: ["Fehér csokoládé", "Tejszínhab", "Bazsalikom"],
@@ -88,7 +88,7 @@ const flavors = [
   {
     name: "Pisztácia",
     emoji: "🌿",
-    image: "/images/fagylalt_receptek_jegkrem_fagyi/pisztaciaiz_fagylalt_jegkrem_olasz_hideg_desszert_fagyi.com.png",
+    image: "/images/fagylalt_receptek_jegkrem_fagyi/pisztaciaiz_fagylalt_jegkrem_olasz_hideg_desszert_fagyi.com.webp",
     searchQuery: "pisztácia",
     description: "Szicíliai módra — valódi Bronte-pisztáciával. Sós, diós és zseniálisan zöld.",
     pairings: ["Rózsa", "Fehér csokoládé", "Sáfrány"],
@@ -101,7 +101,7 @@ const flavors = [
   {
     name: "Citrom",
     emoji: "🍋",
-    image: "/images/fagylalt_receptek_jegkrem_fagyi/citromiz_fagylalt_jegkrem_citrusos_frissito_hideg_desszert_fagyi.com.png",
+    image: "/images/fagylalt_receptek_jegkrem_fagyi/citromiz_fagylalt_jegkrem_citrusos_frissito_hideg_desszert_fagyi.com.webp",
     searchQuery: "citrom",
     description: "Intenzíven savas, frissítő szicíliai granita vagy krémes lemon curd fagylalt.",
     pairings: ["Levendula", "Menta", "Mézeskalács"],
@@ -114,7 +114,7 @@ const flavors = [
   {
     name: "Málna",
     emoji: "🫐",
-    image: "/images/fagylalt_receptek_jegkrem_fagyi/malnaiz_fagylalt_jegkrem_bogyos_hideg_desszert_fagyi.com.png",
+    image: "/images/fagylalt_receptek_jegkrem_fagyi/malnaiz_fagylalt_jegkrem_bogyos_hideg_desszert_fagyi.com.webp",
     searchQuery: "málna",
     description: "Savas, élénkpiros, antioxidáns-bomba. Friss vagy mélyhűtött, mindig kiváló.",
     pairings: ["Fehér csokoládé", "Rózsa", "Menta"],
@@ -127,7 +127,7 @@ const flavors = [
   {
     name: "Karamell",
     emoji: "🍬",
-    image: "/images/fagylalt_receptek_jegkrem_fagyi/karamelliz_fagylalt_jegkrem_karamellos_hideg_desszert_fagyi.com.png",
+    image: "/images/fagylalt_receptek_jegkrem_fagyi/karamelliz_fagylalt_jegkrem_karamellos_hideg_desszert_fagyi.com.webp",
     searchQuery: "karamell",
     description: "Sós karamell, barna cukros karamell vagy égett karamell — mindegyik isteni.",
     pairings: ["Sós mogyoró", "Vajaskeksz", "Vanília"],
@@ -140,7 +140,7 @@ const flavors = [
   {
     name: "Kókusz",
     emoji: "🥥",
-    image: "/images/fagylalt_receptek_jegkrem_fagyi/kokusziz_fagylalt_jegkrem_tropikus_hideg_desszert_fagyi.com.png",
+    image: "/images/fagylalt_receptek_jegkrem_fagyi/kokusziz_fagylalt_jegkrem_tropikus_hideg_desszert_fagyi.com.webp",
     searchQuery: "kókusz",
     description: "Trópusi álom — vegánok és tejérzékenyek első választása. Gazdag és krémes.",
     pairings: ["Mangó", "Lime", "Passiógyümölcs"],
@@ -153,7 +153,7 @@ const flavors = [
   {
     name: "Mangó",
     emoji: "🥭",
-    image: "/images/fagylalt_receptek_jegkrem_fagyi/mangoiz_fagylalt_jegkrem_tropikus_hideg_desszert_fagyi.com.png",
+    image: "/images/fagylalt_receptek_jegkrem_fagyi/mangoiz_fagylalt_jegkrem_tropikus_hideg_desszert_fagyi.com.webp",
     searchQuery: "mangó",
     description: "Alfonsó mangóból a legjobb. Édes, selymes és tropikusan frissítő.",
     pairings: ["Kókusz", "Lime", "Chili"],
@@ -166,7 +166,7 @@ const flavors = [
   {
     name: "Tiramisu",
     emoji: "☕",
-    image: "/images/fagylalt_receptek_jegkrem_fagyi/tiramisuiz_fagylalt_jegkrem_olasz_hideg_desszert_fagyi.com.png",
+    image: "/images/fagylalt_receptek_jegkrem_fagyi/tiramisuiz_fagylalt_jegkrem_olasz_hideg_desszert_fagyi.com.webp",
     searchQuery: "tiramisu",
     description: "Mascarpone, erős kávé, Kahlúa és savoiardi — az olasz desszert jeges változata.",
     pairings: ["Kakaó", "Amaretto", "Dió"],
@@ -179,7 +179,7 @@ const flavors = [
   {
     name: "Matcha",
     emoji: "🍵",
-    image: "/images/fagylalt_receptek_jegkrem_fagyi/matchaiz_fagylalt_jegkrem_japan_zoldtea_hideg_desszert_fagyi.com.png",
+    image: "/images/fagylalt_receptek_jegkrem_fagyi/matchaiz_fagylalt_jegkrem_japan_zoldtea_hideg_desszert_fagyi.com.webp",
     searchQuery: "matcha",
     description: "Japán ceremonial matcha — keserű-édes, intenzíven zöld és tele egészséges anyagokkal.",
     pairings: ["Fehér csokoládé", "Málna", "Szezám"],
@@ -192,7 +192,7 @@ const flavors = [
   {
     name: "Levendula",
     emoji: "💜",
-    image: "/images/fagylalt_receptek_jegkrem_fagyi/levendulaiz_fagylalt_jegkrem_provence_hideg_desszert_fagyi.com.png",
+    image: "/images/fagylalt_receptek_jegkrem_fagyi/levendulaiz_fagylalt_jegkrem_provence_hideg_desszert_fagyi.com.webp",
     searchQuery: "levendula",
     description: "Provence-i levendulával — virágos, enyhe és kielégítően elegáns.",
     pairings: ["Méz", "Citrom", "Eper"],

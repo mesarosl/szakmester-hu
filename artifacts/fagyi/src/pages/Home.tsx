@@ -25,7 +25,7 @@ const SLIDE_DURATION = 7000;
 const HERO_SLIDES = [
   {
     type: "image" as const,
-    image: "/images/hero-eper-waffle-tolcser.png",
+    image: "/images/hero-eper-waffle-tolcser.webp",
     title: "A nyár íze",
     subtitle: "Friss epres fagylalt ropogós waffle tölcsérben — 4 hozzávaló, végtelen öröm",
     cta: "Recept megtekintése",
@@ -36,7 +36,7 @@ const HERO_SLIDES = [
   },
   {
     type: "video" as const,
-    image: "/images/fagylalt_receptek_jegkrem_fagyi/vaniliasfagyi_jegkremvaniliabol_fagyi_hideg_desszert_fagyi.com.png",
+    image: "/images/fagylalt_receptek_jegkrem_fagyi/vaniliasfagyi_jegkremvaniliabol_fagyi_hideg_desszert_fagyi.com.webp",
     title: "Krémes tökéletesség",
     subtitle: "Bourbon vanília · tojássárgája · tejszín — ez a klasszikus crème anglaise fagylalt titka",
     cta: "Videós recept",
@@ -47,7 +47,7 @@ const HERO_SLIDES = [
   },
   {
     type: "image" as const,
-    image: "/images/fagylalt_receptek_jegkrem_fagyi/gelato_olaszfagylalt_jegkrem_hazikeszitesu_hideg_desszert_fagyi.com.png",
+    image: "/images/fagylalt_receptek_jegkrem_fagyi/gelato_olaszfagylalt_jegkrem_hazikeszitesu_hideg_desszert_fagyi.com.webp",
     title: "Szicíliai pisztácia",
     subtitle: "Eredeti bronte pisztáciából, sóval és olívaolajjal — az igazi olasz gelato",
     cta: "Gelato receptek",
@@ -58,7 +58,7 @@ const HERO_SLIDES = [
   },
   {
     type: "video" as const,
-    image: "/images/fagylalt_receptek_jegkrem_fagyi/csokoladefagyi_jegkremcsokoladebol_fagyi_hideg_desszert_fagyi.com.png",
+    image: "/images/fagylalt_receptek_jegkrem_fagyi/csokoladefagyi_jegkremcsokoladebol_fagyi_hideg_desszert_fagyi.com.webp",
     title: "Csokis szenvedély",
     subtitle: "Valrhona étcsokoládé · espresso · tengeri só — az igazi csokifüggőknek",
     cta: "Videós recept",
@@ -69,7 +69,7 @@ const HERO_SLIDES = [
   },
   {
     type: "image" as const,
-    image: "/images/fagylalt_receptek_jegkrem_fagyi/malnasfagyi_jegkremmalnabol_fagyi_hideg_desszert_fagyi.com.png",
+    image: "/images/fagylalt_receptek_jegkrem_fagyi/malnasfagyi_jegkremmalnabol_fagyi_hideg_desszert_fagyi.com.webp",
     title: "Bogyós nyárköszöntő",
     subtitle: "Friss málnából gép nélkül is elkészíthető — gyors, krémes, ellenállhatatlan",
     cta: "Gép nélküli receptek",
@@ -80,7 +80,7 @@ const HERO_SLIDES = [
   },
   {
     type: "video" as const,
-    image: "/images/fagylalt_receptek_jegkrem_fagyi/hotfudgesundae_fagyi_jegkrem_melegcsoki_sundae_hideg_desszert_fagyi.com.png",
+    image: "/images/fagylalt_receptek_jegkrem_fagyi/hotfudgesundae_fagyi_jegkrem_melegcsoki_sundae_hideg_desszert_fagyi.com.webp",
     title: "Retró sundae csoda",
     subtitle: "Meleg fudge szósz · tejszínhab · pirított mogyoró — egy gombócon minden egybe ér",
     cta: "Sundae receptek",
@@ -91,7 +91,7 @@ const HERO_SLIDES = [
   },
   {
     type: "image" as const,
-    image: "/images/fagylalt_receptek_jegkrem_fagyi/aranytolcser_fagyi_luxus_jegkrem_arany_csillogo_tolcser_fagyi.com.png",
+    image: "/images/fagylalt_receptek_jegkrem_fagyi/aranytolcser_fagyi_luxus_jegkrem_arany_csillogo_tolcser_fagyi.com.webp",
     title: "Arany tölcséres álom",
     subtitle: "Prémium ehető arany · szürke waffle · csillogó gombóc — mert te megérdemled",
     cta: "Prémium receptek",
@@ -102,7 +102,7 @@ const HERO_SLIDES = [
   },
   {
     type: "video" as const,
-    image: "/images/fagylalt_receptek_jegkrem_fagyi/espressogelato_olaszfagyi_jegkremespressobol_kavesgelato_fagyi.com.png",
+    image: "/images/fagylalt_receptek_jegkrem_fagyi/espressogelato_olaszfagyi_jegkremespressobol_kavesgelato_fagyi.com.webp",
     title: "Kávés reggeli csoda",
     subtitle: "Ceremonial espresso · mascarpone · barnacukor — egy kanálban az egész Olaszország",
     cta: "Videós recept",
@@ -476,7 +476,7 @@ export default function Home() {
                 <Link href={`/receptek/${recipe.slug}`} className="block h-full" data-testid={`btn-recipe-${recipe.id}`}>
                   <Card className="overflow-hidden border-0 shadow-lg group hover:shadow-xl transition-all duration-300 rounded-3xl bg-white h-full cursor-pointer">
                     <div className="h-64 overflow-hidden relative">
-                      <img src={getRecipeImage(recipe)} alt={recipe.title} className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" />
+                      <img src={getRecipeImage(recipe)} alt={recipe.title} loading="lazy" className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" />
                       <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold text-primary">
                         {recipe.difficulty}
                       </div>
@@ -519,7 +519,7 @@ export default function Home() {
                 <Link href={`/receptek/${recipe.slug}`} className="block h-full" data-testid={`btn-recipe-${recipe.id}`}>
                   <Card className="overflow-hidden border-0 shadow-lg group hover:shadow-xl transition-all duration-300 rounded-3xl bg-white h-full cursor-pointer">
                     <div className="h-64 overflow-hidden relative">
-                      <img src={getRecipeImage(recipe)} alt={recipe.title} className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" />
+                      <img src={getRecipeImage(recipe)} alt={recipe.title} loading="lazy" className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" />
                       <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold text-primary">
                         {recipe.difficulty}
                       </div>
@@ -591,14 +591,14 @@ export default function Home() {
 
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {[
-                { name: "Vanília",   emoji: "🍦", image: "/images/fagylalt_receptek_jegkrem_fagyi/vaniliaiz_fagylalt_jegkrem_bourbon_hideg_desszert_fagyi.com.png",   q: "vanília",   accent: "from-amber-500/70 to-yellow-700/70" },
-                { name: "Csokoládé",emoji: "🍫", image: "/images/fagylalt_receptek_jegkrem_fagyi/csokoladeiz_fagylalt_jegkrem_etcsokolade_hideg_desszert_fagyi.com.png", q: "csokoládé",  accent: "from-amber-900/80 to-stone-800/80" },
-                { name: "Eper",      emoji: "🍓", image: "/images/fagylalt_receptek_jegkrem_fagyi/eperiz_fagylalt_jegkrem_friss_eper_hideg_desszert_fagyi.com.png",      q: "eper",       accent: "from-rose-500/70 to-red-700/70" },
-                { name: "Pisztácia", emoji: "🌿", image: "/images/fagylalt_receptek_jegkrem_fagyi/pisztaciaiz_fagylalt_jegkrem_olasz_hideg_desszert_fagyi.com.png", q: "pisztácia",  accent: "from-green-600/70 to-emerald-800/70" },
-                { name: "Citrom",    emoji: "🍋", image: "/images/fagylalt_receptek_jegkrem_fagyi/citromiz_fagylalt_jegkrem_citrusos_frissito_hideg_desszert_fagyi.com.png",    q: "citrom",     accent: "from-yellow-400/70 to-lime-600/70" },
-                { name: "Málna",     emoji: "🫐", image: "/images/fagylalt_receptek_jegkrem_fagyi/malnaiz_fagylalt_jegkrem_bogyos_hideg_desszert_fagyi.com.png",     q: "málna",      accent: "from-fuchsia-500/70 to-rose-700/70" },
-                { name: "Karamell",  emoji: "🍬", image: "/images/fagylalt_receptek_jegkrem_fagyi/karamelliz_fagylalt_jegkrem_karamellos_hideg_desszert_fagyi.com.png",  q: "karamell",   accent: "from-orange-500/70 to-amber-700/70" },
-                { name: "Kókusz",    emoji: "🥥", image: "/images/fagylalt_receptek_jegkrem_fagyi/kokusziz_fagylalt_jegkrem_tropikus_hideg_desszert_fagyi.com.png",    q: "kókusz",     accent: "from-cyan-400/70 to-sky-600/70" },
+                { name: "Vanília",   emoji: "🍦", image: "/images/fagylalt_receptek_jegkrem_fagyi/vaniliaiz_fagylalt_jegkrem_bourbon_hideg_desszert_fagyi.com.webp",   q: "vanília",   accent: "from-amber-500/70 to-yellow-700/70" },
+                { name: "Csokoládé",emoji: "🍫", image: "/images/fagylalt_receptek_jegkrem_fagyi/csokoladeiz_fagylalt_jegkrem_etcsokolade_hideg_desszert_fagyi.com.webp", q: "csokoládé",  accent: "from-amber-900/80 to-stone-800/80" },
+                { name: "Eper",      emoji: "🍓", image: "/images/fagylalt_receptek_jegkrem_fagyi/eperiz_fagylalt_jegkrem_friss_eper_hideg_desszert_fagyi.com.webp",      q: "eper",       accent: "from-rose-500/70 to-red-700/70" },
+                { name: "Pisztácia", emoji: "🌿", image: "/images/fagylalt_receptek_jegkrem_fagyi/pisztaciaiz_fagylalt_jegkrem_olasz_hideg_desszert_fagyi.com.webp", q: "pisztácia",  accent: "from-green-600/70 to-emerald-800/70" },
+                { name: "Citrom",    emoji: "🍋", image: "/images/fagylalt_receptek_jegkrem_fagyi/citromiz_fagylalt_jegkrem_citrusos_frissito_hideg_desszert_fagyi.com.webp",    q: "citrom",     accent: "from-yellow-400/70 to-lime-600/70" },
+                { name: "Málna",     emoji: "🫐", image: "/images/fagylalt_receptek_jegkrem_fagyi/malnaiz_fagylalt_jegkrem_bogyos_hideg_desszert_fagyi.com.webp",     q: "málna",      accent: "from-fuchsia-500/70 to-rose-700/70" },
+                { name: "Karamell",  emoji: "🍬", image: "/images/fagylalt_receptek_jegkrem_fagyi/karamelliz_fagylalt_jegkrem_karamellos_hideg_desszert_fagyi.com.webp",  q: "karamell",   accent: "from-orange-500/70 to-amber-700/70" },
+                { name: "Kókusz",    emoji: "🥥", image: "/images/fagylalt_receptek_jegkrem_fagyi/kokusziz_fagylalt_jegkrem_tropikus_hideg_desszert_fagyi.com.webp",    q: "kókusz",     accent: "from-cyan-400/70 to-sky-600/70" },
               ].map((flavor, i) => (
                 <motion.div
                   key={flavor.name}

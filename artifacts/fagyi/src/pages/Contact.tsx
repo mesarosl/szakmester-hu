@@ -14,35 +14,35 @@ const IMG = "/images/fagylalt_receptek_jegkrem_fagyi/";
 
 const KONTAKT_SLIDES = [
   {
-    image: `${IMG}vaniliasfagyi_jegkremvaniliabol_fagyi_hideg_desszert_fagyi.com.png`,
+    image: `${IMG}vaniliasfagyi_jegkremvaniliabol_fagyi_hideg_desszert_fagyi.com.webp`,
     tag: "Kapcsolat",
     title: "Lépj velünk Kapcsolatba",
     subtitle: "Kérdésed van? Javaslatod? Kedvenc fagyizódat ajánlanád? Írj nekünk bármikor!",
     accent: "#f59e0b",
   },
   {
-    image: `${IMG}epresfagyi_jegkremeperbol_fagyi_hideg_desszert_fagyi.com.png`,
+    image: `${IMG}epresfagyi_jegkremeperbol_fagyi_hideg_desszert_fagyi.com.webp`,
     tag: "Email",
     title: "kontakt@fagyi.com",
     subtitle: "Jellemzően 24 órán belül válaszolunk — hétvégén legkésőbb hétfőn",
     accent: "#f43f5e",
   },
   {
-    image: `${IMG}gelato_olaszfagylalt_jegkrem_hazikeszitesu_hideg_desszert_fagyi.com.png`,
+    image: `${IMG}gelato_olaszfagylalt_jegkrem_hazikeszitesu_hideg_desszert_fagyi.com.webp`,
     tag: "Ajánlj Fagyizót!",
     title: "Ismersz Egy Remek Helyet?",
     subtitle: "Oszd meg velünk a kedvenc fagyizódat — felvesszük a listára és kiemeljük az oldalon",
     accent: "#16a34a",
   },
   {
-    image: `${IMG}csokoladefagyi_jegkremcsokoladebol_fagyi_hideg_desszert_fagyi.com.png`,
+    image: `${IMG}csokoladefagyi_jegkremcsokoladebol_fagyi_hideg_desszert_fagyi.com.webp`,
     tag: "Visszajelzés",
     title: "Hibát Találtál?",
     subtitle: "A receptjeinkben vagy az oldal tartalmában — szólj nekünk, gyorsan javítjuk!",
     accent: "#92400e",
   },
   {
-    image: `${IMG}malnasfagyi_jegkremmalnabol_fagyi_hideg_desszert_fagyi.com.png`,
+    image: `${IMG}malnasfagyi_jegkremmalnabol_fagyi_hideg_desszert_fagyi.com.webp`,
     tag: "Hirdetés",
     title: "Hirdetési Érdeklődés?",
     subtitle: "A Hirdessen nálunk! oldalon részletes csomagokat és az első INGYENES hónapot találod",

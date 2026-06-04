@@ -6,25 +6,25 @@ const PARTNERS: { name: string; href: string; img: string; tagline: string }[] =
   {
     name: "Magyar Fagylalt Szövetség",
     href: "https://fagylaltszovetseg.hu",
-    img: "/images/fagylalt_receptek_jegkrem_fagyi/gelato_olaszfagylalt_jegkrem_hazikeszitesu_hideg_desszert_fagyi.com.png",
+    img: "/images/fagylalt_receptek_jegkrem_fagyi/gelato_olaszfagylalt_jegkrem_hazikeszitesu_hideg_desszert_fagyi.com.webp",
     tagline: "Szakmai szövetség",
   },
   {
     name: "Édes Magyarország",
     href: "https://edesmagyarorszag.hu",
-    img: "/images/fagylalt_receptek_jegkrem_fagyi/vanilia_fagylalt_hazikeszitesu_kremfagylalt_klasszikus_fagyi.com.png",
+    img: "/images/fagylalt_receptek_jegkrem_fagyi/vanilia_fagylalt_hazikeszitesu_kremfagylalt_klasszikus_fagyi.com.webp",
     tagline: "Édesipar portál",
   },
   {
     name: "Gasztro Magazin",
     href: "https://gaztronomag.hu",
-    img: "/images/fagylalt_receptek_jegkrem_fagyi/csokolade_fagylalt_fekete_csoki_intenziv_krem_fagyi.com.png",
+    img: "/images/fagylalt_receptek_jegkrem_fagyi/csokolade_fagylalt_fekete_csoki_intenziv_krem_fagyi.com.webp",
     tagline: "Gasztronómia & recept",
   },
   {
     name: "Cukrász Céh",
     href: "https://cukraszceh.hu",
-    img: "/images/fagylalt_receptek_jegkrem_fagyi/mango_sorbet_tropic_gyumolcs_hideg_desszert_fagyi.com.png",
+    img: "/images/fagylalt_receptek_jegkrem_fagyi/mango_sorbet_tropic_gyumolcs_hideg_desszert_fagyi.com.webp",
     tagline: "Magyar cukrász hagyomány",
   },
 ];

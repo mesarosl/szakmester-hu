@@ -10,35 +10,35 @@ const IMG = "/images/fagylalt_receptek_jegkrem_fagyi/";
 
 const UZLETEK_SLIDES = [
   {
-    image: `${IMG}gelato_olaszfagylalt_jegkrem_hazikeszitesu_hideg_desszert_fagyi.com.png`,
+    image: `${IMG}gelato_olaszfagylalt_jegkrem_hazikeszitesu_hideg_desszert_fagyi.com.webp`,
     tag: "Fagyizó Kalauz",
     title: "Fagyizók & Cukrászdák",
     subtitle: "Fedezd fel Magyarország legkedveltebb fagyizóit — értékelésekkel, nyitvatartással és elérhetőségekkel",
     accent: "#16a34a",
   },
   {
-    image: `${IMG}epresfagyi_jegkremeperbol_fagyi_hideg_desszert_fagyi.com.png`,
+    image: `${IMG}epresfagyi_jegkremeperbol_fagyi_hideg_desszert_fagyi.com.webp`,
     tag: "Budapest",
     title: "Prémium Gelateriák",
     subtitle: "A főváros legfinomabb kézműves fagyizói — ahol minőség és szenvedély találkozik",
     accent: "#f43f5e",
   },
   {
-    image: `${IMG}hotfudgesundae_fagyi_jegkrem_melegcsoki_sundae_hideg_desszert_fagyi.com.png`,
+    image: `${IMG}hotfudgesundae_fagyi_jegkrem_melegcsoki_sundae_hideg_desszert_fagyi.com.webp`,
     tag: "Vidék",
     title: "Balatontól Debrecenig",
     subtitle: "A nyár elmaradhatatlan rituáléja: tölcséres fagyi friss vízparton vagy a főtéren",
     accent: "#b45309",
   },
   {
-    image: `${IMG}aranytolcser_fagyi_luxus_jegkrem_arany_csillogo_tolcser_fagyi.com.png`,
+    image: `${IMG}aranytolcser_fagyi_luxus_jegkrem_arany_csillogo_tolcser_fagyi.com.webp`,
     tag: "Prémium",
     title: "Kézműves Mesterek",
     subtitle: "Ahol a minőség nem kompromisszum — 6 kiemelt helyszín az ország legjobbjai közül",
     accent: "#d97706",
   },
   {
-    image: `${IMG}malnasfagyi_jegkremmalnabol_fagyi_hideg_desszert_fagyi.com.png`,
+    image: `${IMG}malnasfagyi_jegkremmalnabol_fagyi_hideg_desszert_fagyi.com.webp`,
     tag: "Keress!",
     title: "Találd meg a Legközelebbit",
     subtitle: "Térképes listánkkal könnyedén megtalálod a hozzád legközelebb eső hűsítő pontokat",
@@ -118,7 +118,7 @@ export default function Stores() {
                   className="bg-white rounded-3xl p-6 shadow-sm hover:shadow-lg transition-shadow border border-border flex flex-col sm:flex-row gap-6"
                 >
                   <div className="w-full sm:w-48 h-48 sm:h-auto rounded-2xl overflow-hidden flex-shrink-0 relative">
-                    <img src={store.image} alt={store.name} className="w-full h-full object-cover" />
+                    <img src={store.image} alt={store.name} loading="lazy" className="w-full h-full object-cover" />
                     <div className="absolute top-2 left-2 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-lg text-xs font-bold shadow-sm">
                       {store.city}
                     </div>
