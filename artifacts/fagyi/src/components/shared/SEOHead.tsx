@@ -9,6 +9,7 @@ interface SEOHeadProps {
   ogType?: string;
   canonical?: string;
   jsonLd?: object;
+  noindex?: boolean;
 }
 
 export function SEOHead({
@@ -20,12 +21,16 @@ export function SEOHead({
   ogType = "website",
   canonical,
   jsonLd,
+  noindex = false,
 }: SEOHeadProps) {
   const fullTitle = title.includes("fagyi.com") ? title : `${title} | fagyi.com`;
   const siteUrl = "https://fagyi.com";
   const canonicalUrl = canonical ? `${siteUrl}${canonical}` : siteUrl;
   const resolvedOgImage = ogImage.startsWith("http") ? ogImage : `${siteUrl}${ogImage}`;
   const resolvedOgImageAlt = ogImageAlt ?? fullTitle;
+  const robotsContent = noindex
+    ? "noindex, follow"
+    : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
 
   return (
     <Helmet>
@@ -33,9 +38,11 @@ export function SEOHead({
       <title>{fullTitle}</title>
       <meta name="description" content={description} />
       {keywords && <meta name="keywords" content={keywords} />}
-      <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+      <meta name="robots" content={robotsContent} />
       <meta http-equiv="content-language" content="hu" />
       <meta name="language" content="Hungarian" />
+      <meta name="author" content="fagyi.com" />
+      <meta name="copyright" content="fagyi.com" />
       <meta name="geo.region" content="HU" />
       <meta name="geo.placename" content="Budapest" />
       <meta name="geo.country" content="Hungary" />

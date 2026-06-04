@@ -1,0 +1,13 @@
+{
+  "name": "fagyi.com – Magyarország Fagylalt Portálja",
+  "short_name": "fagyi.com",
+  "description": "999 házi fagylalt recept, fagyizók és tippek",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#fff8f0",
+  "theme_color": "#e11d6a",
+  "lang": "hu",
+  "icons": [
+    { "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any" }
+  ]
+}

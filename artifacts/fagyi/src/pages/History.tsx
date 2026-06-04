@@ -482,8 +482,10 @@ export default function History() {
                 <img
                   src="/images/fagylalt_receptek_jegkrem_fagyi/gelato_olaszfagylalt_jegkrem_hazikeszitesu_hideg_desszert_fagyi.com.webp"
                   alt="Kézműves gelato fagyizó vitrin — gombócok sorban"
-                  className="w-full h-64 object-cover rounded-2xl shadow-lg"
                   loading="lazy"
+                  width={600}
+                  height={256}
+                  className="w-full h-64 object-cover rounded-2xl shadow-lg"
                 />
               </div>
               <div className="flex flex-col justify-center">
@@ -750,8 +752,10 @@ export default function History() {
                   <img
                     src={img.src}
                     alt={img.caption}
-                    className="w-full h-52 object-cover"
                     loading="lazy"
+                    width={400}
+                    height={208}
+                    className="w-full h-52 object-cover"
                   />
                   <div className="bg-white p-3 border-t border-border">
                     <p className="text-xs text-muted-foreground">{img.caption}</p>

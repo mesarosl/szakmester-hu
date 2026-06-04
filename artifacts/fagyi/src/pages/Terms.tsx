@@ -9,6 +9,7 @@ export default function Terms() {
         title="Felhasználási feltételek | fagyi.com"
         description="A fagyi.com felhasználási feltételei — szerzői jogok, tartalom védelme, tiltott felhasználás, irányadó jog."
         canonical="/felhasznalasi-feltetelek"
+        noindex={true}
       />
       <div className="min-h-screen bg-background">
         <div className="bg-gradient-to-br from-primary/10 via-background to-background py-20 border-b border-border">

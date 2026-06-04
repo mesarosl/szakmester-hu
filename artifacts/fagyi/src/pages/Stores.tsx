@@ -118,7 +118,7 @@ export default function Stores() {
                   className="bg-white rounded-3xl p-6 shadow-sm hover:shadow-lg transition-shadow border border-border flex flex-col sm:flex-row gap-6"
                 >
                   <div className="w-full sm:w-48 h-48 sm:h-auto rounded-2xl overflow-hidden flex-shrink-0 relative">
-                    <img src={store.image} alt={store.name} loading="lazy" className="w-full h-full object-cover" />
+                    <img src={store.image} alt={store.name} loading="lazy" width={192} height={192} className="w-full h-full object-cover" />
                     <div className="absolute top-2 left-2 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-lg text-xs font-bold shadow-sm">
                       {store.city}
                     </div>

@@ -476,7 +476,7 @@ export default function Home() {
                 <Link href={`/receptek/${recipe.slug}`} className="block h-full" data-testid={`btn-recipe-${recipe.id}`}>
                   <Card className="overflow-hidden border-0 shadow-lg group hover:shadow-xl transition-all duration-300 rounded-3xl bg-white h-full cursor-pointer">
                     <div className="h-64 overflow-hidden relative">
-                      <img src={getRecipeImage(recipe)} alt={recipe.title} loading="lazy" className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" />
+                      <img src={getRecipeImage(recipe)} alt={recipe.title} loading="lazy" width={400} height={256} className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" />
                       <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold text-primary">
                         {recipe.difficulty}
                       </div>
@@ -519,7 +519,7 @@ export default function Home() {
                 <Link href={`/receptek/${recipe.slug}`} className="block h-full" data-testid={`btn-recipe-${recipe.id}`}>
                   <Card className="overflow-hidden border-0 shadow-lg group hover:shadow-xl transition-all duration-300 rounded-3xl bg-white h-full cursor-pointer">
                     <div className="h-64 overflow-hidden relative">
-                      <img src={getRecipeImage(recipe)} alt={recipe.title} loading="lazy" className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" />
+                      <img src={getRecipeImage(recipe)} alt={recipe.title} loading="lazy" width={400} height={256} className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" />
                       <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold text-primary">
                         {recipe.difficulty}
                       </div>

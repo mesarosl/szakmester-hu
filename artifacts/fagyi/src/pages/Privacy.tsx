@@ -9,6 +9,7 @@ export default function Privacy() {
         title="Adatvédelmi tájékoztató | fagyi.com"
         description="A fagyi.com adatvédelmi tájékoztatója — GDPR és az Infotv. szerinti tájékoztatás személyes adatok kezeléséről."
         canonical="/adatvedelem"
+        noindex={true}
       />
       <div className="min-h-screen bg-background">
         <div className="bg-gradient-to-br from-primary/10 via-background to-background py-20 border-b border-border">
