@@ -470,8 +470,8 @@ export default function History() {
             <div className="grid md:grid-cols-2 gap-8 mb-10">
               <div>
                 <img
-                  src="https://images.unsplash.com/photo-1568051243851-f9b136146e97?w=800&q=80"
-                  alt="Magyar fagyizó belső tér"
+                  src="/images/fagylalt_receptek_jegkrem_fagyi/gelato_olaszfagylalt_jegkrem_hazikeszitesu_hideg_desszert_fagyi.com.png"
+                  alt="Kézműves gelato fagyizó vitrin — gombócok sorban"
                   className="w-full h-64 object-cover rounded-2xl shadow-lg"
                   loading="lazy"
                 />
@@ -724,15 +724,15 @@ export default function History() {
             <div className="grid md:grid-cols-3 gap-6 mb-8">
               {[
                 {
-                  src: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600&q=80",
+                  src: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_prezentacio_gomboc_tipp_elegans_jegkrem_fagyi.com.png",
                   caption: "Kézműves gelato-gombócok a hagyományos olasz vitrinben",
                 },
                 {
-                  src: "https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=600&q=80",
+                  src: "/images/fagylalt_receptek_jegkrem_fagyi/fagylaltkeszites_tipp_adagolo_technika_jegkrem_tanal_fagyi.com.png",
                   caption: "Fagylalt kanalazás — így adagoltak régen és ma is a kézműves fagyizókban",
                 },
                 {
-                  src: "https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=600&q=80",
+                  src: "/images/fagylalt_receptek_jegkrem_fagyi/tolcseres_fagylalt_jegkrem_waffle_hideg_desszert_fagyi.com.png",
                   caption: "Tölcséres fagylalt — az 1904-es találmány, amely örökre megváltoztatta az árusítást",
                 },
               ].map((img, i) => (
