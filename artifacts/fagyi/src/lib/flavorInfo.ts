@@ -691,7 +691,18 @@ const CATEGORY_POOLS: Record<string, string[]> = {
   ],
 };
 
+// Per-recipe image overrides — wins over category pools and keyword matching.
+// Use when the pool assignment would produce a clearly wrong image for a specific recipe.
+const RECIPE_OVERRIDES: Record<number, string> = {
+  3: `${BASE}/csokisparfe_surucsoki_jegkremparfe_belgacsokolade_hideg_desszert_fagyi.com.png`,
+};
+
 export function getRecipeImage(recipe: Recipe): string {
+  // 0. Recipe-specific override — highest priority, used to fix individual mismatches.
+  if (RECIPE_OVERRIDES[recipe.id]) {
+    return RECIPE_OVERRIDES[recipe.id];
+  }
+
   // 1. Category-first: each category has its own thematic pool.
   //    This guarantees that e.g. all Gyerekeknek recipes use only kids images.
   const catPool = CATEGORY_POOLS[recipe.category];

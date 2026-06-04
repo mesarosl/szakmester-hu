@@ -1332,6 +1332,12 @@ uri = "file://artifacts/fagyi/public/images/hero-eper-waffle-tolcser.png"
 type = "image"
 title = "strawberry ice cream waffle cone hero"
 
+[[generated]]
+id = "Pm-3OOOphh9jKsMuMKKHX"
+uri = "file://artifacts/fagyi/public/images/fagylalt_receptek_jegkrem_fagyi/csokisparfe_surucsoki_jegkremparfe_belgacsokolade_hideg_desszert_fagyi.com.png"
+type = "image"
+title = "dark chocolate parfait elegant"
+
 [[outputs]]
 id = "ZphrtlTtMIWmmGKOdHA86"
 uri = "file://fagylalt-fagyi-com.zip"
