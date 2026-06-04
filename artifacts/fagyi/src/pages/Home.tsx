@@ -1,0 +1,273 @@
+import { useState, useEffect } from "react";
+import { Link } from "wouter";
+import { motion, AnimatePresence } from "framer-motion";
+import { ChevronRight, IceCream, MapPin, Clock } from "lucide-react";
+import { AdZone } from "@/components/shared/AdZone";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { recipes, stores } from "@/lib/data";
+
+const HERO_SLIDES = [
+  { image: "/images/hero-1.png", title: "A nyár íze", subtitle: "Epres csoda ropogós tölcsérben" },
+  { image: "/images/hero-2.png", title: "Krémes élvezet", subtitle: "Klasszikus vanília karamellel" },
+  { image: "/images/hero-3.png", title: "Pisztácia mennyország", subtitle: "Olasz életérzés" },
+  { image: "/images/hero-4.png", title: "Csokibomba", subtitle: "A csokoládé szerelmeseinek" },
+  { image: "/images/hero-5.png", title: "Frissítő gyümölcs", subtitle: "Jégkrémpálcikán" },
+  { image: "/images/hero-6.png", title: "Trópusi mangó", subtitle: "Selymes sorbet" },
+];
+
+export default function Home() {
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, []);
+
+  return (
+    <div className="min-h-screen">
+      {/* Hero Slider */}
+      <section className="relative h-[80vh] min-h-[600px] w-full overflow-hidden bg-black">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={currentSlide}
+            initial={{ opacity: 0, scale: 1.05 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 1.2 }}
+            className="absolute inset-0"
+          >
+            <img 
+              src={HERO_SLIDES[currentSlide].image} 
+              alt="Ice cream" 
+              className="w-full h-full object-cover opacity-70"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+          </motion.div>
+        </AnimatePresence>
+
+        <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
+          <motion.h1 
+            initial={{ y: 30, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ delay: 0.3, duration: 0.8 }}
+            className="text-5xl md:text-7xl lg:text-8xl font-serif font-bold text-white drop-shadow-lg mb-4"
+          >
+            A tökéletes <span className="text-primary italic">gombóc</span>
+          </motion.h1>
+          <motion.p 
+            initial={{ y: 20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ delay: 0.5, duration: 0.8 }}
+            className="text-lg md:text-2xl text-white/90 max-w-2xl font-light mb-8 drop-shadow-md"
+          >
+            Fedezd fel Magyarország legjobb fagyizóit és legfinomabb receptjeit egy helyen.
+          </motion.p>
+          <motion.div
+            initial={{ y: 20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ delay: 0.7, duration: 0.8 }}
+            className="flex gap-4"
+          >
+            <Link href="/receptek">
+              <Button size="lg" className="rounded-full text-lg px-8 py-6 bg-primary hover:bg-primary/90 text-white border-0 shadow-[0_0_40px_-10px_rgba(244,63,94,0.8)]" data-testid="btn-hero-recipes">
+                Receptek <ChevronRight className="ml-2 w-5 h-5" />
+              </Button>
+            </Link>
+            <Link href="/uzletek">
+              <Button size="lg" variant="outline" className="rounded-full text-lg px-8 py-6 bg-white/10 backdrop-blur-md border-white/30 text-white hover:bg-white hover:text-black transition-all" data-testid="btn-hero-stores">
+                Fagyizót keresek
+              </Button>
+            </Link>
+          </motion.div>
+        </div>
+        
+        {/* Slide Indicators */}
+        <div className="absolute bottom-8 left-0 right-0 flex justify-center gap-3 z-20">
+          {HERO_SLIDES.map((_, idx) => (
+            <button
+              key={idx}
+              onClick={() => setCurrentSlide(idx)}
+              className={`w-3 h-3 rounded-full transition-all ${idx === currentSlide ? 'bg-primary scale-125' : 'bg-white/50 hover:bg-white/80'}`}
+              data-testid={`btn-slide-${idx}`}
+              aria-label={`Slide ${idx + 1}`}
+            />
+          ))}
+        </div>
+      </section>
+
+      {/* Featured Recipes */}
+      <section className="py-24 bg-background relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="flex justify-between items-end mb-12">
+            <div>
+              <h2 className="text-4xl md:text-5xl font-serif font-bold text-foreground mb-4">Legjobb Receptek</h2>
+              <p className="text-muted-foreground text-lg max-w-xl">Készíts kézműves fagylaltot otthon! Válogatott receptjeinkkel garantált a siker.</p>
+            </div>
+            <Link href="/receptek" className="hidden md:flex items-center text-primary font-bold hover:underline" data-testid="link-all-recipes">
+              Összes recept <ChevronRight className="ml-1 w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {recipes.slice(0, 3).map((recipe, i) => (
+              <motion.div 
+                key={recipe.id}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ delay: i * 0.1, duration: 0.6 }}
+              >
+                <Card className="overflow-hidden border-0 shadow-lg group hover:shadow-xl transition-all duration-300 rounded-3xl bg-white">
+                  <div className="h-64 overflow-hidden relative">
+                    <img src={recipe.image} alt={recipe.title} className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" />
+                    <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold text-primary">
+                      {recipe.difficulty}
+                    </div>
+                  </div>
+                  <CardContent className="p-6">
+                    <h3 className="text-xl font-bold font-serif mb-2 group-hover:text-primary transition-colors">{recipe.title}</h3>
+                    <div className="flex items-center text-muted-foreground text-sm mb-6">
+                      <Clock className="w-4 h-4 mr-1" /> {recipe.time} elkészítés
+                    </div>
+                    <Button variant="outline" className="w-full rounded-full border-primary/20 text-primary hover:bg-primary hover:text-white" data-testid={`btn-recipe-${recipe.id}`}>
+                      Mutasd a receptet
+                    </Button>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+          
+          <div className="mt-8 text-center md:hidden">
+            <Link href="/receptek">
+              <Button className="rounded-full px-8 bg-primary">Összes recept</Button>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Ad Zone 1 */}
+      <section className="bg-muted/30 py-8">
+        <div className="container mx-auto px-4">
+          <AdZone type="leaderboard" />
+        </div>
+      </section>
+
+      {/* Flavor Grid & Sidebar Ad */}
+      <section className="py-24 bg-white">
+        <div className="container mx-auto px-4 flex flex-col lg:flex-row gap-16">
+          <div className="flex-1">
+            <h2 className="text-4xl md:text-5xl font-serif font-bold text-foreground mb-4">Ízvilág</h2>
+            <p className="text-muted-foreground text-lg mb-12">Milyen kedved van ma? Válaszd ki a kedvencedet!</p>
+            
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              {['Vanília', 'Csokoládé', 'Eper', 'Pisztácia', 'Citrom', 'Málna', 'Karamell', 'Kókusz'].map((flavor, i) => (
+                <motion.div 
+                  key={flavor}
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.05 }}
+                  className="aspect-square bg-muted/30 rounded-2xl flex flex-col items-center justify-center p-4 cursor-pointer hover:bg-primary/10 hover:text-primary transition-colors group"
+                >
+                  <IceCream className="w-12 h-12 mb-3 text-muted-foreground group-hover:text-primary transition-colors" />
+                  <span className="font-bold font-serif text-lg">{flavor}</span>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+          
+          <div className="lg:w-[300px] flex-shrink-0 flex items-center justify-center">
+            <div className="sticky top-24">
+              <AdZone type="rectangle" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Shops Preview */}
+      <section className="py-24 bg-secondary/10 relative">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-serif font-bold text-foreground mb-4">Kiemelt Üzleteink</h2>
+            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">Látogass el Magyarország legkiválóbb cukrászdáiba és fagyizóiba.</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+            {stores.slice(0, 3).map((store, i) => (
+              <motion.div
+                key={store.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                className="bg-white p-6 rounded-3xl shadow-sm hover:shadow-xl transition-all border border-border"
+              >
+                <div className="flex justify-between items-start mb-4">
+                  <h3 className="text-xl font-bold font-serif">{store.name}</h3>
+                  <div className="bg-accent/10 text-accent font-bold px-2 py-1 rounded text-sm flex items-center">
+                    ★ {store.rating}
+                  </div>
+                </div>
+                <p className="text-sm text-muted-foreground flex items-center mb-2">
+                  <MapPin className="w-4 h-4 mr-1 text-primary" /> {store.address}
+                </p>
+                <p className="text-sm text-muted-foreground flex items-center mb-6">
+                  <Clock className="w-4 h-4 mr-1 text-secondary" /> {store.hours}
+                </p>
+                <Link href="/uzletek">
+                  <Button variant="ghost" className="w-full text-primary hover:bg-primary hover:text-white rounded-xl">
+                    Megnézem
+                  </Button>
+                </Link>
+              </motion.div>
+            ))}
+          </div>
+          
+          <div className="text-center">
+            <Link href="/uzletek">
+              <Button size="lg" className="rounded-full px-12 bg-foreground text-background hover:bg-foreground/90 font-bold">
+                Térkép megnyitása
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Ad Zone 2 */}
+      <section className="bg-white py-12">
+        <div className="container mx-auto px-4">
+          <AdZone type="leaderboard" />
+        </div>
+      </section>
+
+      {/* Newsletter */}
+      <section className="py-24 bg-primary text-primary-foreground relative overflow-hidden">
+        <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/ice-cream.png')] opacity-10 mix-blend-overlay"></div>
+        <div className="container mx-auto px-4 relative z-10 text-center">
+          <IceCream className="w-16 h-16 mx-auto mb-6 text-white" />
+          <h2 className="text-4xl md:text-5xl font-serif font-bold mb-4">Maradj Gombóc Közelben!</h2>
+          <p className="text-lg md:text-xl text-white/80 max-w-2xl mx-auto mb-10">
+            Iratkozz fel hírlevelünkre, hogy elsőként értesülj az új receptekről, a szezonális ízekről és a legjobb hazai fagyizókról.
+          </p>
+          <form className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto" onSubmit={(e) => e.preventDefault()}>
+            <input 
+              type="email" 
+              placeholder="E-mail címed..." 
+              className="px-6 py-4 rounded-full text-foreground flex-1 focus:outline-none focus:ring-4 focus:ring-white/30 border-0 shadow-inner"
+              required
+              data-testid="input-newsletter"
+            />
+            <Button size="lg" className="rounded-full px-8 py-6 bg-accent hover:bg-accent/90 text-white font-bold text-lg border-0 shadow-lg" data-testid="btn-newsletter">
+              Feliratkozom
+            </Button>
+          </form>
+        </div>
+      </section>
+    </div>
+  );
+}

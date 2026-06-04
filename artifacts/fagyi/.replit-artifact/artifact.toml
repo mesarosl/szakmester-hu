@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "fagyi.com"
+version = "1.0.0"
+id = "artifacts/fagyi"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23628
+
+[services.development]
+run = "pnpm --filter @workspace/fagyi run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/fagyi", "run", "build" ]
+publicDir = "artifacts/fagyi/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23628"
+BASE_PATH = "/"

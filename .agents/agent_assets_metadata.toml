@@ -1,0 +1,104 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "5JGE74USS1Nr-N_L_mgRT"
+uri = "file://artifacts/fagyi/public/images/hero-1.png"
+type = "image"
+title = "Strawberry ice cream cones"
+
+[[generated]]
+id = "bSTdIeJAoffPiosMPxKIO"
+uri = "file://artifacts/fagyi/public/images/hero-2.png"
+type = "image"
+title = "Vanilla soft serve"
+
+[[generated]]
+id = "GKcdqna-_NjDwRqtkp6FR"
+uri = "file://artifacts/fagyi/public/images/hero-3.png"
+type = "image"
+title = "Pistachio gelato"
+
+[[generated]]
+id = "ithY8EjFPZWP7oP4o3oRz"
+uri = "file://artifacts/fagyi/public/images/hero-4.png"
+type = "image"
+title = "Chocolate sundae"
+
+[[generated]]
+id = "GnuPn5OFVCDBJouRZZsTv"
+uri = "file://artifacts/fagyi/public/images/hero-5.png"
+type = "image"
+title = "Fruit popsicles"
+
+[[generated]]
+id = "qtQCg5J8CRXGPsdyg5ert"
+uri = "file://artifacts/fagyi/public/images/hero-6.png"
+type = "image"
+title = "Mango sorbet"
+
+[[generated]]
+id = "t3IL9afTLguvxOXYa3O3u"
+uri = "file://artifacts/fagyi/public/images/recipe-1.png"
+type = "image"
+title = "Vanilla ice cream recipe"
+
+[[generated]]
+id = "u0Yzud67jb0mStKDPxJNs"
+uri = "file://artifacts/fagyi/public/images/recipe-2.png"
+type = "image"
+title = "Strawberry sorbet recipe"
+
+[[generated]]
+id = "Hw6k72ltmmv4rGVArIm1M"
+uri = "file://artifacts/fagyi/public/images/recipe-3.png"
+type = "image"
+title = "Chocolate parfait recipe"
+
+[[generated]]
+id = "LHaPbrIuTeJuCh8FKC70P"
+uri = "file://artifacts/fagyi/public/images/recipe-4.png"
+type = "image"
+title = "Almond gelato recipe"
+
+[[generated]]
+id = "J40UDLaAtNQ4UjQ0p_CES"
+uri = "file://artifacts/fagyi/public/images/recipe-5.png"
+type = "image"
+title = "Lemon granita recipe"
+
+[[generated]]
+id = "JWJfK5VkJQdWOfOQd0pKv"
+uri = "file://artifacts/fagyi/public/images/recipe-6.png"
+type = "image"
+title = "Raspberry yogurt ice cream"
+
+[[generated]]
+id = "ynF4HiJHIBw7y-ERsfYXx"
+uri = "file://artifacts/fagyi/public/images/recipe-7.png"
+type = "image"
+title = "Salted caramel gelato"
+
+[[generated]]
+id = "z-yEVmTy3CzSmXNnW5ReM"
+uri = "file://artifacts/fagyi/public/images/recipe-8.png"
+type = "image"
+title = "Coconut ice cream"
+
+[[generated]]
+id = "2qKJgBCITFY4rEQKhPEBm"
+uri = "file://artifacts/fagyi/public/images/recipe-9.png"
+type = "image"
+title = "Forest fruit sorbet"
+
+[[generated]]
+id = "4cqCCfcyVJVNSjt4elemO"
+uri = "file://artifacts/fagyi/public/images/shop-1.png"
+type = "image"
+title = "Ice cream shop front"
+
+[[generated]]
+id = "Jlss914b36bWRPkOj9pfS"
+uri = "file://artifacts/fagyi/public/images/shop-2.png"
+type = "image"
+title = "Ice cream shop interior"
