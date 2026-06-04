@@ -145,7 +145,7 @@ export default function Contact() {
               <p className="text-xs uppercase tracking-widest font-bold text-white/70 mb-3">Hirdetés</p>
               <h3 className="text-xl font-serif font-bold mb-2 relative z-10">Hirdessen nálunk!</h3>
               <p className="text-sm text-white/80 mb-4 relative z-10">
-                2025-ben indulóknak az <strong>első hónap ingyenes</strong> — nincs szerződés, nincs pótdíj.
+                2026-ban indulóknak az <strong>első hónap ingyenes</strong> — nincs szerződés, nincs pótdíj.
               </p>
               <span className="inline-flex items-center gap-1.5 text-sm font-bold bg-white text-primary px-4 py-2 rounded-full group-hover:bg-white/90 transition-colors relative z-10">
                 Árlistát megnézem <ChevronRight className="w-4 h-4" />

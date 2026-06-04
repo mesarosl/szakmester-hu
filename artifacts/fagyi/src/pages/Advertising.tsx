@@ -133,7 +133,7 @@ export default function Advertising() {
     <>
       <SEOHead
         title="Hirdessen nálunk! Ingyenes indulás | fagyi.com"
-        description="Hirdessen a fagyi.com-on! 50 000+ látogató/hó. 2025-ben indulóknak az első hónap teljesen ingyenes — szerződés és pótdíj nélkül. Bannerek, PR cikkek, prémium csomagok."
+        description="Hirdessen a fagyi.com-on! 50 000+ látogató/hó. 2026-ban indulóknak az első hónap teljesen ingyenes — szerződés és pótdíj nélkül. Bannerek, PR cikkek, prémium csomagok."
         keywords="fagyi.com hirdetés, fagylalt portál reklám, cukrászda hirdetés, fagyizó reklám, online marketing édesipari"
         canonical="/hirdetes"
       />
@@ -149,7 +149,7 @@ export default function Advertising() {
               className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm border border-white/30 rounded-full px-5 py-2 text-sm font-bold mb-8"
             >
               <Zap className="w-4 h-4 fill-white" />
-              2025-ben indulóknak: az első hónap INGYEN
+              2026-ban indulóknak: az első hónap INGYEN
             </motion.div>
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
@@ -189,7 +189,7 @@ export default function Advertising() {
               <Gift className="w-8 h-8 text-amber-900 flex-shrink-0" />
               <div>
                 <p className="font-bold text-amber-900 text-lg">
-                  🎉 2025-ös indulási ajánlat — Az első hónap teljesen <span className="underline">INGYENES</span>
+                  🎉 2026-os indulási ajánlat — Az első hónap teljesen <span className="underline">INGYENES</span>
                 </p>
                 <p className="text-amber-800 text-sm">
                   Nincs szerződés · Nincs pótdíj · Nincs rejtett feltétel · Csak írd meg az érdeklődésed ↓
