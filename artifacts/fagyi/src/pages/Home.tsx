@@ -25,7 +25,7 @@ const SLIDE_DURATION = 7000;
 const HERO_SLIDES = [
   {
     type: "image" as const,
-    image: "/images/fagylalt_receptek_jegkrem_fagyi/epresfagyi_jegkremeperbol_fagyi_hideg_desszert_fagyi.com.png",
+    image: "/images/hero-eper-waffle-tolcser.png",
     title: "A nyár íze",
     subtitle: "Friss epres fagylalt ropogós waffle tölcsérben — 4 hozzávaló, végtelen öröm",
     cta: "Recept megtekintése",
