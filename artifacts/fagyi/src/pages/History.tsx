@@ -214,7 +214,8 @@ const masters = [
     country: "Firenze, Olaszország",
     emoji: "🎨",
     title: "A gelato atyja",
-    image: "https://images.unsplash.com/photo-1579954115545-a95591f28bfc?w=600&q=80",
+    gradient: "from-amber-400 to-orange-500",
+    bg: "bg-amber-50",
     text: "A firenzei Mediciek udvari cukrásza és tervező-géniusza. Ő fejlesztette ki az első sima, krémes fagylalt-alapot, amelyet a fejedelmek banquetjein tálalt. Nevéhez fűződik a „crema alla Buontalenti\" — egy vaníliás-tojásos gelato, amelyet Firenzében ma is készítenek.",
   },
   {
@@ -223,7 +224,8 @@ const masters = [
     country: "Szicília → Párizs",
     emoji: "☕",
     title: "Az első nyilvános fagyizó alapítója",
-    image: "https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=600&q=80",
+    gradient: "from-stone-500 to-stone-700",
+    bg: "bg-stone-50",
     text: "Szicíliai születésű vándorcukrász, aki 1686-ban Párizsban megnyitotta a Café de Procope-ot — Európa leghíresebb fagyizóját. Az üzlet ma is létezik Párizsban, és a világ legrégebben működő vendéglátóhelyei között tartják számon.",
   },
   {
@@ -232,7 +234,8 @@ const masters = [
     country: "Philadelphia, USA",
     emoji: "⚙️",
     title: "A fagylaltgép feltalálója",
-    image: "https://images.unsplash.com/photo-1570197788417-0e82375c9371?w=600&q=80",
+    gradient: "from-blue-400 to-indigo-600",
+    bg: "bg-blue-50",
     text: "Az egyszerű háziasszony, aki 1843-ban szabadalmaztatta a kézi hajtású fagylaltgépet, forradalmasította az ipart. Találmánya előtt a fagylalt napokig tartó munkával készült, utána bárki elkészíthette otthon néhány óra alatt.",
   },
   {
@@ -241,7 +244,8 @@ const masters = [
     country: "Szíria → USA",
     emoji: "🍦",
     title: "A fagylalttölcsér feltalálója",
-    image: "https://images.unsplash.com/photo-1551024601-bec78aea704b?w=600&q=80",
+    gradient: "from-yellow-400 to-amber-500",
+    bg: "bg-yellow-50",
     text: "Az 1904-es St. Louis-i világkiállításon Hamwi zseniális rögtönzéssel tekerte össze az ostya-lapját, hogy segítse elfogyott tányéros szomszédját. Ez a véletlen pillanat szülte a világ első fagylaltos tölcsérét — ma már elképzelhetetlen nélküle a nyár.",
   },
   {
@@ -250,16 +254,18 @@ const masters = [
     country: "Görögország → USA",
     emoji: "🏪",
     title: "A soft-serve fagylalt mestere",
-    image: "https://images.unsplash.com/photo-1536656929820-28b4e9e7053c?w=600&q=80",
+    gradient: "from-pink-400 to-rose-600",
+    bg: "bg-pink-50",
     text: "Görög bevándorló, aki 1934-ben autopech miatt megállíttatta teherautóját és egy hétvégi nyaralótelepen eladta az olvadó fagylaltját. A sikeren felbuzdulva kitalálta a soft-serve technológiát és megalapította a Carvel Ice Cream láncolatot.",
   },
   {
     name: "Irvine Robbins & Burton Baskin",
     years: "1917–2008 / 1913–1967",
     country: "USA",
-    emoji: "3️⃣1️⃣",
+    emoji: "🍨",
     title: "A 31 íz legendái",
-    image: "https://images.unsplash.com/photo-1631206753348-db44968fd440?w=600&q=80",
+    gradient: "from-violet-500 to-purple-700",
+    bg: "bg-violet-50",
     text: 'Sógorok, akik 1945-ben alapítottak egy kis fagyizót azzal a mottóval: minden hónapban legalább egy új ízt. A Baskin-Robbins ma 7 500+ üzlettel 50+ országban jelen van, és összesen több mint 1 000 különböző ízt hozott létre — az eredeti \u201e31 íz havonként egy próbálhatónak\u201d koncepcióból.',
   },
 ];
@@ -712,16 +718,16 @@ export default function History() {
             <div className="grid md:grid-cols-3 gap-6 mb-8">
               {[
                 {
-                  src: "https://images.unsplash.com/photo-1567206563114-c179ce39c7b0?w=600&q=80",
-                  caption: "Kézműves gelato — kanalas adagolás a hagyományos vitrinből",
+                  src: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600&q=80",
+                  caption: "Kézműves gelato-gombócok a hagyományos olasz vitrinben",
                 },
                 {
-                  src: "https://images.unsplash.com/photo-1488900128323-21503983a07e?w=600&q=80",
-                  caption: "Klasszikus fagylalt-vitrin pult — az olasz gelateria hagyományos tálalása",
+                  src: "https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=600&q=80",
+                  caption: "Fagylalt kanalazás — így adagoltak régen és ma is a kézműves fagyizókban",
                 },
                 {
                   src: "https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=600&q=80",
-                  caption: "Tölcséres fagylalt — az 1904-es találmány, amely forradalmasította az árusítást",
+                  caption: "Tölcséres fagylalt — az 1904-es találmány, amely örökre megváltoztatta az árusítást",
                 },
               ].map((img, i) => (
                 <div key={i} className="rounded-2xl overflow-hidden shadow-md">
@@ -774,21 +780,14 @@ export default function History() {
                   transition={{ delay: i * 0.07 }}
                   className="bg-white border border-border rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow"
                 >
-                  <div className="relative h-44 overflow-hidden">
-                    <img
-                      src={m.image}
-                      alt={`${m.name} — ${m.title}`}
-                      className="w-full h-full object-cover"
-                      loading="lazy"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
-                    <div className="absolute bottom-3 left-4 right-4">
-                      <p className="text-white/70 text-xs mb-0.5">{m.country} · {m.years}</p>
-                      <h3 className="text-white font-bold text-base leading-tight">{m.name}</h3>
+                  <div className={`relative h-36 bg-gradient-to-br ${m.gradient} flex flex-col items-center justify-center gap-2`}>
+                    <span className="text-5xl drop-shadow">{m.emoji}</span>
+                    <div className="text-center px-4">
+                      <p className="text-white/80 text-xs">{m.country} · {m.years}</p>
+                      <h3 className="text-white font-sans font-bold text-sm leading-tight mt-0.5">{m.name}</h3>
                     </div>
-                    <div className="absolute top-3 right-3 text-2xl">{m.emoji}</div>
                   </div>
-                  <div className="p-4">
+                  <div className={`p-4 ${m.bg}`}>
                     <span className="text-xs font-bold text-primary uppercase tracking-wide">{m.title}</span>
                     <p className="text-muted-foreground text-sm mt-2 leading-relaxed">{m.text}</p>
                   </div>
