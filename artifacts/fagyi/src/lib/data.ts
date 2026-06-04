@@ -575,7 +575,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 54, title: 'Nougat Parfé', slug: 'nougat-parfe',
-    description: 'Mézes nugát, pirított mandula és fehér csokoládé egy krémes parfében. Egy falat Mediterráneum.',
+    description: 'Mézes nugát, pirított mandula és fehér csokoládé egy krémes parfében. Egy falat Mediterráneum. Haladóknak ajánlott recept, amely igazán különleges desszertet eredményez. Előre elkészíthető, így vacsorák alkalmával stresszmentes desszert.',
     metaDescription: 'Nugát parfé recept pirított mandulával. Mézes nugát és fehér csokoládé krémes parfé — mediterrán desszert.',
     category: 'Parfé', difficulty: 'Haladó', time: '50 perc', servings: 6,
     image: '/images/recipe-4.png', hasVideo: false,
@@ -1029,7 +1029,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 99, title: 'Málnás Fehér Csokoládé Fagylalt', slug: 'malnas-feher-csokolade-fagylalt',
-    description: 'Fehér csokoládé fagylalt alap és savas málna swirl — az édes és savas kontrasztja.',
+    description: 'Fehér csokoládé fagylalt alap és savas málna swirl — az édes és savas kontrasztja. Több lépésből áll, de a végeredmény cukrászdai minőségű. Tökéletes minden évszakban, de különösen nyáron ellenállhatatlan.',
     metaDescription: 'Málnás fehér csokoládé fagylalt recept. Krémes fehér csoki és savas málna swirl — gyönyörű és finom.',
     category: 'Klasszikus Fagylalt', difficulty: 'Haladó', time: '50 perc', servings: 6,
     image: '/images/recipe-6.png', hasVideo: false,
@@ -1447,7 +1447,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 139, title: 'Vörösboros Meggyes Fagylalt', slug: 'vorosboros-meggyes-fagylalt',
-    description: 'Főtt vörösborban áztatott meggy és fűszeres csokoládé alapon — elegáns felnőtt desszert vacsorához.',
+    description: 'Főtt vörösborban áztatott meggy és fűszeres csokoládé alapon — elegáns felnőtt desszert vacsorához. A 75 perc előkészítési idő után a türelem biztosan megtérül. Haladó recept, amellyel professzionális szintű desszertet varázsolhatsz az asztalra.',
     metaDescription: 'Vörösboros meggyes fagylalt recept. Vörösborban főtt meggy + étcsokoládé fagylalt = elegáns felnőtt desszert vacsora után.',
     category: 'Alkoholos', difficulty: 'Haladó', time: '75 perc', servings: 6,
     image: '/images/recipe-18.png', hasVideo: false,
@@ -1457,7 +1457,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 140, title: 'Pezsgős Epersorbet (Prosecco)', slug: 'pezsgos-epersorbet-prosecco',
-    description: 'Friss eper és olasz Prosecco — habzó, elegáns aperitif-fagylalt ünnepekre és különleges alkalmakra.',
+    description: 'Friss eper és olasz Prosecco — habzó, elegáns aperitif-fagylalt ünnepekre és különleges alkalmakra. Egy kis előkészítést igényel, de az eredmény minden percet megér. Csak felnőtteknek — az alkohol finoman, de határozottan jelen van az ízben.',
     metaDescription: 'Prosecco epres sorbet recept. Pezsgős eper sorbet aperitifként vagy desszertként — az ünnepek alkoholos fagylaltja.',
     category: 'Alkoholos', difficulty: 'Közepes', time: '20 perc', servings: 6,
     image: '/images/recipe-2.png', hasVideo: false,
@@ -1529,7 +1529,7 @@ export const recipes: Recipe[] = [
   },
   {
       id: 147, title: 'Tejkaramell Fagylalt', slug: 'tejkaramell-fagylalt',
-      description: 'Házi főzött tejkaramellel készített dús, barna ízű klasszikus fagylalt.',
+      description: 'Házi főzött tejkaramellel készített dús, barna ízű klasszikus fagylalt. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott. Bármilyen alkalomra — születésnaptól a hétköznapi édességig — passzol.',
       metaDescription: 'Házi főzött tejkaramellel készített dús, barna ízű klasszikus fagylalt. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Könnyű', time: '30 perc', servings: 6,
       image: '/images/recipe-1.png', hasVideo: false,
@@ -1538,7 +1538,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 148, title: 'Mogyorókrémes Fagylalt', slug: 'mogyorokremes-fagylalt',
-      description: 'Pirított mogyoróból és tejszínből készített gazdag, diós fagylalt.',
+      description: 'Pirított mogyoróból és tejszínből készített gazdag, diós fagylalt. Egy kis előkészítést igényel, de az eredmény minden percet megér. Tökéletes minden évszakban, de különösen nyáron ellenállhatatlan.',
       metaDescription: 'Pirított mogyoróból és tejszínből készített gazdag, diós fagylalt. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Közepes', time: '35 perc', servings: 6,
       image: '/images/recipe-2.png', hasVideo: false,
@@ -1547,7 +1547,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 149, title: 'Kávés Karamell Fagylalt', slug: 'kavas-karamell-fagylalt',
-      description: 'Espresso és sós karamell — a reggeli kávé fagylalt formában.',
+      description: 'Espresso és sós karamell — a reggeli kávé fagylalt formában. 40 perc a tényleges munka — a várakozás megéri. Több lépésből áll, de a végeredmény cukrászdai minőségű.',
       metaDescription: 'Espresso és sós karamell — a reggeli kávé fagylalt formában. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Haladó', time: '40 perc', servings: 8,
       image: '/images/recipe-3.png', hasVideo: false,
@@ -1556,7 +1556,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 150, title: 'Mák Méz Fagylalt', slug: 'mak-mez-fagylalt',
-      description: 'Frissen őrölt mák és akácméz — a magyaros sütemény fagylalt formában.',
+      description: 'Frissen őrölt mák és akácméz — a magyaros sütemény fagylalt formában. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá. Az egész família kedvence lesz az első kóstolótól.',
       metaDescription: 'Frissen őrölt mák és akácméz — a magyaros sütemény fagylalt formában. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Könnyű', time: '45 perc', servings: 2,
       image: '/images/recipe-4.png', hasVideo: false,
@@ -1565,7 +1565,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 151, title: 'Zserbó Fagylalt', slug: 'zserbo-fagylalt',
-      description: 'Dió, baracklekvár és étcsokoládé — a zserbószelet fagylalt formában.',
+      description: 'Dió, baracklekvár és étcsokoládé — a zserbószelet fagylalt formában. Időigényesebb recept, de a 50 perc munkafázis eredménye prémium minőségű desszert. Némi konyhai tapasztalattal bátran belevághat bárki.',
       metaDescription: 'Dió, baracklekvár és étcsokoládé — a zserbószelet fagylalt formában. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Közepes', time: '50 perc', servings: 4,
       image: '/images/recipe-5.png', hasVideo: false,
@@ -1574,7 +1574,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 152, title: 'Almás Pite Fagylalt', slug: 'almas-pite-fagylalt',
-      description: 'Sült alma, fahéj és pitetészta ízű roppanós darabkák fagylaltban.',
+      description: 'Sült alma, fahéj és pitetészta ízű roppanós darabkák fagylaltban. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval. Bármilyen alkalomra — születésnaptól a hétköznapi édességig — passzol.',
       metaDescription: 'Sült alma, fahéj és pitetészta ízű roppanós darabkák fagylaltban. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Haladó', time: '60 perc', servings: 4,
       image: '/images/recipe-6.png', hasVideo: false,
@@ -1583,7 +1583,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 153, title: 'Túrós Fagylalt', slug: 'turos-fagylalt',
-      description: 'Friss házi túróból készített könnyű, kissé savanykás fagylalt.',
+      description: 'Friss házi túróból készített könnyű, kissé savanykás fagylalt. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott. Bármilyen alkalomra — születésnaptól a hétköznapi édességig — passzol.',
       metaDescription: 'Friss házi túróból készített könnyű, kissé savanykás fagylalt. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Könnyű', time: '15 perc', servings: 6,
       image: '/images/recipe-7.png', hasVideo: false,
@@ -1592,7 +1592,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 154, title: 'Mézes Diós Fagylalt', slug: 'mezes-dios-fagylalt',
-      description: 'Akácméz és pirított dió — egyszerű és tele őszi ízzel.',
+      description: 'Akácméz és pirított dió — egyszerű és tele őszi ízzel. 20 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Némi konyhai tapasztalattal bátran belevághat bárki.',
       metaDescription: 'Akácméz és pirított dió — egyszerű és tele őszi ízzel. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Közepes', time: '20 perc', servings: 6,
       image: '/images/recipe-8.png', hasVideo: false,
@@ -1601,7 +1601,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 155, title: 'Gesztenyés Fagylalt', slug: 'gesztenyés-fagylalt',
-      description: 'Főtt és pirított gesztenye péppel készített őszi-téli fagylalt.',
+      description: 'Főtt és pirított gesztenye péppel készített őszi-téli fagylalt. Haladó recept, amellyel professzionális szintű desszertet varázsolhatsz az asztalra. Tökéletes minden évszakban, de különösen nyáron ellenállhatatlan.',
       metaDescription: 'Főtt és pirított gesztenye péppel készített őszi-téli fagylalt. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Haladó', time: '25 perc', servings: 8,
       image: '/images/recipe-9.png', hasVideo: false,
@@ -1610,7 +1610,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 156, title: 'Mézeskalács Fagylalt', slug: 'mezeskalacs-fagylalt',
-      description: 'Mézeskalács fűszerkeverékkel ízesített fahéjas-gyömbéres fagylalt.',
+      description: 'Mézeskalács fűszerkeverékkel ízesített fahéjas-gyömbéres fagylalt. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá. Klasszikus recept, ami sosem megy ki a divatból.',
       metaDescription: 'Mézeskalács fűszerkeverékkel ízesített fahéjas-gyömbéres fagylalt. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Könnyű', time: '30 perc', servings: 2,
       image: '/images/recipe-10.png', hasVideo: false,
@@ -1619,7 +1619,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 157, title: 'Barna Vaj Fagylalt', slug: 'barna-vaj-fagylalt',
-      description: 'Mogyorós barna vaj és tengeri só — ízrobbanás pohárban.',
+      description: 'Mogyorós barna vaj és tengeri só — ízrobbanás pohárban. A 35 perc munkafázis után a hűtő elvégzi a többit. Némi konyhai tapasztalattal bátran belevághat bárki.',
       metaDescription: 'Mogyorós barna vaj és tengeri só — ízrobbanás pohárban. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Közepes', time: '35 perc', servings: 4,
       image: '/images/recipe-11.png', hasVideo: false,
@@ -1628,7 +1628,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 158, title: 'Csokoládédarabos Vanília', slug: 'csokolade-darabos-vanilia',
-      description: 'Klasszikus tejszínes vanília apró étcsokoládé chipsszel tele.',
+      description: 'Klasszikus tejszínes vanília apró étcsokoládé chipsszel tele. A 40 perc munkafázis után a hűtő elvégzi a többit. Több lépésből áll, de a végeredmény cukrászdai minőségű.',
       metaDescription: 'Klasszikus tejszínes vanília apró étcsokoládé chipsszel tele. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Haladó', time: '40 perc', servings: 4,
       image: '/images/recipe-12.png', hasVideo: false,
@@ -1637,7 +1637,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 159, title: 'Rétesalma Fagylalt', slug: 'retesalma-fagylalt',
-      description: 'Sült alma, fahéj és vajas tészta ízű fagylalt — rétes inspiráció.',
+      description: 'Sült alma, fahéj és vajas tészta ízű fagylalt — rétes inspiráció. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető. Klasszikus recept, ami sosem megy ki a divatból.',
       metaDescription: 'Sült alma, fahéj és vajas tészta ízű fagylalt — rétes inspiráció. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Könnyű', time: '45 perc', servings: 6,
       image: '/images/recipe-13.png', hasVideo: false,
@@ -1646,7 +1646,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 160, title: 'Pekándió Pralinés Fagylalt', slug: 'pekanio-pralines-fagylalt',
-      description: 'Karamellizált pekándió és tejszín — a dél-amerikai fogás klasszikusa.',
+      description: 'Karamellizált pekándió és tejszín — a dél-amerikai fogás klasszikusa. A 50 perc előkészítési idő után a türelem biztosan megtérül. Egy kis előkészítést igényel, de az eredmény minden percet megér.',
       metaDescription: 'Karamellizált pekándió és tejszín — a dél-amerikai fogás klasszikusa. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Közepes', time: '50 perc', servings: 6,
       image: '/images/recipe-14.png', hasVideo: false,
@@ -1655,7 +1655,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 161, title: 'Snickers Stílusú Fagylalt', slug: 'snickers-stilusu-fagylalt',
-      description: 'Mogyoróvaj, karamell, csokoládé, sós mogyoró — a kedvenc szelet fagylaltban.',
+      description: 'Mogyoróvaj, karamell, csokoládé, sós mogyoró — a kedvenc szelet fagylaltban. Időigényesebb recept, de a 60 perc munkafázis eredménye prémium minőségű desszert. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval.',
       metaDescription: 'Mogyoróvaj, karamell, csokoládé, sós mogyoró — a kedvenc szelet fagylaltban. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Haladó', time: '60 perc', servings: 8,
       image: '/images/recipe-15.png', hasVideo: false,
@@ -1664,7 +1664,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 162, title: 'Bounty Stílusú Fagylalt', slug: 'bounty-stilusu-fagylalt',
-      description: 'Kókuszos-csokoládés párosítás — Bounty szelet hűtve.',
+      description: 'Kókuszos-csokoládés párosítás — Bounty szelet hűtve. Alig 15 perc alatt kész — az egyik leggyorsabb fagylalt recept. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod.',
       metaDescription: 'Kókuszos-csokoládés párosítás — Bounty szelet hűtve. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Könnyű', time: '15 perc', servings: 2,
       image: '/images/recipe-16.png', hasVideo: false,
@@ -1673,7 +1673,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 163, title: 'Fehér Csokoládé Málna Fagylalt', slug: 'feher-csokolade-malnas-fagylalt',
-      description: 'Fehér csokoládé krémen friss málnamorzsékkal tarkítva.',
+      description: 'Fehér csokoládé krémen friss málnamorzsékkal tarkítva. 20 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni.',
       metaDescription: 'Fehér csokoládé krémen friss málnamorzsékkal tarkítva. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Közepes', time: '20 perc', servings: 4,
       image: '/images/recipe-17.png', hasVideo: false,
@@ -1682,7 +1682,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 164, title: 'Rózsa Fagylalt', slug: 'rozsa-fagylalt',
-      description: 'Étkezési rózsa szirom desztillátuma és kandírozott szirmok — perzsa álom.',
+      description: 'Étkezési rózsa szirom desztillátuma és kandírozott szirmok — perzsa álom. 25 perc a tényleges munka — a várakozás megéri. Igazi kihívás, de a vendégeid ámulatba ejtő fogás vár a végén.',
       metaDescription: 'Étkezési rózsa szirom desztillátuma és kandírozott szirmok — perzsa álom. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Haladó', time: '25 perc', servings: 4,
       image: '/images/recipe-18.png', hasVideo: false,
@@ -1691,7 +1691,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 165, title: 'Körte Kardamom Fagylalt', slug: 'korte-kardamom-fagylalt',
-      description: 'Érett körte kardamommal főzve, majd fagylalttá változtatva.',
+      description: 'Érett körte kardamommal főzve, majd fagylalttá változtatva. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá. Az egész família kedvence lesz az első kóstolótól.',
       metaDescription: 'Érett körte kardamommal főzve, majd fagylalttá változtatva. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Könnyű', time: '30 perc', servings: 6,
       image: '/images/recipe-19.png', hasVideo: false,
@@ -1700,7 +1700,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 166, title: 'Őszibarack Vanília Fagylalt', slug: 'oszibarack-vanilia-fagylalt',
-      description: 'Érett őszibarack és Bourbon vanília — a nyár krémes csúcsa.',
+      description: 'Érett őszibarack és Bourbon vanília — a nyár krémes csúcsa. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni. Bármilyen alkalomra — születésnaptól a hétköznapi édességig — passzol.',
       metaDescription: 'Érett őszibarack és Bourbon vanília — a nyár krémes csúcsa. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Közepes', time: '35 perc', servings: 6,
       image: '/images/recipe-20.png', hasVideo: false,
@@ -1709,7 +1709,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 167, title: 'Cseresznyés Fagylalt', slug: 'cseresznyés-fagylalt',
-      description: 'Friss fekete cseresznye és mandula esszencia — Fekete Erdő ihletésre.',
+      description: 'Friss fekete cseresznye és mandula esszencia — Fekete Erdő ihletésre. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval. Klasszikus recept, ami sosem megy ki a divatból.',
       metaDescription: 'Friss fekete cseresznye és mandula esszencia — Fekete Erdő ihletésre. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Haladó', time: '40 perc', servings: 8,
       image: '/images/recipe-21.png', hasVideo: false,
@@ -1718,7 +1718,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 168, title: 'Szeder Fagylalt', slug: 'szeder-fagylalt',
-      description: 'Vadon termett szederből készített mélybíbor, intenzív fagylalt.',
+      description: 'Vadon termett szederből készített mélybíbor, intenzív fagylalt. A 45 perc munkafázis után a hűtő elvégzi a többit. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott.',
       metaDescription: 'Vadon termett szederből készített mélybíbor, intenzív fagylalt. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Könnyű', time: '45 perc', servings: 2,
       image: '/images/recipe-22.png', hasVideo: false,
@@ -1727,7 +1727,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 169, title: 'Ribizli Fagylalt', slug: 'ribizli-fagylalt',
-      description: 'Piros és fekete ribizliből készített savanykás, frissítő fagylalt.',
+      description: 'Piros és fekete ribizliből készített savanykás, frissítő fagylalt. Némi konyhai tapasztalattal bátran belevághat bárki. Bármilyen alkalomra — születésnaptól a hétköznapi édességig — passzol.',
       metaDescription: 'Piros és fekete ribizliből készített savanykás, frissítő fagylalt. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Közepes', time: '50 perc', servings: 4,
       image: '/images/recipe-23.png', hasVideo: false,
@@ -1736,7 +1736,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 170, title: 'Birsalma Fagylalt', slug: 'birsalma-fagylalt',
-      description: 'Főtt birsalmából és fahéjból készített őszi különlegesség.',
+      description: 'Főtt birsalmából és fahéjból készített őszi különlegesség. Időigényesebb recept, de a 60 perc munkafázis eredménye prémium minőségű desszert. Haladó recept, amellyel professzionális szintű desszertet varázsolhatsz az asztalra.',
       metaDescription: 'Főtt birsalmából és fahéjból készített őszi különlegesség. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Haladó', time: '60 perc', servings: 4,
       image: '/images/recipe-24.png', hasVideo: false,
@@ -1745,7 +1745,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 171, title: 'Jázmin Tea Fagylalt', slug: 'jazmin-tea-fagylalt',
-      description: 'Jasmin tea infúziójával készített illatos, könnyű fagylalt.',
+      description: 'Jasmin tea infúziójával készített illatos, könnyű fagylalt. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott. Tökéletes minden évszakban, de különösen nyáron ellenállhatatlan.',
       metaDescription: 'Jasmin tea infúziójával készített illatos, könnyű fagylalt. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Könnyű', time: '15 perc', servings: 6,
       image: '/images/recipe-25.png', hasVideo: false,
@@ -1754,7 +1754,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 172, title: 'Tonkabab Fagylalt', slug: 'tonkabab-fagylalt',
-      description: 'Ritka tonkabab — vanília és mandula keresztezése — krémes tejszínnel.',
+      description: 'Ritka tonkabab — vanília és mandula keresztezése — krémes tejszínnel. Némi konyhai tapasztalattal bátran belevághat bárki. Az egész família kedvence lesz az első kóstolótól.',
       metaDescription: 'Ritka tonkabab — vanília és mandula keresztezése — krémes tejszínnel. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Közepes', time: '20 perc', servings: 6,
       image: '/images/recipe-26.png', hasVideo: false,
@@ -1763,7 +1763,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 173, title: 'Miso Karamell Fagylalt', slug: 'miso-karamell-fagylalt',
-      description: 'Fehér miso paszta és barna karamell — umami desszertben.',
+      description: 'Fehér miso paszta és barna karamell — umami desszertben. Kb. 25 perc munkát igényel, a fagyasztás ideje nem számít bele. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval.',
       metaDescription: 'Fehér miso paszta és barna karamell — umami desszertben. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Haladó', time: '25 perc', servings: 8,
       image: '/images/recipe-27.png', hasVideo: false,
@@ -1772,7 +1772,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 174, title: 'Levendula Méz Fagylalt', slug: 'levendula-mez-fagylalt',
-      description: 'Provence-i levendula és akácméz — romantikus, virágos nyár.',
+      description: 'Provence-i levendula és akácméz — romantikus, virágos nyár. Egyszerű alaprecept, amivel bárki sikerrel készítheti el. Az egész família kedvence lesz az első kóstolótól.',
       metaDescription: 'Provence-i levendula és akácméz — romantikus, virágos nyár. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Könnyű', time: '30 perc', servings: 2,
       image: '/images/recipe-28.png', hasVideo: false,
@@ -1781,7 +1781,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 175, title: 'Rozmaring Citrom Fagylalt', slug: 'rozmaring-citrom-fagylalt',
-      description: 'Friss rozmaring és citrom — savas-fűszeres kontrasztpár.',
+      description: 'Friss rozmaring és citrom — savas-fűszeres kontrasztpár. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni. Tökéletes minden évszakban, de különösen nyáron ellenállhatatlan.',
       metaDescription: 'Friss rozmaring és citrom — savas-fűszeres kontrasztpár. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Közepes', time: '35 perc', servings: 4,
       image: '/images/recipe-29.png', hasVideo: false,
@@ -1790,7 +1790,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 176, title: 'Bergamot Earl Grey Fagylalt', slug: 'bergamot-earl-grey-fagylalt',
-      description: 'Earl Grey tea bergamottjával ízesített finom, illatos fagylalt.',
+      description: 'Earl Grey tea bergamottjával ízesített finom, illatos fagylalt. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval. Klasszikus recept, ami sosem megy ki a divatból.',
       metaDescription: 'Earl Grey tea bergamottjával ízesített finom, illatos fagylalt. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Haladó', time: '40 perc', servings: 4,
       image: '/images/recipe-30.png', hasVideo: false,
@@ -1799,7 +1799,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 177, title: 'Hibiszkusz Fagylalt', slug: 'hibiszkusz-fagylalt',
-      description: 'Hibiszkusz sziruppal ízesített bíborvörös, virágos fagylalt.',
+      description: 'Hibiszkusz sziruppal ízesített bíborvörös, virágos fagylalt. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá. Tökéletes minden évszakban, de különösen nyáron ellenállhatatlan.',
       metaDescription: 'Hibiszkusz sziruppal ízesített bíborvörös, virágos fagylalt. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Könnyű', time: '45 perc', servings: 6,
       image: '/images/recipe-31.png', hasVideo: false,
@@ -1808,7 +1808,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 178, title: 'Kakukkfüves Citrom Fagylalt', slug: 'kakukkfüves-citrom-fagylalt',
-      description: 'Friss kakukkfű és citrom — meglepő, de csodálatosan harmonikus.',
+      description: 'Friss kakukkfű és citrom — meglepő, de csodálatosan harmonikus. A 50 perc előkészítési idő után a türelem biztosan megtérül. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni.',
       metaDescription: 'Friss kakukkfű és citrom — meglepő, de csodálatosan harmonikus. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Közepes', time: '50 perc', servings: 6,
       image: '/images/recipe-32.png', hasVideo: false,
@@ -1817,7 +1817,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 179, title: 'Bazsalikomos Eper Fagylalt', slug: 'bazsalikomos-eper-fagylalt',
-      description: 'Friss bazsalikom és eper — Olaszország nyarának esszenciája.',
+      description: 'Friss bazsalikom és eper — Olaszország nyarának esszenciája. A 60 perc előkészítési idő után a türelem biztosan megtérül. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval.',
       metaDescription: 'Friss bazsalikom és eper — Olaszország nyarának esszenciája. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Haladó', time: '60 perc', servings: 8,
       image: '/images/recipe-33.png', hasVideo: false,
@@ -1826,7 +1826,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 180, title: 'Citromfű Fagylalt', slug: 'citromfu-fagylalt',
-      description: 'Friss citromfű leveleivel infúziózott krémes tejszínes fagylalt.',
+      description: 'Friss citromfű leveleivel infúziózott krémes tejszínes fagylalt. Mindössze 15 perc alatt az asztalon van. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott.',
       metaDescription: 'Friss citromfű leveleivel infúziózott krémes tejszínes fagylalt. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Könnyű', time: '15 perc', servings: 2,
       image: '/images/recipe-34.png', hasVideo: false,
@@ -1835,7 +1835,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 181, title: 'Makadámia Kókusz Fagylalt', slug: 'makadamia-kokusz-fagylalt',
-      description: 'Pirított makadámia és kókuszkrém — trópusi luxus pohárban.',
+      description: 'Pirított makadámia és kókuszkrém — trópusi luxus pohárban. Némi konyhai tapasztalattal bátran belevághat bárki. Klasszikus recept, ami sosem megy ki a divatból.',
       metaDescription: 'Pirított makadámia és kókuszkrém — trópusi luxus pohárban. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Közepes', time: '20 perc', servings: 4,
       image: '/images/recipe-35.png', hasVideo: false,
@@ -1844,7 +1844,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 182, title: 'Kétszersült Fagylalt', slug: 'ketszersult-fagylalt',
-      description: 'Pirított kétszersült morzsával és mandulával kevert vaníliás alap.',
+      description: 'Pirított kétszersült morzsával és mandulával kevert vaníliás alap. 25 perc a tényleges munka — a várakozás megéri. Igazi kihívás, de a vendégeid ámulatba ejtő fogás vár a végén.',
       metaDescription: 'Pirított kétszersült morzsával és mandulával kevert vaníliás alap. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Haladó', time: '25 perc', servings: 4,
       image: '/images/recipe-36.png', hasVideo: false,
@@ -1853,7 +1853,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 183, title: 'Puncs Fagylalt', slug: 'puncs-fagylalt',
-      description: 'Puncsosszelet ihletésű — rum, csokoládé és baracklekvár fagylalt.',
+      description: 'Puncsosszelet ihletésű — rum, csokoládé és baracklekvár fagylalt. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá. Klasszikus recept, ami sosem megy ki a divatból.',
       metaDescription: 'Puncsosszelet ihletésű — rum, csokoládé és baracklekvár fagylalt. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Könnyű', time: '30 perc', servings: 6,
       image: '/images/recipe-37.png', hasVideo: false,
@@ -1862,7 +1862,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 184, title: 'Lekváros Palacsinta Fagylalt', slug: 'lekvárós-palacsinta-fagylalt',
-      description: 'Vékony palacsinta ízű alapon sárgabaracklekvárral marmorálva.',
+      description: 'Vékony palacsinta ízű alapon sárgabaracklekvárral marmorálva. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek. Az egész família kedvence lesz az első kóstolótól.',
       metaDescription: 'Vékony palacsinta ízű alapon sárgabaracklekvárral marmorálva. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Közepes', time: '35 perc', servings: 6,
       image: '/images/recipe-38.png', hasVideo: false,
@@ -1871,7 +1871,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 185, title: 'Hókifli Fagylalt', slug: 'hokifli-fagylalt',
-      description: 'Vaníliás porcukor és dió ízvilága fagylaltban — karácsony egész évben.',
+      description: 'Vaníliás porcukor és dió ízvilága fagylaltban — karácsony egész évben. 40 perc a tényleges munka — a várakozás megéri. Igazi kihívás, de a vendégeid ámulatba ejtő fogás vár a végén.',
       metaDescription: 'Vaníliás porcukor és dió ízvilága fagylaltban — karácsony egész évben. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Haladó', time: '40 perc', servings: 8,
       image: '/images/recipe-39.png', hasVideo: false,
@@ -1880,7 +1880,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 186, title: 'Zabpelyhes Fahéjas Fagylalt', slug: 'zabpelyhes-fahéjas-fagylalt',
-      description: 'Pirított zabpehely, fahéj és barna cukor — reggeli a desszertben.',
+      description: 'Pirított zabpehely, fahéj és barna cukor — reggeli a desszertben. Kb. 45 perc munkát igényel, a fagyasztás ideje nem számít bele. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá.',
       metaDescription: 'Pirított zabpehely, fahéj és barna cukor — reggeli a desszertben. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Könnyű', time: '45 perc', servings: 2,
       image: '/images/recipe-40.png', hasVideo: false,
@@ -1889,7 +1889,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 187, title: 'Rizspuding Fagylalt', slug: 'rizspuding-fagylalt',
-      description: 'Krémes rizspuding ízvilága megfagyasztva — rőzseőrző, vaníliás.',
+      description: 'Krémes rizspuding ízvilága megfagyasztva — rőzseőrző, vaníliás. Időigényesebb recept, de a 50 perc munkafázis eredménye prémium minőségű desszert. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni.',
       metaDescription: 'Krémes rizspuding ízvilága megfagyasztva — rőzseőrző, vaníliás. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Közepes', time: '50 perc', servings: 4,
       image: '/images/recipe-41.png', hasVideo: false,
@@ -1898,7 +1898,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 188, title: 'Bundáskenyér Fagylalt', slug: 'bundaskenyer-fagylalt',
-      description: 'Francia pirított kenyér (pain perdu) ízű fagylalt vaníliával.',
+      description: 'Francia pirított kenyér (pain perdu) ízű fagylalt vaníliával. Több lépésből áll, de a végeredmény cukrászdai minőségű. Az egész família kedvence lesz az első kóstolótól.',
       metaDescription: 'Francia pirított kenyér (pain perdu) ízű fagylalt vaníliával. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Haladó', time: '60 perc', servings: 4,
       image: '/images/recipe-42.png', hasVideo: false,
@@ -1907,7 +1907,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 189, title: 'Égő Narancs Fagylalt', slug: 'ego-narancs-fagylalt',
-      description: 'Karamellizált narancshéj és vérnarancs lé — tél tüzei fagylaltban.',
+      description: 'Karamellizált narancshéj és vérnarancs lé — tél tüzei fagylaltban. 15 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető.',
       metaDescription: 'Karamellizált narancshéj és vérnarancs lé — tél tüzei fagylaltban. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Könnyű', time: '15 perc', servings: 6,
       image: '/images/recipe-43.png', hasVideo: false,
@@ -1916,7 +1916,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 190, title: 'Physalis Fagylalt', slug: 'physalis-fagylalt',
-      description: 'Arany bogyó (physalis) savanykás, citrusos ízű fagylalt krémes alapon.',
+      description: 'Arany bogyó (physalis) savanykás, citrusos ízű fagylalt krémes alapon. 20 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Egy kis előkészítést igényel, de az eredmény minden percet megér.',
       metaDescription: 'Arany bogyó (physalis) savanykás, citrusos ízű fagylalt krémes alapon. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Közepes', time: '20 perc', servings: 6,
       image: '/images/recipe-44.png', hasVideo: false,
@@ -1925,7 +1925,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 191, title: 'Kakaóbab Nibs Fagylalt', slug: 'kakaoban-nibs-fagylalt',
-      description: 'Nyers kakaóbab töret és extra étcsokoládé — purista csokiimádat.',
+      description: 'Nyers kakaóbab töret és extra étcsokoládé — purista csokiimádat. Több lépésből áll, de a végeredmény cukrászdai minőségű. Klasszikus recept, ami sosem megy ki a divatból.',
       metaDescription: 'Nyers kakaóbab töret és extra étcsokoládé — purista csokiimádat. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Haladó', time: '25 perc', servings: 8,
       image: '/images/recipe-45.png', hasVideo: false,
@@ -1934,7 +1934,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 192, title: 'Tejföl Fagylalt', slug: 'tejfol-fagylalt',
-      description: 'Magyar klasszikus — krémes tejföl alapú fagylalt citromhéjjal.',
+      description: 'Magyar klasszikus — krémes tejföl alapú fagylalt citromhéjjal. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető. Az egész família kedvence lesz az első kóstolótól.',
       metaDescription: 'Magyar klasszikus — krémes tejföl alapú fagylalt citromhéjjal. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Könnyű', time: '30 perc', servings: 2,
       image: '/images/recipe-1.png', hasVideo: false,
@@ -1943,7 +1943,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 193, title: 'Szilvás Fahéjas Fagylalt', slug: 'szilvas-fahéjas-fagylalt',
-      description: 'Szilvalekvár és fahéj kombinációja — őszi kert a tálkában.',
+      description: 'Szilvalekvár és fahéj kombinációja — őszi kert a tálkában. A 35 perc munkafázis után a hűtő elvégzi a többit. Otthon is elkészíthető, ha követed a lépéseket.',
       metaDescription: 'Szilvalekvár és fahéj kombinációja — őszi kert a tálkában. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Közepes', time: '35 perc', servings: 4,
       image: '/images/recipe-2.png', hasVideo: false,
@@ -1952,7 +1952,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 194, title: 'Kókuszcukor Fagylalt', slug: 'kokuszcukor-fagylalt',
-      description: 'Kókuszcukorral édesített vaníliás fagylalt — természetes, karamelles.',
+      description: 'Kókuszcukorral édesített vaníliás fagylalt — természetes, karamelles. Kb. 40 perc munkát igényel, a fagyasztás ideje nem számít bele. Haladóknak ajánlott recept, amely igazán különleges desszertet eredményez.',
       metaDescription: 'Kókuszcukorral édesített vaníliás fagylalt — természetes, karamelles. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Haladó', time: '40 perc', servings: 4,
       image: '/images/recipe-3.png', hasVideo: false,
@@ -1961,7 +1961,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 195, title: 'Szántóföldi Áfonya Fagylalt', slug: 'szantoföldi-afonya-fagylalt',
-      description: 'Vadon gyűjtött szántóföldi áfonyával főzött intenzív kék fagylalt.',
+      description: 'Vadon gyűjtött szántóföldi áfonyával főzött intenzív kék fagylalt. Kb. 45 perc munkát igényel, a fagyasztás ideje nem számít bele. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető.',
       metaDescription: 'Vadon gyűjtött szántóföldi áfonyával főzött intenzív kék fagylalt. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Könnyű', time: '45 perc', servings: 6,
       image: '/images/recipe-4.png', hasVideo: false,
@@ -1970,7 +1970,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 196, title: 'Piskóta Fagylalt', slug: 'piskota-fagylalt',
-      description: 'Könnyű piskótamorzsából és tejszínből készített fehér fagylalt.',
+      description: 'Könnyű piskótamorzsából és tejszínből készített fehér fagylalt. A 50 perc előkészítési idő után a türelem biztosan megtérül. Egy kis előkészítést igényel, de az eredmény minden percet megér.',
       metaDescription: 'Könnyű piskótamorzsából és tejszínből készített fehér fagylalt. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Közepes', time: '50 perc', servings: 6,
       image: '/images/recipe-5.png', hasVideo: false,
@@ -1979,7 +1979,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 197, title: 'Kínai Ötfűszer Fagylalt', slug: 'kinai-otfuszer-fagylalt',
-      description: 'Csillagánizs, fahéj, szegfűszeg, koriander és bors fagylaltban.',
+      description: 'Csillagánizs, fahéj, szegfűszeg, koriander és bors fagylaltban. Időigényesebb recept, de a 60 perc munkafázis eredménye prémium minőségű desszert. Több lépésből áll, de a végeredmény cukrászdai minőségű.',
       metaDescription: 'Csillagánizs, fahéj, szegfűszeg, koriander és bors fagylaltban. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Haladó', time: '60 perc', servings: 8,
       image: '/images/recipe-6.png', hasVideo: false,
@@ -1988,7 +1988,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 198, title: 'Mentol Borsos Fagylalt', slug: 'mentol-borsos-fagylalt',
-      description: 'Friss mentolos-borsos ízű, rendkívül hűsítő fagylalt.',
+      description: 'Friss mentolos-borsos ízű, rendkívül hűsítő fagylalt. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető. Tökéletes minden évszakban, de különösen nyáron ellenállhatatlan.',
       metaDescription: 'Friss mentolos-borsos ízű, rendkívül hűsítő fagylalt. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Könnyű', time: '15 perc', servings: 2,
       image: '/images/recipe-7.png', hasVideo: false,
@@ -1997,7 +1997,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 199, title: 'Fekete Ribizli Joghurt Fagylalt', slug: 'fekete-ribizli-joghurt-fagylalt',
-      description: 'Görög joghurt és cassis (fekete ribizli) — savanykás és friss.',
+      description: 'Görög joghurt és cassis (fekete ribizli) — savanykás és friss. Mindössze 20 perc alatt az asztalon van. Némi konyhai tapasztalattal bátran belevághat bárki.',
       metaDescription: 'Görög joghurt és cassis (fekete ribizli) — savanykás és friss. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Közepes', time: '20 perc', servings: 4,
       image: '/images/recipe-8.png', hasVideo: false,
@@ -2006,7 +2006,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 200, title: 'Görögdinnye Feta Fagylalt', slug: 'gorogdinnye-feta-fagylalt',
-      description: 'Görögdinnye és feta sajt — nyári görög ihletésű különlegesség.',
+      description: 'Görögdinnye és feta sajt — nyári görög ihletésű különlegesség. Igazi kihívás, de a vendégeid ámulatba ejtő fogás vár a végén. Tökéletes minden évszakban, de különösen nyáron ellenállhatatlan.',
       metaDescription: 'Görögdinnye és feta sajt — nyári görög ihletésű különlegesség. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Haladó', time: '25 perc', servings: 4,
       image: '/images/recipe-9.png', hasVideo: false,
@@ -2015,7 +2015,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 201, title: 'Isler Fagylalt', slug: 'isler-fagylalt',
-      description: 'Isler sütemény ihlette — ribizlilekváros-csokoládés párosítás.',
+      description: 'Isler sütemény ihlette — ribizlilekváros-csokoládés párosítás. A 30 perc munkafázis után a hűtő elvégzi a többit. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá.',
       metaDescription: 'Isler sütemény ihlette — ribizlilekváros-csokoládés párosítás. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Könnyű', time: '30 perc', servings: 6,
       image: '/images/recipe-10.png', hasVideo: false,
@@ -2024,7 +2024,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 202, title: 'Feketeszeder Lekvár Fagylalt', slug: 'feketeszeder-lekvár-fagylalt',
-      description: 'Házi feketeszeder lekvárral márványosított tejszínes vaníliás alap.',
+      description: 'Házi feketeszeder lekvárral márványosított tejszínes vaníliás alap. A 35 perc munkafázis után a hűtő elvégzi a többit. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek.',
       metaDescription: 'Házi feketeszeder lekvárral márványosított tejszínes vaníliás alap. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Közepes', time: '35 perc', servings: 6,
       image: '/images/recipe-11.png', hasVideo: false,
@@ -2033,7 +2033,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 203, title: 'Eperlekvár Marmorált Fagylalt', slug: 'eperlekvár-marmoralt-fagylalt',
-      description: 'Sima vaníliás alapon csavart házi eperlekvár — látványos és finom.',
+      description: 'Sima vaníliás alapon csavart házi eperlekvár — látványos és finom. Kb. 40 perc munkát igényel, a fagyasztás ideje nem számít bele. Több lépésből áll, de a végeredmény cukrászdai minőségű.',
       metaDescription: 'Sima vaníliás alapon csavart házi eperlekvár — látványos és finom. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Haladó', time: '40 perc', servings: 8,
       image: '/images/recipe-12.png', hasVideo: false,
@@ -2042,7 +2042,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 204, title: 'Miso Karamell Sós Fagylalt', slug: 'miso-karamell-sos-fagylalt',
-      description: 'Fehér miso, tengeri só és karamell — umami sós-édes fagylalt.',
+      description: 'Fehér miso, tengeri só és karamell — umami sós-édes fagylalt. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott. Az egész família kedvence lesz az első kóstolótól.',
       metaDescription: 'Fehér miso, tengeri só és karamell — umami sós-édes fagylalt. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Könnyű', time: '45 perc', servings: 2,
       image: '/images/recipe-13.png', hasVideo: false,
@@ -2051,7 +2051,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 205, title: 'Kókuszos Rum Raisin Fagylalt', slug: 'kokuszos-rum-raisin-fagylalt',
-      description: 'Rumba áztatott mazsola és kókusztej — karibi klasszikus.',
+      description: 'Rumba áztatott mazsola és kókusztej — karibi klasszikus. Némi konyhai tapasztalattal bátran belevághat bárki. Klasszikus recept, ami sosem megy ki a divatból.',
       metaDescription: 'Rumba áztatott mazsola és kókusztej — karibi klasszikus. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Közepes', time: '50 perc', servings: 4,
       image: '/images/recipe-14.png', hasVideo: false,
@@ -2060,7 +2060,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 206, title: 'Grüntea Méz Fagylalt', slug: 'gruntea-mez-fagylalt',
-      description: 'Gyenge zöldtea por és erdei méz — keleti harmónia.',
+      description: 'Gyenge zöldtea por és erdei méz — keleti harmónia. Haladóknak ajánlott recept, amely igazán különleges desszertet eredményez. Tökéletes minden évszakban, de különösen nyáron ellenállhatatlan.',
       metaDescription: 'Gyenge zöldtea por és erdei méz — keleti harmónia. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Haladó', time: '60 perc', servings: 4,
       image: '/images/recipe-15.png', hasVideo: false,
@@ -2069,7 +2069,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 207, title: 'Mályvacukor Csokoládé Fagylalt', slug: 'malyvacukor-csokolade-fagylalt',
-      description: 'Pirított mályvacukor és tejcsokoládé — smores pohárban.',
+      description: 'Pirított mályvacukor és tejcsokoládé — smores pohárban. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott. Klasszikus recept, ami sosem megy ki a divatból.',
       metaDescription: 'Pirított mályvacukor és tejcsokoládé — smores pohárban. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Könnyű', time: '15 perc', servings: 6,
       image: '/images/recipe-16.png', hasVideo: false,
@@ -2078,7 +2078,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 208, title: 'Kakaós Csiga Fagylalt', slug: 'kakaos-csiga-fagylalt',
-      description: 'A vaníliás csiga ízei: kakaó, vaníliás tészta és citromhéj.',
+      description: 'A vaníliás csiga ízei: kakaó, vaníliás tészta és citromhéj. Otthon is elkészíthető, ha követed a lépéseket. Klasszikus recept, ami sosem megy ki a divatból.',
       metaDescription: 'A vaníliás csiga ízei: kakaó, vaníliás tészta és citromhéj. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Közepes', time: '20 perc', servings: 6,
       image: '/images/recipe-17.png', hasVideo: false,
@@ -2087,7 +2087,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 209, title: 'Narancsos Zefír Fagylalt', slug: 'narancsos-zefír-fagylalt',
-      description: 'Narancsvirág és zefír (török édesség) ízű krémes fagylalt.',
+      description: 'Narancsvirág és zefír (török édesség) ízű krémes fagylalt. 25 perc a tényleges munka — a várakozás megéri. Haladó recept, amellyel professzionális szintű desszertet varázsolhatsz az asztalra.',
       metaDescription: 'Narancsvirág és zefír (török édesség) ízű krémes fagylalt. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Haladó', time: '25 perc', servings: 8,
       image: '/images/recipe-18.png', hasVideo: false,
@@ -2096,7 +2096,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 210, title: 'Fahéjas Alma Sorbé Fagylalt', slug: 'fahéjas-alma-sorbe-fagylalt',
-      description: 'Almaszósz és fahéj alapú könnyű, frissítő fahéjas alma fagylalt.',
+      description: 'Almaszósz és fahéj alapú könnyű, frissítő fahéjas alma fagylalt. Egyszerű alaprecept, amivel bárki sikerrel készítheti el. Az egész família kedvence lesz az első kóstolótól.',
       metaDescription: 'Almaszósz és fahéj alapú könnyű, frissítő fahéjas alma fagylalt. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Könnyű', time: '30 perc', servings: 2,
       image: '/images/recipe-19.png', hasVideo: false,
@@ -2105,7 +2105,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 211, title: 'Pisztáciás Málna Fagylalt', slug: 'pisztacias-malnas-fagylalt',
-      description: 'Zöld pisztácia és piros málna — szín- és ízkontrasztok.',
+      description: 'Zöld pisztácia és piros málna — szín- és ízkontrasztok. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek. Az egész família kedvence lesz az első kóstolótól.',
       metaDescription: 'Zöld pisztácia és piros málna — szín- és ízkontrasztok. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Közepes', time: '35 perc', servings: 4,
       image: '/images/recipe-20.png', hasVideo: false,
@@ -2114,7 +2114,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 212, title: 'Tejcsokoládé Mogyorós Fagylalt', slug: 'tejcsokolade-mogyoros-fagylalt',
-      description: 'Tejcsokoládé és pirított mogyoró — a legszebb párosa.',
+      description: 'Tejcsokoládé és pirított mogyoró — a legszebb párosa. A 40 perc munkafázis után a hűtő elvégzi a többit. Több lépésből áll, de a végeredmény cukrászdai minőségű.',
       metaDescription: 'Tejcsokoládé és pirított mogyoró — a legszebb párosa. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Haladó', time: '40 perc', servings: 4,
       image: '/images/recipe-21.png', hasVideo: false,
@@ -2123,7 +2123,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 213, title: 'Vaníliás Sárgabarack Swirl Fagylalt', slug: 'vanilias-sargabarack-swirl',
-      description: 'Friss sárgabarack lekvárral márványos vaníliás alap.',
+      description: 'Friss sárgabarack lekvárral márványos vaníliás alap. Egyszerű alaprecept, amivel bárki sikerrel készítheti el. Tökéletes minden évszakban, de különösen nyáron ellenállhatatlan.',
       metaDescription: 'Friss sárgabarack lekvárral márványos vaníliás alap. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Könnyű', time: '45 perc', servings: 6,
       image: '/images/recipe-22.png', hasVideo: false,
@@ -2132,7 +2132,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 214, title: 'Fahéjas Gesztenye Fagylalt', slug: 'fahéjas-gesztenye-fagylalt',
-      description: 'Gesztenyepüré és fahéj kombinációja — téli tűz pohárban.',
+      description: 'Gesztenyepüré és fahéj kombinációja — téli tűz pohárban. Némi konyhai tapasztalattal bátran belevághat bárki. Tökéletes minden évszakban, de különösen nyáron ellenállhatatlan.',
       metaDescription: 'Gesztenyepüré és fahéj kombinációja — téli tűz pohárban. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Közepes', time: '50 perc', servings: 6,
       image: '/images/recipe-23.png', hasVideo: false,
@@ -2141,7 +2141,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 215, title: 'Kávés Baileys Fagylalt', slug: 'kavas-baileys-fagylalt',
-      description: 'Ír kávélikőr és espresso — Baileys fagylalt felnőtteknek.',
+      description: 'Ír kávélikőr és espresso — Baileys fagylalt felnőtteknek. Haladóknak ajánlott recept, amely igazán különleges desszertet eredményez. Klasszikus recept, ami sosem megy ki a divatból.',
       metaDescription: 'Ír kávélikőr és espresso — Baileys fagylalt felnőtteknek. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Haladó', time: '60 perc', servings: 8,
       image: '/images/recipe-24.png', hasVideo: false,
@@ -2150,7 +2150,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 216, title: 'Csokoládés Kókusz Rum Fagylalt', slug: 'csokolades-kokusz-rum-fagylalt',
-      description: 'Étcsokoládé, kókusztej és egy löket rum — karibi ízrobbanás.',
+      description: 'Étcsokoládé, kókusztej és egy löket rum — karibi ízrobbanás. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod. Az egész família kedvence lesz az első kóstolótól.',
       metaDescription: 'Étcsokoládé, kókusztej és egy löket rum — karibi ízrobbanás. — fagyi.com',
       category: 'Klasszikus Fagylalt', difficulty: 'Könnyű', time: '15 perc', servings: 2,
       image: '/images/recipe-25.png', hasVideo: false,
@@ -2159,7 +2159,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 217, title: 'Pistacchio di Bronte Gelato', slug: 'pistacchio-di-bronte-gelato',
-      description: 'Eredeti szicíliai Bronte-pisztácia 100%-os pasztával — a legigazibb olasz pisztáciás.',
+      description: 'Eredeti szicíliai Bronte-pisztácia 100%-os pasztával — a legigazibb olasz pisztáciás. Mindössze 20 perc alatt az asztalon van. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek.',
       metaDescription: 'Eredeti szicíliai Bronte-pisztácia 100%-os pasztával — a legigazibb olasz pisztáciás. — fagyi.com',
       category: 'Gelato', difficulty: 'Közepes', time: '20 perc', servings: 4,
       image: '/images/recipe-26.png', hasVideo: false,
@@ -2168,7 +2168,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 218, title: 'Stracciatella Classica Gelato', slug: 'stracciatella-classica-gelato',
-      description: 'Vaníliás base-ben olvadt étcsokoládé csíkok — az olasz fagylaltosok klasszikusa.',
+      description: 'Vaníliás base-ben olvadt étcsokoládé csíkok — az olasz fagylaltosok klasszikusa. Haladó recept, amellyel professzionális szintű desszertet varázsolhatsz az asztalra. Tálald kis porcióban, gelato stílusban — a minőség mindent felülír.',
       metaDescription: 'Vaníliás base-ben olvadt étcsokoládé csíkok — az olasz fagylaltosok klasszikusa. — fagyi.com',
       category: 'Gelato', difficulty: 'Haladó', time: '25 perc', servings: 4,
       image: '/images/recipe-27.png', hasVideo: false,
@@ -2177,7 +2177,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 219, title: 'Nocciola Piemontese Gelato', slug: 'nocciola-piemontese-gelato',
-      description: 'Piemonte-i pirított mogyoróból — a Nutella születési helye ihletésére.',
+      description: 'Piemonte-i pirított mogyoróból — a Nutella születési helye ihletésére. Kb. 30 perc munkát igényel, a fagyasztás ideje nem számít bele. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető.',
       metaDescription: 'Piemonte-i pirított mogyoróból — a Nutella születési helye ihletésére. — fagyi.com',
       category: 'Gelato', difficulty: 'Könnyű', time: '30 perc', servings: 6,
       image: '/images/recipe-28.png', hasVideo: false,
@@ -2186,7 +2186,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 220, title: 'Tiramisu Gelato', slug: 'tiramisu-gelato-olasz',
-      description: 'Mascarpone, espresso, ladyfinger — az olasz tiramisu fagylalt formában.',
+      description: 'Mascarpone, espresso, ladyfinger — az olasz tiramisu fagylalt formában. Kb. 35 perc munkát igényel, a fagyasztás ideje nem számít bele. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni.',
       metaDescription: 'Mascarpone, espresso, ladyfinger — az olasz tiramisu fagylalt formában. — fagyi.com',
       category: 'Gelato', difficulty: 'Közepes', time: '35 perc', servings: 6,
       image: '/images/recipe-29.png', hasVideo: false,
@@ -2195,7 +2195,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 221, title: 'Crema Catalana Gelato', slug: 'crema-catalana-gelato',
-      description: 'Spanyol sült krém ízű gelato — karamellizált cukorral a tetején.',
+      description: 'Spanyol sült krém ízű gelato — karamellizált cukorral a tetején. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval. Tálald kis porcióban, gelato stílusban — a minőség mindent felülír.',
       metaDescription: 'Spanyol sült krém ízű gelato — karamellizált cukorral a tetején. — fagyi.com',
       category: 'Gelato', difficulty: 'Haladó', time: '40 perc', servings: 8,
       image: '/images/recipe-30.png', hasVideo: false,
@@ -2204,7 +2204,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 222, title: 'Fragola Fresca Gelato', slug: 'fragola-fresca-gelato',
-      description: 'Friss szamóca olasz módra — kevesebb zsír, intenzív eper íz.',
+      description: 'Friss szamóca olasz módra — kevesebb zsír, intenzív eper íz. A 45 perc munkafázis után a hűtő elvégzi a többit. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott.',
       metaDescription: 'Friss szamóca olasz módra — kevesebb zsír, intenzív eper íz. — fagyi.com',
       category: 'Gelato', difficulty: 'Könnyű', time: '45 perc', servings: 2,
       image: '/images/recipe-31.png', hasVideo: false,
@@ -2213,7 +2213,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 223, title: 'Limone di Sorrento Gelato', slug: 'limone-sorrento-gelato',
-      description: 'Sorrento-i citrom sorbet-gelato — éles citrus, sima textúra.',
+      description: 'Sorrento-i citrom sorbet-gelato — éles citrus, sima textúra. Némi konyhai tapasztalattal bátran belevághat bárki. Az olasz gelato titka a kevesebb levegő és a több íz — ez a recept is ezt adja.',
       metaDescription: 'Sorrento-i citrom sorbet-gelato — éles citrus, sima textúra. — fagyi.com',
       category: 'Gelato', difficulty: 'Közepes', time: '50 perc', servings: 4,
       image: '/images/recipe-32.png', hasVideo: false,
@@ -2222,7 +2222,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 224, title: 'Ricotta e Miele Gelato', slug: 'ricotta-miele-gelato',
-      description: 'Friss ricotta és szicíliai narancsméz — egyszerűség és gazdagság.',
+      description: 'Friss ricotta és szicíliai narancsméz — egyszerűség és gazdagság. Haladóknak ajánlott recept, amely igazán különleges desszertet eredményez. Tálald kis porcióban, gelato stílusban — a minőség mindent felülír.',
       metaDescription: 'Friss ricotta és szicíliai narancsméz — egyszerűség és gazdagság. — fagyi.com',
       category: 'Gelato', difficulty: 'Haladó', time: '60 perc', servings: 4,
       image: '/images/recipe-33.png', hasVideo: false,
@@ -2231,7 +2231,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 225, title: 'Amarena Gelato', slug: 'amarena-gelato',
-      description: 'Olasz amarena meggyel és mandulával — Bolognai különlegesség.',
+      description: 'Olasz amarena meggyel és mandulával — Bolognai különlegesség. 15 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá.',
       metaDescription: 'Olasz amarena meggyel és mandulával — Bolognai különlegesség. — fagyi.com',
       category: 'Gelato', difficulty: 'Könnyű', time: '15 perc', servings: 6,
       image: '/images/recipe-34.png', hasVideo: false,
@@ -2240,7 +2240,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 226, title: 'Bacio Gelato', slug: 'bacio-gelato',
-      description: 'Csokoládé és mogyoró — mint a Bacio bonbon, de krémes fagylaltban.',
+      description: 'Csokoládé és mogyoró — mint a Bacio bonbon, de krémes fagylaltban. Mindössze 20 perc alatt az asztalon van. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni.',
       metaDescription: 'Csokoládé és mogyoró — mint a Bacio bonbon, de krémes fagylaltban. — fagyi.com',
       category: 'Gelato', difficulty: 'Közepes', time: '20 perc', servings: 6,
       image: '/images/recipe-35.png', hasVideo: false,
@@ -2249,7 +2249,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 227, title: 'Fior di Latte Gelato', slug: 'fior-di-latte-gelato',
-      description: 'Csak tej, tejszín, cukor — a legtisztább olasz tejfagylalt.',
+      description: 'Csak tej, tejszín, cukor — a legtisztább olasz tejfagylalt. Haladó recept, amellyel professzionális szintű desszertet varázsolhatsz az asztalra. Sűrűbb és krémesebb mint a hagyományos fagylalt — ez az igazi olasz élmény.',
       metaDescription: 'Csak tej, tejszín, cukor — a legtisztább olasz tejfagylalt. — fagyi.com',
       category: 'Gelato', difficulty: 'Haladó', time: '25 perc', servings: 8,
       image: '/images/recipe-36.png', hasVideo: false,
@@ -2258,7 +2258,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 228, title: 'Malaga Gelato', slug: 'malaga-gelato',
-      description: 'Malaga bor és mazsolával — spanyol desszert bor fagylalt formában.',
+      description: 'Malaga bor és mazsolával — spanyol desszert bor fagylalt formában. Kb. 30 perc munkát igényel, a fagyasztás ideje nem számít bele. Egyszerű alaprecept, amivel bárki sikerrel készítheti el.',
       metaDescription: 'Malaga bor és mazsolával — spanyol desszert bor fagylalt formában. — fagyi.com',
       category: 'Gelato', difficulty: 'Könnyű', time: '30 perc', servings: 2,
       image: '/images/recipe-37.png', hasVideo: false,
@@ -2267,7 +2267,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 229, title: 'Gianduja Gelato', slug: 'gianduja-gelato',
-      description: 'Torinói mogyorós tejcsokoládé pasztából — Gianduja eredeti receptje.',
+      description: 'Torinói mogyorós tejcsokoládé pasztából — Gianduja eredeti receptje. A 35 perc munkafázis után a hűtő elvégzi a többit. Némi konyhai tapasztalattal bátran belevághat bárki.',
       metaDescription: 'Torinói mogyorós tejcsokoládé pasztából — Gianduja eredeti receptje. — fagyi.com',
       category: 'Gelato', difficulty: 'Közepes', time: '35 perc', servings: 4,
       image: '/images/recipe-38.png', hasVideo: false,
@@ -2276,7 +2276,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 230, title: 'Cassata Siciliana Gelato', slug: 'cassata-siciliana-gelato',
-      description: 'Szicíliai cassata — kandírozott gyümölcsök, marzipán és ricotta gelato.',
+      description: 'Szicíliai cassata — kandírozott gyümölcsök, marzipán és ricotta gelato. Haladóknak ajánlott recept, amely igazán különleges desszertet eredményez. Olasz technikával, otthoni hozzávalókkal — vacsoravendégek kedvence lesz.',
       metaDescription: 'Szicíliai cassata — kandírozott gyümölcsök, marzipán és ricotta gelato. — fagyi.com',
       category: 'Gelato', difficulty: 'Haladó', time: '40 perc', servings: 4,
       image: '/images/recipe-39.png', hasVideo: false,
@@ -2285,7 +2285,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 231, title: 'Cioccolato Fondente Gelato', slug: 'cioccolato-fondente-gelato',
-      description: '70%-os étcsokoládé — sötét, intenzív, ellenállhatatlan gelato.',
+      description: '70%-os étcsokoládé — sötét, intenzív, ellenállhatatlan gelato. 45 perc a tényleges munka — a várakozás megéri. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott.',
       metaDescription: '70%-os étcsokoládé — sötét, intenzív, ellenállhatatlan gelato. — fagyi.com',
       category: 'Gelato', difficulty: 'Könnyű', time: '45 perc', servings: 6,
       image: '/images/recipe-40.png', hasVideo: false,
@@ -2294,7 +2294,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 232, title: 'Cocco Tropicale Gelato', slug: 'cocco-tropicale-gelato',
-      description: 'Friss kókusztejből és kókuszreszelékből készített trópusi gelato.',
+      description: 'Friss kókusztejből és kókuszreszelékből készített trópusi gelato. Egy kis előkészítést igényel, de az eredmény minden percet megér. Az olasz gelato titka a kevesebb levegő és a több íz — ez a recept is ezt adja.',
       metaDescription: 'Friss kókusztejből és kókuszreszelékből készített trópusi gelato. — fagyi.com',
       category: 'Gelato', difficulty: 'Közepes', time: '50 perc', servings: 6,
       image: '/images/recipe-41.png', hasVideo: false,
@@ -2303,7 +2303,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 233, title: 'Cannella Gelato', slug: 'cannella-gelato',
-      description: 'Ceylon fahéj és vaníliás tej — melegítő olasz desszert.',
+      description: 'Ceylon fahéj és vaníliás tej — melegítő olasz desszert. Több lépésből áll, de a végeredmény cukrászdai minőségű. Olasz technikával, otthoni hozzávalókkal — vacsoravendégek kedvence lesz.',
       metaDescription: 'Ceylon fahéj és vaníliás tej — melegítő olasz desszert. — fagyi.com',
       category: 'Gelato', difficulty: 'Haladó', time: '60 perc', servings: 8,
       image: '/images/recipe-42.png', hasVideo: false,
@@ -2312,7 +2312,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 234, title: 'Zuppa Inglese Gelato', slug: 'zuppa-inglese-gelato',
-      description: 'Rum, Alchermes likőr és piskóta — az olasz trifle fagylaltban.',
+      description: 'Rum, Alchermes likőr és piskóta — az olasz trifle fagylaltban. Alig 15 perc alatt kész — az egyik leggyorsabb fagylalt recept. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá.',
       metaDescription: 'Rum, Alchermes likőr és piskóta — az olasz trifle fagylaltban. — fagyi.com',
       category: 'Gelato', difficulty: 'Könnyű', time: '15 perc', servings: 2,
       image: '/images/recipe-43.png', hasVideo: false,
@@ -2321,7 +2321,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 235, title: 'Panna Cotta Gelato', slug: 'panna-cotta-gelato',
-      description: 'Panna cotta ízvilága — gyümölcszselé és tejszín fagylaltban megvalósítva.',
+      description: 'Panna cotta ízvilága — gyümölcszselé és tejszín fagylaltban megvalósítva. Otthon is elkészíthető, ha követed a lépéseket. Sűrűbb és krémesebb mint a hagyományos fagylalt — ez az igazi olasz élmény.',
       metaDescription: 'Panna cotta ízvilága — gyümölcszselé és tejszín fagylaltban megvalósítva. — fagyi.com',
       category: 'Gelato', difficulty: 'Közepes', time: '20 perc', servings: 4,
       image: '/images/recipe-44.png', hasVideo: false,
@@ -2330,7 +2330,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 236, title: 'Zabaione Gelato', slug: 'zabaione-gelato',
-      description: 'Tojásos Marsala boros zabaglione — klasszikus olasz cukrászdai ízélmény.',
+      description: 'Tojásos Marsala boros zabaglione — klasszikus olasz cukrászdai ízélmény. A 25 perc munkafázis után a hűtő elvégzi a többit. Több lépésből áll, de a végeredmény cukrászdai minőségű.',
       metaDescription: 'Tojásos Marsala boros zabaglione — klasszikus olasz cukrászdai ízélmény. — fagyi.com',
       category: 'Gelato', difficulty: 'Haladó', time: '25 perc', servings: 4,
       image: '/images/recipe-45.png', hasVideo: false,
@@ -2339,7 +2339,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 237, title: 'Cioccolato Bianco Frutti Gelato', slug: 'cioccolato-bianco-frutti-gelato',
-      description: 'Fehér csokoládé és piros bogyós gyümölcsök — kontrasztos olasz gelato.',
+      description: 'Fehér csokoládé és piros bogyós gyümölcsök — kontrasztos olasz gelato. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá. Olasz technikával, otthoni hozzávalókkal — vacsoravendégek kedvence lesz.',
       metaDescription: 'Fehér csokoládé és piros bogyós gyümölcsök — kontrasztos olasz gelato. — fagyi.com',
       category: 'Gelato', difficulty: 'Könnyű', time: '30 perc', servings: 6,
       image: '/images/recipe-1.png', hasVideo: false,
@@ -2348,7 +2348,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 238, title: 'Sesamo Nero Gelato', slug: 'sesamo-nero-gelato',
-      description: 'Fekete szezámpaszta és szezámolaj infúzió — japán-olasz fúzió.',
+      description: 'Fekete szezámpaszta és szezámolaj infúzió — japán-olasz fúzió. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek. Tálald kis porcióban, gelato stílusban — a minőség mindent felülír.',
       metaDescription: 'Fekete szezámpaszta és szezámolaj infúzió — japán-olasz fúzió. — fagyi.com',
       category: 'Gelato', difficulty: 'Közepes', time: '35 perc', servings: 6,
       image: '/images/recipe-2.png', hasVideo: false,
@@ -2357,7 +2357,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 239, title: 'Pistacchio e Cioccolato Gelato', slug: 'pistacchio-cioccolato-gelato',
-      description: 'Pisztácia és étcsokoládé rétegesen — piemontei párosítás.',
+      description: 'Pisztácia és étcsokoládé rétegesen — piemontei párosítás. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval. Tálald kis porcióban, gelato stílusban — a minőség mindent felülír.',
       metaDescription: 'Pisztácia és étcsokoládé rétegesen — piemontei párosítás. — fagyi.com',
       category: 'Gelato', difficulty: 'Haladó', time: '40 perc', servings: 8,
       image: '/images/recipe-3.png', hasVideo: false,
@@ -2366,7 +2366,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 240, title: 'Cachi Dolce Gelato', slug: 'cachi-dolce-gelato',
-      description: 'Érett kakiból (datolyaszilva) — mézédes, krémes őszi gelato.',
+      description: 'Érett kakiból (datolyaszilva) — mézédes, krémes őszi gelato. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető. Tálald kis porcióban, gelato stílusban — a minőség mindent felülír.',
       metaDescription: 'Érett kakiból (datolyaszilva) — mézédes, krémes őszi gelato. — fagyi.com',
       category: 'Gelato', difficulty: 'Könnyű', time: '45 perc', servings: 2,
       image: '/images/recipe-4.png', hasVideo: false,
@@ -2375,7 +2375,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 241, title: 'Fico e Miele Gelato', slug: 'fico-miele-gelato',
-      description: 'Friss füge és méz — mediterrán nyár fagylalt formájában.',
+      description: 'Friss füge és méz — mediterrán nyár fagylalt formájában. A 50 perc előkészítési idő után a türelem biztosan megtérül. Egy kis előkészítést igényel, de az eredmény minden percet megér.',
       metaDescription: 'Friss füge és méz — mediterrán nyár fagylalt formájában. — fagyi.com',
       category: 'Gelato', difficulty: 'Közepes', time: '50 perc', servings: 4,
       image: '/images/recipe-5.png', hasVideo: false,
@@ -2384,7 +2384,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 242, title: 'Bergamotto Gelato', slug: 'bergamotto-gelato',
-      description: 'Bergamott citrus intenzív ízével — Calabria legikonikusabb fagylaltja.',
+      description: 'Bergamott citrus intenzív ízével — Calabria legikonikusabb fagylaltja. A 60 perc előkészítési idő után a türelem biztosan megtérül. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval.',
       metaDescription: 'Bergamott citrus intenzív ízével — Calabria legikonikusabb fagylaltja. — fagyi.com',
       category: 'Gelato', difficulty: 'Haladó', time: '60 perc', servings: 4,
       image: '/images/recipe-6.png', hasVideo: false,
@@ -2393,7 +2393,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 243, title: 'Marron Glace Gelato', slug: 'marron-glace-gelato',
-      description: 'Kandírozott gesztenye krémmel — Piemonte téli ragyogása.',
+      description: 'Kandírozott gesztenye krémmel — Piemonte téli ragyogása. 15 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Egyszerű alaprecept, amivel bárki sikerrel készítheti el.',
       metaDescription: 'Kandírozott gesztenye krémmel — Piemonte téli ragyogása. — fagyi.com',
       category: 'Gelato', difficulty: 'Könnyű', time: '15 perc', servings: 6,
       image: '/images/recipe-7.png', hasVideo: false,
@@ -2402,7 +2402,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 244, title: 'Menta e Cioccolato Gelato', slug: 'menta-cioccolato-gelato',
-      description: 'Friss menta és étcsokoládé chipek — After Eight életérzés.',
+      description: 'Friss menta és étcsokoládé chipek — After Eight életérzés. Otthon is elkészíthető, ha követed a lépéseket. Sűrűbb és krémesebb mint a hagyományos fagylalt — ez az igazi olasz élmény.',
       metaDescription: 'Friss menta és étcsokoládé chipek — After Eight életérzés. — fagyi.com',
       category: 'Gelato', difficulty: 'Közepes', time: '20 perc', servings: 6,
       image: '/images/recipe-8.png', hasVideo: false,
@@ -2411,7 +2411,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 245, title: 'Crema di Mascarpone Gelato', slug: 'crema-mascarpone-gelato',
-      description: 'Mascarpone és vaníliakivonat — az olasz tejszín teljessége.',
+      description: 'Mascarpone és vaníliakivonat — az olasz tejszín teljessége. A 25 perc munkafázis után a hűtő elvégzi a többit. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval.',
       metaDescription: 'Mascarpone és vaníliakivonat — az olasz tejszín teljessége. — fagyi.com',
       category: 'Gelato', difficulty: 'Haladó', time: '25 perc', servings: 8,
       image: '/images/recipe-9.png', hasVideo: false,
@@ -2420,7 +2420,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 246, title: 'Torrone Siciliano Gelato', slug: 'torrone-siciliano-gelato',
-      description: 'Szicíliai mandulás torrone (nugát) darabok fagylaltban.',
+      description: 'Szicíliai mandulás torrone (nugát) darabok fagylaltban. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott. Az olasz gelato titka a kevesebb levegő és a több íz — ez a recept is ezt adja.',
       metaDescription: 'Szicíliai mandulás torrone (nugát) darabok fagylaltban. — fagyi.com',
       category: 'Gelato', difficulty: 'Könnyű', time: '30 perc', servings: 2,
       image: '/images/recipe-10.png', hasVideo: false,
@@ -2429,7 +2429,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 247, title: 'Cannolo Gelato', slug: 'cannolo-gelato',
-      description: 'Cannolo tészta és ricotta krém ízű szicíliai gelato.',
+      description: 'Cannolo tészta és ricotta krém ízű szicíliai gelato. 35 perc a tényleges munka — a várakozás megéri. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek.',
       metaDescription: 'Cannolo tészta és ricotta krém ízű szicíliai gelato. — fagyi.com',
       category: 'Gelato', difficulty: 'Közepes', time: '35 perc', servings: 4,
       image: '/images/recipe-11.png', hasVideo: false,
@@ -2438,7 +2438,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 248, title: 'Pistacchio Salato Gelato', slug: 'pistacchio-salato-gelato',
-      description: 'Sós pisztácia és karamell — édes-sós kontrasztpár gelatoban.',
+      description: 'Sós pisztácia és karamell — édes-sós kontrasztpár gelatoban. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval. Sűrűbb és krémesebb mint a hagyományos fagylalt — ez az igazi olasz élmény.',
       metaDescription: 'Sós pisztácia és karamell — édes-sós kontrasztpár gelatoban. — fagyi.com',
       category: 'Gelato', difficulty: 'Haladó', time: '40 perc', servings: 4,
       image: '/images/recipe-12.png', hasVideo: false,
@@ -2447,7 +2447,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 249, title: 'Yogurt e Fragola Gelato', slug: 'yogurt-fragola-gelato',
-      description: 'Görög joghurt és szamóca kombinációja olasz gelato stílusban.',
+      description: 'Görög joghurt és szamóca kombinációja olasz gelato stílusban. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá. Olasz technikával, otthoni hozzávalókkal — vacsoravendégek kedvence lesz.',
       metaDescription: 'Görög joghurt és szamóca kombinációja olasz gelato stílusban. — fagyi.com',
       category: 'Gelato', difficulty: 'Könnyű', time: '45 perc', servings: 6,
       image: '/images/recipe-13.png', hasVideo: false,
@@ -2456,7 +2456,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 250, title: 'Pesca Bianca Gelato', slug: 'pesca-bianca-gelato',
-      description: 'Fehér őszibarack és vanília — a legklasszikusabb olasz nyári kombináció.',
+      description: 'Fehér őszibarack és vanília — a legklasszikusabb olasz nyári kombináció. A 50 perc előkészítési idő után a türelem biztosan megtérül. Egy kis előkészítést igényel, de az eredmény minden percet megér.',
       metaDescription: 'Fehér őszibarack és vanília — a legklasszikusabb olasz nyári kombináció. — fagyi.com',
       category: 'Gelato', difficulty: 'Közepes', time: '50 perc', servings: 6,
       image: '/images/recipe-14.png', hasVideo: false,
@@ -2465,7 +2465,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 251, title: 'Arancia Rossa Gelato', slug: 'arancia-rossa-gelato',
-      description: 'Vérnarancs szicíliai módra — intenzív piros, édes-savas.',
+      description: 'Vérnarancs szicíliai módra — intenzív piros, édes-savas. A 60 perc előkészítési idő után a türelem biztosan megtérül. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval.',
       metaDescription: 'Vérnarancs szicíliai módra — intenzív piros, édes-savas. — fagyi.com',
       category: 'Gelato', difficulty: 'Haladó', time: '60 perc', servings: 8,
       image: '/images/recipe-15.png', hasVideo: false,
@@ -2474,7 +2474,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 252, title: 'Mandarino Gelato', slug: 'mandarino-gelato',
-      description: 'Friss mandarin héjával és levével — mediterrán tél fagylaltban.',
+      description: 'Friss mandarin héjával és levével — mediterrán tél fagylaltban. Alig 15 perc alatt kész — az egyik leggyorsabb fagylalt recept. Egyszerű alaprecept, amivel bárki sikerrel készítheti el.',
       metaDescription: 'Friss mandarin héjával és levével — mediterrán tél fagylaltban. — fagyi.com',
       category: 'Gelato', difficulty: 'Könnyű', time: '15 perc', servings: 2,
       image: '/images/recipe-16.png', hasVideo: false,
@@ -2483,7 +2483,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 253, title: 'Lampone Intenso Gelato', slug: 'lampone-intenso-gelato',
-      description: 'Friss málna olasz gelato stílusban — tömör és intenzív.',
+      description: 'Friss málna olasz gelato stílusban — tömör és intenzív. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni. Sűrűbb és krémesebb mint a hagyományos fagylalt — ez az igazi olasz élmény.',
       metaDescription: 'Friss málna olasz gelato stílusban — tömör és intenzív. — fagyi.com',
       category: 'Gelato', difficulty: 'Közepes', time: '20 perc', servings: 4,
       image: '/images/recipe-17.png', hasVideo: false,
@@ -2492,7 +2492,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 254, title: 'More di Bosco Gelato', slug: 'more-bosco-gelato',
-      description: 'Szeder és vadkörte kombináció — erdőjáró olasz módra.',
+      description: 'Szeder és vadkörte kombináció — erdőjáró olasz módra. Haladóknak ajánlott recept, amely igazán különleges desszertet eredményez. Tálald kis porcióban, gelato stílusban — a minőség mindent felülír.',
       metaDescription: 'Szeder és vadkörte kombináció — erdőjáró olasz módra. — fagyi.com',
       category: 'Gelato', difficulty: 'Haladó', time: '25 perc', servings: 4,
       image: '/images/recipe-18.png', hasVideo: false,
@@ -2501,7 +2501,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 255, title: 'Albicocca Gelato', slug: 'albicocca-gelato',
-      description: 'Érett kajszi és mandulaaroma — dél-olasz nyár ízvilága.',
+      description: 'Érett kajszi és mandulaaroma — dél-olasz nyár ízvilága. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető. Sűrűbb és krémesebb mint a hagyományos fagylalt — ez az igazi olasz élmény.',
       metaDescription: 'Érett kajszi és mandulaaroma — dél-olasz nyár ízvilága. — fagyi.com',
       category: 'Gelato', difficulty: 'Könnyű', time: '30 perc', servings: 6,
       image: '/images/recipe-19.png', hasVideo: false,
@@ -2510,7 +2510,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 256, title: 'Nocciolata Vegana Gelato', slug: 'nocciolata-vegana-gelato',
-      description: 'Nocciolata (vegán alternatíva) alapú mogyorós-csokoládés gelato.',
+      description: 'Nocciolata (vegán alternatíva) alapú mogyorós-csokoládés gelato. Kb. 35 perc munkát igényel, a fagyasztás ideje nem számít bele. Egy kis előkészítést igényel, de az eredmény minden percet megér.',
       metaDescription: 'Nocciolata (vegán alternatíva) alapú mogyorós-csokoládés gelato. — fagyi.com',
       category: 'Gelato', difficulty: 'Közepes', time: '35 perc', servings: 6,
       image: '/images/recipe-20.png', hasVideo: false,
@@ -2519,7 +2519,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 257, title: 'Pinoli e Vaniglia Gelato', slug: 'pinoli-vaniglia-gelato',
-      description: 'Pirított fenyőmag és vanília — liguriai fenyőerők fagylaltban.',
+      description: 'Pirított fenyőmag és vanília — liguriai fenyőerők fagylaltban. Igazi kihívás, de a vendégeid ámulatba ejtő fogás vár a végén. Az olasz gelato titka a kevesebb levegő és a több íz — ez a recept is ezt adja.',
       metaDescription: 'Pirított fenyőmag és vanília — liguriai fenyőerők fagylaltban. — fagyi.com',
       category: 'Gelato', difficulty: 'Haladó', time: '40 perc', servings: 8,
       image: '/images/recipe-21.png', hasVideo: false,
@@ -2528,7 +2528,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 258, title: 'Banana Matura Gelato', slug: 'banana-matura-gelato',
-      description: 'Túlérett banán intenzív édes ízű gelato olasz stílusban.',
+      description: 'Túlérett banán intenzív édes ízű gelato olasz stílusban. Egyszerű alaprecept, amivel bárki sikerrel készítheti el. Sűrűbb és krémesebb mint a hagyományos fagylalt — ez az igazi olasz élmény.',
       metaDescription: 'Túlérett banán intenzív édes ízű gelato olasz stílusban. — fagyi.com',
       category: 'Gelato', difficulty: 'Könnyű', time: '45 perc', servings: 2,
       image: '/images/recipe-22.png', hasVideo: false,
@@ -2537,7 +2537,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 259, title: 'Lampone e Basilico Gelato', slug: 'lampone-basilico-gelato',
-      description: 'Málna és friss bazsalikom — meglepő, de teljesen harmonikus pár.',
+      description: 'Málna és friss bazsalikom — meglepő, de teljesen harmonikus pár. A 50 perc előkészítési idő után a türelem biztosan megtérül. Otthon is elkészíthető, ha követed a lépéseket.',
       metaDescription: 'Málna és friss bazsalikom — meglepő, de teljesen harmonikus pár. — fagyi.com',
       category: 'Gelato', difficulty: 'Közepes', time: '50 perc', servings: 4,
       image: '/images/recipe-23.png', hasVideo: false,
@@ -2546,7 +2546,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 260, title: 'Peperoncino e Cioccolato Gelato', slug: 'peperoncino-cioccolato-gelato',
-      description: 'Chili és étcsokoládé — mexikói-olasz keresztezés tüzes fagylaltban.',
+      description: 'Chili és étcsokoládé — mexikói-olasz keresztezés tüzes fagylaltban. Haladóknak ajánlott recept, amely igazán különleges desszertet eredményez. Sűrűbb és krémesebb mint a hagyományos fagylalt — ez az igazi olasz élmény.',
       metaDescription: 'Chili és étcsokoládé — mexikói-olasz keresztezés tüzes fagylaltban. — fagyi.com',
       category: 'Gelato', difficulty: 'Haladó', time: '60 perc', servings: 4,
       image: '/images/recipe-24.png', hasVideo: false,
@@ -2555,7 +2555,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 261, title: 'Matcha Yuzu Gelato', slug: 'matcha-yuzu-gelato',
-      description: 'Ceremonial matcha és japán yuzu citrus — keleti harmónia.',
+      description: 'Ceremonial matcha és japán yuzu citrus — keleti harmónia. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá. Az olasz gelato titka a kevesebb levegő és a több íz — ez a recept is ezt adja.',
       metaDescription: 'Ceremonial matcha és japán yuzu citrus — keleti harmónia. — fagyi.com',
       category: 'Gelato', difficulty: 'Könnyű', time: '15 perc', servings: 6,
       image: '/images/recipe-25.png', hasVideo: false,
@@ -2564,7 +2564,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 262, title: 'Hojicha Gelato', slug: 'hojicha-gelato',
-      description: 'Pörkölt japán hojicha tea füstös-karamelles ízű gelato.',
+      description: 'Pörkölt japán hojicha tea füstös-karamelles ízű gelato. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni. Az olasz gelato titka a kevesebb levegő és a több íz — ez a recept is ezt adja.',
       metaDescription: 'Pörkölt japán hojicha tea füstös-karamelles ízű gelato. — fagyi.com',
       category: 'Gelato', difficulty: 'Közepes', time: '20 perc', servings: 6,
       image: '/images/recipe-26.png', hasVideo: false,
@@ -2573,7 +2573,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 263, title: 'Cardamom e Rosa Gelato', slug: 'cardamom-rosa-gelato',
-      description: 'Kardamom és rózsa — indiai kulfi ihlette olasz gelato.',
+      description: 'Kardamom és rózsa — indiai kulfi ihlette olasz gelato. Igazi kihívás, de a vendégeid ámulatba ejtő fogás vár a végén. Tálald kis porcióban, gelato stílusban — a minőség mindent felülír.',
       metaDescription: 'Kardamom és rózsa — indiai kulfi ihlette olasz gelato. — fagyi.com',
       category: 'Gelato', difficulty: 'Haladó', time: '25 perc', servings: 8,
       image: '/images/recipe-27.png', hasVideo: false,
@@ -2582,7 +2582,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 264, title: 'Zafferano e Miele Gelato', slug: 'zafferano-miele-gelato',
-      description: 'Iráni sáfrány és akácméz — luxus közel-keleti fagylaltban.',
+      description: 'Iráni sáfrány és akácméz — luxus közel-keleti fagylaltban. Egyszerű alaprecept, amivel bárki sikerrel készítheti el. Olasz technikával, otthoni hozzávalókkal — vacsoravendégek kedvence lesz.',
       metaDescription: 'Iráni sáfrány és akácméz — luxus közel-keleti fagylaltban. — fagyi.com',
       category: 'Gelato', difficulty: 'Könnyű', time: '30 perc', servings: 2,
       image: '/images/recipe-28.png', hasVideo: false,
@@ -2591,7 +2591,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 265, title: 'Tahini e Miele Gelato', slug: 'tahini-miele-gelato',
-      description: 'Szezámpaszta (tahini) és méz — közel-keleti ízű krémes gelato.',
+      description: 'Szezámpaszta (tahini) és méz — közel-keleti ízű krémes gelato. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni. Olasz technikával, otthoni hozzávalókkal — vacsoravendégek kedvence lesz.',
       metaDescription: 'Szezámpaszta (tahini) és méz — közel-keleti ízű krémes gelato. — fagyi.com',
       category: 'Gelato', difficulty: 'Közepes', time: '35 perc', servings: 4,
       image: '/images/recipe-29.png', hasVideo: false,
@@ -2600,7 +2600,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 266, title: 'Baklava Gelato', slug: 'baklava-gelato',
-      description: 'Méz, pisztácia, rétes tészta aroma — török édességek fagylaltban.',
+      description: 'Méz, pisztácia, rétes tészta aroma — török édességek fagylaltban. Igazi kihívás, de a vendégeid ámulatba ejtő fogás vár a végén. Tálald kis porcióban, gelato stílusban — a minőség mindent felülír.',
       metaDescription: 'Méz, pisztácia, rétes tészta aroma — török édességek fagylaltban. — fagyi.com',
       category: 'Gelato', difficulty: 'Haladó', time: '40 perc', servings: 4,
       image: '/images/recipe-30.png', hasVideo: false,
@@ -2609,7 +2609,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 267, title: 'Gorgonzola e Pera Gelato', slug: 'gorgonzola-pera-gelato',
-      description: 'Gorgonzola kék sajt és körte — édes-sós elegáns párosítás.',
+      description: 'Gorgonzola kék sajt és körte — édes-sós elegáns párosítás. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott. Tálald kis porcióban, gelato stílusban — a minőség mindent felülír.',
       metaDescription: 'Gorgonzola kék sajt és körte — édes-sós elegáns párosítás. — fagyi.com',
       category: 'Gelato', difficulty: 'Könnyű', time: '45 perc', servings: 6,
       image: '/images/recipe-31.png', hasVideo: false,
@@ -2618,7 +2618,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 268, title: 'Wasabi e Zenzero Gelato', slug: 'wasabi-zenzero-gelato',
-      description: 'Wasabi és gyömbér — japán ihletésű csípős-hűs gelato.',
+      description: 'Wasabi és gyömbér — japán ihletésű csípős-hűs gelato. Otthon is elkészíthető, ha követed a lépéseket. Sűrűbb és krémesebb mint a hagyományos fagylalt — ez az igazi olasz élmény.',
       metaDescription: 'Wasabi és gyömbér — japán ihletésű csípős-hűs gelato. — fagyi.com',
       category: 'Gelato', difficulty: 'Közepes', time: '50 perc', servings: 6,
       image: '/images/recipe-32.png', hasVideo: false,
@@ -2627,7 +2627,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 269, title: 'Cipolla Caramellata Gelato', slug: 'cipolla-caramellata-gelato',
-      description: 'Karamellizált hagyma és brie sajt — merész gasztronóm fagylalt.',
+      description: 'Karamellizált hagyma és brie sajt — merész gasztronóm fagylalt. A 60 perc előkészítési idő után a türelem biztosan megtérül. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval.',
       metaDescription: 'Karamellizált hagyma és brie sajt — merész gasztronóm fagylalt. — fagyi.com',
       category: 'Gelato', difficulty: 'Haladó', time: '60 perc', servings: 8,
       image: '/images/recipe-33.png', hasVideo: false,
@@ -2636,7 +2636,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 270, title: 'Fiore di Loto Gelato', slug: 'fiore-loto-gelato',
-      description: 'Lótusz virág kivonat és fehér jázmin — egzotikus keleti gelato.',
+      description: 'Lótusz virág kivonat és fehér jázmin — egzotikus keleti gelato. Mindössze 15 perc alatt az asztalon van. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá.',
       metaDescription: 'Lótusz virág kivonat és fehér jázmin — egzotikus keleti gelato. — fagyi.com',
       category: 'Gelato', difficulty: 'Könnyű', time: '15 perc', servings: 2,
       image: '/images/recipe-34.png', hasVideo: false,
@@ -2645,7 +2645,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 271, title: 'Origano e Limone Gelato', slug: 'origano-limone-gelato',
-      description: 'Oregánó és citrom — mediterrán gyógynövény desszertben.',
+      description: 'Oregánó és citrom — mediterrán gyógynövény desszertben. Mindössze 20 perc alatt az asztalon van. Egy kis előkészítést igényel, de az eredmény minden percet megér.',
       metaDescription: 'Oregánó és citrom — mediterrán gyógynövény desszertben. — fagyi.com',
       category: 'Gelato', difficulty: 'Közepes', time: '20 perc', servings: 4,
       image: '/images/recipe-35.png', hasVideo: false,
@@ -2654,7 +2654,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 272, title: 'Lavanda e Miele Gelato', slug: 'lavanda-miele-gelato',
-      description: 'Provence-i levendula és akácméz — romantikus olasz gelato.',
+      description: 'Provence-i levendula és akácméz — romantikus olasz gelato. A 25 perc munkafázis után a hűtő elvégzi a többit. Haladó recept, amellyel professzionális szintű desszertet varázsolhatsz az asztalra.',
       metaDescription: 'Provence-i levendula és akácméz — romantikus olasz gelato. — fagyi.com',
       category: 'Gelato', difficulty: 'Haladó', time: '25 perc', servings: 4,
       image: '/images/recipe-36.png', hasVideo: false,
@@ -2663,7 +2663,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 273, title: 'Rosmarino e Agrumi Gelato', slug: 'rosmarino-agrumi-gelato',
-      description: 'Rozmaring és narancs — fűszernövény és citrus olasz harmóniája.',
+      description: 'Rozmaring és narancs — fűszernövény és citrus olasz harmóniája. Egyszerű alaprecept, amivel bárki sikerrel készítheti el. Az olasz gelato titka a kevesebb levegő és a több íz — ez a recept is ezt adja.',
       metaDescription: 'Rozmaring és narancs — fűszernövény és citrus olasz harmóniája. — fagyi.com',
       category: 'Gelato', difficulty: 'Könnyű', time: '30 perc', servings: 6,
       image: '/images/recipe-37.png', hasVideo: false,
@@ -2672,7 +2672,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 274, title: 'Tartufo Nero Gelato', slug: 'tartufo-nero-gelato',
-      description: 'Fekete szarvasgomba és vaníliás krém — prémium olasz gasztronómia.',
+      description: 'Fekete szarvasgomba és vaníliás krém — prémium olasz gasztronómia. A 35 perc munkafázis után a hűtő elvégzi a többit. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni.',
       metaDescription: 'Fekete szarvasgomba és vaníliás krém — prémium olasz gasztronómia. — fagyi.com',
       category: 'Gelato', difficulty: 'Közepes', time: '35 perc', servings: 6,
       image: '/images/recipe-38.png', hasVideo: false,
@@ -2681,7 +2681,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 275, title: 'Aceto Balsamico Gelato', slug: 'aceto-balsamico-gelato',
-      description: 'Modenai balzsamecet és eper — szavazatos édes-savas kontrasztpár.',
+      description: 'Modenai balzsamecet és eper — szavazatos édes-savas kontrasztpár. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval. Olasz technikával, otthoni hozzávalókkal — vacsoravendégek kedvence lesz.',
       metaDescription: 'Modenai balzsamecet és eper — szavazatos édes-savas kontrasztpár. — fagyi.com',
       category: 'Gelato', difficulty: 'Haladó', time: '40 perc', servings: 8,
       image: '/images/recipe-39.png', hasVideo: false,
@@ -2690,7 +2690,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 276, title: 'Parmigiano Gelato', slug: 'parmigiano-gelato',
-      description: 'Parmigiano Reggiano és méz — olasz sajt fagylaltban.',
+      description: 'Parmigiano Reggiano és méz — olasz sajt fagylaltban. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott. Sűrűbb és krémesebb mint a hagyományos fagylalt — ez az igazi olasz élmény.',
       metaDescription: 'Parmigiano Reggiano és méz — olasz sajt fagylaltban. — fagyi.com',
       category: 'Gelato', difficulty: 'Könnyű', time: '45 perc', servings: 2,
       image: '/images/recipe-40.png', hasVideo: false,
@@ -2699,7 +2699,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 277, title: 'Vérnarancs Campari Sorbet', slug: 'vernarancs-campari-sorbet',
-      description: 'Vérnarancs lé és Campari aperitif — aperitif-sorbetként is tálalható.',
+      description: 'Vérnarancs lé és Campari aperitif — aperitif-sorbetként is tálalható. Időigényesebb recept, de a 50 perc munkafázis eredménye prémium minőségű desszert. Otthon is elkészíthető, ha követed a lépéseket.',
       metaDescription: 'Vérnarancs lé és Campari aperitif — aperitif-sorbetként is tálalható. — fagyi.com',
       category: 'Sorbet', difficulty: 'Közepes', time: '50 perc', servings: 4,
       image: '/images/recipe-41.png', hasVideo: false,
@@ -2708,7 +2708,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 278, title: 'Yuzu Citrus Sorbet', slug: 'yuzu-citrus-sorbet',
-      description: 'Japán yuzu citrus intenzív aromája — teljesen egyedi sorbet élmény.',
+      description: 'Japán yuzu citrus intenzív aromája — teljesen egyedi sorbet élmény. A 60 perc előkészítési idő után a türelem biztosan megtérül. Haladóknak ajánlott recept, amely igazán különleges desszertet eredményez.',
       metaDescription: 'Japán yuzu citrus intenzív aromája — teljesen egyedi sorbet élmény. — fagyi.com',
       category: 'Sorbet', difficulty: 'Haladó', time: '60 perc', servings: 4,
       image: '/images/recipe-42.png', hasVideo: false,
@@ -2717,7 +2717,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 279, title: 'Passiógyümölcs Sorbet', slug: 'passiogyumolcs-sorbet',
-      description: 'Sárga marakuja és citromlé — trópusi savi robbant a szájban.',
+      description: 'Sárga marakuja és citromlé — trópusi savi robbant a szájban. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá. Tejtermék- és tojásmentes — könnyű, frissítő és természetesen vegán.',
       metaDescription: 'Sárga marakuja és citromlé — trópusi savi robbant a szájban. — fagyi.com',
       category: 'Sorbet', difficulty: 'Könnyű', time: '15 perc', servings: 6,
       image: '/images/recipe-43.png', hasVideo: false,
@@ -2726,7 +2726,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 280, title: 'Rambután Sorbet', slug: 'rambutan-sorbet',
-      description: 'Édes rambután lychee-szerű ízű frissítő egzotikus sorbet.',
+      description: 'Édes rambután lychee-szerű ízű frissítő egzotikus sorbet. Otthon is elkészíthető, ha követed a lépéseket. Tejtermék- és tojásmentes — könnyű, frissítő és természetesen vegán.',
       metaDescription: 'Édes rambután lychee-szerű ízű frissítő egzotikus sorbet. — fagyi.com',
       category: 'Sorbet', difficulty: 'Közepes', time: '20 perc', servings: 6,
       image: '/images/recipe-44.png', hasVideo: false,
@@ -2735,7 +2735,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 281, title: 'Papaya Lime Sorbet', slug: 'papaya-lime-sorbet',
-      description: 'Édes papaya és friss lime — Karib-tenger fagylaltban.',
+      description: 'Édes papaya és friss lime — Karib-tenger fagylaltban. 25 perc a tényleges munka — a várakozás megéri. Haladóknak ajánlott recept, amely igazán különleges desszertet eredményez.',
       metaDescription: 'Édes papaya és friss lime — Karib-tenger fagylaltban. — fagyi.com',
       category: 'Sorbet', difficulty: 'Haladó', time: '25 perc', servings: 8,
       image: '/images/recipe-45.png', hasVideo: false,
@@ -2744,7 +2744,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 282, title: 'Guava Sorbet', slug: 'guava-sorbet',
-      description: 'Trópusi guava koncentrált, édes-savas sorbet — intenzív rózsaszín.',
+      description: 'Trópusi guava koncentrált, édes-savas sorbet — intenzív rózsaszín. Kb. 30 perc munkát igényel, a fagyasztás ideje nem számít bele. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá.',
       metaDescription: 'Trópusi guava koncentrált, édes-savas sorbet — intenzív rózsaszín. — fagyi.com',
       category: 'Sorbet', difficulty: 'Könnyű', time: '30 perc', servings: 2,
       image: '/images/recipe-1.png', hasVideo: false,
@@ -2753,7 +2753,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 283, title: 'Kókuszlíchi Sorbet', slug: 'kokuszlichi-sorbet',
-      description: 'Kókusztej és lychee — ázsia cukrászdájából a hűtőbe.',
+      description: 'Kókusztej és lychee — ázsia cukrászdájából a hűtőbe. A 35 perc munkafázis után a hűtő elvégzi a többit. Egy kis előkészítést igényel, de az eredmény minden percet megér.',
       metaDescription: 'Kókusztej és lychee — ázsia cukrászdájából a hűtőbe. — fagyi.com',
       category: 'Sorbet', difficulty: 'Közepes', time: '35 perc', servings: 4,
       image: '/images/recipe-2.png', hasVideo: false,
@@ -2762,7 +2762,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 284, title: 'Fekete Áfonya Sorbet', slug: 'fekete-afonya-sorbet',
-      description: 'Vadon szedett fekete áfonya antioxidáns-bomba sorbet.',
+      description: 'Vadon szedett fekete áfonya antioxidáns-bomba sorbet. A 40 perc munkafázis után a hűtő elvégzi a többit. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval.',
       metaDescription: 'Vadon szedett fekete áfonya antioxidáns-bomba sorbet. — fagyi.com',
       category: 'Sorbet', difficulty: 'Haladó', time: '40 perc', servings: 4,
       image: '/images/recipe-3.png', hasVideo: false,
@@ -2771,7 +2771,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 285, title: 'Hibiszkusz Ribizli Sorbet', slug: 'hibiszkusz-ribizli-sorbet',
-      description: 'Hibiszkusz virágból főtt szirup és ribizli — bíborpiros ragyogás.',
+      description: 'Hibiszkusz virágból főtt szirup és ribizli — bíborpiros ragyogás. Egyszerű alaprecept, amivel bárki sikerrel készítheti el. Tejtermék- és tojásmentes — könnyű, frissítő és természetesen vegán.',
       metaDescription: 'Hibiszkusz virágból főtt szirup és ribizli — bíborpiros ragyogás. — fagyi.com',
       category: 'Sorbet', difficulty: 'Könnyű', time: '45 perc', servings: 6,
       image: '/images/recipe-4.png', hasVideo: false,
@@ -2780,7 +2780,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 286, title: 'Uborka Gin Sorbet', slug: 'uborka-gin-sorbet',
-      description: 'Friss uborka és száraz gin — a leghűsítőbb alkoholos sorbet.',
+      description: 'Friss uborka és száraz gin — a leghűsítőbb alkoholos sorbet. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek. Tejtermék- és tojásmentes — könnyű, frissítő és természetesen vegán.',
       metaDescription: 'Friss uborka és száraz gin — a leghűsítőbb alkoholos sorbet. — fagyi.com',
       category: 'Sorbet', difficulty: 'Közepes', time: '50 perc', servings: 6,
       image: '/images/recipe-5.png', hasVideo: false,
@@ -2789,7 +2789,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 287, title: 'Mentás Körte Sorbet', slug: 'mentas-korte-sorbet',
-      description: 'Érett körte és friss menta — zöld-frissítő nyári sorbetpár.',
+      description: 'Érett körte és friss menta — zöld-frissítő nyári sorbetpár. Időigényesebb recept, de a 60 perc munkafázis eredménye prémium minőségű desszert. Haladóknak ajánlott recept, amely igazán különleges desszertet eredményez.',
       metaDescription: 'Érett körte és friss menta — zöld-frissítő nyári sorbetpár. — fagyi.com',
       category: 'Sorbet', difficulty: 'Haladó', time: '60 perc', servings: 8,
       image: '/images/recipe-6.png', hasVideo: false,
@@ -2798,7 +2798,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 288, title: 'Mangóstan Sorbet', slug: 'mangostán-sorbet',
-      description: 'A trópusok királynője — mangóstan gyümölcs intenzív sorbet.',
+      description: 'A trópusok királynője — mangóstan gyümölcs intenzív sorbet. Mindössze 15 perc alatt az asztalon van. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott.',
       metaDescription: 'A trópusok királynője — mangóstan gyümölcs intenzív sorbet. — fagyi.com',
       category: 'Sorbet', difficulty: 'Könnyű', time: '15 perc', servings: 2,
       image: '/images/recipe-7.png', hasVideo: false,
@@ -2807,7 +2807,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 289, title: 'Jabuticaba Sorbet', slug: 'jabuticaba-sorbet',
-      description: 'Brazil csodabogyóból (jabuticaba) — lilás-fekete intenzív sorbet.',
+      description: 'Brazil csodabogyóból (jabuticaba) — lilás-fekete intenzív sorbet. Némi konyhai tapasztalattal bátran belevághat bárki. Aperitifként vagy desszertként egyaránt tálalható.',
       metaDescription: 'Brazil csodabogyóból (jabuticaba) — lilás-fekete intenzív sorbet. — fagyi.com',
       category: 'Sorbet', difficulty: 'Közepes', time: '20 perc', servings: 4,
       image: '/images/recipe-8.png', hasVideo: false,
@@ -2816,7 +2816,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 290, title: 'Durián Sorbet', slug: 'durian-sorbet',
-      description: 'Az ismerős durian krémesen, sorbet formában — merész ízkaland.',
+      description: 'Az ismerős durian krémesen, sorbet formában — merész ízkaland. A 25 perc munkafázis után a hűtő elvégzi a többit. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval.',
       metaDescription: 'Az ismerős durian krémesen, sorbet formában — merész ízkaland. — fagyi.com',
       category: 'Sorbet', difficulty: 'Haladó', time: '25 perc', servings: 4,
       image: '/images/recipe-9.png', hasVideo: false,
@@ -2825,7 +2825,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 291, title: 'Avokádó Lime Sorbet', slug: 'avokado-lime-sorbet',
-      description: 'Krémes avokádó és lime — vegán, egészséges és krémes sorbet.',
+      description: 'Krémes avokádó és lime — vegán, egészséges és krémes sorbet. A 30 perc munkafázis után a hűtő elvégzi a többit. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá.',
       metaDescription: 'Krémes avokádó és lime — vegán, egészséges és krémes sorbet. — fagyi.com',
       category: 'Sorbet', difficulty: 'Könnyű', time: '30 perc', servings: 6,
       image: '/images/recipe-10.png', hasVideo: false,
@@ -2834,7 +2834,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 292, title: 'Görögdinnye Bazsalikom Sorbet', slug: 'gorogdinnye-bazsalikom-sorbet',
-      description: 'Friss görögdinnye és friss bazsalikom — a nyár esszenciája.',
+      description: 'Friss görögdinnye és friss bazsalikom — a nyár esszenciája. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek. Aperitifként vagy desszertként egyaránt tálalható.',
       metaDescription: 'Friss görögdinnye és friss bazsalikom — a nyár esszenciája. — fagyi.com',
       category: 'Sorbet', difficulty: 'Közepes', time: '35 perc', servings: 6,
       image: '/images/recipe-11.png', hasVideo: false,
@@ -2843,7 +2843,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 293, title: 'Grapefruit Campari Sorbet', slug: 'grapefruit-campari-sorbet',
-      description: 'Keserű grapefruit és Campari aperitif — felnőtt aperitif sorbet.',
+      description: 'Keserű grapefruit és Campari aperitif — felnőtt aperitif sorbet. 40 perc a tényleges munka — a várakozás megéri. Igazi kihívás, de a vendégeid ámulatba ejtő fogás vár a végén.',
       metaDescription: 'Keserű grapefruit és Campari aperitif — felnőtt aperitif sorbet. — fagyi.com',
       category: 'Sorbet', difficulty: 'Haladó', time: '40 perc', servings: 8,
       image: '/images/recipe-12.png', hasVideo: false,
@@ -2852,7 +2852,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 294, title: 'Tamarind Sorbet', slug: 'tamarind-sorbet',
-      description: 'Indiai tamarind savanyú-édes íze pohárban — egzotikus kaland.',
+      description: 'Indiai tamarind savanyú-édes íze pohárban — egzotikus kaland. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető. Tejtermék- és tojásmentes — könnyű, frissítő és természetesen vegán.',
       metaDescription: 'Indiai tamarind savanyú-édes íze pohárban — egzotikus kaland. — fagyi.com',
       category: 'Sorbet', difficulty: 'Könnyű', time: '45 perc', servings: 2,
       image: '/images/recipe-13.png', hasVideo: false,
@@ -2861,7 +2861,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 295, title: 'Kaktuszfüge Sorbet', slug: 'kaktuszfuge-sorbet',
-      description: 'Szicíliai kaktuszfüge (fichi d India) magenta-bíbor sorbet.',
+      description: 'Szicíliai kaktuszfüge (fichi d India) magenta-bíbor sorbet. Időigényesebb recept, de a 50 perc munkafázis eredménye prémium minőségű desszert. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni.',
       metaDescription: 'Szicíliai kaktuszfüge (fichi d India) magenta-bíbor sorbet. — fagyi.com',
       category: 'Sorbet', difficulty: 'Közepes', time: '50 perc', servings: 4,
       image: '/images/recipe-14.png', hasVideo: false,
@@ -2870,7 +2870,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 296, title: 'Csillaggyümölcs Sorbet', slug: 'csillaggyumolcs-sorbet',
-      description: 'Trópusi csillaggyümölcs (carambola) frissítő savanyú-édes sorbet.',
+      description: 'Trópusi csillaggyümölcs (carambola) frissítő savanyú-édes sorbet. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval. Könnyű és frissítő alternatíva, amelyet étkezés között is bátran fogyaszthatsz.',
       metaDescription: 'Trópusi csillaggyümölcs (carambola) frissítő savanyú-édes sorbet. — fagyi.com',
       category: 'Sorbet', difficulty: 'Haladó', time: '60 perc', servings: 4,
       image: '/images/recipe-15.png', hasVideo: false,
@@ -2879,7 +2879,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 297, title: 'Feketecseresznye Sorbet', slug: 'feketecseresznye-sorbet',
-      description: 'Morello meggy és feketecseresznye — mélybíbor intenzív sorbet.',
+      description: 'Morello meggy és feketecseresznye — mélybíbor intenzív sorbet. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető. Tejtermék- és tojásmentes — könnyű, frissítő és természetesen vegán.',
       metaDescription: 'Morello meggy és feketecseresznye — mélybíbor intenzív sorbet. — fagyi.com',
       category: 'Sorbet', difficulty: 'Könnyű', time: '15 perc', servings: 6,
       image: '/images/recipe-16.png', hasVideo: false,
@@ -2888,7 +2888,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 298, title: 'Narancs Kardamom Sorbet', slug: 'narancs-kardamom-sorbet',
-      description: 'Friss narancs és kardamom — indiai ihletésű citrusos sorbet.',
+      description: 'Friss narancs és kardamom — indiai ihletésű citrusos sorbet. Otthon is elkészíthető, ha követed a lépéseket. Aperitifként vagy desszertként egyaránt tálalható.',
       metaDescription: 'Friss narancs és kardamom — indiai ihletésű citrusos sorbet. — fagyi.com',
       category: 'Sorbet', difficulty: 'Közepes', time: '20 perc', servings: 6,
       image: '/images/recipe-17.png', hasVideo: false,
@@ -2897,7 +2897,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 299, title: 'Grüntea Citrom Sorbet', slug: 'gruntea-citrom-sorbet',
-      description: 'Zöldtea por és citrom — frissítő, alacsony kalóriás sorbet.',
+      description: 'Zöldtea por és citrom — frissítő, alacsony kalóriás sorbet. A 25 perc munkafázis után a hűtő elvégzi a többit. Több lépésből áll, de a végeredmény cukrászdai minőségű.',
       metaDescription: 'Zöldtea por és citrom — frissítő, alacsony kalóriás sorbet. — fagyi.com',
       category: 'Sorbet', difficulty: 'Haladó', time: '25 perc', servings: 8,
       image: '/images/recipe-18.png', hasVideo: false,
@@ -2906,7 +2906,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 300, title: 'Rózsa Limonádé Sorbet', slug: 'rozsa-limonade-sorbet',
-      description: 'Rózsa víz és citromlé — rózsaszín-arany limonádé sorbet.',
+      description: 'Rózsa víz és citromlé — rózsaszín-arany limonádé sorbet. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott. Aperitifként vagy desszertként egyaránt tálalható.',
       metaDescription: 'Rózsa víz és citromlé — rózsaszín-arany limonádé sorbet. — fagyi.com',
       category: 'Sorbet', difficulty: 'Könnyű', time: '30 perc', servings: 2,
       image: '/images/recipe-19.png', hasVideo: false,
@@ -2915,7 +2915,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 301, title: 'Fehér Szőlő Muscat Sorbet', slug: 'feher-szolo-muscat-sorbet',
-      description: 'Friss muscat szőlőből — boros, édes, aromás sorbet.',
+      description: 'Friss muscat szőlőből — boros, édes, aromás sorbet. Otthon is elkészíthető, ha követed a lépéseket. Könnyű és frissítő alternatíva, amelyet étkezés között is bátran fogyaszthatsz.',
       metaDescription: 'Friss muscat szőlőből — boros, édes, aromás sorbet. — fagyi.com',
       category: 'Sorbet', difficulty: 'Közepes', time: '35 perc', servings: 4,
       image: '/images/recipe-20.png', hasVideo: false,
@@ -2924,7 +2924,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 302, title: 'Kék Szőlő Sorbet', slug: 'kek-szolo-sorbet',
-      description: 'Sötétkék szőlőből és pár csepp balzsamecetből — olasz ihletés.',
+      description: 'Sötétkék szőlőből és pár csepp balzsamecetből — olasz ihletés. Kb. 40 perc munkát igényel, a fagyasztás ideje nem számít bele. Több lépésből áll, de a végeredmény cukrászdai minőségű.',
       metaDescription: 'Sötétkék szőlőből és pár csepp balzsamecetből — olasz ihletés. — fagyi.com',
       category: 'Sorbet', difficulty: 'Haladó', time: '40 perc', servings: 4,
       image: '/images/recipe-21.png', hasVideo: false,
@@ -2933,7 +2933,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 303, title: 'Kvitteni Sorbet', slug: 'kvitteni-sorbet',
-      description: 'Birs gyümölcsből (birsalma) — savanykás-virágos mediterrán sorbet.',
+      description: 'Birs gyümölcsből (birsalma) — savanykás-virágos mediterrán sorbet. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá. Aperitifként vagy desszertként egyaránt tálalható.',
       metaDescription: 'Birs gyümölcsből (birsalma) — savanykás-virágos mediterrán sorbet. — fagyi.com',
       category: 'Sorbet', difficulty: 'Könnyű', time: '45 perc', servings: 6,
       image: '/images/recipe-22.png', hasVideo: false,
@@ -2942,7 +2942,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 304, title: 'Füge Méz Sorbet', slug: 'fuge-mez-sorbet',
-      description: 'Érett füge és akácméz — a Földközi-tenger édessége pohárban.',
+      description: 'Érett füge és akácméz — a Földközi-tenger édessége pohárban. Időigényesebb recept, de a 50 perc munkafázis eredménye prémium minőségű desszert. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek.',
       metaDescription: 'Érett füge és akácméz — a Földközi-tenger édessége pohárban. — fagyi.com',
       category: 'Sorbet', difficulty: 'Közepes', time: '50 perc', servings: 6,
       image: '/images/recipe-23.png', hasVideo: false,
@@ -2951,7 +2951,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 305, title: 'Pir Citrus Sorbet', slug: 'pir-citrus-sorbet',
-      description: 'Vér- és sima narancs + citrom + grapefruit — citrus szimfónia.',
+      description: 'Vér- és sima narancs + citrom + grapefruit — citrus szimfónia. A 60 perc előkészítési idő után a türelem biztosan megtérül. Több lépésből áll, de a végeredmény cukrászdai minőségű.',
       metaDescription: 'Vér- és sima narancs + citrom + grapefruit — citrus szimfónia. — fagyi.com',
       category: 'Sorbet', difficulty: 'Haladó', time: '60 perc', servings: 8,
       image: '/images/recipe-24.png', hasVideo: false,
@@ -2960,7 +2960,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 306, title: 'Fekete Bodza Sorbet', slug: 'fekete-bodza-sorbet',
-      description: 'Friss érett bodza bogyóból — erdő illatú, mélybíbor sorbet.',
+      description: 'Friss érett bodza bogyóból — erdő illatú, mélybíbor sorbet. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod. Könnyű és frissítő alternatíva, amelyet étkezés között is bátran fogyaszthatsz.',
       metaDescription: 'Friss érett bodza bogyóból — erdő illatú, mélybíbor sorbet. — fagyi.com',
       category: 'Sorbet', difficulty: 'Könnyű', time: '15 perc', servings: 2,
       image: '/images/recipe-25.png', hasVideo: false,
@@ -2969,7 +2969,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 307, title: 'Szamóca Rhubarb Sorbet', slug: 'szamoca-rhubarb-sorbet',
-      description: 'Szamóca és rebarbara — savanyú-édes klasszikus brit kombináció.',
+      description: 'Szamóca és rebarbara — savanyú-édes klasszikus brit kombináció. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni. Friss gyümölcs, minimális cukor — nyár legtisztább íze pohárban.',
       metaDescription: 'Szamóca és rebarbara — savanyú-édes klasszikus brit kombináció. — fagyi.com',
       category: 'Sorbet', difficulty: 'Közepes', time: '20 perc', servings: 4,
       image: '/images/recipe-26.png', hasVideo: false,
@@ -2978,7 +2978,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 308, title: 'Mangó Habanero Sorbet', slug: 'mango-habanero-sorbet',
-      description: 'Trópusi mangó és csípős habanero — tüzes-frissítő kontrasztpár.',
+      description: 'Trópusi mangó és csípős habanero — tüzes-frissítő kontrasztpár. Haladóknak ajánlott recept, amely igazán különleges desszertet eredményez. Aperitifként vagy desszertként egyaránt tálalható.',
       metaDescription: 'Trópusi mangó és csípős habanero — tüzes-frissítő kontrasztpár. — fagyi.com',
       category: 'Sorbet', difficulty: 'Haladó', time: '25 perc', servings: 4,
       image: '/images/recipe-27.png', hasVideo: false,
@@ -2987,7 +2987,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 309, title: 'Citromfű Uborka Sorbet', slug: 'citromfu-uborka-sorbet',
-      description: 'Citromfű és uborka — kertből a tálkába, alacsony kalóriásan.',
+      description: 'Citromfű és uborka — kertből a tálkába, alacsony kalóriásan. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott. Aperitifként vagy desszertként egyaránt tálalható.',
       metaDescription: 'Citromfű és uborka — kertből a tálkába, alacsony kalóriásan. — fagyi.com',
       category: 'Sorbet', difficulty: 'Könnyű', time: '30 perc', servings: 6,
       image: '/images/recipe-28.png', hasVideo: false,
@@ -2996,7 +2996,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 310, title: 'Datolya Rum Sorbet', slug: 'datolya-rum-sorbet',
-      description: 'Medjool datolya és finom rum — karibi találkozás sorbet formában.',
+      description: 'Medjool datolya és finom rum — karibi találkozás sorbet formában. Kb. 35 perc munkát igényel, a fagyasztás ideje nem számít bele. Otthon is elkészíthető, ha követed a lépéseket.',
       metaDescription: 'Medjool datolya és finom rum — karibi találkozás sorbet formában. — fagyi.com',
       category: 'Sorbet', difficulty: 'Közepes', time: '35 perc', servings: 6,
       image: '/images/recipe-29.png', hasVideo: false,
@@ -3005,7 +3005,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 311, title: 'Kókuszvíz Ananász Sorbet', slug: 'kokuszviz-ananas-sorbet',
-      description: 'Hidratáló kókuszvíz és friss ananász — trópusi sport-sorbet.',
+      description: 'Hidratáló kókuszvíz és friss ananász — trópusi sport-sorbet. 40 perc a tényleges munka — a várakozás megéri. Igazi kihívás, de a vendégeid ámulatba ejtő fogás vár a végén.',
       metaDescription: 'Hidratáló kókuszvíz és friss ananász — trópusi sport-sorbet. — fagyi.com',
       category: 'Sorbet', difficulty: 'Haladó', time: '40 perc', servings: 8,
       image: '/images/recipe-30.png', hasVideo: false,
@@ -3014,7 +3014,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 312, title: 'Lychee Rózsa Sorbet', slug: 'lychee-rozsa-sorbet',
-      description: 'Lychee és rózsa víz — kínai cukrászdák lelke.',
+      description: 'Lychee és rózsa víz — kínai cukrászdák lelke. Egyszerű alaprecept, amivel bárki sikerrel készítheti el. Aperitifként vagy desszertként egyaránt tálalható.',
       metaDescription: 'Lychee és rózsa víz — kínai cukrászdák lelke. — fagyi.com',
       category: 'Sorbet', difficulty: 'Könnyű', time: '45 perc', servings: 2,
       image: '/images/recipe-31.png', hasVideo: false,
@@ -3023,7 +3023,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 313, title: 'Fekete Szeder Eper Sorbet', slug: 'fekete-szeder-eper-sorbet',
-      description: 'Szeder és eper — bogyós nyári duett intenzív sorbet formában.',
+      description: 'Szeder és eper — bogyós nyári duett intenzív sorbet formában. A 50 perc előkészítési idő után a türelem biztosan megtérül. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni.',
       metaDescription: 'Szeder és eper — bogyós nyári duett intenzív sorbet formában. — fagyi.com',
       category: 'Sorbet', difficulty: 'Közepes', time: '50 perc', servings: 4,
       image: '/images/recipe-32.png', hasVideo: false,
@@ -3032,7 +3032,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 314, title: 'Szilva Gyömbér Sorbet', slug: 'szilva-gyombér-sorbet',
-      description: 'Érett szilva és friss gyömbér — őszi csípős-édes sorbet.',
+      description: 'Érett szilva és friss gyömbér — őszi csípős-édes sorbet. A 60 perc előkészítési idő után a türelem biztosan megtérül. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval.',
       metaDescription: 'Érett szilva és friss gyömbér — őszi csípős-édes sorbet. — fagyi.com',
       category: 'Sorbet', difficulty: 'Haladó', time: '60 perc', servings: 4,
       image: '/images/recipe-33.png', hasVideo: false,
@@ -3041,7 +3041,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 315, title: 'Citromhéj Limoncello Sorbet', slug: 'citromhej-limoncello-sorbet',
-      description: 'Limoncello és friss citromhéj — az amalfi part sorbetje.',
+      description: 'Limoncello és friss citromhéj — az amalfi part sorbetje. Alig 15 perc alatt kész — az egyik leggyorsabb fagylalt recept. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá.',
       metaDescription: 'Limoncello és friss citromhéj — az amalfi part sorbetje. — fagyi.com',
       category: 'Sorbet', difficulty: 'Könnyű', time: '15 perc', servings: 6,
       image: '/images/recipe-34.png', hasVideo: false,
@@ -3050,7 +3050,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 316, title: 'Pomelo Sorbet', slug: 'pomelo-sorbet',
-      description: 'Pomelo — a grapefruit elegáns nagybátyja — frissítő savas sorbet.',
+      description: 'Pomelo — a grapefruit elegáns nagybátyja — frissítő savas sorbet. Egy kis előkészítést igényel, de az eredmény minden percet megér. Könnyű és frissítő alternatíva, amelyet étkezés között is bátran fogyaszthatsz.',
       metaDescription: 'Pomelo — a grapefruit elegáns nagybátyja — frissítő savas sorbet. — fagyi.com',
       category: 'Sorbet', difficulty: 'Közepes', time: '20 perc', servings: 6,
       image: '/images/recipe-35.png', hasVideo: false,
@@ -3059,7 +3059,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 317, title: 'Áfonya Lime Sorbet', slug: 'afonya-lime-sorbet',
-      description: 'Friss áfonya és lime — antioxidáns-bomba frissítő sorbet.',
+      description: 'Friss áfonya és lime — antioxidáns-bomba frissítő sorbet. Haladó recept, amellyel professzionális szintű desszertet varázsolhatsz az asztalra. Tejtermék- és tojásmentes — könnyű, frissítő és természetesen vegán.',
       metaDescription: 'Friss áfonya és lime — antioxidáns-bomba frissítő sorbet. — fagyi.com',
       category: 'Sorbet', difficulty: 'Haladó', time: '25 perc', servings: 8,
       image: '/images/recipe-36.png', hasVideo: false,
@@ -3068,7 +3068,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 318, title: 'Kókusz Ananász Pina Colada Sorbet', slug: 'kokusz-ananas-pina-colada-sorbet',
-      description: 'Pina Colada sorbet formában — rum, kókusz és ananász.',
+      description: 'Pina Colada sorbet formában — rum, kókusz és ananász. A 30 perc munkafázis után a hűtő elvégzi a többit. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá.',
       metaDescription: 'Pina Colada sorbet formában — rum, kókusz és ananász. — fagyi.com',
       category: 'Sorbet', difficulty: 'Könnyű', time: '30 perc', servings: 2,
       image: '/images/recipe-37.png', hasVideo: false,
@@ -3077,7 +3077,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 319, title: 'Epres Rhubarb Sorbet', slug: 'epres-rhubarb-sorbet',
-      description: 'Friss eper és rebarbara — tavaszi brit klasszikus sorbet.',
+      description: 'Friss eper és rebarbara — tavaszi brit klasszikus sorbet. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek. Friss gyümölcs, minimális cukor — nyár legtisztább íze pohárban.',
       metaDescription: 'Friss eper és rebarbara — tavaszi brit klasszikus sorbet. — fagyi.com',
       category: 'Sorbet', difficulty: 'Közepes', time: '35 perc', servings: 4,
       image: '/images/recipe-38.png', hasVideo: false,
@@ -3086,7 +3086,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 320, title: 'Szárított Gyümölcs Sorbet', slug: 'szarított-gyumolcs-sorbet',
-      description: 'Aszalt sárgabarack és áfonya — koncentrált gyümölcs sorbet.',
+      description: 'Aszalt sárgabarack és áfonya — koncentrált gyümölcs sorbet. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval. Könnyű és frissítő alternatíva, amelyet étkezés között is bátran fogyaszthatsz.',
       metaDescription: 'Aszalt sárgabarack és áfonya — koncentrált gyümölcs sorbet. — fagyi.com',
       category: 'Sorbet', difficulty: 'Haladó', time: '40 perc', servings: 4,
       image: '/images/recipe-39.png', hasVideo: false,
@@ -3095,7 +3095,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 321, title: 'Mangóstan Passió Sorbet', slug: 'mangostan-passio-sorbet',
-      description: 'Mangóstan és passiógyümölcs — egzotikus kettős sorbet.',
+      description: 'Mangóstan és passiógyümölcs — egzotikus kettős sorbet. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá. Aperitifként vagy desszertként egyaránt tálalható.',
       metaDescription: 'Mangóstan és passiógyümölcs — egzotikus kettős sorbet. — fagyi.com',
       category: 'Sorbet', difficulty: 'Könnyű', time: '45 perc', servings: 6,
       image: '/images/recipe-40.png', hasVideo: false,
@@ -3104,7 +3104,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 322, title: 'Baracklé Vanília Sorbet', slug: 'baracklé-vanilia-sorbet',
-      description: 'Friss barackból facsart lé és vanília — egyszerű, frissítő sorbet.',
+      description: 'Friss barackból facsart lé és vanília — egyszerű, frissítő sorbet. Némi konyhai tapasztalattal bátran belevághat bárki. Aperitifként vagy desszertként egyaránt tálalható.',
       metaDescription: 'Friss barackból facsart lé és vanília — egyszerű, frissítő sorbet. — fagyi.com',
       category: 'Sorbet', difficulty: 'Közepes', time: '50 perc', servings: 6,
       image: '/images/recipe-41.png', hasVideo: false,
@@ -3113,7 +3113,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 323, title: 'Mandarinzselé Sorbet', slug: 'mandarinzselésorbet',
-      description: 'Friss mandarin zselé-szerű textúrájú könnyű sorbet.',
+      description: 'Friss mandarin zselé-szerű textúrájú könnyű sorbet. A 60 perc előkészítési idő után a türelem biztosan megtérül. Igazi kihívás, de a vendégeid ámulatba ejtő fogás vár a végén.',
       metaDescription: 'Friss mandarin zselé-szerű textúrájú könnyű sorbet. — fagyi.com',
       category: 'Sorbet', difficulty: 'Haladó', time: '60 perc', servings: 8,
       image: '/images/recipe-42.png', hasVideo: false,
@@ -3122,7 +3122,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 324, title: 'Tavaszi Retek Sorbet', slug: 'tavaszi-retek-sorbet',
-      description: 'Merész tavaszi kombináció: retek, áfonya és méz sorbet.',
+      description: 'Merész tavaszi kombináció: retek, áfonya és méz sorbet. Alig 15 perc alatt kész — az egyik leggyorsabb fagylalt recept. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod.',
       metaDescription: 'Merész tavaszi kombináció: retek, áfonya és méz sorbet. — fagyi.com',
       category: 'Sorbet', difficulty: 'Könnyű', time: '15 perc', servings: 2,
       image: '/images/recipe-43.png', hasVideo: false,
@@ -3131,7 +3131,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 325, title: 'Rózsa Framboise Sorbet', slug: 'rozsa-framboise-sorbet',
-      description: 'Framboise (málna likőr) és rózsa víz — virágos-gyümölcsös.',
+      description: 'Framboise (málna likőr) és rózsa víz — virágos-gyümölcsös. Alig 20 perc alatt kész — az egyik leggyorsabb fagylalt recept. Otthon is elkészíthető, ha követed a lépéseket.',
       metaDescription: 'Framboise (málna likőr) és rózsa víz — virágos-gyümölcsös. — fagyi.com',
       category: 'Sorbet', difficulty: 'Közepes', time: '20 perc', servings: 4,
       image: '/images/recipe-44.png', hasVideo: false,
@@ -3140,7 +3140,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 326, title: 'Ananász Koriander Sorbet', slug: 'ananas-koriander-sorbet',
-      description: 'Friss ananász és friss koriander — thai ihletésű sorbet.',
+      description: 'Friss ananász és friss koriander — thai ihletésű sorbet. Több lépésből áll, de a végeredmény cukrászdai minőségű. Könnyű és frissítő alternatíva, amelyet étkezés között is bátran fogyaszthatsz.',
       metaDescription: 'Friss ananász és friss koriander — thai ihletésű sorbet. — fagyi.com',
       category: 'Sorbet', difficulty: 'Haladó', time: '25 perc', servings: 4,
       image: '/images/recipe-45.png', hasVideo: false,
@@ -3149,7 +3149,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 327, title: 'Sárgabarack Levendula Fagylalt', slug: 'sargabarack-levendula-fagylalt',
-      description: 'Friss sárgabarack és provence-i levendula — nyári kertben termett ízpár.',
+      description: 'Friss sárgabarack és provence-i levendula — nyári kertben termett ízpár. Kb. 30 perc munkát igényel, a fagyasztás ideje nem számít bele. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető.',
       metaDescription: 'Friss sárgabarack és provence-i levendula — nyári kertben termett ízpár. — fagyi.com',
       category: 'Gyümölcs', difficulty: 'Könnyű', time: '30 perc', servings: 6,
       image: '/images/recipe-1.png', hasVideo: false,
@@ -3158,7 +3158,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 328, title: 'Eper Balzsamecet Fagylalt', slug: 'eper-balzsamecet-fagylalt',
-      description: 'Friss eper és érlelt balzsamecet — olasz gasztronóm párosítás.',
+      description: 'Friss eper és érlelt balzsamecet — olasz gasztronóm párosítás. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni. Szezonális gyümölcsből a legjobb — érett alapanyag, csodás eredmény.',
       metaDescription: 'Friss eper és érlelt balzsamecet — olasz gasztronóm párosítás. — fagyi.com',
       category: 'Gyümölcs', difficulty: 'Közepes', time: '35 perc', servings: 6,
       image: '/images/recipe-2.png', hasVideo: false,
@@ -3167,7 +3167,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 329, title: 'Áfonya Kókusz Fagylalt', slug: 'afonya-kokusz-fagylalt',
-      description: 'Áfonya és kókusztej — antioxidáns és trópusi egyenlő.',
+      description: 'Áfonya és kókusztej — antioxidáns és trópusi egyenlő. A 40 perc munkafázis után a hűtő elvégzi a többit. Haladó recept, amellyel professzionális szintű desszertet varázsolhatsz az asztalra.',
       metaDescription: 'Áfonya és kókusztej — antioxidáns és trópusi egyenlő. — fagyi.com',
       category: 'Gyümölcs', difficulty: 'Haladó', time: '40 perc', servings: 8,
       image: '/images/recipe-3.png', hasVideo: false,
@@ -3176,7 +3176,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 330, title: 'Mangó Passió Fagylalt', slug: 'mango-passio-fagylalt',
-      description: 'Mangó és passiógyümölcs kettős — trópusi szuperpár.',
+      description: 'Mangó és passiógyümölcs kettős — trópusi szuperpár. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod. Vitaminokban gazdag és frissítő — a lelkiismeret sem szól bele.',
       metaDescription: 'Mangó és passiógyümölcs kettős — trópusi szuperpár. — fagyi.com',
       category: 'Gyümölcs', difficulty: 'Könnyű', time: '45 perc', servings: 2,
       image: '/images/recipe-4.png', hasVideo: false,
@@ -3185,7 +3185,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 331, title: 'Kiwi Banán Fagylalt', slug: 'kiwi-banan-fagylalt',
-      description: 'Édes kiwi és krémes banán — természetes édességgel.',
+      description: 'Édes kiwi és krémes banán — természetes édességgel. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni. Friss gyümölcs, természetes ízek — cukrot is bátran csökkenthetsz ízlés szerint.',
       metaDescription: 'Édes kiwi és krémes banán — természetes édességgel. — fagyi.com',
       category: 'Gyümölcs', difficulty: 'Közepes', time: '50 perc', servings: 4,
       image: '/images/recipe-5.png', hasVideo: false,
@@ -3194,7 +3194,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 332, title: 'Ananász Gyömbér Fagylalt', slug: 'ananas-gyombér-fagylalt',
-      description: 'Friss ananász és reselt gyömbér — trópusi-fűszeres kombó.',
+      description: 'Friss ananász és reselt gyömbér — trópusi-fűszeres kombó. Időigényesebb recept, de a 60 perc munkafázis eredménye prémium minőségű desszert. Több lépésből áll, de a végeredmény cukrászdai minőségű.',
       metaDescription: 'Friss ananász és reselt gyömbér — trópusi-fűszeres kombó. — fagyi.com',
       category: 'Gyümölcs', difficulty: 'Haladó', time: '60 perc', servings: 4,
       image: '/images/recipe-6.png', hasVideo: false,
@@ -3203,7 +3203,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 333, title: 'Szilva Vanília Fagylalt', slug: 'szilva-vanilia-fagylalt',
-      description: 'Szilvalekvár és vanília — őszi kert a pohárban.',
+      description: 'Szilvalekvár és vanília — őszi kert a pohárban. Mindössze 15 perc alatt az asztalon van. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá.',
       metaDescription: 'Szilvalekvár és vanília — őszi kert a pohárban. — fagyi.com',
       category: 'Gyümölcs', difficulty: 'Könnyű', time: '15 perc', servings: 6,
       image: '/images/recipe-7.png', hasVideo: false,
@@ -3212,7 +3212,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 334, title: 'Görögdinnye Menta Fagylalt', slug: 'gorogdinnye-menta-fagylalt',
-      description: 'Friss görögdinnye és menta — a legfrissítőbb nyári kombináció.',
+      description: 'Friss görögdinnye és menta — a legfrissítőbb nyári kombináció. Mindössze 20 perc alatt az asztalon van. Egy kis előkészítést igényel, de az eredmény minden percet megér.',
       metaDescription: 'Friss görögdinnye és menta — a legfrissítőbb nyári kombináció. — fagyi.com',
       category: 'Gyümölcs', difficulty: 'Közepes', time: '20 perc', servings: 6,
       image: '/images/recipe-8.png', hasVideo: false,
@@ -3221,7 +3221,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 335, title: 'Körte Fahéjas Fagylalt', slug: 'korte-fahéjas-fagylalt',
-      description: 'Érett körte és fahéj — őszi kert az asztalon.',
+      description: 'Érett körte és fahéj — őszi kert az asztalon. Kb. 25 perc munkát igényel, a fagyasztás ideje nem számít bele. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval.',
       metaDescription: 'Érett körte és fahéj — őszi kert az asztalon. — fagyi.com',
       category: 'Gyümölcs', difficulty: 'Haladó', time: '25 perc', servings: 8,
       image: '/images/recipe-9.png', hasVideo: false,
@@ -3230,7 +3230,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 336, title: 'Narancs Vanília Fagylalt', slug: 'narancs-vanilia-fagylalt',
-      description: 'Friss narancs leve és bourbon vanília — mediterrán elegancia.',
+      description: 'Friss narancs leve és bourbon vanília — mediterrán elegancia. Egyszerű alaprecept, amivel bárki sikerrel készítheti el. Vitaminokban gazdag és frissítő — a lelkiismeret sem szól bele.',
       metaDescription: 'Friss narancs leve és bourbon vanília — mediterrán elegancia. — fagyi.com',
       category: 'Gyümölcs', difficulty: 'Könnyű', time: '30 perc', servings: 2,
       image: '/images/recipe-10.png', hasVideo: false,
@@ -3239,7 +3239,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 337, title: 'Ribizli Eper Fagylalt', slug: 'ribizli-eper-fagylalt',
-      description: 'Piros ribizli és szamóca — nyár legszebb bogyós kombinációja.',
+      description: 'Piros ribizli és szamóca — nyár legszebb bogyós kombinációja. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni. Szezonális gyümölcsből a legjobb — érett alapanyag, csodás eredmény.',
       metaDescription: 'Piros ribizli és szamóca — nyár legszebb bogyós kombinációja. — fagyi.com',
       category: 'Gyümölcs', difficulty: 'Közepes', time: '35 perc', servings: 4,
       image: '/images/recipe-11.png', hasVideo: false,
@@ -3248,7 +3248,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 338, title: 'Fügés Gesztenye Fagylalt', slug: 'fuges-gesztenye-fagylalt',
-      description: 'Érett füge és gesztenyepüré — mediterrán-őszi találkozás.',
+      description: 'Érett füge és gesztenyepüré — mediterrán-őszi találkozás. Igazi kihívás, de a vendégeid ámulatba ejtő fogás vár a végén. Szezonális gyümölcsből a legjobb — érett alapanyag, csodás eredmény.',
       metaDescription: 'Érett füge és gesztenyepüré — mediterrán-őszi találkozás. — fagyi.com',
       category: 'Gyümölcs', difficulty: 'Haladó', time: '40 perc', servings: 4,
       image: '/images/recipe-12.png', hasVideo: false,
@@ -3257,7 +3257,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 339, title: 'Gesztenye Őszibarack Fagylalt', slug: 'gesztenye-oszibarack-fagylalt',
-      description: 'Gesztenyekrém és friss őszibarack — édességek duettje.',
+      description: 'Gesztenyekrém és friss őszibarack — édességek duettje. Kb. 45 perc munkát igényel, a fagyasztás ideje nem számít bele. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod.',
       metaDescription: 'Gesztenyekrém és friss őszibarack — édességek duettje. — fagyi.com',
       category: 'Gyümölcs', difficulty: 'Könnyű', time: '45 perc', servings: 6,
       image: '/images/recipe-13.png', hasVideo: false,
@@ -3266,7 +3266,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 340, title: 'Szamóca Rhubarb Fagylalt', slug: 'szamoca-rhubarb-fagylalt',
-      description: 'Szamóca és rebarbara kompót — savanykás-édes brit klasszikus.',
+      description: 'Szamóca és rebarbara kompót — savanykás-édes brit klasszikus. A 50 perc előkészítési idő után a türelem biztosan megtérül. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek.',
       metaDescription: 'Szamóca és rebarbara kompót — savanykás-édes brit klasszikus. — fagyi.com',
       category: 'Gyümölcs', difficulty: 'Közepes', time: '50 perc', servings: 6,
       image: '/images/recipe-14.png', hasVideo: false,
@@ -3275,7 +3275,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 341, title: 'Csipkebogyó Fagylalt', slug: 'csipkebogyó-fagylalt',
-      description: 'Csipkebogyó szirup — vadon termett téli C-vitamin-bomba.',
+      description: 'Csipkebogyó szirup — vadon termett téli C-vitamin-bomba. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval. Nyáron friss, télen fagyasztott gyümölccsel is ugyanolyan jó.',
       metaDescription: 'Csipkebogyó szirup — vadon termett téli C-vitamin-bomba. — fagyi.com',
       category: 'Gyümölcs', difficulty: 'Haladó', time: '60 perc', servings: 8,
       image: '/images/recipe-15.png', hasVideo: false,
@@ -3284,7 +3284,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 342, title: 'Szeder Alma Fagylalt', slug: 'szeder-alma-fagylalt',
-      description: 'Feketeszeder és édes alma — őszi kerti szüret fagylaltban.',
+      description: 'Feketeszeder és édes alma — őszi kerti szüret fagylaltban. Egyszerű alaprecept, amivel bárki sikerrel készítheti el. Nyáron friss, télen fagyasztott gyümölccsel is ugyanolyan jó.',
       metaDescription: 'Feketeszeder és édes alma — őszi kerti szüret fagylaltban. — fagyi.com',
       category: 'Gyümölcs', difficulty: 'Könnyű', time: '15 perc', servings: 2,
       image: '/images/recipe-16.png', hasVideo: false,
@@ -3293,7 +3293,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 343, title: 'Málna Licsi Fagylalt', slug: 'malnas-licsi-fagylalt',
-      description: 'Málna és lychee — francia-ázsiai gyümölcspárosítás.',
+      description: 'Málna és lychee — francia-ázsiai gyümölcspárosítás. 20 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek.',
       metaDescription: 'Málna és lychee — francia-ázsiai gyümölcspárosítás. — fagyi.com',
       category: 'Gyümölcs', difficulty: 'Közepes', time: '20 perc', servings: 4,
       image: '/images/recipe-17.png', hasVideo: false,
@@ -3302,7 +3302,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 344, title: 'Tropikus Mix Fagylalt', slug: 'tropikus-mix-fagylalt',
-      description: 'Mangó, ananász, papaya és kókusz — trópusi kaland egy pohárban.',
+      description: 'Mangó, ananász, papaya és kókusz — trópusi kaland egy pohárban. Több lépésből áll, de a végeredmény cukrászdai minőségű. Friss gyümölcs, természetes ízek — cukrot is bátran csökkenthetsz ízlés szerint.',
       metaDescription: 'Mangó, ananász, papaya és kókusz — trópusi kaland egy pohárban. — fagyi.com',
       category: 'Gyümölcs', difficulty: 'Haladó', time: '25 perc', servings: 4,
       image: '/images/recipe-18.png', hasVideo: false,
@@ -3311,7 +3311,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 345, title: 'Cseresznye Vanília Fagylalt', slug: 'cseresznye-vanilia-fagylalt',
-      description: 'Friss cseresznye és bourbon vanília — nyári kert remeke.',
+      description: 'Friss cseresznye és bourbon vanília — nyári kert remeke. 30 perc a tényleges munka — a várakozás megéri. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod.',
       metaDescription: 'Friss cseresznye és bourbon vanília — nyári kert remeke. — fagyi.com',
       category: 'Gyümölcs', difficulty: 'Könnyű', time: '30 perc', servings: 6,
       image: '/images/recipe-19.png', hasVideo: false,
@@ -3320,7 +3320,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 346, title: 'Piros Áfonya Cranberry Fagylalt', slug: 'piros-afonya-cranberry-fagylalt',
-      description: 'Cranberry és áfonya — savanykás téli bogyósok fagylaltban.',
+      description: 'Cranberry és áfonya — savanykás téli bogyósok fagylaltban. Otthon is elkészíthető, ha követed a lépéseket. Vitaminokban gazdag és frissítő — a lelkiismeret sem szól bele.',
       metaDescription: 'Cranberry és áfonya — savanykás téli bogyósok fagylaltban. — fagyi.com',
       category: 'Gyümölcs', difficulty: 'Közepes', time: '35 perc', servings: 6,
       image: '/images/recipe-20.png', hasVideo: false,
@@ -3329,7 +3329,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 347, title: 'Kajszibarack Menta Fagylalt', slug: 'kajszibarack-menta-fagylalt',
-      description: 'Friss kajszibarack és menta — nyár frissessége pohárban.',
+      description: 'Friss kajszibarack és menta — nyár frissessége pohárban. 40 perc a tényleges munka — a várakozás megéri. Több lépésből áll, de a végeredmény cukrászdai minőségű.',
       metaDescription: 'Friss kajszibarack és menta — nyár frissessége pohárban. — fagyi.com',
       category: 'Gyümölcs', difficulty: 'Haladó', time: '40 perc', servings: 8,
       image: '/images/recipe-21.png', hasVideo: false,
@@ -3338,7 +3338,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 348, title: 'Alma Karamell Fahéjas Fagylalt', slug: 'alma-karamell-fahéjas-fagylalt',
-      description: 'Sült alma, házi karamell és fahéj — őszi tűz fagylaltban.',
+      description: 'Sült alma, házi karamell és fahéj — őszi tűz fagylaltban. A 45 perc munkafázis után a hűtő elvégzi a többit. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető.',
       metaDescription: 'Sült alma, házi karamell és fahéj — őszi tűz fagylaltban. — fagyi.com',
       category: 'Gyümölcs', difficulty: 'Könnyű', time: '45 perc', servings: 2,
       image: '/images/recipe-22.png', hasVideo: false,
@@ -3347,7 +3347,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 349, title: 'Szeder Citrom Fagylalt', slug: 'szeder-citrom-fagylalt',
-      description: 'Vadon szeder és friss citromlé — kontrasztos ízű fagylalt.',
+      description: 'Vadon szeder és friss citromlé — kontrasztos ízű fagylalt. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek. Vitaminokban gazdag és frissítő — a lelkiismeret sem szól bele.',
       metaDescription: 'Vadon szeder és friss citromlé — kontrasztos ízű fagylalt. — fagyi.com',
       category: 'Gyümölcs', difficulty: 'Közepes', time: '50 perc', servings: 4,
       image: '/images/recipe-23.png', hasVideo: false,
@@ -3356,7 +3356,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 350, title: 'Eper Rózsa Fagylalt', slug: 'eper-rozsa-fagylalt',
-      description: 'Szamóca és rózsa víz — romantikus, virágos nyári fagylalt.',
+      description: 'Szamóca és rózsa víz — romantikus, virágos nyári fagylalt. A 60 perc előkészítési idő után a türelem biztosan megtérül. Igazi kihívás, de a vendégeid ámulatba ejtő fogás vár a végén.',
       metaDescription: 'Szamóca és rózsa víz — romantikus, virágos nyári fagylalt. — fagyi.com',
       category: 'Gyümölcs', difficulty: 'Haladó', time: '60 perc', servings: 4,
       image: '/images/recipe-24.png', hasVideo: false,
@@ -3365,7 +3365,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 351, title: 'Ananász Kókusz Fagylalt', slug: 'ananas-kokusz-fagylalt',
-      description: 'Friss ananász és kókuszalap — a Pina Colada fagylalt változata.',
+      description: 'Friss ananász és kókuszalap — a Pina Colada fagylalt változata. Mindössze 15 perc alatt az asztalon van. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott.',
       metaDescription: 'Friss ananász és kókuszalap — a Pina Colada fagylalt változata. — fagyi.com',
       category: 'Gyümölcs', difficulty: 'Könnyű', time: '15 perc', servings: 6,
       image: '/images/recipe-25.png', hasVideo: false,
@@ -3374,7 +3374,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 352, title: 'Vadmálna Fagylalt', slug: 'vadmalna-fagylalt',
-      description: 'Vadon szedett hegyi málnából — intenzívebb, vadabb ízvilág.',
+      description: 'Vadon szedett hegyi málnából — intenzívebb, vadabb ízvilág. Alig 20 perc alatt kész — az egyik leggyorsabb fagylalt recept. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek.',
       metaDescription: 'Vadon szedett hegyi málnából — intenzívebb, vadabb ízvilág. — fagyi.com',
       category: 'Gyümölcs', difficulty: 'Közepes', time: '20 perc', servings: 6,
       image: '/images/recipe-26.png', hasVideo: false,
@@ -3383,7 +3383,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 353, title: 'Fekete Füge Fagylalt', slug: 'fekete-fuge-fagylalt',
-      description: 'Fekete érett füge és kecskesajt habos krém — édes-sós páros.',
+      description: 'Fekete érett füge és kecskesajt habos krém — édes-sós páros. Haladó recept, amellyel professzionális szintű desszertet varázsolhatsz az asztalra. Nyáron friss, télen fagyasztott gyümölccsel is ugyanolyan jó.',
       metaDescription: 'Fekete érett füge és kecskesajt habos krém — édes-sós páros. — fagyi.com',
       category: 'Gyümölcs', difficulty: 'Haladó', time: '25 perc', servings: 8,
       image: '/images/recipe-27.png', hasVideo: false,
@@ -3392,7 +3392,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 354, title: 'Mango Cardamon Fagylalt', slug: 'mango-kardamon-fagylalt',
-      description: 'Mangó és kardamom — indiai kulfi ihlette gyümölcsfagylalt.',
+      description: 'Mangó és kardamom — indiai kulfi ihlette gyümölcsfagylalt. Kb. 30 perc munkát igényel, a fagyasztás ideje nem számít bele. Egyszerű alaprecept, amivel bárki sikerrel készítheti el.',
       metaDescription: 'Mangó és kardamom — indiai kulfi ihlette gyümölcsfagylalt. — fagyi.com',
       category: 'Gyümölcs', difficulty: 'Könnyű', time: '30 perc', servings: 2,
       image: '/images/recipe-28.png', hasVideo: false,
@@ -3401,7 +3401,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 355, title: 'Eper Gyömbér Fagylalt', slug: 'eper-gyombér-fagylalt',
-      description: 'Szamóca és friss gyömbér — frissítő és kicsit csípős.',
+      description: 'Szamóca és friss gyömbér — frissítő és kicsit csípős. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni. Friss gyümölcs, természetes ízek — cukrot is bátran csökkenthetsz ízlés szerint.',
       metaDescription: 'Szamóca és friss gyömbér — frissítő és kicsit csípős. — fagyi.com',
       category: 'Gyümölcs', difficulty: 'Közepes', time: '35 perc', servings: 4,
       image: '/images/recipe-29.png', hasVideo: false,
@@ -3410,7 +3410,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 356, title: 'Narancs Szörbet Parfé', slug: 'narancs-szorbet-parfe',
-      description: 'Narancshéjjal ízesített halvafagylalt és parfé kombinációja.',
+      description: 'Narancshéjjal ízesített halvafagylalt és parfé kombinációja. Több lépésből áll, de a végeredmény cukrászdai minőségű. Vitaminokban gazdag és frissítő — a lelkiismeret sem szól bele.',
       metaDescription: 'Narancshéjjal ízesített halvafagylalt és parfé kombinációja. — fagyi.com',
       category: 'Gyümölcs', difficulty: 'Haladó', time: '40 perc', servings: 4,
       image: '/images/recipe-30.png', hasVideo: false,
@@ -3419,7 +3419,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 357, title: 'Birsalma Citrom Fagylalt', slug: 'birsalma-citrom-fagylalt',
-      description: 'Főtt birsalma citrommal — savanykás-édesen.',
+      description: 'Főtt birsalma citrommal — savanykás-édesen. 45 perc a tényleges munka — a várakozás megéri. Egyszerű alaprecept, amivel bárki sikerrel készítheti el.',
       metaDescription: 'Főtt birsalma citrommal — savanykás-édesen. — fagyi.com',
       category: 'Gyümölcs', difficulty: 'Könnyű', time: '45 perc', servings: 6,
       image: '/images/recipe-31.png', hasVideo: false,
@@ -3428,7 +3428,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 358, title: 'Szilvás Ánizsos Fagylalt', slug: 'szilvas-anizsos-fagylalt',
-      description: 'Szilva és csillagánizs — édes-fűszeres keleti ihletésű.',
+      description: 'Szilva és csillagánizs — édes-fűszeres keleti ihletésű. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni. Vitaminokban gazdag és frissítő — a lelkiismeret sem szól bele.',
       metaDescription: 'Szilva és csillagánizs — édes-fűszeres keleti ihletésű. — fagyi.com',
       category: 'Gyümölcs', difficulty: 'Közepes', time: '50 perc', servings: 6,
       image: '/images/recipe-32.png', hasVideo: false,
@@ -3437,7 +3437,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 359, title: 'Málna Passió Fagylalt', slug: 'malnas-passio-fagylalt',
-      description: 'Málna és marakuja kettős — savanyú-édes trópusi találkozás.',
+      description: 'Málna és marakuja kettős — savanyú-édes trópusi találkozás. Haladó recept, amellyel professzionális szintű desszertet varázsolhatsz az asztalra. Friss gyümölcs, természetes ízek — cukrot is bátran csökkenthetsz ízlés szerint.',
       metaDescription: 'Málna és marakuja kettős — savanyú-édes trópusi találkozás. — fagyi.com',
       category: 'Gyümölcs', difficulty: 'Haladó', time: '60 perc', servings: 8,
       image: '/images/recipe-33.png', hasVideo: false,
@@ -3446,7 +3446,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 360, title: 'Citrus Bergamot Fagylalt', slug: 'citrus-bergamot-fagylalt',
-      description: 'Bergamott citrus és zöldcitrom — illatos prémium fagylalt.',
+      description: 'Bergamott citrus és zöldcitrom — illatos prémium fagylalt. Mindössze 15 perc alatt az asztalon van. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá.',
       metaDescription: 'Bergamott citrus és zöldcitrom — illatos prémium fagylalt. — fagyi.com',
       category: 'Gyümölcs', difficulty: 'Könnyű', time: '15 perc', servings: 2,
       image: '/images/recipe-34.png', hasVideo: false,
@@ -3455,7 +3455,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 361, title: 'Naspolya Fagylalt', slug: 'naspolya-fagylalt',
-      description: 'Naspolya gyümölcs — ritka, édesen savanykás mediterrán fagylalt.',
+      description: 'Naspolya gyümölcs — ritka, édesen savanykás mediterrán fagylalt. Egy kis előkészítést igényel, de az eredmény minden percet megér. Vitaminokban gazdag és frissítő — a lelkiismeret sem szól bele.',
       metaDescription: 'Naspolya gyümölcs — ritka, édesen savanykás mediterrán fagylalt. — fagyi.com',
       category: 'Gyümölcs', difficulty: 'Közepes', time: '20 perc', servings: 4,
       image: '/images/recipe-35.png', hasVideo: false,
@@ -3464,7 +3464,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 362, title: 'Mandarinos Csoki Fagylalt', slug: 'mandarinos-csoki-fagylalt',
-      description: 'Mandarin és étcsokoládé — Jaffa szelet fagylaltban.',
+      description: 'Mandarin és étcsokoládé — Jaffa szelet fagylaltban. 25 perc a tényleges munka — a várakozás megéri. Haladó recept, amellyel professzionális szintű desszertet varázsolhatsz az asztalra.',
       metaDescription: 'Mandarin és étcsokoládé — Jaffa szelet fagylaltban. — fagyi.com',
       category: 'Gyümölcs', difficulty: 'Haladó', time: '25 perc', servings: 4,
       image: '/images/recipe-36.png', hasVideo: false,
@@ -3473,7 +3473,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 363, title: 'Fekete Cseresznye Rum Fagylalt', slug: 'fekete-cseresznye-rum-fagylalt',
-      description: 'Fekete cseresznye és rum — Schwarzwälder Kirschtorte fagylaltban.',
+      description: 'Fekete cseresznye és rum — Schwarzwälder Kirschtorte fagylaltban. Kb. 30 perc munkát igényel, a fagyasztás ideje nem számít bele. Egyszerű alaprecept, amivel bárki sikerrel készítheti el.',
       metaDescription: 'Fekete cseresznye és rum — Schwarzwälder Kirschtorte fagylaltban. — fagyi.com',
       category: 'Gyümölcs', difficulty: 'Könnyű', time: '30 perc', servings: 6,
       image: '/images/recipe-37.png', hasVideo: false,
@@ -3482,7 +3482,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 364, title: 'Datolya Kókusz Fagylalt', slug: 'datolya-kokusz-fagylalt',
-      description: 'Medjool datolya és kókusztej — arab sivatagi dessert.',
+      description: 'Medjool datolya és kókusztej — arab sivatagi dessert. Otthon is elkészíthető, ha követed a lépéseket. Szezonális gyümölcsből a legjobb — érett alapanyag, csodás eredmény.',
       metaDescription: 'Medjool datolya és kókusztej — arab sivatagi dessert. — fagyi.com',
       category: 'Gyümölcs', difficulty: 'Közepes', time: '35 perc', servings: 6,
       image: '/images/recipe-38.png', hasVideo: false,
@@ -3491,7 +3491,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 365, title: 'Sárgadinnye Fagylalt', slug: 'sargadinnye-fagylalt',
-      description: 'Friss sárgadinnye hűtve — könnyű, alacsony kalóriás gyümölcs fagyi.',
+      description: 'Friss sárgadinnye hűtve — könnyű, alacsony kalóriás gyümölcs fagyi. Haladóknak ajánlott recept, amely igazán különleges desszertet eredményez. Nyáron friss, télen fagyasztott gyümölccsel is ugyanolyan jó.',
       metaDescription: 'Friss sárgadinnye hűtve — könnyű, alacsony kalóriás gyümölcs fagyi. — fagyi.com',
       category: 'Gyümölcs', difficulty: 'Haladó', time: '40 perc', servings: 8,
       image: '/images/recipe-39.png', hasVideo: false,
@@ -3500,7 +3500,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 366, title: 'Sóska Citromos Fagylalt', slug: 'soska-citromos-fagylalt',
-      description: 'Friss sóska és citromlé — savanykás, zöld, merész fagylalt.',
+      description: 'Friss sóska és citromlé — savanykás, zöld, merész fagylalt. 45 perc a tényleges munka — a várakozás megéri. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod.',
       metaDescription: 'Friss sóska és citromlé — savanykás, zöld, merész fagylalt. — fagyi.com',
       category: 'Gyümölcs', difficulty: 'Könnyű', time: '45 perc', servings: 2,
       image: '/images/recipe-40.png', hasVideo: false,
@@ -3509,7 +3509,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 367, title: 'Cashew Eper Vegán Fagylalt', slug: 'cashew-eper-vegan-fagylalt',
-      description: 'Áztatott cashew és friss eper — krémes, tej nélkül is bársonyos.',
+      description: 'Áztatott cashew és friss eper — krémes, tej nélkül is bársonyos. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek. Mindenki megeheti — tejérzékenyeknek, vegánoknak és hagyományos ízlésűeknek egyaránt.',
       metaDescription: 'Áztatott cashew és friss eper — krémes, tej nélkül is bársonyos. — fagyi.com',
       category: 'Vegán', difficulty: 'Közepes', time: '50 perc', servings: 4,
       image: '/images/recipe-41.png', hasVideo: false,
@@ -3518,7 +3518,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 368, title: 'Kókusztejes Matcha Fagylalt', slug: 'kokusztejes-matcha-fagylalt',
-      description: 'Kókusztej és ceremonial matcha — japán vegán desszert.',
+      description: 'Kókusztej és ceremonial matcha — japán vegán desszert. Több lépésből áll, de a végeredmény cukrászdai minőségű. Bizonyíték arra, hogy a vegán desszert is lehet ellenállhatatlan.',
       metaDescription: 'Kókusztej és ceremonial matcha — japán vegán desszert. — fagyi.com',
       category: 'Vegán', difficulty: 'Haladó', time: '60 perc', servings: 4,
       image: '/images/recipe-42.png', hasVideo: false,
@@ -3527,7 +3527,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 369, title: 'Avokádó Csokoládé Vegán Fagylalt', slug: 'avokado-csokolade-vegan-fagylalt',
-      description: 'Érett avokádó és étcsokoládé — creamy vegán csoki bomba.',
+      description: 'Érett avokádó és étcsokoládé — creamy vegán csoki bomba. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod. Mindenki megeheti — tejérzékenyeknek, vegánoknak és hagyományos ízlésűeknek egyaránt.',
       metaDescription: 'Érett avokádó és étcsokoládé — creamy vegán csoki bomba. — fagyi.com',
       category: 'Vegán', difficulty: 'Könnyű', time: '15 perc', servings: 6,
       image: '/images/recipe-43.png', hasVideo: false,
@@ -3536,7 +3536,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 370, title: 'Mandulatejes Vaníliás Fagylalt', slug: 'mandulatejes-vanilias-fagylalt',
-      description: 'Mandulatej és bourbon vanília — tejhelyettesítős klasszikus.',
+      description: 'Mandulatej és bourbon vanília — tejhelyettesítős klasszikus. Otthon is elkészíthető, ha követed a lépéseket. Kókusztej vagy növényi tej alapján — krémes és gazdag, ahogy a fagylaltnak lennie kell.',
       metaDescription: 'Mandulatej és bourbon vanília — tejhelyettesítős klasszikus. — fagyi.com',
       category: 'Vegán', difficulty: 'Közepes', time: '20 perc', servings: 6,
       image: '/images/recipe-44.png', hasVideo: false,
@@ -3545,7 +3545,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 371, title: 'Banán Kókusz Vegán Fagylalt', slug: 'banan-kokusz-vegan-fagylalt',
-      description: 'Érett banán és kókusztej — csak két hozzávaló, teljesen természetes.',
+      description: 'Érett banán és kókusztej — csak két hozzávaló, teljesen természetes. A 25 perc munkafázis után a hűtő elvégzi a többit. Haladó recept, amellyel professzionális szintű desszertet varázsolhatsz az asztalra.',
       metaDescription: 'Érett banán és kókusztej — csak két hozzávaló, teljesen természetes. — fagyi.com',
       category: 'Vegán', difficulty: 'Haladó', time: '25 perc', servings: 8,
       image: '/images/recipe-45.png', hasVideo: false,
@@ -3554,7 +3554,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 372, title: 'Zabtejszínes Fahéjas Fagylalt', slug: 'zabtejszínes-fahéjas-fagylalt',
-      description: 'Zabtej alapú, fahéjas-vaníliás vegán fagylalt.',
+      description: 'Zabtej alapú, fahéjas-vaníliás vegán fagylalt. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető. Mindenki megeheti — tejérzékenyeknek, vegánoknak és hagyományos ízlésűeknek egyaránt.',
       metaDescription: 'Zabtej alapú, fahéjas-vaníliás vegán fagylalt. — fagyi.com',
       category: 'Vegán', difficulty: 'Könnyű', time: '30 perc', servings: 2,
       image: '/images/recipe-1.png', hasVideo: false,
@@ -3563,7 +3563,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 373, title: 'Kókuszjoghurt Áfonya Fagylalt', slug: 'kokuszjoghurt-afonya-fagylalt',
-      description: 'Kókuszjoghurt és friss áfonya — vegán-probiotikou.',
+      description: 'Kókuszjoghurt és friss áfonya — vegán-probiotikou. Otthon is elkészíthető, ha követed a lépéseket. Kókusztej vagy növényi tej alapján — krémes és gazdag, ahogy a fagylaltnak lennie kell.',
       metaDescription: 'Kókuszjoghurt és friss áfonya — vegán-probiotikou. — fagyi.com',
       category: 'Vegán', difficulty: 'Közepes', time: '35 perc', servings: 4,
       image: '/images/recipe-2.png', hasVideo: false,
@@ -3572,7 +3572,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 374, title: 'Szójatejes Csokoládé Fagylalt', slug: 'szojatejes-csokolade-fagylalt',
-      description: 'Szójatej és fair trade étcsokoládé — klasszikus vegán csoki.',
+      description: 'Szójatej és fair trade étcsokoládé — klasszikus vegán csoki. Kb. 40 perc munkát igényel, a fagyasztás ideje nem számít bele. Igazi kihívás, de a vendégeid ámulatba ejtő fogás vár a végén.',
       metaDescription: 'Szójatej és fair trade étcsokoládé — klasszikus vegán csoki. — fagyi.com',
       category: 'Vegán', difficulty: 'Haladó', time: '40 perc', servings: 4,
       image: '/images/recipe-3.png', hasVideo: false,
@@ -3581,7 +3581,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 375, title: 'Rizstejszínes Mangó Fagylalt', slug: 'rizstejszínes-mango-fagylalt',
-      description: 'Rizstejszín és friss mangó — gluténmentes és vegán.',
+      description: 'Rizstejszín és friss mangó — gluténmentes és vegán. A 45 perc munkafázis után a hűtő elvégzi a többit. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető.',
       metaDescription: 'Rizstejszín és friss mangó — gluténmentes és vegán. — fagyi.com',
       category: 'Vegán', difficulty: 'Könnyű', time: '45 perc', servings: 6,
       image: '/images/recipe-4.png', hasVideo: false,
@@ -3590,7 +3590,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 376, title: 'Chia Mag Kókusz Fagylalt', slug: 'chia-mag-kokusz-fagylalt',
-      description: 'Kókusztej és chia mag — fehérjedús vegán tápláló desszert.',
+      description: 'Kókusztej és chia mag — fehérjedús vegán tápláló desszert. Időigényesebb recept, de a 50 perc munkafázis eredménye prémium minőségű desszert. Némi konyhai tapasztalattal bátran belevághat bárki.',
       metaDescription: 'Kókusztej és chia mag — fehérjedús vegán tápláló desszert. — fagyi.com',
       category: 'Vegán', difficulty: 'Közepes', time: '50 perc', servings: 6,
       image: '/images/recipe-5.png', hasVideo: false,
@@ -3599,7 +3599,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 377, title: 'Szezámpaszta Méz Vegán Fagylalt', slug: 'szezampaszta-mez-vegan-fagylalt',
-      description: 'Tahini és méz — közel-keleti ihletésű vegán szezámos fagylalt.',
+      description: 'Tahini és méz — közel-keleti ihletésű vegán szezámos fagylalt. Haladóknak ajánlott recept, amely igazán különleges desszertet eredményez. Bizonyíték arra, hogy a vegán desszert is lehet ellenállhatatlan.',
       metaDescription: 'Tahini és méz — közel-keleti ihletésű vegán szezámos fagylalt. — fagyi.com',
       category: 'Vegán', difficulty: 'Haladó', time: '60 perc', servings: 8,
       image: '/images/recipe-6.png', hasVideo: false,
@@ -3608,7 +3608,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 378, title: 'Kesudiós Málna Vegán Fagylalt', slug: 'kesudiós-malnas-vegan-fagylalt',
-      description: 'Áztatott kesudió és friss málna — vegán málna álom.',
+      description: 'Áztatott kesudió és friss málna — vegán málna álom. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod. Teljesen állati termék mentes — a vegánok és a tejérzékenyek is élvezhetik.',
       metaDescription: 'Áztatott kesudió és friss málna — vegán málna álom. — fagyi.com',
       category: 'Vegán', difficulty: 'Könnyű', time: '15 perc', servings: 2,
       image: '/images/recipe-7.png', hasVideo: false,
@@ -3617,7 +3617,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 379, title: 'Mogyorókrémes Vegán Fagylalt', slug: 'mogyorokrémés-vegan-fagylalt',
-      description: 'Természetes mogyoróvaj és kókusztejen — vegán Nutella fagylalt.',
+      description: 'Természetes mogyoróvaj és kókusztejen — vegán Nutella fagylalt. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek. Mindenki megeheti — tejérzékenyeknek, vegánoknak és hagyományos ízlésűeknek egyaránt.',
       metaDescription: 'Természetes mogyoróvaj és kókusztejen — vegán Nutella fagylalt. — fagyi.com',
       category: 'Vegán', difficulty: 'Közepes', time: '20 perc', servings: 4,
       image: '/images/recipe-8.png', hasVideo: false,
@@ -3626,7 +3626,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 380, title: 'Passiógyümölcs Kókusz Vegán Fagylalt', slug: 'passio-kokusz-vegan-fagylalt',
-      description: 'Marakuja és kókusz — trópusi vegán fagylalt élmény.',
+      description: 'Marakuja és kókusz — trópusi vegán fagylalt élmény. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval. Mindenki megeheti — tejérzékenyeknek, vegánoknak és hagyományos ízlésűeknek egyaránt.',
       metaDescription: 'Marakuja és kókusz — trópusi vegán fagylalt élmény. — fagyi.com',
       category: 'Vegán', difficulty: 'Haladó', time: '25 perc', servings: 4,
       image: '/images/recipe-9.png', hasVideo: false,
@@ -3635,7 +3635,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 381, title: 'Dió Dátum Vegán Fagylalt', slug: 'dio-datum-vegan-fagylalt',
-      description: 'Dió és medjool dátum — természetes édesítés, teljes értékű.',
+      description: 'Dió és medjool dátum — természetes édesítés, teljes értékű. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott. Kókusztej vagy növényi tej alapján — krémes és gazdag, ahogy a fagylaltnak lennie kell.',
       metaDescription: 'Dió és medjool dátum — természetes édesítés, teljes értékű. — fagyi.com',
       category: 'Vegán', difficulty: 'Könnyű', time: '30 perc', servings: 6,
       image: '/images/recipe-10.png', hasVideo: false,
@@ -3644,7 +3644,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 382, title: 'Lila Édesburgonya Vegán Fagylalt', slug: 'lila-edesburgonya-vegan-fagylalt',
-      description: 'Lila édesburgonya és kókusztej — gyönyörű lila vegán fagylalt.',
+      description: 'Lila édesburgonya és kókusztej — gyönyörű lila vegán fagylalt. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek. Mindenki megeheti — tejérzékenyeknek, vegánoknak és hagyományos ízlésűeknek egyaránt.',
       metaDescription: 'Lila édesburgonya és kókusztej — gyönyörű lila vegán fagylalt. — fagyi.com',
       category: 'Vegán', difficulty: 'Közepes', time: '35 perc', servings: 6,
       image: '/images/recipe-11.png', hasVideo: false,
@@ -3653,7 +3653,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 383, title: 'Spenótos Vegán Zöld Fagylalt', slug: 'spenótos-vegan-zold-fagylalt',
-      description: 'Fiatal spenót, banán és mandulatej — édes zöld vegán élmény.',
+      description: 'Fiatal spenót, banán és mandulatej — édes zöld vegán élmény. Haladóknak ajánlott recept, amely igazán különleges desszertet eredményez. Teljesen állati termék mentes — a vegánok és a tejérzékenyek is élvezhetik.',
       metaDescription: 'Fiatal spenót, banán és mandulatej — édes zöld vegán élmény. — fagyi.com',
       category: 'Vegán', difficulty: 'Haladó', time: '40 perc', servings: 8,
       image: '/images/recipe-12.png', hasVideo: false,
@@ -3662,7 +3662,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 384, title: 'Céklás Vegán Fagylalt', slug: 'ceklas-vegan-fagylalt',
-      description: 'Sült cékla és kókusztej — vörös-lila csodás vegán fagylalt.',
+      description: 'Sült cékla és kókusztej — vörös-lila csodás vegán fagylalt. Egyszerű alaprecept, amivel bárki sikerrel készítheti el. Teljesen állati termék mentes — a vegánok és a tejérzékenyek is élvezhetik.',
       metaDescription: 'Sült cékla és kókusztej — vörös-lila csodás vegán fagylalt. — fagyi.com',
       category: 'Vegán', difficulty: 'Könnyű', time: '45 perc', servings: 2,
       image: '/images/recipe-13.png', hasVideo: false,
@@ -3671,7 +3671,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 385, title: 'Gyömbéres Kurkumás Vegán Fagylalt', slug: 'gyombéres-kurkumas-vegan-fagylalt',
-      description: 'Kurkuma és gyömbér — arany latte ihlette vegán fagylalt.',
+      description: 'Kurkuma és gyömbér — arany latte ihlette vegán fagylalt. Némi konyhai tapasztalattal bátran belevághat bárki. Bizonyíték arra, hogy a vegán desszert is lehet ellenállhatatlan.',
       metaDescription: 'Kurkuma és gyömbér — arany latte ihlette vegán fagylalt. — fagyi.com',
       category: 'Vegán', difficulty: 'Közepes', time: '50 perc', servings: 4,
       image: '/images/recipe-14.png', hasVideo: false,
@@ -3680,7 +3680,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 386, title: 'Fekete Szezám Vegán Fagylalt', slug: 'fekete-szezam-vegan-fagylalt',
-      description: 'Fekete szezámpaszta és kókusztej — japán-vegán különlegesség.',
+      description: 'Fekete szezámpaszta és kókusztej — japán-vegán különlegesség. A 60 perc előkészítési idő után a türelem biztosan megtérül. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval.',
       metaDescription: 'Fekete szezámpaszta és kókusztej — japán-vegán különlegesség. — fagyi.com',
       category: 'Vegán', difficulty: 'Haladó', time: '60 perc', servings: 4,
       image: '/images/recipe-15.png', hasVideo: false,
@@ -3689,7 +3689,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 387, title: 'Pitahaya Vegán Sorbet', slug: 'pitahaya-vegan-sorbet',
-      description: 'Sárkánygyümölcs (pitahaya) — élénk bíbor vegán sorbet.',
+      description: 'Sárkánygyümölcs (pitahaya) — élénk bíbor vegán sorbet. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott. Kókusztej vagy növényi tej alapján — krémes és gazdag, ahogy a fagylaltnak lennie kell.',
       metaDescription: 'Sárkánygyümölcs (pitahaya) — élénk bíbor vegán sorbet. — fagyi.com',
       category: 'Vegán', difficulty: 'Könnyű', time: '15 perc', servings: 6,
       image: '/images/recipe-16.png', hasVideo: false,
@@ -3698,7 +3698,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 388, title: 'Maca Kakaó Vegán Fagylalt', slug: 'maca-kakao-vegan-fagylalt',
-      description: 'Maca gyökér és cacao nibs — szuperfoodok vegán desszertben.',
+      description: 'Maca gyökér és cacao nibs — szuperfoodok vegán desszertben. Mindössze 20 perc alatt az asztalon van. Egy kis előkészítést igényel, de az eredmény minden percet megér.',
       metaDescription: 'Maca gyökér és cacao nibs — szuperfoodok vegán desszertben. — fagyi.com',
       category: 'Vegán', difficulty: 'Közepes', time: '20 perc', servings: 6,
       image: '/images/recipe-17.png', hasVideo: false,
@@ -3707,7 +3707,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 389, title: 'Spirulina Kókusz Vegán Fagylalt', slug: 'spirulina-kokusz-vegan-fagylalt',
-      description: 'Spirulina por és kókusztej — tengermélyi kék-zöld vegán fagylalt.',
+      description: 'Spirulina por és kókusztej — tengermélyi kék-zöld vegán fagylalt. 25 perc a tényleges munka — a várakozás megéri. Haladó recept, amellyel professzionális szintű desszertet varázsolhatsz az asztalra.',
       metaDescription: 'Spirulina por és kókusztej — tengermélyi kék-zöld vegán fagylalt. — fagyi.com',
       category: 'Vegán', difficulty: 'Haladó', time: '25 perc', servings: 8,
       image: '/images/recipe-18.png', hasVideo: false,
@@ -3716,7 +3716,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 390, title: 'Kivi Ananász Vegán Fagylalt', slug: 'kivi-ananas-vegan-fagylalt',
-      description: 'Zöld kivi és friss ananász — savas-édes vegán trópusi kombó.',
+      description: 'Zöld kivi és friss ananász — savas-édes vegán trópusi kombó. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá. Mindenki megeheti — tejérzékenyeknek, vegánoknak és hagyományos ízlésűeknek egyaránt.',
       metaDescription: 'Zöld kivi és friss ananász — savas-édes vegán trópusi kombó. — fagyi.com',
       category: 'Vegán', difficulty: 'Könnyű', time: '30 perc', servings: 2,
       image: '/images/recipe-19.png', hasVideo: false,
@@ -3725,7 +3725,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 391, title: 'Alma Fahéj Vegán Fagylalt', slug: 'alma-fahéj-vegan-fagylalt',
-      description: 'Almaszósz és fahéj — vegán almás pite fagylalt formában.',
+      description: 'Almaszósz és fahéj — vegán almás pite fagylalt formában. 35 perc a tényleges munka — a várakozás megéri. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek.',
       metaDescription: 'Almaszósz és fahéj — vegán almás pite fagylalt formában. — fagyi.com',
       category: 'Vegán', difficulty: 'Közepes', time: '35 perc', servings: 4,
       image: '/images/recipe-20.png', hasVideo: false,
@@ -3734,7 +3734,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 392, title: 'Fekete Ribizli Vegán Sorbet', slug: 'fekete-ribizli-vegan-sorbet',
-      description: 'Fekete ribizli — cassis intenzív ízű vegán sorbet.',
+      description: 'Fekete ribizli — cassis intenzív ízű vegán sorbet. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval. Teljesen állati termék mentes — a vegánok és a tejérzékenyek is élvezhetik.',
       metaDescription: 'Fekete ribizli — cassis intenzív ízű vegán sorbet. — fagyi.com',
       category: 'Vegán', difficulty: 'Haladó', time: '40 perc', servings: 4,
       image: '/images/recipe-21.png', hasVideo: false,
@@ -3743,7 +3743,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 393, title: 'Papaya Turmeric Vegán Fagylalt', slug: 'papaya-turmeric-vegan-fagylalt',
-      description: 'Papaya és kurkuma — trópusi-gyulladásgátló vegán kombináció.',
+      description: 'Papaya és kurkuma — trópusi-gyulladásgátló vegán kombináció. Egyszerű alaprecept, amivel bárki sikerrel készítheti el. Bizonyíték arra, hogy a vegán desszert is lehet ellenállhatatlan.',
       metaDescription: 'Papaya és kurkuma — trópusi-gyulladásgátló vegán kombináció. — fagyi.com',
       category: 'Vegán', difficulty: 'Könnyű', time: '45 perc', servings: 6,
       image: '/images/recipe-22.png', hasVideo: false,
@@ -3752,7 +3752,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 394, title: 'Fekete Bab Csokoládé Vegán Fagylalt', slug: 'fekete-bab-csokolade-vegan-fagylalt',
-      description: 'Főtt fekete bab és étcsokoládé — fehérjedús vegán csoki.',
+      description: 'Főtt fekete bab és étcsokoládé — fehérjedús vegán csoki. A 50 perc előkészítési idő után a türelem biztosan megtérül. Otthon is elkészíthető, ha követed a lépéseket.',
       metaDescription: 'Főtt fekete bab és étcsokoládé — fehérjedús vegán csoki. — fagyi.com',
       category: 'Vegán', difficulty: 'Közepes', time: '50 perc', servings: 6,
       image: '/images/recipe-23.png', hasVideo: false,
@@ -3761,7 +3761,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 395, title: 'Sütőtök Kókusz Vegán Fagylalt', slug: 'sutotok-kokusz-vegan-fagylalt',
-      description: 'Sütőtök püré és kókusztej — őszi vegán komfort desszert.',
+      description: 'Sütőtök püré és kókusztej — őszi vegán komfort desszert. Több lépésből áll, de a végeredmény cukrászdai minőségű. Teljesen állati termék mentes — a vegánok és a tejérzékenyek is élvezhetik.',
       metaDescription: 'Sütőtök püré és kókusztej — őszi vegán komfort desszert. — fagyi.com',
       category: 'Vegán', difficulty: 'Haladó', time: '60 perc', servings: 8,
       image: '/images/recipe-24.png', hasVideo: false,
@@ -3770,7 +3770,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 396, title: 'Kézzel Szedett Erdei Bogyó Vegán Fagylalt', slug: 'kézzel-szedett-erdei-bogyó-vegan',
-      description: 'Vegyes erdei bogyók és kókusztej — vadon termett vegán sorbet.',
+      description: 'Vegyes erdei bogyók és kókusztej — vadon termett vegán sorbet. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá. Bizonyíték arra, hogy a vegán desszert is lehet ellenállhatatlan.',
       metaDescription: 'Vegyes erdei bogyók és kókusztej — vadon termett vegán sorbet. — fagyi.com',
       category: 'Vegán', difficulty: 'Könnyű', time: '15 perc', servings: 2,
       image: '/images/recipe-25.png', hasVideo: false,
@@ -3779,7 +3779,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 397, title: 'Kecskesajt Füge Vegán Fagylalt', slug: 'kecskesajt-fuge-vegan-fagylalt',
-      description: 'Növényi kecskesajt és füge — vegán édes-sós párosítás.',
+      description: 'Növényi kecskesajt és füge — vegán édes-sós párosítás. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek. Mindenki megeheti — tejérzékenyeknek, vegánoknak és hagyományos ízlésűeknek egyaránt.',
       metaDescription: 'Növényi kecskesajt és füge — vegán édes-sós párosítás. — fagyi.com',
       category: 'Vegán', difficulty: 'Közepes', time: '20 perc', servings: 4,
       image: '/images/recipe-26.png', hasVideo: false,
@@ -3788,7 +3788,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 398, title: 'Agávé Levendula Vegán Fagylalt', slug: 'agave-levendula-vegan-fagylalt',
-      description: 'Agávé szirup és levendula — vegán provence-i desszert.',
+      description: 'Agávé szirup és levendula — vegán provence-i desszert. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval. Teljesen állati termék mentes — a vegánok és a tejérzékenyek is élvezhetik.',
       metaDescription: 'Agávé szirup és levendula — vegán provence-i desszert. — fagyi.com',
       category: 'Vegán', difficulty: 'Haladó', time: '25 perc', servings: 4,
       image: '/images/recipe-27.png', hasVideo: false,
@@ -3797,7 +3797,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 399, title: 'Kókuszcukor Vanília Vegán Fagylalt', slug: 'kokuszcukor-vanilia-vegan-fagylalt',
-      description: 'Kókuszcukor és vanília — vegán természetes édesítős fagylalt.',
+      description: 'Kókuszcukor és vanília — vegán természetes édesítős fagylalt. 30 perc a tényleges munka — a várakozás megéri. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott.',
       metaDescription: 'Kókuszcukor és vanília — vegán természetes édesítős fagylalt. — fagyi.com',
       category: 'Vegán', difficulty: 'Könnyű', time: '30 perc', servings: 6,
       image: '/images/recipe-28.png', hasVideo: false,
@@ -3806,7 +3806,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 400, title: 'Acai Bowl Fagylalt', slug: 'acai-bowl-fagylalt',
-      description: 'Acai por, banán, áfonya — braziliai szuperfood vegán bowl.',
+      description: 'Acai por, banán, áfonya — braziliai szuperfood vegán bowl. Egy kis előkészítést igényel, de az eredmény minden percet megér. Kókusztej vagy növényi tej alapján — krémes és gazdag, ahogy a fagylaltnak lennie kell.',
       metaDescription: 'Acai por, banán, áfonya — braziliai szuperfood vegán bowl. — fagyi.com',
       category: 'Vegán', difficulty: 'Közepes', time: '35 perc', servings: 6,
       image: '/images/recipe-29.png', hasVideo: false,
@@ -3815,7 +3815,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 401, title: 'Szilva Mandula Vegán Fagylalt', slug: 'szilva-mandula-vegan-fagylalt',
-      description: 'Szilvalekvár és mandulakrém — vegán őszi kertész fagylalt.',
+      description: 'Szilvalekvár és mandulakrém — vegán őszi kertész fagylalt. 40 perc a tényleges munka — a várakozás megéri. Több lépésből áll, de a végeredmény cukrászdai minőségű.',
       metaDescription: 'Szilvalekvár és mandulakrém — vegán őszi kertész fagylalt. — fagyi.com',
       category: 'Vegán', difficulty: 'Haladó', time: '40 perc', servings: 8,
       image: '/images/recipe-30.png', hasVideo: false,
@@ -3824,7 +3824,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 402, title: 'Xylitoles Vaníliás Fagylalt', slug: 'xylitoles-vanilias-fagylalt',
-      description: 'Xylitol (nyírfacukor) édesítésű klasszikus vaníliás — fogbarát fagylalt.',
+      description: 'Xylitol (nyírfacukor) édesítésű klasszikus vaníliás — fogbarát fagylalt. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető. Édes élmény bűntudat nélkül — az egész família megkóstolhatja.',
       metaDescription: 'Xylitol (nyírfacukor) édesítésű klasszikus vaníliás — fogbarát fagylalt. — fagyi.com',
       category: 'Cukormentes', difficulty: 'Könnyű', time: '45 perc', servings: 2,
       image: '/images/recipe-31.png', hasVideo: false,
@@ -3833,7 +3833,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 403, title: 'Eritritolos Málna Fagylalt', slug: 'eritritolos-malnas-fagylalt',
-      description: 'Eritritol és friss málna — nulla glikémiás indexű frissítő.',
+      description: 'Eritritol és friss málna — nulla glikémiás indexű frissítő. Otthon is elkészíthető, ha követed a lépéseket. Diabéteszeseknek és cukrot kerülőknek is biztonságos édesség.',
       metaDescription: 'Eritritol és friss málna — nulla glikémiás indexű frissítő. — fagyi.com',
       category: 'Cukormentes', difficulty: 'Közepes', time: '50 perc', servings: 4,
       image: '/images/recipe-32.png', hasVideo: false,
@@ -3842,7 +3842,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 404, title: 'Steviás Kókusz Fagylalt', slug: 'stevias-kokusz-fagylalt',
-      description: 'Stevia és kókusztej — természetes, édes, cukor nélküli.',
+      description: 'Stevia és kókusztej — természetes, édes, cukor nélküli. A 60 perc előkészítési idő után a türelem biztosan megtérül. Haladóknak ajánlott recept, amely igazán különleges desszertet eredményez.',
       metaDescription: 'Stevia és kókusztej — természetes, édes, cukor nélküli. — fagyi.com',
       category: 'Cukormentes', difficulty: 'Haladó', time: '60 perc', servings: 4,
       image: '/images/recipe-33.png', hasVideo: false,
@@ -3851,7 +3851,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 405, title: 'Alulitédes Csokoládé Fagylalt', slug: 'alulitedes-csokolade-fagylalt',
-      description: 'Allulose édesítővel készített csokoládé fagylalt — kalóriaszegény.',
+      description: 'Allulose édesítővel készített csokoládé fagylalt — kalóriaszegény. Mindössze 15 perc alatt az asztalon van. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá.',
       metaDescription: 'Allulose édesítővel készített csokoládé fagylalt — kalóriaszegény. — fagyi.com',
       category: 'Cukormentes', difficulty: 'Könnyű', time: '15 perc', servings: 6,
       image: '/images/recipe-34.png', hasVideo: false,
@@ -3860,7 +3860,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 406, title: 'Mannitoles Gyümölcs Fagylalt', slug: 'mannitolos-gyumolcs-fagylalt',
-      description: 'Mannitol édesítőjű vegyes gyümölcs fagylalt — diabéteszbarát.',
+      description: 'Mannitol édesítőjű vegyes gyümölcs fagylalt — diabéteszbarát. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni. Diabéteszeseknek és cukrot kerülőknek is biztonságos édesség.',
       metaDescription: 'Mannitol édesítőjű vegyes gyümölcs fagylalt — diabéteszbarát. — fagyi.com',
       category: 'Cukormentes', difficulty: 'Közepes', time: '20 perc', servings: 6,
       image: '/images/recipe-35.png', hasVideo: false,
@@ -3869,7 +3869,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 407, title: 'Cukormentes Epres Parfé', slug: 'cukormentes-epres-parfe',
-      description: 'Eritritol és friss eper alapú könnyű cukormentes parfé.',
+      description: 'Eritritol és friss eper alapú könnyű cukormentes parfé. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval. Édes élmény bűntudat nélkül — az egész família megkóstolhatja.',
       metaDescription: 'Eritritol és friss eper alapú könnyű cukormentes parfé. — fagyi.com',
       category: 'Cukormentes', difficulty: 'Haladó', time: '25 perc', servings: 8,
       image: '/images/recipe-36.png', hasVideo: false,
@@ -3878,7 +3878,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 408, title: 'Cukormentes Fahéjas Alma Fagylalt', slug: 'cukormentes-fahéjas-alma',
-      description: 'Alma és fahéj steviával édesítve — őszi diétás különlegesség.',
+      description: 'Alma és fahéj steviával édesítve — őszi diétás különlegesség. Kb. 30 perc munkát igényel, a fagyasztás ideje nem számít bele. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod.',
       metaDescription: 'Alma és fahéj steviával édesítve — őszi diétás különlegesség. — fagyi.com',
       category: 'Cukormentes', difficulty: 'Könnyű', time: '30 perc', servings: 2,
       image: '/images/recipe-37.png', hasVideo: false,
@@ -3887,7 +3887,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 409, title: 'Nyírfacukor Citromos Sorbet', slug: 'nyirfacukor-citromos-sorbet',
-      description: 'Citromlé és nyírfacukor (xylitol) — frissítő, fogazatbarát sorbet.',
+      description: 'Citromlé és nyírfacukor (xylitol) — frissítő, fogazatbarát sorbet. Egy kis előkészítést igényel, de az eredmény minden percet megér. Cukor nélkül is tökéletesen krémes és kielégítő.',
       metaDescription: 'Citromlé és nyírfacukor (xylitol) — frissítő, fogazatbarát sorbet. — fagyi.com',
       category: 'Cukormentes', difficulty: 'Közepes', time: '35 perc', servings: 4,
       image: '/images/recipe-38.png', hasVideo: false,
@@ -3896,7 +3896,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 410, title: 'Cukormentes Vaníliás Joghurt Fagylalt', slug: 'cukormentes-vanilias-joghurt',
-      description: 'Görög joghurt, stevia és vanília — természetes, édes, cukormentes.',
+      description: 'Görög joghurt, stevia és vanília — természetes, édes, cukormentes. A 40 perc munkafázis után a hűtő elvégzi a többit. Haladó recept, amellyel professzionális szintű desszertet varázsolhatsz az asztalra.',
       metaDescription: 'Görög joghurt, stevia és vanília — természetes, édes, cukormentes. — fagyi.com',
       category: 'Cukormentes', difficulty: 'Haladó', time: '40 perc', servings: 4,
       image: '/images/recipe-39.png', hasVideo: false,
@@ -3905,7 +3905,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 411, title: 'Cukormentes Csokis Jégkrém', slug: 'cukormentes-csokis-jegkrem',
-      description: 'Étcsokoládé (85%) és eritritol — intenzív csokoládé, cukor nélkül.',
+      description: 'Étcsokoládé (85%) és eritritol — intenzív csokoládé, cukor nélkül. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető. Cukor nélkül is tökéletesen krémes és kielégítő.',
       metaDescription: 'Étcsokoládé (85%) és eritritol — intenzív csokoládé, cukor nélkül. — fagyi.com',
       category: 'Cukormentes', difficulty: 'Könnyű', time: '45 perc', servings: 6,
       image: '/images/recipe-40.png', hasVideo: false,
@@ -3914,7 +3914,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 412, title: 'Eritritolos Kávé Fagylalt', slug: 'eritritolos-kave-fagylalt',
-      description: 'Espresso és eritritol — koffein és édesség cukor nélkül.',
+      description: 'Espresso és eritritol — koffein és édesség cukor nélkül. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek. Édes élmény bűntudat nélkül — az egész família megkóstolhatja.',
       metaDescription: 'Espresso és eritritol — koffein és édesség cukor nélkül. — fagyi.com',
       category: 'Cukormentes', difficulty: 'Közepes', time: '50 perc', servings: 6,
       image: '/images/recipe-41.png', hasVideo: false,
@@ -3923,7 +3923,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 413, title: 'Steviás Mangó Sorbet', slug: 'stevias-mango-sorbet',
-      description: 'Friss mangó és stevia — trópusi cukor nélküli sorbet.',
+      description: 'Friss mangó és stevia — trópusi cukor nélküli sorbet. Időigényesebb recept, de a 60 perc munkafázis eredménye prémium minőségű desszert. Haladóknak ajánlott recept, amely igazán különleges desszertet eredményez.',
       metaDescription: 'Friss mangó és stevia — trópusi cukor nélküli sorbet. — fagyi.com',
       category: 'Cukormentes', difficulty: 'Haladó', time: '60 perc', servings: 8,
       image: '/images/recipe-42.png', hasVideo: false,
@@ -3932,7 +3932,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 414, title: 'Xylitoles Mogyorókrémes Fagylalt', slug: 'xylitoles-mogyorokrémés-fagylalt',
-      description: 'Mogyoróvaj és xylitol — fogbarát, krémes fagylalt.',
+      description: 'Mogyoróvaj és xylitol — fogbarát, krémes fagylalt. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott. Cukor nélkül is tökéletesen krémes és kielégítő.',
       metaDescription: 'Mogyoróvaj és xylitol — fogbarát, krémes fagylalt. — fagyi.com',
       category: 'Cukormentes', difficulty: 'Könnyű', time: '15 perc', servings: 2,
       image: '/images/recipe-43.png', hasVideo: false,
@@ -3941,7 +3941,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 415, title: 'Cukormentes Banán Nice Cream', slug: 'cukormentes-banan-nice-cream',
-      description: 'Fagyasztott banán — nulla cukor, nulla tejtermék, csak banán.',
+      description: 'Fagyasztott banán — nulla cukor, nulla tejtermék, csak banán. 20 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek.',
       metaDescription: 'Fagyasztott banán — nulla cukor, nulla tejtermék, csak banán. — fagyi.com',
       category: 'Cukormentes', difficulty: 'Közepes', time: '20 perc', servings: 4,
       image: '/images/recipe-44.png', hasVideo: false,
@@ -3950,7 +3950,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 416, title: 'Steviás Fekete Áfonya Fagylalt', slug: 'stevias-fekete-afonya',
-      description: 'Fekete áfonya és stevia — erdei gyümölcs édesítő nélkül szinte.',
+      description: 'Fekete áfonya és stevia — erdei gyümölcs édesítő nélkül szinte. Kb. 25 perc munkát igényel, a fagyasztás ideje nem számít bele. Haladóknak ajánlott recept, amely igazán különleges desszertet eredményez.',
       metaDescription: 'Fekete áfonya és stevia — erdei gyümölcs édesítő nélkül szinte. — fagyi.com',
       category: 'Cukormentes', difficulty: 'Haladó', time: '25 perc', servings: 4,
       image: '/images/recipe-45.png', hasVideo: false,
@@ -3959,7 +3959,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 417, title: 'Eritritolos Kókusz Krémes Fagylalt', slug: 'eritritolos-kokusz-kremes',
-      description: 'Kókusztejes eritritolos — teljes értékű, édes, cukor nélkül.',
+      description: 'Kókusztejes eritritolos — teljes értékű, édes, cukor nélkül. Kb. 30 perc munkát igényel, a fagyasztás ideje nem számít bele. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető.',
       metaDescription: 'Kókusztejes eritritolos — teljes értékű, édes, cukor nélkül. — fagyi.com',
       category: 'Cukormentes', difficulty: 'Könnyű', time: '30 perc', servings: 6,
       image: '/images/recipe-1.png', hasVideo: false,
@@ -3968,7 +3968,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 418, title: 'Cukormentes Cseresznye Parfé', slug: 'cukormentes-cseresznye-parfe',
-      description: 'Friss cseresznye és xylitol parfé — ünnepi cukor nélkül.',
+      description: 'Friss cseresznye és xylitol parfé — ünnepi cukor nélkül. A 35 perc munkafázis után a hűtő elvégzi a többit. Otthon is elkészíthető, ha követed a lépéseket.',
       metaDescription: 'Friss cseresznye és xylitol parfé — ünnepi cukor nélkül. — fagyi.com',
       category: 'Cukormentes', difficulty: 'Közepes', time: '35 perc', servings: 6,
       image: '/images/recipe-2.png', hasVideo: false,
@@ -3977,7 +3977,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 419, title: 'Steviás Levendulás Fagylalt', slug: 'stevias-levendulasfagylalt',
-      description: 'Levendula és stevia — virágos, könnyű cukormentes fagylalt.',
+      description: 'Levendula és stevia — virágos, könnyű cukormentes fagylalt. Haladó recept, amellyel professzionális szintű desszertet varázsolhatsz az asztalra. Cukor nélkül is tökéletesen krémes és kielégítő.',
       metaDescription: 'Levendula és stevia — virágos, könnyű cukormentes fagylalt. — fagyi.com',
       category: 'Cukormentes', difficulty: 'Haladó', time: '40 perc', servings: 8,
       image: '/images/recipe-3.png', hasVideo: false,
@@ -3986,7 +3986,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 420, title: 'Cukormentes Körte Fagylalt', slug: 'cukormentes-korte-fagylalt',
-      description: 'Érett körte és eritritol — frissítő, édes cukor nélkül.',
+      description: 'Érett körte és eritritol — frissítő, édes cukor nélkül. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető. Édes élmény bűntudat nélkül — az egész família megkóstolhatja.',
       metaDescription: 'Érett körte és eritritol — frissítő, édes cukor nélkül. — fagyi.com',
       category: 'Cukormentes', difficulty: 'Könnyű', time: '45 perc', servings: 2,
       image: '/images/recipe-4.png', hasVideo: false,
@@ -3995,7 +3995,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 421, title: 'Eritritolos Görög Joghurt Fagylalt', slug: 'eritritolos-gorog-joghurt',
-      description: 'Görög joghurt és erdei bogyók eritritollal — cukor nélkül fehérjedús.',
+      description: 'Görög joghurt és erdei bogyók eritritollal — cukor nélkül fehérjedús. A 50 perc előkészítési idő után a türelem biztosan megtérül. Némi konyhai tapasztalattal bátran belevághat bárki.',
       metaDescription: 'Görög joghurt és erdei bogyók eritritollal — cukor nélkül fehérjedús. — fagyi.com',
       category: 'Cukormentes', difficulty: 'Közepes', time: '50 perc', servings: 4,
       image: '/images/recipe-5.png', hasVideo: false,
@@ -4004,7 +4004,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 422, title: 'Steviás Passiógyümölcs Sorbet', slug: 'stevias-passiogyumolcs-sorbet',
-      description: 'Marakuja és stevia — trópusi, édes, cukor nélküli sorbet.',
+      description: 'Marakuja és stevia — trópusi, édes, cukor nélküli sorbet. A 60 perc előkészítési idő után a türelem biztosan megtérül. Több lépésből áll, de a végeredmény cukrászdai minőségű.',
       metaDescription: 'Marakuja és stevia — trópusi, édes, cukor nélküli sorbet. — fagyi.com',
       category: 'Cukormentes', difficulty: 'Haladó', time: '60 perc', servings: 4,
       image: '/images/recipe-6.png', hasVideo: false,
@@ -4013,7 +4013,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 423, title: 'Cukormentes Matcha Fagylalt', slug: 'cukormentes-matcha-fagylalt',
-      description: 'Matcha por és eritritol — japán, antioxidáns, cukormentes.',
+      description: 'Matcha por és eritritol — japán, antioxidáns, cukormentes. 15 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott.',
       metaDescription: 'Matcha por és eritritol — japán, antioxidáns, cukormentes. — fagyi.com',
       category: 'Cukormentes', difficulty: 'Könnyű', time: '15 perc', servings: 6,
       image: '/images/recipe-7.png', hasVideo: false,
@@ -4022,7 +4022,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 424, title: 'Nyírfacukor Dió Fagylalt', slug: 'nyirfacukor-dio-fagylalt',
-      description: 'Pirított dió és xylitol — fogbarát, ropogós cukormentes fagylalt.',
+      description: 'Pirított dió és xylitol — fogbarát, ropogós cukormentes fagylalt. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek. Cukor nélkül is tökéletesen krémes és kielégítő.',
       metaDescription: 'Pirított dió és xylitol — fogbarát, ropogós cukormentes fagylalt. — fagyi.com',
       category: 'Cukormentes', difficulty: 'Közepes', time: '20 perc', servings: 6,
       image: '/images/recipe-8.png', hasVideo: false,
@@ -4031,7 +4031,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 425, title: 'Eritritolos Szamóca Sorbet', slug: 'eritritolos-szamoca-sorbet',
-      description: 'Szamóca és eritritol — piros, friss, cukormentes sorbet.',
+      description: 'Szamóca és eritritol — piros, friss, cukormentes sorbet. 25 perc a tényleges munka — a várakozás megéri. Haladóknak ajánlott recept, amely igazán különleges desszertet eredményez.',
       metaDescription: 'Szamóca és eritritol — piros, friss, cukormentes sorbet. — fagyi.com',
       category: 'Cukormentes', difficulty: 'Haladó', time: '25 perc', servings: 8,
       image: '/images/recipe-9.png', hasVideo: false,
@@ -4040,7 +4040,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 426, title: 'Steviás Gesztenye Fagylalt', slug: 'stevias-gesztenye-fagylalt',
-      description: 'Gesztenyepüré és stevia — őszi cukor nélküli különlegesség.',
+      description: 'Gesztenyepüré és stevia — őszi cukor nélküli különlegesség. A 30 perc munkafázis után a hűtő elvégzi a többit. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető.',
       metaDescription: 'Gesztenyepüré és stevia — őszi cukor nélküli különlegesség. — fagyi.com',
       category: 'Cukormentes', difficulty: 'Könnyű', time: '30 perc', servings: 2,
       image: '/images/recipe-10.png', hasVideo: false,
@@ -4049,7 +4049,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 427, title: 'Cukormentes Avokádó Lime Fagylalt', slug: 'cukormentes-avokado-lime',
-      description: 'Avokádó és lime eritritollal — krémes, cukor nélküli párosítás.',
+      description: 'Avokádó és lime eritritollal — krémes, cukor nélküli párosítás. Kb. 35 perc munkát igényel, a fagyasztás ideje nem számít bele. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni.',
       metaDescription: 'Avokádó és lime eritritollal — krémes, cukor nélküli párosítás. — fagyi.com',
       category: 'Cukormentes', difficulty: 'Közepes', time: '35 perc', servings: 4,
       image: '/images/recipe-11.png', hasVideo: false,
@@ -4058,7 +4058,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 428, title: 'Eritritolos Meggy Fagylalt', slug: 'eritritolos-meggy-fagylalt',
-      description: 'Friss meggy és eritritol — savanykás, élénkpiros cukormentes fagyi.',
+      description: 'Friss meggy és eritritol — savanykás, élénkpiros cukormentes fagyi. Haladó recept, amellyel professzionális szintű desszertet varázsolhatsz az asztalra. Diabéteszeseknek és cukrot kerülőknek is biztonságos édesség.',
       metaDescription: 'Friss meggy és eritritol — savanykás, élénkpiros cukormentes fagyi. — fagyi.com',
       category: 'Cukormentes', difficulty: 'Haladó', time: '40 perc', servings: 4,
       image: '/images/recipe-12.png', hasVideo: false,
@@ -4067,7 +4067,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 429, title: 'Steviás Citromos Granita', slug: 'stevias-citromos-granita',
-      description: 'Citrom és stevia — jéggé fagy, cukor nélkül tökéletesen.',
+      description: 'Citrom és stevia — jéggé fagy, cukor nélkül tökéletesen. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod. Cukor helyett természetes édesítő — az ízből nem kell engedni.',
       metaDescription: 'Citrom és stevia — jéggé fagy, cukor nélkül tökéletesen. — fagyi.com',
       category: 'Cukormentes', difficulty: 'Könnyű', time: '45 perc', servings: 6,
       image: '/images/recipe-13.png', hasVideo: false,
@@ -4076,7 +4076,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 430, title: 'Cukormentes Pisztáciás Fagylalt', slug: 'cukormentes-pisztacias-fagylalt',
-      description: 'Pisztáciapaszta és eritritol — cukor nélküli prémium fagylalt.',
+      description: 'Pisztáciapaszta és eritritol — cukor nélküli prémium fagylalt. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek. Édes élmény bűntudat nélkül — az egész família megkóstolhatja.',
       metaDescription: 'Pisztáciapaszta és eritritol — cukor nélküli prémium fagylalt. — fagyi.com',
       category: 'Cukormentes', difficulty: 'Közepes', time: '50 perc', servings: 6,
       image: '/images/recipe-14.png', hasVideo: false,
@@ -4085,7 +4085,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 431, title: 'Eritritolos Eper Tejszín Fagylalt', slug: 'eritritolos-eper-tejszin',
-      description: 'Tejszín, friss eper és eritritol — cukor nélküli fehér és piros.',
+      description: 'Tejszín, friss eper és eritritol — cukor nélküli fehér és piros. Több lépésből áll, de a végeredmény cukrászdai minőségű. Cukor helyett természetes édesítő — az ízből nem kell engedni.',
       metaDescription: 'Tejszín, friss eper és eritritol — cukor nélküli fehér és piros. — fagyi.com',
       category: 'Cukormentes', difficulty: 'Haladó', time: '60 perc', servings: 8,
       image: '/images/recipe-15.png', hasVideo: false,
@@ -4094,7 +4094,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 432, title: 'Joghurt Méz Diétás Fagylalt', slug: 'joghurt-mez-dietas-fagylalt',
-      description: 'Zsírszegény joghurt és akácméz — egyszerű, könnyű diétás fagyi.',
+      description: 'Zsírszegény joghurt és akácméz — egyszerű, könnyű diétás fagyi. Mindössze 15 perc alatt az asztalon van. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá.',
       metaDescription: 'Zsírszegény joghurt és akácméz — egyszerű, könnyű diétás fagyi. — fagyi.com',
       category: 'Diétás', difficulty: 'Könnyű', time: '15 perc', servings: 2,
       image: '/images/recipe-16.png', hasVideo: false,
@@ -4103,7 +4103,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 433, title: 'Görög Joghurt Áfonya Diétás', slug: 'gorog-joghurt-afonya-dietas',
-      description: 'Görög joghurt és friss áfonya — magas fehérje, alacsony cukor.',
+      description: 'Görög joghurt és friss áfonya — magas fehérje, alacsony cukor. Alig 20 perc alatt kész — az egyik leggyorsabb fagylalt recept. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni.',
       metaDescription: 'Görög joghurt és friss áfonya — magas fehérje, alacsony cukor. — fagyi.com',
       category: 'Diétás', difficulty: 'Közepes', time: '20 perc', servings: 4,
       image: '/images/recipe-17.png', hasVideo: false,
@@ -4112,7 +4112,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 434, title: 'Túró Citromos Diétás Fagylalt', slug: 'turo-citromos-dietas-fagylalt',
-      description: 'Zsírszegény túró és citromlé — frissítő, magas fehérje fagylalt.',
+      description: 'Zsírszegény túró és citromlé — frissítő, magas fehérje fagylalt. Haladóknak ajánlott recept, amely igazán különleges desszertet eredményez. Kevesebb kalória, ugyanolyan élmény — a diéta nem jelent lemondást.',
       metaDescription: 'Zsírszegény túró és citromlé — frissítő, magas fehérje fagylalt. — fagyi.com',
       category: 'Diétás', difficulty: 'Haladó', time: '25 perc', servings: 4,
       image: '/images/recipe-18.png', hasVideo: false,
@@ -4121,7 +4121,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 435, title: 'Ricotta Eper Diétás Fagylalt', slug: 'ricotta-eper-dietas-fagylalt',
-      description: 'Részben skimmed ricotta és eper — olasz diétás fagylalt.',
+      description: 'Részben skimmed ricotta és eper — olasz diétás fagylalt. A 30 perc munkafázis után a hűtő elvégzi a többit. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető.',
       metaDescription: 'Részben skimmed ricotta és eper — olasz diétás fagylalt. — fagyi.com',
       category: 'Diétás', difficulty: 'Könnyű', time: '30 perc', servings: 6,
       image: '/images/recipe-19.png', hasVideo: false,
@@ -4130,7 +4130,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 436, title: 'Joghurt Málna Diétás Fagylalt', slug: 'joghurt-malnas-dietas-fagylalt',
-      description: 'Zsírszegény joghurt és friss málna — gyors, egészséges fagylalt.',
+      description: 'Zsírszegény joghurt és friss málna — gyors, egészséges fagylalt. 35 perc a tényleges munka — a várakozás megéri. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni.',
       metaDescription: 'Zsírszegény joghurt és friss málna — gyors, egészséges fagylalt. — fagyi.com',
       category: 'Diétás', difficulty: 'Közepes', time: '35 perc', servings: 6,
       image: '/images/recipe-20.png', hasVideo: false,
@@ -4139,7 +4139,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 437, title: 'Nice Cream Eper Diétás', slug: 'nice-cream-eper-dietas',
-      description: 'Fagyasztott banán és eper — nulla hozzáadott cukor, természetes.',
+      description: 'Fagyasztott banán és eper — nulla hozzáadott cukor, természetes. Haladó recept, amellyel professzionális szintű desszertet varázsolhatsz az asztalra. Kalóriabevitel csökkentésével sem kell feláldozni az ízeket.',
       metaDescription: 'Fagyasztott banán és eper — nulla hozzáadott cukor, természetes. — fagyi.com',
       category: 'Diétás', difficulty: 'Haladó', time: '40 perc', servings: 8,
       image: '/images/recipe-21.png', hasVideo: false,
@@ -4148,7 +4148,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 438, title: 'Kéfíres Vanília Diétás Fagylalt', slug: 'kefires-vanilia-dietas',
-      description: 'Kéfir és vanília — probiotikus, könnyű diétás fagylalt.',
+      description: 'Kéfir és vanília — probiotikus, könnyű diétás fagylalt. Egyszerű alaprecept, amivel bárki sikerrel készítheti el. Kevesebb kalória, ugyanolyan élmény — a diéta nem jelent lemondást.',
       metaDescription: 'Kéfir és vanília — probiotikus, könnyű diétás fagylalt. — fagyi.com',
       category: 'Diétás', difficulty: 'Könnyű', time: '45 perc', servings: 2,
       image: '/images/recipe-22.png', hasVideo: false,
@@ -4157,7 +4157,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 439, title: 'Túró Rúd Ihletésű Diétás Fagylalt', slug: 'turo-rud-dietas-fagylalt',
-      description: 'Csökkentett kalóriájú túrós-csokoládés fagylalt — kedvenc diétásan.',
+      description: 'Csökkentett kalóriájú túrós-csokoládés fagylalt — kedvenc diétásan. A 50 perc előkészítési idő után a türelem biztosan megtérül. Otthon is elkészíthető, ha követed a lépéseket.',
       metaDescription: 'Csökkentett kalóriájú túrós-csokoládés fagylalt — kedvenc diétásan. — fagyi.com',
       category: 'Diétás', difficulty: 'Közepes', time: '50 perc', servings: 4,
       image: '/images/recipe-23.png', hasVideo: false,
@@ -4166,7 +4166,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 440, title: 'Joghurt Passió Diétás', slug: 'joghurt-passio-dietas',
-      description: 'Görög joghurt és passiógyümölcs — egzotikus, friss, diétás.',
+      description: 'Görög joghurt és passiógyümölcs — egzotikus, friss, diétás. A 60 perc előkészítési idő után a türelem biztosan megtérül. Igazi kihívás, de a vendégeid ámulatba ejtő fogás vár a végén.',
       metaDescription: 'Görög joghurt és passiógyümölcs — egzotikus, friss, diétás. — fagyi.com',
       category: 'Diétás', difficulty: 'Haladó', time: '60 perc', servings: 4,
       image: '/images/recipe-24.png', hasVideo: false,
@@ -4175,7 +4175,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 441, title: 'Alma Fahéj Diétás Fagylalt', slug: 'alma-fahej-dietas-fagylalt',
-      description: 'Almaszósz, fahéj és joghurt — őszi diétás komfort fagylalt.',
+      description: 'Almaszósz, fahéj és joghurt — őszi diétás komfort fagylalt. 15 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod.',
       metaDescription: 'Almaszósz, fahéj és joghurt — őszi diétás komfort fagylalt. — fagyi.com',
       category: 'Diétás', difficulty: 'Könnyű', time: '15 perc', servings: 6,
       image: '/images/recipe-25.png', hasVideo: false,
@@ -4184,7 +4184,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 442, title: 'Diétás Citromos Sorbet', slug: 'dietas-citromos-sorbet',
-      description: 'Citromlé és stevia — frissítő, nulla kalóriás szinte sorbet.',
+      description: 'Citromlé és stevia — frissítő, nulla kalóriás szinte sorbet. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek. Kalóriabevitel csökkentésével sem kell feláldozni az ízeket.',
       metaDescription: 'Citromlé és stevia — frissítő, nulla kalóriás szinte sorbet. — fagyi.com',
       category: 'Diétás', difficulty: 'Közepes', time: '20 perc', servings: 6,
       image: '/images/recipe-26.png', hasVideo: false,
@@ -4193,7 +4193,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 443, title: 'Görög Joghurt Mangó Diétás', slug: 'gorog-joghurt-mango-dietas',
-      description: 'Görög joghurt és mangó — trópusi, frissítő, fehérjedús.',
+      description: 'Görög joghurt és mangó — trópusi, frissítő, fehérjedús. Igazi kihívás, de a vendégeid ámulatba ejtő fogás vár a végén. Az egészségtudatos választás, amelyre senki sem mondana nemet.',
       metaDescription: 'Görög joghurt és mangó — trópusi, frissítő, fehérjedús. — fagyi.com',
       category: 'Diétás', difficulty: 'Haladó', time: '25 perc', servings: 8,
       image: '/images/recipe-27.png', hasVideo: false,
@@ -4202,7 +4202,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 444, title: 'Diétás Kókusztejes Fagylalt', slug: 'dietas-kokusztejes-fagylalt',
-      description: 'Könnyű kókusztej és stevia — diétás trópusi opció.',
+      description: 'Könnyű kókusztej és stevia — diétás trópusi opció. 30 perc a tényleges munka — a várakozás megéri. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott.',
       metaDescription: 'Könnyű kókusztej és stevia — diétás trópusi opció. — fagyi.com',
       category: 'Diétás', difficulty: 'Könnyű', time: '30 perc', servings: 2,
       image: '/images/recipe-28.png', hasVideo: false,
@@ -4211,7 +4211,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 445, title: 'Túró Kivi Diétás', slug: 'turo-kivi-dietas',
-      description: 'Zsírszegény túró és friss kivi — frissítő, savas, diétás.',
+      description: 'Zsírszegény túró és friss kivi — frissítő, savas, diétás. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni. Az egészségtudatos választás, amelyre senki sem mondana nemet.',
       metaDescription: 'Zsírszegény túró és friss kivi — frissítő, savas, diétás. — fagyi.com',
       category: 'Diétás', difficulty: 'Közepes', time: '35 perc', servings: 4,
       image: '/images/recipe-29.png', hasVideo: false,
@@ -4220,7 +4220,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 446, title: 'Joghurt Gesztenye Diétás Fagylalt', slug: 'joghurt-gesztenye-dietas',
-      description: 'Görög joghurt és gesztenyepüré — őszi diétás elegancia.',
+      description: 'Görög joghurt és gesztenyepüré — őszi diétás elegancia. Kb. 40 perc munkát igényel, a fagyasztás ideje nem számít bele. Igazi kihívás, de a vendégeid ámulatba ejtő fogás vár a végén.',
       metaDescription: 'Görög joghurt és gesztenyepüré — őszi diétás elegancia. — fagyi.com',
       category: 'Diétás', difficulty: 'Haladó', time: '40 perc', servings: 4,
       image: '/images/recipe-30.png', hasVideo: false,
@@ -4229,7 +4229,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 447, title: 'Diétás Görögdinnye Sorbet', slug: 'dietas-gorogdinnye-sorbet',
-      description: 'Görögdinnye, menta és egy csipet só — diétás nyári frissülés.',
+      description: 'Görögdinnye, menta és egy csipet só — diétás nyári frissülés. Egyszerű alaprecept, amivel bárki sikerrel készítheti el. Kalóriabevitel csökkentésével sem kell feláldozni az ízeket.',
       metaDescription: 'Görögdinnye, menta és egy csipet só — diétás nyári frissülés. — fagyi.com',
       category: 'Diétás', difficulty: 'Könnyű', time: '45 perc', servings: 6,
       image: '/images/recipe-31.png', hasVideo: false,
@@ -4238,7 +4238,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 448, title: 'Diétás Eper Joghurt Parfé', slug: 'dietas-eper-joghurt-parfe',
-      description: 'Zsírszegény joghurt és eper rétegzett diétás parfé.',
+      description: 'Zsírszegény joghurt és eper rétegzett diétás parfé. Otthon is elkészíthető, ha követed a lépéseket. Kalóriabevitel csökkentésével sem kell feláldozni az ízeket.',
       metaDescription: 'Zsírszegény joghurt és eper rétegzett diétás parfé. — fagyi.com',
       category: 'Diétás', difficulty: 'Közepes', time: '50 perc', servings: 6,
       image: '/images/recipe-32.png', hasVideo: false,
@@ -4247,7 +4247,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 449, title: 'Diétás Pisztáciás Joghurt Fagylalt', slug: 'dietas-pisztacias-joghurt',
-      description: 'Pisztáciapaszta és görög joghurt — prémium diétás kombináció.',
+      description: 'Pisztáciapaszta és görög joghurt — prémium diétás kombináció. A 60 perc előkészítési idő után a türelem biztosan megtérül. Több lépésből áll, de a végeredmény cukrászdai minőségű.',
       metaDescription: 'Pisztáciapaszta és görög joghurt — prémium diétás kombináció. — fagyi.com',
       category: 'Diétás', difficulty: 'Haladó', time: '60 perc', servings: 8,
       image: '/images/recipe-33.png', hasVideo: false,
@@ -4256,7 +4256,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 450, title: 'Kurkumás Arany Diétás Fagylalt', slug: 'kurkumas-arany-dietas-fagylalt',
-      description: 'Kurkuma, gyömbér és kókusztej — arany latte ihlette gyulladásgátló.',
+      description: 'Kurkuma, gyömbér és kókusztej — arany latte ihlette gyulladásgátló. Alig 15 perc alatt kész — az egyik leggyorsabb fagylalt recept. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető.',
       metaDescription: 'Kurkuma, gyömbér és kókusztej — arany latte ihlette gyulladásgátló. — fagyi.com',
       category: 'Diétás', difficulty: 'Könnyű', time: '15 perc', servings: 2,
       image: '/images/recipe-34.png', hasVideo: false,
@@ -4265,7 +4265,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 451, title: 'Diétás Fekete Áfonya Joghurt Fagylalt', slug: 'dietas-fekete-afonya-joghurt',
-      description: 'Fekete áfonya, görög joghurt és csipet méz — erdei diétás.',
+      description: 'Fekete áfonya, görög joghurt és csipet méz — erdei diétás. 20 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Egy kis előkészítést igényel, de az eredmény minden percet megér.',
       metaDescription: 'Fekete áfonya, görög joghurt és csipet méz — erdei diétás. — fagyi.com',
       category: 'Diétás', difficulty: 'Közepes', time: '20 perc', servings: 4,
       image: '/images/recipe-35.png', hasVideo: false,
@@ -4274,7 +4274,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 452, title: 'Ricotta Citrom Diétás Fagylalt', slug: 'ricotta-citrom-dietas',
-      description: 'Ricotta sajt, citromhéj és stevia — olasz diétás elegancia.',
+      description: 'Ricotta sajt, citromhéj és stevia — olasz diétás elegancia. A 25 perc munkafázis után a hűtő elvégzi a többit. Haladóknak ajánlott recept, amely igazán különleges desszertet eredményez.',
       metaDescription: 'Ricotta sajt, citromhéj és stevia — olasz diétás elegancia. — fagyi.com',
       category: 'Diétás', difficulty: 'Haladó', time: '25 perc', servings: 4,
       image: '/images/recipe-36.png', hasVideo: false,
@@ -4283,7 +4283,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 453, title: 'Diétás Piros Ribizli Sorbet', slug: 'dietas-piros-ribizli-sorbet',
-      description: 'Piros ribizli és eritritol — savanykás, C-vitaminos diétás.',
+      description: 'Piros ribizli és eritritol — savanykás, C-vitaminos diétás. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető. Kalóriabevitel csökkentésével sem kell feláldozni az ízeket.',
       metaDescription: 'Piros ribizli és eritritol — savanykás, C-vitaminos diétás. — fagyi.com',
       category: 'Diétás', difficulty: 'Könnyű', time: '30 perc', servings: 6,
       image: '/images/recipe-37.png', hasVideo: false,
@@ -4292,7 +4292,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 454, title: 'Zabkásás Diétás Fagylalt', slug: 'zabkasas-dietas-fagylalt',
-      description: 'Zabkása és joghurt és méz — reggeli ihletésű diétás fagylalt.',
+      description: 'Zabkása és joghurt és méz — reggeli ihletésű diétás fagylalt. Némi konyhai tapasztalattal bátran belevághat bárki. Könnyített recept, amely a fogyókúrázók számára is engedélyezett.',
       metaDescription: 'Zabkása és joghurt és méz — reggeli ihletésű diétás fagylalt. — fagyi.com',
       category: 'Diétás', difficulty: 'Közepes', time: '35 perc', servings: 6,
       image: '/images/recipe-38.png', hasVideo: false,
@@ -4301,7 +4301,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 455, title: 'Diétás Málnás Citromos Sorbet', slug: 'dietas-malnas-citromos-sorbet',
-      description: 'Málna, citromlé és méz — könnyű, frissítő diétás sorbet.',
+      description: 'Málna, citromlé és méz — könnyű, frissítő diétás sorbet. Igazi kihívás, de a vendégeid ámulatba ejtő fogás vár a végén. Kalóriabevitel csökkentésével sem kell feláldozni az ízeket.',
       metaDescription: 'Málna, citromlé és méz — könnyű, frissítő diétás sorbet. — fagyi.com',
       category: 'Diétás', difficulty: 'Haladó', time: '40 perc', servings: 8,
       image: '/images/recipe-39.png', hasVideo: false,
@@ -4310,7 +4310,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 456, title: 'Diétás Epres Kókusz Fagylalt', slug: 'dietas-epres-kokusz-fagylalt',
-      description: 'Könnyű kókusztej és friss eper — diétás trópusi eper.',
+      description: 'Könnyű kókusztej és friss eper — diétás trópusi eper. A 45 perc munkafázis után a hűtő elvégzi a többit. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott.',
       metaDescription: 'Könnyű kókusztej és friss eper — diétás trópusi eper. — fagyi.com',
       category: 'Diétás', difficulty: 'Könnyű', time: '45 perc', servings: 2,
       image: '/images/recipe-40.png', hasVideo: false,
@@ -4319,7 +4319,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 457, title: 'Keto Pisztáciás Fagylalt', slug: 'keto-pisztacias-fagylalt',
-      description: 'Pisztáciapaszta és nehéztejszín eritritollal — keto prémium.',
+      description: 'Pisztáciapaszta és nehéztejszín eritritollal — keto prémium. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni. Szénhidrátszegény recept — keto diétán sem kell lemondani a fagylaltról.',
       metaDescription: 'Pisztáciapaszta és nehéztejszín eritritollal — keto prémium. — fagyi.com',
       category: 'Keto', difficulty: 'Közepes', time: '50 perc', servings: 4,
       image: '/images/recipe-41.png', hasVideo: false,
@@ -4328,7 +4328,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 458, title: 'Keto Vaníliás Tejszín Fagylalt', slug: 'keto-vanilias-tejszin-fagylalt',
-      description: 'Nehéztejszín és vanília — egyszerű, keto-barát klasszikus.',
+      description: 'Nehéztejszín és vanília — egyszerű, keto-barát klasszikus. A 60 perc előkészítési idő után a türelem biztosan megtérül. Haladó recept, amellyel professzionális szintű desszertet varázsolhatsz az asztalra.',
       metaDescription: 'Nehéztejszín és vanília — egyszerű, keto-barát klasszikus. — fagyi.com',
       category: 'Keto', difficulty: 'Haladó', time: '60 perc', servings: 4,
       image: '/images/recipe-42.png', hasVideo: false,
@@ -4337,7 +4337,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 459, title: 'Keto Mogyorókrémes Fagylalt', slug: 'keto-mogyorokrémés-fagylalt',
-      description: 'Természetes mogyoróvaj és eritritol — keto snack desszert.',
+      description: 'Természetes mogyoróvaj és eritritol — keto snack desszert. Alig 15 perc alatt kész — az egyik leggyorsabb fagylalt recept. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod.',
       metaDescription: 'Természetes mogyoróvaj és eritritol — keto snack desszert. — fagyi.com',
       category: 'Keto', difficulty: 'Könnyű', time: '15 perc', servings: 6,
       image: '/images/recipe-43.png', hasVideo: false,
@@ -4346,7 +4346,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 460, title: 'Keto Fahéjas Dió Fagylalt', slug: 'keto-fahéjas-dio-fagylalt',
-      description: 'Pirított dió, fahéj és nehéztejszín — keto őszi komfort.',
+      description: 'Pirított dió, fahéj és nehéztejszín — keto őszi komfort. Egy kis előkészítést igényel, de az eredmény minden percet megér. Szénhidrátszegény recept — keto diétán sem kell lemondani a fagylaltról.',
       metaDescription: 'Pirított dió, fahéj és nehéztejszín — keto őszi komfort. — fagyi.com',
       category: 'Keto', difficulty: 'Közepes', time: '20 perc', servings: 6,
       image: '/images/recipe-44.png', hasVideo: false,
@@ -4355,7 +4355,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 461, title: 'Keto Matcha Fagylalt', slug: 'keto-matcha-fagylalt',
-      description: 'Ceremonial matcha, nehéztejszín és eritritol — keto japán.',
+      description: 'Ceremonial matcha, nehéztejszín és eritritol — keto japán. Több lépésből áll, de a végeredmény cukrászdai minőségű. Szénhidrátszegény recept — keto diétán sem kell lemondani a fagylaltról.',
       metaDescription: 'Ceremonial matcha, nehéztejszín és eritritol — keto japán. — fagyi.com',
       category: 'Keto', difficulty: 'Haladó', time: '25 perc', servings: 8,
       image: '/images/recipe-45.png', hasVideo: false,
@@ -4364,7 +4364,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 462, title: 'Keto Kókusz Mango Fagylalt', slug: 'keto-kokusz-mango-fagylalt',
-      description: 'Kókusztejes mangó kis adagban — keto trópusi lazítás.',
+      description: 'Kókusztejes mangó kis adagban — keto trópusi lazítás. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető. Keto, LCHF és cukormentes diétán egyaránt fogyasztható.',
       metaDescription: 'Kókusztejes mangó kis adagban — keto trópusi lazítás. — fagyi.com',
       category: 'Keto', difficulty: 'Könnyű', time: '30 perc', servings: 2,
       image: '/images/recipe-1.png', hasVideo: false,
@@ -4373,7 +4373,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 463, title: 'Keto Espresso Fagylalt', slug: 'keto-espresso-fagylalt',
-      description: 'Erős espresso és nehéztejszín — keto kávé jégkrém.',
+      description: 'Erős espresso és nehéztejszín — keto kávé jégkrém. A 35 perc munkafázis után a hűtő elvégzi a többit. Otthon is elkészíthető, ha követed a lépéseket.',
       metaDescription: 'Erős espresso és nehéztejszín — keto kávé jégkrém. — fagyi.com',
       category: 'Keto', difficulty: 'Közepes', time: '35 perc', servings: 4,
       image: '/images/recipe-2.png', hasVideo: false,
@@ -4382,7 +4382,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 464, title: 'Keto Csokoládé Mogyorós Fagylalt', slug: 'keto-csokolade-mogyoros-fagylalt',
-      description: 'Étcsokoládé (90%) és mogyoróvaj — keto Reeses álom.',
+      description: 'Étcsokoládé (90%) és mogyoróvaj — keto Reeses álom. 40 perc a tényleges munka — a várakozás megéri. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval.',
       metaDescription: 'Étcsokoládé (90%) és mogyoróvaj — keto Reeses álom. — fagyi.com',
       category: 'Keto', difficulty: 'Haladó', time: '40 perc', servings: 4,
       image: '/images/recipe-3.png', hasVideo: false,
@@ -4391,7 +4391,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 465, title: 'Keto Fehér Csokoládé Málna Fagylalt', slug: 'keto-feher-csokolade-malnas',
-      description: 'Cukor nélküli fehér csoki és málna — keto elegancia.',
+      description: 'Cukor nélküli fehér csoki és málna — keto elegancia. Kb. 45 perc munkát igényel, a fagyasztás ideje nem számít bele. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető.',
       metaDescription: 'Cukor nélküli fehér csoki és málna — keto elegancia. — fagyi.com',
       category: 'Keto', difficulty: 'Könnyű', time: '45 perc', servings: 6,
       image: '/images/recipe-4.png', hasVideo: false,
@@ -4400,7 +4400,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 466, title: 'Keto Lazacos Citrom Fagylalt', slug: 'keto-lazacos-citrom-fagylalt',
-      description: 'Merész! Füstölt lazac és citrom — keto gasztronóm szint.',
+      description: 'Merész! Füstölt lazac és citrom — keto gasztronóm szint. A 50 perc előkészítési idő után a türelem biztosan megtérül. Némi konyhai tapasztalattal bátran belevághat bárki.',
       metaDescription: 'Merész! Füstölt lazac és citrom — keto gasztronóm szint. — fagyi.com',
       category: 'Keto', difficulty: 'Közepes', time: '50 perc', servings: 6,
       image: '/images/recipe-5.png', hasVideo: false,
@@ -4409,7 +4409,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 467, title: 'Keto Mandulakrémes Fagylalt', slug: 'keto-mandulakrémés-fagylalt',
-      description: 'Mandulakrém és eritritol — keto almond butter álom.',
+      description: 'Mandulakrém és eritritol — keto almond butter álom. A 60 perc előkészítési idő után a türelem biztosan megtérül. Igazi kihívás, de a vendégeid ámulatba ejtő fogás vár a végén.',
       metaDescription: 'Mandulakrém és eritritol — keto almond butter álom. — fagyi.com',
       category: 'Keto', difficulty: 'Haladó', time: '60 perc', servings: 8,
       image: '/images/recipe-6.png', hasVideo: false,
@@ -4418,7 +4418,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 468, title: 'Keto Gesztenye Fagylalt', slug: 'keto-gesztenye-fagylalt',
-      description: 'Gesztenyepüré kis mennyiségben eritritollal — keto őszi.',
+      description: 'Gesztenyepüré kis mennyiségben eritritollal — keto őszi. Mindössze 15 perc alatt az asztalon van. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott.',
       metaDescription: 'Gesztenyepüré kis mennyiségben eritritollal — keto őszi. — fagyi.com',
       category: 'Keto', difficulty: 'Könnyű', time: '15 perc', servings: 2,
       image: '/images/recipe-7.png', hasVideo: false,
@@ -4427,7 +4427,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 469, title: 'Keto Fekete Szezám Fagylalt', slug: 'keto-fekete-szezam-fagylalt',
-      description: 'Fekete szezámpaszta és nehéztejszín — keto japán különlegesség.',
+      description: 'Fekete szezámpaszta és nehéztejszín — keto japán különlegesség. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek. Keto, LCHF és cukormentes diétán egyaránt fogyasztható.',
       metaDescription: 'Fekete szezámpaszta és nehéztejszín — keto japán különlegesség. — fagyi.com',
       category: 'Keto', difficulty: 'Közepes', time: '20 perc', servings: 4,
       image: '/images/recipe-8.png', hasVideo: false,
@@ -4436,7 +4436,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 470, title: 'Keto Levendulás Fagylalt', slug: 'keto-levendulasfagylalt',
-      description: 'Levendula kivonat és nehéztejszín eritritollal — keto provence.',
+      description: 'Levendula kivonat és nehéztejszín eritritollal — keto provence. 25 perc a tényleges munka — a várakozás megéri. Haladó recept, amellyel professzionális szintű desszertet varázsolhatsz az asztalra.',
       metaDescription: 'Levendula kivonat és nehéztejszín eritritollal — keto provence. — fagyi.com',
       category: 'Keto', difficulty: 'Haladó', time: '25 perc', servings: 4,
       image: '/images/recipe-9.png', hasVideo: false,
@@ -4445,7 +4445,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 471, title: 'Keto Citromos Fagylalt', slug: 'keto-citromos-fagylalt',
-      description: 'Friss citromlé, héj és nehéztejszín — keto citrus frissítő.',
+      description: 'Friss citromlé, héj és nehéztejszín — keto citrus frissítő. 30 perc a tényleges munka — a várakozás megéri. Egyszerű alaprecept, amivel bárki sikerrel készítheti el.',
       metaDescription: 'Friss citromlé, héj és nehéztejszín — keto citrus frissítő. — fagyi.com',
       category: 'Keto', difficulty: 'Könnyű', time: '30 perc', servings: 6,
       image: '/images/recipe-10.png', hasVideo: false,
@@ -4454,7 +4454,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 472, title: 'Keto Tökmagos Fagylalt', slug: 'keto-tokmagos-fagylalt',
-      description: 'Pirított tökmag krém és kókusztejes alap — keto mag-bomba.',
+      description: 'Pirított tökmag krém és kókusztejes alap — keto mag-bomba. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek. Eritritol vagy stevia alapú édesítéssel — vércukrot nem emeli.',
       metaDescription: 'Pirított tökmag krém és kókusztejes alap — keto mag-bomba. — fagyi.com',
       category: 'Keto', difficulty: 'Közepes', time: '35 perc', servings: 6,
       image: '/images/recipe-11.png', hasVideo: false,
@@ -4463,7 +4463,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 473, title: 'Keto Bourbon Fagylalt', slug: 'keto-bourbon-fagylalt',
-      description: 'Bourbon whisky és nehéztejszín — keto felnőtt desszert.',
+      description: 'Bourbon whisky és nehéztejszín — keto felnőtt desszert. A 40 perc munkafázis után a hűtő elvégzi a többit. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval.',
       metaDescription: 'Bourbon whisky és nehéztejszín — keto felnőtt desszert. — fagyi.com',
       category: 'Keto', difficulty: 'Haladó', time: '40 perc', servings: 8,
       image: '/images/recipe-12.png', hasVideo: false,
@@ -4472,7 +4472,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 474, title: 'Keto Szeder Fagylalt', slug: 'keto-szeder-fagylalt',
-      description: 'Friss szeder és nehéztejszín eritritollal — keto bogyós.',
+      description: 'Friss szeder és nehéztejszín eritritollal — keto bogyós. Kb. 45 perc munkát igényel, a fagyasztás ideje nem számít bele. Egyszerű alaprecept, amivel bárki sikerrel készítheti el.',
       metaDescription: 'Friss szeder és nehéztejszín eritritollal — keto bogyós. — fagyi.com',
       category: 'Keto', difficulty: 'Könnyű', time: '45 perc', servings: 2,
       image: '/images/recipe-13.png', hasVideo: false,
@@ -4481,7 +4481,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 475, title: 'Keto Kókusz Lime Fagylalt', slug: 'keto-kokusz-lime-fagylalt',
-      description: 'Kókusztejes és lime — keto trópusi hűsítő.',
+      description: 'Kókusztejes és lime — keto trópusi hűsítő. A 50 perc előkészítési idő után a türelem biztosan megtérül. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni.',
       metaDescription: 'Kókusztejes és lime — keto trópusi hűsítő. — fagyi.com',
       category: 'Keto', difficulty: 'Közepes', time: '50 perc', servings: 4,
       image: '/images/recipe-14.png', hasVideo: false,
@@ -4490,7 +4490,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 476, title: 'Keto Sáfrányos Fagylalt', slug: 'keto-safranyos-fagylalt',
-      description: 'Valódi sáfrány, nehéztejszín és eritritol — keto perzsa luxus.',
+      description: 'Valódi sáfrány, nehéztejszín és eritritol — keto perzsa luxus. Időigényesebb recept, de a 60 perc munkafázis eredménye prémium minőségű desszert. Igazi kihívás, de a vendégeid ámulatba ejtő fogás vár a végén.',
       metaDescription: 'Valódi sáfrány, nehéztejszín és eritritol — keto perzsa luxus. — fagyi.com',
       category: 'Keto', difficulty: 'Haladó', time: '60 perc', servings: 4,
       image: '/images/recipe-15.png', hasVideo: false,
@@ -4499,7 +4499,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 477, title: 'Keto Avokádó Kakaó Fagylalt', slug: 'keto-avokado-kakao-fagylalt',
-      description: 'Avokádó és kakaópor — keto zsírbomba csokoládé álom.',
+      description: 'Avokádó és kakaópor — keto zsírbomba csokoládé álom. 15 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod.',
       metaDescription: 'Avokádó és kakaópor — keto zsírbomba csokoládé álom. — fagyi.com',
       category: 'Keto', difficulty: 'Könnyű', time: '15 perc', servings: 6,
       image: '/images/recipe-16.png', hasVideo: false,
@@ -4508,7 +4508,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 478, title: 'Keto Pekándió Karamell Fagylalt', slug: 'keto-pekanio-karamell-fagylalt',
-      description: 'Eritritolos sós karamell és pekándió — keto prémium csemege.',
+      description: 'Eritritolos sós karamell és pekándió — keto prémium csemege. Alig 20 perc alatt kész — az egyik leggyorsabb fagylalt recept. Otthon is elkészíthető, ha követed a lépéseket.',
       metaDescription: 'Eritritolos sós karamell és pekándió — keto prémium csemege. — fagyi.com',
       category: 'Keto', difficulty: 'Közepes', time: '20 perc', servings: 6,
       image: '/images/recipe-17.png', hasVideo: false,
@@ -4517,7 +4517,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 479, title: 'Keto Eper Krémsajt Fagylalt', slug: 'keto-eper-kremsajt-fagylalt',
-      description: 'Krémsajt, eper és eritritol — keto cheesecake fagylalt.',
+      description: 'Krémsajt, eper és eritritol — keto cheesecake fagylalt. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval. Keto, LCHF és cukormentes diétán egyaránt fogyasztható.',
       metaDescription: 'Krémsajt, eper és eritritol — keto cheesecake fagylalt. — fagyi.com',
       category: 'Keto', difficulty: 'Haladó', time: '25 perc', servings: 8,
       image: '/images/recipe-18.png', hasVideo: false,
@@ -4526,7 +4526,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 480, title: 'Keto Fahéjas Kávés Fagylalt', slug: 'keto-fahéjas-kavas-fagylalt',
-      description: 'Kávé és fahéj nehéztejszínnel — keto chai latte fagylalt.',
+      description: 'Kávé és fahéj nehéztejszínnel — keto chai latte fagylalt. Kb. 30 perc munkát igényel, a fagyasztás ideje nem számít bele. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod.',
       metaDescription: 'Kávé és fahéj nehéztejszínnel — keto chai latte fagylalt. — fagyi.com',
       category: 'Keto', difficulty: 'Könnyű', time: '30 perc', servings: 2,
       image: '/images/recipe-19.png', hasVideo: false,
@@ -4535,7 +4535,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 481, title: 'Keto Csipkebogyó Fagylalt', slug: 'keto-csipkebogyó-fagylalt',
-      description: 'Csipkebogyó szirup és nehéztejszín — keto C-vitamin bomba.',
+      description: 'Csipkebogyó szirup és nehéztejszín — keto C-vitamin bomba. Egy kis előkészítést igényel, de az eredmény minden percet megér. Szénhidrátszegény recept — keto diétán sem kell lemondani a fagylaltról.',
       metaDescription: 'Csipkebogyó szirup és nehéztejszín — keto C-vitamin bomba. — fagyi.com',
       category: 'Keto', difficulty: 'Közepes', time: '35 perc', servings: 4,
       image: '/images/recipe-20.png', hasVideo: false,
@@ -4544,7 +4544,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 482, title: 'Cukorbeteg Görögdinnye Sorbet', slug: 'cukorbeteg-gorogdinnye-sorbet',
-      description: 'Görögdinnye és stevia — alacsony GI, frissítő, cukorbetegeknek.',
+      description: 'Görögdinnye és stevia — alacsony GI, frissítő, cukorbetegeknek. Igazi kihívás, de a vendégeid ámulatba ejtő fogás vár a végén. Természetes édesítőkkel készül — a vércukrot nem dobja meg.',
       metaDescription: 'Görögdinnye és stevia — alacsony GI, frissítő, cukorbetegeknek. — fagyi.com',
       category: 'Cukorbeteg', difficulty: 'Haladó', time: '40 perc', servings: 4,
       image: '/images/recipe-21.png', hasVideo: false,
@@ -4553,7 +4553,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 483, title: 'Cukorbeteg Cseresznye Fagylalt', slug: 'cukorbeteg-cseresznye-fagylalt',
-      description: 'Friss cseresznye és eritritol — GI-barát, cukorbetegeknek ajánlott.',
+      description: 'Friss cseresznye és eritritol — GI-barát, cukorbetegeknek ajánlott. Kb. 45 perc munkát igényel, a fagyasztás ideje nem számít bele. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod.',
       metaDescription: 'Friss cseresznye és eritritol — GI-barát, cukorbetegeknek ajánlott. — fagyi.com',
       category: 'Cukorbeteg', difficulty: 'Könnyű', time: '45 perc', servings: 6,
       image: '/images/recipe-22.png', hasVideo: false,
@@ -4562,7 +4562,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 484, title: 'Cukorbeteg Pisztáciás Joghurt', slug: 'cukorbeteg-pisztacias-joghurt',
-      description: 'Pisztácia és görög joghurt steviával — prémium diabétesz-desszert.',
+      description: 'Pisztácia és görög joghurt steviával — prémium diabétesz-desszert. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni. Diabéteszesek is biztonságosan fogyaszthatják megfelelő adagban.',
       metaDescription: 'Pisztácia és görög joghurt steviával — prémium diabétesz-desszert. — fagyi.com',
       category: 'Cukorbeteg', difficulty: 'Közepes', time: '50 perc', servings: 6,
       image: '/images/recipe-23.png', hasVideo: false,
@@ -4571,7 +4571,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 485, title: 'Cukorbeteg Fahéjas Alma Fagylalt', slug: 'cukorbeteg-fahéjas-alma-fagylalt',
-      description: 'Alma fahéjjal eritritollal — alacsony GI őszi desszert.',
+      description: 'Alma fahéjjal eritritollal — alacsony GI őszi desszert. Időigényesebb recept, de a 60 perc munkafázis eredménye prémium minőségű desszert. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval.',
       metaDescription: 'Alma fahéjjal eritritollal — alacsony GI őszi desszert. — fagyi.com',
       category: 'Cukorbeteg', difficulty: 'Haladó', time: '60 perc', servings: 8,
       image: '/images/recipe-24.png', hasVideo: false,
@@ -4580,7 +4580,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 486, title: 'Cukorbeteg Citromos Fagylalt', slug: 'cukorbeteg-citromos-fagylalt',
-      description: 'Friss citromlé és stevia — frissítő, alacsony GI citrus.',
+      description: 'Friss citromlé és stevia — frissítő, alacsony GI citrus. Mindössze 15 perc alatt az asztalon van. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod.',
       metaDescription: 'Friss citromlé és stevia — frissítő, alacsony GI citrus. — fagyi.com',
       category: 'Cukorbeteg', difficulty: 'Könnyű', time: '15 perc', servings: 2,
       image: '/images/recipe-25.png', hasVideo: false,
@@ -4589,7 +4589,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 487, title: 'Cukorbeteg Mangós Sorbet', slug: 'cukorbeteg-mangos-sorbet',
-      description: 'Mangó és stevia — trópusi alacsony glikémiás sorbet.',
+      description: 'Mangó és stevia — trópusi alacsony glikémiás sorbet. Némi konyhai tapasztalattal bátran belevághat bárki. Gondosan kalkulált recept — inzulinrezisztenseknek is megfelelő választás.',
       metaDescription: 'Mangó és stevia — trópusi alacsony glikémiás sorbet. — fagyi.com',
       category: 'Cukorbeteg', difficulty: 'Közepes', time: '20 perc', servings: 4,
       image: '/images/recipe-26.png', hasVideo: false,
@@ -4598,7 +4598,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 488, title: 'Cukorbeteg Áfonyás Fagylalt', slug: 'cukorbeteg-afonyás-fagylalt',
-      description: 'Görög joghurt és friss áfonya steviával — fehérjedús GI-barát.',
+      description: 'Görög joghurt és friss áfonya steviával — fehérjedús GI-barát. Igazi kihívás, de a vendégeid ámulatba ejtő fogás vár a végén. Gondosan kalkulált recept — inzulinrezisztenseknek is megfelelő választás.',
       metaDescription: 'Görög joghurt és friss áfonya steviával — fehérjedús GI-barát. — fagyi.com',
       category: 'Cukorbeteg', difficulty: 'Haladó', time: '25 perc', servings: 4,
       image: '/images/recipe-27.png', hasVideo: false,
@@ -4607,7 +4607,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 489, title: 'Cukorbeteg Vaníliás Kókusz Fagylalt', slug: 'cukorbeteg-vanilias-kokusz',
-      description: 'Kókusztej és vanília steviával — GI-barát trópusi.',
+      description: 'Kókusztej és vanília steviával — GI-barát trópusi. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott. Diabéteszesek is biztonságosan fogyaszthatják megfelelő adagban.',
       metaDescription: 'Kókusztej és vanília steviával — GI-barát trópusi. — fagyi.com',
       category: 'Cukorbeteg', difficulty: 'Könnyű', time: '30 perc', servings: 6,
       image: '/images/recipe-28.png', hasVideo: false,
@@ -4616,7 +4616,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 490, title: 'Cukorbeteg Epres Parfé', slug: 'cukorbeteg-epres-parfe',
-      description: 'Eper és joghurt eritritollal — alacsony GI ünnepi parfé.',
+      description: 'Eper és joghurt eritritollal — alacsony GI ünnepi parfé. Kb. 35 perc munkát igényel, a fagyasztás ideje nem számít bele. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek.',
       metaDescription: 'Eper és joghurt eritritollal — alacsony GI ünnepi parfé. — fagyi.com',
       category: 'Cukorbeteg', difficulty: 'Közepes', time: '35 perc', servings: 6,
       image: '/images/recipe-29.png', hasVideo: false,
@@ -4625,7 +4625,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 491, title: 'Cukorbeteg Körte Fagylalt', slug: 'cukorbeteg-korte-fagylalt',
-      description: 'Érett körte és eritritol — közepes GI őszi fagylalt.',
+      description: 'Érett körte és eritritol — közepes GI őszi fagylalt. 40 perc a tényleges munka — a várakozás megéri. Igazi kihívás, de a vendégeid ámulatba ejtő fogás vár a végén.',
       metaDescription: 'Érett körte és eritritol — közepes GI őszi fagylalt. — fagyi.com',
       category: 'Cukorbeteg', difficulty: 'Haladó', time: '40 perc', servings: 8,
       image: '/images/recipe-30.png', hasVideo: false,
@@ -4634,7 +4634,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 492, title: 'Cukorbeteg Görög Joghurt Vanília', slug: 'cukorbeteg-gorog-joghurt-vanilia',
-      description: 'Görög joghurt és vanília steviával — tiszta, egyszerű GI-barát.',
+      description: 'Görög joghurt és vanília steviával — tiszta, egyszerű GI-barát. Kb. 45 perc munkát igényel, a fagyasztás ideje nem számít bele. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott.',
       metaDescription: 'Görög joghurt és vanília steviával — tiszta, egyszerű GI-barát. — fagyi.com',
       category: 'Cukorbeteg', difficulty: 'Könnyű', time: '45 perc', servings: 2,
       image: '/images/recipe-31.png', hasVideo: false,
@@ -4643,7 +4643,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 493, title: 'Cukorbeteg Málna Sorbet', slug: 'cukorbeteg-malnas-sorbet',
-      description: 'Málna és eritritol — savanykás, alacsony GI bogyós sorbet.',
+      description: 'Málna és eritritol — savanykás, alacsony GI bogyós sorbet. A 50 perc előkészítési idő után a türelem biztosan megtérül. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek.',
       metaDescription: 'Málna és eritritol — savanykás, alacsony GI bogyós sorbet. — fagyi.com',
       category: 'Cukorbeteg', difficulty: 'Közepes', time: '50 perc', servings: 4,
       image: '/images/recipe-32.png', hasVideo: false,
@@ -4652,7 +4652,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 494, title: 'Cukorbeteg Citromos Joghurt Fagylalt', slug: 'cukorbeteg-citromos-joghurt',
-      description: 'Görög joghurt, citrom és stevia — friss, GI-barát klasszikus.',
+      description: 'Görög joghurt, citrom és stevia — friss, GI-barát klasszikus. A 60 perc előkészítési idő után a türelem biztosan megtérül. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval.',
       metaDescription: 'Görög joghurt, citrom és stevia — friss, GI-barát klasszikus. — fagyi.com',
       category: 'Cukorbeteg', difficulty: 'Haladó', time: '60 perc', servings: 4,
       image: '/images/recipe-33.png', hasVideo: false,
@@ -4661,7 +4661,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 495, title: 'Cukorbeteg Meggy Fagylalt', slug: 'cukorbeteg-meggy-fagylalt',
-      description: 'Friss meggy és eritritol — meggyszaft GI-barát változata.',
+      description: 'Friss meggy és eritritol — meggyszaft GI-barát változata. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott. Gondosan kalkulált recept — inzulinrezisztenseknek is megfelelő választás.',
       metaDescription: 'Friss meggy és eritritol — meggyszaft GI-barát változata. — fagyi.com',
       category: 'Cukorbeteg', difficulty: 'Könnyű', time: '15 perc', servings: 6,
       image: '/images/recipe-34.png', hasVideo: false,
@@ -4670,7 +4670,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 496, title: 'Cukorbeteg Gesztenye Joghurt Fagylalt', slug: 'cukorbeteg-gesztenye-joghurt',
-      description: 'Gesztenyepüré kis adagban és joghurt — őszi GI-barát.',
+      description: 'Gesztenyepüré kis adagban és joghurt — őszi GI-barát. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni. Diabéteszbarát recept — ellenőrzött szénhidráttartalommal.',
       metaDescription: 'Gesztenyepüré kis adagban és joghurt — őszi GI-barát. — fagyi.com',
       category: 'Cukorbeteg', difficulty: 'Közepes', time: '20 perc', servings: 6,
       image: '/images/recipe-35.png', hasVideo: false,
@@ -4679,7 +4679,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 497, title: 'Cukorbeteg Szeder Sorbet', slug: 'cukorbeteg-szeder-sorbet',
-      description: 'Vadon szeder és stevia — erdei, alacsony GI sorbet.',
+      description: 'Vadon szeder és stevia — erdei, alacsony GI sorbet. Igazi kihívás, de a vendégeid ámulatba ejtő fogás vár a végén. Diabéteszesek is biztonságosan fogyaszthatják megfelelő adagban.',
       metaDescription: 'Vadon szeder és stevia — erdei, alacsony GI sorbet. — fagyi.com',
       category: 'Cukorbeteg', difficulty: 'Haladó', time: '25 perc', servings: 8,
       image: '/images/recipe-36.png', hasVideo: false,
@@ -4688,7 +4688,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 498, title: 'Cukorbeteg Narancs Fagylalt', slug: 'cukorbeteg-narancs-fagylalt',
-      description: 'Narancs és eritritol — citrusos, GI-barát ünnepi fagylalt.',
+      description: 'Narancs és eritritol — citrusos, GI-barát ünnepi fagylalt. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott. Diabéteszbarát recept — ellenőrzött szénhidráttartalommal.',
       metaDescription: 'Narancs és eritritol — citrusos, GI-barát ünnepi fagylalt. — fagyi.com',
       category: 'Cukorbeteg', difficulty: 'Könnyű', time: '30 perc', servings: 2,
       image: '/images/recipe-37.png', hasVideo: false,
@@ -4697,7 +4697,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 499, title: 'Cukorbeteg Vegyes Bogyó Fagylalt', slug: 'cukorbeteg-vegyes-bogyó-fagylalt',
-      description: 'Erdei bogyók és stevia — antioxidáns-gazdag GI-barát.',
+      description: 'Erdei bogyók és stevia — antioxidáns-gazdag GI-barát. Otthon is elkészíthető, ha követed a lépéseket. Diabéteszesek is biztonságosan fogyaszthatják megfelelő adagban.',
       metaDescription: 'Erdei bogyók és stevia — antioxidáns-gazdag GI-barát. — fagyi.com',
       category: 'Cukorbeteg', difficulty: 'Közepes', time: '35 perc', servings: 4,
       image: '/images/recipe-38.png', hasVideo: false,
@@ -4706,7 +4706,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 500, title: 'Cukorbeteg Kivi Sorbet', slug: 'cukorbeteg-kivi-sorbet',
-      description: 'Kivi és stevia — C-vitaminos, frissítő, GI-barát sorbet.',
+      description: 'Kivi és stevia — C-vitaminos, frissítő, GI-barát sorbet. Haladóknak ajánlott recept, amely igazán különleges desszertet eredményez. Diabéteszbarát recept — ellenőrzött szénhidráttartalommal.',
       metaDescription: 'Kivi és stevia — C-vitaminos, frissítő, GI-barát sorbet. — fagyi.com',
       category: 'Cukorbeteg', difficulty: 'Haladó', time: '40 perc', servings: 4,
       image: '/images/recipe-39.png', hasVideo: false,
@@ -4715,7 +4715,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 501, title: 'Cukorbeteg Levendulás Joghurt Fagylalt', slug: 'cukorbeteg-levendulasfagylalt',
-      description: 'Levendula és görög joghurt — virágos, elegáns GI-barát.',
+      description: 'Levendula és görög joghurt — virágos, elegáns GI-barát. 45 perc a tényleges munka — a várakozás megéri. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá.',
       metaDescription: 'Levendula és görög joghurt — virágos, elegáns GI-barát. — fagyi.com',
       category: 'Cukorbeteg', difficulty: 'Könnyű', time: '45 perc', servings: 6,
       image: '/images/recipe-40.png', hasVideo: false,
@@ -4724,7 +4724,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 502, title: 'Cukorbeteg Szilva Fagylalt', slug: 'cukorbeteg-szilva-fagylalt',
-      description: 'Szilva és eritritol — őszi GI-barát gyümölcsfagylalt.',
+      description: 'Szilva és eritritol — őszi GI-barát gyümölcsfagylalt. Időigényesebb recept, de a 50 perc munkafázis eredménye prémium minőségű desszert. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni.',
       metaDescription: 'Szilva és eritritol — őszi GI-barát gyümölcsfagylalt. — fagyi.com',
       category: 'Cukorbeteg', difficulty: 'Közepes', time: '50 perc', servings: 6,
       image: '/images/recipe-41.png', hasVideo: false,
@@ -4733,7 +4733,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 503, title: 'Cukorbeteg Ananász Fagylalt', slug: 'cukorbeteg-ananas-fagylalt',
-      description: 'Ananász és stevia — trópusi GI-mérsékelten fogyasztható.',
+      description: 'Ananász és stevia — trópusi GI-mérsékelten fogyasztható. Igazi kihívás, de a vendégeid ámulatba ejtő fogás vár a végén. Diabéteszbarát recept — ellenőrzött szénhidráttartalommal.',
       metaDescription: 'Ananász és stevia — trópusi GI-mérsékelten fogyasztható. — fagyi.com',
       category: 'Cukorbeteg', difficulty: 'Haladó', time: '60 perc', servings: 8,
       image: '/images/recipe-42.png', hasVideo: false,
@@ -4742,7 +4742,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 504, title: 'Cukorbeteg Avokádó Lime Fagylalt', slug: 'cukorbeteg-avokado-lime-fagylalt',
-      description: 'Avokádó és lime eritritollal — krémes, GI-barát.',
+      description: 'Avokádó és lime eritritollal — krémes, GI-barát. Mindössze 15 perc alatt az asztalon van. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod.',
       metaDescription: 'Avokádó és lime eritritollal — krémes, GI-barát. — fagyi.com',
       category: 'Cukorbeteg', difficulty: 'Könnyű', time: '15 perc', servings: 2,
       image: '/images/recipe-43.png', hasVideo: false,
@@ -4751,7 +4751,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 505, title: 'Cukorbeteg Ribizli Sorbet', slug: 'cukorbeteg-ribizli-sorbet',
-      description: 'Ribizli és eritritol — savanykás, GI-barát bogyós sorbet.',
+      description: 'Ribizli és eritritol — savanykás, GI-barát bogyós sorbet. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek. Természetes édesítőkkel készül — a vércukrot nem dobja meg.',
       metaDescription: 'Ribizli és eritritol — savanykás, GI-barát bogyós sorbet. — fagyi.com',
       category: 'Cukorbeteg', difficulty: 'Közepes', time: '20 perc', servings: 4,
       image: '/images/recipe-44.png', hasVideo: false,
@@ -4760,7 +4760,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 506, title: 'Cukorbeteg Matcha Joghurt Fagylalt', slug: 'cukorbeteg-matcha-joghurt',
-      description: 'Matcha por és görög joghurt steviával — japán GI-barát.',
+      description: 'Matcha por és görög joghurt steviával — japán GI-barát. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval. Természetes édesítőkkel készül — a vércukrot nem dobja meg.',
       metaDescription: 'Matcha por és görög joghurt steviával — japán GI-barát. — fagyi.com',
       category: 'Cukorbeteg', difficulty: 'Haladó', time: '25 perc', servings: 4,
       image: '/images/recipe-45.png', hasVideo: false,
@@ -4769,7 +4769,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 507, title: 'Csokoládé Mogyoróvaj Protein Fagylalt', slug: 'csokolade-mogyorovaj-protein',
-      description: 'Csokoládé protein por, mogyoróvaj — 30g fehérje adagonként.',
+      description: 'Csokoládé protein por, mogyoróvaj — 30g fehérje adagonként. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod. Makrókban gondolkodóknak: édes élmény, amely a fehérjebevitelt is növeli.',
       metaDescription: 'Csokoládé protein por, mogyoróvaj — 30g fehérje adagonként. — fagyi.com',
       category: 'Protein', difficulty: 'Könnyű', time: '30 perc', servings: 6,
       image: '/images/recipe-1.png', hasVideo: false,
@@ -4778,7 +4778,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 508, title: 'Fehér Csokoládé Protein Fagylalt', slug: 'feher-csokolade-protein-fagylalt',
-      description: 'Fehér csokoládé protein por és görög joghurt — édes, fehérjedús.',
+      description: 'Fehér csokoládé protein por és görög joghurt — édes, fehérjedús. Egy kis előkészítést igényel, de az eredmény minden percet megér. Magas fehérjetartalmú változat — edzés után tökéletes regeneráló desszert.',
       metaDescription: 'Fehér csokoládé protein por és görög joghurt — édes, fehérjedús. — fagyi.com',
       category: 'Protein', difficulty: 'Közepes', time: '35 perc', servings: 6,
       image: '/images/recipe-2.png', hasVideo: false,
@@ -4787,7 +4787,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 509, title: 'Eper Sajttorta Protein Fagylalt', slug: 'eper-sajttorta-protein-fagylalt',
-      description: 'Krémsajt, eper és protein por — krémes cheesecake protein.',
+      description: 'Krémsajt, eper és protein por — krémes cheesecake protein. 40 perc a tényleges munka — a várakozás megéri. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval.',
       metaDescription: 'Krémsajt, eper és protein por — krémes cheesecake protein. — fagyi.com',
       category: 'Protein', difficulty: 'Haladó', time: '40 perc', servings: 8,
       image: '/images/recipe-3.png', hasVideo: false,
@@ -4796,7 +4796,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 510, title: 'Kávés Protein Fagylalt', slug: 'kavas-protein-fagylalt',
-      description: 'Espresso és kávé protein — edzés utáni koffein-fehérje bomba.',
+      description: 'Espresso és kávé protein — edzés utáni koffein-fehérje bomba. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá. Magas fehérjetartalmú változat — edzés után tökéletes regeneráló desszert.',
       metaDescription: 'Espresso és kávé protein — edzés utáni koffein-fehérje bomba. — fagyi.com',
       category: 'Protein', difficulty: 'Könnyű', time: '45 perc', servings: 2,
       image: '/images/recipe-4.png', hasVideo: false,
@@ -4805,7 +4805,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 511, title: 'Vaníliás Kazein Parfé', slug: 'vanilias-kazein-parfe',
-      description: 'Lassú kazein és görög joghurt — éjszakai fehérje parfé.',
+      description: 'Lassú kazein és görög joghurt — éjszakai fehérje parfé. A 50 perc előkészítési idő után a türelem biztosan megtérül. Otthon is elkészíthető, ha követed a lépéseket.',
       metaDescription: 'Lassú kazein és görög joghurt — éjszakai fehérje parfé. — fagyi.com',
       category: 'Protein', difficulty: 'Közepes', time: '50 perc', servings: 4,
       image: '/images/recipe-5.png', hasVideo: false,
@@ -4814,7 +4814,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 512, title: 'Banán Protein Fagylalt', slug: 'banan-protein-fagylalt',
-      description: 'Banán és vaníliás protein por — természetes édes fehérje.',
+      description: 'Banán és vaníliás protein por — természetes édes fehérje. Időigényesebb recept, de a 60 perc munkafázis eredménye prémium minőségű desszert. Több lépésből áll, de a végeredmény cukrászdai minőségű.',
       metaDescription: 'Banán és vaníliás protein por — természetes édes fehérje. — fagyi.com',
       category: 'Protein', difficulty: 'Haladó', time: '60 perc', servings: 4,
       image: '/images/recipe-6.png', hasVideo: false,
@@ -4823,7 +4823,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 513, title: 'Manga Protein Sorbet', slug: 'manga-protein-sorbet',
-      description: 'Mangó és fehérje por — trópusi fehérjedús sorbet.',
+      description: 'Mangó és fehérje por — trópusi fehérjedús sorbet. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá. Protein por hozzáadásával izomépítők is beilleszthetik az étrendjükbe.',
       metaDescription: 'Mangó és fehérje por — trópusi fehérjedús sorbet. — fagyi.com',
       category: 'Protein', difficulty: 'Könnyű', time: '15 perc', servings: 6,
       image: '/images/recipe-7.png', hasVideo: false,
@@ -4832,7 +4832,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 514, title: 'Áfonya Protein Joghurt Fagylalt', slug: 'afonya-protein-joghurt-fagylalt',
-      description: 'Áfonya, görög joghurt és protein por — antioxidáns-fehérje.',
+      description: 'Áfonya, görög joghurt és protein por — antioxidáns-fehérje. Némi konyhai tapasztalattal bátran belevághat bárki. Magas fehérjetartalmú változat — edzés után tökéletes regeneráló desszert.',
       metaDescription: 'Áfonya, görög joghurt és protein por — antioxidáns-fehérje. — fagyi.com',
       category: 'Protein', difficulty: 'Közepes', time: '20 perc', servings: 6,
       image: '/images/recipe-8.png', hasVideo: false,
@@ -4841,7 +4841,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 515, title: 'Málna Fehérje Fagylalt', slug: 'malnas-feherje-fagylalt',
-      description: 'Málna és protein por — piros, savas, fehérjedús fagylalt.',
+      description: 'Málna és protein por — piros, savas, fehérjedús fagylalt. Haladó recept, amellyel professzionális szintű desszertet varázsolhatsz az asztalra. Magas fehérjetartalmú változat — edzés után tökéletes regeneráló desszert.',
       metaDescription: 'Málna és protein por — piros, savas, fehérjedús fagylalt. — fagyi.com',
       category: 'Protein', difficulty: 'Haladó', time: '25 perc', servings: 8,
       image: '/images/recipe-9.png', hasVideo: false,
@@ -4850,7 +4850,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 516, title: 'Mogyorókrémes Whey Fagylalt', slug: 'mogyorokrémés-whey-fagylalt',
-      description: 'Mogyoróvaj és whey protein — gyors felszívódású izomtáp.',
+      description: 'Mogyoróvaj és whey protein — gyors felszívódású izomtáp. 30 perc a tényleges munka — a várakozás megéri. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod.',
       metaDescription: 'Mogyoróvaj és whey protein — gyors felszívódású izomtáp. — fagyi.com',
       category: 'Protein', difficulty: 'Könnyű', time: '30 perc', servings: 2,
       image: '/images/recipe-10.png', hasVideo: false,
@@ -4859,7 +4859,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 517, title: 'Kókusz Protein Fagylalt', slug: 'kokusz-protein-fagylalt',
-      description: 'Kókusztej és vegán protein por — trópusi vegán fehérje.',
+      description: 'Kókusztej és vegán protein por — trópusi vegán fehérje. Kb. 35 perc munkát igényel, a fagyasztás ideje nem számít bele. Egy kis előkészítést igényel, de az eredmény minden percet megér.',
       metaDescription: 'Kókusztej és vegán protein por — trópusi vegán fehérje. — fagyi.com',
       category: 'Protein', difficulty: 'Közepes', time: '35 perc', servings: 4,
       image: '/images/recipe-11.png', hasVideo: false,
@@ -4868,7 +4868,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 518, title: 'Fahéjas Alma Protein Fagylalt', slug: 'fahéjas-alma-protein-fagylalt',
-      description: 'Alma, fahéj és protein por — őszi, magas fehérje.',
+      description: 'Alma, fahéj és protein por — őszi, magas fehérje. Kb. 40 perc munkát igényel, a fagyasztás ideje nem számít bele. Igazi kihívás, de a vendégeid ámulatba ejtő fogás vár a végén.',
       metaDescription: 'Alma, fahéj és protein por — őszi, magas fehérje. — fagyi.com',
       category: 'Protein', difficulty: 'Haladó', time: '40 perc', servings: 4,
       image: '/images/recipe-12.png', hasVideo: false,
@@ -4877,7 +4877,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 519, title: 'Fekete Áfonya Protein Sorbet', slug: 'fekete-afonya-protein-sorbet',
-      description: 'Fekete áfonya és protein por — sötétbíbor, erős fehérje sorbet.',
+      description: 'Fekete áfonya és protein por — sötétbíbor, erős fehérje sorbet. 45 perc a tényleges munka — a várakozás megéri. Egyszerű alaprecept, amivel bárki sikerrel készítheti el.',
       metaDescription: 'Fekete áfonya és protein por — sötétbíbor, erős fehérje sorbet. — fagyi.com',
       category: 'Protein', difficulty: 'Könnyű', time: '45 perc', servings: 6,
       image: '/images/recipe-13.png', hasVideo: false,
@@ -4886,7 +4886,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 520, title: 'Citromos Zöldtea Protein Fagylalt', slug: 'citromos-zoldtea-protein-fagylalt',
-      description: 'Matcha, citrom és fehérje por — zöld fehérje bomba.',
+      description: 'Matcha, citrom és fehérje por — zöld fehérje bomba. Időigényesebb recept, de a 50 perc munkafázis eredménye prémium minőségű desszert. Egy kis előkészítést igényel, de az eredmény minden percet megér.',
       metaDescription: 'Matcha, citrom és fehérje por — zöld fehérje bomba. — fagyi.com',
       category: 'Protein', difficulty: 'Közepes', time: '50 perc', servings: 6,
       image: '/images/recipe-14.png', hasVideo: false,
@@ -4895,7 +4895,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 521, title: 'Gesztenye Protein Fagylalt', slug: 'gesztenye-protein-fagylalt',
-      description: 'Gesztenyepüré és protein por — őszi magas fehérje desszert.',
+      description: 'Gesztenyepüré és protein por — őszi magas fehérje desszert. Több lépésből áll, de a végeredmény cukrászdai minőségű. Makrókban gondolkodóknak: édes élmény, amely a fehérjebevitelt is növeli.',
       metaDescription: 'Gesztenyepüré és protein por — őszi magas fehérje desszert. — fagyi.com',
       category: 'Protein', difficulty: 'Haladó', time: '60 perc', servings: 8,
       image: '/images/recipe-15.png', hasVideo: false,
@@ -4904,7 +4904,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 522, title: 'Pisztácia Protein Fagylalt', slug: 'pisztacia-protein-fagylalt',
-      description: 'Pisztáciapaszta és protein por — prémium protein élmény.',
+      description: 'Pisztáciapaszta és protein por — prémium protein élmény. Egyszerű alaprecept, amivel bárki sikerrel készítheti el. Makrókban gondolkodóknak: édes élmény, amely a fehérjebevitelt is növeli.',
       metaDescription: 'Pisztáciapaszta és protein por — prémium protein élmény. — fagyi.com',
       category: 'Protein', difficulty: 'Könnyű', time: '15 perc', servings: 2,
       image: '/images/recipe-16.png', hasVideo: false,
@@ -4913,7 +4913,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 523, title: 'Dió Protein Fagylalt', slug: 'dio-protein-fagylalt',
-      description: 'Pirított dió és protein por — omega-3 fehérje bomba.',
+      description: 'Pirított dió és protein por — omega-3 fehérje bomba. Egy kis előkészítést igényel, de az eredmény minden percet megér. Protein por hozzáadásával izomépítők is beilleszthetik az étrendjükbe.',
       metaDescription: 'Pirított dió és protein por — omega-3 fehérje bomba. — fagyi.com',
       category: 'Protein', difficulty: 'Közepes', time: '20 perc', servings: 4,
       image: '/images/recipe-17.png', hasVideo: false,
@@ -4922,7 +4922,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 524, title: 'Szeder Fehérje Fagylalt', slug: 'szeder-feherje-fagylalt',
-      description: 'Vadon szeder és protein por — erdei fehérje gyümölcsfagylalt.',
+      description: 'Vadon szeder és protein por — erdei fehérje gyümölcsfagylalt. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval. Édes, kielégítő és fehérjedús — az edzőterem után is engedélyezett.',
       metaDescription: 'Vadon szeder és protein por — erdei fehérje gyümölcsfagylalt. — fagyi.com',
       category: 'Protein', difficulty: 'Haladó', time: '25 perc', servings: 4,
       image: '/images/recipe-18.png', hasVideo: false,
@@ -4931,7 +4931,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 525, title: 'Sütőtök Protein Fagylalt', slug: 'sutotok-protein-fagylalt',
-      description: 'Sütőtök püré és protein por — őszi fehérje-bomba.',
+      description: 'Sütőtök püré és protein por — őszi fehérje-bomba. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott. Magas fehérjetartalmú változat — edzés után tökéletes regeneráló desszert.',
       metaDescription: 'Sütőtök püré és protein por — őszi fehérje-bomba. — fagyi.com',
       category: 'Protein', difficulty: 'Könnyű', time: '30 perc', servings: 6,
       image: '/images/recipe-19.png', hasVideo: false,
@@ -4940,7 +4940,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 526, title: 'Ricotta Fehérje Fagylalt', slug: 'ricotta-feherje-fagylalt',
-      description: 'Friss ricotta és protein por — olasz stílusú fehérjedús.',
+      description: 'Friss ricotta és protein por — olasz stílusú fehérjedús. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek. Édes, kielégítő és fehérjedús — az edzőterem után is engedélyezett.',
       metaDescription: 'Friss ricotta és protein por — olasz stílusú fehérjedús. — fagyi.com',
       category: 'Protein', difficulty: 'Közepes', time: '35 perc', servings: 6,
       image: '/images/recipe-20.png', hasVideo: false,
@@ -4949,7 +4949,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 527, title: 'Szivárványos Unicorn Fagylalt', slug: 'szivarvanyos-unicorn-fagylalt',
-      description: 'Öt szín, öt íz — pasztell unicorn fagylalt gyerekek legnagyobb örömére.',
+      description: 'Öt szín, öt íz — pasztell unicorn fagylalt gyerekek legnagyobb örömére. 40 perc a tényleges munka — a várakozás megéri. Igazi kihívás, de a vendégeid ámulatba ejtő fogás vár a végén.',
       metaDescription: 'Öt szín, öt íz — pasztell unicorn fagylalt gyerekek legnagyobb örömére. — fagyi.com',
       category: 'Gyerekeknek', difficulty: 'Haladó', time: '40 perc', servings: 8,
       image: '/images/recipe-21.png', hasVideo: false,
@@ -4958,7 +4958,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 528, title: 'Dinoszaurusz Zöld Fagylalt', slug: 'dinoszaurusz-zold-fagylalt',
-      description: 'Spirulina és kiwi — élénkzöld dinoszaurusz fagylalt gyerekeknek.',
+      description: 'Spirulina és kiwi — élénkzöld dinoszaurusz fagylalt gyerekeknek. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető. Tökéletes hétvégi program: csináljátok meg együtt a gyerekekkel!',
       metaDescription: 'Spirulina és kiwi — élénkzöld dinoszaurusz fagylalt gyerekeknek. — fagyi.com',
       category: 'Gyerekeknek', difficulty: 'Könnyű', time: '45 perc', servings: 2,
       image: '/images/recipe-22.png', hasVideo: false,
@@ -4967,7 +4967,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 529, title: 'Csokis Fánk Fagylalt', slug: 'csokis-fank-fagylalt',
-      description: 'Csokoládé fagylalt apró fánk morzsával — gyerekek kedvence.',
+      description: 'Csokoládé fagylalt apró fánk morzsával — gyerekek kedvence. A 50 perc előkészítési idő után a türelem biztosan megtérül. Némi konyhai tapasztalattal bátran belevághat bárki.',
       metaDescription: 'Csokoládé fagylalt apró fánk morzsával — gyerekek kedvence. — fagyi.com',
       category: 'Gyerekeknek', difficulty: 'Közepes', time: '50 perc', servings: 4,
       image: '/images/recipe-23.png', hasVideo: false,
@@ -4976,7 +4976,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 530, title: 'Gumimaci Fagylalt', slug: 'gumimaci-fagylalt',
-      description: 'Vaníliás fagylalt gumimaci darabokkal — édes gyerek álom.',
+      description: 'Vaníliás fagylalt gumimaci darabokkal — édes gyerek álom. Több lépésből áll, de a végeredmény cukrászdai minőségű. Tökéletes hétvégi program: csináljátok meg együtt a gyerekekkel!',
       metaDescription: 'Vaníliás fagylalt gumimaci darabokkal — édes gyerek álom. — fagyi.com',
       category: 'Gyerekeknek', difficulty: 'Haladó', time: '60 perc', servings: 4,
       image: '/images/recipe-24.png', hasVideo: false,
@@ -4985,7 +4985,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 531, title: 'Marshmallow Csoki Fagylalt', slug: 'marshmallow-csoki-fagylalt',
-      description: 'Tejcsokoládé és pirított mályvacukor — smores fagylalt.',
+      description: 'Tejcsokoládé és pirított mályvacukor — smores fagylalt. Mindössze 15 perc alatt az asztalon van. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá.',
       metaDescription: 'Tejcsokoládé és pirított mályvacukor — smores fagylalt. — fagyi.com',
       category: 'Gyerekeknek', difficulty: 'Könnyű', time: '15 perc', servings: 6,
       image: '/images/recipe-25.png', hasVideo: false,
@@ -4994,7 +4994,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 532, title: 'Cukorkás Lollipop Fagylalt', slug: 'cukorkás-lollipop-fagylalt',
-      description: 'Cukorka színű, cukorka ízű pálcikás fagylalt gyerekeknek.',
+      description: 'Cukorka színű, cukorka ízű pálcikás fagylalt gyerekeknek. Mindössze 20 perc alatt az asztalon van. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek.',
       metaDescription: 'Cukorka színű, cukorka ízű pálcikás fagylalt gyerekeknek. — fagyi.com',
       category: 'Gyerekeknek', difficulty: 'Közepes', time: '20 perc', servings: 6,
       image: '/images/recipe-26.png', hasVideo: false,
@@ -5003,7 +5003,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 533, title: 'Buborék Gumi Fagylalt', slug: 'buborek-gumi-fagylalt',
-      description: 'Buborékgumi íze megidézve fagylalt formában — gyerekek szuperkedvence.',
+      description: 'Buborékgumi íze megidézve fagylalt formában — gyerekek szuperkedvence. Igazi kihívás, de a vendégeid ámulatba ejtő fogás vár a végén. Természetes alapanyagokból — a szülők is nyugodtan engedik a másodikat.',
       metaDescription: 'Buborékgumi íze megidézve fagylalt formában — gyerekek szuperkedvence. — fagyi.com',
       category: 'Gyerekeknek', difficulty: 'Haladó', time: '25 perc', servings: 8,
       image: '/images/recipe-27.png', hasVideo: false,
@@ -5012,7 +5012,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 534, title: 'Szivárvány Jégkrém Pálcika', slug: 'szivarvany-jegkrem-palcika',
-      description: 'Hat színű jégkrém pálcikán — minden réteg más íz és szín.',
+      description: 'Hat színű jégkrém pálcikán — minden réteg más íz és szín. 30 perc a tényleges munka — a várakozás megéri. Egyszerű alaprecept, amivel bárki sikerrel készítheti el.',
       metaDescription: 'Hat színű jégkrém pálcikán — minden réteg más íz és szín. — fagyi.com',
       category: 'Gyerekeknek', difficulty: 'Könnyű', time: '30 perc', servings: 2,
       image: '/images/recipe-28.png', hasVideo: false,
@@ -5021,7 +5021,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 535, title: 'Kakaós Nyuszi Fagylalt', slug: 'kakaos-nyuszi-fagylalt',
-      description: 'Kakaós-vaníliás kettős fagylalt nyuszi formájú tálkában.',
+      description: 'Kakaós-vaníliás kettős fagylalt nyuszi formájú tálkában. A 35 perc munkafázis után a hűtő elvégzi a többit. Némi konyhai tapasztalattal bátran belevághat bárki.',
       metaDescription: 'Kakaós-vaníliás kettős fagylalt nyuszi formájú tálkában. — fagyi.com',
       category: 'Gyerekeknek', difficulty: 'Közepes', time: '35 perc', servings: 4,
       image: '/images/recipe-29.png', hasVideo: false,
@@ -5030,7 +5030,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 536, title: 'Oreo Csoki Fagylalt', slug: 'oreo-csoki-fagylalt',
-      description: 'Csokoládés fagylalt Oreo darabokkal — gyerekek szívességfagylaltja.',
+      description: 'Csokoládés fagylalt Oreo darabokkal — gyerekek szívességfagylaltja. Haladó recept, amellyel professzionális szintű desszertet varázsolhatsz az asztalra. Természetes alapanyagokból — a szülők is nyugodtan engedik a másodikat.',
       metaDescription: 'Csokoládés fagylalt Oreo darabokkal — gyerekek szívességfagylaltja. — fagyi.com',
       category: 'Gyerekeknek', difficulty: 'Haladó', time: '40 perc', servings: 4,
       image: '/images/recipe-30.png', hasVideo: false,
@@ -5039,7 +5039,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 537, title: 'Csillag Fagylalt Szülinapra', slug: 'csillag-fagylalt-szulinapra',
-      description: 'Sárga és kék csillagos fagylalt szülinapokra — varázslatos.',
+      description: 'Sárga és kék csillagos fagylalt szülinapokra — varázslatos. A 45 perc munkafázis után a hűtő elvégzi a többit. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető.',
       metaDescription: 'Sárga és kék csillagos fagylalt szülinapokra — varázslatos. — fagyi.com',
       category: 'Gyerekeknek', difficulty: 'Könnyű', time: '45 perc', servings: 6,
       image: '/images/recipe-31.png', hasVideo: false,
@@ -5048,7 +5048,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 538, title: 'Dzsungel Mix Gyümölcs Fagylalt', slug: 'dzsungel-mix-gyumolcs-fagylalt',
-      description: 'Mangó, ananász, kivi — dzsungel kaland a tálkában.',
+      description: 'Mangó, ananász, kivi — dzsungel kaland a tálkában. Időigényesebb recept, de a 50 perc munkafázis eredménye prémium minőségű desszert. Némi konyhai tapasztalattal bátran belevághat bárki.',
       metaDescription: 'Mangó, ananász, kivi — dzsungel kaland a tálkában. — fagyi.com',
       category: 'Gyerekeknek', difficulty: 'Közepes', time: '50 perc', servings: 6,
       image: '/images/recipe-32.png', hasVideo: false,
@@ -5057,7 +5057,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 539, title: 'Mini Fagylalt Kúpok', slug: 'mini-fagylalt-kupok',
-      description: 'Miniatűr gofritölcséres fagylaltok — party tálalásra tökéletes.',
+      description: 'Miniatűr gofritölcséres fagylaltok — party tálalásra tökéletes. Haladóknak ajánlott recept, amely igazán különleges desszertet eredményez. Természetes alapanyagokból — a szülők is nyugodtan engedik a másodikat.',
       metaDescription: 'Miniatűr gofritölcséres fagylaltok — party tálalásra tökéletes. — fagyi.com',
       category: 'Gyerekeknek', difficulty: 'Haladó', time: '60 perc', servings: 8,
       image: '/images/recipe-33.png', hasVideo: false,
@@ -5066,7 +5066,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 540, title: 'Csokis Banánpálcika', slug: 'csokis-bananpalcika',
-      description: 'Friss banán csokoládéba mártva sprinkles szórással.',
+      description: 'Friss banán csokoládéba mártva sprinkles szórással. 15 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott.',
       metaDescription: 'Friss banán csokoládéba mártva sprinkles szórással. — fagyi.com',
       category: 'Gyerekeknek', difficulty: 'Könnyű', time: '15 perc', servings: 2,
       image: '/images/recipe-34.png', hasVideo: false,
@@ -5075,7 +5075,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 541, title: 'Nyomtató Fagylalt (Edible Ink)', slug: 'nyomtato-fagylalt-edible-ink',
-      description: 'Ehető tintával nyomtatott kedvenc képes fagylalt gyerekeknek.',
+      description: 'Ehető tintával nyomtatott kedvenc képes fagylalt gyerekeknek. Alig 20 perc alatt kész — az egyik leggyorsabb fagylalt recept. Egy kis előkészítést igényel, de az eredmény minden percet megér.',
       metaDescription: 'Ehető tintával nyomtatott kedvenc képes fagylalt gyerekeknek. — fagyi.com',
       category: 'Gyerekeknek', difficulty: 'Közepes', time: '20 perc', servings: 4,
       image: '/images/recipe-35.png', hasVideo: false,
@@ -5084,7 +5084,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 542, title: 'Habos Epres Túró Fagylalt', slug: 'habos-epres-turo-fagylalt',
-      description: 'Tejszínhab, epres túró és cukorka — gyermek álomdesszert.',
+      description: 'Tejszínhab, epres túró és cukorka — gyermek álomdesszert. 25 perc a tényleges munka — a várakozás megéri. Több lépésből áll, de a végeredmény cukrászdai minőségű.',
       metaDescription: 'Tejszínhab, epres túró és cukorka — gyermek álomdesszert. — fagyi.com',
       category: 'Gyerekeknek', difficulty: 'Haladó', time: '25 perc', servings: 4,
       image: '/images/recipe-36.png', hasVideo: false,
@@ -5093,7 +5093,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 543, title: 'Zöld Alma Gyerek Sorbet', slug: 'zold-alma-gyerek-sorbet',
-      description: 'Édes zöld alma sorbet gyerekeknek — frissítő, egyszerű.',
+      description: 'Édes zöld alma sorbet gyerekeknek — frissítő, egyszerű. A 30 perc munkafázis után a hűtő elvégzi a többit. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott.',
       metaDescription: 'Édes zöld alma sorbet gyerekeknek — frissítő, egyszerű. — fagyi.com',
       category: 'Gyerekeknek', difficulty: 'Könnyű', time: '30 perc', servings: 6,
       image: '/images/recipe-37.png', hasVideo: false,
@@ -5102,7 +5102,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 544, title: 'Málnás Szőke Fagylalt', slug: 'malnas-szoke-fagylalt',
-      description: 'Vanilla base, málna swirl és cukorka dekoráció — szőke hercegkisasszony fagyi.',
+      description: 'Vanilla base, málna swirl és cukorka dekoráció — szőke hercegkisasszony fagyi. A 35 perc munkafázis után a hűtő elvégzi a többit. Otthon is elkészíthető, ha követed a lépéseket.',
       metaDescription: 'Vanilla base, málna swirl és cukorka dekoráció — szőke hercegkisasszony fagyi. — fagyi.com',
       category: 'Gyerekeknek', difficulty: 'Közepes', time: '35 perc', servings: 6,
       image: '/images/recipe-38.png', hasVideo: false,
@@ -5111,7 +5111,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 545, title: 'Sütőtök Halloween Fagylalt', slug: 'sutotok-halloween-fagylalt',
-      description: 'Narancs sütőtök és fűszerek — Halloween tematikájú fagylalt.',
+      description: 'Narancs sütőtök és fűszerek — Halloween tematikájú fagylalt. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval. Tökéletes hétvégi program: csináljátok meg együtt a gyerekekkel!',
       metaDescription: 'Narancs sütőtök és fűszerek — Halloween tematikájú fagylalt. — fagyi.com',
       category: 'Gyerekeknek', difficulty: 'Haladó', time: '40 perc', servings: 8,
       image: '/images/recipe-39.png', hasVideo: false,
@@ -5120,7 +5120,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 546, title: 'Karácsony Mézeskalács Fagylalt', slug: 'karacsony-mezeskalacs-fagylalt',
-      description: 'Mézeskalács fűszerek és porcukor — karácsonyi gyerek fagylalt.',
+      description: 'Mézeskalács fűszerek és porcukor — karácsonyi gyerek fagylalt. A 45 perc munkafázis után a hűtő elvégzi a többit. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető.',
       metaDescription: 'Mézeskalács fűszerek és porcukor — karácsonyi gyerek fagylalt. — fagyi.com',
       category: 'Gyerekeknek', difficulty: 'Könnyű', time: '45 perc', servings: 2,
       image: '/images/recipe-40.png', hasVideo: false,
@@ -5129,7 +5129,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 547, title: 'Kék Áfonya Herceg Fagylalt', slug: 'kek-afonya-herceg-fagylalt',
-      description: 'Kék áfonya fagylalt kisfiúknak — varázslatos kék szín.',
+      description: 'Kék áfonya fagylalt kisfiúknak — varázslatos kék szín. A 50 perc előkészítési idő után a türelem biztosan megtérül. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni.',
       metaDescription: 'Kék áfonya fagylalt kisfiúknak — varázslatos kék szín. — fagyi.com',
       category: 'Gyerekeknek', difficulty: 'Közepes', time: '50 perc', servings: 4,
       image: '/images/recipe-41.png', hasVideo: false,
@@ -5138,7 +5138,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 548, title: 'Eper Pillangó Fagylalt', slug: 'eper-pillango-fagylalt',
-      description: 'Eper fagylalt pillangó formájú tálkában — gyerekleányok kedvence.',
+      description: 'Eper fagylalt pillangó formájú tálkában — gyerekleányok kedvence. Haladó recept, amellyel professzionális szintű desszertet varázsolhatsz az asztalra. Egészséges hozzávalók, élénk színek — a kicsik garantáltan boldog arccal kanalazzák.',
       metaDescription: 'Eper fagylalt pillangó formájú tálkában — gyerekleányok kedvence. — fagyi.com',
       category: 'Gyerekeknek', difficulty: 'Haladó', time: '60 perc', servings: 4,
       image: '/images/recipe-42.png', hasVideo: false,
@@ -5147,7 +5147,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 549, title: 'Mix Fagyipálcika Csomag', slug: 'mix-fagylaltpalcika-csomag',
-      description: '4 ízű jégkrém pálcika szett — eper, mangó, kiwi, áfonya.',
+      description: '4 ízű jégkrém pálcika szett — eper, mangó, kiwi, áfonya. 15 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Egyszerű alaprecept, amivel bárki sikerrel készítheti el.',
       metaDescription: '4 ízű jégkrém pálcika szett — eper, mangó, kiwi, áfonya. — fagyi.com',
       category: 'Gyerekeknek', difficulty: 'Könnyű', time: '15 perc', servings: 6,
       image: '/images/recipe-43.png', hasVideo: false,
@@ -5156,7 +5156,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 550, title: 'Habcsók Vaníliás Fagylalt', slug: 'habcsokvanilas-fagylalt',
-      description: 'Ropogós habcsók morzsával gazdagított vaníliás fagylalt.',
+      description: 'Ropogós habcsók morzsával gazdagított vaníliás fagylalt. Egy kis előkészítést igényel, de az eredmény minden percet megér. Természetes alapanyagokból — a szülők is nyugodtan engedik a másodikat.',
       metaDescription: 'Ropogós habcsók morzsával gazdagított vaníliás fagylalt. — fagyi.com',
       category: 'Gyerekeknek', difficulty: 'Közepes', time: '20 perc', servings: 6,
       image: '/images/recipe-44.png', hasVideo: false,
@@ -5165,7 +5165,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 551, title: 'Eper Krémsajt Gyerek Fagylalt', slug: 'eper-kremsajt-gyerek-fagylalt',
-      description: 'Krémes sajt és eper — gyerekek cheesecake fagylalt kedvence.',
+      description: 'Krémes sajt és eper — gyerekek cheesecake fagylalt kedvence. A 25 perc munkafázis után a hűtő elvégzi a többit. Haladóknak ajánlott recept, amely igazán különleges desszertet eredményez.',
       metaDescription: 'Krémes sajt és eper — gyerekek cheesecake fagylalt kedvence. — fagyi.com',
       category: 'Gyerekeknek', difficulty: 'Haladó', time: '25 perc', servings: 8,
       image: '/images/recipe-45.png', hasVideo: false,
@@ -5174,7 +5174,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 552, title: 'Dupla Csokoládé Tölcsér', slug: 'dupla-csokolade-tolcser',
-      description: 'Két gombóc belga csokoládé, csokibevonatú tölcsér és csoki fudge.',
+      description: 'Két gombóc belga csokoládé, csokibevonatú tölcsér és csoki fudge. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető. Nyáron, napon, tölcsérben — ennél egyszerűbb boldogság nem létezik.',
       metaDescription: 'Két gombóc belga csokoládé, csokibevonatú tölcsér és csoki fudge. — fagyi.com',
       category: 'Tölcséres', difficulty: 'Könnyű', time: '30 perc', servings: 2,
       image: '/images/recipe-1.png', hasVideo: false,
@@ -5183,7 +5183,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 553, title: 'Gofri Tölcsér Vanília Karamell', slug: 'gofri-tolcser-vanilia-karamell',
-      description: 'Kézzel sütött gofritölcsér, vaníliás fagylalt és sós karamell.',
+      description: 'Kézzel sütött gofritölcsér, vaníliás fagylalt és sós karamell. A 35 perc munkafázis után a hűtő elvégzi a többit. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni.',
       metaDescription: 'Kézzel sütött gofritölcsér, vaníliás fagylalt és sós karamell. — fagyi.com',
       category: 'Tölcséres', difficulty: 'Közepes', time: '35 perc', servings: 4,
       image: '/images/recipe-2.png', hasVideo: false,
@@ -5192,7 +5192,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 554, title: 'Hármas Mix Tölcsér', slug: 'harmas-mix-tolcser',
-      description: 'Eper, vaníliás és csokis — három gombóc egy extra large tölcsérben.',
+      description: 'Eper, vaníliás és csokis — három gombóc egy extra large tölcsérben. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval. Házi tölcsérben tálalva az igazi nyári fagylalt élmény.',
       metaDescription: 'Eper, vaníliás és csokis — három gombóc egy extra large tölcsérben. — fagyi.com',
       category: 'Tölcséres', difficulty: 'Haladó', time: '40 perc', servings: 4,
       image: '/images/recipe-3.png', hasVideo: false,
@@ -5201,7 +5201,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 555, title: 'Olasz Gelato Kúp', slug: 'olasz-gelato-kup',
-      description: 'Autentikus olasz gelato kis staccato kúpban — tömör és krémes.',
+      description: 'Autentikus olasz gelato kis staccato kúpban — tömör és krémes. A 45 perc munkafázis után a hűtő elvégzi a többit. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod.',
       metaDescription: 'Autentikus olasz gelato kis staccato kúpban — tömör és krémes. — fagyi.com',
       category: 'Tölcséres', difficulty: 'Könnyű', time: '45 perc', servings: 6,
       image: '/images/recipe-4.png', hasVideo: false,
@@ -5210,7 +5210,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 556, title: 'Matcha Kókusz Tölcsér', slug: 'matcha-kokusz-tolcser',
-      description: 'Matcha gelato és kókuszreszelék pirított tölcsérben.',
+      description: 'Matcha gelato és kókuszreszelék pirított tölcsérben. Otthon is elkészíthető, ha követed a lépéseket. Nyáron, napon, tölcsérben — ennél egyszerűbb boldogság nem létezik.',
       metaDescription: 'Matcha gelato és kókuszreszelék pirított tölcsérben. — fagyi.com',
       category: 'Tölcséres', difficulty: 'Közepes', time: '50 perc', servings: 6,
       image: '/images/recipe-5.png', hasVideo: false,
@@ -5219,7 +5219,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 557, title: 'Pisztáciás Szicilaiai Tölcsér', slug: 'pisztacias-sziciliai-tolcser',
-      description: 'Bronte pisztácia gofritölcsérben — az igazi szicíliai élmény.',
+      description: 'Bronte pisztácia gofritölcsérben — az igazi szicíliai élmény. Időigényesebb recept, de a 60 perc munkafázis eredménye prémium minőségű desszert. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval.',
       metaDescription: 'Bronte pisztácia gofritölcsérben — az igazi szicíliai élmény. — fagyi.com',
       category: 'Tölcséres', difficulty: 'Haladó', time: '60 perc', servings: 8,
       image: '/images/recipe-6.png', hasVideo: false,
@@ -5228,7 +5228,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 558, title: 'Csoki Mártott Tölcsér', slug: 'csoki-martott-tolcser',
-      description: 'Fagylalt tölcséren, majd az egész csokiba mártva — mágikus.',
+      description: 'Fagylalt tölcséren, majd az egész csokiba mártva — mágikus. 15 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod.',
       metaDescription: 'Fagylalt tölcséren, majd az egész csokiba mártva — mágikus. — fagyi.com',
       category: 'Tölcséres', difficulty: 'Könnyű', time: '15 perc', servings: 2,
       image: '/images/recipe-7.png', hasVideo: false,
@@ -5237,7 +5237,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 559, title: 'Epertölcsér Tejszínhabbal', slug: 'epertolcser-tejszinhabbal',
-      description: 'Epres gombócok, tejszínhab és friss eper szelet — elegáns.',
+      description: 'Epres gombócok, tejszínhab és friss eper szelet — elegáns. Mindössze 20 perc alatt az asztalon van. Otthon is elkészíthető, ha követed a lépéseket.',
       metaDescription: 'Epres gombócok, tejszínhab és friss eper szelet — elegáns. — fagyi.com',
       category: 'Tölcséres', difficulty: 'Közepes', time: '20 perc', servings: 4,
       image: '/images/recipe-8.png', hasVideo: false,
@@ -5246,7 +5246,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 560, title: 'Mangó Passió Tölcsér', slug: 'mango-passio-tolcser',
-      description: 'Trópusi mangó sorbet és passiógyümölcs kúpban.',
+      description: 'Trópusi mangó sorbet és passiógyümölcs kúpban. A 25 perc munkafázis után a hűtő elvégzi a többit. Haladó recept, amellyel professzionális szintű desszertet varázsolhatsz az asztalra.',
       metaDescription: 'Trópusi mangó sorbet és passiógyümölcs kúpban. — fagyi.com',
       category: 'Tölcséres', difficulty: 'Haladó', time: '25 perc', servings: 4,
       image: '/images/recipe-9.png', hasVideo: false,
@@ -5255,7 +5255,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 561, title: 'Sós Karamell Pekándió Tölcsér', slug: 'sos-karamell-pekanio-tolcser',
-      description: 'Sós karamell fagylalt pekándiós tölcsérben — texasi különlegesség.',
+      description: 'Sós karamell fagylalt pekándiós tölcsérben — texasi különlegesség. 30 perc a tényleges munka — a várakozás megéri. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod.',
       metaDescription: 'Sós karamell fagylalt pekándiós tölcsérben — texasi különlegesség. — fagyi.com',
       category: 'Tölcséres', difficulty: 'Könnyű', time: '30 perc', servings: 6,
       image: '/images/recipe-10.png', hasVideo: false,
@@ -5264,7 +5264,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 562, title: 'Szivárványos Unicorn Tölcsér', slug: 'szivarvanyos-unicorn-tolcser',
-      description: 'Öt szín hat ízzel csúcsra rakva — instagram-worthy unicorn kúp.',
+      description: 'Öt szín hat ízzel csúcsra rakva — instagram-worthy unicorn kúp. 35 perc a tényleges munka — a várakozás megéri. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni.',
       metaDescription: 'Öt szín hat ízzel csúcsra rakva — instagram-worthy unicorn kúp. — fagyi.com',
       category: 'Tölcséres', difficulty: 'Közepes', time: '35 perc', servings: 6,
       image: '/images/recipe-11.png', hasVideo: false,
@@ -5273,7 +5273,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 563, title: 'Fekete Szezám Tölcsér', slug: 'fekete-szezam-tolcser',
-      description: 'Fekete szezám gelato sötét ostyatölcsérben — japán éjszaka.',
+      description: 'Fekete szezám gelato sötét ostyatölcsérben — japán éjszaka. A 40 perc munkafázis után a hűtő elvégzi a többit. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval.',
       metaDescription: 'Fekete szezám gelato sötét ostyatölcsérben — japán éjszaka. — fagyi.com',
       category: 'Tölcséres', difficulty: 'Haladó', time: '40 perc', servings: 8,
       image: '/images/recipe-12.png', hasVideo: false,
@@ -5282,7 +5282,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 564, title: 'Áfonyás Citromos Tölcsér', slug: 'afonyas-citromos-tolcser',
-      description: 'Áfonya és citrom gombócok, citrom héjjal díszített kúpban.',
+      description: 'Áfonya és citrom gombócok, citrom héjjal díszített kúpban. A 45 perc munkafázis után a hűtő elvégzi a többit. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott.',
       metaDescription: 'Áfonya és citrom gombócok, citrom héjjal díszített kúpban. — fagyi.com',
       category: 'Tölcséres', difficulty: 'Könnyű', time: '45 perc', servings: 2,
       image: '/images/recipe-13.png', hasVideo: false,
@@ -5291,7 +5291,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 565, title: 'Tiramisu Tölcsér', slug: 'tiramisu-tolcser',
-      description: 'Mascarpone-espresso gelato savoiardi morzsás tölcsérben.',
+      description: 'Mascarpone-espresso gelato savoiardi morzsás tölcsérben. A 50 perc előkészítési idő után a türelem biztosan megtérül. Némi konyhai tapasztalattal bátran belevághat bárki.',
       metaDescription: 'Mascarpone-espresso gelato savoiardi morzsás tölcsérben. — fagyi.com',
       category: 'Tölcséres', difficulty: 'Közepes', time: '50 perc', servings: 4,
       image: '/images/recipe-14.png', hasVideo: false,
@@ -5300,7 +5300,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 566, title: 'Fehér Csokoládé Málna Tölcsér', slug: 'feher-csokolade-malnas-tolcser',
-      description: 'Fehér csokoládé fagylalt málna coulis-val tölcsérben.',
+      description: 'Fehér csokoládé fagylalt málna coulis-val tölcsérben. Haladóknak ajánlott recept, amely igazán különleges desszertet eredményez. Nyáron, napon, tölcsérben — ennél egyszerűbb boldogság nem létezik.',
       metaDescription: 'Fehér csokoládé fagylalt málna coulis-val tölcsérben. — fagyi.com',
       category: 'Tölcséres', difficulty: 'Haladó', time: '60 perc', servings: 4,
       image: '/images/recipe-15.png', hasVideo: false,
@@ -5309,7 +5309,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 567, title: 'Havanna Fahéjas Tölcsér', slug: 'havanna-fahéjas-tolcser',
-      description: 'Fahéjas-karamelles kubai ihletés tölcséres formában.',
+      description: 'Fahéjas-karamelles kubai ihletés tölcséres formában. Mindössze 15 perc alatt az asztalon van. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető.',
       metaDescription: 'Fahéjas-karamelles kubai ihletés tölcséres formában. — fagyi.com',
       category: 'Tölcséres', difficulty: 'Könnyű', time: '15 perc', servings: 6,
       image: '/images/recipe-16.png', hasVideo: false,
@@ -5318,7 +5318,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 568, title: 'Nutella Mogyorós Tölcsér', slug: 'nutella-mogyoros-tolcser',
-      description: 'Nutella bevont tölcsér, mogyorós gelato — kétszeres mogyoró.',
+      description: 'Nutella bevont tölcsér, mogyorós gelato — kétszeres mogyoró. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek. Házi tölcsérben tálalva az igazi nyári fagylalt élmény.',
       metaDescription: 'Nutella bevont tölcsér, mogyorós gelato — kétszeres mogyoró. — fagyi.com',
       category: 'Tölcséres', difficulty: 'Közepes', time: '20 perc', servings: 6,
       image: '/images/recipe-17.png', hasVideo: false,
@@ -5327,7 +5327,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 569, title: 'Prémium Arany Tölcsér', slug: 'premium-arany-tolcser',
-      description: 'Arany szpray, sáfrányos fagylalt, ehető arany — luxury tölcsér.',
+      description: 'Arany szpray, sáfrányos fagylalt, ehető arany — luxury tölcsér. Haladó recept, amellyel professzionális szintű desszertet varázsolhatsz az asztalra. Készítsd házi tölcsérrel vagy vásárolj minőségi ostyát — az élmény ugyanaz.',
       metaDescription: 'Arany szpray, sáfrányos fagylalt, ehető arany — luxury tölcsér. — fagyi.com',
       category: 'Tölcséres', difficulty: 'Haladó', time: '25 perc', servings: 8,
       image: '/images/recipe-18.png', hasVideo: false,
@@ -5336,7 +5336,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 570, title: 'Earl Grey Bergamot Tölcsér', slug: 'earl-grey-bergamot-tolcser',
-      description: 'Earl Grey infúziójú gelato bergamottos ostyatölcsérben.',
+      description: 'Earl Grey infúziójú gelato bergamottos ostyatölcsérben. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod. Kézben tartva, sétálva fogyasztva — a nyár szimbóluma.',
       metaDescription: 'Earl Grey infúziójú gelato bergamottos ostyatölcsérben. — fagyi.com',
       category: 'Tölcséres', difficulty: 'Könnyű', time: '30 perc', servings: 2,
       image: '/images/recipe-19.png', hasVideo: false,
@@ -5345,7 +5345,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 571, title: 'Vérnarancs Campari Tölcsér', slug: 'vernarancs-campari-tolcser',
-      description: 'Vérnarancs sorbet és Campari kúpban — aperitif sorbet forma.',
+      description: 'Vérnarancs sorbet és Campari kúpban — aperitif sorbet forma. A 35 perc munkafázis után a hűtő elvégzi a többit. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni.',
       metaDescription: 'Vérnarancs sorbet és Campari kúpban — aperitif sorbet forma. — fagyi.com',
       category: 'Tölcséres', difficulty: 'Közepes', time: '35 perc', servings: 4,
       image: '/images/recipe-20.png', hasVideo: false,
@@ -5354,7 +5354,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 572, title: 'Klasszikus Vaníliás Hot Fudge Sundae', slug: 'klasszikus-vanilias-hot-fudge-sundae',
-      description: 'Vaníliás gombóc, forró fudge, tejszínhab, cseresznye — az eredeti.',
+      description: 'Vaníliás gombóc, forró fudge, tejszínhab, cseresznye — az eredeti. Kb. 40 perc munkát igényel, a fagyasztás ideje nem számít bele. Több lépésből áll, de a végeredmény cukrászdai minőségű.',
       metaDescription: 'Vaníliás gombóc, forró fudge, tejszínhab, cseresznye — az eredeti. — fagyi.com',
       category: 'Sundae', difficulty: 'Haladó', time: '40 perc', servings: 4,
       image: '/images/recipe-21.png', hasVideo: false,
@@ -5363,7 +5363,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 573, title: 'Epres Tejszínes Sundae', slug: 'epres-tejszines-sundae',
-      description: 'Epertölcsér, friss eper coulis, tejszínhab és friss szamóca.',
+      description: 'Epertölcsér, friss eper coulis, tejszínhab és friss szamóca. 45 perc a tényleges munka — a várakozás megéri. Egyszerű alaprecept, amivel bárki sikerrel készítheti el.',
       metaDescription: 'Epertölcsér, friss eper coulis, tejszínhab és friss szamóca. — fagyi.com',
       category: 'Sundae', difficulty: 'Könnyű', time: '45 perc', servings: 6,
       image: '/images/recipe-22.png', hasVideo: false,
@@ -5372,7 +5372,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 574, title: 'Csokis Brownie Sundae', slug: 'csokis-brownie-sundae',
-      description: 'Forró brownie, csokoládé fagylalt, forró fudge, pekándió.',
+      description: 'Forró brownie, csokoládé fagylalt, forró fudge, pekándió. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek. Pohárban rétegezve látványos és mutatós desszert vendégeknek.',
       metaDescription: 'Forró brownie, csokoládé fagylalt, forró fudge, pekándió. — fagyi.com',
       category: 'Sundae', difficulty: 'Közepes', time: '50 perc', servings: 6,
       image: '/images/recipe-23.png', hasVideo: false,
@@ -5381,7 +5381,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 575, title: 'Banánrúd Sundae (Banana Split)', slug: 'bananrud-sundae-banana-split',
-      description: 'Félbevágott banán, három ízű fagylalt, eper, csokoládé és ananász szósz.',
+      description: 'Félbevágott banán, három ízű fagylalt, eper, csokoládé és ananász szósz. Haladó recept, amellyel professzionális szintű desszertet varázsolhatsz az asztalra. A sundae az önkifejezés helye: rakj rá mindent, ami jónak tűnik.',
       metaDescription: 'Félbevágott banán, három ízű fagylalt, eper, csokoládé és ananász szósz. — fagyi.com',
       category: 'Sundae', difficulty: 'Haladó', time: '60 perc', servings: 8,
       image: '/images/recipe-24.png', hasVideo: false,
@@ -5390,7 +5390,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 576, title: 'Karamell Pecan Sundae', slug: 'karamell-pecan-sundae',
-      description: 'Karamell fagylalt, sós karamellszósz, pirított pekándió.',
+      description: 'Karamell fagylalt, sós karamellszósz, pirított pekándió. Mindössze 15 perc alatt az asztalon van. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá.',
       metaDescription: 'Karamell fagylalt, sós karamellszósz, pirított pekándió. — fagyi.com',
       category: 'Sundae', difficulty: 'Könnyű', time: '15 perc', servings: 2,
       image: '/images/recipe-25.png', hasVideo: false,
@@ -5399,7 +5399,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 577, title: 'Pisztáciás Mézes Sundae', slug: 'pisztacias-mezes-sundae',
-      description: 'Pisztáciás gelato, akácméz, pirított pisztácia és tejszínhab.',
+      description: 'Pisztáciás gelato, akácméz, pirított pisztácia és tejszínhab. Otthon is elkészíthető, ha követed a lépéseket. A sundae az önkifejezés helye: rakj rá mindent, ami jónak tűnik.',
       metaDescription: 'Pisztáciás gelato, akácméz, pirított pisztácia és tejszínhab. — fagyi.com',
       category: 'Sundae', difficulty: 'Közepes', time: '20 perc', servings: 4,
       image: '/images/recipe-26.png', hasVideo: false,
@@ -5408,7 +5408,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 578, title: 'Kávés Tiramisu Sundae', slug: 'kavas-tiramisu-sundae',
-      description: 'Kávés gelato, mascarpone krém, savoiardi, kakaópor.',
+      description: 'Kávés gelato, mascarpone krém, savoiardi, kakaópor. Haladóknak ajánlott recept, amely igazán különleges desszertet eredményez. Öntet, ropogós, hab — a sundae-nak nincs szabálya, csak jó ízlése.',
       metaDescription: 'Kávés gelato, mascarpone krém, savoiardi, kakaópor. — fagyi.com',
       category: 'Sundae', difficulty: 'Haladó', time: '25 perc', servings: 4,
       image: '/images/recipe-27.png', hasVideo: false,
@@ -5417,7 +5417,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 579, title: 'Dzsungel Gyümölcs Sundae', slug: 'dzsungel-gyumolcs-sundae',
-      description: 'Mango, ananász, kivi és kókuszos fagylalt — trópusi kaland.',
+      description: 'Mango, ananász, kivi és kókuszos fagylalt — trópusi kaland. 30 perc a tényleges munka — a várakozás megéri. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod.',
       metaDescription: 'Mango, ananász, kivi és kókuszos fagylalt — trópusi kaland. — fagyi.com',
       category: 'Sundae', difficulty: 'Könnyű', time: '30 perc', servings: 6,
       image: '/images/recipe-28.png', hasVideo: false,
@@ -5426,7 +5426,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 580, title: 'Cookies and Cream Sundae', slug: 'cookies-and-cream-sundae',
-      description: 'Vanília fagylalt, Oreo morzsa, tejszínhab és csokoládé szósz.',
+      description: 'Vanília fagylalt, Oreo morzsa, tejszínhab és csokoládé szósz. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek. Pohárban rétegezve látványos és mutatós desszert vendégeknek.',
       metaDescription: 'Vanília fagylalt, Oreo morzsa, tejszínhab és csokoládé szósz. — fagyi.com',
       category: 'Sundae', difficulty: 'Közepes', time: '35 perc', servings: 6,
       image: '/images/recipe-29.png', hasVideo: false,
@@ -5435,7 +5435,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 581, title: 'Epres Sajttorta Sundae', slug: 'epres-sajttorta-sundae',
-      description: 'Sajttorta darab, eper sorbet, eper coulis, tejszínhab.',
+      description: 'Sajttorta darab, eper sorbet, eper coulis, tejszínhab. 40 perc a tényleges munka — a várakozás megéri. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval.',
       metaDescription: 'Sajttorta darab, eper sorbet, eper coulis, tejszínhab. — fagyi.com',
       category: 'Sundae', difficulty: 'Haladó', time: '40 perc', servings: 8,
       image: '/images/recipe-30.png', hasVideo: false,
@@ -5444,7 +5444,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 582, title: 'Levendula Méz Sundae', slug: 'levendula-mez-sundae',
-      description: 'Levendulás fagylalt, akácméz, pirított mandula, tejszínhab.',
+      description: 'Levendulás fagylalt, akácméz, pirított mandula, tejszínhab. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá. Rétegezd tetszés szerint és add meg a végső sundae érintést.',
       metaDescription: 'Levendulás fagylalt, akácméz, pirított mandula, tejszínhab. — fagyi.com',
       category: 'Sundae', difficulty: 'Könnyű', time: '45 perc', servings: 2,
       image: '/images/recipe-31.png', hasVideo: false,
@@ -5453,7 +5453,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 583, title: 'Mangó Passió Sundae', slug: 'mango-passio-sundae',
-      description: 'Mangó sorbet, passió coulis, kókuszreszelék, kókuszos tejszínhab.',
+      description: 'Mangó sorbet, passió coulis, kókuszreszelék, kókuszos tejszínhab. A 50 perc előkészítési idő után a türelem biztosan megtérül. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek.',
       metaDescription: 'Mangó sorbet, passió coulis, kókuszreszelék, kókuszos tejszínhab. — fagyi.com',
       category: 'Sundae', difficulty: 'Közepes', time: '50 perc', servings: 4,
       image: '/images/recipe-32.png', hasVideo: false,
@@ -5462,7 +5462,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 584, title: 'Almás Pite Sundae', slug: 'almas-pite-sundae',
-      description: 'Vaníliás fagylalt, sült alma, fahéjas karamell, granola.',
+      description: 'Vaníliás fagylalt, sült alma, fahéjas karamell, granola. Időigényesebb recept, de a 60 perc munkafázis eredménye prémium minőségű desszert. Haladó recept, amellyel professzionális szintű desszertet varázsolhatsz az asztalra.',
       metaDescription: 'Vaníliás fagylalt, sült alma, fahéjas karamell, granola. — fagyi.com',
       category: 'Sundae', difficulty: 'Haladó', time: '60 perc', servings: 4,
       image: '/images/recipe-33.png', hasVideo: false,
@@ -5471,7 +5471,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 585, title: 'Mogyorókrémes Csoki Sundae', slug: 'mogyorokrémés-csoki-sundae',
-      description: 'Mogyoróvaj fagylalt, hot fudge, sós mogyoró, tejszínhab.',
+      description: 'Mogyoróvaj fagylalt, hot fudge, sós mogyoró, tejszínhab. 15 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Egyszerű alaprecept, amivel bárki sikerrel készítheti el.',
       metaDescription: 'Mogyoróvaj fagylalt, hot fudge, sós mogyoró, tejszínhab. — fagyi.com',
       category: 'Sundae', difficulty: 'Könnyű', time: '15 perc', servings: 6,
       image: '/images/recipe-34.png', hasVideo: false,
@@ -5480,7 +5480,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 586, title: 'Vörösboros Meggyes Sundae', slug: 'vorosboros-meggyes-sundae',
-      description: 'Csokis fagylalt, borban főtt meggy, tejszínhab, vaníliapor.',
+      description: 'Csokis fagylalt, borban főtt meggy, tejszínhab, vaníliapor. Mindössze 20 perc alatt az asztalon van. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni.',
       metaDescription: 'Csokis fagylalt, borban főtt meggy, tejszínhab, vaníliapor. — fagyi.com',
       category: 'Sundae', difficulty: 'Közepes', time: '20 perc', servings: 6,
       image: '/images/recipe-35.png', hasVideo: false,
@@ -5489,7 +5489,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 587, title: 'Szivárvány Gyümölcs Sundae', slug: 'szivarvany-gyumolcs-sundae',
-      description: 'Hat szín hat gyümölcsíz tejszínhabbal — szivárvány a pohárban.',
+      description: 'Hat szín hat gyümölcsíz tejszínhabbal — szivárvány a pohárban. A 25 perc munkafázis után a hűtő elvégzi a többit. Haladóknak ajánlott recept, amely igazán különleges desszertet eredményez.',
       metaDescription: 'Hat szín hat gyümölcsíz tejszínhabbal — szivárvány a pohárban. — fagyi.com',
       category: 'Sundae', difficulty: 'Haladó', time: '25 perc', servings: 8,
       image: '/images/recipe-36.png', hasVideo: false,
@@ -5498,7 +5498,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 588, title: 'Bourbonos Pecan Sundae', slug: 'bourbonos-pecan-sundae',
-      description: 'Vaníliás fagylalt, bourbon karamell, pirított pekándió.',
+      description: 'Vaníliás fagylalt, bourbon karamell, pirított pekándió. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá. Pohárban rétegezve látványos és mutatós desszert vendégeknek.',
       metaDescription: 'Vaníliás fagylalt, bourbon karamell, pirított pekándió. — fagyi.com',
       category: 'Sundae', difficulty: 'Könnyű', time: '30 perc', servings: 2,
       image: '/images/recipe-37.png', hasVideo: false,
@@ -5507,7 +5507,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 589, title: 'Görög Mézes Tahini Sundae', slug: 'gorog-mezes-tahini-sundae',
-      description: 'Görög joghurt fagylalt, tahini, akácméz, pirított szezám.',
+      description: 'Görög joghurt fagylalt, tahini, akácméz, pirított szezám. Egy kis előkészítést igényel, de az eredmény minden percet megér. Rétegezd tetszés szerint és add meg a végső sundae érintést.',
       metaDescription: 'Görög joghurt fagylalt, tahini, akácméz, pirított szezám. — fagyi.com',
       category: 'Sundae', difficulty: 'Közepes', time: '35 perc', servings: 4,
       image: '/images/recipe-38.png', hasVideo: false,
@@ -5516,7 +5516,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 590, title: 'Csokoládé Fondant Sundae', slug: 'csokolade-fondant-sundae',
-      description: 'Melegen lávás csokoládé fondant fagylalt golyvával — hot cold.',
+      description: 'Melegen lávás csokoládé fondant fagylalt golyvával — hot cold. 40 perc a tényleges munka — a várakozás megéri. Haladóknak ajánlott recept, amely igazán különleges desszertet eredményez.',
       metaDescription: 'Melegen lávás csokoládé fondant fagylalt golyvával — hot cold. — fagyi.com',
       category: 'Sundae', difficulty: 'Haladó', time: '40 perc', servings: 4,
       image: '/images/recipe-39.png', hasVideo: false,
@@ -5525,7 +5525,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 591, title: 'Eper Rhubarb Sundae', slug: 'eper-rhubarb-sundae',
-      description: 'Eper fagylalt, rebarbara kompót, tejszínhab, citromhéj.',
+      description: 'Eper fagylalt, rebarbara kompót, tejszínhab, citromhéj. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá. Pohárban rétegezve látványos és mutatós desszert vendégeknek.',
       metaDescription: 'Eper fagylalt, rebarbara kompót, tejszínhab, citromhéj. — fagyi.com',
       category: 'Sundae', difficulty: 'Könnyű', time: '45 perc', servings: 6,
       image: '/images/recipe-40.png', hasVideo: false,
@@ -5534,7 +5534,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 592, title: 'Csokis Raspberry Parfé', slug: 'csokis-raspberry-parfe',
-      description: 'Étcsokoládé parfé málna coulis rétegekkel — elegáns, gép nélkül.',
+      description: 'Étcsokoládé parfé málna coulis rétegekkel — elegáns, gép nélkül. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek. Krémes rétegei lenyűgözők — mind látványban, mind ízben.',
       metaDescription: 'Étcsokoládé parfé málna coulis rétegekkel — elegáns, gép nélkül. — fagyi.com',
       category: 'Parfé', difficulty: 'Közepes', time: '50 perc', servings: 6,
       image: '/images/recipe-41.png', hasVideo: false,
@@ -5543,7 +5543,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 593, title: 'Vaníliás Karamell Parfé', slug: 'vanilias-karamell-parfe',
-      description: 'Vaníliás parfé sós karamell rétegekkel — a franciák kedvence.',
+      description: 'Vaníliás parfé sós karamell rétegekkel — a franciák kedvence. A 60 perc előkészítési idő után a türelem biztosan megtérül. Több lépésből áll, de a végeredmény cukrászdai minőségű.',
       metaDescription: 'Vaníliás parfé sós karamell rétegekkel — a franciák kedvence. — fagyi.com',
       category: 'Parfé', difficulty: 'Haladó', time: '60 perc', servings: 8,
       image: '/images/recipe-42.png', hasVideo: false,
@@ -5552,7 +5552,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 594, title: 'Tiramisu Parfé', slug: 'tiramisu-parfe',
-      description: 'Mascarpone parfé espressóban áztatott biszkvitrétegekkel.',
+      description: 'Mascarpone parfé espressóban áztatott biszkvitrétegekkel. 15 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott.',
       metaDescription: 'Mascarpone parfé espressóban áztatott biszkvitrétegekkel. — fagyi.com',
       category: 'Parfé', difficulty: 'Könnyű', time: '15 perc', servings: 2,
       image: '/images/recipe-43.png', hasVideo: false,
@@ -5561,7 +5561,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 595, title: 'Epres Limoncello Parfé', slug: 'epres-limoncello-parfe',
-      description: 'Eper parfé limoncello-szósszal — olasz citrusos elegancia.',
+      description: 'Eper parfé limoncello-szósszal — olasz citrusos elegancia. 20 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni.',
       metaDescription: 'Eper parfé limoncello-szósszal — olasz citrusos elegancia. — fagyi.com',
       category: 'Parfé', difficulty: 'Közepes', time: '20 perc', servings: 4,
       image: '/images/recipe-44.png', hasVideo: false,
@@ -5570,7 +5570,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 596, title: 'Gesztenye Parfé', slug: 'gesztenye-parfe',
-      description: 'Gesztenyepüré parfé kandírozott gesztenye darabokkal.',
+      description: 'Gesztenyepüré parfé kandírozott gesztenye darabokkal. Haladó recept, amellyel professzionális szintű desszertet varázsolhatsz az asztalra. Fagylaltgép nélkül is elkészíthető — igazi háziasszonyi trükk.',
       metaDescription: 'Gesztenyepüré parfé kandírozott gesztenye darabokkal. — fagyi.com',
       category: 'Parfé', difficulty: 'Haladó', time: '25 perc', servings: 4,
       image: '/images/recipe-45.png', hasVideo: false,
@@ -5579,7 +5579,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 597, title: 'Pisztáciás Parfé', slug: 'pisztacias-parfe',
-      description: 'Pisztáciás parfé aprított pisztáciával rétegezve.',
+      description: 'Pisztáciás parfé aprított pisztáciával rétegezve. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető. Krémes rétegei lenyűgözők — mind látványban, mind ízben.',
       metaDescription: 'Pisztáciás parfé aprított pisztáciával rétegezve. — fagyi.com',
       category: 'Parfé', difficulty: 'Könnyű', time: '30 perc', servings: 6,
       image: '/images/recipe-1.png', hasVideo: false,
@@ -5588,7 +5588,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 598, title: 'Kávés Kardamom Parfé', slug: 'kavas-kardamon-parfe',
-      description: 'Arab kávé parfé kardamommal — közel-keleti éjszaka pohárban.',
+      description: 'Arab kávé parfé kardamommal — közel-keleti éjszaka pohárban. 35 perc a tényleges munka — a várakozás megéri. Egy kis előkészítést igényel, de az eredmény minden percet megér.',
       metaDescription: 'Arab kávé parfé kardamommal — közel-keleti éjszaka pohárban. — fagyi.com',
       category: 'Parfé', difficulty: 'Közepes', time: '35 perc', servings: 6,
       image: '/images/recipe-2.png', hasVideo: false,
@@ -5597,7 +5597,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 599, title: 'Fehér Csokoládé Áfonya Parfé', slug: 'feher-csokolade-afonya-parfe',
-      description: 'Fehér csokoládé parfé áfonya rétegekkel — egyensúly.',
+      description: 'Fehér csokoládé parfé áfonya rétegekkel — egyensúly. Igazi kihívás, de a vendégeid ámulatba ejtő fogás vár a végén. Krémes rétegei lenyűgözők — mind látványban, mind ízben.',
       metaDescription: 'Fehér csokoládé parfé áfonya rétegekkel — egyensúly. — fagyi.com',
       category: 'Parfé', difficulty: 'Haladó', time: '40 perc', servings: 8,
       image: '/images/recipe-3.png', hasVideo: false,
@@ -5606,7 +5606,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 600, title: 'Praliné Mogyorós Parfé', slug: 'praline-mogyoros-parfe',
-      description: 'Karamellizált mogyoró pralinés parfé — ropogós és krémes.',
+      description: 'Karamellizált mogyoró pralinés parfé — ropogós és krémes. Egyszerű alaprecept, amivel bárki sikerrel készítheti el. A fagyasztó elvégzi a munka nagy részét — te csak az arányokat szabd meg.',
       metaDescription: 'Karamellizált mogyoró pralinés parfé — ropogós és krémes. — fagyi.com',
       category: 'Parfé', difficulty: 'Könnyű', time: '45 perc', servings: 2,
       image: '/images/recipe-4.png', hasVideo: false,
@@ -5615,7 +5615,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 601, title: 'Mango Kókusz Parfé', slug: 'mango-kokusz-parfe',
-      description: 'Mangó és kókusz rétegekkel — trópusi parfé elegancia.',
+      description: 'Mangó és kókusz rétegekkel — trópusi parfé elegancia. A 50 perc előkészítési idő után a türelem biztosan megtérül. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek.',
       metaDescription: 'Mangó és kókusz rétegekkel — trópusi parfé elegancia. — fagyi.com',
       category: 'Parfé', difficulty: 'Közepes', time: '50 perc', servings: 4,
       image: '/images/recipe-5.png', hasVideo: false,
@@ -5624,7 +5624,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 602, title: 'Levendula Méz Parfé', slug: 'levendula-mez-parfe',
-      description: 'Levendulás parfé akácméz és pirított mandula rétegeivel.',
+      description: 'Levendulás parfé akácméz és pirított mandula rétegeivel. A 60 perc előkészítési idő után a türelem biztosan megtérül. Több lépésből áll, de a végeredmény cukrászdai minőségű.',
       metaDescription: 'Levendulás parfé akácméz és pirított mandula rétegeivel. — fagyi.com',
       category: 'Parfé', difficulty: 'Haladó', time: '60 perc', servings: 4,
       image: '/images/recipe-6.png', hasVideo: false,
@@ -5633,7 +5633,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 603, title: 'Bergamot Citrus Parfé', slug: 'bergamot-citrus-parfe',
-      description: 'Bergamott és citromhéj aromájú könnyű habos parfé.',
+      description: 'Bergamott és citromhéj aromájú könnyű habos parfé. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá. Krémes rétegei lenyűgözők — mind látványban, mind ízben.',
       metaDescription: 'Bergamott és citromhéj aromájú könnyű habos parfé. — fagyi.com',
       category: 'Parfé', difficulty: 'Könnyű', time: '15 perc', servings: 6,
       image: '/images/recipe-7.png', hasVideo: false,
@@ -5642,7 +5642,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 604, title: 'Rum Mazsola Parfé', slug: 'rum-mazsola-parfe',
-      description: 'Rumba áztatott mazsola és krémes vaníliás parfé rétegek.',
+      description: 'Rumba áztatott mazsola és krémes vaníliás parfé rétegek. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek. Krémes rétegei lenyűgözők — mind látványban, mind ízben.',
       metaDescription: 'Rumba áztatott mazsola és krémes vaníliás parfé rétegek. — fagyi.com',
       category: 'Parfé', difficulty: 'Közepes', time: '20 perc', servings: 6,
       image: '/images/recipe-8.png', hasVideo: false,
@@ -5651,7 +5651,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 605, title: 'Szeder Citrom Parfé', slug: 'szeder-citrom-parfe',
-      description: 'Szeder coulis és citromos krémes parfé — bogyós savanykás.',
+      description: 'Szeder coulis és citromos krémes parfé — bogyós savanykás. Igazi kihívás, de a vendégeid ámulatba ejtő fogás vár a végén. Fagylaltgép nélkül is elkészíthető — igazi háziasszonyi trükk.',
       metaDescription: 'Szeder coulis és citromos krémes parfé — bogyós savanykás. — fagyi.com',
       category: 'Parfé', difficulty: 'Haladó', time: '25 perc', servings: 8,
       image: '/images/recipe-9.png', hasVideo: false,
@@ -5660,7 +5660,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 606, title: 'Sötét Csokoládé Chili Parfé', slug: 'sotet-csokolade-chili-parfe',
-      description: '90% étcsokoládé parfé csili esszenciával — merész felnőtt.',
+      description: '90% étcsokoládé parfé csili esszenciával — merész felnőtt. Kb. 30 perc munkát igényel, a fagyasztás ideje nem számít bele. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod.',
       metaDescription: '90% étcsokoládé parfé csili esszenciával — merész felnőtt. — fagyi.com',
       category: 'Parfé', difficulty: 'Könnyű', time: '30 perc', servings: 2,
       image: '/images/recipe-10.png', hasVideo: false,
@@ -5669,7 +5669,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 607, title: 'Sáfrányos Rózsa Parfé', slug: 'safrányos-rozsa-parfe',
-      description: 'Sáfrány és rózsa víz — közel-keleti luxus parfé.',
+      description: 'Sáfrány és rózsa víz — közel-keleti luxus parfé. Kb. 35 perc munkát igényel, a fagyasztás ideje nem számít bele. Otthon is elkészíthető, ha követed a lépéseket.',
       metaDescription: 'Sáfrány és rózsa víz — közel-keleti luxus parfé. — fagyi.com',
       category: 'Parfé', difficulty: 'Közepes', time: '35 perc', servings: 4,
       image: '/images/recipe-11.png', hasVideo: false,
@@ -5678,7 +5678,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 608, title: 'Eper Menta Parfé', slug: 'eper-menta-parfe',
-      description: 'Szamóca és mentás krém — frissítő, elegáns nyári parfé.',
+      description: 'Szamóca és mentás krém — frissítő, elegáns nyári parfé. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval. A fagyasztó elvégzi a munka nagy részét — te csak az arányokat szabd meg.',
       metaDescription: 'Szamóca és mentás krém — frissítő, elegáns nyári parfé. — fagyi.com',
       category: 'Parfé', difficulty: 'Haladó', time: '40 perc', servings: 4,
       image: '/images/recipe-12.png', hasVideo: false,
@@ -5687,7 +5687,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 609, title: 'Zöldtea Gyömbér Parfé', slug: 'zoldtea-gyombér-parfe',
-      description: 'Matcha és friss gyömbér — japán ihlette szokatlan parfé.',
+      description: 'Matcha és friss gyömbér — japán ihlette szokatlan parfé. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá. Krémes rétegei lenyűgözők — mind látványban, mind ízben.',
       metaDescription: 'Matcha és friss gyömbér — japán ihlette szokatlan parfé. — fagyi.com',
       category: 'Parfé', difficulty: 'Könnyű', time: '45 perc', servings: 6,
       image: '/images/recipe-13.png', hasVideo: false,
@@ -5696,7 +5696,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 610, title: 'Karamell Fahéjas Parfé', slug: 'karamell-fahéjas-parfe',
-      description: 'Fahéjas barna cukor karamell parfé — őszi melegség pohárban.',
+      description: 'Fahéjas barna cukor karamell parfé — őszi melegség pohárban. Időigényesebb recept, de a 50 perc munkafázis eredménye prémium minőségű desszert. Egy kis előkészítést igényel, de az eredmény minden percet megér.',
       metaDescription: 'Fahéjas barna cukor karamell parfé — őszi melegség pohárban. — fagyi.com',
       category: 'Parfé', difficulty: 'Közepes', time: '50 perc', servings: 6,
       image: '/images/recipe-14.png', hasVideo: false,
@@ -5705,7 +5705,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 611, title: 'Passiógyümölcs Kókusz Parfé', slug: 'passiogyumolcs-kokusz-parfe',
-      description: 'Marakuja coulis és kókuszos parfé — trópusi ikrek.',
+      description: 'Marakuja coulis és kókuszos parfé — trópusi ikrek. A 60 perc előkészítési idő után a türelem biztosan megtérül. Igazi kihívás, de a vendégeid ámulatba ejtő fogás vár a végén.',
       metaDescription: 'Marakuja coulis és kókuszos parfé — trópusi ikrek. — fagyi.com',
       category: 'Parfé', difficulty: 'Haladó', time: '60 perc', servings: 8,
       image: '/images/recipe-15.png', hasVideo: false,
@@ -5714,7 +5714,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 612, title: 'Görögdinnye Kaktusz Granita', slug: 'gorogdinnye-kaktusz-granita',
-      description: 'Görögdinnye és kaktuszfüge leve — szicíliai kettős granita.',
+      description: 'Görögdinnye és kaktuszfüge leve — szicíliai kettős granita. 15 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Egyszerű alaprecept, amivel bárki sikerrel készítheti el.',
       metaDescription: 'Görögdinnye és kaktuszfüge leve — szicíliai kettős granita. — fagyi.com',
       category: 'Granita', difficulty: 'Könnyű', time: '15 perc', servings: 2,
       image: '/images/recipe-16.png', hasVideo: false,
@@ -5723,7 +5723,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 613, title: 'Kávés Granita Siciliana', slug: 'kavas-granita-siciliana',
-      description: 'Espresso és cukor — szicíliai reggeli granita brioscival.',
+      description: 'Espresso és cukor — szicíliai reggeli granita brioscival. 20 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Egy kis előkészítést igényel, de az eredmény minden percet megér.',
       metaDescription: 'Espresso és cukor — szicíliai reggeli granita brioscival. — fagyi.com',
       category: 'Granita', difficulty: 'Közepes', time: '20 perc', servings: 4,
       image: '/images/recipe-17.png', hasVideo: false,
@@ -5732,7 +5732,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 614, title: 'Mandarin Menta Granita', slug: 'mandarin-menta-granita',
-      description: 'Friss mandarin leve és menta jegessé fagyasztva.',
+      description: 'Friss mandarin leve és menta jegessé fagyasztva. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval. A granita kristályos textúrája egyedülálló — sem fagylalt, sem jégkrém, hanem valami jobb.',
       metaDescription: 'Friss mandarin leve és menta jegessé fagyasztva. — fagyi.com',
       category: 'Granita', difficulty: 'Haladó', time: '25 perc', servings: 4,
       image: '/images/recipe-18.png', hasVideo: false,
@@ -5741,7 +5741,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 615, title: 'Grapefruit Campari Granita', slug: 'grapefruit-campari-granita',
-      description: 'Grapefruit és Campari aperitif — aperitif granita felnőtteknek.',
+      description: 'Grapefruit és Campari aperitif — aperitif granita felnőtteknek. 30 perc a tényleges munka — a várakozás megéri. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod.',
       metaDescription: 'Grapefruit és Campari aperitif — aperitif granita felnőtteknek. — fagyi.com',
       category: 'Granita', difficulty: 'Könnyű', time: '30 perc', servings: 6,
       image: '/images/recipe-19.png', hasVideo: false,
@@ -5750,7 +5750,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 616, title: 'Eper Balzsamecet Granita', slug: 'eper-balzsamecet-granita',
-      description: 'Szamóca és balzsamecet — olasz gourmet granita.',
+      description: 'Szamóca és balzsamecet — olasz gourmet granita. Otthon is elkészíthető, ha követed a lépéseket. Tálald pohárban, friss gyümölccsel vagy mentával díszítve.',
       metaDescription: 'Szamóca és balzsamecet — olasz gourmet granita. — fagyi.com',
       category: 'Granita', difficulty: 'Közepes', time: '35 perc', servings: 6,
       image: '/images/recipe-20.png', hasVideo: false,
@@ -5759,7 +5759,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 617, title: 'Lychee Rózsa Granita', slug: 'lychee-rozsa-granita',
-      description: 'Lychee és rózsa víz — ázsiai virágos granita.',
+      description: 'Lychee és rózsa víz — ázsiai virágos granita. A 40 perc munkafázis után a hűtő elvégzi a többit. Igazi kihívás, de a vendégeid ámulatba ejtő fogás vár a végén.',
       metaDescription: 'Lychee és rózsa víz — ázsiai virágos granita. — fagyi.com',
       category: 'Granita', difficulty: 'Haladó', time: '40 perc', servings: 8,
       image: '/images/recipe-21.png', hasVideo: false,
@@ -5768,7 +5768,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 618, title: 'Zöldtea Citrom Granita', slug: 'zoldtea-citrom-granita',
-      description: 'Matcha és citrom — frissítő zöld granita.',
+      description: 'Matcha és citrom — frissítő zöld granita. 45 perc a tényleges munka — a várakozás megéri. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott.',
       metaDescription: 'Matcha és citrom — frissítő zöld granita. — fagyi.com',
       category: 'Granita', difficulty: 'Könnyű', time: '45 perc', servings: 2,
       image: '/images/recipe-22.png', hasVideo: false,
@@ -5777,7 +5777,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 619, title: 'Görögdinnye Feta Granita', slug: 'gorogdinnye-feta-granita',
-      description: 'Görögdinnye granita feta morzsával — sós-édes görög.',
+      description: 'Görögdinnye granita feta morzsával — sós-édes görög. Némi konyhai tapasztalattal bátran belevághat bárki. Tálald pohárban, friss gyümölccsel vagy mentával díszítve.',
       metaDescription: 'Görögdinnye granita feta morzsával — sós-édes görög. — fagyi.com',
       category: 'Granita', difficulty: 'Közepes', time: '50 perc', servings: 4,
       image: '/images/recipe-23.png', hasVideo: false,
@@ -5786,7 +5786,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 620, title: 'Passiógyümölcs Granita', slug: 'passiogyumolcs-granita',
-      description: 'Passiógyümölcs leve fagyasztva — trópusi intenzív granita.',
+      description: 'Passiógyümölcs leve fagyasztva — trópusi intenzív granita. Időigényesebb recept, de a 60 perc munkafázis eredménye prémium minőségű desszert. Haladó recept, amellyel professzionális szintű desszertet varázsolhatsz az asztalra.',
       metaDescription: 'Passiógyümölcs leve fagyasztva — trópusi intenzív granita. — fagyi.com',
       category: 'Granita', difficulty: 'Haladó', time: '60 perc', servings: 4,
       image: '/images/recipe-24.png', hasVideo: false,
@@ -5795,7 +5795,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 621, title: 'Uborka Gin Granita', slug: 'uborka-gin-granita',
-      description: 'Uborka leve és gin — the most refreshing granita ever.',
+      description: 'Uborka leve és gin — the most refreshing granita ever. Egyszerű alaprecept, amivel bárki sikerrel készítheti el. Tálald pohárban, friss gyümölccsel vagy mentával díszítve.',
       metaDescription: 'Uborka leve és gin — the most refreshing granita ever. — fagyi.com',
       category: 'Granita', difficulty: 'Könnyű', time: '15 perc', servings: 6,
       image: '/images/recipe-25.png', hasVideo: false,
@@ -5804,7 +5804,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 622, title: 'Hibiszkusz Citrom Granita', slug: 'hibiszkusz-citrom-granita',
-      description: 'Hibiszkusz virág tea és citromlé — bíbor jégtöret.',
+      description: 'Hibiszkusz virág tea és citromlé — bíbor jégtöret. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni. Három hozzávalóból, fagylaltgép nélkül — egyszerűbb nem is lehetne.',
       metaDescription: 'Hibiszkusz virág tea és citromlé — bíbor jégtöret. — fagyi.com',
       category: 'Granita', difficulty: 'Közepes', time: '20 perc', servings: 6,
       image: '/images/recipe-26.png', hasVideo: false,
@@ -5813,7 +5813,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 623, title: 'Kókusz Lime Granita', slug: 'kokusz-lime-granita',
-      description: 'Kókuszvíz és lime — hidratáló trópusi granita.',
+      description: 'Kókuszvíz és lime — hidratáló trópusi granita. 25 perc a tényleges munka — a várakozás megéri. Haladó recept, amellyel professzionális szintű desszertet varázsolhatsz az asztalra.',
       metaDescription: 'Kókuszvíz és lime — hidratáló trópusi granita. — fagyi.com',
       category: 'Granita', difficulty: 'Haladó', time: '25 perc', servings: 8,
       image: '/images/recipe-27.png', hasVideo: false,
@@ -5822,7 +5822,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 624, title: 'Ananász Gyömbér Granita', slug: 'ananas-gyombér-granita',
-      description: 'Ananász és friss gyömbér — fűszeres trópusi granita.',
+      description: 'Ananász és friss gyömbér — fűszeres trópusi granita. Kb. 30 perc munkát igényel, a fagyasztás ideje nem számít bele. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető.',
       metaDescription: 'Ananász és friss gyömbér — fűszeres trópusi granita. — fagyi.com',
       category: 'Granita', difficulty: 'Könnyű', time: '30 perc', servings: 2,
       image: '/images/recipe-28.png', hasVideo: false,
@@ -5831,7 +5831,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 625, title: 'Vérnarancs Granita', slug: 'vernarancs-granita',
-      description: 'Szicíliai vérnarancs — a legikonikusabb szicíliai granita.',
+      description: 'Szicíliai vérnarancs — a legikonikusabb szicíliai granita. 35 perc a tényleges munka — a várakozás megéri. Otthon is elkészíthető, ha követed a lépéseket.',
       metaDescription: 'Szicíliai vérnarancs — a legikonikusabb szicíliai granita. — fagyi.com',
       category: 'Granita', difficulty: 'Közepes', time: '35 perc', servings: 4,
       image: '/images/recipe-29.png', hasVideo: false,
@@ -5840,7 +5840,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 626, title: 'Fekete Áfonya Granita', slug: 'fekete-afonya-granita',
-      description: 'Vadon szedett fekete áfonya granita — erdei jeges csemege.',
+      description: 'Vadon szedett fekete áfonya granita — erdei jeges csemege. 40 perc a tényleges munka — a várakozás megéri. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval.',
       metaDescription: 'Vadon szedett fekete áfonya granita — erdei jeges csemege. — fagyi.com',
       category: 'Granita', difficulty: 'Haladó', time: '40 perc', servings: 4,
       image: '/images/recipe-30.png', hasVideo: false,
@@ -5849,7 +5849,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 627, title: 'Belga Valrhona Csokoládé Fagylalt', slug: 'belga-valrhona-csokolade-fagylalt',
-      description: 'Valrhona Guanaja 70% étcsokoládé — a világ legprémiumabb csokifagylaltja.',
+      description: 'Valrhona Guanaja 70% étcsokoládé — a világ legprémiumabb csokifagylaltja. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott. Befektetés az élménybe: prémium hozzávalók, felejthetetlen íz.',
       metaDescription: 'Valrhona Guanaja 70% étcsokoládé — a világ legprémiumabb csokifagylaltja. — fagyi.com',
       category: 'Prémium', difficulty: 'Könnyű', time: '45 perc', servings: 6,
       image: '/images/recipe-31.png', hasVideo: false,
@@ -5858,7 +5858,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 628, title: 'Sáfrány Arany Fagylalt', slug: 'safrany-arany-fagylalt',
-      description: 'Valódi iráni sáfrány és ehető arany dekoráció — 24 karátos desszert.',
+      description: 'Valódi iráni sáfrány és ehető arany dekoráció — 24 karátos desszert. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni. Befektetés az élménybe: prémium hozzávalók, felejthetetlen íz.',
       metaDescription: 'Valódi iráni sáfrány és ehető arany dekoráció — 24 karátos desszert. — fagyi.com',
       category: 'Prémium', difficulty: 'Közepes', time: '50 perc', servings: 6,
       image: '/images/recipe-32.png', hasVideo: false,
@@ -5867,7 +5867,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 629, title: 'Fekete Szarvasgomba Fagylalt', slug: 'fekete-szarvasgomba-fagylalt',
-      description: 'Friss fekete szarvasgomba (truffe noire) vaníliás fagylaltba reszelve.',
+      description: 'Friss fekete szarvasgomba (truffe noire) vaníliás fagylaltba reszelve. Időigényesebb recept, de a 60 perc munkafázis eredménye prémium minőségű desszert. Igazi kihívás, de a vendégeid ámulatba ejtő fogás vár a végén.',
       metaDescription: 'Friss fekete szarvasgomba (truffe noire) vaníliás fagylaltba reszelve. — fagyi.com',
       category: 'Prémium', difficulty: 'Haladó', time: '60 perc', servings: 8,
       image: '/images/recipe-33.png', hasVideo: false,
@@ -5876,7 +5876,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 630, title: 'Kaviáros Fagylalt', slug: 'kaviaros-fagylalt',
-      description: 'Ossetra kaviár és natúr joghurt — sós-tejszínes párosítás.',
+      description: 'Ossetra kaviár és natúr joghurt — sós-tejszínes párosítás. 15 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Egyszerű alaprecept, amivel bárki sikerrel készítheti el.',
       metaDescription: 'Ossetra kaviár és natúr joghurt — sós-tejszínes párosítás. — fagyi.com',
       category: 'Prémium', difficulty: 'Könnyű', time: '15 perc', servings: 2,
       image: '/images/recipe-34.png', hasVideo: false,
@@ -5885,7 +5885,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 631, title: 'Cristal Pezsgős Fagylalt', slug: 'cristal-pezsgős-fagylalt',
-      description: 'Louis Roederer Cristal pezsgő alapú fagylalt — buborékos luxus.',
+      description: 'Louis Roederer Cristal pezsgő alapú fagylalt — buborékos luxus. Alig 20 perc alatt kész — az egyik leggyorsabb fagylalt recept. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni.',
       metaDescription: 'Louis Roederer Cristal pezsgő alapú fagylalt — buborékos luxus. — fagyi.com',
       category: 'Prémium', difficulty: 'Közepes', time: '20 perc', servings: 4,
       image: '/images/recipe-35.png', hasVideo: false,
@@ -5894,7 +5894,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 632, title: 'Tahini Black Garlic Fagylalt', slug: 'tahini-black-garlic-fagylalt',
-      description: 'Fekete fokhagyma és tahini — merész fine dining desszert.',
+      description: 'Fekete fokhagyma és tahini — merész fine dining desszert. 25 perc a tényleges munka — a várakozás megéri. Haladóknak ajánlott recept, amely igazán különleges desszertet eredményez.',
       metaDescription: 'Fekete fokhagyma és tahini — merész fine dining desszert. — fagyi.com',
       category: 'Prémium', difficulty: 'Haladó', time: '25 perc', servings: 4,
       image: '/images/recipe-36.png', hasVideo: false,
@@ -5903,7 +5903,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 633, title: 'Kobe Wagyu Karamell Fagylalt', slug: 'kobe-wagyu-karamell-fagylalt',
-      description: 'Wagyu marhafaggyúból készített karamell alap — japán luxus.',
+      description: 'Wagyu marhafaggyúból készített karamell alap — japán luxus. 30 perc a tényleges munka — a várakozás megéri. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá.',
       metaDescription: 'Wagyu marhafaggyúból készített karamell alap — japán luxus. — fagyi.com',
       category: 'Prémium', difficulty: 'Könnyű', time: '30 perc', servings: 6,
       image: '/images/recipe-37.png', hasVideo: false,
@@ -5912,7 +5912,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 634, title: 'Kékszarvasgomba Méz Fagylalt', slug: 'kekszarvasgomba-mez-fagylalt',
-      description: 'Kék szarvasgomba és Manuka méz — természetes prémium pár.',
+      description: 'Kék szarvasgomba és Manuka méz — természetes prémium pár. Kb. 35 perc munkát igényel, a fagyasztás ideje nem számít bele. Egy kis előkészítést igényel, de az eredmény minden percet megér.',
       metaDescription: 'Kék szarvasgomba és Manuka méz — természetes prémium pár. — fagyi.com',
       category: 'Prémium', difficulty: 'Közepes', time: '35 perc', servings: 6,
       image: '/images/recipe-38.png', hasVideo: false,
@@ -5921,7 +5921,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 635, title: 'Bourbon Vanília Tahiti Fagylalt', slug: 'bourbon-vanilia-tahiti-fagylalt',
-      description: 'Tahiti-i bourbon vanília — a világ legkomplexebb vanília fagylaltja.',
+      description: 'Tahiti-i bourbon vanília — a világ legkomplexebb vanília fagylaltja. Több lépésből áll, de a végeredmény cukrászdai minőségű. Vendégeid ámulatba fog ejteni — és te tudod, hogy saját kezeddel készítetted.',
       metaDescription: 'Tahiti-i bourbon vanília — a világ legkomplexebb vanília fagylaltja. — fagyi.com',
       category: 'Prémium', difficulty: 'Haladó', time: '40 perc', servings: 8,
       image: '/images/recipe-39.png', hasVideo: false,
@@ -5930,7 +5930,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 636, title: 'Japán Wagyu Zsíros Fagylalt', slug: 'japan-wagyu-zsieros-fagylalt',
-      description: 'A wagyu zsír tejszínes karamellel — umami-gazdagság fagylaltban.',
+      description: 'A wagyu zsír tejszínes karamellel — umami-gazdagság fagylaltban. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott. Prémium alapanyagokból, cukrászdai technikával — az otthoni luxus csúcsa.',
       metaDescription: 'A wagyu zsír tejszínes karamellel — umami-gazdagság fagylaltban. — fagyi.com',
       category: 'Prémium', difficulty: 'Könnyű', time: '45 perc', servings: 2,
       image: '/images/recipe-40.png', hasVideo: false,
@@ -5939,7 +5939,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 637, title: 'Manuka Méz Makadámiás Fagylalt', slug: 'manuka-mez-makadamias-fagylalt',
-      description: 'Manuka méz és makadámia dió — új-zélandi prémium pár.',
+      description: 'Manuka méz és makadámia dió — új-zélandi prémium pár. Egy kis előkészítést igényel, de az eredmény minden percet megér. Vendégeid ámulatba fog ejteni — és te tudod, hogy saját kezeddel készítetted.',
       metaDescription: 'Manuka méz és makadámia dió — új-zélandi prémium pár. — fagyi.com',
       category: 'Prémium', difficulty: 'Közepes', time: '50 perc', servings: 4,
       image: '/images/recipe-41.png', hasVideo: false,
@@ -5948,7 +5948,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 638, title: 'Bronte Pisztácia Prémium Fagylalt', slug: 'bronte-pisztacia-premium-fagylalt',
-      description: 'Szicíliai Bronte DOP minősítésű pisztácia — Olaszország büszkesége.',
+      description: 'Szicíliai Bronte DOP minősítésű pisztácia — Olaszország büszkesége. A 60 perc előkészítési idő után a türelem biztosan megtérül. Haladó recept, amellyel professzionális szintű desszertet varázsolhatsz az asztalra.',
       metaDescription: 'Szicíliai Bronte DOP minősítésű pisztácia — Olaszország büszkesége. — fagyi.com',
       category: 'Prémium', difficulty: 'Haladó', time: '60 perc', servings: 4,
       image: '/images/recipe-42.png', hasVideo: false,
@@ -5957,7 +5957,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 639, title: 'Grand Marnier Narancs Fagylalt', slug: 'grand-marnier-narancs-fagylalt',
-      description: 'Grand Marnier narancslikőr és friss vérnarancs — luxus felnőtt sorbet.',
+      description: 'Grand Marnier narancslikőr és friss vérnarancs — luxus felnőtt sorbet. 15 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Egyszerű alaprecept, amivel bárki sikerrel készítheti el.',
       metaDescription: 'Grand Marnier narancslikőr és friss vérnarancs — luxus felnőtt sorbet. — fagyi.com',
       category: 'Prémium', difficulty: 'Könnyű', time: '15 perc', servings: 6,
       image: '/images/recipe-43.png', hasVideo: false,
@@ -5966,7 +5966,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 640, title: 'Belga Pralinés Trüffel Fagylalt', slug: 'belga-pralines-truffel-fagylalt',
-      description: 'Belga pralinékrém és belga trüffel csokoládé rétegek.',
+      description: 'Belga pralinékrém és belga trüffel csokoládé rétegek. 20 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek.',
       metaDescription: 'Belga pralinékrém és belga trüffel csokoládé rétegek. — fagyi.com',
       category: 'Prémium', difficulty: 'Közepes', time: '20 perc', servings: 6,
       image: '/images/recipe-44.png', hasVideo: false,
@@ -5975,7 +5975,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 641, title: 'Hibiszkusz Champagne Fagylalt', slug: 'hibiszkusz-champagne-fagylalt',
-      description: 'Hibiszkusz virágból és pezsgőből infúziózott prémium sorbet.',
+      description: 'Hibiszkusz virágból és pezsgőből infúziózott prémium sorbet. 25 perc a tényleges munka — a várakozás megéri. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval.',
       metaDescription: 'Hibiszkusz virágból és pezsgőből infúziózott prémium sorbet. — fagyi.com',
       category: 'Prémium', difficulty: 'Haladó', time: '25 perc', servings: 8,
       image: '/images/recipe-45.png', hasVideo: false,
@@ -5984,7 +5984,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 642, title: 'Amaretto Mandula Fagylalt', slug: 'amaretto-mandula-fagylalt',
-      description: 'Disaronno amaretto és pirított mandula — olasz aperitif fagylalt.',
+      description: 'Disaronno amaretto és pirított mandula — olasz aperitif fagylalt. 30 perc a tényleges munka — a várakozás megéri. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod.',
       metaDescription: 'Disaronno amaretto és pirított mandula — olasz aperitif fagylalt. — fagyi.com',
       category: 'Alkoholos', difficulty: 'Könnyű', time: '30 perc', servings: 2,
       image: '/images/recipe-1.png', hasVideo: false,
@@ -5993,7 +5993,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 643, title: 'Baileys Irish Cream Fagylalt', slug: 'baileys-irish-cream-fagylalt',
-      description: 'Baileys ír kávélikőr és tejszín — krémes, alkoholos ír desszert.',
+      description: 'Baileys ír kávélikőr és tejszín — krémes, alkoholos ír desszert. A 35 perc munkafázis után a hűtő elvégzi a többit. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek.',
       metaDescription: 'Baileys ír kávélikőr és tejszín — krémes, alkoholos ír desszert. — fagyi.com',
       category: 'Alkoholos', difficulty: 'Közepes', time: '35 perc', servings: 4,
       image: '/images/recipe-2.png', hasVideo: false,
@@ -6002,7 +6002,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 644, title: 'Rum Kókusz Fagylalt', slug: 'rum-kokusz-fagylalt',
-      description: 'Jamaicai rum és kókusz — karibi strandon álszokatlan.',
+      description: 'Jamaicai rum és kókusz — karibi strandon álszokatlan. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval. Kizárólag 18 éven felülieknek ajánlott — de annál inkább!',
       metaDescription: 'Jamaicai rum és kókusz — karibi strandon álszokatlan. — fagyi.com',
       category: 'Alkoholos', difficulty: 'Haladó', time: '40 perc', servings: 4,
       image: '/images/recipe-3.png', hasVideo: false,
@@ -6011,7 +6011,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 645, title: 'Whisky Karamell Fagylalt', slug: 'whisky-karamell-fagylalt',
-      description: 'Single malt whisky és barna cukor karamell — skót desszert.',
+      description: 'Single malt whisky és barna cukor karamell — skót desszert. Egyszerű alaprecept, amivel bárki sikerrel készítheti el. Felnőtt desszert vacsorák utánra: elegáns, komplex, meglepő.',
       metaDescription: 'Single malt whisky és barna cukor karamell — skót desszert. — fagyi.com',
       category: 'Alkoholos', difficulty: 'Könnyű', time: '45 perc', servings: 6,
       image: '/images/recipe-4.png', hasVideo: false,
@@ -6020,7 +6020,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 646, title: 'Cognac Meggy Fagylalt', slug: 'cognac-meggy-fagylalt',
-      description: 'Cognac és Morello meggy — klasszikus francia párpáros.',
+      description: 'Cognac és Morello meggy — klasszikus francia párpáros. Időigényesebb recept, de a 50 perc munkafázis eredménye prémium minőségű desszert. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek.',
       metaDescription: 'Cognac és Morello meggy — klasszikus francia párpáros. — fagyi.com',
       category: 'Alkoholos', difficulty: 'Közepes', time: '50 perc', servings: 6,
       image: '/images/recipe-5.png', hasVideo: false,
@@ -6029,7 +6029,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 647, title: 'Prosecco Eper Fagylalt', slug: 'prosecco-eper-fagylalt',
-      description: 'Prosecco olasz pezsgő és friss eper — buborékos nyári élmény.',
+      description: 'Prosecco olasz pezsgő és friss eper — buborékos nyári élmény. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval. Kizárólag 18 éven felülieknek ajánlott — de annál inkább!',
       metaDescription: 'Prosecco olasz pezsgő és friss eper — buborékos nyári élmény. — fagyi.com',
       category: 'Alkoholos', difficulty: 'Haladó', time: '60 perc', servings: 8,
       image: '/images/recipe-6.png', hasVideo: false,
@@ -6038,7 +6038,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 648, title: 'Vodka Lime Sorbet', slug: 'vodka-lime-sorbet',
-      description: 'Vodka és lime — Moscow Mule desszert formájában.',
+      description: 'Vodka és lime — Moscow Mule desszert formájában. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá. Az alkohol nem csak ízesít, hanem a textúrát is lágyabbá teszi.',
       metaDescription: 'Vodka és lime — Moscow Mule desszert formájában. — fagyi.com',
       category: 'Alkoholos', difficulty: 'Könnyű', time: '15 perc', servings: 2,
       image: '/images/recipe-7.png', hasVideo: false,
@@ -6047,7 +6047,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 649, title: 'Kahlua Espresso Fagylalt', slug: 'kahlua-espresso-fagylalt',
-      description: 'Kahlúa kávélikőr és erős espresso — koffein-alkohol duett.',
+      description: 'Kahlúa kávélikőr és erős espresso — koffein-alkohol duett. 20 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni.',
       metaDescription: 'Kahlúa kávélikőr és erős espresso — koffein-alkohol duett. — fagyi.com',
       category: 'Alkoholos', difficulty: 'Közepes', time: '20 perc', servings: 4,
       image: '/images/recipe-8.png', hasVideo: false,
@@ -6056,7 +6056,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 650, title: 'Raspberry Chambord Sorbet', slug: 'raspberry-chambord-sorbet',
-      description: 'Chambord málna likőr és friss málna — franciás lila sorbet.',
+      description: 'Chambord málna likőr és friss málna — franciás lila sorbet. Haladó recept, amellyel professzionális szintű desszertet varázsolhatsz az asztalra. Felnőtt desszert vacsorák utánra: elegáns, komplex, meglepő.',
       metaDescription: 'Chambord málna likőr és friss málna — franciás lila sorbet. — fagyi.com',
       category: 'Alkoholos', difficulty: 'Haladó', time: '25 perc', servings: 4,
       image: '/images/recipe-9.png', hasVideo: false,
@@ -6065,7 +6065,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 651, title: 'Tequila Lime Margarita Sorbet', slug: 'tequila-lime-margarita-sorbet',
-      description: 'Tequila, lime és triple sec — a margarita koktél sorbetként.',
+      description: 'Tequila, lime és triple sec — a margarita koktél sorbetként. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető. Felnőtt desszert vacsorák utánra: elegáns, komplex, meglepő.',
       metaDescription: 'Tequila, lime és triple sec — a margarita koktél sorbetként. — fagyi.com',
       category: 'Alkoholos', difficulty: 'Könnyű', time: '30 perc', servings: 6,
       image: '/images/recipe-10.png', hasVideo: false,
@@ -6074,7 +6074,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 652, title: 'Limoncello Citrom Sorbet', slug: 'limoncello-citrom-sorbet',
-      description: 'Limoncello és amalfi citrom — a parti sorbet sorbetje.',
+      description: 'Limoncello és amalfi citrom — a parti sorbet sorbetje. Kb. 35 perc munkát igényel, a fagyasztás ideje nem számít bele. Egy kis előkészítést igényel, de az eredmény minden percet megér.',
       metaDescription: 'Limoncello és amalfi citrom — a parti sorbet sorbetje. — fagyi.com',
       category: 'Alkoholos', difficulty: 'Közepes', time: '35 perc', servings: 6,
       image: '/images/recipe-11.png', hasVideo: false,
@@ -6083,7 +6083,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 653, title: 'Pálinkás Cseresznye Fagylalt', slug: 'pálinkás-cseresznye-fagylalt',
-      description: 'Magyar cseresznyepálinka és friss cseresznye — hazai prémium.',
+      description: 'Magyar cseresznyepálinka és friss cseresznye — hazai prémium. Igazi kihívás, de a vendégeid ámulatba ejtő fogás vár a végén. Felnőtt desszert vacsorák utánra: elegáns, komplex, meglepő.',
       metaDescription: 'Magyar cseresznyepálinka és friss cseresznye — hazai prémium. — fagyi.com',
       category: 'Alkoholos', difficulty: 'Haladó', time: '40 perc', servings: 8,
       image: '/images/recipe-12.png', hasVideo: false,
@@ -6092,7 +6092,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 654, title: 'Tokaji Aszú Fagylalt', slug: 'tokaji-aszu-fagylalt',
-      description: 'Tokaji Aszú bor és sárgabarack — a világ legjobb borának fagylaltja.',
+      description: 'Tokaji Aszú bor és sárgabarack — a világ legjobb borának fagylaltja. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető. Felnőtt desszert vacsorák utánra: elegáns, komplex, meglepő.',
       metaDescription: 'Tokaji Aszú bor és sárgabarack — a világ legjobb borának fagylaltja. — fagyi.com',
       category: 'Alkoholos', difficulty: 'Könnyű', time: '45 perc', servings: 2,
       image: '/images/recipe-13.png', hasVideo: false,
@@ -6101,7 +6101,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 655, title: 'Elderflower Gin Sorbet', slug: 'elderflower-gin-sorbet',
-      description: 'St. Germain bodza likőr és gin — virágos, britek kedvenc sorbetje.',
+      description: 'St. Germain bodza likőr és gin — virágos, britek kedvenc sorbetje. A 50 perc előkészítési idő után a türelem biztosan megtérül. Otthon is elkészíthető, ha követed a lépéseket.',
       metaDescription: 'St. Germain bodza likőr és gin — virágos, britek kedvenc sorbetje. — fagyi.com',
       category: 'Alkoholos', difficulty: 'Közepes', time: '50 perc', servings: 4,
       image: '/images/recipe-14.png', hasVideo: false,
@@ -6110,7 +6110,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 656, title: 'Vin Santo Gesztenye Fagylalt', slug: 'vin-santo-gesztenye-fagylalt',
-      description: 'Toszkán vin santo édes bor és gesztenye — olasz őszi luxus.',
+      description: 'Toszkán vin santo édes bor és gesztenye — olasz őszi luxus. A 60 perc előkészítési idő után a türelem biztosan megtérül. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval.',
       metaDescription: 'Toszkán vin santo édes bor és gesztenye — olasz őszi luxus. — fagyi.com',
       category: 'Alkoholos', difficulty: 'Haladó', time: '60 perc', servings: 4,
       image: '/images/recipe-15.png', hasVideo: false,
@@ -6119,7 +6119,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 657, title: 'Szén Fekete Fagylalt', slug: 'szen-fekete-fagylalt',
-      description: 'Aktív szén (charcoal) és kókusz — trendipohár fekete fagylalt.',
+      description: 'Aktív szén (charcoal) és kókusz — trendipohár fekete fagylalt. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető. Merész ízpárosítás, ami először meglephet, majd rabul ejt.',
       metaDescription: 'Aktív szén (charcoal) és kókusz — trendipohár fekete fagylalt. — fagyi.com',
       category: 'Különleges', difficulty: 'Könnyű', time: '15 perc', servings: 6,
       image: '/images/recipe-16.png', hasVideo: false,
@@ -6128,7 +6128,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 658, title: 'Kéknyelű Boros Fagylalt', slug: 'keknyelű-boros-fagylalt',
-      description: 'Magyar Kéknyelű bor és kék szőlő — borász ihletésű fagylalt.',
+      description: 'Magyar Kéknyelű bor és kék szőlő — borász ihletésű fagylalt. Egy kis előkészítést igényel, de az eredmény minden percet megér. A megszokottól eltérő, de annál izgalmasabb — érdemes kipróbálni.',
       metaDescription: 'Magyar Kéknyelű bor és kék szőlő — borász ihletésű fagylalt. — fagyi.com',
       category: 'Különleges', difficulty: 'Közepes', time: '20 perc', servings: 6,
       image: '/images/recipe-17.png', hasVideo: false,
@@ -6137,7 +6137,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 659, title: 'Kulfi Indiai Fagylalt', slug: 'kulfi-indiai-fagylalt',
-      description: 'Sűrített tej, pisztácia és kardamom — az indiai pálcikás fagylalt.',
+      description: 'Sűrített tej, pisztácia és kardamom — az indiai pálcikás fagylalt. Haladóknak ajánlott recept, amely igazán különleges desszertet eredményez. A megszokottól eltérő, de annál izgalmasabb — érdemes kipróbálni.',
       metaDescription: 'Sűrített tej, pisztácia és kardamom — az indiai pálcikás fagylalt. — fagyi.com',
       category: 'Különleges', difficulty: 'Haladó', time: '25 perc', servings: 8,
       image: '/images/recipe-18.png', hasVideo: false,
@@ -6146,7 +6146,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 660, title: 'Mochi Fagylalt', slug: 'mochi-fagylalt',
-      description: 'Rizs mochi burokba zárt matcha fagylalt — japán street food.',
+      description: 'Rizs mochi burokba zárt matcha fagylalt — japán street food. Kb. 30 perc munkát igényel, a fagyasztás ideje nem számít bele. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod.',
       metaDescription: 'Rizs mochi burokba zárt matcha fagylalt — japán street food. — fagyi.com',
       category: 'Különleges', difficulty: 'Könnyű', time: '30 perc', servings: 2,
       image: '/images/recipe-19.png', hasVideo: false,
@@ -6155,7 +6155,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 661, title: 'Soft Serve Twist', slug: 'soft-serve-twist',
-      description: 'Krémes soft serve gép szimulált — csokoládé és vaníliás csavart.',
+      description: 'Krémes soft serve gép szimulált — csokoládé és vaníliás csavart. A 35 perc munkafázis után a hűtő elvégzi a többit. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek.',
       metaDescription: 'Krémes soft serve gép szimulált — csokoládé és vaníliás csavart. — fagyi.com',
       category: 'Különleges', difficulty: 'Közepes', time: '35 perc', servings: 4,
       image: '/images/recipe-20.png', hasVideo: false,
@@ -6164,7 +6164,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 662, title: 'Halo-Halo Fagylalt', slug: 'halo-halo-fagylalt',
-      description: 'Filippin halo-halo inspiráció: ube, jelly, leche flan mix.',
+      description: 'Filippin halo-halo inspiráció: ube, jelly, leche flan mix. 40 perc a tényleges munka — a várakozás megéri. Több lépésből áll, de a végeredmény cukrászdai minőségű.',
       metaDescription: 'Filippin halo-halo inspiráció: ube, jelly, leche flan mix. — fagyi.com',
       category: 'Különleges', difficulty: 'Haladó', time: '40 perc', servings: 4,
       image: '/images/recipe-21.png', hasVideo: false,
@@ -6173,7 +6173,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 663, title: 'Ube Yam Fagylalt', slug: 'ube-yam-fagylalt',
-      description: 'Lila jam és kókusz — filippin lila ube fagylalt.',
+      description: 'Lila jam és kókusz — filippin lila ube fagylalt. A 45 perc munkafázis után a hűtő elvégzi a többit. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető.',
       metaDescription: 'Lila jam és kókusz — filippin lila ube fagylalt. — fagyi.com',
       category: 'Különleges', difficulty: 'Könnyű', time: '45 perc', servings: 6,
       image: '/images/recipe-22.png', hasVideo: false,
@@ -6182,7 +6182,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 664, title: 'Dondurma Nyújtható Fagylalt', slug: 'dondurma-nyujthato-fagylalt',
-      description: 'Török dondurma — masztika és salep — nyújtható, ragacsos fagylalt.',
+      description: 'Török dondurma — masztika és salep — nyújtható, ragacsos fagylalt. Időigényesebb recept, de a 50 perc munkafázis eredménye prémium minőségű desszert. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek.',
       metaDescription: 'Török dondurma — masztika és salep — nyújtható, ragacsos fagylalt. — fagyi.com',
       category: 'Különleges', difficulty: 'Közepes', time: '50 perc', servings: 6,
       image: '/images/recipe-23.png', hasVideo: false,
@@ -6191,7 +6191,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 665, title: 'Paletas Mexikói Pálcika', slug: 'paletas-mexikoi-palcika',
-      description: 'Mexikói paleta — mangó-chili, tamarind és kókusz pálcikán.',
+      description: 'Mexikói paleta — mangó-chili, tamarind és kókusz pálcikán. Időigényesebb recept, de a 60 perc munkafázis eredménye prémium minőségű desszert. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval.',
       metaDescription: 'Mexikói paleta — mangó-chili, tamarind és kókusz pálcikán. — fagyi.com',
       category: 'Különleges', difficulty: 'Haladó', time: '60 perc', servings: 8,
       image: '/images/recipe-24.png', hasVideo: false,
@@ -6200,7 +6200,7 @@ export const recipes: Recipe[] = [
     },
   {
       id: 666, title: 'Bingsu Koreai Jégdesszert', slug: 'bingsu-koreai-jegdesszert',
-      description: 'Koreai borotvált jégdesszert piros babpasztával és gyümölcsökkel.',
+      description: 'Koreai borotvált jégdesszert piros babpasztával és gyümölcsökkel. 15 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Egyszerű alaprecept, amivel bárki sikerrel készítheti el.',
       metaDescription: 'Koreai borotvált jégdesszert piros babpasztával és gyümölcsökkel. — fagyi.com',
       category: 'Különleges', difficulty: 'Könnyű', time: '15 perc', servings: 2,
       image: '/images/recipe-25.png', hasVideo: false,
@@ -6209,7 +6209,7 @@ export const recipes: Recipe[] = [
     },
   {
     id: 667, title: 'Háromszoros Vaníliás Fagylalt', slug: 'haromszoros-vanilias-fagylalt',
-    description: 'Bourbon, tahitian és madagaszkári vanília hármasával készült intenzív vaníliás fagylalt.',
+    description: 'Bourbon, tahitian és madagaszkári vanília hármasával készült intenzív vaníliás fagylalt. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető. Bármilyen alkalomra — születésnaptól a hétköznapi édességig — passzol.',
     metaDescription: 'Bourbon, tahitian és madagaszkári vanília hármasával készült intenzív vaníliás fagylalt. — fagyi.com',
     category: 'Klasszikus Fagylalt', difficulty: 'Könnyű', time: '10 perc', servings: 2,
     image: '/images/recipe-37.png', hasVideo: false,
@@ -6218,7 +6218,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 668, title: 'Friss Tejszínes Tejfagylalt', slug: 'friss-tejszines-tejfagylalt',
-    description: 'Házi tejből és friss tejszínből készült egyszerű, de fenséges tejfagylalt.',
+    description: 'Házi tejből és friss tejszínből készült egyszerű, de fenséges tejfagylalt. Kb. 30 perc munkát igényel, a fagyasztás ideje nem számít bele. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek.',
     metaDescription: 'Házi tejből és friss tejszínből készült egyszerű, de fenséges tejfagylalt. — fagyi.com',
     category: 'Klasszikus Fagylalt', difficulty: 'Közepes', time: '30 perc', servings: 4,
     image: '/images/recipe-38.png', hasVideo: false,
@@ -6227,7 +6227,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 669, title: 'Barnított Vajas Fagylalt', slug: 'barnitott-vajas-fagylalt',
-    description: 'Barnított vaj gazdag, diós aromája teszi egyedülállóvá ezt a klasszikus fagyit.',
+    description: 'Barnított vaj gazdag, diós aromája teszi egyedülállóvá ezt a klasszikus fagyit. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá. Az egész família kedvence lesz az első kóstolótól.',
     metaDescription: 'Barnított vaj gazdag, diós aromája teszi egyedülállóvá ezt a klasszikus fagyit. — fagyi.com',
     category: 'Klasszikus Fagylalt', difficulty: 'Könnyű', time: '20 perc', servings: 4,
     image: '/images/recipe-39.png', hasVideo: false,
@@ -6236,7 +6236,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 670, title: 'Köményes Tej Fagylalt', slug: 'komenyes-tej-fagylalt',
-    description: 'Indiai ihletésű, köménnyel aromásított tejfagylalt — egzotikusan érdekes.',
+    description: 'Indiai ihletésű, köménnyel aromásított tejfagylalt — egzotikusan érdekes. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval. Tökéletes minden évszakban, de különösen nyáron ellenállhatatlan.',
     metaDescription: 'Indiai ihletésű, köménnyel aromásított tejfagylalt — egzotikusan érdekes. — fagyi.com',
     category: 'Klasszikus Fagylalt', difficulty: 'Haladó', time: '40 perc', servings: 6,
     image: '/images/recipe-40.png', hasVideo: false,
@@ -6245,7 +6245,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 671, title: 'Friss Tejszínes Meggy Fagylalt', slug: 'friss-tejszines-meggy-fagylalt',
-    description: 'Savanykás meggy és gazdag tejszín tökéletes ellentéte egy kanálban.',
+    description: 'Savanykás meggy és gazdag tejszín tökéletes ellentéte egy kanálban. 15 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod.',
     metaDescription: 'Savanykás meggy és gazdag tejszín tökéletes ellentéte egy kanálban. — fagyi.com',
     category: 'Klasszikus Fagylalt', difficulty: 'Könnyű', time: '15 perc', servings: 6,
     image: '/images/recipe-41.png', hasVideo: false,
@@ -6254,7 +6254,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 672, title: 'Vaníliás Mézgombóc', slug: 'vanilias-mezgomboc',
-    description: 'Akácmézzel édesített vaníliás fagylalt — természetesebb és mélyebb ízvilág.',
+    description: 'Akácmézzel édesített vaníliás fagylalt — természetesebb és mélyebb ízvilág. 35 perc a tényleges munka — a várakozás megéri. Némi konyhai tapasztalattal bátran belevághat bárki.',
     metaDescription: 'Akácmézzel édesített vaníliás fagylalt — természetesebb és mélyebb ízvilág. — fagyi.com',
     category: 'Klasszikus Fagylalt', difficulty: 'Közepes', time: '35 perc', servings: 8,
     image: '/images/recipe-42.png', hasVideo: true,
@@ -6263,7 +6263,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 673, title: 'Tejszínes Mályvacukor Fagylalt', slug: 'tejszines-malyvacukor-fagylalt',
-    description: 'Olvadékony mályvacukrokkal márványozott krémes vaníliás alap.',
+    description: 'Olvadékony mályvacukrokkal márványozott krémes vaníliás alap. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá. Az egész família kedvence lesz az első kóstolótól.',
     metaDescription: 'Olvadékony mályvacukrokkal márványozott krémes vaníliás alap. — fagyi.com',
     category: 'Klasszikus Fagylalt', difficulty: 'Könnyű', time: '10 perc', servings: 2,
     image: '/images/recipe-43.png', hasVideo: false,
@@ -6272,7 +6272,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 674, title: 'Klasszikus Mentol Fagylalt', slug: 'klasszikus-mentol-fagylalt',
-    description: 'Friss borsmenta levelekkel ízesített, felüdítő zöld fagylalt.',
+    description: 'Friss borsmenta levelekkel ízesített, felüdítő zöld fagylalt. Haladóknak ajánlott recept, amely igazán különleges desszertet eredményez. Az egész família kedvence lesz az első kóstolótól.',
     metaDescription: 'Friss borsmenta levelekkel ízesített, felüdítő zöld fagylalt. — fagyi.com',
     category: 'Klasszikus Fagylalt', difficulty: 'Haladó', time: '45 perc', servings: 4,
     image: '/images/recipe-44.png', hasVideo: false,
@@ -6281,7 +6281,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 675, title: 'Tejszínes Cikória Fagylalt', slug: 'tejszines-cikoria-fagylalt',
-    description: 'Kávészerű, enyhén kesernyés cikória ízzel dúsított tejszínes fagylalt.',
+    description: 'Kávészerű, enyhén kesernyés cikória ízzel dúsított tejszínes fagylalt. 20 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod.',
     metaDescription: 'Kávészerű, enyhén kesernyés cikória ízzel dúsított tejszínes fagylalt. — fagyi.com',
     category: 'Klasszikus Fagylalt', difficulty: 'Könnyű', time: '20 perc', servings: 4,
     image: '/images/recipe-45.png', hasVideo: false,
@@ -6290,7 +6290,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 676, title: 'Régi Receptes Tejfagyi', slug: 'regi-receptes-tejfagyi',
-    description: 'Nagymamától örökölt recept alapján, friss tehéntejből és tojásból.',
+    description: 'Nagymamától örökölt recept alapján, friss tehéntejből és tojásból. Kb. 25 perc munkát igényel, a fagyasztás ideje nem számít bele. Otthon is elkészíthető, ha követed a lépéseket.',
     metaDescription: 'Nagymamától örökölt recept alapján, friss tehéntejből és tojásból. — fagyi.com',
     category: 'Klasszikus Fagylalt', difficulty: 'Közepes', time: '25 perc', servings: 6,
     image: '/images/recipe-1.png', hasVideo: false,
@@ -6299,7 +6299,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 677, title: 'Tejszínes Bodza Fagylalt', slug: 'tejszines-bodza-fagylalt',
-    description: 'Bodzavirág esszenciával illatosított, tavaszi hangulatú klasszikus fagylalt.',
+    description: 'Bodzavirág esszenciával illatosított, tavaszi hangulatú klasszikus fagylalt. Egyszerű alaprecept, amivel bárki sikerrel készítheti el. Bármilyen alkalomra — születésnaptól a hétköznapi édességig — passzol.',
     metaDescription: 'Bodzavirág esszenciával illatosított, tavaszi hangulatú klasszikus fagylalt. — fagyi.com',
     category: 'Klasszikus Fagylalt', difficulty: 'Könnyű', time: '15 perc', servings: 6,
     image: '/images/recipe-2.png', hasVideo: false,
@@ -6308,7 +6308,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 678, title: 'Vaníliás Habcsók Fagylalt', slug: 'vanilias-habcsok-fagylalt',
-    description: 'Ropogós habcsókdarabokkal teli krémes vaníliás fagylalt — textúra és íz.',
+    description: 'Ropogós habcsókdarabokkal teli krémes vaníliás fagylalt — textúra és íz. Haladó recept, amellyel professzionális szintű desszertet varázsolhatsz az asztalra. Tökéletes minden évszakban, de különösen nyáron ellenállhatatlan.',
     metaDescription: 'Ropogós habcsókdarabokkal teli krémes vaníliás fagylalt — textúra és íz. — fagyi.com',
     category: 'Klasszikus Fagylalt', difficulty: 'Haladó', time: '60 perc', servings: 8,
     image: '/images/recipe-3.png', hasVideo: false,
@@ -6317,7 +6317,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 679, title: 'Sós Tejszínes Fagylalt', slug: 'sos-tejszines-fagylalt',
-    description: 'Kicsit sós, kicsit édes — a Maldon tengeri só emeli ki a tejszín ízét.',
+    description: 'Kicsit sós, kicsit édes — a Maldon tengeri só emeli ki a tejszín ízét. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott. Az egész família kedvence lesz az első kóstolótól.',
     metaDescription: 'Kicsit sós, kicsit édes — a Maldon tengeri só emeli ki a tejszín ízét. — fagyi.com',
     category: 'Klasszikus Fagylalt', difficulty: 'Könnyű', time: '10 perc', servings: 2,
     image: '/images/recipe-4.png', hasVideo: true,
@@ -6326,7 +6326,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 680, title: 'Vaníliás Narancs Fagylalt', slug: 'vanilias-narancs-fagylalt',
-    description: 'Friss narancshéj reszeléke emeli magasabb szintre a klasszikus vaníliás alapot.',
+    description: 'Friss narancshéj reszeléke emeli magasabb szintre a klasszikus vaníliás alapot. 30 perc a tényleges munka — a várakozás megéri. Némi konyhai tapasztalattal bátran belevághat bárki.',
     metaDescription: 'Friss narancshéj reszeléke emeli magasabb szintre a klasszikus vaníliás alapot. — fagyi.com',
     category: 'Klasszikus Fagylalt', difficulty: 'Közepes', time: '30 perc', servings: 4,
     image: '/images/recipe-5.png', hasVideo: false,
@@ -6335,7 +6335,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 681, title: 'Levendulás Tejfagylalt', slug: 'levendulas-tejfagylalt',
-    description: 'Provence-i levendula virágokkal aromásított, lilás árnyalatú elegáns fagylalt.',
+    description: 'Provence-i levendula virágokkal aromásított, lilás árnyalatú elegáns fagylalt. 20 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott.',
     metaDescription: 'Provence-i levendula virágokkal aromásított, lilás árnyalatú elegáns fagylalt. — fagyi.com',
     category: 'Klasszikus Fagylalt', difficulty: 'Könnyű', time: '20 perc', servings: 4,
     image: '/images/recipe-6.png', hasVideo: false,
@@ -6344,7 +6344,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 682, title: 'Tejszínes Fahéjas Fagylalt', slug: 'tejszines-fahejas-fagylalt',
-    description: 'Ceylon fahéjjal ízesített, melegen fűszeres téli hangulatú tejfagylalt.',
+    description: 'Ceylon fahéjjal ízesített, melegen fűszeres téli hangulatú tejfagylalt. A 40 perc munkafázis után a hűtő elvégzi a többit. Haladó recept, amellyel professzionális szintű desszertet varázsolhatsz az asztalra.',
     metaDescription: 'Ceylon fahéjjal ízesített, melegen fűszeres téli hangulatú tejfagylalt. — fagyi.com',
     category: 'Klasszikus Fagylalt', difficulty: 'Haladó', time: '40 perc', servings: 6,
     image: '/images/recipe-7.png', hasVideo: false,
@@ -6353,7 +6353,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 683, title: 'Klasszikus Mogyorós Fagylalt', slug: 'klasszikus-mogyoros-fagylalt',
-    description: 'Frissen pörkölt törökmogyoróval készült, gazdag és krémes osztikus fagylalt.',
+    description: 'Frissen pörkölt törökmogyoróval készült, gazdag és krémes osztikus fagylalt. Alig 15 perc alatt kész — az egyik leggyorsabb fagylalt recept. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott.',
     metaDescription: 'Frissen pörkölt törökmogyoróval készült, gazdag és krémes osztikus fagylalt. — fagyi.com',
     category: 'Klasszikus Fagylalt', difficulty: 'Könnyű', time: '15 perc', servings: 6,
     image: '/images/recipe-8.png', hasVideo: false,
@@ -6362,7 +6362,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 684, title: 'Tejszínes Kakaós Márványos Fagylalt', slug: 'tejszines-kakaos-marvanyos-fagylalt',
-    description: 'Kakaós és vaníliás csíkokkal márványozott kétszínű krémes fagylalt.',
+    description: 'Kakaós és vaníliás csíkokkal márványozott kétszínű krémes fagylalt. A 35 perc munkafázis után a hűtő elvégzi a többit. Némi konyhai tapasztalattal bátran belevághat bárki.',
     metaDescription: 'Kakaós és vaníliás csíkokkal márványozott kétszínű krémes fagylalt. — fagyi.com',
     category: 'Klasszikus Fagylalt', difficulty: 'Közepes', time: '35 perc', servings: 8,
     image: '/images/recipe-9.png', hasVideo: false,
@@ -6371,7 +6371,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 685, title: 'Vajkaramelles Tofee Fagylalt', slug: 'vajkaramelles-tofee-fagylalt',
-    description: 'Vajkaramellas ripacs darabokkal teli krémes barna cukor fagylalt.',
+    description: 'Vajkaramellas ripacs darabokkal teli krémes barna cukor fagylalt. 10 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Egyszerű alaprecept, amivel bárki sikerrel készítheti el.',
     metaDescription: 'Vajkaramellas ripacs darabokkal teli krémes barna cukor fagylalt. — fagyi.com',
     category: 'Klasszikus Fagylalt', difficulty: 'Könnyű', time: '10 perc', servings: 2,
     image: '/images/recipe-10.png', hasVideo: false,
@@ -6380,7 +6380,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 686, title: 'Szicíliai Mandulás Gelato', slug: 'sziciliai-mandulas-gelato',
-    description: 'Szicíliai fehér mandulából készült hagyományos olasz mandulás gelato.',
+    description: 'Szicíliai fehér mandulából készült hagyományos olasz mandulás gelato. 25 perc a tényleges munka — a várakozás megéri. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek.',
     metaDescription: 'Szicíliai fehér mandulából készült hagyományos olasz mandulás gelato. — fagyi.com',
     category: 'Gelato', difficulty: 'Közepes', time: '25 perc', servings: 2,
     image: '/images/recipe-11.png', hasVideo: true,
@@ -6389,7 +6389,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 687, title: 'Torinói Csokoládé Gelato', slug: 'torinoi-csokolade-gelato',
-    description: 'Piemonti gianduja csokoládéval készült gazdag, sima torinói különlegesség.',
+    description: 'Piemonti gianduja csokoládéval készült gazdag, sima torinói különlegesség. 30 perc a tényleges munka — a várakozás megéri. Némi konyhai tapasztalattal bátran belevághat bárki.',
     metaDescription: 'Piemonti gianduja csokoládéval készült gazdag, sima torinói különlegesség. — fagyi.com',
     category: 'Gelato', difficulty: 'Közepes', time: '30 perc', servings: 4,
     image: '/images/recipe-12.png', hasVideo: false,
@@ -6398,7 +6398,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 688, title: 'Friss Borsós Menta Gelato', slug: 'friss-borsos-menta-gelato',
-    description: 'Friss kerti mentából készült élénkzöld, hűsítő olasz fagylalt.',
+    description: 'Friss kerti mentából készült élénkzöld, hűsítő olasz fagylalt. Alig 20 perc alatt kész — az egyik leggyorsabb fagylalt recept. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető.',
     metaDescription: 'Friss kerti mentából készült élénkzöld, hűsítő olasz fagylalt. — fagyi.com',
     category: 'Gelato', difficulty: 'Könnyű', time: '20 perc', servings: 4,
     image: '/images/recipe-13.png', hasVideo: false,
@@ -6407,7 +6407,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 689, title: 'Sáfránykrémes Gelato', slug: 'safranykremes-gelato',
-    description: 'Iráni sáfránnyal aranyra festett, keleti hangulatú prémium gelato.',
+    description: 'Iráni sáfránnyal aranyra festett, keleti hangulatú prémium gelato. Haladó recept, amellyel professzionális szintű desszertet varázsolhatsz az asztalra. Az olasz gelato titka a kevesebb levegő és a több íz — ez a recept is ezt adja.',
     metaDescription: 'Iráni sáfránnyal aranyra festett, keleti hangulatú prémium gelato. — fagyi.com',
     category: 'Gelato', difficulty: 'Haladó', time: '40 perc', servings: 6,
     image: '/images/recipe-14.png', hasVideo: false,
@@ -6416,7 +6416,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 690, title: 'Pompás Pisztáciai Gelato', slug: 'pompas-pisztaciai-gelato',
-    description: 'Szicíliai Bronte pisztáciából készült, mélyzöld és krémes gelato.',
+    description: 'Szicíliai Bronte pisztáciából készült, mélyzöld és krémes gelato. Kb. 30 perc munkát igényel, a fagyasztás ideje nem számít bele. Otthon is elkészíthető, ha követed a lépéseket.',
     metaDescription: 'Szicíliai Bronte pisztáciából készült, mélyzöld és krémes gelato. — fagyi.com',
     category: 'Gelato', difficulty: 'Közepes', time: '30 perc', servings: 6,
     image: '/images/recipe-15.png', hasVideo: false,
@@ -6425,7 +6425,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 691, title: 'Toszkán Ricciarelli Gelato', slug: 'toszkan-ricciarelli-gelato',
-    description: 'Toszkánai mandulás sütivel ízesített, édes mandulatejszínes gelato.',
+    description: 'Toszkánai mandulás sütivel ízesített, édes mandulatejszínes gelato. Egy kis előkészítést igényel, de az eredmény minden percet megér. Olasz technikával, otthoni hozzávalókkal — vacsoravendégek kedvence lesz.',
     metaDescription: 'Toszkánai mandulás sütivel ízesített, édes mandulatejszínes gelato. — fagyi.com',
     category: 'Gelato', difficulty: 'Közepes', time: '35 perc', servings: 8,
     image: '/images/recipe-16.png', hasVideo: false,
@@ -6434,7 +6434,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 692, title: 'Gesztenyes Marron Glacé Gelato', slug: 'gesztenyes-marron-glace-gelato',
-    description: 'Kandírozott gesztenyével ízesített őszi hangulatú sűrű gelato.',
+    description: 'Kandírozott gesztenyével ízesített őszi hangulatú sűrű gelato. Alig 10 perc alatt kész — az egyik leggyorsabb fagylalt recept. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod.',
     metaDescription: 'Kandírozott gesztenyével ízesített őszi hangulatú sűrű gelato. — fagyi.com',
     category: 'Gelato', difficulty: 'Könnyű', time: '10 perc', servings: 2,
     image: '/images/recipe-17.png', hasVideo: false,
@@ -6443,7 +6443,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 693, title: 'Citromos Limoncelló Gelato', slug: 'citromos-limoncello-gelato',
-    description: 'Szicíliai citromhéjjal és limoncello likőrrel készült frissítő gelato.',
+    description: 'Szicíliai citromhéjjal és limoncello likőrrel készült frissítő gelato. Igazi kihívás, de a vendégeid ámulatba ejtő fogás vár a végén. Sűrűbb és krémesebb mint a hagyományos fagylalt — ez az igazi olasz élmény.',
     metaDescription: 'Szicíliai citromhéjjal és limoncello likőrrel készült frissítő gelato. — fagyi.com',
     category: 'Gelato', difficulty: 'Haladó', time: '45 perc', servings: 4,
     image: '/images/recipe-18.png', hasVideo: true,
@@ -6452,7 +6452,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 694, title: 'Fügés Ricottás Gelato', slug: 'fuges-ricottas-gelato',
-    description: 'Friss fügével és szicíliai ricottával készült dús, mediterrán gelato.',
+    description: 'Friss fügével és szicíliai ricottával készült dús, mediterrán gelato. Kb. 35 perc munkát igényel, a fagyasztás ideje nem számít bele. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek.',
     metaDescription: 'Friss fügével és szicíliai ricottával készült dús, mediterrán gelato. — fagyi.com',
     category: 'Gelato', difficulty: 'Közepes', time: '35 perc', servings: 4,
     image: '/images/recipe-19.png', hasVideo: false,
@@ -6461,7 +6461,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 695, title: 'Kávés Affogato Gelato', slug: 'kaves-affogato-gelato',
-    description: 'Tripla espresso intenzitásával készült, erős és krémes kávés gelato.',
+    description: 'Tripla espresso intenzitásával készült, erős és krémes kávés gelato. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni. Sűrűbb és krémesebb mint a hagyományos fagylalt — ez az igazi olasz élmény.',
     metaDescription: 'Tripla espresso intenzitásával készült, erős és krémes kávés gelato. — fagyi.com',
     category: 'Gelato', difficulty: 'Közepes', time: '25 perc', servings: 6,
     image: '/images/recipe-20.png', hasVideo: false,
@@ -6470,7 +6470,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 696, title: 'Bergamottos Gelato', slug: 'bergamottos-gelato',
-    description: 'Earl Grey tea alapú bergamottal ízesített, elegáns citrusós gelato.',
+    description: 'Earl Grey tea alapú bergamottal ízesített, elegáns citrusós gelato. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető. Olasz technikával, otthoni hozzávalókkal — vacsoravendégek kedvence lesz.',
     metaDescription: 'Earl Grey tea alapú bergamottal ízesített, elegáns citrusós gelato. — fagyi.com',
     category: 'Gelato', difficulty: 'Könnyű', time: '15 perc', servings: 6,
     image: '/images/recipe-21.png', hasVideo: false,
@@ -6479,7 +6479,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 697, title: 'Bazsalikomos Eper Gelato', slug: 'bazsalikomos-eper-gelato',
-    description: 'Friss bazsalikom és érett eper szokatlan, de csodás kombinációja.',
+    description: 'Friss bazsalikom és érett eper szokatlan, de csodás kombinációja. Haladó recept, amellyel professzionális szintű desszertet varázsolhatsz az asztalra. Sűrűbb és krémesebb mint a hagyományos fagylalt — ez az igazi olasz élmény.',
     metaDescription: 'Friss bazsalikom és érett eper szokatlan, de csodás kombinációja. — fagyi.com',
     category: 'Gelato', difficulty: 'Haladó', time: '60 perc', servings: 8,
     image: '/images/recipe-22.png', hasVideo: false,
@@ -6488,7 +6488,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 698, title: 'Fehér Szarvasgombás Gelato', slug: 'feher-szarvasgombas-gelato',
-    description: 'Luxusidegrendszernek: fehér szarvasgomba aromával készített prémium gelato.',
+    description: 'Luxusidegrendszernek: fehér szarvasgomba aromával készített prémium gelato. A 25 perc munkafázis után a hűtő elvégzi a többit. Egy kis előkészítést igényel, de az eredmény minden percet megér.',
     metaDescription: 'Luxusidegrendszernek: fehér szarvasgomba aromával készített prémium gelato. — fagyi.com',
     category: 'Gelato', difficulty: 'Közepes', time: '25 perc', servings: 2,
     image: '/images/recipe-23.png', hasVideo: false,
@@ -6497,7 +6497,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 699, title: 'Rézfazékon Főtt Tejes Gelato', slug: 'rezfazekon-fott-tejes-gelato',
-    description: 'Hagyományos olasz módszerrel, réz edényen főzött intenzív tejes gelato.',
+    description: 'Hagyományos olasz módszerrel, réz edényen főzött intenzív tejes gelato. Egy kis előkészítést igényel, de az eredmény minden percet megér. Az olasz gelato titka a kevesebb levegő és a több íz — ez a recept is ezt adja.',
     metaDescription: 'Hagyományos olasz módszerrel, réz edényen főzött intenzív tejes gelato. — fagyi.com',
     category: 'Gelato', difficulty: 'Közepes', time: '30 perc', servings: 4,
     image: '/images/recipe-24.png', hasVideo: false,
@@ -6506,7 +6506,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 700, title: 'Amaretti Kekszes Gelato', slug: 'amaretti-kekszes-gelato',
-    description: 'Olasz mandula-amaretti keksz darabokkal teli mandulás krémes gelato.',
+    description: 'Olasz mandula-amaretti keksz darabokkal teli mandulás krémes gelato. Egyszerű alaprecept, amivel bárki sikerrel készítheti el. Az olasz gelato titka a kevesebb levegő és a több íz — ez a recept is ezt adja.',
     metaDescription: 'Olasz mandula-amaretti keksz darabokkal teli mandulás krémes gelato. — fagyi.com',
     category: 'Gelato', difficulty: 'Könnyű', time: '20 perc', servings: 4,
     image: '/images/recipe-25.png', hasVideo: true,
@@ -6515,7 +6515,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 701, title: 'Capri Citrusos Gelato', slug: 'capri-citrusos-gelato',
-    description: 'Capri szigetéről ihletett, vegyes citrusos, élénk és friss ízű gelato.',
+    description: 'Capri szigetéről ihletett, vegyes citrusos, élénk és friss ízű gelato. Kb. 40 perc munkát igényel, a fagyasztás ideje nem számít bele. Több lépésből áll, de a végeredmény cukrászdai minőségű.',
     metaDescription: 'Capri szigetéről ihletett, vegyes citrusos, élénk és friss ízű gelato. — fagyi.com',
     category: 'Gelato', difficulty: 'Haladó', time: '40 perc', servings: 6,
     image: '/images/recipe-26.png', hasVideo: false,
@@ -6524,7 +6524,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 702, title: 'Padovai Zabpelyhes Gelato', slug: 'padovai-zabpelyhes-gelato',
-    description: 'Pirított zabpehellyel textúrázott, krémesen sima, otthonos ízű gelato.',
+    description: 'Pirított zabpehellyel textúrázott, krémesen sima, otthonos ízű gelato. Otthon is elkészíthető, ha követed a lépéseket. Az olasz gelato titka a kevesebb levegő és a több íz — ez a recept is ezt adja.',
     metaDescription: 'Pirított zabpehellyel textúrázott, krémesen sima, otthonos ízű gelato. — fagyi.com',
     category: 'Gelato', difficulty: 'Közepes', time: '30 perc', servings: 6,
     image: '/images/recipe-27.png', hasVideo: false,
@@ -6533,7 +6533,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 703, title: 'Napoli Nocciola Gelato', slug: 'napoli-nocciola-gelato',
-    description: 'Nápolyi törésmentes mogyoróból készült az igazi nocciola gelato.',
+    description: 'Nápolyi törésmentes mogyoróból készült az igazi nocciola gelato. 35 perc a tényleges munka — a várakozás megéri. Egy kis előkészítést igényel, de az eredmény minden percet megér.',
     metaDescription: 'Nápolyi törésmentes mogyoróból készült az igazi nocciola gelato. — fagyi.com',
     category: 'Gelato', difficulty: 'Közepes', time: '35 perc', servings: 8,
     image: '/images/recipe-28.png', hasVideo: false,
@@ -6542,7 +6542,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 704, title: 'Vérnarancs Sorbet', slug: 'vernarancs-sorbet',
-    description: 'Szicíliai vérnarancsból préselt, rubinvörös szépségű intenzív citrusos sorbet.',
+    description: 'Szicíliai vérnarancsból préselt, rubinvörös szépségű intenzív citrusos sorbet. 10 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá.',
     metaDescription: 'Szicíliai vérnarancsból préselt, rubinvörös szépségű intenzív citrusos sorbet. — fagyi.com',
     category: 'Sorbet', difficulty: 'Könnyű', time: '10 perc', servings: 2,
     image: '/images/recipe-29.png', hasVideo: false,
@@ -6551,7 +6551,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 705, title: 'Passiógyümölcs Sorbet', slug: 'passiogyumolcs-sorbet',
-    description: 'Trópusi passiógyümölcs egzotikus, intenzív íze egy pirosan villogó sorbet-ban.',
+    description: 'Trópusi passiógyümölcs egzotikus, intenzív íze egy pirosan villogó sorbet-ban. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá. Friss gyümölcs, minimális cukor — nyár legtisztább íze pohárban.',
     metaDescription: 'Trópusi passiógyümölcs egzotikus, intenzív íze egy pirosan villogó sorbet-ban. — fagyi.com',
     category: 'Sorbet', difficulty: 'Könnyű', time: '15 perc', servings: 4,
     image: '/images/recipe-30.png', hasVideo: false,
@@ -6560,7 +6560,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 706, title: 'Guáva Sorbet', slug: 'guava-sorbet',
-    description: 'Érett guáva trópusi édessége egy selymes, természetes rózsaszín sorbet-ban.',
+    description: 'Érett guáva trópusi édessége egy selymes, természetes rózsaszín sorbet-ban. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott. Könnyű és frissítő alternatíva, amelyet étkezés között is bátran fogyaszthatsz.',
     metaDescription: 'Érett guáva trópusi édessége egy selymes, természetes rózsaszín sorbet-ban. — fagyi.com',
     category: 'Sorbet', difficulty: 'Könnyű', time: '20 perc', servings: 4,
     image: '/images/recipe-31.png', hasVideo: false,
@@ -6569,7 +6569,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 707, title: 'Kiwi Limetta Sorbet', slug: 'kiwi-limetta-sorbet',
-    description: 'Friss kiwi és savanyú lime frissítő kombinációja — zöld és élénk.',
+    description: 'Friss kiwi és savanyú lime frissítő kombinációja — zöld és élénk. Egy kis előkészítést igényel, de az eredmény minden percet megér. Friss gyümölcs, minimális cukor — nyár legtisztább íze pohárban.',
     metaDescription: 'Friss kiwi és savanyú lime frissítő kombinációja — zöld és élénk. — fagyi.com',
     category: 'Sorbet', difficulty: 'Közepes', time: '25 perc', servings: 6,
     image: '/images/recipe-32.png', hasVideo: true,
@@ -6578,7 +6578,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 708, title: 'Sárgadinnye Sorbet', slug: 'sargadinnye-sorbet',
-    description: 'Érett cantaloupe dinnye legédesebb pillanatai egy krémes narancssárga sorbet-ban.',
+    description: 'Érett cantaloupe dinnye legédesebb pillanatai egy krémes narancssárga sorbet-ban. Alig 15 perc alatt kész — az egyik leggyorsabb fagylalt recept. Egyszerű alaprecept, amivel bárki sikerrel készítheti el.',
     metaDescription: 'Érett cantaloupe dinnye legédesebb pillanatai egy krémes narancssárga sorbet-ban. — fagyi.com',
     category: 'Sorbet', difficulty: 'Könnyű', time: '15 perc', servings: 6,
     image: '/images/recipe-33.png', hasVideo: false,
@@ -6587,7 +6587,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 709, title: 'Grapefruit Rozmaring Sorbet', slug: 'grapefruit-rozmaring-sorbet',
-    description: 'Kesernyés grapefruit és friss rozmaring váratlan, de zseniális párosítása.',
+    description: 'Kesernyés grapefruit és friss rozmaring váratlan, de zseniális párosítása. 20 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Egyszerű alaprecept, amivel bárki sikerrel készítheti el.',
     metaDescription: 'Kesernyés grapefruit és friss rozmaring váratlan, de zseniális párosítása. — fagyi.com',
     category: 'Sorbet', difficulty: 'Könnyű', time: '20 perc', servings: 8,
     image: '/images/recipe-34.png', hasVideo: false,
@@ -6596,7 +6596,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 710, title: 'Szeder Lime Sorbet', slug: 'szeder-lime-sorbet',
-    description: 'Vadszeder mély, erdős íze lime élénkítő savával kiegészítve sorbet-ban.',
+    description: 'Vadszeder mély, erdős íze lime élénkítő savával kiegészítve sorbet-ban. 10 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Egyszerű alaprecept, amivel bárki sikerrel készítheti el.',
     metaDescription: 'Vadszeder mély, erdős íze lime élénkítő savával kiegészítve sorbet-ban. — fagyi.com',
     category: 'Sorbet', difficulty: 'Könnyű', time: '10 perc', servings: 2,
     image: '/images/recipe-35.png', hasVideo: false,
@@ -6605,7 +6605,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 711, title: 'Mangó Chili Sorbet', slug: 'mango-chili-sorbet',
-    description: 'Édes Alphonso mangó és csipős chili — thai inspirációjú trópusi sorbet.',
+    description: 'Édes Alphonso mangó és csipős chili — thai inspirációjú trópusi sorbet. Kb. 30 perc munkát igényel, a fagyasztás ideje nem számít bele. Otthon is elkészíthető, ha követed a lépéseket.',
     metaDescription: 'Édes Alphonso mangó és csipős chili — thai inspirációjú trópusi sorbet. — fagyi.com',
     category: 'Sorbet', difficulty: 'Közepes', time: '30 perc', servings: 4,
     image: '/images/recipe-36.png', hasVideo: false,
@@ -6614,7 +6614,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 712, title: 'Görögdinnye Bazsalikom Sorbet', slug: 'gorogdinnye-bazsalikom-sorbet',
-    description: 'Nyári görögdinnye frissessége friss bazsalikommal kiegészítve.',
+    description: 'Nyári görögdinnye frissessége friss bazsalikommal kiegészítve. Alig 20 perc alatt kész — az egyik leggyorsabb fagylalt recept. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott.',
     metaDescription: 'Nyári görögdinnye frissessége friss bazsalikommal kiegészítve. — fagyi.com',
     category: 'Sorbet', difficulty: 'Könnyű', time: '20 perc', servings: 4,
     image: '/images/recipe-37.png', hasVideo: false,
@@ -6623,7 +6623,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 713, title: 'Kék Áfonya Levenduás Sorbet', slug: 'kek-afonya-levenduas-sorbet',
-    description: 'Friss kék áfonya és provence-i levendula kék-lila tónusú elegáns sorbet.',
+    description: 'Friss kék áfonya és provence-i levendula kék-lila tónusú elegáns sorbet. 10 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod.',
     metaDescription: 'Friss kék áfonya és provence-i levendula kék-lila tónusú elegáns sorbet. — fagyi.com',
     category: 'Sorbet', difficulty: 'Könnyű', time: '10 perc', servings: 6,
     image: '/images/recipe-38.png', hasVideo: false,
@@ -6632,7 +6632,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 714, title: 'Fekete Ribizli Sorbet', slug: 'fekete-ribizli-sorbet',
-    description: 'Intenzív, savanykás fekete ribizli — mélylila, vitamindús nyári sorbet.',
+    description: 'Intenzív, savanykás fekete ribizli — mélylila, vitamindús nyári sorbet. 15 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető.',
     metaDescription: 'Intenzív, savanykás fekete ribizli — mélylila, vitamindús nyári sorbet. — fagyi.com',
     category: 'Sorbet', difficulty: 'Könnyű', time: '15 perc', servings: 6,
     image: '/images/recipe-39.png', hasVideo: true,
@@ -6641,7 +6641,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 715, title: 'Fehér Barack Sorbet', slug: 'feher-barack-sorbet',
-    description: 'Illatos fehér Barack baracklekvár természetes aromái egy elegáns sorbet-ban.',
+    description: 'Illatos fehér Barack baracklekvár természetes aromái egy elegáns sorbet-ban. 35 perc a tényleges munka — a várakozás megéri. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni.',
     metaDescription: 'Illatos fehér Barack baracklekvár természetes aromái egy elegáns sorbet-ban. — fagyi.com',
     category: 'Sorbet', difficulty: 'Közepes', time: '35 perc', servings: 8,
     image: '/images/recipe-40.png', hasVideo: false,
@@ -6650,7 +6650,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 716, title: 'Hibiszkusz Sorbet', slug: 'hibiszkusz-sorbet',
-    description: 'Szárított hibiszkusz virágból főzött szirupból készült rubinvörös sorbet.',
+    description: 'Szárított hibiszkusz virágból főzött szirupból készült rubinvörös sorbet. Mindössze 10 perc alatt az asztalon van. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod.',
     metaDescription: 'Szárított hibiszkusz virágból főzött szirupból készült rubinvörös sorbet. — fagyi.com',
     category: 'Sorbet', difficulty: 'Könnyű', time: '10 perc', servings: 2,
     image: '/images/recipe-41.png', hasVideo: false,
@@ -6659,7 +6659,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 717, title: 'Pomelo Sorbet', slug: 'pomelo-sorbet',
-    description: 'Ázsiai pomelo édes-kesernyés citrusossága egy elegáns halvány sárga sorbet-ban.',
+    description: 'Ázsiai pomelo édes-kesernyés citrusossága egy elegáns halvány sárga sorbet-ban. Alig 15 perc alatt kész — az egyik leggyorsabb fagylalt recept. Egyszerű alaprecept, amivel bárki sikerrel készítheti el.',
     metaDescription: 'Ázsiai pomelo édes-kesernyés citrusossága egy elegáns halvány sárga sorbet-ban. — fagyi.com',
     category: 'Sorbet', difficulty: 'Könnyű', time: '15 perc', servings: 4,
     image: '/images/recipe-42.png', hasVideo: false,
@@ -6668,7 +6668,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 718, title: 'Ananász Kókusz Sorbet', slug: 'ananasz-kokusz-sorbet',
-    description: 'Piña colada ihletésű trópusi sorbet ananász és kókusz természetes ízével.',
+    description: 'Piña colada ihletésű trópusi sorbet ananász és kókusz természetes ízével. Alig 20 perc alatt kész — az egyik leggyorsabb fagylalt recept. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető.',
     metaDescription: 'Piña colada ihletésű trópusi sorbet ananász és kókusz természetes ízével. — fagyi.com',
     category: 'Sorbet', difficulty: 'Könnyű', time: '20 perc', servings: 4,
     image: '/images/recipe-43.png', hasVideo: false,
@@ -6677,7 +6677,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 719, title: 'Meggy Rózsa Sorbet', slug: 'meggy-rozsa-sorbet',
-    description: 'Savanykás meggylé és rózsa sziruplé romantikus, mélypiros kombinációja.',
+    description: 'Savanykás meggylé és rózsa sziruplé romantikus, mélypiros kombinációja. Némi konyhai tapasztalattal bátran belevághat bárki. Friss gyümölcs, minimális cukor — nyár legtisztább íze pohárban.',
     metaDescription: 'Savanykás meggylé és rózsa sziruplé romantikus, mélypiros kombinációja. — fagyi.com',
     category: 'Sorbet', difficulty: 'Közepes', time: '25 perc', servings: 6,
     image: '/images/recipe-44.png', hasVideo: false,
@@ -6686,7 +6686,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 720, title: 'Uborka Menta Sorbet', slug: 'uborka-menta-sorbet',
-    description: 'Hűsítő uborka és friss menta — ideális nyári aperitifhez tálalva.',
+    description: 'Hűsítő uborka és friss menta — ideális nyári aperitifhez tálalva. Egyszerű alaprecept, amivel bárki sikerrel készítheti el. Könnyű és frissítő alternatíva, amelyet étkezés között is bátran fogyaszthatsz.',
     metaDescription: 'Hűsítő uborka és friss menta — ideális nyári aperitifhez tálalva. — fagyi.com',
     category: 'Sorbet', difficulty: 'Könnyű', time: '15 perc', servings: 6,
     image: '/images/recipe-45.png', hasVideo: false,
@@ -6695,7 +6695,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 721, title: 'Lime Koriander Sorbet', slug: 'lime-koriander-sorbet',
-    description: 'Mexikói ihletésű lime és friss koriander zöldes, üde sorbet.',
+    description: 'Mexikói ihletésű lime és friss koriander zöldes, üde sorbet. Mindössze 20 perc alatt az asztalon van. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod.',
     metaDescription: 'Mexikói ihletésű lime és friss koriander zöldes, üde sorbet. — fagyi.com',
     category: 'Sorbet', difficulty: 'Könnyű', time: '20 perc', servings: 8,
     image: '/images/recipe-1.png', hasVideo: true,
@@ -6704,7 +6704,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 722, title: 'Mogyorós Pralinéz Parfé', slug: 'mogyoros-pralinez-parfe',
-    description: 'Házi pralinés mogyoróval réteges, gazdag gép nélküli fagyasz desszert.',
+    description: 'Házi pralinés mogyoróval réteges, gazdag gép nélküli fagyasz desszert. Haladóknak ajánlott recept, amely igazán különleges desszertet eredményez. A fagyasztó elvégzi a munka nagy részét — te csak az arányokat szabd meg.',
     metaDescription: 'Házi pralinés mogyoróval réteges, gazdag gép nélküli fagyasz desszert. — fagyi.com',
     category: 'Parfé', difficulty: 'Haladó', time: '40 perc', servings: 2,
     image: '/images/recipe-2.png', hasVideo: false,
@@ -6713,7 +6713,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 723, title: 'Kávés Tiramiusu Parfé', slug: 'kaves-tiramiusu-parfe',
-    description: 'Tiramisü ihletésű kávés-mascarpone parfé Savoiardi rétegekkel.',
+    description: 'Tiramisü ihletésű kávés-mascarpone parfé Savoiardi rétegekkel. Egy kis előkészítést igényel, de az eredmény minden percet megér. Előre elkészíthető, így vacsorák alkalmával stresszmentes desszert.',
     metaDescription: 'Tiramisü ihletésű kávés-mascarpone parfé Savoiardi rétegekkel. — fagyi.com',
     category: 'Parfé', difficulty: 'Közepes', time: '30 perc', servings: 4,
     image: '/images/recipe-3.png', hasVideo: false,
@@ -6722,7 +6722,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 724, title: 'Mézmagos Parfé', slug: 'mezmagos-parfe',
-    description: 'Akácméz és pirított tökmag krémes, arany árnyalatú parfé-ban.',
+    description: 'Akácméz és pirított tökmag krémes, arany árnyalatú parfé-ban. Otthon is elkészíthető, ha követed a lépéseket. Krémes rétegei lenyűgözők — mind látványban, mind ízben.',
     metaDescription: 'Akácméz és pirított tökmag krémes, arany árnyalatú parfé-ban. — fagyi.com',
     category: 'Parfé', difficulty: 'Közepes', time: '35 perc', servings: 4,
     image: '/images/recipe-4.png', hasVideo: false,
@@ -6731,7 +6731,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 725, title: 'Csokoládés Trüffel Parfé', slug: 'csokolades-truffel-parfe',
-    description: 'Sötét trüffelkrémmel rétegzett, sűrű csokoládés parfé tojáshab alapon.',
+    description: 'Sötét trüffelkrémmel rétegzett, sűrű csokoládés parfé tojáshab alapon. Igazi kihívás, de a vendégeid ámulatba ejtő fogás vár a végén. Krémes rétegei lenyűgözők — mind látványban, mind ízben.',
     metaDescription: 'Sötét trüffelkrémmel rétegzett, sűrű csokoládés parfé tojáshab alapon. — fagyi.com',
     category: 'Parfé', difficulty: 'Haladó', time: '40 perc', servings: 6,
     image: '/images/recipe-5.png', hasVideo: false,
@@ -6740,7 +6740,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 726, title: 'Őszibarackos Vaníliás Parfé', slug: 'oszibarackos-vanilias-parfe',
-    description: 'Friss őszibarack és vanília krémes rétegei egy elegáns pohárban.',
+    description: 'Friss őszibarack és vanília krémes rétegei egy elegáns pohárban. A 45 perc munkafázis után a hűtő elvégzi a többit. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval.',
     metaDescription: 'Friss őszibarack és vanília krémes rétegei egy elegáns pohárban. — fagyi.com',
     category: 'Parfé', difficulty: 'Haladó', time: '45 perc', servings: 6,
     image: '/images/recipe-6.png', hasVideo: false,
@@ -6749,7 +6749,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 727, title: 'Málnás Rózsa Parfé', slug: 'malnas-rozsa-parfe',
-    description: 'Rózsa sziruppel illatosított málna purée és tejszínhab réteges parfé.',
+    description: 'Rózsa sziruppel illatosított málna purée és tejszínhab réteges parfé. Otthon is elkészíthető, ha követed a lépéseket. A fagyasztó elvégzi a munka nagy részét — te csak az arányokat szabd meg.',
     metaDescription: 'Rózsa sziruppel illatosított málna purée és tejszínhab réteges parfé. — fagyi.com',
     category: 'Parfé', difficulty: 'Közepes', time: '35 perc', servings: 8,
     image: '/images/recipe-7.png', hasVideo: false,
@@ -6758,7 +6758,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 728, title: 'Gesztenyés Rum Parfé', slug: 'gesztenyes-rum-parfe',
-    description: 'Sötét rummal ízesített gesztenye krém réteges, őszi hangulatú parfé.',
+    description: 'Sötét rummal ízesített gesztenye krém réteges, őszi hangulatú parfé. Kb. 25 perc munkát igényel, a fagyasztás ideje nem számít bele. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek.',
     metaDescription: 'Sötét rummal ízesített gesztenye krém réteges, őszi hangulatú parfé. — fagyi.com',
     category: 'Parfé', difficulty: 'Közepes', time: '25 perc', servings: 2,
     image: '/images/recipe-8.png', hasVideo: true,
@@ -6767,7 +6767,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 729, title: 'Citromos Ricottás Parfé', slug: 'citromos-ricottas-parfe',
-    description: 'Szicíliai ricotta és friss citromlé könnyű, elegáns réteges parfé.',
+    description: 'Szicíliai ricotta és friss citromlé könnyű, elegáns réteges parfé. Haladóknak ajánlott recept, amely igazán különleges desszertet eredményez. Előre elkészíthető, így vacsorák alkalmával stresszmentes desszert.',
     metaDescription: 'Szicíliai ricotta és friss citromlé könnyű, elegáns réteges parfé. — fagyi.com',
     category: 'Parfé', difficulty: 'Haladó', time: '45 perc', servings: 4,
     image: '/images/recipe-9.png', hasVideo: false,
@@ -6776,7 +6776,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 730, title: 'Pisztácás Meggy Parfé', slug: 'pisztacas-meggy-parfe',
-    description: 'Szicíliai pisztácia és keserű Amarena meggy egzotikus parfé rétegeiben.',
+    description: 'Szicíliai pisztácia és keserű Amarena meggy egzotikus parfé rétegeiben. Haladóknak ajánlott recept, amely igazán különleges desszertet eredményez. A fagyasztó elvégzi a munka nagy részét — te csak az arányokat szabd meg.',
     metaDescription: 'Szicíliai pisztácia és keserű Amarena meggy egzotikus parfé rétegeiben. — fagyi.com',
     category: 'Parfé', difficulty: 'Haladó', time: '60 perc', servings: 4,
     image: '/images/recipe-10.png', hasVideo: false,
@@ -6785,7 +6785,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 731, title: 'Fekete Csokoládés Menta Parfé', slug: 'fekete-csokolades-menta-parfe',
-    description: 'Intenzív étcsokoládé és friss borsmenta minimalista parfé.',
+    description: 'Intenzív étcsokoládé és friss borsmenta minimalista parfé. Kb. 25 perc munkát igényel, a fagyasztás ideje nem számít bele. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek.',
     metaDescription: 'Intenzív étcsokoládé és friss borsmenta minimalista parfé. — fagyi.com',
     category: 'Parfé', difficulty: 'Közepes', time: '25 perc', servings: 6,
     image: '/images/recipe-11.png', hasVideo: false,
@@ -6794,7 +6794,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 732, title: 'Eperlekvár Szeletelt Parfé', slug: 'eperlekvar-szeletelt-parfe',
-    description: 'Házi eperlekvárral rétegzett, szeletelhető szögletes parfé torta.',
+    description: 'Házi eperlekvárral rétegzett, szeletelhető szögletes parfé torta. Otthon is elkészíthető, ha követed a lépéseket. A fagyasztó elvégzi a munka nagy részét — te csak az arányokat szabd meg.',
     metaDescription: 'Házi eperlekvárral rétegzett, szeletelhető szögletes parfé torta. — fagyi.com',
     category: 'Parfé', difficulty: 'Közepes', time: '30 perc', servings: 6,
     image: '/images/recipe-12.png', hasVideo: false,
@@ -6803,7 +6803,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 733, title: 'Karamelles Só Parfé', slug: 'karamelles-so-parfe',
-    description: 'Barnított karamell és Maldon fleur de sel krémes, sós-édes parfé.',
+    description: 'Barnított karamell és Maldon fleur de sel krémes, sós-édes parfé. A 60 perc előkészítési idő után a türelem biztosan megtérül. Haladó recept, amellyel professzionális szintű desszertet varázsolhatsz az asztalra.',
     metaDescription: 'Barnított karamell és Maldon fleur de sel krémes, sós-édes parfé. — fagyi.com',
     category: 'Parfé', difficulty: 'Haladó', time: '60 perc', servings: 8,
     image: '/images/recipe-13.png', hasVideo: false,
@@ -6812,7 +6812,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 734, title: 'Narancsos Grand Marnier Parfé', slug: 'narancsos-grand-marnier-parfe',
-    description: 'Grand Marnier narancslikőrrel ízesített krémes, elegáns franzés parfé.',
+    description: 'Grand Marnier narancslikőrrel ízesített krémes, elegáns franzés parfé. A 40 perc munkafázis után a hűtő elvégzi a többit. Igazi kihívás, de a vendégeid ámulatba ejtő fogás vár a végén.',
     metaDescription: 'Grand Marnier narancslikőrrel ízesített krémes, elegáns franzés parfé. — fagyi.com',
     category: 'Parfé', difficulty: 'Haladó', time: '40 perc', servings: 2,
     image: '/images/recipe-14.png', hasVideo: false,
@@ -6821,7 +6821,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 735, title: 'Vaníliás Habcsókos Parfé', slug: 'vanilias-habcsokos-parfe',
-    description: 'Ropogós habcsók rétegek között krémes vaníliás parfé — Eton mess ihletés.',
+    description: 'Ropogós habcsók rétegek között krémes vaníliás parfé — Eton mess ihletés. Egy kis előkészítést igényel, de az eredmény minden percet megér. A fagyasztó elvégzi a munka nagy részét — te csak az arányokat szabd meg.',
     metaDescription: 'Ropogós habcsók rétegek között krémes vaníliás parfé — Eton mess ihletés. — fagyi.com',
     category: 'Parfé', difficulty: 'Közepes', time: '30 perc', servings: 4,
     image: '/images/recipe-15.png', hasVideo: true,
@@ -6830,7 +6830,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 736, title: 'Matcha Fehér Csokoládés Parfé', slug: 'matcha-feher-csokolades-parfe',
-    description: 'Japán matcha és fehér csokoládé zöld-fehér réteges japán parfé.',
+    description: 'Japán matcha és fehér csokoládé zöld-fehér réteges japán parfé. Egy kis előkészítést igényel, de az eredmény minden percet megér. Fagylaltgép nélkül is elkészíthető — igazi háziasszonyi trükk.',
     metaDescription: 'Japán matcha és fehér csokoládé zöld-fehér réteges japán parfé. — fagyi.com',
     category: 'Parfé', difficulty: 'Közepes', time: '35 perc', servings: 4,
     image: '/images/recipe-16.png', hasVideo: false,
@@ -6839,7 +6839,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 737, title: 'Dióhabos Karamell Parfé', slug: 'diohabos-karamell-parfe',
-    description: 'Karamellizált dió és barnított karamelltejszín réteges, krémes parfé.',
+    description: 'Karamellizált dió és barnított karamelltejszín réteges, krémes parfé. Haladó recept, amellyel professzionális szintű desszertet varázsolhatsz az asztalra. Fagylaltgép nélkül is elkészíthető — igazi háziasszonyi trükk.',
     metaDescription: 'Karamellizált dió és barnított karamelltejszín réteges, krémes parfé. — fagyi.com',
     category: 'Parfé', difficulty: 'Haladó', time: '40 perc', servings: 6,
     image: '/images/recipe-17.png', hasVideo: false,
@@ -6848,7 +6848,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 738, title: 'Passiógyümölcs Mangó Parfé', slug: 'passiogyumolcs-mango-parfe',
-    description: 'Trópusi passió és mangó rétegek krémes párféban — nyaralós hangulat.',
+    description: 'Trópusi passió és mangó rétegek krémes párféban — nyaralós hangulat. Kb. 45 perc munkát igényel, a fagyasztás ideje nem számít bele. Haladóknak ajánlott recept, amely igazán különleges desszertet eredményez.',
     metaDescription: 'Trópusi passió és mangó rétegek krémes párféban — nyaralós hangulat. — fagyi.com',
     category: 'Parfé', difficulty: 'Haladó', time: '45 perc', servings: 6,
     image: '/images/recipe-18.png', hasVideo: false,
@@ -6857,7 +6857,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 739, title: 'Amaretto Meggy Parfé', slug: 'amaretto-meggy-parfe',
-    description: 'Amaretto mandula likőr és koktélmeggy elegáns, olasz stílusú parfé.',
+    description: 'Amaretto mandula likőr és koktélmeggy elegáns, olasz stílusú parfé. 35 perc a tényleges munka — a várakozás megéri. Némi konyhai tapasztalattal bátran belevághat bárki.',
     metaDescription: 'Amaretto mandula likőr és koktélmeggy elegáns, olasz stílusú parfé. — fagyi.com',
     category: 'Parfé', difficulty: 'Közepes', time: '35 perc', servings: 8,
     image: '/images/recipe-19.png', hasVideo: false,
@@ -6866,7 +6866,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 740, title: 'Kávé Granita Tejszínhabbal', slug: 'kave-granita-tejszinhabbal',
-    description: 'Szicíliai reggeli klasszikusa: erős espresso jégkristályok tejszínhab sapkával.',
+    description: 'Szicíliai reggeli klasszikusa: erős espresso jégkristályok tejszínhab sapkával. Alig 10 perc alatt kész — az egyik leggyorsabb fagylalt recept. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott.',
     metaDescription: 'Szicíliai reggeli klasszikusa: erős espresso jégkristályok tejszínhab sapkával. — fagyi.com',
     category: 'Granita', difficulty: 'Könnyű', time: '10 perc', servings: 2,
     image: '/images/recipe-20.png', hasVideo: false,
@@ -6875,7 +6875,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 741, title: 'Citromos Bazsalikomos Granita', slug: 'citromos-bazsalikomos-granita',
-    description: 'Friss citrom és bazsalikom frissítő, élénkzöld kristályos granita.',
+    description: 'Friss citrom és bazsalikom frissítő, élénkzöld kristályos granita. Mindössze 15 perc alatt az asztalon van. Egyszerű alaprecept, amivel bárki sikerrel készítheti el.',
     metaDescription: 'Friss citrom és bazsalikom frissítő, élénkzöld kristályos granita. — fagyi.com',
     category: 'Granita', difficulty: 'Könnyű', time: '15 perc', servings: 4,
     image: '/images/recipe-21.png', hasVideo: false,
@@ -6884,7 +6884,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 742, title: 'Görögdinnyés Granita', slug: 'gorogdinnyes-granita',
-    description: 'Nyár legjobb pillanatai kristályos görögdinnye granita formájában.',
+    description: 'Nyár legjobb pillanatai kristályos görögdinnye granita formájában. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető. Tálald pohárban, friss gyümölccsel vagy mentával díszítve.',
     metaDescription: 'Nyár legjobb pillanatai kristályos görögdinnye granita formájában. — fagyi.com',
     category: 'Granita', difficulty: 'Könnyű', time: '20 perc', servings: 4,
     image: '/images/recipe-22.png', hasVideo: true,
@@ -6893,7 +6893,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 743, title: 'Hibiszkuszos Granita', slug: 'hibiszkuszos-granita',
-    description: 'Szárított hibiszkusz virágból főtt, rubinvörös szépségű granita.',
+    description: 'Szárított hibiszkusz virágból főtt, rubinvörös szépségű granita. Alig 10 perc alatt kész — az egyik leggyorsabb fagylalt recept. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott.',
     metaDescription: 'Szárított hibiszkusz virágból főtt, rubinvörös szépségű granita. — fagyi.com',
     category: 'Granita', difficulty: 'Könnyű', time: '10 perc', servings: 6,
     image: '/images/recipe-23.png', hasVideo: false,
@@ -6902,7 +6902,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 744, title: 'Mangós Chilis Granita', slug: 'mangos-chilis-granita',
-    description: 'Édes mangó és csipős chili hőjének érdekes játéka kristályos formában.',
+    description: 'Édes mangó és csipős chili hőjének érdekes játéka kristályos formában. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá. Három hozzávalóból, fagylaltgép nélkül — egyszerűbb nem is lehetne.',
     metaDescription: 'Édes mangó és csipős chili hőjének érdekes játéka kristályos formában. — fagyi.com',
     category: 'Granita', difficulty: 'Könnyű', time: '15 perc', servings: 6,
     image: '/images/recipe-24.png', hasVideo: false,
@@ -6911,7 +6911,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 745, title: 'Ananászos Rum Granita', slug: 'ananaszos-rum-granita',
-    description: 'Karib ihletésű ananász és fehér rum frissítő, trópusi kristályos granita.',
+    description: 'Karib ihletésű ananász és fehér rum frissítő, trópusi kristályos granita. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá. Tálald pohárban, friss gyümölccsel vagy mentával díszítve.',
     metaDescription: 'Karib ihletésű ananász és fehér rum frissítő, trópusi kristályos granita. — fagyi.com',
     category: 'Granita', difficulty: 'Könnyű', time: '20 perc', servings: 8,
     image: '/images/recipe-25.png', hasVideo: false,
@@ -6920,7 +6920,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 746, title: 'Fekete Szeder Granita', slug: 'fekete-szeder-granita',
-    description: 'Érett szeder mély, erdős kristályos granita friss mentával tálalva.',
+    description: 'Érett szeder mély, erdős kristályos granita friss mentával tálalva. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod. Szicíliai módra: kaparj, és máris kész a nyár legfrissítőbb fogása.',
     metaDescription: 'Érett szeder mély, erdős kristályos granita friss mentával tálalva. — fagyi.com',
     category: 'Granita', difficulty: 'Könnyű', time: '10 perc', servings: 2,
     image: '/images/recipe-26.png', hasVideo: false,
@@ -6929,7 +6929,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 747, title: 'Görög Jógurtos Granita', slug: 'gorog-jogurtos-granita',
-    description: 'Görög joghurt, méz és citrom kombinációjú krémes-kristályos granita.',
+    description: 'Görög joghurt, méz és citrom kombinációjú krémes-kristályos granita. Alig 15 perc alatt kész — az egyik leggyorsabb fagylalt recept. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod.',
     metaDescription: 'Görög joghurt, méz és citrom kombinációjú krémes-kristályos granita. — fagyi.com',
     category: 'Granita', difficulty: 'Könnyű', time: '15 perc', servings: 4,
     image: '/images/recipe-27.png', hasVideo: false,
@@ -6938,7 +6938,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 748, title: 'Gránátalmás Granita', slug: 'granatalmas-granita',
-    description: 'Perzsa granátalmából préselt, rubinvörös, antioxidáns dús granita.',
+    description: 'Perzsa granátalmából préselt, rubinvörös, antioxidáns dús granita. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá. Szicíliai módra: kaparj, és máris kész a nyár legfrissítőbb fogása.',
     metaDescription: 'Perzsa granátalmából préselt, rubinvörös, antioxidáns dús granita. — fagyi.com',
     category: 'Granita', difficulty: 'Könnyű', time: '20 perc', servings: 4,
     image: '/images/recipe-28.png', hasVideo: false,
@@ -6947,7 +6947,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 749, title: 'Frissítő Uborka Granita', slug: 'frissito-uborka-granita',
-    description: 'Hűsítő uborka, lime és friss menta nyár legnépszerűbb sós-édes granitája.',
+    description: 'Hűsítő uborka, lime és friss menta nyár legnépszerűbb sós-édes granitája. Mindössze 10 perc alatt az asztalon van. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető.',
     metaDescription: 'Hűsítő uborka, lime és friss menta nyár legnépszerűbb sós-édes granitája. — fagyi.com',
     category: 'Granita', difficulty: 'Könnyű', time: '10 perc', servings: 6,
     image: '/images/recipe-29.png', hasVideo: true,
@@ -6956,7 +6956,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 750, title: 'Barackos Levenduás Granita', slug: 'barackos-levenduas-granita',
-    description: 'Érett sárgabarack és provence-i levendula mediterrán kristályos granita.',
+    description: 'Érett sárgabarack és provence-i levendula mediterrán kristályos granita. Alig 15 perc alatt kész — az egyik leggyorsabb fagylalt recept. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott.',
     metaDescription: 'Érett sárgabarack és provence-i levendula mediterrán kristályos granita. — fagyi.com',
     category: 'Granita', difficulty: 'Könnyű', time: '15 perc', servings: 6,
     image: '/images/recipe-30.png', hasVideo: false,
@@ -6965,7 +6965,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 751, title: 'Málna Aperol Granita', slug: 'malna-aperol-granita',
-    description: 'Olasz aperitif hangulat: Aperol narancslikőr és friss málna granitában.',
+    description: 'Olasz aperitif hangulat: Aperol narancslikőr és friss málna granitában. Mindössze 20 perc alatt az asztalon van. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá.',
     metaDescription: 'Olasz aperitif hangulat: Aperol narancslikőr és friss málna granitában. — fagyi.com',
     category: 'Granita', difficulty: 'Könnyű', time: '20 perc', servings: 8,
     image: '/images/recipe-31.png', hasVideo: false,
@@ -6974,7 +6974,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 752, title: 'Kékmálnás Granita', slug: 'kekmalnas-granita',
-    description: 'Intenzív kék áfonya és málna vegyes bogyós granita sok C-vitaminnal.',
+    description: 'Intenzív kék áfonya és málna vegyes bogyós granita sok C-vitaminnal. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod. Szicíliai módra: kaparj, és máris kész a nyár legfrissítőbb fogása.',
     metaDescription: 'Intenzív kék áfonya és málna vegyes bogyós granita sok C-vitaminnal. — fagyi.com',
     category: 'Granita', difficulty: 'Könnyű', time: '10 perc', servings: 2,
     image: '/images/recipe-32.png', hasVideo: false,
@@ -6983,7 +6983,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 753, title: 'Citruskoktél Granita', slug: 'citruskoktel-granita',
-    description: 'Narancs, grapefruit, citrom és mandarin grandiózus citrusos granitája.',
+    description: 'Narancs, grapefruit, citrom és mandarin grandiózus citrusos granitája. Mindössze 15 perc alatt az asztalon van. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott.',
     metaDescription: 'Narancs, grapefruit, citrom és mandarin grandiózus citrusos granitája. — fagyi.com',
     category: 'Granita', difficulty: 'Könnyű', time: '15 perc', servings: 4,
     image: '/images/recipe-33.png', hasVideo: false,
@@ -6992,7 +6992,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 754, title: 'Vörösboros Körte Granita', slug: 'vorosboros-korte-granita',
-    description: 'Érett körte és vörösbor elegáns, bordó kristályos felnőtt granita.',
+    description: 'Érett körte és vörösbor elegáns, bordó kristályos felnőtt granita. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod. Tálald pohárban, friss gyümölccsel vagy mentával díszítve.',
     metaDescription: 'Érett körte és vörösbor elegáns, bordó kristályos felnőtt granita. — fagyi.com',
     category: 'Granita', difficulty: 'Könnyű', time: '20 perc', servings: 4,
     image: '/images/recipe-34.png', hasVideo: false,
@@ -7001,7 +7001,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 755, title: 'Zöld Alma Gyömbéres Granita', slug: 'zold-alma-gyomberes-granita',
-    description: 'Savanyú zöldalma és csípős gyömbér üde, zöldes kristályos granita.',
+    description: 'Savanyú zöldalma és csípős gyömbér üde, zöldes kristályos granita. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott. Három hozzávalóból, fagylaltgép nélkül — egyszerűbb nem is lehetne.',
     metaDescription: 'Savanyú zöldalma és csípős gyömbér üde, zöldes kristályos granita. — fagyi.com',
     category: 'Granita', difficulty: 'Könnyű', time: '10 perc', servings: 6,
     image: '/images/recipe-35.png', hasVideo: false,
@@ -7010,7 +7010,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 756, title: 'Cseresznyés Granita', slug: 'cseresznyes-granita',
-    description: 'Édes Bigarreau cseresznye rövid szezonjában elkészített élénkpiros granita.',
+    description: 'Édes Bigarreau cseresznye rövid szezonjában elkészített élénkpiros granita. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod. Három hozzávalóból, fagylaltgép nélkül — egyszerűbb nem is lehetne.',
     metaDescription: 'Édes Bigarreau cseresznye rövid szezonjában elkészített élénkpiros granita. — fagyi.com',
     category: 'Granita', difficulty: 'Könnyű', time: '15 perc', servings: 6,
     image: '/images/recipe-36.png', hasVideo: true,
@@ -7019,7 +7019,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 757, title: 'Görög Mézzel Granita', slug: 'gorog-mezzel-granita',
-    description: 'Thümlinga görög Hymettus méz és citrom kristályos mediterrán granitája.',
+    description: 'Thümlinga görög Hymettus méz és citrom kristályos mediterrán granitája. Mindössze 20 perc alatt az asztalon van. Egyszerű alaprecept, amivel bárki sikerrel készítheti el.',
     metaDescription: 'Thümlinga görög Hymettus méz és citrom kristályos mediterrán granitája. — fagyi.com',
     category: 'Granita', difficulty: 'Könnyű', time: '20 perc', servings: 8,
     image: '/images/recipe-37.png', hasVideo: false,
@@ -7028,7 +7028,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 758, title: 'Trópusi Papayás Fagylalt', slug: 'tropusi-papayas-fagylalt',
-    description: 'Édes papaya selymes textúrájú, karib hangulatú gyümölcsfagylalt.',
+    description: 'Édes papaya selymes textúrájú, karib hangulatú gyümölcsfagylalt. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott. Vitaminokban gazdag és frissítő — a lelkiismeret sem szól bele.',
     metaDescription: 'Édes papaya selymes textúrájú, karib hangulatú gyümölcsfagylalt. — fagyi.com',
     category: 'Gyümölcs', difficulty: 'Könnyű', time: '10 perc', servings: 2,
     image: '/images/recipe-38.png', hasVideo: false,
@@ -7037,7 +7037,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 759, title: 'Friss Barackos Fagylalt', slug: 'friss-barackos-fagylalt',
-    description: 'Nyár közepén szedett, érett sárgabarack intenzív ízű fagylaltja.',
+    description: 'Nyár közepén szedett, érett sárgabarack intenzív ízű fagylaltja. 15 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Egyszerű alaprecept, amivel bárki sikerrel készítheti el.',
     metaDescription: 'Nyár közepén szedett, érett sárgabarack intenzív ízű fagylaltja. — fagyi.com',
     category: 'Gyümölcs', difficulty: 'Könnyű', time: '15 perc', servings: 4,
     image: '/images/recipe-39.png', hasVideo: false,
@@ -7046,7 +7046,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 760, title: 'Rétegezett Vegyes Bogyós Fagylalt', slug: 'retegezett-vegyes-bogyos-fagylalt',
-    description: 'Eper, áfonya, málna és fekete ribizli réteges, színes gyümölcsfagylalt.',
+    description: 'Eper, áfonya, málna és fekete ribizli réteges, színes gyümölcsfagylalt. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni. Friss gyümölcs, természetes ízek — cukrot is bátran csökkenthetsz ízlés szerint.',
     metaDescription: 'Eper, áfonya, málna és fekete ribizli réteges, színes gyümölcsfagylalt. — fagyi.com',
     category: 'Gyümölcs', difficulty: 'Közepes', time: '35 perc', servings: 4,
     image: '/images/recipe-40.png', hasVideo: false,
@@ -7055,7 +7055,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 761, title: 'Szilvás Fahéjas Fagylalt', slug: 'szilvas-fahejas-fagylalt',
-    description: 'Karamellizált szilva és ceyloni fahéj őszi hangulatú gyümölcsfagylalt.',
+    description: 'Karamellizált szilva és ceyloni fahéj őszi hangulatú gyümölcsfagylalt. Alig 10 perc alatt kész — az egyik leggyorsabb fagylalt recept. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető.',
     metaDescription: 'Karamellizált szilva és ceyloni fahéj őszi hangulatú gyümölcsfagylalt. — fagyi.com',
     category: 'Gyümölcs', difficulty: 'Könnyű', time: '10 perc', servings: 6,
     image: '/images/recipe-41.png', hasVideo: false,
@@ -7064,7 +7064,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 762, title: 'Friss Fügés Mézes Fagylalt', slug: 'friss-fuges-mezes-fagylalt',
-    description: 'Szezonális friss füge és akácméz krémes, mediterrán gyümölcsfagylalt.',
+    description: 'Szezonális friss füge és akácméz krémes, mediterrán gyümölcsfagylalt. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod. Nyáron friss, télen fagyasztott gyümölccsel is ugyanolyan jó.',
     metaDescription: 'Szezonális friss füge és akácméz krémes, mediterrán gyümölcsfagylalt. — fagyi.com',
     category: 'Gyümölcs', difficulty: 'Könnyű', time: '15 perc', servings: 6,
     image: '/images/recipe-42.png', hasVideo: false,
@@ -7073,7 +7073,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 763, title: 'Kék Áfonya Lemon Curd Fagylalt', slug: 'kek-afonya-lemon-curd-fagylalt',
-    description: 'Friss kék áfonya és házi lemon curd kiegyensúlyozott gyümölcsfagylalt.',
+    description: 'Friss kék áfonya és házi lemon curd kiegyensúlyozott gyümölcsfagylalt. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod. Nyáron friss, télen fagyasztott gyümölccsel is ugyanolyan jó.',
     metaDescription: 'Friss kék áfonya és házi lemon curd kiegyensúlyozott gyümölcsfagylalt. — fagyi.com',
     category: 'Gyümölcs', difficulty: 'Könnyű', time: '20 perc', servings: 8,
     image: '/images/recipe-43.png', hasVideo: true,
@@ -7082,7 +7082,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 764, title: 'Ananászos Kókuszos Fagylalt', slug: 'ananaszos-kokuszos-fagylalt',
-    description: 'Friss ananász és kókusztej trópusi, nyaralós gyümölcsfagylalt.',
+    description: 'Friss ananász és kókusztej trópusi, nyaralós gyümölcsfagylalt. Kb. 25 perc munkát igényel, a fagyasztás ideje nem számít bele. Otthon is elkészíthető, ha követed a lépéseket.',
     metaDescription: 'Friss ananász és kókusztej trópusi, nyaralós gyümölcsfagylalt. — fagyi.com',
     category: 'Gyümölcs', difficulty: 'Közepes', time: '25 perc', servings: 2,
     image: '/images/recipe-44.png', hasVideo: false,
@@ -7091,7 +7091,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 765, title: 'Szamorodni Szilva Fagylalt', slug: 'szamorodni-szilva-fagylalt',
-    description: 'Tokaji szamorodni borban áztatott szilva elegáns felnőtt fagylaltja.',
+    description: 'Tokaji szamorodni borban áztatott szilva elegáns felnőtt fagylaltja. Egyszerű alaprecept, amivel bárki sikerrel készítheti el. Nyáron friss, télen fagyasztott gyümölccsel is ugyanolyan jó.',
     metaDescription: 'Tokaji szamorodni borban áztatott szilva elegáns felnőtt fagylaltja. — fagyi.com',
     category: 'Gyümölcs', difficulty: 'Könnyű', time: '15 perc', servings: 4,
     image: '/images/recipe-45.png', hasVideo: false,
@@ -7100,7 +7100,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 766, title: 'Görögdinnye Feta Fagylalt', slug: 'gorogdinnye-feta-fagylalt',
-    description: 'Görög nyarak inspirációja: görögdinnye, feta morzsa és menta fagylatban.',
+    description: 'Görög nyarak inspirációja: görögdinnye, feta morzsa és menta fagylatban. 20 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető.',
     metaDescription: 'Görög nyarak inspirációja: görögdinnye, feta morzsa és menta fagylatban. — fagyi.com',
     category: 'Gyümölcs', difficulty: 'Könnyű', time: '20 perc', servings: 4,
     image: '/images/recipe-1.png', hasVideo: false,
@@ -7109,7 +7109,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 767, title: 'Érett Körte Fagylalt', slug: 'erett-korte-fagylalt',
-    description: 'William körte intenzív, vajas gyümölcsíze krémes tejszínes fagylaltban.',
+    description: 'William körte intenzív, vajas gyümölcsíze krémes tejszínes fagylaltban. Mindössze 10 perc alatt az asztalon van. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető.',
     metaDescription: 'William körte intenzív, vajas gyümölcsíze krémes tejszínes fagylaltban. — fagyi.com',
     category: 'Gyümölcs', difficulty: 'Könnyű', time: '10 perc', servings: 6,
     image: '/images/recipe-2.png', hasVideo: false,
@@ -7118,7 +7118,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 768, title: 'Cseresznyés Vanília Fagylalt', slug: 'cseresznyes-vanilia-fagylalt',
-    description: 'Édes cseresznye és bourbon vanília klasszikus Black Forest ihletésű fagylalt.',
+    description: 'Édes cseresznye és bourbon vanília klasszikus Black Forest ihletésű fagylalt. 30 perc a tényleges munka — a várakozás megéri. Egy kis előkészítést igényel, de az eredmény minden percet megér.',
     metaDescription: 'Édes cseresznye és bourbon vanília klasszikus Black Forest ihletésű fagylalt. — fagyi.com',
     category: 'Gyümölcs', difficulty: 'Közepes', time: '30 perc', servings: 6,
     image: '/images/recipe-3.png', hasVideo: false,
@@ -7127,7 +7127,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 769, title: 'Fehér Őszibarackos Pezsgős Fagylalt', slug: 'feher-oszibarackos-pezsgos-fagylalt',
-    description: 'Bellini koktél inspirálta fehér őszibarack és pezsgő fagylalt.',
+    description: 'Bellini koktél inspirálta fehér őszibarack és pezsgő fagylalt. Mindössze 20 perc alatt az asztalon van. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető.',
     metaDescription: 'Bellini koktél inspirálta fehér őszibarack és pezsgő fagylalt. — fagyi.com',
     category: 'Gyümölcs', difficulty: 'Könnyű', time: '20 perc', servings: 8,
     image: '/images/recipe-4.png', hasVideo: false,
@@ -7136,7 +7136,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 770, title: 'Licsis Rózsa Fagylalt', slug: 'licsis-rozsa-fagylalt',
-    description: 'Ázsiai licsimag és rózsa sziruplé délkelet-ázsiai ihletésű gyümölcsfagylalt.',
+    description: 'Ázsiai licsimag és rózsa sziruplé délkelet-ázsiai ihletésű gyümölcsfagylalt. Egyszerű alaprecept, amivel bárki sikerrel készítheti el. Friss gyümölcs, természetes ízek — cukrot is bátran csökkenthetsz ízlés szerint.',
     metaDescription: 'Ázsiai licsimag és rózsa sziruplé délkelet-ázsiai ihletésű gyümölcsfagylalt. — fagyi.com',
     category: 'Gyümölcs', difficulty: 'Könnyű', time: '10 perc', servings: 2,
     image: '/images/recipe-5.png', hasVideo: true,
@@ -7145,7 +7145,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 771, title: 'Datolyás Karamell Fagylalt', slug: 'datolyas-karamell-fagylalt',
-    description: 'Közel-keleti Medjool datolya karamelles, természetesen édes gyümölcsfagylalt.',
+    description: 'Közel-keleti Medjool datolya karamelles, természetesen édes gyümölcsfagylalt. Mindössze 15 perc alatt az asztalon van. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá.',
     metaDescription: 'Közel-keleti Medjool datolya karamelles, természetesen édes gyümölcsfagylalt. — fagyi.com',
     category: 'Gyümölcs', difficulty: 'Könnyű', time: '15 perc', servings: 4,
     image: '/images/recipe-6.png', hasVideo: false,
@@ -7154,7 +7154,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 772, title: 'Pomegranátos Mézes Fagylalt', slug: 'pomegranatos-mezes-fagylalt',
-    description: 'Perzsa gránátalma és virágméz egzotikus, antioxidáns dús fagylalt.',
+    description: 'Perzsa gránátalma és virágméz egzotikus, antioxidáns dús fagylalt. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni. Friss gyümölcs, természetes ízek — cukrot is bátran csökkenthetsz ízlés szerint.',
     metaDescription: 'Perzsa gránátalma és virágméz egzotikus, antioxidáns dús fagylalt. — fagyi.com',
     category: 'Gyümölcs', difficulty: 'Közepes', time: '35 perc', servings: 4,
     image: '/images/recipe-7.png', hasVideo: false,
@@ -7163,7 +7163,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 773, title: 'Cantaloupe Mentás Fagylalt', slug: 'cantaloupe-mentas-fagylalt',
-    description: 'Édes cantaloupe dinnye és friss borsmenta frissítő nyári fagylalt.',
+    description: 'Édes cantaloupe dinnye és friss borsmenta frissítő nyári fagylalt. Mindössze 10 perc alatt az asztalon van. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető.',
     metaDescription: 'Édes cantaloupe dinnye és friss borsmenta frissítő nyári fagylalt. — fagyi.com',
     category: 'Gyümölcs', difficulty: 'Könnyű', time: '10 perc', servings: 6,
     image: '/images/recipe-8.png', hasVideo: false,
@@ -7172,7 +7172,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 774, title: 'Nektarinos Amarettós Fagylalt', slug: 'nektarinos-amarettos-fagylalt',
-    description: 'Érett nektarin és mandula-amaretto olasz ihletésű gyümölcsfagylalt.',
+    description: 'Érett nektarin és mandula-amaretto olasz ihletésű gyümölcsfagylalt. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott. Nyáron friss, télen fagyasztott gyümölccsel is ugyanolyan jó.',
     metaDescription: 'Érett nektarin és mandula-amaretto olasz ihletésű gyümölcsfagylalt. — fagyi.com',
     category: 'Gyümölcs', difficulty: 'Könnyű', time: '15 perc', servings: 6,
     image: '/images/recipe-9.png', hasVideo: false,
@@ -7181,7 +7181,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 775, title: 'Erdei Gyümölcsös Fagylalt', slug: 'erdei-gyumolcsos-fagylalt',
-    description: 'Erdőből szedett áfonya, szeder és málna vegyes bogyós fagylalt.',
+    description: 'Erdőből szedett áfonya, szeder és málna vegyes bogyós fagylalt. Alig 20 perc alatt kész — az egyik leggyorsabb fagylalt recept. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető.',
     metaDescription: 'Erdőből szedett áfonya, szeder és málna vegyes bogyós fagylalt. — fagyi.com',
     category: 'Gyümölcs', difficulty: 'Könnyű', time: '20 perc', servings: 8,
     image: '/images/recipe-10.png', hasVideo: false,
@@ -7190,7 +7190,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 776, title: 'Kókusztejes Mangó Vegán Fagylalt', slug: 'kokusztejes-mango-vegan-fagylalt',
-    description: 'Krémes kókusztej és édes Alphonso mangó tojás-tej mentes trópusi fagylalt.',
+    description: 'Krémes kókusztej és édes Alphonso mangó tojás-tej mentes trópusi fagylalt. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott. Kókusztej vagy növényi tej alapján — krémes és gazdag, ahogy a fagylaltnak lennie kell.',
     metaDescription: 'Krémes kókusztej és édes Alphonso mangó tojás-tej mentes trópusi fagylalt. — fagyi.com',
     category: 'Vegán', difficulty: 'Könnyű', time: '10 perc', servings: 2,
     image: '/images/recipe-11.png', hasVideo: false,
@@ -7199,7 +7199,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 777, title: 'Kesudió Tejszínes Vanília Fagylalt', slug: 'kesudio-tejszines-vanilia-fagylalt',
-    description: 'Beáztatott kesudiókból készült saját tejszín vaníliás vegán fagyialap.',
+    description: 'Beáztatott kesudiókból készült saját tejszín vaníliás vegán fagyialap. Mindössze 15 perc alatt az asztalon van. Egyszerű alaprecept, amivel bárki sikerrel készítheti el.',
     metaDescription: 'Beáztatott kesudiókból készült saját tejszín vaníliás vegán fagyialap. — fagyi.com',
     category: 'Vegán', difficulty: 'Könnyű', time: '15 perc', servings: 4,
     image: '/images/recipe-12.png', hasVideo: true,
@@ -7208,7 +7208,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 778, title: 'Banánból Nicecream Epres', slug: 'bananbol-nicecream-epres',
-    description: 'Érett fagyasztott banán és eper két hozzávalóból, gép nélkül.',
+    description: 'Érett fagyasztott banán és eper két hozzávalóból, gép nélkül. Alig 20 perc alatt kész — az egyik leggyorsabb fagylalt recept. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod.',
     metaDescription: 'Érett fagyasztott banán és eper két hozzávalóból, gép nélkül. — fagyi.com',
     category: 'Vegán', difficulty: 'Könnyű', time: '20 perc', servings: 4,
     image: '/images/recipe-13.png', hasVideo: false,
@@ -7217,7 +7217,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 779, title: 'Avokádós Kókuszos Vegán Fagylalt', slug: 'avokados-kokuszos-vegan-fagylalt',
-    description: 'Krémes avokádó és kókusztej egyedi, bársonyos vegán fagylalt.',
+    description: 'Krémes avokádó és kókusztej egyedi, bársonyos vegán fagylalt. A 25 perc munkafázis után a hűtő elvégzi a többit. Otthon is elkészíthető, ha követed a lépéseket.',
     metaDescription: 'Krémes avokádó és kókusztej egyedi, bársonyos vegán fagylalt. — fagyi.com',
     category: 'Vegán', difficulty: 'Közepes', time: '25 perc', servings: 6,
     image: '/images/recipe-14.png', hasVideo: false,
@@ -7226,7 +7226,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 780, title: 'Kakaós Kókusztejes Vegán', slug: 'kakaos-kokusztejes-vegan',
-    description: 'Nyers kakaópor és kókusztej étcsokoládés vegán fagylalt természetesen.',
+    description: 'Nyers kakaópor és kókusztej étcsokoládés vegán fagylalt természetesen. Alig 15 perc alatt kész — az egyik leggyorsabb fagylalt recept. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető.',
     metaDescription: 'Nyers kakaópor és kókusztej étcsokoládés vegán fagylalt természetesen. — fagyi.com',
     category: 'Vegán', difficulty: 'Könnyű', time: '15 perc', servings: 6,
     image: '/images/recipe-15.png', hasVideo: false,
@@ -7235,7 +7235,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 781, title: 'Zabtejes Mogyorós Vegán Fagylalt', slug: 'zabtejes-mogyoros-vegan-fagylalt',
-    description: 'Zabtejes alap pirított mogyoróval — krémes és táplálkozásban gazdag.',
+    description: 'Zabtejes alap pirított mogyoróval — krémes és táplálkozásban gazdag. Egyszerű alaprecept, amivel bárki sikerrel készítheti el. Mindenki megeheti — tejérzékenyeknek, vegánoknak és hagyományos ízlésűeknek egyaránt.',
     metaDescription: 'Zabtejes alap pirított mogyoróval — krémes és táplálkozásban gazdag. — fagyi.com',
     category: 'Vegán', difficulty: 'Könnyű', time: '20 perc', servings: 8,
     image: '/images/recipe-16.png', hasVideo: false,
@@ -7244,7 +7244,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 782, title: 'Édes Burgonyás Vegán Fagylalt', slug: 'edes-burgonyas-vegan-fagylalt',
-    description: 'Édesburgonya és kókusztej afrikai ihletésű narancssárga vegán fagylalt.',
+    description: 'Édesburgonya és kókusztej afrikai ihletésű narancssárga vegán fagylalt. Mindössze 10 perc alatt az asztalon van. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető.',
     metaDescription: 'Édesburgonya és kókusztej afrikai ihletésű narancssárga vegán fagylalt. — fagyi.com',
     category: 'Vegán', difficulty: 'Könnyű', time: '10 perc', servings: 2,
     image: '/images/recipe-17.png', hasVideo: false,
@@ -7253,7 +7253,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 783, title: 'Áfonyás Kendermagos Vegán', slug: 'afonyas-kendermagos-vegan',
-    description: 'Kék áfonya és kendermagtej antioxidáns gazdag lila-kék vegán fagylalt.',
+    description: 'Kék áfonya és kendermagtej antioxidáns gazdag lila-kék vegán fagylalt. 30 perc a tényleges munka — a várakozás megéri. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek.',
     metaDescription: 'Kék áfonya és kendermagtej antioxidáns gazdag lila-kék vegán fagylalt. — fagyi.com',
     category: 'Vegán', difficulty: 'Közepes', time: '30 perc', servings: 4,
     image: '/images/recipe-18.png', hasVideo: false,
@@ -7262,7 +7262,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 784, title: 'Chia Magos Vegán Mangó Parfé', slug: 'chia-magos-vegan-mango-parfe',
-    description: 'Mangó purée és chia mag réteges vegán parfé a-vitaminnal teli.',
+    description: 'Mangó purée és chia mag réteges vegán parfé a-vitaminnal teli. Alig 20 perc alatt kész — az egyik leggyorsabb fagylalt recept. Egyszerű alaprecept, amivel bárki sikerrel készítheti el.',
     metaDescription: 'Mangó purée és chia mag réteges vegán parfé a-vitaminnal teli. — fagyi.com',
     category: 'Vegán', difficulty: 'Könnyű', time: '20 perc', servings: 4,
     image: '/images/recipe-19.png', hasVideo: true,
@@ -7271,7 +7271,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 785, title: 'Rizsitej Matcha Vegán Fagylalt', slug: 'rizsitej-matcha-vegan-fagylalt',
-    description: 'Japán matcha és rizsitej könnyed, zöld, ázsiai vegán fagylalt.',
+    description: 'Japán matcha és rizsitej könnyed, zöld, ázsiai vegán fagylalt. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod. Kókusztej vagy növényi tej alapján — krémes és gazdag, ahogy a fagylaltnak lennie kell.',
     metaDescription: 'Japán matcha és rizsitej könnyed, zöld, ázsiai vegán fagylalt. — fagyi.com',
     category: 'Vegán', difficulty: 'Könnyű', time: '10 perc', servings: 6,
     image: '/images/recipe-20.png', hasVideo: false,
@@ -7280,7 +7280,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 786, title: 'Makadámdió Tejszínes Vegán', slug: 'makadamdio-tejszines-vegan',
-    description: 'Hawaii makadámdió saját fehér tejszíne vaníliás vegán fagyialaphoz.',
+    description: 'Hawaii makadámdió saját fehér tejszíne vaníliás vegán fagyialaphoz. Alig 15 perc alatt kész — az egyik leggyorsabb fagylalt recept. Egyszerű alaprecept, amivel bárki sikerrel készítheti el.',
     metaDescription: 'Hawaii makadámdió saját fehér tejszíne vaníliás vegán fagyialaphoz. — fagyi.com',
     category: 'Vegán', difficulty: 'Könnyű', time: '15 perc', servings: 6,
     image: '/images/recipe-21.png', hasVideo: false,
@@ -7289,7 +7289,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 787, title: 'Vegán Citromszörpös Sorbet', slug: 'vegan-citromszorpos-sorbet',
-    description: 'Természetes citromszörpből készült, nulla tejtermékes, vegán citromos sorbet.',
+    description: 'Természetes citromszörpből készült, nulla tejtermékes, vegán citromos sorbet. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek. Mindenki megeheti — tejérzékenyeknek, vegánoknak és hagyományos ízlésűeknek egyaránt.',
     metaDescription: 'Természetes citromszörpből készült, nulla tejtermékes, vegán citromos sorbet. — fagyi.com',
     category: 'Vegán', difficulty: 'Közepes', time: '35 perc', servings: 8,
     image: '/images/recipe-22.png', hasVideo: false,
@@ -7298,7 +7298,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 788, title: 'Kókuszos Fekete Szezámos Vegán', slug: 'kokuszos-fekete-szezamos-vegan',
-    description: 'Fekete szezám és kókusztej japán-ázsiai vegán fekete fagylalt.',
+    description: 'Fekete szezám és kókusztej japán-ázsiai vegán fekete fagylalt. Mindössze 10 perc alatt az asztalon van. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott.',
     metaDescription: 'Fekete szezám és kókusztej japán-ázsiai vegán fekete fagylalt. — fagyi.com',
     category: 'Vegán', difficulty: 'Könnyű', time: '10 perc', servings: 2,
     image: '/images/recipe-23.png', hasVideo: false,
@@ -7307,7 +7307,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 789, title: 'Mandulatejes Fahéjas Vegán', slug: 'mandulatejes-fahejas-vegan',
-    description: 'Mandulattej és ceyloni fahéj fűszeres, szinte ír kávés karakterű vegán fagylalt.',
+    description: 'Mandulattej és ceyloni fahéj fűszeres, szinte ír kávés karakterű vegán fagylalt. Alig 15 perc alatt kész — az egyik leggyorsabb fagylalt recept. Egyszerű alaprecept, amivel bárki sikerrel készítheti el.',
     metaDescription: 'Mandulattej és ceyloni fahéj fűszeres, szinte ír kávés karakterű vegán fagylalt. — fagyi.com',
     category: 'Vegán', difficulty: 'Könnyű', time: '15 perc', servings: 4,
     image: '/images/recipe-24.png', hasVideo: false,
@@ -7316,7 +7316,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 790, title: 'Kézműves Vegán Karamell', slug: 'kezmuves-vegan-karamell',
-    description: 'Barna cukorból és kókuszzsírból főzött vegán karamelltejszín alapú fagylalt.',
+    description: 'Barna cukorból és kókuszzsírból főzött vegán karamelltejszín alapú fagylalt. 20 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott.',
     metaDescription: 'Barna cukorból és kókuszzsírból főzött vegán karamelltejszín alapú fagylalt. — fagyi.com',
     category: 'Vegán', difficulty: 'Könnyű', time: '20 perc', servings: 4,
     image: '/images/recipe-25.png', hasVideo: false,
@@ -7325,7 +7325,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 791, title: 'Vegán Csokoládé Mogyorós', slug: 'vegan-csokolade-mogyoros',
-    description: 'Nyers kakaó és mogyoróvaj vegán csokis-mogyorós gombóc.',
+    description: 'Nyers kakaó és mogyoróvaj vegán csokis-mogyorós gombóc. 25 perc a tényleges munka — a várakozás megéri. Otthon is elkészíthető, ha követed a lépéseket.',
     metaDescription: 'Nyers kakaó és mogyoróvaj vegán csokis-mogyorós gombóc. — fagyi.com',
     category: 'Vegán', difficulty: 'Közepes', time: '25 perc', servings: 6,
     image: '/images/recipe-26.png', hasVideo: true,
@@ -7334,7 +7334,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 792, title: 'Tamarind Kókuszos Vegán', slug: 'tamarind-kokuszos-vegan',
-    description: 'Dél-ázsiai tamarind savanyú és édes kontrasztja kókusztejes vegán fagyiban.',
+    description: 'Dél-ázsiai tamarind savanyú és édes kontrasztja kókusztejes vegán fagyiban. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető. Kókusztej vagy növényi tej alapján — krémes és gazdag, ahogy a fagylaltnak lennie kell.',
     metaDescription: 'Dél-ázsiai tamarind savanyú és édes kontrasztja kókusztejes vegán fagyiban. — fagyi.com',
     category: 'Vegán', difficulty: 'Könnyű', time: '15 perc', servings: 6,
     image: '/images/recipe-27.png', hasVideo: false,
@@ -7343,7 +7343,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 793, title: 'Vegán Epres Koko Fagylalt', slug: 'vegan-epres-koko-fagylalt',
-    description: 'Fagyasztott eper és kókusztej kéthozzávaló vegán reggeli fagylalt.',
+    description: 'Fagyasztott eper és kókusztej kéthozzávaló vegán reggeli fagylalt. Mindössze 20 perc alatt az asztalon van. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod.',
     metaDescription: 'Fagyasztott eper és kókusztej kéthozzávaló vegán reggeli fagylalt. — fagyi.com',
     category: 'Vegán', difficulty: 'Könnyű', time: '20 perc', servings: 8,
     image: '/images/recipe-28.png', hasVideo: false,
@@ -7352,7 +7352,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 794, title: 'Eritritos Vaníliás Fagylalt', slug: 'eritritos-vanilias-fagylalt',
-    description: 'Eritriollal édesített teljes értékű vaníliás fagylalt — 0 glikémiás index.',
+    description: 'Eritriollal édesített teljes értékű vaníliás fagylalt — 0 glikémiás index. Alig 10 perc alatt kész — az egyik leggyorsabb fagylalt recept. Egyszerű alaprecept, amivel bárki sikerrel készítheti el.',
     metaDescription: 'Eritriollal édesített teljes értékű vaníliás fagylalt — 0 glikémiás index. — fagyi.com',
     category: 'Cukormentes', difficulty: 'Könnyű', time: '10 perc', servings: 2,
     image: '/images/recipe-29.png', hasVideo: false,
@@ -7361,7 +7361,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 795, title: 'Steviás Epres Fagylalt', slug: 'stevias-epres-fagylalt',
-    description: 'Stevia cseppekkel édesített friss epres fagylalt, cukorbetegeknek is.',
+    description: 'Stevia cseppekkel édesített friss epres fagylalt, cukorbetegeknek is. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni. Cukor nélkül is tökéletesen krémes és kielégítő.',
     metaDescription: 'Stevia cseppekkel édesített friss epres fagylalt, cukorbetegeknek is. — fagyi.com',
     category: 'Cukormentes', difficulty: 'Közepes', time: '30 perc', servings: 4,
     image: '/images/recipe-30.png', hasVideo: false,
@@ -7370,7 +7370,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 796, title: 'Xilitoles Csokis Fagylalt', slug: 'xilitoles-csokis-fagylalt',
-    description: 'Xilitollal édesített, fogbarát étcsokoládés fogylalt naponta fogyasztható.',
+    description: 'Xilitollal édesített, fogbarát étcsokoládés fogylalt naponta fogyasztható. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott. Édes élmény bűntudat nélkül — az egész família megkóstolhatja.',
     metaDescription: 'Xilitollal édesített, fogbarát étcsokoládés fogylalt naponta fogyasztható. — fagyi.com',
     category: 'Cukormentes', difficulty: 'Könnyű', time: '20 perc', servings: 4,
     image: '/images/recipe-31.png', hasVideo: false,
@@ -7379,7 +7379,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 797, title: 'Maltitoles Csokoládé Fagylalt', slug: 'maltitoles-csokolade-fagylalt',
-    description: 'Maltitol cukoralkohollal édesített, szinte bolti textúrájú csokis fagylalt.',
+    description: 'Maltitol cukoralkohollal édesített, szinte bolti textúrájú csokis fagylalt. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni. Cukor helyett természetes édesítő — az ízből nem kell engedni.',
     metaDescription: 'Maltitol cukoralkohollal édesített, szinte bolti textúrájú csokis fagylalt. — fagyi.com',
     category: 'Cukormentes', difficulty: 'Közepes', time: '25 perc', servings: 6,
     image: '/images/recipe-32.png', hasVideo: false,
@@ -7388,7 +7388,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 798, title: 'Cukormentes Kókusztejes Mangó', slug: 'cukormentes-kokusztejes-mango',
-    description: 'Eritritollal édesített kókusztejes mangó fagylalt fruktózmentes.',
+    description: 'Eritritollal édesített kókusztejes mangó fagylalt fruktózmentes. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető. Édes élmény bűntudat nélkül — az egész família megkóstolhatja.',
     metaDescription: 'Eritritollal édesített kókusztejes mangó fagylalt fruktózmentes. — fagyi.com',
     category: 'Cukormentes', difficulty: 'Könnyű', time: '15 perc', servings: 6,
     image: '/images/recipe-33.png', hasVideo: true,
@@ -7397,7 +7397,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 799, title: 'Cukormentes Fahéjas Alma Sorbet', slug: 'cukormentes-fahejas-alma-sorbet',
-    description: 'Természetes almából és ceyloni fahéjból, hozzáadott cukor nélkül.',
+    description: 'Természetes almából és ceyloni fahéjból, hozzáadott cukor nélkül. Egy kis előkészítést igényel, de az eredmény minden percet megér. Cukor nélkül is tökéletesen krémes és kielégítő.',
     metaDescription: 'Természetes almából és ceyloni fahéjból, hozzáadott cukor nélkül. — fagyi.com',
     category: 'Cukormentes', difficulty: 'Közepes', time: '35 perc', servings: 8,
     image: '/images/recipe-34.png', hasVideo: false,
@@ -7406,7 +7406,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 800, title: 'Agávés Citromos Sorbet', slug: 'agaves-citromos-sorbet',
-    description: 'Alacsony glikémiás agávésziruppal édesített frissítő citromos sorbet.',
+    description: 'Alacsony glikémiás agávésziruppal édesített frissítő citromos sorbet. Alig 10 perc alatt kész — az egyik leggyorsabb fagylalt recept. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod.',
     metaDescription: 'Alacsony glikémiás agávésziruppal édesített frissítő citromos sorbet. — fagyi.com',
     category: 'Cukormentes', difficulty: 'Könnyű', time: '10 perc', servings: 2,
     image: '/images/recipe-35.png', hasVideo: false,
@@ -7415,7 +7415,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 801, title: 'Steviás Pisztácia Gelato', slug: 'stevias-pisztacia-gelato',
-    description: 'Steviával édesített prémium pisztáciagelato — cukormentes olasz élmény.',
+    description: 'Steviával édesített prémium pisztáciagelato — cukormentes olasz élmény. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek. Diabéteszeseknek és cukrot kerülőknek is biztonságos édesség.',
     metaDescription: 'Steviával édesített prémium pisztáciagelato — cukormentes olasz élmény. — fagyi.com',
     category: 'Cukormentes', difficulty: 'Közepes', time: '30 perc', servings: 4,
     image: '/images/recipe-36.png', hasVideo: false,
@@ -7424,7 +7424,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 802, title: 'Monk Fruit Vaníliás Fagylalt', slug: 'monk-fruit-vanilias-fagylalt',
-    description: 'Szerzetesi gyümölcs édesítővel készített vaníliás, nulla cukor fagylalt.',
+    description: 'Szerzetesi gyümölcs édesítővel készített vaníliás, nulla cukor fagylalt. Alig 20 perc alatt kész — az egyik leggyorsabb fagylalt recept. Egyszerű alaprecept, amivel bárki sikerrel készítheti el.',
     metaDescription: 'Szerzetesi gyümölcs édesítővel készített vaníliás, nulla cukor fagylalt. — fagyi.com',
     category: 'Cukormentes', difficulty: 'Könnyű', time: '20 perc', servings: 4,
     image: '/images/recipe-37.png', hasVideo: false,
@@ -7433,7 +7433,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 803, title: 'Eritritos Málna Sorbet', slug: 'eritritos-malna-sorbet',
-    description: 'Eritritollal édesített, élénkpiros málna sorbet — kalóriaszegény és élvezetes.',
+    description: 'Eritritollal édesített, élénkpiros málna sorbet — kalóriaszegény és élvezetes. Kb. 25 perc munkát igényel, a fagyasztás ideje nem számít bele. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek.',
     metaDescription: 'Eritritollal édesített, élénkpiros málna sorbet — kalóriaszegény és élvezetes. — fagyi.com',
     category: 'Cukormentes', difficulty: 'Közepes', time: '25 perc', servings: 6,
     image: '/images/recipe-38.png', hasVideo: false,
@@ -7442,7 +7442,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 804, title: 'Cukormentes Kávés Gelato', slug: 'cukormentes-kaves-gelato',
-    description: 'Xilitollal édesített, intenzív kávés gelato édességszeretőknek is.',
+    description: 'Xilitollal édesített, intenzív kávés gelato édességszeretőknek is. Mindössze 15 perc alatt az asztalon van. Egyszerű alaprecept, amivel bárki sikerrel készítheti el.',
     metaDescription: 'Xilitollal édesített, intenzív kávés gelato édességszeretőknek is. — fagyi.com',
     category: 'Cukormentes', difficulty: 'Könnyű', time: '15 perc', servings: 6,
     image: '/images/recipe-39.png', hasVideo: false,
@@ -7451,7 +7451,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 805, title: 'Steviás Csokis Parfé', slug: 'stevias-csokis-parfe',
-    description: 'Steviával édesített tojáshab alapú csokoládés parfé gép nélkül.',
+    description: 'Steviával édesített tojáshab alapú csokoládés parfé gép nélkül. A 35 perc munkafázis után a hűtő elvégzi a többit. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek.',
     metaDescription: 'Steviával édesített tojáshab alapú csokoládés parfé gép nélkül. — fagyi.com',
     category: 'Cukormentes', difficulty: 'Közepes', time: '35 perc', servings: 8,
     image: '/images/recipe-40.png', hasVideo: true,
@@ -7460,7 +7460,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 806, title: 'Cukormentes Görög Joghurtos', slug: 'cukormentes-gorog-joghurtos',
-    description: 'Naturál görög joghurt és stevia frissítő, krémes, savanyúédes fagylalt.',
+    description: 'Naturál görög joghurt és stevia frissítő, krémes, savanyúédes fagylalt. Alig 10 perc alatt kész — az egyik leggyorsabb fagylalt recept. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott.',
     metaDescription: 'Naturál görög joghurt és stevia frissítő, krémes, savanyúédes fagylalt. — fagyi.com',
     category: 'Cukormentes', difficulty: 'Könnyű', time: '10 perc', servings: 2,
     image: '/images/recipe-41.png', hasVideo: false,
@@ -7469,7 +7469,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 807, title: 'Eritritos Gesztenye Fagylalt', slug: 'eritritos-gesztenye-fagylalt',
-    description: 'Eritritollal édesített, szezonális gesztenyés fagylalt természetes ízzel.',
+    description: 'Eritritollal édesített, szezonális gesztenyés fagylalt természetes ízzel. Otthon is elkészíthető, ha követed a lépéseket. Édes élmény bűntudat nélkül — az egész família megkóstolhatja.',
     metaDescription: 'Eritritollal édesített, szezonális gesztenyés fagylalt természetes ízzel. — fagyi.com',
     category: 'Cukormentes', difficulty: 'Közepes', time: '30 perc', servings: 4,
     image: '/images/recipe-42.png', hasVideo: false,
@@ -7478,7 +7478,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 808, title: 'Cukormentes Citromos Parfé', slug: 'cukormentes-citromos-parfe',
-    description: 'Xilitollal édesített krémes citromos parfé — gép nélkül is krémes.',
+    description: 'Xilitollal édesített krémes citromos parfé — gép nélkül is krémes. Alig 20 perc alatt kész — az egyik leggyorsabb fagylalt recept. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető.',
     metaDescription: 'Xilitollal édesített krémes citromos parfé — gép nélkül is krémes. — fagyi.com',
     category: 'Cukormentes', difficulty: 'Könnyű', time: '20 perc', servings: 4,
     image: '/images/recipe-43.png', hasVideo: false,
@@ -7487,7 +7487,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 809, title: 'Alacsony Glikémiás Tejszínes Eper', slug: 'alacsony-glikemias-tejszines-eper',
-    description: 'Agávésziruppal édesített, krémes epres fagylalt 35 alatti GI értékkel.',
+    description: 'Agávésziruppal édesített, krémes epres fagylalt 35 alatti GI értékkel. Némi konyhai tapasztalattal bátran belevághat bárki. Diabéteszeseknek és cukrot kerülőknek is biztonságos édesség.',
     metaDescription: 'Agávésziruppal édesített, krémes epres fagylalt 35 alatti GI értékkel. — fagyi.com',
     category: 'Cukormentes', difficulty: 'Közepes', time: '25 perc', servings: 6,
     image: '/images/recipe-44.png', hasVideo: false,
@@ -7496,7 +7496,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 810, title: 'Cukormentes Mogyorókrémes Fagylalt', slug: 'cukormentes-mogyorokremes-fagylalt',
-    description: 'Eritritollal édesített természetes mogyoróvajjal gazdagított krémes fagylalt.',
+    description: 'Eritritollal édesített természetes mogyoróvajjal gazdagított krémes fagylalt. 15 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá.',
     metaDescription: 'Eritritollal édesített természetes mogyoróvajjal gazdagított krémes fagylalt. — fagyi.com',
     category: 'Cukormentes', difficulty: 'Könnyű', time: '15 perc', servings: 6,
     image: '/images/recipe-45.png', hasVideo: false,
@@ -7505,7 +7505,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 811, title: 'Cukormentes Fekete Erdő Fagylalt', slug: 'cukormentes-fekete-erdo-fagylalt',
-    description: 'Étcsokoládé és meggy cukormentes, elegáns fekete-erdő fagylalt.',
+    description: 'Étcsokoládé és meggy cukormentes, elegáns fekete-erdő fagylalt. 35 perc a tényleges munka — a várakozás megéri. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek.',
     metaDescription: 'Étcsokoládé és meggy cukormentes, elegáns fekete-erdő fagylalt. — fagyi.com',
     category: 'Cukormentes', difficulty: 'Közepes', time: '35 perc', servings: 8,
     image: '/images/recipe-1.png', hasVideo: false,
@@ -7514,7 +7514,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 812, title: 'Fehérjés Vaníliás Diétás Fagylalt', slug: 'feherjes-vanilias-dietas-fagylalt',
-    description: 'Alacsony kalóriás, fehérjével dúsított vaníliás fagylalt fogyókúrázóknak.',
+    description: 'Alacsony kalóriás, fehérjével dúsított vaníliás fagylalt fogyókúrázóknak. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá. Könnyített recept, amely a fogyókúrázók számára is engedélyezett.',
     metaDescription: 'Alacsony kalóriás, fehérjével dúsított vaníliás fagylalt fogyókúrázóknak. — fagyi.com',
     category: 'Diétás', difficulty: 'Könnyű', time: '10 perc', servings: 2,
     image: '/images/recipe-2.png', hasVideo: true,
@@ -7523,7 +7523,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 813, title: 'Görög Joghurtos Eper Diétás', slug: 'gorog-joghurtos-eper-dietas',
-    description: '0%-os görög joghurtból és friss eperből könnyű, diétás fagylalt.',
+    description: '0%-os görög joghurtból és friss eperből könnyű, diétás fagylalt. Alig 15 perc alatt kész — az egyik leggyorsabb fagylalt recept. Egyszerű alaprecept, amivel bárki sikerrel készítheti el.',
     metaDescription: '0%-os görög joghurtból és friss eperből könnyű, diétás fagylalt. — fagyi.com',
     category: 'Diétás', difficulty: 'Könnyű', time: '15 perc', servings: 4,
     image: '/images/recipe-3.png', hasVideo: false,
@@ -7532,7 +7532,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 814, title: 'Kalóriaszegény Citromos Sorbet', slug: 'kaloriaszegeny-citromos-sorbet',
-    description: 'Mindössze 80 kcal/adag frissítő citromos sorbet diétázóknak.',
+    description: 'Mindössze 80 kcal/adag frissítő citromos sorbet diétázóknak. 20 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Egyszerű alaprecept, amivel bárki sikerrel készítheti el.',
     metaDescription: 'Mindössze 80 kcal/adag frissítő citromos sorbet diétázóknak. — fagyi.com',
     category: 'Diétás', difficulty: 'Könnyű', time: '20 perc', servings: 4,
     image: '/images/recipe-4.png', hasVideo: false,
@@ -7541,7 +7541,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 815, title: 'Sovány Tejszínes Vanília', slug: 'sovany-tejszines-vanilia',
-    description: 'Csökkentett zsírtartalmú tejszínből készült könnyű vaníliás fagylalt.',
+    description: 'Csökkentett zsírtartalmú tejszínből készült könnyű vaníliás fagylalt. Mindössze 10 perc alatt az asztalon van. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá.',
     metaDescription: 'Csökkentett zsírtartalmú tejszínből készült könnyű vaníliás fagylalt. — fagyi.com',
     category: 'Diétás', difficulty: 'Könnyű', time: '10 perc', servings: 6,
     image: '/images/recipe-5.png', hasVideo: false,
@@ -7550,7 +7550,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 816, title: 'Diétás Csokis Fagylalt', slug: 'dietas-csokis-fagylalt',
-    description: 'Kakaóporos, tejcsökkentett, alacsony kalóriás csokis fagylalt.',
+    description: 'Kakaóporos, tejcsökkentett, alacsony kalóriás csokis fagylalt. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott. Könnyített recept, amely a fogyókúrázók számára is engedélyezett.',
     metaDescription: 'Kakaóporos, tejcsökkentett, alacsony kalóriás csokis fagylalt. — fagyi.com',
     category: 'Diétás', difficulty: 'Könnyű', time: '15 perc', servings: 6,
     image: '/images/recipe-6.png', hasVideo: false,
@@ -7559,7 +7559,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 817, title: 'Quark Alapú Fagylalt', slug: 'quark-alapu-fagylalt',
-    description: 'Sovány quark túró magas fehérjetartalmú, alacsony zsírú fagylalt alap.',
+    description: 'Sovány quark túró magas fehérjetartalmú, alacsony zsírú fagylalt alap. Alig 20 perc alatt kész — az egyik leggyorsabb fagylalt recept. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod.',
     metaDescription: 'Sovány quark túró magas fehérjetartalmú, alacsony zsírú fagylalt alap. — fagyi.com',
     category: 'Diétás', difficulty: 'Könnyű', time: '20 perc', servings: 8,
     image: '/images/recipe-7.png', hasVideo: false,
@@ -7568,7 +7568,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 818, title: 'Diétás Bogyós Parfé', slug: 'dietas-bogyos-parfe',
-    description: 'Kevés kalóriával, friss bogyós gyümölcsből és sovány túróból réteges parfé.',
+    description: 'Kevés kalóriával, friss bogyós gyümölcsből és sovány túróból réteges parfé. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod. Kalóriabevitel csökkentésével sem kell feláldozni az ízeket.',
     metaDescription: 'Kevés kalóriával, friss bogyós gyümölcsből és sovány túróból réteges parfé. — fagyi.com',
     category: 'Diétás', difficulty: 'Könnyű', time: '10 perc', servings: 2,
     image: '/images/recipe-8.png', hasVideo: false,
@@ -7577,7 +7577,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 819, title: 'Alacsony Kalóriás Mangó Sorbet', slug: 'alacsony-kalorias-mango-sorbet',
-    description: 'Friss mangóból és kevés agávéból 90 kcal/adagos trópusi sorbet.',
+    description: 'Friss mangóból és kevés agávéból 90 kcal/adagos trópusi sorbet. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott. Kevesebb kalória, ugyanolyan élmény — a diéta nem jelent lemondást.',
     metaDescription: 'Friss mangóból és kevés agávéból 90 kcal/adagos trópusi sorbet. — fagyi.com',
     category: 'Diétás', difficulty: 'Könnyű', time: '15 perc', servings: 4,
     image: '/images/recipe-9.png', hasVideo: true,
@@ -7586,7 +7586,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 820, title: 'Diétás Fahéjas Alma Fagylalt', slug: 'dietas-fahejas-alma-fagylalt',
-    description: 'Almapürét és fahéjat és kevés agávét tartalmazó 110 kcal diétás fagylalt.',
+    description: 'Almapürét és fahéjat és kevés agávét tartalmazó 110 kcal diétás fagylalt. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod. Könnyített recept, amely a fogyókúrázók számára is engedélyezett.',
     metaDescription: 'Almapürét és fahéjat és kevés agávét tartalmazó 110 kcal diétás fagylalt. — fagyi.com',
     category: 'Diétás', difficulty: 'Könnyű', time: '20 perc', servings: 4,
     image: '/images/recipe-10.png', hasVideo: false,
@@ -7595,7 +7595,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 821, title: 'Sovány Görög Joghurtos Mézes Fagylalt', slug: 'sovany-gorog-joghurtos-mezes-fagylalt',
-    description: 'Görög 0%-os joghurt és kevés akácméz egyszerű, diétás fagylalt.',
+    description: 'Görög 0%-os joghurt és kevés akácméz egyszerű, diétás fagylalt. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod. Könnyített recept, amely a fogyókúrázók számára is engedélyezett.',
     metaDescription: 'Görög 0%-os joghurt és kevés akácméz egyszerű, diétás fagylalt. — fagyi.com',
     category: 'Diétás', difficulty: 'Könnyű', time: '10 perc', servings: 6,
     image: '/images/recipe-11.png', hasVideo: false,
@@ -7604,7 +7604,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 822, title: 'Diétás Pisztácia Fagylalt', slug: 'dietas-pisztacia-fagylalt',
-    description: 'Csökkentett tejszínnel és darált pisztáciával könnyű, mégis ízletes.',
+    description: 'Csökkentett tejszínnel és darált pisztáciával könnyű, mégis ízletes. Mindössze 15 perc alatt az asztalon van. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod.',
     metaDescription: 'Csökkentett tejszínnel és darált pisztáciával könnyű, mégis ízletes. — fagyi.com',
     category: 'Diétás', difficulty: 'Könnyű', time: '15 perc', servings: 6,
     image: '/images/recipe-12.png', hasVideo: false,
@@ -7613,7 +7613,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 823, title: 'Fehérjés Csokis Diétás Fagylalt', slug: 'feherjes-csokis-dietas-fagylalt',
-    description: 'Fehérjeporral és kakaóval készített edzés utáni csokis fagylalt.',
+    description: 'Fehérjeporral és kakaóval készített edzés utáni csokis fagylalt. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá. Az egészségtudatos választás, amelyre senki sem mondana nemet.',
     metaDescription: 'Fehérjeporral és kakaóval készített edzés utáni csokis fagylalt. — fagyi.com',
     category: 'Diétás', difficulty: 'Könnyű', time: '20 perc', servings: 8,
     image: '/images/recipe-13.png', hasVideo: false,
@@ -7622,7 +7622,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 824, title: 'Diétás Passiógyümölcs Sorbet', slug: 'dietas-passiogyumolcs-sorbet',
-    description: 'Trópusi passió friss leve 85 kcal/adagban gyümölcsös sorbet formában.',
+    description: 'Trópusi passió friss leve 85 kcal/adagban gyümölcsös sorbet formában. 10 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Egyszerű alaprecept, amivel bárki sikerrel készítheti el.',
     metaDescription: 'Trópusi passió friss leve 85 kcal/adagban gyümölcsös sorbet formában. — fagyi.com',
     category: 'Diétás', difficulty: 'Könnyű', time: '10 perc', servings: 2,
     image: '/images/recipe-14.png', hasVideo: false,
@@ -7631,7 +7631,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 825, title: 'Alacsony Zsírú Kávés Fagylalt', slug: 'alacsony-zsiru-kaves-fagylalt',
-    description: 'Sovány tej, espresso és minimális cukor kávés diétás fagylalt.',
+    description: 'Sovány tej, espresso és minimális cukor kávés diétás fagylalt. Mindössze 15 perc alatt az asztalon van. Egyszerű alaprecept, amivel bárki sikerrel készítheti el.',
     metaDescription: 'Sovány tej, espresso és minimális cukor kávés diétás fagylalt. — fagyi.com',
     category: 'Diétás', difficulty: 'Könnyű', time: '15 perc', servings: 4,
     image: '/images/recipe-15.png', hasVideo: false,
@@ -7640,7 +7640,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 826, title: 'Diétás Narancs Sorbet', slug: 'dietas-narancs-sorbet',
-    description: 'Frissen facsart narancslé, minimális agávé — 75 kcal/adag élénk sorbet.',
+    description: 'Frissen facsart narancslé, minimális agávé — 75 kcal/adag élénk sorbet. Mindössze 20 perc alatt az asztalon van. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott.',
     metaDescription: 'Frissen facsart narancslé, minimális agávé — 75 kcal/adag élénk sorbet. — fagyi.com',
     category: 'Diétás', difficulty: 'Könnyű', time: '20 perc', servings: 4,
     image: '/images/recipe-16.png', hasVideo: true,
@@ -7649,7 +7649,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 827, title: 'Skyr Alapú Fagylalt', slug: 'skyr-alapu-fagylalt',
-    description: 'Izlandi skyr magas fehérje és alacsony kalória ideális fagylalt alapanyag.',
+    description: 'Izlandi skyr magas fehérje és alacsony kalória ideális fagylalt alapanyag. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá. Kevesebb kalória, ugyanolyan élmény — a diéta nem jelent lemondást.',
     metaDescription: 'Izlandi skyr magas fehérje és alacsony kalória ideális fagylalt alapanyag. — fagyi.com',
     category: 'Diétás', difficulty: 'Könnyű', time: '10 perc', servings: 6,
     image: '/images/recipe-17.png', hasVideo: false,
@@ -7658,7 +7658,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 828, title: 'Diétás Zöldalmas Sorbet', slug: 'dietas-zoldalmas-sorbet',
-    description: 'Savanykás zöldalma és csipőegyensúlyos gyömbér könnyű diétás sorbet.',
+    description: 'Savanykás zöldalma és csipőegyensúlyos gyömbér könnyű diétás sorbet. Mindössze 15 perc alatt az asztalon van. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod.',
     metaDescription: 'Savanykás zöldalma és csipőegyensúlyos gyömbér könnyű diétás sorbet. — fagyi.com',
     category: 'Diétás', difficulty: 'Könnyű', time: '15 perc', servings: 6,
     image: '/images/recipe-18.png', hasVideo: false,
@@ -7667,7 +7667,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 829, title: 'Diétás Máltás Meggy Fagylalt', slug: 'dietas-maltas-meggy-fagylalt',
-    description: 'Sovány tejjel és meggylével alacsony kalóriás rózsaszín diétás fagylalt.',
+    description: 'Sovány tejjel és meggylével alacsony kalóriás rózsaszín diétás fagylalt. Egyszerű alaprecept, amivel bárki sikerrel készítheti el. Az egészségtudatos választás, amelyre senki sem mondana nemet.',
     metaDescription: 'Sovány tejjel és meggylével alacsony kalóriás rózsaszín diétás fagylalt. — fagyi.com',
     category: 'Diétás', difficulty: 'Könnyű', time: '20 perc', servings: 8,
     image: '/images/recipe-19.png', hasVideo: false,
@@ -7676,7 +7676,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 830, title: 'Keto Krémsajtos Vanília', slug: 'keto-kremsajtos-vanilia',
-    description: 'Teljes zsírú krémsajt és vanília — magas zsír, nulla szénhidrát keto fagylalt.',
+    description: 'Teljes zsírú krémsajt és vanília — magas zsír, nulla szénhidrát keto fagylalt. 25 perc a tényleges munka — a várakozás megéri. Otthon is elkészíthető, ha követed a lépéseket.',
     metaDescription: 'Teljes zsírú krémsajt és vanília — magas zsír, nulla szénhidrát keto fagylalt. — fagyi.com',
     category: 'Keto', difficulty: 'Közepes', time: '25 perc', servings: 2,
     image: '/images/recipe-20.png', hasVideo: false,
@@ -7685,7 +7685,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 831, title: 'Keto Étcsokoládés Fagylalt', slug: 'keto-etcsokolades-fagylalt',
-    description: '85%-os étcsokoládé és nehéztejszín keto ketogén csokis fagylalt.',
+    description: '85%-os étcsokoládé és nehéztejszín keto ketogén csokis fagylalt. Kb. 30 perc munkát igényel, a fagyasztás ideje nem számít bele. Otthon is elkészíthető, ha követed a lépéseket.',
     metaDescription: '85%-os étcsokoládé és nehéztejszín keto ketogén csokis fagylalt. — fagyi.com',
     category: 'Keto', difficulty: 'Közepes', time: '30 perc', servings: 4,
     image: '/images/recipe-21.png', hasVideo: false,
@@ -7694,7 +7694,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 832, title: 'Keto Pekándió Karamellos', slug: 'keto-pekandio-karamellos',
-    description: 'Karamellizált pekándió és barnított vaj keto fagylalt eritritollal.',
+    description: 'Karamellizált pekándió és barnított vaj keto fagylalt eritritollal. Alig 20 perc alatt kész — az egyik leggyorsabb fagylalt recept. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá.',
     metaDescription: 'Karamellizált pekándió és barnított vaj keto fagylalt eritritollal. — fagyi.com',
     category: 'Keto', difficulty: 'Könnyű', time: '20 perc', servings: 4,
     image: '/images/recipe-22.png', hasVideo: false,
@@ -7703,7 +7703,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 833, title: 'Keto Kávés Jégkávé Fagylalt', slug: 'keto-kaves-jegkave-fagylalt',
-    description: 'Erős espresso és heavy cream keto kávés fagylalt XL zsírtartalommal.',
+    description: 'Erős espresso és heavy cream keto kávés fagylalt XL zsírtartalommal. A 40 perc munkafázis után a hűtő elvégzi a többit. Haladó recept, amellyel professzionális szintű desszertet varázsolhatsz az asztalra.',
     metaDescription: 'Erős espresso és heavy cream keto kávés fagylalt XL zsírtartalommal. — fagyi.com',
     category: 'Keto', difficulty: 'Haladó', time: '40 perc', servings: 6,
     image: '/images/recipe-23.png', hasVideo: true,
@@ -7712,7 +7712,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 834, title: 'Keto Mogyorós Csokis', slug: 'keto-mogyoros-csokis',
-    description: 'Természetes mogyoróvaj és étcsokoládé magas kalóriájú keto gombóc.',
+    description: 'Természetes mogyoróvaj és étcsokoládé magas kalóriájú keto gombóc. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni. Keto, LCHF és cukormentes diétán egyaránt fogyasztható.',
     metaDescription: 'Természetes mogyoróvaj és étcsokoládé magas kalóriájú keto gombóc. — fagyi.com',
     category: 'Keto', difficulty: 'Közepes', time: '30 perc', servings: 6,
     image: '/images/recipe-24.png', hasVideo: false,
@@ -7721,7 +7721,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 835, title: 'Keto Kókusztejes Vanília', slug: 'keto-kokusztejes-vanilia',
-    description: 'Teljes zsírtartalmú kókusztej és madagaszkári vanília elegáns keto fagylalt.',
+    description: 'Teljes zsírtartalmú kókusztej és madagaszkári vanília elegáns keto fagylalt. 35 perc a tényleges munka — a várakozás megéri. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni.',
     metaDescription: 'Teljes zsírtartalmú kókusztej és madagaszkári vanília elegáns keto fagylalt. — fagyi.com',
     category: 'Keto', difficulty: 'Közepes', time: '35 perc', servings: 8,
     image: '/images/recipe-25.png', hasVideo: false,
@@ -7730,7 +7730,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 836, title: 'Keto Sós Karamellos Fagylalt', slug: 'keto-sos-karamellos-fagylalt',
-    description: 'Barnított vaj karamellból és nehéztejszínből keto sós karamell.',
+    description: 'Barnított vaj karamellból és nehéztejszínből keto sós karamell. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod. Eritritol vagy stevia alapú édesítéssel — vércukrot nem emeli.',
     metaDescription: 'Barnított vaj karamellból és nehéztejszínből keto sós karamell. — fagyi.com',
     category: 'Keto', difficulty: 'Könnyű', time: '10 perc', servings: 2,
     image: '/images/recipe-26.png', hasVideo: false,
@@ -7739,7 +7739,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 837, title: 'Keto Mascarpone Fahéjas', slug: 'keto-mascarpone-fahejas',
-    description: 'Olasz mascarpone és ceyloni fahéj keto magas zsírú fűszeres fagylalt.',
+    description: 'Olasz mascarpone és ceyloni fahéj keto magas zsírú fűszeres fagylalt. Haladó recept, amellyel professzionális szintű desszertet varázsolhatsz az asztalra. Keto, LCHF és cukormentes diétán egyaránt fogyasztható.',
     metaDescription: 'Olasz mascarpone és ceyloni fahéj keto magas zsírú fűszeres fagylalt. — fagyi.com',
     category: 'Keto', difficulty: 'Haladó', time: '45 perc', servings: 4,
     image: '/images/recipe-27.png', hasVideo: false,
@@ -7748,7 +7748,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 838, title: 'Keto Mandulás Fagylalt', slug: 'keto-mandulas-fagylalt',
-    description: 'Manduluttej és mandulavajas alap keto mandulás fagylalt eritritollal.',
+    description: 'Manduluttej és mandulavajas alap keto mandulás fagylalt eritritollal. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni. Szénhidrátszegény recept — keto diétán sem kell lemondani a fagylaltról.',
     metaDescription: 'Manduluttej és mandulavajas alap keto mandulás fagylalt eritritollal. — fagyi.com',
     category: 'Keto', difficulty: 'Közepes', time: '35 perc', servings: 4,
     image: '/images/recipe-28.png', hasVideo: false,
@@ -7757,7 +7757,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 839, title: 'Keto Citromos Krémsajt Fagylalt', slug: 'keto-citromos-kremsajt-fagylalt',
-    description: 'Citromos krémsajt alapú keto fagylalt friss citromhéj reszelékel.',
+    description: 'Citromos krémsajt alapú keto fagylalt friss citromhéj reszelékel. Egy kis előkészítést igényel, de az eredmény minden percet megér. Szénhidrátszegény recept — keto diétán sem kell lemondani a fagylaltról.',
     metaDescription: 'Citromos krémsajt alapú keto fagylalt friss citromhéj reszelékel. — fagyi.com',
     category: 'Keto', difficulty: 'Közepes', time: '25 perc', servings: 6,
     image: '/images/recipe-29.png', hasVideo: false,
@@ -7766,7 +7766,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 840, title: 'Keto Avokádós Csokis', slug: 'keto-avokados-csokis',
-    description: 'Avokádó krémes textúrája csokoládéval keto egzotikus fagylaltban.',
+    description: 'Avokádó krémes textúrája csokoládéval keto egzotikus fagylaltban. Alig 15 perc alatt kész — az egyik leggyorsabb fagylalt recept. Egyszerű alaprecept, amivel bárki sikerrel készítheti el.',
     metaDescription: 'Avokádó krémes textúrája csokoládéval keto egzotikus fagylaltban. — fagyi.com',
     category: 'Keto', difficulty: 'Könnyű', time: '15 perc', servings: 6,
     image: '/images/recipe-30.png', hasVideo: true,
@@ -7775,7 +7775,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 841, title: 'Keto Bacon Juharszirupos', slug: 'keto-bacon-juharszirupos',
-    description: 'Sült bacon és juharszirup ízű eritritol keto merész kombinációja.',
+    description: 'Sült bacon és juharszirup ízű eritritol keto merész kombinációja. Igazi kihívás, de a vendégeid ámulatba ejtő fogás vár a végén. Alacsony szénhidráttartalmú, magas zsírtartalmú — igazi keto desszert.',
     metaDescription: 'Sült bacon és juharszirup ízű eritritol keto merész kombinációja. — fagyi.com',
     category: 'Keto', difficulty: 'Haladó', time: '60 perc', servings: 8,
     image: '/images/recipe-31.png', hasVideo: false,
@@ -7784,7 +7784,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 842, title: 'Keto Gorgonzolás Diós', slug: 'keto-gorgonzolas-dios',
-    description: 'Kéksajt és dió különleges keto fagylalt borhoz és sajtokhoz tálalva.',
+    description: 'Kéksajt és dió különleges keto fagylalt borhoz és sajtokhoz tálalva. Egy kis előkészítést igényel, de az eredmény minden percet megér. Eritritol vagy stevia alapú édesítéssel — vércukrot nem emeli.',
     metaDescription: 'Kéksajt és dió különleges keto fagylalt borhoz és sajtokhoz tálalva. — fagyi.com',
     category: 'Keto', difficulty: 'Közepes', time: '25 perc', servings: 2,
     image: '/images/recipe-32.png', hasVideo: false,
@@ -7793,7 +7793,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 843, title: 'Keto Epres Mascarpone', slug: 'keto-epres-mascarpone',
-    description: 'Friss eper és mascarpone keto fagylalt eritritollal és vaníliaextrakt.',
+    description: 'Friss eper és mascarpone keto fagylalt eritritollal és vaníliaextrakt. 30 perc a tényleges munka — a várakozás megéri. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni.',
     metaDescription: 'Friss eper és mascarpone keto fagylalt eritritollal és vaníliaextrakt. — fagyi.com',
     category: 'Keto', difficulty: 'Közepes', time: '30 perc', servings: 4,
     image: '/images/recipe-33.png', hasVideo: false,
@@ -7802,7 +7802,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 844, title: 'Keto Matcha Krémsajt', slug: 'keto-matcha-kremsajt',
-    description: 'Japán matcha és philadelphia krémsajt keto zöld tejes fagylalt.',
+    description: 'Japán matcha és philadelphia krémsajt keto zöld tejes fagylalt. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá. Eritritol vagy stevia alapú édesítéssel — vércukrot nem emeli.',
     metaDescription: 'Japán matcha és philadelphia krémsajt keto zöld tejes fagylalt. — fagyi.com',
     category: 'Keto', difficulty: 'Könnyű', time: '20 perc', servings: 4,
     image: '/images/recipe-34.png', hasVideo: false,
@@ -7811,7 +7811,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 845, title: 'Keto Pisztácás Krémsajt', slug: 'keto-pisztacas-kremsajt',
-    description: 'Pisztáciavaj és krémsajt keto zöld fagylalt eritritollal édesítve.',
+    description: 'Pisztáciavaj és krémsajt keto zöld fagylalt eritritollal édesítve. Haladó recept, amellyel professzionális szintű desszertet varázsolhatsz az asztalra. Alacsony szénhidráttartalmú, magas zsírtartalmú — igazi keto desszert.',
     metaDescription: 'Pisztáciavaj és krémsajt keto zöld fagylalt eritritollal édesítve. — fagyi.com',
     category: 'Keto', difficulty: 'Haladó', time: '40 perc', servings: 6,
     image: '/images/recipe-35.png', hasVideo: false,
@@ -7820,7 +7820,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 846, title: 'Keto Málnás Tejszín Fagylalt', slug: 'keto-malnas-tejszin-fagylalt',
-    description: 'Friss málna és heavy cream 5g szénhidrát alatti keto bogyós fagylalt.',
+    description: 'Friss málna és heavy cream 5g szénhidrát alatti keto bogyós fagylalt. 30 perc a tényleges munka — a várakozás megéri. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek.',
     metaDescription: 'Friss málna és heavy cream 5g szénhidrát alatti keto bogyós fagylalt. — fagyi.com',
     category: 'Keto', difficulty: 'Közepes', time: '30 perc', servings: 6,
     image: '/images/recipe-36.png', hasVideo: false,
@@ -7829,7 +7829,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 847, title: 'Keto Kókuszos Lime Fagylalt', slug: 'keto-kokuszos-lime-fagylalt',
-    description: 'Kókusztej és friss lime héj keto trópusi-citrusos ketonogén fagylalt.',
+    description: 'Kókusztej és friss lime héj keto trópusi-citrusos ketonogén fagylalt. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni. Alacsony szénhidráttartalmú, magas zsírtartalmú — igazi keto desszert.',
     metaDescription: 'Kókusztej és friss lime héj keto trópusi-citrusos ketonogén fagylalt. — fagyi.com',
     category: 'Keto', difficulty: 'Közepes', time: '35 perc', servings: 8,
     image: '/images/recipe-37.png', hasVideo: true,
@@ -7838,7 +7838,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 848, title: 'Diabetikus Almás Fahéjas Fagylalt', slug: 'diabetikus-almas-fahejas-fagylalt',
-    description: 'Friss almából és eritritolból cukorbetegeknek tervezett biztonságos fagylalt.',
+    description: 'Friss almából és eritritolból cukorbetegeknek tervezett biztonságos fagylalt. Egyszerű alaprecept, amivel bárki sikerrel készítheti el. Természetes édesítőkkel készül — a vércukrot nem dobja meg.',
     metaDescription: 'Friss almából és eritritolból cukorbetegeknek tervezett biztonságos fagylalt. — fagyi.com',
     category: 'Cukorbeteg', difficulty: 'Könnyű', time: '10 perc', servings: 2,
     image: '/images/recipe-38.png', hasVideo: false,
@@ -7847,7 +7847,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 849, title: 'Diabetikus Vaníliás Tejfagylalt', slug: 'diabetikus-vanilias-tejfagylalt',
-    description: 'Steviával édesített teljes tejjel készített biztonságos vaníliás fagylalt.',
+    description: 'Steviával édesített teljes tejjel készített biztonságos vaníliás fagylalt. Mindössze 15 perc alatt az asztalon van. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá.',
     metaDescription: 'Steviával édesített teljes tejjel készített biztonságos vaníliás fagylalt. — fagyi.com',
     category: 'Cukorbeteg', difficulty: 'Könnyű', time: '15 perc', servings: 4,
     image: '/images/recipe-39.png', hasVideo: false,
@@ -7856,7 +7856,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 850, title: 'Diabetikus Citromos Sorbet', slug: 'diabetikus-citromos-sorbet',
-    description: 'Friss citromlé és eritritol alacsony GI értékű citromos sorbet.',
+    description: 'Friss citromlé és eritritol alacsony GI értékű citromos sorbet. 20 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá.',
     metaDescription: 'Friss citromlé és eritritol alacsony GI értékű citromos sorbet. — fagyi.com',
     category: 'Cukorbeteg', difficulty: 'Könnyű', time: '20 perc', servings: 4,
     image: '/images/recipe-40.png', hasVideo: false,
@@ -7865,7 +7865,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 851, title: 'Diabetikus Epres Fagylalt', slug: 'diabetikus-epres-fagylalt',
-    description: 'Friss eper és xilitol biztonságos, alacsony glikémiás epres fagylalt.',
+    description: 'Friss eper és xilitol biztonságos, alacsony glikémiás epres fagylalt. 10 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott.',
     metaDescription: 'Friss eper és xilitol biztonságos, alacsony glikémiás epres fagylalt. — fagyi.com',
     category: 'Cukorbeteg', difficulty: 'Könnyű', time: '10 perc', servings: 6,
     image: '/images/recipe-41.png', hasVideo: false,
@@ -7874,7 +7874,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 852, title: 'Diabetikus Csokoládés Fagylalt', slug: 'diabetikus-csokolades-fagylalt',
-    description: '85%-os étcsokoládéval és eritritollal cukorbeteg-biztonságos csokis fagylalt.',
+    description: '85%-os étcsokoládéval és eritritollal cukorbeteg-biztonságos csokis fagylalt. Alig 15 perc alatt kész — az egyik leggyorsabb fagylalt recept. Egyszerű alaprecept, amivel bárki sikerrel készítheti el.',
     metaDescription: '85%-os étcsokoládéval és eritritollal cukorbeteg-biztonságos csokis fagylalt. — fagyi.com',
     category: 'Cukorbeteg', difficulty: 'Könnyű', time: '15 perc', servings: 6,
     image: '/images/recipe-42.png', hasVideo: false,
@@ -7883,7 +7883,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 853, title: 'Diabetikus Kávés Gelato', slug: 'diabetikus-kaves-gelato',
-    description: 'Steviás kávés gelato cukorbetegeknek — alacsony GI, magas élvezeti érték.',
+    description: 'Steviás kávés gelato cukorbetegeknek — alacsony GI, magas élvezeti érték. Egyszerű alaprecept, amivel bárki sikerrel készítheti el. Diabéteszesek is biztonságosan fogyaszthatják megfelelő adagban.',
     metaDescription: 'Steviás kávés gelato cukorbetegeknek — alacsony GI, magas élvezeti érték. — fagyi.com',
     category: 'Cukorbeteg', difficulty: 'Könnyű', time: '20 perc', servings: 8,
     image: '/images/recipe-43.png', hasVideo: false,
@@ -7892,7 +7892,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 854, title: 'Diabetikus Görög Joghurtos Eper', slug: 'diabetikus-gorog-joghurtos-eper',
-    description: '0% görög joghurt és eritritol alapú, diétás eper-joghurtos fagylalt.',
+    description: '0% görög joghurt és eritritol alapú, diétás eper-joghurtos fagylalt. Alig 10 perc alatt kész — az egyik leggyorsabb fagylalt recept. Egyszerű alaprecept, amivel bárki sikerrel készítheti el.',
     metaDescription: '0% görög joghurt és eritritol alapú, diétás eper-joghurtos fagylalt. — fagyi.com',
     category: 'Cukorbeteg', difficulty: 'Könnyű', time: '10 perc', servings: 2,
     image: '/images/recipe-44.png', hasVideo: true,
@@ -7901,7 +7901,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 855, title: 'Diabetikus Málnás Sorbet', slug: 'diabetikus-malnas-sorbet',
-    description: 'Friss málna és stevia alacsony glikémiás málnás sorbet cukorbetegeknek.',
+    description: 'Friss málna és stevia alacsony glikémiás málnás sorbet cukorbetegeknek. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető. Diabéteszesek is biztonságosan fogyaszthatják megfelelő adagban.',
     metaDescription: 'Friss málna és stevia alacsony glikémiás málnás sorbet cukorbetegeknek. — fagyi.com',
     category: 'Cukorbeteg', difficulty: 'Könnyű', time: '15 perc', servings: 4,
     image: '/images/recipe-45.png', hasVideo: false,
@@ -7910,7 +7910,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 856, title: 'Diabetikus Mandulás Fagylalt', slug: 'diabetikus-mandulas-fagylalt',
-    description: 'Manduluttej és eritritol alacsony szénhidrát tartalmú mandulás fagylalt.',
+    description: 'Manduluttej és eritritol alacsony szénhidrát tartalmú mandulás fagylalt. 20 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető.',
     metaDescription: 'Manduluttej és eritritol alacsony szénhidrát tartalmú mandulás fagylalt. — fagyi.com',
     category: 'Cukorbeteg', difficulty: 'Könnyű', time: '20 perc', servings: 4,
     image: '/images/recipe-1.png', hasVideo: false,
@@ -7919,7 +7919,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 857, title: 'Diabetikus Pisztáciás Fagylalt', slug: 'diabetikus-pisztacias-fagylalt',
-    description: 'Valódi pisztácia és xilitol cukorbeteg-biztonságos zöld fagylalt.',
+    description: 'Valódi pisztácia és xilitol cukorbeteg-biztonságos zöld fagylalt. Alig 10 perc alatt kész — az egyik leggyorsabb fagylalt recept. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá.',
     metaDescription: 'Valódi pisztácia és xilitol cukorbeteg-biztonságos zöld fagylalt. — fagyi.com',
     category: 'Cukorbeteg', difficulty: 'Könnyű', time: '10 perc', servings: 6,
     image: '/images/recipe-2.png', hasVideo: false,
@@ -7928,7 +7928,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 858, title: 'Diabetikus Gesztenyés Fagylalt', slug: 'diabetikus-gesztenyes-fagylalt',
-    description: 'Gesztenye purée és eritritol őszi, cukorbeteg-biztonságos fagylalt.',
+    description: 'Gesztenye purée és eritritol őszi, cukorbeteg-biztonságos fagylalt. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod. Gondosan kalkulált recept — inzulinrezisztenseknek is megfelelő választás.',
     metaDescription: 'Gesztenye purée és eritritol őszi, cukorbeteg-biztonságos fagylalt. — fagyi.com',
     category: 'Cukorbeteg', difficulty: 'Könnyű', time: '15 perc', servings: 6,
     image: '/images/recipe-3.png', hasVideo: false,
@@ -7937,7 +7937,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 859, title: 'Diabetikus Körtés Fahéjas', slug: 'diabetikus-kortes-fahejas',
-    description: 'Érett körte és ceyloni fahéj steviával édesített biztonságos őszi fagylalt.',
+    description: 'Érett körte és ceyloni fahéj steviával édesített biztonságos őszi fagylalt. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod. Diabéteszbarát recept — ellenőrzött szénhidráttartalommal.',
     metaDescription: 'Érett körte és ceyloni fahéj steviával édesített biztonságos őszi fagylalt. — fagyi.com',
     category: 'Cukorbeteg', difficulty: 'Könnyű', time: '20 perc', servings: 8,
     image: '/images/recipe-4.png', hasVideo: false,
@@ -7946,7 +7946,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 860, title: 'Diabetikus Dió Karamellos', slug: 'diabetikus-dio-karamellos',
-    description: 'Pirított dió és eritritos karamell vaj alapú cukorbeteg fagylalt.',
+    description: 'Pirított dió és eritritos karamell vaj alapú cukorbeteg fagylalt. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető. Gondosan kalkulált recept — inzulinrezisztenseknek is megfelelő választás.',
     metaDescription: 'Pirított dió és eritritos karamell vaj alapú cukorbeteg fagylalt. — fagyi.com',
     category: 'Cukorbeteg', difficulty: 'Könnyű', time: '10 perc', servings: 2,
     image: '/images/recipe-5.png', hasVideo: false,
@@ -7955,7 +7955,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 861, title: 'Diabetikus Bodza Sorbet', slug: 'diabetikus-bodza-sorbet',
-    description: 'Friss bodzavirág szörp és eritritol alacsony GI értékű tavaszi sorbet.',
+    description: 'Friss bodzavirág szörp és eritritol alacsony GI értékű tavaszi sorbet. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető. Természetes édesítőkkel készül — a vércukrot nem dobja meg.',
     metaDescription: 'Friss bodzavirág szörp és eritritol alacsony GI értékű tavaszi sorbet. — fagyi.com',
     category: 'Cukorbeteg', difficulty: 'Könnyű', time: '15 perc', servings: 4,
     image: '/images/recipe-6.png', hasVideo: true,
@@ -7964,7 +7964,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 862, title: 'Diabetikus Áfonya Fagylalt', slug: 'diabetikus-afonya-fagylalt',
-    description: 'Antioxidáns gazdag áfonya és stevia cukorbeteg-biztonságos lila fagylalt.',
+    description: 'Antioxidáns gazdag áfonya és stevia cukorbeteg-biztonságos lila fagylalt. Alig 20 perc alatt kész — az egyik leggyorsabb fagylalt recept. Egyszerű alaprecept, amivel bárki sikerrel készítheti el.',
     metaDescription: 'Antioxidáns gazdag áfonya és stevia cukorbeteg-biztonságos lila fagylalt. — fagyi.com',
     category: 'Cukorbeteg', difficulty: 'Könnyű', time: '20 perc', servings: 4,
     image: '/images/recipe-7.png', hasVideo: false,
@@ -7973,7 +7973,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 863, title: 'Diabetikus Fehér Barackos Sorbet', slug: 'diabetikus-feher-barackos-sorbet',
-    description: 'Érett fehér barack és xilitol biztonságos, frissítő nyári sorbet.',
+    description: 'Érett fehér barack és xilitol biztonságos, frissítő nyári sorbet. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá. Diabéteszesek is biztonságosan fogyaszthatják megfelelő adagban.',
     metaDescription: 'Érett fehér barack és xilitol biztonságos, frissítő nyári sorbet. — fagyi.com',
     category: 'Cukorbeteg', difficulty: 'Könnyű', time: '10 perc', servings: 6,
     image: '/images/recipe-8.png', hasVideo: false,
@@ -7982,7 +7982,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 864, title: 'Diabetikus Mentás Csokoládés', slug: 'diabetikus-mentas-csokolades',
-    description: 'Étcsokoládé és borsmenta eritritollal cukorbeteg-biztonságos frissítő fagylalt.',
+    description: 'Étcsokoládé és borsmenta eritritollal cukorbeteg-biztonságos frissítő fagylalt. Alig 15 perc alatt kész — az egyik leggyorsabb fagylalt recept. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá.',
     metaDescription: 'Étcsokoládé és borsmenta eritritollal cukorbeteg-biztonságos frissítő fagylalt. — fagyi.com',
     category: 'Cukorbeteg', difficulty: 'Könnyű', time: '15 perc', servings: 6,
     image: '/images/recipe-9.png', hasVideo: false,
@@ -7991,7 +7991,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 865, title: 'Diabetikus Zöldalma Sorbet', slug: 'diabetikus-zoldalma-sorbet',
-    description: 'Savanyú zöldalma és stevia cukorbeteg-biztonságos alacsony GI sorbet.',
+    description: 'Savanyú zöldalma és stevia cukorbeteg-biztonságos alacsony GI sorbet. Mindössze 20 perc alatt az asztalon van. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod.',
     metaDescription: 'Savanyú zöldalma és stevia cukorbeteg-biztonságos alacsony GI sorbet. — fagyi.com',
     category: 'Cukorbeteg', difficulty: 'Könnyű', time: '20 perc', servings: 8,
     image: '/images/recipe-10.png', hasVideo: false,
@@ -8000,7 +8000,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 866, title: 'Fehérjés Vaníliás Protein Fagylalt', slug: 'feherjes-vanilias-protein-fagylalt',
-    description: '30g fehérje adagonként vaníliás whey alapú, edző után is tökéletes.',
+    description: '30g fehérje adagonként vaníliás whey alapú, edző után is tökéletes. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető. Protein por hozzáadásával izomépítők is beilleszthetik az étrendjükbe.',
     metaDescription: '30g fehérje adagonként vaníliás whey alapú, edző után is tökéletes. — fagyi.com',
     category: 'Protein', difficulty: 'Könnyű', time: '10 perc', servings: 2,
     image: '/images/recipe-11.png', hasVideo: false,
@@ -8009,7 +8009,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 867, title: 'Csokis Protein Fagylalt', slug: 'csokis-protein-fagylalt',
-    description: 'Csokis fehérjepor és sovány tej magas fehérjéjű erős csokis fagylalt.',
+    description: 'Csokis fehérjepor és sovány tej magas fehérjéjű erős csokis fagylalt. 15 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Egyszerű alaprecept, amivel bárki sikerrel készítheti el.',
     metaDescription: 'Csokis fehérjepor és sovány tej magas fehérjéjű erős csokis fagylalt. — fagyi.com',
     category: 'Protein', difficulty: 'Könnyű', time: '15 perc', servings: 4,
     image: '/images/recipe-12.png', hasVideo: false,
@@ -8018,7 +8018,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 868, title: 'Epres Protein Fagylalt', slug: 'epres-protein-fagylalt',
-    description: 'Eper ízű fehérjeporral és friss eperrel 25g fehérje adagonként.',
+    description: 'Eper ízű fehérjeporral és friss eperrel 25g fehérje adagonként. Kb. 35 perc munkát igényel, a fagyasztás ideje nem számít bele. Némi konyhai tapasztalattal bátran belevághat bárki.',
     metaDescription: 'Eper ízű fehérjeporral és friss eperrel 25g fehérje adagonként. — fagyi.com',
     category: 'Protein', difficulty: 'Közepes', time: '35 perc', servings: 4,
     image: '/images/recipe-13.png', hasVideo: true,
@@ -8027,7 +8027,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 869, title: 'Földimogyoróvajas Protein', slug: 'foldimogyorovajas-protein',
-    description: 'Természetes mogyoróvaj és kazein fehérje magas fehérjéjű krémes fagylalt.',
+    description: 'Természetes mogyoróvaj és kazein fehérje magas fehérjéjű krémes fagylalt. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott. Makrókban gondolkodóknak: édes élmény, amely a fehérjebevitelt is növeli.',
     metaDescription: 'Természetes mogyoróvaj és kazein fehérje magas fehérjéjű krémes fagylalt. — fagyi.com',
     category: 'Protein', difficulty: 'Könnyű', time: '10 perc', servings: 6,
     image: '/images/recipe-14.png', hasVideo: false,
@@ -8036,7 +8036,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 870, title: 'Kávés Protein Gelato', slug: 'kaves-protein-gelato',
-    description: 'Espresso és whey protein edzés utáni kávés fehérjés gelato.',
+    description: 'Espresso és whey protein edzés utáni kávés fehérjés gelato. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető. Magas fehérjetartalmú változat — edzés után tökéletes regeneráló desszert.',
     metaDescription: 'Espresso és whey protein edzés utáni kávés fehérjés gelato. — fagyi.com',
     category: 'Protein', difficulty: 'Könnyű', time: '15 perc', servings: 6,
     image: '/images/recipe-15.png', hasVideo: false,
@@ -8045,7 +8045,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 871, title: 'Görög Joghurtos Áfonyás Protein', slug: 'gorog-joghurtos-afonyas-protein',
-    description: 'Görög joghurt természetes fehérjéje és áfonya gyümölcsy edzés fagylalt.',
+    description: 'Görög joghurt természetes fehérjéje és áfonya gyümölcsy edzés fagylalt. 20 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Egyszerű alaprecept, amivel bárki sikerrel készítheti el.',
     metaDescription: 'Görög joghurt természetes fehérjéje és áfonya gyümölcsy edzés fagylalt. — fagyi.com',
     category: 'Protein', difficulty: 'Könnyű', time: '20 perc', servings: 8,
     image: '/images/recipe-16.png', hasVideo: false,
@@ -8054,7 +8054,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 872, title: 'Banánú Kesudió Protein Fagylalt', slug: 'bananu-kesudio-protein-fagylalt',
-    description: 'Fagyasztott banán és kesudió vajból egyszerű, fehérjedús reggeli fagylalt.',
+    description: 'Fagyasztott banán és kesudió vajból egyszerű, fehérjedús reggeli fagylalt. A 25 perc munkafázis után a hűtő elvégzi a többit. Egy kis előkészítést igényel, de az eredmény minden percet megér.',
     metaDescription: 'Fagyasztott banán és kesudió vajból egyszerű, fehérjedús reggeli fagylalt. — fagyi.com',
     category: 'Protein', difficulty: 'Közepes', time: '25 perc', servings: 2,
     image: '/images/recipe-17.png', hasVideo: false,
@@ -8063,7 +8063,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 873, title: 'Mandulavajas Csokoládé Protein', slug: 'mandulavajas-csokolade-protein',
-    description: 'Manduluttej és csokoládé fehérjeporból krémes edzés utáni csemege.',
+    description: 'Manduluttej és csokoládé fehérjeporból krémes edzés utáni csemege. Alig 15 perc alatt kész — az egyik leggyorsabb fagylalt recept. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető.',
     metaDescription: 'Manduluttej és csokoládé fehérjeporból krémes edzés utáni csemege. — fagyi.com',
     category: 'Protein', difficulty: 'Könnyű', time: '15 perc', servings: 4,
     image: '/images/recipe-18.png', hasVideo: false,
@@ -8072,7 +8072,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 874, title: 'Skyr Alapú Eper Protein Fagylalt', slug: 'skyr-alapu-eper-protein-fagylalt',
-    description: 'Izlandi skyr 17g/100g fehérjével friss eperrel edzők kedvenc fagylaltja.',
+    description: 'Izlandi skyr 17g/100g fehérjével friss eperrel edzők kedvenc fagylaltja. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá. Protein por hozzáadásával izomépítők is beilleszthetik az étrendjükbe.',
     metaDescription: 'Izlandi skyr 17g/100g fehérjével friss eperrel edzők kedvenc fagylaltja. — fagyi.com',
     category: 'Protein', difficulty: 'Könnyű', time: '20 perc', servings: 4,
     image: '/images/recipe-19.png', hasVideo: false,
@@ -8081,7 +8081,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 875, title: 'Protein Fahéjas Gesztenyés', slug: 'protein-fahejas-gesztenyes',
-    description: 'Gesztenye purée és fahéj ízű fehérjeporból őszi hangulatú protein fagylalt.',
+    description: 'Gesztenye purée és fahéj ízű fehérjeporból őszi hangulatú protein fagylalt. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá. Magas fehérjetartalmú változat — edzés után tökéletes regeneráló desszert.',
     metaDescription: 'Gesztenye purée és fahéj ízű fehérjeporból őszi hangulatú protein fagylalt. — fagyi.com',
     category: 'Protein', difficulty: 'Könnyű', time: '10 perc', servings: 6,
     image: '/images/recipe-20.png', hasVideo: true,
@@ -8090,7 +8090,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 876, title: 'Tojásfehérjés Citromos Parfé', slug: 'tojasfeherjes-citromos-parfe',
-    description: 'Pastőrözött tojásfehérje és citrom krémes, magas fehérjéjű citromos parfé.',
+    description: 'Pastőrözött tojásfehérje és citrom krémes, magas fehérjéjű citromos parfé. 30 perc a tényleges munka — a várakozás megéri. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni.',
     metaDescription: 'Pastőrözött tojásfehérje és citrom krémes, magas fehérjéjű citromos parfé. — fagyi.com',
     category: 'Protein', difficulty: 'Közepes', time: '30 perc', servings: 6,
     image: '/images/recipe-21.png', hasVideo: false,
@@ -8099,7 +8099,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 877, title: 'Kókuszos Fehérjés Trópusi', slug: 'kokuszos-feherjes-tropusi',
-    description: 'Kókusz ízű fehérjeporból és kókusztejből trópusi, edzős fehérjefagylalt.',
+    description: 'Kókusz ízű fehérjeporból és kókusztejből trópusi, edzős fehérjefagylalt. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá. Makrókban gondolkodóknak: édes élmény, amely a fehérjebevitelt is növeli.',
     metaDescription: 'Kókusz ízű fehérjeporból és kókusztejből trópusi, edzős fehérjefagylalt. — fagyi.com',
     category: 'Protein', difficulty: 'Könnyű', time: '20 perc', servings: 8,
     image: '/images/recipe-22.png', hasVideo: false,
@@ -8108,7 +8108,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 878, title: 'Matcha Fehérjés Fagylalt', slug: 'matcha-feherjes-fagylalt',
-    description: 'Matcha zöld tea és whey protein antioxidáns és fehérjés zöld fagylalt.',
+    description: 'Matcha zöld tea és whey protein antioxidáns és fehérjés zöld fagylalt. 10 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott.',
     metaDescription: 'Matcha zöld tea és whey protein antioxidáns és fehérjés zöld fagylalt. — fagyi.com',
     category: 'Protein', difficulty: 'Könnyű', time: '10 perc', servings: 2,
     image: '/images/recipe-23.png', hasVideo: false,
@@ -8117,7 +8117,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 879, title: 'Fekete Bab Csokoládé Protein', slug: 'fekete-bab-csokolade-protein',
-    description: 'Fekete bab és kakaó rejtett fehérjeforrás egészséges csokis fagylaltban.',
+    description: 'Fekete bab és kakaó rejtett fehérjeforrás egészséges csokis fagylaltban. Mindössze 15 perc alatt az asztalon van. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető.',
     metaDescription: 'Fekete bab és kakaó rejtett fehérjeforrás egészséges csokis fagylaltban. — fagyi.com',
     category: 'Protein', difficulty: 'Könnyű', time: '15 perc', servings: 4,
     image: '/images/recipe-24.png', hasVideo: false,
@@ -8126,7 +8126,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 880, title: 'Protein Pisztácia Gelato', slug: 'protein-pisztacia-gelato',
-    description: 'Pisztácia ízű fehérjeporral és valódi pisztáciával kétfajta fehérje.',
+    description: 'Pisztácia ízű fehérjeporral és valódi pisztáciával kétfajta fehérje. 35 perc a tényleges munka — a várakozás megéri. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni.',
     metaDescription: 'Pisztácia ízű fehérjeporral és valódi pisztáciával kétfajta fehérje. — fagyi.com',
     category: 'Protein', difficulty: 'Közepes', time: '35 perc', servings: 4,
     image: '/images/recipe-25.png', hasVideo: false,
@@ -8135,7 +8135,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 881, title: 'Kazein Alapú Éjszakai Fagylalt', slug: 'kazein-alapu-ejszakai-fagylalt',
-    description: 'Lassú felszívódású kazein fehérje ideális esti edzős fagylaltnak.',
+    description: 'Lassú felszívódású kazein fehérje ideális esti edzős fagylaltnak. Mindössze 10 perc alatt az asztalon van. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod.',
     metaDescription: 'Lassú felszívódású kazein fehérje ideális esti edzős fagylaltnak. — fagyi.com',
     category: 'Protein', difficulty: 'Könnyű', time: '10 perc', servings: 6,
     image: '/images/recipe-26.png', hasVideo: false,
@@ -8144,7 +8144,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 882, title: 'Vegán Szója Protein Csokis', slug: 'vegan-szoja-protein-csokis',
-    description: 'Szójafehérje izolát és kakaó vegán, magas fehérjéjű csokoládés fagylalt.',
+    description: 'Szójafehérje izolát és kakaó vegán, magas fehérjéjű csokoládés fagylalt. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá. Édes, kielégítő és fehérjedús — az edzőterem után is engedélyezett.',
     metaDescription: 'Szójafehérje izolát és kakaó vegán, magas fehérjéjű csokoládés fagylalt. — fagyi.com',
     category: 'Protein', difficulty: 'Könnyű', time: '15 perc', servings: 6,
     image: '/images/recipe-27.png', hasVideo: true,
@@ -8153,7 +8153,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 883, title: 'Protein Sós Karamell Fagylalt', slug: 'protein-sos-karamell-fagylalt',
-    description: 'Karamell ízű fehérjeporból és Maldon tengeri sóból fehérjés karamell fagylalt.',
+    description: 'Karamell ízű fehérjeporból és Maldon tengeri sóból fehérjés karamell fagylalt. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető. Protein por hozzáadásával izomépítők is beilleszthetik az étrendjükbe.',
     metaDescription: 'Karamell ízű fehérjeporból és Maldon tengeri sóból fehérjés karamell fagylalt. — fagyi.com',
     category: 'Protein', difficulty: 'Könnyű', time: '20 perc', servings: 8,
     image: '/images/recipe-28.png', hasVideo: false,
@@ -8162,7 +8162,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 884, title: 'Méhész Mézgombóc Gyerek Fagylalt', slug: 'mehesz-mezgomboc-gyerek-fagylalt',
-    description: 'Akácméz és friss tejszín édes méhész fagylalt kisgyerekeknek.',
+    description: 'Akácméz és friss tejszín édes méhész fagylalt kisgyerekeknek. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott. Természetes alapanyagokból — a szülők is nyugodtan engedik a másodikat.',
     metaDescription: 'Akácméz és friss tejszín édes méhész fagylalt kisgyerekeknek. — fagyi.com',
     category: 'Gyerekeknek', difficulty: 'Könnyű', time: '10 perc', servings: 2,
     image: '/images/recipe-29.png', hasVideo: false,
@@ -8171,7 +8171,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 885, title: 'Szivárványos Gyümölcsfagylalt', slug: 'szivarvanyos-gyumolcsfagylalt',
-    description: 'Sokszínű, természetes gyümölcsből rétegzett szivárványos gyermekes fagylalt.',
+    description: 'Sokszínű, természetes gyümölcsből rétegzett szivárványos gyermekes fagylalt. 15 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod.',
     metaDescription: 'Sokszínű, természetes gyümölcsből rétegzett szivárványos gyermekes fagylalt. — fagyi.com',
     category: 'Gyerekeknek', difficulty: 'Könnyű', time: '15 perc', servings: 4,
     image: '/images/recipe-30.png', hasVideo: false,
@@ -8180,7 +8180,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 886, title: 'Csiga Fagylalt Pálcikán', slug: 'csiga-fagylalt-palcikan',
-    description: 'Csiga formájú, csokoládés és vaníliás spirális fagyis pálcika gyerekeknek.',
+    description: 'Csiga formájú, csokoládés és vaníliás spirális fagyis pálcika gyerekeknek. Alig 20 perc alatt kész — az egyik leggyorsabb fagylalt recept. Egyszerű alaprecept, amivel bárki sikerrel készítheti el.',
     metaDescription: 'Csiga formájú, csokoládés és vaníliás spirális fagyis pálcika gyerekeknek. — fagyi.com',
     category: 'Gyerekeknek', difficulty: 'Könnyű', time: '20 perc', servings: 4,
     image: '/images/recipe-31.png', hasVideo: false,
@@ -8189,7 +8189,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 887, title: 'Dinós Zöld Áfonya Fagylalt', slug: 'dinos-zold-afonya-fagylalt',
-    description: 'Élénkzöld, tőle természetesen zöld matcha és áfonya dino-teemájú fagylalt.',
+    description: 'Élénkzöld, tőle természetesen zöld matcha és áfonya dino-teemájú fagylalt. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott. Gyerekek imádják — és szülők is jó szívvel adhatják.',
     metaDescription: 'Élénkzöld, tőle természetesen zöld matcha és áfonya dino-teemájú fagylalt. — fagyi.com',
     category: 'Gyerekeknek', difficulty: 'Könnyű', time: '10 perc', servings: 6,
     image: '/images/recipe-32.png', hasVideo: false,
@@ -8198,7 +8198,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 888, title: 'Maci Mályvacukros Fagylalt', slug: 'maci-malyvacukros-fagylalt',
-    description: 'Vaníliás fagylalt mini maci formájú mályvacukrokkal gyerekeknek szóló.',
+    description: 'Vaníliás fagylalt mini maci formájú mályvacukrokkal gyerekeknek szóló. Alig 15 perc alatt kész — az egyik leggyorsabb fagylalt recept. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod.',
     metaDescription: 'Vaníliás fagylalt mini maci formájú mályvacukrokkal gyerekeknek szóló. — fagyi.com',
     category: 'Gyerekeknek', difficulty: 'Könnyű', time: '15 perc', servings: 6,
     image: '/images/recipe-33.png', hasVideo: false,
@@ -8207,7 +8207,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 889, title: 'Kék Áfonya Pálcikás Fagylalt', slug: 'kek-afonya-palcikas-fagylalt',
-    description: 'Kék áfonyából pálcikán fagyasztott, természetesen kék gyermek fagylalt.',
+    description: 'Kék áfonyából pálcikán fagyasztott, természetesen kék gyermek fagylalt. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod. Természetes alapanyagokból — a szülők is nyugodtan engedik a másodikat.',
     metaDescription: 'Kék áfonyából pálcikán fagyasztott, természetesen kék gyermek fagylalt. — fagyi.com',
     category: 'Gyerekeknek', difficulty: 'Könnyű', time: '20 perc', servings: 8,
     image: '/images/recipe-34.png', hasVideo: true,
@@ -8216,7 +8216,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 890, title: 'Banánú Csokoládé Pálcika', slug: 'bananu-csokolade-palcika',
-    description: 'Fagyasztott banán csokoládéba mártva — természetes, gyerekbarát fagylalt.',
+    description: 'Fagyasztott banán csokoládéba mártva — természetes, gyerekbarát fagylalt. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető. Gyerekek imádják — és szülők is jó szívvel adhatják.',
     metaDescription: 'Fagyasztott banán csokoládéba mártva — természetes, gyerekbarát fagylalt. — fagyi.com',
     category: 'Gyerekeknek', difficulty: 'Könnyű', time: '10 perc', servings: 2,
     image: '/images/recipe-35.png', hasVideo: false,
@@ -8225,7 +8225,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 891, title: 'Eper Joghurtos Gyerek Fagylalt', slug: 'eper-joghurtos-gyerek-fagylalt',
-    description: 'Eper és görög joghurt krémes, kalciumdús gyerek fagylalt tönkölyen.',
+    description: 'Eper és görög joghurt krémes, kalciumdús gyerek fagylalt tönkölyen. Mindössze 15 perc alatt az asztalon van. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod.',
     metaDescription: 'Eper és görög joghurt krémes, kalciumdús gyerek fagylalt tönkölyen. — fagyi.com',
     category: 'Gyerekeknek', difficulty: 'Könnyű', time: '15 perc', servings: 4,
     image: '/images/recipe-36.png', hasVideo: false,
@@ -8234,7 +8234,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 892, title: 'Nyuszi Formájú Vaníliás Fagylalt', slug: 'nyuszi-formaju-vanilias-fagylalt',
-    description: 'Nyuszi szilikon formában fagyasztott, vaníliás gyermek fagylalt.',
+    description: 'Nyuszi szilikon formában fagyasztott, vaníliás gyermek fagylalt. 20 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Egyszerű alaprecept, amivel bárki sikerrel készítheti el.',
     metaDescription: 'Nyuszi szilikon formában fagyasztott, vaníliás gyermek fagylalt. — fagyi.com',
     category: 'Gyerekeknek', difficulty: 'Könnyű', time: '20 perc', servings: 4,
     image: '/images/recipe-37.png', hasVideo: false,
@@ -8243,7 +8243,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 893, title: 'Szuperős Rakéta Pálcika', slug: 'szuperos-raketa-palcika',
-    description: 'Rakéta formájú háromszínű citrusos pálcika — frissítő gyereknek.',
+    description: 'Rakéta formájú háromszínű citrusos pálcika — frissítő gyereknek. 10 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Egyszerű alaprecept, amivel bárki sikerrel készítheti el.',
     metaDescription: 'Rakéta formájú háromszínű citrusos pálcika — frissítő gyereknek. — fagyi.com',
     category: 'Gyerekeknek', difficulty: 'Könnyű', time: '10 perc', servings: 6,
     image: '/images/recipe-38.png', hasVideo: false,
@@ -8252,7 +8252,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 894, title: 'Buborék Gumi Fagylalt', slug: 'buborek-gumi-fagylalt',
-    description: 'Buborékgumi ízű, rózsaszín gyermek fagylalt — gyerekek kedvence.',
+    description: 'Buborékgumi ízű, rózsaszín gyermek fagylalt — gyerekek kedvence. Mindössze 15 perc alatt az asztalon van. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod.',
     metaDescription: 'Buborékgumi ízű, rózsaszín gyermek fagylalt — gyerekek kedvence. — fagyi.com',
     category: 'Gyerekeknek', difficulty: 'Könnyű', time: '15 perc', servings: 6,
     image: '/images/recipe-39.png', hasVideo: false,
@@ -8261,7 +8261,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 895, title: 'Kakaós Banánjégkrém', slug: 'kakaos-bananjegkrem',
-    description: 'Fagyasztott banán kakaóba mártva egészséges, szülők is szeretik.',
+    description: 'Fagyasztott banán kakaóba mártva egészséges, szülők is szeretik. 20 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá.',
     metaDescription: 'Fagyasztott banán kakaóba mártva egészséges, szülők is szeretik. — fagyi.com',
     category: 'Gyerekeknek', difficulty: 'Könnyű', time: '20 perc', servings: 8,
     image: '/images/recipe-40.png', hasVideo: false,
@@ -8270,7 +8270,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 896, title: 'Hajókirándulás Citromos Fagylalt', slug: 'hajokirandulas-citromos-fagylalt',
-    description: 'Friss citrom és méz gyermekbarát, sárga pálcikás nyári fagylalt.',
+    description: 'Friss citrom és méz gyermekbarát, sárga pálcikás nyári fagylalt. 10 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod.',
     metaDescription: 'Friss citrom és méz gyermekbarát, sárga pálcikás nyári fagylalt. — fagyi.com',
     category: 'Gyerekeknek', difficulty: 'Könnyű', time: '10 perc', servings: 2,
     image: '/images/recipe-41.png', hasVideo: true,
@@ -8279,7 +8279,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 897, title: 'Epres Szívecske Fagylalt', slug: 'epres-szivecske-fagylalt',
-    description: 'Szív formájú szilikon formában fagyasztott, epres gyerek fagylalt.',
+    description: 'Szív formájú szilikon formában fagyasztott, epres gyerek fagylalt. Mindössze 15 perc alatt az asztalon van. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető.',
     metaDescription: 'Szív formájú szilikon formában fagyasztott, epres gyerek fagylalt. — fagyi.com',
     category: 'Gyerekeknek', difficulty: 'Könnyű', time: '15 perc', servings: 4,
     image: '/images/recipe-42.png', hasVideo: false,
@@ -8288,7 +8288,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 898, title: 'Zsiráf Pöttyős Csokis Vanília', slug: 'zsiraf-pottyos-csokis-vanilia',
-    description: 'Csokipöttyös vaníliás fagylalt kis zsiráf mintával gyerekeknek.',
+    description: 'Csokipöttyös vaníliás fagylalt kis zsiráf mintával gyerekeknek. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető. Gyerekek imádják — és szülők is jó szívvel adhatják.',
     metaDescription: 'Csokipöttyös vaníliás fagylalt kis zsiráf mintával gyerekeknek. — fagyi.com',
     category: 'Gyerekeknek', difficulty: 'Könnyű', time: '20 perc', servings: 4,
     image: '/images/recipe-43.png', hasVideo: false,
@@ -8297,7 +8297,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 899, title: 'Görögdinnyés Pálcika', slug: 'gorogdinnyes-palcika',
-    description: 'Friss görögdinnyéből pálcikán fagyasztott, szezonális gyerek fagylalt.',
+    description: 'Friss görögdinnyéből pálcikán fagyasztott, szezonális gyerek fagylalt. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod. Egészséges hozzávalók, élénk színek — a kicsik garantáltan boldog arccal kanalazzák.',
     metaDescription: 'Friss görögdinnyéből pálcikán fagyasztott, szezonális gyerek fagylalt. — fagyi.com',
     category: 'Gyerekeknek', difficulty: 'Könnyű', time: '10 perc', servings: 6,
     image: '/images/recipe-44.png', hasVideo: false,
@@ -8306,7 +8306,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 900, title: 'Csillogós Csillag Fagylalt', slug: 'csillogos-csillag-fagylalt',
-    description: 'Csillag formájú, kék áfonyás és vaníliás csillogó gyerek fagylalt.',
+    description: 'Csillag formájú, kék áfonyás és vaníliás csillogó gyerek fagylalt. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető. Gyerekek imádják — és szülők is jó szívvel adhatják.',
     metaDescription: 'Csillag formájú, kék áfonyás és vaníliás csillogó gyerek fagylalt. — fagyi.com',
     category: 'Gyerekeknek', difficulty: 'Könnyű', time: '15 perc', servings: 6,
     image: '/images/recipe-45.png', hasVideo: false,
@@ -8315,7 +8315,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 901, title: 'Kókusz Nyalóka Fagylalt', slug: 'kokusz-nyaloka-fagylalt',
-    description: 'Kókusztejes pálcikás nyalóka formájú fagylalt gyerekeknek való.',
+    description: 'Kókusztejes pálcikás nyalóka formájú fagylalt gyerekeknek való. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá. Tökéletes hétvégi program: csináljátok meg együtt a gyerekekkel!',
     metaDescription: 'Kókusztejes pálcikás nyalóka formájú fagylalt gyerekeknek való. — fagyi.com',
     category: 'Gyerekeknek', difficulty: 'Könnyű', time: '20 perc', servings: 8,
     image: '/images/recipe-1.png', hasVideo: false,
@@ -8324,7 +8324,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 902, title: 'Arany Tölcsérben Szivárvány Fagylalt', slug: 'arany-tolcserben-szivarvany-fagylalt',
-    description: 'Aranyszínű csillogó tölcsérben szivárványos rétegű gombócok.',
+    description: 'Aranyszínű csillogó tölcsérben szivárványos rétegű gombócok. Alig 10 perc alatt kész — az egyik leggyorsabb fagylalt recept. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá.',
     metaDescription: 'Aranyszínű csillogó tölcsérben szivárványos rétegű gombócok. — fagyi.com',
     category: 'Tölcséres', difficulty: 'Könnyű', time: '10 perc', servings: 2,
     image: '/images/recipe-2.png', hasVideo: false,
@@ -8333,7 +8333,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 903, title: 'Belga Gofri Tölcsérben Eper', slug: 'belga-gofri-tolcserben-eper',
-    description: 'Belga gofri állagú ropogós tölcsérben epres-tejszínes gombócok.',
+    description: 'Belga gofri állagú ropogós tölcsérben epres-tejszínes gombócok. Kb. 30 perc munkát igényel, a fagyasztás ideje nem számít bele. Némi konyhai tapasztalattal bátran belevághat bárki.',
     metaDescription: 'Belga gofri állagú ropogós tölcsérben epres-tejszínes gombócok. — fagyi.com',
     category: 'Tölcséres', difficulty: 'Közepes', time: '30 perc', servings: 4,
     image: '/images/recipe-3.png', hasVideo: true,
@@ -8342,7 +8342,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 904, title: 'Fekete Aktív Szenes Tölcsér', slug: 'fekete-aktiv-szenes-tolcser',
-    description: 'Aktívszén festette fekete tölcsérben fehér vaníliás gombóc — kontrasztos.',
+    description: 'Aktívszén festette fekete tölcsérben fehér vaníliás gombóc — kontrasztos. 20 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod.',
     metaDescription: 'Aktívszén festette fekete tölcsérben fehér vaníliás gombóc — kontrasztos. — fagyi.com',
     category: 'Tölcséres', difficulty: 'Könnyű', time: '20 perc', servings: 4,
     image: '/images/recipe-4.png', hasVideo: false,
@@ -8351,7 +8351,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 905, title: 'Kolozsvári Kürtőskalács Fagylalt', slug: 'kolozsvari-kurtoskalacs-fagylalt',
-    description: 'Kürtőskalács mintájú ropogós tölcsérben, tejszínes-fahéjas fagylalt.',
+    description: 'Kürtőskalács mintájú ropogós tölcsérben, tejszínes-fahéjas fagylalt. Otthon is elkészíthető, ha követed a lépéseket. Házi tölcsérben tálalva az igazi nyári fagylalt élmény.',
     metaDescription: 'Kürtőskalács mintájú ropogós tölcsérben, tejszínes-fahéjas fagylalt. — fagyi.com',
     category: 'Tölcséres', difficulty: 'Közepes', time: '25 perc', servings: 6,
     image: '/images/recipe-5.png', hasVideo: false,
@@ -8360,7 +8360,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 906, title: 'Csokoládéba Mártott Tölcsér', slug: 'csokoladeba-martott-tolcser',
-    description: 'Ropogós tölcsér piros csokimártással és arany csillámporral bevonva.',
+    description: 'Ropogós tölcsér piros csokimártással és arany csillámporral bevonva. 15 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Egyszerű alaprecept, amivel bárki sikerrel készítheti el.',
     metaDescription: 'Ropogós tölcsér piros csokimártással és arany csillámporral bevonva. — fagyi.com',
     category: 'Tölcséres', difficulty: 'Könnyű', time: '15 perc', servings: 6,
     image: '/images/recipe-6.png', hasVideo: false,
@@ -8369,7 +8369,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 907, title: 'Pisztácia Krémes Makaróntölcsér', slug: 'pisztacia-kremes-makarontolcser',
-    description: 'Francia macaron tölcsérben pisztáciás krémes gombóc különleges prezentáció.',
+    description: 'Francia macaron tölcsérben pisztáciás krémes gombóc különleges prezentáció. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek. Házi tölcsérben tálalva az igazi nyári fagylalt élmény.',
     metaDescription: 'Francia macaron tölcsérben pisztáciás krémes gombóc különleges prezentáció. — fagyi.com',
     category: 'Tölcséres', difficulty: 'Közepes', time: '35 perc', servings: 8,
     image: '/images/recipe-7.png', hasVideo: false,
@@ -8378,7 +8378,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 908, title: 'Mandulás Tölcsér Olasz Gelato', slug: 'mandulas-tolcser-olasz-gelato',
-    description: 'Mandulás ropogós ostya tölcsérben klasszikus olasz mandulás gelato.',
+    description: 'Mandulás ropogós ostya tölcsérben klasszikus olasz mandulás gelato. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá. Házi tölcsérben tálalva az igazi nyári fagylalt élmény.',
     metaDescription: 'Mandulás ropogós ostya tölcsérben klasszikus olasz mandulás gelato. — fagyi.com',
     category: 'Tölcséres', difficulty: 'Könnyű', time: '10 perc', servings: 2,
     image: '/images/recipe-8.png', hasVideo: false,
@@ -8387,7 +8387,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 909, title: 'Croissant Tölcsérben Vaníliás', slug: 'croissant-tolcserben-vanilias',
-    description: 'Croissant tészta tölcsér alakban sütve, vaníliás krémes fagylalttal.',
+    description: 'Croissant tészta tölcsér alakban sütve, vaníliás krémes fagylalttal. Kb. 30 perc munkát igényel, a fagyasztás ideje nem számít bele. Némi konyhai tapasztalattal bátran belevághat bárki.',
     metaDescription: 'Croissant tészta tölcsér alakban sütve, vaníliás krémes fagylalttal. — fagyi.com',
     category: 'Tölcséres', difficulty: 'Közepes', time: '30 perc', servings: 4,
     image: '/images/recipe-9.png', hasVideo: false,
@@ -8396,7 +8396,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 910, title: 'Szivárvány Ostya Tölcséres', slug: 'szivarvany-ostya-tolcseres',
-    description: 'Ételszínnel festett szivárványos tölcsérben vegyes gombócok.',
+    description: 'Ételszínnel festett szivárványos tölcsérben vegyes gombócok. Mindössze 20 perc alatt az asztalon van. Egyszerű alaprecept, amivel bárki sikerrel készítheti el.',
     metaDescription: 'Ételszínnel festett szivárványos tölcsérben vegyes gombócok. — fagyi.com',
     category: 'Tölcséres', difficulty: 'Könnyű', time: '20 perc', servings: 4,
     image: '/images/recipe-10.png', hasVideo: true,
@@ -8405,7 +8405,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 911, title: 'Csoki Drizzle Tölcséres Fagylalt', slug: 'csoki-drizzle-tolcseres-fagylalt',
-    description: 'Ropogós tölcsérben gombócok forró csokiszósszal megöntözve.',
+    description: 'Ropogós tölcsérben gombócok forró csokiszósszal megöntözve. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni. Nyáron, napon, tölcsérben — ennél egyszerűbb boldogság nem létezik.',
     metaDescription: 'Ropogós tölcsérben gombócok forró csokiszósszal megöntözve. — fagyi.com',
     category: 'Tölcséres', difficulty: 'Közepes', time: '25 perc', servings: 6,
     image: '/images/recipe-11.png', hasVideo: false,
@@ -8414,7 +8414,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 912, title: 'Hawaii Pineapple Kúp Fagylalt', slug: 'hawaii-pineapple-kup-fagylalt',
-    description: 'Kókuszos kúp tölcsérben hawaii ananász-kókusz fagylalt.',
+    description: 'Kókuszos kúp tölcsérben hawaii ananász-kókusz fagylalt. Alig 15 perc alatt kész — az egyik leggyorsabb fagylalt recept. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá.',
     metaDescription: 'Kókuszos kúp tölcsérben hawaii ananász-kókusz fagylalt. — fagyi.com',
     category: 'Tölcséres', difficulty: 'Könnyű', time: '15 perc', servings: 6,
     image: '/images/recipe-12.png', hasVideo: false,
@@ -8423,7 +8423,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 913, title: 'Karamelles Waffle Tölcséres', slug: 'karamelles-waffle-tolcseres',
-    description: 'Friss karamelles waffle tölcsérben sós karamellos fagylalt gombóc.',
+    description: 'Friss karamelles waffle tölcsérben sós karamellos fagylalt gombóc. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek. Házi tölcsérben tálalva az igazi nyári fagylalt élmény.',
     metaDescription: 'Friss karamelles waffle tölcsérben sós karamellos fagylalt gombóc. — fagyi.com',
     category: 'Tölcséres', difficulty: 'Közepes', time: '35 perc', servings: 8,
     image: '/images/recipe-13.png', hasVideo: false,
@@ -8432,7 +8432,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 914, title: 'Flamingó Rózsaszín Tölcsér', slug: 'flamingo-rozsaszin-tolcser',
-    description: 'Flamingó-rózsaszín festett tölcsérben epermacarone fagylalt.',
+    description: 'Flamingó-rózsaszín festett tölcsérben epermacarone fagylalt. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott. Kézben tartva, sétálva fogyasztva — a nyár szimbóluma.',
     metaDescription: 'Flamingó-rózsaszín festett tölcsérben epermacarone fagylalt. — fagyi.com',
     category: 'Tölcséres', difficulty: 'Könnyű', time: '10 perc', servings: 2,
     image: '/images/recipe-14.png', hasVideo: false,
@@ -8441,7 +8441,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 915, title: 'Karneválos Konfetti Tölcséres', slug: 'karnevalos-konfetti-tolcseres',
-    description: 'Konfettivel teli tölcsérben születésnapos torta ízű fagylalt.',
+    description: 'Konfettivel teli tölcsérben születésnapos torta ízű fagylalt. Egy kis előkészítést igényel, de az eredmény minden percet megér. Nyáron, napon, tölcsérben — ennél egyszerűbb boldogság nem létezik.',
     metaDescription: 'Konfettivel teli tölcsérben születésnapos torta ízű fagylalt. — fagyi.com',
     category: 'Tölcséres', difficulty: 'Közepes', time: '30 perc', servings: 4,
     image: '/images/recipe-15.png', hasVideo: false,
@@ -8450,7 +8450,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 916, title: 'Koriander Csoki Tölcsér', slug: 'koriander-csoki-tolcser',
-    description: 'Korianderlisztes tölcsérben étcsokoládés-sós karamellos gombóc.',
+    description: 'Korianderlisztes tölcsérben étcsokoládés-sós karamellos gombóc. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető. Készítsd házi tölcsérrel vagy vásárolj minőségi ostyát — az élmény ugyanaz.',
     metaDescription: 'Korianderlisztes tölcsérben étcsokoládés-sós karamellos gombóc. — fagyi.com',
     category: 'Tölcséres', difficulty: 'Könnyű', time: '20 perc', servings: 4,
     image: '/images/recipe-16.png', hasVideo: false,
@@ -8459,7 +8459,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 917, title: 'Japán Mochi Tölcséres', slug: 'japan-mochi-tolcseres',
-    description: 'Rizslisztes mochi tölcsér alapban japán matcha és szezámos fagylalt.',
+    description: 'Rizslisztes mochi tölcsér alapban japán matcha és szezámos fagylalt. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek. Házi tölcsérben tálalva az igazi nyári fagylalt élmény.',
     metaDescription: 'Rizslisztes mochi tölcsér alapban japán matcha és szezámos fagylalt. — fagyi.com',
     category: 'Tölcséres', difficulty: 'Közepes', time: '25 perc', servings: 6,
     image: '/images/recipe-17.png', hasVideo: true,
@@ -8468,7 +8468,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 918, title: 'Arany Csillogó Prémium Tölcséres', slug: 'arany-csillogo-premium-tolcseres',
-    description: 'Ételalap arany festékkel csillogó tölcsérben prémium pisztácás gombóc.',
+    description: 'Ételalap arany festékkel csillogó tölcsérben prémium pisztácás gombóc. Mindössze 15 perc alatt az asztalon van. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod.',
     metaDescription: 'Ételalap arany festékkel csillogó tölcsérben prémium pisztácás gombóc. — fagyi.com',
     category: 'Tölcséres', difficulty: 'Könnyű', time: '15 perc', servings: 6,
     image: '/images/recipe-18.png', hasVideo: false,
@@ -8477,7 +8477,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 919, title: 'Narancs Csokis Velencei Tölcsér', slug: 'narancs-csokis-velencei-tolcser',
-    description: 'Narancsszörpbe mártott ropogós velencei tölcsérben csokis gombóc.',
+    description: 'Narancsszörpbe mártott ropogós velencei tölcsérben csokis gombóc. Kb. 35 perc munkát igényel, a fagyasztás ideje nem számít bele. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni.',
     metaDescription: 'Narancsszörpbe mártott ropogós velencei tölcsérben csokis gombóc. — fagyi.com',
     category: 'Tölcséres', difficulty: 'Közepes', time: '35 perc', servings: 8,
     image: '/images/recipe-19.png', hasVideo: false,
@@ -8486,7 +8486,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 920, title: 'Melegcsoki Sundae Tejszínnel', slug: 'melegcsoki-sundae-tejszinnel',
-    description: 'Klasszikus forró csokoládészósszal, tejszínhabbal és cseresznyével.',
+    description: 'Klasszikus forró csokoládészósszal, tejszínhabbal és cseresznyével. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá. Pohárban rétegezve látványos és mutatós desszert vendégeknek.',
     metaDescription: 'Klasszikus forró csokoládészósszal, tejszínhabbal és cseresznyével. — fagyi.com',
     category: 'Sundae', difficulty: 'Könnyű', time: '10 perc', servings: 2,
     image: '/images/recipe-20.png', hasVideo: false,
@@ -8495,7 +8495,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 921, title: 'Banana Split Deluxe Sundae', slug: 'banana-split-deluxe-sundae',
-    description: 'Klasszikus banana split három gombóccal, három szósszal, tejszínnel.',
+    description: 'Klasszikus banana split három gombóccal, három szósszal, tejszínnel. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá. Rétegezd tetszés szerint és add meg a végső sundae érintést.',
     metaDescription: 'Klasszikus banana split három gombóccal, három szósszal, tejszínnel. — fagyi.com',
     category: 'Sundae', difficulty: 'Könnyű', time: '15 perc', servings: 4,
     image: '/images/recipe-21.png', hasVideo: false,
@@ -8504,7 +8504,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 922, title: 'Eper Sundae Csillogó Tejszínnel', slug: 'eper-sundae-csillogo-tejszinnel',
-    description: 'Friss epres szósszal öntözött sundae gazdag tejszínhabbal.',
+    description: 'Friss epres szósszal öntözött sundae gazdag tejszínhabbal. 20 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá.',
     metaDescription: 'Friss epres szósszal öntözött sundae gazdag tejszínhabbal. — fagyi.com',
     category: 'Sundae', difficulty: 'Könnyű', time: '20 perc', servings: 4,
     image: '/images/recipe-22.png', hasVideo: false,
@@ -8513,7 +8513,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 923, title: 'Karamell Pecan Sundae', slug: 'karamell-pecan-sundae',
-    description: 'Arany karamellszósz és pirított pekándió krémes sundae koronájával.',
+    description: 'Arany karamellszósz és pirított pekándió krémes sundae koronájával. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod. A sundae az önkifejezés helye: rakj rá mindent, ami jónak tűnik.',
     metaDescription: 'Arany karamellszósz és pirított pekándió krémes sundae koronájával. — fagyi.com',
     category: 'Sundae', difficulty: 'Könnyű', time: '10 perc', servings: 6,
     image: '/images/recipe-23.png', hasVideo: false,
@@ -8522,7 +8522,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 924, title: 'Nutella Sundae Dió Morzsával', slug: 'nutella-sundae-dio-morzsaval',
-    description: 'Meleg Nutella szósz, dió morzsa és tejszínes vaníliás sundae.',
+    description: 'Meleg Nutella szósz, dió morzsa és tejszínes vaníliás sundae. Mindössze 15 perc alatt az asztalon van. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod.',
     metaDescription: 'Meleg Nutella szósz, dió morzsa és tejszínes vaníliás sundae. — fagyi.com',
     category: 'Sundae', difficulty: 'Könnyű', time: '15 perc', servings: 6,
     image: '/images/recipe-24.png', hasVideo: true,
@@ -8531,7 +8531,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 925, title: 'Kávés Affogato Sundae', slug: 'kaves-affogato-sundae',
-    description: 'Dupla espresso affogato stílusban vaníliás gombóc fölé öntve.',
+    description: 'Dupla espresso affogato stílusban vaníliás gombóc fölé öntve. Egyszerű alaprecept, amivel bárki sikerrel készítheti el. Pohárban rétegezve látványos és mutatós desszert vendégeknek.',
     metaDescription: 'Dupla espresso affogato stílusban vaníliás gombóc fölé öntve. — fagyi.com',
     category: 'Sundae', difficulty: 'Könnyű', time: '20 perc', servings: 8,
     image: '/images/recipe-25.png', hasVideo: false,
@@ -8540,7 +8540,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 926, title: 'Trópusi Sundae Gyümölcsök', slug: 'tropusi-sundae-gyumolcsok',
-    description: 'Mangó, passiógyümölcs és ananász szósszal trópusi sundae.',
+    description: 'Mangó, passiógyümölcs és ananász szósszal trópusi sundae. Mindössze 10 perc alatt az asztalon van. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod.',
     metaDescription: 'Mangó, passiógyümölcs és ananász szósszal trópusi sundae. — fagyi.com',
     category: 'Sundae', difficulty: 'Könnyű', time: '10 perc', servings: 2,
     image: '/images/recipe-26.png', hasVideo: false,
@@ -8549,7 +8549,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 927, title: 'Sós Karamellos Pretzel Sundae', slug: 'sos-karamellos-pretzel-sundae',
-    description: 'Sós karamellal és ropogós preztel darabokkal merész sós-édes sundae.',
+    description: 'Sós karamellal és ropogós preztel darabokkal merész sós-édes sundae. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott. Öntet, ropogós, hab — a sundae-nak nincs szabálya, csak jó ízlése.',
     metaDescription: 'Sós karamellal és ropogós preztel darabokkal merész sós-édes sundae. — fagyi.com',
     category: 'Sundae', difficulty: 'Könnyű', time: '15 perc', servings: 4,
     image: '/images/recipe-27.png', hasVideo: false,
@@ -8558,7 +8558,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 928, title: 'Hot Fudge Brownie Sundae', slug: 'hot-fudge-brownie-sundae',
-    description: 'Forró csokoládéfondü és brownie kocka tülekedő sundae.',
+    description: 'Forró csokoládéfondü és brownie kocka tülekedő sundae. 20 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Egyszerű alaprecept, amivel bárki sikerrel készítheti el.',
     metaDescription: 'Forró csokoládéfondü és brownie kocka tülekedő sundae. — fagyi.com',
     category: 'Sundae', difficulty: 'Könnyű', time: '20 perc', servings: 4,
     image: '/images/recipe-28.png', hasVideo: false,
@@ -8567,7 +8567,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 929, title: 'Oreo Kekszes Sundae', slug: 'oreo-kekszes-sundae',
-    description: 'Oreo keksz morzsa és csokiszósz össztársítása vaníliás sundae fölé.',
+    description: 'Oreo keksz morzsa és csokiszósz össztársítása vaníliás sundae fölé. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott. A sundae az önkifejezés helye: rakj rá mindent, ami jónak tűnik.',
     metaDescription: 'Oreo keksz morzsa és csokiszósz össztársítása vaníliás sundae fölé. — fagyi.com',
     category: 'Sundae', difficulty: 'Könnyű', time: '10 perc', servings: 6,
     image: '/images/recipe-29.png', hasVideo: false,
@@ -8576,7 +8576,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 930, title: 'Fekete Erdő Sundae', slug: 'fekete-erdo-sundae',
-    description: 'Meggyszósz, tejszín és étcsokoládé reszelék fekete erdei sundae.',
+    description: 'Meggyszósz, tejszín és étcsokoládé reszelék fekete erdei sundae. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető. A sundae az önkifejezés helye: rakj rá mindent, ami jónak tűnik.',
     metaDescription: 'Meggyszósz, tejszín és étcsokoládé reszelék fekete erdei sundae. — fagyi.com',
     category: 'Sundae', difficulty: 'Könnyű', time: '15 perc', servings: 6,
     image: '/images/recipe-30.png', hasVideo: false,
@@ -8585,7 +8585,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 931, title: 'Peanut Butter Csokis Sundae', slug: 'peanut-butter-csokis-sundae',
-    description: 'Meleg mogyoróvaj és csokoládészósz keverékben úszó krémes sundae.',
+    description: 'Meleg mogyoróvaj és csokoládészósz keverékben úszó krémes sundae. Mindössze 20 perc alatt az asztalon van. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá.',
     metaDescription: 'Meleg mogyoróvaj és csokoládészósz keverékben úszó krémes sundae. — fagyi.com',
     category: 'Sundae', difficulty: 'Könnyű', time: '20 perc', servings: 8,
     image: '/images/recipe-31.png', hasVideo: true,
@@ -8594,7 +8594,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 932, title: 'Maple Syrup Bacon Sundae', slug: 'maple-syrup-bacon-sundae',
-    description: 'Juharszirup és sült bacon merész, édes-sós felnőtt sundae.',
+    description: 'Juharszirup és sült bacon merész, édes-sós felnőtt sundae. Egyszerű alaprecept, amivel bárki sikerrel készítheti el. Öntet, ropogós, hab — a sundae-nak nincs szabálya, csak jó ízlése.',
     metaDescription: 'Juharszirup és sült bacon merész, édes-sós felnőtt sundae. — fagyi.com',
     category: 'Sundae', difficulty: 'Könnyű', time: '10 perc', servings: 2,
     image: '/images/recipe-32.png', hasVideo: false,
@@ -8603,7 +8603,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 933, title: 'Rum Mazsola Sundae', slug: 'rum-mazsola-sundae',
-    description: 'Rum áztatású mazsola szószban úszó vaníliás gombóc sundae.',
+    description: 'Rum áztatású mazsola szószban úszó vaníliás gombóc sundae. Alig 15 perc alatt kész — az egyik leggyorsabb fagylalt recept. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod.',
     metaDescription: 'Rum áztatású mazsola szószban úszó vaníliás gombóc sundae. — fagyi.com',
     category: 'Sundae', difficulty: 'Könnyű', time: '15 perc', servings: 4,
     image: '/images/recipe-33.png', hasVideo: false,
@@ -8612,7 +8612,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 934, title: 'Mézeskalácsos Sundae', slug: 'mezeskalacsos-sundae',
-    description: 'Mézeskalács fűszer szósz és tejszínhab karácsonyi hangulatú sundae.',
+    description: 'Mézeskalács fűszer szósz és tejszínhab karácsonyi hangulatú sundae. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá. Rétegezd tetszés szerint és add meg a végső sundae érintést.',
     metaDescription: 'Mézeskalács fűszer szósz és tejszínhab karácsonyi hangulatú sundae. — fagyi.com',
     category: 'Sundae', difficulty: 'Könnyű', time: '20 perc', servings: 4,
     image: '/images/recipe-34.png', hasVideo: false,
@@ -8621,7 +8621,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 935, title: 'Nyári Bogyós Sundae', slug: 'nyari-bogyos-sundae',
-    description: 'Friss eper, málna és fekete ribizli szóssza frissítő nyári sundae fölé.',
+    description: 'Friss eper, málna és fekete ribizli szóssza frissítő nyári sundae fölé. Mindössze 10 perc alatt az asztalon van. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá.',
     metaDescription: 'Friss eper, málna és fekete ribizli szóssza frissítő nyári sundae fölé. — fagyi.com',
     category: 'Sundae', difficulty: 'Könnyű', time: '10 perc', servings: 6,
     image: '/images/recipe-35.png', hasVideo: false,
@@ -8630,7 +8630,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 936, title: 'Tahini Datolyás Sundae', slug: 'tahini-datolyas-sundae',
-    description: 'Tahini szezámkrém és datolyaszirup közel-keleti exotikus sundae.',
+    description: 'Tahini szezámkrém és datolyaszirup közel-keleti exotikus sundae. Alig 15 perc alatt kész — az egyik leggyorsabb fagylalt recept. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod.',
     metaDescription: 'Tahini szezámkrém és datolyaszirup közel-keleti exotikus sundae. — fagyi.com',
     category: 'Sundae', difficulty: 'Könnyű', time: '15 perc', servings: 6,
     image: '/images/recipe-36.png', hasVideo: false,
@@ -8639,7 +8639,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 937, title: 'Fehér Csokis Málnás Sundae', slug: 'feher-csokis-malnas-sundae',
-    description: 'Fehér csokoládé szósz és friss málna elegáns, rózsaszínes sundae.',
+    description: 'Fehér csokoládé szósz és friss málna elegáns, rózsaszínes sundae. Alig 20 perc alatt kész — az egyik leggyorsabb fagylalt recept. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá.',
     metaDescription: 'Fehér csokoládé szósz és friss málna elegáns, rózsaszínes sundae. — fagyi.com',
     category: 'Sundae', difficulty: 'Könnyű', time: '20 perc', servings: 8,
     image: '/images/recipe-37.png', hasVideo: false,
@@ -8648,7 +8648,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 938, title: 'Fekete Szarvasgombás Fagylalt', slug: 'fekete-szarvasgombas-fagylalt',
-    description: 'Périgord fekete szarvasgombával aromásított, vadkrémes prémium fagylalt.',
+    description: 'Périgord fekete szarvasgombával aromásított, vadkrémes prémium fagylalt. Kb. 40 perc munkát igényel, a fagyasztás ideje nem számít bele. Haladóknak ajánlott recept, amely igazán különleges desszertet eredményez.',
     metaDescription: 'Périgord fekete szarvasgombával aromásított, vadkrémes prémium fagylalt. — fagyi.com',
     category: 'Prémium', difficulty: 'Haladó', time: '40 perc', servings: 2,
     image: '/images/recipe-38.png', hasVideo: true,
@@ -8657,7 +8657,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 939, title: 'Saffron Rózsa Prémium Gelato', slug: 'saffron-rozsa-premium-gelato',
-    description: 'Iráni sáfránnyal és rózsa sziruppel készített aranyló prémium gelato.',
+    description: 'Iráni sáfránnyal és rózsa sziruppel készített aranyló prémium gelato. Kb. 30 perc munkát igényel, a fagyasztás ideje nem számít bele. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni.',
     metaDescription: 'Iráni sáfránnyal és rózsa sziruppel készített aranyló prémium gelato. — fagyi.com',
     category: 'Prémium', difficulty: 'Közepes', time: '30 perc', servings: 4,
     image: '/images/recipe-39.png', hasVideo: false,
@@ -8666,7 +8666,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 940, title: 'Valrhona Csokoládé Fagylalt', slug: 'valrhona-csokolade-fagylalt',
-    description: 'Francia Valrhona 72%-os Grand Cru kakaóból kézműves prémium fagylalt.',
+    description: 'Francia Valrhona 72%-os Grand Cru kakaóból kézműves prémium fagylalt. Több lépésből áll, de a végeredmény cukrászdai minőségű. Befektetés az élménybe: prémium hozzávalók, felejthetetlen íz.',
     metaDescription: 'Francia Valrhona 72%-os Grand Cru kakaóból kézműves prémium fagylalt. — fagyi.com',
     category: 'Prémium', difficulty: 'Haladó', time: '60 perc', servings: 4,
     image: '/images/recipe-40.png', hasVideo: false,
@@ -8675,7 +8675,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 941, title: 'Tonka Babos Tejszínes Fagylalt', slug: 'tonka-babos-tejszines-fagylalt',
-    description: 'Egzotikus tonkabab illata és vanília varázsa egy prémium tejszínes alapban.',
+    description: 'Egzotikus tonkabab illata és vanília varázsa egy prémium tejszínes alapban. 40 perc a tényleges munka — a várakozás megéri. Igazi kihívás, de a vendégeid ámulatba ejtő fogás vár a végén.',
     metaDescription: 'Egzotikus tonkabab illata és vanília varázsa egy prémium tejszínes alapban. — fagyi.com',
     category: 'Prémium', difficulty: 'Haladó', time: '40 perc', servings: 6,
     image: '/images/recipe-41.png', hasVideo: false,
@@ -8684,7 +8684,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 942, title: 'Japán Wagashi Matcha Fagylalt', slug: 'japan-wagashi-matcha-fagylalt',
-    description: 'Uji matcha ceremoniális minőségben wagashi édességgel prémium fagylalt.',
+    description: 'Uji matcha ceremoniális minőségben wagashi édességgel prémium fagylalt. Kb. 45 perc munkát igényel, a fagyasztás ideje nem számít bele. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval.',
     metaDescription: 'Uji matcha ceremoniális minőségben wagashi édességgel prémium fagylalt. — fagyi.com',
     category: 'Prémium', difficulty: 'Haladó', time: '45 perc', servings: 6,
     image: '/images/recipe-42.png', hasVideo: false,
@@ -8693,7 +8693,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 943, title: 'Kopi Luwak Kávés Fagylalt', slug: 'kopi-luwak-kaves-fagylalt',
-    description: 'A világ legdrágább kávéjából egyedi, egzotikus, prémium kávéfagylalt.',
+    description: 'A világ legdrágább kávéjából egyedi, egzotikus, prémium kávéfagylalt. Otthon is elkészíthető, ha követed a lépéseket. Különleges alkalmakra — az az érzés, mintha egy csúcskategóriás cukrászdában lennél.',
     metaDescription: 'A világ legdrágább kávéjából egyedi, egzotikus, prémium kávéfagylalt. — fagyi.com',
     category: 'Prémium', difficulty: 'Közepes', time: '35 perc', servings: 8,
     image: '/images/recipe-43.png', hasVideo: false,
@@ -8702,7 +8702,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 944, title: 'Kék Jávor Fagylalt', slug: 'kek-javor-fagylalt',
-    description: 'Ritka kék jávor lepke virágból nyert természetes kék szín prémium fagylalt.',
+    description: 'Ritka kék jávor lepke virágból nyert természetes kék szín prémium fagylalt. A 40 perc munkafázis után a hűtő elvégzi a többit. Haladóknak ajánlott recept, amely igazán különleges desszertet eredményez.',
     metaDescription: 'Ritka kék jávor lepke virágból nyert természetes kék szín prémium fagylalt. — fagyi.com',
     category: 'Prémium', difficulty: 'Haladó', time: '40 perc', servings: 2,
     image: '/images/recipe-44.png', hasVideo: false,
@@ -8711,7 +8711,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 945, title: 'Perui Öreg Rum Fagylalt', slug: 'perui-oreg-rum-fagylalt',
-    description: 'Perui 21 éves rum töményített ízével érlelt prémium felnőtt fagylalt.',
+    description: 'Perui 21 éves rum töményített ízével érlelt prémium felnőtt fagylalt. Kb. 45 perc munkát igényel, a fagyasztás ideje nem számít bele. Haladóknak ajánlott recept, amely igazán különleges desszertet eredményez.',
     metaDescription: 'Perui 21 éves rum töményített ízével érlelt prémium felnőtt fagylalt. — fagyi.com',
     category: 'Prémium', difficulty: 'Haladó', time: '45 perc', servings: 4,
     image: '/images/recipe-45.png', hasVideo: true,
@@ -8720,7 +8720,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 946, title: 'Bergamot Mézga Prémium', slug: 'bergamot-mezga-premium',
-    description: 'Kézzel sajtolt calabriai bergamot és virágméz luxus prémium fagylalt.',
+    description: 'Kézzel sajtolt calabriai bergamot és virágméz luxus prémium fagylalt. Több lépésből áll, de a végeredmény cukrászdai minőségű. Befektetés az élménybe: prémium hozzávalók, felejthetetlen íz.',
     metaDescription: 'Kézzel sajtolt calabriai bergamot és virágméz luxus prémium fagylalt. — fagyi.com',
     category: 'Prémium', difficulty: 'Haladó', time: '60 perc', servings: 4,
     image: '/images/recipe-1.png', hasVideo: false,
@@ -8729,7 +8729,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 947, title: 'Prémium Fehér Pisztácia Gelato', slug: 'premium-feher-pisztacia-gelato',
-    description: 'Szicíliai Bronte 00 minőségű fehér pisztáciából luxus prémium gelato.',
+    description: 'Szicíliai Bronte 00 minőségű fehér pisztáciából luxus prémium gelato. Némi konyhai tapasztalattal bátran belevághat bárki. Prémium alapanyagokból, cukrászdai technikával — az otthoni luxus csúcsa.',
     metaDescription: 'Szicíliai Bronte 00 minőségű fehér pisztáciából luxus prémium gelato. — fagyi.com',
     category: 'Prémium', difficulty: 'Közepes', time: '25 perc', servings: 6,
     image: '/images/recipe-2.png', hasVideo: false,
@@ -8738,7 +8738,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 948, title: 'Kyoto Sakura Fagylalt', slug: 'kyoto-sakura-fagylalt',
-    description: 'Japán sóban tartósított cseresznyevirág és matcha prémium sakura fagylalt.',
+    description: 'Japán sóban tartósított cseresznyevirág és matcha prémium sakura fagylalt. Kb. 45 perc munkát igényel, a fagyasztás ideje nem számít bele. Haladóknak ajánlott recept, amely igazán különleges desszertet eredményez.',
     metaDescription: 'Japán sóban tartósított cseresznyevirág és matcha prémium sakura fagylalt. — fagyi.com',
     category: 'Prémium', difficulty: 'Haladó', time: '45 perc', servings: 6,
     image: '/images/recipe-3.png', hasVideo: false,
@@ -8747,7 +8747,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 949, title: 'Oud Rózsa Prémium Fagylalt', slug: 'oud-rozsa-premium-fagylalt',
-    description: 'Arab oud parfüm és damaszkuszi rózsa egzotikus luxus prémium fagylalt.',
+    description: 'Arab oud parfüm és damaszkuszi rózsa egzotikus luxus prémium fagylalt. Több lépésből áll, de a végeredmény cukrászdai minőségű. Befektetés az élménybe: prémium hozzávalók, felejthetetlen íz.',
     metaDescription: 'Arab oud parfüm és damaszkuszi rózsa egzotikus luxus prémium fagylalt. — fagyi.com',
     category: 'Prémium', difficulty: 'Haladó', time: '60 perc', servings: 8,
     image: '/images/recipe-4.png', hasVideo: false,
@@ -8756,7 +8756,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 950, title: 'Madagaszkári Vanília Prémium', slug: 'madagaszkari-vanilia-premium',
-    description: 'Madagaszkári 3 éves szárított bourbon vanília rúddal kézműves prémium fagylalt.',
+    description: 'Madagaszkári 3 éves szárított bourbon vanília rúddal kézműves prémium fagylalt. Haladóknak ajánlott recept, amely igazán különleges desszertet eredményez. Prémium alapanyagokból, cukrászdai technikával — az otthoni luxus csúcsa.',
     metaDescription: 'Madagaszkári 3 éves szárított bourbon vanília rúddal kézműves prémium fagylalt. — fagyi.com',
     category: 'Prémium', difficulty: 'Haladó', time: '40 perc', servings: 2,
     image: '/images/recipe-5.png', hasVideo: false,
@@ -8765,7 +8765,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 951, title: 'Prémium Kék Spirulina Fagylalt', slug: 'premium-kek-spirulina-fagylalt',
-    description: 'Kék spirulina superfood természetes kék festékkel vibráns prémium fagylalt.',
+    description: 'Kék spirulina superfood természetes kék festékkel vibráns prémium fagylalt. 30 perc a tényleges munka — a várakozás megéri. Egy kis előkészítést igényel, de az eredmény minden percet megér.',
     metaDescription: 'Kék spirulina superfood természetes kék festékkel vibráns prémium fagylalt. — fagyi.com',
     category: 'Prémium', difficulty: 'Közepes', time: '30 perc', servings: 4,
     image: '/images/recipe-6.png', hasVideo: false,
@@ -8774,7 +8774,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 952, title: 'Vintage Armagnac Szilvas Fagylalt', slug: 'vintage-armagnac-szilvas-fagylalt',
-    description: 'Gascogne-i vintage Armagnac és szilva elegáns felnőtt prémium fagylalt.',
+    description: 'Gascogne-i vintage Armagnac és szilva elegáns felnőtt prémium fagylalt. Időigényesebb recept, de a 60 perc munkafázis eredménye prémium minőségű desszert. Igazi kihívás, de a vendégeid ámulatba ejtő fogás vár a végén.',
     metaDescription: 'Gascogne-i vintage Armagnac és szilva elegáns felnőtt prémium fagylalt. — fagyi.com',
     category: 'Prémium', difficulty: 'Haladó', time: '60 perc', servings: 4,
     image: '/images/recipe-7.png', hasVideo: true,
@@ -8783,7 +8783,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 953, title: 'Prémium Makadám Kókuszos', slug: 'premium-makadam-kokuszos',
-    description: 'Hawaii makadámdió és Tahiti kókusz premium trópusi luxus fagylalt.',
+    description: 'Hawaii makadámdió és Tahiti kókusz premium trópusi luxus fagylalt. A 40 perc munkafázis után a hűtő elvégzi a többit. Több lépésből áll, de a végeredmény cukrászdai minőségű.',
     metaDescription: 'Hawaii makadámdió és Tahiti kókusz premium trópusi luxus fagylalt. — fagyi.com',
     category: 'Prémium', difficulty: 'Haladó', time: '40 perc', servings: 6,
     image: '/images/recipe-8.png', hasVideo: false,
@@ -8792,7 +8792,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 954, title: 'Manuka Mézés Prémium Fagylalt', slug: 'manuka-mezes-premium-fagylalt',
-    description: 'Új-zélandi UMF 16+ manuka méz egyedi antibakteriális prémium fagylalt.',
+    description: 'Új-zélandi UMF 16+ manuka méz egyedi antibakteriális prémium fagylalt. A 45 perc munkafázis után a hűtő elvégzi a többit. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval.',
     metaDescription: 'Új-zélandi UMF 16+ manuka méz egyedi antibakteriális prémium fagylalt. — fagyi.com',
     category: 'Prémium', difficulty: 'Haladó', time: '45 perc', servings: 6,
     image: '/images/recipe-9.png', hasVideo: false,
@@ -8801,7 +8801,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 955, title: 'Prémium Truffle Eper Balzsamecet', slug: 'premium-truffle-eper-balzsamecet',
-    description: 'Modénai balzsamecet, friss eper és fehér szarvasgomba luxusprémium fagylalt.',
+    description: 'Modénai balzsamecet, friss eper és fehér szarvasgomba luxusprémium fagylalt. Némi konyhai tapasztalattal bátran belevághat bárki. Különleges alkalmakra — az az érzés, mintha egy csúcskategóriás cukrászdában lennél.',
     metaDescription: 'Modénai balzsamecet, friss eper és fehér szarvasgomba luxusprémium fagylalt. — fagyi.com',
     category: 'Prémium', difficulty: 'Közepes', time: '35 perc', servings: 8,
     image: '/images/recipe-10.png', hasVideo: false,
@@ -8810,7 +8810,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 956, title: 'Whisky Karamellos Fagylalt', slug: 'whisky-karamellos-fagylalt',
-    description: 'Skót single malt whisky és karamellizált cukor elegáns felnőtt fagylalt.',
+    description: 'Skót single malt whisky és karamellizált cukor elegáns felnőtt fagylalt. Alig 10 perc alatt kész — az egyik leggyorsabb fagylalt recept. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod.',
     metaDescription: 'Skót single malt whisky és karamellizált cukor elegáns felnőtt fagylalt. — fagyi.com',
     category: 'Alkoholos', difficulty: 'Könnyű', time: '10 perc', servings: 2,
     image: '/images/recipe-11.png', hasVideo: false,
@@ -8819,7 +8819,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 957, title: 'Limoncello Sorbet', slug: 'limoncello-sorbet',
-    description: 'Szicíliai citromból és Limoncello likőrből frissítő olasz aperitif sorbet.',
+    description: 'Szicíliai citromból és Limoncello likőrből frissítő olasz aperitif sorbet. Kb. 30 perc munkát igényel, a fagyasztás ideje nem számít bele. Némi konyhai tapasztalattal bátran belevághat bárki.',
     metaDescription: 'Szicíliai citromból és Limoncello likőrből frissítő olasz aperitif sorbet. — fagyi.com',
     category: 'Alkoholos', difficulty: 'Közepes', time: '30 perc', servings: 4,
     image: '/images/recipe-12.png', hasVideo: false,
@@ -8828,7 +8828,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 958, title: 'Baileys Ír Krém Fagylalt', slug: 'baileys-ir-krem-fagylalt',
-    description: 'Baileys Irish Cream likőr és tejszín krémes ír karakterű felnőtt fagylalt.',
+    description: 'Baileys Irish Cream likőr és tejszín krémes ír karakterű felnőtt fagylalt. Egyszerű alaprecept, amivel bárki sikerrel készítheti el. Felnőtt desszert vacsorák utánra: elegáns, komplex, meglepő.',
     metaDescription: 'Baileys Irish Cream likőr és tejszín krémes ír karakterű felnőtt fagylalt. — fagyi.com',
     category: 'Alkoholos', difficulty: 'Könnyű', time: '20 perc', servings: 4,
     image: '/images/recipe-13.png', hasVideo: false,
@@ -8837,7 +8837,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 959, title: 'Negroni Koktél Sorbet', slug: 'negroni-koktel-sorbet',
-    description: 'Negroni koktél összetevőiből: Campari, gin és vermut elegáns sorbet.',
+    description: 'Negroni koktél összetevőiből: Campari, gin és vermut elegáns sorbet. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni. Az alkohol nem csak ízesít, hanem a textúrát is lágyabbá teszi.',
     metaDescription: 'Negroni koktél összetevőiből: Campari, gin és vermut elegáns sorbet. — fagyi.com',
     category: 'Alkoholos', difficulty: 'Közepes', time: '25 perc', servings: 6,
     image: '/images/recipe-14.png', hasVideo: true,
@@ -8846,7 +8846,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 960, title: 'Tokaji Aszú Parfé', slug: 'tokaji-aszu-parfe',
-    description: 'Világhírű Tokaji aszú botrytis borral aromásított elegáns parfé.',
+    description: 'Világhírű Tokaji aszú botrytis borral aromásított elegáns parfé. Egyszerű alaprecept, amivel bárki sikerrel készítheti el. Az alkohol nem csak ízesít, hanem a textúrát is lágyabbá teszi.',
     metaDescription: 'Világhírű Tokaji aszú botrytis borral aromásított elegáns parfé. — fagyi.com',
     category: 'Alkoholos', difficulty: 'Könnyű', time: '15 perc', servings: 6,
     image: '/images/recipe-15.png', hasVideo: false,
@@ -8855,7 +8855,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 961, title: 'Rum Punch Trópusi Fagylalt', slug: 'rum-punch-tropusi-fagylalt',
-    description: 'Karib rum punch — rum, citrus és gyömbér trópusi felnőtt fagylalt.',
+    description: 'Karib rum punch — rum, citrus és gyömbér trópusi felnőtt fagylalt. 35 perc a tényleges munka — a várakozás megéri. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni.',
     metaDescription: 'Karib rum punch — rum, citrus és gyömbér trópusi felnőtt fagylalt. — fagyi.com',
     category: 'Alkoholos', difficulty: 'Közepes', time: '35 perc', servings: 8,
     image: '/images/recipe-16.png', hasVideo: false,
@@ -8864,7 +8864,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 962, title: 'Amaretto Meggy Fagylalt', slug: 'amaretto-meggy-fagylalt',
-    description: 'Olasz mandula-amaretto likőr és koktél meggy elegáns felnőtt fagylalt.',
+    description: 'Olasz mandula-amaretto likőr és koktél meggy elegáns felnőtt fagylalt. Mindössze 10 perc alatt az asztalon van. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá.',
     metaDescription: 'Olasz mandula-amaretto likőr és koktél meggy elegáns felnőtt fagylalt. — fagyi.com',
     category: 'Alkoholos', difficulty: 'Könnyű', time: '10 perc', servings: 2,
     image: '/images/recipe-17.png', hasVideo: false,
@@ -8873,7 +8873,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 963, title: 'Champagne Eper Sorbet', slug: 'champagne-eper-sorbet',
-    description: 'Pezsgő és friss eper elegáns, ünnepi felnőtt sorbet.',
+    description: 'Pezsgő és friss eper elegáns, ünnepi felnőtt sorbet. A 30 perc munkafázis után a hűtő elvégzi a többit. Némi konyhai tapasztalattal bátran belevághat bárki.',
     metaDescription: 'Pezsgő és friss eper elegáns, ünnepi felnőtt sorbet. — fagyi.com',
     category: 'Alkoholos', difficulty: 'Közepes', time: '30 perc', servings: 4,
     image: '/images/recipe-18.png', hasVideo: false,
@@ -8882,7 +8882,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 964, title: 'Aszúboros Körte Fagylalt', slug: 'aszuboros-korte-fagylalt',
-    description: 'Érett körte és Tokaji Furmint desszertbor elegáns felnőtt fagylalt.',
+    description: 'Érett körte és Tokaji Furmint desszertbor elegáns felnőtt fagylalt. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott. Felnőtt desszert vacsorák utánra: elegáns, komplex, meglepő.',
     metaDescription: 'Érett körte és Tokaji Furmint desszertbor elegáns felnőtt fagylalt. — fagyi.com',
     category: 'Alkoholos', difficulty: 'Könnyű', time: '20 perc', servings: 4,
     image: '/images/recipe-19.png', hasVideo: false,
@@ -8891,7 +8891,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 965, title: 'Malibu Kókusz Ananász Fagylalt', slug: 'malibu-kokusz-ananasz-fagylalt',
-    description: 'Malibu kókuszrum és ananász trópusi sorbet nyaralós hangulatban.',
+    description: 'Malibu kókuszrum és ananász trópusi sorbet nyaralós hangulatban. Kb. 25 perc munkát igényel, a fagyasztás ideje nem számít bele. Egy kis előkészítést igényel, de az eredmény minden percet megér.',
     metaDescription: 'Malibu kókuszrum és ananász trópusi sorbet nyaralós hangulatban. — fagyi.com',
     category: 'Alkoholos', difficulty: 'Közepes', time: '25 perc', servings: 6,
     image: '/images/recipe-20.png', hasVideo: false,
@@ -8900,7 +8900,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 966, title: 'Aperol Spritz Granita', slug: 'aperol-spritz-granita',
-    description: 'Aperol, Prosecco és narancs az olasz aperitif hangulatú granita-ban.',
+    description: 'Aperol, Prosecco és narancs az olasz aperitif hangulatú granita-ban. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod. Csak felnőtteknek — az alkohol finoman, de határozottan jelen van az ízben.',
     metaDescription: 'Aperol, Prosecco és narancs az olasz aperitif hangulatú granita-ban. — fagyi.com',
     category: 'Alkoholos', difficulty: 'Könnyű', time: '15 perc', servings: 6,
     image: '/images/recipe-21.png', hasVideo: true,
@@ -8909,7 +8909,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 967, title: 'Kalúa Kávés Fagylalt', slug: 'kalua-kaves-fagylalt',
-    description: 'Mexikói kávé-rum Kahlúa likőr és espresso intenzív felnőtt fagylalt.',
+    description: 'Mexikói kávé-rum Kahlúa likőr és espresso intenzív felnőtt fagylalt. Egy kis előkészítést igényel, de az eredmény minden percet megér. Kizárólag 18 éven felülieknek ajánlott — de annál inkább!',
     metaDescription: 'Mexikói kávé-rum Kahlúa likőr és espresso intenzív felnőtt fagylalt. — fagyi.com',
     category: 'Alkoholos', difficulty: 'Közepes', time: '35 perc', servings: 8,
     image: '/images/recipe-22.png', hasVideo: false,
@@ -8918,7 +8918,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 968, title: 'Bourbon Peach Cobbler Fagylalt', slug: 'bourbon-peach-cobbler-fagylalt',
-    description: 'Kentucky bourbon és érett őszibarack délies, gazdag felnőtt fagylalt.',
+    description: 'Kentucky bourbon és érett őszibarack délies, gazdag felnőtt fagylalt. Mindössze 10 perc alatt az asztalon van. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod.',
     metaDescription: 'Kentucky bourbon és érett őszibarack délies, gazdag felnőtt fagylalt. — fagyi.com',
     category: 'Alkoholos', difficulty: 'Könnyű', time: '10 perc', servings: 2,
     image: '/images/recipe-23.png', hasVideo: false,
@@ -8927,7 +8927,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 969, title: 'Proseccós Elderflower Sorbet', slug: 'proseccos-elderflower-sorbet',
-    description: 'Olasz Prosecco és bodzavirág szörp elegáns tavaszi felnőtt sorbet.',
+    description: 'Olasz Prosecco és bodzavirág szörp elegáns tavaszi felnőtt sorbet. 30 perc a tényleges munka — a várakozás megéri. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek.',
     metaDescription: 'Olasz Prosecco és bodzavirág szörp elegáns tavaszi felnőtt sorbet. — fagyi.com',
     category: 'Alkoholos', difficulty: 'Közepes', time: '30 perc', servings: 4,
     image: '/images/recipe-24.png', hasVideo: false,
@@ -8936,7 +8936,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 970, title: 'Grappa Körtés Fagylalt', slug: 'grappa-kortes-fagylalt',
-    description: 'Olasz grappa törkölypálinka és érett William körte intenzív felnőtt fagylalt.',
+    description: 'Olasz grappa törkölypálinka és érett William körte intenzív felnőtt fagylalt. 20 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott.',
     metaDescription: 'Olasz grappa törkölypálinka és érett William körte intenzív felnőtt fagylalt. — fagyi.com',
     category: 'Alkoholos', difficulty: 'Könnyű', time: '20 perc', servings: 4,
     image: '/images/recipe-25.png', hasVideo: false,
@@ -8945,7 +8945,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 971, title: 'Pisco Sour Sorbet', slug: 'pisco-sour-sorbet',
-    description: 'Perui-chilei Pisco és lime national cocktail ihletésű dél-amerikai sorbet.',
+    description: 'Perui-chilei Pisco és lime national cocktail ihletésű dél-amerikai sorbet. 25 perc a tényleges munka — a várakozás megéri. Otthon is elkészíthető, ha követed a lépéseket.',
     metaDescription: 'Perui-chilei Pisco és lime national cocktail ihletésű dél-amerikai sorbet. — fagyi.com',
     category: 'Alkoholos', difficulty: 'Közepes', time: '25 perc', servings: 6,
     image: '/images/recipe-26.png', hasVideo: false,
@@ -8954,7 +8954,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 972, title: 'Rye Whiskey Mézeses Fagylalt', slug: 'rye-whiskey-mezeses-fagylalt',
-    description: 'Rozsból desztillált rye whiskey és vidéki méz felnőtt fagylalt.',
+    description: 'Rozsból desztillált rye whiskey és vidéki méz felnőtt fagylalt. Mindössze 15 perc alatt az asztalon van. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető.',
     metaDescription: 'Rozsból desztillált rye whiskey és vidéki méz felnőtt fagylalt. — fagyi.com',
     category: 'Alkoholos', difficulty: 'Könnyű', time: '15 perc', servings: 6,
     image: '/images/recipe-27.png', hasVideo: false,
@@ -8963,7 +8963,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 973, title: 'Absinthe Mentás Sorbet', slug: 'absinthe-mentas-sorbet',
-    description: 'Absinthe és friss menta abszint hangulatú, intenzív felnőtt zöld sorbet.',
+    description: 'Absinthe és friss menta abszint hangulatú, intenzív felnőtt zöld sorbet. 35 perc a tényleges munka — a várakozás megéri. Némi konyhai tapasztalattal bátran belevághat bárki.',
     metaDescription: 'Absinthe és friss menta abszint hangulatú, intenzív felnőtt zöld sorbet. — fagyi.com',
     category: 'Alkoholos', difficulty: 'Közepes', time: '35 perc', servings: 8,
     image: '/images/recipe-28.png', hasVideo: true,
@@ -8972,7 +8972,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 974, title: 'Cékla Kecskesajtos Fagylalt', slug: 'cekla-kecskesajtos-fagylalt',
-    description: 'Pirított cékla és friss kecskesajt különleges, sós-édes pink fagylalt.',
+    description: 'Pirított cékla és friss kecskesajt különleges, sós-édes pink fagylalt. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni. Nem mindennapi fogás — garantáltan emlékezetes desszert.',
     metaDescription: 'Pirított cékla és friss kecskesajt különleges, sós-édes pink fagylalt. — fagyi.com',
     category: 'Különleges', difficulty: 'Közepes', time: '25 perc', servings: 2,
     image: '/images/recipe-29.png', hasVideo: false,
@@ -8981,7 +8981,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 975, title: 'Kurkumás Aranyfagylalt', slug: 'kurkumas-aranyfagylalt',
-    description: 'Golden milk ihletésű kurkuma, gyömbér és fekete bors krémes fagylalt.',
+    description: 'Golden milk ihletésű kurkuma, gyömbér és fekete bors krémes fagylalt. A 45 perc munkafázis után a hűtő elvégzi a többit. Több lépésből áll, de a végeredmény cukrászdai minőségű.',
     metaDescription: 'Golden milk ihletésű kurkuma, gyömbér és fekete bors krémes fagylalt. — fagyi.com',
     category: 'Különleges', difficulty: 'Haladó', time: '45 perc', servings: 4,
     image: '/images/recipe-30.png', hasVideo: false,
@@ -8990,7 +8990,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 976, title: 'Miso Karamelles Fagylalt', slug: 'miso-karamelles-fagylalt',
-    description: 'Japán fehér miso és karamell umami-édes különleges japán fagylalt.',
+    description: 'Japán fehér miso és karamell umami-édes különleges japán fagylalt. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni. Merész ízpárosítás, ami először meglephet, majd rabul ejt.',
     metaDescription: 'Japán fehér miso és karamell umami-édes különleges japán fagylalt. — fagyi.com',
     category: 'Különleges', difficulty: 'Közepes', time: '35 perc', servings: 4,
     image: '/images/recipe-31.png', hasVideo: false,
@@ -8999,7 +8999,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 977, title: 'Japán Nori Fagylalt', slug: 'japan-nori-fagylalt',
-    description: 'Pirított nori tengeri moszat és szezám tengeri hangulatú különleges fagylalt.',
+    description: 'Pirított nori tengeri moszat és szezám tengeri hangulatú különleges fagylalt. Haladó recept, amellyel professzionális szintű desszertet varázsolhatsz az asztalra. Nem mindennapi fogás — garantáltan emlékezetes desszert.',
     metaDescription: 'Pirított nori tengeri moszat és szezám tengeri hangulatú különleges fagylalt. — fagyi.com',
     category: 'Különleges', difficulty: 'Haladó', time: '40 perc', servings: 6,
     image: '/images/recipe-32.png', hasVideo: false,
@@ -9008,7 +9008,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 978, title: 'Fokhagymás Mézes Fagylalt', slug: 'fokhagymas-mezes-fagylalt',
-    description: 'Karamellizált fokhagyma és méz merész különleges sós-édes fagylalt.',
+    description: 'Karamellizált fokhagyma és méz merész különleges sós-édes fagylalt. 30 perc a tényleges munka — a várakozás megéri. Otthon is elkészíthető, ha követed a lépéseket.',
     metaDescription: 'Karamellizált fokhagyma és méz merész különleges sós-édes fagylalt. — fagyi.com',
     category: 'Különleges', difficulty: 'Közepes', time: '30 perc', servings: 6,
     image: '/images/recipe-33.png', hasVideo: false,
@@ -9017,7 +9017,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 979, title: 'Csilipaprikás Csokoládé Fagylalt', slug: 'csilipaprikas-csokolade-fagylalt',
-    description: 'Mexikói mole ihletésű chili és csokoládé csípős-keserű különleges fagylalt.',
+    description: 'Mexikói mole ihletésű chili és csokoládé csípős-keserű különleges fagylalt. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval. Különleges alkalmakra, bátor ízkísérletezőknek.',
     metaDescription: 'Mexikói mole ihletésű chili és csokoládé csípős-keserű különleges fagylalt. — fagyi.com',
     category: 'Különleges', difficulty: 'Haladó', time: '60 perc', servings: 8,
     image: '/images/recipe-34.png', hasVideo: false,
@@ -9026,7 +9026,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 980, title: 'Zöld Borsós Borsos Fagylalt', slug: 'zold-borsos-borsos-fagylalt',
-    description: 'Friss zöldborsó édessége és citrusos bors íze sós különleges fagylalt.',
+    description: 'Friss zöldborsó édessége és citrusos bors íze sós különleges fagylalt. 25 perc a tényleges munka — a várakozás megéri. Otthon is elkészíthető, ha követed a lépéseket.',
     metaDescription: 'Friss zöldborsó édessége és citrusos bors íze sós különleges fagylalt. — fagyi.com',
     category: 'Különleges', difficulty: 'Közepes', time: '25 perc', servings: 2,
     image: '/images/recipe-35.png', hasVideo: true,
@@ -9035,7 +9035,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 981, title: 'Wasabi Gyömbéres Fagylalt', slug: 'wasabi-gyomberes-fagylalt',
-    description: 'Japán wasabi csípőssége és gyömbér frissessége különleges ázsiai fagylalt.',
+    description: 'Japán wasabi csípőssége és gyömbér frissessége különleges ázsiai fagylalt. Több lépésből áll, de a végeredmény cukrászdai minőségű. A megszokottól eltérő, de annál izgalmasabb — érdemes kipróbálni.',
     metaDescription: 'Japán wasabi csípőssége és gyömbér frissessége különleges ázsiai fagylalt. — fagyi.com',
     category: 'Különleges', difficulty: 'Haladó', time: '45 perc', servings: 4,
     image: '/images/recipe-36.png', hasVideo: false,
@@ -9044,7 +9044,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 982, title: 'Szardellás Karamellos Fagylalt', slug: 'szardellas-karamellos-fagylalt',
-    description: 'Szardella szója és karamel umami-édes különleges, meglepő fagylalt.',
+    description: 'Szardella szója és karamel umami-édes különleges, meglepő fagylalt. Otthon is elkészíthető, ha követed a lépéseket. Nem mindennapi fogás — garantáltan emlékezetes desszert.',
     metaDescription: 'Szardella szója és karamel umami-édes különleges, meglepő fagylalt. — fagyi.com',
     category: 'Különleges', difficulty: 'Közepes', time: '35 perc', servings: 4,
     image: '/images/recipe-37.png', hasVideo: false,
@@ -9053,7 +9053,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 983, title: 'Sör Mustáros Fagylalt', slug: 'sor-mustaros-fagylalt',
-    description: 'Kraftsör komlós keserűsége és mézes mustár sós különleges fagylalt.',
+    description: 'Kraftsör komlós keserűsége és mézes mustár sós különleges fagylalt. Több lépésből áll, de a végeredmény cukrászdai minőségű. Különleges alkalmakra, bátor ízkísérletezőknek.',
     metaDescription: 'Kraftsör komlós keserűsége és mézes mustár sós különleges fagylalt. — fagyi.com',
     category: 'Különleges', difficulty: 'Haladó', time: '40 perc', servings: 6,
     image: '/images/recipe-38.png', hasVideo: false,
@@ -9062,7 +9062,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 984, title: 'Kapros Uborkás Fagylalt', slug: 'kapros-uborkas-fagylalt',
-    description: 'Friss kapor és uborka vizes-savanykás sós különleges nyári fagylalt.',
+    description: 'Friss kapor és uborka vizes-savanykás sós különleges nyári fagylalt. Kb. 30 perc munkát igényel, a fagyasztás ideje nem számít bele. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni.',
     metaDescription: 'Friss kapor és uborka vizes-savanykás sós különleges nyári fagylalt. — fagyi.com',
     category: 'Különleges', difficulty: 'Közepes', time: '30 perc', servings: 6,
     image: '/images/recipe-39.png', hasVideo: false,
@@ -9071,7 +9071,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 985, title: 'Füstölt Sós Karamelles Fagylalt', slug: 'fustolt-sos-karamelles-fagylalt',
-    description: 'Mesquite füstös aroma és sós karamell különleges BBQ stílusú fagylalt.',
+    description: 'Mesquite füstös aroma és sós karamell különleges BBQ stílusú fagylalt. Haladó recept, amellyel professzionális szintű desszertet varázsolhatsz az asztalra. Merész ízpárosítás, ami először meglephet, majd rabul ejt.',
     metaDescription: 'Mesquite füstös aroma és sós karamell különleges BBQ stílusú fagylalt. — fagyi.com',
     category: 'Különleges', difficulty: 'Haladó', time: '60 perc', servings: 8,
     image: '/images/recipe-40.png', hasVideo: false,
@@ -9080,7 +9080,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 986, title: 'Olívaolaj Citrusos Fagylalt', slug: 'olivaolaj-citrusos-fagylalt',
-    description: 'Extra szűz olívaolaj és friss citrom mediterrán különleges fagylalt.',
+    description: 'Extra szűz olívaolaj és friss citrom mediterrán különleges fagylalt. Kb. 25 perc munkát igényel, a fagyasztás ideje nem számít bele. Otthon is elkészíthető, ha követed a lépéseket.',
     metaDescription: 'Extra szűz olívaolaj és friss citrom mediterrán különleges fagylalt. — fagyi.com',
     category: 'Különleges', difficulty: 'Közepes', time: '25 perc', servings: 2,
     image: '/images/recipe-41.png', hasVideo: false,
@@ -9089,7 +9089,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 987, title: 'Szezám Halva Fagylalt', slug: 'szezam-halva-fagylalt',
-    description: 'Közel-keleti halva szezámkrém mélyíz különleges közel-keleti fagylalt.',
+    description: 'Közel-keleti halva szezámkrém mélyíz különleges közel-keleti fagylalt. Több lépésből áll, de a végeredmény cukrászdai minőségű. A megszokottól eltérő, de annál izgalmasabb — érdemes kipróbálni.',
     metaDescription: 'Közel-keleti halva szezámkrém mélyíz különleges közel-keleti fagylalt. — fagyi.com',
     category: 'Különleges', difficulty: 'Haladó', time: '45 perc', servings: 4,
     image: '/images/recipe-42.png', hasVideo: true,
@@ -9098,7 +9098,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 988, title: 'Riceberry Fekete Rizses Fagylalt', slug: 'riceberry-fekete-rizses-fagylalt',
-    description: 'Thai riceberry lila rizs antioxidáns és kókusztej egzotikus különleges fagylalt.',
+    description: 'Thai riceberry lila rizs antioxidáns és kókusztej egzotikus különleges fagylalt. Némi konyhai tapasztalattal bátran belevághat bárki. Nem mindennapi fogás — garantáltan emlékezetes desszert.',
     metaDescription: 'Thai riceberry lila rizs antioxidáns és kókusztej egzotikus különleges fagylalt. — fagyi.com',
     category: 'Különleges', difficulty: 'Közepes', time: '35 perc', servings: 4,
     image: '/images/recipe-43.png', hasVideo: false,
@@ -9107,7 +9107,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 989, title: 'Fekete Szezám Matcha Fagylalt', slug: 'fekete-szezam-matcha-fagylalt',
-    description: 'Japán fekete szezám és uji matcha drámai fekete-zöld különleges fagylalt.',
+    description: 'Japán fekete szezám és uji matcha drámai fekete-zöld különleges fagylalt. Kb. 40 perc munkát igényel, a fagyasztás ideje nem számít bele. Igazi kihívás, de a vendégeid ámulatba ejtő fogás vár a végén.',
     metaDescription: 'Japán fekete szezám és uji matcha drámai fekete-zöld különleges fagylalt. — fagyi.com',
     category: 'Különleges', difficulty: 'Haladó', time: '40 perc', servings: 6,
     image: '/images/recipe-44.png', hasVideo: false,
@@ -9116,7 +9116,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 990, title: 'Pitaya Sárkánygyümölcses Fagylalt', slug: 'pitaya-sarkanygyumolcses-fagylalt',
-    description: 'Pitaya/sárkánygyümölcs élénkrózsaszín különleges trópusi fagylalt.',
+    description: 'Pitaya/sárkánygyümölcs élénkrózsaszín különleges trópusi fagylalt. A 30 perc munkafázis után a hűtő elvégzi a többit. Némi konyhai tapasztalattal bátran belevághat bárki.',
     metaDescription: 'Pitaya/sárkánygyümölcs élénkrózsaszín különleges trópusi fagylalt. — fagyi.com',
     category: 'Különleges', difficulty: 'Közepes', time: '30 perc', servings: 6,
     image: '/images/recipe-45.png', hasVideo: false,
@@ -9125,7 +9125,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 991, title: 'Taro Gyökér Lila Fagylalt', slug: 'taro-gyoker-lila-fagylalt',
-    description: 'Ázsiai taro gyökér lilás, krémes, különleges édes-enyhén sós fagylalt.',
+    description: 'Ázsiai taro gyökér lilás, krémes, különleges édes-enyhén sós fagylalt. Időigényesebb recept, de a 60 perc munkafázis eredménye prémium minőségű desszert. Haladóknak ajánlott recept, amely igazán különleges desszertet eredményez.',
     metaDescription: 'Ázsiai taro gyökér lilás, krémes, különleges édes-enyhén sós fagylalt. — fagyi.com',
     category: 'Különleges', difficulty: 'Haladó', time: '60 perc', servings: 8,
     image: '/images/recipe-1.png', hasVideo: false,
@@ -9134,7 +9134,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 992, title: 'Perzsa Rózsa Kardamom Fagylalt', slug: 'perzsa-rozsa-kardamom-fagylalt',
-    description: 'Damaszkuszi rózsa és kardamom iráni különleges keleti fagylalt.',
+    description: 'Damaszkuszi rózsa és kardamom iráni különleges keleti fagylalt. A 25 perc munkafázis után a hűtő elvégzi a többit. Egy kis előkészítést igényel, de az eredmény minden percet megér.',
     metaDescription: 'Damaszkuszi rózsa és kardamom iráni különleges keleti fagylalt. — fagyi.com',
     category: 'Különleges', difficulty: 'Közepes', time: '25 perc', servings: 2,
     image: '/images/recipe-2.png', hasVideo: false,
@@ -9143,7 +9143,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 993, title: 'Koreai Wormwood Fagylalt', slug: 'koreai-wormwood-fagylalt',
-    description: 'Koreai mugwort üröm különleges zöld, enyhén keserű ázsiai fagylalt.',
+    description: 'Koreai mugwort üröm különleges zöld, enyhén keserű ázsiai fagylalt. 45 perc a tényleges munka — a várakozás megéri. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval.',
     metaDescription: 'Koreai mugwort üröm különleges zöld, enyhén keserű ázsiai fagylalt. — fagyi.com',
     category: 'Különleges', difficulty: 'Haladó', time: '45 perc', servings: 4,
     image: '/images/recipe-3.png', hasVideo: false,
@@ -9152,7 +9152,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 994, title: 'Lavendel Honey Ricotta Fagylalt', slug: 'lavendel-honey-ricotta-fagylalt',
-    description: 'Provence-i levendula, virágméz és ricotta különleges mediterrán fagylalt.',
+    description: 'Provence-i levendula, virágméz és ricotta különleges mediterrán fagylalt. Közepes szintű recept, amelyet egy délután alatt gond nélkül el lehet készíteni. A megszokottól eltérő, de annál izgalmasabb — érdemes kipróbálni.',
     metaDescription: 'Provence-i levendula, virágméz és ricotta különleges mediterrán fagylalt. — fagyi.com',
     category: 'Különleges', difficulty: 'Közepes', time: '35 perc', servings: 4,
     image: '/images/recipe-4.png', hasVideo: true,
@@ -9161,7 +9161,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 995, title: 'Égett Vajkaramell Fagylalt', slug: 'egett-vajkaramell-fagylalt',
-    description: 'Barnított vajból és barna cukorból mélyen karamellizált különleges fagylalt.',
+    description: 'Barnított vajból és barna cukorból mélyen karamellizált különleges fagylalt. A 40 perc munkafázis után a hűtő elvégzi a többit. Több lépésből áll, de a végeredmény cukrászdai minőségű.',
     metaDescription: 'Barnított vajból és barna cukorból mélyen karamellizált különleges fagylalt. — fagyi.com',
     category: 'Különleges', difficulty: 'Haladó', time: '40 perc', servings: 6,
     image: '/images/recipe-5.png', hasVideo: false,
@@ -9170,7 +9170,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 996, title: 'Marokkói Ras el Hanout Fagylalt', slug: 'marokkoi-ras-el-hanout-fagylalt',
-    description: 'Ras el hanout marokkói fűszerkeverékkel különleges észak-afrikai fagylalt.',
+    description: 'Ras el hanout marokkói fűszerkeverékkel különleges észak-afrikai fagylalt. Kb. 30 perc munkát igényel, a fagyasztás ideje nem számít bele. Nem bonyolult, csak türelem kell — és az ízek magukért beszélnek.',
     metaDescription: 'Ras el hanout marokkói fűszerkeverékkel különleges észak-afrikai fagylalt. — fagyi.com',
     category: 'Különleges', difficulty: 'Közepes', time: '30 perc', servings: 6,
     image: '/images/recipe-6.png', hasVideo: false,
@@ -9179,7 +9179,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 997, title: 'Sáfrányos Rózs Iráni Fagylalt', slug: 'safranyos-rozs-irani-fagylalt',
-    description: 'Iráni sáfrány és rózsa sziruplé Bastani-ihletésű különleges közel-keleti fagylalt.',
+    description: 'Iráni sáfrány és rózsa sziruplé Bastani-ihletésű különleges közel-keleti fagylalt. A 60 perc előkészítési idő után a türelem biztosan megtérül. Haladóknak ajánlott recept, amely igazán különleges desszertet eredményez.',
     metaDescription: 'Iráni sáfrány és rózsa sziruplé Bastani-ihletésű különleges közel-keleti fagylalt. — fagyi.com',
     category: 'Különleges', difficulty: 'Haladó', time: '60 perc', servings: 8,
     image: '/images/recipe-7.png', hasVideo: false,
@@ -9188,7 +9188,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 998, title: 'Cukorgyapot Fagylalt', slug: 'cukorgyapot-fagylalt',
-    description: 'Cukorgyapot (cotton candy) ízű kék és rózsaszín különleges gyermeki fagylalt.',
+    description: 'Cukorgyapot (cotton candy) ízű kék és rózsaszín különleges gyermeki fagylalt. 25 perc a tényleges munka — a várakozás megéri. Egy kis előkészítést igényel, de az eredmény minden percet megér.',
     metaDescription: 'Cukorgyapot (cotton candy) ízű kék és rózsaszín különleges gyermeki fagylalt. — fagyi.com',
     category: 'Különleges', difficulty: 'Közepes', time: '25 perc', servings: 2,
     image: '/images/recipe-8.png', hasVideo: false,
@@ -9197,7 +9197,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 999, title: 'Thai Iced Tea Fagylalt', slug: 'thai-iced-tea-fagylalt',
-    description: 'Thai jeges tea narancs-fűszeres különleges délkelet-ázsiai krémes fagylalt.',
+    description: 'Thai jeges tea narancs-fűszeres különleges délkelet-ázsiai krémes fagylalt. Precíz technikát igényel — a befektetett energia megtérül az első kóstolóval. Különleges alkalmakra, bátor ízkísérletezőknek.',
     metaDescription: 'Thai jeges tea narancs-fűszeres különleges délkelet-ázsiai krémes fagylalt. — fagyi.com',
     category: 'Különleges', difficulty: 'Haladó', time: '45 perc', servings: 4,
     image: '/images/recipe-9.png', hasVideo: false,
