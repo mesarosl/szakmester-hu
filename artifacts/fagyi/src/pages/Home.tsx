@@ -1,12 +1,13 @@
 import { useState, useEffect } from "react";
 import { Link } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronRight, IceCream, MapPin, Clock } from "lucide-react";
+import { ChevronRight, IceCream, MapPin, Clock, ArrowRight } from "lucide-react";
 import { AdZone } from "@/components/shared/AdZone";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { recipes, stores } from "@/lib/data";
 import { SEOHead } from "@/components/shared/SEOHead";
+import { getRecipeImage } from "@/lib/flavorInfo";
 
 const totalRecipeCount = recipes.length;
 
@@ -143,7 +144,7 @@ export default function Home() {
               >
                 <Card className="overflow-hidden border-0 shadow-lg group hover:shadow-xl transition-all duration-300 rounded-3xl bg-white">
                   <div className="h-64 overflow-hidden relative">
-                    <img src={recipe.image} alt={recipe.title} className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" />
+                    <img src={getRecipeImage(recipe)} alt={recipe.title} className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" />
                     <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold text-primary">
                       {recipe.difficulty}
                     </div>
@@ -182,22 +183,53 @@ export default function Home() {
         <div className="container mx-auto px-4 flex flex-col lg:flex-row gap-16">
           <div className="flex-1">
             <h2 className="text-4xl md:text-5xl font-serif font-bold text-foreground mb-4">Ízvilág</h2>
-            <p className="text-muted-foreground text-lg mb-12">Milyen kedved van ma? Válaszd ki a kedvencedet!</p>
-            
+            <p className="text-muted-foreground text-lg mb-10">Milyen kedved van ma? Válaszd ki a kedvencedet!</p>
+
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              {['Vanília', 'Csokoládé', 'Eper', 'Pisztácia', 'Citrom', 'Málna', 'Karamell', 'Kókusz'].map((flavor, i) => (
-                <motion.div 
-                  key={flavor}
+              {[
+                { name: "Vanília",   emoji: "🍦", image: "/images/ai/flavor-vanilia.png",   q: "vanília",   accent: "from-amber-500/70 to-yellow-700/70" },
+                { name: "Csokoládé",emoji: "🍫", image: "/images/ai/flavor-csokolade.png", q: "csokoládé",  accent: "from-amber-900/80 to-stone-800/80" },
+                { name: "Eper",      emoji: "🍓", image: "/images/ai/flavor-eper.png",      q: "eper",       accent: "from-rose-500/70 to-red-700/70" },
+                { name: "Pisztácia", emoji: "🌿", image: "/images/ai/flavor-pisztacia.png", q: "pisztácia",  accent: "from-green-600/70 to-emerald-800/70" },
+                { name: "Citrom",    emoji: "🍋", image: "/images/ai/flavor-citrom.png",    q: "citrom",     accent: "from-yellow-400/70 to-lime-600/70" },
+                { name: "Málna",     emoji: "🫐", image: "/images/ai/flavor-malna.png",     q: "málna",      accent: "from-fuchsia-500/70 to-rose-700/70" },
+                { name: "Karamell",  emoji: "🍬", image: "/images/ai/flavor-karamell.png",  q: "karamell",   accent: "from-orange-500/70 to-amber-700/70" },
+                { name: "Kókusz",    emoji: "🥥", image: "/images/ai/flavor-kokusz.png",    q: "kókusz",     accent: "from-cyan-400/70 to-sky-600/70" },
+              ].map((flavor, i) => (
+                <motion.div
+                  key={flavor.name}
                   initial={{ opacity: 0, scale: 0.9 }}
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.05 }}
-                  className="aspect-square bg-muted/30 rounded-2xl flex flex-col items-center justify-center p-4 cursor-pointer hover:bg-primary/10 hover:text-primary transition-colors group"
                 >
-                  <IceCream className="w-12 h-12 mb-3 text-muted-foreground group-hover:text-primary transition-colors" />
-                  <span className="font-bold font-serif text-lg">{flavor}</span>
+                  <Link
+                    href={`/receptek?q=${encodeURIComponent(flavor.q)}`}
+                    className="block aspect-square rounded-2xl overflow-hidden relative group cursor-pointer shadow-sm hover:shadow-xl transition-all duration-500"
+                    aria-label={`${flavor.name} receptek`}
+                  >
+                    <img
+                      src={flavor.image}
+                      alt={flavor.name}
+                      loading="lazy"
+                      className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
+                    />
+                    <div className={`absolute inset-0 bg-gradient-to-t ${flavor.accent} opacity-50 group-hover:opacity-40 transition-opacity duration-500`} />
+                    <div className="absolute top-2 left-2 text-xl drop-shadow-lg select-none group-hover:scale-125 transition-transform duration-300">
+                      {flavor.emoji}
+                    </div>
+                    <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/70 to-transparent">
+                      <span className="text-white font-bold font-serif text-sm drop-shadow block">{flavor.name}</span>
+                    </div>
+                  </Link>
                 </motion.div>
               ))}
+            </div>
+
+            <div className="mt-8">
+              <Link href="/izek" className="inline-flex items-center gap-2 text-primary font-bold hover:underline text-sm">
+                Összes íz felfedezése <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
           </div>
           

@@ -70,8 +70,10 @@ export default function Recipes() {
   const params = new URLSearchParams(search);
   const initialCat = params.get("kategoria") || "Összes";
 
+  const initialQ = params.get("q") || "";
+
   const [activeCategory, setActiveCategory] = useState(initialCat);
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery, setSearchQuery] = useState(initialQ);
   const [page, setPage] = useState(1);
   const [videoRecipe, setVideoRecipe] = useState<Recipe | null>(null);
 
