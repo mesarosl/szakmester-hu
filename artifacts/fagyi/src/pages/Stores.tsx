@@ -80,7 +80,7 @@ export default function Stores() {
               transition={{ delay: 0.3 }}
               className="w-full h-[400px] bg-white rounded-3xl shadow-sm border border-border overflow-hidden relative group"
             >
-              <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cartographer.png')] opacity-10"></div>
+              <div className="absolute inset-0 bg-[url('/images/textures/cartographer.png')] opacity-10"></div>
               <div className="absolute inset-0 bg-secondary/5 mix-blend-multiply"></div>
               
               {/* Fake map pins */}

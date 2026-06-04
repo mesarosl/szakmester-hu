@@ -265,7 +265,7 @@ export default function Home() {
 
       {/* Newsletter */}
       <section className="py-24 bg-primary text-primary-foreground relative overflow-hidden">
-        <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/ice-cream.png')] opacity-10 mix-blend-overlay"></div>
+        <div className="absolute inset-0 bg-[url('/images/textures/ice-cream.png')] opacity-10 mix-blend-overlay"></div>
         <div className="container mx-auto px-4 relative z-10 text-center">
           <IceCream className="w-16 h-16 mx-auto mb-6 text-white" />
           <h2 className="text-4xl md:text-5xl font-serif font-bold mb-4">Maradj Gombóc Közelben!</h2>

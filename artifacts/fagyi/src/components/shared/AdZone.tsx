@@ -17,7 +17,7 @@ export function AdZone({ type, className = "" }: AdZoneProps) {
           ${isLeaderboard ? 'w-full max-w-[970px] h-[90px] md:h-[120px]' : 'w-[300px] h-[250px]'}
         `}
       >
-        <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+        <div className="absolute inset-0 bg-[url('/images/textures/cubes.png')] opacity-10"></div>
         <span className="text-muted-foreground font-medium text-sm md:text-base flex items-center gap-2">
           🍦 Hirdetési terület
         </span>

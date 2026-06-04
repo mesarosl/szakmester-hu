@@ -1,5 +1,4 @@
 uploads = []
-outputs = []
 
 [[generated]]
 id = "5JGE74USS1Nr-N_L_mgRT"
@@ -138,3 +137,9 @@ id = "9-3smTgapABp2ANjEHXpl"
 uri = "file://attached_assets/generated_images/golden_caramel_parfait_in_d512.png"
 type = "image"
 title = "generated_image"
+
+[[outputs]]
+id = "ZphrtlTtMIWmmGKOdHA86"
+uri = "file://fagylalt-fagyi-com.zip"
+type = "unspecified"
+title = "fagylalt-fagyi-com.zip – Teljes forráskód + összes kép"
