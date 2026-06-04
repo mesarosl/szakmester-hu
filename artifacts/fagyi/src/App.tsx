@@ -1,5 +1,7 @@
 import { Switch, Route, Router as WouterRouter } from "wouter";
 import History from "@/pages/History";
+import Privacy from "@/pages/Privacy";
+import Terms from "@/pages/Terms";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -32,6 +34,8 @@ function Router() {
           <Route path="/kontakt" component={Contact} />
           <Route path="/hirdetes" component={Advertising} />
           <Route path="/tortenet" component={History} />
+          <Route path="/adatvedelem" component={Privacy} />
+          <Route path="/felhasznalasi-feltetelek" component={Terms} />
           <Route component={NotFound} />
         </Switch>
       </main>

@@ -138,8 +138,8 @@ export default function Contact() {
                 </div>
                 <div>
                   <h4 className="font-bold text-foreground">Telefonszám</h4>
-                  <a href="tel:+36301234567" className="text-muted-foreground hover:text-primary transition-colors">
-                    +36 30 123 4567
+                  <a href="tel:+36306547123" className="text-muted-foreground hover:text-primary transition-colors">
+                    +36 30 6547123
                   </a>
                 </div>
               </div>

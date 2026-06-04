@@ -1,11 +1,78 @@
 import { Logo } from "../shared/Logo";
 import { Link } from "wouter";
-import { IceCream, Mail, Phone } from "lucide-react";
+import { IceCream, Mail, Phone, ExternalLink } from "lucide-react";
+
+const PARTNERS: { name: string; href: string; img: string; tagline: string }[] = [
+  {
+    name: "Magyar Fagylalt Szövetség",
+    href: "https://fagylaltszovetseg.hu",
+    img: "/images/fagylalt_receptek_jegkrem_fagyi/gelato_olaszfagylalt_jegkrem_hazikeszitesu_hideg_desszert_fagyi.com.png",
+    tagline: "Szakmai szövetség",
+  },
+  {
+    name: "Édes Magyarország",
+    href: "https://edesmagyarorszag.hu",
+    img: "/images/fagylalt_receptek_jegkrem_fagyi/vanilia_fagylalt_hazikeszitesu_kremfagylalt_klasszikus_fagyi.com.png",
+    tagline: "Édesipar portál",
+  },
+  {
+    name: "Gasztro Magazin",
+    href: "https://gaztronomag.hu",
+    img: "/images/fagylalt_receptek_jegkrem_fagyi/csokolade_fagylalt_fekete_csoki_intenziv_krem_fagyi.com.png",
+    tagline: "Gasztronómia & recept",
+  },
+  {
+    name: "Cukrász Céh",
+    href: "https://cukraszceh.hu",
+    img: "/images/fagylalt_receptek_jegkrem_fagyi/mango_sorbet_tropic_gyumolcs_hideg_desszert_fagyi.com.png",
+    tagline: "Magyar cukrász hagyomány",
+  },
+];
 
 export function Footer() {
   return (
-    <footer className="bg-foreground text-background py-16 mt-auto" role="contentinfo">
-      <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-12">
+    <footer className="bg-foreground text-background mt-auto" role="contentinfo">
+
+      {/* ── Partners strip ──────────────────────────────────────────── */}
+      {PARTNERS.length > 0 && (
+        <div className="border-b border-muted-foreground/20 py-10">
+          <div className="container mx-auto px-4">
+            <p className="text-center text-xs uppercase tracking-widest text-muted-foreground mb-8 font-semibold">
+              Partnereink &amp; Baráti oldalak
+            </p>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-4xl mx-auto">
+              {PARTNERS.map((p) => (
+                <a
+                  key={p.name}
+                  href={p.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex flex-col items-center gap-3 p-4 rounded-2xl border border-muted-foreground/10 hover:border-primary/40 hover:bg-white/5 transition-all duration-300"
+                >
+                  <div className="w-16 h-16 rounded-xl overflow-hidden flex-shrink-0 bg-muted-foreground/10">
+                    <img
+                      src={p.img}
+                      alt={p.name}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="text-center">
+                    <p className="text-white text-xs font-semibold leading-tight group-hover:text-primary transition-colors">
+                      {p.name}
+                    </p>
+                    <p className="text-muted-foreground text-xs mt-0.5">{p.tagline}</p>
+                  </div>
+                  <ExternalLink className="w-3 h-3 text-muted-foreground group-hover:text-primary transition-colors" />
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ── Main footer grid ────────────────────────────────────────── */}
+      <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-12 py-16">
         <div className="col-span-1 md:col-span-2">
           <Link href="/" aria-label="fagyi.com főoldal">
             <div className="inline-block grayscale brightness-200 contrast-200">
@@ -19,8 +86,8 @@ export function Footer() {
             <a href="mailto:info@fagyi.com" className="flex items-center gap-2 text-muted hover:text-white transition-colors text-sm" data-testid="footer-email">
               <Mail className="w-4 h-4" /> info@fagyi.com
             </a>
-            <a href="tel:+36201234567" className="flex items-center gap-2 text-muted hover:text-white transition-colors text-sm" data-testid="footer-phone">
-              <Phone className="w-4 h-4" /> +36 20 123 4567
+            <a href="tel:+36306547123" className="flex items-center gap-2 text-muted hover:text-white transition-colors text-sm" data-testid="footer-phone">
+              <Phone className="w-4 h-4" /> +36 30 6547123
             </a>
           </div>
         </div>
@@ -44,8 +111,8 @@ export function Footer() {
           <ul className="space-y-3">
             <li><Link href="/kontakt" className="text-muted hover:text-white transition-colors" data-testid="footer-link-ads">Hirdetési lehetőségek</Link></li>
             <li><Link href="/kontakt" className="text-muted hover:text-white transition-colors" data-testid="footer-link-contact">Kapcsolat</Link></li>
-            <li><a href="#" className="text-muted hover:text-white transition-colors" data-testid="footer-link-privacy">Adatvédelem</a></li>
-            <li><a href="#" className="text-muted hover:text-white transition-colors" data-testid="footer-link-terms">Felhasználási feltételek</a></li>
+            <li><Link href="/adatvedelem" className="text-muted hover:text-white transition-colors" data-testid="footer-link-privacy">Adatvédelem</Link></li>
+            <li><Link href="/felhasznalasi-feltetelek" className="text-muted hover:text-white transition-colors" data-testid="footer-link-terms">Felhasználási feltételek</Link></li>
           </ul>
           <div className="mt-8 p-4 border border-primary/30 rounded-2xl">
             <p className="text-xs text-muted-foreground mb-2">Hirdessen nálunk:</p>
@@ -55,13 +122,14 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="container mx-auto px-4 mt-16 pt-8 border-t border-muted-foreground/20">
+      {/* ── Bottom bar ──────────────────────────────────────────────── */}
+      <div className="container mx-auto px-4 pb-8 border-t border-muted-foreground/20 pt-8">
         <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-muted-foreground">
           <p>© {new Date().getFullYear()} fagyi.com — Magyarország fagylalt portálja</p>
           <nav aria-label="Láblécnavigáció" className="flex gap-4">
-            <a href="#" className="hover:text-white transition-colors">ÁSZF</a>
-            <a href="#" className="hover:text-white transition-colors">Adatvédelem</a>
-            <a href="#" className="hover:text-white transition-colors">Cookie</a>
+            <Link href="/felhasznalasi-feltetelek" className="hover:text-white transition-colors">ÁSZF</Link>
+            <Link href="/adatvedelem" className="hover:text-white transition-colors">Adatvédelem</Link>
+            <Link href="/adatvedelem" className="hover:text-white transition-colors">Cookie</Link>
           </nav>
         </div>
       </div>
