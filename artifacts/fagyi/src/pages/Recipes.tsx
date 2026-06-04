@@ -201,11 +201,21 @@ export default function Recipes() {
                 >
                   <Card className="overflow-hidden border-0 shadow-md hover:shadow-2xl transition-all duration-500 rounded-3xl bg-white group flex flex-col h-full">
 
-                    {/* Visual Area */}
-                    <div className={`h-52 relative overflow-hidden bg-gradient-to-br ${flavor.gradient} flex flex-col items-center justify-between px-4 pt-4 pb-0`}>
+                    {/* Photo Area */}
+                    <Link href={`/receptek/${recipe.slug}`} data-testid={`card-recipe-${recipe.id}`} className="block h-52 relative overflow-hidden">
+                      <img
+                        src={getRecipeImage(recipe)}
+                        alt={recipe.title}
+                        loading="lazy"
+                        className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
+                        width={400}
+                        height={208}
+                      />
+                      {/* Gradient overlay for badges legibility */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/10" />
 
                       {/* Badges row */}
-                      <div className="w-full flex justify-between items-start z-10">
+                      <div className="absolute top-3 left-3 right-3 flex justify-between items-start z-10">
                         <span className="bg-white/90 backdrop-blur-sm px-2.5 py-1 rounded-full text-xs font-bold text-primary shadow-sm">
                           {recipe.difficulty}
                         </span>
@@ -226,25 +236,11 @@ export default function Recipes() {
                         </div>
                       </div>
 
-                      {/* Ingredient emoji — big, centered */}
-                      <Link href={`/receptek/${recipe.slug}`} data-testid={`card-recipe-${recipe.id}`} className="flex-1 flex items-center justify-center w-full">
-                        <span
-                          className="select-none drop-shadow-md group-hover:scale-125 transition-transform duration-500"
-                          style={{ fontSize: "3.5rem", lineHeight: 1 }}
-                          aria-label={`${recipe.title} alapanyag`}
-                        >
-                          {flavor.ingredientEmoji}
-                        </span>
-                      </Link>
-
-                      {/* Ice cream cone illustration — bottom */}
-                      <Link href={`/receptek/${recipe.slug}`} className="w-24 h-24 -mb-2 drop-shadow-lg group-hover:-translate-y-1 transition-transform duration-500">
-                        <IceCreamConeIllustration
-                          scoopColor={flavor.scoopColor}
-                          scoopColor2={flavor.scoopColor2}
-                        />
-                      </Link>
-                    </div>
+                      {/* Emoji badge bottom-left */}
+                      <span className="absolute bottom-3 left-3 text-2xl drop-shadow-lg select-none" aria-hidden="true">
+                        {flavor.ingredientEmoji}
+                      </span>
+                    </Link>
 
                     <Link href={`/receptek/${recipe.slug}`} data-testid={`card-recipe-link-${recipe.id}`} className="flex-1 flex flex-col">
                       <CardContent className="p-4 flex-1 flex flex-col">

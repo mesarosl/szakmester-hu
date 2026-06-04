@@ -29,12 +29,33 @@ const AI_IMAGES: Array<{ keys: string[]; path: string }> = [
   { keys: ["menta", "mint"], path: "/images/ai/menta.png" },
 ];
 
+const CATEGORY_IMAGES: Record<string, string> = {
+  "Klasszikus Fagylalt": "/images/ai/cat-klasszikus.png",
+  "Gelato": "/images/ai/cat-gelato.png",
+  "Sorbet": "/images/ai/cat-sorbet.png",
+  "Parfé": "/images/ai/cat-parfe.png",
+  "Granita": "/images/ai/cat-granita.png",
+  "Gyümölcs": "/images/ai/cat-gyumolcs.png",
+  "Vegán": "/images/ai/cat-vegan.png",
+  "Cukormentes": "/images/ai/cat-cukormentes.png",
+  "Diétás": "/images/ai/cat-dietas.png",
+  "Keto": "/images/ai/cat-keto.png",
+  "Cukorbeteg": "/images/ai/cat-cukorbeteg.png",
+  "Protein": "/images/ai/cat-protein.png",
+  "Gyerekeknek": "/images/ai/cat-gyerekeknek.png",
+  "Tölcséres": "/images/ai/cat-tolcseres.png",
+  "Sundae": "/images/ai/cat-sundae.png",
+  "Prémium": "/images/ai/cat-premium.png",
+  "Alkoholos": "/images/ai/cat-alkoholos.png",
+  "Különleges": "/images/ai/cat-kulonleges.png",
+};
+
 export function getRecipeImage(recipe: Recipe): string {
   const combined = (recipe.title + " " + recipe.keywords.join(" ")).toLowerCase();
   for (const entry of AI_IMAGES) {
     if (entry.keys.some((k) => combined.includes(k))) return entry.path;
   }
-  return recipe.image;
+  return CATEGORY_IMAGES[recipe.category] ?? recipe.image;
 }
 
 export function getFlavorInfo(recipe: Recipe): FlavorInfo {

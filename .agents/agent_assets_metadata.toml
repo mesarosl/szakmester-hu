@@ -510,6 +510,114 @@ uri = "file://artifacts/fagyi/public/images/ai/flavor-levendula.png"
 type = "image"
 title = "generated_image"
 
+[[generated]]
+id = "0lNA15nV-4-t1SlJMqceb"
+uri = "file://artifacts/fagyi/public/images/ai/cat-klasszikus.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "VNiIo3XWQ6QilvnqsNHpX"
+uri = "file://artifacts/fagyi/public/images/ai/cat-gelato.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "EUUCtJN2yOPHUXZqmQNUH"
+uri = "file://artifacts/fagyi/public/images/ai/cat-sorbet.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "UK1w4P9rj2QX32JAEDwCt"
+uri = "file://artifacts/fagyi/public/images/ai/cat-parfe.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "EIDOdl_BLEQcFc8N7RSh2"
+uri = "file://artifacts/fagyi/public/images/ai/cat-granita.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "frZSIgGeJk9Lqwl-fYPYG"
+uri = "file://artifacts/fagyi/public/images/ai/cat-gyumolcs.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "n2FTjxnBA71LJRBO0lgVM"
+uri = "file://artifacts/fagyi/public/images/ai/cat-vegan.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "AwukzJS7ylEoozuubrI0Q"
+uri = "file://artifacts/fagyi/public/images/ai/cat-cukormentes.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "WDzxfTWTBHt2_05haRxzT"
+uri = "file://artifacts/fagyi/public/images/ai/cat-dietas.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "t3Def9vI97MZ9SVRPfSu5"
+uri = "file://artifacts/fagyi/public/images/ai/cat-keto.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "nUHMy_u9e39Gat-C7OKlI"
+uri = "file://artifacts/fagyi/public/images/ai/cat-cukorbeteg.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "wWyNEjfY2-7XlJUzWgNHi"
+uri = "file://artifacts/fagyi/public/images/ai/cat-protein.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "2c_NFbE4AUDIg7SM6hVOq"
+uri = "file://artifacts/fagyi/public/images/ai/cat-gyerekeknek.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "7ejjtE0LnA1wQF_lqpJx2"
+uri = "file://artifacts/fagyi/public/images/ai/cat-tolcseres.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "aAR7r-bIGztfvqdBpn1zD"
+uri = "file://artifacts/fagyi/public/images/ai/cat-sundae.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "OvNkPx4PCvQTVCulGEqVU"
+uri = "file://artifacts/fagyi/public/images/ai/cat-premium.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "u-W-HsPTVH1zjrIsltixx"
+uri = "file://artifacts/fagyi/public/images/ai/cat-alkoholos.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "AbQ24pv2k2pRt5ugh-xG7"
+uri = "file://artifacts/fagyi/public/images/ai/cat-kulonleges.png"
+type = "image"
+title = "generated_image"
+
 [[outputs]]
 id = "ZphrtlTtMIWmmGKOdHA86"
 uri = "file://fagylalt-fagyi-com.zip"
