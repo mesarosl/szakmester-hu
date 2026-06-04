@@ -187,14 +187,14 @@ export default function Home() {
 
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {[
-                { name: "Vanília",   emoji: "🍦", image: "/images/ai/flavor-vanilia.png",   q: "vanília",   accent: "from-amber-500/70 to-yellow-700/70" },
-                { name: "Csokoládé",emoji: "🍫", image: "/images/ai/flavor-csokolade.png", q: "csokoládé",  accent: "from-amber-900/80 to-stone-800/80" },
-                { name: "Eper",      emoji: "🍓", image: "/images/ai/flavor-eper.png",      q: "eper",       accent: "from-rose-500/70 to-red-700/70" },
-                { name: "Pisztácia", emoji: "🌿", image: "/images/ai/flavor-pisztacia.png", q: "pisztácia",  accent: "from-green-600/70 to-emerald-800/70" },
-                { name: "Citrom",    emoji: "🍋", image: "/images/ai/flavor-citrom.png",    q: "citrom",     accent: "from-yellow-400/70 to-lime-600/70" },
-                { name: "Málna",     emoji: "🫐", image: "/images/ai/flavor-malna.png",     q: "málna",      accent: "from-fuchsia-500/70 to-rose-700/70" },
-                { name: "Karamell",  emoji: "🍬", image: "/images/ai/flavor-karamell.png",  q: "karamell",   accent: "from-orange-500/70 to-amber-700/70" },
-                { name: "Kókusz",    emoji: "🥥", image: "/images/ai/flavor-kokusz.png",    q: "kókusz",     accent: "from-cyan-400/70 to-sky-600/70" },
+                { name: "Vanília",   emoji: "🍦", image: "/images/fagylalt_receptek_jegkrem_fagyi/vaniliaiz_fagylalt_jegkrem_bourbon_hideg_desszert_fagyi.com.png",   q: "vanília",   accent: "from-amber-500/70 to-yellow-700/70" },
+                { name: "Csokoládé",emoji: "🍫", image: "/images/fagylalt_receptek_jegkrem_fagyi/csokoladeiz_fagylalt_jegkrem_etcsokolade_hideg_desszert_fagyi.com.png", q: "csokoládé",  accent: "from-amber-900/80 to-stone-800/80" },
+                { name: "Eper",      emoji: "🍓", image: "/images/fagylalt_receptek_jegkrem_fagyi/eperiz_fagylalt_jegkrem_friss_eper_hideg_desszert_fagyi.com.png",      q: "eper",       accent: "from-rose-500/70 to-red-700/70" },
+                { name: "Pisztácia", emoji: "🌿", image: "/images/fagylalt_receptek_jegkrem_fagyi/pisztaciaiz_fagylalt_jegkrem_olasz_hideg_desszert_fagyi.com.png", q: "pisztácia",  accent: "from-green-600/70 to-emerald-800/70" },
+                { name: "Citrom",    emoji: "🍋", image: "/images/fagylalt_receptek_jegkrem_fagyi/citromiz_fagylalt_jegkrem_citrusos_frissito_hideg_desszert_fagyi.com.png",    q: "citrom",     accent: "from-yellow-400/70 to-lime-600/70" },
+                { name: "Málna",     emoji: "🫐", image: "/images/fagylalt_receptek_jegkrem_fagyi/malnaiz_fagylalt_jegkrem_bogyos_hideg_desszert_fagyi.com.png",     q: "málna",      accent: "from-fuchsia-500/70 to-rose-700/70" },
+                { name: "Karamell",  emoji: "🍬", image: "/images/fagylalt_receptek_jegkrem_fagyi/karamelliz_fagylalt_jegkrem_karamellos_hideg_desszert_fagyi.com.png",  q: "karamell",   accent: "from-orange-500/70 to-amber-700/70" },
+                { name: "Kókusz",    emoji: "🥥", image: "/images/fagylalt_receptek_jegkrem_fagyi/kokusziz_fagylalt_jegkrem_tropikus_hideg_desszert_fagyi.com.png",    q: "kókusz",     accent: "from-cyan-400/70 to-sky-600/70" },
               ].map((flavor, i) => (
                 <motion.div
                   key={flavor.name}

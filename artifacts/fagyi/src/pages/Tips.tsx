@@ -17,7 +17,7 @@ const tips = [
       "Mindig szűrd le a kész krémet — eltávolítja a koagulált tojást",
       "Hűtsd le jégfürdőben, hogy ne melegedjen tovább",
     ],
-    image: "/images/ai/tipp_technika_homero_fagyi.com.png",
+    image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylaltkeszites_tipp_homero_technika_jegkrem_modszer_fagyi.com.png",
   },
   {
     id: 2,
@@ -31,7 +31,7 @@ const tips = [
       "Konyhai robotgépben simára turmixolt banán — 1 hozzávalóból kész",
       "Sűrített tejből felvert krémes alap — szuper egyszerű",
     ],
-    image: "/images/ai/tipp_gep_nelkul_fagyi.com.png",
+    image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylaltkeszites_gepnelkul_tipp_hazijegkrem_gep_nelkul_modszer_fagyi.com.png",
   },
   {
     id: 3,
@@ -45,7 +45,7 @@ const tips = [
       "A fagylalt miután megdermed, tárolj fóliával lefedve",
       "Ha kristályos lett: olvaszd fel kicsit és merd le újra gépben",
     ],
-    image: "/images/ai/tipp_hibakeresés_kristaly_fagyi.com.png",
+    image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_jegkristaly_hiba_tipp_kristaly_javitas_jegkrem_fagyi.com.png",
   },
   {
     id: 4,
@@ -59,7 +59,7 @@ const tips = [
       "Málna: június-szeptember, fagyaszthatóak kiválóan",
       "Szilva: augusztus-szeptember, sütőben karamellizálandó",
     ],
-    image: "/images/ai/tipp_alapanyag_gyumolcs_fagyi.com.png",
+    image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_alapanyag_gyumolcs_tipp_friss_szezonalis_jegkrem_fagyi.com.png",
   },
   {
     id: 5,
@@ -73,7 +73,7 @@ const tips = [
       "Méz: természetes, de erős ízű — 30%-al kevesebbet adj mint a kristálycukorból",
       "Eritritol: 1:1 cukor arányban, fagypontot viszont kevésbé csökkenti",
     ],
-    image: "/images/ai/tipp_alapanyag_vanilia_fagyi.com.png",
+    image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_alapanyag_vanilia_tipp_bourbon_madagascar_jegkrem_fagyi.com.png",
   },
   {
     id: 6,
@@ -87,7 +87,7 @@ const tips = [
       "Természetes fények az ablak mellett — fagylalt fotózáshoz ideális",
       "Kontraszt: sötét tálban a pasztell fagylalt jobban érvényesül",
     ],
-    image: "/images/ai/tipp_prezentacio_gomboc_fagyi.com.png",
+    image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_prezentacio_gomboc_tipp_elegans_jegkrem_fagyi.com.png",
   },
   {
     id: 7,
@@ -101,7 +101,7 @@ const tips = [
       "Mandulattej: alacsonyabb zsírtartalom, vékonyabb állag",
       "Zabtej: édes mellékíz, kiváló sorbethez",
     ],
-    image: "/images/ai/tipp_dieta_protein_fagyi.com.png",
+    image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_dieta_protein_tipp_egeszseg_jegkrem_fagyi.com.png",
   },
   {
     id: 8,
@@ -116,7 +116,7 @@ const tips = [
       "Pisztácia + rózsa: perzsa ihletésű luxus",
       "Eper + bazsalikom: friss és meglepő, de imádni fogod",
     ],
-    image: "/images/ai/tipp_izesites_fuzszerek_fagyi.com.png",
+    image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_izesites_fuzszer_tipp_exotic_jegkrem_fagyi.com.png",
   },
   {
     id: 9,
@@ -130,7 +130,7 @@ const tips = [
       "-18°C ideális; a hőmérséklet-ingadozás rontja a textúrát",
       "Legjobb a fogyasztást legtöbb 2 héten belül befejezni",
     ],
-    image: "/images/ai/tipp_tarolás_doboz_fagyi.com.png",
+    image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_tarolas_doboz_tipp_helyes_tarolás_jegkrem_fagyi.com.png",
   },
   {
       id: 10,
@@ -144,7 +144,7 @@ const tips = [
       "−12°C körüli hőmérsékletnél a legjobb gombócolni",
       "Két kanállal formálj kereksebb gombócot",
       ],
-      image: "/images/ai/tipp_technika_gep_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylaltkeszites_tipp_gep_technika_jegkremgep_modszer_fagyi.com.png",
     },
   {
       id: 11,
@@ -158,7 +158,7 @@ const tips = [
       "Kakóvaj tartalom min. 30% kell a jó tempering-hez",
       "Ha sikertelen: adj hozzá 1 ek. kókuszolajat",
       ],
-      image: "/images/ai/tipp_technika_adagoló_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylaltkeszites_tipp_adagolo_technika_jegkrem_tanal_fagyi.com.png",
     },
   {
       id: 12,
@@ -172,7 +172,7 @@ const tips = [
       "Soft serve: 60-100% — könnyű, habos",
       "Lassabb gép = kevesebb levegő = sűrűbb gelato",
       ],
-      image: "/images/ai/tipp_technika_levegoztes_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylaltkeszites_tipp_levegoztes_overrun_jegkrem_modszer_fagyi.com.png",
     },
   {
       id: 13,
@@ -186,7 +186,7 @@ const tips = [
       "Tej + tejszín: legalább 10 percig együtt főzzük",
       "Kihűlés előtt szűrd át egy finom szitán",
       ],
-      image: "/images/ai/tipp_technika_homero_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylaltkeszites_tipp_homero_technika_jegkrem_modszer_fagyi.com.png",
     },
   {
       id: 14,
@@ -200,7 +200,7 @@ const tips = [
       "Az aging után az alap simább, egyenletesebb lesz",
       "Aging előtt mindig szűrd le az alap krémet",
       ],
-      image: "/images/ai/tipp_technika_gep_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylaltkeszites_tipp_gep_technika_jegkremgep_modszer_fagyi.com.png",
     },
   {
       id: 15,
@@ -214,7 +214,7 @@ const tips = [
       "Stevia: nem süllyeszt fagypontot — kombinálni kell",
       "Monk fruit: steviához hasonlóan viselkedik",
       ],
-      image: "/images/ai/tipp_technika_adagoló_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylaltkeszites_tipp_adagolo_technika_jegkrem_tanal_fagyi.com.png",
     },
   {
       id: 16,
@@ -228,7 +228,7 @@ const tips = [
       "Xantán gumi: kevés (0,1%) sokat javít a textúrán",
       "Agar-agar: melegítős gélek fagylalt stabilizálásához",
       ],
-      image: "/images/ai/tipp_technika_levegoztes_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylaltkeszites_tipp_levegoztes_overrun_jegkrem_modszer_fagyi.com.png",
     },
   {
       id: 17,
@@ -242,7 +242,7 @@ const tips = [
       "Csokoládé chips: fagyisan ropogós — tedd ki utoljára",
       "Ganache betétek: különleges csokoládé réteg effekt",
       ],
-      image: "/images/ai/tipp_technika_homero_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylaltkeszites_tipp_homero_technika_jegkrem_modszer_fagyi.com.png",
     },
   {
       id: 18,
@@ -256,7 +256,7 @@ const tips = [
       "Karubmagszó liszt: profi stabilizátor hozzáférhető",
       "Kókuszolaj: extra zsír javítja a olvadásállóságot",
       ],
-      image: "/images/ai/tipp_technika_gep_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylaltkeszites_tipp_gep_technika_jegkremgep_modszer_fagyi.com.png",
     },
   {
       id: 19,
@@ -270,7 +270,7 @@ const tips = [
       "Szárazanyag nem zsír: 8-12%",
       "Víz: 60-70% — a jégkristályok anyjaforrása",
       ],
-      image: "/images/ai/tipp_technika_adagoló_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylaltkeszites_tipp_adagolo_technika_jegkrem_tanal_fagyi.com.png",
     },
   {
       id: 20,
@@ -284,7 +284,7 @@ const tips = [
       "Célhőmérséklet: 4°C alá 2 órán belül",
       "Sekély tál = gyorsabb hűlés mint mély edény",
       ],
-      image: "/images/ai/tipp_technika_levegoztes_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylaltkeszites_tipp_levegoztes_overrun_jegkrem_modszer_fagyi.com.png",
     },
   {
       id: 21,
@@ -298,7 +298,7 @@ const tips = [
       "Gép nélkül (kaparás módszer): 2 óránkénti felkeverés szükséges",
       "Gép nélkül (Cuisinart blender módszer): fagyasztott darabok + folyadék",
       ],
-      image: "/images/ai/tipp_technika_homero_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylaltkeszites_tipp_homero_technika_jegkrem_modszer_fagyi.com.png",
     },
   {
       id: 22,
@@ -312,7 +312,7 @@ const tips = [
       "A szósz ne legyen túl folyékony — sűrítsd be előre",
       "Hűtsd le a szószt teljesen mielőtt a fagyihoz adod",
       ],
-      image: "/images/ai/tipp_technika_gep_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylaltkeszites_tipp_gep_technika_jegkremgep_modszer_fagyi.com.png",
     },
   {
       id: 23,
@@ -326,7 +326,7 @@ const tips = [
       "Puha gyümölcsök a végén, kemény diók hamarabb",
       "Max. 20-30% mix-in a fagylalt tömegéhez képest",
       ],
-      image: "/images/ai/tipp_technika_adagoló_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylaltkeszites_tipp_adagolo_technika_jegkrem_tanal_fagyi.com.png",
     },
   {
       id: 24,
@@ -340,7 +340,7 @@ const tips = [
       "Savanykás gyümölcsnél több cukor kell az egyensúlyhoz",
       "Alkohol hozzáadása alacsonyítja a fagypontot",
       ],
-      image: "/images/ai/tipp_technika_levegoztes_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylaltkeszites_tipp_levegoztes_overrun_jegkrem_modszer_fagyi.com.png",
     },
   {
       id: 25,
@@ -354,7 +354,7 @@ const tips = [
       "Gelato: kevesebb overrun (levegő), sűrűbb textúra",
       "Gelato tálalási hőmérséklet: −10°C (melegebb mint fagylalt)",
       ],
-      image: "/images/ai/tipp_technika_homero_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylaltkeszites_tipp_homero_technika_jegkrem_modszer_fagyi.com.png",
     },
   {
       id: 26,
@@ -368,7 +368,7 @@ const tips = [
       "Granita Szicíliában reggelire eszik brioche-sal",
       "Sorbet sokkal több cukor = alacsonyabb fagypont",
       ],
-      image: "/images/ai/tipp_technika_gep_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylaltkeszites_tipp_gep_technika_jegkremgep_modszer_fagyi.com.png",
     },
   {
       id: 27,
@@ -382,7 +382,7 @@ const tips = [
       "Tölcsérben: nagy gombóc alul, kisebb fölül stabilabb",
       "Tányéron: adagonként 2-3 gombóc, elrendezve",
       ],
-      image: "/images/ai/tipp_technika_adagoló_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylaltkeszites_tipp_adagolo_technika_jegkrem_tanal_fagyi.com.png",
     },
   {
       id: 28,
@@ -396,7 +396,7 @@ const tips = [
       "Sous vide után jeges vízfürdőbe tedd azonnal",
       "Tojásmentes alap: 71°C elegendő — biztonságos",
       ],
-      image: "/images/ai/tipp_technika_levegoztes_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylaltkeszites_tipp_levegoztes_overrun_jegkrem_modszer_fagyi.com.png",
     },
   {
       id: 29,
@@ -410,7 +410,7 @@ const tips = [
       "Biztonsági felszerelés kötelező: kesztyű, szemüveg!",
       "Éttermi technika: asztal előtt készítve nagyon látványos",
       ],
-      image: "/images/ai/tipp_technika_homero_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylaltkeszites_tipp_homero_technika_jegkrem_modszer_fagyi.com.png",
     },
   {
       id: 30,
@@ -424,7 +424,7 @@ const tips = [
       "Gelato alap: tej dominál, kevés tejszín és tojás",
       "Sorbet alap: gyümölcs + cukor + víz, tejtermék nélkül",
       ],
-      image: "/images/ai/tipp_technika_gep_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylaltkeszites_tipp_gep_technika_jegkremgep_modszer_fagyi.com.png",
     },
   {
       id: 31,
@@ -439,7 +439,7 @@ const tips = [
       "Íz: édesség egyensúly, alap és kiegészítő ízek",
       "Utóíz: kellemes és hosszan tartó?",
       ],
-      image: "/images/ai/tipp_technika_adagoló_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylaltkeszites_tipp_adagolo_technika_jegkrem_tanal_fagyi.com.png",
     },
   {
       id: 32,
@@ -453,7 +453,7 @@ const tips = [
       "Sárga-narancs: kurkuma vagy sáfrány elegáns arany",
       "Piros-rózsaszín: hibiszkusz szárított por vagy eper",
       ],
-      image: "/images/ai/tipp_technika_levegoztes_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylaltkeszites_tipp_levegoztes_overrun_jegkrem_modszer_fagyi.com.png",
     },
   {
       id: 33,
@@ -467,7 +467,7 @@ const tips = [
       "Jobb nedvességmegtartás = lágyabb fagylalt tárolás után",
       "Édesebb mint a sima cukor — csökkents kissé a mennyiségből",
       ],
-      image: "/images/ai/tipp_technika_homero_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylaltkeszites_tipp_homero_technika_jegkrem_modszer_fagyi.com.png",
     },
   {
       id: 34,
@@ -481,7 +481,7 @@ const tips = [
       "Kenőanyag a hajtókar csúcsára félévente szükséges",
       "Ellenőrizd a tömítőgyűrűket évente kopásra",
       ],
-      image: "/images/ai/tipp_technika_gep_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylaltkeszites_tipp_gep_technika_jegkremgep_modszer_fagyi.com.png",
     },
   {
       id: 35,
@@ -495,7 +495,7 @@ const tips = [
       "40%+ tejszín: prémium, legkrémesebb eredmény",
       "UHT vs. pasztőr: friss pasztőrözött jobb ízű",
       ],
-      image: "/images/ai/tipp_alapanyag_tejtermek_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_alapanyag_tejtermek_tipp_zsirtartalom_jegkrem_fagyi.com.png",
     },
   {
       id: 36,
@@ -509,7 +509,7 @@ const tips = [
       "Nagyobb tojás = több sárgája = gazdagabb krém",
       "Mindig pasztőrözd a tojást biztonság érdekében",
       ],
-      image: "/images/ai/tipp_alapanyag_pure_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_alapanyag_pure_tipp_gyumolcspure_jegkrem_fagyi.com.png",
     },
   {
       id: 37,
@@ -523,7 +523,7 @@ const tips = [
       "Mexikói: kicsit fűszeres, anicsos mellékíz, izgalmas",
       "Guatemalai: fás, dohányos, intenzív, borhoz jó",
       ],
-      image: "/images/ai/tipp_alapanyag_gyumolcs_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_alapanyag_gyumolcs_tipp_friss_szezonalis_jegkrem_fagyi.com.png",
     },
   {
       id: 38,
@@ -537,7 +537,7 @@ const tips = [
       "Francia Valrhona: prémium ár, de kivételes eredmény",
       "Holland kakaópor: enyhébb, alkalizált — jobb keverés",
       ],
-      image: "/images/ai/tipp_alapanyag_vanilia_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_alapanyag_vanilia_tipp_bourbon_madagascar_jegkrem_fagyi.com.png",
     },
   {
       id: 39,
@@ -551,7 +551,7 @@ const tips = [
       "Citromsavas áztatás gátolja a barnulást alma esetén",
       "Fagyasztott gyümölcs akár 1 évig is eltartható",
       ],
-      image: "/images/ai/tipp_alapanyag_tejtermek_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_alapanyag_tejtermek_tipp_zsirtartalom_jegkrem_fagyi.com.png",
     },
   {
       id: 40,
@@ -565,7 +565,7 @@ const tips = [
       "Olajos diókat ne pirítsd — hamar megég, keserű lesz",
       "Praliné: cukorral karamellizált dió — extra luxus",
       ],
-      image: "/images/ai/tipp_alapanyag_pure_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_alapanyag_pure_tipp_gyumolcspure_jegkrem_fagyi.com.png",
     },
   {
       id: 41,
@@ -579,7 +579,7 @@ const tips = [
       "Kókuszolaj: stabilizátor szerepe, olvadásálló",
       "Toasted kókusz: mix-in dekoráció és textúra",
       ],
-      image: "/images/ai/tipp_alapanyag_gyumolcs_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_alapanyag_gyumolcs_tipp_friss_szezonalis_jegkrem_fagyi.com.png",
     },
   {
       id: 42,
@@ -593,7 +593,7 @@ const tips = [
       "Gyömbér: reszelés és préselés adja a legjobb levet",
       "Rozmaring: infúzió 70°C-os tejben — ne forraljad!",
       ],
-      image: "/images/ai/tipp_alapanyag_vanilia_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_alapanyag_vanilia_tipp_bourbon_madagascar_jegkrem_fagyi.com.png",
     },
   {
       id: 43,
@@ -607,7 +607,7 @@ const tips = [
       "Himalaya rózsasó: extra ásványi íz mélység",
       "0,3% só az alap tömegéhez képest az arany arány",
       ],
-      image: "/images/ai/tipp_alapanyag_tejtermek_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_alapanyag_tejtermek_tipp_zsirtartalom_jegkrem_fagyi.com.png",
     },
   {
       id: 44,
@@ -621,7 +621,7 @@ const tips = [
       "Likőr: édes és intenzív — de még kevesebbet adj",
       "Kahlúa, Baileys, Amaretto: külön kategória, mértékkel",
       ],
-      image: "/images/ai/tipp_alapanyag_pure_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_alapanyag_pure_tipp_gyumolcspure_jegkrem_fagyi.com.png",
     },
   {
       id: 45,
@@ -635,7 +635,7 @@ const tips = [
       "Olcsó matcha: keserű és sárgás — kerüld fagylalthoz",
       "Uji (Kyoto régió) matcha a legelismertebb terület",
       ],
-      image: "/images/ai/tipp_alapanyag_gyumolcs_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_alapanyag_gyumolcs_tipp_friss_szezonalis_jegkrem_fagyi.com.png",
     },
   {
       id: 46,
@@ -649,7 +649,7 @@ const tips = [
       "Tahini (szezámkrém): közvetlen beforgatás az alap krémbe",
       "Pirított szezámolaj: csak néhány csepp — nagyon erős!",
       ],
-      image: "/images/ai/tipp_alapanyag_vanilia_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_alapanyag_vanilia_tipp_bourbon_madagascar_jegkrem_fagyi.com.png",
     },
   {
       id: 47,
@@ -663,7 +663,7 @@ const tips = [
       "Virágméz: összetett aromák, variábilis — vidéki jelleg",
       "Manuka: gyógyító és különleges ízű — prémium célra",
       ],
-      image: "/images/ai/tipp_alapanyag_tejtermek_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_alapanyag_tejtermek_tipp_zsirtartalom_jegkrem_fagyi.com.png",
     },
   {
       id: 48,
@@ -677,7 +677,7 @@ const tips = [
       "Nem vizes mint a friss — nem higítja az alapot",
       "Dekoráció: szinte bármilyen gyümölcs porítható",
       ],
-      image: "/images/ai/tipp_alapanyag_pure_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_alapanyag_pure_tipp_gyumolcspure_jegkrem_fagyi.com.png",
     },
   {
       id: 49,
@@ -691,7 +691,7 @@ const tips = [
       "A fagyasztás csökkenti a baktériumokat de nem szünteti meg",
       "Fogyasszd hamar — a probiotikumok idővel csökkennek",
       ],
-      image: "/images/ai/tipp_alapanyag_gyumolcs_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_alapanyag_gyumolcs_tipp_friss_szezonalis_jegkrem_fagyi.com.png",
     },
   {
       id: 50,
@@ -705,7 +705,7 @@ const tips = [
       "Friss = reszeld finomra és préseldd ki a levét",
       "Arány: 1 tk szárított = 1 ek reszelt friss",
       ],
-      image: "/images/ai/tipp_alapanyag_vanilia_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_alapanyag_vanilia_tipp_bourbon_madagascar_jegkrem_fagyi.com.png",
     },
   {
       id: 51,
@@ -719,7 +719,7 @@ const tips = [
       "Maca gyökér por: malátás, tejkaramellás íz",
       "Camu-camu: savanykás C-vitamin bomba citrushoz",
       ],
-      image: "/images/ai/tipp_alapanyag_tejtermek_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_alapanyag_tejtermek_tipp_zsirtartalom_jegkrem_fagyi.com.png",
     },
   {
       id: 52,
@@ -733,7 +733,7 @@ const tips = [
       "Perzsa kék só: ritka, kristályos, egyedi kék szín",
       "Trüffelős só: gombás umami fagylalt luxushoz",
       ],
-      image: "/images/ai/tipp_alapanyag_pure_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_alapanyag_pure_tipp_gyumolcspure_jegkrem_fagyi.com.png",
     },
   {
       id: 53,
@@ -747,7 +747,7 @@ const tips = [
       "Zabkrém: könnyedebb, kissé édesebb mint a tejszín",
       "Ricestejszín: a legvékonyabb, sorbethoz inkább jó",
       ],
-      image: "/images/ai/tipp_alapanyag_gyumolcs_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_alapanyag_gyumolcs_tipp_friss_szezonalis_jegkrem_fagyi.com.png",
     },
   {
       id: 54,
@@ -761,7 +761,7 @@ const tips = [
       "Citrus cukor: cukorral bedörzsölt héj, felhasználható alap",
       "Écorce d'orange: cukrász módszer, hosszabb tartósítás",
       ],
-      image: "/images/ai/tipp_alapanyag_vanilia_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_alapanyag_vanilia_tipp_bourbon_madagascar_jegkrem_fagyi.com.png",
     },
   {
       id: 55,
@@ -775,7 +775,7 @@ const tips = [
       "Növeld a zsírtartalmat többtejszínnel",
       "Glükózszirup 10-15%: hatékony fagypont csökkentés",
       ],
-      image: "/images/ai/tipp_hibakeresés_textura_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_textura_hiba_tipp_kremesseget_jegkrem_fagyi.com.png",
     },
   {
       id: 56,
@@ -789,7 +789,7 @@ const tips = [
       "Minőségi zsírtartalom: a zsír véd az oxidáció ellen",
       "Kerüld a vágott alma és körte beforgatását oxigénnel",
       ],
-      image: "/images/ai/tipp_hibakeresés_kristaly_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_jegkristaly_hiba_tipp_kristaly_javitas_jegkrem_fagyi.com.png",
     },
   {
       id: 57,
@@ -803,7 +803,7 @@ const tips = [
       "Alkohol jelenléte nem teszi lehetővé a szilárd fagylaltot",
       "Kevesebb vizet adj a sziruphoz — koncentráltabb legyen",
       ],
-      image: "/images/ai/tipp_hibakeresés_textura_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_textura_hiba_tipp_kremesseget_jegkrem_fagyi.com.png",
     },
   {
       id: 58,
@@ -817,7 +817,7 @@ const tips = [
       "Folyamatos keverés megelőzi a koagulációt",
       "Temperálás: öntsd a meleg tejszínt LASSAN a tojáshoz",
       ],
-      image: "/images/ai/tipp_hibakeresés_kristaly_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_jegkristaly_hiba_tipp_kristaly_javitas_jegkrem_fagyi.com.png",
     },
   {
       id: 59,
@@ -831,7 +831,7 @@ const tips = [
       "Következő kísérletnél csökkents/növelj 10-15%-ot",
       "Kóstolj az alap közben 4°C-on — fagyasztva édesebb lesz",
       ],
-      image: "/images/ai/tipp_hibakeresés_textura_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_textura_hiba_tipp_kremesseget_jegkrem_fagyi.com.png",
     },
   {
       id: 60,
@@ -845,7 +845,7 @@ const tips = [
       "Stabilabb csokoládé: adj kókuszolajat az olvasztott csokihoz",
       "Ha megtörtént: olvaszd és keverd újra kicsit",
       ],
-      image: "/images/ai/tipp_hibakeresés_kristaly_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_jegkristaly_hiba_tipp_kristaly_javitas_jegkrem_fagyi.com.png",
     },
   {
       id: 61,
@@ -859,7 +859,7 @@ const tips = [
       "Kókuszzsír adalék simíthatja az iszapos textúrát",
       "Alacsonyabb cukor: a kristályok erősítik a szemcsés hatást",
       ],
-      image: "/images/ai/tipp_hibakeresés_textura_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_textura_hiba_tipp_kremesseget_jegkrem_fagyi.com.png",
     },
   {
       id: 62,
@@ -873,7 +873,7 @@ const tips = [
       "Jégakkumulátor + hűtőtáska 1-2 óráig megvédi",
       "Részben megolvadt fagyit süteményekbe morzsold be",
       ],
-      image: "/images/ai/tipp_hibakeresés_kristaly_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_jegkristaly_hiba_tipp_kristaly_javitas_jegkrem_fagyi.com.png",
     },
   {
       id: 63,
@@ -887,7 +887,7 @@ const tips = [
       "Tál túltöltés: csak 2/3-ig töltsük meg a gépet",
       "Szerviz: kompresszoros gépen esetleg gáz töltés szükséges",
       ],
-      image: "/images/ai/tipp_hibakeresés_textura_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_textura_hiba_tipp_kremesseget_jegkrem_fagyi.com.png",
     },
   {
       id: 64,
@@ -901,7 +901,7 @@ const tips = [
       "Ne adj túl sok cukrot — kevesebb kristályos lesz",
       "Fagyasztó hőmérséklet: −18°C optimális a kristályokhoz",
       ],
-      image: "/images/ai/tipp_hibakeresés_kristaly_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_jegkristaly_hiba_tipp_kristaly_javitas_jegkrem_fagyi.com.png",
     },
   {
       id: 65,
@@ -915,7 +915,7 @@ const tips = [
       "Tálalj azonnal fogyasztásra kész — ne várd meg a megpuhulást",
       "Száraz tölcsérek légmentes dobozban tárolhatók 1 hétig",
       ],
-      image: "/images/ai/tipp_hibakeresés_textura_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_textura_hiba_tipp_kremesseget_jegkrem_fagyi.com.png",
     },
   {
       id: 66,
@@ -929,7 +929,7 @@ const tips = [
       "Kókuszzsír hozzáadása stabilizál és krémesebbé tesz",
       "Hűtőbe téve néhány óra után megkeményedik — türelem!",
       ],
-      image: "/images/ai/tipp_hibakeresés_kristaly_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_jegkristaly_hiba_tipp_kristaly_javitas_jegkrem_fagyi.com.png",
     },
   {
       id: 67,
@@ -943,7 +943,7 @@ const tips = [
       "Csokoládé: 85%+ kakaó tartalom már nagyon keserű",
       "Pirítás túl sötét: ennél a dió és kávé megég",
       ],
-      image: "/images/ai/tipp_hibakeresés_textura_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_textura_hiba_tipp_kremesseget_jegkrem_fagyi.com.png",
     },
   {
       id: 68,
@@ -957,7 +957,7 @@ const tips = [
       "Kazein fehérje rugalmasabb textúrát ad mint a whey",
       "Banánnal kombinálva sokkal krémesebb végeredmény",
       ],
-      image: "/images/ai/tipp_hibakeresés_kristaly_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_jegkristaly_hiba_tipp_kristaly_javitas_jegkrem_fagyi.com.png",
     },
   {
       id: 69,
@@ -971,7 +971,7 @@ const tips = [
       "Minél gyorsabban dolgozd fel a friss gyümölcsöt",
       "Légmentes tárolás: folpack réteggel a sorbet tetejére",
       ],
-      image: "/images/ai/tipp_hibakeresés_textura_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_textura_hiba_tipp_kremesseget_jegkrem_fagyi.com.png",
     },
   {
       id: 70,
@@ -985,7 +985,7 @@ const tips = [
       "Magasság: tortony helyett inkább széles, alacsony elrendezés",
       "Friss fűszernövény szár: utolsó akcent, de funkcionális",
       ],
-      image: "/images/ai/tipp_prezentacio_talalás_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_prezentacio_talalás_tipp_Instagram_jegkrem_fagyi.com.png",
     },
   {
       id: 71,
@@ -999,7 +999,7 @@ const tips = [
       "Gombóc mellett friss komponensek mint eper, menta",
       "Gyorsan dolgozz — 5 perc és elolvad a gombóc!",
       ],
-      image: "/images/ai/tipp_prezentacio_diszites_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_prezentacio_diszites_tipp_profi_jegkrem_fagyi.com.png",
     },
   {
       id: 72,
@@ -1013,7 +1013,7 @@ const tips = [
       "Csoki rács: papírra sütőpapíron keresztezve rajzolj",
       "Dekor csoki min. 70% - jobban törik és csillog",
       ],
-      image: "/images/ai/tipp_prezentacio_gomboc_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_prezentacio_gomboc_tipp_elegans_jegkrem_fagyi.com.png",
     },
   {
       id: 73,
@@ -1027,7 +1027,7 @@ const tips = [
       "Hűtőben tárolt virágok frissen tarthatók néhány napig",
       "Fagylaltra tedd az utolsó pillanatban — ne olvadjon meg",
       ],
-      image: "/images/ai/tipp_prezentacio_talalás_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_prezentacio_talalás_tipp_Instagram_jegkrem_fagyi.com.png",
     },
   {
       id: 74,
@@ -1041,7 +1041,7 @@ const tips = [
       "Squeeze bottleba töltve pontosabb a csepegtetés",
       "Ferde csíkok a tányéron: elegáns és egyszerű technika",
       ],
-      image: "/images/ai/tipp_prezentacio_diszites_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_prezentacio_diszites_tipp_profi_jegkrem_fagyi.com.png",
     },
   {
       id: 75,
@@ -1055,7 +1055,7 @@ const tips = [
       "Holland kakaó: elegáns barna tónusú porózás",
       "Porcukor + karamell: édesen kérges felszín",
       ],
-      image: "/images/ai/tipp_prezentacio_gomboc_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_prezentacio_gomboc_tipp_elegans_jegkrem_fagyi.com.png",
     },
   {
       id: 76,
@@ -1069,7 +1069,7 @@ const tips = [
       "Karmelizált ostya: cukros bevonata ropogóssá teszi",
       "Ne tedd fel 30 perccel fogyasztás előtt — megpuhul",
       ],
-      image: "/images/ai/tipp_prezentacio_talalás_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_prezentacio_talalás_tipp_Instagram_jegkrem_fagyi.com.png",
     },
   {
       id: 77,
@@ -1083,7 +1083,7 @@ const tips = [
       "Praliné morzsa: aprítsd és szórd a gombóc köré",
       "Spun sugar (cukorfonál): gyorsan kell dolgozni, meleg cukorral",
       ],
-      image: "/images/ai/tipp_prezentacio_diszites_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_prezentacio_diszites_tipp_profi_jegkrem_fagyi.com.png",
     },
   {
       id: 78,
@@ -1097,7 +1097,7 @@ const tips = [
       "Szendvicset szeletelj és ferdén tálalj metszett lapjával",
       "Csokoládéba mártott sark: elegáns befejezés",
       ],
-      image: "/images/ai/tipp_prezentacio_gomboc_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_prezentacio_gomboc_tipp_elegans_jegkrem_fagyi.com.png",
     },
   {
       id: 79,
@@ -1111,7 +1111,7 @@ const tips = [
       "Kontraszt: sárga coulis fekete tányéron ragyog",
       "Citromlé néhány csepp: frissebbé és élénkebbé teszi",
       ],
-      image: "/images/ai/tipp_prezentacio_talalás_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_prezentacio_talalás_tipp_Instagram_jegkrem_fagyi.com.png",
     },
   {
       id: 80,
@@ -1125,7 +1125,7 @@ const tips = [
       "Protein fagylalt: 100-150 kcal/100g, magas fehérje",
       "Vegán kókuszos: hasonlóan magas kalória mint krémes",
       ],
-      image: "/images/ai/tipp_dieta_cukorhelyettes_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_dieta_cukorhelyettes_tipp_stevia_jegkrem_fagyi.com.png",
     },
   {
       id: 81,
@@ -1139,7 +1139,7 @@ const tips = [
       "Cukor csökkentés 20%-al alig érezhető ízváltozással",
       "Kisebb adagok szokatlan tálalásban — optikai illúzió",
       ],
-      image: "/images/ai/tipp_dieta_protein_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_dieta_protein_tipp_egeszseg_jegkrem_fagyi.com.png",
     },
   {
       id: 82,
@@ -1153,7 +1153,7 @@ const tips = [
       "Fagylalt étkezés végén teljesebb és kisebb adaggal elég",
       "Lassabban evés: az ízélmény teljesebb, adag kisebb lehet",
       ],
-      image: "/images/ai/tipp_dieta_cukorhelyettes_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_dieta_cukorhelyettes_tipp_stevia_jegkrem_fagyi.com.png",
     },
   {
       id: 83,
@@ -1167,7 +1167,7 @@ const tips = [
       "Kókuszos alap GI: alacsonyabb mint tejes alap",
       "Magas rost tartalmú mix-inek (chia, len) lassítják a felszívódást",
       ],
-      image: "/images/ai/tipp_dieta_protein_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_dieta_protein_tipp_egeszseg_jegkrem_fagyi.com.png",
     },
   {
       id: 84,
@@ -1181,7 +1181,7 @@ const tips = [
       "Tojásos crème anglaise alap fehérjét is ad nem csak zsírt",
       "Fehérje lassítja az emésztést — tovább jól vagy",
       ],
-      image: "/images/ai/tipp_dieta_cukorhelyettes_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_dieta_cukorhelyettes_tipp_stevia_jegkrem_fagyi.com.png",
     },
   {
       id: 85,
@@ -1195,7 +1195,7 @@ const tips = [
       "Sorbet és gyümölcsalapú: kevesebb zsír, de cukor ott van",
       "Eritritolos és steviás alternatívák biztonságosabbak",
       ],
-      image: "/images/ai/tipp_dieta_protein_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_dieta_protein_tipp_egeszseg_jegkrem_fagyi.com.png",
     },
   {
       id: 86,
@@ -1209,7 +1209,7 @@ const tips = [
       "Gyümölcs alapú nicecream: 100% gyümölcs, 0 hozzáadott cukor",
       "Kis adagok nagy élménnyel — okos tálalás gyerekeknél",
       ],
-      image: "/images/ai/tipp_dieta_cukorhelyettes_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_dieta_cukorhelyettes_tipp_stevia_jegkrem_fagyi.com.png",
     },
   {
       id: 87,
@@ -1223,7 +1223,7 @@ const tips = [
       "B12 vitamin: vegán étrendnél pótlásra szorul",
       "Kalcium: növényi tejekben is van, de tejnél kevesebb",
       ],
-      image: "/images/ai/tipp_dieta_protein_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_dieta_protein_tipp_egeszseg_jegkrem_fagyi.com.png",
     },
   {
       id: 88,
@@ -1237,7 +1237,7 @@ const tips = [
       "Nagyobb gombóc pszichológiája: ha nagyobb a tál, kevesebbet veszel",
       "Alacsony kalóriás változatok közel: ha kész van, azt választod",
       ],
-      image: "/images/ai/tipp_dieta_cukorhelyettes_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_dieta_cukorhelyettes_tipp_stevia_jegkrem_fagyi.com.png",
     },
   {
       id: 89,
@@ -1251,7 +1251,7 @@ const tips = [
       "Hidratáló sorbet: edzés után folyadékpótlás is",
       "Kerüld a zsíros krémes fagylaltot edzés után — lassítja az emésztést",
       ],
-      image: "/images/ai/tipp_dieta_protein_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_dieta_protein_tipp_egeszseg_jegkrem_fagyi.com.png",
     },
   {
       id: 90,
@@ -1265,7 +1265,7 @@ const tips = [
       "Diómentes: mag-mentes (chia, tökmag) vagy gyümölcsök",
       "Gluténmentes: szinte minden fagylalt alap természetesen az",
       ],
-      image: "/images/ai/tipp_dieta_cukorhelyettes_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_dieta_cukorhelyettes_tipp_stevia_jegkrem_fagyi.com.png",
     },
   {
       id: 91,
@@ -1279,7 +1279,7 @@ const tips = [
       "Inulin (prebiotikus rost): 1-2 tk a sziruphoz keverhető",
       "Fermentált kókusz joghurt: vegán probiotikus alap",
       ],
-      image: "/images/ai/tipp_dieta_protein_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_dieta_protein_tipp_egeszseg_jegkrem_fagyi.com.png",
     },
   {
       id: 92,
@@ -1293,7 +1293,7 @@ const tips = [
       "Kerüld: alma, körte, mangó, méz, xilitol — magas FODMAP",
       "Kis adagok: 1 gombóc sokszor tolerálható adag",
       ],
-      image: "/images/ai/tipp_dieta_cukorhelyettes_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_dieta_cukorhelyettes_tipp_stevia_jegkrem_fagyi.com.png",
     },
   {
       id: 93,
@@ -1307,7 +1307,7 @@ const tips = [
       "Áfonya: antocianin anti-gyulladásos antioxidáns",
       "Omega-3 dúsítás: lenmagolajon alapuló vegán fagylalt",
       ],
-      image: "/images/ai/tipp_dieta_protein_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_dieta_protein_tipp_egeszseg_jegkrem_fagyi.com.png",
     },
   {
       id: 94,
@@ -1321,7 +1321,7 @@ const tips = [
       "Cukor és zsír tartalom: fontos de a mennyiség is számít",
       "Umami hozzáadása: só és zsír elégedettebbé tesz kisebb adagnál",
       ],
-      image: "/images/ai/tipp_dieta_cukorhelyettes_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_dieta_cukorhelyettes_tipp_stevia_jegkrem_fagyi.com.png",
     },
   {
       id: 95,
@@ -1335,7 +1335,7 @@ const tips = [
       "Kerámia: nehéz de kiválóan megőrzi a hidegséget",
       "Egyszerhasználatos doboz: kerüld — nem légmentes",
       ],
-      image: "/images/ai/tipp_tarolás_folia_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_tarolas_folia_tipp_fagyasztobanetes_jegkrem_fagyi.com.png",
     },
   {
       id: 96,
@@ -1349,7 +1349,7 @@ const tips = [
       "Felirat dátummal: ne feledd mikor készült",
       "Kisebb adagok külön: ne olvasztsd fel az egészet egyszerre",
       ],
-      image: "/images/ai/tipp_tarolás_doboz_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_tarolas_doboz_tipp_helyes_tarolás_jegkrem_fagyi.com.png",
     },
   {
       id: 97,
@@ -1363,7 +1363,7 @@ const tips = [
       "Fóliával csavard be az edényt extra szigetelésért",
       "Teli edényt szállíts — kevesebb levegő = lassabb melegedés",
       ],
-      image: "/images/ai/tipp_tarolás_folia_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_tarolas_folia_tipp_fagyasztobanetes_jegkrem_fagyi.com.png",
     },
   {
       id: 98,
@@ -1377,7 +1377,7 @@ const tips = [
       "Meleg gombócoló: gyors megoldás kemény fagyihoz",
       "Soha ne olvaszd mikrohullámú sütőben — egyenetlen melegítés",
       ],
-      image: "/images/ai/tipp_tarolás_doboz_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_tarolas_doboz_tipp_helyes_tarolás_jegkrem_fagyi.com.png",
     },
   {
       id: 99,
@@ -1391,7 +1391,7 @@ const tips = [
       "Teli tároló + fólia: leglassabb romlás",
       "Alkohol tartalmú fagylalt tovább marad krémes",
       ],
-      image: "/images/ai/tipp_tarolás_folia_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_tarolas_folia_tipp_fagyasztobanetes_jegkrem_fagyi.com.png",
     },
   {
       id: 100,
@@ -1405,7 +1405,7 @@ const tips = [
       "Fagyasztás előtt hűts le teljesen az alapot",
       "Feolvasztáskor botmixerrel keverd simára majd gépelj",
       ],
-      image: "/images/ai/tipp_tarolás_doboz_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_tarolas_doboz_tipp_helyes_tarolás_jegkrem_fagyi.com.png",
     },
   {
       id: 101,
@@ -1419,7 +1419,7 @@ const tips = [
       "Gyümölcs befőtt tartalmaz cukrot — figyelj az édesség arányra",
       "Kis adagos kiszerelések: ne nyisd meg az egészet egyszerre",
       ],
-      image: "/images/ai/tipp_tarolás_folia_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_tarolas_folia_tipp_fagyasztobanetes_jegkrem_fagyi.com.png",
     },
   {
       id: 102,
@@ -1433,7 +1433,7 @@ const tips = [
       "Natúr ételszínek stabilabbak mint mesterséges alternatívák",
       "Spirulina és matcha szín fagyasztva is stabil marad",
       ],
-      image: "/images/ai/tipp_tarolás_doboz_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_tarolas_doboz_tipp_helyes_tarolás_jegkrem_fagyi.com.png",
     },
   {
       id: 103,
@@ -1447,7 +1447,7 @@ const tips = [
       "Fagylalt szívja magába az idegen illatokat — légy óvatos",
       "Mélyhűtő légfrissítő (szódabikarbóna): csökkenti az idegen illatokat",
       ],
-      image: "/images/ai/tipp_tarolás_folia_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_tarolas_folia_tipp_fagyasztobanetes_jegkrem_fagyi.com.png",
     },
   {
       id: 104,
@@ -1461,7 +1461,7 @@ const tips = [
       "Teli fagyasztó egyenletesebb hőmérsékletű mint félig üres",
       "Ajtó tömítő ellenőrzése: rossz tömítés folyamatos hőingást okoz",
       ],
-      image: "/images/ai/tipp_tarolás_doboz_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_tarolas_doboz_tipp_helyes_tarolás_jegkrem_fagyi.com.png",
     },
   {
       id: 105,
@@ -1475,7 +1475,7 @@ const tips = [
       "Karamellizálás: cukor + vaj egy szinttel mélyebb ízt ad",
       "Alkohol (vodka/rum): felszabadítja az éteri olajokat, erősebb íz",
       ],
-      image: "/images/ai/tipp_izesites_extract_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_izesites_kivonat_tipp_esszencia_jegkrem_fagyi.com.png",
     },
   {
       id: 106,
@@ -1489,7 +1489,7 @@ const tips = [
       "Szardella szész (fish sauce) karamellbe: nem halíz lesz!",
       "Parmezán kéreg: olasz módszer — sajt infúzió tejszínbe",
       ],
-      image: "/images/ai/tipp_izesites_fuzszerek_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_izesites_fuzszer_tipp_exotic_jegkrem_fagyi.com.png",
     },
   {
       id: 107,
@@ -1503,7 +1503,7 @@ const tips = [
       "Zsíros infúzió: lipofil aromák jobban oldódnak zsírban",
       "Alkoholos infúzió: legjobb az erős aromákhoz (vanília, tonkabab)",
       ],
-      image: "/images/ai/tipp_izesites_extract_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_izesites_kivonat_tipp_esszencia_jegkrem_fagyi.com.png",
     },
   {
       id: 108,
@@ -1517,7 +1517,7 @@ const tips = [
       "Citrus essencia: természetes citrus koncentrátum néhány csepp",
       "Bergamot olaj: Earl Grey jellegű íz pár cseppje elég",
       ],
-      image: "/images/ai/tipp_izesites_fuzszerek_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_izesites_fuzszer_tipp_exotic_jegkrem_fagyi.com.png",
     },
   {
       id: 109,
@@ -1531,7 +1531,7 @@ const tips = [
       "Kókusz aminos: vegán szója szósz alternatíva, édesebb",
       "Kimchi paszta: bátor kísérletező — csípős-savanyú!",
       ],
-      image: "/images/ai/tipp_izesites_extract_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_izesites_kivonat_tipp_esszencia_jegkrem_fagyi.com.png",
     },
   {
       id: 110,
@@ -1545,7 +1545,7 @@ const tips = [
       "Kávé + kardamom: arab kávékultúra klasszikusa",
       "Ananász + rozmaring: mediterrán kellemes meglepetés",
       ],
-      image: "/images/ai/tipp_izesites_fuzszerek_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_izesites_fuzszer_tipp_exotic_jegkrem_fagyi.com.png",
     },
   {
       id: 111,
@@ -1559,7 +1559,7 @@ const tips = [
       "Baharat: arab keverék — fahéjas-bors jelleg húsos ételekhez",
       "Garam masala kis meny: vaníliás alapba meglepő mélység",
       ],
-      image: "/images/ai/tipp_izesites_extract_fagyi.com.png",
+      image: "/images/fagylalt_receptek_jegkrem_fagyi/fagylalt_izesites_kivonat_tipp_esszencia_jegkrem_fagyi.com.png",
     },
 
 ];
