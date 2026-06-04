@@ -3,7 +3,7 @@ import { Link, useSearch } from "wouter";
 import { motion } from "framer-motion";
 import { recipes, recipeCategories } from "@/lib/data";
 import type { Recipe } from "@/lib/data";
-import { getFlavorInfo } from "@/lib/flavorInfo";
+import { getFlavorInfo, getRecipeImage } from "@/lib/flavorInfo";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Clock, ChefHat, Play, Search, Users, Star } from "lucide-react";
@@ -112,7 +112,7 @@ export default function Recipes() {
           onClose={() => setVideoRecipe(null)}
           title={videoRecipe.title}
           flavor={getFlavorInfo(videoRecipe)}
-          imageUrl={videoRecipe.image}
+          imageUrl={getRecipeImage(videoRecipe)}
         />
       )}
 

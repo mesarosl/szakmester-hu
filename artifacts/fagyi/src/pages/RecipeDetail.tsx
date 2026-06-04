@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useParams, Link } from "wouter";
 import { motion } from "framer-motion";
 import { recipes } from "@/lib/data";
-import { getFlavorInfo } from "@/lib/flavorInfo";
+import { getFlavorInfo, getRecipeImage } from "@/lib/flavorInfo";
 import { SEOHead } from "@/components/shared/SEOHead";
 import { AdZone } from "@/components/shared/AdZone";
 import { IceCreamVideoModal } from "@/components/shared/IceCreamVideoModal";
@@ -83,7 +83,7 @@ export default function RecipeDetail() {
         onClose={() => setVideoOpen(false)}
         title={recipe.title}
         flavor={flavor}
-        imageUrl={recipe.image}
+        imageUrl={getRecipeImage(recipe)}
       />
 
       <div className="min-h-screen pt-20 pb-24 bg-background">

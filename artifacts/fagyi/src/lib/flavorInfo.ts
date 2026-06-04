@@ -7,6 +7,36 @@ export type FlavorInfo = {
   scoopColor2?: string;
 };
 
+const AI_IMAGES: Array<{ keys: string[]; path: string }> = [
+  { keys: ["eper", "szamóca", "strawberry"], path: "/images/ai/eper.png" },
+  { keys: ["csoki", "csokoládé", "chocolate", "cioccolato"], path: "/images/ai/csoki.png" },
+  { keys: ["vanília", "vanilla", "fior di latte"], path: "/images/ai/vanilia.png" },
+  { keys: ["pisztácia", "pistachio", "pistacchio"], path: "/images/ai/pisztacia.png" },
+  { keys: ["mangó", "mango"], path: "/images/ai/mango.png" },
+  { keys: ["citrom", "lemon", "limone", "lime"], path: "/images/ai/citrom.png" },
+  { keys: ["kókusz", "coconut", "cocco"], path: "/images/ai/kokusz.png" },
+  { keys: ["mogyoró", "hazelnut", "nocciola", "dió", "walnut"], path: "/images/ai/mogyoro.png" },
+  { keys: ["kávé", "espresso", "coffee", "tiramisu", "kahlua"], path: "/images/ai/kave.png" },
+  { keys: ["matcha", "zöldtea", "green tea"], path: "/images/ai/matcha.png" },
+  { keys: ["karamell", "caramel", "dulce", "tejkaramell"], path: "/images/ai/karamell.png" },
+  { keys: ["málna", "raspberry", "lampone"], path: "/images/ai/malna.png" },
+  { keys: ["áfonya", "blueberry", "szeder", "blackberry"], path: "/images/ai/afonya.png" },
+  { keys: ["őszibarack", "barackos", "sárgabarack", "pesca", "albicocca", "peach"], path: "/images/ai/oszibarack.png" },
+  { keys: ["banán", "banana"], path: "/images/ai/banan.png" },
+  { keys: ["cseresznye", "meggy", "cherry"], path: "/images/ai/cseresznye.png" },
+  { keys: ["levendula", "lavender"], path: "/images/ai/levendula.png" },
+  { keys: ["dinnye", "watermelon", "melon"], path: "/images/ai/dinnye.png" },
+  { keys: ["menta", "mint"], path: "/images/ai/menta.png" },
+];
+
+export function getRecipeImage(recipe: Recipe): string {
+  const combined = (recipe.title + " " + recipe.keywords.join(" ")).toLowerCase();
+  for (const entry of AI_IMAGES) {
+    if (entry.keys.some((k) => combined.includes(k))) return entry.path;
+  }
+  return recipe.image;
+}
+
 export function getFlavorInfo(recipe: Recipe): FlavorInfo {
   const combined = (recipe.title + " " + recipe.keywords.join(" ")).toLowerCase();
 

@@ -318,6 +318,126 @@ uri = "file://artifacts/fagyi/public/images/recipe-45.png"
 type = "image"
 title = "generated_image"
 
+[[generated]]
+id = "fpM148AaX6z3v0ipTy8Bu"
+uri = "file://artifacts/fagyi/public/images/ai/eper.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "IF48sGPRPyaXRkhZET6RJ"
+uri = "file://artifacts/fagyi/public/images/ai/csoki.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "CQvvxfI9u-F-0UwJX1EHW"
+uri = "file://artifacts/fagyi/public/images/ai/vanilia.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "zTnx_sPB5myBglJCERL6z"
+uri = "file://artifacts/fagyi/public/images/ai/pisztacia.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "gIBazQM17W63DGnDnpXf0"
+uri = "file://artifacts/fagyi/public/images/ai/mango.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "kRoOc8CxrQgvZrEZ4ELPF"
+uri = "file://artifacts/fagyi/public/images/ai/citrom.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "y80laHWS4buGlTmWnieAq"
+uri = "file://artifacts/fagyi/public/images/ai/kokusz.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "WhdITkoqMWYj38zCuiU_7"
+uri = "file://artifacts/fagyi/public/images/ai/mogyoro.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "RBDXM7YxmkcA48no6dFNy"
+uri = "file://artifacts/fagyi/public/images/ai/kave.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "0H7SJ-nMMGTXAWVCfENQ6"
+uri = "file://artifacts/fagyi/public/images/ai/matcha.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "Yhnq8EGwj_S3OYcE_bu4h"
+uri = "file://artifacts/fagyi/public/images/ai/karamell.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "BhaZZ6CSQw1TK3N9SUnQY"
+uri = "file://artifacts/fagyi/public/images/ai/malna.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "KUETe-ehno93A18zcoHma"
+uri = "file://artifacts/fagyi/public/images/ai/afonya.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "o4CMzKxdp4K1D-zZ5xOZy"
+uri = "file://artifacts/fagyi/public/images/ai/oszibarack.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "GMYqVrfRbFh18nyB8tE45"
+uri = "file://artifacts/fagyi/public/images/ai/banan.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "vJOKIZsWeMULWDeo2MaWf"
+uri = "file://artifacts/fagyi/public/images/ai/cseresznye.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "uBuoNgkSMfWD7bGD04t_l"
+uri = "file://artifacts/fagyi/public/images/ai/tiramisu.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "-z7RQ7kHXmvjuJEy9P5QI"
+uri = "file://artifacts/fagyi/public/images/ai/levendula.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "dB6ydzACw1UHSbJDB_kic"
+uri = "file://artifacts/fagyi/public/images/ai/dinnye.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "0YJ_EWMH1Rtt0DlZAt66D"
+uri = "file://artifacts/fagyi/public/images/ai/menta.png"
+type = "image"
+title = "generated_image"
+
 [[outputs]]
 id = "ZphrtlTtMIWmmGKOdHA86"
 uri = "file://fagylalt-fagyi-com.zip"
