@@ -451,7 +451,7 @@ export default function Home() {
 
       {/* Featured Recipes */}
       <section className="py-24 bg-background relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
+        <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3" />
         <div className="container mx-auto px-4 relative z-10">
           <div className="flex justify-between items-end mb-12">
             <div>
@@ -463,48 +463,122 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {/* Row 1 */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-6">
             {recipes.slice(0, 3).map((recipe, i) => (
-              <motion.div 
+              <motion.div
                 key={recipe.id}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ delay: i * 0.1, duration: 0.6 }}
               >
-                <Card className="overflow-hidden border-0 shadow-lg group hover:shadow-xl transition-all duration-300 rounded-3xl bg-white">
-                  <div className="h-64 overflow-hidden relative">
-                    <img src={getRecipeImage(recipe)} alt={recipe.title} className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" />
-                    <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold text-primary">
-                      {recipe.difficulty}
+                <Link href={`/receptek/${recipe.slug}`} className="block h-full" data-testid={`btn-recipe-${recipe.id}`}>
+                  <Card className="overflow-hidden border-0 shadow-lg group hover:shadow-xl transition-all duration-300 rounded-3xl bg-white h-full cursor-pointer">
+                    <div className="h-64 overflow-hidden relative">
+                      <img src={getRecipeImage(recipe)} alt={recipe.title} className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" />
+                      <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold text-primary">
+                        {recipe.difficulty}
+                      </div>
+                      {recipe.hasVideo && (
+                        <div className="absolute top-4 left-4 bg-black/60 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold text-white flex items-center gap-1">
+                          <Play className="w-3 h-3 fill-white" /> Videós
+                        </div>
+                      )}
                     </div>
-                  </div>
-                  <CardContent className="p-6">
-                    <h3 className="text-xl font-bold font-serif mb-2 group-hover:text-primary transition-colors">{recipe.title}</h3>
-                    <div className="flex items-center text-muted-foreground text-sm mb-6">
-                      <Clock className="w-4 h-4 mr-1" /> {recipe.time} elkészítés
-                    </div>
-                    <Button variant="outline" className="w-full rounded-full border-primary/20 text-primary hover:bg-primary hover:text-white" data-testid={`btn-recipe-${recipe.id}`}>
-                      Mutasd a receptet
-                    </Button>
-                  </CardContent>
-                </Card>
+                    <CardContent className="p-6">
+                      <h3 className="text-xl font-bold font-serif mb-2 group-hover:text-primary transition-colors">{recipe.title}</h3>
+                      <div className="flex items-center text-muted-foreground text-sm mb-6">
+                        <Clock className="w-4 h-4 mr-1" /> {recipe.time} elkészítés
+                      </div>
+                      <div className="w-full rounded-full border border-primary/20 text-primary group-hover:bg-primary group-hover:text-white transition-colors py-2 text-sm font-medium text-center">
+                        Mutasd a receptet
+                      </div>
+                    </CardContent>
+                  </Card>
+                </Link>
               </motion.div>
             ))}
           </div>
-          
-          <div className="mt-8 text-center md:hidden">
+
+          {/* Ad between rows */}
+          <div className="my-6">
+            <AdZone type="leaderboard" />
+          </div>
+
+          {/* Row 2 */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-6">
+            {recipes.slice(3, 6).map((recipe, i) => (
+              <motion.div
+                key={recipe.id}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ delay: i * 0.1, duration: 0.6 }}
+              >
+                <Link href={`/receptek/${recipe.slug}`} className="block h-full" data-testid={`btn-recipe-${recipe.id}`}>
+                  <Card className="overflow-hidden border-0 shadow-lg group hover:shadow-xl transition-all duration-300 rounded-3xl bg-white h-full cursor-pointer">
+                    <div className="h-64 overflow-hidden relative">
+                      <img src={getRecipeImage(recipe)} alt={recipe.title} className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" />
+                      <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold text-primary">
+                        {recipe.difficulty}
+                      </div>
+                      {recipe.hasVideo && (
+                        <div className="absolute top-4 left-4 bg-black/60 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold text-white flex items-center gap-1">
+                          <Play className="w-3 h-3 fill-white" /> Videós
+                        </div>
+                      )}
+                    </div>
+                    <CardContent className="p-6">
+                      <h3 className="text-xl font-bold font-serif mb-2 group-hover:text-primary transition-colors">{recipe.title}</h3>
+                      <div className="flex items-center text-muted-foreground text-sm mb-6">
+                        <Clock className="w-4 h-4 mr-1" /> {recipe.time} elkészítés
+                      </div>
+                      <div className="w-full rounded-full border border-primary/20 text-primary group-hover:bg-primary group-hover:text-white transition-colors py-2 text-sm font-medium text-center">
+                        Mutasd a receptet
+                      </div>
+                    </CardContent>
+                  </Card>
+                </Link>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="mt-10 text-center">
             <Link href="/receptek">
-              <Button className="rounded-full px-8 bg-primary">Összes recept</Button>
+              <Button className="rounded-full px-10 bg-primary text-white font-bold shadow-lg hover:bg-primary/90">
+                Összes recept megtekintése <ChevronRight className="ml-1 w-4 h-4" />
+              </Button>
             </Link>
           </div>
         </div>
       </section>
 
-      {/* Ad Zone 1 */}
-      <section className="bg-muted/30 py-8">
-        <div className="container mx-auto px-4">
+      {/* Ad Zone + Sponsor row */}
+      <section className="bg-muted/30 py-10">
+        <div className="container mx-auto px-4 space-y-6">
           <AdZone type="leaderboard" />
+
+          {/* Sponsor block */}
+          <div className="rounded-2xl border border-border bg-white p-6 flex flex-col md:flex-row items-center gap-6 shadow-sm">
+            <div className="flex-shrink-0 w-20 h-20 rounded-xl bg-gradient-to-br from-primary/10 to-accent/10 flex items-center justify-center text-4xl">
+              🍦
+            </div>
+            <div className="flex-1 text-center md:text-left">
+              <p className="text-xs uppercase tracking-widest text-muted-foreground font-semibold mb-1">Kiemelt szponzorunk</p>
+              <h3 className="text-xl font-serif font-bold text-foreground mb-1">Az Ön cégének neve itt jelenhet meg</h3>
+              <p className="text-sm text-muted-foreground">
+                Érjen el havonta <span className="font-bold text-primary">50 000+</span> fagylaltrajongót! Szponzori és hirdetési lehetőségekért írjon nekünk.
+              </p>
+            </div>
+            <div className="flex-shrink-0">
+              <Link href="/kontakt">
+                <Button variant="outline" className="rounded-full border-primary text-primary hover:bg-primary hover:text-white font-bold px-6">
+                  Szponzorálok!
+                </Button>
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 
