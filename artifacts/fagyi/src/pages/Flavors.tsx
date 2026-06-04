@@ -2,104 +2,164 @@ import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { SEOHead } from "@/components/shared/SEOHead";
 import { AdZone } from "@/components/shared/AdZone";
-import { Button } from "@/components/ui/button";
+import { ArrowRight } from "lucide-react";
 
 const flavors = [
   {
-    name: "Vanília", color: "bg-amber-50 border-amber-200", emoji: "🍦",
+    name: "Vanília",
+    emoji: "🍦",
+    image: "/images/ai/flavor-vanilia.png",
+    searchQuery: "vanília",
     description: "A fagylalt anyja. Bourbon vanília, crème brûlée, vajas karamell jegyek.",
     pairings: ["Csokoládé szósz", "Friss eper", "Pirított mogyoró"],
-    slug: "vanilia", origin: "Mexikó",
-    keywords: "vaníliás fagylalt, vanília fagyi, házi vanília fagylalt",
+    slug: "vanilia",
+    origin: "Mexikó",
     seasonality: "Egész évben",
+    accentColor: "from-amber-400/80 to-yellow-600/80",
+    badgeColor: "bg-amber-100 text-amber-800",
   },
   {
-    name: "Csokoládé", color: "bg-amber-900/10 border-amber-900/20", emoji: "🍫",
+    name: "Csokoládé",
+    emoji: "🍫",
+    image: "/images/ai/flavor-csokolade.png",
+    searchQuery: "csokoládé",
     description: "Belga étcsokoládétól a fehér csokiig — a csokoládé minden formában csodálatos.",
     pairings: ["Pirított mandula", "Málna", "Sós karamell"],
-    slug: "csokolade", origin: "Mexikó / Belgium",
-    keywords: "csokis fagylalt, csokoládé fagyi, belga csokoládé",
+    slug: "csokolade",
+    origin: "Mexikó / Belgium",
     seasonality: "Egész évben",
+    accentColor: "from-amber-900/80 to-stone-800/80",
+    badgeColor: "bg-amber-100 text-amber-900",
   },
   {
-    name: "Eper", color: "bg-red-50 border-red-200", emoji: "🍓",
+    name: "Eper",
+    emoji: "🍓",
+    image: "/images/ai/flavor-eper.png",
+    searchQuery: "eper",
     description: "Édes, savas és friss. Nyáron leszedett friss eperből a legjobb.",
     pairings: ["Fehér csokoládé", "Tejszínhab", "Bazsalikom"],
-    slug: "eper", origin: "Magyarország",
-    keywords: "epres fagylalt, eper fagyi, epersorbet",
+    slug: "eper",
+    origin: "Magyarország",
     seasonality: "Május – Augusztus",
+    accentColor: "from-rose-500/80 to-red-700/80",
+    badgeColor: "bg-red-100 text-red-800",
   },
   {
-    name: "Pisztácia", color: "bg-green-50 border-green-200", emoji: "🌿",
+    name: "Pisztácia",
+    emoji: "🌿",
+    image: "/images/ai/flavor-pisztacia.png",
+    searchQuery: "pisztácia",
     description: "Szicíliai módra — valódi Bronte-pisztáciával. Sós, diós és zseniálisan zöld.",
     pairings: ["Rózsa", "Fehér csokoládé", "Sáfrány"],
-    slug: "pisztacia", origin: "Szicília, Olaszország",
-    keywords: "pisztáciás fagylalt, pisztácia gelato, olasz pisztácia fagyi",
+    slug: "pisztacia",
+    origin: "Szicília, Olaszország",
     seasonality: "Egész évben",
+    accentColor: "from-green-600/80 to-emerald-800/80",
+    badgeColor: "bg-green-100 text-green-800",
   },
   {
-    name: "Citrom", color: "bg-yellow-50 border-yellow-200", emoji: "🍋",
+    name: "Citrom",
+    emoji: "🍋",
+    image: "/images/ai/flavor-citrom.png",
+    searchQuery: "citrom",
     description: "Intenzíven savas, frissítő szicíliai granita vagy krémes lemon curd fagylalt.",
     pairings: ["Levendula", "Menta", "Mézeskalács"],
-    slug: "citrom", origin: "Szicília",
-    keywords: "citromos fagylalt, citrom sorbet, citrom granita recept",
+    slug: "citrom",
+    origin: "Szicília",
     seasonality: "Egész évben",
+    accentColor: "from-yellow-400/80 to-lime-600/80",
+    badgeColor: "bg-yellow-100 text-yellow-800",
   },
   {
-    name: "Málna", color: "bg-pink-50 border-pink-200", emoji: "🫐",
+    name: "Málna",
+    emoji: "🫐",
+    image: "/images/ai/flavor-malna.png",
+    searchQuery: "málna",
     description: "Savas, élénkpiros, antioxidáns-bomba. Friss vagy mélyhűtött, mindig kiváló.",
     pairings: ["Fehér csokoládé", "Rózsa", "Menta"],
-    slug: "malna", origin: "Magyarország",
-    keywords: "málnás fagylalt, málna sorbet, málna fagyi recept",
+    slug: "malna",
+    origin: "Magyarország",
     seasonality: "Június – Szeptember",
+    accentColor: "from-fuchsia-500/80 to-rose-700/80",
+    badgeColor: "bg-pink-100 text-pink-800",
   },
   {
-    name: "Karamell", color: "bg-orange-50 border-orange-200", emoji: "🍬",
+    name: "Karamell",
+    emoji: "🍬",
+    image: "/images/ai/flavor-karamell.png",
+    searchQuery: "karamell",
     description: "Sós karamell, barna cukros karamell vagy égett karamell — mindegyik isteni.",
     pairings: ["Sós mogyoró", "Vajaskeksz", "Vanília"],
-    slug: "karamell", origin: "Franciaország / Bretagne",
-    keywords: "karamell fagylalt, sós karamell fagyi, karamelles recept",
+    slug: "karamell",
+    origin: "Franciaország / Bretagne",
     seasonality: "Egész évben",
+    accentColor: "from-orange-500/80 to-amber-700/80",
+    badgeColor: "bg-orange-100 text-orange-800",
   },
   {
-    name: "Kókusz", color: "bg-cyan-50 border-cyan-200", emoji: "🥥",
+    name: "Kókusz",
+    emoji: "🥥",
+    image: "/images/ai/flavor-kokusz.png",
+    searchQuery: "kókusz",
     description: "Trópusi álom — vegánok és tejérzékenyek első választása. Gazdag és krémes.",
     pairings: ["Mangó", "Lime", "Passiógyümölcs"],
-    slug: "kokusz", origin: "Délkelet-Ázsia / Karibi",
-    keywords: "kókuszos fagylalt, kókusz fagyi, vegán kókusz fagylalt recept",
+    slug: "kokusz",
+    origin: "Délkelet-Ázsia / Karibi",
     seasonality: "Egész évben",
+    accentColor: "from-cyan-400/80 to-sky-600/80",
+    badgeColor: "bg-cyan-100 text-cyan-800",
   },
   {
-    name: "Mangó", color: "bg-orange-50 border-orange-200", emoji: "🥭",
+    name: "Mangó",
+    emoji: "🥭",
+    image: "/images/ai/flavor-mango.png",
+    searchQuery: "mangó",
     description: "Alfonsó mangóból a legjobb. Édes, selymes és tropikusan frissítő.",
     pairings: ["Kókusz", "Lime", "Chili"],
-    slug: "mango", origin: "India / Mexikó",
-    keywords: "mangós fagylalt, mangó sorbet, mangó fagyi recept",
+    slug: "mango",
+    origin: "India / Mexikó",
     seasonality: "Egész évben",
+    accentColor: "from-orange-400/80 to-yellow-600/80",
+    badgeColor: "bg-orange-100 text-orange-800",
   },
   {
-    name: "Tiramisu", color: "bg-stone-50 border-stone-200", emoji: "☕",
+    name: "Tiramisu",
+    emoji: "☕",
+    image: "/images/ai/flavor-tiramisu.png",
+    searchQuery: "tiramisu",
     description: "Mascarpone, erős kávé, Kahlúa és savoiardi — az olasz desszert jeges változata.",
     pairings: ["Kakaó", "Amaretto", "Dió"],
-    slug: "tiramisu", origin: "Treviso, Olaszország",
-    keywords: "tiramisu fagylalt, kávés fagyi, mascarpone fagylalt recept",
+    slug: "tiramisu",
+    origin: "Treviso, Olaszország",
     seasonality: "Egész évben",
+    accentColor: "from-stone-600/80 to-amber-900/80",
+    badgeColor: "bg-stone-100 text-stone-800",
   },
   {
-    name: "Matcha", color: "bg-emerald-50 border-emerald-200", emoji: "🍵",
+    name: "Matcha",
+    emoji: "🍵",
+    image: "/images/ai/flavor-matcha.png",
+    searchQuery: "matcha",
     description: "Japán ceremonial matcha — keserű-édes, intenzíven zöld és tele egészséges anyagokkal.",
     pairings: ["Fehér csokoládé", "Málna", "Szezám"],
-    slug: "matcha", origin: "Japán",
-    keywords: "matcha fagylalt, zöldtea fagyi, matcha gelato recept",
+    slug: "matcha",
+    origin: "Japán",
     seasonality: "Egész évben",
+    accentColor: "from-emerald-500/80 to-green-800/80",
+    badgeColor: "bg-emerald-100 text-emerald-800",
   },
   {
-    name: "Levendula", color: "bg-purple-50 border-purple-200", emoji: "💜",
+    name: "Levendula",
+    emoji: "💜",
+    image: "/images/ai/flavor-levendula.png",
+    searchQuery: "levendula",
     description: "Provence-i levendulával — virágos, enyhe és kielégítően elegáns.",
     pairings: ["Méz", "Citrom", "Eper"],
-    slug: "levendula", origin: "Provence, Franciaország",
-    keywords: "levendulás fagylalt, levendula fagyi, provence fagylalt recept",
+    slug: "levendula",
+    origin: "Provence, Franciaország",
     seasonality: "Június – Augusztus",
+    accentColor: "from-violet-500/80 to-purple-800/80",
+    badgeColor: "bg-purple-100 text-purple-800",
   },
 ];
 
@@ -147,7 +207,7 @@ export default function Flavors() {
               transition={{ delay: 0.1 }}
               className="text-lg text-muted-foreground max-w-2xl mx-auto"
             >
-              Ismerd meg a legkedveltebb fagylalt ízeket — eredetüktől az ideális párosításokig. Minden ízhez megtalálod a legjobb receptünket is.
+              Ismerd meg a legkedveltebb fagylalt ízeket — eredetüktől az ideális párosításokig. Kattints egy ízre, hogy megtaláld a hozzá tartozó recepteket!
             </motion.p>
           </div>
         </div>
@@ -163,35 +223,70 @@ export default function Flavors() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ delay: i * 0.04 }}
-                className={`rounded-3xl border-2 p-6 ${flavor.color} hover:shadow-xl transition-all duration-300`}
                 data-testid={`flavor-card-${flavor.slug}`}
               >
-                <div className="text-5xl mb-4" aria-hidden="true">{flavor.emoji}</div>
-                <div className="flex items-start justify-between mb-3">
-                  <h2 className="text-2xl font-serif font-bold">{flavor.name}</h2>
-                  <span className="text-xs text-muted-foreground bg-white/60 px-2 py-1 rounded-full">{flavor.origin}</span>
-                </div>
-                <p className="text-muted-foreground mb-4 leading-relaxed">{flavor.description}</p>
+                <Link
+                  href={`/receptek?q=${encodeURIComponent(flavor.searchQuery)}`}
+                  className="block rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 group cursor-pointer"
+                  aria-label={`${flavor.name} ízű fagylalt receptek megtekintése`}
+                >
+                  {/* Image header */}
+                  <div className="relative h-52 overflow-hidden">
+                    <img
+                      src={flavor.image}
+                      alt={`${flavor.name} fagylalt gombóc a főbb alapanyaggal`}
+                      className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
+                      loading="lazy"
+                      width={600}
+                      height={400}
+                    />
+                    {/* Dark gradient overlay */}
+                    <div className={`absolute inset-0 bg-gradient-to-t ${flavor.accentColor} opacity-50 group-hover:opacity-40 transition-opacity duration-500`} />
 
-                <div className="mb-4">
-                  <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground mb-2">Legjobb párosítások</p>
-                  <div className="flex flex-wrap gap-2">
-                    {flavor.pairings.map((p) => (
-                      <span key={p} className="text-xs bg-white/70 px-2 py-1 rounded-full">{p}</span>
-                    ))}
+                    {/* Big emoji icon — top left */}
+                    <div className="absolute top-4 left-4 text-4xl drop-shadow-lg select-none group-hover:scale-110 transition-transform duration-300">
+                      {flavor.emoji}
+                    </div>
+
+                    {/* Origin badge — top right */}
+                    <span className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm text-xs font-semibold px-2.5 py-1 rounded-full text-muted-foreground shadow-sm">
+                      {flavor.origin}
+                    </span>
+
+                    {/* Name overlay at bottom */}
+                    <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/70 to-transparent">
+                      <h2 className="text-white text-2xl font-serif font-bold drop-shadow">{flavor.name}</h2>
+                      <p className="text-white/70 text-xs mt-0.5">{flavor.seasonality}</p>
+                    </div>
                   </div>
-                </div>
 
-                <div className="flex items-center justify-between">
-                  <span className="text-xs text-muted-foreground">
-                    Szezon: <strong>{flavor.seasonality}</strong>
-                  </span>
-                  <Link href={`/receptek?kategoria=${encodeURIComponent(flavor.name)}`}>
-                    <Button size="sm" variant="outline" className="rounded-full text-xs" data-testid={`btn-flavor-recipes-${flavor.slug}`}>
-                      Receptek
-                    </Button>
-                  </Link>
-                </div>
+                  {/* Card body */}
+                  <div className="bg-white p-5">
+                    <p className="text-muted-foreground text-sm leading-relaxed mb-4">
+                      {flavor.description}
+                    </p>
+
+                    <div className="mb-4">
+                      <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground mb-2">Legjobb párosítások</p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {flavor.pairings.map((p) => (
+                          <span key={p} className={`text-xs px-2.5 py-1 rounded-full font-medium ${flavor.badgeColor}`}>
+                            {p}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between pt-3 border-t border-border">
+                      <span className="text-xs text-muted-foreground font-medium">
+                        Receptek megtekintése
+                      </span>
+                      <span className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary transition-colors duration-300">
+                        <ArrowRight className="w-4 h-4 text-primary group-hover:text-white transition-colors duration-300" />
+                      </span>
+                    </div>
+                  </div>
+                </Link>
               </motion.article>
             ))}
           </div>

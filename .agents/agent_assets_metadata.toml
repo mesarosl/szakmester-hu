@@ -438,6 +438,78 @@ uri = "file://artifacts/fagyi/public/images/ai/menta.png"
 type = "image"
 title = "generated_image"
 
+[[generated]]
+id = "uhy6_Kj7iDgb89-AOcXl0"
+uri = "file://artifacts/fagyi/public/images/ai/flavor-vanilia.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "sy9cqVILirPtoqg0guGw9"
+uri = "file://artifacts/fagyi/public/images/ai/flavor-csokolade.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "pQ2GTh9eVVvKJNlCUg-us"
+uri = "file://artifacts/fagyi/public/images/ai/flavor-eper.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "1kHdJ_oq-naNk9kqTmcv4"
+uri = "file://artifacts/fagyi/public/images/ai/flavor-pisztacia.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "fqeTUnsXZhUPAbk2xf_Yn"
+uri = "file://artifacts/fagyi/public/images/ai/flavor-citrom.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "g9u-1XyUu4wEJicFH3wKE"
+uri = "file://artifacts/fagyi/public/images/ai/flavor-malna.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "2GaQmH8AR63gvc6DWLnVz"
+uri = "file://artifacts/fagyi/public/images/ai/flavor-karamell.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "XTVoYtqmjKpmtQu8tQ23T"
+uri = "file://artifacts/fagyi/public/images/ai/flavor-kokusz.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "-U8NJMidfw8tkKy9I19gH"
+uri = "file://artifacts/fagyi/public/images/ai/flavor-mango.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "3IDJoFnQpUJ3JFG_i6chk"
+uri = "file://artifacts/fagyi/public/images/ai/flavor-tiramisu.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "H4dAGdYyBrJRKhuL8jxK3"
+uri = "file://artifacts/fagyi/public/images/ai/flavor-matcha.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "YGOZ9E7Q-j67sVZ_QYM8v"
+uri = "file://artifacts/fagyi/public/images/ai/flavor-levendula.png"
+type = "image"
+title = "generated_image"
+
 [[outputs]]
 id = "ZphrtlTtMIWmmGKOdHA86"
 uri = "file://fagylalt-fagyi-com.zip"
