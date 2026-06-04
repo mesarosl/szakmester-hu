@@ -83,6 +83,7 @@ export default function RecipeDetail() {
         onClose={() => setVideoOpen(false)}
         title={recipe.title}
         flavor={flavor}
+        imageUrl={recipe.image}
       />
 
       <div className="min-h-screen pt-20 pb-24 bg-background">

@@ -112,6 +112,7 @@ export default function Recipes() {
           onClose={() => setVideoRecipe(null)}
           title={videoRecipe.title}
           flavor={getFlavorInfo(videoRecipe)}
+          imageUrl={videoRecipe.image}
         />
       )}
 
