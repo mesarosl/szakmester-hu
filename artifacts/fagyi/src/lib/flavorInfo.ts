@@ -163,7 +163,17 @@ const ALL_RECIPE_IMAGES: string[] = [
   `${BASE}/tiramisu_jegkrem_olasz_klasszikus_fagylalt_hideg_desszert_fagyi.com.png`,
   `${BASE}/tiramisuiz_fagylalt_jegkrem_olasz_hideg_desszert_fagyi.com.png`,
   `${BASE}/matchaiz_fagylalt_jegkrem_japan_zoldtea_hideg_desszert_fagyi.com.png`,
-  `${BASE}/mangoiz_fagylalt_jegkrem_tropikus_hideg_desszert_fagyi.com.png`,
+  // Kids / Gyerekeknek images
+  `${BASE}/szivarvanypalcika_gyerekjegkrem_szines_nyaloka_gyerek_fagyi.com.png`,
+  `${BASE}/unikornisfagyi_gyerekjegkrem_unikornis_szines_gyerek_fagyi.com.png`,
+  `${BASE}/cukorfatyfagyi_gyerekjegkrem_kek_cukorka_gyerek_fagyi.com.png`,
+  `${BASE}/mackospalcika_gyerekjegkrem_macko_csoki_gyerek_fagyi.com.png`,
+  `${BASE}/limescsorbet_gyerekjegkrem_lime_szines_topping_gyerek_fagyi.com.png`,
+  `${BASE}/dinnyepalcika_gyerekjegkrem_gordinnye_palcika_gyerek_fagyi.com.png`,
+  `${BASE}/jegkremszendvics_gyerekjegkrem_szines_keksz_gyerek_fagyi.com.png`,
+  `${BASE}/mosolygoseper_gyerekjegkrem_arculatos_eper_gyerek_fagyi.com.png`,
+  `${BASE}/ragerifagyi_gyerekjegkrem_ragcsalos_szines_gyerek_fagyi.com.png`,
+  `${BASE}/minipohar_gyerekjegkrem_mini_poharak_szines_gyerek_fagyi.com.png`,
 ];
 
 // Each keyword group has a pool of images; recipe.id % pool.length picks the variant.
@@ -475,8 +485,221 @@ const KEYWORD_POOLS: Array<{ keys: string[]; paths: string[] }> = [
   ]},
 ];
 
+// Category-first image pools — checked BEFORE keyword matching.
+// Each category gets its own thematic images so the grid always looks varied.
+const CATEGORY_POOLS: Record<string, string[]> = {
+  "Gyerekeknek": [
+    `${BASE}/gyerek_fagylalt_jegkrem_szines_fun_hideg_desszert_fagyi.com.png`,
+    `${BASE}/szivarvanypalcika_gyerekjegkrem_szines_nyaloka_gyerek_fagyi.com.png`,
+    `${BASE}/unikornisfagyi_gyerekjegkrem_unikornis_szines_gyerek_fagyi.com.png`,
+    `${BASE}/cukorfatyfagyi_gyerekjegkrem_kek_cukorka_gyerek_fagyi.com.png`,
+    `${BASE}/mackospalcika_gyerekjegkrem_macko_csoki_gyerek_fagyi.com.png`,
+    `${BASE}/limescsorbet_gyerekjegkrem_lime_szines_topping_gyerek_fagyi.com.png`,
+    `${BASE}/dinnyepalcika_gyerekjegkrem_gordinnye_palcika_gyerek_fagyi.com.png`,
+    `${BASE}/jegkremszendvics_gyerekjegkrem_szines_keksz_gyerek_fagyi.com.png`,
+    `${BASE}/mosolygoseper_gyerekjegkrem_arculatos_eper_gyerek_fagyi.com.png`,
+    `${BASE}/ragerifagyi_gyerekjegkrem_ragcsalos_szines_gyerek_fagyi.com.png`,
+    `${BASE}/minipohar_gyerekjegkrem_mini_poharak_szines_gyerek_fagyi.com.png`,
+    `${BASE}/csokibananpalcika_fagyi_gyerekjegkrem_csokolade_banan_palcika_fagyi.com.png`,
+    `${BASE}/epresSzivfagyi_gyerekjegkrem_epersziv_gyerek_hideg_desszert_fagyi.com.png`,
+    `${BASE}/szivarvanyosfagyi_gyerekjegkrem_szivarvany_gyerek_hideg_desszert_fagyi.com.png`,
+  ],
+  "Gelato": [
+    `${BASE}/gelato_olaszfagylalt_jegkrem_hazikeszitesu_hideg_desszert_fagyi.com.png`,
+    `${BASE}/pisztaciagelato_olaszfagyi_jegkrempisztaciabol_gelato_fagyi.com.png`,
+    `${BASE}/stracciatellafagyi_olaszgelato_jegkremstracciatella_gelato_fagyi.com.png`,
+    `${BASE}/tiramisugelato_olaszfagyi_jegkremtiramisubol_gelato_fagyi.com.png`,
+    `${BASE}/espressogelato_olaszfagyi_jegkremespressobol_kavesgelato_fagyi.com.png`,
+    `${BASE}/mandulakremes_gelato_fagyi_olasz_jegkrem_mandula_gelato_fagyi.com.png`,
+    `${BASE}/pisztaciaFugegelato_fagyi_olasz_jegkrem_pisztacia_fuge_fagyi.com.png`,
+    `${BASE}/pisztaciaMezes_gorogfagyi_jegkrempisztaciabol_mez_gorog_fagyi.com.png`,
+    `${BASE}/pisztacia_jegkrem_pisztaciasfagylalt_olasz_hideg_desszert_fagyi.com.png`,
+    `${BASE}/pisztaciaiz_fagylalt_jegkrem_olasz_hideg_desszert_fagyi.com.png`,
+  ],
+  "Sorbet": [
+    `${BASE}/sorbet_gyumolcsfagylalt_jegkrem_huto_hideg_desszert_fagyi.com.png`,
+    `${BASE}/malnasfagyi_jegkremmalnabol_fagyi_hideg_desszert_fagyi.com.png`,
+    `${BASE}/citromosfagyi_jegkremcitrombol_sorbet_hideg_desszert_fagyi.com.png`,
+    `${BASE}/mangosfagyi_jegkremmangossorbet_fagyi_hideg_desszert_fagyi.com.png`,
+    `${BASE}/epresfagyi_jegkremeperbol_fagyi_hideg_desszert_fagyi.com.png`,
+    `${BASE}/feketeribizli_sorbet_fagyi_jegkremribizlibol_ribizli_sorbet_fagyi.com.png`,
+    `${BASE}/ananaszkokusz_sorbet_fagyi_jegkrem_ananasz_kokusz_tropikus_fagyi.com.png`,
+    `${BASE}/sargadinnyesorbet_fagyi_jegkremsargadinnyebol_sargadinnye_sorbet_fagyi.com.png`,
+    `${BASE}/vernancssorbet_fagyi_jegkremvernarancsbol_sorbet_hideg_desszert_fagyi.com.png`,
+    `${BASE}/bodzacitromos_fagyi_jegkrembodzabol_bodza_citrom_sorbet_fagyi.com.png`,
+    `${BASE}/hibiszkuszfagyi_jegkremhibiszkuszbol_sorbet_hideg_desszert_fagyi.com.png`,
+    `${BASE}/granatalmasfagyi_jegkremgranatalmabol_sorbet_hideg_desszert_fagyi.com.png`,
+    `${BASE}/chilimangos_sorbet_fagyi_jegkremmangobol_csipis_mango_sorbet_fagyi.com.png`,
+    `${BASE}/pezsgossorbet_fagyi_alkoholosjegkrem_pezsgoepersorbet_felnott_fagyi.com.png`,
+    `${BASE}/limoncellofagyi_alkoholossorbet_limoncello_olasz_hideg_fagyi.com.png`,
+  ],
+  "Parfé": [
+    `${BASE}/parfe_fagyasztottdesszert_jegkrem_elegans_hideg_fagyi.com.png`,
+    `${BASE}/csokoladeparfe_fagyi_jegkremcsokoladebol_parfe_hideg_desszert_fagyi.com.png`,
+    `${BASE}/malnas_rozsaparfe_fagyi_jegkremmalnabol_parfe_hideg_desszert_fagyi.com.png`,
+    `${BASE}/gesztenyesparfe_fagyi_jegkremgesztenyebol_parfe_hideg_desszert_fagyi.com.png`,
+    `${BASE}/tiramisuparfe_fagyi_jegkremtiramisubol_kave_parfe_fagyi.com.png`,
+    `${BASE}/citromosparfe_fagyi_jegkremcitrombol_parfe_hideg_desszert_fagyi.com.png`,
+  ],
+  "Granita": [
+    `${BASE}/granita_sziciliai_jegkrem_jeges_hideg_desszert_fagyi.com.png`,
+    `${BASE}/kavesgranita_fagyi_jegkremkavebol_sziciliai_granita_fagyi.com.png`,
+    `${BASE}/citromsbazsalikomgranita_fagyi_jegkrem_citrom_bazsalikom_granita_fagyi.com.png`,
+    `${BASE}/dinnyesgranita_fagyi_jegkremdinnyebol_granita_hideg_desszert_fagyi.com.png`,
+    `${BASE}/aperolgranita_fagyi_alkoholosgranita_aperol_olasz_hideg_fagyi.com.png`,
+  ],
+  "Gyümölcs": [
+    `${BASE}/gyumolcsfagylalt_friss_jegkrem_natur_hideg_desszert_fagyi.com.png`,
+    `${BASE}/epresfagyi_jegkremeperbol_fagyi_hideg_desszert_fagyi.com.png`,
+    `${BASE}/malnasfagyi_jegkremmalnabol_fagyi_hideg_desszert_fagyi.com.png`,
+    `${BASE}/mangosfagyi_jegkremmangossorbet_fagyi_hideg_desszert_fagyi.com.png`,
+    `${BASE}/barackos_fagyi_jegkrembarackbol_szilvabarack_hideg_desszert_fagyi.com.png`,
+    `${BASE}/afonyasfagyi_jegkremafonyabol_fagyi_hideg_desszert_fagyi.com.png`,
+    `${BASE}/cseresznyesfagyi_jegkremcseresznyebol_fagyi_hideg_desszert_fagyi.com.png`,
+    `${BASE}/banan_jegkrem_bananfagylalt_tropikas_hideg_desszert_fagyi.com.png`,
+    `${BASE}/passiogyumolcsfagyi_jegkrempassiobol_fagyi_hideg_desszert_fagyi.com.png`,
+    `${BASE}/pitayafagyi_sarkanygyumolcs_jegkrem_tropikus_hideg_desszert_fagyi.com.png`,
+    `${BASE}/dinnye_jegkrem_gorogdinnye_fagylalt_nyari_hideg_desszert_fagyi.com.png`,
+    `${BASE}/granatalmasfagyi_jegkremgranatalmabol_sorbet_hideg_desszert_fagyi.com.png`,
+    `${BASE}/licsirosafagyi_jegkremlichibol_licsi_tropikas_hideg_desszert_fagyi.com.png`,
+    `${BASE}/erdeigyumolcsfagyi_jegkrmerdeibogyo_begyos_hideg_desszert_fagyi.com.png`,
+    `${BASE}/szilvasfahejjasfagyi_jegkremszilvabol_szilva_fahej_hideg_desszert_fagyi.com.png`,
+  ],
+  "Vegán": [
+    `${BASE}/veganfagylalt_novenyialapu_jegkrem_egeszseg_hideg_desszert_fagyi.com.png`,
+    `${BASE}/kokuszertagyi_veganjegkrem_kokuszbol_vegan_hideg_desszert_fagyi.com.png`,
+    `${BASE}/avokadofagyi_veganjegkrem_avokadobol_vegan_hideg_desszert_fagyi.com.png`,
+    `${BASE}/bananicecream_veganjegkrem_bananbol_nicecream_hideg_desszert_fagyi.com.png`,
+    `${BASE}/acaifagyi_veganjegkrem_acaibol_superfood_hideg_desszert_fagyi.com.png`,
+    `${BASE}/kesudiofagyi_veganjegkrem_kesudiobol_vegan_hideg_desszert_fagyi.com.png`,
+    `${BASE}/mangosfagyi_jegkremmangossorbet_fagyi_hideg_desszert_fagyi.com.png`,
+    `${BASE}/sorbet_gyumolcsfagylalt_jegkrem_huto_hideg_desszert_fagyi.com.png`,
+  ],
+  "Cukormentes": [
+    `${BASE}/cukormentesfagylalt_jegkrem_eritrit_hideg_desszert_fagyi.com.png`,
+    `${BASE}/cukormentesepresfagyi_jegkremberitol_cukormentes_hideg_desszert_fagyi.com.png`,
+    `${BASE}/dietas_gorogjoghurt_fagyi_jegkremjoghurtbol_dietas_hideg_desszert_fagyi.com.png`,
+    `${BASE}/dietascitromos_joghurtfagyi_jegkremjoghurtbol_dietas_hideg_desszert_fagyi.com.png`,
+    `${BASE}/dietas_fagylalt_jegkrem_keves_kaloria_hideg_desszert_fagyi.com.png`,
+    `${BASE}/skyrtfagyi_izlandijegkrem_skyr_feherje_sport_hideg_desszert_fagyi.com.png`,
+  ],
+  "Diétás": [
+    `${BASE}/dietas_fagylalt_jegkrem_keves_kaloria_hideg_desszert_fagyi.com.png`,
+    `${BASE}/dietas_gorogjoghurt_fagyi_jegkremjoghurtbol_dietas_hideg_desszert_fagyi.com.png`,
+    `${BASE}/dietascitromos_joghurtfagyi_jegkremjoghurtbol_dietas_hideg_desszert_fagyi.com.png`,
+    `${BASE}/cukormentesfagylalt_jegkrem_eritrit_hideg_desszert_fagyi.com.png`,
+    `${BASE}/skyrtfagyi_izlandijegkrem_skyr_feherje_sport_hideg_desszert_fagyi.com.png`,
+    `${BASE}/zoldalmagyomberfagyi_jegkremalmagyomberbol_sorbet_hideg_desszert_fagyi.com.png`,
+  ],
+  "Keto": [
+    `${BASE}/keto_fagylalt_jegkrem_szenhidratmentes_hideg_desszert_fagyi.com.png`,
+    `${BASE}/ketocsokisfagyi_ketojegkrem_ketocsoki_szenhidratmentes_fagyi.com.png`,
+    `${BASE}/ketokremsajtosfagyi_ketojegkrem_szenhidratmentes_keto_desszert_fagyi.com.png`,
+    `${BASE}/ketomgyorovajas_fagyi_ketojegkrem_mogyorovaj_keto_fagyi.com.png`,
+  ],
+  "Cukorbeteg": [
+    `${BASE}/cukorbeteg_fagylalt_diabetikus_jegkrem_hideg_desszert_fagyi.com.png`,
+    `${BASE}/cukorbetegalmas_fagyi_diabetikus_jegkrem_almas_diabet_desszert_fagyi.com.png`,
+    `${BASE}/cukormentesfagylalt_jegkrem_eritrit_hideg_desszert_fagyi.com.png`,
+    `${BASE}/cukormentesepresfagyi_jegkremberitol_cukormentes_hideg_desszert_fagyi.com.png`,
+    `${BASE}/dietas_fagylalt_jegkrem_keves_kaloria_hideg_desszert_fagyi.com.png`,
+    `${BASE}/zoldalmagyomberfagyi_jegkremalmagyomberbol_sorbet_hideg_desszert_fagyi.com.png`,
+  ],
+  "Protein": [
+    `${BASE}/protein_fagylalt_feherjes_jegkrem_sport_hideg_desszert_fagyi.com.png`,
+    `${BASE}/proteincsokisfagyi_feherjesjegkrem_protein_csoki_sport_fagyi.com.png`,
+    `${BASE}/proteinvanilias_fagyi_feherjesjegkrem_protein_vanilia_sport_fagyi.com.png`,
+    `${BASE}/skyrtfagyi_izlandijegkrem_skyr_feherje_sport_hideg_desszert_fagyi.com.png`,
+  ],
+  "Tölcséres": [
+    `${BASE}/tolcseres_fagylalt_jegkrem_waffle_hideg_desszert_fagyi.com.png`,
+    `${BASE}/waffletolcser_fagyi_tolcsersjegkrem_waffle_fagylalt_tolcser_fagyi.com.png`,
+    `${BASE}/aranytolcser_fagyi_luxus_jegkrem_arany_csillogo_tolcser_fagyi.com.png`,
+    `${BASE}/feketetolcser_fagyi_szenes_jegkrem_kulonleges_tolcser_fagyi.com.png`,
+    `${BASE}/pisztaciagelato_olaszfagyi_jegkrempisztaciabol_gelato_fagyi.com.png`,
+    `${BASE}/vaniliasfagyi_jegkremvaniliabol_fagyi_hideg_desszert_fagyi.com.png`,
+    `${BASE}/csokoladefagyi_jegkremcsokoladebol_fagyi_hideg_desszert_fagyi.com.png`,
+    `${BASE}/klasszikus_fagylalt_jegkrem_hazikeszitesu_hideg_desszert_fagyi.com.png`,
+  ],
+  "Sundae": [
+    `${BASE}/sundae_fagylalt_jegkrem_ontettel_hideg_desszert_fagyi.com.png`,
+    `${BASE}/hotfudgesundae_fagyi_jegkrem_melegcsoki_sundae_hideg_desszert_fagyi.com.png`,
+    `${BASE}/bananasplit_fagyi_jegkrem_banan_sundae_hideg_desszert_fagyi.com.png`,
+    `${BASE}/oreosundae_fagyi_jegkrem_oreo_keksz_sundae_hideg_desszert_fagyi.com.png`,
+    `${BASE}/karamellaspekan_fagyi_jegkrem_karamell_pekan_sundae_fagyi.com.png`,
+  ],
+  "Prémium": [
+    `${BASE}/premium_fagylalt_luxusjegkrem_gurme_hideg_desszert_fagyi.com.png`,
+    `${BASE}/safranyfagyi_premiumjegkrem_safranyszal_perzsa_luxus_fagyi.com.png`,
+    `${BASE}/szarvasgombasfagyi_premiumjegkrem_szarvasgomba_luxus_desszert_fagyi.com.png`,
+    `${BASE}/valrhonafagyi_premiumjegkrem_valrhonacsokolade_luxus_fagyi.com.png`,
+    `${BASE}/aranytolcser_fagyi_luxus_jegkrem_arany_csillogo_tolcser_fagyi.com.png`,
+    `${BASE}/pekandios_karamellfagyi_jegkrempekanbol_pekan_karamell_fagyi.com.png`,
+    `${BASE}/diosmezespralinas_fagyi_jegkremDiobol_mez_dio_praline_fagyi.com.png`,
+    `${BASE}/ricottamezes_narancs_fagyi_jegkremricottabol_narancs_fagyi.com.png`,
+  ],
+  "Alkoholos": [
+    `${BASE}/alkoholos_fagylalt_jegkrem_felnott_hideg_desszert_fagyi.com.png`,
+    `${BASE}/whiskysfagyi_alkoholosjegkrem_whiskykaramell_felnott_desszert_fagyi.com.png`,
+    `${BASE}/pezsgossorbet_fagyi_alkoholosjegkrem_pezsgoepersorbet_felnott_fagyi.com.png`,
+    `${BASE}/limoncellofagyi_alkoholossorbet_limoncello_olasz_hideg_fagyi.com.png`,
+    `${BASE}/rumosfagyi_alkoholosjegkrem_rum_tropikus_hideg_desszert_fagyi.com.png`,
+    `${BASE}/aperolgranita_fagyi_alkoholosgranita_aperol_olasz_hideg_fagyi.com.png`,
+    `${BASE}/meggyesamarettofagyi_jegkremmeggybol_meggy_amaretto_fagyi.com.png`,
+    `${BASE}/tokajikortesfagyi_boros_jegkrem_tokaji_korte_bor_fagyi.com.png`,
+  ],
+  "Különleges": [
+    `${BASE}/kulonleges_fagylalt_jegkrem_egzotikus_hideg_desszert_fagyi.com.png`,
+    `${BASE}/feketefagyi_aktivszenes_jegkrem_kulonleges_fekete_desszert_fagyi.com.png`,
+    `${BASE}/fekete_szezamfagyi_japanjegkrem_szezam_japan_hideg_desszert_fagyi.com.png`,
+    `${BASE}/ubefagyi_lilajegkrem_ubeyam_kulonleges_hideg_desszert_fagyi.com.png`,
+    `${BASE}/spirulinafagyi_kekjegkrem_spirulina_kulonleges_kek_desszert_fagyi.com.png`,
+    `${BASE}/kurkumasfagyi_aranyjegkrem_kurkuma_superfood_hideg_desszert_fagyi.com.png`,
+    `${BASE}/mochifagyi_japanjegkrem_mochi_japan_hideg_desszert_fagyi.com.png`,
+    `${BASE}/misosfagyi_japankaramell_jegkremmiso_japan_hideg_desszert_fagyi.com.png`,
+    `${BASE}/pitayafagyi_sarkanygyumolcs_jegkrem_tropikus_hideg_desszert_fagyi.com.png`,
+    `${BASE}/hibiszkuszfagyi_jegkremhibiszkuszbol_sorbet_hideg_desszert_fagyi.com.png`,
+    `${BASE}/licsirosafagyi_jegkremlichibol_licsi_tropikas_hideg_desszert_fagyi.com.png`,
+    `${BASE}/rozsasfagyi_jegkremrozsabol_rozsavizkardamon_hideg_desszert_fagyi.com.png`,
+    `${BASE}/levendulasmezisfagyi_jegkremlevendulabol_levendula_hideg_desszert_fagyi.com.png`,
+    `${BASE}/narancsviragos_mezesfagyi_jegkremnarancsviragsbol_mez_fagyi.com.png`,
+    `${BASE}/matchafagyi_zoldteajegkrem_matcha_japan_hideg_desszert_fagyi.com.png`,
+    `${BASE}/szarvasgombasfagyi_premiumjegkrem_szarvasgomba_luxus_desszert_fagyi.com.png`,
+    `${BASE}/fugesbalzsamos_fagyi_jegkremfugebol_fuge_balzsam_fagyi.com.png`,
+    `${BASE}/ricottamezes_narancs_fagyi_jegkremricottabol_narancs_fagyi.com.png`,
+  ],
+  "Klasszikus Fagylalt": [
+    `${BASE}/klasszikus_fagylalt_jegkrem_hazikeszitesu_hideg_desszert_fagyi.com.png`,
+    `${BASE}/vaniliasfagyi_jegkremvaniliabol_fagyi_hideg_desszert_fagyi.com.png`,
+    `${BASE}/vanilia_jegkrem_vaniliasfagylalt_bourbon_hideg_desszert_fagyi.com.png`,
+    `${BASE}/csokoladefagyi_jegkremcsokoladebol_fagyi_hideg_desszert_fagyi.com.png`,
+    `${BASE}/csokolade_jegkrem_csokifagylalt_etcsokolade_hideg_desszert_fagyi.com.png`,
+    `${BASE}/karamellesfagyi_jegkremkaramellebol_fagyi_hideg_desszert_fagyi.com.png`,
+    `${BASE}/karamell_jegkrem_karamellfagylalt_sosskaramell_hideg_desszert_fagyi.com.png`,
+    `${BASE}/mentascsokisfagyi_jegkremmentabol_fagyi_hideg_desszert_fagyi.com.png`,
+    `${BASE}/menta_jegkrem_mentasfagylalt_frissito_hideg_desszert_fagyi.com.png`,
+    `${BASE}/mogyorosfagyi_jegkremmogyorobol_fagyi_hideg_desszert_fagyi.com.png`,
+    `${BASE}/mogyoro_jegkrem_mogyorosfagylalt_olasz_hideg_desszert_fagyi.com.png`,
+    `${BASE}/kekszeskremfagyi_jegkremkekszebol_fagyi_hideg_desszert_fagyi.com.png`,
+    `${BASE}/fahejjasfagyi_jegkremfahejbol_fagyi_hideg_desszert_fagyi.com.png`,
+    `${BASE}/soskaramellfagyi_jegkremsooskaramellebol_salted_caramel_desszert_fagyi.com.png`,
+    `${BASE}/toffeefagyi_vajkaramell_jegkremtoffeebol_fagyi_hideg_desszert_fagyi.com.png`,
+    `${BASE}/barnavajasfagyi_jegkrembarnavajabol_fagyi_hideg_desszert_fagyi.com.png`,
+    `${BASE}/kaves_jegkrem_kavesfagylalt_espresso_hideg_desszert_fagyi.com.png`,
+    `${BASE}/kavesfagyi_espresso_jegkremkavebol_fagyi_hideg_desszert_fagyi.com.png`,
+    `${BASE}/tiramisu_jegkrem_olasz_klasszikus_fagylalt_hideg_desszert_fagyi.com.png`,
+  ],
+};
+
 export function getRecipeImage(recipe: Recipe): string {
-  // Normalize: lowercase + remove Hungarian accents for robust matching
+  // 1. Category-first: each category has its own thematic pool.
+  //    This guarantees that e.g. all Gyerekeknek recipes use only kids images.
+  const catPool = CATEGORY_POOLS[recipe.category];
+  if (catPool && catPool.length > 0) {
+    return catPool[recipe.id % catPool.length];
+  }
+
+  // 2. Keyword matching: normalize + remove Hungarian accents for robust matching
   const norm = (s: string) => s.toLowerCase()
     .replace(/á/g, "a").replace(/é/g, "e").replace(/í/g, "i")
     .replace(/ó/g, "o").replace(/ö/g, "o").replace(/ő/g, "o")
@@ -491,8 +714,8 @@ export function getRecipeImage(recipe: Recipe): string {
     }
   }
 
-  // Fallback: stride-11 walk over full image pool.
-  // gcd(11, 152) = 1 → first repeat at id+152, so any 12-card page has all unique images.
+  // 3. Fallback: stride-11 walk over full image pool.
+  // gcd(11, 180) = 1 → first repeat at id+180, so any 12-card page has all unique images.
   const idx = (recipe.id * 11) % ALL_RECIPE_IMAGES.length;
   return ALL_RECIPE_IMAGES[idx];
 }

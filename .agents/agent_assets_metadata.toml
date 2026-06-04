@@ -1266,6 +1266,66 @@ uri = "file://artifacts/fagyi/public/images/ai/tipp_izesites_extract_fagyi.com.p
 type = "image"
 title = "generated_image"
 
+[[generated]]
+id = "hynt7IsuSCUt22dPukhGh"
+uri = "file://artifacts/fagyi/public/images/fagylalt_receptek_jegkrem_fagyi/szivarvanypalcika_gyerekjegkrem_szines_nyaloka_gyerek_fagyi.com.png"
+type = "image"
+title = "rainbow popsicle kids"
+
+[[generated]]
+id = "Lv_DhZY5f1-dLdzmzYtmN"
+uri = "file://artifacts/fagyi/public/images/fagylalt_receptek_jegkrem_fagyi/unikornisfagyi_gyerekjegkrem_unikornis_szines_gyerek_fagyi.com.png"
+type = "image"
+title = "unicorn ice cream cone kids"
+
+[[generated]]
+id = "KiphIP5C2_GXCoUJ9BP6v"
+uri = "file://artifacts/fagyi/public/images/fagylalt_receptek_jegkrem_fagyi/cukorfatyfagyi_gyerekjegkrem_kek_cukorka_gyerek_fagyi.com.png"
+type = "image"
+title = "cotton candy blue ice cream kids"
+
+[[generated]]
+id = "jBoCkzi0hWGNaLrLuP6-p"
+uri = "file://artifacts/fagyi/public/images/fagylalt_receptek_jegkrem_fagyi/mackospalcika_gyerekjegkrem_macko_csoki_gyerek_fagyi.com.png"
+type = "image"
+title = "bear shaped ice cream bar kids"
+
+[[generated]]
+id = "KvzXgONLlTPf4AtlwVzPd"
+uri = "file://artifacts/fagyi/public/images/fagylalt_receptek_jegkrem_fagyi/limescsorbet_gyerekjegkrem_lime_szines_topping_gyerek_fagyi.com.png"
+type = "image"
+title = "lime sherbet kids colorful bowl"
+
+[[generated]]
+id = "vFRjXL0Xstvi432cNE3JJ"
+uri = "file://artifacts/fagyi/public/images/fagylalt_receptek_jegkrem_fagyi/dinnyepalcika_gyerekjegkrem_gordinnye_palcika_gyerek_fagyi.com.png"
+type = "image"
+title = "watermelon popsicle kids summer"
+
+[[generated]]
+id = "37dcwjy0IUhDHxSQMJCyx"
+uri = "file://artifacts/fagyi/public/images/fagylalt_receptek_jegkrem_fagyi/jegkremszendvics_gyerekjegkrem_szines_keksz_gyerek_fagyi.com.png"
+type = "image"
+title = "rainbow ice cream sandwich kids"
+
+[[generated]]
+id = "wU3XrkK-UlHSf3SE6-bIH"
+uri = "file://artifacts/fagyi/public/images/fagylalt_receptek_jegkrem_fagyi/mosolygoseper_gyerekjegkrem_arculatos_eper_gyerek_fagyi.com.png"
+type = "image"
+title = "smiling strawberry ice cream character"
+
+[[generated]]
+id = "zh5pwSdeOTamAqe7lKUE9"
+uri = "file://artifacts/fagyi/public/images/fagylalt_receptek_jegkrem_fagyi/ragerifagyi_gyerekjegkrem_ragcsalos_szines_gyerek_fagyi.com.png"
+type = "image"
+title = "bubblegum triple scoop kids colorful"
+
+[[generated]]
+id = "CtG7Iq2ispEax4b8itDcU"
+uri = "file://artifacts/fagyi/public/images/fagylalt_receptek_jegkrem_fagyi/minipohar_gyerekjegkrem_mini_poharak_szines_gyerek_fagyi.com.png"
+type = "image"
+title = "mini ice cream cups kids party"
+
 [[outputs]]
 id = "ZphrtlTtMIWmmGKOdHA86"
 uri = "file://fagylalt-fagyi-com.zip"
