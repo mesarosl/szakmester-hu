@@ -1,6 +1,8 @@
+import { useState } from "react";
 import { Logo } from "../shared/Logo";
 import { Link } from "wouter";
-import { IceCream, Mail, Phone, ExternalLink } from "lucide-react";
+import { IceCream, Mail, Phone, ExternalLink, Send } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
 
 const PARTNERS: { name: string; href: string; img: string; tagline: string }[] = [
   {
@@ -28,6 +30,59 @@ const PARTNERS: { name: string; href: string; img: string; tagline: string }[] =
     tagline: "Magyar cukrász hagyomány",
   },
 ];
+
+function NewsletterForm() {
+  const { toast } = useToast();
+  const [email, setEmail] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!email.trim()) return;
+    setLoading(true);
+    try {
+      const res = await fetch("/api/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+      const data = await res.json() as { ok?: boolean; error?: string };
+      if (res.ok && data.ok) {
+        toast({ title: "Sikeres feliratkozás! 🍦", description: "Hamarosan megkapod az első hírlevelünket.", duration: 5000 });
+        setEmail("");
+      } else {
+        toast({ title: "Hiba", description: data.error ?? "Kérjük próbáld újra.", variant: "destructive", duration: 4000 });
+      }
+    } catch {
+      toast({ title: "Hálózati hiba", description: "Ellenőrizd az internetkapcsolatod.", variant: "destructive", duration: 4000 });
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="mt-4 flex gap-2">
+      <input
+        type="email"
+        required
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        placeholder="email@cimed.hu"
+        disabled={loading}
+        className="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white/10 border border-muted-foreground/20 text-white placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/40"
+        data-testid="input-newsletter-email"
+      />
+      <button
+        type="submit"
+        disabled={loading || !email.trim()}
+        className="px-4 py-2 rounded-xl bg-primary text-white font-semibold text-sm hover:bg-primary/90 transition-colors disabled:opacity-50 flex items-center gap-1"
+        data-testid="btn-newsletter-submit"
+      >
+        <Send className="w-3.5 h-3.5" />
+      </button>
+    </form>
+  );
+}
 
 export function Footer() {
   return (
@@ -82,7 +137,7 @@ export function Footer() {
             </div>
           </Link>
           <p className="mt-6 text-muted max-w-sm leading-relaxed">
-            A fagyi.com Magyarország legnagyobb fagylalt-felfedező portálja. 111 recept, fagyizók térképe és profi tippek — mert fagyizni jó!
+            A fagyi.com Magyarország legnagyobb fagylalt-felfedező portálja. 999 recept, fagyizók térképe és profi tippek — mert fagyizni jó!
           </p>
           <div className="mt-6 space-y-2">
             <a href="mailto:info@fagyi.com" className="flex items-center gap-2 text-muted hover:text-white transition-colors text-sm" data-testid="footer-email">
@@ -92,13 +147,20 @@ export function Footer() {
               <Phone className="w-4 h-4" /> +36 30 6547123
             </a>
           </div>
+
+          {/* Newsletter */}
+          <div className="mt-8">
+            <p className="text-sm font-semibold text-white mb-1">🍦 Hírlevél</p>
+            <p className="text-xs text-muted-foreground mb-1">Új receptek és fagyizós tippek közvetlenül az e-mail-edbe.</p>
+            <NewsletterForm />
+          </div>
         </div>
 
         <div>
           <h4 className="font-serif text-xl font-bold mb-6 text-primary-foreground">Tartalom</h4>
           <ul className="space-y-3">
             <li><Link href="/" className="text-muted hover:text-white transition-colors flex items-center gap-1" data-testid="footer-link-home"><IceCream className="w-3 h-3" /> Főoldal</Link></li>
-            <li><Link href="/receptek" className="text-muted hover:text-white transition-colors" data-testid="footer-link-recipes">111 Fagylalt Recept</Link></li>
+            <li><Link href="/receptek" className="text-muted hover:text-white transition-colors" data-testid="footer-link-recipes">Fagylalt Receptek</Link></li>
             <li><Link href="/receptek?kategoria=Gelato" className="text-muted hover:text-white transition-colors" data-testid="footer-link-gelato">Gelato receptek</Link></li>
             <li><Link href="/receptek?kategoria=Sorbet" className="text-muted hover:text-white transition-colors" data-testid="footer-link-sorbet">Sorbet receptek</Link></li>
             <li><Link href="/receptek?kategoria=Vegán" className="text-muted hover:text-white transition-colors" data-testid="footer-link-vegan">Vegán receptek</Link></li>
@@ -111,7 +173,7 @@ export function Footer() {
         <div>
           <h4 className="font-serif text-xl font-bold mb-6 text-primary-foreground">Partnereknek</h4>
           <ul className="space-y-3">
-            <li><Link href="/kontakt" className="text-muted hover:text-white transition-colors" data-testid="footer-link-ads">Hirdetési lehetőségek</Link></li>
+            <li><Link href="/hirdetes" className="text-muted hover:text-white transition-colors" data-testid="footer-link-ads">Hirdetési lehetőségek</Link></li>
             <li><Link href="/kontakt" className="text-muted hover:text-white transition-colors" data-testid="footer-link-contact">Kapcsolat</Link></li>
             <li><Link href="/adatvedelem" className="text-muted hover:text-white transition-colors" data-testid="footer-link-privacy">Adatvédelem</Link></li>
             <li><Link href="/felhasznalasi-feltetelek" className="text-muted hover:text-white transition-colors" data-testid="footer-link-terms">Felhasználási feltételek</Link></li>

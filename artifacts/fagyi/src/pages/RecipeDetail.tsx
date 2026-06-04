@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useParams, Link } from "wouter";
 import { motion } from "framer-motion";
-import { recipes } from "@/lib/data";
+import type { Recipe } from "@/lib/data";
 import { getFlavorInfo, getRecipeImage } from "@/lib/flavorInfo";
 import { SEOHead } from "@/components/shared/SEOHead";
 import { AdZone } from "@/components/shared/AdZone";
@@ -10,12 +10,61 @@ import { Button } from "@/components/ui/button";
 import { ShareModal } from "@/components/shared/ShareModal";
 import { Clock, ChefHat, Users, ArrowLeft, Play, BookOpen } from "lucide-react";
 
+function timeToISO(t: string): string {
+  const mins = parseInt(t.replace(/\D.*$/, ""), 10);
+  return isNaN(mins) ? "PT30M" : `PT${mins}M`;
+}
+
+function DetailSkeleton() {
+  return (
+    <div className="min-h-screen pt-20 pb-24 bg-background animate-pulse">
+      <div className="h-[50vh] min-h-[400px] bg-muted" />
+      <div className="container mx-auto px-4 max-w-5xl">
+        <div className="bg-white rounded-3xl shadow-xl -mt-8 relative z-10 p-6 flex flex-wrap gap-6 justify-around mb-12">
+          {Array.from({ length: 4 }).map((_, i) => (
+            <div key={i} className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-full bg-muted" />
+              <div className="space-y-1">
+                <div className="h-3 bg-muted rounded w-20" />
+                <div className="h-4 bg-muted rounded w-16" />
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="space-y-4 max-w-2xl">
+          <div className="h-6 bg-muted rounded w-1/3" />
+          <div className="h-4 bg-muted rounded w-full" />
+          <div className="h-4 bg-muted rounded w-5/6" />
+          <div className="h-4 bg-muted rounded w-4/5" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function RecipeDetail() {
   const { slug } = useParams<{ slug: string }>();
-  const recipe = recipes.find((r) => r.slug === slug);
+  const [recipe, setRecipe] = useState<Recipe | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [notFound, setNotFound] = useState(false);
   const [videoOpen, setVideoOpen] = useState(false);
 
-  if (!recipe) {
+  useEffect(() => {
+    setLoading(true);
+    setNotFound(false);
+    fetch(`/api/recipes/${slug}`)
+      .then(async (r) => {
+        if (r.status === 404) { setNotFound(true); return; }
+        const data = await r.json() as Recipe;
+        setRecipe(data);
+      })
+      .catch(() => setNotFound(true))
+      .finally(() => setLoading(false));
+  }, [slug]);
+
+  if (loading) return <DetailSkeleton />;
+
+  if (notFound || !recipe) {
     return (
       <div className="min-h-screen pt-32 text-center">
         <h1 className="text-3xl font-bold mb-4">Recept nem található</h1>
@@ -27,14 +76,6 @@ export default function RecipeDetail() {
   }
 
   const flavor = getFlavorInfo(recipe);
-
-  // Parse "40 perc" or "40 perc (+fagyasztás)" → "PT40M"
-  function timeToISO(t: string): string {
-    const mins = parseInt(t.replace(/\D.*$/, ""), 10);
-    return isNaN(mins) ? "PT30M" : `PT${mins}M`;
-  }
-
-  // Deterministic rating count from recipe id
   const ratingCount = 50 + ((recipe.id * 37) % 180);
 
   const recipeJsonLd = {
@@ -72,9 +113,7 @@ export default function RecipeDetail() {
     },
   };
 
-  const related = recipes
-    .filter((r) => r.category === recipe.category && r.id !== recipe.id)
-    .slice(0, 3);
+  const related: Recipe[] = [];
 
   return (
     <>
@@ -88,7 +127,6 @@ export default function RecipeDetail() {
         jsonLd={recipeJsonLd}
       />
 
-      {/* Video Modal */}
       <IceCreamVideoModal
         open={videoOpen}
         onClose={() => setVideoOpen(false)}
@@ -98,7 +136,6 @@ export default function RecipeDetail() {
       />
 
       <div className="min-h-screen pt-20 pb-24 bg-background">
-        {/* Hero — real AI photo */}
         <div className="relative h-[50vh] min-h-[400px] overflow-hidden bg-black">
           <img
             src={getRecipeImage(recipe)}
@@ -135,7 +172,6 @@ export default function RecipeDetail() {
         </div>
 
         <div className="container mx-auto px-4 max-w-5xl">
-          {/* Meta strip */}
           <motion.div
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
@@ -182,9 +218,7 @@ export default function RecipeDetail() {
           </motion.div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-            {/* Left: content */}
             <div className="lg:col-span-2">
-              {/* Video player — animated canvas */}
               {recipe.hasVideo && (
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
@@ -199,7 +233,6 @@ export default function RecipeDetail() {
                     data-testid="video-player"
                     aria-label={`${recipe.title} videó lejátszása`}
                   >
-                    {/* Real AI photo background */}
                     <img
                       src={getRecipeImage(recipe)}
                       alt={recipe.title}
@@ -208,7 +241,6 @@ export default function RecipeDetail() {
                       height={428}
                       className="absolute inset-0 w-full h-full object-cover"
                     />
-                    {/* Play overlay */}
                     <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors flex flex-col items-center justify-center">
                       <div className="w-20 h-20 rounded-full bg-primary/90 flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform">
                         <Play className="w-8 h-8 fill-white text-white ml-1" />
@@ -220,7 +252,6 @@ export default function RecipeDetail() {
                 </motion.div>
               )}
 
-              {/* Ingredients */}
               {recipe.ingredients && recipe.ingredients.length > 0 && (
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
@@ -242,7 +273,6 @@ export default function RecipeDetail() {
                 </motion.div>
               )}
 
-              {/* Steps */}
               {recipe.steps && recipe.steps.length > 0 && (
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
@@ -266,7 +296,6 @@ export default function RecipeDetail() {
                 </motion.div>
               )}
 
-              {/* Keywords/Tags */}
               <div className="mb-10">
                 <h3 className="font-bold mb-3 text-sm text-muted-foreground uppercase tracking-wide">Kapcsolódó témák</h3>
                 <div className="flex flex-wrap gap-2">
@@ -283,12 +312,10 @@ export default function RecipeDetail() {
               </div>
             </div>
 
-            {/* Sidebar */}
             <div className="space-y-8">
               <div className="sticky top-24">
                 <AdZone type="rectangle" />
 
-                {/* Related recipes */}
                 {related.length > 0 && (
                   <div className="mt-8">
                     <h3 className="font-serif font-bold text-xl mb-4">Hasonló receptek</h3>
@@ -327,6 +354,14 @@ export default function RecipeDetail() {
                     </Link>
                   </div>
                 )}
+
+                <div className="mt-8">
+                  <Link href="/receptek">
+                    <Button variant="outline" className="w-full rounded-xl" data-testid="btn-all-recipes-sidebar">
+                      ← Összes recept
+                    </Button>
+                  </Link>
+                </div>
               </div>
             </div>
           </div>

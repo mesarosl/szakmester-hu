@@ -86,7 +86,40 @@ export const api = {
     req<Banner>(`/banners/${id}`, { method: "PUT", body: JSON.stringify(data) }),
   deleteBanner: (id: string) =>
     req<{ ok: boolean }>(`/banners/${id}`, { method: "DELETE" }),
+
+  getRecipes: () => req<Recipe[]>("/recipes"),
+  createRecipe: (data: Omit<Recipe, "id">) =>
+    req<Recipe>("/recipes", { method: "POST", body: JSON.stringify(data) }),
+  updateRecipe: (id: number, data: Partial<Recipe>) =>
+    req<Recipe>(`/recipes/${id}`, { method: "PUT", body: JSON.stringify(data) }),
+  deleteRecipe: (id: number) =>
+    req<{ ok: boolean }>(`/recipes/${id}`, { method: "DELETE" }),
+
+  getStats: () => req<{ stores: number; banners: number; recipes: number }>("/stats"),
 };
+
+export interface Recipe {
+  id: number;
+  title: string;
+  slug: string;
+  description: string;
+  metaDescription: string;
+  category: string;
+  difficulty: string;
+  time: string;
+  servings: number;
+  image: string;
+  hasVideo: boolean;
+  keywords: string[];
+  ingredients?: string[];
+  steps?: string[];
+}
+
+export const RECIPE_CATEGORIES = [
+  "Klasszikus Fagylalt","Gelato","Sorbet","Parfé","Granita",
+  "Gyümölcs","Vegán","Cukormentes","Diétás","Keto","Cukorbeteg",
+  "Protein","Gyerekeknek","Tölcséres","Sundae","Prémium","Alkoholos","Különleges",
+] as const;
 
 export const COUNTIES = [
   "Budapest","Baranya","Bács-Kiskun","Békés","Borsod-Abaúj-Zemplén",

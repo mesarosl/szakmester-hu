@@ -2,7 +2,7 @@ import { Router, type Request, type Response, type NextFunction } from "express"
 import multer from "multer";
 import { resolve, extname } from "path";
 import { mkdirSync } from "fs";
-import { storeStorage, bannerStorage, type Store, type Banner } from "../lib/storage.js";
+import { storeStorage, bannerStorage, recipeStorage, type Store, type Banner, type Recipe } from "../lib/storage.js";
 
 const UPLOADS_DIR = resolve(process.cwd(), "uploads");
 
@@ -139,7 +139,7 @@ router.put("/banners/:id", requireAuth, (req: Request, res: Response) => {
   const banners = bannerStorage.getAll();
   const idx = banners.findIndex((b) => b.id === req.params.id);
   if (idx === -1) { res.status(404).json({ error: "Not found" }); return; }
-  banners[idx] = { ...banners[idx], ...req.body as Partial<Banner>, id: req.params.id };
+  banners[idx] = { ...banners[idx], ...req.body as Partial<Banner>, id: String(req.params.id) };
   bannerStorage.save(banners);
   res.json(banners[idx]);
 });
@@ -150,6 +150,50 @@ router.delete("/banners/:id", requireAuth, (req: Request, res: Response) => {
   if (filtered.length === banners.length) { res.status(404).json({ error: "Not found" }); return; }
   bannerStorage.save(filtered);
   res.json({ ok: true });
+});
+
+router.get("/recipes", requireAuth, (_req: Request, res: Response) => {
+  res.json(recipeStorage.getAll());
+});
+
+router.post("/recipes", requireAuth, (req: Request, res: Response) => {
+  const recipes = recipeStorage.getAll();
+  const body = req.body as Omit<Recipe, "id">;
+  if (!body.title || !body.slug || !body.category) {
+    res.status(400).json({ error: "title, slug és category kötelező" });
+    return;
+  }
+  const newRecipe: Recipe = { ...body, id: recipeStorage.nextId(recipes) };
+  recipes.push(newRecipe);
+  recipeStorage.save(recipes);
+  res.status(201).json(newRecipe);
+});
+
+router.put("/recipes/:id", requireAuth, (req: Request, res: Response) => {
+  const id = Number(req.params.id);
+  const recipes = recipeStorage.getAll();
+  const idx = recipes.findIndex((r) => r.id === id);
+  if (idx === -1) { res.status(404).json({ error: "Not found" }); return; }
+  recipes[idx] = { ...recipes[idx], ...req.body as Partial<Recipe>, id };
+  recipeStorage.save(recipes);
+  res.json(recipes[idx]);
+});
+
+router.delete("/recipes/:id", requireAuth, (req: Request, res: Response) => {
+  const id = Number(req.params.id);
+  const recipes = recipeStorage.getAll();
+  const filtered = recipes.filter((r) => r.id !== id);
+  if (filtered.length === recipes.length) { res.status(404).json({ error: "Not found" }); return; }
+  recipeStorage.save(filtered);
+  res.json({ ok: true });
+});
+
+router.get("/stats", requireAuth, (_req: Request, res: Response) => {
+  res.json({
+    stores: storeStorage.getAll().length,
+    banners: bannerStorage.getAll().length,
+    recipes: recipeStorage.getAll().length,
+  });
 });
 
 export default router;
