@@ -214,7 +214,7 @@ const masters = [
     country: "Firenze, Olaszország",
     emoji: "🎨",
     title: "A gelato atyja",
-    image: "https://images.unsplash.com/photo-1567206563114-c179ce39c7b0?w=600&q=80",
+    image: "https://images.unsplash.com/photo-1579954115545-a95591f28bfc?w=600&q=80",
     text: "A firenzei Mediciek udvari cukrásza és tervező-géniusza. Ő fejlesztette ki az első sima, krémes fagylalt-alapot, amelyet a fejedelmek banquetjein tálalt. Nevéhez fűződik a „crema alla Buontalenti\" — egy vaníliás-tojásos gelato, amelyet Firenzében ma is készítenek.",
   },
   {
@@ -223,7 +223,7 @@ const masters = [
     country: "Szicília → Párizs",
     emoji: "☕",
     title: "Az első nyilvános fagyizó alapítója",
-    image: "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?w=600&q=80",
+    image: "https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=600&q=80",
     text: "Szicíliai születésű vándorcukrász, aki 1686-ban Párizsban megnyitotta a Café de Procope-ot — Európa leghíresebb fagyizóját. Az üzlet ma is létezik Párizsban, és a világ legrégebben működő vendéglátóhelyei között tartják számon.",
   },
   {
@@ -232,7 +232,7 @@ const masters = [
     country: "Philadelphia, USA",
     emoji: "⚙️",
     title: "A fagylaltgép feltalálója",
-    image: "https://images.unsplash.com/photo-1560008581-09826d1de69e?w=600&q=80",
+    image: "https://images.unsplash.com/photo-1570197788417-0e82375c9371?w=600&q=80",
     text: "Az egyszerű háziasszony, aki 1843-ban szabadalmaztatta a kézi hajtású fagylaltgépet, forradalmasította az ipart. Találmánya előtt a fagylalt napokig tartó munkával készült, utána bárki elkészíthette otthon néhány óra alatt.",
   },
   {
@@ -241,7 +241,7 @@ const masters = [
     country: "Szíria → USA",
     emoji: "🍦",
     title: "A fagylalttölcsér feltalálója",
-    image: "https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=600&q=80",
+    image: "https://images.unsplash.com/photo-1551024601-bec78aea704b?w=600&q=80",
     text: "Az 1904-es St. Louis-i világkiállításon Hamwi zseniális rögtönzéssel tekerte össze az ostya-lapját, hogy segítse elfogyott tányéros szomszédját. Ez a véletlen pillanat szülte a világ első fagylaltos tölcsérét — ma már elképzelhetetlen nélküle a nyár.",
   },
   {
@@ -250,7 +250,7 @@ const masters = [
     country: "Görögország → USA",
     emoji: "🏪",
     title: "A soft-serve fagylalt mestere",
-    image: "https://images.unsplash.com/photo-1590080876115-c6b16e4a2e7c?w=600&q=80",
+    image: "https://images.unsplash.com/photo-1536656929820-28b4e9e7053c?w=600&q=80",
     text: "Görög bevándorló, aki 1934-ben autopech miatt megállíttatta teherautóját és egy hétvégi nyaralótelepen eladta az olvadó fagylaltját. A sikeren felbuzdulva kitalálta a soft-serve technológiát és megalapította a Carvel Ice Cream láncolatot.",
   },
   {
@@ -259,7 +259,7 @@ const masters = [
     country: "USA",
     emoji: "3️⃣1️⃣",
     title: "A 31 íz legendái",
-    image: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600&q=80",
+    image: "https://images.unsplash.com/photo-1631206753348-db44968fd440?w=600&q=80",
     text: 'Sógorok, akik 1945-ben alapítottak egy kis fagyizót azzal a mottóval: minden hónapban legalább egy új ízt. A Baskin-Robbins ma 7 500+ üzlettel 50+ országban jelen van, és összesen több mint 1 000 különböző ízt hozott létre — az eredeti \u201e31 íz havonként egy próbálhatónak\u201d koncepcióból.',
   },
 ];
@@ -332,7 +332,7 @@ export default function History() {
               initial={{ y: 24, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.08 }}
-              className="text-5xl md:text-7xl font-serif font-bold mb-6 leading-tight"
+              className="text-5xl md:text-7xl font-sans font-bold mb-6 leading-tight"
             >
               A Fagylalt <span className="italic text-white/85">Teljes</span> Története
             </motion.h1>
@@ -356,9 +356,9 @@ export default function History() {
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="mt-16 prose prose-lg prose-slate max-w-none"
+            className="mt-16"
           >
-            <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground mb-6 not-prose">
+            <h2 className="text-3xl md:text-4xl font-sans font-bold text-foreground mb-6">
               🍦 Mikor és hol ették az első fagylaltot?
             </h2>
             <p className="text-muted-foreground leading-relaxed text-lg mb-4">
@@ -379,7 +379,7 @@ export default function History() {
             viewport={{ once: true }}
             className="mt-20"
           >
-            <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground mb-10 flex items-center gap-3">
+            <h2 className="text-3xl md:text-4xl font-sans font-bold text-foreground mb-10 flex items-center gap-3">
               <Clock className="text-primary w-8 h-8" />
               A fagylalt idővonala
             </h2>
@@ -406,7 +406,7 @@ export default function History() {
                         <span className="text-xs text-muted-foreground font-medium">{item.era}</span>
                         <span className="md:hidden text-xl">{item.emoji}</span>
                       </div>
-                      <h3 className="text-lg font-bold text-foreground mb-2">{item.title}</h3>
+                      <h3 className="text-lg font-sans font-bold text-foreground mb-2">{item.title}</h3>
                       <p className="text-muted-foreground text-sm leading-relaxed">{item.text}</p>
                     </div>
                   </motion.div>
@@ -422,7 +422,7 @@ export default function History() {
             viewport={{ once: true }}
             className="mt-20"
           >
-            <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground mb-4 flex items-center gap-3">
+            <h2 className="text-3xl md:text-4xl font-sans font-bold text-foreground mb-4 flex items-center gap-3">
               <BookOpen className="text-primary w-8 h-8" />
               A fagylalt rövid dokumentumfilm-összefoglalója
             </h2>
@@ -451,15 +451,15 @@ export default function History() {
             viewport={{ once: true }}
             className="mt-20"
           >
-            <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground mb-6 flex items-center gap-3">
+            <h2 className="text-3xl md:text-4xl font-sans font-bold text-foreground mb-6 flex items-center gap-3">
               <MapPin className="text-primary w-8 h-8" />
               🇭🇺 Magyarország és a fagylalt — különleges kapcsolat
             </h2>
             <div className="grid md:grid-cols-2 gap-8 mb-10">
               <div>
                 <img
-                  src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=800&q=80"
-                  alt="Régi stílusú fagyizó"
+                  src="https://images.unsplash.com/photo-1568051243851-f9b136146e97?w=800&q=80"
+                  alt="Magyar fagyizó belső tér"
                   className="w-full h-64 object-cover rounded-2xl shadow-lg"
                   loading="lazy"
                 />
@@ -473,7 +473,7 @@ export default function History() {
                     { num: "8,2 liter", label: "Átlagos éves fogyasztás/fő" },
                   ].map((s) => (
                     <div key={s.label} className="bg-primary/5 rounded-2xl p-4 text-center">
-                      <div className="text-2xl font-serif font-bold text-primary">{s.num}</div>
+                      <div className="text-2xl font-bold text-primary">{s.num}</div>
                       <div className="text-xs text-muted-foreground mt-1">{s.label}</div>
                     </div>
                   ))}
@@ -503,7 +503,7 @@ export default function History() {
             viewport={{ once: true }}
             className="mt-20"
           >
-            <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground mb-4 flex items-center gap-3">
+            <h2 className="text-3xl md:text-4xl font-sans font-bold text-foreground mb-4 flex items-center gap-3">
               <Globe className="text-primary w-8 h-8" />
               Fagylalt típusok országonként
             </h2>
@@ -522,7 +522,7 @@ export default function History() {
                 >
                   <div className="flex flex-wrap items-center gap-3 mb-3">
                     <span className="text-3xl">{ct.icon}</span>
-                    <h3 className="text-xl font-serif font-bold text-foreground">{ct.country}</h3>
+                    <h3 className="text-xl font-sans font-bold text-foreground">{ct.country}</h3>
                     <span className={`text-white text-xs font-bold px-3 py-1 rounded-full ${ct.badge}`}>
                       {ct.type}
                     </span>
@@ -559,7 +559,7 @@ export default function History() {
             viewport={{ once: true }}
             className="mt-20"
           >
-            <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground mb-4 flex items-center gap-3">
+            <h2 className="text-3xl md:text-4xl font-sans font-bold text-foreground mb-4 flex items-center gap-3">
               <BarChart2 className="text-primary w-8 h-8" />
               Fagylalt statisztikák a világ tíz legmegbízhatóbb forrásából
             </h2>
@@ -577,7 +577,7 @@ export default function History() {
                   className="bg-white border border-border rounded-2xl p-5 text-center shadow-sm hover:shadow-md transition-shadow"
                 >
                   <div className="text-3xl mb-2">{s.icon}</div>
-                  <div className="text-2xl font-serif font-bold text-primary mb-1">{s.value}</div>
+                  <div className="text-2xl font-bold text-primary mb-1">{s.value}</div>
                   <div className="text-xs text-muted-foreground">{s.label}</div>
                   <div className="text-[10px] text-muted-foreground/60 mt-1">Forrás: {s.source}</div>
                 </motion.div>
@@ -585,7 +585,7 @@ export default function History() {
             </div>
 
             {/* Bar chart */}
-            <h3 className="text-xl font-bold text-foreground mb-4">
+            <h3 className="text-xl font-sans font-bold text-foreground mb-4">
               🏆 Fagylalt fogyasztás fejenként (liter/év) — Top 10 ország
             </h3>
             <div className="bg-white border border-border rounded-2xl p-6 shadow-sm space-y-3">
@@ -618,31 +618,31 @@ export default function History() {
             viewport={{ once: true }}
             className="mt-20 bg-slate-50 rounded-3xl p-8 border border-slate-200"
           >
-            <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground mb-6 flex items-center gap-3">
+            <h2 className="text-3xl md:text-4xl font-sans font-bold text-foreground mb-6 flex items-center gap-3">
               <Flame className="text-orange-500 w-8 h-8" />
               Ahol a fagylalt nem hódított — és miért
             </h2>
             <div className="grid md:grid-cols-2 gap-6 text-muted-foreground text-base leading-relaxed">
               <div>
-                <h3 className="font-bold text-foreground text-lg mb-3">🌏 Dél-Ázsia és Délkelet-Ázsia egy része</h3>
+                <h3 className="font-sans font-bold text-foreground text-lg mb-3">🌏 Dél-Ázsia és Délkelet-Ázsia egy része</h3>
                 <p>
                   India, Banglades és részben Indonézia tradicionális édesség kultúrájában a hideg desszert nem volt elterjedt. Ennek részben technikai oka van: a hűtési infrastruktúra a vidéki területeken sokáig hiányzott. Emellett a tejészékenység aránya egyes dél-ázsiai populációkban magasabb, mint az európaiaknál. Ugyanakkor Indiában mára virágzó jégkrém ipar alakult ki — a Kwality és a Amul márkák százmilliókhoz jutnak el.
                 </p>
               </div>
               <div>
-                <h3 className="font-bold text-foreground text-lg mb-3">🥛 Laktóz-érzékenység és kultúra</h3>
+                <h3 className="font-sans font-bold text-foreground text-lg mb-3">🥛 Laktóz-érzékenység és kultúra</h3>
                 <p>
                   Kelet-Ázsia egyes részein — főként Kínában és Japánban — a felnőtt laktózintolerancia aránya eléri a 90%-ot. Ez sokáig gátolta a hagyományos tejalapú fagylalt elterjedését. Japánban azonban növényi tejalapú és gyümölcssorbetek révén kialakult egy egyedi fagylaltkultúra: a mochi ice cream, a matcha-fagylalt és a taiyaki töltött ostya a világ legkreatívabb fagylalt-termékei közé tartoznak.
                 </p>
               </div>
               <div>
-                <h3 className="font-bold text-foreground text-lg mb-3">🏜️ Szubszaharai Afrika</h3>
+                <h3 className="font-sans font-bold text-foreground text-lg mb-3">🏜️ Szubszaharai Afrika</h3>
                 <p>
                   Az alacsony átlagjövedelem, a megbízhatatlan áramellátás és a hűtési infrastruktúra hiánya miatt a jégkrém fogyasztás rendkívül alacsony. Ugyanakkor Nigériában, Kenyában és Dél-Afrikában az urbanizációval és a GDP-növekedéssel párhuzamosan robbanásszerűen nő a kereslet — a Nestlé és az Unilever aktívan terjeszkedik ezen a piacon.
                 </p>
               </div>
               <div>
-                <h3 className="font-bold text-foreground text-lg mb-3">📉 Téli piacok korlátai</h3>
+                <h3 className="font-sans font-bold text-foreground text-lg mb-3">📉 Téli piacok korlátai</h3>
                 <p>
                   Szibéria, Skandinávia és Kanada természeti adottságai ellenére magasabb fogyasztást mutatnak, mint a mediterrán országok. Ez egy paradox jelenség: a hideg éghajlat szokásosabbá teszi a hideg ételt („mindig hideg van, a jégkrémtől sem leszel hidegebb"). Norvégia például a világ második legnagyobb fejenként mért jégkrém-fogyasztója, 18 liter/fő/évvel.
                 </p>
@@ -657,7 +657,7 @@ export default function History() {
             viewport={{ once: true }}
             className="mt-20"
           >
-            <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground mb-4 flex items-center gap-3">
+            <h2 className="text-3xl md:text-4xl font-sans font-bold text-foreground mb-4 flex items-center gap-3">
               <Star className="text-yellow-500 w-8 h-8" />
               Tényleg a legjobb az olasz fagylalt?
             </h2>
@@ -702,7 +702,7 @@ export default function History() {
             viewport={{ once: true }}
             className="mt-20"
           >
-            <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground mb-4 flex items-center gap-3">
+            <h2 className="text-3xl md:text-4xl font-sans font-bold text-foreground mb-4 flex items-center gap-3">
               <IceCream className="text-primary w-8 h-8" />
               Így árulták régen a fagylaltot
             </h2>
@@ -712,16 +712,16 @@ export default function History() {
             <div className="grid md:grid-cols-3 gap-6 mb-8">
               {[
                 {
+                  src: "https://images.unsplash.com/photo-1567206563114-c179ce39c7b0?w=600&q=80",
+                  caption: "Kézműves gelato — kanalas adagolás a hagyományos vitrinből",
+                },
+                {
                   src: "https://images.unsplash.com/photo-1488900128323-21503983a07e?w=600&q=80",
-                  caption: "Utcai fagylaltárus a 20. század elején — biciklis kocsi jéggel hűtve",
+                  caption: "Klasszikus fagylalt-vitrin pult — az olasz gelateria hagyományos tálalása",
                 },
                 {
-                  src: "https://images.unsplash.com/photo-1568051243851-f9b136146e97?w=600&q=80",
-                  caption: "Klasszikus fagyizó pult — a belső vitrin az olasz gelateria stílusát idézi",
-                },
-                {
-                  src: "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?w=600&q=80",
-                  caption: "Retro fagylaltos kocsikás stand — olyan, amilyenből az ősök vásároltak",
+                  src: "https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=600&q=80",
+                  caption: "Tölcséres fagylalt — az 1904-es találmány, amely forradalmasította az árusítást",
                 },
               ].map((img, i) => (
                 <div key={i} className="rounded-2xl overflow-hidden shadow-md">
@@ -757,7 +757,7 @@ export default function History() {
             viewport={{ once: true }}
             className="mt-20"
           >
-            <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground mb-4 flex items-center gap-3">
+            <h2 className="text-3xl md:text-4xl font-sans font-bold text-foreground mb-4 flex items-center gap-3">
               <Award className="text-primary w-8 h-8" />
               A fagylalt nagymesterei — akiket ismerni kell
             </h2>
@@ -804,31 +804,31 @@ export default function History() {
             viewport={{ once: true }}
             className="mt-20 bg-gradient-to-br from-primary/5 to-accent/5 rounded-3xl p-8 border border-primary/15"
           >
-            <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground mb-6 flex items-center gap-3">
+            <h2 className="text-3xl md:text-4xl font-sans font-bold text-foreground mb-6 flex items-center gap-3">
               <TrendingUp className="text-primary w-8 h-8" />
               A fagylalt jövője — 2030-ig és azon túl
             </h2>
             <div className="grid md:grid-cols-2 gap-6 text-muted-foreground text-base leading-relaxed">
               <div>
-                <h3 className="font-bold text-foreground text-lg mb-3">🌱 Növényi alapú forradalom</h3>
+                <h3 className="font-sans font-bold text-foreground text-lg mb-3">🌱 Növényi alapú forradalom</h3>
                 <p>
                   A tejalapú jégkrém fogyasztása stagnál a fejlett piacokon, míg a növényi bázisú alternatívák évi 12–15%-kal nőnek. Zab tej, kókusztej, rizs tej és mandula tej alapon egyre jobb textúrájú és ízű termékek jelennek meg. 2030-ra az elemzők szerint a növényi fagylalt a teljes piac 30%-át fogja adni.
                 </p>
               </div>
               <div>
-                <h3 className="font-bold text-foreground text-lg mb-3">🧬 Folyékony nitrogén és molekuláris</h3>
+                <h3 className="font-sans font-bold text-foreground text-lg mb-3">🧬 Folyékony nitrogén és molekuláris</h3>
                 <p>
                   A luxusgasztronómia megtalálta a fagylaltot: a Heston Blumenthal-féle molekuláris konyha technikái, mint a folyékony nitrogénnel (-196 °C) egyenletesen fagyasztott mikrogömb-fagylalt, ma már egyes high-end éttermek menüjén szerepel. Ezek a technikák valószínűleg lefelé szivárognak a prémium kézműves piacra is.
                 </p>
               </div>
               <div>
-                <h3 className="font-bold text-foreground text-lg mb-3">🤖 AI és personalizáció</h3>
+                <h3 className="font-sans font-bold text-foreground text-lg mb-3">🤖 AI és personalizáció</h3>
                 <p>
                   Japánban és Dél-Koreában már léteznek olyan fagylalt-automaták, amelyek a vásárló ízprofiljára szabottan nyomtatják ki a fagylaltot 3D technológiával. Személyre szabott kalóriabevitel, allergiák kizárása, teljesen egyedi ízprofil — ez a jövő képe.
                 </p>
               </div>
               <div>
-                <h3 className="font-bold text-foreground text-lg mb-3">🌍 Ázsiai piacok fellendülése</h3>
+                <h3 className="font-sans font-bold text-foreground text-lg mb-3">🌍 Ázsiai piacok fellendülése</h3>
                 <p>
                   Kína, India és Indonézia együttesen több mint 3 milliárd potenciális fogyasztót jelent. A jövedelemnövekedéssel párhuzamosan az éves fogyasztás drámaian nő. Kína már a világ legnagyobb jégkrém piaca abszolút értéken — és még korántsem telített.
                 </p>
@@ -847,7 +847,7 @@ export default function History() {
           >
             <div className="bg-gradient-to-br from-primary to-accent rounded-3xl p-10 text-white">
               <div className="text-5xl mb-4">🍦</div>
-              <h2 className="text-3xl font-serif font-bold mb-4">
+              <h2 className="text-3xl font-sans font-bold mb-4">
                 Most, hogy tudod a történetét — ideje elkészíteni!
               </h2>
               <p className="text-white/80 text-lg mb-6 max-w-xl mx-auto">

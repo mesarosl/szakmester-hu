@@ -27,7 +27,7 @@ const navItems = [
     ],
   },
   { label: "Ízvilág", href: "/izek" },
-  { label: "Történet", href: "/tortenet" },
+  { label: "Enciklopédia", href: "/tortenet" },
   { label: "Tippek & Trükkök", href: "/tippek" },
   { label: "Üzletek", href: "/uzletek" },
   { label: "Kontakt", href: "/kontakt" },
