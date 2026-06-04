@@ -5489,12 +5489,35 @@ export const recipes: Recipe[] = [
     },
   {
       id: 587, title: 'Szivárvány Gyümölcs Sundae', slug: 'szivarvany-gyumolcs-sundae',
-      description: 'Hat szín hat gyümölcsíz tejszínhabbal — szivárvány a pohárban. A 25 perc munkafázis után a hűtő elvégzi a többit. Haladóknak ajánlott recept, amely igazán különleges desszertet eredményez.',
-      metaDescription: 'Hat szín hat gyümölcsíz tejszínhabbal — szivárvány a pohárban. — fagyi.com',
+      description: 'Hat szín, hat gyümölcsíz, tejszínhab — szivárvány egy pohárban. Epres piros, mangós narancssárga, citromos sárga, kivizöld, áfonyás kék és szőlős lila rétegek teszik lenyűgözővé ezt a különleges sundae-t.',
+      metaDescription: 'Szivárvány Gyümölcs Sundae recept — hat gyümölcsíz és tejszínhab rétegezve. Látványos, friss és felejthetetlen fagylalt pohár receptje.',
       category: 'Sundae', difficulty: 'Haladó', time: '25 perc', servings: 8,
       image: '/images/recipe-36.png', hasVideo: false,
       keywords: ['szivárvány sundae', 'rainbow fagylalt pohár', 'hat szín fagyi recept'],
-      ingredients: [], steps: []
+      ingredients: [
+        '150 g friss eper (piros réteg)',
+        '1 érett mangó, hámozva (narancssárga réteg)',
+        '2 citrom leve + héja (sárga réteg)',
+        '2 kivi, hámozva és szeletelve (zöld réteg)',
+        '100 g friss áfonya (kék-lila réteg)',
+        '150 g fekete szőlő, magozva (lila réteg)',
+        '6 ek porcukor (összesen, ízlés szerint)',
+        '300 ml hideg tejszín (30%), felverve',
+        '2 ek vaníliás porcukor a habhoz',
+        '8 friss mentalevél a díszítéshez',
+        '8 hosszú szalmaszál vagy fakanál',
+      ],
+      steps: [
+        'Készítsd elő a hat gyümölcspürét külön-külön: turmixold össze az epret 1 ek cukorral, a mangót 1 ek cukorral, a citromlevet 1 ek cukorral és a lereszelt citromhéjjal, a kiwit 1 ek cukorral, az áfonyát 1 ek cukorral, a szőlőt 1 ek cukorral.',
+        'Szűrd át az összes pürét fine mesh szitán, hogy sima, magmentes legyen. Hűtsd le legalább 10 percig.',
+        'Verd kemény habbá a hideg tejszínt a vaníliás porcukorral. Tedd habzsákba vagy egy erős műanyag zacskóba.',
+        'Vedd elő a 8 magas, átlátszó poharat — a rétegek látványa az egész lényege!',
+        'Kanalazd az első réteget (eper) egyforma adagokban a poharakba. Fagyaszd 3-4 percig, hogy kissé megszilárduljon.',
+        'Folytasd a rétegezést: mangó → citrom → kivi → áfonya → szőlő. Minden réteg után tegyél 3-4 percre fagyasztóba.',
+        'Amikor az utolsó (szőlős) réteg is kész, nyomd rá a tejszínhabot a tetejére.',
+        'Díszítsd friss mentával, esetleg egy-egy gyümölcsszelekkel a pohár szélére akasztva.',
+        'Azonnal tálald, mert a rétegek néhány perc alatt összefolynak — ez a sundae nem tűr halasztást!',
+      ]
     },
   {
       id: 588, title: 'Bourbonos Pecan Sundae', slug: 'bourbonos-pecan-sundae',
