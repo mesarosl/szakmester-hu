@@ -10,11 +10,13 @@ import { SEOHead } from "@/components/shared/SEOHead";
 
 const PAGE_SIZE = 12;
 
+const totalRecipeCount = recipes.length;
+
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  name: "Fagylalt Receptek – 111 Házi Fagylalt Recept",
-  description: "111 részletes házi fagylalt recept: gelato, sorbet, parfé, granita, vegán és cukormentes receptek lépésről-lépésre.",
+  name: `Fagylalt Receptek – ${totalRecipeCount} Házi Fagylalt Recept`,
+  description: `${totalRecipeCount} részletes házi fagylalt recept: gelato, sorbet, parfé, granita, vegán, keto, diétás, gyerekeknek és cukorbeteg receptek lépésről-lépésre.`,
   url: "https://fagyi.com/receptek",
   publisher: { "@type": "Organization", name: "fagyi.com", url: "https://fagyi.com" },
 };
@@ -51,9 +53,9 @@ export default function Recipes() {
   return (
     <>
       <SEOHead
-        title="111 Házi Fagylalt Recept – Gelato, Sorbet, Parfé | fagyi.com"
-        description="111 részletes házi fagylalt recept: klasszikus vaníliás, csokis, gelato, sorbet, parfé, granita, vegán és cukormentes receptek. Lépésről-lépésre útmutatók fotókkal."
-        keywords="fagylalt recept, házi fagylalt, gelato recept, sorbet recept, fagyi recept otthon, házi fagyi, vegán fagylalt recept, cukormentes fagylalt, fagylaltrecept"
+        title={`${totalRecipeCount} Házi Fagylalt Recept – Gelato, Sorbet, Keto, Diétás | fagyi.com`}
+        description={`${totalRecipeCount} részletes házi fagylalt recept: klasszikus vaníliás, gelato, sorbet, parfé, granita, vegán, keto, diétás, cukorbeteg és gyerekeknek receptek. Lépésről-lépésre fotókkal.`}
+        keywords="fagylalt recept, házi fagylalt, gelato recept, sorbet recept, keto fagylalt, diétás fagylalt, cukorbeteg fagylalt, gyerek fagylalt, tölcséres fagyi, sundae recept, alkoholos fagylalt, prémium fagyi"
         canonical="/receptek"
         jsonLd={organizationJsonLd}
       />
@@ -75,7 +77,7 @@ export default function Recipes() {
               transition={{ delay: 0.05 }}
               className="text-4xl md:text-6xl font-serif font-bold text-foreground mb-6"
             >
-              <span className="text-primary italic">111</span> Fagylalt Recept
+              <span className="text-primary italic">{totalRecipeCount}</span> Fagylalt Recept
             </motion.h1>
             <motion.p
               initial={{ y: 20, opacity: 0 }}

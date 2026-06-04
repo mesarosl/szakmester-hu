@@ -16,7 +16,25 @@ export interface Recipe {
 }
 
 export const recipeCategories = [
-  'Összes', 'Gelato', 'Sorbet', 'Klasszikus Fagylalt', 'Parfé', 'Granita', 'Vegán', 'Cukormentes', 'Gyümölcs', 'Különleges'
+  'Összes',
+  'Klasszikus Fagylalt',
+  'Gelato',
+  'Sorbet',
+  'Parfé',
+  'Granita',
+  'Gyümölcs',
+  'Vegán',
+  'Cukormentes',
+  'Diétás',
+  'Keto',
+  'Cukorbeteg',
+  'Protein',
+  'Gyerekeknek',
+  'Tölcséres',
+  'Sundae',
+  'Prémium',
+  'Alkoholos',
+  'Különleges',
 ];
 
 export const recipes: Recipe[] = [
@@ -1138,6 +1156,376 @@ export const recipes: Recipe[] = [
     keywords: ['hagyományos fagylalt recept', 'régi vaníliás fagyi', 'nagymama fagylaltja', 'klasszikus fagylalt recept', 'gyerekkorból fagylalt'],
     ingredients: ['600 ml friss teljes tej', '4 tojás', '150 g cukor', '1 vaníliarúd', 'csipet só'],
     steps: ['Melegítsd fel a tejet a vaníliarúddal.', 'Verd fel a tojásokat a cukorral habosra.', 'Lassan öntsd a meleg tejet a tojáshoz.', 'Tedd vissza a tűzre és főzd sűrűre, folyamatosan keverve.', 'Hűtsd le, fagylaltozd le.']
+  },
+
+  // ── TÖLCSÉRES ──────────────────────────────────────────
+  {
+    id: 112, title: 'Klasszikus Csokoládé Tölcséres Fagyi', slug: 'csokolade-tolcseres-fagyi',
+    description: 'Ropogós gofritölcsérbe gombócolt gazdag belga csokoládé fagylalt, forró fudge-szósszal és pirított mogyoróval leöntve. A tölcséres fagyi mesterkurzusa.',
+    metaDescription: 'Csokoládé tölcséres fagylalt recept házilag. Ropogós tölcsér + belga csokoládé fagyi + forró csokoládészósz — a tökéletes kombinációs recept.',
+    category: 'Tölcséres', difficulty: 'Közepes', time: '50 perc', servings: 6,
+    image: '/images/recipe-16.png', hasVideo: true,
+    keywords: ['tölcséres fagylalt', 'gofritölcséres fagyi', 'csokoládé fagylalt tölcsérben', 'házi tölcséres fagyi'],
+    ingredients: ['500 ml tejszín', '200 g étcsokoládé (70%)', '4 tojássárgája', '120 g cukor', '100 ml tej', '6 gofritölcsér', '100 g pirított mogyoró', 'forró fudge-szósz tálaláshoz'],
+    steps: ['Olvasd fel a csokoládét vízgőz felett, hűtsd 40°C-ra.', 'Főzz crème anglaise-t a tejszínből, tejből és tojásból.', 'Keverd a meleg krémet a csokoládéhoz, homogenizáld.', 'Hűtsd le, fagylaltozd 25 percig.', 'Gombócolj a tölcsérekbe, öntsd le forró fudge-szósszal és szórd meg mogyoróval.']
+  },
+  {
+    id: 113, title: 'Háromgombócos Epertölcsér', slug: 'haromgombocos-epertolcser',
+    description: 'Három gombóc friss epres fagylalt egy nagy gofritölcsérben — eperszemekkel, tejszínhabbal és mentával. Az igazi nyári élmény.',
+    metaDescription: 'Háromgombócos epertölcsér recept. Friss eper fagylalt gofritölcsérben tejszínhabbal — a nyár legszebb fagyi receptje.',
+    category: 'Tölcséres', difficulty: 'Közepes', time: '30 perc', servings: 4,
+    image: '/images/recipe-17.png', hasVideo: false,
+    keywords: ['epertölcsér', 'gombócos fagylalt', 'tölcséres eper fagyi', 'háromgombócos fagylalt'],
+    ingredients: ['600 g friss eper', '200 ml tejszín', '150 g cukor', '4 tojássárgája', '300 ml tej', '4 nagy gofritölcsér', 'tejszínhab', 'friss eper díszítéshez'],
+    steps: ['Püréesítsd az eper felét, a másik felét hagyd egészben.', 'Főzz vaníliás alapkrémet, keverd az eperpüréhez.', 'Fagylaltozd le gépben.', 'Gombócolj hármat minden tölcsérbe, díszítsd tejszínhabbal és eperrel.']
+  },
+  {
+    id: 114, title: 'Pisztáciás Gofritölcsér Siciliana', slug: 'pisztacias-gofritolcser-siciliana',
+    description: 'Szicíliai Bronte-pisztáciával készített gelato kézzel készített ostyatölcsérben. Az olasz fagylaltosok titkos receptje.',
+    metaDescription: 'Pisztáciás gelato tölcsér szicíliai módra. Bronte-pisztácia, kézzel hajtogatott tölcsér — olasz fagylaltimádat.',
+    category: 'Tölcséres', difficulty: 'Haladó', time: '60 perc', servings: 4,
+    image: '/images/recipe-35.png', hasVideo: true,
+    keywords: ['pisztáciás tölcsér', 'gelato tölcsérben', 'szicíliai pisztácia fagylalt', 'olasz tölcséres fagyi'],
+    ingredients: ['200 g pisztáciapaszta', '500 ml teljes tej', '100 ml tejszín', '4 tojássárgája', '120 g cukor', 'kézzel hajtott ostyatölcsérek', 'aprított pisztácia'],
+    steps: ['Melegítsd a tejet, keverd hozzá a pisztáciapasztát.', 'Főzz sűrű krémet a tojásokkal.', 'Fagylaltozd gelato textúrára (kevesebb levegő, sűrűbb).', 'Töltsd tölcsérbe, szórd meg pisztáciával.']
+  },
+  {
+    id: 115, title: 'Soft Serve Vaníliás Tölcsér', slug: 'soft-serve-vanilias-tolcser',
+    description: 'A puha, krémes soft serve élménye otthon — spirálisan kinyomott vaníliás fagylalt ostyatölcsérrel. Gyerekek és felnőttek kedvence egyaránt.',
+    metaDescription: 'Soft serve vaníliás tölcsér házilag. Spirálos puha fagylalt ostyatölcsérben — az amerikaias fagylalt élmény receptje.',
+    category: 'Tölcséres', difficulty: 'Közepes', time: '35 perc', servings: 6,
+    image: '/images/recipe-38.png', hasVideo: true,
+    keywords: ['soft serve fagylalt', 'spirálos fagylalt', 'vaníliás soft serve', 'puha fagylalt tölcsér'],
+    ingredients: ['600 ml tejszín (30%)', '200 ml teljes tej', '120 g cukor', '2 rúd vanília', '4 tojássárgája', 'ostyatölcsérek', 'csokoládéöntet (opcionális)'],
+    steps: ['Főzz vaníliás crème anglaise-t, hűtsd le.', 'Fagylaltozd gépen, de vedd ki kicsit hamarabb — puhábbra.', 'Töltsd habzsákba csillagcsőrrel, spirálisan nyomd a tölcsérbe.', 'Ízlés szerint mártsd csokoládéba a tetejét.']
+  },
+
+  // ── SUNDAE ─────────────────────────────────────────────
+  {
+    id: 116, title: 'Sós Karamell Sundae', slug: 'sos-karamell-sundae',
+    description: 'Vaníliás fagylalt, házi sós karamellszósz, tejszínhab, pretzel darabok és kakaóbabtöret — az ultimate sundae élmény.',
+    metaDescription: 'Sós karamell sundae recept. Vaníliás fagylalt + házi sós karamell + pretzel — a legellenállhatatlanabb sundae receptje.',
+    category: 'Sundae', difficulty: 'Közepes', time: '40 perc', servings: 4,
+    image: '/images/recipe-34.png', hasVideo: true,
+    keywords: ['sós karamell sundae', 'fagylalt sundae recept', 'karamell fagylalt pohár', 'házi sundae'],
+    ingredients: ['4 gombóc vaníliás fagylalt', '200 g cukor', '100 ml tejszín', '50 g vaj', '1 tk tengeri só', 'tejszínhab', 'pretzel', 'kakaóbab töret'],
+    steps: ['Főzz száraz karamellt a cukorból amíg borostyánszínű lesz.', 'Add hozzá a tejszínt és vajat — vigyázz, forr!', 'Fűszerezd tengeri sóval, hűtsd langyosra.', 'Poharakba tedd a fagyit, öntözd karamellel, tedd rá a tejszínhabot és a pretzel-t.']
+  },
+  {
+    id: 117, title: 'Szivárványos Gyerek Sundae', slug: 'szivarvanyos-gyerek-sundae',
+    description: 'Színes, vidám fagylalt sundae gyerekeknek — eperrel, vaníliával és csokis gombóccal, szivárványos cukorkákkal és tejszínhabbal tornyozva.',
+    metaDescription: 'Szivárványos gyerek sundae recept. Három ízű fagylalt, cukorka és tejszínhab — a gyerekek kedvenc fagylalt élménye.',
+    category: 'Sundae', difficulty: 'Könnyű', time: '15 perc', servings: 2,
+    image: '/images/recipe-21.png', hasVideo: false,
+    keywords: ['gyerek sundae', 'színes fagylalt pohár', 'szivárványos fagylalt', 'gyerekeknek fagylalt recept'],
+    ingredients: ['2 gombóc epres fagylalt', '2 gombóc vaníliás fagylalt', '2 gombóc csokis fagylalt', 'tejszínhab', 'szivárványos cukorka', 'gumimaci', 'cseresznye díszítéshez'],
+    steps: ['Helyezd a gombócokat egy magas pohárba vagy tálkába.', 'Nyomj rá bőségesen tejszínhabot.', 'Szórd meg cukorkákkal és gumimacikkal.', 'Tedd a tetejére a cseresznyét — és tálald azonnal!']
+  },
+  {
+    id: 118, title: 'Hot Fudge Brownie Sundae', slug: 'hot-fudge-brownie-sundae',
+    description: 'Meleg brownie + vaníliás fagylalt + forró csokoládészósz + tejszínhab + cseresznye. Az amerikaias desszert koronája, most házilag.',
+    metaDescription: 'Hot fudge brownie sundae recept. Forró brownie + hideg fagylalt + csokoládészósz — a klasszikus amerikai sundae házilag.',
+    category: 'Sundae', difficulty: 'Közepes', time: '50 perc', servings: 4,
+    image: '/images/recipe-42.png', hasVideo: true,
+    keywords: ['brownie sundae', 'hot fudge sundae', 'brownie fagylalt', 'meleg hideg desszert recept'],
+    ingredients: ['4 szelet meleg brownie', '4 gombóc vaníliás fagylalt', '200 g étcsokoládé', '150 ml tejszín', 'tejszínhab', '4 cseresznye befőttből'],
+    steps: ['Süss egy klasszikus browniet, vágd négyfelé melegen.', 'Olvasd fel a csokoládét tejszínnel forró fudge-nak.', 'Tegyél egy szelet brownie-t a pohárba, rá a fagylaltot.', 'Öntözd forró fudge-zal, nyomj tejszínhabot, díszítsd cseresznyével.']
+  },
+
+  // ── GYEREKEKNEK ────────────────────────────────────────
+  {
+    id: 119, title: 'Cukis Unikornisos Fagylalt', slug: 'unikornisos-fagylalt',
+    description: 'Rózsa-levendula, eper és kék spirulina ízű, pasztell lila-rózsaszín-kék csíkos fagylalt — varázslatos, mint egy unikornis maga.',
+    metaDescription: 'Unikornisos fagylalt recept gyerekeknek. Háromszínű pasztell fagylalt eper, vanília és spirulina ízzel — varázslatos élmény.',
+    category: 'Gyerekeknek', difficulty: 'Közepes', time: '45 perc', servings: 6,
+    image: '/images/recipe-31.png', hasVideo: false,
+    keywords: ['unikornisos fagylalt', 'gyerek fagylalt recept', 'szivárványos fagylalt', 'cukis fagyi'],
+    ingredients: ['500 ml tejszín', '150 g cukor', '3 tojássárgája', 'eper paszta (rózsaszín)', 'levendula esszencia (lila)', 'spirulina (kék)', 'élelmiszer-színezék (természetes)'],
+    steps: ['Főzz vaníliás alapkrémet, oszd három részre.', 'Az első részhez adj eperpürét, a másodikhoz levendulát, a harmadikhoz spirulinát.', 'Fagylaltozd le mindegyiket külön-külön.', 'Rétegezd a pohárba váltakozva — csodás lesz!']
+  },
+  {
+    id: 120, title: 'Banános Fagylaltpálcika', slug: 'bananos-fagylaltpalcika',
+    description: 'Természetes banánból készült jégkrém pálcikán, csokoládéba mártva, majd aprított mandulában forgatva. Egészséges és imádják a gyerekek!',
+    metaDescription: 'Banános fagylaltpálcika recept gyerekeknek. Natúr banán + csokoládébevonat + mandula — egészséges és finom házi jégkrém.',
+    category: 'Gyerekeknek', difficulty: 'Könnyű', time: '20 perc (+fagyasztás)', servings: 6,
+    image: '/images/recipe-40.png', hasVideo: false,
+    keywords: ['banános jégkrém pálcika', 'gyerek fagylalt', 'házi fagylaltpálcika', 'bananás fagyi recept'],
+    ingredients: ['4 érett banán', '200 g étcsokoládé', '50 g aprított mandula', 'pálcikák', 'kókuszreszelék (opcionális)'],
+    steps: ['Hámozd meg, félbevágd a banánokat, szúrj mindegyikbe pálcikát.', 'Fagyaszd 2 óráig.', 'Olvasd fel a csokoládét.', 'Mártsd a banánokat a csokoládéba, rögtön szórd meg mandulával.', 'Fagyaszd vissza 30 percig, majd tálald.']
+  },
+  {
+    id: 121, title: 'Gyümölcsös Jégpálcika Trio', slug: 'gyumolcsos-jegpalcika-trio',
+    description: 'Három színű-ízű házi jégkrém pálcikán: eper-kivi, mangó-narancs, áfonya-lime. Természetes gyümölcsből, hozzáadott cukor nélkül is finom.',
+    metaDescription: 'Gyümölcsös jégpálcika trio recept. Eper, mangó és áfonya popsicle gyerekeknek — 100% gyümölcs, hozzáadott cukor nélkül.',
+    category: 'Gyerekeknek', difficulty: 'Könnyű', time: '15 perc (+fagyasztás)', servings: 9,
+    image: '/images/recipe-28.png', hasVideo: false,
+    keywords: ['gyümölcs jégpálcika', 'házi popsicle', 'gyerek nyalóka', 'egészséges jégkrém recept'],
+    ingredients: ['300 g eper', '200 g mangó', '200 g kivi', '100 g áfonya', '2 lime leve', '1 narancs leve', '2 ek méz (opcionális)'],
+    steps: ['Turmixold külön a három gyümölcsöt.', 'Töltsd rétegenként a formákba (fagyaszd le az egyes rétegeket egymás után).', 'Szúrj pálcikát, majd fagyaszd 4-6 óráig.', 'Melegvizes edénybe állítsd a formát a kiszedéshez.']
+  },
+
+  // ── DIÉTÁS ─────────────────────────────────────────────
+  {
+    id: 122, title: 'Görög Joghurt Eper Fagyi (Diétás)', slug: 'gorog-joghurt-eper-dietás',
+    description: 'Magas fehérjetartalmú, kevés zsírú epres görög joghurt fagylalt — 100 kcal alatt adagonként, mégis krémes és laktató.',
+    metaDescription: 'Diétás görög joghurt eper fagylalt recept. Magas fehérje, alacsony kalória — a tökéletes diétás fagylalt recept fogyókúrázóknak.',
+    category: 'Diétás', difficulty: 'Könnyű', time: '15 perc', servings: 4,
+    image: '/images/recipe-6.png', hasVideo: false,
+    keywords: ['diétás fagylalt', 'görög joghurt fagylalt', 'alacsony kalóriás fagyi', 'fogyókúrás fagylalt', 'egészséges fagylalt recept'],
+    ingredients: ['500 g zsírszegény görög joghurt (0%)', '300 g eper', '3 ek méz', '1 tk vaníliaesszencia', 'csipet só'],
+    steps: ['Turmixold le az epret sima pürének.', 'Keverd össze a joghurttal, mézzel, vaníliával és sóval.', 'Fagylaltozd le gépben, vagy fagyaszd formában pálcikával.', 'Kálóriatartalom: ~90 kcal/adag']
+  },
+  {
+    id: 123, title: 'Zöldtea-Matcha Joghurt Sorbet (Diétás)', slug: 'matcha-joghurt-sorbet-dietas',
+    description: 'Matcha és görög joghurt kombinációja — antioxidáns-bomba, alacsony kalóriás, tele egészséges anyagokkal. Diéta mellett is megérdemled.',
+    metaDescription: 'Diétás matcha joghurt sorbet recept. Alacsony kalória, magas antioxidáns — a fogyókúrás fagylalt új kedvence.',
+    category: 'Diétás', difficulty: 'Könnyű', time: '10 perc', servings: 4,
+    image: '/images/recipe-24.png', hasVideo: false,
+    keywords: ['matcha sorbet', 'diétás fagylalt', 'fogyókúrás matcha fagyi', 'egészséges sorbet recept'],
+    ingredients: ['400 g görög joghurt', '200 ml kókusztej (könnyű)', '2 ek ceremonial matcha por', '3 ek eritritol', '1 lime leve'],
+    steps: ['Keverd össze a joghurtot, kókusztejet, matchát és eritritolt.', 'Add hozzá a lime levét, homogenizáld.', 'Fagylaltozd le gépen, vagy fagyaszd és 2 óránként keverd.', 'Egy adag: ~70 kcal, 6g fehérje.']
+  },
+  {
+    id: 124, title: 'Banán Nice Cream – 1 hozzávalóból', slug: 'banan-nice-cream-egy-hozzavaloval',
+    description: 'Csak fagyasztott banánból — turmixolva selymes, krémes fagylalt keletkezik! Teljesen természetes, vegán, nulla hozzáadott cukor.',
+    metaDescription: 'Banán nice cream recept 1 hozzávalóból. Fagyasztott banán = tökéletes krémes fagylalt, cukor és tejszín nélkül. A legegészségesebb fagyi.',
+    category: 'Diétás', difficulty: 'Könnyű', time: '5 perc', servings: 2,
+    image: '/images/recipe-40.png', hasVideo: true,
+    keywords: ['nice cream recept', 'banán fagylalt', 'egyhozzávalós fagyi', 'vegán nice cream', 'fogyókúrás fagylalt'],
+    ingredients: ['4 érett, fagyasztott banán', 'ízlés szerint: kakaópor / eper / mogyoróvaj / vanília'],
+    steps: ['Fagyaszd a meghámozott banánokat 6-8 óráig.', 'Tedd a turmixba (nagy teljesítményű szükséges) és turmixold amíg selymes.', 'Az első perc darabos lesz — kitartás, krémes lesz!', 'Edd azonnal, vagy fagyaszd vissza 1 órára szilárdabb állaghoz.']
+  },
+
+  // ── KETO ───────────────────────────────────────────────
+  {
+    id: 125, title: 'Keto Csokoládé Fagylalt (Eritritolos)', slug: 'keto-csokolade-fagylalt',
+    description: 'Szénhidrátszegény keto csokis fagylalt eritritollal édesítve — szuper krémes, intenzív csokoládéíz, szénhidráttartalma csak 3g/adag.',
+    metaDescription: 'Keto csokoládé fagylalt recept eritritollal. Alacsony szénhidrát, magas zsír — az ideális keto diétás fagylalt recept.',
+    category: 'Keto', difficulty: 'Közepes', time: '40 perc', servings: 6,
+    image: '/images/recipe-3.png', hasVideo: false,
+    keywords: ['keto fagylalt', 'keto csokoládé fagyi', 'szénhidrátmentes fagylalt', 'eritritolos fagylalt', 'low carb fagylalt'],
+    ingredients: ['400 ml nehéztejszín (36%)', '100 ml kókusztej', '80 g eritritol', '40 g kakaópor (cukrozatlan)', '3 tojássárgája', 'csipet só', '1 tk vanília'],
+    steps: ['Melegítsd a kókusztejet a kakaóporral simára keverve.', 'Verd fel a tojásokat az eritritollal.', 'Főzd crème anglaise-t, hűtsd le teljesen.', 'Verd kemény habbá a nehéztejszínt, forgasd a krémes alapba.', 'Fagylaltozd 25 percig, fagyaszd 4 óráig. Szénhidráttartalom: 3g/adag.']
+  },
+  {
+    id: 126, title: 'Keto Áfonyás Fagylalt Süti Nélkül', slug: 'keto-afonya-fagylalt',
+    description: 'Friss áfonyával, nehéztejszínnel és eritritollal — keto kompatibilis, gyönyörű lila árnyalatú fagylalt. Szénhidrát: csak 4g adag.',
+    metaDescription: 'Keto áfonyás fagylalt recept. Alacsony szénhidrát, gyönyörű szín, intenzív íz — a keto diéta legjobb desszertje.',
+    category: 'Keto', difficulty: 'Könnyű', time: '20 perc', servings: 4,
+    image: '/images/recipe-2.png', hasVideo: false,
+    keywords: ['keto áfonya fagylalt', 'low carb áfonya fagyi', 'keto desszert recept', 'szénhidrátmentes fagyi'],
+    ingredients: ['400 ml nehéztejszín', '300 g friss áfonya', '70 g eritritol', '1 ek citromlé', 'csipet xantán (textúra)'],
+    steps: ['Turmixold le az áfonyát, szűrd át.', 'Keverd a tejszínt az eritritollal, áfonyapürével és citromlével.', 'Adj hozzá minimális xantánt a jobb textúráért.', 'Fagylaltozd gépen.']
+  },
+  {
+    id: 127, title: 'Keto Epres Sajttorta Fagylalt', slug: 'keto-epres-sajttorta-fagylalt',
+    description: 'Keto sajttorta ízélmény fagylalt formában — cream cheese, tejszín, eper, eritritol. Szénhidrátszegény, de gazdag és kielégítő.',
+    metaDescription: 'Keto epres sajttorta fagylalt. Cream cheese + eper + eritritol = keto álom desszert, gram szénhidrátban számolva is elfogadható.',
+    category: 'Keto', difficulty: 'Közepes', time: '30 perc', servings: 6,
+    image: '/images/recipe-43.png', hasVideo: false,
+    keywords: ['keto sajttorta fagylalt', 'cream cheese fagylalt', 'keto desszert', 'sajttorta fagyi recept'],
+    ingredients: ['200 g krémsajt (Philadelphia)', '300 ml nehéztejszín', '200 g eper', '80 g eritritol', '1 tk vanília', '1 ek citromlé'],
+    steps: ['Lazítsd fel a krémsajtot habverővel.', 'Verd félkeményre a tejszínt, keverd a krémsajthoz.', 'Turmixold az epret sima pürének, keverd bele.', 'Édesítsd eritritollal, add hozzá a citromlevet és vaníliát.', 'Fagylaltozd gépen vagy fagyaszd formában.']
+  },
+
+  // ── CUKORBETEG ─────────────────────────────────────────
+  {
+    id: 128, title: 'Cukorbeteg Vaníliás Fagylalt (Steviával)', slug: 'cukorbeteg-vanilias-fagylalt-stevia',
+    description: 'Valódi bourbon vanília, teljes tej és stevia — vércukrot nem emelő, alacsony glikémiás indexű fagylalt. Cukorbetegeknek ajánlott.',
+    metaDescription: 'Cukorbeteg vaníliás fagylalt recept steviával. Alacsony glikémiás index, valódi vaníliaíz — a cukorbeteg-barát fagylalt receptje.',
+    category: 'Cukorbeteg', difficulty: 'Közepes', time: '40 perc', servings: 6,
+    image: '/images/recipe-1.png', hasVideo: false,
+    keywords: ['cukorbeteg fagylalt', 'steviás fagylalt', 'diabéteszes fagylalt', 'alacsony glikémiás fagyi', 'cukor nélküli fagylalt'],
+    ingredients: ['500 ml teljes tej', '200 ml tejszín', '4 tojássárgája', '15-20 csepp folyékony stevia', '2 rúd vanília', 'csipet só'],
+    steps: ['Vágd fel és kaparj ki a vanília magokat.', 'Melegítsd a tejet és tejszínt a vaníliarúddal 80°C-ra.', 'Keverd össze a tojásokat steviával.', 'Főzd crème anglaise-t 82°C-ra, szűrd le.', 'Hűtsd teljesen, fagylaltozd le. GI index: ~25']
+  },
+  {
+    id: 129, title: 'Cukorbeteg Epres Joghurt Fagyi', slug: 'cukorbeteg-epres-joghurt-fagyi',
+    description: 'Cukormentes epres görög joghurt fagylalt eritritollal — friss, frissítő, és nem emeli meg a vércukrot. Diétás és diabéteszes ajánlott.',
+    metaDescription: 'Cukorbeteg epres fagylalt recept. Görög joghurt + eper + eritritol — alacsony GI, bőséges fehérje, tökéletes cukorbeteg desszert.',
+    category: 'Cukorbeteg', difficulty: 'Könnyű', time: '15 perc', servings: 4,
+    image: '/images/recipe-20.png', hasVideo: false,
+    keywords: ['cukorbeteg eper fagylalt', 'diabéteszes fagylalt recept', 'cukor nélküli joghurtfagyi', 'eritritolos eper fagyi'],
+    ingredients: ['400 g görög joghurt', '300 g friss eper', '60 g eritritol', '1 tk vanília', '1 ek citromlé'],
+    steps: ['Turmixold a felét az epernek, a másik felét hagyd darabosnak.', 'Keverd össze a joghurttal, eritritollal, vaníliával.', 'Add hozzá a citromlevet.', 'Fagylaltozd le, vagy töltsd jégkrém formákba.']
+  },
+  {
+    id: 130, title: 'Málnás-Cukormentes Sorbet (GI-barát)', slug: 'malnas-cukormentes-sorbet-gi-barat',
+    description: 'Friss málnából és agávé szirupból készült alacsony GI-s sorbet — természetes, frissítő, cukorbetegeknek is ajánlott.',
+    metaDescription: 'Cukormentes málna sorbet cukorbetegeknek. Friss málna + agávé szirup — alacsony glikémiás, mégis teli természetes édességgel.',
+    category: 'Cukorbeteg', difficulty: 'Könnyű', time: '15 perc', servings: 4,
+    image: '/images/recipe-39.png', hasVideo: false,
+    keywords: ['cukormentes málna sorbet', 'diabéteszes sorbet', 'agávés fagylalt', 'alacsony GI sorbet recept'],
+    ingredients: ['500 g friss málna', '3 ek agávé szirup', '2 ek citromlé', '100 ml víz', 'csipet só'],
+    steps: ['Turmixold a málnát simára, szűrd át.', 'Adj hozzá agávé szirupot, citromlevet és egy kis vizet.', 'Fagylaltozd gépen, vagy fagyaszd és óránként forgasd.', 'Tálald friss málnával díszítve.']
+  },
+
+  // ── PROTEIN ────────────────────────────────────────────
+  {
+    id: 131, title: 'Csokoládé Protein Fagylalt', slug: 'csokolade-protein-fagylalt',
+    description: '25g fehérje adagonként — csokoládé protein por, görög joghurt, kakaó és eritritol. Az edzés utáni tökéletes regeneráló desszert.',
+    metaDescription: 'Csokoládé protein fagylalt recept edzés után. 25g fehérje/adag, magas fehérje alacsony kalória — a sportoló fagylaltja.',
+    category: 'Protein', difficulty: 'Könnyű', time: '10 perc', servings: 2,
+    image: '/images/recipe-26.png', hasVideo: false,
+    keywords: ['protein fagylalt', 'fehérje fagylalt', 'edzés utáni fagylalt', 'magas fehérje fagyi', 'sportoló fagylalt recept'],
+    ingredients: ['400 g görög joghurt (0%)', '2 adag csokoládé protein por', '2 ek kakaópor', '2 ek eritritol', '100 ml mandulatej', 'csipet só'],
+    steps: ['Keverd össze az összes összetevőt turmixban simára.', 'Fagylaltozd gépen, vagy töltsd formákba.', 'Makrók adagonként: ~200kcal, 25g fehérje, 5g szénhidrát.']
+  },
+  {
+    id: 132, title: 'Vaníliás Kazeinprot Éjszakai Fagylalt', slug: 'vanilias-kazein-ejszakai-fagylalt',
+    description: 'Lassú felszívódású kazein fehérjével készített vaníliás fagylalt — ideális lefekvés előtt, egész éjjel táplálja az izmokat.',
+    metaDescription: 'Vaníliás kazein protein fagylalt recept. Lassú fehérje, tökéletes edzés után vagy lefekvés előtt — a sportoló álomfagyija.',
+    category: 'Protein', difficulty: 'Könnyű', time: '10 perc', servings: 2,
+    image: '/images/recipe-1.png', hasVideo: false,
+    keywords: ['kazein protein fagylalt', 'éjszakai protein fagyi', 'vaníliás protein fagylalt', 'sportoló desszert'],
+    ingredients: ['2 adag vaníliás kazein protein por', '300 g görög joghurt', '100 ml mandulatej', '1 ek eritritol', '1 tk vanília kivonat'],
+    steps: ['Turmixold össze az összes hozzávalót simára.', 'Ha túl sűrű, adj hozzá még egy kis mandulatejet.', 'Tedd mélyhűtőbe 1-2 óráig.', 'Vegyük ki 10 perccel tálalás előtt.']
+  },
+  {
+    id: 133, title: 'Epres Fehérje Sorbet', slug: 'epres-feherje-sorbet',
+    description: 'Görög joghurtból és eper protein porból készült könnyű sorbet — 20g fehérje adagonként, kevés szénhidrát, pazar eperszín.',
+    metaDescription: 'Epres fehérje sorbet recept sportolóknak. Görög joghurt + eper + protein por = frissítő magas fehérje fagyi recept.',
+    category: 'Protein', difficulty: 'Könnyű', time: '15 perc', servings: 3,
+    image: '/images/recipe-2.png', hasVideo: false,
+    keywords: ['epres protein sorbet', 'fehérje sorbet', 'eper fagylalt sportolóknak', 'protein desszert recept'],
+    ingredients: ['300 g görög joghurt', '200 g friss eper', '2 adag vanília/eper protein por', '2 ek eritritol', '1 ek citromlé'],
+    steps: ['Turmixold az epret pürének.', 'Keverd össze a joghurttal, protein porral, eritritollal és citromlével.', 'Fagylaltozd le gépben 20 percig.', 'Tálald friss eperrel.']
+  },
+
+  // ── PRÉMIUM ────────────────────────────────────────────
+  {
+    id: 134, title: 'Arany Sáfrányos Prémium Gelato', slug: 'arany-safranyos-premium-gelato',
+    description: 'Valódi spanyol sáfrány, rózsa víz, arany ételfesték — luxus iráni hagyományok alapján készült, ínyenc gelato arany pelyhekkel.',
+    metaDescription: 'Prémium sáfrányos gelato recept. Valódi sáfrány, rózsa víz és arany pelyhek — a legelegánsabb házi fagylalt recept.',
+    category: 'Prémium', difficulty: 'Haladó', time: '70 perc', servings: 6,
+    image: '/images/recipe-22.png', hasVideo: true,
+    keywords: ['sáfrányos fagylalt', 'prémium gelato', 'luxus fagylalt recept', 'arany fagyi', 'iráni fagylalt'],
+    ingredients: ['500 ml teljes tej', '200 ml nehéztejszín', '1/4 tk minőségi sáfrány', '80 ml rózsavíz', '4 tojássárgája', '150 g cukor', 'ehető arany pelyhek díszítéshez'],
+    steps: ['Áztatd a sáfrányt 30 percig meleg tejben.', 'Főzz sűrű crème anglaise-t, add hozzá a sáfrányos tejet.', 'Szűrd le, keverd hozzá a rózsavizet.', 'Hűtsd teljesen, fagylaltozd gelato stílusban (lassabb, kevesebb levegő).', 'Tálaláskor díszítsd arany pelyhekkel.']
+  },
+  {
+    id: 135, title: 'Truffle & Earl Grey Fagylalt', slug: 'truffle-earl-grey-fagylalt',
+    description: 'Earl Grey tea infúziójával és fekete szarvasgomba-aroma cseppekkel — a legmerészebb prémium fagylalt, ami valaha készült.',
+    metaDescription: 'Earl Grey truffle prémium fagylalt recept. Szarvasgomba + Earl Grey tea = merész gourmet ízélmény fagylalt formában.',
+    category: 'Prémium', difficulty: 'Haladó', time: '60 perc', servings: 4,
+    image: '/images/recipe-32.png', hasVideo: false,
+    keywords: ['earl grey fagylalt', 'szarvasgombás fagylalt', 'prémium fagylalt recept', 'gourmet fagyi', 'truffle fagylalt'],
+    ingredients: ['500 ml tejszín', '4 ek Earl Grey tea levelek', '4 tojássárgája', '120 g cukor', '3-4 csepp szarvasgomba-olaj', 'só pehellyel'], 
+    steps: ['Forrald a tejszínt, add hozzá a teásleveleket és áztasd 15 percig.', 'Szűrd le, főzz crème anglaise-t a tojásokkal.', 'Keverés közben add hozzá a szarvasgomba olajat (kísérletezz az adaggal!).', 'Hűtsd le, fagylaltozd, sós pehellyel tálald.']
+  },
+  {
+    id: 136, title: 'Fehér Csokoládé Wasabi Fagylalt', slug: 'feher-csokolade-wasabi-fagylalt',
+    description: 'Édes fehér csokoládé és csípős wasabi — merész, felnőtt ízpárosítás, ami meglepi és rabul ejti az ízlelőbimbókat.',
+    metaDescription: 'Fehér csokoládé wasabi fagylalt recept. Édes és csípős kontrasztja — a legbátrabb prémium fagylalt kísérlet receptje.',
+    category: 'Prémium', difficulty: 'Haladó', time: '50 perc', servings: 4,
+    image: '/images/recipe-36.png', hasVideo: false,
+    keywords: ['wasabi fagylalt', 'fehér csokoládé fagyi', 'prémium fagylalt', 'különleges fagylalt recept', 'wasabi desszert'],
+    ingredients: ['150 g fehér csokoládé', '400 ml tejszín', '100 ml tej', '3 tojássárgája', '80 g cukor', '1-2 tk wasabi paszta (erősség szerint)'],
+    steps: ['Olvasd fel a fehér csokoládét.', 'Főzz crème anglaise-t, keverd a csokoládéhoz.', 'Hagyd hűlni 40°C-ra, majd keverd hozzá a wasabi pasztát (óvatosan!).', 'Hűtsd teljesen, fagylaltozd le.', 'Tálald szezámmagokkal és nori-csíkokkal.']
+  },
+
+  // ── ALKOHOLOS ──────────────────────────────────────────
+  {
+    id: 137, title: 'Bourbon Whisky Karamell Fagylalt', slug: 'bourbon-whisky-karamell-fagylalt',
+    description: 'Kentucky bourbon, házi sós karamell és pirított pekándió — felnőtt ízek, felnőtt desszert. Az ősz és tél kedvence.',
+    metaDescription: 'Bourbon whisky karamell fagylalt recept. Alkoholos felnőtt fagylalt házi sós karamellel és pekándióval — prémium élmény.',
+    category: 'Alkoholos', difficulty: 'Haladó', time: '60 perc', servings: 6,
+    image: '/images/recipe-23.png', hasVideo: false,
+    keywords: ['bourbon fagylalt', 'whisky fagylalt', 'alkoholos fagylalt recept', 'karamell whisky fagyi', 'felnőtt fagylalt'],
+    ingredients: ['500 ml tejszín', '4 tojássárgája', '150 g cukor', '80 ml Kentucky bourbon', '100 g pekándió', '1 tk tengeri só'],
+    steps: ['Pirítsd meg a pekándiót pici sóval, tedd félre.', 'Főzz karamellt a cukorból, majd add hozzá a tejszínt.', 'Főzz tojásos krémet, keverd a karamellhoz.', 'Amikor lehűlt 30°C alá, add hozzá a bourbont.', 'Fagylaltozd le, forgasd bele a pekándiót.']
+  },
+  {
+    id: 138, title: 'Tiramisu Amaretto Fagylalt', slug: 'tiramisu-amaretto-fagylalt',
+    description: 'Savoiardi keksszel, espressóval és Amaretto likőrrel rétegzett tiramisu fagylalt — pontosan olyan, mint az igazi tiramisu, csak fagyasztva.',
+    metaDescription: 'Tiramisu amaretto fagylalt recept. Savoiardi, espresso, Amaretto és mascarpone — a klasszikus olasz desszert fagyasztva.',
+    category: 'Alkoholos', difficulty: 'Haladó', time: '60 perc', servings: 8,
+    image: '/images/recipe-30.png', hasVideo: true,
+    keywords: ['tiramisu fagylalt', 'amaretto fagyi', 'olasz alkoholos fagylalt', 'mascarpone fagylalt', 'tiramisu recept'],
+    ingredients: ['250 g mascarpone', '400 ml tejszín', '4 tojás', '150 g cukor', '100 ml erős espresso', '50 ml Amaretto', '8 szelet savoiardi', 'kakaópor'],
+    steps: ['Főzz sabayont a tojásokból és cukorból.', 'Keverd a mascarpone-t a sabayonhoz.', 'Verd fel a tejszínt, forgasd bele.', 'Add hozzá az Amarettót.', 'Áztasd a savoiardi-t espressóban, rétegenként fagyaszd a krémmel.', 'Szórj kakaóport a tetejére.']
+  },
+  {
+    id: 139, title: 'Vörösboros Meggyes Fagylalt', slug: 'vorosboros-meggyes-fagylalt',
+    description: 'Főtt vörösborban áztatott meggy és fűszeres csokoládé alapon — elegáns felnőtt desszert vacsorához.',
+    metaDescription: 'Vörösboros meggyes fagylalt recept. Vörösborban főtt meggy + étcsokoládé fagylalt = elegáns felnőtt desszert vacsora után.',
+    category: 'Alkoholos', difficulty: 'Haladó', time: '75 perc', servings: 6,
+    image: '/images/recipe-18.png', hasVideo: false,
+    keywords: ['vörösboros fagylalt', 'meggyes fagyi', 'borban főtt meggy fagylalt', 'alkoholos desszert recept', 'elegáns fagylalt'],
+    ingredients: ['400 g meggy (kimagozva)', '200 ml száraz vörösbor', '100 g cukor', '1 fahéjrúd', '200 g étcsokoládé', '400 ml tejszín', '4 tojássárgája'],
+    steps: ['Főzd a meggyet a vörösborban cukorral és fahéjjal 15 percig, hűtsd le.', 'Főzz csokoládés crème anglaise-t.', 'Fagylaltozd le a csokoládés alapot.', 'Az utolsó 5 percben forgasd bele a borosmegy-t.']
+  },
+  {
+    id: 140, title: 'Pezsgős Epersorbet (Prosecco)', slug: 'pezsgos-epersorbet-prosecco',
+    description: 'Friss eper és olasz Prosecco — habzó, elegáns aperitif-fagylalt ünnepekre és különleges alkalmakra.',
+    metaDescription: 'Prosecco epres sorbet recept. Pezsgős eper sorbet aperitifként vagy desszertként — az ünnepek alkoholos fagylaltja.',
+    category: 'Alkoholos', difficulty: 'Közepes', time: '20 perc', servings: 6,
+    image: '/images/recipe-2.png', hasVideo: false,
+    keywords: ['prosecco sorbet', 'pezsgős fagylalt', 'ünnepi sorbet recept', 'epersorbet prosecco', 'alkoholos sorbet'],
+    ingredients: ['500 g friss eper', '200 ml Prosecco', '150 g cukor', '2 ek citromlé', 'friss bazsalikom'],
+    steps: ['Turmixold az epret, szűrd át.', 'Főzz cukorszirupot, hűtsd le.', 'Keverd az eperpürét a sziruppal és a Proseccóval.', 'Add hozzá a citromlevet.', 'Fagylaltozd le gépen — az alkohol kicsit lágyabbra hagyja.']
+  },
+
+  // ── KÜLÖNLEGES TOVÁBBI ─────────────────────────────────
+  {
+    id: 141, title: 'Fekete Szezám Gelato', slug: 'fekete-szezam-gelato',
+    description: 'Japán ihletésű fekete szezám paszta gelato — dimbes-domború szürke szín, diós, intenzíven nutty íz. Megrázza az ízlelőbimbókat.',
+    metaDescription: 'Fekete szezám gelato recept japán módra. Fekete szezám paszta + olasz gelato technika = a legkülönlegesebb fagylalt.',
+    category: 'Különleges', difficulty: 'Haladó', time: '60 perc', servings: 6,
+    image: '/images/recipe-32.png', hasVideo: false,
+    keywords: ['fekete szezám gelato', 'japán fagylalt', 'szezám fagyi', 'különleges gelato recept', 'ázsiai fagylalt'],
+    ingredients: ['100 g fekete szezám paszta', '500 ml teljes tej', '100 ml tejszín', '4 tojássárgája', '130 g cukor', 'fehér szezám díszítéshez'],
+    steps: ['Pirítsd meg a fekete szezámot, majd darálj belőle pasztát.', 'Melegítsd a tejet, keverd hozzá a szezám pasztát.', 'Főzz crème anglaise-t, szűrd le.', 'Hűtsd le, fagylaltozd gelato stílusban.', 'Díszítsd fehér szezámmal.']
+  },
+  {
+    id: 142, title: 'Mochi Fagylalt Golyók', slug: 'mochi-fagylalt-golyok',
+    description: 'Japán ragacsos rizstésztával (mochi) bevont mini fagylalt golyók — matcha, eper és vanília töltelékkel. Látványos és különleges.',
+    metaDescription: 'Házi mochi fagylalt recept. Japán rizstészta + fagylalt töltelék = a világ legjobb japán desszertje otthon elkészítve.',
+    category: 'Különleges', difficulty: 'Haladó', time: '90 perc', servings: 12,
+    image: '/images/recipe-44.png', hasVideo: true,
+    keywords: ['mochi fagylalt', 'japán fagylalt recept', 'mochi golyó', 'rizstésztás fagylalt', 'házi mochi'],
+    ingredients: ['200 g mochiko (ragacsos rizsliszt)', '200 ml víz', '80 g cukor', 'étkezési keményítő a nyújtáshoz', '300 g különböző fagylalt (matcha, eper, vanília)'],
+    steps: ['Keverd a mochikot vízzel és cukorral simára.', 'Gőz felett főzd rugalmasra 15-20 percig.', 'Keményítőn nyújtsd, vágj kerek lapokat.', 'Tegyél egy kanál fagyasztott fagylaltot mindegyikre.', 'Zárd be és formálj golyókat, fagyaszd 1 óráig.']
+  },
+  {
+    id: 143, title: 'Spaghetti Fagylalt (Spaghettieis)', slug: 'spaghetti-fagylalt-spaghettieis',
+    description: 'A németek leghíresebb fagylalt kreációja: vaníliás fagylalt spaghetti-présen átnyomva, epersauces „paradicsom", tejszínhab és fehér csokoládé „parmezán".',
+    metaDescription: 'Spaghetti fagylalt (Spaghettieis) recept. Vaníliás fagyi spaghettiként, epersauces és tejszínhab — a látványos német fagylalt recept.',
+    category: 'Különleges', difficulty: 'Haladó', time: '45 perc', servings: 4,
+    image: '/images/recipe-41.png', hasVideo: true,
+    keywords: ['spaghetti fagylalt', 'spaghettieis recept', 'látványos fagylalt', 'különleges fagyi', 'spaghetti fagyi recept'],
+    ingredients: ['600 g vaníliás fagylalt', '300 g eper', '3 ek cukor', '1 ek citromlé', 'tejszínhab', '50 g fehér csokoládé (reszelve)', 'spaghetti-prés vagy tészta szita'],
+    steps: ['Készíts epersauces-t: turmixold az epret cukorral és citromlével.', 'Tedd a fagylaltot tészta szitán vagy spaghetti présen át — vaníliás csíkok jönnek ki.', 'Tányérra helyezd a spagetti formájú fagylaltot.', 'Öntsd rá az epersauces-t a „paradicsomszósz" hatásért.', 'Nyomj tejszínhabot és reszelj rá fehér csokoládét.']
+  },
+  {
+    id: 144, title: 'Fagylalt Torta Szülinapra', slug: 'fagylalt-torta-szulinapra',
+    description: 'Oreo keksz alap, három réteg különböző fagylalt, csokoládé ganache tetővel — lenyűgöző születésnapi fagylalt torta otthon.',
+    metaDescription: 'Fagylalt torta recept szülinapra. Oreo alap + háromréteg fagylalt + csokoládé ganache — az ünnepi fagylalt torta receptje.',
+    category: 'Különleges', difficulty: 'Haladó', time: '120 perc (+fagyasztás)', servings: 12,
+    image: '/images/recipe-45.png', hasVideo: true,
+    keywords: ['fagylalt torta recept', 'szülinapi fagylalt', 'fagylalttorta', 'házi fagylalt torta', 'ünnepi fagylalt'],
+    ingredients: ['300 g Oreo keksz', '80 g vaj', '500 g vaníliás fagylalt', '500 g csokis fagylalt', '500 g epres fagylalt', '200 g étcsokoládé', '200 ml tejszín', 'gyertyák díszítéshez'],
+    steps: ['Törd össze az Oreot, keverd olvadt vajjal, nyomj a forma aljára.', 'Fagyaszd 30 percig az alapot.', 'Tedd rá rétegesen a fagylaltokat (minden réteg után fagyaszd 30 percig).', 'Öntözd le olvasztott ganache-zal, díszítsd.', 'Fagyaszd 4-6 óráig, majd tálald.']
+  },
+  {
+    id: 145, title: 'Jégkrém Csokiban (Házi Magnum)', slug: 'jegkrem-csokiban-hazi-magnum',
+    description: 'Saját készítésű vaníliás jégkrém pálcikán, majd kézzel mártva étcsokoládéba — a házi Magnum-élmény tökéletes receptje.',
+    metaDescription: 'Házi Magnum jégkrém recept. Vaníliás jégkrém pálcikán, csokoládéba mártva — így csináld a legkreatívabb házi fagylaltot.',
+    category: 'Különleges', difficulty: 'Közepes', time: '40 perc (+fagyasztás)', servings: 8,
+    image: '/images/recipe-18.png', hasVideo: true,
+    keywords: ['házi magnum recept', 'jégkrém pálcikán csokiban', 'csokoládéba mártott fagylalt', 'magnum fagylalt recept'],
+    ingredients: ['400 ml tejszín', '200 ml tej', '4 tojássárgája', '100 g cukor', '2 rúd vanília', '300 g étcsokoládé (70%)', '50 g kókuszolaj', 'pálcikák'],
+    steps: ['Főzz vaníliás crème anglaise-t, fagylaltozd le.', 'Töltsd magnum formákba (vagy jégkockatálcába), szúrj pálcikákat, fagyaszd 4 óráig.', 'Olvasd fel a csokoládét kókuszolajjal (folyékonyabb lesz).', 'Vedd ki a formából, azonnal mártsd a csokoládéba.', 'Tedd sütőpapírra, fagyaszd vissza 15 percig.']
+  },
+  {
+    id: 146, title: 'Ice Cream Roll – Hengerelt Fagylalt', slug: 'ice-cream-roll-hengerelt',
+    description: 'Bangkoki utcai stílusú hengerelt fagylalt: folyékony fagylalt alapot megfagyasztanak egy hideg lapon, majd vékony tekercsekre göngyölik.',
+    metaDescription: 'Ice cream roll recept bangkoki módra. Hengerelt fagylalt hűtőlapon — a thai street food fagylalt otthon is elkészíthető!',
+    category: 'Különleges', difficulty: 'Haladó', time: '30 perc', servings: 2,
+    image: '/images/recipe-31.png', hasVideo: true,
+    keywords: ['ice cream roll', 'hengerelt fagylalt', 'thai fagylalt', 'bangkoki fagyi', 'hengerelt fagylalt recept'],
+    ingredients: ['400 ml tejszín', '100 ml tej', '60 g cukor', 'ízesítő (eper, mangó, matcha, csoki)', 'feltétek: friss gyümölcs, morzsa, tejszínhab'],
+    steps: ['Keverd össze a tejszínt, tejet, cukrot és ízesítőt.', 'Öntsd egy fagyasztóban -10°C-ra hűtött tálcára (vagy jégkrém lapra).', 'Gyorsan terítsd el és kaparj-lapítsd amíg megdermed.', 'Spirálisan tekerd fel spatulával vékony hengerekre.', 'Rendezd pohárba, díszítsd tetszés szerint.']
   },
 ];
 

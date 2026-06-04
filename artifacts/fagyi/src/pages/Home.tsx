@@ -8,11 +8,13 @@ import { Card, CardContent } from "@/components/ui/card";
 import { recipes, stores } from "@/lib/data";
 import { SEOHead } from "@/components/shared/SEOHead";
 
+const totalRecipeCount = recipes.length;
+
 const homeJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebPage",
   name: "fagyi.com – Magyarország Fagylalt Portálja",
-  description: "111 házi fagylalt recept, fagyizók térképe, ízvilág kalauz és profi tippek. Fedezd fel Magyarország legnagyobb fagylalt oldalát.",
+  description: `${totalRecipeCount} házi fagylalt recept, fagyizók térképe, ízvilág kalauz és profi tippek. Fedezd fel Magyarország legnagyobb fagylalt oldalát.`,
   url: "https://fagyi.com",
   isPartOf: { "@type": "WebSite", name: "fagyi.com", url: "https://fagyi.com" },
 };
@@ -39,8 +41,8 @@ export default function Home() {
   return (
     <>
       <SEOHead
-        title="fagyi.com – Magyarország #1 Fagylalt Portálja | 111 Recept"
-        description="Fedezd fel Magyarország legnagyobb fagylalt oldalát. 111 házi fagylalt recept, gelato, sorbet és parfé receptek lépésről-lépésre. Fagyizók térképe, ízvilág kalauz és profi tippek."
+        title={`fagyi.com – Magyarország #1 Fagylalt Portálja | ${totalRecipeCount} Recept`}
+        description={`Fedezd fel Magyarország legnagyobb fagylalt oldalát. ${totalRecipeCount} házi fagylalt recept: gelato, sorbet, parfé, keto, diétás, cukorbeteg, gyerekeknek receptek lépésről-lépésre. Fagyizók térképe és profi tippek.`}
         keywords="fagylalt recept, házi fagylalt, fagyi recept, gelato recept, sorbet recept, fagyizók Magyarország, házi fagyi, vanílias fagylalt, csokoládé fagylalt"
         canonical="/"
         jsonLd={homeJsonLd}
