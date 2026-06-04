@@ -6,6 +6,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
+import { SEOHead } from "@/components/shared/SEOHead";
 
 export default function Contact() {
   const { toast } = useToast();
@@ -20,6 +21,13 @@ export default function Contact() {
   };
 
   return (
+    <>
+      <SEOHead
+        title="Kapcsolat és Hirdetési Lehetőségek | fagyi.com"
+        description="Lépj kapcsolatba a fagyi.com csapatával! Hirdetési lehetőségek fagyizóknak és cukrászdáknak. Banner, doboz reklám és prémium csomag elérhető."
+        keywords="fagyi.com kapcsolat, hirdetés fagylalt oldalon, cukrászda hirdetés, fagyizó hirdetés, fagylalt portál hirdetés"
+        canonical="/kontakt"
+      />
     <div className="min-h-screen bg-white pt-24 pb-24">
       <div className="container mx-auto px-4 max-w-6xl">
         
@@ -201,5 +209,6 @@ export default function Contact() {
         </div>
       </div>
     </div>
+    </>
   );
 }

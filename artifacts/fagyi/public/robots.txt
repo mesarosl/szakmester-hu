@@ -1,2 +1,13 @@
 User-agent: *
 Allow: /
+
+# Block private paths
+Disallow: /api/
+Disallow: /*.json$
+
+# Crawl-delay for well-behaved bots
+Crawl-delay: 1
+
+# Sitemap location
+Sitemap: https://fagyi.com/sitemap.xml
+

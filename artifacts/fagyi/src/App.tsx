@@ -5,8 +5,11 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
 import Recipes from "@/pages/Recipes";
+import RecipeDetail from "@/pages/RecipeDetail";
 import Stores from "@/pages/Stores";
 import Contact from "@/pages/Contact";
+import Flavors from "@/pages/Flavors";
+import Tips from "@/pages/Tips";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 
@@ -20,6 +23,9 @@ function Router() {
         <Switch>
           <Route path="/" component={Home} />
           <Route path="/receptek" component={Recipes} />
+          <Route path="/receptek/:slug" component={RecipeDetail} />
+          <Route path="/izek" component={Flavors} />
+          <Route path="/tippek" component={Tips} />
           <Route path="/uzletek" component={Stores} />
           <Route path="/kontakt" component={Contact} />
           <Route component={NotFound} />

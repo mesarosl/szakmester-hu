@@ -3,9 +3,37 @@ import { stores } from "@/lib/data";
 import { AdZone } from "@/components/shared/AdZone";
 import { MapPin, Clock, Star, Navigation } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { SEOHead } from "@/components/shared/SEOHead";
+
+const storesJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Legjobb fagyizók Magyarországon",
+  description: "Magyarország legjobb fagyizói és cukrászdái egy helyen — értékelésekkel, nyitvatartással és elérhetőségekkel.",
+  url: "https://fagyi.com/uzletek",
+  itemListElement: stores.map((s, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    item: {
+      "@type": "IceCreamShop",
+      name: s.name,
+      address: { "@type": "PostalAddress", streetAddress: s.address, addressCountry: "HU" },
+      aggregateRating: { "@type": "AggregateRating", ratingValue: s.rating, bestRating: "5" },
+      openingHours: s.hours,
+    },
+  })),
+};
 
 export default function Stores() {
   return (
+    <>
+      <SEOHead
+        title="Fagyizók és Cukrászdák Magyarországon – Térkép és Lista | fagyi.com"
+        description="Magyarország legjobb fagyizói és cukrászdái értékelésekkel, nyitvatartással és térképpel. Budapest, Debrecen, Pécs, Győr, Miskolc és más városok."
+        keywords="fagyizók Magyarország, cukrászdák térkép, legjobb fagyizó Budapest, fagyizó közelben, fagyizó kereső"
+        canonical="/uzletek"
+        jsonLd={storesJsonLd}
+      />
     <div className="min-h-screen bg-muted/20 pt-24 pb-24">
       {/* Header */}
       <div className="bg-white border-b border-border py-12 mb-8">
@@ -136,5 +164,6 @@ export default function Stores() {
         </div>
       </div>
     </div>
+    </>
   );
 }

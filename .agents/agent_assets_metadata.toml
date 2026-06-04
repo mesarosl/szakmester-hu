@@ -102,3 +102,39 @@ id = "Jlss914b36bWRPkOj9pfS"
 uri = "file://artifacts/fagyi/public/images/shop-2.png"
 type = "image"
 title = "Ice cream shop interior"
+
+[[generated]]
+id = "9J68vOLkvti6T-dCNSYkp"
+uri = "file://attached_assets/generated_images/close_up_of_rich_ee9a.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "yRchakKhdnYBsgIVId0tA"
+uri = "file://attached_assets/generated_images/vibrant_green_pistachio_gelato_1680.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "TiqbnDPh0nTFvdDm0izqa"
+uri = "file://attached_assets/generated_images/bright_orange_mango_sorbet_73ad.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "Gs0Gl5v8p4BF9gCO7lUW6"
+uri = "file://attached_assets/generated_images/pale_yellow_lemon_granita_9bce.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "noXGGGHc2J0FTBCf4kf4z"
+uri = "file://attached_assets/generated_images/white_coconut_vegan_ice_14c3.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "9-3smTgapABp2ANjEHXpl"
+uri = "file://attached_assets/generated_images/golden_caramel_parfait_in_d512.png"
+type = "image"
+title = "generated_image"

@@ -6,6 +6,16 @@ import { AdZone } from "@/components/shared/AdZone";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { recipes, stores } from "@/lib/data";
+import { SEOHead } from "@/components/shared/SEOHead";
+
+const homeJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "fagyi.com – Magyarország Fagylalt Portálja",
+  description: "111 házi fagylalt recept, fagyizók térképe, ízvilág kalauz és profi tippek. Fedezd fel Magyarország legnagyobb fagylalt oldalát.",
+  url: "https://fagyi.com",
+  isPartOf: { "@type": "WebSite", name: "fagyi.com", url: "https://fagyi.com" },
+};
 
 const HERO_SLIDES = [
   { image: "/images/hero-1.png", title: "A nyár íze", subtitle: "Epres csoda ropogós tölcsérben" },
@@ -27,6 +37,14 @@ export default function Home() {
   }, []);
 
   return (
+    <>
+      <SEOHead
+        title="fagyi.com – Magyarország #1 Fagylalt Portálja | 111 Recept"
+        description="Fedezd fel Magyarország legnagyobb fagylalt oldalát. 111 házi fagylalt recept, gelato, sorbet és parfé receptek lépésről-lépésre. Fagyizók térképe, ízvilág kalauz és profi tippek."
+        keywords="fagylalt recept, házi fagylalt, fagyi recept, gelato recept, sorbet recept, fagyizók Magyarország, házi fagyi, vanílias fagylalt, csokoládé fagylalt"
+        canonical="/"
+        jsonLd={homeJsonLd}
+      />
     <div className="min-h-screen">
       {/* Hero Slider */}
       <section className="relative h-[80vh] min-h-[600px] w-full overflow-hidden bg-black">
@@ -269,5 +287,6 @@ export default function Home() {
         </div>
       </section>
     </div>
+    </>
   );
 }
