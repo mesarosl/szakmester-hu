@@ -90,11 +90,11 @@ export function VibrantColorful() {
         {slides.map((slide, index) => (
           <div
             key={slide.id}
-            className={\`absolute inset-0 transition-opacity duration-1000 ease-in-out \${
+            className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
               index === currentSlide ? "opacity-100 z-10" : "opacity-0 z-0"
-            }\`}
+            }`}
           >
-            <div className={\`w-full h-full bg-gradient-to-br \${slide.gradient} flex items-center justify-center relative overflow-hidden\`}>
+            <div className={`w-full h-full bg-gradient-to-br ${slide.gradient} flex items-center justify-center relative overflow-hidden`}>
               {/* Decorative blobs */}
               <div className="absolute top-20 left-20 w-64 h-64 bg-white/20 blur-3xl rounded-full mix-blend-overlay"></div>
               <div className="absolute bottom-20 right-20 w-96 h-96 bg-black/10 blur-3xl rounded-full mix-blend-overlay"></div>
@@ -126,7 +126,7 @@ export function VibrantColorful() {
             <button
               key={i}
               onClick={() => setCurrentSlide(i)}
-              className={\`w-3 h-3 rounded-full transition-all \${i === currentSlide ? "bg-white scale-150" : "bg-white/50"}\`}
+              className={`w-3 h-3 rounded-full transition-all ${i === currentSlide ? "bg-white scale-150" : "bg-white/50"}`}
             />
           ))}
         </div>
@@ -161,7 +161,7 @@ export function VibrantColorful() {
           {categories.map((cat, i) => (
             <button
               key={i}
-              className={\`\${cat.color} text-white px-6 py-3 rounded-full font-bold text-lg hover:scale-105 hover:shadow-lg transition-transform duration-300\`}
+              className={`${cat.color} text-white px-6 py-3 rounded-full font-bold text-lg hover:scale-105 hover:shadow-lg transition-transform duration-300`}
               style={{ fontFamily: "'Nunito', sans-serif" }}
             >
               {cat.name}
@@ -178,10 +178,10 @@ export function VibrantColorful() {
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
             {flavors.map((flavor, i) => (
               <div key={i} className="group cursor-pointer">
-                <div className={\`\${flavor.bg} aspect-square rounded-[2rem] flex items-center justify-center mb-4 transition-transform duration-500 group-hover:-translate-y-4 group-hover:shadow-xl\`}>
+                <div className={`${flavor.bg} aspect-square rounded-[2rem] flex items-center justify-center mb-4 transition-transform duration-500 group-hover:-translate-y-4 group-hover:shadow-xl`}>
                   <span className="text-7xl drop-shadow-md group-hover:scale-110 transition-transform duration-500">{flavor.emoji}</span>
                 </div>
-                <h4 className={\`text-center text-xl font-bold \${flavor.text}\`} style={{ fontFamily: "'Fredoka One', cursive" }}>{flavor.name}</h4>
+                <h4 className={`text-center text-xl font-bold ${flavor.text}`} style={{ fontFamily: "'Fredoka One', cursive" }}>{flavor.name}</h4>
               </div>
             ))}
           </div>
@@ -194,7 +194,7 @@ export function VibrantColorful() {
             <div className="grid md:grid-cols-3 gap-8">
               {shops.map((shop, i) => (
                 <Card key={i} className="border-0 shadow-xl shadow-orange-100/50 rounded-3xl overflow-hidden hover:-translate-y-2 transition-transform duration-300">
-                  <div className={\`h-48 bg-gradient-to-tr \${shop.gradient} flex items-center justify-center\`}>
+                  <div className={`h-48 bg-gradient-to-tr ${shop.gradient} flex items-center justify-center`}>
                     <IceCream size={64} className="text-white/80" />
                   </div>
                   <CardContent className="p-8 bg-white text-center">
@@ -225,8 +225,8 @@ export function VibrantColorful() {
             { value: "50+", label: "Fagyizó", color: "text-[#94D1BD]", bg: "bg-teal-100" },
             { value: "10k+", label: "Olvasó", color: "text-[#F5A83D]", bg: "bg-orange-100" },
           ].map((stat, i) => (
-            <div key={i} className={\`\${stat.bg} rounded-[2rem] p-10 text-center transform transition-transform hover:scale-105\`}>
-              <div className={\`text-6xl font-bold mb-2 \${stat.color}\`} style={{ fontFamily: "'Fredoka One', cursive" }}>{stat.value}</div>
+            <div key={i} className={`${stat.bg} rounded-[2rem] p-10 text-center transform transition-transform hover:scale-105`}>
+              <div className={`text-6xl font-bold mb-2 ${stat.color}`} style={{ fontFamily: "'Fredoka One', cursive" }}>{stat.value}</div>
               <div className="text-xl font-bold text-gray-700" style={{ fontFamily: "'Nunito', sans-serif" }}>{stat.label}</div>
             </div>
           ))}
