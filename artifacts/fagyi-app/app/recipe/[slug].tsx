@@ -1,6 +1,7 @@
 import { Ionicons } from "@expo/vector-icons";
 import { useGetRecipe } from "@workspace/api-client-react";
 import { Image } from "expo-image";
+import * as Haptics from "expo-haptics";
 import { LinearGradient } from "expo-linear-gradient";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import React from "react";
@@ -16,6 +17,7 @@ import {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useColors } from "@/hooks/useColors";
+import { useFavorites } from "@/hooks/useFavorites";
 
 export default function RecipeDetailScreen() {
   const { slug } = useLocalSearchParams<{ slug: string }>();
@@ -24,6 +26,7 @@ export default function RecipeDetailScreen() {
   const router = useRouter();
 
   const { data: recipe, isLoading, isError, refetch } = useGetRecipe(slug ?? "");
+  const { isFavorite, toggleFavorite } = useFavorites();
 
   const topInset = Platform.OS === "web" ? 67 : insets.top;
   const bottomInset = Platform.OS === "web" ? 34 : insets.bottom;
@@ -75,6 +78,23 @@ export default function RecipeDetailScreen() {
       >
         <Ionicons name="arrow-back" size={20} color="#FFFFFF" />
       </Pressable>
+
+      {/* Floating favorite button */}
+      {recipe && (
+        <Pressable
+          style={[styles.favoriteBtn, { top: topInset + 8 }]}
+          onPress={() => {
+            Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+            toggleFavorite(recipe);
+          }}
+        >
+          <Ionicons
+            name={isFavorite(recipe.slug) ? "heart" : "heart-outline"}
+            size={20}
+            color={isFavorite(recipe.slug) ? "#EB4770" : "#FFFFFF"}
+          />
+        </Pressable>
+      )}
 
       <ScrollView showsVerticalScrollIndicator={false}>
         {/* Hero image / gradient */}
@@ -248,6 +268,17 @@ const styles = StyleSheet.create({
   backBtn: {
     position: "absolute",
     left: 16,
+    zIndex: 10,
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "rgba(0,0,0,0.45)",
+  },
+  favoriteBtn: {
+    position: "absolute",
+    right: 16,
     zIndex: 10,
     width: 40,
     height: 40,

@@ -20,6 +20,10 @@ function NativeTabLayout() {
         <Icon sf={{ default: "fork.knife", selected: "fork.knife" }} />
         <Label>Receptek</Label>
       </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="favorites">
+        <Icon sf={{ default: "heart", selected: "heart.fill" }} />
+        <Label>Kedvenceim</Label>
+      </NativeTabs.Trigger>
       <NativeTabs.Trigger name="stores">
         <Icon sf={{ default: "map", selected: "map.fill" }} />
         <Label>Fagyizók</Label>
@@ -87,6 +91,18 @@ function ClassicTabLayout() {
               <SymbolView name="fork.knife" tintColor={color} size={24} />
             ) : (
               <Ionicons name="ice-cream-outline" size={22} color={color} />
+            ),
+        }}
+      />
+      <Tabs.Screen
+        name="favorites"
+        options={{
+          title: "Kedvenceim",
+          tabBarIcon: ({ color, focused }) =>
+            isIOS ? (
+              <SymbolView name={focused ? "heart.fill" : "heart"} tintColor={color} size={24} />
+            ) : (
+              <Ionicons name={focused ? "heart" : "heart-outline"} size={22} color={color} />
             ),
         }}
       />

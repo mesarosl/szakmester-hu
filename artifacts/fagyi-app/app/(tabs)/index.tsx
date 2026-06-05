@@ -20,15 +20,18 @@ import {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useColors } from "@/hooks/useColors";
+import { useFavorites } from "@/hooks/useFavorites";
 
 const CATEGORIES = ["Mind", "Tejszínes", "Gyümölcsös", "Vegán", "Szorbé", "Krém"];
 
 function RecipeCard({ recipe }: { recipe: Recipe }) {
   const colors = useColors();
   const router = useRouter();
+  const { isFavorite, toggleFavorite } = useFavorites();
   const domain = process.env.EXPO_PUBLIC_DOMAIN;
   const imageUrl =
     recipe.image && domain ? `https://${domain}${recipe.image}` : null;
+  const favorited = isFavorite(recipe.slug);
 
   return (
     <Pressable
@@ -59,6 +62,20 @@ function RecipeCard({ recipe }: { recipe: Recipe }) {
           />
         </LinearGradient>
       )}
+      <Pressable
+        style={styles.heartOverlay}
+        onPress={() => {
+          Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+          toggleFavorite(recipe);
+        }}
+        hitSlop={6}
+      >
+        <Ionicons
+          name={favorited ? "heart" : "heart-outline"}
+          size={18}
+          color={favorited ? colors.primary : "rgba(255,255,255,0.9)"}
+        />
+      </Pressable>
       <View style={styles.recipeCardContent}>
         <Text
           style={[styles.recipeCardCategory, { color: colors.primary }]}
@@ -326,6 +343,18 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.08,
     shadowRadius: 8,
     elevation: 3,
+  },
+  heartOverlay: {
+    position: "absolute",
+    top: 8,
+    right: 8,
+    zIndex: 10,
+    width: 30,
+    height: 30,
+    borderRadius: 15,
+    backgroundColor: "rgba(0,0,0,0.25)",
+    alignItems: "center",
+    justifyContent: "center",
   },
   recipeCardImage: {
     width: "100%",

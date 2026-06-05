@@ -21,6 +21,7 @@ import {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useColors } from "@/hooks/useColors";
+import { useFavorites } from "@/hooks/useFavorites";
 
 const CATEGORIES = ["Mind", "Tejszínes", "Gyümölcsös", "Vegán", "Szorbé", "Krém"];
 
@@ -28,6 +29,7 @@ export default function RecipesScreen() {
   const colors = useColors();
   const insets = useSafeAreaInsets();
   const router = useRouter();
+  const { isFavorite, toggleFavorite } = useFavorites();
   const [search, setSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("Mind");
   const [refreshing, setRefreshing] = useState(false);
@@ -57,6 +59,7 @@ export default function RecipesScreen() {
   const renderRecipe = ({ item }: { item: Recipe }) => {
     const imageUrl =
       item.image && domain ? `https://${domain}${item.image}` : null;
+    const favorited = isFavorite(item.slug);
     return (
       <Pressable
         style={[
@@ -151,12 +154,20 @@ export default function RecipesScreen() {
             </View>
           </View>
         </View>
-        <Ionicons
-          name="chevron-forward"
-          size={18}
-          color={colors.mutedForeground}
-          style={{ alignSelf: "center", marginRight: 4 }}
-        />
+        <Pressable
+          style={{ alignSelf: "center", paddingHorizontal: 12 }}
+          onPress={() => {
+            Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+            toggleFavorite(item);
+          }}
+          hitSlop={8}
+        >
+          <Ionicons
+            name={favorited ? "heart" : "heart-outline"}
+            size={22}
+            color={favorited ? colors.primary : colors.mutedForeground}
+          />
+        </Pressable>
       </Pressable>
     );
   };
