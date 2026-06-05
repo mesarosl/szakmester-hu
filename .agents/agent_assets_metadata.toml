@@ -1349,3 +1349,9 @@ id = "ZphrtlTtMIWmmGKOdHA86"
 uri = "file://fagylalt-fagyi-com.zip"
 type = "unspecified"
 title = "fagylalt-fagyi-com.zip – Teljes forráskód + összes kép"
+
+[[outputs]]
+id = "1t1fmO1ogpO-EK5GvzE8C"
+uri = "file://fagyi-com.zip"
+type = "unspecified"
+title = "fagyi.com forráskód"
