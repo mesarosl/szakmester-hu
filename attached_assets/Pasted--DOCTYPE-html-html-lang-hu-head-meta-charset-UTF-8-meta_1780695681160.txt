@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
+    <meta name="theme-color" content="#e11d6a" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="fagyi.com" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>fagyi.com – Magyarország Fagylalt Portálja | 999 Recept, Fagyizók, Ízek</title>
+    <meta name="description" content="fagyi.com – Magyarország legnagyobb fagylalt oldala. 999 házi fagylalt recept, gelato, sorbet, parfé, videós útmutatók, fagyizók térképe és profi tippek. Fedezd fel a fagyi világát!" />
+    <meta name="keywords" content="fagylalt recept, házi fagylalt, fagyi recept, gelato recept, sorbet recept, fagyizók Magyarország, házi fagyi, vaníliás fagylalt recept, csokis fagylalt, vegán fagylalt" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta http-equiv="content-language" content="hu" />
+    <meta name="language" content="Hungarian" />
+    <meta name="author" content="fagyi.com" />
+    <meta name="copyright" content="fagyi.com" />
+    <meta name="geo.region" content="HU" />
+    <meta name="geo.placename" content="Budapest" />
+    <meta name="geo.country" content="Hungary" />
+    <link rel="canonical" href="https://fagyi.com/" />
+    <link rel="alternate" hreflang="hu" href="https://fagyi.com/" />
+    <link rel="alternate" hreflang="x-default" href="https://fagyi.com/" />
+    <meta property="og:title" content="fagyi.com – Magyarország Fagylalt Portálja" />
+    <meta property="og:description" content="999 házi fagylalt recept, gelato, sorbet, parfé. Videós útmutatók, fagyizók térképe és profi tippek." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://fagyi.com/" />
+    <meta property="og:image" content="https://fagyi.com/opengraph.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="fagyi.com – Magyarország fagylalt portálja, 999 recept" />
+    <meta property="og:locale" content="hu_HU" />
+    <meta property="og:site_name" content="fagyi.com" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="fagyi.com – Magyarország Fagylalt Portálja" />
+    <meta name="twitter:description" content="999 házi fagylalt recept, fagyizók és tippek. Fedezd fel a fagyi világát!" />
+    <meta name="twitter:image" content="https://fagyi.com/opengraph.jpg" />
+    <meta name="twitter:image:alt" content="fagyi.com – Magyarország fagylalt portálja" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="preload" href="/fonts/fonts.css" as="style" />
+    <link rel="stylesheet" href="/fonts/fonts.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"fagyi.com","url":"https://fagyi.com","logo":"https://fagyi.com/favicon.svg","description":"Magyarország legnagyobb fagylalt portálja — receptek, fagyizók és tippek.","contactPoint":{"@type":"ContactPoint","email":"info@fagyi.com","contactType":"customer service","availableLanguage":"Hungarian"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"fagyi.com","url":"https://fagyi.com","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://fagyi.com/receptek?q={search_term_string}"},"query-input":"required name=search_term_string"}}</script>
+    <script type="module" crossorigin src="/assets/index-DHVeZ4R8.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CbLASwPt.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
