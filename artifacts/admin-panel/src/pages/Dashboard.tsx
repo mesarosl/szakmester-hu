@@ -4,6 +4,72 @@ import StoresTab from "./StoresTab";
 import BannersTab from "./BannersTab";
 import RecipesTab from "./RecipesTab";
 
+function ExportPanel() {
+  const [state, setState] = useState<"idle" | "loading" | "done" | "error">("idle");
+  const [msg, setMsg]     = useState("");
+
+  async function handleExport() {
+    setState("loading");
+    setMsg("");
+    try {
+      const res = await fetch("/api/admin/export", { credentials: "include" });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({ error: "Ismeretlen hiba" }));
+        throw new Error((err as { error?: string }).error ?? "Hiba");
+      }
+      const blob = await res.blob();
+      const url  = URL.createObjectURL(blob);
+      const a    = document.createElement("a");
+      a.href     = url;
+      a.download = `fagyi-com-${new Date().toISOString().slice(0, 10)}.zip`;
+      a.click();
+      URL.revokeObjectURL(url);
+      setState("done");
+      setMsg("✓ ZIP letöltve — töltsd fel a cPanel fájlkezelőjébe.");
+      setTimeout(() => setState("idle"), 6000);
+    } catch (e) {
+      setState("error");
+      setMsg(`✗ ${e instanceof Error ? e.message : "Export sikertelen"}`);
+      setTimeout(() => setState("idle"), 6000);
+    }
+  }
+
+  return (
+    <div className="mt-8 bg-gradient-to-br from-primary/5 to-primary/10 border border-primary/20 rounded-2xl p-6">
+      <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+        <div className="flex-1">
+          <h3 className="font-bold text-foreground text-base flex items-center gap-2">
+            📦 Weboldal exportálása cPanel-re
+          </h3>
+          <p className="text-sm text-muted-foreground mt-1">
+            Legenerálja a teljes weboldalt ZIP-be (frontend build + PHP fájlok + adatok + képek).
+            A ZIP-et feltöltöd a cPanel fájlkezelőjébe és kibontod — kész.
+          </p>
+          {msg && (
+            <p className={`mt-2 text-sm font-medium ${state === "error" ? "text-destructive" : "text-green-700"}`}>
+              {msg}
+            </p>
+          )}
+        </div>
+        <button
+          onClick={() => void handleExport()}
+          disabled={state === "loading"}
+          className="flex-shrink-0 px-6 py-3 rounded-xl bg-primary text-primary-foreground font-semibold text-sm hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 transition-opacity"
+        >
+          {state === "loading" ? (
+            <>
+              <span className="w-4 h-4 rounded-full border-2 border-white/40 border-t-white animate-spin" />
+              Build folyamatban (~30s)...
+            </>
+          ) : (
+            "⬇️ ZIP letöltés"
+          )}
+        </button>
+      </div>
+    </div>
+  );
+}
+
 type Tab = "overview" | "stores" | "banners" | "recipes" | "newsletter";
 
 interface Stats {
@@ -58,6 +124,8 @@ function OverviewTab() {
           <li>📧 Hírlevél feliratkozók megtekintése → <strong>Feliratkozók</strong> tab</li>
         </ul>
       </div>
+
+      <ExportPanel />
     </div>
   );
 }

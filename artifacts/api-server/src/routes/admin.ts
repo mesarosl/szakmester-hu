@@ -1,8 +1,15 @@
 import { Router, type Request, type Response, type NextFunction } from "express";
 import multer from "multer";
-import { resolve, extname } from "path";
-import { mkdirSync } from "fs";
+import { resolve, extname, join } from "path";
+import { mkdirSync, existsSync, readdirSync, statSync } from "fs";
+import { execSync } from "child_process";
+import { createRequire } from "node:module";
+import type archiverType from "archiver";
 import { storeStorage, bannerStorage, recipeStorage, newsletterStorage, isUniqueConstraintError } from "../lib/storage.js";
+
+const _require = createRequire(import.meta.url);
+// eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+const archiver = _require("archiver") as typeof archiverType;
 
 const UPLOADS_DIR = resolve(process.cwd(), "uploads");
 
@@ -258,6 +265,94 @@ router.get("/stats", requireAuth, async (_req: Request, res: Response) => {
     recipes: recipes.length,
     newsletter: newsletter.length,
   });
+});
+
+// ─── Export: teljes cPanel ZIP generálás ─────────────────────────────────────
+router.get("/export", requireAuth, async (req: Request, res: Response) => {
+  try {
+    req.log.info("Starting site export...");
+
+    // 1. Frontend build
+    const workspaceRoot = resolve(process.cwd(), ".."); // /workspace
+    const frontendDir   = resolve(workspaceRoot, "artifacts/fagyi");
+    const distDir       = resolve(frontendDir, "dist/public");
+    const cpanelPhpDir  = resolve(workspaceRoot, "scripts/cpanel");
+
+    req.log.info("Building fagyi frontend...");
+    execSync("pnpm --filter @workspace/fagyi run build", {
+      cwd: workspaceRoot,
+      stdio: "pipe",
+      env: { ...process.env, BASE_PATH: "/", NODE_ENV: "production" },
+      timeout: 120_000,
+    });
+    req.log.info("Frontend build complete");
+
+    // 2. Adatok a DB-ből
+    const [stores, allBanners] = await Promise.all([
+      storeStorage.getAll(),
+      bannerStorage.getAll(),
+    ]);
+
+    // 3. Kép URL-ek átírása: /api/uploads/... → /images/...
+    const storesExport = stores.map((s) => ({
+      ...s,
+      image: s.image ? s.image.replace(/^\/api\/uploads\/uzletek\//, "/images/stores/") : null,
+    }));
+    const bannersExport = allBanners.map((b) => ({
+      ...b,
+      image: b.image.replace(/^\/api\/uploads\/banners\//, "/images/banners/"),
+    }));
+
+    // 4. ZIP összeállítás
+    res.setHeader("Content-Type", "application/zip");
+    res.setHeader("Content-Disposition", `attachment; filename="fagyi-com-${new Date().toISOString().slice(0,10)}.zip"`);
+
+    const archive = archiver("zip", { zlib: { level: 6 } });
+    archive.pipe(res);
+
+    // 4a. Épített frontend fájlok
+    if (existsSync(distDir)) {
+      archive.directory(distDir, false);
+    }
+
+    // 4b. PHP fájlok (api/, admin/, .htaccess)
+    if (existsSync(cpanelPhpDir)) {
+      archive.directory(join(cpanelPhpDir, "api"),   "api");
+      archive.directory(join(cpanelPhpDir, "admin"), "admin");
+      archive.file(join(cpanelPhpDir, ".htaccess"),  { name: ".htaccess" });
+    }
+
+    // 4c. Generált JSON adatfájlok
+    archive.append(JSON.stringify(storesExport,  null, 2), { name: "data/stores.json" });
+    archive.append(JSON.stringify(bannersExport, null, 2), { name: "data/banners.json" });
+
+    // 4d. Feltöltött képek (eredeti helyről)
+    const storeImgDir  = resolve(UPLOADS_DIR, "uzletek");
+    const bannerImgDir = resolve(UPLOADS_DIR, "banners");
+    if (existsSync(storeImgDir)) {
+      for (const f of readdirSync(storeImgDir)) {
+        const fp = join(storeImgDir, f);
+        if (statSync(fp).isFile()) archive.file(fp, { name: `images/stores/${f}` });
+      }
+    }
+    if (existsSync(bannerImgDir)) {
+      for (const f of readdirSync(bannerImgDir)) {
+        const fp = join(bannerImgDir, f);
+        if (statSync(fp).isFile()) archive.file(fp, { name: `images/banners/${f}` });
+      }
+    }
+
+    // 4e. Üres mappák a képfeltöltéshez
+    archive.append("", { name: "data/newsletter.csv" });
+
+    await archive.finalize();
+    req.log.info("Export ZIP generated successfully");
+  } catch (err) {
+    req.log.error({ err }, "Export failed");
+    if (!res.headersSent) {
+      res.status(500).json({ error: "Export sikertelen. Próbáld újra." });
+    }
+  }
 });
 
 export default router;

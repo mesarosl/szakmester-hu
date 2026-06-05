@@ -1,0 +1,31 @@
+Options -MultiViews
+RewriteEngine On
+
+# ── PHP session cookie ────────────────────────────────────────────────────────
+php_value session.cookie_httponly 1
+php_value session.cookie_samesite "Lax"
+
+# ── API útvonalak → PHP fájlok ────────────────────────────────────────────────
+RewriteRule ^api/stores$                  api/stores.php   [L,QSA]
+RewriteRule ^api/banners$                 api/banners.php  [L,QSA]
+RewriteRule ^api/newsletter$              api/newsletter.php [L,QSA]
+RewriteRule ^api/contact$                 api/contact.php  [L,QSA]
+
+# Admin API
+RewriteRule ^api/admin/login$             admin/auth.php   [L,QSA]
+RewriteRule ^api/admin/logout$            admin/auth.php   [L,QSA]
+RewriteRule ^api/admin/me$                admin/auth.php   [L,QSA]
+RewriteRule ^api/admin/stores$            admin/stores-api.php [L,QSA]
+RewriteRule ^api/admin/stores/(.+)$       admin/stores-api.php [L,QSA]
+RewriteRule ^api/admin/banners$           admin/banners-api.php [L,QSA]
+RewriteRule ^api/admin/banners/(.+)$      admin/banners-api.php [L,QSA]
+RewriteRule ^api/admin/upload/store/(.+)$ admin/upload.php [L,QSA]
+RewriteRule ^api/admin/stats$             admin/stats.php  [L,QSA]
+
+# ── Statikus fájlok — közvetlenül kiszolgálva ────────────────────────────────
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# ── SPA routing — minden más → index.html ────────────────────────────────────
+RewriteRule ^ /index.html [L]
