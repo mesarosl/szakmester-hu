@@ -160,15 +160,13 @@ export default function RecipeDetail() {
               <div className="flex flex-wrap gap-2 mb-4">
                 <span className="bg-primary text-white px-3 py-1 rounded-full text-xs font-bold">{recipe.category}</span>
                 <span className="bg-white/20 text-white px-3 py-1 rounded-full text-xs font-bold">{recipe.difficulty}</span>
-                {recipe.hasVideo && (
-                  <button
-                    onClick={() => setVideoOpen(true)}
-                    className="bg-accent text-white px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1 hover:bg-accent/80 transition-colors cursor-pointer"
-                    data-testid="btn-hero-video"
-                  >
-                    <Play className="w-3 h-3 fill-white" /> Videós recept
-                  </button>
-                )}
+                <button
+                  onClick={() => setVideoOpen(true)}
+                  className="bg-accent text-white px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1 hover:bg-accent/80 transition-colors cursor-pointer"
+                  data-testid="btn-hero-video"
+                >
+                  <Play className="w-3 h-3 fill-white" /> Videós recept
+                </button>
               </div>
               <h1 className="text-3xl md:text-5xl font-serif font-bold text-white mb-3">{recipe.title}</h1>
               <p className="text-white/80 max-w-2xl text-lg">{recipe.description}</p>
@@ -224,38 +222,36 @@ export default function RecipeDetail() {
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
             <div className="lg:col-span-2">
-              {recipe.hasVideo && (
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  className="mb-10"
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className="mb-10"
+              >
+                <h2 className="text-2xl font-serif font-bold mb-4">Videós útmutató</h2>
+                <button
+                  onClick={() => setVideoOpen(true)}
+                  className="relative w-full rounded-3xl overflow-hidden aspect-video group cursor-pointer shadow-xl block"
+                  data-testid="video-player"
+                  aria-label={`${recipe.title} videó lejátszása`}
                 >
-                  <h2 className="text-2xl font-serif font-bold mb-4">Videós útmutató</h2>
-                  <button
-                    onClick={() => setVideoOpen(true)}
-                    className="relative w-full rounded-3xl overflow-hidden aspect-video group cursor-pointer shadow-xl block"
-                    data-testid="video-player"
-                    aria-label={`${recipe.title} videó lejátszása`}
-                  >
-                    <img
-                      src={getRecipeImage(recipe)}
-                      alt={recipe.title}
-                      loading="lazy"
-                      width={760}
-                      height={428}
-                      className="absolute inset-0 w-full h-full object-cover"
-                    />
-                    <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors flex flex-col items-center justify-center">
-                      <div className="w-20 h-20 rounded-full bg-primary/90 flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform">
-                        <Play className="w-8 h-8 fill-white text-white ml-1" />
-                      </div>
-                      <p className="text-white font-bold text-lg mt-4 drop-shadow">{recipe.title} – videó recept</p>
-                      <p className="text-white/70 text-sm mt-1">Kattints a lejátszáshoz · 5 mp</p>
+                  <img
+                    src={getRecipeImage(recipe)}
+                    alt={recipe.title}
+                    loading="lazy"
+                    width={760}
+                    height={428}
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors flex flex-col items-center justify-center">
+                    <div className="w-20 h-20 rounded-full bg-primary/90 flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform">
+                      <Play className="w-8 h-8 fill-white text-white ml-1" />
                     </div>
-                  </button>
-                </motion.div>
-              )}
+                    <p className="text-white font-bold text-lg mt-4 drop-shadow">{recipe.title} – videó recept</p>
+                    <p className="text-white/70 text-sm mt-1">Kattints a lejátszáshoz · 5 mp</p>
+                  </div>
+                </button>
+              </motion.div>
 
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
