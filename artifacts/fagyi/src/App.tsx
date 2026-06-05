@@ -14,6 +14,7 @@ import Contact from "@/pages/Contact";
 import Advertising from "@/pages/Advertising";
 import Flavors from "@/pages/Flavors";
 import Tips from "@/pages/Tips";
+import Admin from "@/pages/Admin";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 
@@ -21,26 +22,33 @@ const queryClient = new QueryClient();
 
 function Router() {
   return (
-    <div className="flex min-h-screen flex-col font-sans selection:bg-primary/20 selection:text-primary">
-      <Navbar />
-      <main className="flex-1">
-        <Switch>
-          <Route path="/" component={Home} />
-          <Route path="/receptek" component={Recipes} />
-          <Route path="/receptek/:slug" component={RecipeDetail} />
-          <Route path="/izek" component={Flavors} />
-          <Route path="/tippek" component={Tips} />
-          <Route path="/uzletek" component={Stores} />
-          <Route path="/kontakt" component={Contact} />
-          <Route path="/hirdetes" component={Advertising} />
-          <Route path="/tortenet" component={History} />
-          <Route path="/adatvedelem" component={Privacy} />
-          <Route path="/felhasznalasi-feltetelek" component={Terms} />
-          <Route component={NotFound} />
-        </Switch>
-      </main>
-      <Footer />
-    </div>
+    <Switch>
+      <Route path="/admin">
+        <Admin />
+      </Route>
+      <Route>
+        <div className="flex min-h-screen flex-col font-sans selection:bg-primary/20 selection:text-primary">
+          <Navbar />
+          <main className="flex-1">
+            <Switch>
+              <Route path="/" component={Home} />
+              <Route path="/receptek" component={Recipes} />
+              <Route path="/receptek/:slug" component={RecipeDetail} />
+              <Route path="/izek" component={Flavors} />
+              <Route path="/tippek" component={Tips} />
+              <Route path="/uzletek" component={Stores} />
+              <Route path="/kontakt" component={Contact} />
+              <Route path="/hirdetes" component={Advertising} />
+              <Route path="/tortenet" component={History} />
+              <Route path="/adatvedelem" component={Privacy} />
+              <Route path="/felhasznalasi-feltetelek" component={Terms} />
+              <Route component={NotFound} />
+            </Switch>
+          </main>
+          <Footer />
+        </div>
+      </Route>
+    </Switch>
   );
 }
 
