@@ -1,2 +1,3 @@
 - [Workflow port monitoring requires .replit [[ports]]](port-mapping-fix.md) — workflows fail if localPort not listed in .replit [[ports]]; reuse existing mapped ports as workaround
 - [Fagyi dark espresso theme](fagyi-dark-theme.md) — site-wide dark theme applied; coral primary kept for CTAs, gold accent for decorative elements.
+- [Future: iPhone admin app](iphone-admin-plan.md) — after go-live, build a mobile admin app (Expo) where user picks a site (fagyi/palacsinta) by tapping its logo, then manages that site's content; requested explicitly for iPhone use.

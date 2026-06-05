@@ -45,6 +45,7 @@ export const fagyi_banners = pgTable("fagyi_banners", {
   alt: text("alt"),
   active: boolean("active").notNull().default(true),
   createdAt: timestamp("created_at").notNull().defaultNow(),
+  expiresAt: timestamp("expires_at"),
 });
 
 export const fagyi_newsletter_subscribers = pgTable("fagyi_newsletter_subscribers", {

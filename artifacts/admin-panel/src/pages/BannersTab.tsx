@@ -61,6 +61,12 @@ function SizePreview({ w, h, maxW = 200 }: { w: number; h: number; maxW?: number
   );
 }
 
+const DURATION_OPTIONS = [
+  { value: 10, label: "10 nap" },
+  { value: 31, label: "31 nap (1 hónap)" },
+  { value: 365, label: "365 nap (1 év)" },
+];
+
 // ─── Upload zone ──────────────────────────────────────────────────────────────
 function UploadZone({
   slotType,
@@ -68,13 +74,18 @@ function UploadZone({
   uploading,
 }: {
   slotType: SlotType;
-  onUpload: (file: File, type: SlotType, link?: string, alt?: string) => Promise<void>;
+  onUpload: (file: File, type: SlotType, link?: string, alt?: string, durationDays?: number) => Promise<void>;
   uploading: boolean;
 }) {
   const slot = AD_SLOTS[slotType];
   const fileRef = useRef<HTMLInputElement | null>(null);
   const [link, setLink] = useState("");
   const [alt, setAlt] = useState("");
+  const [durationDays, setDurationDays] = useState<number>(31);
+
+  const expiryPreview = new Date(Date.now() + durationDays * 24 * 60 * 60 * 1000).toLocaleDateString("hu-HU", {
+    year: "numeric", month: "long", day: "numeric",
+  });
 
   return (
     <div className={`rounded-2xl border p-5 ${slot.bgColor} ${slot.borderColor}`}>
@@ -96,7 +107,24 @@ function UploadZone({
             </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label className="block text-xs font-medium text-muted-foreground mb-1">
+                ⏱️ Futási idő
+              </label>
+              <select
+                value={durationDays}
+                onChange={(e) => setDurationDays(Number(e.target.value))}
+                className="w-full px-3 py-2 rounded-lg border border-input bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-primary/40"
+              >
+                {DURATION_OPTIONS.map((o) => (
+                  <option key={o.value} value={o.value}>{o.label}</option>
+                ))}
+              </select>
+              <p className="mt-1 text-[10px] text-muted-foreground">
+                Lejár: <strong>{expiryPreview}</strong>
+              </p>
+            </div>
             <div>
               <label className="block text-xs font-medium text-muted-foreground mb-1">
                 Link (opcionális)
@@ -111,7 +139,7 @@ function UploadZone({
             </div>
             <div>
               <label className="block text-xs font-medium text-muted-foreground mb-1">
-                Alt szöveg (SEO / akadálymentesség)
+                Alt szöveg (SEO)
               </label>
               <input
                 type="text"
@@ -147,7 +175,7 @@ function UploadZone({
             onChange={(e) => {
               const f = e.target.files?.[0];
               if (f) {
-                void onUpload(f, slotType, link || undefined, alt || undefined).then(() => {
+                void onUpload(f, slotType, link || undefined, alt || undefined, durationDays).then(() => {
                   setLink("");
                   setAlt("");
                   e.target.value = "";
@@ -158,6 +186,36 @@ function UploadZone({
         </div>
       </div>
     </div>
+  );
+}
+
+// ─── Expiry badge ─────────────────────────────────────────────────────────────
+function ExpiryBadge({ expiresAt }: { expiresAt: string | null }) {
+  if (!expiresAt) return <span className="text-[10px] text-muted-foreground">Nincs lejárat</span>;
+  const exp = new Date(expiresAt);
+  const now = new Date();
+  const daysLeft = Math.ceil((exp.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
+  const expired = daysLeft <= 0;
+  const expStr = exp.toLocaleDateString("hu-HU", { year: "numeric", month: "short", day: "numeric" });
+
+  if (expired) {
+    return (
+      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-100 text-red-700 text-[10px] font-bold">
+        ⛔ Lejárt · {expStr}
+      </span>
+    );
+  }
+  if (daysLeft <= 7) {
+    return (
+      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-orange-100 text-orange-700 text-[10px] font-bold">
+        ⚠️ {daysLeft} nap · {expStr}
+      </span>
+    );
+  }
+  return (
+    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-green-50 text-green-700 text-[10px] font-semibold">
+      ✓ {daysLeft} nap · {expStr}
+    </span>
   );
 }
 
@@ -184,48 +242,54 @@ function BannerList({
 
   return (
     <div className="space-y-3 mt-3">
-      {banners.map((banner) => (
-        <div
-          key={banner.id}
-          className={`bg-card rounded-xl border p-3 flex items-center gap-4 transition-opacity ${banner.active ? "border-border" : "border-border/40 opacity-55"}`}
-        >
+      {banners.map((banner) => {
+        const expired = banner.expiresAt && new Date(banner.expiresAt) <= new Date();
+        return (
           <div
-            className="flex-shrink-0 rounded-lg overflow-hidden bg-muted border border-border"
-            style={{
-              width: slotType === "leaderboard" ? 140 : 72,
-              height: slotType === "leaderboard" ? 18 : 60,
-            }}
+            key={banner.id}
+            className={`bg-card rounded-xl border p-3 flex items-center gap-4 transition-opacity ${!banner.active || expired ? "border-border/40 opacity-55" : "border-border"}`}
           >
-            <img src={banner.image} alt={banner.alt ?? ""} className="w-full h-full object-cover" />
-          </div>
-          <div className="flex-1 min-w-0">
-            <p className="text-xs font-semibold text-foreground">{slot.label} · {slot.dimensions}</p>
-            {banner.link && (
-              <p className="text-xs text-muted-foreground truncate mt-0.5">🔗 {banner.link}</p>
-            )}
-            {banner.alt && (
-              <p className="text-xs text-muted-foreground truncate">📝 {banner.alt}</p>
-            )}
-            <p className="text-[10px] text-muted-foreground mt-0.5">
-              {new Date(banner.createdAt).toLocaleDateString("hu-HU")}
-            </p>
-          </div>
-          <div className="flex items-center gap-2 flex-shrink-0">
-            <button
-              onClick={() => void onToggle(banner)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${banner.active ? "bg-green-100 text-green-800 hover:bg-green-200" : "bg-muted text-muted-foreground hover:bg-accent"}`}
+            <div
+              className="flex-shrink-0 rounded-lg overflow-hidden bg-muted border border-border"
+              style={{
+                width: slotType === "leaderboard" ? 140 : 72,
+                height: slotType === "leaderboard" ? 18 : 60,
+              }}
             >
-              {banner.active ? "✓ Aktív" : "Inaktív"}
-            </button>
-            <button
-              onClick={() => void onDelete(banner.id)}
-              className="px-3 py-1.5 rounded-lg border border-destructive/30 text-xs font-medium text-destructive hover:bg-destructive/10 transition-colors"
-            >
-              Törlés
-            </button>
+              <img src={banner.image} alt={banner.alt ?? ""} className="w-full h-full object-cover" />
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className="text-xs font-semibold text-foreground">{slot.label} · {slot.dimensions}</p>
+              {banner.link && (
+                <p className="text-xs text-muted-foreground truncate mt-0.5">🔗 {banner.link}</p>
+              )}
+              {banner.alt && (
+                <p className="text-xs text-muted-foreground truncate">📝 {banner.alt}</p>
+              )}
+              <div className="flex items-center gap-2 mt-1">
+                <span className="text-[10px] text-muted-foreground">
+                  Feltöltve: {new Date(banner.createdAt).toLocaleDateString("hu-HU")}
+                </span>
+                <ExpiryBadge expiresAt={banner.expiresAt} />
+              </div>
+            </div>
+            <div className="flex items-center gap-2 flex-shrink-0">
+              <button
+                onClick={() => void onToggle(banner)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${banner.active ? "bg-green-100 text-green-800 hover:bg-green-200" : "bg-muted text-muted-foreground hover:bg-accent"}`}
+              >
+                {banner.active ? "✓ Aktív" : "Inaktív"}
+              </button>
+              <button
+                onClick={() => void onDelete(banner.id)}
+                className="px-3 py-1.5 rounded-lg border border-destructive/30 text-xs font-medium text-destructive hover:bg-destructive/10 transition-colors"
+              >
+                Törlés
+              </button>
+            </div>
           </div>
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 }
@@ -250,10 +314,10 @@ export default function BannersTab() {
     setTimeout(() => setMsg(""), 3500);
   }
 
-  async function handleUpload(file: File, type: SlotType, link?: string, alt?: string) {
+  async function handleUpload(file: File, type: SlotType, link?: string, alt?: string, durationDays?: number) {
     setUploading(type);
     try {
-      await api.createBanner(file, type, link, alt);
+      await api.createBanner(file, type, link, alt, durationDays);
       await load();
       notify("✓ Banner sikeresen feltöltve");
     } catch {

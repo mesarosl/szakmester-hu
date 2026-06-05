@@ -51,6 +51,7 @@ export interface Banner {
   alt?: string;
   active: boolean;
   createdAt: string;
+  expiresAt: string | null;
 }
 
 export const api = {
@@ -73,12 +74,13 @@ export const api = {
   },
 
   getBanners: () => req<Banner[]>("/banners"),
-  createBanner: (file: File, type: "leaderboard" | "rectangle", link?: string, alt?: string) => {
+  createBanner: (file: File, type: "leaderboard" | "rectangle", link?: string, alt?: string, durationDays?: number) => {
     const fd = new FormData();
     fd.append("image", file);
     fd.append("type", type);
     if (link) fd.append("link", link);
     if (alt) fd.append("alt", alt);
+    if (durationDays) fd.append("durationDays", String(durationDays));
     const res = fetch(`${BASE}/banners`, { method: "POST", credentials: "include", body: fd });
     return res.then((r) => r.json()) as Promise<Banner>;
   },

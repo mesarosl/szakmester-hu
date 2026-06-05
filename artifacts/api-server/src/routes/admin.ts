@@ -125,7 +125,11 @@ router.get("/banners", requireAuth, async (_req: Request, res: Response) => {
 router.post("/banners", requireAuth, bannerUpload.single("image"), async (req: Request, res: Response) => {
   if (!req.file) { res.status(400).json({ error: "No file" }); return; }
   const imageUrl = `/api/uploads/banners/${req.file.filename}`;
-  const body = req.body as { type?: string; link?: string; alt?: string };
+  const body = req.body as { type?: string; link?: string; alt?: string; durationDays?: string };
+  const durationDays = body.durationDays ? parseInt(body.durationDays, 10) : null;
+  const expiresAt = durationDays && durationDays > 0
+    ? new Date(Date.now() + durationDays * 24 * 60 * 60 * 1000).toISOString()
+    : null;
   const newBanner = await bannerStorage.insert({
     id: `banner-${Date.now()}`,
     type: (body.type as "leaderboard" | "rectangle") ?? "rectangle",
@@ -133,6 +137,7 @@ router.post("/banners", requireAuth, bannerUpload.single("image"), async (req: R
     link: body.link ?? null,
     alt: body.alt ?? null,
     active: true,
+    expiresAt,
   });
   res.status(201).json(newBanner);
 });

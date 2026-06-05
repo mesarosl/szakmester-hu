@@ -17,9 +17,10 @@ export function isUniqueConstraintError(err: unknown): boolean {
 }
 
 export type Store = typeof fagyi_stores.$inferSelect;
-export type Banner = Omit<typeof fagyi_banners.$inferSelect, "type" | "createdAt"> & {
+export type Banner = Omit<typeof fagyi_banners.$inferSelect, "type" | "createdAt" | "expiresAt"> & {
   type: "leaderboard" | "rectangle";
   createdAt: string;
+  expiresAt: string | null;
 };
 export type Recipe = typeof fagyi_recipes.$inferSelect;
 
@@ -58,32 +59,52 @@ export const storeStorage = {
   },
 };
 
+function mapBanner(r: typeof fagyi_banners.$inferSelect): Banner {
+  return {
+    ...r,
+    type: r.type as "leaderboard" | "rectangle",
+    createdAt: r.createdAt.toISOString(),
+    expiresAt: r.expiresAt ? r.expiresAt.toISOString() : null,
+  };
+}
+
 export const bannerStorage = {
   getAll: async (): Promise<Banner[]> => {
     const rows = await db.select().from(fagyi_banners).orderBy(fagyi_banners.createdAt);
-    return rows.map((r) => ({
-      ...r,
-      type: r.type as "leaderboard" | "rectangle",
-      createdAt: r.createdAt.toISOString(),
-    }));
+    return rows.map(mapBanner);
+  },
+
+  getActive: async (): Promise<Banner[]> => {
+    const now = new Date();
+    const rows = await db.select().from(fagyi_banners).orderBy(fagyi_banners.createdAt);
+    return rows
+      .filter((r) => r.active && (!r.expiresAt || r.expiresAt > now))
+      .map(mapBanner);
   },
 
   insert: async (data: Omit<Banner, "createdAt"> & { createdAt?: string }): Promise<Banner> => {
     const [row] = await db
       .insert(fagyi_banners)
-      .values({ ...data, createdAt: data.createdAt ? new Date(data.createdAt) : new Date() })
+      .values({
+        ...data,
+        createdAt: data.createdAt ? new Date(data.createdAt) : new Date(),
+        expiresAt: data.expiresAt ? new Date(data.expiresAt) : null,
+      })
       .returning();
-    return { ...row!, type: row!.type as "leaderboard" | "rectangle", createdAt: row!.createdAt.toISOString() };
+    return mapBanner(row!);
   },
 
   update: async (id: string, data: Partial<Omit<Banner, "id" | "createdAt">>): Promise<Banner | null> => {
+    const payload: Record<string, unknown> = { ...data };
+    if (typeof data.expiresAt === "string") payload.expiresAt = new Date(data.expiresAt);
+    else if (data.expiresAt === null) payload.expiresAt = null;
     const [row] = await db
       .update(fagyi_banners)
-      .set(data)
+      .set(payload)
       .where(eq(fagyi_banners.id, id))
       .returning();
     if (!row) return null;
-    return { ...row, type: row.type as "leaderboard" | "rectangle", createdAt: row.createdAt.toISOString() };
+    return mapBanner(row);
   },
 
   delete: async (id: string): Promise<boolean> => {

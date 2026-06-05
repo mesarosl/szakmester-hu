@@ -8,8 +8,7 @@ router.get("/stores", async (_req, res) => {
 });
 
 router.get("/banners", async (_req, res) => {
-  const all = await bannerStorage.getAll();
-  res.json(all.filter((b) => b.active));
+  res.json(await bannerStorage.getActive());
 });
 
 export default router;
