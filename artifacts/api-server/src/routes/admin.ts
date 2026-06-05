@@ -1,7 +1,7 @@
 import { Router, type Request, type Response, type NextFunction } from "express";
 import multer from "multer";
 import { resolve, extname, join } from "path";
-import { mkdirSync, existsSync, readdirSync, statSync } from "fs";
+import { mkdirSync, existsSync, readdirSync, statSync, readFileSync } from "fs";
 import AdmZip from "adm-zip";
 import { storeStorage, bannerStorage, recipeStorage, newsletterStorage, isUniqueConstraintError } from "../lib/storage.js";
 
@@ -303,9 +303,22 @@ router.get("/export", async (req: Request, res: Response) => {
     // 4. ZIP összeállítás adm-zip-pel
     const zip = new AdmZip();
 
-    // 4a. Épített frontend fájlok
+    // 4a. Épített frontend fájlok – rekurzív, képmappák kihagyásával
+    const SKIP_DIRS = new Set(["images", "uzletek", "banners"]);
+    function addDirToZip(dir: string, zipBase: string) {
+      for (const entry of readdirSync(dir)) {
+        if (SKIP_DIRS.has(entry)) continue;
+        const full  = join(dir, entry);
+        const zpath = zipBase ? `${zipBase}/${entry}` : entry;
+        if (statSync(full).isDirectory()) {
+          addDirToZip(full, zpath);
+        } else {
+          zip.addFile(zpath, readFileSync(full));
+        }
+      }
+    }
     if (existsSync(distDir)) {
-      zip.addLocalFolder(distDir, "");
+      addDirToZip(distDir, "");
     }
 
     // 4b. PHP fájlok (api/, admin/, .htaccess)
