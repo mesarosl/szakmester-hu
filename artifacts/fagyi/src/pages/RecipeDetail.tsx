@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { recipes as localRecipes } from "@/lib/data";
 import type { Recipe } from "@/lib/data";
 import { getFlavorInfo, getRecipeImage } from "@/lib/flavorInfo";
-import { generateRecipeContent } from "@/lib/recipeGenerator";
+import { generateRecipeContent, generateSEODescription } from "@/lib/recipeGenerator";
 import { SEOHead } from "@/components/shared/SEOHead";
 import { AdZone } from "@/components/shared/AdZone";
 import { IceCreamVideoModal } from "@/components/shared/IceCreamVideoModal";
@@ -82,6 +82,8 @@ export default function RecipeDetail() {
   const generated = generateRecipeContent(recipe);
   const ingredients = (recipe.ingredients && recipe.ingredients.length > 0) ? recipe.ingredients : generated.ingredients;
   const steps = (recipe.steps && recipe.steps.length > 0) ? recipe.steps : generated.steps;
+  const seoDescription = generateSEODescription(recipe);
+  const recipeOgImage = getRecipeImage(recipe);
 
   const recipeJsonLd = {
     "@context": "https://schema.org",
@@ -104,8 +106,8 @@ export default function RecipeDetail() {
     recipeCategory: "Desszert",
     recipeCuisine: "Magyar",
     keywords: recipe.keywords.join(", "),
-    recipeIngredient: recipe.ingredients || [],
-    recipeInstructions: (recipe.steps || []).map((step: string, i: number) => ({
+    recipeIngredient: ingredients,
+    recipeInstructions: steps.map((step: string, i: number) => ({
       "@type": "HowToStep",
       position: i + 1,
       text: step,
@@ -124,9 +126,9 @@ export default function RecipeDetail() {
     <>
       <SEOHead
         title={`${recipe.title} Recept – Lépésről-lépésre | fagyi.com`}
-        description={recipe.metaDescription}
+        description={seoDescription}
         keywords={recipe.keywords.join(", ")}
-        ogImage={recipe.image}
+        ogImage={recipeOgImage}
         ogType="article"
         canonical={`/receptek/${recipe.slug}`}
         jsonLd={recipeJsonLd}

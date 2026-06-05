@@ -212,3 +212,44 @@ export function generateRecipeContent(recipe: Recipe): { ingredients: string[]; 
 
   return { ingredients, steps };
 }
+
+// ─── SEO meta description generator ─────────────────────────────────────────
+
+export function generateSEODescription(recipe: Recipe): string {
+  // If already long enough, return as-is
+  if (recipe.metaDescription && recipe.metaDescription.length >= 140) {
+    return recipe.metaDescription;
+  }
+
+  const title = recipe.title;
+  const cat = recipe.category;
+  const diff = recipe.difficulty;
+  const time = recipe.time;
+
+  // Pick 1-2 top keywords (skip generic ones already in title)
+  const genericKw = new Set(["fagylalt", "recept", "házi", "fagyi", "elkészítés"]);
+  const topKw = recipe.keywords
+    .filter((k) => !genericKw.has(k.toLowerCase()) && !title.toLowerCase().includes(k.toLowerCase().split(" ")[0]))
+    .slice(0, 2)
+    .join(", ");
+
+  // Build a rich description aiming for 150-160 chars
+  // Pattern: "[Title] recept lépésről-lépésre. [Cat] fagylalt, [diff] szintű, [time] alatt elkészíthető. [keywords/desc snippet]."
+  const base = `${title} recept lépésről-lépésre. ${cat} fagylalt, ${diff.toLowerCase()} szintű, ${time} alatt elkészíthető.`;
+  let desc = base;
+
+  if (topKw) {
+    desc = `${base} ${topKw.charAt(0).toUpperCase() + topKw.slice(1)}.`;
+  }
+
+  // If still short, append excerpt from description
+  if (desc.length < 130 && recipe.description) {
+    const excerpt = recipe.description.split("—")[0].trim().replace(/\.$/, "");
+    const remaining = 158 - desc.length;
+    if (remaining > 20) {
+      desc = `${desc} ${excerpt.substring(0, remaining - 1)}.`;
+    }
+  }
+
+  return desc.length > 160 ? desc.substring(0, 157) + "…" : desc;
+}
