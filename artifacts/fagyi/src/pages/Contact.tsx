@@ -196,7 +196,7 @@ export default function Contact() {
                       id="name"
                       value={form.name}
                       onChange={handleChange}
-                      placeholder="Gombóc Artúr"
+                      placeholder="Gömböc Artúr"
                       required
                       disabled={loading}
                       className="rounded-xl px-4 py-6 bg-muted/20 border-muted-foreground/20 focus-visible:ring-primary"
