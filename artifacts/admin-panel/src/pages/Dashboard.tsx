@@ -4,6 +4,55 @@ import StoresTab from "./StoresTab";
 import BannersTab from "./BannersTab";
 import RecipesTab from "./RecipesTab";
 
+function ExportButton() {
+  const [state, setState] = useState<"idle" | "loading" | "done" | "error">("idle");
+
+  async function handleExport() {
+    setState("loading");
+    try {
+      const res = await fetch("/api/admin/export", { credentials: "include" });
+      if (!res.ok) throw new Error("Hiba");
+      const blob = await res.blob();
+      const url  = URL.createObjectURL(blob);
+      const a    = document.createElement("a");
+      a.href     = url;
+      a.download = `fagyi-com-${new Date().toISOString().slice(0, 10)}.zip`;
+      a.click();
+      URL.revokeObjectURL(url);
+      setState("done");
+      setTimeout(() => setState("idle"), 4000);
+    } catch {
+      setState("error");
+      setTimeout(() => setState("idle"), 4000);
+    }
+  }
+
+  return (
+    <button
+      onClick={() => void handleExport()}
+      disabled={state === "loading"}
+      title="Weboldal ZIP letöltése cPanel-re"
+      className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all border ${
+        state === "done"
+          ? "bg-green-50 text-green-700 border-green-200"
+          : state === "error"
+          ? "bg-red-50 text-red-600 border-red-200"
+          : "bg-primary/10 text-primary border-primary/20 hover:bg-primary/20"
+      } disabled:opacity-50 disabled:cursor-not-allowed`}
+    >
+      {state === "loading" ? (
+        <><span className="w-3.5 h-3.5 rounded-full border-2 border-primary/40 border-t-primary animate-spin" /> Exportálás…</>
+      ) : state === "done" ? (
+        <>✓ Letöltve!</>
+      ) : state === "error" ? (
+        <>✗ Hiba</>
+      ) : (
+        <>⬇️ ZIP letöltés</>
+      )}
+    </button>
+  );
+}
+
 function ExportPanel() {
   const [state, setState] = useState<"idle" | "loading" | "done" | "error">("idle");
   const [msg, setMsg]     = useState("");
@@ -219,12 +268,15 @@ export default function Dashboard({ onLogout }: { onLogout: () => void }) {
             <p className="text-xs text-muted-foreground">Tartalomkezelő felület</p>
           </div>
         </div>
-        <button
-          onClick={handleLogout}
-          className="text-sm text-muted-foreground hover:text-destructive transition-colors px-3 py-1.5 rounded-lg hover:bg-destructive/10"
-        >
-          Kijelentkezés
-        </button>
+        <div className="flex items-center gap-2">
+          <ExportButton />
+          <button
+            onClick={handleLogout}
+            className="text-sm text-muted-foreground hover:text-destructive transition-colors px-3 py-1.5 rounded-lg hover:bg-destructive/10"
+          >
+            Kijelentkezés
+          </button>
+        </div>
       </header>
 
       <div className="border-b border-border bg-card">
