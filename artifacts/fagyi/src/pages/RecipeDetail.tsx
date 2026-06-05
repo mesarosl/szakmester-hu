@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useParams, Link } from "wouter";
 import { motion } from "framer-motion";
+import { recipes as localRecipes } from "@/lib/data";
 import type { Recipe } from "@/lib/data";
 import { getFlavorInfo, getRecipeImage } from "@/lib/flavorInfo";
 import { SEOHead } from "@/components/shared/SEOHead";
@@ -52,14 +53,23 @@ export default function RecipeDetail() {
   useEffect(() => {
     setLoading(true);
     setNotFound(false);
-    fetch(`/api/recipes/${slug}`)
-      .then(async (r) => {
-        if (r.status === 404) { setNotFound(true); return; }
-        const data = await r.json() as Recipe;
-        setRecipe(data);
-      })
-      .catch(() => setNotFound(true))
-      .finally(() => setLoading(false));
+    const local = localRecipes.find((r) => r.slug === slug);
+    if (local) {
+      setRecipe(local);
+      setLoading(false);
+      fetch(`/api/recipes/${slug}`)
+        .then(async (r) => { if (r.ok) { const data = await r.json() as Recipe; setRecipe(data); } })
+        .catch(() => null);
+    } else {
+      fetch(`/api/recipes/${slug}`)
+        .then(async (r) => {
+          if (r.status === 404) { setNotFound(true); return; }
+          const data = await r.json() as Recipe;
+          setRecipe(data);
+        })
+        .catch(() => setNotFound(true))
+        .finally(() => setLoading(false));
+    }
   }, [slug]);
 
   if (loading) return <DetailSkeleton />;

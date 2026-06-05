@@ -1,7 +1,7 @@
 import { useState, useMemo, useEffect } from "react";
 import { Link, useSearch } from "wouter";
 import { motion } from "framer-motion";
-import { recipeCategories } from "@/lib/data";
+import { recipeCategories, recipes as localRecipes } from "@/lib/data";
 import type { Recipe } from "@/lib/data";
 import { getFlavorInfo, getRecipeImage } from "@/lib/flavorInfo";
 import { Card, CardContent } from "@/components/ui/card";
@@ -84,8 +84,8 @@ export default function Recipes() {
   const initialCat = params.get("kategoria") || "Összes";
   const initialQ = params.get("q") || "";
 
-  const [recipes, setRecipes] = useState<Recipe[]>([]);
-  const [loadingRecipes, setLoadingRecipes] = useState(true);
+  const [recipes, setRecipes] = useState<Recipe[]>(localRecipes);
+  const [loadingRecipes, setLoadingRecipes] = useState(false);
   const [activeCategory, setActiveCategory] = useState(initialCat);
   const [searchQuery, setSearchQuery] = useState(initialQ);
   const [page, setPage] = useState(1);
@@ -94,9 +94,8 @@ export default function Recipes() {
   useEffect(() => {
     fetch("/api/recipes")
       .then((r) => r.json())
-      .then((data: Recipe[]) => setRecipes(data))
-      .catch(() => null)
-      .finally(() => setLoadingRecipes(false));
+      .then((data: Recipe[]) => { if (Array.isArray(data) && data.length > 0) setRecipes(data); })
+      .catch(() => null);
   }, []);
 
   const filtered = useMemo(() => {
