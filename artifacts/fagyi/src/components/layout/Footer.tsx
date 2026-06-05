@@ -3,6 +3,7 @@ import { Logo } from "../shared/Logo";
 import { Link } from "wouter";
 import { IceCream, Mail, Phone, ExternalLink, Send, Smartphone } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { AppInstallModal, type AppModalType } from "@/components/shared/AppInstallModal";
 
 const PARTNERS: { name: string; href: string; img: string; tagline: string }[] = [
   {
@@ -85,6 +86,7 @@ function NewsletterForm() {
 }
 
 export function Footer() {
+  const [appModal, setAppModal] = useState<AppModalType>(null);
   return (
     <footer className="bg-foreground text-background mt-auto" role="contentinfo">
 
@@ -203,50 +205,31 @@ export function Footer() {
             </div>
             <div className="flex flex-col sm:flex-row gap-3 flex-shrink-0">
               {/* Android / PWA */}
-              <a
-                href="https://play.google.com/store/apps/details?id=com.fagyi"
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                onClick={() => setAppModal("android")}
                 className="flex items-center gap-3 px-5 py-3 bg-white/10 hover:bg-white/20 border border-white/15 rounded-2xl transition-all duration-200 group"
-                aria-label="Letöltés Google Play áruházból"
+                aria-label="Android telepítési útmutató"
               >
-                <svg viewBox="0 0 24 24" className="w-6 h-6 flex-shrink-0" fill="currentColor" aria-hidden="true">
-                  <path d="M3.18 23.76c.3.17.65.2.98.09l13.09-7.56-2.76-2.76L3.18 23.76z" className="text-[#ea4335]" fill="#ea4335"/>
-                  <path d="M22.27 9.86L19.4 8.22 16.3 11.3l3.1 3.1 2.88-1.65c.82-.47.82-1.64-.01-2.09z" fill="#fbbc04"/>
-                  <path d="M3.18.24C2.84.1 2.47.15 2.17.36L13.5 11.7l2.8-2.8L3.18.24z" fill="#4285f4"/>
-                  <path d="M2.17.36C1.82.6 1.6 1 1.6 1.5v21c0 .5.22.9.57 1.14L13.5 12.3 2.17.36z" fill="#34a853"/>
-                </svg>
+                <svg viewBox="0 0 24 24" className="w-6 h-6 flex-shrink-0 fill-[#3DDC84]" aria-hidden="true"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993.0001.5511-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4483.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.2439 13.8533 7.8508 12 7.8508s-3.5902.3931-5.1367 1.0729L4.841 5.4207a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3435-4.1021-2.6892-7.5743-6.1185-9.4396"/></svg>
                 <div className="text-left">
-                  <p className="text-white/60 text-[10px] leading-none">Letöltés</p>
-                  <p className="text-white font-semibold text-sm">Google Play</p>
+                  <p className="text-white/60 text-[10px] leading-none">Telepítés</p>
+                  <p className="text-white font-semibold text-sm">Android</p>
                 </div>
-              </a>
+              </button>
               {/* iOS / PWA */}
-              <a
-                href="https://apps.apple.com/hu/app/fagyi/id0000000000"
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                onClick={() => setAppModal("ios")}
                 className="flex items-center gap-3 px-5 py-3 bg-white/10 hover:bg-white/20 border border-white/15 rounded-2xl transition-all duration-200 group"
-                aria-label="Letöltés App Store-ból"
+                aria-label="iPhone / iPad telepítési útmutató"
               >
                 <svg viewBox="0 0 24 24" className="w-6 h-6 flex-shrink-0 text-white" fill="currentColor" aria-hidden="true">
                   <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
                 </svg>
                 <div className="text-left">
-                  <p className="text-white/60 text-[10px] leading-none">Letöltés</p>
-                  <p className="text-white font-semibold text-sm">App Store</p>
+                  <p className="text-white/60 text-[10px] leading-none">Telepítés</p>
+                  <p className="text-white font-semibold text-sm">iPhone / iPad</p>
                 </div>
-              </a>
-              {/* PWA install hint */}
-              <div className="flex items-center gap-3 px-5 py-3 bg-primary/15 border border-primary/30 rounded-2xl">
-                <div className="w-6 h-6 flex-shrink-0 flex items-center justify-center">
-                  <span className="text-lg">🌐</span>
-                </div>
-                <div className="text-left">
-                  <p className="text-white/60 text-[10px] leading-none">Böngészőből</p>
-                  <p className="text-primary font-semibold text-sm">PWA telepítés</p>
-                </div>
-              </div>
+              </button>
             </div>
           </div>
         </div>
@@ -263,6 +246,7 @@ export function Footer() {
           </nav>
         </div>
       </div>
+      <AppInstallModal appModal={appModal} onClose={() => setAppModal(null)} />
     </footer>
   );
 }
