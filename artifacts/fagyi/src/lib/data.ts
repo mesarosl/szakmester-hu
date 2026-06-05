@@ -1209,7 +1209,7 @@ export const recipes: Recipe[] = [
     image: '/images/recipe-34.png', hasVideo: true,
     keywords: ['sós karamell sundae', 'fagylalt sundae recept', 'karamell fagylalt pohár', 'házi sundae'],
     ingredients: ['4 gombóc vaníliás fagylalt', '200 g cukor', '100 ml tejszín', '50 g vaj', '1 tk tengeri só', 'tejszínhab', 'pretzel', 'kakaóbab töret'],
-    steps: ['Főzz száraz karamellt a cukorból amíg borostyánszínű lesz.', 'Add hozzá a tejszínt és vajat — vigyázz, forr!', 'Fűszerezd tengeri sóval, hűtsd langyosra.', 'Poharakba tedd a fagyit, öntözd karamellel, tedd rá a tejszínhabot és a pretzel-t.']
+    steps: ['Főzz száraz karamellt a cukorból amíg borostyánszínű lesz.', 'Add hozzá a tejszínt és vajat — vigyázz, nagyon forró!', 'Fűszerezd tengeri sóval, hűtsd langyosra.', 'Poharakba tedd a fagyit, öntözd karamellel, tedd rá a tejszínhabot és a pretzel-t.']
   },
   {
     id: 117, title: 'Szivárványos Gyerek Sundae', slug: 'szivarvanyos-gyerek-sundae',
