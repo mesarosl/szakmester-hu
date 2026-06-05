@@ -191,15 +191,19 @@ router.get("/admin/me", requireAuth, (_req: Request, res: Response) => {
 });
 
 router.get("/admin/stats", requireAuth, async (_req: Request, res: Response) => {
-  const [stores, banners, recipes] = await Promise.all([
+  const [stores, banners, recipes, newsletter, advertisingRequests] = await Promise.all([
     palacsintaStoreStorage.getAll(),
     palacsintaBannerStorage.getAll(),
     palacsintaRecipeStorage.getAll(),
+    palacsintaNewsletterStorage.getAll(),
+    palacsintaAdvertisingStorage.getAll(),
   ]);
   res.json({
     stores: stores.length,
     banners: banners.length,
     recipes: recipes.length,
+    newsletter: newsletter.length,
+    advertisingRequests: advertisingRequests.length,
   });
 });
 

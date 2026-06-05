@@ -95,7 +95,9 @@ export const api = {
   deleteRecipe: (id: number) =>
     req<{ ok: boolean }>(`/recipes/${id}`, { method: "DELETE" }),
 
-  getStats: () => req<{ stores: number; banners: number; recipes: number }>("/stats"),
+  getNewsletterSubscribers: () => req<NewsletterSubscriber[]>("/newsletter"),
+
+  getStats: () => req<{ stores: number; banners: number; recipes: number; newsletter: number }>("/stats"),
 };
 
 export interface Recipe {
@@ -113,6 +115,13 @@ export interface Recipe {
   keywords: string[];
   ingredients?: string[];
   steps?: string[];
+}
+
+export interface NewsletterSubscriber {
+  id: number;
+  email: string;
+  name: string | null;
+  subscribedAt: string;
 }
 
 export const RECIPE_CATEGORIES = [

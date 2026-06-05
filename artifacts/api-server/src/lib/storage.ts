@@ -78,9 +78,16 @@ export const bannerStorage = {
   },
 };
 
-export type NewsletterSubscriber = typeof fagyi_newsletter_subscribers.$inferSelect;
+export type NewsletterSubscriber = Omit<typeof fagyi_newsletter_subscribers.$inferSelect, "subscribedAt"> & {
+  subscribedAt: string;
+};
 
 export const newsletterStorage = {
+  getAll: async (): Promise<NewsletterSubscriber[]> => {
+    const rows = await db.select().from(fagyi_newsletter_subscribers).orderBy(fagyi_newsletter_subscribers.id);
+    return rows.map((r) => ({ ...r, subscribedAt: r.subscribedAt.toISOString() }));
+  },
+
   insertIfNew: async (email: string, name?: string): Promise<boolean> => {
     try {
       await db

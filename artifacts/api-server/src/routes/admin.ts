@@ -2,7 +2,7 @@ import { Router, type Request, type Response, type NextFunction } from "express"
 import multer from "multer";
 import { resolve, extname } from "path";
 import { mkdirSync } from "fs";
-import { storeStorage, bannerStorage, recipeStorage } from "../lib/storage.js";
+import { storeStorage, bannerStorage, recipeStorage, newsletterStorage } from "../lib/storage.js";
 
 const UPLOADS_DIR = resolve(process.cwd(), "uploads");
 
@@ -160,16 +160,22 @@ router.delete("/recipes/:id", requireAuth, async (req: Request, res: Response) =
   res.json({ ok: true });
 });
 
+router.get("/newsletter", requireAuth, async (_req: Request, res: Response) => {
+  res.json(await newsletterStorage.getAll());
+});
+
 router.get("/stats", requireAuth, async (_req: Request, res: Response) => {
-  const [stores, banners, recipes] = await Promise.all([
+  const [stores, banners, recipes, newsletter] = await Promise.all([
     storeStorage.getAll(),
     bannerStorage.getAll(),
     recipeStorage.getAll(),
+    newsletterStorage.getAll(),
   ]);
   res.json({
     stores: stores.length,
     banners: banners.length,
     recipes: recipes.length,
+    newsletter: newsletter.length,
   });
 });
 

@@ -114,8 +114,29 @@ export const api = {
   deleteRecipe: (id: number) =>
     req<{ ok: boolean }>(`/recipes/${id}`, { method: "DELETE" }),
 
-  getStats: () => req<{ stores: number; banners: number; recipes: number }>("/stats"),
+  getNewsletterSubscribers: () => req<NewsletterSubscriber[]>("/newsletter"),
+  getAdvertisingRequests: () => req<AdvertisingRequest[]>("/advertising-requests"),
+
+  getStats: () => req<{ stores: number; banners: number; recipes: number; newsletter: number; advertisingRequests: number }>("/stats"),
 };
+
+export interface NewsletterSubscriber {
+  id: number;
+  email: string;
+  subscribedAt: string;
+}
+
+export interface AdvertisingRequest {
+  id: number;
+  companyName: string;
+  contactName: string;
+  email: string;
+  phone: string | null;
+  adType: string;
+  budget: string | null;
+  message: string;
+  receivedAt: string;
+}
 
 export const RECIPE_CATEGORIES = [
   "Klasszikus Palacsinta","Édes Palacsinta","Sós Palacsinta","Gourmet Palacsinta",
