@@ -1338,6 +1338,12 @@ uri = "file://artifacts/fagyi/public/images/fagylalt_receptek_jegkrem_fagyi/csok
 type = "image"
 title = "dark chocolate parfait elegant"
 
+[[generated]]
+id = "r2EM3mrvAoEzeqR2GDngU"
+uri = "file://artifacts/fagyi-app/assets/images/icon.png"
+type = "image"
+title = "generated_image"
+
 [[outputs]]
 id = "ZphrtlTtMIWmmGKOdHA86"
 uri = "file://fagylalt-fagyi-com.zip"

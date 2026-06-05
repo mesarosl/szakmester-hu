@@ -10,6 +10,10 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: recipes
+    description: Recipe operations
+  - name: stores
+    description: Store operations
 paths:
   /healthz:
     get:
@@ -24,6 +28,65 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /recipes:
+    get:
+      operationId: listRecipes
+      tags: [recipes]
+      summary: List all recipes
+      parameters:
+        - name: search
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: category
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of recipes
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Recipe"
+  /recipes/{slug}:
+    get:
+      operationId: getRecipe
+      tags: [recipes]
+      summary: Get recipe by slug
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Recipe detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Recipe"
+        "404":
+          description: Not found
+  /stores:
+    get:
+      operationId: listStores
+      tags: [stores]
+      summary: List all stores
+      responses:
+        "200":
+          description: List of stores
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Store"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +96,95 @@ components:
           type: string
       required:
         - status
-
+    Recipe:
+      type: object
+      properties:
+        id:
+          type: number
+        title:
+          type: string
+        slug:
+          type: string
+        description:
+          type: string
+        metaDescription:
+          type: string
+        category:
+          type: string
+        difficulty:
+          type: string
+        time:
+          type: string
+        servings:
+          type: number
+        image:
+          type: string
+        hasVideo:
+          type: boolean
+        keywords:
+          type: array
+          items:
+            type: string
+        ingredients:
+          type: array
+          items:
+            type: string
+        steps:
+          type: array
+          items:
+            type: string
+      required:
+        - id
+        - title
+        - slug
+        - description
+        - category
+        - difficulty
+        - time
+        - servings
+        - ingredients
+        - steps
+    Store:
+      type: object
+      properties:
+        id:
+          type: number
+        name:
+          type: string
+        county:
+          type: string
+        city:
+          type: string
+        address:
+          type: string
+        phone:
+          type: string
+        email:
+          type: string
+        website:
+          type: string
+        facebook:
+          type: string
+        instagram:
+          type: string
+        tiktok:
+          type: string
+        whatsapp:
+          type: string
+        viber:
+          type: string
+        description:
+          type: string
+        rating:
+          type: string
+        hours:
+          type: string
+      required:
+        - id
+        - name
+        - county
+        - city
+        - address
+        - description
+        - rating
+        - hours
