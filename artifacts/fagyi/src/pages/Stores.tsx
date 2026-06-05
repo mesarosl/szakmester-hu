@@ -404,13 +404,6 @@ export default function Stores() {
                   </a>
                 </div>
 
-                <div className="bg-white border border-border rounded-3xl p-5">
-                  <h4 className="font-bold text-base text-foreground mb-2">📸 Képek feltöltése</h4>
-                  <p className="text-xs text-muted-foreground leading-relaxed">
-                    Üzlet fotókat az <code className="bg-muted px-1 py-0.5 rounded text-xs">/uzletek/</code> mappába tölts fel, a fájlnév legyen az üzlet azonosítója, pl. <code className="bg-muted px-1 py-0.5 rounded text-xs">1.webp</code>
-                  </p>
-                </div>
-
                 <AdZone type="rectangle" className="hidden lg:flex" />
               </div>
             </div>
