@@ -266,9 +266,10 @@ router.get("/stats", requireAuth, async (_req: Request, res: Response) => {
 router.get("/export", async (req: Request, res: Response) => {
   const authHeader = req.headers["authorization"] ?? "";
   const bearerPw   = authHeader.startsWith("Bearer ") ? authHeader.slice(7) : null;
+  const queryPw    = typeof req.query["pw"] === "string" ? req.query["pw"] : null;
   const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD ?? "fagyi-admin-2024";
   const sessionOk  = !!(req.session as unknown as Record<string, unknown>)["authenticated"];
-  if (!sessionOk && bearerPw !== ADMIN_PASSWORD) {
+  if (!sessionOk && bearerPw !== ADMIN_PASSWORD && queryPw !== ADMIN_PASSWORD) {
     res.status(401).json({ error: "Nem vagy bejelentkezve." });
     return;
   }

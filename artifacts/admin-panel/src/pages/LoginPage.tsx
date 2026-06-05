@@ -26,18 +26,18 @@ export default function LoginPage({ onLogin }: { onLogin: () => void }) {
     setError("");
     setDlState("loading");
     try {
-      const res = await fetch("/api/admin/export", {
-        credentials: "include",
-        headers: { "Authorization": `Bearer ${pw}` },
-      });
-      if (!res.ok) throw new Error("Export hiba");
+      // Ellenőrizzük a jelszót és letöltjük
+      const res = await fetch("/api/admin/export?pw=" + encodeURIComponent(pw));
+      if (!res.ok) throw new Error("Hibás jelszó");
       const blob = await res.blob();
-      const url  = URL.createObjectURL(blob);
-      const a    = document.createElement("a");
-      a.href     = url;
+      const blobUrl = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = blobUrl;
       a.download = `fagyi-com-${new Date().toISOString().slice(0, 10)}.zip`;
+      document.body.appendChild(a);
       a.click();
-      URL.revokeObjectURL(url);
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
       setDlState("done");
       setTimeout(() => { setDlState("idle"); onLogin(); }, 2000);
     } catch {
