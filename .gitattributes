@@ -6,3 +6,4 @@ artifacts/fagyi/public/fagyi-kepek-3.zip filter=lfs diff=lfs merge=lfs -text
 artifacts/fagyi/public/fagyi-kepek-4.zip filter=lfs diff=lfs merge=lfs -text
 artifacts/fagyi/public/fagyi-kepek-5.zip filter=lfs diff=lfs merge=lfs -text
 artifacts/fagyi/public/fagyi-kepek-egyeb.zip filter=lfs diff=lfs merge=lfs -text
+artifacts/fagyi/public/fagyi-build.zip filter=lfs diff=lfs merge=lfs -text
