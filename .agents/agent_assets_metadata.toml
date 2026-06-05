@@ -1355,3 +1355,9 @@ id = "1t1fmO1ogpO-EK5GvzE8C"
 uri = "file://fagyi-com.zip"
 type = "unspecified"
 title = "fagyi.com – letöltés"
+
+[[outputs]]
+id = "XojC_yAO-pLFBAC8rEzUz"
+uri = "file://fagyi-forras.zip"
+type = "unspecified"
+title = "fagyi.com forráskód (képek nélkül)"
