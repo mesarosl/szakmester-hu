@@ -3,13 +3,8 @@ import multer from "multer";
 import { resolve, extname, join } from "path";
 import { mkdirSync, existsSync, readdirSync, statSync } from "fs";
 import { execSync } from "child_process";
-import { createRequire } from "node:module";
-import type archiverType from "archiver";
+import AdmZip from "adm-zip";
 import { storeStorage, bannerStorage, recipeStorage, newsletterStorage, isUniqueConstraintError } from "../lib/storage.js";
-
-const _require = createRequire(import.meta.url);
-// eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-const archiver = _require("archiver") as typeof archiverType;
 
 const UPLOADS_DIR = resolve(process.cwd(), "uploads");
 
@@ -303,28 +298,28 @@ router.get("/export", requireAuth, async (req: Request, res: Response) => {
       image: b.image.replace(/^\/api\/uploads\/banners\//, "/images/banners/"),
     }));
 
-    // 4. ZIP összeállítás
-    res.setHeader("Content-Type", "application/zip");
-    res.setHeader("Content-Disposition", `attachment; filename="fagyi-com-${new Date().toISOString().slice(0,10)}.zip"`);
-
-    const archive = archiver("zip", { zlib: { level: 6 } });
-    archive.pipe(res);
+    // 4. ZIP összeállítás adm-zip-pel
+    const zip = new AdmZip();
 
     // 4a. Épített frontend fájlok
     if (existsSync(distDir)) {
-      archive.directory(distDir, false);
+      zip.addLocalFolder(distDir, "");
     }
 
     // 4b. PHP fájlok (api/, admin/, .htaccess)
     if (existsSync(cpanelPhpDir)) {
-      archive.directory(join(cpanelPhpDir, "api"),   "api");
-      archive.directory(join(cpanelPhpDir, "admin"), "admin");
-      archive.file(join(cpanelPhpDir, ".htaccess"),  { name: ".htaccess" });
+      zip.addLocalFolder(join(cpanelPhpDir, "api"),   "api");
+      zip.addLocalFolder(join(cpanelPhpDir, "admin"), "admin");
+      const htaccessPath = join(cpanelPhpDir, ".htaccess");
+      if (existsSync(htaccessPath)) {
+        zip.addLocalFile(htaccessPath, "");
+      }
     }
 
     // 4c. Generált JSON adatfájlok
-    archive.append(JSON.stringify(storesExport,  null, 2), { name: "data/stores.json" });
-    archive.append(JSON.stringify(bannersExport, null, 2), { name: "data/banners.json" });
+    zip.addFile("data/stores.json",  Buffer.from(JSON.stringify(storesExport,  null, 2), "utf8"));
+    zip.addFile("data/banners.json", Buffer.from(JSON.stringify(bannersExport, null, 2), "utf8"));
+    zip.addFile("data/newsletter.csv", Buffer.from("", "utf8"));
 
     // 4d. Feltöltött képek (eredeti helyről)
     const storeImgDir  = resolve(UPLOADS_DIR, "uzletek");
@@ -332,20 +327,21 @@ router.get("/export", requireAuth, async (req: Request, res: Response) => {
     if (existsSync(storeImgDir)) {
       for (const f of readdirSync(storeImgDir)) {
         const fp = join(storeImgDir, f);
-        if (statSync(fp).isFile()) archive.file(fp, { name: `images/stores/${f}` });
+        if (statSync(fp).isFile()) zip.addLocalFile(fp, "images/stores");
       }
     }
     if (existsSync(bannerImgDir)) {
       for (const f of readdirSync(bannerImgDir)) {
         const fp = join(bannerImgDir, f);
-        if (statSync(fp).isFile()) archive.file(fp, { name: `images/banners/${f}` });
+        if (statSync(fp).isFile()) zip.addLocalFile(fp, "images/banners");
       }
     }
 
-    // 4e. Üres mappák a képfeltöltéshez
-    archive.append("", { name: "data/newsletter.csv" });
-
-    await archive.finalize();
+    const zipBuffer = zip.toBuffer();
+    res.setHeader("Content-Type", "application/zip");
+    res.setHeader("Content-Disposition", `attachment; filename="fagyi-com-${new Date().toISOString().slice(0,10)}.zip"`);
+    res.setHeader("Content-Length", zipBuffer.length);
+    res.send(zipBuffer);
     req.log.info("Export ZIP generated successfully");
   } catch (err) {
     req.log.error({ err }, "Export failed");
