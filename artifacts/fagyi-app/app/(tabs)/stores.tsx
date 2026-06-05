@@ -17,7 +17,10 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import StoreMapView from "@/components/StoreMapView";
 import { useColors } from "@/hooks/useColors";
+
+type ViewMode = "list" | "map";
 
 export default function StoresScreen() {
   const colors = useColors();
@@ -25,6 +28,8 @@ export default function StoresScreen() {
   const router = useRouter();
   const [search, setSearch] = useState("");
   const [refreshing, setRefreshing] = useState(false);
+  const [viewMode, setViewMode] = useState<ViewMode>("list");
+  const [selectedId, setSelectedId] = useState<number | null>(null);
 
   const { data: stores, isLoading, refetch, isError } = useListStores();
 
@@ -39,6 +44,10 @@ export default function StoresScreen() {
     );
   });
 
+  const mappable = filtered?.filter(
+    (s) => typeof s.latitude === "number" && typeof s.longitude === "number"
+  );
+
   const handleRefresh = async () => {
     setRefreshing(true);
     await refetch();
@@ -47,6 +56,12 @@ export default function StoresScreen() {
 
   const topInset = Platform.OS === "web" ? 67 : insets.top;
   const bottomInset = Platform.OS === "web" ? 34 : insets.bottom;
+
+  const toggleViewMode = () => {
+    Haptics.selectionAsync();
+    setSelectedId(null);
+    setViewMode((v) => (v === "list" ? "map" : "list"));
+  };
 
   const renderStore = ({ item }: { item: Store }) => {
     const rating = parseFloat(item.rating);
@@ -144,9 +159,38 @@ export default function StoresScreen() {
           },
         ]}
       >
-        <Text style={[styles.headerTitle, { color: colors.foreground }]}>
-          Fagyizók
-        </Text>
+        <View style={styles.headerRow}>
+          <Text style={[styles.headerTitle, { color: colors.foreground }]}>
+            Fagyizók
+          </Text>
+          <Pressable
+            style={[
+              styles.toggleBtn,
+              {
+                backgroundColor:
+                  viewMode === "map" ? colors.primary : colors.muted,
+                borderColor: colors.border,
+              },
+            ]}
+            onPress={toggleViewMode}
+          >
+            <Ionicons
+              name={viewMode === "map" ? "list" : "map-outline"}
+              size={18}
+              color={viewMode === "map" ? "#FFFFFF" : colors.foreground}
+            />
+            <Text
+              style={[
+                styles.toggleBtnText,
+                {
+                  color: viewMode === "map" ? "#FFFFFF" : colors.foreground,
+                },
+              ]}
+            >
+              {viewMode === "map" ? "Lista" : "Térkép"}
+            </Text>
+          </Pressable>
+        </View>
         <View
           style={[
             styles.searchBar,
@@ -181,6 +225,11 @@ export default function StoresScreen() {
         <View style={styles.countRow}>
           <Text style={[styles.countText, { color: colors.mutedForeground }]}>
             {filtered?.length ?? 0} fagyizó
+            {viewMode === "map" &&
+              mappable &&
+              mappable.length < (filtered?.length ?? 0) && (
+                <Text> · {mappable.length} a térképen</Text>
+              )}
           </Text>
         </View>
       )}
@@ -206,6 +255,16 @@ export default function StoresScreen() {
             <Text style={styles.retryBtnText}>Újrapróbálás</Text>
           </Pressable>
         </View>
+      ) : viewMode === "map" ? (
+        <StoreMapView
+          stores={filtered ?? []}
+          mappable={mappable ?? []}
+          selectedId={selectedId}
+          setSelectedId={setSelectedId}
+          colors={colors}
+          bottomInset={bottomInset}
+          router={router}
+        />
       ) : (
         <FlatList
           data={filtered ?? []}
@@ -259,11 +318,29 @@ const styles = StyleSheet.create({
     paddingBottom: 12,
     borderBottomWidth: 1,
   },
+  headerRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginBottom: 12,
+  },
   headerTitle: {
     fontSize: 28,
     fontFamily: "Inter_700Bold",
     fontWeight: "800",
-    marginBottom: 12,
+  },
+  toggleBtn: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: 20,
+    borderWidth: 1,
+  },
+  toggleBtnText: {
+    fontSize: 14,
+    fontFamily: "Inter_600SemiBold",
   },
   searchBar: {
     flexDirection: "row",

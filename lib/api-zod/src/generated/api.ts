@@ -88,7 +88,9 @@ export const ListStoresResponseItem = zod.object({
   "viber": zod.string().optional(),
   "description": zod.string(),
   "rating": zod.string(),
-  "hours": zod.string()
+  "hours": zod.string(),
+  "latitude": zod.number().optional(),
+  "longitude": zod.number().optional()
 })
 export const ListStoresResponse = zod.array(ListStoresResponseItem)
 

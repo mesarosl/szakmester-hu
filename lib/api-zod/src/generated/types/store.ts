@@ -23,4 +23,6 @@ export interface Store {
   description: string;
   rating: string;
   hours: string;
+  latitude?: number;
+  longitude?: number;
 }

@@ -179,6 +179,10 @@ components:
           type: string
         hours:
           type: string
+        latitude:
+          type: number
+        longitude:
+          type: number
       required:
         - id
         - name

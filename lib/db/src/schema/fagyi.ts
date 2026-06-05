@@ -1,4 +1,4 @@
-import { pgTable, serial, text, integer, boolean, timestamp, varchar } from "drizzle-orm/pg-core";
+import { pgTable, serial, text, integer, boolean, timestamp, varchar, doublePrecision } from "drizzle-orm/pg-core";
 
 export const fagyi_recipes = pgTable("fagyi_recipes", {
   id: serial("id").primaryKey(),
@@ -35,6 +35,8 @@ export const fagyi_stores = pgTable("fagyi_stores", {
   rating: text("rating"),
   hours: text("hours"),
   image: text("image"),
+  latitude: doublePrecision("latitude"),
+  longitude: doublePrecision("longitude"),
 });
 
 export const fagyi_banners = pgTable("fagyi_banners", {
