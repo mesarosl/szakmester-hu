@@ -1,1 +1,2 @@
 fagyi-com.zip filter=lfs diff=lfs merge=lfs -text
+artifacts/fagyi/public/fagyi-teljes.zip filter=lfs diff=lfs merge=lfs -text
