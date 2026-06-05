@@ -306,16 +306,21 @@ router.get("/export", async (req: Request, res: Response) => {
     // 4. ZIP összeállítás adm-zip-pel
     const zip = new AdmZip();
 
-    // 4a. Épített frontend fájlok – rekurzív, képmappák kihagyásával
-    const SKIP_DIRS = new Set(["images", "uzletek", "banners"]);
+    // 4a. Épített frontend fájlok – rekurzív
+    // images/ mappán belül: .png fájlok kihagyva (webp elég), nagy almappák kihagyva
+    const SKIP_DIRS     = new Set(["uzletek", "banners"]);
+    const SKIP_IMG_SUBS = new Set(["fagylalt_receptek_jegkrem_fagyi"]);
     function addDirToZip(dir: string, zipBase: string) {
       for (const entry of readdirSync(dir)) {
         if (SKIP_DIRS.has(entry)) continue;
         const full  = join(dir, entry);
         const zpath = zipBase ? `${zipBase}/${entry}` : entry;
         if (statSync(full).isDirectory()) {
+          if (SKIP_IMG_SUBS.has(entry)) continue;
           addDirToZip(full, zpath);
         } else {
+          // images/ mappában csak .webp marad be (.png ~10x nagyobb, ugyanaz a tartalom)
+          if (zipBase.startsWith("images") && entry.endsWith(".png")) continue;
           zip.addFile(zpath, readFileSync(full));
         }
       }
