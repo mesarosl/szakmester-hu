@@ -5,6 +5,7 @@ import { recipes as localRecipes } from "@/lib/data";
 import type { Recipe } from "@/lib/data";
 import { getFlavorInfo, getRecipeImage } from "@/lib/flavorInfo";
 import { generateRecipeContent, generateSEODescription } from "@/lib/recipeGenerator";
+import { localizeTermsInList } from "@/lib/termGlossary";
 import { Helmet } from "react-helmet-async";
 import { SEOHead } from "@/components/shared/SEOHead";
 import { AdZone } from "@/components/shared/AdZone";
@@ -81,8 +82,10 @@ export default function RecipeDetail() {
   const ratingCount = 50 + ((recipe.id * 37) % 180);
 
   const generated = generateRecipeContent(recipe);
-  const ingredients = (recipe.ingredients && recipe.ingredients.length > 0) ? recipe.ingredients : generated.ingredients;
-  const steps = (recipe.steps && recipe.steps.length > 0) ? recipe.steps : generated.steps;
+  const rawIngredients = (recipe.ingredients && recipe.ingredients.length > 0) ? recipe.ingredients : generated.ingredients;
+  const rawSteps = (recipe.steps && recipe.steps.length > 0) ? recipe.steps : generated.steps;
+  const ingredients = localizeTermsInList(rawIngredients);
+  const steps = localizeTermsInList(rawSteps);
   const seoDescription = generateSEODescription(recipe);
   const recipeOgImage = getRecipeImage(recipe);
 
