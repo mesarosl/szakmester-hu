@@ -5,7 +5,7 @@ import {
   fagyi_banners,
   fagyi_newsletter_subscribers,
 } from "@workspace/db/schema";
-import { eq } from "drizzle-orm";
+import { and, eq, ilike, or, sql } from "drizzle-orm";
 
 export type Store = typeof fagyi_stores.$inferSelect;
 export type Banner = Omit<typeof fagyi_banners.$inferSelect, "type" | "createdAt"> & {
@@ -97,6 +97,25 @@ export const newsletterStorage = {
 export const recipeStorage = {
   getAll: (): Promise<Recipe[]> =>
     db.select().from(fagyi_recipes).orderBy(fagyi_recipes.id),
+
+  search: ({ search, category }: { search: string; category: string }): Promise<Recipe[]> => {
+    const conditions = [];
+    if (category && category !== "Összes") {
+      conditions.push(eq(fagyi_recipes.category, category));
+    }
+    if (search) {
+      const pattern = `%${search}%`;
+      conditions.push(
+        or(
+          ilike(fagyi_recipes.title, pattern),
+          ilike(fagyi_recipes.description, pattern),
+          sql`array_to_string(${fagyi_recipes.keywords}, ' ') ilike ${pattern}`
+        )
+      );
+    }
+    const where = conditions.length > 0 ? and(...conditions) : undefined;
+    return db.select().from(fagyi_recipes).where(where).orderBy(fagyi_recipes.id);
+  },
 
   getBySlug: async (slug: string): Promise<Recipe | null> => {
     const [row] = await db

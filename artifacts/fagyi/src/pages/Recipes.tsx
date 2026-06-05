@@ -1,5 +1,5 @@
-import { useState, useMemo, useEffect } from "react";
-import { Link, useSearch } from "wouter";
+import { useState, useEffect, useRef } from "react";
+import { Link, useSearch, useLocation } from "wouter";
 import { motion } from "framer-motion";
 import { recipeCategories, recipes as localRecipes } from "@/lib/data";
 import type { Recipe } from "@/lib/data";
@@ -80,43 +80,56 @@ function IceCreamConeIllustration({ scoopColor, scoopColor2 }: { scoopColor: str
 
 export default function Recipes() {
   const search = useSearch();
+  const [, navigate] = useLocation();
   const params = new URLSearchParams(search);
   const initialCat = params.get("kategoria") || "Összes";
   const initialQ = params.get("q") || "";
 
   const [recipes, setRecipes] = useState<Recipe[]>(localRecipes);
-  const [loadingRecipes, setLoadingRecipes] = useState(false);
+  const [loadingRecipes, setLoadingRecipes] = useState(true);
   const [activeCategory, setActiveCategory] = useState(initialCat);
   const [searchQuery, setSearchQuery] = useState(initialQ);
+  const [debouncedQuery, setDebouncedQuery] = useState(initialQ);
   const [page, setPage] = useState(1);
   const [videoRecipe, setVideoRecipe] = useState<Recipe | null>(null);
+  const debounceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const handleSearchChange = (value: string) => {
+    setSearchQuery(value);
+    setPage(1);
+    if (debounceTimer.current) clearTimeout(debounceTimer.current);
+    debounceTimer.current = setTimeout(() => setDebouncedQuery(value), 350);
+  };
+
+  const handleCategoryChange = (cat: string) => {
+    setActiveCategory(cat);
+    setPage(1);
+  };
 
   useEffect(() => {
-    fetch("/api/recipes")
+    const qs = new URLSearchParams();
+    if (activeCategory && activeCategory !== "Összes") qs.set("kategoria", activeCategory);
+    if (debouncedQuery.trim()) qs.set("q", debouncedQuery.trim());
+    const newSearch = qs.toString();
+    navigate("/receptek" + (newSearch ? "?" + newSearch : ""), { replace: true });
+  }, [activeCategory, debouncedQuery]);
+
+  useEffect(() => {
+    setLoadingRecipes(true);
+    const qs = new URLSearchParams();
+    if (activeCategory && activeCategory !== "Összes") qs.set("category", activeCategory);
+    if (debouncedQuery.trim()) qs.set("search", debouncedQuery.trim());
+    fetch("/api/recipes" + (qs.toString() ? "?" + qs.toString() : ""))
       .then((r) => r.json())
-      .then((data: Recipe[]) => { if (Array.isArray(data) && data.length > 0) setRecipes(data); })
-      .catch(() => null);
-  }, []);
+      .then((data: Recipe[]) => {
+        if (Array.isArray(data)) setRecipes(data);
+      })
+      .catch(() => null)
+      .finally(() => setLoadingRecipes(false));
+  }, [activeCategory, debouncedQuery]);
 
-  const filtered = useMemo(() => {
-    let list = recipes;
-    if (activeCategory !== "Összes") {
-      list = list.filter((r) => r.category === activeCategory);
-    }
-    if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase();
-      list = list.filter(
-        (r) =>
-          r.title.toLowerCase().includes(q) ||
-          r.description.toLowerCase().includes(q) ||
-          r.keywords.some((k) => k.includes(q))
-      );
-    }
-    return list;
-  }, [activeCategory, searchQuery, recipes]);
-
-  const totalPages = Math.ceil(filtered.length / PAGE_SIZE);
-  const paginated = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const totalPages = Math.ceil(recipes.length / PAGE_SIZE);
+  const paginated = recipes.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
   const totalRecipeCount = recipes.length;
 
   return (
@@ -176,7 +189,7 @@ export default function Recipes() {
                 type="text"
                 placeholder="Keress receptet..."
                 value={searchQuery}
-                onChange={(e) => { setSearchQuery(e.target.value); setPage(1); }}
+                onChange={(e) => handleSearchChange(e.target.value)}
                 className="w-full pl-10 pr-4 py-3 rounded-full border border-border bg-background focus:outline-none focus:ring-2 focus:ring-primary/30"
                 data-testid="input-recipe-search"
                 aria-label="Fagylalt recept keresés"
@@ -194,7 +207,7 @@ export default function Recipes() {
             {recipeCategories.map((cat) => (
               <button
                 key={cat}
-                onClick={() => { setActiveCategory(cat); setPage(1); }}
+                onClick={() => handleCategoryChange(cat)}
                 className={`px-4 py-2 rounded-full text-sm font-semibold transition-all ${
                   activeCategory === cat
                     ? "bg-primary text-white shadow-md"
@@ -209,7 +222,7 @@ export default function Recipes() {
 
           {!loadingRecipes && (
             <p className="text-muted-foreground text-sm mb-8 text-center">
-              {filtered.length} recept találat
+              {totalRecipeCount} recept találat
             </p>
           )}
 
