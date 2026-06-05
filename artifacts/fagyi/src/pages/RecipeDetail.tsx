@@ -5,6 +5,7 @@ import { recipes as localRecipes } from "@/lib/data";
 import type { Recipe } from "@/lib/data";
 import { getFlavorInfo, getRecipeImage } from "@/lib/flavorInfo";
 import { generateRecipeContent, generateSEODescription } from "@/lib/recipeGenerator";
+import { Helmet } from "react-helmet-async";
 import { SEOHead } from "@/components/shared/SEOHead";
 import { AdZone } from "@/components/shared/AdZone";
 import { IceCreamVideoModal } from "@/components/shared/IceCreamVideoModal";
@@ -129,10 +130,24 @@ export default function RecipeDetail() {
         description={seoDescription}
         keywords={recipe.keywords.join(", ")}
         ogImage={recipeOgImage}
+        ogImageAlt={`${recipe.title} – házi fagylalt recept fotó`}
         ogType="article"
         canonical={`/receptek/${recipe.slug}`}
         jsonLd={recipeJsonLd}
       />
+      <Helmet>
+        <meta property="article:published_time" content="2026-01-01T00:00:00+01:00" />
+        <meta property="article:modified_time" content="2026-06-05T00:00:00+01:00" />
+        <meta property="article:author" content="https://fagyi.com" />
+        <meta property="article:section" content={recipe.category} />
+        {recipe.keywords.slice(0, 6).map((kw) => (
+          <meta key={kw} property="article:tag" content={kw} />
+        ))}
+        <meta name="thumbnail" content={`https://fagyi.com${recipeOgImage}`} />
+        <meta itemProp="image" content={`https://fagyi.com${recipeOgImage}`} />
+        <meta itemProp="name" content={`${recipe.title} Recept`} />
+        <meta itemProp="description" content={seoDescription} />
+      </Helmet>
 
       <IceCreamVideoModal
         open={videoOpen}
