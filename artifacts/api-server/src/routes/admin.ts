@@ -2,7 +2,7 @@ import { Router, type Request, type Response, type NextFunction } from "express"
 import multer from "multer";
 import { resolve, extname } from "path";
 import { mkdirSync } from "fs";
-import { storeStorage, bannerStorage, recipeStorage, type Store, type Banner, type Recipe } from "../lib/storage.js";
+import { storeStorage, bannerStorage, recipeStorage } from "../lib/storage.js";
 
 const UPLOADS_DIR = resolve(process.cwd(), "uploads");
 
@@ -69,130 +69,107 @@ router.get("/me", requireAuth, (_req: Request, res: Response) => {
   res.json({ authenticated: true });
 });
 
-router.get("/stores", requireAuth, (_req: Request, res: Response) => {
-  res.json(storeStorage.getAll());
+router.get("/stores", requireAuth, async (_req: Request, res: Response) => {
+  res.json(await storeStorage.getAll());
 });
 
-router.post("/stores", requireAuth, (req: Request, res: Response) => {
-  const stores = storeStorage.getAll();
-  const newStore: Store = { ...req.body as Store, id: storeStorage.nextId(stores) };
-  stores.push(newStore);
-  storeStorage.save(stores);
+router.post("/stores", requireAuth, async (req: Request, res: Response) => {
+  const body = req.body as { name?: string };
+  if (!body.name) { res.status(400).json({ error: "name kötelező" }); return; }
+  const newStore = await storeStorage.insert(body as Parameters<typeof storeStorage.insert>[0]);
   res.status(201).json(newStore);
 });
 
-router.put("/stores/:id", requireAuth, (req: Request, res: Response) => {
+router.put("/stores/:id", requireAuth, async (req: Request, res: Response) => {
   const id = Number(req.params.id);
-  const stores = storeStorage.getAll();
-  const idx = stores.findIndex((s) => s.id === id);
-  if (idx === -1) { res.status(404).json({ error: "Not found" }); return; }
-  stores[idx] = { ...stores[idx], ...req.body as Partial<Store>, id };
-  storeStorage.save(stores);
-  res.json(stores[idx]);
+  const updated = await storeStorage.update(id, req.body as Parameters<typeof storeStorage.update>[1]);
+  if (!updated) { res.status(404).json({ error: "Not found" }); return; }
+  res.json(updated);
 });
 
-router.delete("/stores/:id", requireAuth, (req: Request, res: Response) => {
+router.delete("/stores/:id", requireAuth, async (req: Request, res: Response) => {
   const id = Number(req.params.id);
-  const stores = storeStorage.getAll();
-  const filtered = stores.filter((s) => s.id !== id);
-  if (filtered.length === stores.length) { res.status(404).json({ error: "Not found" }); return; }
-  storeStorage.save(filtered);
+  const deleted = await storeStorage.delete(id);
+  if (!deleted) { res.status(404).json({ error: "Not found" }); return; }
   res.json({ ok: true });
 });
 
-router.post("/upload/store/:id", requireAuth, storeUpload.single("image"), (req: Request, res: Response) => {
+router.post("/upload/store/:id", requireAuth, storeUpload.single("image"), async (req: Request, res: Response) => {
   if (!req.file) { res.status(400).json({ error: "No file" }); return; }
   const imageUrl = `/api/uploads/uzletek/${req.file.filename}`;
-  const stores = storeStorage.getAll();
-  const idx = stores.findIndex((s) => s.id === Number(req.params.id));
-  if (idx !== -1) {
-    stores[idx].image = imageUrl;
-    storeStorage.save(stores);
-  }
+  await storeStorage.update(Number(req.params.id), { image: imageUrl });
   res.json({ url: imageUrl });
 });
 
-router.get("/banners", requireAuth, (_req: Request, res: Response) => {
-  res.json(bannerStorage.getAll());
+router.get("/banners", requireAuth, async (_req: Request, res: Response) => {
+  res.json(await bannerStorage.getAll());
 });
 
-router.post("/banners", requireAuth, bannerUpload.single("image"), (req: Request, res: Response) => {
+router.post("/banners", requireAuth, bannerUpload.single("image"), async (req: Request, res: Response) => {
   if (!req.file) { res.status(400).json({ error: "No file" }); return; }
   const imageUrl = `/api/uploads/banners/${req.file.filename}`;
-  const banners = bannerStorage.getAll();
   const body = req.body as { type?: string; link?: string; alt?: string };
-  const newBanner: Banner = {
+  const newBanner = await bannerStorage.insert({
     id: `banner-${Date.now()}`,
-    type: (body.type as Banner["type"]) ?? "rectangle",
+    type: (body.type as "leaderboard" | "rectangle") ?? "rectangle",
     image: imageUrl,
-    link: body.link,
-    alt: body.alt,
+    link: body.link ?? null,
+    alt: body.alt ?? null,
     active: true,
-    createdAt: new Date().toISOString(),
-  };
-  banners.push(newBanner);
-  bannerStorage.save(banners);
+  });
   res.status(201).json(newBanner);
 });
 
-router.put("/banners/:id", requireAuth, (req: Request, res: Response) => {
-  const banners = bannerStorage.getAll();
-  const idx = banners.findIndex((b) => b.id === req.params.id);
-  if (idx === -1) { res.status(404).json({ error: "Not found" }); return; }
-  banners[idx] = { ...banners[idx], ...req.body as Partial<Banner>, id: String(req.params.id) };
-  bannerStorage.save(banners);
-  res.json(banners[idx]);
+router.put("/banners/:id", requireAuth, async (req: Request, res: Response) => {
+  const updated = await bannerStorage.update(String(req.params.id), req.body as Parameters<typeof bannerStorage.update>[1]);
+  if (!updated) { res.status(404).json({ error: "Not found" }); return; }
+  res.json(updated);
 });
 
-router.delete("/banners/:id", requireAuth, (req: Request, res: Response) => {
-  const banners = bannerStorage.getAll();
-  const filtered = banners.filter((b) => b.id !== req.params.id);
-  if (filtered.length === banners.length) { res.status(404).json({ error: "Not found" }); return; }
-  bannerStorage.save(filtered);
+router.delete("/banners/:id", requireAuth, async (req: Request, res: Response) => {
+  const deleted = await bannerStorage.delete(String(req.params.id));
+  if (!deleted) { res.status(404).json({ error: "Not found" }); return; }
   res.json({ ok: true });
 });
 
-router.get("/recipes", requireAuth, (_req: Request, res: Response) => {
-  res.json(recipeStorage.getAll());
+router.get("/recipes", requireAuth, async (_req: Request, res: Response) => {
+  res.json(await recipeStorage.getAll());
 });
 
-router.post("/recipes", requireAuth, (req: Request, res: Response) => {
-  const recipes = recipeStorage.getAll();
-  const body = req.body as Omit<Recipe, "id">;
+router.post("/recipes", requireAuth, async (req: Request, res: Response) => {
+  const body = req.body as Parameters<typeof recipeStorage.insert>[0] & { title?: string; slug?: string; category?: string };
   if (!body.title || !body.slug || !body.category) {
     res.status(400).json({ error: "title, slug és category kötelező" });
     return;
   }
-  const newRecipe: Recipe = { ...body, id: recipeStorage.nextId(recipes) };
-  recipes.push(newRecipe);
-  recipeStorage.save(recipes);
+  const newRecipe = await recipeStorage.insert(body);
   res.status(201).json(newRecipe);
 });
 
-router.put("/recipes/:id", requireAuth, (req: Request, res: Response) => {
+router.put("/recipes/:id", requireAuth, async (req: Request, res: Response) => {
   const id = Number(req.params.id);
-  const recipes = recipeStorage.getAll();
-  const idx = recipes.findIndex((r) => r.id === id);
-  if (idx === -1) { res.status(404).json({ error: "Not found" }); return; }
-  recipes[idx] = { ...recipes[idx], ...req.body as Partial<Recipe>, id };
-  recipeStorage.save(recipes);
-  res.json(recipes[idx]);
+  const updated = await recipeStorage.update(id, req.body as Parameters<typeof recipeStorage.update>[1]);
+  if (!updated) { res.status(404).json({ error: "Not found" }); return; }
+  res.json(updated);
 });
 
-router.delete("/recipes/:id", requireAuth, (req: Request, res: Response) => {
+router.delete("/recipes/:id", requireAuth, async (req: Request, res: Response) => {
   const id = Number(req.params.id);
-  const recipes = recipeStorage.getAll();
-  const filtered = recipes.filter((r) => r.id !== id);
-  if (filtered.length === recipes.length) { res.status(404).json({ error: "Not found" }); return; }
-  recipeStorage.save(filtered);
+  const deleted = await recipeStorage.delete(id);
+  if (!deleted) { res.status(404).json({ error: "Not found" }); return; }
   res.json({ ok: true });
 });
 
-router.get("/stats", requireAuth, (_req: Request, res: Response) => {
+router.get("/stats", requireAuth, async (_req: Request, res: Response) => {
+  const [stores, banners, recipes] = await Promise.all([
+    storeStorage.getAll(),
+    bannerStorage.getAll(),
+    recipeStorage.getAll(),
+  ]);
   res.json({
-    stores: storeStorage.getAll().length,
-    banners: bannerStorage.getAll().length,
-    recipes: recipeStorage.getAll().length,
+    stores: stores.length,
+    banners: banners.length,
+    recipes: recipes.length,
   });
 });
 

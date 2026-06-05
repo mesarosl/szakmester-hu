@@ -1,83 +1,130 @@
-import { readFileSync, writeFileSync, mkdirSync } from "fs";
-import { resolve } from "path";
+import { db } from "@workspace/db";
+import {
+  fagyi_recipes,
+  fagyi_stores,
+  fagyi_banners,
+  fagyi_newsletter_subscribers,
+} from "@workspace/db/schema";
+import { eq } from "drizzle-orm";
 
-const DATA_DIR = resolve(process.cwd(), "data");
-
-function readJson<T>(file: string): T {
-  try {
-    return JSON.parse(readFileSync(resolve(DATA_DIR, file), "utf-8")) as T;
-  } catch {
-    return [] as unknown as T;
-  }
-}
-
-function writeJson(file: string, data: unknown): void {
-  mkdirSync(DATA_DIR, { recursive: true });
-  writeFileSync(resolve(DATA_DIR, file), JSON.stringify(data, null, 2), "utf-8");
-}
-
-export interface Store {
-  id: number;
-  name: string;
-  county: string;
-  city: string;
-  address: string;
-  phone?: string;
-  email?: string;
-  website?: string;
-  facebook?: string;
-  instagram?: string;
-  tiktok?: string;
-  whatsapp?: string;
-  viber?: string;
-  description: string;
-  rating?: string;
-  hours?: string;
-  image?: string;
-}
-
-export interface Banner {
-  id: string;
+export type Store = typeof fagyi_stores.$inferSelect;
+export type Banner = Omit<typeof fagyi_banners.$inferSelect, "type" | "createdAt"> & {
   type: "leaderboard" | "rectangle";
-  image: string;
-  link?: string;
-  alt?: string;
-  active: boolean;
   createdAt: string;
-}
+};
+export type Recipe = typeof fagyi_recipes.$inferSelect;
 
 export const storeStorage = {
-  getAll: (): Store[] => readJson<Store[]>("stores.json"),
-  save: (stores: Store[]): void => writeJson("stores.json", stores),
-  nextId: (stores: Store[]): number =>
-    stores.length === 0 ? 1 : Math.max(...stores.map((s) => s.id)) + 1,
+  getAll: (): Promise<Store[]> =>
+    db.select().from(fagyi_stores).orderBy(fagyi_stores.id),
+
+  insert: async (data: Omit<Store, "id">): Promise<Store> => {
+    const [row] = await db.insert(fagyi_stores).values(data).returning();
+    return row!;
+  },
+
+  update: async (id: number, data: Partial<Omit<Store, "id">>): Promise<Store | null> => {
+    const [row] = await db
+      .update(fagyi_stores)
+      .set(data)
+      .where(eq(fagyi_stores.id, id))
+      .returning();
+    return row ?? null;
+  },
+
+  delete: async (id: number): Promise<boolean> => {
+    const result = await db
+      .delete(fagyi_stores)
+      .where(eq(fagyi_stores.id, id))
+      .returning({ id: fagyi_stores.id });
+    return result.length > 0;
+  },
 };
 
 export const bannerStorage = {
-  getAll: (): Banner[] => readJson<Banner[]>("banners.json"),
-  save: (banners: Banner[]): void => writeJson("banners.json", banners),
+  getAll: async (): Promise<Banner[]> => {
+    const rows = await db.select().from(fagyi_banners).orderBy(fagyi_banners.createdAt);
+    return rows.map((r) => ({
+      ...r,
+      type: r.type as "leaderboard" | "rectangle",
+      createdAt: r.createdAt.toISOString(),
+    }));
+  },
+
+  insert: async (data: Omit<Banner, "createdAt"> & { createdAt?: string }): Promise<Banner> => {
+    const [row] = await db
+      .insert(fagyi_banners)
+      .values({ ...data, createdAt: data.createdAt ? new Date(data.createdAt) : new Date() })
+      .returning();
+    return { ...row!, type: row!.type as "leaderboard" | "rectangle", createdAt: row!.createdAt.toISOString() };
+  },
+
+  update: async (id: string, data: Partial<Omit<Banner, "id" | "createdAt">>): Promise<Banner | null> => {
+    const [row] = await db
+      .update(fagyi_banners)
+      .set(data)
+      .where(eq(fagyi_banners.id, id))
+      .returning();
+    if (!row) return null;
+    return { ...row, type: row.type as "leaderboard" | "rectangle", createdAt: row.createdAt.toISOString() };
+  },
+
+  delete: async (id: string): Promise<boolean> => {
+    const result = await db
+      .delete(fagyi_banners)
+      .where(eq(fagyi_banners.id, id))
+      .returning({ id: fagyi_banners.id });
+    return result.length > 0;
+  },
 };
 
-export interface Recipe {
-  id: number;
-  title: string;
-  slug: string;
-  description: string;
-  metaDescription: string;
-  category: string;
-  difficulty: string;
-  time: string;
-  servings: number;
-  image: string;
-  hasVideo: boolean;
-  keywords: string[];
-  ingredients?: string[];
-  steps?: string[];
-}
+export type NewsletterSubscriber = typeof fagyi_newsletter_subscribers.$inferSelect;
+
+export const newsletterStorage = {
+  insertIfNew: async (email: string, name?: string): Promise<boolean> => {
+    try {
+      await db
+        .insert(fagyi_newsletter_subscribers)
+        .values({ email: email.toLowerCase().trim(), name: name?.trim() ?? null })
+        .onConflictDoNothing();
+      return true;
+    } catch {
+      return false;
+    }
+  },
+};
 
 export const recipeStorage = {
-  getAll: (): Recipe[] => readJson<Recipe[]>("recipes.json"),
-  save: (recipes: Recipe[]): void => writeJson("recipes.json", recipes),
-  nextId: (recipes: Recipe[]): number =>
-    recipes.length === 0 ? 1 : Math.max(...recipes.map((r) => r.id)) + 1,
+  getAll: (): Promise<Recipe[]> =>
+    db.select().from(fagyi_recipes).orderBy(fagyi_recipes.id),
+
+  getBySlug: async (slug: string): Promise<Recipe | null> => {
+    const [row] = await db
+      .select()
+      .from(fagyi_recipes)
+      .where(eq(fagyi_recipes.slug, slug));
+    return row ?? null;
+  },
+
+  insert: async (data: Omit<Recipe, "id">): Promise<Recipe> => {
+    const [row] = await db.insert(fagyi_recipes).values(data).returning();
+    return row!;
+  },
+
+  update: async (id: number, data: Partial<Omit<Recipe, "id">>): Promise<Recipe | null> => {
+    const [row] = await db
+      .update(fagyi_recipes)
+      .set(data)
+      .where(eq(fagyi_recipes.id, id))
+      .returning();
+    return row ?? null;
+  },
+
+  delete: async (id: number): Promise<boolean> => {
+    const result = await db
+      .delete(fagyi_recipes)
+      .where(eq(fagyi_recipes.id, id))
+      .returning({ id: fagyi_recipes.id });
+    return result.length > 0;
+  },
 };

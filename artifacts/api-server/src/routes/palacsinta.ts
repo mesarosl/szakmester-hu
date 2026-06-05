@@ -9,9 +9,6 @@ import {
   palacsintaRecipeStorage,
   palacsintaNewsletterStorage,
   palacsintaAdvertisingStorage,
-  type PalacsintaStore,
-  type PalacsintaBanner,
-  type PalacsintaRecipe,
 } from "../lib/palacsinta-storage.js";
 
 const UPLOADS_DIR = resolve(process.cwd(), "uploads/palacsinta");
@@ -58,21 +55,21 @@ router.get("/healthz", (_req, res) => {
   res.json({ status: "ok" });
 });
 
-router.get("/stores", (_req, res) => {
-  res.json(palacsintaStoreStorage.getAll());
+router.get("/stores", async (_req, res) => {
+  res.json(await palacsintaStoreStorage.getAll());
 });
 
-router.get("/banners", (_req, res) => {
-  const all = palacsintaBannerStorage.getAll();
+router.get("/banners", async (_req, res) => {
+  const all = await palacsintaBannerStorage.getAll();
   res.json(all.filter((b) => b.active));
 });
 
-router.get("/recipes", (_req, res) => {
-  res.json(palacsintaRecipeStorage.getAll());
+router.get("/recipes", async (_req, res) => {
+  res.json(await palacsintaRecipeStorage.getAll());
 });
 
-router.get("/recipes/:slug", (req: Request, res: Response) => {
-  const recipe = palacsintaRecipeStorage.getAll().find((r) => r.slug === req.params.slug);
+router.get("/recipes/:slug", async (req: Request, res: Response) => {
+  const recipe = await palacsintaRecipeStorage.getBySlug(String(req.params.slug));
   if (!recipe) { res.status(404).json({ error: "Not found" }); return; }
   res.json(recipe);
 });
@@ -122,26 +119,18 @@ router.post("/contact", async (req, res) => {
   }
 });
 
-router.post("/newsletter", (req: Request, res: Response) => {
+router.post("/newsletter", async (req: Request, res: Response) => {
   const { email } = req.body as { email?: string };
   if (!email || typeof email !== "string" || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     res.status(400).json({ error: "Érvénytelen e-mail cím." });
     return;
   }
-  const subscribers = palacsintaNewsletterStorage.getAll();
-  const already = subscribers.some((s) => s.email.toLowerCase() === email.toLowerCase());
-  if (already) {
+  const { isNew } = await palacsintaNewsletterStorage.insertIfNew(email);
+  if (!isNew) {
     res.json({ ok: true, message: "Ez az e-mail cím már fel van iratkozva a hírlevelünkre." });
     return;
   }
-  const newSub = {
-    id: palacsintaNewsletterStorage.nextId(subscribers),
-    email: email.toLowerCase().trim(),
-    subscribedAt: new Date().toISOString(),
-  };
-  subscribers.push(newSub);
-  palacsintaNewsletterStorage.save(subscribers);
-  req.log.info({ email: newSub.email }, "Palacsinta newsletter subscription");
+  req.log.info({ email: email.toLowerCase().trim() }, "Palacsinta newsletter subscription");
   res.json({ ok: true, message: "Sikeresen feliratkozott! Köszönjük." });
 });
 
@@ -160,30 +149,25 @@ router.post("/advertising-request", async (req: Request, res: Response) => {
     res.status(400).json({ error: "Kérjük töltse ki a kötelező mezőket." });
     return;
   }
-  const requests = palacsintaAdvertisingStorage.getAll();
-  const newReq = {
-    id: palacsintaAdvertisingStorage.nextId(requests),
+  const newReq = await palacsintaAdvertisingStorage.insert({
     companyName: companyName.trim(),
     contactName: contactName.trim(),
     email: email.toLowerCase().trim(),
-    phone: phone?.trim(),
+    phone: phone?.trim() ?? null,
     adType: adType.trim(),
-    budget: budget?.trim(),
+    budget: budget?.trim() ?? null,
     message: message.trim(),
-    receivedAt: new Date().toISOString(),
-  };
-  requests.push(newReq);
-  palacsintaAdvertisingStorage.save(requests);
+  });
   req.log.info({ companyName: newReq.companyName, email: newReq.email, adType: newReq.adType }, "Palacsinta advertising request");
   res.json({ ok: true, message: "Ajánlatkérése megérkezett! Munkatársunk 1-2 munkanapon belül felveszi Önnel a kapcsolatot." });
 });
 
-router.get("/admin/newsletter", requireAuth, (_req: Request, res: Response) => {
-  res.json(palacsintaNewsletterStorage.getAll());
+router.get("/admin/newsletter", requireAuth, async (_req: Request, res: Response) => {
+  res.json(await palacsintaNewsletterStorage.getAll());
 });
 
-router.get("/admin/advertising-requests", requireAuth, (_req: Request, res: Response) => {
-  res.json(palacsintaAdvertisingStorage.getAll());
+router.get("/admin/advertising-requests", requireAuth, async (_req: Request, res: Response) => {
+  res.json(await palacsintaAdvertisingStorage.getAll());
 });
 
 router.post("/admin/login", (req: Request, res: Response) => {
@@ -206,123 +190,106 @@ router.get("/admin/me", requireAuth, (_req: Request, res: Response) => {
   res.json({ authenticated: true });
 });
 
-router.get("/admin/stats", requireAuth, (_req: Request, res: Response) => {
+router.get("/admin/stats", requireAuth, async (_req: Request, res: Response) => {
+  const [stores, banners, recipes] = await Promise.all([
+    palacsintaStoreStorage.getAll(),
+    palacsintaBannerStorage.getAll(),
+    palacsintaRecipeStorage.getAll(),
+  ]);
   res.json({
-    stores: palacsintaStoreStorage.getAll().length,
-    banners: palacsintaBannerStorage.getAll().length,
-    recipes: palacsintaRecipeStorage.getAll().length,
+    stores: stores.length,
+    banners: banners.length,
+    recipes: recipes.length,
   });
 });
 
-router.get("/admin/stores", requireAuth, (_req: Request, res: Response) => {
-  res.json(palacsintaStoreStorage.getAll());
+router.get("/admin/stores", requireAuth, async (_req: Request, res: Response) => {
+  res.json(await palacsintaStoreStorage.getAll());
 });
 
-router.post("/admin/stores", requireAuth, (req: Request, res: Response) => {
-  const stores = palacsintaStoreStorage.getAll();
-  const newStore: PalacsintaStore = { ...req.body as PalacsintaStore, id: palacsintaStoreStorage.nextId(stores) };
-  stores.push(newStore);
-  palacsintaStoreStorage.save(stores);
+router.post("/admin/stores", requireAuth, async (req: Request, res: Response) => {
+  const body = req.body as { name?: string };
+  if (!body.name) { res.status(400).json({ error: "name kötelező" }); return; }
+  const newStore = await palacsintaStoreStorage.insert(body as Parameters<typeof palacsintaStoreStorage.insert>[0]);
   res.status(201).json(newStore);
 });
 
-router.put("/admin/stores/:id", requireAuth, (req: Request, res: Response) => {
+router.put("/admin/stores/:id", requireAuth, async (req: Request, res: Response) => {
   const id = Number(req.params.id);
-  const stores = palacsintaStoreStorage.getAll();
-  const idx = stores.findIndex((s) => s.id === id);
-  if (idx === -1) { res.status(404).json({ error: "Not found" }); return; }
-  stores[idx] = { ...stores[idx], ...req.body as Partial<PalacsintaStore>, id };
-  palacsintaStoreStorage.save(stores);
-  res.json(stores[idx]);
+  const updated = await palacsintaStoreStorage.update(id, req.body as Parameters<typeof palacsintaStoreStorage.update>[1]);
+  if (!updated) { res.status(404).json({ error: "Not found" }); return; }
+  res.json(updated);
 });
 
-router.delete("/admin/stores/:id", requireAuth, (req: Request, res: Response) => {
+router.delete("/admin/stores/:id", requireAuth, async (req: Request, res: Response) => {
   const id = Number(req.params.id);
-  const stores = palacsintaStoreStorage.getAll();
-  const filtered = stores.filter((s) => s.id !== id);
-  if (filtered.length === stores.length) { res.status(404).json({ error: "Not found" }); return; }
-  palacsintaStoreStorage.save(filtered);
+  const deleted = await palacsintaStoreStorage.delete(id);
+  if (!deleted) { res.status(404).json({ error: "Not found" }); return; }
   res.json({ ok: true });
 });
 
-router.post("/admin/upload/store/:id", requireAuth, storeUpload.single("image"), (req: Request, res: Response) => {
+router.post("/admin/upload/store/:id", requireAuth, storeUpload.single("image"), async (req: Request, res: Response) => {
   if (!req.file) { res.status(400).json({ error: "No file" }); return; }
   const imageUrl = `/palacsinta-api/uploads/palacsintazok/${req.file.filename}`;
-  const stores = palacsintaStoreStorage.getAll();
-  const idx = stores.findIndex((s) => s.id === Number(req.params.id));
-  if (idx !== -1) { stores[idx].image = imageUrl; palacsintaStoreStorage.save(stores); }
+  await palacsintaStoreStorage.update(Number(req.params.id), { image: imageUrl });
   res.json({ url: imageUrl });
 });
 
-router.get("/admin/banners", requireAuth, (_req: Request, res: Response) => {
-  res.json(palacsintaBannerStorage.getAll());
+router.get("/admin/banners", requireAuth, async (_req: Request, res: Response) => {
+  res.json(await palacsintaBannerStorage.getAll());
 });
 
-router.post("/admin/banners", requireAuth, bannerUpload.single("image"), (req: Request, res: Response) => {
+router.post("/admin/banners", requireAuth, bannerUpload.single("image"), async (req: Request, res: Response) => {
   if (!req.file) { res.status(400).json({ error: "No file" }); return; }
   const imageUrl = `/palacsinta-api/uploads/banners/${req.file.filename}`;
-  const banners = palacsintaBannerStorage.getAll();
   const body = req.body as { type?: string; link?: string; alt?: string };
-  const newBanner: PalacsintaBanner = {
+  const newBanner = await palacsintaBannerStorage.insert({
     id: `banner-${Date.now()}`,
-    type: (body.type as PalacsintaBanner["type"]) ?? "rectangle",
-    image: imageUrl, link: body.link, alt: body.alt, active: true,
-    createdAt: new Date().toISOString(),
-  };
-  banners.push(newBanner);
-  palacsintaBannerStorage.save(banners);
+    type: (body.type as "leaderboard" | "rectangle") ?? "rectangle",
+    image: imageUrl,
+    link: body.link ?? null,
+    alt: body.alt ?? null,
+    active: true,
+  });
   res.status(201).json(newBanner);
 });
 
-router.put("/admin/banners/:id", requireAuth, (req: Request, res: Response) => {
-  const banners = palacsintaBannerStorage.getAll();
-  const idx = banners.findIndex((b) => b.id === req.params.id);
-  if (idx === -1) { res.status(404).json({ error: "Not found" }); return; }
-  banners[idx] = { ...banners[idx], ...req.body as Partial<PalacsintaBanner>, id: String(req.params.id) };
-  palacsintaBannerStorage.save(banners);
-  res.json(banners[idx]);
+router.put("/admin/banners/:id", requireAuth, async (req: Request, res: Response) => {
+  const updated = await palacsintaBannerStorage.update(String(req.params.id), req.body as Parameters<typeof palacsintaBannerStorage.update>[1]);
+  if (!updated) { res.status(404).json({ error: "Not found" }); return; }
+  res.json(updated);
 });
 
-router.delete("/admin/banners/:id", requireAuth, (req: Request, res: Response) => {
-  const banners = palacsintaBannerStorage.getAll();
-  const filtered = banners.filter((b) => b.id !== req.params.id);
-  if (filtered.length === banners.length) { res.status(404).json({ error: "Not found" }); return; }
-  palacsintaBannerStorage.save(filtered);
+router.delete("/admin/banners/:id", requireAuth, async (req: Request, res: Response) => {
+  const deleted = await palacsintaBannerStorage.delete(String(req.params.id));
+  if (!deleted) { res.status(404).json({ error: "Not found" }); return; }
   res.json({ ok: true });
 });
 
-router.get("/admin/recipes", requireAuth, (_req: Request, res: Response) => {
-  res.json(palacsintaRecipeStorage.getAll());
+router.get("/admin/recipes", requireAuth, async (_req: Request, res: Response) => {
+  res.json(await palacsintaRecipeStorage.getAll());
 });
 
-router.post("/admin/recipes", requireAuth, (req: Request, res: Response) => {
-  const recipes = palacsintaRecipeStorage.getAll();
-  const body = req.body as Omit<PalacsintaRecipe, "id">;
+router.post("/admin/recipes", requireAuth, async (req: Request, res: Response) => {
+  const body = req.body as Parameters<typeof palacsintaRecipeStorage.insert>[0] & { title?: string; slug?: string; category?: string };
   if (!body.title || !body.slug || !body.category) {
     res.status(400).json({ error: "title, slug és category kötelező" }); return;
   }
-  const newRecipe: PalacsintaRecipe = { ...body, id: palacsintaRecipeStorage.nextId(recipes) };
-  recipes.push(newRecipe);
-  palacsintaRecipeStorage.save(recipes);
+  const newRecipe = await palacsintaRecipeStorage.insert(body);
   res.status(201).json(newRecipe);
 });
 
-router.put("/admin/recipes/:id", requireAuth, (req: Request, res: Response) => {
+router.put("/admin/recipes/:id", requireAuth, async (req: Request, res: Response) => {
   const id = Number(req.params.id);
-  const recipes = palacsintaRecipeStorage.getAll();
-  const idx = recipes.findIndex((r) => r.id === id);
-  if (idx === -1) { res.status(404).json({ error: "Not found" }); return; }
-  recipes[idx] = { ...recipes[idx], ...req.body as Partial<PalacsintaRecipe>, id };
-  palacsintaRecipeStorage.save(recipes);
-  res.json(recipes[idx]);
+  const updated = await palacsintaRecipeStorage.update(id, req.body as Parameters<typeof palacsintaRecipeStorage.update>[1]);
+  if (!updated) { res.status(404).json({ error: "Not found" }); return; }
+  res.json(updated);
 });
 
-router.delete("/admin/recipes/:id", requireAuth, (req: Request, res: Response) => {
+router.delete("/admin/recipes/:id", requireAuth, async (req: Request, res: Response) => {
   const id = Number(req.params.id);
-  const recipes = palacsintaRecipeStorage.getAll();
-  const filtered = recipes.filter((r) => r.id !== id);
-  if (filtered.length === recipes.length) { res.status(404).json({ error: "Not found" }); return; }
-  palacsintaRecipeStorage.save(filtered);
+  const deleted = await palacsintaRecipeStorage.delete(id);
+  if (!deleted) { res.status(404).json({ error: "Not found" }); return; }
   res.json({ ok: true });
 });
 

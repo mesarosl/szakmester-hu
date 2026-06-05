@@ -3,14 +3,12 @@ import { recipeStorage } from "../lib/storage.js";
 
 const router = Router();
 
-router.get("/recipes", (_req: Request, res: Response) => {
-  const recipes = recipeStorage.getAll();
-  res.json(recipes);
+router.get("/recipes", async (_req: Request, res: Response) => {
+  res.json(await recipeStorage.getAll());
 });
 
-router.get("/recipes/:slug", (req: Request, res: Response) => {
-  const recipes = recipeStorage.getAll();
-  const recipe = recipes.find((r) => r.slug === req.params.slug);
+router.get("/recipes/:slug", async (req: Request, res: Response) => {
+  const recipe = await recipeStorage.getBySlug(String(req.params.slug));
   if (!recipe) {
     res.status(404).json({ error: "Not found" });
     return;
