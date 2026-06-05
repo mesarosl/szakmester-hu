@@ -1,0 +1,92 @@
+import { useState, useMemo } from "react";
+import { Search } from "lucide-react";
+import { SEOHead } from "@/components/shared/SEOHead";
+import { RecipeCard } from "@/components/shared/RecipeCard";
+import { RECEPTEK, RecipeCategory } from "@/lib/data";
+import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
+
+const categories: ("Összes" | RecipeCategory)[] = [
+  "Összes",
+  "Klasszikus Palacsinta",
+  "Sós Palacsinta",
+  "Gourmet Palacsinta",
+  "Édes Palacsinta",
+  "Proteines Palacsinta"
+];
+
+export default function Recipes() {
+  const [activeCategory, setActiveCategory] = useState<"Összes" | RecipeCategory>("Összes");
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const filteredRecipes = useMemo(() => {
+    return RECEPTEK.filter((recipe) => {
+      const matchesCategory = activeCategory === "Összes" || recipe.category === activeCategory;
+      const searchLower = searchQuery.toLowerCase();
+      const matchesSearch = 
+        recipe.title.toLowerCase().includes(searchLower) || 
+        recipe.description.toLowerCase().includes(searchLower) ||
+        recipe.keywords.some(k => k.toLowerCase().includes(searchLower));
+      
+      return matchesCategory && matchesSearch;
+    });
+  }, [activeCategory, searchQuery]);
+
+  return (
+    <div className="pt-24 pb-12 container mx-auto px-4 min-h-screen">
+      <SEOHead 
+        title="Receptek" 
+        description="Válogatott palacsinta receptek minden alkalomra. Édes, sós, diétás és különleges változatok." 
+      />
+
+      <div className="max-w-3xl mx-auto text-center mb-12">
+        <h1 className="text-4xl md:text-5xl font-serif font-bold text-foreground mb-4">
+          Palacsinta Receptek
+        </h1>
+        <p className="text-lg text-muted-foreground mb-8">
+          A klasszikus nagymama-félétől a modern, proteines változatokig. Találja meg a tökéletes receptet!
+        </p>
+
+        <div className="relative max-w-xl mx-auto mb-8">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground w-5 h-5" />
+          <Input 
+            type="search" 
+            placeholder="Keresés recept, hozzávaló vagy kulcsszó alapján..." 
+            className="pl-10 h-12 rounded-full border-primary/20 focus-visible:ring-primary shadow-sm"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+          />
+        </div>
+
+        <div className="flex flex-wrap justify-center gap-2">
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              onClick={() => setActiveCategory(cat)}
+              className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
+                activeCategory === cat 
+                  ? "bg-primary text-white shadow-md" 
+                  : "bg-white text-foreground hover:bg-muted border border-border"
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {filteredRecipes.length > 0 ? (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filteredRecipes.map((recipe) => (
+            <RecipeCard key={recipe.id} recipe={recipe} />
+          ))}
+        </div>
+      ) : (
+        <div className="text-center py-20 bg-muted/30 rounded-3xl">
+          <h3 className="text-xl font-bold text-foreground mb-2">Nincs találat</h3>
+          <p className="text-muted-foreground">Próbáljon meg más kifejezésre keresni vagy válasszon másik kategóriát.</p>
+        </div>
+      )}
+    </div>
+  );
+}

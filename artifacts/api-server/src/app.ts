@@ -5,6 +5,7 @@ import pinoHttp from "pino-http";
 import { resolve, dirname } from "path";
 import { fileURLToPath } from "url";
 import router from "./routes/index.js";
+import palacsintaRouter from "./routes/palacsinta.js";
 import { logger } from "./lib/logger.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -44,6 +45,8 @@ app.use(
 );
 
 app.use("/api/uploads", express.static(resolve(__dirname, "../../uploads")));
+app.use("/palacsinta-api/uploads", express.static(resolve(__dirname, "../../uploads/palacsinta")));
 app.use("/api", router);
+app.use("/palacsinta-api", palacsintaRouter);
 
 export default app;

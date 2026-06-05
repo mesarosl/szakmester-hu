@@ -1,0 +1,73 @@
+[
+  {
+    "id": 1,
+    "name": "Nagymama Palacsintázója",
+    "county": "Budapest",
+    "city": "Budapest",
+    "address": "1011 Budapest, Batthyány tér 5.",
+    "phone": "+36 1 201 4312",
+    "email": "info@nagymamapalacsinta.hu",
+    "website": "https://nagymamapalacsinta.hu",
+    "facebook": "https://facebook.com/nagymamapalacsinta",
+    "instagram": "https://instagram.com/nagymamapalacsinta",
+    "description": "Budapest szívében, a Batthyány téren nyílt meg Nagymama Palacsintázója — ahol a receptek generációkon átívelnek. A kézzel kevert, pihentetett tészta és a házi lekvár teszik egyedivé ezt a helyet. Hortobágyi és Gundel is kapható frissen sülve.",
+    "rating": "4.8",
+    "hours": "H–P: 9:00–20:00, Szo–V: 10:00–21:00"
+  },
+  {
+    "id": 2,
+    "name": "Palóc Palacsinta",
+    "county": "Heves",
+    "city": "Eger",
+    "address": "3300 Eger, Dobó tér 3.",
+    "phone": "+36 36 512 789",
+    "email": "paloc@paloc-palacsinta.hu",
+    "website": "https://paloc-palacsinta.hu",
+    "instagram": "https://instagram.com/paloc_palacsinta",
+    "tiktok": "https://tiktok.com/@paloc_palacsinta",
+    "description": "Az egri várral szemben, a Dobó téren várja vendégeit a Palóc Palacsinta. Különlegességük a helyi borral ízesített töltött palacsinta és a füstölt sajtos-szalonnás változat. Nyáron az egri szőlőhegyekre néző teraszon is fogyasztható.",
+    "rating": "4.7",
+    "hours": "K–V: 10:00–22:00, H: zárva"
+  },
+  {
+    "id": 3,
+    "name": "Dunakanyar Palacsintaház",
+    "county": "Pest",
+    "city": "Szentendre",
+    "address": "2000 Szentendre, Görög utca 12.",
+    "phone": "+36 26 310 445",
+    "email": "hello@dunakanyar-palacsinta.hu",
+    "facebook": "https://facebook.com/dunakanyarpalacsintahaz",
+    "instagram": "https://instagram.com/dunakanyar_palacsinta",
+    "description": "Szentendre festői utcáin sétálva egy kör alakú, melegséget sugárzó palacsintaházba lehet betérni. A Dunakanyar Palacsintaház 35 féle édes és sós palacsintát kínál — köztük gluténmentes és vegán változatokat is. Helyi lekvárjaikat saját kertjükből szüretelnek.",
+    "rating": "4.9",
+    "hours": "Minden nap: 10:00–21:00"
+  },
+  {
+    "id": 4,
+    "name": "Hortobágyi Palacsintacsárda",
+    "county": "Hajdú-Bihar",
+    "city": "Debrecen",
+    "address": "4024 Debrecen, Péterfia utca 15.",
+    "phone": "+36 52 430 218",
+    "email": "csarda@hortobagyi-palacsinta.hu",
+    "website": "https://hortobagyi-palacsinta.hu",
+    "facebook": "https://facebook.com/hortobagyicsarda",
+    "description": "A legendás hortobágyi palacsinta hazája — a debreceni Péterfia utcán, csárdai hangulatban. A húsos-tejfölös palacsintát itt az eredeti recept szerint készítik: borjúpörkölt, tejföl, és friss kapor. Mellette 20+ édes változatot is kínálnak.",
+    "rating": "4.6",
+    "hours": "H–Szo: 11:00–22:00, V: 11:00–20:00"
+  },
+  {
+    "id": 5,
+    "name": "Balatoni Palacsintás",
+    "county": "Veszprém",
+    "city": "Balatonfüred",
+    "address": "8230 Balatonfüred, Tagore sétány 8.",
+    "phone": "+36 87 343 129",
+    "instagram": "https://instagram.com/balatoni_palacsinta",
+    "tiktok": "https://tiktok.com/@balatonipalacsinta",
+    "description": "A Tagore sétányon, a Balaton partján terpeszkedő kis büfé talán a legjobb helyen süti palacsintáját az egész Balatonnál. Nyáron friss gyümölcsökkel — eper, meggy, barack — töltve; télen diós-mákos és fahéjas-almás változatokkal várja a kirándulókat.",
+    "rating": "4.5",
+    "hours": "Ápr–Okt: Minden nap 9:00–21:00 (szezonálisan)"
+  }
+]

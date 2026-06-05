@@ -1,0 +1,1 @@
+- [Workflow port monitoring requires .replit [[ports]]](port-mapping-fix.md) — workflows fail if localPort not listed in .replit [[ports]]; reuse existing mapped ports as workaround
