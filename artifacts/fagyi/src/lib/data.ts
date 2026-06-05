@@ -1468,7 +1468,7 @@ export const recipes: Recipe[] = [
 
   // ── KÜLÖNLEGES TOVÁBBI ─────────────────────────────────
   {
-    id: 141, title: 'Fekete Szezám Gelato', slug: 'fekete-szezam-gelato',
+    id: 141, title: 'Fekete Szezám Gelato', slug: 'fekete-szezam-gelato-2',
     description: 'Japán ihletésű fekete szezám paszta gelato — dimbes-domború szürke szín, diós, intenzíven nutty íz. Megrázza az ízlelőbimbókat.',
     metaDescription: 'Fekete szezám gelato recept japán módra. Fekete szezám paszta + olasz gelato technika = a legkülönlegesebb fagylalt.',
     category: 'Különleges', difficulty: 'Haladó', time: '60 perc', servings: 6,
@@ -3823,7 +3823,7 @@ export const recipes: Recipe[] = [
       ingredients: [], steps: []
     },
   {
-      id: 402, title: 'Xylitoles Vaníliás Fagylalt', slug: 'xylitoles-vanilias-fagylalt',
+      id: 402, title: 'Xylitoles Vaníliás Fagylalt', slug: 'xylitoles-vanilias-fagylalt-2',
       description: 'Xylitol (nyírfacukor) édesítésű klasszikus vaníliás — fogbarát fagylalt. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető. Édes élmény bűntudat nélkül — az egész família megkóstolhatja.',
       metaDescription: 'Xylitol (nyírfacukor) édesítésű klasszikus vaníliás — fogbarát fagylalt. — fagyi.com',
       category: 'Cukormentes', difficulty: 'Könnyű', time: '45 perc', servings: 2,
@@ -6168,7 +6168,7 @@ export const recipes: Recipe[] = [
       ingredients: [], steps: []
     },
   {
-      id: 660, title: 'Mochi Fagylalt', slug: 'mochi-fagylalt',
+      id: 660, title: 'Mochi Fagylalt', slug: 'mochi-fagylalt-2',
       description: 'Rizs mochi burokba zárt matcha fagylalt — japán street food. Kb. 30 perc munkát igényel, a fagyasztás ideje nem számít bele. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod.',
       metaDescription: 'Rizs mochi burokba zárt matcha fagylalt — japán street food. — fagyi.com',
       category: 'Különleges', difficulty: 'Könnyű', time: '30 perc', servings: 2,
@@ -6573,7 +6573,7 @@ export const recipes: Recipe[] = [
     ingredients: [], steps: []
   },
   {
-    id: 705, title: 'Passiógyümölcs Sorbet', slug: 'passiogyumolcs-sorbet',
+    id: 705, title: 'Passiógyümölcs Sorbet', slug: 'passiogyumolcs-sorbet-2',
     description: 'Trópusi passiógyümölcs egzotikus, intenzív íze egy pirosan villogó sorbet-ban. Gyorsan és könnyen elkészíthető, külön eszköz sem kell hozzá. Friss gyümölcs, minimális cukor — nyár legtisztább íze pohárban.',
     metaDescription: 'Trópusi passiógyümölcs egzotikus, intenzív íze egy pirosan villogó sorbet-ban. — fagyi.com',
     category: 'Sorbet', difficulty: 'Könnyű', time: '15 perc', servings: 4,
@@ -6582,7 +6582,7 @@ export const recipes: Recipe[] = [
     ingredients: [], steps: []
   },
   {
-    id: 706, title: 'Guáva Sorbet', slug: 'guava-sorbet',
+    id: 706, title: 'Guáva Sorbet', slug: 'guava-sorbet-2',
     description: 'Érett guáva trópusi édessége egy selymes, természetes rózsaszín sorbet-ban. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott. Könnyű és frissítő alternatíva, amelyet étkezés között is bátran fogyaszthatsz.',
     metaDescription: 'Érett guáva trópusi édessége egy selymes, természetes rózsaszín sorbet-ban. — fagyi.com',
     category: 'Sorbet', difficulty: 'Könnyű', time: '20 perc', servings: 4,
@@ -6636,7 +6636,7 @@ export const recipes: Recipe[] = [
     ingredients: [], steps: []
   },
   {
-    id: 712, title: 'Görögdinnye Bazsalikom Sorbet', slug: 'gorogdinnye-bazsalikom-sorbet',
+    id: 712, title: 'Görögdinnye Bazsalikom Sorbet', slug: 'gorogdinnye-bazsalikom-sorbet-2',
     description: 'Nyári görögdinnye frissessége friss bazsalikommal kiegészítve. Alig 20 perc alatt kész — az egyik leggyorsabb fagylalt recept. Minimális munka, maximális élmény — a konyhában járatlanabbaknak is ajánlott.',
     metaDescription: 'Nyári görögdinnye frissessége friss bazsalikommal kiegészítve. — fagyi.com',
     category: 'Sorbet', difficulty: 'Könnyű', time: '20 perc', servings: 4,
@@ -6681,7 +6681,7 @@ export const recipes: Recipe[] = [
     ingredients: [], steps: []
   },
   {
-    id: 717, title: 'Pomelo Sorbet', slug: 'pomelo-sorbet',
+    id: 717, title: 'Pomelo Sorbet', slug: 'pomelo-sorbet-2',
     description: 'Ázsiai pomelo édes-kesernyés citrusossága egy elegáns halvány sárga sorbet-ban. Alig 15 perc alatt kész — az egyik leggyorsabb fagylalt recept. Egyszerű alaprecept, amivel bárki sikerrel készítheti el.',
     metaDescription: 'Ázsiai pomelo édes-kesernyés citrusossága egy elegáns halvány sárga sorbet-ban. — fagyi.com',
     category: 'Sorbet', difficulty: 'Könnyű', time: '15 perc', servings: 4,
@@ -7122,7 +7122,7 @@ export const recipes: Recipe[] = [
     ingredients: [], steps: []
   },
   {
-    id: 766, title: 'Görögdinnye Feta Fagylalt', slug: 'gorogdinnye-feta-fagylalt',
+    id: 766, title: 'Görögdinnye Feta Fagylalt', slug: 'gorogdinnye-feta-fagylalt-2',
     description: 'Görög nyarak inspirációja: görögdinnye, feta morzsa és menta fagylatban. 20 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Kezdőknek is tökéletes, alig néhány hozzávalóval elkészíthető.',
     metaDescription: 'Görög nyarak inspirációja: görögdinnye, feta morzsa és menta fagylatban. — fagyi.com',
     category: 'Gyümölcs', difficulty: 'Könnyű', time: '20 perc', servings: 4,
@@ -8274,7 +8274,7 @@ export const recipes: Recipe[] = [
     ingredients: [], steps: []
   },
   {
-    id: 894, title: 'Buborék Gumi Fagylalt', slug: 'buborek-gumi-fagylalt',
+    id: 894, title: 'Buborék Gumi Fagylalt', slug: 'buborek-gumi-fagylalt-2',
     description: 'Buborékgumi ízű, rózsaszín gyermek fagylalt — gyerekek kedvence. Mindössze 15 perc alatt az asztalon van. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod.',
     metaDescription: 'Buborékgumi ízű, rózsaszín gyermek fagylalt — gyerekek kedvence. — fagyi.com',
     category: 'Gyerekeknek', difficulty: 'Könnyű', time: '15 perc', servings: 6,
@@ -8535,7 +8535,7 @@ export const recipes: Recipe[] = [
     ingredients: [], steps: []
   },
   {
-    id: 923, title: 'Karamell Pecan Sundae', slug: 'karamell-pecan-sundae',
+    id: 923, title: 'Karamell Pecan Sundae', slug: 'karamell-pecan-sundae-2',
     description: 'Arany karamellszósz és pirított pekándió krémes sundae koronájával. Fagylaltgép sem szükséges — néhány perc munka után a hűtőre bízhatod. A sundae az önkifejezés helye: rakj rá mindent, ami jónak tűnik.',
     metaDescription: 'Arany karamellszósz és pirított pekándió krémes sundae koronájával. — fagyi.com',
     category: 'Sundae', difficulty: 'Könnyű', time: '10 perc', servings: 6,
@@ -8580,7 +8580,7 @@ export const recipes: Recipe[] = [
     ingredients: [], steps: []
   },
   {
-    id: 928, title: 'Hot Fudge Brownie Sundae', slug: 'hot-fudge-brownie-sundae',
+    id: 928, title: 'Hot Fudge Brownie Sundae', slug: 'hot-fudge-brownie-sundae-2',
     description: 'Forró csokoládéfondü és brownie kocka tülekedő sundae. 20 perc alatt tálalható — a legtürelmesebb vendég sem kell, hogy várjon. Egyszerű alaprecept, amivel bárki sikerrel készítheti el.',
     metaDescription: 'Forró csokoládéfondü és brownie kocka tülekedő sundae. — fagyi.com',
     category: 'Sundae', difficulty: 'Könnyű', time: '20 perc', servings: 4,
