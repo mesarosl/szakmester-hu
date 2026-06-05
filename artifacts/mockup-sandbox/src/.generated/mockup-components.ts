@@ -4,5 +4,6 @@ export const modules: ModuleMap = {
   "./components/mockups/fagyi-homepage/ImprovedDesign.tsx": () => import("../components/mockups/fagyi-homepage/ImprovedDesign.tsx"),
   "./components/mockups/fagyi-homepage/PlayfulModern.tsx": () => import("../components/mockups/fagyi-homepage/PlayfulModern.tsx"),
   "./components/mockups/fagyi-homepage/PremiumElegant.tsx": () => import("../components/mockups/fagyi-homepage/PremiumElegant.tsx"),
+  "./components/mockups/fagyi-homepage/PremiumFull.tsx": () => import("../components/mockups/fagyi-homepage/PremiumFull.tsx"),
   "./components/mockups/fagyi-homepage/VibrantColorful.tsx": () => import("../components/mockups/fagyi-homepage/VibrantColorful.tsx")
 };
