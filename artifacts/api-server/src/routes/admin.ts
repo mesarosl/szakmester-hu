@@ -2,7 +2,6 @@ import { Router, type Request, type Response, type NextFunction } from "express"
 import multer from "multer";
 import { resolve, extname, join } from "path";
 import { mkdirSync, existsSync, readdirSync, statSync } from "fs";
-import { execSync } from "child_process";
 import AdmZip from "adm-zip";
 import { storeStorage, bannerStorage, recipeStorage, newsletterStorage, isUniqueConstraintError } from "../lib/storage.js";
 
@@ -263,24 +262,27 @@ router.get("/stats", requireAuth, async (_req: Request, res: Response) => {
 });
 
 // ─── Export: teljes cPanel ZIP generálás ─────────────────────────────────────
-router.get("/export", requireAuth, async (req: Request, res: Response) => {
+// Elfogad session-t VAGY Authorization: Bearer <jelszó> header-t
+router.get("/export", async (req: Request, res: Response) => {
+  const authHeader = req.headers["authorization"] ?? "";
+  const bearerPw   = authHeader.startsWith("Bearer ") ? authHeader.slice(7) : null;
+  const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD ?? "fagyi-admin-2024";
+  const sessionOk  = !!(req.session as unknown as Record<string, unknown>)["authenticated"];
+  if (!sessionOk && bearerPw !== ADMIN_PASSWORD) {
+    res.status(401).json({ error: "Nem vagy bejelentkezve." });
+    return;
+  }
   try {
     req.log.info("Starting site export...");
 
-    // 1. Frontend build
     const workspaceRoot = resolve(process.cwd(), "../.."); // /home/runner/workspace
-    const frontendDir   = resolve(workspaceRoot, "artifacts/fagyi");
-    const distDir       = resolve(frontendDir, "dist/public");
+    const distDir       = resolve(workspaceRoot, "artifacts/fagyi/dist/public");
     const cpanelPhpDir  = resolve(workspaceRoot, "scripts/cpanel");
 
-    req.log.info("Building fagyi frontend...");
-    execSync("pnpm --filter @workspace/fagyi run build", {
-      cwd: workspaceRoot,
-      stdio: "pipe",
-      env: { ...process.env, BASE_PATH: "/", NODE_ENV: "production" },
-      timeout: 120_000,
-    });
-    req.log.info("Frontend build complete");
+    if (!existsSync(distDir)) {
+      res.status(400).json({ error: "A frontend még nem lett lebuildelve. Futtasd le előbb: pnpm --filter @workspace/fagyi run build" });
+      return;
+    }
 
     // 2. Adatok a DB-ből
     const [stores, allBanners] = await Promise.all([

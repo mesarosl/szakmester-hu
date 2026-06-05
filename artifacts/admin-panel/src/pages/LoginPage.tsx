@@ -26,8 +26,10 @@ export default function LoginPage({ onLogin }: { onLogin: () => void }) {
     setError("");
     setDlState("loading");
     try {
-      await api.login(pw);
-      const res = await fetch("/api/admin/export", { credentials: "include" });
+      const res = await fetch("/api/admin/export", {
+        credentials: "include",
+        headers: { "Authorization": `Bearer ${pw}` },
+      });
       if (!res.ok) throw new Error("Export hiba");
       const blob = await res.blob();
       const url  = URL.createObjectURL(blob);
