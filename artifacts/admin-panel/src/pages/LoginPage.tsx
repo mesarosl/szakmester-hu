@@ -5,6 +5,7 @@ export default function LoginPage({ onLogin }: { onLogin: () => void }) {
   const [pw, setPw] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [dlState, setDlState] = useState<"idle" | "loading" | "done" | "error">("idle");
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -17,6 +18,30 @@ export default function LoginPage({ onLogin }: { onLogin: () => void }) {
       setError("Hibás jelszó.");
     } finally {
       setLoading(false);
+    }
+  }
+
+  async function handleDownload() {
+    if (!pw) { setError("Írd be a jelszót a letöltéshez is."); return; }
+    setError("");
+    setDlState("loading");
+    try {
+      await api.login(pw);
+      const res = await fetch("/api/admin/export", { credentials: "include" });
+      if (!res.ok) throw new Error("Export hiba");
+      const blob = await res.blob();
+      const url  = URL.createObjectURL(blob);
+      const a    = document.createElement("a");
+      a.href     = url;
+      a.download = `fagyi-com-${new Date().toISOString().slice(0, 10)}.zip`;
+      a.click();
+      URL.revokeObjectURL(url);
+      setDlState("done");
+      setTimeout(() => { setDlState("idle"); onLogin(); }, 2000);
+    } catch {
+      setDlState("error");
+      setError("Letöltés sikertelen. Ellenőrizd a jelszót.");
+      setTimeout(() => setDlState("idle"), 3000);
     }
   }
 
@@ -35,7 +60,7 @@ export default function LoginPage({ onLogin }: { onLogin: () => void }) {
               <input
                 type="password"
                 value={pw}
-                onChange={(e) => setPw(e.target.value)}
+                onChange={(e) => { setPw(e.target.value); setError(""); }}
                 className="w-full px-4 py-2.5 rounded-xl border border-input bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 text-sm"
                 placeholder="••••••••••"
                 autoFocus
@@ -48,9 +73,37 @@ export default function LoginPage({ onLogin }: { onLogin: () => void }) {
               disabled={loading || !pw}
               className="w-full py-2.5 rounded-xl bg-primary text-primary-foreground font-semibold text-sm hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {loading ? "Belépés..." : "Belépés"}
+              {loading ? "Belépés..." : "Belépés az admin felületre"}
             </button>
           </form>
+
+          <div className="mt-4 pt-4 border-t border-border">
+            <button
+              type="button"
+              onClick={() => void handleDownload()}
+              disabled={dlState === "loading" || !pw}
+              className={`w-full py-2.5 rounded-xl font-semibold text-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 border ${
+                dlState === "done"
+                  ? "bg-green-50 text-green-700 border-green-300"
+                  : dlState === "error"
+                  ? "bg-red-50 text-red-600 border-red-300"
+                  : "bg-primary/10 text-primary border-primary/30 hover:bg-primary/20"
+              }`}
+            >
+              {dlState === "loading" ? (
+                <><span className="w-4 h-4 rounded-full border-2 border-primary/30 border-t-primary animate-spin" /> Exportálás (~30mp)...</>
+              ) : dlState === "done" ? (
+                <>✓ ZIP letöltve!</>
+              ) : dlState === "error" ? (
+                <>✗ Hiba — próbáld újra</>
+              ) : (
+                <>⬇️ ZIP letöltés cPanel-re</>
+              )}
+            </button>
+            <p className="text-xs text-muted-foreground text-center mt-2">
+              Írd be a jelszót, majd kattints ide — letölti a teljes weboldalt
+            </p>
+          </div>
         </div>
       </div>
     </div>
