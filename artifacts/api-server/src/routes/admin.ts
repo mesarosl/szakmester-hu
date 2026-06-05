@@ -268,7 +268,7 @@ router.get("/export", requireAuth, async (req: Request, res: Response) => {
     req.log.info("Starting site export...");
 
     // 1. Frontend build
-    const workspaceRoot = resolve(process.cwd(), ".."); // /workspace
+    const workspaceRoot = resolve(process.cwd(), "../.."); // /home/runner/workspace
     const frontendDir   = resolve(workspaceRoot, "artifacts/fagyi");
     const distDir       = resolve(frontendDir, "dist/public");
     const cpanelPhpDir  = resolve(workspaceRoot, "scripts/cpanel");
