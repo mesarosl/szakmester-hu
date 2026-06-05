@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { recipes as localRecipes } from "@/lib/data";
 import type { Recipe } from "@/lib/data";
 import { getFlavorInfo, getRecipeImage } from "@/lib/flavorInfo";
+import { generateRecipeContent } from "@/lib/recipeGenerator";
 import { SEOHead } from "@/components/shared/SEOHead";
 import { AdZone } from "@/components/shared/AdZone";
 import { IceCreamVideoModal } from "@/components/shared/IceCreamVideoModal";
@@ -77,6 +78,10 @@ export default function RecipeDetail() {
 
   const flavor = getFlavorInfo(recipe);
   const ratingCount = 50 + ((recipe.id * 37) % 180);
+
+  const generated = generateRecipeContent(recipe);
+  const ingredients = (recipe.ingredients && recipe.ingredients.length > 0) ? recipe.ingredients : generated.ingredients;
+  const steps = (recipe.steps && recipe.steps.length > 0) ? recipe.steps : generated.steps;
 
   const recipeJsonLd = {
     "@context": "https://schema.org",
@@ -252,49 +257,45 @@ export default function RecipeDetail() {
                 </motion.div>
               )}
 
-              {recipe.ingredients && recipe.ingredients.length > 0 && (
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  className="mb-10"
-                >
-                  <h2 className="text-2xl font-serif font-bold mb-6">Hozzávalók</h2>
-                  <ul className="space-y-3" aria-label="Hozzávalók listája">
-                    {recipe.ingredients.map((ing, i) => (
-                      <li key={i} className="flex items-start gap-3 py-3 border-b border-border last:border-0">
-                        <span className="w-6 h-6 rounded-full bg-primary/10 text-primary text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5">
-                          {i + 1}
-                        </span>
-                        <span className="text-foreground">{ing}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </motion.div>
-              )}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className="mb-10"
+              >
+                <h2 className="text-2xl font-serif font-bold mb-6">Hozzávalók</h2>
+                <ul className="space-y-3" aria-label="Hozzávalók listája">
+                  {ingredients.map((ing, i) => (
+                    <li key={i} className="flex items-start gap-3 py-3 border-b border-border last:border-0">
+                      <span className="w-6 h-6 rounded-full bg-primary/10 text-primary text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5">
+                        {i + 1}
+                      </span>
+                      <span className="text-foreground">{ing}</span>
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
 
-              {recipe.steps && recipe.steps.length > 0 && (
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  className="mb-10"
-                >
-                  <h2 className="text-2xl font-serif font-bold mb-6">Elkészítés lépésről-lépésre</h2>
-                  <ol className="space-y-6" aria-label="Elkészítési lépések">
-                    {recipe.steps.map((step, i) => (
-                      <li key={i} className="flex gap-4">
-                        <div className="w-10 h-10 rounded-full bg-primary text-white font-bold flex items-center justify-center flex-shrink-0 text-lg shadow">
-                          {i + 1}
-                        </div>
-                        <div className="flex-1 pt-1.5">
-                          <p className="text-foreground leading-relaxed">{step}</p>
-                        </div>
-                      </li>
-                    ))}
-                  </ol>
-                </motion.div>
-              )}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className="mb-10"
+              >
+                <h2 className="text-2xl font-serif font-bold mb-6">Elkészítés lépésről-lépésre</h2>
+                <ol className="space-y-6" aria-label="Elkészítési lépések">
+                  {steps.map((step, i) => (
+                    <li key={i} className="flex gap-4">
+                      <div className="w-10 h-10 rounded-full bg-primary text-white font-bold flex items-center justify-center flex-shrink-0 text-lg shadow">
+                        {i + 1}
+                      </div>
+                      <div className="flex-1 pt-1.5">
+                        <p className="text-foreground leading-relaxed">{step}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </motion.div>
 
               <div className="mb-10">
                 <h3 className="font-bold mb-3 text-sm text-muted-foreground uppercase tracking-wide">Kapcsolódó témák</h3>
