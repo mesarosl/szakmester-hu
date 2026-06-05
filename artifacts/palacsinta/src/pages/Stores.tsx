@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { SEOHead } from "@/components/shared/SEOHead";
 import { COUNTIES } from "@/lib/data";
 import { Card, CardContent } from "@/components/ui/card";
-import { MapPin, Clock, Star, Phone, Globe, Info } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { MapPin, Clock, Star, Phone, Globe, Info, Search } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 
 interface Store {
@@ -21,6 +22,7 @@ interface Store {
 
 export default function Stores() {
   const [selectedCounty, setSelectedCounty] = useState<string>("Összes");
+  const [searchQuery, setSearchQuery] = useState("");
 
   const { data: stores, isLoading, error } = useQuery<Store[]>({
     queryKey: ["stores"],
@@ -31,9 +33,18 @@ export default function Stores() {
     }
   });
 
-  const filteredStores = stores?.filter(store => 
-    selectedCounty === "Összes" || store.county === selectedCounty
-  ) || [];
+  const filteredStores = useMemo(() => {
+    const q = searchQuery.toLowerCase();
+    return (stores ?? []).filter(store => {
+      const matchesCounty = selectedCounty === "Összes" || store.county === selectedCounty;
+      const matchesSearch =
+        !q ||
+        store.name.toLowerCase().includes(q) ||
+        store.city.toLowerCase().includes(q) ||
+        store.county.toLowerCase().includes(q);
+      return matchesCounty && matchesSearch;
+    });
+  }, [stores, selectedCounty, searchQuery]);
 
   return (
     <div className="pt-24 pb-12 min-h-screen bg-gray-50/50">
@@ -47,9 +58,20 @@ export default function Stores() {
           <h1 className="text-4xl md:text-5xl font-serif font-bold text-foreground mb-4">
             Palacsintázók Magyarországon
           </h1>
-          <p className="text-lg text-muted-foreground">
+          <p className="text-lg text-muted-foreground mb-8">
             Fedezze fel az ország legjobb palacsintázóit! Keresgéljen megyénként, és találja meg a következő kedvenc helyét.
           </p>
+
+          <div className="relative max-w-xl mx-auto">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground w-5 h-5" />
+            <Input
+              type="search"
+              placeholder="Keresés város vagy megye alapján..."
+              className="pl-10 h-12 rounded-full border-primary/20 focus-visible:ring-primary shadow-sm"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
+          </div>
         </div>
 
         <div className="mb-10 flex flex-wrap justify-center gap-2 max-w-5xl mx-auto">

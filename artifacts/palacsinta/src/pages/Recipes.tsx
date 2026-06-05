@@ -26,7 +26,9 @@ export default function Recipes() {
       const matchesSearch = 
         recipe.title.toLowerCase().includes(searchLower) || 
         recipe.description.toLowerCase().includes(searchLower) ||
-        recipe.keywords.some(k => k.toLowerCase().includes(searchLower));
+        recipe.category.toLowerCase().includes(searchLower) ||
+        recipe.keywords.some(k => k.toLowerCase().includes(searchLower)) ||
+        recipe.ingredients.some(i => i.toLowerCase().includes(searchLower));
       
       return matchesCategory && matchesSearch;
     });
