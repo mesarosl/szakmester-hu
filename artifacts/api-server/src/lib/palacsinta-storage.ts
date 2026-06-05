@@ -8,6 +8,15 @@ import {
 } from "@workspace/db/schema";
 import { eq } from "drizzle-orm";
 
+export function isUniqueConstraintError(err: unknown): boolean {
+  return (
+    typeof err === "object" &&
+    err !== null &&
+    "code" in err &&
+    (err as { code: unknown }).code === "23505"
+  );
+}
+
 export type PalacsintaStore = typeof palacsinta_stores.$inferSelect;
 export type PalacsintaBanner = Omit<typeof palacsinta_banners.$inferSelect, "type" | "createdAt"> & {
   type: "leaderboard" | "rectangle";
@@ -24,6 +33,14 @@ export type PalacsintaAdvertisingRequest = Omit<typeof palacsinta_advertising_re
 export const palacsintaStoreStorage = {
   getAll: (): Promise<PalacsintaStore[]> =>
     db.select().from(palacsinta_stores).orderBy(palacsinta_stores.id),
+
+  getByName: async (name: string): Promise<PalacsintaStore | null> => {
+    const [row] = await db
+      .select()
+      .from(palacsinta_stores)
+      .where(eq(palacsinta_stores.name, name.trim()));
+    return row ?? null;
+  },
 
   insert: async (data: Omit<PalacsintaStore, "id">): Promise<PalacsintaStore> => {
     const [row] = await db.insert(palacsinta_stores).values(data).returning();

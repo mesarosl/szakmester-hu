@@ -9,6 +9,7 @@ import {
   palacsintaRecipeStorage,
   palacsintaNewsletterStorage,
   palacsintaAdvertisingStorage,
+  isUniqueConstraintError,
 } from "../lib/palacsinta-storage.js";
 
 const UPLOADS_DIR = resolve(process.cwd(), "uploads/palacsinta");
@@ -212,10 +213,27 @@ router.get("/admin/stores", requireAuth, async (_req: Request, res: Response) =>
 });
 
 router.post("/admin/stores", requireAuth, async (req: Request, res: Response) => {
-  const body = req.body as { name?: string };
-  if (!body.name) { res.status(400).json({ error: "name kötelező" }); return; }
-  const newStore = await palacsintaStoreStorage.insert(body as Parameters<typeof palacsintaStoreStorage.insert>[0]);
-  res.status(201).json(newStore);
+  const body = req.body as { name?: string; city?: string; county?: string; [key: string]: unknown };
+  if (!body.name || typeof body.name !== "string" || body.name.trim().length === 0) {
+    res.status(400).json({ error: "A palacsintázó neve kötelező." });
+    return;
+  }
+  const name = body.name.trim();
+  const existing = await palacsintaStoreStorage.getByName(name);
+  if (existing) {
+    res.status(409).json({ error: `Már létezik '${name}' nevű palacsintázó.` });
+    return;
+  }
+  try {
+    const newStore = await palacsintaStoreStorage.insert({ ...body, name } as Parameters<typeof palacsintaStoreStorage.insert>[0]);
+    res.status(201).json(newStore);
+  } catch (err) {
+    if (isUniqueConstraintError(err)) {
+      res.status(409).json({ error: "Már létezik ilyen nevű palacsintázó." });
+    } else {
+      throw err;
+    }
+  }
 });
 
 router.put("/admin/stores/:id", requireAuth, async (req: Request, res: Response) => {
@@ -276,18 +294,78 @@ router.get("/admin/recipes", requireAuth, async (_req: Request, res: Response) =
 
 router.post("/admin/recipes", requireAuth, async (req: Request, res: Response) => {
   const body = req.body as Parameters<typeof palacsintaRecipeStorage.insert>[0] & { title?: string; slug?: string; category?: string };
-  if (!body.title || !body.slug || !body.category) {
-    res.status(400).json({ error: "title, slug és category kötelező" }); return;
+  if (!body.title || typeof body.title !== "string" || body.title.trim().length === 0) {
+    res.status(400).json({ error: "A recept címe kötelező." });
+    return;
   }
-  const newRecipe = await palacsintaRecipeStorage.insert(body);
-  res.status(201).json(newRecipe);
+  if (!body.slug || typeof body.slug !== "string" || body.slug.trim().length === 0) {
+    res.status(400).json({ error: "A slug kötelező." });
+    return;
+  }
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(body.slug.trim())) {
+    res.status(400).json({ error: "A slug csak kisbetűket, számokat és kötőjeleket tartalmazhat (pl. csokis-palacsinta)." });
+    return;
+  }
+  if (!body.category || typeof body.category !== "string" || body.category.trim().length === 0) {
+    res.status(400).json({ error: "A kategória kötelező." });
+    return;
+  }
+  const title = body.title.trim();
+  const slug = body.slug.trim();
+  const category = body.category.trim();
+  const existing = await palacsintaRecipeStorage.getBySlug(slug);
+  if (existing) {
+    res.status(409).json({ error: `Már létezik '${slug}' sluggal rendelkező recept.` });
+    return;
+  }
+  try {
+    const newRecipe = await palacsintaRecipeStorage.insert({ ...body, title, slug, category });
+    res.status(201).json(newRecipe);
+  } catch (err) {
+    if (isUniqueConstraintError(err)) {
+      res.status(409).json({ error: "Már létezik recept ezzel a sluggal." });
+    } else {
+      throw err;
+    }
+  }
 });
 
 router.put("/admin/recipes/:id", requireAuth, async (req: Request, res: Response) => {
   const id = Number(req.params.id);
-  const updated = await palacsintaRecipeStorage.update(id, req.body as Parameters<typeof palacsintaRecipeStorage.update>[1]);
-  if (!updated) { res.status(404).json({ error: "Not found" }); return; }
-  res.json(updated);
+  const data = { ...(req.body as Parameters<typeof palacsintaRecipeStorage.update>[1] & { slug?: string }) };
+  if (data.slug !== undefined) {
+    if (typeof data.slug !== "string" || data.slug.trim().length === 0) {
+      res.status(400).json({ error: "A slug nem lehet üres." });
+      return;
+    }
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(data.slug.trim())) {
+      res.status(400).json({ error: "A slug csak kisbetűket, számokat és kötőjeleket tartalmazhat." });
+      return;
+    }
+    data.slug = data.slug.trim();
+    const existing = await palacsintaRecipeStorage.getBySlug(data.slug);
+    if (existing && existing.id !== id) {
+      res.status(409).json({ error: `Már létezik '${data.slug}' sluggal rendelkező recept.` });
+      return;
+    }
+  }
+  if (typeof (data as { title?: unknown }).title === "string") {
+    (data as { title?: string }).title = ((data as { title?: string }).title as string).trim();
+  }
+  if (typeof (data as { category?: unknown }).category === "string") {
+    (data as { category?: string }).category = ((data as { category?: string }).category as string).trim();
+  }
+  try {
+    const updated = await palacsintaRecipeStorage.update(id, data);
+    if (!updated) { res.status(404).json({ error: "Not found" }); return; }
+    res.json(updated);
+  } catch (err) {
+    if (isUniqueConstraintError(err)) {
+      res.status(409).json({ error: "Már létezik recept ezzel a sluggal." });
+    } else {
+      throw err;
+    }
+  }
 });
 
 router.delete("/admin/recipes/:id", requireAuth, async (req: Request, res: Response) => {

@@ -7,6 +7,15 @@ import {
 } from "@workspace/db/schema";
 import { and, eq, ilike, or, sql } from "drizzle-orm";
 
+export function isUniqueConstraintError(err: unknown): boolean {
+  return (
+    typeof err === "object" &&
+    err !== null &&
+    "code" in err &&
+    (err as { code: unknown }).code === "23505"
+  );
+}
+
 export type Store = typeof fagyi_stores.$inferSelect;
 export type Banner = Omit<typeof fagyi_banners.$inferSelect, "type" | "createdAt"> & {
   type: "leaderboard" | "rectangle";
@@ -17,6 +26,14 @@ export type Recipe = typeof fagyi_recipes.$inferSelect;
 export const storeStorage = {
   getAll: (): Promise<Store[]> =>
     db.select().from(fagyi_stores).orderBy(fagyi_stores.id),
+
+  getByName: async (name: string): Promise<Store | null> => {
+    const [row] = await db
+      .select()
+      .from(fagyi_stores)
+      .where(eq(fagyi_stores.name, name.trim()));
+    return row ?? null;
+  },
 
   insert: async (data: Omit<Store, "id">): Promise<Store> => {
     const [row] = await db.insert(fagyi_stores).values(data).returning();
