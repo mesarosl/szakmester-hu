@@ -56,20 +56,10 @@ export default function RecipeDetail() {
     const local = localRecipes.find((r) => r.slug === slug);
     if (local) {
       setRecipe(local);
-      setLoading(false);
-      fetch(`/api/recipes/${slug}`)
-        .then(async (r) => { if (r.ok) { const data = await r.json() as Recipe; setRecipe(data); } })
-        .catch(() => null);
     } else {
-      fetch(`/api/recipes/${slug}`)
-        .then(async (r) => {
-          if (r.status === 404) { setNotFound(true); return; }
-          const data = await r.json() as Recipe;
-          setRecipe(data);
-        })
-        .catch(() => setNotFound(true))
-        .finally(() => setLoading(false));
+      setNotFound(true);
     }
+    setLoading(false);
   }, [slug]);
 
   if (loading) return <DetailSkeleton />;

@@ -85,8 +85,6 @@ export default function Recipes() {
   const initialCat = params.get("kategoria") || "Összes";
   const initialQ = params.get("q") || "";
 
-  const [recipes, setRecipes] = useState<Recipe[]>(localRecipes);
-  const [loadingRecipes, setLoadingRecipes] = useState(true);
   const [activeCategory, setActiveCategory] = useState(initialCat);
   const [searchQuery, setSearchQuery] = useState(initialQ);
   const [debouncedQuery, setDebouncedQuery] = useState(initialQ);
@@ -114,19 +112,12 @@ export default function Recipes() {
     navigate("/receptek" + (newSearch ? "?" + newSearch : ""), { replace: true });
   }, [activeCategory, debouncedQuery]);
 
-  useEffect(() => {
-    setLoadingRecipes(true);
-    const qs = new URLSearchParams();
-    if (activeCategory && activeCategory !== "Összes") qs.set("category", activeCategory);
-    if (debouncedQuery.trim()) qs.set("search", debouncedQuery.trim());
-    fetch("/api/recipes" + (qs.toString() ? "?" + qs.toString() : ""))
-      .then((r) => r.json())
-      .then((data: Recipe[]) => {
-        if (Array.isArray(data)) setRecipes(data);
-      })
-      .catch(() => null)
-      .finally(() => setLoadingRecipes(false));
-  }, [activeCategory, debouncedQuery]);
+  const recipes = localRecipes.filter((r) => {
+    const catOk = activeCategory === "Összes" || r.category === activeCategory;
+    const q = debouncedQuery.trim().toLowerCase();
+    const qOk = !q || r.title.toLowerCase().includes(q) || r.description.toLowerCase().includes(q) || (r.keywords ?? []).some((k) => k.toLowerCase().includes(q));
+    return catOk && qOk;
+  });
 
   const totalPages = Math.ceil(recipes.length / PAGE_SIZE);
   const paginated = recipes.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
@@ -168,11 +159,7 @@ export default function Recipes() {
               transition={{ delay: 0.05 }}
               className="text-4xl md:text-6xl font-serif font-bold text-foreground mb-6"
             >
-              {loadingRecipes ? (
-                "Fagylalt Receptek"
-              ) : (
-                <><span className="text-primary italic">{totalRecipeCount}</span> Fagylalt Recept</>
-              )}
+              <><span className="text-primary italic">{totalRecipeCount}</span> Fagylalt Recept</>
             </motion.h1>
             <motion.p
               initial={{ y: 20, opacity: 0 }}
@@ -220,16 +207,12 @@ export default function Recipes() {
             ))}
           </div>
 
-          {!loadingRecipes && (
-            <p className="text-muted-foreground text-sm mb-8 text-center">
-              {totalRecipeCount} recept találat
-            </p>
-          )}
+          <p className="text-muted-foreground text-sm mb-8 text-center">
+            {totalRecipeCount} recept találat
+          </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {loadingRecipes
-              ? Array.from({ length: 8 }).map((_, i) => <RecipeCardSkeleton key={i} />)
-              : paginated.map((recipe, i) => {
+            {paginated.map((recipe, i) => {
                   const flavor = getFlavorInfo(recipe);
                   return (
                     <motion.div
@@ -312,7 +295,7 @@ export default function Recipes() {
                 })}
           </div>
 
-          {!loadingRecipes && totalPages > 1 && (
+          {totalPages > 1 && (
             <div className="flex justify-center items-center gap-2 mt-12 flex-wrap">
               <Button
                 variant="outline"
