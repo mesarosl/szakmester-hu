@@ -26,23 +26,17 @@ export default function LoginPage({ onLogin }: { onLogin: () => void }) {
     setError("");
     setDlState("loading");
     try {
-      // Ellenőrizzük a jelszót és letöltjük
-      const res = await fetch("/api/admin/export?pw=" + encodeURIComponent(pw), {
+      // Jelszó ellenőrzés
+      const check = await fetch("/api/admin/me", {
         credentials: "include",
         headers: { "Authorization": `Bearer ${pw}` },
       });
-      if (!res.ok) throw new Error("Hibás jelszó");
-      const blob = await res.blob();
-      const blobUrl = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = blobUrl;
-      a.download = `fagyi-com-${new Date().toISOString().slice(0, 10)}.zip`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+      if (!check.ok) throw new Error("Hibás jelszó");
+      // Közvetlen navigáció – Content-Disposition: attachment miatt letöltés indul,
+      // az oldal nem navigál el
+      window.location.href = `/api/admin/export?pw=${encodeURIComponent(pw)}`;
       setDlState("done");
-      setTimeout(() => { setDlState("idle"); onLogin(); }, 2000);
+      setTimeout(() => { setDlState("idle"); onLogin(); }, 3000);
     } catch {
       setDlState("error");
       setError("Letöltés sikertelen. Ellenőrizd a jelszót.");
