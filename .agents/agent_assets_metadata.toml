@@ -1344,6 +1344,24 @@ uri = "file://artifacts/fagyi-app/assets/images/icon.png"
 type = "image"
 title = "generated_image"
 
+[[generated]]
+id = "dcPaOrYbAT_KFw6On15ue"
+uri = "file://artifacts/palacsinta-mobile/assets/images/icon.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "AuVLoRGpoagcLzZuvkHjU"
+uri = "file://artifacts/palacsinta-mobile/assets/images/splash-icon.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "Z4xkKD2txk87aNOkItMrz"
+uri = "file://artifacts/palacsinta-mobile/assets/images/adaptive-icon.png"
+type = "image"
+title = "generated_image"
+
 [[outputs]]
 id = "ZphrtlTtMIWmmGKOdHA86"
 uri = "file://fagylalt-fagyi-com.zip"
