@@ -27,7 +27,10 @@ export default function LoginPage({ onLogin }: { onLogin: () => void }) {
     setDlState("loading");
     try {
       // Ellenőrizzük a jelszót és letöltjük
-      const res = await fetch("/api/admin/export?pw=" + encodeURIComponent(pw));
+      const res = await fetch("/api/admin/export?pw=" + encodeURIComponent(pw), {
+        credentials: "include",
+        headers: { "Authorization": `Bearer ${pw}` },
+      });
       if (!res.ok) throw new Error("Hibás jelszó");
       const blob = await res.blob();
       const blobUrl = URL.createObjectURL(blob);

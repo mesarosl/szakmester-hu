@@ -37,13 +37,15 @@ const bannerUpload = multer({
 
 const router = Router();
 
+const ADMIN_PW = () => process.env.ADMIN_PASSWORD ?? "fagyi-admin-2024";
+
 function requireAuth(req: Request, res: Response, next: NextFunction): void {
   const session = req.session as { authenticated?: boolean };
-  if (!session.authenticated) {
-    res.status(401).json({ error: "Unauthorized" });
-    return;
-  }
-  next();
+  if (session.authenticated) { next(); return; }
+  // Bearer token fallback (iframe-ban nem működnek a session cookie-k)
+  const auth = req.headers["authorization"] ?? "";
+  if (auth.startsWith("Bearer ") && auth.slice(7) === ADMIN_PW()) { next(); return; }
+  res.status(401).json({ error: "Unauthorized" });
 }
 
 router.post("/login", (req: Request, res: Response) => {

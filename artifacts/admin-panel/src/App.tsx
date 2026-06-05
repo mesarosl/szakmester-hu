@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { api } from "./lib/api";
+import { api, tokenStore } from "./lib/api";
 import LoginPage from "./pages/LoginPage";
 import Dashboard from "./pages/Dashboard";
 
@@ -7,9 +7,14 @@ export default function App() {
   const [authed, setAuthed] = useState<boolean | null>(null);
 
   useEffect(() => {
-    api.me()
-      .then(() => setAuthed(true))
-      .catch(() => setAuthed(false));
+    // Ha van localStorage-ban token, próbáljuk meg (Bearer auth)
+    if (tokenStore.get()) {
+      api.me()
+        .then(() => setAuthed(true))
+        .catch(() => { tokenStore.clear(); setAuthed(false); });
+    } else {
+      setAuthed(false);
+    }
   }, []);
 
   if (authed === null) {

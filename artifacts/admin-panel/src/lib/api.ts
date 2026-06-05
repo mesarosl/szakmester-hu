@@ -1,9 +1,21 @@
 const BASE = "/api/admin";
+const TOKEN_KEY = "fagyi_admin_token";
+
+export const tokenStore = {
+  get: () => localStorage.getItem(TOKEN_KEY) ?? "",
+  set: (pw: string) => localStorage.setItem(TOKEN_KEY, pw),
+  clear: () => localStorage.removeItem(TOKEN_KEY),
+};
+
+function authHeaders(): Record<string, string> {
+  const t = tokenStore.get();
+  return t ? { "Authorization": `Bearer ${t}` } : {};
+}
 
 async function req<T>(path: string, options?: RequestInit): Promise<T> {
   const res = await fetch(`${BASE}${path}`, {
     credentials: "include",
-    headers: { "Content-Type": "application/json", ...options?.headers },
+    headers: { "Content-Type": "application/json", ...authHeaders(), ...options?.headers },
     ...options,
   });
   if (!res.ok) {
@@ -17,6 +29,7 @@ async function upload(path: string, formData: FormData): Promise<{ url: string }
   const res = await fetch(`${BASE}${path}`, {
     method: "POST",
     credentials: "include",
+    headers: { ...authHeaders() },
     body: formData,
   });
   if (!res.ok) throw new Error(res.statusText);
@@ -55,9 +68,16 @@ export interface Banner {
 }
 
 export const api = {
-  login: (password: string) =>
-    req<{ ok: boolean }>("/login", { method: "POST", body: JSON.stringify({ password }) }),
-  logout: () => req<{ ok: boolean }>("/logout", { method: "POST" }),
+  login: async (password: string) => {
+    const result = await req<{ ok: boolean }>("/login", { method: "POST", body: JSON.stringify({ password }) });
+    tokenStore.set(password);
+    return result;
+  },
+  logout: async () => {
+    const result = await req<{ ok: boolean }>("/logout", { method: "POST" });
+    tokenStore.clear();
+    return result;
+  },
   me: () => req<{ authenticated: boolean }>("/me"),
 
   getStores: () => req<Store[]>("/stores"),
