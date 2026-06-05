@@ -97,6 +97,9 @@ function RecipeForm({
         <div>
           <label className={labelCls}>Kép URL</label>
           <input className={inputCls} value={form.image} onChange={(e) => set("image", e.target.value)} placeholder="/images/recipe-1.png" />
+          <p className="mt-1 text-[11px] text-muted-foreground font-mono">
+            📐 Ajánlott méret: <strong>800×600 px</strong> · JPG, WebP · max 5 MB
+          </p>
         </div>
       </div>
 

@@ -206,26 +206,30 @@ export default function StoresTab() {
                 </div>
               ) : (
                 <div className="flex items-start gap-4 p-4">
-                  <div className="w-20 h-20 rounded-xl overflow-hidden bg-muted flex-shrink-0 relative">
-                    {store.image ? (
-                      <img src={store.image} alt={store.name} className="w-full h-full object-cover" />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center text-2xl text-muted-foreground">🍦</div>
-                    )}
-                    <button
-                      onClick={() => fileRefs.current[store.id]?.click()}
-                      disabled={uploadingId === store.id}
-                      className="absolute inset-0 bg-black/40 opacity-0 hover:opacity-100 transition-opacity flex items-center justify-center text-white text-xs font-medium rounded-xl"
-                    >
-                      {uploadingId === store.id ? "..." : "📷"}
-                    </button>
-                    <input
-                      ref={(el) => { fileRefs.current[store.id] = el; }}
-                      type="file"
-                      accept="image/*"
-                      className="hidden"
-                      onChange={(e) => { const f = e.target.files?.[0]; if (f) void handleImageUpload(store.id, f); }}
-                    />
+                  <div className="flex flex-col items-center gap-1">
+                    <div className="w-20 h-20 rounded-xl overflow-hidden bg-muted flex-shrink-0 relative">
+                      {store.image ? (
+                        <img src={store.image} alt={store.name} className="w-full h-full object-cover" />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center text-2xl text-muted-foreground">🍦</div>
+                      )}
+                      <button
+                        onClick={() => fileRefs.current[store.id]?.click()}
+                        disabled={uploadingId === store.id}
+                        className="absolute inset-0 bg-black/40 opacity-0 hover:opacity-100 transition-opacity flex items-center justify-center text-white text-xs font-medium rounded-xl"
+                        title="Ajánlott méret: 400×400 px, max 5 MB"
+                      >
+                        {uploadingId === store.id ? "..." : "📷"}
+                      </button>
+                      <input
+                        ref={(el) => { fileRefs.current[store.id] = el; }}
+                        type="file"
+                        accept="image/*"
+                        className="hidden"
+                        onChange={(e) => { const f = e.target.files?.[0]; if (f) void handleImageUpload(store.id, f); }}
+                      />
+                    </div>
+                    <span className="text-[9px] text-muted-foreground font-mono leading-tight text-center">400×400 px</span>
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-start justify-between gap-2">
