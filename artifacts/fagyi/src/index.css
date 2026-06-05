@@ -39,7 +39,7 @@
   --color-destructive-foreground: hsl(var(--destructive-foreground));
   --color-destructive-border: var(--destructive-border);
 
-  --font-sans: 'Inter', 'Outfit', sans-serif;
+  --font-sans: 'Outfit', sans-serif;
   --font-serif: 'Playfair Display', serif;
   
   --radius-sm: calc(var(--radius) - 4px);
@@ -48,56 +48,88 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
-/* DARK ESPRESSO PREMIUM THEME */
+/* ── GLOBAL LIGHT THEME (minden oldal) ─────────────────── */
 :root {
+  --button-outline: rgba(0,0,0, .10);
+  --badge-outline: rgba(0,0,0, .05);
+  --opaque-button-border-intensity: -8;
+  --elevate-1: rgba(0,0,0, .03);
+  --elevate-2: rgba(0,0,0, .08);
+
+  /* Creamy White Background */
+  --background: 45 100% 98%;
+  /* Dark text */
+  --foreground: 20 10% 15%;
+
+  /* Subtle border */
+  --border: 30 20% 88%;
+
+  /* Card */
+  --card: 0 0% 100%;
+  --card-foreground: 20 10% 15%;
+  --card-border: 30 20% 88%;
+
+  /* Popover */
+  --popover: 0 0% 100%;
+  --popover-foreground: 20 10% 15%;
+  --popover-border: 30 20% 88%;
+
+  /* Coral/Pink Primary */
+  --primary: 345 80% 60%;
+  --primary-foreground: 0 0% 100%;
+
+  /* Mint Green Secondary */
+  --secondary: 160 40% 70%;
+  --secondary-foreground: 20 10% 20%;
+
+  /* Golden Caramel Accent */
+  --accent: 35 90% 60%;
+  --accent-foreground: 0 0% 100%;
+
+  /* Muted */
+  --muted: 30 20% 95%;
+  --muted-foreground: 20 10% 40%;
+
+  /* Destructive */
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 0 0% 98%;
+
+  --input: 30 20% 88%;
+  --ring: 345 80% 60%;
+  --radius: 1rem;
+}
+
+/* ── DARK HOME THEME (csak a főoldalon) ─────────────────── */
+/* Apply class="dark-home" to Home.tsx outer div only       */
+.dark-home {
   --button-outline: rgba(255,255,255, .10);
   --badge-outline: rgba(255,255,255, .05);
   --opaque-button-border-intensity: 9;
   --elevate-1: rgba(255,255,255, .03);
   --elevate-2: rgba(255,255,255, .07);
 
-  /* Espresso Dark Background */
   --background: 20 44% 7%;
-  /* Cream text */
   --foreground: 30 100% 97%;
-
-  /* Dark card surface */
   --border: 38 15% 18%;
-
-  /* Card */
   --card: 20 45% 11%;
   --card-foreground: 30 100% 97%;
   --card-border: 38 15% 20%;
-
-  /* Popover */
   --popover: 20 40% 9%;
   --popover-foreground: 30 100% 97%;
   --popover-border: 38 15% 20%;
-
-  /* Coral/Pink Primary — kept for buttons & links */
   --primary: 345 80% 60%;
   --primary-foreground: 0 0% 100%;
-
-  /* Mint Green Secondary */
   --secondary: 160 40% 70%;
   --secondary-foreground: 20 44% 7%;
-
-  /* Gold Accent — premium detail color */
   --accent: 38 58% 58%;
   --accent-foreground: 20 44% 7%;
-
-  /* Muted */
-  --muted: 20 30% 15%;
-  --muted-foreground: 30 40% 65%;
-
-  /* Destructive */
-  --destructive: 0 84.2% 60.2%;
-  --destructive-foreground: 0 0% 98%;
-
+  --muted: 20 30% 14%;
+  --muted-foreground: 30 50% 72%;
   --input: 38 15% 18%;
   --ring: 38 58% 58%;
 
-  --radius: 1rem;
+  color: hsl(30 100% 97%);
+  background-color: hsl(20 44% 7%);
 }
 
 .dark {
@@ -107,27 +139,27 @@
   --elevate-1: rgba(255,255,255, .04);
   --elevate-2: rgba(255,255,255, .09);
 
-  --background: 20 44% 7%;
-  --foreground: 30 100% 97%;
-  --border: 38 15% 18%;
-  --card: 20 45% 11%;
-  --card-foreground: 30 100% 97%;
-  --card-border: 38 15% 20%;
-  --popover: 20 40% 9%;
-  --popover-foreground: 30 100% 97%;
-  --popover-border: 38 15% 20%;
+  --background: 20 20% 15%;
+  --foreground: 45 100% 98%;
+  --border: 20 10% 25%;
+  --card: 20 15% 20%;
+  --card-foreground: 45 100% 98%;
+  --card-border: 20 10% 25%;
+  --popover: 20 15% 20%;
+  --popover-foreground: 45 100% 98%;
+  --popover-border: 20 10% 25%;
   --primary: 345 80% 60%;
   --primary-foreground: 0 0% 100%;
   --secondary: 160 40% 70%;
-  --secondary-foreground: 20 44% 7%;
-  --accent: 38 58% 58%;
-  --accent-foreground: 20 44% 7%;
-  --muted: 20 30% 15%;
-  --muted-foreground: 30 40% 65%;
+  --secondary-foreground: 20 10% 20%;
+  --accent: 35 90% 60%;
+  --accent-foreground: 0 0% 100%;
+  --muted: 20 10% 25%;
+  --muted-foreground: 30 10% 70%;
   --destructive: 0 84.2% 60.2%;
   --destructive-foreground: 0 0% 98%;
-  --input: 38 15% 18%;
-  --ring: 38 58% 58%;
+  --input: 20 10% 25%;
+  --ring: 345 80% 60%;
 }
 
 @layer base {
@@ -136,7 +168,7 @@
   }
 
   body {
-    @apply font-sans antialiased bg-background text-foreground selection:bg-accent/30 selection:text-accent;
+    @apply font-sans antialiased bg-background text-foreground selection:bg-primary/20 selection:text-primary;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -144,25 +176,10 @@
   }
 }
 
-/* Premium gold text gradient utility */
+/* Gold gradient text — csak a főoldalon használt */
 .gold-gradient {
   background: linear-gradient(to right, #D4A853, #F9DF9F);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-}
-
-/* Smooth card hover */
-.premium-card {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-.premium-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 60px rgba(212, 168, 83, 0.12);
-}
-.premium-card:hover .card-img {
-  transform: scale(1.06);
-}
-.card-img {
-  transition: transform 0.7s ease;
 }

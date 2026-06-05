@@ -253,7 +253,7 @@ export default function Home() {
         canonical="/"
         jsonLd={homeJsonLd}
       />
-    <div className="min-h-screen">
+    <div className="dark-home min-h-screen">
 
       {/* ── HERO SLIDER ── */}
       <section
