@@ -17,10 +17,69 @@ const CATEGORY_STYLES: Record<string, { emoji: string; bg: string; color: string
   "Kertész":           { emoji: "🌿", bg: "#f0fdf4", color: "#15803d", gradient: "linear-gradient(135deg,#16a34a,#86efac)" },
   "Klímaszerelő":      { emoji: "❄️", bg: "#eff6ff", color: "#0369a1", gradient: "linear-gradient(135deg,#0284c7,#7dd3fc)" },
   "Autószerelő":       { emoji: "🔧", bg: "#fef2f2", color: "#b91c1c", gradient: "linear-gradient(135deg,#dc2626,#f87171)" },
+  "Autófényező":       { emoji: "🎨", bg: "#fef2f2", color: "#b91c1c", gradient: "linear-gradient(135deg,#dc2626,#f87171)" },
+  "Karosszéria":       { emoji: "🚗", bg: "#fef2f2", color: "#b91c1c", gradient: "linear-gradient(135deg,#dc2626,#f87171)" },
+  "Gumiszerelő":       { emoji: "🛞", bg: "#f1f5f9", color: "#334155", gradient: "linear-gradient(135deg,#475569,#94a3b8)" },
   "Lakatos":           { emoji: "🔩", bg: "#f1f5f9", color: "#334155", gradient: "linear-gradient(135deg,#475569,#94a3b8)" },
   "Tetőfedő":          { emoji: "🏠", bg: "#fef9c3", color: "#a16207", gradient: "linear-gradient(135deg,#ca8a04,#fde047)" },
   "Informatikus":      { emoji: "💻", bg: "#f0f9ff", color: "#0c4a6e", gradient: "linear-gradient(135deg,#0369a1,#38bdf8)" },
 };
+
+/* Group icon mapping — which main group (Ház/Autó/Egyéb) does each category belong to */
+const GROUP_MAP: Record<string, { icon: string; label: string; color: string }> = {
+  // Ház & Lakás (house icon SVG rendered inline)
+  "Villanyszerelő":    { icon: "haz", label: "Ház & Lakás", color: "#1e3a8a" },
+  "Vízszerelő":        { icon: "haz", label: "Ház & Lakás", color: "#1e3a8a" },
+  "Vízvezeték-szerelő":{ icon: "haz", label: "Ház & Lakás", color: "#1e3a8a" },
+  "Festő-mázoló":      { icon: "haz", label: "Ház & Lakás", color: "#1e3a8a" },
+  "Kőműves":           { icon: "haz", label: "Ház & Lakás", color: "#1e3a8a" },
+  "Ács-tetőfedő":      { icon: "haz", label: "Ház & Lakás", color: "#1e3a8a" },
+  "Burkoló":           { icon: "haz", label: "Ház & Lakás", color: "#1e3a8a" },
+  "Asztalos":          { icon: "haz", label: "Ház & Lakás", color: "#1e3a8a" },
+  "Gáz-fűtésszerelő": { icon: "haz", label: "Ház & Lakás", color: "#1e3a8a" },
+  "Gipszkartonos":     { icon: "haz", label: "Ház & Lakás", color: "#1e3a8a" },
+  "Klímaszerelő":      { icon: "haz", label: "Ház & Lakás", color: "#1e3a8a" },
+  "Lakatos":           { icon: "haz", label: "Ház & Lakás", color: "#1e3a8a" },
+  "Tetőfedő":          { icon: "haz", label: "Ház & Lakás", color: "#1e3a8a" },
+  // Autó & Jármű
+  "Autószerelő":       { icon: "auto", label: "Autó & Jármű", color: "#b91c1c" },
+  "Autófényező":       { icon: "auto", label: "Autó & Jármű", color: "#b91c1c" },
+  "Karosszéria":       { icon: "auto", label: "Autó & Jármű", color: "#b91c1c" },
+  "Gumiszerelő":       { icon: "auto", label: "Autó & Jármű", color: "#b91c1c" },
+  // Egyéb
+  "Kertész":           { icon: "egyeb", label: "Egyéb", color: "#15803d" },
+  "Informatikus":      { icon: "egyeb", label: "Egyéb", color: "#15803d" },
+};
+
+/* Renders the group icon (house / car / box) as a small SVG */
+function GroupIcon({ group, size = 16 }: { group: string; size?: number }) {
+  if (group === "haz") {
+    return (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/>
+        <path d="M9 21V12h6v9"/>
+      </svg>
+    );
+  }
+  if (group === "auto") {
+    return (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M5 17H3v-5l2-6h14l2 6v5h-2"/>
+        <circle cx="7.5" cy="17.5" r="2.5"/>
+        <circle cx="16.5" cy="17.5" r="2.5"/>
+        <path d="M5 12h14"/>
+      </svg>
+    );
+  }
+  // egyeb — box
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/>
+      <path d="M3 8l9 5 9-5"/>
+      <path d="M12 13v8"/>
+    </svg>
+  );
+}
 
 /* Category-specific reference photos from Unsplash */
 const REFERENCE_PHOTOS: Record<string, string[]> = {
@@ -291,24 +350,38 @@ export function MasterDetail({ master, onClose }: { master: Master; onClose: () 
 export function MasterCard({ master, onClick }: { master: Master; onClick?: () => void }) {
   const [showContact, setShowContact] = useState(false);
   const cat = getCat(master.category);
+  const grp = GROUP_MAP[master.category];
 
   return (
     <div
       className="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all overflow-hidden flex flex-col cursor-pointer group"
       onClick={onClick}
     >
-      {/* Top colour strip */}
-      <div className="h-1.5 rounded-t-2xl" style={{ background: cat.color }} />
+      {/* Top colour strip — coloured by group */}
+      <div className="h-1.5 rounded-t-2xl" style={{ background: grp ? grp.color : cat.color }} />
 
       <div className="p-5 flex-1 flex flex-col gap-3">
         {/* Header row */}
         <div className="flex items-start gap-3">
-          <div
-            className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition-transform"
-            style={{ background: cat.bg }}
-          >
-            {cat.emoji}
+          {/* Dual-icon badge: profession emoji + group icon overlay */}
+          <div className="relative shrink-0 group-hover:scale-110 transition-transform">
+            <div
+              className="w-14 h-14 rounded-xl flex items-center justify-center text-3xl"
+              style={{ background: cat.bg }}
+            >
+              {cat.emoji}
+            </div>
+            {grp && (
+              <div
+                className="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full flex items-center justify-center shadow-lg border-2 border-white"
+                style={{ background: grp.color, color: "white" }}
+                title={grp.label}
+              >
+                <GroupIcon group={grp.icon} size={13} />
+              </div>
+            )}
           </div>
+
           <div className="flex-1 min-w-0">
             <div className="inline-flex items-baseline gap-0 bg-[#0f1f4a] rounded px-1.5 py-0.5 mb-1">
               <span className="text-[#f97316] font-black text-[10px] uppercase tracking-tight">SZAK</span>
@@ -320,8 +393,10 @@ export function MasterCard({ master, onClick }: { master: Master; onClick?: () =
               <span className="font-semibold truncate">{master.city}, {master.county}</span>
             </div>
           </div>
-          <span className="text-[10px] font-black px-2 py-0.5 rounded-full shrink-0" style={{ background: cat.bg, color: cat.color }}>
-            {master.category}
+          {/* Category pill with profession emoji */}
+          <span className="flex items-center gap-1 text-[10px] font-black px-2 py-0.5 rounded-full shrink-0" style={{ background: cat.bg, color: cat.color }}>
+            <span>{cat.emoji}</span>
+            <span>{master.category}</span>
           </span>
         </div>
 
