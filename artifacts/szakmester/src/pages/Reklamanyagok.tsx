@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Download, Eye, Monitor, Smartphone, BarChart3, Mail, CheckCircle, Phone, Send } from "lucide-react";
+import { Download, Eye, Monitor, Smartphone, BarChart3, Mail, CheckCircle, Phone, Send, Shirt, Package, Tag, Palette } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 
@@ -220,6 +220,103 @@ export function Reklamanyagok() {
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+
+        {/* ── Branded workwear & promo items ── */}
+        <div>
+          <div className="flex items-center gap-3 mb-2">
+            <Shirt className="w-6 h-6 text-[#f97316]" />
+            <h2 className="text-2xl font-black text-[#0f1f4a]">Logós munkaruha & promóciós termékek</h2>
+          </div>
+          <p className="text-gray-500 text-sm mb-6">
+            Szakmester.hu logóval ellátott vagy saját céges brandingű munkaruha és reklámtermék — megbízható partnereinken keresztül, kedvező nagykereskedelmi áron.
+          </p>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {[
+              {
+                icon: Shirt,
+                name: "Galléros póló (Polo)",
+                desc: "100% pamut vagy piqué anyag, hímzett vagy szitanyomott logóval. Minimálrendelés: 10 db. Elérhető: fehér, navy, fekete, szürke — céges színek egyedi mixelése 50 db felett.",
+                price: "3 900 Ft/db",
+                from: "10 db-tól",
+                badge: "Legnépszerűbb",
+                badgeColor: "#f97316",
+              },
+              {
+                icon: Package,
+                name: "Softshell kabát",
+                desc: "Kültéri munkákhoz ideális 3-rétegű softshell dzseki, mellkas- és vállelőnyomással. Vízlepergető bevonat, zipzáros belső zseb. Neve és telefonszáma is felkerülhet.",
+                price: "8 900 Ft/db",
+                from: "5 db-tól",
+                badge: null,
+                badgeColor: "#1e3a8a",
+              },
+              {
+                icon: Tag,
+                name: "Önragasztó matrica",
+                desc: "UV-álló kültéri matrica cégnévvel, telefonszámmal és QR-kóddal, amely egyenesen a Szakmester.hu profiljára mutat. Furgonra, szerszámosládára vagy bejárati ajtóra.",
+                price: "290 Ft/db",
+                from: "50 db-tól",
+                badge: null,
+                badgeColor: "#059669",
+              },
+              {
+                icon: Palette,
+                name: "Szóróanyag csomag",
+                desc: "Névjegykártya + A5 szórólap + tollak kombinált csomagja. Mindhárom darab egységes arculattal, Szakmester.hu QR-kóddal. Gyors átfutás: 5–7 munkanap.",
+                price: "12 900 Ft",
+                from: "1 csomag / 100 db",
+                badge: "Akció",
+                badgeColor: "#7c3aed",
+              },
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <div key={item.name} className="bg-white rounded-2xl border shadow-sm hover:shadow-md transition-all flex flex-col relative overflow-hidden">
+                  {item.badge && (
+                    <div
+                      className="absolute top-3 right-3 text-white text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase"
+                      style={{ background: item.badgeColor }}
+                    >
+                      {item.badge}
+                    </div>
+                  )}
+                  <div className="p-5 flex-1">
+                    <div
+                      className="w-11 h-11 rounded-xl flex items-center justify-center mb-3"
+                      style={{ background: `${item.badgeColor}15` }}
+                    >
+                      <Icon className="w-5 h-5" style={{ color: item.badgeColor }} strokeWidth={1.8} />
+                    </div>
+                    <h3 className="font-black text-gray-900 mb-2 text-sm leading-snug">{item.name}</h3>
+                    <p className="text-gray-500 text-xs leading-relaxed">{item.desc}</p>
+                  </div>
+                  <div className="border-t px-5 py-3 flex items-center justify-between bg-gray-50">
+                    <div>
+                      <div className="font-black text-base" style={{ color: item.badgeColor }}>{item.price}</div>
+                      <div className="text-[10px] text-gray-400">{item.from}</div>
+                    </div>
+                    <button
+                      onClick={() => document.getElementById("contact-form")?.scrollIntoView({ behavior: "smooth" })}
+                      className="text-xs font-black px-3 py-1.5 rounded-lg text-white transition-all hover:brightness-110"
+                      style={{ background: item.badgeColor }}
+                    >
+                      Ajánlatot kérek
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Note */}
+          <div className="mt-4 flex items-start gap-2 bg-blue-50 border border-blue-100 rounded-xl px-4 py-3 text-sm text-[#1e3a8a]">
+            <CheckCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#1e3a8a]" />
+            <span>
+              <strong>Saját arculattal is rendelhető!</strong> Ha már van logója és céges brandingje, küldje el e-mailben — partnerünk 48 órán belül egyedi árajánlatot küld.
+            </span>
           </div>
         </div>
 

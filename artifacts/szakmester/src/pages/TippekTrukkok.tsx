@@ -11,6 +11,7 @@ const CATEGORIES = [
   { label: "Autójavítás", emoji: "🚗" },
   { label: "Kertészet", emoji: "🌿" },
   { label: "Takarítás", emoji: "🧹" },
+  { label: "Videó & Marketing", emoji: "🎬" },
 ];
 
 const ARTICLES = [
@@ -121,6 +122,42 @@ const ARTICLES = [
     featured: false,
     img: "https://images.unsplash.com/photo-1527515545081-5db817172677?auto=format&fit=crop&w=800&q=80",
     color: "from-teal-500 to-cyan-400",
+  },
+  {
+    id: 10,
+    title: "Hogyan forgasson profi bemutatkozó videót egyedül, okostelefonnal?",
+    excerpt: "A megbízók 73%-a megnéz legalább egy videót, mielőtt szakembert hív — derül ki a Szakmester.hu saját felméréséből. Ha nincs videód a profilodon, versenytársaid előnyt élveznek. A jó hír: nem kell kamera, stáb vagy drága szoftver. Egy modern okostelefon, egy stabilizátor és néhány alapszabály elég a meggyőző eredményhez. Ebben a cikkben megmutatjuk, milyen fényviszonyok között érdemes forgatni, hogyan állítsd be a hátteret, mit mondj az első 10 másodpercben, és hogyan szerkeszd össze 30 percen belül. Bónusz: 5 mondatból álló szkript sablon, amit azonnal használhatsz.",
+    category: "Videó & Marketing",
+    readTime: "8 perc",
+    date: "2025. március 4.",
+    emoji: "🎬",
+    featured: true,
+    img: "https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=800&q=80",
+    color: "from-blue-600 to-sky-400",
+  },
+  {
+    id: 11,
+    title: "Rövid videó vs. hosszú bemutató: melyik hoz több ügyfelet szakembereknek?",
+    excerpt: "A TikTok és az Instagram Reels forradalmasította az online marketing szabályait — még a szakmunkák piacán is. Sokan gondolják, hogy egy 60 másodperces videó nem elég egy felújítási projekt bemutatásához, de az adatok mást mondanak. Az elemzések alapján a 15–45 másodperces videók 3,4-szer több profilmegtekintést generálnak, mint a 3 percnél hosszabb bemutatkozók. Ebben a cikkben megtudja, mikor éri meg rövid before-after klipet posztolni, mikor kellenek részletes oktatóvideók, hogyan ossza el a tartalmakat a különböző platformokon, és milyen időpontokban érdemes publikálni, hogy a legtöbb szakemberkereső meglássa. Konkrét adatokkal, valódi szakmester-fiókokból vett példákkal.",
+    category: "Videó & Marketing",
+    readTime: "10 perc",
+    date: "2025. február 18.",
+    emoji: "🎬",
+    featured: false,
+    img: "https://images.unsplash.com/photo-1611162616475-46b635cb6868?auto=format&fit=crop&w=800&q=80",
+    color: "from-blue-700 to-indigo-500",
+  },
+  {
+    id: 12,
+    title: "5 videóötlet, ami minden szakembernek működik — napi 1 óra alatt elkészíthető",
+    excerpt: "Nem kell minden nap új ötletet kitalálni a közösségi médiához. A legjobb szakember-profillal rendelkezők visszatérő tartalomtípusokat használnak — olyan formátumokat, amelyeket újra és újra el lehet készíteni, mégis mindig frissnek hatnak. Bemutatjuk az 5 legjobban teljesítő videóformátumot: (1) Before-after: a munka előtt és utána 15 másodpercben; (2) \"Ezt ne csinálja\" típusú figyelmeztető klip; (3) Szerszám bemutatás: miért érdemes profira bízni; (4) Ügyfél reakciója az elkészült munkára; (5) Egy nap a szakember életéből — time-lapse. Mindegyikhez megadjuk a pontos forgatókönyvet, a javasolt zenét, és a közzétételhez ajánlott feliratokat.",
+    category: "Videó & Marketing",
+    readTime: "7 perc",
+    date: "2025. január 29.",
+    emoji: "🎬",
+    featured: false,
+    img: "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=80",
+    color: "from-sky-500 to-blue-400",
   },
 ];
 

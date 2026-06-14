@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "wouter";
+import { Building2, Car, Briefcase } from "lucide-react";
 import { COUNTY_PATHS } from "./hungaryData";
 
 /* ─── Trade definitions ──────────────────────────────────────────── */
@@ -61,13 +62,13 @@ function TradeIcon({ label, emoji, color }: { label: string; emoji: string; colo
 
 function CategoryGroup({
   title,
-  emoji,
+  icon: Icon,
   color,
   gradient,
   trades,
 }: {
   title: string;
-  emoji: string;
+  icon: React.ElementType;
   color: string;
   gradient: string;
   trades: { id: string; label: string; emoji: string; color: string }[];
@@ -80,10 +81,10 @@ function CategoryGroup({
         style={{ background: gradient }}
       >
         <div
-          className="w-9 h-9 rounded-full flex items-center justify-center text-xl"
-          style={{ background: "rgba(255,255,255,0.25)" }}
+          className="w-9 h-9 rounded-full flex items-center justify-center"
+          style={{ background: "rgba(255,255,255,0.20)" }}
         >
-          {emoji}
+          <Icon className="w-5 h-5 text-white" strokeWidth={1.8} />
         </div>
         <div className="text-white">
           <div className="font-black text-base leading-tight">{title}</div>
@@ -301,7 +302,7 @@ export function HungaryMap() {
 
             <CategoryGroup
               title="Ház & Lakás"
-              emoji="🏠"
+              icon={Building2}
               color="#1e3a8a"
               gradient="linear-gradient(135deg,#1e3a8a,#1e40af)"
               trades={HAZ_TRADES}
@@ -309,7 +310,7 @@ export function HungaryMap() {
 
             <CategoryGroup
               title="Autó & Jármű"
-              emoji="🚗"
+              icon={Car}
               color="#c2410c"
               gradient="linear-gradient(135deg,#c2410c,#f97316)"
               trades={AUTO_TRADES}
@@ -317,7 +318,7 @@ export function HungaryMap() {
 
             <CategoryGroup
               title="Egyéb Szolgáltatás"
-              emoji="⚙️"
+              icon={Briefcase}
               color="#065f46"
               gradient="linear-gradient(135deg,#065f46,#059669)"
               trades={EGYEB_TRADES}
