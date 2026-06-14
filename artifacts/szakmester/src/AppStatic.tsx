@@ -1,0 +1,76 @@
+import { Switch, Route, Router as WouterRouter } from "wouter";
+import { useHashLocation } from "wouter/use-hash-location";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { Toaster } from "@/components/ui/toaster";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import NotFound from "@/pages/not-found";
+
+import { Layout } from "@/components/layout/Layout";
+import { Home } from "@/pages/Home";
+import { Szakmesterek } from "@/pages/Szakmesterek";
+import { Munkaborze } from "@/pages/Munkaborze";
+import { Kontakt } from "@/pages/Kontakt";
+import { MasterProfile } from "@/pages/MasterProfile";
+import { JobDetail } from "@/pages/JobDetail";
+import { TippekTrukkok } from "@/pages/TippekTrukkok";
+import { HirdetesFeladasa } from "@/pages/HirdetesFeladasa";
+import { Reklamanyagok } from "@/pages/Reklamanyagok";
+import { MunkatKeresok } from "@/pages/MunkatKeresok";
+import { Aszf } from "@/pages/Aszf";
+import { Adatvedelem } from "@/pages/Adatvedelem";
+import { CookieKezeles } from "@/pages/CookieKezeles";
+import { Arjegyzek } from "@/pages/Arjegyzek";
+import { Impresszum } from "@/pages/Impresszum";
+import { Rolunk } from "@/pages/Rolunk";
+import { Szabalyzat } from "@/pages/Szabalyzat";
+
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      retry: false,
+      refetchOnWindowFocus: false,
+    },
+  },
+});
+
+function Router() {
+  return (
+    <Layout>
+      <Switch>
+        <Route path="/" component={Home} />
+        <Route path="/szakmesterek" component={Szakmesterek} />
+        <Route path="/szakmesterek/:id" component={MasterProfile} />
+        <Route path="/munkaborze" component={Munkaborze} />
+        <Route path="/munkaborze/:id" component={JobDetail} />
+        <Route path="/kontakt" component={Kontakt} />
+        <Route path="/tippek-trukkok" component={TippekTrukkok} />
+        <Route path="/hirdetes-feladasa" component={HirdetesFeladasa} />
+        <Route path="/reklamanyagok" component={Reklamanyagok} />
+        <Route path="/munkat-keresok" component={MunkatKeresok} />
+        <Route path="/aszf" component={Aszf} />
+        <Route path="/adatvedelem" component={Adatvedelem} />
+        <Route path="/cookie-kezeles" component={CookieKezeles} />
+        <Route path="/arjegyzek" component={Arjegyzek} />
+        <Route path="/impresszum" component={Impresszum} />
+        <Route path="/rolunk" component={Rolunk} />
+        <Route path="/szabalyzat" component={Szabalyzat} />
+        <Route component={NotFound} />
+      </Switch>
+    </Layout>
+  );
+}
+
+function AppStatic() {
+  return (
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <WouterRouter hook={useHashLocation}>
+          <Router />
+        </WouterRouter>
+        <Toaster />
+      </TooltipProvider>
+    </QueryClientProvider>
+  );
+}
+
+export default AppStatic;

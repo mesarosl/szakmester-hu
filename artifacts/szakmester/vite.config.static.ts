@@ -4,7 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import path from "path";
 
 export default defineConfig({
-  base: "./",
+  base: "/",
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
@@ -21,5 +21,8 @@ export default defineConfig({
   build: {
     outDir: path.resolve(import.meta.dirname, "dist-static"),
     emptyOutDir: true,
+    rollupOptions: {
+      input: path.resolve(import.meta.dirname, "index.static.html"),
+    },
   },
 });
