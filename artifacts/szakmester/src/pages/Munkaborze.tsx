@@ -13,19 +13,38 @@ import type { Job } from "@workspace/api-client-react";
 import { Link } from "wouter";
 import { AdBanner } from "@/components/home/AdBanner";
 
+/* Strip Hungarian accents for fuzzy matching */
+const normalize = (s: string) =>
+  s.toLowerCase()
+    .replace(/á/g, "a").replace(/é/g, "e").replace(/í/g, "i")
+    .replace(/ó/g, "o").replace(/ö/g, "o").replace(/ő/g, "o")
+    .replace(/ú/g, "u").replace(/ü/g, "u").replace(/ű/g, "u")
+    .replace(/[-\s]/g, "");
+
 const CATEGORY_COLORS: Record<string, { bg: string; text: string; emoji: string }> = {
-  "villanyszereles": { bg: "#fff7ed", text: "#c2410c", emoji: "⚡" },
-  "vizszereles": { bg: "#eff6ff", text: "#1d4ed8", emoji: "🔧" },
-  "festes": { bg: "#faf5ff", text: "#7e22ce", emoji: "🖌️" },
-  "komuves": { bg: "#f0fdf4", text: "#15803d", emoji: "🧱" },
-  "acs": { bg: "#fff7ed", text: "#b45309", emoji: "🪚" },
-  "burkolo": { bg: "#f0f9ff", text: "#0369a1", emoji: "🪟" },
-  "autoszereolo": { bg: "#fef2f2", text: "#b91c1c", emoji: "🚗" },
-  "kertesz": { bg: "#f0fdf4", text: "#166534", emoji: "🌿" },
+  "villany":     { bg: "#fff7ed", text: "#c2410c", emoji: "⚡" },
+  "vizszerel":   { bg: "#eff6ff", text: "#1d4ed8", emoji: "🚿" },
+  "festes":      { bg: "#faf5ff", text: "#7e22ce", emoji: "🖌️" },
+  "komuves":     { bg: "#f0fdf4", text: "#15803d", emoji: "🧱" },
+  "acs":         { bg: "#fff7ed", text: "#b45309", emoji: "🪚" },
+  "tetofedo":    { bg: "#fef9c3", text: "#a16207", emoji: "🏠" },
+  "burkolo":     { bg: "#f0f9ff", text: "#0369a1", emoji: "🪟" },
+  "asztalos":    { bg: "#fdf4ff", text: "#7e22ce", emoji: "🪵" },
+  "gazfutes":    { bg: "#fff1f2", text: "#be123c", emoji: "🔥" },
+  "gipszkarton": { bg: "#f0fdf4", text: "#166534", emoji: "🏗️" },
+  "epitesz":     { bg: "#eff6ff", text: "#1e40af", emoji: "📐" },
+  "autoszere":   { bg: "#fef2f2", text: "#b91c1c", emoji: "🚗" },
+  "autofeny":    { bg: "#fef2f2", text: "#991b1b", emoji: "🎨" },
+  "karossz":     { bg: "#fef2f2", text: "#7f1d1d", emoji: "🔨" },
+  "gumis":       { bg: "#f1f5f9", text: "#334155", emoji: "🛞" },
+  "kertesz":     { bg: "#f0fdf4", text: "#166534", emoji: "🌿" },
+  "takarit":     { bg: "#ecfdf5", text: "#065f46", emoji: "🧹" },
+  "it":          { bg: "#f0f9ff", text: "#0c4a6e", emoji: "💻" },
 };
 
 const getCatColor = (cat: string) => {
-  const key = Object.keys(CATEGORY_COLORS).find((k) => cat.toLowerCase().includes(k));
+  const n = normalize(cat);
+  const key = Object.keys(CATEGORY_COLORS).find((k) => n.includes(k));
   return key ? CATEGORY_COLORS[key] : { bg: "#f1f5f9", text: "#475569", emoji: "🔨" };
 };
 
@@ -76,14 +95,18 @@ function JobCard({ job }: { job: Job }) {
         </div>
 
         <div className="flex items-center justify-between pt-3 border-t border-gray-100">
-          {daysLeft > 0 ? (
-            <span className={`text-xs font-bold px-2 py-1 rounded-full ${
-              daysLeft <= 3 ? "bg-red-50 text-red-600" : "bg-green-50 text-green-700"
-            }`}>
-              {daysLeft <= 3 ? `⚠️ ${daysLeft} nap van hátra` : `✅ ${daysLeft} nap van hátra`}
+          {daysLeft > 3 ? (
+            <span className="text-xs font-bold px-2 py-1 rounded-full bg-green-50 text-green-700">
+              ✅ {daysLeft} nap van hátra
+            </span>
+          ) : daysLeft > 0 ? (
+            <span className="text-xs font-bold px-2 py-1 rounded-full bg-orange-50 text-orange-600">
+              ⚠️ Hamarosan lejár
             </span>
           ) : (
-            <span className="text-xs font-bold px-2 py-1 rounded-full bg-gray-100 text-gray-400">Lejárt</span>
+            <span className="text-xs text-gray-400 flex items-center gap-1">
+              <Calendar className="w-3 h-3" /> {new Date(job.deadline).toLocaleDateString("hu-HU")}
+            </span>
           )}
           <Link href={`/munkaborze/${job.id}`}>
             <button
