@@ -664,13 +664,13 @@ export function Szakmesterek() {
           </div>
 
           {isLoading ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {[1, 2, 3, 4].map((i) => (
-                <div key={i} className="h-72 bg-gray-200 animate-pulse rounded-2xl" />
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {[1, 2, 3, 4, 5, 6].map((i) => (
+                <div key={i} className="h-56 bg-gray-200 animate-pulse rounded-2xl" />
               ))}
             </div>
           ) : masters.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {masters.map((master) => (
                 <MasterCard key={master.id} master={master} />
               ))}
