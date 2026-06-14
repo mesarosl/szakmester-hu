@@ -6,6 +6,8 @@ import { HungaryMap } from "@/components/home/HungaryMap";
 import { FloatingAd } from "@/components/home/FloatingAd";
 import { AdBanner, AdvertiserGrid } from "@/components/home/AdBanner";
 import { WorkGallery } from "@/components/home/WorkGallery";
+import { HowItWorks } from "@/components/home/HowItWorks";
+import { PricingTable } from "@/components/home/PricingTable";
 import { toast } from "sonner";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -131,7 +133,10 @@ export function Home() {
         </div>
       </div>
 
-      {/* ─── 5. MUNKABÖRZE TEASER ─────────────────────────────── */}
+      {/* ─── 5. HOW IT WORKS + SZEKCIÓ ELVÁLASZTÓ ────────────── */}
+      <HowItWorks />
+
+      {/* ─── 6. MUNKABÖRZE TEASER ─────────────────────────────── */}
       <div className="py-14 bg-white">
         <div className="container mx-auto px-4">
           <div className="flex items-end justify-between mb-8">
@@ -291,6 +296,9 @@ export function Home() {
 
       {/* ─── 10. WORK GALLERY ─────────────────────────────────── */}
       <WorkGallery />
+
+      {/* ─── 11. PRICING TABLE ────────────────────────────────── */}
+      <PricingTable />
 
       {/* ─── 11. AD BANNER (before insurance) ────────────────── */}
       <div className="container mx-auto px-4 pb-10">
