@@ -324,76 +324,175 @@ export function Home() {
         {adVisible && <AdBanner variant="leaderboard" />}
       </div>
 
-      {/* ─── 11. INSURANCE ────────────────────────────────────── */}
-      <div className="bg-[#c81a28] py-16 text-white relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10 pointer-events-none">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-white rounded-full -translate-y-1/2 translate-x-1/2" />
-          <div className="absolute bottom-0 left-0 w-64 h-64 bg-white rounded-full translate-y-1/2 -translate-x-1/2" />
+      {/* ─── 11. INSURANCE — new design ───────────────────────── */}
+      <div
+        className="relative overflow-hidden py-20"
+        style={{ background: "linear-gradient(135deg, #0a1628 0%, #0f1f4a 50%, #112240 100%)" }}
+      >
+        {/* Background decorative elements */}
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-10 left-10 w-72 h-72 rounded-full opacity-[0.06]"
+            style={{ background: "radial-gradient(circle, #f97316, transparent)" }} />
+          <div className="absolute bottom-0 right-20 w-96 h-96 rounded-full opacity-[0.05]"
+            style={{ background: "radial-gradient(circle, #fbbf24, transparent)" }} />
+          <div className="absolute inset-0 opacity-[0.025]"
+            style={{ backgroundImage: "radial-gradient(circle, white 1px, transparent 1px)", backgroundSize: "32px 32px" }} />
         </div>
+
         <div className="container mx-auto px-4 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <div className="flex items-center gap-2 mb-4">
-                <Shield className="w-8 h-8 text-white" />
-                <span className="text-xs font-black uppercase tracking-widest text-white/60">Biztosítási ajánlat</span>
-              </div>
-              <h2 className="text-3xl md:text-4xl font-black mb-4">
-                Mindenre van egy jó biztosításunk!
+
+          {/* Section label */}
+          <div className="flex justify-center mb-10">
+            <div className="inline-flex items-center gap-2 border border-[#fbbf24]/30 bg-[#fbbf24]/10 rounded-full px-4 py-1.5">
+              <Shield className="w-4 h-4 text-[#fbbf24]" />
+              <span className="text-[#fbbf24] text-xs font-black uppercase tracking-widest">Biztosítási Partner</span>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center max-w-6xl mx-auto">
+
+            {/* LEFT — content */}
+            <div className="text-white">
+              <h2 className="text-4xl md:text-5xl font-black leading-tight mb-4">
+                Védett szakember =<br />
+                <span className="text-[#fbbf24]">sikeres vállalkozás</span>
               </h2>
-              <p className="text-lg text-red-100 mb-8 leading-relaxed max-w-lg">
-                Segítünk megtalálni a legmegfelelőbb biztosítást. Forduljanak hozzánk bizalommal!
+              <p className="text-blue-200 text-base leading-relaxed mb-10 max-w-md">
+                Felelősségbiztosítás nélkül minden munkánál kockára teszi az egész vállalkozását. Partnereinkkel 24 órán belül megtaláljuk a legjobb ajánlatot.
               </p>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                {INSURANCE_ITEMS.map(({ icon: Icon, label, color }) => (
-                  <div key={label} className="flex items-center gap-2.5 bg-white/10 border border-white/20 px-3 py-3 rounded-xl backdrop-blur-sm hover:bg-white/20 transition-colors">
-                    <div className={`w-8 h-8 rounded-full ${color} flex items-center justify-center shrink-0`}>
-                      <Icon className="w-4 h-4" />
+
+              {/* 3 steps */}
+              <div className="flex flex-col gap-4 mb-10">
+                {[
+                  { step: "01", title: "Töltse ki az űrlapot", sub: "Mindössze 2 perc — név és telefonszám elég", color: "#f97316" },
+                  { step: "02", title: "Visszahívjuk 24 órán belül", sub: "Tapasztalt biztosítási tanácsadónk keresi fel", color: "#fbbf24" },
+                  { step: "03", title: "Személyre szabott ajánlat", sub: "Több biztosítótól összehasonlítva, díjmentesen", color: "#34d399" },
+                ].map((s) => (
+                  <div key={s.step} className="flex items-start gap-4">
+                    <div
+                      className="w-10 h-10 rounded-xl flex items-center justify-center font-black text-sm shrink-0 text-white"
+                      style={{ background: `${s.color}25`, border: `1px solid ${s.color}40`, color: s.color }}
+                    >
+                      {s.step}
                     </div>
-                    <span className="text-sm font-semibold">{label}</span>
+                    <div>
+                      <div className="font-black text-white text-sm">{s.title}</div>
+                      <div className="text-blue-300 text-xs mt-0.5">{s.sub}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Insurance type chips */}
+              <div className="flex flex-wrap gap-2">
+                {INSURANCE_ITEMS.map(({ icon: Icon, label }) => (
+                  <div key={label} className="flex items-center gap-1.5 bg-white/8 border border-white/15 px-3 py-1.5 rounded-full text-xs font-semibold text-blue-100 hover:bg-white/15 transition-colors">
+                    <Icon className="w-3.5 h-3.5 text-[#fbbf24]" />
+                    {label}
                   </div>
                 ))}
               </div>
             </div>
-            <div className="bg-white rounded-2xl shadow-2xl p-6 md:p-8 text-gray-900 max-w-md mx-auto w-full">
-              <div className="flex items-center gap-2 mb-5">
-                <div className="w-9 h-9 bg-[#c81a28] rounded-lg flex items-center justify-center">
-                  <Phone className="w-4 h-4 text-white" />
-                </div>
-                <h3 className="text-xl font-black text-[#0f1f4a]">Visszahívást kérek</h3>
+
+            {/* RIGHT — form card */}
+            <div>
+              <div
+                className="rounded-3xl p-8 shadow-2xl border"
+                style={{
+                  background: "rgba(255,255,255,0.04)",
+                  backdropFilter: "blur(20px)",
+                  borderColor: "rgba(255,255,255,0.12)",
+                }}
+              >
+                {insuranceMutation.isSuccess ? (
+                  <div className="text-center py-8">
+                    <div className="w-16 h-16 rounded-full bg-green-500/20 border border-green-400/30 flex items-center justify-center mx-auto mb-4">
+                      <CheckCircle className="w-8 h-8 text-green-400" />
+                    </div>
+                    <h3 className="text-xl font-black text-white mb-2">Megkaptuk a kérését!</h3>
+                    <p className="text-blue-200 text-sm">Kollégánk 24 órán belül visszahívja a megadott telefonszámon.</p>
+                  </div>
+                ) : (
+                  <>
+                    <div className="mb-6">
+                      <h3 className="text-2xl font-black text-white mb-1">Ingyenes ajánlatot kérek</h3>
+                      <p className="text-blue-300 text-sm">Visszahívjuk — Ön nem kötelezi el magát semmire.</p>
+                    </div>
+
+                    <Form {...insuranceForm}>
+                      <form onSubmit={insuranceForm.handleSubmit(onInsuranceSubmit)} className="space-y-4">
+                        <FormField control={insuranceForm.control} name="name" render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-blue-200 text-xs font-bold uppercase tracking-wide">Teljes neve</FormLabel>
+                            <FormControl>
+                              <Input
+                                {...field}
+                                placeholder="Kovács János"
+                                className="h-12 bg-white/10 border-white/20 text-white placeholder:text-white/30 focus:border-[#f97316] focus:ring-[#f97316]/20 rounded-xl"
+                              />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )} />
+                        <FormField control={insuranceForm.control} name="phone" render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-blue-200 text-xs font-bold uppercase tracking-wide">Telefonszám</FormLabel>
+                            <FormControl>
+                              <Input
+                                {...field}
+                                placeholder="+36 30 123 4567"
+                                className="h-12 bg-white/10 border-white/20 text-white placeholder:text-white/30 focus:border-[#f97316] focus:ring-[#f97316]/20 rounded-xl"
+                              />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )} />
+                        <FormField control={insuranceForm.control} name="email" render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-blue-200 text-xs font-bold uppercase tracking-wide">E-mail <span className="text-white/30 font-normal normal-case">(opcionális)</span></FormLabel>
+                            <FormControl>
+                              <Input
+                                {...field}
+                                type="email"
+                                placeholder="pelda@email.hu"
+                                className="h-12 bg-white/10 border-white/20 text-white placeholder:text-white/30 focus:border-[#f97316] focus:ring-[#f97316]/20 rounded-xl"
+                              />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )} />
+                        <Button
+                          type="submit"
+                          className="w-full h-13 text-base font-black rounded-xl mt-2 text-white shadow-lg shadow-orange-900/30"
+                          style={{ background: "linear-gradient(135deg, #f97316, #ea6c0a)", height: "52px" }}
+                          disabled={insuranceMutation.isPending}
+                        >
+                          {insuranceMutation.isPending ? "Küldés..." : "🛡️  Ingyenes ajánlatot kérek"}
+                        </Button>
+                        <p className="text-center text-blue-400 text-xs">
+                          Adatait bizalmasan kezeljük — nem adjuk át harmadik félnek.
+                        </p>
+                      </form>
+                    </Form>
+                  </>
+                )}
               </div>
-              <Form {...insuranceForm}>
-                <form onSubmit={insuranceForm.handleSubmit(onInsuranceSubmit)} className="space-y-4">
-                  <FormField control={insuranceForm.control} name="name" render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="font-semibold text-gray-700">Teljes Név</FormLabel>
-                      <FormControl><Input {...field} className="h-11" placeholder="Kovács János" /></FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )} />
-                  <FormField control={insuranceForm.control} name="phone" render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="font-semibold text-gray-700">Telefonszám</FormLabel>
-                      <FormControl><Input {...field} placeholder="+36..." className="h-11" /></FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )} />
-                  <FormField control={insuranceForm.control} name="email" render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="font-semibold text-gray-700">Email (opcionális)</FormLabel>
-                      <FormControl><Input {...field} type="email" className="h-11" /></FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )} />
-                  <Button
-                    type="submit"
-                    className="w-full bg-[#c81a28] hover:bg-[#a81520] text-white h-12 text-base font-black mt-2"
-                    disabled={insuranceMutation.isPending}
-                  >
-                    {insuranceMutation.isPending ? "Küldés..." : "Visszahívást kérek!"}
-                  </Button>
-                </form>
-              </Form>
+
+              {/* Trust strip below card */}
+              <div className="mt-5 grid grid-cols-3 gap-3 text-center">
+                {[
+                  { val: "15+", label: "biztosítótársaság" },
+                  { val: "24h", label: "visszahívás" },
+                  { val: "100%", label: "díjmentes" },
+                ].map((t) => (
+                  <div key={t.label} className="bg-white/5 border border-white/10 rounded-xl py-3">
+                    <div className="text-xl font-black text-[#fbbf24]">{t.val}</div>
+                    <div className="text-blue-300 text-[11px] mt-0.5">{t.label}</div>
+                  </div>
+                ))}
+              </div>
             </div>
+
           </div>
         </div>
       </div>

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import type { ElementType } from "react";
 import { Link } from "wouter";
 import { Building2, Car, Briefcase } from "lucide-react";
 import { COUNTY_PATHS } from "./hungaryData";
@@ -68,7 +69,7 @@ function CategoryGroup({
   trades,
 }: {
   title: string;
-  icon: React.ElementType;
+  icon: ElementType;
   color: string;
   gradient: string;
   trades: { id: string; label: string; emoji: string; color: string }[];
