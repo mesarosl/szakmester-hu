@@ -39,7 +39,9 @@ export const ListRecipesResponseItem = zod.object({
   "hasVideo": zod.boolean().optional(),
   "keywords": zod.array(zod.string()).optional(),
   "ingredients": zod.array(zod.string()),
-  "steps": zod.array(zod.string())
+  "steps": zod.array(zod.string()),
+  "averageRating": zod.number(),
+  "ratingCount": zod.number()
 })
 export const ListRecipesResponse = zod.array(ListRecipesResponseItem)
 
@@ -65,7 +67,26 @@ export const GetRecipeResponse = zod.object({
   "hasVideo": zod.boolean().optional(),
   "keywords": zod.array(zod.string()).optional(),
   "ingredients": zod.array(zod.string()),
-  "steps": zod.array(zod.string())
+  "steps": zod.array(zod.string()),
+  "averageRating": zod.number(),
+  "ratingCount": zod.number()
+})
+
+
+/**
+ * @summary Submit a star rating for a recipe
+ */
+export const RateRecipeParams = zod.object({
+  "slug": zod.coerce.string()
+})
+
+export const RateRecipeBody = zod.object({
+  "stars": zod.number()
+})
+
+export const RateRecipeResponse = zod.object({
+  "averageRating": zod.number(),
+  "ratingCount": zod.number()
 })
 
 

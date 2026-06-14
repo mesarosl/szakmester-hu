@@ -21,4 +21,6 @@ export interface Recipe {
   keywords?: string[];
   ingredients: string[];
   steps: string[];
+  averageRating: number;
+  ratingCount: number;
 }

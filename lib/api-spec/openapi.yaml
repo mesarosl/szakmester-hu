@@ -79,6 +79,34 @@ paths:
                 $ref: "#/components/schemas/Recipe"
         "404":
           description: Not found
+  /recipes/{slug}/ratings:
+    post:
+      operationId: rateRecipe
+      tags: [recipes]
+      summary: Submit a star rating for a recipe
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RateRecipeBody"
+      responses:
+        "200":
+          description: Updated rating summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RatingSummary"
+        "400":
+          description: Invalid stars value
+        "404":
+          description: Recipe not found
   /stores:
     get:
       operationId: listStores
@@ -412,6 +440,10 @@ components:
           type: array
           items:
             type: string
+        averageRating:
+          type: number
+        ratingCount:
+          type: number
       required:
         - id
         - title
@@ -423,6 +455,25 @@ components:
         - servings
         - ingredients
         - steps
+        - averageRating
+        - ratingCount
+    RateRecipeBody:
+      type: object
+      properties:
+        stars:
+          type: number
+      required:
+        - stars
+    RatingSummary:
+      type: object
+      properties:
+        averageRating:
+          type: number
+        ratingCount:
+          type: number
+      required:
+        - averageRating
+        - ratingCount
     Store:
       type: object
       properties:

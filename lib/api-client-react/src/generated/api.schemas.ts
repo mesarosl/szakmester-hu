@@ -110,6 +110,17 @@ export interface Recipe {
   keywords?: string[];
   ingredients: string[];
   steps: string[];
+  averageRating: number;
+  ratingCount: number;
+}
+
+export interface RateRecipeBody {
+  stars: number;
+}
+
+export interface RatingSummary {
+  averageRating: number;
+  ratingCount: number;
 }
 
 export interface Store {

@@ -1,4 +1,5 @@
-import { pgTable, serial, text, integer, boolean, timestamp, varchar, doublePrecision } from "drizzle-orm/pg-core";
+import { pgTable, serial, text, integer, boolean, timestamp, varchar, doublePrecision, check } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
 
 export const fagyi_recipes = pgTable("fagyi_recipes", {
   id: serial("id").primaryKey(),
@@ -56,3 +57,14 @@ export const fagyi_newsletter_subscribers = pgTable("fagyi_newsletter_subscriber
   name: text("name"),
   subscribedAt: timestamp("subscribed_at").notNull().defaultNow(),
 });
+
+export const fagyi_recipe_ratings = pgTable(
+  "fagyi_recipe_ratings",
+  {
+    id: serial("id").primaryKey(),
+    recipeId: integer("recipe_id").notNull().references(() => fagyi_recipes.id, { onDelete: "cascade" }),
+    stars: integer("stars").notNull(),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+  },
+  (t) => [check("stars_range", sql`${t.stars} >= 1 AND ${t.stars} <= 5`)]
+);

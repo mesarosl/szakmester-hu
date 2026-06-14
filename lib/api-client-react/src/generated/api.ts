@@ -30,6 +30,8 @@ import type {
   ListMastersParams,
   ListRecipesParams,
   Master,
+  RateRecipeBody,
+  RatingSummary,
   Recipe,
   RecordMasterView200,
   Store,
@@ -286,6 +288,78 @@ export function useGetRecipe<TData = Awaited<ReturnType<typeof getRecipe>>, TErr
 
 
 
+
+export const getRateRecipeUrl = (slug: string,) => {
+
+
+
+
+  return `/api/recipes/${slug}/ratings`
+}
+
+/**
+ * @summary Submit a star rating for a recipe
+ */
+export const rateRecipe = async (slug: string,
+    rateRecipeBody: RateRecipeBody, options?: RequestInit): Promise<RatingSummary> => {
+
+  return customFetch<RatingSummary>(getRateRecipeUrl(slug),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      rateRecipeBody,)
+  }
+);}
+
+
+
+
+export const getRateRecipeMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof rateRecipe>>, TError,{slug: string;data: BodyType<RateRecipeBody>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof rateRecipe>>, TError,{slug: string;data: BodyType<RateRecipeBody>}, TContext> => {
+
+const mutationKey = ['rateRecipe'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof rateRecipe>>, {slug: string;data: BodyType<RateRecipeBody>}> = (props) => {
+          const {slug,data} = props ?? {};
+
+          return  rateRecipe(slug,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RateRecipeMutationResult = NonNullable<Awaited<ReturnType<typeof rateRecipe>>>
+    export type RateRecipeMutationBody = BodyType<RateRecipeBody>
+    export type RateRecipeMutationError = ErrorType<void>
+
+    /**
+ * @summary Submit a star rating for a recipe
+ */
+export const useRateRecipe = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof rateRecipe>>, TError,{slug: string;data: BodyType<RateRecipeBody>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof rateRecipe>>,
+        TError,
+        {slug: string;data: BodyType<RateRecipeBody>},
+        TContext
+      > => {
+      return useMutation(getRateRecipeMutationOptions(options));
+    }
 
 export const getListStoresUrl = () => {
 

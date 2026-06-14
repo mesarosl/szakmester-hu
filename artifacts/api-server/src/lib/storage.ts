@@ -4,8 +4,9 @@ import {
   fagyi_stores,
   fagyi_banners,
   fagyi_newsletter_subscribers,
+  fagyi_recipe_ratings,
 } from "@workspace/db/schema";
-import { and, eq, ilike, or, sql } from "drizzle-orm";
+import { and, avg, count, eq, ilike, or, sql } from "drizzle-orm";
 
 export function isUniqueConstraintError(err: unknown): boolean {
   return (
@@ -22,7 +23,51 @@ export type Banner = Omit<typeof fagyi_banners.$inferSelect, "type" | "createdAt
   createdAt: string;
   expiresAt: string | null;
 };
-export type Recipe = typeof fagyi_recipes.$inferSelect;
+export type Recipe = typeof fagyi_recipes.$inferSelect & {
+  averageRating: number;
+  ratingCount: number;
+};
+
+async function attachRatings(recipes: (typeof fagyi_recipes.$inferSelect)[]): Promise<Recipe[]> {
+  if (recipes.length === 0) return [];
+  const ids = recipes.map((r) => r.id);
+  const stats = await db
+    .select({
+      recipeId: fagyi_recipe_ratings.recipeId,
+      avg: avg(fagyi_recipe_ratings.stars),
+      cnt: count(fagyi_recipe_ratings.id),
+    })
+    .from(fagyi_recipe_ratings)
+    .where(sql`${fagyi_recipe_ratings.recipeId} = ANY(ARRAY[${sql.join(ids.map((id) => sql`${id}`), sql`, `)}]::int[])`)
+    .groupBy(fagyi_recipe_ratings.recipeId);
+
+  const map = new Map(stats.map((s) => [s.recipeId, { avg: Number(s.avg ?? 0), cnt: Number(s.cnt) }]));
+  return recipes.map((r) => ({
+    ...r,
+    averageRating: map.get(r.id)?.avg ?? 0,
+    ratingCount: map.get(r.id)?.cnt ?? 0,
+  }));
+}
+
+export const ratingStorage = {
+  addRating: async (recipeId: number, stars: number): Promise<void> => {
+    await db.insert(fagyi_recipe_ratings).values({ recipeId, stars });
+  },
+
+  getSummary: async (recipeId: number): Promise<{ averageRating: number; ratingCount: number }> => {
+    const [row] = await db
+      .select({
+        avg: avg(fagyi_recipe_ratings.stars),
+        cnt: count(fagyi_recipe_ratings.id),
+      })
+      .from(fagyi_recipe_ratings)
+      .where(eq(fagyi_recipe_ratings.recipeId, recipeId));
+    return {
+      averageRating: Number(row?.avg ?? 0),
+      ratingCount: Number(row?.cnt ?? 0),
+    };
+  },
+};
 
 export const storeStorage = {
   getAll: (): Promise<Store[]> =>
@@ -140,10 +185,12 @@ export const newsletterStorage = {
 };
 
 export const recipeStorage = {
-  getAll: (): Promise<Recipe[]> =>
-    db.select().from(fagyi_recipes).orderBy(fagyi_recipes.id),
+  getAll: async (): Promise<Recipe[]> => {
+    const rows = await db.select().from(fagyi_recipes).orderBy(fagyi_recipes.id);
+    return attachRatings(rows);
+  },
 
-  search: ({ search, category }: { search: string; category: string }): Promise<Recipe[]> => {
+  search: async ({ search, category }: { search: string; category: string }): Promise<Recipe[]> => {
     const conditions = [];
     if (category && category !== "Összes") {
       conditions.push(eq(fagyi_recipes.category, category));
@@ -159,7 +206,8 @@ export const recipeStorage = {
       );
     }
     const where = conditions.length > 0 ? and(...conditions) : undefined;
-    return db.select().from(fagyi_recipes).where(where).orderBy(fagyi_recipes.id);
+    const rows = await db.select().from(fagyi_recipes).where(where).orderBy(fagyi_recipes.id);
+    return attachRatings(rows);
   },
 
   getBySlug: async (slug: string): Promise<Recipe | null> => {
@@ -167,21 +215,26 @@ export const recipeStorage = {
       .select()
       .from(fagyi_recipes)
       .where(eq(fagyi_recipes.slug, slug));
-    return row ?? null;
+    if (!row) return null;
+    const [withRating] = await attachRatings([row]);
+    return withRating ?? null;
   },
 
-  insert: async (data: Omit<Recipe, "id">): Promise<Recipe> => {
+  insert: async (data: Omit<typeof fagyi_recipes.$inferSelect, "id">): Promise<Recipe> => {
     const [row] = await db.insert(fagyi_recipes).values(data).returning();
-    return row!;
+    const [withRating] = await attachRatings([row!]);
+    return withRating!;
   },
 
-  update: async (id: number, data: Partial<Omit<Recipe, "id">>): Promise<Recipe | null> => {
+  update: async (id: number, data: Partial<Omit<typeof fagyi_recipes.$inferSelect, "id">>): Promise<Recipe | null> => {
     const [row] = await db
       .update(fagyi_recipes)
       .set(data)
       .where(eq(fagyi_recipes.id, id))
       .returning();
-    return row ?? null;
+    if (!row) return null;
+    const [withRating] = await attachRatings([row]);
+    return withRating ?? null;
   },
 
   delete: async (id: number): Promise<boolean> => {

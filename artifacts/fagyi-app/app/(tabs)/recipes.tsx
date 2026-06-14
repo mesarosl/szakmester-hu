@@ -25,6 +25,33 @@ import { useFavorites } from "@/hooks/useFavorites";
 
 const CATEGORIES = ["Mind", "Tejszínes", "Gyümölcsös", "Vegán", "Szorbé", "Krém"];
 
+function StarRating({ rating, count }: { rating: number; count: number }) {
+  const colors = useColors();
+  if (count === 0) return null;
+  const full = Math.floor(rating);
+  const half = rating - full >= 0.5;
+  return (
+    <View style={starStyles.row}>
+      {[1, 2, 3, 4, 5].map((i) => (
+        <Ionicons
+          key={i}
+          name={i <= full ? "star" : i === full + 1 && half ? "star-half" : "star-outline"}
+          size={10}
+          color="#F5A83D"
+        />
+      ))}
+      <Text style={[starStyles.label, { color: colors.mutedForeground }]}>
+        {rating.toFixed(1)} ({count})
+      </Text>
+    </View>
+  );
+}
+
+const starStyles = StyleSheet.create({
+  row: { flexDirection: "row", alignItems: "center", gap: 1 },
+  label: { fontSize: 10, fontFamily: "Inter_400Regular", marginLeft: 3 },
+});
+
 export default function RecipesScreen() {
   const colors = useColors();
   const insets = useSafeAreaInsets();
@@ -153,6 +180,7 @@ export default function RecipesScreen() {
               </Text>
             </View>
           </View>
+          <StarRating rating={item.averageRating} count={item.ratingCount} />
         </View>
         <Pressable
           style={{ alignSelf: "center", paddingHorizontal: 12 }}
