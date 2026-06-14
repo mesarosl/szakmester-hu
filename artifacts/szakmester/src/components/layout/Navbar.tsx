@@ -1,89 +1,160 @@
+import { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { Wrench, Phone, Menu } from "lucide-react";
+import { Phone, Menu, User, X } from "lucide-react";
 import { SiFacebook, SiInstagram, SiYoutube, SiTiktok } from "react-icons/si";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+
+const NAV_ITEMS = [
+  { label: "Főoldal", path: "/" },
+  { label: "Szakmester kereső", path: "/szakmesterek" },
+  { label: "Munkabörze", path: "/munkaborze" },
+  { label: "Tippek és trükkök", path: "/tippek-trukkok" },
+  { label: "Hirdetés feladása", path: "/hirdetes-feladasa" },
+  { label: "Kontakt", path: "/kontakt" },
+  { label: "Reklámanyagok", path: "/reklamanyagok" },
+];
 
 export function Navbar() {
   const [location] = useLocation();
-
-  const navItems = [
-    { label: "Szakmesterek", path: "/szakmesterek" },
-    { label: "Munkabörze", path: "/munkaborze" },
-    { label: "Biztosítás", path: "/#biztositas" },
-    { label: "Kontakt", path: "/kontakt" },
-  ];
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="w-full flex flex-col z-50 sticky top-0 bg-primary text-primary-foreground shadow-md">
-      {/* Top Info Bar */}
-      <div className="bg-background text-foreground py-2 border-b">
-        <div className="container mx-auto px-4 flex justify-between items-center text-sm">
-          <div className="flex items-center gap-2 text-muted-foreground font-medium">
-            <Phone className="w-4 h-4" />
-            <span>+36 1 234 5678</span>
+    <header className="w-full z-50 sticky top-0 shadow-lg">
+      {/* Main Header */}
+      <div className="bg-[#0f1f4a] text-white">
+        <div className="container mx-auto px-4 py-3 flex items-center justify-between gap-4">
+
+          {/* LEFT: Logo */}
+          <Link href="/" className="shrink-0">
+            <span className="text-3xl md:text-4xl font-black tracking-tight leading-none select-none">
+              <span className="text-[#f97316]">SZAK</span>
+              <span className="text-white">MESTER</span>
+            </span>
+            <span className="block text-[10px] text-white/50 font-medium tracking-widest uppercase -mt-1 ml-0.5 hidden md:block">
+              .hu
+            </span>
+          </Link>
+
+          {/* CENTER: Cursive slogan */}
+          <div className="hidden lg:flex flex-1 justify-center">
+            <span
+              className="text-2xl xl:text-3xl text-[#fbbf24] select-none"
+              style={{ fontFamily: "'Dancing Script', cursive" }}
+            >
+              Ide egy szakmester kell!
+            </span>
           </div>
-          <div className="flex items-center gap-4 text-muted-foreground">
-            <a href="#" className="hover:text-primary transition-colors"><SiFacebook className="w-4 h-4" /></a>
-            <a href="#" className="hover:text-primary transition-colors"><SiInstagram className="w-4 h-4" /></a>
-            <a href="#" className="hover:text-primary transition-colors"><SiYoutube className="w-4 h-4" /></a>
-            <a href="#" className="hover:text-primary transition-colors"><SiTiktok className="w-4 h-4" /></a>
+
+          {/* RIGHT: Social + Phone + Login */}
+          <div className="flex items-center gap-3 shrink-0">
+            <div className="hidden md:flex items-center gap-2 text-white/70">
+              <a href="#" aria-label="Facebook" className="hover:text-white transition-colors p-1">
+                <SiFacebook className="w-4 h-4" />
+              </a>
+              <a href="#" aria-label="TikTok" className="hover:text-white transition-colors p-1">
+                <SiTiktok className="w-4 h-4" />
+              </a>
+              <a href="#" aria-label="YouTube" className="hover:text-white transition-colors p-1">
+                <SiYoutube className="w-4 h-4" />
+              </a>
+              <a href="#" aria-label="Instagram" className="hover:text-white transition-colors p-1">
+                <SiInstagram className="w-4 h-4" />
+              </a>
+            </div>
+            <a
+              href="tel:+36306547123"
+              className="hidden md:flex items-center gap-1.5 text-sm font-semibold text-white/90 hover:text-white transition-colors border-l border-white/20 pl-3"
+            >
+              <Phone className="w-3.5 h-3.5 text-[#f97316]" />
+              0630 654 7123
+            </a>
+            <Link href="/hirdetes-feladasa">
+              <Button
+                size="sm"
+                className="bg-[#f97316] hover:bg-[#ea6c0a] text-white font-bold px-4 flex items-center gap-1.5 shadow-lg shadow-orange-500/20"
+              >
+                <User className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Belépés</span>
+              </Button>
+            </Link>
+            <button
+              onClick={() => setMobileOpen(!mobileOpen)}
+              className="lg:hidden p-2 text-white hover:bg-white/10 rounded transition-colors"
+            >
+              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
           </div>
         </div>
       </div>
 
-      {/* Main Header */}
-      <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2 group">
-          <div className="bg-white text-primary p-2 rounded-md group-hover:bg-gray-100 transition-colors">
-            <Wrench className="w-6 h-6" />
-          </div>
-          <span className="text-2xl font-bold tracking-tight">szakmester.hu</span>
-        </Link>
-
-        {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-8 font-medium">
-          {navItems.map((item) => (
-            <Link 
-              key={item.path} 
-              href={item.path}
-              className={`hover:text-white/80 transition-colors ${location === item.path ? 'border-b-2 border-white pb-1' : ''}`}
-            >
-              {item.label}
-            </Link>
-          ))}
-          <Button variant="secondary" className="font-bold text-primary px-6">
-            Regisztrálj mestert!
-          </Button>
-        </nav>
-
-        {/* Mobile Nav */}
-        <div className="md:hidden">
-          <Sheet>
-            <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="text-white hover:bg-white/20">
-                <Menu className="w-6 h-6" />
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="right" className="w-[300px] bg-primary text-white border-none flex flex-col pt-12">
-              <nav className="flex flex-col gap-6 text-lg font-medium">
-                {navItems.map((item) => (
-                  <Link 
-                    key={item.path} 
+      {/* Navigation Bar */}
+      <nav className="bg-[#1e3a8a] text-white hidden lg:block">
+        <div className="container mx-auto px-4">
+          <ul className="flex items-center">
+            {NAV_ITEMS.map((item) => {
+              const active = location === item.path || (item.path !== "/" && location.startsWith(item.path));
+              return (
+                <li key={item.path}>
+                  <Link
                     href={item.path}
-                    className="hover:text-white/80 transition-colors"
+                    className={`block px-4 py-3 text-sm font-semibold transition-all whitespace-nowrap hover:bg-white/10 hover:text-[#fbbf24] ${
+                      active ? "bg-white/15 text-[#fbbf24] border-b-2 border-[#f97316]" : "text-white/85"
+                    }`}
                   >
                     {item.label}
                   </Link>
-                ))}
-                <Button variant="secondary" className="w-full mt-4 font-bold text-primary">
-                  Regisztrálj mestert!
-                </Button>
-              </nav>
-            </SheetContent>
-          </Sheet>
+                </li>
+              );
+            })}
+            <li className="ml-auto">
+              <Link href="/hirdetes-feladasa">
+                <button className="mx-3 my-1.5 bg-[#f97316] hover:bg-[#ea6c0a] text-white text-sm font-bold px-5 py-2 rounded transition-colors">
+                  + Hirdetést feladok
+                </button>
+              </Link>
+            </li>
+          </ul>
         </div>
-      </div>
+      </nav>
+
+      {/* Mobile Menu */}
+      {mobileOpen && (
+        <div className="lg:hidden bg-[#0f1f4a] border-t border-white/10">
+          <div className="container mx-auto px-4 py-4">
+            <div
+              className="text-xl text-[#fbbf24] text-center mb-4 pb-4 border-b border-white/10"
+              style={{ fontFamily: "'Dancing Script', cursive" }}
+            >
+              Ide egy szakmester kell!
+            </div>
+            <div className="flex justify-center gap-5 mb-4 text-white/70">
+              <a href="#"><SiFacebook className="w-5 h-5 hover:text-white" /></a>
+              <a href="#"><SiTiktok className="w-5 h-5 hover:text-white" /></a>
+              <a href="#"><SiYoutube className="w-5 h-5 hover:text-white" /></a>
+              <a href="#"><SiInstagram className="w-5 h-5 hover:text-white" /></a>
+            </div>
+            <nav className="flex flex-col gap-1">
+              {NAV_ITEMS.map((item) => (
+                <Link
+                  key={item.path}
+                  href={item.path}
+                  onClick={() => setMobileOpen(false)}
+                  className="px-4 py-3 text-white hover:bg-white/10 rounded font-medium transition-colors"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+            <a
+              href="tel:+36306547123"
+              className="mt-4 flex items-center justify-center gap-2 text-white font-semibold py-3 border border-white/20 rounded"
+            >
+              <Phone className="w-4 h-4 text-[#f97316]" />
+              0630 654 7123
+            </a>
+          </div>
+        </div>
+      )}
     </header>
   );
 }

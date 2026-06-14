@@ -1,17 +1,19 @@
-import { useEffect, useState } from "react";
-import { Search } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { useState } from "react";
 import { useListTopMasters, useGetSzakmesterStats, useCreateInsuranceLead } from "@workspace/api-client-react";
 import { MasterCard } from "@/components/shared/MasterCard";
+import { HeroSlider } from "@/components/home/HeroSlider";
+import { HungaryMap } from "@/components/home/HungaryMap";
+import { FloatingAd } from "@/components/home/FloatingAd";
 import { toast } from "sonner";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import useEmblaCarousel from "embla-carousel-react";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { Link } from "wouter";
+import { Shield, CheckCircle, Star, TrendingUp } from "lucide-react";
 
-// --- Form Schemas ---
 const insuranceSchema = z.object({
   name: z.string().min(2, "Kötelező mező"),
   phone: z.string().min(6, "Kötelező mező"),
@@ -23,20 +25,9 @@ export function Home() {
   const { data: stats } = useGetSzakmesterStats();
   const insuranceMutation = useCreateInsuranceLead();
 
-  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: "start" });
-  
-  useEffect(() => {
-    if (emblaApi) {
-      const autoplay = setInterval(() => {
-        emblaApi.scrollNext();
-      }, 5000);
-      return () => clearInterval(autoplay);
-    }
-  }, [emblaApi]);
-
   const insuranceForm = useForm<z.infer<typeof insuranceSchema>>({
     resolver: zodResolver(insuranceSchema),
-    defaultValues: { name: "", phone: "", email: "" }
+    defaultValues: { name: "", phone: "", email: "" },
   });
 
   const onInsuranceSubmit = (values: z.infer<typeof insuranceSchema>) => {
@@ -45,130 +36,167 @@ export function Home() {
         toast.success("Sikeresen elküldve! Hamarosan visszahívjuk.");
         insuranceForm.reset();
       },
-      onError: () => {
-        toast.error("Hiba történt a küldés során.");
-      }
+      onError: () => toast.error("Hiba történt a küldés során."),
     });
   };
 
-  const [adsLoaded, setAdsLoaded] = useState(false);
-  const [b2bLoaded, setB2bLoaded] = useState(false);
-
-  useEffect(() => {
-    const t1 = setTimeout(() => setAdsLoaded(true), 4000);
-    const t2 = setTimeout(() => setB2bLoaded(true), 6000);
-    return () => { clearTimeout(t1); clearTimeout(t2); };
-  }, []);
+  const [adsBanner, setAdsBanner] = useState(false);
+  useState(() => {
+    const t = setTimeout(() => setAdsBanner(true), 5000);
+    return () => clearTimeout(t);
+  });
 
   return (
     <div className="flex flex-col w-full">
-      {/* Hero Slider */}
-      <div className="relative w-full h-[500px] md:h-[600px] overflow-hidden" ref={emblaRef}>
-        <div className="flex h-full touch-pan-y">
-          {[1, 2, 3].map((i) => (
-            <div key={i} className="flex-[0_0_100%] min-w-0 relative h-full">
-              <img 
-                src={`${import.meta.env.BASE_URL}images/hero-${i}.png`} 
-                alt={`Szakmester hero ${i}`} 
-                className="w-full h-full object-cover brightness-[0.7]"
-              />
-            </div>
-          ))}
-        </div>
-        <div className="absolute inset-0 flex flex-col items-center justify-center text-white p-4 text-center z-10">
-          <h1 className="text-4xl md:text-6xl font-extrabold mb-4 drop-shadow-lg max-w-4xl leading-tight">
-            Magyarország legmegbízhatóbb szakember keresője
-          </h1>
-          <p className="text-lg md:text-2xl mb-8 max-w-2xl drop-shadow-md text-gray-200">
-            Kivitelezőt keres? Vagy munkát vállalna? Itt mindent megtalál egy helyen.
-          </p>
-        </div>
+      {/* 1. Hero Slider */}
+      <HeroSlider />
+
+      {/* 2. Szakmester Kereső szekció felirat */}
+      <div className="bg-[#0f1f4a] text-white py-4 text-center">
+        <span className="text-sm font-black uppercase tracking-[0.2em] text-[#fbbf24]">
+          ✦ &nbsp; Szakmester Kereső &nbsp; ✦
+        </span>
       </div>
 
-      {/* Two search bars */}
-      <div className="container mx-auto px-4 -mt-16 relative z-20 mb-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="bg-[#febb02] p-6 rounded-lg shadow-xl border-4 border-[#febb02]">
-            <h2 className="text-xl font-bold mb-4 text-[#00224f]">Szakmester keresés</h2>
-            <div className="flex flex-col sm:flex-row gap-2">
-              <Input placeholder="Milyen szakembert keres? (pl. Villanyszerelő)" className="bg-white border-none h-12" />
-              <Input placeholder="Település" className="bg-white border-none h-12 sm:w-1/3" />
-              <Button size="lg" className="bg-[#0071c2] hover:bg-[#005999] h-12 px-8 font-bold text-lg">
-                Keresés
-              </Button>
-            </div>
-          </div>
-          <div className="bg-primary p-6 rounded-lg shadow-xl border-4 border-primary">
-            <h2 className="text-xl font-bold mb-4 text-white">Munkabörze keresés</h2>
-            <div className="flex flex-col sm:flex-row gap-2">
-              <Input placeholder="Milyen munkát vállalna? (pl. Festés)" className="bg-white border-none h-12" />
-              <Input placeholder="Helyszín" className="bg-white border-none h-12 sm:w-1/3" />
-              <Button size="lg" variant="secondary" className="h-12 px-8 font-bold text-lg text-primary">
-                Keresés
-              </Button>
-            </div>
+      {/* 3. Hungary Map + Categories */}
+      <HungaryMap />
+
+      {/* 4. Statistics */}
+      <div className="bg-gradient-to-r from-[#0f1f4a] via-[#1e3a8a] to-[#0f1f4a] text-white py-14 border-y-4 border-[#f97316]">
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-8 text-center">
+            {[
+              { value: stats?.totalMasters, label: "Regisztrált mester" },
+              { value: stats?.totalJobs, label: "Kiadott munka" },
+              { value: stats?.totalViews, label: "Profil megtekintés" },
+              { value: stats?.totalCategories, label: "Szakma kategória" },
+              { value: stats?.totalCities, label: "Lefedett település" },
+            ].map(({ value, label }) => (
+              <div key={label} className="flex flex-col items-center justify-center">
+                <span className="text-4xl md:text-5xl font-black mb-1 text-white">
+                  {value?.toLocaleString("hu-HU") ?? "..."}
+                </span>
+                <span className="text-xs md:text-sm text-blue-200 font-semibold uppercase tracking-wide">{label}</span>
+              </div>
+            ))}
           </div>
         </div>
       </div>
 
-      {/* Insurance Section */}
-      <div id="biztositas" className="bg-[#E3001B] py-16 text-white overflow-hidden relative">
+      {/* 5. Top Masters */}
+      <div className="py-16 bg-gray-50">
+        <div className="container mx-auto px-4">
+          <div className="flex items-center justify-between mb-8">
+            <div>
+              <div className="inline-block bg-[#f97316]/10 text-[#f97316] text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-2">
+                Kiemelt mesterek
+              </div>
+              <h2 className="text-3xl font-black text-[#0f1f4a]">Top 6 Szakmester</h2>
+            </div>
+            <Link href="/szakmesterek">
+              <Button variant="outline" className="hidden sm:flex border-[#1e3a8a] text-[#1e3a8a] hover:bg-[#1e3a8a] hover:text-white font-bold">
+                Összes megtekintése
+              </Button>
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {topMasters.slice(0, 6).map((master) => (
+              <MasterCard key={master.id} master={master} />
+            ))}
+            {topMasters.length === 0 &&
+              Array.from({ length: 6 }).map((_, i) => (
+                <div key={i} className="h-[320px] bg-white border rounded-xl animate-pulse" />
+              ))}
+          </div>
+
+          {/* Ad banner */}
+          <div className="mt-10 w-full h-[90px] md:h-[120px] bg-white border rounded-xl flex items-center justify-center overflow-hidden relative shadow-sm">
+            {adsBanner ? (
+              <div className="w-full h-full bg-gradient-to-r from-[#0f1f4a]/5 to-[#f97316]/5 flex items-center justify-between px-8">
+                <div>
+                  <div className="font-black text-[#0f1f4a] text-lg">Hirdessen nálunk!</div>
+                  <div className="text-gray-500 text-sm">50 000+ aktív felhasználó látja az Ön hirdetését naponta</div>
+                </div>
+                <Link href="/reklamanyagok">
+                  <Button className="bg-[#f97316] hover:bg-[#ea6c0a] text-white font-bold">
+                    Érdekel →
+                  </Button>
+                </Link>
+              </div>
+            ) : (
+              <span className="text-muted-foreground/40 font-bold uppercase tracking-widest text-sm">
+                Hirdetési felület — 970 × 120
+              </span>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* 6. Insurance Section */}
+      <div id="biztositas" className="bg-[#c81a28] py-16 text-white relative overflow-hidden">
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute top-0 right-0 w-96 h-96 bg-white rounded-full -translate-y-1/2 translate-x-1/2" />
+          <div className="absolute bottom-0 left-0 w-64 h-64 bg-white rounded-full translate-y-1/2 -translate-x-1/2" />
+        </div>
         <div className="container mx-auto px-4 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="text-3xl md:text-4xl font-extrabold mb-6">Mindenre van egy jó biztosításunk!</h2>
-              <p className="text-lg md:text-xl mb-8 font-medium">
-                Segítünk megtalálni Önöknek a legmegfelelőbb biztosítást, forduljanak hozzánk bizalommal!
+              <div className="flex items-center gap-2 mb-4">
+                <Shield className="w-8 h-8 text-white" />
+                <span className="text-xs font-black uppercase tracking-widest text-white/70">Biztosítási ajánlat</span>
+              </div>
+              <h2 className="text-3xl md:text-4xl font-black mb-4">
+                Mindenre van egy jó biztosításunk!
+              </h2>
+              <p className="text-lg text-red-100 mb-8 leading-relaxed">
+                Segítünk megtalálni a legmegfelelőbb biztosítást. Forduljanak hozzánk bizalommal!
               </p>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-6">
-                {['Ház/Lakás', 'Vagyontárgyak', 'Gépjármű', 'Drón', 'Élet', 'Egészség'].map((item) => (
-                  <div key={item} className="flex items-center gap-3 bg-white/10 p-3 rounded-lg border border-white/20 backdrop-blur-sm">
-                    <div className="w-2 h-2 bg-white rounded-full" />
-                    <span className="font-bold">{item}</span>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                {["Ház/Lakás", "Vagyontárgyak", "Gépjármű", "Drón", "Életbiztosítás", "Egészség"].map((item) => (
+                  <div key={item} className="flex items-center gap-2 bg-white/10 border border-white/20 px-3 py-2.5 rounded-lg backdrop-blur-sm">
+                    <CheckCircle className="w-4 h-4 text-white shrink-0" />
+                    <span className="text-sm font-semibold">{item}</span>
                   </div>
                 ))}
               </div>
             </div>
-            
-            <div className="bg-white rounded-xl shadow-2xl p-6 md:p-8 text-foreground max-w-md mx-auto w-full">
-              <h3 className="text-2xl font-bold mb-6 text-center text-primary">Visszahívást kérek</h3>
+            <div className="bg-white rounded-2xl shadow-2xl p-6 md:p-8 text-gray-900 max-w-md mx-auto w-full">
+              <div className="flex items-center gap-2 mb-5">
+                <div className="w-8 h-8 bg-[#c81a28] rounded-lg flex items-center justify-center">
+                  <Phone className="w-4 h-4 text-white" />
+                </div>
+                <h3 className="text-xl font-black text-[#0f1f4a]">Visszahívást kérek</h3>
+              </div>
               <Form {...insuranceForm}>
                 <form onSubmit={insuranceForm.handleSubmit(onInsuranceSubmit)} className="space-y-4">
-                  <FormField
-                    control={insuranceForm.control}
-                    name="name"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Teljes Név</FormLabel>
-                        <FormControl><Input {...field} className="bg-muted/50" /></FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={insuranceForm.control}
-                    name="phone"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Telefonszám</FormLabel>
-                        <FormControl><Input {...field} placeholder="+36..." className="bg-muted/50" /></FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={insuranceForm.control}
-                    name="email"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Email cím (opcionális)</FormLabel>
-                        <FormControl><Input {...field} type="email" className="bg-muted/50" /></FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <Button type="submit" className="w-full bg-[#E3001B] hover:bg-[#c20017] text-white h-12 text-lg font-bold mt-2" disabled={insuranceMutation.isPending}>
-                    {insuranceMutation.isPending ? "Küldés..." : "Visszahívást kérek"}
+                  <FormField control={insuranceForm.control} name="name" render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="font-semibold text-gray-700">Teljes Név</FormLabel>
+                      <FormControl><Input {...field} className="h-11" /></FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )} />
+                  <FormField control={insuranceForm.control} name="phone" render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="font-semibold text-gray-700">Telefonszám</FormLabel>
+                      <FormControl><Input {...field} placeholder="+36..." className="h-11" /></FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )} />
+                  <FormField control={insuranceForm.control} name="email" render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="font-semibold text-gray-700">Email (opcionális)</FormLabel>
+                      <FormControl><Input {...field} type="email" className="h-11" /></FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )} />
+                  <Button
+                    type="submit"
+                    className="w-full bg-[#c81a28] hover:bg-[#a81520] text-white h-12 text-base font-black mt-2"
+                    disabled={insuranceMutation.isPending}
+                  >
+                    {insuranceMutation.isPending ? "Küldés..." : "Visszahívást kérek!"}
                   </Button>
                 </form>
               </Form>
@@ -177,97 +205,59 @@ export function Home() {
         </div>
       </div>
 
-      {/* Top 6 Masters */}
-      <div className="py-16 bg-muted/30">
+      {/* 7. B2B partner grid */}
+      <div className="py-14 bg-white">
         <div className="container mx-auto px-4">
-          <div className="flex items-center justify-between mb-8">
-            <h2 className="text-3xl font-bold text-primary">Kiemelt Szakmestereink</h2>
-            <Button variant="outline" className="hidden sm:flex">Összes megtekintése</Button>
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <div className="inline-block bg-[#f97316]/10 text-[#f97316] text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-3">
+              Partnereink
+            </div>
+            <h2 className="text-3xl font-black text-[#0f1f4a]">Kiemelt ajánlatok &amp; hirdetések</h2>
+            <p className="text-gray-500 mt-2">Legyen Ön is látható – partnereinknek prémium megjelenést biztosítunk!</p>
           </div>
-          
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {topMasters.slice(0, 6).map((master) => (
-              <MasterCard key={master.id} master={master} />
-            ))}
-            {topMasters.length === 0 && Array.from({length: 6}).map((_, i) => (
-               <div key={i} className="h-[350px] bg-card border rounded-lg animate-pulse" />
-            ))}
-          </div>
-
-          <div className="mt-12 flex justify-center">
-            <div className="w-full max-w-[950px] h-[90px] md:h-[120px] bg-white border border-border shadow-sm rounded-lg flex items-center justify-center relative overflow-hidden">
-              {!adsLoaded ? (
-                <div className="text-muted-foreground animate-pulse font-medium">Betöltés...</div>
-              ) : (
-                <div className="w-full h-full bg-gradient-to-r from-blue-50 to-indigo-50 flex items-center justify-center animate-in fade-in duration-700">
-                  <span className="text-muted-foreground/50 font-bold uppercase tracking-widest">Hirdetési Felület 950x120</span>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Statistics Trust Block */}
-      <div className="bg-primary text-white py-16 border-y-4 border-[#febb02]">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-8 text-center">
-            <div className="flex flex-col items-center justify-center">
-              <span className="text-4xl md:text-5xl font-black mb-2">{stats?.totalMasters?.toLocaleString('hu-HU') || '...'}</span>
-              <span className="text-sm md:text-base text-blue-200 font-medium uppercase tracking-wide">Regisztrált mester</span>
-            </div>
-            <div className="flex flex-col items-center justify-center">
-              <span className="text-4xl md:text-5xl font-black mb-2">{stats?.totalJobs?.toLocaleString('hu-HU') || '...'}</span>
-              <span className="text-sm md:text-base text-blue-200 font-medium uppercase tracking-wide">Kiadott munka</span>
-            </div>
-            <div className="flex flex-col items-center justify-center">
-              <span className="text-4xl md:text-5xl font-black mb-2">{stats?.totalViews?.toLocaleString('hu-HU') || '...'}</span>
-              <span className="text-sm md:text-base text-blue-200 font-medium uppercase tracking-wide">Profil megtekintés</span>
-            </div>
-            <div className="flex flex-col items-center justify-center">
-              <span className="text-4xl md:text-5xl font-black mb-2">{stats?.totalCategories?.toLocaleString('hu-HU') || '...'}</span>
-              <span className="text-sm md:text-base text-blue-200 font-medium uppercase tracking-wide">Szakma kategória</span>
-            </div>
-            <div className="flex flex-col items-center justify-center col-span-2 md:col-span-1">
-              <span className="text-4xl md:text-5xl font-black mb-2">{stats?.totalCities?.toLocaleString('hu-HU') || '...'}</span>
-              <span className="text-sm md:text-base text-blue-200 font-medium uppercase tracking-wide">Település lefedve</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* B2B Ad Slots */}
-      <div className="py-16 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <h2 className="text-3xl font-bold text-primary mb-4">Partnereink & Kiemelt Ajánlatok</h2>
-            <p className="text-muted-foreground">Fedezze fel kiemelt partnereink szolgáltatásait és ajánlatait. Legyen Ön is látható!</p>
-          </div>
-          
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-5xl mx-auto">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-4xl mx-auto">
             {Array.from({ length: 16 }).map((_, i) => (
-              <div key={i} className="aspect-square bg-muted/50 border-2 border-dashed border-border rounded-xl flex items-center justify-center p-4 text-center hover:bg-muted transition-colors group relative overflow-hidden">
-                {!b2bLoaded ? (
-                   <Button variant="ghost" className="text-primary font-bold text-xs sm:text-sm group-hover:scale-105 transition-transform h-auto whitespace-normal p-2">
-                     Ide kerüljön fel Ön is!
-                   </Button>
-                ) : (
-                  i % 3 === 0 ? (
-                    <div className="absolute inset-0 bg-blue-50 flex items-center justify-center animate-in fade-in duration-1000">
-                       <span className="text-primary/40 font-bold rotate-[-15deg] text-lg">HIRDETÉS</span>
-                    </div>
-                  ) : (
-                    <Button variant="ghost" className="text-primary font-bold text-xs sm:text-sm group-hover:scale-105 transition-transform h-auto whitespace-normal p-2">
-                     Ide kerüljön fel Ön is!
-                   </Button>
-                  )
-                )}
+              <Link key={i} href="/hirdetes-feladasa">
+                <div className="aspect-square bg-gray-50 border-2 border-dashed border-gray-200 hover:border-[#f97316] rounded-xl flex flex-col items-center justify-center p-3 text-center cursor-pointer hover:bg-orange-50 transition-all group">
+                  <div className="text-2xl mb-1 group-hover:scale-110 transition-transform">+</div>
+                  <span className="text-xs font-bold text-gray-400 group-hover:text-[#f97316] transition-colors">
+                    Ide kerüljön Ön is!
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Trust bar */}
+      <div className="bg-[#0f1f4a] text-white py-8">
+        <div className="container mx-auto px-4">
+          <div className="flex flex-wrap items-center justify-center gap-8 md:gap-16">
+            {[
+              { icon: <Star className="w-5 h-5 text-[#fbbf24]" />, text: "4.8/5 értékelés" },
+              { icon: <Shield className="w-5 h-5 text-[#f97316]" />, text: "100% ellenőrzött" },
+              { icon: <CheckCircle className="w-5 h-5 text-green-400" />, text: "Garantált minőség" },
+              { icon: <TrendingUp className="w-5 h-5 text-blue-300" />, text: "Magyar fejlesztés" },
+            ].map(({ icon, text }) => (
+              <div key={text} className="flex items-center gap-2 text-sm font-semibold text-white/80">
+                {icon}
+                {text}
               </div>
             ))}
           </div>
         </div>
       </div>
 
+      <FloatingAd />
     </div>
+  );
+}
+
+function Phone({ className }: { className?: string }) {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.49 12 19.79 19.79 0 0 1 1.21 3.53 2 2 0 0 1 3.18 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.15a16 16 0 0 0 8 8l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 24 17v-.08z"></path>
+    </svg>
   );
 }

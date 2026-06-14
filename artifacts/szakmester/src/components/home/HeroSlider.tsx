@@ -1,0 +1,159 @@
+import { useEffect, useState, useCallback } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Link } from "wouter";
+
+const SLIDES = [
+  {
+    image: "hero-1.png",
+    title: "Magyarország szakember keresője",
+    subtitle: "Villanyszerelőtől a kőművestig – minden szakma egy helyen, 24 órán belül!",
+    cta: "Szakembert keresek",
+    ctaLink: "/szakmesterek",
+    ctaSecondary: "Hirdetést feladok",
+    ctaSecondaryLink: "/hirdetes-feladasa",
+    badge: "12 szakma kategória",
+  },
+  {
+    image: "hero-2.png",
+    title: "Adj fel munkát – kapj ajánlatokat!",
+    subtitle: "A Munkabörze segítségével a szakemberek megtalálják az Ön projektjét. Egyszerű, gyors, megbízható.",
+    cta: "Munkát adok fel",
+    ctaLink: "/munkaborze",
+    ctaSecondary: "Megnézem a hirdetéseket",
+    ctaSecondaryLink: "/munkaborze",
+    badge: "Ingyenes regisztráció",
+  },
+  {
+    image: "hero-3.png",
+    title: "Legyen Ön is látható szakmesterként!",
+    subtitle: "Regisztráljon mesternek és érje el az ezernyi potenciális megbízót Magyarország-szerte.",
+    cta: "Regisztrálok mesternek",
+    ctaLink: "/hirdetes-feladasa",
+    ctaSecondary: "Tudj meg többet",
+    ctaSecondaryLink: "/kontakt",
+    badge: "Prémium megjelenés",
+  },
+];
+
+export function HeroSlider() {
+  const [current, setCurrent] = useState(0);
+  const [animating, setAnimating] = useState(false);
+  const [zoom, setZoom] = useState(true);
+
+  const goTo = useCallback((index: number) => {
+    if (animating) return;
+    setAnimating(true);
+    setZoom(false);
+    setTimeout(() => {
+      setCurrent(index);
+      setZoom(true);
+      setAnimating(false);
+    }, 500);
+  }, [animating]);
+
+  const next = useCallback(() => goTo((current + 1) % SLIDES.length), [current, goTo]);
+  const prev = useCallback(() => goTo((current - 1 + SLIDES.length) % SLIDES.length), [current, goTo]);
+
+  useEffect(() => {
+    const id = setInterval(next, 6000);
+    return () => clearInterval(id);
+  }, [next]);
+
+  const slide = SLIDES[current];
+
+  return (
+    <div className="relative w-full h-[580px] md:h-[680px] overflow-hidden bg-[#0f1f4a]">
+      <div
+        className="absolute inset-0 transition-opacity duration-500"
+        style={{ opacity: zoom ? 1 : 0 }}
+      >
+        <img
+          src={`${import.meta.env.BASE_URL}images/${slide.image}`}
+          alt={slide.title}
+          className="w-full h-full object-cover"
+          style={{
+            transform: zoom ? "scale(1.08)" : "scale(1.0)",
+            transition: "transform 6s ease-out, opacity 0.5s ease",
+          }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0f1f4a]/85 via-[#0f1f4a]/50 to-transparent" />
+      </div>
+
+      <div className="absolute inset-0 flex items-center z-10">
+        <div className="container mx-auto px-6 md:px-12">
+          <div
+            className="max-w-2xl"
+            style={{
+              transform: zoom ? "translateY(0)" : "translateY(20px)",
+              opacity: zoom ? 1 : 0,
+              transition: "transform 0.6s ease, opacity 0.5s ease",
+            }}
+          >
+            <span className="inline-block bg-[#f97316] text-white text-xs font-bold uppercase tracking-widest px-3 py-1 rounded mb-4">
+              {slide.badge}
+            </span>
+            <h1 className="text-4xl md:text-6xl font-black text-white leading-tight mb-4 drop-shadow-lg">
+              {slide.title}
+            </h1>
+            <p className="text-lg md:text-xl text-blue-100 mb-8 leading-relaxed max-w-xl">
+              {slide.subtitle}
+            </p>
+            <div className="flex flex-wrap gap-4">
+              <Link href={slide.ctaLink}>
+                <Button size="lg" className="bg-[#f97316] hover:bg-[#ea6c0a] text-white font-bold px-8 h-14 text-lg shadow-lg shadow-orange-500/30">
+                  {slide.cta}
+                </Button>
+              </Link>
+              <Link href={slide.ctaSecondaryLink}>
+                <Button size="lg" variant="outline" className="border-2 border-white text-white hover:bg-white hover:text-[#0f1f4a] font-bold px-8 h-14 text-lg bg-transparent">
+                  {slide.ctaSecondary}
+                </Button>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button
+        onClick={prev}
+        className="absolute left-4 top-1/2 -translate-y-1/2 z-20 bg-white/20 hover:bg-white/40 text-white rounded-full p-3 transition-all backdrop-blur-sm"
+      >
+        <ChevronLeft className="w-6 h-6" />
+      </button>
+      <button
+        onClick={next}
+        className="absolute right-4 top-1/2 -translate-y-1/2 z-20 bg-white/20 hover:bg-white/40 text-white rounded-full p-3 transition-all backdrop-blur-sm"
+      >
+        <ChevronRight className="w-6 h-6" />
+      </button>
+
+      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex gap-3">
+        {SLIDES.map((_, i) => (
+          <button
+            key={i}
+            onClick={() => goTo(i)}
+            className={`transition-all rounded-full ${i === current ? "w-8 h-3 bg-[#f97316]" : "w-3 h-3 bg-white/50 hover:bg-white/80"}`}
+          />
+        ))}
+      </div>
+
+      <div className="absolute bottom-0 left-0 right-0 h-1 bg-white/10 z-20">
+        <div
+          className="h-full bg-[#f97316] transition-none"
+          style={{
+            width: "100%",
+            animation: "progress 6s linear infinite",
+          }}
+        />
+      </div>
+
+      <style>{`
+        @keyframes progress {
+          from { width: 0%; }
+          to { width: 100%; }
+        }
+      `}</style>
+    </div>
+  );
+}

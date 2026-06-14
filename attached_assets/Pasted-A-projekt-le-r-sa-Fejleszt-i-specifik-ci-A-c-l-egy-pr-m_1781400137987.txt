@@ -1,0 +1,41 @@
+A projekt leírása (Fejlesztői specifikáció)
+A cél egy prémium kategóriás, modern, üzleti megjelenésű szolgáltatói platform létrehozása. Az oldalnak vizuálisan gazdagnak, dinamikus mozgásokkal (motion design) és animációkkal ellátottnak kell lennie.
+1. Arculat és színvilág
+Alapszínek: A Booking.com-hoz hasonló prémium színpaletta.
+Domináns színek: Sötétkék, világoskék, narancssárga és fehér.
+Megjelenés: Elegáns, letisztult, professzionális "business" hangulat.
+2. Fejléc (Header) felépítése és logó
+Bal oldal: A hivatalos logó. Kizárólag letisztult, nagybetűs feliratból áll (ikon nélkül), két szín használatával: SZAKMESTER.
+Közép: Egyedi szlogen, amely elegáns kézírásos betűtípussal jelenik meg: "Ide egy szakmester kell!"
+Jobb oldal: Felhasználói fiók opciók / Belépés gomb.es a social ikonjaink amik facebook, tiktok youtube instagram es egy telefon szam 0630 6547123 
+3. Menürendszer (Navigáció)
+A weboldal főmenüje az alábbi pontokat tartalmazza:
+Főoldal (Startlap)
+Szakmester kereső
+Munkabörze-ez a resz tartalmazza a feltett hirdeteseket a munka borzen feltett reszen
+Tippek és trükkök
+Hirdetés feladása
+Kontakt (Kapcsolat)
+Reklámanyagok biztosítása
+
+4. Animációk és Motion Design
+A weboldal minden szekciójában és aloldalán hangsúlyos szerepet kapnak a mozgó elemek:
+Dinamikus sliderek: Interaktív kép- és tartalomváltók a kiemelt helyeken.
+Szekció-animációk: Gördítésre (scroll) reagáló, finom mozgások a felosztásokban.
+Interaktív elemek: Animált gombok és reszponzív ikonok.
+Interaktív Magyarország térkép: Kellemes, folyamatos mozgásokat és effekteket tartalmazó térképes kereső.
+5. Monetizáció és hirdetési rendszer
+A folyamatos bevételgenerálás érdekében integrált hirdetési felületek szükségesek minden aloldalon:
+Beágyazott hirdetések: Fix és reszponzív bannerek a tartalomba építve.
+"Sétáló" hirdetések (Pop-up / Overlay): Tartalomnézés közben az ablakban finoman megjelenő, úszó/mozgó hirdetési panelek (a passzív bevétel maximalizálására).
+
+A fejlec alatt egy informacios csik amin mi ki tudunk irni uzeneteket es valtoztatni azokat ha kell 200 uzenetet is bele tudunk szerekzteni felhivasokat eredmenyeket statisztikai eredmenyeket stb.
+Alatta egy nagyon dinamikus slider resz ami olyan lehetosegekezt tud hogy vagy video vagy kep rengeteg efektel zoom in zoom out cimek leiras linkak szerkeztese
+ alatta egy szoveg ami megmutatja hoyg egy uj szekcio kezdodik annak a neve szakmester kereso 
+A szekcio ugy nez ki hogy e bal felen a szekcionak van egy pontos magyaorszag terkepe ami teljesen ugy nez ki mint egy terkeo es megyekre van osztva a terkep kek es mikor valaki ramegy kurzorra akkor az a megye besargul . A terkep alatt van egy tablazat ahol a kurzor setaltatasaval megmutatja abban a megyeben hany szakmester talalhato , 
+Ha ra klikkeleunk az oldalra akkor a terkep alatti mezoben megjelenik maga a megye neve es a mesterek szama 
+A jobb felen a szekcioban meg a kivalasztott megye semmi szamokkal es alatta a mezo alatt harom ikon egy haz egy auto meg egy 
+A haz az azt jelenti hogy a kereso hazhoz keres egy mestert olyan szakmakat tartalmaz amivel a hazat lehet javitani epiteni a belso munkakat - egyszoval a hazon valo munkak kategoriajat jelenti
+Az autos ikon pedig az autos kategoriakat pl autoszerelo automosoda , auto villamossagi szerelo , karosszeria  
+ Egy szep haz ikont kell szerkezteni amibol ki lehet venni hogy haz meg egy autos mind a ketto ikon olyan amit elorol lehet latni , 
+Ez azert fontos mert a kovetkezo lepesekben a haz belsejeben elhelyezunk egy kort es abban a mestersegesk ikonjait  irok egy peldat nagy haz ikon benne egy elegge nagyobb kor ami nem fut ki a hazon es benne egy villam - ez azt jelenti hogy haz vilalamosag szerelo vagy is vilannyszerelo kategoria, ha egy haz es abban a korben egy sepro van akor tudjuk hogy haztakarutas menu pont . A kor menuben meg azok a szakmak vagy uzletek tartoznak majd amik nem tartoznak egyik kategoriahoz sem mondok 
