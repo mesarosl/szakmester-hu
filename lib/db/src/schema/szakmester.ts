@@ -28,6 +28,7 @@ export const szakmesterMastersTable = pgTable("szakmester_masters", {
   packageDays: integer("package_days").notNull().default(60),
   packageStart: text("package_start"),
   packageEnd: text("package_end"),
+  zipCode: text("zip_code"),
   latitude: real("latitude"),
   longitude: real("longitude"),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),

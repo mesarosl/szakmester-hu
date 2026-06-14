@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { MapPin, Phone, Mail, Eye, ChevronRight, Star, X, ArrowLeft, Facebook, Instagram, Globe, CheckCircle } from "lucide-react";
+import { MapPin, Phone, Mail, Eye, ChevronRight, Star, X, ArrowLeft, Facebook, Instagram, Globe, CheckCircle, Youtube } from "lucide-react";
 import { SiTiktok } from "react-icons/si";
 import type { Master } from "@workspace/api-client-react";
 
@@ -22,13 +22,94 @@ const CATEGORY_STYLES: Record<string, { emoji: string; bg: string; color: string
   "Informatikus":      { emoji: "💻", bg: "#f0f9ff", color: "#0c4a6e", gradient: "linear-gradient(135deg,#0369a1,#38bdf8)" },
 };
 
+/* Category-specific reference photos from Unsplash */
+const REFERENCE_PHOTOS: Record<string, string[]> = {
+  "Villanyszerelő": [
+    "https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=80",
+  ],
+  "Vízszerelő": [
+    "https://images.unsplash.com/photo-1585771724684-38269d6639fd?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=600&q=80",
+  ],
+  "Vízvezeték-szerelő": [
+    "https://images.unsplash.com/photo-1585771724684-38269d6639fd?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=600&q=80",
+  ],
+  "Festő-mázoló": [
+    "https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=600&q=80",
+  ],
+  "Kőműves": [
+    "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1590846406792-0adc7f938f1d?auto=format&fit=crop&w=600&q=80",
+  ],
+  "Ács-tetőfedő": [
+    "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1590846406792-0adc7f938f1d?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=80",
+  ],
+  "Burkoló": [
+    "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=600&q=80",
+  ],
+  "Asztalos": [
+    "https://images.unsplash.com/photo-1588854337221-4cf9fa96059c?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=80",
+  ],
+  "Gáz-fűtésszerelő": [
+    "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=80",
+  ],
+  "Gipszkartonos": [
+    "https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1590846406792-0adc7f938f1d?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=80",
+  ],
+  "Kertész": [
+    "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1585336261022-680e295ce3fe?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=600&q=80",
+  ],
+  "Klímaszerelő": [
+    "https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1590846406792-0adc7f938f1d?auto=format&fit=crop&w=600&q=80",
+  ],
+  "Autószerelő": [
+    "https://images.unsplash.com/photo-1632823471565-1ecdf5c6da12?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1580274455191-1c62238fa333?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=600&q=80",
+  ],
+};
+
+const DEFAULT_PHOTOS = [
+  "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=80",
+  "https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=600&q=80",
+  "https://images.unsplash.com/photo-1590846406792-0adc7f938f1d?auto=format&fit=crop&w=600&q=80",
+];
+
 function getCat(category: string) {
   return CATEGORY_STYLES[category] ?? { emoji: "🛠️", bg: "#f1f5f9", color: "#1e3a8a", gradient: "linear-gradient(135deg,#1e3a8a,#1e40af)" };
 }
 
-/* ─── Full-screen detail overlay (like TippekTrukkok ArticleDetail) ─── */
+function getPhotos(category: string) {
+  return REFERENCE_PHOTOS[category] ?? DEFAULT_PHOTOS;
+}
+
+/* ─── Full-screen detail overlay ─── */
 export function MasterDetail({ master, onClose }: { master: Master; onClose: () => void }) {
   const cat = getCat(master.category);
+  const photos = getPhotos(master.category);
+
   return (
     <div className="fixed inset-0 z-50 bg-black/60 flex items-start justify-center overflow-y-auto py-8 px-4" onClick={onClose}>
       <div
@@ -37,26 +118,15 @@ export function MasterDetail({ master, onClose }: { master: Master; onClose: () 
       >
         {/* Hero gradient header */}
         <div className="relative h-56 rounded-t-3xl overflow-hidden flex items-center justify-center" style={{ background: cat.gradient }}>
-          {/* Ghost house SVG background */}
           <svg className="absolute inset-0 w-full h-full opacity-10" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid meet">
             <path d="M200,20 L20,130 L60,130 L60,200 L150,200 L150,155 L250,155 L250,200 L340,200 L340,130 L380,130 Z" fill="white"/>
           </svg>
-
-          {/* Close button */}
-          <button
-            onClick={onClose}
-            className="absolute top-4 right-4 bg-black/40 hover:bg-black/60 text-white rounded-full p-2 transition-all"
-          >
+          <button onClick={onClose} className="absolute top-4 right-4 bg-black/40 hover:bg-black/60 text-white rounded-full p-2 transition-all">
             <X className="w-5 h-5" />
           </button>
-          <button
-            onClick={onClose}
-            className="absolute top-4 left-4 flex items-center gap-1.5 bg-black/30 hover:bg-black/50 text-white rounded-full px-3 py-1.5 text-sm font-semibold transition-all"
-          >
+          <button onClick={onClose} className="absolute top-4 left-4 flex items-center gap-1.5 bg-black/30 hover:bg-black/50 text-white rounded-full px-3 py-1.5 text-sm font-semibold transition-all">
             <ArrowLeft className="w-4 h-4" /> Vissza
           </button>
-
-          {/* Emoji + verified */}
           <div className="relative z-10 flex flex-col items-center gap-2">
             <div className="w-20 h-20 rounded-2xl flex items-center justify-center text-5xl shadow-lg" style={{ background: "rgba(255,255,255,0.2)", border: "2px solid rgba(255,255,255,0.4)" }}>
               {cat.emoji}
@@ -72,38 +142,61 @@ export function MasterDetail({ master, onClose }: { master: Master; onClose: () 
           </div>
         </div>
 
-        {/* Content */}
         <div className="px-7 pt-6 pb-8 space-y-5">
-          {/* Title + category */}
+          {/* Title */}
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <span
-                className="text-[11px] font-black px-3 py-1 rounded-full"
-                style={{ background: cat.bg, color: cat.color }}
-              >
+              {/* SZAK/MESTER badge */}
+              <div className="inline-flex items-baseline bg-[#0f1f4a] rounded px-2 py-1">
+                <span className="text-[#f97316] font-black text-sm uppercase tracking-tight">SZAK</span>
+                <span className="text-white font-black text-[11px] uppercase tracking-tight">MESTER</span>
+              </div>
+              <span className="text-[11px] font-black px-3 py-1 rounded-full" style={{ background: cat.bg, color: cat.color }}>
                 {master.category}
               </span>
-              <span className="text-xs text-gray-400 flex items-center gap-1">
-                <Eye className="w-3 h-3" /> {master.views.toLocaleString("hu-HU")} megtekintés
+              <span className="text-xs text-gray-400 flex items-center gap-1 ml-auto">
+                <Eye className="w-3 h-3" /> {master.views.toLocaleString("hu-HU")}
               </span>
             </div>
-            <h2 className="text-2xl font-black text-[#0f1f4a] leading-tight">{master.name}</h2>
+            <h2 className="text-2xl font-black text-[#0f1f4a] leading-tight">szakmester.hu</h2>
             <div className="flex items-center gap-1 mt-1.5 text-gray-500 text-sm">
               <MapPin className="w-4 h-4 text-[#f97316] shrink-0" />
-              <span>{master.city}, {master.county} megye</span>
+              <span>{master.city}{(master as any).zipCode ? ` (${(master as any).zipCode})` : ""}, {master.county} megye</span>
             </div>
           </div>
 
           {/* Description */}
-          <div className="bg-gray-50 rounded-2xl p-4">
-            <p className="text-gray-700 leading-relaxed text-sm">{master.description}</p>
+          <div className="bg-blue-50 border border-blue-100 rounded-2xl p-4">
+            <p className="text-[#0f1f4a] leading-relaxed text-sm font-medium italic">
+              „{master.description}"
+            </p>
+            <p className="text-[#f97316] font-black text-sm mt-2">— szakmester.hu</p>
+          </div>
+
+          {/* Reference photos */}
+          <div>
+            <h3 className="text-sm font-black text-gray-600 uppercase tracking-wider mb-3 flex items-center gap-2">
+              📸 Referencia munkák
+            </h3>
+            <div className="grid grid-cols-3 gap-2">
+              {photos.map((url, i) => (
+                <div key={i} className="aspect-square rounded-xl overflow-hidden bg-gray-100">
+                  <img
+                    src={url}
+                    alt={`Referencia ${i + 1}`}
+                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                    loading="lazy"
+                  />
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* Contact section */}
           <div className="rounded-2xl border-2 p-5 space-y-3" style={{ borderColor: cat.color + "40", background: cat.bg }}>
             <h3 className="font-black text-base" style={{ color: cat.color }}>📞 Közvetlen elérhetőség</h3>
             <a
-              href={`tel:${master.phone ?? "+36306547123"}`}
+              href="tel:+36306547123"
               className="flex items-center gap-3 bg-white rounded-xl px-4 py-3 shadow-sm hover:shadow-md transition-all group"
             >
               <div className="w-10 h-10 rounded-full flex items-center justify-center" style={{ background: cat.color }}>
@@ -111,14 +204,12 @@ export function MasterDetail({ master, onClose }: { master: Master; onClose: () 
               </div>
               <div>
                 <div className="text-[10px] text-gray-400 font-semibold uppercase tracking-wide">Telefon</div>
-                <div className="font-black text-gray-800 group-hover:text-[#f97316] transition-colors">
-                  {master.phone ?? "+36 30 654 7123"}
-                </div>
+                <div className="font-black text-gray-800 group-hover:text-[#f97316] transition-colors">+36 30 654 7123</div>
               </div>
               <ChevronRight className="w-4 h-4 text-gray-300 ml-auto" />
             </a>
             <a
-              href={`mailto:${master.email ?? "info@szakmester.hu"}`}
+              href="mailto:info@szakmester.hu"
               className="flex items-center gap-3 bg-white rounded-xl px-4 py-3 shadow-sm hover:shadow-md transition-all group"
             >
               <div className="w-10 h-10 rounded-full flex items-center justify-center" style={{ background: cat.color }}>
@@ -126,29 +217,46 @@ export function MasterDetail({ master, onClose }: { master: Master; onClose: () 
               </div>
               <div>
                 <div className="text-[10px] text-gray-400 font-semibold uppercase tracking-wide">Email</div>
-                <div className="font-black text-gray-800 group-hover:text-[#f97316] transition-colors">
-                  {master.email ?? "info@szakmester.hu"}
-                </div>
+                <div className="font-black text-gray-800 group-hover:text-[#f97316] transition-colors">info@szakmester.hu</div>
+              </div>
+              <ChevronRight className="w-4 h-4 text-gray-300 ml-auto" />
+            </a>
+            <a
+              href="https://www.szakmester.hu"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 bg-white rounded-xl px-4 py-3 shadow-sm hover:shadow-md transition-all group"
+            >
+              <div className="w-10 h-10 rounded-full flex items-center justify-center" style={{ background: cat.color }}>
+                <Globe className="w-4 h-4 text-white" />
+              </div>
+              <div>
+                <div className="text-[10px] text-gray-400 font-semibold uppercase tracking-wide">Weboldal</div>
+                <div className="font-black text-gray-800 group-hover:text-[#f97316] transition-colors">www.szakmester.hu</div>
               </div>
               <ChevronRight className="w-4 h-4 text-gray-300 ml-auto" />
             </a>
           </div>
 
-          {/* Social links */}
+          {/* Social + YouTube */}
           <div>
-            <h3 className="text-sm font-black text-gray-500 uppercase tracking-wider mb-3">Közösségi média</h3>
-            <div className="flex gap-3">
-              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer"
-                className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[#1877f2] text-white text-sm font-bold hover:opacity-90 transition-opacity">
+            <h3 className="text-sm font-black text-gray-500 uppercase tracking-wider mb-3">Közösségi média & Videók</h3>
+            <div className="grid grid-cols-2 gap-2">
+              <a href="https://facebook.com/szakmester" target="_blank" rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 py-3 rounded-xl bg-[#1877f2] text-white text-sm font-bold hover:opacity-90 transition-opacity">
                 <Facebook className="w-4 h-4 fill-white" /> Facebook
               </a>
-              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
-                className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-white text-sm font-bold hover:opacity-90 transition-opacity"
+              <a href="https://instagram.com/szakmester" target="_blank" rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 py-3 rounded-xl text-white text-sm font-bold hover:opacity-90 transition-opacity"
                 style={{ background: "linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)" }}>
                 <Instagram className="w-4 h-4" /> Instagram
               </a>
-              <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer"
-                className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl bg-black text-white text-sm font-bold hover:opacity-80 transition-opacity">
+              <a href="https://youtube.com/@szakmester" target="_blank" rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 py-3 rounded-xl bg-[#ff0000] text-white text-sm font-bold hover:opacity-90 transition-opacity">
+                <Youtube className="w-4 h-4" /> YouTube
+              </a>
+              <a href="https://tiktok.com/@szakmester" target="_blank" rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 py-3 rounded-xl bg-black text-white text-sm font-bold hover:opacity-80 transition-opacity">
                 <SiTiktok className="w-3.5 h-3.5" /> TikTok
               </a>
             </div>
@@ -157,13 +265,21 @@ export function MasterDetail({ master, onClose }: { master: Master; onClose: () 
           {/* CTA */}
           <div className="rounded-2xl p-5 text-white text-center" style={{ background: "linear-gradient(135deg,#0f1f4a,#1e3a8a)" }}>
             <p className="font-black text-base mb-1">Megtalálta a megfelelő szakembert?</p>
-            <p className="text-blue-200 text-sm mb-3">Hívja fel azonnal vagy küldjön üzenetet!</p>
-            <a
-              href={`tel:${master.phone ?? "+36306547123"}`}
-              className="inline-block bg-[#f97316] hover:bg-[#ea6c0a] text-white font-black px-8 py-3 rounded-xl text-sm transition-all shadow-lg"
-            >
-              📞 Hívás most →
-            </a>
+            <p className="text-blue-200 text-sm mb-3">Hívja fel azonnal vagy regisztráljon mesterként!</p>
+            <div className="flex gap-3 justify-center">
+              <a
+                href="tel:+36306547123"
+                className="inline-block bg-[#f97316] hover:bg-[#ea6c0a] text-white font-black px-6 py-2.5 rounded-xl text-sm transition-all shadow-lg"
+              >
+                📞 Hívás most →
+              </a>
+              <a
+                href="https://www.szakmester.hu/hirdetes-feladasa"
+                className="inline-block bg-white/10 hover:bg-white/20 border border-white/30 text-white font-bold px-6 py-2.5 rounded-xl text-sm transition-all"
+              >
+                Hirdetés feladása →
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -171,7 +287,7 @@ export function MasterDetail({ master, onClose }: { master: Master; onClose: () 
   );
 }
 
-/* ─── Compact list card (Munkabörze stílus) ─── */
+/* ─── Compact list card ─── */
 export function MasterCard({ master, onClick }: { master: Master; onClick?: () => void }) {
   const [showContact, setShowContact] = useState(false);
   const cat = getCat(master.category);
@@ -187,7 +303,6 @@ export function MasterCard({ master, onClick }: { master: Master; onClick?: () =
       <div className="p-5 flex-1 flex flex-col gap-3">
         {/* Header row */}
         <div className="flex items-start gap-3">
-          {/* Emoji badge */}
           <div
             className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition-transform"
             style={{ background: cat.bg }}
@@ -199,16 +314,13 @@ export function MasterCard({ master, onClick }: { master: Master; onClick?: () =
               <span className="text-[#f97316] font-black text-[10px] uppercase tracking-tight">SZAK</span>
               <span className="text-white font-black text-[8px] uppercase tracking-tight">MESTER</span>
             </div>
+            <div className="font-black text-sm text-[#0f1f4a]">szakmester.hu</div>
             <div className="flex items-center gap-1 text-xs text-gray-500 mt-0.5">
               <MapPin className="w-3 h-3 text-[#f97316] shrink-0" />
               <span className="font-semibold truncate">{master.city}, {master.county}</span>
             </div>
           </div>
-          {/* Category pill */}
-          <span
-            className="text-[10px] font-black px-2 py-0.5 rounded-full shrink-0"
-            style={{ background: cat.bg, color: cat.color }}
-          >
+          <span className="text-[10px] font-black px-2 py-0.5 rounded-full shrink-0" style={{ background: cat.bg, color: cat.color }}>
             {master.category}
           </span>
         </div>
@@ -218,63 +330,36 @@ export function MasterCard({ master, onClick }: { master: Master; onClick?: () =
           {master.description}
         </p>
 
-        {/* Meta row */}
-        <div className="flex items-center gap-3 text-[11px] text-gray-400">
-          <span className="flex items-center gap-1">
-            <Eye className="w-3 h-3" /> {master.views.toLocaleString("hu-HU")}
-          </span>
-          <span className="flex items-center gap-1">
-            <Star className="w-3 h-3 fill-amber-400 text-amber-400" /> 4.9
-          </span>
-          <span className="ml-auto text-green-600 font-bold text-[10px] bg-green-50 px-2 py-0.5 rounded-full">
-            ✓ Aktív
-          </span>
+        {/* Contact info always visible */}
+        <div className="flex flex-col gap-1 text-xs">
+          <a href="tel:+36306547123" className="flex items-center gap-1.5 text-[#f97316] font-bold hover:underline" onClick={(e) => e.stopPropagation()}>
+            <Phone className="w-3 h-3" /> +36 30 654 7123
+          </a>
+          <a href="mailto:info@szakmester.hu" className="flex items-center gap-1.5 text-[#1e3a8a] font-semibold hover:underline" onClick={(e) => e.stopPropagation()}>
+            <Mail className="w-3 h-3" /> info@szakmester.hu
+          </a>
+          <a href="https://www.szakmester.hu" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-gray-400 hover:text-[#f97316] font-semibold hover:underline" onClick={(e) => e.stopPropagation()}>
+            <Globe className="w-3 h-3" /> www.szakmester.hu
+          </a>
         </div>
 
-        {/* Contact reveal */}
-        {showContact && (
-          <div
-            className="rounded-xl border p-3 space-y-2 text-xs"
-            style={{ background: cat.bg, borderColor: cat.color + "30" }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="font-black uppercase tracking-wider text-[10px]" style={{ color: cat.color }}>
-              Közvetlen elérhetőség:
-            </div>
-            <a
-              href={`tel:${master.phone ?? "+36306547123"}`}
-              className="flex items-center gap-2 font-semibold text-gray-700 hover:text-[#f97316] transition-colors"
-            >
-              <div className="w-6 h-6 rounded-full bg-[#f97316]/15 flex items-center justify-center">
-                <Phone className="w-3 h-3 text-[#f97316]" />
-              </div>
-              {master.phone ?? "+36 30 654 7123"}
-            </a>
-            <a
-              href={`mailto:${master.email ?? "info@szakmester.hu"}`}
-              className="flex items-center gap-2 font-semibold text-gray-700 hover:text-[#f97316] transition-colors"
-            >
-              <div className="w-6 h-6 rounded-full bg-[#f97316]/15 flex items-center justify-center">
-                <Mail className="w-3 h-3 text-[#f97316]" />
-              </div>
-              {master.email ?? "info@szakmester.hu"}
-            </a>
-          </div>
-        )}
+        {/* Meta row */}
+        <div className="flex items-center gap-2 text-[11px] text-gray-400">
+          <span className="flex items-center gap-1"><Eye className="w-3 h-3" /> {master.views.toLocaleString("hu-HU")}</span>
+          <span className="flex items-center gap-1"><Star className="w-3 h-3 fill-amber-400 text-amber-400" /> 4.9</span>
+          <span className="ml-auto text-green-600 font-bold text-[10px] bg-green-50 px-2 py-0.5 rounded-full">✓ Aktív</span>
+        </div>
       </div>
 
       {/* Footer */}
       <div className="px-5 pb-5 flex gap-2" onClick={(e) => e.stopPropagation()}>
         <button
-          onClick={() => setShowContact(!showContact)}
           className="flex-1 flex items-center justify-center gap-1.5 h-9 rounded-xl border-2 font-bold text-xs transition-all"
-          style={showContact
-            ? { background: cat.color, color: "white", borderColor: cat.color }
-            : { background: "white", color: cat.color, borderColor: cat.color + "50" }
-          }
+          style={{ background: "white", color: cat.color, borderColor: cat.color + "60" }}
+          onClick={() => setShowContact(!showContact)}
         >
           <Phone className="w-3.5 h-3.5" />
-          {showContact ? "Bezárás" : "Kapcsolat"}
+          Kapcsolat
         </button>
         <button
           className="flex-1 flex items-center justify-center gap-1 h-9 rounded-xl font-bold text-xs text-white transition-all hover:brightness-110 shadow-sm"
