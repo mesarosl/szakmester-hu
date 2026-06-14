@@ -300,10 +300,11 @@ export function MunkatKeresok() {
                   <div className="h-1.5 bg-gradient-to-r from-[#0f1f4a] to-[#1e3a8a]" />
 
                   <div className="p-4 flex flex-col flex-1 gap-3">
-                    {/* Location row */}
+                    {/* Logo + location row */}
                     <div className="flex items-center gap-2">
-                      <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#1e3a8a] to-[#0f1f4a] flex items-center justify-center text-base shrink-0">
-                        {emoji}
+                      <div className="shrink-0 bg-[#0f1f4a] rounded-lg px-2 py-1 flex flex-col items-center leading-none border border-[#1e3a8a]">
+                        <span className="text-[#f97316] font-black text-[11px] tracking-tight uppercase">SZAK</span>
+                        <span className="text-white font-black text-[9px] tracking-tight uppercase">MESTER</span>
                       </div>
                       <div className="min-w-0">
                         <div className="flex items-center gap-1 text-xs font-bold text-gray-700 truncate">
