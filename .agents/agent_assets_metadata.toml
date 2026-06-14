@@ -1362,6 +1362,36 @@ uri = "file://artifacts/palacsinta-mobile/assets/images/adaptive-icon.png"
 type = "image"
 title = "generated_image"
 
+[[generated]]
+id = "IKmVQh9iso25LDBl5e8zq"
+uri = "file://artifacts/szakmester/public/images/hero-1.png"
+type = "image"
+title = "Hungarian tradesman electrician at work"
+
+[[generated]]
+id = "qpfMgKK0S2BysxP-QkFdu"
+uri = "file://artifacts/szakmester/public/images/hero-2.png"
+type = "image"
+title = "Hungarian tradesman plumber at work"
+
+[[generated]]
+id = "uOoedfhF5tiEp2iyxviga"
+uri = "file://artifacts/szakmester/public/images/hero-3.png"
+type = "image"
+title = "Hungarian tradesman carpenter at work"
+
+[[generated]]
+id = "JPp9NeslGuCc-Prh7p0gt"
+uri = "file://artifacts/szakmester/public/images/contact-1.png"
+type = "image"
+title = "Hungarian craftsman contact page banner 1"
+
+[[generated]]
+id = "koeCBo5XOhDviUvRqWoRY"
+uri = "file://artifacts/szakmester/public/images/contact-2.png"
+type = "image"
+title = "Hungarian craftsman contact page banner 2"
+
 [[outputs]]
 id = "ZphrtlTtMIWmmGKOdHA86"
 uri = "file://fagylalt-fagyi-com.zip"

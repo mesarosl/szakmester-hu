@@ -5,6 +5,92 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
+export interface Master {
+  id: number;
+  name: string;
+  category: string;
+  city: string;
+  county: string;
+  /** @nullable */
+  phone?: string | null;
+  /** @nullable */
+  email?: string | null;
+  description: string;
+  /** @nullable */
+  image?: string | null;
+  views: number;
+  packageDays: number;
+  /** @nullable */
+  packageStart?: string | null;
+  /** @nullable */
+  packageEnd?: string | null;
+  /** @nullable */
+  latitude?: number | null;
+  /** @nullable */
+  longitude?: number | null;
+  createdAt?: string;
+}
+
+export interface Category {
+  id: number;
+  name: string;
+  slug: string;
+  icon: string;
+}
+
+export interface Job {
+  id: number;
+  title: string;
+  description: string;
+  category: string;
+  city: string;
+  county: string;
+  /** @nullable */
+  latitude?: number | null;
+  /** @nullable */
+  longitude?: number | null;
+  startDate: string;
+  deadline: string;
+  posterName: string;
+  /** @nullable */
+  phone?: string | null;
+  /** @nullable */
+  email?: string | null;
+  images: string[];
+  isPublic: boolean;
+  createdAt: string;
+}
+
+export interface JobInput {
+  title: string;
+  description: string;
+  category: string;
+  city: string;
+  county: string;
+  latitude?: number;
+  longitude?: number;
+  startDate: string;
+  deadline: string;
+  posterName: string;
+  phone?: string;
+  email?: string;
+}
+
+export interface InsuranceLeadInput {
+  name: string;
+  phone: string;
+  email?: string;
+  insuranceType?: string;
+}
+
+export interface SzakmesterStats {
+  totalMasters: number;
+  totalJobs: number;
+  totalViews: number;
+  totalCategories: number;
+  totalCities: number;
+}
+
 export interface HealthStatus {
   status: string;
 }
@@ -50,5 +136,28 @@ export interface Store {
 export type ListRecipesParams = {
 search?: string;
 category?: string;
+};
+
+export type ListMastersParams = {
+category?: string;
+city?: string;
+county?: string;
+search?: string;
+};
+
+export type RecordMasterView200 = {
+  views: number;
+};
+
+export type ListJobsParams = {
+category?: string;
+city?: string;
+lat?: number;
+lng?: number;
+radiusKm?: number;
+};
+
+export type CreateInsuranceLead201 = {
+  success: boolean;
 };
 

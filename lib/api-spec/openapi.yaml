@@ -14,6 +14,12 @@ tags:
     description: Recipe operations
   - name: stores
     description: Store operations
+  - name: szakmester-masters
+    description: Szakmester master operations
+  - name: szakmester-jobs
+    description: Szakmester job board operations
+  - name: szakmester-misc
+    description: Szakmester misc operations
 paths:
   /healthz:
     get:
@@ -87,8 +93,281 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/Store"
+  /szakmester/masters:
+    get:
+      operationId: listMasters
+      tags: [szakmester-masters]
+      summary: List masters with optional filters
+      parameters:
+        - name: category
+          in: query
+          required: false
+          schema: { type: string }
+        - name: city
+          in: query
+          required: false
+          schema: { type: string }
+        - name: county
+          in: query
+          required: false
+          schema: { type: string }
+        - name: search
+          in: query
+          required: false
+          schema: { type: string }
+      responses:
+        "200":
+          description: List of masters
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Master" }
+  /szakmester/masters/top:
+    get:
+      operationId: listTopMasters
+      tags: [szakmester-masters]
+      summary: Top 6 masters by view count
+      responses:
+        "200":
+          description: Top masters
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Master" }
+  /szakmester/masters/{id}:
+    get:
+      operationId: getMaster
+      tags: [szakmester-masters]
+      summary: Get master by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Master detail
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Master" }
+        "404":
+          description: Not found
+  /szakmester/masters/{id}/view:
+    post:
+      operationId: recordMasterView
+      tags: [szakmester-masters]
+      summary: Record a profile view
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: View recorded
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  views: { type: integer }
+                required: [views]
+  /szakmester/categories:
+    get:
+      operationId: listCategories
+      tags: [szakmester-misc]
+      summary: List master categories
+      responses:
+        "200":
+          description: Categories list
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Category" }
+  /szakmester/jobs:
+    get:
+      operationId: listJobs
+      tags: [szakmester-jobs]
+      summary: List job postings
+      parameters:
+        - name: category
+          in: query
+          required: false
+          schema: { type: string }
+        - name: city
+          in: query
+          required: false
+          schema: { type: string }
+        - name: lat
+          in: query
+          required: false
+          schema: { type: number }
+        - name: lng
+          in: query
+          required: false
+          schema: { type: number }
+        - name: radiusKm
+          in: query
+          required: false
+          schema: { type: number }
+      responses:
+        "200":
+          description: List of jobs
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Job" }
+    post:
+      operationId: createJob
+      tags: [szakmester-jobs]
+      summary: Post a new job
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/JobInput" }
+      responses:
+        "201":
+          description: Job created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Job" }
+  /szakmester/jobs/{id}:
+    get:
+      operationId: getJob
+      tags: [szakmester-jobs]
+      summary: Get job by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Job detail
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Job" }
+        "404":
+          description: Not found
+  /szakmester/insurance-leads:
+    post:
+      operationId: createInsuranceLead
+      tags: [szakmester-misc]
+      summary: Submit insurance callback request
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/InsuranceLeadInput" }
+      responses:
+        "201":
+          description: Lead submitted
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean }
+                required: [success]
+  /szakmester/stats:
+    get:
+      operationId: getSzakmesterStats
+      tags: [szakmester-misc]
+      summary: Site statistics
+      responses:
+        "200":
+          description: Stats
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/SzakmesterStats" }
 components:
   schemas:
+    Master:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        category: { type: string }
+        city: { type: string }
+        county: { type: string }
+        phone: { type: ["string", "null"] }
+        email: { type: ["string", "null"] }
+        description: { type: string }
+        image: { type: ["string", "null"] }
+        views: { type: integer }
+        packageDays: { type: integer }
+        packageStart: { type: ["string", "null"] }
+        packageEnd: { type: ["string", "null"] }
+        latitude: { type: ["number", "null"] }
+        longitude: { type: ["number", "null"] }
+        createdAt: { type: string }
+      required: [id, name, category, city, county, description, views, packageDays]
+    Category:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        slug: { type: string }
+        icon: { type: string }
+      required: [id, name, slug, icon]
+    Job:
+      type: object
+      properties:
+        id: { type: integer }
+        title: { type: string }
+        description: { type: string }
+        category: { type: string }
+        city: { type: string }
+        county: { type: string }
+        latitude: { type: ["number", "null"] }
+        longitude: { type: ["number", "null"] }
+        startDate: { type: string }
+        deadline: { type: string }
+        posterName: { type: string }
+        phone: { type: ["string", "null"] }
+        email: { type: ["string", "null"] }
+        images: { type: array, items: { type: string } }
+        isPublic: { type: boolean }
+        createdAt: { type: string }
+      required: [id, title, description, category, city, county, startDate, deadline, posterName, images, isPublic, createdAt]
+    JobInput:
+      type: object
+      properties:
+        title: { type: string }
+        description: { type: string }
+        category: { type: string }
+        city: { type: string }
+        county: { type: string }
+        latitude: { type: number }
+        longitude: { type: number }
+        startDate: { type: string }
+        deadline: { type: string }
+        posterName: { type: string }
+        phone: { type: string }
+        email: { type: string }
+      required: [title, description, category, city, county, startDate, deadline, posterName]
+    InsuranceLeadInput:
+      type: object
+      properties:
+        name: { type: string }
+        phone: { type: string }
+        email: { type: string }
+        insuranceType: { type: string }
+      required: [name, phone]
+    SzakmesterStats:
+      type: object
+      properties:
+        totalMasters: { type: integer }
+        totalJobs: { type: integer }
+        totalViews: { type: integer }
+        totalCategories: { type: integer }
+        totalCities: { type: integer }
+      required: [totalMasters, totalJobs, totalViews, totalCategories, totalCities]
     HealthStatus:
       type: object
       properties:

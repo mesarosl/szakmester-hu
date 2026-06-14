@@ -6,6 +6,7 @@ import { resolve, dirname } from "path";
 import { fileURLToPath } from "url";
 import router from "./routes/index.js";
 import palacsintaRouter from "./routes/palacsinta.js";
+import szakmesterRouter from "./routes/szakmester.js";
 import { logger } from "./lib/logger.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -48,5 +49,6 @@ app.use("/api/uploads", express.static(resolve(__dirname, "../../uploads")));
 app.use("/palacsinta-api/uploads", express.static(resolve(__dirname, "../../uploads/palacsinta")));
 app.use("/api", router);
 app.use("/palacsinta-api", palacsintaRouter);
+app.use("/api/szakmester", szakmesterRouter);
 
 export default app;

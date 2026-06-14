@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/szakmester/"
+title = "szakmester.hu"
+version = "1.0.0"
+id = "artifacts/szakmester"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/szakmester/" ]
+localPort = 22750
+
+[services.development]
+run = "pnpm --filter @workspace/szakmester run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/szakmester", "run", "build" ]
+publicDir = "artifacts/szakmester/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22750"
+BASE_PATH = "/szakmester/"

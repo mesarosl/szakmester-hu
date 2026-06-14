@@ -6,24 +6,38 @@
  * OpenAPI spec version: 0.1.0
  */
 import {
+  useMutation,
   useQuery
 } from '@tanstack/react-query';
 import type {
+  MutationFunction,
   QueryFunction,
   QueryKey,
+  UseMutationOptions,
+  UseMutationResult,
   UseQueryOptions,
   UseQueryResult
 } from '@tanstack/react-query';
 
 import type {
+  Category,
+  CreateInsuranceLead201,
   HealthStatus,
+  InsuranceLeadInput,
+  Job,
+  JobInput,
+  ListJobsParams,
+  ListMastersParams,
   ListRecipesParams,
+  Master,
   Recipe,
-  Store
+  RecordMasterView200,
+  Store,
+  SzakmesterStats
 } from './api.schemas';
 
 import { customFetch } from '../custom-fetch';
-import type { ErrorType } from '../custom-fetch';
+import type { ErrorType , BodyType } from '../custom-fetch';
 
 type AwaitedInput<T> = PromiseLike<T> | T;
 
@@ -338,6 +352,771 @@ export function useListStores<TData = Awaited<ReturnType<typeof listStores>>, TE
  ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
 
   const queryOptions = getListStoresQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getListMastersUrl = (params?: ListMastersParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : value.toString())
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/szakmester/masters?${stringifiedParams}` : `/api/szakmester/masters`
+}
+
+/**
+ * @summary List masters with optional filters
+ */
+export const listMasters = async (params?: ListMastersParams, options?: RequestInit): Promise<Master[]> => {
+
+  return customFetch<Master[]>(getListMastersUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListMastersQueryKey = (params?: ListMastersParams,) => {
+    return [
+    `/api/szakmester/masters`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListMastersQueryOptions = <TData = Awaited<ReturnType<typeof listMasters>>, TError = ErrorType<unknown>>(params?: ListMastersParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listMasters>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListMastersQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listMasters>>> = ({ signal }) => listMasters(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listMasters>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListMastersQueryResult = NonNullable<Awaited<ReturnType<typeof listMasters>>>
+export type ListMastersQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary List masters with optional filters
+ */
+
+export function useListMasters<TData = Awaited<ReturnType<typeof listMasters>>, TError = ErrorType<unknown>>(
+ params?: ListMastersParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listMasters>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListMastersQueryOptions(params,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getListTopMastersUrl = () => {
+
+
+
+
+  return `/api/szakmester/masters/top`
+}
+
+/**
+ * @summary Top 6 masters by view count
+ */
+export const listTopMasters = async ( options?: RequestInit): Promise<Master[]> => {
+
+  return customFetch<Master[]>(getListTopMastersUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListTopMastersQueryKey = () => {
+    return [
+    `/api/szakmester/masters/top`
+    ] as const;
+    }
+
+
+export const getListTopMastersQueryOptions = <TData = Awaited<ReturnType<typeof listTopMasters>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listTopMasters>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListTopMastersQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listTopMasters>>> = ({ signal }) => listTopMasters({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listTopMasters>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListTopMastersQueryResult = NonNullable<Awaited<ReturnType<typeof listTopMasters>>>
+export type ListTopMastersQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary Top 6 masters by view count
+ */
+
+export function useListTopMasters<TData = Awaited<ReturnType<typeof listTopMasters>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listTopMasters>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListTopMastersQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getGetMasterUrl = (id: number,) => {
+
+
+
+
+  return `/api/szakmester/masters/${id}`
+}
+
+/**
+ * @summary Get master by ID
+ */
+export const getMaster = async (id: number, options?: RequestInit): Promise<Master> => {
+
+  return customFetch<Master>(getGetMasterUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetMasterQueryKey = (id: number,) => {
+    return [
+    `/api/szakmester/masters/${id}`
+    ] as const;
+    }
+
+
+export const getGetMasterQueryOptions = <TData = Awaited<ReturnType<typeof getMaster>>, TError = ErrorType<void>>(id: number, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getMaster>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetMasterQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getMaster>>> = ({ signal }) => getMaster(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: !!(id), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getMaster>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetMasterQueryResult = NonNullable<Awaited<ReturnType<typeof getMaster>>>
+export type GetMasterQueryError = ErrorType<void>
+
+
+/**
+ * @summary Get master by ID
+ */
+
+export function useGetMaster<TData = Awaited<ReturnType<typeof getMaster>>, TError = ErrorType<void>>(
+ id: number, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getMaster>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetMasterQueryOptions(id,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getRecordMasterViewUrl = (id: number,) => {
+
+
+
+
+  return `/api/szakmester/masters/${id}/view`
+}
+
+/**
+ * @summary Record a profile view
+ */
+export const recordMasterView = async (id: number, options?: RequestInit): Promise<RecordMasterView200> => {
+
+  return customFetch<RecordMasterView200>(getRecordMasterViewUrl(id),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+export const getRecordMasterViewMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof recordMasterView>>, TError,{id: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof recordMasterView>>, TError,{id: number}, TContext> => {
+
+const mutationKey = ['recordMasterView'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof recordMasterView>>, {id: number}> = (props) => {
+          const {id} = props ?? {};
+
+          return  recordMasterView(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RecordMasterViewMutationResult = NonNullable<Awaited<ReturnType<typeof recordMasterView>>>
+
+    export type RecordMasterViewMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Record a profile view
+ */
+export const useRecordMasterView = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof recordMasterView>>, TError,{id: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof recordMasterView>>,
+        TError,
+        {id: number},
+        TContext
+      > => {
+      return useMutation(getRecordMasterViewMutationOptions(options));
+    }
+
+export const getListCategoriesUrl = () => {
+
+
+
+
+  return `/api/szakmester/categories`
+}
+
+/**
+ * @summary List master categories
+ */
+export const listCategories = async ( options?: RequestInit): Promise<Category[]> => {
+
+  return customFetch<Category[]>(getListCategoriesUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListCategoriesQueryKey = () => {
+    return [
+    `/api/szakmester/categories`
+    ] as const;
+    }
+
+
+export const getListCategoriesQueryOptions = <TData = Awaited<ReturnType<typeof listCategories>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listCategories>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListCategoriesQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listCategories>>> = ({ signal }) => listCategories({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listCategories>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListCategoriesQueryResult = NonNullable<Awaited<ReturnType<typeof listCategories>>>
+export type ListCategoriesQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary List master categories
+ */
+
+export function useListCategories<TData = Awaited<ReturnType<typeof listCategories>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listCategories>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListCategoriesQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getListJobsUrl = (params?: ListJobsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : value.toString())
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/szakmester/jobs?${stringifiedParams}` : `/api/szakmester/jobs`
+}
+
+/**
+ * @summary List job postings
+ */
+export const listJobs = async (params?: ListJobsParams, options?: RequestInit): Promise<Job[]> => {
+
+  return customFetch<Job[]>(getListJobsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListJobsQueryKey = (params?: ListJobsParams,) => {
+    return [
+    `/api/szakmester/jobs`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListJobsQueryOptions = <TData = Awaited<ReturnType<typeof listJobs>>, TError = ErrorType<unknown>>(params?: ListJobsParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listJobs>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListJobsQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listJobs>>> = ({ signal }) => listJobs(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listJobs>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListJobsQueryResult = NonNullable<Awaited<ReturnType<typeof listJobs>>>
+export type ListJobsQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary List job postings
+ */
+
+export function useListJobs<TData = Awaited<ReturnType<typeof listJobs>>, TError = ErrorType<unknown>>(
+ params?: ListJobsParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listJobs>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListJobsQueryOptions(params,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getCreateJobUrl = () => {
+
+
+
+
+  return `/api/szakmester/jobs`
+}
+
+/**
+ * @summary Post a new job
+ */
+export const createJob = async (jobInput: JobInput, options?: RequestInit): Promise<Job> => {
+
+  return customFetch<Job>(getCreateJobUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      jobInput,)
+  }
+);}
+
+
+
+
+export const getCreateJobMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createJob>>, TError,{data: BodyType<JobInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createJob>>, TError,{data: BodyType<JobInput>}, TContext> => {
+
+const mutationKey = ['createJob'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createJob>>, {data: BodyType<JobInput>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  createJob(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateJobMutationResult = NonNullable<Awaited<ReturnType<typeof createJob>>>
+    export type CreateJobMutationBody = BodyType<JobInput>
+    export type CreateJobMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Post a new job
+ */
+export const useCreateJob = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createJob>>, TError,{data: BodyType<JobInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof createJob>>,
+        TError,
+        {data: BodyType<JobInput>},
+        TContext
+      > => {
+      return useMutation(getCreateJobMutationOptions(options));
+    }
+
+export const getGetJobUrl = (id: number,) => {
+
+
+
+
+  return `/api/szakmester/jobs/${id}`
+}
+
+/**
+ * @summary Get job by ID
+ */
+export const getJob = async (id: number, options?: RequestInit): Promise<Job> => {
+
+  return customFetch<Job>(getGetJobUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetJobQueryKey = (id: number,) => {
+    return [
+    `/api/szakmester/jobs/${id}`
+    ] as const;
+    }
+
+
+export const getGetJobQueryOptions = <TData = Awaited<ReturnType<typeof getJob>>, TError = ErrorType<void>>(id: number, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getJob>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetJobQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getJob>>> = ({ signal }) => getJob(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: !!(id), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getJob>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetJobQueryResult = NonNullable<Awaited<ReturnType<typeof getJob>>>
+export type GetJobQueryError = ErrorType<void>
+
+
+/**
+ * @summary Get job by ID
+ */
+
+export function useGetJob<TData = Awaited<ReturnType<typeof getJob>>, TError = ErrorType<void>>(
+ id: number, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getJob>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetJobQueryOptions(id,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getCreateInsuranceLeadUrl = () => {
+
+
+
+
+  return `/api/szakmester/insurance-leads`
+}
+
+/**
+ * @summary Submit insurance callback request
+ */
+export const createInsuranceLead = async (insuranceLeadInput: InsuranceLeadInput, options?: RequestInit): Promise<CreateInsuranceLead201> => {
+
+  return customFetch<CreateInsuranceLead201>(getCreateInsuranceLeadUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      insuranceLeadInput,)
+  }
+);}
+
+
+
+
+export const getCreateInsuranceLeadMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createInsuranceLead>>, TError,{data: BodyType<InsuranceLeadInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createInsuranceLead>>, TError,{data: BodyType<InsuranceLeadInput>}, TContext> => {
+
+const mutationKey = ['createInsuranceLead'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createInsuranceLead>>, {data: BodyType<InsuranceLeadInput>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  createInsuranceLead(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateInsuranceLeadMutationResult = NonNullable<Awaited<ReturnType<typeof createInsuranceLead>>>
+    export type CreateInsuranceLeadMutationBody = BodyType<InsuranceLeadInput>
+    export type CreateInsuranceLeadMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Submit insurance callback request
+ */
+export const useCreateInsuranceLead = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createInsuranceLead>>, TError,{data: BodyType<InsuranceLeadInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof createInsuranceLead>>,
+        TError,
+        {data: BodyType<InsuranceLeadInput>},
+        TContext
+      > => {
+      return useMutation(getCreateInsuranceLeadMutationOptions(options));
+    }
+
+export const getGetSzakmesterStatsUrl = () => {
+
+
+
+
+  return `/api/szakmester/stats`
+}
+
+/**
+ * @summary Site statistics
+ */
+export const getSzakmesterStats = async ( options?: RequestInit): Promise<SzakmesterStats> => {
+
+  return customFetch<SzakmesterStats>(getGetSzakmesterStatsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetSzakmesterStatsQueryKey = () => {
+    return [
+    `/api/szakmester/stats`
+    ] as const;
+    }
+
+
+export const getGetSzakmesterStatsQueryOptions = <TData = Awaited<ReturnType<typeof getSzakmesterStats>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getSzakmesterStats>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetSzakmesterStatsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getSzakmesterStats>>> = ({ signal }) => getSzakmesterStats({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getSzakmesterStats>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetSzakmesterStatsQueryResult = NonNullable<Awaited<ReturnType<typeof getSzakmesterStats>>>
+export type GetSzakmesterStatsQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary Site statistics
+ */
+
+export function useGetSzakmesterStats<TData = Awaited<ReturnType<typeof getSzakmesterStats>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getSzakmesterStats>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetSzakmesterStatsQueryOptions(options)
 
   const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
 

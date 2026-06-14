@@ -95,3 +95,210 @@ export const ListStoresResponseItem = zod.object({
 export const ListStoresResponse = zod.array(ListStoresResponseItem)
 
 
+/**
+ * @summary List masters with optional filters
+ */
+export const ListMastersQueryParams = zod.object({
+  "category": zod.coerce.string().optional(),
+  "city": zod.coerce.string().optional(),
+  "county": zod.coerce.string().optional(),
+  "search": zod.coerce.string().optional()
+})
+
+export const ListMastersResponseItem = zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "category": zod.string(),
+  "city": zod.string(),
+  "county": zod.string(),
+  "phone": zod.string().nullish(),
+  "email": zod.string().nullish(),
+  "description": zod.string(),
+  "image": zod.string().nullish(),
+  "views": zod.number(),
+  "packageDays": zod.number(),
+  "packageStart": zod.string().nullish(),
+  "packageEnd": zod.string().nullish(),
+  "latitude": zod.number().nullish(),
+  "longitude": zod.number().nullish(),
+  "createdAt": zod.string().optional()
+})
+export const ListMastersResponse = zod.array(ListMastersResponseItem)
+
+
+/**
+ * @summary Top 6 masters by view count
+ */
+export const ListTopMastersResponseItem = zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "category": zod.string(),
+  "city": zod.string(),
+  "county": zod.string(),
+  "phone": zod.string().nullish(),
+  "email": zod.string().nullish(),
+  "description": zod.string(),
+  "image": zod.string().nullish(),
+  "views": zod.number(),
+  "packageDays": zod.number(),
+  "packageStart": zod.string().nullish(),
+  "packageEnd": zod.string().nullish(),
+  "latitude": zod.number().nullish(),
+  "longitude": zod.number().nullish(),
+  "createdAt": zod.string().optional()
+})
+export const ListTopMastersResponse = zod.array(ListTopMastersResponseItem)
+
+
+/**
+ * @summary Get master by ID
+ */
+export const GetMasterParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const GetMasterResponse = zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "category": zod.string(),
+  "city": zod.string(),
+  "county": zod.string(),
+  "phone": zod.string().nullish(),
+  "email": zod.string().nullish(),
+  "description": zod.string(),
+  "image": zod.string().nullish(),
+  "views": zod.number(),
+  "packageDays": zod.number(),
+  "packageStart": zod.string().nullish(),
+  "packageEnd": zod.string().nullish(),
+  "latitude": zod.number().nullish(),
+  "longitude": zod.number().nullish(),
+  "createdAt": zod.string().optional()
+})
+
+
+/**
+ * @summary Record a profile view
+ */
+export const RecordMasterViewParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const RecordMasterViewResponse = zod.object({
+  "views": zod.number()
+})
+
+
+/**
+ * @summary List master categories
+ */
+export const ListCategoriesResponseItem = zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "slug": zod.string(),
+  "icon": zod.string()
+})
+export const ListCategoriesResponse = zod.array(ListCategoriesResponseItem)
+
+
+/**
+ * @summary List job postings
+ */
+export const ListJobsQueryParams = zod.object({
+  "category": zod.coerce.string().optional(),
+  "city": zod.coerce.string().optional(),
+  "lat": zod.coerce.number().optional(),
+  "lng": zod.coerce.number().optional(),
+  "radiusKm": zod.coerce.number().optional()
+})
+
+export const ListJobsResponseItem = zod.object({
+  "id": zod.number(),
+  "title": zod.string(),
+  "description": zod.string(),
+  "category": zod.string(),
+  "city": zod.string(),
+  "county": zod.string(),
+  "latitude": zod.number().nullish(),
+  "longitude": zod.number().nullish(),
+  "startDate": zod.string(),
+  "deadline": zod.string(),
+  "posterName": zod.string(),
+  "phone": zod.string().nullish(),
+  "email": zod.string().nullish(),
+  "images": zod.array(zod.string()),
+  "isPublic": zod.boolean(),
+  "createdAt": zod.string()
+})
+export const ListJobsResponse = zod.array(ListJobsResponseItem)
+
+
+/**
+ * @summary Post a new job
+ */
+export const CreateJobBody = zod.object({
+  "title": zod.string(),
+  "description": zod.string(),
+  "category": zod.string(),
+  "city": zod.string(),
+  "county": zod.string(),
+  "latitude": zod.number().optional(),
+  "longitude": zod.number().optional(),
+  "startDate": zod.string(),
+  "deadline": zod.string(),
+  "posterName": zod.string(),
+  "phone": zod.string().optional(),
+  "email": zod.string().optional()
+})
+
+
+/**
+ * @summary Get job by ID
+ */
+export const GetJobParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const GetJobResponse = zod.object({
+  "id": zod.number(),
+  "title": zod.string(),
+  "description": zod.string(),
+  "category": zod.string(),
+  "city": zod.string(),
+  "county": zod.string(),
+  "latitude": zod.number().nullish(),
+  "longitude": zod.number().nullish(),
+  "startDate": zod.string(),
+  "deadline": zod.string(),
+  "posterName": zod.string(),
+  "phone": zod.string().nullish(),
+  "email": zod.string().nullish(),
+  "images": zod.array(zod.string()),
+  "isPublic": zod.boolean(),
+  "createdAt": zod.string()
+})
+
+
+/**
+ * @summary Submit insurance callback request
+ */
+export const CreateInsuranceLeadBody = zod.object({
+  "name": zod.string(),
+  "phone": zod.string(),
+  "email": zod.string().optional(),
+  "insuranceType": zod.string().optional()
+})
+
+
+/**
+ * @summary Site statistics
+ */
+export const GetSzakmesterStatsResponse = zod.object({
+  "totalMasters": zod.number(),
+  "totalJobs": zod.number(),
+  "totalViews": zod.number(),
+  "totalCategories": zod.number(),
+  "totalCities": zod.number()
+})
+
+

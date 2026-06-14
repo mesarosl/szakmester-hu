@@ -1,0 +1,203 @@
+import { Router } from "express";
+import { db } from "@workspace/db";
+import {
+  szakmesterMastersTable,
+  szakmesterCategoriesTable,
+  szakmesterJobsTable,
+  szakmesterInsuranceLeadsTable,
+} from "@workspace/db";
+import { eq, desc, ilike, or, and, sql } from "drizzle-orm";
+import {
+  ListMastersQueryParams,
+  GetMasterParams,
+  RecordMasterViewParams,
+  ListJobsQueryParams,
+  CreateJobBody,
+  GetJobParams,
+  CreateInsuranceLeadBody,
+} from "@workspace/api-zod";
+
+const router = Router();
+
+router.get("/masters", async (req, res) => {
+  const parsed = ListMastersQueryParams.safeParse(req.query);
+  if (!parsed.success) {
+    res.status(400).json({ error: "Invalid query params" });
+    return;
+  }
+  const { category, city, county, search } = parsed.data;
+
+  const filters = [];
+  if (category) filters.push(ilike(szakmesterMastersTable.category, `%${category}%`));
+  if (city) filters.push(ilike(szakmesterMastersTable.city, `%${city}%`));
+  if (county) filters.push(ilike(szakmesterMastersTable.county, `%${county}%`));
+  if (search) {
+    filters.push(
+      or(
+        ilike(szakmesterMastersTable.name, `%${search}%`),
+        ilike(szakmesterMastersTable.description, `%${search}%`),
+        ilike(szakmesterMastersTable.category, `%${search}%`),
+      )!,
+    );
+  }
+
+  const masters = await db
+    .select()
+    .from(szakmesterMastersTable)
+    .where(filters.length > 0 ? and(...filters) : undefined)
+    .orderBy(desc(szakmesterMastersTable.views));
+
+  res.json(masters);
+});
+
+router.get("/masters/top", async (req, res) => {
+  const masters = await db
+    .select()
+    .from(szakmesterMastersTable)
+    .orderBy(desc(szakmesterMastersTable.views))
+    .limit(6);
+  res.json(masters);
+});
+
+router.get("/masters/:id", async (req, res) => {
+  const parsed = GetMasterParams.safeParse({ id: Number(req.params.id) });
+  if (!parsed.success) {
+    res.status(400).json({ error: "Invalid id" });
+    return;
+  }
+  const [master] = await db
+    .select()
+    .from(szakmesterMastersTable)
+    .where(eq(szakmesterMastersTable.id, parsed.data.id));
+  if (!master) {
+    res.status(404).json({ error: "Not found" });
+    return;
+  }
+  res.json(master);
+});
+
+router.post("/masters/:id/view", async (req, res) => {
+  const parsed = RecordMasterViewParams.safeParse({ id: Number(req.params.id) });
+  if (!parsed.success) {
+    res.status(400).json({ error: "Invalid id" });
+    return;
+  }
+  const [updated] = await db
+    .update(szakmesterMastersTable)
+    .set({ views: sql`${szakmesterMastersTable.views} + 1` })
+    .where(eq(szakmesterMastersTable.id, parsed.data.id))
+    .returning({ views: szakmesterMastersTable.views });
+  if (!updated) {
+    res.status(404).json({ error: "Not found" });
+    return;
+  }
+  res.json({ views: updated.views });
+});
+
+router.get("/categories", async (_req, res) => {
+  const categories = await db
+    .select()
+    .from(szakmesterCategoriesTable)
+    .orderBy(szakmesterCategoriesTable.name);
+  res.json(categories);
+});
+
+router.get("/jobs", async (req, res) => {
+  const parsed = ListJobsQueryParams.safeParse(req.query);
+  if (!parsed.success) {
+    res.status(400).json({ error: "Invalid query params" });
+    return;
+  }
+  const { category, city } = parsed.data;
+
+  const now = new Date();
+  const threeDaysAgo = new Date(now.getTime() - 3 * 24 * 60 * 60 * 1000);
+
+  const filters = [];
+  if (category) filters.push(ilike(szakmesterJobsTable.category, `%${category}%`));
+  if (city) filters.push(ilike(szakmesterJobsTable.city, `%${city}%`));
+
+  const jobs = await db
+    .select()
+    .from(szakmesterJobsTable)
+    .where(filters.length > 0 ? and(...filters) : undefined)
+    .orderBy(desc(szakmesterJobsTable.createdAt));
+
+  const result = jobs.map((job) => {
+    const isOldEnough = job.createdAt < threeDaysAgo;
+    if (isOldEnough || job.isPublic) {
+      return job;
+    }
+    return { ...job, phone: null, email: null };
+  });
+
+  res.json(result);
+});
+
+router.post("/jobs", async (req, res) => {
+  const parsed = CreateJobBody.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ error: "Invalid body", details: parsed.error.issues });
+    return;
+  }
+  const [job] = await db
+    .insert(szakmesterJobsTable)
+    .values({ ...parsed.data, images: [], isPublic: false })
+    .returning();
+  res.status(201).json(job);
+});
+
+router.get("/jobs/:id", async (req, res) => {
+  const parsed = GetJobParams.safeParse({ id: Number(req.params.id) });
+  if (!parsed.success) {
+    res.status(400).json({ error: "Invalid id" });
+    return;
+  }
+  const [job] = await db
+    .select()
+    .from(szakmesterJobsTable)
+    .where(eq(szakmesterJobsTable.id, parsed.data.id));
+  if (!job) {
+    res.status(404).json({ error: "Not found" });
+    return;
+  }
+  res.json(job);
+});
+
+router.post("/insurance-leads", async (req, res) => {
+  const parsed = CreateInsuranceLeadBody.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ error: "Invalid body" });
+    return;
+  }
+  await db.insert(szakmesterInsuranceLeadsTable).values(parsed.data);
+  res.status(201).json({ success: true });
+});
+
+router.get("/stats", async (_req, res) => {
+  const [mastersCount] = await db
+    .select({ count: sql<number>`count(*)::int` })
+    .from(szakmesterMastersTable);
+  const [jobsCount] = await db
+    .select({ count: sql<number>`count(*)::int` })
+    .from(szakmesterJobsTable);
+  const [viewsSum] = await db
+    .select({ total: sql<number>`coalesce(sum(views), 0)::int` })
+    .from(szakmesterMastersTable);
+  const [categoriesCount] = await db
+    .select({ count: sql<number>`count(*)::int` })
+    .from(szakmesterCategoriesTable);
+  const [citiesCount] = await db
+    .select({ count: sql<number>`count(distinct city)::int` })
+    .from(szakmesterMastersTable);
+
+  res.json({
+    totalMasters: mastersCount?.count ?? 0,
+    totalJobs: jobsCount?.count ?? 0,
+    totalViews: viewsSum?.total ?? 0,
+    totalCategories: categoriesCount?.count ?? 0,
+    totalCities: citiesCount?.count ?? 0,
+  });
+});
+
+export default router;
