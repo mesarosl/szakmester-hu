@@ -1,0 +1,26 @@
+{
+  "name": "Szakmester.hu",
+  "short_name": "Szakmester",
+  "description": "Magyarország szakember keresője",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f1f4a",
+  "theme_color": "#0f1f4a",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "lang": "hu-HU",
+  "categories": ["business", "utilities"],
+  "screenshots": [
+    {
+      "src": "/og-image.jpg",
+      "sizes": "1200x630",
+      "type": "image/jpeg"
+    }
+  ]
+}

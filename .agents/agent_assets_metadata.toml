@@ -1409,3 +1409,9 @@ id = "XojC_yAO-pLFBAC8rEzUz"
 uri = "file://fagyi-forras.zip"
 type = "unspecified"
 title = "fagyi.com forráskód (képek nélkül)"
+
+[[outputs]]
+id = "dza8vsOXSCmM4bYaqspnT"
+uri = "file://szakmester-hu.zip"
+type = "unspecified"
+title = "szakmester.hu — Teljes statikus website (ZIP)"
