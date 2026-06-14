@@ -5,6 +5,7 @@ import {
   szakmesterCategoriesTable,
   szakmesterJobsTable,
   szakmesterInsuranceLeadsTable,
+  szakmesterJobSeekersTable,
 } from "@workspace/db";
 import { eq, desc, ilike, or, and, sql } from "drizzle-orm";
 import {
@@ -15,6 +16,8 @@ import {
   CreateJobBody,
   GetJobParams,
   CreateInsuranceLeadBody,
+  ListJobSeekersQueryParams,
+  CreateJobSeekerBody,
 } from "@workspace/api-zod";
 
 const router = Router();
@@ -172,6 +175,50 @@ router.post("/insurance-leads", async (req, res) => {
   }
   await db.insert(szakmesterInsuranceLeadsTable).values(parsed.data);
   res.status(201).json({ success: true });
+});
+
+router.get("/job-seekers", async (req, res) => {
+  const parsed = ListJobSeekersQueryParams.safeParse(req.query);
+  if (!parsed.success) {
+    res.status(400).json({ error: "Invalid query params" });
+    return;
+  }
+  const { county, specialty, search } = parsed.data;
+
+  const filters = [];
+  filters.push(eq(szakmesterJobSeekersTable.isApproved, true));
+  if (county) filters.push(ilike(szakmesterJobSeekersTable.county, `%${county}%`));
+  if (specialty) filters.push(ilike(szakmesterJobSeekersTable.specialty, `%${specialty}%`));
+  if (search) {
+    filters.push(
+      or(
+        ilike(szakmesterJobSeekersTable.name, `%${search}%`),
+        ilike(szakmesterJobSeekersTable.workHistory, `%${search}%`),
+        ilike(szakmesterJobSeekersTable.specialty, `%${search}%`),
+      )!,
+    );
+  }
+
+  const seekers = await db
+    .select()
+    .from(szakmesterJobSeekersTable)
+    .where(and(...filters))
+    .orderBy(desc(szakmesterJobSeekersTable.createdAt));
+
+  res.json(seekers);
+});
+
+router.post("/job-seekers", async (req, res) => {
+  const parsed = CreateJobSeekerBody.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ error: "Invalid body", details: parsed.error.issues });
+    return;
+  }
+  const [seeker] = await db
+    .insert(szakmesterJobSeekersTable)
+    .values({ ...parsed.data, isApproved: true })
+    .returning();
+  res.status(201).json(seeker);
 });
 
 router.get("/stats", async (_req, res) => {

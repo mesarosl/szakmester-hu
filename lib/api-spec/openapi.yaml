@@ -20,6 +20,8 @@ tags:
     description: Szakmester job board operations
   - name: szakmester-misc
     description: Szakmester misc operations
+  - name: szakmester-job-seekers
+    description: Szakmester job seeker operations
 paths:
   /healthz:
     get:
@@ -282,6 +284,47 @@ paths:
               schema: { $ref: "#/components/schemas/Job" }
         "404":
           description: Not found
+  /szakmester/job-seekers:
+    get:
+      operationId: listJobSeekers
+      tags: [szakmester-job-seekers]
+      summary: List job seekers
+      parameters:
+        - name: county
+          in: query
+          required: false
+          schema: { type: string }
+        - name: specialty
+          in: query
+          required: false
+          schema: { type: string }
+        - name: search
+          in: query
+          required: false
+          schema: { type: string }
+      responses:
+        "200":
+          description: List of job seekers
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/JobSeeker" }
+    post:
+      operationId: createJobSeeker
+      tags: [szakmester-job-seekers]
+      summary: Register as job seeker
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/JobSeekerInput" }
+      responses:
+        "201":
+          description: Job seeker registered
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/JobSeeker" }
   /szakmester/insurance-leads:
     post:
       operationId: createInsuranceLead
@@ -379,6 +422,33 @@ components:
         phone: { type: string }
         email: { type: string }
       required: [title, description, category, city, county, startDate, deadline, posterName]
+    JobSeeker:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        county: { type: string }
+        city: { type: string }
+        birthYear: { type: integer }
+        specialty: { type: string }
+        workHistory: { type: string }
+        phone: { type: ["string", "null"] }
+        email: { type: ["string", "null"] }
+        isApproved: { type: boolean }
+        createdAt: { type: string }
+      required: [id, name, county, city, birthYear, specialty, workHistory, isApproved, createdAt]
+    JobSeekerInput:
+      type: object
+      properties:
+        name: { type: string }
+        county: { type: string }
+        city: { type: string }
+        birthYear: { type: integer }
+        specialty: { type: string }
+        workHistory: { type: string }
+        phone: { type: string }
+        email: { type: string }
+      required: [name, county, city, birthYear, specialty, workHistory]
     InsuranceLeadInput:
       type: object
       properties:

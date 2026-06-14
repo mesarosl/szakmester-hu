@@ -76,6 +76,33 @@ export interface JobInput {
   email?: string;
 }
 
+export interface JobSeeker {
+  id: number;
+  name: string;
+  county: string;
+  city: string;
+  birthYear: number;
+  specialty: string;
+  workHistory: string;
+  /** @nullable */
+  phone?: string | null;
+  /** @nullable */
+  email?: string | null;
+  isApproved: boolean;
+  createdAt: string;
+}
+
+export interface JobSeekerInput {
+  name: string;
+  county: string;
+  city: string;
+  birthYear: number;
+  specialty: string;
+  workHistory: string;
+  phone?: string;
+  email?: string;
+}
+
 export interface InsuranceLeadInput {
   name: string;
   phone: string;
@@ -166,6 +193,12 @@ city?: string;
 lat?: number;
 lng?: number;
 radiusKm?: number;
+};
+
+export type ListJobSeekersParams = {
+county?: string;
+specialty?: string;
+search?: string;
 };
 
 export type CreateInsuranceLead201 = {

@@ -14,6 +14,7 @@ import { JobDetail } from "@/pages/JobDetail";
 import { TippekTrukkok } from "@/pages/TippekTrukkok";
 import { HirdetesFeladasa } from "@/pages/HirdetesFeladasa";
 import { Reklamanyagok } from "@/pages/Reklamanyagok";
+import { MunkatKeresok } from "@/pages/MunkatKeresok";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -37,6 +38,7 @@ function Router() {
         <Route path="/tippek-trukkok" component={TippekTrukkok} />
         <Route path="/hirdetes-feladasa" component={HirdetesFeladasa} />
         <Route path="/reklamanyagok" component={Reklamanyagok} />
+        <Route path="/munkat-keresok" component={MunkatKeresok} />
         <Route component={NotFound} />
       </Switch>
     </Layout>

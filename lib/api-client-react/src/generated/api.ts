@@ -26,6 +26,9 @@ import type {
   InsuranceLeadInput,
   Job,
   JobInput,
+  JobSeeker,
+  JobSeekerInput,
+  ListJobSeekersParams,
   ListJobsParams,
   ListMastersParams,
   ListRecipesParams,
@@ -1054,6 +1057,161 @@ export function useGetJob<TData = Awaited<ReturnType<typeof getJob>>, TError = E
 
 
 
+
+export const getListJobSeekersUrl = (params?: ListJobSeekersParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : value.toString())
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/szakmester/job-seekers?${stringifiedParams}` : `/api/szakmester/job-seekers`
+}
+
+/**
+ * @summary List job seekers
+ */
+export const listJobSeekers = async (params?: ListJobSeekersParams, options?: RequestInit): Promise<JobSeeker[]> => {
+
+  return customFetch<JobSeeker[]>(getListJobSeekersUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListJobSeekersQueryKey = (params?: ListJobSeekersParams,) => {
+    return [
+    `/api/szakmester/job-seekers`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListJobSeekersQueryOptions = <TData = Awaited<ReturnType<typeof listJobSeekers>>, TError = ErrorType<unknown>>(params?: ListJobSeekersParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listJobSeekers>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListJobSeekersQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listJobSeekers>>> = ({ signal }) => listJobSeekers(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listJobSeekers>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListJobSeekersQueryResult = NonNullable<Awaited<ReturnType<typeof listJobSeekers>>>
+export type ListJobSeekersQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary List job seekers
+ */
+
+export function useListJobSeekers<TData = Awaited<ReturnType<typeof listJobSeekers>>, TError = ErrorType<unknown>>(
+ params?: ListJobSeekersParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listJobSeekers>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListJobSeekersQueryOptions(params,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getCreateJobSeekerUrl = () => {
+
+
+
+
+  return `/api/szakmester/job-seekers`
+}
+
+/**
+ * @summary Register as job seeker
+ */
+export const createJobSeeker = async (jobSeekerInput: JobSeekerInput, options?: RequestInit): Promise<JobSeeker> => {
+
+  return customFetch<JobSeeker>(getCreateJobSeekerUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      jobSeekerInput,)
+  }
+);}
+
+
+
+
+export const getCreateJobSeekerMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createJobSeeker>>, TError,{data: BodyType<JobSeekerInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createJobSeeker>>, TError,{data: BodyType<JobSeekerInput>}, TContext> => {
+
+const mutationKey = ['createJobSeeker'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createJobSeeker>>, {data: BodyType<JobSeekerInput>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  createJobSeeker(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateJobSeekerMutationResult = NonNullable<Awaited<ReturnType<typeof createJobSeeker>>>
+    export type CreateJobSeekerMutationBody = BodyType<JobSeekerInput>
+    export type CreateJobSeekerMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Register as job seeker
+ */
+export const useCreateJobSeeker = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createJobSeeker>>, TError,{data: BodyType<JobSeekerInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof createJobSeeker>>,
+        TError,
+        {data: BodyType<JobSeekerInput>},
+        TContext
+      > => {
+      return useMutation(getCreateJobSeekerMutationOptions(options));
+    }
 
 export const getCreateInsuranceLeadUrl = () => {
 

@@ -301,6 +301,46 @@ export const GetJobResponse = zod.object({
 
 
 /**
+ * @summary List job seekers
+ */
+export const ListJobSeekersQueryParams = zod.object({
+  "county": zod.coerce.string().optional(),
+  "specialty": zod.coerce.string().optional(),
+  "search": zod.coerce.string().optional()
+})
+
+export const ListJobSeekersResponseItem = zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "county": zod.string(),
+  "city": zod.string(),
+  "birthYear": zod.number(),
+  "specialty": zod.string(),
+  "workHistory": zod.string(),
+  "phone": zod.string().nullish(),
+  "email": zod.string().nullish(),
+  "isApproved": zod.boolean(),
+  "createdAt": zod.string()
+})
+export const ListJobSeekersResponse = zod.array(ListJobSeekersResponseItem)
+
+
+/**
+ * @summary Register as job seeker
+ */
+export const CreateJobSeekerBody = zod.object({
+  "name": zod.string(),
+  "county": zod.string(),
+  "city": zod.string(),
+  "birthYear": zod.number(),
+  "specialty": zod.string(),
+  "workHistory": zod.string(),
+  "phone": zod.string().optional(),
+  "email": zod.string().optional()
+})
+
+
+/**
  * @summary Submit insurance callback request
  */
 export const CreateInsuranceLeadBody = zod.object({
