@@ -19,7 +19,7 @@ import { Link } from "wouter";
 import {
   Shield, CheckCircle, Star, TrendingUp, MapPin, Calendar,
   Phone, Lightbulb, Hammer, Wrench, Car, Home as HomeIcon,
-  HeartHandshake, ChevronRight
+  HeartHandshake, ChevronRight, Briefcase
 } from "lucide-react";
 
 const insuranceSchema = z.object({
@@ -133,17 +133,21 @@ export function Home() {
         </div>
       </div>
 
-      {/* ─── 5. HOW IT WORKS + SZEKCIÓ ELVÁLASZTÓ ────────────── */}
-      <HowItWorks />
-
-      {/* ─── 6. MUNKABÖRZE TEASER ─────────────────────────────── */}
-      <div className="py-14 bg-white">
+      {/* ─── 5. MUNKABÖRZE TEASER ─────────────────────────────── */}
+      <div
+        className="py-14"
+        style={{ background: "linear-gradient(180deg, #f8fafc 0%, #fff 100%)" }}
+      >
         <div className="container mx-auto px-4">
+          {/* Section header */}
           <div className="flex items-end justify-between mb-8">
             <div>
-              <span className="text-xs font-black uppercase tracking-widest text-[#f97316]">Munkabörze</span>
+              <div className="inline-flex items-center gap-2 bg-[#f97316]/10 border border-[#f97316]/20 rounded-full px-3 py-1 mb-2">
+                <Briefcase className="w-3.5 h-3.5 text-[#f97316]" />
+                <span className="text-xs font-black uppercase tracking-widest text-[#f97316]">Munkabörze</span>
+              </div>
               <h2 className="text-3xl font-black text-[#0f1f4a] mt-1">Friss munkalehetőségek</h2>
-              <p className="text-gray-500 text-sm mt-1">Aktuális megbízások szakemberek számára</p>
+              <p className="text-gray-500 text-sm mt-1">Aktuális megbízások helyi szakemberek számára — 60 km körzetben</p>
             </div>
             <Link href="/munkaborze">
               <Button variant="outline" className="hidden sm:flex border-[#1e3a8a] text-[#1e3a8a] hover:bg-[#1e3a8a] hover:text-white font-bold">
@@ -152,10 +156,11 @@ export function Home() {
             </Link>
           </div>
 
+          {/* Job cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {jobs.slice(0, 3).map((job) => (
               <Link key={job.id} href={`/munkaborze/${job.id}`}>
-                <div className="bg-white border rounded-2xl p-5 hover:shadow-lg transition-all cursor-pointer group hover:border-[#1e3a8a]">
+                <div className="bg-white border border-gray-100 rounded-2xl p-5 hover:shadow-xl transition-all cursor-pointer group hover:border-[#1e3a8a] hover:-translate-y-1 duration-200">
                   <div className="flex items-start justify-between gap-2 mb-3">
                     <span className="bg-blue-50 text-[#1e3a8a] text-xs font-bold px-2.5 py-1 rounded-full border border-blue-100">
                       {job.category}
@@ -165,36 +170,50 @@ export function Home() {
                       {new Date(job.deadline).toLocaleDateString("hu-HU")}
                     </span>
                   </div>
-                  <h3 className="font-black text-gray-900 mb-2 group-hover:text-[#1e3a8a] transition-colors line-clamp-2">
+                  <h3 className="font-black text-gray-900 mb-2 group-hover:text-[#1e3a8a] transition-colors line-clamp-2 text-base">
                     {job.title}
                   </h3>
-                  <p className="text-gray-500 text-sm line-clamp-2 mb-3">{job.description}</p>
-                  <div className="flex items-center gap-1 text-xs text-gray-400">
-                    <MapPin className="w-3 h-3" />
-                    {job.city}, {job.county} megye
+                  <p className="text-gray-500 text-sm line-clamp-2 mb-4">{job.description}</p>
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="flex items-center gap-1 text-gray-400">
+                      <MapPin className="w-3 h-3 text-[#f97316]" />
+                      {job.city}, {job.county}
+                    </span>
+                    <span className="flex items-center gap-1 text-[#1e3a8a] font-bold group-hover:gap-2 transition-all">
+                      Érdekel <ChevronRight className="w-3.5 h-3.5" />
+                    </span>
                   </div>
                 </div>
               </Link>
             ))}
             {jobs.length === 0 && Array.from({ length: 3 }).map((_, i) => (
-              <div key={i} className="h-48 bg-gray-50 border rounded-2xl animate-pulse" />
+              <div key={i} className="h-48 bg-gray-100 border border-gray-100 rounded-2xl animate-pulse" />
             ))}
           </div>
 
-          <div className="mt-6 text-center">
+          {/* CTA row */}
+          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link href="/munkaborze">
-              <Button size="lg" className="bg-[#1e3a8a] hover:bg-[#1e40af] text-white font-bold px-10">
-                Munkabörze megnyitása
+              <Button size="lg" className="bg-[#0f1f4a] hover:bg-[#1e3a8a] text-white font-black px-10 h-12 rounded-xl">
+                Összes hirdetés megtekintése
+              </Button>
+            </Link>
+            <Link href="/munkaborze">
+              <Button size="lg" variant="outline" className="border-[#f97316] text-[#f97316] hover:bg-[#f97316] hover:text-white font-black px-10 h-12 rounded-xl">
+                + Munkát hirdetek
               </Button>
             </Link>
           </div>
         </div>
       </div>
 
-      {/* ─── 6. AD BANNER (after munkabörze) ─────────────────── */}
+      {/* ─── 5b. AD BANNER (after munkabörze) ────────────────── */}
       <div className="container mx-auto px-4 pb-10">
         <AdBanner variant="billboard" />
       </div>
+
+      {/* ─── 6. HOW IT WORKS ──────────────────────────────────── */}
+      <HowItWorks />
 
       {/* ─── 7. TIPPEK ÉS TRÜKKÖK TEASER ─────────────────────── */}
       <div className="py-14 bg-white">
