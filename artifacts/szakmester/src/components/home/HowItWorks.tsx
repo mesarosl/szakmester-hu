@@ -1,139 +1,196 @@
 import { useState, useEffect, useRef } from "react";
 import { Link } from "wouter";
-import { ArrowRight, MessageCircle, MapPin, CheckCircle } from "lucide-react";
+import { Lock, Eye, EyeOff, ChevronRight, UserCheck, Hammer, Bell } from "lucide-react";
 
+/* ── Vertical timeline steps ───────────────────────────── */
 const STEPS = [
   {
-    step: 1,
-    emoji: "😟",
-    sceneEmoji: "🏚️",
-    title: "Gond van a ház körül?",
-    desc: "Kidőlt a kerítés, elromlott a bojler, vagy felújításra szorul a lakás? Nem kell egyedül megoldani!",
-    tag: "A megrendelő helyzete",
-    bg: "from-slate-700 to-slate-800",
+    number: "01",
+    side: "left" as const,
     accent: "#f97316",
-    illustration: (
-      <div className="relative flex flex-col items-center">
-        {/* House with crack */}
-        <div className="text-7xl mb-2 relative">
-          🏚️
-          <span className="absolute -bottom-1 -right-2 text-3xl">😟</span>
+    bg: "from-orange-500/10 to-amber-500/5",
+    border: "border-orange-500/30",
+    label: "MEGRENDELŐ",
+    title: "Gond van a házon? Írja le anonim!",
+    desc: "Adja meg a feladatot teljesen névtelenül — csak Viber vagy WhatsApp-on. Nincs regisztráció, nincs adatmegosztás. A személyes adatai titkosak maradnak.",
+    scene: (
+      <div className="relative flex flex-col items-center justify-center h-full gap-4 py-6">
+        <div className="relative">
+          <div className="text-[80px] leading-none">🏚️</div>
+          <div className="absolute -bottom-2 -right-4 text-[40px]">😟</div>
         </div>
-        {/* Broken fence illustration */}
-        <div className="flex gap-1 mt-2">
-          {["🪵","💥","🪵","🪵"].map((e,i) => (
-            <span key={i} className={`text-2xl ${i===1?"rotate-45 opacity-60":""}`}>{e}</span>
+        <div className="w-full max-w-[200px] bg-white/10 border border-white/20 rounded-2xl p-3 text-left">
+          <div className="flex items-center gap-2 mb-2">
+            <div className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center text-xs font-bold text-white">?</div>
+            <span className="text-orange-300 text-xs font-black">Anonim megrendelő</span>
+          </div>
+          <p className="text-slate-300 text-xs italic leading-relaxed">„Kidőlt a kerítés, Budapest XIV. Ajánlatot várok."</p>
+          <div className="flex gap-2 mt-2">
+            <span className="text-[10px] bg-[#7360f2] text-white px-2 py-0.5 rounded-full font-bold">Viber</span>
+            <span className="text-[10px] bg-[#25d366] text-white px-2 py-0.5 rounded-full font-bold">WhatsApp</span>
+          </div>
+        </div>
+        <div className="flex items-center gap-2 text-green-400 text-xs font-bold">
+          <Lock className="w-3.5 h-3.5" /> Személyes adat nem kerül nyilvánosságra
+        </div>
+      </div>
+    ),
+  },
+  {
+    number: "02",
+    side: "right" as const,
+    accent: "#38bdf8",
+    bg: "from-sky-500/10 to-blue-500/5",
+    border: "border-sky-500/30",
+    label: "RENDSZER",
+    title: "A rendszer megkeresi a közelben lévő mestereket",
+    desc: "A 60 km-es körzeten belül regisztrált, ellenőrzött szakemberek azonnal értesítést kapnak a munkáról. Gyors, biztonságos, átlátható.",
+    scene: (
+      <div className="relative flex flex-col items-center justify-center h-full gap-4 py-6">
+        <div className="relative">
+          <div className="text-[70px] leading-none">🗺️</div>
+          {/* Distance ring */}
+          <div className="absolute inset-0 flex items-center justify-center">
+            <div className="w-20 h-20 rounded-full border-2 border-dashed border-sky-400/50 animate-ping" style={{ animationDuration: "3s" }} />
+          </div>
+        </div>
+        <div className="flex flex-col gap-2 w-full max-w-[220px]">
+          {["👷 Kovács Péter — 12 km", "🔧 Szabó János — 28 km", "🏗️ Nagy Zoltán — 45 km"].map((m) => (
+            <div key={m} className="flex items-center gap-2 bg-white/10 border border-white/15 rounded-xl px-3 py-2">
+              <span className="text-[10px] text-sky-300 font-semibold">{m}</span>
+              <span className="ml-auto text-[10px] bg-sky-400/20 text-sky-300 px-1.5 py-0.5 rounded-full font-bold">🔔</span>
+            </div>
           ))}
         </div>
-        <p className="text-slate-400 text-xs mt-2 italic">„Kidőlt a kerítés..."</p>
+        <p className="text-sky-300 text-xs font-bold">60 km-es körzetben — automatikus értesítés</p>
       </div>
     ),
   },
   {
-    step: 2,
-    emoji: "📱",
-    sceneEmoji: "💬",
-    title: "Adja fel a munkát — teljesen anonim!",
-    desc: "Viber vagy WhatsApp üzenetben, teljesen névtelenül beküldi a feladatot. Nincs regisztráció, nincs adatmegosztás.",
-    tag: "Anonim hirdetés feladás",
-    bg: "from-blue-800 to-blue-900",
-    accent: "#38bdf8",
-    illustration: (
-      <div className="relative flex flex-col items-center">
-        <div className="relative">
-          <span className="text-6xl">📱</span>
-          {/* Viber bubble */}
-          <div className="absolute -top-2 -right-4 bg-[#7360f2] text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow">
-            Viber
-          </div>
-          <div className="absolute -bottom-1 -right-6 bg-[#25d366] text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow">
-            WhatsApp
-          </div>
-        </div>
-        <div className="mt-3 bg-white/10 border border-white/20 rounded-xl px-3 py-2 max-w-[160px]">
-          <div className="flex items-center gap-1 mb-1">
-            <div className="w-4 h-4 rounded-full bg-white/20 flex items-center justify-center text-[10px]">?</div>
-            <span className="text-[11px] text-slate-300 font-semibold">Anonim megrendelő</span>
-          </div>
-          <p className="text-[10px] text-slate-400 italic">„Kerítés javítás szükséges, Budapest XIV."</p>
-        </div>
-      </div>
-    ),
-  },
-  {
-    step: 3,
-    emoji: "👷",
-    sceneEmoji: "✅",
-    title: "A helyi mester azonnal értesül!",
-    desc: "A 60 km-es körzetben lévő regisztrált szakemberek azonnal értesítést kapnak és ajánlatot tehetnek. Gyors és biztonságos.",
-    tag: "Helyi szakember ajánlata",
-    bg: "from-green-800 to-emerald-900",
+    number: "03",
+    side: "left" as const,
     accent: "#4ade80",
-    illustration: (
-      <div className="relative flex flex-col items-center">
+    bg: "from-green-500/10 to-emerald-500/5",
+    border: "border-green-500/30",
+    label: "MESTER",
+    title: "A helyi mester ajánlatot tesz és elvégzi a munkát",
+    desc: "A regisztrált mester csak a nevét és szakmáját teszi nyilvánossá. A kapcsolatfelvétel a rendszeren belül, biztonságosan zajlik.",
+    scene: (
+      <div className="relative flex flex-col items-center justify-center h-full gap-4 py-6">
         <div className="relative">
-          <span className="text-6xl">👷</span>
-          {/* Notification ping */}
-          <div className="absolute -top-3 -right-3 flex items-center justify-center">
-            <span className="text-2xl animate-bounce">🔔</span>
+          <div className="text-[80px] leading-none">👷</div>
+          <div className="absolute -top-3 -right-3 text-[30px] animate-bounce">✅</div>
+        </div>
+        <div className="w-full max-w-[200px] bg-white/10 border border-green-400/30 rounded-2xl p-3">
+          <div className="flex items-center gap-2 mb-2">
+            <UserCheck className="w-4 h-4 text-green-400" />
+            <span className="text-green-300 text-xs font-black">Kovács Péter mester</span>
+          </div>
+          <div className="flex gap-2 flex-wrap">
+            <span className="text-[10px] bg-green-400/20 text-green-300 border border-green-400/30 px-2 py-0.5 rounded-full font-bold">🏗️ Kőműves</span>
+            <span className="text-[10px] bg-green-400/20 text-green-300 border border-green-400/30 px-2 py-0.5 rounded-full font-bold">🧱 Burkoló</span>
+          </div>
+          <div className="mt-2 text-xs text-slate-400 flex items-center gap-1">
+            <EyeOff className="w-3 h-3" /> Telefonszám privát
           </div>
         </div>
-        <div className="mt-3 flex items-center gap-2 bg-white/10 border border-green-400/30 rounded-xl px-3 py-2">
-          <MapPin className="w-3.5 h-3.5 text-green-400 shrink-0" />
-          <div>
-            <p className="text-[10px] text-green-300 font-bold">60 km-es körzeten belül</p>
-            <p className="text-[10px] text-slate-400">Azonnali értesítés → ajánlat</p>
-          </div>
-        </div>
-        <div className="mt-2 flex items-center gap-1 text-green-400 text-xs font-bold">
-          <CheckCircle className="w-3.5 h-3.5" /> Gyors és biztonságos
-        </div>
+        <div className="text-green-400 text-xs font-bold">Munka elvégezve — elégedett megrendelő ✓</div>
       </div>
     ),
   },
 ];
 
-function StepCard({ step, index, visible }: {
+/* ── Registration explainer ────────────────────────────── */
+const REGISTRATION_CARDS = [
+  {
+    icon: <Eye className="w-5 h-5" />,
+    color: "#f97316",
+    title: "Nyilvánosság",
+    desc: "Csak a neved (vagy beceneved) és a választott 1-2 szakmád látható mindenki számára.",
+    items: ["👤 Keresztnév vagy becenév", "🔨 1-2 szakma kategória"],
+  },
+  {
+    icon: <Lock className="w-5 h-5" />,
+    color: "#38bdf8",
+    title: "Titkos marad",
+    desc: "Telefonszámod, email-ed, pontos lakcímed senki sem látja — csak te döntöd el.",
+    items: ["📵 Telefonszám", "📧 Email cím", "🏠 Pontos cím"],
+  },
+  {
+    icon: <UserCheck className="w-5 h-5" />,
+    color: "#4ade80",
+    title: "Mit kapsz",
+    desc: "Regisztrálva megjelensz a Mesterkereső-ben ÉS feladhatsz hirdetést a Munkabörze-n.",
+    items: ["🔍 Megjelenés a keresőben", "📋 Munkabörze hozzáférés"],
+  },
+];
+
+/* ── Step component ───────────────────────────────────── */
+function TimelineStep({ step, index, visible }: {
   step: typeof STEPS[0];
   index: number;
   visible: boolean;
 }) {
+  const isLeft = step.side === "left";
   return (
     <div
-      className={`relative flex flex-col rounded-3xl overflow-hidden border border-white/10 shadow-2xl transition-all duration-700 ${
-        visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+      className={`relative flex flex-col md:flex-row items-stretch gap-0 transition-all duration-700 ${
+        visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
       }`}
-      style={{ transitionDelay: `${index * 180}ms` }}
+      style={{ transitionDelay: `${index * 250}ms` }}
     >
-      {/* Step number badge */}
-      <div className="absolute top-4 left-4 z-10">
-        <div className="w-8 h-8 rounded-full bg-white/20 border border-white/40 flex items-center justify-center text-white font-black text-sm">
-          {step.step}
+      {/* Left column — text (always on left for odd, right for even) */}
+      <div className={`flex-1 flex flex-col justify-center ${isLeft ? "md:pr-8" : "md:order-2 md:pl-8"}`}>
+        <div className={`bg-gradient-to-br ${step.bg} border ${step.border} rounded-3xl p-7 h-full flex flex-col justify-center`}>
+          <div className="flex items-center gap-3 mb-4">
+            <span
+              className="text-xs font-black px-3 py-1 rounded-full"
+              style={{ background: `${step.accent}25`, color: step.accent, border: `1px solid ${step.accent}50` }}
+            >
+              {step.label}
+            </span>
+          </div>
+          <h3 className="text-white font-black text-xl md:text-2xl leading-snug mb-3">
+            {step.title}
+          </h3>
+          <p className="text-slate-400 text-sm leading-relaxed">
+            {step.desc}
+          </p>
         </div>
       </div>
-      {/* Tag */}
-      <div className="absolute top-4 right-4 z-10">
-        <span
-          className="text-[10px] font-black uppercase tracking-wider px-2 py-1 rounded-full"
-          style={{ background: `${step.accent}25`, color: step.accent, border: `1px solid ${step.accent}50` }}
+
+      {/* Center connector (number bubble) */}
+      <div className="hidden md:flex flex-col items-center justify-center w-16 shrink-0 relative">
+        <div
+          className="w-14 h-14 rounded-full flex items-center justify-center font-black text-xl text-white shadow-2xl z-10 relative"
+          style={{ background: step.accent, boxShadow: `0 0 24px ${step.accent}60` }}
         >
-          {step.tag}
-        </span>
+          {step.number}
+        </div>
+        {index < STEPS.length - 1 && (
+          <div
+            className="absolute top-14 bottom-0 w-0.5 -mb-8"
+            style={{ background: `linear-gradient(to bottom, ${step.accent}80, transparent)` }}
+          />
+        )}
       </div>
 
-      {/* Illustration area */}
-      <div className={`bg-gradient-to-br ${step.bg} pt-14 pb-6 px-6 flex items-center justify-center min-h-[180px]`}>
-        {step.illustration}
+      {/* Right column — scene illustration */}
+      <div className={`flex-1 ${isLeft ? "md:pl-8" : "md:order-1 md:pr-8"}`}>
+        <div
+          className="rounded-3xl h-full min-h-[240px] flex items-center justify-center"
+          style={{ background: "linear-gradient(135deg, #1a2d5a 0%, #0f1f4a 100%)", border: `1px solid ${step.accent}25` }}
+        >
+          {step.scene}
+        </div>
       </div>
 
-      {/* Text area */}
-      <div className="bg-white/5 border-t border-white/10 p-5 flex-1">
-        <h3 className="text-white font-black text-base leading-snug mb-2">
-          {step.title}
-        </h3>
-        <p className="text-slate-400 text-sm leading-relaxed">
-          {step.desc}
-        </p>
+      {/* Mobile step number */}
+      <div
+        className="md:hidden absolute -top-4 left-4 w-10 h-10 rounded-full flex items-center justify-center font-black text-sm text-white shadow-xl"
+        style={{ background: step.accent }}
+      >
+        {step.number}
       </div>
     </div>
   );
@@ -141,36 +198,32 @@ function StepCard({ step, index, visible }: {
 
 export function HowItWorks() {
   const [visible, setVisible] = useState(false);
+  const [regVisible, setRegVisible] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const regRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setVisible(true); },
-      { threshold: 0.15 }
+    const obs1 = new IntersectionObserver(
+      ([e]) => { if (e.isIntersecting) setVisible(true); },
+      { threshold: 0.1 }
     );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
+    const obs2 = new IntersectionObserver(
+      ([e]) => { if (e.isIntersecting) setRegVisible(true); },
+      { threshold: 0.2 }
+    );
+    if (ref.current) obs1.observe(ref.current);
+    if (regRef.current) obs2.observe(regRef.current);
+    return () => { obs1.disconnect(); obs2.disconnect(); };
   }, []);
 
   return (
-    <section
-      ref={ref}
-      className="py-16 relative overflow-hidden"
-      style={{ background: "linear-gradient(160deg,#0d1b3e 0%,#0f1f4a 50%,#1a2d5a 100%)" }}
-    >
-      {/* Background dots */}
+    <>
+      {/* ── Marketing call-to-action banner ── */}
       <div
-        className="absolute inset-0 opacity-5 pointer-events-none"
-        style={{
-          backgroundImage: "radial-gradient(circle, white 1px, transparent 1px)",
-          backgroundSize: "28px 28px",
-        }}
-      />
-
-      <div className="container mx-auto px-4 relative z-10">
-
-        {/* ── Marketing call-to-action banner ── */}
-        <div className="mb-12 grid grid-cols-1 md:grid-cols-2 gap-4">
+        className="py-8"
+        style={{ background: "linear-gradient(160deg,#0d1b3e 0%,#0f1f4a 100%)" }}
+      >
+        <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-4">
           {[
             {
               icon: "🏠",
@@ -210,69 +263,107 @@ export function HowItWorks() {
             </div>
           ))}
         </div>
+      </div>
 
-        {/* ── Section header ── */}
-        <div className="text-center mb-10">
-          <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 mb-3">
-            <MessageCircle className="w-4 h-4 text-[#f97316]" />
-            <span className="text-[#f97316] text-xs font-black uppercase tracking-widest">Hogy működik?</span>
-          </div>
-          <h2 className="text-3xl md:text-4xl font-black text-white">
-            3 egyszerű lépés — és kész!
-          </h2>
-          <p className="text-slate-400 mt-2 text-sm max-w-lg mx-auto">
-            Képregény-szerű folyamat: megrendelőtől a helyi mesterig — gyorsan és névtelenül
-          </p>
-        </div>
+      {/* ── Main how-it-works section ── */}
+      <section
+        ref={ref}
+        className="py-16 relative overflow-hidden"
+        style={{ background: "linear-gradient(160deg,#0d1b3e 0%,#0f1f4a 50%,#1a2d5a 100%)" }}
+      >
+        {/* Background dots */}
+        <div
+          className="absolute inset-0 opacity-[0.03] pointer-events-none"
+          style={{
+            backgroundImage: "radial-gradient(circle, white 1.5px, transparent 1.5px)",
+            backgroundSize: "32px 32px",
+          }}
+        />
 
-        {/* ── 3-step comic strip ── */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 items-stretch">
-          {STEPS.map((step, i) => (
-            <div key={step.step} className="flex items-center gap-2 md:gap-0 md:contents">
-              <StepCard step={step} index={i} visible={visible} />
-              {i < STEPS.length - 1 && (
-                <div className="hidden md:flex col-span-0 items-center justify-center -mx-1 z-10">
-                  <div className="w-10 h-10 rounded-full bg-[#f97316] flex items-center justify-center shadow-lg shadow-orange-900/50">
-                    <ArrowRight className="w-5 h-5 text-white" />
-                  </div>
-                </div>
-              )}
+        <div className="container mx-auto px-4 relative z-10">
+          {/* Section header */}
+          <div className="text-center mb-12">
+            <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 mb-3">
+              <Hammer className="w-4 h-4 text-[#f97316]" />
+              <span className="text-[#f97316] text-xs font-black uppercase tracking-widest">Hogy működik?</span>
             </div>
-          ))}
-        </div>
+            <h2 className="text-3xl md:text-4xl font-black text-white">
+              3 lépés — megrendelőtől a mesterig
+            </h2>
+            <p className="text-slate-400 mt-2 text-sm max-w-lg mx-auto">
+              Egyszerű, anonim, gyors — a személyes adatok mindig biztonságban
+            </p>
+          </div>
 
-        {/* ── Progress bar ── */}
-        <div className="mt-8 flex items-center justify-center gap-3">
-          {STEPS.map((s, i) => (
-            <div key={s.step} className="flex items-center gap-3">
+          {/* Vertical timeline */}
+          <div className="flex flex-col gap-10 md:gap-16 max-w-5xl mx-auto">
+            {STEPS.map((step, i) => (
+              <TimelineStep key={step.number} step={step} index={i} visible={visible} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Registration explainer ── */}
+      <section
+        ref={regRef}
+        className="py-12 border-t border-white/5"
+        style={{ background: "#0a1628" }}
+      >
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-8">
+            <h3 className="text-2xl font-black text-white">
+              Mit lát rólad nyilvánosan a rendszer?
+            </h3>
+            <p className="text-slate-500 text-sm mt-1">
+              Regisztrálj — és te döntöd el, mi kerül ki a lapra
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-4xl mx-auto">
+            {REGISTRATION_CARDS.map((card, i) => (
               <div
-                className="w-8 h-8 rounded-full border-2 flex items-center justify-center text-sm font-black transition-all"
+                key={card.title}
+                className={`rounded-2xl p-5 border transition-all duration-500 ${
+                  regVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+                }`}
                 style={{
-                  borderColor: visible ? "#f97316" : "rgba(255,255,255,0.2)",
-                  background: visible ? "#f97316" : "transparent",
-                  color: "white",
-                  transitionDelay: `${i * 200 + 600}ms`,
+                  background: `${card.color}08`,
+                  borderColor: `${card.color}30`,
+                  transitionDelay: `${i * 120}ms`,
                 }}
               >
-                {visible ? "✓" : s.step}
-              </div>
-              {i < STEPS.length - 1 && (
                 <div
-                  className="h-0.5 w-16 md:w-24 rounded-full transition-all duration-1000"
-                  style={{
-                    background: visible ? "#f97316" : "rgba(255,255,255,0.15)",
-                    transitionDelay: `${i * 200 + 800}ms`,
-                  }}
-                />
-              )}
-            </div>
-          ))}
-        </div>
+                  className="w-10 h-10 rounded-xl flex items-center justify-center mb-3"
+                  style={{ background: `${card.color}20`, color: card.color }}
+                >
+                  {card.icon}
+                </div>
+                <h4 className="text-white font-black mb-1">{card.title}</h4>
+                <p className="text-slate-400 text-xs leading-relaxed mb-3">{card.desc}</p>
+                <ul className="space-y-1.5">
+                  {card.items.map((item) => (
+                    <li key={item} className="text-xs font-semibold" style={{ color: card.color }}>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
 
-        <p className="text-center text-slate-500 text-xs mt-4">
-          Megrendelő → Rendszer → Helyi szakember
-        </p>
-      </div>
-    </section>
+          <div className="text-center mt-8">
+            <Link href="/regisztracio">
+              <button className="inline-flex items-center gap-2 bg-[#f97316] hover:bg-[#ea6c0a] text-[#0f1f4a] font-black px-8 py-3.5 rounded-xl shadow-lg shadow-orange-900/30 transition-all hover:scale-105">
+                <UserCheck className="w-4 h-4" />
+                Regisztrálok ingyen — csak nevet adok meg
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </Link>
+            <p className="text-slate-600 text-xs mt-2">Ingyenes belépés · Nincs rejtett díj · Bármikor törölhető</p>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
