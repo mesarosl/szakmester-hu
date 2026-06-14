@@ -84,7 +84,7 @@ export function Kontakt() {
                   <div className="bg-blue-50 p-3 rounded-full text-primary shrink-0"><Phone className="w-6 h-6"/></div>
                   <div>
                     <h3 className="font-bold text-lg">Telefon</h3>
-                    <p className="text-muted-foreground">+36 1 234 5678<br/>H-P: 08:00 - 16:00</p>
+                    <p className="text-muted-foreground">+36 30 654 7123<br/>H-P: 08:00 - 18:00</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-4">

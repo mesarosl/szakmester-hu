@@ -15,6 +15,13 @@ import { TippekTrukkok } from "@/pages/TippekTrukkok";
 import { HirdetesFeladasa } from "@/pages/HirdetesFeladasa";
 import { Reklamanyagok } from "@/pages/Reklamanyagok";
 import { MunkatKeresok } from "@/pages/MunkatKeresok";
+import { Aszf } from "@/pages/Aszf";
+import { Adatvedelem } from "@/pages/Adatvedelem";
+import { CookieKezeles } from "@/pages/CookieKezeles";
+import { Arjegyzek } from "@/pages/Arjegyzek";
+import { Impresszum } from "@/pages/Impresszum";
+import { Rolunk } from "@/pages/Rolunk";
+import { Szabalyzat } from "@/pages/Szabalyzat";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -39,6 +46,13 @@ function Router() {
         <Route path="/hirdetes-feladasa" component={HirdetesFeladasa} />
         <Route path="/reklamanyagok" component={Reklamanyagok} />
         <Route path="/munkat-keresok" component={MunkatKeresok} />
+        <Route path="/aszf" component={Aszf} />
+        <Route path="/adatvedelem" component={Adatvedelem} />
+        <Route path="/cookie-kezeles" component={CookieKezeles} />
+        <Route path="/arjegyzek" component={Arjegyzek} />
+        <Route path="/impresszum" component={Impresszum} />
+        <Route path="/rolunk" component={Rolunk} />
+        <Route path="/szabalyzat" component={Szabalyzat} />
         <Route component={NotFound} />
       </Switch>
     </Layout>

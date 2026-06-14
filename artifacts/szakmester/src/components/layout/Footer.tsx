@@ -45,11 +45,13 @@ export function Footer() {
           <div className="flex flex-col gap-3">
             <h3 className="text-sm font-black uppercase tracking-widest text-white/50 mb-1">Jogi</h3>
             <ul className="flex flex-col gap-2 text-sm text-gray-400">
-              <li><a href="#" className="hover:text-white transition-colors">ÁSZF</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Adatvédelem (GDPR)</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Cookie kezelés</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Árjegyzék</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Impresszum</a></li>
+              <li><Link href="/aszf" className="hover:text-white transition-colors">ÁSZF</Link></li>
+              <li><Link href="/adatvedelem" className="hover:text-white transition-colors">Adatvédelem (GDPR)</Link></li>
+              <li><Link href="/cookie-kezeles" className="hover:text-white transition-colors">Cookie kezelés</Link></li>
+              <li><Link href="/arjegyzek" className="hover:text-white transition-colors">Árjegyzék</Link></li>
+              <li><Link href="/impresszum" className="hover:text-white transition-colors">Impresszum</Link></li>
+              <li><Link href="/rolunk" className="hover:text-white transition-colors">Rólunk</Link></li>
+              <li><Link href="/szabalyzat" className="hover:text-white transition-colors">Szabályzat</Link></li>
             </ul>
           </div>
 
