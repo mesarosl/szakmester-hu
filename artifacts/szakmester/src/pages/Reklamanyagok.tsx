@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useSeo } from "@/hooks/useSeo";
 import { Download, Eye, Monitor, Smartphone, BarChart3, Mail, CheckCircle, Phone, Send, Shirt, Package, Tag, Palette } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
@@ -61,6 +62,12 @@ const POSITIONS = [
 ];
 
 export function Reklamanyagok() {
+  useSeo({
+    title: "Reklámanyagok & Hirdetési felületek – Hirdessen a Szakmester.hu-n",
+    description: "Hirdessen Magyarország vezető szakember-kereső portálján! Leaderboard, billboard, sidebar hirdetési felületek. Napi 50.000+ látogató. Logós munkaruha és promóciós termékek.",
+    keywords: "hirdetési felület, banner hirdetés, szakmester reklám, online hirdetés, munkaruha, logós póló, promóciós termék",
+    canonical: "/reklamanyagok",
+  });
   const [form, setForm] = useState({ name: "", company: "", phone: "", email: "", message: "" });
   const [sent, setSent] = useState(false);
 

@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from "react";
+import { useSeo } from "@/hooks/useSeo";
 import { useListMasters, useListCategories } from "@workspace/api-client-react";
 import { MasterCard } from "@/components/shared/MasterCard";
 import { AdBanner } from "@/components/home/AdBanner";
@@ -279,6 +280,19 @@ function CategorySelector({ selectedGroup, selectedCategory, onGroupChange, onCa
 
 /* ── Main page ───────────────────────────────────────── */
 export function Szakmesterek() {
+  useSeo({
+    title: "Szakmester kereső – Találjon megbízható szakembert közelében",
+    description: "Böngésszen Magyarország legjobb szakemberei között! Villanyszerelők, vízszerelők, festők, kőművesek és sok más szakma. Szűrés helység és szakma szerint.",
+    keywords: "szakmester kereső, villanyszerelő Budapest, vízszerelő Debrecen, festő Győr, kőműves szakember keresés, megbízható mester",
+    canonical: "/szakmesterek",
+    structuredData: {
+      "@context": "https://schema.org",
+      "@type": "SearchResultsPage",
+      "name": "Szakmester kereső",
+      "description": "Keresési eredmények: szakemberek Magyarországon",
+      "url": "https://www.szakmester.hu/szakmesterek"
+    }
+  });
   const [search, setSearch] = useState("");
   const [city, setCity] = useState("");
   const [selectedGroup, setSelectedGroup] = useState<string | null>(null);

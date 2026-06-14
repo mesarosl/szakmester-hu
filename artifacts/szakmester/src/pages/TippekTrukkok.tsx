@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useSeo } from "@/hooks/useSeo";
 import { Search, Clock, Tag, ChevronRight, BookOpen, TrendingUp, X, ArrowLeft, Share2, Bookmark } from "lucide-react";
 import { Input } from "@/components/ui/input";
 
@@ -499,6 +500,23 @@ function ArticleDetail({ article, onClose }: { article: Article; onClose: () => 
 }
 
 export function TippekTrukkok() {
+  useSeo({
+    title: "Tippek & Trükkök – Szakmai tanácsok házigazdáknak és szakembereknek",
+    description: "Hasznos tippek és trükkök villanyszereléshez, festéshez, vízszereléshez és még 9 szakmához. Ingyenes cikkek szakértőktől. Hogyan válasszunk megbízható mestert?",
+    keywords: "villanyszerelési tippek, festési tanácsok, vízszerelő trükkök, kőműves tippek, szakember tipp, felújítási tanácsadó, hogyan válasszunk szakembert",
+    canonical: "/tippek-trukkok",
+    structuredData: {
+      "@context": "https://schema.org",
+      "@type": "Blog",
+      "name": "Tippek & Trükkök – Szakmester.hu tudástár",
+      "description": "Szakmai cikkek házigazdáknak és szakembereknek",
+      "url": "https://www.szakmester.hu/tippek-trukkok",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Szakmester.hu"
+      }
+    }
+  });
   const [search, setSearch] = useState("");
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const [selectedArticle, setSelectedArticle] = useState<Article | null>(null);

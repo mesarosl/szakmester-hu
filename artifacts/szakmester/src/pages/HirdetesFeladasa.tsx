@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useSeo } from "@/hooks/useSeo";
 import { CheckCircle, Star, Zap, Shield, Users, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -39,6 +40,12 @@ const PLANS = [
 ];
 
 export function HirdetesFeladasa() {
+  useSeo({
+    title: "Hirdetés feladása – Adja fel munkahirdetését ingyenesen",
+    description: "Adja fel munkahirdetését a Szakmester.hu munkabörze portálján. Több ezer szakember látja ajánlatát. Gyors, egyszerű, ingyenes hirdetésfeladás.",
+    keywords: "munkahirdetés feladás, szakember hirdetés, felújítás hirdetés, munka feladás, szakmunkás keresés",
+    canonical: "/hirdetes-feladasa",
+  });
   const [submitted, setSubmitted] = useState(false);
   const [form, setForm] = useState({ name: "", company: "", phone: "", email: "", category: "", message: "" });
 

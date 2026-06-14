@@ -1,2 +1,16 @@
 User-agent: *
 Allow: /
+
+# Disallow admin/internal paths
+Disallow: /api/
+Disallow: /admin/
+
+# Crawl delay for polite crawlers
+Crawl-delay: 1
+
+# Sitemap
+Sitemap: https://www.szakmester.hu/sitemap.xml
+
+# Google AdSense verification (add your ID here when approved)
+# User-agent: Mediapartners-Google
+# Allow: /

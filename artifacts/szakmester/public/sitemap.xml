@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+  <url>
+    <loc>https://www.szakmester.hu/</loc>
+    <lastmod>2025-06-14</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://www.szakmester.hu/"/>
+  </url>
+
+  <url>
+    <loc>https://www.szakmester.hu/szakmesterek</loc>
+    <lastmod>2025-06-14</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://www.szakmester.hu/szakmesterek"/>
+  </url>
+
+  <url>
+    <loc>https://www.szakmester.hu/munkaborze</loc>
+    <lastmod>2025-06-14</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://www.szakmester.hu/munkaborze"/>
+  </url>
+
+  <url>
+    <loc>https://www.szakmester.hu/tippek-trukkok</loc>
+    <lastmod>2025-06-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://www.szakmester.hu/tippek-trukkok"/>
+  </url>
+
+  <url>
+    <loc>https://www.szakmester.hu/hirdetes-feladasa</loc>
+    <lastmod>2025-06-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://www.szakmester.hu/hirdetes-feladasa"/>
+  </url>
+
+  <url>
+    <loc>https://www.szakmester.hu/reklamanyagok</loc>
+    <lastmod>2025-06-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://www.szakmester.hu/reklamanyagok"/>
+  </url>
+
+  <url>
+    <loc>https://www.szakmester.hu/kontakt</loc>
+    <lastmod>2025-06-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://www.szakmester.hu/kontakt"/>
+  </url>
+
+</urlset>

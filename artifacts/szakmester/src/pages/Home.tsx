@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useSeo } from "@/hooks/useSeo";
 import { useListTopMasters, useGetSzakmesterStats, useListJobs, useCreateInsuranceLead } from "@workspace/api-client-react";
 import { MasterCard } from "@/components/shared/MasterCard";
 import { HeroSlider } from "@/components/home/HeroSlider";
@@ -65,6 +66,19 @@ const TIPS = [
 ];
 
 export function Home() {
+  useSeo({
+    title: "SZAKMESTER.HU – Magyarország #1 szakember keresője",
+    description: "Keresse meg Magyarország legjobb szakembereit egy helyen! Villanyszerelő, vízszerelő, festő, kőműves, ács és 12+ szakma. Gyors, ingyenes, megbízható.",
+    keywords: "szakember keresés, villanyszerelő, vízszerelő, festő, kőműves, ács, burkoló, Magyarország, helyi szakember, mester kereső",
+    canonical: "/",
+    structuredData: {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Szakmester.hu főoldal",
+      "description": "Magyarország szakember keresője",
+      "url": "https://www.szakmester.hu/"
+    }
+  });
   const { data: topMasters = [] } = useListTopMasters();
   const { data: stats } = useGetSzakmesterStats();
   const { data: jobs = [] } = useListJobs({});

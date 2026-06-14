@@ -1,4 +1,5 @@
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
+import { useSeo } from "@/hooks/useSeo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
@@ -17,6 +18,12 @@ const contactSchema = z.object({
 });
 
 export function Kontakt() {
+  useSeo({
+    title: "Kapcsolat – Írjon nekünk",
+    description: "Vegye fel velünk a kapcsolatot! Szakmester.hu – Magyarország szakember keresője. Telefon: +36 30 654 7123. Válaszidő: 24 órán belül.",
+    keywords: "szakmester kontakt, kapcsolatfelvétel, szakmester telefon, ügyfélszolgálat",
+    canonical: "/kontakt",
+  });
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: "center", dragFree: true });
   
   useEffect(() => {

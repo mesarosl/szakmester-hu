@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useSeo } from "@/hooks/useSeo";
 import { useListJobs, useCreateJob } from "@workspace/api-client-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -137,6 +138,19 @@ const jobSchema = z.object({
 const COUNTIES = ["Pest","Fejér","Komárom-Esztergom","Veszprém","Győr-Moson-Sopron","Vas","Zala","Somogy","Tolna","Baranya","Bács-Kiskun","Csongrád-Csanád","Békés","Jász-Nagykun-Szolnok","Hajdú-Bihar","Szabolcs-Szatmár-Bereg","Borsod-Abaúj-Zemplén","Heves","Nógrád","Budapest"];
 
 export function Munkaborze() {
+  useSeo({
+    title: "Munkabörze – Friss munkalehetőségek szakembereknek",
+    description: "Aktuális munkák és megbízások szakembereknek Magyarországon. Hirdessen elvégzendő munkát, vagy találjon friss megbízást 60 km-es körzetben.",
+    keywords: "munkabörze, szakember munka, felújítási munka, villanyszerelő állás, kőműves megbízás, munkahirdetés szakember",
+    canonical: "/munkaborze",
+    structuredData: {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "name": "Munkabörze – szakember munkahirdetések",
+      "description": "Aktuális szakmunkák és megbízások Magyarországon",
+      "url": "https://www.szakmester.hu/munkaborze"
+    }
+  });
   const [searchCity, setSearchCity] = useState("");
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [isDialogOpen, setIsDialogOpen] = useState(false);
