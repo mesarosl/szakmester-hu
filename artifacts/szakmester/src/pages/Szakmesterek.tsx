@@ -1,7 +1,8 @@
 import { useState, useRef, useEffect } from "react";
 import { useSeo } from "@/hooks/useSeo";
 import { useListMasters, useListCategories } from "@workspace/api-client-react";
-import { MasterCard } from "@/components/shared/MasterCard";
+import { MasterCard, MasterDetail } from "@/components/shared/MasterCard";
+import type { Master } from "@workspace/api-client-react";
 import { AdBanner } from "@/components/home/AdBanner";
 import { Search, MapPin, UserCheck, Star, ChevronDown, X } from "lucide-react";
 import { Link } from "wouter";
@@ -525,6 +526,7 @@ export function Szakmesterek() {
   const [city, setCity] = useState("");
   const [selectedGroup, setSelectedGroup] = useState<string | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [selectedMaster, setSelectedMaster] = useState<Master | null>(null);
 
   const { data: masters = [], isLoading } = useListMasters({
     search: search || undefined,
@@ -546,6 +548,11 @@ export function Szakmesterek() {
 
   return (
     <div className="min-h-screen bg-gray-50">
+      {/* ── Master detail overlay ── */}
+      {selectedMaster && (
+        <MasterDetail master={selectedMaster} onClose={() => setSelectedMaster(null)} />
+      )}
+
       {/* ── Hero header ── */}
       <div
         className="relative overflow-hidden py-14 px-4"
@@ -672,7 +679,7 @@ export function Szakmesterek() {
           ) : masters.length > 0 ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {masters.map((master) => (
-                <MasterCard key={master.id} master={master} />
+                <MasterCard key={master.id} master={master} onClick={() => setSelectedMaster(master)} />
               ))}
             </div>
           ) : (
