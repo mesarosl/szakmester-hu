@@ -7,6 +7,7 @@
     "hello": "tsx ./src/hello.ts",
     "seed:fagyi-recipes": "tsx ./src/seed-fagyi-recipes.ts",
     "seed:existing-data": "tsx ./src/seed-existing-data.ts",
+    "deploy:ftp": "tsx ./src/ftp-deploy.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
@@ -16,6 +17,7 @@
   },
   "devDependencies": {
     "@types/node": "catalog:",
+    "basic-ftp": "^6.0.1",
     "sharp": "^0.34.5",
     "tsx": "catalog:"
   }
