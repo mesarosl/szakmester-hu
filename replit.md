@@ -1,6 +1,6 @@
-# [Project name]
+# szakmester.hu
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+Magyarország szakember-kereső portálja — megrendelők és helyi szakemberek összekapcsolása. Villanyszerelőtől a kőművestig, minden szakma egy helyen.
 
 ## Run & Operate
 
@@ -22,24 +22,46 @@ _Replace the heading above with the project's name, and this line with one sente
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/szakmester/` — főoldal (React + Vite)
+- `artifacts/admin-panel/` — adminisztrációs panel
+- `artifacts/api-server/` — Express backend
+- `lib/db/` — Drizzle ORM schema (source of truth)
+- `lib/api-spec/` — OpenAPI spec (source of truth for API contract)
+- `artifacts/szakmester/src/components/home/HungaryMap.tsx` — interaktív térkép + kategória ikonok
+- `artifacts/szakmester/src/components/home/hungaryData.ts` — SVG county paths (valódi GeoJSON-ból)
+- `artifacts/szakmester/src/components/shared/MasterCard.tsx` — mester kártya komponens
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- SVG térkép valódi GeoJSON adatokból generálva (codeforamerica/click_that_hood), 20 megye
+- react-icons v5 telepítve a szakmester artifactban (SiTiktok stb.)
+- Kategória ikonok: ház-csoport / autó-csoport / egyéb-csoport
+- Pre-existing typecheck errors in JobDetail, MasterProfile, Munkaborze, Kontakt — nem nyúlunk hozzájuk
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+- Interaktív Magyarország térkép: megye-alapú keresés szakemberek után
+- Mesterkereső: 12+ szakma kategória, 60 km-es körzetszűrő (tervezett)
+- Munkabörze: megrendelők hirdethetnek elvégzendő munkát
+- Mester kártyák: fotó, TikTok/IG/FB linkek, ház+kör+emoji ikon
+- Referencia fotógaléria: 15 demo munkafotó szűrőkkel
+- Biztosítási ajánlatkérő form
+- Hirdetési bannerek (leaderboard, billboard, floating)
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- Logo: SZAK #f97316 (narancs) + MESTER fehér, nincs ikon, nagybetűs bold — SOHA ne változtasd
+- Fejléc: bal=logo, közép=kurzív arany szöveg, jobb=social + telefon + Belépés
+- Színek: primary #0f1f4a (sötét navy), accent #1e3a8a (kék), orange #f97316, arany #fbbf24
+- Sorrend: térkép → kategória ikonok → többi fejlesztés
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- Ne futtasd `pnpm dev`-t a workspace gyökérből
+- `pnpm --filter @workspace/szakmester run typecheck` — így ellenőrzöm
+- Port mapping: workflows a .replit [[ports]]-ban regisztráltak
 
 ## Pointers
 
 - See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
+- Fejlesztési spec: `.agents/memory/szakmester-spec.md`
