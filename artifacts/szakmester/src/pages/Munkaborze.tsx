@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { MapPin, Calendar, User, Search, PlusCircle, Clock, Briefcase, ChevronRight, Lock } from "lucide-react";
+import { ShareButtons } from "@/components/shared/ShareButtons";
 import { toast } from "sonner";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -95,7 +96,16 @@ function JobCard({ job }: { job: Job }) {
           </div>
         </div>
 
-        <div className="flex items-center justify-between pt-3 border-t border-gray-100">
+        {/* Share row */}
+        <div className="pt-3 border-t border-gray-100 mb-3">
+          <ShareButtons
+            title={job.title}
+            text={`${job.description.slice(0, 100)}... | ${job.city}, ${job.county} megye`}
+            url={`https://szakmester.hu/#/munkaborze/${job.id}`}
+          />
+        </div>
+
+        <div className="flex items-center justify-between">
           {daysLeft > 3 ? (
             <span className="text-xs font-bold px-2 py-1 rounded-full bg-green-50 text-green-700">
               ✅ {daysLeft} nap van hátra

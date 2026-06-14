@@ -2,6 +2,7 @@ import { useState } from "react";
 import { MapPin, Phone, Mail, Eye, ChevronRight, Star, X, ArrowLeft, Facebook, Instagram, Globe, CheckCircle, Youtube } from "lucide-react";
 import { SiTiktok } from "react-icons/si";
 import type { Master } from "@workspace/api-client-react";
+import { ShareButtons } from "./ShareButtons";
 
 const CATEGORY_STYLES: Record<string, { emoji: string; bg: string; color: string; gradient: string }> = {
   "Villanyszerelő":    { emoji: "⚡", bg: "#fff7ed", color: "#c2410c", gradient: "linear-gradient(135deg,#f97316,#fb923c)" },
@@ -320,6 +321,14 @@ export function MasterDetail({ master, onClose }: { master: Master; onClose: () 
               </a>
             </div>
           </div>
+
+          {/* Share buttons */}
+          <ShareButtons
+            title={`${master.category} – szakmester.hu`}
+            text={`${master.description.slice(0, 120)}... | ${master.city}, ${master.county} megye`}
+            phone={"+36306547123"}
+            url={`https://szakmester.hu/#/szakmesterek/${master.id}`}
+          />
 
           {/* CTA */}
           <div className="rounded-2xl p-5 text-white text-center" style={{ background: "linear-gradient(135deg,#0f1f4a,#1e3a8a)" }}>
