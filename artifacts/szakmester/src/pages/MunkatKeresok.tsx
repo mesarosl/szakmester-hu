@@ -41,8 +41,30 @@ const currentYear = new Date().getFullYear();
 
 export function MunkatKeresok() {
   useSeo({
-    title: "Munkát keresők – Szakmester.hu",
-    description: "Helyi munkát kereső szakemberek és segédmunkások listája. Szűrjön megye és szakterület szerint.",
+    title: "Munkát keresők – szakmester.hu | Ingyenes munkakeresői hirdetések",
+    description: "Munkát keresők listája Magyarország minden városából és falujából. Kőműves, villanyszerelő, festő, takarító, segédmunkás és számos más szakma. Regisztrálj ingyen, jelenj meg Budapesten, Debrecenben, Győrben, Pécsen és minden más városban!",
+    keywords: "munkát keresők, álláskeresők szakemberek, kőműves munkát keres, villanyszerelő állás, festő munkát keres, szakmunka keresés, szakmester.hu munkakeresők, Magyarország munkakeresők, Budapest munkát keres, Debrecen szakember, Győr munkás, Pécs szakember, Miskolc munkakereső, Szeged munkás, Veszprém szakember, Kecskemét, Nyíregyháza, Szombathely, Eger, Zalaegerszeg munkát keres",
+    canonical: "/munkat-keresok",
+    structuredData: {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Munkát kereső szakemberek – szakmester.hu",
+      "description": "Magyarország legtöbb munkakeresői hirdetése: kőművesektől takarítókig, minden városból. Közvetlen kapcsolat munkáltatókkal.",
+      "url": "https://www.szakmester.hu/munkat-keresok",
+      "publisher": {
+        "@type": "Organization",
+        "name": "szakmester.hu",
+        "telephone": "+36306547123",
+        "email": "info@szakmester.hu",
+        "url": "https://www.szakmester.hu"
+      },
+      "mainEntity": {
+        "@type": "ItemList",
+        "name": "Munkát kereső szakemberek Magyarországon",
+        "description": "Regisztrált munkakeresők listája minden magyar városból és faluból",
+        "numberOfItems": 296
+      }
+    }
   });
 
   const { toast } = useToast();
