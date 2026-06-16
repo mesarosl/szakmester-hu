@@ -26,6 +26,7 @@ import { MesterRegisztracio } from "@/pages/MesterRegisztracio";
 import { MunkakersoRegisztracio } from "@/pages/MunkakersoRegisztracio";
 import { MegrendeloRegisztracio } from "@/pages/MegrendeloRegisztracio";
 import { Belepés } from "@/pages/Belepés";
+import { AdSenseAutoAds } from "@/components/ads/AdSenseAutoAds";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -71,6 +72,7 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
+        <AdSenseAutoAds />
         <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
           <Router />
         </WouterRouter>
