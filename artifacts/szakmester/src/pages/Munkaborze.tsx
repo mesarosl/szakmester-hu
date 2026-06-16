@@ -342,6 +342,70 @@ export function Munkaborze() {
         </div>
       </div>
 
+      {/* ── Ki mit csinál itt? ── */}
+      <div className="bg-white border-b border-gray-100">
+        <div className="container mx-auto px-4 py-8">
+          <p className="text-center text-xs font-black uppercase tracking-widest text-[#f97316] mb-4">Kinek szól a Munkabörze?</p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-3xl mx-auto">
+            {/* Megrendelők */}
+            <div className="rounded-2xl border-2 border-[#f97316]/30 bg-orange-50 p-5">
+              <div className="flex items-center gap-3 mb-3">
+                <div className="w-12 h-12 rounded-xl bg-[#f97316] flex items-center justify-center text-2xl shrink-0">🏗️</div>
+                <div>
+                  <p className="font-black text-gray-900 text-sm">Ha munkát szeretne elvégeztetni</p>
+                  <p className="text-xs text-[#f97316] font-semibold">Megrendelőként</p>
+                </div>
+              </div>
+              <p className="text-sm text-gray-600 leading-relaxed mb-4">
+                Írja le a feladatot (pl. <em>fürdőszoba csempézés, kerítés festés, duguláselhárítás</em>), és a <strong>60 km-es körzetben lévő szakemberek azonnal értesülnek</strong> — Ön csak a legjobb ajánlatot választja ki.
+              </p>
+              <div className="space-y-1.5 mb-4">
+                {["Ingyenes hirdetésfeladás", "Személyes adatai titkosak", "Több ajánlat = jobb ár"].map((b) => (
+                  <div key={b} className="flex items-center gap-2 text-xs text-gray-700">
+                    <span className="w-4 h-4 rounded-full bg-green-500 text-white flex items-center justify-center text-[9px] font-black shrink-0">✓</span>
+                    {b}
+                  </div>
+                ))}
+              </div>
+              <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+                <DialogTrigger asChild>
+                  <button className="w-full py-2.5 rounded-xl bg-[#f97316] hover:bg-[#ea6c0a] text-white font-black text-sm transition-all flex items-center justify-center gap-2">
+                    <PlusCircle className="w-4 h-4" /> Munkát adok fel
+                  </button>
+                </DialogTrigger>
+              </Dialog>
+            </div>
+
+            {/* Szakemberek */}
+            <div className="rounded-2xl border-2 border-[#1e3a8a]/30 bg-blue-50 p-5">
+              <div className="flex items-center gap-3 mb-3">
+                <div className="w-12 h-12 rounded-xl bg-[#1e3a8a] flex items-center justify-center text-2xl shrink-0">🔧</div>
+                <div>
+                  <p className="font-black text-gray-900 text-sm">Ha munkát keres szakemberként</p>
+                  <p className="text-xs text-[#1e3a8a] font-semibold">Mesterként / szakemberként</p>
+                </div>
+              </div>
+              <p className="text-sm text-gray-600 leading-relaxed mb-4">
+                Böngésszen az alábbi aktív hirdetések között — <strong>minden hirdetésnél látja a helyszínt, a feladatot és a határidőt.</strong> Ha érdekli valamelyik, kattintson az „Érdekel" gombra és vegye fel a kapcsolatot a megrendelővel.
+              </p>
+              <div className="space-y-1.5 mb-4">
+                {["Nézze meg az aktív hirdetéseket lentebb ↓", "Kattintson az Érdekel gombra", "Megállapodjanak — munkát vállal"].map((b) => (
+                  <div key={b} className="flex items-center gap-2 text-xs text-gray-700">
+                    <span className="w-4 h-4 rounded-full bg-[#1e3a8a] text-white flex items-center justify-center text-[9px] font-black shrink-0">→</span>
+                    {b}
+                  </div>
+                ))}
+              </div>
+              <a href="#hirdetesek">
+                <button className="w-full py-2.5 rounded-xl bg-[#1e3a8a] hover:bg-[#0f1f4a] text-white font-black text-sm transition-all flex items-center justify-center gap-2">
+                  <Search className="w-4 h-4" /> Munkahirdetések megtekintése ↓
+                </button>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <MunkaborzeExplainer />
 
       {/* ── Search + category filter bar ── */}
