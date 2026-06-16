@@ -5,14 +5,13 @@ const PUBLISHER_ID = import.meta.env.VITE_ADSENSE_PUBLISHER_ID as string | undef
 export function AdSenseAutoAds() {
   useEffect(() => {
     if (!PUBLISHER_ID) return;
-    const existing = document.querySelector(`script[data-adsense-loaded]`);
-    if (existing) return;
+    const src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${PUBLISHER_ID}`;
+    if (document.querySelector(`script[src="${src}"]`)) return;
 
     const script = document.createElement("script");
     script.async = true;
-    script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${PUBLISHER_ID}`;
+    script.src = src;
     script.crossOrigin = "anonymous";
-    script.dataset.adsenseLoaded = "1";
     document.head.appendChild(script);
   }, []);
 

@@ -59,6 +59,7 @@ externalPort = 3003
 
 [userenv.shared]
 ADMIN_PASSWORD = "fagyi-admin-2024"
+VITE_ADSENSE_PUBLISHER_ID = "ca-pub-2611203952618141"
 
 [nix]
 channel = "stable-25_05"
