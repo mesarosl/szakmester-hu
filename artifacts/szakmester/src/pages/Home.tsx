@@ -601,7 +601,7 @@ export function Home() {
               { icon: <CheckCircle className="w-5 h-5 text-green-400" />, text: "Garantált minőség" },
               { icon: <Lightbulb className="w-5 h-5 text-yellow-300" />, text: "Magyar fejlesztés" },
               { icon: <Hammer className="w-5 h-5 text-blue-300" />, text: "50.000+ befejezett munka" },
-              { icon: <Wrench className="w-5 h-5 text-purple-300" />, text: "12 szakma kategória" },
+              { icon: <Wrench className="w-5 h-5 text-purple-300" />, text: "74+ szakma kategória" },
             ].map(({ icon, text }) => (
               <div key={text} className="flex items-center gap-2 text-sm font-semibold text-white/80">
                 {icon}

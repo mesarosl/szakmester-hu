@@ -3,40 +3,7 @@ import type { ElementType } from "react";
 import { Link } from "wouter";
 import { Building2, Car, Briefcase } from "lucide-react";
 import { COUNTY_PATHS } from "./hungaryData";
-
-/* ─── Trade definitions ──────────────────────────────────────────── */
-const HAZ_TRADES = [
-  { id: "villany",   label: "Villanyszerelő",    emoji: "⚡", color: "#f97316" },
-  { id: "viz",       label: "Vízszerelő",         emoji: "🚿", color: "#0ea5e9" },
-  { id: "festo",     label: "Festő",              emoji: "🖌️", color: "#8b5cf6" },
-  { id: "komuves",   label: "Kőműves",            emoji: "🧱", color: "#92400e" },
-  { id: "acs",       label: "Ács",                emoji: "🪚", color: "#b45309" },
-  { id: "burkolo",   label: "Burkoló",            emoji: "🏠", color: "#dc6b19" },
-  { id: "asztalos",  label: "Asztalos",           emoji: "🪵", color: "#78350f" },
-  { id: "gaz",       label: "Gáz-fűtés",         emoji: "🔥", color: "#dc2626" },
-  { id: "gipsz",     label: "Gipszkartonozó",     emoji: "📐", color: "#475569" },
-  { id: "teto",      label: "Tetőfedő",           emoji: "⛺", color: "#4f46e5" },
-  { id: "epitesz",   label: "Építész",            emoji: "📏", color: "#0f766e" },
-  { id: "takari",    label: "Takarítás",          emoji: "🧹", color: "#059669" },
-];
-
-const AUTO_TRADES = [
-  { id: "autoszer",  label: "Autószerelő",        emoji: "🔧", color: "#1e3a8a" },
-  { id: "fenyezo",   label: "Autófényező",         emoji: "🎨", color: "#c2410c" },
-  { id: "karossz",   label: "Karosszériás",        emoji: "🚗", color: "#374151" },
-  { id: "gumi",      label: "Gumiszerelő",         emoji: "🛞", color: "#1f2937" },
-  { id: "autovillany",label: "Autóvillamossági",   emoji: "🔌", color: "#7c3aed" },
-  { id: "diagno",    label: "Diagnosztika",        emoji: "🔍", color: "#0369a1" },
-];
-
-const EGYEB_TRADES = [
-  { id: "kertesz",   label: "Kertész",            emoji: "🌿", color: "#16a34a" },
-  { id: "it",        label: "IT Szakember",        emoji: "💻", color: "#0891b2" },
-  { id: "masszor",   label: "Masszőr",             emoji: "💆", color: "#db2777" },
-  { id: "edzo",      label: "Edző / Tanár",        emoji: "🏋️", color: "#ea580c" },
-  { id: "fotos",     label: "Fotós",               emoji: "📷", color: "#7c3aed" },
-  { id: "varronő",   label: "Varrónő",             emoji: "🧵", color: "#be185d" },
-];
+import { HAZ_TRADES, AUTO_TRADES, EGYEB_TRADES } from "@/lib/categories";
 
 /* ─── Sub-components ─────────────────────────────────────────────── */
 

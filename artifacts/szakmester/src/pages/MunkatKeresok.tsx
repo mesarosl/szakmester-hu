@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
+import { MUNKAKERESO_SPECIALTIES as SPECIALTIES_LIST, MUNKAKERESO_EMOJI_MAP as SPECIALTY_EMOJIS } from "@/lib/categories";
 
 const HUNGARIAN_COUNTIES = [
   "Budapest", "Baranya", "Bács-Kiskun", "Békés", "Borsod-Abaúj-Zemplén",
@@ -16,24 +17,7 @@ const HUNGARIAN_COUNTIES = [
   "Szabolcs-Szatmár-Bereg", "Tolna", "Vas", "Veszprém", "Zala",
 ];
 
-const SPECIALTIES = [
-  "Kőműves", "Villanyszerelő", "Vízszerelő", "Festő-mázoló", "Ács",
-  "Burkoló", "Gipszkartonos", "Kertész", "Hegesztő", "Autószerelő",
-  "Segédmunkás", "Takarító", "Tehergépkocsi-vezető", "Mezőgazdasági munkás",
-  "Raktáros", "Pincér", "Szakács", "Beton- és vasszerelő", "Vakoló",
-  "Tetőfedő", "Egyéb",
-];
-
-const SPECIALTY_EMOJIS: Record<string, string> = {
-  "Kőműves": "🧱", "Villanyszerelő": "⚡", "Vízszerelő": "🚿",
-  "Festő-mázoló": "🖌️", "Ács": "🪚", "Burkoló": "🪨",
-  "Gipszkartonos": "🔧", "Kertész": "🌿", "Hegesztő": "🔥",
-  "Autószerelő": "🚗", "Segédmunkás": "🦺", "Takarító": "🧹",
-  "Tehergépkocsi-vezető": "🚛", "Mezőgazdasági munkás": "🌾",
-  "Raktáros": "📦", "Pincér": "🍽️", "Szakács": "👨‍🍳",
-  "Beton- és vasszerelő": "🏗️", "Vakoló": "🏚️", "Tetőfedő": "🏠",
-  "Egyéb": "💼",
-};
+const SPECIALTIES = SPECIALTIES_LIST;
 
 const STEPS = ["Fiók", "Születési év", "Tapasztalat", "Elérhetőség"];
 

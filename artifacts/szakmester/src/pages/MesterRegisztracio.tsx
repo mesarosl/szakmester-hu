@@ -2,18 +2,13 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { useSeo } from "@/hooks/useSeo";
 import { User, Building2, Phone, Mail, MapPin, Lock, ChevronRight, Check, CreditCard, FileText, ChevronDown, Star, Eye, Clock } from "lucide-react";
+import { MESTER_CATEGORY_GROUPS as CATEGORIES } from "@/lib/categories";
 
 const COUNTIES = [
   "Budapest","Baranya","Bács-Kiskun","Békés","Borsod-Abaúj-Zemplén",
   "Csongrád-Csanád","Fejér","Győr-Moson-Sopron","Hajdú-Bihar","Heves",
   "Jász-Nagykun-Szolnok","Komárom-Esztergom","Nógrád","Pest","Somogy",
   "Szabolcs-Szatmár-Bereg","Tolna","Vas","Veszprém","Zala",
-];
-
-const CATEGORIES = [
-  { group: "🏠 Ház + Lakás", items: ["Villanyszerelő","Vízvezetékszerelő","Kőműves","Gipszkartonozó","Festő-mázolő","Burkoló","Ács-tetőfedő","Asztalos","Lakatos","Kertész-tájrendező","Takarítás-háztartás","Riasztó-kamerarendszer","Klíma-hőszivattyú"] },
-  { group: "🚗 Autó", items: ["Autószerelő","Autófényező","Autókárpitos","Gumiszerelő"] },
-  { group: "⭐ Egyéb", items: ["Fodrász","Körmös","Műszempilla","Kutyaszalon","Számítástechnika","Festő-grafikus","Fotós-videós","Esküvőszervező","Kisüzlet","Egyéb szolgáltatás"] },
 ];
 
 type Step = 1 | 2;

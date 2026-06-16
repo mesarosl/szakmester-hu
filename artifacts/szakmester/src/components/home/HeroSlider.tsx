@@ -12,7 +12,7 @@ const SLIDES = [
     ctaLink: "/szakmesterek",
     ctaSecondary: "Hirdetést feladok",
     ctaSecondaryLink: "/hirdetes-feladasa",
-    badge: "12 szakma kategória",
+    badge: "74+ szakma kategória",
   },
   {
     image: "hero-2.png",

@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link } from "wouter";
 import { useSeo } from "@/hooks/useSeo";
 import { Check, ChevronRight, ChevronLeft, Shield, Eye, EyeOff, Briefcase, MapPin, Mail, Lock, Phone, ChevronDown } from "lucide-react";
+import { MUNKAS_CATEGORIES as CATEGORIES } from "@/lib/categories";
 
 /* ─────────────────────────────────────────── data ─── */
 
@@ -10,27 +11,6 @@ const COUNTIES = [
   "Csongrád-Csanád","Fejér","Győr-Moson-Sopron","Hajdú-Bihar","Heves",
   "Jász-Nagykun-Szolnok","Komárom-Esztergom","Nógrád","Pest","Somogy",
   "Szabolcs-Szatmár-Bereg","Tolna","Vas","Veszprém","Zala",
-];
-
-const CATEGORIES = [
-  { id: "villany",   emoji: "⚡", label: "Villanyszerelő" },
-  { id: "viz",       emoji: "🔧", label: "Vízvezetékszerelő" },
-  { id: "komuves",   emoji: "🧱", label: "Kőműves" },
-  { id: "festo",     emoji: "🎨", label: "Festő-mázolő" },
-  { id: "burkolo",   emoji: "🪵", label: "Burkoló" },
-  { id: "acs",       emoji: "🏠", label: "Ács-tetőfedő" },
-  { id: "asztalos",  emoji: "🪚", label: "Asztalos" },
-  { id: "lakatos",   emoji: "🔩", label: "Lakatos" },
-  { id: "kertesz",   emoji: "🌿", label: "Kertész" },
-  { id: "takaritas", emoji: "🧹", label: "Takarítás" },
-  { id: "auto",      emoji: "🚗", label: "Autószerelő" },
-  { id: "autofeny",  emoji: "🎨", label: "Autófényező" },
-  { id: "informatika",emoji: "💻", label: "Informatikus" },
-  { id: "fodrasz",   emoji: "✂️", label: "Fodrász" },
-  { id: "kormos",    emoji: "💅", label: "Körmös" },
-  { id: "kutyaszalon",emoji: "🐕", label: "Kutyaszalon" },
-  { id: "gipsz",     emoji: "🏗️", label: "Gipszkartonozó" },
-  { id: "egyeb",     emoji: "📌", label: "Egyéb" },
 ];
 
 const WORK_TYPES = [

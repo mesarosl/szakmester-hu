@@ -7,6 +7,7 @@ import type { Master } from "@workspace/api-client-react";
 import { AdBanner } from "@/components/home/AdBanner";
 import { Search, MapPin, UserCheck, Star, ChevronDown, X } from "lucide-react";
 import { Link } from "wouter";
+import { SZAKMESTER_CATEGORY_GROUPS } from "@/lib/categories";
 
 /* ── Hungarian cities + postal codes ────────────────── */
 const LOCATIONS = [
@@ -284,60 +285,8 @@ const LOCATIONS = [
   { label: "Cserszegtomaj", zip: "8372", city: "Cserszegtomaj" },
 ];
 
-/* ── Category groups (matching HungaryMap) ───────────── */
-const CATEGORY_GROUPS = [
-  {
-    id: "haz",
-    label: "Ház & Lakás",
-    emoji: "🏠",
-    color: "#1e3a8a",
-    bg: "#eff6ff",
-    categories: [
-      { slug: "villanyszerelo", name: "Villanyszerelő", emoji: "⚡" },
-      { slug: "vizszerelo", name: "Vízszerelő", emoji: "🚿" },
-      { slug: "festo", name: "Festő", emoji: "🖌️" },
-      { slug: "komuves", name: "Kőműves", emoji: "🧱" },
-      { slug: "acs", name: "Ács", emoji: "🪚" },
-      { slug: "burkolo", name: "Burkoló", emoji: "🪟" },
-      { slug: "asztalos", name: "Asztalos", emoji: "🪵" },
-      { slug: "gazfutes", name: "Gáz-fűtés", emoji: "🔥" },
-      { slug: "gipszkartonos", name: "Gipszkartonos", emoji: "🏗️" },
-      { slug: "tetofedo", name: "Tetőfedő", emoji: "🏠" },
-      { slug: "epitesz", name: "Építész", emoji: "📐" },
-      { slug: "takaritas", name: "Takarítás", emoji: "🧹" },
-    ],
-  },
-  {
-    id: "auto",
-    label: "Autó & Jármű",
-    emoji: "🚗",
-    color: "#b91c1c",
-    bg: "#fef2f2",
-    categories: [
-      { slug: "autoszereolo", name: "Autószerelő", emoji: "🔧" },
-      { slug: "autofenyezo", name: "Autófényező", emoji: "🎨" },
-      { slug: "karosszeria", name: "Karosszéria", emoji: "🚗" },
-      { slug: "gumiszereolo", name: "Gumiszerelő", emoji: "🛞" },
-      { slug: "autovillamossag", name: "Autóvillamosság", emoji: "⚡" },
-      { slug: "diagnosztika", name: "Diagnosztika", emoji: "🔍" },
-    ],
-  },
-  {
-    id: "egyeb",
-    label: "Egyéb",
-    emoji: "📦",
-    color: "#15803d",
-    bg: "#f0fdf4",
-    categories: [
-      { slug: "kertesz", name: "Kertész", emoji: "🌿" },
-      { slug: "it", name: "IT Szakember", emoji: "💻" },
-      { slug: "masseur", name: "Masszőr", emoji: "💆" },
-      { slug: "edzo", name: "Edző / Tanár", emoji: "🏋️" },
-      { slug: "fotografus", name: "Fotós", emoji: "📷" },
-      { slug: "varrono", name: "Varrónő", emoji: "🪡" },
-    ],
-  },
-];
+/* ── Category groups ─────────────────────────────────── */
+const CATEGORY_GROUPS = SZAKMESTER_CATEGORY_GROUPS;
 
 /* ── Location search dropdown ────────────────────────── */
 function LocationPicker({ value, onChange }: {
@@ -645,7 +594,7 @@ export function Szakmesterek() {
             {[
               { val: masters.length > 0 ? `${masters.length}+` : "282+", label: "regisztrált mester" },
               { val: "270+", label: "település" },
-              { val: "12", label: "szakterület" },
+              { val: "74+", label: "szakterület" },
             ].map((s) => (
               <div key={s.label}>
                 <div className="text-2xl font-black text-white">{s.val}</div>
