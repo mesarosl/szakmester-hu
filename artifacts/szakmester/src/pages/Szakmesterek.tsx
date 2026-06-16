@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { useSeo } from "@/hooks/useSeo";
+import { SzakmesterBenefits } from "@/components/szakmester/SzakmesterBenefits";
 import { useListMasters, useListCategories } from "@workspace/api-client-react";
 import { MasterCard, MasterDetail } from "@/components/shared/MasterCard";
 import type { Master } from "@workspace/api-client-react";
@@ -698,7 +699,7 @@ export function Szakmesterek() {
         </div>
 
         {/* Sidebar */}
-        <div className="w-full lg:w-80 shrink-0">
+        <div className="w-full lg:w-80 shrink-0" id="sidebar-col">
           <div className="sticky top-24 flex flex-col gap-5">
             {/* Registration CTA */}
             <div
@@ -752,6 +753,8 @@ export function Szakmesterek() {
           </div>
         </div>
       </div>
+
+      <SzakmesterBenefits />
     </div>
   );
 }

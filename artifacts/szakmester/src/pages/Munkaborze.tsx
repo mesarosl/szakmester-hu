@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useSeo } from "@/hooks/useSeo";
+import { MunkaborzeExplainer } from "@/components/munkaborze/MunkaborzeExplainer";
 import { useListJobs, useCreateJob } from "@workspace/api-client-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -333,6 +334,8 @@ export function Munkaborze() {
           </div>
         </div>
       </div>
+
+      <MunkaborzeExplainer />
 
       {/* ── Search + category filter bar ── */}
       <div className="bg-white border-b shadow-sm">
