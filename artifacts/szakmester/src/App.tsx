@@ -22,6 +22,9 @@ import { Arjegyzek } from "@/pages/Arjegyzek";
 import { Impresszum } from "@/pages/Impresszum";
 import { Rolunk } from "@/pages/Rolunk";
 import { Szabalyzat } from "@/pages/Szabalyzat";
+import { MesterRegisztracio } from "@/pages/MesterRegisztracio";
+import { MunkakersoRegisztracio } from "@/pages/MunkakersoRegisztracio";
+import { Belepés } from "@/pages/Belepés";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -53,6 +56,9 @@ function Router() {
         <Route path="/impresszum" component={Impresszum} />
         <Route path="/rolunk" component={Rolunk} />
         <Route path="/szabalyzat" component={Szabalyzat} />
+        <Route path="/regisztracio/mester" component={MesterRegisztracio} />
+        <Route path="/regisztracio/munkas" component={MunkakersoRegisztracio} />
+        <Route path="/belepés" component={Belepés} />
         <Route component={NotFound} />
       </Switch>
     </Layout>

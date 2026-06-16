@@ -69,15 +69,27 @@ export function Navbar() {
               <Phone className="w-3.5 h-3.5 text-[#f97316]" />
               0630 654 7123
             </a>
-            <Link href="/hirdetes-feladasa">
-              <Button
-                size="sm"
-                className="bg-[#f97316] hover:bg-[#ea6c0a] text-white font-bold px-4 flex items-center gap-1.5 shadow-lg shadow-orange-500/20"
-              >
-                <User className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Belépés</span>
-              </Button>
-            </Link>
+            <div className="flex items-center gap-1.5">
+              <Link href="/belepés">
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="border-white/30 text-white hover:bg-white/10 hover:text-white bg-transparent font-semibold px-3 flex items-center gap-1.5"
+                >
+                  <User className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">Belépés</span>
+                </Button>
+              </Link>
+              <Link href="/regisztracio/mester">
+                <Button
+                  size="sm"
+                  className="bg-[#f97316] hover:bg-[#ea6c0a] text-white font-bold px-4 flex items-center gap-1.5 shadow-lg shadow-orange-500/20"
+                >
+                  <span className="hidden sm:inline">Regisztráció</span>
+                  <span className="sm:hidden">+</span>
+                </Button>
+              </Link>
+            </div>
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
               className="lg:hidden p-2 text-white hover:bg-white/10 rounded transition-colors"

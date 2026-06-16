@@ -7,6 +7,8 @@ import { fileURLToPath } from "url";
 import router from "./routes/index.js";
 import palacsintaRouter from "./routes/palacsinta.js";
 import szakmesterRouter from "./routes/szakmester.js";
+import szakmesterAdminRouter from "./routes/szakmester-admin.js";
+import szakmesterAuthRouter from "./routes/szakmester-auth.js";
 import { logger } from "./lib/logger.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -50,5 +52,7 @@ app.use("/palacsinta-api/uploads", express.static(resolve(__dirname, "../../uplo
 app.use("/api", router);
 app.use("/palacsinta-api", palacsintaRouter);
 app.use("/api/szakmester", szakmesterRouter);
+app.use("/api/szakmester/auth", szakmesterAuthRouter);
+app.use("/api/admin/szakmester", szakmesterAdminRouter);
 
 export default app;

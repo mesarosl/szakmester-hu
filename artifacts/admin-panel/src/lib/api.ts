@@ -152,6 +152,9 @@ export const RECIPE_CATEGORIES = [
   "Protein","Gyerekeknek","Tölcséres","Sundae","Prémium","Alkoholos","Különleges",
 ] as const;
 
+export { szApi } from "./szakmester-api";
+export type { SzCategory, SzMaster, SzJob, SzUser, SzBanner, SzArticle, SzStats } from "./szakmester-api";
+
 export const COUNTIES = [
   "Budapest","Baranya","Bács-Kiskun","Békés","Borsod-Abaúj-Zemplén",
   "Csongrád-Csanád","Fejér","Győr-Moson-Sopron","Hajdú-Bihar","Heves",

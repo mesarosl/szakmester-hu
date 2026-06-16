@@ -1,0 +1,196 @@
+const BASE = "/api/admin/szakmester";
+const TOKEN_KEY = "fagyi_admin_token";
+
+function authHeaders(): Record<string, string> {
+  const t = localStorage.getItem(TOKEN_KEY) ?? "";
+  return t ? { "Authorization": `Bearer ${t}` } : {};
+}
+
+async function req<T>(path: string, options?: RequestInit): Promise<T> {
+  const res = await fetch(`${BASE}${path}`, {
+    credentials: "include",
+    headers: { "Content-Type": "application/json", ...authHeaders(), ...options?.headers },
+    ...options,
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ error: res.statusText }));
+    throw new Error((err as { error?: string }).error ?? res.statusText);
+  }
+  return res.json() as Promise<T>;
+}
+
+async function upload(path: string, formData: FormData): Promise<unknown> {
+  const res = await fetch(`${BASE}${path}`, {
+    method: "POST",
+    credentials: "include",
+    headers: { ...authHeaders() },
+    body: formData,
+  });
+  if (!res.ok) throw new Error(res.statusText);
+  return res.json();
+}
+
+export interface SzCategory {
+  id: number;
+  name: string;
+  slug: string;
+  icon: string;
+  group: string;
+  isActive: boolean;
+  sortOrder: number;
+  createdAt: string;
+}
+
+export interface SzMaster {
+  id: number;
+  name: string;
+  category: string;
+  city: string;
+  county: string;
+  phone: string | null;
+  email: string | null;
+  description: string;
+  image: string | null;
+  views: number;
+  likes: number;
+  packageDays: number;
+  packageStart: string | null;
+  packageEnd: string | null;
+  zipCode: string | null;
+  facebook: string | null;
+  instagram: string | null;
+  tiktok: string | null;
+  youtube: string | null;
+  website: string | null;
+  whatsapp: string | null;
+  viber: string | null;
+  isApproved: boolean;
+  createdAt: string;
+}
+
+export interface SzJob {
+  id: number;
+  title: string;
+  description: string;
+  category: string;
+  city: string;
+  county: string;
+  zipCode: string | null;
+  startDate: string;
+  deadline: string;
+  posterName: string;
+  phone: string | null;
+  email: string | null;
+  whatsappPhone: string | null;
+  viberPhone: string | null;
+  images: string[];
+  isPublic: boolean;
+  approvedAt: string | null;
+  approvedBy: string | null;
+  deletedAt: string | null;
+  createdAt: string;
+}
+
+export interface SzUser {
+  id: number;
+  email: string;
+  role: string;
+  firstName: string;
+  lastName: string;
+  phone: string | null;
+  companyName: string | null;
+  county: string | null;
+  city: string | null;
+  isVerified: boolean;
+  isActive: boolean;
+  createdAt: string;
+}
+
+export interface SzBanner {
+  id: number;
+  type: string;
+  placement: string;
+  image: string;
+  link: string | null;
+  alt: string | null;
+  isActive: boolean;
+  expiresAt: string | null;
+  createdAt: string;
+}
+
+export interface SzArticle {
+  id: number;
+  title: string;
+  slug: string;
+  content: string;
+  excerpt: string | null;
+  image: string | null;
+  category: string;
+  isPublished: boolean;
+  publishedAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface SzStats {
+  masters: number;
+  jobs: number;
+  pendingJobs: number;
+  users: number;
+  categories: number;
+  seekers: number;
+}
+
+export const szApi = {
+  getStats: () => req<SzStats>("/stats"),
+
+  getCategories: () => req<SzCategory[]>("/categories"),
+  createCategory: (data: { name: string; slug: string; icon: string; group: string; sortOrder?: number }) =>
+    req<SzCategory>("/categories", { method: "POST", body: JSON.stringify(data) }),
+  updateCategory: (id: number, data: Partial<SzCategory>) =>
+    req<SzCategory>(`/categories/${id}`, { method: "PUT", body: JSON.stringify(data) }),
+  deleteCategory: (id: number) =>
+    req<{ ok: boolean }>(`/categories/${id}`, { method: "DELETE" }),
+
+  getMasters: () => req<SzMaster[]>("/masters"),
+  approveMaster: (id: number) =>
+    req<SzMaster>(`/masters/${id}/approve`, { method: "POST" }),
+  updateMaster: (id: number, data: Partial<SzMaster>) =>
+    req<SzMaster>(`/masters/${id}`, { method: "PUT", body: JSON.stringify(data) }),
+  deleteMaster: (id: number) =>
+    req<{ ok: boolean }>(`/masters/${id}`, { method: "DELETE" }),
+
+  getJobs: () => req<SzJob[]>("/jobs"),
+  approveJob: (id: number) =>
+    req<SzJob>(`/jobs/${id}/approve`, { method: "POST" }),
+  rejectJob: (id: number) =>
+    req<SzJob>(`/jobs/${id}/reject`, { method: "POST" }),
+
+  getUsers: () => req<SzUser[]>("/users"),
+  updateUser: (id: number, data: { isActive?: boolean; isVerified?: boolean; role?: string }) =>
+    req<SzUser>(`/users/${id}`, { method: "PUT", body: JSON.stringify(data) }),
+
+  getBanners: () => req<SzBanner[]>("/banners"),
+  createBanner: (file: File, opts: { type?: string; placement?: string; link?: string; alt?: string; durationDays?: number }) => {
+    const fd = new FormData();
+    fd.append("image", file);
+    if (opts.type) fd.append("type", opts.type);
+    if (opts.placement) fd.append("placement", opts.placement);
+    if (opts.link) fd.append("link", opts.link);
+    if (opts.alt) fd.append("alt", opts.alt);
+    if (opts.durationDays) fd.append("durationDays", String(opts.durationDays));
+    return upload("/banners", fd) as Promise<SzBanner>;
+  },
+  updateBanner: (id: number, data: { isActive?: boolean; link?: string; alt?: string }) =>
+    req<SzBanner>(`/banners/${id}`, { method: "PUT", body: JSON.stringify(data) }),
+  deleteBanner: (id: number) =>
+    req<{ ok: boolean }>(`/banners/${id}`, { method: "DELETE" }),
+
+  getArticles: () => req<SzArticle[]>("/articles"),
+  createArticle: (data: { title: string; slug: string; content: string; excerpt?: string; image?: string; category?: string; isPublished?: boolean }) =>
+    req<SzArticle>("/articles", { method: "POST", body: JSON.stringify(data) }),
+  updateArticle: (id: number, data: Partial<SzArticle>) =>
+    req<SzArticle>(`/articles/${id}`, { method: "PUT", body: JSON.stringify(data) }),
+  deleteArticle: (id: number) =>
+    req<{ ok: boolean }>(`/articles/${id}`, { method: "DELETE" }),
+};
