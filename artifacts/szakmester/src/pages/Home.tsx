@@ -229,7 +229,84 @@ export function Home() {
       {/* ─── 6. HOW IT WORKS ──────────────────────────────────── */}
       <HowItWorks />
 
-      {/* ─── 7. TIPPEK ÉS TRÜKKÖK TEASER ─────────────────────── */}
+      {/* ─── 7. CSATLAKOZZ / REGISZTRÁCIÓ CTA ─────────────────── */}
+      <div className="py-16 bg-gradient-to-br from-[#0f1f4a] to-[#1e3a8a]">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-10">
+            <span className="inline-block bg-[#f97316]/20 text-[#fbbf24] text-xs font-black uppercase tracking-widest px-3 py-1 rounded-full mb-3">
+              Ingyenes regisztráció
+            </span>
+            <h2 className="text-3xl md:text-4xl font-black text-white mb-3">
+              Csatlakozz te is!
+            </h2>
+            <p className="text-blue-200 text-sm max-w-md mx-auto">
+              Válaszd ki, melyik csoport illik rád — regisztráció 2 perc alatt kész, teljesen ingyenes.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-4xl mx-auto">
+            {/* Szakember */}
+            <Link href="/regisztracio/mester">
+              <div className="bg-white rounded-3xl p-6 shadow-xl hover:scale-105 transition-transform cursor-pointer group border-2 border-transparent hover:border-[#f97316]">
+                <div className="text-5xl mb-4 text-center">🔨</div>
+                <h3 className="text-lg font-black text-[#f97316] text-center mb-2">Szakember vagyok</h3>
+                <p className="text-sm text-gray-600 text-center mb-4">Villanyszerelő, kőműves, festő vagy más szakiparos — hirdesd magad ingyenesen</p>
+                <ul className="space-y-1.5 mb-5">
+                  <li className="flex items-center gap-2 text-xs text-gray-600"><span className="text-green-500 font-bold">✓</span> Ingyenes alap profil</li>
+                  <li className="flex items-center gap-2 text-xs text-gray-600"><span className="text-green-500 font-bold">✓</span> Megrendelők megtalálnak</li>
+                  <li className="flex items-center gap-2 text-xs text-gray-600"><span className="text-green-500 font-bold">✓</span> TikTok, Instagram link a profilon</li>
+                </ul>
+                <div className="w-full py-2.5 rounded-xl bg-[#f97316] text-white font-black text-sm text-center group-hover:bg-[#ea6c0a] transition-colors">
+                  Regisztrálok mesterként →
+                </div>
+              </div>
+            </Link>
+
+            {/* Munkakereső */}
+            <Link href="/regisztracio/munkas">
+              <div className="bg-white rounded-3xl p-6 shadow-xl hover:scale-105 transition-transform cursor-pointer group border-2 border-transparent hover:border-[#1e3a8a]">
+                <div className="text-5xl mb-4 text-center">🔍</div>
+                <h3 className="text-lg font-black text-[#1e3a8a] text-center mb-2">Munkát keresek</h3>
+                <p className="text-sm text-gray-600 text-center mb-4">Alkalmazottként keresel munkát? Jelenj meg a listán — a cégek megkeresnek téged</p>
+                <ul className="space-y-1.5 mb-5">
+                  <li className="flex items-center gap-2 text-xs text-gray-600"><span className="text-green-500 font-bold">✓</span> Valódi neved titokban marad</li>
+                  <li className="flex items-center gap-2 text-xs text-gray-600"><span className="text-green-500 font-bold">✓</span> Teljes / részmunkaidős / alkalmi</li>
+                  <li className="flex items-center gap-2 text-xs text-gray-600"><span className="text-green-500 font-bold">✓</span> Teljesen ingyenes</li>
+                </ul>
+                <div className="w-full py-2.5 rounded-xl bg-[#1e3a8a] text-white font-black text-sm text-center group-hover:bg-[#1e40af] transition-colors">
+                  Regisztrálok munkakeresőként →
+                </div>
+              </div>
+            </Link>
+
+            {/* Megrendelő */}
+            <Link href="/regisztracio/megrendelo">
+              <div className="bg-white rounded-3xl p-6 shadow-xl hover:scale-105 transition-transform cursor-pointer group border-2 border-transparent hover:border-[#0f1f4a]">
+                <div className="text-5xl mb-4 text-center">📋</div>
+                <h3 className="text-lg font-black text-[#0f1f4a] text-center mb-2">Munkát adok fel</h3>
+                <p className="text-sm text-gray-600 text-center mb-4">Felújítást, javítást tervezel? Adj fel hirdetést és a szakemberek megkeresnek</p>
+                <ul className="space-y-1.5 mb-5">
+                  <li className="flex items-center gap-2 text-xs text-gray-600"><span className="text-green-500 font-bold">✓</span> Csak nevet és telefont kell megadni</li>
+                  <li className="flex items-center gap-2 text-xs text-gray-600"><span className="text-green-500 font-bold">✓</span> Szakemberek ajánlatot küldenek</li>
+                  <li className="flex items-center gap-2 text-xs text-gray-600"><span className="text-green-500 font-bold">✓</span> Teljesen ingyenes</li>
+                </ul>
+                <div className="w-full py-2.5 rounded-xl bg-[#0f1f4a] text-white font-black text-sm text-center group-hover:bg-[#1e3a8a] transition-colors">
+                  Regisztrálok megrendelőként →
+                </div>
+              </div>
+            </Link>
+          </div>
+
+          <p className="text-center text-blue-300 text-sm mt-8">
+            Már van fiókod?{" "}
+            <Link href="/belepés" className="text-[#fbbf24] font-bold hover:underline">
+              Belépés itt →
+            </Link>
+          </p>
+        </div>
+      </div>
+
+      {/* ─── 8. TIPPEK ÉS TRÜKKÖK TEASER ─────────────────────── */}
       <div className="py-14 bg-white">
         <div className="container mx-auto px-4">
           <div className="flex items-end justify-between mb-8">
