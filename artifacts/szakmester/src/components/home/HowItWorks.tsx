@@ -417,7 +417,7 @@ export function HowItWorks() {
             ))}
           </div>
           <div className="text-center mt-8">
-            <Link href="/regisztracio">
+            <Link href="/belepés">
               <button className="inline-flex items-center gap-2 bg-[#f97316] hover:bg-[#ea6c0a] text-[#0f1f4a] font-black px-8 py-3.5 rounded-xl shadow-lg shadow-orange-900/30 transition-all hover:scale-105">
                 <UserCheck className="w-4 h-4" />
                 Regisztrálok ingyen — csak nevet adok meg

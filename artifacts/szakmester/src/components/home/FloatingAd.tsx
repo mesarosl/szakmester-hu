@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Link } from "wouter";
 import { X, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -15,7 +16,7 @@ const ADS = [
     body: "Ingyenes profil, korlátlan ajánlat. Lépjen be Magyarország legnagyobb szakember adatbázisába.",
     cta: "Regisztrálok ingyen",
     color: "from-[#c2410c] to-[#f97316]",
-    link: "/hirdetes-feladasa",
+    link: "/regisztracio/mester",
   },
 ];
 
@@ -86,7 +87,7 @@ export function FloatingAd() {
         <h3 className="text-lg font-black mb-2">{ad.title}</h3>
         <p className="text-sm text-white/85 mb-4 leading-relaxed">{ad.body}</p>
 
-        <a href={ad.link}>
+        <Link href={ad.link} onClick={() => { setVisible(false); setDismissed(true); }}>
           <Button
             size="sm"
             className="w-full bg-white text-[#1e3a8a] hover:bg-gray-100 font-bold flex items-center gap-2"
@@ -94,7 +95,7 @@ export function FloatingAd() {
             {ad.cta}
             <ExternalLink className="w-3.5 h-3.5" />
           </Button>
-        </a>
+        </Link>
       </div>
 
       <div className="bg-white px-5 py-2 text-xs text-gray-400 flex justify-between items-center">

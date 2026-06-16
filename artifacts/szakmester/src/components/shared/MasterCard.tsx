@@ -342,7 +342,7 @@ export function MasterDetail({ master, onClose }: { master: Master; onClose: () 
                 📞 Hívás most →
               </a>
               <a
-                href="https://www.szakmester.hu/hirdetes-feladasa"
+                href="/szakmester/munkaborze"
                 className="inline-block bg-white/10 hover:bg-white/20 border border-white/30 text-white font-bold px-6 py-2.5 rounded-xl text-sm transition-all"
               >
                 Hirdetés feladása →
