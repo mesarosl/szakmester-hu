@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "wouter";
 import { useSeo } from "@/hooks/useSeo";
-import { Check, ChevronRight, ChevronLeft, Shield, Eye, EyeOff, Briefcase, MapPin, Mail, Lock, Phone } from "lucide-react";
+import { Check, ChevronRight, ChevronLeft, Shield, Eye, EyeOff, Briefcase, MapPin, Mail, Lock, Phone, ChevronDown } from "lucide-react";
 
 /* ─────────────────────────────────────────── data ─── */
 
@@ -95,6 +95,164 @@ function AnimatedStep({ children, stepKey }: { children: React.ReactNode; stepKe
       }}
     >
       {children}
+    </div>
+  );
+}
+
+/* ─────────────────────────── HogyMukodik ─── */
+
+function AnimatedContent({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
+  const [visible, setVisible] = useState(false);
+  useEffect(() => { const t = setTimeout(() => setVisible(true), delay); return () => clearTimeout(t); }, [delay]);
+  return (
+    <div style={{ opacity: visible ? 1 : 0, transform: visible ? "translateY(0)" : "translateY(16px)", transition: "opacity 0.4s ease, transform 0.4s ease" }}>
+      {children}
+    </div>
+  );
+}
+
+function WorkerProfileMockup() {
+  return (
+    <div className="border-2 border-gray-100 rounded-2xl overflow-hidden shadow-md bg-white">
+      <div className="bg-gradient-to-r from-[#1e3a8a] to-[#0f1f4a] px-4 py-4 flex items-center gap-3">
+        <div className="w-12 h-12 rounded-full bg-[#f97316] flex items-center justify-center text-white font-black text-xl shrink-0">
+          K
+        </div>
+        <div>
+          <p className="font-black text-white text-sm">K. Péter</p>
+          <p className="text-xs text-blue-200">Villanyszerelő · Informatikus</p>
+        </div>
+        <div className="ml-auto text-right">
+          <span className="bg-green-400 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">Aktív</span>
+        </div>
+      </div>
+      <div className="p-4">
+        <div className="grid grid-cols-2 gap-2 mb-3">
+          <div className="bg-green-50 border border-green-100 rounded-xl p-2 text-center">
+            <Eye className="w-3.5 h-3.5 text-green-600 mx-auto mb-0.5" />
+            <p className="text-[10px] font-bold text-green-800">Nyilvános</p>
+            <p className="text-[10px] text-green-700">Becenév, szakma, város</p>
+          </div>
+          <div className="bg-red-50 border border-red-100 rounded-xl p-2 text-center">
+            <EyeOff className="w-3.5 h-3.5 text-red-500 mx-auto mb-0.5" />
+            <p className="text-[10px] font-bold text-red-800">Rejtett</p>
+            <p className="text-[10px] text-red-700">Teljes név, telefon</p>
+          </div>
+        </div>
+        <div className="flex items-center gap-2 text-[10px] text-gray-500 pt-3 border-t border-gray-100">
+          <span>📍 Budapest, Pest</span>
+          <span className="mx-1">·</span>
+          <span>💼 Alkalmi, részmunkaidős</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function HogyMukodik() {
+  const [open, setOpen] = useState(false);
+
+  const steps = [
+    { num: 1, emoji: "🛡️", title: "Regisztrálsz névtelenül", desc: "A neved titokban marad — csak becenevet látnak mások. Ha most máshol dolgozol, a főnököd nem tudja meg.", time: "~3 perc", badge: "bg-orange-100 text-orange-700" },
+    { num: 2, emoji: "🎯", title: "Megadod a szakmád", desc: "Villanyszerelő, kőműves, autószerelő, fodrász... Akár több szakmát is megadhatsz.", time: "~1 perc", badge: "bg-blue-100 text-blue-700" },
+    { num: 3, emoji: "📱", title: "Megkeresnek téged", desc: "Munkáltatók és magánszemélyek látják a profilod és ajánlatot tesznek. Te döntöd el, kit fogadsz.", time: "24–48 óra", badge: "bg-green-100 text-green-700" },
+    { num: 4, emoji: "💰", title: "Elvállalod — kifizet", desc: "Megállapodtok, elvégzed a munkát, átveszed a fizetséget. Egyszerű.", time: "Ahogy akarod", badge: "bg-purple-100 text-purple-700" },
+  ];
+
+  return (
+    <div className="mb-6">
+      <button
+        onClick={() => setOpen(!open)}
+        className="w-full flex items-center justify-between bg-white/10 hover:bg-white/15 rounded-2xl px-5 py-4 text-white font-bold transition-all border border-white/10 group"
+      >
+        <span className="flex items-center gap-3">
+          <span className="text-2xl">💡</span>
+          <span className="text-left">
+            <span className="block text-base font-bold">Hogyan működik a munkakereső regisztráció?</span>
+            <span className="text-white/50 text-xs font-normal">Kattints — profil előnézet is van!</span>
+          </span>
+        </span>
+        <ChevronDown className={`w-5 h-5 shrink-0 text-white/70 group-hover:text-white transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
+      </button>
+
+      {open && (
+        <div className="mt-2 bg-white rounded-3xl shadow-2xl overflow-hidden">
+          {/* Hero */}
+          <div className="bg-gradient-to-br from-[#1e3a8a] to-[#0f1f4a] px-6 py-7 text-center">
+            <AnimatedContent>
+              <div className="text-5xl mb-3">🛡️</div>
+              <h2 className="text-xl font-black text-white mb-1">Névtelen munkakeresés — 4 lépés</h2>
+              <p className="text-blue-200 text-sm max-w-xs mx-auto">
+                Ingyenes. A neved védett. Munkáltatók keresnek meg — nem fordítva.
+              </p>
+            </AnimatedContent>
+          </div>
+
+          <div className="p-6">
+            {/* Steps */}
+            <div className="space-y-3 mb-6">
+              {steps.map((s, i) => (
+                <AnimatedContent key={s.num} delay={i * 100}>
+                  <div className="flex items-start gap-4 p-4 rounded-2xl bg-gray-50 border border-gray-100">
+                    <div className="w-10 h-10 rounded-full bg-[#1e3a8a] text-white font-black text-sm flex items-center justify-center shrink-0">
+                      {s.num}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-2 flex-wrap mb-1">
+                        <span className="text-lg">{s.emoji}</span>
+                        <span className="font-bold text-gray-900 text-sm">{s.title}</span>
+                        <span className={`ml-auto text-[10px] font-bold px-2 py-0.5 rounded-full ${s.badge}`}>{s.time}</span>
+                      </div>
+                      <p className="text-xs text-gray-500 leading-relaxed">{s.desc}</p>
+                    </div>
+                  </div>
+                </AnimatedContent>
+              ))}
+            </div>
+
+            {/* Privacy highlight */}
+            <AnimatedContent delay={400}>
+              <div className="grid grid-cols-2 gap-3 mb-6">
+                <div className="bg-green-50 border-2 border-green-100 rounded-2xl p-3 text-center">
+                  <Eye className="w-5 h-5 text-green-600 mx-auto mb-1" />
+                  <p className="text-xs font-bold text-green-800 mb-1">Mindenki látja:</p>
+                  <p className="text-[10px] text-green-700">✓ Becenév</p>
+                  <p className="text-[10px] text-green-700">✓ Szakma</p>
+                  <p className="text-[10px] text-green-700">✓ Város, megye</p>
+                  <p className="text-[10px] text-green-700">✓ Munkaidő típus</p>
+                </div>
+                <div className="bg-red-50 border-2 border-red-100 rounded-2xl p-3 text-center">
+                  <EyeOff className="w-5 h-5 text-red-500 mx-auto mb-1" />
+                  <p className="text-xs font-bold text-red-800 mb-1">Titokban marad:</p>
+                  <p className="text-[10px] text-red-700">🔒 Teljes neved</p>
+                  <p className="text-[10px] text-red-700">🔒 Telefonszámod</p>
+                  <p className="text-[10px] text-red-700">🔒 E-mail címed</p>
+                  <p className="text-[10px] text-red-700">🔒 Jelszavad</p>
+                </div>
+              </div>
+            </AnimatedContent>
+
+            {/* Profile preview */}
+            <AnimatedContent delay={500}>
+              <div className="mb-5">
+                <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3 flex items-center gap-2">
+                  <Eye className="w-3.5 h-3.5" />
+                  Így fog kinézni a profilod a munkáltatóknak:
+                </p>
+                <WorkerProfileMockup />
+                <p className="text-[10px] text-gray-400 mt-2 text-center">Ez egy minta — a tiéd a saját becenévvel és szakmáddal jelenik meg</p>
+              </div>
+            </AnimatedContent>
+
+            <button
+              onClick={() => setOpen(false)}
+              className="w-full py-3 rounded-xl bg-[#1e3a8a] hover:bg-[#0f1f4a] text-white font-bold text-sm transition-colors"
+            >
+              Rendben, megértettem — regisztrálok! →
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -333,6 +491,9 @@ export function MunkakersoRegisztracio() {
             </span>
           </Link>
         </div>
+
+        {/* Hogyan működik accordion */}
+        <HogyMukodik />
 
         {/* Step bar */}
         <StepBar step={step} total={TOTAL_STEPS} />

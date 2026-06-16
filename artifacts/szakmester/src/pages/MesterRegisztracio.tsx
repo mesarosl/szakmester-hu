@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { useSeo } from "@/hooks/useSeo";
-import { User, Building2, Phone, Mail, MapPin, Lock, ChevronRight, Check, CreditCard, FileText } from "lucide-react";
+import { User, Building2, Phone, Mail, MapPin, Lock, ChevronRight, Check, CreditCard, FileText, ChevronDown, Star, Eye, Clock } from "lucide-react";
 
 const COUNTIES = [
   "Budapest","Baranya","Bács-Kiskun","Békés","Borsod-Abaúj-Zemplén",
@@ -19,34 +19,192 @@ const CATEGORIES = [
 type Step = 1 | 2;
 
 interface Step1Data {
-  email: string;
-  password: string;
-  password2: string;
-  firstName: string;
-  lastName: string;
-  companyName: string;
-  taxNumber: string;
-  bankAccount: string;
-  phone: string;
-  zipCode: string;
-  city: string;
-  county: string;
-  address: string;
+  email: string; password: string; password2: string;
+  firstName: string; lastName: string;
+  companyName: string; taxNumber: string; bankAccount: string;
+  phone: string; zipCode: string; city: string; county: string; address: string;
 }
 
 interface Step2Data {
-  displayName: string;
-  categorySlug: string;
-  description: string;
-  whatsapp: string;
-  viber: string;
-  website: string;
-  facebook: string;
-  instagram: string;
-  tiktok: string;
-  youtube: string;
-  workingHoursWeekday: string;
-  workingHoursWeekend: string;
+  displayName: string; categorySlug: string; description: string;
+  whatsapp: string; viber: string; website: string;
+  facebook: string; instagram: string; tiktok: string; youtube: string;
+  workingHoursWeekday: string; workingHoursWeekend: string;
+}
+
+/* ─── AnimatedContent ─── */
+function AnimatedContent({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
+  const [visible, setVisible] = useState(false);
+  useEffect(() => { const t = setTimeout(() => setVisible(true), delay); return () => clearTimeout(t); }, [delay]);
+  return (
+    <div style={{ opacity: visible ? 1 : 0, transform: visible ? "translateY(0)" : "translateY(16px)", transition: "opacity 0.4s ease, transform 0.4s ease" }}>
+      {children}
+    </div>
+  );
+}
+
+/* ─── ProfileMockup ─── */
+function ProfileMockup({ name, category, city }: { name: string; category: string; city: string }) {
+  return (
+    <div className="border-2 border-gray-100 rounded-2xl overflow-hidden shadow-md bg-white">
+      <div className="h-20 bg-gradient-to-r from-[#0f1f4a] to-[#1e3a8a] relative">
+        <div className="absolute bottom-0 left-4 translate-y-1/2">
+          <img
+            src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=80&h=80&q=80"
+            alt="Mester profil fotó"
+            className="w-14 h-14 rounded-full border-4 border-white object-cover shadow-md"
+          />
+        </div>
+        <div className="absolute top-2 right-3 flex items-center gap-1 bg-green-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
+          <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+          Aktív
+        </div>
+      </div>
+      <div className="pt-9 pb-4 px-4">
+        <div className="flex items-start justify-between gap-2">
+          <div>
+            <h3 className="font-bold text-gray-900 text-sm leading-tight">{name}</h3>
+            <p className="text-xs text-[#f97316] font-semibold mt-0.5">⚡ {category}</p>
+            <p className="text-xs text-gray-500 flex items-center gap-1 mt-1">📍 {city}, Pest megye</p>
+          </div>
+          <div className="text-right shrink-0">
+            <div className="text-amber-400 font-bold text-xs flex items-center gap-0.5">
+              <Star className="w-3 h-3 fill-current" />4.9
+            </div>
+            <p className="text-[10px] text-gray-400">12 értékelés</p>
+          </div>
+        </div>
+        <div className="flex items-center gap-3 mt-3 pt-3 border-t border-gray-100">
+          <div className="flex items-center gap-1.5 text-[10px] text-gray-500">
+            <Eye className="w-3 h-3" /> 248 megtekintés
+          </div>
+          <div className="flex items-center gap-1.5 text-[10px] text-gray-500">
+            <Clock className="w-3 h-3" /> 8:00–17:00
+          </div>
+        </div>
+        <div className="flex items-center gap-2 mt-3">
+          <button className="flex-1 py-1.5 bg-[#f97316] text-white text-xs font-bold rounded-lg">📞 Kapcsolat</button>
+          <span className="text-lg cursor-pointer">📘</span>
+          <span className="text-lg cursor-pointer">📸</span>
+          <span className="text-lg cursor-pointer">🎵</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ─── HogyMukodik ─── */
+function HogyMukodik() {
+  const [open, setOpen] = useState(false);
+
+  const steps = [
+    { num: 1, emoji: "📝", title: "Regisztrálsz", desc: "Megadsz céges adatokat (adószám, bankszámla) és legalább egy social média profilt — TikTok, Instagram, Facebook vagy YouTube.", time: "~5 perc", color: "bg-[#f97316]" },
+    { num: 2, emoji: "🔍", title: "Csapatunk átnézi", desc: "Ellenőrizzük az adószámot, bankszámlát és a közösségi oldalakat — ez biztosítja a megbízhatóságot.", time: "24 óra", color: "bg-[#1e3a8a]" },
+    { num: 3, emoji: "🚀", title: "Profil él!", desc: "Megjelensz a SZAKMESTER.HU-n. Ügyfelek rátalálnak a keresőkben és közvetlenül felveszik veled a kapcsolatot.", time: "Azonnal", color: "bg-green-500" },
+  ];
+
+  return (
+    <div className="mb-6">
+      <button
+        onClick={() => setOpen(!open)}
+        className="w-full flex items-center justify-between bg-white/10 hover:bg-white/15 rounded-2xl px-5 py-4 text-white font-bold transition-all border border-white/10 group"
+      >
+        <span className="flex items-center gap-3">
+          <span className="text-2xl">💡</span>
+          <span className="text-left">
+            <span className="block text-base font-bold">Hogyan működik a mester regisztráció?</span>
+            <span className="text-white/50 text-xs font-normal">Kattints a részletekért — profil előnézet is van!</span>
+          </span>
+        </span>
+        <ChevronDown className={`w-5 h-5 shrink-0 text-white/70 group-hover:text-white transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
+      </button>
+
+      {open && (
+        <div className="mt-2 bg-white rounded-3xl shadow-2xl overflow-hidden">
+          {/* Hero */}
+          <div className="bg-gradient-to-br from-[#0f1f4a] to-[#1e3a8a] px-6 py-7 text-center">
+            <AnimatedContent>
+              <div className="text-5xl mb-3">🏆</div>
+              <h2 className="text-xl font-black text-white mb-1">Regisztrálj mesterként — 3 lépés</h2>
+              <p className="text-blue-200 text-sm max-w-xs mx-auto">
+                Átlagosan 24 órán belül aktív a profilod és elkezdesz megkereséseket kapni.
+              </p>
+            </AnimatedContent>
+          </div>
+
+          <div className="p-6">
+            {/* Steps */}
+            <div className="space-y-3 mb-6">
+              {steps.map((s, i) => (
+                <AnimatedContent key={s.num} delay={i * 100}>
+                  <div className="flex items-start gap-4 p-4 rounded-2xl bg-gray-50 border border-gray-100">
+                    <div className={`w-10 h-10 rounded-full ${s.color} text-white font-black text-sm flex items-center justify-center shrink-0`}>
+                      {s.num}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-2 flex-wrap mb-1">
+                        <span className="text-lg">{s.emoji}</span>
+                        <span className="font-bold text-gray-900 text-sm">{s.title}</span>
+                        <span className={`ml-auto text-xs font-semibold px-2 py-0.5 rounded-full ${s.color} bg-opacity-10 text-gray-700`} style={{ backgroundColor: undefined }}>
+                          <span className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-bold ${s.num === 1 ? "bg-orange-100 text-orange-700" : s.num === 2 ? "bg-blue-100 text-blue-700" : "bg-green-100 text-green-700"}`}>{s.time}</span>
+                        </span>
+                      </div>
+                      <p className="text-xs text-gray-500 leading-relaxed">{s.desc}</p>
+                    </div>
+                  </div>
+                </AnimatedContent>
+              ))}
+            </div>
+
+            {/* Mit kap a mester */}
+            <AnimatedContent delay={300}>
+              <div className="bg-amber-50 border-2 border-amber-100 rounded-2xl p-4 mb-6">
+                <p className="font-bold text-amber-900 text-sm mb-2">✅ Amit a regisztrációval kapsz:</p>
+                <div className="grid grid-cols-2 gap-1.5">
+                  {[
+                    "Saját profiloldal",
+                    "Google keresőben megjelensz",
+                    "Social média linkek",
+                    "Értékelési rendszer",
+                    "Közvetlen kapcsolatfelvétel",
+                    "Referencia fotógaléria",
+                  ].map((b) => (
+                    <div key={b} className="flex items-center gap-1.5 text-xs text-amber-800">
+                      <Check className="w-3 h-3 text-green-600 shrink-0" />{b}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </AnimatedContent>
+
+            {/* Profile preview */}
+            <AnimatedContent delay={400}>
+              <div className="mb-5">
+                <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3 flex items-center gap-2">
+                  <Eye className="w-3.5 h-3.5" />
+                  Így fog kinézni a profilod az ügyfeleknek:
+                </p>
+                <ProfileMockup
+                  name="Kovács Gábor Villanyszerelő"
+                  category="Villanyszerelő"
+                  city="Budapest"
+                />
+                <p className="text-[10px] text-gray-400 mt-2 text-center">Ez egy minta profil — a tiéd a saját neveiddel és fotóddal jelenik meg</p>
+              </div>
+            </AnimatedContent>
+
+            {/* Close CTA */}
+            <button
+              onClick={() => setOpen(false)}
+              className="w-full py-3 rounded-xl bg-[#f97316] hover:bg-[#ea6c0a] text-white font-bold text-sm transition-colors"
+            >
+              Rendben, megértettem — regisztrálok! →
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
 }
 
 export function MesterRegisztracio() {
@@ -117,25 +275,62 @@ export function MesterRegisztracio() {
     }
   }
 
+  /* ── SUCCESS ── */
   if (success) {
+    const displayName = s2.displayName || `${s1.firstName} ${s1.lastName}`;
+    const categoryLabel = (() => {
+      for (const g of CATEGORIES) {
+        for (const item of g.items) {
+          if (item.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-") === s2.categorySlug) return item;
+        }
+      }
+      return s2.categorySlug;
+    })();
+
     return (
       <div className="min-h-screen bg-[#0f1f4a] flex items-center justify-center px-4 py-16">
-        <div className="bg-white rounded-3xl shadow-2xl p-8 max-w-md w-full text-center">
-          <div className="w-20 h-20 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-6">
-            <Check className="w-10 h-10 text-green-600" />
+        <div className="bg-white rounded-3xl shadow-2xl p-8 max-w-md w-full">
+          <div className="text-center mb-6">
+            <div className="w-20 h-20 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-4">
+              <Check className="w-10 h-10 text-green-600" />
+            </div>
+            <h2 className="text-2xl font-bold text-gray-900 mb-2">Sikeres regisztráció! 🎉</h2>
+            <p className="text-gray-600 text-sm mb-1">
+              Köszönjük! <strong>{s1.email}</strong> e-mail címedre küldtük az aktiváló linket.
+            </p>
+            <p className="text-xs text-gray-400">
+              Csapatunk átnézi a profilodat — általában 24 órán belül aktiválják.
+            </p>
           </div>
-          <h2 className="text-2xl font-bold text-gray-900 mb-3">Sikeres regisztráció!</h2>
-          <p className="text-gray-600 mb-2">
-            Köszönjük a regisztrációt! <strong>{s1.email}</strong> e-mail címedre küldtük az aktiváló linket.
-          </p>
-          <p className="text-sm text-gray-500 mb-8">
-            A profil aktiválása után a csapatunk átnézi és jóváhagyja a fiókod — ezt általában 24 órán belül megtesszük.
-          </p>
-          <Link href="/">
-            <button className="w-full py-3 rounded-xl bg-[#0f1f4a] text-white font-bold hover:bg-[#1e3a8a] transition-colors">
-              Vissza a főoldalra
-            </button>
-          </Link>
+
+          {/* Profil előnézet — teszt kép */}
+          <div className="mb-6">
+            <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3 text-center flex items-center justify-center gap-2">
+              <Eye className="w-3.5 h-3.5" /> Így fog kinézni a profilod:
+            </p>
+            <ProfileMockup
+              name={displayName || "Kovács Gábor Villanyszerelő"}
+              category={categoryLabel || "Villanyszerelő"}
+              city={s1.city || "Budapest"}
+            />
+            <div className="mt-3 p-3 bg-blue-50 rounded-xl border border-blue-100 text-xs text-blue-700">
+              <p className="font-semibold mb-1">📸 Tipp: Tegyél fel profilfotót!</p>
+              <p>A képpel rendelkező profilok <strong>3x több megkeresést</strong> kapnak. Profilod szerkesztése a belépés után elérhető.</p>
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <Link href="/">
+              <button className="w-full py-3 rounded-xl bg-[#0f1f4a] text-white font-bold hover:bg-[#1e3a8a] transition-colors text-sm">
+                Vissza a főoldalra
+              </button>
+            </Link>
+            <Link href="/belepés">
+              <button className="w-full py-3 rounded-xl border-2 border-[#f97316] text-[#f97316] font-bold hover:bg-orange-50 transition-colors text-sm">
+                Belépés az e-mail aktiválás után →
+              </button>
+            </Link>
+          </div>
         </div>
       </div>
     );
@@ -154,6 +349,9 @@ export function MesterRegisztracio() {
           <h1 className="text-2xl font-bold text-white mt-4">Mester Regisztráció</h1>
           <p className="text-white/60 mt-2">Kerülj be Magyarország legjobb szakember-adatbázisába!</p>
         </div>
+
+        {/* Hogyan működik accordion */}
+        <HogyMukodik />
 
         {/* Step indicator */}
         <div className="flex items-center justify-center gap-4 mb-8">
@@ -179,12 +377,8 @@ export function MesterRegisztracio() {
             </div>
           )}
 
-          {step === 1 && (
-            <Step1Form data={s1} onChange={setS1} />
-          )}
-          {step === 2 && (
-            <Step2Form data={s2} onChange={setS2} />
-          )}
+          {step === 1 && <Step1Form data={s1} onChange={setS1} />}
+          {step === 2 && <Step2Form data={s2} onChange={setS2} />}
 
           <div className="flex gap-3 mt-8">
             {step === 2 && (
@@ -215,9 +409,7 @@ export function MesterRegisztracio() {
 
           <p className="text-center text-sm text-gray-500 mt-4">
             Már van fiókod?{" "}
-            <Link href="/belepés" className="text-[#f97316] font-semibold hover:underline">
-              Belépés
-            </Link>
+            <Link href="/belepés" className="text-[#f97316] font-semibold hover:underline">Belépés</Link>
           </p>
         </div>
       </div>
@@ -225,7 +417,7 @@ export function MesterRegisztracio() {
   );
 }
 
-function Field({ label, icon: Icon, error, children }: { label: string; icon?: React.ElementType; error?: string; children: React.ReactNode }) {
+function Field({ label, icon: Icon, children }: { label: string; icon?: React.ElementType; children: React.ReactNode }) {
   return (
     <div>
       <label className="block text-sm font-semibold text-gray-700 mb-1 flex items-center gap-1.5">
@@ -233,7 +425,6 @@ function Field({ label, icon: Icon, error, children }: { label: string; icon?: R
         {label}
       </label>
       {children}
-      {error && <p className="text-red-600 text-xs mt-1">{error}</p>}
     </div>
   );
 }
@@ -291,11 +482,7 @@ function Step1Form({ data, onChange }: { data: Step1Data; onChange: (d: Step1Dat
           <Field label="Irányítószám *" icon={MapPin}><TextInput value={data.zipCode} onChange={(v) => set("zipCode", v)} placeholder="1234" /></Field>
           <Field label="Település *" icon={MapPin}><TextInput value={data.city} onChange={(v) => set("city", v)} placeholder="Budapest" /></Field>
           <Field label="Megye *" icon={MapPin}>
-            <select
-              value={data.county}
-              onChange={(e) => set("county", e.target.value)}
-              className="w-full rounded-xl border-2 border-gray-200 focus:border-[#f97316] px-4 py-3 text-sm outline-none transition-colors"
-            >
+            <select value={data.county} onChange={(e) => set("county", e.target.value)} className="w-full rounded-xl border-2 border-gray-200 focus:border-[#f97316] px-4 py-3 text-sm outline-none transition-colors">
               <option value="">Válassz megyét...</option>
               {COUNTIES.map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
@@ -325,16 +512,12 @@ function Step2Form({ data, onChange }: { data: Step2Data; onChange: (d: Step2Dat
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <Field label="Megjelenítési név (ha eltér a cégnévtől)"><TextInput value={data.displayName} onChange={(v) => set("displayName", v)} placeholder="Kovács Gábor Villanyszerelő" /></Field>
         <Field label="Szakma / Kategória *">
-          <select
-            value={data.categorySlug}
-            onChange={(e) => set("categorySlug", e.target.value)}
-            className="w-full rounded-xl border-2 border-gray-200 focus:border-[#f97316] px-4 py-3 text-sm outline-none transition-colors"
-          >
+          <select value={data.categorySlug} onChange={(e) => set("categorySlug", e.target.value)} className="w-full rounded-xl border-2 border-gray-200 focus:border-[#f97316] px-4 py-3 text-sm outline-none transition-colors">
             <option value="">Válassz kategóriát...</option>
             {CATEGORIES.map((g) => (
               <optgroup key={g.group} label={g.group}>
                 {g.items.map((item) => (
-                  <option key={item} value={item.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-")}>
+                  <option key={item} value={item.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-")}>
                     {item}
                   </option>
                 ))}
@@ -347,9 +530,7 @@ function Step2Form({ data, onChange }: { data: Step2Data; onChange: (d: Step2Dat
         <Field label="Munkaidő (hétköznap)"><TextInput value={data.workingHoursWeekday} onChange={(v) => set("workingHoursWeekday", v)} placeholder="8:00–17:00" /></Field>
         <Field label="Munkaidő (hétvége)"><TextInput value={data.workingHoursWeekend} onChange={(v) => set("workingHoursWeekend", v)} placeholder="9:00–13:00" /></Field>
         <div className="sm:col-span-2">
-          <Field label="Weboldal URL">
-            <TextInput value={data.website} onChange={(v) => set("website", v)} placeholder="https://www.kovácsvillanyszerelo.hu" type="url" />
-          </Field>
+          <Field label="Weboldal URL"><TextInput value={data.website} onChange={(v) => set("website", v)} placeholder="https://www.kovácsvillanyszerelo.hu" type="url" /></Field>
         </div>
         <div className="sm:col-span-2">
           <label className="block text-sm font-semibold text-gray-700 mb-1">Bemutatkozás</label>
