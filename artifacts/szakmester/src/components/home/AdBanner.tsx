@@ -1,7 +1,13 @@
 import { Link } from "wouter";
+import { AdSenseUnit } from "@/components/ads/AdSenseUnit";
+
+const SLOT_BILLBOARD = import.meta.env.VITE_ADSENSE_SLOT_BILLBOARD as string | undefined;
+const SLOT_SIDEBAR   = import.meta.env.VITE_ADSENSE_SLOT_SIDEBAR   as string | undefined;
+
+type AdBannerVariant = "leaderboard" | "billboard" | "sidebar" | "skyscraper";
 
 interface AdBannerProps {
-  variant?: "leaderboard" | "billboard" | "sidebar";
+  variant?: AdBannerVariant;
   className?: string;
 }
 
@@ -25,6 +31,7 @@ const LEADERBOARD_ADS = [
 const ad = LEADERBOARD_ADS[0];
 
 export function AdBanner({ variant = "leaderboard", className = "" }: AdBannerProps) {
+  /* ── Leaderboard: belső promo (saját CTA) ── */
   if (variant === "leaderboard") {
     return (
       <div className={`w-full ${className}`}>
@@ -50,27 +57,33 @@ export function AdBanner({ variant = "leaderboard", className = "" }: AdBannerPr
     );
   }
 
+  /* ── Billboard: Google AdSense ── */
   if (variant === "billboard") {
     return (
       <div className={`w-full ${className}`}>
-        <div className="w-full bg-gradient-to-br from-[#0f1f4a] to-[#1e3a8a] rounded-2xl overflow-hidden shadow-lg p-8 md:p-10 text-white flex flex-col md:flex-row items-center gap-6">
-          <div className="flex-1 text-center md:text-left">
-            <span className="text-xs font-black uppercase tracking-widest text-[#fbbf24]">Kiemelt hirdetési felület</span>
-            <h3 className="text-2xl md:text-3xl font-black mt-2">Az Ön vállalkozása ide kerülhetne!</h3>
-            <p className="text-blue-200 mt-2 text-sm">Napi 50.000+ látogató, célzott elérés, prémium pozíció.</p>
-          </div>
-          <div className="shrink-0 flex flex-col items-center gap-3">
-            <div className="text-center">
-              <div className="text-3xl font-black text-[#fbbf24]">9.900 Ft</div>
-              <div className="text-blue-200 text-xs">/ hónaptól</div>
-            </div>
-            <Link href="/reklamanyagok">
-              <button className="bg-[#f97316] hover:bg-[#ea6c0a] text-white font-black px-8 py-3 rounded-xl transition-colors">
-                Érdekel! →
-              </button>
-            </Link>
-          </div>
+        <AdSenseUnit
+          slot={SLOT_BILLBOARD}
+          format="horizontal"
+          style={{ minHeight: 120 }}
+          placeholderLabel="Billboard hirdetési felület"
+        />
+        <div className="text-right mt-1">
+          <span className="text-[10px] text-gray-300 italic">Hirdetés</span>
         </div>
+      </div>
+    );
+  }
+
+  /* ── Sidebar / Skyscraper: Google AdSense ── */
+  if (variant === "sidebar" || variant === "skyscraper") {
+    return (
+      <div className={`w-full ${className}`}>
+        <AdSenseUnit
+          slot={SLOT_SIDEBAR}
+          format="vertical"
+          style={{ minHeight: 250 }}
+          placeholderLabel="Oldalsáv hirdetési felület"
+        />
         <div className="text-right mt-1">
           <span className="text-[10px] text-gray-300 italic">Hirdetés</span>
         </div>
@@ -106,7 +119,6 @@ export function AdvertiserGrid() {
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-3">
-          {/* Active partner spots */}
           {PARTNERS.map((p) => (
             <Link key={p.name} href="/hirdetes-feladasa">
               <div className={`aspect-square rounded-xl border-2 ${p.color} flex flex-col items-center justify-center p-2 text-center hover:scale-105 transition-transform cursor-pointer shadow-sm`}>
@@ -115,7 +127,6 @@ export function AdvertiserGrid() {
               </div>
             </Link>
           ))}
-          {/* Empty / available spots */}
           {EMPTY.map((_, i) => (
             <Link key={i} href="/hirdetes-feladasa">
               <div className="aspect-square bg-white border-2 border-dashed border-gray-200 hover:border-[#f97316] rounded-xl flex flex-col items-center justify-center p-2 text-center cursor-pointer hover:bg-orange-50 transition-all group">
