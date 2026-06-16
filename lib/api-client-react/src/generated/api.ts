@@ -28,6 +28,9 @@ import type {
   JobInput,
   JobSeeker,
   JobSeekerInput,
+  LikeInput,
+  LikeResult,
+  LikeStatus,
   ListJobSeekersParams,
   ListJobsParams,
   ListMastersParams,
@@ -1349,6 +1352,159 @@ export function useGetSzakmesterStats<TData = Awaited<ReturnType<typeof getSzakm
  ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
 
   const queryOptions = getGetSzakmesterStatsQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getToggleLikeUrl = () => {
+
+
+
+
+  return `/api/szakmester/likes`
+}
+
+/**
+ * @summary Toggle IP-based like (toggle on/off)
+ */
+export const toggleLike = async (likeInput: LikeInput, options?: RequestInit): Promise<LikeResult> => {
+
+  return customFetch<LikeResult>(getToggleLikeUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      likeInput,)
+  }
+);}
+
+
+
+
+export const getToggleLikeMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof toggleLike>>, TError,{data: BodyType<LikeInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof toggleLike>>, TError,{data: BodyType<LikeInput>}, TContext> => {
+
+const mutationKey = ['toggleLike'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof toggleLike>>, {data: BodyType<LikeInput>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  toggleLike(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ToggleLikeMutationResult = NonNullable<Awaited<ReturnType<typeof toggleLike>>>
+    export type ToggleLikeMutationBody = BodyType<LikeInput>
+    export type ToggleLikeMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Toggle IP-based like (toggle on/off)
+ */
+export const useToggleLike = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof toggleLike>>, TError,{data: BodyType<LikeInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof toggleLike>>,
+        TError,
+        {data: BodyType<LikeInput>},
+        TContext
+      > => {
+      return useMutation(getToggleLikeMutationOptions(options));
+    }
+
+export const getGetLikeStatusUrl = (type: string,
+    id: number,) => {
+
+
+
+
+  return `/api/szakmester/likes/${type}/${id}`
+}
+
+/**
+ * @summary Get like count and current IP like status
+ */
+export const getLikeStatus = async (type: string,
+    id: number, options?: RequestInit): Promise<LikeStatus> => {
+
+  return customFetch<LikeStatus>(getGetLikeStatusUrl(type,id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetLikeStatusQueryKey = (type: string,
+    id: number,) => {
+    return [
+    `/api/szakmester/likes/${type}/${id}`
+    ] as const;
+    }
+
+
+export const getGetLikeStatusQueryOptions = <TData = Awaited<ReturnType<typeof getLikeStatus>>, TError = ErrorType<unknown>>(type: string,
+    id: number, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getLikeStatus>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetLikeStatusQueryKey(type,id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getLikeStatus>>> = ({ signal }) => getLikeStatus(type,id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: !!(type && id), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getLikeStatus>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetLikeStatusQueryResult = NonNullable<Awaited<ReturnType<typeof getLikeStatus>>>
+export type GetLikeStatusQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary Get like count and current IP like status
+ */
+
+export function useGetLikeStatus<TData = Awaited<ReturnType<typeof getLikeStatus>>, TError = ErrorType<unknown>>(
+ type: string,
+    id: number, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getLikeStatus>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetLikeStatusQueryOptions(type,id,options)
 
   const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
 

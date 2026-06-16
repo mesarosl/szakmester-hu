@@ -150,16 +150,23 @@ const COUNTIES = ["Pest","Fejér","Komárom-Esztergom","Veszprém","Győr-Moson-
 
 export function Munkaborze() {
   useSeo({
-    title: "Munkabörze – Friss munkalehetőségek szakembereknek",
-    description: "Aktuális munkák és megbízások szakembereknek Magyarországon. Hirdessen elvégzendő munkát, vagy találjon friss megbízást 60 km-es körzetben.",
-    keywords: "munkabörze, szakember munka, felújítási munka, villanyszerelő állás, kőműves megbízás, munkahirdetés szakember",
+    title: "Munkabörze – Friss munkalehetőségek szakembereknek | SZAKMESTER.HU",
+    description: "Aktuális szakmunkák és megbízások Magyarországon. Villanyszerelő, kőműves, festő, vízszerelő, asztalos, kertész és más szakember munkahirdetések. Hirdessen elvégzendő munkát ingyen!",
+    keywords: "munkabörze, szakember munka, felújítási munka, villanyszerelő állás, kőműves megbízás, munkahirdetés szakember, vízszerelő munka, festő megbízás, asztalos állás, kertész munka, autószerelő megbízás, gipszkartonos munka, tetőfedő állás, burkoló megbízás, gázszerelő munka, klímaszerelő állás, takarítás megbízás, informatikus munka, ingyenes munkahirdetés, helyi szakember megbízás, munkabörze Budapest, munkabörze Debrecen, munkabörze Miskolc, munkabörze Pécs, munkabörze Győr, munkabörze Szeged, munkabörze Nyíregyháza, munkabörze Kecskemét, elvégzendő munka, szakmunka Magyarország, megbízás szakmunkás",
     canonical: "/munkaborze",
     structuredData: {
       "@context": "https://schema.org",
       "@type": "ItemList",
       "name": "Munkabörze – szakember munkahirdetések",
-      "description": "Aktuális szakmunkák és megbízások Magyarországon",
-      "url": "https://www.szakmester.hu/munkaborze"
+      "description": "Aktuális szakmunkák és megbízások Magyarországon. Villanyszerelőtől az autószerelőig, minden szakma.",
+      "url": "https://www.szakmester.hu/munkaborze",
+      "publisher": {
+        "@type": "Organization",
+        "name": "szakmester.hu",
+        "url": "https://www.szakmester.hu",
+        "telephone": "+36306547123",
+        "email": "info@szakmester.hu"
+      }
     }
   });
   const [searchCity, setSearchCity] = useState("");

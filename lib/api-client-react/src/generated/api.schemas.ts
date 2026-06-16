@@ -118,6 +118,20 @@ export interface SzakmesterStats {
   totalCities: number;
 }
 
+export interface LikeInput {
+  targetType: string;
+  targetId: number;
+}
+
+export interface LikeResult {
+  liked: boolean;
+}
+
+export interface LikeStatus {
+  count: number;
+  liked: boolean;
+}
+
 export interface HealthStatus {
   status: string;
 }

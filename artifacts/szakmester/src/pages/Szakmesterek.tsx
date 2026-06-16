@@ -496,15 +496,54 @@ function CategorySelector({ selectedGroup, selectedCategory, onGroupChange, onCa
 
 /* ── Main page ───────────────────────────────────────── */
 export function Szakmesterek() {
+  const [search, setSearch] = useState("");
+  const [city, setCity] = useState("");
+  const [selectedGroup, setSelectedGroup] = useState<string | null>(null);
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [selectedMaster, setSelectedMaster] = useState<Master | null>(null);
+
+  /* ── Dinamikus SEO — szűrő alapján ── */
+  const activeGroupData = CATEGORY_GROUPS.find((g) => g.id === selectedGroup);
+  const activeCategoryData = activeGroupData?.categories.find((c) => c.slug === selectedCategory);
+  const activeCategoryLabel = activeCategoryData?.name ?? selectedCategory ?? null;
+
+  const seoTitle = activeCategoryLabel
+    ? `${activeCategoryLabel} szakember keresés${city ? ` – ${city}` : ""} | SZAKMESTER.HU`
+    : city
+      ? `Szakember keresés – ${city} | SZAKMESTER.HU`
+      : "Szakmester kereső – Találjon megbízható szakembert közelében | SZAKMESTER.HU";
+
+  const seoDesc = activeCategoryLabel
+    ? `Keressen megbízható ${activeCategoryLabel} szakembert${city ? ` ${city}ban/ben` : " Magyarország bármely városában"}! Ellenőrzött mesterek, ingyenes ajánlatkérés. Szakmester.hu`
+    : city
+      ? `Megbízható szakemberek ${city}ban és környékén – villanyszerelő, kőműves, festő, vízszerelő és más szakma. Szakmester.hu`
+      : "Keressen villanyszerelőt, vízszerelőt, kőművest, festőt, asztalost, kertészt és más szakembert Magyarország bármely városában! Szűrjön helység és szakma szerint. Ingyenes regisztráció szakmestereknek.";
+
+  const seoKeywords = [
+    ...(activeCategoryLabel ? [
+      `${activeCategoryLabel} kereső`,
+      `${activeCategoryLabel} szakember`,
+      `megbízható ${activeCategoryLabel}`,
+      `${activeCategoryLabel} árajánlat`,
+      `${activeCategoryLabel} munkák`,
+      ...(city ? [`${activeCategoryLabel} ${city}`, `${activeCategoryLabel} ${city}ban`] : []),
+    ] : []),
+    ...(city ? [`szakember ${city}`, `mester ${city}`, `${city} felújítás`] : []),
+    "szakmester kereső", "villanyszerelő Budapest", "vízszerelő Debrecen", "festő Győr", "kőműves Pécs",
+    "asztalos Miskolc", "kertész Szeged", "burkoló Veszprém", "gipszkartonos Nyíregyháza",
+    "autószerelő Szombathely", "gázszerelő Kecskemét", "tetőfedő Eger", "klímaszerelő Győr",
+    "szakember keresés Magyarország", "megbízható mester", "helyi szakember", "szakmester.hu",
+  ].join(", ");
+
   useSeo({
-    title: "Szakmester kereső – Találjon megbízható szakembert közelében | szakmester.hu",
-    description: "Keressen villanyszerelőt, vízszerelőt, kőművest, festőt, asztalost, kertészt és más szakembert Magyarország bármely városában! Szűrjön helység és szakma szerint. Ingyenes regisztráció szakmestereknek.",
-    keywords: "szakmester kereső, villanyszerelő Budapest, vízszerelő Debrecen, festő Győr, kőműves Pécs, asztalos Miskolc, kertész Szeged, burkoló Veszprém, gipszkartonos Nyíregyháza, autószerelő Szombathely, gázszerelő Kecskemét, tetőfedő Eger, klímaszerelő Győr, szakember keresés Magyarország, megbízható mester, helyi szakember, szakmester.hu",
+    title: seoTitle,
+    description: seoDesc,
+    keywords: seoKeywords,
     canonical: "/szakmesterek",
     structuredData: {
       "@context": "https://schema.org",
       "@type": "WebPage",
-      "name": "Szakmester kereső – szakmester.hu",
+      "name": activeCategoryLabel ? `${activeCategoryLabel} kereső – szakmester.hu` : "Szakmester kereső – szakmester.hu",
       "description": "Magyarország legnagyobb szakember-kereső portálja. Villanyszerelőtől az ácsmesterig minden szakma, minden városban.",
       "url": "https://www.szakmester.hu/szakmesterek",
       "publisher": {
@@ -513,21 +552,15 @@ export function Szakmesterek() {
         "telephone": "+36306547123",
         "email": "info@szakmester.hu",
         "url": "https://www.szakmester.hu",
-        "logo": "https://www.szakmester.hu/favicon.svg"
+        "logo": "https://www.szakmester.hu/favicon.svg",
       },
       "mainEntity": {
         "@type": "ItemList",
-        "name": "Szakemberek Magyarországon",
+        "name": activeCategoryLabel ? `${activeCategoryLabel} szakemberek Magyarországon` : "Szakemberek Magyarországon",
         "description": "Regisztrált szakmesterek listája: villanyszerelők, kőművesek, festők, vízszerelők és más szakemberek Magyarország minden városából",
-        "numberOfItems": 282
-      }
-    }
+      },
+    },
   });
-  const [search, setSearch] = useState("");
-  const [city, setCity] = useState("");
-  const [selectedGroup, setSelectedGroup] = useState<string | null>(null);
-  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
-  const [selectedMaster, setSelectedMaster] = useState<Master | null>(null);
 
   const { data: masters = [], isLoading } = useListMasters({
     search: search || undefined,
@@ -543,9 +576,6 @@ export function Szakmesterek() {
   };
 
   const hasFilter = search || city || selectedGroup || selectedCategory;
-
-  const activeGroupData = CATEGORY_GROUPS.find((g) => g.id === selectedGroup);
-  const activeCategoryData = activeGroupData?.categories.find((c) => c.slug === selectedCategory);
 
   return (
     <div className="min-h-screen bg-gray-50">

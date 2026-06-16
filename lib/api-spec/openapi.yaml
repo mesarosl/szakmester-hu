@@ -356,6 +356,45 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/SzakmesterStats" }
+
+  /szakmester/likes:
+    post:
+      operationId: toggleLike
+      tags: [szakmester-misc]
+      summary: Toggle IP-based like (toggle on/off)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/LikeInput" }
+      responses:
+        "200":
+          description: Like result
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/LikeResult" }
+
+  /szakmester/likes/{type}/{id}:
+    get:
+      operationId: getLikeStatus
+      tags: [szakmester-misc]
+      summary: Get like count and current IP like status
+      parameters:
+        - name: type
+          in: path
+          required: true
+          schema: { type: string }
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Like status
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/LikeStatus" }
+
 components:
   schemas:
     Master:
@@ -466,6 +505,23 @@ components:
         totalCategories: { type: integer }
         totalCities: { type: integer }
       required: [totalMasters, totalJobs, totalViews, totalCategories, totalCities]
+    LikeInput:
+      type: object
+      properties:
+        targetType: { type: string }
+        targetId: { type: integer }
+      required: [targetType, targetId]
+    LikeResult:
+      type: object
+      properties:
+        liked: { type: boolean }
+      required: [liked]
+    LikeStatus:
+      type: object
+      properties:
+        count: { type: integer }
+        liked: { type: boolean }
+      required: [count, liked]
     HealthStatus:
       type: object
       properties:

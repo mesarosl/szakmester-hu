@@ -363,3 +363,30 @@ export const GetSzakmesterStatsResponse = zod.object({
 })
 
 
+/**
+ * @summary Toggle IP-based like (toggle on/off)
+ */
+export const ToggleLikeBody = zod.object({
+  "targetType": zod.string(),
+  "targetId": zod.number()
+})
+
+export const ToggleLikeResponse = zod.object({
+  "liked": zod.boolean()
+})
+
+
+/**
+ * @summary Get like count and current IP like status
+ */
+export const GetLikeStatusParams = zod.object({
+  "type": zod.coerce.string(),
+  "id": zod.coerce.number()
+})
+
+export const GetLikeStatusResponse = zod.object({
+  "count": zod.number(),
+  "liked": zod.boolean()
+})
+
+

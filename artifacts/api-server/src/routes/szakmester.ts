@@ -1,4 +1,4 @@
-import { Router } from "express";
+import { Router, type Request, type Response } from "express";
 import { db } from "@workspace/db";
 import {
   szakmesterMastersTable,
@@ -6,6 +6,7 @@ import {
   szakmesterJobsTable,
   szakmesterInsuranceLeadsTable,
   szakmesterJobSeekersTable,
+  szakmesterLikesTable,
 } from "@workspace/db";
 import { eq, desc, ilike, or, and, sql } from "drizzle-orm";
 import {
@@ -245,6 +246,88 @@ router.get("/stats", async (_req, res) => {
     totalCategories: categoriesCount?.count ?? 0,
     totalCities: citiesCount?.count ?? 0,
   });
+});
+
+// ─── LIKES (IP alapú szív gomb) ──────────────────────────────────────────────
+
+router.post("/likes", async (req: Request, res: Response) => {
+  const { targetType, targetId } = req.body as { targetType?: string; targetId?: number };
+  if (!targetType || targetId == null) {
+    res.status(400).json({ error: "targetType és targetId kötelező" });
+    return;
+  }
+
+  const ip =
+    (req.headers["x-forwarded-for"] as string | undefined)?.split(",")[0]?.trim() ||
+    req.socket.remoteAddress ||
+    "unknown";
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const postFilters: any[] = [
+    eq(szakmesterLikesTable.targetType, targetType),
+    eq(szakmesterLikesTable.targetId, targetId),
+    eq(szakmesterLikesTable.ipAddress, ip),
+  ];
+
+  const existing = await db
+    .select({ id: szakmesterLikesTable.id })
+    .from(szakmesterLikesTable)
+    .where(and(...postFilters));
+
+  if (existing.length > 0) {
+    // Már like-olta — visszavonjuk
+    await db
+      .delete(szakmesterLikesTable)
+      .where(eq(szakmesterLikesTable.id, existing[0]!.id));
+    res.json({ liked: false });
+    return;
+  }
+
+  await db.insert(szakmesterLikesTable).values({
+    targetType,
+    targetId,
+    ipAddress: ip,
+  });
+  res.json({ liked: true });
+});
+
+router.get("/likes/:type/:id", async (req: Request, res: Response) => {
+  const targetType = String(req.params.type);
+  const targetId = Number(req.params.id);
+  if (!targetType || isNaN(targetId)) {
+    res.status(400).json({ error: "Érvénytelen paraméter" });
+    return;
+  }
+
+  const ip =
+    (req.headers["x-forwarded-for"] as string | undefined)?.split(",")[0]?.trim() ||
+    req.socket.remoteAddress ||
+    "unknown";
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const countFilters: any[] = [
+    eq(szakmesterLikesTable.targetType, targetType),
+    eq(szakmesterLikesTable.targetId, targetId),
+  ];
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const myFilters: any[] = [
+    eq(szakmesterLikesTable.targetType, targetType),
+    eq(szakmesterLikesTable.targetId, targetId),
+    eq(szakmesterLikesTable.ipAddress, ip),
+  ];
+
+  const [countRow] = await db
+    .select({ count: sql<number>`count(*)::int` })
+    .from(szakmesterLikesTable)
+    .where(and(...countFilters));
+
+  const [myLike] = await db
+    .select({ id: szakmesterLikesTable.id })
+    .from(szakmesterLikesTable)
+    .where(and(...myFilters));
+
+  res.json({ count: countRow?.count ?? 0, liked: !!myLike });
 });
 
 export default router;
