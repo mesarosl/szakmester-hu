@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { AdSenseUnit } from "@/components/ads/AdSenseUnit";
+import { AdRotator } from "@/components/ads/AdRotator";
 
 const SLOT_BILLBOARD = import.meta.env.VITE_ADSENSE_SLOT_BILLBOARD as string | undefined;
 const SLOT_SIDEBAR   = import.meta.env.VITE_ADSENSE_SLOT_SIDEBAR   as string | undefined;
@@ -11,6 +11,7 @@ interface AdBannerProps {
   className?: string;
 }
 
+/* ── Leaderboard: always internal promo ── */
 const LEADERBOARD_ADS = [
   {
     label: "PRÉMIUM PARTNER",
@@ -30,8 +31,48 @@ const LEADERBOARD_ADS = [
 
 const ad = LEADERBOARD_ADS[0];
 
+/* ── Promo tartalom: billboard (vízszintes) ── */
+const BillboardPromo = (
+  <div className="w-full h-full bg-gradient-to-br from-[#0f1f4a] to-[#1e3a8a] rounded-2xl flex flex-col md:flex-row items-center gap-6 p-8 md:p-10 text-white">
+    <div className="flex-1 text-center md:text-left">
+      <span className="text-xs font-black uppercase tracking-widest text-[#fbbf24]">Kiemelt hirdetési felület</span>
+      <h3 className="text-2xl md:text-3xl font-black mt-2">Az Ön vállalkozása ide kerülhetne!</h3>
+      <p className="text-blue-200 mt-2 text-sm">Napi 50.000+ látogató, célzott elérés, prémium pozíció.</p>
+    </div>
+    <div className="shrink-0 flex flex-col items-center gap-3">
+      <div className="text-center">
+        <div className="text-3xl font-black text-[#fbbf24]">9.900 Ft</div>
+        <div className="text-blue-200 text-xs">/ hónaptól</div>
+      </div>
+      <Link href="/reklamanyagok">
+        <button className="bg-[#f97316] hover:bg-[#ea6c0a] text-white font-black px-8 py-3 rounded-xl transition-colors">
+          Érdekel! →
+        </button>
+      </Link>
+    </div>
+  </div>
+);
+
+/* ── Promo tartalom: sidebar / skyscraper (függőleges) ── */
+const SidebarPromo = (
+  <div className="w-full h-full bg-gradient-to-b from-[#0f1f4a] to-[#1e3a8a] rounded-2xl flex flex-col items-center justify-center gap-4 p-5 text-white text-center">
+    <div className="text-4xl">👷</div>
+    <div>
+      <p className="text-xs font-black uppercase tracking-widest text-[#fbbf24]">Ön is szakmester?</p>
+      <p className="text-base font-black mt-1">Regisztráljon ingyen!</p>
+      <p className="text-blue-200 text-xs mt-1">Prémiumtól 4.900 Ft/hó</p>
+    </div>
+    <Link href="/regisztracio/mester">
+      <button className="bg-[#f97316] hover:bg-[#ea6c0a] text-white font-black px-5 py-2 rounded-xl text-sm transition-colors">
+        Profil létrehozása →
+      </button>
+    </Link>
+    <p className="text-[10px] text-blue-300">✓ Ingyenes ✓ Privát ✓ Törölhető</p>
+  </div>
+);
+
 export function AdBanner({ variant = "leaderboard", className = "" }: AdBannerProps) {
-  /* ── Leaderboard: belső promo (saját CTA) ── */
+  /* ── Leaderboard: belső promo (soha nem forgó) ── */
   if (variant === "leaderboard") {
     return (
       <div className={`w-full ${className}`}>
@@ -57,15 +98,17 @@ export function AdBanner({ variant = "leaderboard", className = "" }: AdBannerPr
     );
   }
 
-  /* ── Billboard: Google AdSense ── */
+  /* ── Billboard: 4mp promo → AdSense ── */
   if (variant === "billboard") {
     return (
       <div className={`w-full ${className}`}>
-        <AdSenseUnit
+        <AdRotator
           slot={SLOT_BILLBOARD}
-          format="horizontal"
-          style={{ minHeight: 120 }}
-          placeholderLabel="Billboard hirdetési felület"
+          adFormat="horizontal"
+          promoContent={BillboardPromo}
+          promoSeconds={4}
+          minHeight={180}
+          className="w-full rounded-2xl overflow-hidden shadow-lg"
         />
         <div className="text-right mt-1">
           <span className="text-[10px] text-gray-300 italic">Hirdetés</span>
@@ -74,15 +117,17 @@ export function AdBanner({ variant = "leaderboard", className = "" }: AdBannerPr
     );
   }
 
-  /* ── Sidebar / Skyscraper: Google AdSense ── */
+  /* ── Sidebar / Skyscraper: 4mp promo → AdSense ── */
   if (variant === "sidebar" || variant === "skyscraper") {
     return (
       <div className={`w-full ${className}`}>
-        <AdSenseUnit
+        <AdRotator
           slot={SLOT_SIDEBAR}
-          format="vertical"
-          style={{ minHeight: 250 }}
-          placeholderLabel="Oldalsáv hirdetési felület"
+          adFormat="vertical"
+          promoContent={SidebarPromo}
+          promoSeconds={4}
+          minHeight={280}
+          className="w-full rounded-2xl overflow-hidden shadow-lg"
         />
         <div className="text-right mt-1">
           <span className="text-[10px] text-gray-300 italic">Hirdetés</span>
