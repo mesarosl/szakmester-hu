@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Link, useLocation } from "wouter";
-import { Phone, Menu, User, X } from "lucide-react";
+import { Phone, Menu, User, X, Hammer, Search, ClipboardList, ChevronDown } from "lucide-react";
 import { SiFacebook, SiInstagram, SiYoutube, SiTiktok } from "react-icons/si";
 import { Button } from "@/components/ui/button";
 
@@ -15,9 +15,27 @@ const NAV_ITEMS = [
   { label: "Reklámanyagok", path: "/reklamanyagok" },
 ];
 
+const REG_OPTIONS = [
+  { href: "/regisztracio/mester", icon: Hammer, label: "Szakember vagyok", sub: "Hirdetem a szolgáltatásaimat", color: "text-[#f97316]" },
+  { href: "/regisztracio/munkas", icon: Search, label: "Munkát keresek", sub: "Elhelyezkedem vagy állást váltok", color: "text-[#1e3a8a]" },
+  { href: "/regisztracio/megrendelo", icon: ClipboardList, label: "Munkát adok fel", sub: "Hirdetést teszek a munkabörze oldalra", color: "text-[#0f1f4a]" },
+];
+
 export function Navbar() {
   const [location] = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [regOpen, setRegOpen] = useState(false);
+  const regRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function handleClick(e: MouseEvent) {
+      if (regRef.current && !regRef.current.contains(e.target as Node)) {
+        setRegOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClick);
+    return () => document.removeEventListener("mousedown", handleClick);
+  }, []);
 
   return (
     <header className="w-full z-50 sticky top-0 shadow-lg">
@@ -80,15 +98,41 @@ export function Navbar() {
                   <span className="hidden sm:inline">Belépés</span>
                 </Button>
               </Link>
-              <Link href="/regisztracio/mester">
+              {/* Regisztráció dropdown */}
+              <div className="relative" ref={regRef}>
                 <Button
                   size="sm"
+                  onClick={() => setRegOpen(!regOpen)}
                   className="bg-[#f97316] hover:bg-[#ea6c0a] text-white font-bold px-4 flex items-center gap-1.5 shadow-lg shadow-orange-500/20"
                 >
                   <span className="hidden sm:inline">Regisztráció</span>
                   <span className="sm:hidden">+</span>
+                  <ChevronDown className={`w-3 h-3 transition-transform ${regOpen ? "rotate-180" : ""}`} />
                 </Button>
-              </Link>
+                {regOpen && (
+                  <div className="absolute right-0 top-full mt-2 w-64 bg-white rounded-2xl shadow-2xl border border-gray-100 py-2 z-50">
+                    {REG_OPTIONS.map((opt) => {
+                      const Icon = opt.icon;
+                      return (
+                        <Link
+                          key={opt.href}
+                          href={opt.href}
+                          onClick={() => setRegOpen(false)}
+                          className="flex items-center gap-3 px-4 py-3 hover:bg-gray-50 transition-colors"
+                        >
+                          <div className={`w-9 h-9 rounded-xl bg-gray-100 flex items-center justify-center shrink-0 ${opt.color}`}>
+                            <Icon className="w-4 h-4" />
+                          </div>
+                          <div className="min-w-0">
+                            <div className="text-sm font-bold text-gray-800">{opt.label}</div>
+                            <div className="text-xs text-gray-500 truncate">{opt.sub}</div>
+                          </div>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
             </div>
             <button
               onClick={() => setMobileOpen(!mobileOpen)}

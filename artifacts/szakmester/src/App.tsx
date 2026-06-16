@@ -24,6 +24,7 @@ import { Rolunk } from "@/pages/Rolunk";
 import { Szabalyzat } from "@/pages/Szabalyzat";
 import { MesterRegisztracio } from "@/pages/MesterRegisztracio";
 import { MunkakersoRegisztracio } from "@/pages/MunkakersoRegisztracio";
+import { MegrendeloRegisztracio } from "@/pages/MegrendeloRegisztracio";
 import { Belepés } from "@/pages/Belepés";
 
 const queryClient = new QueryClient({
@@ -58,6 +59,7 @@ function Router() {
         <Route path="/szabalyzat" component={Szabalyzat} />
         <Route path="/regisztracio/mester" component={MesterRegisztracio} />
         <Route path="/regisztracio/munkas" component={MunkakersoRegisztracio} />
+        <Route path="/regisztracio/megrendelo" component={MegrendeloRegisztracio} />
         <Route path="/belepés" component={Belepés} />
         <Route component={NotFound} />
       </Switch>

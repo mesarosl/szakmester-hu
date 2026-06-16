@@ -168,6 +168,55 @@ router.post("/register-worker", async (req: Request, res: Response) => {
   res.status(201).json({ ok: true, email: user.email });
 });
 
+// POST /api/szakmester/auth/register-megrendelo
+router.post("/register-megrendelo", async (req: Request, res: Response) => {
+  const {
+    email, password,
+    firstName, lastName,
+    phone, city, county, companyName,
+  } = req.body as Record<string, string>;
+
+  if (!email || !password || !firstName || !lastName || !phone || !county || !city) {
+    res.status(400).json({ error: "Hiányzó kötelező mezők" });
+    return;
+  }
+  if (password.length < 8) {
+    res.status(400).json({ error: "Jelszó minimum 8 karakter" });
+    return;
+  }
+
+  const existing = await db
+    .select({ id: szakmesterUsersTable.id })
+    .from(szakmesterUsersTable)
+    .where(eq(szakmesterUsersTable.email, email.toLowerCase().trim()));
+  if (existing.length > 0) {
+    res.status(409).json({ error: "Ez az e-mail cím már regisztrálva van" });
+    return;
+  }
+
+  const salt = generateSalt();
+  const passwordHash = `${salt}:${hashPassword(password, salt)}`;
+
+  const [user] = await db
+    .insert(szakmesterUsersTable)
+    .values({
+      email: email.toLowerCase().trim(),
+      passwordHash,
+      role: "megrendelo",
+      firstName: firstName.trim(),
+      lastName: lastName.trim(),
+      companyName: companyName?.trim(),
+      phone: phone?.trim(),
+      city: city?.trim(),
+      county: county?.trim(),
+      isVerified: false,
+      isActive: true,
+    })
+    .returning({ id: szakmesterUsersTable.id, email: szakmesterUsersTable.email });
+
+  res.status(201).json({ ok: true, email: user.email });
+});
+
 // POST /api/szakmester/auth/login
 router.post("/login", async (req: Request, res: Response) => {
   const { email, password } = req.body as { email?: string; password?: string };
