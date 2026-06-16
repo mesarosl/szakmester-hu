@@ -1,24 +1,20 @@
 ---
 name: Szakmester.hu fejlesztési specifikáció
-description: Részletes UI/UX és funkcionális elvárások a szakmester.hu oldalhoz (felhasználó által megadott spec)
+description: Teljes fejlesztési feladatlista — főoldal + 5 modul, felhasználó által leírva. Ez a forrás az összes jövőbeli fejlesztési döntéshez.
 ---
 
-# Szakmester.hu – Fejlesztési Spec (felhasználótól)
+# Szakmester.hu – Teljes Fejlesztési Spec
 
-## 1. FŐOLDAL
+## FŐOLDAL (korábbi spec)
 
 ### Térkép Modul
-- A jelenlegi térkép cseréje: méretarányos vektoros SVG (vagy Google Maps API)
-- Teljesen reszponzív (mobile + desktop)
+- Méretarányos vektoros SVG (vagy Google Maps API), reszponzív
 - Pontos megyehatárok
-- **Automatikus 60 km-es sugarú körzet-számítás** a megadott bázisponttól
+- Automatikus 60 km-es sugarú körzet-számítás a megadott bázisponttól
 
 ### Vizuális Szekció-Elválasztó & Kabalafigurák
-- Mesterkereső és Munkabörze szekciót **szigorúan külön sávba** kell bontani
-- Illusztrált karakterfejek (európai stílus):
-  - Építész / Gipszkartonozó → felfelé mutat (Mesterkereső irányába)
-  - Bággeros / Autószerelő → lefelé mutat (Munkabörze felé)
-  - Központi karakter → információs táblát tart, magyarázó szöveggel
+- Mesterkereső és Munkabörze szekciót szigorúan külön sávba kell bontani
+- Illusztrált karakterfejek: Építész/Gipszkartonozó → felfelé (Mesterkereső), Bággeros/Autószerelő → lefelé (Munkabörze), Központi karakter → információs táblát tart
 
 ### Marketing Zóna – fix szövegek
 - „Van egy elvégzendő feladat a házon? Keressen egy jó szakembert!"
@@ -26,17 +22,122 @@ description: Részletes UI/UX és funkcionális elvárások a szakmester.hu olda
 
 ### 3-Szereplős Magyarázó Animáció (képregény-blokk, görgethető)
 1. Megrendelő szomorúan nézi a kidőlt kerítést → „Gond van a ház körül?"
-2. Telefonon **anonim módon** (Viber/WhatsApp) beküldi a munkát → „Adja meg a feladatot teljesen anonim módon, és válassza ki, hol várja az ajánlatokat!"
-3. Helyi mester 60 km-es körzetben kap értesítést és indul → „A helyi szakemberek azonnal értesülnek a munkáról. Gyors és biztonságos kapcsolat."
+2. Telefonon anonim módon beküldi a munkát → „Adja meg a feladatot teljesen anonim módon!"
+3. Helyi mester 60 km-es körzetben értesítést kap → „A helyi szakemberek azonnal értesülnek."
 
-## 2. MESTERKERESŐ MENÜPONT
+---
 
-- Keresősáv mellett: Mester és Eladó nő illusztrációk
-- Vizuális szűrési rendszer
+## 1. MUNKÁS KERESŐ MODUL (Munkavállalói felület)
 
-## Megvalósítási prioritás (javasolt sorrend)
-1. 60 km-es körzet-számítás a térképen
-2. Marketing zóna fix szövegekkel
-3. 3-lépéses magyarázó animáció (képregény-blokk)
-4. Szekció-elválasztó kabalafigurák
-5. Mesterkereső vizuális szűrő
+### Regisztráció (1. lépés)
+- Név, telefonszám, megye, cím, e-mail megadása
+- Automatikus megerősítő e-mail (verifikációs link)
+- Sikeres visszaigazolás után: felhasználónév + jelszó (2x)
+
+### Profil kitöltése (Belépés után)
+- Alapadatok: Név, telefon, e-mail, irányítószám, pontos cím
+- Szakmai adatok: Meglévő kategóriákból kiválasztás (mivel foglalkozott, mit keres)
+- Munkaidő típusa: Teljes / Részmunkaidő / Alkalmi
+
+### Nyilvános profil (Adatvédelem)
+- Megjelenítendő név: opcionális álnév/keresztnév
+- Életkor: kötelező, a név mellett jelenik meg
+- Profilkép: opcionális — ha üres, rendszer logója jelenik meg
+- Kapcsolattartás: e-mail VAGY telefon választható
+- Chat appok: WhatsApp / Viber megjelölése (igen/nem)
+- Bemutatkozás: rövid szöveg (tapasztalatok, váltási szándék, elérhetőségi idősáv pl. 8:00-18:00)
+
+---
+
+## 2. MUNKA BÖRZE MODUL (Megbízói felület)
+
+### Hirdetésfeladás
+- Kategória kiválasztása
+- Helyszín: tetszőleges név + megye + település + irányítószám (Budapest kerületek miatt kötelező)
+- Időzítés: munka kezdési és befejezési dátuma
+- Tartalom: cím + rövid leírás + max. 3 kép feltöltése
+- Kapcsolat: telefon + e-mail + külön WhatsApp/Viber szám (eltérhet a normál hívószámtól)
+
+### Automatikus értesítési rendszer (háttér)
+- Hirdetés feladásakor e-mail megy a megfelelő regisztrált mestereknek
+- Szűrés: azonos kategória + azonos megye + 60 km-es körzet (szomszédos megyékbe is átnyúl)
+- E-mail sablon (céges logóval): "Szakmester - munkabörze: [Feladó neve], [Település], [Munka megnevezése], [Érvényességi időszak], [Link]"
+
+### Megjelenítési logika (időzítés)
+- **0-3. nap (Exkluzív):** Látható a főoldali listában, DE kontaktadatok csak regisztrált Szakmestereknek
+- **4-30. nap (Nyilvános):** Hirdetés + minden kontaktadat mindenki számára látható
+- **30. nap után:** Lejár → ügyfél automatikus e-mailt kap (újra feladhatja)
+
+### Hirdetéskezelés (kliens)
+- Levehető: "Megtaláltam a szakembert" vagy "Törlés"
+- Adatmegőrzés: hirdetés 30 napig marad (statisztika), de kontaktadatok azonnal törlődnek
+
+---
+
+## 3. SZAKMESTER ADMIN PANEL (Mester regisztráció)
+
+### 1. lépés — Kötelező céges adatok
+- E-mail, pontos név, cím, adószám, bankszámlaszám (számlázáshoz), irányítószám, cégnév
+- Nem enged tovább, amíg ezek nincsenek kitöltve
+
+### 2. lépés — Profil és Portfólió
+- Cégnév, pontos cím, irányítószám, megye
+- Céges logó feltöltése (ez lesz a mester adatlapjának főképe)
+- Kategória kiválasztása (autós, házas, Egyéb)
+- Telefon, e-mail, WhatsApp, Viber szám
+- Közösségi média (KÖTELEZŐ): TikTok, Instagram, Facebook, YouTube — mentés nem aktív amíg nincsenek kitöltve
+- Weboldal URL
+- Bemutatkozó leírás + max. 5 referencia kép (ha 3-at tölt fel, 3 jelenik meg)
+- Munkaidő beállítása (hétköznap és hétvége)
+
+### Funkciók
+- **Google Referenciák:** Automatikus értékelés-beágyazás API-n. Ha nincs Google profil → szekció rejtett
+- **Értékelési rendszer:** IP-cím alapú "szív" (kedvelés) gomb a profilok alá
+- **Megosztás:** "iPhone-szerű" natív megosztás — mester adatlap, tippek, videók küldhetők
+- **Belső üzenetküldő:** Csak bejelentkezett tagok küldhetnek üzenetet; nem regisztráltaknak csak hagyományos kontaktok látszanak
+
+### Előfizetési csomagok
+- Ingyenes próbaidőszak is elérhető
+- Csomagok (árak később): 30 napos / 180 napos / 360 napos
+
+---
+
+## 4. FŐ ADMINISZTRÁCIÓ ÉS MODERÁTORI FELÜLET
+
+### A) Moderátori szint
+- **Hirdetés jóváhagyás:** banki számlakivonat alapján szűri + ellenőrzi a befizetést + engedélyezi
+- **Előnézeti státusz:** jóváhagyás előtt csak hirdető neve, megyéje, kategóriája látható
+- **Szövegszűrés:** manuális ellenőrzés + automatikus tiltott szó blokkolás
+- **Automatikus törlés:** be nem fizetett hirdetések 30 nap után törlődnek
+- **Banner/Slider kezelés:** főoldali slider képei, szövegei, linkjei módosíthatók
+- **Reklámfelületek:** minden aloldalhoz külön beállítható fizetett hirdetési felület
+- **Tippek és Trükkök:** cikkek, tanácsok, saját videók feltöltése, szerkesztése
+
+### B) Fő Admin szint
+- Felhasználók és moderátorok kezelése
+- Pénzügyi statisztikák
+- Globális beállítások, teljes felügyelet
+
+---
+
+## 5. GLOBÁLIS KATEGÓRIAKEZELÉS
+
+- Minden létező szolgáltatói kategória benne legyen
+- **"Egyéb" kiterjesztése:** fodrász, kis üzlet, kutyaszalon, körmös, műszempillás stb.
+- **Dinamikus kategória-kezelő az admin felületen:** admin bármikor hozzáadhat új szakmát
+
+---
+
+## Fejlesztési prioritások (javasolt sorrend)
+
+1. DB séma bővítés (user auth, subscriptions, job visibility logika)
+2. Regisztráció + email verifikáció (munkás + mester)
+3. Mester admin panel (profil, portfólió, social linkek)
+4. Munka börze időzítési logika (0-3 nap exkluzív, 4-30 nyilvános)
+5. Automatikus e-mail értesítő (60 km-es körzetszűrő)
+6. Moderátor panel (jóváhagyás, szövegszűrés, banner kezelés)
+7. Értékelési rendszer (IP alapú szív gomb)
+8. Előfizetési csomagok + fizetési integráció
+9. Belső üzenetküldő
+10. Google Referencia beágyazás
+11. Dinamikus kategóriakezelő admin
