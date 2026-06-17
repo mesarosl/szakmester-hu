@@ -1392,6 +1392,102 @@ uri = "file://artifacts/szakmester/public/images/contact-2.png"
 type = "image"
 title = "Hungarian craftsman contact page banner 2"
 
+[[generated]]
+id = "zh4lUfKQDVH3MoNG6KCqa"
+uri = "file://artifacts/szakmester/public/images/prof-titkarno.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "mrPVycT7oD1ExASZqCt6j"
+uri = "file://artifacts/szakmester/public/images/prof-takarito.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "x1HMQkyZXXb4iHlnq3A1j"
+uri = "file://artifacts/szakmester/public/images/prof-favago.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "6GGgrsgqGksG3nvPZuBjH"
+uri = "file://artifacts/szakmester/public/images/prof-acs.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "VtDIgo8zFmDLcWFu7pPVh"
+uri = "file://artifacts/szakmester/public/images/prof-villanyszerelo.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "JXpiSkslKpEnt8nLnH9z_"
+uri = "file://artifacts/szakmester/public/images/prof-autojavito.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "uWZevvb-tYc6Z8_36ai_b"
+uri = "file://artifacts/szakmester/public/images/prof-elado.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "JpQbkg9OI6iFFjnqPO5hX"
+uri = "file://artifacts/szakmester/public/images/prof-gumi.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "2CDrjZcrn47haLlk_MPw1"
+uri = "file://artifacts/szakmester/public/images/prof-kertesz.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "BlxLGLtczWXzpU_ZcthM2"
+uri = "file://artifacts/szakmester/public/images/prof-tanar.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "v2nlXQMvilLnhKsfD8iZe"
+uri = "file://artifacts/szakmester/public/images/prof-fodraz.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "P5a7Stzc9vGYDFTZAtWJ8"
+uri = "file://artifacts/szakmester/public/images/prof-komuves.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "oRCffbRqvOXYaXn8tkTL3"
+uri = "file://artifacts/szakmester/public/images/prof-vizszerelo.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "4HFPwN5_Swyq9H1oy2664"
+uri = "file://artifacts/szakmester/public/images/prof-festo.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "eyBt3J2pcXIMp5VB-k1ia"
+uri = "file://artifacts/szakmester/public/images/prof-hegeszto.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "RMo9x4MbZJVPCmZAZAYaP"
+uri = "file://artifacts/szakmester/public/images/prof-csempezo.png"
+type = "image"
+title = "generated_image"
+
 [[outputs]]
 id = "ZphrtlTtMIWmmGKOdHA86"
 uri = "file://fagylalt-fagyi-com.zip"

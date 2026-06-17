@@ -672,10 +672,13 @@ export function Szakmesterek() {
       {/* ── Hero header ── */}
       <div
         className="relative overflow-hidden py-14 px-4"
-        style={{ background: "linear-gradient(135deg,#0f1f4a 0%,#1e3a8a 60%,#1e40af 100%)" }}
+        style={{
+          backgroundImage: "url('/images/hero-collage.jpg')",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}
       >
-        <div className="absolute inset-0 opacity-[0.04]"
-          style={{ backgroundImage: "radial-gradient(circle, white 1.5px, transparent 1.5px)", backgroundSize: "28px 28px" }} />
+        <div className="absolute inset-0" style={{ background: "linear-gradient(135deg,rgba(15,31,74,0.88) 0%,rgba(30,58,138,0.82) 60%,rgba(30,64,175,0.80) 100%)" }} />
         <div className="container mx-auto relative z-10">
           <div className="text-center mb-8">
             <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 mb-3">
