@@ -1,52 +1,85 @@
+/**
+ * Teljes deploy script — DB export + build + FTP feltöltés
+ * 1. Valós adatokat exportál a DB-ből JSON fájlokba
+ * 2. Buildi a statikus React oldalt
+ * 3. Feltölti FTP-n a Loopia szerverre
+ *
+ * Futtatás: pnpm --filter @workspace/scripts run deploy:ftp
+ */
 import * as ftp from "basic-ftp";
 import path from "path";
 import fs from "fs";
+import { execSync } from "child_process";
 
-const DIST = path.resolve(import.meta.dirname, "../../artifacts/szakmester/dist-static");
+const ROOT  = path.resolve(import.meta.dirname, "../..");
+const DIST  = path.resolve(ROOT, "artifacts/szakmester/dist-static");
+
+async function runStep(label: string, fn: () => void | Promise<void>) {
+  console.log(`\n${label}`);
+  const t0 = Date.now();
+  await fn();
+  console.log(`   ✓ kész (${((Date.now() - t0) / 1000).toFixed(1)}s)`);
+}
 
 async function deploy() {
   const host     = process.env.FTP_HOST;
   const user     = process.env.FTP_USER;
   const password = process.env.FTP_PASSWORD;
-  const dir      = process.env.FTP_DIR ?? "/public_html";
+  const dir      = process.env.FTP_DIR ?? "/szakmester.hu/public_html/";
 
   if (!host || !user || !password) {
-    console.error("❌ Hiányzó környezeti változók: FTP_HOST, FTP_USER, FTP_PASSWORD");
-    console.error("   Állítsd be őket Replit Secrets-ben, majd futtasd újra.");
+    console.error("❌ Hiányzó env: FTP_HOST, FTP_USER, FTP_PASSWORD");
     process.exit(1);
   }
+
+  console.log("════════════════════════════════════════════");
+  console.log("  szakmester.hu → Loopia FTP Deploy");
+  console.log("════════════════════════════════════════════");
+
+  // 1. DB export
+  await runStep("📦 1/3  Adatok exportálása DB-ből...", () => {
+    execSync(
+      "pnpm --filter @workspace/scripts run dump:data",
+      { stdio: "inherit", cwd: ROOT }
+    );
+  });
+
+  // 2. Static build
+  await runStep("🔨 2/3  Statikus build...", () => {
+    execSync(
+      "pnpm --filter @workspace/szakmester exec vite build --config vite.config.static.ts",
+      { stdio: "inherit", cwd: ROOT }
+    );
+  });
 
   if (!fs.existsSync(DIST)) {
-    console.error(`❌ A dist-static mappa nem létezik: ${DIST}`);
-    console.error("   Előbb futtasd a buildet: pnpm --filter @workspace/szakmester exec vite build --config vite.config.static.ts");
+    console.error(`❌ Dist mappa nem található: ${DIST}`);
     process.exit(1);
   }
 
-  const client = new ftp.Client();
-  client.ftp.verbose = false;
+  // 3. FTP feltöltés
+  await runStep(`📤 3/3  FTP feltöltés → ${host}${dir}`, async () => {
+    const client = new ftp.Client();
+    client.ftp.verbose = false;
 
-  try {
-    console.log(`\n🔌 Kapcsolódás: ${host}...`);
-    await client.access({ host, user, password, secure: false });
-    console.log("✅ Kapcsolat felépítve");
+    try {
+      await client.access({ host, user, password, secure: false });
+      await client.ensureDir(dir);
+      await client.cd(dir);
+      await client.uploadFromDir(DIST);
+    } finally {
+      client.close();
+    }
+  });
 
-    console.log(`📂 Könyvtár: ${dir}`);
-    await client.ensureDir(dir);
-    await client.cd(dir);
-
-    console.log(`📤 Feltöltés: ${DIST} → ${dir}`);
-    console.log("   (Ez eltarthat 1-2 percig a fájlok méretétől függően...)\n");
-
-    await client.uploadFromDir(DIST);
-
-    console.log("\n✅ Kész! Az összes fájl feltöltve.");
-    console.log(`🌐 Ellenőrizd: https://www.szakmester.hu`);
-  } catch (err) {
-    console.error("\n❌ FTP hiba:", err instanceof Error ? err.message : err);
-    process.exit(1);
-  } finally {
-    client.close();
-  }
+  console.log("\n════════════════════════════════════════════");
+  console.log("  ✅ SIKERES! Az oldal élő a szerveren.");
+  console.log("  🌐 https://www.szakmester.hu");
+  console.log(`  🕐 ${new Date().toLocaleString("hu-HU")}`);
+  console.log("════════════════════════════════════════════\n");
 }
 
-deploy();
+deploy().catch((err) => {
+  console.error("\n❌ Deploy hiba:", err instanceof Error ? err.message : err);
+  process.exit(1);
+});
