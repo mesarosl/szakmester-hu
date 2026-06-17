@@ -5,9 +5,136 @@ import { useListMasters, useListCategories } from "@workspace/api-client-react";
 import { MasterCard, MasterDetail } from "@/components/shared/MasterCard";
 import type { Master } from "@workspace/api-client-react";
 import { AdBanner } from "@/components/home/AdBanner";
-import { Search, MapPin, UserCheck, Star, ChevronDown, X } from "lucide-react";
+import { Search, MapPin, UserCheck, Star, ChevronDown, X, ExternalLink } from "lucide-react";
 import { Link } from "wouter";
 import { SZAKMESTER_CATEGORY_GROUPS } from "@/lib/categories";
+
+/* ── Sidebar rotating ad panel ───────────────────────────────── */
+const SIDEBAR_ADS = [
+  {
+    emoji: "🏗️",
+    tag: "Prémium hirdetés",
+    title: "Az Ön vállalkozása ide kerülhetne!",
+    body: "Napi 50 000+ látogató, célzott elérés. Prémium sidebar pozíció.",
+    cta: "Ajánlatkérés →",
+    link: "/reklamanyagok",
+    grad: "from-[#0f1f4a] to-[#1e3a8a]",
+    btn: "#f97316",
+  },
+  {
+    emoji: "⚡",
+    tag: "Szakmester hirdetés",
+    title: "Hirdetés feladása egyszerűen",
+    body: "Adja fel munkáját 2 perc alatt. Szakemberek azonnal látják.",
+    cta: "Hirdetést feladok →",
+    link: "/hirdetes-feladasa",
+    grad: "from-[#c2410c] to-[#f97316]",
+    btn: "#ffffff",
+  },
+  {
+    emoji: "👷",
+    tag: "Ingyenes regisztráció",
+    title: "Mesterként regisztráljon ingyen!",
+    body: "Lépjen be Magyarország legnagyobb szakember adatbázisába.",
+    cta: "Regisztrálok →",
+    link: "/regisztracio/mester",
+    grad: "from-[#065f46] to-[#059669]",
+    btn: "#ffffff",
+  },
+];
+
+function SidebarRotatingAd() {
+  const [idx, setIdx] = useState(0);
+  const [fade, setFade] = useState(true);
+
+  useEffect(() => {
+    const t = setInterval(() => {
+      setFade(false);
+      setTimeout(() => {
+        setIdx((i) => (i + 1) % SIDEBAR_ADS.length);
+        setFade(true);
+      }, 300);
+    }, 5000);
+    return () => clearInterval(t);
+  }, []);
+
+  const ad = SIDEBAR_ADS[idx];
+  return (
+    <div
+      className="rounded-2xl overflow-hidden shadow-md transition-opacity duration-300"
+      style={{ opacity: fade ? 1 : 0 }}
+    >
+      <div className={`bg-gradient-to-br ${ad.grad} p-5 text-white`}>
+        <div className="flex items-center gap-2 mb-3">
+          <span className="text-[10px] font-black uppercase tracking-widest bg-white/20 px-2 py-0.5 rounded-full">
+            {ad.tag}
+          </span>
+        </div>
+        <div className="text-3xl mb-2">{ad.emoji}</div>
+        <h4 className="font-black text-base leading-snug mb-2">{ad.title}</h4>
+        <p className="text-white/80 text-xs leading-relaxed mb-4">{ad.body}</p>
+        <Link href={ad.link}>
+          <button
+            className="w-full py-2.5 rounded-xl font-black text-sm transition-all hover:opacity-90 flex items-center justify-center gap-1.5"
+            style={{ background: ad.btn, color: ad.grad.includes("0f1f4a") ? "#0f1f4a" : "#fff" }}
+          >
+            {ad.cta} <ExternalLink className="w-3.5 h-3.5" />
+          </button>
+        </Link>
+      </div>
+      {/* Ad dots indicator */}
+      <div className="bg-white border-t border-gray-100 px-4 py-2 flex items-center justify-between">
+        <span className="text-[10px] text-gray-400 uppercase tracking-widest">Hirdetés</span>
+        <div className="flex gap-1">
+          {SIDEBAR_ADS.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => { setFade(false); setTimeout(() => { setIdx(i); setFade(true); }, 300); }}
+              className={`w-1.5 h-1.5 rounded-full transition-all ${i === idx ? "bg-[#f97316] w-3" : "bg-gray-300"}`}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ── Mobile sticky bottom ad bar ─────────────────────────────── */
+function MobileStickyAd() {
+  const [visible, setVisible] = useState(true);
+  const [adIdx, setAdIdx] = useState(0);
+
+  useEffect(() => {
+    const t = setInterval(() => setAdIdx((i) => (i + 1) % SIDEBAR_ADS.length), 6000);
+    return () => clearInterval(t);
+  }, []);
+
+  if (!visible) return null;
+  const ad = SIDEBAR_ADS[adIdx];
+
+  return (
+    <div className="fixed bottom-0 left-0 right-0 z-40 lg:hidden">
+      <div className={`bg-gradient-to-r ${ad.grad} flex items-center gap-3 px-4 py-2.5 shadow-[0_-2px_12px_rgba(0,0,0,0.2)]`}>
+        <span className="text-lg shrink-0">{ad.emoji}</span>
+        <div className="flex-1 min-w-0">
+          <p className="text-white font-black text-xs leading-tight truncate">{ad.title}</p>
+          <p className="text-white/70 text-[10px] truncate">{ad.body}</p>
+        </div>
+        <Link href={ad.link} className="shrink-0">
+          <button className="bg-white/20 hover:bg-white/30 text-white font-black text-[11px] px-3 py-1.5 rounded-lg transition-all whitespace-nowrap">
+            Részletek
+          </button>
+        </Link>
+        <button
+          onClick={() => setVisible(false)}
+          className="shrink-0 text-white/60 hover:text-white p-1"
+        >
+          <X className="w-4 h-4" />
+        </button>
+      </div>
+    </div>
+  );
+}
 
 /* ── Hungarian cities + postal codes ────────────────── */
 const LOCATIONS = [
@@ -702,30 +829,8 @@ export function Szakmesterek() {
               </div>
             </div>
 
-            {/* Top reviews */}
-            <div className="bg-white rounded-2xl border p-5">
-              <h4 className="font-black text-[#0f1f4a] mb-3 text-sm flex items-center gap-1.5">
-                <Star className="w-4 h-4 text-[#fbbf24] fill-[#fbbf24]" /> Legutóbbi értékelések
-              </h4>
-              {[
-                { name: "Kovács M.", text: "Gyors és precíz munka, ajánlom!", stars: 5, trade: "Villanyszerelő" },
-                { name: "Tóth A.", text: "Megbízható, pontos, korrekt ár.", stars: 5, trade: "Kőműves" },
-                { name: "Nagy B.", text: "Profin oldotta meg a problémát.", stars: 4, trade: "Vízszerelő" },
-              ].map((r) => (
-                <div key={r.name} className="border-t pt-3 mt-3 first:border-t-0 first:pt-0 first:mt-0">
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="font-bold text-xs text-gray-800">{r.name}</span>
-                    <span className="text-[10px] text-gray-400">{r.trade}</span>
-                  </div>
-                  <div className="flex gap-0.5 mb-1">
-                    {Array.from({ length: r.stars }).map((_, i) => (
-                      <Star key={i} className="w-3 h-3 text-[#fbbf24] fill-[#fbbf24]" />
-                    ))}
-                  </div>
-                  <p className="text-xs text-gray-500 italic">„{r.text}"</p>
-                </div>
-              ))}
-            </div>
+            {/* Rotating ad panel — replaces reviews */}
+            <SidebarRotatingAd />
 
             {/* Ad banner */}
             <AdBanner variant="skyscraper" />
@@ -734,6 +839,7 @@ export function Szakmesterek() {
       </div>
 
       <SzakmesterBenefits />
+      <MobileStickyAd />
     </div>
   );
 }
