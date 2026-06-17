@@ -2,6 +2,6 @@
 - [Fagyi dark espresso theme](fagyi-dark-theme.md) — site-wide dark theme applied; coral primary kept for CTAs, gold accent for decorative elements.
 - [Szakmester.hu fejlesztési spec](szakmester-spec.md) — felhasználó által adott részletes UI/UX elvárások: 60km-es körzet, kabalafigurák, 3-lépéses képregény-animáció, marketing zóna fix szövegei.
 - [Future: iPhone admin app](iphone-admin-plan.md) — after go-live, build a mobile admin app (Expo) where user picks a site (fagyi/palacsinta) by tapping its logo, then manages that site's content; requested explicitly for iPhone use.
-- [Szakmester static deploy állapot](szakmester-static-deploy.md) — statikus build + PHP admin + FTP script kész, FTP credentials még hiányoznak.
+- [Szakmester static deploy + hash routing](szakmester-static-deploy.md) — AppStatic.tsx hash routing (useHashLocation); JS redirect a /#/ prefixhez; minden route-ot szinkronban kell tartani App.tsx és AppStatic.tsx között.
 - [Szakmester categories shared source](szakmester-categories.md) — all 74 categories in lib/categories.ts; all 5 pages import from there; seed script in scripts/src/seed-szakmester-categories.ts.
 - [PRIMARY PROJECT: szakmester.hu](primary-project.md) — ez a projekt elsődleges célja a szakmester.hu; minden session elején fókuszálj a canvas szakmester.hu frame-jére (artifact:v3:artifacts/szakmester); a többi projekt (fagyi, palacsinta) másodlagos.
