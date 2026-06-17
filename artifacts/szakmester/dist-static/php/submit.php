@@ -1,0 +1,145 @@
+<?php
+/**
+ * szakmester.hu — Loopia PHP form handler
+ * Minden form beküldést emailben továbbít az adminnak.
+ * Replit API szerver NÉLKÜL is működik.
+ */
+
+header('Content-Type: application/json; charset=utf-8');
+
+if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    http_response_code(204);
+    exit;
+}
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    http_response_code(405);
+    echo json_encode(['error' => 'Method not allowed']);
+    exit;
+}
+
+$raw  = file_get_contents('php://input');
+$data = json_decode($raw, true);
+if (!is_array($data)) $data = [];
+
+$type = isset($_GET['type']) ? trim($_GET['type']) : '';
+$to   = 'info@szakmester.hu';
+$from = 'noreply@szakmester.hu';
+$headers = implode("\r\n", [
+    "From: szakmester.hu <$from>",
+    "Reply-To: $from",
+    "MIME-Version: 1.0",
+    "Content-Type: text/plain; charset=UTF-8",
+    "Content-Transfer-Encoding: 8bit",
+]);
+
+function s($data, $key) {
+    return isset($data[$key]) ? trim((string)$data[$key]) : '-';
+}
+
+function nl() { return "\n"; }
+
+switch ($type) {
+
+    case 'job':
+        $subject = '=?UTF-8?B?' . base64_encode('Új munkabörze hirdetés: ' . s($data, 'title')) . '?=';
+        $body  = "ÚJ MUNKABÖRZE HIRDETÉS" . nl() . str_repeat('-', 40) . nl();
+        $body .= "Cím: "       . s($data, 'title')       . nl();
+        $body .= "Kategória: " . s($data, 'category')    . nl();
+        $body .= "Város: "     . s($data, 'city')        . nl();
+        $body .= "Megye: "     . s($data, 'county')      . nl();
+        $body .= "Kezdés: "    . s($data, 'startDate')   . nl();
+        $body .= "Határidő: "  . s($data, 'deadline')    . nl();
+        $body .= nl() . "Leírás:" . nl() . s($data, 'description') . nl();
+        $body .= nl() . "KAPCSOLAT:" . nl();
+        $body .= "Feladó neve: " . s($data, 'posterName')  . nl();
+        $body .= "Telefon: "     . s($data, 'phone')       . nl();
+        $body .= "Email: "       . s($data, 'email')       . nl();
+        $body .= "WhatsApp: "    . s($data, 'whatsapp')    . nl();
+        $body .= "Viber: "       . s($data, 'viber')       . nl();
+        break;
+
+    case 'seeker':
+        $subject = '=?UTF-8?B?' . base64_encode('Új munkakereső: ' . s($data, 'name')) . '?=';
+        $body  = "ÚJ MUNKAKERESŐ REGISZTRÁCIÓ" . nl() . str_repeat('-', 40) . nl();
+        $body .= "Név: "           . s($data, 'name')        . nl();
+        $body .= "Szakterület: "   . s($data, 'specialty')   . nl();
+        $body .= "Megye: "         . s($data, 'county')      . nl();
+        $body .= "Város: "         . s($data, 'city')        . nl();
+        $body .= "Születési év: "  . s($data, 'birthYear')   . nl();
+        $body .= "Munkavégzés: "   . s($data, 'workType')    . nl();
+        $body .= nl() . "Tapasztalat:" . nl() . s($data, 'workHistory') . nl();
+        $body .= nl() . "ELÉRHETŐSÉG:" . nl();
+        $body .= "Telefon: " . s($data, 'phone') . nl();
+        $body .= "Email: "   . s($data, 'email') . nl();
+        break;
+
+    case 'insurance':
+        $subject = '=?UTF-8?B?' . base64_encode('Biztosítási ajánlatkérő: ' . s($data, 'name')) . '?=';
+        $body  = "BIZTOSÍTÁSI AJÁNLATKÉRŐ" . nl() . str_repeat('-', 40) . nl();
+        $body .= "Név: "                . s($data, 'name')          . nl();
+        $body .= "Telefon: "            . s($data, 'phone')         . nl();
+        $body .= "Email: "              . s($data, 'email')         . nl();
+        $body .= "Biztosítás típusa: "  . s($data, 'insuranceType') . nl();
+        break;
+
+    case 'register-master':
+        $subject = '=?UTF-8?B?' . base64_encode('Új mester regisztráció: ' . s($data, 'firstName') . ' ' . s($data, 'lastName')) . '?=';
+        $body  = "ÚJ MESTER REGISZTRÁCIÓ" . nl() . str_repeat('-', 40) . nl();
+        $body .= "Név: "       . s($data, 'firstName') . ' ' . s($data, 'lastName') . nl();
+        $body .= "Email: "     . s($data, 'email')       . nl();
+        $body .= "Cég neve: "  . s($data, 'companyName') . nl();
+        $body .= "Adószám: "   . s($data, 'taxNumber')   . nl();
+        $body .= "Bankszámla: ". s($data, 'bankAccount') . nl();
+        $body .= "Telefon: "   . s($data, 'phone')       . nl();
+        $body .= "Cím: "       . s($data, 'zipCode') . ' ' . s($data, 'city') . ', ' . s($data, 'county') . nl();
+        $body .= nl() . "PROFIL ADATOK:" . nl();
+        $body .= "Megjelenő név: " . s($data, 'displayName') . nl();
+        $body .= "Kategória: "     . s($data, 'categorySlug') . nl();
+        $body .= "Leírás: "        . s($data, 'description')  . nl();
+        $body .= "WhatsApp: "      . s($data, 'whatsapp')     . nl();
+        $body .= "Viber: "         . s($data, 'viber')        . nl();
+        $body .= "Weboldal: "      . s($data, 'website')      . nl();
+        $body .= "Facebook: "      . s($data, 'facebook')     . nl();
+        $body .= "Instagram: "     . s($data, 'instagram')    . nl();
+        $body .= "TikTok: "        . s($data, 'tiktok')       . nl();
+        $body .= "YouTube: "       . s($data, 'youtube')      . nl();
+        break;
+
+    case 'register-worker':
+        $subject = '=?UTF-8?B?' . base64_encode('Új munkakereső regisztráció: ' . s($data, 'name')) . '?=';
+        $body  = "ÚJ MUNKAKERESŐ REGISZTRÁCIÓ" . nl() . str_repeat('-', 40) . nl();
+        $body .= "Név: "          . s($data, 'name')        . nl();
+        $body .= "Email: "        . s($data, 'email')       . nl();
+        $body .= "Telefon: "      . s($data, 'phone')       . nl();
+        $body .= "Szakterület: "  . s($data, 'specialty')   . nl();
+        $body .= "Megye: "        . s($data, 'county')      . nl();
+        $body .= "Város: "        . s($data, 'city')        . nl();
+        $body .= "Születési év: " . s($data, 'birthYear')   . nl();
+        $body .= "Munkavégzés: "  . s($data, 'workType')    . nl();
+        $body .= nl() . "Tapasztalat:" . nl() . s($data, 'workHistory') . nl();
+        break;
+
+    case 'register-megrendelo':
+        $subject = '=?UTF-8?B?' . base64_encode('Új megrendelő: ' . s($data, 'firstName') . ' ' . s($data, 'lastName')) . '?=';
+        $body  = "ÚJ MEGRENDELŐ REGISZTRÁCIÓ" . nl() . str_repeat('-', 40) . nl();
+        $body .= "Név: "    . s($data, 'firstName') . ' ' . s($data, 'lastName') . nl();
+        $body .= "Email: "  . s($data, 'email')  . nl();
+        $body .= "Telefon: ". s($data, 'phone')  . nl();
+        $body .= "Cím: "    . s($data, 'city') . ', ' . s($data, 'county') . nl();
+        break;
+
+    default:
+        http_response_code(400);
+        echo json_encode(['error' => 'Ismeretlen form tipus']);
+        exit;
+}
+
+$sent = mail($to, $subject, $body, $headers);
+
+if ($sent) {
+    echo json_encode(['ok' => true]);
+} else {
+    http_response_code(500);
+    echo json_encode(['error' => 'Email küldési hiba']);
+}
