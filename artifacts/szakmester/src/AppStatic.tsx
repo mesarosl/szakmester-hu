@@ -4,6 +4,9 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
+import { installStaticFetchInterceptor } from "@/lib/static-fetch-interceptor";
+
+installStaticFetchInterceptor();
 
 import { Layout } from "@/components/layout/Layout";
 import { Home } from "@/pages/Home";

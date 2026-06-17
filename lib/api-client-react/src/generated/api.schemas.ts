@@ -132,6 +132,69 @@ export interface LikeStatus {
   liked: boolean;
 }
 
+export interface MasterProfile {
+  id: number;
+  userId: number;
+  /** @nullable */
+  displayName?: string | null;
+  /** @nullable */
+  logo?: string | null;
+  /** @nullable */
+  categorySlug?: string | null;
+  /** @nullable */
+  description?: string | null;
+  /** @nullable */
+  zipCode?: string | null;
+  /** @nullable */
+  city?: string | null;
+  /** @nullable */
+  county?: string | null;
+  /** @nullable */
+  phone?: string | null;
+  /** @nullable */
+  whatsapp?: string | null;
+  /** @nullable */
+  viber?: string | null;
+  /** @nullable */
+  website?: string | null;
+  /** @nullable */
+  facebook?: string | null;
+  /** @nullable */
+  instagram?: string | null;
+  /** @nullable */
+  tiktok?: string | null;
+  /** @nullable */
+  youtube?: string | null;
+  /** @nullable */
+  workingHoursWeekday?: string | null;
+  /** @nullable */
+  workingHoursWeekend?: string | null;
+  isPublic: boolean;
+  isApproved: boolean;
+  likes: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface MasterProfileInput {
+  displayName?: string;
+  categorySlug?: string;
+  description?: string;
+  zipCode?: string;
+  city?: string;
+  county?: string;
+  phone?: string;
+  whatsapp?: string;
+  viber?: string;
+  website?: string;
+  facebook?: string;
+  instagram?: string;
+  tiktok?: string;
+  youtube?: string;
+  workingHoursWeekday?: string;
+  workingHoursWeekend?: string;
+}
+
 export interface HealthStatus {
   status: string;
 }

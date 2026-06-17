@@ -184,6 +184,48 @@ paths:
               schema: { $ref: "#/components/schemas/Master" }
         "404":
           description: Not found
+  /szakmester/masters/{id}/profile:
+    get:
+      operationId: getMasterProfile
+      tags: [szakmester-masters]
+      summary: Get extended master profile by user ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Master profile
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MasterProfile" }
+        "404":
+          description: Not found
+    put:
+      operationId: updateMasterProfile
+      tags: [szakmester-masters]
+      summary: Update extended master profile (requires session)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/MasterProfileInput" }
+      responses:
+        "200":
+          description: Updated profile
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MasterProfile" }
+        "401":
+          description: Unauthorized
+        "403":
+          description: Forbidden
   /szakmester/masters/{id}/view:
     post:
       operationId: recordMasterView
@@ -522,6 +564,53 @@ components:
         count: { type: integer }
         liked: { type: boolean }
       required: [count, liked]
+    MasterProfile:
+      type: object
+      properties:
+        id: { type: integer }
+        userId: { type: integer }
+        displayName: { type: ["string", "null"] }
+        logo: { type: ["string", "null"] }
+        categorySlug: { type: ["string", "null"] }
+        description: { type: ["string", "null"] }
+        zipCode: { type: ["string", "null"] }
+        city: { type: ["string", "null"] }
+        county: { type: ["string", "null"] }
+        phone: { type: ["string", "null"] }
+        whatsapp: { type: ["string", "null"] }
+        viber: { type: ["string", "null"] }
+        website: { type: ["string", "null"] }
+        facebook: { type: ["string", "null"] }
+        instagram: { type: ["string", "null"] }
+        tiktok: { type: ["string", "null"] }
+        youtube: { type: ["string", "null"] }
+        workingHoursWeekday: { type: ["string", "null"] }
+        workingHoursWeekend: { type: ["string", "null"] }
+        isPublic: { type: boolean }
+        isApproved: { type: boolean }
+        likes: { type: integer }
+        createdAt: { type: string }
+        updatedAt: { type: string }
+      required: [id, userId, isPublic, isApproved, likes, createdAt, updatedAt]
+    MasterProfileInput:
+      type: object
+      properties:
+        displayName: { type: string }
+        categorySlug: { type: string }
+        description: { type: string }
+        zipCode: { type: string }
+        city: { type: string }
+        county: { type: string }
+        phone: { type: string }
+        whatsapp: { type: string }
+        viber: { type: string }
+        website: { type: string }
+        facebook: { type: string }
+        instagram: { type: string }
+        tiktok: { type: string }
+        youtube: { type: string }
+        workingHoursWeekday: { type: string }
+        workingHoursWeekend: { type: string }
     HealthStatus:
       type: object
       properties:

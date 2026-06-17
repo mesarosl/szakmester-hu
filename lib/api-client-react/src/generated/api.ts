@@ -36,6 +36,8 @@ import type {
   ListMastersParams,
   ListRecipesParams,
   Master,
+  MasterProfile,
+  MasterProfileInput,
   RateRecipeBody,
   RatingSummary,
   Recipe,
@@ -681,6 +683,155 @@ export function useGetMaster<TData = Awaited<ReturnType<typeof getMaster>>, TErr
 
 
 
+
+export const getGetMasterProfileUrl = (id: number,) => {
+
+
+
+
+  return `/api/szakmester/masters/${id}/profile`
+}
+
+/**
+ * @summary Get extended master profile by user ID
+ */
+export const getMasterProfile = async (id: number, options?: RequestInit): Promise<MasterProfile> => {
+
+  return customFetch<MasterProfile>(getGetMasterProfileUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetMasterProfileQueryKey = (id: number,) => {
+    return [
+    `/api/szakmester/masters/${id}/profile`
+    ] as const;
+    }
+
+
+export const getGetMasterProfileQueryOptions = <TData = Awaited<ReturnType<typeof getMasterProfile>>, TError = ErrorType<void>>(id: number, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getMasterProfile>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetMasterProfileQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getMasterProfile>>> = ({ signal }) => getMasterProfile(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: !!(id), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getMasterProfile>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetMasterProfileQueryResult = NonNullable<Awaited<ReturnType<typeof getMasterProfile>>>
+export type GetMasterProfileQueryError = ErrorType<void>
+
+
+/**
+ * @summary Get extended master profile by user ID
+ */
+
+export function useGetMasterProfile<TData = Awaited<ReturnType<typeof getMasterProfile>>, TError = ErrorType<void>>(
+ id: number, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getMasterProfile>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetMasterProfileQueryOptions(id,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getUpdateMasterProfileUrl = (id: number,) => {
+
+
+
+
+  return `/api/szakmester/masters/${id}/profile`
+}
+
+/**
+ * @summary Update extended master profile (requires session)
+ */
+export const updateMasterProfile = async (id: number,
+    masterProfileInput: MasterProfileInput, options?: RequestInit): Promise<MasterProfile> => {
+
+  return customFetch<MasterProfile>(getUpdateMasterProfileUrl(id),
+  {
+    ...options,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      masterProfileInput,)
+  }
+);}
+
+
+
+
+export const getUpdateMasterProfileMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateMasterProfile>>, TError,{id: number;data: BodyType<MasterProfileInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateMasterProfile>>, TError,{id: number;data: BodyType<MasterProfileInput>}, TContext> => {
+
+const mutationKey = ['updateMasterProfile'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateMasterProfile>>, {id: number;data: BodyType<MasterProfileInput>}> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  updateMasterProfile(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateMasterProfileMutationResult = NonNullable<Awaited<ReturnType<typeof updateMasterProfile>>>
+    export type UpdateMasterProfileMutationBody = BodyType<MasterProfileInput>
+    export type UpdateMasterProfileMutationError = ErrorType<void>
+
+    /**
+ * @summary Update extended master profile (requires session)
+ */
+export const useUpdateMasterProfile = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateMasterProfile>>, TError,{id: number;data: BodyType<MasterProfileInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof updateMasterProfile>>,
+        TError,
+        {id: number;data: BodyType<MasterProfileInput>},
+        TContext
+      > => {
+      return useMutation(getUpdateMasterProfileMutationOptions(options));
+    }
 
 export const getRecordMasterViewUrl = (id: number,) => {
 

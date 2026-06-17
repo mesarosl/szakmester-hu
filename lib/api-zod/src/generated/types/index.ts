@@ -22,6 +22,8 @@ export * from './listJobsParams';
 export * from './listMastersParams';
 export * from './listRecipesParams';
 export * from './master';
+export * from './masterProfile';
+export * from './masterProfileInput';
 export * from './rateRecipeBody';
 export * from './ratingSummary';
 export * from './recipe';

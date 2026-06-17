@@ -258,6 +258,37 @@ router.post("/login", async (req: Request, res: Response) => {
   });
 });
 
+// POST /api/szakmester/auth/verify-email
+router.post("/verify-email", async (req: Request, res: Response) => {
+  const { token } = req.body as { token?: string };
+  if (!token) {
+    res.status(400).json({ error: "Token kötelező" });
+    return;
+  }
+
+  const [user] = await db
+    .select()
+    .from(szakmesterUsersTable)
+    .where(eq(szakmesterUsersTable.verifyToken, token));
+
+  if (!user) {
+    res.status(400).json({ error: "Érvénytelen vagy lejárt token" });
+    return;
+  }
+
+  if (user.verifyTokenExpiry && new Date(user.verifyTokenExpiry) < new Date()) {
+    res.status(400).json({ error: "A verifikációs link lejárt" });
+    return;
+  }
+
+  await db
+    .update(szakmesterUsersTable)
+    .set({ isVerified: true, verifyToken: null, verifyTokenExpiry: null })
+    .where(eq(szakmesterUsersTable.id, user.id));
+
+  res.json({ ok: true, message: "E-mail sikeresen megerősítve" });
+});
+
 // POST /api/szakmester/auth/logout
 router.post("/logout", (req: Request, res: Response) => {
   req.session.destroy(() => {

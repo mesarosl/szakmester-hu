@@ -199,6 +199,95 @@ export const GetMasterResponse = zod.object({
 
 
 /**
+ * @summary Get extended master profile by user ID
+ */
+export const GetMasterProfileParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const GetMasterProfileResponse = zod.object({
+  "id": zod.number(),
+  "userId": zod.number(),
+  "displayName": zod.string().nullish(),
+  "logo": zod.string().nullish(),
+  "categorySlug": zod.string().nullish(),
+  "description": zod.string().nullish(),
+  "zipCode": zod.string().nullish(),
+  "city": zod.string().nullish(),
+  "county": zod.string().nullish(),
+  "phone": zod.string().nullish(),
+  "whatsapp": zod.string().nullish(),
+  "viber": zod.string().nullish(),
+  "website": zod.string().nullish(),
+  "facebook": zod.string().nullish(),
+  "instagram": zod.string().nullish(),
+  "tiktok": zod.string().nullish(),
+  "youtube": zod.string().nullish(),
+  "workingHoursWeekday": zod.string().nullish(),
+  "workingHoursWeekend": zod.string().nullish(),
+  "isPublic": zod.boolean(),
+  "isApproved": zod.boolean(),
+  "likes": zod.number(),
+  "createdAt": zod.string(),
+  "updatedAt": zod.string()
+})
+
+
+/**
+ * @summary Update extended master profile (requires session)
+ */
+export const UpdateMasterProfileParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const UpdateMasterProfileBody = zod.object({
+  "displayName": zod.string().optional(),
+  "categorySlug": zod.string().optional(),
+  "description": zod.string().optional(),
+  "zipCode": zod.string().optional(),
+  "city": zod.string().optional(),
+  "county": zod.string().optional(),
+  "phone": zod.string().optional(),
+  "whatsapp": zod.string().optional(),
+  "viber": zod.string().optional(),
+  "website": zod.string().optional(),
+  "facebook": zod.string().optional(),
+  "instagram": zod.string().optional(),
+  "tiktok": zod.string().optional(),
+  "youtube": zod.string().optional(),
+  "workingHoursWeekday": zod.string().optional(),
+  "workingHoursWeekend": zod.string().optional()
+})
+
+export const UpdateMasterProfileResponse = zod.object({
+  "id": zod.number(),
+  "userId": zod.number(),
+  "displayName": zod.string().nullish(),
+  "logo": zod.string().nullish(),
+  "categorySlug": zod.string().nullish(),
+  "description": zod.string().nullish(),
+  "zipCode": zod.string().nullish(),
+  "city": zod.string().nullish(),
+  "county": zod.string().nullish(),
+  "phone": zod.string().nullish(),
+  "whatsapp": zod.string().nullish(),
+  "viber": zod.string().nullish(),
+  "website": zod.string().nullish(),
+  "facebook": zod.string().nullish(),
+  "instagram": zod.string().nullish(),
+  "tiktok": zod.string().nullish(),
+  "youtube": zod.string().nullish(),
+  "workingHoursWeekday": zod.string().nullish(),
+  "workingHoursWeekend": zod.string().nullish(),
+  "isPublic": zod.boolean(),
+  "isApproved": zod.boolean(),
+  "likes": zod.number(),
+  "createdAt": zod.string(),
+  "updatedAt": zod.string()
+})
+
+
+/**
  * @summary Record a profile view
  */
 export const RecordMasterViewParams = zod.object({

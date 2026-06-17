@@ -7,6 +7,8 @@ import {
   szakmesterInsuranceLeadsTable,
   szakmesterJobSeekersTable,
   szakmesterLikesTable,
+  szakmesterMasterProfilesTable,
+  szakmesterUsersTable,
 } from "@workspace/db";
 import { eq, desc, ilike, or, and, sql } from "drizzle-orm";
 import {
@@ -328,6 +330,90 @@ router.get("/likes/:type/:id", async (req: Request, res: Response) => {
     .where(and(...myFilters));
 
   res.json({ count: countRow?.count ?? 0, liked: !!myLike });
+});
+
+// GET /api/szakmester/masters/:id/profile — bővített mester profil (user alapú)
+router.get("/masters/:id/profile", async (req, res) => {
+  const userId = Number(req.params.id);
+  if (!userId || isNaN(userId)) {
+    res.status(400).json({ error: "Érvénytelen azonosító" });
+    return;
+  }
+  const [profile] = await db
+    .select()
+    .from(szakmesterMasterProfilesTable)
+    .where(eq(szakmesterMasterProfilesTable.userId, userId));
+  if (!profile) {
+    res.status(404).json({ error: "Profil nem található" });
+    return;
+  }
+  res.json(profile);
+});
+
+// PUT /api/szakmester/masters/:id/profile — bővített profil frissítése (bejelentkezett user)
+router.put("/masters/:id/profile", async (req, res) => {
+  const session = req.session as { szakmesterUserId?: number; szakmesterUserRole?: string };
+  const userId = Number(req.params.id);
+  if (!userId || isNaN(userId)) {
+    res.status(400).json({ error: "Érvénytelen azonosító" });
+    return;
+  }
+  if (!session.szakmesterUserId) {
+    res.status(401).json({ error: "Nincs bejelentkezve" });
+    return;
+  }
+  if (session.szakmesterUserRole !== "admin" && session.szakmesterUserId !== userId) {
+    res.status(403).json({ error: "Nincs jogosultság" });
+    return;
+  }
+
+  const {
+    displayName, categorySlug, description,
+    zipCode, city, county, phone,
+    whatsapp, viber, website,
+    facebook, instagram, tiktok, youtube,
+    workingHoursWeekday, workingHoursWeekend,
+  } = req.body as Record<string, string | undefined>;
+
+  const [existing] = await db
+    .select({ id: szakmesterMasterProfilesTable.id })
+    .from(szakmesterMasterProfilesTable)
+    .where(eq(szakmesterMasterProfilesTable.userId, userId));
+
+  const updateData = {
+    displayName: displayName ?? null,
+    categorySlug: categorySlug ?? null,
+    description: description ?? null,
+    zipCode: zipCode ?? null,
+    city: city ?? null,
+    county: county ?? null,
+    phone: phone ?? null,
+    whatsapp: whatsapp ?? null,
+    viber: viber ?? null,
+    website: website ?? null,
+    facebook: facebook ?? null,
+    instagram: instagram ?? null,
+    tiktok: tiktok ?? null,
+    youtube: youtube ?? null,
+    workingHoursWeekday: workingHoursWeekday ?? null,
+    workingHoursWeekend: workingHoursWeekend ?? null,
+    updatedAt: new Date(),
+  };
+
+  if (existing) {
+    const [updated] = await db
+      .update(szakmesterMasterProfilesTable)
+      .set(updateData)
+      .where(eq(szakmesterMasterProfilesTable.userId, userId))
+      .returning();
+    res.json(updated);
+  } else {
+    const [created] = await db
+      .insert(szakmesterMasterProfilesTable)
+      .values({ userId, ...updateData })
+      .returning();
+    res.json(created);
+  }
 });
 
 export default router;
