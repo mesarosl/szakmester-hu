@@ -163,141 +163,51 @@ export function MunkatKeresok() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* ── Hero ── */}
-      <div className="relative overflow-hidden bg-[#0f1f4a] text-white py-12 px-4">
-        <div className="absolute inset-0 opacity-[0.04]"
-          style={{ backgroundImage: "radial-gradient(circle, white 1.5px, transparent 1.5px)", backgroundSize: "28px 28px" }} />
-        <div className="container mx-auto relative z-10">
-          <div className="flex flex-col lg:flex-row items-center gap-10">
-
-            {/* LEFT: szöveg */}
-            <div className="flex-1 text-center lg:text-left">
-              <div className="inline-flex items-center gap-2 bg-white/10 text-white/80 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4">
-                <Briefcase className="w-3.5 h-3.5" /> Munkaerő portál
-              </div>
-              <h1 className="text-4xl md:text-5xl font-black mb-4 leading-tight">
-                Munkát kereső <span className="text-[#f97316]">szakemberek</span>
-              </h1>
-              <p className="text-blue-200 text-base max-w-xl mb-6">
-                Regisztrált munkakeresők listája megye szerint — egyetemistától az ácson, varrónyőn, asztalon, programozón át a marketingesig. Vegye fel velük a kapcsolatot közvetlenül.
-              </p>
-              <button
-                onClick={openModal}
-                className="inline-flex items-center gap-2 bg-[#f97316] hover:bg-[#ea6c0a] text-white font-black px-8 py-3.5 rounded-xl transition-all shadow-lg shadow-orange-500/25 text-base hover:scale-105"
-              >
-                <PlusCircle className="w-5 h-5" /> Regisztrálok munkát keresőként
-              </button>
-
-              {/* Stats */}
-              <div className="flex flex-wrap justify-center lg:justify-start gap-6 mt-8 pt-6 border-t border-white/10">
-                <div className="text-center">
-                  <div className="text-2xl font-black text-[#f97316]">{seekers.length}</div>
-                  <div className="text-blue-200 text-xs mt-0.5">Aktív profil</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-2xl font-black text-[#fbbf24]">{HUNGARIAN_COUNTIES.length}</div>
-                  <div className="text-blue-200 text-xs mt-0.5">Megye</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-2xl font-black text-white">{SPECIALTIES.length - 1}</div>
-                  <div className="text-blue-200 text-xs mt-0.5">Szakterület</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-2xl font-black text-green-400">Ingyenes</div>
-                  <div className="text-blue-200 text-xs mt-0.5">Regisztráció</div>
-                </div>
-              </div>
-            </div>
-
-            {/* RIGHT: fotó kollázs — Magyar munkások */}
-            <div className="shrink-0 w-full lg:w-[420px]">
-              {/* Kollázs fejléc */}
-              <div className="flex items-center gap-2 mb-3">
-                <div className="h-px flex-1 bg-white/20" />
-                <span className="text-white/50 text-[10px] uppercase tracking-widest font-bold">Ők keresnek nálunk munkát</span>
-                <div className="h-px flex-1 bg-white/20" />
-              </div>
-
-              {/* 2+1 képes rács */}
-              <div className="grid grid-cols-2 gap-2">
-                {/* Bal felső — nagy, 2 sor magas */}
-                <div className="row-span-2 rounded-2xl overflow-hidden relative h-[220px] lg:h-[260px]">
-                  <img
-                    src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=400&q=80"
-                    alt="Ács szakember"
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                  <div className="absolute bottom-3 left-3">
-                    <span className="bg-white/20 backdrop-blur-sm text-white text-[11px] font-bold px-2 py-1 rounded-lg">🪚 Ács / Épületes</span>
-                  </div>
-                </div>
-
-                {/* Jobb felső */}
-                <div className="rounded-2xl overflow-hidden relative h-[125px] lg:h-[126px]">
-                  <img
-                    src="https://images.unsplash.com/photo-1571171637578-41bc2dd41cd2?auto=format&fit=crop&w=400&q=80"
-                    alt="Programozó"
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                  <div className="absolute bottom-2 left-2">
-                    <span className="bg-white/20 backdrop-blur-sm text-white text-[10px] font-bold px-2 py-0.5 rounded-lg">💻 Informatikus</span>
-                  </div>
-                </div>
-
-                {/* Jobb alsó */}
-                <div className="rounded-2xl overflow-hidden relative h-[125px] lg:h-[126px]">
-                  <img
-                    src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=400&q=80"
-                    alt="Varrónő"
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                  <div className="absolute bottom-2 left-2">
-                    <span className="bg-white/20 backdrop-blur-sm text-white text-[10px] font-bold px-2 py-0.5 rounded-lg">🧵 Varrónő</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Egyéb szakma badge-ek */}
-              <div className="flex flex-wrap gap-1.5 mt-3">
-                {["🎓 Egyetemista", "🪵 Asztalos", "📢 Marketinges", "🛋️ Bútorszerelő", "🌿 Kertész", "🍽️ Felszolgáló"].map((tag) => (
-                  <span key={tag} className="bg-white/10 border border-white/20 text-white/80 text-[11px] px-2.5 py-1 rounded-full font-medium">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-          </div>
+      {/* ── Hero — fotó háttér sok arccal ── */}
+      <div className="relative overflow-hidden text-white py-16 px-4 min-h-[400px] flex items-center">
+        <div className="absolute inset-0">
+          <img
+            src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1600&q=80"
+            alt="Munkát kereső szakemberek"
+            className="w-full h-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-[#0f1f4a]/78" />
+          <div className="absolute inset-0 opacity-[0.03]"
+            style={{ backgroundImage: "radial-gradient(circle, white 1.5px, transparent 1.5px)", backgroundSize: "28px 28px" }} />
         </div>
-      </div>
-
-      {/* ── 4 oszlopos Google hirdetés blokk ── */}
-      <div className="bg-white border-b border-gray-100 py-4 px-4">
-        <div className="container mx-auto">
-          <p className="text-[10px] text-gray-400 uppercase tracking-widest font-bold text-center mb-3">Hirdetés</p>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            {[
-              { emoji: "🏗️", title: "Munkások keresve", sub: "Hirdetőknek ideális felület", cta: "Részletek" },
-              { emoji: "📋", title: "Állásajánlat feladás", sub: "Célzott szakember elérés", cta: "Megtudom" },
-              { emoji: "💼", title: "Toborzási csomag", sub: "Google kampány szakembereknek", cta: "Ajánlat" },
-              { emoji: "🎯", title: "Hirdessen itt!", sub: "50 000+ látogató / hó", cta: "Kapcsolat" },
-            ].map((ad) => (
-              <a
-                key={ad.title}
-                href="mailto:info@szakmester.hu?subject=Hirdetési érdeklődés"
-                className="group flex items-center gap-3 bg-gray-50 hover:bg-orange-50 border border-gray-200 hover:border-[#f97316]/40 rounded-xl px-4 py-3 transition-all"
-              >
-                <span className="text-2xl shrink-0">{ad.emoji}</span>
-                <div className="flex-1 min-w-0">
-                  <p className="text-xs font-black text-gray-900 leading-tight group-hover:text-[#f97316] transition-colors">{ad.title}</p>
-                  <p className="text-[10px] text-gray-500 leading-tight mt-0.5">{ad.sub}</p>
-                </div>
-                <span className="shrink-0 text-[10px] font-bold text-[#f97316] opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">{ad.cta} →</span>
-              </a>
-            ))}
+        <div className="container mx-auto relative z-10 text-center">
+          <div className="inline-flex items-center gap-2 bg-white/10 text-white/80 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4">
+            <Briefcase className="w-3.5 h-3.5" /> Munkaerő portál
+          </div>
+          <h1 className="text-4xl md:text-5xl font-black mb-4 leading-tight">
+            Munkát kereső <span className="text-[#f97316]">szakemberek</span>
+          </h1>
+          <p className="text-blue-200 text-lg max-w-2xl mx-auto mb-8">
+            Regisztrált munkakeresők listája megye szerint. Vegye fel velük a kapcsolatot telefonon vagy emailen.
+          </p>
+          <button
+            onClick={openModal}
+            className="inline-flex items-center gap-2 bg-[#f97316] hover:bg-[#ea6c0a] text-white font-black px-8 py-3.5 rounded-xl transition-all shadow-lg shadow-orange-500/25 text-base hover:scale-105"
+          >
+            <PlusCircle className="w-5 h-5" /> Regisztrálok munkát keresőként
+          </button>
+          <div className="flex flex-wrap justify-center gap-8 mt-10 pt-8 border-t border-white/10">
+            <div className="text-center">
+              <div className="text-3xl font-black text-[#f97316]">{seekers.length}</div>
+              <div className="text-blue-200 text-sm mt-0.5">Aktív profil</div>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl font-black text-[#fbbf24]">{HUNGARIAN_COUNTIES.length}</div>
+              <div className="text-blue-200 text-sm mt-0.5">Megye</div>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl font-black text-white">{SPECIALTIES.length - 1}</div>
+              <div className="text-blue-200 text-sm mt-0.5">Szakterület</div>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl font-black text-green-400">Ingyenes</div>
+              <div className="text-blue-200 text-sm mt-0.5">Regisztráció</div>
+            </div>
           </div>
         </div>
       </div>
@@ -393,10 +303,10 @@ export function MunkatKeresok() {
         {/* ── Cards grid ── */}
         {!isLoading && seekers.length > 0 && (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-            {seekers.map((s) => {
+            {seekers.flatMap((s, idx) => {
               const emoji = SPECIALTY_EMOJIS[s.specialty] ?? "💼";
               const revealed = revealedCard === s.id;
-              return (
+              const card = (
                 <div
                   key={s.id}
                   className="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col"
@@ -469,6 +379,27 @@ export function MunkatKeresok() {
                   </div>
                 </div>
               );
+              const nodes: React.ReactNode[] = [card];
+              if ((idx + 1) % 8 === 0) {
+                nodes.push(
+                  <div key={`ad-${idx}`} className="col-span-full border border-[#f97316]/25 bg-orange-50 rounded-2xl px-5 py-4 flex flex-col sm:flex-row items-center gap-4">
+                    <div className="flex items-center gap-3 shrink-0">
+                      <div className="w-10 h-10 rounded-xl bg-[#f97316]/20 border border-[#f97316]/40 flex items-center justify-center text-xl">🎯</div>
+                      <div>
+                        <p className="font-black text-gray-900 text-sm">Hirdessen a munkakeresők között!</p>
+                        <p className="text-[#f97316] text-xs font-bold">Google Ads partnerfelület</p>
+                      </div>
+                    </div>
+                    <div className="flex-1 flex flex-wrap gap-x-5 gap-y-1 text-xs text-gray-500">
+                      <span className="flex items-center gap-1"><span className="text-green-500 font-bold">✓</span> 50 000+ látogató / hó</span>
+                      <span className="flex items-center gap-1"><span className="text-green-500 font-bold">✓</span> Célzott helyi elérés</span>
+                      <span className="flex items-center gap-1"><span className="text-green-500 font-bold">✓</span> Szakember-célcsoport</span>
+                    </div>
+                    <a href="mailto:info@szakmester.hu?subject=Hirdetési ajánlatkérés" className="shrink-0 bg-[#f97316] hover:bg-[#ea6c0a] text-white font-black px-5 py-2.5 rounded-xl text-xs transition-all hover:scale-105 whitespace-nowrap">Ajánlatot kérek →</a>
+                  </div>
+                );
+              }
+              return nodes;
             })}
           </div>
         )}
@@ -492,6 +423,33 @@ export function MunkatKeresok() {
             </button>
           </div>
         )}
+      </div>
+
+      {/* ── 4 oszlopos hirdetés — oldal alján ── */}
+      <div className="bg-white border-t border-gray-100 py-5 px-4">
+        <div className="container mx-auto">
+          <p className="text-[10px] text-gray-400 uppercase tracking-widest font-bold text-center mb-3">Hirdetés</p>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            {[
+              { emoji: "🏗️", title: "Munkások keresve", sub: "Hirdetőknek ideális felület" },
+              { emoji: "📋", title: "Állásajánlat feladás", sub: "Célzott szakember elérés" },
+              { emoji: "💼", title: "Toborzási csomag", sub: "Google kampány — helyi célzás" },
+              { emoji: "🎯", title: "Hirdessen itt!", sub: "50 000+ látogató / hó" },
+            ].map((ad) => (
+              <a
+                key={ad.title}
+                href="mailto:info@szakmester.hu?subject=Hirdetési érdeklődés"
+                className="group flex items-center gap-3 bg-gray-50 hover:bg-orange-50 border border-gray-200 hover:border-[#f97316]/40 rounded-xl px-4 py-3 transition-all"
+              >
+                <span className="text-xl shrink-0">{ad.emoji}</span>
+                <div className="min-w-0">
+                  <p className="text-xs font-black text-gray-900 leading-tight group-hover:text-[#f97316] transition-colors">{ad.title}</p>
+                  <p className="text-[10px] text-gray-500 leading-tight mt-0.5">{ad.sub}</p>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
       </div>
 
       {/* ── Registration Modal ── */}
