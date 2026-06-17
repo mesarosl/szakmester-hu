@@ -1,6 +1,9 @@
-# szakmester.hu
+# szakmester.hu — ELSŐDLEGES PROJEKT
 
-Magyarország szakember-kereső portálja — megrendelők és helyi szakemberek összekapcsolása. Villanyszerelőtől a kőművestig, minden szakma egy helyen.
+> **Ez a repl fő projektje: szakmester.hu** — Magyarország szakember-kereső portálja.
+> Megrendelők és helyi szakemberek összekapcsolása. Villanyszerelőtől a kőművestig, minden szakma egy helyen.
+>
+> A replben más projektek is vannak (fagyi.com, palacsinta.com) — ezek másodlagosak.
 
 ## Run & Operate
 

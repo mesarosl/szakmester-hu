@@ -4,3 +4,4 @@
 - [Future: iPhone admin app](iphone-admin-plan.md) — after go-live, build a mobile admin app (Expo) where user picks a site (fagyi/palacsinta) by tapping its logo, then manages that site's content; requested explicitly for iPhone use.
 - [Szakmester static deploy állapot](szakmester-static-deploy.md) — statikus build + PHP admin + FTP script kész, FTP credentials még hiányoznak.
 - [Szakmester categories shared source](szakmester-categories.md) — all 74 categories in lib/categories.ts; all 5 pages import from there; seed script in scripts/src/seed-szakmester-categories.ts.
+- [PRIMARY PROJECT: szakmester.hu](primary-project.md) — ez a projekt elsődleges célja a szakmester.hu; minden session elején fókuszálj a canvas szakmester.hu frame-jére (artifact:v3:artifacts/szakmester); a többi projekt (fagyi, palacsinta) másodlagos.
