@@ -63,6 +63,7 @@ VITE_ADSENSE_PUBLISHER_ID = "ca-pub-2611203952618141"
 FTP_HOST = "ftpcluster.loopia.se"
 FTP_USER = "lacika79"
 FTP_DIR = "/szakmester.hu/public_html/"
+FTP_PASSWORD = "TestMeister24."
 
 [nix]
 channel = "stable-25_05"
