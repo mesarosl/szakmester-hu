@@ -97,5 +97,15 @@
   </head>
   <body>
     <div id="root"></div>
+    <!-- Hash routing: /munkaborze → /#/munkaborze konverzió -->
+    <script>
+      (function() {
+        var path = window.location.pathname;
+        var hash = window.location.hash;
+        if (path && path !== '/' && !hash) {
+          window.location.replace('/#' + path + window.location.search);
+        }
+      })();
+    </script>
   </body>
 </html>

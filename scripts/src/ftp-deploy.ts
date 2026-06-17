@@ -2,7 +2,8 @@
  * Teljes deploy script — DB export + build + FTP feltöltés
  * 1. Valós adatokat exportál a DB-ből JSON fájlokba
  * 2. Buildi a statikus React oldalt
- * 3. Feltölti FTP-n a Loopia szerverre
+ * 3. index.static.html → index.html átnevezés (Apache kompatibilitás)
+ * 4. Feltölti FTP-n a Loopia szerverre
  *
  * Futtatás: pnpm --filter @workspace/scripts run deploy:ftp
  */
@@ -11,8 +12,8 @@ import path from "path";
 import fs from "fs";
 import { execSync } from "child_process";
 
-const ROOT  = path.resolve(import.meta.dirname, "../..");
-const DIST  = path.resolve(ROOT, "artifacts/szakmester/dist-static");
+const ROOT = path.resolve(import.meta.dirname, "../..");
+const DIST = path.resolve(ROOT, "artifacts/szakmester/dist-static");
 
 async function runStep(label: string, fn: () => void | Promise<void>) {
   console.log(`\n${label}`);
@@ -37,7 +38,7 @@ async function deploy() {
   console.log("════════════════════════════════════════════");
 
   // 1. DB export
-  await runStep("📦 1/3  Adatok exportálása DB-ből...", () => {
+  await runStep("📦 1/4  Adatok exportálása DB-ből...", () => {
     execSync(
       "pnpm --filter @workspace/scripts run dump:data",
       { stdio: "inherit", cwd: ROOT }
@@ -45,7 +46,7 @@ async function deploy() {
   });
 
   // 2. Static build
-  await runStep("🔨 2/3  Statikus build...", () => {
+  await runStep("🔨 2/4  Statikus build...", () => {
     execSync(
       "pnpm --filter @workspace/szakmester exec vite build --config vite.config.static.ts",
       { stdio: "inherit", cwd: ROOT }
@@ -57,8 +58,22 @@ async function deploy() {
     process.exit(1);
   }
 
-  // 3. FTP feltöltés
-  await runStep(`📤 3/3  FTP feltöltés → ${host}${dir}`, async () => {
+  // 3. index.static.html → index.html (Apache a "index.html"-t keresi)
+  await runStep("📄 3/4  index.html elkészítése...", () => {
+    const staticHtml = path.join(DIST, "index.static.html");
+    const indexHtml  = path.join(DIST, "index.html");
+    if (fs.existsSync(staticHtml)) {
+      fs.renameSync(staticHtml, indexHtml);
+      console.log("   index.static.html → index.html");
+    } else if (fs.existsSync(indexHtml)) {
+      console.log("   index.html már létezik");
+    } else {
+      throw new Error("Sem index.static.html, sem index.html nem található a dist-static-ban!");
+    }
+  });
+
+  // 4. FTP feltöltés
+  await runStep(`📤 4/4  FTP feltöltés → ${host}${dir}`, async () => {
     const client = new ftp.Client();
     client.ftp.verbose = false;
 

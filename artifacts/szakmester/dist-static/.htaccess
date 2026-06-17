@@ -1,5 +1,6 @@
 Options -MultiViews
-RewriteEngine On
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^ index.html [QSA,L]
+DirectoryIndex index.html
+
+# SPA routing — minden nem-létező útvonal → index.html
+# FallbackResource nem igényel mod_rewrite-ot
+FallbackResource /index.html
