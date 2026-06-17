@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { ElementType } from "react";
 import { Link } from "wouter";
-import { Building2, Car, Briefcase, ChevronDown } from "lucide-react";
+import { Building2, Car, Briefcase } from "lucide-react";
 import { COUNTY_PATHS } from "./hungaryData";
 import { HAZ_TRADES, AUTO_TRADES, EGYEB_TRADES } from "@/lib/categories";
 
@@ -28,78 +28,14 @@ function TradeIcon({ label, emoji, color }: { label: string; emoji: string; colo
   );
 }
 
-function CategoryGroup({
-  title,
-  icon: Icon,
-  color,
-  gradient,
-  trades,
-  isOpen,
-  onToggle,
-}: {
-  title: string;
-  icon: ElementType;
-  color: string;
-  gradient: string;
-  trades: { id: string; label: string; emoji: string; color: string }[];
-  isOpen: boolean;
-  onToggle: () => void;
-}) {
-  return (
-    <div className="rounded-2xl overflow-hidden border border-gray-100 shadow-sm">
-      {/* Header — kattintható, accordion fejléc */}
-      <button
-        type="button"
-        onClick={onToggle}
-        className="w-full flex items-center gap-3 px-4 py-3 cursor-pointer transition-opacity hover:opacity-90"
-        style={{ background: gradient }}
-      >
-        <div
-          className="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
-          style={{ background: "rgba(255,255,255,0.20)" }}
-        >
-          <Icon className="w-5 h-5 text-white" strokeWidth={1.8} />
-        </div>
-        <div className="text-white text-left">
-          <div className="font-black text-base leading-tight">{title}</div>
-          <div className="text-white/70 text-[11px]">{trades.length} szakma elérhető</div>
-        </div>
-        <ChevronDown
-          className={`w-5 h-5 text-white/80 ml-auto transition-transform duration-300 ${isOpen ? "rotate-180" : "rotate-0"}`}
-        />
-      </button>
-
-      {/* Icon grid — csak ha nyitva */}
-      {isOpen && (
-        <div className="bg-white px-4 py-4">
-          <div className="grid grid-cols-4 sm:grid-cols-5 gap-3">
-            {trades.map((t) => (
-              <TradeIcon key={t.id} label={t.label} emoji={t.emoji} color={t.color} />
-            ))}
-          </div>
-          <Link href="/szakmesterek" className="block mt-4">
-            <span
-              className="text-[11px] font-bold px-3 py-1.5 rounded-full inline-block transition-all"
-              style={{ background: `${color}18`, color }}
-            >
-              Összes {title} szakember →
-            </span>
-          </Link>
-        </div>
-      )}
-    </div>
-  );
-}
+/* CategoryGroup eltávolítva — tab-alapú design váltotta fel */
 
 /* ─── Main Component ─────────────────────────────────────────────── */
 
 export function HungaryMap() {
   const [hovered, setHovered] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
-  const [openGroup, setOpenGroup] = useState<"haz" | "auto" | "egyeb">("haz");
-
-  const toggleGroup = (g: "haz" | "auto" | "egyeb") =>
-    setOpenGroup((prev) => (prev === g ? "haz" : g));
+  const [activeTab, setActiveTab] = useState<"haz" | "auto" | "egyeb">("haz");
 
   const hoveredCounty  = COUNTY_PATHS.find((c) => c.id === hovered);
   const selectedCounty = COUNTY_PATHS.find((c) => c.id === selected);
@@ -280,50 +216,148 @@ export function HungaryMap() {
             </div>
           </div>
 
-          {/* RIGHT: Category + Trade icons */}
-          <div className="flex flex-col gap-4">
-            <h3 className="text-xl font-black text-[#0f1f4a]">Keresés szakma szerint</h3>
+          {/* RIGHT: Tab-alapú kategória választó */}
+          <div className="flex flex-col gap-0">
+            <h3 className="text-xl font-black text-[#0f1f4a] mb-4">Keresés szakma szerint</h3>
 
-            <CategoryGroup
-              title="Ház & Lakás"
-              icon={Building2}
-              color="#1e3a8a"
-              gradient="linear-gradient(135deg,#1e3a8a,#1e40af)"
-              trades={HAZ_TRADES}
-              isOpen={openGroup === "haz"}
-              onToggle={() => toggleGroup("haz")}
-            />
+            {/* Tab gombsor */}
+            {(() => {
+              const TABS: {
+                id: "haz" | "auto" | "egyeb";
+                label: string;
+                short: string;
+                Icon: ElementType;
+                trades: typeof HAZ_TRADES;
+                activeGrad: string;
+                activeBorder: string;
+                activeText: string;
+                count: number;
+              }[] = [
+                {
+                  id: "haz",
+                  label: "Ház & Lakás",
+                  short: "Ház",
+                  Icon: Building2,
+                  trades: HAZ_TRADES,
+                  activeGrad: "from-[#1e3a8a] to-[#1e40af]",
+                  activeBorder: "border-[#1e3a8a]",
+                  activeText: "#1e3a8a",
+                  count: HAZ_TRADES.length,
+                },
+                {
+                  id: "auto",
+                  label: "Autó & Jármű",
+                  short: "Autó",
+                  Icon: Car,
+                  trades: AUTO_TRADES,
+                  activeGrad: "from-[#c2410c] to-[#f97316]",
+                  activeBorder: "border-[#c2410c]",
+                  activeText: "#c2410c",
+                  count: AUTO_TRADES.length,
+                },
+                {
+                  id: "egyeb",
+                  label: "Egyéb",
+                  short: "Egyéb",
+                  Icon: Briefcase,
+                  trades: EGYEB_TRADES,
+                  activeGrad: "from-[#065f46] to-[#059669]",
+                  activeBorder: "border-[#065f46]",
+                  activeText: "#065f46",
+                  count: EGYEB_TRADES.length,
+                },
+              ];
 
-            <CategoryGroup
-              title="Autó & Jármű"
-              icon={Car}
-              color="#c2410c"
-              gradient="linear-gradient(135deg,#c2410c,#f97316)"
-              trades={AUTO_TRADES}
-              isOpen={openGroup === "auto"}
-              onToggle={() => toggleGroup("auto")}
-            />
+              const current = TABS.find((t) => t.id === activeTab)!;
 
-            <CategoryGroup
-              title="Egyéb Szolgáltatás"
-              icon={Briefcase}
-              color="#065f46"
-              gradient="linear-gradient(135deg,#065f46,#059669)"
-              trades={EGYEB_TRADES}
-              isOpen={openGroup === "egyeb"}
-              onToggle={() => toggleGroup("egyeb")}
-            />
+              return (
+                <>
+                  {/* Tab gombok */}
+                  <div className="grid grid-cols-3 gap-2 mb-3">
+                    {TABS.map((tab) => {
+                      const isActive = activeTab === tab.id;
+                      return (
+                        <button
+                          key={tab.id}
+                          type="button"
+                          onClick={() => setActiveTab(tab.id)}
+                          className={`flex flex-col items-center gap-1 py-3 px-2 rounded-xl border-2 transition-all duration-200 font-bold text-sm cursor-pointer
+                            ${isActive
+                              ? `bg-gradient-to-b ${tab.activeGrad} text-white ${tab.activeBorder} shadow-md scale-[1.03]`
+                              : "bg-white border-gray-200 text-gray-500 hover:border-gray-300 hover:text-gray-700 hover:shadow-sm"
+                            }`}
+                        >
+                          <tab.Icon className="w-5 h-5" strokeWidth={2} />
+                          <span className="text-xs font-black leading-tight">{tab.short}</span>
+                          <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${isActive ? "bg-white/20 text-white" : "bg-gray-100 text-gray-400"}`}>
+                            {tab.count} szakma
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
 
-            {/* Quick search */}
-            <div className="bg-gradient-to-r from-[#0f1f4a] to-[#1e3a8a] rounded-2xl p-5 text-white">
-              <div className="text-sm font-black uppercase tracking-widest text-blue-300 mb-1">Gyors keresés</div>
-              <div className="text-lg font-black mb-3">Nem találja a szakmát?</div>
-              <Link href="/szakmesterek">
-                <button className="w-full bg-[#f97316] hover:bg-[#ea6c0a] text-white font-black py-3 rounded-xl transition-colors shadow-lg shadow-orange-900/30">
-                  🔍 Összes szakember böngészése →
-                </button>
-              </Link>
-            </div>
+                  {/* Ikonrács panel */}
+                  <div className="rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+                    {/* Panel fejléc */}
+                    <div
+                      className={`flex items-center justify-between px-4 py-3 bg-gradient-to-r ${current.activeGrad}`}
+                    >
+                      <div className="flex items-center gap-2">
+                        <current.Icon className="w-5 h-5 text-white" strokeWidth={2} />
+                        <span className="text-white font-black text-base">{current.label}</span>
+                        <span className="bg-white/20 text-white text-[11px] font-bold px-2 py-0.5 rounded-full">
+                          {current.count} szakma
+                        </span>
+                      </div>
+                      <Link href={`/szakmesterek`}>
+                        <span className="text-white/80 text-[11px] font-semibold hover:text-white transition-colors">
+                          Összes →
+                        </span>
+                      </Link>
+                    </div>
+
+                    {/* Ikonok */}
+                    <div className="bg-white px-4 py-4">
+                      <div className="grid grid-cols-4 sm:grid-cols-5 gap-x-2 gap-y-3">
+                        {current.trades.map((t) => (
+                          <TradeIcon key={t.id} label={t.label} emoji={t.emoji} color={t.color} />
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* CTA alul */}
+                    <div className="bg-gray-50 border-t border-gray-100 px-4 py-3 flex items-center justify-between">
+                      <span className="text-xs text-gray-400 font-medium">
+                        Kattintson egy szakmára a mesterek kereséséhez
+                      </span>
+                      <Link href="/szakmesterek">
+                        <button
+                          type="button"
+                          className="text-xs font-black px-3 py-1.5 rounded-lg text-white transition-all hover:opacity-90"
+                          style={{ background: current.activeText }}
+                        >
+                          Összes {current.label} →
+                        </button>
+                      </Link>
+                    </div>
+                  </div>
+
+                  {/* Nem találja a szakmát */}
+                  <div className="mt-3 bg-gradient-to-r from-[#0f1f4a] to-[#1e3a8a] rounded-2xl p-4 text-white flex items-center gap-4">
+                    <div className="flex-1">
+                      <div className="text-sm font-black mb-0.5">Nem találja a szakmát?</div>
+                      <div className="text-blue-300 text-xs">74+ szakma, köztük biztos megtalálja</div>
+                    </div>
+                    <Link href="/szakmesterek">
+                      <button className="bg-[#f97316] hover:bg-[#ea6c0a] text-white font-black px-4 py-2.5 rounded-xl transition-colors text-sm whitespace-nowrap shadow-lg shadow-orange-900/30">
+                        🔍 Böngészés
+                      </button>
+                    </Link>
+                  </div>
+                </>
+              );
+            })()}
           </div>
 
         </div>
