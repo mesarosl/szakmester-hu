@@ -117,9 +117,8 @@ async function main() {
       whatsapp_phone, viber_phone,
       images, approved_at, created_at
     FROM szakmester_jobs
-    WHERE approved_at IS NOT NULL
-      AND deleted_at IS NULL
-    ORDER BY approved_at DESC
+    WHERE deleted_at IS NULL
+    ORDER BY created_at DESC
   `);
 
   const jobsJson = jobs.map((j) => ({
