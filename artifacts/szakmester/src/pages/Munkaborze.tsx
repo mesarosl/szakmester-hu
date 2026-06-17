@@ -211,8 +211,10 @@ export function Munkaborze() {
         <div className="absolute inset-0 opacity-[0.04]"
           style={{ backgroundImage: "radial-gradient(circle, white 1.5px, transparent 1.5px)", backgroundSize: "28px 28px" }} />
         <div className="container mx-auto relative z-10">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-            <div>
+          <div className="flex flex-col lg:flex-row items-center gap-10">
+
+            {/* LEFT: szöveg + gomb */}
+            <div className="flex-1">
               <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 mb-3">
                 <Briefcase className="w-4 h-4 text-[#fbbf24]" />
                 <span className="text-[#fbbf24] text-xs font-black uppercase tracking-widest">Munkabörze</span>
@@ -223,18 +225,17 @@ export function Munkaborze() {
               <p className="text-blue-200 text-base max-w-xl">
                 Adja fel a feladatot, és a 60 km-es körzetben lévő szakemberek azonnal ajánlatot tesznek.
               </p>
-              <div className="flex gap-4 mt-4 text-xs text-blue-300">
+              <div className="flex flex-wrap gap-4 mt-4 text-xs text-blue-300">
                 <span className="flex items-center gap-1"><Lock className="w-3 h-3" /> Teljesen anonim</span>
                 <span>✓ Ingyenes hirdetés</span>
                 <span>✓ Azonnali értesítés</span>
               </div>
-            </div>
-            <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-              <DialogTrigger asChild>
-                <button className="shrink-0 flex items-center gap-2 bg-[#f97316] hover:bg-[#ea6c0a] text-[#0f1f4a] font-black px-8 py-4 rounded-2xl shadow-2xl shadow-orange-900/40 transition-all hover:scale-105 text-base">
-                  <PlusCircle className="w-5 h-5" /> Munkát hirdetek most
-                </button>
-              </DialogTrigger>
+              <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+                <DialogTrigger asChild>
+                  <button className="mt-6 flex items-center gap-2 bg-[#f97316] hover:bg-[#ea6c0a] text-[#0f1f4a] font-black px-8 py-4 rounded-2xl shadow-2xl shadow-orange-900/40 transition-all hover:scale-105 text-base">
+                    <PlusCircle className="w-5 h-5" /> Munkát hirdetek most
+                  </button>
+                </DialogTrigger>
               <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
                 <DialogHeader>
                   <DialogTitle className="text-2xl font-black text-[#0f1f4a]">Munka meghirdetése</DialogTitle>
@@ -337,7 +338,83 @@ export function Munkaborze() {
                   </form>
                 </Form>
               </DialogContent>
-            </Dialog>
+              </Dialog>
+            </div>
+
+            {/* RIGHT: vizuális story — 2 megrendelő + 1 mester */}
+            <div className="shrink-0 w-full lg:w-[380px] flex flex-col gap-3">
+
+              {/* Megrendelő 1 — falazás */}
+              <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-4 flex items-center gap-4">
+                <div className="shrink-0 w-14 h-14 rounded-xl overflow-hidden border-2 border-white/30">
+                  <img
+                    src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80"
+                    alt="Megrendelő"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <p className="text-white font-black text-sm">Kovács Péter</p>
+                  <p className="text-blue-200 text-xs mb-1.5">Budapest, XIV. ker.</p>
+                  <div className="bg-white/15 rounded-lg px-3 py-1.5 text-white text-xs font-medium">
+                    🧱 „Kerítés falazást keresek — 25 m"
+                  </div>
+                </div>
+                <div className="shrink-0">
+                  <span className="bg-green-400 text-green-900 text-[10px] font-black px-2 py-0.5 rounded-full">ÚJ</span>
+                </div>
+              </div>
+
+              {/* Megrendelő 2 — egyéb munka */}
+              <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-4 flex items-center gap-4">
+                <div className="shrink-0 w-14 h-14 rounded-xl overflow-hidden border-2 border-white/30">
+                  <img
+                    src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=120&q=80"
+                    alt="Megrendelő"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <p className="text-white font-black text-sm">Nagy Éva</p>
+                  <p className="text-blue-200 text-xs mb-1.5">Debrecen</p>
+                  <div className="bg-white/15 rounded-lg px-3 py-1.5 text-white text-xs font-medium">
+                    🖌️ „Fürdőszoba csempézés, kb. 18 m²"
+                  </div>
+                </div>
+                <div className="shrink-0">
+                  <span className="bg-[#fbbf24] text-[#0f1f4a] text-[10px] font-black px-2 py-0.5 rounded-full">3 ajánlat</span>
+                </div>
+              </div>
+
+              {/* Nyíl + mester válasz */}
+              <div className="flex items-center gap-3 px-2">
+                <div className="flex-1 h-px bg-white/20" />
+                <span className="text-white/50 text-xs font-semibold">mester jelentkezik</span>
+                <div className="flex-1 h-px bg-white/20" />
+              </div>
+
+              {/* Mester — elfogadja */}
+              <div className="bg-[#f97316]/20 border-2 border-[#f97316]/50 rounded-2xl p-4 flex items-center gap-4">
+                <div className="shrink-0 w-14 h-14 rounded-xl overflow-hidden border-2 border-[#f97316]/60">
+                  <img
+                    src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=120&q=80"
+                    alt="Szakmester"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2 mb-0.5">
+                    <p className="text-white font-black text-sm">Szabó János mester</p>
+                    <span className="text-[10px] bg-[#f97316] text-white px-1.5 py-0.5 rounded font-bold">✓ Hitelesített</span>
+                  </div>
+                  <p className="text-orange-200 text-xs mb-1.5">Kőműves · ⭐ 4.9 · Pest megye</p>
+                  <div className="bg-[#f97316]/30 rounded-lg px-3 py-1.5 text-white text-xs font-medium">
+                    💬 „Megcsinálom! Holnap tudok menni — felhívom."
+                  </div>
+                </div>
+              </div>
+
+            </div>
           </div>
         </div>
       </div>

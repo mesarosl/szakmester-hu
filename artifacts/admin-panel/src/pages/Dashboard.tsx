@@ -10,6 +10,7 @@ import SzakmesterCategoriesTab from "./SzakmesterCategoriesTab";
 import SzakmesterUsersTab from "./SzakmesterUsersTab";
 import SzakmesterBannersTab from "./SzakmesterBannersTab";
 import SzakmesterArticlesTab from "./SzakmesterArticlesTab";
+import SzakmesterSubscriptionsTab from "./SzakmesterSubscriptionsTab";
 
 function ExportButton() {
   const [state, setState] = useState<"idle" | "loading" | "done" | "error">("idle");
@@ -72,7 +73,8 @@ type Tab =
   | "sz-categories"
   | "sz-users"
   | "sz-banners"
-  | "sz-articles";
+  | "sz-articles"
+  | "sz-subscriptions";
 
 interface Stats {
   stores: number;
@@ -214,6 +216,7 @@ const TAB_GROUPS = [
       { id: "sz-users" as Tab, label: "👥 Felhasználók" },
       { id: "sz-banners" as Tab, label: "🖼️ Bannerek" },
       { id: "sz-articles" as Tab, label: "📝 Cikkek" },
+      { id: "sz-subscriptions" as Tab, label: "💳 Előfizetések" },
     ],
   },
 ];
@@ -300,6 +303,7 @@ export default function Dashboard({ onLogout }: { onLogout: () => void }) {
         {tab === "sz-users" && <SzakmesterUsersTab />}
         {tab === "sz-banners" && <SzakmesterBannersTab />}
         {tab === "sz-articles" && <SzakmesterArticlesTab />}
+        {tab === "sz-subscriptions" && <SzakmesterSubscriptionsTab />}
       </main>
     </div>
   );

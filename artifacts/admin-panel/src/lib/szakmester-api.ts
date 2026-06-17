@@ -141,6 +141,22 @@ export interface SzStats {
   seekers: number;
 }
 
+export interface SzSubscription {
+  id: number;
+  userId: number;
+  packageDays: number;
+  startDate: string;
+  endDate: string;
+  isPaid: boolean;
+  paidAt: string | null;
+  amountHuf: number | null;
+  notes: string | null;
+  createdAt: string;
+  userEmail: string | null;
+  userName: string | null;
+  companyName: string | null;
+}
+
 export const szApi = {
   getStats: () => req<SzStats>("/stats"),
 
@@ -193,4 +209,8 @@ export const szApi = {
     req<SzArticle>(`/articles/${id}`, { method: "PUT", body: JSON.stringify(data) }),
   deleteArticle: (id: number) =>
     req<{ ok: boolean }>(`/articles/${id}`, { method: "DELETE" }),
+
+  getSubscriptions: () => req<SzSubscription[]>("/subscriptions"),
+  markSubscriptionPaid: (id: number, data: { amountHuf?: number; notes?: string }) =>
+    req<SzSubscription>(`/subscriptions/${id}/mark-paid`, { method: "POST", body: JSON.stringify(data) }),
 };
