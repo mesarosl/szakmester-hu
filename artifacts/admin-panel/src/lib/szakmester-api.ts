@@ -157,6 +157,28 @@ export interface SzSubscription {
   companyName: string | null;
 }
 
+export interface SzJobSeeker {
+  id: number;
+  name: string;
+  county: string;
+  city: string;
+  birthYear: number;
+  specialty: string;
+  workHistory: string;
+  workType: string | null;
+  phone: string | null;
+  email: string | null;
+  whatsapp: string | null;
+  viber: string | null;
+  contactPreference: string | null;
+  bio: string | null;
+  availableFrom: string | null;
+  availableTo: string | null;
+  likes: number;
+  isApproved: boolean;
+  createdAt: string;
+}
+
 export const szApi = {
   getStats: () => req<SzStats>("/stats"),
 
@@ -213,4 +235,10 @@ export const szApi = {
   getSubscriptions: () => req<SzSubscription[]>("/subscriptions"),
   markSubscriptionPaid: (id: number, data: { amountHuf?: number; notes?: string }) =>
     req<SzSubscription>(`/subscriptions/${id}/mark-paid`, { method: "POST", body: JSON.stringify(data) }),
+
+  getSeekers: () => req<SzJobSeeker[]>("/job-seekers"),
+  approveSeeker: (id: number) =>
+    req<SzJobSeeker>(`/job-seekers/${id}/approve`, { method: "POST" }),
+  deleteSeeker: (id: number) =>
+    req<{ ok: boolean }>(`/job-seekers/${id}`, { method: "DELETE" }),
 };

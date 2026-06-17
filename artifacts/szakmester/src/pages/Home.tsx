@@ -67,16 +67,17 @@ const TIPS = [
 
 export function Home() {
   useSeo({
-    title: "SZAKMESTER.HU – Magyarország #1 szakember keresője",
-    description: "Keresse meg Magyarország legjobb szakembereit egy helyen! Villanyszerelő, vízszerelő, festő, kőműves, ács és 12+ szakma. Gyors, ingyenes, megbízható.",
-    keywords: "szakember keresés, villanyszerelő, vízszerelő, festő, kőműves, ács, burkoló, Magyarország, helyi szakember, mester kereső",
+    title: "SZAKMESTER.HU – Jó mesterek, top szakemberek Magyarországon",
+    description: "Szakmester.hu – Találja meg a legjobb, legolcsóbb és legmegbízhatóbb mesterembert közelében! Jó mesterek, ügyes szakik, top mesteremberek 70+ szakmában. Ingyenes, gyors, ellenőrzött.",
+    keywords: "jó mesterek, jo mesterek, top mesterek, ügyes mesterek, ugyes mesterek, olcsó mesterek, olcso mesterek, jó szaki, jo szaki, jószaki, joszaki, jószaki Magyarország, Magyarország top mesterei, Magyarország legjobb mesterei, Magyarország legjobb szakemberei, megbízható mesterek, profi mesterek, minőségi szakemberek, képzett mesteremberek, tapasztalt mesteremberek, ellenőrzött mesterek, mesterember kereső, mesteremberkereső, mesterek keresése, szakikereső, szakikeresés, szakember kereső, szakemberkereső, legolcsóbb szakember, olcsó mesterember, olcsó szaki, kedvező áron szakember, gyors szakember, azonnali szakember, helyi mesterember, közeli szakember, villanyszerelő, vízszerelő, kőműves, festő, ács, burkoló, gázszerelő, gipszkartonos, tetőfedő, klímaszerelő, asztalos, kertész, autószerelő, takarítás, fodrász, körmös, kutyaszalon, szakember Budapest, mester Budapest, szaki Budapest, szakember Debrecen, szakember Pécs, szakember Győr, szakember Miskolc, szakember Szeged, mesteremberportál, szakemberportál, ingyenes szakember keresés, felújítás mester, lakásfelújítás, házfelújítás, szakmester.hu",
     canonical: "/",
     structuredData: {
       "@context": "https://schema.org",
       "@type": "WebPage",
-      "name": "Szakmester.hu főoldal",
-      "description": "Magyarország szakember keresője",
-      "url": "https://www.szakmester.hu/"
+      "name": "Szakmester.hu – Jó mesterek, top szakemberek Magyarországon",
+      "description": "Magyarország #1 mesterember keresője. Találja meg a legjobb, legolcsóbb és legmegbízhatóbb szakembert közelében!",
+      "url": "https://www.szakmester.hu/",
+      "keywords": "jó mesterek, top mesterek, olcsó mesterek, jó szaki, jószaki, Magyarország top mesterei"
     }
   });
   const { data: topMasters = [] } = useListTopMasters();

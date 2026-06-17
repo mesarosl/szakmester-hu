@@ -605,10 +605,19 @@ export function Szakmesterek() {
       ...(city ? [`${activeCategoryLabel} ${city}`, `${activeCategoryLabel} ${city}ban`] : []),
     ] : []),
     ...(city ? [`szakember ${city}`, `mester ${city}`, `${city} felújítás`] : []),
+    "jó mesterek", "top mesterek", "ügyes mesterek", "olcsó mesterek", "jó szaki", "jószaki",
+    "Magyarország top mesterei", "Magyarország legjobb mesterei", "megbízható mesterek",
+    "profi mesterek", "minőségi szakemberek", "ellenőrzött mesterek", "tapasztalt mesteremberek",
+    "mesterember kereső", "mesteremberkereső", "szakikereső", "szakikeresés",
+    "legolcsóbb szakember", "olcsó mesterember", "olcsó szaki", "kedvező áron szakember",
+    "gyors szakember", "helyi mesterember", "közeli szakember",
     "szakmester kereső", "villanyszerelő Budapest", "vízszerelő Debrecen", "festő Győr", "kőműves Pécs",
     "asztalos Miskolc", "kertész Szeged", "burkoló Veszprém", "gipszkartonos Nyíregyháza",
     "autószerelő Szombathely", "gázszerelő Kecskemét", "tetőfedő Eger", "klímaszerelő Győr",
-    "szakember keresés Magyarország", "megbízható mester", "helyi szakember", "szakmester.hu",
+    "mester Budapest", "szaki Budapest", "mester Debrecen", "szaki Pécs", "mester Győr",
+    "szakember keresés Magyarország", "megbízható mester", "helyi szakember",
+    "ingyenes szakember keresés", "felújítás mester", "lakásfelújítás szakember",
+    "mesteremberportál", "szakiportál", "szakmester.hu",
   ].join(", ");
 
   useSeo({
