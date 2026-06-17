@@ -416,6 +416,35 @@ export function Munkaborze() {
 
             </div>
           </div>
+
+          {/* ── Google Ad sáv — hero alján ── */}
+          <div className="mt-8 border border-white/15 rounded-2xl overflow-hidden">
+            <div className="bg-white/5 px-3 py-1 flex items-center gap-2 border-b border-white/10">
+              <span className="text-[10px] text-white/40 uppercase tracking-widest font-bold">Hirdetés</span>
+            </div>
+            <div className="flex flex-col sm:flex-row items-center gap-6 px-6 py-5">
+              <div className="flex items-center gap-3 shrink-0">
+                <div className="w-12 h-12 rounded-xl bg-[#f97316]/20 border border-[#f97316]/40 flex items-center justify-center text-2xl">🎯</div>
+                <div>
+                  <p className="text-white font-black text-sm leading-tight">Hirdessen itt!</p>
+                  <p className="text-[#fbbf24] text-xs font-bold">Google Ads partnerfelület</p>
+                </div>
+              </div>
+              <div className="flex-1 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-blue-200">
+                <span className="flex items-center gap-1.5"><span className="text-green-400 font-black">✓</span> 50 000+ látogató / hó</span>
+                <span className="flex items-center gap-1.5"><span className="text-green-400 font-black">✓</span> Célzott helyi elérés</span>
+                <span className="flex items-center gap-1.5"><span className="text-green-400 font-black">✓</span> Szakember-célcsoport</span>
+                <span className="flex items-center gap-1.5"><span className="text-green-400 font-black">✓</span> Mérthető Google kampány</span>
+              </div>
+              <a
+                href="mailto:info@szakmester.hu?subject=Hirdetési ajánlatkérés"
+                className="shrink-0 bg-[#f97316] hover:bg-[#ea6c0a] text-white font-black px-5 py-2.5 rounded-xl text-sm transition-all hover:scale-105 whitespace-nowrap"
+              >
+                Ajánlatot kérek →
+              </a>
+            </div>
+          </div>
+
         </div>
       </div>
 
