@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { ElementType } from "react";
 import { Link } from "wouter";
-import { Building2, Car, Briefcase } from "lucide-react";
+import { Building2, Car, Briefcase, ChevronDown } from "lucide-react";
 import { COUNTY_PATHS } from "./hungaryData";
 import { HAZ_TRADES, AUTO_TRADES, EGYEB_TRADES } from "@/lib/categories";
 
@@ -34,47 +34,59 @@ function CategoryGroup({
   color,
   gradient,
   trades,
+  isOpen,
+  onToggle,
 }: {
   title: string;
   icon: ElementType;
   color: string;
   gradient: string;
   trades: { id: string; label: string; emoji: string; color: string }[];
+  isOpen: boolean;
+  onToggle: () => void;
 }) {
   return (
     <div className="rounded-2xl overflow-hidden border border-gray-100 shadow-sm">
-      {/* Header */}
-      <div
-        className="flex items-center gap-3 px-4 py-3"
+      {/* Header — kattintható, accordion fejléc */}
+      <button
+        type="button"
+        onClick={onToggle}
+        className="w-full flex items-center gap-3 px-4 py-3 cursor-pointer transition-opacity hover:opacity-90"
         style={{ background: gradient }}
       >
         <div
-          className="w-9 h-9 rounded-full flex items-center justify-center"
+          className="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
           style={{ background: "rgba(255,255,255,0.20)" }}
         >
           <Icon className="w-5 h-5 text-white" strokeWidth={1.8} />
         </div>
-        <div className="text-white">
+        <div className="text-white text-left">
           <div className="font-black text-base leading-tight">{title}</div>
           <div className="text-white/70 text-[11px]">{trades.length} szakma elérhető</div>
         </div>
-        <Link href={`/szakmesterek`} className="ml-auto">
-          <span
-            className="text-[11px] font-bold px-3 py-1 rounded-full cursor-pointer transition-all"
-            style={{ background: "rgba(255,255,255,0.22)", color: "white" }}
-          >
-            Mind →
-          </span>
-        </Link>
-      </div>
-      {/* Icon grid */}
-      <div className="bg-white px-4 py-4">
-        <div className="grid grid-cols-4 sm:grid-cols-6 gap-3">
-          {trades.map((t) => (
-            <TradeIcon key={t.id} label={t.label} emoji={t.emoji} color={t.color} />
-          ))}
+        <ChevronDown
+          className={`w-5 h-5 text-white/80 ml-auto transition-transform duration-300 ${isOpen ? "rotate-180" : "rotate-0"}`}
+        />
+      </button>
+
+      {/* Icon grid — csak ha nyitva */}
+      {isOpen && (
+        <div className="bg-white px-4 py-4">
+          <div className="grid grid-cols-4 sm:grid-cols-5 gap-3">
+            {trades.map((t) => (
+              <TradeIcon key={t.id} label={t.label} emoji={t.emoji} color={t.color} />
+            ))}
+          </div>
+          <Link href="/szakmesterek" className="block mt-4">
+            <span
+              className="text-[11px] font-bold px-3 py-1.5 rounded-full inline-block transition-all"
+              style={{ background: `${color}18`, color }}
+            >
+              Összes {title} szakember →
+            </span>
+          </Link>
         </div>
-      </div>
+      )}
     </div>
   );
 }
@@ -84,6 +96,10 @@ function CategoryGroup({
 export function HungaryMap() {
   const [hovered, setHovered] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
+  const [openGroup, setOpenGroup] = useState<"haz" | "auto" | "egyeb">("haz");
+
+  const toggleGroup = (g: "haz" | "auto" | "egyeb") =>
+    setOpenGroup((prev) => (prev === g ? "haz" : g));
 
   const hoveredCounty  = COUNTY_PATHS.find((c) => c.id === hovered);
   const selectedCounty = COUNTY_PATHS.find((c) => c.id === selected);
@@ -274,6 +290,8 @@ export function HungaryMap() {
               color="#1e3a8a"
               gradient="linear-gradient(135deg,#1e3a8a,#1e40af)"
               trades={HAZ_TRADES}
+              isOpen={openGroup === "haz"}
+              onToggle={() => toggleGroup("haz")}
             />
 
             <CategoryGroup
@@ -282,6 +300,8 @@ export function HungaryMap() {
               color="#c2410c"
               gradient="linear-gradient(135deg,#c2410c,#f97316)"
               trades={AUTO_TRADES}
+              isOpen={openGroup === "auto"}
+              onToggle={() => toggleGroup("auto")}
             />
 
             <CategoryGroup
@@ -290,6 +310,8 @@ export function HungaryMap() {
               color="#065f46"
               gradient="linear-gradient(135deg,#065f46,#059669)"
               trades={EGYEB_TRADES}
+              isOpen={openGroup === "egyeb"}
+              onToggle={() => toggleGroup("egyeb")}
             />
 
             {/* Quick search */}
