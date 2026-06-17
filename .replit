@@ -60,6 +60,9 @@ externalPort = 3003
 [userenv.shared]
 ADMIN_PASSWORD = "fagyi-admin-2024"
 VITE_ADSENSE_PUBLISHER_ID = "ca-pub-2611203952618141"
+FTP_HOST = "ftpcluster.loopia.se"
+FTP_USER = "lacika79"
+FTP_DIR = "/szakmester.hu/public_html/"
 
 [nix]
 channel = "stable-25_05"
