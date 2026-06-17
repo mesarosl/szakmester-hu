@@ -9,6 +9,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { MUNKAKERESO_SPECIALTIES as SPECIALTIES_LIST, MUNKAKERESO_EMOJI_MAP as SPECIALTY_EMOJIS } from "@/lib/categories";
+import { ShareButtons } from "@/components/shared/ShareButtons";
 
 const HUNGARIAN_COUNTIES = [
   "Budapest", "Baranya", "Bács-Kiskun", "Békés", "Borsod-Abaúj-Zemplén",
@@ -357,6 +358,16 @@ export function MunkatKeresok() {
                         )}
                       </div>
                     )}
+
+                    {/* Megosztás */}
+                    <div className="border-t border-gray-100 pt-3 mt-1">
+                      <ShareButtons
+                        title={`${s.name} – ${s.specialty} szakember munkát keres`}
+                        text={`${s.specialty} | ${s.city}, ${s.county} | ${s.workHistory.slice(0, 120)}${s.workHistory.length > 120 ? "…" : ""}`}
+                        phone={s.phone ?? undefined}
+                        url={typeof window !== "undefined" ? `${window.location.origin}/szakmester/munkat-keresok` : "https://szakmester.hu/munkat-keresok"}
+                      />
+                    </div>
                   </div>
                 </div>
               );

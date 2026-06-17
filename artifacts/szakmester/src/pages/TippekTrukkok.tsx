@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { AdBanner } from "@/components/home/AdBanner";
 import { FloatingAd } from "@/components/home/FloatingAd";
 import { Link } from "wouter";
+import { ShareButtons } from "@/components/shared/ShareButtons";
 
 const CATEGORIES = [
   { label: "Villanyszerelés", emoji: "⚡" },
@@ -654,6 +655,13 @@ export function TippekTrukkok() {
                       {article.title}
                     </h3>
                     <p className="text-gray-500 text-sm line-clamp-2 mb-3">{article.excerpt}</p>
+                    <div className="border-t border-gray-100 pt-3 mb-3">
+                      <ShareButtons
+                        title={article.title}
+                        text={article.excerpt}
+                        url={typeof window !== "undefined" ? `${window.location.origin}/szakmester/tippek-trukkok` : "https://szakmester.hu/tippek-trukkok"}
+                      />
+                    </div>
                     <div className="flex items-center justify-between text-xs text-gray-400">
                       <span className="flex items-center gap-1"><Clock className="w-3 h-3" /> {article.readTime}</span>
                       <span className="flex items-center gap-1 text-[#1e3a8a] font-bold group-hover:gap-2 transition-all">
@@ -710,6 +718,13 @@ export function TippekTrukkok() {
                         {article.title}
                       </h3>
                       <p className="text-gray-500 text-xs line-clamp-2 mb-3">{article.excerpt}</p>
+                      <div className="border-t border-gray-100 pt-2.5 mb-2.5">
+                        <ShareButtons
+                          title={article.title}
+                          text={article.excerpt}
+                          url={typeof window !== "undefined" ? `${window.location.origin}/szakmester/tippek-trukkok` : "https://szakmester.hu/tippek-trukkok"}
+                        />
+                      </div>
                       <div className="flex items-center justify-between text-xs text-gray-400">
                         <span className="flex items-center gap-1"><Clock className="w-3 h-3" /> {article.readTime}</span>
                         <span className="flex items-center gap-1 text-[#1e3a8a] font-semibold">

@@ -124,8 +124,8 @@ export function ShareButtons({ title, text, phone, url }: ShareButtonsProps) {
   ];
 
   return (
-    <div>
-      <p className="text-xs font-black text-gray-400 uppercase tracking-wider mb-2">📤 Ossza meg</p>
+    <div onClick={(e) => e.stopPropagation()}>
+      <p className="text-xs font-black text-gray-400 uppercase tracking-wider mb-2">📤 Küldje el</p>
       <div className="flex flex-wrap gap-2">
         {buttons.map((btn) =>
           btn.href ? (
