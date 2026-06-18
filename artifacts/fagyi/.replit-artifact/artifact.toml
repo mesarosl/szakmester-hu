@@ -1,5 +1,5 @@
 kind = "web"
-previewPath = "/fagyi/"
+previewPath = "/"
 title = "fagyi.com"
 version = "1.0.0"
 id = "artifacts/fagyi"
@@ -11,7 +11,7 @@ version = "1.0.0"
 
 [[services]]
 name = "web"
-paths = [ "/fagyi/" ]
+paths = [ "/" ]
 localPort = 23628
 
 [services.development]
@@ -28,4 +28,4 @@ to = "/index.html"
 
 [services.env]
 PORT = "23628"
-BASE_PATH = "/fagyi/"
+BASE_PATH = "/"
