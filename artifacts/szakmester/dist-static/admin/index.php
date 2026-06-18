@@ -3,7 +3,7 @@ session_start();
 
 // ── Konfiguráció ────────────────────────────────────────────────
 define('ADMIN_PASSWORD', 'szakmester2024'); // ← CSERÉLD LE!
-define('DATA_DIR',  __DIR__ . '/../../data/');
+define('DATA_DIR',  __DIR__ . '/../data/');
 define('MASTERS_FILE', DATA_DIR . 'masters.json');
 define('JOBS_FILE',    DATA_DIR . 'jobs-munkaborze.json');
 
