@@ -1,8 +1,10 @@
 import { Link } from "wouter";
 import { Phone, Mail, MapPin } from "lucide-react";
 import { SiFacebook, SiInstagram, SiYoutube, SiTiktok } from "react-icons/si";
+import { useSiteConfig } from "@/hooks/useSiteConfig";
 
 export function Footer() {
+  const siteConfig = useSiteConfig();
   return (
     <footer className="bg-[#0a1628] text-white pt-14 pb-6 mt-auto">
       <div className="container mx-auto px-4">
@@ -61,15 +63,15 @@ export function Footer() {
             <ul className="flex flex-col gap-3 text-sm text-gray-400">
               <li className="flex items-start gap-2">
                 <Phone className="w-4 h-4 text-[#f97316] shrink-0 mt-0.5" />
-                <a href="tel:+36306547123" className="hover:text-white transition-colors">0630 654 7123</a>
+                <a href={siteConfig.phoneHref} className="hover:text-white transition-colors">{siteConfig.phone}</a>
               </li>
               <li className="flex items-start gap-2">
                 <Mail className="w-4 h-4 text-[#f97316] shrink-0 mt-0.5" />
-                <a href="mailto:info@szakmester.hu" className="hover:text-white transition-colors">info@szakmester.hu</a>
+                <a href={`mailto:${siteConfig.email}`} className="hover:text-white transition-colors">{siteConfig.email}</a>
               </li>
               <li className="flex items-start gap-2">
                 <MapPin className="w-4 h-4 text-[#f97316] shrink-0 mt-0.5" />
-                <span>1111 Budapest, Szakmester utca 1.</span>
+                <span>{siteConfig.address}</span>
               </li>
             </ul>
           </div>

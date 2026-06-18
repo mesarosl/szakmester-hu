@@ -3,6 +3,7 @@ import { Link, useLocation } from "wouter";
 import { Phone, Menu, User, X, Hammer, Search, ClipboardList, ChevronDown } from "lucide-react";
 import { SiFacebook, SiInstagram, SiYoutube, SiTiktok } from "react-icons/si";
 import { Button } from "@/components/ui/button";
+import { useSiteConfig } from "@/hooks/useSiteConfig";
 
 const NAV_ITEMS = [
   { label: "Főoldal", path: "/" },
@@ -22,6 +23,7 @@ const REG_OPTIONS = [
 ];
 
 export function Navbar() {
+  const siteConfig = useSiteConfig();
   const [location] = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [regOpen, setRegOpen] = useState(false);
@@ -81,11 +83,11 @@ export function Navbar() {
               </a>
             </div>
             <a
-              href="tel:+36306547123"
+              href={siteConfig.phoneHref}
               className="hidden md:flex items-center gap-1.5 text-sm font-semibold text-white/90 hover:text-white transition-colors border-l border-white/20 pl-3"
             >
               <Phone className="w-3.5 h-3.5 text-[#f97316]" />
-              0630 654 7123
+              {siteConfig.phone}
             </a>
             <div className="flex items-center gap-1.5">
               <Link href="/belepés">

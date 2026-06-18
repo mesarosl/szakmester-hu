@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useSeo } from "@/hooks/useSeo";
+import { useSiteConfig } from "@/hooks/useSiteConfig";
 import { Download, Eye, Monitor, Smartphone, BarChart3, Mail, CheckCircle, Phone, Send, Shirt, Package, Tag, Palette } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
@@ -68,6 +69,7 @@ export function Reklamanyagok() {
     keywords: "hirdetési felület, banner hirdetés, szakmester reklám, online hirdetés, munkaruha, logós póló, promóciós termék",
     canonical: "/reklamanyagok",
   });
+  const siteConfig = useSiteConfig();
   const [form, setForm] = useState({ name: "", company: "", phone: "", email: "", message: "" });
   const [sent, setSent] = useState(false);
 
@@ -396,8 +398,8 @@ export function Reklamanyagok() {
             <div className="bg-white rounded-2xl border p-5 shadow-sm">
               <h4 className="font-black text-[#0f1f4a] mb-3 text-sm">Közvetlen kapcsolat</h4>
               {[
-                { icon: <Phone className="w-4 h-4" />, label: "Telefon", val: "+36 30 654 7123" },
-                { icon: <Mail className="w-4 h-4" />, label: "E-mail", val: "hirdetes@szakmester.hu" },
+                { icon: <Phone className="w-4 h-4" />, label: "Telefon", val: siteConfig.phone },
+                { icon: <Mail className="w-4 h-4" />, label: "E-mail (hirdetés)", val: siteConfig.insuranceEmail },
               ].map((c) => (
                 <div key={c.label} className="flex items-center gap-3 py-2 border-b last:border-b-0">
                   <div className="w-8 h-8 rounded-lg bg-[#f97316]/10 text-[#f97316] flex items-center justify-center">{c.icon}</div>

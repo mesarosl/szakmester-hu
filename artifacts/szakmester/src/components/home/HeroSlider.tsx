@@ -2,41 +2,10 @@ import { useEffect, useState, useCallback } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-
-const SLIDES = [
-  {
-    image: "hero-1.png",
-    title: "Magyarország szakember keresője",
-    subtitle: "Villanyszerelőtől a kőművestig – minden szakma egy helyen, 24 órán belül!",
-    cta: "Szakembert keresek",
-    ctaLink: "/szakmesterek",
-    ctaSecondary: "Hirdetést feladok",
-    ctaSecondaryLink: "/hirdetes-feladasa",
-    badge: "74+ szakma kategória",
-  },
-  {
-    image: "hero-2.png",
-    title: "Adj fel munkát – kapj ajánlatokat!",
-    subtitle: "A Munkabörze segítségével a szakemberek megtalálják az Ön projektjét. Egyszerű, gyors, megbízható.",
-    cta: "Munkát adok fel",
-    ctaLink: "/munkaborze",
-    ctaSecondary: "Megnézem a hirdetéseket",
-    ctaSecondaryLink: "/munkaborze",
-    badge: "Ingyenes regisztráció",
-  },
-  {
-    image: "hero-3.png",
-    title: "Legyen Ön is látható szakmesterként!",
-    subtitle: "Regisztráljon mesternek és érje el az ezernyi potenciális megbízót Magyarország-szerte.",
-    cta: "Regisztrálok mesternek",
-    ctaLink: "/hirdetes-feladasa",
-    ctaSecondary: "Tudj meg többet",
-    ctaSecondaryLink: "/kontakt",
-    badge: "Prémium megjelenés",
-  },
-];
+import { useSiteConfig } from "@/hooks/useSiteConfig";
 
 export function HeroSlider() {
+  const { sliders } = useSiteConfig();
   const [current, setCurrent] = useState(0);
   const [animating, setAnimating] = useState(false);
   const [zoom, setZoom] = useState(true);
@@ -52,15 +21,16 @@ export function HeroSlider() {
     }, 500);
   }, [animating]);
 
-  const next = useCallback(() => goTo((current + 1) % SLIDES.length), [current, goTo]);
-  const prev = useCallback(() => goTo((current - 1 + SLIDES.length) % SLIDES.length), [current, goTo]);
+  const count = sliders.length || 1;
+  const next = useCallback(() => goTo((current + 1) % count), [current, goTo, count]);
+  const prev = useCallback(() => goTo((current - 1 + count) % count), [current, goTo, count]);
 
   useEffect(() => {
     const id = setInterval(next, 6000);
     return () => clearInterval(id);
   }, [next]);
 
-  const slide = SLIDES[current];
+  const slide = sliders[current] ?? sliders[0];
 
   return (
     <div className="relative w-full h-[580px] md:h-[680px] overflow-hidden bg-[#0f1f4a]">
@@ -69,7 +39,7 @@ export function HeroSlider() {
         style={{ opacity: zoom ? 1 : 0 }}
       >
         <img
-          src={`${import.meta.env.BASE_URL}images/${slide.image}`}
+          src={slide.image.startsWith("http") || slide.image.startsWith("/") ? slide.image : `${import.meta.env.BASE_URL}images/${slide.image}`}
           alt={slide.title}
           className="w-full h-full object-cover"
           style={{
@@ -129,7 +99,7 @@ export function HeroSlider() {
       </button>
 
       <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex gap-3">
-        {SLIDES.map((_, i) => (
+        {sliders.map((_, i) => (
           <button
             key={i}
             onClick={() => goTo(i)}

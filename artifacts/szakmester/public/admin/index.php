@@ -21,6 +21,7 @@ define('ARTICLES_FILE',   ADM_DIR  . 'articles.json');
 define('BANNERS_FILE',    ADM_DIR  . 'banners.json');
 define('MODS_FILE',       ADM_DIR  . 'moderators.json');
 define('SETTINGS_FILE',   ADM_DIR  . 'settings.json');
+define('SITECONFIG_FILE', ADM_DIR  . 'site-config.json');
 
 // ── Admin-data mappa létrehozása + alapfájlok ─────────────────────────────────
 if (!is_dir(ADM_DIR)) mkdir(ADM_DIR, 0755, true);
@@ -30,9 +31,21 @@ $htFile = ADM_DIR . '.htaccess';
 if (!file_exists($htFile)) file_put_contents($htFile, "Deny from all\n");
 
 $defaults = [
-    ARTICLES_FILE => [],
-    BANNERS_FILE  => [],
-    MODS_FILE     => [],
+    ARTICLES_FILE   => [],
+    BANNERS_FILE    => [],
+    MODS_FILE       => [],
+    SITECONFIG_FILE => [
+        'phone'           => '+36 30 654 7123',
+        'phone_href'      => 'tel:+36306547123',
+        'email'           => 'info@szakmester.hu',
+        'insurance_email' => 'info@szakmester.hu',
+        'address'         => '1111 Budapest, Szakmester utca 1.',
+        'sliders' => [
+            ['image'=>'hero-1.png','title'=>'Magyarország szakember keresője','subtitle'=>'Villanyszerelőtől a kőművestig – minden szakma egy helyen!','badge'=>'74+ szakma kategória','cta'=>'Szakembert keresek','ctaLink'=>'/szakmesterek','ctaSecondary'=>'Hirdetést feladok','ctaSecondaryLink'=>'/hirdetes-feladasa'],
+            ['image'=>'hero-2.png','title'=>'Adj fel munkát – kapj ajánlatokat!','subtitle'=>'A Munkabörze segítségével a szakemberek megtalálják az Ön projektjét.','badge'=>'Ingyenes regisztráció','cta'=>'Munkát adok fel','ctaLink'=>'/munkaborze','ctaSecondary'=>'Megnézem a hirdetéseket','ctaSecondaryLink'=>'/munkaborze'],
+            ['image'=>'hero-3.png','title'=>'Legyen Ön is látható szakmesterként!','subtitle'=>'Regisztráljon mesternek és érje el a potenciális megbízókat.','badge'=>'Prémium megjelenés','cta'=>'Regisztrálok mesternek','ctaLink'=>'/hirdetes-feladasa','ctaSecondary'=>'Tudj meg többet','ctaSecondaryLink'=>'/kontakt'],
+        ],
+    ],
     SETTINGS_FILE => [
         'site_name'     => 'SZAKMESTER.HU',
         'tagline'       => 'Magyarország szakember keresője',
@@ -166,6 +179,7 @@ $tabPerms = [
     'banners'  => 'banners',
     'mods'     => 'admin_only',
     'settings' => 'admin_only',
+    'content'  => 'admin_only',
 ];
 if (isset($tabPerms[$tab])) {
     $req = $tabPerms[$tab];
@@ -405,6 +419,68 @@ if ($tab === 'mods' && isAdmin()) {
     }
 }
 
+// ── OLDALTARTALOM (slider, kapcsolati adatok) ─────────────────────────────────
+if ($tab === 'content' && isAdmin()) {
+    $siteConfig = readJson(SITECONFIG_FILE);
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        if (isset($_POST['save_contact'])) {
+            $phone = trim($_POST['phone'] ?? '');
+            $phoneRaw = preg_replace('/\D/', '', $phone);
+            $phoneHref = 'tel:+36' . ltrim($phoneRaw, '36');
+            $siteConfig['phone']           = $phone;
+            $siteConfig['phone_href']      = $phoneHref;
+            $siteConfig['email']           = trim($_POST['email'] ?? '');
+            $siteConfig['insurance_email'] = trim($_POST['insurance_email'] ?? '');
+            $siteConfig['address']         = trim($_POST['address'] ?? '');
+            writeJson(SITECONFIG_FILE, $siteConfig);
+            $msg = 'Kapcsolati adatok mentve. Deploy után érvényes a statikus oldalon.';
+        }
+        if (isset($_POST['save_sliders'])) {
+            $slides = [];
+            $titles    = $_POST['slide_title'] ?? [];
+            $subtitles = $_POST['slide_subtitle'] ?? [];
+            $badges    = $_POST['slide_badge'] ?? [];
+            $ctas      = $_POST['slide_cta'] ?? [];
+            $ctaLinks  = $_POST['slide_ctaLink'] ?? [];
+            $cta2s     = $_POST['slide_cta2'] ?? [];
+            $cta2Links = $_POST['slide_cta2Link'] ?? [];
+            $images    = $_POST['slide_image'] ?? [];
+            for ($i = 0; $i < count($titles); $i++) {
+                if (trim($titles[$i] ?? '') === '') continue;
+                $slides[] = [
+                    'image'          => trim($images[$i] ?? 'hero-1.png'),
+                    'title'          => trim($titles[$i]),
+                    'subtitle'       => trim($subtitles[$i] ?? ''),
+                    'badge'          => trim($badges[$i] ?? ''),
+                    'cta'            => trim($ctas[$i] ?? ''),
+                    'ctaLink'        => trim($ctaLinks[$i] ?? '/szakmesterek'),
+                    'ctaSecondary'   => trim($cta2s[$i] ?? ''),
+                    'ctaSecondaryLink' => trim($cta2Links[$i] ?? '/munkaborze'),
+                ];
+            }
+            if (!empty($slides)) {
+                $siteConfig['sliders'] = $slides;
+                writeJson(SITECONFIG_FILE, $siteConfig);
+                $msg = 'Sliderek mentve. Deploy után érvényes a statikus oldalon.';
+            }
+        }
+        if (isset($_POST['add_slide'])) {
+            $siteConfig['sliders'][] = [
+                'image' => 'hero-1.png', 'title' => 'Új slide', 'subtitle' => '',
+                'badge' => '', 'cta' => '', 'ctaLink' => '/', 'ctaSecondary' => '', 'ctaSecondaryLink' => '/',
+            ];
+            writeJson(SITECONFIG_FILE, $siteConfig);
+            $msg = 'Új slide hozzáadva.';
+        }
+        if (isset($_POST['del_slide'])) {
+            $di = (int)$_POST['del_slide'];
+            array_splice($siteConfig['sliders'], $di, 1);
+            writeJson(SITECONFIG_FILE, $siteConfig);
+            $msg = 'Slide törölve.';
+        }
+    }
+}
+
 // ── BEÁLLÍTÁSOK ───────────────────────────────────────────────────────────────
 if ($tab === 'settings' && isAdmin()) {
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_settings'])) {
@@ -456,7 +532,20 @@ $COUNTIES = [
     'Hajdú-Bihar','Szabolcs-Szatmár-Bereg','Borsod-Abaúj-Zemplén','Heves','Nógrád'
 ];
 $ARTICLE_CATS = ['Villanyszerelés','Vízszerelés','Festés','Kőműves','Általános','Jogi tanácsok','Pénzügy','Őszi-téli','Tavaszi-nyári'];
-$BANNER_PAGES = ['all' => '🌐 Minden oldal','home' => '🏠 Főoldal','szakmesterek' => '👷 Szakmesterek','munkaborze' => '📋 Munkabörze','munkat-keresok' => '🔧 Munkát keresők','tippek' => '📚 Tippek'];
+$BANNER_PAGES = [
+    'home_hero'         => '🏠 Főoldal – Hero alatti sáv',
+    'home_billboard'    => '🏠 Főoldal – Billboard (középső)',
+    'home_sidebar'      => '🏠 Főoldal – Jobb oldalsáv',
+    'home_floating'     => '🏠 Főoldal – Lebegő hirdetés',
+    'masters_top'       => '👷 Szakmesterek – Fejléc sáv',
+    'masters_left'      => '👷 Szakmesterek – Bal oldalsáv',
+    'masters_right'     => '👷 Szakmesterek – Jobb oldalsáv',
+    'munkaborze_top'    => '📋 Munkabörze – Fejléc sáv',
+    'munkaborze_side'   => '📋 Munkabörze – Oldalsáv',
+    'tips_top'          => '📚 Tippek & Trükkök – Fejléc',
+    'all_leaderboard'   => '🌐 Minden oldal – Fejléc sáv',
+    'all_floating'      => '🌐 Minden oldal – Lebegő',
+];
 $BANNER_TYPES = [
     'leaderboard' => '📏 Leaderboard (970×90)',
     'billboard'   => '📺 Billboard (970×250)',
@@ -563,6 +652,7 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
     <?php if (isAdmin()): ?>
     <div class="nav-sep">Adminisztráció</div>
     <a href="?tab=mods" class="<?= $tab==='mods'?'active':'' ?>">👤 Moderátorok <span class="badge-cnt"><?= count($mods) ?></span></a>
+    <a href="?tab=content" class="<?= $tab==='content'?'active':'' ?>">✏️ Oldaltartalom</a>
     <a href="?tab=settings" class="<?= $tab==='settings'?'active':'' ?>">⚙️ Beállítások</a>
     <?php endif; ?>
     <div class="nav-sep">Oldal</div>
@@ -1154,6 +1244,82 @@ elseif ($tab === 'settings' && isAdmin()): ?>
       Az admin jelszó megváltoztatásához szerkessze az <code>index.php</code> fájl tetején az <code>ADMIN_PASSWORD</code> konstanst.
     </div>
     <button type="submit" name="save_settings" class="btn btn-orange px-5">💾 Beállítások mentése</button>
+  </form>
+</div>
+<?php elseif ($tab === 'content' && isAdmin()):
+  $siteConfig = readJson(SITECONFIG_FILE);
+  $sliders = $siteConfig['sliders'] ?? [];
+?>
+<div class="topbar"><h5 class="mb-0 fw-black" style="color:var(--navy)">✏️ Oldaltartalom szerkesztése</h5></div>
+
+<div class="form-card mb-4">
+  <h6 class="fw-black mb-3" style="color:var(--navy)">📞 Kapcsolati adatok (Navbar + Footer + Ajánlatkérő)</h6>
+  <form method="post">
+    <div class="row g-2 mb-3">
+      <div class="col-md-6">
+        <label class="form-label fw-bold">Telefonszám (megjelenítés)</label>
+        <input type="text" name="phone" class="form-control" value="<?= h($siteConfig['phone']??'+36 30 654 7123') ?>" placeholder="+36 30 654 7123">
+        <div class="form-text">A +36-os formátumot hagyja, automatikusan generálódik a tel: href.</div>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-bold">E-mail cím (általános)</label>
+        <input type="email" name="email" class="form-control" value="<?= h($siteConfig['email']??'info@szakmester.hu') ?>">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-bold">E-mail cím (hirdetés / biztosítás)</label>
+        <input type="email" name="insurance_email" class="form-control" value="<?= h($siteConfig['insurance_email']??'info@szakmester.hu') ?>">
+        <div class="form-text">Ez jelenik meg a Reklámanyagok és Biztosítás oldalakon.</div>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-bold">Székhely cím</label>
+        <input type="text" name="address" class="form-control" value="<?= h($siteConfig['address']??'1111 Budapest, Szakmester utca 1.') ?>">
+      </div>
+    </div>
+    <div class="alert alert-info small rounded-3">
+      ⚠️ A kapcsolati adatok a <strong>statikus React oldalon</strong> jelennek meg. Módosítás után <strong>FTP deploy</strong> szükséges az érvényesítéshez.
+    </div>
+    <button type="submit" name="save_contact" class="btn btn-orange px-5">💾 Kapcsolati adatok mentése</button>
+  </form>
+</div>
+
+<div class="form-card">
+  <h6 class="fw-black mb-3" style="color:var(--navy)">🖼️ Hero Sliderek (<?= count($sliders) ?> db)</h6>
+  <form method="post">
+    <?php foreach ($sliders as $si => $slide): ?>
+    <div class="card mb-3 border-0 bg-light rounded-3">
+      <div class="card-body p-3">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h6 class="fw-bold mb-0 small" style="color:var(--navy)">Slide <?= $si + 1 ?></h6>
+          <button type="submit" name="del_slide" value="<?= $si ?>" class="btn btn-sm btn-outline-danger" onclick="return confirm('Biztosan törli ezt a slide-ot?')">🗑️ Törlés</button>
+        </div>
+        <div class="row g-2">
+          <div class="col-md-6"><label class="form-label fw-bold small">Kép fájlnév</label>
+            <input type="text" name="slide_image[]" class="form-control form-control-sm" value="<?= h($slide['image']??'hero-1.png') ?>" placeholder="hero-1.png"></div>
+          <div class="col-md-6"><label class="form-label fw-bold small">Badge szöveg</label>
+            <input type="text" name="slide_badge[]" class="form-control form-control-sm" value="<?= h($slide['badge']??'') ?>" placeholder="74+ szakma kategória"></div>
+          <div class="col-12"><label class="form-label fw-bold small">Főcím</label>
+            <input type="text" name="slide_title[]" class="form-control form-control-sm" value="<?= h($slide['title']??'') ?>"></div>
+          <div class="col-12"><label class="form-label fw-bold small">Alcím</label>
+            <textarea name="slide_subtitle[]" class="form-control form-control-sm" rows="2"><?= h($slide['subtitle']??'') ?></textarea></div>
+          <div class="col-md-6"><label class="form-label fw-bold small">CTA 1 szöveg</label>
+            <input type="text" name="slide_cta[]" class="form-control form-control-sm" value="<?= h($slide['cta']??'') ?>"></div>
+          <div class="col-md-6"><label class="form-label fw-bold small">CTA 1 link</label>
+            <input type="text" name="slide_ctaLink[]" class="form-control form-control-sm" value="<?= h($slide['ctaLink']??'/szakmesterek') ?>"></div>
+          <div class="col-md-6"><label class="form-label fw-bold small">CTA 2 szöveg</label>
+            <input type="text" name="slide_cta2[]" class="form-control form-control-sm" value="<?= h($slide['ctaSecondary']??'') ?>"></div>
+          <div class="col-md-6"><label class="form-label fw-bold small">CTA 2 link</label>
+            <input type="text" name="slide_cta2Link[]" class="form-control form-control-sm" value="<?= h($slide['ctaSecondaryLink']??'/munkaborze') ?>"></div>
+        </div>
+      </div>
+    </div>
+    <?php endforeach; ?>
+    <?php if (empty($sliders)): ?>
+    <div class="alert alert-secondary small">Még nincsenek sliderek. Adjon hozzá egyet az alábbi gombbal.</div>
+    <?php endif; ?>
+    <?php if (!empty($sliders)): ?>
+    <button type="submit" name="save_sliders" class="btn btn-orange px-5 me-2">💾 Sliderek mentése</button>
+    <?php endif; ?>
+    <button type="submit" name="add_slide" class="btn btn-outline-secondary px-4">➕ Új slide hozzáadása</button>
   </form>
 </div>
 <?php endif; ?>
