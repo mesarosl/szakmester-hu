@@ -1,24 +1,34 @@
 <?php
-session_start();
-
 // ── Konfiguráció ────────────────────────────────────────────────
-define('ADMIN_PASSWORD', 'szakmester2024'); // ← CSERÉLD LE!
-define('DATA_DIR',  __DIR__ . '/../data/');
-define('MASTERS_FILE', DATA_DIR . 'masters.json');
-define('JOBS_FILE',    DATA_DIR . 'jobs-munkaborze.json');
+define('ADMIN_PASSWORD', 'szakmester2024');
+define('AUTH_COOKIE',   'sz_admin');
+define('AUTH_TOKEN',    hash('sha256', 'szakmester2024' . 'szak_salt_2024'));
+define('DATA_DIR',      __DIR__ . '/../data/');
+define('MASTERS_FILE',  DATA_DIR . 'masters.json');
+define('JOBS_FILE',     DATA_DIR . 'jobs-munkaborze.json');
 
-// ── Auth ─────────────────────────────────────────────────────────
-if (isset($_POST['logout'])) { session_destroy(); header('Location: index.php'); exit; }
+// ── Cookie-alapú auth (PHP session nélkül — shared hosting kompatibilis) ──
+function isLoggedIn(): bool {
+    return isset($_COOKIE[AUTH_COOKIE]) && $_COOKIE[AUTH_COOKIE] === AUTH_TOKEN;
+}
+
+if (isset($_POST['logout'])) {
+    setcookie(AUTH_COOKIE, '', time() - 3600, '/', '', false, true);
+    header('Location: index.php');
+    exit;
+}
 
 if (isset($_POST['password'])) {
     if ($_POST['password'] === ADMIN_PASSWORD) {
-        $_SESSION['auth'] = true;
+        setcookie(AUTH_COOKIE, AUTH_TOKEN, time() + 86400 * 30, '/', '', false, true);
+        header('Location: index.php');
+        exit;
     } else {
         $error = 'Helytelen jelszó!';
     }
 }
 
-if (!isset($_SESSION['auth'])) {
+if (!isLoggedIn()) {
     loginPage(isset($error) ? $error : null);
     exit;
 }
