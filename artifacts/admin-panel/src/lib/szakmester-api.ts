@@ -241,4 +241,16 @@ export const szApi = {
     req<SzJobSeeker>(`/job-seekers/${id}/approve`, { method: "POST" }),
   deleteSeeker: (id: number) =>
     req<{ ok: boolean }>(`/job-seekers/${id}`, { method: "DELETE" }),
+
+  uploadMasterImage: (id: number, file: File) => {
+    const fd = new FormData();
+    fd.append("image", file);
+    return upload(`/masters/${id}/upload-image`, fd) as Promise<{ url: string; master: SzMaster }>;
+  },
+
+  uploadJobImages: (id: number, files: File[]) => {
+    const fd = new FormData();
+    files.forEach(f => fd.append("images", f));
+    return upload(`/jobs/${id}/upload-images`, fd) as Promise<{ urls: string[]; job: SzJob }>;
+  },
 };

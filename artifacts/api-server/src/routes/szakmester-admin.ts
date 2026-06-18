@@ -19,19 +19,27 @@ import { mkdirSync } from "fs";
 const UPLOADS_DIR = resolve(process.cwd(), "uploads");
 mkdirSync(resolve(UPLOADS_DIR, "szakmester"), { recursive: true });
 mkdirSync(resolve(UPLOADS_DIR, "szakmester", "banners"), { recursive: true });
+mkdirSync(resolve(UPLOADS_DIR, "szakmester", "masters"), { recursive: true });
+mkdirSync(resolve(UPLOADS_DIR, "szakmester", "jobs"), { recursive: true });
 
-const bannerUpload = multer({
-  storage: multer.diskStorage({
-    destination: resolve(UPLOADS_DIR, "szakmester", "banners"),
-    filename: (_req, file, cb) => {
-      cb(null, `banner-${Date.now()}${extname(file.originalname) || ".webp"}`);
+function makeUploader(subdir: string, prefix: string, sizeMb = 5) {
+  return multer({
+    storage: multer.diskStorage({
+      destination: resolve(UPLOADS_DIR, "szakmester", subdir),
+      filename: (_req, file, cb) => {
+        cb(null, `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}${extname(file.originalname) || ".jpg"}`);
+      },
+    }),
+    limits: { fileSize: sizeMb * 1024 * 1024 },
+    fileFilter: (_req, file, cb) => {
+      cb(null, /image\/(jpeg|png|webp|gif)/.test(file.mimetype));
     },
-  }),
-  limits: { fileSize: 10 * 1024 * 1024 },
-  fileFilter: (_req, file, cb) => {
-    cb(null, /image\/(jpeg|png|webp|gif)/.test(file.mimetype));
-  },
-});
+  });
+}
+
+const bannerUpload  = makeUploader("banners", "banner", 10);
+const masterUpload  = makeUploader("masters", "master");
+const jobUpload     = makeUploader("jobs", "job");
 
 const router = Router();
 
@@ -150,6 +158,20 @@ router.delete("/masters/:id", async (req, res) => {
   res.json({ ok: true });
 });
 
+router.post("/masters/:id/upload-image", masterUpload.single("image"), async (req, res) => {
+  const id = Number(req.params.id);
+  const file = req.file;
+  if (!file) { res.status(400).json({ error: "Nincs feltöltött fájl" }); return; }
+  const imageUrl = `/api/uploads/szakmester/masters/${file.filename}`;
+  const [master] = await db
+    .update(szakmesterMastersTable)
+    .set({ image: imageUrl })
+    .where(eq(szakmesterMastersTable.id, id))
+    .returning();
+  if (!master) { res.status(404).json({ error: "Nem található" }); return; }
+  res.json({ url: imageUrl, master });
+});
+
 // ─── HIRDETÉSEK (jobs) ───────────────────────────────────────────────────────
 
 router.get("/jobs", async (_req, res) => {
@@ -181,6 +203,22 @@ router.post("/jobs/:id/reject", async (req, res) => {
     .returning();
   if (!job) { res.status(404).json({ error: "Nem található" }); return; }
   res.json(job);
+});
+
+router.post("/jobs/:id/upload-images", jobUpload.array("images", 3), async (req, res) => {
+  const id = Number(req.params.id);
+  const files = req.files as Express.Multer.File[] | undefined;
+  if (!files || files.length === 0) { res.status(400).json({ error: "Nincs feltöltött fájl" }); return; }
+  const [existing] = await db.select({ images: szakmesterJobsTable.images }).from(szakmesterJobsTable).where(eq(szakmesterJobsTable.id, id));
+  if (!existing) { res.status(404).json({ error: "Nem található" }); return; }
+  const newUrls = files.map(f => `/api/uploads/szakmester/jobs/${f.filename}`);
+  const merged = [...(existing.images ?? []), ...newUrls].slice(0, 3);
+  const [job] = await db
+    .update(szakmesterJobsTable)
+    .set({ images: merged })
+    .where(eq(szakmesterJobsTable.id, id))
+    .returning();
+  res.json({ urls: newUrls, job });
 });
 
 router.delete("/jobs/:id", async (req, res) => {
