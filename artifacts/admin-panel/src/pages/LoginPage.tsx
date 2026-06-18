@@ -49,8 +49,12 @@ export default function LoginPage({ onLogin }: { onLogin: () => void }) {
       <div className="w-full max-w-sm">
         <div className="bg-card rounded-2xl shadow-lg border border-border p-8">
           <div className="text-center mb-8">
-            <div className="text-4xl mb-3">🍦</div>
-            <h1 className="text-2xl font-bold text-foreground">fagyi.com Admin</h1>
+            <div className="text-3xl font-black mb-3 tracking-tight">
+              <span style={{ color: "#f97316" }}>SZAK</span>
+              <span className="text-foreground">MESTER</span>
+              <span className="text-muted-foreground text-sm font-normal">.hu</span>
+            </div>
+            <h1 className="text-xl font-bold text-foreground">Admin felület</h1>
             <p className="text-muted-foreground text-sm mt-1">Csak jogosult hozzáférés</p>
           </div>
           <form onSubmit={handleSubmit} className="space-y-4">
