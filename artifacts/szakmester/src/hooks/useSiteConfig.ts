@@ -60,37 +60,6 @@ const DEFAULT_CONFIG: SiteConfig = {
   ],
 };
 
-let cachedConfig: SiteConfig | null = null;
-
 export function useSiteConfig(): SiteConfig {
-  const [config, setConfig] = useState<SiteConfig>(cachedConfig ?? DEFAULT_CONFIG);
-
-  useEffect(() => {
-    if (cachedConfig) return;
-    fetch(`${import.meta.env.BASE_URL}api/content.php`, {
-      cache: "no-cache",
-    })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data) => {
-        if (!data) return;
-        const cfg: SiteConfig = {
-          phone: data.phone ?? DEFAULT_CONFIG.phone,
-          phoneHref: data.phone_href ?? DEFAULT_CONFIG.phoneHref,
-          email: data.email ?? DEFAULT_CONFIG.email,
-          insuranceEmail: data.insurance_email ?? DEFAULT_CONFIG.insuranceEmail,
-          address: data.address ?? DEFAULT_CONFIG.address,
-          sliders:
-            Array.isArray(data.sliders) && data.sliders.length > 0
-              ? data.sliders
-              : DEFAULT_CONFIG.sliders,
-        };
-        cachedConfig = cfg;
-        setConfig(cfg);
-      })
-      .catch(() => {
-        /* Replit dev-en nincs PHP — default marad */
-      });
-  }, []);
-
-  return config;
+  return DEFAULT_CONFIG;
 }
