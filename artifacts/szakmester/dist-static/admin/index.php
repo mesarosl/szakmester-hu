@@ -1,92 +1,193 @@
 <?php
-// ── Konfiguráció ─────────────────────────────────────────────────────────────
+// ══════════════════════════════════════════════════════════════════════════════
+//  SZAKMESTER.HU — Teljes Admin Panel v4.0
+//  Moderátorok • Hirdetés jóváhagyás • Tippek & Trükkök • Bannerek • Beállítások
+// ══════════════════════════════════════════════════════════════════════════════
+
+// ── Konfiguráció ──────────────────────────────────────────────────────────────
 define('ADMIN_PASSWORD', 'szakmester2024');
-define('AUTH_COOKIE',   'sz_admin');
-define('AUTH_TOKEN',    hash('sha256', 'szakmester2024_szak_salt_v2'));
-define('DATA_DIR',      __DIR__ . '/../data/');
-define('MASTERS_FILE',  DATA_DIR . 'masters.json');
-define('JOBS_FILE',     DATA_DIR . 'jobs-munkaborze.json');
-define('WORKERS_FILE',  DATA_DIR . 'jobs.json');
-define('SITE_URL',      'https://www.szakmester.hu');
+define('ADMIN_SALT',     'szak_v4_2024');
+define('AUTH_COOKIE',    'sz_adm4');
+define('SITE_URL',       'https://www.szakmester.hu');
 
-// ── Cookie-alapú auth (SameSite=Lax + Secure, header() direkt) ───────────────
-function isLoggedIn(): bool {
-    return isset($_COOKIE[AUTH_COOKIE]) && $_COOKIE[AUTH_COOKIE] === AUTH_TOKEN;
+// ── Elérési utak ──────────────────────────────────────────────────────────────
+define('DATA_DIR',    __DIR__ . '/../data/');      // DB exportok (deploy felülírja)
+define('ADM_DIR',     __DIR__ . '/../admin-data/'); // Admin által kezelt adatok (NEM írja felül deploy)
+
+define('MASTERS_FILE',    DATA_DIR . 'masters.json');
+define('WORKERS_FILE',    DATA_DIR . 'jobs.json');
+define('JOBS_FILE',       DATA_DIR . 'jobs-munkaborze.json');
+define('ARTICLES_FILE',   ADM_DIR  . 'articles.json');
+define('BANNERS_FILE',    ADM_DIR  . 'banners.json');
+define('MODS_FILE',       ADM_DIR  . 'moderators.json');
+define('SETTINGS_FILE',   ADM_DIR  . 'settings.json');
+
+// ── Admin-data mappa létrehozása + alapfájlok ─────────────────────────────────
+if (!is_dir(ADM_DIR)) mkdir(ADM_DIR, 0755, true);
+
+// .htaccess védi az admin-data mappát
+$htFile = ADM_DIR . '.htaccess';
+if (!file_exists($htFile)) file_put_contents($htFile, "Deny from all\n");
+
+$defaults = [
+    ARTICLES_FILE => [],
+    BANNERS_FILE  => [],
+    MODS_FILE     => [],
+    SETTINGS_FILE => [
+        'site_name'     => 'SZAKMESTER.HU',
+        'tagline'       => 'Magyarország szakember keresője',
+        'contact_email' => 'info@szakmester.hu',
+        'contact_phone' => '',
+        'facebook'      => '',
+        'instagram'     => '',
+        'tiktok'        => '',
+        'youtube'       => '',
+        'footer_note'   => '',
+    ],
+];
+foreach ($defaults as $f => $d) {
+    if (!file_exists($f)) file_put_contents($f, json_encode($d, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
 }
 
-function setAuthCookie(bool $clear = false): void {
-    if ($clear) {
-        header("Set-Cookie: " . AUTH_COOKIE . "=; Expires=Thu, 01 Jan 1970 00:00:01 GMT; Max-Age=0; Path=/; HttpOnly; SameSite=Lax; Secure");
-    } else {
-        $exp = gmdate('D, d-M-Y H:i:s T', time() + 86400 * 30);
-        header("Set-Cookie: " . AUTH_COOKIE . "=" . AUTH_TOKEN . "; Expires={$exp}; Max-Age=2592000; Path=/; HttpOnly; SameSite=Lax; Secure");
+// ═══════════════════════════════════════════════════════════════════════════════
+// AUTH RENDSZER
+// ═══════════════════════════════════════════════════════════════════════════════
+function adminToken(): string {
+    return hash('sha256', ADMIN_PASSWORD . ':admin:' . ADMIN_SALT);
+}
+function modToken(string $pw, string $uname): string {
+    return hash('sha256', $pw . ':mod:' . $uname . ':' . ADMIN_SALT);
+}
+
+function getAuthUser(): ?array {
+    if (!isset($_COOKIE[AUTH_COOKIE])) return null;
+    $tok = $_COOKIE[AUTH_COOKIE];
+    if ($tok === adminToken()) {
+        return ['role' => 'admin', 'name' => 'Főadmin', 'perms' => ['all']];
     }
+    $mods = readJson(MODS_FILE);
+    foreach ($mods as $m) {
+        if (!empty($m['active']) && isset($m['token']) && $tok === $m['token']) {
+            return ['role' => 'moderator', 'name' => $m['name'], 'uname' => $m['username'], 'perms' => $m['permissions'] ?? []];
+        }
+    }
+    return null;
 }
 
+function isAdmin(): bool   { $u = getAuthUser(); return $u && $u['role'] === 'admin'; }
+function loggedIn(): bool  { return getAuthUser() !== null; }
+function canDo(string $p): bool {
+    $u = getAuthUser();
+    if (!$u) return false;
+    if ($u['role'] === 'admin') return true;
+    return in_array($p, $u['perms'], true) || in_array('all', $u['perms'], true);
+}
+
+function setCookieHeader(string $value, int $maxAge = 2592000): void {
+    $exp = gmdate('D, d-M-Y H:i:s T', time() + $maxAge);
+    header("Set-Cookie: " . AUTH_COOKIE . "={$value}; Expires={$exp}; Max-Age={$maxAge}; Path=/; HttpOnly; SameSite=Lax; Secure");
+}
+
+// ── Kilépés ───────────────────────────────────────────────────────────────────
 if (isset($_POST['logout'])) {
-    setAuthCookie(true);
+    setCookieHeader('', -86400);
     header('Location: ' . SITE_URL . '/admin/');
     exit;
 }
 
-if (isset($_POST['password'])) {
-    if ($_POST['password'] === ADMIN_PASSWORD) {
-        setAuthCookie(false);
+// ── Belépés ───────────────────────────────────────────────────────────────────
+if (isset($_POST['login_pw'])) {
+    $pw    = $_POST['login_pw'] ?? '';
+    $uname = trim($_POST['login_user'] ?? '');
+    $role  = $_POST['login_role'] ?? 'admin';
+
+    if ($role === 'admin' && $pw === ADMIN_PASSWORD) {
+        setCookieHeader(adminToken());
         header('Location: ' . SITE_URL . '/admin/');
         exit;
-    } else {
-        $loginError = 'Helytelen jelszó!';
     }
+
+    if ($role === 'moderator' && $uname) {
+        $mods = readJson(MODS_FILE);
+        foreach ($mods as $m) {
+            if ($m['username'] === $uname && !empty($m['active']) && isset($m['pw_hash']) && password_verify($pw, $m['pw_hash'])) {
+                setCookieHeader(modToken($pw, $uname));
+                // frissítjük a token-t az aktuális jelszóval
+                header('Location: ' . SITE_URL . '/admin/');
+                exit;
+            }
+        }
+    }
+    $loginError = 'Hibás felhasználónév vagy jelszó.';
 }
 
-if (!isLoggedIn()) {
-    showLoginPage(isset($loginError) ? $loginError : null);
+// ── Login oldal ha nincs bejelentkezve ─────────────────────────────────────────
+if (!loggedIn()) {
+    showLogin(isset($loginError) ? $loginError : null);
     exit;
 }
 
-// ── JSON helpers ──────────────────────────────────────────────────────────────
-function readJson(string $file): array {
-    if (!file_exists($file)) return [];
-    $data = json_decode(file_get_contents($file), true);
-    return is_array($data) ? $data : [];
+// ═══════════════════════════════════════════════════════════════════════════════
+// JSON HELPERS
+// ═══════════════════════════════════════════════════════════════════════════════
+function readJson(string $f): array {
+    if (!file_exists($f)) return [];
+    $d = json_decode(file_get_contents($f), true);
+    return is_array($d) ? $d : [];
 }
-
-function writeJson(string $file, array $data): void {
-    file_put_contents($file, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+function writeJson(string $f, array $d): void {
+    file_put_contents($f, json_encode($d, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
 }
-
 function nextId(array $items): int {
     if (empty($items)) return 1;
-    return max(array_column($items, 'id')) + 1;
+    $ids = array_filter(array_column($items, 'id'), 'is_int');
+    return empty($ids) ? 1 : max($ids) + 1;
 }
+function h(mixed $s): string { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
+function nowStr(): string { return date('Y-m-d H:i:s'); }
+function addDays(int $n): string { return date('Y-m-d', strtotime("+{$n} days")); }
+function isExpired(?string $d): bool { return $d && strtotime($d) < time(); }
 
-function h(string $s): string {
-    return htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
-}
-
-// ── Actions ───────────────────────────────────────────────────────────────────
+// ═══════════════════════════════════════════════════════════════════════════════
+// ROUTING
+// ═══════════════════════════════════════════════════════════════════════════════
 $tab    = $_GET['tab']    ?? 'dashboard';
 $action = $_GET['action'] ?? '';
 $id     = isset($_GET['id']) ? (int)$_GET['id'] : null;
 $msg    = '';
+$msgType = 'success';
 
-// ── MASTERS CRUD ──────────────────────────────────────────────────────────────
+// Jogosultság-ellenőrzés
+$tabPerms = [
+    'masters'  => 'masters',
+    'workers'  => 'workers',
+    'jobs'     => 'jobs',
+    'articles' => 'articles',
+    'banners'  => 'banners',
+    'mods'     => 'admin_only',
+    'settings' => 'admin_only',
+];
+if (isset($tabPerms[$tab])) {
+    $req = $tabPerms[$tab];
+    if ($req === 'admin_only' && !isAdmin()) { $tab = 'dashboard'; }
+    elseif ($req !== 'admin_only' && !canDo($req)) { $tab = 'dashboard'; }
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// CRUD LOGIKA
+// ═══════════════════════════════════════════════════════════════════════════════
+
+// ── MESTEREK ──────────────────────────────────────────────────────────────────
 if ($tab === 'masters') {
     $masters = readJson(MASTERS_FILE);
-
-    if ($action === 'delete' && $id) {
+    if ($action === 'delete' && $id && canDo('masters')) {
         $masters = array_values(array_filter($masters, fn($m) => $m['id'] !== $id));
         writeJson(MASTERS_FILE, $masters);
-        $msg = '✅ Mester törölve.';
-        $action = '';
+        $msg = 'Mester törölve.'; $action = '';
     }
-
-    if ($action === 'save' && $_SERVER['REQUEST_METHOD'] === 'POST') {
-        $existing = [];
-        if ($id) {
-            foreach ($masters as $m) { if ($m['id'] === $id) { $existing = $m; break; } }
-        }
-        $item = array_merge($existing, [
+    if ($action === 'save' && $_SERVER['REQUEST_METHOD'] === 'POST' && canDo('masters')) {
+        $ex = $id ? (current(array_filter($masters, fn($m) => $m['id'] === $id)) ?: []) : [];
+        $item = array_merge($ex, [
             'id'          => $id ?? nextId($masters),
             'name'        => trim($_POST['name'] ?? ''),
             'category'    => trim($_POST['category'] ?? ''),
@@ -102,100 +203,251 @@ if ($tab === 'masters') {
             'instagram'   => trim($_POST['instagram'] ?? '') ?: null,
             'tiktok'      => trim($_POST['tiktok'] ?? '') ?: null,
             'whatsapp'    => trim($_POST['whatsapp'] ?? '') ?: null,
+            'website'     => trim($_POST['website'] ?? '') ?: null,
         ]);
-        if ($id) {
-            foreach ($masters as &$m) { if ($m['id'] === $id) { $m = $item; break; } }
-        } else {
-            $masters[] = $item;
-        }
+        if ($id) { foreach ($masters as &$m) { if ($m['id'] === $id) { $m = $item; break; } } }
+        else { $masters[] = $item; }
         writeJson(MASTERS_FILE, $masters);
-        $msg = $id ? '✅ Mester módosítva.' : '✅ Új mester hozzáadva.';
+        $msg = $id ? 'Mester módosítva.' : 'Új mester hozzáadva.';
         $id = null; $action = '';
     }
 }
 
-// ── JOBS CRUD ─────────────────────────────────────────────────────────────────
+// ── MUNKÁSOK ──────────────────────────────────────────────────────────────────
+if ($tab === 'workers') {
+    $workers = readJson(WORKERS_FILE);
+    if ($action === 'delete' && $id && canDo('workers')) {
+        $workers = array_values(array_filter($workers, fn($w) => $w['id'] !== $id));
+        writeJson(WORKERS_FILE, $workers); $msg = 'Munkás törölve.'; $action = '';
+    }
+    if ($action === 'approve' && $id && canDo('workers')) {
+        foreach ($workers as &$w) { if ($w['id'] === $id) { $w['isApproved'] = true; $w['approvedAt'] = nowStr(); break; } }
+        writeJson(WORKERS_FILE, $workers); $msg = 'Munkás jóváhagyva.'; $action = '';
+    }
+    if ($action === 'reject' && $id && canDo('workers')) {
+        foreach ($workers as &$w) { if ($w['id'] === $id) { $w['isApproved'] = false; $w['rejectedAt'] = nowStr(); break; } }
+        writeJson(WORKERS_FILE, $workers); $msg = 'Munkás elutasítva.'; $action = '';
+    }
+}
+
+// ── HIRDETÉSEK (munkabörze) ───────────────────────────────────────────────────
 if ($tab === 'jobs') {
     $jobs = readJson(JOBS_FILE);
 
-    if ($action === 'delete' && $id) {
-        $jobs = array_values(array_filter($jobs, fn($j) => $j['id'] !== $id));
-        writeJson(JOBS_FILE, $jobs);
-        $msg = '✅ Hirdetés törölve.';
-        $action = '';
+    if ($action === 'approve' && $id && canDo('jobs')) {
+        $days = isset($_POST['duration']) ? (int)$_POST['duration'] : 30;
+        if ($days < 1) $days = 30;
+        foreach ($jobs as &$j) {
+            if ($j['id'] === $id) {
+                $j['approved']     = true;
+                $j['approvedAt']   = nowStr();
+                $j['durationDays'] = $days;
+                $j['expiresAt']    = addDays($days);
+                $j['rejected']     = false;
+                $j['rejectReason'] = null;
+                break;
+            }
+        }
+        writeJson(JOBS_FILE, $jobs); $msg = "Hirdetés jóváhagyva — {$days} napra."; $action = '';
     }
 
-    if ($action === 'save' && $_SERVER['REQUEST_METHOD'] === 'POST') {
-        $existing = [];
-        if ($id) {
-            foreach ($jobs as $j) { if ($j['id'] === $id) { $existing = $j; break; } }
+    if ($action === 'reject' && $id && canDo('jobs')) {
+        $reason = trim($_POST['reason'] ?? '');
+        foreach ($jobs as &$j) {
+            if ($j['id'] === $id) {
+                $j['approved']     = false;
+                $j['rejected']     = true;
+                $j['rejectReason'] = $reason ?: 'Nem megfelelő tartalom';
+                $j['rejectedAt']   = nowStr();
+                break;
+            }
         }
-        $item = array_merge($existing, [
+        writeJson(JOBS_FILE, $jobs); $msg = 'Hirdetés elutasítva.'; $action = '';
+    }
+
+    if ($action === 'delete' && $id && canDo('jobs')) {
+        $jobs = array_values(array_filter($jobs, fn($j) => $j['id'] !== $id));
+        writeJson(JOBS_FILE, $jobs); $msg = 'Hirdetés törölve.'; $action = '';
+    }
+
+    if ($action === 'save' && $_SERVER['REQUEST_METHOD'] === 'POST' && canDo('jobs')) {
+        $ex = $id ? (current(array_filter($jobs, fn($j) => $j['id'] === $id)) ?: []) : [];
+        $item = array_merge($ex, [
             'id'          => $id ?? nextId($jobs),
             'title'       => trim($_POST['title'] ?? ''),
             'description' => trim($_POST['description'] ?? ''),
             'category'    => trim($_POST['category'] ?? ''),
             'city'        => trim($_POST['city'] ?? ''),
             'county'      => trim($_POST['county'] ?? ''),
-            'start_date'  => trim($_POST['start_date'] ?? ''),
-            'deadline'    => trim($_POST['deadline'] ?? ''),
-            'poster_name' => trim($_POST['poster_name'] ?? ''),
+            'posterName'  => trim($_POST['posterName'] ?? ''),
             'phone'       => trim($_POST['phone'] ?? ''),
             'email'       => trim($_POST['email'] ?? '') ?: null,
+            'startDate'   => trim($_POST['startDate'] ?? ''),
+            'deadline'    => trim($_POST['deadline'] ?? ''),
             'images'      => [],
         ]);
-        if ($id) {
-            foreach ($jobs as &$j) { if ($j['id'] === $id) { $j = $item; break; } }
-        } else {
-            $jobs[] = $item;
-        }
+        if ($id) { foreach ($jobs as &$j) { if ($j['id'] === $id) { $j = $item; break; } } }
+        else { $jobs[] = $item; }
         writeJson(JOBS_FILE, $jobs);
-        $msg = $id ? '✅ Hirdetés módosítva.' : '✅ Új hirdetés hozzáadva.';
+        $msg = $id ? 'Hirdetés módosítva.' : 'Új hirdetés hozzáadva.';
         $id = null; $action = '';
     }
 }
 
-// ── WORKERS CRUD ─────────────────────────────────────────────────────────────
-if ($tab === 'workers') {
-    $workers = readJson(WORKERS_FILE);
+// ── TIPPEK & TRÜKKÖK ──────────────────────────────────────────────────────────
+if ($tab === 'articles') {
+    $articles = readJson(ARTICLES_FILE);
+    if ($action === 'delete' && $id && canDo('articles')) {
+        $articles = array_values(array_filter($articles, fn($a) => $a['id'] !== $id));
+        writeJson(ARTICLES_FILE, $articles); $msg = 'Cikk törölve.'; $action = '';
+    }
+    if ($action === 'toggle' && $id && canDo('articles')) {
+        foreach ($articles as &$a) { if ($a['id'] === $id) { $a['published'] = !($a['published'] ?? false); break; } }
+        writeJson(ARTICLES_FILE, $articles); $msg = 'Megjelenés állapota módosítva.'; $action = '';
+    }
+    if ($action === 'save' && $_SERVER['REQUEST_METHOD'] === 'POST' && canDo('articles')) {
+        $ex = $id ? (current(array_filter($articles, fn($a) => $a['id'] === $id)) ?: []) : [];
+        $title = trim($_POST['title'] ?? '');
+        $slug  = strtolower(preg_replace('/[^a-z0-9]+/i', '-', $title));
+        $item  = array_merge($ex, [
+            'id'        => $id ?? nextId($articles),
+            'title'     => $title,
+            'slug'      => $slug,
+            'category'  => trim($_POST['category'] ?? ''),
+            'excerpt'   => trim($_POST['excerpt'] ?? ''),
+            'content'   => trim($_POST['content'] ?? ''),
+            'image'     => trim($_POST['image'] ?? '') ?: null,
+            'readMins'  => (int)($_POST['readMins'] ?? 3),
+            'published' => isset($_POST['published']),
+            'createdAt' => $ex['createdAt'] ?? nowStr(),
+            'updatedAt' => nowStr(),
+        ]);
+        if ($id) { foreach ($articles as &$a) { if ($a['id'] === $id) { $a = $item; break; } } }
+        else { $articles[] = $item; }
+        writeJson(ARTICLES_FILE, $articles);
+        $msg = $id ? 'Cikk módosítva.' : 'Új cikk hozzáadva.';
+        $id = null; $action = '';
+    }
+}
 
+// ── BANNEREK ──────────────────────────────────────────────────────────────────
+if ($tab === 'banners') {
+    $banners = readJson(BANNERS_FILE);
+    if ($action === 'delete' && $id && canDo('banners')) {
+        $banners = array_values(array_filter($banners, fn($b) => $b['id'] !== $id));
+        writeJson(BANNERS_FILE, $banners); $msg = 'Banner törölve.'; $action = '';
+    }
+    if ($action === 'toggle' && $id && canDo('banners')) {
+        foreach ($banners as &$b) { if ($b['id'] === $id) { $b['active'] = !($b['active'] ?? true); break; } }
+        writeJson(BANNERS_FILE, $banners); $msg = 'Banner állapota módosítva.'; $action = '';
+    }
+    if ($action === 'save' && $_SERVER['REQUEST_METHOD'] === 'POST' && canDo('banners')) {
+        $ex = $id ? (current(array_filter($banners, fn($b) => $b['id'] === $id)) ?: []) : [];
+        $item = array_merge($ex, [
+            'id'        => $id ?? nextId($banners),
+            'name'      => trim($_POST['name'] ?? ''),
+            'page'      => trim($_POST['page'] ?? 'all'),
+            'placement' => trim($_POST['placement'] ?? 'leaderboard'),
+            'imageUrl'  => trim($_POST['imageUrl'] ?? ''),
+            'linkUrl'   => trim($_POST['linkUrl'] ?? '') ?: null,
+            'altText'   => trim($_POST['altText'] ?? ''),
+            'active'    => isset($_POST['active']),
+            'expiresAt' => trim($_POST['expiresAt'] ?? '') ?: null,
+            'createdAt' => $ex['createdAt'] ?? nowStr(),
+        ]);
+        if ($id) { foreach ($banners as &$b) { if ($b['id'] === $id) { $b = $item; break; } } }
+        else { $banners[] = $item; }
+        writeJson(BANNERS_FILE, $banners);
+        $msg = $id ? 'Banner módosítva.' : 'Új banner hozzáadva.';
+        $id = null; $action = '';
+    }
+}
+
+// ── MODERÁTOROK ───────────────────────────────────────────────────────────────
+if ($tab === 'mods' && isAdmin()) {
+    $mods = readJson(MODS_FILE);
     if ($action === 'delete' && $id) {
-        $workers = array_values(array_filter($workers, fn($w) => $w['id'] !== $id));
-        writeJson(WORKERS_FILE, $workers);
-        $msg = '✅ Munkás törölve.';
-        $action = '';
+        $mods = array_values(array_filter($mods, fn($m) => $m['id'] !== $id));
+        writeJson(MODS_FILE, $mods); $msg = 'Moderátor törölve.'; $action = '';
     }
+    if ($action === 'toggle' && $id) {
+        foreach ($mods as &$m) { if ($m['id'] === $id) { $m['active'] = !($m['active'] ?? true); break; } }
+        writeJson(MODS_FILE, $mods); $msg = 'Moderátor állapota módosítva.'; $action = '';
+    }
+    if ($action === 'save' && $_SERVER['REQUEST_METHOD'] === 'POST') {
+        $uname = trim($_POST['username'] ?? '');
+        $pw    = trim($_POST['password'] ?? '');
+        $perms = $_POST['perms'] ?? [];
+        if (!is_array($perms)) $perms = [];
 
-    if ($action === 'approve' && $id) {
-        foreach ($workers as &$w) {
-            if ($w['id'] === $id) { $w['isApproved'] = true; break; }
+        if (!$uname) { $msg = 'A felhasználónév megadása kötelező!'; $msgType = 'danger'; }
+        elseif (!$id && empty($pw)) { $msg = 'Új moderátornál jelszó megadása kötelező!'; $msgType = 'danger'; }
+        else {
+            $ex = $id ? (current(array_filter($mods, fn($m) => $m['id'] === $id)) ?: []) : [];
+            $item = array_merge($ex, [
+                'id'          => $id ?? nextId($mods),
+                'name'        => trim($_POST['modname'] ?? $uname),
+                'username'    => $uname,
+                'permissions' => $perms,
+                'active'      => true,
+                'createdAt'   => $ex['createdAt'] ?? nowStr(),
+            ]);
+            if ($pw) {
+                $item['pw_hash'] = password_hash($pw, PASSWORD_DEFAULT);
+                $item['token']   = modToken($pw, $uname);
+            }
+            if ($id) { foreach ($mods as &$m) { if ($m['id'] === $id) { $m = $item; break; } } }
+            else { $mods[] = $item; }
+            writeJson(MODS_FILE, $mods);
+            $msg = $id ? 'Moderátor módosítva.' : 'Új moderátor hozzáadva.';
+            $id = null; $action = '';
         }
-        writeJson(WORKERS_FILE, $workers);
-        $msg = '✅ Munkás jóváhagyva.';
-        $action = '';
     }
 }
 
-// ── Adatok betöltése ──────────────────────────────────────────────────────────
-$masters = readJson(MASTERS_FILE);
-$jobs    = readJson(JOBS_FILE);
-$workers = readJson(WORKERS_FILE);
+// ── BEÁLLÍTÁSOK ───────────────────────────────────────────────────────────────
+if ($tab === 'settings' && isAdmin()) {
+    if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_settings'])) {
+        $settings = [
+            'site_name'     => trim($_POST['site_name'] ?? ''),
+            'tagline'       => trim($_POST['tagline'] ?? ''),
+            'contact_email' => trim($_POST['contact_email'] ?? ''),
+            'contact_phone' => trim($_POST['contact_phone'] ?? ''),
+            'facebook'      => trim($_POST['facebook'] ?? ''),
+            'instagram'     => trim($_POST['instagram'] ?? ''),
+            'tiktok'        => trim($_POST['tiktok'] ?? ''),
+            'youtube'       => trim($_POST['youtube'] ?? ''),
+            'footer_note'   => trim($_POST['footer_note'] ?? ''),
+        ];
+        writeJson(SETTINGS_FILE, $settings);
+        $msg = 'Beállítások mentve.';
+    }
+}
 
-$editMaster = null;
-if ($tab === 'masters' && $action === 'edit' && $id) {
-    foreach ($masters as $m) { if ($m['id'] === $id) { $editMaster = $m; break; } }
-}
-$editJob = null;
-if ($tab === 'jobs' && $action === 'edit' && $id) {
-    foreach ($jobs as $j) { if ($j['id'] === $id) { $editJob = $j; break; } }
-}
+// ═══════════════════════════════════════════════════════════════════════════════
+// ADATOK BETÖLTÉSE RENDERINGHEZ
+// ═══════════════════════════════════════════════════════════════════════════════
+$masters  = readJson(MASTERS_FILE);
+$workers  = readJson(WORKERS_FILE);
+$jobs     = readJson(JOBS_FILE);
+$articles = readJson(ARTICLES_FILE);
+$banners  = readJson(BANNERS_FILE);
+$mods     = readJson(MODS_FILE);
+$settings = readJson(SETTINGS_FILE);
+$authUser = getAuthUser();
+
+// Hirdetés szűrők
+$pendingJobs  = array_filter($jobs, fn($j) => empty($j['approved']) && empty($j['rejected']));
+$approvedJobs = array_filter($jobs, fn($j) => !empty($j['approved']));
+$rejectedJobs = array_filter($jobs, fn($j) => !empty($j['rejected']));
+$expiredJobs  = array_filter($jobs, fn($j) => !empty($j['approved']) && !empty($j['expiresAt']) && isExpired($j['expiresAt']));
 
 $CATEGORIES = [
     'Villanyszerelő','Vízvezetékszerelő','Gázszerelő-fűtésszerelő','Kőműves','Vakoló',
     'Gipszkartonozó','Festő-mázoló','Burkoló-csempéző','Ács-tetőfedő','Asztalos',
-    'Lakatos','Klíma-hőszivattyú','Kertész-tájrendező','Takarítás','Autószerelő',
-    'Autófényező-karosszériás','Gumiszerelő','Fodrász','Körmös-manikűr','Kutyaszalon',
-    'Informatikus','Könyvelő','Egyéb'
+    'Lakatos','Klíma-hőszivattyú','Kertész-tájrendező','Takarítás','Lomtalanítás',
+    'Autószerelő','Autófényező','Gumiszerelő','Fodrász','Körmös-manikűr',
+    'Kutyaszalon','Informatikus','Könyvelő','Fotós-videós','Egyéb'
 ];
 $COUNTIES = [
     'Budapest','Pest','Fejér','Komárom-Esztergom','Veszprém',
@@ -203,13 +455,31 @@ $COUNTIES = [
     'Bács-Kiskun','Csongrád-Csanád','Békés','Jász-Nagykun-Szolnok',
     'Hajdú-Bihar','Szabolcs-Szatmár-Bereg','Borsod-Abaúj-Zemplén','Heves','Nógrád'
 ];
+$ARTICLE_CATS = ['Villanyszerelés','Vízszerelés','Festés','Kőműves','Általános','Jogi tanácsok','Pénzügy','Őszi-téli','Tavaszi-nyári'];
+$BANNER_PAGES = ['all' => '🌐 Minden oldal','home' => '🏠 Főoldal','szakmesterek' => '👷 Szakmesterek','munkaborze' => '📋 Munkabörze','munkat-keresok' => '🔧 Munkát keresők','tippek' => '📚 Tippek'];
+$BANNER_TYPES = [
+    'leaderboard' => '📏 Leaderboard (970×90)',
+    'billboard'   => '📺 Billboard (970×250)',
+    'sidebar'     => '📌 Sidebar (300×250)',
+    'mobile'      => '📱 Mobil (320×100)',
+    'interstitial'=> '🖼️ Közepes (468×60)',
+];
+$PERMS_LIST = [
+    'masters'  => '👷 Mesterek kezelése',
+    'workers'  => '🔧 Munkások kezelése',
+    'jobs'     => '📋 Hirdetések moderálása',
+    'articles' => '📚 Tippek & Trükkök',
+    'banners'  => '🖼️ Bannerek kezelése',
+];
 
-function selField(array $options, string $name, string $selected, string $label): void {
-    echo "<label class='form-label fw-bold'>$label</label>";
-    echo "<select name='$name' class='form-select mb-3' required><option value=''>Válasszon…</option>";
-    foreach ($options as $opt) {
-        $s = ($opt === $selected) ? ' selected' : '';
-        echo "<option value='" . h($opt) . "'$s>" . h($opt) . "</option>";
+function selField(array $opts, string $name, string $sel, string $lbl, bool $req = false): void {
+    $r = $req ? ' required' : '';
+    echo "<label class='form-label fw-bold'>{$lbl}</label><select name='{$name}' class='form-select mb-2'{$r}><option value=''>Válasszon…</option>";
+    foreach ($opts as $k => $v) {
+        $val = is_int($k) ? $v : $k;
+        $label = is_int($k) ? $v : $v;
+        $s = ($val === $sel) ? ' selected' : '';
+        echo "<option value='" . h($val) . "'{$s}>" . h($label) . "</option>";
     }
     echo "</select>";
 }
@@ -217,201 +487,182 @@ function selField(array $options, string $name, string $selected, string $label)
 <!DOCTYPE html>
 <html lang="hu">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SZAKMESTER Admin</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SZAKMESTER Admin v4</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 <style>
   :root{--navy:#0f1f4a;--orange:#f97316;--gold:#fbbf24}
-  body{background:#f1f5f9;font-family:'Segoe UI',sans-serif;font-size:.93rem}
-  .sidebar{width:230px;min-height:100vh;background:var(--navy);color:#fff;position:fixed;top:0;left:0;z-index:100;overflow-y:auto}
-  .sidebar .brand{padding:1.4rem 1.2rem;border-bottom:1px solid rgba(255,255,255,.1)}
-  .brand .szak{color:var(--orange);font-weight:900;font-size:1.35rem;letter-spacing:-.5px}
-  .brand .mester{color:#fff;font-weight:900;font-size:1.1rem}
-  .sidebar nav a{display:flex;align-items:center;gap:.7rem;padding:.7rem 1.2rem;color:rgba(255,255,255,.7);text-decoration:none;border-left:3px solid transparent;transition:all .15s;font-weight:600;font-size:.88rem}
-  .sidebar nav a:hover,.sidebar nav a.active{color:#fff;background:rgba(255,255,255,.09);border-left-color:var(--orange)}
-  .sidebar nav a .ic{font-size:1rem;min-width:20px}
-  .main{margin-left:230px;padding:1.8rem}
-  .topbar{background:#fff;border-radius:1rem;padding:.85rem 1.3rem;margin-bottom:1.4rem;box-shadow:0 1px 6px rgba(0,0,0,.06);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
-  .stat-card{background:#fff;border-radius:1rem;padding:1.2rem 1.4rem;box-shadow:0 1px 8px rgba(0,0,0,.07)}
-  .stat-card .num{font-size:2.1rem;font-weight:900;color:var(--navy)}
-  .stat-card .lbl{font-size:.75rem;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.05em}
-  .stat-card .ic{font-size:2rem;opacity:.15}
-  .table-card{background:#fff;border-radius:1rem;padding:1.2rem;box-shadow:0 1px 8px rgba(0,0,0,.07)}
-  .form-card{background:#fff;border-radius:1rem;padding:1.6rem;box-shadow:0 1px 8px rgba(0,0,0,.07);max-width:720px}
+  body{background:#f1f5f9;font-family:'Segoe UI',sans-serif;font-size:.91rem}
+  .sidebar{width:230px;min-height:100vh;background:var(--navy);position:fixed;top:0;left:0;z-index:100;display:flex;flex-direction:column;overflow-y:auto}
+  .sidebar .brand{padding:1.3rem 1.1rem;border-bottom:1px solid rgba(255,255,255,.1)}
+  .szak{color:var(--orange);font-weight:900;font-size:1.3rem}.mester{color:#fff;font-weight:900;font-size:1.05rem}
+  .sidebar nav a{display:flex;align-items:center;gap:.6rem;padding:.65rem 1.1rem;color:rgba(255,255,255,.65);text-decoration:none;border-left:3px solid transparent;transition:.15s;font-weight:600;font-size:.85rem}
+  .sidebar nav a:hover,.sidebar nav a.active{color:#fff;background:rgba(255,255,255,.1);border-left-color:var(--orange)}
+  .badge-cnt{margin-left:auto;font-size:.7rem;background:rgba(255,255,255,.15);padding:.2em .5em;border-radius:.4rem}
+  .nav-sep{padding:.5rem 1.1rem;font-size:.67rem;font-weight:700;color:rgba(255,255,255,.28);text-transform:uppercase;letter-spacing:.08em;margin-top:.4rem}
+  .sidebar-footer{margin-top:auto;padding:.9rem 1.1rem;border-top:1px solid rgba(255,255,255,.1)}
+  .main{margin-left:230px;padding:1.6rem}
+  .topbar{background:#fff;border-radius:.9rem;padding:.8rem 1.2rem;margin-bottom:1.3rem;box-shadow:0 1px 6px rgba(0,0,0,.06);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+  .stat-card{background:#fff;border-radius:.9rem;padding:1.1rem 1.3rem;box-shadow:0 1px 7px rgba(0,0,0,.07);display:flex;justify-content:space-between;align-items:center}
+  .stat-card .num{font-size:2rem;font-weight:900;color:var(--navy)}.stat-card .lbl{font-size:.72rem;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.05em}
+  .stat-card .ic{font-size:1.9rem;opacity:.13}
+  .tbl-card{background:#fff;border-radius:.9rem;padding:1.1rem;box-shadow:0 1px 7px rgba(0,0,0,.07)}
+  .form-card{background:#fff;border-radius:.9rem;padding:1.5rem;box-shadow:0 1px 7px rgba(0,0,0,.07);max-width:760px}
   .btn-orange{background:var(--orange)!important;border:none!important;color:#fff!important;font-weight:700}
   .btn-orange:hover{background:#ea6c0a!important}
-  .badge-cat{font-size:.7rem;font-weight:700;padding:.28em .65em;border-radius:.4rem;background:#eff6ff;color:#1e3a8a}
-  .badge-ok{background:#dcfce7;color:#166534}
-  .badge-pend{background:#fef9c3;color:#854d0e}
-  .search-box{max-width:300px}
-  .sidebar-footer{padding:1rem;border-top:1px solid rgba(255,255,255,.1)}
-  @media(max-width:768px){.sidebar{width:100%;min-height:auto;position:relative}.main{margin-left:0}}
+  .bc{font-size:.7rem;font-weight:700;padding:.25em .6em;border-radius:.4rem}
+  .bc-cat{background:#eff6ff;color:#1e3a8a}
+  .bc-ok{background:#dcfce7;color:#166534}
+  .bc-pend{background:#fef9c3;color:#7c4d00}
+  .bc-rej{background:#fee2e2;color:#991b1b}
+  .bc-exp{background:#f3e8ff;color:#6b21a8}
+  .bc-off{background:#f1f5f9;color:#64748b}
+  .search-box{max-width:290px}
+  textarea.form-control{resize:vertical;min-height:120px}
+  .perm-check{display:flex;flex-wrap:wrap;gap:.5rem}
+  .perm-check label{display:flex;align-items:center;gap:.4rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:.5rem;padding:.35rem .7rem;font-size:.82rem;font-weight:600;cursor:pointer}
+  .perm-check input:checked + span{color:var(--orange)}
+  .duration-btns{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.5rem}
+  .duration-btns label{cursor:pointer}
+  .duration-btns input[type=radio]{display:none}
+  .duration-btns .db-btn{padding:.4rem .9rem;border:2px solid #e2e8f0;border-radius:.5rem;font-weight:700;font-size:.83rem;transition:.15s}
+  .duration-btns input[type=radio]:checked ~ .db-btn{border-color:var(--orange);background:var(--orange);color:#fff}
+  .approve-modal{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:999;display:none;align-items:center;justify-content:center}
+  .approve-modal.show{display:flex}
+  .approve-box{background:#fff;border-radius:1rem;padding:1.8rem;max-width:440px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3)}
 </style>
 </head>
 <body>
 
+<!-- ── SIDEBAR ── -->
 <div class="sidebar">
   <div class="brand">
     <span class="szak">SZAK</span><span class="mester">MESTER</span>
-    <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:.15rem">Admin Panel</div>
+    <div style="font-size:.65rem;color:rgba(255,255,255,.35);margin-top:.1rem">Admin Panel v4</div>
   </div>
-  <nav class="mt-1 pb-2">
-    <a href="?tab=dashboard" class="<?= $tab==='dashboard'?'active':'' ?>"><span class="ic">📊</span> Dashboard</a>
-    <a href="?tab=masters" class="<?= $tab==='masters'?'active':'' ?>"><span class="ic">👷</span> Mesterek <span class="badge bg-secondary ms-auto"><?= count($masters) ?></span></a>
-    <a href="?tab=workers" class="<?= $tab==='workers'?'active':'' ?>"><span class="ic">🔧</span> Munkások <span class="badge bg-secondary ms-auto"><?= count($workers) ?></span></a>
-    <a href="?tab=jobs" class="<?= $tab==='jobs'?'active':'' ?>"><span class="ic">📋</span> Munkabörze <span class="badge bg-secondary ms-auto"><?= count($jobs) ?></span></a>
-    <div style="padding:.5rem 1.2rem;font-size:.68rem;font-weight:700;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:.08em;margin-top:.5rem">Gyors linkek</div>
-    <a href="https://www.szakmester.hu" target="_blank"><span class="ic">🌐</span> Oldal megtekintése</a>
+  <nav class="mt-1">
+    <a href="?tab=dashboard" class="<?= $tab==='dashboard'?'active':'' ?>">📊 Dashboard</a>
+    <div class="nav-sep">Tartalom</div>
+    <?php if (canDo('masters')): ?>
+    <a href="?tab=masters" class="<?= $tab==='masters'?'active':'' ?>">👷 Mesterek <span class="badge-cnt"><?= count($masters) ?></span></a>
+    <?php endif; ?>
+    <?php if (canDo('workers')): ?>
+    <a href="?tab=workers" class="<?= $tab==='workers'?'active':'' ?>">🔧 Munkások <span class="badge-cnt"><?= count($workers) ?></span></a>
+    <?php endif; ?>
+    <?php if (canDo('jobs')): ?>
+    <a href="?tab=jobs" class="<?= $tab==='jobs'?'active':'' ?>">📋 Hirdetések
+      <?php $p = count($pendingJobs); if($p>0): ?><span class="badge-cnt" style="background:#f97316"><?= $p ?></span><?php endif; ?>
+    </a>
+    <?php endif; ?>
+    <?php if (canDo('articles')): ?>
+    <a href="?tab=articles" class="<?= $tab==='articles'?'active':'' ?>">📚 Tippek & Trükkök <span class="badge-cnt"><?= count($articles) ?></span></a>
+    <?php endif; ?>
+    <?php if (canDo('banners')): ?>
+    <a href="?tab=banners" class="<?= $tab==='banners'?'active':'' ?>">🖼️ Bannerek <span class="badge-cnt"><?= count($banners) ?></span></a>
+    <?php endif; ?>
+    <?php if (isAdmin()): ?>
+    <div class="nav-sep">Adminisztráció</div>
+    <a href="?tab=mods" class="<?= $tab==='mods'?'active':'' ?>">👤 Moderátorok <span class="badge-cnt"><?= count($mods) ?></span></a>
+    <a href="?tab=settings" class="<?= $tab==='settings'?'active':'' ?>">⚙️ Beállítások</a>
+    <?php endif; ?>
+    <div class="nav-sep">Oldal</div>
+    <a href="<?= SITE_URL ?>" target="_blank">🌐 Oldal megnyitása</a>
   </nav>
   <div class="sidebar-footer">
-    <form method="post">
-      <button name="logout" class="btn btn-sm btn-outline-light w-100">🚪 Kilépés</button>
-    </form>
+    <div style="color:rgba(255,255,255,.5);font-size:.75rem;margin-bottom:.5rem">👤 <?= h($authUser['name']) ?><?= $authUser['role']==='moderator' ? ' (moderátor)' : '' ?></div>
+    <form method="post"><button name="logout" class="btn btn-sm btn-outline-light w-100">🚪 Kilépés</button></form>
   </div>
 </div>
 
+<!-- ── MAIN ── -->
 <div class="main">
 
 <?php if ($msg): ?>
-<div class="alert alert-success alert-dismissible fade show rounded-3 shadow-sm">
-  <?= h($msg) ?> <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+<div class="alert alert-<?= $msgType === 'danger' ? 'danger' : 'success' ?> alert-dismissible fade show rounded-3 shadow-sm">
+  <?= $msgType === 'success' ? '✅ ' : '❌ ' ?><?= h($msg) ?> <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
 </div>
 <?php endif; ?>
 
-<?php // ═══════════════════════════════════════════════════════════════════════
-      // DASHBOARD
-      // ═══════════════════════════════════════════════════════════════════════
+<?php
+// ══════════════════════════════════════════════════════════════════════════════
+// DASHBOARD
+// ══════════════════════════════════════════════════════════════════════════════
 if ($tab === 'dashboard'): ?>
-<div class="topbar">
-  <h5 class="mb-0 fw-black" style="color:var(--navy)">📊 Dashboard</h5>
-  <span class="text-muted small"><?= date('Y. F j.') ?></span>
-</div>
+<div class="topbar"><h5 class="mb-0 fw-black" style="color:var(--navy)">📊 Dashboard</h5><span class="text-muted small"><?= date('Y. F j. l') ?></span></div>
 <div class="row g-3 mb-4">
-  <div class="col-6 col-md-3">
-    <div class="stat-card d-flex justify-content-between align-items-center">
-      <div><div class="num"><?= count($masters) ?></div><div class="lbl">Mesterek</div></div>
-      <div class="ic">👷</div>
-    </div>
-  </div>
-  <div class="col-6 col-md-3">
-    <div class="stat-card d-flex justify-content-between align-items-center">
-      <div><div class="num"><?= count($workers) ?></div><div class="lbl">Munkások</div></div>
-      <div class="ic">🔧</div>
-    </div>
-  </div>
-  <div class="col-6 col-md-3">
-    <div class="stat-card d-flex justify-content-between align-items-center">
-      <div><div class="num"><?= count($jobs) ?></div><div class="lbl">Munkabörze</div></div>
-      <div class="ic">📋</div>
-    </div>
-  </div>
-  <div class="col-6 col-md-3">
-    <div class="stat-card d-flex justify-content-between align-items-center">
-      <div><div class="num"><?= count(array_unique(array_column($masters,'city'))) ?></div><div class="lbl">Városok</div></div>
-      <div class="ic">📍</div>
-    </div>
-  </div>
+  <div class="col-6 col-md-3"><div class="stat-card"><div><div class="num"><?= count($masters) ?></div><div class="lbl">Mesterek</div></div><div class="ic">👷</div></div></div>
+  <div class="col-6 col-md-3"><div class="stat-card"><div><div class="num"><?= count($workers) ?></div><div class="lbl">Munkások</div></div><div class="ic">🔧</div></div></div>
+  <div class="col-6 col-md-3"><div class="stat-card"><div><div class="num" style="color:<?= count($pendingJobs)>0?'var(--orange)':'var(--navy)' ?>"><?= count($pendingJobs) ?></div><div class="lbl">Jóváhagyásra vár</div></div><div class="ic">⏳</div></div></div>
+  <div class="col-6 col-md-3"><div class="stat-card"><div><div class="num"><?= count($approvedJobs) ?></div><div class="lbl">Aktív hirdetés</div></div><div class="ic">📋</div></div></div>
 </div>
+<div class="row g-3 mb-3">
+  <div class="col-6 col-md-3"><div class="stat-card"><div><div class="num"><?= count(array_filter($articles, fn($a) => !empty($a['published']))) ?></div><div class="lbl">Publikált cikk</div></div><div class="ic">📚</div></div></div>
+  <div class="col-6 col-md-3"><div class="stat-card"><div><div class="num"><?= count(array_filter($banners, fn($b) => !empty($b['active']))) ?></div><div class="lbl">Aktív banner</div></div><div class="ic">🖼️</div></div></div>
+  <div class="col-6 col-md-3"><div class="stat-card"><div><div class="num"><?= count(array_unique(array_column($masters,'city'))) ?></div><div class="lbl">Városok</div></div><div class="ic">📍</div></div></div>
+  <div class="col-6 col-md-3"><div class="stat-card"><div><div class="num"><?= count($mods) ?></div><div class="lbl">Moderátorok</div></div><div class="ic">👤</div></div></div>
+</div>
+<?php if (count($pendingJobs) > 0): ?>
+<div class="alert alert-warning rounded-3 shadow-sm">
+  <strong>⚠️ <?= count($pendingJobs) ?> hirdetés vár jóváhagyásra!</strong>
+  <a href="?tab=jobs&filter=pending" class="ms-2 btn btn-sm btn-warning fw-bold">Moderálás →</a>
+</div>
+<?php endif; ?>
 <div class="row g-3">
-  <div class="col-md-6">
-    <div class="table-card">
-      <h6 class="fw-black mb-3" style="color:var(--navy)">👷 Utolsó 5 mester</h6>
-      <table class="table table-sm table-hover mb-2">
-        <thead><tr><th>Név</th><th>Kategória</th><th>Város</th></tr></thead>
-        <tbody>
-          <?php foreach (array_slice(array_reverse($masters),0,5) as $m): ?>
-          <tr><td class="fw-bold"><?= h($m['name']) ?></td><td><span class="badge-cat"><?= h($m['category']) ?></span></td><td><?= h($m['city']) ?></td></tr>
-          <?php endforeach; ?>
-        </tbody>
-      </table>
-      <a href="?tab=masters&action=add" class="btn btn-orange btn-sm">+ Új mester</a>
-    </div>
-  </div>
-  <div class="col-md-6">
-    <div class="table-card">
-      <h6 class="fw-black mb-3" style="color:var(--navy)">🔧 Utolsó 5 munkás</h6>
-      <table class="table table-sm table-hover mb-2">
-        <thead><tr><th>Név</th><th>Szakma</th><th>Város</th></tr></thead>
-        <tbody>
-          <?php foreach (array_slice(array_reverse($workers),0,5) as $w): ?>
-          <tr><td class="fw-bold"><?= h($w['name'] ?? '') ?></td><td><span class="badge-cat"><?= h($w['specialty'] ?? $w['workHistory'] ?? '') ?></span></td><td><?= h($w['city'] ?? '') ?></td></tr>
-          <?php endforeach; ?>
-        </tbody>
-      </table>
-      <a href="?tab=workers" class="btn btn-orange btn-sm">Összes munkás</a>
-    </div>
-  </div>
+  <div class="col-md-6"><div class="tbl-card">
+    <h6 class="fw-black mb-3" style="color:var(--navy)">⏳ Jóváhagyásra váró hirdetések</h6>
+    <?php if (empty($pendingJobs)): ?><p class="text-muted small mb-0">Nincs függő hirdetés ✅</p>
+    <?php else: ?>
+    <table class="table table-sm table-hover mb-2"><thead><tr><th>Cím</th><th>Kategória</th><th>Hirdető</th></tr></thead><tbody>
+      <?php foreach (array_slice(array_values($pendingJobs),0,6) as $j): ?>
+      <tr><td><a href="?tab=jobs&filter=pending" class="fw-bold text-decoration-none"><?= h($j['title']) ?></a></td><td><span class="bc bc-cat"><?= h($j['category']) ?></span></td><td><?= h($j['posterName'] ?? '') ?></td></tr>
+      <?php endforeach; ?>
+    </tbody></table>
+    <a href="?tab=jobs&filter=pending" class="btn btn-orange btn-sm">Összes moderálása →</a>
+    <?php endif; ?>
+  </div></div>
+  <div class="col-md-6"><div class="tbl-card">
+    <h6 class="fw-black mb-3" style="color:var(--navy)">👷 Utolsó 5 mester</h6>
+    <table class="table table-sm table-hover mb-2"><thead><tr><th>Név</th><th>Kategória</th><th>Város</th></tr></thead><tbody>
+      <?php foreach (array_slice(array_reverse($masters),0,5) as $m): ?>
+      <tr><td class="fw-bold"><?= h($m['name']) ?></td><td><span class="bc bc-cat"><?= h($m['category']) ?></span></td><td><?= h($m['city']) ?></td></tr>
+      <?php endforeach; ?>
+    </tbody></table>
+    <a href="?tab=masters&action=add" class="btn btn-orange btn-sm">+ Új mester</a>
+  </div></div>
 </div>
 
-<?php // ═══════════════════════════════════════════════════════════════════════
-      // MESTEREK
-      // ═══════════════════════════════════════════════════════════════════════
+<?php
+// ══════════════════════════════════════════════════════════════════════════════
+// MESTEREK
+// ══════════════════════════════════════════════════════════════════════════════
 elseif ($tab === 'masters'): ?>
 <div class="topbar">
   <h5 class="mb-0 fw-black" style="color:var(--navy)">👷 Mesterek (<?= count($masters) ?>)</h5>
   <a href="?tab=masters&action=add" class="btn btn-orange btn-sm">+ Új mester</a>
 </div>
-
-<?php if ($action === 'edit' || $action === 'add'): ?>
+<?php
+$editM = null;
+if (($action==='edit'||$action==='add') && $id) $editM = current(array_filter($masters, fn($m) => $m['id']===$id)) ?: null;
+if ($action==='edit'||$action==='add'): ?>
 <div class="form-card mb-4">
-  <h5 class="fw-black mb-4" style="color:var(--navy)"><?= $editMaster ? '✏️ Mester szerkesztése' : '➕ Új mester' ?></h5>
-  <form method="post" action="?tab=masters&action=save<?= $id ? "&id=$id" : '' ?>">
+  <h5 class="fw-black mb-4" style="color:var(--navy)"><?= $editM ? '✏️ Mester szerkesztése' : '➕ Új mester' ?></h5>
+  <form method="post" action="?tab=masters&action=save<?= $id?"&id=$id":'' ?>">
     <div class="row g-2">
-      <div class="col-md-6">
-        <label class="form-label fw-bold">Név *</label>
-        <input type="text" name="name" class="form-control mb-2" required value="<?= h($editMaster['name'] ?? '') ?>">
-      </div>
-      <div class="col-md-6">
-        <?php selField($CATEGORIES,'category',$editMaster['category'] ?? '','Kategória *'); ?>
-      </div>
-      <div class="col-md-6">
-        <label class="form-label fw-bold">Város *</label>
-        <input type="text" name="city" class="form-control mb-2" required value="<?= h($editMaster['city'] ?? '') ?>">
-      </div>
-      <div class="col-md-6">
-        <?php selField($COUNTIES,'county',$editMaster['county'] ?? '','Megye *'); ?>
-      </div>
-      <div class="col-md-4">
-        <label class="form-label fw-bold">Irányítószám</label>
-        <input type="text" name="zip_code" class="form-control mb-2" value="<?= h($editMaster['zip_code'] ?? '') ?>">
-      </div>
-      <div class="col-md-4">
-        <label class="form-label fw-bold">Telefon *</label>
-        <input type="text" name="phone" class="form-control mb-2" required value="<?= h($editMaster['phone'] ?? '') ?>">
-      </div>
-      <div class="col-md-4">
-        <label class="form-label fw-bold">Email</label>
-        <input type="email" name="email" class="form-control mb-2" value="<?= h($editMaster['email'] ?? '') ?>">
-      </div>
-      <div class="col-12">
-        <label class="form-label fw-bold">Bemutatkozás *</label>
-        <textarea name="description" class="form-control mb-2" rows="3" required><?= h($editMaster['description'] ?? '') ?></textarea>
-      </div>
-      <div class="col-md-3">
-        <label class="form-label fw-bold">Értékelés</label>
-        <input type="number" name="rating" step="0.1" min="1" max="5" class="form-control mb-2" value="<?= h((string)($editMaster['rating'] ?? '5.0')) ?>">
-      </div>
-      <div class="col-md-3">
-        <label class="form-label fw-bold">Megtekintések</label>
-        <input type="number" name="views" class="form-control mb-2" value="<?= h((string)($editMaster['views'] ?? 0)) ?>">
-      </div>
-      <div class="col-md-3">
-        <label class="form-label fw-bold">WhatsApp</label>
-        <input type="text" name="whatsapp" class="form-control mb-2" value="<?= h($editMaster['whatsapp'] ?? '') ?>">
-      </div>
-      <div class="col-md-3">
-        <label class="form-label fw-bold">TikTok</label>
-        <input type="text" name="tiktok" class="form-control mb-2" value="<?= h($editMaster['tiktok'] ?? '') ?>">
-      </div>
-      <div class="col-md-6">
-        <label class="form-label fw-bold">Facebook</label>
-        <input type="text" name="facebook" class="form-control mb-2" value="<?= h($editMaster['facebook'] ?? '') ?>">
-      </div>
-      <div class="col-md-6">
-        <label class="form-label fw-bold">Instagram</label>
-        <input type="text" name="instagram" class="form-control mb-2" value="<?= h($editMaster['instagram'] ?? '') ?>">
-      </div>
+      <div class="col-md-6"><label class="form-label fw-bold">Név *</label><input type="text" name="name" class="form-control mb-2" required value="<?= h($editM['name']??'') ?>"></div>
+      <div class="col-md-6"><?php selField($CATEGORIES,'category',$editM['category']??'','Kategória *',true); ?></div>
+      <div class="col-md-6"><label class="form-label fw-bold">Város *</label><input type="text" name="city" class="form-control mb-2" required value="<?= h($editM['city']??'') ?>"></div>
+      <div class="col-md-6"><?php selField($COUNTIES,'county',$editM['county']??'','Megye *',true); ?></div>
+      <div class="col-md-4"><label class="form-label fw-bold">Irányítószám</label><input type="text" name="zip_code" class="form-control mb-2" value="<?= h($editM['zip_code']??'') ?>"></div>
+      <div class="col-md-4"><label class="form-label fw-bold">Telefon *</label><input type="text" name="phone" class="form-control mb-2" required value="<?= h($editM['phone']??'') ?>"></div>
+      <div class="col-md-4"><label class="form-label fw-bold">Email</label><input type="email" name="email" class="form-control mb-2" value="<?= h($editM['email']??'') ?>"></div>
+      <div class="col-12"><label class="form-label fw-bold">Bemutatkozás *</label><textarea name="description" class="form-control mb-2" required><?= h($editM['description']??'') ?></textarea></div>
+      <div class="col-md-3"><label class="form-label fw-bold">Értékelés (1–5)</label><input type="number" name="rating" step="0.1" min="1" max="5" class="form-control mb-2" value="<?= h($editM['rating']??'5.0') ?>"></div>
+      <div class="col-md-3"><label class="form-label fw-bold">Megtekintések</label><input type="number" name="views" class="form-control mb-2" value="<?= h($editM['views']??0) ?>"></div>
+      <div class="col-md-3"><label class="form-label fw-bold">WhatsApp</label><input type="text" name="whatsapp" class="form-control mb-2" value="<?= h($editM['whatsapp']??'') ?>"></div>
+      <div class="col-md-3"><label class="form-label fw-bold">Weboldal</label><input type="text" name="website" class="form-control mb-2" value="<?= h($editM['website']??'') ?>"></div>
+      <div class="col-md-4"><label class="form-label fw-bold">Facebook URL</label><input type="text" name="facebook" class="form-control mb-2" value="<?= h($editM['facebook']??'') ?>"></div>
+      <div class="col-md-4"><label class="form-label fw-bold">Instagram URL</label><input type="text" name="instagram" class="form-control mb-2" value="<?= h($editM['instagram']??'') ?>"></div>
+      <div class="col-md-4"><label class="form-label fw-bold">TikTok URL</label><input type="text" name="tiktok" class="form-control mb-2" value="<?= h($editM['tiktok']??'') ?>"></div>
     </div>
     <div class="d-flex gap-2 mt-2">
       <button type="submit" class="btn btn-orange px-4">💾 Mentés</button>
@@ -419,83 +670,32 @@ elseif ($tab === 'masters'): ?>
     </div>
   </form>
 </div>
-
 <?php else: ?>
-<div class="table-card">
+<div class="tbl-card">
   <div class="d-flex gap-2 mb-3 flex-wrap">
-    <input type="text" id="searchInput" class="form-control search-box" placeholder="🔍 Keresés név, város, kategória…">
-  </div>
-  <div class="table-responsive">
-    <table class="table table-hover align-middle" id="dataTable">
-      <thead class="table-light">
-        <tr><th>#</th><th>Név</th><th>Kategória</th><th>Város</th><th>Megye</th><th>Telefon</th><th>👁️</th><th>Műveletek</th></tr>
-      </thead>
-      <tbody>
-        <?php foreach ($masters as $m): ?>
-        <tr>
-          <td class="text-muted small"><?= $m['id'] ?></td>
-          <td class="fw-bold"><?= h($m['name']) ?></td>
-          <td><span class="badge-cat"><?= h($m['category']) ?></span></td>
-          <td><?= h($m['city']) ?></td>
-          <td><?= h($m['county']) ?></td>
-          <td><?= h($m['phone'] ?? '') ?></td>
-          <td class="text-muted small"><?= number_format((int)($m['views'] ?? 0),0,',',' ') ?></td>
-          <td class="text-nowrap">
-            <a href="?tab=masters&action=edit&id=<?= $m['id'] ?>" class="btn btn-sm btn-outline-primary me-1">✏️</a>
-            <a href="?tab=masters&action=delete&id=<?= $m['id'] ?>" class="btn btn-sm btn-outline-danger" onclick="return confirm('Biztosan törli ezt a mestert?')">🗑️</a>
-          </td>
-        </tr>
-        <?php endforeach; ?>
-      </tbody>
-    </table>
-  </div>
-</div>
-<?php endif; ?>
-
-<?php // ═══════════════════════════════════════════════════════════════════════
-      // MUNKÁSOK
-      // ═══════════════════════════════════════════════════════════════════════
-elseif ($tab === 'workers'): ?>
-<div class="topbar">
-  <h5 class="mb-0 fw-black" style="color:var(--navy)">🔧 Munkások (<?= count($workers) ?>)</h5>
-</div>
-<div class="table-card">
-  <div class="d-flex gap-2 mb-3 flex-wrap">
-    <input type="text" id="searchInput" class="form-control search-box" placeholder="🔍 Keresés név, szakma, város…">
-    <select id="filterApproved" class="form-select" style="max-width:200px">
-      <option value="">Összes</option>
-      <option value="1">Jóváhagyott</option>
-      <option value="0">Függőben</option>
+    <input type="text" id="searchInput" class="form-control search-box" placeholder="🔍 Keresés…">
+    <select id="filterCounty" class="form-select" style="max-width:180px">
+      <option value="">Összes megye</option>
+      <?php foreach ($COUNTIES as $c): ?><option value="<?= h($c) ?>"><?= h($c) ?></option><?php endforeach; ?>
     </select>
   </div>
   <div class="table-responsive">
     <table class="table table-hover align-middle" id="dataTable">
-      <thead class="table-light">
-        <tr><th>#</th><th>Név</th><th>Szakma</th><th>Megye</th><th>Város</th><th>Típus</th><th>Állapot</th><th>Műveletek</th></tr>
-      </thead>
+      <thead class="table-light"><tr><th>#</th><th>Név</th><th>Kategória</th><th>Város</th><th>Megye</th><th>Telefon</th><th>👁️</th><th>⭐</th><th>Műveletek</th></tr></thead>
       <tbody>
-        <?php foreach ($workers as $w):
-          $approved = !empty($w['isApproved']);
-        ?>
-        <tr data-approved="<?= $approved ? '1' : '0' ?>">
-          <td class="text-muted small"><?= $w['id'] ?></td>
-          <td class="fw-bold"><?= h($w['name'] ?? '') ?></td>
-          <td><span class="badge-cat"><?= h($w['specialty'] ?? $w['workHistory'] ?? '') ?></span></td>
-          <td><?= h($w['county'] ?? '') ?></td>
-          <td><?= h($w['city'] ?? '') ?></td>
-          <td class="small"><?= h($w['workType'] ?? 'full') === 'full' ? 'Teljes munkaidő' : 'Részmunkaidő' ?></td>
-          <td>
-            <?php if ($approved): ?>
-              <span class="badge badge-ok px-2 py-1">✅ Jóváhagyva</span>
-            <?php else: ?>
-              <span class="badge badge-pend px-2 py-1">⏳ Függőben</span>
-            <?php endif; ?>
-          </td>
+        <?php foreach ($masters as $m): ?>
+        <tr data-county="<?= h($m['county']??'') ?>">
+          <td class="text-muted small"><?= $m['id'] ?></td>
+          <td class="fw-bold"><?= h($m['name']) ?></td>
+          <td><span class="bc bc-cat"><?= h($m['category']) ?></span></td>
+          <td><?= h($m['city']) ?></td>
+          <td><?= h($m['county']) ?></td>
+          <td><?= h($m['phone']??'') ?></td>
+          <td class="text-muted small"><?= number_format((int)($m['views']??0),0,',',' ') ?></td>
+          <td class="text-muted small"><?= number_format((float)($m['rating']??5),1) ?></td>
           <td class="text-nowrap">
-            <?php if (!$approved): ?>
-            <a href="?tab=workers&action=approve&id=<?= $w['id'] ?>" class="btn btn-sm btn-success me-1" onclick="return confirm('Jóváhagyja?')">✅</a>
-            <?php endif; ?>
-            <a href="?tab=workers&action=delete&id=<?= $w['id'] ?>" class="btn btn-sm btn-outline-danger" onclick="return confirm('Biztosan törli ezt a munkást?')">🗑️</a>
+            <a href="?tab=masters&action=edit&id=<?= $m['id'] ?>" class="btn btn-sm btn-outline-primary me-1">✏️</a>
+            <a href="?tab=masters&action=delete&id=<?= $m['id'] ?>" class="btn btn-sm btn-outline-danger" onclick="return confirm('Biztosan törli?')">🗑️</a>
           </td>
         </tr>
         <?php endforeach; ?>
@@ -503,89 +703,49 @@ elseif ($tab === 'workers'): ?>
     </table>
   </div>
 </div>
+<?php endif; ?>
 
-<?php // ═══════════════════════════════════════════════════════════════════════
-      // MUNKABÖRZE
-      // ═══════════════════════════════════════════════════════════════════════
-elseif ($tab === 'jobs'): ?>
+<?php
+// ══════════════════════════════════════════════════════════════════════════════
+// MUNKÁSOK
+// ══════════════════════════════════════════════════════════════════════════════
+elseif ($tab === 'workers'): ?>
 <div class="topbar">
-  <h5 class="mb-0 fw-black" style="color:var(--navy)">📋 Munkabörze hirdetések (<?= count($jobs) ?>)</h5>
-  <a href="?tab=jobs&action=add" class="btn btn-orange btn-sm">+ Új hirdetés</a>
+  <h5 class="mb-0 fw-black" style="color:var(--navy)">🔧 Munkások (<?= count($workers) ?>)</h5>
 </div>
-
-<?php if ($action === 'edit' || $action === 'add'): ?>
-<div class="form-card mb-4">
-  <h5 class="fw-black mb-4" style="color:var(--navy)"><?= $editJob ? '✏️ Hirdetés szerkesztése' : '➕ Új hirdetés' ?></h5>
-  <form method="post" action="?tab=jobs&action=save<?= $id ? "&id=$id" : '' ?>">
-    <div class="row g-2">
-      <div class="col-12">
-        <label class="form-label fw-bold">Munka megnevezése *</label>
-        <input type="text" name="title" class="form-control mb-2" required value="<?= h($editJob['title'] ?? '') ?>">
-      </div>
-      <div class="col-12">
-        <label class="form-label fw-bold">Leírás *</label>
-        <textarea name="description" class="form-control mb-2" rows="3" required><?= h($editJob['description'] ?? '') ?></textarea>
-      </div>
-      <div class="col-md-6">
-        <?php selField($CATEGORIES,'category',$editJob['category'] ?? '','Kategória *'); ?>
-      </div>
-      <div class="col-md-6">
-        <?php selField($COUNTIES,'county',$editJob['county'] ?? '','Megye *'); ?>
-      </div>
-      <div class="col-md-6">
-        <label class="form-label fw-bold">Város *</label>
-        <input type="text" name="city" class="form-control mb-2" required value="<?= h($editJob['city'] ?? '') ?>">
-      </div>
-      <div class="col-md-6">
-        <label class="form-label fw-bold">Hirdető neve *</label>
-        <input type="text" name="poster_name" class="form-control mb-2" required value="<?= h($editJob['poster_name'] ?? '') ?>">
-      </div>
-      <div class="col-md-4">
-        <label class="form-label fw-bold">Telefon *</label>
-        <input type="text" name="phone" class="form-control mb-2" required value="<?= h($editJob['phone'] ?? '') ?>">
-      </div>
-      <div class="col-md-4">
-        <label class="form-label fw-bold">Kezdés</label>
-        <input type="date" name="start_date" class="form-control mb-2" value="<?= h($editJob['start_date'] ?? '') ?>">
-      </div>
-      <div class="col-md-4">
-        <label class="form-label fw-bold">Határidő *</label>
-        <input type="date" name="deadline" class="form-control mb-2" required value="<?= h($editJob['deadline'] ?? '') ?>">
-      </div>
-      <div class="col-12">
-        <label class="form-label fw-bold">Email</label>
-        <input type="email" name="email" class="form-control mb-2" value="<?= h($editJob['email'] ?? '') ?>">
-      </div>
-    </div>
-    <div class="d-flex gap-2 mt-2">
-      <button type="submit" class="btn btn-orange px-4">💾 Mentés</button>
-      <a href="?tab=jobs" class="btn btn-outline-secondary px-4">Mégse</a>
-    </div>
-  </form>
-</div>
-
-<?php else: ?>
-<div class="table-card">
-  <div class="d-flex gap-2 mb-3">
+<div class="tbl-card">
+  <div class="d-flex gap-2 mb-3 flex-wrap">
     <input type="text" id="searchInput" class="form-control search-box" placeholder="🔍 Keresés…">
+    <select id="filterApproved" class="form-select" style="max-width:190px">
+      <option value="">Összes állapot</option>
+      <option value="1">✅ Jóváhagyott</option>
+      <option value="0">⏳ Függőben</option>
+    </select>
   </div>
   <div class="table-responsive">
     <table class="table table-hover align-middle" id="dataTable">
-      <thead class="table-light">
-        <tr><th>#</th><th>Cím</th><th>Kategória</th><th>Város</th><th>Hirdető</th><th>Határidő</th><th>Műveletek</th></tr>
-      </thead>
+      <thead class="table-light"><tr><th>#</th><th>Név</th><th>Szakma</th><th>Megye</th><th>Város</th><th>Tipus</th><th>Állapot</th><th>Műveletek</th></tr></thead>
       <tbody>
-        <?php foreach ($jobs as $j): ?>
-        <tr>
-          <td class="text-muted small"><?= $j['id'] ?></td>
-          <td class="fw-bold"><?= h($j['title']) ?></td>
-          <td><span class="badge-cat"><?= h($j['category']) ?></span></td>
-          <td><?= h($j['city']) ?></td>
-          <td><?= h($j['poster_name']) ?></td>
-          <td><?= h($j['deadline']) ?></td>
+        <?php foreach ($workers as $w):
+          $approved = !empty($w['isApproved']); ?>
+        <tr data-approved="<?= $approved?'1':'0' ?>">
+          <td class="text-muted small"><?= $w['id'] ?></td>
+          <td class="fw-bold"><?= h($w['name']??'') ?></td>
+          <td><span class="bc bc-cat"><?= h($w['specialty']??$w['workHistory']??'') ?></span></td>
+          <td><?= h($w['county']??'') ?></td>
+          <td><?= h($w['city']??'') ?></td>
+          <td class="small"><?= ($w['workType']??'full') === 'full' ? 'Teljes idő' : 'Részmunkaidő' ?></td>
+          <td><?php
+            if ($approved) echo '<span class="bc bc-ok">✅ Jóváhagyva</span>';
+            else echo '<span class="bc bc-pend">⏳ Függőben</span>';
+          ?></td>
           <td class="text-nowrap">
-            <a href="?tab=jobs&action=edit&id=<?= $j['id'] ?>" class="btn btn-sm btn-outline-primary me-1">✏️</a>
-            <a href="?tab=jobs&action=delete&id=<?= $j['id'] ?>" class="btn btn-sm btn-outline-danger" onclick="return confirm('Biztosan törli ezt a hirdetést?')">🗑️</a>
+            <?php if (!$approved): ?>
+            <a href="?tab=workers&action=approve&id=<?= $w['id'] ?>" class="btn btn-sm btn-success me-1" onclick="return confirm('Jóváhagyja?')">✅</a>
+            <?php else: ?>
+            <a href="?tab=workers&action=reject&id=<?= $w['id'] ?>" class="btn btn-sm btn-warning me-1" onclick="return confirm('Visszavonja a jóváhagyást?')">↩️</a>
+            <?php endif; ?>
+            <a href="?tab=workers&action=delete&id=<?= $w['id'] ?>" class="btn btn-sm btn-outline-danger" onclick="return confirm('Biztosan törli?')">🗑️</a>
           </td>
         </tr>
         <?php endforeach; ?>
@@ -593,53 +753,504 @@ elseif ($tab === 'jobs'): ?>
     </table>
   </div>
 </div>
+
+<?php
+// ══════════════════════════════════════════════════════════════════════════════
+// HIRDETÉSEK (MUNKABÖRZE MODERÁLÁS)
+// ══════════════════════════════════════════════════════════════════════════════
+elseif ($tab === 'jobs'):
+  $filterView = $_GET['filter'] ?? 'pending';
+  $displayJobs = match($filterView) {
+    'approved' => array_values($approvedJobs),
+    'rejected' => array_values($rejectedJobs),
+    'all'      => array_values($jobs),
+    default    => array_values($pendingJobs),
+  };
+  $editJ = ($action==='edit'||$action==='add') ? ($id ? current(array_filter($jobs, fn($j) => $j['id']===$id)) ?: null : null) : null;
+?>
+<div class="topbar">
+  <h5 class="mb-0 fw-black" style="color:var(--navy)">📋 Hirdetések moderálása</h5>
+  <a href="?tab=jobs&action=add" class="btn btn-orange btn-sm">+ Új hirdetés</a>
+</div>
+
+<!-- Szűrő fülek -->
+<div class="d-flex gap-2 mb-3 flex-wrap">
+  <a href="?tab=jobs&filter=pending"  class="btn btn-sm <?= $filterView==='pending' ?'btn-warning fw-bold':'btn-outline-secondary' ?>">⏳ Jóváhagyásra vár (<?= count($pendingJobs) ?>)</a>
+  <a href="?tab=jobs&filter=approved" class="btn btn-sm <?= $filterView==='approved'?'btn-success fw-bold':'btn-outline-secondary' ?>">✅ Jóváhagyott (<?= count($approvedJobs) ?>)</a>
+  <a href="?tab=jobs&filter=rejected" class="btn btn-sm <?= $filterView==='rejected'?'btn-danger fw-bold':'btn-outline-secondary' ?>">❌ Elutasított (<?= count($rejectedJobs) ?>)</a>
+  <a href="?tab=jobs&filter=all"      class="btn btn-sm <?= $filterView==='all'     ?'btn-dark fw-bold':'btn-outline-secondary' ?>">📋 Összes (<?= count($jobs) ?>)</a>
+</div>
+
+<?php if ($action==='edit'||$action==='add'): ?>
+<div class="form-card mb-4">
+  <h5 class="fw-black mb-4" style="color:var(--navy)"><?= $editJ ? '✏️ Hirdetés szerkesztése' : '➕ Új hirdetés' ?></h5>
+  <form method="post" action="?tab=jobs&action=save<?= $id?"&id=$id":'' ?>">
+    <div class="row g-2">
+      <div class="col-12"><label class="form-label fw-bold">Cím *</label><input type="text" name="title" class="form-control mb-2" required value="<?= h($editJ['title']??'') ?>"></div>
+      <div class="col-12"><label class="form-label fw-bold">Leírás *</label><textarea name="description" class="form-control mb-2" required><?= h($editJ['description']??'') ?></textarea></div>
+      <div class="col-md-6"><?php selField($CATEGORIES,'category',$editJ['category']??'','Kategória *',true); ?></div>
+      <div class="col-md-6"><?php selField($COUNTIES,'county',$editJ['county']??'','Megye *',true); ?></div>
+      <div class="col-md-6"><label class="form-label fw-bold">Város *</label><input type="text" name="city" class="form-control mb-2" required value="<?= h($editJ['city']??'') ?>"></div>
+      <div class="col-md-6"><label class="form-label fw-bold">Hirdető neve *</label><input type="text" name="posterName" class="form-control mb-2" required value="<?= h($editJ['posterName']??'') ?>"></div>
+      <div class="col-md-4"><label class="form-label fw-bold">Telefon *</label><input type="text" name="phone" class="form-control mb-2" required value="<?= h($editJ['phone']??'') ?>"></div>
+      <div class="col-md-4"><label class="form-label fw-bold">Kezdés</label><input type="date" name="startDate" class="form-control mb-2" value="<?= h($editJ['startDate']??'') ?>"></div>
+      <div class="col-md-4"><label class="form-label fw-bold">Határidő *</label><input type="date" name="deadline" class="form-control mb-2" required value="<?= h($editJ['deadline']??'') ?>"></div>
+      <div class="col-12"><label class="form-label fw-bold">Email</label><input type="email" name="email" class="form-control mb-2" value="<?= h($editJ['email']??'') ?>"></div>
+    </div>
+    <div class="d-flex gap-2 mt-2">
+      <button type="submit" class="btn btn-orange px-4">💾 Mentés</button>
+      <a href="?tab=jobs&filter=<?= h($filterView) ?>" class="btn btn-outline-secondary px-4">Mégse</a>
+    </div>
+  </form>
+</div>
+<?php else: ?>
+<div class="tbl-card">
+  <input type="text" id="searchInput" class="form-control search-box mb-3" placeholder="🔍 Keresés…">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle" id="dataTable">
+      <thead class="table-light">
+        <tr><th>#</th><th>Cím</th><th>Kategória</th><th>Város</th><th>Hirdető</th><th>Állapot</th><th>Lejár</th><th>Beküldve</th><th>Műveletek</th></tr>
+      </thead>
+      <tbody>
+        <?php foreach ($displayJobs as $j):
+          $isPending  = empty($j['approved']) && empty($j['rejected']);
+          $isApproved = !empty($j['approved']);
+          $isRejected = !empty($j['rejected']);
+          $isExp      = $isApproved && !empty($j['expiresAt']) && isExpired($j['expiresAt']);
+        ?>
+        <tr>
+          <td class="text-muted small"><?= $j['id'] ?></td>
+          <td class="fw-bold" style="max-width:200px"><?= h($j['title']) ?><br><small class="text-muted"><?= mb_substr(h($j['description']),0,60) ?>…</small></td>
+          <td><span class="bc bc-cat"><?= h($j['category']) ?></span></td>
+          <td><?= h($j['city']) ?></td>
+          <td><?= h($j['posterName']??'') ?><br><small class="text-muted"><?= h($j['phone']??'') ?></small></td>
+          <td>
+            <?php if ($isExp):     echo '<span class="bc bc-exp">⌛ Lejárt</span>';
+            elseif ($isApproved):  echo '<span class="bc bc-ok">✅ Aktív</span><br><small class="text-muted">'.$j['durationDays'].' nap</small>';
+            elseif ($isRejected):  echo '<span class="bc bc-rej">❌ Elutasítva</span>';
+            else:                  echo '<span class="bc bc-pend">⏳ Függőben</span>'; endif; ?>
+          </td>
+          <td class="small"><?= h($j['expiresAt']??'—') ?></td>
+          <td class="small text-muted"><?= h(substr($j['createdAt']??'',0,10)) ?></td>
+          <td class="text-nowrap">
+            <?php if ($isPending||$isExp||$isRejected): ?>
+            <button class="btn btn-sm btn-success me-1" onclick="openApprove(<?= $j['id'] ?>, <?= h(json_encode($j['title'])) ?>)">✅ Jóváhagy</button>
+            <?php endif; ?>
+            <?php if ($isPending||$isApproved): ?>
+            <button class="btn btn-sm btn-danger me-1" onclick="openReject(<?= $j['id'] ?>, <?= h(json_encode($j['title'])) ?>)">❌ Elutasít</button>
+            <?php endif; ?>
+            <a href="?tab=jobs&action=edit&id=<?= $j['id'] ?>&filter=<?= h($filterView) ?>" class="btn btn-sm btn-outline-primary me-1">✏️</a>
+            <a href="?tab=jobs&action=delete&id=<?= $j['id'] ?>&filter=<?= h($filterView) ?>" class="btn btn-sm btn-outline-secondary" onclick="return confirm('Biztosan törli?')">🗑️</a>
+          </td>
+        </tr>
+        <?php endforeach; ?>
+        <?php if (empty($displayJobs)): ?>
+        <tr><td colspan="9" class="text-center text-muted py-4">Nincs ilyen hirdetés</td></tr>
+        <?php endif; ?>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Jóváhagyás modal -->
+<div class="approve-modal" id="approveModal">
+  <div class="approve-box">
+    <h5 class="fw-black mb-1" style="color:var(--navy)">✅ Hirdetés jóváhagyása</h5>
+    <p class="text-muted small mb-3" id="approveTitle"></p>
+    <form method="post" action="?tab=jobs&action=approve&filter=<?= h($filterView) ?>" id="approveForm">
+      <input type="hidden" name="job_id_hidden" id="approveId">
+      <label class="form-label fw-bold">Időtartam kiválasztása:</label>
+      <div class="duration-btns mb-3">
+        <label><input type="radio" name="duration" value="30" checked><span class="db-btn">30 nap</span></label>
+        <label><input type="radio" name="duration" value="90"><span class="db-btn">90 nap</span></label>
+        <label><input type="radio" name="duration" value="180"><span class="db-btn">180 nap</span></label>
+        <label><input type="radio" name="duration" value="360"><span class="db-btn">360 nap</span></label>
+        <label><input type="radio" name="duration" value="custom"><span class="db-btn">Egyedi</span></label>
+      </div>
+      <div id="customDaysDiv" style="display:none" class="mb-3">
+        <label class="form-label fw-bold">Napok száma:</label>
+        <input type="number" id="customDaysInput" name="custom_days" class="form-control" min="1" max="3650" value="60">
+      </div>
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-orange px-4">✅ Jóváhagyás</button>
+        <button type="button" class="btn btn-outline-secondary px-4" onclick="closeModals()">Mégse</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Elutasítás modal -->
+<div class="approve-modal" id="rejectModal">
+  <div class="approve-box">
+    <h5 class="fw-black mb-1" style="color:#991b1b">❌ Hirdetés elutasítása</h5>
+    <p class="text-muted small mb-3" id="rejectTitle"></p>
+    <form method="post" action="?tab=jobs&action=reject&filter=<?= h($filterView) ?>" id="rejectForm">
+      <input type="hidden" name="job_id_hidden" id="rejectId">
+      <label class="form-label fw-bold">Elutasítás oka:</label>
+      <textarea name="reason" class="form-control mb-3" rows="3" placeholder="Nem megfelelő tartalom, hiányzó adatok stb."></textarea>
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-danger px-4">❌ Elutasítás</button>
+        <button type="button" class="btn btn-outline-secondary px-4" onclick="closeModals()">Mégse</button>
+      </div>
+    </form>
+  </div>
+</div>
 <?php endif; ?>
 
+<?php
+// ══════════════════════════════════════════════════════════════════════════════
+// TIPPEK & TRÜKKÖK
+// ══════════════════════════════════════════════════════════════════════════════
+elseif ($tab === 'articles'):
+  $editA = ($action==='edit'||$action==='add') ? ($id ? current(array_filter($articles, fn($a) => $a['id']===$id)) ?: null : null) : null;
+?>
+<div class="topbar">
+  <h5 class="mb-0 fw-black" style="color:var(--navy)">📚 Tippek & Trükkök (<?= count($articles) ?>)</h5>
+  <a href="?tab=articles&action=add" class="btn btn-orange btn-sm">+ Új cikk</a>
+</div>
+<?php if ($action==='edit'||$action==='add'): ?>
+<div class="form-card mb-4">
+  <h5 class="fw-black mb-4" style="color:var(--navy)"><?= $editA ? '✏️ Cikk szerkesztése' : '➕ Új cikk' ?></h5>
+  <form method="post" action="?tab=articles&action=save<?= $id?"&id=$id":'' ?>">
+    <div class="row g-2">
+      <div class="col-12"><label class="form-label fw-bold">Cím *</label><input type="text" name="title" class="form-control mb-2" required value="<?= h($editA['title']??'') ?>"></div>
+      <div class="col-md-6"><?php selField($ARTICLE_CATS,'category',$editA['category']??'','Kategória *',true); ?></div>
+      <div class="col-md-3"><label class="form-label fw-bold">Olvasási idő (perc)</label><input type="number" name="readMins" class="form-control mb-2" min="1" max="60" value="<?= h($editA['readMins']??3) ?>"></div>
+      <div class="col-md-3 d-flex align-items-end mb-2"><div class="form-check ms-2"><input type="checkbox" name="published" id="pubCheck" class="form-check-input" <?= !empty($editA['published'])?'checked':'' ?>><label for="pubCheck" class="form-check-label fw-bold">Publikált</label></div></div>
+      <div class="col-12"><label class="form-label fw-bold">Rövid leírás (excerpt)</label><input type="text" name="excerpt" class="form-control mb-2" value="<?= h($editA['excerpt']??'') ?>"></div>
+      <div class="col-12"><label class="form-label fw-bold">Kép URL (opcionális)</label><input type="text" name="image" class="form-control mb-2" placeholder="https://..." value="<?= h($editA['image']??'') ?>"></div>
+      <div class="col-12"><label class="form-label fw-bold">Tartalom *</label><textarea name="content" class="form-control mb-2" rows="12" required style="min-height:280px"><?= h($editA['content']??'') ?></textarea><small class="text-muted">HTML formázás engedélyezett (h2, h3, p, ul, li, strong, em stb.)</small></div>
+    </div>
+    <div class="d-flex gap-2 mt-3">
+      <button type="submit" class="btn btn-orange px-4">💾 Mentés</button>
+      <a href="?tab=articles" class="btn btn-outline-secondary px-4">Mégse</a>
+    </div>
+  </form>
+</div>
+<?php else: ?>
+<div class="tbl-card">
+  <input type="text" id="searchInput" class="form-control search-box mb-3" placeholder="🔍 Keresés…">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle" id="dataTable">
+      <thead class="table-light"><tr><th>#</th><th>Cím</th><th>Kategória</th><th>Perc</th><th>Állapot</th><th>Létrehozva</th><th>Műveletek</th></tr></thead>
+      <tbody>
+        <?php foreach (array_reverse($articles) as $a): ?>
+        <tr>
+          <td class="text-muted small"><?= $a['id'] ?></td>
+          <td class="fw-bold"><?= h($a['title']) ?><?php if (!empty($a['excerpt'])): ?><br><small class="text-muted"><?= mb_substr(h($a['excerpt']),0,60) ?>…</small><?php endif; ?></td>
+          <td><span class="bc bc-cat"><?= h($a['category']??'') ?></span></td>
+          <td class="small"><?= (int)($a['readMins']??3) ?> p</td>
+          <td><?= !empty($a['published']) ? '<span class="bc bc-ok">✅ Publikált</span>' : '<span class="bc bc-pend">📝 Vázlat</span>' ?></td>
+          <td class="small text-muted"><?= h(substr($a['createdAt']??'',0,10)) ?></td>
+          <td class="text-nowrap">
+            <a href="?tab=articles&action=toggle&id=<?= $a['id'] ?>" class="btn btn-sm btn-outline-secondary me-1"><?= !empty($a['published'])?'👁️ Elrejt':'✅ Publikál' ?></a>
+            <a href="?tab=articles&action=edit&id=<?= $a['id'] ?>" class="btn btn-sm btn-outline-primary me-1">✏️</a>
+            <a href="?tab=articles&action=delete&id=<?= $a['id'] ?>" class="btn btn-sm btn-outline-danger" onclick="return confirm('Biztosan törli ezt a cikket?')">🗑️</a>
+          </td>
+        </tr>
+        <?php endforeach; ?>
+        <?php if (empty($articles)): ?><tr><td colspan="7" class="text-center text-muted py-4">Még nincs cikk. <a href="?tab=articles&action=add">Hozzon létre egyet!</a></td></tr><?php endif; ?>
+      </tbody>
+    </table>
+  </div>
+</div>
 <?php endif; ?>
+
+<?php
+// ══════════════════════════════════════════════════════════════════════════════
+// BANNEREK
+// ══════════════════════════════════════════════════════════════════════════════
+elseif ($tab === 'banners'):
+  $editB = ($action==='edit'||$action==='add') ? ($id ? current(array_filter($banners, fn($b) => $b['id']===$id)) ?: null : null) : null;
+?>
+<div class="topbar">
+  <h5 class="mb-0 fw-black" style="color:var(--navy)">🖼️ Bannerek (<?= count($banners) ?>)</h5>
+  <a href="?tab=banners&action=add" class="btn btn-orange btn-sm">+ Új banner</a>
+</div>
+<?php if ($action==='edit'||$action==='add'): ?>
+<div class="form-card mb-4">
+  <h5 class="fw-black mb-4" style="color:var(--navy)"><?= $editB ? '✏️ Banner szerkesztése' : '➕ Új banner' ?></h5>
+  <form method="post" action="?tab=banners&action=save<?= $id?"&id=$id":'' ?>">
+    <div class="row g-2">
+      <div class="col-12"><label class="form-label fw-bold">Banner neve (azonosításhoz) *</label><input type="text" name="name" class="form-control mb-2" required value="<?= h($editB['name']??'') ?>"></div>
+      <div class="col-md-6">
+        <label class="form-label fw-bold">Oldal / elhelyezés *</label>
+        <select name="page" class="form-select mb-2" required>
+          <?php foreach ($BANNER_PAGES as $pk => $pv): ?>
+          <option value="<?= h($pk) ?>"<?= ($editB['page']??'all')===$pk?' selected':'' ?>><?= h($pv) ?></option>
+          <?php endforeach; ?>
+        </select>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-bold">Banner típus (méret) *</label>
+        <select name="placement" class="form-select mb-2" required>
+          <?php foreach ($BANNER_TYPES as $tk => $tv): ?>
+          <option value="<?= h($tk) ?>"<?= ($editB['placement']??'leaderboard')===$tk?' selected':'' ?>><?= h($tv) ?></option>
+          <?php endforeach; ?>
+        </select>
+      </div>
+      <div class="col-12"><label class="form-label fw-bold">Kép URL *</label><input type="url" name="imageUrl" class="form-control mb-2" required placeholder="https://..." value="<?= h($editB['imageUrl']??'') ?>"></div>
+      <div class="col-12"><label class="form-label fw-bold">Kattintás URL (link)</label><input type="url" name="linkUrl" class="form-control mb-2" placeholder="https://..." value="<?= h($editB['linkUrl']??'') ?>"></div>
+      <div class="col-md-6"><label class="form-label fw-bold">Alt szöveg</label><input type="text" name="altText" class="form-control mb-2" value="<?= h($editB['altText']??'') ?>"></div>
+      <div class="col-md-3"><label class="form-label fw-bold">Lejárati dátum</label><input type="date" name="expiresAt" class="form-control mb-2" value="<?= h($editB['expiresAt']??'') ?>"></div>
+      <div class="col-md-3 d-flex align-items-end mb-2"><div class="form-check ms-2"><input type="checkbox" name="active" id="activeCheck" class="form-check-input" <?= ($editB['active']??true)?'checked':'' ?>><label for="activeCheck" class="form-check-label fw-bold">Aktív</label></div></div>
+      <?php if (!empty($editB['imageUrl'])): ?>
+      <div class="col-12"><div class="p-2 bg-light rounded"><small class="text-muted fw-bold">Előnézet:</small><br><img src="<?= h($editB['imageUrl']) ?>" style="max-width:100%;max-height:120px;margin-top:.4rem" alt="banner preview" onerror="this.style.display='none'"></div></div>
+      <?php endif; ?>
+    </div>
+    <div class="d-flex gap-2 mt-2">
+      <button type="submit" class="btn btn-orange px-4">💾 Mentés</button>
+      <a href="?tab=banners" class="btn btn-outline-secondary px-4">Mégse</a>
+    </div>
+  </form>
+</div>
+<?php else: ?>
+<div class="tbl-card">
+  <div class="row g-3 mb-3">
+    <?php $bannersByPage = [];
+    foreach ($banners as $b) { $bannersByPage[$b['page']??'all'][] = $b; }
+    foreach ($BANNER_PAGES as $pk => $pv):
+      $cnt = count($bannersByPage[$pk] ?? []);
+      $activeCnt = count(array_filter($bannersByPage[$pk] ?? [], fn($b) => !empty($b['active'])));
+    ?>
+    <div class="col-6 col-md-4 col-lg-2">
+      <div class="p-2 text-center rounded border" style="background:<?= $cnt>0?'#eff6ff':'#f8fafc' ?>">
+        <div class="fw-bold small"><?= h($pv) ?></div>
+        <div style="font-size:1.3rem;font-weight:900;color:var(--navy)"><?= $activeCnt ?><span style="font-size:.8rem;color:#94a3b8">/<?= $cnt ?></span></div>
+        <div style="font-size:.68rem;color:#94a3b8">aktív/összes</div>
+      </div>
+    </div>
+    <?php endforeach; ?>
+  </div>
+  <input type="text" id="searchInput" class="form-control search-box mb-3" placeholder="🔍 Keresés…">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle" id="dataTable">
+      <thead class="table-light"><tr><th>Kép</th><th>Név</th><th>Oldal</th><th>Típus</th><th>Állapot</th><th>Lejár</th><th>Műveletek</th></tr></thead>
+      <tbody>
+        <?php foreach ($banners as $b):
+          $bActive = !empty($b['active']);
+          $bExp = !empty($b['expiresAt']) && isExpired($b['expiresAt']);
+        ?>
+        <tr>
+          <td style="width:80px"><?php if (!empty($b['imageUrl'])): ?><img src="<?= h($b['imageUrl']) ?>" style="max-width:70px;max-height:35px;object-fit:contain;border-radius:.3rem" onerror="this.style.display='none'"><?php endif; ?></td>
+          <td class="fw-bold"><?= h($b['name']) ?></td>
+          <td><span class="bc bc-cat"><?= h($BANNER_PAGES[$b['page']??'all'] ?? $b['page']) ?></span></td>
+          <td class="small"><?= h($BANNER_TYPES[$b['placement']??''] ?? $b['placement']??'') ?></td>
+          <td>
+            <?php if ($bExp): echo '<span class="bc bc-exp">⌛ Lejárt</span>';
+            elseif ($bActive): echo '<span class="bc bc-ok">✅ Aktív</span>';
+            else: echo '<span class="bc bc-off">⏸️ Inaktív</span>'; endif; ?>
+          </td>
+          <td class="small text-muted"><?= h($b['expiresAt']??'Nincs') ?></td>
+          <td class="text-nowrap">
+            <a href="?tab=banners&action=toggle&id=<?= $b['id'] ?>" class="btn btn-sm btn-outline-secondary me-1"><?= $bActive ? '⏸️' : '▶️' ?></a>
+            <a href="?tab=banners&action=edit&id=<?= $b['id'] ?>" class="btn btn-sm btn-outline-primary me-1">✏️</a>
+            <a href="?tab=banners&action=delete&id=<?= $b['id'] ?>" class="btn btn-sm btn-outline-danger" onclick="return confirm('Biztosan törli ezt a bannert?')">🗑️</a>
+          </td>
+        </tr>
+        <?php endforeach; ?>
+        <?php if (empty($banners)): ?><tr><td colspan="7" class="text-center text-muted py-4">Még nincs banner. <a href="?tab=banners&action=add">Adjon hozzá egyet!</a></td></tr><?php endif; ?>
+      </tbody>
+    </table>
+  </div>
+</div>
+<?php endif; ?>
+
+<?php
+// ══════════════════════════════════════════════════════════════════════════════
+// MODERÁTOROK
+// ══════════════════════════════════════════════════════════════════════════════
+elseif ($tab === 'mods' && isAdmin()):
+  $editMod = ($action==='edit'||$action==='add') ? ($id ? current(array_filter($mods, fn($m) => $m['id']===$id)) ?: null : null) : null;
+?>
+<div class="topbar">
+  <h5 class="mb-0 fw-black" style="color:var(--navy)">👤 Moderátorok (<?= count($mods) ?>)</h5>
+  <a href="?tab=mods&action=add" class="btn btn-orange btn-sm">+ Új moderátor</a>
+</div>
+<?php if ($action==='edit'||$action==='add'): ?>
+<div class="form-card mb-4">
+  <h5 class="fw-black mb-4" style="color:var(--navy)"><?= $editMod ? '✏️ Moderátor szerkesztése' : '➕ Új moderátor' ?></h5>
+  <form method="post" action="?tab=mods&action=save<?= $id?"&id=$id":'' ?>">
+    <div class="row g-2">
+      <div class="col-md-6"><label class="form-label fw-bold">Teljes név *</label><input type="text" name="modname" class="form-control mb-2" required value="<?= h($editMod['name']??'') ?>"></div>
+      <div class="col-md-6"><label class="form-label fw-bold">Felhasználónév *</label><input type="text" name="username" class="form-control mb-2" required value="<?= h($editMod['username']??'') ?>" <?= $editMod?'readonly':'' ?>></div>
+      <div class="col-12">
+        <label class="form-label fw-bold">Jelszó <?= $editMod ? '(hagyja üresen ha nem változtat)' : '*' ?></label>
+        <input type="password" name="password" class="form-control mb-2" <?= $editMod?'':'required' ?> autocomplete="new-password">
+      </div>
+      <div class="col-12">
+        <label class="form-label fw-bold">Jogosultságok:</label>
+        <div class="perm-check mt-1">
+          <?php foreach ($PERMS_LIST as $pk => $pv): ?>
+          <label>
+            <input type="checkbox" name="perms[]" value="<?= h($pk) ?>" <?= in_array($pk, $editMod['permissions']??[], true)?'checked':'' ?>>
+            <span><?= h($pv) ?></span>
+          </label>
+          <?php endforeach; ?>
+        </div>
+      </div>
+    </div>
+    <div class="alert alert-info small mt-3 rounded-3">
+      💡 A moderátorok a belépési képernyőn <strong>Moderátor</strong> szerepkört és saját jelszavukat adják meg.
+    </div>
+    <div class="d-flex gap-2 mt-2">
+      <button type="submit" class="btn btn-orange px-4">💾 Mentés</button>
+      <a href="?tab=mods" class="btn btn-outline-secondary px-4">Mégse</a>
+    </div>
+  </form>
+</div>
+<?php else: ?>
+<div class="tbl-card">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead class="table-light"><tr><th>Név</th><th>Felhasználónév</th><th>Jogosultságok</th><th>Állapot</th><th>Létrehozva</th><th>Műveletek</th></tr></thead>
+      <tbody>
+        <?php foreach ($mods as $m): ?>
+        <tr>
+          <td class="fw-bold"><?= h($m['name']) ?></td>
+          <td class="font-monospace small"><?= h($m['username']) ?></td>
+          <td><?php foreach ($m['permissions']??[] as $p): ?><span class="bc bc-cat me-1"><?= h($PERMS_LIST[$p]??$p) ?></span><?php endforeach; ?></td>
+          <td><?= !empty($m['active']) ? '<span class="bc bc-ok">✅ Aktív</span>' : '<span class="bc bc-off">⏸️ Inaktív</span>' ?></td>
+          <td class="small text-muted"><?= h(substr($m['createdAt']??'',0,10)) ?></td>
+          <td class="text-nowrap">
+            <a href="?tab=mods&action=toggle&id=<?= $m['id'] ?>" class="btn btn-sm btn-outline-secondary me-1"><?= !empty($m['active'])?'⏸️ Tiltás':'▶️ Aktivál' ?></a>
+            <a href="?tab=mods&action=edit&id=<?= $m['id'] ?>" class="btn btn-sm btn-outline-primary me-1">✏️</a>
+            <a href="?tab=mods&action=delete&id=<?= $m['id'] ?>" class="btn btn-sm btn-outline-danger" onclick="return confirm('Biztosan törli ezt a moderátort?')">🗑️</a>
+          </td>
+        </tr>
+        <?php endforeach; ?>
+        <?php if (empty($mods)): ?><tr><td colspan="6" class="text-center text-muted py-4">Még nincs moderátor. <a href="?tab=mods&action=add">Adjon hozzá egyet!</a></td></tr><?php endif; ?>
+      </tbody>
+    </table>
+  </div>
+</div>
+<?php endif; ?>
+
+<?php
+// ══════════════════════════════════════════════════════════════════════════════
+// BEÁLLÍTÁSOK
+// ══════════════════════════════════════════════════════════════════════════════
+elseif ($tab === 'settings' && isAdmin()): ?>
+<div class="topbar"><h5 class="mb-0 fw-black" style="color:var(--navy)">⚙️ Webhely beállítások</h5></div>
+<div class="form-card">
+  <form method="post">
+    <h6 class="fw-black mb-3" style="color:var(--navy)">🌐 Alap adatok</h6>
+    <div class="row g-2 mb-4">
+      <div class="col-md-6"><label class="form-label fw-bold">Webhely neve</label><input type="text" name="site_name" class="form-control mb-2" value="<?= h($settings['site_name']??'') ?>"></div>
+      <div class="col-md-6"><label class="form-label fw-bold">Szlogen / tagline</label><input type="text" name="tagline" class="form-control mb-2" value="<?= h($settings['tagline']??'') ?>"></div>
+      <div class="col-md-6"><label class="form-label fw-bold">Kapcsolati email</label><input type="email" name="contact_email" class="form-control mb-2" value="<?= h($settings['contact_email']??'') ?>"></div>
+      <div class="col-md-6"><label class="form-label fw-bold">Kapcsolati telefon</label><input type="text" name="contact_phone" class="form-control mb-2" value="<?= h($settings['contact_phone']??'') ?>"></div>
+      <div class="col-12"><label class="form-label fw-bold">Lábléc megjegyzés</label><input type="text" name="footer_note" class="form-control mb-2" value="<?= h($settings['footer_note']??'') ?>"></div>
+    </div>
+    <h6 class="fw-black mb-3" style="color:var(--navy)">📱 Közösségi média linkek</h6>
+    <div class="row g-2 mb-4">
+      <div class="col-md-6"><label class="form-label fw-bold">Facebook</label><input type="url" name="facebook" class="form-control mb-2" placeholder="https://facebook.com/..." value="<?= h($settings['facebook']??'') ?>"></div>
+      <div class="col-md-6"><label class="form-label fw-bold">Instagram</label><input type="url" name="instagram" class="form-control mb-2" placeholder="https://instagram.com/..." value="<?= h($settings['instagram']??'') ?>"></div>
+      <div class="col-md-6"><label class="form-label fw-bold">TikTok</label><input type="url" name="tiktok" class="form-control mb-2" placeholder="https://tiktok.com/@..." value="<?= h($settings['tiktok']??'') ?>"></div>
+      <div class="col-md-6"><label class="form-label fw-bold">YouTube</label><input type="url" name="youtube" class="form-control mb-2" placeholder="https://youtube.com/..." value="<?= h($settings['youtube']??'') ?>"></div>
+    </div>
+    <h6 class="fw-black mb-3" style="color:var(--navy)">🔐 Admin jelszó csere</h6>
+    <div class="alert alert-secondary rounded-3 small">
+      Az admin jelszó megváltoztatásához szerkessze az <code>index.php</code> fájl tetején az <code>ADMIN_PASSWORD</code> konstanst.
+    </div>
+    <button type="submit" name="save_settings" class="btn btn-orange px-5">💾 Beállítások mentése</button>
+  </form>
+</div>
+<?php endif; ?>
+
 </div><!-- /main -->
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-// Keresés + szűrő
+// Keresés + szűrők
 const si = document.getElementById('searchInput');
 const fa = document.getElementById('filterApproved');
+const fc = document.getElementById('filterCounty');
 const tbl = document.getElementById('dataTable');
 function filterTable() {
   if (!tbl) return;
-  const q = si ? si.value.toLowerCase() : '';
+  const q  = si ? si.value.toLowerCase() : '';
   const fv = fa ? fa.value : '';
+  const fcc = fc ? fc.value : '';
   tbl.querySelectorAll('tbody tr').forEach(r => {
-    const textOk = !q || r.textContent.toLowerCase().includes(q);
-    const apprOk = !fv || r.dataset.approved === fv;
-    r.style.display = (textOk && apprOk) ? '' : 'none';
+    const textOk  = !q   || r.textContent.toLowerCase().includes(q);
+    const apprOk  = !fv  || r.dataset.approved === fv;
+    const countyOk = !fcc || (r.dataset.county||'') === fcc;
+    r.style.display = (textOk && apprOk && countyOk) ? '' : 'none';
   });
 }
-if (si) si.addEventListener('input', filterTable);
-if (fa) fa.addEventListener('change', filterTable);
+if (si)  si.addEventListener('input',  filterTable);
+if (fa)  fa.addEventListener('change', filterTable);
+if (fc)  fc.addEventListener('change', filterTable);
+
+// Hirdetés jóváhagyás modal
+function openApprove(id, title) {
+  document.getElementById('approveId').value = id;
+  document.getElementById('approveTitle').textContent = title;
+  document.getElementById('approveForm').action = '?tab=jobs&action=approve&id=' + id + '&filter=<?= h($filterView??'pending') ?>';
+  document.getElementById('approveModal').classList.add('show');
+}
+function openReject(id, title) {
+  document.getElementById('rejectId').value = id;
+  document.getElementById('rejectTitle').textContent = title;
+  document.getElementById('rejectForm').action = '?tab=jobs&action=reject&id=' + id + '&filter=<?= h($filterView??'pending') ?>';
+  document.getElementById('rejectModal').classList.add('show');
+}
+function closeModals() {
+  document.querySelectorAll('.approve-modal').forEach(m => m.classList.remove('show'));
+}
+document.querySelectorAll('.approve-modal').forEach(m => {
+  m.addEventListener('click', e => { if (e.target === m) closeModals(); });
+});
+
+// Egyedi napok a duration selectionben
+document.querySelectorAll('input[name="duration"]').forEach(r => {
+  r.addEventListener('change', () => {
+    const div = document.getElementById('customDaysDiv');
+    if (div) div.style.display = r.value === 'custom' ? 'block' : 'none';
+  });
+});
+
+// Form submit: ha custom duration, replace value
+const approveForm = document.getElementById('approveForm');
+if (approveForm) {
+  approveForm.addEventListener('submit', function(e) {
+    const selected = document.querySelector('input[name="duration"]:checked');
+    if (selected && selected.value === 'custom') {
+      const custom = document.getElementById('customDaysInput');
+      if (custom && custom.value) {
+        selected.value = custom.value;
+      }
+    }
+  });
+}
 </script>
 </body>
 </html>
 <?php
 
 // ═══════════════════════════════════════════════════════════════════════════════
-// LOGIN PAGE
+// BEJELENTKEZÉSI OLDAL
 // ═══════════════════════════════════════════════════════════════════════════════
-function showLoginPage(?string $err): void { ?>
+function showLogin(?string $err): void { ?>
 <!DOCTYPE html>
 <html lang="hu">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SZAKMESTER Admin – Belépés</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 <style>
   body{background:linear-gradient(135deg,#0f1f4a 0%,#1e3a8a 100%);min-height:100vh;display:flex;align-items:center;justify-content:center}
-  .card{border-radius:1.5rem;border:none;box-shadow:0 20px 60px rgba(0,0,0,.35);width:360px}
-  .szak{color:#f97316;font-weight:900;font-size:2.1rem;letter-spacing:-.5px}
-  .mester{color:#0f1f4a;font-weight:900;font-size:1.7rem}
+  .card{border-radius:1.5rem;border:none;box-shadow:0 20px 60px rgba(0,0,0,.35);width:380px}
+  .szak{color:#f97316;font-weight:900;font-size:2.1rem}.mester{color:#0f1f4a;font-weight:900;font-size:1.7rem}
   .btn-orange{background:#f97316;border:none;color:#fff;font-weight:700;padding:.75rem}
   .btn-orange:hover{background:#ea6c0a;color:#fff}
-  .form-control:focus{border-color:#f97316;box-shadow:0 0 0 .25rem rgba(249,115,22,.2)}
+  .form-control:focus,.form-select:focus{border-color:#f97316;box-shadow:0 0 0 .25rem rgba(249,115,22,.2)}
+  .role-pills{display:flex;gap:.5rem;margin-bottom:1rem}
+  .role-pills label{flex:1;text-align:center;cursor:pointer}
+  .role-pills input{display:none}
+  .role-pill{display:block;padding:.5rem;border:2px solid #e2e8f0;border-radius:.6rem;font-weight:700;font-size:.85rem;transition:.15s}
+  .role-pills input:checked + .role-pill{border-color:#f97316;background:#fff7ed;color:#f97316}
 </style>
 </head>
 <body>
@@ -648,19 +1259,30 @@ function showLoginPage(?string $err): void { ?>
     <div><span class="szak">SZAK</span><span class="mester">MESTER</span></div>
     <div class="text-muted small mt-1 fw-bold">ADMIN PANEL</div>
   </div>
-  <?php if ($err): ?>
-  <div class="alert alert-danger rounded-3 py-2 text-center"><?= htmlspecialchars($err, ENT_QUOTES) ?></div>
-  <?php endif; ?>
-  <form method="post" action="">
+  <?php if ($err): ?><div class="alert alert-danger rounded-3 py-2 text-center small"><?= htmlspecialchars($err, ENT_QUOTES) ?></div><?php endif; ?>
+  <form method="post" action="" id="loginForm">
+    <div class="role-pills">
+      <label><input type="radio" name="login_role" value="admin" checked id="roleAdmin"><span class="role-pill">🔑 Főadmin</span></label>
+      <label><input type="radio" name="login_role" value="moderator" id="roleMod"><span class="role-pill">👤 Moderátor</span></label>
+    </div>
+    <div id="usernameField" style="display:none">
+      <label class="form-label fw-bold">Felhasználónév</label>
+      <input type="text" name="login_user" id="loginUser" class="form-control mb-3" placeholder="Felhasználónév" autocomplete="username">
+    </div>
     <label class="form-label fw-bold">Jelszó</label>
-    <input type="password" name="password" class="form-control form-control-lg mb-3"
-           placeholder="Admin jelszó" autofocus required autocomplete="current-password">
+    <input type="password" name="login_pw" class="form-control form-control-lg mb-3" placeholder="Jelszó" autofocus required autocomplete="current-password">
     <button type="submit" class="btn btn-orange w-100 fs-6">🔐 Belépés</button>
   </form>
-  <div class="text-center mt-3">
-    <small class="text-muted">www.szakmester.hu admin felület</small>
-  </div>
+  <div class="text-center mt-3"><small class="text-muted">www.szakmester.hu admin</small></div>
 </div>
-</body>
-</html>
+<script>
+document.querySelectorAll('input[name="login_role"]').forEach(r => {
+  r.addEventListener('change', () => {
+    const isMod = document.getElementById('roleMod').checked;
+    document.getElementById('usernameField').style.display = isMod ? 'block' : 'none';
+    document.getElementById('loginUser').required = isMod;
+  });
+});
+</script>
+</body></html>
 <?php }
