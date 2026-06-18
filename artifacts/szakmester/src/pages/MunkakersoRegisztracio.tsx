@@ -369,7 +369,7 @@ export function MunkakersoRegisztracio() {
           ? `${form.firstName.charAt(0)}. ${form.lastName}`
           : `${form.firstName} ${form.lastName}`);
 
-      const res = await fetch("/api/szakmester/auth/register-worker", {
+      const res = await fetch("/php/submit.php?type=register-worker", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

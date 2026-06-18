@@ -22,6 +22,9 @@ define('BANNERS_FILE',    ADM_DIR  . 'banners.json');
 define('MODS_FILE',       ADM_DIR  . 'moderators.json');
 define('SETTINGS_FILE',   ADM_DIR  . 'settings.json');
 define('SITECONFIG_FILE', ADM_DIR  . 'site-config.json');
+define('PENDING_MESTER_FILE',    ADM_DIR . 'pending-mester.json');
+define('PENDING_MUNKAS_FILE',    ADM_DIR . 'pending-munkas.json');
+define('PENDING_MEGRENDELO_FILE', ADM_DIR . 'pending-megrendelo.json');
 
 // ── Admin-data mappa létrehozása + alapfájlok ─────────────────────────────────
 if (!is_dir(ADM_DIR)) mkdir(ADM_DIR, 0755, true);
@@ -31,9 +34,12 @@ $htFile = ADM_DIR . '.htaccess';
 if (!file_exists($htFile)) file_put_contents($htFile, "Deny from all\n");
 
 $defaults = [
-    ARTICLES_FILE   => [],
-    BANNERS_FILE    => [],
-    MODS_FILE       => [],
+    ARTICLES_FILE          => [],
+    BANNERS_FILE           => [],
+    MODS_FILE              => [],
+    PENDING_MESTER_FILE    => [],
+    PENDING_MUNKAS_FILE    => [],
+    PENDING_MEGRENDELO_FILE => [],
     SITECONFIG_FILE => [
         'phone'           => '+36 30 654 7123',
         'phone_href'      => 'tel:+36306547123',
@@ -172,14 +178,15 @@ $msgType = 'success';
 
 // Jogosultság-ellenőrzés
 $tabPerms = [
-    'masters'  => 'masters',
-    'workers'  => 'workers',
-    'jobs'     => 'jobs',
-    'articles' => 'articles',
-    'banners'  => 'banners',
-    'mods'     => 'admin_only',
-    'settings' => 'admin_only',
-    'content'  => 'admin_only',
+    'masters'   => 'masters',
+    'workers'   => 'workers',
+    'jobs'      => 'jobs',
+    'pending'   => 'masters',
+    'articles'  => 'articles',
+    'banners'   => 'banners',
+    'mods'      => 'admin_only',
+    'settings'  => 'admin_only',
+    'content'   => 'admin_only',
 ];
 if (isset($tabPerms[$tab])) {
     $req = $tabPerms[$tab];
@@ -516,6 +523,113 @@ if ($tab === 'content' && isAdmin()) {
     }
 }
 
+// ── PENDING REGISZTRÁCIÓK ─────────────────────────────────────────────────────
+if ($tab === 'pending' && canDo('masters')) {
+    if ($action === 'approve-mester' && $id) {
+        $pendings = readJson(PENDING_MESTER_FILE);
+        $found = null;
+        foreach ($pendings as &$p) {
+            if ($p['id'] === $id) {
+                $p['status'] = 'approved';
+                $p['approvedAt'] = nowStr();
+                $found = $p;
+                break;
+            }
+        }
+        unset($p);
+        if ($found) {
+            writeJson(PENDING_MESTER_FILE, $pendings);
+            // Hozzáadjuk a masters.json-hoz
+            $masters = readJson(MASTERS_FILE);
+            $masters[] = [
+                'id'          => nextId($masters),
+                'name'        => trim(($found['firstName'] ?? '') . ' ' . ($found['lastName'] ?? '')),
+                'category'    => $found['categorySlug'] ?? '',
+                'city'        => $found['city'] ?? '',
+                'county'      => $found['county'] ?? '',
+                'zip_code'    => $found['zipCode'] ?? null,
+                'phone'       => $found['phone'] ?? '',
+                'email'       => $found['email'] ?? '',
+                'description' => $found['description'] ?? '',
+                'whatsapp'    => $found['whatsapp'] ?? null,
+                'viber'       => $found['viber'] ?? null,
+                'facebook'    => $found['facebook'] ?? null,
+                'instagram'   => $found['instagram'] ?? null,
+                'tiktok'      => $found['tiktok'] ?? null,
+                'youtube'     => $found['youtube'] ?? null,
+                'website'     => $found['website'] ?? null,
+                'views'       => 0,
+                'rating'      => 5.0,
+                'isApproved'  => true,
+                'createdAt'   => nowStr(),
+            ];
+            writeJson(MASTERS_FILE, $masters);
+            $msg = 'Mester jóváhagyva és hozzáadva az adatbázishoz!';
+        }
+        $action = '';
+    }
+    if ($action === 'reject-mester' && $id) {
+        $pendings = readJson(PENDING_MESTER_FILE);
+        foreach ($pendings as &$p) {
+            if ($p['id'] === $id) { $p['status'] = 'rejected'; $p['rejectedAt'] = nowStr(); break; }
+        }
+        unset($p);
+        writeJson(PENDING_MESTER_FILE, $pendings);
+        $msg = 'Mester regisztráció elutasítva.'; $action = '';
+    }
+    if ($action === 'approve-munkas' && $id) {
+        $pendings = readJson(PENDING_MUNKAS_FILE);
+        $found = null;
+        foreach ($pendings as &$p) {
+            if ($p['id'] === $id) {
+                $p['status'] = 'approved'; $p['approvedAt'] = nowStr(); $found = $p; break;
+            }
+        }
+        unset($p);
+        if ($found) {
+            writeJson(PENDING_MUNKAS_FILE, $pendings);
+            $workers = readJson(WORKERS_FILE);
+            $workers[] = [
+                'id'          => nextId($workers),
+                'name'        => $found['name'] ?? '',
+                'email'       => $found['email'] ?? '',
+                'phone'       => $found['phone'] ?? '',
+                'specialty'   => $found['specialty'] ?? '',
+                'county'      => $found['county'] ?? '',
+                'city'        => $found['city'] ?? '',
+                'birthYear'   => $found['birthYear'] ?? null,
+                'workType'    => $found['workType'] ?? 'full',
+                'workHistory' => $found['workHistory'] ?? '',
+                'whatsapp'    => $found['whatsapp'] ?? null,
+                'viber'       => $found['viber'] ?? null,
+                'isApproved'  => true,
+                'createdAt'   => nowStr(),
+            ];
+            writeJson(WORKERS_FILE, $workers);
+            $msg = 'Munkakereső jóváhagyva!';
+        }
+        $action = '';
+    }
+    if ($action === 'reject-munkas' && $id) {
+        $pendings = readJson(PENDING_MUNKAS_FILE);
+        foreach ($pendings as &$p) {
+            if ($p['id'] === $id) { $p['status'] = 'rejected'; $p['rejectedAt'] = nowStr(); break; }
+        }
+        unset($p);
+        writeJson(PENDING_MUNKAS_FILE, $pendings);
+        $msg = 'Munkakereső elutasítva.'; $action = '';
+    }
+    if ($action === 'reject-megrendelo' && $id) {
+        $pendings = readJson(PENDING_MEGRENDELO_FILE);
+        foreach ($pendings as &$p) {
+            if ($p['id'] === $id) { $p['status'] = 'rejected'; $p['rejectedAt'] = nowStr(); break; }
+        }
+        unset($p);
+        writeJson(PENDING_MEGRENDELO_FILE, $pendings);
+        $msg = 'Megrendelő elutasítva.'; $action = '';
+    }
+}
+
 // ── BEÁLLÍTÁSOK ───────────────────────────────────────────────────────────────
 if ($tab === 'settings' && isAdmin()) {
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_settings'])) {
@@ -546,6 +660,11 @@ $banners  = readJson(BANNERS_FILE);
 $mods     = readJson(MODS_FILE);
 $settings = readJson(SETTINGS_FILE);
 $authUser = getAuthUser();
+
+$pendingMesterek    = array_values(array_filter(readJson(PENDING_MESTER_FILE),    fn($p) => ($p['status'] ?? 'pending') === 'pending'));
+$pendingMunkasok    = array_values(array_filter(readJson(PENDING_MUNKAS_FILE),    fn($p) => ($p['status'] ?? 'pending') === 'pending'));
+$pendingMegrendelok = array_values(array_filter(readJson(PENDING_MEGRENDELO_FILE),fn($p) => ($p['status'] ?? 'pending') === 'pending'));
+$totalPending = count($pendingMesterek) + count($pendingMunkasok) + count($pendingMegrendelok);
 
 // Hirdetés szűrők
 $pendingJobs  = array_filter($jobs, fn($j) => empty($j['approved']) && empty($j['rejected']));
@@ -678,6 +797,11 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
       <?php $p = count($pendingJobs); if($p>0): ?><span class="badge-cnt" style="background:#f97316"><?= $p ?></span><?php endif; ?>
     </a>
     <?php endif; ?>
+    <?php if (canDo('masters')): ?>
+    <a href="?tab=pending" class="<?= $tab==='pending'?'active':'' ?>">🔔 Regisztrációk
+      <?php if($totalPending>0): ?><span class="badge-cnt" style="background:#f97316"><?= $totalPending ?></span><?php endif; ?>
+    </a>
+    <?php endif; ?>
     <?php if (canDo('articles')): ?>
     <a href="?tab=articles" class="<?= $tab==='articles'?'active':'' ?>">📚 Tippek & Trükkök <span class="badge-cnt"><?= count($articles) ?></span></a>
     <?php endif; ?>
@@ -732,6 +856,15 @@ if ($tab === 'dashboard'): ?>
   <a href="?tab=jobs&filter=pending" class="ms-2 btn btn-sm btn-warning fw-bold">Moderálás →</a>
 </div>
 <?php endif; ?>
+<?php if ($totalPending > 0): ?>
+<div class="alert alert-info rounded-3 shadow-sm">
+  <strong>🔔 <?= $totalPending ?> új regisztráció vár jóváhagyásra!</strong>
+  <?php if(count($pendingMesterek)>0): ?> <span class="badge bg-warning text-dark"><?= count($pendingMesterek) ?> mester</span><?php endif; ?>
+  <?php if(count($pendingMunkasok)>0): ?> <span class="badge bg-info"><?= count($pendingMunkasok) ?> munkakereső</span><?php endif; ?>
+  <?php if(count($pendingMegrendelok)>0): ?> <span class="badge bg-secondary"><?= count($pendingMegrendelok) ?> megrendelő</span><?php endif; ?>
+  <a href="?tab=pending" class="ms-2 btn btn-sm btn-primary fw-bold">Jóváhagyás →</a>
+</div>
+<?php endif; ?>
 <div class="row g-3">
   <div class="col-md-6"><div class="tbl-card">
     <h6 class="fw-black mb-3" style="color:var(--navy)">⏳ Jóváhagyásra váró hirdetések</h6>
@@ -755,6 +888,135 @@ if ($tab === 'dashboard'): ?>
     <a href="?tab=masters&action=add" class="btn btn-orange btn-sm">+ Új mester</a>
   </div></div>
 </div>
+
+<?php
+// ══════════════════════════════════════════════════════════════════════════════
+// PENDING REGISZTRÁCIÓK
+// ══════════════════════════════════════════════════════════════════════════════
+elseif ($tab === 'pending'): ?>
+<div class="topbar">
+  <h5 class="mb-0 fw-black" style="color:var(--navy)">🔔 Beérkezett regisztrációk (<?= $totalPending ?>)</h5>
+</div>
+
+<?php if ($totalPending === 0): ?>
+<div class="tbl-card text-center py-5">
+  <div style="font-size:3rem">✅</div>
+  <h5 class="mt-3 text-muted">Nincs jóváhagyásra váró regisztráció</h5>
+</div>
+<?php else: ?>
+
+<?php if (!empty($pendingMesterek)): ?>
+<div class="tbl-card mb-4">
+  <h6 class="fw-black mb-3" style="color:var(--navy)">👷 Mester regisztrációk (<?= count($pendingMesterek) ?>)</h6>
+  <div class="table-responsive">
+  <table class="table table-hover align-middle mb-0">
+    <thead class="table-light"><tr>
+      <th>Név / Cég</th><th>Email</th><th>Telefon</th><th>Kategória</th><th>Helyszín</th><th>Beérkezett</th><th>Műveletek</th>
+    </tr></thead>
+    <tbody>
+    <?php foreach ($pendingMesterek as $pm): ?>
+    <tr>
+      <td>
+        <div class="fw-bold"><?= h(trim(($pm['firstName']??'').' '.($pm['lastName']??''))) ?></div>
+        <?php if(!empty($pm['companyName'])): ?><small class="text-muted"><?= h($pm['companyName']) ?></small><?php endif; ?>
+        <?php if(!empty($pm['displayName'])): ?><div><small class="text-muted">Megjelenő: <?= h($pm['displayName']) ?></small></div><?php endif; ?>
+      </td>
+      <td><a href="mailto:<?= h($pm['email']??'') ?>"><?= h($pm['email']??'-') ?></a></td>
+      <td><?= h($pm['phone']??'-') ?><?php if(!empty($pm['whatsapp'])): ?><br><small class="text-success">WA: <?= h($pm['whatsapp']) ?></small><?php endif; ?></td>
+      <td><span class="bc bc-cat"><?= h($pm['categorySlug']??'-') ?></span></td>
+      <td><?= h($pm['city']??'-') ?>, <?= h($pm['county']??'-') ?></td>
+      <td><small class="text-muted"><?= h(substr($pm['createdAt']??'',0,16)) ?></small></td>
+      <td>
+        <div class="d-flex gap-1 flex-wrap">
+          <a href="?tab=pending&action=approve-mester&id=<?= (int)$pm['id'] ?>" class="btn btn-success btn-sm fw-bold" onclick="return confirm('Jóváhagyod ezt a mestert?')">✅ Jóváhagyás</a>
+          <a href="?tab=pending&action=reject-mester&id=<?= (int)$pm['id'] ?>" class="btn btn-outline-danger btn-sm" onclick="return confirm('Elutasítod?')">❌ Elutasít</a>
+          <?php if(!empty($pm['description'])): ?>
+          <button type="button" class="btn btn-outline-secondary btn-sm" onclick="this.closest('tr').nextElementSibling.classList.toggle('d-none')">👁️</button>
+          <?php endif; ?>
+        </div>
+      </td>
+    </tr>
+    <?php if(!empty($pm['description'])): ?>
+    <tr class="d-none table-light">
+      <td colspan="7">
+        <div class="px-3 py-2">
+          <strong>Bemutatkozás:</strong> <?= h($pm['description']) ?><br>
+          <?php if(!empty($pm['taxNumber'])): ?><strong>Adószám:</strong> <?= h($pm['taxNumber']) ?> &nbsp; <?php endif; ?>
+          <?php if(!empty($pm['bankAccount'])): ?><strong>Bankszámla:</strong> <?= h($pm['bankAccount']) ?><br><?php endif; ?>
+          <?php if(!empty($pm['facebook'])): ?><a href="<?= h($pm['facebook']) ?>" target="_blank" class="me-2">FB</a><?php endif; ?>
+          <?php if(!empty($pm['instagram'])): ?><a href="<?= h($pm['instagram']) ?>" target="_blank" class="me-2">IG</a><?php endif; ?>
+          <?php if(!empty($pm['tiktok'])): ?><a href="<?= h($pm['tiktok']) ?>" target="_blank" class="me-2">TT</a><?php endif; ?>
+          <?php if(!empty($pm['youtube'])): ?><a href="<?= h($pm['youtube']) ?>" target="_blank">YT</a><?php endif; ?>
+        </div>
+      </td>
+    </tr>
+    <?php endif; ?>
+    <?php endforeach; ?>
+    </tbody>
+  </table>
+  </div>
+</div>
+<?php endif; ?>
+
+<?php if (!empty($pendingMunkasok)): ?>
+<div class="tbl-card mb-4">
+  <h6 class="fw-black mb-3" style="color:var(--navy)">🔧 Munkakereső regisztrációk (<?= count($pendingMunkasok) ?>)</h6>
+  <div class="table-responsive">
+  <table class="table table-hover align-middle mb-0">
+    <thead class="table-light"><tr>
+      <th>Név</th><th>Email</th><th>Telefon</th><th>Szakterület</th><th>Helyszín</th><th>Beérkezett</th><th>Műveletek</th>
+    </tr></thead>
+    <tbody>
+    <?php foreach ($pendingMunkasok as $pm): ?>
+    <tr>
+      <td class="fw-bold"><?= h($pm['name']??'-') ?></td>
+      <td><a href="mailto:<?= h($pm['email']??'') ?>"><?= h($pm['email']??'-') ?></a></td>
+      <td><?= h($pm['phone']??'-') ?></td>
+      <td><span class="bc bc-cat"><?= h($pm['specialty']??'-') ?></span></td>
+      <td><?= h($pm['city']??'-') ?>, <?= h($pm['county']??'-') ?></td>
+      <td><small class="text-muted"><?= h(substr($pm['createdAt']??'',0,16)) ?></small></td>
+      <td>
+        <div class="d-flex gap-1">
+          <a href="?tab=pending&action=approve-munkas&id=<?= (int)$pm['id'] ?>" class="btn btn-success btn-sm fw-bold" onclick="return confirm('Jóváhagyod?')">✅ Jóváhagyás</a>
+          <a href="?tab=pending&action=reject-munkas&id=<?= (int)$pm['id'] ?>" class="btn btn-outline-danger btn-sm" onclick="return confirm('Elutasítod?')">❌</a>
+        </div>
+      </td>
+    </tr>
+    <?php endforeach; ?>
+    </tbody>
+  </table>
+  </div>
+</div>
+<?php endif; ?>
+
+<?php if (!empty($pendingMegrendelok)): ?>
+<div class="tbl-card mb-4">
+  <h6 class="fw-black mb-3" style="color:var(--navy)">📋 Megrendelő regisztrációk (<?= count($pendingMegrendelok) ?>)</h6>
+  <div class="table-responsive">
+  <table class="table table-hover align-middle mb-0">
+    <thead class="table-light"><tr>
+      <th>Név</th><th>Email</th><th>Telefon</th><th>Helyszín</th><th>Beérkezett</th><th>Műveletek</th>
+    </tr></thead>
+    <tbody>
+    <?php foreach ($pendingMegrendelok as $pm): ?>
+    <tr>
+      <td class="fw-bold"><?= h(trim(($pm['firstName']??'').' '.($pm['lastName']??''))) ?></td>
+      <td><a href="mailto:<?= h($pm['email']??'') ?>"><?= h($pm['email']??'-') ?></a></td>
+      <td><?= h($pm['phone']??'-') ?></td>
+      <td><?= h($pm['city']??'-') ?>, <?= h($pm['county']??'-') ?></td>
+      <td><small class="text-muted"><?= h(substr($pm['createdAt']??'',0,16)) ?></small></td>
+      <td>
+        <a href="?tab=pending&action=reject-megrendelo&id=<?= (int)$pm['id'] ?>" class="btn btn-outline-danger btn-sm" onclick="return confirm('Elutasítod?')">❌ Töröl</a>
+      </td>
+    </tr>
+    <?php endforeach; ?>
+    </tbody>
+  </table>
+  </div>
+</div>
+<?php endif; ?>
+
+<?php endif; /* $totalPending === 0 */ ?>
 
 <?php
 // ══════════════════════════════════════════════════════════════════════════════

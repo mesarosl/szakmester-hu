@@ -253,7 +253,7 @@ export function MesterRegisztracio() {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch("/api/szakmester/auth/register-master", {
+      const res = await fetch("/php/submit.php?type=register-master", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...s1, ...s2 }),

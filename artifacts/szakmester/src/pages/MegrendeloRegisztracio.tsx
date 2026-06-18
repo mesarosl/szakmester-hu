@@ -218,7 +218,7 @@ export function MegrendeloRegisztracio() {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch("/api/szakmester/auth/register-megrendelo", {
+      const res = await fetch("/php/submit.php?type=register-megrendelo", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),

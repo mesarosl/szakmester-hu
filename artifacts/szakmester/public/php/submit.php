@@ -39,6 +39,26 @@ function s($data, $key) {
 
 function nl() { return "\n"; }
 
+function savePending(string $type, array $data): void {
+    $admDir = __DIR__ . '/../admin-data/';
+    if (!is_dir($admDir)) mkdir($admDir, 0755, true);
+    $file = $admDir . "pending-{$type}.json";
+    $items = [];
+    if (file_exists($file)) {
+        $decoded = json_decode(file_get_contents($file), true);
+        if (is_array($decoded)) $items = $decoded;
+    }
+    $ids = array_filter(array_column($items, 'id'), 'is_int');
+    $nextId = empty($ids) ? 1 : max($ids) + 1;
+    $items[] = array_merge($data, [
+        'id'        => $nextId,
+        'pendingType' => $type,
+        'status'    => 'pending',
+        'createdAt' => date('Y-m-d H:i:s'),
+    ]);
+    file_put_contents($file, json_encode($items, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+}
+
 switch ($type) {
 
     case 'job':
@@ -104,6 +124,7 @@ switch ($type) {
         $body .= "Instagram: "     . s($data, 'instagram')    . nl();
         $body .= "TikTok: "        . s($data, 'tiktok')       . nl();
         $body .= "YouTube: "       . s($data, 'youtube')      . nl();
+        savePending('mester', $data);
         break;
 
     case 'register-worker':
@@ -118,6 +139,7 @@ switch ($type) {
         $body .= "Születési év: " . s($data, 'birthYear')   . nl();
         $body .= "Munkavégzés: "  . s($data, 'workType')    . nl();
         $body .= nl() . "Tapasztalat:" . nl() . s($data, 'workHistory') . nl();
+        savePending('munkas', $data);
         break;
 
     case 'register-megrendelo':
@@ -127,6 +149,7 @@ switch ($type) {
         $body .= "Email: "  . s($data, 'email')  . nl();
         $body .= "Telefon: ". s($data, 'phone')  . nl();
         $body .= "Cím: "    . s($data, 'city') . ', ' . s($data, 'county') . nl();
+        savePending('megrendelo', $data);
         break;
 
     default:
