@@ -1,6 +1,13 @@
 Options -MultiViews
-DirectoryIndex index.html
+DirectoryIndex index.php index.html
 
-# SPA routing — minden nem-létező útvonal → index.html
-# FallbackResource nem igényel mod_rewrite-ot
-FallbackResource /index.html
+RewriteEngine On
+
+# /admin/ es /php/ — hagyjuk a PHP-nak, ne iranyitsuk az SPA-ra
+RewriteRule ^admin(/.*)?$ - [L]
+RewriteRule ^php(/.*)?$ - [L]
+
+# SPA routing — minden mas nem-letezo utvonal -> index.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ /index.html [L]
