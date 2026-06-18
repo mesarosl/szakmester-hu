@@ -478,6 +478,41 @@ if ($tab === 'content' && isAdmin()) {
             writeJson(SITECONFIG_FILE, $siteConfig);
             $msg = 'Slide törölve.';
         }
+        // ── Képfeltöltés ──────────────────────────────────────────────────────
+        if (!empty($_FILES['upload_img']['name'])) {
+            $allowedExts = ['jpg','jpeg','png','webp','gif'];
+            $origName = $_FILES['upload_img']['name'];
+            $ext = strtolower(pathinfo($origName, PATHINFO_EXTENSION));
+            $maxSize = 5 * 1024 * 1024;
+            if (!in_array($ext, $allowedExts)) {
+                $err = 'Csak jpg, jpeg, png, webp, gif fájl engedélyezett.';
+            } elseif ($_FILES['upload_img']['size'] > $maxSize) {
+                $err = 'Maximális fájlméret: 5 MB.';
+            } else {
+                $imgDir = __DIR__ . '/../images/';
+                if (!is_dir($imgDir)) mkdir($imgDir, 0755, true);
+                $safe  = preg_replace('/[^a-zA-Z0-9._-]/', '-', pathinfo($origName, PATHINFO_FILENAME));
+                $fname = $safe . '-' . time() . '.' . $ext;
+                if (move_uploaded_file($_FILES['upload_img']['tmp_name'], $imgDir . $fname)) {
+                    $msg = "✅ Kép feltöltve: $fname";
+                } else {
+                    $err = 'Feltöltés sikertelen (írási jog?).';
+                }
+            }
+        }
+        // ── Képtörlés ─────────────────────────────────────────────────────────
+        if (isset($_POST['del_image'])) {
+            $fname = basename(trim($_POST['del_image'] ?? ''));
+            $allowedExts = ['jpg','jpeg','png','webp','gif'];
+            $ext = strtolower(pathinfo($fname, PATHINFO_EXTENSION));
+            if ($fname && in_array($ext, $allowedExts)) {
+                $imgPath = __DIR__ . '/../images/' . $fname;
+                if (file_exists($imgPath)) {
+                    unlink($imgPath);
+                    $msg = "🗑️ Kép törölve: $fname";
+                }
+            }
+        }
     }
 }
 
@@ -1282,6 +1317,62 @@ elseif ($tab === 'settings' && isAdmin()): ?>
   </form>
 </div>
 
+<?php
+// Képek listája az images/ mappából
+$imgDir  = __DIR__ . '/../images/';
+$imgExts = ['jpg','jpeg','png','webp','gif'];
+$imgFiles = [];
+if (is_dir($imgDir)) {
+    foreach (scandir($imgDir) as $f) {
+        $ext = strtolower(pathinfo($f, PATHINFO_EXTENSION));
+        if (in_array($ext, $imgExts) && $f[0] !== '.') {
+            $imgFiles[] = $f;
+        }
+    }
+    sort($imgFiles);
+}
+?>
+<div class="form-card mb-4">
+  <h6 class="fw-black mb-3" style="color:var(--navy)">📷 Képfeltöltés &amp; Médiatár</h6>
+
+  <!-- Feltöltési form -->
+  <form method="post" enctype="multipart/form-data" class="mb-4">
+    <div class="input-group" style="max-width:560px">
+      <input type="file" name="upload_img" class="form-control" accept="image/jpeg,image/png,image/webp,image/gif" required>
+      <button type="submit" class="btn btn-orange px-4">⬆️ Feltöltés</button>
+    </div>
+    <div class="form-text mt-1">Max 5 MB · jpg, jpeg, png, webp, gif · A feltöltött kép azonnal elérhető az oldalon.</div>
+  </form>
+
+  <!-- Galéria -->
+  <?php if (empty($imgFiles)): ?>
+  <div class="alert alert-secondary small rounded-3">Még nincs feltöltött kép. Töltse fel az első képet a fenti gombbal.</div>
+  <?php else: ?>
+  <div class="row g-3" id="imgGallery">
+    <?php foreach ($imgFiles as $imgF): ?>
+    <?php $imgUrl = '../images/' . rawurlencode($imgF); ?>
+    <div class="col-6 col-md-4 col-lg-3">
+      <div class="card border-0 bg-light rounded-3 h-100">
+        <img src="<?= h($imgUrl) ?>" alt="<?= h($imgF) ?>"
+             style="height:110px;object-fit:cover;border-radius:8px 8px 0 0;width:100%">
+        <div class="card-body p-2">
+          <div class="text-truncate small text-muted mb-1" title="<?= h($imgF) ?>"><?= h($imgF) ?></div>
+          <div class="d-flex gap-1">
+            <button type="button" class="btn btn-sm btn-outline-secondary flex-fill"
+                    onclick="copyFname(this,'<?= addslashes($imgF) ?>')">📋 Másolás</button>
+            <form method="post" style="margin:0" onsubmit="return confirm('Biztosan törli?')">
+              <button type="submit" name="del_image" value="<?= h($imgF) ?>" class="btn btn-sm btn-outline-danger">🗑️</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <?php endforeach; ?>
+  </div>
+  <p class="text-muted small mt-2"><?= count($imgFiles) ?> kép a médiatárban.</p>
+  <?php endif; ?>
+</div>
+
 <div class="form-card">
   <h6 class="fw-black mb-3" style="color:var(--navy)">🖼️ Hero Sliderek (<?= count($sliders) ?> db)</h6>
   <form method="post">
@@ -1364,6 +1455,23 @@ function openReject(id, title) {
 }
 function closeModals() {
   document.querySelectorAll('.approve-modal').forEach(m => m.classList.remove('show'));
+}
+
+// Képfájlnév vágólapra másolása
+function copyFname(btn, fname) {
+  navigator.clipboard.writeText(fname).then(() => {
+    const orig = btn.textContent;
+    btn.textContent = '✅ Másolva!';
+    btn.classList.add('btn-success');
+    btn.classList.remove('btn-outline-secondary');
+    setTimeout(() => {
+      btn.textContent = orig;
+      btn.classList.remove('btn-success');
+      btn.classList.add('btn-outline-secondary');
+    }, 1800);
+  }).catch(() => {
+    prompt('Fájlnév:', fname);
+  });
 }
 document.querySelectorAll('.approve-modal').forEach(m => {
   m.addEventListener('click', e => { if (e.target === m) closeModals(); });
