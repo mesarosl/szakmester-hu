@@ -59,6 +59,10 @@ function savePending(string $type, array $data): void {
     file_put_contents($file, json_encode($items, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
 }
 
+// Regisztrációs típusok (savePending() hívja, email küldési hiba nem blokkol)
+$isRegistration = in_array($type, ['register-master', 'register-worker', 'register-megrendelo'], true);
+$pendingSaved   = false;
+
 switch ($type) {
 
     case 'job':
@@ -125,6 +129,7 @@ switch ($type) {
         $body .= "TikTok: "        . s($data, 'tiktok')       . nl();
         $body .= "YouTube: "       . s($data, 'youtube')      . nl();
         savePending('mester', $data);
+        $pendingSaved = true;
         break;
 
     case 'register-worker':
@@ -140,6 +145,7 @@ switch ($type) {
         $body .= "Munkavégzés: "  . s($data, 'workType')    . nl();
         $body .= nl() . "Tapasztalat:" . nl() . s($data, 'workHistory') . nl();
         savePending('munkas', $data);
+        $pendingSaved = true;
         break;
 
     case 'register-megrendelo':
@@ -150,6 +156,7 @@ switch ($type) {
         $body .= "Telefon: ". s($data, 'phone')  . nl();
         $body .= "Cím: "    . s($data, 'city') . ', ' . s($data, 'county') . nl();
         savePending('megrendelo', $data);
+        $pendingSaved = true;
         break;
 
     default:
@@ -158,11 +165,13 @@ switch ($type) {
         exit;
 }
 
+// Email küldés — regisztrációknál nem kötelező sikerülnie (adatok már el vannak mentve)
 $sent = mail($to, $subject, $body, $headers);
 
-if ($sent) {
+if ($sent || $pendingSaved) {
+    // Regisztrációknál: email hiba esetén is siker, az adat le van mentve
     echo json_encode(['ok' => true]);
 } else {
     http_response_code(500);
-    echo json_encode(['error' => 'Email küldési hiba']);
+    echo json_encode(['error' => 'Elküldés sikertelen. Kérjük próbálja újra, vagy hívjon minket!']);
 }
