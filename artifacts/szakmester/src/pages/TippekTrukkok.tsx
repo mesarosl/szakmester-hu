@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useSeo } from "@/hooks/useSeo";
 import { Search, Clock, ChevronRight, BookOpen, TrendingUp, X, ArrowLeft } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -51,13 +51,13 @@ const ARTICLES: Article[] = [
     date: "2024. május 12.",
     emoji: "⚡",
     featured: true,
-    img: "https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=1200&q=80",
+    img: "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=1200&q=80",
     color: "from-orange-500 to-amber-400",
     body: [
       { type: "paragraph", content: "Egy megbízhatatlan villanyszerelő nemcsak pénzébe, de akár az otthona biztonságába is kerülhet. A tűzesetek közel 30%-a elektromos hibára vezethető vissza — ezért különösen fontos, hogy a megfelelő szakembert válassza." },
       { type: "heading", content: "1. Ellenőrizze az engedélyeket" },
       { type: "paragraph", content: "Minden villanyszerelőnek rendelkeznie kell érvényes elektromos kivitelezői engedéllyel (MV-OVIT minősítés vagy azzal egyenértékű). Kérje el a bizonyítványt és ellenőrizze az érvényességét — ezt egy percen belül megteheti a Magyar Villamos Művek honlapján." },
-      { type: "image", src: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=900&q=80", caption: "A szakember mindig mutassa meg az érvényes engedélyeit" },
+      { type: "image", src: "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=900&q=80", caption: "A szakember mindig mutassa meg az érvényes engedélyeit" },
       { type: "heading", content: "2. Kérjen részletes árajánlatot" },
       { type: "paragraph", content: "A megbízható szakember soha nem adja meg az árat fejből, anélkül hogy felmérte volna a feladatot. Egy alapos helyszíni szemle után kapja az ajánlatot, ami tartalmazza az anyagköltséget és a munkadíjat külön-külön." },
       { type: "list", items: [
@@ -69,7 +69,7 @@ const ARTICLES: Article[] = [
       { type: "tip", content: "💡 Profi tipp: Kérjen legalább 3 árajánlatot! Az átlagos ártól jelentősen eltérő (túl olcsó vagy túl drága) ajánlatoknál érdemes alaposabban utánajárni." },
       { type: "heading", content: "3. Nézze meg a referenciákat" },
       { type: "paragraph", content: "A Szakmester.hu profilján minden mesternek megtekinthetők az ügyfél-értékelések és a referenciafotók. Ne hagyja ki ezt a lépést — az elvégzett munkák képei sokat elárulnak a szakmai minőségről." },
-      { type: "image", src: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80", caption: "A referenciafotók segítenek megítélni a szakmai minőséget" },
+      { type: "image", src: "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=900&q=80", caption: "A referenciafotók segítenek megítélni a szakmai minőséget" },
       { type: "heading", content: "4. Biztosítás és felelősség" },
       { type: "paragraph", content: "Minden komolyabb villanyszerelőnek rendelkeznie kell szakmai felelősségbiztosítással. Ha a munka során kár keletkezik (pl. hibás bekötés miatt rövidzárlat), a biztosítás fedezi a helyreállítás költségét. Ennek hiányában Ön viseli a kockázatot." },
     ],
@@ -88,7 +88,7 @@ const ARTICLES: Article[] = [
     body: [
       { type: "paragraph", content: "A csepegő csap kínzó hang, és naponta több liter vizet pazarol el. Sokan azt gondolják, hogy egyszerűen ki kell cserélni a tömítésgumit — de ez csak az esetek felében jelent megoldást." },
       { type: "heading", content: "Mikor nem elég a csapcsere?" },
-      { type: "image", src: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=900&q=80", caption: "A nyomásesés a csövekben rejtőző problémára utal" },
+      { type: "image", src: "https://images.unsplash.com/photo-1585771724684-38269d6639fd?auto=format&fit=crop&w=900&q=80", caption: "A nyomásesés a csövekben rejtőző problémára utal" },
       { type: "list", items: [
         "Csere után is folytatódik a csepegés: a csővezeték sérült vagy korrodeált",
         "Nyomásesés minden csapnál: a fővezeték vagy a nyomáscsökkentő meghibásodott",
@@ -138,7 +138,7 @@ const ARTICLES: Article[] = [
     date: "2024. április 28.",
     emoji: "🧱",
     featured: false,
-    img: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80",
+    img: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1200&q=80",
     color: "from-gray-600 to-slate-500",
     body: [
       { type: "paragraph", content: "A falon megjelenő repedések sokakat megijesztenek — de a valóságban a repedések többsége ártalmatlan zsugorodási, hőtágulási vagy vakolat-öregedési jelenség. A kulcs az, hogy meg tudjuk különböztetni a veszélyeset az ártatlantól." },
@@ -149,7 +149,7 @@ const ARTICLES: Article[] = [
         "Vízszintes repedés közvetlenül a padló felett: alapozási zsugorodás",
         "Szimmetrikus, egyenletes, 1-2 mm-nél kisebb repedések: normál mozgás",
       ]},
-      { type: "image", src: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80", caption: "Az átlós, egyenlőtlen repedések statikai vizsgálatot igényelhetnek" },
+      { type: "image", src: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=900&q=80", caption: "Az átlós, egyenlőtlen repedések statikai vizsgálatot igényelhetnek" },
       { type: "heading", content: "Veszélyes repedések (azonnal hívjon szakembert!)" },
       { type: "list", items: [
         "Átlós, 45 fokos repedések az ablak- és ajtósarkoknál: alapozási süllyedés",
@@ -170,12 +170,12 @@ const ARTICLES: Article[] = [
     date: "2024. április 20.",
     emoji: "🏠",
     featured: false,
-    img: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1200&q=80",
+    img: "https://images.unsplash.com/photo-1544984243-ec57ea16fe25?auto=format&fit=crop&w=1200&q=80",
     color: "from-red-500 to-rose-400",
     body: [
       { type: "paragraph", content: "A tető az otthon legfontosabb védelmi vonala. Egy kis szivárgás heteken belül komoly károkat okozhat a szerkezetben, a szigetelésben és a belső terekben. Mielőtt drága szakembert hívna, ezt a listát érdemes átvenni." },
       { type: "heading", content: "Amit saját maga is ellenőrizhet" },
-      { type: "image", src: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=900&q=80", caption: "A tetőt érdemes évente legalább egyszer szemrevételezni" },
+      { type: "image", src: "https://images.unsplash.com/photo-1544984243-ec57ea16fe25?auto=format&fit=crop&w=900&q=80", caption: "A tetőt érdemes évente legalább egyszer szemrevételezni" },
       { type: "list", items: [
         "Cserepek: törött, hiányzó vagy elmozdult darabok (binokulárissal a kertből is látható)",
         "Gerincek és élek: az ott lévő habarcs megrepedhet, kieshet",
@@ -258,11 +258,11 @@ const ARTICLES: Article[] = [
     date: "2024. február 20.",
     emoji: "⚡",
     featured: false,
-    img: "https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1200&q=80",
+    img: "https://images.unsplash.com/photo-1545127398-14699f92334b?auto=format&fit=crop&w=1200&q=80",
     color: "from-orange-500 to-amber-400",
     body: [
       { type: "paragraph", content: "A megfelelő fűtési stratégia akár 20-30%-kal csökkentheti a téli energiaszámlát — és ez komoly összeget jelent a mai árak mellett. Íme a 10 leghatékonyabb tipp." },
-      { type: "image", src: "https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=900&q=80", caption: "Okos termosztáttal automatikusan szabályozható a hőmérséklet" },
+      { type: "image", src: "https://images.unsplash.com/photo-1545127398-14699f92334b?auto=format&fit=crop&w=900&q=80", caption: "Okos termosztáttal automatikusan szabályozható a hőmérséklet" },
       { type: "list", items: [
         "Termosztát beállítása: nappal 20°C, éjjel 17-18°C (minden fok ~6% megtakarítás)",
         "Radiátor mögé reflektor fólia: visszaveri a hőt a szoba felé",
@@ -317,11 +317,11 @@ const ARTICLES: Article[] = [
     date: "2025. március 4.",
     emoji: "🎬",
     featured: true,
-    img: "https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=1200&q=80",
+    img: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1200&q=80",
     color: "from-blue-600 to-sky-400",
     body: [
       { type: "paragraph", content: "A megbízók 73%-a megnéz legalább egy videót, mielőtt szakembert hív — derül ki a Szakmester.hu saját felméréséből. Ha nincs videód a profilodon, versenytársaid előnyt élveznek. A jó hír: nem kell kamera, stáb vagy drága szoftver." },
-      { type: "image", src: "https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=900&q=80", caption: "Egy telefon és a megfelelő technika elég a profi videóhoz" },
+      { type: "image", src: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=900&q=80", caption: "Egy telefon és a megfelelő technika elég a profi videóhoz" },
       { type: "heading", content: "1. A helyszín és a fény" },
       { type: "paragraph", content: "A fény a legfontosabb tényező. A legjobb megoldás: forduljon szembe egy ablakkal természetes fényben. Kerülje a háttérvilágítást (ahol az ablak mögötte van) — ekkor a arca sötét lesz. Belső felvételekhez egy 2-3000 Ft-os körfény drasztikusan javítja a minőséget." },
       { type: "heading", content: "2. Az első 10 másodperc — a legfontosabb" },
@@ -344,11 +344,11 @@ const ARTICLES: Article[] = [
     date: "2025. február 18.",
     emoji: "🎬",
     featured: false,
-    img: "https://images.unsplash.com/photo-1611162616475-46b635cb6868?auto=format&fit=crop&w=1200&q=80",
+    img: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=1200&q=80",
     color: "from-blue-700 to-indigo-500",
     body: [
       { type: "paragraph", content: "A TikTok és az Instagram Reels forradalmasította az online marketing szabályait — még a szakmunkák piacán is. Az elemzések alapján a 15–45 másodperces videók 3,4-szer több profilmegtekintést generálnak, mint a 3 percnél hosszabb bemutatkozók." },
-      { type: "image", src: "https://images.unsplash.com/photo-1611162616475-46b635cb6868?auto=format&fit=crop&w=900&q=80", caption: "A rövid videóformátumok dominálják a közösségi médiát" },
+      { type: "image", src: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=900&q=80", caption: "A rövid videóformátumok dominálják a közösségi médiát" },
       { type: "heading", content: "Mikor válassza a rövid formátumot?" },
       { type: "list", items: [
         "Before-after: a munka előtt és utána — 30 másodperc tökéletes",
@@ -524,6 +524,24 @@ export function TippekTrukkok() {
   const [search, setSearch] = useState("");
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const [selectedArticle, setSelectedArticle] = useState<Article | null>(null);
+
+  // Dinamikus SEO cikkenként
+  useEffect(() => {
+    const baseTitle = "Tippek & Trükkök – Szakmester.hu";
+    const baseDesc = "Hasznos tippek és trükkök villanyszereléshez, festéshez, vízszereléshez és még 9 szakmához. Ingyenes cikkek szakértőktől.";
+    if (selectedArticle) {
+      document.title = `${selectedArticle.title} – Szakmester.hu`;
+      document.querySelector('meta[name="description"]')?.setAttribute("content", selectedArticle.excerpt);
+      document.querySelector('meta[property="og:title"]')?.setAttribute("content", `${selectedArticle.title} – Szakmester.hu`);
+      document.querySelector('meta[property="og:description"]')?.setAttribute("content", selectedArticle.excerpt);
+      document.querySelector('meta[property="og:image"]')?.setAttribute("content", selectedArticle.img);
+    } else {
+      document.title = baseTitle;
+      document.querySelector('meta[name="description"]')?.setAttribute("content", baseDesc);
+      document.querySelector('meta[property="og:title"]')?.setAttribute("content", baseTitle);
+      document.querySelector('meta[property="og:description"]')?.setAttribute("content", baseDesc);
+    }
+  }, [selectedArticle]);
 
   const filtered = ARTICLES.filter((a) => {
     const matchSearch =
