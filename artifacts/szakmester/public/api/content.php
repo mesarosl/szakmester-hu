@@ -13,8 +13,8 @@ $configFile = __DIR__ . '/../admin-data/site-config.json';
 $defaults = [
     'phone'           => '+36 30 654 7123',
     'phone_href'      => 'tel:+36306547123',
-    'email'           => 'info@szakmester.hu',
-    'insurance_email' => 'info@szakmester.hu',
+    'email'           => 'amesarosl@gmail.com',
+    'insurance_email' => 'amesarosl@gmail.com',
     'address'         => '1111 Budapest, Szakmester utca 1.',
     'sliders'         => [
         [

@@ -23,7 +23,7 @@ $data = json_decode($raw, true);
 if (!is_array($data)) $data = [];
 
 $type = isset($_GET['type']) ? trim($_GET['type']) : '';
-$to   = 'info@szakmester.hu';
+$to   = 'amesarosl@gmail.com';
 $from = 'noreply@szakmester.hu';
 $headers = implode("\r\n", [
     "From: szakmester.hu <$from>",
