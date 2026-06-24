@@ -51,6 +51,17 @@
     <meta name="theme-color" content="#0f1f4a" />
     <meta name="msapplication-TileColor" content="#0f1f4a" />
 
+    <!-- Google tag (gtag.js) — Google Ads + Analytics -->
+    <!-- ⚠️ Cseréld ki: G-XXXXXXXXXX = Analytics mérési azonosító, AW-XXXXXXXXXX = Google Ads konverzió ID -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX');   // Google Analytics 4
+      gtag('config', 'AW-XXXXXXXXXX');  // Google Ads
+    </script>
+
     <!-- Preconnect -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

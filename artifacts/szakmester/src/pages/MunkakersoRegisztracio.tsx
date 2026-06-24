@@ -394,6 +394,9 @@ export function MunkakersoRegisztracio() {
         throw new Error(data.error ?? "Regisztráció sikertelen");
       }
       setSuccess(true);
+      // Google Ads konverzió: munkakereső regisztráció
+      (window as any).gtag?.('event', 'conversion', { send_to: 'AW-XXXXXXXXXX/munkas_reg' });
+      (window as any).gtag?.('event', 'sign_up', { method: 'munkas' });
     } catch (e) {
       setError(e instanceof Error ? e.message : "Hiba történt");
     } finally {

@@ -228,6 +228,9 @@ export function MegrendeloRegisztracio() {
         throw new Error(data.error ?? "Regisztráció sikertelen");
       }
       setSuccess(true);
+      // Google Ads konverzió: megrendelő regisztráció
+      (window as any).gtag?.('event', 'conversion', { send_to: 'AW-XXXXXXXXXX/megrendelo_reg' });
+      (window as any).gtag?.('event', 'sign_up', { method: 'megrendelo' });
     } catch (e) {
       setError(e instanceof Error ? e.message : "Hiba történt");
     } finally {

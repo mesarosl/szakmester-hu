@@ -263,6 +263,9 @@ export function MesterRegisztracio() {
         throw new Error(data.error ?? "Regisztráció sikertelen");
       }
       setSuccess(true);
+      // Google Ads konverzió: mester regisztráció
+      (window as any).gtag?.('event', 'conversion', { send_to: 'AW-XXXXXXXXXX/mester_reg' });
+      (window as any).gtag?.('event', 'sign_up', { method: 'mester' });
     } catch (e) {
       setError(e instanceof Error ? e.message : "Hiba történt");
     } finally {
