@@ -441,7 +441,15 @@ if ($tab === 'content' && isAdmin()) {
             $siteConfig['insurance_email'] = trim($_POST['insurance_email'] ?? '');
             $siteConfig['address']         = trim($_POST['address'] ?? '');
             writeJson(SITECONFIG_FILE, $siteConfig);
-            $msg = 'Kapcsolati adatok mentve. Deploy után érvényes a statikus oldalon.';
+            // Azonnali hatás: frissítjük a publikus site-settings.json-t is
+            $curSettings = readJson(SETTINGS_FILE);
+            writeJson(DATA_DIR . 'site-settings.json', array_merge($siteConfig, [
+                'facebook' => $curSettings['facebook'] ?? '',
+                'instagram'=> $curSettings['instagram']?? '',
+                'tiktok'   => $curSettings['tiktok']   ?? '',
+                'youtube'  => $curSettings['youtube']  ?? '',
+            ]));
+            $msg = 'Kapcsolati adatok mentve és azonnal érvényes a weboldalon!';
         }
         if (isset($_POST['save_sliders'])) {
             $slides = [];
@@ -469,7 +477,14 @@ if ($tab === 'content' && isAdmin()) {
             if (!empty($slides)) {
                 $siteConfig['sliders'] = $slides;
                 writeJson(SITECONFIG_FILE, $siteConfig);
-                $msg = 'Sliderek mentve. Deploy után érvényes a statikus oldalon.';
+                $curSettings2 = readJson(SETTINGS_FILE);
+                writeJson(DATA_DIR . 'site-settings.json', array_merge($siteConfig, [
+                    'facebook' => $curSettings2['facebook'] ?? '',
+                    'instagram'=> $curSettings2['instagram']?? '',
+                    'tiktok'   => $curSettings2['tiktok']   ?? '',
+                    'youtube'  => $curSettings2['youtube']  ?? '',
+                ]));
+                $msg = 'Sliderek mentve és azonnal érvényes!';
             }
         }
         if (isset($_POST['add_slide'])) {
@@ -668,7 +683,23 @@ if ($tab === 'settings' && isAdmin()) {
             'footer_note'   => trim($_POST['footer_note'] ?? ''),
         ];
         writeJson(SETTINGS_FILE, $settings);
-        $msg = 'Beállítások mentve.';
+        // Azonnali hatás a weboldalon: data/site-settings.json-ba is írunk
+        $publicSettingsFile = DATA_DIR . 'site-settings.json';
+        // Betöltjük az aktuális site-config.json-t (phone, email, sliders stb.) és merge-eljük
+        $currentSiteConfig = readJson(SITECONFIG_FILE);
+        $publicSettings = [
+            'phone'           => $currentSiteConfig['phone']           ?? '+36 30 654 7123',
+            'email'           => $currentSiteConfig['email']           ?? 'info@szakmester.hu',
+            'insurance_email' => $currentSiteConfig['insurance_email'] ?? 'info@szakmester.hu',
+            'address'         => $currentSiteConfig['address']         ?? '',
+            'facebook'        => $settings['facebook'],
+            'instagram'       => $settings['instagram'],
+            'tiktok'          => $settings['tiktok'],
+            'youtube'         => $settings['youtube'],
+            'sliders'         => $currentSiteConfig['sliders']         ?? [],
+        ];
+        writeJson($publicSettingsFile, $publicSettings);
+        $msg = 'Beállítások mentve — a social linkek azonnal megjelennek a weboldalon!';
     }
 }
 

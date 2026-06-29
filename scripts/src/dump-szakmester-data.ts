@@ -38,6 +38,20 @@ async function fetchApproved(type: "masters" | "workers"): Promise<unknown[]> {
   }
 }
 
+/** Loopia site-settings.json letöltése (social linkek, kapcsolati adatok) */
+async function fetchSiteSettings(): Promise<Record<string, unknown> | null> {
+  const url = `https://www.szakmester.hu/data/site-settings.json`;
+  try {
+    const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
+    if (!res.ok) return null;
+    const data = await res.json() as unknown;
+    return data && typeof data === "object" ? data as Record<string, unknown> : null;
+  } catch {
+    console.log(`  ⚠️  site-settings.json lekérés sikertelen (offline?), kihagyva.`);
+    return null;
+  }
+}
+
 async function main() {
   const client = new Client({ connectionString: process.env.DATABASE_URL });
   await client.connect();
@@ -284,6 +298,15 @@ async function main() {
     exportedAt: new Date().toISOString(),
   };
   save("stats.json", stats);
+
+  // ── 6. Site beállítások megőrzése (social linkek stb.) ────────────────
+  const siteSettings = await fetchSiteSettings();
+  if (siteSettings) {
+    save("site-settings.json", siteSettings);
+    console.log(`  ✅ site-settings.json — megőrizve`);
+  } else {
+    console.log(`  ℹ️  site-settings.json — nem elérhető, kihagyva`);
+  }
 
   await client.end();
 

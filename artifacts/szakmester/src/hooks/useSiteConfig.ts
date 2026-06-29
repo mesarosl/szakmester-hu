@@ -17,6 +17,10 @@ export interface SiteConfig {
   email: string;
   insuranceEmail: string;
   address: string;
+  facebook: string;
+  instagram: string;
+  tiktok: string;
+  youtube: string;
   sliders: SlideConfig[];
 }
 
@@ -26,6 +30,10 @@ const DEFAULT_CONFIG: SiteConfig = {
   email: "info@szakmester.hu",
   insuranceEmail: "info@szakmester.hu",
   address: "1111 Budapest, Szakmester utca 1.",
+  facebook: "",
+  instagram: "",
+  tiktok: "",
+  youtube: "",
   sliders: [
     {
       image: "hero-1.png",
@@ -60,6 +68,41 @@ const DEFAULT_CONFIG: SiteConfig = {
   ],
 };
 
+function buildPhoneHref(phone: string): string {
+  const digits = phone.replace(/\D/g, "");
+  return digits ? `tel:+${digits}` : "tel:+36306547123";
+}
+
+let _cache: SiteConfig | null = null;
+
 export function useSiteConfig(): SiteConfig {
-  return DEFAULT_CONFIG;
+  const [config, setConfig] = useState<SiteConfig>(_cache ?? DEFAULT_CONFIG);
+
+  useEffect(() => {
+    if (_cache) return;
+    fetch("/data/site-settings.json", { cache: "no-cache" })
+      .then((r) => r.ok ? r.json() as Promise<Record<string, unknown>> : Promise.reject())
+      .then((data) => {
+        const merged: SiteConfig = {
+          ...DEFAULT_CONFIG,
+          phone:         (data.phone as string)          || DEFAULT_CONFIG.phone,
+          phoneHref:     buildPhoneHref((data.phone as string) || DEFAULT_CONFIG.phone),
+          email:         (data.email as string)          || DEFAULT_CONFIG.email,
+          insuranceEmail:(data.insurance_email as string)|| DEFAULT_CONFIG.insuranceEmail,
+          address:       (data.address as string)        || DEFAULT_CONFIG.address,
+          facebook:      (data.facebook as string)       || "",
+          instagram:     (data.instagram as string)      || "",
+          tiktok:        (data.tiktok as string)         || "",
+          youtube:       (data.youtube as string)        || "",
+          sliders: Array.isArray(data.sliders) && (data.sliders as unknown[]).length > 0
+            ? (data.sliders as SlideConfig[])
+            : DEFAULT_CONFIG.sliders,
+        };
+        _cache = merged;
+        setConfig(merged);
+      })
+      .catch(() => {});
+  }, []);
+
+  return config;
 }

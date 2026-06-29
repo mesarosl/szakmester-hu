@@ -69,18 +69,46 @@ export function Navbar() {
           {/* RIGHT: Social + Phone + Login */}
           <div className="flex items-center gap-3 shrink-0">
             <div className="hidden md:flex items-center gap-2 text-white/70">
-              <a href="#" aria-label="Facebook" className="hover:text-white transition-colors p-1">
-                <SiFacebook className="w-4 h-4" />
-              </a>
-              <a href="#" aria-label="TikTok" className="hover:text-white transition-colors p-1">
-                <SiTiktok className="w-4 h-4" />
-              </a>
-              <a href="#" aria-label="YouTube" className="hover:text-white transition-colors p-1">
-                <SiYoutube className="w-4 h-4" />
-              </a>
-              <a href="#" aria-label="Instagram" className="hover:text-white transition-colors p-1">
-                <SiInstagram className="w-4 h-4" />
-              </a>
+              {siteConfig.facebook && (
+                <a href={siteConfig.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="hover:text-white transition-colors p-1">
+                  <SiFacebook className="w-4 h-4" />
+                </a>
+              )}
+              {!siteConfig.facebook && (
+                <a href="#" aria-label="Facebook" className="hover:text-white transition-colors p-1 opacity-40 pointer-events-none">
+                  <SiFacebook className="w-4 h-4" />
+                </a>
+              )}
+              {siteConfig.tiktok && (
+                <a href={siteConfig.tiktok} target="_blank" rel="noopener noreferrer" aria-label="TikTok" className="hover:text-white transition-colors p-1">
+                  <SiTiktok className="w-4 h-4" />
+                </a>
+              )}
+              {!siteConfig.tiktok && (
+                <a href="#" aria-label="TikTok" className="hover:text-white transition-colors p-1 opacity-40 pointer-events-none">
+                  <SiTiktok className="w-4 h-4" />
+                </a>
+              )}
+              {siteConfig.youtube && (
+                <a href={siteConfig.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube" className="hover:text-white transition-colors p-1">
+                  <SiYoutube className="w-4 h-4" />
+                </a>
+              )}
+              {!siteConfig.youtube && (
+                <a href="#" aria-label="YouTube" className="hover:text-white transition-colors p-1 opacity-40 pointer-events-none">
+                  <SiYoutube className="w-4 h-4" />
+                </a>
+              )}
+              {siteConfig.instagram && (
+                <a href={siteConfig.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="hover:text-white transition-colors p-1">
+                  <SiInstagram className="w-4 h-4" />
+                </a>
+              )}
+              {!siteConfig.instagram && (
+                <a href="#" aria-label="Instagram" className="hover:text-white transition-colors p-1 opacity-40 pointer-events-none">
+                  <SiInstagram className="w-4 h-4" />
+                </a>
+              )}
             </div>
             <a
               href={siteConfig.phoneHref}
