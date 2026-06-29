@@ -1230,7 +1230,13 @@ elseif ($tab === 'jobs'):
         ?>
         <tr>
           <td class="text-muted small"><?= $j['id'] ?></td>
-          <td class="fw-bold" style="max-width:200px"><?= h($j['title']) ?><br><small class="text-muted"><?= mb_substr(h($j['description']),0,60) ?>…</small></td>
+          <td class="fw-bold" style="max-width:220px">
+            <a href="javascript:void(0)" class="text-decoration-none job-preview-link"
+               style="color:var(--navy)"
+               onclick="openJobPreview(<?= h(json_encode($j, JSON_UNESCAPED_UNICODE)) ?>)"
+            ><?= h($j['title']) ?></a>
+            <br><small class="text-muted"><?= mb_substr(h($j['description']),0,60) ?>…</small>
+          </td>
           <td><span class="bc bc-cat"><?= h($j['category']) ?></span></td>
           <td><?= h($j['city']) ?></td>
           <td><?= h($j['posterName']??'') ?><br><small class="text-muted"><?= h($j['phone']??'') ?></small></td>
@@ -1303,6 +1309,50 @@ elseif ($tab === 'jobs'):
         <button type="button" class="btn btn-outline-secondary px-4" onclick="closeModals()">Mégse</button>
       </div>
     </form>
+  </div>
+</div>
+
+<!-- Hirdetés előnézet modal -->
+<div class="approve-modal" id="jobPreviewModal" style="align-items:flex-start;padding:2rem 1rem;overflow-y:auto">
+  <div id="jobPreviewBox" style="background:#fff;border-radius:1.25rem;max-width:780px;width:100%;box-shadow:0 8px 48px rgba(0,0,0,.22);overflow:hidden;position:relative">
+    <!-- Fejléc (navy, mint a weboldalon) -->
+    <div id="jpHeader" style="background:#0f1f4a;color:#fff;padding:2rem 2rem 1.5rem">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem">
+        <div style="flex:1">
+          <span id="jpCategory" style="display:inline-block;background:rgba(255,255,255,.18);color:#fff;font-size:.78rem;font-weight:700;border-radius:20px;padding:.25rem .75rem;margin-bottom:.75rem"></span>
+          <h2 id="jpTitle" style="font-size:1.6rem;font-weight:900;margin:0 0 1rem"></h2>
+          <div style="display:flex;flex-wrap:wrap;gap:1.25rem;font-size:.88rem;color:rgba(255,255,255,.8)">
+            <span id="jpLocation" style="display:flex;align-items:center;gap:.4rem">📍 <span></span></span>
+            <span id="jpDeadline"  style="display:flex;align-items:center;gap:.4rem;color:#fbbf24">🕐 <span></span></span>
+            <span id="jpStart"     style="display:flex;align-items:center;gap:.4rem">📅 <span></span></span>
+          </div>
+        </div>
+        <button onclick="closeJobPreview()" style="background:rgba(255,255,255,.15);border:none;color:#fff;border-radius:50%;width:2.2rem;height:2.2rem;font-size:1.2rem;cursor:pointer;flex-shrink:0;line-height:1">✕</button>
+      </div>
+    </div>
+    <!-- Tartalom -->
+    <div style="padding:1.75rem 2rem">
+      <div style="display:grid;grid-template-columns:1fr;gap:1.5rem">
+        <!-- Bal: leírás + képek -->
+        <div id="jpLeft">
+          <h3 style="font-size:1.1rem;font-weight:800;color:#0f1f4a;margin:0 0 .75rem">Munka leírása</h3>
+          <p id="jpDescription" style="white-space:pre-wrap;color:#4b5563;line-height:1.7;margin:0"></p>
+          <div id="jpImagesWrap" style="margin-top:1.25rem;display:none">
+            <h4 style="font-size:.95rem;font-weight:700;color:#0f1f4a;margin:0 0 .6rem">📷 Csatolt képek</h4>
+            <div id="jpImages" style="display:flex;gap:.75rem;flex-wrap:wrap"></div>
+          </div>
+        </div>
+        <!-- Jobb: megrendelő adatai -->
+        <div>
+          <div style="background:#f1f5f9;border-radius:.875rem;padding:1.25rem;border:1px solid #e2e8f0">
+            <h3 style="font-size:1rem;font-weight:800;color:#0f1f4a;margin:0 0 1rem">Megrendelő adatai</h3>
+            <div id="jpContact" style="display:flex;flex-direction:column;gap:.75rem"></div>
+          </div>
+        </div>
+      </div>
+      <!-- Akció gombok -->
+      <div id="jpActions" style="margin-top:1.5rem;display:flex;gap:.6rem;flex-wrap:wrap;border-top:1px solid #e5e7eb;padding-top:1.25rem"></div>
+    </div>
   </div>
 </div>
 <?php endif; ?>
@@ -1759,8 +1809,116 @@ function copyFname(btn, fname) {
   });
 }
 document.querySelectorAll('.approve-modal').forEach(m => {
-  m.addEventListener('click', e => { if (e.target === m) closeModals(); });
+  m.addEventListener('click', e => {
+    if (e.target === m) { closeModals(); closeJobPreview(); }
+  });
 });
+
+// ── Hirdetés előnézet modal ────────────────────────────────
+function openJobPreview(job) {
+  const modal = document.getElementById('jobPreviewModal');
+  if (!modal) return;
+
+  // Fejléc
+  document.getElementById('jpTitle').textContent    = job.title    || '(cím nélkül)';
+  document.getElementById('jpCategory').textContent = job.category || '';
+
+  // Helyszín
+  const loc = [job.city, job.county ? job.county + ' megye' : ''].filter(Boolean).join(', ');
+  document.getElementById('jpLocation').querySelector('span').textContent = loc || '—';
+
+  // Határidő
+  const dl = job.deadline ? new Date(job.deadline).toLocaleDateString('hu-HU') : null;
+  const dlEl = document.getElementById('jpDeadline');
+  dlEl.style.display = dl ? 'flex' : 'none';
+  dlEl.querySelector('span').textContent = dl ? 'Határidő: ' + dl : '';
+
+  // Kezdés
+  const st = job.startDate ? new Date(job.startDate).toLocaleDateString('hu-HU') : null;
+  const stEl = document.getElementById('jpStart');
+  stEl.style.display = st ? 'flex' : 'none';
+  stEl.querySelector('span').textContent = st ? 'Kezdés: ' + st : '';
+
+  // Leírás
+  document.getElementById('jpDescription').textContent = job.description || '';
+
+  // Képek
+  const imgs = Array.isArray(job.images) ? job.images.filter(Boolean) : [];
+  const imgWrap = document.getElementById('jpImagesWrap');
+  const imgBox  = document.getElementById('jpImages');
+  imgBox.innerHTML = '';
+  if (imgs.length) {
+    imgs.forEach(src => {
+      const img = document.createElement('img');
+      img.src    = src;
+      img.alt    = job.title;
+      img.style.cssText = 'height:140px;border-radius:10px;object-fit:cover;border:1px solid #e2e8f0;cursor:pointer';
+      img.onclick = () => window.open(src, '_blank');
+      img.onerror = () => img.style.display = 'none';
+      imgBox.appendChild(img);
+    });
+    imgWrap.style.display = 'block';
+  } else {
+    imgWrap.style.display = 'none';
+  }
+
+  // Megrendelő adatai
+  const contact = document.getElementById('jpContact');
+  contact.innerHTML = '';
+  const row = (icon, html) => `<div style="display:flex;align-items:center;gap:.75rem">
+    <div style="background:#fff;padding:.45rem;border-radius:50%;border:1px solid #e2e8f0;width:2.1rem;height:2.1rem;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0">${icon}</div>
+    <div>${html}</div></div>`;
+  if (job.posterName) contact.innerHTML += row('👤', `<span style="font-weight:600">${esc(job.posterName)}</span>`);
+  if (job.phone)      contact.innerHTML += row('📞', `<a href="tel:${esc(job.phone)}" style="font-weight:700;color:#1e3a8a">${esc(job.phone)}</a>`);
+  if (job.email)      contact.innerHTML += row('✉️', `<a href="mailto:${esc(job.email)}" style="color:#1e3a8a;word-break:break-all">${esc(job.email)}</a>`);
+  if (job.whatsappPhone) contact.innerHTML += row('💬', `<a href="https://wa.me/${job.whatsappPhone.replace(/\D/g,'')}" target="_blank" style="color:#25d366;font-weight:700">${esc(job.whatsappPhone)} (WhatsApp)</a>`);
+  if (job.viberPhone) contact.innerHTML += row('📳', `<span style="color:#7360f2;font-weight:700">${esc(job.viberPhone)} (Viber)</span>`);
+
+  // Akciógombok (admin: jóváhagy / elutasít a meglévő modalokkal)
+  const actions = document.getElementById('jpActions');
+  actions.innerHTML = '';
+  const isPending  = !job.approved && !job.rejected;
+  const isApproved = !!job.approved;
+  const isRejected = !!job.rejected;
+  if (isPending || isRejected) {
+    const btnA = document.createElement('button');
+    btnA.className = 'btn btn-success';
+    btnA.textContent = '✅ Jóváhagyás';
+    btnA.onclick = () => { closeJobPreview(); openApprove(job.id, job.title); };
+    actions.appendChild(btnA);
+  }
+  if (isPending || isApproved) {
+    const btnR = document.createElement('button');
+    btnR.className = 'btn btn-danger';
+    btnR.textContent = '❌ Elutasítás';
+    btnR.onclick = () => { closeJobPreview(); openReject(job.id, job.title); };
+    actions.appendChild(btnR);
+  }
+  const btnEdit = document.createElement('a');
+  btnEdit.href = '?tab=jobs&action=edit&id=' + job.id;
+  btnEdit.className = 'btn btn-outline-primary';
+  btnEdit.textContent = '✏️ Szerkesztés';
+  actions.appendChild(btnEdit);
+  const btnClose = document.createElement('button');
+  btnClose.className = 'btn btn-outline-secondary ms-auto';
+  btnClose.textContent = '✕ Bezárás';
+  btnClose.onclick = closeJobPreview;
+  actions.appendChild(btnClose);
+
+  modal.classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeJobPreview() {
+  const modal = document.getElementById('jobPreviewModal');
+  if (modal) modal.classList.remove('show');
+  document.body.style.overflow = '';
+}
+
+function esc(s) {
+  if (!s) return '';
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
 
 // Egyedi napok a duration selectionben
 document.querySelectorAll('input[name="duration"]').forEach(r => {
