@@ -1,8 +1,9 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "wouter";
 import { useSeo } from "@/hooks/useSeo";
 import { User, Building2, Phone, Mail, MapPin, Lock, ChevronRight, Check, CreditCard, FileText, ChevronDown, Star, Eye, Clock } from "lucide-react";
 import { MESTER_CATEGORY_GROUPS as CATEGORIES } from "@/lib/categories";
+import { searchSettlements } from "@/lib/hu-settlements";
 
 const COUNTIES = [
   "Budapest","Baranya","Bács-Kiskun","Békés","Borsod-Abaúj-Zemplén",
@@ -26,6 +27,42 @@ interface Step2Data {
   facebook: string; instagram: string; tiktok: string; youtube: string;
   workingHoursWeekday: string; workingHoursWeekend: string;
   suggestedCategory: string;
+}
+
+/* ─── CityAutocomplete ─── */
+function CityAutocomplete({ value, onChange, className }: { value: string; onChange: (v: string) => void; className?: string }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const results = searchSettlements(value, 8);
+  useEffect(() => {
+    const h = (e: MouseEvent) => { if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false); };
+    document.addEventListener("mousedown", h);
+    return () => document.removeEventListener("mousedown", h);
+  }, []);
+  return (
+    <div ref={ref} className="relative">
+      <input
+        value={value}
+        onChange={(e) => { onChange(e.target.value); setOpen(true); }}
+        onFocus={() => setOpen(true)}
+        placeholder="pl. Budapest, Debrecen, Sopron..."
+        className={className ?? "w-full rounded-xl border-2 border-gray-200 focus:border-[#f97316] px-4 py-3 text-sm outline-none transition-colors"}
+      />
+      {open && results.length > 0 && (
+        <ul className="absolute z-50 top-full mt-1 left-0 right-0 bg-white border border-gray-200 rounded-xl shadow-xl overflow-hidden max-h-56 overflow-y-auto">
+          {results.map((s) => (
+            <li key={s.zip + s.label}>
+              <button type="button" onClick={() => { onChange(s.label.startsWith("Budapest") ? "Budapest" : s.label); setOpen(false); }}
+                className="w-full text-left px-4 py-2.5 hover:bg-orange-50 text-sm flex items-center justify-between gap-2">
+                <span className="font-medium text-gray-800">{s.label}</span>
+                <span className="text-xs text-gray-400">{s.zip} · {s.county}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
 }
 
 /* ─── AnimatedContent ─── */
@@ -492,7 +529,7 @@ function Step1Form({ data, onChange }: { data: Step1Data; onChange: (d: Step1Dat
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <Field label="Telefonszám *" icon={Phone}><TextInput value={data.phone} onChange={(v) => set("phone", v)} placeholder="+36 30 123 4567" type="tel" /></Field>
           <Field label="Irányítószám *" icon={MapPin}><TextInput value={data.zipCode} onChange={(v) => set("zipCode", v)} placeholder="1234" /></Field>
-          <Field label="Település *" icon={MapPin}><TextInput value={data.city} onChange={(v) => set("city", v)} placeholder="Budapest" /></Field>
+          <Field label="Település *" icon={MapPin}><CityAutocomplete value={data.city} onChange={(v) => set("city", v)} /></Field>
           <Field label="Megye *" icon={MapPin}>
             <select value={data.county} onChange={(e) => set("county", e.target.value)} className="w-full rounded-xl border-2 border-gray-200 focus:border-[#f97316] px-4 py-3 text-sm outline-none transition-colors">
               <option value="">Válassz megyét...</option>

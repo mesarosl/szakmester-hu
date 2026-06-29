@@ -1,8 +1,9 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link } from "wouter";
 import { useSeo } from "@/hooks/useSeo";
 import { Check, ChevronRight, ChevronLeft, Shield, Eye, EyeOff, Briefcase, MapPin, Mail, Lock, Phone, ChevronDown } from "lucide-react";
 import { MUNKAS_CATEGORIES as CATEGORIES } from "@/lib/categories";
+import { searchSettlements } from "@/lib/hu-settlements";
 
 /* ─────────────────────────────────────────── data ─── */
 
@@ -57,6 +58,42 @@ function StepBar({ step, total }: { step: number; total: number }) {
         />
       ))}
       <span className="text-white/50 text-xs shrink-0 ml-1">{step + 1}/{total}</span>
+    </div>
+  );
+}
+
+/* ─── CityAutocomplete ─── */
+function CityAutocomplete({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const results = searchSettlements(value, 8);
+  useEffect(() => {
+    const h = (e: MouseEvent) => { if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false); };
+    document.addEventListener("mousedown", h);
+    return () => document.removeEventListener("mousedown", h);
+  }, []);
+  return (
+    <div ref={ref} className="relative">
+      <input
+        value={value}
+        onChange={(e) => { onChange(e.target.value); setOpen(true); }}
+        onFocus={() => setOpen(true)}
+        placeholder="pl. Budapest, Debrecen..."
+        className="w-full rounded-xl border-2 border-gray-200 focus:border-emerald-600 px-3 py-3 text-sm outline-none transition-colors"
+      />
+      {open && results.length > 0 && (
+        <ul className="absolute z-50 top-full mt-1 left-0 right-0 bg-white border border-gray-200 rounded-xl shadow-xl overflow-hidden max-h-56 overflow-y-auto">
+          {results.map((s) => (
+            <li key={s.zip + s.label}>
+              <button type="button" onClick={() => { onChange(s.label.startsWith("Budapest") ? "Budapest" : s.label); setOpen(false); }}
+                className="w-full text-left px-4 py-2.5 hover:bg-emerald-50 text-sm flex items-center justify-between gap-2">
+                <span className="font-medium text-gray-800">{s.label}</span>
+                <span className="text-xs text-gray-400">{s.zip} · {s.county}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }
@@ -744,12 +781,7 @@ export function MunkakersoRegisztracio() {
                       <label className="block text-xs font-bold text-gray-700 mb-1 flex items-center gap-1.5">
                         Város <span className="text-red-500">*</span>
                       </label>
-                      <input
-                        value={form.city}
-                        onChange={(e) => setF("city", e.target.value)}
-                        placeholder="Budapest"
-                        className="w-full rounded-xl border-2 border-gray-200 focus:border-emerald-600 px-3 py-3 text-sm outline-none transition-colors"
-                      />
+                      <CityAutocomplete value={form.city} onChange={(v) => setF("city", v)} />
                       <p className="text-[10px] text-gray-400 mt-0.5">👁️ Megjelenik a profilodon</p>
                     </div>
                   </div>
