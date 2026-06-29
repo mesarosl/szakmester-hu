@@ -4,10 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
 
-    <!-- Primary SEO -->
-    <title>SZAKMESTER.HU – Magyarország #1 szakember keresője</title>
-    <meta name="description" content="Szakmester.hu – Keresse és fogadja meg Magyarország legjobb szakembereit. Villanyszerelő, vízszerelő, festő, kőműves és 12+ szakma egyetlen helyen. Gyors, megbízható, ingyenes keresés." />
-    <meta name="keywords" content="szakember keresés, villanyszerelő, vízszerelő, festő, kőműves, ács, burkoló, gázszerelő, Magyarország, szakmester, mester kereső, helyi szakember, felújítás" />
+    <!-- Primary SEO — PHP felülírja oldalanként -->
+    <title>__SZ_TITLE__</title>
+    <meta name="description" content="__SZ_DESC__" />
+    <meta name="keywords" content="__SZ_KW__" />
     <meta name="author" content="Szakmester.hu" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="googlebot" content="index, follow" />
@@ -16,7 +16,7 @@
     <meta name="rating" content="general" />
 
     <!-- Canonical -->
-    <link rel="canonical" href="https://www.szakmester.hu/" />
+    <link rel="canonical" href="__SZ_CANON__" />
 
     <!-- Geo -->
     <meta name="geo.region" content="HU" />
@@ -26,10 +26,10 @@
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://www.szakmester.hu/" />
+    <meta property="og:url" content="__SZ_CANON__" />
     <meta property="og:site_name" content="Szakmester.hu" />
-    <meta property="og:title" content="SZAKMESTER.HU – Magyarország #1 szakember keresője" />
-    <meta property="og:description" content="Keresse és fogadja meg Magyarország legjobb szakembereit. Villanyszerelő, vízszerelő, festő, kőműves és 12+ szakma egyetlen helyen." />
+    <meta property="og:title" content="__SZ_TITLE__" />
+    <meta property="og:description" content="__SZ_DESC__" />
     <meta property="og:image" content="https://www.szakmester.hu/opengraph.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -40,8 +40,8 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@szakmesterhu" />
     <meta name="twitter:creator" content="@szakmesterhu" />
-    <meta name="twitter:title" content="SZAKMESTER.HU – Magyarország #1 szakember keresője" />
-    <meta name="twitter:description" content="Keresse és fogadja meg Magyarország legjobb szakembereit. 12+ szakma, azonnali kapcsolatfelvétel." />
+    <meta name="twitter:title" content="__SZ_TITLE__" />
+    <meta name="twitter:description" content="__SZ_DESC__" />
     <meta name="twitter:image" content="https://www.szakmester.hu/opengraph.jpg" />
 
     <!-- Favicons -->
@@ -62,10 +62,18 @@
       "@context": "https://schema.org",
       "@type": "WebSite",
       "name": "Szakmester.hu",
-      "alternateName": "SZAKMESTER.HU",
+      "alternateName": ["SZAKMESTER.HU", "Jó Mesterek Portálja", "Szakember Kereső Magyarország"],
       "url": "https://www.szakmester.hu",
-      "description": "Magyarország vezető szakember-kereső portálja. Villanyszerelőtől a kőművestig, minden szakma egy helyen.",
-      "inLanguage": "hu-HU"
+      "description": "Magyarország #1 mesterember-kereső portálja. Villanyszerelőtől a kőművestig, minden szakma egy helyen.",
+      "inLanguage": "hu-HU",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://www.szakmester.hu/szakmesterek?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
     }
     </script>
 
@@ -75,8 +83,12 @@
       "@context": "https://schema.org",
       "@type": "Organization",
       "name": "Szakmester.hu",
+      "alternateName": "Magyarország Top Mesterember Portálja",
+      "description": "Szakmester.hu – Magyarország legjobb mesterembereinek és szakembereinek keresője.",
       "url": "https://www.szakmester.hu",
       "logo": "https://www.szakmester.hu/favicon.svg",
+      "telephone": "+36-30-654-7123",
+      "email": "info@szakmester.hu",
       "contactPoint": {
         "@type": "ContactPoint",
         "telephone": "+36-30-654-7123",
@@ -85,18 +97,65 @@
         "availableLanguage": "Hungarian"
       },
       "sameAs": [
-        "https://www.facebook.com/szakmesterhu",
-        "https://www.tiktok.com/@szakmesterhu",
-        "https://www.youtube.com/@szakmesterhu",
-        "https://www.instagram.com/szakmesterhu"
+        "https://www.tiktok.com/@szakmesterhu"
       ]
     }
+    </script>
+
+    <!-- JSON-LD: FAQ -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Hol találok jó mesterembert Magyarországon?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A Szakmester.hu-n Magyarország legjobb mesteremberei regisztráltak. Kereshet villanyszerelőt, vízszerelőt, kőművest, festőt és 70+ más szakmát. Ingyenes, gyors, megbízható." }
+        },
+        {
+          "@type": "Question",
+          "name": "Hol találok olcsó szakembert közelemben?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A Szakmester.hu-n szűrhet helység és szakma szerint, hogy a legolcsóbb és legközelebbi szakembert megtalálja. Közvetlen kapcsolatfelvétel — közvetítői díj nélkül." }
+        },
+        {
+          "@type": "Question",
+          "name": "Hogyan regisztrálhatok mesterként a Szakmester.hu-n?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A mesterként való regisztráció ingyenes. Töltse ki az adatait, adja meg szakterületét és elérhetőségét, és azonnal megjelenik a keresőben." }
+        },
+        {
+          "@type": "Question",
+          "name": "Mennyibe kerül egy villanyszerelő kihívása?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A villanyszerelő díja függ a munka összetettségétől és a helyszíntől. A Szakmester.hu-n ingyenesen kérhet árajánlatot több mestertől egyszerre." }
+        },
+        {
+          "@type": "Question",
+          "name": "Mi az a jószaki és hol találom meg?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A jószaki egy megbízható, tapasztalt szakember. Szakmester.hu-n megtalálja Magyarország legjobb szakiját — villanyszerelőtől az ács mesterig." }
+        },
+        {
+          "@type": "Question",
+          "name": "Hogyan adjak fel munkahirdetést szakembereknek?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A Szakmester.hu Munkabőrzéjén ingyenesen adhat fel munkahirdetést. A regisztrált szakemberek megtalálják és felveszik Önnel a kapcsolatot." }
+        }
+      ]
+    }
+    </script>
+
+    <!-- Google Analytics / Ads — cseréld ki a valós azonosítókkal -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX');
+      gtag('config', 'AW-XXXXXXXXXX');
     </script>
     <script type="module" crossorigin src="/assets/index.static-DEXENuRd.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-Dbxb5PmS.css">
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">__SZ_NOSCRIPT__</div>
     <!-- Hash routing: /munkaborze → /#/munkaborze konverzió -->
     <script>
       (function() {
@@ -106,6 +165,29 @@
           window.location.replace('/#' + path + window.location.search);
         }
       })();
+    </script>
+    <script>
+(function() {
+  try {
+    var t0 = Date.now();
+    var sid = sessionStorage.getItem('_sz_sid');
+    if (!sid) { sid = (Math.random().toString(36) + Date.now().toString(36)).slice(2, 18); sessionStorage.setItem('_sz_sid', sid); }
+    var sent = false;
+    function send(dur) {
+      if (sent && dur === 0) return;
+      var body = JSON.stringify({ page: location.pathname + location.hash, duration: dur|0, referrer: document.referrer || '', session: sid });
+      var url = '/php/track.php';
+      try {
+        if (dur > 0 && navigator.sendBeacon) { navigator.sendBeacon(url, new Blob([body], {type:'application/json'})); }
+        else { fetch(url, {method:'POST', body: body, headers:{'Content-Type':'application/json'}, keepalive: true}).catch(function(){}); }
+      } catch(e) {}
+    }
+    send(0);
+    function fin() { if (!sent) { sent = true; send(Math.round((Date.now() - t0) / 1000)); } }
+    window.addEventListener('beforeunload', fin);
+    document.addEventListener('visibilitychange', function() { if (document.hidden) fin(); });
+  } catch(e) {}
+})();
     </script>
   </body>
 </html>

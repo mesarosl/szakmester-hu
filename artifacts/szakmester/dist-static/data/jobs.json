@@ -6214,26 +6214,5 @@
     "likes": 0,
     "createdAt": "2026-06-14T12:28:04.686Z",
     "source": "db"
-  },
-  {
-    "id": 297,
-    "name": "",
-    "county": "Bács-Kiskun",
-    "city": "Tompa",
-    "birthYear": 1990,
-    "specialty": "Tetőfedő, Asztalos, Szigetelő",
-    "workHistory": "",
-    "workType": "part",
-    "phone": "+36705975584",
-    "email": "djascaloon@gmail.com",
-    "whatsapp": null,
-    "viber": null,
-    "contactPreference": "phone",
-    "bio": null,
-    "availableFrom": null,
-    "availableTo": null,
-    "likes": 0,
-    "createdAt": "2026-06-29 13:04:56",
-    "source": "php-admin"
   }
 ]

@@ -10,6 +10,7 @@
     "seed:szakmester-categories": "tsx ./src/seed-szakmester-categories.ts",
     "dump:data": "tsx ./src/dump-szakmester-data.ts",
     "seed:placeholders": "tsx ./src/seed-placeholder-masters.ts",
+    "generate:sitemap": "tsx ./src/generate-sitemap.ts",
     "deploy:ftp": "tsx ./src/ftp-deploy.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },

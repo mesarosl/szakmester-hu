@@ -126,6 +126,15 @@
     "sortOrder": 5
   },
   {
+    "id": 826,
+    "name": "Gipszkartonozó",
+    "slug": "gipszkartonos",
+    "icon": "📐",
+    "group": "haz",
+    "isActive": true,
+    "sortOrder": 6
+  },
+  {
     "id": 55,
     "name": "Karosszéria",
     "slug": "karosszeria",
@@ -133,6 +142,15 @@
     "group": "auto",
     "isActive": true,
     "sortOrder": 6
+  },
+  {
+    "id": 827,
+    "name": "Festő-mázolő",
+    "slug": "festo",
+    "icon": "🖌️",
+    "group": "haz",
+    "isActive": true,
+    "sortOrder": 7
   },
   {
     "id": 5,
@@ -196,6 +214,15 @@
     "group": "haz",
     "isActive": true,
     "sortOrder": 10
+  },
+  {
+    "id": 831,
+    "name": "Ács-tetőfedő",
+    "slug": "acs",
+    "icon": "🪚",
+    "group": "haz",
+    "isActive": true,
+    "sortOrder": 11
   },
   {
     "id": 28,
@@ -283,6 +310,15 @@
     "name": "Kandalló-kályhás",
     "slug": "kandallo-kalyas",
     "icon": "🔥",
+    "group": "haz",
+    "isActive": true,
+    "sortOrder": 17
+  },
+  {
+    "id": 837,
+    "name": "Klíma-hőszivattyú",
+    "slug": "klima",
+    "icon": "❄️",
     "group": "haz",
     "isActive": true,
     "sortOrder": 17
@@ -648,6 +684,15 @@
     "sortOrder": 42
   },
   {
+    "id": 854,
+    "name": "Gumiszerelő",
+    "slug": "gumiszereolo",
+    "icon": "🛞",
+    "group": "auto",
+    "isActive": true,
+    "sortOrder": 43
+  },
+  {
     "id": 79,
     "name": "Ingatlanközvetítő",
     "slug": "ingatlanközvetito",
@@ -673,6 +718,24 @@
     "group": "auto",
     "isActive": true,
     "sortOrder": 45
+  },
+  {
+    "id": 857,
+    "name": "Autóvillamossági",
+    "slug": "autovillamossag",
+    "icon": "🔌",
+    "group": "auto",
+    "isActive": true,
+    "sortOrder": 46
+  },
+  {
+    "id": 858,
+    "name": "Autóüveg csere",
+    "slug": "autouveq",
+    "icon": "🪟",
+    "group": "auto",
+    "isActive": true,
+    "sortOrder": 47
   },
   {
     "id": 119,
@@ -792,6 +855,15 @@
     "sortOrder": 66
   },
   {
+    "id": 872,
+    "name": "Személyi edző",
+    "slug": "szem-edzo",
+    "icon": "🏋️",
+    "group": "egyeb",
+    "isActive": true,
+    "sortOrder": 67
+  },
+  {
     "id": 133,
     "name": "Jóga-pilates oktató",
     "slug": "yoga",
@@ -862,6 +934,15 @@
     "group": "egyeb",
     "isActive": true,
     "sortOrder": 75
+  },
+  {
+    "id": 881,
+    "name": "Rendezvényszervező",
+    "slug": "rendezvenyszervez",
+    "icon": "🎪",
+    "group": "egyeb",
+    "isActive": true,
+    "sortOrder": 76
   },
   {
     "id": 41,
@@ -976,6 +1057,15 @@
     "name": "Egyéb szolgáltatás",
     "slug": "egyeb-szolgaltatas",
     "icon": "⭐",
+    "group": "egyeb",
+    "isActive": true,
+    "sortOrder": 99
+  },
+  {
+    "id": 894,
+    "name": "Egyéb szolgáltatás",
+    "slug": "egyeb-svc",
+    "icon": "📌",
     "group": "egyeb",
     "isActive": true,
     "sortOrder": 99

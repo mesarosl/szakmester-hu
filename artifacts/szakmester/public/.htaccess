@@ -1,13 +1,9 @@
-Options -MultiViews
 DirectoryIndex index.php index.html
-
 RewriteEngine On
-
-# /admin/ es /php/ — hagyjuk a PHP-nak, ne iranyitsuk az SPA-ra
 RewriteRule ^admin(/.*)?$ - [L]
 RewriteRule ^php(/.*)?$ - [L]
-
-# SPA routing — minden mas nem-letezo utvonal -> index.html
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^ /index.html [L]
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+RewriteRule ^ index.php [L]
