@@ -1107,9 +1107,16 @@ elseif ($tab === 'pending'): ?>
         <div class="d-flex gap-1 flex-wrap">
           <a href="?tab=pending&action=approve-mester&id=<?= (int)$pm['id'] ?>" class="btn btn-success btn-sm fw-bold" onclick="return confirm('Jóváhagyod ezt a mestert?')">✅ Jóváhagyás</a>
           <a href="?tab=pending&action=reject-mester&id=<?= (int)$pm['id'] ?>" class="btn btn-outline-danger btn-sm" onclick="return confirm('Elutasítod?')">❌ Elutasít</a>
-          <?php if(!empty($pm['description'])): ?>
-          <button type="button" class="btn btn-outline-secondary btn-sm" onclick="this.closest('tr').nextElementSibling.classList.toggle('d-none')">👁️</button>
-          <?php endif; ?>
+          <button type="button" class="btn btn-outline-success btn-sm" title="Weboldali előnézet" onclick="openMasterPreview(<?= h(json_encode([
+            'id'=> $pm['id'], 'name'=> trim(($pm['firstName']??'').' '.($pm['lastName']??'')),
+            'category'=> $pm['categorySlug']??'', 'city'=> $pm['city']??'', 'county'=> $pm['county']??'',
+            'phone'=> $pm['phone']??'', 'email'=> $pm['email']??'', 'description'=> $pm['description']??'',
+            'imageUrl'=> $pm['imageUrl']??'', 'photos'=> $pm['photos']??[],
+            'facebook'=> $pm['facebook']??'', 'instagram'=> $pm['instagram']??'',
+            'tiktok'=> $pm['tiktok']??'', 'youtube'=> $pm['youtube']??'',
+            'website'=> $pm['website']??'', 'whatsapp'=> $pm['whatsapp']??'',
+            'views'=> 0, 'rating'=> 5, '_pending'=> true
+          ], JSON_UNESCAPED_UNICODE)) ?>)">👁️ Előnézet</button>
         </div>
       </td>
     </tr>
@@ -1258,6 +1265,7 @@ if ($action==='edit'||$action==='add'): ?>
           <td class="text-muted small"><?= number_format((int)($m['views']??0),0,',',' ') ?></td>
           <td class="text-muted small"><?= number_format((float)($m['rating']??5),1) ?></td>
           <td class="text-nowrap">
+            <button onclick="openMasterPreview(<?= h(json_encode($m, JSON_UNESCAPED_UNICODE)) ?>)" class="btn btn-sm btn-outline-success me-1" title="Weboldali előnézet">👁️ Előnézet</button>
             <a href="?tab=masters&action=edit&id=<?= $m['id'] ?>" class="btn btn-sm btn-outline-primary me-1">✏️</a>
             <a href="?tab=masters&action=delete&id=<?= $m['id'] ?>" class="btn btn-sm btn-outline-danger" onclick="return confirm('Biztosan törli?')">🗑️</a>
           </td>
@@ -1463,6 +1471,84 @@ elseif ($tab === 'jobs'):
         <button type="button" class="btn btn-outline-secondary px-4" onclick="closeModals()">Mégse</button>
       </div>
     </form>
+  </div>
+</div>
+
+<!-- Mester weboldali előnézet modal -->
+<div class="approve-modal" id="masterPreviewModal" style="align-items:flex-start;padding:2rem 1rem;overflow-y:auto">
+  <div id="masterPreviewBox" style="background:#fff;border-radius:1.5rem;max-width:680px;width:100%;box-shadow:0 8px 48px rgba(0,0,0,.28);overflow:hidden;position:relative">
+    <!-- Hero gradient fejléc -->
+    <div id="mpHeader" style="position:relative;height:200px;display:flex;align-items:center;justify-content:center;overflow:hidden">
+      <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:.08" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice">
+        <path d="M200,20 L20,120 L60,120 L60,190 L150,190 L150,148 L250,148 L250,190 L340,190 L340,120 L380,120 Z" fill="white"/>
+      </svg>
+      <button onclick="closeMasterPreview()" style="position:absolute;top:1rem;right:1rem;background:rgba(255,255,255,.2);border:none;color:#fff;border-radius:50%;width:2.2rem;height:2.2rem;font-size:1.2rem;cursor:pointer;line-height:1;z-index:10">✕</button>
+      <!-- Pending badge -->
+      <div id="mpPendingBadge" style="position:absolute;top:1rem;left:1rem;display:none">
+        <span style="background:#f97316;color:#fff;font-size:.72rem;font-weight:800;padding:.3rem .8rem;border-radius:20px;letter-spacing:.03em">⏳ JÓVÁHAGYÁSRA VÁR</span>
+      </div>
+      <div style="position:relative;z-index:5;display:flex;flex-direction:column;align-items:center;gap:.75rem">
+        <!-- Profile photo or category emoji -->
+        <div id="mpEmojiBox" style="width:90px;height:90px;border-radius:1.25rem;display:flex;align-items:center;justify-content:center;font-size:3rem;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.4);overflow:hidden">
+          <span id="mpEmoji">🛠️</span>
+        </div>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center">
+          <span style="background:#22c55e;color:#fff;font-size:.72rem;font-weight:800;padding:.25rem .75rem;border-radius:20px">✔ Ellenőrzött mester</span>
+          <span id="mpRatingBadge" style="background:rgba(255,255,255,.2);color:#fff;font-size:.72rem;font-weight:800;padding:.25rem .75rem;border-radius:20px">⭐ 5.0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tartalom -->
+    <div style="padding:1.5rem 1.75rem 2rem">
+      <!-- Cím sor -->
+      <div style="margin-bottom:1.25rem">
+        <div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:.6rem">
+          <!-- SZAKMESTER logó badge -->
+          <div style="display:inline-flex;align-items:baseline;background:#0f1f4a;border-radius:5px;padding:.25rem .5rem">
+            <span style="color:#f97316;font-weight:900;font-size:.8rem;text-transform:uppercase;letter-spacing:-.01em">SZAK</span>
+            <span style="color:#fff;font-weight:900;font-size:.65rem;text-transform:uppercase;letter-spacing:-.01em">MESTER</span>
+          </div>
+          <span id="mpCatBadge" style="font-size:.75rem;font-weight:800;padding:.25rem .75rem;border-radius:20px"></span>
+          <span id="mpViewsBadge" style="font-size:.72rem;color:#9ca3af;margin-left:auto">👁️ <span id="mpViews">0</span></span>
+        </div>
+        <h2 id="mpName" style="font-size:1.6rem;font-weight:900;color:#0f1f4a;margin:0 0 .4rem"></h2>
+        <div id="mpLocation" style="display:flex;align-items:center;gap:.35rem;color:#6b7280;font-size:.9rem">
+          <span>📍</span><span id="mpLocationText"></span>
+        </div>
+      </div>
+
+      <!-- Leírás -->
+      <div id="mpDescWrap" style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:1rem;padding:1rem 1.25rem;margin-bottom:1.25rem;display:none">
+        <p id="mpDescription" style="color:#0f1f4a;line-height:1.7;font-size:.9rem;font-style:italic;margin:0"></p>
+        <p style="color:#f97316;font-weight:900;font-size:.85rem;margin:.5rem 0 0">— szakmester.hu</p>
+      </div>
+
+      <!-- Profil fotó + referencia képek -->
+      <div id="mpPhotosSection" style="margin-bottom:1.25rem;display:none">
+        <h3 style="font-size:.8rem;font-weight:800;color:#6b7280;text-transform:uppercase;letter-spacing:.08em;margin:0 0 .75rem">📸 Referencia munkák</h3>
+        <div id="mpPhotosGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem"></div>
+      </div>
+
+      <!-- Elérhetőség -->
+      <div id="mpContactWrap" style="border-radius:1rem;border:2px solid;padding:1.25rem;margin-bottom:1.25rem">
+        <h3 id="mpContactTitle" style="font-size:.95rem;font-weight:800;margin:0 0 .875rem">📞 Közvetlen elérhetőség</h3>
+        <div id="mpContactItems" style="display:flex;flex-direction:column;gap:.6rem"></div>
+      </div>
+
+      <!-- Social linkek -->
+      <div id="mpSocialSection" style="display:none;margin-bottom:1.25rem">
+        <h3 style="font-size:.8rem;font-weight:800;color:#6b7280;text-transform:uppercase;letter-spacing:.08em;margin:0 0 .75rem">Közösségi média</h3>
+        <div id="mpSocialGrid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem"></div>
+      </div>
+
+      <!-- CTA sáv -->
+      <div style="background:linear-gradient(135deg,#0f1f4a,#1e3a8a);border-radius:1rem;padding:1.25rem;text-align:center">
+        <p style="color:#fff;font-weight:900;font-size:.95rem;margin:0 0 .25rem">Megtalálta a megfelelő szakembert?</p>
+        <p style="color:#bfdbfe;font-size:.83rem;margin:0 0 .875rem">Hívja fel azonnal vagy regisztráljon mesterként!</p>
+        <button onclick="closeMasterPreview()" style="background:#f97316;color:#fff;font-weight:800;border:none;padding:.5rem 1.5rem;border-radius:.75rem;font-size:.9rem;cursor:pointer">✕ Bezárás</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -2073,6 +2159,203 @@ function closeJobPreview() {
   if (modal) modal.classList.remove('show');
   document.body.style.overflow = '';
 }
+
+// ── Mester weboldali előnézet modal ────────────────────────────────
+const MASTER_CAT_STYLES = {
+  'Villanyszerelő':     { emoji:'⚡', bg:'#fff7ed', color:'#c2410c', gradient:'linear-gradient(135deg,#f97316,#fb923c)' },
+  'Vízszerelő':         { emoji:'🚿', bg:'#eff6ff', color:'#1d4ed8', gradient:'linear-gradient(135deg,#0ea5e9,#38bdf8)' },
+  'Vízvezeték-szerelő': { emoji:'🔧', bg:'#eff6ff', color:'#1d4ed8', gradient:'linear-gradient(135deg,#0ea5e9,#38bdf8)' },
+  'Festő-mázoló':       { emoji:'🖌️', bg:'#faf5ff', color:'#7e22ce', gradient:'linear-gradient(135deg,#8b5cf6,#a78bfa)' },
+  'Kőműves':            { emoji:'🧱', bg:'#f0fdf4', color:'#15803d', gradient:'linear-gradient(135deg,#16a34a,#22c55e)' },
+  'Ács-tetőfedő':       { emoji:'🪚', bg:'#fff7ed', color:'#b45309', gradient:'linear-gradient(135deg,#d97706,#fbbf24)' },
+  'Burkoló':            { emoji:'🪟', bg:'#f0f9ff', color:'#0369a1', gradient:'linear-gradient(135deg,#0284c7,#38bdf8)' },
+  'Asztalos':           { emoji:'🪵', bg:'#fdf4ff', color:'#7e22ce', gradient:'linear-gradient(135deg,#9333ea,#c084fc)' },
+  'Gáz-fűtésszerelő':  { emoji:'🔥', bg:'#fff1f2', color:'#be123c', gradient:'linear-gradient(135deg,#dc2626,#f87171)' },
+  'Gipszkartonos':      { emoji:'🏗️', bg:'#f0fdf4', color:'#166534', gradient:'linear-gradient(135deg,#15803d,#4ade80)' },
+  'Kertész':            { emoji:'🌿', bg:'#f0fdf4', color:'#15803d', gradient:'linear-gradient(135deg,#16a34a,#86efac)' },
+  'Klímaszerelő':       { emoji:'❄️', bg:'#eff6ff', color:'#0369a1', gradient:'linear-gradient(135deg,#0284c7,#7dd3fc)' },
+  'Autószerelő':        { emoji:'🔧', bg:'#fef2f2', color:'#b91c1c', gradient:'linear-gradient(135deg,#dc2626,#f87171)' },
+  'Autófényező':        { emoji:'🎨', bg:'#fef2f2', color:'#b91c1c', gradient:'linear-gradient(135deg,#dc2626,#f87171)' },
+  'Karosszéria':        { emoji:'🚗', bg:'#fef2f2', color:'#b91c1c', gradient:'linear-gradient(135deg,#dc2626,#f87171)' },
+  'Gumiszerelő':        { emoji:'🛞', bg:'#f1f5f9', color:'#334155', gradient:'linear-gradient(135deg,#475569,#94a3b8)' },
+  'Lakatos':            { emoji:'🔩', bg:'#f1f5f9', color:'#334155', gradient:'linear-gradient(135deg,#475569,#94a3b8)' },
+  'Tetőfedő':           { emoji:'🏠', bg:'#fef9c3', color:'#a16207', gradient:'linear-gradient(135deg,#ca8a04,#fde047)' },
+  'Informatikus':       { emoji:'💻', bg:'#f0f9ff', color:'#0c4a6e', gradient:'linear-gradient(135deg,#0369a1,#38bdf8)' },
+  'Fodrász':            { emoji:'✂️', bg:'#fdf4ff', color:'#7e22ce', gradient:'linear-gradient(135deg,#9333ea,#c084fc)' },
+  'Körmös':             { emoji:'💅', bg:'#fdf4ff', color:'#be185d', gradient:'linear-gradient(135deg,#db2777,#f472b6)' },
+  'Kutyaszalon':        { emoji:'🐾', bg:'#f0fdf4', color:'#15803d', gradient:'linear-gradient(135deg,#16a34a,#86efac)' },
+  'Takarítás':          { emoji:'🧹', bg:'#eff6ff', color:'#1d4ed8', gradient:'linear-gradient(135deg,#2563eb,#60a5fa)' },
+};
+const MASTER_REF_PHOTOS = {
+  'Villanyszerelő': ['https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=400&q=80','https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80','https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=400&q=80'],
+  'Vízszerelő':     ['https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=400&q=80','https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?w=400&q=80','https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80'],
+  'Festő-mázoló':   ['https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=400&q=80','https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=400&q=80','https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80'],
+  'Kőműves':        ['https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=400&q=80','https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=400&q=80','https://images.unsplash.com/photo-1590846406792-0adc7f938f1d?w=400&q=80'],
+  'Ács-tetőfedő':   ['https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=400&q=80','https://images.unsplash.com/photo-1590846406792-0adc7f938f1d?w=400&q=80','https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=400&q=80'],
+  'Kertész':        ['https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=400&q=80','https://images.unsplash.com/photo-1585336261022-680e295ce3fe?w=400&q=80','https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80'],
+  'Autószerelő':    ['https://images.unsplash.com/photo-1632823471565-1ecdf5c6da12?w=400&q=80','https://images.unsplash.com/photo-1580274455191-1c62238fa333?w=400&q=80','https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=400&q=80'],
+};
+const MASTER_DEFAULT_PHOTOS = [
+  'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=400&q=80',
+  'https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=400&q=80',
+  'https://images.unsplash.com/photo-1590846406792-0adc7f938f1d?w=400&q=80',
+];
+
+function openMasterPreview(master) {
+  const modal = document.getElementById('masterPreviewModal');
+  if (!modal) return;
+
+  const cat = MASTER_CAT_STYLES[master.category] || { emoji:'🛠️', bg:'#f1f5f9', color:'#1e3a8a', gradient:'linear-gradient(135deg,#1e3a8a,#1e40af)' };
+
+  // Header gradient
+  document.getElementById('mpHeader').style.background = cat.gradient;
+
+  // Pending badge
+  const pendingBadge = document.getElementById('mpPendingBadge');
+  pendingBadge.style.display = master._pending ? 'block' : 'none';
+
+  // Profil kép vagy emoji az emoji boxban
+  const emojiBox = document.getElementById('mpEmojiBox');
+  const emojiSpan = document.getElementById('mpEmoji');
+  if (master.imageUrl) {
+    emojiBox.style.padding = '0';
+    emojiBox.style.fontSize = '0';
+    emojiBox.innerHTML = `<img src="${esc(master.imageUrl)}" style="width:100%;height:100%;object-fit:cover" onerror="this.parentElement.innerHTML='<span style=\\'font-size:3rem\\'>${cat.emoji}</span>';this.parentElement.style.fontSize=''">`;
+  } else {
+    emojiBox.style.padding = '';
+    emojiBox.style.fontSize = '3rem';
+    emojiBox.innerHTML = `<span>${cat.emoji}</span>`;
+  }
+
+  // Rating badge
+  document.getElementById('mpRatingBadge').textContent = '⭐ ' + parseFloat(master.rating || 5).toFixed(1);
+
+  // Kategória badge
+  const catBadge = document.getElementById('mpCatBadge');
+  catBadge.textContent = master.category || 'Szakember';
+  catBadge.style.background = cat.bg;
+  catBadge.style.color = cat.color;
+
+  // Views
+  document.getElementById('mpViews').textContent = parseInt(master.views || 0).toLocaleString('hu-HU');
+
+  // Név
+  document.getElementById('mpName').textContent = master.name || '—';
+
+  // Helyszín
+  let loc = [master.city, master.county ? master.county + ' megye' : ''].filter(Boolean).join(', ');
+  if (master.zipCode) loc = master.zipCode + ' ' + loc;
+  document.getElementById('mpLocationText').textContent = loc || '—';
+
+  // Leírás
+  const descWrap = document.getElementById('mpDescWrap');
+  const descEl = document.getElementById('mpDescription');
+  if (master.description) {
+    descEl.textContent = master.description;
+    descWrap.style.display = 'block';
+  } else {
+    descWrap.style.display = 'none';
+  }
+
+  // Fotók: saját fotók > kategória referencia fotók
+  const photosSection = document.getElementById('mpPhotosSection');
+  const photosGrid = document.getElementById('mpPhotosGrid');
+  photosGrid.innerHTML = '';
+  let photos = [];
+  if (Array.isArray(master.photos) && master.photos.length) {
+    photos = master.photos;
+  } else {
+    photos = MASTER_REF_PHOTOS[master.category] || MASTER_DEFAULT_PHOTOS;
+  }
+  photos.slice(0, 6).forEach((url, i) => {
+    const div = document.createElement('div');
+    div.style.cssText = 'aspect-ratio:1;border-radius:.75rem;overflow:hidden;background:#f1f5f9;position:relative';
+    const isPlaceholder = !Array.isArray(master.photos) || !master.photos.length;
+    if (isPlaceholder) {
+      div.style.opacity = '.6';
+      div.title = 'Placeholder kép (nincs saját referenciafotó feltöltve)';
+    }
+    div.innerHTML = `<img src="${esc(url)}" alt="Referencia ${i+1}" style="width:100%;height:100%;object-fit:cover" loading="lazy" onerror="this.parentElement.style.display='none'">`;
+    if (isPlaceholder && i === 0) {
+      const badge = document.createElement('div');
+      badge.style.cssText = 'position:absolute;bottom:.3rem;left:.3rem;right:.3rem;background:rgba(0,0,0,.55);color:#fff;font-size:.6rem;font-weight:700;text-align:center;border-radius:.3rem;padding:.15rem .3rem';
+      badge.textContent = 'Demo kép';
+      div.appendChild(badge);
+    }
+    photosGrid.appendChild(div);
+  });
+  photosSection.style.display = 'block';
+
+  // Elérhetőség
+  const contactWrap = document.getElementById('mpContactWrap');
+  const contactTitle = document.getElementById('mpContactTitle');
+  const contactItems = document.getElementById('mpContactItems');
+  contactWrap.style.borderColor = cat.color + '40';
+  contactWrap.style.background = cat.bg;
+  contactTitle.style.color = cat.color;
+  contactItems.innerHTML = '';
+
+  function contactRow(icon, label, value, href) {
+    if (!value) return;
+    const a = document.createElement('a');
+    a.href = href || '#';
+    if (href) { a.target = '_blank'; a.rel = 'noopener'; }
+    a.style.cssText = 'display:flex;align-items:center;gap:.75rem;background:#fff;border-radius:.75rem;padding:.75rem 1rem;text-decoration:none;transition:box-shadow .15s';
+    a.onmouseover = () => a.style.boxShadow = '0 2px 12px rgba(0,0,0,.12)';
+    a.onmouseout  = () => a.style.boxShadow = '';
+    a.innerHTML = `
+      <div style="width:2.5rem;height:2.5rem;border-radius:50%;background:${cat.color};display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.1rem;flex-shrink:0">${icon}</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:.65rem;color:#9ca3af;font-weight:700;text-transform:uppercase;letter-spacing:.05em">${label}</div>
+        <div style="font-weight:800;color:#1f2937;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(value)}</div>
+      </div>
+      <span style="color:#d1d5db">›</span>`;
+    contactItems.appendChild(a);
+  }
+
+  contactRow('📞', 'Telefon', master.phone, master.phone ? 'tel:' + master.phone : null);
+  contactRow('💬', 'WhatsApp', master.whatsapp, master.whatsapp ? 'https://wa.me/' + master.whatsapp.replace(/\D/g,'') : null);
+  contactRow('📱', 'Viber', master.viber, master.viber ? 'viber://chat?number=' + master.viber.replace(/\D/g,'') : null);
+  contactRow('✉️', 'Email', master.email, master.email ? 'mailto:' + master.email : null);
+  contactRow('🌐', 'Weboldal', master.website, master.website);
+
+  // Social
+  const socialSection = document.getElementById('mpSocialSection');
+  const socialGrid = document.getElementById('mpSocialGrid');
+  socialGrid.innerHTML = '';
+  const socials = [
+    { key:'facebook',  label:'Facebook',  bg:'#1877f2', icon:'f' },
+    { key:'instagram', label:'Instagram', bg:'linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)', icon:'ig' },
+    { key:'tiktok',    label:'TikTok',    bg:'#000',    icon:'tt' },
+    { key:'youtube',   label:'YouTube',   bg:'#ff0000', icon:'yt' },
+  ];
+  let hasSocial = false;
+  socials.forEach(s => {
+    if (!master[s.key]) return;
+    hasSocial = true;
+    const a = document.createElement('a');
+    a.href = master[s.key];
+    a.target = '_blank'; a.rel = 'noopener';
+    a.style.cssText = `display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.75rem;border-radius:.75rem;background:${s.bg};color:#fff;font-weight:700;font-size:.85rem;text-decoration:none`;
+    a.textContent = s.label;
+    socialGrid.appendChild(a);
+  });
+  socialSection.style.display = hasSocial ? 'block' : 'none';
+
+  modal.classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeMasterPreview() {
+  const modal = document.getElementById('masterPreviewModal');
+  if (modal) modal.classList.remove('show');
+  document.body.style.overflow = '';
+}
+
+// Kattintás a modal hátterére → bezárás
+document.getElementById('masterPreviewModal')?.addEventListener('click', function(e) {
+  if (e.target === this) closeMasterPreview();
+});
 
 function esc(s) {
   if (!s) return '';
