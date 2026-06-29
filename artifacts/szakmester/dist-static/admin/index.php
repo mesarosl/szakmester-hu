@@ -1474,127 +1474,6 @@ elseif ($tab === 'jobs'):
   </div>
 </div>
 
-<!-- Mester weboldali előnézet modal -->
-<div class="approve-modal" id="masterPreviewModal" style="align-items:flex-start;padding:2rem 1rem;overflow-y:auto">
-  <div id="masterPreviewBox" style="background:#fff;border-radius:1.5rem;max-width:680px;width:100%;box-shadow:0 8px 48px rgba(0,0,0,.28);overflow:hidden;position:relative">
-    <!-- Hero gradient fejléc -->
-    <div id="mpHeader" style="position:relative;height:200px;display:flex;align-items:center;justify-content:center;overflow:hidden">
-      <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:.08" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice">
-        <path d="M200,20 L20,120 L60,120 L60,190 L150,190 L150,148 L250,148 L250,190 L340,190 L340,120 L380,120 Z" fill="white"/>
-      </svg>
-      <button onclick="closeMasterPreview()" style="position:absolute;top:1rem;right:1rem;background:rgba(255,255,255,.2);border:none;color:#fff;border-radius:50%;width:2.2rem;height:2.2rem;font-size:1.2rem;cursor:pointer;line-height:1;z-index:10">✕</button>
-      <!-- Pending badge -->
-      <div id="mpPendingBadge" style="position:absolute;top:1rem;left:1rem;display:none">
-        <span style="background:#f97316;color:#fff;font-size:.72rem;font-weight:800;padding:.3rem .8rem;border-radius:20px;letter-spacing:.03em">⏳ JÓVÁHAGYÁSRA VÁR</span>
-      </div>
-      <div style="position:relative;z-index:5;display:flex;flex-direction:column;align-items:center;gap:.75rem">
-        <!-- Profile photo or category emoji -->
-        <div id="mpEmojiBox" style="width:90px;height:90px;border-radius:1.25rem;display:flex;align-items:center;justify-content:center;font-size:3rem;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.4);overflow:hidden">
-          <span id="mpEmoji">🛠️</span>
-        </div>
-        <div style="display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center">
-          <span style="background:#22c55e;color:#fff;font-size:.72rem;font-weight:800;padding:.25rem .75rem;border-radius:20px">✔ Ellenőrzött mester</span>
-          <span id="mpRatingBadge" style="background:rgba(255,255,255,.2);color:#fff;font-size:.72rem;font-weight:800;padding:.25rem .75rem;border-radius:20px">⭐ 5.0</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Tartalom -->
-    <div style="padding:1.5rem 1.75rem 2rem">
-      <!-- Cím sor -->
-      <div style="margin-bottom:1.25rem">
-        <div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:.6rem">
-          <!-- SZAKMESTER logó badge -->
-          <div style="display:inline-flex;align-items:baseline;background:#0f1f4a;border-radius:5px;padding:.25rem .5rem">
-            <span style="color:#f97316;font-weight:900;font-size:.8rem;text-transform:uppercase;letter-spacing:-.01em">SZAK</span>
-            <span style="color:#fff;font-weight:900;font-size:.65rem;text-transform:uppercase;letter-spacing:-.01em">MESTER</span>
-          </div>
-          <span id="mpCatBadge" style="font-size:.75rem;font-weight:800;padding:.25rem .75rem;border-radius:20px"></span>
-          <span id="mpViewsBadge" style="font-size:.72rem;color:#9ca3af;margin-left:auto">👁️ <span id="mpViews">0</span></span>
-        </div>
-        <h2 id="mpName" style="font-size:1.6rem;font-weight:900;color:#0f1f4a;margin:0 0 .4rem"></h2>
-        <div id="mpLocation" style="display:flex;align-items:center;gap:.35rem;color:#6b7280;font-size:.9rem">
-          <span>📍</span><span id="mpLocationText"></span>
-        </div>
-      </div>
-
-      <!-- Leírás -->
-      <div id="mpDescWrap" style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:1rem;padding:1rem 1.25rem;margin-bottom:1.25rem;display:none">
-        <p id="mpDescription" style="color:#0f1f4a;line-height:1.7;font-size:.9rem;font-style:italic;margin:0"></p>
-        <p style="color:#f97316;font-weight:900;font-size:.85rem;margin:.5rem 0 0">— szakmester.hu</p>
-      </div>
-
-      <!-- Profil fotó + referencia képek -->
-      <div id="mpPhotosSection" style="margin-bottom:1.25rem;display:none">
-        <h3 style="font-size:.8rem;font-weight:800;color:#6b7280;text-transform:uppercase;letter-spacing:.08em;margin:0 0 .75rem">📸 Referencia munkák</h3>
-        <div id="mpPhotosGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem"></div>
-      </div>
-
-      <!-- Elérhetőség -->
-      <div id="mpContactWrap" style="border-radius:1rem;border:2px solid;padding:1.25rem;margin-bottom:1.25rem">
-        <h3 id="mpContactTitle" style="font-size:.95rem;font-weight:800;margin:0 0 .875rem">📞 Közvetlen elérhetőség</h3>
-        <div id="mpContactItems" style="display:flex;flex-direction:column;gap:.6rem"></div>
-      </div>
-
-      <!-- Social linkek -->
-      <div id="mpSocialSection" style="display:none;margin-bottom:1.25rem">
-        <h3 style="font-size:.8rem;font-weight:800;color:#6b7280;text-transform:uppercase;letter-spacing:.08em;margin:0 0 .75rem">Közösségi média</h3>
-        <div id="mpSocialGrid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem"></div>
-      </div>
-
-      <!-- CTA sáv -->
-      <div style="background:linear-gradient(135deg,#0f1f4a,#1e3a8a);border-radius:1rem;padding:1.25rem;text-align:center">
-        <p style="color:#fff;font-weight:900;font-size:.95rem;margin:0 0 .25rem">Megtalálta a megfelelő szakembert?</p>
-        <p style="color:#bfdbfe;font-size:.83rem;margin:0 0 .875rem">Hívja fel azonnal vagy regisztráljon mesterként!</p>
-        <button onclick="closeMasterPreview()" style="background:#f97316;color:#fff;font-weight:800;border:none;padding:.5rem 1.5rem;border-radius:.75rem;font-size:.9rem;cursor:pointer">✕ Bezárás</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- Hirdetés előnézet modal -->
-<div class="approve-modal" id="jobPreviewModal" style="align-items:flex-start;padding:2rem 1rem;overflow-y:auto">
-  <div id="jobPreviewBox" style="background:#fff;border-radius:1.25rem;max-width:780px;width:100%;box-shadow:0 8px 48px rgba(0,0,0,.22);overflow:hidden;position:relative">
-    <!-- Fejléc (navy, mint a weboldalon) -->
-    <div id="jpHeader" style="background:#0f1f4a;color:#fff;padding:2rem 2rem 1.5rem">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem">
-        <div style="flex:1">
-          <span id="jpCategory" style="display:inline-block;background:rgba(255,255,255,.18);color:#fff;font-size:.78rem;font-weight:700;border-radius:20px;padding:.25rem .75rem;margin-bottom:.75rem"></span>
-          <h2 id="jpTitle" style="font-size:1.6rem;font-weight:900;margin:0 0 1rem"></h2>
-          <div style="display:flex;flex-wrap:wrap;gap:1.25rem;font-size:.88rem;color:rgba(255,255,255,.8)">
-            <span id="jpLocation" style="display:flex;align-items:center;gap:.4rem">📍 <span></span></span>
-            <span id="jpDeadline"  style="display:flex;align-items:center;gap:.4rem;color:#fbbf24">🕐 <span></span></span>
-            <span id="jpStart"     style="display:flex;align-items:center;gap:.4rem">📅 <span></span></span>
-          </div>
-        </div>
-        <button onclick="closeJobPreview()" style="background:rgba(255,255,255,.15);border:none;color:#fff;border-radius:50%;width:2.2rem;height:2.2rem;font-size:1.2rem;cursor:pointer;flex-shrink:0;line-height:1">✕</button>
-      </div>
-    </div>
-    <!-- Tartalom -->
-    <div style="padding:1.75rem 2rem">
-      <div style="display:grid;grid-template-columns:1fr;gap:1.5rem">
-        <!-- Bal: leírás + képek -->
-        <div id="jpLeft">
-          <h3 style="font-size:1.1rem;font-weight:800;color:#0f1f4a;margin:0 0 .75rem">Munka leírása</h3>
-          <p id="jpDescription" style="white-space:pre-wrap;color:#4b5563;line-height:1.7;margin:0"></p>
-          <div id="jpImagesWrap" style="margin-top:1.25rem;display:none">
-            <h4 style="font-size:.95rem;font-weight:700;color:#0f1f4a;margin:0 0 .6rem">📷 Csatolt képek</h4>
-            <div id="jpImages" style="display:flex;gap:.75rem;flex-wrap:wrap"></div>
-          </div>
-        </div>
-        <!-- Jobb: megrendelő adatai -->
-        <div>
-          <div style="background:#f1f5f9;border-radius:.875rem;padding:1.25rem;border:1px solid #e2e8f0">
-            <h3 style="font-size:1rem;font-weight:800;color:#0f1f4a;margin:0 0 1rem">Megrendelő adatai</h3>
-            <div id="jpContact" style="display:flex;flex-direction:column;gap:.75rem"></div>
-          </div>
-        </div>
-      </div>
-      <!-- Akció gombok -->
-      <div id="jpActions" style="margin-top:1.5rem;display:flex;gap:.6rem;flex-wrap:wrap;border-top:1px solid #e5e7eb;padding-top:1.25rem"></div>
-    </div>
-  </div>
-</div>
 <?php endif; ?>
 
 <?php
@@ -2352,11 +2231,6 @@ function closeMasterPreview() {
   document.body.style.overflow = '';
 }
 
-// Kattintás a modal hátterére → bezárás
-document.getElementById('masterPreviewModal')?.addEventListener('click', function(e) {
-  if (e.target === this) closeMasterPreview();
-});
-
 function esc(s) {
   if (!s) return '';
   return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -2383,7 +2257,120 @@ if (approveForm) {
     }
   });
 }
+
+// Kattintás a modal hátterére → bezárás (globális kezelő)
+document.addEventListener('click', function(e) {
+  const mp = document.getElementById('masterPreviewModal');
+  if (mp && e.target === mp) closeMasterPreview();
+  const jp = document.getElementById('jobPreviewModal');
+  if (jp && e.target === jp) closeJobPreview();
+});
 </script>
+
+<!-- ═══ GLOBÁLIS MESTER ELŐNÉZET MODAL (minden tabon elérhető) ═══ -->
+<div class="approve-modal" id="masterPreviewModal" style="align-items:flex-start;padding:2rem 1rem;overflow-y:auto">
+  <div id="masterPreviewBox" style="background:#fff;border-radius:1.5rem;max-width:680px;width:100%;box-shadow:0 8px 48px rgba(0,0,0,.28);overflow:hidden;position:relative">
+    <div id="mpHeader" style="position:relative;height:210px;display:flex;align-items:center;justify-content:center;overflow:hidden">
+      <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:.08" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice">
+        <path d="M200,20 L20,130 L60,130 L60,200 L150,200 L150,155 L250,155 L250,200 L340,200 L340,130 L380,130 Z" fill="white"/>
+      </svg>
+      <button onclick="closeMasterPreview()" style="position:absolute;top:1rem;right:1rem;background:rgba(0,0,0,.35);border:none;color:#fff;border-radius:50%;width:2.4rem;height:2.4rem;font-size:1.25rem;cursor:pointer;line-height:1;z-index:10">✕</button>
+      <button onclick="closeMasterPreview()" style="position:absolute;top:1rem;left:1rem;background:rgba(0,0,0,.3);border:none;color:#fff;border-radius:20px;padding:.35rem .9rem;font-size:.82rem;font-weight:700;cursor:pointer;z-index:10">← Vissza</button>
+      <div id="mpPendingBadge" style="position:absolute;top:3.5rem;left:1rem;display:none">
+        <span style="background:#f97316;color:#fff;font-size:.72rem;font-weight:800;padding:.3rem .8rem;border-radius:20px">⏳ JÓVÁHAGYÁSRA VÁR</span>
+      </div>
+      <div style="position:relative;z-index:5;display:flex;flex-direction:column;align-items:center;gap:.75rem">
+        <div id="mpEmojiBox" style="width:88px;height:88px;border-radius:1.25rem;display:flex;align-items:center;justify-content:center;font-size:3rem;background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.4);overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.18)"></div>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center">
+          <span style="background:#22c55e;color:#fff;font-size:.73rem;font-weight:800;padding:.28rem .8rem;border-radius:20px;display:flex;align-items:center;gap:.3rem">✔ Ellenőrzött mester</span>
+          <span id="mpRatingBadge" style="background:rgba(255,255,255,.22);color:#fff;font-size:.73rem;font-weight:800;padding:.28rem .8rem;border-radius:20px">⭐ 5.0</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="padding:1.5rem 1.75rem 2rem">
+      <div style="margin-bottom:1.25rem">
+        <div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:.6rem">
+          <div style="display:inline-flex;align-items:baseline;background:#0f1f4a;border-radius:5px;padding:.28rem .55rem">
+            <span style="color:#f97316;font-weight:900;font-size:.82rem;text-transform:uppercase">SZAK</span><span style="color:#fff;font-weight:900;font-size:.67rem;text-transform:uppercase">MESTER</span>
+          </div>
+          <span id="mpCatBadge" style="font-size:.76rem;font-weight:800;padding:.28rem .75rem;border-radius:20px"></span>
+          <span style="font-size:.73rem;color:#9ca3af;margin-left:auto">👁️ <span id="mpViews">0</span></span>
+        </div>
+        <h2 id="mpName" style="font-size:1.6rem;font-weight:900;color:#0f1f4a;margin:0 0 .45rem;line-height:1.2"></h2>
+        <div style="display:flex;align-items:center;gap:.4rem;color:#6b7280;font-size:.9rem">
+          <span>📍</span><span id="mpLocationText"></span>
+        </div>
+      </div>
+
+      <div id="mpDescWrap" style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:1rem;padding:1.1rem 1.25rem;margin-bottom:1.25rem;display:none">
+        <p id="mpDescription" style="color:#1e3a8a;line-height:1.75;font-size:.9rem;font-style:italic;margin:0"></p>
+        <p style="color:#f97316;font-weight:900;font-size:.82rem;margin:.5rem 0 0">— szakmester.hu</p>
+      </div>
+
+      <div id="mpPhotosSection" style="margin-bottom:1.25rem">
+        <h3 style="font-size:.77rem;font-weight:800;color:#6b7280;text-transform:uppercase;letter-spacing:.08em;margin:0 0 .7rem;display:flex;align-items:center;gap:.4rem">📸 Referencia munkák</h3>
+        <div id="mpPhotosGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem"></div>
+      </div>
+
+      <div id="mpContactWrap" style="border-radius:1rem;border:2px solid #e5e7eb;padding:1.25rem;margin-bottom:1.25rem;background:#f9fafb">
+        <h3 id="mpContactTitle" style="font-size:.95rem;font-weight:800;color:#0f1f4a;margin:0 0 .9rem">📞 Közvetlen elérhetőség</h3>
+        <div id="mpContactItems" style="display:flex;flex-direction:column;gap:.55rem"></div>
+      </div>
+
+      <div id="mpSocialSection" style="display:none;margin-bottom:1.25rem">
+        <h3 style="font-size:.77rem;font-weight:800;color:#6b7280;text-transform:uppercase;letter-spacing:.08em;margin:0 0 .7rem">Közösségi média & Videók</h3>
+        <div id="mpSocialGrid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem"></div>
+      </div>
+
+      <div style="background:linear-gradient(135deg,#0f1f4a,#1e3a8a);border-radius:1rem;padding:1.25rem;text-align:center">
+        <p style="color:#fff;font-weight:900;font-size:.95rem;margin:0 0 .25rem">Megtalálta a megfelelő szakembert?</p>
+        <p style="color:#bfdbfe;font-size:.82rem;margin:0 0 .875rem">Hívja fel azonnal vagy regisztráljon mesterként!</p>
+        <button onclick="closeMasterPreview()" style="background:#f97316;color:#fff;font-weight:800;border:none;padding:.55rem 1.75rem;border-radius:.75rem;font-size:.9rem;cursor:pointer;box-shadow:0 2px 8px rgba(249,115,22,.4)">✕ Bezárás</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ GLOBÁLIS HIRDETÉS ELŐNÉZET MODAL (minden tabon elérhető) ═══ -->
+<div class="approve-modal" id="jobPreviewModal" style="align-items:flex-start;padding:2rem 1rem;overflow-y:auto">
+  <div id="jobPreviewBox" style="background:#fff;border-radius:1.25rem;max-width:780px;width:100%;box-shadow:0 8px 48px rgba(0,0,0,.22);overflow:hidden;position:relative">
+    <div id="jpHeader" style="background:#0f1f4a;color:#fff;padding:2rem 2rem 1.5rem">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem">
+        <div style="flex:1">
+          <span id="jpCategory" style="display:inline-block;background:rgba(255,255,255,.18);color:#fff;font-size:.78rem;font-weight:700;border-radius:20px;padding:.25rem .75rem;margin-bottom:.75rem"></span>
+          <h2 id="jpTitle" style="font-size:1.6rem;font-weight:900;margin:0 0 1rem"></h2>
+          <div style="display:flex;flex-wrap:wrap;gap:1.25rem;font-size:.88rem;color:rgba(255,255,255,.8)">
+            <span id="jpLocation" style="display:flex;align-items:center;gap:.4rem">📍 <span></span></span>
+            <span id="jpDeadline"  style="display:flex;align-items:center;gap:.4rem;color:#fbbf24">🕐 <span></span></span>
+            <span id="jpStart"     style="display:flex;align-items:center;gap:.4rem">📅 <span></span></span>
+          </div>
+        </div>
+        <button onclick="closeJobPreview()" style="background:rgba(255,255,255,.15);border:none;color:#fff;border-radius:50%;width:2.2rem;height:2.2rem;font-size:1.2rem;cursor:pointer;flex-shrink:0;line-height:1">✕</button>
+      </div>
+    </div>
+    <div style="padding:1.75rem 2rem">
+      <div style="display:grid;grid-template-columns:1fr;gap:1.5rem">
+        <div id="jpLeft">
+          <h3 style="font-size:1.1rem;font-weight:800;color:#0f1f4a;margin:0 0 .75rem">Munka leírása</h3>
+          <p id="jpDescription" style="white-space:pre-wrap;color:#4b5563;line-height:1.7;margin:0"></p>
+          <div id="jpImagesWrap" style="margin-top:1.25rem;display:none">
+            <h4 style="font-size:.95rem;font-weight:700;color:#0f1f4a;margin:0 0 .6rem">📷 Csatolt képek</h4>
+            <div id="jpImages" style="display:flex;gap:.75rem;flex-wrap:wrap"></div>
+          </div>
+        </div>
+        <div>
+          <div style="background:#f1f5f9;border-radius:.875rem;padding:1.25rem;border:1px solid #e2e8f0">
+            <h3 style="font-size:1rem;font-weight:800;color:#0f1f4a;margin:0 0 1rem">Megrendelő adatai</h3>
+            <div id="jpContact" style="display:flex;flex-direction:column;gap:.75rem"></div>
+          </div>
+        </div>
+      </div>
+      <div id="jpActions" style="margin-top:1.5rem;display:flex;gap:.6rem;flex-wrap:wrap;border-top:1px solid #e5e7eb;padding-top:1.25rem"></div>
+    </div>
+  </div>
+</div>
+
 </body>
 </html>
 <?php
