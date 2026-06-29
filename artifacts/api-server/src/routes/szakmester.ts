@@ -9,6 +9,7 @@ import {
   szakmesterLikesTable,
   szakmesterMasterProfilesTable,
   szakmesterUsersTable,
+  szakmesterSuggestedCategoriesTable,
 } from "@workspace/db";
 import { eq, desc, ilike, or, and, sql } from "drizzle-orm";
 import {
@@ -414,6 +415,31 @@ router.put("/masters/:id/profile", async (req, res) => {
       .returning();
     res.json(created);
   }
+});
+
+// ─── JAVASOLT KATEGÓRIA ──────────────────────────────────────────────────────
+
+router.post("/suggest-category", async (req: Request, res: Response) => {
+  const { name, group, icon, suggestedByEmail, suggestedByName } = req.body as {
+    name?: string; group?: string; icon?: string;
+    suggestedByEmail?: string; suggestedByName?: string;
+  };
+  if (!name || !name.trim()) {
+    res.status(400).json({ error: "A kategória neve kötelező" });
+    return;
+  }
+  const [created] = await db
+    .insert(szakmesterSuggestedCategoriesTable)
+    .values({
+      name: name.trim(),
+      group: group ?? "egyeb",
+      icon: icon ?? "📌",
+      suggestedByEmail: suggestedByEmail ?? null,
+      suggestedByName: suggestedByName ?? null,
+      status: "pending",
+    })
+    .returning();
+  res.json({ ok: true, id: created.id });
 });
 
 export default router;

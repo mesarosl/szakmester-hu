@@ -41,6 +41,19 @@ export interface SzCategory {
   createdAt: string;
 }
 
+export interface SzSuggestedCategory {
+  id: number;
+  name: string;
+  group: string;
+  icon: string;
+  suggestedByEmail: string | null;
+  suggestedByName: string | null;
+  status: string;
+  adminNotes: string | null;
+  createdAt: string;
+  reviewedAt: string | null;
+}
+
 export interface SzMaster {
   id: number;
   name: string;
@@ -253,4 +266,12 @@ export const szApi = {
     files.forEach(f => fd.append("images", f));
     return upload(`/jobs/${id}/upload-images`, fd) as Promise<{ urls: string[]; job: SzJob }>;
   },
+
+  getSuggestedCategories: () => req<SzSuggestedCategory[]>("/suggested-categories"),
+  approveSuggestedCategory: (id: number, opts: { icon?: string; group?: string; adminNotes?: string }) =>
+    req<{ ok: boolean }>(`/suggested-categories/${id}/approve`, { method: "POST", body: JSON.stringify(opts) }),
+  rejectSuggestedCategory: (id: number, adminNotes?: string) =>
+    req<{ ok: boolean }>(`/suggested-categories/${id}/reject`, { method: "POST", body: JSON.stringify({ adminNotes }) }),
+  deleteSuggestedCategory: (id: number) =>
+    req<{ ok: boolean }>(`/suggested-categories/${id}`, { method: "DELETE" }),
 };

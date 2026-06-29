@@ -25,6 +25,7 @@ interface Step2Data {
   whatsapp: string; viber: string; website: string;
   facebook: string; instagram: string; tiktok: string; youtube: string;
   workingHoursWeekday: string; workingHoursWeekend: string;
+  suggestedCategory: string;
 }
 
 /* ─── AnimatedContent ─── */
@@ -225,6 +226,7 @@ export function MesterRegisztracio() {
     website: "", facebook: "", instagram: "", tiktok: "", youtube: "",
     workingHoursWeekday: "8:00–17:00",
     workingHoursWeekend: "",
+    suggestedCategory: "",
   });
 
   function validateStep1(): string | null {
@@ -253,6 +255,18 @@ export function MesterRegisztracio() {
     setLoading(true);
     setError(null);
     try {
+      if (s2.suggestedCategory.trim()) {
+        fetch("/api/szakmester/suggest-category", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: s2.suggestedCategory.trim(),
+            group: "egyeb",
+            suggestedByEmail: s1.email,
+            suggestedByName: `${s1.firstName} ${s1.lastName}`.trim(),
+          }),
+        }).catch(() => null);
+      }
       const res = await fetch("/php/submit.php?type=register-master", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -509,20 +523,36 @@ function Step2Form({ data, onChange }: { data: Step2Data; onChange: (d: Step2Dat
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <Field label="Megjelenítési név (ha eltér a cégnévtől)"><TextInput value={data.displayName} onChange={(v) => set("displayName", v)} placeholder="Kovács Gábor Villanyszerelő" /></Field>
-        <Field label="Szakma / Kategória *">
-          <select value={data.categorySlug} onChange={(e) => set("categorySlug", e.target.value)} className="w-full rounded-xl border-2 border-gray-200 focus:border-[#f97316] px-4 py-3 text-sm outline-none transition-colors">
-            <option value="">Válassz kategóriát...</option>
-            {CATEGORIES.map((g) => (
-              <optgroup key={g.group} label={g.group}>
-                {g.items.map((item) => (
-                  <option key={item} value={item.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-")}>
-                    {item}
-                  </option>
-                ))}
-              </optgroup>
-            ))}
-          </select>
-        </Field>
+        <div>
+          <Field label="Szakma / Kategória *">
+            <select value={data.categorySlug} onChange={(e) => set("categorySlug", e.target.value)} className="w-full rounded-xl border-2 border-gray-200 focus:border-[#f97316] px-4 py-3 text-sm outline-none transition-colors">
+              <option value="">Válassz kategóriát...</option>
+              {CATEGORIES.map((g) => (
+                <optgroup key={g.group} label={g.group}>
+                  {g.items.map((item) => (
+                    <option key={item} value={item.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-")}>
+                      {item}
+                    </option>
+                  ))}
+                </optgroup>
+              ))}
+            </select>
+          </Field>
+          <div className="mt-2 p-3 bg-orange-50 border border-orange-100 rounded-xl">
+            <p className="text-xs text-orange-700 font-semibold mb-1.5">🔍 Nem találod a szakmádat? Javasold nekünk!</p>
+            <input
+              type="text"
+              value={data.suggestedCategory}
+              onChange={(e) => set("suggestedCategory", e.target.value)}
+              placeholder="pl. Tetőfóliázó, Szalagfűrészes, Kazánszerelő..."
+              maxLength={80}
+              className="w-full rounded-lg border border-orange-200 focus:border-[#f97316] px-3 py-2 text-sm outline-none bg-white"
+            />
+            {data.suggestedCategory.trim() && (
+              <p className="text-xs text-orange-600 mt-1">✓ Az admin jóváhagyás után megjelenik a listában</p>
+            )}
+          </div>
+        </div>
         <Field label="WhatsApp szám"><TextInput value={data.whatsapp} onChange={(v) => set("whatsapp", v)} placeholder="+36 30 123 4567" /></Field>
         <Field label="Viber szám"><TextInput value={data.viber} onChange={(v) => set("viber", v)} placeholder="+36 30 123 4567" /></Field>
         <Field label="Munkaidő (hétköznap)"><TextInput value={data.workingHoursWeekday} onChange={(v) => set("workingHoursWeekday", v)} placeholder="8:00–17:00" /></Field>

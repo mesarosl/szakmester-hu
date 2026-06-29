@@ -13,6 +13,7 @@ import SzakmesterArticlesTab from "./SzakmesterArticlesTab";
 import SzakmesterSubscriptionsTab from "./SzakmesterSubscriptionsTab";
 import SzakmesterJobSeekersTab from "./SzakmesterJobSeekersTab";
 import SzakmesterModeralasTab from "./SzakmesterModeralasTab";
+import SzakmesterSuggestedCategoriesTab from "./SzakmesterSuggestedCategoriesTab";
 
 function ExportButton() {
   const [state, setState] = useState<"idle" | "loading" | "done" | "error">("idle");
@@ -74,6 +75,7 @@ type Tab =
   | "sz-masters"
   | "sz-jobs"
   | "sz-categories"
+  | "sz-suggested-categories"
   | "sz-users"
   | "sz-seekers"
   | "sz-banners"
@@ -218,6 +220,7 @@ const TAB_GROUPS = [
       { id: "sz-masters" as Tab, label: "👷 Mesterek" },
       { id: "sz-jobs" as Tab, label: "📋 Hirdetések" },
       { id: "sz-categories" as Tab, label: "🗂️ Kategóriák" },
+      { id: "sz-suggested-categories" as Tab, label: "💡 Javaslatok" },
       { id: "sz-users" as Tab, label: "👥 Felhasználók" },
       { id: "sz-seekers" as Tab, label: "🔍 Munkát keresők" },
       { id: "sz-banners" as Tab, label: "🖼️ Bannerek" },
@@ -307,6 +310,7 @@ export default function Dashboard({ onLogout }: { onLogout: () => void }) {
         {tab === "sz-masters" && <SzakmesterMastersTab />}
         {tab === "sz-jobs" && <SzakmesterJobsTab />}
         {tab === "sz-categories" && <SzakmesterCategoriesTab />}
+        {tab === "sz-suggested-categories" && <SzakmesterSuggestedCategoriesTab />}
         {tab === "sz-users" && <SzakmesterUsersTab />}
         {tab === "sz-seekers" && <SzakmesterJobSeekersTab />}
         {tab === "sz-banners" && <SzakmesterBannersTab />}

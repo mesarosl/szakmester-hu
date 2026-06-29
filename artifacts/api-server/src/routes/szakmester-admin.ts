@@ -10,6 +10,7 @@ import {
   szakmesterBannersTable,
   szakmesterArticlesTable,
   szakmesterLikesTable,
+  szakmesterSuggestedCategoriesTable,
 } from "@workspace/db";
 import { eq, desc, sql, and, isNull } from "drizzle-orm";
 import multer from "multer";
@@ -462,6 +463,87 @@ router.get("/likes/stats", async (_req, res) => {
     .orderBy(desc(sql`count(*)`))
     .limit(20);
   res.json(stats);
+});
+
+// ─── JAVASOLT KATEGÓRIÁK ─────────────────────────────────────────────────────
+
+router.get("/suggested-categories", async (_req, res) => {
+  const rows = await db
+    .select()
+    .from(szakmesterSuggestedCategoriesTable)
+    .orderBy(desc(szakmesterSuggestedCategoriesTable.createdAt));
+  res.json(rows);
+});
+
+router.post("/suggested-categories/:id/approve", async (req, res) => {
+  const id = parseInt(req.params.id, 10);
+  const { icon, group, adminNotes } = req.body as { icon?: string; group?: string; adminNotes?: string };
+
+  const [suggestion] = await db
+    .select()
+    .from(szakmesterSuggestedCategoriesTable)
+    .where(eq(szakmesterSuggestedCategoriesTable.id, id));
+
+  if (!suggestion) {
+    res.status(404).json({ error: "Nem található" });
+    return;
+  }
+
+  const name = suggestion.name;
+  const finalGroup = group ?? suggestion.group;
+  const finalIcon = icon ?? suggestion.icon;
+  const slug = name
+    .toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+  const existing = await db
+    .select()
+    .from(szakmesterCategoriesTable)
+    .where(eq(szakmesterCategoriesTable.slug, slug));
+
+  if (existing.length === 0) {
+    await db.insert(szakmesterCategoriesTable).values({
+      name,
+      slug,
+      icon: finalIcon,
+      group: finalGroup,
+      isActive: true,
+      sortOrder: 999,
+    });
+  }
+
+  const [updated] = await db
+    .update(szakmesterSuggestedCategoriesTable)
+    .set({ status: "approved", adminNotes: adminNotes ?? null, reviewedAt: new Date() })
+    .where(eq(szakmesterSuggestedCategoriesTable.id, id))
+    .returning();
+
+  res.json({ ok: true, suggestion: updated });
+});
+
+router.post("/suggested-categories/:id/reject", async (req, res) => {
+  const id = parseInt(req.params.id, 10);
+  const { adminNotes } = req.body as { adminNotes?: string };
+
+  const [updated] = await db
+    .update(szakmesterSuggestedCategoriesTable)
+    .set({ status: "rejected", adminNotes: adminNotes ?? null, reviewedAt: new Date() })
+    .where(eq(szakmesterSuggestedCategoriesTable.id, id))
+    .returning();
+
+  if (!updated) {
+    res.status(404).json({ error: "Nem található" });
+    return;
+  }
+  res.json({ ok: true, suggestion: updated });
+});
+
+router.delete("/suggested-categories/:id", async (req, res) => {
+  const id = parseInt(req.params.id, 10);
+  await db.delete(szakmesterSuggestedCategoriesTable).where(eq(szakmesterSuggestedCategoriesTable.id, id));
+  res.json({ ok: true });
 });
 
 export default router;

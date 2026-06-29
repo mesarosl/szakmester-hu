@@ -259,3 +259,18 @@ export const szakmesterArticlesTable = pgTable("szakmester_articles", {
 export const insertArticleSchema = createInsertSchema(szakmesterArticlesTable).omit({ id: true, createdAt: true, updatedAt: true });
 export type InsertArticle = z.infer<typeof insertArticleSchema>;
 export type Article = typeof szakmesterArticlesTable.$inferSelect;
+
+export const szakmesterSuggestedCategoriesTable = pgTable("szakmester_suggested_categories", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  group: text("group").notNull().default("egyeb"),
+  icon: text("icon").notNull().default("📌"),
+  suggestedByEmail: text("suggested_by_email"),
+  suggestedByName: text("suggested_by_name"),
+  status: text("status").notNull().default("pending"),
+  adminNotes: text("admin_notes"),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  reviewedAt: timestamp("reviewed_at", { withTimezone: true }),
+});
+
+export type SuggestedCategory = typeof szakmesterSuggestedCategoriesTable.$inferSelect;
