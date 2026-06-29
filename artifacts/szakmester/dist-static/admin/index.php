@@ -794,15 +794,16 @@ if ($tab === 'pending' && canDo('masters')) {
 if ($tab === 'settings' && isAdmin()) {
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_settings'])) {
         $settings = [
-            'site_name'     => trim($_POST['site_name'] ?? ''),
-            'tagline'       => trim($_POST['tagline'] ?? ''),
-            'contact_email' => trim($_POST['contact_email'] ?? ''),
-            'contact_phone' => trim($_POST['contact_phone'] ?? ''),
-            'facebook'      => trim($_POST['facebook'] ?? ''),
-            'instagram'     => trim($_POST['instagram'] ?? ''),
-            'tiktok'        => trim($_POST['tiktok'] ?? ''),
-            'youtube'       => trim($_POST['youtube'] ?? ''),
-            'footer_note'   => trim($_POST['footer_note'] ?? ''),
+            'site_name'       => trim($_POST['site_name'] ?? ''),
+            'tagline'         => trim($_POST['tagline'] ?? ''),
+            'contact_email'   => trim($_POST['contact_email'] ?? ''),
+            'contact_phone'   => trim($_POST['contact_phone'] ?? ''),
+            'insurance_email' => trim($_POST['insurance_email'] ?? 'hajnal.luca@generalimail.hu'),
+            'facebook'        => trim($_POST['facebook'] ?? ''),
+            'instagram'       => trim($_POST['instagram'] ?? ''),
+            'tiktok'          => trim($_POST['tiktok'] ?? ''),
+            'youtube'         => trim($_POST['youtube'] ?? ''),
+            'footer_note'     => trim($_POST['footer_note'] ?? ''),
         ];
         writeJson(SETTINGS_FILE, $settings);
         // Azonnali hatás a weboldalon: data/site-settings.json-ba is írunk
@@ -1753,6 +1754,11 @@ elseif ($tab === 'settings' && isAdmin()): ?>
       <div class="col-md-6"><label class="form-label fw-bold">Szlogen / tagline</label><input type="text" name="tagline" class="form-control mb-2" value="<?= h($settings['tagline']??'') ?>"></div>
       <div class="col-md-6"><label class="form-label fw-bold">Kapcsolati email</label><input type="email" name="contact_email" class="form-control mb-2" value="<?= h($settings['contact_email']??'') ?>"></div>
       <div class="col-md-6"><label class="form-label fw-bold">Kapcsolati telefon</label><input type="text" name="contact_phone" class="form-control mb-2" value="<?= h($settings['contact_phone']??'') ?>"></div>
+      <div class="col-12">
+        <label class="form-label fw-bold">🛡️ Biztosítási kérelmek email-je <span class="badge bg-warning text-dark ms-1">Partner email</span></label>
+        <input type="email" name="insurance_email" class="form-control mb-1" value="<?= h($settings['insurance_email']??'hajnal.luca@generalimail.hu') ?>" placeholder="hajnal.luca@generalimail.hu">
+        <div class="form-text text-muted small">Erre a címre érkeznek az oldalról beküldött biztosítási ajánlatkérők. Ha partnert váltasz, csak írd át és mentsd el.</div>
+      </div>
       <div class="col-12"><label class="form-label fw-bold">Lábléc megjegyzés</label><input type="text" name="footer_note" class="form-control mb-2" value="<?= h($settings['footer_note']??'') ?>"></div>
     </div>
     <h6 class="fw-black mb-3" style="color:var(--navy)">📱 Közösségi média linkek</h6>
