@@ -239,6 +239,22 @@ router.post("/jobs/:id/upload-images", jobUpload.array("images", 3), async (req,
   res.json({ urls: newUrls, job });
 });
 
+router.put("/jobs/:id", async (req, res) => {
+  const id = Number(req.params.id);
+  const { title, description, category, city, county, zipCode, startDate, deadline, posterName, phone, email, whatsappPhone, viberPhone } = req.body as Partial<{
+    title: string; description: string; category: string; city: string; county: string;
+    zipCode: string | null; startDate: string; deadline: string; posterName: string;
+    phone: string | null; email: string | null; whatsappPhone: string | null; viberPhone: string | null;
+  }>;
+  const [job] = await db
+    .update(szakmesterJobsTable)
+    .set({ title, description, category, city, county, zipCode, startDate, deadline, posterName, phone, email, whatsappPhone, viberPhone })
+    .where(eq(szakmesterJobsTable.id, id))
+    .returning();
+  if (!job) { res.status(404).json({ error: "Nem található" }); return; }
+  res.json(job);
+});
+
 router.delete("/jobs/:id", async (req, res) => {
   const id = Number(req.params.id);
   await db.update(szakmesterJobsTable).set({ deletedAt: new Date() }).where(eq(szakmesterJobsTable.id, id));
@@ -307,6 +323,23 @@ router.post("/job-seekers/:id/approve", async (req, res) => {
   const [seeker] = await db
     .update(szakmesterJobSeekersTable)
     .set({ isApproved: true })
+    .where(eq(szakmesterJobSeekersTable.id, id))
+    .returning();
+  if (!seeker) { res.status(404).json({ error: "Nem található" }); return; }
+  res.json(seeker);
+});
+
+router.put("/job-seekers/:id", async (req, res) => {
+  const id = Number(req.params.id);
+  const { name, county, city, birthYear, specialty, workHistory, workType, phone, email, whatsapp, viber, contactPreference, bio, availableFrom, availableTo } = req.body as Partial<{
+    name: string; county: string; city: string; birthYear: number; specialty: string;
+    workHistory: string; workType: string | null; phone: string | null; email: string | null;
+    whatsapp: string | null; viber: string | null; contactPreference: string | null;
+    bio: string | null; availableFrom: string | null; availableTo: string | null;
+  }>;
+  const [seeker] = await db
+    .update(szakmesterJobSeekersTable)
+    .set({ name, county, city, birthYear, specialty, workHistory, workType, phone, email, whatsapp, viber, contactPreference, bio, availableFrom, availableTo })
     .where(eq(szakmesterJobSeekersTable.id, id))
     .returning();
   if (!seeker) { res.status(404).json({ error: "Nem található" }); return; }

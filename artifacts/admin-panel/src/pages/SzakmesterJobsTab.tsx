@@ -1,6 +1,166 @@
 import { useState, useEffect } from "react";
-import { szApi, type SzJob } from "../lib/api";
+import { szApi, type SzJob } from "../lib/szakmester-api";
 import { JobPreviewModal, UploadButton } from "../components/szakmester-previews";
+
+function JobEditModal({ job, onClose, onSaved }: { job: SzJob; onClose: () => void; onSaved: () => void }) {
+  const [form, setForm] = useState({
+    title: job.title,
+    description: job.description,
+    category: job.category,
+    city: job.city,
+    county: job.county,
+    zipCode: job.zipCode ?? "",
+    startDate: job.startDate ?? "",
+    deadline: job.deadline ?? "",
+    posterName: job.posterName,
+    phone: job.phone ?? "",
+    email: job.email ?? "",
+    whatsappPhone: job.whatsappPhone ?? "",
+    viberPhone: job.viberPhone ?? "",
+  });
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const f = (k: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
+    setForm(prev => ({ ...prev, [k]: e.target.value }));
+
+  async function handleSave() {
+    if (!form.title || !form.description) { setError("Cím és leírás kötelező"); return; }
+    setSaving(true);
+    setError(null);
+    try {
+      await szApi.updateJob(job.id, {
+        ...form,
+        zipCode: form.zipCode || null,
+        phone: form.phone || null,
+        email: form.email || null,
+        whatsappPhone: form.whatsappPhone || null,
+        viberPhone: form.viberPhone || null,
+      });
+      onSaved();
+      onClose();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Mentési hiba");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  return (
+    <div className="fixed inset-0 bg-black/60 z-50 flex items-start justify-center p-4 overflow-y-auto">
+      <div className="bg-card border border-border rounded-2xl shadow-2xl w-full max-w-2xl my-4">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-border">
+          <div>
+            <h3 className="font-bold text-lg">✏️ Hirdetés szerkesztése</h3>
+            <p className="text-xs text-muted-foreground">#{job.id} · {job.approvedAt ? "✅ Jóváhagyott" : "⏳ Várakozó"}</p>
+          </div>
+          <button onClick={onClose} className="text-muted-foreground hover:text-foreground text-xl font-bold">✕</button>
+        </div>
+
+        <div className="px-6 py-5 space-y-4 max-h-[75vh] overflow-y-auto">
+          {error && <div className="rounded-xl border border-red-200 bg-red-50 text-red-700 px-4 py-3 text-sm">{error}</div>}
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="sm:col-span-2">
+              <label className="block text-xs font-semibold text-muted-foreground mb-1">Cím*</label>
+              <input className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm" value={form.title} onChange={f("title")} />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-muted-foreground mb-1">Kategória</label>
+              <input className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm" value={form.category} onChange={f("category")} />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-muted-foreground mb-1">Feladó neve</label>
+              <input className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm" value={form.posterName} onChange={f("posterName")} />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-muted-foreground mb-1">Város</label>
+              <input className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm" value={form.city} onChange={f("city")} />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-muted-foreground mb-1">Megye</label>
+              <input className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm" value={form.county} onChange={f("county")} />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-muted-foreground mb-1">Irányítószám</label>
+              <input className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm" value={form.zipCode} onChange={f("zipCode")} />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-muted-foreground mb-1">Telefon</label>
+              <input className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm" value={form.phone} onChange={f("phone")} />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-muted-foreground mb-1">E-mail</label>
+              <input className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm" value={form.email} onChange={f("email")} />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-muted-foreground mb-1">WhatsApp</label>
+              <input className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm" value={form.whatsappPhone} onChange={f("whatsappPhone")} />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-muted-foreground mb-1">Viber</label>
+              <input className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm" value={form.viberPhone} onChange={f("viberPhone")} />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-muted-foreground mb-1">Kezdési dátum</label>
+              <input type="date" className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm" value={form.startDate} onChange={f("startDate")} />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-muted-foreground mb-1">Határidő</label>
+              <input type="date" className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm" value={form.deadline} onChange={f("deadline")} />
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-muted-foreground mb-1">Leírás*</label>
+            <textarea rows={5} className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm resize-none" value={form.description} onChange={f("description")} />
+          </div>
+
+          {job.images.length > 0 && (
+            <div>
+              <label className="block text-xs font-semibold text-muted-foreground mb-2">Képek ({job.images.length})</label>
+              <div className="flex gap-2 flex-wrap">
+                {job.images.map((img, i) => (
+                  <img key={i} src={img} alt="" className="w-24 h-24 object-cover rounded-xl border border-border"
+                    onError={e => { (e.target as HTMLImageElement).style.display = "none"; }} />
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+
+        <div className="px-6 py-4 border-t border-border flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
+            {!job.approvedAt && (
+              <button
+                onClick={async () => { await szApi.approveJob(job.id); onSaved(); onClose(); }}
+                className="px-4 py-2 rounded-lg bg-green-600 text-white text-sm font-semibold hover:bg-green-700"
+              >
+                ✅ Jóváhagyás
+              </button>
+            )}
+            <button
+              onClick={async () => { if (!confirm("Biztosan elutasítod?")) return; await szApi.rejectJob(job.id); onSaved(); onClose(); }}
+              className="px-4 py-2 rounded-lg bg-red-50 text-red-700 text-sm font-semibold hover:bg-red-100 border border-red-200"
+            >
+              ❌ Elutasítás
+            </button>
+          </div>
+          <div className="flex items-center gap-2">
+            <button onClick={onClose} className="px-4 py-2 rounded-lg border border-border text-sm hover:bg-muted">Mégse</button>
+            <button
+              onClick={() => void handleSave()}
+              disabled={saving}
+              className="px-5 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 disabled:opacity-50"
+            >
+              {saving ? "Mentés..." : "💾 Mentés"}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function SzakmesterJobsTab() {
   const [jobs, setJobs] = useState<SzJob[]>([]);
@@ -9,6 +169,7 @@ export default function SzakmesterJobsTab() {
   const [filter, setFilter] = useState<"all" | "pending" | "approved">("pending");
   const [search, setSearch] = useState("");
   const [preview, setPreview] = useState<SzJob | null>(null);
+  const [editing, setEditing] = useState<SzJob | null>(null);
 
   function load() {
     setLoading(true);
@@ -19,17 +180,6 @@ export default function SzakmesterJobsTab() {
   }
 
   useEffect(() => { load(); }, []);
-
-  async function handleApprove(id: number) {
-    await szApi.approveJob(id);
-    load();
-  }
-
-  async function handleReject(id: number) {
-    if (!confirm("Biztosan elutasítod ezt a hirdetést?")) return;
-    await szApi.rejectJob(id);
-    load();
-  }
 
   const filtered = jobs.filter((j) => {
     if (filter === "pending" && j.approvedAt) return false;
@@ -85,7 +235,7 @@ export default function SzakmesterJobsTab() {
       </div>
 
       <div className="mb-4 px-3 py-2 bg-blue-50 border border-blue-200 rounded-xl text-xs text-blue-700 flex items-center gap-2">
-        💡 Kattints a <strong>👁️ Előnézet</strong> gombra, hogy lásd hogyan jelenik meg a hirdetés a szakmester.hu munkabörze oldalán
+        💡 Kattints bármelyik <strong>hirdetés sorára</strong> a részletek megtekintéséhez és szerkesztéséhez
       </div>
 
       {error && <div className="mb-4 rounded-xl border border-red-200 bg-red-50 text-red-700 px-4 py-3 text-sm">{error}</div>}
@@ -99,28 +249,27 @@ export default function SzakmesterJobsTab() {
           {filter === "pending" ? "✅ Nincs várakozó hirdetés!" : "Nincs megjeleníthető hirdetés."}
         </div>
       ) : (
-        <div className="space-y-3">
+        <div className="space-y-2">
           {filtered.map((job) => (
-            <div key={job.id}
-              className={`rounded-2xl border p-5 transition-all hover:shadow-md ${
-                job.approvedAt ? "border-green-200 bg-green-50/20" : "border-yellow-200 bg-yellow-50/30"
-              }`}>
-              <div className="flex flex-col sm:flex-row sm:items-start gap-4">
+            <div
+              key={job.id}
+              onClick={() => setEditing(job)}
+              className={`rounded-2xl border p-4 transition-all hover:shadow-md cursor-pointer ${
+                job.approvedAt ? "border-green-200 bg-green-50/20 hover:border-green-400" : "border-yellow-200 bg-yellow-50/30 hover:border-yellow-400"
+              }`}
+            >
+              <div className="flex flex-col sm:flex-row sm:items-start gap-3">
 
-                {/* Képek thumbnailok */}
                 {job.images.length > 0 && (
                   <div className="flex gap-1.5 shrink-0">
                     {job.images.slice(0, 2).map((img, i) => (
-                      <button key={i} onClick={() => setPreview(job)} className="group">
-                        <img src={img} alt="" className="w-16 h-16 object-cover rounded-xl border-2 border-border group-hover:border-blue-400 cursor-zoom-in transition-all"
-                          onError={e => { (e.target as HTMLImageElement).style.display = "none"; }} />
-                      </button>
+                      <img key={i} src={img} alt="" className="w-14 h-14 object-cover rounded-xl border-2 border-border"
+                        onError={e => { (e.target as HTMLImageElement).style.display = "none"; }} />
                     ))}
                     {job.images.length > 2 && (
-                      <button onClick={() => setPreview(job)}
-                        className="w-16 h-16 rounded-xl bg-muted border border-border flex items-center justify-center text-xs font-bold text-muted-foreground hover:bg-muted/70">
+                      <div className="w-14 h-14 rounded-xl bg-muted border border-border flex items-center justify-center text-xs font-bold text-muted-foreground">
                         +{job.images.length - 2}
-                      </button>
+                      </div>
                     )}
                   </div>
                 )}
@@ -133,15 +282,11 @@ export default function SzakmesterJobsTab() {
                     <span className="text-xs text-muted-foreground">#{job.id}</span>
                     <span className="text-xs bg-muted px-2 py-0.5 rounded-full">{job.category}</span>
                     {job.images.length > 0 && (
-                      <span className="text-xs bg-amber-100 text-amber-700 font-bold px-2 py-0.5 rounded-full">
-                        📷 {job.images.length} kép
-                      </span>
+                      <span className="text-xs bg-amber-100 text-amber-700 font-bold px-2 py-0.5 rounded-full">📷 {job.images.length}</span>
                     )}
                   </div>
-
                   <h3 className="font-semibold text-base">{job.title}</h3>
                   <p className="text-sm text-muted-foreground mt-1 line-clamp-2">{job.description}</p>
-
                   <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
                     <span>📍 {job.city}, {job.county}{job.zipCode ? ` (${job.zipCode})` : ""}</span>
                     <span>👤 {job.posterName}</span>
@@ -152,33 +297,24 @@ export default function SzakmesterJobsTab() {
                   </div>
                 </div>
 
-                {/* Akció gombok */}
-                <div className="flex flex-col gap-2 shrink-0">
+                <div className="flex flex-col gap-1.5 shrink-0" onClick={e => e.stopPropagation()}>
                   <button
                     onClick={() => setPreview(job)}
-                    className="px-3 py-2 rounded-xl bg-blue-600 text-white text-sm font-bold hover:bg-blue-700 transition-colors flex items-center gap-1.5"
+                    className="px-3 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 transition-colors"
                   >
                     👁️ Előnézet
                   </button>
-                  <UploadButton label="Kép hozzáadása" multiple size="sm"
+                  <button
+                    onClick={() => setEditing(job)}
+                    className="px-3 py-1.5 rounded-xl bg-amber-100 text-amber-700 text-xs font-bold hover:bg-amber-200 transition-colors"
+                  >
+                    ✏️ Szerkesztés
+                  </button>
+                  <UploadButton label="Kép" multiple size="sm"
                     onUpload={async files => {
                       await szApi.uploadJobImages(job.id, files.slice(0, 3));
                       load();
                     }} />
-                  {!job.approvedAt && (
-                    <button
-                      onClick={() => void handleApprove(job.id)}
-                      className="px-3 py-2 rounded-xl bg-green-600 text-white text-sm font-semibold hover:bg-green-700 flex items-center gap-1.5"
-                    >
-                      ✅ Jóváhagyás
-                    </button>
-                  )}
-                  <button
-                    onClick={() => void handleReject(job.id)}
-                    className="px-3 py-2 rounded-xl bg-red-100 text-red-700 text-sm font-semibold hover:bg-red-200 flex items-center gap-1.5"
-                  >
-                    ❌ Elutasítás
-                  </button>
                 </div>
               </div>
             </div>
@@ -191,6 +327,14 @@ export default function SzakmesterJobsTab() {
           job={preview}
           onClose={() => setPreview(null)}
           onRefresh={load}
+        />
+      )}
+
+      {editing && (
+        <JobEditModal
+          job={editing}
+          onClose={() => setEditing(null)}
+          onSaved={load}
         />
       )}
     </div>

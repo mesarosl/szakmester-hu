@@ -219,6 +219,8 @@ export const szApi = {
     req<SzJob>(`/jobs/${id}/approve`, { method: "POST" }),
   rejectJob: (id: number) =>
     req<SzJob>(`/jobs/${id}/reject`, { method: "POST" }),
+  updateJob: (id: number, data: Partial<SzJob>) =>
+    req<SzJob>(`/jobs/${id}`, { method: "PUT", body: JSON.stringify(data) }),
 
   getUsers: () => req<SzUser[]>("/users"),
   updateUser: (id: number, data: { isActive?: boolean; isVerified?: boolean; role?: string }) =>
@@ -255,6 +257,8 @@ export const szApi = {
   getSeekers: () => req<SzJobSeeker[]>("/job-seekers"),
   approveSeeker: (id: number) =>
     req<SzJobSeeker>(`/job-seekers/${id}/approve`, { method: "POST" }),
+  updateSeeker: (id: number, data: Partial<SzJobSeeker>) =>
+    req<SzJobSeeker>(`/job-seekers/${id}`, { method: "PUT", body: JSON.stringify(data) }),
   deleteSeeker: (id: number) =>
     req<{ ok: boolean }>(`/job-seekers/${id}`, { method: "DELETE" }),
 

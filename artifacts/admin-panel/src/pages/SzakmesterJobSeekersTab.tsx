@@ -1,12 +1,200 @@
 import { useState, useEffect } from "react";
 import { szApi, type SzJobSeeker } from "../lib/szakmester-api";
 
+function SeekerEditModal({ seeker, onClose, onSaved }: { seeker: SzJobSeeker; onClose: () => void; onSaved: () => void }) {
+  const [form, setForm] = useState({
+    name: seeker.name,
+    county: seeker.county,
+    city: seeker.city,
+    birthYear: String(seeker.birthYear ?? ""),
+    specialty: seeker.specialty,
+    workHistory: seeker.workHistory ?? "",
+    workType: seeker.workType ?? "full",
+    phone: seeker.phone ?? "",
+    email: seeker.email ?? "",
+    whatsapp: seeker.whatsapp ?? "",
+    viber: seeker.viber ?? "",
+    contactPreference: seeker.contactPreference ?? "phone",
+    bio: seeker.bio ?? "",
+    availableFrom: seeker.availableFrom ?? "",
+    availableTo: seeker.availableTo ?? "",
+  });
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const f = (k: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
+    setForm(prev => ({ ...prev, [k]: e.target.value }));
+
+  async function handleSave() {
+    if (!form.name || !form.specialty) { setError("Név és szakma kötelező"); return; }
+    setSaving(true);
+    setError(null);
+    try {
+      await szApi.updateSeeker(seeker.id, {
+        ...form,
+        birthYear: form.birthYear ? Number(form.birthYear) : undefined,
+        phone: form.phone || null,
+        email: form.email || null,
+        whatsapp: form.whatsapp || null,
+        viber: form.viber || null,
+        bio: form.bio || null,
+        availableFrom: form.availableFrom || null,
+        availableTo: form.availableTo || null,
+      });
+      onSaved();
+      onClose();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Mentési hiba");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function handleApprove() {
+    await szApi.approveSeeker(seeker.id);
+    onSaved();
+    onClose();
+  }
+
+  async function handleDelete() {
+    if (!confirm("Biztosan törlöd ezt a munkakeresőt?")) return;
+    await szApi.deleteSeeker(seeker.id);
+    onSaved();
+    onClose();
+  }
+
+  return (
+    <div className="fixed inset-0 bg-black/60 z-50 flex items-start justify-center p-4 overflow-y-auto">
+      <div className="bg-card border border-border rounded-2xl shadow-2xl w-full max-w-2xl my-4">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-border">
+          <div>
+            <h3 className="font-bold text-lg">✏️ Munkakereső szerkesztése</h3>
+            <p className="text-xs text-muted-foreground">
+              #{seeker.id} · {seeker.isApproved ? "✅ Aktív" : "⏳ Várakozó"} · {new Date(seeker.createdAt).toLocaleDateString("hu-HU")}
+            </p>
+          </div>
+          <button onClick={onClose} className="text-muted-foreground hover:text-foreground text-xl font-bold">✕</button>
+        </div>
+
+        <div className="px-6 py-5 space-y-4 max-h-[75vh] overflow-y-auto">
+          {error && <div className="rounded-xl border border-red-200 bg-red-50 text-red-700 px-4 py-3 text-sm">{error}</div>}
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label className="block text-xs font-semibold text-muted-foreground mb-1">Név*</label>
+              <input className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm" value={form.name} onChange={f("name")} />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-muted-foreground mb-1">Születési év</label>
+              <input type="number" min="1940" max="2010" className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm" value={form.birthYear} onChange={f("birthYear")} />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-muted-foreground mb-1">Szakma*</label>
+              <input className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm" value={form.specialty} onChange={f("specialty")} />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-muted-foreground mb-1">Munkaidő típusa</label>
+              <select className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm" value={form.workType} onChange={f("workType")}>
+                <option value="full">Teljes munkaidő</option>
+                <option value="part">Részmunkaidő</option>
+                <option value="contract">Vállalkozóként</option>
+              </select>
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-muted-foreground mb-1">Város</label>
+              <input className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm" value={form.city} onChange={f("city")} />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-muted-foreground mb-1">Megye</label>
+              <input className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm" value={form.county} onChange={f("county")} />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-muted-foreground mb-1">Telefon</label>
+              <input className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm" value={form.phone} onChange={f("phone")} />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-muted-foreground mb-1">E-mail</label>
+              <input className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm" value={form.email} onChange={f("email")} />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-muted-foreground mb-1">WhatsApp</label>
+              <input className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm" value={form.whatsapp} onChange={f("whatsapp")} />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-muted-foreground mb-1">Viber</label>
+              <input className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm" value={form.viber} onChange={f("viber")} />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-muted-foreground mb-1">Kapcsolatfelvétel preferencia</label>
+              <select className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm" value={form.contactPreference} onChange={f("contactPreference")}>
+                <option value="phone">Telefon</option>
+                <option value="email">E-mail</option>
+                <option value="whatsapp">WhatsApp</option>
+                <option value="viber">Viber</option>
+              </select>
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-muted-foreground mb-1">Elérhető-tól</label>
+              <input type="date" className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm" value={form.availableFrom} onChange={f("availableFrom")} />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-muted-foreground mb-1">Elérhető-ig</label>
+              <input type="date" className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm" value={form.availableTo} onChange={f("availableTo")} />
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-muted-foreground mb-1">Munkatörténet / Tapasztalat</label>
+            <textarea rows={3} className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm resize-none" value={form.workHistory} onChange={f("workHistory")} placeholder="Korábbi munkahelyek, tapasztalatok..." />
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-muted-foreground mb-1">Bemutatkozás (bio)</label>
+            <textarea rows={3} className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm resize-none" value={form.bio} onChange={f("bio")} placeholder="Rövid bemutatkozás..." />
+          </div>
+
+          <div className="rounded-xl bg-muted/30 border border-border p-3 text-xs text-muted-foreground space-y-1">
+            <div><strong>Likes:</strong> {seeker.likes}</div>
+            <div><strong>Feladva:</strong> {new Date(seeker.createdAt).toLocaleDateString("hu-HU")}</div>
+          </div>
+        </div>
+
+        <div className="px-6 py-4 border-t border-border flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
+            {!seeker.isApproved && (
+              <button onClick={() => void handleApprove()}
+                className="px-4 py-2 rounded-lg bg-green-600 text-white text-sm font-semibold hover:bg-green-700">
+                ✅ Jóváhagyás
+              </button>
+            )}
+            <button onClick={() => void handleDelete()}
+              className="px-4 py-2 rounded-lg bg-red-50 text-red-700 text-sm font-semibold hover:bg-red-100 border border-red-200">
+              🗑️ Törlés
+            </button>
+          </div>
+          <div className="flex items-center gap-2">
+            <button onClick={onClose} className="px-4 py-2 rounded-lg border border-border text-sm hover:bg-muted">Mégse</button>
+            <button
+              onClick={() => void handleSave()}
+              disabled={saving}
+              className="px-5 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 disabled:opacity-50"
+            >
+              {saving ? "Mentés..." : "💾 Mentés"}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function SzakmesterJobSeekersTab() {
   const [seekers, setSeekers] = useState<SzJobSeeker[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [filter, setFilter] = useState<"all" | "pending" | "approved">("all");
   const [search, setSearch] = useState("");
+  const [editing, setEditing] = useState<SzJobSeeker | null>(null);
 
   function load() {
     setLoading(true);
@@ -17,17 +205,6 @@ export default function SzakmesterJobSeekersTab() {
   }
 
   useEffect(() => { load(); }, []);
-
-  async function handleApprove(id: number) {
-    await szApi.approveSeeker(id);
-    load();
-  }
-
-  async function handleDelete(id: number) {
-    if (!confirm("Biztosan törlöd ezt a munkakeresőt?")) return;
-    await szApi.deleteSeeker(id);
-    load();
-  }
 
   const filtered = seekers.filter((s) => {
     if (filter === "pending" && s.isApproved) return false;
@@ -84,6 +261,10 @@ export default function SzakmesterJobSeekersTab() {
         </div>
       </div>
 
+      <div className="mb-4 px-3 py-2 bg-blue-50 border border-blue-200 rounded-xl text-xs text-blue-700 flex items-center gap-2">
+        💡 Kattints bármelyik <strong>sorra</strong> a részletek megtekintéséhez és szerkesztéséhez
+      </div>
+
       {loading ? (
         <div className="flex items-center justify-center py-16">
           <div className="w-8 h-8 rounded-full border-4 border-primary border-t-transparent animate-spin" />
@@ -107,14 +288,14 @@ export default function SzakmesterJobSeekersTab() {
                   <th className="text-left px-4 py-3 font-semibold text-muted-foreground">Elérhetőség</th>
                   <th className="text-left px-4 py-3 font-semibold text-muted-foreground">Állapot</th>
                   <th className="text-left px-4 py-3 font-semibold text-muted-foreground">Regisztrált</th>
-                  <th className="text-right px-4 py-3 font-semibold text-muted-foreground">Műveletek</th>
                 </tr>
               </thead>
               <tbody>
                 {filtered.map((s, idx) => (
                   <tr
                     key={s.id}
-                    className={`border-b border-border last:border-0 ${idx % 2 === 0 ? "bg-card" : "bg-muted/10"}`}
+                    onClick={() => setEditing(s)}
+                    className={`border-b border-border last:border-0 cursor-pointer hover:bg-primary/5 transition-colors ${idx % 2 === 0 ? "bg-card" : "bg-muted/10"}`}
                   >
                     <td className="px-4 py-3">
                       <div className="font-semibold">{s.name}</div>
@@ -138,14 +319,14 @@ export default function SzakmesterJobSeekersTab() {
                           ? "bg-purple-100 text-purple-700"
                           : "bg-gray-100 text-gray-700"
                       }`}>
-                        {s.workType === "full" ? "Teljes munkaidő" : s.workType === "part" ? "Részmunkaidő" : s.workType ?? "—"}
+                        {s.workType === "full" ? "Teljes" : s.workType === "part" ? "Részmunkaidő" : s.workType ?? "—"}
                       </span>
                     </td>
                     <td className="px-4 py-3 text-xs text-muted-foreground space-y-0.5">
                       {s.phone && <div>📞 {s.phone}</div>}
                       {s.email && <div>✉️ {s.email}</div>}
-                      {s.whatsapp && <div>💬 WA: {s.whatsapp}</div>}
-                      {s.viber && <div>📲 Viber: {s.viber}</div>}
+                      {s.whatsapp && <div>💬 WA</div>}
+                      {s.viber && <div>📲 Viber</div>}
                     </td>
                     <td className="px-4 py-3">
                       {s.isApproved ? (
@@ -156,24 +337,6 @@ export default function SzakmesterJobSeekersTab() {
                     </td>
                     <td className="px-4 py-3 text-xs text-muted-foreground whitespace-nowrap">
                       {new Date(s.createdAt).toLocaleDateString("hu-HU")}
-                    </td>
-                    <td className="px-4 py-3 text-right">
-                      <div className="flex items-center justify-end gap-2">
-                        {!s.isApproved && (
-                          <button
-                            onClick={() => void handleApprove(s.id)}
-                            className="px-3 py-1.5 rounded-lg bg-green-600 text-white text-xs font-semibold hover:bg-green-700 transition-colors"
-                          >
-                            Jóváhagy
-                          </button>
-                        )}
-                        <button
-                          onClick={() => void handleDelete(s.id)}
-                          className="px-3 py-1.5 rounded-lg bg-red-50 text-red-600 text-xs font-semibold hover:bg-red-100 transition-colors border border-red-200"
-                        >
-                          Töröl
-                        </button>
-                      </div>
                     </td>
                   </tr>
                 ))}
@@ -187,6 +350,14 @@ export default function SzakmesterJobSeekersTab() {
         <div className="mt-4 text-xs text-muted-foreground text-right">
           {filtered.length} rekord megjelenítve
         </div>
+      )}
+
+      {editing && (
+        <SeekerEditModal
+          seeker={editing}
+          onClose={() => setEditing(null)}
+          onSaved={load}
+        />
       )}
     </div>
   );

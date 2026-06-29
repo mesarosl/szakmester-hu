@@ -1,40 +1,29 @@
 import { useState, useEffect } from "react";
 import { szApi, type SzArticle } from "../lib/api";
 
-export default function SzakmesterArticlesTab() {
-  const [articles, setArticles] = useState<SzArticle[]>([]);
-  const [loading, setLoading] = useState(true);
+function ArticleEditModal({
+  article,
+  onClose,
+  onSaved,
+}: {
+  article: SzArticle | null;
+  onClose: () => void;
+  onSaved: () => void;
+}) {
+  const [form, setForm] = useState({
+    title: article?.title ?? "",
+    slug: article?.slug ?? "",
+    content: article?.content ?? "",
+    excerpt: article?.excerpt ?? "",
+    image: article?.image ?? "",
+    category: article?.category ?? "tipp",
+    isPublished: article?.isPublished ?? false,
+  });
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [showAdd, setShowAdd] = useState(false);
-  const [editId, setEditId] = useState<number | null>(null);
-  const [form, setForm] = useState({
-    title: "", slug: "", content: "", excerpt: "",
-    image: "", category: "tipp", isPublished: false,
-  });
-
-  function load() {
-    setLoading(true);
-    szApi.getArticles()
-      .then(setArticles)
-      .catch(() => setError("Betöltési hiba"))
-      .finally(() => setLoading(false));
-  }
-
-  useEffect(() => { load(); }, []);
 
   function slugify(t: string) {
     return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  }
-
-  function openEdit(a: SzArticle) {
-    setEditId(a.id);
-    setForm({
-      title: a.title, slug: a.slug, content: a.content,
-      excerpt: a.excerpt ?? "", image: a.image ?? "",
-      category: a.category, isPublished: a.isPublished,
-    });
-    setShowAdd(true);
   }
 
   async function handleSave() {
@@ -42,55 +31,43 @@ export default function SzakmesterArticlesTab() {
       setError("Cím, slug és tartalom kötelező"); return;
     }
     setSaving(true);
+    setError(null);
     try {
-      if (editId) {
-        await szApi.updateArticle(editId, form);
+      if (article) {
+        await szApi.updateArticle(article.id, form);
       } else {
         await szApi.createArticle(form);
       }
-      setShowAdd(false);
-      setEditId(null);
-      setForm({ title: "", slug: "", content: "", excerpt: "", image: "", category: "tipp", isPublished: false });
-      load();
+      onSaved();
+      onClose();
     } catch (e) {
       setError(e instanceof Error ? e.message : "Hiba");
-    } finally { setSaving(false); }
-  }
-
-  async function handleDelete(id: number) {
-    if (!confirm("Biztosan törlöd ezt a cikket?")) return;
-    await szApi.deleteArticle(id);
-    load();
-  }
-
-  function formatDate(d: string) {
-    return new Date(d).toLocaleDateString("hu-HU");
+    } finally {
+      setSaving(false);
+    }
   }
 
   return (
-    <div>
-      <div className="flex items-center justify-between mb-6">
-        <h2 className="text-xl font-bold">Tippek &amp; Trükkök – Cikkek</h2>
-        <button
-          onClick={() => { setShowAdd(!showAdd); setEditId(null); setForm({ title: "", slug: "", content: "", excerpt: "", image: "", category: "tipp", isPublished: false }); }}
-          className="px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90"
-        >
-          + Új cikk
-        </button>
-      </div>
+    <div className="fixed inset-0 bg-black/60 z-50 flex items-start justify-center p-4 overflow-y-auto">
+      <div className="bg-card border border-border rounded-2xl shadow-2xl w-full max-w-3xl my-4">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-border">
+          <div>
+            <h3 className="font-bold text-lg">{article ? "✏️ Cikk szerkesztése" : "➕ Új cikk"}</h3>
+            {article && <p className="text-xs text-muted-foreground">#{article.id} · {article.slug}</p>}
+          </div>
+          <button onClick={onClose} className="text-muted-foreground hover:text-foreground text-xl font-bold">✕</button>
+        </div>
 
-      {error && <div className="mb-4 rounded-xl border border-red-200 bg-red-50 text-red-700 px-4 py-3 text-sm">{error}</div>}
+        <div className="px-6 py-5 space-y-4 max-h-[75vh] overflow-y-auto">
+          {error && <div className="rounded-xl border border-red-200 bg-red-50 text-red-700 px-4 py-3 text-sm">{error}</div>}
 
-      {showAdd && (
-        <div className="mb-6 rounded-2xl border border-border bg-card p-6">
-          <h3 className="font-semibold mb-4">{editId ? "Cikk szerkesztése" : "Új cikk hozzáadása"}</h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-semibold text-muted-foreground mb-1">Cím*</label>
               <input
                 className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm"
                 value={form.title}
-                onChange={(e) => setForm({ ...form, title: e.target.value, slug: editId ? form.slug : slugify(e.target.value) })}
+                onChange={(e) => setForm({ ...form, title: e.target.value, slug: article ? form.slug : slugify(e.target.value) })}
                 placeholder="pl. Hogyan válasszunk villanyszerelőt?"
               />
             </div>
@@ -125,53 +102,108 @@ export default function SzakmesterArticlesTab() {
               />
             </div>
           </div>
-          <div className="mb-3">
+
+          <div>
             <label className="block text-xs font-semibold text-muted-foreground mb-1">Összefoglaló (excerpt)</label>
             <input
               className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm"
               value={form.excerpt}
               onChange={(e) => setForm({ ...form, excerpt: e.target.value })}
-              placeholder="Rövid összefoglaló..."
+              placeholder="Rövid összefoglaló a cikklistában..."
             />
           </div>
-          <div className="mb-3">
+
+          <div>
             <label className="block text-xs font-semibold text-muted-foreground mb-1">Tartalom* (HTML vagy szöveg)</label>
             <textarea
               className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm font-mono"
-              rows={8}
+              rows={10}
               value={form.content}
               onChange={(e) => setForm({ ...form, content: e.target.value })}
               placeholder="<p>A cikk szövege...</p>"
             />
           </div>
-          <div className="flex items-center gap-3 mb-4">
-            <label className="flex items-center gap-2 cursor-pointer">
-              <input
-                type="checkbox"
-                checked={form.isPublished}
-                onChange={(e) => setForm({ ...form, isPublished: e.target.checked })}
-                className="rounded"
-              />
-              <span className="text-sm font-medium">Azonnal publikálás</span>
-            </label>
-          </div>
-          <div className="flex gap-2">
-            <button
-              onClick={() => void handleSave()}
-              disabled={saving}
-              className="px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 disabled:opacity-50"
-            >
-              {saving ? "Mentés..." : "Mentés"}
-            </button>
-            <button
-              onClick={() => { setShowAdd(false); setEditId(null); setError(null); }}
-              className="px-4 py-2 rounded-lg border border-border text-sm hover:bg-muted"
-            >
-              Mégse
-            </button>
-          </div>
+
+          <label className="flex items-center gap-2 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={form.isPublished}
+              onChange={(e) => setForm({ ...form, isPublished: e.target.checked })}
+              className="rounded"
+            />
+            <span className="text-sm font-medium">Publikált (látható a weboldalon)</span>
+          </label>
+
+          {form.image && (
+            <div>
+              <label className="block text-xs font-semibold text-muted-foreground mb-1">Kép előnézet</label>
+              <img src={form.image} alt="" className="w-48 h-28 object-cover rounded-xl border border-border"
+                onError={e => { (e.target as HTMLImageElement).style.display = "none"; }} />
+            </div>
+          )}
         </div>
-      )}
+
+        <div className="px-6 py-4 border-t border-border flex items-center justify-end gap-3">
+          <button onClick={onClose} className="px-4 py-2 rounded-lg border border-border text-sm hover:bg-muted">Mégse</button>
+          <button
+            onClick={() => void handleSave()}
+            disabled={saving}
+            className="px-5 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 disabled:opacity-50"
+          >
+            {saving ? "Mentés..." : "💾 Mentés"}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function SzakmesterArticlesTab() {
+  const [articles, setArticles] = useState<SzArticle[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [editing, setEditing] = useState<SzArticle | "new" | null>(null);
+
+  function load() {
+    setLoading(true);
+    szApi.getArticles()
+      .then(setArticles)
+      .catch(() => setError("Betöltési hiba"))
+      .finally(() => setLoading(false));
+  }
+
+  useEffect(() => { load(); }, []);
+
+  async function handleDelete(id: number, e: React.MouseEvent) {
+    e.stopPropagation();
+    if (!confirm("Biztosan törlöd ezt a cikket?")) return;
+    await szApi.deleteArticle(id);
+    load();
+  }
+
+  function formatDate(d: string) {
+    return new Date(d).toLocaleDateString("hu-HU");
+  }
+
+  const catIcon: Record<string, string> = { tipp: "💡", trukk: "🔧", hir: "📰", video: "🎬" };
+
+  return (
+    <div>
+      <div className="flex items-center justify-between mb-6">
+        <h2 className="text-xl font-bold">Tippek &amp; Trükkök – Cikkek</h2>
+        <button
+          onClick={() => setEditing("new")}
+          className="px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90"
+        >
+          + Új cikk
+        </button>
+      </div>
+
+      <div className="mb-4 px-3 py-2 bg-blue-50 border border-blue-200 rounded-xl text-xs text-blue-700 flex items-center gap-2">
+        💡 Kattints bármelyik <strong>cikk sorára</strong> a szerkesztőhöz
+      </div>
+
+      {error && <div className="mb-4 rounded-xl border border-red-200 bg-red-50 text-red-700 px-4 py-3 text-sm">{error}</div>}
 
       {loading ? (
         <div className="flex items-center justify-center py-16">
@@ -197,32 +229,39 @@ export default function SzakmesterArticlesTab() {
               </thead>
               <tbody>
                 {articles.map((a, idx) => (
-                  <tr key={a.id} className={`border-b border-border last:border-0 ${idx % 2 === 0 ? "bg-card" : "bg-muted/10"}`}>
+                  <tr
+                    key={a.id}
+                    onClick={() => setEditing(a)}
+                    className={`border-b border-border last:border-0 cursor-pointer hover:bg-primary/5 transition-colors ${idx % 2 === 0 ? "bg-card" : "bg-muted/10"}`}
+                  >
                     <td className="px-4 py-3 text-muted-foreground">{a.id}</td>
                     <td className="px-4 py-3">
                       <div className="font-medium">{a.title}</div>
                       <div className="text-xs text-muted-foreground font-mono">{a.slug}</div>
+                      {a.excerpt && <div className="text-xs text-muted-foreground line-clamp-1 mt-0.5 max-w-xs">{a.excerpt}</div>}
                     </td>
-                    <td className="px-4 py-3 text-muted-foreground">{a.category}</td>
-                    <td className="px-4 py-3 text-muted-foreground">{formatDate(a.createdAt)}</td>
+                    <td className="px-4 py-3 text-muted-foreground">
+                      {catIcon[a.category] ?? "📄"} {a.category}
+                    </td>
+                    <td className="px-4 py-3 text-muted-foreground whitespace-nowrap">{formatDate(a.createdAt)}</td>
                     <td className="px-4 py-3">
                       <span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${a.isPublished ? "bg-green-100 text-green-700" : "bg-gray-100 text-gray-500"}`}>
-                        {a.isPublished ? "Publikált" : "Vázlat"}
+                        {a.isPublished ? "✅ Publikált" : "📝 Vázlat"}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-right">
+                    <td className="px-4 py-3 text-right" onClick={e => e.stopPropagation()}>
                       <div className="flex items-center justify-end gap-2">
                         <button
-                          onClick={() => openEdit(a)}
+                          onClick={() => setEditing(a)}
                           className="px-3 py-1 rounded-lg border border-border text-xs hover:bg-muted"
                         >
-                          Szerkesztés
+                          ✏️ Szerk.
                         </button>
                         <button
-                          onClick={() => void handleDelete(a.id)}
+                          onClick={(e) => void handleDelete(a.id, e)}
                           className="px-3 py-1 rounded-lg bg-red-50 text-red-600 text-xs hover:bg-red-100"
                         >
-                          Törlés
+                          🗑️
                         </button>
                       </div>
                     </td>
@@ -232,6 +271,14 @@ export default function SzakmesterArticlesTab() {
             </table>
           </div>
         </div>
+      )}
+
+      {editing !== null && (
+        <ArticleEditModal
+          article={editing === "new" ? null : editing}
+          onClose={() => setEditing(null)}
+          onSaved={load}
+        />
       )}
     </div>
   );
