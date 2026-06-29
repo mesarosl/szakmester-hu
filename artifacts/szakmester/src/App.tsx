@@ -27,6 +27,7 @@ import { MunkakersoRegisztracio } from "@/pages/MunkakersoRegisztracio";
 import { MegrendeloRegisztracio } from "@/pages/MegrendeloRegisztracio";
 import { Belepés } from "@/pages/Belepés";
 import { AdSenseAutoAds } from "@/components/ads/AdSenseAutoAds";
+import { useAnimatedFavicon } from "@/hooks/useAnimatedFavicon";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -69,6 +70,7 @@ function Router() {
 }
 
 function App() {
+  useAnimatedFavicon();
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>

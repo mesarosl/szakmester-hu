@@ -108,8 +108,8 @@ switch ($type) {
         break;
 
     case 'register-master':
-        $subject = '=?UTF-8?B?' . base64_encode('Új mester regisztráció: ' . s($data, 'firstName') . ' ' . s($data, 'lastName')) . '?=';
-        $body  = "ÚJ MESTER REGISZTRÁCIÓ" . nl() . str_repeat('-', 40) . nl();
+        $subject = '=?UTF-8?B?' . base64_encode('🔨 Új mester regisztráció: ' . s($data, 'firstName') . ' ' . s($data, 'lastName')) . '?=';
+        $body  = "🔨 ÚJ MESTER REGISZTRÁCIÓ — szakmester.hu" . nl() . str_repeat('=', 50) . nl();
         $body .= "Név: "       . s($data, 'firstName') . ' ' . s($data, 'lastName') . nl();
         $body .= "Email: "     . s($data, 'email')       . nl();
         $body .= "Cég neve: "  . s($data, 'companyName') . nl();
@@ -128,13 +128,21 @@ switch ($type) {
         $body .= "Instagram: "     . s($data, 'instagram')    . nl();
         $body .= "TikTok: "        . s($data, 'tiktok')       . nl();
         $body .= "YouTube: "       . s($data, 'youtube')      . nl();
+        if (s($data, 'suggestedCategory') !== '-') {
+            $body .= nl() . "💡 JAVASOLT KATEGÓRIA: " . s($data, 'suggestedCategory') . nl();
+        }
+        $body .= nl() . str_repeat('-', 50) . nl();
+        $body .= "🔐 ADMIN HOZZÁFÉRÉS:" . nl();
+        $body .= "Admin panel: https://www.szakmester.hu/admin/" . nl();
+        $body .= "Jelszó: szakmester2024" . nl();
+        $body .= str_repeat('-', 50) . nl();
         savePending('mester', $data);
         $pendingSaved = true;
         break;
 
     case 'register-worker':
-        $subject = '=?UTF-8?B?' . base64_encode('Új munkakereső regisztráció: ' . s($data, 'name')) . '?=';
-        $body  = "ÚJ MUNKAKERESŐ REGISZTRÁCIÓ" . nl() . str_repeat('-', 40) . nl();
+        $subject = '=?UTF-8?B?' . base64_encode('👷 Új munkakereső regisztráció: ' . s($data, 'name')) . '?=';
+        $body  = "👷 ÚJ MUNKAKERESŐ REGISZTRÁCIÓ — szakmester.hu" . nl() . str_repeat('=', 50) . nl();
         $body .= "Név: "          . s($data, 'name')        . nl();
         $body .= "Email: "        . s($data, 'email')       . nl();
         $body .= "Telefon: "      . s($data, 'phone')       . nl();
@@ -144,17 +152,27 @@ switch ($type) {
         $body .= "Születési év: " . s($data, 'birthYear')   . nl();
         $body .= "Munkavégzés: "  . s($data, 'workType')    . nl();
         $body .= nl() . "Tapasztalat:" . nl() . s($data, 'workHistory') . nl();
+        $body .= nl() . str_repeat('-', 50) . nl();
+        $body .= "🔐 ADMIN HOZZÁFÉRÉS:" . nl();
+        $body .= "Admin panel: https://www.szakmester.hu/admin/" . nl();
+        $body .= "Jelszó: szakmester2024" . nl();
+        $body .= str_repeat('-', 50) . nl();
         savePending('munkas', $data);
         $pendingSaved = true;
         break;
 
     case 'register-megrendelo':
-        $subject = '=?UTF-8?B?' . base64_encode('Új megrendelő: ' . s($data, 'firstName') . ' ' . s($data, 'lastName')) . '?=';
-        $body  = "ÚJ MEGRENDELŐ REGISZTRÁCIÓ" . nl() . str_repeat('-', 40) . nl();
+        $subject = '=?UTF-8?B?' . base64_encode('🏠 Új megrendelő: ' . s($data, 'firstName') . ' ' . s($data, 'lastName')) . '?=';
+        $body  = "🏠 ÚJ MEGRENDELŐ REGISZTRÁCIÓ — szakmester.hu" . nl() . str_repeat('=', 50) . nl();
         $body .= "Név: "    . s($data, 'firstName') . ' ' . s($data, 'lastName') . nl();
         $body .= "Email: "  . s($data, 'email')  . nl();
         $body .= "Telefon: ". s($data, 'phone')  . nl();
         $body .= "Cím: "    . s($data, 'city') . ', ' . s($data, 'county') . nl();
+        $body .= nl() . str_repeat('-', 50) . nl();
+        $body .= "🔐 ADMIN HOZZÁFÉRÉS:" . nl();
+        $body .= "Admin panel: https://www.szakmester.hu/admin/" . nl();
+        $body .= "Jelszó: szakmester2024" . nl();
+        $body .= str_repeat('-', 50) . nl();
         savePending('megrendelo', $data);
         $pendingSaved = true;
         break;
