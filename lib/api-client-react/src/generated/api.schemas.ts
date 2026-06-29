@@ -25,9 +25,32 @@ export interface Master {
   /** @nullable */
   packageEnd?: string | null;
   /** @nullable */
+  zipCode?: string | null;
+  /** @nullable */
   latitude?: number | null;
   /** @nullable */
   longitude?: number | null;
+  /** @nullable */
+  facebook?: string | null;
+  /** @nullable */
+  instagram?: string | null;
+  /** @nullable */
+  tiktok?: string | null;
+  /** @nullable */
+  youtube?: string | null;
+  /** @nullable */
+  website?: string | null;
+  /** @nullable */
+  whatsapp?: string | null;
+  /** @nullable */
+  viber?: string | null;
+  likes: number;
+  isApproved: boolean;
+  /** @nullable */
+  highlightColor?: string | null;
+  dailyViews: number;
+  /** @nullable */
+  dailyViewsDate?: string | null;
   createdAt?: string;
 }
 

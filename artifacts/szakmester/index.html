@@ -188,5 +188,29 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+// Szakmester.hu Analytics — egyszerű látogatói követés
+(function() {
+  try {
+    var t0 = Date.now();
+    var sid = sessionStorage.getItem('_sz_sid');
+    if (!sid) { sid = (Math.random().toString(36) + Date.now().toString(36)).slice(2, 18); sessionStorage.setItem('_sz_sid', sid); }
+    var sent = false;
+    function send(dur) {
+      if (sent && dur === 0) return;
+      var body = JSON.stringify({ page: location.pathname + location.hash, duration: dur|0, referrer: document.referrer || '', session: sid });
+      var url = '/php/track.php';
+      try {
+        if (dur > 0 && navigator.sendBeacon) { navigator.sendBeacon(url, new Blob([body], {type:'application/json'})); }
+        else { fetch(url, {method:'POST', body: body, headers:{'Content-Type':'application/json'}, keepalive: true}).catch(function(){}); }
+      } catch(e) {}
+    }
+    send(0);
+    function fin() { if (!sent) { sent = true; send(Math.round((Date.now() - t0) / 1000)); } }
+    window.addEventListener('beforeunload', fin);
+    document.addEventListener('visibilitychange', function() { if (document.hidden) fin(); });
+  } catch(e) {}
+})();
+    </script>
   </body>
 </html>

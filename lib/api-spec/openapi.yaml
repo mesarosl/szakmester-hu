@@ -455,10 +455,23 @@ components:
         packageDays: { type: integer }
         packageStart: { type: ["string", "null"] }
         packageEnd: { type: ["string", "null"] }
+        zipCode: { type: ["string", "null"] }
         latitude: { type: ["number", "null"] }
         longitude: { type: ["number", "null"] }
+        facebook: { type: ["string", "null"] }
+        instagram: { type: ["string", "null"] }
+        tiktok: { type: ["string", "null"] }
+        youtube: { type: ["string", "null"] }
+        website: { type: ["string", "null"] }
+        whatsapp: { type: ["string", "null"] }
+        viber: { type: ["string", "null"] }
+        likes: { type: integer }
+        isApproved: { type: boolean }
+        highlightColor: { type: ["string", "null"] }
+        dailyViews: { type: integer }
+        dailyViewsDate: { type: ["string", "null"] }
         createdAt: { type: string }
-      required: [id, name, category, city, county, description, views, packageDays]
+      required: [id, name, category, city, county, description, views, packageDays, likes, isApproved, dailyViews]
     Category:
       type: object
       properties:

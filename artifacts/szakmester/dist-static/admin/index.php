@@ -416,6 +416,7 @@ $tabPerms = [
     'mods'      => 'admin_only',
     'settings'  => 'admin_only',
     'content'   => 'admin_only',
+    'analytics' => 'admin_only',
 ];
 if (isset($tabPerms[$tab])) {
     $req = $tabPerms[$tab];
@@ -1126,6 +1127,7 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
     <a href="?tab=banners" class="<?= $tab==='banners'?'active':'' ?>">🖼️ Bannerek <span class="badge-cnt"><?= count($banners) ?></span></a>
     <?php endif; ?>
     <?php if (isAdmin()): ?>
+    <a href="?tab=analytics" class="<?= $tab==='analytics'?'active':'' ?>">📈 Analitika</a>
     <div class="nav-sep">Adminisztráció</div>
     <a href="?tab=mods" class="<?= $tab==='mods'?'active':'' ?>">👤 Moderátorok <span class="badge-cnt"><?= count($mods) ?></span></a>
     <a href="?tab=content" class="<?= $tab==='content'?'active':'' ?>">✏️ Oldaltartalom</a>
@@ -2074,7 +2076,287 @@ if (is_dir($imgDir)) {
     <button type="submit" name="add_slide" class="btn btn-outline-secondary px-4">➕ Új slide hozzáadása</button>
   </form>
 </div>
-<?php endif; ?>
+<?php elseif ($tab === 'analytics' && isAdmin()):
+// ── Analytics adatok betöltése és aggregálása ──────────────────────────────
+$analyticsFile = ADM_DIR . 'analytics.json';
+$events = file_exists($analyticsFile) ? (json_decode(file_get_contents($analyticsFile), true) ?: []) : [];
+
+// Összesítések
+$today       = date('Y-m-d');
+$yesterday   = date('Y-m-d', strtotime('-1 day'));
+$last7days   = [];
+for ($i = 6; $i >= 0; $i--) $last7days[] = date('Y-m-d', strtotime("-{$i} days"));
+
+// Napi bontás
+$byDay     = [];
+$byCountry = [];
+$byDevice  = [];
+$byPage    = [];
+$byRefCat  = [];
+$sessions  = [];
+
+foreach ($events as $e) {
+    $d  = $e['date'] ?? '';
+    $s  = $e['session'] ?? '';
+    $dur = (int)($e['duration'] ?? 0);
+    $cc  = $e['country'] ?? 'HU';
+    $cn  = $e['country_name'] ?? $cc;
+    $dev = $e['device'] ?? 'desktop';
+    $pg  = $e['page'] ?? '/';
+    $rc  = $e['ref_cat'] ?? 'direct';
+
+    if (!isset($byDay[$d])) $byDay[$d] = ['visits'=>0,'sessions'=>[],'duration_sum'=>0,'duration_cnt'=>0];
+    $byDay[$d]['visits']++;
+    $byDay[$d]['sessions'][$s] = true;
+    if ($dur > 0) { $byDay[$d]['duration_sum'] += $dur; $byDay[$d]['duration_cnt']++; }
+
+    if (!isset($byCountry[$cc])) $byCountry[$cc] = ['name'=>$cn,'count'=>0];
+    $byCountry[$cc]['count']++;
+
+    $byDevice[$dev] = ($byDevice[$dev] ?? 0) + 1;
+
+    // Oldal-lista (hash nélkül rövidítve)
+    $pgKey = preg_replace('/#.*/', '', $pg);
+    $pgKey = strlen($pgKey) > 50 ? substr($pgKey, 0, 47).'...' : $pgKey;
+    $byPage[$pgKey] = ($byPage[$pgKey] ?? 0) + 1;
+
+    $byRefCat[$rc] = ($byRefCat[$rc] ?? 0) + 1;
+}
+
+arsort($byCountry);
+arsort($byPage);
+
+$todayData = $byDay[$today] ?? ['visits'=>0,'sessions'=>[],'duration_sum'=>0,'duration_cnt'=>0];
+$yesterData = $byDay[$yesterday] ?? ['visits'=>0,'sessions'=>[],'duration_sum'=>0,'duration_cnt'=>0];
+$todayVisits   = $todayData['visits'];
+$todaySessions = count($todayData['sessions']);
+$todayAvgDur   = $todayData['duration_cnt'] > 0 ? round($todayData['duration_sum'] / $todayData['duration_cnt']) : 0;
+
+$totalVisits = count($events);
+$totalSessions = count(array_unique(array_column($events, 'session')));
+
+// Legutóbbi 15 látogató
+$recent = array_slice(array_reverse($events), 0, 15);
+
+// Heti max (bar chart skálázáshoz)
+$weekMax = 1;
+foreach ($last7days as $d) { if (($byDay[$d]['visits'] ?? 0) > $weekMax) $weekMax = $byDay[$d]['visits']; }
+
+$refLabels = ['direct'=>'Közvetlen','search'=>'Keresőből','social'=>'Közösségi','referral'=>'Más oldalról'];
+?>
+<div class="topbar" style="justify-content:space-between;align-items:center">
+  <h5 class="mb-0 fw-black" style="color:var(--navy)">📈 Analitika</h5>
+  <span class="text-muted small">Utolsó 30 nap — <?= count($events) ?> esemény</span>
+</div>
+
+<?php if (empty($events)): ?>
+<div class="form-card">
+  <div class="text-center py-5">
+    <div style="font-size:3rem">📊</div>
+    <h5 class="fw-black mt-3" style="color:var(--navy)">Még nincs adat</h5>
+    <p class="text-muted">Az analitika automatikusan gyűjt adatot, amint az oldalra érkeznek látogatók.<br>A tracker már aktív — az első látogatástól kezdve megjelennek itt az adatok.</p>
+  </div>
+</div>
+<?php else: ?>
+
+<!-- ── MAI NAPJÁRA ÖSSZEFOGLALÁS ─────────────────────────────────────────── -->
+<div class="row g-3 mb-3">
+  <div class="col-6 col-md-3">
+    <div class="stat-card">
+      <div><div class="num"><?= number_format($todayVisits,0,',',' ') ?></div><div class="lbl">Mai látogatás</div></div>
+      <div class="ic">📊</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="stat-card">
+      <div><div class="num"><?= number_format($todaySessions,0,',',' ') ?></div><div class="lbl">Mai munkamenet</div></div>
+      <div class="ic">👤</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="stat-card">
+      <div>
+        <div class="num"><?= $todayAvgDur > 0 ? gmdate('i:s', $todayAvgDur) : '—' ?></div>
+        <div class="lbl">Átl. idő az oldalon</div>
+      </div>
+      <div class="ic">⏱️</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="stat-card">
+      <div><div class="num"><?= number_format($totalVisits,0,',',' ') ?></div><div class="lbl">Össz. látogatás (30n)</div></div>
+      <div class="ic">🌐</div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3 mb-3">
+
+  <!-- ── HETI TREND ──────────────────────────────────────────────────────── -->
+  <div class="col-12 col-md-7">
+    <div class="form-card h-100">
+      <h6 class="fw-black mb-3" style="color:var(--navy)">📅 Utolsó 7 nap</h6>
+      <table class="table table-sm mb-0" style="font-size:.83rem">
+        <thead><tr><th>Dátum</th><th>Látogatás</th><th>Munkamenet</th><th>Átl. idő</th><th style="width:120px">Graf</th></tr></thead>
+        <tbody>
+        <?php foreach ($last7days as $d):
+          $dd  = $byDay[$d] ?? ['visits'=>0,'sessions'=>[],'duration_sum'=>0,'duration_cnt'=>0];
+          $vis = $dd['visits'];
+          $ses = count($dd['sessions']);
+          $dur = $dd['duration_cnt'] > 0 ? gmdate('i:s', round($dd['duration_sum']/$dd['duration_cnt'])) : '—';
+          $pct = $weekMax > 0 ? min(100, round($vis/$weekMax*100)) : 0;
+          $isToday = $d === $today;
+        ?>
+        <tr <?= $isToday ? 'style="background:#fff7ed"' : '' ?>>
+          <td class="fw-bold"><?= $isToday ? '🟠 Ma' : date('M j.', strtotime($d)) ?></td>
+          <td><?= number_format($vis,0,',',' ') ?></td>
+          <td><?= number_format($ses,0,',',' ') ?></td>
+          <td><?= $dur ?></td>
+          <td>
+            <div style="background:#e2e8f0;border-radius:4px;height:14px;overflow:hidden">
+              <div style="background:<?= $isToday?'#f97316':'#1e3a8a' ?>;height:100%;width:<?= $pct ?>%;border-radius:4px;transition:width .3s"></div>
+            </div>
+          </td>
+        </tr>
+        <?php endforeach; ?>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── ÖSSZESÍTŐK ──────────────────────────────────────────────────────── -->
+  <div class="col-12 col-md-5">
+    <div class="form-card mb-3">
+      <h6 class="fw-black mb-3" style="color:var(--navy)">💻 Eszköz típus</h6>
+      <?php
+        $totalDev = array_sum($byDevice);
+        foreach ($byDevice as $dev => $cnt):
+          $pct = $totalDev > 0 ? round($cnt/$totalDev*100) : 0;
+          $icon = $dev === 'mobile' ? '📱' : '🖥️';
+          $label = $dev === 'mobile' ? 'Mobil' : 'Asztali';
+      ?>
+      <div class="d-flex align-items-center gap-2 mb-2">
+        <span style="min-width:80px;font-size:.83rem"><?= $icon ?> <?= $label ?></span>
+        <div style="flex:1;background:#e2e8f0;border-radius:4px;height:12px;overflow:hidden">
+          <div style="background:<?= $dev==='mobile'?'#f97316':'#1e3a8a' ?>;height:100%;width:<?= $pct ?>%;border-radius:4px"></div>
+        </div>
+        <span style="font-size:.8rem;min-width:40px;text-align:right;color:#64748b"><?= $pct ?>%</span>
+      </div>
+      <?php endforeach; ?>
+    </div>
+
+    <div class="form-card">
+      <h6 class="fw-black mb-3" style="color:var(--navy)">🔗 Honnan jöttek</h6>
+      <?php
+        $totalRef = array_sum($byRefCat);
+        $refColors = ['direct'=>'#475569','search'=>'#16a34a','social'=>'#f97316','referral'=>'#0284c7'];
+        foreach ($byRefCat as $rc => $cnt):
+          $pct = $totalRef > 0 ? round($cnt/$totalRef*100) : 0;
+      ?>
+      <div class="d-flex align-items-center gap-2 mb-2">
+        <span style="min-width:100px;font-size:.8rem;color:#475569"><?= $refLabels[$rc] ?? $rc ?></span>
+        <div style="flex:1;background:#e2e8f0;border-radius:4px;height:12px;overflow:hidden">
+          <div style="background:<?= $refColors[$rc]??'#94a3b8' ?>;height:100%;width:<?= $pct ?>%;border-radius:4px"></div>
+        </div>
+        <span style="font-size:.8rem;min-width:50px;text-align:right;color:#64748b"><?= $cnt ?> (<?= $pct ?>%)</span>
+      </div>
+      <?php endforeach; ?>
+    </div>
+  </div>
+
+</div>
+
+<div class="row g-3 mb-3">
+
+  <!-- ── ORSZÁGOK ──────────────────────────────────────────────────────── -->
+  <div class="col-12 col-md-6">
+    <div class="form-card h-100">
+      <h6 class="fw-black mb-3" style="color:var(--navy)">🌍 Látogatók országa (top 10)</h6>
+      <?php
+        $topCountries = array_slice($byCountry, 0, 10, true);
+        $maxCountry   = max(array_column($topCountries, 'count') ?: [1]);
+        $flags = ['HU'=>'🇭🇺','DE'=>'🇩🇪','AT'=>'🇦🇹','US'=>'🇺🇸','SK'=>'🇸🇰','RO'=>'🇷🇴','GB'=>'🇬🇧','FR'=>'🇫🇷','CZ'=>'🇨🇿','PL'=>'🇵🇱','UA'=>'🇺🇦','HR'=>'🇭🇷','RS'=>'🇷🇸','IT'=>'🇮🇹','NL'=>'🇳🇱','CH'=>'🇨🇭','SE'=>'🇸🇪','CA'=>'🇨🇦','AU'=>'🇦🇺'];
+        foreach ($topCountries as $cc => $info):
+          $pct = $maxCountry > 0 ? round($info['count']/$maxCountry*100) : 0;
+          $flag = $flags[$cc] ?? '🏳️';
+      ?>
+      <div class="d-flex align-items-center gap-2 mb-2">
+        <span style="font-size:1.1rem"><?= $flag ?></span>
+        <span style="min-width:110px;font-size:.82rem;color:#374151"><?= h($info['name']) ?></span>
+        <div style="flex:1;background:#e2e8f0;border-radius:4px;height:12px;overflow:hidden">
+          <div style="background:#1e3a8a;height:100%;width:<?= $pct ?>%;border-radius:4px"></div>
+        </div>
+        <span style="font-size:.8rem;min-width:36px;text-align:right;color:#64748b"><?= $info['count'] ?></span>
+      </div>
+      <?php endforeach; ?>
+    </div>
+  </div>
+
+  <!-- ── TOP OLDALAK ──────────────────────────────────────────────────── -->
+  <div class="col-12 col-md-6">
+    <div class="form-card h-100">
+      <h6 class="fw-black mb-3" style="color:var(--navy)">📄 Legnézettebb oldalak (top 10)</h6>
+      <?php
+        $topPages = array_slice($byPage, 0, 10, true);
+        $maxPg    = max(array_values($topPages) ?: [1]);
+        foreach ($topPages as $pg => $cnt):
+          $pct = $maxPg > 0 ? round($cnt/$maxPg*100) : 0;
+          $pgLabel = $pg === '/' ? '🏠 Főoldal' : ($pg ?: '🏠 Főoldal');
+      ?>
+      <div class="d-flex align-items-center gap-2 mb-2">
+        <span style="flex:1;font-size:.8rem;color:#374151;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="<?= h($pg) ?>"><?= h($pgLabel) ?></span>
+        <div style="min-width:80px;background:#e2e8f0;border-radius:4px;height:12px;overflow:hidden">
+          <div style="background:#f97316;height:100%;width:<?= $pct ?>%;border-radius:4px"></div>
+        </div>
+        <span style="font-size:.8rem;min-width:32px;text-align:right;color:#64748b"><?= $cnt ?></span>
+      </div>
+      <?php endforeach; ?>
+    </div>
+  </div>
+
+</div>
+
+<!-- ── LEGUTÓBBI LÁTOGATÓK ────────────────────────────────────────────────── -->
+<div class="form-card">
+  <h6 class="fw-black mb-3" style="color:var(--navy)">🕐 Legutóbbi látogatók</h6>
+  <div class="table-responsive">
+    <table class="table table-sm table-hover" style="font-size:.8rem">
+      <thead class="table-light">
+        <tr><th>Időpont</th><th>Ország / Város</th><th>Oldal</th><th>Idő az oldalon</th><th>Eszköz</th><th>Forrás</th></tr>
+      </thead>
+      <tbody>
+        <?php foreach ($recent as $e):
+          $dur = (int)($e['duration'] ?? 0);
+          $durStr = $dur > 0 ? gmdate('i:s', $dur) : '—';
+          $cc = $e['country'] ?? 'HU';
+          $flags2 = ['HU'=>'🇭🇺','DE'=>'🇩🇪','AT'=>'🇦🇹','US'=>'🇺🇸','SK'=>'🇸🇰','RO'=>'🇷🇴','GB'=>'🇬🇧','FR'=>'🇫🇷'];
+          $flag2 = $flags2[$cc] ?? '🌐';
+          $ts = $e['ts'] ?? '';
+          $tsLocal = $ts ? date('M j. H:i', strtotime($ts)) : '';
+          $dev = ($e['device']??'desktop') === 'mobile' ? '📱' : '🖥️';
+          $refL = $refLabels[$e['ref_cat']??'direct'] ?? ($e['ref_cat']??'—');
+          $pgShow = $e['page'] ?? '/';
+          if (strlen($pgShow) > 35) $pgShow = substr($pgShow,0,32).'…';
+        ?>
+        <tr>
+          <td class="text-muted"><?= h($tsLocal) ?></td>
+          <td><?= $flag2 ?> <?= h($e['country_name']??$cc) ?><?= !empty($e['city']) ? ' / '.h($e['city']) : '' ?></td>
+          <td><code style="font-size:.77rem"><?= h($pgShow) ?></code></td>
+          <td><?= $durStr ?></td>
+          <td><?= $dev ?></td>
+          <td><span class="bc bc-cat" style="font-size:.7rem"><?= h($refL) ?></span></td>
+        </tr>
+        <?php endforeach; ?>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<?php endif; // empty $events
+
+endif; // tab === analytics
+
+?>
 
 </div><!-- /main -->
 
