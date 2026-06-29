@@ -452,13 +452,33 @@ if ($tab === 'masters') {
             'facebook'    => trim($_POST['facebook'] ?? '') ?: null,
             'instagram'   => trim($_POST['instagram'] ?? '') ?: null,
             'tiktok'      => trim($_POST['tiktok'] ?? '') ?: null,
+            'youtube'     => trim($_POST['youtube'] ?? '') ?: null,
             'whatsapp'    => trim($_POST['whatsapp'] ?? '') ?: null,
+            'viber'       => trim($_POST['viber'] ?? '') ?: null,
             'website'     => trim($_POST['website'] ?? '') ?: null,
         ]);
         if ($id) { foreach ($masters as &$m) { if ($m['id'] === $id) { $m = $item; break; } } }
         else { $masters[] = $item; }
         writeJson(MASTERS_FILE, $masters);
-        $msg = $id ? 'Mester módosítva.' : 'Új mester hozzáadva.';
+
+        // ── Overrides mentése admin-data/-ba (deploy nem írja felül) ──
+        $overridesFile = ADM_DIR . 'masters-overrides.json';
+        $overrides = readJson($overridesFile);
+        if (!is_array($overrides)) $overrides = [];
+        $overrides[(string)$item['id']] = array_filter([
+            'facebook'  => $item['facebook']  ?? null,
+            'instagram' => $item['instagram'] ?? null,
+            'tiktok'    => $item['tiktok']    ?? null,
+            'youtube'   => $item['youtube']   ?? null,
+            'whatsapp'  => $item['whatsapp']  ?? null,
+            'viber'     => $item['viber']     ?? null,
+            'website'   => $item['website']   ?? null,
+            'phone'     => $item['phone']     ?? null,
+            'email'     => $item['email']     ?? null,
+        ], fn($v) => $v !== null && $v !== '');
+        writeJson($overridesFile, $overrides);
+
+        $msg = $id ? 'Mester módosítva — social linkek elmentve.' : 'Új mester hozzáadva.';
         $id = null; $action = '';
     }
 }
