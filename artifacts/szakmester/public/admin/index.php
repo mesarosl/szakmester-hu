@@ -540,15 +540,13 @@ if ($tab === 'pending' && canDo('masters')) {
         unset($p);
         if ($found) {
             writeJson(PENDING_MESTER_FILE, $pendings);
-            // Hozzáadjuk a masters.json-hoz
-            $masters = readJson(MASTERS_FILE);
-            $masters[] = [
-                'id'          => nextId($masters),
+            $newMaster = [
+                'id'          => 0, // ideiglenes, merge-nél felülíródik
                 'name'        => trim(($found['firstName'] ?? '') . ' ' . ($found['lastName'] ?? '')),
                 'category'    => $found['categorySlug'] ?? '',
                 'city'        => $found['city'] ?? '',
                 'county'      => $found['county'] ?? '',
-                'zip_code'    => $found['zipCode'] ?? null,
+                'zipCode'     => $found['zipCode'] ?? null,
                 'phone'       => $found['phone'] ?? '',
                 'email'       => $found['email'] ?? '',
                 'description' => $found['description'] ?? '',
@@ -559,13 +557,27 @@ if ($tab === 'pending' && canDo('masters')) {
                 'tiktok'      => $found['tiktok'] ?? null,
                 'youtube'     => $found['youtube'] ?? null,
                 'website'     => $found['website'] ?? null,
+                'image'       => null,
                 'views'       => 0,
-                'rating'      => 5.0,
+                'likes'       => 0,
+                'rating'      => '5.0',
                 'isApproved'  => true,
+                'highlightColor' => null,
+                'approvedAt'  => nowStr(),
                 'createdAt'   => nowStr(),
+                'source'      => 'php-admin',
             ];
+            // 1. Mentés az approved-masters.json-ba (deploy-biztos, nem íródik felül)
+            $approvedFile = ADM_DIR . 'approved-masters.json';
+            $approved = readJson($approvedFile);
+            $approved[] = $newMaster;
+            writeJson($approvedFile, $approved);
+            // 2. Hozzáadjuk a masters.json-hoz is (azonnali megjelenítés)
+            $masters = readJson(MASTERS_FILE);
+            $newMaster['id'] = nextId($masters);
+            $masters[] = $newMaster;
             writeJson(MASTERS_FILE, $masters);
-            $msg = 'Mester jóváhagyva és hozzáadva az adatbázishoz!';
+            $msg = 'Mester jóváhagyva! Megjelenik az oldalon, és a következő deploy is megtartja.';
         }
         $action = '';
     }
@@ -589,9 +601,8 @@ if ($tab === 'pending' && canDo('masters')) {
         unset($p);
         if ($found) {
             writeJson(PENDING_MUNKAS_FILE, $pendings);
-            $workers = readJson(WORKERS_FILE);
-            $workers[] = [
-                'id'          => nextId($workers),
+            $newWorker = [
+                'id'          => 0,
                 'name'        => $found['name'] ?? '',
                 'email'       => $found['email'] ?? '',
                 'phone'       => $found['phone'] ?? '',
@@ -604,10 +615,21 @@ if ($tab === 'pending' && canDo('masters')) {
                 'whatsapp'    => $found['whatsapp'] ?? null,
                 'viber'       => $found['viber'] ?? null,
                 'isApproved'  => true,
+                'approvedAt'  => nowStr(),
                 'createdAt'   => nowStr(),
+                'source'      => 'php-admin',
             ];
+            // 1. Mentés az approved-workers.json-ba (deploy-biztos)
+            $approvedFile = ADM_DIR . 'approved-workers.json';
+            $approved = readJson($approvedFile);
+            $approved[] = $newWorker;
+            writeJson($approvedFile, $approved);
+            // 2. Azonnali megjelenítés a workers fájlban
+            $workers = readJson(WORKERS_FILE);
+            $newWorker['id'] = nextId($workers);
+            $workers[] = $newWorker;
             writeJson(WORKERS_FILE, $workers);
-            $msg = 'Munkakereső jóváhagyva!';
+            $msg = 'Munkakereső jóváhagyva! Megjelenik az oldalon és deploy után is megmarad.';
         }
         $action = '';
     }

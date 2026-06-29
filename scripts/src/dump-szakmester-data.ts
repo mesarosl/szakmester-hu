@@ -1,7 +1,7 @@
 /**
  * DB → JSON export script
  * Valós adatokat exportál a PostgreSQL DB-ből a statikus JSON fájlokba.
- * Ezeket a fájlokat használja az FTP-re feltöltött statikus oldal.
+ * A Loopia PHP admin által jóváhagyott adatokat is bevonja (merge).
  *
  * Futtatás: pnpm --filter @workspace/scripts run dump:data
  */
@@ -24,6 +24,20 @@ function save(filename: string, data: unknown) {
   console.log(`  ✅ ${filename} — ${count} rekord`);
 }
 
+/** Loopia PHP-admin által jóváhagyott adatok letöltése */
+async function fetchApproved(type: "masters" | "workers"): Promise<unknown[]> {
+  const url = `https://www.szakmester.hu/php/approved-data.php?key=szak2024&type=${type}`;
+  try {
+    const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
+    if (!res.ok) return [];
+    const data = await res.json() as unknown;
+    return Array.isArray(data) ? data : [];
+  } catch {
+    console.log(`  ⚠️  Loopia ${type} lekérés sikertelen (offline?), kihagyva.`);
+    return [];
+  }
+}
+
 async function main() {
   const client = new Client({ connectionString: process.env.DATABASE_URL });
   await client.connect();
@@ -43,7 +57,7 @@ async function main() {
     ORDER BY views DESC, created_at DESC
   `);
 
-  const mastersJson = masters.map((m) => ({
+  const mastersJson = (masters as Record<string, unknown>[]).map((m) => ({
     id: m.id,
     name: m.name,
     category: m.category,
@@ -71,7 +85,62 @@ async function main() {
     dailyViews: m.daily_views ?? 0,
     dailyViewsDate: m.daily_views_date ?? null,
     createdAt: m.created_at,
+    source: "db",
   }));
+
+  // PHP-admin jóváhagyott mesterek merge-elése
+  const approvedMasters = await fetchApproved("masters") as Array<Record<string, unknown>>;
+  const mastersList = mastersJson as Array<Record<string, unknown>>;
+  const dbEmails = new Set(mastersList.map((m) => m.email as string | null).filter(Boolean));
+  const dbNames  = new Set(mastersList.map((m) => (m.name as string).toLowerCase()));
+  let phpMasterCount = 0;
+  let maxId = mastersList.reduce((mx: number, m) => Math.max(mx, m.id as number), 0);
+
+  for (const am of approvedMasters) {
+    const email = am.email as string | null;
+    const name  = (am.name as string ?? "").toLowerCase();
+    // Skip ha már benne van a DB-ben (email vagy név egyezés)
+    if (email && dbEmails.has(email)) continue;
+    if (name && dbNames.has(name)) continue;
+    maxId++;
+    mastersList.push({
+      id: maxId,
+      name: am.name as string ?? "",
+      category: am.category as string ?? "",
+      city: am.city as string ?? "",
+      county: am.county as string ?? "",
+      zipCode: (am.zipCode as string) ?? null,
+      phone: (am.phone as string) ?? null,
+      email: (am.email as string) ?? null,
+      description: am.description as string ?? "",
+      image: (am.image as string) ?? null,
+      views: 0,
+      likes: 0,
+      rating: "5.0",
+      facebook: (am.facebook as string) ?? null,
+      instagram: (am.instagram as string) ?? null,
+      tiktok: (am.tiktok as string) ?? null,
+      youtube: (am.youtube as string) ?? null,
+      website: (am.website as string) ?? null,
+      whatsapp: (am.whatsapp as string) ?? null,
+      viber: (am.viber as string) ?? null,
+      packageDays: 60,
+      packageStart: null,
+      packageEnd: null,
+      highlightColor: null,
+      dailyViews: 0,
+      dailyViewsDate: null,
+      createdAt: am.createdAt as string ?? new Date().toISOString(),
+      source: "php-admin",
+    });
+    dbEmails.add(email ?? "");
+    dbNames.add(name);
+    phpMasterCount++;
+  }
+
+  if (phpMasterCount > 0) {
+    console.log(`  ➕ ${phpMasterCount} PHP-admin mester hozzáadva`);
+  }
   save("masters.json", mastersJson);
 
   // ── 2. Munkát keresők ──────────────────────────────────────────────────
@@ -88,7 +157,7 @@ async function main() {
     ORDER BY created_at DESC
   `);
 
-  const seekersJson = seekers.map((s) => ({
+  const seekersJson = (seekers as Record<string, unknown>[]).map((s) => ({
     id: s.id,
     name: s.name,
     county: s.county,
@@ -107,7 +176,48 @@ async function main() {
     availableTo: s.available_to ?? null,
     likes: s.likes ?? 0,
     createdAt: s.created_at,
+    source: "db" as const,
   }));
+
+  // PHP-admin jóváhagyott munkakeresők merge-elése
+  const approvedWorkers = await fetchApproved("workers") as Array<Record<string, unknown>>;
+  const seekersList = seekersJson as Array<Record<string, unknown>>;
+  const dbWorkerEmails = new Set(seekersList.map((s) => s.email as string | null).filter(Boolean));
+  let phpWorkerCount = 0;
+  let maxWorkerId = seekersList.reduce((mx: number, s) => Math.max(mx, s.id as number), 0);
+
+  for (const aw of approvedWorkers) {
+    const email = aw.email as string | null;
+    if (email && dbWorkerEmails.has(email)) continue;
+    maxWorkerId++;
+    seekersList.push({
+      id: maxWorkerId,
+      name: aw.name as string ?? "",
+      county: aw.county as string ?? "",
+      city: aw.city as string ?? "",
+      birthYear: aw.birthYear as number ?? 1990,
+      specialty: aw.specialty as string ?? "",
+      workHistory: aw.workHistory as string ?? "",
+      workType: aw.workType as string ?? "full",
+      phone: (aw.phone as string) ?? null,
+      email: (aw.email as string) ?? null,
+      whatsapp: (aw.whatsapp as string) ?? null,
+      viber: (aw.viber as string) ?? null,
+      contactPreference: "phone",
+      bio: null,
+      availableFrom: null,
+      availableTo: null,
+      likes: 0,
+      createdAt: aw.createdAt as string ?? new Date().toISOString(),
+      source: "php-admin",
+    });
+    dbWorkerEmails.add(email ?? "");
+    phpWorkerCount++;
+  }
+
+  if (phpWorkerCount > 0) {
+    console.log(`  ➕ ${phpWorkerCount} PHP-admin munkakereső hozzáadva`);
+  }
   save("jobs.json", seekersJson);
 
   // ── 3. Munkabörze hirdetések ───────────────────────────────────────────
@@ -124,7 +234,7 @@ async function main() {
     ORDER BY created_at DESC
   `);
 
-  const jobsJson = jobs.map((j) => ({
+  const jobsJson = (jobs as Record<string, unknown>[]).map((j) => ({
     id: j.id,
     title: j.title,
     description: j.description,
@@ -153,7 +263,7 @@ async function main() {
     ORDER BY sort_order ASC, name ASC
   `);
 
-  const categoriesJson = categories.map((c) => ({
+  const categoriesJson = (categories as Record<string, unknown>[]).map((c) => ({
     id: c.id,
     name: c.name,
     slug: c.slug,
@@ -170,7 +280,7 @@ async function main() {
     jobs: jobsJson.length,
     seekers: seekersJson.length,
     categories: categoriesJson.length,
-    cities: new Set(mastersJson.map((m) => m.city)).size,
+    cities: new Set(mastersList.map((m) => m.city as string)).size,
     exportedAt: new Date().toISOString(),
   };
   save("stats.json", stats);

@@ -6,4 +6,5 @@
 - [Szakmester at root path, fagyi moved to /fagyi/](szakmester-root-path.md) — szakmester is PRIMARY and now at "/" (was "/szakmester/"); fagyi moved to "/fagyi/"; PHP content.php fetch removed from useSiteConfig.ts.
 - [Szakmester static deploy + hash routing](szakmester-static-deploy.md) — AppStatic.tsx hash routing (useHashLocation); JS redirect a /#/ prefixhez; minden route-ot szinkronban kell tartani App.tsx és AppStatic.tsx között.
 - [Szakmester categories shared source](szakmester-categories.md) — all 74 categories in lib/categories.ts; all 5 pages import from there; seed script in scripts/src/seed-szakmester-categories.ts.
+- [Szakmester PHP-admin approval persistence](szakmester-approved-data.md) — PHP admin saves to admin-data/approved-masters.json (deployproof); FTP deploy merges via /php/approved-data.php?key=szak2024; data/ files are safe to overwrite.
 - [PRIMARY PROJECT: szakmester.hu](primary-project.md) — ez a projekt elsődleges célja a szakmester.hu; minden session elején fókuszálj a canvas szakmester.hu frame-jére (artifact:v3:artifacts/szakmester); a többi projekt (fagyi, palacsinta) másodlagos.
