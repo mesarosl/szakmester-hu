@@ -300,28 +300,38 @@ export function MasterDetail({ master, onClose }: { master: Master; onClose: () 
           </div>
 
           {/* Social + YouTube */}
+          {(master.facebook || master.instagram || master.youtube || master.tiktok) && (
           <div>
             <h3 className="text-sm font-black text-gray-500 uppercase tracking-wider mb-3">Közösségi média & Videók</h3>
             <div className="grid grid-cols-2 gap-2">
-              <a href="https://facebook.com/szakmester" target="_blank" rel="noopener noreferrer"
+              {master.facebook && (
+              <a href={master.facebook} target="_blank" rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2 py-3 rounded-xl bg-[#1877f2] text-white text-sm font-bold hover:opacity-90 transition-opacity">
                 <Facebook className="w-4 h-4 fill-white" /> Facebook
               </a>
-              <a href="https://instagram.com/szakmester" target="_blank" rel="noopener noreferrer"
+              )}
+              {master.instagram && (
+              <a href={master.instagram} target="_blank" rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2 py-3 rounded-xl text-white text-sm font-bold hover:opacity-90 transition-opacity"
                 style={{ background: "linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)" }}>
                 <Instagram className="w-4 h-4" /> Instagram
               </a>
-              <a href="https://youtube.com/@szakmester" target="_blank" rel="noopener noreferrer"
+              )}
+              {master.youtube && (
+              <a href={master.youtube} target="_blank" rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2 py-3 rounded-xl bg-[#ff0000] text-white text-sm font-bold hover:opacity-90 transition-opacity">
                 <Youtube className="w-4 h-4" /> YouTube
               </a>
-              <a href="https://tiktok.com/@szakmester" target="_blank" rel="noopener noreferrer"
+              )}
+              {master.tiktok && (
+              <a href={master.tiktok} target="_blank" rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2 py-3 rounded-xl bg-black text-white text-sm font-bold hover:opacity-80 transition-opacity">
                 <SiTiktok className="w-3.5 h-3.5" /> TikTok
               </a>
+              )}
             </div>
           </div>
+          )}
 
           {/* Share buttons */}
           <ShareButtons
