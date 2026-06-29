@@ -256,8 +256,9 @@ export function MasterDetail({ master, onClose }: { master: Master; onClose: () 
           {/* Contact section */}
           <div className="rounded-2xl border-2 p-5 space-y-3" style={{ borderColor: cat.color + "40", background: cat.bg }}>
             <h3 className="font-black text-base" style={{ color: cat.color }}>📞 Közvetlen elérhetőség</h3>
+            {master.phone && (
             <a
-              href="tel:+36306547123"
+              href={`tel:${master.phone.replace(/\s/g, '')}`}
               className="flex items-center gap-3 bg-white rounded-xl px-4 py-3 shadow-sm hover:shadow-md transition-all group"
             >
               <div className="w-10 h-10 rounded-full flex items-center justify-center" style={{ background: cat.color }}>
@@ -265,12 +266,46 @@ export function MasterDetail({ master, onClose }: { master: Master; onClose: () 
               </div>
               <div>
                 <div className="text-[10px] text-gray-400 font-semibold uppercase tracking-wide">Telefon</div>
-                <div className="font-black text-gray-800 group-hover:text-[#f97316] transition-colors">+36 30 654 7123</div>
+                <div className="font-black text-gray-800 group-hover:text-[#f97316] transition-colors">{master.phone}</div>
               </div>
               <ChevronRight className="w-4 h-4 text-gray-300 ml-auto" />
             </a>
+            )}
+            {(master as any).whatsapp && (
             <a
-              href="mailto:info@szakmester.hu"
+              href={`https://wa.me/${((master as any).whatsapp as string).replace(/[^0-9+]/g, '')}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 bg-white rounded-xl px-4 py-3 shadow-sm hover:shadow-md transition-all group"
+            >
+              <div className="w-10 h-10 rounded-full flex items-center justify-center bg-[#25d366]">
+                <Phone className="w-4 h-4 text-white" />
+              </div>
+              <div>
+                <div className="text-[10px] text-gray-400 font-semibold uppercase tracking-wide">WhatsApp</div>
+                <div className="font-black text-gray-800 group-hover:text-[#25d366] transition-colors">{(master as any).whatsapp}</div>
+              </div>
+              <ChevronRight className="w-4 h-4 text-gray-300 ml-auto" />
+            </a>
+            )}
+            {(master as any).viber && (
+            <a
+              href={`viber://chat?number=${((master as any).viber as string).replace(/[^0-9+]/g, '')}`}
+              className="flex items-center gap-3 bg-white rounded-xl px-4 py-3 shadow-sm hover:shadow-md transition-all group"
+            >
+              <div className="w-10 h-10 rounded-full flex items-center justify-center bg-[#7360f2]">
+                <Phone className="w-4 h-4 text-white" />
+              </div>
+              <div>
+                <div className="text-[10px] text-gray-400 font-semibold uppercase tracking-wide">Viber</div>
+                <div className="font-black text-gray-800 group-hover:text-[#7360f2] transition-colors">{(master as any).viber}</div>
+              </div>
+              <ChevronRight className="w-4 h-4 text-gray-300 ml-auto" />
+            </a>
+            )}
+            {master.email && (
+            <a
+              href={`mailto:${master.email}`}
               className="flex items-center gap-3 bg-white rounded-xl px-4 py-3 shadow-sm hover:shadow-md transition-all group"
             >
               <div className="w-10 h-10 rounded-full flex items-center justify-center" style={{ background: cat.color }}>
@@ -278,12 +313,14 @@ export function MasterDetail({ master, onClose }: { master: Master; onClose: () 
               </div>
               <div>
                 <div className="text-[10px] text-gray-400 font-semibold uppercase tracking-wide">Email</div>
-                <div className="font-black text-gray-800 group-hover:text-[#f97316] transition-colors">info@szakmester.hu</div>
+                <div className="font-black text-gray-800 group-hover:text-[#f97316] transition-colors">{master.email}</div>
               </div>
               <ChevronRight className="w-4 h-4 text-gray-300 ml-auto" />
             </a>
+            )}
+            {(master as any).website && (
             <a
-              href="https://www.szakmester.hu"
+              href={(master as any).website as string}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-3 bg-white rounded-xl px-4 py-3 shadow-sm hover:shadow-md transition-all group"
@@ -293,10 +330,11 @@ export function MasterDetail({ master, onClose }: { master: Master; onClose: () 
               </div>
               <div>
                 <div className="text-[10px] text-gray-400 font-semibold uppercase tracking-wide">Weboldal</div>
-                <div className="font-black text-gray-800 group-hover:text-[#f97316] transition-colors">www.szakmester.hu</div>
+                <div className="font-black text-gray-800 group-hover:text-[#f97316] transition-colors">{(master as any).website}</div>
               </div>
               <ChevronRight className="w-4 h-4 text-gray-300 ml-auto" />
             </a>
+            )}
           </div>
 
           {/* Social + YouTube */}

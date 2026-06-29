@@ -1369,11 +1369,73 @@ if ($action==='edit'||$action==='add'): ?>
       <div class="col-12"><label class="form-label fw-bold">Bemutatkozás *</label><textarea name="description" class="form-control mb-2" required><?= h($editM['description']??'') ?></textarea></div>
       <div class="col-md-3"><label class="form-label fw-bold">Értékelés (1–5)</label><input type="number" name="rating" step="0.1" min="1" max="5" class="form-control mb-2" value="<?= h($editM['rating']??'5.0') ?>"></div>
       <div class="col-md-3"><label class="form-label fw-bold">Megtekintések</label><input type="number" name="views" class="form-control mb-2" value="<?= h($editM['views']??0) ?>"></div>
-      <div class="col-md-3"><label class="form-label fw-bold">WhatsApp</label><input type="text" name="whatsapp" class="form-control mb-2" value="<?= h($editM['whatsapp']??'') ?>"></div>
-      <div class="col-md-3"><label class="form-label fw-bold">Weboldal</label><input type="text" name="website" class="form-control mb-2" value="<?= h($editM['website']??'') ?>"></div>
-      <div class="col-md-4"><label class="form-label fw-bold">Facebook URL</label><input type="text" name="facebook" class="form-control mb-2" value="<?= h($editM['facebook']??'') ?>"></div>
-      <div class="col-md-4"><label class="form-label fw-bold">Instagram URL</label><input type="text" name="instagram" class="form-control mb-2" value="<?= h($editM['instagram']??'') ?>"></div>
-      <div class="col-md-4"><label class="form-label fw-bold">TikTok URL</label><input type="text" name="tiktok" class="form-control mb-2" value="<?= h($editM['tiktok']??'') ?>"></div>
+      <div class="col-md-3"><label class="form-label fw-bold">Weboldal URL</label><input type="text" name="website" class="form-control mb-2" placeholder="https://..." value="<?= h($editM['website']??'') ?>"></div>
+      <div class="col-md-3"></div>
+
+      <div class="col-12"><hr class="my-1"><p class="fw-bold text-muted small mb-2">📱 Elérhetőségek & Social media — <em>csak akkor töltse ki, ha a mesternek van ilyen</em></p></div>
+
+      <div class="col-md-4">
+        <label class="form-label fw-bold">📞 WhatsApp szám</label>
+        <input type="text" name="whatsapp" class="form-control mb-2" placeholder="+36 30 …"
+          value="<?= h($editM['whatsapp']??'') ?>">
+        <?php if(!empty($editM['whatsapp'])): ?>
+          <span class="badge bg-success-subtle text-success small">✅ Van WhatsApp</span>
+        <?php else: ?>
+          <span class="badge bg-secondary-subtle text-secondary small">— Nincs megadva</span>
+        <?php endif; ?>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label fw-bold">📞 Viber szám</label>
+        <input type="text" name="viber" class="form-control mb-2" placeholder="+36 30 …"
+          value="<?= h($editM['viber']??'') ?>">
+        <?php if(!empty($editM['viber'])): ?>
+          <span class="badge bg-success-subtle text-success small">✅ Van Viber</span>
+        <?php else: ?>
+          <span class="badge bg-secondary-subtle text-secondary small">— Nincs megadva</span>
+        <?php endif; ?>
+      </div>
+      <div class="col-md-4"></div>
+
+      <div class="col-md-3">
+        <label class="form-label fw-bold">📘 Facebook URL</label>
+        <input type="text" name="facebook" class="form-control mb-2" placeholder="https://facebook.com/…"
+          value="<?= h($editM['facebook']??'') ?>">
+        <?php if(!empty($editM['facebook'])): ?>
+          <span class="badge bg-primary-subtle text-primary small">✅ Van Facebook</span>
+        <?php else: ?>
+          <span class="badge bg-secondary-subtle text-secondary small">— Nincs megadva</span>
+        <?php endif; ?>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label fw-bold">📸 Instagram URL</label>
+        <input type="text" name="instagram" class="form-control mb-2" placeholder="https://instagram.com/…"
+          value="<?= h($editM['instagram']??'') ?>">
+        <?php if(!empty($editM['instagram'])): ?>
+          <span class="badge bg-danger-subtle text-danger small">✅ Van Instagram</span>
+        <?php else: ?>
+          <span class="badge bg-secondary-subtle text-secondary small">— Nincs megadva</span>
+        <?php endif; ?>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label fw-bold">🎵 TikTok URL</label>
+        <input type="text" name="tiktok" class="form-control mb-2" placeholder="https://tiktok.com/@…"
+          value="<?= h($editM['tiktok']??'') ?>">
+        <?php if(!empty($editM['tiktok'])): ?>
+          <span class="badge bg-dark-subtle text-dark small">✅ Van TikTok</span>
+        <?php else: ?>
+          <span class="badge bg-secondary-subtle text-secondary small">— Nincs megadva</span>
+        <?php endif; ?>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label fw-bold">▶️ YouTube URL</label>
+        <input type="text" name="youtube" class="form-control mb-2" placeholder="https://youtube.com/@…"
+          value="<?= h($editM['youtube']??'') ?>">
+        <?php if(!empty($editM['youtube'])): ?>
+          <span class="badge bg-danger-subtle text-danger small">✅ Van YouTube</span>
+        <?php else: ?>
+          <span class="badge bg-secondary-subtle text-secondary small">— Nincs megadva</span>
+        <?php endif; ?>
+      </div>
     </div>
     <div class="d-flex gap-2 mt-2">
       <button type="submit" class="btn btn-orange px-4">💾 Mentés</button>

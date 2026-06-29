@@ -52,10 +52,33 @@ async function fetchSiteSettings(): Promise<Record<string, unknown> | null> {
   }
 }
 
+/**
+ * Admin által kézzel szerkesztett mester overrides letöltése.
+ * admin-data/masters-overrides.json — deploy NEM írja felül (protected)
+ * Kulcs = mester id (string), érték = {facebook, instagram, tiktok, youtube, whatsapp, viber, website, phone, email}
+ */
+async function fetchMasterOverrides(): Promise<Record<string, Record<string, string>>> {
+  const url = `https://www.szakmester.hu/php/master-overrides.php?key=szak2024`;
+  try {
+    const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
+    if (!res.ok) return {};
+    const data = await res.json() as unknown;
+    return data && typeof data === "object" && !Array.isArray(data)
+      ? data as Record<string, Record<string, string>>
+      : {};
+  } catch {
+    console.log(`  ⚠️  masters-overrides lekérés sikertelen (offline?), kihagyva.`);
+    return {};
+  }
+}
+
 async function main() {
   const client = new Client({ connectionString: process.env.DATABASE_URL });
   await client.connect();
   console.log("🔗 DB kapcsolat felépítve\n📤 Adatok exportálása...\n");
+
+  // Overrides előre letöltve (async, párhuzamosan fut a DB lekéréssel)
+  const overridesPromise = fetchMasterOverrides();
 
   // ── 1. Mesterek ────────────────────────────────────────────────────────
   const { rows: masters } = await client.query(`
@@ -155,6 +178,26 @@ async function main() {
   if (phpMasterCount > 0) {
     console.log(`  ➕ ${phpMasterCount} PHP-admin mester hozzáadva`);
   }
+
+  // ── Admin overrides alkalmazása (social linkek, elérhetőségek) ──────
+  const overrides = await overridesPromise;
+  const overrideCount = Object.keys(overrides).length;
+  if (overrideCount > 0) {
+    let applied = 0;
+    for (const m of mastersList) {
+      const ov = overrides[String(m.id)];
+      if (!ov) continue;
+      const fields: Array<keyof typeof ov> = ["facebook","instagram","tiktok","youtube","whatsapp","viber","website","phone","email"];
+      for (const f of fields) {
+        if (ov[f] !== undefined) (m as Record<string, unknown>)[f] = ov[f] || null;
+      }
+      applied++;
+    }
+    console.log(`  🔧 ${applied} mester admin-override alkalmazva (${overrideCount} override a fájlban)`);
+  } else {
+    console.log(`  ℹ️  Nincs masters-override (admin-data/masters-overrides.json üres vagy nem elérhető)`);
+  }
+
   save("masters.json", mastersJson);
 
   // ── 2. Munkát keresők ──────────────────────────────────────────────────
