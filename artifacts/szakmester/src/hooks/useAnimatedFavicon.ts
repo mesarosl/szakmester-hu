@@ -4,109 +4,68 @@ const LETTERS = ["S", "Z", "A", "K", "M", "E", "S", "T", "E", "R"];
 const BG_COLOR = "#f97316";
 const TEXT_COLOR = "#ffffff";
 const SIZE = 64;
-const FLIP_DURATION = 150;
-const HOLD_DURATION = 850;
 
-function drawLetter(ctx: CanvasRenderingContext2D, letter: string, scaleY = 1) {
-  ctx.clearRect(0, 0, SIZE, SIZE);
+function renderFaviconLetter(letter: string): string {
+  const canvas = document.createElement("canvas");
+  canvas.width = SIZE;
+  canvas.height = SIZE;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return "";
 
-  ctx.save();
-  ctx.translate(SIZE / 2, SIZE / 2);
-  ctx.scale(1, scaleY);
-  ctx.translate(-SIZE / 2, -SIZE / 2);
-
-  const radius = 12;
+  // Rounded rect background
+  const r = 10;
   ctx.beginPath();
-  ctx.moveTo(radius, 0);
-  ctx.lineTo(SIZE - radius, 0);
-  ctx.quadraticCurveTo(SIZE, 0, SIZE, radius);
-  ctx.lineTo(SIZE, SIZE - radius);
-  ctx.quadraticCurveTo(SIZE, SIZE, SIZE - radius, SIZE);
-  ctx.lineTo(radius, SIZE);
-  ctx.quadraticCurveTo(0, SIZE, 0, SIZE - radius);
-  ctx.lineTo(0, radius);
-  ctx.quadraticCurveTo(0, 0, radius, 0);
+  ctx.moveTo(r, 0);
+  ctx.lineTo(SIZE - r, 0);
+  ctx.quadraticCurveTo(SIZE, 0, SIZE, r);
+  ctx.lineTo(SIZE, SIZE - r);
+  ctx.quadraticCurveTo(SIZE, SIZE, SIZE - r, SIZE);
+  ctx.lineTo(r, SIZE);
+  ctx.quadraticCurveTo(0, SIZE, 0, SIZE - r);
+  ctx.lineTo(0, r);
+  ctx.quadraticCurveTo(0, 0, r, 0);
   ctx.closePath();
   ctx.fillStyle = BG_COLOR;
   ctx.fill();
 
-  ctx.font = `bold 38px 'Arial Black', Arial, sans-serif`;
+  // Letter — use simple sans-serif so it always renders
+  ctx.font = `bold 44px sans-serif`;
   ctx.fillStyle = TEXT_COLOR;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.fillText(letter, SIZE / 2, SIZE / 2 + 2);
+  ctx.fillText(letter, SIZE / 2, SIZE / 2 + 1);
 
-  ctx.restore();
+  return canvas.toDataURL("image/png");
 }
 
-function setFavicon(dataUrl: string) {
-  document.querySelectorAll<HTMLLinkElement>("link[rel~='icon'], link[rel='shortcut icon']").forEach(el => el.remove());
+function applyFavicon(dataUrl: string) {
+  // Remove ALL existing icon links
+  const existing = document.querySelectorAll<HTMLLinkElement>(
+    "link[rel='icon'], link[rel='shortcut icon'], link[rel='apple-touch-icon']"
+  );
+  existing.forEach((el) => el.parentNode?.removeChild(el));
+
+  // Create fresh link element
   const link = document.createElement("link");
-  link.rel = "icon";
-  link.type = "image/png";
-  link.href = dataUrl;
+  link.setAttribute("rel", "icon");
+  link.setAttribute("type", "image/png");
+  link.setAttribute("href", dataUrl);
   document.head.appendChild(link);
 }
 
 export function useAnimatedFavicon() {
   useEffect(() => {
-    const canvas = document.createElement("canvas");
-    canvas.width = SIZE;
-    canvas.height = SIZE;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
     let index = 0;
-    let animFrame: number | null = null;
-    let timer: ReturnType<typeof setTimeout> | null = null;
 
-    function flip(fromLetter: string, toLetter: string, onDone: () => void) {
-      const start = performance.now();
+    // Draw first letter right away
+    applyFavicon(renderFaviconLetter(LETTERS[0]));
 
-      function step(now: number) {
-        const elapsed = now - start;
-        const progress = Math.min(elapsed / FLIP_DURATION, 1);
-
-        if (progress < 0.5) {
-          const scaleY = 1 - progress * 2;
-          drawLetter(ctx!, fromLetter, Math.max(scaleY, 0));
-        } else {
-          const scaleY = (progress - 0.5) * 2;
-          drawLetter(ctx!, toLetter, scaleY);
-        }
-
-        setFavicon(canvas.toDataURL("image/png"));
-
-        if (progress < 1) {
-          animFrame = requestAnimationFrame(step);
-        } else {
-          drawLetter(ctx!, toLetter, 1);
-          setFavicon(canvas.toDataURL("image/png"));
-          onDone();
-        }
-      }
-
-      animFrame = requestAnimationFrame(step);
-    }
-
-    function showNext() {
-      const fromLetter = LETTERS[index % LETTERS.length];
+    // Simple 1-second interval — no RAF, browsers update favicon reliably at this rate
+    const timer = setInterval(() => {
       index = (index + 1) % LETTERS.length;
-      const toLetter = LETTERS[index];
+      applyFavicon(renderFaviconLetter(LETTERS[index]));
+    }, 1000);
 
-      flip(fromLetter, toLetter, () => {
-        timer = setTimeout(showNext, HOLD_DURATION);
-      });
-    }
-
-    drawLetter(ctx, LETTERS[0], 1);
-    setFavicon(canvas.toDataURL("image/png"));
-
-    timer = setTimeout(showNext, HOLD_DURATION);
-
-    return () => {
-      if (timer) clearTimeout(timer);
-      if (animFrame) cancelAnimationFrame(animFrame);
-    };
+    return () => clearInterval(timer);
   }, []);
 }
