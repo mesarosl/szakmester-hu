@@ -168,6 +168,123 @@ function nowStr(): string { return date('Y-m-d H:i:s'); }
 function addDays(int $n): string { return date('Y-m-d', strtotime("+{$n} days")); }
 function isExpired(?string $d): bool { return $d && strtotime($d) < time(); }
 
+/**
+ * Aktivációs értesítő email küldése az ügyfélnek
+ * @param string $toEmail  Ügyfél email címe
+ * @param string $name     Ügyfél neve
+ * @param string $type     'mester' | 'munkas'
+ */
+function sendActivationEmail(string $toEmail, string $name, string $type): void {
+    if (!filter_var($toEmail, FILTER_VALIDATE_EMAIL)) return;
+
+    $typeLabel = $type === 'mester' ? 'szakember' : 'munkakereső';
+    $typeLabelBig = $type === 'mester' ? 'Szakember' : 'Munkakereső';
+    $profileUrl = 'https://www.szakmester.hu/szakmesterek';
+
+    $subject = "=?UTF-8?B?" . base64_encode("✅ Profilod aktiválva! – Szakmester.hu") . "?=";
+
+    $html = '<!DOCTYPE html>
+<html lang="hu">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="margin:0;padding:0;background:#f0f4ff;font-family:Arial,sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#f0f4ff;padding:40px 20px;">
+    <tr><td align="center">
+      <table width="600" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:12px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.08);">
+
+        <!-- Fejléc -->
+        <tr>
+          <td style="background:#0f1f4a;padding:32px 40px;text-align:center;">
+            <div style="font-size:28px;font-weight:900;letter-spacing:1px;color:#ffffff;">
+              <span style="color:#f97316;">SZAK</span>MESTER
+            </div>
+            <div style="color:#94a3b8;font-size:13px;margin-top:6px;">szakmester.hu — Magyarország szakember portálja</div>
+          </td>
+        </tr>
+
+        <!-- Fő tartalom -->
+        <tr>
+          <td style="padding:40px 40px 20px;">
+            <div style="text-align:center;margin-bottom:28px;">
+              <div style="font-size:52px;margin-bottom:12px;">🎉</div>
+              <h1 style="margin:0;font-size:24px;color:#0f1f4a;font-weight:800;">Gratulálunk, ' . htmlspecialchars($name, ENT_QUOTES, 'UTF-8') . '!</h1>
+              <p style="color:#475569;font-size:15px;margin:10px 0 0;">' . $typeLabelBig . ' profilod <strong style="color:#16a34a;">sikeresen aktiválva</strong> lett a Szakmester.hu oldalon!</p>
+            </div>
+
+            <!-- Zöld doboz -->
+            <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:20px 24px;margin-bottom:24px;">
+              <p style="margin:0;color:#166534;font-size:14px;line-height:1.7;">
+                ✅ &nbsp;Profilod <strong>élő és kereshető</strong> az oldalon<br>
+                ✅ &nbsp;Megrendelők már megtalálhatnak téged<br>
+                ✅ &nbsp;Ügyfelek felvehetik veled a kapcsolatot
+              </p>
+            </div>
+
+            <!-- Köszönet -->
+            <div style="background:#fff7ed;border-left:4px solid #f97316;border-radius:4px;padding:18px 20px;margin-bottom:24px;">
+              <p style="margin:0;color:#92400e;font-size:14px;line-height:1.8;">
+                <strong>🙏 Köszönjük a bizalmat!</strong><br><br>
+                Azzal, hogy csatlakoztál a Szakmester.hu közösségéhez, hozzájárulsz egy megbízható, 
+                erős szakember-bázis kiépítéséhez Magyarországon. <strong>Ezzel a mi munkánkat is elismered</strong> — 
+                és ez nekünk nagyon sokat jelent!<br><br>
+                Együtt olyan platformot építünk, ahol a jó szakemberek megtalálják az ügyfeleiket, 
+                az ügyfelek pedig megbízható segítséget kapnak. <strong>— Team Szakmester</strong>
+              </p>
+            </div>
+
+            <!-- CTA gomb -->
+            <div style="text-align:center;margin:28px 0;">
+              <a href="' . $profileUrl . '" style="display:inline-block;background:#f97316;color:#ffffff;text-decoration:none;padding:14px 36px;border-radius:8px;font-weight:700;font-size:15px;letter-spacing:0.5px;">
+                🔍 Megnézem a profilom az oldalon
+              </a>
+            </div>
+
+            <!-- Tippek -->
+            <div style="background:#f8fafc;border-radius:8px;padding:18px 20px;margin-bottom:16px;">
+              <p style="margin:0 0 10px;color:#0f1f4a;font-weight:700;font-size:14px;">💡 Tippek a sikerhez:</p>
+              <ul style="margin:0;padding-left:20px;color:#475569;font-size:13px;line-height:2;">
+                <li>Tölts fel minőségi profilképet</li>
+                <li>Adj hozzá referencia fotókat</li>
+                <li>Kérd meg elégedett ügyfeleidet, hogy értékeljenek</li>
+                <li>Ossz meg minket a közösségi médiában</li>
+              </ul>
+            </div>
+          </td>
+        </tr>
+
+        <!-- Lábléc -->
+        <tr>
+          <td style="background:#0f1f4a;padding:24px 40px;text-align:center;">
+            <p style="margin:0;color:#94a3b8;font-size:12px;line-height:1.7;">
+              <strong style="color:#f97316;">SZAK</strong><strong style="color:#ffffff;">MESTER</strong> &nbsp;|&nbsp; 
+              <a href="https://www.szakmester.hu" style="color:#94a3b8;text-decoration:none;">www.szakmester.hu</a><br>
+              Ez az üzenet automatikusan lett elküldve az aktiváció során.
+            </p>
+          </td>
+        </tr>
+
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>';
+
+    $from = 'noreply@szakmester.hu';
+    $msgId = '<activation-' . time() . '-' . rand(1000,9999) . '@szakmester.hu>';
+    $headers = implode("\r\n", [
+        "From: Szakmester.hu <{$from}>",
+        "Reply-To: info@szakmester.hu",
+        "Return-Path: {$from}",
+        "Message-ID: {$msgId}",
+        "Date: " . date('r'),
+        "MIME-Version: 1.0",
+        "Content-Type: text/html; charset=UTF-8",
+        "Content-Transfer-Encoding: 8bit",
+        "X-Mailer: PHP/" . PHP_VERSION,
+    ]);
+
+    mail($toEmail, $subject, $html, $headers, "-f{$from}");
+}
+
 // ═══════════════════════════════════════════════════════════════════════════════
 // ROUTING
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -592,7 +709,10 @@ if ($tab === 'pending' && canDo('masters')) {
             $newMaster['id'] = nextId($masters);
             $masters[] = $newMaster;
             writeJson(MASTERS_FILE, $masters);
-            $msg = 'Mester jóváhagyva! Megjelenik az oldalon, és a következő deploy is megtartja.';
+            // Aktivációs email küldése az ügyfélnek
+            $mesterName = trim(($found['firstName'] ?? '') . ' ' . ($found['lastName'] ?? ''));
+            sendActivationEmail($found['email'] ?? '', $mesterName ?: 'Kedves Mester', 'mester');
+            $msg = 'Mester jóváhagyva! Email értesítő elküldve az ügyfélnek. Megjelenik az oldalon.';
         }
         $action = '';
     }
@@ -644,7 +764,9 @@ if ($tab === 'pending' && canDo('masters')) {
             $newWorker['id'] = nextId($workers);
             $workers[] = $newWorker;
             writeJson(WORKERS_FILE, $workers);
-            $msg = 'Munkakereső jóváhagyva! Megjelenik az oldalon és deploy után is megmarad.';
+            // Aktivációs email küldése a munkakeresőnek
+            sendActivationEmail($found['email'] ?? '', $found['name'] ?? 'Kedves Munkakereső', 'munkas');
+            $msg = 'Munkakereső jóváhagyva! Email értesítő elküldve. Megjelenik az oldalon.';
         }
         $action = '';
     }
