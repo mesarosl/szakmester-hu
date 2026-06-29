@@ -44,6 +44,8 @@ export const szakmesterMastersTable = pgTable("szakmester_masters", {
   likes: integer("likes").notNull().default(0),
   isApproved: boolean("is_approved").notNull().default(true),
   highlightColor: text("highlight_color"),
+  dailyViews: integer("daily_views").notNull().default(0),
+  dailyViewsDate: text("daily_views_date"),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 

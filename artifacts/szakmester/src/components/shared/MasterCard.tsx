@@ -357,7 +357,7 @@ export function MasterDetail({ master, onClose }: { master: Master; onClose: () 
 }
 
 /* ─── Kiemelés border logika ─── */
-const YELLOW_VIEW_THRESHOLD = 50;
+const DAILY_VIEW_THRESHOLD = 10;
 
 function getHighlightStyle(master: Master): React.CSSProperties {
   const hc = (master as any).highlightColor as string | null | undefined;
@@ -367,7 +367,8 @@ function getHighlightStyle(master: Master): React.CSSProperties {
   if (hc === "blue") {
     return { border: "3px solid #1e3a8a", boxShadow: "0 0 0 1px #1e3a8a, 0 4px 20px rgba(30,58,138,0.25)" };
   }
-  if (!hc && master.views >= YELLOW_VIEW_THRESHOLD) {
+  const dailyViews = (master as any).dailyViews as number ?? 0;
+  if (!hc && dailyViews >= DAILY_VIEW_THRESHOLD) {
     return { border: "3px solid #eab308", boxShadow: "0 0 0 1px #eab308, 0 4px 20px rgba(234,179,8,0.25)" };
   }
   return { border: "1px solid #f3f4f6" };
@@ -377,7 +378,8 @@ function HighlightBadge({ master }: { master: Master }) {
   const hc = (master as any).highlightColor as string | null | undefined;
   if (hc === "orange") return <span className="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-orange-100 text-orange-600 uppercase tracking-wide">⭐ Kiemelt</span>;
   if (hc === "blue") return <span className="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-blue-100 text-blue-700 uppercase tracking-wide">💎 Prémium</span>;
-  if (!hc && master.views >= YELLOW_VIEW_THRESHOLD) return <span className="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-yellow-100 text-yellow-700 uppercase tracking-wide">🔥 Népszerű</span>;
+  const dailyViews = (master as any).dailyViews as number ?? 0;
+  if (!hc && dailyViews >= DAILY_VIEW_THRESHOLD) return <span className="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-yellow-100 text-yellow-700 uppercase tracking-wide">🔥 Népszerű</span>;
   return null;
 }
 

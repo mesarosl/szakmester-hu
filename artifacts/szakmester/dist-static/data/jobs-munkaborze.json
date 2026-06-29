@@ -1,5 +1,24 @@
 [
   {
+    "id": 6,
+    "title": "TESZT — Egyedi étkezőasztal készítése",
+    "description": "TESZT HIRDETÉS — Egyedi, kézzel készített étkezőasztalt keresek 6 személyes méretben. Tölgyfa vagy dió anyagból. Határidő rugalmas. Keresem a legjobb asztalost!",
+    "category": "Asztalos",
+    "city": "Budapest",
+    "county": "Budapest",
+    "zipCode": "1051",
+    "startDate": "2026-07-15",
+    "deadline": "2026-08-31",
+    "posterName": "Teszt Megrendelő",
+    "phone": "+36 20 777 3333",
+    "email": "teszt.megrendelo@example.com",
+    "whatsappPhone": null,
+    "viberPhone": null,
+    "images": [],
+    "approvedAt": null,
+    "createdAt": "2026-06-29T10:27:25.015Z"
+  },
+  {
     "id": 1,
     "title": "Fürdőszoba felújítás csempézéssel",
     "description": "Kb. 8m2-es fürdőszoba teljes felújítása szükséges: csempe lecsiszolás, új csempe rakás, szaniter csere. Anyag adott.",

@@ -89,16 +89,30 @@ router.post("/masters/:id/view", async (req, res) => {
     res.status(400).json({ error: "Invalid id" });
     return;
   }
+  const today = new Date().toISOString().slice(0, 10);
+  const [current] = await db
+    .select({ dailyViews: szakmesterMastersTable.dailyViews, dailyViewsDate: szakmesterMastersTable.dailyViewsDate })
+    .from(szakmesterMastersTable)
+    .where(eq(szakmesterMastersTable.id, parsed.data.id));
+  if (!current) {
+    res.status(404).json({ error: "Not found" });
+    return;
+  }
+  const isNewDay = current.dailyViewsDate !== today;
   const [updated] = await db
     .update(szakmesterMastersTable)
-    .set({ views: sql`${szakmesterMastersTable.views} + 1` })
+    .set({
+      views: sql`${szakmesterMastersTable.views} + 1`,
+      dailyViews: isNewDay ? 1 : sql`${szakmesterMastersTable.dailyViews} + 1`,
+      dailyViewsDate: today,
+    })
     .where(eq(szakmesterMastersTable.id, parsed.data.id))
-    .returning({ views: szakmesterMastersTable.views });
+    .returning({ views: szakmesterMastersTable.views, dailyViews: szakmesterMastersTable.dailyViews });
   if (!updated) {
     res.status(404).json({ error: "Not found" });
     return;
   }
-  res.json({ views: updated.views });
+  res.json({ views: updated.views, dailyViews: updated.dailyViews });
 });
 
 router.get("/categories", async (_req, res) => {
