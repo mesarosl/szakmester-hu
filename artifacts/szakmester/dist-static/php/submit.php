@@ -25,13 +25,20 @@ if (!is_array($data)) $data = [];
 $type = isset($_GET['type']) ? trim($_GET['type']) : '';
 $to   = 'mesarosl@gmail.com';
 $from = 'noreply@szakmester.hu';
+$msgId = '<' . time() . '.' . rand(1000,9999) . '@szakmester.hu>';
 $headers = implode("\r\n", [
-    "From: szakmester.hu <$from>",
+    "From: Szakmester.hu Ertesito <$from>",
     "Reply-To: $from",
+    "Return-Path: $from",
+    "Message-ID: $msgId",
+    "Date: " . date('r'),
     "MIME-Version: 1.0",
     "Content-Type: text/plain; charset=UTF-8",
     "Content-Transfer-Encoding: 8bit",
+    "X-Mailer: PHP/" . PHP_VERSION,
+    "X-Priority: 1",
 ]);
+$extraParams = "-f{$from}";
 
 function s($data, $key) {
     return isset($data[$key]) ? trim((string)$data[$key]) : '-';
@@ -184,7 +191,7 @@ switch ($type) {
 }
 
 // Email küldés — regisztrációknál nem kötelező sikerülnie (adatok már el vannak mentve)
-$sent = mail($to, $subject, $body, $headers);
+$sent = mail($to, $subject, $body, $headers, $extraParams);
 
 if ($sent || $pendingSaved) {
     // Regisztrációknál: email hiba esetén is siker, az adat le van mentve
