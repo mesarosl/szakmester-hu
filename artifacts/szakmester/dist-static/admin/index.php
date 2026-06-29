@@ -285,6 +285,117 @@ function sendActivationEmail(string $toEmail, string $name, string $type): void 
     mail($toEmail, $subject, $html, $headers, "-f{$from}");
 }
 
+// ─── Elutasítási értesítő email ────────────────────────────────────────────────
+function sendRejectionEmail(string $toEmail, string $posterName, string $jobTitle, string $reason): void {
+    if (!filter_var($toEmail, FILTER_VALIDATE_EMAIL)) return;
+
+    $subject = "=?UTF-8?B?" . base64_encode("❌ Hirdetésed nem kerülhetett fel – Szakmester.hu") . "?=";
+    $safeTitle  = htmlspecialchars($jobTitle,  ENT_QUOTES, 'UTF-8');
+    $safeName   = htmlspecialchars($posterName, ENT_QUOTES, 'UTF-8');
+    $safeReason = $reason ? '<div style="background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:14px 18px;margin-top:16px;"><p style="margin:0;color:#991b1b;font-size:13px;"><strong>Adminisztrátor megjegyzése:</strong><br>' . htmlspecialchars($reason, ENT_QUOTES, 'UTF-8') . '</p></div>' : '';
+
+    $html = '<!DOCTYPE html>
+<html lang="hu">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="margin:0;padding:0;background:#f0f4ff;font-family:Arial,sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#f0f4ff;padding:40px 20px;">
+    <tr><td align="center">
+      <table width="600" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:12px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.08);">
+
+        <tr>
+          <td style="background:#0f1f4a;padding:32px 40px;text-align:center;">
+            <div style="font-size:28px;font-weight:900;letter-spacing:1px;color:#ffffff;">
+              <span style="color:#f97316;">SZAK</span>MESTER
+            </div>
+            <div style="color:#94a3b8;font-size:13px;margin-top:6px;">szakmester.hu — Magyarország szakember portálja</div>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding:40px 40px 28px;">
+            <div style="text-align:center;margin-bottom:28px;">
+              <div style="font-size:48px;margin-bottom:12px;">⚠️</div>
+              <h1 style="margin:0;font-size:22px;color:#0f1f4a;font-weight:800;">Kedves ' . $safeName . '!</h1>
+              <p style="color:#475569;font-size:15px;margin:12px 0 0;">Sajnáljuk, de a következő hirdetést sajnos <strong style="color:#dc2626;">nem tudtuk feltenni</strong> az oldalra:</p>
+              <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:12px 20px;margin-top:14px;">
+                <p style="margin:0;color:#0f1f4a;font-weight:700;font-size:15px;">&ldquo;' . $safeTitle . '&rdquo;</p>
+              </div>
+            </div>
+
+            <div style="background:#fff7ed;border-left:4px solid #f97316;border-radius:4px;padding:20px 22px;margin-bottom:20px;">
+              <p style="margin:0;color:#92400e;font-size:14px;line-height:1.9;">
+                <strong>Miért nem kerülhetett fel a hirdetése?</strong><br><br>
+                A <strong>Szakmester.hu</strong> nem tudja a hirdetést feltenni, mivel az adatok hiányosak, vagy hibákat észleltünk a beküldött tartalomban.<br><br>
+                Kérjük, keressenek meg minket — közösen átnézzük, miért is utasítottuk el a hirdetést, és segítünk kijavítani!
+              </p>
+              ' . $safeReason . '
+            </div>
+
+            <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:20px 24px;margin-bottom:24px;">
+              <p style="margin:0 0 12px;color:#166534;font-weight:700;font-size:14px;">📞 Lépjen velünk kapcsolatba:</p>
+              <table cellpadding="0" cellspacing="0">
+                <tr>
+                  <td style="padding:6px 0;">
+                    <a href="mailto:info@szakmester.hu" style="color:#0f1f4a;font-size:14px;font-weight:600;text-decoration:none;">
+                      ✉️ &nbsp;info@szakmester.hu
+                    </a>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding:6px 0;">
+                    <a href="tel:+36306547123" style="color:#0f1f4a;font-size:14px;font-weight:600;text-decoration:none;">
+                      📞 &nbsp;+36 30 654 7123
+                    </a>
+                  </td>
+                </tr>
+              </table>
+            </div>
+
+            <div style="text-align:center;margin:28px 0;">
+              <a href="https://www.szakmester.hu/munkaborze" style="display:inline-block;background:#f97316;color:#ffffff;text-decoration:none;padding:14px 36px;border-radius:8px;font-weight:700;font-size:15px;letter-spacing:0.5px;">
+                🔄 Új hirdetés feladása
+              </a>
+            </div>
+
+            <p style="color:#94a3b8;font-size:12px;text-align:center;margin:0;">
+              Bízunk benne, hogy hamarosan sikeresen felmegyhet a hirdetése!<br>
+              Köszönjük türelmét és megértését.
+            </p>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="background:#0f1f4a;padding:24px 40px;text-align:center;">
+            <p style="margin:0;color:#94a3b8;font-size:12px;line-height:1.7;">
+              <strong style="color:#f97316;">SZAK</strong><strong style="color:#ffffff;">MESTER</strong> &nbsp;|&nbsp;
+              <a href="https://www.szakmester.hu" style="color:#94a3b8;text-decoration:none;">www.szakmester.hu</a><br>
+              Ez az üzenet automatikusan lett elküldve az elutasítás során.
+            </p>
+          </td>
+        </tr>
+
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>';
+
+    $from = 'noreply@szakmester.hu';
+    $msgId = '<reject-' . time() . '-' . rand(1000,9999) . '@szakmester.hu>';
+    $headers = implode("\r\n", [
+        "From: Szakmester.hu <{$from}>",
+        "Reply-To: info@szakmester.hu",
+        "Return-Path: {$from}",
+        "Message-ID: {$msgId}",
+        "Date: " . date('r'),
+        "MIME-Version: 1.0",
+        "Content-Type: text/html; charset=UTF-8",
+        "Content-Transfer-Encoding: 8bit",
+        "X-Mailer: PHP/" . PHP_VERSION,
+    ]);
+    mail($toEmail, $subject, $html, $headers, "-f{$from}");
+}
+
 // ═══════════════════════════════════════════════════════════════════════════════
 // ROUTING
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -398,10 +509,19 @@ if ($tab === 'jobs') {
                 $j['rejected']     = true;
                 $j['rejectReason'] = $reason ?: 'Nem megfelelő tartalom';
                 $j['rejectedAt']   = nowStr();
+                // Elutasítási email küldése a feladónak
+                if (!empty($j['email'])) {
+                    sendRejectionEmail(
+                        $j['email'],
+                        $j['posterName'] ?? 'Feladó',
+                        $j['title'] ?? 'Hirdetés',
+                        $reason
+                    );
+                }
                 break;
             }
         }
-        writeJson(JOBS_FILE, $jobs); $msg = 'Hirdetés elutasítva.'; $action = '';
+        writeJson(JOBS_FILE, $jobs); $msg = 'Hirdetés elutasítva — értesítő email elküldve.'; $action = '';
     }
 
     if ($action === 'delete' && $id && canDo('jobs')) {
