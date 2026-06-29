@@ -1,4 +1,5 @@
 import { useState } from "react";
+import type React from "react";
 import { MapPin, Phone, Mail, Eye, ChevronRight, Star, X, ArrowLeft, Facebook, Instagram, Globe, CheckCircle, Youtube } from "lucide-react";
 import { SiTiktok } from "react-icons/si";
 import type { Master } from "@workspace/api-client-react";
@@ -355,15 +356,42 @@ export function MasterDetail({ master, onClose }: { master: Master; onClose: () 
   );
 }
 
+/* ─── Kiemelés border logika ─── */
+const YELLOW_VIEW_THRESHOLD = 50;
+
+function getHighlightStyle(master: Master): React.CSSProperties {
+  const hc = (master as any).highlightColor as string | null | undefined;
+  if (hc === "orange") {
+    return { border: "3px solid #f97316", boxShadow: "0 0 0 1px #f97316, 0 4px 20px rgba(249,115,22,0.25)" };
+  }
+  if (hc === "blue") {
+    return { border: "3px solid #1e3a8a", boxShadow: "0 0 0 1px #1e3a8a, 0 4px 20px rgba(30,58,138,0.25)" };
+  }
+  if (!hc && master.views >= YELLOW_VIEW_THRESHOLD) {
+    return { border: "3px solid #eab308", boxShadow: "0 0 0 1px #eab308, 0 4px 20px rgba(234,179,8,0.25)" };
+  }
+  return { border: "1px solid #f3f4f6" };
+}
+
+function HighlightBadge({ master }: { master: Master }) {
+  const hc = (master as any).highlightColor as string | null | undefined;
+  if (hc === "orange") return <span className="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-orange-100 text-orange-600 uppercase tracking-wide">⭐ Kiemelt</span>;
+  if (hc === "blue") return <span className="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-blue-100 text-blue-700 uppercase tracking-wide">💎 Prémium</span>;
+  if (!hc && master.views >= YELLOW_VIEW_THRESHOLD) return <span className="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-yellow-100 text-yellow-700 uppercase tracking-wide">🔥 Népszerű</span>;
+  return null;
+}
+
 /* ─── Compact list card ─── */
 export function MasterCard({ master, onClick }: { master: Master; onClick?: () => void }) {
   const [showContact, setShowContact] = useState(false);
   const cat = getCat(master.category);
   const grp = GROUP_MAP[master.category];
+  const highlightStyle = getHighlightStyle(master);
 
   return (
     <div
-      className="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all overflow-hidden flex flex-col cursor-pointer group"
+      className="bg-white rounded-2xl shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all overflow-hidden flex flex-col cursor-pointer group"
+      style={highlightStyle}
       onClick={onClick}
     >
       {/* Top colour strip — coloured by group */}
@@ -431,6 +459,7 @@ export function MasterCard({ master, onClick }: { master: Master; onClick?: () =
         <div className="flex items-center gap-2 text-[11px] text-gray-400">
           <span className="flex items-center gap-1"><Eye className="w-3 h-3" /> {master.views.toLocaleString("hu-HU")}</span>
           <span className="flex items-center gap-1"><Star className="w-3 h-3 fill-amber-400 text-amber-400" /> 4.9</span>
+          <HighlightBadge master={master} />
           <span className="ml-auto text-green-600 font-bold text-[10px] bg-green-50 px-2 py-0.5 rounded-full">✓ Aktív</span>
         </div>
       </div>

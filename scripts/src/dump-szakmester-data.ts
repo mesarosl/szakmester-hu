@@ -37,7 +37,7 @@ async function main() {
       image, views, likes,
       facebook, instagram, tiktok, youtube, website,
       whatsapp, viber, package_days, package_start, package_end,
-      is_approved, created_at
+      is_approved, highlight_color, created_at
     FROM szakmester_masters
     WHERE is_approved = true
     ORDER BY views DESC, created_at DESC
@@ -67,6 +67,7 @@ async function main() {
     packageDays: m.package_days ?? 60,
     packageStart: m.package_start ?? null,
     packageEnd: m.package_end ?? null,
+    highlightColor: m.highlight_color ?? null,
     createdAt: m.created_at,
   }));
   save("masters.json", mastersJson);

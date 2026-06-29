@@ -159,6 +159,23 @@ router.delete("/masters/:id", async (req, res) => {
   res.json({ ok: true });
 });
 
+router.post("/masters/:id/highlight", async (req, res) => {
+  const id = Number(req.params.id);
+  const color = req.body?.color ?? null;
+  const validColors = [null, "orange", "blue"];
+  if (!validColors.includes(color)) {
+    res.status(400).json({ error: "Érvénytelen szín. Lehetséges értékek: orange, blue, null" });
+    return;
+  }
+  const [master] = await db
+    .update(szakmesterMastersTable)
+    .set({ highlightColor: color })
+    .where(eq(szakmesterMastersTable.id, id))
+    .returning();
+  if (!master) { res.status(404).json({ error: "Nem található" }); return; }
+  res.json(master);
+});
+
 router.post("/masters/:id/upload-image", masterUpload.single("image"), async (req, res) => {
   const id = Number(req.params.id);
   const file = req.file;

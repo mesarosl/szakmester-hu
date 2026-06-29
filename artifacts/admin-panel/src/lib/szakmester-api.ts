@@ -78,6 +78,7 @@ export interface SzMaster {
   whatsapp: string | null;
   viber: string | null;
   isApproved: boolean;
+  highlightColor: string | null;
   createdAt: string;
 }
 
@@ -210,6 +211,8 @@ export const szApi = {
     req<SzMaster>(`/masters/${id}`, { method: "PUT", body: JSON.stringify(data) }),
   deleteMaster: (id: number) =>
     req<{ ok: boolean }>(`/masters/${id}`, { method: "DELETE" }),
+  setMasterHighlight: (id: number, color: string | null) =>
+    req<SzMaster>(`/masters/${id}/highlight`, { method: "POST", body: JSON.stringify({ color }) }),
 
   getJobs: () => req<SzJob[]>("/jobs"),
   approveJob: (id: number) =>

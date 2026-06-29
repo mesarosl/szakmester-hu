@@ -43,6 +43,7 @@ export const szakmesterMastersTable = pgTable("szakmester_masters", {
   viber: text("viber"),
   likes: integer("likes").notNull().default(0),
   isApproved: boolean("is_approved").notNull().default(true),
+  highlightColor: text("highlight_color"),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 

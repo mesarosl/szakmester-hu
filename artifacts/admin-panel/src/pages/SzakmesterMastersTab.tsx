@@ -31,6 +31,11 @@ export default function SzakmesterMastersTab() {
     load();
   }
 
+  async function handleHighlight(id: number, color: string | null) {
+    await szApi.setMasterHighlight(id, color);
+    load();
+  }
+
   const filtered = masters.filter((m) => {
     if (filter === "approved" && !m.isApproved) return false;
     if (filter === "pending" && m.isApproved) return false;
@@ -151,6 +156,21 @@ export default function SzakmesterMastersTab() {
                             ✓ Jóváhagy
                           </button>
                         )}
+                        {/* 🎨 KIEMELÉS */}
+                        <select
+                          value={m.highlightColor ?? ""}
+                          onChange={(e) => void handleHighlight(m.id, e.target.value || null)}
+                          className="px-2 py-1 rounded-lg border border-border bg-background text-xs font-semibold cursor-pointer"
+                          title="Keret színe"
+                          style={{
+                            borderColor: m.highlightColor === "orange" ? "#f97316" : m.highlightColor === "blue" ? "#1e3a8a" : undefined,
+                            color: m.highlightColor === "orange" ? "#f97316" : m.highlightColor === "blue" ? "#1e3a8a" : undefined,
+                          }}
+                        >
+                          <option value="">⬜ Nincs keret</option>
+                          <option value="orange">🟠 Narancs (fizetős)</option>
+                          <option value="blue">🔵 Kék (fizetős)</option>
+                        </select>
                         <button
                           onClick={() => void handleDelete(m.id)}
                           className="px-2.5 py-1 rounded-lg bg-red-50 text-red-600 text-xs hover:bg-red-100"
