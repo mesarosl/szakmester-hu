@@ -1080,19 +1080,19 @@
     "sortOrder": 88
   },
   {
-    "id": 154,
+    "id": 43,
     "name": "Egyéb szolgáltatás",
-    "slug": "egyeb-svc",
-    "icon": "📌",
+    "slug": "egyeb-szolgaltatas",
+    "icon": "⭐",
     "group": "egyeb",
     "isActive": true,
     "sortOrder": 99
   },
   {
-    "id": 43,
+    "id": 154,
     "name": "Egyéb szolgáltatás",
-    "slug": "egyeb-szolgaltatas",
-    "icon": "⭐",
+    "slug": "egyeb-svc",
+    "icon": "📌",
     "group": "egyeb",
     "isActive": true,
     "sortOrder": 99
