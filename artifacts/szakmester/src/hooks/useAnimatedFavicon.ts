@@ -40,14 +40,12 @@ function drawLetter(ctx: CanvasRenderingContext2D, letter: string, scaleY = 1) {
 }
 
 function setFavicon(dataUrl: string) {
-  let link = document.querySelector<HTMLLinkElement>("link[rel~='icon']");
-  if (!link) {
-    link = document.createElement("link");
-    link.rel = "icon";
-    document.head.appendChild(link);
-  }
+  document.querySelectorAll<HTMLLinkElement>("link[rel~='icon'], link[rel='shortcut icon']").forEach(el => el.remove());
+  const link = document.createElement("link");
+  link.rel = "icon";
   link.type = "image/png";
   link.href = dataUrl;
+  document.head.appendChild(link);
 }
 
 export function useAnimatedFavicon() {
