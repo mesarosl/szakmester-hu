@@ -65,6 +65,8 @@ export const CATEGORY_GROUPS: CatGroup[] = [
       { id: "szonyegtisztitas",  label: "Szőnyegtisztítás",         emoji: "🧽",  color: "#059669", bg: "#ecfdf5" },
       { id: "vegytisztitas",     label: "Vegytisztítás-mosoda",     emoji: "👔",  color: "#7c3aed", bg: "#faf5ff" },
       { id: "ipari-takaritas",   label: "Ipari takarítás",          emoji: "🏭",  color: "#4b5563", bg: "#f9fafb" },
+      { id: "haz-szolgaltatas",  label: "Ház & Lakás Szolgáltatás", emoji: "📌",  color: "#6b7280", bg: "#f9fafb" },
+      { id: "haz-egyeb",         label: "Egyéb Ház & Lakás",        emoji: "🏠",  color: "#6b7280", bg: "#f3f4f6" },
     ],
   },
   {
@@ -89,6 +91,8 @@ export const CATEGORY_GROUPS: CatGroup[] = [
       { id: "muszaki",           label: "Műszaki vizsga előkészítő",emoji: "📋",  color: "#4b5563", bg: "#f9fafb" },
       { id: "teherszereleo",     label: "Teherautó-szerelő",        emoji: "🚚",  color: "#1f2937", bg: "#f9fafb" },
       { id: "autoszalon",        label: "Autószalonok",             emoji: "🏪",  color: "#b91c1c", bg: "#fef2f2" },
+      { id: "auto-szolgaltatas", label: "Autó Szolgáltatás",        emoji: "📌",  color: "#6b7280", bg: "#f9fafb" },
+      { id: "auto-egyeb",        label: "Egyéb Autó & Jármű",       emoji: "🚗",  color: "#6b7280", bg: "#f3f4f6" },
     ],
   },
   {
@@ -134,6 +138,7 @@ export const CATEGORY_GROUPS: CatGroup[] = [
       { id: "biztositas",        label: "Biztosítás-pénzügyi",      emoji: "📄",  color: "#1d4ed8", bg: "#eff6ff" },
       { id: "festomuvesz",       label: "Festőművész-grafikus",     emoji: "🎨",  color: "#9333ea", bg: "#faf5ff" },
       { id: "gepi-funyiras",     label: "Gépi fűnyírás-kerti gép",  emoji: "🌿",  color: "#15803d", bg: "#f0fdf4" },
+      { id: "altalanos-svc",     label: "Általános Szolgáltatás",   emoji: "📌",  color: "#6b7280", bg: "#f9fafb" },
       { id: "egyeb-svc",         label: "Egyéb szolgáltatás",       emoji: "📌",  color: "#6b7280", bg: "#f9fafb" },
     ],
   },

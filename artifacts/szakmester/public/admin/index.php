@@ -25,6 +25,7 @@ define('SITECONFIG_FILE', ADM_DIR  . 'site-config.json');
 define('PENDING_MESTER_FILE',    ADM_DIR . 'pending-mester.json');
 define('PENDING_MUNKAS_FILE',    ADM_DIR . 'pending-munkas.json');
 define('PENDING_MEGRENDELO_FILE', ADM_DIR . 'pending-megrendelo.json');
+define('EXTRA_CATEGORIES_FILE',  ADM_DIR . 'extra-categories.json');
 
 // ── Admin-data mappa létrehozása + alapfájlok ─────────────────────────────────
 if (!is_dir(ADM_DIR)) mkdir(ADM_DIR, 0755, true);
@@ -948,6 +949,24 @@ if ($tab === 'pending' && canDo('masters')) {
         writeJson(PENDING_MEGRENDELO_FILE, $pendings);
         $msg = 'Megrendelő elutasítva.'; $action = '';
     }
+    if ($action === 'add-suggested-category') {
+        $catName = trim(urldecode($_GET['cat'] ?? ''));
+        if ($catName) {
+            $extraCats = readJson(EXTRA_CATEGORIES_FILE);
+            $exists = false;
+            foreach ($extraCats as $ec) {
+                if (mb_strtolower($ec['name'] ?? '') === mb_strtolower($catName)) { $exists = true; break; }
+            }
+            if (!$exists) {
+                $extraCats[] = ['name' => $catName, 'group' => 'egyeb', 'addedAt' => nowStr()];
+                writeJson(EXTRA_CATEGORIES_FILE, $extraCats);
+                $msg = "✅ \"$catName\" kategória hozzáadva a listához!";
+            } else {
+                $msg = "⚠️ Ez a kategória már szerepel a listában.";
+            }
+        }
+        $action = '';
+    }
 }
 
 // ── BEÁLLÍTÁSOK ───────────────────────────────────────────────────────────────
@@ -1003,6 +1022,24 @@ $pendingMunkasok    = array_values(array_filter(readJson(PENDING_MUNKAS_FILE),  
 $pendingMegrendelok = array_values(array_filter(readJson(PENDING_MEGRENDELO_FILE),fn($p) => ($p['status'] ?? 'pending') === 'pending'));
 $totalPending = count($pendingMesterek) + count($pendingMunkasok) + count($pendingMegrendelok);
 
+// Kategória javaslatok összegyűjtése (összes mester regisztrációból)
+$allMesterPendings   = readJson(PENDING_MESTER_FILE);
+$approvedExtraCatLow = array_map(fn($ec) => mb_strtolower($ec['name'] ?? ''), readJson(EXTRA_CATEGORIES_FILE));
+$catSuggestions = []; $seenSugLow = [];
+foreach ($allMesterPendings as $pm) {
+    $sug = trim($pm['suggestedCategory'] ?? '');
+    $sugLow = mb_strtolower($sug);
+    if ($sug && !in_array($sugLow, $approvedExtraCatLow) && !in_array($sugLow, $seenSugLow)) {
+        $catSuggestions[] = [
+            'name'        => $sug,
+            'suggestedBy' => trim(($pm['firstName']??'').' '.($pm['lastName']??'')),
+            'email'       => $pm['email'] ?? '',
+            'createdAt'   => $pm['createdAt'] ?? '',
+        ];
+        $seenSugLow[] = $sugLow;
+    }
+}
+
 // Hirdetés szűrők
 $pendingJobs  = array_filter($jobs, fn($j) => empty($j['approved']) && empty($j['rejected']));
 $approvedJobs = array_filter($jobs, fn($j) => !empty($j['approved']));
@@ -1014,9 +1051,16 @@ $CATEGORIES = [
     'Gipszkartonozó','Festő-mázoló','Burkoló-csempéző','Ács-tetőfedő','Asztalos',
     'Lakatos','Klíma-hőszivattyú','Kertész-tájrendező','Takarítás','Lomtalanítás',
     'Napelem telepítő','Napelem Kivitelezés és karbantartás',
+    'Ház & Lakás Szolgáltatás','Egyéb Ház & Lakás',
     'Autószerelő','Autófényező','Gumiszerelő','Autószalonok',
-    'Fodrász','Körmös-manikűr','Kutyaszalon','Informatikus','Könyvelő','Fotós-videós','Egyéb'
+    'Autó Szolgáltatás','Egyéb Autó & Jármű',
+    'Fodrász','Körmös-manikűr','Kutyaszalon','Informatikus','Könyvelő','Fotós-videós',
+    'Általános Szolgáltatás','Egyéb szolgáltatás',
 ];
+// Admin által jóváhagyott extra kategóriák
+foreach (readJson(EXTRA_CATEGORIES_FILE) as $ec) {
+    if (!empty($ec['name']) && !in_array($ec['name'], $CATEGORIES)) $CATEGORIES[] = $ec['name'];
+}
 $COUNTIES = [
     'Budapest','Pest','Fejér','Komárom-Esztergom','Veszprém',
     'Győr-Moson-Sopron','Vas','Zala','Somogy','Tolna','Baranya',
@@ -1262,7 +1306,12 @@ elseif ($tab === 'pending'): ?>
       </td>
       <td><a href="mailto:<?= h($pm['email']??'') ?>"><?= h($pm['email']??'-') ?></a></td>
       <td><?= h($pm['phone']??'-') ?><?php if(!empty($pm['whatsapp'])): ?><br><small class="text-success">WA: <?= h($pm['whatsapp']) ?></small><?php endif; ?></td>
-      <td><span class="bc bc-cat"><?= h($pm['categorySlug']??'-') ?></span></td>
+      <td>
+        <span class="bc bc-cat"><?= h($pm['categorySlug']??'-') ?></span>
+        <?php if(!empty($pm['suggestedCategory'])): ?>
+        <br><span class="badge bg-warning text-dark mt-1" title="Javasolt kategória">💡 <?= h($pm['suggestedCategory']) ?></span>
+        <?php endif; ?>
+      </td>
       <td><?= h($pm['city']??'-') ?>, <?= h($pm['county']??'-') ?></td>
       <td><small class="text-muted"><?= h(substr($pm['createdAt']??'',0,16)) ?></small></td>
       <td>
@@ -1363,6 +1412,39 @@ elseif ($tab === 'pending'): ?>
 <?php endif; ?>
 
 <?php endif; /* $totalPending === 0 */ ?>
+
+<?php if (!empty($catSuggestions)): ?>
+<div class="tbl-card mb-4">
+  <h6 class="fw-black mb-1" style="color:var(--navy)">💡 Kategória javaslatok (<?= count($catSuggestions) ?>)</h6>
+  <p class="text-muted small mb-3">Regisztrálók által javasolt, még nem szereplő szakmák. Jóváhagyás után felkerülnek a kategória listára.</p>
+  <div class="table-responsive">
+  <table class="table table-hover align-middle mb-0">
+    <thead class="table-light"><tr>
+      <th>Javasolt kategória</th><th>Ki javasolta</th><th>Beérkezett</th><th>Művelet</th>
+    </tr></thead>
+    <tbody>
+    <?php foreach ($catSuggestions as $cs): ?>
+    <tr>
+      <td><strong class="text-warning">💡 <?= h($cs['name']) ?></strong></td>
+      <td>
+        <?= h($cs['suggestedBy']) ?: '—' ?>
+        <?php if($cs['email']): ?><br><a href="mailto:<?= h($cs['email']) ?>" class="small text-muted"><?= h($cs['email']) ?></a><?php endif; ?>
+      </td>
+      <td><small class="text-muted"><?= h(substr($cs['createdAt'],0,16)) ?></small></td>
+      <td>
+        <a href="?tab=pending&action=add-suggested-category&cat=<?= urlencode($cs['name']) ?>"
+           class="btn btn-success btn-sm fw-bold"
+           onclick="return confirm('Hozzáadod a kategóriák listájához: &quot;<?= h(addslashes($cs['name'])) ?>&quot;?')">
+          ✅ Hozzáad kategóriaként
+        </a>
+      </td>
+    </tr>
+    <?php endforeach; ?>
+    </tbody>
+  </table>
+  </div>
+</div>
+<?php endif; ?>
 
 <?php
 // ══════════════════════════════════════════════════════════════════════════════
