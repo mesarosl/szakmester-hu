@@ -84,7 +84,9 @@ type Tab =
   | "sz-seekers"
   | "sz-banners"
   | "sz-articles"
-  | "sz-subscriptions";
+  | "sz-subscriptions"
+  | "szakmesterek"
+  | "munkaborze";
 
 interface Stats {
   stores: number;

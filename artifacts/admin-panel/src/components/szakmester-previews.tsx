@@ -129,8 +129,8 @@ export function getCatStyle(cat: string) {
 }
 
 // ── MASTER PREVIEW MODAL ──────────────────────────────────────────────────────
-export function MasterPreviewModal({ master, onClose, onRefresh }: {
-  master: SzMaster; onClose: () => void; onRefresh?: () => void;
+export function MasterPreviewModal({ master, onClose, onRefresh, onEdit }: {
+  master: SzMaster; onClose: () => void; onRefresh?: () => void; onEdit?: () => void;
 }) {
   const cat = getCatStyle(master.category);
   const [lb, setLb] = useState<number | null>(null);
@@ -142,10 +142,18 @@ export function MasterPreviewModal({ master, onClose, onRefresh }: {
         {/* Fejléc */}
         <div className="relative h-52 rounded-t-3xl overflow-hidden flex items-center justify-center"
           style={{ background: `linear-gradient(${cat.grad})` }}>
-          <button onClick={onClose}
-            className="absolute top-4 right-4 bg-black/40 hover:bg-black/60 text-white rounded-full px-3 py-1.5 text-sm font-bold z-10">
-            ✕ Bezárás
-          </button>
+          <div className="absolute top-4 right-4 flex items-center gap-2 z-10">
+            {onEdit && (
+              <button onClick={onEdit}
+                className="bg-amber-400 hover:bg-amber-300 text-amber-900 rounded-full px-3 py-1.5 text-sm font-bold">
+                ✏️ Szerkesztés
+              </button>
+            )}
+            <button onClick={onClose}
+              className="bg-black/40 hover:bg-black/60 text-white rounded-full px-3 py-1.5 text-sm font-bold">
+              ✕ Bezárás
+            </button>
+          </div>
           <div className="relative z-10 flex flex-col items-center gap-3">
             {master.image ? (
               <button onClick={() => setLb(0)} className="group">
@@ -266,8 +274,8 @@ export function MasterPreviewModal({ master, onClose, onRefresh }: {
 }
 
 // ── JOB PREVIEW MODAL ─────────────────────────────────────────────────────────
-export function JobPreviewModal({ job, onClose, onRefresh }: {
-  job: SzJob; onClose: () => void; onRefresh?: () => void;
+export function JobPreviewModal({ job, onClose, onRefresh, onEdit }: {
+  job: SzJob; onClose: () => void; onRefresh?: () => void; onEdit?: () => void;
 }) {
   const [lb, setLb] = useState<number | null>(null);
 
@@ -284,10 +292,18 @@ export function JobPreviewModal({ job, onClose, onRefresh }: {
       <div className="bg-white rounded-3xl max-w-2xl w-full shadow-2xl relative my-auto" onClick={e => e.stopPropagation()}>
         {/* Fejléc */}
         <div className="rounded-t-3xl bg-gradient-to-r from-[#0f1f4a] to-[#1e3a8a] px-6 py-6 relative">
-          <button onClick={onClose}
-            className="absolute top-4 right-4 bg-white/20 hover:bg-white/40 text-white rounded-full px-3 py-1.5 text-sm font-bold">
-            ✕ Bezárás
-          </button>
+          <div className="absolute top-4 right-4 flex items-center gap-2">
+            {onEdit && (
+              <button onClick={onEdit}
+                className="bg-amber-400 hover:bg-amber-300 text-amber-900 rounded-full px-3 py-1.5 text-sm font-bold">
+                ✏️ Szerkesztés
+              </button>
+            )}
+            <button onClick={onClose}
+              className="bg-white/20 hover:bg-white/40 text-white rounded-full px-3 py-1.5 text-sm font-bold">
+              ✕ Bezárás
+            </button>
+          </div>
           <div className="mb-2 flex items-center gap-2">
             <span className="bg-amber-400/90 text-amber-900 text-[10px] font-black px-3 py-1 rounded-full">
               👁️ ADMIN ELŐNÉZET

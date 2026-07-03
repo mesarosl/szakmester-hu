@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { szApi, type SzArticle } from "../lib/api";
 
+const catIcon: Record<string, string> = { tipp: "💡", trukk: "🔧", hir: "📰", video: "🎬" };
+
 function ArticleEditModal({
   article,
   onClose,
@@ -50,13 +52,43 @@ function ArticleEditModal({
   return (
     <div className="fixed inset-0 bg-black/60 z-50 flex items-start justify-center p-4 overflow-y-auto">
       <div className="bg-card border border-border rounded-2xl shadow-2xl w-full max-w-3xl my-4">
-        <div className="flex items-center justify-between px-6 py-4 border-b border-border">
-          <div>
-            <h3 className="font-bold text-lg">{article ? "✏️ Cikk szerkesztése" : "➕ Új cikk"}</h3>
-            {article && <p className="text-xs text-muted-foreground">#{article.id} · {article.slug}</p>}
+        {/* Vizuális előnézet fejléc */}
+        {article ? (
+          <div className="rounded-t-2xl bg-gradient-to-r from-[#1e3a8a] to-[#0f1f4a] px-6 py-5 relative">
+            <div className="absolute top-4 right-4 flex items-center gap-2">
+              <span className="text-[10px] font-black bg-amber-400/90 text-amber-900 px-3 py-1 rounded-full">👁️ ELŐNÉZET & SZERKESZTÉS</span>
+              <button onClick={onClose} className="bg-white/20 hover:bg-white/40 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold">✕</button>
+            </div>
+            <div className="flex items-start gap-4">
+              {article.image ? (
+                <img src={article.image} alt="" className="w-16 h-16 object-cover rounded-xl border-2 border-white/40 shrink-0"
+                  onError={e => { (e.target as HTMLImageElement).style.display = "none"; }} />
+              ) : (
+                <div className="w-16 h-16 rounded-xl bg-white/20 border-2 border-white/40 flex items-center justify-center text-3xl shrink-0">
+                  {catIcon[article.category] ?? "📄"}
+                </div>
+              )}
+              <div>
+                <div className="flex items-center gap-2 flex-wrap mb-1">
+                  <span className="text-[10px] font-bold bg-white/20 text-white px-2 py-0.5 rounded-full">
+                    {catIcon[article.category] ?? "📄"} {article.category}
+                  </span>
+                  {article.isPublished
+                    ? <span className="text-[10px] font-bold bg-green-400/20 text-green-300 border border-green-400/30 px-2 py-0.5 rounded-full">✅ Publikált</span>
+                    : <span className="text-[10px] font-bold bg-gray-400/20 text-gray-300 border border-gray-400/30 px-2 py-0.5 rounded-full">📝 Vázlat</span>}
+                  <span className="text-blue-300 text-[10px]">#{article.id}</span>
+                </div>
+                <h3 className="text-lg font-black text-white leading-tight">{article.title}</h3>
+                {article.excerpt && <p className="text-blue-200 text-xs mt-1 line-clamp-2">{article.excerpt}</p>}
+              </div>
+            </div>
           </div>
-          <button onClick={onClose} className="text-muted-foreground hover:text-foreground text-xl font-bold">✕</button>
-        </div>
+        ) : (
+          <div className="flex items-center justify-between px-6 py-4 border-b border-border">
+            <h3 className="font-bold text-lg">➕ Új cikk</h3>
+            <button onClick={onClose} className="text-muted-foreground hover:text-foreground text-xl font-bold">✕</button>
+          </div>
+        )}
 
         <div className="px-6 py-5 space-y-4 max-h-[75vh] overflow-y-auto">
           {error && <div className="rounded-xl border border-red-200 bg-red-50 text-red-700 px-4 py-3 text-sm">{error}</div>}

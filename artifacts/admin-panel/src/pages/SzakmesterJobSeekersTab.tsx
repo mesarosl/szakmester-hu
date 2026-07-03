@@ -66,14 +66,30 @@ function SeekerEditModal({ seeker, onClose, onSaved }: { seeker: SzJobSeeker; on
   return (
     <div className="fixed inset-0 bg-black/60 z-50 flex items-start justify-center p-4 overflow-y-auto">
       <div className="bg-card border border-border rounded-2xl shadow-2xl w-full max-w-2xl my-4">
-        <div className="flex items-center justify-between px-6 py-4 border-b border-border">
-          <div>
-            <h3 className="font-bold text-lg">✏️ Munkakereső szerkesztése</h3>
-            <p className="text-xs text-muted-foreground">
-              #{seeker.id} · {seeker.isApproved ? "✅ Aktív" : "⏳ Várakozó"} · {new Date(seeker.createdAt).toLocaleDateString("hu-HU")}
-            </p>
+        {/* Vizuális előnézet fejléc */}
+        <div className="rounded-t-2xl bg-gradient-to-r from-[#0f1f4a] to-[#1e3a8a] px-6 py-5 relative">
+          <div className="absolute top-4 right-4 flex items-center gap-2">
+            <span className="text-[10px] font-black bg-amber-400/90 text-amber-900 px-3 py-1 rounded-full">👁️ ELŐNÉZET & SZERKESZTÉS</span>
+            <button onClick={onClose} className="bg-white/20 hover:bg-white/40 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold">✕</button>
           </div>
-          <button onClick={onClose} className="text-muted-foreground hover:text-foreground text-xl font-bold">✕</button>
+          <div className="flex items-center gap-4">
+            <div className="w-14 h-14 rounded-2xl bg-white/20 border-2 border-white/40 flex items-center justify-center text-3xl shrink-0">
+              👷
+            </div>
+            <div>
+              <div className="flex items-center gap-2 flex-wrap mb-1">
+                {seeker.isApproved
+                  ? <span className="text-[10px] font-bold bg-green-400/20 text-green-300 border border-green-400/30 px-2 py-0.5 rounded-full">✅ Aktív</span>
+                  : <span className="text-[10px] font-bold bg-yellow-400/20 text-yellow-300 border border-yellow-400/30 px-2 py-0.5 rounded-full">⏳ Várakozó</span>}
+                <span className="text-blue-300 text-[10px]">#{seeker.id}</span>
+              </div>
+              <h3 className="text-xl font-black text-white">{seeker.name}</h3>
+              <p className="text-blue-200 text-sm">
+                🛠️ {seeker.specialty} · 📍 {seeker.city}, {seeker.county}
+                {seeker.birthYear ? ` · ${new Date().getFullYear() - seeker.birthYear} év` : ""}
+              </p>
+            </div>
+          </div>
         </div>
 
         <div className="px-6 py-5 space-y-4 max-h-[75vh] overflow-y-auto">

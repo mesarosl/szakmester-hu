@@ -253,7 +253,7 @@ export default function SzakmesterJobsTab() {
           {filtered.map((job) => (
             <div
               key={job.id}
-              onClick={() => setEditing(job)}
+              onClick={() => setPreview(job)}
               className={`rounded-2xl border p-4 transition-all hover:shadow-md cursor-pointer ${
                 job.approvedAt ? "border-green-200 bg-green-50/20 hover:border-green-400" : "border-yellow-200 bg-yellow-50/30 hover:border-yellow-400"
               }`}
@@ -327,6 +327,7 @@ export default function SzakmesterJobsTab() {
           job={preview}
           onClose={() => setPreview(null)}
           onRefresh={load}
+          onEdit={() => { const j = preview; setPreview(null); setEditing(j); }}
         />
       )}
 

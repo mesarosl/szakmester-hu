@@ -364,6 +364,7 @@ export default function SzakmesterMastersTab() {
           master={preview}
           onClose={() => setPreview(null)}
           onRefresh={load}
+          onEdit={() => { const m = preview; setPreview(null); setEditing(m); }}
         />
       )}
 
