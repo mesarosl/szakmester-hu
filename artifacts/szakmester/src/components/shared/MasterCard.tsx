@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type React from "react";
 import { MapPin, Phone, Mail, Eye, ChevronRight, Star, X, ArrowLeft, Facebook, Instagram, Globe, CheckCircle, Youtube } from "lucide-react";
+import { CategoryIcon } from "@/lib/categoryIcons";
 import { SiTiktok } from "react-icons/si";
 import type { Master } from "@workspace/api-client-react";
 import { ShareButtons } from "./ShareButtons";
@@ -189,8 +190,8 @@ export function MasterDetail({ master, onClose }: { master: Master; onClose: () 
             <ArrowLeft className="w-4 h-4" /> Vissza
           </button>
           <div className="relative z-10 flex flex-col items-center gap-2">
-            <div className="w-20 h-20 rounded-2xl flex items-center justify-center text-5xl shadow-lg" style={{ background: "rgba(255,255,255,0.2)", border: "2px solid rgba(255,255,255,0.4)" }}>
-              {cat.emoji}
+            <div className="w-20 h-20 rounded-2xl flex items-center justify-center shadow-lg" style={{ background: "rgba(255,255,255,0.2)", border: "2px solid rgba(255,255,255,0.4)" }}>
+              <CategoryIcon label={master.category} size={40} stroke="white" strokeWidth={1.5} />
             </div>
             <div className="flex items-center gap-2">
               <span className="bg-green-500 text-white text-[11px] font-black px-3 py-1 rounded-full flex items-center gap-1">
@@ -453,10 +454,9 @@ export function MasterCard({ master, onClick }: { master: Master; onClick?: () =
           {/* Dual-icon badge: profession emoji + group icon overlay */}
           <div className="relative shrink-0 group-hover:scale-110 transition-transform">
             <div
-              className="w-14 h-14 rounded-xl flex items-center justify-center text-3xl"
-              style={{ background: cat.bg }}
+              className="w-14 h-14 rounded-xl flex items-center justify-center bg-white border border-gray-100"
             >
-              {cat.emoji}
+              <CategoryIcon label={master.category} size={26} stroke="#1e3a8a" strokeWidth={1.5} />
             </div>
             {grp && (
               <div
@@ -481,8 +481,8 @@ export function MasterCard({ master, onClick }: { master: Master; onClick?: () =
             </div>
           </div>
           {/* Category pill with profession emoji */}
-          <span className="flex items-center gap-1 text-[10px] font-black px-2 py-0.5 rounded-full shrink-0" style={{ background: cat.bg, color: cat.color }}>
-            <span>{cat.emoji}</span>
+          <span className="flex items-center gap-1 text-[10px] font-black px-2 py-0.5 rounded-full shrink-0" style={{ background: "#eff6ff", color: "#1e3a8a" }}>
+            <CategoryIcon label={master.category} size={12} stroke="#1e3a8a" strokeWidth={2} />
             <span>{master.category}</span>
           </span>
         </div>

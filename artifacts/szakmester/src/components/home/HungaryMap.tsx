@@ -4,23 +4,21 @@ import { Link } from "wouter";
 import { Building2, Car, Briefcase } from "lucide-react";
 import { COUNTY_PATHS } from "./hungaryData";
 import { HAZ_TRADES, AUTO_TRADES, EGYEB_TRADES } from "@/lib/categories";
+import { CategoryIcon } from "@/lib/categoryIcons";
 
 /* ─── Sub-components ─────────────────────────────────────────────── */
 
-function TradeIcon({ label, emoji, color }: { label: string; emoji: string; color: string }) {
+function TradeIcon({ id, label }: { id: string; label: string }) {
   return (
     <Link href={`/szakmesterek?search=${encodeURIComponent(label)}`}>
       <div className="flex flex-col items-center gap-1.5 group cursor-pointer">
         <div
-          className="w-14 h-14 rounded-full flex items-center justify-center text-2xl shadow-sm group-hover:shadow-md group-hover:scale-110 transition-all duration-200 border-2"
-          style={{
-            background: `${color}18`,
-            borderColor: `${color}40`,
-          }}
+          className="w-14 h-14 rounded-full flex items-center justify-center shadow-sm group-hover:shadow-md group-hover:scale-110 transition-all duration-200 border-2 bg-white"
+          style={{ borderColor: "#1e3a8a33" }}
         >
-          <span>{emoji}</span>
+          <CategoryIcon id={id} size={26} stroke="#1e3a8a" strokeWidth={1.5} />
         </div>
-        <span className="text-[10px] font-semibold text-gray-600 text-center leading-tight max-w-[64px] group-hover:text-gray-900 transition-colors">
+        <span className="text-[10px] font-semibold text-gray-600 text-center leading-tight max-w-[64px] group-hover:text-[#1e3a8a] transition-colors">
           {label}
         </span>
       </div>
@@ -321,7 +319,7 @@ export function HungaryMap() {
                     <div className="bg-white px-4 py-4">
                       <div className="grid grid-cols-4 sm:grid-cols-5 gap-x-2 gap-y-3">
                         {current.trades.map((t) => (
-                          <TradeIcon key={t.id} label={t.label} emoji={t.emoji} color={t.color} />
+                          <TradeIcon key={t.id} id={t.id} label={t.label} />
                         ))}
                       </div>
                     </div>
