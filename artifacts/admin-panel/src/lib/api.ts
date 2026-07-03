@@ -120,6 +120,41 @@ export const api = {
   getNewsletterSubscribers: () => req<NewsletterSubscriber[]>("/newsletter"),
 
   getStats: () => req<{ stores: number; banners: number; recipes: number; newsletter: number }>("/stats"),
+
+  getTips: () => req<Tip[]>("/szakmester-tips"),
+  createTip: (data: Omit<Tip, "id" | "createdAt">) =>
+    req<Tip>("/szakmester-tips", { method: "POST", body: JSON.stringify(data) }),
+  updateTip: (id: number, data: Partial<Omit<Tip, "id" | "createdAt">>) =>
+    req<Tip>(`/szakmester-tips/${id}`, { method: "PUT", body: JSON.stringify(data) }),
+  deleteTip: (id: number) =>
+    req<{ ok: boolean }>(`/szakmester-tips/${id}`, { method: "DELETE" }),
+  uploadTipImage: (id: number, file: File) => {
+    const fd = new FormData();
+    fd.append("image", file);
+    return upload(`/szakmester-tips/${id}/image`, fd);
+  },
+  seedTips: () =>
+    req<{ seeded: boolean; count?: number; message?: string }>("/szakmester-tips/seed", { method: "POST" }),
+
+  getMasters: () => req<AdminMaster[]>("/szakmester/masters"),
+  updateMaster: (id: number, data: Partial<AdminMaster>) =>
+    req<AdminMaster>(`/szakmester/masters/${id}`, { method: "PUT", body: JSON.stringify(data) }),
+  deleteMaster: (id: number) =>
+    req<{ ok: boolean }>(`/szakmester/masters/${id}`, { method: "DELETE" }),
+  approveMaster: (id: number) =>
+    req<AdminMaster>(`/szakmester/masters/${id}/approve`, { method: "POST" }),
+  rejectMaster: (id: number) =>
+    req<AdminMaster>(`/szakmester/masters/${id}/reject`, { method: "POST" }),
+
+  getAdminJobs: () => req<AdminJob[]>("/szakmester/jobs"),
+  updateJob: (id: number, data: Partial<AdminJob>) =>
+    req<AdminJob>(`/szakmester/jobs/${id}`, { method: "PUT", body: JSON.stringify(data) }),
+  deleteJob: (id: number) =>
+    req<{ ok: boolean }>(`/szakmester/jobs/${id}`, { method: "DELETE" }),
+  approveJob: (id: number) =>
+    req<AdminJob>(`/szakmester/jobs/${id}/approve`, { method: "POST" }),
+  rejectJob: (id: number) =>
+    req<AdminJob>(`/szakmester/jobs/${id}/reject`, { method: "POST" }),
 };
 
 export interface Recipe {
@@ -137,6 +172,57 @@ export interface Recipe {
   keywords: string[];
   ingredients?: string[];
   steps?: string[];
+}
+
+export interface Tip {
+  id: number;
+  title: string;
+  excerpt: string;
+  category: string;
+  readTime: string;
+  imageUrl: string | null;
+  featured: boolean;
+  createdAt: string;
+}
+
+export const TIP_CATEGORIES = [
+  "Villanyszerelés", "Vízszerelés", "Festés-mázolás", "Kőműves munkák",
+  "Ács-tetőfedés", "Autójavítás", "Kertészet", "Takarítás",
+] as const;
+
+export interface AdminMaster {
+  id: number;
+  name: string;
+  category: string;
+  city: string;
+  county: string;
+  phone: string | null;
+  email: string | null;
+  description: string;
+  image: string | null;
+  views: number;
+  packageDays: number;
+  packageStart: string | null;
+  packageEnd: string | null;
+  approved: boolean;
+  createdAt: string;
+}
+
+export interface AdminJob {
+  id: number;
+  title: string;
+  description: string;
+  category: string;
+  city: string;
+  county: string;
+  startDate: string;
+  deadline: string;
+  posterName: string;
+  phone: string | null;
+  email: string | null;
+  images: string[];
+  isPublic: boolean;
+  createdAt: string;
 }
 
 export interface NewsletterSubscriber {

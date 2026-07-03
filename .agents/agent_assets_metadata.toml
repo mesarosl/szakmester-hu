@@ -1395,43 +1395,64 @@ title = "Hungarian craftsman contact page banner 2"
 [[generated]]
 id = "zh4lUfKQDVH3MoNG6KCqa"
 uri = "file://artifacts/szakmester/public/images/prof-titkarno.png"
-type = "image"
+
+[[generated]]
+id = "BuHrBH0Fy9yDuld8sCR-t"
+uri = "file://artifacts/szakmester/public/images/tippek/villanyszerelo-tipp-szakember-valasztas.png"type = "image"
 title = "generated_image"
 
 [[generated]]
 id = "mrPVycT7oD1ExASZqCt6j"
 uri = "file://artifacts/szakmester/public/images/prof-takarito.png"
-type = "image"
+
+[[generated]]
+id = "-ym0hEY9eDKtrmddxvPmk"
+uri = "file://artifacts/szakmester/public/images/tippek/vizszerelo-tipp-csap-vizrendszer.png"type = "image"
 title = "generated_image"
 
 [[generated]]
 id = "x1HMQkyZXXb4iHlnq3A1j"
 uri = "file://artifacts/szakmester/public/images/prof-favago.png"
-type = "image"
+
+[[generated]]
+id = "G73g_Prj5gPotuYEdPxiQ"
+uri = "file://artifacts/szakmester/public/images/tippek/festes-mazolas-tipp-alapozo-technika.png"type = "image"
 title = "generated_image"
 
 [[generated]]
 id = "6GGgrsgqGksG3nvPZuBjH"
 uri = "file://artifacts/szakmester/public/images/prof-acs.png"
-type = "image"
+
+[[generated]]
+id = "lmk6NZRvBcq1vRkX2h3JO"
+uri = "file://artifacts/szakmester/public/images/tippek/komuves-munka-tipp-repedes-fal-javitas.png"type = "image"
 title = "generated_image"
 
 [[generated]]
 id = "VtDIgo8zFmDLcWFu7pPVh"
 uri = "file://artifacts/szakmester/public/images/prof-villanyszerelo.png"
-type = "image"
+
+[[generated]]
+id = "YqpIaAhR4LnXFNKSTWvK6"
+uri = "file://artifacts/szakmester/public/images/tippek/acs-tetofedes-tipp-tetofujitas-ellenorzes.png"type = "image"
 title = "generated_image"
 
 [[generated]]
 id = "JXpiSkslKpEnt8nLnH9z_"
 uri = "file://artifacts/szakmester/public/images/prof-autojavito.png"
-type = "image"
+
+[[generated]]
+id = "bXPlWYcTMoxVsEfWqYj1V"
+uri = "file://artifacts/szakmester/public/images/tippek/autojavitas-tipp-sajatkezujavitas-szakember.png"type = "image"
 title = "generated_image"
 
 [[generated]]
 id = "uWZevvb-tYc6Z8_36ai_b"
 uri = "file://artifacts/szakmester/public/images/prof-elado.png"
-type = "image"
+
+[[generated]]
+id = "IeQc5v3gXIzntqwnd1J60"
+uri = "file://artifacts/szakmester/public/images/tippek/kerteszet-tipp-kerti-munka-novenygondozas.png"type = "image"
 title = "generated_image"
 
 [[generated]]
@@ -1485,9 +1506,35 @@ title = "generated_image"
 [[generated]]
 id = "RMo9x4MbZJVPCmZAZAYaP"
 uri = "file://artifacts/szakmester/public/images/prof-csempezo.png"
-type = "image"
+
+[[generated]]
+id = "lGzapklOH9a_h5BADPjx4"
+uri = "file://artifacts/szakmester/public/images/tippek/takaritas-tipp-hazi-profitakaritas-modszerek.png"type = "image"
 title = "generated_image"
 
+[[generated]]
+id = "DKKn_Ek4-FJH76SSsAzJC"
+uri = "file://artifacts/szakmester/public/images/tippek/nyari-tipp-lakashutes-klima-szellozes.png"
+type = "image"
+title = "summer cooling AC tips"
+
+[[generated]]
+id = "tgqtSNuGnaQKGlwQm1UId"
+uri = "file://artifacts/szakmester/public/images/tippek/medence-tisztitas-karbantartas-szuro.png"
+type = "image"
+title = "pool cleaning maintenance"
+
+[[generated]]
+id = "JXHbJLpl1Kn2sjxMV3ITA"
+uri = "file://artifacts/szakmester/public/images/tippek/medence-gyermekbiztonsag-felugyelat-nyar.png"
+type = "image"
+title = "pool child safety supervision"
+
+[[generated]]
+id = "1I4LVWl7AOdVCZ4wa3Ilj"
+uri = "file://artifacts/szakmester/public/images/tippek/kerteszet-fuzvagas-nyar-locsolas-viragok.png"
+type = "image"
+title = "garden lawn mowing summer"
 [[outputs]]
 id = "ZphrtlTtMIWmmGKOdHA86"
 uri = "file://fagylalt-fagyi-com.zip"
@@ -1511,3 +1558,9 @@ id = "dza8vsOXSCmM4bYaqspnT"
 uri = "file://szakmester-hu.zip"
 type = "unspecified"
 title = "szakmester.hu – PHP admin panellel + megosztó gombokkal"
+
+[[generated]]
+id = "-nKe5YRQ4VRsICmqFo9I_"
+uri = "file://artifacts/szakmester/public/favicon.svg"
+type = "image"
+title = "Új animált favicon — SZAKMESTER.HU forgó betűk"

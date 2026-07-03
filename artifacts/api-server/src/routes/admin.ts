@@ -4,11 +4,26 @@ import { resolve, extname, join } from "path";
 import { mkdirSync, existsSync, readdirSync, statSync, readFileSync } from "fs";
 import AdmZip from "adm-zip";
 import { storeStorage, bannerStorage, recipeStorage, newsletterStorage, isUniqueConstraintError } from "../lib/storage.js";
+import { db } from "@workspace/db";
+import { szakmesterTipsTable, szakmesterMastersTable, szakmesterJobsTable } from "@workspace/db";
+import { eq, desc } from "drizzle-orm";
 
 const UPLOADS_DIR = resolve(process.cwd(), "uploads");
 
 mkdirSync(resolve(UPLOADS_DIR, "uzletek"), { recursive: true });
 mkdirSync(resolve(UPLOADS_DIR, "banners"), { recursive: true });
+mkdirSync(resolve(UPLOADS_DIR, "tippek"), { recursive: true });
+
+const tipImageUpload = multer({
+  storage: multer.diskStorage({
+    destination: resolve(UPLOADS_DIR, "tippek"),
+    filename: (req, file, cb) => cb(null, `tip-${req.params.id ?? Date.now()}${extname(file.originalname) || ".webp"}`),
+  }),
+  limits: { fileSize: 10 * 1024 * 1024 },
+  fileFilter: (_req, file, cb) => {
+    cb(null, /image\/(jpeg|png|webp|gif)/.test(file.mimetype));
+  },
+});
 
 const storeUpload = multer({
   storage: multer.diskStorage({
@@ -246,6 +261,182 @@ router.delete("/recipes/:id", requireAuth, async (req: Request, res: Response) =
 
 router.get("/newsletter", requireAuth, async (_req: Request, res: Response) => {
   res.json(await newsletterStorage.getAll());
+});
+
+// ─── Szakmester Tippek CRUD ───────────────────────────────────────────────────
+
+router.get("/szakmester-tips", requireAuth, async (_req: Request, res: Response) => {
+  const tips = await db.select().from(szakmesterTipsTable).orderBy(desc(szakmesterTipsTable.createdAt));
+  res.json(tips);
+});
+
+router.post("/szakmester-tips", requireAuth, async (req: Request, res: Response) => {
+  const body = req.body as { title?: string; excerpt?: string; category?: string; readTime?: string; imageUrl?: string; featured?: boolean };
+  if (!body.title?.trim()) { res.status(400).json({ error: "A cím kötelező." }); return; }
+  if (!body.excerpt?.trim()) { res.status(400).json({ error: "A leírás kötelező." }); return; }
+  if (!body.category?.trim()) { res.status(400).json({ error: "A kategória kötelező." }); return; }
+  const [tip] = await db.insert(szakmesterTipsTable).values({
+    title: body.title.trim(),
+    excerpt: body.excerpt.trim(),
+    category: body.category.trim(),
+    readTime: body.readTime?.trim() || "5 perc",
+    imageUrl: body.imageUrl?.trim() || null,
+    featured: body.featured ?? false,
+  }).returning();
+  res.status(201).json(tip);
+});
+
+router.put("/szakmester-tips/:id", requireAuth, async (req: Request, res: Response) => {
+  const id = Number(req.params.id);
+  const body = req.body as { title?: string; excerpt?: string; category?: string; readTime?: string; imageUrl?: string; featured?: boolean };
+  const [updated] = await db.update(szakmesterTipsTable)
+    .set({
+      ...(body.title !== undefined && { title: body.title.trim() }),
+      ...(body.excerpt !== undefined && { excerpt: body.excerpt.trim() }),
+      ...(body.category !== undefined && { category: body.category.trim() }),
+      ...(body.readTime !== undefined && { readTime: body.readTime.trim() }),
+      ...(body.imageUrl !== undefined && { imageUrl: body.imageUrl.trim() || null }),
+      ...(body.featured !== undefined && { featured: body.featured }),
+    })
+    .where(eq(szakmesterTipsTable.id, id))
+    .returning();
+  if (!updated) { res.status(404).json({ error: "Nem található." }); return; }
+  res.json(updated);
+});
+
+router.delete("/szakmester-tips/:id", requireAuth, async (req: Request, res: Response) => {
+  const id = Number(req.params.id);
+  const [deleted] = await db.delete(szakmesterTipsTable).where(eq(szakmesterTipsTable.id, id)).returning();
+  if (!deleted) { res.status(404).json({ error: "Nem található." }); return; }
+  res.json({ ok: true });
+});
+
+router.post("/szakmester-tips/:id/image", requireAuth, tipImageUpload.single("image"), async (req: Request, res: Response) => {
+  if (!req.file) { res.status(400).json({ error: "Nincs fájl." }); return; }
+  const imageUrl = `/api/uploads/tippek/${req.file.filename}`;
+  const id = Number(req.params.id);
+  const [updated] = await db.update(szakmesterTipsTable).set({ imageUrl }).where(eq(szakmesterTipsTable.id, id)).returning();
+  if (!updated) { res.status(404).json({ error: "Nem található." }); return; }
+  res.json({ url: imageUrl });
+});
+
+router.post("/szakmester-tips/seed", requireAuth, async (_req: Request, res: Response) => {
+  const existing = await db.select().from(szakmesterTipsTable).limit(1);
+  if (existing.length > 0) { res.json({ seeded: false, message: "Az adatbázis már tartalmaz tippeket." }); return; }
+  const SEED_TIPS = [
+    { title: "Hogyan válasszunk megbízható villanyszerelőt?", excerpt: "A villanyszerelő kiválasztásánál az engedélyeken kívül figyeljen a referenciákra és a biztosításra is.", category: "Villanyszerelés", readTime: "5 perc", imageUrl: "/szakmester/images/tippek/villanyszerelo-tipp-szakember-valasztas.png", featured: true },
+    { title: "5 dolog amit ellenőrizz mielőtt villanyszerelőt hívasz", excerpt: "Mielőtt telefont ragad, ezeket nézze át maga is — sok esetben el lehet kerülni a drága kiszállást.", category: "Villanyszerelés", readTime: "4 perc", imageUrl: "/szakmester/images/tippek/villanyszerelo-tipp-szakember-valasztas.png", featured: false },
+    { title: "Mikor tilos saját kezűleg végezni a villanyszerelési munkát?", excerpt: "Vannak munkák, amiket csak engedéllyel rendelkező szakember végezhet el. Ismerje a határokat!", category: "Villanyszerelés", readTime: "6 perc", imageUrl: "/szakmester/images/tippek/villanyszerelo-tipp-szakember-valasztas.png", featured: false },
+    { title: "5 jel hogy a csap cseréjén túl nagyobb probléma van", excerpt: "Ha a csap cseréje után sem szűnik meg a nyomásesés, érdemes az egész vízrendszert átvizsgálni.", category: "Vízszerelés", readTime: "4 perc", imageUrl: "/szakmester/images/tippek/vizszerelo-tipp-csap-vizrendszer.png", featured: true },
+    { title: "Hogyan előzzük meg a vízvezeték befagyását télen?", excerpt: "A befagyott cső rengeteg bajt okozhat. Mutjuk a legjobb megelőző megoldásokat.", category: "Vízszerelés", readTime: "5 perc", imageUrl: "/szakmester/images/tippek/vizszerelo-tipp-csap-vizrendszer.png", featured: false },
+    { title: "Víznyomásproblémák: okok és megoldások", excerpt: "Alacsony víznyomás a zuhanyban? Lehet csapvíz-szűrő, lehet szivattyú — megmutatjuk hogyan derítsük ki.", category: "Vízszerelés", readTime: "6 perc", imageUrl: "/szakmester/images/tippek/vizszerelo-tipp-csap-vizrendszer.png", featured: false },
+    { title: "Festés előtt: minden amit tudni kell az alapozásról", excerpt: "A jó festés titka az alapozás. Nézze meg mikor és mivel érdemes alapozni különböző felületeken.", category: "Festés-mázolás", readTime: "6 perc", imageUrl: "/szakmester/images/tippek/festes-mazolas-tipp-alapozo-technika.png", featured: true },
+    { title: "Beltéri festés: mikor kell két réteg?", excerpt: "Egy réteg néha elég, néha nem. Megmutatjuk mikor spórolhatsz egy körrel és mikor ne próbáld meg.", category: "Festés-mázolás", readTime: "5 perc", imageUrl: "/szakmester/images/tippek/festes-mazolas-tipp-alapozo-technika.png", featured: false },
+    { title: "Milyen festéket válasszunk fürdőszobába?", excerpt: "A nedves helyiségek különleges igényeket támasztanak. Páraálló, mosható, gombaálló — mit kell figyelni.", category: "Festés-mázolás", readTime: "5 perc", imageUrl: "/szakmester/images/tippek/festes-mazolas-tipp-alapozo-technika.png", featured: false },
+    { title: "Repedések a falon: mikor kell aggódni?", excerpt: "Nem minden repedés jelent statikai problémát. Mutatjuk melyik az amin érdemes dolgozni és mikor kell szakembert hívni.", category: "Kőműves munkák", readTime: "7 perc", imageUrl: "/szakmester/images/tippek/komuves-munka-tipp-repedes-fal-javitas.png", featured: false },
+    { title: "Fugázás és tömítés: mikor kell újracsinálni?", excerpt: "Az elöregedett fuga nemcsak csúnya de be is enged vizet. Mutatjuk mikor és hogyan kell pótolni.", category: "Kőműves munkák", readTime: "6 perc", imageUrl: "/szakmester/images/tippek/komuves-munka-tipp-repedes-fal-javitas.png", featured: false },
+    { title: "Tetőfelújítás előtt: ellenőrző lista", excerpt: "Mielőtt az ácsmesternek szólna ezeket nézze át saját maga is! Időt és pénzt spórolhat meg.", category: "Ács-tetőfedés", readTime: "8 perc", imageUrl: "/szakmester/images/tippek/acs-tetofedes-tipp-tetofujitas-ellenorzes.png", featured: false },
+    { title: "Cserép vagy bádog: melyiket válasszuk tetőfedéshez?", excerpt: "Mindkettőnek megvan az előnye — az ár, tartósság és esztétika alapján segítünk dönteni.", category: "Ács-tetőfedés", readTime: "7 perc", imageUrl: "/szakmester/images/tippek/acs-tetofedes-tipp-tetofujitas-ellenorzes.png", featured: false },
+    { title: "Autójavítás: mit csinálhat saját maga és mit bízzon szakemberre?", excerpt: "Kerékcsere olajcsere – ezeket még megpróbálhatja. De az ABS és a fékrendszer már nem az Ön asztala.", category: "Autójavítás", readTime: "5 perc", imageUrl: "/szakmester/images/tippek/autojavitas-tipp-sajatkezujavitas-szakember.png", featured: true },
+    { title: "Fék és kerékcsere: mikor sürgős és mikor várhat?", excerpt: "Néhány figyelmeztető jel egyértelműen azonnali beavatkozást igényel — ismerje fel őket időben!", category: "Autójavítás", readTime: "6 perc", imageUrl: "/szakmester/images/tippek/autojavitas-tipp-sajatkezujavitas-szakember.png", featured: false },
+    { title: "Kertépítés tavasszal: mit tegyünk először?", excerpt: "A tavaszi szezon megkezdésekor van egy helyes sorrend a munkálatokhoz — ez időt és pénzt takarít meg.", category: "Kertészet", readTime: "6 perc", imageUrl: "/szakmester/images/tippek/kerteszet-tipp-kerti-munka-novenygondozas.png", featured: false },
+    { title: "Hogyan válasszunk megbízható kertészt?", excerpt: "A kert is a ház része — fontos kivel bízzuk meg. Mire figyelj a kertész keresésénél?", category: "Kertészet", readTime: "5 perc", imageUrl: "/szakmester/images/tippek/kerteszet-tipp-kerti-munka-novenygondozas.png", featured: false },
+    { title: "Mélytakarítás vs. fenntartó takarítás: mikor melyik?", excerpt: "Mélytakarítást évente egyszer mindenképp javasolt elvégezni — de melyik szezón a legjobb?", category: "Takarítás", readTime: "4 perc", imageUrl: "/szakmester/images/tippek/takaritas-tipp-hazi-profitakaritas-modszerek.png", featured: false },
+    { title: "Takarítási tippek házigazdáknak: mit csináljon a profi?", excerpt: "Ha takarítót fogadsz fel tudni kell mit és hogyan kérj tőle — hogy mindkét fél elégedett legyen.", category: "Takarítás", readTime: "5 perc", imageUrl: "/szakmester/images/tippek/takaritas-tipp-hazi-profitakaritas-modszerek.png", featured: false },
+    { title: "Biztosíték vagy áramköri megszakító: mikor váltja ki magát?", excerpt: "Az érintésvédelmi kapcsoló (FI relé) és a túláramvédelem más-más okból old — értse meg a különbséget.", category: "Villanyszerelés", readTime: "7 perc", imageUrl: "/szakmester/images/tippek/villanyszerelo-tipp-szakember-valasztas.png", featured: false },
+    // Nyári tippek
+    { title: "Hogyan tartsuk hidegen a lakást klíma nélkül is?", excerpt: "Sötétítő függöny, nedves lepedő, éjjeli szellőztetés — bevált trükkök arra, hogy a nyári hőségben is elviselhető legyen az otthon.", category: "Nyári tippek", readTime: "5 perc", imageUrl: "/szakmester/images/tippek/nyari-tipp-lakashutes-klima-szellozes.png", featured: true },
+    { title: "Hogyan állítsuk be helyesen a klímát nyáron?", excerpt: "A 24-26°C a legoptimálisabb hőmérséklet. Mutatjuk a helyes beállítást, a légáramlat irányát és azt, mikor ne hagyjuk egész éjjel bekapcsolva.", category: "Nyári tippek", readTime: "4 perc", imageUrl: "/szakmester/images/tippek/nyari-tipp-lakashutes-klima-szellozes.png", featured: false },
+    { title: "Mikor szellőztessünk nyáron — és mikor ne?", excerpt: "Reggel 6 előtt és este 9 után érdemes szellőztetni, amikor kint hűvösebb a levegő. Napközben inkább zárva tartani az ablakokat — így marad bent a hűvösség.", category: "Nyári tippek", readTime: "3 perc", imageUrl: "/szakmester/images/tippek/nyari-tipp-lakashutes-klima-szellozes.png", featured: false },
+    { title: "Miért éri meg befektetni szúnyoghálóba?", excerpt: "A jó szúnyogháló nemcsak rovarmentesen tartja a lakást, de szellőztetni is lehet nyitott ablakkal. Mutatjuk a típusokat és mire figyeljen vásárlásnál.", category: "Nyári tippek", readTime: "4 perc", imageUrl: "/szakmester/images/tippek/nyari-tipp-lakashutes-klima-szellozes.png", featured: false },
+    { title: "Ablaksötétítés 2025-ben: milyen új megoldások léteznek?", excerpt: "A redőny, a sötétítő fólia, az elektromos roló, az okos üveg — rengeteg lehetőség van. Összehasonlítjuk az árakat, hatékonyságot és beépítési nehézséget.", category: "Nyári tippek", readTime: "6 perc", imageUrl: "/szakmester/images/tippek/nyari-tipp-lakashutes-klima-szellozes.png", featured: false },
+    // Kertészet — nyári
+    { title: "Mikor és hogyan locsoljuk a virágokat nyáron?", excerpt: "Reggel vagy este? Mennyi vizet? Mutatjuk miért tilos déli napsütésben locsolni, és hogyan ismerjük fel ha a növény túl sokat vagy túl keveset kapott.", category: "Kertészet", readTime: "4 perc", imageUrl: "/szakmester/images/tippek/kerteszet-fuzvagas-nyar-locsolas-viragok.png", featured: false },
+    { title: "Mikor vágjuk a füvet nyáron — és mikor hagyjuk pihenni?", excerpt: "Kánikulában magasabbra érdemes hagyni a füvet, mert védi a talajt a kiszáradástól. Megmutatjuk a nyári fűnyírás helyes ritmusát és a legjobb napszakot.", category: "Kertészet", readTime: "4 perc", imageUrl: "/szakmester/images/tippek/kerteszet-fuzvagas-nyar-locsolas-viragok.png", featured: false },
+    // Medence
+    { title: "Hogyan tisztítsük helyesen a medencét?", excerpt: "A heti porszívózás, a pH mérés és a klórozás az alapok. Mutatjuk a helyes sorrendet és azt, milyen eszközökre van szükség az átlátszó vízhez.", category: "Medence", readTime: "6 perc", imageUrl: "/szakmester/images/tippek/medence-tisztitas-karbantartas-szuro.png", featured: true },
+    { title: "A szűrőrendszer helyes karbantartása és visszamosása", excerpt: "A homokszűrőt legalább hetente egyszer vissza kell mosni. Megmutatjuk a visszamosás lépéseit és mikor érdemes cserélni a szűrőhomokot.", category: "Medence", readTime: "5 perc", imageUrl: "/szakmester/images/tippek/medence-tisztitas-karbantartas-szuro.png", featured: false },
+    { title: "Milyen homokot tegyünk a medenceszűrőbe?", excerpt: "Nem minden homok egyforma! A speciális szűrőhomok (0,4–0,8 mm szemcseméret) a legfontosabb. Alternatíva a zeolith és az üvegszűrő-granulátum — összehasonlítjuk.", category: "Medence", readTime: "5 perc", imageUrl: "/szakmester/images/tippek/medence-tisztitas-karbantartas-szuro.png", featured: false },
+    { title: "Milyen vegyszereket és alga elleni szereket használjunk?", excerpt: "Klórtabletták, pH-csökkentő, pH-emelő, algaölő — mi mire való? Mutatjuk a helyes adagolást és azt, milyen sorrendben kell a szereket beleszórni a vízbe.", category: "Medence", readTime: "7 perc", imageUrl: "/szakmester/images/tippek/medence-tisztitas-karbantartas-szuro.png", featured: false },
+    { title: "Miért ne menjünk napkrém után azonnal a medencébe?", excerpt: "A napkrém olajtartalma felborítja a víz kémiai egyensúlyát és bepiszkítja a szűrőt. Mennyi idő kell várni, és mit tehetünk ellene? Megmutatjuk.", category: "Medence", readTime: "3 perc", imageUrl: "/szakmester/images/tippek/medence-tisztitas-karbantartas-szuro.png", featured: false },
+    { title: "Hogyan védjük a medencét a rovaroktól és levelektől?", excerpt: "A takaróponyva az egyik legjobb megoldás. Ezen kívül mutatjuk a rovarcsapdás, uszó levelészeti hálós és vegyszer alapú módszereket is.", category: "Medence", readTime: "4 perc", imageUrl: "/szakmester/images/tippek/medence-tisztitas-karbantartas-szuro.png", featured: false },
+    { title: "Gyermekbiztonság a medence körül — amit minden szülőnek tudni kell", excerpt: "A medence körüli kerítés, a biztonsági fedél és az állandó felügyelet elengedhetetlen. Mutatjuk a legfontosabb szabályokat és mit kell tenni veszélyhelyzetben.", category: "Medence", readTime: "6 perc", imageUrl: "/szakmester/images/tippek/medence-gyermekbiztonsag-felugyelat-nyar.png", featured: true },
+    { title: "Mit tegyünk a medence alá felállítás előtt?", excerpt: "A felfújható és keretes medencék alatt a talaj előkészítése kulcsfontosságú. Mutatjuk mit kell lekaszálni, feltölteni, leteríteni — hogy a medence ne süppedjen és ne szúrja ki az alap.", category: "Medence", readTime: "5 perc", imageUrl: "/szakmester/images/tippek/medence-tisztitas-karbantartas-szuro.png", featured: false },
+  ];
+  await db.insert(szakmesterTipsTable).values(SEED_TIPS);
+  res.json({ seeded: true, count: SEED_TIPS.length });
+});
+
+// ─── Szakmester Masters Admin ─────────────────────────────────────────────────
+
+router.get("/szakmester/masters", requireAuth, async (_req: Request, res: Response) => {
+  const masters = await db.select().from(szakmesterMastersTable).orderBy(desc(szakmesterMastersTable.createdAt));
+  res.json(masters);
+});
+
+router.put("/szakmester/masters/:id", requireAuth, async (req: Request, res: Response) => {
+  const id = Number(req.params.id);
+  if (isNaN(id)) { res.status(400).json({ error: "Invalid id" }); return; }
+  const [updated] = await db.update(szakmesterMastersTable).set(req.body as Record<string, unknown>).where(eq(szakmesterMastersTable.id, id)).returning();
+  if (!updated) { res.status(404).json({ error: "Not found" }); return; }
+  res.json(updated);
+});
+
+router.delete("/szakmester/masters/:id", requireAuth, async (req: Request, res: Response) => {
+  const id = Number(req.params.id);
+  if (isNaN(id)) { res.status(400).json({ error: "Invalid id" }); return; }
+  await db.delete(szakmesterMastersTable).where(eq(szakmesterMastersTable.id, id));
+  res.json({ ok: true });
+});
+
+router.post("/szakmester/masters/:id/approve", requireAuth, async (req: Request, res: Response) => {
+  const id = Number(req.params.id);
+  if (isNaN(id)) { res.status(400).json({ error: "Invalid id" }); return; }
+  const [updated] = await db.update(szakmesterMastersTable).set({ approved: true }).where(eq(szakmesterMastersTable.id, id)).returning();
+  res.json(updated);
+});
+
+router.post("/szakmester/masters/:id/reject", requireAuth, async (req: Request, res: Response) => {
+  const id = Number(req.params.id);
+  if (isNaN(id)) { res.status(400).json({ error: "Invalid id" }); return; }
+  const [updated] = await db.update(szakmesterMastersTable).set({ approved: false }).where(eq(szakmesterMastersTable.id, id)).returning();
+  res.json(updated);
+});
+
+// ─── Szakmester Jobs Admin ────────────────────────────────────────────────────
+
+router.get("/szakmester/jobs", requireAuth, async (_req: Request, res: Response) => {
+  const jobs = await db.select().from(szakmesterJobsTable).orderBy(desc(szakmesterJobsTable.createdAt));
+  res.json(jobs);
+});
+
+router.put("/szakmester/jobs/:id", requireAuth, async (req: Request, res: Response) => {
+  const id = Number(req.params.id);
+  if (isNaN(id)) { res.status(400).json({ error: "Invalid id" }); return; }
+  const [updated] = await db.update(szakmesterJobsTable).set(req.body as Record<string, unknown>).where(eq(szakmesterJobsTable.id, id)).returning();
+  if (!updated) { res.status(404).json({ error: "Not found" }); return; }
+  res.json(updated);
+});
+
+router.delete("/szakmester/jobs/:id", requireAuth, async (req: Request, res: Response) => {
+  const id = Number(req.params.id);
+  if (isNaN(id)) { res.status(400).json({ error: "Invalid id" }); return; }
+  await db.delete(szakmesterJobsTable).where(eq(szakmesterJobsTable.id, id));
+  res.json({ ok: true });
+});
+
+router.post("/szakmester/jobs/:id/approve", requireAuth, async (req: Request, res: Response) => {
+  const id = Number(req.params.id);
+  if (isNaN(id)) { res.status(400).json({ error: "Invalid id" }); return; }
+  const [updated] = await db.update(szakmesterJobsTable).set({ isPublic: true }).where(eq(szakmesterJobsTable.id, id)).returning();
+  res.json(updated);
+});
+
+router.post("/szakmester/jobs/:id/reject", requireAuth, async (req: Request, res: Response) => {
+  const id = Number(req.params.id);
+  if (isNaN(id)) { res.status(400).json({ error: "Invalid id" }); return; }
+  const [updated] = await db.update(szakmesterJobsTable).set({ isPublic: false }).where(eq(szakmesterJobsTable.id, id)).returning();
+  res.json(updated);
 });
 
 router.get("/stats", requireAuth, async (_req: Request, res: Response) => {

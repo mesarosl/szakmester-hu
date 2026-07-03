@@ -14,6 +14,9 @@ import SzakmesterSubscriptionsTab from "./SzakmesterSubscriptionsTab";
 import SzakmesterJobSeekersTab from "./SzakmesterJobSeekersTab";
 import SzakmesterModeralasTab from "./SzakmesterModeralasTab";
 import SzakmesterSuggestedCategoriesTab from "./SzakmesterSuggestedCategoriesTab";
+import TippekTab from "./TippekTab";
+import SzakmesterekTab from "./SzakmesterekTab";
+import MunkaborzeTab from "./MunkaborzeTab";
 
 function ExportButton() {
   const [state, setState] = useState<"idle" | "loading" | "done" | "error">("idle");
@@ -70,6 +73,7 @@ type Tab =
   | "banners"
   | "recipes"
   | "newsletter"
+  | "tippek"
   | "sz-overview"
   | "sz-moderation"
   | "sz-masters"
@@ -304,6 +308,9 @@ export default function Dashboard({ onLogout }: { onLogout: () => void }) {
         {tab === "stores" && <StoresTab />}
         {tab === "banners" && <BannersTab />}
         {tab === "recipes" && <RecipesTab />}
+        {tab === "tippek" && <TippekTab />}
+        {tab === "szakmesterek" && <SzakmesterekTab />}
+        {tab === "munkaborze" && <MunkaborzeTab />}
         {tab === "newsletter" && <NewsletterTab />}
         {tab === "sz-overview" && <SzakmesterStatsTab />}
         {tab === "sz-moderation" && <SzakmesterModeralasTab />}

@@ -4,7 +4,7 @@ import { InfoStrip } from "./InfoStrip";
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-[100dvh] flex flex-col bg-background font-sans">
+    <div className="min-h-[100dvh] flex flex-col bg-background font-sans overflow-x-hidden w-full">
       <Navbar />
       <InfoStrip />
       <main className="flex-1 flex flex-col">

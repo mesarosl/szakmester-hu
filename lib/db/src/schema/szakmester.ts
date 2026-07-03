@@ -112,6 +112,21 @@ export const insertJobSeekerSchema = createInsertSchema(szakmesterJobSeekersTabl
 export type InsertJobSeeker = z.infer<typeof insertJobSeekerSchema>;
 export type JobSeeker = typeof szakmesterJobSeekersTable.$inferSelect;
 
+export const szakmesterTipsTable = pgTable("szakmester_tips", {
+  id: serial("id").primaryKey(),
+  title: text("title").notNull(),
+  excerpt: text("excerpt").notNull(),
+  category: text("category").notNull(),
+  readTime: text("read_time").notNull().default("5 perc"),
+  imageUrl: text("image_url"),
+  featured: boolean("featured").notNull().default(false),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const insertTipSchema = createInsertSchema(szakmesterTipsTable).omit({ id: true, createdAt: true });
+export type InsertTip = z.infer<typeof insertTipSchema>;
+export type Tip = typeof szakmesterTipsTable.$inferSelect;
+
 export const szakmesterInsuranceLeadsTable = pgTable("szakmester_insurance_leads", {
   id: serial("id").primaryKey(),
   name: text("name").notNull(),

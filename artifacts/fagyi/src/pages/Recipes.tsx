@@ -112,6 +112,8 @@ export default function Recipes() {
     navigate("/receptek" + (newSearch ? "?" + newSearch : ""), { replace: true });
   }, [activeCategory, debouncedQuery]);
 
+  const isSearching = searchQuery !== debouncedQuery;
+
   const recipes = localRecipes.filter((r) => {
     const catOk = activeCategory === "Összes" || r.category === activeCategory;
     const q = debouncedQuery.trim().toLowerCase();
@@ -119,9 +121,18 @@ export default function Recipes() {
     return catOk && qOk;
   });
 
+  const isFiltered = activeCategory !== "Összes" || debouncedQuery.trim() !== "";
+
   const totalPages = Math.ceil(recipes.length / PAGE_SIZE);
   const paginated = recipes.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
   const totalRecipeCount = recipes.length;
+
+  const handleClearFilters = () => {
+    setActiveCategory("Összes");
+    setSearchQuery("");
+    setDebouncedQuery("");
+    setPage(1);
+  };
 
   return (
     <>
@@ -159,7 +170,15 @@ export default function Recipes() {
               transition={{ delay: 0.05 }}
               className="text-4xl md:text-6xl font-serif font-bold text-foreground mb-6"
             >
-              <><span className="text-primary italic">{totalRecipeCount}</span> Fagylalt Recept</>
+              {isFiltered ? (
+                isSearching ? (
+                  <span className="text-muted-foreground italic">Keresés…</span>
+                ) : (
+                  <><span className="text-primary italic">{totalRecipeCount}</span> recept találat</>
+                )
+              ) : (
+                <><span className="text-primary italic">{localRecipes.length}</span> Fagylalt Recept</>
+              )}
             </motion.h1>
             <motion.p
               initial={{ y: 20, opacity: 0 }}
@@ -207,93 +226,130 @@ export default function Recipes() {
             ))}
           </div>
 
-          <p className="text-muted-foreground text-sm mb-8 text-center">
-            {totalRecipeCount} recept találat
+          <p className="text-muted-foreground text-sm mb-8 text-center" data-testid="result-count">
+            {isSearching ? (
+              <span className="animate-pulse">Keresés…</span>
+            ) : isFiltered ? (
+              totalRecipeCount === 0 ? (
+                <span className="text-destructive font-medium">Nincs találat a szűrőkre</span>
+              ) : (
+                <><span className="font-semibold text-foreground">{totalRecipeCount}</span> recept találat</>
+              )
+            ) : (
+              <><span className="font-semibold text-foreground">{localRecipes.length}</span> recept összesen</>
+            )}
           </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {paginated.map((recipe, i) => {
-                  const flavor = getFlavorInfo(recipe);
-                  return (
-                    <motion.div
-                      key={recipe.id}
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: i * 0.03 }}
-                    >
-                      <Card className="overflow-hidden border-0 shadow-md hover:shadow-2xl transition-all duration-500 rounded-3xl bg-white group flex flex-col h-full">
-                        <Link href={`/receptek/${recipe.slug}`} data-testid={`card-recipe-${recipe.id}`} className="block h-52 relative overflow-hidden">
-                          <img
-                            src={getRecipeImage(recipe)}
-                            alt={recipe.title}
-                            loading="lazy"
-                            className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
-                            width={400}
-                            height={208}
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/10" />
-                          <div className="absolute top-3 left-3 right-3 flex justify-between items-start z-10">
-                            <span className="bg-white/90 backdrop-blur-sm px-2.5 py-1 rounded-full text-xs font-bold text-primary shadow-sm">
-                              {recipe.difficulty}
-                            </span>
-                            <div className="flex gap-1.5">
-                              <span className="bg-white/90 backdrop-blur-sm px-2.5 py-1 rounded-full text-xs font-semibold text-muted-foreground shadow-sm flex items-center gap-1">
-                                <Clock className="w-3 h-3" /> {recipe.time}
-                              </span>
-                              {recipe.hasVideo && (
-                                <button
-                                  onClick={(e) => { e.preventDefault(); e.stopPropagation(); setVideoRecipe(recipe); }}
-                                  className="bg-primary/90 backdrop-blur-sm px-2 py-1 rounded-full text-xs font-bold text-white shadow-sm flex items-center gap-1 hover:bg-primary transition-colors cursor-pointer"
-                                  aria-label={`${recipe.title} videó lejátszása`}
-                                  data-testid={`btn-video-${recipe.id}`}
-                                >
-                                  <Play className="w-3 h-3 fill-white" /> Videó
-                                </button>
-                              )}
-                            </div>
-                          </div>
-                          <span className="absolute bottom-3 left-3 text-2xl drop-shadow-lg select-none" aria-hidden="true">
-                            {flavor.ingredientEmoji}
+          {isSearching ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" aria-busy="true" aria-label="Receptek betöltése">
+              {Array.from({ length: PAGE_SIZE }).map((_, i) => (
+                <RecipeCardSkeleton key={i} />
+              ))}
+            </div>
+          ) : totalRecipeCount === 0 ? (
+            <div className="flex flex-col items-center justify-center py-24 text-center" data-testid="no-results">
+              <div className="w-32 h-32 mb-6 opacity-60">
+                <IceCreamConeIllustration scoopColor="#e2e8f0" scoopColor2="#cbd5e1" />
+              </div>
+              <h3 className="text-xl font-serif font-bold text-foreground mb-2">Nincs ilyen fagylalt recept</h3>
+              <p className="text-muted-foreground mb-6 max-w-xs">
+                {debouncedQuery.trim()
+                  ? `„${debouncedQuery.trim()}" – nem találtunk egyező receptet. Próbálj más kulcsszót!`
+                  : "Ebben a kategóriában nincs recept. Válassz másik kategóriát!"}
+              </p>
+              <Button
+                onClick={handleClearFilters}
+                className="rounded-full px-6"
+                data-testid="btn-clear-filters"
+              >
+                Szűrők törlése
+              </Button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+              {paginated.map((recipe, i) => {
+                const flavor = getFlavorInfo(recipe);
+                return (
+                  <motion.div
+                    key={recipe.id}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: i * 0.03 }}
+                  >
+                    <Card className="overflow-hidden border-0 shadow-md hover:shadow-2xl transition-all duration-500 rounded-3xl bg-white group flex flex-col h-full">
+                      <Link href={`/receptek/${recipe.slug}`} data-testid={`card-recipe-${recipe.id}`} className="block h-52 relative overflow-hidden">
+                        <img
+                          src={getRecipeImage(recipe)}
+                          alt={recipe.title}
+                          loading="lazy"
+                          className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
+                          width={400}
+                          height={208}
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/10" />
+                        <div className="absolute top-3 left-3 right-3 flex justify-between items-start z-10">
+                          <span className="bg-white/90 backdrop-blur-sm px-2.5 py-1 rounded-full text-xs font-bold text-primary shadow-sm">
+                            {recipe.difficulty}
                           </span>
-                        </Link>
+                          <div className="flex gap-1.5">
+                            <span className="bg-white/90 backdrop-blur-sm px-2.5 py-1 rounded-full text-xs font-semibold text-muted-foreground shadow-sm flex items-center gap-1">
+                              <Clock className="w-3 h-3" /> {recipe.time}
+                            </span>
+                            {recipe.hasVideo && (
+                              <button
+                                onClick={(e) => { e.preventDefault(); e.stopPropagation(); setVideoRecipe(recipe); }}
+                                className="bg-primary/90 backdrop-blur-sm px-2 py-1 rounded-full text-xs font-bold text-white shadow-sm flex items-center gap-1 hover:bg-primary transition-colors cursor-pointer"
+                                aria-label={`${recipe.title} videó lejátszása`}
+                                data-testid={`btn-video-${recipe.id}`}
+                              >
+                                <Play className="w-3 h-3 fill-white" /> Videó
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                        <span className="absolute bottom-3 left-3 text-2xl drop-shadow-lg select-none" aria-hidden="true">
+                          {flavor.ingredientEmoji}
+                        </span>
+                      </Link>
 
-                        <Link href={`/receptek/${recipe.slug}`} data-testid={`card-recipe-link-${recipe.id}`} className="flex-1 flex flex-col">
-                          <CardContent className="p-4 flex-1 flex flex-col">
-                            <div className="flex items-center text-accent font-medium text-xs tracking-wider uppercase mb-2">
-                              <ChefHat className="w-3 h-3 mr-1" /> {recipe.category}
-                            </div>
-                            <h2 className="text-base font-bold font-serif mb-1 text-foreground group-hover:text-primary transition-colors leading-snug line-clamp-2">
-                              {recipe.title}
-                            </h2>
-                            <p className="text-xs text-muted-foreground line-clamp-2 mb-3 leading-relaxed">
-                              {recipe.description}
-                            </p>
-                            <div className="mt-auto flex items-center gap-3 pt-2">
-                              <span className="flex items-center gap-1 text-xs text-muted-foreground">
-                                <Users className="w-3 h-3" /> {recipe.servings} adag
-                              </span>
-                              <span className="flex items-center gap-1 text-xs text-amber-500">
-                                <Star className="w-3 h-3 fill-amber-400" />
-                                <Star className="w-3 h-3 fill-amber-400" />
-                                <Star className="w-3 h-3 fill-amber-400" />
-                                <Star className="w-3 h-3 fill-amber-400" />
-                                <Star className="w-3 h-3 fill-amber-400/40" />
-                              </span>
-                            </div>
-                            <Button
-                              className="w-full mt-3 rounded-xl bg-foreground text-background hover:bg-primary font-bold transition-colors py-2 text-sm"
-                              data-testid={`btn-recipe-detail-${recipe.id}`}
-                              aria-label={`${recipe.title} recept megtekintése`}
-                            >
-                              Recept megtekintése
-                            </Button>
-                          </CardContent>
-                        </Link>
-                      </Card>
-                    </motion.div>
-                  );
-                })}
-          </div>
+                      <Link href={`/receptek/${recipe.slug}`} data-testid={`card-recipe-link-${recipe.id}`} className="flex-1 flex flex-col">
+                        <CardContent className="p-4 flex-1 flex flex-col">
+                          <div className="flex items-center text-accent font-medium text-xs tracking-wider uppercase mb-2">
+                            <ChefHat className="w-3 h-3 mr-1" /> {recipe.category}
+                          </div>
+                          <h2 className="text-base font-bold font-serif mb-1 text-foreground group-hover:text-primary transition-colors leading-snug line-clamp-2">
+                            {recipe.title}
+                          </h2>
+                          <p className="text-xs text-muted-foreground line-clamp-2 mb-3 leading-relaxed">
+                            {recipe.description}
+                          </p>
+                          <div className="mt-auto flex items-center gap-3 pt-2">
+                            <span className="flex items-center gap-1 text-xs text-muted-foreground">
+                              <Users className="w-3 h-3" /> {recipe.servings} adag
+                            </span>
+                            <span className="flex items-center gap-1 text-xs text-amber-500">
+                              <Star className="w-3 h-3 fill-amber-400" />
+                              <Star className="w-3 h-3 fill-amber-400" />
+                              <Star className="w-3 h-3 fill-amber-400" />
+                              <Star className="w-3 h-3 fill-amber-400" />
+                              <Star className="w-3 h-3 fill-amber-400/40" />
+                            </span>
+                          </div>
+                          <Button
+                            className="w-full mt-3 rounded-xl bg-foreground text-background hover:bg-primary font-bold transition-colors py-2 text-sm"
+                            data-testid={`btn-recipe-detail-${recipe.id}`}
+                            aria-label={`${recipe.title} recept megtekintése`}
+                          >
+                            Recept megtekintése
+                          </Button>
+                        </CardContent>
+                      </Link>
+                    </Card>
+                  </motion.div>
+                );
+              })}
+            </div>
+          )}
 
           {totalPages > 1 && (
             <div className="flex justify-center items-center gap-2 mt-12 flex-wrap">

@@ -10,6 +10,7 @@ import {
   szakmesterMasterProfilesTable,
   szakmesterUsersTable,
   szakmesterSuggestedCategoriesTable,
+  szakmesterTipsTable,
 } from "@workspace/db";
 import { eq, desc, ilike, or, and, sql } from "drizzle-orm";
 import {
@@ -237,6 +238,11 @@ router.post("/job-seekers", async (req, res) => {
     .values({ ...parsed.data, isApproved: true })
     .returning();
   res.status(201).json(seeker);
+});
+
+router.get("/tips", async (_req, res) => {
+  const tips = await db.select().from(szakmesterTipsTable).orderBy(desc(szakmesterTipsTable.createdAt));
+  res.json(tips);
 });
 
 router.get("/stats", async (_req, res) => {
