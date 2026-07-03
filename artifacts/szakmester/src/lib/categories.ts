@@ -43,6 +43,7 @@ export const CATEGORY_GROUPS: CatGroup[] = [
       { id: "riaszto",           label: "Riasztó-kamera telepítő",  emoji: "🔐",  color: "#1d4ed8", bg: "#eff6ff" },
       { id: "klima",             label: "Klíma-hőszivattyú",        emoji: "❄️",  color: "#0369a1", bg: "#f0f9ff" },
       { id: "napelem",           label: "Napelem telepítő",         emoji: "☀️",  color: "#d97706", bg: "#fffbeb" },
+      { id: "napelem-karbantartas", label: "Napelem Kivitelezés és karbantartás", emoji: "🔆",  color: "#ca8a04", bg: "#fefce8" },
       { id: "medence",           label: "Medenceépítő-szerelő",     emoji: "🏊",  color: "#0891b2", bg: "#ecfeff" },
       { id: "kutfuras",          label: "Kútfúrás-vízóra",          emoji: "💧",  color: "#1d4ed8", bg: "#eff6ff" },
       { id: "beepitebutor",      label: "Beépített bútor készítő",  emoji: "🛋️", color: "#92400e", bg: "#fef9c3" },
@@ -87,6 +88,7 @@ export const CATEGORY_GROUPS: CatGroup[] = [
       { id: "diagnosztika",      label: "Diagnosztika",             emoji: "🔍",  color: "#0369a1", bg: "#f0f9ff" },
       { id: "muszaki",           label: "Műszaki vizsga előkészítő",emoji: "📋",  color: "#4b5563", bg: "#f9fafb" },
       { id: "teherszereleo",     label: "Teherautó-szerelő",        emoji: "🚚",  color: "#1f2937", bg: "#f9fafb" },
+      { id: "autoszalon",        label: "Autószalonok",             emoji: "🏪",  color: "#b91c1c", bg: "#fef2f2" },
     ],
   },
   {

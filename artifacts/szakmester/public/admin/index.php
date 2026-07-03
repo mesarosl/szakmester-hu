@@ -1013,8 +1013,9 @@ $CATEGORIES = [
     'Villanyszerelő','Vízvezetékszerelő','Gázszerelő-fűtésszerelő','Kőműves','Vakoló',
     'Gipszkartonozó','Festő-mázoló','Burkoló-csempéző','Ács-tetőfedő','Asztalos',
     'Lakatos','Klíma-hőszivattyú','Kertész-tájrendező','Takarítás','Lomtalanítás',
-    'Autószerelő','Autófényező','Gumiszerelő','Fodrász','Körmös-manikűr',
-    'Kutyaszalon','Informatikus','Könyvelő','Fotós-videós','Egyéb'
+    'Napelem telepítő','Napelem Kivitelezés és karbantartás',
+    'Autószerelő','Autófényező','Gumiszerelő','Autószalonok',
+    'Fodrász','Körmös-manikűr','Kutyaszalon','Informatikus','Könyvelő','Fotós-videós','Egyéb'
 ];
 $COUNTIES = [
     'Budapest','Pest','Fejér','Komárom-Esztergom','Veszprém',
