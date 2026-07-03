@@ -6235,5 +6235,26 @@
     "likes": 0,
     "createdAt": "2026-06-29 13:04:56",
     "source": "php-admin"
+  },
+  {
+    "id": 298,
+    "name": "Kovács Béla",
+    "county": "Pest",
+    "city": "Budaörs",
+    "birthYear": "1985",
+    "specialty": "burkolás",
+    "workHistory": "5 éves tapasztalat csemperakásban és padlóburkolásban.",
+    "workType": "alkalmazott",
+    "phone": "+36701234567",
+    "email": "kovacs.bela.teszt@gmail.com",
+    "whatsapp": null,
+    "viber": null,
+    "contactPreference": "phone",
+    "bio": null,
+    "availableFrom": null,
+    "availableTo": null,
+    "likes": 0,
+    "createdAt": "2026-07-03 01:54:10",
+    "source": "php-admin"
   }
 ]
