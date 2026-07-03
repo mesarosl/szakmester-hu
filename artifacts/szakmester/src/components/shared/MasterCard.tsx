@@ -481,7 +481,7 @@ export function MasterCard({ master, onClick }: { master: Master; onClick?: () =
             </div>
           </div>
           {/* Category pill with profession emoji */}
-          <span className="flex items-center gap-1 text-[10px] font-black px-2 py-0.5 rounded-full shrink-0" style={{ background: "#eff6ff", color: "#1e3a8a" }}>
+          <span className="flex items-center gap-1 text-[10px] font-black px-2 py-0.5 rounded-full shrink-0 bg-white border border-[#1e3a8a40]" style={{ color: "#1e3a8a" }}>
             <CategoryIcon label={master.category} size={12} stroke="#1e3a8a" strokeWidth={2} />
             <span>{master.category}</span>
           </span>

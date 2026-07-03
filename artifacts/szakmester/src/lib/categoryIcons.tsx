@@ -27,7 +27,7 @@ const ICON_MAP: Record<string, ElementType> = {
   "festo-mazolo":         Paintbrush,
   "burkolo-csempéző":     Grid3x3,
   "acs-tetofedo":         Triangle,
-  "asztalos":             Wrench,
+  "asztalos":             Armchair,
   "lakatos":              Lock,
   "riaszto":              ShieldAlert,
   "klima":                Thermometer,
