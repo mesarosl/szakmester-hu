@@ -499,6 +499,25 @@ if ($tab === 'workers') {
         foreach ($workers as &$w) { if ($w['id'] === $id) { $w['isApproved'] = false; $w['rejectedAt'] = nowStr(); break; } }
         writeJson(WORKERS_FILE, $workers); $msg = 'Munkás elutasítva.'; $action = '';
     }
+    if ($action === 'save' && $id && canDo('workers')) {
+        foreach ($workers as &$w) {
+            if ($w['id'] === $id) {
+                $w['name']        = trim($_POST['name']        ?? $w['name'] ?? '');
+                $w['specialty']   = trim($_POST['specialty']   ?? $w['specialty'] ?? '');
+                $w['city']        = trim($_POST['city']        ?? $w['city'] ?? '');
+                $w['county']      = trim($_POST['county']      ?? $w['county'] ?? '');
+                $w['phone']       = trim($_POST['phone']       ?? $w['phone'] ?? '');
+                $w['email']       = trim($_POST['email']       ?? $w['email'] ?? '');
+                $w['workType']    = trim($_POST['workType']    ?? $w['workType'] ?? 'full');
+                $w['description'] = trim($_POST['description'] ?? $w['description'] ?? '');
+                $w['updatedAt']   = nowStr();
+                break;
+            }
+        }
+        unset($w);
+        writeJson(WORKERS_FILE, $workers);
+        $msg = 'Munkás adatai mentve.'; $action = '';
+    }
 }
 
 // ── HIRDETÉSEK (munkabörze) ───────────────────────────────────────────────────
@@ -1485,10 +1504,39 @@ if ($action==='edit'||$action==='add'): ?>
 // ══════════════════════════════════════════════════════════════════════════════
 // MUNKÁSOK
 // ══════════════════════════════════════════════════════════════════════════════
-elseif ($tab === 'workers'): ?>
+elseif ($tab === 'workers'):
+  $editW = ($action==='edit') ? ($id ? current(array_filter($workers, fn($w) => $w['id']===$id)) ?: null : null) : null;
+?>
 <div class="topbar">
   <h5 class="mb-0 fw-black" style="color:var(--navy)">🔧 Munkások (<?= count($workers) ?>)</h5>
 </div>
+<?php if ($action==='edit' && $editW): ?>
+<div class="form-card mb-4">
+  <h5 class="fw-black mb-4" style="color:var(--navy)">✏️ Munkás szerkesztése</h5>
+  <form method="post" action="?tab=workers&action=save&id=<?= $editW['id'] ?>">
+    <div class="row g-2">
+      <div class="col-md-6"><label class="form-label fw-bold">Név *</label><input type="text" name="name" class="form-control mb-2" required value="<?= h($editW['name']??'') ?>"></div>
+      <div class="col-md-6"><label class="form-label fw-bold">Szakterület</label><input type="text" name="specialty" class="form-control mb-2" value="<?= h($editW['specialty']??$editW['workHistory']??'') ?>"></div>
+      <div class="col-md-6"><label class="form-label fw-bold">Város</label><input type="text" name="city" class="form-control mb-2" value="<?= h($editW['city']??'') ?>"></div>
+      <div class="col-md-6"><?php selField($COUNTIES,'county',$editW['county']??'','Megye'); ?></div>
+      <div class="col-md-4"><label class="form-label fw-bold">Telefon</label><input type="text" name="phone" class="form-control mb-2" value="<?= h($editW['phone']??'') ?>"></div>
+      <div class="col-md-4"><label class="form-label fw-bold">Email</label><input type="email" name="email" class="form-control mb-2" value="<?= h($editW['email']??'') ?>"></div>
+      <div class="col-md-4">
+        <label class="form-label fw-bold">Munkaidő típus</label>
+        <select name="workType" class="form-select mb-2">
+          <option value="full"<?= ($editW['workType']??'full')==='full'?' selected':'' ?>>Teljes munkaidő</option>
+          <option value="part"<?= ($editW['workType']??'')==='part'?' selected':'' ?>>Részmunkaidő</option>
+        </select>
+      </div>
+      <div class="col-12"><label class="form-label fw-bold">Bemutatkozás</label><textarea name="description" class="form-control mb-2" rows="4"><?= h($editW['description']??'') ?></textarea></div>
+    </div>
+    <div class="d-flex gap-2 mt-2">
+      <button type="submit" class="btn btn-orange px-4">💾 Mentés</button>
+      <a href="?tab=workers" class="btn btn-outline-secondary px-4">Mégse</a>
+    </div>
+  </form>
+</div>
+<?php else: ?>
 <div class="tbl-card">
   <div class="d-flex gap-2 mb-3 flex-wrap">
     <input type="text" id="searchInput" class="form-control search-box" placeholder="🔍 Keresés…">
@@ -1516,6 +1564,8 @@ elseif ($tab === 'workers'): ?>
             else echo '<span class="bc bc-pend">⏳ Függőben</span>';
           ?></td>
           <td class="text-nowrap">
+            <button onclick="openWorkerPreview(<?= h(json_encode($w, JSON_UNESCAPED_UNICODE)) ?>)" class="btn btn-sm btn-outline-success me-1" title="Előnézet">👁️</button>
+            <a href="?tab=workers&action=edit&id=<?= $w['id'] ?>" class="btn btn-sm btn-outline-primary me-1" title="Szerkesztés">✏️</a>
             <?php if (!$approved): ?>
             <a href="?tab=workers&action=approve&id=<?= $w['id'] ?>" class="btn btn-sm btn-success me-1" onclick="return confirm('Jóváhagyja?')">✅</a>
             <?php else: ?>
@@ -1529,6 +1579,7 @@ elseif ($tab === 'workers'): ?>
     </table>
   </div>
 </div>
+<?php endif; ?>
 
 <?php
 // ══════════════════════════════════════════════════════════════════════════════
@@ -1726,7 +1777,8 @@ elseif ($tab === 'articles'):
           <td><?= !empty($a['published']) ? '<span class="bc bc-ok">✅ Publikált</span>' : '<span class="bc bc-pend">📝 Vázlat</span>' ?></td>
           <td class="small text-muted"><?= h(substr($a['createdAt']??'',0,10)) ?></td>
           <td class="text-nowrap">
-            <a href="?tab=articles&action=toggle&id=<?= $a['id'] ?>" class="btn btn-sm btn-outline-secondary me-1"><?= !empty($a['published'])?'👁️ Elrejt':'✅ Publikál' ?></a>
+            <button onclick="openArticlePreview(<?= h(json_encode($a, JSON_UNESCAPED_UNICODE)) ?>)" class="btn btn-sm btn-outline-success me-1" title="Előnézet">👁️</button>
+            <a href="?tab=articles&action=toggle&id=<?= $a['id'] ?>" class="btn btn-sm btn-outline-secondary me-1"><?= !empty($a['published'])?'Elrejt':'✅ Publikál' ?></a>
             <a href="?tab=articles&action=edit&id=<?= $a['id'] ?>" class="btn btn-sm btn-outline-primary me-1">✏️</a>
             <a href="?tab=articles&action=delete&id=<?= $a['id'] ?>" class="btn btn-sm btn-outline-danger" onclick="return confirm('Biztosan törli ezt a cikket?')">🗑️</a>
           </td>
@@ -2705,6 +2757,24 @@ function openMasterPreview(master) {
   });
   socialSection.style.display = hasSocial ? 'block' : 'none';
 
+  // Admin akciógombok
+  const mpActions = document.getElementById('mpActions');
+  if (mpActions) {
+    mpActions.innerHTML = '';
+    if (!master._pending) {
+      const btnEdit = document.createElement('a');
+      btnEdit.href = '?tab=masters&action=edit&id=' + master.id;
+      btnEdit.className = 'btn btn-outline-primary fw-bold';
+      btnEdit.textContent = '✏️ Szerkesztés';
+      mpActions.appendChild(btnEdit);
+    }
+    const btnClose2 = document.createElement('button');
+    btnClose2.className = 'btn btn-outline-secondary ms-auto';
+    btnClose2.textContent = '✕ Bezárás';
+    btnClose2.onclick = closeMasterPreview;
+    mpActions.appendChild(btnClose2);
+  }
+
   modal.classList.add('show');
   document.body.style.overflow = 'hidden';
 }
@@ -2807,6 +2877,7 @@ document.addEventListener('click', function(e) {
         <div id="mpSocialGrid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem"></div>
       </div>
 
+      <div id="mpActions" style="display:flex;gap:.6rem;flex-wrap:wrap;border-top:1px solid #e5e7eb;padding-top:1rem;margin-bottom:1rem"></div>
       <div style="background:linear-gradient(135deg,#0f1f4a,#1e3a8a);border-radius:1rem;padding:1.25rem;text-align:center">
         <p style="color:#fff;font-weight:900;font-size:.95rem;margin:0 0 .25rem">Megtalálta a megfelelő szakembert?</p>
         <p style="color:#bfdbfe;font-size:.82rem;margin:0 0 .875rem">Hívja fel azonnal vagy regisztráljon mesterként!</p>
@@ -2854,6 +2925,149 @@ document.addEventListener('click', function(e) {
     </div>
   </div>
 </div>
+
+<!-- ═══ MUNKÁS ELŐNÉZET MODAL ═══ -->
+<div class="approve-modal" id="workerPreviewModal" style="align-items:flex-start;padding:2rem 1rem;overflow-y:auto">
+  <div style="background:#fff;border-radius:1.25rem;max-width:560px;width:100%;box-shadow:0 8px 48px rgba(0,0,0,.22);overflow:hidden">
+    <div style="background:linear-gradient(135deg,#1e3a8a,#0f1f4a);color:#fff;padding:1.75rem 2rem 1.5rem;position:relative">
+      <button onclick="closeWorkerPreview()" style="position:absolute;top:1rem;right:1rem;background:rgba(255,255,255,.15);border:none;color:#fff;border-radius:50%;width:2.2rem;height:2.2rem;font-size:1.2rem;cursor:pointer;line-height:1">✕</button>
+      <div style="font-size:2.5rem;margin-bottom:.5rem">🔧</div>
+      <h2 id="wpName" style="font-size:1.5rem;font-weight:900;margin:0 0 .4rem"></h2>
+      <div id="wpSpecialty" style="background:rgba(255,255,255,.18);display:inline-block;font-size:.8rem;font-weight:700;border-radius:20px;padding:.2rem .75rem"></div>
+    </div>
+    <div style="padding:1.5rem 2rem">
+      <div id="wpDetails" style="display:flex;flex-direction:column;gap:.65rem;margin-bottom:1.25rem"></div>
+      <div id="wpDescription" style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:.75rem;padding:1rem 1.25rem;margin-bottom:1.25rem;display:none">
+        <p id="wpDescText" style="color:#1e3a8a;line-height:1.7;font-size:.9rem;margin:0"></p>
+      </div>
+      <div id="wpActions" style="display:flex;gap:.6rem;flex-wrap:wrap;border-top:1px solid #e5e7eb;padding-top:1rem"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CIKK ELŐNÉZET MODAL ═══ -->
+<div class="approve-modal" id="articlePreviewModal" style="align-items:flex-start;padding:2rem 1rem;overflow-y:auto">
+  <div style="background:#fff;border-radius:1.25rem;max-width:680px;width:100%;box-shadow:0 8px 48px rgba(0,0,0,.22);overflow:hidden">
+    <div id="apHeader" style="background:linear-gradient(135deg,#0f1f4a,#1e3a8a);color:#fff;padding:2rem 2rem 1.5rem;position:relative">
+      <button onclick="closeArticlePreview()" style="position:absolute;top:1rem;right:1rem;background:rgba(255,255,255,.15);border:none;color:#fff;border-radius:50%;width:2.2rem;height:2.2rem;font-size:1.2rem;cursor:pointer;line-height:1">✕</button>
+      <span id="apCategory" style="display:inline-block;background:rgba(255,255,255,.18);font-size:.78rem;font-weight:700;border-radius:20px;padding:.2rem .75rem;margin-bottom:.75rem"></span>
+      <h2 id="apTitle" style="font-size:1.5rem;font-weight:900;margin:0 0 .5rem"></h2>
+      <div style="font-size:.85rem;color:rgba(255,255,255,.75)">📚 <span id="apMeta"></span></div>
+    </div>
+    <div style="padding:1.75rem 2rem">
+      <div id="apImage" style="margin-bottom:1.25rem;display:none"><img id="apImg" src="" alt="" style="width:100%;max-height:220px;object-fit:cover;border-radius:.75rem"></div>
+      <div id="apExcerpt" style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:.75rem;padding:1rem 1.25rem;margin-bottom:1.25rem;font-style:italic;color:#166534;font-weight:600;display:none"></div>
+      <div id="apContent" style="color:#374151;line-height:1.8;font-size:.93rem;max-height:350px;overflow-y:auto;border:1px solid #e5e7eb;border-radius:.75rem;padding:1.25rem;margin-bottom:1.25rem"></div>
+      <div id="apActions" style="display:flex;gap:.6rem;flex-wrap:wrap;border-top:1px solid #e5e7eb;padding-top:1rem"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── Munkás előnézet ─────────────────────────────────────────
+function openWorkerPreview(w) {
+  const modal = document.getElementById('workerPreviewModal');
+  if (!modal) return;
+  document.getElementById('wpName').textContent = w.name || '—';
+  document.getElementById('wpSpecialty').textContent = w.specialty || w.workHistory || 'Munkakereső';
+  const details = document.getElementById('wpDetails');
+  details.innerHTML = '';
+  const row = (icon, label, val, href) => {
+    if (!val) return;
+    const d = document.createElement('div');
+    d.style.cssText = 'display:flex;align-items:center;gap:.65rem;background:#f8fafc;border-radius:.6rem;padding:.55rem .9rem';
+    d.innerHTML = `<span style="font-size:1.1rem">${icon}</span><div><div style="font-size:.65rem;color:#9ca3af;font-weight:700;text-transform:uppercase">${label}</div><div style="font-weight:700;color:#0f1f4a">${href?`<a href="${href}" style="color:#1e3a8a">${esc(val)}</a>`:esc(val)}</div></div>`;
+    details.appendChild(d);
+  };
+  row('📍', 'Helyszín', [w.city, w.county ? w.county + ' megye' : ''].filter(Boolean).join(', '), null);
+  row('📞', 'Telefon', w.phone, w.phone ? 'tel:' + w.phone : null);
+  row('✉️', 'Email', w.email, w.email ? 'mailto:' + w.email : null);
+  row('⏰', 'Munkaidő', (w.workType === 'part') ? 'Részmunkaidő' : 'Teljes munkaidő', null);
+  row('📅', 'Regisztrálva', w.createdAt ? w.createdAt.substring(0,10) : '', null);
+  const descWrap = document.getElementById('wpDescription');
+  const descText = document.getElementById('wpDescText');
+  if (w.description) { descText.textContent = w.description; descWrap.style.display = 'block'; }
+  else { descWrap.style.display = 'none'; }
+  const actions = document.getElementById('wpActions');
+  actions.innerHTML = '';
+  const btnEdit = document.createElement('a');
+  btnEdit.href = '?tab=workers&action=edit&id=' + w.id;
+  btnEdit.className = 'btn btn-outline-primary fw-bold';
+  btnEdit.textContent = '✏️ Szerkesztés';
+  actions.appendChild(btnEdit);
+  const statusBadge = !w.isApproved ?
+    '<span class="bc bc-pend">⏳ Függőben</span>' :
+    '<span class="bc bc-ok">✅ Jóváhagyva</span>';
+  const statusDiv = document.createElement('div');
+  statusDiv.style.cssText = 'display:flex;align-items:center';
+  statusDiv.innerHTML = statusBadge;
+  actions.appendChild(statusDiv);
+  const btnClose = document.createElement('button');
+  btnClose.className = 'btn btn-outline-secondary ms-auto';
+  btnClose.textContent = '✕ Bezárás';
+  btnClose.onclick = closeWorkerPreview;
+  actions.appendChild(btnClose);
+  modal.classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+function closeWorkerPreview() {
+  const modal = document.getElementById('workerPreviewModal');
+  if (modal) modal.classList.remove('show');
+  document.body.style.overflow = '';
+}
+
+// ── Cikk előnézet ─────────────────────────────────────────
+function openArticlePreview(a) {
+  const modal = document.getElementById('articlePreviewModal');
+  if (!modal) return;
+  document.getElementById('apTitle').textContent = a.title || '(cím nélkül)';
+  document.getElementById('apCategory').textContent = a.category || 'Cikk';
+  const published = !!a.published;
+  document.getElementById('apMeta').textContent =
+    (a.readMins ? a.readMins + ' perces olvasás' : '') +
+    (published ? '  ✅ Publikált' : '  📝 Vázlat');
+  const imgWrap = document.getElementById('apImage');
+  const img = document.getElementById('apImg');
+  if (a.image) { img.src = a.image; imgWrap.style.display = 'block'; }
+  else { imgWrap.style.display = 'none'; }
+  const excerptEl = document.getElementById('apExcerpt');
+  if (a.excerpt) { excerptEl.textContent = a.excerpt; excerptEl.style.display = 'block'; }
+  else { excerptEl.style.display = 'none'; }
+  document.getElementById('apContent').innerHTML = a.content || '<em style="color:#9ca3af">Nincs tartalom</em>';
+  const actions = document.getElementById('apActions');
+  actions.innerHTML = '';
+  const btnEdit = document.createElement('a');
+  btnEdit.href = '?tab=articles&action=edit&id=' + a.id;
+  btnEdit.className = 'btn btn-outline-primary fw-bold';
+  btnEdit.textContent = '✏️ Szerkesztés';
+  actions.appendChild(btnEdit);
+  const btnToggle = document.createElement('a');
+  btnToggle.href = '?tab=articles&action=toggle&id=' + a.id;
+  btnToggle.className = 'btn btn-outline-secondary';
+  btnToggle.textContent = published ? '👁️ Elrejt' : '✅ Publikál';
+  actions.appendChild(btnToggle);
+  const btnClose = document.createElement('button');
+  btnClose.className = 'btn btn-outline-secondary ms-auto';
+  btnClose.textContent = '✕ Bezárás';
+  btnClose.onclick = closeArticlePreview;
+  actions.appendChild(btnClose);
+  modal.classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+function closeArticlePreview() {
+  const modal = document.getElementById('articlePreviewModal');
+  if (modal) modal.classList.remove('show');
+  document.body.style.overflow = '';
+}
+
+// Kattintás a modal hátterére → bezárás (worker + article)
+document.addEventListener('click', function(e) {
+  const wm = document.getElementById('workerPreviewModal');
+  if (wm && e.target === wm) closeWorkerPreview();
+  const am = document.getElementById('articlePreviewModal');
+  if (am && e.target === am) closeArticlePreview();
+});
+</script>
 
 </body>
 </html>

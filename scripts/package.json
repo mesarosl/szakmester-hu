@@ -12,6 +12,7 @@
     "seed:placeholders": "tsx ./src/seed-placeholder-masters.ts",
     "generate:sitemap": "tsx ./src/generate-sitemap.ts",
     "deploy:ftp": "tsx ./src/ftp-deploy.ts",
+    "deploy:admin": "tsx ./src/ftp-deploy-admin.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
