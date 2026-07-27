@@ -945,6 +945,26 @@ if ($tab === 'pending' && canDo('masters')) {
         }
         $action = '';
     }
+    if ($action === 'save-munkas-edit' && $_SERVER['REQUEST_METHOD'] === 'POST' && isAdmin()) {
+        $pendings = readJson(PENDING_MUNKAS_FILE);
+        foreach ($pendings as &$p) {
+            if ((int)($p['id'] ?? 0) === $id) {
+                $p['name']        = trim($_POST['name']        ?? $p['name']        ?? '');
+                $p['phone']       = trim($_POST['phone']       ?? $p['phone']       ?? '');
+                $p['email']       = trim($_POST['email']       ?? $p['email']       ?? '');
+                $p['city']        = trim($_POST['city']        ?? $p['city']        ?? '');
+                $p['county']      = trim($_POST['county']      ?? $p['county']      ?? '');
+                $p['specialty']   = trim($_POST['specialty']   ?? $p['specialty']   ?? '');
+                $p['workHistory'] = trim($_POST['workHistory'] ?? $p['workHistory'] ?? '');
+                $p['bio']         = trim($_POST['bio']         ?? '') ?: null;
+                $p['whatsapp']    = trim($_POST['whatsapp']    ?? '') ?: null;
+                break;
+            }
+        }
+        unset($p);
+        writeJson(PENDING_MUNKAS_FILE, $pendings);
+        $msg = 'Munkakereső adatai módosítva.'; $action = '';
+    }
     if ($action === 'reject-mester' && $id) {
         $pendings = readJson(PENDING_MESTER_FILE);
         foreach ($pendings as &$p) {
@@ -953,6 +973,32 @@ if ($tab === 'pending' && canDo('masters')) {
         unset($p);
         writeJson(PENDING_MESTER_FILE, $pendings);
         $msg = 'Mester regisztráció elutasítva.'; $action = '';
+    }
+    if ($action === 'save-mester-edit' && $_SERVER['REQUEST_METHOD'] === 'POST' && isAdmin()) {
+        $pendings = readJson(PENDING_MESTER_FILE);
+        foreach ($pendings as &$p) {
+            if ((int)($p['id'] ?? 0) === $id) {
+                $p['firstName']    = trim($_POST['firstName']   ?? $p['firstName']   ?? '');
+                $p['lastName']     = trim($_POST['lastName']    ?? $p['lastName']    ?? '');
+                $p['displayName']  = trim($_POST['displayName'] ?? $p['displayName'] ?? '') ?: null;
+                $p['phone']        = trim($_POST['phone']        ?? $p['phone']       ?? '');
+                $p['email']        = trim($_POST['email']        ?? $p['email']       ?? '');
+                $p['city']         = trim($_POST['city']         ?? $p['city']        ?? '');
+                $p['county']       = trim($_POST['county']       ?? $p['county']      ?? '');
+                $p['description']  = trim($_POST['description']  ?? $p['description'] ?? '');
+                $p['categorySlug'] = trim($_POST['categorySlug'] ?? $p['categorySlug'] ?? '');
+                $p['whatsapp']     = trim($_POST['whatsapp']     ?? '') ?: null;
+                $p['facebook']     = trim($_POST['facebook']     ?? '') ?: null;
+                $p['instagram']    = trim($_POST['instagram']    ?? '') ?: null;
+                $p['tiktok']       = trim($_POST['tiktok']       ?? '') ?: null;
+                $p['youtube']      = trim($_POST['youtube']      ?? '') ?: null;
+                $p['website']      = trim($_POST['website']      ?? '') ?: null;
+                break;
+            }
+        }
+        unset($p);
+        writeJson(PENDING_MESTER_FILE, $pendings);
+        $msg = 'Mester adatai módosítva.'; $action = '';
     }
     if ($action === 'approve-munkas' && $id) {
         $pendings = readJson(PENDING_MUNKAS_FILE);
@@ -1349,12 +1395,77 @@ if ($tab === 'dashboard'): ?>
 // ══════════════════════════════════════════════════════════════════════════════
 // PENDING REGISZTRÁCIÓK
 // ══════════════════════════════════════════════════════════════════════════════
-elseif ($tab === 'pending'): ?>
+elseif ($tab === 'pending'):
+// ── Edit form — mester
+$allPendingM  = readJson(PENDING_MESTER_FILE);
+$editPM = ($action === 'edit-mester' && $id) ? (current(array_filter($allPendingM, fn($p) => (int)($p['id']??0) === $id)) ?: null) : null;
+// ── Edit form — munkás
+$allPendingW  = readJson(PENDING_MUNKAS_FILE);
+$editPW = ($action === 'edit-munkas' && $id) ? (current(array_filter($allPendingW, fn($p) => (int)($p['id']??0) === $id)) ?: null) : null;
+?>
 <div class="topbar">
   <h5 class="mb-0 fw-black" style="color:var(--navy)">🔔 Beérkezett regisztrációk (<?= $totalPending ?>)</h5>
 </div>
 
-<?php if ($totalPending === 0): ?>
+<?php if ($editPM): ?>
+<div class="form-card mb-4">
+  <div class="d-flex align-items-center gap-2 mb-3">
+    <div class="fw-black fs-5" style="color:var(--navy)">✏️ Mester regisztráció szerkesztése</div>
+    <span class="bc bc-pend ms-2">⏳ Jóváhagyásra vár</span>
+  </div>
+  <form method="post" action="?tab=pending&action=save-mester-edit&id=<?= $editPM['id'] ?>">
+    <div class="row g-2">
+      <div class="col-md-3"><label class="form-label fw-bold">Keresztnév *</label><input name="firstName" class="form-control" value="<?= h($editPM['firstName']??'') ?>" required></div>
+      <div class="col-md-3"><label class="form-label fw-bold">Vezetéknév *</label><input name="lastName"  class="form-control" value="<?= h($editPM['lastName'] ??'') ?>" required></div>
+      <div class="col-md-6"><label class="form-label fw-bold">Megjelenő név (opcionális)</label><input name="displayName" class="form-control" value="<?= h($editPM['displayName']??'') ?>" placeholder="Ha üres: Keresztnév Vezetéknév"></div>
+      <div class="col-md-4"><label class="form-label fw-bold">Telefon *</label><input name="phone" class="form-control" value="<?= h($editPM['phone']??'') ?>" required></div>
+      <div class="col-md-4"><label class="form-label fw-bold">WhatsApp</label><input name="whatsapp" class="form-control" value="<?= h($editPM['whatsapp']??'') ?>"></div>
+      <div class="col-md-4"><label class="form-label fw-bold">Email *</label><input type="email" name="email" class="form-control" value="<?= h($editPM['email']??'') ?>" required></div>
+      <div class="col-md-4"><label class="form-label fw-bold">Város *</label><input name="city" class="form-control" value="<?= h($editPM['city']??'') ?>" required></div>
+      <div class="col-md-4"><?php selField($COUNTIES,'county',$editPM['county']??'','Megye *',true); ?></div>
+      <div class="col-md-4"><?php selField($CATEGORIES,'categorySlug',$editPM['categorySlug']??'','Kategória *',true); ?></div>
+      <div class="col-12"><label class="form-label fw-bold">Bemutatkozás</label><textarea name="description" class="form-control" rows="3"><?= h($editPM['description']??'') ?></textarea></div>
+      <div class="col-md-6"><label class="form-label fw-bold">Facebook URL</label><input name="facebook"  class="form-control" value="<?= h($editPM['facebook'] ??'') ?>"></div>
+      <div class="col-md-6"><label class="form-label fw-bold">Instagram URL</label><input name="instagram" class="form-control" value="<?= h($editPM['instagram']??'') ?>"></div>
+      <div class="col-md-6"><label class="form-label fw-bold">TikTok URL</label><input name="tiktok"    class="form-control" value="<?= h($editPM['tiktok']   ??'') ?>"></div>
+      <div class="col-md-6"><label class="form-label fw-bold">YouTube URL</label><input name="youtube"   class="form-control" value="<?= h($editPM['youtube']  ??'') ?>"></div>
+      <div class="col-12"><label class="form-label fw-bold">Weboldal</label><input name="website" class="form-control" value="<?= h($editPM['website']??'') ?>"></div>
+    </div>
+    <div class="d-flex gap-2 mt-3">
+      <button type="submit" class="btn btn-orange px-4">💾 Mentés</button>
+      <a href="?tab=pending&action=approve-mester&id=<?= $editPM['id'] ?>" class="btn btn-success px-4" onclick="return confirm('Jóváhagyod a módosított adatokkal?')">✅ Mentés + Jóváhagyás</a>
+      <a href="?tab=pending" class="btn btn-outline-secondary px-4">Mégse</a>
+    </div>
+  </form>
+</div>
+
+<?php elseif ($editPW): ?>
+<div class="form-card mb-4">
+  <div class="d-flex align-items-center gap-2 mb-3">
+    <div class="fw-black fs-5" style="color:var(--navy)">✏️ Munkakereső regisztráció szerkesztése</div>
+    <span class="bc bc-pend ms-2">⏳ Jóváhagyásra vár</span>
+  </div>
+  <form method="post" action="?tab=pending&action=save-munkas-edit&id=<?= $editPW['id'] ?>">
+    <div class="row g-2">
+      <div class="col-md-6"><label class="form-label fw-bold">Teljes név *</label><input name="name" class="form-control" value="<?= h($editPW['name']??'') ?>" required></div>
+      <div class="col-md-3"><label class="form-label fw-bold">Telefon *</label><input name="phone" class="form-control" value="<?= h($editPW['phone']??'') ?>" required></div>
+      <div class="col-md-3"><label class="form-label fw-bold">WhatsApp</label><input name="whatsapp" class="form-control" value="<?= h($editPW['whatsapp']??'') ?>"></div>
+      <div class="col-md-6"><label class="form-label fw-bold">Email</label><input type="email" name="email" class="form-control" value="<?= h($editPW['email']??'') ?>"></div>
+      <div class="col-md-3"><label class="form-label fw-bold">Város *</label><input name="city" class="form-control" value="<?= h($editPW['city']??'') ?>" required></div>
+      <div class="col-md-3"><?php selField($COUNTIES,'county',$editPW['county']??'','Megye *',true); ?></div>
+      <div class="col-md-6"><label class="form-label fw-bold">Szakterület *</label><input name="specialty" class="form-control" value="<?= h($editPW['specialty']??'') ?>" required></div>
+      <div class="col-md-6"><label class="form-label fw-bold">Munkatapasztalat</label><input name="workHistory" class="form-control" value="<?= h($editPW['workHistory']??'') ?>"></div>
+      <div class="col-12"><label class="form-label fw-bold">Rövid bemutatkozás</label><textarea name="bio" class="form-control" rows="3"><?= h($editPW['bio']??'') ?></textarea></div>
+    </div>
+    <div class="d-flex gap-2 mt-3">
+      <button type="submit" class="btn btn-orange px-4">💾 Mentés</button>
+      <a href="?tab=pending&action=approve-munkas&id=<?= $editPW['id'] ?>" class="btn btn-success px-4" onclick="return confirm('Jóváhagyod a módosított adatokkal?')">✅ Mentés + Jóváhagyás</a>
+      <a href="?tab=pending" class="btn btn-outline-secondary px-4">Mégse</a>
+    </div>
+  </form>
+</div>
+
+<?php elseif ($totalPending === 0): ?>
 <div class="tbl-card text-center py-5">
   <div style="font-size:3rem">✅</div>
   <h5 class="mt-3 text-muted">Nincs jóváhagyásra váró regisztráció</h5>
@@ -1391,6 +1502,7 @@ elseif ($tab === 'pending'): ?>
         <div class="d-flex gap-1 flex-wrap">
           <a href="?tab=pending&action=approve-mester&id=<?= (int)$pm['id'] ?>" class="btn btn-success btn-sm fw-bold" onclick="return confirm('Jóváhagyod ezt a mestert?')">✅ Jóváhagyás</a>
           <a href="?tab=pending&action=reject-mester&id=<?= (int)$pm['id'] ?>" class="btn btn-outline-danger btn-sm" onclick="return confirm('Elutasítod?')">❌ Elutasít</a>
+          <a href="?tab=pending&action=edit-mester&id=<?= (int)$pm['id'] ?>" class="btn btn-outline-primary btn-sm">✏️ Szerkeszt</a>
           <button type="button" class="btn btn-outline-success btn-sm" title="Weboldali előnézet" onclick="openMasterPreview(<?= h(json_encode([
             'id'=> $pm['id'], 'name'=> trim(($pm['firstName']??'').' '.($pm['lastName']??'')),
             'category'=> $pm['categorySlug']??'', 'city'=> $pm['city']??'', 'county'=> $pm['county']??'',
@@ -1444,9 +1556,10 @@ elseif ($tab === 'pending'): ?>
       <td><?= h($pm['city']??'-') ?>, <?= h($pm['county']??'-') ?></td>
       <td><small class="text-muted"><?= h(substr($pm['createdAt']??'',0,16)) ?></small></td>
       <td>
-        <div class="d-flex gap-1">
+        <div class="d-flex gap-1 flex-wrap">
           <a href="?tab=pending&action=approve-munkas&id=<?= (int)$pm['id'] ?>" class="btn btn-success btn-sm fw-bold" onclick="return confirm('Jóváhagyod?')">✅ Jóváhagyás</a>
           <a href="?tab=pending&action=reject-munkas&id=<?= (int)$pm['id'] ?>" class="btn btn-outline-danger btn-sm" onclick="return confirm('Elutasítod?')">❌</a>
+          <a href="?tab=pending&action=edit-munkas&id=<?= (int)$pm['id'] ?>" class="btn btn-outline-primary btn-sm">✏️</a>
         </div>
       </td>
     </tr>
@@ -1749,7 +1862,7 @@ elseif ($tab === 'jobs'):
     'all'      => array_values($jobs),
     default    => array_values($pendingJobs),
   };
-  $editJ = ($action==='edit'||$action==='add') ? ($id ? current(array_filter($jobs, fn($j) => $j['id']===$id)) ?: null : null) : null;
+  $editJ = ($action==='edit'||$action==='add') ? ($id ? (current(array_filter($jobs, fn($j) => (int)($j['id']??0) === $id)) ?: null) : null) : null;
 ?>
 <div class="topbar">
   <h5 class="mb-0 fw-black" style="color:var(--navy)">📋 Hirdetések moderálása</h5>
@@ -3138,13 +3251,15 @@ function openMasterPreview(master) {
   const mpActions = document.getElementById('mpActions');
   if (mpActions) {
     mpActions.innerHTML = '';
-    if (!master._pending) {
-      const btnEdit = document.createElement('a');
+    const btnEdit = document.createElement('a');
+    if (master._pending) {
+      btnEdit.href = '?tab=pending&action=edit-mester&id=' + master.id;
+    } else {
       btnEdit.href = '?tab=masters&action=edit&id=' + master.id;
-      btnEdit.className = 'btn btn-outline-primary fw-bold';
-      btnEdit.textContent = '✏️ Szerkesztés';
-      mpActions.appendChild(btnEdit);
     }
+    btnEdit.className = 'btn btn-outline-primary fw-bold';
+    btnEdit.textContent = '✏️ Adatok szerkesztése';
+    mpActions.appendChild(btnEdit);
     const btnClose2 = document.createElement('button');
     btnClose2.className = 'btn btn-outline-secondary ms-auto';
     btnClose2.textContent = '✕ Bezárás';

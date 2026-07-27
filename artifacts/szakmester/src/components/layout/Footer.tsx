@@ -3,9 +3,66 @@ import { Phone, Mail, MapPin } from "lucide-react";
 import { SiFacebook, SiInstagram, SiYoutube, SiTiktok } from "react-icons/si";
 import { useSiteConfig } from "@/hooks/useSiteConfig";
 
+const DACH_FLAGS = [
+  { flag: "🇩🇪", label: "Deutschland" },
+  { flag: "🇦🇹", label: "Österreich" },
+];
+const BALKAN_FLAGS = [
+  { flag: "🇸🇮", label: "Slovenija" },
+  { flag: "🇭🇷", label: "Hrvatska" },
+  { flag: "🇷🇸", label: "Srbija" },
+  { flag: "🇧🇦", label: "Bosna" },
+  { flag: "🇲🇰", label: "Makedonija" },
+  { flag: "🇲🇪", label: "Crna Gora" },
+];
+
+function FlagGroup({
+  flags, domain, accent,
+}: { flags: typeof DACH_FLAGS; domain: string; accent: string }) {
+  return (
+    <a
+      href={`https://${domain}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group flex flex-col items-center gap-2 px-6 py-4 rounded-2xl border border-white/10 hover:border-white/30 transition-all duration-200 hover:bg-white/5 cursor-pointer no-underline"
+    >
+      <div className="flex items-center gap-2">
+        {flags.map((f) => (
+          <span key={f.label} title={f.label} className="text-3xl leading-none select-none" style={{ filter: "drop-shadow(0 1px 3px rgba(0,0,0,.4))" }}>
+            {f.flag}
+          </span>
+        ))}
+      </div>
+      <span
+        className="text-sm font-black tracking-wide transition-colors group-hover:text-white"
+        style={{ color: accent }}
+      >
+        {domain}
+      </span>
+      <span className="text-xs text-white/30 group-hover:text-white/50 transition-colors">
+        Hamarosan — Coming soon
+      </span>
+    </a>
+  );
+}
+
 export function Footer() {
   const siteConfig = useSiteConfig();
   return (
+    <>
+    {/* ── Nemzetközi partnerdomainek ── */}
+    <div className="bg-[#060e1c] border-t border-white/5">
+      <div className="container mx-auto px-4 py-8">
+        <p className="text-center text-xs font-bold uppercase tracking-widest text-white/25 mb-5">
+          Testvérplatformok — Sister platforms
+        </p>
+        <div className="flex flex-wrap justify-center items-center gap-4">
+          <FlagGroup flags={DACH_FLAGS}   domain="www.fachmeister.eu" accent="#f97316" />
+          <div className="w-px h-16 bg-white/10 hidden sm:block" />
+          <FlagGroup flags={BALKAN_FLAGS} domain="www.mojmajstor.eu"  accent="#38bdf8" />
+        </div>
+      </div>
+    </div>
     <footer className="bg-[#0a1628] text-white pt-14 pb-6 mt-auto">
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-10">
@@ -84,5 +141,6 @@ export function Footer() {
         </div>
       </div>
     </footer>
+    </>
   );
 }
