@@ -74,6 +74,8 @@ export const szakmesterJobsTable = pgTable("szakmester_jobs", {
   isPublic: boolean("is_public").notNull().default(false),
   approvedAt: timestamp("approved_at", { withTimezone: true }),
   approvedBy: text("approved_by"),
+  rejectedAt: timestamp("rejected_at", { withTimezone: true }),
+  rejectionReasons: text("rejection_reasons").array(),
   deletedAt: timestamp("deleted_at", { withTimezone: true }),
   contactRemovedAt: timestamp("contact_removed_at", { withTimezone: true }),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
@@ -81,7 +83,7 @@ export const szakmesterJobsTable = pgTable("szakmester_jobs", {
 
 export const insertJobSchema = createInsertSchema(szakmesterJobsTable).omit({
   id: true, createdAt: true, isPublic: true, images: true,
-  approvedAt: true, approvedBy: true, deletedAt: true, contactRemovedAt: true,
+  approvedAt: true, approvedBy: true, rejectedAt: true, rejectionReasons: true, deletedAt: true, contactRemovedAt: true,
 });
 export type InsertJob = z.infer<typeof insertJobSchema>;
 export type Job = typeof szakmesterJobsTable.$inferSelect;
@@ -139,6 +141,25 @@ export const szakmesterInsuranceLeadsTable = pgTable("szakmester_insurance_leads
 export const insertInsuranceLeadSchema = createInsertSchema(szakmesterInsuranceLeadsTable).omit({ id: true, createdAt: true });
 export type InsertInsuranceLead = z.infer<typeof insertInsuranceLeadSchema>;
 export type InsuranceLead = typeof szakmesterInsuranceLeadsTable.$inferSelect;
+
+export const szakmesterCategoryPagesTable = pgTable("szakmester_category_pages", {
+  id: serial("id").primaryKey(),
+  slug: text("slug").notNull().unique(),
+  name: text("name").notNull(),
+  groupLabel: text("group_label").notNull().default(""),
+  shortDescription: text("short_description").notNull().default(""),
+  description: text("description").notNull().default(""),
+  servicesOffered: text("services_offered").notNull().default(""),
+  avgPrice: text("avg_price").notNull().default(""),
+  metaTitle: text("meta_title").notNull().default(""),
+  metaDescription: text("meta_description").notNull().default(""),
+  keywords: text("keywords").notNull().default(""),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const insertCategoryPageSchema = createInsertSchema(szakmesterCategoryPagesTable).omit({ id: true, updatedAt: true });
+export type InsertCategoryPage = z.infer<typeof insertCategoryPageSchema>;
+export type CategoryPage = typeof szakmesterCategoryPagesTable.$inferSelect;
 
 export const szakmesterUsersTable = pgTable("szakmester_users", {
   id: serial("id").primaryKey(),

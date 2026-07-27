@@ -11,6 +11,7 @@ import {
   szakmesterUsersTable,
   szakmesterSuggestedCategoriesTable,
   szakmesterTipsTable,
+  szakmesterCategoryPagesTable,
 } from "@workspace/db";
 import { eq, desc, ilike, or, and, sql } from "drizzle-orm";
 import {
@@ -435,6 +436,28 @@ router.put("/masters/:id/profile", async (req, res) => {
       .returning();
     res.json(created);
   }
+});
+
+// ─── KATEGÓRIA LEÍRÁS OLDALAK (SEO) ─────────────────────────────────────────
+
+router.get("/category-pages", async (_req, res) => {
+  const pages = await db
+    .select()
+    .from(szakmesterCategoryPagesTable)
+    .orderBy(szakmesterCategoryPagesTable.name);
+  res.json(pages);
+});
+
+router.get("/category-pages/:slug", async (req, res) => {
+  const [page] = await db
+    .select()
+    .from(szakmesterCategoryPagesTable)
+    .where(eq(szakmesterCategoryPagesTable.slug, req.params.slug));
+  if (!page) {
+    res.status(404).json({ error: "Nem található" });
+    return;
+  }
+  res.json(page);
 });
 
 // ─── JAVASOLT KATEGÓRIA ──────────────────────────────────────────────────────

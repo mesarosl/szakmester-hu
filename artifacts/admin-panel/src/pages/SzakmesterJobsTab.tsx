@@ -140,7 +140,7 @@ function JobEditModal({ job, onClose, onSaved }: { job: SzJob; onClose: () => vo
               </button>
             )}
             <button
-              onClick={async () => { if (!confirm("Biztosan elutasítod?")) return; await szApi.rejectJob(job.id); onSaved(); onClose(); }}
+              onClick={async () => { if (!confirm("Biztosan elutasítod?")) return; await szApi.rejectJob(job.id, []); onSaved(); onClose(); }}
               className="px-4 py-2 rounded-lg bg-red-50 text-red-700 text-sm font-semibold hover:bg-red-100 border border-red-200"
             >
               ❌ Elutasítás

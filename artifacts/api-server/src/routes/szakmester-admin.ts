@@ -1,4 +1,5 @@
 import { Router, type Request, type Response, type NextFunction } from "express";
+import nodemailer from "nodemailer";
 import { db } from "@workspace/db";
 import {
   szakmesterCategoriesTable,
@@ -11,6 +12,7 @@ import {
   szakmesterArticlesTable,
   szakmesterLikesTable,
   szakmesterSuggestedCategoriesTable,
+  szakmesterCategoryPagesTable,
 } from "@workspace/db";
 import { eq, desc, sql, and, isNull } from "drizzle-orm";
 import multer from "multer";
@@ -22,6 +24,52 @@ mkdirSync(resolve(UPLOADS_DIR, "szakmester"), { recursive: true });
 mkdirSync(resolve(UPLOADS_DIR, "szakmester", "banners"), { recursive: true });
 mkdirSync(resolve(UPLOADS_DIR, "szakmester", "masters"), { recursive: true });
 mkdirSync(resolve(UPLOADS_DIR, "szakmester", "jobs"), { recursive: true });
+
+// ── EMAIL ────────────────────────────────────────────────────────────────────
+function makeTransport() {
+  const host = process.env.SMTP_HOST;
+  if (!host) return null;
+  return nodemailer.createTransport({
+    host,
+    port: Number(process.env.SMTP_PORT ?? 587),
+    secure: process.env.SMTP_SECURE === "true",
+    auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
+  });
+}
+
+async function sendRejectionEmail(to: string, posterName: string, jobTitle: string, reasons: string[]) {
+  const transport = makeTransport();
+  const from = process.env.SMTP_FROM ?? "noreply@szakmester.hu";
+  const reasonList = reasons.map(r => `• ${r}`).join("\n");
+  const html = `
+    <div style="font-family:sans-serif;max-width:560px;margin:0 auto;padding:24px">
+      <div style="background:#0f1f4a;padding:16px 24px;border-radius:12px 12px 0 0">
+        <span style="color:#f97316;font-weight:900;font-size:20px">SZAK</span><span style="color:#fff;font-weight:900;font-size:20px">MESTER</span><span style="color:#fff;opacity:0.4">.hu</span>
+      </div>
+      <div style="background:#f8fafc;border:1px solid #e2e8f0;border-top:none;border-radius:0 0 12px 12px;padding:24px">
+        <h2 style="color:#0f1f4a;margin:0 0 12px">Hirdetés elutasítva</h2>
+        <p style="color:#475569">Kedves <strong>${posterName}</strong>!</p>
+        <p style="color:#475569">Sajnáljuk, de a következő munkabörze hirdetésedet nem tudtuk jóváhagyni:</p>
+        <div style="background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:16px;margin:16px 0">
+          <strong style="color:#0f1f4a">${jobTitle}</strong>
+        </div>
+        <p style="color:#475569"><strong>Az elutasítás oka(i):</strong></p>
+        <ul style="color:#ef4444;margin:8px 0 16px;padding-left:20px">
+          ${reasons.map(r => `<li style="margin-bottom:4px">${r}</li>`).join("")}
+        </ul>
+        <p style="color:#475569">Kérjük, javítsd a hirdetést a fenti szempontok alapján, és küldd be újra a <a href="https://szakmester.hu" style="color:#f97316">szakmester.hu</a> oldalon.</p>
+        <p style="color:#94a3b8;font-size:13px;margin-top:24px;border-top:1px solid #e2e8f0;padding-top:16px">
+          Ha úgy gondolod, hogy ez tévedés, vedd fel velünk a kapcsolatot: info@szakmester.hu
+        </p>
+      </div>
+    </div>`;
+
+  if (!transport) {
+    console.log(`[EMAIL – no SMTP configured] To: ${to}\nReasons: ${reasonList}`);
+    return;
+  }
+  await transport.sendMail({ from, to, subject: `Hirdetésed elutasítva – szakmester.hu: ${jobTitle}`, html });
+}
 
 function makeUploader(subdir: string, prefix: string, sizeMb = 5) {
   return multer({
@@ -214,12 +262,19 @@ router.post("/jobs/:id/approve", async (req, res) => {
 
 router.post("/jobs/:id/reject", async (req, res) => {
   const id = Number(req.params.id);
+  const reasons: string[] = Array.isArray(req.body?.reasons) ? req.body.reasons : [];
   const [job] = await db
     .update(szakmesterJobsTable)
-    .set({ deletedAt: new Date() })
+    .set({ rejectedAt: new Date(), rejectionReasons: reasons.length ? reasons : null })
     .where(eq(szakmesterJobsTable.id, id))
     .returning();
   if (!job) { res.status(404).json({ error: "Nem található" }); return; }
+  // Send rejection email if we have an email address and reasons
+  if (job.email && reasons.length) {
+    sendRejectionEmail(job.email, job.posterName, job.title, reasons).catch(err =>
+      console.error("[rejection email error]", err)
+    );
+  }
   res.json(job);
 });
 
@@ -249,6 +304,17 @@ router.put("/jobs/:id", async (req, res) => {
   const [job] = await db
     .update(szakmesterJobsTable)
     .set({ title, description, category, city, county, zipCode, startDate, deadline, posterName, phone, email, whatsappPhone, viberPhone })
+    .where(eq(szakmesterJobsTable.id, id))
+    .returning();
+  if (!job) { res.status(404).json({ error: "Nem található" }); return; }
+  res.json(job);
+});
+
+router.post("/jobs/:id/reactivate", async (req, res) => {
+  const id = Number(req.params.id);
+  const [job] = await db
+    .update(szakmesterJobsTable)
+    .set({ rejectedAt: null, rejectionReasons: null })
     .where(eq(szakmesterJobsTable.id, id))
     .returning();
   if (!job) { res.status(404).json({ error: "Nem található" }); return; }
@@ -593,6 +659,67 @@ router.post("/suggested-categories/:id/reject", async (req, res) => {
 router.delete("/suggested-categories/:id", async (req, res) => {
   const id = parseInt(req.params.id, 10);
   await db.delete(szakmesterSuggestedCategoriesTable).where(eq(szakmesterSuggestedCategoriesTable.id, id));
+  res.json({ ok: true });
+});
+
+// ─── KATEGÓRIA LEÍRÁS OLDALAK (SEO) ─────────────────────────────────────────
+
+router.get("/category-pages", async (_req, res) => {
+  const pages = await db
+    .select()
+    .from(szakmesterCategoryPagesTable)
+    .orderBy(szakmesterCategoryPagesTable.name);
+  res.json(pages);
+});
+
+router.post("/category-pages", async (req, res) => {
+  const {
+    slug, name, groupLabel, shortDescription, description,
+    servicesOffered, avgPrice, metaTitle, metaDescription, keywords,
+  } = req.body as Record<string, string>;
+  if (!slug || !name) {
+    res.status(400).json({ error: "slug és name kötelező" });
+    return;
+  }
+  const [page] = await db
+    .insert(szakmesterCategoryPagesTable)
+    .values({
+      slug, name,
+      groupLabel: groupLabel ?? "",
+      shortDescription: shortDescription ?? "",
+      description: description ?? "",
+      servicesOffered: servicesOffered ?? "",
+      avgPrice: avgPrice ?? "",
+      metaTitle: metaTitle ?? "",
+      metaDescription: metaDescription ?? "",
+      keywords: keywords ?? "",
+    })
+    .returning();
+  res.status(201).json(page);
+});
+
+router.put("/category-pages/:id", async (req, res) => {
+  const id = Number(req.params.id);
+  const {
+    slug, name, groupLabel, shortDescription, description,
+    servicesOffered, avgPrice, metaTitle, metaDescription, keywords,
+  } = req.body as Record<string, string>;
+  const [page] = await db
+    .update(szakmesterCategoryPagesTable)
+    .set({
+      slug, name, groupLabel, shortDescription, description,
+      servicesOffered, avgPrice, metaTitle, metaDescription, keywords,
+      updatedAt: new Date(),
+    })
+    .where(eq(szakmesterCategoryPagesTable.id, id))
+    .returning();
+  if (!page) { res.status(404).json({ error: "Nem található" }); return; }
+  res.json(page);
+});
+
+router.delete("/category-pages/:id", async (req, res) => {
+  const id = Number(req.params.id);
+  await db.delete(szakmesterCategoryPagesTable).where(eq(szakmesterCategoryPagesTable.id, id));
   res.json({ ok: true });
 });
 

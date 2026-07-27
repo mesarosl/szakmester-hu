@@ -101,6 +101,8 @@ export interface SzJob {
   isPublic: boolean;
   approvedAt: string | null;
   approvedBy: string | null;
+  rejectedAt: string | null;
+  rejectionReasons: string[] | null;
   deletedAt: string | null;
   createdAt: string;
 }
@@ -171,6 +173,21 @@ export interface SzSubscription {
   companyName: string | null;
 }
 
+export interface SzCategoryPage {
+  id: number;
+  slug: string;
+  name: string;
+  groupLabel: string;
+  shortDescription: string;
+  description: string;
+  servicesOffered: string;
+  avgPrice: string;
+  metaTitle: string;
+  metaDescription: string;
+  keywords: string;
+  updatedAt: string;
+}
+
 export interface SzJobSeeker {
   id: number;
   name: string;
@@ -217,8 +234,8 @@ export const szApi = {
   getJobs: () => req<SzJob[]>("/jobs"),
   approveJob: (id: number) =>
     req<SzJob>(`/jobs/${id}/approve`, { method: "POST" }),
-  rejectJob: (id: number) =>
-    req<SzJob>(`/jobs/${id}/reject`, { method: "POST" }),
+  rejectJob: (id: number, reasons: string[]) =>
+    req<SzJob>(`/jobs/${id}/reject`, { method: "POST", body: JSON.stringify({ reasons }) }),
   updateJob: (id: number, data: Partial<SzJob>) =>
     req<SzJob>(`/jobs/${id}`, { method: "PUT", body: JSON.stringify(data) }),
 
@@ -281,4 +298,12 @@ export const szApi = {
     req<{ ok: boolean }>(`/suggested-categories/${id}/reject`, { method: "POST", body: JSON.stringify({ adminNotes }) }),
   deleteSuggestedCategory: (id: number) =>
     req<{ ok: boolean }>(`/suggested-categories/${id}`, { method: "DELETE" }),
+
+  getCategoryPages: () => req<SzCategoryPage[]>("/category-pages"),
+  createCategoryPage: (data: Omit<SzCategoryPage, "id" | "updatedAt">) =>
+    req<SzCategoryPage>("/category-pages", { method: "POST", body: JSON.stringify(data) }),
+  updateCategoryPage: (id: number, data: Omit<SzCategoryPage, "id" | "updatedAt">) =>
+    req<SzCategoryPage>(`/category-pages/${id}`, { method: "PUT", body: JSON.stringify(data) }),
+  deleteCategoryPage: (id: number) =>
+    req<{ ok: boolean }>(`/category-pages/${id}`, { method: "DELETE" }),
 };

@@ -7,6 +7,7 @@ import SzakmesterStatsTab from "./SzakmesterStatsTab";
 import SzakmesterMastersTab from "./SzakmesterMastersTab";
 import SzakmesterJobsTab from "./SzakmesterJobsTab";
 import SzakmesterCategoriesTab from "./SzakmesterCategoriesTab";
+import SzakmesterKategoriaEditorTab from "./SzakmesterKategoriaEditorTab";
 import SzakmesterUsersTab from "./SzakmesterUsersTab";
 import SzakmesterBannersTab from "./SzakmesterBannersTab";
 import SzakmesterArticlesTab from "./SzakmesterArticlesTab";
@@ -14,6 +15,7 @@ import SzakmesterSubscriptionsTab from "./SzakmesterSubscriptionsTab";
 import SzakmesterJobSeekersTab from "./SzakmesterJobSeekersTab";
 import SzakmesterModeralasTab from "./SzakmesterModeralasTab";
 import SzakmesterSuggestedCategoriesTab from "./SzakmesterSuggestedCategoriesTab";
+import SzakmesterCategoryPagesTab from "./SzakmesterCategoryPagesTab";
 import TippekTab from "./TippekTab";
 import SzakmesterekTab from "./SzakmesterekTab";
 import MunkaborzeTab from "./MunkaborzeTab";
@@ -79,7 +81,9 @@ type Tab =
   | "sz-masters"
   | "sz-jobs"
   | "sz-categories"
+  | "sz-kategoria-editor"
   | "sz-suggested-categories"
+  | "sz-category-pages"
   | "sz-users"
   | "sz-seekers"
   | "sz-banners"
@@ -225,8 +229,9 @@ const TAB_GROUPS = [
       { id: "sz-moderation" as Tab, label: "🚦 Moderálás" },
       { id: "sz-masters" as Tab, label: "👷 Mesterek" },
       { id: "sz-jobs" as Tab, label: "📋 Hirdetések" },
-      { id: "sz-categories" as Tab, label: "🗂️ Kategóriák" },
+      { id: "sz-kategoria-editor" as Tab, label: "🗂️ Kategória szerkesztő" },
       { id: "sz-suggested-categories" as Tab, label: "💡 Javaslatok" },
+      { id: "sz-category-pages" as Tab, label: "📖 Mesterségek leírása" },
       { id: "sz-users" as Tab, label: "👥 Felhasználók" },
       { id: "sz-seekers" as Tab, label: "🔍 Munkát keresők" },
       { id: "sz-banners" as Tab, label: "🖼️ Bannerek" },
@@ -319,12 +324,14 @@ export default function Dashboard({ onLogout }: { onLogout: () => void }) {
         {tab === "sz-masters" && <SzakmesterMastersTab />}
         {tab === "sz-jobs" && <SzakmesterJobsTab />}
         {tab === "sz-categories" && <SzakmesterCategoriesTab />}
+        {tab === "sz-kategoria-editor" && <SzakmesterKategoriaEditorTab />}
         {tab === "sz-suggested-categories" && <SzakmesterSuggestedCategoriesTab />}
         {tab === "sz-users" && <SzakmesterUsersTab />}
         {tab === "sz-seekers" && <SzakmesterJobSeekersTab />}
         {tab === "sz-banners" && <SzakmesterBannersTab />}
         {tab === "sz-articles" && <SzakmesterArticlesTab />}
         {tab === "sz-subscriptions" && <SzakmesterSubscriptionsTab />}
+        {tab === "sz-category-pages" && <SzakmesterCategoryPagesTab />}
       </main>
     </div>
   );

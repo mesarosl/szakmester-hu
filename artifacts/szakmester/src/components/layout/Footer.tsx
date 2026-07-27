@@ -37,6 +37,7 @@ export function Footer() {
               <li><Link href="/szakmesterek" className="hover:text-white transition-colors">Szakmester kereső</Link></li>
               <li><Link href="/munkaborze" className="hover:text-white transition-colors">Munkabörze</Link></li>
               <li><Link href="/tippek-trukkok" className="hover:text-white transition-colors">Tippek és trükkök</Link></li>
+              <li><Link href="/mesterségek" className="hover:text-white transition-colors">Mesterségek leírása</Link></li>
               <li><Link href="/hirdetes-feladasa" className="hover:text-white transition-colors">Hirdetés feladása</Link></li>
               <li><Link href="/reklamanyagok" className="hover:text-white transition-colors">Reklámanyagok</Link></li>
               <li><Link href="/kontakt" className="hover:text-white transition-colors">Kontakt</Link></li>

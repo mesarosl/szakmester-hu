@@ -392,14 +392,14 @@ router.delete("/szakmester/masters/:id", requireAuth, async (req: Request, res: 
 router.post("/szakmester/masters/:id/approve", requireAuth, async (req: Request, res: Response) => {
   const id = Number(req.params.id);
   if (isNaN(id)) { res.status(400).json({ error: "Invalid id" }); return; }
-  const [updated] = await db.update(szakmesterMastersTable).set({ approved: true }).where(eq(szakmesterMastersTable.id, id)).returning();
+  const [updated] = await db.update(szakmesterMastersTable).set({ isApproved: true }).where(eq(szakmesterMastersTable.id, id)).returning();
   res.json(updated);
 });
 
 router.post("/szakmester/masters/:id/reject", requireAuth, async (req: Request, res: Response) => {
   const id = Number(req.params.id);
   if (isNaN(id)) { res.status(400).json({ error: "Invalid id" }); return; }
-  const [updated] = await db.update(szakmesterMastersTable).set({ approved: false }).where(eq(szakmesterMastersTable.id, id)).returning();
+  const [updated] = await db.update(szakmesterMastersTable).set({ isApproved: false }).where(eq(szakmesterMastersTable.id, id)).returning();
   res.json(updated);
 });
 
