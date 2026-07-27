@@ -489,6 +489,7 @@ components:
         category: { type: string }
         city: { type: string }
         county: { type: string }
+        zipCode: { type: ["string", "null"] }
         latitude: { type: ["number", "null"] }
         longitude: { type: ["number", "null"] }
         startDate: { type: string }
@@ -496,6 +497,13 @@ components:
         posterName: { type: string }
         phone: { type: ["string", "null"] }
         email: { type: ["string", "null"] }
+        whatsappPhone: { type: ["string", "null"] }
+        viberPhone: { type: ["string", "null"] }
+        facebook: { type: ["string", "null"] }
+        instagram: { type: ["string", "null"] }
+        tiktok: { type: ["string", "null"] }
+        linkedin: { type: ["string", "null"] }
+        youtube: { type: ["string", "null"] }
         images: { type: array, items: { type: string } }
         isPublic: { type: boolean }
         createdAt: { type: string }
@@ -508,6 +516,7 @@ components:
         category: { type: string }
         city: { type: string }
         county: { type: string }
+        zipCode: { type: string }
         latitude: { type: number }
         longitude: { type: number }
         startDate: { type: string }
@@ -515,6 +524,13 @@ components:
         posterName: { type: string }
         phone: { type: string }
         email: { type: string }
+        whatsappPhone: { type: string }
+        viberPhone: { type: string }
+        facebook: { type: string }
+        instagram: { type: string }
+        tiktok: { type: string }
+        linkedin: { type: string }
+        youtube: { type: string }
       required: [title, description, category, city, county, startDate, deadline, posterName]
     JobSeeker:
       type: object

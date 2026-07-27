@@ -300,6 +300,31 @@ function JobDetailPanel({ job, onApprove, onReject, onSave, onImageUploaded, onP
               <label className="block text-xs font-semibold text-muted-foreground mb-1">Határidő</label>
               <input type="date" className={inputCls} value={form.deadline ?? ""} onChange={fi("deadline")} />
             </div>
+            <div className="sm:col-span-2 border-t border-border pt-3 mt-1">
+              <p className="text-xs font-black text-muted-foreground uppercase tracking-wide mb-2">Social média & videó</p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold text-muted-foreground mb-1">📘 Facebook URL</label>
+                  <input className={inputCls} placeholder="https://facebook.com/..." value={form.facebook ?? ""} onChange={fi("facebook")} />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-muted-foreground mb-1">📸 Instagram URL</label>
+                  <input className={inputCls} placeholder="https://instagram.com/..." value={form.instagram ?? ""} onChange={fi("instagram")} />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-muted-foreground mb-1">🎵 TikTok URL</label>
+                  <input className={inputCls} placeholder="https://tiktok.com/..." value={form.tiktok ?? ""} onChange={fi("tiktok")} />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-muted-foreground mb-1">💼 LinkedIn URL</label>
+                  <input className={inputCls} placeholder="https://linkedin.com/..." value={form.linkedin ?? ""} onChange={fi("linkedin")} />
+                </div>
+                <div className="sm:col-span-2">
+                  <label className="block text-xs font-semibold text-muted-foreground mb-1">▶ YouTube videó URL</label>
+                  <input className={inputCls} placeholder="https://youtube.com/watch?v=... vagy https://youtu.be/..." value={form.youtube ?? ""} onChange={fi("youtube")} />
+                </div>
+              </div>
+            </div>
           </div>
           <div className="flex gap-2 pt-2">
             <button onClick={handleSave} disabled={busy}
@@ -331,8 +356,29 @@ function JobDetailPanel({ job, onApprove, onReject, onSave, onImageUploaded, onP
           {(job.email || job.whatsappPhone || job.viberPhone) && (
             <div className="flex flex-wrap gap-3 mt-2 pt-2 border-t border-border text-xs text-muted-foreground">
               {job.email && <span>✉ {job.email}</span>}
-              {job.whatsappPhone && <span>💬 {job.whatsappPhone}</span>}
-              {job.viberPhone && <span>📱 {job.viberPhone}</span>}
+              {job.whatsappPhone && <span>💬 WhatsApp: {job.whatsappPhone}</span>}
+              {job.viberPhone && <span>📱 Viber: {job.viberPhone}</span>}
+            </div>
+          )}
+          {(job.facebook || job.instagram || job.tiktok || job.linkedin || job.youtube) && (
+            <div className="mt-3 pt-3 border-t border-border">
+              <p className="text-xs font-bold text-muted-foreground mb-2">Social média & videó</p>
+              <div className="flex flex-wrap gap-2">
+                {job.facebook && <a href={job.facebook} target="_blank" rel="noreferrer" className="text-xs bg-blue-50 border border-blue-200 text-blue-700 px-2.5 py-1 rounded-full hover:bg-blue-100">📘 Facebook</a>}
+                {job.instagram && <a href={job.instagram} target="_blank" rel="noreferrer" className="text-xs bg-pink-50 border border-pink-200 text-pink-700 px-2.5 py-1 rounded-full hover:bg-pink-100">📸 Instagram</a>}
+                {job.tiktok && <a href={job.tiktok} target="_blank" rel="noreferrer" className="text-xs bg-gray-50 border border-gray-200 text-gray-700 px-2.5 py-1 rounded-full hover:bg-gray-100">🎵 TikTok</a>}
+                {job.linkedin && <a href={job.linkedin} target="_blank" rel="noreferrer" className="text-xs bg-blue-50 border border-blue-200 text-blue-800 px-2.5 py-1 rounded-full hover:bg-blue-100">💼 LinkedIn</a>}
+                {job.youtube && <a href={job.youtube} target="_blank" rel="noreferrer" className="text-xs bg-red-50 border border-red-200 text-red-700 px-2.5 py-1 rounded-full hover:bg-red-100">▶ YouTube</a>}
+              </div>
+              {job.youtube && (
+                <div className="mt-3 rounded-xl overflow-hidden border border-border aspect-video">
+                  <iframe
+                    src={`https://www.youtube.com/embed/${job.youtube.match(/(?:youtu\.be\/|watch\?v=|embed\/|shorts\/)([^?&\s]+)/)?.[1] ?? ""}`}
+                    title="YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media" allowFullScreen
+                    className="w-full h-full"
+                  />
+                </div>
+              )}
             </div>
           )}
         </div>

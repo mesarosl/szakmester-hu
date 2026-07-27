@@ -12,6 +12,7 @@ export interface JobInput {
   category: string;
   city: string;
   county: string;
+  zipCode?: string;
   latitude?: number;
   longitude?: number;
   startDate: string;
@@ -19,4 +20,11 @@ export interface JobInput {
   posterName: string;
   phone?: string;
   email?: string;
+  whatsappPhone?: string;
+  viberPhone?: string;
+  facebook?: string;
+  instagram?: string;
+  tiktok?: string;
+  linkedin?: string;
+  youtube?: string;
 }

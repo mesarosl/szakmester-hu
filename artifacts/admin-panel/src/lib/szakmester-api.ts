@@ -97,6 +97,11 @@ export interface SzJob {
   email: string | null;
   whatsappPhone: string | null;
   viberPhone: string | null;
+  facebook: string | null;
+  instagram: string | null;
+  tiktok: string | null;
+  linkedin: string | null;
+  youtube: string | null;
   images: string[];
   isPublic: boolean;
   approvedAt: string | null;

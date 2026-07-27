@@ -2,6 +2,26 @@ import { useState, useEffect } from "react";
 import { szApi, type SzJob } from "../lib/szakmester-api";
 import { JobPreviewModal, UploadButton } from "../components/szakmester-previews";
 
+function YouTubeEmbed({ url }: { url: string }) {
+  const getEmbedId = (u: string) => {
+    const m = u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([^?&\s]+)/);
+    return m ? m[1] : null;
+  };
+  const id = getEmbedId(url);
+  if (!id) return <p className="text-xs text-red-500">Érvénytelen YouTube link</p>;
+  return (
+    <div className="relative w-full aspect-video rounded-xl overflow-hidden border border-border">
+      <iframe
+        src={`https://www.youtube.com/embed/${id}`}
+        title="YouTube videó"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowFullScreen
+        className="absolute inset-0 w-full h-full"
+      />
+    </div>
+  );
+}
+
 function JobEditModal({ job, onClose, onSaved }: { job: SzJob; onClose: () => void; onSaved: () => void }) {
   const [form, setForm] = useState({
     title: job.title,
@@ -17,6 +37,11 @@ function JobEditModal({ job, onClose, onSaved }: { job: SzJob; onClose: () => vo
     email: job.email ?? "",
     whatsappPhone: job.whatsappPhone ?? "",
     viberPhone: job.viberPhone ?? "",
+    facebook: job.facebook ?? "",
+    instagram: job.instagram ?? "",
+    tiktok: job.tiktok ?? "",
+    linkedin: job.linkedin ?? "",
+    youtube: job.youtube ?? "",
   });
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -36,6 +61,11 @@ function JobEditModal({ job, onClose, onSaved }: { job: SzJob; onClose: () => vo
         email: form.email || null,
         whatsappPhone: form.whatsappPhone || null,
         viberPhone: form.viberPhone || null,
+        facebook: form.facebook || null,
+        instagram: form.instagram || null,
+        tiktok: form.tiktok || null,
+        linkedin: form.linkedin || null,
+        youtube: form.youtube || null,
       });
       onSaved();
       onClose();
@@ -101,6 +131,35 @@ function JobEditModal({ job, onClose, onSaved }: { job: SzJob; onClose: () => vo
               <label className="block text-xs font-semibold text-muted-foreground mb-1">Viber</label>
               <input className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm" value={form.viberPhone} onChange={f("viberPhone")} />
             </div>
+          </div>
+
+          <div className="border-t border-border pt-3">
+            <p className="text-xs font-black text-muted-foreground uppercase tracking-wide mb-2">Social média & videó</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label className="block text-xs font-semibold text-muted-foreground mb-1">📘 Facebook URL</label>
+                <input className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm" placeholder="https://facebook.com/..." value={form.facebook} onChange={f("facebook")} />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-muted-foreground mb-1">📸 Instagram URL</label>
+                <input className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm" placeholder="https://instagram.com/..." value={form.instagram} onChange={f("instagram")} />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-muted-foreground mb-1">🎵 TikTok URL</label>
+                <input className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm" placeholder="https://tiktok.com/..." value={form.tiktok} onChange={f("tiktok")} />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-muted-foreground mb-1">💼 LinkedIn URL</label>
+                <input className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm" placeholder="https://linkedin.com/..." value={form.linkedin} onChange={f("linkedin")} />
+              </div>
+              <div className="sm:col-span-2">
+                <label className="block text-xs font-semibold text-muted-foreground mb-1">▶ YouTube videó URL</label>
+                <input className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm" placeholder="https://youtube.com/watch?v=... vagy https://youtu.be/..." value={form.youtube} onChange={f("youtube")} />
+              </div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-semibold text-muted-foreground mb-1">Kezdési dátum</label>
               <input type="date" className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm" value={form.startDate} onChange={f("startDate")} />
@@ -117,14 +176,22 @@ function JobEditModal({ job, onClose, onSaved }: { job: SzJob; onClose: () => vo
           </div>
 
           {job.images.length > 0 && (
-            <div>
-              <label className="block text-xs font-semibold text-muted-foreground mb-2">Képek ({job.images.length})</label>
+            <div className="border-t border-border pt-3">
+              <label className="block text-xs font-semibold text-muted-foreground mb-2">📷 Feltöltött képek ({job.images.length})</label>
               <div className="flex gap-2 flex-wrap">
                 {job.images.map((img, i) => (
-                  <img key={i} src={img} alt="" className="w-24 h-24 object-cover rounded-xl border border-border"
-                    onError={e => { (e.target as HTMLImageElement).style.display = "none"; }} />
+                  <a key={i} href={img} target="_blank" rel="noreferrer">
+                    <img src={img} alt={`kép ${i+1}`} className="w-24 h-24 object-cover rounded-xl border-2 border-border hover:border-primary transition-colors"
+                      onError={e => { (e.target as HTMLImageElement).parentElement!.style.display = "none"; }} />
+                  </a>
                 ))}
               </div>
+            </div>
+          )}
+          {form.youtube && (
+            <div className="border-t border-border pt-3">
+              <label className="block text-xs font-semibold text-muted-foreground mb-2">▶ YouTube előnézet</label>
+              <YouTubeEmbed url={form.youtube} />
             </div>
           )}
         </div>

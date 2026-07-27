@@ -69,6 +69,8 @@ export interface Job {
   city: string;
   county: string;
   /** @nullable */
+  zipCode?: string | null;
+  /** @nullable */
   latitude?: number | null;
   /** @nullable */
   longitude?: number | null;
@@ -79,6 +81,20 @@ export interface Job {
   phone?: string | null;
   /** @nullable */
   email?: string | null;
+  /** @nullable */
+  whatsappPhone?: string | null;
+  /** @nullable */
+  viberPhone?: string | null;
+  /** @nullable */
+  facebook?: string | null;
+  /** @nullable */
+  instagram?: string | null;
+  /** @nullable */
+  tiktok?: string | null;
+  /** @nullable */
+  linkedin?: string | null;
+  /** @nullable */
+  youtube?: string | null;
   images: string[];
   isPublic: boolean;
   createdAt: string;
@@ -90,6 +106,7 @@ export interface JobInput {
   category: string;
   city: string;
   county: string;
+  zipCode?: string;
   latitude?: number;
   longitude?: number;
   startDate: string;
@@ -97,6 +114,13 @@ export interface JobInput {
   posterName: string;
   phone?: string;
   email?: string;
+  whatsappPhone?: string;
+  viberPhone?: string;
+  facebook?: string;
+  instagram?: string;
+  tiktok?: string;
+  linkedin?: string;
+  youtube?: string;
 }
 
 export interface JobSeeker {

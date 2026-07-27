@@ -296,14 +296,20 @@ router.post("/jobs/:id/upload-images", jobUpload.array("images", 3), async (req,
 
 router.put("/jobs/:id", async (req, res) => {
   const id = Number(req.params.id);
-  const { title, description, category, city, county, zipCode, startDate, deadline, posterName, phone, email, whatsappPhone, viberPhone } = req.body as Partial<{
+  const {
+    title, description, category, city, county, zipCode, startDate, deadline, posterName,
+    phone, email, whatsappPhone, viberPhone,
+    facebook, instagram, tiktok, linkedin, youtube,
+  } = req.body as Partial<{
     title: string; description: string; category: string; city: string; county: string;
     zipCode: string | null; startDate: string; deadline: string; posterName: string;
     phone: string | null; email: string | null; whatsappPhone: string | null; viberPhone: string | null;
+    facebook: string | null; instagram: string | null; tiktok: string | null;
+    linkedin: string | null; youtube: string | null;
   }>;
   const [job] = await db
     .update(szakmesterJobsTable)
-    .set({ title, description, category, city, county, zipCode, startDate, deadline, posterName, phone, email, whatsappPhone, viberPhone })
+    .set({ title, description, category, city, county, zipCode, startDate, deadline, posterName, phone, email, whatsappPhone, viberPhone, facebook, instagram, tiktok, linkedin, youtube })
     .where(eq(szakmesterJobsTable.id, id))
     .returning();
   if (!job) { res.status(404).json({ error: "Nem található" }); return; }
