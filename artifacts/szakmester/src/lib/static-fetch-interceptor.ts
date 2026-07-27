@@ -124,6 +124,18 @@ async function _handleGet(pathname: string, params: URLSearchParams): Promise<Re
   if (pathname === "/api/szakmester/categories") {
     return _json(await _loadJson("/data/categories.json"));
   }
+  if (pathname === "/api/szakmester/category-pages") {
+    try { return _json(await _loadJson("/data/category-pages.json")); }
+    catch { return _json([]); }
+  }
+  if (/^\/api\/szakmester\/category-pages\/[^/]+$/.test(pathname)) {
+    const slug = pathname.split("/").pop()!;
+    try {
+      const data = await _loadJson("/data/category-pages.json");
+      const page = data.find((p) => (p as {slug:string}).slug === slug);
+      return page ? _json(page) : _json({ error: "Not found" }, 404);
+    } catch { return _json({ error: "Not found" }, 404); }
+  }
   if (pathname === "/api/szakmester/stats") {
     const res = await _originalFetch("/data/stats.json");
     return _json(await res.json() as unknown);

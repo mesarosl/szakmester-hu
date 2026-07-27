@@ -26,6 +26,8 @@ define('PENDING_MESTER_FILE',    ADM_DIR . 'pending-mester.json');
 define('PENDING_MUNKAS_FILE',    ADM_DIR . 'pending-munkas.json');
 define('PENDING_MEGRENDELO_FILE', ADM_DIR . 'pending-megrendelo.json');
 define('EXTRA_CATEGORIES_FILE',  ADM_DIR . 'extra-categories.json');
+define('CATEGORY_PAGES_FILE',    DATA_DIR . 'category-pages.json');
+define('CATEGORIES_DATA_FILE',   DATA_DIR . 'categories.json');
 
 // ── Admin-data mappa létrehozása + alapfájlok ─────────────────────────────────
 if (!is_dir(ADM_DIR)) mkdir(ADM_DIR, 0755, true);
@@ -408,16 +410,18 @@ $msgType = 'success';
 
 // Jogosultság-ellenőrzés
 $tabPerms = [
-    'masters'   => 'masters',
-    'workers'   => 'workers',
-    'jobs'      => 'jobs',
-    'pending'   => 'masters',
-    'articles'  => 'articles',
-    'banners'   => 'banners',
-    'mods'      => 'admin_only',
-    'settings'  => 'admin_only',
-    'content'   => 'admin_only',
-    'analytics' => 'admin_only',
+    'masters'      => 'masters',
+    'workers'      => 'workers',
+    'jobs'         => 'jobs',
+    'pending'      => 'masters',
+    'articles'     => 'articles',
+    'banners'      => 'banners',
+    'mods'         => 'admin_only',
+    'settings'     => 'admin_only',
+    'content'      => 'admin_only',
+    'analytics'    => 'admin_only',
+    'categories'   => 'admin_only',
+    'category-seo' => 'admin_only',
 ];
 if (isset($tabPerms[$tab])) {
     $req = $tabPerms[$tab];
@@ -591,6 +595,70 @@ if ($tab === 'jobs') {
         writeJson(JOBS_FILE, $jobs);
         $msg = $id ? 'Hirdetés módosítva.' : 'Új hirdetés hozzáadva.';
         $id = null; $action = '';
+    }
+}
+
+// ── KATEGÓRIÁK ───────────────────────────────────────────────────────────────
+if ($tab === 'categories') {
+    $cats = readJson(CATEGORIES_DATA_FILE);
+    if ($action === 'save' && $_SERVER['REQUEST_METHOD'] === 'POST' && isAdmin()) {
+        $id2 = isset($_GET['id']) ? (int)$_GET['id'] : null;
+        $slug = trim(strtolower(preg_replace('/[^a-z0-9]+/i', '-', trim($_POST['slug'] ?? ''))));
+        $item = [
+            'id'        => $id2 ?? nextId($cats),
+            'name'      => trim($_POST['name'] ?? ''),
+            'slug'      => $slug,
+            'icon'      => trim($_POST['icon'] ?? '🛠️'),
+            'group'     => trim($_POST['group'] ?? 'haz'),
+            'sortOrder' => (int)($_POST['sortOrder'] ?? 0),
+            'isActive'  => isset($_POST['isActive']),
+        ];
+        if ($id2) { foreach ($cats as &$c) { if ($c['id'] === $id2) { $c = $item; break; } } }
+        else { $cats[] = $item; }
+        writeJson(CATEGORIES_DATA_FILE, $cats);
+        $msg = $id2 ? 'Kategória mentve.' : 'Új kategória hozzáadva.'; $action = '';
+    }
+    if ($action === 'delete' && isset($_GET['id']) && isAdmin()) {
+        $did = (int)$_GET['id'];
+        $cats = array_values(array_filter($cats, fn($c) => $c['id'] !== $did));
+        writeJson(CATEGORIES_DATA_FILE, $cats); $msg = 'Kategória törölve.'; $action = '';
+    }
+    if ($action === 'toggle' && isset($_GET['id']) && isAdmin()) {
+        $tid = (int)$_GET['id'];
+        foreach ($cats as &$c) { if ($c['id'] === $tid) { $c['isActive'] = !($c['isActive'] ?? true); break; } }
+        writeJson(CATEGORIES_DATA_FILE, $cats); $msg = 'Állapot módosítva.'; $action = '';
+    }
+}
+
+// ── KATEGÓRIA LEÍRÁSOK (SEO) ──────────────────────────────────────────────────
+if ($tab === 'category-seo') {
+    $catPages = readJson(CATEGORY_PAGES_FILE);
+    if ($action === 'save' && $_SERVER['REQUEST_METHOD'] === 'POST' && isAdmin()) {
+        $id2 = isset($_GET['id']) ? (int)$_GET['id'] : null;
+        $slug = trim(strtolower(preg_replace('/[^a-z0-9-]+/', '-', trim($_POST['slug'] ?? ''))));
+        $item = [
+            'id'               => $id2 ?? nextId($catPages),
+            'slug'             => $slug,
+            'name'             => trim($_POST['name'] ?? ''),
+            'groupLabel'       => trim($_POST['groupLabel'] ?? ''),
+            'shortDescription' => trim($_POST['shortDescription'] ?? ''),
+            'description'      => trim($_POST['description'] ?? ''),
+            'servicesOffered'  => trim($_POST['servicesOffered'] ?? ''),
+            'avgPrice'         => trim($_POST['avgPrice'] ?? ''),
+            'metaTitle'        => trim($_POST['metaTitle'] ?? ''),
+            'metaDescription'  => trim($_POST['metaDescription'] ?? ''),
+            'keywords'         => trim($_POST['keywords'] ?? ''),
+            'updatedAt'        => nowStr(),
+        ];
+        if ($id2) { foreach ($catPages as &$p) { if ($p['id'] === $id2) { $p = $item; break; } } }
+        else { $catPages[] = $item; }
+        writeJson(CATEGORY_PAGES_FILE, $catPages);
+        $msg = $id2 ? 'Leírás mentve.' : 'Új leírás hozzáadva.'; $action = '';
+    }
+    if ($action === 'delete' && isset($_GET['id']) && isAdmin()) {
+        $did = (int)$_GET['id'];
+        $catPages = array_values(array_filter($catPages, fn($p) => $p['id'] !== $did));
+        writeJson(CATEGORY_PAGES_FILE, $catPages); $msg = 'Leírás törölve.'; $action = '';
     }
 }
 
@@ -1008,14 +1076,16 @@ if ($tab === 'settings' && isAdmin()) {
 // ═══════════════════════════════════════════════════════════════════════════════
 // ADATOK BETÖLTÉSE RENDERINGHEZ
 // ═══════════════════════════════════════════════════════════════════════════════
-$masters  = readJson(MASTERS_FILE);
-$workers  = readJson(WORKERS_FILE);
-$jobs     = readJson(JOBS_FILE);
-$articles = readJson(ARTICLES_FILE);
-$banners  = readJson(BANNERS_FILE);
-$mods     = readJson(MODS_FILE);
-$settings = readJson(SETTINGS_FILE);
-$authUser = getAuthUser();
+$masters      = readJson(MASTERS_FILE);
+$workers      = readJson(WORKERS_FILE);
+$jobs         = readJson(JOBS_FILE);
+$articles     = readJson(ARTICLES_FILE);
+$banners      = readJson(BANNERS_FILE);
+$mods         = readJson(MODS_FILE);
+$settings     = readJson(SETTINGS_FILE);
+$authUser     = getAuthUser();
+$catsData     = readJson(CATEGORIES_DATA_FILE);
+$catPages     = readJson(CATEGORY_PAGES_FILE);
 
 $pendingMesterek    = array_values(array_filter(readJson(PENDING_MESTER_FILE),    fn($p) => ($p['status'] ?? 'pending') === 'pending'));
 $pendingMunkasok    = array_values(array_filter(readJson(PENDING_MUNKAS_FILE),    fn($p) => ($p['status'] ?? 'pending') === 'pending'));
@@ -1192,6 +1262,9 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
     <?php endif; ?>
     <?php if (isAdmin()): ?>
     <a href="?tab=analytics" class="<?= $tab==='analytics'?'active':'' ?>">📈 Analitika</a>
+    <div class="nav-sep">Kategóriák</div>
+    <a href="?tab=categories" class="<?= $tab==='categories'?'active':'' ?>">📂 Kategóriák <span class="badge-cnt"><?= count($catsData) ?></span></a>
+    <a href="?tab=category-seo" class="<?= $tab==='category-seo'?'active':'' ?>">📄 Kategória leírások <span class="badge-cnt"><?= count($catPages) ?></span></a>
     <div class="nav-sep">Adminisztráció</div>
     <a href="?tab=mods" class="<?= $tab==='mods'?'active':'' ?>">👤 Moderátorok <span class="badge-cnt"><?= count($mods) ?></span></a>
     <a href="?tab=content" class="<?= $tab==='content'?'active':'' ?>">✏️ Oldaltartalom</a>
@@ -2490,6 +2563,229 @@ $refLabels = ['direct'=>'Közvetlen','search'=>'Keresőből','social'=>'Közöss
 <?php endif; // empty $events
 
 endif; // tab === analytics
+
+// ── KATEGÓRIÁK ───────────────────────────────────────────────────────────────
+elseif ($tab === 'categories' && isAdmin()):
+$cats = readJson(CATEGORIES_DATA_FILE);
+$editCat = $action === 'edit' && $id ? (current(array_filter($cats, fn($c) => $c['id'] === $id)) ?: null) : null;
+$groups = ['haz'=>'🏠 Ház & Lakás','auto'=>'🚗 Autó & Jármű','egyeb'=>'⭐ Egyéb szakmák'];
+?>
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h4 class="mb-0">📂 Kategóriák</h4>
+    <small class="text-muted"><?= count($cats) ?> kategória — szerkeszthető az oldalon megjelenő lista</small>
+  </div>
+  <a href="?tab=categories&action=edit" class="btn btn-orange btn-sm">+ Új kategória</a>
+</div>
+<?php if ($msg): ?><div class="alert alert-<?= $msgType === 'success' ? 'success' : 'danger' ?> py-2"><?= h($msg) ?></div><?php endif; ?>
+
+<?php if ($action === 'edit'): ?>
+<div class="card shadow-sm mb-4">
+  <div class="card-header fw-bold"><?= $editCat ? '✏️ Kategória szerkesztése' : '➕ Új kategória' ?></div>
+  <div class="card-body">
+    <form method="post" action="?tab=categories&action=save<?= $editCat ? '&id='.$editCat['id'] : '' ?>">
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">Név *</label>
+          <input name="name" class="form-control" value="<?= h($editCat['name'] ?? '') ?>" required placeholder="pl. Villanyszerelő">
+        </div>
+        <div class="col-md-2">
+          <label class="form-label fw-semibold">Ikon (emoji)</label>
+          <input name="icon" class="form-control" value="<?= h($editCat['icon'] ?? '🛠️') ?>">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label fw-semibold">Főkategória *</label>
+          <select name="group" class="form-select">
+            <?php foreach ($groups as $k => $v): ?>
+            <option value="<?= $k ?>" <?= ($editCat['group'] ?? 'haz') === $k ? 'selected' : '' ?>><?= $v ?></option>
+            <?php endforeach; ?>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label fw-semibold">Slug (URL) *</label>
+          <input name="slug" class="form-control font-monospace" value="<?= h($editCat['slug'] ?? '') ?>" required placeholder="pl. villanyszerelo">
+        </div>
+        <div class="col-md-2">
+          <label class="form-label fw-semibold">Sorrend</label>
+          <input type="number" name="sortOrder" class="form-control" value="<?= (int)($editCat['sortOrder'] ?? 0) ?>">
+        </div>
+        <div class="col-md-2 d-flex align-items-end pb-1">
+          <div class="form-check">
+            <input type="checkbox" name="isActive" class="form-check-input" id="isActive" <?= ($editCat['isActive'] ?? true) ? 'checked' : '' ?>>
+            <label class="form-check-label fw-semibold" for="isActive">Aktív</label>
+          </div>
+        </div>
+      </div>
+      <div class="mt-3 d-flex gap-2">
+        <button type="submit" class="btn btn-orange px-4">💾 Mentés</button>
+        <a href="?tab=categories" class="btn btn-outline-secondary px-4">Mégse</a>
+      </div>
+    </form>
+  </div>
+</div>
+<?php endif; ?>
+
+<?php foreach ($groups as $gk => $glabel): ?>
+<?php $grpCats = array_values(array_filter($cats, fn($c) => ($c['group'] ?? 'haz') === $gk)); ?>
+<?php if (empty($grpCats)) continue; ?>
+<div class="card shadow-sm mb-4">
+  <div class="card-header fw-bold"><?= $glabel ?> <span class="badge bg-secondary ms-1"><?= count($grpCats) ?></span></div>
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr><th style="width:50px">Ikon</th><th>Név</th><th>Slug</th><th>Sorrend</th><th>Állapot</th><th>Műveletek</th></tr>
+      </thead>
+      <tbody>
+      <?php foreach ($grpCats as $c): ?>
+      <tr>
+        <td class="fs-4 text-center"><?= h($c['icon'] ?? '🛠️') ?></td>
+        <td class="fw-semibold"><?= h($c['name']) ?></td>
+        <td><code class="text-muted"><?= h($c['slug']) ?></code></td>
+        <td><?= (int)($c['sortOrder'] ?? 0) ?></td>
+        <td>
+          <a href="?tab=categories&action=toggle&id=<?= $c['id'] ?>" class="badge <?= ($c['isActive'] ?? true) ? 'bg-success' : 'bg-secondary' ?> text-decoration-none">
+            <?= ($c['isActive'] ?? true) ? '✓ Aktív' : '⏸ Inaktív' ?>
+          </a>
+        </td>
+        <td>
+          <a href="?tab=categories&action=edit&id=<?= $c['id'] ?>" class="btn btn-sm btn-outline-primary me-1">✏️</a>
+          <a href="?tab=categories&action=delete&id=<?= $c['id'] ?>" class="btn btn-sm btn-outline-danger" onclick="return confirm('Biztosan törlöd?')">🗑️</a>
+        </td>
+      </tr>
+      <?php endforeach; ?>
+      </tbody>
+    </table>
+  </div>
+</div>
+<?php endforeach; ?>
+<?php
+
+// ── KATEGÓRIA LEÍRÁSOK (SEO) ──────────────────────────────────────────────────
+elseif ($tab === 'category-seo' && isAdmin()):
+$catPages = readJson(CATEGORY_PAGES_FILE);
+$editPage = ($action === 'edit' && $id) ? (current(array_filter($catPages, fn($p) => $p['id'] === $id)) ?: null) : null;
+$groups = ['Ház & Lakás' => '🏠', 'Autó & Jármű' => '🚗', 'Egyéb szakmák' => '⭐'];
+?>
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h4 class="mb-0">📄 Kategória leírások</h4>
+    <small class="text-muted"><?= count($catPages) ?> leírás — ezek jelennek meg a footerben lévő kategória oldalon (/mesterségek/slug)</small>
+  </div>
+  <a href="?tab=category-seo&action=edit" class="btn btn-orange btn-sm">+ Új leírás</a>
+</div>
+<?php if ($msg): ?><div class="alert alert-<?= $msgType === 'success' ? 'success' : 'danger' ?> py-2"><?= h($msg) ?></div><?php endif; ?>
+
+<?php if ($action === 'edit'): ?>
+<div class="card shadow-sm mb-4">
+  <div class="card-header fw-bold"><?= $editPage ? '✏️ Leírás szerkesztése: '.h($editPage['name'] ?? '') : '➕ Új kategória leírás' ?></div>
+  <div class="card-body">
+    <form method="post" action="?tab=category-seo&action=save<?= $editPage ? '&id='.$editPage['id'] : '' ?>">
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">Kategória neve *</label>
+          <input name="name" class="form-control" value="<?= h($editPage['name'] ?? '') ?>" required placeholder="pl. Villanyszerelő">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label fw-semibold">Slug (URL) *</label>
+          <input name="slug" class="form-control font-monospace" value="<?= h($editPage['slug'] ?? '') ?>" required placeholder="pl. villanyszerelo">
+          <small class="text-muted">Az URL-ben szerepel: /mesterségek/<strong>slug</strong></small>
+        </div>
+        <div class="col-md-5">
+          <label class="form-label fw-semibold">Főkategória csoport</label>
+          <select name="groupLabel" class="form-select">
+            <?php foreach ($groups as $glabel => $gemoji): ?>
+            <option value="<?= h($glabel) ?>" <?= ($editPage['groupLabel'] ?? '') === $glabel ? 'selected' : '' ?>><?= $gemoji ?> <?= h($glabel) ?></option>
+            <?php endforeach; ?>
+          </select>
+        </div>
+        <div class="col-12">
+          <label class="form-label fw-semibold">Rövid leírás (kártyán jelenik meg)</label>
+          <textarea name="shortDescription" class="form-control" rows="2" placeholder="Egy mondatos összefoglaló a szakmáról..."><?= h($editPage['shortDescription'] ?? '') ?></textarea>
+        </div>
+        <div class="col-12">
+          <label class="form-label fw-semibold">Részletes leírás (SEO szöveg)</label>
+          <textarea name="description" class="form-control" rows="6" placeholder="Mikor érdemes hívni? Mire számítson? Részletes szöveg..."><?= h($editPage['description'] ?? '') ?></textarea>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Elvégzett munkák (soronként 1)</label>
+          <textarea name="servicesOffered" class="form-control" rows="4" placeholder="Konnektor csere&#10;Biztosítéktábla csere&#10;Új hálózat kiépítése"><?= h($editPage['servicesOffered'] ?? '') ?></textarea>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Átlagos díj</label>
+          <input name="avgPrice" class="form-control mb-3" value="<?= h($editPage['avgPrice'] ?? '') ?>" placeholder="pl. 5 000 – 12 000 Ft/óra">
+          <label class="form-label fw-semibold">Kulcsszavak (vesszővel)</label>
+          <input name="keywords" class="form-control" value="<?= h($editPage['keywords'] ?? '') ?>" placeholder="pl. villanyszerelő, konnektor csere">
+        </div>
+        <div class="col-12">
+          <label class="form-label fw-semibold">Meta Title <small class="text-muted fw-normal">(max 60 karakter, Google találati lista)</small></label>
+          <input name="metaTitle" class="form-control" value="<?= h($editPage['metaTitle'] ?? '') ?>" placeholder="pl. Villanyszerelő szakemberek | szakmester.hu" maxlength="80">
+        </div>
+        <div class="col-12">
+          <label class="form-label fw-semibold">Meta Description <small class="text-muted fw-normal">(max 160 karakter, Google keresési leírás)</small></label>
+          <textarea name="metaDescription" class="form-control" rows="2" maxlength="200" placeholder="pl. Megbízható villanyszerelők Magyarország-szerte..."><?= h($editPage['metaDescription'] ?? '') ?></textarea>
+        </div>
+      </div>
+
+      <?php if (!empty($editPage['metaTitle']) || !empty($editPage['metaDescription'])): ?>
+      <div class="mt-3 p-3 rounded" style="background:#f8f5ff;border:1px solid #ddd6fe">
+        <div class="fw-bold text-purple mb-1" style="color:#7c3aed;font-size:.75rem">🔍 GOOGLE ELŐNÉZET</div>
+        <div style="color:#1a0dab;font-size:1rem;font-weight:600"><?= h($editPage['metaTitle'] ?? $editPage['name'] ?? '') ?></div>
+        <div style="color:#188038;font-size:.8rem">https://szakmester.hu/mesterségek/<?= h($editPage['slug'] ?? '') ?></div>
+        <div style="color:#4d5156;font-size:.85rem"><?= h($editPage['metaDescription'] ?? '') ?></div>
+      </div>
+      <?php endif; ?>
+
+      <div class="mt-3 d-flex gap-2">
+        <button type="submit" class="btn btn-orange px-4">💾 Mentés</button>
+        <a href="?tab=category-seo" class="btn btn-outline-secondary px-4">Mégse</a>
+        <a href="<?= SITE_URL ?>/mesterségek/<?= h($editPage['slug'] ?? '') ?>" target="_blank" class="btn btn-outline-primary px-4 ms-auto">👁️ Oldal megtekintése →</a>
+      </div>
+    </form>
+  </div>
+</div>
+<?php endif; ?>
+
+<?php if (!empty($catPages)): ?>
+<div class="card shadow-sm">
+  <div class="card-header fw-bold">Meglévő kategória leírások</div>
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr><th>Kategória</th><th>Csoport</th><th>Rövid leírás</th><th>Meta title</th><th>Frissítve</th><th>Műveletek</th></tr>
+      </thead>
+      <tbody>
+      <?php foreach ($catPages as $p): ?>
+      <tr>
+        <td>
+          <div class="fw-semibold"><?= h($p['name']) ?></div>
+          <code class="text-muted small"><?= h($p['slug']) ?></code>
+        </td>
+        <td><small><?= h($p['groupLabel'] ?? '—') ?></small></td>
+        <td style="max-width:200px"><small class="text-muted"><?= h(mb_substr($p['shortDescription'] ?? '—', 0, 80)) ?></small></td>
+        <td style="max-width:180px"><small><?= !empty($p['metaTitle']) ? '✓ ' . h(mb_substr($p['metaTitle'], 0, 40)) . '…' : '<span class="text-warning">⚠️ Hiányzik</span>' ?></small></td>
+        <td><small class="text-muted"><?= h(substr($p['updatedAt'] ?? '—', 0, 10)) ?></small></td>
+        <td class="text-nowrap">
+          <a href="?tab=category-seo&action=edit&id=<?= $p['id'] ?>" class="btn btn-sm btn-outline-primary me-1">✏️</a>
+          <a href="<?= SITE_URL ?>/mesterségek/<?= h($p['slug']) ?>" target="_blank" class="btn btn-sm btn-outline-secondary me-1">👁️</a>
+          <a href="?tab=category-seo&action=delete&id=<?= $p['id'] ?>" class="btn btn-sm btn-outline-danger" onclick="return confirm('Biztosan törlöd?')">🗑️</a>
+        </td>
+      </tr>
+      <?php endforeach; ?>
+      </tbody>
+    </table>
+  </div>
+</div>
+<?php else: ?>
+<div class="card shadow-sm">
+  <div class="card-body text-center text-muted py-5">
+    <div class="fs-1 mb-3">📄</div>
+    <p>Még nincs kategória leírás. <a href="?tab=category-seo&action=edit" class="text-orange">Hozzon létre egyet!</a></p>
+  </div>
+</div>
+<?php endif; ?>
+<?php
+
+endif; // tab === analytics / categories / category-seo
 
 ?>
 
