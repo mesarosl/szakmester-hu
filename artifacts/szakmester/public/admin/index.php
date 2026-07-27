@@ -2562,8 +2562,6 @@ $refLabels = ['direct'=>'Közvetlen','search'=>'Keresőből','social'=>'Közöss
 
 <?php endif; // empty $events
 
-endif; // tab === analytics
-
 // ── KATEGÓRIÁK ───────────────────────────────────────────────────────────────
 elseif ($tab === 'categories' && isAdmin()):
 $cats = readJson(CATEGORIES_DATA_FILE);
