@@ -227,11 +227,11 @@ const TAB_GROUPS = [
     tabs: [
       { id: "sz-overview" as Tab, label: "📊 Áttekintés" },
       { id: "sz-kategoria-editor" as Tab, label: "📂 Kategóriák" },
+      { id: "sz-category-pages" as Tab, label: "📄 Kategória leírások" },
       { id: "sz-moderation" as Tab, label: "🚦 Moderálás" },
       { id: "sz-masters" as Tab, label: "👷 Mesterek" },
       { id: "sz-jobs" as Tab, label: "📋 Hirdetések" },
       { id: "sz-suggested-categories" as Tab, label: "💡 Javaslatok" },
-      { id: "sz-category-pages" as Tab, label: "📖 Mesterségek leírása" },
       { id: "sz-users" as Tab, label: "👥 Felhasználók" },
       { id: "sz-seekers" as Tab, label: "🔍 Munkát keresők" },
       { id: "sz-banners" as Tab, label: "🖼️ Bannerek" },
