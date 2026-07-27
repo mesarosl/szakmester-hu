@@ -52,6 +52,19 @@ async function fetchSiteSettings(): Promise<Record<string, unknown> | null> {
   }
 }
 
+/** Loopia category-pages.json letöltése (PHP-admin által szerkesztett verzió megőrzése) */
+async function fetchCategoryPages(): Promise<unknown[] | null> {
+  const url = `https://www.szakmester.hu/data/category-pages.json`;
+  try {
+    const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
+    if (!res.ok) return null;
+    const data = await res.json() as unknown;
+    return Array.isArray(data) && data.length > 0 ? data : null;
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Admin által kézzel szerkesztett mester overrides letöltése.
  * admin-data/masters-overrides.json — deploy NEM írja felül (protected)
@@ -331,7 +344,40 @@ async function main() {
   }));
   save("categories.json", categoriesJson);
 
-  // ── 5. Statisztikák ───────────────────────────────────────────────────
+  // ── 5. Kategória leírások (SEO oldalak) ──────────────────────────────────
+  // Ha Loopián már van PHP-admin által szerkesztett verzió, azt tartja meg.
+  // Ha nincs (első deploy), a DB-ből exportálja.
+  const loopiaPages = await fetchCategoryPages();
+  if (loopiaPages) {
+    save("category-pages.json", loopiaPages);
+    console.log(`  ✅ category-pages.json — Loopia verzió megőrizve (${loopiaPages.length} leírás)`);
+  } else {
+    const { rows: categoryPages } = await client.query(`
+      SELECT
+        id, slug, name, group_label, short_description,
+        description, services_offered, avg_price,
+        meta_title, meta_description, keywords, updated_at
+      FROM szakmester_category_pages
+      ORDER BY name ASC
+    `);
+    const categoryPagesJson = (categoryPages as Record<string, unknown>[]).map((p) => ({
+      id: p.id,
+      slug: p.slug,
+      name: p.name,
+      groupLabel: p.group_label,
+      shortDescription: p.short_description,
+      description: p.description,
+      servicesOffered: p.services_offered,
+      avgPrice: p.avg_price,
+      metaTitle: p.meta_title,
+      metaDescription: p.meta_description,
+      keywords: p.keywords,
+      updatedAt: p.updated_at,
+    }));
+    save("category-pages.json", categoryPagesJson);
+  }
+
+  // ── 6. Statisztikák ───────────────────────────────────────────────────
   const stats = {
     masters: mastersJson.length,
     jobs: jobsJson.length,
