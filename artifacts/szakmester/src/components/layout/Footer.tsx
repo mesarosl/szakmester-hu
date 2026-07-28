@@ -2,67 +2,170 @@ import { Link } from "wouter";
 import { Phone, Mail, MapPin } from "lucide-react";
 import { SiFacebook, SiInstagram, SiYoutube, SiTiktok } from "react-icons/si";
 import { useSiteConfig } from "@/hooks/useSiteConfig";
+import { useEffect, useState } from "react";
 
-const DACH_FLAGS = [
-  { flag: "🇩🇪", label: "Deutschland" },
-  { flag: "🇦🇹", label: "Österreich" },
-];
-const BALKAN_FLAGS = [
-  { flag: "🇸🇮", label: "Slovenija" },
-  { flag: "🇭🇷", label: "Hrvatska" },
-  { flag: "🇷🇸", label: "Srbija" },
-  { flag: "🇧🇦", label: "Bosna" },
-  { flag: "🇲🇰", label: "Makedonija" },
-  { flag: "🇲🇪", label: "Crna Gora" },
+/* ─── Balkan cycling data ─────────────────────────────── */
+const BALKAN = [
+  { flag: "🇸🇮", lang: "Slovenščina",  welcome: "Dobrodošli",       country: "Slovenija"   },
+  { flag: "🇭🇷", lang: "Hrvatski",     welcome: "Dobrodošli",       country: "Hrvatska"    },
+  { flag: "🇷🇸", lang: "Српски",       welcome: "Добродошли",       country: "Srbija"      },
+  { flag: "🇧🇦", lang: "Bosanski",     welcome: "Dobrodošli",       country: "Bosna i Herce­govina" },
+  { flag: "🇲🇰", lang: "Македонски",   welcome: "Добредојдовте",    country: "Makedonija"  },
+  { flag: "🇲🇪", lang: "Crnogorski",   welcome: "Dobrodošli",       country: "Crna Gora"   },
 ];
 
-function FlagGroup({
-  flags, domain, accent,
-}: { flags: typeof DACH_FLAGS; domain: string; accent: string }) {
+/* ─── Waving flag ─────────────────────────────────────── */
+function WavingFlag({ flag, size = "5xl" }: { flag: string; size?: string }) {
+  return (
+    <span
+      className={`text-${size} select-none inline-block`}
+      style={{
+        animation: "flagWave 2.4s ease-in-out infinite",
+        transformOrigin: "left center",
+        display: "inline-block",
+        filter: "drop-shadow(0 4px 8px rgba(0,0,0,.5))",
+        lineHeight: 1,
+      }}
+    >
+      {flag}
+    </span>
+  );
+}
+
+/* ─── DACH left panel ─────────────────────────────────── */
+function DACHPanel() {
   return (
     <a
-      href={`https://${domain}`}
+      href="https://www.fachmeister.eu"
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex flex-col items-center gap-2 px-6 py-4 rounded-2xl border border-white/10 hover:border-white/30 transition-all duration-200 hover:bg-white/5 cursor-pointer no-underline"
+      className="group flex flex-col items-center gap-5 flex-1 min-w-[260px] max-w-sm px-8 py-7 rounded-2xl border border-white/10 hover:border-orange-500/40 hover:bg-white/5 transition-all duration-300 cursor-pointer no-underline"
     >
-      <div className="flex items-center gap-2">
-        {flags.map((f) => (
-          <span key={f.label} title={f.label} className="text-3xl leading-none select-none" style={{ filter: "drop-shadow(0 1px 3px rgba(0,0,0,.4))" }}>
-            {f.flag}
-          </span>
-        ))}
+      {/* flags */}
+      <div className="flex items-end gap-5">
+        <WavingFlag flag="🇩🇪" size="6xl" />
+        <WavingFlag flag="🇦🇹" size="6xl" />
       </div>
-      <span
-        className="text-sm font-black tracking-wide transition-colors group-hover:text-white"
-        style={{ color: accent }}
-      >
-        {domain}
+      {/* welcome texts */}
+      <div className="text-center space-y-1">
+        <p className="text-white/80 text-base font-semibold tracking-wide group-hover:text-white transition-colors">
+          🤝 Willkommen, Deutschland
+        </p>
+        <p className="text-white/80 text-base font-semibold tracking-wide group-hover:text-white transition-colors">
+          🤝 Willkommen, Österreich
+        </p>
+      </div>
+      {/* domain */}
+      <span className="text-lg font-black tracking-wide text-orange-400 group-hover:text-orange-300 transition-colors">
+        www.fachmeister.eu
       </span>
       <span className="text-xs text-white/30 group-hover:text-white/50 transition-colors">
-        Hamarosan — Coming soon
+        Hamarosan — Demnächst
       </span>
     </a>
   );
 }
 
+/* ─── Balkan right panel ──────────────────────────────── */
+function BalkanPanel() {
+  const [idx, setIdx] = useState(0);
+  const [visible, setVisible] = useState(true);
+
+  useEffect(() => {
+    const iv = setInterval(() => {
+      setVisible(false);
+      setTimeout(() => {
+        setIdx((i) => (i + 1) % BALKAN.length);
+        setVisible(true);
+      }, 400);
+    }, 2800);
+    return () => clearInterval(iv);
+  }, []);
+
+  const cur = BALKAN[idx];
+
+  return (
+    <a
+      href="https://www.mojmajstor.eu"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group flex flex-col items-center gap-5 flex-1 min-w-[260px] max-w-sm px-8 py-7 rounded-2xl border border-white/10 hover:border-sky-500/40 hover:bg-white/5 transition-all duration-300 cursor-pointer no-underline"
+    >
+      {/* cycling flag */}
+      <div
+        className="transition-all duration-300"
+        style={{ opacity: visible ? 1 : 0, transform: visible ? "scale(1)" : "scale(0.85)" }}
+      >
+        <WavingFlag flag={cur.flag} size="7xl" />
+      </div>
+      {/* cycling welcome text */}
+      <div
+        className="text-center space-y-1 min-h-[3.5rem] flex flex-col justify-center transition-all duration-300"
+        style={{ opacity: visible ? 1 : 0, transform: visible ? "translateY(0)" : "translateY(8px)" }}
+      >
+        <p className="text-white/50 text-xs uppercase tracking-widest">{cur.lang} — {cur.country}</p>
+        <p className="text-white/90 text-xl font-black group-hover:text-white transition-colors">
+          🤝 {cur.welcome}
+        </p>
+      </div>
+      {/* all flags row */}
+      <div className="flex items-center gap-2 flex-wrap justify-center">
+        {BALKAN.map((b, i) => (
+          <span
+            key={b.country}
+            className="text-2xl select-none transition-all duration-300"
+            style={{
+              opacity: i === idx ? 1 : 0.35,
+              transform: i === idx ? "scale(1.25)" : "scale(1)",
+              filter: i === idx ? "drop-shadow(0 2px 6px rgba(0,0,0,.5))" : "none",
+            }}
+          >
+            {b.flag}
+          </span>
+        ))}
+      </div>
+      {/* domain */}
+      <span className="text-lg font-black tracking-wide text-sky-400 group-hover:text-sky-300 transition-colors">
+        www.mojmajstor.eu
+      </span>
+      <span className="text-xs text-white/30 group-hover:text-white/50 transition-colors">
+        Hamarosan — Uskoro
+      </span>
+    </a>
+  );
+}
+
+/* ─── Main Footer ─────────────────────────────────────── */
 export function Footer() {
   const siteConfig = useSiteConfig();
   return (
     <>
-    {/* ── Nemzetközi partnerdomainek ── */}
+    {/* ── Testvérplatformok sáv ── */}
     <div className="bg-[#060e1c] border-t border-white/5">
-      <div className="container mx-auto px-4 py-8">
-        <p className="text-center text-xs font-bold uppercase tracking-widest text-white/25 mb-5">
+      <style>{`
+        @keyframes flagWave {
+          0%   { transform: rotate(0deg)  skewY(0deg); }
+          15%  { transform: rotate(-4deg) skewY(-2deg); }
+          30%  { transform: rotate(3deg)  skewY(1.5deg); }
+          45%  { transform: rotate(-3deg) skewY(-1.5deg); }
+          60%  { transform: rotate(4deg)  skewY(2deg); }
+          75%  { transform: rotate(-2deg) skewY(-1deg); }
+          90%  { transform: rotate(2deg)  skewY(1deg); }
+          100% { transform: rotate(0deg)  skewY(0deg); }
+        }
+      `}</style>
+      <div className="container mx-auto px-4 py-10">
+        <p className="text-center text-xs font-bold uppercase tracking-widest text-white/20 mb-8">
           Testvérplatformok — Sister platforms
         </p>
-        <div className="flex flex-wrap justify-center items-center gap-4">
-          <FlagGroup flags={DACH_FLAGS}   domain="www.fachmeister.eu" accent="#f97316" />
-          <div className="w-px h-16 bg-white/10 hidden sm:block" />
-          <FlagGroup flags={BALKAN_FLAGS} domain="www.mojmajstor.eu"  accent="#38bdf8" />
+        <div className="flex flex-wrap justify-center items-stretch gap-6">
+          <DACHPanel />
+          <div className="w-px bg-white/10 self-stretch hidden sm:block" />
+          <BalkanPanel />
         </div>
       </div>
     </div>
+
     <footer className="bg-[#0a1628] text-white pt-14 pb-6 mt-auto">
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-10">
