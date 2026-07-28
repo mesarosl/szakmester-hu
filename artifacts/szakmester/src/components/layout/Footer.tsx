@@ -3,6 +3,7 @@ import { Phone, Mail, MapPin } from "lucide-react";
 import { SiFacebook, SiInstagram, SiYoutube, SiTiktok } from "react-icons/si";
 import { useSiteConfig } from "@/hooks/useSiteConfig";
 import { useEffect, useRef, useState } from "react";
+import { ExpansionVote } from "@/components/layout/ExpansionVote";
 
 /* ─── Canvas waving flag ──────────────────────────────────────────────────
    Draws the flag image column-by-column with a sine-wave vertical offset
@@ -207,6 +208,9 @@ export function Footer() {
   const siteConfig = useSiteConfig();
   return (
     <>
+      {/* ── Globális bővítés szavazás ── */}
+      <ExpansionVote />
+
       {/* ── Testvérplatformok sáv ── */}
       <div className="bg-[#060e1c] border-t border-white/5">
         <div className="container mx-auto px-4 py-10">

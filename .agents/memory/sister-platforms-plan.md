@@ -88,6 +88,20 @@ Minden mester/munkás rekordhoz "eredeti ország" mező kell, ami az adott oldal
 - /srbija: "Mađarski majstor / Mađarski radnik"
 - stb. minden oldalon saját nyelvén
 
+## Moderálás — Visszautasítás okozók (MINDEN DOMAINEN: szakmester + fachmeister + mojmajstor)
+
+Elutasítás előtt pipálható okok jelennek meg:
+- Képek nem megfelelők
+- Szöveg nem megfelelő / hiányos
+- Telefonszám hibás vagy hiányzik
+- Egyéb (szabad szöveges megjegyzés)
+
+Az okokat el kell menteni a rekordhoz és el kell küldeni a hirdetőnek.
+
+## fachmeister.eu felépítése
+
+Ugyanolyan mint a mojmajstor.eu — azonos struktúra, ugyanolyan gazdag főoldal, ugyanolyan moderálási logika.
+
 ## Csomagok árazása
 
 Minden oldalon más — a legvégén állítjuk be.

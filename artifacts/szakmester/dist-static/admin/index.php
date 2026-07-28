@@ -399,6 +399,22 @@ function sendRejectionEmail(string $toEmail, string $posterName, string $jobTitl
     mail($toEmail, $subject, $html, $headers, "-f{$from}");
 }
 
+// ─── Elutasítási okok összerakása ────────────────────────────────────────────
+function buildRejectReasons(array $checks, string $freeText): string {
+    $labels = [
+        'kepek'      => '📷 Képek nem megfelelők vagy hiányoznak',
+        'szoveg'     => '📝 Szöveg nem megfelelő, hiányos vagy félrevezető',
+        'telefon'    => '📞 Telefonszám hibás vagy hiányzik',
+        'helyszin'   => '📍 Helyadatok hiányosak vagy helytelenek',
+        'szabalyzat' => '🚫 Szabályzatba ütköző tartalom',
+        'duplikat'   => '🔄 Duplikált regisztráció vagy hirdetés',
+    ];
+    $lines = [];
+    foreach ($checks as $k) { if (isset($labels[$k])) $lines[] = $labels[$k]; }
+    if ($freeText !== '') $lines[] = '✍️ Egyéb: ' . $freeText;
+    return implode("\n", $lines);
+}
+
 // ═══════════════════════════════════════════════════════════════════════════════
 // ROUTING
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -547,21 +563,18 @@ if ($tab === 'jobs') {
     }
 
     if ($action === 'reject' && $id && canDo('jobs')) {
-        $reason = trim($_POST['reason'] ?? '');
+        $checks = (array)($_POST['reject_reasons'] ?? []);
+        $free   = trim($_POST['reason'] ?? '');
+        $reason = buildRejectReasons($checks, $free) ?: 'Nem megfelelő tartalom';
         foreach ($jobs as &$j) {
             if ($j['id'] === $id) {
-                $j['approved']     = false;
-                $j['rejected']     = true;
-                $j['rejectReason'] = $reason ?: 'Nem megfelelő tartalom';
-                $j['rejectedAt']   = nowStr();
-                // Elutasítási email küldése a feladónak
+                $j['approved']        = false;
+                $j['rejected']        = true;
+                $j['rejectReason']    = $reason;
+                $j['rejectReasons']   = $checks;
+                $j['rejectedAt']      = nowStr();
                 if (!empty($j['email'])) {
-                    sendRejectionEmail(
-                        $j['email'],
-                        $j['posterName'] ?? 'Feladó',
-                        $j['title'] ?? 'Hirdetés',
-                        $reason
-                    );
+                    sendRejectionEmail($j['email'], $j['posterName'] ?? 'Feladó', $j['title'] ?? 'Hirdetés', $reason);
                 }
                 break;
             }
@@ -966,12 +979,26 @@ if ($tab === 'pending' && canDo('masters')) {
         $msg = 'Munkakereső adatai módosítva.'; $action = '';
     }
     if ($action === 'reject-mester' && $id) {
+        $checks = (array)($_POST['reject_reasons'] ?? []);
+        $free   = trim($_POST['reason'] ?? '');
+        $reason = buildRejectReasons($checks, $free);
         $pendings = readJson(PENDING_MESTER_FILE);
+        $found = null;
         foreach ($pendings as &$p) {
-            if ($p['id'] === $id) { $p['status'] = 'rejected'; $p['rejectedAt'] = nowStr(); break; }
+            if ($p['id'] === $id) {
+                $p['status']       = 'rejected';
+                $p['rejectedAt']   = nowStr();
+                $p['rejectReason'] = $reason;
+                $p['rejectReasons']= $checks;
+                $found = $p; break;
+            }
         }
         unset($p);
         writeJson(PENDING_MESTER_FILE, $pendings);
+        if ($found && !empty($found['email']) && $reason) {
+            $name = trim(($found['firstName']??'').' '.($found['lastName']??'')) ?: 'Kedves Mester';
+            sendRejectionEmail($found['email'], $name, 'Mester regisztráció — ' . h($found['categorySlug']??''), $reason);
+        }
         $msg = 'Mester regisztráció elutasítva.'; $action = '';
     }
     if ($action === 'save-mester-edit' && $_SERVER['REQUEST_METHOD'] === 'POST' && isAdmin()) {
@@ -1046,18 +1073,40 @@ if ($tab === 'pending' && canDo('masters')) {
         $action = '';
     }
     if ($action === 'reject-munkas' && $id) {
+        $checks = (array)($_POST['reject_reasons'] ?? []);
+        $free   = trim($_POST['reason'] ?? '');
+        $reason = buildRejectReasons($checks, $free);
         $pendings = readJson(PENDING_MUNKAS_FILE);
+        $found = null;
         foreach ($pendings as &$p) {
-            if ($p['id'] === $id) { $p['status'] = 'rejected'; $p['rejectedAt'] = nowStr(); break; }
+            if ($p['id'] === $id) {
+                $p['status']        = 'rejected';
+                $p['rejectedAt']    = nowStr();
+                $p['rejectReason']  = $reason;
+                $p['rejectReasons'] = $checks;
+                $found = $p; break;
+            }
         }
         unset($p);
         writeJson(PENDING_MUNKAS_FILE, $pendings);
+        if ($found && !empty($found['email']) && $reason) {
+            sendRejectionEmail($found['email'], $found['name'] ?? 'Kedves Munkakereső', 'Munkakereső regisztráció — ' . h($found['specialty']??''), $reason);
+        }
         $msg = 'Munkakereső elutasítva.'; $action = '';
     }
     if ($action === 'reject-megrendelo' && $id) {
+        $checks = (array)($_POST['reject_reasons'] ?? []);
+        $free   = trim($_POST['reason'] ?? '');
+        $reason = buildRejectReasons($checks, $free);
         $pendings = readJson(PENDING_MEGRENDELO_FILE);
         foreach ($pendings as &$p) {
-            if ($p['id'] === $id) { $p['status'] = 'rejected'; $p['rejectedAt'] = nowStr(); break; }
+            if ($p['id'] === $id) {
+                $p['status']        = 'rejected';
+                $p['rejectedAt']    = nowStr();
+                $p['rejectReason']  = $reason;
+                $p['rejectReasons'] = $checks;
+                break;
+            }
         }
         unset($p);
         writeJson(PENDING_MEGRENDELO_FILE, $pendings);
@@ -1501,7 +1550,7 @@ $editPW = ($action === 'edit-munkas' && $id) ? (current(array_filter($allPending
       <td>
         <div class="d-flex gap-1 flex-wrap">
           <a href="?tab=pending&action=approve-mester&id=<?= (int)$pm['id'] ?>" class="btn btn-success btn-sm fw-bold" onclick="return confirm('Jóváhagyod ezt a mestert?')">✅ Jóváhagyás</a>
-          <a href="?tab=pending&action=reject-mester&id=<?= (int)$pm['id'] ?>" class="btn btn-outline-danger btn-sm" onclick="return confirm('Elutasítod?')">❌ Elutasít</a>
+          <button type="button" class="btn btn-outline-danger btn-sm" onclick="openPendingReject('reject-mester', <?= (int)$pm['id'] ?>, <?= h(json_encode(trim(($pm['firstName']??'').' '.($pm['lastName']??'')))) ?>)">❌ Elutasít</button>
           <a href="?tab=pending&action=edit-mester&id=<?= (int)$pm['id'] ?>" class="btn btn-outline-primary btn-sm">✏️ Szerkeszt</a>
           <button type="button" class="btn btn-outline-success btn-sm" title="Weboldali előnézet" onclick="openMasterPreview(<?= h(json_encode([
             'id'=> $pm['id'], 'name'=> trim(($pm['firstName']??'').' '.($pm['lastName']??'')),
@@ -1558,7 +1607,7 @@ $editPW = ($action === 'edit-munkas' && $id) ? (current(array_filter($allPending
       <td>
         <div class="d-flex gap-1 flex-wrap">
           <a href="?tab=pending&action=approve-munkas&id=<?= (int)$pm['id'] ?>" class="btn btn-success btn-sm fw-bold" onclick="return confirm('Jóváhagyod?')">✅ Jóváhagyás</a>
-          <a href="?tab=pending&action=reject-munkas&id=<?= (int)$pm['id'] ?>" class="btn btn-outline-danger btn-sm" onclick="return confirm('Elutasítod?')">❌</a>
+          <button type="button" class="btn btn-outline-danger btn-sm" onclick="openPendingReject('reject-munkas', <?= (int)$pm['id'] ?>, <?= h(json_encode($pm['name']??'')) ?>)">❌</button>
           <a href="?tab=pending&action=edit-munkas&id=<?= (int)$pm['id'] ?>" class="btn btn-outline-primary btn-sm">✏️</a>
         </div>
       </td>
@@ -1587,7 +1636,7 @@ $editPW = ($action === 'edit-munkas' && $id) ? (current(array_filter($allPending
       <td><?= h($pm['city']??'-') ?>, <?= h($pm['county']??'-') ?></td>
       <td><small class="text-muted"><?= h(substr($pm['createdAt']??'',0,16)) ?></small></td>
       <td>
-        <a href="?tab=pending&action=reject-megrendelo&id=<?= (int)$pm['id'] ?>" class="btn btn-outline-danger btn-sm" onclick="return confirm('Elutasítod?')">❌ Töröl</a>
+        <button type="button" class="btn btn-outline-danger btn-sm" onclick="openPendingReject('reject-megrendelo', <?= (int)$pm['id'] ?>, <?= h(json_encode(trim(($pm['firstName']??'').' '.($pm['lastName']??'')))) ?>)">❌ Töröl</button>
       </td>
     </tr>
     <?php endforeach; ?>
@@ -1981,17 +2030,51 @@ elseif ($tab === 'jobs'):
   </div>
 </div>
 
-<!-- Elutasítás modal -->
+<!-- ═══ Elutasítás modal — munkabörze hirdetés ═══ -->
 <div class="approve-modal" id="rejectModal">
-  <div class="approve-box">
+  <div class="approve-box" style="max-width:500px">
     <h5 class="fw-black mb-1" style="color:#991b1b">❌ Hirdetés elutasítása</h5>
     <p class="text-muted small mb-3" id="rejectTitle"></p>
-    <form method="post" action="?tab=jobs&action=reject&filter=<?= h($filterView) ?>" id="rejectForm">
+    <form method="post" action="" id="rejectForm">
       <input type="hidden" name="job_id_hidden" id="rejectId">
-      <label class="form-label fw-bold">Elutasítás oka:</label>
-      <textarea name="reason" class="form-control mb-3" rows="3" placeholder="Nem megfelelő tartalom, hiányzó adatok stb."></textarea>
+      <p class="fw-bold mb-2" style="font-size:.85rem">Miért utasítod el? (pipálj ki egyet vagy többet)</p>
+      <div class="d-flex flex-column gap-2 mb-3 ps-1">
+        <label class="d-flex align-items-center gap-2"><input type="checkbox" name="reject_reasons[]" value="kepek" class="form-check-input mt-0"> 📷 Képek nem megfelelők vagy hiányoznak</label>
+        <label class="d-flex align-items-center gap-2"><input type="checkbox" name="reject_reasons[]" value="szoveg" class="form-check-input mt-0"> 📝 Szöveg nem megfelelő, hiányos vagy félrevezető</label>
+        <label class="d-flex align-items-center gap-2"><input type="checkbox" name="reject_reasons[]" value="telefon" class="form-check-input mt-0"> 📞 Telefonszám hibás vagy hiányzik</label>
+        <label class="d-flex align-items-center gap-2"><input type="checkbox" name="reject_reasons[]" value="helyszin" class="form-check-input mt-0"> 📍 Helyadatok hiányosak vagy helytelenek</label>
+        <label class="d-flex align-items-center gap-2"><input type="checkbox" name="reject_reasons[]" value="szabalyzat" class="form-check-input mt-0"> 🚫 Szabályzatba ütköző tartalom</label>
+        <label class="d-flex align-items-center gap-2"><input type="checkbox" name="reject_reasons[]" value="duplikat" class="form-check-input mt-0"> 🔄 Duplikált hirdetés</label>
+      </div>
+      <label class="form-label fw-bold" style="font-size:.85rem">✍️ Egyéb / kiegészítés (opcionális):</label>
+      <textarea name="reason" class="form-control mb-3" rows="2" placeholder="Szabad szöveges megjegyzés..."></textarea>
       <div class="d-flex gap-2">
-        <button type="submit" class="btn btn-danger px-4">❌ Elutasítás</button>
+        <button type="submit" class="btn btn-danger px-4">❌ Elutasítás küldése</button>
+        <button type="button" class="btn btn-outline-secondary px-4" onclick="closeModals()">Mégse</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ═══ Elutasítás modal — pending regisztrációk (mester / munkás / megrendelő) ═══ -->
+<div class="approve-modal" id="pendingRejectModal">
+  <div class="approve-box" style="max-width:500px">
+    <h5 class="fw-black mb-1" style="color:#991b1b">❌ Regisztráció elutasítása</h5>
+    <p class="text-muted small mb-3" id="pendingRejectName"></p>
+    <form method="post" action="" id="pendingRejectForm">
+      <p class="fw-bold mb-2" style="font-size:.85rem">Miért utasítod el? (pipálj ki egyet vagy többet)</p>
+      <div class="d-flex flex-column gap-2 mb-3 ps-1">
+        <label class="d-flex align-items-center gap-2"><input type="checkbox" name="reject_reasons[]" value="kepek" class="form-check-input mt-0"> 📷 Képek nem megfelelők vagy hiányoznak</label>
+        <label class="d-flex align-items-center gap-2"><input type="checkbox" name="reject_reasons[]" value="szoveg" class="form-check-input mt-0"> 📝 Szöveg nem megfelelő, hiányos vagy félrevezető</label>
+        <label class="d-flex align-items-center gap-2"><input type="checkbox" name="reject_reasons[]" value="telefon" class="form-check-input mt-0"> 📞 Telefonszám hibás vagy hiányzik</label>
+        <label class="d-flex align-items-center gap-2"><input type="checkbox" name="reject_reasons[]" value="helyszin" class="form-check-input mt-0"> 📍 Helyadatok hiányosak vagy helytelenek</label>
+        <label class="d-flex align-items-center gap-2"><input type="checkbox" name="reject_reasons[]" value="szabalyzat" class="form-check-input mt-0"> 🚫 Szabályzatba ütköző tartalom</label>
+        <label class="d-flex align-items-center gap-2"><input type="checkbox" name="reject_reasons[]" value="duplikat" class="form-check-input mt-0"> 🔄 Duplikált regisztráció</label>
+      </div>
+      <label class="form-label fw-bold" style="font-size:.85rem">✍️ Egyéb / kiegészítés (opcionális):</label>
+      <textarea name="reason" class="form-control mb-3" rows="2" placeholder="Szabad szöveges megjegyzés..."></textarea>
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-danger px-4">❌ Elutasítás küldése</button>
         <button type="button" class="btn btn-outline-secondary px-4" onclick="closeModals()">Mégse</button>
       </div>
     </form>
@@ -2933,10 +3016,21 @@ function openApprove(id, title) {
   document.getElementById('approveModal').classList.add('show');
 }
 function openReject(id, title) {
+  // reset checkboxes
+  document.querySelectorAll('#rejectModal input[type=checkbox]').forEach(c => c.checked = false);
+  document.querySelector('#rejectModal textarea').value = '';
   document.getElementById('rejectId').value = id;
   document.getElementById('rejectTitle').textContent = title;
   document.getElementById('rejectForm').action = '?tab=jobs&action=reject&id=' + id + '&filter=<?= h($filterView??'pending') ?>';
   document.getElementById('rejectModal').classList.add('show');
+}
+function openPendingReject(actionName, id, name) {
+  // reset checkboxes
+  document.querySelectorAll('#pendingRejectModal input[type=checkbox]').forEach(c => c.checked = false);
+  document.querySelector('#pendingRejectModal textarea').value = '';
+  document.getElementById('pendingRejectName').textContent = name;
+  document.getElementById('pendingRejectForm').action = '?tab=pending&action=' + actionName + '&id=' + id;
+  document.getElementById('pendingRejectModal').classList.add('show');
 }
 function closeModals() {
   document.querySelectorAll('.approve-modal').forEach(m => m.classList.remove('show'));
