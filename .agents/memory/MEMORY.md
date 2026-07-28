@@ -8,4 +8,5 @@
 - [Szakmester categories shared source](szakmester-categories.md) — all 74 categories in lib/categories.ts; all 5 pages import from there; seed script in scripts/src/seed-szakmester-categories.ts.
 - [Szakmester PHP-admin approval persistence](szakmester-approved-data.md) — PHP admin saves to admin-data/approved-masters.json (deployproof); FTP deploy merges via /php/approved-data.php?key=szak2024; data/ files are safe to overwrite.
 - [PRIMARY PROJECT: szakmester.hu](primary-project.md) — ez a projekt elsődleges célja a szakmester.hu; minden session elején fókuszálj a canvas szakmester.hu frame-jére (artifact:v3:artifacts/szakmester); a többi projekt (fagyi, palacsinta) másodlagos.
+- [Testvérplatformok terv](sister-platforms-plan.md) — fachmeister.eu (DE+AT) + mojmajstor.eu (6 délszláv alút); közös DB, premium kereszthatáros hirdetés, nincs auto-szinkron, minden jóváhagyás kell.
 - [Loopia .htaccess korlátok](loopia-htaccess-limits.md) — IfModule mod_deflate/expires/headers blokkok 500-t okoznak; Options -MultiViews tiltott; RewriteRule relatív path kell (index.php nem /index.php); csak alapvető RewriteEngine+Rules engedélyezett.
