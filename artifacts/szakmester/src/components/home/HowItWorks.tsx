@@ -51,10 +51,10 @@ const STEPS = [
     bg: "from-orange-500/10 to-amber-500/5",
     border: "border-orange-500/30",
     label: "MEGRENDELŐ",
-    title: "Gond van a házon? Írja le anonim!",
-    desc: "Adja meg a feladatot teljesen névtelenül — csak Viber vagy WhatsApp-on. Nincs regisztráció, nincs adatmegosztás. A személyes adatai titkosak maradnak.",
+    title: "Ingyenes hirdetés feladása egyszerű regisztráció után",
+    desc: "Adja fel a munkát percek alatt — ingyenesen. Egy rövid regisztráció után azonnal megjelenik a hirdetése, és a szakemberek ajánlatokat küldenek Önnek.",
     photoUrl: "https://images.unsplash.com/photo-1609234656388-0ff363383899?auto=format&fit=crop&w=700&q=85",
-    photoCaption: "Anonim hirdetés feladás — telefonon",
+    photoCaption: "Ingyenes hirdetés feladás — percek alatt",
     overlay: (
       <div className="absolute bottom-4 left-4 right-4 flex flex-col gap-2">
         <div className="bg-black/70 backdrop-blur-md border border-white/20 rounded-xl p-3 flex items-center gap-2">
