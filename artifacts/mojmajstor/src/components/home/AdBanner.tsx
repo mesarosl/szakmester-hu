@@ -14,17 +14,17 @@ interface AdBannerProps {
 /* ── Leaderboard: always internal promo ── */
 const LEADERBOARD_ADS = [
   {
-    label: "PRÉMIUM PARTNER",
-    headline: "Hirdessenek nálunk! Érje el napi 50.000+ szakmester-kereső látogatót.",
-    cta: "Ajánlatkérés",
-    link: "/reklamanyagok",
+    label: "PREMIUM PARTNER",
+    headline: "Oglašavajte kod nas! Dosegnite dnevno 50.000+ posjetitelja koji traže majstore.",
+    cta: "Zatraži ponudu",
+    link: "/reklamni-materijali",
     bg: "from-[#0f1f4a] to-[#1e3a8a]",
   },
   {
-    label: "AJÁNLOTT",
-    headline: "Regisztráljon mesterként INGYEN – prémium csomagtól 4.900 Ft/hó!",
-    cta: "Regisztráció",
-    link: "/hirdetes-feladasa",
+    label: "PREPORUČENO",
+    headline: "Registrirajte se kao majstor BESPLATNO – premium paket od 9,90 €/mj.!",
+    cta: "Registracija",
+    link: "/objavi-oglas",
     bg: "from-[#c2410c] to-[#f97316]",
   },
 ];
@@ -35,18 +35,18 @@ const ad = LEADERBOARD_ADS[0];
 const BillboardPromo = (
   <div className="w-full h-full bg-gradient-to-br from-[#0f1f4a] to-[#1e3a8a] rounded-2xl flex flex-col md:flex-row items-center gap-6 p-8 md:p-10 text-white">
     <div className="flex-1 text-center md:text-left">
-      <span className="text-xs font-black uppercase tracking-widest text-[#fbbf24]">Kiemelt hirdetési felület</span>
-      <h3 className="text-2xl md:text-3xl font-black mt-2">Az Ön vállalkozása ide kerülhetne!</h3>
-      <p className="text-blue-200 mt-2 text-sm">Napi 50.000+ látogató, célzott elérés, prémium pozíció.</p>
+      <span className="text-xs font-black uppercase tracking-widest text-[#fbbf24]">Istaknuta reklamna pozicija</span>
+      <h3 className="text-2xl md:text-3xl font-black mt-2">Vaš obrt mogao bi biti ovdje!</h3>
+      <p className="text-blue-200 mt-2 text-sm">Dnevno 50.000+ posjetitelja, ciljani doseg, premium pozicija.</p>
     </div>
     <div className="shrink-0 flex flex-col items-center gap-3">
       <div className="text-center">
-        <div className="text-3xl font-black text-[#fbbf24]">9.900 Ft</div>
-        <div className="text-blue-200 text-xs">/ hónaptól</div>
+        <div className="text-3xl font-black text-[#fbbf24]">9,90 €</div>
+        <div className="text-blue-200 text-xs">/ od mj.</div>
       </div>
-      <Link href="/reklamanyagok">
+      <Link href="/reklamni-materijali">
         <button className="bg-[#f97316] hover:bg-[#ea6c0a] text-white font-black px-8 py-3 rounded-xl transition-colors">
-          Érdekel! →
+          Zanima me! →
         </button>
       </Link>
     </div>
@@ -58,16 +58,16 @@ const SidebarPromo = (
   <div className="w-full h-full bg-gradient-to-b from-[#0f1f4a] to-[#1e3a8a] rounded-2xl flex flex-col items-center justify-center gap-4 p-5 text-white text-center">
     <div className="text-4xl">👷</div>
     <div>
-      <p className="text-xs font-black uppercase tracking-widest text-[#fbbf24]">Ön is szakmester?</p>
-      <p className="text-base font-black mt-1">Regisztráljon ingyen!</p>
-      <p className="text-blue-200 text-xs mt-1">Prémiumtól 4.900 Ft/hó</p>
+      <p className="text-xs font-black uppercase tracking-widest text-[#fbbf24]">I vi ste majstor?</p>
+      <p className="text-base font-black mt-1">Registrirajte se besplatno!</p>
+      <p className="text-blue-200 text-xs mt-1">Premium od 9,90 €/mj.</p>
     </div>
-    <Link href="/regisztracio/mester">
+    <Link href="/registracija/majstor">
       <button className="bg-[#f97316] hover:bg-[#ea6c0a] text-white font-black px-5 py-2 rounded-xl text-sm transition-colors">
-        Profil létrehozása →
+        Kreirajte profil →
       </button>
     </Link>
-    <p className="text-[10px] text-blue-300">✓ Ingyenes ✓ Privát ✓ Törölhető</p>
+    <p className="text-[10px] text-blue-300">✓ Besplatno ✓ Privatno ✓ Brisivo</p>
   </div>
 );
 

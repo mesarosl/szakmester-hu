@@ -3,7 +3,7 @@ import { Link } from "wouter";
 import { useSeo } from "@/hooks/useSeo";
 import { Check, ChevronRight, ChevronLeft, Shield, Eye, EyeOff, Briefcase, MapPin, Mail, Lock, Phone, ChevronDown } from "lucide-react";
 import { MUNKAS_CATEGORIES as CATEGORIES } from "@/lib/categories";
-import { searchSettlements } from "@/lib/hu-settlements";
+import { searchSettlements } from "@/lib/hr-settlements";
 
 /* ─────────────────────────────────────────── data ─── */
 
@@ -312,7 +312,7 @@ const TOTAL_STEPS = 4;
 
 export function MunkakersoRegisztracio() {
   useSeo({
-    title: "Munkakereső regisztráció | SZAKMESTER.hu",
+    title: "Munkakereső regisztráció | MOJMAJSTOR.eu",
     description: "Regisztrálj munkakeresőként — ingyenes, névtelen, egyszerű.",
   });
 

@@ -3,7 +3,7 @@ import { Link, useLocation } from "wouter";
 import { useSeo } from "@/hooks/useSeo";
 import { User, Building2, Phone, Mail, MapPin, Lock, ChevronRight, Check, CreditCard, FileText, ChevronDown, Star, Eye, Clock } from "lucide-react";
 import { MESTER_CATEGORY_GROUPS as CATEGORIES } from "@/lib/categories";
-import { searchSettlements } from "@/lib/hu-settlements";
+import { searchSettlements } from "@/lib/hr-settlements";
 
 const COUNTIES = [
   "Budapest","Baranya","Bács-Kiskun","Békés","Borsod-Abaúj-Zemplén",
@@ -133,7 +133,7 @@ function HogyMukodik() {
   const steps = [
     { num: 1, emoji: "📝", title: "Regisztrálsz", desc: "Megadsz céges adatokat (adószám, bankszámla) és legalább egy social média profilt — TikTok, Instagram, Facebook vagy YouTube.", time: "~5 perc", color: "bg-[#f97316]" },
     { num: 2, emoji: "🔍", title: "Csapatunk átnézi", desc: "Ellenőrizzük az adószámot, bankszámlát és a közösségi oldalakat — ez biztosítja a megbízhatóságot.", time: "24 óra", color: "bg-[#1e3a8a]" },
-    { num: 3, emoji: "🚀", title: "Profil él!", desc: "Megjelensz a SZAKMESTER.HU-n. Ügyfelek rátalálnak a keresőkben és közvetlenül felveszik veled a kapcsolatot.", time: "Azonnal", color: "bg-green-500" },
+    { num: 3, emoji: "🚀", title: "Profil él!", desc: "Megjelensz a MOJMAJSTOR.EU-n. Ügyfelek rátalálnak a keresőkben és közvetlenül felveszik veled a kapcsolatot.", time: "Azonnal", color: "bg-green-500" },
   ];
 
   return (
@@ -241,7 +241,7 @@ function HogyMukodik() {
 }
 
 export function MesterRegisztracio() {
-  useSeo({ title: "Mester regisztráció | SZAKMESTER.hu", description: "Regisztrálj mesterként a szakmester.hu oldalon és kerülj be az adatbázisba." });
+  useSeo({ title: "Mester regisztráció | MOJMAJSTOR.eu", description: "Regisztrálj mesterként a mojmajstor.eu oldalon és kerülj be az adatbázisba." });
 
   const [, navigate] = useLocation();
   const [step, setStep] = useState<Step>(1);

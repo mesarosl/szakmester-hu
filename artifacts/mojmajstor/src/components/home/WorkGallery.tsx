@@ -178,12 +178,12 @@ export function WorkGallery() {
               Referencia fotógaléria
             </h2>
             <p className="text-gray-500 mt-1.5 text-sm max-w-lg">
-              Valós munkák, valós szakemberektől — kerítésépítéstől a teljes lakásfelújításig
+              Stvarni radovi, od pravih majstora — od gradnje ograde do potpune renovacije stana
             </p>
           </div>
-          <Link href="/szakmesterek">
+          <Link href="/majstori">
             <button className="hidden md:flex items-center gap-1.5 border-2 border-[#1e3a8a] text-[#1e3a8a] hover:bg-[#1e3a8a] hover:text-white font-bold px-5 py-2.5 rounded-xl transition-colors text-sm">
-              Összes szakember <ChevronRight className="w-4 h-4" />
+              Svi majstori <ChevronRight className="w-4 h-4" />
             </button>
           </Link>
         </div>
@@ -213,9 +213,9 @@ export function WorkGallery() {
         </div>
 
         <div className="mt-10 text-center">
-          <Link href="/szakmesterek">
+          <Link href="/majstori">
             <button className="bg-[#0f1f4a] hover:bg-[#1e3a8a] text-white font-black px-10 py-3.5 rounded-xl transition-colors text-base shadow-lg">
-              Keresse a szakembert! →
+              Pronađite majstora! →
             </button>
           </Link>
         </div>

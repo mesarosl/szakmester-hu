@@ -7,51 +7,51 @@ import type { Master } from "@workspace/api-client-react";
 import { ShareButtons } from "./ShareButtons";
 
 const CATEGORY_STYLES: Record<string, { emoji: string; bg: string; color: string; gradient: string }> = {
-  "Villanyszerelő":    { emoji: "⚡", bg: "#fff7ed", color: "#c2410c", gradient: "linear-gradient(135deg,#f97316,#fb923c)" },
-  "Vízszerelő":        { emoji: "🚿", bg: "#eff6ff", color: "#1d4ed8", gradient: "linear-gradient(135deg,#0ea5e9,#38bdf8)" },
-  "Vízvezeték-szerelő":{ emoji: "🔧", bg: "#eff6ff", color: "#1d4ed8", gradient: "linear-gradient(135deg,#0ea5e9,#38bdf8)" },
-  "Festő-mázoló":      { emoji: "🖌️", bg: "#faf5ff", color: "#7e22ce", gradient: "linear-gradient(135deg,#8b5cf6,#a78bfa)" },
-  "Kőműves":           { emoji: "🧱", bg: "#f0fdf4", color: "#15803d", gradient: "linear-gradient(135deg,#16a34a,#22c55e)" },
-  "Ács-tetőfedő":      { emoji: "🪚", bg: "#fff7ed", color: "#b45309", gradient: "linear-gradient(135deg,#d97706,#fbbf24)" },
-  "Burkoló":           { emoji: "🪟", bg: "#f0f9ff", color: "#0369a1", gradient: "linear-gradient(135deg,#0284c7,#38bdf8)" },
-  "Asztalos":          { emoji: "🪵", bg: "#fdf4ff", color: "#7e22ce", gradient: "linear-gradient(135deg,#9333ea,#c084fc)" },
-  "Gáz-fűtésszerelő": { emoji: "🔥", bg: "#fff1f2", color: "#be123c", gradient: "linear-gradient(135deg,#dc2626,#f87171)" },
-  "Gipszkartonos":     { emoji: "🏗️", bg: "#f0fdf4", color: "#166534", gradient: "linear-gradient(135deg,#15803d,#4ade80)" },
-  "Kertész":           { emoji: "🌿", bg: "#f0fdf4", color: "#15803d", gradient: "linear-gradient(135deg,#16a34a,#86efac)" },
-  "Klímaszerelő":      { emoji: "❄️", bg: "#eff6ff", color: "#0369a1", gradient: "linear-gradient(135deg,#0284c7,#7dd3fc)" },
-  "Autószerelő":       { emoji: "🔧", bg: "#fef2f2", color: "#b91c1c", gradient: "linear-gradient(135deg,#dc2626,#f87171)" },
-  "Autófényező":       { emoji: "🎨", bg: "#fef2f2", color: "#b91c1c", gradient: "linear-gradient(135deg,#dc2626,#f87171)" },
-  "Karosszéria":       { emoji: "🚗", bg: "#fef2f2", color: "#b91c1c", gradient: "linear-gradient(135deg,#dc2626,#f87171)" },
-  "Gumiszerelő":       { emoji: "🛞", bg: "#f1f5f9", color: "#334155", gradient: "linear-gradient(135deg,#475569,#94a3b8)" },
-  "Lakatos":           { emoji: "🔩", bg: "#f1f5f9", color: "#334155", gradient: "linear-gradient(135deg,#475569,#94a3b8)" },
-  "Tetőfedő":          { emoji: "🏠", bg: "#fef9c3", color: "#a16207", gradient: "linear-gradient(135deg,#ca8a04,#fde047)" },
-  "Informatikus":      { emoji: "💻", bg: "#f0f9ff", color: "#0c4a6e", gradient: "linear-gradient(135deg,#0369a1,#38bdf8)" },
+  "Električar":             { emoji: "⚡", bg: "#fff7ed", color: "#c2410c", gradient: "linear-gradient(135deg,#f97316,#fb923c)" },
+  "Vodoinstalater":         { emoji: "🚿", bg: "#eff6ff", color: "#1d4ed8", gradient: "linear-gradient(135deg,#0ea5e9,#38bdf8)" },
+  "Vodovodna instalacija":  { emoji: "🔧", bg: "#eff6ff", color: "#1d4ed8", gradient: "linear-gradient(135deg,#0ea5e9,#38bdf8)" },
+  "Soboslikar-ličilac":     { emoji: "🖌️", bg: "#faf5ff", color: "#7e22ce", gradient: "linear-gradient(135deg,#8b5cf6,#a78bfa)" },
+  "Zidar":                  { emoji: "🧱", bg: "#f0fdf4", color: "#15803d", gradient: "linear-gradient(135deg,#16a34a,#22c55e)" },
+  "Tesar-krovopokrivač":    { emoji: "🪚", bg: "#fff7ed", color: "#b45309", gradient: "linear-gradient(135deg,#d97706,#fbbf24)" },
+  "Pločičar":               { emoji: "🪟", bg: "#f0f9ff", color: "#0369a1", gradient: "linear-gradient(135deg,#0284c7,#38bdf8)" },
+  "Stolar":                 { emoji: "🪵", bg: "#fdf4ff", color: "#7e22ce", gradient: "linear-gradient(135deg,#9333ea,#c084fc)" },
+  "Plinski-toplovodni instalater": { emoji: "🔥", bg: "#fff1f2", color: "#be123c", gradient: "linear-gradient(135deg,#dc2626,#f87171)" },
+  "Suhogradnja":            { emoji: "🏗️", bg: "#f0fdf4", color: "#166534", gradient: "linear-gradient(135deg,#15803d,#4ade80)" },
+  "Vrtlar":                 { emoji: "🌿", bg: "#f0fdf4", color: "#15803d", gradient: "linear-gradient(135deg,#16a34a,#86efac)" },
+  "Klima tehničar":         { emoji: "❄️", bg: "#eff6ff", color: "#0369a1", gradient: "linear-gradient(135deg,#0284c7,#7dd3fc)" },
+  "Automehaničar":          { emoji: "🔧", bg: "#fef2f2", color: "#b91c1c", gradient: "linear-gradient(135deg,#dc2626,#f87171)" },
+  "Autolakirer":            { emoji: "🎨", bg: "#fef2f2", color: "#b91c1c", gradient: "linear-gradient(135deg,#dc2626,#f87171)" },
+  "Karoserija":             { emoji: "🚗", bg: "#fef2f2", color: "#b91c1c", gradient: "linear-gradient(135deg,#dc2626,#f87171)" },
+  "Vulkanizer":             { emoji: "🛞", bg: "#f1f5f9", color: "#334155", gradient: "linear-gradient(135deg,#475569,#94a3b8)" },
+  "Bravar":                 { emoji: "🔩", bg: "#f1f5f9", color: "#334155", gradient: "linear-gradient(135deg,#475569,#94a3b8)" },
+  "Krovopokrivač":          { emoji: "🏠", bg: "#fef9c3", color: "#a16207", gradient: "linear-gradient(135deg,#ca8a04,#fde047)" },
+  "Informatičar":           { emoji: "💻", bg: "#f0f9ff", color: "#0c4a6e", gradient: "linear-gradient(135deg,#0369a1,#38bdf8)" },
 };
 
-/* Group icon mapping — which main group (Ház/Autó/Egyéb) does each category belong to */
+/* Group icon mapping — which main group (Kuća/Auto/Ostalo) does each category belong to */
 const GROUP_MAP: Record<string, { icon: string; label: string; color: string }> = {
-  // Ház & Lakás (house icon SVG rendered inline)
-  "Villanyszerelő":    { icon: "haz", label: "Ház & Lakás", color: "#1e3a8a" },
-  "Vízszerelő":        { icon: "haz", label: "Ház & Lakás", color: "#1e3a8a" },
-  "Vízvezeték-szerelő":{ icon: "haz", label: "Ház & Lakás", color: "#1e3a8a" },
-  "Festő-mázoló":      { icon: "haz", label: "Ház & Lakás", color: "#1e3a8a" },
-  "Kőműves":           { icon: "haz", label: "Ház & Lakás", color: "#1e3a8a" },
-  "Ács-tetőfedő":      { icon: "haz", label: "Ház & Lakás", color: "#1e3a8a" },
-  "Burkoló":           { icon: "haz", label: "Ház & Lakás", color: "#1e3a8a" },
-  "Asztalos":          { icon: "haz", label: "Ház & Lakás", color: "#1e3a8a" },
-  "Gáz-fűtésszerelő": { icon: "haz", label: "Ház & Lakás", color: "#1e3a8a" },
-  "Gipszkartonos":     { icon: "haz", label: "Ház & Lakás", color: "#1e3a8a" },
-  "Klímaszerelő":      { icon: "haz", label: "Ház & Lakás", color: "#1e3a8a" },
-  "Lakatos":           { icon: "haz", label: "Ház & Lakás", color: "#1e3a8a" },
-  "Tetőfedő":          { icon: "haz", label: "Ház & Lakás", color: "#1e3a8a" },
-  // Autó & Jármű
-  "Autószerelő":       { icon: "auto", label: "Autó & Jármű", color: "#b91c1c" },
-  "Autófényező":       { icon: "auto", label: "Autó & Jármű", color: "#b91c1c" },
-  "Karosszéria":       { icon: "auto", label: "Autó & Jármű", color: "#b91c1c" },
-  "Gumiszerelő":       { icon: "auto", label: "Autó & Jármű", color: "#b91c1c" },
-  // Egyéb
-  "Kertész":           { icon: "egyeb", label: "Egyéb", color: "#15803d" },
-  "Informatikus":      { icon: "egyeb", label: "Egyéb", color: "#15803d" },
+  // Kuća & Stan
+  "Električar":             { icon: "haz", label: "Kuća & Stan", color: "#1e3a8a" },
+  "Vodoinstalater":         { icon: "haz", label: "Kuća & Stan", color: "#1e3a8a" },
+  "Vodovodna instalacija":  { icon: "haz", label: "Kuća & Stan", color: "#1e3a8a" },
+  "Soboslikar-ličilac":     { icon: "haz", label: "Kuća & Stan", color: "#1e3a8a" },
+  "Zidar":                  { icon: "haz", label: "Kuća & Stan", color: "#1e3a8a" },
+  "Tesar-krovopokrivač":    { icon: "haz", label: "Kuća & Stan", color: "#1e3a8a" },
+  "Pločičar":               { icon: "haz", label: "Kuća & Stan", color: "#1e3a8a" },
+  "Stolar":                 { icon: "haz", label: "Kuća & Stan", color: "#1e3a8a" },
+  "Plinski-toplovodni instalater": { icon: "haz", label: "Kuća & Stan", color: "#1e3a8a" },
+  "Suhogradnja":            { icon: "haz", label: "Kuća & Stan", color: "#1e3a8a" },
+  "Klima tehničar":         { icon: "haz", label: "Kuća & Stan", color: "#1e3a8a" },
+  "Bravar":                 { icon: "haz", label: "Kuća & Stan", color: "#1e3a8a" },
+  "Krovopokrivač":          { icon: "haz", label: "Kuća & Stan", color: "#1e3a8a" },
+  // Auto & Vozila
+  "Automehaničar":          { icon: "auto", label: "Auto & Vozila", color: "#b91c1c" },
+  "Autolakirer":            { icon: "auto", label: "Auto & Vozila", color: "#b91c1c" },
+  "Karoserija":             { icon: "auto", label: "Auto & Vozila", color: "#b91c1c" },
+  "Vulkanizer":             { icon: "auto", label: "Auto & Vozila", color: "#b91c1c" },
+  // Ostalo
+  "Vrtlar":                 { icon: "egyeb", label: "Ostalo", color: "#15803d" },
+  "Informatičar":           { icon: "egyeb", label: "Ostalo", color: "#15803d" },
 };
 
 /* Renders the group icon (house / car / box) as a small SVG */
@@ -86,67 +86,67 @@ function GroupIcon({ group, size = 16 }: { group: string; size?: number }) {
 
 /* Category-specific reference photos from Unsplash */
 const REFERENCE_PHOTOS: Record<string, string[]> = {
-  "Villanyszerelő": [
+  "Električar": [
     "https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=600&q=80",
     "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=600&q=80",
     "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=80",
   ],
-  "Vízszerelő": [
+  "Vodoinstalater": [
     "https://images.unsplash.com/photo-1585771724684-38269d6639fd?auto=format&fit=crop&w=600&q=80",
     "https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&fit=crop&w=600&q=80",
     "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=600&q=80",
   ],
-  "Vízvezeték-szerelő": [
+  "Vodovodna instalacija": [
     "https://images.unsplash.com/photo-1585771724684-38269d6639fd?auto=format&fit=crop&w=600&q=80",
     "https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&fit=crop&w=600&q=80",
     "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=600&q=80",
   ],
-  "Festő-mázoló": [
+  "Soboslikar-ličilac": [
     "https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=600&q=80",
     "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=600&q=80",
     "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=600&q=80",
   ],
-  "Kőműves": [
+  "Zidar": [
     "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=80",
     "https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=600&q=80",
     "https://images.unsplash.com/photo-1590846406792-0adc7f938f1d?auto=format&fit=crop&w=600&q=80",
   ],
-  "Ács-tetőfedő": [
+  "Tesar-krovopokrivač": [
     "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=600&q=80",
     "https://images.unsplash.com/photo-1590846406792-0adc7f938f1d?auto=format&fit=crop&w=600&q=80",
     "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=80",
   ],
-  "Burkoló": [
+  "Pločičar": [
     "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=600&q=80",
     "https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=600&q=80",
     "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=600&q=80",
   ],
-  "Asztalos": [
+  "Stolar": [
     "https://images.unsplash.com/photo-1588854337221-4cf9fa96059c?auto=format&fit=crop&w=600&q=80",
     "https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=600&q=80",
     "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=80",
   ],
-  "Gáz-fűtésszerelő": [
+  "Plinski-toplovodni instalater": [
     "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=600&q=80",
     "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=600&q=80",
     "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=80",
   ],
-  "Gipszkartonos": [
+  "Suhogradnja": [
     "https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=600&q=80",
     "https://images.unsplash.com/photo-1590846406792-0adc7f938f1d?auto=format&fit=crop&w=600&q=80",
     "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=80",
   ],
-  "Kertész": [
+  "Vrtlar": [
     "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=600&q=80",
     "https://images.unsplash.com/photo-1585336261022-680e295ce3fe?auto=format&fit=crop&w=600&q=80",
     "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=600&q=80",
   ],
-  "Klímaszerelő": [
+  "Klima tehničar": [
     "https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=600&q=80",
     "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=600&q=80",
     "https://images.unsplash.com/photo-1590846406792-0adc7f938f1d?auto=format&fit=crop&w=600&q=80",
   ],
-  "Autószerelő": [
+  "Automehaničar": [
     "https://images.unsplash.com/photo-1632823471565-1ecdf5c6da12?auto=format&fit=crop&w=600&q=80",
     "https://images.unsplash.com/photo-1580274455191-1c62238fa333?auto=format&fit=crop&w=600&q=80",
     "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=600&q=80",
@@ -187,7 +187,7 @@ export function MasterDetail({ master, onClose }: { master: Master; onClose: () 
             <X className="w-5 h-5" />
           </button>
           <button onClick={onClose} className="absolute top-4 left-4 flex items-center gap-1.5 bg-black/30 hover:bg-black/50 text-white rounded-full px-3 py-1.5 text-sm font-semibold transition-all">
-            <ArrowLeft className="w-4 h-4" /> Vissza
+            <ArrowLeft className="w-4 h-4" /> Natrag
           </button>
           <div className="relative z-10 flex flex-col items-center gap-2">
             <div className="w-20 h-20 rounded-2xl flex items-center justify-center shadow-lg" style={{ background: "rgba(255,255,255,0.2)", border: "2px solid rgba(255,255,255,0.4)" }}>
@@ -195,7 +195,7 @@ export function MasterDetail({ master, onClose }: { master: Master; onClose: () 
             </div>
             <div className="flex items-center gap-2">
               <span className="bg-green-500 text-white text-[11px] font-black px-3 py-1 rounded-full flex items-center gap-1">
-                <CheckCircle className="w-3 h-3" /> Ellenőrzött mester
+                <CheckCircle className="w-3 h-3" /> Provjereni majstor
               </span>
               <span className="bg-white/20 text-white text-[11px] font-black px-3 py-1 rounded-full flex items-center gap-1">
                 <Star className="w-3 h-3 fill-current text-yellow-300" /> 4.9
@@ -210,20 +210,20 @@ export function MasterDetail({ master, onClose }: { master: Master; onClose: () 
             <div className="flex items-center gap-2 mb-2">
               {/* SZAK/MESTER badge */}
               <div className="inline-flex items-baseline bg-[#0f1f4a] rounded px-2 py-1">
-                <span className="text-[#f97316] font-black text-sm uppercase tracking-tight">SZAK</span>
-                <span className="text-white font-black text-[11px] uppercase tracking-tight">MESTER</span>
+                <span className="text-[#f97316] font-black text-sm uppercase tracking-tight">MOJ</span>
+                <span className="text-white font-black text-[11px] uppercase tracking-tight">MAJSTOR</span>
               </div>
               <span className="text-[11px] font-black px-3 py-1 rounded-full" style={{ background: cat.bg, color: cat.color }}>
                 {master.category}
               </span>
               <span className="text-xs text-gray-400 flex items-center gap-1 ml-auto">
-                <Eye className="w-3 h-3" /> {master.views.toLocaleString("hu-HU")}
+                <Eye className="w-3 h-3" /> {master.views.toLocaleString("hr-HR")}
               </span>
             </div>
-            <h2 className="text-2xl font-black text-[#0f1f4a] leading-tight">szakmester.hu</h2>
+            <h2 className="text-2xl font-black text-[#0f1f4a] leading-tight">mojmajstor.eu</h2>
             <div className="flex items-center gap-1 mt-1.5 text-gray-500 text-sm">
               <MapPin className="w-4 h-4 text-[#f97316] shrink-0" />
-              <span>{master.city}{(master as any).zipCode ? ` (${(master as any).zipCode})` : ""}, {master.county} megye</span>
+              <span>{master.city}{(master as any).zipCode ? ` (${(master as any).zipCode})` : ""}, {master.county}</span>
             </div>
           </div>
 
@@ -232,20 +232,20 @@ export function MasterDetail({ master, onClose }: { master: Master; onClose: () 
             <p className="text-[#0f1f4a] leading-relaxed text-sm font-medium italic">
               „{master.description}"
             </p>
-            <p className="text-[#f97316] font-black text-sm mt-2">— szakmester.hu</p>
+            <p className="text-[#f97316] font-black text-sm mt-2">— mojmajstor.eu</p>
           </div>
 
           {/* Reference photos */}
           <div>
             <h3 className="text-sm font-black text-gray-600 uppercase tracking-wider mb-3 flex items-center gap-2">
-              📸 Referencia munkák
+              📸 Referentni radovi
             </h3>
             <div className="grid grid-cols-3 gap-2">
               {photos.map((url, i) => (
                 <div key={i} className="aspect-square rounded-xl overflow-hidden bg-gray-100">
                   <img
                     src={url}
-                    alt={`Referencia ${i + 1}`}
+                    alt={`Referenca ${i + 1}`}
                     className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
                     loading="lazy"
                   />
@@ -256,7 +256,7 @@ export function MasterDetail({ master, onClose }: { master: Master; onClose: () 
 
           {/* Contact section */}
           <div className="rounded-2xl border-2 p-5 space-y-3" style={{ borderColor: cat.color + "40", background: cat.bg }}>
-            <h3 className="font-black text-base" style={{ color: cat.color }}>📞 Közvetlen elérhetőség</h3>
+            <h3 className="font-black text-base" style={{ color: cat.color }}>📞 Direktan kontakt</h3>
             {master.phone && (
             <a
               href={`tel:${master.phone.replace(/\s/g, '')}`}
@@ -330,7 +330,7 @@ export function MasterDetail({ master, onClose }: { master: Master; onClose: () 
                 <Globe className="w-4 h-4 text-white" />
               </div>
               <div>
-                <div className="text-[10px] text-gray-400 font-semibold uppercase tracking-wide">Weboldal</div>
+                <div className="text-[10px] text-gray-400 font-semibold uppercase tracking-wide">Web stranica</div>
                 <div className="font-black text-gray-800 group-hover:text-[#f97316] transition-colors">{(master as any).website}</div>
               </div>
               <ChevronRight className="w-4 h-4 text-gray-300 ml-auto" />
@@ -341,7 +341,7 @@ export function MasterDetail({ master, onClose }: { master: Master; onClose: () 
           {/* Social + YouTube */}
           {(master.facebook || master.instagram || master.youtube || master.tiktok) && (
           <div>
-            <h3 className="text-sm font-black text-gray-500 uppercase tracking-wider mb-3">Közösségi média & Videók</h3>
+            <h3 className="text-sm font-black text-gray-500 uppercase tracking-wider mb-3">Društvene mreže & Video</h3>
             <div className="grid grid-cols-2 gap-2">
               {master.facebook && (
               <a href={master.facebook} target="_blank" rel="noopener noreferrer"
@@ -374,28 +374,28 @@ export function MasterDetail({ master, onClose }: { master: Master; onClose: () 
 
           {/* Share buttons */}
           <ShareButtons
-            title={`${master.category} – szakmester.hu`}
-            text={`${master.description.slice(0, 120)}... | ${master.city}, ${master.county} megye`}
-            phone={"+36306547123"}
-            url={`https://szakmester.hu/#/szakmesterek/${master.id}`}
+            title={`${master.category} – mojmajstor.eu`}
+            text={`${master.description.slice(0, 120)}... | ${master.city}, ${master.county}`}
+            phone={"+38512345678"}
+            url={`https://www.mojmajstor.eu/#/majstori/${master.id}`}
           />
 
           {/* CTA */}
           <div className="rounded-2xl p-5 text-white text-center" style={{ background: "linear-gradient(135deg,#0f1f4a,#1e3a8a)" }}>
-            <p className="font-black text-base mb-1">Megtalálta a megfelelő szakembert?</p>
-            <p className="text-blue-200 text-sm mb-3">Hívja fel azonnal vagy regisztráljon mesterként!</p>
+            <p className="font-black text-base mb-1">Pronašli ste odgovarajućeg majstora?</p>
+            <p className="text-blue-200 text-sm mb-3">Nazovite odmah ili se registrirajte kao majstor!</p>
             <div className="flex gap-3 justify-center">
               <a
-                href="tel:+36306547123"
+                href="tel:+38512345678"
                 className="inline-block bg-[#f97316] hover:bg-[#ea6c0a] text-white font-black px-6 py-2.5 rounded-xl text-sm transition-all shadow-lg"
               >
-                📞 Hívás most →
+                📞 Pozovi sada →
               </a>
               <a
-                href="/szakmester/munkaborze"
+                href="/burza-rada"
                 className="inline-block bg-white/10 hover:bg-white/20 border border-white/30 text-white font-bold px-6 py-2.5 rounded-xl text-sm transition-all"
               >
-                Hirdetés feladása →
+                Objavi oglas →
               </a>
             </div>
           </div>
@@ -425,10 +425,10 @@ function getHighlightStyle(master: Master): React.CSSProperties {
 
 function HighlightBadge({ master }: { master: Master }) {
   const hc = (master as any).highlightColor as string | null | undefined;
-  if (hc === "orange") return <span className="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-orange-100 text-orange-600 uppercase tracking-wide">⭐ Kiemelt</span>;
-  if (hc === "blue") return <span className="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-blue-100 text-blue-700 uppercase tracking-wide">💎 Prémium</span>;
+  if (hc === "orange") return <span className="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-orange-100 text-orange-600 uppercase tracking-wide">⭐ Istaknuto</span>;
+  if (hc === "blue") return <span className="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-blue-100 text-blue-700 uppercase tracking-wide">💎 Premium</span>;
   const dailyViews = (master as any).dailyViews as number ?? 0;
-  if (!hc && dailyViews >= DAILY_VIEW_THRESHOLD) return <span className="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-yellow-100 text-yellow-700 uppercase tracking-wide">🔥 Népszerű</span>;
+  if (!hc && dailyViews >= DAILY_VIEW_THRESHOLD) return <span className="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-yellow-100 text-yellow-700 uppercase tracking-wide">🔥 Popularno</span>;
   return null;
 }
 
@@ -471,10 +471,10 @@ export function MasterCard({ master, onClick }: { master: Master; onClick?: () =
 
           <div className="flex-1 min-w-0">
             <div className="inline-flex items-baseline gap-0 bg-[#0f1f4a] rounded px-1.5 py-0.5 mb-1">
-              <span className="text-[#f97316] font-black text-[10px] uppercase tracking-tight">SZAK</span>
-              <span className="text-white font-black text-[8px] uppercase tracking-tight">MESTER</span>
+              <span className="text-[#f97316] font-black text-[10px] uppercase tracking-tight">MOJ</span>
+              <span className="text-white font-black text-[8px] uppercase tracking-tight">MAJSTOR</span>
             </div>
-            <div className="font-black text-sm text-[#0f1f4a]">szakmester.hu</div>
+            <div className="font-black text-sm text-[#0f1f4a]">mojmajstor.eu</div>
             <div className="flex items-center gap-1 text-xs text-gray-500 mt-0.5">
               <MapPin className="w-3 h-3 text-[#f97316] shrink-0" />
               <span className="font-semibold truncate">{master.city}, {master.county}</span>
@@ -494,23 +494,23 @@ export function MasterCard({ master, onClick }: { master: Master; onClick?: () =
 
         {/* Contact info always visible */}
         <div className="flex flex-col gap-1 text-xs">
-          <a href="tel:+36306547123" className="flex items-center gap-1.5 text-[#f97316] font-bold hover:underline" onClick={(e) => e.stopPropagation()}>
-            <Phone className="w-3 h-3" /> +36 30 654 7123
+          <a href="tel:+38512345678" className="flex items-center gap-1.5 text-[#f97316] font-bold hover:underline" onClick={(e) => e.stopPropagation()}>
+            <Phone className="w-3 h-3" /> +385 1 234 5678
           </a>
-          <a href="mailto:info@szakmester.hu" className="flex items-center gap-1.5 text-[#1e3a8a] font-semibold hover:underline" onClick={(e) => e.stopPropagation()}>
-            <Mail className="w-3 h-3" /> info@szakmester.hu
+          <a href="mailto:info@mojmajstor.eu" className="flex items-center gap-1.5 text-[#1e3a8a] font-semibold hover:underline" onClick={(e) => e.stopPropagation()}>
+            <Mail className="w-3 h-3" /> info@mojmajstor.eu
           </a>
-          <a href="https://www.szakmester.hu" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-gray-400 hover:text-[#f97316] font-semibold hover:underline" onClick={(e) => e.stopPropagation()}>
-            <Globe className="w-3 h-3" /> www.szakmester.hu
+          <a href="https://www.mojmajstor.eu" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-gray-400 hover:text-[#f97316] font-semibold hover:underline" onClick={(e) => e.stopPropagation()}>
+            <Globe className="w-3 h-3" /> www.mojmajstor.eu
           </a>
         </div>
 
         {/* Meta row */}
         <div className="flex items-center gap-2 text-[11px] text-gray-400">
-          <span className="flex items-center gap-1"><Eye className="w-3 h-3" /> {master.views.toLocaleString("hu-HU")}</span>
+          <span className="flex items-center gap-1"><Eye className="w-3 h-3" /> {master.views.toLocaleString("hr-HR")}</span>
           <span className="flex items-center gap-1"><Star className="w-3 h-3 fill-amber-400 text-amber-400" /> 4.9</span>
           <HighlightBadge master={master} />
-          <span className="ml-auto text-green-600 font-bold text-[10px] bg-green-50 px-2 py-0.5 rounded-full">✓ Aktív</span>
+          <span className="ml-auto text-green-600 font-bold text-[10px] bg-green-50 px-2 py-0.5 rounded-full">✓ Aktivan</span>
         </div>
       </div>
 
@@ -522,7 +522,7 @@ export function MasterCard({ master, onClick }: { master: Master; onClick?: () =
           onClick={() => setShowContact(!showContact)}
         >
           <Phone className="w-3.5 h-3.5" />
-          Kapcsolat
+          Kontakt
         </button>
         <button
           className="flex-1 flex items-center justify-center gap-1 h-9 rounded-xl font-bold text-xs text-white transition-all hover:brightness-110 shadow-sm"

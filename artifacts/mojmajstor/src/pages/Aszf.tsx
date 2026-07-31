@@ -39,9 +39,9 @@ export function Aszf() {
             <div className="bg-gray-50 rounded-xl p-5 space-y-2 text-sm">
               <p><strong>Cégnév:</strong> Szakmester.hu</p>
               <p><strong>Székhely:</strong> 1111 Budapest, Szakmester utca 1.</p>
-              <p><strong>Telefonszám:</strong> +36 30 654 7123</p>
-              <p><strong>E-mail:</strong> info@szakmester.hu</p>
-              <p><strong>Weboldal:</strong> www.szakmester.hu</p>
+              <p><strong>Telefonszám:</strong> +385 1 234 5678</p>
+              <p><strong>E-mail:</strong> info@mojmajstor.eu</p>
+              <p><strong>Weboldal:</strong> www.mojmajstor.eu</p>
             </div>
           </section>
 
@@ -99,7 +99,7 @@ export function Aszf() {
           <section>
             <h2 className="text-xl font-black text-[#0f1f4a] mb-4 pb-2 border-b border-gray-100">9. Módosítás és felmondás</h2>
             <p className="mb-3">A Szolgáltató fenntartja a jogot jelen ÁSZF módosítására. A módosításokról a regisztrált felhasználókat e-mailben értesíti. A módosított ÁSZF elfogadásának minősül a platform további használata.</p>
-            <p>A Felhasználó bármikor törölheti fiókját az info@szakmester.hu e-mail címre küldött kérelemmel.</p>
+            <p>A Felhasználó bármikor törölheti fiókját az info@mojmajstor.eu e-mail címre küldött kérelemmel.</p>
           </section>
 
           <section>
@@ -109,7 +109,7 @@ export function Aszf() {
 
           <div className="bg-orange-50 border border-orange-100 rounded-xl p-5 text-sm text-gray-600">
             <p><strong>Hatálybalépés:</strong> 2024. január 1.</p>
-            <p className="mt-1"><strong>Kérdés?</strong> Írjon nekünk: <a href="mailto:info@szakmester.hu" className="text-[#f97316] font-semibold hover:underline">info@szakmester.hu</a> | <a href="tel:+36306547123" className="text-[#f97316] font-semibold hover:underline">+36 30 654 7123</a></p>
+            <p className="mt-1"><strong>Kérdés?</strong> Írjon nekünk: <a href="mailto:info@mojmajstor.eu" className="text-[#f97316] font-semibold hover:underline">info@mojmajstor.eu</a> | <a href="tel:+38512345678" className="text-[#f97316] font-semibold hover:underline">+385 1 234 5678</a></p>
           </div>
         </div>
       </div>

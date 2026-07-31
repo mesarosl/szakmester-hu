@@ -5,18 +5,18 @@ import { Button } from "@/components/ui/button";
 
 const ADS = [
   {
-    title: "Hirdessenek nálunk!",
-    body: "Érje el Magyarország 50.000+ szakemberét és háztulajdonosát. Prémium banner pozíciók elérhetők!",
-    cta: "Érdekel a hirdetés",
+    title: "Oglašavajte kod nas!",
+    body: "Dosegnite 50.000+ majstora i vlasnika kuća. Premium banner pozicije dostupne!",
+    cta: "Zanima me oglas",
     color: "from-[#1e3a8a] to-[#1e40af]",
-    link: "/reklamanyagok",
+    link: "/reklamni-materijali",
   },
   {
-    title: "Regisztráljon mesterként!",
-    body: "Ingyenes profil, korlátlan ajánlat. Lépjen be Magyarország legnagyobb szakember adatbázisába.",
-    cta: "Regisztrálok ingyen",
+    title: "Registrirajte se kao majstor!",
+    body: "Besplatni profil, neograničene ponude. Uđite u #1 bazu majstora na Balkanu.",
+    cta: "Registriram se besplatno",
     color: "from-[#c2410c] to-[#f97316]",
-    link: "/regisztracio/mester",
+    link: "/registracija/majstor",
   },
 ];
 
@@ -99,7 +99,7 @@ export function FloatingAd() {
       </div>
 
       <div className="bg-white px-5 py-2 text-xs text-gray-400 flex justify-between items-center">
-        <span>szakmester.hu hirdetés</span>
+        <span>mojmajstor.eu hirdetés</span>
         <button
           onClick={() => { setVisible(false); setDismissed(true); }}
           className="text-gray-400 hover:text-gray-600 underline"

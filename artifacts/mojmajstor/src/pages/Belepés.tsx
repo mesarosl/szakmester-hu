@@ -90,7 +90,7 @@ const TYPES = [
 ];
 
 export function Belepés() {
-  useSeo({ title: "Belépés | SZAKMESTER.hu", description: "Lépj be a szakmester.hu fiókodba." });
+  useSeo({ title: "Belépés | MOJMAJSTOR.eu", description: "Lépj be a mojmajstor.eu fiókodba." });
 
   const [, navigate] = useLocation();
   const [selectedKey, setSelectedKey] = useState<UserType>(null);

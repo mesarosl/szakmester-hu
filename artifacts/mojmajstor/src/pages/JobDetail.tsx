@@ -46,7 +46,7 @@ export function JobDetail() {
   const { data: job, isLoading } = useGetJob(id, { query: { enabled: !!id } });
 
   /* ── Dinamikus SEO ── */
-  const seoTitle    = job ? `${job.title} | ${job.category} munkahirdetés – ${job.city} | SZAKMESTER.HU` : "Munkahirdetés | SZAKMESTER.HU";
+  const seoTitle    = job ? `${job.title} | ${job.category} oglas za posao – ${job.city} | MOJMAJSTOR.EU` : "Munkahirdetés | MOJMAJSTOR.EU";
   const seoDesc     = job ? getJobDescription(job.title, job.category, job.city, job.county, job.description) : "";
   const seoKeywords = job ? getCategoryKeywords(job.category, job.city, job.county) : "";
   const seoImage    = job?.images?.[0] ?? undefined;
@@ -65,11 +65,11 @@ export function JobDetail() {
       "description": job.description,
       "datePosted": job.createdAt ? new Date(job.createdAt).toISOString().split("T")[0] : new Date().toISOString().split("T")[0],
       "validThrough": job.deadline ? new Date(job.deadline).toISOString().split("T")[0] : undefined,
-      "hiringOrganization": { "@type": "Organization", "name": job.posterName ?? "Magánszemély", "sameAs": "https://www.szakmester.hu" },
+      "hiringOrganization": { "@type": "Organization", "name": job.posterName ?? "Magánszemély", "sameAs": "https://www.mojmajstor.eu" },
       "jobLocation": { "@type": "Place", "address": { "@type": "PostalAddress", "addressLocality": job.city, "addressRegion": job.county ?? "", "addressCountry": "HU" } },
       "occupationalCategory": job.category,
       "employmentType": "CONTRACT",
-      "url": `https://www.szakmester.hu/munkaborze/${job.id}`,
+      "url": `https://www.mojmajstor.eu/munkaborze/${job.id}`,
     } : undefined,
   });
 
@@ -102,7 +102,7 @@ export function JobDetail() {
             </div>
             <div className="flex items-center gap-2 text-[#febb02]">
               <Clock className="w-5 h-5" aria-hidden />
-              <span>Határidő: {new Date(job.deadline).toLocaleDateString("hu-HU")}</span>
+              <span>Határidő: {new Date(job.deadline).toLocaleDateString("hr-HR")}</span>
             </div>
             <LikeButton targetType="job" targetId={job.id} size="sm" className="border-white/30 text-white hover:bg-white/10" />
           </div>
@@ -135,7 +135,7 @@ export function JobDetail() {
                         <img
                           src={img}
                           alt={getImageAlt("job", `${job.title} – ${idx + 1}. kép`, job.category, job.city)}
-                          title={`${job.category} munka fotó – ${job.city} | Szakmester.hu`}
+                          title={`${job.category} munka fotó – ${job.city} | MojMajstor.eu`}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform"
                           loading="lazy"
                           onError={e => { (e.target as HTMLImageElement).parentElement!.style.display = "none"; }}
@@ -250,11 +250,11 @@ export function JobDetail() {
                 <div className="mt-6 pt-5 border-t space-y-3">
                   <div className="flex items-center gap-2 text-xs text-muted-foreground">
                     <Calendar className="w-4 h-4" />
-                    <span>Kezdés: {new Date(job.startDate).toLocaleDateString("hu-HU")}</span>
+                    <span>Kezdés: {new Date(job.startDate).toLocaleDateString("hr-HR")}</span>
                   </div>
                   <div className="flex items-center gap-2 text-xs text-muted-foreground">
                     <Clock className="w-4 h-4" />
-                    <span>Határidő: {new Date(job.deadline).toLocaleDateString("hu-HU")}</span>
+                    <span>Határidő: {new Date(job.deadline).toLocaleDateString("hr-HR")}</span>
                   </div>
                   <Button className="w-full h-12 text-lg font-bold mt-2">Jelentkezem a munkára</Button>
                 </div>
@@ -263,8 +263,8 @@ export function JobDetail() {
               {/* SEO blokk */}
               <div className="mt-4 p-4 bg-gray-50 rounded-xl border text-xs text-gray-500">
                 <p>📍 <strong>{job.category}</strong> keresett – <strong>{job.city}</strong>{job.county ? `, ${job.county} megye` : ""}</p>
-                <p className="mt-1">⏰ Határidő: {new Date(job.deadline).toLocaleDateString("hu-HU")}</p>
-                <p className="mt-1">🔗 Forrás: <strong>Szakmester.hu Munkabörze</strong></p>
+                <p className="mt-1">⏰ Határidő: {new Date(job.deadline).toLocaleDateString("hr-HR")}</p>
+                <p className="mt-1">🔗 Forrás: <strong>MojMajstor.eu Munkabörze</strong></p>
               </div>
             </div>
 

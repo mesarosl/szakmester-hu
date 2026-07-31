@@ -121,7 +121,7 @@ export function Szabalyzat() {
 
           <section>
             <h2 className="text-xl font-black text-[#0f1f4a] mb-4 pb-2 border-b border-gray-100">7. Szabálysértések bejelentése és következményei</h2>
-            <p className="mb-3">Ha szabálysértést észlel, kérjük, jelezze nekünk az <a href="mailto:info@szakmester.hu" className="text-[#f97316] font-semibold hover:underline">info@szakmester.hu</a> e-mail címen.</p>
+            <p className="mb-3">Ha szabálysértést észlel, kérjük, jelezze nekünk az <a href="mailto:info@mojmajstor.eu" className="text-[#f97316] font-semibold hover:underline">info@mojmajstor.eu</a> e-mail címen.</p>
             <p className="mb-3">A szabálysértések következményei súlyosságtól függően:</p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm text-center">
               {[
@@ -140,7 +140,7 @@ export function Szabalyzat() {
           </section>
 
           <div className="bg-orange-50 border border-orange-100 rounded-xl p-5 text-sm text-gray-600">
-            <p><strong>Hatálybalépés:</strong> 2024. január 1. | <strong>Kérdés, panasz:</strong> <a href="mailto:info@szakmester.hu" className="text-[#f97316] font-semibold hover:underline">info@szakmester.hu</a> | <a href="tel:+36306547123" className="text-[#f97316] font-semibold hover:underline">+36 30 654 7123</a></p>
+            <p><strong>Hatálybalépés:</strong> 2024. január 1. | <strong>Kérdés, panasz:</strong> <a href="mailto:info@mojmajstor.eu" className="text-[#f97316] font-semibold hover:underline">info@mojmajstor.eu</a> | <a href="tel:+38512345678" className="text-[#f97316] font-semibold hover:underline">+385 1 234 5678</a></p>
           </div>
         </div>
       </div>

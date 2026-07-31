@@ -121,7 +121,7 @@ export function CookieKezeles() {
 
           <section>
             <h2 className="text-xl font-black text-[#0f1f4a] mb-4 pb-2 border-b border-gray-100">3. Hozzájárulás visszavonása</h2>
-            <p>Az analitikai és marketing sütikhez adott hozzájárulását bármikor visszavonhatja az oldalon megjelenő cookie beállítások panelen, vagy e-mailben a <a href="mailto:info@szakmester.hu" className="text-[#f97316] font-semibold hover:underline">info@szakmester.hu</a> címen.</p>
+            <p>Az analitikai és marketing sütikhez adott hozzájárulását bármikor visszavonhatja az oldalon megjelenő cookie beállítások panelen, vagy e-mailben a <a href="mailto:info@mojmajstor.eu" className="text-[#f97316] font-semibold hover:underline">info@mojmajstor.eu</a> címen.</p>
           </section>
 
           <section>
@@ -135,7 +135,7 @@ export function CookieKezeles() {
           </section>
 
           <div className="bg-orange-50 border border-orange-100 rounded-xl p-5 text-sm text-gray-600">
-            <p><strong>Utolsó frissítés:</strong> 2024. január 1. | <strong>Kérdés?</strong> <a href="mailto:info@szakmester.hu" className="text-[#f97316] font-semibold hover:underline">info@szakmester.hu</a> | <a href="tel:+36306547123" className="text-[#f97316] font-semibold hover:underline">+36 30 654 7123</a></p>
+            <p><strong>Utolsó frissítés:</strong> 2024. január 1. | <strong>Kérdés?</strong> <a href="mailto:info@mojmajstor.eu" className="text-[#f97316] font-semibold hover:underline">info@mojmajstor.eu</a> | <a href="tel:+38512345678" className="text-[#f97316] font-semibold hover:underline">+385 1 234 5678</a></p>
           </div>
         </div>
       </div>

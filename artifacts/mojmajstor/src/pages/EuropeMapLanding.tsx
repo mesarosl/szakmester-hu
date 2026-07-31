@@ -153,7 +153,7 @@ function CountryCard({ country, onClick }: { country: PlatformCountry; onClick: 
 
 // ── Sister platforms footer section ──────────────────────────────────────────
 const SISTER_PLATFORMS = [
-  { flag: "🇭🇺", name: "szakmester.hu", url: "https://www.szakmester.hu", active: true },
+  { flag: "🇭🇺", name: "mojmajstor.eu", url: "https://www.mojmajstor.eu", active: true },
   { flag: "🇩🇪🇦🇹", name: "fachmeister.eu", url: "https://www.fachmeister.eu", active: false },
   { flag: "🇳🇱", name: "werkbijons.eu", url: "https://www.werkbijons.eu", active: false },
 ];
@@ -240,13 +240,13 @@ export default function EuropeMapLanding() {
               Europski portal za majstore
             </span>
             <a
-              href="https://www.szakmester.hu"
+              href="https://www.mojmajstor.eu"
               target="_blank"
               rel="noopener noreferrer"
               className="bg-orange-500 hover:bg-orange-400 text-white text-sm font-bold px-4 py-2 rounded-xl transition-colors flex items-center gap-1.5"
               data-testid="nav-cta"
             >
-              🇭🇺 szakmester.hu
+              🇭🇺 mojmajstor.eu
             </a>
           </div>
         </div>
@@ -389,7 +389,7 @@ export default function EuropeMapLanding() {
           </div>
 
           <motion.a
-            href="https://www.szakmester.hu"
+            href="https://www.mojmajstor.eu"
             target="_blank"
             rel="noopener noreferrer"
             whileHover={{ scale: 1.02 }}
@@ -418,7 +418,7 @@ export default function EuropeMapLanding() {
               ))}
             </div>
             <div className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-400 text-white font-bold px-8 py-3 rounded-xl text-lg transition-colors">
-              Posjeti szakmester.hu <ExternalLink className="w-5 h-5" />
+              Posjeti mojmajstor.eu <ExternalLink className="w-5 h-5" />
             </div>
           </motion.a>
         </div>

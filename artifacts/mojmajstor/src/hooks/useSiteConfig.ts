@@ -25,11 +25,11 @@ export interface SiteConfig {
 }
 
 const DEFAULT_CONFIG: SiteConfig = {
-  phone: "+36 30 654 7123",
-  phoneHref: "tel:+36306547123",
-  email: "info@szakmester.hu",
-  insuranceEmail: "info@szakmester.hu",
-  address: "1111 Budapest, Szakmester utca 1.",
+  phone: "+385 91 234 5678",
+  phoneHref: "tel:+385912345678",
+  email: "info@mojmajstor.eu",
+  insuranceEmail: "info@mojmajstor.eu",
+  address: "Hrvatska",
   facebook: "",
   instagram: "",
   tiktok: "",
@@ -37,32 +37,32 @@ const DEFAULT_CONFIG: SiteConfig = {
   sliders: [
     {
       image: "hero-1.png",
-      title: "Magyarország szakember keresője",
-      subtitle: "Villanyszerelőtől a kőművestig – minden szakma egy helyen, 24 órán belül!",
-      badge: "74+ szakma kategória",
-      cta: "Szakembert keresek",
-      ctaLink: "/szakmesterek",
-      ctaSecondary: "Hirdetést feladok",
-      ctaSecondaryLink: "/hirdetes-feladasa",
+      title: "Pronađite majstora u vašem kraju",
+      subtitle: "Od električara do zidara – svi zanati na jednom mjestu, odgovor u 24 sata!",
+      badge: "74+ kategorija zanata",
+      cta: "Tražim majstora",
+      ctaLink: "/majstori",
+      ctaSecondary: "Objavi oglas",
+      ctaSecondaryLink: "/objavi-oglas",
     },
     {
       image: "hero-2.png",
-      title: "Adj fel munkát – kapj ajánlatokat!",
-      subtitle: "A Munkabörze segítségével a szakemberek megtalálják az Ön projektjét.",
-      badge: "Ingyenes regisztráció",
-      cta: "Munkát adok fel",
-      ctaLink: "/munkaborze",
-      ctaSecondary: "Megnézem a hirdetéseket",
-      ctaSecondaryLink: "/munkaborze",
+      title: "Objavi posao – dobij ponude!",
+      subtitle: "Burza rada pomaže majstorima da pronađu vaš projekt.",
+      badge: "Besplatna registracija",
+      cta: "Objavljujem posao",
+      ctaLink: "/burza-rada",
+      ctaSecondary: "Pogledaj oglase",
+      ctaSecondaryLink: "/burza-rada",
     },
     {
       image: "hero-3.png",
-      title: "Legyen Ön is látható szakmesterként!",
-      subtitle: "Regisztráljon mesternek és érje el a potenciális megbízókat Magyarország-szerte.",
-      badge: "Prémium megjelenés",
-      cta: "Regisztrálok mesternek",
-      ctaLink: "/hirdetes-feladasa",
-      ctaSecondary: "Tudj meg többet",
+      title: "Postanite vidljivi kao majstor!",
+      subtitle: "Registrirajte se kao majstor i dođite do potencijalnih naručitelja na cijelom Balkanu.",
+      badge: "Premium oglašavanje",
+      cta: "Registriram se kao majstor",
+      ctaLink: "/objavi-oglas",
+      ctaSecondary: "Saznaj više",
       ctaSecondaryLink: "/kontakt",
     },
   ],
@@ -70,7 +70,7 @@ const DEFAULT_CONFIG: SiteConfig = {
 
 function buildPhoneHref(phone: string): string {
   const digits = phone.replace(/\D/g, "");
-  return digits ? `tel:+${digits}` : "tel:+36306547123";
+  return digits ? `tel:+${digits}` : "tel:+385912345678";
 }
 
 let _cache: SiteConfig | null = null;

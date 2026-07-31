@@ -12,10 +12,10 @@ import { MUNKAKERESO_SPECIALTIES as SPECIALTIES_LIST, MUNKAKERESO_EMOJI_MAP as S
 import { ShareButtons } from "@/components/shared/ShareButtons";
 
 const HUNGARIAN_COUNTIES = [
-  "Budapest", "Baranya", "Bács-Kiskun", "Békés", "Borsod-Abaúj-Zemplén",
-  "Csongrád-Csanád", "Fejér", "Győr-Moson-Sopron", "Hajdú-Bihar", "Heves",
-  "Jász-Nagykun-Szolnok", "Komárom-Esztergom", "Nógrád", "Pest", "Somogy",
-  "Szabolcs-Szatmár-Bereg", "Tolna", "Vas", "Veszprém", "Zala",
+  "Grad Zagreb", "Splitsko-dalmatinska", "Primorsko-goranska", "Osječko-baranjska", "Zadarska",
+  "Vukovarsko-srijemska", "Istarska", "Dubrovačko-neretvanska", "Varaždinska", "Koprivničko-križevačka",
+  "Bjelovarsko-bilogorska", "Krapinsko-zagorska", "Sisačko-moslavačka", "Karlovačka", "Međimurska",
+  "Virovitičko-podravska", "Požeško-slavonska", "Brodsko-posavska", "Šibensko-kninska", "Ličko-senjska", "Zagrebačka",
 ];
 
 const SPECIALTIES = SPECIALTIES_LIST;
@@ -26,27 +26,27 @@ const currentYear = new Date().getFullYear();
 
 export function MunkatKeresok() {
   useSeo({
-    title: "Munkát keresők – szakmester.hu | Ingyenes munkakeresői hirdetések",
-    description: "Munkát keresők listája Magyarország minden városából és falujából. Kőműves, villanyszerelő, festő, takarító, segédmunkás és számos más szakma. Regisztrálj ingyen, jelenj meg Budapesten, Debrecenben, Győrben, Pécsen és minden más városban!",
-    keywords: "munkát keresők, jó mesterek, top mesterek, ügyes mesterek, olcsó mesterek, jó szaki, jószaki, Magyarország top mesterei, megbízható mesterek, álláskeresők szakemberek, kőműves munkát keres, villanyszerelő állás, festő munkát keres, szakmunka keresés, szakember munkakereső, mesterember állás, olcsó szakember, gyors munkakezdés, szakmester.hu munkakeresők, Magyarország munkakeresők, Budapest munkát keres, Debrecen szakember, Győr munkás, Pécs szakember, Miskolc munkakereső, Szeged munkás, Veszprém szakember, Kecskemét, Nyíregyháza, Szombathely, Eger, Zalaegerszeg munkát keres, mesterember kereső, szakikeresés",
-    canonical: "/munkat-keresok",
+    title: "Tražitelji posla – mojmajstor.eu | Besplatni oglasi za tražitelje",
+    description: "Lista tražitelja posla iz svakog grada Hrvatske i Balkana. Zidar, električar, soboslikar, čistač, pomoćni radnik i mnoge druge struke. Registriraj se besplatno, pojavi se u Zagrebu, Splitu, Rijeci, Osijeku i svim ostalim gradovima!",
+    keywords: "tražitelji posla, dobri majstori, top majstori, vješti majstori, jeftini majstori, majstor posao, majstori Hrvatska, pouzdani majstori, traženje posla majstori, zidar posao, električar oglas, soboslikar posao, čišćenje oglas, pomoćni radnik posao, traženje majstor rada, mojmajstor.eu tražitelji, Hrvatska tražitelji, Zagreb tražitelj, Split majstor, Rijeka radnik, Osijek majstor, Zadar tražitelj",
+    canonical: "/trazitelji-posla",
     structuredData: {
       "@context": "https://schema.org",
       "@type": "WebPage",
-      "name": "Munkát kereső szakemberek – szakmester.hu",
-      "description": "Magyarország legtöbb munkakeresői hirdetése: kőművesektől takarítókig, minden városból. Közvetlen kapcsolat munkáltatókkal.",
-      "url": "https://www.szakmester.hu/munkat-keresok",
+      "name": "Tražitelji posla – mojmajstor.eu",
+      "description": "Najveća baza tražitelja posla na Balkanu: od zidara do čistača, iz svakog grada. Direktan kontakt s poslodavcima.",
+      "url": "https://www.mojmajstor.eu/trazitelji-posla",
       "publisher": {
         "@type": "Organization",
-        "name": "szakmester.hu",
-        "telephone": "+36306547123",
-        "email": "info@szakmester.hu",
-        "url": "https://www.szakmester.hu"
+        "name": "mojmajstor.eu",
+        "telephone": "+38512345678",
+        "email": "info@mojmajstor.eu",
+        "url": "https://www.mojmajstor.eu"
       },
       "mainEntity": {
         "@type": "ItemList",
-        "name": "Munkát kereső szakemberek Magyarországon",
-        "description": "Regisztrált munkakeresők listája minden magyar városból és faluból",
+        "name": "Tražitelji posla na Balkanu",
+        "description": "Lista registriranih tražitelja posla iz svakog grada",
         "numberOfItems": 296
       }
     }
@@ -91,10 +91,10 @@ export function MunkatKeresok() {
         setShowModal(false);
         setStep(0);
         setForm(emptyForm);
-        toast({ title: "✅ Profil létrehozva!", description: "Hirdetése azonnal megjelent a listában." });
+        toast({ title: "✅ Profil kreiran!", description: "Vaš oglas odmah se pojavio na listi." });
       },
       onError: () => {
-        toast({ title: "Hiba", description: "Nem sikerült a regisztráció. Próbálja újra!", variant: "destructive" });
+        toast({ title: "Hiba", description: "Registracija nije uspjela. Pokušajte ponovo!", variant: "destructive" });
       },
     },
   });
@@ -168,7 +168,7 @@ export function MunkatKeresok() {
         <div className="absolute inset-0">
           <img
             src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1600&q=80"
-            alt="Munkát kereső szakemberek"
+            alt="Tražitelji posla"
             className="w-full h-full object-cover object-center"
           />
           <div className="absolute inset-0 bg-[#0f1f4a]/78" />
@@ -180,16 +180,16 @@ export function MunkatKeresok() {
             <Briefcase className="w-3.5 h-3.5" /> Munkaerő portál
           </div>
           <h1 className="text-4xl md:text-5xl font-black mb-4 leading-tight">
-            Munkát kereső <span className="text-[#f97316]">szakemberek</span>
+            Tražitelji <span className="text-[#f97316]">posla</span>
           </h1>
           <p className="text-blue-200 text-lg max-w-2xl mx-auto mb-8">
-            Regisztrált munkakeresők listája megye szerint. Vegye fel velük a kapcsolatot telefonon vagy emailen.
+            Lista registriranih tražitelja posla prema županiji. Kontaktirajte ih telefonom ili emailom.
           </p>
           <button
             onClick={openModal}
             className="inline-flex items-center gap-2 bg-[#f97316] hover:bg-[#ea6c0a] text-white font-black px-8 py-3.5 rounded-xl transition-all shadow-lg shadow-orange-500/25 text-base hover:scale-105"
           >
-            <PlusCircle className="w-5 h-5" /> Regisztrálok munkát keresőként
+            <PlusCircle className="w-5 h-5" /> Registriram se kao tražitelj posla
           </button>
           <div className="flex flex-wrap justify-center gap-8 mt-10 pt-8 border-t border-white/10">
             <div className="text-center">
@@ -205,8 +205,8 @@ export function MunkatKeresok() {
               <div className="text-blue-200 text-sm mt-0.5">Szakterület</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-black text-green-400">Ingyenes</div>
-              <div className="text-blue-200 text-sm mt-0.5">Regisztráció</div>
+              <div className="text-3xl font-black text-green-400">Besplatno</div>
+              <div className="text-blue-200 text-sm mt-0.5">Registracija</div>
             </div>
           </div>
         </div>
@@ -218,7 +218,7 @@ export function MunkatKeresok() {
           <div className="relative flex-1 min-w-[180px]">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
             <Input
-              placeholder="Keresés leírásban, szakterületben..."
+              placeholder="Pretraži u opisu, struci..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="pl-9 h-10 text-sm"
@@ -257,7 +257,7 @@ export function MunkatKeresok() {
             </button>
           )}
           <div className="ml-auto text-sm text-gray-400 hidden sm:block">
-            {isLoading ? "Betöltés..." : `${seekers.length} profil`}
+            {isLoading ? "Učitavam..." : `${seekers.length} profila`}
           </div>
         </div>
       </div>
@@ -283,19 +283,19 @@ export function MunkatKeresok() {
             <div className="text-6xl mb-4">🔍</div>
             <h2 className="text-xl font-black text-gray-700 mb-2">
               {countyFilter || specialtyFilter || searchTerm
-                ? "Nincs találat a szűrőkre"
-                : "Még nincs regisztrált munkakereső"}
+                ? "Nema rezultata za filtere"
+                : "Još nema registriranih tražitelja"}
             </h2>
             <p className="text-gray-400 text-sm mb-6 max-w-xs mx-auto">
               {countyFilter || specialtyFilter || searchTerm
                 ? "Próbáljon más feltételekkel keresni."
-                : "Legyen Ön az első! Ingyenes regisztrációval azonnal megjelenik."}
+                : "Budite prvi! Besplatnom registracijom odmah ste vidljivi."}
             </p>
             <button
               onClick={openModal}
               className="inline-flex items-center gap-2 bg-[#f97316] text-white font-black px-6 py-3 rounded-xl hover:bg-[#ea6c0a] transition-all"
             >
-              <PlusCircle className="w-4 h-4" /> Regisztrálok most
+              <PlusCircle className="w-4 h-4" /> Registriram se sada
             </button>
           </div>
         )}
@@ -370,10 +370,10 @@ export function MunkatKeresok() {
                     {/* Megosztás */}
                     <div className="border-t border-gray-100 pt-3 mt-1">
                       <ShareButtons
-                        title={`${s.name} – ${s.specialty} szakember munkát keres`}
+                        title={`${s.name} – ${s.specialty} majstor traži posao`}
                         text={`${s.specialty} | ${s.city}, ${s.county} | ${s.workHistory.slice(0, 120)}${s.workHistory.length > 120 ? "…" : ""}`}
                         phone={s.phone ?? undefined}
-                        url={typeof window !== "undefined" ? `${window.location.origin}/szakmester/munkat-keresok` : "https://szakmester.hu/munkat-keresok"}
+                        url={typeof window !== "undefined" ? `${window.location.origin}/trazitelji-posla` : "https://mojmajstor.eu/trazitelji-posla"}
                       />
                     </div>
                   </div>
@@ -386,7 +386,7 @@ export function MunkatKeresok() {
                     <div className="flex items-center gap-3 shrink-0">
                       <div className="w-10 h-10 rounded-xl bg-[#f97316]/20 border border-[#f97316]/40 flex items-center justify-center text-xl">🎯</div>
                       <div>
-                        <p className="font-black text-gray-900 text-sm">Hirdessen a munkakeresők között!</p>
+                        <p className="font-black text-gray-900 text-sm">Oglašavajte među tražiteljima posla!</p>
                         <p className="text-[#f97316] text-xs font-bold">Google Ads partnerfelület</p>
                       </div>
                     </div>
@@ -395,7 +395,7 @@ export function MunkatKeresok() {
                       <span className="flex items-center gap-1"><span className="text-green-500 font-bold">✓</span> Célzott helyi elérés</span>
                       <span className="flex items-center gap-1"><span className="text-green-500 font-bold">✓</span> Szakember-célcsoport</span>
                     </div>
-                    <a href="mailto:info@szakmester.hu?subject=Hirdetési ajánlatkérés" className="shrink-0 bg-[#f97316] hover:bg-[#ea6c0a] text-white font-black px-5 py-2.5 rounded-xl text-xs transition-all hover:scale-105 whitespace-nowrap">Ajánlatot kérek →</a>
+                    <a href="mailto:info@mojmajstor.eu?subject=Oglasi ajánlatkérés" className="shrink-0 bg-[#f97316] hover:bg-[#ea6c0a] text-white font-black px-5 py-2.5 rounded-xl text-xs transition-all hover:scale-105 whitespace-nowrap">Zatraži ponudu →</a>
                   </div>
                 );
               }
@@ -411,15 +411,15 @@ export function MunkatKeresok() {
             style={{ background: "linear-gradient(135deg,#0f1f4a,#1e3a8a)" }}
           >
             <div className="text-4xl mb-3">👷</div>
-            <h3 className="text-2xl font-black mb-2">Ön is munkát keres?</h3>
+            <h3 className="text-2xl font-black mb-2">I vi tražite posao?</h3>
             <p className="text-blue-200 text-sm mb-5 max-w-md mx-auto">
-              Ingyenes regisztrációval megjelenik a listán. A munkaadók közvetlenül keresik meg Önt.
+              Besplatnom registracijom pojavite se na listi. Poslodavci će vas direktno kontaktirati.
             </p>
             <button
               onClick={openModal}
               className="inline-flex items-center gap-2 bg-[#f97316] hover:bg-[#ea6c0a] text-white font-black px-8 py-3 rounded-xl transition-all text-base shadow-lg shadow-orange-500/25"
             >
-              <PlusCircle className="w-5 h-5" /> Ingyenes regisztráció
+              <PlusCircle className="w-5 h-5" /> Besplatna registracija
             </button>
           </div>
         )}
@@ -428,17 +428,17 @@ export function MunkatKeresok() {
       {/* ── 4 oszlopos hirdetés — oldal alján ── */}
       <div className="bg-white border-t border-gray-100 py-5 px-4">
         <div className="container mx-auto">
-          <p className="text-[10px] text-gray-400 uppercase tracking-widest font-bold text-center mb-3">Hirdetés</p>
+          <p className="text-[10px] text-gray-400 uppercase tracking-widest font-bold text-center mb-3">Oglas</p>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
             {[
               { emoji: "🏗️", title: "Munkások keresve", sub: "Hirdetőknek ideális felület" },
-              { emoji: "📋", title: "Állásajánlat feladás", sub: "Célzott szakember elérés" },
+              { emoji: "📋", title: "Objava oglasa za posao", sub: "Ciljani doseg majstora" },
               { emoji: "💼", title: "Toborzási csomag", sub: "Google kampány — helyi célzás" },
               { emoji: "🎯", title: "Hirdessen itt!", sub: "50 000+ látogató / hó" },
             ].map((ad) => (
               <a
                 key={ad.title}
-                href="mailto:info@szakmester.hu?subject=Hirdetési érdeklődés"
+                href="mailto:info@mojmajstor.eu?subject=Oglasi érdeklődés"
                 className="group flex items-center gap-3 bg-gray-50 hover:bg-orange-50 border border-gray-200 hover:border-[#f97316]/40 rounded-xl px-4 py-3 transition-all"
               >
                 <span className="text-xl shrink-0">{ad.emoji}</span>
@@ -494,7 +494,7 @@ export function MunkatKeresok() {
                 <div className="space-y-4">
                   <div className="text-center mb-5">
                     <div className="text-3xl mb-2">👤</div>
-                    <h3 className="font-black text-gray-900 text-lg">Regisztráljon vagy lépjen be</h3>
+                    <h3 className="font-black text-gray-900 text-lg">Registrirajte se ili se prijavite</h3>
                     <p className="text-gray-500 text-sm mt-1">Adja meg nevét és lakhelyét</p>
                   </div>
                   <div>
@@ -560,7 +560,7 @@ export function MunkatKeresok() {
                     />
                     {formErrors.birthYear && <p className="text-red-500 text-xs mt-1">{formErrors.birthYear}</p>}
                     <p className="text-gray-400 text-xs mt-2 text-center">
-                      A hirdetésen az év alapján kiszámolt kor nem jelenik meg — csak a megye, város és leírás látható.
+                      Dob izračunata prema godini ne pojavljuje se na oglasu — prikazuju se samo županija, grad i opis.
                     </p>
                   </div>
                 </div>
@@ -572,7 +572,7 @@ export function MunkatKeresok() {
                   <div className="text-center mb-5">
                     <div className="text-3xl mb-2">🔨</div>
                     <h3 className="font-black text-gray-900 text-lg">Mivel foglalkozott eddig?</h3>
-                    <p className="text-gray-500 text-sm mt-1">Ez jelenik meg a hirdetésen</p>
+                    <p className="text-gray-500 text-sm mt-1">Ovo se prikazuje na oglasu</p>
                   </div>
                   <div>
                     <label className="block text-sm font-bold text-gray-700 mb-1.5">Szakterület *</label>
@@ -617,7 +617,7 @@ export function MunkatKeresok() {
                   <div className="text-center mb-5">
                     <div className="text-3xl mb-2">📱</div>
                     <h3 className="font-black text-gray-900 text-lg">Elérhetőség</h3>
-                    <p className="text-gray-500 text-sm mt-1">A hirdetésen nem jelenik meg — csak ha valaki rákattint a "Kapcsolat mutatása" gombra</p>
+                    <p className="text-gray-500 text-sm mt-1">Ne pojavljuje se na oglasu — samo ako netko klikne na "Prikaži kontakt"</p>
                   </div>
                   {formErrors.contact && (
                     <div className="bg-red-50 border border-red-200 rounded-xl p-3 text-red-600 text-sm">

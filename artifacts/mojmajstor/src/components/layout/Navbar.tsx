@@ -6,20 +6,20 @@ import { Button } from "@/components/ui/button";
 import { useSiteConfig } from "@/hooks/useSiteConfig";
 
 const NAV_ITEMS = [
-  { label: "Főoldal", path: "/" },
-  { label: "Szakmester kereső", path: "/szakmesterek" },
-  { label: "Munkabörze", path: "/munkaborze" },
-  { label: "Munkát keresők", path: "/munkat-keresok" },
-  { label: "Tippek és trükkök", path: "/tippek-trukkok" },
-  { label: "Hirdetés feladása", path: "/hirdetes-feladasa" },
+  { label: "Početna", path: "/" },
+  { label: "Majstori", path: "/majstori" },
+  { label: "Burza rada", path: "/burza-rada" },
+  { label: "Tražim posao", path: "/trazim-posao" },
+  { label: "Savjeti i trikovi", path: "/savjeti" },
+  { label: "Objavi oglas", path: "/objavi-oglas" },
   { label: "Kontakt", path: "/kontakt" },
-  { label: "Reklámanyagok", path: "/reklamanyagok" },
+  { label: "Reklamni materijali", path: "/reklamni-materijali" },
 ];
 
 const REG_OPTIONS = [
-  { href: "/regisztracio/mester", icon: Hammer, label: "Szakember vagyok", sub: "Hirdetem a szolgáltatásaimat", color: "text-[#f97316]" },
-  { href: "/regisztracio/munkas", icon: Search, label: "Munkát keresek", sub: "Elhelyezkedem vagy állást váltok", color: "text-[#1e3a8a]" },
-  { href: "/regisztracio/megrendelo", icon: ClipboardList, label: "Munkát adok fel", sub: "Hirdetést teszek a munkabörze oldalra", color: "text-[#0f1f4a]" },
+  { href: "/registracija/majstor", icon: Hammer, label: "Ja sam majstor", sub: "Oglašavam svoje usluge", color: "text-[#f97316]" },
+  { href: "/registracija/radnik", icon: Search, label: "Tražim posao", sub: "Tražim zaposlenje ili mijenjam posao", color: "text-[#1e3a8a]" },
+  { href: "/registracija/narudzba", icon: ClipboardList, label: "Dajem posao", sub: "Postavljam oglas na burzu rada", color: "text-[#0f1f4a]" },
 ];
 
 export function Navbar() {
@@ -48,11 +48,11 @@ export function Navbar() {
           {/* LEFT: Logo */}
           <Link href="/" className="shrink-0">
             <span className="text-3xl md:text-4xl font-black tracking-tight leading-none select-none">
-              <span className="text-[#f97316]">SZAK</span>
-              <span className="text-white">MESTER</span>
+              <span className="text-[#f97316]">MOJ</span>
+              <span className="text-white">MAJSTOR</span>
             </span>
             <span className="block text-[10px] text-white/50 font-medium tracking-widest uppercase -mt-1 ml-0.5 hidden md:block">
-              .hu
+              .eu
             </span>
           </Link>
 
@@ -62,7 +62,7 @@ export function Navbar() {
               className="text-2xl xl:text-3xl text-[#fbbf24] select-none"
               style={{ fontFamily: "'Dancing Script', cursive" }}
             >
-              Ide egy szakmester kell!
+              Pronađite majstora u vašoj kraju!
             </span>
           </div>
 
@@ -118,24 +118,24 @@ export function Navbar() {
               {siteConfig.phone}
             </a>
             <div className="flex items-center gap-1.5">
-              <Link href="/belepés">
+              <Link href="/prijava">
                 <Button
                   size="sm"
                   variant="outline"
                   className="border-white/30 text-white hover:bg-white/10 hover:text-white bg-transparent font-semibold px-3 flex items-center gap-1.5"
                 >
                   <User className="w-3.5 h-3.5" />
-                  <span className="hidden sm:inline">Belépés</span>
+                  <span className="hidden sm:inline">Prijava</span>
                 </Button>
               </Link>
-              {/* Regisztráció dropdown */}
+              {/* Registracija dropdown */}
               <div className="relative" ref={regRef}>
                 <Button
                   size="sm"
                   onClick={() => setRegOpen(!regOpen)}
                   className="bg-[#f97316] hover:bg-[#ea6c0a] text-white font-bold px-4 flex items-center gap-1.5 shadow-lg shadow-orange-500/20"
                 >
-                  <span className="hidden sm:inline">Regisztráció</span>
+                  <span className="hidden sm:inline">Registracija</span>
                   <span className="sm:hidden">+</span>
                   <ChevronDown className={`w-3 h-3 transition-transform ${regOpen ? "rotate-180" : ""}`} />
                 </Button>
@@ -194,9 +194,9 @@ export function Navbar() {
               );
             })}
             <li className="ml-auto">
-              <Link href="/hirdetes-feladasa">
+              <Link href="/objavi-oglas">
                 <button className="mx-3 my-1.5 bg-[#f97316] hover:bg-[#ea6c0a] text-white text-sm font-bold px-5 py-2 rounded transition-colors">
-                  + Hirdetést feladok
+                  + Objavi oglas
                 </button>
               </Link>
             </li>
@@ -212,7 +212,7 @@ export function Navbar() {
               className="text-xl text-[#fbbf24] text-center mb-4 pb-4 border-b border-white/10"
               style={{ fontFamily: "'Dancing Script', cursive" }}
             >
-              Ide egy szakmester kell!
+              Pronađite majstora u vašoj kraju!
             </div>
             <div className="flex justify-center gap-5 mb-4 text-white/70">
               <a href="#"><SiFacebook className="w-5 h-5 hover:text-white" /></a>
@@ -233,11 +233,11 @@ export function Navbar() {
               ))}
             </nav>
             <a
-              href="tel:+36306547123"
+              href={siteConfig.phoneHref}
               className="mt-4 flex items-center justify-center gap-2 text-white font-semibold py-3 border border-white/20 rounded"
             >
               <Phone className="w-4 h-4 text-[#f97316]" />
-              0630 654 7123
+              {siteConfig.phone}
             </a>
           </div>
         </div>

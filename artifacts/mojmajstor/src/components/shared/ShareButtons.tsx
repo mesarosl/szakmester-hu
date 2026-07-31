@@ -8,7 +8,7 @@ interface ShareButtonsProps {
   url?: string;
 }
 
-const SITE = "https://szakmester.hu";
+const SITE = "https://mojmajstor.eu";
 
 export function ShareButtons({ title, text, phone, url }: ShareButtonsProps) {
   const [copied, setCopied] = useState(false);

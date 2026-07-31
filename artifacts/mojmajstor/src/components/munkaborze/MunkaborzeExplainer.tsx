@@ -42,7 +42,7 @@ function Step({ n, emoji, title, desc, delay, inView }: {
   );
 }
 
-/* ── 60km SVG vizualizáció ── */
+/* ── 60km SVG vizualizacija ── */
 function RadiusMap({ inView }: { inView: boolean }) {
   return (
     <div
@@ -54,24 +54,24 @@ function RadiusMap({ inView }: { inView: boolean }) {
       className="relative w-full max-w-xs mx-auto"
     >
       <svg viewBox="0 0 280 260" className="w-full">
-        {/* Szomszéd megyék */}
+        {/* Susjedne županije */}
         <ellipse cx="140" cy="80" rx="55" ry="30" fill="#dbeafe" stroke="#93c5fd" strokeWidth="1.5" opacity="0.7" />
-        <text x="140" y="76" textAnchor="middle" fontSize="8" fill="#1e40af" fontWeight="bold">Szomszéd megye</text>
-        <text x="140" y="88" textAnchor="middle" fontSize="7" fill="#3b82f6">pl. Pest</text>
+        <text x="140" y="76" textAnchor="middle" fontSize="8" fill="#1e40af" fontWeight="bold">Susjedna županija</text>
+        <text x="140" y="88" textAnchor="middle" fontSize="7" fill="#3b82f6">npr. Karlovačka</text>
 
         <ellipse cx="60" cy="155" rx="42" ry="25" fill="#dbeafe" stroke="#93c5fd" strokeWidth="1.5" opacity="0.7" />
-        <text x="60" y="151" textAnchor="middle" fontSize="7" fill="#1e40af" fontWeight="bold">Szomszéd</text>
-        <text x="60" y="162" textAnchor="middle" fontSize="7" fill="#3b82f6">megye</text>
+        <text x="60" y="151" textAnchor="middle" fontSize="7" fill="#1e40af" fontWeight="bold">Susjedna</text>
+        <text x="60" y="162" textAnchor="middle" fontSize="7" fill="#3b82f6">županija</text>
 
         <ellipse cx="220" cy="155" rx="42" ry="25" fill="#dbeafe" stroke="#93c5fd" strokeWidth="1.5" opacity="0.7" />
-        <text x="220" y="151" textAnchor="middle" fontSize="7" fill="#1e40af" fontWeight="bold">Szomszéd</text>
-        <text x="220" y="162" textAnchor="middle" fontSize="7" fill="#3b82f6">megye</text>
+        <text x="220" y="151" textAnchor="middle" fontSize="7" fill="#1e40af" fontWeight="bold">Susjedna</text>
+        <text x="220" y="162" textAnchor="middle" fontSize="7" fill="#3b82f6">županija</text>
 
         <ellipse cx="140" cy="210" rx="55" ry="28" fill="#dbeafe" stroke="#93c5fd" strokeWidth="1.5" opacity="0.7" />
-        <text x="140" y="207" textAnchor="middle" fontSize="8" fill="#1e40af" fontWeight="bold">Szomszéd megye</text>
-        <text x="140" y="218" textAnchor="middle" fontSize="7" fill="#3b82f6">pl. Fejér</text>
+        <text x="140" y="207" textAnchor="middle" fontSize="8" fill="#1e40af" fontWeight="bold">Susjedna županija</text>
+        <text x="140" y="218" textAnchor="middle" fontSize="7" fill="#3b82f6">npr. Sisačka</text>
 
-        {/* 60 km kör (szaggatott) */}
+        {/* 60 km krug (isprekidan) */}
         <circle
           cx="140" cy="148" r="88"
           fill="none" stroke="#f97316" strokeWidth="2"
@@ -79,23 +79,23 @@ function RadiusMap({ inView }: { inView: boolean }) {
           style={{ animation: inView ? "spin 30s linear infinite" : "none" }}
         />
 
-        {/* Körzet felirat */}
+        {/* Oznaka kruga */}
         <text x="228" y="118" fontSize="9" fill="#f97316" fontWeight="bold">60 km</text>
         <line x1="224" y1="121" x2="217" y2="133" stroke="#f97316" strokeWidth="1.5" markerEnd="url(#arr)" />
 
-        {/* Hirdető megye (középen) */}
+        {/* Vaša županija (sredina) */}
         <ellipse cx="140" cy="148" rx="60" ry="38" fill="#0f1f4a" stroke="#1e3a8a" strokeWidth="2" />
-        <text x="140" y="144" textAnchor="middle" fontSize="9" fill="white" fontWeight="bold">Az Ön</text>
-        <text x="140" y="156" textAnchor="middle" fontSize="9" fill="white" fontWeight="bold">hirdetése</text>
-        <text x="140" y="167" textAnchor="middle" fontSize="7" fill="#93c5fd">pl. Győr-Moson-Sopron</text>
+        <text x="140" y="144" textAnchor="middle" fontSize="9" fill="white" fontWeight="bold">Vaš</text>
+        <text x="140" y="156" textAnchor="middle" fontSize="9" fill="white" fontWeight="bold">oglas</text>
+        <text x="140" y="167" textAnchor="middle" fontSize="7" fill="#93c5fd">npr. Zagrebačka županija</text>
 
-        {/* Szakember ikonok */}
+        {/* Ikonе majstora */}
         {[
-          { cx: 140, cy: 65, label: "3 szakember" },
-          { cx: 62, cy: 120, label: "2 szakember" },
-          { cx: 220, cy: 115, label: "4 szakember" },
-          { cx: 75, cy: 205, label: "1 szakember" },
-          { cx: 205, cy: 210, label: "2 szakember" },
+          { cx: 140, cy: 65, label: "3 majstora" },
+          { cx: 62, cy: 120, label: "2 majstora" },
+          { cx: 220, cy: 115, label: "4 majstora" },
+          { cx: 75, cy: 205, label: "1 majstor" },
+          { cx: 205, cy: 210, label: "2 majstora" },
         ].map((p, i) => (
           <g key={i}
             style={{
@@ -109,7 +109,7 @@ function RadiusMap({ inView }: { inView: boolean }) {
           </g>
         ))}
 
-        {/* Nyíl jelzők a körből befelé */}
+        {/* Strelice iz kruga prema centru */}
         {[
           { x1: 140, y1: 78, x2: 140, y2: 108 },
           { x1: 74, y1: 130, x2: 98, y2: 138 },
@@ -136,25 +136,25 @@ function RadiusMap({ inView }: { inView: boolean }) {
         </defs>
       </svg>
       <p className="text-center text-xs text-gray-500 -mt-2">
-        A hirdetés automatikusan eljut a <strong>saját megyébe</strong> és a <strong>60 km-es körzetbe</strong> eső szakemberekhez
+        Oglas automatski stiže do majstora u <strong>vašoj županiji</strong> i u <strong>krugu od 60 km</strong>
       </p>
     </div>
   );
 }
 
-/* ── Timeline: mi történik és mikor ── */
+/* ── Vremenski tijek: što se događa i kada ── */
 function Timeline({ inView }: { inView: boolean }) {
   const events = [
-    { time: "0 perc", icon: "📝", label: "Feladja a hirdetést", desc: "Megadja a munka típusát, helyszínét, leírást — névtelenül", color: "bg-[#0f1f4a]" },
-    { time: "1 perc", icon: "🔍", label: "Rendszer keres", desc: "Automatikusan megkeresi az adott szakmában elérhető, körzeten belüli szakembereket", color: "bg-[#1e3a8a]" },
-    { time: "2 perc", icon: "📨", label: "Értesítések kimennek", desc: "Minden érintett szakember értesítést kap — e-mailben és az oldalon is", color: "bg-[#f97316]" },
-    { time: "1–24 óra", icon: "📞", label: "Ajánlatok érkeznek", desc: "A szakemberek közvetlenül felhívják vagy üzenik a hirdetőt. Nincsen közvetítő!", color: "bg-emerald-600" },
-    { time: "Megegyezés", icon: "🤝", label: "Megállapodás és munka", desc: "Ön dönt kivel dolgozik — az ár és feltételek is közvetlenül velük egyeztethetők", color: "bg-purple-600" },
+    { time: "0 min", icon: "📝", label: "Objavite oglas", desc: "Unesite vrstu posla, lokaciju, kratki opis — anonimno", color: "bg-[#0f1f4a]" },
+    { time: "1 min", icon: "🔍", label: "Sustav pretražuje", desc: "Automatski pronalazi sve dostupne majstore u toj struci u krugu od 60 km", color: "bg-[#1e3a8a]" },
+    { time: "2 min", icon: "📨", label: "Obavijesti se šalju", desc: "Svaki odgovarajući majstor dobiva obavijest — emailom i na platformi", color: "bg-[#f97316]" },
+    { time: "1–24 h", icon: "📞", label: "Stižu ponude", desc: "Majstori vas direktno zovu ili pišu. Nema posrednika!", color: "bg-emerald-600" },
+    { time: "Dogovor", icon: "🤝", label: "Dogovor i posao", desc: "Vi odlučujete s kim radite — cijenu i uvjete dogovarate direktno", color: "bg-purple-600" },
   ];
 
   return (
     <div className="relative">
-      {/* Vertical line */}
+      {/* Vertikalna linija */}
       <div
         className="absolute left-6 top-6 bottom-6 w-0.5 bg-gradient-to-b from-[#0f1f4a] via-[#f97316] to-purple-600"
         style={{
@@ -192,7 +192,7 @@ function Timeline({ inView }: { inView: boolean }) {
   );
 }
 
-/* ── Main export ── */
+/* ── Glavni izvoz ── */
 export function MunkaborzeExplainer() {
   const stepsView = useInView(0.1);
   const mapView = useInView(0.1);
@@ -202,31 +202,31 @@ export function MunkaborzeExplainer() {
   return (
     <div className="bg-gradient-to-b from-[#f0f4ff] to-white border-b border-gray-100">
 
-      {/* ── Fejléc ── */}
+      {/* ── Zaglavlje ── */}
       <div className="container mx-auto px-4 pt-12 pb-6 text-center">
         <span className="inline-block bg-[#f97316]/10 text-[#f97316] text-xs font-black uppercase tracking-widest px-3 py-1 rounded-full mb-3">
-          Hogyan működik?
+          Kako funkcionira?
         </span>
         <h2 className="text-2xl md:text-3xl font-black text-[#0f1f4a] mb-2">
-          A hirdetéstől a megállapodásig — 5 lépésben
+          Od oglasa do dogovora — u 5 koraka
         </h2>
         <p className="text-gray-500 text-sm max-w-xl mx-auto">
-          Feladja a munkát, mi elvégezzük a többi részét. A körzetében lévő összes megfelelő szakembert <strong>automatikusan értesítjük</strong>.
+          Objavi posao, mi radimo ostatak. Sve odgovarajuće majstore u vašem krugu <strong>automatski obavještavamo</strong>.
         </p>
       </div>
 
-      {/* ── 5 lépés ── */}
+      {/* ── 5 koraka ── */}
       <div ref={stepsView.ref} className="container mx-auto px-4 pb-10">
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 relative">
-          {/* Összekötő vonalak desktop-on */}
+          {/* Spoji na desktopu */}
           <div className="hidden md:block absolute top-8 left-[10%] right-[10%] h-0.5 bg-gradient-to-r from-[#1e3a8a] via-[#f97316] to-emerald-500 z-0" />
 
           {[
-            { emoji: "📝", title: "Leírja a munkát", desc: "Szakma, helyszín, rövid leírás — 2 perc az egész" },
-            { emoji: "🔍", title: "Rendszer keres", desc: "Megkeresi az összes érintett szakembert a körzetben" },
-            { emoji: "📨", title: "Értesítés megy", desc: "Minden szakember azonnali értesítést kap" },
-            { emoji: "📞", title: "Ajánlatok jönnek", desc: "A szakemberek közvetlenül hívják Önt" },
-            { emoji: "✅", title: "Munka kész", desc: "Ön dönt — nincsen közvetítő, nincsen felesleges díj" },
+            { emoji: "📝", title: "Opišete posao", desc: "Struka, lokacija, kratki opis — sve za 2 minute" },
+            { emoji: "🔍", title: "Sustav traži", desc: "Pronalazi sve odgovarajuće majstore u okolici" },
+            { emoji: "📨", title: "Šalje obavijest", desc: "Svaki majstor odmah dobiva obavijest" },
+            { emoji: "📞", title: "Stižu ponude", desc: "Majstori vas direktno kontaktiraju" },
+            { emoji: "✅", title: "Posao gotov", desc: "Vi odlučujete — nema posrednika, nema skrivenih naknada" },
           ].map((s, i) => (
             <div key={i} className="relative z-10">
               <Step
@@ -242,26 +242,26 @@ export function MunkaborzeExplainer() {
         </div>
       </div>
 
-      {/* ── 60 km kör + Timeline kéthasábos ── */}
+      {/* ── 60 km krug + Vremenski tijek u dvije kolumne ── */}
       <div className="container mx-auto px-4 pb-12">
         <div className="grid md:grid-cols-2 gap-8 items-start">
 
-          {/* Bal: 60 km vizualizáció */}
+          {/* Lijevo: 60 km vizualizacija */}
           <div ref={mapView.ref}>
             <div className="text-center mb-4">
               <h3 className="text-lg font-black text-[#0f1f4a] mb-1">
-                📍 60 km-es körzetszűrő
+                📍 Filter kruga od 60 km
               </h3>
               <p className="text-sm text-gray-500">
-                Nem csak a saját megye — a szomszédos megyék szakemberei is megkapják az értesítést, ha a 60 km-es körbe esnek.
+                Ne samo vaša županija — majstori iz susjednih županija također dobivaju obavijest ako su unutar 60 km.
               </p>
             </div>
             <RadiusMap inView={mapView.inView} />
             <div className="mt-4 grid grid-cols-3 gap-2 text-center">
               {[
-                { label: "Saját megye", color: "bg-[#0f1f4a]", text: "text-white" },
-                { label: "Szomszéd\nmegyék", color: "bg-blue-100", text: "text-blue-800" },
-                { label: "60 km\nkörzet határ", color: "border-2 border-dashed border-[#f97316] bg-orange-50", text: "text-orange-700" },
+                { label: "Vaša županija", color: "bg-[#0f1f4a]", text: "text-white" },
+                { label: "Susjedne\nžupanije", color: "bg-blue-100", text: "text-blue-800" },
+                { label: "Granica kruga\n60 km", color: "border-2 border-dashed border-[#f97316] bg-orange-50", text: "text-orange-700" },
               ].map((item) => (
                 <div key={item.label} className={`${item.color} ${item.text} rounded-xl px-2 py-2 text-[10px] font-bold leading-tight`}>
                   {item.label}
@@ -270,14 +270,14 @@ export function MunkaborzeExplainer() {
             </div>
           </div>
 
-          {/* Jobb: Timeline */}
+          {/* Desno: Vremenski tijek */}
           <div ref={timelineView.ref}>
             <div className="mb-4">
               <h3 className="text-lg font-black text-[#0f1f4a] mb-1">
-                ⏱️ Mi történik a hirdetéssel?
+                ⏱️ Što se događa s oglasom?
               </h3>
               <p className="text-sm text-gray-500">
-                Percen belül megkezdődik a szakemberek értesítése — Önnek semmi dolga nincs tovább.
+                U roku od minute počinje obavještavanje majstora — od vas nema više ništa za napraviti.
               </p>
             </div>
             <Timeline inView={timelineView.inView} />
@@ -285,7 +285,7 @@ export function MunkaborzeExplainer() {
         </div>
       </div>
 
-      {/* ── Adatvédelem + CTA sáv ── */}
+      {/* ── Zaštita podataka + CTA traka ── */}
       <div ref={privacyView.ref} className="bg-[#0f1f4a] py-8">
         <div
           className="container mx-auto px-4"
@@ -298,10 +298,10 @@ export function MunkaborzeExplainer() {
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 flex-1">
               {[
-                { icon: "🔒", title: "Teljesen anonim", desc: "A neve és telefonszáma titokban marad a hirdetésben" },
-                { icon: "🆓", title: "Ingyenes", desc: "Hirdetés feladása és ajánlatok fogadása teljesen díjtalan" },
-                { icon: "⚡", title: "Azonnali", desc: "Az értesítés perceken belül eljut az összes szakemberhez" },
-                { icon: "🤝", title: "Közvetlen", desc: "Nincsen közvetítő — Ön és a szakember közötti üzlet" },
+                { icon: "🔒", title: "Potpuno anonimno", desc: "Vaše ime i telefon ostaju tajni u oglasu" },
+                { icon: "🆓", title: "Besplatno", desc: "Objava oglasa i primanje ponuda su potpuno besplatni" },
+                { icon: "⚡", title: "Odmah", desc: "Obavijest stiže svim majstorima u minutama" },
+                { icon: "🤝", title: "Direktno", desc: "Nema posrednika — dogovarate sami s majstorom" },
               ].map((item) => (
                 <div key={item.title} className="text-center">
                   <div className="text-2xl mb-1">{item.icon}</div>
@@ -311,9 +311,9 @@ export function MunkaborzeExplainer() {
               ))}
             </div>
             <div className="shrink-0">
-              <Link href="/regisztracio/megrendelo">
+              <Link href="/registracija/narudzba">
                 <button className="bg-[#f97316] hover:bg-[#ea6c0a] text-[#0f1f4a] font-black px-8 py-3.5 rounded-2xl shadow-lg transition-all hover:scale-105 text-sm whitespace-nowrap">
-                  🚀 Hirdetést adok fel ingyen →
+                  🚀 Besplatno objavljujem oglas →
                 </button>
               </Link>
             </div>

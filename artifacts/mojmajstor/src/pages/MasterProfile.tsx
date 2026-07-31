@@ -20,7 +20,7 @@ export function MasterProfile() {
   }, [id]);
 
   /* ── Dinamikus SEO ── */
-  const seoTitle    = master ? `${master.name} – ${master.category} | ${master.city} | SZAKMESTER.HU` : "Szakember profil | SZAKMESTER.HU";
+  const seoTitle    = master ? `${master.name} – ${master.category} | ${master.city} | MOJMAJSTOR.EU` : "Szakember profil | MOJMAJSTOR.EU";
   const seoDesc     = master ? getMasterDescription(master.name, master.category, master.city, master.county ?? undefined, master.description ?? undefined) : "";
   const seoKeywords = master ? getCategoryKeywords(master.category, master.city, master.county ?? undefined) : "";
   const seoImage    = master?.image ?? undefined;
@@ -60,7 +60,7 @@ export function MasterProfile() {
         "ratingValue": "4.9",
         "reviewCount": "12",
       },
-      "url": `https://www.szakmester.hu/szakmesterek/${master.id}`,
+      "url": `https://www.mojmajstor.eu/szakmesterek/${master.id}`,
     } : undefined,
   });
 
@@ -142,11 +142,11 @@ export function MasterProfile() {
             <div className="flex items-center gap-4 text-sm text-muted-foreground border-b pb-6">
               <div className="flex items-center gap-1">
                 <Eye className="w-4 h-4" aria-hidden />
-                <span>{master.views.toLocaleString("hu-HU")} megtekintés</span>
+                <span>{master.views.toLocaleString("hr-HR")} megtekintés</span>
               </div>
               <div className="flex items-center gap-1">
                 <Calendar className="w-4 h-4" aria-hidden />
-                <span>Regisztrált: {master.createdAt ? new Date(master.createdAt).toLocaleDateString("hu-HU") : "Régebben"}</span>
+                <span>Regisztrált: {master.createdAt ? new Date(master.createdAt).toLocaleDateString("hr-HR") : "Régebben"}</span>
               </div>
               <LikeButton targetType="master" targetId={master.id} size="sm" />
             </div>

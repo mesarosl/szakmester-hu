@@ -3,81 +3,81 @@ import { Link } from "wouter";
 
 const PLANS = [
   {
-    id: "alap",
+    id: "osnovna",
     icon: <Star className="w-6 h-6" />,
-    name: "Alap",
-    price: "Ingyenes",
+    name: "Osnovna",
+    price: "Besplatno",
     period: "",
-    desc: "Induláshoz ideális — tedd fel a profilodat és légy megtalálható!",
+    desc: "Idealno za početak — postavi profil i budi pronađen!",
     color: "#64748b",
     bg: "from-slate-600 to-slate-700",
     ring: "#e2e8f0",
     featured: false,
-    cta: "Regisztrálok ingyen",
+    cta: "Registriram se besplatno",
     ctaStyle: "border-2 border-slate-300 text-slate-700 hover:bg-slate-50",
     features: [
-      { text: "1 szakma kategória", ok: true },
-      { text: "Alap profil oldal", ok: true },
-      { text: "Megjelenés a listában", ok: true },
-      { text: "Kapcsolatfelvételi gomb", ok: true },
-      { text: "Kiemelés a keresőben", ok: false },
-      { text: "Több kategória", ok: false },
-      { text: "Munkabörze értesítés", ok: false },
-      { text: "Referencia fotók", ok: false },
-      { text: "TOP pozíció a listában", ok: false },
-      { text: "Banner hirdetés", ok: false },
+      { text: "1 kategorija zanata", ok: true },
+      { text: "Osnovna stranica profila", ok: true },
+      { text: "Prikaz na listi", ok: true },
+      { text: "Gumb za kontakt", ok: true },
+      { text: "Isticanje u tražilici", ok: false },
+      { text: "Više kategorija", ok: false },
+      { text: "Obavijesti Burze rada", ok: false },
+      { text: "Referentne fotografije", ok: false },
+      { text: "TOP pozicija na listi", ok: false },
+      { text: "Banner oglas", ok: false },
     ],
   },
   {
     id: "premium",
     icon: <Zap className="w-6 h-6" />,
-    name: "Prémium",
-    price: "4.900",
-    period: "Ft / hó",
-    desc: "A legtöbbet választják — több munka, több ügyfél, több bevétel!",
+    name: "Premium",
+    price: "9,90",
+    period: "€ / mj.",
+    desc: "Najpopularniji odabir — više posla, više klijenata, više prihoda!",
     color: "#f97316",
     bg: "from-[#f97316] to-[#ea6c0a]",
     ring: "#fed7aa",
     featured: true,
-    cta: "Prémium előfizetés",
+    cta: "Premium pretplata",
     ctaStyle: "bg-[#f97316] hover:bg-[#ea6c0a] text-white shadow-lg shadow-orange-200",
     features: [
-      { text: "3 szakma kategória", ok: true },
-      { text: "Teljes profil oldal + fotók", ok: true },
-      { text: "Kiemelés a keresőben", ok: true },
-      { text: "Kapcsolatfelvételi gomb", ok: true },
-      { text: "Kiemelés a keresőben", ok: true },
-      { text: "Több kategória (3 db)", ok: true },
-      { text: "Munkabörze értesítések", ok: true },
-      { text: "5 referencia fotó", ok: true },
-      { text: "TOP pozíció a listában", ok: false },
-      { text: "Banner hirdetés", ok: false },
+      { text: "3 kategorije zanata", ok: true },
+      { text: "Puni profil + fotografije", ok: true },
+      { text: "Isticanje u tražilici", ok: true },
+      { text: "Gumb za kontakt", ok: true },
+      { text: "Isticanje u tražilici", ok: true },
+      { text: "Više kategorija (3 kom.)", ok: true },
+      { text: "Obavijesti Burze rada", ok: true },
+      { text: "5 referentnih fotografija", ok: true },
+      { text: "TOP pozicija na listi", ok: false },
+      { text: "Banner oglas", ok: false },
     ],
   },
   {
     id: "platina",
     icon: <Crown className="w-6 h-6" />,
     name: "Platina",
-    price: "9.900",
-    period: "Ft / hó",
-    desc: "Maximum láthatóság — Te leszel az első, akit megtalálnak!",
+    price: "19,90",
+    period: "€ / mj.",
+    desc: "Maksimalna vidljivost — Ti si prvi kojeg pronalaze!",
     color: "#7c3aed",
     bg: "from-[#7c3aed] to-[#6d28d9]",
     ring: "#ddd6fe",
     featured: false,
-    cta: "Platina előfizetés",
+    cta: "Platina pretplata",
     ctaStyle: "bg-[#7c3aed] hover:bg-[#6d28d9] text-white shadow-lg shadow-violet-200",
     features: [
-      { text: "Korlátlan kategória", ok: true },
-      { text: "Prémium profil + videó", ok: true },
-      { text: "Kiemelés a keresőben", ok: true },
-      { text: "Kapcsolatfelvételi gomb", ok: true },
-      { text: "Kiemelés a keresőben", ok: true },
-      { text: "Korlátlan kategória", ok: true },
-      { text: "Azonnali munkabörze push", ok: true },
-      { text: "20 referencia fotó", ok: true },
-      { text: "TOP #1 pozíció", ok: true },
-      { text: "Banner hirdetés a főoldalon", ok: true },
+      { text: "Neograničene kategorije", ok: true },
+      { text: "Premium profil + video", ok: true },
+      { text: "Isticanje u tražilici", ok: true },
+      { text: "Gumb za kontakt", ok: true },
+      { text: "Isticanje u tražilici", ok: true },
+      { text: "Neograničene kategorije", ok: true },
+      { text: "Trenutne push obavijesti", ok: true },
+      { text: "20 referentnih fotografija", ok: true },
+      { text: "TOP #1 pozicija", ok: true },
+      { text: "Banner oglas na naslovnici", ok: true },
     ],
   },
 ];
@@ -89,13 +89,13 @@ export function PricingTable() {
         {/* Header */}
         <div className="text-center mb-12">
           <div className="inline-block bg-[#f97316]/10 text-[#f97316] text-xs font-black uppercase tracking-widest px-4 py-1.5 rounded-full mb-3">
-            Szakmester Csomagok
+            Paketi za majstore
           </div>
           <h2 className="text-3xl md:text-4xl font-black text-[#0f1f4a]">
-            Válassza ki a megfelelő csomagot!
+            Odaberite pravi paket!
           </h2>
           <p className="text-gray-500 mt-2 max-w-lg mx-auto text-sm">
-            Regisztráljon és kerüljön rá Magyarország legkeresettebb szakember-portáljára
+            Registrirajte se i budite vidljivi na #1 portalu za majstore na Balkanu
           </p>
         </div>
 
@@ -115,7 +115,7 @@ export function PricingTable() {
               {plan.featured && (
                 <div className="absolute top-0 left-0 right-0 flex justify-center">
                   <div className="bg-[#f97316] text-white text-[11px] font-black px-4 py-1 rounded-b-xl uppercase tracking-widest shadow">
-                    ⭐ Legnépszerűbb
+                    ⭐ Najpopularniji
                   </div>
                 </div>
               )}
@@ -130,8 +130,8 @@ export function PricingTable() {
                   <span className="font-black text-xl">{plan.name}</span>
                 </div>
                 <div className="flex items-end gap-1 mb-1">
-                  {plan.price === "Ingyenes" ? (
-                    <span className="text-4xl font-black">Ingyenes</span>
+                  {plan.price === "Besplatno" ? (
+                    <span className="text-4xl font-black">Besplatno</span>
                   ) : (
                     <>
                       <span className="text-4xl font-black">{plan.price}</span>
@@ -162,7 +162,7 @@ export function PricingTable() {
 
               {/* CTA */}
               <div className="bg-white px-6 pb-6">
-                <Link href="/hirdetesfeladasa">
+                <Link href="/objavi-oglas">
                   <button className={`w-full py-3 rounded-xl font-black text-sm transition-all ${plan.ctaStyle}`}>
                     {plan.cta} →
                   </button>
@@ -174,8 +174,8 @@ export function PricingTable() {
 
         {/* Footer note */}
         <p className="text-center text-gray-400 text-xs mt-8">
-          Az árak nettó árak, ÁFA-t nem tartalmaznak. Éves előfizetésnél 2 hónap ajándék! &nbsp;·&nbsp;
-          <a href="#" className="text-[#1e3a8a] font-semibold hover:underline">Részletes feltételek</a>
+          Cijene su bez PDV-a. Uz godišnju pretplatu 2 mjeseca gratis! &nbsp;·&nbsp;
+          <a href="#" className="text-[#1e3a8a] font-semibold hover:underline">Detaljinji uvjeti</a>
         </p>
       </div>
     </section>

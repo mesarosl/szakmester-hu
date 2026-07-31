@@ -33,7 +33,7 @@ function WavingFlag({
     img.src = `https://flagcdn.com/w320/${code}.png`;
 
     let startTime = 0;
-    const FREQ = 0.055; // wave frequency (cycles per pixel)
+    const FREQ = 0.055;
 
     function draw(now: number) {
       if (!startTime) startTime = now;
@@ -52,15 +52,15 @@ function WavingFlag({
       const srcH = img.naturalHeight;
 
       for (let x = 0; x < width; x++) {
-        const progress = x / width;                           // 0 at pole → 1 at free end
+        const progress = x / width;
         const dy       = Math.sin(x * FREQ - t * speed) * amplitude * progress;
 
         ctx.drawImage(
           img,
-          (x / width) * srcW, 0,     // source x, y
-          srcW / width, srcH,          // source w, h (1 column slice)
-          x, dy,                       // dest x, y (shifted vertically)
-          1, height                    // dest w, h
+          (x / width) * srcW, 0,
+          srcW / width, srcH,
+          x, dy,
+          1, height
         );
       }
 
@@ -99,7 +99,6 @@ const BALKAN = [
   { code: "me", emoji: "🇲🇪", lang: "Crnogorski",   welcome: "Dobrodošli",    country: "Crna Gora"            },
 ];
 
-/* ─── DACH left panel ─────────────────────────────────────────────────── */
 /* ─── NL panel — werkbijons.eu ──────────────────── */
 function NLPanel() {
   return (
@@ -118,11 +117,12 @@ function NLPanel() {
       <span className="text-lg font-black tracking-wide text-orange-400 group-hover:text-orange-300 transition-colors">
         www.werkbijons.eu
       </span>
-      <span className="text-xs text-white/30">Hamarosan — Binnenkort</span>
+      <span className="text-xs text-white/30">Uskoro — Binnenkort</span>
     </a>
   );
 }
 
+/* ─── DACH panel — fachmeister.eu ──────────────────── */
 function DACHPanel() {
   return (
     <a
@@ -151,7 +151,30 @@ function DACHPanel() {
       <span className="text-lg font-black tracking-wide text-orange-400 group-hover:text-orange-300 transition-colors">
         www.fachmeister.eu
       </span>
-      <span className="text-xs text-white/30">Hamarosan — Demnächst</span>
+      <span className="text-xs text-white/30">Uskoro — Demnächst</span>
+    </a>
+  );
+}
+
+/* ─── Hungary panel — mojmajstor.eu ──────────────────────────────────────── */
+function HUPanel() {
+  return (
+    <a
+      href="https://www.mojmajstor.eu"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group flex flex-col items-center gap-5 flex-1 min-w-[220px] max-w-xs px-7 py-8 rounded-2xl border border-white/10 hover:border-orange-400/40 hover:bg-white/5 transition-all duration-300 cursor-pointer no-underline"
+    >
+      <WavingFlag code="hu" width={180} height={110} speed={2.3} amplitude={10} />
+      <div className="text-center space-y-1">
+        <p className="text-white/80 text-base font-semibold tracking-wide group-hover:text-white transition-colors">
+          🤝 Üdvözöljük, Magyarország!
+        </p>
+      </div>
+      <span className="text-lg font-black tracking-wide text-orange-400 group-hover:text-orange-300 transition-colors">
+        www.mojmajstor.eu
+      </span>
+      <span className="text-xs text-white/30">Aktivna platforma 🟢</span>
     </a>
   );
 }
@@ -221,7 +244,7 @@ function BalkanPanel() {
       <span className="text-lg font-black tracking-wide text-sky-400 group-hover:text-sky-300 transition-colors">
         www.mojmajstor.eu
       </span>
-      <span className="text-xs text-white/30">Hamarosan — Uskoro</span>
+      <span className="text-xs text-white/30">Uskoro — Coming soon</span>
     </a>
   );
 }
@@ -231,16 +254,18 @@ export function Footer() {
   const siteConfig = useSiteConfig();
   return (
     <>
-      {/* ── Globális bővítés szavazás ── */}
+      {/* ── Glasanje za proširenje ── */}
       <ExpansionVote />
 
-      {/* ── Testvérplatformok sáv ── */}
+      {/* ── Sestrinske platforme ── */}
       <div className="bg-[#060e1c] border-t border-white/5">
         <div className="container mx-auto px-4 py-10">
           <p className="text-center text-xs font-bold uppercase tracking-widest text-white/20 mb-8">
-            Testvérplatformok — Sister platforms
+            Sestrinske platforme — Sister platforms
           </p>
           <div className="flex flex-wrap justify-center items-stretch gap-6">
+            <HUPanel />
+            <div className="w-px bg-white/10 self-stretch hidden sm:block" />
             <DACHPanel />
             <div className="w-px bg-white/10 self-stretch hidden sm:block" />
             <NLPanel />
@@ -257,13 +282,13 @@ export function Footer() {
             <div className="md:col-span-1 flex flex-col gap-4">
               <Link href="/" className="inline-block">
                 <span className="text-3xl font-black tracking-tight">
-                  <span className="text-[#f97316]">SZAK</span>
-                  <span className="text-white">MESTER</span>
-                  <span className="text-white/40 text-lg">.hu</span>
+                  <span className="text-[#f97316]">MOJ</span>
+                  <span className="text-white">MAJSTOR</span>
+                  <span className="text-white/40 text-lg">.eu</span>
                 </span>
               </Link>
               <p className="text-gray-400 text-sm leading-relaxed">
-                Magyarország legmegbízhatóbb szakember keresője. Találja meg a megfelelő mestert, vagy jelentkezzen kivitelezőnek!
+                Najpouzdaniji portal za traženje majstora na Balkanu. Pronađite pravog majstora ili se prijavite kao izvođač!
               </p>
               <div className="flex gap-4 text-gray-400">
                 <a href="#" className="hover:text-[#f97316] transition-colors"><SiFacebook className="w-5 h-5" /></a>
@@ -275,36 +300,36 @@ export function Footer() {
 
             {/* Column 2 */}
             <div className="flex flex-col gap-3">
-              <h3 className="text-sm font-black uppercase tracking-widest text-white/50 mb-1">Navigáció</h3>
+              <h3 className="text-sm font-black uppercase tracking-widest text-white/50 mb-1">Navigacija</h3>
               <ul className="flex flex-col gap-2 text-sm text-gray-400">
-                <li><Link href="/"                 className="hover:text-white transition-colors">Főoldal</Link></li>
-                <li><Link href="/szakmesterek"     className="hover:text-white transition-colors">Szakmester kereső</Link></li>
-                <li><Link href="/munkaborze"        className="hover:text-white transition-colors">Munkabörze</Link></li>
-                <li><Link href="/tippek-trukkok"   className="hover:text-white transition-colors">Tippek és trükkök</Link></li>
-                <li><Link href="/mesterségek"      className="hover:text-white transition-colors">Mesterségek leírása</Link></li>
-                <li><Link href="/hirdetes-feladasa" className="hover:text-white transition-colors">Hirdetés feladása</Link></li>
-                <li><Link href="/reklamanyagok"    className="hover:text-white transition-colors">Reklámanyagok</Link></li>
-                <li><Link href="/kontakt"          className="hover:text-white transition-colors">Kontakt</Link></li>
+                <li><Link href="/"                    className="hover:text-white transition-colors">Početna</Link></li>
+                <li><Link href="/majstori"            className="hover:text-white transition-colors">Traženje majstora</Link></li>
+                <li><Link href="/burza-rada"          className="hover:text-white transition-colors">Burza rada</Link></li>
+                <li><Link href="/savjeti"             className="hover:text-white transition-colors">Savjeti i trikovi</Link></li>
+                <li><Link href="/zanati"              className="hover:text-white transition-colors">Zanati – opis</Link></li>
+                <li><Link href="/objavi-oglas"        className="hover:text-white transition-colors">Objavi oglas</Link></li>
+                <li><Link href="/reklamni-materijali" className="hover:text-white transition-colors">Reklamni materijali</Link></li>
+                <li><Link href="/kontakt"             className="hover:text-white transition-colors">Kontakt</Link></li>
               </ul>
             </div>
 
             {/* Column 3 */}
             <div className="flex flex-col gap-3">
-              <h3 className="text-sm font-black uppercase tracking-widest text-white/50 mb-1">Jogi</h3>
+              <h3 className="text-sm font-black uppercase tracking-widest text-white/50 mb-1">Pravne informacije</h3>
               <ul className="flex flex-col gap-2 text-sm text-gray-400">
-                <li><Link href="/aszf"           className="hover:text-white transition-colors">ÁSZF</Link></li>
-                <li><Link href="/adatvedelem"    className="hover:text-white transition-colors">Adatvédelem (GDPR)</Link></li>
-                <li><Link href="/cookie-kezeles" className="hover:text-white transition-colors">Cookie kezelés</Link></li>
-                <li><Link href="/arjegyzek"      className="hover:text-white transition-colors">Árjegyzék</Link></li>
-                <li><Link href="/impresszum"     className="hover:text-white transition-colors">Impresszum</Link></li>
-                <li><Link href="/rolunk"         className="hover:text-white transition-colors">Rólunk</Link></li>
-                <li><Link href="/szabalyzat"     className="hover:text-white transition-colors">Szabályzat</Link></li>
+                <li><Link href="/uvjeti-koristenja" className="hover:text-white transition-colors">Uvjeti korištenja</Link></li>
+                <li><Link href="/privatnost"        className="hover:text-white transition-colors">Privatnost (GDPR)</Link></li>
+                <li><Link href="/kolacici"          className="hover:text-white transition-colors">Kolačići</Link></li>
+                <li><Link href="/cjenik"            className="hover:text-white transition-colors">Cjenik</Link></li>
+                <li><Link href="/impresum"          className="hover:text-white transition-colors">Impresum</Link></li>
+                <li><Link href="/o-nama"            className="hover:text-white transition-colors">O nama</Link></li>
+                <li><Link href="/pravila"           className="hover:text-white transition-colors">Pravila korištenja</Link></li>
               </ul>
             </div>
 
             {/* Column 4 */}
             <div className="flex flex-col gap-3">
-              <h3 className="text-sm font-black uppercase tracking-widest text-white/50 mb-1">Elérhetőség</h3>
+              <h3 className="text-sm font-black uppercase tracking-widest text-white/50 mb-1">Kontakt</h3>
               <ul className="flex flex-col gap-3 text-sm text-gray-400">
                 <li className="flex items-start gap-2">
                   <Phone className="w-4 h-4 text-[#f97316] shrink-0 mt-0.5" />
@@ -319,12 +344,21 @@ export function Footer() {
                   <span>{siteConfig.address}</span>
                 </li>
               </ul>
+              {/* Sister platforms */}
+              <div className="mt-4">
+                <p className="text-xs font-bold uppercase tracking-widest text-white/30 mb-2">Sestrinske platforme</p>
+                <ul className="flex flex-col gap-1.5 text-xs text-gray-500">
+                  <li><a href="https://www.mojmajstor.eu" target="_blank" rel="noopener noreferrer" className="hover:text-orange-400 transition-colors">🇭🇺 mojmajstor.eu (Mađarska)</a></li>
+                  <li><a href="https://www.fachmeister.eu" target="_blank" rel="noopener noreferrer" className="hover:text-orange-400 transition-colors">🇩🇪🇦🇹 fachmeister.eu (AT+DE)</a></li>
+                  <li><a href="https://www.werkbijons.eu" target="_blank" rel="noopener noreferrer" className="hover:text-orange-400 transition-colors">🇳🇱 werkbijons.eu (Nizozemska)</a></li>
+                </ul>
+              </div>
             </div>
           </div>
 
           <div className="pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-3 text-sm text-gray-500">
-            <p>© {new Date().getFullYear()} SZAKMESTER.HU — Minden jog fenntartva.</p>
-            <p>Megbízható Magyar Szolgáltatói Platform</p>
+            <p>© {new Date().getFullYear()} MOJMAJSTOR.EU — Sva prava pridržana.</p>
+            <p>Pouzdana balkanska platforma za majstore i usluge</p>
           </div>
         </div>
       </footer>

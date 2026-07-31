@@ -22,7 +22,7 @@ interface CategoryPage {
 
 export function MesterségekLeirasa() {
   useSeo({
-    title: "Mesterségek leírása – Szakmák részletes bemutatása | szakmester.hu",
+    title: "Mesterségek leírása – Szakmák részletes bemutatása | mojmajstor.eu",
     description:
       "Részletes leírások minden szakmáról: villanyszerelő, kőműves, festő, vízvezetékszerelő és még 70+ mesterség. Tudja meg, mit csinálnak, mikor hívja őket, és mire számítson.",
     keywords: "szakmák leírása, mesterségek, villanyszerelő, kőműves, festő, gázszerelő, asztalos, lakatos",

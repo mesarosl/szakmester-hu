@@ -186,7 +186,7 @@ function HogyMukodik() {
 }
 
 export function MegrendeloRegisztracio() {
-  useSeo({ title: "Megrendelő regisztráció | SZAKMESTER.hu", description: "Regisztrálj megrendelőként és adj fel munkahirdetéseket a Munkabörze oldalon." });
+  useSeo({ title: "Megrendelő regisztráció | MOJMAJSTOR.eu", description: "Regisztrálj megrendelőként és adj fel munkahirdetéseket a Munkabörze oldalon." });
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);

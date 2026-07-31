@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-const LETTERS = ["M", "O", "J", "M", "A", "J", "S", "T", "O", "R"];
+const LETTERS = ["S", "Z", "A", "K", "M", "E", "S", "T", "E", "R"];
 const BG_COLOR = "#f97316";
 const TEXT_COLOR = "#ffffff";
 const SIZE = 64;
@@ -28,7 +28,7 @@ function renderFaviconLetter(letter: string): string {
   ctx.fillStyle = BG_COLOR;
   ctx.fill();
 
-  // Letter
+  // Letter — use simple sans-serif so it always renders
   ctx.font = `bold 44px sans-serif`;
   ctx.fillStyle = TEXT_COLOR;
   ctx.textAlign = "center";
@@ -39,11 +39,13 @@ function renderFaviconLetter(letter: string): string {
 }
 
 function applyFavicon(dataUrl: string) {
+  // Remove ALL existing icon links
   const existing = document.querySelectorAll<HTMLLinkElement>(
     "link[rel='icon'], link[rel='shortcut icon'], link[rel='apple-touch-icon']"
   );
   existing.forEach((el) => el.parentNode?.removeChild(el));
 
+  // Create fresh link element
   const link = document.createElement("link");
   link.setAttribute("rel", "icon");
   link.setAttribute("type", "image/png");
@@ -55,8 +57,10 @@ export function useAnimatedFavicon() {
   useEffect(() => {
     let index = 0;
 
+    // Draw first letter right away
     applyFavicon(renderFaviconLetter(LETTERS[0]));
 
+    // Simple 1-second interval — no RAF, browsers update favicon reliably at this rate
     const timer = setInterval(() => {
       index = (index + 1) % LETTERS.length;
       applyFavicon(renderFaviconLetter(LETTERS[index]));

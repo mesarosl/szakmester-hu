@@ -2,13 +2,13 @@ import { useEffect, useRef, useState } from "react";
 
 /* ─── Country data ────────────────────────────────────────────────────────── */
 const COUNTRIES = [
-  { code: "it", flag: "🇮🇹", name: "Italia",    nameEn: "Italy",    text: "Clicca se vuoi il sito in Italia!" },
-  { code: "ro", flag: "🇷🇴", name: "România",   nameEn: "Romania",  text: "Votează dacă vrei site-ul în România!" },
-  { code: "al", flag: "🇦🇱", name: "Shqipëri",  nameEn: "Albania",  text: "Klikoni nëse doni sitin në Shqipëri!" },
-  { code: "gr", flag: "🇬🇷", name: "Ελλάδα",    nameEn: "Greece",   text: "Κάντε κλικ για την Ελλάδα!" },
-  { code: "be", flag: "🇧🇪", name: "België",    nameEn: "Belgium",  text: "Klik als je de site in België wilt!" },
-  { code: "no", flag: "🇳🇴", name: "Norge",     nameEn: "Norway",   text: "Klikk hvis du vil ha siden i Norge!" },
-  { code: "sk", flag: "🇸🇰", name: "Slovensko", nameEn: "Slovakia", text: "Kliknite ak chcete stránku na Slovensku!" },
+  { code: "it", flag: "🇮🇹", name: "Italia",    nameHr: "Italija",   text: "Glasajte za Italiju!" },
+  { code: "ro", flag: "🇷🇴", name: "România",   nameHr: "Rumunjska", text: "Glasajte za Rumunjsku!" },
+  { code: "al", flag: "🇦🇱", name: "Shqipëri",  nameHr: "Albanija",  text: "Glasajte za Albaniju!" },
+  { code: "gr", flag: "🇬🇷", name: "Ελλάδα",    nameHr: "Grčka",     text: "Glasajte za Grčku!" },
+  { code: "be", flag: "🇧🇪", name: "België",    nameHr: "Belgija",   text: "Glasajte za Belgiju!" },
+  { code: "no", flag: "🇳🇴", name: "Norge",     nameHr: "Norveška",  text: "Glasajte za Norvešku!" },
+  { code: "sk", flag: "🇸🇰", name: "Slovensko", nameHr: "Slovačka",  text: "Glasajte za Slovačku!" },
 ];
 
 const GOAL = 1000;
@@ -89,8 +89,8 @@ function CountryCard({
 
       {/* names */}
       <div className="text-center">
-        <p className="text-white font-black text-sm leading-tight">{country.name}</p>
-        <p className="text-white/40 text-xs">{country.nameEn}</p>
+        <p className="text-white font-black text-sm leading-tight">{country.nameHr}</p>
+        <p className="text-white/40 text-xs">{country.name}</p>
       </div>
 
       {/* native language prompt */}
@@ -112,7 +112,7 @@ function CountryCard({
         <button
           onClick={handleClick}
           disabled={voted}
-          title={voted ? "Already voted!" : "Vote for this country"}
+          title={voted ? "Već ste glasali!" : "Glasajte za ovu zemlju"}
           className="flex items-center justify-center w-9 h-9 rounded-full border transition-all duration-200"
           style={{
             borderColor: voted ? "rgba(255,255,255,.2)" : "#f97316",
@@ -130,7 +130,7 @@ function CountryCard({
       </div>
 
       {active && (
-        <span className="text-xs font-bold text-green-400 animate-pulse">🚀 Aktiválás folyamatban!</span>
+        <span className="text-xs font-bold text-green-400 animate-pulse">🚀 Aktivacija u tijeku!</span>
       )}
     </div>
   );
@@ -146,7 +146,7 @@ export function ExpansionVote() {
     // load already-voted from localStorage
     const v: Record<string, boolean> = {};
     COUNTRIES.forEach(c => {
-      if (localStorage.getItem("szakmester_voted_" + c.code)) v[c.code] = true;
+      if (localStorage.getItem("mojmajstor_voted_" + c.code)) v[c.code] = true;
     });
     setVoted(v);
 
@@ -187,14 +187,14 @@ export function ExpansionVote() {
         {/* header */}
         <div className="text-center mb-8">
           <p className="text-xs font-bold uppercase tracking-widest text-white/20 mb-2">
-            Global expansion — Worldwide
+            Globalno proširenje — Worldwide
           </p>
           <h3 className="text-white font-black text-xl mb-1">
-            Want this platform in your country?
+            Želite li mojmajstor.eu u vašoj zemlji?
           </h3>
           <p className="text-white/40 text-sm">
-            Click ❤️ to vote — we launch when we reach{" "}
-            <span className="text-orange-400 font-bold">1,000 votes</span> per country.
+            Kliknite ❤️ za glasanje — pokrećemo kada dosegnemo{" "}
+            <span className="text-orange-400 font-bold">1.000 glasova</span> po zemlji.
           </p>
         </div>
 
@@ -212,7 +212,7 @@ export function ExpansionVote() {
         </div>
 
         <p className="text-center text-white/20 text-xs mt-6">
-          One vote per person per country · Results are live
+          Jedan glas po osobi po zemlji · Rezultati su uživo
         </p>
       </div>
     </div>

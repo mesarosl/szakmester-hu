@@ -38,9 +38,9 @@ export function Adatvedelem() {
             <div className="bg-gray-50 rounded-xl p-5 space-y-2 text-sm">
               <p><strong>Adatkezelő neve:</strong> Szakmester.hu</p>
               <p><strong>Székhely:</strong> 1111 Budapest, Szakmester utca 1.</p>
-              <p><strong>Telefon:</strong> +36 30 654 7123</p>
-              <p><strong>E-mail:</strong> info@szakmester.hu</p>
-              <p><strong>Weboldal:</strong> www.szakmester.hu</p>
+              <p><strong>Telefon:</strong> +385 1 234 5678</p>
+              <p><strong>E-mail:</strong> info@mojmajstor.eu</p>
+              <p><strong>Weboldal:</strong> www.mojmajstor.eu</p>
             </div>
           </section>
 
@@ -91,7 +91,7 @@ export function Adatvedelem() {
                 </div>
               ))}
             </div>
-            <p className="mt-4 text-sm">Jogait az <a href="mailto:info@szakmester.hu" className="text-[#f97316] font-semibold hover:underline">info@szakmester.hu</a> e-mail címen gyakorolhatja. Kérelmére 30 napon belül válaszolunk.</p>
+            <p className="mt-4 text-sm">Jogait az <a href="mailto:info@mojmajstor.eu" className="text-[#f97316] font-semibold hover:underline">info@mojmajstor.eu</a> e-mail címen gyakorolhatja. Kérelmére 30 napon belül válaszolunk.</p>
           </section>
 
           <section>
@@ -128,7 +128,7 @@ export function Adatvedelem() {
           </section>
 
           <div className="bg-orange-50 border border-orange-100 rounded-xl p-5 text-sm text-gray-600">
-            <p><strong>Utolsó frissítés:</strong> 2024. január 1. | <strong>Kérdés?</strong> <a href="mailto:info@szakmester.hu" className="text-[#f97316] font-semibold hover:underline">info@szakmester.hu</a></p>
+            <p><strong>Utolsó frissítés:</strong> 2024. január 1. | <strong>Kérdés?</strong> <a href="mailto:info@mojmajstor.eu" className="text-[#f97316] font-semibold hover:underline">info@mojmajstor.eu</a></p>
           </div>
         </div>
       </div>

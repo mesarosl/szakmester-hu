@@ -10,7 +10,7 @@ export interface PlatformCountry {
 }
 
 export const PLATFORM_COUNTRIES: PlatformCountry[] = [
-  { code: "hu", flag: "🇭🇺", nameLocal: "Magyarország", nameHr: "Mađarska",   platform: "szakmester.hu",    url: "https://www.szakmester.hu",       isActive: true  },
+  { code: "hu", flag: "🇭🇺", nameLocal: "Magyarország", nameHr: "Mađarska",   platform: "mojmajstor.eu",    url: "https://www.mojmajstor.eu",       isActive: true  },
   { code: "at", flag: "🇦🇹", nameLocal: "Österreich",   nameHr: "Austrija",   platform: "fachmeister.eu/at",url: "https://www.fachmeister.eu",      isActive: false, comingSoon: true },
   { code: "de", flag: "🇩🇪", nameLocal: "Deutschland",  nameHr: "Njemačka",   platform: "fachmeister.eu/de",url: "https://www.fachmeister.eu",      isActive: false, comingSoon: true },
   { code: "hr", flag: "🇭🇷", nameLocal: "Hrvatska",     nameHr: "Hrvatska",   platform: "mojmajstor.eu/hr", url: "https://www.mojmajstor.eu/hr",    isActive: false, comingSoon: true },

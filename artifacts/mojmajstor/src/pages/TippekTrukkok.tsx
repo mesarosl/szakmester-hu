@@ -903,7 +903,7 @@ export function TippekTrukkok() {
       "@type": "Blog",
       "name": "Tippek & Trükkök – Szakmester.hu tudástár",
       "description": "Szakmai cikkek házigazdáknak és szakembereknek",
-      "url": "https://www.szakmester.hu/tippek-trukkok",
+      "url": "https://www.mojmajstor.eu/tippek-trukkok",
       "publisher": {
         "@type": "Organization",
         "name": "Szakmester.hu"
@@ -1066,7 +1066,7 @@ export function TippekTrukkok() {
                       <ShareButtons
                         title={article.title}
                         text={article.excerpt}
-                        url={typeof window !== "undefined" ? `${window.location.origin}/szakmester/tippek-trukkok` : "https://szakmester.hu/tippek-trukkok"}
+                        url={typeof window !== "undefined" ? `${window.location.origin}/szakmester/tippek-trukkok` : "https://mojmajstor.eu/tippek-trukkok"}
                       />
                     </div>
                     <div className="flex items-center justify-between text-xs text-gray-400">
@@ -1129,7 +1129,7 @@ export function TippekTrukkok() {
                         <ShareButtons
                           title={article.title}
                           text={article.excerpt}
-                          url={typeof window !== "undefined" ? `${window.location.origin}/szakmester/tippek-trukkok` : "https://szakmester.hu/tippek-trukkok"}
+                          url={typeof window !== "undefined" ? `${window.location.origin}/szakmester/tippek-trukkok` : "https://mojmajstor.eu/tippek-trukkok"}
                         />
                       </div>
                       <div className="flex items-center justify-between text-xs text-gray-400">
@@ -1158,7 +1158,7 @@ export function TippekTrukkok() {
                           <span className="inline-block bg-[#f97316] hover:bg-[#ea6c0a] text-white font-black text-xs px-4 py-2 rounded-lg transition-colors">
                             Ajánlatkérés →
                           </span>
-                          <div className="mt-2 text-[10px] text-white/30">szakmester.hu/reklamanyagok</div>
+                          <div className="mt-2 text-[10px] text-white/30">mojmajstor.eu/reklamanyagok</div>
                         </div>
                       </div>
                     </Link>

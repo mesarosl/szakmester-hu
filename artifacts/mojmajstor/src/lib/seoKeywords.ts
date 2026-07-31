@@ -912,12 +912,12 @@ export const PROFESSION_KEYWORDS: Record<string, string[]> = {
   ],
 
   egyeb: [
-    "egyéb szolgáltatás", "kézimunka szakember", "helyi szakember",
+    "egyéb szolgáltatás", "kézimunka szakember", "lokalni majstor",
     "házi feladatok szakember", "szakember keresés gyors", "megbízható helyi mester",
     "bármilyen munka szakember", "háztartási segítség", "kézifoglalatoskodás",
     "helyi vállalkozó", "önálló vállalkozó", "szabadúszó szakember",
     "szakember árajánlat", "szakember Budapest", "szakember vidéken",
-    "Szakmester.hu szakember", "olcsó helyi szakember", "garantált munka",
+    "Szakmester.hu szakember", "olcsó lokalni majstor", "garantált munka",
     "szakember referencia", "szakember értékelés", "szakmester keresés",
     "gyors szakember közelben", "megbízható vállalkozó", "szakember online",
     "egyedi feladatra szakember",
@@ -1010,8 +1010,8 @@ export function getCategoryKeywords(
     `${categoryOrSlug} keresés`,
     `${categoryOrSlug} szakember`,
     `${categoryOrSlug} mester`,
-    "szakmester.hu",
-    "szakember keresés Magyarország",
+    "mojmajstor.eu",
+    "traženje majstora Hrvatska",
   ];
 
   return [...new Set([...keywords, ...geo, ...universal])].join(", ");
@@ -1050,15 +1050,15 @@ export function getImageAlt(
   category?: string,
   city?: string,
 ): string {
-  if (type === "master") return `${name} ${category ?? ""} szakember fotó – ${city ?? "Magyarország"} | Szakmester.hu`.trim();
-  if (type === "job") return `${name} munkahirdetés fotó – ${category ?? ""} ${city ?? ""} | Szakmester.hu`.trim();
-  return `${name} kategória ikon – Szakmester.hu`;
+  if (type === "master") return `${name} ${category ?? ""} majstor fotografija – ${city ?? "Hrvatska"} | MojMajstor.eu`.trim();
+  if (type === "job") return `${name} oglas za posao fotografija – ${category ?? ""} ${city ?? ""} | MojMajstor.eu`.trim();
+  return `${name} kategorija ikona – MojMajstor.eu`;
 }
 
 /* ── Munkabörze SEO kulcsszavak (rotáló nagy lista) ─────────── */
 const MUNKABORZE_KW_POOL = [
   "munkabörze szakember","munkalehetőség szakembereknek","villanyszerelő megbízás","kőműves megbízás","festő munka","vízszerelő megbízás","ács munka","burkoló munka","gipszkartonos megbízás","kertész megbízás","takarítás munka","autószerelő megbízás","gumiszerelő munka","klímaszerelő megbízás","informatikus munka",
-  "ingyenes munkahirdetés szakember","szakmunka Magyarország","helyi szakember megbízás","felújítási munka hirdetés","építési munka hirdetés","asztalos munkahirdetés","lakatos megbízás","tetőfedő munka hirdetés","gázszerelő megbízás","napelem szerelő munka",
+  "ingyenes munkahirdetés szakember","szakmunka Magyarország","lokalni majstor megbízás","felújítási munka hirdetés","építési munka hirdetés","asztalos munkahirdetés","lakatos megbízás","tetőfedő munka hirdetés","gázszerelő megbízás","napelem szerelő munka",
   "munkabörze Budapest","munkabörze Debrecen","munkabörze Miskolc","munkabörze Pécs","munkabörze Győr","munkabörze Szeged","munkabörze Nyíregyháza","munkabörze Kecskemét","munkabörze Eger","munkabörze Szombathely","munkabörze Veszprém","munkabörze Székesfehérvár","munkabörze Kaposvár","munkabörze Szolnok",
   "szakember munka keresés","megbízás szakmunkás","elvégzendő munka","munkaajánlat helyi","szakmester munkabörze","ingyenes hirdetés felújítás","munkabörze 2025",
 ];
@@ -1070,7 +1070,7 @@ export function getMunkaborzeKeywords(): string {
 /* ── Szakmesterek kereső SEO ─────────────────────────────── */
 export function getSzakmesterekKeywords(activeCategory?: string, activeCity?: string): string {
   const base = [
-    "szakmester kereső","szakember keresés Magyarország","megbízható mester","helyi szakember","szakmester.hu",
+    "szakmester kereső","traženje majstora Hrvatska","pouzdani majstor","lokalni majstor","mojmajstor.eu",
     "villanyszerelő kereső","vízszerelő kereső","kőműves kereső","festő kereső","asztalos kereső",
     "burkoló kereső","gázszerelő kereső","tetőfedő kereső","klímaszerelő kereső","autószerelő kereső",
     "fodrász kereső","körmös kereső","masszőr kereső","könyvelő kereső","fordító kereső",

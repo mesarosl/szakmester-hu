@@ -33,7 +33,7 @@ export function KategoriaLeiras() {
   const catGroup = CATEGORY_GROUPS.find((g) => g.items.some((i) => i.id === slug));
 
   useSeo({
-    title: page?.metaTitle || `${catItem?.label ?? slug} – szakmester.hu`,
+    title: page?.metaTitle || `${catItem?.label ?? slug} – mojmajstor.eu`,
     description: page?.metaDescription || page?.shortDescription || `${catItem?.label ?? slug} szakemberek Magyarországon.`,
     keywords: page?.keywords || catItem?.label || slug,
   });
