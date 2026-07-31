@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/fachmeister/"
+title = "fachmeister.eu"
+version = "1.0.0"
+id = "artifacts/fachmeister"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/fachmeister/" ]
+localPort = 25572
+
+[services.development]
+run = "pnpm --filter @workspace/fachmeister run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/fachmeister", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/fachmeister/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25572"
+BASE_PATH = "/fachmeister/"

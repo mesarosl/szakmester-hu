@@ -1,0 +1,91 @@
+import { Switch, Route, Router as WouterRouter } from "wouter";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { Toaster } from "@/components/ui/toaster";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import NotFound from "@/pages/not-found";
+
+import { Layout } from "@/components/layout/Layout";
+import { Home } from "@/pages/Home";
+import { Fachleute } from "@/pages/Fachleute";
+import { Jobborse } from "@/pages/Jobborse";
+import { Kontakt } from "@/pages/Kontakt";
+import { MasterProfile } from "@/pages/MasterProfile";
+import { JobDetail } from "@/pages/JobDetail";
+import { TippsTricks } from "@/pages/TippsTricks";
+import { BerufeUebersicht } from "@/pages/BerufeUebersicht";
+import { BerufeDetail } from "@/pages/BerufeDetail";
+import { InseratAufgeben } from "@/pages/InseratAufgeben";
+import { Werbematerialien } from "@/pages/Werbematerialien";
+import { Arbeitssuchende } from "@/pages/Arbeitssuchende";
+import { Agb } from "@/pages/Agb";
+import { Datenschutz } from "@/pages/Datenschutz";
+import { CookieRichtlinien } from "@/pages/CookieRichtlinien";
+import { Preise } from "@/pages/Preise";
+import { Impressum } from "@/pages/Impressum";
+import { UberUns } from "@/pages/UberUns";
+import { Richtlinien } from "@/pages/Richtlinien";
+import { HandwerkerRegistrierung } from "@/pages/HandwerkerRegistrierung";
+import { ArbeiterRegistrierung } from "@/pages/ArbeiterRegistrierung";
+import { AuftraggeberRegistrierung } from "@/pages/AuftraggeberRegistrierung";
+import { Anmelden } from "@/pages/Anmelden";
+import { AdSenseAutoAds } from "@/components/ads/AdSenseAutoAds";
+import { useAnimatedFavicon } from "@/hooks/useAnimatedFavicon";
+
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      retry: false,
+      refetchOnWindowFocus: false,
+    }
+  }
+});
+
+function Router() {
+  return (
+    <Layout>
+      <Switch>
+        <Route path="/" component={Home} />
+        <Route path="/fachleute" component={Fachleute} />
+        <Route path="/fachleute/:id" component={MasterProfile} />
+        <Route path="/jobborse" component={Jobborse} />
+        <Route path="/jobborse/:id" component={JobDetail} />
+        <Route path="/kontakt" component={Kontakt} />
+        <Route path="/tipps-tricks" component={TippsTricks} />
+        <Route path="/berufe" component={BerufeUebersicht} />
+        <Route path="/berufe/:slug" component={BerufeDetail} />
+        <Route path="/inserat-aufgeben" component={InseratAufgeben} />
+        <Route path="/werbematerialien" component={Werbematerialien} />
+        <Route path="/arbeitssuchende" component={Arbeitssuchende} />
+        <Route path="/agb" component={Agb} />
+        <Route path="/datenschutz" component={Datenschutz} />
+        <Route path="/cookie-richtlinien" component={CookieRichtlinien} />
+        <Route path="/preise" component={Preise} />
+        <Route path="/impressum" component={Impressum} />
+        <Route path="/uber-uns" component={UberUns} />
+        <Route path="/richtlinien" component={Richtlinien} />
+        <Route path="/registrierung/handwerker" component={HandwerkerRegistrierung} />
+        <Route path="/registrierung/arbeiter" component={ArbeiterRegistrierung} />
+        <Route path="/registrierung/auftraggeber" component={AuftraggeberRegistrierung} />
+        <Route path="/anmelden" component={Anmelden} />
+        <Route component={NotFound} />
+      </Switch>
+    </Layout>
+  );
+}
+
+function App() {
+  useAnimatedFavicon();
+  return (
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <AdSenseAutoAds />
+        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+          <Router />
+        </WouterRouter>
+        <Toaster />
+      </TooltipProvider>
+    </QueryClientProvider>
+  );
+}
+
+export default App;

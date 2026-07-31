@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/mojmajstor/"
+title = "mojmajstor.eu"
+version = "1.0.0"
+id = "artifacts/mojmajstor"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/mojmajstor/" ]
+localPort = 25634
+
+[services.development]
+run = "pnpm --filter @workspace/mojmajstor run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/mojmajstor", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/mojmajstor/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25634"
+BASE_PATH = "/mojmajstor/"
