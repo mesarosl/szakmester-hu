@@ -23,6 +23,8 @@ export const szakmesterMastersTable = pgTable("szakmester_masters", {
   category: text("category").notNull(),
   city: text("city").notNull(),
   county: text("county").notNull(),
+  countryCode: text("country_code").notNull().default("hu"),           // origin country
+  advertiseRegions: jsonb("advertise_regions").$type<{country:string;region?:string}[]>().default([]), // premium cross-border
   phone: text("phone"),
   email: text("email"),
   description: text("description").notNull(),
@@ -60,6 +62,7 @@ export const szakmesterJobsTable = pgTable("szakmester_jobs", {
   category: text("category").notNull(),
   city: text("city").notNull(),
   county: text("county").notNull(),
+  countryCode: text("country_code").notNull().default("hu"),
   zipCode: text("zip_code"),
   latitude: real("latitude"),
   longitude: real("longitude"),
@@ -98,6 +101,8 @@ export const szakmesterJobSeekersTable = pgTable("szakmester_job_seekers", {
   name: text("name").notNull(),
   county: text("county").notNull(),
   city: text("city").notNull(),
+  countryCode: text("country_code").notNull().default("hu"),
+  advertiseRegions: jsonb("advertise_regions").$type<{country:string;region?:string}[]>().default([]),
   birthYear: integer("birth_year").notNull(),
   specialty: text("specialty").notNull(),
   workHistory: text("work_history").notNull(),

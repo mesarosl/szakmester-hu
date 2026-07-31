@@ -13,6 +13,7 @@
     "seed:placeholders": "tsx ./src/seed-placeholder-masters.ts",
     "generate:sitemap": "tsx ./src/generate-sitemap.ts",
     "generate:category-pages": "tsx ./src/generate-category-pages.ts",
+    "seed:regions": "tsx ./src/seed-platform-regions.ts",
     "deploy:ftp": "tsx ./src/ftp-deploy.ts",
     "deploy:admin": "tsx ./src/ftp-deploy-admin.ts",
     "upload:admin-php": "tsx ./src/upload-admin-php.ts",
