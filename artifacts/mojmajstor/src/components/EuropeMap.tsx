@@ -3,7 +3,7 @@ import { ComposableMap, Geographies, Geography } from "react-simple-maps";
 import { PLATFORM_COUNTRIES, PlatformCountry } from "@/lib/europe-countries";
 
 const GEO_URL =
-  "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json";
+  "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json";
 
 // Numeric ISO-3166 → alpha-2 for European countries
 const NUM_TO_A2: Record<number, string> = {
