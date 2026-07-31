@@ -2,11 +2,10 @@ import { useState } from "react";
 import { ComposableMap, Geographies, Geography } from "react-simple-maps";
 import { PLATFORM_COUNTRIES, PlatformCountry } from "@/lib/europe-countries";
 
-// Free topojson from jsdelivr – loaded by the browser at runtime
 const GEO_URL =
-  "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json";
+  "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json";
 
-// Numeric ISO-3166 → alpha-2 mapping for European countries
+// Numeric ISO-3166 → alpha-2 for European countries
 const NUM_TO_A2: Record<number, string> = {
   8:   "al", 20:  "ad", 40:  "at", 56:  "be", 70:  "ba",
   100: "bg", 112: "by", 191: "hr", 196: "cy", 203: "cz",
@@ -15,14 +14,12 @@ const NUM_TO_A2: Record<number, string> = {
   440: "lt", 442: "lu", 498: "md", 499: "me", 807: "mk",
   470: "mt", 528: "nl", 578: "no", 616: "pl", 620: "pt",
   642: "ro", 688: "rs", 703: "sk", 705: "si", 724: "es",
-  752: "se", 756: "ch", 804: "ua", 826: "gb", 8:   "al",
-  792: "tr", // Turkey (partial)
+  752: "se", 756: "ch", 804: "ua", 826: "gb", 705: "si",
+  352: "is",
 };
 
-// Only show these countries on the map (skip Americas, Africa, Asia, etc.)
 const EU_CODES = new Set(Object.keys(NUM_TO_A2).map(Number));
 
-// Platform lookup: alpha-2 code → PlatformCountry
 const platformMap = new Map(PLATFORM_COUNTRIES.map((c) => [c.code, c]));
 
 interface Props {
@@ -44,17 +41,17 @@ export function EuropeMap({ onCountryClick }: Props) {
 
   function getFill(code: string) {
     const p = platformMap.get(code);
-    if (!p) return "#1e2a3a";           // inactive grey-blue
-    if (p.isActive) return "#f97316";   // active orange
-    if (p.comingSoon) return "rgba(249,115,22,0.38)"; // coming-soon translucent
-    return "#1e2a3a";
+    if (!p) return "#2a3f5f";
+    if (p.isActive) return "#f97316";
+    if (p.comingSoon) return "#c2540a";
+    return "#2a3f5f";
   }
 
   function getStroke(code: string) {
     const p = platformMap.get(code);
-    if (p?.isActive) return "#ea6c0a";
-    if (p?.comingSoon) return "#f9731680";
-    return "#0d1117";
+    if (p?.isActive) return "#fed7aa";
+    if (p?.comingSoon) return "#fdba74";
+    return "#0f1f3a";
   }
 
   function handleMove(
@@ -86,8 +83,8 @@ export function EuropeMap({ onCountryClick }: Props) {
     <div className="relative w-full select-none">
       <ComposableMap
         projection="geoMercator"
-        projectionConfig={{ center: [17, 51], scale: 780 }}
-        width={620}
+        projectionConfig={{ center: [15, 52], scale: 560 }}
+        width={700}
         height={520}
         style={{ width: "100%", height: "auto" }}
       >
@@ -99,23 +96,26 @@ export function EuropeMap({ onCountryClick }: Props) {
                 const numCode = Number(geo.id);
                 const a2 = NUM_TO_A2[numCode] ?? "";
                 const isPlatform = platformMap.has(a2);
+                const fill = getFill(a2);
                 return (
                   <Geography
                     key={geo.rsmKey}
                     geography={geo}
-                    fill={getFill(a2)}
+                    fill={fill}
                     stroke={getStroke(a2)}
-                    strokeWidth={0.6}
+                    strokeWidth={isPlatform ? 1 : 0.5}
                     style={{
                       default: { outline: "none" },
                       hover: {
-                        fill: isPlatform ? "#fde68a" : "#253545",
+                        fill: isPlatform ? "#fde68a" : "#3a5a8a",
                         outline: "none",
                         cursor: isPlatform ? "pointer" : "default",
                       },
                       pressed: { outline: "none" },
                     }}
-                    onMouseMove={(evt) => handleMove(evt, numCode, geo.properties?.name ?? "")}
+                    onMouseMove={(evt) =>
+                      handleMove(evt, numCode, geo.properties?.name ?? "")
+                    }
                     onMouseLeave={handleLeave}
                     onClick={() => handleClick(numCode)}
                   />
@@ -125,11 +125,10 @@ export function EuropeMap({ onCountryClick }: Props) {
         </Geographies>
       </ComposableMap>
 
-      {/* Floating tooltip */}
       {tooltip.visible && (
         <div
           className="pointer-events-none absolute z-50 rounded-xl border border-white/10 bg-[#0f1f4a]/95 px-3 py-2 text-white shadow-xl backdrop-blur-sm"
-          style={{ left: tooltip.x + 12, top: tooltip.y - 10, minWidth: 140 }}
+          style={{ left: tooltip.x + 14, top: tooltip.y - 12, minWidth: 140 }}
         >
           {tooltip.country ? (
             <>
