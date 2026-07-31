@@ -3,6 +3,15 @@ name: Testvérplatformok — fachmeister.eu + mojmajstor.eu
 description: Teljes tervdokumentum a szakmester.hu testvérplatformjaihoz; domainstruktúra, nyelvek, DB-bővítés, premium kereszthatáros hirdetés, tartalomkezelési logika.
 ---
 
+## Domainstruktúra — VÉGLEGES (v2)
+
+| Domain | Ország | Platform neve |
+|---|---|---|
+| www.szakmester.hu | 🇭🇺 Magyarország | szakmester |
+| www.fachmeister.eu | 🇩🇪🇦🇹 Németország + Ausztria | fachmeister |
+| www.werkbijons.eu | 🇳🇱 Hollandia | werkbijons |
+| www.mojmajstor.eu | 🇭🇷🇷🇸🇸🇮🇧🇦🇲🇪🇲🇰 Délszláv országok | mojmajstor |
+
 ## Domainstruktúra — VÉGLEGES
 
 | URL | Tartalom |

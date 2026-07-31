@@ -19,6 +19,7 @@ const COUNTRIES = [
   { code: "ba", nameLocal: "Bosna i Hercegovina", nameHu: "Bosznia-Hercegovina", nameEn: "Bosnia and Herzegovina", flagEmoji: "🇧🇦", script: "latin", platform: "mojmajstor", urlPath: "/ba", isActive: false, sortOrder: 7 },
   { code: "me", nameLocal: "Crna Gora",   nameHu: "Montenegró",   nameEn: "Montenegro",      flagEmoji: "🇲🇪", script: "latin",    platform: "mojmajstor",  urlPath: "/me", isActive: false, sortOrder: 8 },
   { code: "mk", nameLocal: "Македонија",  nameHu: "Macedónia",    nameEn: "North Macedonia", flagEmoji: "🇲🇰", script: "cyrillic", platform: "mojmajstor",  urlPath: "/mk", isActive: false, sortOrder: 9 },
+  { code: "nl", nameLocal: "Nederland",   nameHu: "Hollandia",    nameEn: "Netherlands",     flagEmoji: "🇳🇱", script: "latin",    platform: "werkbijons",  urlPath: "/",   isActive: false, sortOrder: 10 },
 ];
 
 // ── Region definitions ────────────────────────────────────────────────────────
@@ -153,6 +154,20 @@ const REGIONS: Region[] = [
   { countryCode:"me", code:"me-gu", nameLocal:"Gusinje",      nameHu:"Gusinje",     nameEn:"Gusinje",      regionType:"municipality", sortOrder:23 },
   { countryCode:"me", code:"me-tu", nameLocal:"Tuzi",         nameHu:"Tuzi",        nameEn:"Tuzi",         regionType:"municipality", sortOrder:24 },
   { countryCode:"me", code:"me-ze", nameLocal:"Zeta",         nameHu:"Zeta",        nameEn:"Zeta",         regionType:"municipality", sortOrder:25 },
+
+  // ── Netherlands (Provincies) ────────────────────────────────────────────────
+  { countryCode:"nl", code:"nl-gr", nameLocal:"Groningen",     nameHu:"Groningen",     nameEn:"Groningen",     regionType:"province", sortOrder:1  },
+  { countryCode:"nl", code:"nl-fr", nameLocal:"Friesland",     nameHu:"Friesland",     nameEn:"Friesland",     regionType:"province", sortOrder:2  },
+  { countryCode:"nl", code:"nl-dr", nameLocal:"Drenthe",       nameHu:"Drenthe",       nameEn:"Drenthe",       regionType:"province", sortOrder:3  },
+  { countryCode:"nl", code:"nl-ov", nameLocal:"Overijssel",    nameHu:"Overijssel",    nameEn:"Overijssel",    regionType:"province", sortOrder:4  },
+  { countryCode:"nl", code:"nl-fl", nameLocal:"Flevoland",     nameHu:"Flevoland",     nameEn:"Flevoland",     regionType:"province", sortOrder:5  },
+  { countryCode:"nl", code:"nl-ge", nameLocal:"Gelderland",    nameHu:"Gelderland",    nameEn:"Gelderland",    regionType:"province", sortOrder:6  },
+  { countryCode:"nl", code:"nl-ut", nameLocal:"Utrecht",       nameHu:"Utrecht",       nameEn:"Utrecht",       regionType:"province", sortOrder:7  },
+  { countryCode:"nl", code:"nl-nh", nameLocal:"Noord-Holland", nameHu:"Észak-Holland", nameEn:"North Holland", regionType:"province", sortOrder:8  },
+  { countryCode:"nl", code:"nl-zh", nameLocal:"Zuid-Holland",  nameHu:"Dél-Holland",   nameEn:"South Holland", regionType:"province", sortOrder:9  },
+  { countryCode:"nl", code:"nl-ze", nameLocal:"Zeeland",       nameHu:"Zeeland",       nameEn:"Zeeland",       regionType:"province", sortOrder:10 },
+  { countryCode:"nl", code:"nl-nb", nameLocal:"Noord-Brabant", nameHu:"Észak-Brabant", nameEn:"North Brabant", regionType:"province", sortOrder:11 },
+  { countryCode:"nl", code:"nl-li", nameLocal:"Limburg",       nameHu:"Limburg",       nameEn:"Limburg",       regionType:"province", sortOrder:12 },
 
   // ── North Macedonia (Statistički regioni) ────────────────────────────────────
   { countryCode:"mk", code:"mk-sk", nameLocal:"Скопски регион",       nameHu:"Szkopjei régió",         nameEn:"Skopje Region",          regionType:"county", sortOrder:1 },

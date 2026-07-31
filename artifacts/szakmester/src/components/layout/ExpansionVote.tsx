@@ -2,14 +2,13 @@ import { useEffect, useRef, useState } from "react";
 
 /* ─── Country data ────────────────────────────────────────────────────────── */
 const COUNTRIES = [
-  { code: "it", flag: "🇮🇹", name: "Italia",     nameEn: "Italy",       text: "Clicca se vuoi il sito in Italia!" },
-  { code: "ro", flag: "🇷🇴", name: "România",    nameEn: "Romania",     text: "Votează dacă vrei site-ul în România!" },
-  { code: "al", flag: "🇦🇱", name: "Shqipëri",   nameEn: "Albania",     text: "Klikoni nëse doni sitin në Shqipëri!" },
-  { code: "gr", flag: "🇬🇷", name: "Ελλάδα",     nameEn: "Greece",      text: "Κάντε κλικ για την Ελλάδα!" },
-  { code: "nl", flag: "🇳🇱", name: "Nederland",  nameEn: "Netherlands", text: "Klik als je de site in Nederland wilt!" },
-  { code: "be", flag: "🇧🇪", name: "België",     nameEn: "Belgium",     text: "Klik als je de site in België wilt!" },
-  { code: "no", flag: "🇳🇴", name: "Norge",      nameEn: "Norway",      text: "Klikk hvis du vil ha siden i Norge!" },
-  { code: "sk", flag: "🇸🇰", name: "Slovensko",  nameEn: "Slovakia",    text: "Kliknite ak chcete stránku na Slovensku!" },
+  { code: "it", flag: "🇮🇹", name: "Italia",    nameEn: "Italy",    text: "Clicca se vuoi il sito in Italia!" },
+  { code: "ro", flag: "🇷🇴", name: "România",   nameEn: "Romania",  text: "Votează dacă vrei site-ul în România!" },
+  { code: "al", flag: "🇦🇱", name: "Shqipëri",  nameEn: "Albania",  text: "Klikoni nëse doni sitin në Shqipëri!" },
+  { code: "gr", flag: "🇬🇷", name: "Ελλάδα",    nameEn: "Greece",   text: "Κάντε κλικ για την Ελλάδα!" },
+  { code: "be", flag: "🇧🇪", name: "België",    nameEn: "Belgium",  text: "Klik als je de site in België wilt!" },
+  { code: "no", flag: "🇳🇴", name: "Norge",     nameEn: "Norway",   text: "Klikk hvis du vil ha siden i Norge!" },
+  { code: "sk", flag: "🇸🇰", name: "Slovensko", nameEn: "Slovakia", text: "Kliknite ak chcete stránku na Slovensku!" },
 ];
 
 const GOAL = 1000;

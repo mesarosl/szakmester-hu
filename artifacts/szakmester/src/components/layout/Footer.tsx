@@ -100,6 +100,29 @@ const BALKAN = [
 ];
 
 /* ─── DACH left panel ─────────────────────────────────────────────────── */
+/* ─── NL panel — werkbijons.eu ──────────────────── */
+function NLPanel() {
+  return (
+    <a
+      href="https://www.werkbijons.eu"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group flex flex-col items-center gap-5 flex-1 min-w-[220px] max-w-xs px-7 py-8 rounded-2xl border border-white/10 hover:border-orange-400/40 hover:bg-white/5 transition-all duration-300 cursor-pointer no-underline"
+    >
+      <WavingFlag code="nl" width={180} height={110} speed={2.1} amplitude={10} />
+      <div className="text-center space-y-1">
+        <p className="text-white/80 text-base font-semibold tracking-wide group-hover:text-white transition-colors">
+          🤝 Welkom, Nederland
+        </p>
+      </div>
+      <span className="text-lg font-black tracking-wide text-orange-400 group-hover:text-orange-300 transition-colors">
+        www.werkbijons.eu
+      </span>
+      <span className="text-xs text-white/30">Hamarosan — Binnenkort</span>
+    </a>
+  );
+}
+
 function DACHPanel() {
   return (
     <a
@@ -219,6 +242,8 @@ export function Footer() {
           </p>
           <div className="flex flex-wrap justify-center items-stretch gap-6">
             <DACHPanel />
+            <div className="w-px bg-white/10 self-stretch hidden sm:block" />
+            <NLPanel />
             <div className="w-px bg-white/10 self-stretch hidden sm:block" />
             <BalkanPanel />
           </div>
