@@ -55,6 +55,14 @@ externalPort = 3000
 localPort = 25465
 externalPort = 3003
 
+[[ports]]
+localPort = 25572
+externalPort = 3004
+
+[[ports]]
+localPort = 25634
+externalPort = 3005
+
 [userenv]
 
 [userenv.shared]
