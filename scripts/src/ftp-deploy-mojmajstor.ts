@@ -25,7 +25,7 @@ async function deploy() {
   const host     = process.env.FTP_HOST;
   const user     = process.env.FTP_USER;
   const password = process.env.FTP_PASSWORD;
-  const dir      = process.env.FTP_DIR ?? "/mojmajstor.eu/public_html/";
+  const dir      = "/mojmajstor.eu/public_html/";
 
   if (!host || !user || !password) {
     console.error("❌ Hiányzó env: FTP_HOST, FTP_USER, FTP_PASSWORD");

@@ -1,9 +1,8 @@
 /**
- * Teljes deploy script — DB export + build + FTP feltöltés
- * 1. Valós adatokat exportál a DB-ből JSON fájlokba
- * 2. Buildi a statikus React oldalt
- * 3. index.static.html → index.html átnevezés (Apache kompatibilitás)
- * 4. Feltölti FTP-n a Loopia szerverre
+ * Deploy script — build + FTP feltöltés (fachmeister.eu)
+ * 1. Buildi a statikus React oldalt
+ * 2. index.static.html → index.html átnevezés
+ * 3. Feltölti FTP-n a Loopia szerverre
  *
  * Futtatás: pnpm --filter @workspace/scripts run deploy:fachmeister
  */
@@ -26,7 +25,7 @@ async function deploy() {
   const host     = process.env.FTP_HOST;
   const user     = process.env.FTP_USER;
   const password = process.env.FTP_PASSWORD;
-  const dir      = process.env.FTP_DIR ?? "/fachmeister.eu/public_html/";
+  const dir      = "/fachmeister.eu/public_html/";
 
   if (!host || !user || !password) {
     console.error("❌ Hiányzó env: FTP_HOST, FTP_USER, FTP_PASSWORD");
@@ -37,16 +36,8 @@ async function deploy() {
   console.log("  fachmeister.eu → Loopia FTP Deploy");
   console.log("════════════════════════════════════════════");
 
-  // 1. DB export
-  await runStep("📦 1/4  Adatok exportálása DB-ből...", () => {
-    execSync(
-      "pnpm --filter @workspace/scripts run dump:data",
-      { stdio: "inherit", cwd: ROOT }
-    );
-  });
-
-  // 2. Static build
-  await runStep("🔨 2/4  Statikus build...", () => {
+  // 1. Static build
+  await runStep("🔨 1/3  Statikus build...", () => {
     execSync(
       "pnpm --filter @workspace/fachmeister exec vite build --config vite.config.static.ts",
       { stdio: "inherit", cwd: ROOT }
@@ -58,8 +49,8 @@ async function deploy() {
     process.exit(1);
   }
 
-  // 3. index.static.html → index.html (Apache a "index.html"-t keresi)
-  await runStep("📄 3/4  index.html elkészítése...", () => {
+  // 2. index.static.html → index.html
+  await runStep("📄 2/3  index.html elkészítése...", () => {
     const staticHtml = path.join(DIST, "index.static.html");
     const indexHtml  = path.join(DIST, "index.html");
     if (fs.existsSync(staticHtml)) {
@@ -68,15 +59,14 @@ async function deploy() {
     } else if (fs.existsSync(indexHtml)) {
       console.log("   index.html már létezik");
     } else {
-      throw new Error("Sem index.static.html, sem index.html nem található a dist-static-ban!");
+      throw new Error("Sem index.static.html, sem index.html nem található!");
     }
   });
 
-  // 4. FTP feltöltés
-  await runStep(`📤 4/4  FTP feltöltés → ${host}${dir}`, async () => {
+  // 3. FTP feltöltés
+  await runStep(`📤 3/3  FTP feltöltés → ${host}${dir}`, async () => {
     const client = new ftp.Client();
     client.ftp.verbose = false;
-
     try {
       await client.access({ host, user, password, secure: false });
       await client.ensureDir(dir);
