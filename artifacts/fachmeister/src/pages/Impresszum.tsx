@@ -49,9 +49,9 @@ export function Impresszum() {
           <section>
             <h2 className="text-xl font-black text-[#0f1f4a] mb-4 pb-2 border-b border-gray-100">Tárhelyszolgáltató</h2>
             <div className="bg-gray-50 rounded-xl p-5 text-sm space-y-2">
-              <p><strong>Szolgáltató neve:</strong> Replit, Inc.</p>
-              <p><strong>Cím:</strong> 155 Constitution Dr, Menlo Park, CA 94025, USA</p>
-              <p><strong>Weboldal:</strong> <a href="https://replit.com" target="_blank" rel="noopener noreferrer" className="text-[#f97316] hover:underline">www.replit.com</a></p>
+              <p><strong>Szolgáltató neve:</strong> Loopia AB</p>
+              <p><strong>Cím:</strong> Kungsgatan 63, 753 18 Uppsala, Svédország</p>
+              <p><strong>Weboldal:</strong> <a href="https://www.loopia.com" target="_blank" rel="noopener noreferrer" className="text-[#f97316] hover:underline">www.loopia.com</a></p>
             </div>
           </section>
 
