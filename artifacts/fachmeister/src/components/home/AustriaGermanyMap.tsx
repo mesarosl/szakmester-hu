@@ -10,7 +10,7 @@ import { DE_STATE_PATHS } from "./deData";
 /* ─── Trade icon ────────────────────────────────────────────── */
 function TradeIcon({ id, label, country }: { id: string; label: string; country: "AT" | "DE" }) {
   return (
-    <Link href={`/fachleute?search=${encodeURIComponent(label)}&country=${country}`}>
+    <Link href={`/meister?suche=${encodeURIComponent(label)}&land=${country}`}>
       <div className="flex flex-col items-center gap-1.5 group cursor-pointer">
         <div
           className="w-14 h-14 rounded-full flex items-center justify-center shadow-sm group-hover:shadow-md group-hover:scale-110 transition-all duration-200 border-2 bg-white"
@@ -289,7 +289,7 @@ export function AustriaGermanyMap() {
                     </div>
                     <div className="text-xs opacity-70">Handwerker</div>
                   </div>
-                  <Link href={`/fachleute?county=${displayRegion.id}&country=${activeCountry}`}>
+                  <Link href={`/meister?bundesland=${displayRegion.id}&land=${activeCountry}`}>
                     <button
                       className="font-bold px-4 py-2 rounded-lg text-sm whitespace-nowrap transition-colors shadow"
                       style={{
@@ -403,7 +403,7 @@ export function AustriaGermanyMap() {
                     {currentTab.count} Berufe
                   </span>
                 </div>
-                <Link href={`/fachleute?country=${activeCountry}`}>
+                <Link href={`/meister?land=${activeCountry}`}>
                   <span className="text-white/80 text-[11px] font-semibold hover:text-white transition-colors">Alle →</span>
                 </Link>
               </div>
@@ -416,7 +416,7 @@ export function AustriaGermanyMap() {
               </div>
               <div className="bg-gray-50 border-t border-gray-100 px-4 py-3 flex items-center justify-between">
                 <span className="text-xs text-gray-400 font-medium">Klicken Sie auf einen Beruf zum Suchen</span>
-                <Link href={`/fachleute?country=${activeCountry}`}>
+                <Link href={`/meister?land=${activeCountry}`}>
                   <button
                     type="button"
                     className="text-xs font-black px-3 py-1.5 rounded-lg text-white transition-all hover:opacity-90"
@@ -433,7 +433,7 @@ export function AustriaGermanyMap() {
                 <div className="text-sm font-black mb-0.5">Beruf nicht gefunden?</div>
                 <div className="text-blue-300 text-xs">74+ Berufe — Ihr Fachmann ist dabei</div>
               </div>
-              <Link href={`/fachleute?country=${activeCountry}`}>
+              <Link href={`/meister?land=${activeCountry}`}>
                 <button className="bg-[#f97316] hover:bg-[#ea6c0a] text-white font-black px-4 py-2.5 rounded-xl transition-colors text-sm whitespace-nowrap shadow-lg shadow-orange-900/30">
                   🔍 Durchsuchen
                 </button>

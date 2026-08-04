@@ -457,7 +457,7 @@ export function Home() {
               <span className="text-xs font-black uppercase tracking-widest text-[#f97316]">Empfohlene Handwerker</span>
               <h2 className="text-3xl font-black text-[#0f1f4a] mt-1">Top 6 Fachmeister</h2>
             </div>
-            <Link href="/fachleute">
+            <Link href="/meister">
               <Button variant="outline" className="hidden sm:flex border-[#1e3a8a] text-[#1e3a8a] hover:bg-[#1e3a8a] hover:text-white font-bold">
                 Alle ansehen
               </Button>

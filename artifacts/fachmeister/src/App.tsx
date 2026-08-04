@@ -47,8 +47,8 @@ function Router() {
     <Layout>
       <Switch>
         <Route path="/" component={Home} />
-        <Route path="/fachleute" component={Fachleute} />
-        <Route path="/fachleute/:id" component={MasterProfile} />
+        <Route path="/meister" component={Fachleute} />
+        <Route path="/meister/:id" component={MasterProfile} />
         <Route path="/jobborse" component={Jobborse} />
         <Route path="/jobborse/:id" component={JobDetail} />
         <Route path="/kontakt" component={Kontakt} />

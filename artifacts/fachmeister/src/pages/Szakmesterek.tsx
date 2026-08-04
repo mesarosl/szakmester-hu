@@ -14,31 +14,31 @@ import { searchSettlements } from "@/lib/de-at-settlements";
 const SIDEBAR_ADS = [
   {
     emoji: "🏗️",
-    tag: "Prémium hirdetés",
-    title: "Az Ön vállalkozása ide kerülhetne!",
-    body: "Napi 50 000+ látogató, célzott elérés. Prémium sidebar pozíció.",
-    cta: "Ajánlatkérés →",
-    link: "/reklamanyagok",
+    tag: "Premium-Werbung",
+    title: "Ihr Unternehmen könnte hier stehen!",
+    body: "50.000+ Besucher täglich, gezielte Reichweite. Premium-Sidebar-Position.",
+    cta: "Angebot anfragen →",
+    link: "/werbematerialien",
     grad: "from-[#0f1f4a] to-[#1e3a8a]",
     btn: "#f97316",
   },
   {
     emoji: "⚡",
-    tag: "Szakmester hirdetés",
-    title: "Hirdetés feladása egyszerűen",
-    body: "Adja fel munkáját 2 perc alatt. Szakemberek azonnal látják.",
-    cta: "Hirdetést feladok →",
-    link: "/hirdetes-feladasa",
+    tag: "Inserat aufgeben",
+    title: "Inserat in 2 Minuten aufgeben",
+    body: "Geben Sie Ihre Arbeit in 2 Minuten auf. Handwerker sehen es sofort.",
+    cta: "Inserat aufgeben →",
+    link: "/inserat-aufgeben",
     grad: "from-[#c2410c] to-[#f97316]",
     btn: "#ffffff",
   },
   {
     emoji: "👷",
-    tag: "Ingyenes regisztráció",
-    title: "Mesterként regisztráljon ingyen!",
-    body: "Lépjen be Magyarország legnagyobb szakember adatbázisába.",
-    cta: "Regisztrálok →",
-    link: "/regisztracio/mester",
+    tag: "Kostenlose Registrierung",
+    title: "Als Handwerker kostenlos registrieren!",
+    body: "Treten Sie Österreichs & Deutschlands größter Handwerker-Datenbank bei.",
+    cta: "Jetzt registrieren →",
+    link: "/registrierung/handwerker",
     grad: "from-[#065f46] to-[#059669]",
     btn: "#ffffff",
   },
@@ -85,7 +85,7 @@ function SidebarRotatingAd() {
       </div>
       {/* Ad dots indicator */}
       <div className="bg-white border-t border-gray-100 px-4 py-2 flex items-center justify-between">
-        <span className="text-[10px] text-gray-400 uppercase tracking-widest">Hirdetés</span>
+        <span className="text-[10px] text-gray-400 uppercase tracking-widest">Werbung</span>
         <div className="flex gap-1">
           {SIDEBAR_ADS.map((_, i) => (
             <button
@@ -123,7 +123,7 @@ function MobileStickyAd() {
         </div>
         <Link href={ad.link} className="shrink-0">
           <button className="bg-white/20 hover:bg-white/30 text-white font-black text-[11px] px-3 py-1.5 rounded-lg transition-all whitespace-nowrap">
-            Részletek
+            Details
           </button>
         </Link>
         <button

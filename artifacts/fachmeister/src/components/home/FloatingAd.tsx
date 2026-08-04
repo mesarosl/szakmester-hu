@@ -5,18 +5,18 @@ import { Button } from "@/components/ui/button";
 
 const ADS = [
   {
-    title: "Hirdessenek nálunk!",
-    body: "Érje el Magyarország 50.000+ szakemberét és háztulajdonosát. Prémium banner pozíciók elérhetők!",
-    cta: "Érdekel a hirdetés",
+    title: "Werben Sie bei uns!",
+    body: "Erreichen Sie 50.000+ Handwerker und Hausbesitzer in Österreich & Deutschland. Premium-Banner-Positionen verfügbar!",
+    cta: "Zur Werbung",
     color: "from-[#1e3a8a] to-[#1e40af]",
-    link: "/reklamanyagok",
+    link: "/werbematerialien",
   },
   {
-    title: "Regisztráljon mesterként!",
-    body: "Ingyenes profil, korlátlan ajánlat. Lépjen be Magyarország legnagyobb szakember adatbázisába.",
-    cta: "Regisztrálok ingyen",
+    title: "Als Handwerker registrieren!",
+    body: "Kostenloses Profil, unbegrenzte Angebote. Treten Sie Österreichs & Deutschlands größter Handwerker-Datenbank bei.",
+    cta: "Kostenlos registrieren",
     color: "from-[#c2410c] to-[#f97316]",
-    link: "/regisztracio/mester",
+    link: "/registrierung/handwerker",
   },
 ];
 

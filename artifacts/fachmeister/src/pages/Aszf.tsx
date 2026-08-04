@@ -39,7 +39,7 @@ export function Aszf() {
             <div className="bg-gray-50 rounded-xl p-5 space-y-2 text-sm">
               <p><strong>Cégnév:</strong> Szakmester.hu</p>
               <p><strong>Székhely:</strong> 1111 Budapest, Szakmester utca 1.</p>
-              <p><strong>Telefonszám:</strong> +36 30 654 7123</p>
+              <p><strong>Telefon:</strong> +43 650 963 6300</p>
               <p><strong>E-mail:</strong> info@szakmester.hu</p>
               <p><strong>Weboldal:</strong> www.szakmester.hu</p>
             </div>
@@ -109,7 +109,7 @@ export function Aszf() {
 
           <div className="bg-orange-50 border border-orange-100 rounded-xl p-5 text-sm text-gray-600">
             <p><strong>Hatálybalépés:</strong> 2024. január 1.</p>
-            <p className="mt-1"><strong>Kérdés?</strong> Írjon nekünk: <a href="mailto:info@szakmester.hu" className="text-[#f97316] font-semibold hover:underline">info@szakmester.hu</a> | <a href="tel:+36306547123" className="text-[#f97316] font-semibold hover:underline">+36 30 654 7123</a></p>
+            <p className="mt-1"><strong>Kérdés?</strong> Írjon nekünk: <a href="mailto:info@szakmester.hu" className="text-[#f97316] font-semibold hover:underline">info@szakmester.hu</a> | <a href="tel:+436509636300" className="text-[#f97316] font-semibold hover:underline">+43 650 963 6300</a></p>
           </div>
         </div>
       </div>

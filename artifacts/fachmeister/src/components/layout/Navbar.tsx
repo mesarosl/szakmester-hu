@@ -9,7 +9,7 @@ const NAV_ITEMS = [
   { label: "Startseite", path: "/" },
   { label: "🇦🇹 Österreich", path: "/at" },
   { label: "🇩🇪 Deutschland", path: "/de" },
-  { label: "Handwerker-Suche", path: "/fachleute" },
+  { label: "Handwerker-Suche", path: "/meister" },
   { label: "Jobbörse", path: "/jobborse" },
   { label: "Tipps & Tricks", path: "/tipps-tricks" },
   { label: "Inserat aufgeben", path: "/inserat-aufgeben" },

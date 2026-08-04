@@ -374,28 +374,28 @@ export function MasterDetail({ master, onClose }: { master: Master; onClose: () 
 
           {/* Share buttons */}
           <ShareButtons
-            title={`${master.category} – szakmester.hu`}
-            text={`${master.description.slice(0, 120)}... | ${master.city}, ${master.county} megye`}
-            phone={"+36306547123"}
-            url={`https://szakmester.hu/#/szakmesterek/${master.id}`}
+            title={`${master.category} – fachmeister.eu`}
+            text={`${master.description.slice(0, 120)}... | ${master.city}, ${master.county}`}
+            phone={"+43 650 963 6300"}
+            url={`https://www.fachmeister.eu/#/fachleute/${master.id}`}
           />
 
           {/* CTA */}
           <div className="rounded-2xl p-5 text-white text-center" style={{ background: "linear-gradient(135deg,#0f1f4a,#1e3a8a)" }}>
-            <p className="font-black text-base mb-1">Megtalálta a megfelelő szakembert?</p>
-            <p className="text-blue-200 text-sm mb-3">Hívja fel azonnal vagy regisztráljon mesterként!</p>
+            <p className="font-black text-base mb-1">Den richtigen Handwerker gefunden?</p>
+            <p className="text-blue-200 text-sm mb-3">Rufen Sie sofort an oder registrieren Sie sich als Handwerker!</p>
             <div className="flex gap-3 justify-center">
               <a
-                href="tel:+36306547123"
+                href="tel:+4312345678"
                 className="inline-block bg-[#f97316] hover:bg-[#ea6c0a] text-white font-black px-6 py-2.5 rounded-xl text-sm transition-all shadow-lg"
               >
-                📞 Hívás most →
+                📞 Jetzt anrufen →
               </a>
               <a
-                href="/szakmester/munkaborze"
+                href="/jobborse"
                 className="inline-block bg-white/10 hover:bg-white/20 border border-white/30 text-white font-bold px-6 py-2.5 rounded-xl text-sm transition-all"
               >
-                Hirdetés feladása →
+                Inserat aufgeben →
               </a>
             </div>
           </div>
@@ -494,8 +494,8 @@ export function MasterCard({ master, onClick }: { master: Master; onClick?: () =
 
         {/* Contact info always visible */}
         <div className="flex flex-col gap-1 text-xs">
-          <a href="tel:+36306547123" className="flex items-center gap-1.5 text-[#f97316] font-bold hover:underline" onClick={(e) => e.stopPropagation()}>
-            <Phone className="w-3 h-3" /> +36 30 654 7123
+          <a href="tel:+436509636300" className="flex items-center gap-1.5 text-[#f97316] font-bold hover:underline" onClick={(e) => e.stopPropagation()}>
+            <Phone className="w-3 h-3" /> +43 650 963 6300
           </a>
           <a href="mailto:info@szakmester.hu" className="flex items-center gap-1.5 text-[#1e3a8a] font-semibold hover:underline" onClick={(e) => e.stopPropagation()}>
             <Mail className="w-3 h-3" /> info@szakmester.hu

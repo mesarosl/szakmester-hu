@@ -8,7 +8,7 @@ import { DE_STATE_PATHS } from "./deData";
 
 function TradeIcon({ id, label }: { id: string; label: string }) {
   return (
-    <Link href={`/fachleute?search=${encodeURIComponent(label)}&country=DE`}>
+    <Link href={`/meister?suche=${encodeURIComponent(label)}&land=DE`}>
       <div className="flex flex-col items-center gap-1.5 group cursor-pointer">
         <div
           className="w-14 h-14 rounded-full flex items-center justify-center shadow-sm group-hover:shadow-md group-hover:scale-110 transition-all duration-200 border-2 bg-white"
@@ -236,7 +236,7 @@ export function GermanyMap() {
                     <div className="text-3xl font-black text-[#FFCE00]">{displayState.masters}</div>
                     <div className="text-gray-400 text-xs">Handwerker</div>
                   </div>
-                  <Link href={`/fachleute?county=${displayState.id}&country=DE`}>
+                  <Link href={`/meister?bundesland=${displayState.id}&land=DE`}>
                     <button className="bg-[#FFCE00] hover:bg-yellow-300 text-[#1a1a1a] font-bold px-4 py-2 rounded-lg text-sm whitespace-nowrap transition-colors shadow">
                       Anzeigen →
                     </button>
@@ -328,7 +328,7 @@ export function GermanyMap() {
                     {currentTab.count} Berufe
                   </span>
                 </div>
-                <Link href="/fachleute?country=DE">
+                <Link href="/meister?land=DE">
                   <span className="text-white/80 text-[11px] font-semibold hover:text-white transition-colors">Alle →</span>
                 </Link>
               </div>
@@ -341,7 +341,7 @@ export function GermanyMap() {
               </div>
               <div className="bg-gray-50 border-t border-gray-100 px-4 py-3 flex items-center justify-between">
                 <span className="text-xs text-gray-400 font-medium">Klicken Sie auf einen Beruf zum Suchen</span>
-                <Link href="/fachleute?country=DE">
+                <Link href="/meister?land=DE">
                   <button
                     type="button"
                     className="text-xs font-black px-3 py-1.5 rounded-lg text-white transition-all hover:opacity-90"
@@ -358,7 +358,7 @@ export function GermanyMap() {
                 <div className="text-sm font-black mb-0.5">Beruf nicht gefunden?</div>
                 <div className="text-blue-200 text-xs">74+ Berufe — Ihr Handwerker in Deutschland ist dabei</div>
               </div>
-              <Link href="/fachleute?country=DE">
+              <Link href="/meister?land=DE">
                 <button className="bg-[#FFCE00] hover:bg-yellow-300 text-[#1a1a1a] font-black px-4 py-2.5 rounded-xl transition-colors text-sm whitespace-nowrap shadow-lg">
                   🔍 Durchsuchen
                 </button>

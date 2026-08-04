@@ -6,7 +6,7 @@ const MESSAGES = [
   "🎁 Die ersten 600 Inserenten erhalten 6 Monate KOSTENLOSE Werbung! Keine versteckten Kosten, kein Vertrag – 0 Euro! Registrieren Sie sich und schalten Sie Ihr Inserat!",
   "🔨 Finden Sie Österreichs und Deutschlands beste Handwerker – schnell und zuverlässig!",
   "⭐ Die Anzahl der registrierten Handwerker wächst ständig – werden Sie auch dabei!",
-  "📞 Rufen Sie uns an: +43 1 234 5678 – wir helfen Ihnen gerne!",
+  "📞 Rufen Sie uns an: +43 650 963 6300 – wir helfen Ihnen gerne!",
   "🔧 Elektriker, Installateur, Maler, Maurer – alle Berufe an einem Ort!",
   "🏠 Haus, Wohnung, Büro – finden Sie den richtigen Handwerker in Minuten!",
   "🚗 KFZ-Werkstatt, Karosserie, Lackierung – Fahrzeug-Fachleute auch verfügbar!",

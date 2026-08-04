@@ -259,7 +259,7 @@ export function Footer() {
               <h3 className="text-sm font-black uppercase tracking-widest text-white/50 mb-1">Navigation</h3>
               <ul className="flex flex-col gap-2 text-sm text-gray-400">
                 <li><Link href="/"                    className="hover:text-white transition-colors">Startseite</Link></li>
-                <li><Link href="/fachleute"           className="hover:text-white transition-colors">Handwerker-Suche</Link></li>
+                <li><Link href="/meister"           className="hover:text-white transition-colors">Handwerker-Suche</Link></li>
                 <li><Link href="/jobborse"            className="hover:text-white transition-colors">Jobbörse</Link></li>
                 <li><Link href="/tipps-tricks"        className="hover:text-white transition-colors">Tipps &amp; Tricks</Link></li>
                 <li><Link href="/berufe"              className="hover:text-white transition-colors">Berufsübersicht</Link></li>

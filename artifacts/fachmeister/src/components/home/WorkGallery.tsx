@@ -16,154 +16,154 @@ interface WorkPhoto {
 const WORK_PHOTOS: WorkPhoto[] = [
   {
     id: 1,
-    title: "Kovácsoltvas díszkerítés",
-    category: "Kerítésépítés",
-    city: "Budapest",
-    master: "Kovács Péter",
+    title: "Schmiedeeisen-Designzaun",
+    category: "Zaunbau",
+    city: "Wien",
+    master: "Hans Müller",
     rating: 5.0,
     img: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=700&q=80",
     span: "wide",
   },
   {
     id: 2,
-    title: "Fa lamellás kerítés",
-    category: "Kerítésépítés",
-    city: "Győr",
-    master: "Tóth Balázs",
+    title: "Holzlamellenzaun modern",
+    category: "Zaunbau",
+    city: "Graz",
+    master: "Klaus Weber",
     rating: 4.9,
     img: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=500&q=80",
     span: "tall",
   },
   {
     id: 3,
-    title: "Modern acél kerítés kaput",
-    category: "Kerítésépítés",
-    city: "Pécs",
-    master: "Varga Zoltán",
+    title: "Modernes Stahltor mit Automatik",
+    category: "Zaunbau",
+    city: "Linz",
+    master: "Peter Bauer",
     rating: 4.8,
     img: "https://images.unsplash.com/photo-1590069261209-f8e9b8642343?auto=format&fit=crop&w=500&q=80",
   },
   {
     id: 4,
-    title: "Nappali teljes festés",
-    category: "Festés",
-    city: "Miskolc",
-    master: "Horváth Csaba",
+    title: "Komplette Wohnzimmer-Renovierung",
+    category: "Malerei",
+    city: "Salzburg",
+    master: "Stefan Huber",
     rating: 4.9,
     img: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=500&q=80",
   },
   {
     id: 5,
-    title: "Ház homlokzat felújítás",
-    category: "Kőműves",
-    city: "Debrecen",
-    master: "Szabó Imre",
+    title: "Fassadenrenovierung Einfamilienhaus",
+    category: "Maurer",
+    city: "München",
+    master: "Josef Wagner",
     rating: 4.7,
     img: "https://images.unsplash.com/photo-1541123437800-1bb1317badc2?auto=format&fit=crop&w=500&q=80",
   },
   {
     id: 6,
-    title: "Kerámia padlóburkolat",
-    category: "Burkolás",
-    city: "Székesfehérvár",
-    master: "Molnár Gábor",
+    title: "Keramik-Bodenfliesen Wohnzimmer",
+    category: "Fliesenleger",
+    city: "Stuttgart",
+    master: "Georg Fischer",
     rating: 5.0,
     img: "https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=700&q=80",
     span: "wide",
   },
   {
     id: 7,
-    title: "Fürdőszoba csempe",
-    category: "Burkolás",
-    city: "Kecskemét",
-    master: "Kiss Attila",
+    title: "Badezimmer komplett neu gefliest",
+    category: "Fliesenleger",
+    city: "Innsbruck",
+    master: "Martin Gruber",
     rating: 4.8,
     img: "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=500&q=80",
   },
   {
     id: 8,
-    title: "Konyha felújítás komplett",
-    category: "Asztalos",
-    city: "Győr",
-    master: "Fekete László",
+    title: "Küchen-Komplettumbau mit Einbauküche",
+    category: "Tischler",
+    city: "Hamburg",
+    master: "Thomas Richter",
     rating: 4.9,
     img: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=500&q=80",
     span: "tall",
   },
   {
     id: 9,
-    title: "Tető cserepezés javítás",
-    category: "Tetőfedés",
-    city: "Eger",
-    master: "Papp Norbert",
+    title: "Dachziegel-Sanierung nach Sturm",
+    category: "Dachdeckerei",
+    city: "Innsbruck",
+    master: "Franz Hofer",
     rating: 4.7,
     img: "https://images.unsplash.com/photo-1591588582259-e675bd2e6088?auto=format&fit=crop&w=500&q=80",
   },
   {
     id: 10,
-    title: "Villanyszerelés teljes ház",
-    category: "Villanyszerelés",
-    city: "Nyíregyháza",
-    master: "Takács Béla",
+    title: "Elektro-Komplettsanierung Haus",
+    category: "Elektroinstallation",
+    city: "Berlin",
+    master: "Andreas Schmidt",
     rating: 4.8,
     img: "https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=500&q=80",
   },
   {
     id: 11,
-    title: "Kert kialakítás és növényültetés",
-    category: "Kertészet",
-    city: "Szombathely",
-    master: "Balogh Mihály",
+    title: "Gartenneugestaltung mit Bepflanzung",
+    category: "Gartenbau",
+    city: "Klagenfurt",
+    master: "Robert Mayer",
     rating: 5.0,
     img: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=700&q=80",
     span: "wide",
   },
   {
     id: 12,
-    title: "Hévíz csővezeték csere",
-    category: "Vízszerelés",
-    city: "Kaposvár",
-    master: "Farkas Tibor",
+    title: "Warmwasser-Leitungstausch komplett",
+    category: "Sanitär",
+    city: "Frankfurt",
+    master: "Michael Klein",
     rating: 4.9,
     img: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=500&q=80",
   },
   {
     id: 13,
-    title: "Gázkazán csere és bekötés",
-    category: "Gázszerelés",
-    city: "Sopron",
-    master: "Juhász Sándor",
+    title: "Gasheizung Austausch & Anschluss",
+    category: "Gasinstallation",
+    city: "Bregenz",
+    master: "Werner Brunner",
     rating: 4.7,
     img: "https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?auto=format&fit=crop&w=500&q=80",
   },
   {
     id: 14,
-    title: "Terasz faszerkezet építés",
-    category: "Ácsmunka",
-    city: "Veszprém",
-    master: "Németh Róbert",
+    title: "Terrassenüberdachung aus Holz",
+    category: "Zimmerei",
+    city: "Düsseldorf",
+    master: "Karl Hoffmann",
     rating: 4.8,
     img: "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=500&q=80",
     span: "tall",
   },
   {
     id: 15,
-    title: "Betonkerítés drótszövettel",
-    category: "Kerítésépítés",
-    city: "Zalaegerszeg",
-    master: "Oláh Ferenc",
+    title: "Betonzaun mit Maschendraht",
+    category: "Zaunbau",
+    city: "Wels",
+    master: "Gerhard Pichler",
     rating: 4.6,
     img: "https://images.unsplash.com/photo-1518005020951-eccb0de0b80d?auto=format&fit=crop&w=500&q=80",
   },
 ];
 
-const CATEGORY_FILTERS = ["Mind", "Kerítésépítés", "Festés", "Burkolás", "Asztalos", "Kertészet", "Villanyszerelés"];
+const CATEGORY_FILTERS = ["Alle", "Zaunbau", "Malerei", "Fliesenleger", "Tischler", "Gartenbau", "Elektroinstallation"];
 
 export function WorkGallery() {
-  const [active, setActive] = useState("Mind");
+  const [active, setActive] = useState("Alle");
 
   const filtered =
-    active === "Mind" ? WORK_PHOTOS : WORK_PHOTOS.filter((p) => p.category === active);
+    active === "Alle" ? WORK_PHOTOS : WORK_PHOTOS.filter((p) => p.category === active);
 
   return (
     <section className="py-16 bg-gray-50">
@@ -172,18 +172,18 @@ export function WorkGallery() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
             <div className="inline-block bg-[#f97316]/10 text-[#f97316] text-xs font-black uppercase tracking-widest px-3 py-1 rounded-full mb-2">
-              Elvégzett munkák
+              Abgeschlossene Arbeiten
             </div>
             <h2 className="text-3xl md:text-4xl font-black text-[#0f1f4a] leading-tight">
-              Referencia fotógaléria
+              Referenzfoto-Galerie
             </h2>
             <p className="text-gray-500 mt-1.5 text-sm max-w-lg">
-              Valós munkák, valós szakemberektől — kerítésépítéstől a teljes lakásfelújításig
+              Echte Arbeiten von echten Handwerkern — vom Zaunbau bis zur Komplettsanierung
             </p>
           </div>
-          <Link href="/szakmesterek">
+          <Link href="/meister">
             <button className="hidden md:flex items-center gap-1.5 border-2 border-[#1e3a8a] text-[#1e3a8a] hover:bg-[#1e3a8a] hover:text-white font-bold px-5 py-2.5 rounded-xl transition-colors text-sm">
-              Összes szakember <ChevronRight className="w-4 h-4" />
+              Alle Handwerker <ChevronRight className="w-4 h-4" />
             </button>
           </Link>
         </div>
@@ -213,9 +213,9 @@ export function WorkGallery() {
         </div>
 
         <div className="mt-10 text-center">
-          <Link href="/szakmesterek">
+          <Link href="/meister">
             <button className="bg-[#0f1f4a] hover:bg-[#1e3a8a] text-white font-black px-10 py-3.5 rounded-xl transition-colors text-base shadow-lg">
-              Keresse a szakembert! →
+              Handwerker finden! →
             </button>
           </Link>
         </div>

@@ -25,8 +25,8 @@ export interface SiteConfig {
 }
 
 const DEFAULT_CONFIG: SiteConfig = {
-  phone: "+43 1 234 5678",
-  phoneHref: "tel:+4312345678",
+  phone: "+43 650 963 6300",
+  phoneHref: "tel:+436509636300",
   email: "info@fachmeister.eu",
   insuranceEmail: "info@fachmeister.eu",
   address: "1010 Wien, Fachmeister Straße 1.",

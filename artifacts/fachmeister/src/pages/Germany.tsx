@@ -46,7 +46,7 @@ export function Germany() {
             </p>
 
             <div className="flex flex-wrap gap-4 justify-center">
-              <Link href="/fachleute?country=DE">
+              <Link href="/meister?land=DE">
                 <button className="bg-[#FFCE00] text-[#1a1a1a] font-black px-8 py-3.5 rounded-xl hover:bg-yellow-300 transition-colors shadow-lg text-base">
                   🔍 Alle Handwerker in DE
                 </button>
@@ -117,7 +117,7 @@ export function Germany() {
                 .replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue")
                 .replace(/\s+/g,"-");
               return (
-                <Link key={bl.bundesland} href={`/fachleute?county=${slug}&country=DE`}>
+                <Link key={bl.bundesland} href={`/meister?bundesland=${slug}&land=DE`}>
                   <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm hover:shadow-md hover:border-gray-400 transition-all duration-200 cursor-pointer group">
                     <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center gap-2">
