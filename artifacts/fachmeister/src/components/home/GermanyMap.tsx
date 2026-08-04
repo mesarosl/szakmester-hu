@@ -40,10 +40,10 @@ export function GermanyMap() {
     if (selected === state.id) return "#FFCE00";
     if (hovered  === state.id) return "#fde68a";
     const ratio = state.masters / maxMasters;
-    // Light grey → deep charcoal (German flag black)
-    const r = Math.round(220 - ratio * (220 - 50));
-    const g = Math.round(220 - ratio * (220 - 50));
-    const b = Math.round(220 - ratio * (220 - 50));
+    // Light blue (#dbeafe) → dark navy (#1e3a8a)
+    const r = Math.round(219 - ratio * 189);
+    const g = Math.round(234 - ratio * 176);
+    const b = Math.round(254 - ratio * 116);
     return `rgb(${r},${g},${b})`;
   }
 
@@ -69,9 +69,9 @@ export function GermanyMap() {
       short: "Haus",
       Icon: Building2,
       trades: HAZ_TRADES,
-      activeGrad: "from-[#1a1a1a] to-[#3a3a3a]",
-      activeBorder: "border-[#1a1a1a]",
-      activeText: "#1a1a1a",
+      activeGrad: "from-[#1e3a8a] to-[#2563eb]",
+      activeBorder: "border-[#1e3a8a]",
+      activeText: "#1e3a8a",
       count: HAZ_TRADES.length,
     },
     {
@@ -118,7 +118,7 @@ export function GermanyMap() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
           {/* LEFT: SVG Map */}
           <div>
-            <div className="rounded-2xl overflow-hidden shadow-inner bg-gradient-to-br from-gray-50 to-white p-4 border border-gray-200">
+            <div className="rounded-2xl overflow-hidden shadow-inner bg-gradient-to-br from-[#eff6ff] to-[#dbeafe] p-4 border border-[#bfdbfe]">
               <svg
                 viewBox="0 0 700 800"
                 className="w-full max-h-[500px]"
@@ -207,11 +207,11 @@ export function GermanyMap() {
               <div className="flex items-center justify-between mt-2 px-1 text-xs text-gray-500">
                 <div className="flex items-center gap-3">
                   <span className="flex items-center gap-1">
-                    <span className="w-3 h-3 rounded-sm inline-block bg-[#dcdcdc]" />
+                    <span className="w-3 h-3 rounded-sm inline-block bg-[#dbeafe]" />
                     Wenige
                   </span>
                   <span className="flex items-center gap-1">
-                    <span className="w-3 h-3 rounded-sm inline-block bg-[#323232]" />
+                    <span className="w-3 h-3 rounded-sm inline-block bg-[#1e3a8a]" />
                     Viele
                   </span>
                 </div>
@@ -225,7 +225,7 @@ export function GermanyMap() {
             </div>
 
             {/* State info bar */}
-            <div className="mt-3 bg-gradient-to-r from-[#1a1a1a] to-[#333] rounded-xl p-4 text-white min-h-[68px] transition-all duration-200">
+            <div className="mt-3 bg-gradient-to-r from-[#1e3a8a] to-[#1e40af] rounded-xl p-4 text-white min-h-[68px] transition-all duration-200">
               {displayState ? (
                 <div className="flex items-center justify-between gap-3">
                   <div>
@@ -251,7 +251,7 @@ export function GermanyMap() {
 
             {/* Top 5 */}
             <div className="mt-4 bg-white rounded-xl overflow-hidden border shadow-sm">
-              <div className="bg-[#1a1a1a] text-white text-xs font-black uppercase px-4 py-2.5 tracking-widest flex items-center gap-2">
+              <div className="bg-[#1e3a8a] text-white text-xs font-black uppercase px-4 py-2.5 tracking-widest flex items-center gap-2">
                 <span>🏆</span> Top 5 Bundesländer — Handwerker
               </div>
               <table className="w-full">
@@ -353,10 +353,10 @@ export function GermanyMap() {
               </div>
             </div>
 
-            <div className="mt-3 bg-gradient-to-r from-[#1a1a1a] to-[#333] rounded-2xl p-4 text-white flex items-center gap-4">
+            <div className="mt-3 bg-gradient-to-r from-[#1e3a8a] to-[#1e40af] rounded-2xl p-4 text-white flex items-center gap-4">
               <div className="flex-1">
                 <div className="text-sm font-black mb-0.5">Beruf nicht gefunden?</div>
-                <div className="text-gray-400 text-xs">74+ Berufe — Ihr Handwerker in Deutschland ist dabei</div>
+                <div className="text-blue-200 text-xs">74+ Berufe — Ihr Handwerker in Deutschland ist dabei</div>
               </div>
               <Link href="/fachleute?country=DE">
                 <button className="bg-[#FFCE00] hover:bg-yellow-300 text-[#1a1a1a] font-black px-4 py-2.5 rounded-xl transition-colors text-sm whitespace-nowrap shadow-lg">

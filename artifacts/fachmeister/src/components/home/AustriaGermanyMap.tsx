@@ -59,8 +59,11 @@ export function AustriaGermanyMap() {
       const b = Math.round(245 - ratio * (245 - 46));
       return `rgb(${r},${g},${b})`;
     } else {
-      const v = Math.round(220 - ratio * (220 - 50));
-      return `rgb(${v},${v},${v})`;
+      // Light blue (#dbeafe) → dark navy (#1e3a8a)
+      const r = Math.round(219 - ratio * 189);
+      const g = Math.round(234 - ratio * 176);
+      const b = Math.round(254 - ratio * 116);
+      return `rgb(${r},${g},${b})`;
     }
   }
 
@@ -146,7 +149,7 @@ export function AustriaGermanyMap() {
               onClick={() => switchCountry("DE")}
               className={`flex items-center gap-2 px-5 py-2 rounded-lg font-bold text-sm transition-all duration-200 ${
                 activeCountry === "DE"
-                  ? "bg-gradient-to-r from-[#1a1a1a] to-[#333] text-white shadow-md"
+                  ? "bg-gradient-to-r from-[#1e3a8a] to-[#2563eb] text-white shadow-md"
                   : "text-gray-500 hover:text-gray-800"
               }`}
             >
@@ -165,8 +168,8 @@ export function AustriaGermanyMap() {
               style={{
                 background: activeCountry === "AT"
                   ? "linear-gradient(135deg,#fef2f2 0%,#fff5f5 100%)"
-                  : "linear-gradient(135deg,#f9fafb 0%,#f3f4f6 100%)",
-                borderColor: activeCountry === "AT" ? "#fecaca" : "#e5e7eb",
+                  : "linear-gradient(135deg,#eff6ff 0%,#dbeafe 100%)",
+                borderColor: activeCountry === "AT" ? "#fecaca" : "#bfdbfe",
               }}
             >
               {activeCountry === "AT" ? (
@@ -248,8 +251,8 @@ export function AustriaGermanyMap() {
                     </>
                   ) : (
                     <>
-                      <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-sm inline-block bg-[#dcdcdc]" />Wenige</span>
-                      <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-sm inline-block bg-[#323232]" />Viele</span>
+                      <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-sm inline-block bg-[#dbeafe]" />Wenige</span>
+                      <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-sm inline-block bg-[#1e3a8a]" />Viele</span>
                     </>
                   )}
                 </div>
@@ -266,7 +269,7 @@ export function AustriaGermanyMap() {
               style={{
                 background: activeCountry === "AT"
                   ? "linear-gradient(to right,#8b0000,#c8102e)"
-                  : "linear-gradient(to right,#1a1a1a,#333)",
+                  : "linear-gradient(to right,#1e3a8a,#1e40af)",
               }}
             >
               {displayRegion ? (
@@ -309,7 +312,7 @@ export function AustriaGermanyMap() {
             <div className="mt-4 bg-white rounded-xl overflow-hidden border shadow-sm">
               <div
                 className="text-white text-xs font-black uppercase px-4 py-2.5 tracking-widest flex items-center gap-2"
-                style={{ background: activeCountry === "AT" ? "#8b0000" : "#1a1a1a" }}
+                style={{ background: activeCountry === "AT" ? "#8b0000" : "#1e3a8a" }}
               >
                 <span>🏆</span> Top 5 Bundesländer — Handwerker
               </div>
