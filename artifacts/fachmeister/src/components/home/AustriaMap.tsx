@@ -123,6 +123,7 @@ export function AustriaMap() {
                 className="w-full"
                 style={{ display: "block" }}
               >
+                {/* Paths */}
                 {AT_STATE_PATHS.map((state) => (
                   <path
                     key={state.id}
@@ -136,6 +137,49 @@ export function AustriaMap() {
                     onClick={() => setSelected(selected === state.id ? null : state.id)}
                   />
                 ))}
+                {/* Labels */}
+                {AT_STATE_PATHS.map((state) => {
+                  const isSelected = selected === state.id;
+                  const isHovered  = hovered  === state.id;
+                  // Vorarlberg is very narrow (far west), offset its label
+                  const cx = state.id === "vorarlberg" ? state.cx + 30 : state.cx;
+                  const cy = state.id === "vorarlberg" ? state.cy : state.cy;
+                  return (
+                    <g
+                      key={`lbl-${state.id}`}
+                      style={{ pointerEvents: "none" }}
+                    >
+                      {/* White halo for legibility */}
+                      <text
+                        x={cx} y={cy}
+                        textAnchor="middle"
+                        dominantBaseline="middle"
+                        fontSize={9}
+                        fontWeight="700"
+                        fontFamily="system-ui, sans-serif"
+                        fill="white"
+                        stroke="white"
+                        strokeWidth={3}
+                        strokeLinejoin="round"
+                        paintOrder="stroke"
+                      >
+                        {state.label}
+                      </text>
+                      {/* Actual label */}
+                      <text
+                        x={cx} y={cy}
+                        textAnchor="middle"
+                        dominantBaseline="middle"
+                        fontSize={9}
+                        fontWeight="700"
+                        fontFamily="system-ui, sans-serif"
+                        fill={isSelected ? "#fff" : isHovered ? "#7f0018" : "#1a1a1a"}
+                      >
+                        {state.label}
+                      </text>
+                    </g>
+                  );
+                })}
               </svg>
 
               {/* Legend */}

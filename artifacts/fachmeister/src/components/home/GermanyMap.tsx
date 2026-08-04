@@ -124,6 +124,7 @@ export function GermanyMap() {
                 className="w-full max-h-[500px]"
                 style={{ display: "block" }}
               >
+                {/* Paths */}
                 {DE_STATE_PATHS.map((state) => (
                   <path
                     key={state.id}
@@ -137,6 +138,69 @@ export function GermanyMap() {
                     onClick={() => setSelected(selected === state.id ? null : state.id)}
                   />
                 ))}
+                {/* Labels — tiny city-states get leader lines */}
+                {DE_STATE_PATHS.map((state) => {
+                  const isSelected = selected === state.id;
+                  const isHovered  = hovered  === state.id;
+
+                  // Tiny city-states: render dot + offset label
+                  const tinyStates: Record<string, [number, number]> = {
+                    berlin:  [510, 295],
+                    hamburg: [305, 220],
+                    bremen:  [240, 255],
+                  };
+                  // Brandenburg centroid overlaps Berlin — push it left/up
+                  const labelOverrides: Record<string, [number, number]> = {
+                    brandenburg: [520, 310],
+                  };
+
+                  const isTiny = state.id in tinyStates;
+                  const textPos = tinyStates[state.id] || labelOverrides[state.id] || [state.cx, state.cy];
+
+                  return (
+                    <g key={`lbl-${state.id}`} style={{ pointerEvents: "none" }}>
+                      {/* Leader dot for tiny city-states */}
+                      {isTiny && (
+                        <>
+                          <line
+                            x1={state.cx} y1={state.cy}
+                            x2={textPos[0]} y2={textPos[1]}
+                            stroke="#999" strokeWidth={0.8}
+                          />
+                          <circle cx={state.cx} cy={state.cy} r={3} fill="#555" />
+                        </>
+                      )}
+                      {/* White halo */}
+                      <text
+                        x={textPos[0]} y={textPos[1]}
+                        textAnchor="middle"
+                        dominantBaseline="middle"
+                        fontSize={isTiny ? 8 : 10}
+                        fontWeight="700"
+                        fontFamily="system-ui, sans-serif"
+                        fill="white"
+                        stroke="white"
+                        strokeWidth={3}
+                        strokeLinejoin="round"
+                        paintOrder="stroke"
+                      >
+                        {state.label}
+                      </text>
+                      {/* Label */}
+                      <text
+                        x={textPos[0]} y={textPos[1]}
+                        textAnchor="middle"
+                        dominantBaseline="middle"
+                        fontSize={isTiny ? 8 : 10}
+                        fontWeight="700"
+                        fontFamily="system-ui, sans-serif"
+                        fill={isSelected ? "#FFCE00" : isHovered ? "#1a1a1a" : "#1a1a1a"}
+                      >
+                        {state.label}
+                      </text>
+                    </g>
+                  );
+                })}
               </svg>
 
               {/* Legend */}

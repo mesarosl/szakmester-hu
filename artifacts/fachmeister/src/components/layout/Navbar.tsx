@@ -7,13 +7,13 @@ import { useSiteConfig } from "@/hooks/useSiteConfig";
 
 const NAV_ITEMS = [
   { label: "Startseite", path: "/" },
+  { label: "🇦🇹 Österreich", path: "/at" },
+  { label: "🇩🇪 Deutschland", path: "/de" },
   { label: "Handwerker-Suche", path: "/fachleute" },
   { label: "Jobbörse", path: "/jobborse" },
-  { label: "Arbeitssuchende", path: "/arbeitssuchende" },
   { label: "Tipps & Tricks", path: "/tipps-tricks" },
   { label: "Inserat aufgeben", path: "/inserat-aufgeben" },
   { label: "Kontakt", path: "/kontakt" },
-  { label: "Werbematerialien", path: "/werbematerialien" },
 ];
 
 const REG_OPTIONS = [
