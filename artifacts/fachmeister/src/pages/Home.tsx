@@ -118,7 +118,77 @@ export function Home() {
         </span>
       </div>
 
-      {/* ─── 2. AUSTRIA+GERMANY MAP + CATEGORIES ──────────────── */}
+      {/* ─── 2. COUNTRY SELECTOR ──────────────────────────────── */}
+      <section className="py-10 bg-gradient-to-b from-[#f0f4ff] to-white">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-6">
+            <p className="text-sm text-gray-500 font-medium">
+              Wählen Sie Ihr Land für die vollständige Handwerker-Karte
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-3xl mx-auto">
+            {/* Austria */}
+            <Link href="/at">
+              <div className="group relative rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 cursor-pointer border-2 border-transparent hover:border-[#c8102e]">
+                <div className="bg-gradient-to-br from-[#8b0000] to-[#c8102e] p-6 text-white">
+                  <div className="flex items-center gap-4 mb-4">
+                    <span className="text-5xl">🇦🇹</span>
+                    <div>
+                      <div className="text-xs font-black uppercase tracking-widest text-red-200 mb-0.5">Handwerker finden</div>
+                      <div className="text-2xl font-black">Österreich</div>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-3 gap-2 mb-4">
+                    {["Wien","Graz","Linz","Salzburg","Innsbruck","Klagenfurt"].map(c => (
+                      <span key={c} className="text-xs bg-white/20 rounded-lg px-2 py-1 text-center font-semibold">{c}</span>
+                    ))}
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <div className="text-sm text-red-200">9 Bundesländer &bull; 740+ Handwerker</div>
+                    <div className="bg-white text-[#c8102e] font-black text-xs px-4 py-2 rounded-xl group-hover:bg-red-50 transition-colors shadow">
+                      Karte öffnen →
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Link>
+
+            {/* Germany */}
+            <Link href="/de">
+              <div className="group relative rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 cursor-pointer border-2 border-transparent hover:border-gray-600">
+                <div className="bg-gradient-to-br from-[#1a1a1a] to-[#444] p-6 text-white">
+                  <div className="flex items-center gap-4 mb-4">
+                    <span className="text-5xl">🇩🇪</span>
+                    <div>
+                      <div className="text-xs font-black uppercase tracking-widest text-gray-400 mb-0.5">Handwerker finden</div>
+                      <div className="text-2xl font-black">Deutschland</div>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-3 gap-2 mb-4">
+                    {["Berlin","München","Hamburg","Köln","Frankfurt","Stuttgart"].map(c => (
+                      <span key={c} className="text-xs bg-white/20 rounded-lg px-2 py-1 text-center font-semibold">{c}</span>
+                    ))}
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <div className="text-sm text-gray-400">16 Bundesländer &bull; 2.400+ Handwerker</div>
+                    <div className="bg-[#FFCE00] text-[#1a1a1a] font-black text-xs px-4 py-2 rounded-xl group-hover:bg-yellow-300 transition-colors shadow">
+                      Karte öffnen →
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Link>
+          </div>
+
+          <div className="text-center mt-4">
+            <p className="text-xs text-gray-400">
+              Oder scrollen Sie nach unten für die kombinierte Karte ↓
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── 3. AUSTRIA+GERMANY MAP + CATEGORIES ──────────────── */}
       <AustriaGermanyMap />
 
       {/* ─── 3. AD BANNER (after map) ─────────────────────────── */}

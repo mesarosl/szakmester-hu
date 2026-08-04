@@ -32,6 +32,8 @@ import { HandwerkerRegistrierung } from "@/pages/HandwerkerRegistrierung";
 import { ArbeiterRegistrierung } from "@/pages/ArbeiterRegistrierung";
 import { AuftraggeberRegistrierung } from "@/pages/AuftraggeberRegistrierung";
 import { Anmelden } from "@/pages/Anmelden";
+import { Austria } from "@/pages/Austria";
+import { Germany } from "@/pages/Germany";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -67,6 +69,8 @@ function Router() {
         <Route path="/registrierung/arbeiter" component={ArbeiterRegistrierung} />
         <Route path="/registrierung/auftraggeber" component={AuftraggeberRegistrierung} />
         <Route path="/anmelden" component={Anmelden} />
+        <Route path="/at" component={Austria} />
+        <Route path="/de" component={Germany} />
         <Route path="/berufe" component={BerufeUebersicht} />
         <Route path="/berufe/:slug" component={BerufeDetail} />
         <Route component={NotFound} />

@@ -28,6 +28,8 @@ import { HandwerkerRegistrierung } from "@/pages/HandwerkerRegistrierung";
 import { ArbeiterRegistrierung } from "@/pages/ArbeiterRegistrierung";
 import { AuftraggeberRegistrierung } from "@/pages/AuftraggeberRegistrierung";
 import { Anmelden } from "@/pages/Anmelden";
+import { Austria } from "@/pages/Austria";
+import { Germany } from "@/pages/Germany";
 import { AdSenseAutoAds } from "@/components/ads/AdSenseAutoAds";
 import { useAnimatedFavicon } from "@/hooks/useAnimatedFavicon";
 
@@ -67,6 +69,8 @@ function Router() {
         <Route path="/registrierung/arbeiter" component={ArbeiterRegistrierung} />
         <Route path="/registrierung/auftraggeber" component={AuftraggeberRegistrierung} />
         <Route path="/anmelden" component={Anmelden} />
+        <Route path="/at" component={Austria} />
+        <Route path="/de" component={Germany} />
         <Route component={NotFound} />
       </Switch>
     </Layout>
