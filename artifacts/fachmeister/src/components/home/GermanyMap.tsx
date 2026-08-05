@@ -40,10 +40,10 @@ export function GermanyMap() {
     if (selected === state.id) return "#FFCE00";
     if (hovered  === state.id) return "#fde68a";
     const ratio = state.masters / maxMasters;
-    // Light blue (#dbeafe) → dark navy (#1e3a8a)
-    const r = Math.round(219 - ratio * 189);
-    const g = Math.round(234 - ratio * 176);
-    const b = Math.round(254 - ratio * 116);
+    // Sky blue (#bfdbfe) → vivid blue (#2563eb) — never goes to dark/black
+    const r = Math.round(191 - ratio * 154);
+    const g = Math.round(219 - ratio * 120);
+    const b = Math.round(254 - ratio * 19);
     return `rgb(${r},${g},${b})`;
   }
 
