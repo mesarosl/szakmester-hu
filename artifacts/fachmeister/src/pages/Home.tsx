@@ -319,12 +319,12 @@ export function Home() {
           <div className="flex items-end justify-between mb-8">
             <div>
               <div className="inline-flex items-center gap-2 bg-[#f97316]/10 text-[#f97316] text-xs font-black uppercase tracking-widest px-3 py-1.5 rounded-full mb-2">
-                <Star className="w-3.5 h-3.5" /> Legnézettebb mesterek
+                <Star className="w-3.5 h-3.5" /> Meistgesuchte Handwerker
               </div>
               <h2 className="text-2xl md:text-3xl font-black text-[#0f1f4a]">
                 🇦🇹 Österreich &amp; 🇩🇪 Deutschland — Top Handwerker
               </h2>
-              <p className="text-gray-400 text-sm mt-1">A platform legtöbbet megtekintett regisztrált mesterei</p>
+              <p className="text-gray-400 text-sm mt-1">Die meistaufgerufenen registrierten Handwerker der Plattform</p>
             </div>
             <Link href="/meister" className="hidden sm:block">
               <Button variant="outline" className="font-bold border-[#1e3a8a] text-[#1e3a8a] hover:bg-[#1e3a8a] hover:text-white">
@@ -366,7 +366,7 @@ export function Home() {
             </div>
             <h2 className="text-2xl md:text-3xl font-black text-[#0f1f4a] mb-2">Melyik országban dolgozunk?</h2>
             <p className="text-gray-400 text-sm max-w-xl mx-auto">
-              Egyazon platform — 8 ország, 3 testvérweboldal. Minden szakmester megjelenhet egyidejűleg több országban.
+              Eine Plattform — 8 Länder, 3 Schwesterwebseiten. Jeder Handwerker kann gleichzeitig in mehreren Ländern erscheinen.
             </p>
           </div>
 
@@ -397,7 +397,7 @@ export function Home() {
           </div>
 
           <p className="text-center text-gray-400 text-xs mt-6">
-            A platform folyamatosan bővül — hamarosan Ausztria, Szlovákia, Románia és más országok is csatlakoznak.
+            Die Plattform wächst stetig — bald kommen auch Slowakei, Rumänien und weitere Länder hinzu.
           </p>
         </div>
       </section>
@@ -472,11 +472,11 @@ export function Home() {
               <Star className="w-3.5 h-3.5" /> Árjegyzék · Preisliste
             </div>
             <h2 className="text-4xl md:text-5xl font-black text-white mb-4">
-              Az első 600 hirdető<br />
-              <span className="text-[#FFCE00]">minden országban ingyenes</span>
+              Die ersten 600 Inserenten<br />
+              <span className="text-[#FFCE00]">in jedem Land kostenlos</span>
             </h2>
             <p className="text-blue-200 text-base max-w-2xl mx-auto">
-              Nincs rejtett díj, nincs bankkártya, nincs előfizetés. Az első 600 regisztrált szakmester Ausztriában és Németországban teljesen ingyenesen szerepelhet a platformon.
+              Keine versteckten Gebühren, keine Kreditkarte, kein Abo. Die ersten 600 registrierten Handwerker in Österreich und Deutschland erscheinen völlig kostenlos auf der Plattform.
             </p>
           </div>
 
@@ -492,16 +492,16 @@ export function Home() {
               </div>
               <div className="text-3xl font-black mb-1">🇦🇹 Österreich + 🇩🇪 Deutschland</div>
               <div className="text-7xl font-black text-[#FFCE00] my-3 leading-none">0 €</div>
-              <div className="text-blue-200 text-sm mb-6">Az első 600 hirdető számára · navždy · örökre</div>
+              <div className="text-blue-200 text-sm mb-6">Für die ersten 600 Inserenten · dauerhaft · für immer</div>
               <ul className="space-y-2.5 mb-6 flex-1">
                 {[
-                  "Profil megjelenik AT-ban és DE-ban egyszerre",
-                  "74+ berufskategória közül választhatsz",
-                  "Social media + video + weboldal link",
-                  "Google Maps cím megjelenítés",
-                  "WhatsApp / Viber / e-mail kontaktgomb",
-                  "Munkaidő, leírás, értékelések",
-                  "Hirdetés megosztható ismerősökkel",
+                  "Profil erscheint gleichzeitig in AT und DE",
+                  "74+ Berufskategorien zur Auswahl",
+                  "Social Media + Video + Website-Link",
+                  "Adresse auf Google Maps",
+                  "WhatsApp / Viber / E-Mail Kontaktbutton",
+                  "Arbeitszeiten, Beschreibung, Bewertungen",
+                  "Profil mit einem Klick teilbar",
                 ].map(t => (
                   <li key={t} className="flex items-start gap-2 text-sm text-blue-100">
                     <CheckCircle className="w-4 h-4 text-green-400 shrink-0 mt-0.5" />
@@ -510,7 +510,7 @@ export function Home() {
                 ))}
               </ul>
               <div className="bg-white/10 border border-white/20 rounded-2xl px-4 py-3 text-xs text-blue-200 text-center font-semibold">
-                ✓ Nincs bankkártya &nbsp;·&nbsp; ✓ Nincs szerződés &nbsp;·&nbsp; ✓ 0€
+                ✓ Keine Kreditkarte &nbsp;·&nbsp; ✓ Kein Vertrag &nbsp;·&nbsp; ✓ 0€
               </div>
             </div>
 
@@ -530,18 +530,18 @@ export function Home() {
               <div className="text-2xl font-black mb-1 leading-tight">
                 🇦🇹🇩🇪🇭🇺🇭🇷🇷🇸🇸🇮🇧🇦🇲🇪🇲🇰 + több ország
               </div>
-              <div className="text-sm text-[#FFCE00] font-semibold mb-1">Több európai országban egyszerre!</div>
+              <div className="text-sm text-[#FFCE00] font-semibold mb-1">Gleichzeitig in mehreren europäischen Ländern!</div>
               <div className="text-7xl font-black text-[#FFCE00] my-3 leading-none">0 €</div>
-              <div className="text-blue-200 text-sm mb-6">Az első 600 hirdető számára · navždy · örökre</div>
+              <div className="text-blue-200 text-sm mb-6">Für die ersten 600 Inserenten · dauerhaft · für immer</div>
               <ul className="space-y-2.5 mb-6 flex-1">
                 {[
-                  "Minden Basic funkció megvan",
-                  "Megjelensz AT, DE, HU, HR, RS, SI, BA, ME, MK oldalain",
-                  "Cross-border munkalehetőségek (külföldi megbízók is megtalálnak)",
-                  "Premium pozíció a keresési eredményekben",
-                  "Kiemelt a térképen minden országban",
-                  "Profil automatikusan lefordítva az adott ország nyelvére",
-                  "Prioritásos e-mail értesítés az új munkákról",
+                  "Alle Basic-Funktionen inklusive",
+                  "Sichtbar auf AT, DE, HU, HR, RS, SI, BA, ME, MK Seiten gleichzeitig",
+                  "Cross-border Aufträge — internationale Auftraggeber finden Sie",
+                  "Premium-Position in den Suchergebnissen",
+                  "Auf der Karte in allen Ländern hervorgehoben",
+                  "Profil automatisch in die jeweilige Landessprache übersetzt",
+                  "Prioritäts-E-Mail bei neuen Aufträgen in der Nähe",
                 ].map(t => (
                   <li key={t} className="flex items-start gap-2 text-sm text-blue-100">
                     <CheckCircle className="w-4 h-4 text-[#FFCE00] shrink-0 mt-0.5" />
@@ -550,7 +550,7 @@ export function Home() {
                 ))}
               </ul>
               <div className="bg-[#FFCE00]/20 border border-[#FFCE00]/40 rounded-2xl px-4 py-3 text-xs text-[#FFCE00] text-center font-black">
-                ✓ Semmi rejtett feltétel &nbsp;·&nbsp; ✓ Semmi rejtett fizetés &nbsp;·&nbsp; ✓ 0€ az első 600-nak
+                ✓ Keine versteckten Bedingungen &nbsp;·&nbsp; ✓ Keine versteckten Zahlungen &nbsp;·&nbsp; ✓ 0€ für die ersten 600
               </div>
             </div>
 
@@ -559,29 +559,29 @@ export function Home() {
           {/* How it works — 3 steps */}
           <div className="max-w-3xl mx-auto mb-14">
             <div className="text-center mb-8">
-              <span className="text-white/60 text-sm font-semibold uppercase tracking-widest">Hogyan kerül fel a hirdetés?</span>
+              <span className="text-white/60 text-sm font-semibold uppercase tracking-widest">Wie wird das Inserat aufgeschaltet?</span>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {[
                 {
                   step: "01",
                   icon: "📝",
-                  title: "Regisztrálj és töltsd ki a profilt",
-                  desc: "2 perc alatt — csak az alap adatokat kérjük: név, szakma, elérhetőség. Nincs bankkártya.",
+                  title: "Registrieren und Profil ausfüllen",
+                  desc: "In 2 Minuten — nur Grunddaten: Name, Beruf, Kontakt. Keine Kreditkarte erforderlich.",
                   color: "#f97316",
                 },
                 {
                   step: "02",
                   icon: "🔍",
-                  title: "Mi átnézzük és ellenőrizzük",
-                  desc: "Csapatunk megvizsgálja a hirdetést és ellenőrzi, hogy megfelel-e a platform irányelveknek.",
+                  title: "Wir prüfen und kontrollieren",
+                  desc: "Unser Team prüft das Inserat und stellt sicher, dass es den Plattform-Richtlinien entspricht.",
                   color: "#fbbf24",
                 },
                 {
                   step: "03",
                   icon: "📧",
-                  title: "E-mailben értesítünk ha felkerültél",
-                  desc: "Ha a hirdetésed megfelel, azonnal külddünk egy e-mailt a visszaigazolással — és máris élő a profilod.",
+                  title: "E-Mail-Bestätigung wenn Sie live sind",
+                  desc: "Wenn das Inserat den Anforderungen entspricht, senden wir sofort eine Bestätigungs-E-Mail — und Ihr Profil ist live.",
                   color: "#34d399",
                 },
               ].map((s) => (
@@ -600,12 +600,12 @@ export function Home() {
           {/* Trust chips */}
           <div className="flex flex-wrap justify-center gap-3 mb-10">
             {[
-              "✅ Nincs rejtett fizetés",
-              "✅ Nincs bankkártya",
-              "✅ Nincs automatikus megújulás",
-              "✅ Nincs kötelező előfizetés",
-              "✅ 100% ingyenes az első 600-nak",
-              "✅ DSGVO-konform · Adatvédelmi garancia",
+              "✅ Keine versteckten Zahlungen",
+              "✅ Keine Kreditkarte erforderlich",
+              "✅ Keine automatische Verlängerung",
+              "✅ Kein Pflichtabo",
+              "✅ 100% kostenlos für die ersten 600",
+              "✅ DSGVO-konform · Datenschutz garantiert",
             ].map((t) => (
               <span key={t} className="bg-white/10 border border-white/20 text-white text-xs font-semibold px-4 py-2 rounded-full">
                 {t}
@@ -625,7 +625,7 @@ export function Home() {
               </button>
             </Link>
             <p className="text-blue-300 text-xs mt-3">
-              Már több mint 3.140 szakmester regisztrált — légy az egyik első az ingyenes helyek között!
+              Bereits über 3.140 Handwerker registriert — sichern Sie sich einen der kostenlosen Plätze!
             </p>
           </div>
 
@@ -643,14 +643,14 @@ export function Home() {
           <div className="flex items-end justify-between mb-8">
             <div>
               <div className="inline-flex items-center gap-2 bg-[#1e3a8a]/10 text-[#1e3a8a] text-xs font-black uppercase tracking-widest px-3 py-1.5 rounded-full mb-2">
-                <Briefcase className="w-3.5 h-3.5" /> Ingyenes munkahirdetések
+                <Briefcase className="w-3.5 h-3.5" /> Kostenlose Auftragsinserate
               </div>
-              <h2 className="text-2xl md:text-3xl font-black text-[#0f1f4a]">Aktuális munkák AT &amp; DE</h2>
-              <p className="text-gray-400 text-sm mt-1">Feladott munkahirdetések — jelentkezz egyetlen kattintással, ingyenesen</p>
+              <h2 className="text-2xl md:text-3xl font-black text-[#0f1f4a]">Aktuelle Aufträge AT &amp; DE</h2>
+              <p className="text-gray-400 text-sm mt-1">Aufgegebene Ausschreibungen — bewerben Sie sich mit einem Klick, kostenlos</p>
             </div>
             <Link href="/jobborse" className="hidden sm:block">
               <Button variant="outline" className="font-bold border-[#1e3a8a] text-[#1e3a8a] hover:bg-[#1e3a8a] hover:text-white">
-                Összes hirdetés →
+                Alle Inserate →
               </Button>
             </Link>
           </div>
@@ -674,7 +674,7 @@ export function Home() {
                       <MapPin className="w-3 h-3 text-[#2563eb]" /> {job.city}, {job.county}
                     </span>
                     <span className="font-black text-[#1e3a8a] flex items-center gap-1 group-hover:gap-2 transition-all">
-                      Jelentkezés <ChevronRight className="w-3.5 h-3.5" />
+                      Bewerben <ChevronRight className="w-3.5 h-3.5" />
                     </span>
                   </div>
                 </div>
@@ -688,7 +688,7 @@ export function Home() {
           <div className="text-center mt-7">
             <Link href="/jobborse">
               <Button size="lg" className="font-black px-10 h-12 rounded-xl text-white bg-[#1e3a8a] hover:bg-[#1e40af]">
-                📋 Feladok egy ingyenes munkahirdetést
+                📋 Kostenlos Auftrag aufgeben
               </Button>
             </Link>
           </div>
@@ -701,14 +701,14 @@ export function Home() {
           <div className="flex items-end justify-between mb-8">
             <div>
               <div className="inline-flex items-center gap-2 bg-green-100 text-green-700 text-xs font-black uppercase tracking-widest px-3 py-1.5 rounded-full mb-2">
-                <Users className="w-3.5 h-3.5" /> Ingyenes munkakeresők
+                <Users className="w-3.5 h-3.5" /> Kostenlose Stellengesuche
               </div>
-              <h2 className="text-2xl md:text-3xl font-black text-[#0f1f4a]">Munkát keresők AT &amp; DE &amp; EU</h2>
-              <p className="text-gray-400 text-sm mt-1">Anonim profilok — vedd fel velük a kapcsolatot közvetlenül</p>
+              <h2 className="text-2xl md:text-3xl font-black text-[#0f1f4a]">Arbeitssuchende AT &amp; DE &amp; EU</h2>
+              <p className="text-gray-400 text-sm mt-1">Anonyme Profile — kontaktieren Sie sie direkt und kostenlos</p>
             </div>
-            <Link href="/munka-keresok" className="hidden sm:block">
+            <Link href="/stellengesuche" className="hidden sm:block">
               <Button variant="outline" className="font-bold border-green-600 text-green-700 hover:bg-green-600 hover:text-white">
-                Összes munkakereső →
+                Alle Stellengesuche →
               </Button>
             </Link>
           </div>
@@ -737,7 +737,7 @@ export function Home() {
                       {seeker.city}, {seeker.county}
                     </div>
                     <button className="w-full py-2 rounded-xl bg-green-50 border border-green-200 text-green-700 font-black text-xs hover:bg-green-500 hover:text-white hover:border-green-500 transition-colors">
-                      Kapcsolatfelvétel →
+                      Kontakt aufnehmen →
                     </button>
                   </div>
                 </div>
@@ -751,7 +751,7 @@ export function Home() {
           <div className="text-center mt-7">
             <Link href="/registrierung/arbeiter">
               <Button size="lg" className="font-black px-10 h-12 rounded-xl text-white bg-green-600 hover:bg-green-700">
-                🔍 Ingyenes munkakereső hirdetés feladása
+                🔍 Kostenlos Stellengesuch aufgeben
               </Button>
             </Link>
           </div>
