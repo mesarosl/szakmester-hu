@@ -30,6 +30,7 @@ import { AuftraggeberRegistrierung } from "@/pages/AuftraggeberRegistrierung";
 import { Anmelden } from "@/pages/Anmelden";
 import { Austria } from "@/pages/Austria";
 import { Germany } from "@/pages/Germany";
+import { FachAdmin } from "@/pages/FachAdmin";
 import { AdSenseAutoAds } from "@/components/ads/AdSenseAutoAds";
 import { useAnimatedFavicon } from "@/hooks/useAnimatedFavicon";
 
@@ -71,6 +72,7 @@ function Router() {
         <Route path="/anmelden" component={Anmelden} />
         <Route path="/at" component={Austria} />
         <Route path="/de" component={Germany} />
+        <Route path="/admin" component={FachAdmin} />
         <Route component={NotFound} />
       </Switch>
     </Layout>

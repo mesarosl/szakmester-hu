@@ -34,6 +34,7 @@ import { AuftraggeberRegistrierung } from "@/pages/AuftraggeberRegistrierung";
 import { Anmelden } from "@/pages/Anmelden";
 import { Austria } from "@/pages/Austria";
 import { Germany } from "@/pages/Germany";
+import { FachAdmin } from "@/pages/FachAdmin";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -73,6 +74,7 @@ function Router() {
         <Route path="/de" component={Germany} />
         <Route path="/berufe" component={BerufeUebersicht} />
         <Route path="/berufe/:slug" component={BerufeDetail} />
+        <Route path="/admin" component={FachAdmin} />
         <Route component={NotFound} />
       </Switch>
     </Layout>

@@ -28,6 +28,7 @@ import { MesterRegisztracio } from "@/pages/MesterRegisztracio";
 import { MunkakersoRegisztracio } from "@/pages/MunkakersoRegisztracio";
 import { MegrendeloRegisztracio } from "@/pages/MegrendeloRegisztracio";
 import { Belepés } from "@/pages/Belepés";
+import { MojAdmin } from "@/pages/MojAdmin";
 import { AdSenseAutoAds } from "@/components/ads/AdSenseAutoAds";
 import { useAnimatedFavicon } from "@/hooks/useAnimatedFavicon";
 
@@ -90,6 +91,7 @@ function Router() {
         <Route path="/regisztracio/munkas" component={MunkakersoRegisztracio} />
         <Route path="/regisztracio/megrendelo" component={MegrendeloRegisztracio} />
         <Route path="/belepés" component={Belepés} />
+        <Route path="/admin" component={MojAdmin} />
         <Route component={NotFound} />
       </Switch>
     </Layout>
