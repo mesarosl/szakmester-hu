@@ -5,13 +5,8 @@ const ADMIN_PASSWORD = "fachmeister2024";
 const SESSION_KEY = "fach_admin_auth";
 
 /* ── helpers ── */
-function apiBase() {
-  const base = (import.meta.env.BASE_URL ?? "/fachmeister/").replace(/\/$/, "");
-  return base.replace("/fachmeister", "");
-}
-
 async function apiFetch(path: string) {
-  const res = await fetch(`${apiBase()}/api/szakmester${path}`);
+  const res = await fetch(`/api/szakmester${path}`);
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   return res.json();
 }
