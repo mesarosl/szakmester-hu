@@ -1,7 +1,8 @@
 import { Router, type Request, type Response, type NextFunction } from "express";
 import multer from "multer";
 import { resolve, extname, join } from "path";
-import { mkdirSync, existsSync, readdirSync, statSync, readFileSync } from "fs";
+import { mkdirSync, existsSync, readdirSync, statSync, readFileSync, writeFileSync } from "fs";
+import { createHash } from "node:crypto";
 import AdmZip from "adm-zip";
 import { storeStorage, bannerStorage, recipeStorage, newsletterStorage, isUniqueConstraintError } from "../lib/storage.js";
 import { db } from "@workspace/db";
@@ -9,10 +10,52 @@ import { szakmesterTipsTable, szakmesterMastersTable, szakmesterJobsTable } from
 import { eq, desc } from "drizzle-orm";
 
 const UPLOADS_DIR = resolve(process.cwd(), "uploads");
+const DATA_DIR = resolve(process.cwd(), "data");
+const FAGYI_MODS_FILE = resolve(DATA_DIR, "fagyi-moderators.json");
 
 mkdirSync(resolve(UPLOADS_DIR, "uzletek"), { recursive: true });
 mkdirSync(resolve(UPLOADS_DIR, "banners"), { recursive: true });
 mkdirSync(resolve(UPLOADS_DIR, "tippek"), { recursive: true });
+mkdirSync(DATA_DIR, { recursive: true });
+
+// ── Moderátor JSON tároló ─────────────────────────────────────────────────────
+interface FagyiModerator {
+  id: number;
+  username: string;
+  name: string;
+  pwHash: string;
+  permissions: string[];
+  active: boolean;
+  createdAt: string;
+}
+
+function loadFagyiMods(): FagyiModerator[] {
+  try {
+    if (!existsSync(FAGYI_MODS_FILE)) return [];
+    return JSON.parse(readFileSync(FAGYI_MODS_FILE, "utf8")) as FagyiModerator[];
+  } catch { return []; }
+}
+
+function saveFagyiMods(mods: FagyiModerator[]): void {
+  writeFileSync(FAGYI_MODS_FILE, JSON.stringify(mods, null, 2));
+}
+
+function fagyiModHash(pw: string, username: string): string {
+  return createHash("sha256").update(`${pw}:fagyi:${username}:2024`).digest("hex");
+}
+
+function nextModId(mods: FagyiModerator[]): number {
+  return mods.length === 0 ? 1 : Math.max(...mods.map((m) => m.id)) + 1;
+}
+
+// ── Session típus ─────────────────────────────────────────────────────────────
+interface FagyiSession {
+  authenticated?: boolean;
+  role?: "admin" | "moderator";
+  modId?: number;
+  modName?: string;
+  modPerms?: string[];
+}
 
 const tipImageUpload = multer({
   storage: multer.diskStorage({
@@ -55,7 +98,7 @@ const router = Router();
 const ADMIN_PW = () => process.env.ADMIN_PASSWORD ?? "fagyi-admin-2024";
 
 function requireAuth(req: Request, res: Response, next: NextFunction): void {
-  const session = req.session as { authenticated?: boolean };
+  const session = req.session as FagyiSession;
   if (session.authenticated) { next(); return; }
   // Bearer token fallback (iframe-ban nem működnek a session cookie-k)
   const auth = req.headers["authorization"] ?? "";
@@ -63,28 +106,105 @@ function requireAuth(req: Request, res: Response, next: NextFunction): void {
   res.status(401).json({ error: "Unauthorized" });
 }
 
+function requireAdmin(req: Request, res: Response, next: NextFunction): void {
+  const session = req.session as FagyiSession;
+  const auth = req.headers["authorization"] ?? "";
+  const isBearerAdmin = auth.startsWith("Bearer ") && auth.slice(7) === ADMIN_PW();
+  if (session.authenticated && (session.role === "admin" || isBearerAdmin)) { next(); return; }
+  // Bearer without session role = admin
+  if (isBearerAdmin && !session.authenticated) { next(); return; }
+  res.status(403).json({ error: "Admin only" });
+}
+
 router.post("/login", (req: Request, res: Response) => {
-  const { password } = req.body as { password?: string };
+  const { password, username, role } = req.body as { password?: string; username?: string; role?: string };
+  const session = req.session as FagyiSession;
+
+  // ── Moderátor bejelentkezés ───────────────────────────────────────────────
+  if (role === "moderator") {
+    if (!username || !password) { res.status(400).json({ error: "Felhasználónév és jelszó kötelező." }); return; }
+    const mods = loadFagyiMods();
+    const mod = mods.find((m) => m.username === username && m.active);
+    if (!mod || mod.pwHash !== fagyiModHash(password, username)) {
+      res.status(401).json({ error: "Hibás felhasználónév vagy jelszó." }); return;
+    }
+    session.authenticated = true;
+    session.role = "moderator";
+    session.modId = mod.id;
+    session.modName = mod.name;
+    session.modPerms = mod.permissions;
+    res.json({ ok: true, role: "moderator", name: mod.name, permissions: mod.permissions });
+    return;
+  }
+
+  // ── Főadmin bejelentkezés ─────────────────────────────────────────────────
   const adminPassword = process.env.ADMIN_PASSWORD;
-  if (!adminPassword) {
-    res.status(500).json({ error: "ADMIN_PASSWORD not configured" });
-    return;
-  }
-  if (password !== adminPassword) {
-    res.status(401).json({ error: "Wrong password" });
-    return;
-  }
-  const session = req.session as { authenticated?: boolean };
+  if (!adminPassword) { res.status(500).json({ error: "ADMIN_PASSWORD not configured" }); return; }
+  if (password !== adminPassword) { res.status(401).json({ error: "Hibás jelszó." }); return; }
   session.authenticated = true;
-  res.json({ ok: true });
+  session.role = "admin";
+  res.json({ ok: true, role: "admin", name: "Főadmin" });
 });
 
 router.post("/logout", (req: Request, res: Response) => {
   req.session.destroy(() => res.json({ ok: true }));
 });
 
-router.get("/me", requireAuth, (_req: Request, res: Response) => {
-  res.json({ authenticated: true });
+router.get("/me", requireAuth, (req: Request, res: Response) => {
+  const session = req.session as FagyiSession;
+  const auth = req.headers["authorization"] ?? "";
+  const isBearerAdmin = auth.startsWith("Bearer ") && auth.slice(7) === ADMIN_PW();
+  const role = session.role ?? (isBearerAdmin ? "admin" : "moderator");
+  res.json({
+    authenticated: true,
+    role,
+    name: role === "admin" ? "Főadmin" : (session.modName ?? "Moderátor"),
+    permissions: role === "admin" ? ["all"] : (session.modPerms ?? []),
+  });
+});
+
+// ── Moderátor kezelés (csak Főadmin) ──────────────────────────────────────────
+router.get("/moderators", requireAdmin, (_req: Request, res: Response) => {
+  res.json(loadFagyiMods().map((m) => ({ ...m, pwHash: undefined })));
+});
+
+router.post("/moderators", requireAdmin, (req: Request, res: Response) => {
+  const { username, name, password, permissions } = req.body as { username?: string; name?: string; password?: string; permissions?: string[] };
+  if (!username || !password) { res.status(400).json({ error: "Felhasználónév és jelszó kötelező." }); return; }
+  const mods = loadFagyiMods();
+  if (mods.find((m) => m.username === username)) { res.status(409).json({ error: "Ez a felhasználónév már foglalt." }); return; }
+  const mod: FagyiModerator = {
+    id: nextModId(mods), username, name: name ?? username,
+    pwHash: fagyiModHash(password, username),
+    permissions: Array.isArray(permissions) ? permissions : [],
+    active: true, createdAt: new Date().toISOString().slice(0, 19).replace("T", " "),
+  };
+  mods.push(mod);
+  saveFagyiMods(mods);
+  res.status(201).json({ ...mod, pwHash: undefined });
+});
+
+router.put("/moderators/:id", requireAdmin, (req: Request, res: Response) => {
+  const id = Number(req.params.id);
+  const { name, password, permissions, active } = req.body as { name?: string; password?: string; permissions?: string[]; active?: boolean };
+  const mods = loadFagyiMods();
+  const idx = mods.findIndex((m) => m.id === id);
+  if (idx === -1) { res.status(404).json({ error: "Moderátor nem található." }); return; }
+  if (name) mods[idx].name = name;
+  if (password) mods[idx].pwHash = fagyiModHash(password, mods[idx].username);
+  if (Array.isArray(permissions)) mods[idx].permissions = permissions;
+  if (typeof active === "boolean") mods[idx].active = active;
+  saveFagyiMods(mods);
+  res.json({ ...mods[idx], pwHash: undefined });
+});
+
+router.delete("/moderators/:id", requireAdmin, (req: Request, res: Response) => {
+  const id = Number(req.params.id);
+  const mods = loadFagyiMods();
+  const filtered = mods.filter((m) => m.id !== id);
+  if (filtered.length === mods.length) { res.status(404).json({ error: "Moderátor nem található." }); return; }
+  saveFagyiMods(filtered);
+  res.json({ ok: true });
 });
 
 router.get("/stores", requireAuth, async (_req: Request, res: Response) => {

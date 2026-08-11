@@ -73,11 +73,32 @@ export interface Recipe {
   steps?: string[];
 }
 
+export interface Moderator {
+  id: number;
+  username: string;
+  name: string;
+  permissions: string[];
+  active: boolean;
+  createdAt: string;
+}
+
 export const api = {
-  login: (password: string) =>
-    req<{ ok: boolean }>("/login", { method: "POST", body: JSON.stringify({ password }) }),
+  login: (password: string, username?: string, role?: string) => {
+    const body: Record<string, string> = { password };
+    if (role) body.role = role;
+    if (username) body.username = username;
+    return req<{ ok: boolean; role?: string; name?: string; permissions?: string[] }>("/login", { method: "POST", body: JSON.stringify(body) });
+  },
   logout: () => req<{ ok: boolean }>("/logout", { method: "POST" }),
-  me: () => req<{ authenticated: boolean }>("/me"),
+  me: () => req<{ authenticated: boolean; role?: string; name?: string; permissions?: string[] }>("/me"),
+
+  getModerators: () => req<Moderator[]>("/moderators"),
+  createModerator: (data: { username: string; name: string; password: string; permissions: string[] }) =>
+    req<Moderator>("/moderators", { method: "POST", body: JSON.stringify(data) }),
+  updateModerator: (id: number, data: { name?: string; password?: string; permissions?: string[]; active?: boolean }) =>
+    req<Moderator>(`/moderators/${id}`, { method: "PUT", body: JSON.stringify(data) }),
+  deleteModerator: (id: number) =>
+    req<{ ok: boolean }>(`/moderators/${id}`, { method: "DELETE" }),
 
   getStores: () => req<Store[]>("/stores"),
   createStore: (data: Omit<Store, "id">) =>

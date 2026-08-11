@@ -1,7 +1,8 @@
 import { Router, type Request, type Response, type NextFunction } from "express";
 import multer from "multer";
 import { resolve, extname } from "path";
-import { mkdirSync } from "fs";
+import { mkdirSync, existsSync, readFileSync, writeFileSync } from "fs";
+import { createHash } from "node:crypto";
 import nodemailer from "nodemailer";
 import {
   palacsintaStoreStorage,
@@ -13,8 +14,50 @@ import {
 } from "../lib/palacsinta-storage.js";
 
 const UPLOADS_DIR = resolve(process.cwd(), "uploads/palacsinta");
+const PAL_DATA_DIR = resolve(process.cwd(), "data");
+const PAL_MODS_FILE = resolve(PAL_DATA_DIR, "palacsinta-moderators.json");
+
 mkdirSync(resolve(UPLOADS_DIR, "palacsintazok"), { recursive: true });
 mkdirSync(resolve(UPLOADS_DIR, "banners"), { recursive: true });
+mkdirSync(PAL_DATA_DIR, { recursive: true });
+
+// ── Moderátor tároló ──────────────────────────────────────────────────────────
+interface PalModerator {
+  id: number;
+  username: string;
+  name: string;
+  pwHash: string;
+  permissions: string[];
+  active: boolean;
+  createdAt: string;
+}
+
+function loadPalMods(): PalModerator[] {
+  try {
+    if (!existsSync(PAL_MODS_FILE)) return [];
+    return JSON.parse(readFileSync(PAL_MODS_FILE, "utf8")) as PalModerator[];
+  } catch { return []; }
+}
+
+function savePalMods(mods: PalModerator[]): void {
+  writeFileSync(PAL_MODS_FILE, JSON.stringify(mods, null, 2));
+}
+
+function palModHash(pw: string, username: string): string {
+  return createHash("sha256").update(`${pw}:palacsinta:${username}:2024`).digest("hex");
+}
+
+function nextPalModId(mods: PalModerator[]): number {
+  return mods.length === 0 ? 1 : Math.max(...mods.map((m) => m.id)) + 1;
+}
+
+interface PalSession {
+  palacsintaAuthenticated?: boolean;
+  role?: "admin" | "moderator";
+  modId?: number;
+  modName?: string;
+  modPerms?: string[];
+}
 
 const storeUpload = multer({
   storage: multer.diskStorage({
@@ -40,12 +83,15 @@ const bannerUpload = multer({
 const router = Router();
 
 function requireAuth(req: Request, res: Response, next: NextFunction): void {
-  const session = req.session as { palacsintaAuthenticated?: boolean };
-  if (!session.palacsintaAuthenticated) {
-    res.status(401).json({ error: "Unauthorized" });
-    return;
-  }
-  next();
+  const session = req.session as PalSession;
+  if (session.palacsintaAuthenticated) { next(); return; }
+  res.status(401).json({ error: "Unauthorized" });
+}
+
+function requirePalAdmin(req: Request, res: Response, next: NextFunction): void {
+  const session = req.session as PalSession;
+  if (session.palacsintaAuthenticated && session.role === "admin") { next(); return; }
+  res.status(403).json({ error: "Admin only" });
 }
 
 function isValidEmail(email: string) {
@@ -172,23 +218,96 @@ router.get("/admin/advertising-requests", requireAuth, async (_req: Request, res
 });
 
 router.post("/admin/login", (req: Request, res: Response) => {
-  const { password } = req.body as { password?: string };
+  const { password, username, role } = req.body as { password?: string; username?: string; role?: string };
+  const session = req.session as PalSession;
+
+  // ── Moderátor bejelentkezés ───────────────────────────────────────────────
+  if (role === "moderator") {
+    if (!username || !password) { res.status(400).json({ error: "Felhasználónév és jelszó kötelező." }); return; }
+    const mods = loadPalMods();
+    const mod = mods.find((m) => m.username === username && m.active);
+    if (!mod || mod.pwHash !== palModHash(password, username)) {
+      res.status(401).json({ error: "Hibás felhasználónév vagy jelszó." }); return;
+    }
+    session.palacsintaAuthenticated = true;
+    session.role = "moderator";
+    session.modId = mod.id;
+    session.modName = mod.name;
+    session.modPerms = mod.permissions;
+    res.json({ ok: true, role: "moderator", name: mod.name, permissions: mod.permissions });
+    return;
+  }
+
+  // ── Főadmin bejelentkezés ─────────────────────────────────────────────────
   const adminPassword = process.env.PALACSINTA_ADMIN_PASSWORD ?? process.env.ADMIN_PASSWORD;
   if (!adminPassword) { res.status(500).json({ error: "PALACSINTA_ADMIN_PASSWORD not configured" }); return; }
-  if (password !== adminPassword) { res.status(401).json({ error: "Wrong password" }); return; }
-  const session = req.session as { palacsintaAuthenticated?: boolean };
+  if (password !== adminPassword) { res.status(401).json({ error: "Hibás jelszó." }); return; }
   session.palacsintaAuthenticated = true;
-  res.json({ ok: true });
+  session.role = "admin";
+  res.json({ ok: true, role: "admin", name: "Főadmin" });
 });
 
 router.post("/admin/logout", (req: Request, res: Response) => {
-  const session = req.session as { palacsintaAuthenticated?: boolean };
+  const session = req.session as PalSession;
   session.palacsintaAuthenticated = false;
+  delete session.role;
+  delete session.modName;
+  delete session.modPerms;
   res.json({ ok: true });
 });
 
-router.get("/admin/me", requireAuth, (_req: Request, res: Response) => {
-  res.json({ authenticated: true });
+router.get("/admin/me", requireAuth, (req: Request, res: Response) => {
+  const session = req.session as PalSession;
+  res.json({
+    authenticated: true,
+    role: session.role ?? "admin",
+    name: session.role === "moderator" ? (session.modName ?? "Moderátor") : "Főadmin",
+    permissions: session.role === "moderator" ? (session.modPerms ?? []) : ["all"],
+  });
+});
+
+// ── Moderátor kezelés (csak Főadmin) ──────────────────────────────────────────
+router.get("/admin/moderators", requirePalAdmin, (_req: Request, res: Response) => {
+  res.json(loadPalMods().map((m) => ({ ...m, pwHash: undefined })));
+});
+
+router.post("/admin/moderators", requirePalAdmin, (req: Request, res: Response) => {
+  const { username, name, password, permissions } = req.body as { username?: string; name?: string; password?: string; permissions?: string[] };
+  if (!username || !password) { res.status(400).json({ error: "Felhasználónév és jelszó kötelező." }); return; }
+  const mods = loadPalMods();
+  if (mods.find((m) => m.username === username)) { res.status(409).json({ error: "Ez a felhasználónév már foglalt." }); return; }
+  const mod: PalModerator = {
+    id: nextPalModId(mods), username, name: name ?? username,
+    pwHash: palModHash(password, username),
+    permissions: Array.isArray(permissions) ? permissions : [],
+    active: true, createdAt: new Date().toISOString().slice(0, 19).replace("T", " "),
+  };
+  mods.push(mod);
+  savePalMods(mods);
+  res.status(201).json({ ...mod, pwHash: undefined });
+});
+
+router.put("/admin/moderators/:id", requirePalAdmin, (req: Request, res: Response) => {
+  const id = Number(req.params.id);
+  const { name, password, permissions, active } = req.body as { name?: string; password?: string; permissions?: string[]; active?: boolean };
+  const mods = loadPalMods();
+  const idx = mods.findIndex((m) => m.id === id);
+  if (idx === -1) { res.status(404).json({ error: "Moderátor nem található." }); return; }
+  if (name) mods[idx].name = name;
+  if (password) mods[idx].pwHash = palModHash(password, mods[idx].username);
+  if (Array.isArray(permissions)) mods[idx].permissions = permissions;
+  if (typeof active === "boolean") mods[idx].active = active;
+  savePalMods(mods);
+  res.json({ ...mods[idx], pwHash: undefined });
+});
+
+router.delete("/admin/moderators/:id", requirePalAdmin, (req: Request, res: Response) => {
+  const id = Number(req.params.id);
+  const mods = loadPalMods();
+  const filtered = mods.filter((m) => m.id !== id);
+  if (filtered.length === mods.length) { res.status(404).json({ error: "Moderátor nem található." }); return; }
+  savePalMods(filtered);
+  res.json({ ok: true });
 });
 
 router.get("/admin/stats", requireAuth, async (_req: Request, res: Response) => {

@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
-import { api, type NewsletterSubscriber } from "../lib/api";
+import { api, type NewsletterSubscriber, type Moderator } from "../lib/api";
+import type { UserInfo } from "../App";
 import StoresTab from "./StoresTab";
 import BannersTab from "./BannersTab";
 import RecipesTab from "./RecipesTab";
@@ -90,7 +91,8 @@ type Tab =
   | "sz-articles"
   | "sz-subscriptions"
   | "szakmesterek"
-  | "munkaborze";
+  | "munkaborze"
+  | "moderators";
 
 interface Stats {
   stores: number;
@@ -211,37 +213,248 @@ function NewsletterTab() {
   );
 }
 
-const TAB_GROUPS = [
-  {
-    label: "🍦 fagyi.com",
-    tabs: [
-      { id: "fagyi-overview" as Tab, label: "📊 Áttekintés" },
-      { id: "stores" as Tab, label: "🏪 Üzletek" },
-      { id: "banners" as Tab, label: "🖼️ Bannerek" },
-      { id: "recipes" as Tab, label: "📖 Receptek" },
-      { id: "newsletter" as Tab, label: "📧 Feliratkozók" },
-    ],
-  },
-  {
-    label: "🔨 szakmester.hu",
-    tabs: [
-      { id: "sz-overview" as Tab, label: "📊 Áttekintés" },
-      { id: "sz-kategoria-editor" as Tab, label: "📂 Kategóriák" },
-      { id: "sz-category-pages" as Tab, label: "📄 Kategória leírások" },
-      { id: "sz-moderation" as Tab, label: "🚦 Moderálás" },
-      { id: "sz-masters" as Tab, label: "👷 Mesterek" },
-      { id: "sz-jobs" as Tab, label: "📋 Hirdetések" },
-      { id: "sz-suggested-categories" as Tab, label: "💡 Javaslatok" },
-      { id: "sz-users" as Tab, label: "👥 Felhasználók" },
-      { id: "sz-seekers" as Tab, label: "🔍 Munkát keresők" },
-      { id: "sz-banners" as Tab, label: "🖼️ Bannerek" },
-      { id: "sz-articles" as Tab, label: "📝 Cikkek" },
-      { id: "sz-subscriptions" as Tab, label: "💳 Előfizetések" },
-    ],
-  },
+function buildTabGroups(isAdmin: boolean) {
+  return [
+    {
+      label: "🍦 fagyi.com",
+      tabs: [
+        { id: "fagyi-overview" as Tab, label: "📊 Áttekintés" },
+        { id: "stores" as Tab, label: "🏪 Üzletek" },
+        { id: "banners" as Tab, label: "🖼️ Bannerek" },
+        { id: "recipes" as Tab, label: "📖 Receptek" },
+        { id: "newsletter" as Tab, label: "📧 Feliratkozók" },
+      ],
+    },
+    {
+      label: "🔨 szakmester.hu",
+      tabs: [
+        { id: "sz-overview" as Tab, label: "📊 Áttekintés" },
+        { id: "sz-kategoria-editor" as Tab, label: "📂 Kategóriák" },
+        { id: "sz-category-pages" as Tab, label: "📄 Kategória leírások" },
+        { id: "sz-moderation" as Tab, label: "🚦 Moderálás" },
+        { id: "sz-masters" as Tab, label: "👷 Mesterek" },
+        { id: "sz-jobs" as Tab, label: "📋 Hirdetések" },
+        { id: "sz-suggested-categories" as Tab, label: "💡 Javaslatok" },
+        { id: "sz-users" as Tab, label: "👥 Felhasználók" },
+        { id: "sz-seekers" as Tab, label: "🔍 Munkát keresők" },
+        { id: "sz-banners" as Tab, label: "🖼️ Bannerek" },
+        { id: "sz-articles" as Tab, label: "📝 Cikkek" },
+        { id: "sz-subscriptions" as Tab, label: "💳 Előfizetések" },
+        ...(isAdmin ? [{ id: "moderators" as Tab, label: "👤 Moderátorok" }] : []),
+      ],
+    },
+  ];
+}
+
+// ── Moderátor kezelő tab ──────────────────────────────────────────────────────
+const FAGYI_ALL_PERMISSIONS = [
+  { key: "stores", label: "🏪 Üzletek (fagyi)" },
+  { key: "banners", label: "🖼️ Bannerek (fagyi)" },
+  { key: "recipes", label: "📖 Receptek (fagyi)" },
+  { key: "newsletter", label: "📧 Feliratkozók" },
+  { key: "sz_masters", label: "👷 Mesterek (szakmester)" },
+  { key: "sz_jobs", label: "📋 Hirdetések (szakmester)" },
+  { key: "sz_articles", label: "📝 Cikkek (szakmester)" },
+  { key: "sz_banners", label: "🖼️ Bannerek (szakmester)" },
+  { key: "sz_moderation", label: "🚦 Moderálás (szakmester)" },
 ];
 
-export default function Dashboard({ onLogout }: { onLogout: () => void }) {
+function ModeratorsTab() {
+  const [mods, setMods] = useState<Moderator[] | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [creating, setCreating] = useState(false);
+  const [editingId, setEditingId] = useState<number | null>(null);
+
+  const [form, setForm] = useState({ username: "", name: "", password: "", permissions: [] as string[] });
+  const [editForm, setEditForm] = useState<{ name: string; password: string; permissions: string[] }>({ name: "", password: "", permissions: [] });
+
+  useEffect(() => { void load(); }, []);
+
+  async function load() {
+    setLoading(true);
+    try { setMods(await api.getModerators()); } catch { setError("Nem sikerült betölteni a moderátorokat."); }
+    setLoading(false);
+  }
+
+  async function handleCreate(e: React.FormEvent) {
+    e.preventDefault();
+    if (!form.username || !form.password) return;
+    try {
+      const mod = await api.createModerator(form);
+      setMods((prev) => [...(prev ?? []), mod]);
+      setForm({ username: "", name: "", password: "", permissions: [] });
+      setCreating(false);
+    } catch (err) { alert(err instanceof Error ? err.message : "Hiba"); }
+  }
+
+  async function handleEdit(e: React.FormEvent) {
+    e.preventDefault();
+    if (editingId === null) return;
+    try {
+      const updated = await api.updateModerator(editingId, editForm);
+      setMods((prev) => prev?.map((m) => m.id === editingId ? { ...m, ...updated } : m) ?? null);
+      setEditingId(null);
+    } catch (err) { alert(err instanceof Error ? err.message : "Hiba"); }
+  }
+
+  async function handleToggle(mod: Moderator) {
+    try {
+      const updated = await api.updateModerator(mod.id, { active: !mod.active });
+      setMods((prev) => prev?.map((m) => m.id === mod.id ? { ...m, ...updated } : m) ?? null);
+    } catch (err) { alert(err instanceof Error ? err.message : "Hiba"); }
+  }
+
+  async function handleDelete(id: number) {
+    if (!confirm("Biztosan törlöd ezt a moderátort?")) return;
+    try {
+      await api.deleteModerator(id);
+      setMods((prev) => prev?.filter((m) => m.id !== id) ?? null);
+    } catch (err) { alert(err instanceof Error ? err.message : "Hiba"); }
+  }
+
+  function togglePerm(perms: string[], key: string): string[] {
+    return perms.includes(key) ? perms.filter((p) => p !== key) : [...perms, key];
+  }
+
+  if (loading) return <div className="flex justify-center py-16"><div className="w-8 h-8 rounded-full border-4 border-primary border-t-transparent animate-spin" /></div>;
+  if (error) return <div className="rounded-xl border border-red-200 bg-red-50 text-red-700 px-6 py-4">{error}</div>;
+
+  return (
+    <div>
+      <div className="flex items-center justify-between mb-6">
+        <h2 className="text-xl font-bold">Moderátorok</h2>
+        <button
+          onClick={() => setCreating(true)}
+          className="px-4 py-2 bg-primary text-primary-foreground rounded-xl text-sm font-semibold hover:opacity-90 transition-opacity"
+        >
+          + Új moderátor
+        </button>
+      </div>
+
+      {creating && (
+        <form onSubmit={handleCreate} className="mb-6 rounded-2xl border border-border bg-card p-6 space-y-4">
+          <h3 className="font-bold text-base">Új moderátor létrehozása</h3>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label className="block text-xs font-semibold text-muted-foreground mb-1">Felhasználónév*</label>
+              <input value={form.username} onChange={(e) => setForm((f) => ({ ...f, username: e.target.value }))}
+                className="w-full px-3 py-2 rounded-lg border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-primary/40" placeholder="user123" required />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-muted-foreground mb-1">Megjelenített név</label>
+              <input value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
+                className="w-full px-3 py-2 rounded-lg border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-primary/40" placeholder="Kovács Moderátor" />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-muted-foreground mb-1">Jelszó*</label>
+              <input type="password" value={form.password} onChange={(e) => setForm((f) => ({ ...f, password: e.target.value }))}
+                className="w-full px-3 py-2 rounded-lg border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-primary/40" placeholder="••••••••" required />
+            </div>
+          </div>
+          <div>
+            <label className="block text-xs font-semibold text-muted-foreground mb-2">Jogosultságok</label>
+            <div className="flex flex-wrap gap-2">
+              {FAGYI_ALL_PERMISSIONS.map((p) => (
+                <button key={p.key} type="button"
+                  onClick={() => setForm((f) => ({ ...f, permissions: togglePerm(f.permissions, p.key) }))}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
+                    form.permissions.includes(p.key) ? "bg-primary text-primary-foreground border-primary" : "bg-card border-border text-muted-foreground hover:border-primary/50"
+                  }`}
+                >{p.label}</button>
+              ))}
+            </div>
+          </div>
+          <div className="flex gap-3">
+            <button type="submit" className="px-4 py-2 bg-primary text-primary-foreground rounded-xl text-sm font-semibold hover:opacity-90">Létrehozás</button>
+            <button type="button" onClick={() => setCreating(false)} className="px-4 py-2 bg-muted text-muted-foreground rounded-xl text-sm font-semibold hover:bg-muted/80">Mégsem</button>
+          </div>
+        </form>
+      )}
+
+      {!mods || mods.length === 0 ? (
+        <div className="rounded-2xl border border-border bg-card px-6 py-12 text-center text-muted-foreground">
+          Még nincs egyetlen moderátor sem.
+        </div>
+      ) : (
+        <div className="space-y-3">
+          {mods.map((mod) => (
+            <div key={mod.id} className="rounded-2xl border border-border bg-card p-5">
+              {editingId === mod.id ? (
+                <form onSubmit={handleEdit} className="space-y-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-semibold text-muted-foreground mb-1">Megjelenített név</label>
+                      <input value={editForm.name} onChange={(e) => setEditForm((f) => ({ ...f, name: e.target.value }))}
+                        className="w-full px-3 py-2 rounded-lg border border-input bg-background text-sm" placeholder={mod.name} />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-semibold text-muted-foreground mb-1">Új jelszó (üresen hagyva: változatlan)</label>
+                      <input type="password" value={editForm.password} onChange={(e) => setEditForm((f) => ({ ...f, password: e.target.value }))}
+                        className="w-full px-3 py-2 rounded-lg border border-input bg-background text-sm" placeholder="••••••••" />
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-muted-foreground mb-2">Jogosultságok</label>
+                    <div className="flex flex-wrap gap-2">
+                      {FAGYI_ALL_PERMISSIONS.map((p) => (
+                        <button key={p.key} type="button"
+                          onClick={() => setEditForm((f) => ({ ...f, permissions: togglePerm(f.permissions, p.key) }))}
+                          className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
+                            editForm.permissions.includes(p.key) ? "bg-primary text-primary-foreground border-primary" : "bg-card border-border text-muted-foreground hover:border-primary/50"
+                          }`}
+                        >{p.label}</button>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="flex gap-3">
+                    <button type="submit" className="px-4 py-2 bg-primary text-primary-foreground rounded-xl text-sm font-semibold hover:opacity-90">Mentés</button>
+                    <button type="button" onClick={() => setEditingId(null)} className="px-4 py-2 bg-muted text-muted-foreground rounded-xl text-sm font-semibold">Mégsem</button>
+                  </div>
+                </form>
+              ) : (
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-3 mb-1">
+                      <span className="font-bold text-foreground">{mod.name || mod.username}</span>
+                      <span className="text-xs text-muted-foreground font-mono">@{mod.username}</span>
+                      <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${mod.active ? "bg-green-100 text-green-700" : "bg-red-100 text-red-600"}`}>
+                        {mod.active ? "Aktív" : "Inaktív"}
+                      </span>
+                    </div>
+                    <div className="flex flex-wrap gap-1.5 mt-2">
+                      {mod.permissions.length === 0 ? (
+                        <span className="text-xs text-muted-foreground italic">Nincsenek jogosultságok</span>
+                      ) : (
+                        mod.permissions.map((p) => {
+                          const label = FAGYI_ALL_PERMISSIONS.find((x) => x.key === p)?.label ?? p;
+                          return <span key={p} className="px-2 py-0.5 rounded-full bg-primary/10 text-primary text-xs font-semibold">{label}</span>;
+                        })
+                      )}
+                    </div>
+                    <p className="text-xs text-muted-foreground mt-2">Létrehozva: {mod.createdAt}</p>
+                  </div>
+                  <div className="flex gap-2 shrink-0">
+                    <button onClick={() => { setEditingId(mod.id); setEditForm({ name: mod.name, password: "", permissions: [...mod.permissions] }); }}
+                      className="px-3 py-1.5 rounded-lg bg-muted hover:bg-muted/80 text-xs font-semibold transition-colors">Szerkeszt</button>
+                    <button onClick={() => void handleToggle(mod)}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${mod.active ? "bg-amber-100 text-amber-700 hover:bg-amber-200" : "bg-green-100 text-green-700 hover:bg-green-200"}`}>
+                      {mod.active ? "Inaktivál" : "Aktivál"}
+                    </button>
+                    <button onClick={() => void handleDelete(mod.id)}
+                      className="px-3 py-1.5 rounded-lg bg-red-100 text-red-600 hover:bg-red-200 text-xs font-semibold transition-colors">Töröl</button>
+                  </div>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default function Dashboard({ onLogout, userInfo }: { onLogout: () => void; userInfo: UserInfo }) {
   const [tab, setTab] = useState<Tab>("sz-overview");
   const [activeGroup, setActiveGroup] = useState<0 | 1>(1);
 
@@ -250,6 +463,8 @@ export default function Dashboard({ onLogout }: { onLogout: () => void }) {
     onLogout();
   }
 
+  const isAdmin = userInfo.role === "admin" || userInfo.permissions.includes("all");
+  const TAB_GROUPS = buildTabGroups(isAdmin);
   const currentGroupTabs = TAB_GROUPS[activeGroup].tabs;
 
   return (
@@ -261,8 +476,15 @@ export default function Dashboard({ onLogout }: { onLogout: () => void }) {
             <p className="text-xs text-muted-foreground">fagyi.com · szakmester.hu</p>
           </div>
         </div>
-        <div className="flex items-center gap-2">
-          <ExportButton />
+        <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-muted/60 border border-border">
+            <span className="text-sm">{userInfo.role === "admin" ? "👑" : "👤"}</span>
+            <span className="text-sm font-semibold text-foreground">{userInfo.name}</span>
+            {userInfo.role === "moderator" && (
+              <span className="text-xs bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full font-bold">Moderátor</span>
+            )}
+          </div>
+          {userInfo.role === "admin" && <ExportButton />}
           <button
             onClick={handleLogout}
             className="text-sm text-muted-foreground hover:text-destructive transition-colors px-3 py-1.5 rounded-lg hover:bg-destructive/10"
@@ -332,6 +554,7 @@ export default function Dashboard({ onLogout }: { onLogout: () => void }) {
         {tab === "sz-articles" && <SzakmesterArticlesTab />}
         {tab === "sz-subscriptions" && <SzakmesterSubscriptionsTab />}
         {tab === "sz-category-pages" && <SzakmesterCategoryPagesTab />}
+        {tab === "moderators" && <ModeratorsTab />}
       </main>
     </div>
   );

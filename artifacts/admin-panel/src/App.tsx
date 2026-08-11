@@ -3,17 +3,39 @@ import { api, tokenStore } from "./lib/api";
 import LoginPage from "./pages/LoginPage";
 import Dashboard from "./pages/Dashboard";
 
+export interface UserInfo {
+  role: "admin" | "moderator";
+  name: string;
+  permissions: string[];
+}
+
 export default function App() {
   const [authed, setAuthed] = useState<boolean | null>(null);
+  const [userInfo, setUserInfo] = useState<UserInfo>({ role: "admin", name: "Főadmin", permissions: ["all"] });
 
   useEffect(() => {
-    // Ha van localStorage-ban token, próbáljuk meg (Bearer auth)
     if (tokenStore.get()) {
       api.me()
-        .then(() => setAuthed(true))
+        .then((me) => {
+          setUserInfo({
+            role: (me.role ?? "admin") as "admin" | "moderator",
+            name: me.name ?? "Főadmin",
+            permissions: me.permissions ?? ["all"],
+          });
+          setAuthed(true);
+        })
         .catch(() => { tokenStore.clear(); setAuthed(false); });
     } else {
-      setAuthed(false);
+      api.me()
+        .then((me) => {
+          setUserInfo({
+            role: (me.role ?? "admin") as "admin" | "moderator",
+            name: me.name ?? "Főadmin",
+            permissions: me.permissions ?? ["all"],
+          });
+          setAuthed(true);
+        })
+        .catch(() => setAuthed(false));
     }
   }, []);
 
@@ -26,8 +48,15 @@ export default function App() {
   }
 
   if (!authed) {
-    return <LoginPage onLogin={() => setAuthed(true)} />;
+    return (
+      <LoginPage
+        onLogin={(role, name, permissions) => {
+          setUserInfo({ role, name, permissions });
+          setAuthed(true);
+        }}
+      />
+    );
   }
 
-  return <Dashboard onLogout={() => setAuthed(false)} />;
+  return <Dashboard userInfo={userInfo} onLogout={() => { setAuthed(false); tokenStore.clear(); }} />;
 }

@@ -8,12 +8,26 @@ import Dashboard from "./pages/Dashboard";
 
 const queryClient = new QueryClient();
 
+export interface UserInfo {
+  role: "admin" | "moderator";
+  name: string;
+  permissions: string[];
+}
+
 function MainApp() {
   const [authed, setAuthed] = useState<boolean | null>(null);
+  const [userInfo, setUserInfo] = useState<UserInfo>({ role: "admin", name: "Főadmin", permissions: ["all"] });
 
   useEffect(() => {
     api.me()
-      .then(() => setAuthed(true))
+      .then((me) => {
+        setUserInfo({
+          role: (me.role ?? "admin") as "admin" | "moderator",
+          name: me.name ?? "Főadmin",
+          permissions: me.permissions ?? ["all"],
+        });
+        setAuthed(true);
+      })
       .catch(() => setAuthed(false));
   }, []);
 
@@ -26,10 +40,17 @@ function MainApp() {
   }
 
   if (!authed) {
-    return <LoginPage onLogin={() => setAuthed(true)} />;
+    return (
+      <LoginPage
+        onLogin={(role, name, permissions) => {
+          setUserInfo({ role, name, permissions });
+          setAuthed(true);
+        }}
+      />
+    );
   }
 
-  return <Dashboard onLogout={() => setAuthed(false)} />;
+  return <Dashboard userInfo={userInfo} onLogout={() => setAuthed(false)} />;
 }
 
 export default function App() {

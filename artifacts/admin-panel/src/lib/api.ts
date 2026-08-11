@@ -68,9 +68,12 @@ export interface Banner {
 }
 
 export const api = {
-  login: async (password: string) => {
-    const result = await req<{ ok: boolean }>("/login", { method: "POST", body: JSON.stringify({ password }) });
-    tokenStore.set(password);
+  login: async (password: string, username?: string, role?: string) => {
+    const body: Record<string, string> = { password };
+    if (role) body.role = role;
+    if (username) body.username = username;
+    const result = await req<{ ok: boolean; role?: string; name?: string; permissions?: string[] }>("/login", { method: "POST", body: JSON.stringify(body) });
+    if (!username) tokenStore.set(password); // only store for admin Bearer fallback
     return result;
   },
   logout: async () => {
@@ -78,7 +81,15 @@ export const api = {
     tokenStore.clear();
     return result;
   },
-  me: () => req<{ authenticated: boolean }>("/me"),
+  me: () => req<{ authenticated: boolean; role?: string; name?: string; permissions?: string[] }>("/me"),
+
+  getModerators: () => req<Moderator[]>("/moderators"),
+  createModerator: (data: { username: string; name: string; password: string; permissions: string[] }) =>
+    req<Moderator>("/moderators", { method: "POST", body: JSON.stringify(data) }),
+  updateModerator: (id: number, data: { name?: string; password?: string; permissions?: string[]; active?: boolean }) =>
+    req<Moderator>(`/moderators/${id}`, { method: "PUT", body: JSON.stringify(data) }),
+  deleteModerator: (id: number) =>
+    req<{ ok: boolean }>(`/moderators/${id}`, { method: "DELETE" }),
 
   getStores: () => req<Store[]>("/stores"),
   createStore: (data: Omit<Store, "id">) =>
@@ -156,6 +167,15 @@ export const api = {
   rejectJob: (id: number) =>
     req<AdminJob>(`/szakmester/jobs/${id}/reject`, { method: "POST" }),
 };
+
+export interface Moderator {
+  id: number;
+  username: string;
+  name: string;
+  permissions: string[];
+  active: boolean;
+  createdAt: string;
+}
 
 export interface Recipe {
   id: number;
