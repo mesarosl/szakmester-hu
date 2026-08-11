@@ -165,7 +165,7 @@ function LocationPicker({ value, onChange }: {
       <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
       <input
         type="text"
-        placeholder="Helység vagy irányítószám..."
+        placeholder="Ort oder Postleitzahl..."
         value={query}
         onChange={(e) => { setQuery(e.target.value); setOpen(true); }}
         onFocus={() => setOpen(true)}
@@ -202,7 +202,7 @@ function LocationPicker({ value, onChange }: {
       )}
       {open && query.length >= 2 && filtered.length === 0 && (
         <div className="absolute z-50 top-full mt-1 left-0 right-0 bg-white border border-gray-200 rounded-xl shadow-xl px-4 py-3 text-sm text-gray-400">
-          Nincs találat — próbáljon más helységet
+          Keine Ergebnisse — bitte einen anderen Ort versuchen
         </div>
       )}
     </div>
@@ -254,7 +254,7 @@ function CategorySelector({ selectedGroup, selectedCategory, onGroupChange, onCa
             onClick={() => { onGroupChange(null); onCategoryChange(null); }}
             className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-gray-500 border border-gray-200 hover:bg-gray-50 transition-all"
           >
-            <X className="w-3 h-3" /> Törlés
+            <X className="w-3 h-3" /> Löschen
           </button>
         )}
       </div>
@@ -266,7 +266,7 @@ function CategorySelector({ selectedGroup, selectedCategory, onGroupChange, onCa
           style={{ borderColor: activeGroup.color + "30", background: activeGroup.bg }}
         >
           <p className="text-xs font-black uppercase tracking-widest mb-3" style={{ color: activeGroup.color }}>
-            {activeGroup.emoji} {activeGroup.label} — válasszon kategóriát
+            {activeGroup.emoji} {activeGroup.label} — Kategorie wählen
           </p>
           <div className="flex flex-wrap gap-2">
             {activeGroup.categories.map((cat) => (
@@ -298,46 +298,46 @@ export function Szakmesterek() {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [selectedMaster, setSelectedMaster] = useState<Master | null>(null);
 
-  /* ── Dinamikus SEO — szűrő alapján ── */
+  /* ── Dynamisches SEO — nach Filter ── */
   const activeGroupData = CATEGORY_GROUPS.find((g) => g.id === selectedGroup);
   const activeCategoryData = activeGroupData?.categories.find((c) => c.slug === selectedCategory);
   const activeCategoryLabel = activeCategoryData?.name ?? selectedCategory ?? null;
 
   const seoTitle = activeCategoryLabel
-    ? `${activeCategoryLabel} szakember keresés${city ? ` – ${city}` : ""} | SZAKMESTER.HU`
+    ? `${activeCategoryLabel} Handwerker suchen${city ? ` – ${city}` : ""} | FACHMEISTER.EU`
     : city
-      ? `Szakember keresés – ${city} | SZAKMESTER.HU`
-      : "Szakmester kereső – Találjon megbízható szakembert közelében | SZAKMESTER.HU";
+      ? `Handwerker suchen – ${city} | FACHMEISTER.EU`
+      : "Fachmeister-Suche – Finden Sie einen zuverlässigen Handwerker in Ihrer Nähe | FACHMEISTER.EU";
 
   const seoDesc = activeCategoryLabel
-    ? `Keressen megbízható ${activeCategoryLabel} szakembert${city ? ` ${city}ban/ben` : " Magyarország bármely városában"}! Ellenőrzött mesterek, ingyenes ajánlatkérés. Szakmester.hu`
+    ? `Suchen Sie einen zuverlässigen ${activeCategoryLabel} Handwerker${city ? ` in ${city}` : " in ganz Österreich und Deutschland"}! Geprüfte Meister, kostenlose Angebotsanfrage. Fachmeister.eu`
     : city
-      ? `Megbízható szakemberek ${city}ban és környékén – villanyszerelő, kőműves, festő, vízszerelő és más szakma. Szakmester.hu`
-      : "Keressen villanyszerelőt, vízszerelőt, kőművest, festőt, asztalost, kertészt és más szakembert Magyarország bármely városában! Szűrjön helység és szakma szerint. Ingyenes regisztráció szakmestereknek.";
+      ? `Zuverlässige Handwerker in ${city} und Umgebung – Elektriker, Maurer, Maler, Sanitär und weitere Berufe. Fachmeister.eu`
+      : "Suchen Sie Elektriker, Sanitärinstallateur, Maurer, Maler, Tischler, Gärtner und andere Handwerker in ganz Österreich und Deutschland! Nach Ort und Beruf filtern. Kostenlose Registrierung für Handwerker.";
 
   const seoKeywords = [
     ...(activeCategoryLabel ? [
-      `${activeCategoryLabel} kereső`,
-      `${activeCategoryLabel} szakember`,
-      `megbízható ${activeCategoryLabel}`,
-      `${activeCategoryLabel} árajánlat`,
-      `${activeCategoryLabel} munkák`,
-      ...(city ? [`${activeCategoryLabel} ${city}`, `${activeCategoryLabel} ${city}ban`] : []),
+      `${activeCategoryLabel} Suche`,
+      `${activeCategoryLabel} Handwerker`,
+      `zuverlässiger ${activeCategoryLabel}`,
+      `${activeCategoryLabel} Angebot`,
+      `${activeCategoryLabel} Arbeiten`,
+      ...(city ? [`${activeCategoryLabel} ${city}`, `${activeCategoryLabel} in ${city}`] : []),
     ] : []),
-    ...(city ? [`szakember ${city}`, `mester ${city}`, `${city} felújítás`] : []),
-    "jó mesterek", "top mesterek", "ügyes mesterek", "olcsó mesterek", "jó szaki", "jószaki",
-    "Magyarország top mesterei", "Magyarország legjobb mesterei", "megbízható mesterek",
-    "profi mesterek", "minőségi szakemberek", "ellenőrzött mesterek", "tapasztalt mesteremberek",
-    "mesterember kereső", "mesteremberkereső", "szakikereső", "szakikeresés",
-    "legolcsóbb szakember", "olcsó mesterember", "olcsó szaki", "kedvező áron szakember",
-    "gyors szakember", "helyi mesterember", "közeli szakember",
-    "szakmester kereső", "villanyszerelő Budapest", "vízszerelő Debrecen", "festő Győr", "kőműves Pécs",
-    "asztalos Miskolc", "kertész Szeged", "burkoló Veszprém", "gipszkartonos Nyíregyháza",
-    "autószerelő Szombathely", "gázszerelő Kecskemét", "tetőfedő Eger", "klímaszerelő Győr",
-    "mester Budapest", "szaki Budapest", "mester Debrecen", "szaki Pécs", "mester Győr",
-    "szakember keresés Magyarország", "megbízható mester", "helyi szakember",
-    "ingyenes szakember keresés", "felújítás mester", "lakásfelújítás szakember",
-    "mesteremberportál", "szakiportál", "szakmester.hu",
+    ...(city ? [`Handwerker ${city}`, `Meister ${city}`, `${city} Renovierung`] : []),
+    "gute Handwerker", "top Handwerker", "geschickte Handwerker", "günstige Handwerker", "guter Handwerker",
+    "Österreichs top Handwerker", "Deutschlands beste Handwerker", "zuverlässige Handwerker",
+    "professionelle Handwerker", "qualifizierte Fachleute", "geprüfte Handwerker", "erfahrene Handwerker",
+    "Handwerker suchen", "Handwerkersuche", "Fachkraft suchen",
+    "günstigster Handwerker", "billiger Handwerker", "preisgünstiger Handwerker",
+    "schneller Handwerker", "lokaler Handwerker", "Handwerker in der Nähe",
+    "Fachmeister Suche", "Elektriker Wien", "Sanitär Graz", "Maler Salzburg", "Maurer Linz",
+    "Tischler Innsbruck", "Gärtner Klagenfurt", "Fliesenleger Wels", "Trockenbauer Bregenz",
+    "Kfz-Mechaniker St. Pölten", "Gasinstallateur Baden", "Dachdecker Villach", "Klimatechniker Steyr",
+    "Meister Wien", "Handwerker Wien", "Meister Graz", "Fachmann Salzburg",
+    "Handwerker suchen Österreich", "zuverlässiger Meister", "lokaler Handwerker",
+    "kostenlose Handwerkersuche", "Renovierung Meister", "Wohnrenovierung Handwerker",
+    "Handwerkerportal", "Fachkräfteportal", "fachmeister.eu",
   ].join(", ");
 
   useSeo({
@@ -348,21 +348,21 @@ export function Szakmesterek() {
     structuredData: {
       "@context": "https://schema.org",
       "@type": "WebPage",
-      "name": activeCategoryLabel ? `${activeCategoryLabel} kereső – szakmester.hu` : "Szakmester kereső – szakmester.hu",
-      "description": "Magyarország legnagyobb szakember-kereső portálja. Villanyszerelőtől az ácsmesterig minden szakma, minden városban.",
-      "url": "https://www.szakmester.hu/szakmesterek",
+      "name": activeCategoryLabel ? `${activeCategoryLabel} Suche – fachmeister.eu` : "Fachmeister-Suche – fachmeister.eu",
+      "description": "Österreichs und Deutschlands größtes Handwerker-Suchportal. Vom Elektriker bis zum Zimmermann – jeder Beruf, jede Stadt.",
+      "url": "https://www.fachmeister.eu/handwerker",
       "publisher": {
         "@type": "Organization",
-        "name": "szakmester.hu",
-        "telephone": "+36306547123",
-        "email": "info@szakmester.hu",
-        "url": "https://www.szakmester.hu",
-        "logo": "https://www.szakmester.hu/favicon.svg",
+        "name": "fachmeister.eu",
+        "telephone": "+43800123456",
+        "email": "info@fachmeister.eu",
+        "url": "https://www.fachmeister.eu",
+        "logo": "https://www.fachmeister.eu/favicon.svg",
       },
       "mainEntity": {
         "@type": "ItemList",
-        "name": activeCategoryLabel ? `${activeCategoryLabel} szakemberek Magyarországon` : "Szakemberek Magyarországon",
-        "description": "Regisztrált szakmesterek listája: villanyszerelők, kőművesek, festők, vízszerelők és más szakemberek Magyarország minden városából",
+        "name": activeCategoryLabel ? `${activeCategoryLabel} Handwerker in Österreich & Deutschland` : "Handwerker in Österreich & Deutschland",
+        "description": "Liste registrierter Fachmeister: Elektriker, Maurer, Maler, Sanitärinstallateure und andere Handwerker aus ganz Österreich und Deutschland",
       },
     },
   });
@@ -403,13 +403,13 @@ export function Szakmesterek() {
           <div className="text-center mb-8">
             <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 mb-3">
               <UserCheck className="w-4 h-4 text-[#f97316]" />
-              <span className="text-[#f97316] text-xs font-black uppercase tracking-widest">Szakmester Kereső</span>
+              <span className="text-[#f97316] text-xs font-black uppercase tracking-widest">Fachmeister-Suche</span>
             </div>
             <h1 className="text-4xl md:text-5xl font-black text-white mb-2">
-              Találja meg a tökéletes szakembert!
+              Finden Sie den perfekten Handwerker!
             </h1>
             <p className="text-blue-200 text-base max-w-xl mx-auto">
-              Több ezer ellenőrzött mester — villanyszerelőtől az ácsmesterig, az Ön közelében
+              Tausende geprüfte Meister – vom Elektriker bis zum Zimmermann, in Ihrer Nähe
             </p>
           </div>
 
@@ -421,7 +421,7 @@ export function Szakmesterek() {
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
                 <input
                   type="text"
-                  placeholder="Szakma, mester neve..."
+                  placeholder="Nach einem Beruf suchen…"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   className="w-full pl-9 h-11 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1e3a8a]/30"
@@ -444,16 +444,16 @@ export function Szakmesterek() {
               className="w-full h-11 rounded-xl font-black text-sm text-white transition-all hover:brightness-110 shadow-lg flex items-center justify-center gap-2"
               style={{ background: "linear-gradient(90deg,#f97316,#ea6c0a)" }}
             >
-              <Search className="w-4 h-4" /> Keresés
+              <Search className="w-4 h-4" /> Suchen
             </button>
           </div>
 
           {/* Stats row */}
           <div className="flex justify-center gap-8 mt-6 text-center">
             {[
-              { val: masters.length > 0 ? `${masters.length}+` : "282+", label: "regisztrált mester" },
-              { val: "270+", label: "település" },
-              { val: "74+", label: "szakterület" },
+              { val: masters.length > 0 ? `${masters.length}+` : "282+", label: "registrierte Meister" },
+              { val: "270+", label: "Orte" },
+              { val: "74+", label: "Fachgebiete" },
             ].map((s) => (
               <div key={s.label}>
                 <div className="text-2xl font-black text-white">{s.val}</div>
@@ -471,7 +471,7 @@ export function Szakmesterek() {
           {/* Active filters bar */}
           {hasFilter && (
             <div className="flex flex-wrap items-center gap-2 mb-5 p-3 bg-white rounded-xl border">
-              <span className="text-xs text-gray-400 font-bold">Szűrők:</span>
+              <span className="text-xs text-gray-400 font-bold">Filter:</span>
               {city && (
                 <span className="flex items-center gap-1 bg-blue-50 text-[#1e3a8a] text-xs font-bold px-2 py-1 rounded-full border border-blue-200">
                   <MapPin className="w-3 h-3" /> {city}
@@ -497,14 +497,14 @@ export function Szakmesterek() {
                 onClick={resetFilters}
                 className="ml-auto text-xs text-gray-400 hover:text-red-500 transition-colors flex items-center gap-1"
               >
-                <X className="w-3 h-3" /> Összes törlése
+                <X className="w-3 h-3" /> Alle löschen
               </button>
             </div>
           )}
 
           <div className="flex items-center justify-between mb-5">
             <h2 className="text-xl font-black text-[#0f1f4a]">
-              {isLoading ? "Betöltés..." : `${masters.length} szakembert találtunk`}
+              {isLoading ? "Lädt..." : `${masters.length} Handwerker gefunden`}
               {city && <span className="text-[#f97316]"> — {city}</span>}
             </h2>
           </div>
@@ -524,13 +524,13 @@ export function Szakmesterek() {
           ) : (
             <div className="text-center py-16 bg-white rounded-2xl border border-dashed border-gray-300">
               <div className="text-5xl mb-4">🔍</div>
-              <h3 className="text-xl font-bold text-gray-700 mb-2">Nincs találat</h3>
-              <p className="text-gray-400 text-sm mb-4">Próbáljon más helységet vagy kategóriát!</p>
+              <h3 className="text-xl font-bold text-gray-700 mb-2">Keine Ergebnisse</h3>
+              <p className="text-gray-400 text-sm mb-4">Bitte einen anderen Ort oder eine andere Kategorie versuchen!</p>
               <button
                 onClick={resetFilters}
                 className="px-6 py-2.5 bg-[#f97316] text-white font-bold rounded-xl text-sm hover:bg-[#ea6c0a] transition-all"
               >
-                Szűrők törlése
+                Filter löschen
               </button>
             </div>
           )}
@@ -545,19 +545,19 @@ export function Szakmesterek() {
               style={{ background: "linear-gradient(135deg,#0f1f4a,#1e3a8a)" }}
             >
               <div className="text-4xl mb-3">👷</div>
-              <h3 className="font-black text-lg mb-1">Ön is szakmester?</h3>
+              <h3 className="font-black text-lg mb-1">Sie sind auch Handwerker?</h3>
               <p className="text-blue-200 text-xs mb-4 leading-relaxed">
-                Regisztráljon ingyen! Csak a nevét és 1-2 szakmáját teszi nyilvánossá.
+                Kostenlos registrieren! Nur Ihr Name und 1–2 Berufsfelder werden öffentlich angezeigt.
               </p>
               <Link href="/hirdetesfeladasa">
                 <button className="w-full py-3 rounded-xl bg-[#f97316] hover:bg-[#ea6c0a] font-black text-sm text-[#0f1f4a] transition-all">
-                  Profil létrehozása →
+                  Profil erstellen →
                 </button>
               </Link>
               <div className="mt-3 flex justify-center gap-4 text-xs text-blue-300">
-                <span>✓ Ingyenes</span>
-                <span>✓ Privát</span>
-                <span>✓ Törölhető</span>
+                <span>✓ Kostenlos</span>
+                <span>✓ Privat</span>
+                <span>✓ Löschbar</span>
               </div>
             </div>
 

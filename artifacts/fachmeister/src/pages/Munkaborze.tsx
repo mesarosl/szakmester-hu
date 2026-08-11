@@ -85,7 +85,7 @@ function JobCard({ job }: { job: Job }) {
         <div className="flex flex-wrap gap-3 text-xs text-gray-500 mb-4">
           <div className="flex items-center gap-1">
             <MapPin className="w-3.5 h-3.5 text-[#f97316]" />
-            <span className="font-semibold">{job.city}, {job.county} megye</span>
+            <span className="font-semibold">{job.city}, {job.county}</span>
           </div>
           <div className="flex items-center gap-1">
             <User className="w-3.5 h-3.5 text-gray-400" />
@@ -93,7 +93,7 @@ function JobCard({ job }: { job: Job }) {
           </div>
           <div className="flex items-center gap-1">
             <Clock className="w-3.5 h-3.5 text-gray-400" />
-            <span>Határidő: {new Date(job.deadline).toLocaleDateString("hu-HU")}</span>
+            <span>Frist: {new Date(job.deadline).toLocaleDateString("de-AT")}</span>
           </div>
         </div>
 
@@ -101,23 +101,23 @@ function JobCard({ job }: { job: Job }) {
         <div className="pt-3 border-t border-gray-100 mb-3">
           <ShareButtons
             title={job.title}
-            text={`${job.description.slice(0, 100)}... | ${job.city}, ${job.county} megye`}
-            url={`https://szakmester.hu/#/munkaborze/${job.id}`}
+            text={`${job.description.slice(0, 100)}... | ${job.city}, ${job.county}`}
+            url={`https://fachmeister.eu/#/stellenboerse/${job.id}`}
           />
         </div>
 
         <div className="flex items-center justify-between">
           {daysLeft > 3 ? (
             <span className="text-xs font-bold px-2 py-1 rounded-full bg-green-50 text-green-700">
-              ✅ {daysLeft} nap van hátra
+              ✅ Noch {daysLeft} Tage
             </span>
           ) : daysLeft > 0 ? (
             <span className="text-xs font-bold px-2 py-1 rounded-full bg-orange-50 text-orange-600">
-              ⚠️ Hamarosan lejár
+              ⚠️ Läuft bald ab
             </span>
           ) : (
             <span className="text-xs text-gray-400 flex items-center gap-1">
-              <Calendar className="w-3 h-3" /> {new Date(job.deadline).toLocaleDateString("hu-HU")}
+              <Calendar className="w-3 h-3" /> {new Date(job.deadline).toLocaleDateString("de-AT")}
             </span>
           )}
           <Link href={`/munkaborze/${job.id}`}>
@@ -125,7 +125,7 @@ function JobCard({ job }: { job: Job }) {
               className="flex items-center gap-1.5 text-sm font-black px-4 py-2 rounded-xl transition-all hover:brightness-110"
               style={{ background: color.text, color: "white" }}
             >
-              Érdekel <ChevronRight className="w-3.5 h-3.5" />
+              Interessiert <ChevronRight className="w-3.5 h-3.5" />
             </button>
           </Link>
         </div>
@@ -135,37 +135,37 @@ function JobCard({ job }: { job: Job }) {
 }
 
 const jobSchema = z.object({
-  title: z.string().min(5, "Minimum 5 karakter"),
-  description: z.string().min(10, "Részletes leírás szükséges"),
-  category: z.string().min(2, "Kategória megadása kötelező"),
-  city: z.string().min(2, "Település kötelező"),
-  county: z.string().min(2, "Megye kötelező"),
-  startDate: z.string().min(1, "Dátum kötelező"),
-  deadline: z.string().min(1, "Dátum kötelező"),
-  posterName: z.string().min(2, "Név vagy becenév kötelező"),
-  phone: z.string().min(6, "Telefonszám kötelező"),
+  title: z.string().min(5, "Mindestens 5 Zeichen"),
+  description: z.string().min(10, "Eine ausführliche Beschreibung ist erforderlich"),
+  category: z.string().min(2, "Kategorie ist erforderlich"),
+  city: z.string().min(2, "Ort ist erforderlich"),
+  county: z.string().min(2, "Bundesland ist erforderlich"),
+  startDate: z.string().min(1, "Datum ist erforderlich"),
+  deadline: z.string().min(1, "Datum ist erforderlich"),
+  posterName: z.string().min(2, "Name oder Spitzname ist erforderlich"),
+  phone: z.string().min(6, "Telefonnummer ist erforderlich"),
 });
 
 const COUNTIES = ["Pest","Fejér","Komárom-Esztergom","Veszprém","Győr-Moson-Sopron","Vas","Zala","Somogy","Tolna","Baranya","Bács-Kiskun","Csongrád-Csanád","Békés","Jász-Nagykun-Szolnok","Hajdú-Bihar","Szabolcs-Szatmár-Bereg","Borsod-Abaúj-Zemplén","Heves","Nógrád","Budapest"];
 
 export function Munkaborze() {
   useSeo({
-    title: "Munkabörze – Friss munkalehetőségek szakembereknek | SZAKMESTER.HU",
-    description: "Aktuális szakmunkák és megbízások Magyarországon. Villanyszerelő, kőműves, festő, vízszerelő, asztalos, kertész és más szakember munkahirdetések. Hirdessen elvégzendő munkát ingyen!",
-    keywords: "munkabörze, jó mesterek, top mesterek, ügyes mesterek, olcsó mesterek, jó szaki, jószaki, Magyarország top mesterei, megbízható mesterek, profi szakemberek, olcsó szaki, gyors szakember, helyi mesterember, szakember munka, felújítási munka, villanyszerelő állás, kőműves megbízás, munkahirdetés szakember, vízszerelő munka, festő megbízás, asztalos állás, kertész munka, autószerelő megbízás, gipszkartonos munka, tetőfedő állás, burkoló megbízás, gázszerelő munka, klímaszerelő állás, takarítás megbízás, informatikus munka, ingyenes munkahirdetés, helyi szakember megbízás, munkabörze Budapest, munkabörze Debrecen, munkabörze Miskolc, munkabörze Pécs, munkabörze Győr, munkabörze Szeged, munkabörze Nyíregyháza, munkabörze Kecskemét, elvégzendő munka, szakmunka Magyarország, megbízás szakmunkás, mesterember kereső, szakikeresés, mesteremberkereső",
+    title: "Stellenbörse – Aktuelle Stellenangebote für Fachleute | FACHMEISTER.EU",
+    description: "Aktuelle Aufträge und Stellen in Österreich. Elektriker, Maurer, Maler, Installateur, Tischler, Gärtner und weitere Fachkräfte gesucht. Inserieren Sie Ihren Auftrag kostenlos!",
+    keywords: "Stellenbörse, Jobbörse, Fachkräfte, Österreich, Handwerker, Elektriker, Maurer, Maler, Installateur, Tischler, Gärtner, Auftrag, Stelle, kostenlos inserieren",
     canonical: "/munkaborze",
     structuredData: {
       "@context": "https://schema.org",
       "@type": "ItemList",
-      "name": "Munkabörze – szakember munkahirdetések",
-      "description": "Aktuális szakmunkák és megbízások Magyarországon. Villanyszerelőtől az autószerelőig, minden szakma.",
-      "url": "https://www.szakmester.hu/munkaborze",
+      "name": "Stellenbörse – Inserate für Fachkräfte",
+      "description": "Aktuelle Aufträge und Stellen in Österreich. Vom Elektriker bis zum Kfz-Mechaniker, alle Berufe.",
+      "url": "https://www.fachmeister.eu/stellenboerse",
       "publisher": {
         "@type": "Organization",
-        "name": "szakmester.hu",
-        "url": "https://www.szakmester.hu",
-        "telephone": "+36306547123",
-        "email": "info@szakmester.hu"
+        "name": "fachmeister.eu",
+        "url": "https://www.fachmeister.eu",
+        "telephone": "+43XXXXXXXXX",
+        "email": "info@fachmeister.eu"
       }
     }
   });
@@ -189,12 +189,12 @@ export function Munkaborze() {
   const onSubmit = (values: z.infer<typeof jobSchema>) => {
     createJob.mutate(values, {
       onSuccess: () => {
-        toast.success("Sikeresen meghirdetve! A mesterek hamarosan értesülnek.");
+        toast.success("Erfolgreich inseriert! Die Fachkräfte werden in Kürze benachrichtigt.");
         setIsDialogOpen(false);
         form.reset();
         refetch();
       },
-      onError: () => toast.error("Hiba történt a feladás során."),
+      onError: () => toast.error("Fehler beim Aufgeben des Inserats."),
     });
   };
 
@@ -213,67 +213,67 @@ export function Munkaborze() {
         <div className="container mx-auto relative z-10">
           <div className="flex flex-col lg:flex-row items-center gap-10">
 
-            {/* LEFT: szöveg + gomb */}
+            {/* LEFT: Text + Button */}
             <div className="flex-1">
               <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 mb-3">
                 <Briefcase className="w-4 h-4 text-[#fbbf24]" />
-                <span className="text-[#fbbf24] text-xs font-black uppercase tracking-widest">Munkabörze</span>
+                <span className="text-[#fbbf24] text-xs font-black uppercase tracking-widest">Stellenbörse</span>
               </div>
               <h1 className="text-4xl md:text-5xl font-black text-white mb-2">
-                Hirdessen munkát — ingyen, anonim!
+                Inserat aufgeben — kostenlos, anonym!
               </h1>
               <p className="text-blue-200 text-base max-w-xl">
-                Adja fel a feladatot, és a 60 km-es körzetben lévő szakemberek azonnal ajánlatot tesznek.
+                Beschreiben Sie Ihren Auftrag, und Fachkräfte im Umkreis von 60 km machen sofort ein Angebot.
               </p>
               <div className="flex flex-wrap gap-4 mt-4 text-xs text-blue-300">
-                <span className="flex items-center gap-1"><Lock className="w-3 h-3" /> Teljesen anonim</span>
-                <span>✓ Ingyenes hirdetés</span>
-                <span>✓ Azonnali értesítés</span>
+                <span className="flex items-center gap-1"><Lock className="w-3 h-3" /> Vollständig anonym</span>
+                <span>✓ Kostenlos inserieren</span>
+                <span>✓ Sofortige Benachrichtigung</span>
               </div>
               <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
                 <DialogTrigger asChild>
                   <button className="mt-6 flex items-center gap-2 bg-[#f97316] hover:bg-[#ea6c0a] text-[#0f1f4a] font-black px-8 py-4 rounded-2xl shadow-2xl shadow-orange-900/40 transition-all hover:scale-105 text-base">
-                    <PlusCircle className="w-5 h-5" /> Munkát hirdetek most
+                    <PlusCircle className="w-5 h-5" /> Jetzt Auftrag inserieren
                   </button>
                 </DialogTrigger>
               <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
                 <DialogHeader>
-                  <DialogTitle className="text-2xl font-black text-[#0f1f4a]">Munka meghirdetése</DialogTitle>
-                  <p className="text-sm text-gray-500 mt-1">Töltse ki az adatokat — a személyes adatok titkosak maradnak!</p>
+                  <DialogTitle className="text-2xl font-black text-[#0f1f4a]">Auftrag inserieren</DialogTitle>
+                  <p className="text-sm text-gray-500 mt-1">Füllen Sie die Daten aus — Ihre persönlichen Angaben bleiben vertraulich!</p>
                 </DialogHeader>
                 <Form {...form}>
                   <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 pt-2">
                     <FormField control={form.control} name="title" render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="font-bold">Munka megnevezése <span className="text-red-400">*</span></FormLabel>
-                        <FormControl><Input {...field} placeholder="pl. Kerítés javítás, festés szükséges" /></FormControl>
+                        <FormLabel className="font-bold">Bezeichnung des Auftrags <span className="text-red-400">*</span></FormLabel>
+                        <FormControl><Input {...field} placeholder="z.B. Zaunreparatur, Malerarbeiten erforderlich" /></FormControl>
                         <FormMessage />
                       </FormItem>
                     )} />
                     <div className="grid grid-cols-2 gap-4">
                       <FormField control={form.control} name="category" render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="font-bold">Szakma kategória <span className="text-red-400">*</span></FormLabel>
-                          <FormControl><Input {...field} placeholder="pl. Kőműves, Festő" /></FormControl>
+                          <FormLabel className="font-bold">Kategorie <span className="text-red-400">*</span></FormLabel>
+                          <FormControl><Input {...field} placeholder="z.B. Maurer, Maler" /></FormControl>
                           <FormMessage />
                         </FormItem>
                       )} />
                       <FormField control={form.control} name="city" render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="font-bold">Település <span className="text-red-400">*</span></FormLabel>
-                          <FormControl><Input {...field} placeholder="pl. Budapest, Debrecen" /></FormControl>
+                          <FormLabel className="font-bold">Ort <span className="text-red-400">*</span></FormLabel>
+                          <FormControl><Input {...field} placeholder="z.B. Wien, Graz" /></FormControl>
                           <FormMessage />
                         </FormItem>
                       )} />
                       <FormField control={form.control} name="county" render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="font-bold">Megye <span className="text-red-400">*</span></FormLabel>
+                          <FormLabel className="font-bold">Bundesland <span className="text-red-400">*</span></FormLabel>
                           <FormControl>
                             <select
                               {...field}
                               className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
                             >
-                              <option value="">Válasszon...</option>
+                              <option value="">Bitte wählen...</option>
                               {COUNTIES.map((c) => <option key={c} value={c}>{c}</option>)}
                             </select>
                           </FormControl>
@@ -282,29 +282,29 @@ export function Munkaborze() {
                       )} />
                       <FormField control={form.control} name="posterName" render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="font-bold">Neve / beceneve <span className="text-red-400">*</span></FormLabel>
-                          <FormControl><Input {...field} placeholder="pl. Péter, Megrendelő123" /></FormControl>
+                          <FormLabel className="font-bold">Ihr Name / Spitzname <span className="text-red-400">*</span></FormLabel>
+                          <FormControl><Input {...field} placeholder="z.B. Peter, Auftraggeber123" /></FormControl>
                           <FormMessage />
                         </FormItem>
                       )} />
                       <FormField control={form.control} name="phone" render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="font-bold">Telefonszám <span className="text-red-400">*</span></FormLabel>
-                          <FormControl><Input {...field} placeholder="+36 30 123 4567" /></FormControl>
+                          <FormLabel className="font-bold">Telefonnummer <span className="text-red-400">*</span></FormLabel>
+                          <FormControl><Input {...field} placeholder="+43 660 123 4567" /></FormControl>
                           <FormMessage />
                         </FormItem>
                       )} />
                       <div className="grid grid-cols-2 gap-3 col-span-2">
                         <FormField control={form.control} name="startDate" render={({ field }) => (
                           <FormItem>
-                            <FormLabel className="font-bold">Kezdés</FormLabel>
+                            <FormLabel className="font-bold">Beginn</FormLabel>
                             <FormControl><Input type="date" {...field} /></FormControl>
                             <FormMessage />
                           </FormItem>
                         )} />
                         <FormField control={form.control} name="deadline" render={({ field }) => (
                           <FormItem>
-                            <FormLabel className="font-bold">Határidő</FormLabel>
+                            <FormLabel className="font-bold">Bewerbungsfrist</FormLabel>
                             <FormControl><Input type="date" {...field} /></FormControl>
                             <FormMessage />
                           </FormItem>
@@ -313,11 +313,11 @@ export function Munkaborze() {
                     </div>
                     <FormField control={form.control} name="description" render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="font-bold">Részletes leírás <span className="text-red-400">*</span></FormLabel>
+                        <FormLabel className="font-bold">Ausführliche Beschreibung <span className="text-red-400">*</span></FormLabel>
                         <FormControl>
                           <textarea
                             {...field}
-                            placeholder="Írja le részletesen a feladatot: mit kell csinálni, mekkora területen, milyen anyagokkal..."
+                            placeholder="Beschreiben Sie den Auftrag detailliert: Was ist zu tun, welche Fläche, welche Materialien..."
                             className="flex w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring min-h-[120px]"
                           />
                         </FormControl>
@@ -326,14 +326,14 @@ export function Munkaborze() {
                     )} />
                     <div className="bg-blue-50 border border-blue-100 rounded-xl p-3 text-xs text-blue-700 flex items-start gap-2">
                       <Lock className="w-4 h-4 mt-0.5 shrink-0" />
-                      <span>A telefonszáma <strong>nem jelenik meg nyilvánosan</strong>. Csak az érdeklődő mesterek kapják meg Önre vonatkozó döntése alapján.</span>
+                      <span>Ihre Telefonnummer <strong>wird nicht öffentlich angezeigt</strong>. Nur interessierte Fachkräfte erhalten sie auf Ihre Entscheidung hin.</span>
                     </div>
                     <Button
                       type="submit"
                       disabled={createJob.isPending}
                       className="w-full h-12 text-base font-black bg-[#f97316] hover:bg-[#ea6c0a] text-white"
                     >
-                      {createJob.isPending ? "Feltöltés..." : "🚀 Munka meghirdetése most"}
+                      {createJob.isPending ? "Wird hochgeladen..." : "🚀 Auftrag jetzt inserieren"}
                     </Button>
                   </form>
                 </Form>
@@ -341,75 +341,75 @@ export function Munkaborze() {
               </Dialog>
             </div>
 
-            {/* RIGHT: vizuális story — 2 megrendelő + 1 mester */}
+            {/* RIGHT: Visuelle Story — 2 Auftraggeber + 1 Meister */}
             <div className="shrink-0 w-full lg:w-[380px] flex flex-col gap-3">
 
-              {/* Megrendelő 1 — falazás */}
+              {/* Auftraggeber 1 — Mauerwerk */}
               <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-4 flex items-center gap-4">
                 <div className="shrink-0 w-14 h-14 rounded-xl overflow-hidden border-2 border-white/30">
                   <img
                     src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80"
-                    alt="Megrendelő"
+                    alt="Auftraggeber"
                     className="w-full h-full object-cover"
                   />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-white font-black text-sm">Kovács Péter</p>
-                  <p className="text-blue-200 text-xs mb-1.5">Budapest, XIV. ker.</p>
+                  <p className="text-white font-black text-sm">Peter Kovacs</p>
+                  <p className="text-blue-200 text-xs mb-1.5">Wien, 14. Bezirk</p>
                   <div className="bg-white/15 rounded-lg px-3 py-1.5 text-white text-xs font-medium">
-                    🧱 „Kerítés falazást keresek — 25 m"
+                    🧱 „Zaunmauern gesucht — 25 m"
                   </div>
                 </div>
                 <div className="shrink-0">
-                  <span className="bg-green-400 text-green-900 text-[10px] font-black px-2 py-0.5 rounded-full">ÚJ</span>
+                  <span className="bg-green-400 text-green-900 text-[10px] font-black px-2 py-0.5 rounded-full">NEU</span>
                 </div>
               </div>
 
-              {/* Megrendelő 2 — egyéb munka */}
+              {/* Auftraggeber 2 — sonstige Arbeit */}
               <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-4 flex items-center gap-4">
                 <div className="shrink-0 w-14 h-14 rounded-xl overflow-hidden border-2 border-white/30">
                   <img
                     src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=120&q=80"
-                    alt="Megrendelő"
+                    alt="Auftraggeber"
                     className="w-full h-full object-cover"
                   />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-white font-black text-sm">Nagy Éva</p>
-                  <p className="text-blue-200 text-xs mb-1.5">Debrecen</p>
+                  <p className="text-white font-black text-sm">Eva Nagy</p>
+                  <p className="text-blue-200 text-xs mb-1.5">Graz</p>
                   <div className="bg-white/15 rounded-lg px-3 py-1.5 text-white text-xs font-medium">
-                    🖌️ „Fürdőszoba csempézés, kb. 18 m²"
+                    🖌️ „Badfliesen verlegen, ca. 18 m²"
                   </div>
                 </div>
                 <div className="shrink-0">
-                  <span className="bg-[#fbbf24] text-[#0f1f4a] text-[10px] font-black px-2 py-0.5 rounded-full">3 ajánlat</span>
+                  <span className="bg-[#fbbf24] text-[#0f1f4a] text-[10px] font-black px-2 py-0.5 rounded-full">3 Angebote</span>
                 </div>
               </div>
 
-              {/* Nyíl + mester válasz */}
+              {/* Pfeil + Meister-Antwort */}
               <div className="flex items-center gap-3 px-2">
                 <div className="flex-1 h-px bg-white/20" />
-                <span className="text-white/50 text-xs font-semibold">mester jelentkezik</span>
+                <span className="text-white/50 text-xs font-semibold">Fachkraft meldet sich</span>
                 <div className="flex-1 h-px bg-white/20" />
               </div>
 
-              {/* Mester — elfogadja */}
+              {/* Meister — nimmt an */}
               <div className="bg-[#f97316]/20 border-2 border-[#f97316]/50 rounded-2xl p-4 flex items-center gap-4">
                 <div className="shrink-0 w-14 h-14 rounded-xl overflow-hidden border-2 border-[#f97316]/60">
                   <img
                     src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=120&q=80"
-                    alt="Szakmester"
+                    alt="Fachmeister"
                     className="w-full h-full object-cover"
                   />
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-0.5">
-                    <p className="text-white font-black text-sm">Szabó János mester</p>
-                    <span className="text-[10px] bg-[#f97316] text-white px-1.5 py-0.5 rounded font-bold">✓ Hitelesített</span>
+                    <p className="text-white font-black text-sm">Johann Szabó, Meister</p>
+                    <span className="text-[10px] bg-[#f97316] text-white px-1.5 py-0.5 rounded font-bold">✓ Geprüft</span>
                   </div>
-                  <p className="text-orange-200 text-xs mb-1.5">Kőműves · ⭐ 4.9 · Pest megye</p>
+                  <p className="text-orange-200 text-xs mb-1.5">Maurer · ⭐ 4.9 · Niederösterreich</p>
                   <div className="bg-[#f97316]/30 rounded-lg px-3 py-1.5 text-white text-xs font-medium">
-                    💬 „Megcsinálom! Holnap tudok menni — felhívom."
+                    💬 „Erledige ich! Morgen bin ich dabei — ich ruf Sie an."
                   </div>
                 </div>
               </div>
@@ -417,30 +417,30 @@ export function Munkaborze() {
             </div>
           </div>
 
-          {/* ── Google Ad sáv — hero alján ── */}
+          {/* ── Google Ads-Banner — am unteren Hero-Rand ── */}
           <div className="mt-8 border border-white/15 rounded-2xl overflow-hidden">
             <div className="bg-white/5 px-3 py-1 flex items-center gap-2 border-b border-white/10">
-              <span className="text-[10px] text-white/40 uppercase tracking-widest font-bold">Hirdetés</span>
+              <span className="text-[10px] text-white/40 uppercase tracking-widest font-bold">Anzeige</span>
             </div>
             <div className="flex flex-col sm:flex-row items-center gap-6 px-6 py-5">
               <div className="flex items-center gap-3 shrink-0">
                 <div className="w-12 h-12 rounded-xl bg-[#f97316]/20 border border-[#f97316]/40 flex items-center justify-center text-2xl">🎯</div>
                 <div>
-                  <p className="text-white font-black text-sm leading-tight">Hirdessen itt!</p>
-                  <p className="text-[#fbbf24] text-xs font-bold">Google Ads partnerfelület</p>
+                  <p className="text-white font-black text-sm leading-tight">Inserieren Sie hier!</p>
+                  <p className="text-[#fbbf24] text-xs font-bold">Google Ads Partnerplattform</p>
                 </div>
               </div>
               <div className="flex-1 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-blue-200">
-                <span className="flex items-center gap-1.5"><span className="text-green-400 font-black">✓</span> 50 000+ látogató / hó</span>
-                <span className="flex items-center gap-1.5"><span className="text-green-400 font-black">✓</span> Célzott helyi elérés</span>
-                <span className="flex items-center gap-1.5"><span className="text-green-400 font-black">✓</span> Szakember-célcsoport</span>
-                <span className="flex items-center gap-1.5"><span className="text-green-400 font-black">✓</span> Mérthető Google kampány</span>
+                <span className="flex items-center gap-1.5"><span className="text-green-400 font-black">✓</span> 50.000+ Besucher / Monat</span>
+                <span className="flex items-center gap-1.5"><span className="text-green-400 font-black">✓</span> Gezielte lokale Reichweite</span>
+                <span className="flex items-center gap-1.5"><span className="text-green-400 font-black">✓</span> Fachkräfte-Zielgruppe</span>
+                <span className="flex items-center gap-1.5"><span className="text-green-400 font-black">✓</span> Messbare Google-Kampagne</span>
               </div>
               <a
-                href="mailto:info@szakmester.hu?subject=Hirdetési ajánlatkérés"
+                href="mailto:info@fachmeister.eu?subject=Angebotsanfrage Werbung"
                 className="shrink-0 bg-[#f97316] hover:bg-[#ea6c0a] text-white font-black px-5 py-2.5 rounded-xl text-sm transition-all hover:scale-105 whitespace-nowrap"
               >
-                Ajánlatot kérek →
+                Angebot anfordern →
               </a>
             </div>
           </div>
@@ -448,25 +448,25 @@ export function Munkaborze() {
         </div>
       </div>
 
-      {/* ── Ki mit csinál itt? ── */}
+      {/* ── Für wen ist die Stellenbörse? ── */}
       <div className="bg-white border-b border-gray-100">
         <div className="container mx-auto px-4 py-8">
-          <p className="text-center text-xs font-black uppercase tracking-widest text-[#f97316] mb-4">Kinek szól a Munkabörze?</p>
+          <p className="text-center text-xs font-black uppercase tracking-widest text-[#f97316] mb-4">Für wen ist die Stellenbörse?</p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-3xl mx-auto">
-            {/* Megrendelők */}
+            {/* Auftraggeber */}
             <div className="rounded-2xl border-2 border-[#f97316]/30 bg-orange-50 p-5">
               <div className="flex items-center gap-3 mb-3">
                 <div className="w-12 h-12 rounded-xl bg-[#f97316] flex items-center justify-center text-2xl shrink-0">🏗️</div>
                 <div>
-                  <p className="font-black text-gray-900 text-sm">Ha munkát szeretne elvégeztetni</p>
-                  <p className="text-xs text-[#f97316] font-semibold">Megrendelőként</p>
+                  <p className="font-black text-gray-900 text-sm">Wenn Sie Arbeit vergeben möchten</p>
+                  <p className="text-xs text-[#f97316] font-semibold">Als Auftraggeber</p>
                 </div>
               </div>
               <p className="text-sm text-gray-600 leading-relaxed mb-4">
-                Írja le a feladatot (pl. <em>fürdőszoba csempézés, kerítés festés, duguláselhárítás</em>), és a <strong>60 km-es körzetben lévő szakemberek azonnal értesülnek</strong> — Ön csak a legjobb ajánlatot választja ki.
+                Beschreiben Sie den Auftrag (z.B. <em>Badfliesen verlegen, Zaun streichen, Rohrverstopfung beheben</em>), und <strong>Fachkräfte im Umkreis von 60 km werden sofort benachrichtigt</strong> — Sie wählen einfach das beste Angebot.
               </p>
               <div className="space-y-1.5 mb-4">
-                {["Ingyenes hirdetésfeladás", "Személyes adatai titkosak", "Több ajánlat = jobb ár"].map((b) => (
+                {["Kostenlos inserieren", "Ihre Daten bleiben vertraulich", "Mehrere Angebote = besserer Preis"].map((b) => (
                   <div key={b} className="flex items-center gap-2 text-xs text-gray-700">
                     <span className="w-4 h-4 rounded-full bg-green-500 text-white flex items-center justify-center text-[9px] font-black shrink-0">✓</span>
                     {b}
@@ -476,26 +476,26 @@ export function Munkaborze() {
               <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
                 <DialogTrigger asChild>
                   <button className="w-full py-2.5 rounded-xl bg-[#f97316] hover:bg-[#ea6c0a] text-white font-black text-sm transition-all flex items-center justify-center gap-2">
-                    <PlusCircle className="w-4 h-4" /> Munkát adok fel
+                    <PlusCircle className="w-4 h-4" /> Auftrag aufgeben
                   </button>
                 </DialogTrigger>
               </Dialog>
             </div>
 
-            {/* Szakemberek */}
+            {/* Fachkräfte */}
             <div className="rounded-2xl border-2 border-[#1e3a8a]/30 bg-blue-50 p-5">
               <div className="flex items-center gap-3 mb-3">
                 <div className="w-12 h-12 rounded-xl bg-[#1e3a8a] flex items-center justify-center text-2xl shrink-0">🔧</div>
                 <div>
-                  <p className="font-black text-gray-900 text-sm">Ha munkát keres szakemberként</p>
-                  <p className="text-xs text-[#1e3a8a] font-semibold">Mesterként / szakemberként</p>
+                  <p className="font-black text-gray-900 text-sm">Wenn Sie als Fachkraft Arbeit suchen</p>
+                  <p className="text-xs text-[#1e3a8a] font-semibold">Als Meister / Fachkraft</p>
                 </div>
               </div>
               <p className="text-sm text-gray-600 leading-relaxed mb-4">
-                Böngésszen az alábbi aktív hirdetések között — <strong>minden hirdetésnél látja a helyszínt, a feladatot és a határidőt.</strong> Ha érdekli valamelyik, kattintson az „Érdekel" gombra és vegye fel a kapcsolatot a megrendelővel.
+                Durchsuchen Sie die aktiven Inserate unten — <strong>bei jedem Inserat sehen Sie den Ort, den Auftrag und die Frist.</strong> Wenn Sie interessiert sind, klicken Sie auf „Interessiert" und nehmen Sie Kontakt zum Auftraggeber auf.
               </p>
               <div className="space-y-1.5 mb-4">
-                {["Nézze meg az aktív hirdetéseket lentebb ↓", "Kattintson az Érdekel gombra", "Megállapodjanak — munkát vállal"].map((b) => (
+                {['Aktive Inserate unten ansehen ↓', 'Auf „Interessiert" klicken', 'Einigen Sie sich — Auftrag annehmen'].map((b) => (
                   <div key={b} className="flex items-center gap-2 text-xs text-gray-700">
                     <span className="w-4 h-4 rounded-full bg-[#1e3a8a] text-white flex items-center justify-center text-[9px] font-black shrink-0">→</span>
                     {b}
@@ -504,7 +504,7 @@ export function Munkaborze() {
               </div>
               <a href="#hirdetesek">
                 <button className="w-full py-2.5 rounded-xl bg-[#1e3a8a] hover:bg-[#0f1f4a] text-white font-black text-sm transition-all flex items-center justify-center gap-2">
-                  <Search className="w-4 h-4" /> Munkahirdetések megtekintése ↓
+                  <Search className="w-4 h-4" /> Inserate ansehen ↓
                 </button>
               </a>
             </div>
@@ -514,13 +514,13 @@ export function Munkaborze() {
 
       <MunkaborzeExplainer />
 
-      {/* ── Search + category filter bar ── */}
+      {/* ── Suche + Kategoriefilter ── */}
       <div className="bg-white border-b shadow-sm">
         <div className="container mx-auto px-4 py-3 flex flex-wrap items-center gap-3">
           <div className="relative flex-1 min-w-[200px]">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
             <Input
-              placeholder="Helyszín szűrése..."
+              placeholder="Nach Ort filtern..."
               className="pl-9 h-10"
               value={searchCity}
               onChange={(e) => setSearchCity(e.target.value)}
@@ -533,7 +533,7 @@ export function Munkaborze() {
                 activeCategory === "all" ? "bg-[#0f1f4a] text-white" : "bg-gray-100 text-gray-600"
               }`}
             >
-              Összes ({jobs.length})
+              Alle ({jobs.length})
             </button>
             {categories.map((cat) => {
               const c = getCatColor(cat);
@@ -554,18 +554,18 @@ export function Munkaborze() {
         </div>
       </div>
 
-      {/* ── Content ── */}
+      {/* ── Inhalt ── */}
       <div className="container mx-auto px-4 py-8 flex flex-col lg:flex-row gap-8">
-        {/* Jobs grid */}
+        {/* Inserate-Raster */}
         <div className="flex-1 min-w-0">
           <div className="flex items-center justify-between mb-5">
             <h2 className="text-xl font-black text-[#0f1f4a]">
-              {isLoading ? "Betöltés..." : `${filtered.length} aktív hirdetés`}
+              {isLoading ? "Wird geladen..." : `${filtered.length} aktive Inserate`}
             </h2>
             <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
               <DialogTrigger asChild>
                 <button className="flex items-center gap-1.5 text-sm font-black px-4 py-2 rounded-xl bg-[#f97316] text-white hover:bg-[#ea6c0a] transition-all">
-                  <PlusCircle className="w-4 h-4" /> Új hirdetés
+                  <PlusCircle className="w-4 h-4" /> Neues Inserat
                 </button>
               </DialogTrigger>
             </Dialog>
@@ -582,13 +582,13 @@ export function Munkaborze() {
           ) : (
             <div className="text-center py-16 bg-white rounded-2xl border border-dashed border-gray-300">
               <div className="text-5xl mb-4">📋</div>
-              <h3 className="text-xl font-bold text-gray-700 mb-2">Még nincs hirdetés</h3>
-              <p className="text-gray-400 text-sm mb-5">Legyen Ön az első — adja fel a munkáját!</p>
+              <h3 className="text-xl font-bold text-gray-700 mb-2">Noch keine Inserate</h3>
+              <p className="text-gray-400 text-sm mb-5">Seien Sie der Erste — geben Sie Ihren Auftrag auf!</p>
               <button
                 onClick={() => setIsDialogOpen(true)}
                 className="px-6 py-3 bg-[#f97316] text-white font-black rounded-xl hover:bg-[#ea6c0a] transition-all"
               >
-                <PlusCircle className="w-4 h-4 inline mr-2" /> Munka feladása
+                <PlusCircle className="w-4 h-4 inline mr-2" /> Auftrag aufgeben
               </button>
             </div>
           )}
@@ -597,13 +597,13 @@ export function Munkaborze() {
         {/* Sidebar */}
         <div className="w-full lg:w-72 shrink-0">
           <div className="sticky top-24 flex flex-col gap-5">
-            {/* How it works mini */}
+            {/* So funktioniert es */}
             <div className="bg-white rounded-2xl border p-5">
-              <h4 className="font-black text-[#0f1f4a] mb-4 text-sm">Hogyan működik?</h4>
+              <h4 className="font-black text-[#0f1f4a] mb-4 text-sm">So funktioniert es</h4>
               {[
-                { icon: "📝", text: "Adja meg anonim a feladatot", step: "01" },
-                { icon: "🔔", text: "Helyi mesterek értesülnek 60 km körzetben", step: "02" },
-                { icon: "✅", text: "Válassza ki a legjobb ajánlatot", step: "03" },
+                { icon: "📝", text: "Auftrag anonym beschreiben", step: "01" },
+                { icon: "🔔", text: "Lokale Fachkräfte im 60-km-Umkreis werden benachrichtigt", step: "02" },
+                { icon: "✅", text: "Das beste Angebot auswählen", step: "03" },
               ].map((s) => (
                 <div key={s.step} className="flex items-start gap-3 mb-3 last:mb-0">
                   <div className="w-7 h-7 rounded-full bg-[#f97316] text-white flex items-center justify-center text-xs font-black shrink-0">

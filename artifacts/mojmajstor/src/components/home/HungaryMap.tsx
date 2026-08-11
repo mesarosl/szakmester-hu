@@ -10,7 +10,7 @@ import { CategoryIcon } from "@/lib/categoryIcons";
 
 function TradeIcon({ id, label }: { id: string; label: string }) {
   return (
-    <Link href={`/szakmesterek?search=${encodeURIComponent(label)}`}>
+    <Link href={`/majstori?search=${encodeURIComponent(label)}`}>
       <div className="flex flex-col items-center gap-1.5 group cursor-pointer">
         <div
           className="w-14 h-14 rounded-full flex items-center justify-center shadow-sm group-hover:shadow-md group-hover:scale-110 transition-all duration-200 border-2 bg-white"
@@ -156,11 +156,11 @@ export function HungaryMap() {
                   </div>
                   <div className="text-center">
                     <div className="text-3xl font-black text-[#fbbf24]">{displayCounty.masters}</div>
-                    <div className="text-blue-200 text-xs">szakmester</div>
+                    <div className="text-blue-200 text-xs">majstora</div>
                   </div>
-                  <Link href={`/szakmesterek?county=${displayCounty.id}`}>
+                  <Link href={`/majstori?county=${displayCounty.id}`}>
                     <button className="bg-[#f97316] hover:bg-[#ea6c0a] text-white font-bold px-4 py-2 rounded-lg text-sm whitespace-nowrap transition-colors shadow">
-                      Megnézem →
+                      Pogledaj →
                     </button>
                   </Link>
                 </div>
@@ -305,12 +305,12 @@ export function HungaryMap() {
                         <current.Icon className="w-5 h-5 text-white" strokeWidth={2} />
                         <span className="text-white font-black text-base">{current.label}</span>
                         <span className="bg-white/20 text-white text-[11px] font-bold px-2 py-0.5 rounded-full">
-                          {current.count} szakma
+                          {current.count} zanata
                         </span>
                       </div>
-                      <Link href={`/szakmesterek`}>
+                      <Link href={`/majstori`}>
                         <span className="text-white/80 text-[11px] font-semibold hover:text-white transition-colors">
-                          Összes →
+                          Svi →
                         </span>
                       </Link>
                     </div>
@@ -327,15 +327,15 @@ export function HungaryMap() {
                     {/* CTA alul */}
                     <div className="bg-gray-50 border-t border-gray-100 px-4 py-3 flex items-center justify-between">
                       <span className="text-xs text-gray-400 font-medium">
-                        Kattintson egy szakmára a mesterek kereséséhez
+                        Kliknite na zanimanje za pretragu majstora
                       </span>
-                      <Link href="/szakmesterek">
+                      <Link href="/majstori">
                         <button
                           type="button"
                           className="text-xs font-black px-3 py-1.5 rounded-lg text-white transition-all hover:opacity-90"
                           style={{ background: current.activeText }}
                         >
-                          Összes {current.label} →
+                          Svi {current.label} →
                         </button>
                       </Link>
                     </div>
@@ -344,12 +344,12 @@ export function HungaryMap() {
                   {/* Nem találja a szakmát */}
                   <div className="mt-3 bg-gradient-to-r from-[#0f1f4a] to-[#1e3a8a] rounded-2xl p-4 text-white flex items-center gap-4">
                     <div className="flex-1">
-                      <div className="text-sm font-black mb-0.5">Nem találja a szakmát?</div>
-                      <div className="text-blue-300 text-xs">74+ szakma, köztük biztos megtalálja</div>
+                      <div className="text-sm font-black mb-0.5">Ne možete pronaći zanimanje?</div>
+                      <div className="text-blue-300 text-xs">74+ zanata, sigurno ćete pronaći</div>
                     </div>
-                    <Link href="/szakmesterek">
+                    <Link href="/majstori">
                       <button className="bg-[#f97316] hover:bg-[#ea6c0a] text-white font-black px-4 py-2.5 rounded-xl transition-colors text-sm whitespace-nowrap shadow-lg shadow-orange-900/30">
-                        🔍 Böngészés
+                        🔍 Pretraži
                       </button>
                     </Link>
                   </div>

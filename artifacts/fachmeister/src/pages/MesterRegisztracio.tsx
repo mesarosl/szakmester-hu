@@ -6,10 +6,12 @@ import { MESTER_CATEGORY_GROUPS as CATEGORIES } from "@/lib/categories";
 import { searchSettlements } from "@/lib/de-at-settlements";
 
 const COUNTIES = [
-  "Budapest","Baranya","Bács-Kiskun","Békés","Borsod-Abaúj-Zemplén",
-  "Csongrád-Csanád","Fejér","Győr-Moson-Sopron","Hajdú-Bihar","Heves",
-  "Jász-Nagykun-Szolnok","Komárom-Esztergom","Nógrád","Pest","Somogy",
-  "Szabolcs-Szatmár-Bereg","Tolna","Vas","Veszprém","Zala",
+  "Wien","Niederösterreich","Oberösterreich","Steiermark","Tirol",
+  "Kärnten","Salzburg","Burgenland","Vorarlberg",
+  "Bayern","Baden-Württemberg","Berlin","Brandenburg","Bremen",
+  "Hamburg","Hessen","Mecklenburg-Vorpommern","Niedersachsen",
+  "Nordrhein-Westfalen","Rheinland-Pfalz","Saarland","Sachsen",
+  "Sachsen-Anhalt","Schleswig-Holstein","Thüringen",
 ];
 
 type Step = 1 | 2;
@@ -45,7 +47,7 @@ function CityAutocomplete({ value, onChange, className }: { value: string; onCha
         value={value}
         onChange={(e) => { onChange(e.target.value); setOpen(true); }}
         onFocus={() => setOpen(true)}
-        placeholder="pl. Budapest, Debrecen, Sopron..."
+        placeholder="z. B. Wien, Graz, München..."
         className={className ?? "w-full rounded-xl border-2 border-gray-200 focus:border-[#f97316] px-4 py-3 text-sm outline-none transition-colors"}
       />
       {open && results.length > 0 && (
@@ -84,13 +86,13 @@ function ProfileMockup({ name, category, city }: { name: string; category: strin
         <div className="absolute bottom-0 left-4 translate-y-1/2">
           <img
             src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=80&h=80&q=80"
-            alt="Mester profil fotó"
+            alt="Fachmann Profilfoto"
             className="w-14 h-14 rounded-full border-4 border-white object-cover shadow-md"
           />
         </div>
         <div className="absolute top-2 right-3 flex items-center gap-1 bg-green-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
           <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-          Aktív
+          Aktiv
         </div>
       </div>
       <div className="pt-9 pb-4 px-4">
@@ -98,25 +100,25 @@ function ProfileMockup({ name, category, city }: { name: string; category: strin
           <div>
             <h3 className="font-bold text-gray-900 text-sm leading-tight">{name}</h3>
             <p className="text-xs text-[#f97316] font-semibold mt-0.5">⚡ {category}</p>
-            <p className="text-xs text-gray-500 flex items-center gap-1 mt-1">📍 {city}, Pest megye</p>
+            <p className="text-xs text-gray-500 flex items-center gap-1 mt-1">📍 {city}, Niederösterreich</p>
           </div>
           <div className="text-right shrink-0">
             <div className="text-amber-400 font-bold text-xs flex items-center gap-0.5">
               <Star className="w-3 h-3 fill-current" />4.9
             </div>
-            <p className="text-[10px] text-gray-400">12 értékelés</p>
+            <p className="text-[10px] text-gray-400">12 Bewertungen</p>
           </div>
         </div>
         <div className="flex items-center gap-3 mt-3 pt-3 border-t border-gray-100">
           <div className="flex items-center gap-1.5 text-[10px] text-gray-500">
-            <Eye className="w-3 h-3" /> 248 megtekintés
+            <Eye className="w-3 h-3" /> 248 Aufrufe
           </div>
           <div className="flex items-center gap-1.5 text-[10px] text-gray-500">
             <Clock className="w-3 h-3" /> 8:00–17:00
           </div>
         </div>
         <div className="flex items-center gap-2 mt-3">
-          <button className="flex-1 py-1.5 bg-[#f97316] text-white text-xs font-bold rounded-lg">📞 Kapcsolat</button>
+          <button className="flex-1 py-1.5 bg-[#f97316] text-white text-xs font-bold rounded-lg">📞 Kontakt</button>
           <span className="text-lg cursor-pointer">📘</span>
           <span className="text-lg cursor-pointer">📸</span>
           <span className="text-lg cursor-pointer">🎵</span>
@@ -126,14 +128,14 @@ function ProfileMockup({ name, category, city }: { name: string; category: strin
   );
 }
 
-/* ─── HogyMukodik ─── */
-function HogyMukodik() {
+/* ─── WieFunktioniertEs ─── */
+function WieFunktioniertEs() {
   const [open, setOpen] = useState(false);
 
   const steps = [
-    { num: 1, emoji: "📝", title: "Regisztrálsz", desc: "Megadsz céges adatokat (adószám, bankszámla) és legalább egy social média profilt — TikTok, Instagram, Facebook vagy YouTube.", time: "~5 perc", color: "bg-[#f97316]" },
-    { num: 2, emoji: "🔍", title: "Csapatunk átnézi", desc: "Ellenőrizzük az adószámot, bankszámlát és a közösségi oldalakat — ez biztosítja a megbízhatóságot.", time: "24 óra", color: "bg-[#1e3a8a]" },
-    { num: 3, emoji: "🚀", title: "Profil él!", desc: "Megjelensz a SZAKMESTER.HU-n. Ügyfelek rátalálnak a keresőkben és közvetlenül felveszik veled a kapcsolatot.", time: "Azonnal", color: "bg-green-500" },
+    { num: 1, emoji: "📝", title: "Sie registrieren sich", desc: "Sie geben Unternehmensdaten an (Steuernummer, Bankverbindung) und mindestens ein Social-Media-Profil — TikTok, Instagram, Facebook oder YouTube.", time: "~5 Min.", color: "bg-[#f97316]" },
+    { num: 2, emoji: "🔍", title: "Unser Team prüft Ihre Angaben", desc: "Wir überprüfen die Steuernummer, Bankverbindung und die Social-Media-Profile — das gewährleistet Vertrauenswürdigkeit.", time: "24 Std.", color: "bg-[#1e3a8a]" },
+    { num: 3, emoji: "🚀", title: "Profil ist live!", desc: "Sie erscheinen auf FACHMEISTER.EU. Kunden finden Sie in Suchmaschinen und nehmen direkt Kontakt auf.", time: "Sofort", color: "bg-green-500" },
   ];
 
   return (
@@ -145,8 +147,8 @@ function HogyMukodik() {
         <span className="flex items-center gap-3">
           <span className="text-2xl">💡</span>
           <span className="text-left">
-            <span className="block text-base font-bold">Hogyan működik a mester regisztráció?</span>
-            <span className="text-white/50 text-xs font-normal">Kattints a részletekért — profil előnézet is van!</span>
+            <span className="block text-base font-bold">Wie funktioniert die Fachmann-Registrierung?</span>
+            <span className="text-white/50 text-xs font-normal">Klicken Sie für Details — Profilvorschau inklusive!</span>
           </span>
         </span>
         <ChevronDown className={`w-5 h-5 shrink-0 text-white/70 group-hover:text-white transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
@@ -158,9 +160,9 @@ function HogyMukodik() {
           <div className="bg-gradient-to-br from-[#0f1f4a] to-[#1e3a8a] px-6 py-7 text-center">
             <AnimatedContent>
               <div className="text-5xl mb-3">🏆</div>
-              <h2 className="text-xl font-black text-white mb-1">Regisztrálj mesterként — 3 lépés</h2>
+              <h2 className="text-xl font-black text-white mb-1">Als Fachmann registrieren — 3 Schritte</h2>
               <p className="text-blue-200 text-sm max-w-xs mx-auto">
-                Átlagosan 24 órán belül aktív a profilod és elkezdesz megkereséseket kapni.
+                Ihr Profil ist durchschnittlich innerhalb von 24 Stunden aktiv und Sie beginnen, Anfragen zu erhalten.
               </p>
             </AnimatedContent>
           </div>
@@ -189,18 +191,18 @@ function HogyMukodik() {
               ))}
             </div>
 
-            {/* Mit kap a mester */}
+            {/* Was der Fachmann erhält */}
             <AnimatedContent delay={300}>
               <div className="bg-amber-50 border-2 border-amber-100 rounded-2xl p-4 mb-6">
-                <p className="font-bold text-amber-900 text-sm mb-2">✅ Amit a regisztrációval kapsz:</p>
+                <p className="font-bold text-amber-900 text-sm mb-2">✅ Was Sie mit der Registrierung erhalten:</p>
                 <div className="grid grid-cols-2 gap-1.5">
                   {[
-                    "Saját profiloldal",
-                    "Google keresőben megjelensz",
-                    "Social média linkek",
-                    "Értékelési rendszer",
-                    "Közvetlen kapcsolatfelvétel",
-                    "Referencia fotógaléria",
+                    "Eigene Profilseite",
+                    "In Google-Suche auffindbar",
+                    "Social-Media-Links",
+                    "Bewertungssystem",
+                    "Direkte Kontaktaufnahme",
+                    "Referenz-Fotogalerie",
                   ].map((b) => (
                     <div key={b} className="flex items-center gap-1.5 text-xs text-amber-800">
                       <Check className="w-3 h-3 text-green-600 shrink-0" />{b}
@@ -215,23 +217,23 @@ function HogyMukodik() {
               <div className="mb-5">
                 <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3 flex items-center gap-2">
                   <Eye className="w-3.5 h-3.5" />
-                  Így fog kinézni a profilod az ügyfeleknek:
+                  So wird Ihr Profil für Kunden aussehen:
                 </p>
                 <ProfileMockup
-                  name="Kovács Gábor Villanyszerelő"
-                  category="Villanyszerelő"
-                  city="Budapest"
+                  name="Gábor Kovács Elektriker"
+                  category="Elektriker"
+                  city="Wien"
                 />
-                <p className="text-[10px] text-gray-400 mt-2 text-center">Ez egy minta profil — a tiéd a saját neveiddel és fotóddal jelenik meg</p>
+                <p className="text-[10px] text-gray-400 mt-2 text-center">Dies ist ein Musterprofil — Ihres erscheint mit Ihrem eigenen Namen und Foto</p>
               </div>
             </AnimatedContent>
 
-            {/* Close CTA */}
+            {/* CTA schließen */}
             <button
               onClick={() => setOpen(false)}
               className="w-full py-3 rounded-xl bg-[#f97316] hover:bg-[#ea6c0a] text-white font-bold text-sm transition-colors"
             >
-              Rendben, megértettem — regisztrálok! →
+              Verstanden — jetzt registrieren! →
             </button>
           </div>
         </div>
@@ -241,7 +243,7 @@ function HogyMukodik() {
 }
 
 export function MesterRegisztracio() {
-  useSeo({ title: "Mester regisztráció | SZAKMESTER.hu", description: "Regisztrálj mesterként a szakmester.hu oldalon és kerülj be az adatbázisba." });
+  useSeo({ title: "Fachmann-Registrierung | FACHMEISTER.eu", description: "Registrieren Sie sich als Fachmann auf fachmeister.eu und werden Sie in die Datenbank aufgenommen." });
 
   const [, navigate] = useLocation();
   const [step, setStep] = useState<Step>(1);
@@ -267,22 +269,22 @@ export function MesterRegisztracio() {
   });
 
   function validateStep1(): string | null {
-    if (!s1.email) return "E-mail cím kötelező";
-    if (!s1.email.includes("@")) return "Érvénytelen e-mail cím";
-    if (!s1.password || s1.password.length < 8) return "Jelszó minimum 8 karakter";
-    if (s1.password !== s1.password2) return "A két jelszó nem egyezik";
-    if (!s1.firstName || !s1.lastName) return "Keresztnév és Vezetéknév kötelező";
-    if (!s1.companyName) return "Cégnév kötelező";
-    if (!s1.taxNumber) return "Adószám kötelező";
-    if (!s1.bankAccount) return "Bankszámlaszám kötelező";
-    if (!s1.phone) return "Telefonszám kötelező";
-    if (!s1.zipCode || !s1.city || !s1.county) return "Irányítószám, Település és Megye kötelező";
+    if (!s1.email) return "E-Mail-Adresse ist erforderlich";
+    if (!s1.email.includes("@")) return "Ungültige E-Mail-Adresse";
+    if (!s1.password || s1.password.length < 8) return "Das Passwort muss mindestens 8 Zeichen lang sein";
+    if (s1.password !== s1.password2) return "Die Passwörter stimmen nicht überein";
+    if (!s1.firstName || !s1.lastName) return "Vorname und Nachname sind erforderlich";
+    if (!s1.companyName) return "Firmenname ist erforderlich";
+    if (!s1.taxNumber) return "Steuernummer ist erforderlich";
+    if (!s1.bankAccount) return "Bankverbindung ist erforderlich";
+    if (!s1.phone) return "Telefonnummer ist erforderlich";
+    if (!s1.zipCode || !s1.city || !s1.county) return "Postleitzahl, Ort und Bundesland sind erforderlich";
     return null;
   }
 
   function validateStep2(): string | null {
-    if (!s2.categorySlug) return "Válassz egy szakmát";
-    if (!s2.tiktok && !s2.instagram && !s2.facebook && !s2.youtube) return "Legalább egy közösségi média profil kötelező (TikTok / Instagram / Facebook / YouTube)";
+    if (!s2.categorySlug) return "Bitte wählen Sie einen Beruf aus";
+    if (!s2.tiktok && !s2.instagram && !s2.facebook && !s2.youtube) return "Mindestens ein Social-Media-Profil ist erforderlich (TikTok / Instagram / Facebook / YouTube)";
     return null;
   }
 
@@ -311,20 +313,20 @@ export function MesterRegisztracio() {
       });
       if (!res.ok) {
         const data = await res.json().catch(() => ({})) as { error?: string };
-        throw new Error(data.error ?? "Regisztráció sikertelen");
+        throw new Error(data.error ?? "Registrierung fehlgeschlagen");
       }
       setSuccess(true);
-      // Google Ads konverzió: mester regisztráció
+      // Google Ads Konversion: Fachmann-Registrierung
       (window as any).gtag?.('event', 'conversion', { send_to: 'AW-XXXXXXXXXX/mester_reg' });
       (window as any).gtag?.('event', 'sign_up', { method: 'mester' });
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Hiba történt");
+      setError(e instanceof Error ? e.message : "Ein Fehler ist aufgetreten");
     } finally {
       setLoading(false);
     }
   }
 
-  /* ── SUCCESS ── */
+  /* ── ERFOLGREICH ── */
   if (success) {
     const displayName = s2.displayName || `${s1.firstName} ${s1.lastName}`;
     const categoryLabel = (() => {
@@ -343,40 +345,40 @@ export function MesterRegisztracio() {
             <div className="w-20 h-20 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-4">
               <Check className="w-10 h-10 text-green-600" />
             </div>
-            <h2 className="text-2xl font-bold text-gray-900 mb-2">Sikeres regisztráció! 🎉</h2>
+            <h2 className="text-2xl font-bold text-gray-900 mb-2">Erfolgreich registriert! 🎉</h2>
             <p className="text-gray-600 text-sm mb-1">
-              Köszönjük! <strong>{s1.email}</strong> e-mail címedre küldtük az aktiváló linket.
+              Vielen Dank! Den Aktivierungslink haben wir an <strong>{s1.email}</strong> gesendet.
             </p>
             <p className="text-xs text-gray-400">
-              Csapatunk átnézi a profilodat — általában 24 órán belül aktiválják.
+              Unser Team prüft Ihr Profil — in der Regel wird es innerhalb von 24 Stunden aktiviert.
             </p>
           </div>
 
-          {/* Profil előnézet — teszt kép */}
+          {/* Profilvorschau */}
           <div className="mb-6">
             <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3 text-center flex items-center justify-center gap-2">
-              <Eye className="w-3.5 h-3.5" /> Így fog kinézni a profilod:
+              <Eye className="w-3.5 h-3.5" /> So wird Ihr Profil aussehen:
             </p>
             <ProfileMockup
-              name={displayName || "Kovács Gábor Villanyszerelő"}
-              category={categoryLabel || "Villanyszerelő"}
-              city={s1.city || "Budapest"}
+              name={displayName || "Gábor Kovács Elektriker"}
+              category={categoryLabel || "Elektriker"}
+              city={s1.city || "Wien"}
             />
             <div className="mt-3 p-3 bg-blue-50 rounded-xl border border-blue-100 text-xs text-blue-700">
-              <p className="font-semibold mb-1">📸 Tipp: Tegyél fel profilfotót!</p>
-              <p>A képpel rendelkező profilok <strong>3x több megkeresést</strong> kapnak. Profilod szerkesztése a belépés után elérhető.</p>
+              <p className="font-semibold mb-1">📸 Tipp: Laden Sie ein Profilfoto hoch!</p>
+              <p>Profile mit Foto erhalten <strong>3x mehr Anfragen</strong>. Die Profilbearbeitung ist nach der Anmeldung verfügbar.</p>
             </div>
           </div>
 
           <div className="space-y-2">
             <Link href="/">
               <button className="w-full py-3 rounded-xl bg-[#0f1f4a] text-white font-bold hover:bg-[#1e3a8a] transition-colors text-sm">
-                Vissza a főoldalra
+                Zurück zur Startseite
               </button>
             </Link>
             <Link href="/belepés">
               <button className="w-full py-3 rounded-xl border-2 border-[#f97316] text-[#f97316] font-bold hover:bg-orange-50 transition-colors text-sm">
-                Belépés az e-mail aktiválás után →
+                Anmelden nach E-Mail-Aktivierung →
               </button>
             </Link>
           </div>
@@ -391,18 +393,18 @@ export function MesterRegisztracio() {
         <div className="text-center mb-8">
           <Link href="/">
             <span className="text-4xl font-black">
-              <span className="text-[#f97316]">SZAK</span>
-              <span className="text-white">MESTER</span>
+              <span className="text-[#f97316]">FACH</span>
+              <span className="text-white">MEISTER</span>
             </span>
           </Link>
-          <h1 className="text-2xl font-bold text-white mt-4">Mester Regisztráció</h1>
-          <p className="text-white/60 mt-2">Kerülj be Magyarország legjobb szakember-adatbázisába!</p>
+          <h1 className="text-2xl font-bold text-white mt-4">Fachmann-Registrierung</h1>
+          <p className="text-white/60 mt-2">Werden Sie in die beste Fachmann-Datenbank für Österreich und Deutschland aufgenommen!</p>
         </div>
 
-        {/* Hogyan működik accordion */}
-        <HogyMukodik />
+        {/* Wie funktioniert es Accordion */}
+        <WieFunktioniertEs />
 
-        {/* Step indicator */}
+        {/* Schritt-Anzeige */}
         <div className="flex items-center justify-center gap-4 mb-8">
           {[1, 2].map((s) => (
             <div key={s} className="flex items-center gap-2">
@@ -412,7 +414,7 @@ export function MesterRegisztracio() {
                 {step > s ? <Check className="w-4 h-4" /> : s}
               </div>
               <span className={`text-sm font-medium ${step === s ? "text-white" : "text-white/50"}`}>
-                {s === 1 ? "Céges adatok" : "Profil & Social"}
+                {s === 1 ? "Unternehmensdaten" : "Profil & Social Media"}
               </span>
               {s < 2 && <ChevronRight className="w-4 h-4 text-white/30" />}
             </div>
@@ -435,7 +437,7 @@ export function MesterRegisztracio() {
                 onClick={() => { setStep(1); setError(null); }}
                 className="flex-1 py-3 rounded-xl border-2 border-[#0f1f4a] text-[#0f1f4a] font-bold hover:bg-[#0f1f4a]/5 transition-colors"
               >
-                ← Vissza
+                ← Zurück
               </button>
             )}
             <button
@@ -452,13 +454,13 @@ export function MesterRegisztracio() {
               disabled={loading}
               className="flex-1 py-3 rounded-xl bg-[#f97316] hover:bg-[#ea6c0a] text-white font-bold transition-colors disabled:opacity-50"
             >
-              {loading ? "Küldés..." : step === 1 ? "Tovább →" : "Regisztráció befejezése"}
+              {loading ? "Laden..." : step === 1 ? "Weiter →" : "Registrierung abschließen"}
             </button>
           </div>
 
           <p className="text-center text-sm text-gray-500 mt-4">
-            Már van fiókod?{" "}
-            <Link href="/belepés" className="text-[#f97316] font-semibold hover:underline">Belépés</Link>
+            Haben Sie bereits ein Konto?{" "}
+            <Link href="/belepés" className="text-[#f97316] font-semibold hover:underline">Anmelden</Link>
           </p>
         </div>
       </div>
@@ -498,46 +500,46 @@ function Step1Form({ data, onChange }: { data: Step1Data; onChange: (d: Step1Dat
       <div>
         <h2 className="text-xl font-bold text-gray-900 flex items-center gap-2">
           <Building2 className="w-5 h-5 text-[#f97316]" />
-          1. lépés — Céges adatok
+          Schritt 1 — Unternehmensdaten
         </h2>
-        <p className="text-sm text-gray-500 mt-1">Ezek az adatok szükségesek a számlázáshoz és verifikációhoz.</p>
+        <p className="text-sm text-gray-500 mt-1">Diese Daten werden für die Abrechnung und Verifizierung benötigt.</p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <Field label="Keresztnév *" icon={User}><TextInput value={data.firstName} onChange={(v) => set("firstName", v)} placeholder="Gábor" /></Field>
-        <Field label="Vezetéknév *" icon={User}><TextInput value={data.lastName} onChange={(v) => set("lastName", v)} placeholder="Kovács" /></Field>
+        <Field label="Vorname *" icon={User}><TextInput value={data.firstName} onChange={(v) => set("firstName", v)} placeholder="Peter" /></Field>
+        <Field label="Nachname *" icon={User}><TextInput value={data.lastName} onChange={(v) => set("lastName", v)} placeholder="Kaufmann" /></Field>
         <div className="sm:col-span-2">
-          <Field label="Cégnév / Vállalkozó neve *" icon={Building2}><TextInput value={data.companyName} onChange={(v) => set("companyName", v)} placeholder="Kovács Gábor Vállalkozó" /></Field>
+          <Field label="Firmenname / Name des Gewerbetreibenden *" icon={Building2}><TextInput value={data.companyName} onChange={(v) => set("companyName", v)} placeholder="Peter Kaufmann Gewerbebetrieb" /></Field>
         </div>
-        <Field label="Adószám *" icon={FileText}><TextInput value={data.taxNumber} onChange={(v) => set("taxNumber", v)} placeholder="12345678-1-42" /></Field>
-        <Field label="Bankszámlaszám *" icon={CreditCard}><TextInput value={data.bankAccount} onChange={(v) => set("bankAccount", v)} placeholder="11111111-22222222-33333333" /></Field>
+        <Field label="Steuernummer *" icon={FileText}><TextInput value={data.taxNumber} onChange={(v) => set("taxNumber", v)} placeholder="12345678" /></Field>
+        <Field label="Bankverbindung (IBAN) *" icon={CreditCard}><TextInput value={data.bankAccount} onChange={(v) => set("bankAccount", v)} placeholder="AT12 3456 7890 1234 5678" /></Field>
       </div>
 
       <div className="border-t border-gray-100 pt-4">
-        <h3 className="font-semibold text-gray-800 mb-3 flex items-center gap-2"><Mail className="w-4 h-4 text-[#f97316]" /> Belépési adatok</h3>
+        <h3 className="font-semibold text-gray-800 mb-3 flex items-center gap-2"><Mail className="w-4 h-4 text-[#f97316]" /> Anmeldedaten</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="sm:col-span-2">
-            <Field label="E-mail cím *" icon={Mail}><TextInput value={data.email} onChange={(v) => set("email", v)} placeholder="kovacs.gabor@example.hu" type="email" /></Field>
+            <Field label="E-Mail-Adresse *" icon={Mail}><TextInput value={data.email} onChange={(v) => set("email", v)} placeholder="peter.kaufmann@example.at" type="email" /></Field>
           </div>
-          <Field label="Jelszó * (min. 8 karakter)" icon={Lock}><TextInput value={data.password} onChange={(v) => set("password", v)} placeholder="••••••••" type="password" /></Field>
-          <Field label="Jelszó megerősítése *" icon={Lock}><TextInput value={data.password2} onChange={(v) => set("password2", v)} placeholder="••••••••" type="password" /></Field>
+          <Field label="Passwort * (mind. 8 Zeichen)" icon={Lock}><TextInput value={data.password} onChange={(v) => set("password", v)} placeholder="••••••••" type="password" /></Field>
+          <Field label="Passwort bestätigen *" icon={Lock}><TextInput value={data.password2} onChange={(v) => set("password2", v)} placeholder="••••••••" type="password" /></Field>
         </div>
       </div>
 
       <div className="border-t border-gray-100 pt-4">
-        <h3 className="font-semibold text-gray-800 mb-3 flex items-center gap-2"><MapPin className="w-4 h-4 text-[#f97316]" /> Elérhetőség & Helyszín</h3>
+        <h3 className="font-semibold text-gray-800 mb-3 flex items-center gap-2"><MapPin className="w-4 h-4 text-[#f97316]" /> Kontakt & Standort</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <Field label="Telefonszám *" icon={Phone}><TextInput value={data.phone} onChange={(v) => set("phone", v)} placeholder="+36 30 123 4567" type="tel" /></Field>
-          <Field label="Irányítószám *" icon={MapPin}><TextInput value={data.zipCode} onChange={(v) => set("zipCode", v)} placeholder="1234" /></Field>
-          <Field label="Település *" icon={MapPin}><CityAutocomplete value={data.city} onChange={(v) => set("city", v)} /></Field>
-          <Field label="Megye *" icon={MapPin}>
+          <Field label="Telefonnummer *" icon={Phone}><TextInput value={data.phone} onChange={(v) => set("phone", v)} placeholder="+43 660 123 4567" type="tel" /></Field>
+          <Field label="Postleitzahl *" icon={MapPin}><TextInput value={data.zipCode} onChange={(v) => set("zipCode", v)} placeholder="1010" /></Field>
+          <Field label="Ort *" icon={MapPin}><CityAutocomplete value={data.city} onChange={(v) => set("city", v)} /></Field>
+          <Field label="Bundesland *" icon={MapPin}>
             <select value={data.county} onChange={(e) => set("county", e.target.value)} className="w-full rounded-xl border-2 border-gray-200 focus:border-[#f97316] px-4 py-3 text-sm outline-none transition-colors">
-              <option value="">Válassz megyét...</option>
+              <option value="">Bundesland wählen...</option>
               {COUNTIES.map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
           </Field>
           <div className="sm:col-span-2">
-            <Field label="Pontos cím" icon={MapPin}><TextInput value={data.address} onChange={(v) => set("address", v)} placeholder="Fő utca 12." /></Field>
+            <Field label="Genaue Adresse" icon={MapPin}><TextInput value={data.address} onChange={(v) => set("address", v)} placeholder="Hauptstraße 12" /></Field>
           </div>
         </div>
       </div>
@@ -553,17 +555,17 @@ function Step2Form({ data, onChange }: { data: Step2Data; onChange: (d: Step2Dat
       <div>
         <h2 className="text-xl font-bold text-gray-900 flex items-center gap-2">
           <User className="w-5 h-5 text-[#f97316]" />
-          2. lépés — Profil & Közösségi média
+          Schritt 2 — Profil & Social Media
         </h2>
-        <p className="text-sm text-gray-500 mt-1">Ezek az adatok jelennek meg a nyilvános profilodon.</p>
+        <p className="text-sm text-gray-500 mt-1">Diese Daten erscheinen in Ihrem öffentlichen Profil.</p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <Field label="Megjelenítési név (ha eltér a cégnévtől)"><TextInput value={data.displayName} onChange={(v) => set("displayName", v)} placeholder="Kovács Gábor Villanyszerelő" /></Field>
+        <Field label="Anzeigename (falls abweichend vom Firmennamen)"><TextInput value={data.displayName} onChange={(v) => set("displayName", v)} placeholder="Peter Kaufmann Elektriker" /></Field>
         <div>
-          <Field label="Szakma / Kategória *">
+          <Field label="Beruf / Kategorie *">
             <select value={data.categorySlug} onChange={(e) => set("categorySlug", e.target.value)} className="w-full rounded-xl border-2 border-gray-200 focus:border-[#f97316] px-4 py-3 text-sm outline-none transition-colors">
-              <option value="">Válassz kategóriát...</option>
+              <option value="">Kategorie wählen...</option>
               {CATEGORIES.map((g) => (
                 <optgroup key={g.group} label={g.group}>
                   {g.items.map((item) => (
@@ -576,33 +578,33 @@ function Step2Form({ data, onChange }: { data: Step2Data; onChange: (d: Step2Dat
             </select>
           </Field>
           <div className="mt-2 p-3 bg-orange-50 border border-orange-100 rounded-xl">
-            <p className="text-xs text-orange-700 font-semibold mb-1.5">🔍 Nem találod a szakmádat? Javasold nekünk!</p>
+            <p className="text-xs text-orange-700 font-semibold mb-1.5">🔍 Ihren Beruf nicht gefunden? Schlagen Sie ihn vor!</p>
             <input
               type="text"
               value={data.suggestedCategory}
               onChange={(e) => set("suggestedCategory", e.target.value)}
-              placeholder="pl. Tetőfóliázó, Szalagfűrészes, Kazánszerelő..."
+              placeholder="z. B. Dachdecker, Bandschleifer, Kesselinstallateur..."
               maxLength={80}
               className="w-full rounded-lg border border-orange-200 focus:border-[#f97316] px-3 py-2 text-sm outline-none bg-white"
             />
             {data.suggestedCategory.trim() && (
-              <p className="text-xs text-orange-600 mt-1">✓ Az admin jóváhagyás után megjelenik a listában</p>
+              <p className="text-xs text-orange-600 mt-1">✓ Erscheint nach Admin-Genehmigung in der Liste</p>
             )}
           </div>
         </div>
-        <Field label="WhatsApp szám"><TextInput value={data.whatsapp} onChange={(v) => set("whatsapp", v)} placeholder="+36 30 123 4567" /></Field>
-        <Field label="Viber szám"><TextInput value={data.viber} onChange={(v) => set("viber", v)} placeholder="+36 30 123 4567" /></Field>
-        <Field label="Munkaidő (hétköznap)"><TextInput value={data.workingHoursWeekday} onChange={(v) => set("workingHoursWeekday", v)} placeholder="8:00–17:00" /></Field>
-        <Field label="Munkaidő (hétvége)"><TextInput value={data.workingHoursWeekend} onChange={(v) => set("workingHoursWeekend", v)} placeholder="9:00–13:00" /></Field>
+        <Field label="WhatsApp-Nummer"><TextInput value={data.whatsapp} onChange={(v) => set("whatsapp", v)} placeholder="+43 660 123 4567" /></Field>
+        <Field label="Viber-Nummer"><TextInput value={data.viber} onChange={(v) => set("viber", v)} placeholder="+43 660 123 4567" /></Field>
+        <Field label="Arbeitszeiten (Wochentags)"><TextInput value={data.workingHoursWeekday} onChange={(v) => set("workingHoursWeekday", v)} placeholder="8:00–17:00" /></Field>
+        <Field label="Arbeitszeiten (Wochenende)"><TextInput value={data.workingHoursWeekend} onChange={(v) => set("workingHoursWeekend", v)} placeholder="9:00–13:00" /></Field>
         <div className="sm:col-span-2">
-          <Field label="Weboldal URL"><TextInput value={data.website} onChange={(v) => set("website", v)} placeholder="https://www.kovácsvillanyszerelo.hu" type="url" /></Field>
+          <Field label="Website-URL"><TextInput value={data.website} onChange={(v) => set("website", v)} placeholder="https://www.kaufmann-elektriker.at" type="url" /></Field>
         </div>
         <div className="sm:col-span-2">
-          <label className="block text-sm font-semibold text-gray-700 mb-1">Bemutatkozás</label>
+          <label className="block text-sm font-semibold text-gray-700 mb-1">Beschreibung</label>
           <textarea
             value={data.description}
             onChange={(e) => set("description", e.target.value)}
-            placeholder="Rövid bemutatkozás: tapasztalat, szakmai háttér, mit csinál..."
+            placeholder="Kurze Vorstellung: Erfahrung, fachlicher Hintergrund, was Sie anbieten..."
             rows={3}
             className="w-full rounded-xl border-2 border-gray-200 focus:border-[#f97316] px-4 py-3 text-sm outline-none transition-colors resize-none"
           />
@@ -611,15 +613,15 @@ function Step2Form({ data, onChange }: { data: Step2Data; onChange: (d: Step2Dat
 
       <div className="border-t border-gray-100 pt-4">
         <h3 className="font-semibold text-gray-800 mb-1 flex items-center gap-2">
-          📱 Közösségi média
-          <span className="text-xs font-normal text-red-600">* legalább egy kötelező</span>
+          📱 Social Media
+          <span className="text-xs font-normal text-red-600">* mindestens eines ist erforderlich</span>
         </h3>
-        <p className="text-xs text-gray-500 mb-3">A közösségi media profilok növelik a bizalmat és segítenek az ügyfeleknek megismerni a munkáidat.</p>
+        <p className="text-xs text-gray-500 mb-3">Social-Media-Profile stärken das Vertrauen und helfen Kunden, Ihre Arbeit kennenzulernen.</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <Field label="TikTok URL"><TextInput value={data.tiktok} onChange={(v) => set("tiktok", v)} placeholder="https://tiktok.com/@felhasznalonev" /></Field>
-          <Field label="Instagram URL"><TextInput value={data.instagram} onChange={(v) => set("instagram", v)} placeholder="https://instagram.com/felhasznalonev" /></Field>
-          <Field label="Facebook URL"><TextInput value={data.facebook} onChange={(v) => set("facebook", v)} placeholder="https://facebook.com/oldalnev" /></Field>
-          <Field label="YouTube csatorna URL"><TextInput value={data.youtube} onChange={(v) => set("youtube", v)} placeholder="https://youtube.com/@csatornanev" /></Field>
+          <Field label="TikTok-URL"><TextInput value={data.tiktok} onChange={(v) => set("tiktok", v)} placeholder="https://tiktok.com/@benutzername" /></Field>
+          <Field label="Instagram-URL"><TextInput value={data.instagram} onChange={(v) => set("instagram", v)} placeholder="https://instagram.com/benutzername" /></Field>
+          <Field label="Facebook-URL"><TextInput value={data.facebook} onChange={(v) => set("facebook", v)} placeholder="https://facebook.com/seitenname" /></Field>
+          <Field label="YouTube-Kanal-URL"><TextInput value={data.youtube} onChange={(v) => set("youtube", v)} placeholder="https://youtube.com/@kanalname" /></Field>
         </div>
       </div>
     </div>

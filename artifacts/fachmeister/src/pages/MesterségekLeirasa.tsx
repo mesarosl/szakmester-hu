@@ -22,10 +22,10 @@ interface CategoryPage {
 
 export function MesterségekLeirasa() {
   useSeo({
-    title: "Mesterségek leírása – Szakmák részletes bemutatása | szakmester.hu",
+    title: "Berufsbeschreibungen – Ausführliche Vorstellung der Berufe | fachmeister.eu",
     description:
-      "Részletes leírások minden szakmáról: villanyszerelő, kőműves, festő, vízvezetékszerelő és még 70+ mesterség. Tudja meg, mit csinálnak, mikor hívja őket, és mire számítson.",
-    keywords: "szakmák leírása, mesterségek, villanyszerelő, kőműves, festő, gázszerelő, asztalos, lakatos",
+      "Ausführliche Beschreibungen zu allen Berufen: Elektriker, Maurer, Maler, Klempner und über 70 weitere Gewerke. Erfahren Sie, was sie tun, wann Sie sie rufen sollten und was Sie erwartet.",
+    keywords: "Berufsbeschreibungen, Gewerke, Elektriker, Maurer, Maler, Gasinstallateur, Tischler, Schlosser",
   });
 
   const [pages, setPages] = useState<CategoryPage[]>([]);
@@ -71,13 +71,13 @@ export function MesterségekLeirasa() {
         <div className="max-w-4xl mx-auto text-center">
           <div className="inline-flex items-center gap-2 bg-white/10 px-4 py-1.5 rounded-full text-sm font-semibold mb-4">
             <BookOpen className="w-4 h-4 text-[#fbbf24]" />
-            <span>Mesterségek enciklopédiája</span>
+            <span>Enzyklopädie der Berufe</span>
           </div>
           <h1 className="text-3xl md:text-4xl font-black mb-3">
-            Mesterségek <span className="text-[#f97316]">leírása</span>
+            <span className="text-[#f97316]">Berufsbeschreibungen</span>
           </h1>
           <p className="text-white/70 text-lg max-w-2xl mx-auto">
-            Részletes leírások minden szakmáról. Tudja meg, mit csinálnak, mikor hívja őket, és mire számítson.
+            Ausführliche Beschreibungen zu allen Berufen. Erfahren Sie, was sie tun, wann Sie sie rufen sollten und was Sie erwartet.
           </p>
           <div className="mt-6 max-w-xl mx-auto relative">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
@@ -85,7 +85,7 @@ export function MesterségekLeirasa() {
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Keresés szakmára…"
+              placeholder="Nach einem Beruf suchen…"
               className="w-full pl-12 pr-4 py-3 rounded-xl border border-white/20 bg-white/10 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-[#f97316]/50"
             />
           </div>
@@ -98,7 +98,7 @@ export function MesterségekLeirasa() {
             <div className="w-10 h-10 rounded-full border-4 border-[#0f1f4a] border-t-transparent animate-spin" />
           </div>
         ) : grouped.length === 0 ? (
-          <div className="text-center py-24 text-gray-400">Nincs találat</div>
+          <div className="text-center py-24 text-gray-400">Keine Ergebnisse</div>
         ) : (
           <div className="space-y-10">
             {grouped.map((group) => (
@@ -109,7 +109,7 @@ export function MesterségekLeirasa() {
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   {group.items.map((cat) => (
-                    <Link key={cat.id} href={`/mesterségek/${cat.id}`}>
+                    <Link key={cat.id} href={`/berufe/${cat.id}`}>
                       <div className="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all p-5 flex gap-4 cursor-pointer group">
                         <div className="w-12 h-12 rounded-xl bg-[#eff6ff] flex items-center justify-center shrink-0">
                           <CategoryIcon label={cat.label} size={22} stroke="#1e3a8a" strokeWidth={1.5} />
@@ -123,10 +123,10 @@ export function MesterségekLeirasa() {
                               {cat.page.shortDescription}
                             </p>
                           ) : (
-                            <p className="text-xs text-gray-400 mt-1 italic">Leírás hamarosan…</p>
+                            <p className="text-xs text-gray-400 mt-1 italic">Beschreibung folgt demnächst…</p>
                           )}
                           <div className="flex items-center gap-1 mt-2 text-[#f97316] text-xs font-semibold group-hover:gap-2 transition-all">
-                            <span>Részletek</span>
+                            <span>Details</span>
                             <ChevronRight className="w-3 h-3" />
                           </div>
                         </div>

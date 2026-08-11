@@ -8,18 +8,20 @@ import { searchSettlements } from "@/lib/de-at-settlements";
 /* ─────────────────────────────────────────── data ─── */
 
 const COUNTIES = [
-  "Budapest","Baranya","Bács-Kiskun","Békés","Borsod-Abaúj-Zemplén",
-  "Csongrád-Csanád","Fejér","Győr-Moson-Sopron","Hajdú-Bihar","Heves",
-  "Jász-Nagykun-Szolnok","Komárom-Esztergom","Nógrád","Pest","Somogy",
-  "Szabolcs-Szatmár-Bereg","Tolna","Vas","Veszprém","Zala",
+  "Wien","Niederösterreich","Oberösterreich","Steiermark","Tirol",
+  "Kärnten","Salzburg","Burgenland","Vorarlberg",
+  "Bayern","Baden-Württemberg","Berlin","Brandenburg","Bremen",
+  "Hamburg","Hessen","Mecklenburg-Vorpommern","Niedersachsen",
+  "Nordrhein-Westfalen","Rheinland-Pfalz","Saarland","Sachsen",
+  "Sachsen-Anhalt","Schleswig-Holstein","Thüringen",
 ];
 
 const WORK_TYPES = [
   {
     key: "full",
     emoji: "💼",
-    title: "Teljes munkaidős",
-    desc: "Hétfőtől péntekig, napi 8 óra — rendes állást keresek",
+    title: "Vollzeit",
+    desc: "Montag bis Freitag, 8 Stunden täglich — ich suche eine Festanstellung",
     color: "border-[#1e3a8a] bg-[#1e3a8a]/5",
     active: "border-[#1e3a8a] bg-[#1e3a8a]/15 ring-2 ring-[#1e3a8a]/40",
     check: "bg-[#1e3a8a]",
@@ -27,8 +29,8 @@ const WORK_TYPES = [
   {
     key: "part",
     emoji: "⏰",
-    title: "Részmunkaidős",
-    desc: "Napi néhány óra vagy pár napot dolgoznék hetente",
+    title: "Teilzeit",
+    desc: "Einige Stunden täglich oder ein paar Tage pro Woche",
     color: "border-[#f97316] bg-[#f97316]/5",
     active: "border-[#f97316] bg-[#f97316]/15 ring-2 ring-[#f97316]/40",
     check: "bg-[#f97316]",
@@ -36,15 +38,15 @@ const WORK_TYPES = [
   {
     key: "occasional",
     emoji: "🗓️",
-    title: "Alkalmi munka",
-    desc: "Egy-egy feladatot vállalnék, projekt alapon, rugalmasan",
+    title: "Gelegenheitsarbeit",
+    desc: "Einzelne Aufträge, projektbasiert, flexibel",
     color: "border-emerald-600 bg-emerald-50",
     active: "border-emerald-600 bg-emerald-100 ring-2 ring-emerald-400/40",
     check: "bg-emerald-600",
   },
 ];
 
-/* ─────────────────────────────────────── StepBar ─── */
+/* ─────────────────────────────────────────── StepBar ─── */
 
 function StepBar({ step, total }: { step: number; total: number }) {
   return (
@@ -78,7 +80,7 @@ function CityAutocomplete({ value, onChange }: { value: string; onChange: (v: st
         value={value}
         onChange={(e) => { onChange(e.target.value); setOpen(true); }}
         onFocus={() => setOpen(true)}
-        placeholder="pl. Budapest, Debrecen..."
+        placeholder="z. B. Wien, Graz, München..."
         className="w-full rounded-xl border-2 border-gray-200 focus:border-emerald-600 px-3 py-3 text-sm outline-none transition-colors"
       />
       {open && results.length > 0 && (
@@ -136,44 +138,44 @@ function WorkerProfileMockup() {
           K
         </div>
         <div>
-          <p className="font-black text-white text-sm">K. Péter</p>
-          <p className="text-xs text-blue-200">Villanyszerelő · Informatikus</p>
+          <p className="font-black text-white text-sm">P. Kaufmann</p>
+          <p className="text-xs text-blue-200">Elektriker · IT-Fachmann</p>
         </div>
         <div className="ml-auto text-right">
-          <span className="bg-green-400 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">Aktív</span>
+          <span className="bg-green-400 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">Aktiv</span>
         </div>
       </div>
       <div className="p-4">
         <div className="grid grid-cols-2 gap-2 mb-3">
           <div className="bg-green-50 border border-green-100 rounded-xl p-2 text-center">
             <Eye className="w-3.5 h-3.5 text-green-600 mx-auto mb-0.5" />
-            <p className="text-[10px] font-bold text-green-800">Nyilvános</p>
-            <p className="text-[10px] text-green-700">Becenév, szakma, város</p>
+            <p className="text-[10px] font-bold text-green-800">Öffentlich</p>
+            <p className="text-[10px] text-green-700">Spitzname, Beruf, Stadt</p>
           </div>
           <div className="bg-red-50 border border-red-100 rounded-xl p-2 text-center">
             <EyeOff className="w-3.5 h-3.5 text-red-500 mx-auto mb-0.5" />
-            <p className="text-[10px] font-bold text-red-800">Rejtett</p>
-            <p className="text-[10px] text-red-700">Teljes név, telefon</p>
+            <p className="text-[10px] font-bold text-red-800">Verborgen</p>
+            <p className="text-[10px] text-red-700">Vollständiger Name, Telefon</p>
           </div>
         </div>
         <div className="flex items-center gap-2 text-[10px] text-gray-500 pt-3 border-t border-gray-100">
-          <span>📍 Budapest, Pest</span>
+          <span>📍 Wien, Niederösterreich</span>
           <span className="mx-1">·</span>
-          <span>💼 Alkalmi, részmunkaidős</span>
+          <span>💼 Gelegenheit, Teilzeit</span>
         </div>
       </div>
     </div>
   );
 }
 
-function HogyMukodik() {
+function WieFunktioniertEs() {
   const [open, setOpen] = useState(false);
 
   const steps = [
-    { num: 1, emoji: "🛡️", title: "Regisztrálsz névtelenül", desc: "A neved titokban marad — csak becenevet látnak mások. Ha most máshol dolgozol, a főnököd nem tudja meg.", time: "~3 perc", badge: "bg-orange-100 text-orange-700" },
-    { num: 2, emoji: "🎯", title: "Megadod a szakmád", desc: "Villanyszerelő, kőműves, autószerelő, fodrász... Akár több szakmát is megadhatsz.", time: "~1 perc", badge: "bg-blue-100 text-blue-700" },
-    { num: 3, emoji: "📱", title: "Megkeresnek téged", desc: "Munkáltatók és magánszemélyek látják a profilod és ajánlatot tesznek. Te döntöd el, kit fogadsz.", time: "24–48 óra", badge: "bg-green-100 text-green-700" },
-    { num: 4, emoji: "💰", title: "Elvállalod — kifizet", desc: "Megállapodtok, elvégzed a munkát, átveszed a fizetséget. Egyszerű.", time: "Ahogy akarod", badge: "bg-purple-100 text-purple-700" },
+    { num: 1, emoji: "🛡️", title: "Sie registrieren sich anonym", desc: "Ihr Name bleibt geheim — andere sehen nur Ihren Spitznamen. Falls Sie derzeit anderswo beschäftigt sind, erfährt Ihr Chef nichts davon.", time: "~3 Min.", badge: "bg-orange-100 text-orange-700" },
+    { num: 2, emoji: "🎯", title: "Sie geben Ihren Beruf an", desc: "Elektriker, Maurer, Kfz-Mechaniker, Friseur... Sie können auch mehrere Berufe angeben.", time: "~1 Min.", badge: "bg-blue-100 text-blue-700" },
+    { num: 3, emoji: "📱", title: "Arbeitgeber kontaktieren Sie", desc: "Geprüfte Arbeitgeber und Privatpersonen sehen Ihr Profil und machen Ihnen Angebote. Sie entscheiden, wen Sie annehmen.", time: "24–48 Std.", badge: "bg-green-100 text-green-700" },
+    { num: 4, emoji: "💰", title: "Sie nehmen an — Sie werden bezahlt", desc: "Sie einigen sich, erledigen die Arbeit und erhalten Ihre Vergütung. Ganz einfach.", time: "Nach Wunsch", badge: "bg-purple-100 text-purple-700" },
   ];
 
   return (
@@ -185,8 +187,8 @@ function HogyMukodik() {
         <span className="flex items-center gap-3">
           <span className="text-2xl">💡</span>
           <span className="text-left">
-            <span className="block text-base font-bold">Hogyan működik a munkakereső regisztráció?</span>
-            <span className="text-white/50 text-xs font-normal">Kattints — profil előnézet is van!</span>
+            <span className="block text-base font-bold">Wie funktioniert die Arbeitssuchenden-Registrierung?</span>
+            <span className="text-white/50 text-xs font-normal">Klicken Sie hier — Profilvorschau inklusive!</span>
           </span>
         </span>
         <ChevronDown className={`w-5 h-5 shrink-0 text-white/70 group-hover:text-white transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
@@ -198,9 +200,9 @@ function HogyMukodik() {
           <div className="bg-gradient-to-br from-[#1e3a8a] to-[#0f1f4a] px-6 py-7 text-center">
             <AnimatedContent>
               <div className="text-5xl mb-3">🛡️</div>
-              <h2 className="text-xl font-black text-white mb-1">Névtelen munkakeresés — 4 lépés</h2>
+              <h2 className="text-xl font-black text-white mb-1">Anonyme Jobsuche — 4 Schritte</h2>
               <p className="text-blue-200 text-sm max-w-xs mx-auto">
-                Ingyenes. A neved védett. Munkáltatók keresnek meg — nem fordítva.
+                Kostenlos. Ihr Name ist geschützt. Arbeitgeber kontaktieren Sie — nicht umgekehrt.
               </p>
             </AnimatedContent>
           </div>
@@ -232,19 +234,19 @@ function HogyMukodik() {
               <div className="grid grid-cols-2 gap-3 mb-6">
                 <div className="bg-green-50 border-2 border-green-100 rounded-2xl p-3 text-center">
                   <Eye className="w-5 h-5 text-green-600 mx-auto mb-1" />
-                  <p className="text-xs font-bold text-green-800 mb-1">Mindenki látja:</p>
-                  <p className="text-[10px] text-green-700">✓ Becenév</p>
-                  <p className="text-[10px] text-green-700">✓ Szakma</p>
-                  <p className="text-[10px] text-green-700">✓ Város, megye</p>
-                  <p className="text-[10px] text-green-700">✓ Munkaidő típus</p>
+                  <p className="text-xs font-bold text-green-800 mb-1">Für alle sichtbar:</p>
+                  <p className="text-[10px] text-green-700">✓ Spitzname</p>
+                  <p className="text-[10px] text-green-700">✓ Beruf</p>
+                  <p className="text-[10px] text-green-700">✓ Stadt, Bundesland</p>
+                  <p className="text-[10px] text-green-700">✓ Arbeitszeitmodell</p>
                 </div>
                 <div className="bg-red-50 border-2 border-red-100 rounded-2xl p-3 text-center">
                   <EyeOff className="w-5 h-5 text-red-500 mx-auto mb-1" />
-                  <p className="text-xs font-bold text-red-800 mb-1">Titokban marad:</p>
-                  <p className="text-[10px] text-red-700">🔒 Teljes neved</p>
-                  <p className="text-[10px] text-red-700">🔒 Telefonszámod</p>
-                  <p className="text-[10px] text-red-700">🔒 E-mail címed</p>
-                  <p className="text-[10px] text-red-700">🔒 Jelszavad</p>
+                  <p className="text-xs font-bold text-red-800 mb-1">Bleibt geheim:</p>
+                  <p className="text-[10px] text-red-700">🔒 Ihr vollständiger Name</p>
+                  <p className="text-[10px] text-red-700">🔒 Ihre Telefonnummer</p>
+                  <p className="text-[10px] text-red-700">🔒 Ihre E-Mail-Adresse</p>
+                  <p className="text-[10px] text-red-700">🔒 Ihr Passwort</p>
                 </div>
               </div>
             </AnimatedContent>
@@ -254,10 +256,10 @@ function HogyMukodik() {
               <div className="mb-5">
                 <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3 flex items-center gap-2">
                   <Eye className="w-3.5 h-3.5" />
-                  Így fog kinézni a profilod a munkáltatóknak:
+                  So wird Ihr Profil für Arbeitgeber aussehen:
                 </p>
                 <WorkerProfileMockup />
-                <p className="text-[10px] text-gray-400 mt-2 text-center">Ez egy minta — a tiéd a saját becenévvel és szakmáddal jelenik meg</p>
+                <p className="text-[10px] text-gray-400 mt-2 text-center">Dies ist ein Muster — Ihres erscheint mit Ihrem eigenen Spitznamen und Beruf</p>
               </div>
             </AnimatedContent>
 
@@ -265,7 +267,7 @@ function HogyMukodik() {
               onClick={() => setOpen(false)}
               className="w-full py-3 rounded-xl bg-[#1e3a8a] hover:bg-[#0f1f4a] text-white font-bold text-sm transition-colors"
             >
-              Rendben, megértettem — regisztrálok! →
+              Verstanden — jetzt registrieren! →
             </button>
           </div>
         </div>
@@ -312,8 +314,8 @@ const TOTAL_STEPS = 4;
 
 export function MunkakersoRegisztracio() {
   useSeo({
-    title: "Munkakereső regisztráció | SZAKMESTER.hu",
-    description: "Regisztrálj munkakeresőként — ingyenes, névtelen, egyszerű.",
+    title: "Arbeitssuchenden-Registrierung | FACHMEISTER.eu",
+    description: "Registrieren Sie sich als Arbeitssuchender — kostenlos, anonym, einfach.",
   });
 
   const [step, setStep] = useState(0);
@@ -365,21 +367,21 @@ export function MunkakersoRegisztracio() {
 
   function validateStep(): string | null {
     if (step === 0) {
-      if (!form.firstName.trim() || !form.lastName.trim()) return "Add meg a nevedet!";
+      if (!form.firstName.trim() || !form.lastName.trim()) return "Bitte geben Sie Ihren Namen an!";
     }
     if (step === 1) {
-      if (form.workTypes.length === 0) return "Válassz legalább egy munkaidő típust!";
-      if (form.categories.length === 0) return "Válassz legalább egy szakmát!";
+      if (form.workTypes.length === 0) return "Bitte wählen Sie mindestens ein Arbeitszeitmodell aus!";
+      if (form.categories.length === 0) return "Bitte wählen Sie mindestens einen Beruf aus!";
     }
     if (step === 2) {
-      if (!form.phone.trim()) return "Telefonszám kötelező";
-      if (!form.county) return "Válassz megyét";
-      if (!form.city.trim()) return "Add meg a várost";
+      if (!form.phone.trim()) return "Telefonnummer ist erforderlich";
+      if (!form.county) return "Bitte wählen Sie ein Bundesland aus";
+      if (!form.city.trim()) return "Bitte geben Sie die Stadt an";
     }
     if (step === 3) {
-      if (!form.email.includes("@")) return "Érvényes e-mail cím szükséges";
-      if (form.password.length < 8) return "Jelszó minimum 8 karakter";
-      if (form.password !== form.password2) return "A két jelszó nem egyezik";
+      if (!form.email.includes("@")) return "Eine gültige E-Mail-Adresse ist erforderlich";
+      if (form.password.length < 8) return "Das Passwort muss mindestens 8 Zeichen lang sein";
+      if (form.password !== form.password2) return "Die Passwörter stimmen nicht überein";
     }
     return null;
   }
@@ -428,20 +430,20 @@ export function MunkakersoRegisztracio() {
       });
       if (!res.ok) {
         const data = await res.json().catch(() => ({})) as { error?: string };
-        throw new Error(data.error ?? "Regisztráció sikertelen");
+        throw new Error(data.error ?? "Registrierung fehlgeschlagen");
       }
       setSuccess(true);
-      // Google Ads konverzió: munkakereső regisztráció
+      // Google Ads Konversion: Arbeitssuchenden-Registrierung
       (window as any).gtag?.('event', 'conversion', { send_to: 'AW-XXXXXXXXXX/munkas_reg' });
       (window as any).gtag?.('event', 'sign_up', { method: 'munkas' });
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Hiba történt");
+      setError(e instanceof Error ? e.message : "Ein Fehler ist aufgetreten");
     } finally {
       setLoading(false);
     }
   }
 
-  /* ── success ── */
+  /* ── Erfolgreich ── */
   if (success) {
     return (
       <div className="min-h-screen bg-[#0f1f4a] flex items-center justify-center px-4 py-16">
@@ -452,19 +454,19 @@ export function MunkakersoRegisztracio() {
           >
             <span className="text-5xl">🎉</span>
           </div>
-          <h2 className="text-2xl font-black text-gray-900 mb-2">Sikeresen regisztráltál!</h2>
+          <h2 className="text-2xl font-black text-gray-900 mb-2">Erfolgreich registriert!</h2>
           <p className="text-gray-600 mb-1 text-sm">
-            Profilod hamarosan megjelenik a <strong>Munkát keresők</strong> oldalon.
+            Ihr Profil erscheint bald auf der Seite <strong>Arbeitssuchende</strong>.
           </p>
           <p className="text-xs text-gray-400 mb-8">
-            Munkáltatók és cégek látják majd a profilodat — ők fognak megkeresni téged.
+            Arbeitgeber und Unternehmen werden Ihr Profil sehen — sie werden Sie kontaktieren.
           </p>
           <div className="bg-[#1e3a8a]/5 rounded-2xl p-4 mb-6 text-left">
-            <p className="text-xs font-bold text-[#1e3a8a] uppercase tracking-wide mb-2">Ami megjelenik a profilodon:</p>
+            <p className="text-xs font-bold text-[#1e3a8a] uppercase tracking-wide mb-2">Was in Ihrem Profil erscheint:</p>
             <div className="space-y-1">
               <div className="flex items-center gap-2 text-sm text-gray-700">
                 <Check className="w-4 h-4 text-green-500 shrink-0" />
-                {form.displayName || `${form.firstName.charAt(0)}. ${form.lastName}`} (becenév)
+                {form.displayName || `${form.firstName.charAt(0)}. ${form.lastName}`} (Spitzname)
               </div>
               <div className="flex items-center gap-2 text-sm text-gray-700">
                 <Check className="w-4 h-4 text-green-500 shrink-0" />
@@ -476,20 +478,20 @@ export function MunkakersoRegisztracio() {
               </div>
             </div>
             <div className="mt-3 pt-3 border-t border-gray-200">
-              <p className="text-xs font-bold text-red-600 mb-1">🔒 Ami REJTETT marad:</p>
+              <p className="text-xs font-bold text-red-600 mb-1">🔒 Was VERBORGEN bleibt:</p>
               <div className="flex items-center gap-2 text-sm text-gray-500">
                 <EyeOff className="w-4 h-4 text-red-400 shrink-0" />
-                Teljes neved: {form.firstName} {form.lastName}
+                Ihr vollständiger Name: {form.firstName} {form.lastName}
               </div>
               <div className="flex items-center gap-2 text-sm text-gray-500">
                 <EyeOff className="w-4 h-4 text-red-400 shrink-0" />
-                Telefonod: {form.phone}
+                Ihre Telefonnummer: {form.phone}
               </div>
             </div>
           </div>
           <Link href="/munkat-keresok">
             <button className="w-full py-3 rounded-xl bg-[#0f1f4a] text-white font-bold hover:bg-[#1e3a8a] transition-colors">
-              Munkakeresők megtekintése →
+              Arbeitssuchende ansehen →
             </button>
           </Link>
         </div>
@@ -497,7 +499,7 @@ export function MunkakersoRegisztracio() {
     );
   }
 
-  /* ── layout ── */
+  /* ── Layout ── */
   return (
     <div className="min-h-screen bg-[#0f1f4a] py-10 px-4">
       <div className="max-w-xl mx-auto">
@@ -506,57 +508,57 @@ export function MunkakersoRegisztracio() {
         <div className="text-center mb-6">
           <Link href="/">
             <span className="text-3xl font-black">
-              <span className="text-[#f97316]">SZAK</span>
-              <span className="text-white">MESTER</span>
+              <span className="text-[#f97316]">FACH</span>
+              <span className="text-white">MEISTER</span>
             </span>
           </Link>
         </div>
 
-        {/* Hogyan működik accordion */}
-        <HogyMukodik />
+        {/* Wie funktioniert es Accordion */}
+        <WieFunktioniertEs />
 
         {/* Step bar */}
         <StepBar step={step} total={TOTAL_STEPS} />
 
         <div className="bg-white rounded-3xl shadow-2xl overflow-hidden">
 
-          {/* ── STEP 0: Személyazonosság + privátság ── */}
+          {/* ── SCHRITT 0: Identität + Datenschutz ── */}
           {step === 0 && (
             <AnimatedStep stepKey={0}>
-              {/* Hero illusztráció */}
+              {/* Hero-Illustration */}
               <div className="bg-gradient-to-br from-[#1e3a8a] to-[#0f1f4a] px-6 py-8 text-center">
                 <div className="text-7xl mb-3" style={{ animation: "pulse 2s infinite" }}>🛡️</div>
-                <h1 className="text-xl font-black text-white mb-1">A neved titokban marad</h1>
+                <h1 className="text-xl font-black text-white mb-1">Ihr Name bleibt geheim</h1>
                 <p className="text-blue-200 text-sm max-w-xs mx-auto">
-                  Ha most is dolgozol valahol, a jelenlegi főnököd nem fogja megtudni, hogy munkát keresel.
+                  Falls Sie derzeit beschäftigt sind, wird Ihr aktueller Arbeitgeber nicht erfahren, dass Sie einen neuen Job suchen.
                 </p>
               </div>
 
               <div className="p-6">
-                <InfoBox emoji="🤫" title="Miért jó ez neked?">
-                  <p>A profilodon <strong>csak a beceneved jelenik meg</strong> — például „Kovács G." vagy „Péter villanyszerelő".</p>
-                  <p className="mt-1">A <strong>telefonszámodat és teljes nevedet</strong> csak az kapja meg, akinek te adod oda.</p>
+                <InfoBox emoji="🤫" title="Warum ist das gut für Sie?">
+                  <p>In Ihrem Profil erscheint <strong>nur Ihr Spitzname</strong> — z. B. „M. Kaufmann" oder „Peter Elektriker".</p>
+                  <p className="mt-1">Ihre <strong>Telefonnummer und Ihren vollständigen Namen</strong> erhält nur, wem Sie diese selbst mitteilen.</p>
                 </InfoBox>
 
-                {/* Vizualizáció: mi látható vs rejtett */}
+                {/* Visualisierung: was sichtbar vs. verborgen */}
                 <div className="grid grid-cols-2 gap-3 mb-5">
                   <div className="rounded-2xl border-2 border-green-200 bg-green-50 p-3 text-center">
                     <Eye className="w-5 h-5 text-green-600 mx-auto mb-1" />
-                    <p className="text-xs font-bold text-green-800 mb-1">Mindenki látja:</p>
-                    <p className="text-xs text-green-700">✓ Becenév</p>
-                    <p className="text-xs text-green-700">✓ Szakma</p>
-                    <p className="text-xs text-green-700">✓ Város, megye</p>
+                    <p className="text-xs font-bold text-green-800 mb-1">Für alle sichtbar:</p>
+                    <p className="text-xs text-green-700">✓ Spitzname</p>
+                    <p className="text-xs text-green-700">✓ Beruf</p>
+                    <p className="text-xs text-green-700">✓ Stadt, Bundesland</p>
                   </div>
                   <div className="rounded-2xl border-2 border-red-200 bg-red-50 p-3 text-center">
                     <EyeOff className="w-5 h-5 text-red-500 mx-auto mb-1" />
-                    <p className="text-xs font-bold text-red-800 mb-1">Titokban marad:</p>
-                    <p className="text-xs text-red-700">🔒 Teljes név</p>
-                    <p className="text-xs text-red-700">🔒 Telefonszám</p>
-                    <p className="text-xs text-red-700">🔒 E-mail</p>
+                    <p className="text-xs font-bold text-red-800 mb-1">Bleibt geheim:</p>
+                    <p className="text-xs text-red-700">🔒 Vollständiger Name</p>
+                    <p className="text-xs text-red-700">🔒 Telefonnummer</p>
+                    <p className="text-xs text-red-700">🔒 E-Mail</p>
                   </div>
                 </div>
 
-                {/* Currently employed toggle */}
+                {/* Derzeit beschäftigt Toggle */}
                 <button
                   type="button"
                   onClick={() => setF("currentlyEmployed", !form.currentlyEmployed)}
@@ -572,68 +574,68 @@ export function MunkakersoRegisztracio() {
                     {form.currentlyEmployed && <Check className="w-3.5 h-3.5 text-white" />}
                   </div>
                   <div>
-                    <p className="font-bold text-sm text-gray-900">Jelenleg máshol dolgozom</p>
-                    <p className="text-xs text-gray-500">Becenevet ajánlunk fel automatikusan a privátságod érdekében</p>
+                    <p className="font-bold text-sm text-gray-900">Ich bin derzeit anderweitig beschäftigt</p>
+                    <p className="text-xs text-gray-500">Wir schlagen automatisch einen Spitznamen vor, um Ihre Privatsphäre zu schützen</p>
                   </div>
                 </button>
 
-                {/* Mezők */}
+                {/* Felder */}
                 <div className="space-y-4">
                   <div className="grid grid-cols-2 gap-3">
                     <div>
                       <label className="block text-xs font-bold text-gray-700 mb-1">
-                        Keresztnév <span className="text-red-500">*</span>
+                        Vorname <span className="text-red-500">*</span>
                       </label>
                       <input
                         value={form.firstName}
                         onChange={(e) => setF("firstName", e.target.value)}
-                        placeholder="Péter"
+                        placeholder="Peter"
                         className="w-full rounded-xl border-2 border-gray-200 focus:border-[#1e3a8a] px-3 py-2.5 text-sm outline-none transition-colors"
                       />
-                      <p className="text-[10px] text-gray-400 mt-0.5">🔒 Titokban marad</p>
+                      <p className="text-[10px] text-gray-400 mt-0.5">🔒 Bleibt geheim</p>
                     </div>
                     <div>
                       <label className="block text-xs font-bold text-gray-700 mb-1">
-                        Vezetéknév <span className="text-red-500">*</span>
+                        Nachname <span className="text-red-500">*</span>
                       </label>
                       <input
                         value={form.lastName}
                         onChange={(e) => setF("lastName", e.target.value)}
-                        placeholder="Kovács"
+                        placeholder="Kaufmann"
                         className="w-full rounded-xl border-2 border-gray-200 focus:border-[#1e3a8a] px-3 py-2.5 text-sm outline-none transition-colors"
                       />
-                      <p className="text-[10px] text-gray-400 mt-0.5">🔒 Titokban marad</p>
+                      <p className="text-[10px] text-gray-400 mt-0.5">🔒 Bleibt geheim</p>
                     </div>
                   </div>
 
                   <div>
                     <label className="block text-xs font-bold text-gray-700 mb-1">
-                      Becenév / Megjelenítési név
+                      Spitzname / Anzeigename
                     </label>
                     <input
                       value={form.displayName}
                       onChange={(e) => setF("displayName", e.target.value)}
                       placeholder={
                         form.currentlyEmployed
-                          ? `pl. ${form.lastName ? form.firstName.charAt(0) + ". " + form.lastName : "K. Péter"}`
-                          : `pl. ${form.firstName || "Péter"} villanyszerelő`
+                          ? `z. B. ${form.lastName ? form.firstName.charAt(0) + ". " + form.lastName : "P. Kaufmann"}`
+                          : `z. B. ${form.firstName || "Peter"} Elektriker`
                       }
                       className="w-full rounded-xl border-2 border-[#1e3a8a]/40 focus:border-[#1e3a8a] px-3 py-2.5 text-sm outline-none transition-colors bg-blue-50/40"
                     />
                     <p className="text-[10px] text-[#1e3a8a] mt-0.5 font-medium">
-                      👁️ Ez jelenik meg nyilvánosan. Ha üresen hagyod, automatikusan töltjük ki.
+                      👁️ Dies wird öffentlich angezeigt. Wenn Sie es leer lassen, wird es automatisch ausgefüllt.
                     </p>
                   </div>
 
                   <div>
                     <label className="block text-xs font-bold text-gray-700 mb-1">
-                      Rövid bemutatkozás (opcionális)
+                      Kurze Vorstellung (optional)
                     </label>
                     <textarea
                       value={form.bio}
                       onChange={(e) => setF("bio", e.target.value)}
                       rows={2}
-                      placeholder="pl. 15 éve dolgozom villanyszerelőként, főleg lakásfelújításokon..."
+                      placeholder="z. B. Ich arbeite seit 15 Jahren als Elektriker, hauptsächlich bei Wohnungsrenovierungen..."
                       className="w-full rounded-xl border-2 border-gray-200 focus:border-[#1e3a8a] px-3 py-2.5 text-sm outline-none resize-none transition-colors"
                     />
                   </div>
@@ -642,24 +644,24 @@ export function MunkakersoRegisztracio() {
             </AnimatedStep>
           )}
 
-          {/* ── STEP 1: Munkaidő + kategóriák ── */}
+          {/* ── SCHRITT 1: Arbeitszeitmodell + Kategorien ── */}
           {step === 1 && (
             <AnimatedStep stepKey={1}>
               <div className="bg-gradient-to-br from-[#f97316] to-[#c2410c] px-6 py-7 text-center">
                 <div className="text-6xl mb-2">🎯</div>
-                <h1 className="text-xl font-black text-white mb-1">Milyen munkát keresel?</h1>
+                <h1 className="text-xl font-black text-white mb-1">Welche Art von Arbeit suchen Sie?</h1>
                 <p className="text-orange-100 text-sm">
-                  Lehet több is — mindent bepipálhatsz ami rád illik
+                  Mehreres möglich — alles ankreuzen, was auf Sie zutrifft
                 </p>
               </div>
 
               <div className="p-6">
-                {/* Munkaidő típus */}
+                {/* Arbeitszeitmodell */}
                 <h2 className="text-sm font-black text-gray-900 mb-3 flex items-center gap-2">
                   <Briefcase className="w-4 h-4 text-[#f97316]" />
-                  Munkaidő típusa
+                  Arbeitszeitmodell
                   <span className="text-red-500">*</span>
-                  <span className="ml-auto text-xs text-gray-400 font-normal">Több is választható</span>
+                  <span className="ml-auto text-xs text-gray-400 font-normal">Mehrfachauswahl möglich</span>
                 </h2>
                 <div className="space-y-2.5 mb-6">
                   {WORK_TYPES.map((wt) => {
@@ -688,14 +690,14 @@ export function MunkakersoRegisztracio() {
                   })}
                 </div>
 
-                {/* Kategóriák */}
+                {/* Kategorien */}
                 <h2 className="text-sm font-black text-gray-900 mb-1 flex items-center gap-2">
-                  🔧 Szakma / Kategória
+                  🔧 Beruf / Kategorie
                   <span className="text-red-500">*</span>
-                  <span className="ml-auto text-xs text-gray-400 font-normal">Több is választható</span>
+                  <span className="ml-auto text-xs text-gray-400 font-normal">Mehrfachauswahl möglich</span>
                 </h2>
                 <p className="text-xs text-gray-500 mb-3">
-                  Azok a munkáltatók és hirdetők látnak téged, akik az általad választott szakmában keresnek valakit.
+                  Arbeitgeber und Auftraggeber, die in Ihrem gewählten Berufsfeld suchen, werden Ihr Profil sehen.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {CATEGORIES.map((cat) => {
@@ -720,76 +722,76 @@ export function MunkakersoRegisztracio() {
                 </div>
                 {form.categories.length > 0 && (
                   <p className="text-xs text-[#1e3a8a] font-semibold mt-2">
-                    ✓ {form.categories.length} szakma kiválasztva
+                    ✓ {form.categories.length} Beruf(e) ausgewählt
                   </p>
                 )}
               </div>
             </AnimatedStep>
           )}
 
-          {/* ── STEP 2: Elérhetőség + helyszín ── */}
+          {/* ── SCHRITT 2: Kontakt + Standort ── */}
           {step === 2 && (
             <AnimatedStep stepKey={2}>
               <div className="bg-gradient-to-br from-emerald-700 to-emerald-900 px-6 py-7 text-center">
                 <div className="text-6xl mb-2">📍</div>
-                <h1 className="text-xl font-black text-white mb-1">Hol vagy és hogyan hívjanak?</h1>
+                <h1 className="text-xl font-black text-white mb-1">Wo sind Sie und wie kann man Sie erreichen?</h1>
                 <p className="text-emerald-200 text-sm">
-                  A telefonod csak akkor kerül a munkáltató kezébe, ha te is akarod
+                  Ihre Telefonnummer wird nur weitergegeben, wenn Sie es wünschen
                 </p>
               </div>
 
               <div className="p-6">
-                <InfoBox emoji="📞" title="A telefonod védett">
-                  A telefonszámod nem jelenik meg nyilvánosan a profilodon. Csak akkor adja ki a rendszer, ha te jóváhagyod az érdeklődő megkeresését.
+                <InfoBox emoji="📞" title="Ihre Telefonnummer ist geschützt">
+                  Ihre Telefonnummer erscheint nicht öffentlich in Ihrem Profil. Sie wird vom System nur weitergegeben, wenn Sie eine Kontaktanfrage genehmigen.
                 </InfoBox>
 
                 <div className="space-y-4">
                   <div>
                     <label className="block text-xs font-bold text-gray-700 mb-1 flex items-center gap-1.5">
                       <Phone className="w-3.5 h-3.5 text-[#f97316]" />
-                      Telefonszám <span className="text-red-500">*</span>
+                      Telefonnummer <span className="text-red-500">*</span>
                     </label>
                     <input
                       type="tel"
                       value={form.phone}
                       onChange={(e) => setF("phone", e.target.value)}
-                      placeholder="+36 30 123 4567"
+                      placeholder="+43 660 123 4567"
                       className="w-full rounded-xl border-2 border-gray-200 focus:border-emerald-600 px-3 py-3 text-sm outline-none transition-colors"
                     />
-                    <p className="text-[10px] text-gray-400 mt-0.5">🔒 Nem jelenik meg nyilvánosan</p>
+                    <p className="text-[10px] text-gray-400 mt-0.5">🔒 Wird nicht öffentlich angezeigt</p>
                   </div>
 
                   <div className="grid grid-cols-2 gap-3">
                     <div>
                       <label className="block text-xs font-bold text-gray-700 mb-1 flex items-center gap-1.5">
                         <MapPin className="w-3.5 h-3.5 text-[#f97316]" />
-                        Megye <span className="text-red-500">*</span>
+                        Bundesland <span className="text-red-500">*</span>
                       </label>
                       <select
                         value={form.county}
                         onChange={(e) => setF("county", e.target.value)}
                         className="w-full rounded-xl border-2 border-gray-200 focus:border-emerald-600 px-3 py-3 text-sm outline-none transition-colors"
                       >
-                        <option value="">Válassz...</option>
+                        <option value="">Bitte wählen...</option>
                         {COUNTIES.map((c) => (
                           <option key={c} value={c}>{c}</option>
                         ))}
                       </select>
-                      <p className="text-[10px] text-gray-400 mt-0.5">👁️ Megjelenik a profilodon</p>
+                      <p className="text-[10px] text-gray-400 mt-0.5">👁️ Erscheint in Ihrem Profil</p>
                     </div>
                     <div>
                       <label className="block text-xs font-bold text-gray-700 mb-1 flex items-center gap-1.5">
-                        Város <span className="text-red-500">*</span>
+                        Stadt <span className="text-red-500">*</span>
                       </label>
                       <CityAutocomplete value={form.city} onChange={(v) => setF("city", v)} />
-                      <p className="text-[10px] text-gray-400 mt-0.5">👁️ Megjelenik a profilodon</p>
+                      <p className="text-[10px] text-gray-400 mt-0.5">👁️ Erscheint in Ihrem Profil</p>
                     </div>
                   </div>
 
-                  {/* Vizuális profil preview */}
+                  {/* Visuelles Profil-Preview */}
                   {(form.displayName || form.firstName) && (
                     <div className="bg-gray-50 rounded-2xl border-2 border-gray-100 p-4">
-                      <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wide mb-2">Előnézet — így jelenik meg a profilod:</p>
+                      <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wide mb-2">Vorschau — so erscheint Ihr Profil:</p>
                       <div className="flex items-center gap-3">
                         <div className="w-12 h-12 rounded-full bg-[#1e3a8a] flex items-center justify-center text-white font-black text-lg">
                           {(form.displayName || form.firstName).charAt(0).toUpperCase()}
@@ -814,44 +816,44 @@ export function MunkakersoRegisztracio() {
             </AnimatedStep>
           )}
 
-          {/* ── STEP 3: Fiók (email + jelszó) ── */}
+          {/* ── SCHRITT 3: Konto (E-Mail + Passwort) ── */}
           {step === 3 && (
             <AnimatedStep stepKey={3}>
               <div className="bg-gradient-to-br from-purple-700 to-purple-900 px-6 py-7 text-center">
                 <div className="text-6xl mb-2">🔐</div>
-                <h1 className="text-xl font-black text-white mb-1">Fiók létrehozása</h1>
+                <h1 className="text-xl font-black text-white mb-1">Konto erstellen</h1>
                 <p className="text-purple-200 text-sm">
-                  Az e-mailed is titokban marad — csak belépéshez kell
+                  Ihre E-Mail bleibt ebenfalls geheim — sie wird nur für die Anmeldung benötigt
                 </p>
               </div>
 
               <div className="p-6">
-                <InfoBox emoji="✉️" title="Miért kell az e-mail cím?">
-                  Az e-mail cím a belépéshez kell — <strong>soha nem adjuk ki harmadik félnek</strong>, és nem jelenik meg a profilodon. Ha jelszavadat elveszted, ezen keresztül tudjuk visszaállítani.
+                <InfoBox emoji="✉️" title="Wozu wird die E-Mail-Adresse benötigt?">
+                  Die E-Mail-Adresse wird für die Anmeldung benötigt — <strong>wir geben sie niemals an Dritte weiter</strong> und sie erscheint nicht in Ihrem Profil. Falls Sie Ihr Passwort vergessen, können wir es darüber zurücksetzen.
                 </InfoBox>
 
                 <div className="space-y-4">
                   <div>
                     <label className="block text-xs font-bold text-gray-700 mb-1 flex items-center gap-1.5">
                       <Mail className="w-3.5 h-3.5 text-[#f97316]" />
-                      E-mail cím <span className="text-red-500">*</span>
+                      E-Mail-Adresse <span className="text-red-500">*</span>
                     </label>
                     <input
                       type="email"
                       value={form.email}
                       onChange={(e) => setF("email", e.target.value)}
-                      placeholder="pelda@gmail.com"
+                      placeholder="beispiel@gmail.com"
                       autoComplete="email"
                       className="w-full rounded-xl border-2 border-gray-200 focus:border-purple-600 px-3 py-3 text-sm outline-none transition-colors"
                     />
-                    <p className="text-[10px] text-gray-400 mt-0.5">🔒 Sosem jelenik meg nyilvánosan</p>
+                    <p className="text-[10px] text-gray-400 mt-0.5">🔒 Wird niemals öffentlich angezeigt</p>
                   </div>
 
                   <div>
                     <label className="block text-xs font-bold text-gray-700 mb-1 flex items-center gap-1.5">
                       <Lock className="w-3.5 h-3.5 text-[#f97316]" />
-                      Jelszó <span className="text-red-500">*</span>
-                      <span className="ml-auto text-[10px] text-gray-400 font-normal">minimum 8 karakter</span>
+                      Passwort <span className="text-red-500">*</span>
+                      <span className="ml-auto text-[10px] text-gray-400 font-normal">mindestens 8 Zeichen</span>
                     </label>
                     <div className="relative">
                       <input
@@ -874,7 +876,7 @@ export function MunkakersoRegisztracio() {
 
                   <div>
                     <label className="block text-xs font-bold text-gray-700 mb-1">
-                      Jelszó megerősítése <span className="text-red-500">*</span>
+                      Passwort bestätigen <span className="text-red-500">*</span>
                     </label>
                     <input
                       type="password"
@@ -891,29 +893,29 @@ export function MunkakersoRegisztracio() {
                       } focus:border-purple-600`}
                     />
                     {form.password2 && form.password === form.password2 && (
-                      <p className="text-[10px] text-green-600 mt-0.5 font-semibold">✓ Egyezik</p>
+                      <p className="text-[10px] text-green-600 mt-0.5 font-semibold">✓ Stimmt überein</p>
                     )}
                   </div>
 
-                  {/* Összefoglaló */}
+                  {/* Zusammenfassung */}
                   <div className="bg-[#0f1f4a]/5 rounded-2xl border border-[#0f1f4a]/10 p-4">
-                    <p className="text-xs font-black text-gray-700 mb-2 uppercase tracking-wide">Összefoglalás — amit beállítottál:</p>
+                    <p className="text-xs font-black text-gray-700 mb-2 uppercase tracking-wide">Zusammenfassung — Ihre Angaben:</p>
                     <div className="space-y-1">
                       <div className="flex items-center gap-2 text-xs text-gray-600">
                         <Check className="w-3.5 h-3.5 text-green-500 shrink-0" />
-                        <span>Becenév: <strong>{form.displayName || (form.currentlyEmployed ? `${form.firstName.charAt(0)}. ${form.lastName}` : `${form.firstName} ${form.lastName}`)}</strong></span>
+                        <span>Spitzname: <strong>{form.displayName || (form.currentlyEmployed ? `${form.firstName.charAt(0)}. ${form.lastName}` : `${form.firstName} ${form.lastName}`)}</strong></span>
                       </div>
                       <div className="flex items-center gap-2 text-xs text-gray-600">
                         <Check className="w-3.5 h-3.5 text-green-500 shrink-0" />
-                        <span>Munkaidő: <strong>{form.workTypes.map((k) => WORK_TYPES.find((w) => w.key === k)?.title).join(", ")}</strong></span>
+                        <span>Arbeitszeitmodell: <strong>{form.workTypes.map((k) => WORK_TYPES.find((w) => w.key === k)?.title).join(", ")}</strong></span>
                       </div>
                       <div className="flex items-center gap-2 text-xs text-gray-600">
                         <Check className="w-3.5 h-3.5 text-green-500 shrink-0" />
-                        <span>Szakmák: <strong>{form.categories.length} kategória</strong></span>
+                        <span>Berufe: <strong>{form.categories.length} Kategorie(n)</strong></span>
                       </div>
                       <div className="flex items-center gap-2 text-xs text-gray-600">
                         <Check className="w-3.5 h-3.5 text-green-500 shrink-0" />
-                        <span>Helyszín: <strong>{form.city}, {form.county}</strong></span>
+                        <span>Standort: <strong>{form.city}, {form.county}</strong></span>
                       </div>
                     </div>
                   </div>
@@ -922,7 +924,7 @@ export function MunkakersoRegisztracio() {
             </AnimatedStep>
           )}
 
-          {/* ── Error + Navigation ── */}
+          {/* ── Fehler + Navigation ── */}
           <div className="px-6 pb-6">
             {error && (
               <div className="mb-4 rounded-xl bg-red-50 border border-red-200 text-red-700 px-4 py-3 text-sm font-semibold">
@@ -937,7 +939,7 @@ export function MunkakersoRegisztracio() {
                   onClick={prev}
                   className="flex items-center gap-1.5 px-5 py-3 rounded-xl border-2 border-gray-200 text-gray-700 font-bold text-sm hover:bg-gray-50 transition-colors"
                 >
-                  <ChevronLeft className="w-4 h-4" /> Vissza
+                  <ChevronLeft className="w-4 h-4" /> Zurück
                 </button>
               )}
 
@@ -947,7 +949,7 @@ export function MunkakersoRegisztracio() {
                   onClick={next}
                   className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl bg-[#0f1f4a] hover:bg-[#1e3a8a] text-white font-black text-sm transition-colors"
                 >
-                  Tovább <ChevronRight className="w-4 h-4" />
+                  Weiter <ChevronRight className="w-4 h-4" />
                 </button>
               ) : (
                 <button
@@ -956,16 +958,16 @@ export function MunkakersoRegisztracio() {
                   disabled={loading}
                   className="flex-1 py-3 rounded-xl bg-[#f97316] hover:bg-[#ea6c0a] text-white font-black text-sm transition-colors disabled:opacity-50"
                 >
-                  {loading ? "Regisztráció..." : "🎉 Ingyenes regisztráció →"}
+                  {loading ? "Laden..." : "🎉 Kostenlos registrieren →"}
                 </button>
               )}
             </div>
 
             {step === 0 && (
               <p className="text-center text-xs text-gray-400 mt-3">
-                Már van fiókod?{" "}
+                Haben Sie bereits ein Konto?{" "}
                 <Link href="/belepés" className="text-[#1e3a8a] font-semibold hover:underline">
-                  Belépés itt
+                  Hier anmelden
                 </Link>
               </p>
             )}

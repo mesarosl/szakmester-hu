@@ -461,7 +461,7 @@ export default function EuropeMapLanding() {
           {/* Multilingual tagline */}
           <div className="border-t border-white/8 pt-8 mb-8">
             <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs text-white/25">
-              <span>🇭🇺 Szakember kereső Európában</span>
+              <span>🇭🇺 Pretraga majstora u Evropi</span>
               <span>🇭🇷 Pronađi majstora u Europi</span>
               <span>🇩🇪 Handwerker in Europa finden</span>
               <span>🇷🇸 Pronađi majstora u Evropi</span>

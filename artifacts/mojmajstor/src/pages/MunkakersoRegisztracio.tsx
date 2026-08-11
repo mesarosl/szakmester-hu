@@ -487,9 +487,9 @@ export function MunkakersoRegisztracio() {
               </div>
             </div>
           </div>
-          <Link href="/munkat-keresok">
+          <Link href="/trazim-posao">
             <button className="w-full py-3 rounded-xl bg-[#0f1f4a] text-white font-bold hover:bg-[#1e3a8a] transition-colors">
-              Munkakeresők megtekintése →
+              Pregled tražitelja posla →
             </button>
           </Link>
         </div>
@@ -963,9 +963,9 @@ export function MunkakersoRegisztracio() {
 
             {step === 0 && (
               <p className="text-center text-xs text-gray-400 mt-3">
-                Már van fiókod?{" "}
-                <Link href="/belepés" className="text-[#1e3a8a] font-semibold hover:underline">
-                  Belépés itt
+                Već imaš račun?{" "}
+                <Link href="/prijava" className="text-[#1e3a8a] font-semibold hover:underline">
+                  Prijava ovdje
                 </Link>
               </p>
             )}

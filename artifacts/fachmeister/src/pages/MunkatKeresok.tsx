@@ -20,33 +20,33 @@ const HUNGARIAN_COUNTIES = [
 
 const SPECIALTIES = SPECIALTIES_LIST;
 
-const STEPS = ["Fiók", "Születési év", "Tapasztalat", "Elérhetőség"];
+const STEPS = ["Konto", "Geburtsjahr", "Erfahrung", "Kontakt"];
 
 const currentYear = new Date().getFullYear();
 
 export function MunkatKeresok() {
   useSeo({
-    title: "Munkát keresők – szakmester.hu | Ingyenes munkakeresői hirdetések",
-    description: "Munkát keresők listája Magyarország minden városából és falujából. Kőműves, villanyszerelő, festő, takarító, segédmunkás és számos más szakma. Regisztrálj ingyen, jelenj meg Budapesten, Debrecenben, Győrben, Pécsen és minden más városban!",
-    keywords: "munkát keresők, jó mesterek, top mesterek, ügyes mesterek, olcsó mesterek, jó szaki, jószaki, Magyarország top mesterei, megbízható mesterek, álláskeresők szakemberek, kőműves munkát keres, villanyszerelő állás, festő munkát keres, szakmunka keresés, szakember munkakereső, mesterember állás, olcsó szakember, gyors munkakezdés, szakmester.hu munkakeresők, Magyarország munkakeresők, Budapest munkát keres, Debrecen szakember, Győr munkás, Pécs szakember, Miskolc munkakereső, Szeged munkás, Veszprém szakember, Kecskemét, Nyíregyháza, Szombathely, Eger, Zalaegerszeg munkát keres, mesterember kereső, szakikeresés",
+    title: "Arbeitssuchende – fachmeister.eu | Kostenlose Stellengesuche",
+    description: "Liste der Arbeitssuchenden aus allen Städten und Gemeinden. Maurer, Elektriker, Maler, Reinigungskraft, Hilfsarbeiter und viele weitere Berufe. Kostenlos registrieren und sofort erscheinen!",
+    keywords: "Arbeitssuchende, Stellengesuch, Fachkräfte, Österreich, Maurer sucht Arbeit, Elektriker Stelle, Maler sucht Arbeit, Fachkraft Stellengesuch, fachmeister.eu",
     canonical: "/munkat-keresok",
     structuredData: {
       "@context": "https://schema.org",
       "@type": "WebPage",
-      "name": "Munkát kereső szakemberek – szakmester.hu",
-      "description": "Magyarország legtöbb munkakeresői hirdetése: kőművesektől takarítókig, minden városból. Közvetlen kapcsolat munkáltatókkal.",
-      "url": "https://www.szakmester.hu/munkat-keresok",
+      "name": "Arbeitssuchende Fachkräfte – fachmeister.eu",
+      "description": "Österreichs umfangreichste Sammlung an Stellengesuchen: von Maurern bis Reinigungskräften, aus allen Städten. Direkter Kontakt mit Arbeitgebern.",
+      "url": "https://www.fachmeister.eu/arbeitssuchende",
       "publisher": {
         "@type": "Organization",
-        "name": "szakmester.hu",
-        "telephone": "+36306547123",
-        "email": "info@szakmester.hu",
-        "url": "https://www.szakmester.hu"
+        "name": "fachmeister.eu",
+        "telephone": "+43XXXXXXXXX",
+        "email": "info@fachmeister.eu",
+        "url": "https://www.fachmeister.eu"
       },
       "mainEntity": {
         "@type": "ItemList",
-        "name": "Munkát kereső szakemberek Magyarországon",
-        "description": "Regisztrált munkakeresők listája minden magyar városból és faluból",
+        "name": "Arbeitssuchende Fachkräfte in Österreich",
+        "description": "Liste registrierter Arbeitssuchender aus allen österreichischen Städten und Gemeinden",
         "numberOfItems": 296
       }
     }
@@ -91,10 +91,10 @@ export function MunkatKeresok() {
         setShowModal(false);
         setStep(0);
         setForm(emptyForm);
-        toast({ title: "✅ Profil létrehozva!", description: "Hirdetése azonnal megjelent a listában." });
+        toast({ title: "✅ Profil erstellt!", description: "Ihr Inserat erscheint sofort in der Liste." });
       },
       onError: () => {
-        toast({ title: "Hiba", description: "Nem sikerült a regisztráció. Próbálja újra!", variant: "destructive" });
+        toast({ title: "Fehler", description: "Registrierung fehlgeschlagen. Bitte versuchen Sie es erneut!", variant: "destructive" });
       },
     },
   });
@@ -103,23 +103,23 @@ export function MunkatKeresok() {
   function validateStep(): Record<string, string> {
     const e: Record<string, string> = {};
     if (step === 0) {
-      if (!form.name.trim()) e.name = "Név megadása kötelező";
-      if (!form.county) e.county = "Megye kiválasztása kötelező";
-      if (!form.city.trim()) e.city = "Város megadása kötelező";
+      if (!form.name.trim()) e.name = "Name ist erforderlich";
+      if (!form.county) e.county = "Bundesland ist erforderlich";
+      if (!form.city.trim()) e.city = "Stadt ist erforderlich";
     }
     if (step === 1) {
       const by = Number(form.birthYear);
       if (!form.birthYear || isNaN(by) || by < 1940 || by > currentYear - 16)
-        e.birthYear = "Érvényes születési év szükséges (pl. 1985)";
+        e.birthYear = "Gültiges Geburtsjahr erforderlich (z.B. 1985)";
     }
     if (step === 2) {
-      if (!form.specialty) e.specialty = "Szakterület kiválasztása kötelező";
+      if (!form.specialty) e.specialty = "Fachgebiet ist erforderlich";
       if (!form.workHistory.trim() || form.workHistory.trim().length < 20)
-        e.workHistory = "Legalább 20 karakter szükséges";
+        e.workHistory = "Mindestens 20 Zeichen erforderlich";
     }
     if (step === 3) {
       if (!form.phone.trim() && !form.email.trim())
-        e.contact = "Telefonszám vagy email cím szükséges";
+        e.contact = "Telefonnummer oder E-Mail-Adresse ist erforderlich";
     }
     return e;
   }
@@ -163,12 +163,12 @@ export function MunkatKeresok() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* ── Hero — fotó háttér sok arccal ── */}
+      {/* ── Hero — Foto-Hintergrund mit vielen Gesichtern ── */}
       <div className="relative overflow-hidden text-white py-16 px-4 min-h-[400px] flex items-center">
         <div className="absolute inset-0">
           <img
             src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1600&q=80"
-            alt="Munkát kereső szakemberek"
+            alt="Arbeitssuchende Fachkräfte"
             className="w-full h-full object-cover object-center"
           />
           <div className="absolute inset-0 bg-[#0f1f4a]/78" />
@@ -177,48 +177,48 @@ export function MunkatKeresok() {
         </div>
         <div className="container mx-auto relative z-10 text-center">
           <div className="inline-flex items-center gap-2 bg-white/10 text-white/80 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4">
-            <Briefcase className="w-3.5 h-3.5" /> Munkaerő portál
+            <Briefcase className="w-3.5 h-3.5" /> Jobportal
           </div>
           <h1 className="text-4xl md:text-5xl font-black mb-4 leading-tight">
-            Munkát kereső <span className="text-[#f97316]">szakemberek</span>
+            <span className="text-[#f97316]">Arbeitssuchende</span> Fachkräfte
           </h1>
           <p className="text-blue-200 text-lg max-w-2xl mx-auto mb-8">
-            Regisztrált munkakeresők listája megye szerint. Vegye fel velük a kapcsolatot telefonon vagy emailen.
+            Liste registrierter Arbeitssuchender nach Bundesland. Nehmen Sie per Telefon oder E-Mail Kontakt auf.
           </p>
           <button
             onClick={openModal}
             className="inline-flex items-center gap-2 bg-[#f97316] hover:bg-[#ea6c0a] text-white font-black px-8 py-3.5 rounded-xl transition-all shadow-lg shadow-orange-500/25 text-base hover:scale-105"
           >
-            <PlusCircle className="w-5 h-5" /> Regisztrálok munkát keresőként
+            <PlusCircle className="w-5 h-5" /> Als Arbeitssuchende/r registrieren
           </button>
           <div className="flex flex-wrap justify-center gap-8 mt-10 pt-8 border-t border-white/10">
             <div className="text-center">
               <div className="text-3xl font-black text-[#f97316]">{seekers.length}</div>
-              <div className="text-blue-200 text-sm mt-0.5">Aktív profil</div>
+              <div className="text-blue-200 text-sm mt-0.5">Aktive Profile</div>
             </div>
             <div className="text-center">
               <div className="text-3xl font-black text-[#fbbf24]">{HUNGARIAN_COUNTIES.length}</div>
-              <div className="text-blue-200 text-sm mt-0.5">Megye</div>
+              <div className="text-blue-200 text-sm mt-0.5">Bundesländer</div>
             </div>
             <div className="text-center">
               <div className="text-3xl font-black text-white">{SPECIALTIES.length - 1}</div>
-              <div className="text-blue-200 text-sm mt-0.5">Szakterület</div>
+              <div className="text-blue-200 text-sm mt-0.5">Fachgebiete</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-black text-green-400">Ingyenes</div>
-              <div className="text-blue-200 text-sm mt-0.5">Regisztráció</div>
+              <div className="text-3xl font-black text-green-400">Kostenlos</div>
+              <div className="text-blue-200 text-sm mt-0.5">Registrierung</div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* ── Filters ── */}
+      {/* ── Filter ── */}
       <div className="bg-white border-b border-gray-100 shadow-sm sticky top-[var(--navbar-height,120px)] z-10">
         <div className="container mx-auto px-4 py-3 flex flex-wrap gap-3 items-center">
           <div className="relative flex-1 min-w-[180px]">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
             <Input
-              placeholder="Keresés leírásban, szakterületben..."
+              placeholder="Suche in Beschreibung, Fachgebiet..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="pl-9 h-10 text-sm"
@@ -231,7 +231,7 @@ export function MunkatKeresok() {
               onChange={(e) => setCountyFilter(e.target.value)}
               className="w-full pl-9 pr-8 h-10 text-sm border border-gray-200 rounded-md bg-white appearance-none focus:outline-none focus:ring-2 focus:ring-[#1e3a8a]"
             >
-              <option value="">Összes megye</option>
+              <option value="">Alle Bundesländer</option>
               {HUNGARIAN_COUNTIES.map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
             <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
@@ -243,7 +243,7 @@ export function MunkatKeresok() {
               onChange={(e) => setSpecialtyFilter(e.target.value)}
               className="w-full pl-9 pr-8 h-10 text-sm border border-gray-200 rounded-md bg-white appearance-none focus:outline-none focus:ring-2 focus:ring-[#1e3a8a]"
             >
-              <option value="">Összes szakterület</option>
+              <option value="">Alle Fachgebiete</option>
               {SPECIALTIES.map((s) => <option key={s} value={s}>{SPECIALTY_EMOJIS[s]} {s}</option>)}
             </select>
             <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
@@ -253,17 +253,17 @@ export function MunkatKeresok() {
               onClick={() => { setCountyFilter(""); setSpecialtyFilter(""); setSearchTerm(""); }}
               className="flex items-center gap-1.5 text-sm text-gray-500 hover:text-red-500 transition-colors px-3 py-2 rounded-md hover:bg-red-50"
             >
-              <X className="w-3.5 h-3.5" /> Törlés
+              <X className="w-3.5 h-3.5" /> Löschen
             </button>
           )}
           <div className="ml-auto text-sm text-gray-400 hidden sm:block">
-            {isLoading ? "Betöltés..." : `${seekers.length} profil`}
+            {isLoading ? "Wird geladen..." : `${seekers.length} Profile`}
           </div>
         </div>
       </div>
 
       <div className="container mx-auto px-4 py-10">
-        {/* ── Loading skeletons ── */}
+        {/* ── Lade-Skelette ── */}
         {isLoading && (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
             {[...Array(8)].map((_, i) => (
@@ -277,30 +277,30 @@ export function MunkatKeresok() {
           </div>
         )}
 
-        {/* ── Empty ── */}
+        {/* ── Keine Ergebnisse ── */}
         {!isLoading && seekers.length === 0 && (
           <div className="text-center py-20">
             <div className="text-6xl mb-4">🔍</div>
             <h2 className="text-xl font-black text-gray-700 mb-2">
               {countyFilter || specialtyFilter || searchTerm
-                ? "Nincs találat a szűrőkre"
-                : "Még nincs regisztrált munkakereső"}
+                ? "Keine Ergebnisse für diese Filter"
+                : "Noch keine registrierten Arbeitssuchenden"}
             </h2>
             <p className="text-gray-400 text-sm mb-6 max-w-xs mx-auto">
               {countyFilter || specialtyFilter || searchTerm
-                ? "Próbáljon más feltételekkel keresni."
-                : "Legyen Ön az első! Ingyenes regisztrációval azonnal megjelenik."}
+                ? "Bitte versuchen Sie andere Suchkriterien."
+                : "Seien Sie der Erste! Mit kostenloser Registrierung erscheinen Sie sofort."}
             </p>
             <button
               onClick={openModal}
               className="inline-flex items-center gap-2 bg-[#f97316] text-white font-black px-6 py-3 rounded-xl hover:bg-[#ea6c0a] transition-all"
             >
-              <PlusCircle className="w-4 h-4" /> Regisztrálok most
+              <PlusCircle className="w-4 h-4" /> Jetzt registrieren
             </button>
           </div>
         )}
 
-        {/* ── Cards grid ── */}
+        {/* ── Karten-Raster ── */}
         {!isLoading && seekers.length > 0 && (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
             {seekers.flatMap((s, idx) => {
@@ -315,11 +315,11 @@ export function MunkatKeresok() {
                   <div className="h-1.5 bg-gradient-to-r from-[#0f1f4a] to-[#1e3a8a]" />
 
                   <div className="p-4 flex flex-col flex-1 gap-3">
-                    {/* Logo + location row */}
+                    {/* Logo + Standort-Zeile */}
                     <div className="flex items-center gap-2">
                       <div className="shrink-0 bg-[#0f1f4a] rounded-lg px-2 py-1 flex flex-col items-center leading-none border border-[#1e3a8a]">
-                        <span className="text-[#f97316] font-black text-[11px] tracking-tight uppercase">SZAK</span>
-                        <span className="text-white font-black text-[9px] tracking-tight uppercase">MESTER</span>
+                        <span className="text-[#f97316] font-black text-[11px] tracking-tight uppercase">FACH</span>
+                        <span className="text-white font-black text-[9px] tracking-tight uppercase">MEISTER</span>
                       </div>
                       <div className="min-w-0">
                         <div className="flex items-center gap-1 text-xs font-bold text-gray-700 truncate">
@@ -330,18 +330,18 @@ export function MunkatKeresok() {
                       </div>
                     </div>
 
-                    {/* Short description */}
+                    {/* Kurzbeschreibung */}
                     <p className="text-gray-600 text-xs leading-relaxed line-clamp-4 flex-1">
                       {s.workHistory}
                     </p>
 
-                    {/* Contact area */}
+                    {/* Kontaktbereich */}
                     {!revealed ? (
                       <button
                         onClick={() => setRevealedCard(s.id)}
                         className="mt-auto flex items-center justify-center gap-1.5 w-full bg-[#0f1f4a] hover:bg-[#1e3a8a] text-white font-bold text-xs py-2.5 rounded-xl transition-colors"
                       >
-                        <Eye className="w-3.5 h-3.5" /> Kapcsolat mutatása
+                        <Eye className="w-3.5 h-3.5" /> Kontakt anzeigen
                       </button>
                     ) : (
                       <div className="mt-auto flex flex-col gap-1.5">
@@ -358,22 +358,22 @@ export function MunkatKeresok() {
                             href={`mailto:${s.email}`}
                             className="flex items-center justify-center gap-1.5 border border-[#1e3a8a] text-[#1e3a8a] hover:bg-[#1e3a8a] hover:text-white font-bold text-xs py-2.5 rounded-xl transition-colors"
                           >
-                            <Mail className="w-3.5 h-3.5" /> Email küldése
+                            <Mail className="w-3.5 h-3.5" /> E-Mail senden
                           </a>
                         )}
                         {!s.phone && !s.email && (
-                          <div className="text-center text-gray-400 text-[11px] py-1.5">Kapcsolat nem megadva</div>
+                          <div className="text-center text-gray-400 text-[11px] py-1.5">Kein Kontakt angegeben</div>
                         )}
                       </div>
                     )}
 
-                    {/* Megosztás */}
+                    {/* Teilen */}
                     <div className="border-t border-gray-100 pt-3 mt-1">
                       <ShareButtons
-                        title={`${s.name} – ${s.specialty} szakember munkát keres`}
+                        title={`${s.name} – ${s.specialty} sucht Arbeit`}
                         text={`${s.specialty} | ${s.city}, ${s.county} | ${s.workHistory.slice(0, 120)}${s.workHistory.length > 120 ? "…" : ""}`}
                         phone={s.phone ?? undefined}
-                        url={typeof window !== "undefined" ? `${window.location.origin}/szakmester/munkat-keresok` : "https://szakmester.hu/munkat-keresok"}
+                        url={typeof window !== "undefined" ? `${window.location.origin}/fachmeister/arbeitssuchende` : "https://fachmeister.eu/arbeitssuchende"}
                       />
                     </div>
                   </div>
@@ -386,16 +386,16 @@ export function MunkatKeresok() {
                     <div className="flex items-center gap-3 shrink-0">
                       <div className="w-10 h-10 rounded-xl bg-[#f97316]/20 border border-[#f97316]/40 flex items-center justify-center text-xl">🎯</div>
                       <div>
-                        <p className="font-black text-gray-900 text-sm">Hirdessen a munkakeresők között!</p>
-                        <p className="text-[#f97316] text-xs font-bold">Google Ads partnerfelület</p>
+                        <p className="font-black text-gray-900 text-sm">Inserieren Sie bei den Arbeitssuchenden!</p>
+                        <p className="text-[#f97316] text-xs font-bold">Google Ads Partnerplattform</p>
                       </div>
                     </div>
                     <div className="flex-1 flex flex-wrap gap-x-5 gap-y-1 text-xs text-gray-500">
-                      <span className="flex items-center gap-1"><span className="text-green-500 font-bold">✓</span> 50 000+ látogató / hó</span>
-                      <span className="flex items-center gap-1"><span className="text-green-500 font-bold">✓</span> Célzott helyi elérés</span>
-                      <span className="flex items-center gap-1"><span className="text-green-500 font-bold">✓</span> Szakember-célcsoport</span>
+                      <span className="flex items-center gap-1"><span className="text-green-500 font-bold">✓</span> 50.000+ Besucher / Monat</span>
+                      <span className="flex items-center gap-1"><span className="text-green-500 font-bold">✓</span> Gezielte lokale Reichweite</span>
+                      <span className="flex items-center gap-1"><span className="text-green-500 font-bold">✓</span> Fachkräfte-Zielgruppe</span>
                     </div>
-                    <a href="mailto:info@szakmester.hu?subject=Hirdetési ajánlatkérés" className="shrink-0 bg-[#f97316] hover:bg-[#ea6c0a] text-white font-black px-5 py-2.5 rounded-xl text-xs transition-all hover:scale-105 whitespace-nowrap">Ajánlatot kérek →</a>
+                    <a href="mailto:info@fachmeister.eu?subject=Angebotsanfrage Werbung" className="shrink-0 bg-[#f97316] hover:bg-[#ea6c0a] text-white font-black px-5 py-2.5 rounded-xl text-xs transition-all hover:scale-105 whitespace-nowrap">Angebot anfordern →</a>
                   </div>
                 );
               }
@@ -404,41 +404,41 @@ export function MunkatKeresok() {
           </div>
         )}
 
-        {/* ── CTA bottom ── */}
+        {/* ── CTA unten ── */}
         {!isLoading && seekers.length > 0 && (
           <div
             className="mt-12 rounded-3xl p-8 text-white text-center"
             style={{ background: "linear-gradient(135deg,#0f1f4a,#1e3a8a)" }}
           >
             <div className="text-4xl mb-3">👷</div>
-            <h3 className="text-2xl font-black mb-2">Ön is munkát keres?</h3>
+            <h3 className="text-2xl font-black mb-2">Suchen Sie auch Arbeit?</h3>
             <p className="text-blue-200 text-sm mb-5 max-w-md mx-auto">
-              Ingyenes regisztrációval megjelenik a listán. A munkaadók közvetlenül keresik meg Önt.
+              Mit kostenloser Registrierung erscheinen Sie in der Liste. Arbeitgeber kontaktieren Sie direkt.
             </p>
             <button
               onClick={openModal}
               className="inline-flex items-center gap-2 bg-[#f97316] hover:bg-[#ea6c0a] text-white font-black px-8 py-3 rounded-xl transition-all text-base shadow-lg shadow-orange-500/25"
             >
-              <PlusCircle className="w-5 h-5" /> Ingyenes regisztráció
+              <PlusCircle className="w-5 h-5" /> Kostenlos registrieren
             </button>
           </div>
         )}
       </div>
 
-      {/* ── 4 oszlopos hirdetés — oldal alján ── */}
+      {/* ── 4-spaltige Anzeige — Seitenende ── */}
       <div className="bg-white border-t border-gray-100 py-5 px-4">
         <div className="container mx-auto">
-          <p className="text-[10px] text-gray-400 uppercase tracking-widest font-bold text-center mb-3">Hirdetés</p>
+          <p className="text-[10px] text-gray-400 uppercase tracking-widest font-bold text-center mb-3">Anzeige</p>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
             {[
-              { emoji: "🏗️", title: "Munkások keresve", sub: "Hirdetőknek ideális felület" },
-              { emoji: "📋", title: "Állásajánlat feladás", sub: "Célzott szakember elérés" },
-              { emoji: "💼", title: "Toborzási csomag", sub: "Google kampány — helyi célzás" },
-              { emoji: "🎯", title: "Hirdessen itt!", sub: "50 000+ látogató / hó" },
+              { emoji: "🏗️", title: "Arbeitskräfte gesucht", sub: "Ideale Plattform für Inserenten" },
+              { emoji: "📋", title: "Stellenangebot aufgeben", sub: "Gezielte Fachkräfte-Reichweite" },
+              { emoji: "💼", title: "Recruiting-Paket", sub: "Google-Kampagne — lokale Zielgruppe" },
+              { emoji: "🎯", title: "Inserieren Sie hier!", sub: "50.000+ Besucher / Monat" },
             ].map((ad) => (
               <a
                 key={ad.title}
-                href="mailto:info@szakmester.hu?subject=Hirdetési érdeklődés"
+                href="mailto:info@fachmeister.eu?subject=Werbe-Anfrage"
                 className="group flex items-center gap-3 bg-gray-50 hover:bg-orange-50 border border-gray-200 hover:border-[#f97316]/40 rounded-xl px-4 py-3 transition-all"
               >
                 <span className="text-xl shrink-0">{ad.emoji}</span>
@@ -452,7 +452,7 @@ export function MunkatKeresok() {
         </div>
       </div>
 
-      {/* ── Registration Modal ── */}
+      {/* ── Registrierungs-Modal ── */}
       {showModal && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-4">
           <div className="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden">
@@ -460,12 +460,12 @@ export function MunkatKeresok() {
             {/* Header */}
             <div className="bg-gradient-to-r from-[#0f1f4a] to-[#1e3a8a] px-6 py-4">
               <div className="flex items-center justify-between mb-3">
-                <h2 className="text-lg font-black text-white">Munkakeresői profil</h2>
+                <h2 className="text-lg font-black text-white">Profil als Arbeitssuchende/r</h2>
                 <button onClick={closeModal} className="text-white/60 hover:text-white p-1 rounded-full hover:bg-white/10 transition-colors">
                   <X className="w-5 h-5" />
                 </button>
               </div>
-              {/* Step indicators */}
+              {/* Schritt-Indikatoren */}
               <div className="flex items-center gap-1">
                 {STEPS.map((label, i) => (
                   <div key={i} className="flex items-center gap-1 flex-1">
@@ -489,18 +489,18 @@ export function MunkatKeresok() {
 
             <form onSubmit={handleNext} className="p-6">
 
-              {/* ── Step 0: Fiók (ki Ön?) ── */}
+              {/* ── Schritt 0: Konto (Wer sind Sie?) ── */}
               {step === 0 && (
                 <div className="space-y-4">
                   <div className="text-center mb-5">
                     <div className="text-3xl mb-2">👤</div>
-                    <h3 className="font-black text-gray-900 text-lg">Regisztráljon vagy lépjen be</h3>
-                    <p className="text-gray-500 text-sm mt-1">Adja meg nevét és lakhelyét</p>
+                    <h3 className="font-black text-gray-900 text-lg">Registrieren oder einloggen</h3>
+                    <p className="text-gray-500 text-sm mt-1">Geben Sie Ihren Namen und Wohnort an</p>
                   </div>
                   <div>
-                    <label className="block text-sm font-bold text-gray-700 mb-1.5">Teljes neve *</label>
+                    <label className="block text-sm font-bold text-gray-700 mb-1.5">Vollständiger Name *</label>
                     <Input
-                      placeholder="pl. Kovács János"
+                      placeholder="z.B. Johann Kovacs"
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
                       className={formErrors.name ? "border-red-400" : ""}
@@ -510,14 +510,14 @@ export function MunkatKeresok() {
                   </div>
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-sm font-bold text-gray-700 mb-1.5">Megye *</label>
+                      <label className="block text-sm font-bold text-gray-700 mb-1.5">Bundesland *</label>
                       <div className="relative">
                         <select
                           value={form.county}
                           onChange={(e) => setForm({ ...form, county: e.target.value })}
                           className={`w-full h-10 pl-3 pr-7 text-sm border rounded-md bg-white appearance-none focus:outline-none focus:ring-2 focus:ring-[#1e3a8a] ${formErrors.county ? "border-red-400" : "border-gray-200"}`}
                         >
-                          <option value="">Válasszon...</option>
+                          <option value="">Bitte wählen...</option>
                           {HUNGARIAN_COUNTIES.map((c) => <option key={c} value={c}>{c}</option>)}
                         </select>
                         <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400 pointer-events-none" />
@@ -525,9 +525,9 @@ export function MunkatKeresok() {
                       {formErrors.county && <p className="text-red-500 text-xs mt-1">{formErrors.county}</p>}
                     </div>
                     <div>
-                      <label className="block text-sm font-bold text-gray-700 mb-1.5">Város *</label>
+                      <label className="block text-sm font-bold text-gray-700 mb-1.5">Stadt *</label>
                       <Input
-                        placeholder="pl. Pécs"
+                        placeholder="z.B. Graz"
                         value={form.city}
                         onChange={(e) => setForm({ ...form, city: e.target.value })}
                         className={formErrors.city ? "border-red-400" : ""}
@@ -538,19 +538,19 @@ export function MunkatKeresok() {
                 </div>
               )}
 
-              {/* ── Step 1: Születési év ── */}
+              {/* ── Schritt 1: Geburtsjahr ── */}
               {step === 1 && (
                 <div className="space-y-4">
                   <div className="text-center mb-5">
                     <div className="text-3xl mb-2">🎂</div>
-                    <h3 className="font-black text-gray-900 text-lg">Születési adatok</h3>
-                    <p className="text-gray-500 text-sm mt-1">A listán csak a születési <strong>év</strong> jelenik meg</p>
+                    <h3 className="font-black text-gray-900 text-lg">Geburtsdaten</h3>
+                    <p className="text-gray-500 text-sm mt-1">In der Liste erscheint nur das Geburts<strong>jahr</strong></p>
                   </div>
                   <div>
-                    <label className="block text-sm font-bold text-gray-700 mb-1.5">Születési év *</label>
+                    <label className="block text-sm font-bold text-gray-700 mb-1.5">Geburtsjahr *</label>
                     <Input
                       type="number"
-                      placeholder="pl. 1985"
+                      placeholder="z.B. 1985"
                       min={1940}
                       max={currentYear - 16}
                       value={form.birthYear}
@@ -560,29 +560,29 @@ export function MunkatKeresok() {
                     />
                     {formErrors.birthYear && <p className="text-red-500 text-xs mt-1">{formErrors.birthYear}</p>}
                     <p className="text-gray-400 text-xs mt-2 text-center">
-                      A hirdetésen az év alapján kiszámolt kor nem jelenik meg — csak a megye, város és leírás látható.
+                      Das aus dem Jahr berechnete Alter wird nicht angezeigt — nur Bundesland, Stadt und Beschreibung sind sichtbar.
                     </p>
                   </div>
                 </div>
               )}
 
-              {/* ── Step 2: Tapasztalat ── */}
+              {/* ── Schritt 2: Erfahrung ── */}
               {step === 2 && (
                 <div className="space-y-4">
                   <div className="text-center mb-5">
                     <div className="text-3xl mb-2">🔨</div>
-                    <h3 className="font-black text-gray-900 text-lg">Mivel foglalkozott eddig?</h3>
-                    <p className="text-gray-500 text-sm mt-1">Ez jelenik meg a hirdetésen</p>
+                    <h3 className="font-black text-gray-900 text-lg">Was haben Sie bisher gemacht?</h3>
+                    <p className="text-gray-500 text-sm mt-1">Das erscheint im Inserat</p>
                   </div>
                   <div>
-                    <label className="block text-sm font-bold text-gray-700 mb-1.5">Szakterület *</label>
+                    <label className="block text-sm font-bold text-gray-700 mb-1.5">Fachgebiet *</label>
                     <div className="relative">
                       <select
                         value={form.specialty}
                         onChange={(e) => setForm({ ...form, specialty: e.target.value })}
                         className={`w-full h-10 pl-3 pr-8 text-sm border rounded-md bg-white appearance-none focus:outline-none focus:ring-2 focus:ring-[#1e3a8a] ${formErrors.specialty ? "border-red-400" : "border-gray-200"}`}
                       >
-                        <option value="">Válasszon szakterületet...</option>
+                        <option value="">Fachgebiet wählen...</option>
                         {SPECIALTIES.map((s) => <option key={s} value={s}>{SPECIALTY_EMOJIS[s]} {s}</option>)}
                       </select>
                       <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
@@ -591,11 +591,11 @@ export function MunkatKeresok() {
                   </div>
                   <div>
                     <label className="block text-sm font-bold text-gray-700 mb-1.5">
-                      Rövid leírás <span className="text-gray-400 font-normal">(min. 20 karakter)</span> *
+                      Kurzbeschreibung <span className="text-gray-400 font-normal">(mind. 20 Zeichen)</span> *
                     </label>
                     <textarea
                       rows={4}
-                      placeholder="pl. 8 éve dolgozom kőművesként Pécs és környékén. Lakásfelújítások, burkolás, vakolás. Azonnali munkakezdés."
+                      placeholder="z.B. Seit 8 Jahren arbeite ich als Maurer in Graz und Umgebung. Wohnungsrenovierungen, Verputzen, Fliesen legen. Sofortiger Arbeitsbeginn möglich."
                       value={form.workHistory}
                       onChange={(e) => setForm({ ...form, workHistory: e.target.value })}
                       autoFocus
@@ -605,19 +605,19 @@ export function MunkatKeresok() {
                       {formErrors.workHistory
                         ? <p className="text-red-500 text-xs">{formErrors.workHistory}</p>
                         : <span />}
-                      <span className="text-xs text-gray-400">{form.workHistory.length} kar.</span>
+                      <span className="text-xs text-gray-400">{form.workHistory.length} Zeichen</span>
                     </div>
                   </div>
                 </div>
               )}
 
-              {/* ── Step 3: Elérhetőség ── */}
+              {/* ── Schritt 3: Kontakt ── */}
               {step === 3 && (
                 <div className="space-y-4">
                   <div className="text-center mb-5">
                     <div className="text-3xl mb-2">📱</div>
-                    <h3 className="font-black text-gray-900 text-lg">Elérhetőség</h3>
-                    <p className="text-gray-500 text-sm mt-1">A hirdetésen nem jelenik meg — csak ha valaki rákattint a "Kapcsolat mutatása" gombra</p>
+                    <h3 className="font-black text-gray-900 text-lg">Kontakt</h3>
+                    <p className="text-gray-500 text-sm mt-1">Erscheint nicht im Inserat — nur wenn jemand auf „Kontakt anzeigen" klickt</p>
                   </div>
                   {formErrors.contact && (
                     <div className="bg-red-50 border border-red-200 rounded-xl p-3 text-red-600 text-sm">
@@ -625,12 +625,12 @@ export function MunkatKeresok() {
                     </div>
                   )}
                   <div>
-                    <label className="block text-sm font-bold text-gray-700 mb-1.5">Telefonszám</label>
+                    <label className="block text-sm font-bold text-gray-700 mb-1.5">Telefonnummer</label>
                     <div className="relative">
                       <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
                       <Input
                         type="tel"
-                        placeholder="+36 30 123 4567"
+                        placeholder="+43 660 123 4567"
                         value={form.phone}
                         onChange={(e) => setForm({ ...form, phone: e.target.value })}
                         className="pl-9"
@@ -640,16 +640,16 @@ export function MunkatKeresok() {
                   </div>
                   <div className="flex items-center gap-3 text-gray-300 text-sm">
                     <div className="flex-1 h-px bg-gray-200" />
-                    <span className="font-semibold text-gray-400 text-xs">VAGY</span>
+                    <span className="font-semibold text-gray-400 text-xs">ODER</span>
                     <div className="flex-1 h-px bg-gray-200" />
                   </div>
                   <div>
-                    <label className="block text-sm font-bold text-gray-700 mb-1.5">Email cím</label>
+                    <label className="block text-sm font-bold text-gray-700 mb-1.5">E-Mail-Adresse</label>
                     <div className="relative">
                       <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
                       <Input
                         type="email"
-                        placeholder="email@pelda.hu"
+                        placeholder="email@beispiel.at"
                         value={form.email}
                         onChange={(e) => setForm({ ...form, email: e.target.value })}
                         className="pl-9"
@@ -658,12 +658,12 @@ export function MunkatKeresok() {
                   </div>
                   <div className="bg-blue-50 border border-blue-100 rounded-xl p-3 flex gap-2 text-xs text-blue-700">
                     <CheckCircle className="w-4 h-4 shrink-0 mt-0.5 text-blue-500" />
-                    <span>Az elérhetőség csak akkor látható, ha valaki rákattint a "Kapcsolat mutatása" gombra.</span>
+                    <span>Der Kontakt ist nur sichtbar, wenn jemand auf „Kontakt anzeigen" klickt.</span>
                   </div>
                 </div>
               )}
 
-              {/* Navigation buttons */}
+              {/* Navigations-Buttons */}
               <div className={`flex gap-3 mt-6 ${step > 0 ? "justify-between" : "justify-end"}`}>
                 {step > 0 && (
                   <button
@@ -671,7 +671,7 @@ export function MunkatKeresok() {
                     onClick={() => { setStep(step - 1); setFormErrors({}); }}
                     className="px-5 py-2.5 border border-gray-200 text-gray-600 hover:bg-gray-50 font-bold text-sm rounded-xl transition-colors"
                   >
-                    ← Vissza
+                    ← Zurück
                   </button>
                 )}
                 <button
@@ -682,12 +682,12 @@ export function MunkatKeresok() {
                   {mutation.isPending ? (
                     <span className="flex items-center gap-2">
                       <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                      Feltöltés...
+                      Wird hochgeladen...
                     </span>
                   ) : step < 3 ? (
-                    <>Tovább <ChevronRight className="w-4 h-4" /></>
+                    <>Weiter <ChevronRight className="w-4 h-4" /></>
                   ) : (
-                    <><Users className="w-4 h-4" /> Profil közzététele</>
+                    <><Users className="w-4 h-4" /> Profil veröffentlichen</>
                   )}
                 </button>
               </div>

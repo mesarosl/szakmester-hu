@@ -109,7 +109,7 @@ export function MesterségekLeirasa() {
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   {group.items.map((cat) => (
-                    <Link key={cat.id} href={`/mesterségek/${cat.id}`}>
+                    <Link key={cat.id} href={`/zanati/${cat.id}`}>
                       <div className="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all p-5 flex gap-4 cursor-pointer group">
                         <div className="w-12 h-12 rounded-xl bg-[#eff6ff] flex items-center justify-center shrink-0">
                           <CategoryIcon label={cat.label} size={22} stroke="#1e3a8a" strokeWidth={1.5} />

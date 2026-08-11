@@ -73,7 +73,7 @@ const PLANS = [
       { text: "Hervorhebung in der Suche", ok: true },
       { text: "Kontakt-Button", ok: true },
       { text: "Prioritäts-Hervorhebung", ok: true },
-      { text: "Unbegrenzte Kategorien", ok: true },
+      { text: "Firmenlogo im Profil", ok: true },
       { text: "Sofortige Jobbörse-Push", ok: true },
       { text: "20 Referenzfotos", ok: true },
       { text: "TOP #1 Position", ok: true },
@@ -134,8 +134,8 @@ export function PricingTable() {
               {/* Features */}
               <div className="bg-white flex-1 px-6 py-5">
                 <ul className="space-y-2.5">
-                  {plan.features.map((f) => (
-                    <li key={f.text} className="flex items-center gap-2.5 text-sm">
+                  {plan.features.map((f, i) => (
+                    <li key={`${plan.id}-${i}`} className="flex items-center gap-2.5 text-sm">
                       {f.ok ? (
                         <CheckCircle className="w-4 h-4 shrink-0" style={{ color: plan.color }} />
                       ) : (

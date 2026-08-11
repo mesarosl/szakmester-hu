@@ -6,24 +6,24 @@ import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 
 const FORMATS = [
-  { name: "Leaderboard Banner", size: "728 × 90 px", placement: "Oldalak teteje és alja", icon: Monitor, w: 728, h: 90, ratio: 8.08 },
-  { name: "Medium Rectangle", size: "300 × 250 px", placement: "Oldalsáv, tartalom közt", icon: Monitor, w: 300, h: 250, ratio: 1.2 },
-  { name: "Half Page", size: "300 × 600 px", placement: "Jobb oldalsáv", icon: Monitor, w: 300, h: 600, ratio: 0.5 },
-  { name: "Billboard", size: "970 × 250 px", placement: "Főoldal prémium pozíció", icon: Monitor, w: 970, h: 250, ratio: 3.88 },
-  { name: "Mobil Banner", size: "320 × 50 px", placement: "Mobil oldalsáv", icon: Smartphone, w: 320, h: 50, ratio: 6.4 },
-  { name: "Mobil Interstitial", size: "320 × 480 px", placement: "Mobil teljes képernyő", icon: Smartphone, w: 320, h: 480, ratio: 0.67 },
-  { name: "Pop-up / Overlay", size: "400 × 300 px", placement: "Lebegő sétáló hirdetés", icon: Eye, w: 400, h: 300, ratio: 1.33 },
-  { name: "Email Banner", size: "600 × 200 px", placement: "Hírlevél fejléc", icon: Mail, w: 600, h: 200, ratio: 3 },
+  { name: "Leaderboard Banner", size: "728 × 90 px", placement: "Seitenanfang und -ende", icon: Monitor, w: 728, h: 90, ratio: 8.08 },
+  { name: "Medium Rectangle", size: "300 × 250 px", placement: "Seitenleiste, zwischen Inhalten", icon: Monitor, w: 300, h: 250, ratio: 1.2 },
+  { name: "Half Page", size: "300 × 600 px", placement: "Rechte Seitenleiste", icon: Monitor, w: 300, h: 600, ratio: 0.5 },
+  { name: "Billboard", size: "970 × 250 px", placement: "Startseite Premium-Position", icon: Monitor, w: 970, h: 250, ratio: 3.88 },
+  { name: "Mobil Banner", size: "320 × 50 px", placement: "Mobile Seitenleiste", icon: Smartphone, w: 320, h: 50, ratio: 6.4 },
+  { name: "Mobil Interstitial", size: "320 × 480 px", placement: "Mobile Vollbild-Anzeige", icon: Smartphone, w: 320, h: 480, ratio: 0.67 },
+  { name: "Pop-up / Overlay", size: "400 × 300 px", placement: "Schwebende Overlay-Anzeige", icon: Eye, w: 400, h: 300, ratio: 1.33 },
+  { name: "E-Mail Banner", size: "600 × 200 px", placement: "Newsletter-Kopfzeile", icon: Mail, w: 600, h: 200, ratio: 3 },
 ];
 
 const PACKAGES = [
   {
     name: "Starter",
     emoji: "🌱",
-    impressions: "10 000",
-    ctr: "0.8%",
-    price: "9 900",
-    features: ["1 banner pozíció", "Leaderboard + Rectangle", "Havi statisztika", "E-mail support"],
+    impressions: "10.000",
+    ctr: "0,8 %",
+    price: "99",
+    features: ["1 Banner-Position", "Leaderboard + Rectangle", "Monatliche Statistik", "E-Mail-Support"],
     color: "#64748b",
     bg: "from-slate-50 to-gray-50",
     ring: "#e2e8f0",
@@ -31,10 +31,10 @@ const PACKAGES = [
   {
     name: "Business",
     emoji: "⭐",
-    impressions: "50 000",
-    ctr: "1.2%",
-    price: "34 900",
-    features: ["3 banner pozíció", "Minden formátum", "Heti statisztika", "Telefonos support", "Kreatív tanácsadás"],
+    impressions: "50.000",
+    ctr: "1,2 %",
+    price: "349",
+    features: ["3 Banner-Positionen", "Alle Formate", "Wöchentliche Statistik", "Telefon-Support", "Kreativberatung"],
     color: "#1e3a8a",
     bg: "from-blue-50 to-indigo-50",
     ring: "#bfdbfe",
@@ -43,10 +43,10 @@ const PACKAGES = [
   {
     name: "Enterprise",
     emoji: "👑",
-    impressions: "200 000",
-    ctr: "1.8%",
-    price: "99 900",
-    features: ["Korlátlan pozíció", "Minden formátum", "Valós idejű riport", "Dedikált account", "Kreatív kivitelezés", "Pop-up hirdetés"],
+    impressions: "200.000",
+    ctr: "1,8 %",
+    price: "999",
+    features: ["Unbegrenzte Positionen", "Alle Formate", "Echtzeit-Report", "Dedizierter Account", "Kreativ-Umsetzung", "Pop-up-Anzeige"],
     color: "#f97316",
     bg: "from-orange-50 to-amber-50",
     ring: "#fed7aa",
@@ -54,19 +54,19 @@ const PACKAGES = [
 ];
 
 const POSITIONS = [
-  { name: "Főoldal hero", visits: "50 000/nap", cpm: "1 200 Ft", hot: true },
-  { name: "Főoldal közép", visits: "50 000/nap", cpm: "800 Ft", hot: false },
-  { name: "Szakmakereső oldalsáv", visits: "12 000/nap", cpm: "600 Ft", hot: false },
-  { name: "Munkabörze oldalsáv", visits: "8 000/nap", cpm: "500 Ft", hot: false },
-  { name: "Tippek & Trükkök", visits: "5 000/nap", cpm: "400 Ft", hot: false },
-  { name: "Lebegő pop-up", visits: "50 000/nap", cpm: "1 500 Ft", hot: true },
+  { name: "Startseite Hero", visits: "50.000/Tag", cpm: "12,00 €", hot: true },
+  { name: "Startseite Mitte", visits: "50.000/Tag", cpm: "8,00 €", hot: false },
+  { name: "Berufssuche Seitenleiste", visits: "12.000/Tag", cpm: "6,00 €", hot: false },
+  { name: "Jobbörse Seitenleiste", visits: "8.000/Tag", cpm: "5,00 €", hot: false },
+  { name: "Tipps & Tricks", visits: "5.000/Tag", cpm: "4,00 €", hot: false },
+  { name: "Schwebender Pop-up", visits: "50.000/Tag", cpm: "15,00 €", hot: true },
 ];
 
 export function Reklamanyagok() {
   useSeo({
-    title: "Reklámanyagok & Hirdetési felületek – Hirdessen a Szakmester.hu-n",
-    description: "Hirdessen Magyarország vezető szakember-kereső portálján! Leaderboard, billboard, sidebar hirdetési felületek. Napi 50.000+ látogató. Logós munkaruha és promóciós termékek.",
-    keywords: "hirdetési felület, banner hirdetés, szakmester reklám, online hirdetés, munkaruha, logós póló, promóciós termék",
+    title: "Werbematerialien & Werbeflächen – Werben Sie auf Fachmeister.eu",
+    description: "Werben Sie auf Österreichs führendem Fachkräfte-Portal! Leaderboard, Billboard, Sidebar-Werbeflächen. Täglich 50.000+ Besucher. Firmenkleidung und Werbeartikel.",
+    keywords: "Werbefläche, Banner-Werbung, Fachmeister Werbung, Online-Werbung, Arbeitskleidung, Firmenpolo, Werbeartikel",
     canonical: "/reklamanyagok",
   });
   const siteConfig = useSiteConfig();
@@ -76,7 +76,7 @@ export function Reklamanyagok() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setSent(true);
-    toast.success("Ajánlatkérés elküldve! 24 órán belül visszahívjuk.");
+    toast.success("Angebotsanfrage gesendet! Wir rufen Sie innerhalb von 24 Stunden zurück.");
   };
 
   return (
@@ -92,21 +92,21 @@ export function Reklamanyagok() {
           <div className="text-center mb-8">
             <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 mb-3">
               <BarChart3 className="w-4 h-4 text-[#fbbf24]" />
-              <span className="text-[#fbbf24] text-xs font-black uppercase tracking-widest">Hirdetőknek</span>
+              <span className="text-[#fbbf24] text-xs font-black uppercase tracking-widest">Für Werbetreibende</span>
             </div>
-            <h1 className="text-4xl md:text-5xl font-black text-white mb-3">Reklámanyagok</h1>
+            <h1 className="text-4xl md:text-5xl font-black text-white mb-3">Werbematerialien</h1>
             <p className="text-blue-200 text-base max-w-2xl mx-auto">
-              Érje el Magyarország legaktívabb szakember-kereső közönségét. Napi 50 000+ látogató, magas célzottsággal.
+              Erreichen Sie Österreichs aktivstes Fachkräfte-Publikum. Täglich 50.000+ Besucher mit hoher Zielgenauigkeit.
             </p>
           </div>
 
           {/* Stats */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto">
             {[
-              { icon: <BarChart3 className="w-5 h-5" />, val: "50 000+", label: "napi látogató" },
-              { icon: <Eye className="w-5 h-5" />, val: "1.4%", label: "átlag CTR" },
-              { icon: <Monitor className="w-5 h-5" />, val: "8 db", label: "banner pozíció" },
-              { icon: <CheckCircle className="w-5 h-5" />, val: "98%", label: "ügyfél elégedettség" },
+              { icon: <BarChart3 className="w-5 h-5" />, val: "50.000+", label: "Besucher täglich" },
+              { icon: <Eye className="w-5 h-5" />, val: "1,4 %", label: "Ø CTR" },
+              { icon: <Monitor className="w-5 h-5" />, val: "8", label: "Banner-Positionen" },
+              { icon: <CheckCircle className="w-5 h-5" />, val: "98 %", label: "Kundenzufriedenheit" },
             ].map((s) => (
               <div key={s.label} className="bg-white/10 border border-white/20 rounded-2xl p-4 text-center">
                 <div className="flex justify-center mb-1 text-[#fbbf24]">{s.icon}</div>
@@ -122,8 +122,8 @@ export function Reklamanyagok() {
 
         {/* ── Banner formats with visual preview ── */}
         <div>
-          <h2 className="text-2xl font-black text-[#0f1f4a] mb-2">Elfogadott formátumok</h2>
-          <p className="text-gray-500 text-sm mb-6">Kattintson egy formátumra a méretarányos előnézet megtekintéséhez</p>
+          <h2 className="text-2xl font-black text-[#0f1f4a] mb-2">Akzeptierte Formate</h2>
+          <p className="text-gray-500 text-sm mb-6">Klicken Sie auf ein Format, um eine maßstabsgetreue Vorschau zu sehen</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {FORMATS.map((fmt) => {
               const Icon = fmt.icon;
@@ -152,8 +152,8 @@ export function Reklamanyagok() {
 
         {/* ── Available positions ── */}
         <div>
-          <h2 className="text-2xl font-black text-[#0f1f4a] mb-2">Szabad hirdetési pozíciók</h2>
-          <p className="text-gray-500 text-sm mb-6">Árak CPM alapon (1 000 megjelenítés)</p>
+          <h2 className="text-2xl font-black text-[#0f1f4a] mb-2">Verfügbare Werbepositionen</h2>
+          <p className="text-gray-500 text-sm mb-6">Preise auf CPM-Basis (1.000 Einblendungen)</p>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {POSITIONS.map((pos) => (
               <div
@@ -162,17 +162,17 @@ export function Reklamanyagok() {
               >
                 {pos.hot && (
                   <div className="absolute -top-3 left-4 bg-[#f97316] text-white text-[10px] font-black px-3 py-0.5 rounded-full uppercase">
-                    🔥 Legnépszerűbb
+                    🔥 Beliebteste
                   </div>
                 )}
                 <h3 className="font-black text-gray-900 mb-2">{pos.name}</h3>
                 <div className="space-y-1.5 text-sm">
                   <div className="flex justify-between">
-                    <span className="text-gray-500">Látogatók</span>
+                    <span className="text-gray-500">Besucher</span>
                     <span className="font-bold text-[#1e3a8a]">{pos.visits}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-500">CPM ár</span>
+                    <span className="text-gray-500">CPM-Preis</span>
                     <span className="font-black text-[#f97316]">{pos.cpm}</span>
                   </div>
                 </div>
@@ -183,8 +183,8 @@ export function Reklamanyagok() {
 
         {/* ── Pricing packages ── */}
         <div>
-          <h2 className="text-2xl font-black text-[#0f1f4a] mb-2">Hirdetési csomagok</h2>
-          <p className="text-gray-500 text-sm mb-6">Minden csomag tartalmaz kreatív tanácsadást és havi riportot!</p>
+          <h2 className="text-2xl font-black text-[#0f1f4a] mb-2">Werbepakete</h2>
+          <p className="text-gray-500 text-sm mb-6">Jedes Paket enthält Kreativberatung und monatlichen Report!</p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {PACKAGES.map((pkg) => (
               <div
@@ -196,7 +196,7 @@ export function Reklamanyagok() {
               >
                 {pkg.highlighted && (
                   <div className="bg-[#1e3a8a] text-white text-center text-[11px] font-black py-1.5 uppercase tracking-widest">
-                    ⭐ Legnépszerűbb
+                    ⭐ Beliebteste
                   </div>
                 )}
                 <div
@@ -206,9 +206,9 @@ export function Reklamanyagok() {
                   <h3 className="text-xl font-black mb-0.5" style={{ color: pkg.color }}>{pkg.name}</h3>
                   <div className="flex items-end gap-1 mt-2">
                     <span className="text-3xl font-black text-gray-900">{pkg.price}</span>
-                    <span className="text-gray-500 text-sm mb-1">Ft/hó</span>
+                    <span className="text-gray-500 text-sm mb-1">€/Monat</span>
                   </div>
-                  <div className="text-sm font-bold text-gray-600 mt-1">{pkg.impressions} megjelenítés</div>
+                  <div className="text-sm font-bold text-gray-600 mt-1">{pkg.impressions} Einblendungen</div>
                 </div>
                 <div className="bg-white flex-1 px-6 py-5">
                   <ul className="space-y-2.5 mb-5">
@@ -224,7 +224,7 @@ export function Reklamanyagok() {
                     className="w-full py-3 rounded-xl font-black text-sm transition-all text-white hover:brightness-110"
                     style={{ background: pkg.color }}
                   >
-                    Ajánlatot kérek →
+                    Angebot anfordern →
                   </button>
                 </div>
               </div>
@@ -236,48 +236,48 @@ export function Reklamanyagok() {
         <div>
           <div className="flex items-center gap-3 mb-2">
             <Shirt className="w-6 h-6 text-[#f97316]" />
-            <h2 className="text-2xl font-black text-[#0f1f4a]">Logós munkaruha & promóciós termékek</h2>
+            <h2 className="text-2xl font-black text-[#0f1f4a]">Firmenkleidung & Werbeartikel</h2>
           </div>
           <p className="text-gray-500 text-sm mb-6">
-            Szakmester.hu logóval ellátott vagy saját céges brandingű munkaruha és reklámtermék — megbízható partnereinken keresztül, kedvező nagykereskedelmi áron.
+            Arbeitskleidung und Werbeartikel mit Fachmeister.eu-Logo oder eigenem Firmenbranding — über unsere zuverlässigen Partner zu günstigen Großhandelspreisen.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
               {
                 icon: Shirt,
-                name: "Galléros póló (Polo)",
-                desc: "100% pamut vagy piqué anyag, hímzett vagy szitanyomott logóval. Minimálrendelés: 10 db. Elérhető: fehér, navy, fekete, szürke — céges színek egyedi mixelése 50 db felett.",
-                price: "3 900 Ft/db",
-                from: "10 db-tól",
-                badge: "Legnépszerűbb",
+                name: "Poloshirt",
+                desc: "100 % Baumwolle oder Piqué-Stoff, mit besticktem oder bedrucktem Logo. Mindestbestellung: 10 Stück. Verfügbar in Weiß, Navy, Schwarz, Grau — individuelle Firmenfarben ab 50 Stück.",
+                price: "ab 29,90 €/Stk.",
+                from: "ab 10 Stück",
+                badge: "Beliebteste",
                 badgeColor: "#f97316",
               },
               {
                 icon: Package,
-                name: "Softshell kabát",
-                desc: "Kültéri munkákhoz ideális 3-rétegű softshell dzseki, mellkas- és vállelőnyomással. Vízlepergető bevonat, zipzáros belső zseb. Neve és telefonszáma is felkerülhet.",
-                price: "8 900 Ft/db",
-                from: "5 db-tól",
+                name: "Softshell-Jacke",
+                desc: "Ideal für Außenarbeiten: 3-lagige Softshell-Jacke mit Brust- und Schulterdruck. Wasserabweisende Beschichtung, Reißverschluss-Innentasche. Name und Telefonnummer möglich.",
+                price: "ab 69,90 €/Stk.",
+                from: "ab 5 Stück",
                 badge: null,
                 badgeColor: "#1e3a8a",
               },
               {
                 icon: Tag,
-                name: "Önragasztó matrica",
-                desc: "UV-álló kültéri matrica cégnévvel, telefonszámmal és QR-kóddal, amely egyenesen a Szakmester.hu profiljára mutat. Furgonra, szerszámosládára vagy bejárati ajtóra.",
-                price: "290 Ft/db",
-                from: "50 db-tól",
+                name: "Selbstklebende Aufkleber",
+                desc: "UV-beständige Außenaufkleber mit Firmenname, Telefonnummer und QR-Code, der direkt zum Fachmeister.eu-Profil führt. Für Transporter, Werkzeugkiste oder Eingangstür.",
+                price: "ab 2,90 €/Stk.",
+                from: "ab 50 Stück",
                 badge: null,
                 badgeColor: "#059669",
               },
               {
                 icon: Palette,
-                name: "Szóróanyag csomag",
-                desc: "Névjegykártya + A5 szórólap + tollak kombinált csomagja. Mindhárom darab egységes arculattal, Szakmester.hu QR-kóddal. Gyors átfutás: 5–7 munkanap.",
-                price: "12 900 Ft",
-                from: "1 csomag / 100 db",
-                badge: "Akció",
+                name: "Streuartikel-Paket",
+                desc: "Kombinationspaket aus Visitenkarte + A5-Flyer + Kugelschreiber. Alle drei im einheitlichen Design mit Fachmeister.eu-QR-Code. Schnelle Lieferzeit: 5–7 Werktage.",
+                price: "ab 129,00 €",
+                from: "1 Paket / 100 Stück",
+                badge: "Aktion",
                 badgeColor: "#7c3aed",
               },
             ].map((item) => {
@@ -312,7 +312,7 @@ export function Reklamanyagok() {
                       className="text-xs font-black px-3 py-1.5 rounded-lg text-white transition-all hover:brightness-110"
                       style={{ background: item.badgeColor }}
                     >
-                      Ajánlatot kérek
+                      Angebot anfordern
                     </button>
                   </div>
                 </div>
@@ -324,7 +324,7 @@ export function Reklamanyagok() {
           <div className="mt-4 flex items-start gap-2 bg-blue-50 border border-blue-100 rounded-xl px-4 py-3 text-sm text-[#1e3a8a]">
             <CheckCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#1e3a8a]" />
             <span>
-              <strong>Saját arculattal is rendelhető!</strong> Ha már van logója és céges brandingje, küldje el e-mailben — partnerünk 48 órán belül egyedi árajánlatot küld.
+              <strong>Auch mit eigenem Branding bestellbar!</strong> Wenn Sie bereits ein Logo und ein Firmendesign haben, senden Sie es per E-Mail — unser Partner erstellt Ihnen innerhalb von 48 Stunden ein individuelles Angebot.
             </span>
           </div>
         </div>
@@ -333,40 +333,40 @@ export function Reklamanyagok() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6" id="contact-form">
           {/* Contact form */}
           <div className="bg-white rounded-3xl border p-7 shadow-sm">
-            <h3 className="text-xl font-black text-[#0f1f4a] mb-1">Ajánlatot kérek</h3>
-            <p className="text-gray-500 text-sm mb-5">Töltse ki az adatokat — 24 órán belül visszahívjuk!</p>
+            <h3 className="text-xl font-black text-[#0f1f4a] mb-1">Angebot anfordern</h3>
+            <p className="text-gray-500 text-sm mb-5">Füllen Sie das Formular aus — wir rufen Sie innerhalb von 24 Stunden zurück!</p>
             {sent ? (
               <div className="text-center py-8">
                 <div className="text-5xl mb-3">✅</div>
-                <h4 className="font-black text-green-700 text-lg">Ajánlatkérés elküldve!</h4>
-                <p className="text-gray-500 text-sm mt-1">24 órán belül visszahívjuk.</p>
+                <h4 className="font-black text-green-700 text-lg">Angebotsanfrage gesendet!</h4>
+                <p className="text-gray-500 text-sm mt-1">Wir rufen Sie innerhalb von 24 Stunden zurück.</p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-3">
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="text-xs font-bold text-gray-700 mb-1 block">Neve</label>
-                    <Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Kovács Péter" required />
+                    <label className="text-xs font-bold text-gray-700 mb-1 block">Ihr Name</label>
+                    <Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Max Mustermann" required />
                   </div>
                   <div>
-                    <label className="text-xs font-bold text-gray-700 mb-1 block">Cég neve</label>
-                    <Input value={form.company} onChange={(e) => setForm({ ...form, company: e.target.value })} placeholder="Péter Kft." />
+                    <label className="text-xs font-bold text-gray-700 mb-1 block">Firmenname</label>
+                    <Input value={form.company} onChange={(e) => setForm({ ...form, company: e.target.value })} placeholder="Musterfirma GmbH" />
                   </div>
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-gray-700 mb-1 block">Telefonszám <span className="text-red-400">*</span></label>
-                  <Input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder="+36 30 123 4567" required />
+                  <label className="text-xs font-bold text-gray-700 mb-1 block">Telefonnummer <span className="text-red-400">*</span></label>
+                  <Input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder="+43 650 123 4567" required />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-gray-700 mb-1 block">E-mail</label>
-                  <Input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="pelda@ceg.hu" />
+                  <label className="text-xs font-bold text-gray-700 mb-1 block">E-Mail</label>
+                  <Input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="anfrage@firma.at" />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-gray-700 mb-1 block">Üzenet / Csomag érdeklődés</label>
+                  <label className="text-xs font-bold text-gray-700 mb-1 block">Nachricht / Paket-Interesse</label>
                   <textarea
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
-                    placeholder="Pl. Business csomag, főoldal banner érdekel..."
+                    placeholder="z. B. Business-Paket, Startseiten-Banner interessiert mich..."
                     className="flex w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring min-h-[80px]"
                   />
                 </div>
@@ -374,7 +374,7 @@ export function Reklamanyagok() {
                   type="submit"
                   className="w-full py-3 bg-[#f97316] hover:bg-[#ea6c0a] text-white font-black rounded-xl transition-all flex items-center justify-center gap-2"
                 >
-                  <Send className="w-4 h-4" /> Ajánlatot kérek
+                  <Send className="w-4 h-4" /> Angebot anfordern
                 </button>
               </form>
             )}
@@ -387,19 +387,19 @@ export function Reklamanyagok() {
               style={{ background: "linear-gradient(135deg,#0f1f4a,#1e3a8a)" }}
             >
               <div className="text-4xl mb-4">📄</div>
-              <h3 className="text-xl font-black mb-2">Töltse le a Médiakártyát!</h3>
+              <h3 className="text-xl font-black mb-2">Mediadaten herunterladen!</h3>
               <p className="text-blue-200 text-sm leading-relaxed mb-5">
-                Részletes hirdetési specifikációk, targeting lehetőségek, teljes árjegyzék és kreatív irányelvek egy helyen. PDF formátumban.
+                Detaillierte Werbespezifikationen, Targeting-Möglichkeiten, vollständige Preisliste und kreative Richtlinien an einem Ort. Im PDF-Format.
               </p>
               <button className="flex items-center gap-2 bg-[#f97316] hover:bg-[#ea6c0a] text-white font-black px-6 py-3 rounded-xl transition-all">
-                <Download className="w-4 h-4" /> Médiakártya letöltése (PDF)
+                <Download className="w-4 h-4" /> Mediadaten herunterladen (PDF)
               </button>
             </div>
             <div className="bg-white rounded-2xl border p-5 shadow-sm">
-              <h4 className="font-black text-[#0f1f4a] mb-3 text-sm">Közvetlen kapcsolat</h4>
+              <h4 className="font-black text-[#0f1f4a] mb-3 text-sm">Direkter Kontakt</h4>
               {[
                 { icon: <Phone className="w-4 h-4" />, label: "Telefon", val: siteConfig.phone },
-                { icon: <Mail className="w-4 h-4" />, label: "E-mail (hirdetés)", val: siteConfig.insuranceEmail },
+                { icon: <Mail className="w-4 h-4" />, label: "E-Mail (Werbung)", val: siteConfig.insuranceEmail },
               ].map((c) => (
                 <div key={c.label} className="flex items-center gap-3 py-2 border-b last:border-b-0">
                   <div className="w-8 h-8 rounded-lg bg-[#f97316]/10 text-[#f97316] flex items-center justify-center">{c.icon}</div>

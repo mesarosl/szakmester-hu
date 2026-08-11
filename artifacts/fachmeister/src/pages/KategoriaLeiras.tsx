@@ -33,8 +33,8 @@ export function KategoriaLeiras() {
   const catGroup = CATEGORY_GROUPS.find((g) => g.items.some((i) => i.id === slug));
 
   useSeo({
-    title: page?.metaTitle || `${catItem?.label ?? slug} – szakmester.hu`,
-    description: page?.metaDescription || page?.shortDescription || `${catItem?.label ?? slug} szakemberek Magyarországon.`,
+    title: page?.metaTitle || `${catItem?.label ?? slug} – fachmeister.eu`,
+    description: page?.metaDescription || page?.shortDescription || `${catItem?.label ?? slug} Fachleute in Deutschland.`,
     keywords: page?.keywords || catItem?.label || slug,
   });
 
@@ -64,9 +64,9 @@ export function KategoriaLeiras() {
       {/* Breadcrumb */}
       <div className="bg-white border-b border-gray-100 px-4 py-3">
         <div className="max-w-4xl mx-auto flex items-center gap-2 text-sm text-gray-500">
-          <Link href="/" className="hover:text-[#1e3a8a] transition-colors">Főoldal</Link>
+          <Link href="/" className="hover:text-[#1e3a8a] transition-colors">Startseite</Link>
           <span>/</span>
-          <Link href="/mesterségek" className="hover:text-[#1e3a8a] transition-colors">Mesterségek leírása</Link>
+          <Link href="/berufe" className="hover:text-[#1e3a8a] transition-colors">Berufsbeschreibungen</Link>
           <span>/</span>
           <span className="text-gray-700 font-semibold">{catItem?.label ?? slug}</span>
         </div>
@@ -82,16 +82,16 @@ export function KategoriaLeiras() {
             <CategoryIcon label={catItem?.label ?? slug} size={36} stroke="#1e3a8a" strokeWidth={1.5} />
           </div>
           <h1 className="text-2xl font-black text-[#0f1f4a] mb-3">{catItem?.label ?? slug}</h1>
-          <p className="text-gray-500 mb-6">Ennek a kategóriának még nincs részletes leírása, de hamarosan elkészítjük.</p>
-          <Link href="/szakmesterek">
+          <p className="text-gray-500 mb-6">Für diese Kategorie ist noch keine ausführliche Beschreibung vorhanden – wir arbeiten daran.</p>
+          <Link href="/fachleute">
             <button className="bg-[#f97316] hover:bg-[#ea6c0a] text-white font-bold px-6 py-3 rounded-xl transition-colors">
-              Keresés {catItem?.label ?? slug} szakemberekre
+              Fachleute suchen: {catItem?.label ?? slug}
             </button>
           </Link>
           <div className="mt-4">
-            <Link href="/mesterségek" className="text-[#1e3a8a] text-sm hover:underline flex items-center gap-1 justify-center">
+            <Link href="/berufe" className="text-[#1e3a8a] text-sm hover:underline flex items-center gap-1 justify-center">
               <ArrowLeft className="w-4 h-4" />
-              Vissza a mesterségek listájára
+              Zurück zur Berufsliste
             </Link>
           </div>
         </div>
@@ -100,9 +100,9 @@ export function KategoriaLeiras() {
           {/* Hero */}
           <div className="bg-[#0f1f4a] text-white py-12 px-4">
             <div className="max-w-4xl mx-auto">
-              <Link href="/mesterségek" className="inline-flex items-center gap-1 text-white/60 hover:text-white transition-colors text-sm mb-4">
+              <Link href="/berufe" className="inline-flex items-center gap-1 text-white/60 hover:text-white transition-colors text-sm mb-4">
                 <ArrowLeft className="w-4 h-4" />
-                Mesterségek leírása
+                Berufsbeschreibungen
               </Link>
               <div className="flex items-center gap-5">
                 <div className="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center shrink-0">
@@ -121,7 +121,7 @@ export function KategoriaLeiras() {
               {page.avgPrice && (
                 <div className="mt-4 inline-flex items-center gap-2 bg-white/10 px-4 py-2 rounded-xl text-sm font-semibold">
                   <Tag className="w-4 h-4 text-[#fbbf24]" />
-                  <span className="text-white/80">Átlagos díj:</span>
+                  <span className="text-white/80">Durchschnittlicher Preis:</span>
                   <span className="text-[#fbbf24]">{page.avgPrice}</span>
                 </div>
               )}
@@ -136,7 +136,7 @@ export function KategoriaLeiras() {
                   <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-7">
                     <h2 className="text-xl font-black text-[#0f1f4a] mb-4 flex items-center gap-2">
                       <Wrench className="w-5 h-5 text-[#f97316]" />
-                      Részletes leírás
+                      Ausführliche Beschreibung
                     </h2>
                     <div className="text-gray-700 leading-relaxed whitespace-pre-line">
                       {page.description}
@@ -146,7 +146,7 @@ export function KategoriaLeiras() {
 
                 {services.length > 0 && (
                   <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-7">
-                    <h2 className="text-xl font-black text-[#0f1f4a] mb-4">Elvégzett munkák</h2>
+                    <h2 className="text-xl font-black text-[#0f1f4a] mb-4">Angebotene Leistungen</h2>
                     <ul className="space-y-2">
                       {services.map((s, i) => (
                         <li key={i} className="flex items-start gap-3 text-gray-700">
@@ -160,7 +160,7 @@ export function KategoriaLeiras() {
 
                 {keywords.length > 0 && (
                   <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-7">
-                    <h2 className="text-base font-bold text-gray-500 mb-3">Kapcsolódó kifejezések</h2>
+                    <h2 className="text-base font-bold text-gray-500 mb-3">Verwandte Begriffe</h2>
                     <div className="flex flex-wrap gap-2">
                       {keywords.map((k, i) => (
                         <span key={i} className="px-3 py-1 bg-[#eff6ff] text-[#1e3a8a] text-sm rounded-full font-medium border border-[#bfdbfe]">
@@ -175,33 +175,33 @@ export function KategoriaLeiras() {
               {/* Sidebar */}
               <div className="space-y-4">
                 <div className="bg-[#0f1f4a] text-white rounded-2xl p-6">
-                  <h3 className="font-black text-lg mb-2">Keressen {page.name} szakembert!</h3>
-                  <p className="text-white/70 text-sm mb-4">Helyi mesterek az Ön közelében, akik elvégzik a munkát.</p>
-                  <Link href={`/szakmesterek?category=${encodeURIComponent(page.name)}`}>
+                  <h3 className="font-black text-lg mb-2">{page.name} Fachmann finden!</h3>
+                  <p className="text-white/70 text-sm mb-4">Lokale Fachleute in Ihrer Nähe, die die Arbeit erledigen.</p>
+                  <Link href={`/fachleute?category=${encodeURIComponent(page.name)}`}>
                     <button className="w-full bg-[#f97316] hover:bg-[#ea6c0a] text-white font-bold py-3 rounded-xl transition-colors flex items-center justify-center gap-2">
                       <Search className="w-4 h-4" />
-                      Mesterek keresése
+                      Fachleute suchen
                     </button>
                   </Link>
                 </div>
 
                 <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
-                  <h3 className="font-bold text-[#0f1f4a] text-sm mb-3">Más mesterségek</h3>
+                  <h3 className="font-bold text-[#0f1f4a] text-sm mb-3">Andere Berufe</h3>
                   <div className="space-y-2">
                     {CATEGORY_GROUPS.flatMap((g) => g.items)
                       .filter((i) => i.id !== slug)
                       .slice(0, 6)
                       .map((i) => (
-                        <Link key={i.id} href={`/mesterségek/${i.id}`}>
+                        <Link key={i.id} href={`/berufe/${i.id}`}>
                           <div className="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer group">
                             <CategoryIcon label={i.label} size={14} stroke="#6b7280" strokeWidth={1.5} />
                             <span className="text-sm text-gray-600 group-hover:text-[#1e3a8a] transition-colors">{i.label}</span>
                           </div>
                         </Link>
                       ))}
-                    <Link href="/mesterségek">
+                    <Link href="/berufe">
                       <div className="text-center text-xs text-[#1e3a8a] hover:underline cursor-pointer mt-2 font-semibold">
-                        Összes mesterség →
+                        Alle Berufe →
                       </div>
                     </Link>
                   </div>

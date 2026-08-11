@@ -10,87 +10,87 @@ const TYPES = [
     key: "mester" as UserType,
     emoji: "🔨",
     icon: Hammer,
-    title: "Szakember vagyok",
+    title: "Ich bin Handwerker",
     color: "border-[#f97316]",
     accentBg: "bg-[#f97316]/10",
     accentText: "text-[#f97316]",
     accentBtn: "bg-[#f97316] hover:bg-[#ea6c0a]",
     borderBtn: "border-[#f97316] text-[#f97316]",
     registerHref: "/regisztracio/mester",
-    registerLabel: "Mester regisztráció",
-    who: "Neked szól, ha…",
+    registerLabel: "Als Handwerker registrieren",
+    who: "Für Sie geeignet, wenn…",
     whoItems: [
-      "Villanyszerelő, kőműves, festő, burkoló vagy más szakiparos vagy",
-      "Saját vállalkozásod van vagy egyéni vállalkozóként dolgozol",
-      "Több munkát, több megrendelőt szeretnél találni",
-      "Szeretnéd, hogy a környékbeli emberek megtaláljanak téged",
+      "Sie Elektriker, Maurer, Maler, Fliesenleger oder ein anderer Handwerker sind",
+      "Sie ein eigenes Unternehmen haben oder als Selbstständiger arbeiten",
+      "Sie mehr Aufträge und mehr Kunden finden möchten",
+      "Sie möchten, dass Menschen in Ihrer Nähe Sie finden",
     ],
-    notWho: "NEM neked szól, ha csak munkát keresel alkalmazottként — arra van a Munkakereső opció.",
+    notWho: "NICHT für Sie, wenn Sie nur eine Anstellung suchen – dafür gibt es die Option Jobsuche.",
     howItWorks: [
-      { icon: "📝", text: "Regisztrálsz: megadod az adataidat, adószámodat, bankszámládat (ez szükséges a számlázáshoz)" },
-      { icon: "✅", text: "Mi ellenőrizzük és jóváhagyjuk a profilodat (általában 24 órán belül)" },
-      { icon: "🌍", text: "Megjelensz a Szakmester Kereső oldalon — az emberek rád találnak" },
-      { icon: "💰", text: "Ingyenes alap profil, prémium kiemelés havonta 4.900 Ft-tól" },
+      { icon: "📝", text: "Sie registrieren sich: geben Sie Ihre Daten, Steuernummer und Bankverbindung an (wird für die Rechnungsstellung benötigt)" },
+      { icon: "✅", text: "Wir prüfen und genehmigen Ihr Profil (in der Regel innerhalb von 24 Stunden)" },
+      { icon: "🌍", text: "Sie erscheinen in der Handwerker-Suche – Kunden finden Sie" },
+      { icon: "💰", text: "Kostenloses Basisprofil, Premium-Hervorhebung ab 14,90 €/Monat" },
     ],
   },
   {
     key: "munkas" as UserType,
     emoji: "🔍",
     icon: Search,
-    title: "Munkát keresek",
+    title: "Ich suche einen Job",
     color: "border-[#1e3a8a]",
     accentBg: "bg-[#1e3a8a]/10",
     accentText: "text-[#1e3a8a]",
     accentBtn: "bg-[#1e3a8a] hover:bg-[#1e40af]",
     borderBtn: "border-[#1e3a8a] text-[#1e3a8a]",
     registerHref: "/regisztracio/munkas",
-    registerLabel: "Munkakereső regisztráció",
-    who: "Neked szól, ha…",
+    registerLabel: "Als Jobsuchender registrieren",
+    who: "Für Sie geeignet, wenn…",
     whoItems: [
-      "Szakmunkás vagy és szeretnél elhelyezkedni egy cégnél",
-      "Munkát váltanál — jobb feltételeket vagy más szakmát keresel",
-      "Építőiparban, autószerelőként, takarítóként vagy más szakmában dolgozol",
-      "Munkáltatók figyelmét akarod felhívni magadra",
+      "Sie Facharbeiter sind und eine Anstellung in einem Unternehmen suchen",
+      "Sie den Job wechseln möchten – bessere Konditionen oder eine andere Branche",
+      "Sie im Baugewerbe, als Automechaniker, Reinigungskraft oder in einem anderen Beruf arbeiten",
+      "Sie die Aufmerksamkeit von Arbeitgebern auf sich lenken möchten",
     ],
-    notWho: "NEM neked szól, ha saját vállalkozásod van — arra van a Szakember opció.",
+    notWho: "NICHT für Sie, wenn Sie ein eigenes Unternehmen haben – dafür gibt es die Option Handwerker.",
     howItWorks: [
-      { icon: "📝", text: "Regisztrálsz: megadod a neved, telefonszámodat, szakmádat — adószám NEM kell" },
-      { icon: "👀", text: "A profilod megjelenik a Munkát keresők listájában" },
-      { icon: "📞", text: "A munkáltatók és vállalkozók közvetlenül felhívnak téged" },
-      { icon: "🆓", text: "Teljesen ingyenes — nincs semmilyen díj" },
+      { icon: "📝", text: "Sie registrieren sich: Name, Telefonnummer und Berufsfeld reichen – keine Steuernummer erforderlich" },
+      { icon: "👀", text: "Ihr Profil erscheint in der Liste der Jobsuchenden" },
+      { icon: "📞", text: "Arbeitgeber und Unternehmer kontaktieren Sie direkt" },
+      { icon: "🆓", text: "Völlig kostenlos – keine Gebühren" },
     ],
   },
   {
     key: "megrendelo" as UserType,
     emoji: "📋",
     icon: ClipboardList,
-    title: "Munkát adok fel",
+    title: "Ich vergebe einen Auftrag",
     color: "border-[#0f1f4a]",
     accentBg: "bg-[#0f1f4a]/10",
     accentText: "text-[#0f1f4a]",
     accentBtn: "bg-[#0f1f4a] hover:bg-[#1e3a8a]",
     borderBtn: "border-[#0f1f4a] text-[#0f1f4a]",
     registerHref: "/regisztracio/megrendelo",
-    registerLabel: "Megrendelő regisztráció",
-    who: "Neked szól, ha…",
+    registerLabel: "Als Auftraggeber registrieren",
+    who: "Für Sie geeignet, wenn…",
     whoItems: [
-      "Felújítást, javítást tervezel és szakembert keresel hozzá",
-      "Munkahirdetést szeretnél feladni (pl. \"kőművest keresek házbontáshoz\")",
-      "Vállalkozó vagy és alkalmazottat/segédet keresel",
-      "Szeretnéd, hogy a szakemberek ajánlatot küldjenek neked",
+      "Sie eine Renovierung oder Reparatur planen und einen Handwerker suchen",
+      'Sie eine Stellenanzeige aufgeben möchten (z. B. „Maurer für Abbrucharbeiten gesucht")',
+      "Sie Unternehmer sind und einen Mitarbeiter oder Helfer suchen",
+      "Sie möchten, dass Handwerker Ihnen Angebote schicken",
     ],
-    notWho: "NEM neked szól, ha te vagy a szakember — arra van a Szakember opció.",
+    notWho: "NICHT für Sie, wenn Sie selbst der Handwerker sind – dafür gibt es die Option Handwerker.",
     howItWorks: [
-      { icon: "📝", text: "Regisztrálsz: csak a neved, telefonszámod és e-mail címed kell — semmi más" },
-      { icon: "📣", text: "Feladod a hirdetésed a Munkabörze oldalon: leírod mi a munka, hol, mikor" },
-      { icon: "📞", text: "A szakemberek megtalálnak és ajánlatot küldenek neked" },
-      { icon: "🆓", text: "Teljesen ingyenes — nincs semmilyen díj" },
+      { icon: "📝", text: "Sie registrieren sich: nur Name, Telefonnummer und E-Mail-Adresse – sonst nichts" },
+      { icon: "📣", text: "Sie schalten Ihre Anzeige auf der Jobbörse: beschreiben Sie die Arbeit, wo und wann" },
+      { icon: "📞", text: "Handwerker finden Sie und senden Ihnen Angebote" },
+      { icon: "🆓", text: "Völlig kostenlos – keine Gebühren" },
     ],
   },
 ];
 
 export function Belepés() {
-  useSeo({ title: "Belépés | SZAKMESTER.hu", description: "Lépj be a szakmester.hu fiókodba." });
+  useSeo({ title: "Anmelden | FACHMEISTER.eu", description: "Melden Sie sich bei Ihrem Fachmeister.eu-Konto an." });
 
   const [, navigate] = useLocation();
   const [selectedKey, setSelectedKey] = useState<UserType>(null);
@@ -104,7 +104,7 @@ export function Belepés() {
 
   async function handleLogin(e: React.FormEvent) {
     e.preventDefault();
-    if (!email || !password) { setError("E-mail és jelszó kötelező"); return; }
+    if (!email || !password) { setError("E-Mail und Passwort erforderlich"); return; }
     setLoading(true);
     setError(null);
     try {
@@ -116,11 +116,11 @@ export function Belepés() {
       });
       if (!res.ok) {
         const data = await res.json().catch(() => ({})) as { error?: string };
-        throw new Error(data.error ?? "Hibás e-mail vagy jelszó");
+        throw new Error(data.error ?? "Falsche E-Mail-Adresse oder falsches Passwort");
       }
       navigate("/");
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Hiba történt");
+      setError(e instanceof Error ? e.message : "Ein Fehler ist aufgetreten");
     } finally {
       setLoading(false);
     }
@@ -134,8 +134,8 @@ export function Belepés() {
         <div className="text-center mb-8">
           <Link href="/">
             <span className="text-4xl font-black">
-              <span className="text-[#f97316]">SZAK</span>
-              <span className="text-white">MESTER</span>
+              <span className="text-[#f97316]">FACH</span>
+              <span className="text-white">MEISTER</span>
             </span>
           </Link>
         </div>
@@ -144,10 +144,10 @@ export function Belepés() {
         {!selectedKey && (
           <>
             <div className="text-center mb-8">
-              <h1 className="text-2xl font-black text-white">Kinek szól ez az oldal?</h1>
+              <h1 className="text-2xl font-black text-white">Für wen ist diese Seite?</h1>
               <p className="text-white/60 mt-2 text-sm max-w-md mx-auto">
-                Mielőtt belép vagy regisztrál, válassza ki melyik csoportba tartozik!<br />
-                Ez meghatározza, hogy milyen fiókot fog kapni.
+                Bevor Sie sich anmelden oder registrieren, wählen Sie bitte Ihre Gruppe aus!<br />
+                Dies bestimmt, welche Art von Konto Sie erhalten.
               </p>
             </div>
 
@@ -182,7 +182,7 @@ export function Belepés() {
                       </ul>
                       <p className="text-xs text-gray-400 italic mb-4">{t.notWho}</p>
 
-                      <p className="text-sm font-bold text-gray-700 mb-2">Hogyan működik?</p>
+                      <p className="text-sm font-bold text-gray-700 mb-2">Wie funktioniert es?</p>
                       <div className="space-y-2 mb-5">
                         {t.howItWorks.map((step) => (
                           <div key={step.icon} className="flex items-start gap-2 text-sm text-gray-600">
@@ -195,14 +195,14 @@ export function Belepés() {
                       <div className="flex gap-2">
                         <Link href={t.registerHref} className="flex-1">
                           <button className={`w-full py-2.5 rounded-xl ${t.accentBtn} text-white font-bold text-sm transition-colors`}>
-                            Regisztráció →
+                            Registrieren →
                           </button>
                         </Link>
                         <button
                           onClick={() => { setSelectedKey(t.key); setShowLogin(true); }}
                           className={`flex-1 py-2.5 rounded-xl border-2 ${t.borderBtn} font-bold text-sm hover:bg-gray-50 transition-colors`}
                         >
-                          Már van fiókom — Belépés
+                          Ich habe bereits ein Konto – Einloggen
                         </button>
                       </div>
                     </div>
@@ -213,25 +213,25 @@ export function Belepés() {
           </>
         )}
 
-        {/* Step 2: Login form (after clicking "Már van fiókom") */}
+        {/* Step 2: Login form (after clicking "Ich habe bereits ein Konto") */}
         {selectedKey && selected && showLogin && (
           <div className="bg-white rounded-3xl shadow-2xl p-8">
             <button
               onClick={() => { setSelectedKey(null); setShowLogin(false); setError(null); }}
               className="flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-700 mb-5 transition-colors"
             >
-              <ArrowLeft className="w-4 h-4" /> Vissza
+              <ArrowLeft className="w-4 h-4" /> Zurück
             </button>
 
             <div className={`flex items-center gap-3 mb-6 p-3 rounded-xl border-2 ${selected.color} ${selected.accentBg}`}>
               <span className="text-3xl">{selected.emoji}</span>
               <div>
                 <div className={`font-black text-base ${selected.accentText}`}>{selected.title}</div>
-                <div className="text-xs text-gray-500">Belépés ehhez a fiók típushoz</div>
+                <div className="text-xs text-gray-500">Anmelden für diesen Kontotyp</div>
               </div>
             </div>
 
-            <h2 className="text-lg font-black text-gray-900 mb-5">Belépés</h2>
+            <h2 className="text-lg font-black text-gray-900 mb-5">Anmelden</h2>
 
             {error && (
               <div className="mb-4 rounded-xl bg-red-50 border border-red-200 text-red-700 px-4 py-3 text-sm font-medium">
@@ -242,20 +242,20 @@ export function Belepés() {
             <form onSubmit={(e) => void handleLogin(e)} className="space-y-4">
               <div>
                 <label className="block text-sm font-semibold text-gray-700 mb-1 flex items-center gap-1.5">
-                  <Mail className="w-3.5 h-3.5 text-[#f97316]" /> E-mail cím
+                  <Mail className="w-3.5 h-3.5 text-[#f97316]" /> E-Mail-Adresse
                 </label>
                 <input
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="email@example.hu"
+                  placeholder="email@example.de"
                   autoComplete="email"
                   className="w-full rounded-xl border-2 border-gray-200 focus:border-[#f97316] px-4 py-3 text-sm outline-none transition-colors"
                 />
               </div>
               <div>
                 <label className="block text-sm font-semibold text-gray-700 mb-1 flex items-center gap-1.5">
-                  <Lock className="w-3.5 h-3.5 text-[#f97316]" /> Jelszó
+                  <Lock className="w-3.5 h-3.5 text-[#f97316]" /> Passwort
                 </label>
                 <input
                   type="password"
@@ -271,12 +271,12 @@ export function Belepés() {
                 disabled={loading}
                 className={`w-full py-3.5 rounded-xl ${selected.accentBtn} text-white font-black text-base transition-colors disabled:opacity-50`}
               >
-                {loading ? "Belépés..." : "Belépés"}
+                {loading ? "Anmelden..." : "Anmelden"}
               </button>
             </form>
 
             <div className="mt-5 pt-5 border-t border-gray-100 text-center">
-              <p className="text-sm text-gray-500 mb-3">Még nincs fiókod?</p>
+              <p className="text-sm text-gray-500 mb-3">Noch kein Konto?</p>
               <Link href={selected.registerHref}>
                 <button className={`w-full py-3 rounded-xl border-2 ${selected.borderBtn} font-bold text-sm hover:bg-gray-50 transition-colors`}>
                   {selected.registerLabel} →
@@ -293,7 +293,7 @@ export function Belepés() {
               onClick={() => setSelectedKey(null)}
               className="flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-700 mb-5 transition-colors"
             >
-              <ArrowLeft className="w-4 h-4" /> Vissza
+              <ArrowLeft className="w-4 h-4" /> Zurück
             </button>
             <div className="text-center">
               <div className="text-6xl mb-3">{selected.emoji}</div>
@@ -301,14 +301,14 @@ export function Belepés() {
               <div className="flex flex-col gap-3 mt-6">
                 <Link href={selected.registerHref}>
                   <button className={`w-full py-3.5 rounded-xl ${selected.accentBtn} text-white font-black text-base transition-colors`}>
-                    Még nincs fiókom — Regisztrálok →
+                    Ich habe noch kein Konto – Jetzt registrieren →
                   </button>
                 </Link>
                 <button
                   onClick={() => setShowLogin(true)}
                   className={`w-full py-3.5 rounded-xl border-2 ${selected.borderBtn} font-bold text-base hover:bg-gray-50 transition-colors`}
                 >
-                  Már van fiókom — Belépés
+                  Ich habe bereits ein Konto – Einloggen
                 </button>
               </div>
             </div>

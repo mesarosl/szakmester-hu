@@ -374,9 +374,9 @@ export function MesterRegisztracio() {
                 Vissza a főoldalra
               </button>
             </Link>
-            <Link href="/belepés">
+            <Link href="/prijava">
               <button className="w-full py-3 rounded-xl border-2 border-[#f97316] text-[#f97316] font-bold hover:bg-orange-50 transition-colors text-sm">
-                Belépés az e-mail aktiválás után →
+                Prijava nakon aktivacije e-maila →
               </button>
             </Link>
           </div>
@@ -395,8 +395,8 @@ export function MesterRegisztracio() {
               <span className="text-white">MESTER</span>
             </span>
           </Link>
-          <h1 className="text-2xl font-bold text-white mt-4">Mester Regisztráció</h1>
-          <p className="text-white/60 mt-2">Kerülj be Magyarország legjobb szakember-adatbázisába!</p>
+          <h1 className="text-2xl font-bold text-white mt-4">Registracija majstora</h1>
+          <p className="text-white/60 mt-2">Pridruži se najboljoj bazi majstora na Balkanu!</p>
         </div>
 
         {/* Hogyan működik accordion */}
@@ -412,7 +412,7 @@ export function MesterRegisztracio() {
                 {step > s ? <Check className="w-4 h-4" /> : s}
               </div>
               <span className={`text-sm font-medium ${step === s ? "text-white" : "text-white/50"}`}>
-                {s === 1 ? "Céges adatok" : "Profil & Social"}
+                {s === 1 ? "Podaci o firmi" : "Profil i društvene mreže"}
               </span>
               {s < 2 && <ChevronRight className="w-4 h-4 text-white/30" />}
             </div>
@@ -435,7 +435,7 @@ export function MesterRegisztracio() {
                 onClick={() => { setStep(1); setError(null); }}
                 className="flex-1 py-3 rounded-xl border-2 border-[#0f1f4a] text-[#0f1f4a] font-bold hover:bg-[#0f1f4a]/5 transition-colors"
               >
-                ← Vissza
+                ← Natrag
               </button>
             )}
             <button
@@ -452,13 +452,13 @@ export function MesterRegisztracio() {
               disabled={loading}
               className="flex-1 py-3 rounded-xl bg-[#f97316] hover:bg-[#ea6c0a] text-white font-bold transition-colors disabled:opacity-50"
             >
-              {loading ? "Küldés..." : step === 1 ? "Tovább →" : "Regisztráció befejezése"}
+              {loading ? "Slanje..." : step === 1 ? "Dalje →" : "Završi registraciju"}
             </button>
           </div>
 
           <p className="text-center text-sm text-gray-500 mt-4">
-            Már van fiókod?{" "}
-            <Link href="/belepés" className="text-[#f97316] font-semibold hover:underline">Belépés</Link>
+            Već imaš račun?{" "}
+            <Link href="/prijava" className="text-[#f97316] font-semibold hover:underline">Prijava</Link>
           </p>
         </div>
       </div>

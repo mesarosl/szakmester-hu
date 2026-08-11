@@ -11,7 +11,7 @@ interface AdBannerProps {
   className?: string;
 }
 
-/* ── Leaderboard: always internal promo ── */
+/* ── Leaderboard: uvijek interni promo ── */
 const LEADERBOARD_ADS = [
   {
     label: "PREMIUM PARTNER",
@@ -31,7 +31,7 @@ const LEADERBOARD_ADS = [
 
 const ad = LEADERBOARD_ADS[0];
 
-/* ── Promo tartalom: billboard (vízszintes) ── */
+/* ── Promo sadržaj: billboard (horizontalni) ── */
 const BillboardPromo = (
   <div className="w-full h-full bg-gradient-to-br from-[#0f1f4a] to-[#1e3a8a] rounded-2xl flex flex-col md:flex-row items-center gap-6 p-8 md:p-10 text-white">
     <div className="flex-1 text-center md:text-left">
@@ -53,7 +53,7 @@ const BillboardPromo = (
   </div>
 );
 
-/* ── Promo tartalom: sidebar / skyscraper (függőleges) ── */
+/* ── Promo sadržaj: sidebar / skyscraper (vertikalni) ── */
 const SidebarPromo = (
   <div className="w-full h-full bg-gradient-to-b from-[#0f1f4a] to-[#1e3a8a] rounded-2xl flex flex-col items-center justify-center gap-4 p-5 text-white text-center">
     <div className="text-4xl">👷</div>
@@ -72,7 +72,7 @@ const SidebarPromo = (
 );
 
 export function AdBanner({ variant = "leaderboard", className = "" }: AdBannerProps) {
-  /* ── Leaderboard: belső promo (soha nem forgó) ── */
+  /* ── Leaderboard: interni promo (nikad rotirajući) ── */
   if (variant === "leaderboard") {
     return (
       <div className={`w-full ${className}`}>
@@ -92,13 +92,13 @@ export function AdBanner({ variant = "leaderboard", className = "" }: AdBannerPr
           </div>
         </div>
         <div className="text-right mt-1">
-          <span className="text-[10px] text-gray-300 italic">Hirdetés</span>
+          <span className="text-[10px] text-gray-300 italic">Oglas</span>
         </div>
       </div>
     );
   }
 
-  /* ── Billboard: 4mp promo → AdSense ── */
+  /* ── Billboard: 4s promo → AdSense ── */
   if (variant === "billboard") {
     return (
       <div className={`w-full ${className}`}>
@@ -111,13 +111,13 @@ export function AdBanner({ variant = "leaderboard", className = "" }: AdBannerPr
           className="w-full rounded-2xl overflow-hidden shadow-lg"
         />
         <div className="text-right mt-1">
-          <span className="text-[10px] text-gray-300 italic">Hirdetés</span>
+          <span className="text-[10px] text-gray-300 italic">Oglas</span>
         </div>
       </div>
     );
   }
 
-  /* ── Sidebar / Skyscraper: 4mp promo → AdSense ── */
+  /* ── Sidebar / Skyscraper: 4s promo → AdSense ── */
   if (variant === "sidebar" || variant === "skyscraper") {
     return (
       <div className={`w-full ${className}`}>
@@ -130,7 +130,7 @@ export function AdBanner({ variant = "leaderboard", className = "" }: AdBannerPr
           className="w-full rounded-2xl overflow-hidden shadow-lg"
         />
         <div className="text-right mt-1">
-          <span className="text-[10px] text-gray-300 italic">Hirdetés</span>
+          <span className="text-[10px] text-gray-300 italic">Oglas</span>
         </div>
       </div>
     );
@@ -143,9 +143,9 @@ export function AdBanner({ variant = "leaderboard", className = "" }: AdBannerPr
 export function AdvertiserGrid() {
   const PARTNERS = [
     { name: "BoschService", emoji: "🔧", color: "bg-red-50 border-red-200 text-red-700" },
-    { name: "OBI Áruház", emoji: "🏪", color: "bg-orange-50 border-orange-200 text-orange-700" },
-    { name: "HungaroBau", emoji: "🧱", color: "bg-amber-50 border-amber-200 text-amber-700" },
-    { name: "ÉpítőAnyag.hu", emoji: "🪵", color: "bg-yellow-50 border-yellow-200 text-yellow-700" },
+    { name: "OBI Centar", emoji: "🏪", color: "bg-orange-50 border-orange-200 text-orange-700" },
+    { name: "GradBau", emoji: "🧱", color: "bg-amber-50 border-amber-200 text-amber-700" },
+    { name: "GradMaterijal.eu", emoji: "🪵", color: "bg-yellow-50 border-yellow-200 text-yellow-700" },
   ];
 
   const EMPTY = Array.from({ length: 12 });
@@ -155,17 +155,17 @@ export function AdvertiserGrid() {
       <div className="container mx-auto px-4">
         <div className="flex items-end justify-between mb-6">
           <div>
-            <span className="text-xs font-black uppercase tracking-widest text-[#f97316]">Partnereink</span>
-            <h2 className="text-2xl font-black text-[#0f1f4a] mt-1">Kiemelt hirdetők &amp; B2B partnerek</h2>
+            <span className="text-xs font-black uppercase tracking-widest text-[#f97316]">Naši partneri</span>
+            <h2 className="text-2xl font-black text-[#0f1f4a] mt-1">Istaknuti oglašivači i B2B partneri</h2>
           </div>
-          <Link href="/hirdetes-feladasa">
-            <button className="text-sm font-bold text-[#1e3a8a] hover:underline hidden sm:block">Legyen Ön is partner →</button>
+          <Link href="/objavi-oglas">
+            <button className="text-sm font-bold text-[#1e3a8a] hover:underline hidden sm:block">Postanite i vi partner →</button>
           </Link>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-3">
           {PARTNERS.map((p) => (
-            <Link key={p.name} href="/hirdetes-feladasa">
+            <Link key={p.name} href="/objavi-oglas">
               <div className={`aspect-square rounded-xl border-2 ${p.color} flex flex-col items-center justify-center p-2 text-center hover:scale-105 transition-transform cursor-pointer shadow-sm`}>
                 <div className="text-3xl mb-1">{p.emoji}</div>
                 <span className="text-[10px] font-bold leading-tight">{p.name}</span>
@@ -173,11 +173,11 @@ export function AdvertiserGrid() {
             </Link>
           ))}
           {EMPTY.map((_, i) => (
-            <Link key={i} href="/hirdetes-feladasa">
+            <Link key={i} href="/objavi-oglas">
               <div className="aspect-square bg-white border-2 border-dashed border-gray-200 hover:border-[#f97316] rounded-xl flex flex-col items-center justify-center p-2 text-center cursor-pointer hover:bg-orange-50 transition-all group">
                 <div className="text-xl mb-1 text-gray-300 group-hover:text-[#f97316] transition-colors">+</div>
                 <span className="text-[10px] font-bold text-gray-300 group-hover:text-[#f97316] transition-colors leading-tight">
-                  Szabad hely
+                  Slobodno mjesto
                 </span>
               </div>
             </Link>

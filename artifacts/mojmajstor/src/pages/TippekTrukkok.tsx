@@ -877,13 +877,13 @@ function ArticleDetail({ article, onClose }: { article: Article; onClose: () => 
             className="mt-8 rounded-2xl p-5 text-white text-center"
             style={{ background: "linear-gradient(135deg,#0f1f4a,#1e3a8a)" }}
           >
-            <p className="font-black text-base mb-1">Szakembert keres?</p>
-            <p className="text-blue-200 text-sm mb-3">Keresse meg Magyarország legjobb szakembereit!</p>
+            <p className="font-black text-base mb-1">Tražite majstora?</p>
+            <p className="text-blue-200 text-sm mb-3">Pronađite najbolje majstore na Balkanu!</p>
             <a
-              href="/szakmester/szakmester-kereso"
+              href="/majstori"
               className="inline-block bg-[#f97316] hover:bg-[#ea6c0a] text-white font-black px-6 py-2.5 rounded-xl text-sm transition-all"
             >
-              Szakembert keresek →
+              Tražim majstora →
             </a>
           </div>
         </div>
@@ -1142,7 +1142,7 @@ export function TippekTrukkok() {
                   </div>
                   {/* Native ad after every 3rd article */}
                   {(idx + 1) % 3 === 0 && idx !== rest.length - 1 && (
-                    <Link key={`native-ad-${idx}`} href="/hirdetes-feladasa">
+                    <Link key={`native-ad-${idx}`} href="/objavi-oglas">
                       <div className="cursor-pointer bg-gradient-to-br from-[#0f1f4a] to-[#1e3a8a] rounded-2xl overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col justify-between p-5 h-full min-h-[220px]">
                         <div>
                           <span className="text-[10px] font-black uppercase tracking-widest text-white/40 mb-3 block">Hirdetés</span>

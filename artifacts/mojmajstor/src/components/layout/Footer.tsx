@@ -156,7 +156,7 @@ function DACHPanel() {
   );
 }
 
-/* ─── Hungary panel — mojmajstor.eu ──────────────────────────────────────── */
+/* ─── mojmajstor.eu panel ──────────────────────────────────────────────── */
 function HUPanel() {
   return (
     <a
@@ -168,7 +168,7 @@ function HUPanel() {
       <WavingFlag code="hu" width={180} height={110} speed={2.3} amplitude={10} />
       <div className="text-center space-y-1">
         <p className="text-white/80 text-base font-semibold tracking-wide group-hover:text-white transition-colors">
-          🤝 Üdvözöljük, Magyarország!
+          🤝 Dobrodošli!
         </p>
       </div>
       <span className="text-lg font-black tracking-wide text-orange-400 group-hover:text-orange-300 transition-colors">

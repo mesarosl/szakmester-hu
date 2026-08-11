@@ -6,37 +6,37 @@ import { Lock, Eye, EyeOff, ChevronRight, UserCheck, Hammer } from "lucide-react
 const WORKER_PHOTOS = [
   {
     url: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=85",
-    label: "Építőmunkás",
+    label: "Bauarbeiter",
     emoji: "🏗️",
     tall: true,
   },
   {
     url: "https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=600&q=85",
-    label: "Festő & Mázoló",
+    label: "Maler & Lackierer",
     emoji: "🖌️",
     tall: false,
   },
   {
     url: "https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=600&q=85",
-    label: "Villanyszerelő",
+    label: "Elektriker",
     emoji: "⚡",
     tall: false,
   },
   {
     url: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=600&q=85",
-    label: "Építész csapat",
+    label: "Bauleute-Team",
     emoji: "👷",
     tall: true,
   },
   {
     url: "https://images.unsplash.com/photo-1588854337115-1c67d9247e4d?auto=format&fit=crop&w=600&q=85",
-    label: "Asztalos",
+    label: "Tischler",
     emoji: "🪵",
     tall: false,
   },
   {
     url: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=600&q=85",
-    label: "Gipszkartonozó",
+    label: "Trockenbauer",
     emoji: "🧱",
     tall: false,
   },
@@ -50,18 +50,18 @@ const STEPS = [
     accent: "#f97316",
     bg: "from-orange-500/10 to-amber-500/5",
     border: "border-orange-500/30",
-    label: "MEGRENDELŐ",
-    title: "Ingyenes hirdetés feladása egyszerű regisztráció után",
-    desc: "Adja fel a munkát percek alatt — ingyenesen. Egy rövid regisztráció után azonnal megjelenik a hirdetése, és a szakemberek ajánlatokat küldenek Önnek.",
+    label: "AUFTRAGGEBER",
+    title: "Kostenloses Inserat aufgeben nach einfacher Registrierung",
+    desc: "Geben Sie den Auftrag in wenigen Minuten auf — kostenlos. Nach einer kurzen Registrierung erscheint Ihr Inserat sofort, und Fachleute senden Ihnen Angebote.",
     photoUrl: "https://images.unsplash.com/photo-1609234656388-0ff363383899?auto=format&fit=crop&w=700&q=85",
-    photoCaption: "Ingyenes hirdetés feladás — percek alatt",
+    photoCaption: "Kostenloses Inserat aufgeben — in Minuten",
     overlay: (
       <div className="absolute bottom-4 left-4 right-4 flex flex-col gap-2">
         <div className="bg-black/70 backdrop-blur-md border border-white/20 rounded-xl p-3 flex items-center gap-2">
           <div className="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center text-xs font-bold text-white">?</div>
           <div>
-            <p className="text-orange-300 text-[11px] font-black">Anonim megrendelő</p>
-            <p className="text-white/70 text-[10px] italic">„Kidőlt a kerítés, Budapest XIV."</p>
+            <p className="text-orange-300 text-[11px] font-black">Anonymer Auftraggeber</p>
+            <p className="text-white/70 text-[10px] italic">„Zaun umgefallen, Wien XIV."</p>
           </div>
           <div className="ml-auto flex gap-1.5">
             <span className="text-[9px] bg-[#7360f2] text-white px-1.5 py-0.5 rounded-full font-bold">Viber</span>
@@ -69,7 +69,7 @@ const STEPS = [
           </div>
         </div>
         <div className="flex items-center gap-1.5 text-green-400 text-[11px] font-bold bg-black/50 rounded-lg px-3 py-1.5 backdrop-blur-sm">
-          <Lock className="w-3 h-3" /> Személyes adat nem kerül nyilvánosságra
+          <Lock className="w-3 h-3" /> Persönliche Daten werden nicht veröffentlicht
         </div>
       </div>
     ),
@@ -80,16 +80,16 @@ const STEPS = [
     accent: "#38bdf8",
     bg: "from-sky-500/10 to-blue-500/5",
     border: "border-sky-500/30",
-    label: "RENDSZER",
-    title: "A rendszer megkeresi a közelben lévő mestereket",
-    desc: "A 60 km-es körzeten belül regisztrált, ellenőrzött szakemberek azonnal értesítést kapnak a munkáról. Gyors, biztonságos, átlátható.",
+    label: "SYSTEM",
+    title: "Das System findet Fachleute in der Nähe",
+    desc: "Registrierte, geprüfte Fachleute im Umkreis von 60 km werden sofort über den Auftrag benachrichtigt. Schnell, sicher, transparent.",
     photoUrl: "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=700&q=85",
-    photoCaption: "Szakember csapat — azonnal értesítve",
+    photoCaption: "Fachleute-Team — sofort benachrichtigt",
     overlay: (
       <div className="absolute bottom-4 left-4 right-4 flex flex-col gap-2">
         <div className="bg-black/70 backdrop-blur-md border border-sky-400/30 rounded-xl p-3">
-          <p className="text-sky-300 text-[10px] font-black mb-1.5">60 km-es körzetben találva:</p>
-          {["👷 Kovács Péter — 12 km", "🔧 Szabó János — 28 km"].map((m) => (
+          <p className="text-sky-300 text-[10px] font-black mb-1.5">Im Umkreis von 60 km gefunden:</p>
+          {["👷 Klaus Müller — 12 km", "🔧 Hans Weber — 28 km"].map((m) => (
             <div key={m} className="flex items-center gap-1.5 mb-1">
               <div className="w-1.5 h-1.5 rounded-full bg-sky-400" />
               <span className="text-white/80 text-[10px]">{m}</span>
@@ -106,25 +106,25 @@ const STEPS = [
     accent: "#4ade80",
     bg: "from-green-500/10 to-emerald-500/5",
     border: "border-green-500/30",
-    label: "MESTER",
-    title: "A helyi mester ajánlatot tesz és elvégzi a munkát",
-    desc: "A regisztrált mester csak a nevét és szakmáját teszi nyilvánossá. A kapcsolatfelvétel a rendszeren belül, biztonságosan zajlik.",
+    label: "FACHMANN",
+    title: "Der lokale Fachmann macht ein Angebot und erledigt die Arbeit",
+    desc: "Der registrierte Fachmann veröffentlicht nur seinen Namen und sein Gewerk. Die Kontaktaufnahme erfolgt sicher innerhalb des Systems.",
     photoUrl: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=700&q=85",
-    photoCaption: "Helyi mester — megbízható munka",
+    photoCaption: "Lokaler Fachmann — zuverlässige Arbeit",
     overlay: (
       <div className="absolute bottom-4 left-4 right-4 flex flex-col gap-2">
         <div className="bg-black/70 backdrop-blur-md border border-green-400/30 rounded-xl p-3">
           <div className="flex items-center gap-2 mb-2">
             <UserCheck className="w-4 h-4 text-green-400" />
-            <span className="text-green-300 text-[11px] font-black">Kovács Péter mester</span>
+            <span className="text-green-300 text-[11px] font-black">Fachmann Klaus Müller</span>
           </div>
           <div className="flex gap-1.5 flex-wrap">
-            <span className="text-[9px] bg-green-400/20 text-green-300 border border-green-400/30 px-2 py-0.5 rounded-full font-bold">🏗️ Kőműves</span>
-            <span className="text-[9px] bg-green-400/20 text-green-300 border border-green-400/30 px-2 py-0.5 rounded-full font-bold">🧱 Burkoló</span>
+            <span className="text-[9px] bg-green-400/20 text-green-300 border border-green-400/30 px-2 py-0.5 rounded-full font-bold">🏗️ Maurer</span>
+            <span className="text-[9px] bg-green-400/20 text-green-300 border border-green-400/30 px-2 py-0.5 rounded-full font-bold">🧱 Fliesenleger</span>
           </div>
         </div>
         <div className="flex items-center gap-1.5 text-green-400 text-[11px] font-bold bg-black/50 rounded-lg px-3 py-1.5 backdrop-blur-sm">
-          ✅ Munka elvégezve — elégedett megrendelő
+          ✅ Arbeit erledigt — zufriedener Auftraggeber
         </div>
       </div>
     ),
@@ -136,23 +136,23 @@ const REGISTRATION_CARDS = [
   {
     icon: <Eye className="w-5 h-5" />,
     color: "#f97316",
-    title: "Nyilvánosság",
-    desc: "Csak a neved (vagy beceneved) és a választott 1-2 szakmád látható mindenki számára.",
-    items: ["👤 Keresztnév vagy becenév", "🔨 1-2 szakma kategória"],
+    title: "Öffentlich sichtbar",
+    desc: "Nur Ihr Name (oder Spitzname) und die gewählten 1–2 Gewerke sind für alle sichtbar.",
+    items: ["👤 Vorname oder Spitzname", "🔨 1–2 Gewerke-Kategorien"],
   },
   {
     icon: <Lock className="w-5 h-5" />,
     color: "#38bdf8",
-    title: "Titkos marad",
-    desc: "Telefonszámod, email-ed, pontos lakcímed senki sem látja — csak te döntöd el.",
-    items: ["📵 Telefonszám", "📧 Email cím", "🏠 Pontos cím"],
+    title: "Bleibt vertraulich",
+    desc: "Ihre Telefonnummer, E-Mail-Adresse und genaue Anschrift sind für niemanden sichtbar — nur Sie entscheiden.",
+    items: ["📵 Telefonnummer", "📧 E-Mail-Adresse", "🏠 Genaue Adresse"],
   },
   {
     icon: <UserCheck className="w-5 h-5" />,
     color: "#4ade80",
-    title: "Mit kapsz",
-    desc: "Regisztrálva megjelensz a Mesterkereső-ben ÉS feladhatsz hirdetést a Munkabörze-n.",
-    items: ["🔍 Megjelenés a keresőben", "📋 Munkabörze hozzáférés"],
+    title: "Was Sie erhalten",
+    desc: "Nach der Registrierung erscheinen Sie in der Fachleute-Suche UND können Inserate auf der Jobbörse aufgeben.",
+    items: ["🔍 Eintrag in der Suche", "📋 Jobbörse-Zugang"],
   },
 ];
 
@@ -297,13 +297,13 @@ export function HowItWorks() {
           <div className="text-center mb-10">
             <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 mb-3">
               <Hammer className="w-4 h-4 text-[#f97316]" />
-              <span className="text-[#f97316] text-xs font-black uppercase tracking-widest">Regisztrált szakembereink</span>
+              <span className="text-[#f97316] text-xs font-black uppercase tracking-widest">Unsere registrierten Fachleute</span>
             </div>
             <h2 className="text-3xl md:text-4xl font-black text-white">
-              Megbízható helyi mesterek
+              Zuverlässige lokale Handwerker
             </h2>
             <p className="text-slate-400 mt-2 text-sm max-w-lg mx-auto">
-              Építőmunkásoktól a festőkig — minden szakma egy helyen
+              Vom Bauarbeiter bis zum Maler — alle Gewerke an einem Ort
             </p>
           </div>
 
@@ -364,13 +364,13 @@ export function HowItWorks() {
           <div className="text-center mb-12">
             <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 mb-3">
               <Hammer className="w-4 h-4 text-[#f97316]" />
-              <span className="text-[#f97316] text-xs font-black uppercase tracking-widest">Hogy működik?</span>
+              <span className="text-[#f97316] text-xs font-black uppercase tracking-widest">Wie funktioniert es?</span>
             </div>
             <h2 className="text-3xl md:text-4xl font-black text-white">
-              3 lépés — megrendelőtől a mesterig
+              3 Schritte — vom Auftraggeber zum Fachmann
             </h2>
             <p className="text-slate-400 mt-2 text-sm max-w-lg mx-auto">
-              Egyszerű, anonim, gyors — a személyes adatok mindig biztonságban
+              Einfach, anonym, schnell — persönliche Daten immer sicher
             </p>
           </div>
 
@@ -390,8 +390,8 @@ export function HowItWorks() {
       >
         <div className="container mx-auto px-4">
           <div className="text-center mb-8">
-            <h3 className="text-2xl font-black text-white">Mit lát rólad nyilvánosan a rendszer?</h3>
-            <p className="text-slate-500 text-sm mt-1">Regisztrálj — és te döntöd el, mi kerül ki a lapra</p>
+            <h3 className="text-2xl font-black text-white">Was ist öffentlich über Sie sichtbar?</h3>
+            <p className="text-slate-500 text-sm mt-1">Registrieren Sie sich — und entscheiden Sie selbst, was veröffentlicht wird</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-4xl mx-auto">
             {REGISTRATION_CARDS.map((card, i) => (

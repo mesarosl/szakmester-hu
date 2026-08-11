@@ -287,14 +287,14 @@ export function MegrendeloRegisztracio() {
           </div>
 
           <div className="flex flex-col gap-2">
-            <Link href="/munkaborze">
+            <Link href="/burza-rada">
               <button className="w-full py-3 rounded-xl bg-[#f97316] text-white font-bold hover:bg-[#ea6c0a] transition-colors text-sm">
-                Hirdetést adok fel →
+                Objavljujem oglas →
               </button>
             </Link>
             <Link href="/">
               <button className="w-full py-3 rounded-xl border-2 border-[#0f1f4a] text-[#0f1f4a] font-bold hover:bg-[#0f1f4a]/5 transition-colors text-sm">
-                Vissza a főoldalra
+                Natrag na početnu
               </button>
             </Link>
           </div>
@@ -406,12 +406,12 @@ export function MegrendeloRegisztracio() {
               disabled={loading}
               className="w-full py-3.5 rounded-xl bg-[#f97316] hover:bg-[#ea6c0a] text-white font-bold text-sm transition-colors disabled:opacity-50"
             >
-              {loading ? "Regisztráció..." : "Regisztráció — azonnal feladhatok hirdetést →"}
+              {loading ? "Registracija..." : "Registracija — odmah mogu objaviti oglas →"}
             </button>
 
             <p className="text-center text-xs text-gray-500">
-              Már van fiókod?{" "}
-              <Link href="/belepés" className="text-[#f97316] font-semibold hover:underline">Belépés</Link>
+              Već imaš račun?{" "}
+              <Link href="/prijava" className="text-[#f97316] font-semibold hover:underline">Prijava</Link>
             </p>
           </form>
         </div>

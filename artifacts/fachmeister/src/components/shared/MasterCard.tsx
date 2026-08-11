@@ -28,30 +28,30 @@ const CATEGORY_STYLES: Record<string, { emoji: string; bg: string; color: string
   "Informatikus":      { emoji: "💻", bg: "#f0f9ff", color: "#0c4a6e", gradient: "linear-gradient(135deg,#0369a1,#38bdf8)" },
 };
 
-/* Group icon mapping — which main group (Ház/Autó/Egyéb) does each category belong to */
+/* Group icon mapping — which main group (Haus/Auto/Sonstige) does each category belong to */
 const GROUP_MAP: Record<string, { icon: string; label: string; color: string }> = {
-  // Ház & Lakás (house icon SVG rendered inline)
-  "Villanyszerelő":    { icon: "haz", label: "Ház & Lakás", color: "#1e3a8a" },
-  "Vízszerelő":        { icon: "haz", label: "Ház & Lakás", color: "#1e3a8a" },
-  "Vízvezeték-szerelő":{ icon: "haz", label: "Ház & Lakás", color: "#1e3a8a" },
-  "Festő-mázoló":      { icon: "haz", label: "Ház & Lakás", color: "#1e3a8a" },
-  "Kőműves":           { icon: "haz", label: "Ház & Lakás", color: "#1e3a8a" },
-  "Ács-tetőfedő":      { icon: "haz", label: "Ház & Lakás", color: "#1e3a8a" },
-  "Burkoló":           { icon: "haz", label: "Ház & Lakás", color: "#1e3a8a" },
-  "Asztalos":          { icon: "haz", label: "Ház & Lakás", color: "#1e3a8a" },
-  "Gáz-fűtésszerelő": { icon: "haz", label: "Ház & Lakás", color: "#1e3a8a" },
-  "Gipszkartonos":     { icon: "haz", label: "Ház & Lakás", color: "#1e3a8a" },
-  "Klímaszerelő":      { icon: "haz", label: "Ház & Lakás", color: "#1e3a8a" },
-  "Lakatos":           { icon: "haz", label: "Ház & Lakás", color: "#1e3a8a" },
-  "Tetőfedő":          { icon: "haz", label: "Ház & Lakás", color: "#1e3a8a" },
-  // Autó & Jármű
-  "Autószerelő":       { icon: "auto", label: "Autó & Jármű", color: "#b91c1c" },
-  "Autófényező":       { icon: "auto", label: "Autó & Jármű", color: "#b91c1c" },
-  "Karosszéria":       { icon: "auto", label: "Autó & Jármű", color: "#b91c1c" },
-  "Gumiszerelő":       { icon: "auto", label: "Autó & Jármű", color: "#b91c1c" },
-  // Egyéb
-  "Kertész":           { icon: "egyeb", label: "Egyéb", color: "#15803d" },
-  "Informatikus":      { icon: "egyeb", label: "Egyéb", color: "#15803d" },
+  // Haus & Wohnung (house icon SVG rendered inline)
+  "Villanyszerelő":    { icon: "haz", label: "Haus & Wohnung", color: "#1e3a8a" },
+  "Vízszerelő":        { icon: "haz", label: "Haus & Wohnung", color: "#1e3a8a" },
+  "Vízvezeték-szerelő":{ icon: "haz", label: "Haus & Wohnung", color: "#1e3a8a" },
+  "Festő-mázoló":      { icon: "haz", label: "Haus & Wohnung", color: "#1e3a8a" },
+  "Kőműves":           { icon: "haz", label: "Haus & Wohnung", color: "#1e3a8a" },
+  "Ács-tetőfedő":      { icon: "haz", label: "Haus & Wohnung", color: "#1e3a8a" },
+  "Burkoló":           { icon: "haz", label: "Haus & Wohnung", color: "#1e3a8a" },
+  "Asztalos":          { icon: "haz", label: "Haus & Wohnung", color: "#1e3a8a" },
+  "Gáz-fűtésszerelő": { icon: "haz", label: "Haus & Wohnung", color: "#1e3a8a" },
+  "Gipszkartonos":     { icon: "haz", label: "Haus & Wohnung", color: "#1e3a8a" },
+  "Klímaszerelő":      { icon: "haz", label: "Haus & Wohnung", color: "#1e3a8a" },
+  "Lakatos":           { icon: "haz", label: "Haus & Wohnung", color: "#1e3a8a" },
+  "Tetőfedő":          { icon: "haz", label: "Haus & Wohnung", color: "#1e3a8a" },
+  // Auto & Fahrzeug
+  "Autószerelő":       { icon: "auto", label: "Auto & Fahrzeug", color: "#b91c1c" },
+  "Autófényező":       { icon: "auto", label: "Auto & Fahrzeug", color: "#b91c1c" },
+  "Karosszéria":       { icon: "auto", label: "Auto & Fahrzeug", color: "#b91c1c" },
+  "Gumiszerelő":       { icon: "auto", label: "Auto & Fahrzeug", color: "#b91c1c" },
+  // Sonstige
+  "Kertész":           { icon: "egyeb", label: "Sonstige", color: "#15803d" },
+  "Informatikus":      { icon: "egyeb", label: "Sonstige", color: "#15803d" },
 };
 
 /* Renders the group icon (house / car / box) as a small SVG */
@@ -187,7 +187,7 @@ export function MasterDetail({ master, onClose }: { master: Master; onClose: () 
             <X className="w-5 h-5" />
           </button>
           <button onClick={onClose} className="absolute top-4 left-4 flex items-center gap-1.5 bg-black/30 hover:bg-black/50 text-white rounded-full px-3 py-1.5 text-sm font-semibold transition-all">
-            <ArrowLeft className="w-4 h-4" /> Vissza
+            <ArrowLeft className="w-4 h-4" /> Zurück
           </button>
           <div className="relative z-10 flex flex-col items-center gap-2">
             <div className="w-20 h-20 rounded-2xl flex items-center justify-center shadow-lg" style={{ background: "rgba(255,255,255,0.2)", border: "2px solid rgba(255,255,255,0.4)" }}>
@@ -195,7 +195,7 @@ export function MasterDetail({ master, onClose }: { master: Master; onClose: () 
             </div>
             <div className="flex items-center gap-2">
               <span className="bg-green-500 text-white text-[11px] font-black px-3 py-1 rounded-full flex items-center gap-1">
-                <CheckCircle className="w-3 h-3" /> Ellenőrzött mester
+                <CheckCircle className="w-3 h-3" /> Geprüfter Fachmann
               </span>
               <span className="bg-white/20 text-white text-[11px] font-black px-3 py-1 rounded-full flex items-center gap-1">
                 <Star className="w-3 h-3 fill-current text-yellow-300" /> 4.9
@@ -208,22 +208,22 @@ export function MasterDetail({ master, onClose }: { master: Master; onClose: () 
           {/* Title */}
           <div>
             <div className="flex items-center gap-2 mb-2">
-              {/* SZAK/MESTER badge */}
+              {/* FACH/MEISTER badge */}
               <div className="inline-flex items-baseline bg-[#0f1f4a] rounded px-2 py-1">
-                <span className="text-[#f97316] font-black text-sm uppercase tracking-tight">SZAK</span>
-                <span className="text-white font-black text-[11px] uppercase tracking-tight">MESTER</span>
+                <span className="text-[#f97316] font-black text-sm uppercase tracking-tight">FACH</span>
+                <span className="text-white font-black text-[11px] uppercase tracking-tight">MEISTER</span>
               </div>
               <span className="text-[11px] font-black px-3 py-1 rounded-full" style={{ background: cat.bg, color: cat.color }}>
                 {master.category}
               </span>
               <span className="text-xs text-gray-400 flex items-center gap-1 ml-auto">
-                <Eye className="w-3 h-3" /> {master.views.toLocaleString("hu-HU")}
+                <Eye className="w-3 h-3" /> {master.views.toLocaleString("de-DE")}
               </span>
             </div>
-            <h2 className="text-2xl font-black text-[#0f1f4a] leading-tight">szakmester.hu</h2>
+            <h2 className="text-2xl font-black text-[#0f1f4a] leading-tight">fachmeister.eu</h2>
             <div className="flex items-center gap-1 mt-1.5 text-gray-500 text-sm">
               <MapPin className="w-4 h-4 text-[#f97316] shrink-0" />
-              <span>{master.city}{(master as any).zipCode ? ` (${(master as any).zipCode})` : ""}, {master.county} megye</span>
+              <span>{master.city}{(master as any).zipCode ? ` (${(master as any).zipCode})` : ""}, {master.county}</span>
             </div>
           </div>
 
@@ -232,20 +232,20 @@ export function MasterDetail({ master, onClose }: { master: Master; onClose: () 
             <p className="text-[#0f1f4a] leading-relaxed text-sm font-medium italic">
               „{master.description}"
             </p>
-            <p className="text-[#f97316] font-black text-sm mt-2">— szakmester.hu</p>
+            <p className="text-[#f97316] font-black text-sm mt-2">— fachmeister.eu</p>
           </div>
 
           {/* Reference photos */}
           <div>
             <h3 className="text-sm font-black text-gray-600 uppercase tracking-wider mb-3 flex items-center gap-2">
-              📸 Referencia munkák
+              📸 Referenzarbeiten
             </h3>
             <div className="grid grid-cols-3 gap-2">
               {photos.map((url, i) => (
                 <div key={i} className="aspect-square rounded-xl overflow-hidden bg-gray-100">
                   <img
                     src={url}
-                    alt={`Referencia ${i + 1}`}
+                    alt={`Referenz ${i + 1}`}
                     className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
                     loading="lazy"
                   />
@@ -256,7 +256,7 @@ export function MasterDetail({ master, onClose }: { master: Master; onClose: () 
 
           {/* Contact section */}
           <div className="rounded-2xl border-2 p-5 space-y-3" style={{ borderColor: cat.color + "40", background: cat.bg }}>
-            <h3 className="font-black text-base" style={{ color: cat.color }}>📞 Közvetlen elérhetőség</h3>
+            <h3 className="font-black text-base" style={{ color: cat.color }}>📞 Direkte Kontaktdaten</h3>
             {master.phone && (
             <a
               href={`tel:${master.phone.replace(/\s/g, '')}`}
@@ -313,7 +313,7 @@ export function MasterDetail({ master, onClose }: { master: Master; onClose: () 
                 <Mail className="w-4 h-4 text-white" />
               </div>
               <div>
-                <div className="text-[10px] text-gray-400 font-semibold uppercase tracking-wide">Email</div>
+                <div className="text-[10px] text-gray-400 font-semibold uppercase tracking-wide">E-Mail</div>
                 <div className="font-black text-gray-800 group-hover:text-[#f97316] transition-colors">{master.email}</div>
               </div>
               <ChevronRight className="w-4 h-4 text-gray-300 ml-auto" />
@@ -330,7 +330,7 @@ export function MasterDetail({ master, onClose }: { master: Master; onClose: () 
                 <Globe className="w-4 h-4 text-white" />
               </div>
               <div>
-                <div className="text-[10px] text-gray-400 font-semibold uppercase tracking-wide">Weboldal</div>
+                <div className="text-[10px] text-gray-400 font-semibold uppercase tracking-wide">Website</div>
                 <div className="font-black text-gray-800 group-hover:text-[#f97316] transition-colors">{(master as any).website}</div>
               </div>
               <ChevronRight className="w-4 h-4 text-gray-300 ml-auto" />
@@ -341,7 +341,7 @@ export function MasterDetail({ master, onClose }: { master: Master; onClose: () 
           {/* Social + YouTube */}
           {(master.facebook || master.instagram || master.youtube || master.tiktok) && (
           <div>
-            <h3 className="text-sm font-black text-gray-500 uppercase tracking-wider mb-3">Közösségi média & Videók</h3>
+            <h3 className="text-sm font-black text-gray-500 uppercase tracking-wider mb-3">Social Media & Videos</h3>
             <div className="grid grid-cols-2 gap-2">
               {master.facebook && (
               <a href={master.facebook} target="_blank" rel="noopener noreferrer"
@@ -405,7 +405,7 @@ export function MasterDetail({ master, onClose }: { master: Master; onClose: () 
   );
 }
 
-/* ─── Kiemelés border logika ─── */
+/* ─── Hervorhebungs-Border-Logik ─── */
 const DAILY_VIEW_THRESHOLD = 10;
 
 function getHighlightStyle(master: Master): React.CSSProperties {
@@ -425,14 +425,14 @@ function getHighlightStyle(master: Master): React.CSSProperties {
 
 function HighlightBadge({ master }: { master: Master }) {
   const hc = (master as any).highlightColor as string | null | undefined;
-  if (hc === "orange") return <span className="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-orange-100 text-orange-600 uppercase tracking-wide">⭐ Kiemelt</span>;
-  if (hc === "blue") return <span className="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-blue-100 text-blue-700 uppercase tracking-wide">💎 Prémium</span>;
+  if (hc === "orange") return <span className="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-orange-100 text-orange-600 uppercase tracking-wide">⭐ Hervorgehoben</span>;
+  if (hc === "blue") return <span className="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-blue-100 text-blue-700 uppercase tracking-wide">💎 Premium</span>;
   const dailyViews = (master as any).dailyViews as number ?? 0;
-  if (!hc && dailyViews >= DAILY_VIEW_THRESHOLD) return <span className="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-yellow-100 text-yellow-700 uppercase tracking-wide">🔥 Népszerű</span>;
+  if (!hc && dailyViews >= DAILY_VIEW_THRESHOLD) return <span className="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-yellow-100 text-yellow-700 uppercase tracking-wide">🔥 Beliebt</span>;
   return null;
 }
 
-/* ─── Compact list card ─── */
+/* ─── Kompakte Listenkarte ─── */
 export function MasterCard({ master, onClick }: { master: Master; onClick?: () => void }) {
   const [showContact, setShowContact] = useState(false);
   const cat = getCat(master.category);
@@ -471,10 +471,10 @@ export function MasterCard({ master, onClick }: { master: Master; onClick?: () =
 
           <div className="flex-1 min-w-0">
             <div className="inline-flex items-baseline gap-0 bg-[#0f1f4a] rounded px-1.5 py-0.5 mb-1">
-              <span className="text-[#f97316] font-black text-[10px] uppercase tracking-tight">SZAK</span>
-              <span className="text-white font-black text-[8px] uppercase tracking-tight">MESTER</span>
+              <span className="text-[#f97316] font-black text-[10px] uppercase tracking-tight">FACH</span>
+              <span className="text-white font-black text-[8px] uppercase tracking-tight">MEISTER</span>
             </div>
-            <div className="font-black text-sm text-[#0f1f4a]">szakmester.hu</div>
+            <div className="font-black text-sm text-[#0f1f4a]">fachmeister.eu</div>
             <div className="flex items-center gap-1 text-xs text-gray-500 mt-0.5">
               <MapPin className="w-3 h-3 text-[#f97316] shrink-0" />
               <span className="font-semibold truncate">{master.city}, {master.county}</span>
@@ -497,20 +497,20 @@ export function MasterCard({ master, onClick }: { master: Master; onClick?: () =
           <a href="tel:+436509636300" className="flex items-center gap-1.5 text-[#f97316] font-bold hover:underline" onClick={(e) => e.stopPropagation()}>
             <Phone className="w-3 h-3" /> +43 650 963 6300
           </a>
-          <a href="mailto:info@szakmester.hu" className="flex items-center gap-1.5 text-[#1e3a8a] font-semibold hover:underline" onClick={(e) => e.stopPropagation()}>
-            <Mail className="w-3 h-3" /> info@szakmester.hu
+          <a href="mailto:info@fachmeister.eu" className="flex items-center gap-1.5 text-[#1e3a8a] font-semibold hover:underline" onClick={(e) => e.stopPropagation()}>
+            <Mail className="w-3 h-3" /> info@fachmeister.eu
           </a>
-          <a href="https://www.szakmester.hu" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-gray-400 hover:text-[#f97316] font-semibold hover:underline" onClick={(e) => e.stopPropagation()}>
-            <Globe className="w-3 h-3" /> www.szakmester.hu
+          <a href="https://www.fachmeister.eu" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-gray-400 hover:text-[#f97316] font-semibold hover:underline" onClick={(e) => e.stopPropagation()}>
+            <Globe className="w-3 h-3" /> www.fachmeister.eu
           </a>
         </div>
 
         {/* Meta row */}
         <div className="flex items-center gap-2 text-[11px] text-gray-400">
-          <span className="flex items-center gap-1"><Eye className="w-3 h-3" /> {master.views.toLocaleString("hu-HU")}</span>
+          <span className="flex items-center gap-1"><Eye className="w-3 h-3" /> {master.views.toLocaleString("de-DE")}</span>
           <span className="flex items-center gap-1"><Star className="w-3 h-3 fill-amber-400 text-amber-400" /> 4.9</span>
           <HighlightBadge master={master} />
-          <span className="ml-auto text-green-600 font-bold text-[10px] bg-green-50 px-2 py-0.5 rounded-full">✓ Aktív</span>
+          <span className="ml-auto text-green-600 font-bold text-[10px] bg-green-50 px-2 py-0.5 rounded-full">✓ Aktiv</span>
         </div>
       </div>
 
@@ -522,14 +522,14 @@ export function MasterCard({ master, onClick }: { master: Master; onClick?: () =
           onClick={() => setShowContact(!showContact)}
         >
           <Phone className="w-3.5 h-3.5" />
-          Kapcsolat
+          Kontakt
         </button>
         <button
           className="flex-1 flex items-center justify-center gap-1 h-9 rounded-xl font-bold text-xs text-white transition-all hover:brightness-110 shadow-sm"
           style={{ background: cat.color }}
           onClick={onClick}
         >
-          Profil <ChevronRight className="w-3.5 h-3.5" />
+          Ansehen <ChevronRight className="w-3.5 h-3.5" />
         </button>
       </div>
     </div>

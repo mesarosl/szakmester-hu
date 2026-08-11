@@ -14,7 +14,7 @@ function useInView(threshold = 0.1) {
   return { ref, inView };
 }
 
-/* ── Animált számláló ── */
+/* ── Animierter Zähler ── */
 function Counter({ target, suffix = "", inView }: { target: number; suffix?: string; inView: boolean }) {
   const [val, setVal] = useState(0);
   useEffect(() => {
@@ -28,10 +28,10 @@ function Counter({ target, suffix = "", inView }: { target: number; suffix?: str
     }, 30);
     return () => clearInterval(timer);
   }, [inView, target]);
-  return <span>{val.toLocaleString("hu-HU")}{suffix}</span>;
+  return <span>{val.toLocaleString("de-DE")}{suffix}</span>;
 }
 
-/* ── Benefit kártya ── */
+/* ── Vorteilskarte ── */
 function BenefitCard({ emoji, title, desc, detail, color, delay, inView }: {
   emoji: string; title: string; desc: string; detail: string[];
   color: string; delay: number; inView: boolean;
@@ -60,7 +60,7 @@ function BenefitCard({ emoji, title, desc, detail, color, delay, inView }: {
   );
 }
 
-/* ── Forgalom magyarázat kártya ── */
+/* ── Besuchererklärungskarte ── */
 function TrafficCard({ icon, title, desc, delay, inView }: {
   icon: string; title: string; desc: string; delay: number; inView: boolean;
 }) {
@@ -82,20 +82,20 @@ function TrafficCard({ icon, title, desc, delay, inView }: {
   );
 }
 
-/* ── Folyamat: Munkabörze → Szakember ── */
+/* ── Ablauf: Jobbörse → Fachmann ── */
 function WorkflowDiagram({ inView }: { inView: boolean }) {
   return (
     <div className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-0 my-6">
       {[
-        { emoji: "🏠", label: "Megrendelő feladja\na hirdetést" },
+        { emoji: "🏠", label: "Auftraggeber gibt\ndas Inserat auf" },
         { arrow: true },
-        { emoji: "⚙️", label: "Rendszer keres\na kategóriában" },
+        { emoji: "⚙️", label: "System sucht\nin der Kategorie" },
         { arrow: true },
-        { emoji: "📨", label: "Értesítés megy\naz Ön profilára" },
+        { emoji: "📨", label: "Benachrichtigung\nan Ihr Profil" },
         { arrow: true },
-        { emoji: "📞", label: "Ön felhívja\na megrendelőt" },
+        { emoji: "📞", label: "Sie rufen den\nAuftraggeber an" },
         { arrow: true },
-        { emoji: "💰", label: "Megkapja\na munkát" },
+        { emoji: "💰", label: "Sie erhalten\nden Auftrag" },
       ].map((item, i) => {
         if ("arrow" in item) {
           return (
@@ -140,34 +140,34 @@ export function SzakmesterBenefits() {
   return (
     <div className="mt-12">
 
-      {/* ── Fejléc ── */}
+      {/* ── Kopfbereich ── */}
       <div className="bg-gradient-to-br from-[#0f1f4a] to-[#1e3a8a] py-12 px-4">
         <div className="container mx-auto text-center">
           <span className="inline-block bg-[#f97316]/20 text-[#fbbf24] text-xs font-black uppercase tracking-widest px-3 py-1 rounded-full mb-3">
-            Miért éri meg itt lenni?
+            Warum lohnt es sich, hier dabei zu sein?
           </span>
           <h2 className="text-2xl md:text-3xl font-black text-white mb-3">
-            Több forrásból jönnek a megrendelők — egyszerre
+            Auftraggeber kommen aus mehreren Quellen — gleichzeitig
           </h2>
           <p className="text-blue-200 text-sm max-w-xl mx-auto">
-            Ez az oldal nem csak keresőt üzemeltet — munkabörze, munkakereső adatbázis és szakember katalógus egyszerre.
-            Ezért olyan magas a látogatottság.
+            Diese Seite betreibt nicht nur eine Suche — Jobbörse, Arbeitssuchenden-Datenbank und Fachleute-Katalog gleichzeitig.
+            Deshalb ist die Besucherzahl so hoch.
           </p>
         </div>
       </div>
 
-      {/* ── 4 fő benefit kártya ── */}
+      {/* ── 4 Hauptvorteile ── */}
       <div ref={benefitsView.ref} className="bg-gray-50 py-12 px-4">
         <div className="container mx-auto">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             <BenefitCard
               emoji="📋"
-              title="Munkabörze hirdetők megtalálják"
-              desc="Akik munkát hirdetnek a Munkabörze oldalon, az Ön profiljára is rátalálnak — ha a kategóriája és körzetük egyezik."
+              title="Auftraggeber der Jobbörse finden Sie"
+              desc="Wer auf der Jobbörse einen Auftrag inseriert, findet auch Ihr Profil — sofern Kategorie und Umkreis übereinstimmen."
               detail={[
-                "Automatikus értesítés minden hirdetésről",
-                "Nem kell figyelni az oldalt — jön az értesítés",
-                "60 km-es körzetből is jönnek hirdetések",
+                "Automatische Benachrichtigung bei jedem Inserat",
+                "Kein Beobachten der Seite nötig — Nachricht kommt zu Ihnen",
+                "Inserate auch aus dem 60-km-Umkreis",
               ]}
               color="border-[#f97316]"
               delay={0}
@@ -175,12 +175,12 @@ export function SzakmesterBenefits() {
             />
             <BenefitCard
               emoji="🔍"
-              title="Szakmester keresőből jönnek"
-              desc="A megrendelők a térképen és a keresőben is rátalálnak az Ön profiljára, akár megy is a megye szomszédjából."
+              title="Besucher der Fachleute-Suche finden Sie"
+              desc="Auftraggeber finden Ihr Profil auf der Karte und in der Suche — auch aus benachbarten Bezirken."
               detail={[
-                "Saját profiloldal a neve és szaktudása",
-                "TikTok, Instagram, Facebook linkek",
-                "Munkafotók referenciával",
+                "Eigene Profilseite mit Name und Fachkenntnissen",
+                "TikTok, Instagram, Facebook-Links",
+                "Referenzfotos mit Beschreibung",
               ]}
               color="border-[#1e3a8a]"
               delay={120}
@@ -188,12 +188,12 @@ export function SzakmesterBenefits() {
             />
             <BenefitCard
               emoji="👷"
-              title="Alkalmi munkásokat találhat"
-              desc="Ha vállalkozóként kisegítőre van szüksége egy munkához, a Munkát keresők listájából közvetlenül felhívhatja őket."
+              title="Aushilfskräfte finden"
+              desc="Wenn Sie als Unternehmer eine Hilfskraft für einen Auftrag benötigen, können Sie diese direkt aus der Arbeitssuchenden-Liste anrufen."
               detail={[
-                "Megye szerinti szűrő a munkakeresőkre",
-                "Közvetlen telefon — nincs közvetítő iroda",
-                "Részmunkaidős és alkalmi munkások is",
+                "Bezirksfilter für Arbeitssuchende",
+                "Direktes Telefon — kein Vermittlungsbüro",
+                "Auch Teilzeit- und Aushilfskräfte",
               ]}
               color="border-emerald-500"
               delay={240}
@@ -201,12 +201,12 @@ export function SzakmesterBenefits() {
             />
             <BenefitCard
               emoji="🤝"
-              title="Közvetítő nélkül, direkt"
-              desc="Minden kapcsolat Ön és a megrendelő (vagy munkakereső) között zajlik — nincs harmadik fél, nincs jutalék, nincs közvetítési díj."
+              title="Ohne Vermittler, direkt"
+              desc="Alle Kontakte laufen direkt zwischen Ihnen und dem Auftraggeber (oder Arbeitssuchenden) — kein Dritter, keine Provision, keine Vermittlungsgebühr."
               detail={[
-                "100%-ban Ön egyezik meg az árban",
-                "Nincsen kötelező felhasználói díj",
-                "Az alap profil ingyenes és korlátlan ideig aktív",
+                "100 % Sie verhandeln den Preis",
+                "Keine Pflichtnutzergebühr",
+                "Das Basisprofil ist dauerhaft kostenlos und aktiv",
               ]}
               color="border-purple-500"
               delay={360}
@@ -216,7 +216,7 @@ export function SzakmesterBenefits() {
         </div>
       </div>
 
-      {/* ── Munkabörze folyamat az Ön szemszögéből ── */}
+      {/* ── Jobbörse-Ablauf aus Ihrer Sicht ── */}
       <div ref={workerView.ref} className="bg-[#0f1f4a] py-10 px-4">
         <div className="container mx-auto">
           <div
@@ -227,10 +227,10 @@ export function SzakmesterBenefits() {
             }}
           >
             <h3 className="text-lg font-black text-white mb-1">
-              Hogyan kap munkát a Munkabörze hirdetésből?
+              Wie erhalten Sie Aufträge über die Jobbörse?
             </h3>
             <p className="text-blue-300 text-sm">
-              A megrendelő feladja a hirdetést — Ön megkapja, és elsőként hívja
+              Der Auftraggeber gibt das Inserat auf — Sie erhalten es und rufen als Erster an
             </p>
           </div>
           <WorkflowDiagram inView={workerView.inView} />
@@ -242,27 +242,27 @@ export function SzakmesterBenefits() {
             }}
           >
             <span className="inline-block bg-[#f97316]/20 border border-[#f97316]/30 text-[#fbbf24] text-xs font-semibold px-4 py-1.5 rounded-full">
-              ⚡ Perceken belül megkapja az értesítést — az elsők közt ajánlkozhat
+              ⚡ Sie erhalten die Benachrichtigung in Minuten — und können als Erster ein Angebot machen
             </span>
           </div>
         </div>
       </div>
 
-      {/* ── Statisztikák (animált számok) ── */}
+      {/* ── Statistiken (animierte Zahlen) ── */}
       <div ref={statsView.ref} className="bg-white py-10 px-4 border-b">
         <div className="container mx-auto">
           <p
             className="text-center text-xs font-black uppercase tracking-widest text-gray-400 mb-6"
             style={{ opacity: statsView.inView ? 1 : 0, transition: "opacity 0.5s ease" }}
           >
-            Aktuális adatok
+            Aktuelle Zahlen
           </p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             {[
-              { target: 282, suffix: "+", label: "Regisztrált\nszakember", color: "text-[#f97316]" },
-              { target: 2693, suffix: "", label: "Profil\nmegtekintés", color: "text-[#1e3a8a]" },
-              { target: 36, suffix: "", label: "Szakma\nkategória", color: "text-emerald-600" },
-              { target: 271, suffix: "+", label: "Lefedett\ntelepülés", color: "text-purple-600" },
+              { target: 282, suffix: "+", label: "Registrierte\nFachleute", color: "text-[#f97316]" },
+              { target: 2693, suffix: "", label: "Profil-\naufrufe", color: "text-[#1e3a8a]" },
+              { target: 36, suffix: "", label: "Gewerke-\nkategorien", color: "text-emerald-600" },
+              { target: 271, suffix: "+", label: "Abgedeckte\nOrte", color: "text-purple-600" },
             ].map((s, i) => (
               <div
                 key={i}
@@ -282,7 +282,7 @@ export function SzakmesterBenefits() {
         </div>
       </div>
 
-      {/* ── Miért ilyen látogatott ── */}
+      {/* ── Warum so viele Besucher ── */}
       <div ref={trafficView.ref} className="bg-gradient-to-br from-[#1e3a8a] to-[#0f1f4a] py-12 px-4">
         <div className="container mx-auto">
           <div
@@ -293,20 +293,20 @@ export function SzakmesterBenefits() {
             }}
           >
             <h3 className="text-xl font-black text-white mb-2">
-              📈 Miért ilyen látogatott ez az oldal?
+              📈 Warum hat diese Seite so viele Besucher?
             </h3>
             <p className="text-blue-200 text-sm max-w-lg mx-auto">
-              Mert nem csak egy funkciót tölt be — ezért jönnek ide azok is, akik nem kifejezetten szakembert keresnek.
+              Weil sie nicht nur eine Funktion erfüllt — deshalb kommen auch Menschen, die nicht gezielt einen Fachmann suchen.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto mb-8">
-            <TrafficCard icon="🗺️" title="Interaktív Magyarország térkép" desc="Megye alapú keresés — sokan csak böngésznek, de közben megtalálják az Ön profilját" delay={0} inView={trafficView.inView} />
-            <TrafficCard icon="📋" title="Munkabörze oldal" desc="A hirdetők minden nap felkeresik — és miközben itt vannak, a szakembert is megnézik" delay={100} inView={trafficView.inView} />
-            <TrafficCard icon="🔍" title="Munkát keresők listája" desc="Vállalkozók és cégek keresnek kisegítőt — ők a szakembert is felkutatják" delay={200} inView={trafficView.inView} />
-            <TrafficCard icon="💡" title="Tippek & Trükkök blog" desc="Felhasználók a cikkek miatt jönnek, de a keresőben is rákattintanak a profilokra" delay={300} inView={trafficView.inView} />
-            <TrafficCard icon="🏠" title="Kategória böngésző" desc="12+ szakmakategória — az érdeklődők szakmánként böngészik a szakembereket" delay={400} inView={trafficView.inView} />
-            <TrafficCard icon="📣" title="Reklámok és bannerek" desc="Hirdetők is meglátogatják az oldalt — így az össz forgalom még magasabb" delay={500} inView={trafficView.inView} />
+            <TrafficCard icon="🗺️" title="Interaktive Österreich-Karte" desc="Bezirksbasierte Suche — viele surfen nur, finden dabei aber Ihr Profil" delay={0} inView={trafficView.inView} />
+            <TrafficCard icon="📋" title="Jobbörse-Seite" desc="Inserenten besuchen die Seite täglich — und schauen sich dabei auch die Fachleute an" delay={100} inView={trafficView.inView} />
+            <TrafficCard icon="🔍" title="Liste der Arbeitssuchenden" desc="Unternehmer und Firmen suchen Aushilfen — sie schauen sich auch Fachleute an" delay={200} inView={trafficView.inView} />
+            <TrafficCard icon="💡" title="Tipps & Tricks Blog" desc="Nutzer kommen wegen der Artikel, klicken in der Suche aber auch auf Profile" delay={300} inView={trafficView.inView} />
+            <TrafficCard icon="🏠" title="Kategorie-Browser" desc="12+ Gewerke-Kategorien — Interessenten durchsuchen Fachleute nach Gewerk" delay={400} inView={trafficView.inView} />
+            <TrafficCard icon="📣" title="Werbung und Banner" desc="Auch Inserenten besuchen die Seite — dadurch ist der Gesamtverkehr noch höher" delay={500} inView={trafficView.inView} />
           </div>
 
           {/* CTA */}
@@ -319,17 +319,17 @@ export function SzakmesterBenefits() {
             }}
           >
             <p className="text-blue-300 text-sm mb-4">
-              Mindez azt jelenti: az Ön profilja <strong className="text-white">sokkal több emberhez eljut</strong>, mint egy egyszerű hirdetőtáblán
+              Das bedeutet: Ihr Profil erreicht <strong className="text-white">viel mehr Menschen</strong>, als ein einfaches schwarzes Brett
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               <Link href="/regisztracio/mester">
                 <button className="bg-[#f97316] hover:bg-[#ea6c0a] text-[#0f1f4a] font-black px-8 py-3.5 rounded-2xl shadow-lg transition-all hover:scale-105 text-sm">
-                  🔨 Regisztrálok mesterként →
+                  🔨 Als Fachmann registrieren →
                 </button>
               </Link>
               <Link href="/belepés">
                 <button className="border-2 border-white/30 text-white hover:bg-white/10 font-bold px-6 py-3.5 rounded-2xl transition-all text-sm">
-                  Már van fiókom — Belépés
+                  Ich habe bereits ein Konto — Anmelden
                 </button>
               </Link>
             </div>
