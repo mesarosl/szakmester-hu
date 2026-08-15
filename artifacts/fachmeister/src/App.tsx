@@ -45,37 +45,43 @@ const queryClient = new QueryClient({
 
 function Router() {
   return (
-    <Layout>
-      <Switch>
-        <Route path="/" component={Home} />
-        <Route path="/meister" component={Fachleute} />
-        <Route path="/meister/:id" component={MasterProfile} />
-        <Route path="/jobborse" component={Jobborse} />
-        <Route path="/jobborse/:id" component={JobDetail} />
-        <Route path="/kontakt" component={Kontakt} />
-        <Route path="/tipps-tricks" component={TippsTricks} />
-        <Route path="/berufe" component={BerufeUebersicht} />
-        <Route path="/berufe/:slug" component={BerufeDetail} />
-        <Route path="/inserat-aufgeben" component={InseratAufgeben} />
-        <Route path="/werbematerialien" component={Werbematerialien} />
-        <Route path="/arbeitssuchende" component={Arbeitssuchende} />
-        <Route path="/agb" component={Agb} />
-        <Route path="/datenschutz" component={Datenschutz} />
-        <Route path="/cookie-richtlinien" component={CookieRichtlinien} />
-        <Route path="/preise" component={Preise} />
-        <Route path="/impressum" component={Impressum} />
-        <Route path="/uber-uns" component={UberUns} />
-        <Route path="/richtlinien" component={Richtlinien} />
-        <Route path="/registrierung/handwerker" component={HandwerkerRegistrierung} />
-        <Route path="/registrierung/arbeiter" component={ArbeiterRegistrierung} />
-        <Route path="/registrierung/auftraggeber" component={AuftraggeberRegistrierung} />
-        <Route path="/anmelden" component={Anmelden} />
-        <Route path="/at" component={Austria} />
-        <Route path="/de" component={Germany} />
-        <Route path="/admin" component={FachAdmin} />
-        <Route component={NotFound} />
-      </Switch>
-    </Layout>
+    <Switch>
+      {/* Admin — Layout nélkül (nincs site header/nav) */}
+      <Route path="/admin" component={FachAdmin} />
+      {/* Minden más route Layout-tal */}
+      <Route>
+        <Layout>
+          <Switch>
+            <Route path="/" component={Home} />
+            <Route path="/meister" component={Fachleute} />
+            <Route path="/meister/:id" component={MasterProfile} />
+            <Route path="/jobborse" component={Jobborse} />
+            <Route path="/jobborse/:id" component={JobDetail} />
+            <Route path="/kontakt" component={Kontakt} />
+            <Route path="/tipps-tricks" component={TippsTricks} />
+            <Route path="/berufe" component={BerufeUebersicht} />
+            <Route path="/berufe/:slug" component={BerufeDetail} />
+            <Route path="/inserat-aufgeben" component={InseratAufgeben} />
+            <Route path="/werbematerialien" component={Werbematerialien} />
+            <Route path="/arbeitssuchende" component={Arbeitssuchende} />
+            <Route path="/agb" component={Agb} />
+            <Route path="/datenschutz" component={Datenschutz} />
+            <Route path="/cookie-richtlinien" component={CookieRichtlinien} />
+            <Route path="/preise" component={Preise} />
+            <Route path="/impressum" component={Impressum} />
+            <Route path="/uber-uns" component={UberUns} />
+            <Route path="/richtlinien" component={Richtlinien} />
+            <Route path="/registrierung/handwerker" component={HandwerkerRegistrierung} />
+            <Route path="/registrierung/arbeiter" component={ArbeiterRegistrierung} />
+            <Route path="/registrierung/auftraggeber" component={AuftraggeberRegistrierung} />
+            <Route path="/anmelden" component={Anmelden} />
+            <Route path="/at" component={Austria} />
+            <Route path="/de" component={Germany} />
+            <Route component={NotFound} />
+          </Switch>
+        </Layout>
+      </Route>
+    </Switch>
   );
 }
 
