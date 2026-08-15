@@ -1,8 +1,15 @@
 /**
- * FachAdmin.tsx — Identisch mit dem szakmester Admin-Panel
- * Login → Länderauswahl → Dashboard (gleiche Struktur wie Dashboard.tsx)
+ * FachAdmin.tsx — Dashboard.tsx PONTOS MÁSOLATA (fachmeister.eu)
+ * Login → Dashboard  (azonos struktúra mint szakmester admin)
+ * Különbség:
+ *  - FACHMEISTER.EU branding
+ *  - Két ország-csoport: 🇦🇹 Österreich | 🇩🇪 Deutschland
+ *  - AT Moderátor: csak AT group látható
+ *  - DE Moderátor: csak DE group látható
+ *  - Főadmin (fachmeister2024): mindkét group látható
  */
 import { useState } from "react";
+import { fachApi, type FachCountry } from "../lib/fach-api";
 import FachStatsTab from "./admin/FachStatsTab";
 import FachMastersTab from "./admin/FachMastersTab";
 import FachJobsTab from "./admin/FachJobsTab";
@@ -12,30 +19,51 @@ import FachSeekersTab from "./admin/FachSeekersTab";
 import FachBannersTab from "./admin/FachBannersTab";
 import FachArticlesTab from "./admin/FachArticlesTab";
 import FachSubscriptionsTab from "./admin/FachSubscriptionsTab";
+import FachModeratorsTab from "./admin/FachModeratorsTab";
 
-// ─── AUTH ─────────────────────────────────────────────────────────────────────
-const ADMIN_PW    = "fachmeister2024";
-const SESSION_KEY = "fach_admin_v3";
-const SESSION_CTY = "fach_admin_country";
+// ─── CONSTANTS ────────────────────────────────────────────────────────────────
+const ADMIN_PW = "fachmeister2024";
+const SESSION_KEY = "fach_admin_v4";
+
+// ─── USER INFO ────────────────────────────────────────────────────────────────
+export interface FachUserInfo {
+  role: "admin" | "moderator";
+  country: FachCountry;
+  name: string;
+  permissions: string[];
+}
 
 // ─── LOGIN PAGE ───────────────────────────────────────────────────────────────
-function LoginPage({ onLogin }: { onLogin: () => void }) {
+type LoginRole = "admin" | "moderator";
+
+function LoginPage({ onLogin }: { onLogin: (info: FachUserInfo) => void }) {
+  const [role, setRole] = useState<LoginRole>("admin");
+  const [username, setUsername] = useState("");
   const [pw, setPw] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setLoading(true);
     setError("");
-    await new Promise(r => setTimeout(r, 300));
-    if (pw === ADMIN_PW) {
-      sessionStorage.setItem(SESSION_KEY, "1");
-      onLogin();
-    } else {
-      setError("Falsches Passwort. Bitte erneut versuchen.");
+    setLoading(true);
+
+    try {
+      if (role === "admin") {
+        // Client-side check for Hauptadmin
+        if (pw !== ADMIN_PW) throw new Error("Falsches Passwort.");
+        onLogin({ role: "admin", country: "both", name: "Hauptadmin", permissions: ["all"] });
+      } else {
+        // Server-side moderator login
+        if (!username || !pw) throw new Error("Benutzername und Passwort erforderlich.");
+        const res = await fachApi.loginModerator(username, pw);
+        onLogin({ role: "moderator", country: res.country, name: res.name, permissions: res.permissions });
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Anmeldefehler.");
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   }
 
   return (
@@ -52,30 +80,59 @@ function LoginPage({ onLogin }: { onLogin: () => void }) {
             <p className="text-muted-foreground text-sm mt-0.5">Nur autorisierter Zugang</p>
           </div>
 
-          {/* Rolle Auswahl — nur Hauptadmin */}
+          {/* Szerepkör választó — identisch LoginPage.tsx-szel */}
           <div className="flex rounded-xl border border-border overflow-hidden mb-5">
-            <div className="flex-1 py-2.5 text-sm font-bold text-center bg-primary text-primary-foreground">
+            <button
+              type="button"
+              onClick={() => { setRole("admin"); setError(""); }}
+              className={`flex-1 py-2.5 text-sm font-bold transition-colors ${
+                role === "admin" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted"
+              }`}
+            >
               👑 Hauptadmin
-            </div>
+            </button>
+            <button
+              type="button"
+              onClick={() => { setRole("moderator"); setError(""); }}
+              className={`flex-1 py-2.5 text-sm font-bold transition-colors ${
+                role === "moderator" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted"
+              }`}
+            >
+              👤 Moderator
+            </button>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
+            {role === "moderator" && (
+              <div>
+                <label className="block text-sm font-medium text-foreground mb-1">Benutzername</label>
+                <input
+                  type="text"
+                  value={username}
+                  onChange={e => { setUsername(e.target.value); setError(""); }}
+                  className="w-full px-4 py-2.5 rounded-xl border border-input bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 text-sm"
+                  placeholder="benutzername"
+                  autoFocus
+                  required
+                />
+              </div>
+            )}
             <div>
               <label className="block text-sm font-medium text-foreground mb-1">Passwort</label>
               <input
                 type="password"
                 value={pw}
-                onChange={(e) => { setPw(e.target.value); setError(""); }}
+                onChange={e => { setPw(e.target.value); setError(""); }}
                 className="w-full px-4 py-2.5 rounded-xl border border-input bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 text-sm"
                 placeholder="••••••••••"
-                autoFocus
+                autoFocus={role === "admin"}
                 required
               />
             </div>
             {error && <p className="text-destructive text-sm">{error}</p>}
             <button
               type="submit"
-              disabled={loading || !pw}
+              disabled={loading || !pw || (role === "moderator" && !username)}
               className="w-full py-2.5 rounded-xl bg-primary text-primary-foreground font-semibold text-sm hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {loading ? "Anmeldung..." : "Einloggen ins Admin-Bereich"}
@@ -87,120 +144,80 @@ function LoginPage({ onLogin }: { onLogin: () => void }) {
   );
 }
 
-// ─── COUNTRY SELECTOR ─────────────────────────────────────────────────────────
-type Country = "at" | "de";
-
-function CountrySelector({ onSelect }: { onSelect: (c: Country) => void }) {
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-background">
-      <div className="w-full max-w-lg px-4">
-        <div className="text-center mb-10">
-          <div className="text-3xl font-black mb-2 tracking-tight">
-            <span style={{ color: "#f97316" }}>FACH</span>
-            <span className="text-foreground">MEISTER</span>
-            <span className="text-muted-foreground text-sm font-normal">.eu</span>
-          </div>
-          <h2 className="text-xl font-bold text-foreground mt-2">Land auswählen</h2>
-          <p className="text-muted-foreground text-sm mt-1">Wählen Sie das Land, das Sie verwalten möchten</p>
-        </div>
-        <div className="grid grid-cols-2 gap-6">
-          <button
-            onClick={() => onSelect("at")}
-            className="group bg-card border-2 border-border hover:border-primary rounded-2xl p-8 flex flex-col items-center gap-4 transition-all hover:shadow-lg hover:-translate-y-1"
-          >
-            <span className="text-7xl">🇦🇹</span>
-            <div className="text-center">
-              <div className="font-black text-xl text-foreground group-hover:text-primary transition-colors">Österreich</div>
-              <div className="text-sm text-muted-foreground mt-1">AT · Österreichischer Markt</div>
-            </div>
-          </button>
-          <button
-            onClick={() => onSelect("de")}
-            className="group bg-card border-2 border-border hover:border-primary rounded-2xl p-8 flex flex-col items-center gap-4 transition-all hover:shadow-lg hover:-translate-y-1"
-          >
-            <span className="text-7xl">🇩🇪</span>
-            <div className="text-center">
-              <div className="font-black text-xl text-foreground group-hover:text-primary transition-colors">Deutschland</div>
-              <div className="text-sm text-muted-foreground mt-1">DE · Deutscher Markt</div>
-            </div>
-          </button>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 // ─── TAB TYPES ────────────────────────────────────────────────────────────────
 type Tab =
-  | "at-overview" | "at-masters" | "at-jobs" | "at-categories" | "at-users"
-  | "at-seekers" | "at-banners" | "at-articles" | "at-subscriptions"
-  | "de-overview" | "de-masters" | "de-jobs" | "de-categories" | "de-users"
-  | "de-seekers" | "de-banners" | "de-articles" | "de-subscriptions";
+  | "at-overview" | "at-categories" | "at-moderation" | "at-masters"
+  | "at-jobs" | "at-users" | "at-seekers" | "at-banners"
+  | "at-articles" | "at-subscriptions" | "at-moderators"
+  | "de-overview" | "de-categories" | "de-moderation" | "de-masters"
+  | "de-jobs" | "de-users" | "de-seekers" | "de-banners"
+  | "de-articles" | "de-subscriptions" | "de-moderators";
 
-function buildTabGroups() {
-  const tabs = [
-    { id: "overview" as const, label: "📊 Übersicht" },
-    { id: "masters" as const, label: "👷 Handwerker" },
-    { id: "jobs" as const, label: "📋 Jobbörse" },
-    { id: "categories" as const, label: "📂 Kategorien" },
-    { id: "users" as const, label: "👥 Benutzer" },
-    { id: "seekers" as const, label: "🔍 Arbeitssuchende" },
-    { id: "banners" as const, label: "🖼️ Banner" },
-    { id: "articles" as const, label: "📝 Artikel" },
-    { id: "subscriptions" as const, label: "💳 Abonnements" },
+function buildTabGroups(isAdmin: boolean): Array<{
+  label: string;
+  country: FachCountry;
+  tabs: Array<{ id: Tab; label: string }>;
+}> {
+  const baseTabs = (prefix: "at" | "de") => [
+    { id: `${prefix}-overview` as Tab,       label: "📊 Übersicht" },
+    { id: `${prefix}-categories` as Tab,     label: "📂 Kategorien" },
+    { id: `${prefix}-moderation` as Tab,     label: "🚦 Moderierung" },
+    { id: `${prefix}-masters` as Tab,        label: "👷 Handwerker" },
+    { id: `${prefix}-jobs` as Tab,           label: "📋 Jobbörse" },
+    { id: `${prefix}-users` as Tab,          label: "👥 Benutzer" },
+    { id: `${prefix}-seekers` as Tab,        label: "🔍 Arbeitssuchende" },
+    { id: `${prefix}-banners` as Tab,        label: "🖼️ Banner" },
+    { id: `${prefix}-articles` as Tab,       label: "📝 Artikel" },
+    { id: `${prefix}-subscriptions` as Tab,  label: "💳 Abonnements" },
+    ...(isAdmin ? [{ id: `${prefix}-moderators` as Tab, label: "👤 Moderatoren" }] : []),
   ];
   return [
-    {
-      label: "🇦🇹 Österreich",
-      country: "at" as Country,
-      tabs: tabs.map(t => ({ id: `at-${t.id}` as Tab, label: t.label })),
-    },
-    {
-      label: "🇩🇪 Deutschland",
-      country: "de" as Country,
-      tabs: tabs.map(t => ({ id: `de-${t.id}` as Tab, label: t.label })),
-    },
+    { label: "🇦🇹 Österreich", country: "at" as FachCountry, tabs: baseTabs("at") },
+    { label: "🇩🇪 Deutschland", country: "de" as FachCountry, tabs: baseTabs("de") },
   ];
 }
 
 // ─── DASHBOARD ────────────────────────────────────────────────────────────────
-function Dashboard({
-  country,
-  onChangeCountry,
-  onLogout,
-}: {
-  country: Country;
-  onChangeCountry: () => void;
-  onLogout: () => void;
-}) {
-  const TAB_GROUPS = buildTabGroups();
-  const activeGroupIndex = country === "at" ? 0 : 1;
-  const [activeGroup, setActiveGroup] = useState<number>(activeGroupIndex);
-  const [tab, setTab] = useState<Tab>(TAB_GROUPS[activeGroupIndex].tabs[0].id);
+function Dashboard({ onLogout, userInfo }: { onLogout: () => void; userInfo: FachUserInfo }) {
+  const isAdmin = userInfo.role === "admin";
+  const ALL_GROUPS = buildTabGroups(isAdmin);
 
-  const currentGroupTabs = TAB_GROUPS[activeGroup].tabs;
+  // Szűrés: moderátor csak a saját country-ját látja
+  const visibleGroups = isAdmin
+    ? ALL_GROUPS
+    : ALL_GROUPS.filter(g => g.country === userInfo.country || userInfo.country === "both");
+
+  const [activeGroupIdx, setActiveGroupIdx] = useState(0);
+  const [tab, setTab] = useState<Tab>(visibleGroups[0]?.tabs[0]?.id ?? "at-overview");
+
+  const currentGroup = visibleGroups[activeGroupIdx];
+  const currentTabs = currentGroup?.tabs ?? [];
+
+  function handleGroupChange(idx: number) {
+    setActiveGroupIdx(idx);
+    setTab(visibleGroups[idx]?.tabs[0]?.id ?? "at-overview");
+  }
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      {/* Header — identisch mit Dashboard.tsx */}
+      {/* Header — identisch Dashboard.tsx-szel */}
       <header className="bg-card border-b border-border px-6 py-3 flex items-center justify-between sticky top-0 z-20 shadow-sm">
         <div className="flex items-center gap-3">
           <div>
             <h1 className="font-bold text-foreground text-lg leading-tight">Admin Panel</h1>
-            <p className="text-xs text-muted-foreground">fachmeister.eu · {country === "at" ? "🇦🇹 Österreich" : "🇩🇪 Deutschland"}</p>
+            <p className="text-xs text-muted-foreground">fachmeister.eu</p>
           </div>
         </div>
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-muted/60 border border-border">
-            <span className="text-sm">👑</span>
-            <span className="text-sm font-semibold text-foreground">Hauptadmin</span>
+            <span className="text-sm">{isAdmin ? "👑" : "👤"}</span>
+            <span className="text-sm font-semibold text-foreground">{userInfo.name}</span>
+            {!isAdmin && (
+              <span className="text-xs bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full font-bold">
+                {userInfo.country === "at" ? "🇦🇹 AT" : userInfo.country === "de" ? "🇩🇪 DE" : "🌍"} Moderator
+              </span>
+            )}
           </div>
-          <button
-            onClick={onChangeCountry}
-            className="text-sm text-muted-foreground hover:text-foreground transition-colors px-3 py-1.5 rounded-lg hover:bg-muted/60 border border-border font-semibold"
-          >
-            {country === "at" ? "🇦🇹" : "🇩🇪"} Land wechseln
-          </button>
           <button
             onClick={onLogout}
             className="text-sm text-muted-foreground hover:text-destructive transition-colors px-3 py-1.5 rounded-lg hover:bg-destructive/10"
@@ -210,20 +227,17 @@ function Dashboard({
         </div>
       </header>
 
-      {/* Two-level tab navigation — identisch mit Dashboard.tsx */}
+      {/* Two-level tab navigation — IDENTISCH Dashboard.tsx-szel */}
       <div className="border-b border-border bg-card">
         <div className="max-w-7xl mx-auto px-6">
           {/* Group row */}
           <div className="flex gap-1 border-b border-transparent -mb-px">
-            {TAB_GROUPS.map((group, gi) => (
+            {visibleGroups.map((group, gi) => (
               <button
                 key={gi}
-                onClick={() => {
-                  setActiveGroup(gi);
-                  setTab(TAB_GROUPS[gi].tabs[0].id);
-                }}
+                onClick={() => handleGroupChange(gi)}
                 className={`px-5 py-3 text-sm font-bold border-b-2 transition-colors whitespace-nowrap ${
-                  activeGroup === gi
+                  activeGroupIdx === gi
                     ? "border-primary text-primary"
                     : "border-transparent text-muted-foreground hover:text-foreground"
                 }`}
@@ -234,7 +248,7 @@ function Dashboard({
           </div>
           {/* Tab row */}
           <div className="flex gap-1 overflow-x-auto pt-1 pb-0">
-            {currentGroupTabs.map((t) => (
+            {currentTabs.map(t => (
               <button
                 key={t.id}
                 onClick={() => setTab(t.id)}
@@ -253,56 +267,67 @@ function Dashboard({
 
       {/* Content */}
       <main className="flex-1 max-w-7xl mx-auto w-full px-6 py-8">
-        {(tab === "at-overview"       || tab === "de-overview")       && <FachStatsTab />}
-        {(tab === "at-masters"        || tab === "de-masters")        && <FachMastersTab />}
-        {(tab === "at-jobs"           || tab === "de-jobs")           && <FachJobsTab />}
-        {(tab === "at-categories"     || tab === "de-categories")     && <FachCategoriesTab />}
-        {(tab === "at-users"          || tab === "de-users")          && <FachUsersTab />}
-        {(tab === "at-seekers"        || tab === "de-seekers")        && <FachSeekersTab />}
-        {(tab === "at-banners"        || tab === "de-banners")        && <FachBannersTab />}
-        {(tab === "at-articles"       || tab === "de-articles")       && <FachArticlesTab />}
-        {(tab === "at-subscriptions"  || tab === "de-subscriptions")  && <FachSubscriptionsTab />}
+        {(tab === "at-overview"      || tab === "de-overview")      && <FachStatsTab />}
+        {(tab === "at-categories"    || tab === "de-categories")    && <FachCategoriesTab />}
+        {(tab === "at-moderation"    || tab === "de-moderation")    && <FachModerationTab />}
+        {(tab === "at-masters"       || tab === "de-masters")       && <FachMastersTab />}
+        {(tab === "at-jobs"          || tab === "de-jobs")          && <FachJobsTab />}
+        {(tab === "at-users"         || tab === "de-users")         && <FachUsersTab />}
+        {(tab === "at-seekers"       || tab === "de-seekers")       && <FachSeekersTab />}
+        {(tab === "at-banners"       || tab === "de-banners")       && <FachBannersTab />}
+        {(tab === "at-articles"      || tab === "de-articles")      && <FachArticlesTab />}
+        {(tab === "at-subscriptions" || tab === "de-subscriptions") && <FachSubscriptionsTab />}
+        {(tab === "at-moderators"    || tab === "de-moderators")    && <FachModeratorsTab />}
       </main>
     </div>
   );
 }
 
+// ─── MODERATION TAB PLACEHOLDER (full tab to add later) ───────────────────────
+function FachModerationTab() {
+  return (
+    <div className="rounded-2xl border border-border bg-card p-8 text-center text-muted-foreground">
+      <div className="text-4xl mb-3">🚦</div>
+      <h2 className="text-lg font-bold text-foreground mb-2">Moderierung</h2>
+      <p className="text-sm">
+        Hier werden noch nicht genehmigte Handwerker-Profile und Jobbörse-Inserate angezeigt.<br />
+        Nutzen Sie in der Zwischenzeit die Tabs <strong>👷 Handwerker</strong> und <strong>📋 Jobbörse</strong> für die Genehmigung.
+      </p>
+    </div>
+  );
+}
+
 // ─── ROOT ─────────────────────────────────────────────────────────────────────
-type Screen = "login" | "country" | "dashboard";
+type Screen = "login" | "dashboard";
 
 export function FachAdmin() {
-  const [screen, setScreen] = useState<Screen>(() =>
-    sessionStorage.getItem(SESSION_KEY) === "1" ? "country" : "login"
-  );
-  const [country, setCountry] = useState<Country>(() =>
-    (sessionStorage.getItem(SESSION_CTY) as Country | null) ?? "at"
-  );
+  const [screen, setScreen] = useState<Screen>(() => {
+    try {
+      const saved = sessionStorage.getItem(SESSION_KEY);
+      if (saved) { JSON.parse(saved); return "dashboard"; }
+    } catch { /* ignore */ }
+    return "login";
+  });
 
-  function handleLogin() {
-    sessionStorage.setItem(SESSION_KEY, "1");
-    setScreen("country");
-  }
-  function handleSelectCountry(c: Country) {
-    setCountry(c);
-    sessionStorage.setItem(SESSION_CTY, c);
+  const [userInfo, setUserInfo] = useState<FachUserInfo>(() => {
+    try {
+      const saved = sessionStorage.getItem(SESSION_KEY);
+      if (saved) return JSON.parse(saved) as FachUserInfo;
+    } catch { /* ignore */ }
+    return { role: "admin", country: "both", name: "Hauptadmin", permissions: ["all"] };
+  });
+
+  function handleLogin(info: FachUserInfo) {
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify(info));
+    setUserInfo(info);
     setScreen("dashboard");
   }
-  function handleChangeCountry() {
-    setScreen("country");
-  }
+
   function handleLogout() {
     sessionStorage.removeItem(SESSION_KEY);
-    sessionStorage.removeItem(SESSION_CTY);
     setScreen("login");
   }
 
-  if (screen === "login")   return <LoginPage onLogin={handleLogin} />;
-  if (screen === "country") return <CountrySelector onSelect={handleSelectCountry} />;
-  return (
-    <Dashboard
-      country={country}
-      onChangeCountry={handleChangeCountry}
-      onLogout={handleLogout}
-    />
-  );
+  if (screen === "login") return <LoginPage onLogin={handleLogin} />;
+  return <Dashboard userInfo={userInfo} onLogout={handleLogout} />;
 }

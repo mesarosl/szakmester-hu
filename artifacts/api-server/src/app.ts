@@ -9,6 +9,7 @@ import palacsintaRouter from "./routes/palacsinta.js";
 import szakmesterRouter from "./routes/szakmester.js";
 import szakmesterAdminRouter from "./routes/szakmester-admin.js";
 import szakmesterAuthRouter from "./routes/szakmester-auth.js";
+import fachmeisterAdminAuthRouter from "./routes/fachmeister-admin-auth.js";
 import { logger } from "./lib/logger.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -54,5 +55,6 @@ app.use("/palacsinta-api", palacsintaRouter);
 app.use("/api/szakmester", szakmesterRouter);
 app.use("/api/szakmester/auth", szakmesterAuthRouter);
 app.use("/api/admin/szakmester", szakmesterAdminRouter);
+app.use("/api/admin/fachmeister", fachmeisterAdminAuthRouter);
 
 export default app;
