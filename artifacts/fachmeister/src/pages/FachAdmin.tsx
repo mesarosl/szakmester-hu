@@ -14,6 +14,10 @@ import FachStatsTab from "./admin/FachStatsTab";
 import FachMastersTab from "./admin/FachMastersTab";
 import FachJobsTab from "./admin/FachJobsTab";
 import FachCategoriesTab from "./admin/FachCategoriesTab";
+import FachKategoriaEditorTab from "./admin/FachKategoriaEditorTab";
+import FachCategoryPagesTab from "./admin/FachCategoryPagesTab";
+import FachSuggestedCategoriesTab from "./admin/FachSuggestedCategoriesTab";
+import FachModeralasTab from "./admin/FachModeralasTab";
 import FachUsersTab from "./admin/FachUsersTab";
 import FachSeekersTab from "./admin/FachSeekersTab";
 import FachBannersTab from "./admin/FachBannersTab";
@@ -146,12 +150,12 @@ function LoginPage({ onLogin }: { onLogin: (info: FachUserInfo) => void }) {
 
 // ─── TAB TYPES ────────────────────────────────────────────────────────────────
 type Tab =
-  | "at-overview" | "at-categories" | "at-moderation" | "at-masters"
-  | "at-jobs" | "at-users" | "at-seekers" | "at-banners"
-  | "at-articles" | "at-subscriptions" | "at-moderators"
-  | "de-overview" | "de-categories" | "de-moderation" | "de-masters"
-  | "de-jobs" | "de-users" | "de-seekers" | "de-banners"
-  | "de-articles" | "de-subscriptions" | "de-moderators";
+  | "at-overview" | "at-kategoria-editor" | "at-category-pages" | "at-moderation"
+  | "at-masters" | "at-jobs" | "at-suggested-categories" | "at-users"
+  | "at-seekers" | "at-banners" | "at-articles" | "at-subscriptions" | "at-moderators"
+  | "de-overview" | "de-kategoria-editor" | "de-category-pages" | "de-moderation"
+  | "de-masters" | "de-jobs" | "de-suggested-categories" | "de-users"
+  | "de-seekers" | "de-banners" | "de-articles" | "de-subscriptions" | "de-moderators";
 
 function buildTabGroups(isAdmin: boolean): Array<{
   label: string;
@@ -159,16 +163,18 @@ function buildTabGroups(isAdmin: boolean): Array<{
   tabs: Array<{ id: Tab; label: string }>;
 }> {
   const baseTabs = (prefix: "at" | "de") => [
-    { id: `${prefix}-overview` as Tab,       label: "📊 Übersicht" },
-    { id: `${prefix}-categories` as Tab,     label: "📂 Kategorien" },
-    { id: `${prefix}-moderation` as Tab,     label: "🚦 Moderierung" },
-    { id: `${prefix}-masters` as Tab,        label: "👷 Handwerker" },
-    { id: `${prefix}-jobs` as Tab,           label: "📋 Jobbörse" },
-    { id: `${prefix}-users` as Tab,          label: "👥 Benutzer" },
-    { id: `${prefix}-seekers` as Tab,        label: "🔍 Arbeitssuchende" },
-    { id: `${prefix}-banners` as Tab,        label: "🖼️ Banner" },
-    { id: `${prefix}-articles` as Tab,       label: "📝 Artikel" },
-    { id: `${prefix}-subscriptions` as Tab,  label: "💳 Abonnements" },
+    { id: `${prefix}-overview` as Tab,              label: "📊 Übersicht" },
+    { id: `${prefix}-kategoria-editor` as Tab,      label: "📂 Kategorien" },
+    { id: `${prefix}-category-pages` as Tab,        label: "📄 Kategorie-Beschreibungen" },
+    { id: `${prefix}-moderation` as Tab,            label: "🚦 Moderierung" },
+    { id: `${prefix}-masters` as Tab,               label: "👷 Handwerker" },
+    { id: `${prefix}-jobs` as Tab,                  label: "📋 Jobbörse" },
+    { id: `${prefix}-suggested-categories` as Tab,  label: "💡 Vorschläge" },
+    { id: `${prefix}-users` as Tab,                 label: "👥 Benutzer" },
+    { id: `${prefix}-seekers` as Tab,               label: "🔍 Arbeitssuchende" },
+    { id: `${prefix}-banners` as Tab,               label: "🖼️ Banner" },
+    { id: `${prefix}-articles` as Tab,              label: "📝 Artikel" },
+    { id: `${prefix}-subscriptions` as Tab,         label: "💳 Abonnements" },
     ...(isAdmin ? [{ id: `${prefix}-moderators` as Tab, label: "👤 Moderatoren" }] : []),
   ];
   return [
@@ -267,32 +273,22 @@ function Dashboard({ onLogout, userInfo }: { onLogout: () => void; userInfo: Fac
 
       {/* Content */}
       <main className="flex-1 max-w-7xl mx-auto w-full px-6 py-8">
-        {(tab === "at-overview"      || tab === "de-overview")      && <FachStatsTab />}
-        {(tab === "at-categories"    || tab === "de-categories")    && <FachCategoriesTab />}
-        {(tab === "at-moderation"    || tab === "de-moderation")    && <FachModerationTab />}
-        {(tab === "at-masters"       || tab === "de-masters")       && <FachMastersTab />}
-        {(tab === "at-jobs"          || tab === "de-jobs")          && <FachJobsTab />}
-        {(tab === "at-users"         || tab === "de-users")         && <FachUsersTab />}
-        {(tab === "at-seekers"       || tab === "de-seekers")       && <FachSeekersTab />}
-        {(tab === "at-banners"       || tab === "de-banners")       && <FachBannersTab />}
-        {(tab === "at-articles"      || tab === "de-articles")      && <FachArticlesTab />}
-        {(tab === "at-subscriptions" || tab === "de-subscriptions") && <FachSubscriptionsTab />}
-        {(tab === "at-moderators"    || tab === "de-moderators")    && <FachModeratorsTab />}
+        {(tab === "at-overview"             || tab === "de-overview")             && <FachStatsTab />}
+        {(tab === "at-kategoria-editor"     || tab === "de-kategoria-editor")     && <FachKategoriaEditorTab />}
+        {(tab === "at-category-pages"       || tab === "de-category-pages")       && <FachCategoryPagesTab />}
+        {(tab === "at-moderation"           || tab === "de-moderation")           && <FachModeralasTab />}
+        {(tab === "at-masters"              || tab === "de-masters")              && <FachMastersTab />}
+        {(tab === "at-jobs"                 || tab === "de-jobs")                 && <FachJobsTab />}
+        {(tab === "at-suggested-categories" || tab === "de-suggested-categories") && <FachSuggestedCategoriesTab />}
+        {(tab === "at-users"                || tab === "de-users")                && <FachUsersTab />}
+        {(tab === "at-seekers"              || tab === "de-seekers")              && <FachSeekersTab />}
+        {(tab === "at-banners"              || tab === "de-banners")              && <FachBannersTab />}
+        {(tab === "at-articles"             || tab === "de-articles")             && <FachArticlesTab />}
+        {(tab === "at-subscriptions"        || tab === "de-subscriptions")        && <FachSubscriptionsTab />}
+        {(tab === "at-moderators"           || tab === "de-moderators")           && <FachModeratorsTab />}
+        {/* Legacy: FachCategoriesTab nem törlöm, de tab már nem mutat rá */}
+        {false && <FachCategoriesTab />}
       </main>
-    </div>
-  );
-}
-
-// ─── MODERATION TAB PLACEHOLDER (full tab to add later) ───────────────────────
-function FachModerationTab() {
-  return (
-    <div className="rounded-2xl border border-border bg-card p-8 text-center text-muted-foreground">
-      <div className="text-4xl mb-3">🚦</div>
-      <h2 className="text-lg font-bold text-foreground mb-2">Moderierung</h2>
-      <p className="text-sm">
-        Hier werden noch nicht genehmigte Handwerker-Profile und Jobbörse-Inserate angezeigt.<br />
-        Nutzen Sie in der Zwischenzeit die Tabs <strong>👷 Handwerker</strong> und <strong>📋 Jobbörse</strong> für die Genehmigung.
-      </p>
     </div>
   );
 }

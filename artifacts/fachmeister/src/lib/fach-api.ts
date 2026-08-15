@@ -37,6 +37,34 @@ async function upload(path: string, formData: FormData): Promise<unknown> {
 
 export type FachCountry = "at" | "de" | "both";
 
+export interface SzSuggestedCategory {
+  id: number;
+  name: string;
+  group: string;
+  icon: string;
+  suggestedByEmail: string | null;
+  suggestedByName: string | null;
+  status: string;
+  adminNotes: string | null;
+  createdAt: string;
+  reviewedAt: string | null;
+}
+
+export interface SzCategoryPage {
+  id: number;
+  slug: string;
+  name: string;
+  groupLabel: string;
+  shortDescription: string;
+  description: string;
+  servicesOffered: string;
+  avgPrice: string;
+  metaTitle: string;
+  metaDescription: string;
+  keywords: string;
+  updatedAt: string;
+}
+
 export interface FachModerator {
   id: number;
   username: string;
@@ -188,4 +216,22 @@ export const fachApi = {
     const fd = new FormData(); files.forEach(f => fd.append("images", f));
     return upload(`/jobs/${id}/upload-images`, fd) as Promise<{ urls: string[]; job: SzJob }>;
   },
+
+  // ── Suggested Categories ────────────────────────────────────────────────────
+  getSuggestedCategories: () => req<SzSuggestedCategory[]>(DATA_BASE, "/suggested-categories"),
+  approveSuggestedCategory: (id: number, opts: { icon?: string; group?: string; adminNotes?: string }) =>
+    req<{ ok: boolean }>(DATA_BASE, `/suggested-categories/${id}/approve`, { method: "POST", body: JSON.stringify(opts) }),
+  rejectSuggestedCategory: (id: number, adminNotes?: string) =>
+    req<{ ok: boolean }>(DATA_BASE, `/suggested-categories/${id}/reject`, { method: "POST", body: JSON.stringify({ adminNotes }) }),
+  deleteSuggestedCategory: (id: number) =>
+    req<{ ok: boolean }>(DATA_BASE, `/suggested-categories/${id}`, { method: "DELETE" }),
+
+  // ── Category Pages ──────────────────────────────────────────────────────────
+  getCategoryPages: () => req<SzCategoryPage[]>(DATA_BASE, "/category-pages"),
+  createCategoryPage: (data: Omit<SzCategoryPage, "id" | "updatedAt">) =>
+    req<SzCategoryPage>(DATA_BASE, "/category-pages", { method: "POST", body: JSON.stringify(data) }),
+  updateCategoryPage: (id: number, data: Omit<SzCategoryPage, "id" | "updatedAt">) =>
+    req<SzCategoryPage>(DATA_BASE, `/category-pages/${id}`, { method: "PUT", body: JSON.stringify(data) }),
+  deleteCategoryPage: (id: number) =>
+    req<{ ok: boolean }>(DATA_BASE, `/category-pages/${id}`, { method: "DELETE" }),
 };
