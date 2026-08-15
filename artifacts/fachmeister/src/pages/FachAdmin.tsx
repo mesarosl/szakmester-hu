@@ -8,8 +8,32 @@
  *  - DE Moderátor: csak DE group látható
  *  - Főadmin (fachmeister2024): mindkét group látható
  */
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { fachApi, type FachCountry } from "../lib/fach-api";
+
+// ── CSS-változók felülírása: azonos design mint szakmester admin-panel ─────────
+// A fachmeister SPA navy-t használ, az admin panel korall-pinket kell mutatni.
+const ADMIN_THEME: React.CSSProperties = {
+  "--background":           "220 14% 96%",
+  "--foreground":           "222 47% 11%",
+  "--card":                 "0 0% 100%",
+  "--card-foreground":      "222 47% 11%",
+  "--border":               "214 32% 91%",
+  "--input":                "214 32% 91%",
+  "--ring":                 "344 80% 50%",
+  "--primary":              "344 80% 50%",   // korall-pink — azonos szakmester admin-panel
+  "--primary-foreground":   "0 0% 100%",
+  "--secondary":            "210 40% 96%",
+  "--secondary-foreground": "222 47% 11%",
+  "--muted":                "210 40% 96%",
+  "--muted-foreground":     "215 20% 55%",
+  "--accent":               "210 40% 93%",
+  "--accent-foreground":    "222 47% 11%",
+  "--destructive":          "0 72% 51%",
+  "--destructive-foreground":"0 0% 100%",
+  "--popover":              "0 0% 100%",
+  "--popover-foreground":   "222 47% 11%",
+} as React.CSSProperties;
 import FachStatsTab from "./admin/FachStatsTab";
 import FachMastersTab from "./admin/FachMastersTab";
 import FachJobsTab from "./admin/FachJobsTab";
@@ -324,6 +348,13 @@ export function FachAdmin() {
     setScreen("login");
   }
 
-  if (screen === "login") return <LoginPage onLogin={handleLogin} />;
-  return <Dashboard userInfo={userInfo} onLogout={handleLogout} />;
+  // ── CSS-változó override: azonos kinézet mint szakmester admin panel ──────────
+  // A fachmeister SPA navy-t örökölne; itt felülírjuk korall-pinkre.
+  return (
+    <div style={ADMIN_THEME}>
+      {screen === "login"
+        ? <LoginPage onLogin={handleLogin} />
+        : <Dashboard userInfo={userInfo} onLogout={handleLogout} />}
+    </div>
+  );
 }
