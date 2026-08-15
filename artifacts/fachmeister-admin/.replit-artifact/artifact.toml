@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/fachmeister-admin/"
+title = "fachmeister.eu Admin Panel"
+description = "Standalone admin panel for fachmeister.eu. Pixel-exact copy of the szakmester admin panel — same design, same tabs, same functions. Used to manage Handwerker profiles, job listings, categories, articles, banners, users, and moderators for the fachmeister.eu platform."
+version = "1.0.0"
+id = "artifacts/fachmeister-admin"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/fachmeister-admin/" ]
+localPort = 26257
+
+[services.development]
+run = "pnpm --filter @workspace/fachmeister-admin run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/fachmeister-admin", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/fachmeister-admin/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "26257"
+BASE_PATH = "/fachmeister-admin/"
