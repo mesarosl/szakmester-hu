@@ -93,12 +93,17 @@ const jobUpload     = makeUploader("jobs", "job");
 const router = Router();
 
 const ADMIN_PW = () => process.env.ADMIN_PASSWORD ?? "fagyi-admin-2024";
+const FACH_ADMIN_PW = () => process.env.FACH_ADMIN_PASSWORD ?? "fachmeister2024";
+const MOJ_ADMIN_PW  = () => process.env.MOJ_ADMIN_PASSWORD  ?? "mojmajstor2024";
 
 function requireAuth(req: Request, res: Response, next: NextFunction): void {
   const session = req.session as { authenticated?: boolean };
   if (session.authenticated) { next(); return; }
   const auth = req.headers["authorization"] ?? "";
-  if (auth.startsWith("Bearer ") && auth.slice(7) === ADMIN_PW()) { next(); return; }
+  if (auth.startsWith("Bearer ")) {
+    const token = auth.slice(7);
+    if (token === ADMIN_PW() || token === FACH_ADMIN_PW() || token === MOJ_ADMIN_PW()) { next(); return; }
+  }
   res.status(401).json({ error: "Unauthorized" });
 }
 
