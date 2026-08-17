@@ -95,21 +95,26 @@ const bannerUpload = multer({
 
 const router = Router();
 
-const ADMIN_PW = () => process.env.ADMIN_PASSWORD ?? "fagyi-admin-2024";
+const ADMIN_PW      = () => process.env.ADMIN_PASSWORD      ?? "fagyi-admin-2024";
+const FACH_ADMIN_PW = () => process.env.FACH_ADMIN_PASSWORD ?? "fachmeister2024";
+
+function isValidAdminBearer(token: string): boolean {
+  return token === ADMIN_PW() || token === FACH_ADMIN_PW();
+}
 
 function requireAuth(req: Request, res: Response, next: NextFunction): void {
   const session = req.session as FagyiSession;
   if (session.authenticated) { next(); return; }
   // Bearer token fallback (iframe-ban nem működnek a session cookie-k)
   const auth = req.headers["authorization"] ?? "";
-  if (auth.startsWith("Bearer ") && auth.slice(7) === ADMIN_PW()) { next(); return; }
+  if (auth.startsWith("Bearer ") && isValidAdminBearer(auth.slice(7))) { next(); return; }
   res.status(401).json({ error: "Unauthorized" });
 }
 
 function requireAdmin(req: Request, res: Response, next: NextFunction): void {
   const session = req.session as FagyiSession;
   const auth = req.headers["authorization"] ?? "";
-  const isBearerAdmin = auth.startsWith("Bearer ") && auth.slice(7) === ADMIN_PW();
+  const isBearerAdmin = auth.startsWith("Bearer ") && isValidAdminBearer(auth.slice(7));
   if (session.authenticated && (session.role === "admin" || isBearerAdmin)) { next(); return; }
   // Bearer without session role = admin
   if (isBearerAdmin && !session.authenticated) { next(); return; }

@@ -14,7 +14,6 @@ export default function App() {
   const [userInfo, setUserInfo] = useState<UserInfo>({ role: "admin", name: "Főadmin", permissions: ["all"] });
 
   useEffect(() => {
-    // Check token from localStorage
     if (tokenStore.get()) {
       api.me()
         .then((me) => {
@@ -27,7 +26,16 @@ export default function App() {
         })
         .catch(() => { tokenStore.clear(); setAuthed(false); });
     } else {
-      setAuthed(false);
+      api.me()
+        .then((me) => {
+          setUserInfo({
+            role: (me.role ?? "admin") as "admin" | "moderator",
+            name: me.name ?? "Főadmin",
+            permissions: me.permissions ?? ["all"],
+          });
+          setAuthed(true);
+        })
+        .catch(() => setAuthed(false));
     }
   }, []);
 

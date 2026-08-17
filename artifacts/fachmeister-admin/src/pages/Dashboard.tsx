@@ -216,7 +216,17 @@ function NewsletterTab() {
 function buildTabGroups(isAdmin: boolean) {
   return [
     {
-      label: "🔧 fachmeister.eu",
+      label: "🍦 fagyi.com",
+      tabs: [
+        { id: "fagyi-overview" as Tab, label: "📊 Áttekintés" },
+        { id: "stores" as Tab, label: "🏪 Üzletek" },
+        { id: "banners" as Tab, label: "🖼️ Bannerek" },
+        { id: "recipes" as Tab, label: "📖 Receptek" },
+        { id: "newsletter" as Tab, label: "📧 Feliratkozók" },
+      ],
+    },
+    {
+      label: "🔨 szakmester.hu",
       tabs: [
         { id: "sz-overview" as Tab, label: "📊 Áttekintés" },
         { id: "sz-kategoria-editor" as Tab, label: "📂 Kategóriák" },
@@ -238,11 +248,15 @@ function buildTabGroups(isAdmin: boolean) {
 
 // ── Moderátor kezelő tab ──────────────────────────────────────────────────────
 const FAGYI_ALL_PERMISSIONS = [
-  { key: "sz_masters",     label: "👷 Handwerker" },
-  { key: "sz_jobs",        label: "📋 Jobbörse" },
-  { key: "sz_articles",    label: "📝 Artikel" },
-  { key: "sz_banners",     label: "🖼️ Banner" },
-  { key: "sz_moderation",  label: "🚦 Moderierung" },
+  { key: "stores", label: "🏪 Üzletek (fagyi)" },
+  { key: "banners", label: "🖼️ Bannerek (fagyi)" },
+  { key: "recipes", label: "📖 Receptek (fagyi)" },
+  { key: "newsletter", label: "📧 Feliratkozók" },
+  { key: "sz_masters", label: "👷 Mesterek (szakmester)" },
+  { key: "sz_jobs", label: "📋 Hirdetések (szakmester)" },
+  { key: "sz_articles", label: "📝 Cikkek (szakmester)" },
+  { key: "sz_banners", label: "🖼️ Bannerek (szakmester)" },
+  { key: "sz_moderation", label: "🚦 Moderálás (szakmester)" },
 ];
 
 function ModeratorsTab() {
@@ -442,7 +456,7 @@ function ModeratorsTab() {
 
 export default function Dashboard({ onLogout, userInfo }: { onLogout: () => void; userInfo: UserInfo }) {
   const [tab, setTab] = useState<Tab>("sz-overview");
-  const [activeGroup, setActiveGroup] = useState<0 | 1>(0);
+  const [activeGroup, setActiveGroup] = useState<0 | 1>(1);
 
   async function handleLogout() {
     await api.logout().catch(() => null);
