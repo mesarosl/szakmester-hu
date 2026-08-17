@@ -216,24 +216,14 @@ function NewsletterTab() {
 function buildTabGroups(isAdmin: boolean) {
   return [
     {
-      label: "🍦 fagyi.com",
-      tabs: [
-        { id: "fagyi-overview" as Tab, label: "📊 Áttekintés" },
-        { id: "stores" as Tab, label: "🏪 Üzletek" },
-        { id: "banners" as Tab, label: "🖼️ Bannerek" },
-        { id: "recipes" as Tab, label: "📖 Receptek" },
-        { id: "newsletter" as Tab, label: "📧 Feliratkozók" },
-      ],
-    },
-    {
-      label: "🔨 szakmester.hu",
+      label: "🔧 fachmeister.eu",
       tabs: [
         { id: "sz-overview" as Tab, label: "📊 Áttekintés" },
         { id: "sz-kategoria-editor" as Tab, label: "📂 Kategóriák" },
         { id: "sz-category-pages" as Tab, label: "📄 Kategória leírások" },
         { id: "sz-moderation" as Tab, label: "🚦 Moderálás" },
-        { id: "sz-masters" as Tab, label: "👷 Mesterek" },
-        { id: "sz-jobs" as Tab, label: "📋 Hirdetések" },
+        { id: "sz-masters" as Tab, label: "👷 Handwerker" },
+        { id: "sz-jobs" as Tab, label: "📋 Jobbörse" },
         { id: "sz-suggested-categories" as Tab, label: "💡 Javaslatok" },
         { id: "sz-users" as Tab, label: "👥 Felhasználók" },
         { id: "sz-seekers" as Tab, label: "🔍 Munkát keresők" },
@@ -456,7 +446,7 @@ function ModeratorsTab() {
 
 export default function Dashboard({ onLogout, userInfo }: { onLogout: () => void; userInfo: UserInfo }) {
   const [tab, setTab] = useState<Tab>("sz-overview");
-  const [activeGroup, setActiveGroup] = useState<0 | 1>(1);
+  const [activeGroup, setActiveGroup] = useState<0 | 1>(0);
 
   async function handleLogout() {
     await api.logout().catch(() => null);
