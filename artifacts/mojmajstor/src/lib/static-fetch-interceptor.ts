@@ -16,10 +16,42 @@ const _originalFetch = window.fetch.bind(window);
 
 async function _loadJson(file: string): Promise<JsonRecord[]> {
   if (_cache[file]) return _cache[file];
-  const res = await _originalFetch(file);
-  const data = (await res.json()) as JsonRecord[];
-  _cache[file] = Array.isArray(data) ? data : [data];
+  try {
+    const res = await _originalFetch(file);
+    if (!res.ok) { _cache[file] = []; return []; }
+    const data = (await res.json()) as JsonRecord[];
+    _cache[file] = Array.isArray(data) ? data : [data];
+  } catch { _cache[file] = []; }
   return _cache[file];
+}
+
+// ── Mind a 6 ország adatait egyesíti ──────────────────────────────────────
+const _MM_COUNTRIES = ['si', 'hr', 'ba', 'me', 'rs', 'mk'];
+const _mergeCache: Record<string, JsonRecord[]> = {};
+
+async function _loadMerged(filename: string): Promise<JsonRecord[]> {
+  if (_mergeCache[filename]) return _mergeCache[filename];
+  const results = await Promise.allSettled(
+    _MM_COUNTRIES.map(c => _loadJson(`/data-${c}/${filename}`))
+  );
+  const merged: JsonRecord[] = [];
+  results.forEach(r => { if (r.status === 'fulfilled') merged.push(...r.value); });
+  _mergeCache[filename] = merged;
+  return merged;
+}
+
+// ── Ország-specifikus kategóriák (HR az alapértelmezett) ──────────────────
+async function _loadCategories(): Promise<JsonRecord[]> {
+  // Próbáljuk HR-t először, majd SI-t, majd az összes többi
+  for (const c of _MM_COUNTRIES) {
+    const data = await _loadJson(`/data-${c}/categories.json`);
+    if (data.length > 0) return data;
+  }
+  try {
+    const res = await _originalFetch('/data/categories.json');
+    if (res.ok) return await res.json() as JsonRecord[];
+  } catch { /**/ }
+  return [];
 }
 
 function _str(v: unknown): string {
@@ -122,26 +154,26 @@ async function _submitToPhp(type: string, body: unknown): Promise<Response> {
 
 async function _handleGet(pathname: string, params: URLSearchParams): Promise<Response | null> {
   if (pathname === "/api/mojmajstor/categories") {
-    return _json(await _loadJson("/data/categories.json"));
+    return _json(await _loadCategories());
   }
   if (pathname === "/api/mojmajstor/category-pages") {
-    try { return _json(await _loadJson("/data/category-pages.json")); }
+    try { return _json(await _loadMerged("category-pages.json")); }
     catch { return _json([]); }
   }
   if (/^\/api\/mojmajstor\/category-pages\/[^/]+$/.test(pathname)) {
     const slug = pathname.split("/").pop()!;
     try {
-      const data = await _loadJson("/data/category-pages.json");
+      const data = await _loadMerged("category-pages.json");
       const page = data.find((p) => (p as {slug:string}).slug === slug);
       return page ? _json(page) : _json({ error: "Not found" }, 404);
     } catch { return _json({ error: "Not found" }, 404); }
   }
   if (pathname === "/api/mojmajstor/stats") {
-    const res = await _originalFetch("/data/stats.json");
+    const res = await _originalFetch("/data-hr/stats.json");
     return _json(await res.json() as unknown);
   }
   if (pathname === "/api/mojmajstor/masters/top") {
-    return _json((await _loadJson("/data/masters.json")).slice(0, 6));
+    return _json((await _loadMerged("masters.json")).slice(0, 6));
   }
   if (pathname.startsWith("/api/mojmajstor/masters")) {
     // GET /masters/:id/profile
@@ -151,12 +183,12 @@ async function _handleGet(pathname: string, params: URLSearchParams): Promise<Re
     // GET /masters/:id
     const idMatch = pathname.match(/^\/api\/mojmajstor\/masters\/(\d+)$/);
     if (idMatch) {
-      const data = await _loadJson("/data/masters.json");
+      const data = await _loadMerged("masters.json");
       const master = data.find((m) => m.id === Number(idMatch[1]));
       return master ? _json(master) : _json({ error: "Not found" }, 404);
     }
     // GET /masters (list)
-    return _json(_applyMasterFilters(await _loadJson("/data/masters.json"), params));
+    return _json(_applyMasterFilters(await _loadMerged("masters.json"), params));
   }
   // GET /likes/:type/:id
   const likeMatch = pathname.match(/^\/api\/mojmajstor\/likes\/([^/]+)\/(\d+)$/);
@@ -164,28 +196,28 @@ async function _handleGet(pathname: string, params: URLSearchParams): Promise<Re
     return _json(_getLikeStatus(likeMatch[1], Number(likeMatch[2])));
   }
   if (pathname.startsWith("/api/mojmajstor/job-seekers")) {
-    return _json(_applySeekerFilters(await _loadJson("/data/jobs.json"), params));
+    return _json(_applySeekerFilters(await _loadMerged("jobs.json"), params));
   }
   if (pathname.startsWith("/api/mojmajstor/jobs")) {
     // GET /jobs/:id
     const idMatch = pathname.match(/^\/api\/mojmajstor\/jobs\/(\d+)$/);
     if (idMatch) {
-      const data = await _loadJson("/data/jobs-munkaborze.json");
+      const data = await _loadMerged("jobs-munkaborze.json");
       const job = data.find((j) => j.id === Number(idMatch[1]));
       return job ? _json(job) : _json({ error: "Not found" }, 404);
     }
-    return _json(_applyJobFilters(await _loadJson("/data/jobs-munkaborze.json"), params));
+    return _json(_applyJobFilters(await _loadMerged("jobs-munkaborze.json"), params));
   }
   // Also support legacy szakmester API paths (for backward compatibility with data files)
   if (pathname === "/api/szakmester/categories") {
-    return _json(await _loadJson("/data/categories.json"));
+    return _json(await _loadCategories());
   }
   if (pathname === "/api/szakmester/stats") {
-    const res = await _originalFetch("/data/stats.json");
+    const res = await _originalFetch("/data-hr/stats.json");
     return _json(await res.json() as unknown);
   }
   if (pathname === "/api/szakmester/masters/top") {
-    return _json((await _loadJson("/data/masters.json")).slice(0, 6));
+    return _json((await _loadMerged("masters.json")).slice(0, 6));
   }
   if (pathname.startsWith("/api/szakmester/masters")) {
     if (/^\/api\/szakmester\/masters\/\d+\/profile$/.test(pathname)) {
@@ -193,36 +225,36 @@ async function _handleGet(pathname: string, params: URLSearchParams): Promise<Re
     }
     const idMatch = pathname.match(/^\/api\/szakmester\/masters\/(\d+)$/);
     if (idMatch) {
-      const data = await _loadJson("/data/masters.json");
+      const data = await _loadMerged("masters.json");
       const master = data.find((m) => m.id === Number(idMatch[1]));
       return master ? _json(master) : _json({ error: "Not found" }, 404);
     }
-    return _json(_applyMasterFilters(await _loadJson("/data/masters.json"), params));
+    return _json(_applyMasterFilters(await _loadMerged("masters.json"), params));
   }
   const likeMatchLegacy = pathname.match(/^\/api\/szakmester\/likes\/([^/]+)\/(\d+)$/);
   if (likeMatchLegacy) {
     return _json(_getLikeStatus(likeMatchLegacy[1], Number(likeMatchLegacy[2])));
   }
   if (pathname.startsWith("/api/szakmester/job-seekers")) {
-    return _json(_applySeekerFilters(await _loadJson("/data/jobs.json"), params));
+    return _json(_applySeekerFilters(await _loadMerged("jobs.json"), params));
   }
   if (pathname.startsWith("/api/szakmester/jobs")) {
     const idMatch = pathname.match(/^\/api\/szakmester\/jobs\/(\d+)$/);
     if (idMatch) {
-      const data = await _loadJson("/data/jobs-munkaborze.json");
+      const data = await _loadMerged("jobs-munkaborze.json");
       const job = data.find((j) => j.id === Number(idMatch[1]));
       return job ? _json(job) : _json({ error: "Not found" }, 404);
     }
-    return _json(_applyJobFilters(await _loadJson("/data/jobs-munkaborze.json"), params));
+    return _json(_applyJobFilters(await _loadMerged("jobs-munkaborze.json"), params));
   }
   if (pathname === "/api/szakmester/category-pages") {
-    try { return _json(await _loadJson("/data/category-pages.json")); }
+    try { return _json(await _loadMerged("category-pages.json")); }
     catch { return _json([]); }
   }
   if (/^\/api\/szakmester\/category-pages\/[^/]+$/.test(pathname)) {
     const slug = pathname.split("/").pop()!;
     try {
-      const data = await _loadJson("/data/category-pages.json");
+      const data = await _loadMerged("category-pages.json");
       const page = data.find((p) => (p as {slug:string}).slug === slug);
       return page ? _json(page) : _json({ error: "Not found" }, 404);
     } catch { return _json({ error: "Not found" }, 404); }

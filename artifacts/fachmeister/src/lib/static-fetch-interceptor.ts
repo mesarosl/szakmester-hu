@@ -14,11 +14,24 @@ type JsonRecord = Record<string, unknown>;
 const _cache: Record<string, JsonRecord[]> = {};
 const _originalFetch = window.fetch.bind(window);
 
+// ── Ország-specifikus adatmappa detektálása az URL alapján ─────────────────
+// /at/* → data-at/   |   /de/* (default) → data-de/
+function _getDataDir(): string {
+  try {
+    const path = window.location.pathname;
+    if (path.startsWith('/at')) return '/data-at';
+  } catch { /* SSR fallback */ }
+  return '/data-de';
+}
+
 async function _loadJson(file: string): Promise<JsonRecord[]> {
   if (_cache[file]) return _cache[file];
-  const res = await _originalFetch(file);
-  const data = (await res.json()) as JsonRecord[];
-  _cache[file] = Array.isArray(data) ? data : [data];
+  try {
+    const res = await _originalFetch(file);
+    if (!res.ok) { _cache[file] = []; return []; }
+    const data = (await res.json()) as JsonRecord[];
+    _cache[file] = Array.isArray(data) ? data : [data];
+  } catch { _cache[file] = []; }
   return _cache[file];
 }
 
@@ -122,26 +135,26 @@ async function _submitToPhp(type: string, body: unknown): Promise<Response> {
 
 async function _handleGet(pathname: string, params: URLSearchParams): Promise<Response | null> {
   if (pathname === "/api/szakmester/categories") {
-    return _json(await _loadJson("/data/categories.json"));
+    return _json(await _loadJson(`${_getDataDir()}/categories.json`));
   }
   if (pathname === "/api/szakmester/category-pages") {
-    try { return _json(await _loadJson("/data/category-pages.json")); }
+    try { return _json(await _loadJson(`${_getDataDir()}/category-pages.json`)); }
     catch { return _json([]); }
   }
   if (/^\/api\/szakmester\/category-pages\/[^/]+$/.test(pathname)) {
     const slug = pathname.split("/").pop()!;
     try {
-      const data = await _loadJson("/data/category-pages.json");
+      const data = await _loadJson(`${_getDataDir()}/category-pages.json`);
       const page = data.find((p) => (p as {slug:string}).slug === slug);
       return page ? _json(page) : _json({ error: "Not found" }, 404);
     } catch { return _json({ error: "Not found" }, 404); }
   }
   if (pathname === "/api/szakmester/stats") {
-    const res = await _originalFetch("/data/stats.json");
+    const res = await _originalFetch(`${_getDataDir()}/stats.json`);
     return _json(await res.json() as unknown);
   }
   if (pathname === "/api/szakmester/masters/top") {
-    return _json((await _loadJson("/data/masters.json")).slice(0, 6));
+    return _json((await _loadJson(`${_getDataDir()}/masters.json`)).slice(0, 6));
   }
   if (pathname.startsWith("/api/szakmester/masters")) {
     // GET /masters/:id/profile
@@ -151,12 +164,12 @@ async function _handleGet(pathname: string, params: URLSearchParams): Promise<Re
     // GET /masters/:id
     const idMatch = pathname.match(/^\/api\/szakmester\/masters\/(\d+)$/);
     if (idMatch) {
-      const data = await _loadJson("/data/masters.json");
+      const data = await _loadJson(`${_getDataDir()}/masters.json`);
       const master = data.find((m) => m.id === Number(idMatch[1]));
       return master ? _json(master) : _json({ error: "Not found" }, 404);
     }
     // GET /masters (list)
-    return _json(_applyMasterFilters(await _loadJson("/data/masters.json"), params));
+    return _json(_applyMasterFilters(await _loadJson(`${_getDataDir()}/masters.json`), params));
   }
   // GET /likes/:type/:id
   const likeMatch = pathname.match(/^\/api\/szakmester\/likes\/([^/]+)\/(\d+)$/);
@@ -164,17 +177,17 @@ async function _handleGet(pathname: string, params: URLSearchParams): Promise<Re
     return _json(_getLikeStatus(likeMatch[1], Number(likeMatch[2])));
   }
   if (pathname.startsWith("/api/szakmester/job-seekers")) {
-    return _json(_applySeekerFilters(await _loadJson("/data/jobs.json"), params));
+    return _json(_applySeekerFilters(await _loadJson(`${_getDataDir()}/jobs.json`), params));
   }
   if (pathname.startsWith("/api/szakmester/jobs")) {
     // GET /jobs/:id
     const idMatch = pathname.match(/^\/api\/szakmester\/jobs\/(\d+)$/);
     if (idMatch) {
-      const data = await _loadJson("/data/jobs-munkaborze.json");
+      const data = await _loadJson(`${_getDataDir()}/jobs-munkaborze.json`);
       const job = data.find((j) => j.id === Number(idMatch[1]));
       return job ? _json(job) : _json({ error: "Not found" }, 404);
     }
-    return _json(_applyJobFilters(await _loadJson("/data/jobs-munkaborze.json"), params));
+    return _json(_applyJobFilters(await _loadJson(`${_getDataDir()}/jobs-munkaborze.json`), params));
   }
   return null;
 }
