@@ -30,6 +30,7 @@ define('BANNERS_FILE',    ADM_DIR  . 'banners.json');
 define('MODS_FILE',       ADM_DIR  . 'moderators.json');
 define('SETTINGS_FILE',   ADM_DIR  . 'settings.json');
 define('SITECONFIG_FILE', ADM_DIR  . 'site-config.json');
+define('INFO_STRIP_FILE', DATA_DIR . 'info-strip.json');
 define('PENDING_MESTER_FILE',    ADM_DIR . 'pending-mester.json');
 define('PENDING_MUNKAS_FILE',    ADM_DIR . 'pending-munkas.json');
 define('PENDING_MEGRENDELO_FILE', ADM_DIR . 'pending-megrendelo.json');
@@ -37,12 +38,30 @@ define('EXTRA_CATEGORIES_FILE',  ADM_DIR . 'extra-categories.json');
 define('CATEGORY_PAGES_FILE',    DATA_DIR . 'category-pages.json');
 define('CATEGORIES_DATA_FILE',   DATA_DIR . 'categories.json');
 
-// ── Admin-data mappa létrehozása + alapfájlok ─────────────────────────────────
+// ── Adatmappák létrehozása + alapfájlok ───────────────────────────────────────
+if (!is_dir(DATA_DIR)) mkdir(DATA_DIR, 0755, true);
 if (!is_dir(ADM_DIR)) mkdir(ADM_DIR, 0755, true);
 
 // .htaccess védi az admin-data mappát
 $htFile = ADM_DIR . '.htaccess';
 if (!file_exists($htFile)) file_put_contents($htFile, "Deny from all\n");
+
+$infoStripDefaults = [
+    'enabled' => true,
+    'label' => 'INFO',
+    'intervalMs' => 5000,
+    'messages' => COUNTRY === 'at'
+        ? [
+            ['id'=>'at-1', 'text'=>'🇦🇹 Finden Sie geprüfte Handwerker in ganz Österreich – schnell und zuverlässig.', 'active'=>true],
+            ['id'=>'at-2', 'text'=>'📋 Stellen Sie Ihren Auftrag kostenlos ein und erhalten Sie passende Angebote.', 'active'=>true],
+            ['id'=>'at-3', 'text'=>'🎁 Die ersten 600 Inserate erhalten 6 Monate kostenlose Sichtbarkeit.', 'active'=>true],
+        ]
+        : [
+            ['id'=>'de-1', 'text'=>'🇩🇪 Finden Sie geprüfte Handwerker in ganz Deutschland – schnell und zuverlässig.', 'active'=>true],
+            ['id'=>'de-2', 'text'=>'📋 Stellen Sie Ihren Auftrag kostenlos ein und erhalten Sie passende Angebote.', 'active'=>true],
+            ['id'=>'de-3', 'text'=>'🎁 Die ersten 600 Inserate erhalten 6 Monate kostenlose Sichtbarkeit.', 'active'=>true],
+        ],
+];
 
 $defaults = [
     ARTICLES_FILE          => [],
@@ -51,6 +70,7 @@ $defaults = [
     PENDING_MESTER_FILE    => [],
     PENDING_MUNKAS_FILE    => [],
     PENDING_MEGRENDELO_FILE => [],
+    INFO_STRIP_FILE        => $infoStripDefaults,
     SITECONFIG_FILE => [
         'phone'           => '+36 30 654 7123',
         'phone_href'      => 'tel:+36306547123',
@@ -439,6 +459,31 @@ function buildRejectReasons(array $checks, string $freeText): string {
     return implode("\n", $lines);
 }
 
+// ── INFO SÁV ──────────────────────────────────────────────────────────────────
+function normalizeInfoStripConfig(array $config, array $fallback): array {
+    $rawMessages = array_key_exists('messages', $config) && is_array($config['messages'])
+        ? $config['messages']
+        : ($fallback['messages'] ?? []);
+    $messages = [];
+    foreach ($rawMessages as $index => $message) {
+        if (!is_array($message)) continue;
+        $text = trim((string)($message['text'] ?? ''));
+        if ($text === '') continue;
+        $messages[] = [
+            'id' => preg_replace('/[^a-zA-Z0-9_-]/', '', (string)($message['id'] ?? 'info-' . ($index + 1))) ?: 'info-' . ($index + 1),
+            'text' => $text,
+            'active' => !isset($message['active']) || (bool)$message['active'],
+        ];
+    }
+    $interval = (int)($config['intervalMs'] ?? $fallback['intervalMs'] ?? 5000);
+    return [
+        'enabled' => array_key_exists('enabled', $config) ? (bool)$config['enabled'] : (bool)($fallback['enabled'] ?? true),
+        'label' => trim((string)($config['label'] ?? $fallback['label'] ?? 'INFO')) ?: 'INFO',
+        'intervalMs' => max(2000, min(30000, $interval)),
+        'messages' => $messages,
+    ];
+}
+
 // ═══════════════════════════════════════════════════════════════════════════════
 // ROUTING
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -459,6 +504,7 @@ $tabPerms = [
     'mods'         => 'admin_only',
     'settings'     => 'admin_only',
     'content'      => 'admin_only',
+    'info-strip'   => 'admin_only',
     'analytics'    => 'admin_only',
     'categories'   => 'admin_only',
     'category-seo' => 'admin_only',
@@ -807,6 +853,48 @@ if ($tab === 'mods' && isAdmin()) {
             $msg = $id ? 'Moderátor módosítva.' : 'Új moderátor hozzáadva.';
             $id = null; $action = '';
         }
+    }
+}
+
+// ── INFO SÁV ──────────────────────────────────────────────────────────────────
+if ($tab === 'info-strip' && isAdmin()) {
+    $infoStripConfig = normalizeInfoStripConfig(readJson(INFO_STRIP_FILE), $infoStripDefaults);
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $texts = is_array($_POST['info_text'] ?? null) ? $_POST['info_text'] : [];
+        $ids = is_array($_POST['info_id'] ?? null) ? $_POST['info_id'] : [];
+        $activeIndexes = array_flip(array_map('strval', is_array($_POST['info_active'] ?? null) ? $_POST['info_active'] : []));
+        $messages = [];
+        foreach ($texts as $index => $text) {
+            $text = trim((string)$text);
+            if ($text === '') continue;
+            $safeId = preg_replace('/[^a-zA-Z0-9_-]/', '', (string)($ids[$index] ?? ''));
+            $messages[] = [
+                'id' => $safeId ?: 'info-' . time() . '-' . $index,
+                'text' => $text,
+                'active' => isset($activeIndexes[(string)$index]),
+            ];
+        }
+        $infoStripConfig = [
+            'enabled' => isset($_POST['info_enabled']),
+            'label' => substr(trim((string)($_POST['info_label'] ?? 'INFO')), 0, 24) ?: 'INFO',
+            'intervalMs' => max(2000, min(30000, (int)($_POST['info_interval'] ?? 5) * 1000)),
+            'messages' => $messages,
+        ];
+        $infoAction = (string)($_POST['info_action'] ?? 'save');
+        if ($infoAction === 'add') {
+            $infoStripConfig['messages'][] = ['id'=>'info-' . time(), 'text'=>'Új információs üzenet', 'active'=>true];
+        } elseif (preg_match('/^(delete|up|down):(\d+)$/', $infoAction, $match)) {
+            $index = (int)$match[2];
+            if ($match[1] === 'delete' && isset($infoStripConfig['messages'][$index])) {
+                array_splice($infoStripConfig['messages'], $index, 1);
+            } elseif ($match[1] === 'up' && $index > 0 && isset($infoStripConfig['messages'][$index])) {
+                [$infoStripConfig['messages'][$index - 1], $infoStripConfig['messages'][$index]] = [$infoStripConfig['messages'][$index], $infoStripConfig['messages'][$index - 1]];
+            } elseif ($match[1] === 'down' && $index < count($infoStripConfig['messages']) - 1) {
+                [$infoStripConfig['messages'][$index + 1], $infoStripConfig['messages'][$index]] = [$infoStripConfig['messages'][$index], $infoStripConfig['messages'][$index + 1]];
+            }
+        }
+        writeJson(INFO_STRIP_FILE, $infoStripConfig);
+        $msg = $infoAction === 'save' ? 'Info sáv beállításai mentve és azonnal érvényesek a weboldalon.' : 'Info sáv módosítva.';
     }
 }
 
@@ -1388,6 +1476,7 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
     <div class="nav-sep">Adminisztráció</div>
     <a href="?tab=mods" class="<?= $tab==='mods'?'active':'' ?>">👤 Moderátorok <span class="badge-cnt"><?= count($mods) ?></span></a>
     <a href="?tab=content" class="<?= $tab==='content'?'active':'' ?>">✏️ Oldaltartalom</a>
+    <a href="?tab=info-strip" class="<?= $tab==='info-strip'?'active':'' ?>">📣 Info sáv</a>
     <a href="?tab=settings" class="<?= $tab==='settings'?'active':'' ?>">⚙️ Beállítások</a>
     <?php endif; ?>
     <div class="nav-sep">Oldal</div>
@@ -2371,6 +2460,60 @@ elseif ($tab === 'settings' && isAdmin()): ?>
       Az admin jelszó megváltoztatásához szerkessze az <code>index.php</code> fájl tetején az <code>ADMIN_PASSWORD</code> konstanst.
     </div>
     <button type="submit" name="save_settings" class="btn btn-orange px-5">💾 Beállítások mentése</button>
+  </form>
+</div>
+<?php elseif ($tab === 'info-strip' && isAdmin()): ?>
+<div class="topbar"><h5 class="mb-0 fw-black" style="color:var(--navy)">📣 Info sáv — <?= h(COUNTRY_LABEL) ?></h5></div>
+<div class="form-card">
+  <div class="alert alert-info small rounded-3">
+    Az itt mentett üzenetek a <strong><?= h(COUNTRY_LABEL) ?></strong> publikus oldalain jelennek meg. Mentés után az oldal következő betöltésekor automatikusan frissülnek.
+  </div>
+  <form method="post">
+    <div class="row g-3 mb-4">
+      <div class="col-md-4">
+        <label class="form-label fw-bold">Sáv felirata</label>
+        <input type="text" name="info_label" maxlength="24" class="form-control" value="<?= h($infoStripConfig['label']) ?>">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label fw-bold">Váltás ideje</label>
+        <div class="input-group"><input type="number" name="info_interval" min="2" max="30" class="form-control" value="<?= (int)($infoStripConfig['intervalMs'] / 1000) ?>"><span class="input-group-text">másodperc</span></div>
+      </div>
+      <div class="col-md-4 d-flex align-items-end">
+        <div class="form-check form-switch mb-2">
+          <input class="form-check-input" type="checkbox" role="switch" name="info_enabled" id="infoEnabled" <?= !empty($infoStripConfig['enabled']) ? 'checked' : '' ?>>
+          <label class="form-check-label fw-bold" for="infoEnabled">Info sáv megjelenítése</label>
+        </div>
+      </div>
+    </div>
+
+    <h6 class="fw-black mb-3" style="color:var(--navy)">Üzenetek sorrendben</h6>
+    <p class="text-muted small">Csak az aktív üzenetek váltakoznak a weboldalon. Az üresen hagyott sorok mentéskor nem jelennek meg.</p>
+    <?php foreach ($infoStripConfig['messages'] as $index => $infoMessage): ?>
+    <div class="card mb-2 border-light">
+      <div class="card-body py-2">
+        <div class="row g-2 align-items-center">
+          <div class="col-auto text-muted fw-bold"><?= $index + 1 ?>.</div>
+          <input type="hidden" name="info_id[]" value="<?= h($infoMessage['id']) ?>">
+          <div class="col-md">
+            <input type="text" name="info_text[]" class="form-control" value="<?= h($infoMessage['text']) ?>" placeholder="Írja be az üzenetet">
+          </div>
+          <div class="col-auto">
+            <div class="form-check"><input class="form-check-input" type="checkbox" name="info_active[]" value="<?= $index ?>" id="infoActive<?= $index ?>" <?= !empty($infoMessage['active']) ? 'checked' : '' ?>><label class="form-check-label" for="infoActive<?= $index ?>">Aktív</label></div>
+          </div>
+          <div class="col-auto btn-group">
+            <button type="submit" name="info_action" value="up:<?= $index ?>" class="btn btn-outline-secondary btn-sm" <?= $index === 0 ? 'disabled' : '' ?> title="Fel">↑</button>
+            <button type="submit" name="info_action" value="down:<?= $index ?>" class="btn btn-outline-secondary btn-sm" <?= $index === count($infoStripConfig['messages']) - 1 ? 'disabled' : '' ?> title="Le">↓</button>
+            <button type="submit" name="info_action" value="delete:<?= $index ?>" class="btn btn-outline-danger btn-sm" title="Törlés" onclick="return confirm('Biztosan törli ezt az üzenetet?')">🗑</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <?php endforeach; ?>
+    <?php if (empty($infoStripConfig['messages'])): ?><div class="alert alert-secondary small">Még nincs üzenet. Adjon hozzá egy új üzenetet.</div><?php endif; ?>
+    <div class="d-flex gap-2 mt-4 flex-wrap">
+      <button type="submit" name="info_action" value="add" class="btn btn-outline-primary">＋ Új üzenet</button>
+      <button type="submit" name="info_action" value="save" class="btn btn-orange px-5">💾 Beállítások mentése</button>
+    </div>
   </form>
 </div>
 <?php elseif ($tab === 'content' && isAdmin()):

@@ -1,6 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
-const MESSAGES = [
+type InfoMessage = { id: string; text: string; active: boolean };
+type InfoStripConfig = { enabled: boolean; label: string; intervalMs: number; messages: InfoMessage[] };
+const COUNTRIES = ["si", "hr", "ba", "me", "rs", "mk"] as const;
+type Country = typeof COUNTRIES[number];
+
+const FALLBACK_MESSAGES = [
   "🏆 #1 portal za majstore na Balkanu – pridruži se već danas!",
   "⚡ Odgovor u 24 sata – pronađi majstora brzo i sigurno!",
   "🔧 70+ zanata – električ ar, vodoinstalater, zidar i još mnogo više!",
@@ -18,46 +23,107 @@ const MESSAGES = [
   "💼 Isprobaj bez rizika: 0 kuna, bez ugovora, odjavi se kada želiš!",
 ];
 
+const FALLBACK_CONFIG: InfoStripConfig = {
+  enabled: true,
+  label: "INFO",
+  intervalMs: 4000,
+  messages: FALLBACK_MESSAGES.map((text, index) => ({ id: `fallback-${index}`, text, active: true })),
+};
+
+function getCountry(): Country {
+  if (typeof window === "undefined") return "hr";
+  const queryCountry = new URLSearchParams(window.location.search).get("country");
+  const pathParts = `${window.location.pathname}/${window.location.hash.replace(/^#\/?/, "")}`
+    .split("/")
+    .filter(Boolean);
+  const candidate = [queryCountry, ...pathParts, localStorage.getItem("mojmajstor-country")]
+    .find((value): value is Country => COUNTRIES.includes(value as Country));
+  if (candidate) return candidate;
+  const locale = navigator.language.toLowerCase();
+  if (locale.startsWith("sl")) return "si";
+  if (locale.startsWith("mk")) return "mk";
+  if (locale.startsWith("sr")) return "rs";
+  if (locale.startsWith("bs")) return "ba";
+  return "hr";
+}
+
+function parseConfig(value: unknown): InfoStripConfig {
+  if (!value || typeof value !== "object") return FALLBACK_CONFIG;
+  const data = value as Record<string, unknown>;
+  const rawMessages = Array.isArray(data.messages) ? data.messages : null;
+  if (!rawMessages) return FALLBACK_CONFIG;
+  const messages = rawMessages.flatMap((item, index): InfoMessage[] => {
+    if (!item || typeof item !== "object") return [];
+    const message = item as Record<string, unknown>;
+    const text = typeof message.text === "string" ? message.text.trim() : "";
+    if (!text) return [];
+    return [{
+      id: typeof message.id === "string" ? message.id : `message-${index}`,
+      text,
+      active: message.active !== false,
+    }];
+  });
+  const interval = typeof data.intervalMs === "number" ? data.intervalMs : 4000;
+  return {
+    enabled: data.enabled !== false,
+    label: typeof data.label === "string" && data.label.trim() ? data.label.trim() : "INFO",
+    intervalMs: Math.min(30000, Math.max(2000, interval)),
+    messages,
+  };
+}
+
 export function InfoStrip() {
+  const country = getCountry();
+  const [config, setConfig] = useState<InfoStripConfig>(FALLBACK_CONFIG);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [fade, setFade] = useState(true);
-  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
-
-  const startCycle = () => {
-    intervalRef.current = setInterval(() => {
-      setFade(false);
-      setTimeout(() => {
-        setCurrentIndex((prev) => (prev + 1) % MESSAGES.length);
-        setFade(true);
-      }, 400);
-    }, 4000);
-  };
 
   useEffect(() => {
-    startCycle();
-    return () => {
-      if (intervalRef.current) clearInterval(intervalRef.current);
-    };
-  }, []);
+    let cancelled = false;
+    setCurrentIndex(0);
+    fetch(`/data-${country}/info-strip.json?v=${Date.now()}`, { cache: "no-store" })
+      .then((response) => response.ok ? response.json() as Promise<unknown> : Promise.reject())
+      .then((data) => { if (!cancelled) setConfig(parseConfig(data)); })
+      .catch(() => { if (!cancelled) setConfig(FALLBACK_CONFIG); });
+    return () => { cancelled = true; };
+  }, [country]);
+
+  const messages = config.messages.filter((message) => message.active);
+
+  useEffect(() => {
+    if (messages.length < 2) return;
+    const interval = window.setInterval(() => {
+      setFade(false);
+      window.setTimeout(() => {
+        setCurrentIndex((previous) => (previous + 1) % messages.length);
+        setFade(true);
+      }, 400);
+    }, config.intervalMs);
+    return () => window.clearInterval(interval);
+  }, [config.intervalMs, messages.length]);
+
+  if (!config.enabled || messages.length === 0) return null;
+  const dotCount = Math.min(messages.length, 5);
 
   return (
     <div className="w-full bg-[#f97316] text-white py-2 overflow-hidden">
       <div className="container mx-auto px-4 flex items-center gap-3">
         <span className="text-xs font-black uppercase tracking-widest bg-white text-[#f97316] px-2 py-0.5 rounded shrink-0">
-          INFO
+          {config.label}
         </span>
         <p
           className="text-sm font-medium truncate transition-all duration-400"
           style={{ opacity: fade ? 1 : 0, transition: "opacity 0.4s ease" }}
         >
-          {MESSAGES[currentIndex]}
+          {messages[currentIndex]?.text}
         </p>
         <div className="flex gap-1 ml-auto shrink-0">
-          {MESSAGES.slice(0, 5).map((_, i) => (
+          {Array.from({ length: dotCount }).map((_, i) => (
             <button
               key={i}
               onClick={() => { setCurrentIndex(i); setFade(true); }}
-              className={`w-1.5 h-1.5 rounded-full transition-all ${i === currentIndex % 5 ? "bg-white" : "bg-white/40"}`}
+              aria-label={`Info poruka ${i + 1}`}
+              className={`w-1.5 h-1.5 rounded-full transition-all ${i === currentIndex % dotCount ? "bg-white" : "bg-white/40"}`}
             />
           ))}
         </div>
