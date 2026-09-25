@@ -2,6 +2,8 @@
 
 **Állapot: a felhasználó által jóváhagyott, 2026. szeptember 25-én a weboldalon, adatbázisban és Loopia szerveren alkalmazott kiinduló kategórialista.** Pontosan három főcsoport marad: 🏠 Ház & Lakás, 🚗 Autó & Jármű és ⭐ Egyéb szolgáltatások. Az alábbiak a korábbi két lista összevezetéséből, a megjelölt példákból és külső oldalak áttekintéséből készültek. A 152 név a jóváhagyott kiinduló állapot; a Loopia-admin későbbi módosításai határozzák meg az aktuális nyilvános listát. A régi adatbázis-azonosítók inaktív rekordként megmaradtak. Az egyedi SEO-leírások és régi URL-ek átirányításai külön feladat.
 
+**Megjelenítési sorrend:** ez a dokumentum az eredeti ABC-rendű jóváhagyott névsor, nem a mindenkori kijelzési sorrend. A tulajdonos későbbi kérése szerint az adminban megadott „Sorrend” szám növekvő értéke rendezi a kategóriákat az egyes főcsoportokon belül; azonos számnál a régebbi kategória kerül előrébb.
+
 ## 🏠 Ház & Lakás – házhoz, lakáshoz, kerthez és ingatlanhoz kötődő szolgáltatások
 
 - Ablakcsere és nyílászáró-beépítés

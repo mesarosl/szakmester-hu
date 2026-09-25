@@ -203,12 +203,11 @@ export interface LiveCategoryRecord {
 }
 
 export function buildLiveCategoryGroups(records: LiveCategoryRecord[]): CatGroup[] {
-  const collator = new Intl.Collator("hu-HU", { sensitivity: "base" });
   return groupStyles.map((group) => ({
     ...group,
     items: records
       .filter((record) => record.isActive && record.group === group.id)
-      .sort((a, b) => collator.compare(a.name, b.name))
+      .sort((a, b) => a.sortOrder - b.sortOrder || a.id - b.id)
       .map((record) => ({
         id: record.slug,
         label: record.name,

@@ -616,7 +616,7 @@ if ($tab === 'categories') {
     $cats = readJson(CATEGORIES_DATA_FILE);
     if ($action === 'save' && $_SERVER['REQUEST_METHOD'] === 'POST' && isAdmin()) {
         $id2 = isset($_GET['id']) ? (int)$_GET['id'] : null;
-        $slug = trim(strtolower(preg_replace('/[^a-z0-9]+/i', '-', trim($_POST['slug'] ?? ''))));
+        $slug = trim(strtolower(preg_replace('/[^a-z0-9]+/i', '-', trim($_POST['slug'] ?? ''))), '-');
         $item = [
             'id'        => $id2 ?? nextId($cats),
             'name'      => trim($_POST['name'] ?? ''),
@@ -2809,6 +2809,7 @@ $groups = ['haz'=>'🏠 Ház & Lakás','auto'=>'🚗 Autó & Jármű','egyeb'=>'
         <div class="col-md-2">
           <label class="form-label fw-semibold">Sorrend</label>
           <input type="number" name="sortOrder" class="form-control" value="<?= (int)($editCat['sortOrder'] ?? 0) ?>">
+          <div class="form-text">Kisebb szám előrébb, azonos számnál a régebbi kategória előbb.</div>
         </div>
         <div class="col-md-2 d-flex align-items-end pb-1">
           <div class="form-check">
@@ -2827,7 +2828,11 @@ $groups = ['haz'=>'🏠 Ház & Lakás','auto'=>'🚗 Autó & Jármű','egyeb'=>'
 <?php endif; ?>
 
 <?php foreach ($groups as $gk => $glabel): ?>
-<?php $grpCats = array_values(array_filter($cats, fn($c) => ($c['group'] ?? 'haz') === $gk)); ?>
+<?php
+  $grpCats = array_values(array_filter($cats, fn($c) => ($c['group'] ?? 'haz') === $gk));
+  usort($grpCats, fn($a, $b) => ((int)($a['sortOrder'] ?? 0) <=> (int)($b['sortOrder'] ?? 0))
+      ?: ((int)($a['id'] ?? 0) <=> (int)($b['id'] ?? 0)));
+?>
 <?php if (empty($grpCats)) continue; ?>
 <div class="card shadow-sm mb-4">
   <div class="card-header fw-bold"><?= $glabel ?> <span class="badge bg-secondary ms-1"><?= count($grpCats) ?></span></div>

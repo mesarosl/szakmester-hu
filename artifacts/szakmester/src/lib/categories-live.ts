@@ -24,7 +24,7 @@ function parseCategories(data: unknown): LiveCategoryRecord[] {
     if (
       typeof row.id !== "number" || !Number.isInteger(row.id) ||
       typeof row.name !== "string" || !row.name.trim() ||
-      typeof row.slug !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(row.slug) ||
+      typeof row.slug !== "string" || !/^[a-z0-9][a-z0-9-]*$/.test(row.slug) ||
       typeof row.icon !== "string" ||
       typeof row.group !== "string" || !groupIds.has(row.group) ||
       typeof row.isActive !== "boolean" ||

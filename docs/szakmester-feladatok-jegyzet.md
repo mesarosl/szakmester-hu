@@ -24,7 +24,7 @@
 
 ## B2 – Kategóriák, ikonok, linkek és meta kulcsszavak
 
-- **Kategóriarendezés elkészült (2026. szeptember 25.):** a három főcsoport és az alkategóriák ABC-rendje a weboldalon, az adatbázisban és a Loopia szerveren él. A régi állapotot a [B2 felmérés](szakmester-b2-kategoria-felmeres.md), a jóváhagyott névsort a [tételes ABC-lista](szakmester-b2-kategoriak-abc-javaslat.md) tartalmazza. A régi rekordok nem törlődtek, csak inaktívak.
+- **Kategóriarendezés (2026. szeptember 25.):** a jóváhagyott kiinduló névsor ABC-rendű volt; a tulajdonos későbbi kérése szerint az admin „Sorrend” száma vezérli a jelenlegi megjelenítést főcsoportonként, növekvő érték szerint. A régi állapotot a [B2 felmérés](szakmester-b2-kategoria-felmeres.md), a jóváhagyott kiinduló névsort a [tételes ABC-lista](szakmester-b2-kategoriak-abc-javaslat.md) tartalmazza. A régi adatbázis-rekordok nem törlődtek, csak inaktívak.
 - Következő átbeszélendő feladat: a szakmester.hu kategóriáinak és kategóriaikonjainak beállítása.
 - Pontosan rögzíteni kell, hogy a kategóriák hol és milyen formában jelenjenek meg a weboldal linkjeiben.
 - Át kell beszélni, hogyan lehessen az adminisztrációs felületen pótolni és közzétenni a hiányzó kategóriákat, valamint beállítani a hozzájuk tartozó ikonokat.
