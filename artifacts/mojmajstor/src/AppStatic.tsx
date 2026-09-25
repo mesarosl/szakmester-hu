@@ -3,6 +3,7 @@ import { useHashLocation } from "wouter/use-hash-location";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { useAnimatedFavicon } from "@/hooks/useAnimatedFavicon";
 import NotFound from "@/pages/not-found";
 import { installStaticFetchInterceptor } from "@/lib/static-fetch-interceptor";
 
@@ -99,6 +100,7 @@ function Router() {
 }
 
 function AppStatic() {
+  useAnimatedFavicon();
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
