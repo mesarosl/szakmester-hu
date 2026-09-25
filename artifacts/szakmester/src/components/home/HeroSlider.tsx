@@ -24,18 +24,17 @@ export function HeroSlider({ paused = false }: { paused?: boolean }) {
     }, 500);
   }, [animating]);
 
-  const count = paused ? 1 : (sliders.length || 1);
+  const count = sliders.length || 1;
   const next = useCallback(() => goTo((current + 1) % count), [current, goTo, count]);
   const prev = useCallback(() => goTo((current - 1 + count) % count), [current, goTo, count]);
 
   useEffect(() => {
-    if (paused) return;
     const id = setInterval(next, 6000);
     return () => clearInterval(id);
-  }, [next, paused]);
+  }, [next]);
 
   const slide = paused ? {
-    ...sliders[0],
+    ...sliders[current],
     badge: "Szakmakategóriák és tájékoztatás",
     title: "Szakmester.hu",
     subtitle: "A szakmakategóriákat és tájékoztató oldalainkat továbbra is böngészheti. A nyilvános hirdetések átmenetileg szünetelnek.",
@@ -102,18 +101,18 @@ export function HeroSlider({ paused = false }: { paused?: boolean }) {
 
       <button
         onClick={prev}
-        className={`absolute left-4 top-1/2 -translate-y-1/2 z-20 bg-white/20 hover:bg-white/40 text-white rounded-full p-3 transition-all backdrop-blur-sm ${paused ? "hidden" : ""}`}
+        className="absolute left-4 top-1/2 -translate-y-1/2 z-20 hidden bg-white/20 p-3 text-white backdrop-blur-sm transition-all hover:bg-white/40 md:block"
       >
         <ChevronLeft className="w-6 h-6" />
       </button>
       <button
         onClick={next}
-        className={`absolute right-4 top-1/2 -translate-y-1/2 z-20 bg-white/20 hover:bg-white/40 text-white rounded-full p-3 transition-all backdrop-blur-sm ${paused ? "hidden" : ""}`}
+        className="absolute right-4 top-1/2 -translate-y-1/2 z-20 hidden bg-white/20 p-3 text-white backdrop-blur-sm transition-all hover:bg-white/40 md:block"
       >
         <ChevronRight className="w-6 h-6" />
       </button>
 
-      <div className={`absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex gap-3 ${paused ? "hidden" : ""}`}>
+      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex gap-3">
         {sliders.map((_, i) => (
           <button
             key={i}

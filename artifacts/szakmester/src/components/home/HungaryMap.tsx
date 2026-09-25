@@ -8,9 +8,9 @@ import { CategoryIcon } from "@/lib/categoryIcons";
 
 /* ─── Sub-components ─────────────────────────────────────────────── */
 
-function TradeIcon({ id, label }: { id: string; label: string }) {
+function TradeIcon({ id, label, paused = false }: { id: string; label: string; paused?: boolean }) {
   return (
-    <Link href={`/szakmesterek?search=${encodeURIComponent(label)}`}>
+    <Link href={paused ? `/mesterségek/${id}` : `/szakmesterek?search=${encodeURIComponent(label)}`}>
       <div className="flex flex-col items-center gap-1.5 group cursor-pointer">
         <div
           className="w-14 h-14 rounded-full flex items-center justify-center shadow-sm group-hover:shadow-md group-hover:scale-110 transition-all duration-200 border-2 bg-white"
@@ -30,7 +30,7 @@ function TradeIcon({ id, label }: { id: string; label: string }) {
 
 /* ─── Main Component ─────────────────────────────────────────────── */
 
-export function HungaryMap() {
+export function HungaryMap({ paused = false }: { paused?: boolean }) {
   const { groups, loading: categoriesLoading, error: categoriesError } = useCategoryGroups();
   const [hovered, setHovered] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
@@ -43,10 +43,11 @@ export function HungaryMap() {
   const sorted   = [...COUNTY_PATHS].sort((a, b) => b.masters - a.masters);
   const maxMasters = sorted[0]?.masters ?? 1;
 
-  /* Heatmap fill: more masters = deeper navy */
+  /* Heatmap fill: more masters = deeper navy on the active site only. */
   function countyFill(county: (typeof COUNTY_PATHS)[0]) {
     if (selected === county.id) return "#f59e0b";
     if (hovered  === county.id) return "#fde68a";
+    if (paused) return "#1e3a8a";
     const ratio = county.masters / maxMasters;
     // interpolate #bfdbfe → #1e3a8a
     const r = Math.round(191 - ratio * (191 - 30));
@@ -65,10 +66,10 @@ export function HungaryMap() {
             Interaktív térkép
           </div>
           <h2 className="text-3xl md:text-4xl font-black text-[#0f1f4a]">
-            Keressen szakembert a közelében!
+            {paused ? "Szakmák Magyarországon" : "Keressen szakembert a közelében!"}
           </h2>
           <p className="text-gray-500 mt-2 max-w-xl mx-auto text-sm">
-            Kattintson egy megyére — azonnal látja a helyi mestereket
+            {paused ? "Böngéssze a megyéket és a szakmakategóriákat. A nyilvános hirdetések jelenleg szünetelnek." : "Kattintson egy megyére — azonnal látja a helyi mestereket"}
           </p>
         </div>
 
@@ -127,7 +128,7 @@ export function HungaryMap() {
               </svg>
 
               {/* Legend */}
-              <div className="flex items-center justify-between mt-2 px-1 text-xs text-gray-500">
+              {!paused && <div className="flex items-center justify-between mt-2 px-1 text-xs text-gray-500">
                 <div className="flex items-center gap-3">
                   <span className="flex items-center gap-1">
                     <span className="w-3 h-3 rounded-sm inline-block" style={{ background: "#bfdbfe" }} />
@@ -144,7 +145,7 @@ export function HungaryMap() {
                   <span className="w-3 h-3 rounded-full inline-block bg-[#f59e0b]" />
                   Kijelölve
                 </span>
-              </div>
+              </div>}
             </div>
 
             {/* County info bar */}
@@ -155,25 +156,26 @@ export function HungaryMap() {
                     <div className="text-lg font-black">{displayCounty.name}</div>
                     <div className="text-blue-200 text-xs">megye</div>
                   </div>
-                  <div className="text-center">
+                   {!paused && <div className="text-center">
                     <div className="text-3xl font-black text-[#fbbf24]">{displayCounty.masters}</div>
                     <div className="text-blue-200 text-xs">szakmester</div>
-                  </div>
-                  <Link href={`/szakmesterek?county=${displayCounty.id}`}>
+                   </div>}
+                   {paused && <span className="text-blue-200 text-xs">A hirdetések jelenleg szünetelnek.</span>}
+                   <Link href={paused ? "/mesterségek" : `/szakmesterek?county=${displayCounty.id}`}>
                     <button className="bg-[#f97316] hover:bg-[#ea6c0a] text-white font-bold px-4 py-2 rounded-lg text-sm whitespace-nowrap transition-colors shadow">
-                      Megnézem →
+                       {paused ? "Kategóriák →" : "Megnézem →"}
                     </button>
                   </Link>
                 </div>
               ) : (
                 <p className="text-blue-200 text-sm text-center py-1.5">
-                  🗺️ Kattintson egy megyére a helyi szakemberek megtekintéséhez!
+                   🗺️ Kattintson egy megyére a térkép böngészéséhez!
                 </p>
               )}
             </div>
 
-            {/* Top 5 counties ranking */}
-            <div className="mt-4 bg-white rounded-xl overflow-hidden border shadow-sm">
+            {/* Ranking is based on historical example counts and is not shown while listings are paused. */}
+            {!paused && <div className="mt-4 bg-white rounded-xl overflow-hidden border shadow-sm">
               <div className="bg-[#0f1f4a] text-white text-xs font-black uppercase px-4 py-2.5 tracking-widest flex items-center gap-2">
                 <span>🏆</span> Szakmester Ranglista — Top 5 megye
               </div>
@@ -212,7 +214,7 @@ export function HungaryMap() {
                   })}
                 </tbody>
               </table>
-            </div>
+            </div>}
           </div>
 
           {/* RIGHT: Tab-alapú kategória választó */}
@@ -327,7 +329,7 @@ export function HungaryMap() {
                           {current.count} szakma
                         </span>
                       </div>
-                      <Link href={`/szakmesterek`}>
+                      <Link href={paused ? "/mesterségek" : "/szakmesterek"}>
                         <span className="text-white/80 text-[11px] font-semibold hover:text-white transition-colors">
                           Összes →
                         </span>
@@ -338,7 +340,7 @@ export function HungaryMap() {
                     <div className="bg-white px-4 py-4">
                       <div className="grid grid-cols-4 sm:grid-cols-5 gap-x-2 gap-y-3">
                         {current.trades.map((t) => (
-                          <TradeIcon key={t.id} id={t.id} label={t.label} />
+                          <TradeIcon key={t.id} id={t.id} label={t.label} paused={paused} />
                         ))}
                       </div>
                     </div>
@@ -346,9 +348,9 @@ export function HungaryMap() {
                     {/* CTA alul */}
                     <div className="bg-gray-50 border-t border-gray-100 px-4 py-3 flex items-center justify-between">
                       <span className="text-xs text-gray-400 font-medium">
-                        Kattintson egy szakmára a mesterek kereséséhez
+                         {paused ? "Kattintson egy szakmára a leírás megtekintéséhez" : "Kattintson egy szakmára a mesterek kereséséhez"}
                       </span>
-                      <Link href="/szakmesterek">
+                       <Link href={paused ? "/mesterségek" : "/szakmesterek"}>
                         <button
                           type="button"
                           className="text-xs font-black px-3 py-1.5 rounded-lg text-white transition-all hover:opacity-90"
@@ -366,7 +368,7 @@ export function HungaryMap() {
                       <div className="text-sm font-black mb-0.5">Nem találja a szakmát?</div>
                       <div className="text-blue-300 text-xs">Böngésszen az aktuális szakmakategóriák között</div>
                     </div>
-                    <Link href="/szakmesterek">
+                     <Link href={paused ? "/mesterségek" : "/szakmesterek"}>
                       <button className="bg-[#f97316] hover:bg-[#ea6c0a] text-white font-black px-4 py-2.5 rounded-xl transition-colors text-sm whitespace-nowrap shadow-lg shadow-orange-900/30">
                         🔍 Böngészés
                       </button>

@@ -25,9 +25,9 @@ Old articles, demo ads and category descriptions were cleared because they were 
 **How to apply:** Check every category-bound content source and potential seed/export before publishing new material. Use existing active slugs and ask for editorial approval of category changes; keep category detail routes functional when their descriptions are empty.
 
 ## Nyilvános tartalom szüneteltetése
-Az új kategóriákhoz illő hirdetések és profilok elfogadásáig ne jelenjen meg nyilvánosan sem mester, sem munka, sem munkakereső, és a nyilvános beküldés se fogadjon újakat. A főoldal hirdetésmentes tájékoztató részei, a kapcsolat- és jogi oldalak, a kategóriakatalógus és az URL-ek, valamint az admin szerkesztési lehetősége maradjon meg.
+Az új kategóriákhoz illő hirdetések és profilok elfogadásáig ne jelenjen meg nyilvánosan sem mester, sem munka, sem munkakereső, és a nyilvános beküldés se fogadjon újakat. A főoldal meglévő, hirdetésmentes szerkezete — különösen az interaktív Magyarország-térkép, kategóriaválasztó, működésbemutató és tájékoztató szekciók — a kapcsolat- és jogi oldalak, a kategóriakatalógus és az URL-ek, valamint az admin szerkesztési lehetősége maradjon meg.
 
-**Why:** Az üres Loopia JSON-ok mellett a régi oldal még megtévesztő mintakártyákat és ajánlókat mutatott. A tulajdonos az összes hirdetés/profil eltávolítását kérte, majd külön jelezte, hogy a teljes oldal tájékoztató tartalmának eltüntetése túl széles megoldás volt.
+**Why:** Az üres Loopia JSON-ok mellett a régi oldal még megtévesztő mintakártyákat és ajánlókat mutatott. A tulajdonos az összes hirdetés/profil eltávolítását kérte, majd kétszer is jelezte, hogy a főoldal többi tartalmának eltüntetése túl széles megoldás volt; külön kiemelte a hiányzó térképet.
 
 **How to apply:** Csak a lista-, részletező- és beküldő útvonalak maradjanak lezárva; az egész site-ot ne váltsd globális üres képernyőre. A szünetet csak kifejezett jóváhagyás és az új tartalom ellenőrzése után oldd fel. Mindig nézd meg böngészőben a Loopia éles főoldalát, tájékoztatóit, keresőit, részletezőit és kategóriaútvonalait; pusztán a JSON-listák száma nem elegendő.
 

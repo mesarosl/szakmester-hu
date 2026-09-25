@@ -109,10 +109,11 @@ const REGISTRATION_CARDS = [
 ];
 
 /* ── Worker photo step card ────────────────────────────── */
-function TimelineStep({ step, index, visible }: {
+function TimelineStep({ step, index, visible, paused = false }: {
   step: typeof STEPS[0];
   index: number;
   visible: boolean;
+  paused?: boolean;
 }) {
   const isLeft = step.side === "left";
   return (
@@ -134,10 +135,18 @@ function TimelineStep({ step, index, visible }: {
             </span>
           </div>
           <h3 className="text-white font-black text-xl md:text-2xl leading-snug mb-3">
-            {step.title}
+            {paused ? [
+              "Megrendelőként így adhat majd fel feladatot",
+              "A rendszer a megfelelő szakmához kapcsolja a feladatot",
+              "A mester ajánlatot tesz és elvégzi a munkát",
+            ][index] : step.title}
           </h3>
           <p className="text-slate-400 text-sm leading-relaxed">
-            {step.desc}
+            {paused ? [
+              "A nyilvános feladatbeküldés jelenleg szünetel. A folyamatot itt tájékoztatásként mutatjuk be.",
+              "A szakmakategóriák továbbra is böngészhetők; új értesítések és hirdetések most nem indulnak.",
+              "Az ajánlatkérés és a nyilvános mesterprofilok megjelenítése egyelőre szünetel.",
+            ][index] : step.desc}
           </p>
         </div>
       </div>
@@ -174,10 +183,10 @@ function TimelineStep({ step, index, visible }: {
             className="absolute top-4 left-4 text-[11px] font-black px-3 py-1 rounded-full"
             style={{ background: `${step.accent}dd`, color: "#0f1f4a" }}
           >
-            {step.photoCaption}
+            {paused ? "A működés bemutatása" : step.photoCaption}
           </div>
           {/* Overlay content */}
-          {step.overlay}
+          {!paused && step.overlay}
         </div>
       </div>
 
@@ -192,7 +201,7 @@ function TimelineStep({ step, index, visible }: {
   );
 }
 
-export function HowItWorks() {
+export function HowItWorks({ paused = false }: { paused?: boolean }) {
   const [visible, setVisible] = useState(false);
   const [regVisible, setRegVisible] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -214,8 +223,8 @@ export function HowItWorks() {
       <div style={{ background: "linear-gradient(160deg,#0d1b3e 0%,#0f1f4a 100%)" }} className="py-8">
         <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-4">
           {[
-            { icon: "🏠", text: "Van egy elvégzendő feladat a házon?", sub: "Keressen egy jó szakembert!", cta: "Szakembert keresek", href: "/szakmesterek", accent: "#f97316" },
-            { icon: "🚗", text: "Nekiütközött a szomszéd kerítésének?", sub: "Keressen azonnal kettőt!", cta: "Hirdetést feladok", href: "/munkaborze", accent: "#fbbf24" },
+            { icon: "🏠", text: "Van egy elvégzendő feladat a házon?", sub: paused ? "Ismerje meg az elérhető szakmákat" : "Keressen egy jó szakembert!", cta: paused ? "Szakmák" : "Szakembert keresek", href: paused ? "/mesterségek" : "/szakmesterek", accent: "#f97316" },
+            { icon: "🚗", text: "Nekiütközött a szomszéd kerítésének?", sub: paused ? "Tekintse meg a szakmakategóriákat" : "Keressen azonnal kettőt!", cta: paused ? "Kategóriák" : "Hirdetést feladok", href: paused ? "/mesterségek" : "/munkaborze", accent: "#fbbf24" },
           ].map((item) => (
             <div key={item.text} className="flex items-center gap-4 rounded-2xl p-5 border"
               style={{ background: `${item.accent}12`, borderColor: `${item.accent}30` }}>
@@ -252,16 +261,16 @@ export function HowItWorks() {
               <span className="text-[#f97316] text-xs font-black uppercase tracking-widest">Hogy működik?</span>
             </div>
             <h2 className="text-3xl md:text-4xl font-black text-white">
-              3 lépés — megrendelőtől a mesterig
+               3 lépés — megrendelőtől a mesterig
             </h2>
             <p className="text-slate-400 mt-2 text-sm max-w-lg mx-auto">
-              Egyszerű, anonim, gyors — a személyes adatok mindig biztonságban
+               {paused ? "Így működik a szolgáltatás, amikor a hirdetések újra elérhetők" : "Egyszerű, anonim, gyors — a személyes adatok mindig biztonságban"}
             </p>
           </div>
 
           <div className="flex flex-col gap-10 md:gap-16 max-w-5xl mx-auto">
             {STEPS.map((step, i) => (
-              <TimelineStep key={step.number} step={step} index={i} visible={visible} />
+               <TimelineStep key={step.number} step={step} index={i} visible={visible} paused={paused} />
             ))}
           </div>
         </div>
@@ -276,7 +285,7 @@ export function HowItWorks() {
         <div className="container mx-auto px-4">
           <div className="text-center mb-8">
             <h3 className="text-2xl font-black text-white">Mit lát rólad nyilvánosan a rendszer?</h3>
-            <p className="text-slate-500 text-sm mt-1">Regisztrálj — és te döntöd el, mi kerül ki a lapra</p>
+             <p className="text-slate-500 text-sm mt-1">{paused ? "Tájékoztató a tervezett profilmegjelenítésről; regisztráció jelenleg nincs" : "Regisztrálj — és te döntöd el, mi kerül ki a lapra"}</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-4xl mx-auto">
             {REGISTRATION_CARDS.map((card, i) => (
@@ -292,7 +301,7 @@ export function HowItWorks() {
                   {card.icon}
                 </div>
                 <h4 className="text-white font-black mb-1">{card.title}</h4>
-                <p className="text-slate-400 text-xs leading-relaxed mb-3">{card.desc}</p>
+                 <p className="text-slate-400 text-xs leading-relaxed mb-3">{paused && card.title === "Mit kapsz" ? "A szakemberkereső és a munkabörze működése jelenleg szünetel." : card.desc}</p>
                 <ul className="space-y-1.5">
                   {card.items.map((item) => (
                     <li key={item} className="text-xs font-semibold" style={{ color: card.color }}>{item}</li>
@@ -302,14 +311,14 @@ export function HowItWorks() {
             ))}
           </div>
           <div className="text-center mt-8">
-            <Link href="/belepés">
+             <Link href={paused ? "/mesterségek" : "/belepés"}>
               <button className="inline-flex items-center gap-2 bg-[#f97316] hover:bg-[#ea6c0a] text-[#0f1f4a] font-black px-8 py-3.5 rounded-xl shadow-lg shadow-orange-900/30 transition-all hover:scale-105">
                 <UserCheck className="w-4 h-4" />
-                Regisztrálok ingyen — csak nevet adok meg
+                 {paused ? "Kategóriák megtekintése" : "Regisztrálok ingyen — csak nevet adok meg"}
                 <ChevronRight className="w-4 h-4" />
               </button>
             </Link>
-            <p className="text-slate-600 text-xs mt-2">Ingyenes belépés · Nincs rejtett díj · Bármikor törölhető</p>
+             <p className="text-slate-400 text-xs mt-2">{paused ? "A nyilvános regisztráció és a hirdetések szünetelnek." : "Ingyenes belépés · Nincs rejtett díj · Bármikor törölhető"}</p>
           </div>
         </div>
       </section>

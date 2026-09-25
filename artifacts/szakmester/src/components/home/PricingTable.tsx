@@ -82,7 +82,7 @@ const PLANS = [
   },
 ];
 
-export function PricingTable() {
+export function PricingTable({ paused = false }: { paused?: boolean }) {
   return (
     <section className="py-16 bg-gray-50">
       <div className="container mx-auto px-4">
@@ -95,7 +95,7 @@ export function PricingTable() {
             Válassza ki a megfelelő csomagot!
           </h2>
           <p className="text-gray-500 mt-2 max-w-lg mx-auto text-sm">
-            Regisztráljon és kerüljön rá Magyarország legkeresettebb szakember-portáljára
+            {paused ? "A csomagok tájékoztató jellegűek; új profil és előfizetés jelenleg nem igényelhető." : "Regisztráljon és kerüljön rá Magyarország legkeresettebb szakember-portáljára"}
           </p>
         </div>
 
@@ -112,7 +112,7 @@ export function PricingTable() {
               style={{ border: `1.5px solid ${plan.ring}` }}
             >
               {/* Featured badge */}
-              {plan.featured && (
+               {plan.featured && !paused && (
                 <div className="absolute top-0 left-0 right-0 flex justify-center">
                   <div className="bg-[#f97316] text-white text-[11px] font-black px-4 py-1 rounded-b-xl uppercase tracking-widest shadow">
                     ⭐ Legnépszerűbb
@@ -139,7 +139,7 @@ export function PricingTable() {
                     </>
                   )}
                 </div>
-                <p className="text-white/80 text-xs leading-relaxed mt-1">{plan.desc}</p>
+                <p className="text-white/80 text-xs leading-relaxed mt-1">{paused ? "Tájékoztató a csomag tartalmáról. Jelenleg nem igényelhető." : plan.desc}</p>
               </div>
 
               {/* Features list */}
@@ -161,21 +161,26 @@ export function PricingTable() {
               </div>
 
               {/* CTA */}
-              <div className="bg-white px-6 pb-6">
-                <Link href="/hirdetesfeladasa">
-                  <button className={`w-full py-3 rounded-xl font-black text-sm transition-all ${plan.ctaStyle}`}>
-                    {plan.cta} →
-                  </button>
-                </Link>
-              </div>
+               <div className="bg-white px-6 pb-6">
+                 {paused ? (
+                   <div className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 text-center text-sm font-bold text-slate-500">
+                     Igénylés átmenetileg szünetel
+                   </div>
+                 ) : (
+                   <Link href="/hirdetesfeladasa">
+                     <button className={`w-full py-3 rounded-xl font-black text-sm transition-all ${plan.ctaStyle}`}>
+                       {plan.cta} →
+                     </button>
+                   </Link>
+                 )}
+               </div>
             </div>
           ))}
         </div>
 
         {/* Footer note */}
         <p className="text-center text-gray-400 text-xs mt-8">
-          Az árak nettó árak, ÁFA-t nem tartalmaznak. Éves előfizetésnél 2 hónap ajándék! &nbsp;·&nbsp;
-          <a href="#" className="text-[#1e3a8a] font-semibold hover:underline">Részletes feltételek</a>
+           {paused ? "A fenti csomagok nem rendelhetők meg a szünet alatt." : <>Az árak nettó árak, ÁFA-t nem tartalmaznak. Éves előfizetésnél 2 hónap ajándék! &nbsp;·&nbsp;<a href="#" className="text-[#1e3a8a] font-semibold hover:underline">Részletes feltételek</a></>}
         </p>
       </div>
     </section>
