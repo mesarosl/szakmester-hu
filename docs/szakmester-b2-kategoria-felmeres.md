@@ -19,7 +19,7 @@
 
 ## Első rendezési irány – vitaindító, nem végleges lista
 
-1. A három mostani óriáscsoport helyett megvizsgálni a kisebb témacsoportokat: **építés és felújítás; gépészet és szerelés; kert és kültér; autó és jármű; költöztetés és szállítás; szépség és egészség; gondozás és oktatás; digitális és üzleti szolgáltatások; rendezvény és vendéglátás; egyéb**. A pontos csoportnevek és összetétel még nem jóváhagyott.
+1. **Döntés megszületett:** marad a három főcsoport: 🏠 Ház & Lakás, 🚗 Autó & Jármű, ⭐ Egyéb szolgáltatások. Mindhárom csoport alkategóriáit ABC-rendben kell rendezni. A külső oldalak és a meglévő két eltérő lista alapján elkészülő [tételes ABC-javaslat](szakmester-b2-kategoriak-abc-javaslat.md) megvitatandó, nem élesítendő automatikusan.
 2. Minden meglévő kategóriánál külön dönteni: **megtartandó / másik csoportba kerül / átnevezendő / összevonandó / megszüntetendő / hiányzik és felveendő**. A 97-es és 119-es lista különbségét tételes egyeztetés nélkül nem szabad automatikusan feloldani.
 3. Egy kategóriához egy jóváhagyott név, ikon, stabil belső azonosító, magyar URL-alak és – a testvéroldalaknál – nyelvenként külön fordított név és URL-alak tartozzon. A konkrét szakmai részfeladatok, elírások és keresési szinonimák ne feltétlenül önálló kategóriák legyenek.
 4. A hiányzó kategóriák felvétele, jóváhagyása és közzététele később az admin és a **pontosan azonosítandó főadmin** összekapcsolt folyamatán keresztül történjen, úgy, hogy a következő export ne törölje el a szerkesztést. A nyilvános megjelenés és a regisztrációs választék ugyanabból a jóváhagyott listából épüljön.
@@ -27,7 +27,7 @@
 
 ## A következő közös döntések
 
-- Maradjon három főcsoport átrendezett alkategóriákkal, vagy bontsuk több, könnyebben kereshető főcsoportra?
+- A három megtartott főcsoporton belül mely konkrét alkategóriákat hagyjuk jóvá?
 - Melyik **konkrét** kategória hiányzik, melyik jelenlegi elnevezés nem megfelelő, és mi legyen csak keresési szinonima?
 - A „főadmin” a külön központi adminpanelt jelenti, vagy a szakmester.hu-n belüli főadmin jogosultságot? Ki hagyhat jóvá és tehet közzé új kategóriát?
 
