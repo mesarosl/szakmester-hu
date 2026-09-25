@@ -6,14 +6,14 @@ import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 
 const FORMATS = [
-  { name: "Leaderboard Banner", size: "728 × 90 px", placement: "Seitenanfang und -ende", icon: Monitor, w: 728, h: 90, ratio: 8.08 },
-  { name: "Medium Rectangle", size: "300 × 250 px", placement: "Seitenleiste, zwischen Inhalten", icon: Monitor, w: 300, h: 250, ratio: 1.2 },
-  { name: "Half Page", size: "300 × 600 px", placement: "Rechte Seitenleiste", icon: Monitor, w: 300, h: 600, ratio: 0.5 },
-  { name: "Billboard", size: "970 × 250 px", placement: "Startseite Premium-Position", icon: Monitor, w: 970, h: 250, ratio: 3.88 },
-  { name: "Mobil Banner", size: "320 × 50 px", placement: "Mobile Seitenleiste", icon: Smartphone, w: 320, h: 50, ratio: 6.4 },
-  { name: "Mobil Interstitial", size: "320 × 480 px", placement: "Mobile Vollbild-Anzeige", icon: Smartphone, w: 320, h: 480, ratio: 0.67 },
-  { name: "Pop-up / Overlay", size: "400 × 300 px", placement: "Schwebende Overlay-Anzeige", icon: Eye, w: 400, h: 300, ratio: 1.33 },
-  { name: "E-Mail Banner", size: "600 × 200 px", placement: "Newsletter-Kopfzeile", icon: Mail, w: 600, h: 200, ratio: 3 },
+  { name: "Querformatbanner", size: "728 × 90 px", placement: "Seitenanfang und -ende", icon: Monitor, w: 728, h: 90, ratio: 8.08 },
+  { name: "Mittleres Rechteck", size: "300 × 250 px", placement: "Seitenleiste, zwischen Inhalten", icon: Monitor, w: 300, h: 250, ratio: 1.2 },
+  { name: "Halbseitenformat", size: "300 × 600 px", placement: "Rechte Seitenleiste", icon: Monitor, w: 300, h: 600, ratio: 0.5 },
+  { name: "Großflächenbanner", size: "970 × 250 px", placement: "Premium-Platzierung auf der Startseite", icon: Monitor, w: 970, h: 250, ratio: 3.88 },
+  { name: "Mobilbanner", size: "320 × 50 px", placement: "Seitenleiste auf Mobilgeräten", icon: Smartphone, w: 320, h: 50, ratio: 6.4 },
+  { name: "Vollbildanzeige auf Mobilgeräten", size: "320 × 480 px", placement: "Vollbildanzeige auf Mobilgeräten", icon: Smartphone, w: 320, h: 480, ratio: 0.67 },
+  { name: "Pop-up / Einblendung", size: "400 × 300 px", placement: "Schwebende Einblendung", icon: Eye, w: 400, h: 300, ratio: 1.33 },
+  { name: "E-Mail-Banner", size: "600 × 200 px", placement: "Newsletter-Kopfzeile", icon: Mail, w: 600, h: 200, ratio: 3 },
 ];
 
 const PACKAGES = [
@@ -23,7 +23,7 @@ const PACKAGES = [
     impressions: "10.000",
     ctr: "0,8 %",
     price: "99",
-    features: ["1 Banner-Position", "Leaderboard + Rectangle", "Monatliche Statistik", "E-Mail-Support"],
+    features: ["1 Banner-Position", "Querformat- und Rechteckbanner", "Monatliche Statistik", "E-Mail-Betreuung"],
     color: "#64748b",
     bg: "from-slate-50 to-gray-50",
     ring: "#e2e8f0",
@@ -34,7 +34,7 @@ const PACKAGES = [
     impressions: "50.000",
     ctr: "1,2 %",
     price: "349",
-    features: ["3 Banner-Positionen", "Alle Formate", "Wöchentliche Statistik", "Telefon-Support", "Kreativberatung"],
+    features: ["3 Banner-Positionen", "Alle Formate", "Wöchentliche Statistik", "Telefonische Betreuung", "Kreativberatung"],
     color: "#1e3a8a",
     bg: "from-blue-50 to-indigo-50",
     ring: "#bfdbfe",
@@ -46,7 +46,7 @@ const PACKAGES = [
     impressions: "200.000",
     ctr: "1,8 %",
     price: "999",
-    features: ["Unbegrenzte Positionen", "Alle Formate", "Echtzeit-Report", "Dedizierter Account", "Kreativ-Umsetzung", "Pop-up-Anzeige"],
+    features: ["Unbegrenzte Positionen", "Alle Formate", "Echtzeitbericht", "Persönlicher Ansprechpartner", "Kreative Umsetzung", "Pop-up-Anzeige"],
     color: "#f97316",
     bg: "from-orange-50 to-amber-50",
     ring: "#fed7aa",
@@ -54,18 +54,24 @@ const PACKAGES = [
 ];
 
 const POSITIONS = [
-  { name: "Startseite Hero", visits: "50.000/Tag", cpm: "12,00 €", hot: true },
+  { name: "Titelbereich der Startseite", visits: "50.000/Tag", cpm: "12,00 €", hot: true },
   { name: "Startseite Mitte", visits: "50.000/Tag", cpm: "8,00 €", hot: false },
-  { name: "Berufssuche Seitenleiste", visits: "12.000/Tag", cpm: "6,00 €", hot: false },
-  { name: "Jobbörse Seitenleiste", visits: "8.000/Tag", cpm: "5,00 €", hot: false },
+  { name: "Seitenleiste der Berufssuche", visits: "12.000/Tag", cpm: "6,00 €", hot: false },
+  { name: "Seitenleiste der Jobbörse", visits: "8.000/Tag", cpm: "5,00 €", hot: false },
   { name: "Tipps & Tricks", visits: "5.000/Tag", cpm: "4,00 €", hot: false },
   { name: "Schwebender Pop-up", visits: "50.000/Tag", cpm: "15,00 €", hot: true },
 ];
 
+const PACKAGE_LABELS: Record<string, string> = {
+  Starter: "Einsteiger",
+  Business: "Geschäftskunden",
+  Enterprise: "Unternehmen",
+};
+
 export function Reklamanyagok() {
   useSeo({
     title: "Werbematerialien & Werbeflächen – Werben Sie auf Fachmeister.eu",
-    description: "Werben Sie auf Österreichs führendem Fachkräfte-Portal! Leaderboard, Billboard, Sidebar-Werbeflächen. Täglich 50.000+ Besucher. Firmenkleidung und Werbeartikel.",
+    description: "Werben Sie auf Österreichs führendem Fachkräfteportal! Querformat-Banner, Großflächenbanner und Werbeflächen in der Seitenleiste. Täglich 50.000+ Besucher. Firmenkleidung und Werbeartikel.",
     keywords: "Werbefläche, Banner-Werbung, Fachmeister Werbung, Online-Werbung, Arbeitskleidung, Firmenpolo, Werbeartikel",
     canonical: "/reklamanyagok",
   });
@@ -104,7 +110,7 @@ export function Reklamanyagok() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto">
             {[
               { icon: <BarChart3 className="w-5 h-5" />, val: "50.000+", label: "Besucher täglich" },
-              { icon: <Eye className="w-5 h-5" />, val: "1,4 %", label: "Ø CTR" },
+              { icon: <Eye className="w-5 h-5" />, val: "1,4 %", label: "Ø Klickrate (CTR)" },
               { icon: <Monitor className="w-5 h-5" />, val: "8", label: "Banner-Positionen" },
               { icon: <CheckCircle className="w-5 h-5" />, val: "98 %", label: "Kundenzufriedenheit" },
             ].map((s) => (
@@ -184,7 +190,7 @@ export function Reklamanyagok() {
         {/* ── Pricing packages ── */}
         <div>
           <h2 className="text-2xl font-black text-[#0f1f4a] mb-2">Werbepakete</h2>
-          <p className="text-gray-500 text-sm mb-6">Jedes Paket enthält Kreativberatung und monatlichen Report!</p>
+          <p className="text-gray-500 text-sm mb-6">Jedes Paket enthält Kreativberatung und einen monatlichen Bericht!</p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {PACKAGES.map((pkg) => (
               <div
@@ -203,7 +209,7 @@ export function Reklamanyagok() {
                   className={`bg-gradient-to-br ${pkg.bg} px-6 py-5`}
                 >
                   <div className="text-3xl mb-2">{pkg.emoji}</div>
-                  <h3 className="text-xl font-black mb-0.5" style={{ color: pkg.color }}>{pkg.name}</h3>
+                  <h3 className="text-xl font-black mb-0.5" style={{ color: pkg.color }}>{PACKAGE_LABELS[pkg.name]}</h3>
                   <div className="flex items-end gap-1 mt-2">
                     <span className="text-3xl font-black text-gray-900">{pkg.price}</span>
                     <span className="text-gray-500 text-sm mb-1">€/Monat</span>
@@ -247,7 +253,7 @@ export function Reklamanyagok() {
               {
                 icon: Shirt,
                 name: "Poloshirt",
-                desc: "100 % Baumwolle oder Piqué-Stoff, mit besticktem oder bedrucktem Logo. Mindestbestellung: 10 Stück. Verfügbar in Weiß, Navy, Schwarz, Grau — individuelle Firmenfarben ab 50 Stück.",
+                desc: "100 % Baumwolle oder Piqué-Stoff, mit besticktem oder bedrucktem Logo. Mindestbestellung: 10 Stück. Verfügbar in Weiß, Marineblau, Schwarz und Grau — individuelle Firmenfarben ab 50 Stück.",
                 price: "ab 29,90 €/Stk.",
                 from: "ab 10 Stück",
                 badge: "Beliebteste",
@@ -366,7 +372,7 @@ export function Reklamanyagok() {
                   <textarea
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
-                    placeholder="z. B. Business-Paket, Startseiten-Banner interessiert mich..."
+                    placeholder="z. B. Ich interessiere mich für das Geschäftskundenpaket oder ein Banner auf der Startseite ..."
                     className="flex w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring min-h-[80px]"
                   />
                 </div>
@@ -389,7 +395,7 @@ export function Reklamanyagok() {
               <div className="text-4xl mb-4">📄</div>
               <h3 className="text-xl font-black mb-2">Mediadaten herunterladen!</h3>
               <p className="text-blue-200 text-sm leading-relaxed mb-5">
-                Detaillierte Werbespezifikationen, Targeting-Möglichkeiten, vollständige Preisliste und kreative Richtlinien an einem Ort. Im PDF-Format.
+                Detaillierte Werbespezifikationen, Ausrichtungsmöglichkeiten, vollständige Preisliste und kreative Richtlinien an einem Ort. Im PDF-Format.
               </p>
               <button className="flex items-center gap-2 bg-[#f97316] hover:bg-[#ea6c0a] text-white font-black px-6 py-3 rounded-xl transition-all">
                 <Download className="w-4 h-4" /> Mediadaten herunterladen (PDF)

@@ -33,6 +33,7 @@ export function Kontakt() {
       }, 4000);
       return () => clearInterval(autoplay);
     }
+    return undefined;
   }, [emblaApi]);
 
   const form = useForm<z.infer<typeof contactSchema>>({

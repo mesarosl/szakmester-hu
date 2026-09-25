@@ -15,6 +15,7 @@ import { z } from "zod";
 import type { Job } from "@workspace/api-client-react";
 import { Link } from "wouter";
 import { AdBanner } from "@/components/home/AdBanner";
+import { ALL_BUNDESLAENDER } from "@/lib/de-at-settlements";
 
 /* Strip Hungarian accents for fuzzy matching */
 const normalize = (s: string) =>
@@ -109,7 +110,7 @@ function JobCard({ job }: { job: Job }) {
         <div className="flex items-center justify-between">
           {daysLeft > 3 ? (
             <span className="text-xs font-bold px-2 py-1 rounded-full bg-green-50 text-green-700">
-              ✅ Noch {daysLeft} Tage
+              ✅ Noch {daysLeft} Tage verfügbar
             </span>
           ) : daysLeft > 0 ? (
             <span className="text-xs font-bold px-2 py-1 rounded-full bg-orange-50 text-orange-600">
@@ -125,7 +126,7 @@ function JobCard({ job }: { job: Job }) {
               className="flex items-center gap-1.5 text-sm font-black px-4 py-2 rounded-xl transition-all hover:brightness-110"
               style={{ background: color.text, color: "white" }}
             >
-              Interessiert <ChevronRight className="w-3.5 h-3.5" />
+              Details ansehen <ChevronRight className="w-3.5 h-3.5" />
             </button>
           </Link>
         </div>
@@ -135,18 +136,18 @@ function JobCard({ job }: { job: Job }) {
 }
 
 const jobSchema = z.object({
-  title: z.string().min(5, "Mindestens 5 Zeichen"),
-  description: z.string().min(10, "Eine ausführliche Beschreibung ist erforderlich"),
-  category: z.string().min(2, "Kategorie ist erforderlich"),
-  city: z.string().min(2, "Ort ist erforderlich"),
-  county: z.string().min(2, "Bundesland ist erforderlich"),
-  startDate: z.string().min(1, "Datum ist erforderlich"),
-  deadline: z.string().min(1, "Datum ist erforderlich"),
-  posterName: z.string().min(2, "Name oder Spitzname ist erforderlich"),
-  phone: z.string().min(6, "Telefonnummer ist erforderlich"),
+  title: z.string().min(5, "Mindestens 5 Zeichen eingeben"),
+  description: z.string().min(10, "Bitte eine ausführliche Beschreibung eingeben"),
+  category: z.string().min(2, "Bitte eine Kategorie angeben"),
+  city: z.string().min(2, "Bitte einen Ort angeben"),
+  county: z.string().min(2, "Bitte ein Bundesland angeben"),
+  startDate: z.string().min(1, "Bitte ein Startdatum angeben"),
+  deadline: z.string().min(1, "Bitte eine Bewerbungsfrist angeben"),
+  posterName: z.string().min(2, "Bitte Ihren Namen oder Spitznamen angeben"),
+  phone: z.string().min(6, "Bitte eine Telefonnummer angeben"),
 });
 
-const COUNTIES = ["Pest","Fejér","Komárom-Esztergom","Veszprém","Győr-Moson-Sopron","Vas","Zala","Somogy","Tolna","Baranya","Bács-Kiskun","Csongrád-Csanád","Békés","Jász-Nagykun-Szolnok","Hajdú-Bihar","Szabolcs-Szatmár-Bereg","Borsod-Abaúj-Zemplén","Heves","Nógrád","Budapest"];
+const COUNTIES = ALL_BUNDESLAENDER.map(({ bundesland }) => bundesland);
 
 export function Munkaborze() {
   useSeo({
@@ -187,9 +188,9 @@ export function Munkaborze() {
   });
 
   const onSubmit = (values: z.infer<typeof jobSchema>) => {
-    createJob.mutate(values, {
+    createJob.mutate({ data: values }, {
       onSuccess: () => {
-        toast.success("Erfolgreich inseriert! Die Fachkräfte werden in Kürze benachrichtigt.");
+        toast.success("Ihr Auftrag wurde erfolgreich veröffentlicht! Fachkräfte werden in Kürze benachrichtigt.");
         setIsDialogOpen(false);
         form.reset();
         refetch();
@@ -223,7 +224,7 @@ export function Munkaborze() {
                 Inserat aufgeben — kostenlos, anonym!
               </h1>
               <p className="text-blue-200 text-base max-w-xl">
-                Beschreiben Sie Ihren Auftrag, und Fachkräfte im Umkreis von 60 km machen sofort ein Angebot.
+                Beschreiben Sie Ihren Auftrag – Fachkräfte im Umkreis von 60 km können sich direkt bei Ihnen melden.
               </p>
               <div className="flex flex-wrap gap-4 mt-4 text-xs text-blue-300">
                 <span className="flex items-center gap-1"><Lock className="w-3 h-3" /> Vollständig anonym</span>
@@ -333,7 +334,7 @@ export function Munkaborze() {
                       disabled={createJob.isPending}
                       className="w-full h-12 text-base font-black bg-[#f97316] hover:bg-[#ea6c0a] text-white"
                     >
-                      {createJob.isPending ? "Wird hochgeladen..." : "🚀 Auftrag jetzt inserieren"}
+                      {createJob.isPending ? "Wird veröffentlicht …" : "🚀 Auftrag jetzt veröffentlichen"}
                     </Button>
                   </form>
                 </Form>
@@ -357,7 +358,7 @@ export function Munkaborze() {
                   <p className="text-white font-black text-sm">Peter Kovacs</p>
                   <p className="text-blue-200 text-xs mb-1.5">Wien, 14. Bezirk</p>
                   <div className="bg-white/15 rounded-lg px-3 py-1.5 text-white text-xs font-medium">
-                    🧱 „Zaunmauern gesucht — 25 m"
+                    🧱 „Mauer für einen 25 m langen Zaun gesucht"
                   </div>
                 </div>
                 <div className="shrink-0">
@@ -378,7 +379,7 @@ export function Munkaborze() {
                   <p className="text-white font-black text-sm">Eva Nagy</p>
                   <p className="text-blue-200 text-xs mb-1.5">Graz</p>
                   <div className="bg-white/15 rounded-lg px-3 py-1.5 text-white text-xs font-medium">
-                    🖌️ „Badfliesen verlegen, ca. 18 m²"
+                    🖌️ „Fliesen im Bad verlegen, ca. 18 m²"
                   </div>
                 </div>
                 <div className="shrink-0">
@@ -409,7 +410,7 @@ export function Munkaborze() {
                   </div>
                   <p className="text-orange-200 text-xs mb-1.5">Maurer · ⭐ 4.9 · Niederösterreich</p>
                   <div className="bg-[#f97316]/30 rounded-lg px-3 py-1.5 text-white text-xs font-medium">
-                    💬 „Erledige ich! Morgen bin ich dabei — ich ruf Sie an."
+                    💬 „Das übernehme ich gern! Ich kann morgen anfangen und rufe Sie an."
                   </div>
                 </div>
               </div>
@@ -492,10 +493,10 @@ export function Munkaborze() {
                 </div>
               </div>
               <p className="text-sm text-gray-600 leading-relaxed mb-4">
-                Durchsuchen Sie die aktiven Inserate unten — <strong>bei jedem Inserat sehen Sie den Ort, den Auftrag und die Frist.</strong> Wenn Sie interessiert sind, klicken Sie auf „Interessiert" und nehmen Sie Kontakt zum Auftraggeber auf.
+                Durchsuchen Sie die aktuellen Inserate unten — <strong>zu jedem Auftrag sehen Sie den Ort, die Beschreibung und die Frist.</strong> Öffnen Sie ein interessantes Inserat, um Kontakt mit dem Auftraggeber aufzunehmen.
               </p>
               <div className="space-y-1.5 mb-4">
-                {['Aktive Inserate unten ansehen ↓', 'Auf „Interessiert" klicken', 'Einigen Sie sich — Auftrag annehmen'].map((b) => (
+                {["Aktuelle Inserate unten ansehen ↓", "Inserat öffnen", "Details vereinbaren und Auftrag annehmen"].map((b) => (
                   <div key={b} className="flex items-center gap-2 text-xs text-gray-700">
                     <span className="w-4 h-4 rounded-full bg-[#1e3a8a] text-white flex items-center justify-center text-[9px] font-black shrink-0">→</span>
                     {b}
@@ -560,12 +561,12 @@ export function Munkaborze() {
         <div className="flex-1 min-w-0">
           <div className="flex items-center justify-between mb-5">
             <h2 className="text-xl font-black text-[#0f1f4a]">
-              {isLoading ? "Wird geladen..." : `${filtered.length} aktive Inserate`}
+              {isLoading ? "Wird geladen …" : `${filtered.length} aktive Aufträge`}
             </h2>
             <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
               <DialogTrigger asChild>
                 <button className="flex items-center gap-1.5 text-sm font-black px-4 py-2 rounded-xl bg-[#f97316] text-white hover:bg-[#ea6c0a] transition-all">
-                  <PlusCircle className="w-4 h-4" /> Neues Inserat
+                  <PlusCircle className="w-4 h-4" /> Neuer Auftrag
                 </button>
               </DialogTrigger>
             </Dialog>
@@ -582,8 +583,8 @@ export function Munkaborze() {
           ) : (
             <div className="text-center py-16 bg-white rounded-2xl border border-dashed border-gray-300">
               <div className="text-5xl mb-4">📋</div>
-              <h3 className="text-xl font-bold text-gray-700 mb-2">Noch keine Inserate</h3>
-              <p className="text-gray-400 text-sm mb-5">Seien Sie der Erste — geben Sie Ihren Auftrag auf!</p>
+              <h3 className="text-xl font-bold text-gray-700 mb-2">Noch keine Aufträge veröffentlicht</h3>
+              <p className="text-gray-400 text-sm mb-5">Veröffentlichen Sie den ersten Auftrag!</p>
               <button
                 onClick={() => setIsDialogOpen(true)}
                 className="px-6 py-3 bg-[#f97316] text-white font-black rounded-xl hover:bg-[#ea6c0a] transition-all"

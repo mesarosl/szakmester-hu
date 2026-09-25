@@ -12,7 +12,7 @@ export function MasterProfile() {
   const params = useParams();
   const id = parseInt(params.id || "0", 10);
 
-  const { data: master, isLoading } = useGetMaster(id, { query: { enabled: !!id } });
+  const { data: master, isLoading } = useGetMaster(id, { query: { queryKey: [`/api/szakmester/masters/${id}`], enabled: !!id } });
   const recordView = useRecordMasterView();
 
   useEffect(() => {
@@ -20,11 +20,11 @@ export function MasterProfile() {
   }, [id]);
 
   /* ── Dinamikus SEO ── */
-  const seoTitle    = master ? `${master.name} – ${master.category} | ${master.city} | SZAKMESTER.HU` : "Szakember profil | SZAKMESTER.HU";
+  const seoTitle    = master ? `${master.name} – ${master.category} | ${master.city} | fachmeister.eu` : "Profil eines Handwerkers | fachmeister.eu";
   const seoDesc     = master ? getMasterDescription(master.name, master.category, master.city, master.county ?? undefined, master.description ?? undefined) : "";
   const seoKeywords = master ? getCategoryKeywords(master.category, master.city, master.county ?? undefined) : "";
   const seoImage    = master?.image ?? undefined;
-  const canonical   = master ? `/szakmesterek/${master.id}` : "/szakmesterek";
+  const canonical   = master ? `/meister/${master.id}` : "/meister";
 
   useSeo({
     title: seoTitle,
@@ -37,7 +37,7 @@ export function MasterProfile() {
       "@context": "https://schema.org",
       "@type": "LocalBusiness",
       "name": master.name,
-      "description": master.description ?? `${master.category} szakember ${master.city}ben`,
+      "description": master.description ?? `${master.category} in ${master.city}`,
       "image": master.image ?? "",
       "telephone": master.phone ?? "",
       "email": master.email ?? "",
@@ -45,11 +45,11 @@ export function MasterProfile() {
         "@type": "PostalAddress",
         "addressLocality": master.city,
         "addressRegion": master.county ?? "",
-        "addressCountry": "HU",
+        "addressCountry": master.county && ["Wien", "Niederösterreich", "Oberösterreich", "Steiermark", "Tirol", "Salzburg", "Kärnten", "Vorarlberg", "Burgenland"].includes(master.county) ? "AT" : "DE",
       },
       "areaServed": {
         "@type": "State",
-        "name": master.county ?? "Magyarország",
+        "name": master.county ?? "Österreich und Deutschland",
       },
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
@@ -60,7 +60,7 @@ export function MasterProfile() {
         "ratingValue": "4.9",
         "reviewCount": "12",
       },
-      "url": `https://www.szakmester.hu/szakmesterek/${master.id}`,
+      "url": `https://www.fachmeister.eu/meister/${master.id}`,
     } : undefined,
   });
 
@@ -69,7 +69,7 @@ export function MasterProfile() {
   }
 
   if (!master) {
-    return <div className="container mx-auto px-4 py-12 text-center text-xl font-bold">Mester nem található.</div>;
+    return <div className="container mx-auto px-4 py-12 text-center text-xl font-bold">Handwerker nicht gefunden.</div>;
   }
 
   const imgAlt = getImageAlt("master", master.name, master.category, master.city);
@@ -86,7 +86,7 @@ export function MasterProfile() {
                 <img
                   src={master.image}
                   alt={imgAlt}
-                  title={`${master.name} – ${master.category} szakember, ${master.city}`}
+                  title={`${master.name} – ${master.category} in ${master.city}`}
                   className="w-full h-full object-cover"
                   loading="eager"
                 />
@@ -106,7 +106,7 @@ export function MasterProfile() {
               <div className="space-y-3">
                 <div className="flex items-center gap-3 text-muted-foreground">
                   <MapPin className="w-5 h-5 shrink-0 text-primary" aria-hidden />
-                  <span>{master.city}, {master.county} megye</span>
+                  <span>{master.city}, {master.county}</span>
                 </div>
                 {master.phone && (
                   <div className="flex items-center gap-3 text-muted-foreground">
@@ -121,14 +121,14 @@ export function MasterProfile() {
                   </div>
                 )}
               </div>
-              <Button className="w-full mt-4 font-bold text-lg" size="lg">Kapcsolatfelvétel</Button>
+              <Button className="w-full mt-4 font-bold text-lg" size="lg">Kontakt aufnehmen</Button>
             </div>
           </div>
 
           <div className="bg-blue-50 border border-blue-100 rounded-2xl p-6 text-center">
             <Award className="w-12 h-12 text-primary mx-auto mb-4" aria-hidden />
-            <h3 className="font-bold text-primary mb-2">Megbízható Szakember</h3>
-            <p className="text-sm text-blue-800">Ez a profil ellenőrzött szakembert takar. Válasszon megbízható kivitelezőt!</p>
+            <h3 className="font-bold text-primary mb-2">Zuverlässiger Handwerker</h3>
+            <p className="text-sm text-blue-800">Dieses Profil gehört zu einem geprüften Handwerker. Finden Sie den passenden Fachbetrieb für Ihr Vorhaben.</p>
           </div>
         </div>
 
@@ -137,33 +137,33 @@ export function MasterProfile() {
           <div>
             <h1 className="text-4xl font-extrabold text-primary mb-4">{master.name}</h1>
             <p className="text-lg text-muted-foreground mb-2">
-              {master.category} szakember — {master.city}{master.county ? `, ${master.county} megye` : ""}
+              {master.category} in {master.city}{master.county ? `, ${master.county}` : ""}
             </p>
             <div className="flex items-center gap-4 text-sm text-muted-foreground border-b pb-6">
               <div className="flex items-center gap-1">
                 <Eye className="w-4 h-4" aria-hidden />
-                <span>{master.views.toLocaleString("hu-HU")} megtekintés</span>
+                <span>{master.views.toLocaleString("de-AT")} Aufrufe</span>
               </div>
               <div className="flex items-center gap-1">
                 <Calendar className="w-4 h-4" aria-hidden />
-                <span>Regisztrált: {master.createdAt ? new Date(master.createdAt).toLocaleDateString("hu-HU") : "Régebben"}</span>
+                <span>Registriert: {master.createdAt ? new Date(master.createdAt).toLocaleDateString("de-AT") : "Vor längerer Zeit"}</span>
               </div>
               <LikeButton targetType="master" targetId={master.id} size="sm" />
             </div>
           </div>
 
           <div>
-            <h2 className="text-2xl font-bold mb-4">Bemutatkozás</h2>
+            <h2 className="text-2xl font-bold mb-4">Über mich</h2>
             <div className="prose max-w-none text-muted-foreground">
               <p className="whitespace-pre-wrap leading-relaxed text-lg">{master.description}</p>
             </div>
           </div>
 
           <div className="bg-secondary/20 border rounded-2xl p-8 mt-4">
-            <h3 className="text-xl font-bold mb-4 text-center">Értékelések</h3>
+            <h3 className="text-xl font-bold mb-4 text-center">Bewertungen</h3>
             <div className="text-center py-8">
-              <p className="text-muted-foreground mb-4">Még nincsenek szöveges értékelések ehhez a szakemberhez.</p>
-              <Button variant="outline">Értékelés írása</Button>
+              <p className="text-muted-foreground mb-4">Für diesen Handwerker liegen noch keine schriftlichen Bewertungen vor.</p>
+              <Button variant="outline">Bewertung schreiben</Button>
             </div>
           </div>
         </div>

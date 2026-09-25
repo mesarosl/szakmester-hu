@@ -49,7 +49,7 @@ export function AdRotator({
 
   return (
     <div className={`relative overflow-hidden ${className}`} style={{ minHeight }}>
-      {/* Saját promo — látszik az első 4 másodpercben, majd eltűnik */}
+      {/* The promotion is visible for the first four seconds. */}
       <div
         className="absolute inset-0 transition-opacity duration-700"
         style={{ opacity: showAd ? 0 : 1, pointerEvents: showAd ? "none" : "auto" }}
@@ -57,7 +57,7 @@ export function AdRotator({
         {promoContent}
       </div>
 
-      {/* AdSense — rejtve betölt, 4 mp után megjelenik */}
+      {/* AdSense loads while hidden and appears after four seconds. */}
       {adMounted && (
         <div
           className="absolute inset-0 transition-opacity duration-700"
@@ -67,7 +67,7 @@ export function AdRotator({
             slot={slot}
             format={adFormat}
             style={{ width: "100%", height: "100%" }}
-            placeholderLabel="Hirdetési felület"
+            placeholderLabel="Werbefläche"
           />
         </div>
       )}

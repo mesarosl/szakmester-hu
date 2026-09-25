@@ -34,7 +34,7 @@ export function AdSenseUnit({
   format = "auto",
   style,
   className = "",
-  placeholderLabel = "Hirdetési felület",
+  placeholderLabel = "Werbefläche",
 }: AdSenseUnitProps) {
   const pushed = useRef(false);
 
@@ -58,7 +58,7 @@ export function AdSenseUnit({
         <span className="text-[11px] font-semibold text-gray-400 uppercase tracking-widest">
           {placeholderLabel}
         </span>
-        <span className="text-[10px] text-gray-300 mt-1">Hamarosan</span>
+        <span className="text-[10px] text-gray-300 mt-1">Demnächst</span>
       </div>
     );
   }

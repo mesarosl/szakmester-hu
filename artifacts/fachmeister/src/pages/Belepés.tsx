@@ -44,7 +44,7 @@ const TYPES = [
     accentBtn: "bg-[#1e3a8a] hover:bg-[#1e40af]",
     borderBtn: "border-[#1e3a8a] text-[#1e3a8a]",
     registerHref: "/regisztracio/munkas",
-    registerLabel: "Als Jobsuchender registrieren",
+    registerLabel: "Als arbeitssuchende Person registrieren",
     who: "Für Sie geeignet, wenn…",
     whoItems: [
       "Sie Facharbeiter sind und eine Anstellung in einem Unternehmen suchen",
@@ -202,7 +202,7 @@ export function Belepés() {
                           onClick={() => { setSelectedKey(t.key); setShowLogin(true); }}
                           className={`flex-1 py-2.5 rounded-xl border-2 ${t.borderBtn} font-bold text-sm hover:bg-gray-50 transition-colors`}
                         >
-                          Ich habe bereits ein Konto – Einloggen
+                          Ich habe bereits ein Konto – Anmelden
                         </button>
                       </div>
                     </div>
@@ -308,7 +308,7 @@ export function Belepés() {
                   onClick={() => setShowLogin(true)}
                   className={`w-full py-3.5 rounded-xl border-2 ${selected.borderBtn} font-bold text-base hover:bg-gray-50 transition-colors`}
                 >
-                  Ich habe bereits ein Konto – Einloggen
+                  Ich habe bereits ein Konto – Anmelden
                 </button>
               </div>
             </div>

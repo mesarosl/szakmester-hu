@@ -87,10 +87,10 @@ function CityAutocomplete({ value, onChange }: { value: string; onChange: (v: st
         <ul className="absolute z-50 top-full mt-1 left-0 right-0 bg-white border border-gray-200 rounded-xl shadow-xl overflow-hidden max-h-56 overflow-y-auto">
           {results.map((s) => (
             <li key={s.zip + s.label}>
-              <button type="button" onClick={() => { onChange(s.label.startsWith("Budapest") ? "Budapest" : s.label); setOpen(false); }}
+              <button type="button" onClick={() => { onChange(s.label); setOpen(false); }}
                 className="w-full text-left px-4 py-2.5 hover:bg-emerald-50 text-sm flex items-center justify-between gap-2">
                 <span className="font-medium text-gray-800">{s.label}</span>
-                <span className="text-xs text-gray-400">{s.zip} · {s.county}</span>
+                <span className="text-xs text-gray-400">{s.bundesland} · {s.country}</span>
               </button>
             </li>
           ))}
@@ -161,7 +161,7 @@ function WorkerProfileMockup() {
         <div className="flex items-center gap-2 text-[10px] text-gray-500 pt-3 border-t border-gray-100">
           <span>📍 Wien, Niederösterreich</span>
           <span className="mx-1">·</span>
-          <span>💼 Gelegenheit, Teilzeit</span>
+          <span>💼 Gelegenheitsarbeit, Teilzeit</span>
         </div>
       </div>
     </div>
@@ -175,7 +175,7 @@ function WieFunktioniertEs() {
     { num: 1, emoji: "🛡️", title: "Sie registrieren sich anonym", desc: "Ihr Name bleibt geheim — andere sehen nur Ihren Spitznamen. Falls Sie derzeit anderswo beschäftigt sind, erfährt Ihr Chef nichts davon.", time: "~3 Min.", badge: "bg-orange-100 text-orange-700" },
     { num: 2, emoji: "🎯", title: "Sie geben Ihren Beruf an", desc: "Elektriker, Maurer, Kfz-Mechaniker, Friseur... Sie können auch mehrere Berufe angeben.", time: "~1 Min.", badge: "bg-blue-100 text-blue-700" },
     { num: 3, emoji: "📱", title: "Arbeitgeber kontaktieren Sie", desc: "Geprüfte Arbeitgeber und Privatpersonen sehen Ihr Profil und machen Ihnen Angebote. Sie entscheiden, wen Sie annehmen.", time: "24–48 Std.", badge: "bg-green-100 text-green-700" },
-    { num: 4, emoji: "💰", title: "Sie nehmen an — Sie werden bezahlt", desc: "Sie einigen sich, erledigen die Arbeit und erhalten Ihre Vergütung. Ganz einfach.", time: "Nach Wunsch", badge: "bg-purple-100 text-purple-700" },
+    { num: 4, emoji: "💰", title: "Sie sagen zu und werden bezahlt", desc: "Sie einigen sich, erledigen die Arbeit und erhalten Ihre Vergütung. Ganz einfach.", time: "Nach Wunsch", badge: "bg-purple-100 text-purple-700" },
   ];
 
   return (
@@ -187,7 +187,7 @@ function WieFunktioniertEs() {
         <span className="flex items-center gap-3">
           <span className="text-2xl">💡</span>
           <span className="text-left">
-            <span className="block text-base font-bold">Wie funktioniert die Arbeitssuchenden-Registrierung?</span>
+            <span className="block text-base font-bold">So funktioniert die Registrierung für Arbeitssuchende</span>
             <span className="text-white/50 text-xs font-normal">Klicken Sie hier — Profilvorschau inklusive!</span>
           </span>
         </span>
@@ -314,7 +314,7 @@ const TOTAL_STEPS = 4;
 
 export function MunkakersoRegisztracio() {
   useSeo({
-    title: "Arbeitssuchenden-Registrierung | FACHMEISTER.eu",
+    title: "Registrierung für Arbeitssuchende | FACHMEISTER.eu",
     description: "Registrieren Sie sich als Arbeitssuchender — kostenlos, anonym, einfach.",
   });
 
@@ -958,7 +958,7 @@ export function MunkakersoRegisztracio() {
                   disabled={loading}
                   className="flex-1 py-3 rounded-xl bg-[#f97316] hover:bg-[#ea6c0a] text-white font-black text-sm transition-colors disabled:opacity-50"
                 >
-                  {loading ? "Laden..." : "🎉 Kostenlos registrieren →"}
+                  {loading ? "Wird geladen..." : "🎉 Kostenlos registrieren →"}
                 </button>
               )}
             </div>

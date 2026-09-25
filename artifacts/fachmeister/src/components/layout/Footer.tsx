@@ -90,12 +90,12 @@ function WavingFlag({
 
 /* ─── Balkan cycling data ─────────────────────────────────────────────── */
 const BALKAN = [
-  { code: "si", emoji: "🇸🇮", lang: "Slovenščina",  welcome: "Dobrodošli",    country: "Slovenija"            },
-  { code: "hr", emoji: "🇭🇷", lang: "Hrvatski",     welcome: "Dobrodošli",    country: "Hrvatska"             },
-  { code: "rs", emoji: "🇷🇸", lang: "Српски",       welcome: "Добродошли",    country: "Srbija"               },
-  { code: "ba", emoji: "🇧🇦", lang: "Bosanski",     welcome: "Dobrodošli",    country: "Bosna i Hercegovina"  },
-  { code: "mk", emoji: "🇲🇰", lang: "Македонски",   welcome: "Добредојдовте", country: "Makedonija"           },
-  { code: "me", emoji: "🇲🇪", lang: "Crnogorski",   welcome: "Dobrodošli",    country: "Crna Gora"            },
+  { code: "si", emoji: "🇸🇮", lang: "Slowenisch", welcome: "Willkommen in Slowenien", country: "Slowenien" },
+  { code: "hr", emoji: "🇭🇷", lang: "Kroatisch", welcome: "Willkommen in Kroatien", country: "Kroatien" },
+  { code: "rs", emoji: "🇷🇸", lang: "Serbisch", welcome: "Willkommen in Serbien", country: "Serbien" },
+  { code: "ba", emoji: "🇧🇦", lang: "Bosnisch", welcome: "Willkommen in Bosnien und Herzegowina", country: "Bosnien und Herzegowina" },
+  { code: "mk", emoji: "🇲🇰", lang: "Mazedonisch", welcome: "Willkommen in Nordmazedonien", country: "Nordmazedonien" },
+  { code: "me", emoji: "🇲🇪", lang: "Montenegrinisch", welcome: "Willkommen in Montenegro", country: "Montenegro" },
 ];
 
 /* ─── szakmester.hu panel ─────────────────────────────────────────────── */
@@ -110,13 +110,13 @@ function SzakmesterPanel() {
       <WavingFlag code="hu" width={180} height={110} speed={2.1} amplitude={10} />
       <div className="text-center space-y-1">
         <p className="text-white/80 text-base font-semibold tracking-wide group-hover:text-white transition-colors">
-          🤝 Üdvözöljük, Magyarország
+          🤝 Partnerplattform in Ungarn
         </p>
       </div>
       <span className="text-lg font-black tracking-wide text-orange-400 group-hover:text-orange-300 transition-colors">
         www.szakmester.hu
       </span>
-      <span className="text-xs text-white/30">Schwesternplattform</span>
+      <span className="text-xs text-white/30">Partnerplattform</span>
     </a>
   );
 }
@@ -133,13 +133,13 @@ function WerkbijonsPanel() {
       <WavingFlag code="nl" width={180} height={110} speed={2.1} amplitude={10} />
       <div className="text-center space-y-1">
         <p className="text-white/80 text-base font-semibold tracking-wide group-hover:text-white transition-colors">
-          🤝 Welkom, Nederland
+          🤝 Partnerplattform in den Niederlanden
         </p>
       </div>
       <span className="text-lg font-black tracking-wide text-orange-400 group-hover:text-orange-300 transition-colors">
         www.werkbijons.eu
       </span>
-      <span className="text-xs text-white/30">Schwesternplattform — Binnenkort</span>
+      <span className="text-xs text-white/30">Partnerplattform — demnächst</span>
     </a>
   );
 }
@@ -205,7 +205,7 @@ function BalkanPanel() {
       <span className="text-lg font-black tracking-wide text-sky-400 group-hover:text-sky-300 transition-colors">
         www.mojmajstor.eu
       </span>
-      <span className="text-xs text-white/30">Schwesternplattform — Uskoro</span>
+      <span className="text-xs text-white/30">Partnerplattform — demnächst</span>
     </a>
   );
 }
@@ -219,7 +219,7 @@ export function Footer() {
       <div className="bg-[#060e1c] border-t border-white/5">
         <div className="container mx-auto px-4 py-10">
           <p className="text-center text-xs font-bold uppercase tracking-widest text-white/20 mb-8">
-            Schwesternplattformen — Sister platforms
+            Partnerplattformen
           </p>
           <div className="flex flex-wrap justify-center items-stretch gap-6">
             <SzakmesterPanel />

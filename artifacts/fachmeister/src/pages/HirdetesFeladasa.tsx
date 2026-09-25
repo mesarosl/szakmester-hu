@@ -25,7 +25,7 @@ const PLANS = [
     period: "/ Monat",
     color: "border-[#f97316]",
     headerColor: "bg-gradient-to-br from-[#f97316] to-[#ea580c]",
-    features: ["Hervorhebung in der Suche", "Unbegrenzte Fotos", "Video-Vorstellung", "Top-6-Platzierung möglich", "Bewertungssystem", "Prioritäts-Support"],
+    features: ["Hervorhebung in der Suche", "Unbegrenzte Fotos", "Vorstellungsvideo", "Top-6-Platzierung möglich", "Bewertungssystem", "Bevorzugter Kundensupport"],
     cta: "Premium bestellen",
     highlighted: true,
   },
@@ -35,7 +35,7 @@ const PLANS = [
     period: "/ Monat",
     color: "border-[#1e3a8a]",
     headerColor: "bg-gradient-to-br from-[#1e3a8a] to-[#1e40af]",
-    features: ["Alle Premium-Vorteile", "Banner-Werbung", "Stellenbörse Priorität", "Monatlicher Statistikbericht", "Dedizierter Account Manager", "Wettbewerbsanalyse"],
+    features: ["Alle Premium-Vorteile", "Bannerwerbung", "Bevorzugte Platzierung in der Jobbörse", "Monatlicher Statistikbericht", "Persönlicher Kundenbetreuer", "Wettbewerbsanalyse"],
     cta: "Business bestellen",
     highlighted: false,
   },
@@ -43,10 +43,10 @@ const PLANS = [
 
 export function HirdetesFeladasa() {
   useSeo({
-    title: "Inserat aufgeben – Stelleninserat kostenlos aufgeben | fachmeister.eu",
-    description: "Geben Sie Ihr Stelleninserat auf dem fachmeister.eu Jobbörsenportal auf. Tausende Fachkräfte sehen Ihr Angebot. Schnell, einfach, kostenlos inserieren.",
-    keywords: "Inserat aufgeben, Fachkraft inserieren, Renovierung Inserat, Auftrag aufgeben, Fachkraft suchen, 74 Berufs-Kategorien",
-    canonical: "/hirdetes-feladasa",
+    title: "Inserat aufgeben | fachmeister.eu",
+    description: "Informationen zum Inserieren auf fachmeister.eu. Wählen Sie eine Kategorie und teilen Sie uns über das Formular Ihr Anliegen mit.",
+    keywords: "Inserat aufgeben, Dienstleister, Fachkräfte, Kategorie auswählen",
+    canonical: "/inserat-aufgeben",
   });
 
   const [submitted, setSubmitted] = useState(false);
@@ -97,7 +97,7 @@ export function HirdetesFeladasa() {
         {/* Statistiken */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
           {[
-            { icon: Users, label: "Aktive Nutzer", value: "50.000+" },
+            { icon: Users, label: "Aktive Mitglieder", value: "50.000+" },
             { icon: TrendingUp, label: "Aufrufe pro Monat", value: "200.000+" },
             { icon: Star, label: "Bewertungs-Durchschnitt", value: "4,8 / 5" },
             { icon: Shield, label: "Geprüfte Meister", value: "100%" },
@@ -219,7 +219,7 @@ export function HirdetesFeladasa() {
             )}
           </div>
 
-          {/* Google Ads Keyword-Vorschau-Panel */}
+          {/* Allgemeine Suchbegriffs-Ideen */}
           {form.categorySlug && topKeywords.length > 0 && (
             <div className="bg-white rounded-2xl shadow-sm border overflow-hidden">
               <div className="bg-gradient-to-r from-[#0f1f4a] to-[#1e3a8a] px-6 py-4 flex items-center gap-3">
@@ -227,13 +227,13 @@ export function HirdetesFeladasa() {
                   <Search className="w-5 h-5 text-white" />
                 </div>
                 <div>
-                  <div className="text-white font-black text-base">Google Ads Keyword-Vorschau</div>
+                  <div className="text-white font-black text-base">Suchbegriffe zur Orientierung</div>
                   <div className="text-blue-200 text-xs">
-                    Bei diesen Suchanfragen wird Ihr Inserat angezeigt · {form.categoryLabel}
+                    Allgemeine Formulierungen passend zur Kategorie · {form.categoryLabel}
                   </div>
                 </div>
                 <div className="ml-auto bg-[#f97316] text-white text-xs font-bold px-3 py-1 rounded-full">
-                  {allKeywords.length} Keywords
+                  {allKeywords.length} Vorschläge
                 </div>
               </div>
 
@@ -258,15 +258,15 @@ export function HirdetesFeladasa() {
                   >
                     {showAllKw
                       ? "▲ Weniger anzeigen"
-                      : `▼ Alle ${allKeywords.length} Keywords anzeigen`}
+                      : `▼ Alle ${allKeywords.length} Vorschläge anzeigen`}
                   </button>
                 )}
 
                 <div className="mt-4 pt-4 border-t border-gray-100 grid grid-cols-1 sm:grid-cols-3 gap-3">
                   {[
-                    { label: "Anzahl Keywords", value: `${allKeywords.length} Stk.`, color: "text-[#1e3a8a]" },
-                    { label: "Abgedeckte Suchanfragen", value: "Monatl. 1.000–50.000", color: "text-green-600" },
-                    { label: "SEO-Aktualisierung", value: "Automatisch", color: "text-[#f97316]" },
+                    { label: "Begriffs-Ideen", value: `${allKeywords.length}`, color: "text-[#1e3a8a]" },
+                    { label: "Grundlage", value: "Kategorie", color: "text-green-600" },
+                    { label: "Keine Anzeigen-Zusage", value: "Orientierung", color: "text-[#f97316]" },
                   ].map(({ label, value, color }) => (
                     <div key={label} className="bg-gray-50 rounded-xl p-3 text-center">
                       <div className={`text-lg font-black ${color}`}>{value}</div>
@@ -285,19 +285,11 @@ export function HirdetesFeladasa() {
                 <Search className="w-6 h-6 text-white" />
               </div>
               <div>
-                <div className="font-black text-[#1e3a8a] text-base mb-1">Google Ads Keyword-Vorschau</div>
+                <div className="font-black text-[#1e3a8a] text-base mb-1">Suchbegriffe zur Orientierung</div>
                 <p className="text-sm text-gray-600">
-                  Wählen Sie oben einen Beruf aus dem Dropdown, und wir zeigen Ihnen sofort, bei welchen Google-Suchanfragen
-                  Ihr Inserat erscheinen wird — mit <strong>20–25 gezielten Keywords</strong> pro Beruf.
+                  Wählen Sie oben eine Kategorie aus, um allgemeine deutsche Suchbegriffs-Ideen auf Basis des Kategorienamens
+                  zu sehen. Diese Vorschläge sind keine Google-Ads-Zielgruppendaten und sagen nicht voraus, wo Inserate erscheinen.
                 </p>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {["Installateur Rohrverstopfung Reparatur", "Rohrverstopfung sofort", "Elektrofehler beheben", "Maler Angebot Wien"].map((ex) => (
-                    <span key={ex} className="text-xs bg-white border border-blue-200 text-[#1e3a8a] px-2.5 py-1 rounded-full font-medium">
-                      🔍 {ex}
-                    </span>
-                  ))}
-                  <span className="text-xs text-gray-400 px-2 py-1">… und viele mehr</span>
-                </div>
               </div>
             </div>
           )}

@@ -80,7 +80,7 @@ export function FloatingAd() {
 
         <div className="flex items-center gap-2 mb-3">
           <span className="text-[10px] font-bold uppercase tracking-widest bg-white/20 px-2 py-0.5 rounded">
-            Hirdetés
+            Anzeige
           </span>
         </div>
 
@@ -99,12 +99,12 @@ export function FloatingAd() {
       </div>
 
       <div className="bg-white px-5 py-2 text-xs text-gray-400 flex justify-between items-center">
-        <span>szakmester.hu hirdetés</span>
+        <span>fachmeister.eu Anzeige</span>
         <button
           onClick={() => { setVisible(false); setDismissed(true); }}
           className="text-gray-400 hover:text-gray-600 underline"
         >
-          Bezárás
+          Schließen
         </button>
       </div>
     </div>

@@ -50,7 +50,7 @@ function JobPostingMockup({ name, city }: { name: string; city: string }) {
           Vollständige Renovierung eines 10 m² Badezimmers — Verfliesung, Fliesenlegen, Sanitärwechsel...
         </p>
         <div className="flex items-center gap-3 text-[10px] text-gray-500 mb-3 pb-3 border-b border-gray-100">
-          <span className="flex items-center gap-1">⏰ Deadline: 01.08.2026</span>
+          <span className="flex items-center gap-1">⏰ Abgabefrist: 01.08.2026</span>
           <span className="flex items-center gap-1">👤 {name || "Hans Müller"}</span>
         </div>
         <div className="flex items-center gap-2">
@@ -408,7 +408,7 @@ export function MegrendeloRegisztracio() {
               disabled={loading}
               className="w-full py-3.5 rounded-xl bg-[#f97316] hover:bg-[#ea6c0a] text-white font-bold text-sm transition-colors disabled:opacity-50"
             >
-              {loading ? "Laden..." : "Registrieren — sofort Anzeige aufgeben →"}
+              {loading ? "Wird geladen..." : "Registrieren — sofort Anzeige aufgeben →"}
             </button>
 
             <p className="text-center text-xs text-gray-500">

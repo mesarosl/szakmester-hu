@@ -8,7 +8,7 @@ interface ShareButtonsProps {
   url?: string;
 }
 
-const SITE = "https://szakmester.hu";
+const SITE = "https://fachmeister.eu";
 
 export function ShareButtons({ title, text, phone, url }: ShareButtonsProps) {
   const [copied, setCopied] = useState(false);
@@ -115,7 +115,7 @@ export function ShareButtons({ title, text, phone, url }: ShareButtonsProps) {
       ),
     },
     {
-      label: copied ? "Másolva!" : "Link",
+      label: copied ? "Kopiert!" : "Link",
       onClick: handleCopy,
       bg: copied ? "#16a34a" : "#64748b",
       textColor: "#fff",
@@ -125,7 +125,7 @@ export function ShareButtons({ title, text, phone, url }: ShareButtonsProps) {
 
   return (
     <div onClick={(e) => e.stopPropagation()}>
-      <p className="text-xs font-black text-gray-400 uppercase tracking-wider mb-2">📤 Küldje el</p>
+      <p className="text-xs font-black text-gray-400 uppercase tracking-wider mb-2">📤 Teilen</p>
       <div className="flex flex-wrap gap-2">
         {buttons.map((btn) =>
           btn.href ? (

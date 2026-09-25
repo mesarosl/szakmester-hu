@@ -361,7 +361,7 @@ const ARTICLES: Article[] = [
       { type: "image", src: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=900&q=80", caption: "Kurzvideoformate dominieren die sozialen Medien" },
       { type: "heading", content: "Wann das Kurzformat wählen?" },
       { type: "list", items: [
-        "Before-After: die Arbeit vor und nach – 30 Sekunden sind perfekt",
+        "Vorher-Nachher: die Arbeit im Vergleich – 30 Sekunden sind perfekt",
         "Einen Trick zeigen: z. B. 'So spannen Sie das Malerband, damit es nicht durchläuft' – 20 Sek.",
         "Eine überraschende Statistik + Schlussfolgerung: 15 Sek.",
         "Kurze Reaktion des Kunden auf die fertige Arbeit",
@@ -739,11 +739,11 @@ const ARTICLES: Article[] = [
     body: [
       { type: "paragraph", content: "Mundpropaganda funktioniert noch immer – aber laut Fachmeister.eu-Daten erhalten Meister, die auch online aktiv präsent sind, 3–4-mal so viele Anfragen wie jene, die sich nur auf Bekannte verlassen." },
       { type: "heading", content: "1. Referenzfotos hochladen" },
-      { type: "paragraph", content: "Das ist der einfachste und nützlichste Schritt. Auch mit dem Handy lassen sich professionelle Before-After-Fotos machen. Suchen Sie natürliches Licht, richten Sie den Ort her und fotografieren Sie auch aus der Vogelperspektive." },
+      { type: "paragraph", content: "Das ist der einfachste und nützlichste Schritt. Auch mit dem Handy lassen sich professionelle Vorher-Nachher-Fotos machen. Suchen Sie natürliches Licht, richten Sie den Ort her und fotografieren Sie auch aus der Vogelperspektive." },
       { type: "image", src: "https://images.unsplash.com/photo-1611162616475-46b635cb6868?auto=format&fit=crop&w=900&q=80", caption: "Online-Präsenz ist heute für jeden Handwerker ein Grunderfordernis" },
       { type: "heading", content: "Die 7 Methoden zusammengefasst" },
       { type: "list", items: [
-        "1. Referenzfotos: Before-After, mindestens 10 Stück im Profil",
+        "1. Referenzfotos: Vorher-Nachher, mindestens 10 Stück im Profil",
         "2. Google-Profil (Google My Business): kostenlos, aber heute schon Pflicht",
         "3. TikTok oder Instagram: wöchentlich 2–3 Kurzvideos (30 Sek.) – nach 3 Monaten ist der Effekt spürbar",
         "4. Bewertungen sammeln: bitten Sie Ihre Kunden – nach 5 Bewertungen springt Ihr Profil nach oben",
@@ -770,15 +770,15 @@ const ARTICLES: Article[] = [
       { type: "heading", content: "Die 5 am besten performenden Formate" },
       { type: "image", src: "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=900&q=80", caption: "Das regelmäßige Befüllen der Inhaltsbibliothek bringt organisches Wachstum" },
       { type: "list", items: [
-        "1. Before-After: die Arbeit vor und nach in 15 Sekunden – einfache Montage",
+        "1. Vorher-Nachher: die Arbeit im Vergleich in 15 Sekunden – einfacher Schnitt",
         "2. 'Das sollten Sie nicht tun' – Warnclip, der den häufigsten Fehler zeigt",
         "3. Werkzeugvorstellung: warum es sich lohnt, einen Profi zu beauftragen (z. B. Vorstellung einer Spezialmaschine)",
         "4. Kurze Kundenstimme zur fertigen Arbeit – authentisch, überzeugend",
         "5. Ein Tag im Leben des Handwerkers – Zeitraffer, von morgens bis abends",
       ]},
-      { type: "heading", content: "Musterdrehbuch: Before-After" },
+      { type: "heading", content: "Musterdrehbuch: Vorher-Nachher" },
       { type: "paragraph", content: "0–3 Sek.: Nahaufnahme des Problems ('So sah das Badezimmer aus'). 3–10 Sek.: Beschleunigter Prozess, während der Arbeit. 10–15 Sek.: Das fertige Ergebnis, aus der Totale. Untertitel: 'Renovierung in 3 Tagen – Wien 14. Bezirk. Fragen Sie nach einem Angebot!'" },
-      { type: "tip", content: "⏱️ Zeitschätzung: Ein Before-After-Video braucht tatsächlich nur 45–60 Minuten, wenn die Fotos bereits vorhanden sind. Bearbeitungsprogramm: CapCut (kostenlos, auch auf dem Handy verfügbar)." },
+      { type: "tip", content: "⏱️ Zeitschätzung: Ein Vorher-Nachher-Video braucht tatsächlich nur 45–60 Minuten, wenn die Fotos bereits vorhanden sind. Bearbeitungsprogramm: CapCut (kostenlos, auch auf dem Handy verfügbar)." },
     ],
   },
 ];

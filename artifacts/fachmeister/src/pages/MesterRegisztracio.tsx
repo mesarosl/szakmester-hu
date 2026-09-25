@@ -54,10 +54,10 @@ function CityAutocomplete({ value, onChange, className }: { value: string; onCha
         <ul className="absolute z-50 top-full mt-1 left-0 right-0 bg-white border border-gray-200 rounded-xl shadow-xl overflow-hidden max-h-56 overflow-y-auto">
           {results.map((s) => (
             <li key={s.zip + s.label}>
-              <button type="button" onClick={() => { onChange(s.label.startsWith("Budapest") ? "Budapest" : s.label); setOpen(false); }}
+              <button type="button" onClick={() => { onChange(s.label); setOpen(false); }}
                 className="w-full text-left px-4 py-2.5 hover:bg-orange-50 text-sm flex items-center justify-between gap-2">
                 <span className="font-medium text-gray-800">{s.label}</span>
-                <span className="text-xs text-gray-400">{s.zip} · {s.county}</span>
+                <span className="text-xs text-gray-400">{s.bundesland} · {s.country}</span>
               </button>
             </li>
           ))}
@@ -86,7 +86,7 @@ function ProfileMockup({ name, category, city }: { name: string; category: strin
         <div className="absolute bottom-0 left-4 translate-y-1/2">
           <img
             src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=80&h=80&q=80"
-            alt="Fachmann Profilfoto"
+            alt="Profilfoto einer Fachkraft"
             className="w-14 h-14 rounded-full border-4 border-white object-cover shadow-md"
           />
         </div>
@@ -133,9 +133,9 @@ function WieFunktioniertEs() {
   const [open, setOpen] = useState(false);
 
   const steps = [
-    { num: 1, emoji: "📝", title: "Sie registrieren sich", desc: "Sie geben Unternehmensdaten an (Steuernummer, Bankverbindung) und mindestens ein Social-Media-Profil — TikTok, Instagram, Facebook oder YouTube.", time: "~5 Min.", color: "bg-[#f97316]" },
-    { num: 2, emoji: "🔍", title: "Unser Team prüft Ihre Angaben", desc: "Wir überprüfen die Steuernummer, Bankverbindung und die Social-Media-Profile — das gewährleistet Vertrauenswürdigkeit.", time: "24 Std.", color: "bg-[#1e3a8a]" },
-    { num: 3, emoji: "🚀", title: "Profil ist live!", desc: "Sie erscheinen auf FACHMEISTER.EU. Kunden finden Sie in Suchmaschinen und nehmen direkt Kontakt auf.", time: "Sofort", color: "bg-green-500" },
+    { num: 1, emoji: "📝", title: "Sie registrieren sich", desc: "Sie geben Ihre Unternehmensdaten (Steuernummer und Bankverbindung) sowie mindestens einen Link zu einem sozialen Netzwerk an — TikTok, Instagram, Facebook oder YouTube.", time: "~5 Min.", color: "bg-[#f97316]" },
+    { num: 2, emoji: "🔍", title: "Unser Team prüft Ihre Angaben", desc: "Wir überprüfen Ihre Steuernummer, Bankverbindung und die Profile in sozialen Netzwerken — das schafft Vertrauen.", time: "24 Std.", color: "bg-[#1e3a8a]" },
+    { num: 3, emoji: "🚀", title: "Ihr Profil ist online!", desc: "Sie erscheinen auf FACHMEISTER.EU. Kunden finden Sie über Suchmaschinen und können direkt Kontakt aufnehmen.", time: "Sofort", color: "bg-green-500" },
   ];
 
   return (
@@ -147,7 +147,7 @@ function WieFunktioniertEs() {
         <span className="flex items-center gap-3">
           <span className="text-2xl">💡</span>
           <span className="text-left">
-            <span className="block text-base font-bold">Wie funktioniert die Fachmann-Registrierung?</span>
+            <span className="block text-base font-bold">So funktioniert die Registrierung für Fachkräfte</span>
             <span className="text-white/50 text-xs font-normal">Klicken Sie für Details — Profilvorschau inklusive!</span>
           </span>
         </span>
@@ -199,7 +199,7 @@ function WieFunktioniertEs() {
                   {[
                     "Eigene Profilseite",
                     "In Google-Suche auffindbar",
-                    "Social-Media-Links",
+                    "Links zu sozialen Netzwerken",
                     "Bewertungssystem",
                     "Direkte Kontaktaufnahme",
                     "Referenz-Fotogalerie",
@@ -243,7 +243,7 @@ function WieFunktioniertEs() {
 }
 
 export function MesterRegisztracio() {
-  useSeo({ title: "Fachmann-Registrierung | FACHMEISTER.eu", description: "Registrieren Sie sich als Fachmann auf fachmeister.eu und werden Sie in die Datenbank aufgenommen." });
+  useSeo({ title: "Registrierung für Fachkräfte | FACHMEISTER.eu", description: "Registrieren Sie sich als Fachkraft auf fachmeister.eu und werden Sie in das Fachkräfteverzeichnis aufgenommen." });
 
   const [, navigate] = useLocation();
   const [step, setStep] = useState<Step>(1);
@@ -284,7 +284,7 @@ export function MesterRegisztracio() {
 
   function validateStep2(): string | null {
     if (!s2.categorySlug) return "Bitte wählen Sie einen Beruf aus";
-    if (!s2.tiktok && !s2.instagram && !s2.facebook && !s2.youtube) return "Mindestens ein Social-Media-Profil ist erforderlich (TikTok / Instagram / Facebook / YouTube)";
+    if (!s2.tiktok && !s2.instagram && !s2.facebook && !s2.youtube) return "Mindestens ein Profil in einem sozialen Netzwerk ist erforderlich (TikTok / Instagram / Facebook / YouTube)";
     return null;
   }
 
@@ -397,8 +397,8 @@ export function MesterRegisztracio() {
               <span className="text-white">MEISTER</span>
             </span>
           </Link>
-          <h1 className="text-2xl font-bold text-white mt-4">Fachmann-Registrierung</h1>
-          <p className="text-white/60 mt-2">Werden Sie in die beste Fachmann-Datenbank für Österreich und Deutschland aufgenommen!</p>
+          <h1 className="text-2xl font-bold text-white mt-4">Registrierung für Fachkräfte</h1>
+          <p className="text-white/60 mt-2">Werden Sie in das führende Fachkräfteverzeichnis für Österreich und Deutschland aufgenommen!</p>
         </div>
 
         {/* Wie funktioniert es Accordion */}
@@ -414,7 +414,7 @@ export function MesterRegisztracio() {
                 {step > s ? <Check className="w-4 h-4" /> : s}
               </div>
               <span className={`text-sm font-medium ${step === s ? "text-white" : "text-white/50"}`}>
-                {s === 1 ? "Unternehmensdaten" : "Profil & Social Media"}
+                {s === 1 ? "Unternehmensdaten" : "Profil & soziale Netzwerke"}
               </span>
               {s < 2 && <ChevronRight className="w-4 h-4 text-white/30" />}
             </div>
@@ -454,7 +454,7 @@ export function MesterRegisztracio() {
               disabled={loading}
               className="flex-1 py-3 rounded-xl bg-[#f97316] hover:bg-[#ea6c0a] text-white font-bold transition-colors disabled:opacity-50"
             >
-              {loading ? "Laden..." : step === 1 ? "Weiter →" : "Registrierung abschließen"}
+              {loading ? "Wird geladen..." : step === 1 ? "Weiter →" : "Registrierung abschließen"}
             </button>
           </div>
 
@@ -555,7 +555,7 @@ function Step2Form({ data, onChange }: { data: Step2Data; onChange: (d: Step2Dat
       <div>
         <h2 className="text-xl font-bold text-gray-900 flex items-center gap-2">
           <User className="w-5 h-5 text-[#f97316]" />
-          Schritt 2 — Profil & Social Media
+          Schritt 2 — Profil & soziale Netzwerke
         </h2>
         <p className="text-sm text-gray-500 mt-1">Diese Daten erscheinen in Ihrem öffentlichen Profil.</p>
       </div>
@@ -588,7 +588,7 @@ function Step2Form({ data, onChange }: { data: Step2Data; onChange: (d: Step2Dat
               className="w-full rounded-lg border border-orange-200 focus:border-[#f97316] px-3 py-2 text-sm outline-none bg-white"
             />
             {data.suggestedCategory.trim() && (
-              <p className="text-xs text-orange-600 mt-1">✓ Erscheint nach Admin-Genehmigung in der Liste</p>
+              <p className="text-xs text-orange-600 mt-1">✓ Wird nach Freigabe durch unser Team in die Liste aufgenommen</p>
             )}
           </div>
         </div>
@@ -613,10 +613,10 @@ function Step2Form({ data, onChange }: { data: Step2Data; onChange: (d: Step2Dat
 
       <div className="border-t border-gray-100 pt-4">
         <h3 className="font-semibold text-gray-800 mb-1 flex items-center gap-2">
-          📱 Social Media
+          📱 Soziale Medien
           <span className="text-xs font-normal text-red-600">* mindestens eines ist erforderlich</span>
         </h3>
-        <p className="text-xs text-gray-500 mb-3">Social-Media-Profile stärken das Vertrauen und helfen Kunden, Ihre Arbeit kennenzulernen.</p>
+        <p className="text-xs text-gray-500 mb-3">Ihre Profile in sozialen Netzwerken stärken das Vertrauen und helfen Kunden, Ihre Arbeit kennenzulernen.</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <Field label="TikTok-URL"><TextInput value={data.tiktok} onChange={(v) => set("tiktok", v)} placeholder="https://tiktok.com/@benutzername" /></Field>
           <Field label="Instagram-URL"><TextInput value={data.instagram} onChange={(v) => set("instagram", v)} placeholder="https://instagram.com/benutzername" /></Field>

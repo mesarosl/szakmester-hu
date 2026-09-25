@@ -8,13 +8,13 @@ import { useSeo } from "@/hooks/useSeo";
 import { getCategoryKeywords, getJobDescription, getImageAlt } from "@/lib/seoKeywords";
 import { LikeButton } from "@/components/shared/LikeButton";
 
-/* ── YouTube embed ID kinyerő ── */
+/* ── YouTube-Einbettungs-ID ermitteln ── */
 function getYoutubeId(url: string): string | null {
   const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([^?&\s]+)/);
   return m?.[1] ?? null;
 }
 
-/* ── Lightbox egyszerű képnagyító ── */
+/* ── Lightbox zur Bildvergrößerung ── */
 function ImageLightbox({ images, index, onClose }: { images: string[]; index: number; onClose: () => void }) {
   const [cur, setCur] = useState(index);
   return (
@@ -28,7 +28,7 @@ function ImageLightbox({ images, index, onClose }: { images: string[]; index: nu
             className="absolute right-4 top-1/2 -translate-y-1/2 text-white text-4xl font-bold hover:text-gray-300">›</button>
         </>
       )}
-      <img src={images[cur]} alt={`kép ${cur + 1}`} className="max-h-[85vh] max-w-[90vw] object-contain rounded-xl" onClick={e => e.stopPropagation()} />
+      <img src={images[cur]} alt={`Bild ${cur + 1}`} className="max-h-[85vh] max-w-[90vw] object-contain rounded-xl" onClick={e => e.stopPropagation()} />
       {images.length > 1 && (
         <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
           {images.map((_, i) => <span key={i} className={`w-2 h-2 rounded-full ${i === cur ? "bg-white" : "bg-white/40"}`} />)}
@@ -43,10 +43,10 @@ export function JobDetail() {
   const id = parseInt(params.id || "0", 10);
   const [lightbox, setLightbox] = useState<number | null>(null);
 
-  const { data: job, isLoading } = useGetJob(id, { query: { enabled: !!id } });
+  const { data: job, isLoading } = useGetJob(id, { query: { queryKey: [`/api/szakmester/jobs/${id}`], enabled: !!id } });
 
   /* ── Dinamikus SEO ── */
-  const seoTitle    = job ? `${job.title} | ${job.category} munkahirdetés – ${job.city} | SZAKMESTER.HU` : "Munkahirdetés | SZAKMESTER.HU";
+  const seoTitle    = job ? `${job.title} | ${job.category} – ${job.city} | fachmeister.eu` : "Auftragsdetails | fachmeister.eu";
   const seoDesc     = job ? getJobDescription(job.title, job.category, job.city, job.county, job.description) : "";
   const seoKeywords = job ? getCategoryKeywords(job.category, job.city, job.county) : "";
   const seoImage    = job?.images?.[0] ?? undefined;
@@ -55,7 +55,7 @@ export function JobDetail() {
     title: seoTitle,
     description: seoDesc,
     keywords: seoKeywords,
-    canonical: job ? `/munkaborze/${job.id}` : "/munkaborze",
+    canonical: job ? `/jobborse/${job.id}` : "/jobborse",
     ogImage: seoImage,
     ogType: "article",
     structuredData: job ? {
@@ -65,11 +65,11 @@ export function JobDetail() {
       "description": job.description,
       "datePosted": job.createdAt ? new Date(job.createdAt).toISOString().split("T")[0] : new Date().toISOString().split("T")[0],
       "validThrough": job.deadline ? new Date(job.deadline).toISOString().split("T")[0] : undefined,
-      "hiringOrganization": { "@type": "Organization", "name": job.posterName ?? "Magánszemély", "sameAs": "https://www.szakmester.hu" },
+      "hiringOrganization": { "@type": "Organization", "name": job.posterName ?? "Privatperson", "sameAs": "https://www.fachmeister.eu" },
       "jobLocation": { "@type": "Place", "address": { "@type": "PostalAddress", "addressLocality": job.city, "addressRegion": job.county ?? "", "addressCountry": "HU" } },
       "occupationalCategory": job.category,
       "employmentType": "CONTRACT",
-      "url": `https://www.szakmester.hu/munkaborze/${job.id}`,
+      "url": `https://www.fachmeister.eu/jobborse/${job.id}`,
     } : undefined,
   });
 
@@ -78,7 +78,7 @@ export function JobDetail() {
   }
 
   if (!job) {
-    return <div className="container mx-auto px-4 py-12 text-center text-xl font-bold">Munka nem található.</div>;
+    return <div className="container mx-auto px-4 py-12 text-center text-xl font-bold">Auftrag nicht gefunden.</div>;
   }
 
   const youtubeId = (job as { youtube?: string | null }).youtube ? getYoutubeId((job as { youtube: string }).youtube) : null;
@@ -91,18 +91,18 @@ export function JobDetail() {
     <div className="container mx-auto px-4 py-12">
       <div className="max-w-4xl mx-auto bg-card border shadow-lg rounded-2xl overflow-hidden">
 
-        {/* ── Fejléc ── */}
+        {/* ── Kopfbereich ── */}
         <div className="bg-primary p-8 text-primary-foreground">
           <Badge variant="secondary" className="bg-white/20 text-white border-none hover:bg-white/30 mb-4">{job.category}</Badge>
           <h1 className="text-3xl sm:text-4xl font-extrabold mb-4">{job.title}</h1>
           <div className="flex flex-wrap items-center gap-6 text-sm font-medium text-white/80">
             <div className="flex items-center gap-2">
               <MapPin className="w-5 h-5" aria-hidden />
-              <span>{job.city}, {job.county} megye</span>
+              <span>{job.city}, {job.county}</span>
             </div>
             <div className="flex items-center gap-2 text-[#febb02]">
               <Clock className="w-5 h-5" aria-hidden />
-              <span>Határidő: {new Date(job.deadline).toLocaleDateString("hu-HU")}</span>
+              <span>Frist: {new Date(job.deadline).toLocaleDateString("de-AT")}</span>
             </div>
             <LikeButton targetType="job" targetId={job.id} size="sm" className="border-white/30 text-white hover:bg-white/10" />
           </div>
@@ -116,7 +116,7 @@ export function JobDetail() {
 
               {/* Leírás */}
               <div>
-                <h2 className="text-2xl font-bold mb-4">Munka leírása</h2>
+                <h2 className="text-2xl font-bold mb-4">Auftragsbeschreibung</h2>
                 <div className="prose max-w-none text-muted-foreground">
                   <p className="whitespace-pre-wrap leading-relaxed text-lg">{job.description}</p>
                 </div>
@@ -126,16 +126,16 @@ export function JobDetail() {
               {job.images && job.images.length > 0 && (
                 <div>
                   <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
-                    📷 Csatolt képek
-                    <span className="text-sm font-normal text-muted-foreground">({job.images.length} db)</span>
+                    📷 Bilder zum Auftrag
+                    <span className="text-sm font-normal text-muted-foreground">({job.images.length})</span>
                   </h3>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                     {job.images.map((img, idx) => (
                       <button key={idx} onClick={() => setLightbox(idx)} className="group relative aspect-square overflow-hidden rounded-xl border border-border hover:border-primary transition-all">
                         <img
                           src={img}
-                          alt={getImageAlt("job", `${job.title} – ${idx + 1}. kép`, job.category, job.city)}
-                          title={`${job.category} munka fotó – ${job.city} | Szakmester.hu`}
+                          alt={getImageAlt("job", `${job.title} – Bild ${idx + 1}`, job.category, job.city)}
+                          title={`${job.category} – Foto aus ${job.city} | fachmeister.eu`}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform"
                           loading="lazy"
                           onError={e => { (e.target as HTMLImageElement).parentElement!.style.display = "none"; }}
@@ -154,12 +154,12 @@ export function JobDetail() {
                 <div>
                   <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
                     <Youtube className="w-5 h-5 text-red-600" />
-                    Bemutató videó
+                    Vorstellungsvideo
                   </h3>
                   <div className="relative aspect-video rounded-2xl overflow-hidden border border-border shadow-sm">
                     <iframe
                       src={`https://www.youtube.com/embed/${youtubeId}`}
-                      title="Munkahirdetés videó"
+                      title="Video zum Auftrag"
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                       allowFullScreen
                       className="absolute inset-0 w-full h-full"
@@ -171,7 +171,7 @@ export function JobDetail() {
               {/* Social média */}
               {hasSocial && (
                 <div>
-                  <h3 className="text-xl font-bold mb-3">Közösségi média</h3>
+                  <h3 className="text-xl font-bold mb-3">Soziale Medien</h3>
                   <div className="flex flex-wrap gap-3">
                     {(job as { facebook?: string | null }).facebook && (
                       <a href={(job as { facebook: string }).facebook} target="_blank" rel="noreferrer"
@@ -206,7 +206,7 @@ export function JobDetail() {
             {/* ── Jobb: megrendelő adatai ── */}
             <div className="md:col-span-1">
               <div className="bg-secondary/30 rounded-xl p-6 border sticky top-4">
-                <h3 className="font-bold text-lg mb-4">Megrendelő adatai</h3>
+                <h3 className="font-bold text-lg mb-4">Auftraggeber</h3>
                 <div className="space-y-4">
                   <div className="flex items-center gap-3">
                     <div className="bg-background p-2 rounded-full border"><User className="w-5 h-5 text-muted-foreground" /></div>
@@ -250,21 +250,21 @@ export function JobDetail() {
                 <div className="mt-6 pt-5 border-t space-y-3">
                   <div className="flex items-center gap-2 text-xs text-muted-foreground">
                     <Calendar className="w-4 h-4" />
-                    <span>Kezdés: {new Date(job.startDate).toLocaleDateString("hu-HU")}</span>
+                    <span>Beginn: {new Date(job.startDate).toLocaleDateString("de-AT")}</span>
                   </div>
                   <div className="flex items-center gap-2 text-xs text-muted-foreground">
                     <Clock className="w-4 h-4" />
-                    <span>Határidő: {new Date(job.deadline).toLocaleDateString("hu-HU")}</span>
+                    <span>Frist: {new Date(job.deadline).toLocaleDateString("de-AT")}</span>
                   </div>
-                  <Button className="w-full h-12 text-lg font-bold mt-2">Jelentkezem a munkára</Button>
+                  <Button className="w-full h-12 text-lg font-bold mt-2">Interesse bekunden</Button>
                 </div>
               </div>
 
               {/* SEO blokk */}
               <div className="mt-4 p-4 bg-gray-50 rounded-xl border text-xs text-gray-500">
-                <p>📍 <strong>{job.category}</strong> keresett – <strong>{job.city}</strong>{job.county ? `, ${job.county} megye` : ""}</p>
-                <p className="mt-1">⏰ Határidő: {new Date(job.deadline).toLocaleDateString("hu-HU")}</p>
-                <p className="mt-1">🔗 Forrás: <strong>Szakmester.hu Munkabörze</strong></p>
+                <p>📍 <strong>{job.category}</strong> gesucht – <strong>{job.city}</strong>{job.county ? `, ${job.county}` : ""}</p>
+                <p className="mt-1">⏰ Frist: {new Date(job.deadline).toLocaleDateString("de-AT")}</p>
+                <p className="mt-1">🔗 Quelle: <strong>fachmeister.eu – Stellenbörse</strong></p>
               </div>
             </div>
 

@@ -114,7 +114,7 @@ export function InfoStrip() {
             <button
               key={i}
               onClick={() => { setCurrentIndex(i); setFade(true); }}
-              aria-label={`Info üzenet ${i + 1}`}
+              aria-label={`Informationsmeldung ${i + 1}`}
               className={`w-1.5 h-1.5 rounded-full transition-all ${i === currentIndex % dotCount ? "bg-white" : "bg-white/40"}`}
             />
           ))}

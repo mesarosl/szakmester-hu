@@ -75,8 +75,8 @@ export function LikeButton({ targetType, targetId, className = "", size = "md" }
     <button
       onClick={() => void handleClick()}
       disabled={loading}
-      title={liked ? "Kedvelés visszavonása" : "Kedvelem"}
-      aria-label={liked ? "Kedvelés visszavonása" : "Kedvelem"}
+      title={liked ? "Gefällt mir nicht mehr" : "Gefällt mir"}
+      aria-label={liked ? "Gefällt mir nicht mehr" : "Gefällt mir"}
       className={`inline-flex items-center rounded-full border font-semibold transition-all select-none
         ${sizeClasses[size]}
         ${liked

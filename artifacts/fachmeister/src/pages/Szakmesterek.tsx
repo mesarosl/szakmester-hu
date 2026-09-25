@@ -123,7 +123,7 @@ function MobileStickyAd() {
         </div>
         <Link href={ad.link} className="shrink-0">
           <button className="bg-white/20 hover:bg-white/30 text-white font-black text-[11px] px-3 py-1.5 rounded-lg transition-all whitespace-nowrap">
-            Details
+            Anzeigen
           </button>
         </Link>
         <button
@@ -304,13 +304,13 @@ export function Szakmesterek() {
   const activeCategoryLabel = activeCategoryData?.name ?? selectedCategory ?? null;
 
   const seoTitle = activeCategoryLabel
-    ? `${activeCategoryLabel} Handwerker suchen${city ? ` – ${city}` : ""} | FACHMEISTER.EU`
+    ? `${activeCategoryLabel} – Fachkräfte finden${city ? ` in ${city}` : ""} | FACHMEISTER.EU`
     : city
       ? `Handwerker suchen – ${city} | FACHMEISTER.EU`
       : "Fachmeister-Suche – Finden Sie einen zuverlässigen Handwerker in Ihrer Nähe | FACHMEISTER.EU";
 
   const seoDesc = activeCategoryLabel
-    ? `Suchen Sie einen zuverlässigen ${activeCategoryLabel} Handwerker${city ? ` in ${city}` : " in ganz Österreich und Deutschland"}! Geprüfte Meister, kostenlose Angebotsanfrage. Fachmeister.eu`
+    ? `Finden Sie zuverlässige Fachkräfte aus dem Bereich ${activeCategoryLabel}${city ? ` in ${city}` : " in Österreich und Deutschland"}. Geprüfte Meister und kostenlose Angebotsanfragen auf Fachmeister.eu.`
     : city
       ? `Zuverlässige Handwerker in ${city} und Umgebung – Elektriker, Maurer, Maler, Sanitär und weitere Berufe. Fachmeister.eu`
       : "Suchen Sie Elektriker, Sanitärinstallateur, Maurer, Maler, Tischler, Gärtner und andere Handwerker in ganz Österreich und Deutschland! Nach Ort und Beruf filtern. Kostenlose Registrierung für Handwerker.";

@@ -105,9 +105,9 @@ export function PricingTable() {
             <div
               key={plan.id}
               className={`rounded-3xl overflow-hidden flex flex-col shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-1 ${
-                plan.featured ? "ring-4 scale-[1.03]" : ""
+                plan.featured ? "scale-[1.03]" : ""
               }`}
-              style={{ ringColor: plan.ring }}
+              style={{ boxShadow: plan.featured ? `0 0 0 4px ${plan.ring}` : undefined }}
             >
               {/* Plan header */}
               <div className={`bg-gradient-to-br ${plan.bg} p-6 text-white`}>

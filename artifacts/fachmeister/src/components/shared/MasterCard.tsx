@@ -28,6 +28,33 @@ const CATEGORY_STYLES: Record<string, { emoji: string; bg: string; color: string
   "Informatikus":      { emoji: "💻", bg: "#f0f9ff", color: "#0c4a6e", gradient: "linear-gradient(135deg,#0369a1,#38bdf8)" },
 };
 
+/* Display localized labels while keeping the stored category identifiers intact. */
+const CATEGORY_LABELS: Record<string, string> = {
+  "Villanyszerelő": "Elektriker",
+  "Vízszerelő": "Installateur",
+  "Vízvezeték-szerelő": "Klempner",
+  "Festő-mázoló": "Maler und Lackierer",
+  "Kőműves": "Maurer",
+  "Ács-tetőfedő": "Zimmerer und Dachdecker",
+  "Burkoló": "Fliesenleger",
+  "Asztalos": "Tischler",
+  "Gáz-fűtésszerelő": "Gas- und Heizungsinstallateur",
+  "Gipszkartonos": "Trockenbauer",
+  "Kertész": "Gärtner",
+  "Klímaszerelő": "Klimatechniker",
+  "Autószerelő": "Kfz-Mechaniker",
+  "Autófényező": "Autolackierer",
+  "Karosszéria": "Karosseriebauer",
+  "Gumiszerelő": "Reifendienst",
+  "Lakatos": "Schlosser",
+  "Tetőfedő": "Dachdecker",
+  "Informatikus": "IT-Fachkraft",
+};
+
+function getCategoryLabel(category: string) {
+  return CATEGORY_LABELS[category] ?? category;
+}
+
 /* Group icon mapping — which main group (Haus/Auto/Sonstige) does each category belong to */
 const GROUP_MAP: Record<string, { icon: string; label: string; color: string }> = {
   // Haus & Wohnung (house icon SVG rendered inline)
@@ -170,6 +197,7 @@ function getPhotos(category: string) {
 /* ─── Full-screen detail overlay ─── */
 export function MasterDetail({ master, onClose }: { master: Master; onClose: () => void }) {
   const cat = getCat(master.category);
+  const categoryLabel = getCategoryLabel(master.category);
   const photos = getPhotos(master.category);
 
   return (
@@ -214,7 +242,7 @@ export function MasterDetail({ master, onClose }: { master: Master; onClose: () 
                 <span className="text-white font-black text-[11px] uppercase tracking-tight">MEISTER</span>
               </div>
               <span className="text-[11px] font-black px-3 py-1 rounded-full" style={{ background: cat.bg, color: cat.color }}>
-                {master.category}
+                {categoryLabel}
               </span>
               <span className="text-xs text-gray-400 flex items-center gap-1 ml-auto">
                 <Eye className="w-3 h-3" /> {master.views.toLocaleString("de-DE")}
@@ -374,7 +402,7 @@ export function MasterDetail({ master, onClose }: { master: Master; onClose: () 
 
           {/* Share buttons */}
           <ShareButtons
-            title={`${master.category} – fachmeister.eu`}
+            title={`${categoryLabel} – fachmeister.eu`}
             text={`${master.description.slice(0, 120)}... | ${master.city}, ${master.county}`}
             phone={"+43 650 963 6300"}
             url={`https://www.fachmeister.eu/#/fachleute/${master.id}`}
@@ -436,6 +464,7 @@ function HighlightBadge({ master }: { master: Master }) {
 export function MasterCard({ master, onClick }: { master: Master; onClick?: () => void }) {
   const [showContact, setShowContact] = useState(false);
   const cat = getCat(master.category);
+  const categoryLabel = getCategoryLabel(master.category);
   const grp = GROUP_MAP[master.category];
   const highlightStyle = getHighlightStyle(master);
 
@@ -483,7 +512,7 @@ export function MasterCard({ master, onClick }: { master: Master; onClick?: () =
           {/* Category pill with profession emoji */}
           <span className="flex items-center gap-1 text-[10px] font-black px-2 py-0.5 rounded-full shrink-0 bg-white border border-[#1e3a8a40]" style={{ color: "#1e3a8a" }}>
             <CategoryIcon label={master.category} size={12} stroke="#1e3a8a" strokeWidth={2} />
-            <span>{master.category}</span>
+            <span>{categoryLabel}</span>
           </span>
         </div>
 

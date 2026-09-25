@@ -499,7 +499,7 @@ export function Germany() {
                   <FormField control={insuranceForm.control} name="phone" render={({ field }) => (
                     <FormItem>
                       <FormLabel className="text-sm font-bold text-gray-700">Telefon *</FormLabel>
-                      <FormControl><Input placeholder="+43 650 963 6300" type="tel" className="h-11 rounded-xl" {...field} /></FormControl>
+                      <FormControl><Input placeholder="+49 170 123 4567" type="tel" className="h-11 rounded-xl" {...field} /></FormControl>
                       <FormMessage />
                     </FormItem>
                   )} />

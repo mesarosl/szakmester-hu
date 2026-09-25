@@ -10,13 +10,9 @@ import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { MUNKAKERESO_SPECIALTIES as SPECIALTIES_LIST, MUNKAKERESO_EMOJI_MAP as SPECIALTY_EMOJIS } from "@/lib/categories";
 import { ShareButtons } from "@/components/shared/ShareButtons";
+import { ALL_BUNDESLAENDER } from "@/lib/de-at-settlements";
 
-const HUNGARIAN_COUNTIES = [
-  "Budapest", "Baranya", "Bács-Kiskun", "Békés", "Borsod-Abaúj-Zemplén",
-  "Csongrád-Csanád", "Fejér", "Győr-Moson-Sopron", "Hajdú-Bihar", "Heves",
-  "Jász-Nagykun-Szolnok", "Komárom-Esztergom", "Nógrád", "Pest", "Somogy",
-  "Szabolcs-Szatmár-Bereg", "Tolna", "Vas", "Veszprém", "Zala",
-];
+const BUNDESLAENDER = ALL_BUNDESLAENDER.map(({ bundesland }) => bundesland);
 
 const SPECIALTIES = SPECIALTIES_LIST;
 
@@ -26,8 +22,8 @@ const currentYear = new Date().getFullYear();
 
 export function MunkatKeresok() {
   useSeo({
-    title: "Arbeitssuchende – fachmeister.eu | Kostenlose Stellengesuche",
-    description: "Liste der Arbeitssuchenden aus allen Städten und Gemeinden. Maurer, Elektriker, Maler, Reinigungskraft, Hilfsarbeiter und viele weitere Berufe. Kostenlos registrieren und sofort erscheinen!",
+    title: "Arbeitssuchende Fachkräfte – fachmeister.eu | Kostenlose Stellengesuche",
+    description: "Finden Sie Arbeitssuchende aus zahlreichen Städten und Gemeinden: Maurer, Elektriker, Maler, Reinigungskräfte, Helfer und viele weitere Fachkräfte. Kostenlos registrieren und sofort sichtbar werden!",
     keywords: "Arbeitssuchende, Stellengesuch, Fachkräfte, Österreich, Maurer sucht Arbeit, Elektriker Stelle, Maler sucht Arbeit, Fachkraft Stellengesuch, fachmeister.eu",
     canonical: "/munkat-keresok",
     structuredData: {
@@ -115,7 +111,7 @@ export function MunkatKeresok() {
     if (step === 2) {
       if (!form.specialty) e.specialty = "Fachgebiet ist erforderlich";
       if (!form.workHistory.trim() || form.workHistory.trim().length < 20)
-        e.workHistory = "Mindestens 20 Zeichen erforderlich";
+        e.workHistory = "Bitte mindestens 20 Zeichen eingeben";
     }
     if (step === 3) {
       if (!form.phone.trim() && !form.email.trim())
@@ -197,7 +193,7 @@ export function MunkatKeresok() {
               <div className="text-blue-200 text-sm mt-0.5">Aktive Profile</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-black text-[#fbbf24]">{HUNGARIAN_COUNTIES.length}</div>
+              <div className="text-3xl font-black text-[#fbbf24]">{BUNDESLAENDER.length}</div>
               <div className="text-blue-200 text-sm mt-0.5">Bundesländer</div>
             </div>
             <div className="text-center">
@@ -205,7 +201,7 @@ export function MunkatKeresok() {
               <div className="text-blue-200 text-sm mt-0.5">Fachgebiete</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-black text-green-400">Kostenlos</div>
+              <div className="text-3xl font-black text-green-400">Gratis</div>
               <div className="text-blue-200 text-sm mt-0.5">Registrierung</div>
             </div>
           </div>
@@ -232,7 +228,7 @@ export function MunkatKeresok() {
               className="w-full pl-9 pr-8 h-10 text-sm border border-gray-200 rounded-md bg-white appearance-none focus:outline-none focus:ring-2 focus:ring-[#1e3a8a]"
             >
               <option value="">Alle Bundesländer</option>
-              {HUNGARIAN_COUNTIES.map((c) => <option key={c} value={c}>{c}</option>)}
+              {BUNDESLAENDER.map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
             <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
           </div>
@@ -494,7 +490,7 @@ export function MunkatKeresok() {
                 <div className="space-y-4">
                   <div className="text-center mb-5">
                     <div className="text-3xl mb-2">👤</div>
-                    <h3 className="font-black text-gray-900 text-lg">Registrieren oder einloggen</h3>
+                    <h3 className="font-black text-gray-900 text-lg">Profil erstellen</h3>
                     <p className="text-gray-500 text-sm mt-1">Geben Sie Ihren Namen und Wohnort an</p>
                   </div>
                   <div>
@@ -518,7 +514,7 @@ export function MunkatKeresok() {
                           className={`w-full h-10 pl-3 pr-7 text-sm border rounded-md bg-white appearance-none focus:outline-none focus:ring-2 focus:ring-[#1e3a8a] ${formErrors.county ? "border-red-400" : "border-gray-200"}`}
                         >
                           <option value="">Bitte wählen...</option>
-                          {HUNGARIAN_COUNTIES.map((c) => <option key={c} value={c}>{c}</option>)}
+                          {BUNDESLAENDER.map((c) => <option key={c} value={c}>{c}</option>)}
                         </select>
                         <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400 pointer-events-none" />
                       </div>
@@ -560,7 +556,7 @@ export function MunkatKeresok() {
                     />
                     {formErrors.birthYear && <p className="text-red-500 text-xs mt-1">{formErrors.birthYear}</p>}
                     <p className="text-gray-400 text-xs mt-2 text-center">
-                      Das aus dem Jahr berechnete Alter wird nicht angezeigt — nur Bundesland, Stadt und Beschreibung sind sichtbar.
+                      Ihr Alter wird nicht angezeigt – nur Bundesland, Stadt und Beschreibung sind öffentlich sichtbar.
                     </p>
                   </div>
                 </div>
@@ -571,8 +567,8 @@ export function MunkatKeresok() {
                 <div className="space-y-4">
                   <div className="text-center mb-5">
                     <div className="text-3xl mb-2">🔨</div>
-                    <h3 className="font-black text-gray-900 text-lg">Was haben Sie bisher gemacht?</h3>
-                    <p className="text-gray-500 text-sm mt-1">Das erscheint im Inserat</p>
+                    <h3 className="font-black text-gray-900 text-lg">Welche Berufserfahrung bringen Sie mit?</h3>
+                    <p className="text-gray-500 text-sm mt-1">Diese Angaben erscheinen in Ihrem Profil.</p>
                   </div>
                   <div>
                     <label className="block text-sm font-bold text-gray-700 mb-1.5">Fachgebiet *</label>
@@ -617,7 +613,7 @@ export function MunkatKeresok() {
                   <div className="text-center mb-5">
                     <div className="text-3xl mb-2">📱</div>
                     <h3 className="font-black text-gray-900 text-lg">Kontakt</h3>
-                    <p className="text-gray-500 text-sm mt-1">Erscheint nicht im Inserat — nur wenn jemand auf „Kontakt anzeigen" klickt</p>
+                    <p className="text-gray-500 text-sm mt-1">Ihre Kontaktdaten sind zunächst verborgen und werden erst nach Klick auf „Kontakt anzeigen“ sichtbar.</p>
                   </div>
                   {formErrors.contact && (
                     <div className="bg-red-50 border border-red-200 rounded-xl p-3 text-red-600 text-sm">

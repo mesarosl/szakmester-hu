@@ -127,7 +127,7 @@ async function _submitToPhp(type: string, body: unknown): Promise<Response> {
       body: JSON.stringify(body),
     });
   } catch {
-    return _json({ error: "Hálózati hiba — próbálja újra" }, 503);
+    return _json({ error: "Netzwerkfehler – bitte versuchen Sie es erneut." }, 503);
   }
 }
 
@@ -159,7 +159,7 @@ async function _handleGet(pathname: string, params: URLSearchParams): Promise<Re
   if (pathname.startsWith("/api/szakmester/masters")) {
     // GET /masters/:id/profile
     if (/^\/api\/szakmester\/masters\/\d+\/profile$/.test(pathname)) {
-      return _json({ error: "Profil szerkesztés csak belépés után elérhető" }, 404);
+      return _json({ error: "Das Profil kann nur nach der Anmeldung bearbeitet werden." }, 404);
     }
     // GET /masters/:id
     const idMatch = pathname.match(/^\/api\/szakmester\/masters\/(\d+)$/);
@@ -213,11 +213,11 @@ async function _handlePost(pathname: string, body: unknown): Promise<Response | 
   if (pathname === "/api/szakmester/auth/register-megrendelo") return _submitToPhp("register-megrendelo", body);
   // Login — statikus módban nem elérhető
   if (pathname === "/api/szakmester/auth/login") {
-    return _json({ error: "A belépési funkció hamarosan elérhető lesz." }, 503);
+    return _json({ error: "Die Anmeldung ist derzeit nicht verfügbar." }, 503);
   }
   // Email verifikáció szimulációja
   if (pathname === "/api/szakmester/auth/verify-email") {
-    return _json({ ok: true, message: "E-mail megerősítve" });
+    return _json({ ok: true, message: "E-Mail-Adresse bestätigt" });
   }
   return null;
 }

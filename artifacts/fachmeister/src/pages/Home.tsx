@@ -25,14 +25,14 @@ import {
 
 /* ── Sister platforms ── */
 const SISTER_SITES = [
-  { flag: "🇭🇺", name: "szakmester.hu", url: "https://www.szakmester.hu", countries: "Magyarország", color: "hover:border-[#c8102e]", dot: "bg-[#c8102e]" },
+  { flag: "🇭🇺", name: "szakmester.hu", url: "https://www.szakmester.hu", countries: "Ungarn", color: "hover:border-[#c8102e]", dot: "bg-[#c8102e]" },
   { flag: "🇦🇹🇩🇪", name: "fachmeister.eu", url: "https://www.fachmeister.eu", countries: "Österreich · Deutschland", color: "hover:border-[#2563eb]", dot: "bg-[#2563eb]", current: true },
-  { flag: "🇭🇷", name: "mojmajstor.eu/hr", url: "https://www.mojmajstor.eu/hr", countries: "Hrvatska", color: "hover:border-[#c8102e]", dot: "bg-[#c8102e]" },
-  { flag: "🇷🇸", name: "mojmajstor.eu/rs", url: "https://www.mojmajstor.eu/rs", countries: "Srbija", color: "hover:border-[#c6a800]", dot: "bg-[#c6a800]" },
-  { flag: "🇸🇮", name: "mojmajstor.eu/si", url: "https://www.mojmajstor.eu/si", countries: "Slovenija", color: "hover:border-[#003DA5]", dot: "bg-[#003DA5]" },
-  { flag: "🇧🇦", name: "mojmajstor.eu/ba", url: "https://www.mojmajstor.eu/ba", countries: "Bosna i Hercegovina", color: "hover:border-[#002395]", dot: "bg-[#002395]" },
-  { flag: "🇲🇪", name: "mojmajstor.eu/me", url: "https://www.mojmajstor.eu/me", countries: "Crna Gora", color: "hover:border-[#D4AF37]", dot: "bg-[#D4AF37]" },
-  { flag: "🇲🇰", name: "mojmajstor.eu/mk", url: "https://www.mojmajstor.eu/mk", countries: "Makedonija", color: "hover:border-[#CE2028]", dot: "bg-[#CE2028]" },
+  { flag: "🇭🇷", name: "mojmajstor.eu/hr", url: "https://www.mojmajstor.eu/hr", countries: "Kroatien", color: "hover:border-[#c8102e]", dot: "bg-[#c8102e]" },
+  { flag: "🇷🇸", name: "mojmajstor.eu/rs", url: "https://www.mojmajstor.eu/rs", countries: "Serbien", color: "hover:border-[#c6a800]", dot: "bg-[#c6a800]" },
+  { flag: "🇸🇮", name: "mojmajstor.eu/si", url: "https://www.mojmajstor.eu/si", countries: "Slowenien", color: "hover:border-[#003DA5]", dot: "bg-[#003DA5]" },
+  { flag: "🇧🇦", name: "mojmajstor.eu/ba", url: "https://www.mojmajstor.eu/ba", countries: "Bosnien und Herzegowina", color: "hover:border-[#002395]", dot: "bg-[#002395]" },
+  { flag: "🇲🇪", name: "mojmajstor.eu/me", url: "https://www.mojmajstor.eu/me", countries: "Montenegro", color: "hover:border-[#D4AF37]", dot: "bg-[#D4AF37]" },
+  { flag: "🇲🇰", name: "mojmajstor.eu/mk", url: "https://www.mojmajstor.eu/mk", countries: "Nordmazedonien", color: "hover:border-[#CE2028]", dot: "bg-[#CE2028]" },
 ];
 
 /* ── Tips & Tricks pool — rotates automatically ── */
@@ -41,7 +41,7 @@ const ALL_TIPS = [
   { emoji: "🖌️", cat: "Malen & Streichen", title: "Vor dem Streichen: Grundierung und Vorbereitung richtig machen", sub: "Ohne gute Vorbereitung hält die schönste Farbe nicht lange — diese 5 Schritte retten Ihren Anstrich.", img: "https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=600&q=80", color: "from-purple-500 to-violet-400" },
   { emoji: "🔧", cat: "Sanitär", title: "Sanitär-Notfall: Was tun bis der Klempner kommt?", sub: "Rohrbruch, verstopfter Abfluss, kein Warmwasser — diese Sofortmaßnahmen verhindern größere Schäden.", img: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=600&q=80", color: "from-blue-600 to-cyan-500" },
   { emoji: "🏠", cat: "Hausrenovierung", title: "Renovierung planen: Reihenfolge ist alles", sub: "Wer zuerst streicht und dann erst den Boden verlegt, ärgert sich hinterher. Die richtige Reihenfolge spart Zeit und Geld.", img: "https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?auto=format&fit=crop&w=600&q=80", color: "from-teal-500 to-green-400" },
-  { emoji: "🌿", cat: "Gartenbau", title: "Garten im Frühling: Was jetzt zu tun ist", sub: "Vom ersten Rasenschnitt bis zum Rückschnitt der Hecke — Ihr Frühjahrs-Checkliste für einen gepflegten Garten.", img: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=600&q=80", color: "from-green-500 to-lime-400" },
+  { emoji: "🌿", cat: "Gartenbau", title: "Garten im Frühling: Was jetzt zu tun ist", sub: "Vom ersten Rasenschnitt bis zum Rückschnitt der Hecke — Ihre Checkliste für einen gepflegten Garten im Frühling.", img: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=600&q=80", color: "from-green-500 to-lime-400" },
   { emoji: "🔥", cat: "Heizung", title: "Heizung winterfest machen — so geht's richtig", sub: "Rechtzeitige Wartung spart im Winter Energie und verhindert Ausfälle in der kältesten Zeit des Jahres.", img: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=600&q=80", color: "from-red-500 to-orange-500" },
   { emoji: "🪟", cat: "Fenster & Türen", title: "Wann lohnt sich ein Fensteraustausch wirklich?", sub: "Zugluft, Kondenswasser, hohe Heizkosten — wir erklären, ab wann neue Fenster sich in 3–5 Jahren amortisieren.", img: "https://images.unsplash.com/photo-1574362848149-11496d93a7c7?auto=format&fit=crop&w=600&q=80", color: "from-sky-500 to-blue-400" },
   { emoji: "🛁", cat: "Badezimmer", title: "Badezimmer modernisieren: Trends 2026", sub: "Walk-in-Dusche, Regendusche, schwimmende Waschtische — das sind die beliebtesten Umbauten dieses Jahr.", img: "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=600&q=80", color: "from-indigo-500 to-purple-400" },
@@ -127,7 +127,7 @@ const MASTER_FEATURES = [
     icon: <Share2 className="w-6 h-6" />,
     color: "bg-violet-50 text-violet-600",
     title: "Profil teilen & weiterempfehlen",
-    desc: "Jede Handwerker-Seite hat eine eigene URL — ein Klick, und zufriedene Kunden empfehlen Sie per WhatsApp oder Social Media weiter.",
+    desc: "Jede Handwerker-Seite hat eine eigene URL — ein Klick, und zufriedene Kunden empfehlen Sie per WhatsApp oder in sozialen Netzwerken weiter.",
   },
   {
     icon: <Star className="w-6 h-6" />,
@@ -152,7 +152,7 @@ const JOB_STEPS = [
     icon: <Bell className="w-6 h-6" />,
     title: "Nur Handwerker in der Nähe sehen es",
     desc: "Ihre Ausschreibung wird automatisch an alle registrierten Handwerker in der gewählten Kategorie im Umkreis von 60 km gesendet — diskret, privat, effektiv. Ein einziges Inserat erreicht potenziell Hunderte von Fachleuten.",
-    detail: "🔒 Anonym · 📍 Kein Adresse · 🔔 Push-Benachrichtigung an Meister",
+    detail: "🔒 Anonym · 📍 Keine Adresse · 🔔 Push-Benachrichtigung an Handwerker",
   },
   {
     day: "Tag 3+",
@@ -236,7 +236,7 @@ export function Home() {
             </div>
             <h2 className="text-3xl md:text-4xl font-black text-[#0f1f4a]">Wo suchen Sie einen Handwerker?</h2>
             <p className="text-gray-500 mt-2 text-sm max-w-lg mx-auto">
-              Das einzige Portal das Handwerker in Österreich und Deutschland vereint — wählen Sie Ihr Land für die vollständige Karte und Suche.
+              Das einzige Portal, das Handwerker in Österreich und Deutschland vereint — wählen Sie Ihr Land für die vollständige Karte und Suche.
             </p>
           </div>
 
@@ -364,7 +364,7 @@ export function Home() {
             <div className="inline-flex items-center gap-2 bg-[#1e3a8a]/10 text-[#1e3a8a] text-xs font-black uppercase tracking-widest px-4 py-1.5 rounded-full mb-3">
               <Globe className="w-3.5 h-3.5" /> Weltweit wachsende Plattform
             </div>
-            <h2 className="text-2xl md:text-3xl font-black text-[#0f1f4a] mb-2">Melyik országban dolgozunk?</h2>
+            <h2 className="text-2xl md:text-3xl font-black text-[#0f1f4a] mb-2">In welchen Ländern sind wir vertreten?</h2>
             <p className="text-gray-400 text-sm max-w-xl mx-auto">
               Eine Plattform — 8 Länder, 3 Schwesterwebseiten. Jeder Handwerker kann gleichzeitig in mehreren Ländern erscheinen.
             </p>
@@ -387,7 +387,7 @@ export function Home() {
                   <div className="text-[9px] text-gray-400 mt-0.5 leading-tight">{site.countries}</div>
                 </div>
                 {site.current && (
-                  <span className="text-[9px] bg-[#2563eb] text-white font-black px-2 py-0.5 rounded-full">Ön itt van</span>
+                  <span className="text-[9px] bg-[#2563eb] text-white font-black px-2 py-0.5 rounded-full">Sie sind hier</span>
                 )}
                 {!site.current && (
                   <ExternalLink className="w-3 h-3 text-gray-300 group-hover:text-gray-500 transition-colors" />
@@ -414,12 +414,12 @@ export function Home() {
             <div>
               <div className="inline-flex items-center gap-2 bg-green-100 text-green-700 text-xs font-black uppercase tracking-widest px-3 py-1.5 rounded-full mb-2">
                 <Newspaper className="w-3.5 h-3.5" />
-                <span>Tippek &amp; trükkök</span>
+                <span>Tipps &amp; Tricks</span>
                 <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-                <span className="text-green-500">élő</span>
+                <span className="text-green-500">Live</span>
               </div>
               <h2 className="text-2xl md:text-3xl font-black text-[#0f1f4a]">Praktische Ratschläge</h2>
-              <p className="text-gray-400 text-sm mt-1">Automatikusan frissülő tippek — minden 6 másodpercben új cikkek</p>
+              <p className="text-gray-400 text-sm mt-1">Automatisch wechselnde Tipps — alle 6 Sekunden ein neuer Artikel</p>
             </div>
             <Link href="/tipps-tricks" className="hidden sm:block">
               <Button variant="outline" className="font-bold border-green-600 text-green-700 hover:bg-green-600 hover:text-white">
@@ -469,7 +469,7 @@ export function Home() {
           {/* Header */}
           <div className="text-center mb-14">
             <div className="inline-flex items-center gap-2 bg-[#FFCE00]/20 text-[#FFCE00] text-xs font-black uppercase tracking-widest px-4 py-1.5 rounded-full mb-5">
-              <Star className="w-3.5 h-3.5" /> Árjegyzék · Preisliste
+              <Star className="w-3.5 h-3.5" /> Preisliste
             </div>
             <h2 className="text-4xl md:text-5xl font-black text-white mb-4">
               Die ersten 600 Inserenten<br />
@@ -487,7 +487,7 @@ export function Home() {
             <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-3xl p-8 text-white flex flex-col">
               <div className="flex items-center gap-2 mb-4">
                 <span className="bg-white/20 text-white text-xs font-black uppercase tracking-widest px-3 py-1 rounded-full">
-                  Alap · Basic
+                  Basis
                 </span>
               </div>
               <div className="text-3xl font-black mb-1">🇦🇹 Österreich + 🇩🇪 Deutschland</div>
@@ -497,7 +497,7 @@ export function Home() {
                 {[
                   "Profil erscheint gleichzeitig in AT und DE",
                   "74+ Berufskategorien zur Auswahl",
-                  "Social Media + Video + Website-Link",
+                  "Soziale Medien + Video + Website-Link",
                   "Adresse auf Google Maps",
                   "WhatsApp / Viber / E-Mail Kontaktbutton",
                   "Arbeitszeiten, Beschreibung, Bewertungen",
@@ -519,25 +519,25 @@ export function Home() {
               {/* Badge */}
               <div className="absolute -top-4 left-1/2 -translate-x-1/2">
                 <span className="bg-gradient-to-r from-[#FFCE00] to-[#f59e0b] text-[#0f1f4a] text-xs font-black uppercase tracking-widest px-5 py-1.5 rounded-full shadow-lg whitespace-nowrap">
-                  🏆 Premium — szintén 0€!
+                  🏆 Premium — ebenfalls kostenlos!
                 </span>
               </div>
               <div className="flex items-center gap-2 mb-4 mt-2">
                 <span className="bg-[#FFCE00]/30 text-[#FFCE00] text-xs font-black uppercase tracking-widest px-3 py-1 rounded-full">
-                  Prémium · Premium
+                  Premium
                 </span>
               </div>
               <div className="text-2xl font-black mb-1 leading-tight">
-                🇦🇹🇩🇪🇭🇺🇭🇷🇷🇸🇸🇮🇧🇦🇲🇪🇲🇰 + több ország
+                🇦🇹🇩🇪🇭🇺🇭🇷🇷🇸🇸🇮🇧🇦🇲🇪🇲🇰 + weitere Länder
               </div>
               <div className="text-sm text-[#FFCE00] font-semibold mb-1">Gleichzeitig in mehreren europäischen Ländern!</div>
               <div className="text-7xl font-black text-[#FFCE00] my-3 leading-none">0 €</div>
               <div className="text-blue-200 text-sm mb-6">Für die ersten 600 Inserenten · dauerhaft · für immer</div>
               <ul className="space-y-2.5 mb-6 flex-1">
                 {[
-                  "Alle Basic-Funktionen inklusive",
-                  "Sichtbar auf AT, DE, HU, HR, RS, SI, BA, ME, MK Seiten gleichzeitig",
-                  "Cross-border Aufträge — internationale Auftraggeber finden Sie",
+                  "Alle Basisfunktionen inklusive",
+                  "Gleichzeitig auf den Seiten für AT, DE, HU, HR, RS, SI, BA, ME und MK sichtbar",
+                  "Länderübergreifende Aufträge — internationale Auftraggeber finden Sie",
                   "Premium-Position in den Suchergebnissen",
                   "Auf der Karte in allen Ländern hervorgehoben",
                   "Profil automatisch in die jeweilige Landessprache übersetzt",
@@ -588,7 +588,7 @@ export function Home() {
                 <div key={s.step} className="bg-white/8 border border-white/15 rounded-2xl p-6 text-white text-center hover:bg-white/12 transition-colors">
                   <div className="text-4xl mb-3">{s.icon}</div>
                   <div className="text-xs font-black uppercase tracking-widest mb-2" style={{ color: s.color }}>
-                    {s.step}. lépés
+                    {s.step}. Schritt
                   </div>
                   <div className="font-black text-sm mb-2">{s.title}</div>
                   <div className="text-blue-300 text-xs leading-relaxed">{s.desc}</div>
