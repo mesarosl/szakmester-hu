@@ -1,4 +1,5 @@
 /* ─── Szakmester.hu – Teljes kategória lista (forrás az igazság) ─── */
+import categoryCatalog from "../../public/data/category-catalog.json";
 
 export interface CatItem {
   id: string;
@@ -17,7 +18,7 @@ export interface CatGroup {
   items: CatItem[];
 }
 
-export const CATEGORY_GROUPS: CatGroup[] = [
+const LEGACY_CATEGORY_GROUPS: CatGroup[] = [
   {
     id: "haz",
     label: "Ház & Lakás",
@@ -143,6 +144,67 @@ export const CATEGORY_GROUPS: CatGroup[] = [
     ],
   },
 ];
+
+export function categorySlug(name: string): string {
+  return name
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+const legacyIconByName = new Map(
+  LEGACY_CATEGORY_GROUPS.flatMap((group) =>
+    group.items.map((item) => [item.label.toLocaleLowerCase("hu"), item.emoji] as const)
+  )
+);
+
+const iconRules: [RegExp, string][] = [
+  [/ablak|üveg|nyílászáró|szélvédő/i, "🪟"],
+  [/ács|asztalos|bútor|fa kivág|tűzifa/i, "🪚"],
+  [/állat|kutya|kisállat/i, "🐾"],
+  [/autó|jármű|motor|kamion|teherautó/i, "🚗"],
+  [/babysitter|gyermek/i, "👶"],
+  [/biztosítás|tanácsadó|ügyvéd/i, "📋"],
+  [/burkol|csemp|kőműves|beton|épít|tető|sírkő/i, "🧱"],
+  [/cukrász|szakács|pincér|catering/i, "🍽️"],
+  [/fénykép|fotós|videós/i, "📷"],
+  [/fodrász|kozmet|körmös|smink/i, "✂️"],
+  [/fűt|gáz|kandalló|kémény/i, "🔥"],
+  [/fűnyír|kert|öntöz|tájrendez/i, "🌿"],
+  [/informat|számítástechn|webfejleszt|mobiltelefon/i, "💻"],
+  [/klíma|hőszivattyú/i, "❄️"],
+  [/költöz|lomtalan|szállít|fuvar|futár/i, "🚚"],
+  [/massz|pszichológ|gondoz|vérvétel|orvos/i, "🩺"],
+  [/napelem|energetika/i, "☀️"],
+  [/nyelvtanár|fordító|tolmács/i, "📚"],
+  [/rendezvény|esküvő|ceremónia/i, "🎪"],
+  [/sírgondoz/i, "🕯️"],
+  [/szállod|turizmus|idegenvezető/i, "🧳"],
+  [/takarít|mosoda|szőnyeg|kárpit/i, "🧹"],
+  [/villany|riasztó|kamera/i, "⚡"],
+  [/vízvezeték|kút|medence/i, "💧"],
+];
+
+const groupStyles = [
+  { id: "haz", label: "Ház & Lakás", emoji: "🏠", color: "#1e3a8a", bg: "#eff6ff" },
+  { id: "auto", label: "Autó & Jármű", emoji: "🚗", color: "#b91c1c", bg: "#fef2f2" },
+  { id: "egyeb", label: "Egyéb szolgáltatások", emoji: "⭐", color: "#15803d", bg: "#f0fdf4" },
+] as const;
+
+export const CATEGORY_GROUPS: CatGroup[] = groupStyles.map((group) => ({
+  ...group,
+  items: categoryCatalog[group.id].map((label) => ({
+    id: categorySlug(label),
+    label,
+    emoji: legacyIconByName.get(label.toLocaleLowerCase("hu"))
+      ?? iconRules.find(([pattern]) => pattern.test(label))?.[1]
+      ?? group.emoji,
+    color: group.color,
+    bg: group.bg,
+  })),
+}));
 
 /* ─── Derived helpers ─── */
 

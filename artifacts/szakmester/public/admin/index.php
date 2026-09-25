@@ -1211,17 +1211,12 @@ $approvedJobs = array_filter($jobs, fn($j) => !empty($j['approved']));
 $rejectedJobs = array_filter($jobs, fn($j) => !empty($j['rejected']));
 $expiredJobs  = array_filter($jobs, fn($j) => !empty($j['approved']) && !empty($j['expiresAt']) && isExpired($j['expiresAt']));
 
-$CATEGORIES = [
-    'Villanyszerelő','Vízvezetékszerelő','Gázszerelő-fűtésszerelő','Kőműves','Vakoló',
-    'Gipszkartonozó','Festő-mázoló','Burkoló-csempéző','Ács-tetőfedő','Asztalos',
-    'Lakatos','Klíma-hőszivattyú','Kertész-tájrendező','Takarítás','Lomtalanítás',
-    'Napelem telepítő','Napelem Kivitelezés és karbantartás',
-    'Ház & Lakás Szolgáltatás','Egyéb Ház & Lakás',
-    'Autószerelő','Autófényező','Gumiszerelő','Autószalonok',
-    'Autó Szolgáltatás','Egyéb Autó & Jármű',
-    'Fodrász','Körmös-manikűr','Kutyaszalon','Informatikus','Könyvelő','Fotós-videós',
-    'Általános Szolgáltatás','Egyéb szolgáltatás',
-];
+$CATEGORIES = [];
+foreach (readJson(CATEGORIES_DATA_FILE) as $cat) {
+    if (!empty($cat['isActive']) && !empty($cat['name']) && in_array($cat['group'] ?? '', ['haz', 'auto', 'egyeb'], true)) {
+        $CATEGORIES[] = $cat['name'];
+    }
+}
 // Admin által jóváhagyott extra kategóriák
 foreach (readJson(EXTRA_CATEGORIES_FILE) as $ec) {
     if (!empty($ec['name']) && !in_array($ec['name'], $CATEGORIES)) $CATEGORIES[] = $ec['name'];
@@ -1265,6 +1260,11 @@ $PERMS_LIST = [
 function selField(array $opts, string $name, string $sel, string $lbl, bool $req = false): void {
     $r = $req ? ' required' : '';
     echo "<label class='form-label fw-bold'>{$lbl}</label><select name='{$name}' class='form-select mb-2'{$r}><option value=''>Válasszon…</option>";
+    // Existing records may still use an older category name. Keep their value
+    // selected on edit instead of silently replacing it with an empty choice.
+    if ($sel !== '' && !in_array($sel, $opts, true) && !array_key_exists($sel, $opts)) {
+        echo "<option value='" . h($sel) . "' selected>" . h($sel) . " (korábbi érték)</option>";
+    }
     foreach ($opts as $k => $v) {
         $val = is_int($k) ? $v : $k;
         $label = is_int($k) ? $v : $v;

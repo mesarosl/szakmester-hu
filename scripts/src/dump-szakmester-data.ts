@@ -65,6 +65,25 @@ async function fetchCategoryPages(): Promise<unknown[] | null> {
   }
 }
 
+/** In FTP deploy mode, keep the categories edited in the live PHP admin. */
+async function fetchLiveCategories(): Promise<Record<string, unknown>[]> {
+  const res = await fetch("https://www.szakmester.hu/data/categories.json", {
+    signal: AbortSignal.timeout(8000),
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error(`Loopia categories unavailable (${res.status}); refusing to overwrite admin changes`);
+  const data = await res.json() as unknown;
+  if (!Array.isArray(data) || data.length === 0 ||
+      data.some((item) =>
+        !item || typeof item !== "object" ||
+        typeof item.name !== "string" || typeof item.slug !== "string" ||
+        !["haz", "auto", "egyeb"].includes(item.group)
+      )) {
+    throw new Error("Loopia categories invalid; refusing to overwrite admin changes");
+  }
+  return data as Record<string, unknown>[];
+}
+
 /**
  * Admin által kézzel szerkesztett mester overrides letöltése.
  * admin-data/masters-overrides.json — deploy NEM írja felül (protected)
@@ -342,7 +361,13 @@ async function main() {
     isActive: c.is_active,
     sortOrder: c.sort_order,
   }));
-  save("categories.json", categoriesJson);
+  if (process.env.PRESERVE_LOOPIA_CATEGORIES === "1") {
+    const liveCategories = await fetchLiveCategories();
+    save("categories.json", liveCategories);
+    console.log(`  ✅ categories.json — Loopia-admin változatai megőrizve (${liveCategories.length})`);
+  } else {
+    save("categories.json", categoriesJson);
+  }
 
   // ── 5. Kategória leírások (SEO oldalak) ──────────────────────────────────
   // Ha Loopián már van PHP-admin által szerkesztett verzió, azt tartja meg.

@@ -1,264 +1,48 @@
 [
   {
-    "id": 16,
-    "name": "Festő-asztalos",
-    "slug": "festo-asztalos",
-    "icon": "🪟",
-    "group": "egyeb",
-    "isActive": true,
-    "sortOrder": 0
-  },
-  {
-    "id": 3,
-    "name": "Festő-mázoló",
-    "slug": "festo-mazolo",
-    "icon": "🎨",
-    "group": "egyeb",
-    "isActive": true,
-    "sortOrder": 0
-  },
-  {
-    "id": 8,
-    "name": "Gáz-fűtésszerelő",
-    "slug": "gaz-futesszerelo",
-    "icon": "🔥",
-    "group": "egyeb",
-    "isActive": true,
-    "sortOrder": 0
-  },
-  {
-    "id": 11,
-    "name": "Klímaszerelő",
-    "slug": "klimaszerelo",
-    "icon": "❄️",
-    "group": "egyeb",
-    "isActive": true,
-    "sortOrder": 0
-  },
-  {
-    "id": 13,
-    "name": "Költöztetés",
-    "slug": "koltoztetes",
-    "icon": "📦",
-    "group": "egyeb",
-    "isActive": true,
-    "sortOrder": 0
-  },
-  {
-    "id": 2,
-    "name": "Vízvezeték-szerelő",
-    "slug": "vizvezetek-szerelo",
-    "icon": "🔧",
-    "group": "egyeb",
-    "isActive": true,
-    "sortOrder": 0
-  },
-  {
-    "id": 1,
-    "name": "Villanyszerelő",
-    "slug": "villanyszerelo",
-    "icon": "⚡",
+    "id": 895,
+    "name": "Ablakcsere és nyílászáró-beépítés",
+    "slug": "ablakcsere-es-nyilaszaro-beepites",
+    "icon": "🏠",
     "group": "haz",
     "isActive": true,
     "sortOrder": 1
   },
   {
-    "id": 18,
-    "name": "Vízvezetékszerelő",
-    "slug": "vizvezetekszerelo",
-    "icon": "🚿",
+    "id": 896,
+    "name": "Ablakszigetelés",
+    "slug": "ablakszigeteles",
+    "icon": "🏠",
     "group": "haz",
     "isActive": true,
     "sortOrder": 2
   },
   {
-    "id": 83,
-    "name": "Gázszerelő-fűtésszerelő",
-    "slug": "gazszerelo",
-    "icon": "🔥",
+    "id": 831,
+    "name": "Ács",
+    "slug": "acs",
+    "icon": "🏠",
     "group": "haz",
     "isActive": true,
     "sortOrder": 3
   },
   {
-    "id": 20,
-    "name": "Gipszkartonozó",
-    "slug": "gipszkartonozo",
-    "icon": "🪚",
+    "id": 898,
+    "name": "Ajtószerelés",
+    "slug": "ajtoszereles",
+    "icon": "🏠",
     "group": "haz",
     "isActive": true,
     "sortOrder": 4
   },
   {
-    "id": 4,
-    "name": "Kőműves",
-    "slug": "komuves",
-    "icon": "🧱",
-    "group": "haz",
-    "isActive": true,
-    "sortOrder": 4
-  },
-  {
-    "id": 54,
-    "name": "Autóvillamossági",
-    "slug": "autovillamossagi",
-    "icon": "⚡",
-    "group": "auto",
-    "isActive": true,
-    "sortOrder": 5
-  },
-  {
-    "id": 21,
-    "name": "Festő-mázolő",
-    "slug": "festo-mazoló",
-    "icon": "🖌️",
+    "id": 899,
+    "name": "Árnyékolástechnika és redőny",
+    "slug": "arnyekolastechnika-es-redony",
+    "icon": "🏠",
     "group": "haz",
     "isActive": true,
     "sortOrder": 5
-  },
-  {
-    "id": 44,
-    "name": "Vakoló",
-    "slug": "vakolo",
-    "icon": "🏚️",
-    "group": "haz",
-    "isActive": true,
-    "sortOrder": 5
-  },
-  {
-    "id": 826,
-    "name": "Gipszkartonozó",
-    "slug": "gipszkartonos",
-    "icon": "📐",
-    "group": "haz",
-    "isActive": true,
-    "sortOrder": 6
-  },
-  {
-    "id": 55,
-    "name": "Karosszéria",
-    "slug": "karosszeria",
-    "icon": "🔨",
-    "group": "auto",
-    "isActive": true,
-    "sortOrder": 6
-  },
-  {
-    "id": 827,
-    "name": "Festő-mázolő",
-    "slug": "festo",
-    "icon": "🖌️",
-    "group": "haz",
-    "isActive": true,
-    "sortOrder": 7
-  },
-  {
-    "id": 5,
-    "name": "Ács-tetőfedő",
-    "slug": "acs-tetofedo",
-    "icon": "🏗️",
-    "group": "haz",
-    "isActive": true,
-    "sortOrder": 7
-  },
-  {
-    "id": 57,
-    "name": "Autóüveg csere",
-    "slug": "autouveg-csere",
-    "icon": "🪟",
-    "group": "auto",
-    "isActive": true,
-    "sortOrder": 8
-  },
-  {
-    "id": 88,
-    "name": "Tapétázó",
-    "slug": "tapetazo",
-    "icon": "🎭",
-    "group": "haz",
-    "isActive": true,
-    "sortOrder": 8
-  },
-  {
-    "id": 6,
-    "name": "Burkoló-csempéző",
-    "slug": "burkolo",
-    "icon": "🪵",
-    "group": "haz",
-    "isActive": true,
-    "sortOrder": 9
-  },
-  {
-    "id": 58,
-    "name": "Motorkerékpár szerelő",
-    "slug": "motorkerekpar-szerelo",
-    "icon": "🏍️",
-    "group": "auto",
-    "isActive": true,
-    "sortOrder": 9
-  },
-  {
-    "id": 59,
-    "name": "Kamion-pótkocsi",
-    "slug": "kamion-potkocsi",
-    "icon": "🚛",
-    "group": "auto",
-    "isActive": true,
-    "sortOrder": 10
-  },
-  {
-    "id": 90,
-    "name": "Padlós-parkettás",
-    "slug": "padlos",
-    "icon": "🪨",
-    "group": "haz",
-    "isActive": true,
-    "sortOrder": 10
-  },
-  {
-    "id": 831,
-    "name": "Ács-tetőfedő",
-    "slug": "acs",
-    "icon": "🪚",
-    "group": "haz",
-    "isActive": true,
-    "sortOrder": 11
-  },
-  {
-    "id": 28,
-    "name": "Riasztó-kamerarendszer",
-    "slug": "riastzto-kamerarendszer",
-    "icon": "📷",
-    "group": "haz",
-    "isActive": true,
-    "sortOrder": 12
-  },
-  {
-    "id": 52,
-    "name": "Tetőfedő",
-    "slug": "tetofedo",
-    "icon": "⛺",
-    "group": "haz",
-    "isActive": true,
-    "sortOrder": 12
-  },
-  {
-    "id": 29,
-    "name": "Klíma-hőszivattyú",
-    "slug": "klima-hoszivattyu",
-    "icon": "❄️",
-    "group": "haz",
-    "isActive": true,
-    "sortOrder": 13
-  },
-  {
-    "id": 51,
-    "name": "Szigetelő",
-    "slug": "szigetelo",
-    "icon": "🏗️",
-    "group": "haz",
-    "isActive": true,
-    "sortOrder": 13
   },
   {
     "id": 10,
@@ -267,232 +51,34 @@
     "icon": "🔨",
     "group": "haz",
     "isActive": true,
-    "sortOrder": 14
+    "sortOrder": 6
   },
   {
-    "id": 7,
-    "name": "Lakatos",
-    "slug": "lakatos",
-    "icon": "🔩",
+    "id": 901,
+    "name": "Bádogos",
+    "slug": "badogos",
+    "icon": "🏠",
     "group": "haz",
     "isActive": true,
-    "sortOrder": 15
+    "sortOrder": 7
   },
   {
-    "id": 45,
-    "name": "Napelem szerelő",
-    "slug": "napelem-szerelo",
-    "icon": "☀️",
+    "id": 902,
+    "name": "Beépített bútor készítése",
+    "slug": "beepitett-butor-keszitese",
+    "icon": "🏠",
     "group": "haz",
     "isActive": true,
-    "sortOrder": 15
+    "sortOrder": 8
   },
   {
-    "id": 46,
-    "name": "Nyílászáró csere",
-    "slug": "nyilaszaro-csere",
-    "icon": "🪟",
+    "id": 903,
+    "name": "Bejárónő és házvezetőnő",
+    "slug": "bejarono-es-hazvezetono",
+    "icon": "🏠",
     "group": "haz",
     "isActive": true,
-    "sortOrder": 16
-  },
-  {
-    "id": 96,
-    "name": "Riasztó-kamera telepítő",
-    "slug": "riaszto",
-    "icon": "🔐",
-    "group": "haz",
-    "isActive": true,
-    "sortOrder": 16
-  },
-  {
-    "id": 47,
-    "name": "Kandalló-kályhás",
-    "slug": "kandallo-kalyas",
-    "icon": "🔥",
-    "group": "haz",
-    "isActive": true,
-    "sortOrder": 17
-  },
-  {
-    "id": 837,
-    "name": "Klíma-hőszivattyú",
-    "slug": "klima",
-    "icon": "❄️",
-    "group": "haz",
-    "isActive": true,
-    "sortOrder": 17
-  },
-  {
-    "id": 48,
-    "name": "Medenceépítő",
-    "slug": "medenceepito",
-    "icon": "🏊",
-    "group": "haz",
-    "isActive": true,
-    "sortOrder": 18
-  },
-  {
-    "id": 98,
-    "name": "Napelem telepítő",
-    "slug": "napelem",
-    "icon": "☀️",
-    "group": "haz",
-    "isActive": true,
-    "sortOrder": 18
-  },
-  {
-    "id": 99,
-    "name": "Medenceépítő-szerelő",
-    "slug": "medence",
-    "icon": "🏊",
-    "group": "haz",
-    "isActive": true,
-    "sortOrder": 19
-  },
-  {
-    "id": 49,
-    "name": "Padlócsiszolás",
-    "slug": "padlocsiszolas",
-    "icon": "✨",
-    "group": "haz",
-    "isActive": true,
-    "sortOrder": 19
-  },
-  {
-    "id": 50,
-    "name": "Bútor összeszerelés",
-    "slug": "butor-osszeszerkeles",
-    "icon": "🪑",
-    "group": "haz",
-    "isActive": true,
-    "sortOrder": 20
-  },
-  {
-    "id": 100,
-    "name": "Kútfúrás-vízóra",
-    "slug": "kutfuras",
-    "icon": "💧",
-    "group": "haz",
-    "isActive": true,
-    "sortOrder": 20
-  },
-  {
-    "id": 101,
-    "name": "Beépített bútor készítő",
-    "slug": "beepitebutor",
-    "icon": "🛋️",
-    "group": "haz",
-    "isActive": true,
-    "sortOrder": 21
-  },
-  {
-    "id": 102,
-    "name": "Garázskapu-kerítés",
-    "slug": "garazskapu",
-    "icon": "🚪",
-    "group": "haz",
-    "isActive": true,
-    "sortOrder": 22
-  },
-  {
-    "id": 103,
-    "name": "Ablakcsere-nyílászáró",
-    "slug": "ablakcsere",
-    "icon": "🪟",
-    "group": "haz",
-    "isActive": true,
-    "sortOrder": 23
-  },
-  {
-    "id": 53,
-    "name": "Ajtószerelő",
-    "slug": "ajtoszerelo",
-    "icon": "🚪",
-    "group": "haz",
-    "isActive": true,
-    "sortOrder": 23
-  },
-  {
-    "id": 33,
-    "name": "Gumiszerelő",
-    "slug": "gumiszerelo",
-    "icon": "🛞",
-    "group": "auto",
-    "isActive": true,
-    "sortOrder": 23
-  },
-  {
-    "id": 104,
-    "name": "Lomtalanítás-költöztetés",
-    "slug": "lomtalanitaas",
-    "icon": "🚛",
-    "group": "haz",
-    "isActive": true,
-    "sortOrder": 24
-  },
-  {
-    "id": 105,
-    "name": "Fa kivágás-favágó",
-    "slug": "fakivagas",
-    "icon": "🪓",
-    "group": "haz",
-    "isActive": true,
-    "sortOrder": 25
-  },
-  {
-    "id": 61,
-    "name": "Személyi edző",
-    "slug": "szemelyi-edzo",
-    "icon": "🏋️",
-    "group": "egyeb",
-    "isActive": true,
-    "sortOrder": 25
-  },
-  {
-    "id": 62,
-    "name": "Gondozó-ápoló",
-    "slug": "gondozo-apolo",
-    "icon": "🏥",
-    "group": "egyeb",
-    "isActive": true,
-    "sortOrder": 26
-  },
-  {
-    "id": 106,
-    "name": "Tűzifa szállítás-eladás",
-    "slug": "tuzifa",
-    "icon": "🪵",
-    "group": "haz",
-    "isActive": true,
-    "sortOrder": 26
-  },
-  {
-    "id": 12,
-    "name": "Takarítás-háztartás",
-    "slug": "takaritas",
-    "icon": "🧹",
-    "group": "haz",
-    "isActive": true,
-    "sortOrder": 27
-  },
-  {
-    "id": 9,
-    "name": "Kertész-tájrendező",
-    "slug": "kertesz",
-    "icon": "🌿",
-    "group": "haz",
-    "isActive": true,
-    "sortOrder": 28
-  },
-  {
-    "id": 64,
-    "name": "Ügyvéd-jogi tanácsadó",
-    "slug": "ugyved-jogi",
-    "icon": "⚖️",
-    "group": "egyeb",
-    "isActive": true,
-    "sortOrder": 28
+    "sortOrder": 9
   },
   {
     "id": 109,
@@ -501,214 +87,556 @@
     "icon": "🏠",
     "group": "haz",
     "isActive": true,
+    "sortOrder": 10
+  },
+  {
+    "id": 905,
+    "name": "Betonozás",
+    "slug": "betonozas",
+    "icon": "🏠",
+    "group": "haz",
+    "isActive": true,
+    "sortOrder": 11
+  },
+  {
+    "id": 906,
+    "name": "Burkoló és csempéző",
+    "slug": "burkolo-es-csempezo",
+    "icon": "🏠",
+    "group": "haz",
+    "isActive": true,
+    "sortOrder": 12
+  },
+  {
+    "id": 907,
+    "name": "Bútorszerelés",
+    "slug": "butorszereles",
+    "icon": "🏠",
+    "group": "haz",
+    "isActive": true,
+    "sortOrder": 13
+  },
+  {
+    "id": 908,
+    "name": "Cserépkályha- és kandallóépítés",
+    "slug": "cserepkalyha-es-kandalloepites",
+    "icon": "🏠",
+    "group": "haz",
+    "isActive": true,
+    "sortOrder": 14
+  },
+  {
+    "id": 909,
+    "name": "Duguláselhárítás",
+    "slug": "dugulaselharitas",
+    "icon": "🏠",
+    "group": "haz",
+    "isActive": true,
+    "sortOrder": 15
+  },
+  {
+    "id": 910,
+    "name": "Energetikai tanácsadás és tanúsítvány",
+    "slug": "energetikai-tanacsadas-es-tanusitvany",
+    "icon": "🏠",
+    "group": "haz",
+    "isActive": true,
+    "sortOrder": 16
+  },
+  {
+    "id": 911,
+    "name": "Építési műszaki ellenőr",
+    "slug": "epitesi-muszaki-ellenor",
+    "icon": "🏠",
+    "group": "haz",
+    "isActive": true,
+    "sortOrder": 17
+  },
+  {
+    "id": 912,
+    "name": "Építész",
+    "slug": "epitesz",
+    "icon": "🏠",
+    "group": "haz",
+    "isActive": true,
+    "sortOrder": 18
+  },
+  {
+    "id": 913,
+    "name": "Épületbontás",
+    "slug": "epuletbontas",
+    "icon": "🏠",
+    "group": "haz",
+    "isActive": true,
+    "sortOrder": 19
+  },
+  {
+    "id": 914,
+    "name": "Épületgépészet",
+    "slug": "epuletgepeszet",
+    "icon": "🏠",
+    "group": "haz",
+    "isActive": true,
+    "sortOrder": 20
+  },
+  {
+    "id": 915,
+    "name": "Fa kivágása",
+    "slug": "fa-kivagasa",
+    "icon": "🏠",
+    "group": "haz",
+    "isActive": true,
+    "sortOrder": 21
+  },
+  {
+    "id": 3,
+    "name": "Festő-mázoló",
+    "slug": "festo-mazolo",
+    "icon": "🎨",
+    "group": "haz",
+    "isActive": true,
+    "sortOrder": 22
+  },
+  {
+    "id": 917,
+    "name": "Földmérés",
+    "slug": "foldmeres",
+    "icon": "🏠",
+    "group": "haz",
+    "isActive": true,
+    "sortOrder": 23
+  },
+  {
+    "id": 918,
+    "name": "Földmunka",
+    "slug": "foldmunka",
+    "icon": "🏠",
+    "group": "haz",
+    "isActive": true,
+    "sortOrder": 24
+  },
+  {
+    "id": 919,
+    "name": "Fűtésszerelő",
+    "slug": "futesszerelo",
+    "icon": "🏠",
+    "group": "haz",
+    "isActive": true,
+    "sortOrder": 25
+  },
+  {
+    "id": 920,
+    "name": "Garázskapu- és kerítésszerelés",
+    "slug": "garazskapu-es-keritesszereles",
+    "icon": "🏠",
+    "group": "haz",
+    "isActive": true,
+    "sortOrder": 26
+  },
+  {
+    "id": 83,
+    "name": "Gázszerelő",
+    "slug": "gazszerelo",
+    "icon": "🏠",
+    "group": "haz",
+    "isActive": true,
+    "sortOrder": 27
+  },
+  {
+    "id": 922,
+    "name": "Generálkivitelező",
+    "slug": "generalkivitelezo",
+    "icon": "🏠",
+    "group": "haz",
+    "isActive": true,
+    "sortOrder": 28
+  },
+  {
+    "id": 923,
+    "name": "Gépi fűnyírás",
+    "slug": "gepi-funyiras",
+    "icon": "🏠",
+    "group": "haz",
+    "isActive": true,
     "sortOrder": 29
+  },
+  {
+    "id": 20,
+    "name": "Gipszkartonozó",
+    "slug": "gipszkartonozo",
+    "icon": "📐",
+    "group": "haz",
+    "isActive": true,
+    "sortOrder": 30
+  },
+  {
+    "id": 925,
+    "name": "Háztartási gép szerelő",
+    "slug": "haztartasi-gep-szerelo",
+    "icon": "🏠",
+    "group": "haz",
+    "isActive": true,
+    "sortOrder": 31
+  },
+  {
+    "id": 926,
+    "name": "Ingatlan értékbecslő",
+    "slug": "ingatlan-ertekbecslo",
+    "icon": "🏠",
+    "group": "haz",
+    "isActive": true,
+    "sortOrder": 32
+  },
+  {
+    "id": 927,
+    "name": "Ingatlanközvetítő",
+    "slug": "ingatlankozvetito",
+    "icon": "🏡",
+    "group": "haz",
+    "isActive": true,
+    "sortOrder": 33
+  },
+  {
+    "id": 928,
+    "name": "Ipari takarítás",
+    "slug": "ipari-takaritas",
+    "icon": "🏠",
+    "group": "haz",
+    "isActive": true,
+    "sortOrder": 34
+  },
+  {
+    "id": 929,
+    "name": "Kaputelefon-szerelő",
+    "slug": "kaputelefon-szerelo",
+    "icon": "🏠",
+    "group": "haz",
+    "isActive": true,
+    "sortOrder": 35
+  },
+  {
+    "id": 930,
+    "name": "Kárpitos és bútorápoló",
+    "slug": "karpitos-es-butorapolo",
+    "icon": "🏠",
+    "group": "haz",
+    "isActive": true,
+    "sortOrder": 36
+  },
+  {
+    "id": 931,
+    "name": "Kárpittisztítás",
+    "slug": "karpittisztitas",
+    "icon": "🏠",
+    "group": "haz",
+    "isActive": true,
+    "sortOrder": 37
+  },
+  {
+    "id": 932,
+    "name": "Kéménybélelés",
+    "slug": "kemenybeleles",
+    "icon": "🏠",
+    "group": "haz",
+    "isActive": true,
+    "sortOrder": 38
+  },
+  {
+    "id": 933,
+    "name": "Kéményseprő",
+    "slug": "kemenysepro",
+    "icon": "🏠",
+    "group": "haz",
+    "isActive": true,
+    "sortOrder": 39
+  },
+  {
+    "id": 934,
+    "name": "Kertépítő",
+    "slug": "kertepito",
+    "icon": "🏠",
+    "group": "haz",
+    "isActive": true,
+    "sortOrder": 40
+  },
+  {
+    "id": 935,
+    "name": "Kertész és tájrendező",
+    "slug": "kertesz-es-tajrendezo",
+    "icon": "🏠",
+    "group": "haz",
+    "isActive": true,
+    "sortOrder": 41
+  },
+  {
+    "id": 936,
+    "name": "Klíma- és hőszivattyú-szerelő",
+    "slug": "klima-es-hoszivattyu-szerelo",
+    "icon": "🏠",
+    "group": "haz",
+    "isActive": true,
+    "sortOrder": 42
+  },
+  {
+    "id": 4,
+    "name": "Kőműves",
+    "slug": "komuves",
+    "icon": "🧱",
+    "group": "haz",
+    "isActive": true,
+    "sortOrder": 43
+  },
+  {
+    "id": 938,
+    "name": "Kútfúró",
+    "slug": "kutfuro",
+    "icon": "🏠",
+    "group": "haz",
+    "isActive": true,
+    "sortOrder": 44
+  },
+  {
+    "id": 7,
+    "name": "Lakatos",
+    "slug": "lakatos",
+    "icon": "🔩",
+    "group": "haz",
+    "isActive": true,
+    "sortOrder": 45
   },
   {
     "id": 65,
     "name": "Lakberendező",
     "slug": "lakberendezo",
     "icon": "🛋️",
-    "group": "egyeb",
-    "isActive": true,
-    "sortOrder": 29
-  },
-  {
-    "id": 66,
-    "name": "Varró-szabó",
-    "slug": "varro-szabo",
-    "icon": "🧵",
-    "group": "egyeb",
-    "isActive": true,
-    "sortOrder": 30
-  },
-  {
-    "id": 110,
-    "name": "Vízszigetelés",
-    "slug": "vizszigete",
-    "icon": "💦",
     "group": "haz",
     "isActive": true,
-    "sortOrder": 30
+    "sortOrder": 46
   },
   {
-    "id": 67,
-    "name": "Bébiszitter",
-    "slug": "bebiszitter",
-    "icon": "👶",
-    "group": "egyeb",
+    "id": 941,
+    "name": "Lomtalanítás",
+    "slug": "lomtalanitas",
+    "icon": "🏠",
+    "group": "haz",
     "isActive": true,
-    "sortOrder": 31
+    "sortOrder": 47
   },
   {
-    "id": 68,
-    "name": "DJ-zenész",
-    "slug": "dj-zenész",
-    "icon": "🎵",
-    "group": "egyeb",
+    "id": 48,
+    "name": "Medenceépítő",
+    "slug": "medenceepito",
+    "icon": "🏊",
+    "group": "haz",
     "isActive": true,
-    "sortOrder": 32
+    "sortOrder": 48
   },
   {
-    "id": 69,
-    "name": "Catering-étkeztetés",
-    "slug": "catering",
-    "icon": "🍽️",
-    "group": "egyeb",
+    "id": 943,
+    "name": "Napelem telepítés és karbantartás",
+    "slug": "napelem-telepites-es-karbantartas",
+    "icon": "🏠",
+    "group": "haz",
     "isActive": true,
-    "sortOrder": 33
+    "sortOrder": 49
   },
   {
-    "id": 38,
-    "name": "Számítástechnika",
-    "slug": "szamitastechnika",
-    "icon": "💻",
-    "group": "egyeb",
+    "id": 944,
+    "name": "Öntözéstechnika",
+    "slug": "ontozestechnika",
+    "icon": "🏠",
+    "group": "haz",
     "isActive": true,
-    "sortOrder": 34
+    "sortOrder": 50
   },
   {
-    "id": 70,
-    "name": "Tolmács-fordító",
-    "slug": "tolmacs-fordito",
-    "icon": "🌍",
-    "group": "egyeb",
+    "id": 49,
+    "name": "Padlócsiszolás",
+    "slug": "padlocsiszolas",
+    "icon": "✨",
+    "group": "haz",
     "isActive": true,
-    "sortOrder": 34
+    "sortOrder": 51
   },
   {
-    "id": 71,
-    "name": "Biztosítási tanácsadó",
-    "slug": "biztositasi-tanacsado",
-    "icon": "📋",
-    "group": "egyeb",
+    "id": 946,
+    "name": "Parkettázás",
+    "slug": "parkettazas",
+    "icon": "🏠",
+    "group": "haz",
     "isActive": true,
-    "sortOrder": 35
+    "sortOrder": 52
   },
   {
-    "id": 39,
-    "name": "Festő-grafikus",
-    "slug": "festo-grafikus",
-    "icon": "🎨",
-    "group": "egyeb",
+    "id": 947,
+    "name": "Rágcsáló- és rovarirtás",
+    "slug": "ragcsalo-es-rovarirtas",
+    "icon": "🏠",
+    "group": "haz",
     "isActive": true,
-    "sortOrder": 35
+    "sortOrder": 53
   },
   {
-    "id": 72,
-    "name": "Logisztika-szállítás",
-    "slug": "logisztika-szallitas",
-    "icon": "🚚",
-    "group": "egyeb",
+    "id": 948,
+    "name": "Riasztó- és kamerarendszer-telepítő",
+    "slug": "riaszto-es-kamerarendszer-telepito",
+    "icon": "🏠",
+    "group": "haz",
     "isActive": true,
-    "sortOrder": 36
+    "sortOrder": 54
   },
   {
-    "id": 73,
-    "name": "Rendezvényszervező",
-    "slug": "rendezvenyszervezo",
-    "icon": "🎪",
-    "group": "egyeb",
+    "id": 949,
+    "name": "Sittszállítás",
+    "slug": "sittszallitas",
+    "icon": "🏠",
+    "group": "haz",
     "isActive": true,
-    "sortOrder": 37
+    "sortOrder": 55
   },
   {
-    "id": 74,
-    "name": "Állatorvos",
-    "slug": "allatorvos",
-    "icon": "🐾",
-    "group": "egyeb",
+    "id": 950,
+    "name": "Statikus",
+    "slug": "statikus",
+    "icon": "🏠",
+    "group": "haz",
     "isActive": true,
-    "sortOrder": 38
+    "sortOrder": 56
   },
   {
-    "id": 75,
-    "name": "Tetoválás",
-    "slug": "tetovalas",
-    "icon": "🎨",
-    "group": "egyeb",
+    "id": 951,
+    "name": "Szigetelő (hő-, hang- és vízszigetelés)",
+    "slug": "szigetelo-ho-hang-es-vizszigeteles",
+    "icon": "🏠",
+    "group": "haz",
     "isActive": true,
-    "sortOrder": 39
+    "sortOrder": 57
   },
   {
-    "id": 15,
-    "name": "Autószerelő",
-    "slug": "autoszerelo",
+    "id": 952,
+    "name": "Szőnyegtisztítás",
+    "slug": "szonyegtisztitas",
+    "icon": "🏠",
+    "group": "haz",
+    "isActive": true,
+    "sortOrder": 58
+  },
+  {
+    "id": 953,
+    "name": "Takarítás és háztartási segítség",
+    "slug": "takaritas-es-haztartasi-segitseg",
+    "icon": "🏠",
+    "group": "haz",
+    "isActive": true,
+    "sortOrder": 59
+  },
+  {
+    "id": 88,
+    "name": "Tapétázó",
+    "slug": "tapetazo",
+    "icon": "🎭",
+    "group": "haz",
+    "isActive": true,
+    "sortOrder": 60
+  },
+  {
+    "id": 955,
+    "name": "Társasházkezelő",
+    "slug": "tarsashazkezelo",
+    "icon": "🏠",
+    "group": "haz",
+    "isActive": true,
+    "sortOrder": 61
+  },
+  {
+    "id": 956,
+    "name": "Térkövezés",
+    "slug": "terkovezes",
+    "icon": "🏠",
+    "group": "haz",
+    "isActive": true,
+    "sortOrder": 62
+  },
+  {
+    "id": 52,
+    "name": "Tetőfedő",
+    "slug": "tetofedo",
+    "icon": "⛺",
+    "group": "haz",
+    "isActive": true,
+    "sortOrder": 63
+  },
+  {
+    "id": 958,
+    "name": "Tetőtér-beépítő",
+    "slug": "tetoter-beepito",
+    "icon": "🏠",
+    "group": "haz",
+    "isActive": true,
+    "sortOrder": 64
+  },
+  {
+    "id": 959,
+    "name": "Tűzifa-szállítás",
+    "slug": "tuzifa-szallitas",
+    "icon": "🏠",
+    "group": "haz",
+    "isActive": true,
+    "sortOrder": 65
+  },
+  {
+    "id": 960,
+    "name": "Üveges",
+    "slug": "uveges",
+    "icon": "🏠",
+    "group": "haz",
+    "isActive": true,
+    "sortOrder": 66
+  },
+  {
+    "id": 44,
+    "name": "Vakoló",
+    "slug": "vakolo",
+    "icon": "🏚️",
+    "group": "haz",
+    "isActive": true,
+    "sortOrder": 67
+  },
+  {
+    "id": 962,
+    "name": "Vegytisztítás és mosoda",
+    "slug": "vegytisztitas-es-mosoda",
+    "icon": "🏠",
+    "group": "haz",
+    "isActive": true,
+    "sortOrder": 68
+  },
+  {
+    "id": 1,
+    "name": "Villanyszerelő",
+    "slug": "villanyszerelo",
+    "icon": "⚡",
+    "group": "haz",
+    "isActive": true,
+    "sortOrder": 69
+  },
+  {
+    "id": 2,
+    "name": "Vízvezeték-szerelő",
+    "slug": "vizvezetek-szerelo",
     "icon": "🔧",
-    "group": "auto",
+    "group": "haz",
     "isActive": true,
-    "sortOrder": 40
+    "sortOrder": 70
   },
   {
-    "id": 76,
-    "name": "Gyermekmegőrző",
-    "slug": "gyermekmegörző",
-    "icon": "🧒",
-    "group": "egyeb",
+    "id": 965,
+    "name": "Zárszerelő",
+    "slug": "zarszerelo",
+    "icon": "🏠",
+    "group": "haz",
     "isActive": true,
-    "sortOrder": 40
-  },
-  {
-    "id": 31,
-    "name": "Autófényező-karosszériás",
-    "slug": "autofenyezo",
-    "icon": "🎨",
-    "group": "auto",
-    "isActive": true,
-    "sortOrder": 41
-  },
-  {
-    "id": 77,
-    "name": "Takarítás-irodai",
-    "slug": "takaritas-irodai",
-    "icon": "🧹",
-    "group": "egyeb",
-    "isActive": true,
-    "sortOrder": 41
-  },
-  {
-    "id": 32,
-    "name": "Autókárpitos",
-    "slug": "autokarpitos",
-    "icon": "🚗",
-    "group": "auto",
-    "isActive": true,
-    "sortOrder": 42
-  },
-  {
-    "id": 78,
-    "name": "Egészségügyi masszázs",
-    "slug": "egeszsegugyi-masszazs",
-    "icon": "💊",
-    "group": "egyeb",
-    "isActive": true,
-    "sortOrder": 42
-  },
-  {
-    "id": 854,
-    "name": "Gumiszerelő",
-    "slug": "gumiszereolo",
-    "icon": "🛞",
-    "group": "auto",
-    "isActive": true,
-    "sortOrder": 43
-  },
-  {
-    "id": 79,
-    "name": "Ingatlanközvetítő",
-    "slug": "ingatlanközvetito",
-    "icon": "🏡",
-    "group": "egyeb",
-    "isActive": true,
-    "sortOrder": 43
-  },
-  {
-    "id": 115,
-    "name": "Kézi autómosoda",
-    "slug": "kezi-automoso",
-    "icon": "🧽",
-    "group": "auto",
-    "isActive": true,
-    "sortOrder": 44
+    "sortOrder": 71
   },
   {
     "id": 116,
@@ -717,52 +645,97 @@
     "icon": "🔩",
     "group": "auto",
     "isActive": true,
-    "sortOrder": 45
+    "sortOrder": 1
   },
   {
-    "id": 857,
-    "name": "Autóvillamossági",
-    "slug": "autovillamossag",
-    "icon": "🔌",
+    "id": 31,
+    "name": "Autófényező",
+    "slug": "autofenyezo",
+    "icon": "🚗",
     "group": "auto",
     "isActive": true,
-    "sortOrder": 46
+    "sortOrder": 2
   },
   {
-    "id": 858,
-    "name": "Autóüveg csere",
-    "slug": "autouveq",
-    "icon": "🪟",
+    "id": 968,
+    "name": "Autófóliázó",
+    "slug": "autofoliazo",
+    "icon": "🚗",
     "group": "auto",
     "isActive": true,
-    "sortOrder": 47
+    "sortOrder": 3
   },
   {
-    "id": 119,
-    "name": "Klímatöltés-autóklíma",
-    "slug": "klimatoltes",
-    "icon": "❄️",
+    "id": 32,
+    "name": "Autókárpitos",
+    "slug": "autokarpitos",
+    "icon": "🚗",
     "group": "auto",
     "isActive": true,
-    "sortOrder": 48
+    "sortOrder": 4
   },
   {
-    "id": 120,
-    "name": "Futómű beállítás",
-    "slug": "futomubeallit",
-    "icon": "⚙️",
+    "id": 970,
+    "name": "Autóklíma-szerelő",
+    "slug": "autoklima-szerelo",
+    "icon": "🚗",
     "group": "auto",
     "isActive": true,
-    "sortOrder": 49
+    "sortOrder": 5
   },
   {
-    "id": 121,
-    "name": "Vontatás-autómentő",
-    "slug": "vontato",
-    "icon": "🚐",
+    "id": 971,
+    "name": "Autókozmetika és autómosó",
+    "slug": "autokozmetika-es-automoso",
+    "icon": "🚗",
     "group": "auto",
     "isActive": true,
-    "sortOrder": 50
+    "sortOrder": 6
+  },
+  {
+    "id": 972,
+    "name": "Autómentő és vontatás",
+    "slug": "automento-es-vontatas",
+    "icon": "🚗",
+    "group": "auto",
+    "isActive": true,
+    "sortOrder": 7
+  },
+  {
+    "id": 973,
+    "name": "Autószalon",
+    "slug": "autoszalon",
+    "icon": "🚗",
+    "group": "auto",
+    "isActive": true,
+    "sortOrder": 8
+  },
+  {
+    "id": 15,
+    "name": "Autószerelő",
+    "slug": "autoszerelo",
+    "icon": "🔧",
+    "group": "auto",
+    "isActive": true,
+    "sortOrder": 9
+  },
+  {
+    "id": 975,
+    "name": "Autóüveg- és szélvédőjavító",
+    "slug": "autouveg-es-szelvedojavito",
+    "icon": "🚗",
+    "group": "auto",
+    "isActive": true,
+    "sortOrder": 10
+  },
+  {
+    "id": 976,
+    "name": "Autóvillamossági szerelő",
+    "slug": "autovillamossagi-szerelo",
+    "icon": "🚗",
+    "group": "auto",
+    "isActive": true,
+    "sortOrder": 11
   },
   {
     "id": 56,
@@ -771,178 +744,178 @@
     "icon": "🔍",
     "group": "auto",
     "isActive": true,
-    "sortOrder": 51
+    "sortOrder": 12
   },
   {
-    "id": 123,
+    "id": 978,
+    "name": "Futómű-beállítás",
+    "slug": "futomu-beallitas",
+    "icon": "🚗",
+    "group": "auto",
+    "isActive": true,
+    "sortOrder": 13
+  },
+  {
+    "id": 33,
+    "name": "Gumiszerelő",
+    "slug": "gumiszerelo",
+    "icon": "🛞",
+    "group": "auto",
+    "isActive": true,
+    "sortOrder": 14
+  },
+  {
+    "id": 980,
+    "name": "Kamion- és pótkocsiszerelő",
+    "slug": "kamion-es-potkocsiszerelo",
+    "icon": "🚗",
+    "group": "auto",
+    "isActive": true,
+    "sortOrder": 15
+  },
+  {
+    "id": 981,
+    "name": "Karosszérialakatos",
+    "slug": "karosszerialakatos",
+    "icon": "🚗",
+    "group": "auto",
+    "isActive": true,
+    "sortOrder": 16
+  },
+  {
+    "id": 982,
+    "name": "Motorkerékpár- és robogószerelő",
+    "slug": "motorkerekpar-es-robogoszerelo",
+    "icon": "🚗",
+    "group": "auto",
+    "isActive": true,
+    "sortOrder": 17
+  },
+  {
+    "id": 983,
     "name": "Műszaki vizsga előkészítő",
-    "slug": "muszaki",
+    "slug": "muszaki-vizsga-elokeszito",
     "icon": "📋",
     "group": "auto",
     "isActive": true,
-    "sortOrder": 52
+    "sortOrder": 18
   },
   {
-    "id": 124,
+    "id": 984,
     "name": "Teherautó-szerelő",
-    "slug": "teherszereleo",
+    "slug": "teherauto-szerelo",
     "icon": "🚚",
     "group": "auto",
     "isActive": true,
-    "sortOrder": 53
+    "sortOrder": 19
   },
   {
-    "id": 34,
-    "name": "Fodrász",
-    "slug": "fodrasz",
-    "icon": "✂️",
+    "id": 985,
+    "name": "3D nyomtatás",
+    "slug": "3d-nyomtatas",
+    "icon": "⭐",
     "group": "egyeb",
     "isActive": true,
-    "sortOrder": 60
+    "sortOrder": 1
   },
   {
-    "id": 35,
-    "name": "Körmös-manikűr",
-    "slug": "kormos",
-    "icon": "💅",
+    "id": 986,
+    "name": "Állathotel és állatpanzió",
+    "slug": "allathotel-es-allatpanzio",
+    "icon": "⭐",
     "group": "egyeb",
     "isActive": true,
-    "sortOrder": 61
+    "sortOrder": 2
   },
   {
-    "id": 36,
-    "name": "Műszempilla",
-    "slug": "muszempilla",
-    "icon": "👁️",
-    "group": "egyeb",
-    "isActive": true,
-    "sortOrder": 62
-  },
-  {
-    "id": 128,
-    "name": "Kozmetikus",
-    "slug": "kozmetikus",
-    "icon": "💄",
-    "group": "egyeb",
-    "isActive": true,
-    "sortOrder": 63
-  },
-  {
-    "id": 129,
-    "name": "Sminktetoválás",
-    "slug": "sminktetovaalt",
-    "icon": "🎨",
-    "group": "egyeb",
-    "isActive": true,
-    "sortOrder": 64
-  },
-  {
-    "id": 130,
-    "name": "Tetováló",
-    "slug": "tetovalo",
-    "icon": "🖊️",
-    "group": "egyeb",
-    "isActive": true,
-    "sortOrder": 65
-  },
-  {
-    "id": 60,
-    "name": "Masszőr",
-    "slug": "masszor",
-    "icon": "💆",
-    "group": "egyeb",
-    "isActive": true,
-    "sortOrder": 66
-  },
-  {
-    "id": 872,
-    "name": "Személyi edző",
-    "slug": "szem-edzo",
-    "icon": "🏋️",
-    "group": "egyeb",
-    "isActive": true,
-    "sortOrder": 67
-  },
-  {
-    "id": 133,
-    "name": "Jóga-pilates oktató",
-    "slug": "yoga",
-    "icon": "🧘",
-    "group": "egyeb",
-    "isActive": true,
-    "sortOrder": 68
-  },
-  {
-    "id": 37,
-    "name": "Kutyaszalon-állatgondozás",
-    "slug": "kutyaszalon",
-    "icon": "🐕",
-    "group": "egyeb",
-    "isActive": true,
-    "sortOrder": 69
-  },
-  {
-    "id": 135,
-    "name": "Állatsétáltató-pet sitter",
-    "slug": "allatsitater",
+    "id": 74,
+    "name": "Állatorvos",
+    "slug": "allatorvos",
     "icon": "🐾",
     "group": "egyeb",
     "isActive": true,
-    "sortOrder": 70
+    "sortOrder": 3
   },
   {
-    "id": 136,
-    "name": "Babysitter-gyermekőrzés",
-    "slug": "babysitter",
-    "icon": "👶",
+    "id": 988,
+    "name": "Állatsétáltató és állatszitter",
+    "slug": "allatsetaltato-es-allatszitter",
+    "icon": "⭐",
     "group": "egyeb",
     "isActive": true,
-    "sortOrder": 71
+    "sortOrder": 4
   },
   {
-    "id": 137,
-    "name": "Idős gondozó",
-    "slug": "idos-gondozo",
-    "icon": "🤲",
+    "id": 989,
+    "name": "Babysitter és gyermekfelügyelet",
+    "slug": "babysitter-es-gyermekfelugyelet",
+    "icon": "⭐",
     "group": "egyeb",
     "isActive": true,
-    "sortOrder": 72
+    "sortOrder": 5
   },
   {
-    "id": 138,
-    "name": "Virágüzlet-virágkötő",
-    "slug": "viraguzlet",
-    "icon": "💐",
+    "id": 71,
+    "name": "Biztosítási tanácsadó",
+    "slug": "biztositasi-tanacsado",
+    "icon": "📋",
     "group": "egyeb",
     "isActive": true,
-    "sortOrder": 73
+    "sortOrder": 6
   },
   {
-    "id": 139,
-    "name": "Szállítás-fuvarozás",
-    "slug": "szallitas",
-    "icon": "🚚",
+    "id": 991,
+    "name": "Ceremóniamester és vőfély",
+    "slug": "ceremoniamester-es-vofely",
+    "icon": "⭐",
     "group": "egyeb",
     "isActive": true,
-    "sortOrder": 74
+    "sortOrder": 7
   },
   {
-    "id": 140,
-    "name": "Szakács-catering",
-    "slug": "szakacs",
-    "icon": "👨‍🍳",
+    "id": 992,
+    "name": "Cipész",
+    "slug": "cipesz",
+    "icon": "⭐",
     "group": "egyeb",
     "isActive": true,
-    "sortOrder": 75
+    "sortOrder": 8
   },
   {
-    "id": 881,
-    "name": "Rendezvényszervező",
-    "slug": "rendezvenyszervez",
-    "icon": "🎪",
+    "id": 993,
+    "name": "Coach",
+    "slug": "coach",
+    "icon": "⭐",
     "group": "egyeb",
     "isActive": true,
-    "sortOrder": 76
+    "sortOrder": 9
+  },
+  {
+    "id": 994,
+    "name": "Cukrász",
+    "slug": "cukrasz",
+    "icon": "⭐",
+    "group": "egyeb",
+    "isActive": true,
+    "sortOrder": 10
+  },
+  {
+    "id": 995,
+    "name": "Dietetikus",
+    "slug": "dietetikus",
+    "icon": "⭐",
+    "group": "egyeb",
+    "isActive": true,
+    "sortOrder": 11
+  },
+  {
+    "id": 78,
+    "name": "Egészségügyi masszázs",
+    "slug": "egeszsegugyi-masszazs",
+    "icon": "💊",
+    "group": "egyeb",
+    "isActive": true,
+    "sortOrder": 12
   },
   {
     "id": 41,
@@ -951,123 +924,447 @@
     "icon": "💍",
     "group": "egyeb",
     "isActive": true,
-    "sortOrder": 77
+    "sortOrder": 13
   },
   {
-    "id": 40,
-    "name": "Fotós-videós",
-    "slug": "fotos-videos",
-    "icon": "📷",
-    "group": "egyeb",
-    "isActive": true,
-    "sortOrder": 78
-  },
-  {
-    "id": 144,
-    "name": "Zenész-DJ",
-    "slug": "zenész-dj",
-    "icon": "🎵",
-    "group": "egyeb",
-    "isActive": true,
-    "sortOrder": 79
-  },
-  {
-    "id": 145,
-    "name": "Fordító-tolmács",
-    "slug": "fordito",
-    "icon": "🗣️",
-    "group": "egyeb",
-    "isActive": true,
-    "sortOrder": 80
-  },
-  {
-    "id": 63,
-    "name": "Könyvelő-adótanácsadó",
-    "slug": "konyvelo",
-    "icon": "📊",
-    "group": "egyeb",
-    "isActive": true,
-    "sortOrder": 81
-  },
-  {
-    "id": 147,
-    "name": "Ügyvéd-jogi segítség",
-    "slug": "ugyved",
-    "icon": "⚖️",
-    "group": "egyeb",
-    "isActive": true,
-    "sortOrder": 82
-  },
-  {
-    "id": 14,
-    "name": "Informatikus-webfejlesztő",
-    "slug": "informatikus",
-    "icon": "💻",
-    "group": "egyeb",
-    "isActive": true,
-    "sortOrder": 83
-  },
-  {
-    "id": 149,
-    "name": "Közösségi média kezelő",
-    "slug": "koz-media",
-    "icon": "📱",
-    "group": "egyeb",
-    "isActive": true,
-    "sortOrder": 84
-  },
-  {
-    "id": 150,
-    "name": "Hímző-varrónő",
-    "slug": "varrono",
-    "icon": "🧵",
-    "group": "egyeb",
-    "isActive": true,
-    "sortOrder": 85
-  },
-  {
-    "id": 151,
-    "name": "Nyelvtanár-különóra",
-    "slug": "nyelvtanar",
-    "icon": "📚",
-    "group": "egyeb",
-    "isActive": true,
-    "sortOrder": 86
-  },
-  {
-    "id": 152,
-    "name": "Pincér-felszolgáló",
-    "slug": "pincer",
-    "icon": "🍽️",
-    "group": "egyeb",
-    "isActive": true,
-    "sortOrder": 87
-  },
-  {
-    "id": 42,
-    "name": "Kisüzlet-vállalkozás",
-    "slug": "kisuzlet",
-    "icon": "🏪",
-    "group": "egyeb",
-    "isActive": true,
-    "sortOrder": 88
-  },
-  {
-    "id": 43,
-    "name": "Egyéb szolgáltatás",
-    "slug": "egyeb-szolgaltatas",
+    "id": 998,
+    "name": "Festőművész és grafikus",
+    "slug": "festomuvesz-es-grafikus",
     "icon": "⭐",
     "group": "egyeb",
     "isActive": true,
-    "sortOrder": 99
+    "sortOrder": 14
   },
   {
-    "id": 894,
-    "name": "Egyéb szolgáltatás",
-    "slug": "egyeb-svc",
-    "icon": "📌",
+    "id": 34,
+    "name": "Fodrász",
+    "slug": "fodrasz",
+    "icon": "✂️",
     "group": "egyeb",
     "isActive": true,
-    "sortOrder": 99
+    "sortOrder": 15
+  },
+  {
+    "id": 1000,
+    "name": "Fordító és tolmács",
+    "slug": "fordito-es-tolmacs",
+    "icon": "⭐",
+    "group": "egyeb",
+    "isActive": true,
+    "sortOrder": 16
+  },
+  {
+    "id": 1001,
+    "name": "Fotós és videós",
+    "slug": "fotos-es-videos",
+    "icon": "⭐",
+    "group": "egyeb",
+    "isActive": true,
+    "sortOrder": 17
+  },
+  {
+    "id": 1002,
+    "name": "Futárszolgálat",
+    "slug": "futarszolgalat",
+    "icon": "⭐",
+    "group": "egyeb",
+    "isActive": true,
+    "sortOrder": 18
+  },
+  {
+    "id": 1003,
+    "name": "Gondozó és ápoló",
+    "slug": "gondozo-es-apolo",
+    "icon": "⭐",
+    "group": "egyeb",
+    "isActive": true,
+    "sortOrder": 19
+  },
+  {
+    "id": 1004,
+    "name": "Házi vérvétel",
+    "slug": "hazi-vervetel",
+    "icon": "⭐",
+    "group": "egyeb",
+    "isActive": true,
+    "sortOrder": 20
+  },
+  {
+    "id": 1005,
+    "name": "Hímzés és varrás",
+    "slug": "himzes-es-varras",
+    "icon": "⭐",
+    "group": "egyeb",
+    "isActive": true,
+    "sortOrder": 21
+  },
+  {
+    "id": 1006,
+    "name": "Idegenvezető",
+    "slug": "idegenvezeto",
+    "icon": "⭐",
+    "group": "egyeb",
+    "isActive": true,
+    "sortOrder": 22
+  },
+  {
+    "id": 1007,
+    "name": "Idősgondozó",
+    "slug": "idosgondozo",
+    "icon": "⭐",
+    "group": "egyeb",
+    "isActive": true,
+    "sortOrder": 23
+  },
+  {
+    "id": 1008,
+    "name": "Informatikus és webfejlesztő",
+    "slug": "informatikus-es-webfejleszto",
+    "icon": "⭐",
+    "group": "egyeb",
+    "isActive": true,
+    "sortOrder": 24
+  },
+  {
+    "id": 1009,
+    "name": "Jóga- és pilatesoktató",
+    "slug": "joga-es-pilatesoktato",
+    "icon": "⭐",
+    "group": "egyeb",
+    "isActive": true,
+    "sortOrder": 25
+  },
+  {
+    "id": 1010,
+    "name": "Kerékpár-szerelő",
+    "slug": "kerekpar-szerelo",
+    "icon": "⭐",
+    "group": "egyeb",
+    "isActive": true,
+    "sortOrder": 26
+  },
+  {
+    "id": 1011,
+    "name": "Kisállat-hamvasztás",
+    "slug": "kisallat-hamvasztas",
+    "icon": "⭐",
+    "group": "egyeb",
+    "isActive": true,
+    "sortOrder": 27
+  },
+  {
+    "id": 1012,
+    "name": "Kisüzlet és kiskereskedelem",
+    "slug": "kisuzlet-es-kiskereskedelem",
+    "icon": "⭐",
+    "group": "egyeb",
+    "isActive": true,
+    "sortOrder": 28
+  },
+  {
+    "id": 13,
+    "name": "Költöztetés",
+    "slug": "koltoztetes",
+    "icon": "📦",
+    "group": "egyeb",
+    "isActive": true,
+    "sortOrder": 29
+  },
+  {
+    "id": 1014,
+    "name": "Könyvelő és adótanácsadó",
+    "slug": "konyvelo-es-adotanacsado",
+    "icon": "⭐",
+    "group": "egyeb",
+    "isActive": true,
+    "sortOrder": 30
+  },
+  {
+    "id": 1015,
+    "name": "Körmös és manikűrös",
+    "slug": "kormos-es-manikuros",
+    "icon": "⭐",
+    "group": "egyeb",
+    "isActive": true,
+    "sortOrder": 31
+  },
+  {
+    "id": 1016,
+    "name": "Közösségi média kezelő",
+    "slug": "kozossegi-media-kezelo",
+    "icon": "📱",
+    "group": "egyeb",
+    "isActive": true,
+    "sortOrder": 32
+  },
+  {
+    "id": 1017,
+    "name": "Kutyakiképző",
+    "slug": "kutyakikepzo",
+    "icon": "⭐",
+    "group": "egyeb",
+    "isActive": true,
+    "sortOrder": 33
+  },
+  {
+    "id": 1018,
+    "name": "Kutyakozmetikus",
+    "slug": "kutyakozmetikus",
+    "icon": "⭐",
+    "group": "egyeb",
+    "isActive": true,
+    "sortOrder": 34
+  },
+  {
+    "id": 1019,
+    "name": "Kutyanapközi",
+    "slug": "kutyanapkozi",
+    "icon": "⭐",
+    "group": "egyeb",
+    "isActive": true,
+    "sortOrder": 35
+  },
+  {
+    "id": 1020,
+    "name": "Logisztika és fuvarszervezés",
+    "slug": "logisztika-es-fuvarszervezes",
+    "icon": "⭐",
+    "group": "egyeb",
+    "isActive": true,
+    "sortOrder": 36
+  },
+  {
+    "id": 60,
+    "name": "Masszőr",
+    "slug": "masszor",
+    "icon": "💆",
+    "group": "egyeb",
+    "isActive": true,
+    "sortOrder": 37
+  },
+  {
+    "id": 1022,
+    "name": "Mobiltelefon-szerelő",
+    "slug": "mobiltelefon-szerelo",
+    "icon": "⭐",
+    "group": "egyeb",
+    "isActive": true,
+    "sortOrder": 38
+  },
+  {
+    "id": 1023,
+    "name": "Műszempilla-építő",
+    "slug": "muszempilla-epito",
+    "icon": "⭐",
+    "group": "egyeb",
+    "isActive": true,
+    "sortOrder": 39
+  },
+  {
+    "id": 151,
+    "name": "Nyelvtanár",
+    "slug": "nyelvtanar",
+    "icon": "⭐",
+    "group": "egyeb",
+    "isActive": true,
+    "sortOrder": 40
+  },
+  {
+    "id": 1025,
+    "name": "Órás",
+    "slug": "oras",
+    "icon": "⭐",
+    "group": "egyeb",
+    "isActive": true,
+    "sortOrder": 41
+  },
+  {
+    "id": 1026,
+    "name": "Őrzés-védelem",
+    "slug": "orzes-vedelem",
+    "icon": "⭐",
+    "group": "egyeb",
+    "isActive": true,
+    "sortOrder": 42
+  },
+  {
+    "id": 1027,
+    "name": "Pincér és felszolgáló",
+    "slug": "pincer-es-felszolgalo",
+    "icon": "⭐",
+    "group": "egyeb",
+    "isActive": true,
+    "sortOrder": 43
+  },
+  {
+    "id": 1028,
+    "name": "Pszichológus",
+    "slug": "pszichologus",
+    "icon": "⭐",
+    "group": "egyeb",
+    "isActive": true,
+    "sortOrder": 44
+  },
+  {
+    "id": 73,
+    "name": "Rendezvényszervező",
+    "slug": "rendezvenyszervezo",
+    "icon": "🎪",
+    "group": "egyeb",
+    "isActive": true,
+    "sortOrder": 45
+  },
+  {
+    "id": 1030,
+    "name": "Rendezvénytechnika",
+    "slug": "rendezvenytechnika",
+    "icon": "⭐",
+    "group": "egyeb",
+    "isActive": true,
+    "sortOrder": 46
+  },
+  {
+    "id": 1031,
+    "name": "Sírgondozó",
+    "slug": "sirgondozo",
+    "icon": "⭐",
+    "group": "egyeb",
+    "isActive": true,
+    "sortOrder": 47
+  },
+  {
+    "id": 1032,
+    "name": "Sírkőkészítő",
+    "slug": "sirkokeszito",
+    "icon": "⭐",
+    "group": "egyeb",
+    "isActive": true,
+    "sortOrder": 48
+  },
+  {
+    "id": 1033,
+    "name": "Sminktetováló",
+    "slug": "sminktetovalo",
+    "icon": "⭐",
+    "group": "egyeb",
+    "isActive": true,
+    "sortOrder": 49
+  },
+  {
+    "id": 1034,
+    "name": "Sofőrszolgálat",
+    "slug": "soforszolgalat",
+    "icon": "⭐",
+    "group": "egyeb",
+    "isActive": true,
+    "sortOrder": 50
+  },
+  {
+    "id": 1035,
+    "name": "Szakács és catering",
+    "slug": "szakacs-es-catering",
+    "icon": "⭐",
+    "group": "egyeb",
+    "isActive": true,
+    "sortOrder": 51
+  },
+  {
+    "id": 1036,
+    "name": "Szállítás és fuvarozás",
+    "slug": "szallitas-es-fuvarozas",
+    "icon": "⭐",
+    "group": "egyeb",
+    "isActive": true,
+    "sortOrder": 52
+  },
+  {
+    "id": 1037,
+    "name": "Szállodai recepciós",
+    "slug": "szallodai-recepcios",
+    "icon": "⭐",
+    "group": "egyeb",
+    "isActive": true,
+    "sortOrder": 53
+  },
+  {
+    "id": 1038,
+    "name": "Szállodai szobalány",
+    "slug": "szallodai-szobalany",
+    "icon": "⭐",
+    "group": "egyeb",
+    "isActive": true,
+    "sortOrder": 54
+  },
+  {
+    "id": 1039,
+    "name": "Számítástechnikai szerviz",
+    "slug": "szamitastechnikai-szerviz",
+    "icon": "⭐",
+    "group": "egyeb",
+    "isActive": true,
+    "sortOrder": 55
+  },
+  {
+    "id": 61,
+    "name": "Személyi edző",
+    "slug": "szemelyi-edzo",
+    "icon": "🏋️",
+    "group": "egyeb",
+    "isActive": true,
+    "sortOrder": 56
+  },
+  {
+    "id": 130,
+    "name": "Tetováló",
+    "slug": "tetovalo",
+    "icon": "🖊️",
+    "group": "egyeb",
+    "isActive": true,
+    "sortOrder": 57
+  },
+  {
+    "id": 1042,
+    "name": "Turizmus és utazásszervezés",
+    "slug": "turizmus-es-utazasszervezes",
+    "icon": "⭐",
+    "group": "egyeb",
+    "isActive": true,
+    "sortOrder": 58
+  },
+  {
+    "id": 1043,
+    "name": "Ügyvéd és jogi tanácsadó",
+    "slug": "ugyved-es-jogi-tanacsado",
+    "icon": "⭐",
+    "group": "egyeb",
+    "isActive": true,
+    "sortOrder": 59
+  },
+  {
+    "id": 1044,
+    "name": "Varró és szabó",
+    "slug": "varro-es-szabo",
+    "icon": "⭐",
+    "group": "egyeb",
+    "isActive": true,
+    "sortOrder": 60
+  },
+  {
+    "id": 1045,
+    "name": "Virágkötő és virágüzlet",
+    "slug": "viragkoto-es-viraguzlet",
+    "icon": "⭐",
+    "group": "egyeb",
+    "isActive": true,
+    "sortOrder": 61
+  },
+  {
+    "id": 1046,
+    "name": "Zenész és DJ",
+    "slug": "zenesz-es-dj",
+    "icon": "⭐",
+    "group": "egyeb",
+    "isActive": true,
+    "sortOrder": 62
   }
 ]

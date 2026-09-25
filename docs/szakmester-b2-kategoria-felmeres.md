@@ -1,6 +1,6 @@
 # B2 – Kategóriák: előzetes felmérés és egyeztetési alap
 
-Állapot: **javaslat, nem jóváhagyott kategórialista**. A kategóriák, ikonok, URL-ek és adminfunkciók nem változtak. A csoportokat és minden tényleges hozzáadást, átnevezést, összevonást vagy törlést a tulajdonossal tételesen egyeztetni kell.
+Állapot: **történeti felmérés**. A tulajdonos a három főcsoportot és a [152 elemű ABC-listát](szakmester-b2-kategoriak-abc-javaslat.md) jóváhagyta; a kategóriákat 2026. szeptember 25-én a weboldalon és a Loopia szerveren alkalmaztuk. Az alábbi számok a változtatás *előtti* állapotot írják le. Az egyedi SEO-leírások, URL-átirányítások és admin-élőszinkron külön rendezendő.
 
 ## Jelenlegi helyzet (2026. szeptember 25.)
 
@@ -31,4 +31,4 @@
 - Melyik **konkrét** kategória hiányzik, melyik jelenlegi elnevezés nem megfelelő, és mi legyen csak keresési szinonima?
 - A „főadmin” a külön központi adminpanelt jelenti, vagy a szakmester.hu-n belüli főadmin jogosultságot? Ki hagyhat jóvá és tehet közzé új kategóriát?
 
-Jóváhagyás előtt: nincs kategória-, ikon-, SEO-, URL-, adatbázis- vagy Loopia-módosítás.
+Az ABC-kategórialista elkészült és éles. Az egyedi ikonok, régi URL-ek átirányításai és további SEO/admin változtatások külön lépések.

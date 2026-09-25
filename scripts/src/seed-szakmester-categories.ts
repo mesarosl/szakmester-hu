@@ -1,113 +1,94 @@
-import { db } from "@workspace/db";
-import { szakmesterCategoriesTable } from "@workspace/db";
+import { readFileSync, writeFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { db, szakmesterCategoriesTable } from "@workspace/db";
 import { sql } from "drizzle-orm";
 
-const categories: { name: string; slug: string; icon: string; group: string; sortOrder: number }[] = [
-  // ── HÁZ + LAKÁS ──────────────────────────────────────────
-  { name: "Villanyszerelő",           slug: "villanyszerelo",    icon: "⚡",  group: "haz",  sortOrder: 1  },
-  { name: "Vízvezetékszerelő",        slug: "vizvezetekszerelo", icon: "🚿",  group: "haz",  sortOrder: 2  },
-  { name: "Gázszerelő-fűtésszerelő",  slug: "gazszerelo",        icon: "🔥",  group: "haz",  sortOrder: 3  },
-  { name: "Kőműves",                  slug: "komuves",           icon: "🧱",  group: "haz",  sortOrder: 4  },
-  { name: "Vakoló",                   slug: "vakolo",            icon: "🏚️", group: "haz",  sortOrder: 5  },
-  { name: "Gipszkartonozó",           slug: "gipszkartonos",     icon: "📐",  group: "haz",  sortOrder: 6  },
-  { name: "Festő-mázolő",             slug: "festo",             icon: "🖌️", group: "haz",  sortOrder: 7  },
-  { name: "Tapétázó",                 slug: "tapetazo",          icon: "🎭",  group: "haz",  sortOrder: 8  },
-  { name: "Burkoló-csempéző",         slug: "burkolo",           icon: "🪵",  group: "haz",  sortOrder: 9  },
-  { name: "Padlós-parkettás",         slug: "padlos",            icon: "🪨",  group: "haz",  sortOrder: 10 },
-  { name: "Ács-tetőfedő",             slug: "acs",               icon: "🪚",  group: "haz",  sortOrder: 11 },
-  { name: "Tetőfedő",                 slug: "tetofedo",          icon: "⛺",  group: "haz",  sortOrder: 12 },
-  { name: "Szigetelő",                slug: "szigetelo",         icon: "🏗️", group: "haz",  sortOrder: 13 },
-  { name: "Asztalos",                 slug: "asztalos",          icon: "🔨",  group: "haz",  sortOrder: 14 },
-  { name: "Lakatos",                  slug: "lakatos",           icon: "🔩",  group: "haz",  sortOrder: 15 },
-  { name: "Riasztó-kamera telepítő",  slug: "riaszto",           icon: "🔐",  group: "haz",  sortOrder: 16 },
-  { name: "Klíma-hőszivattyú",        slug: "klima",             icon: "❄️",  group: "haz",  sortOrder: 17 },
-  { name: "Napelem telepítő",         slug: "napelem",           icon: "☀️",  group: "haz",  sortOrder: 18 },
-  { name: "Medenceépítő-szerelő",     slug: "medence",           icon: "🏊",  group: "haz",  sortOrder: 19 },
-  { name: "Kútfúrás-vízóra",          slug: "kutfuras",          icon: "💧",  group: "haz",  sortOrder: 20 },
-  { name: "Beépített bútor készítő",  slug: "beepitebutor",      icon: "🛋️", group: "haz",  sortOrder: 21 },
-  { name: "Garázskapu-kerítés",       slug: "garazskapu",        icon: "🚪",  group: "haz",  sortOrder: 22 },
-  { name: "Ablakcsere-nyílászáró",    slug: "ablakcsere",        icon: "🪟",  group: "haz",  sortOrder: 23 },
-  { name: "Lomtalanítás-költöztetés", slug: "lomtalanitaas",     icon: "🚛",  group: "haz",  sortOrder: 24 },
-  { name: "Fa kivágás-favágó",        slug: "fakivagas",         icon: "🪓",  group: "haz",  sortOrder: 25 },
-  { name: "Tűzifa szállítás-eladás",  slug: "tuzifa",            icon: "🪵",  group: "haz",  sortOrder: 26 },
-  { name: "Takarítás-háztartás",      slug: "takaritas",         icon: "🧹",  group: "haz",  sortOrder: 27 },
-  { name: "Kertész-tájrendező",       slug: "kertesz",           icon: "🌿",  group: "haz",  sortOrder: 28 },
-  { name: "Belsőépítész",             slug: "belsoepitesz",      icon: "🏠",  group: "haz",  sortOrder: 29 },
-  { name: "Vízszigetelés",            slug: "vizszigete",        icon: "💦",  group: "haz",  sortOrder: 30 },
+type Group = "haz" | "auto" | "egyeb";
+type Category = { name: string; slug: string; icon: string; group: Group; sortOrder: number };
 
-  // ── AUTÓ + JÁRMŰ ─────────────────────────────────────────
-  { name: "Autószerelő",              slug: "autoszerelo",       icon: "🔧",  group: "auto", sortOrder: 40 },
-  { name: "Autófényező-karosszériás", slug: "autofenyezo",       icon: "🎨",  group: "auto", sortOrder: 41 },
-  { name: "Autókárpitos",             slug: "autokarpitos",      icon: "🚗",  group: "auto", sortOrder: 42 },
-  { name: "Gumiszerelő",              slug: "gumiszereolo",      icon: "🛞",  group: "auto", sortOrder: 43 },
-  { name: "Kézi autómosoda",          slug: "kezi-automoso",     icon: "🧽",  group: "auto", sortOrder: 44 },
-  { name: "Autóbontó",                slug: "autobonto",         icon: "🔩",  group: "auto", sortOrder: 45 },
-  { name: "Autóvillamossági",         slug: "autovillamossag",   icon: "🔌",  group: "auto", sortOrder: 46 },
-  { name: "Autóüveg csere",           slug: "autouveq",          icon: "🪟",  group: "auto", sortOrder: 47 },
-  { name: "Klímatöltés-autóklíma",   slug: "klimatoltes",       icon: "❄️",  group: "auto", sortOrder: 48 },
-  { name: "Futómű beállítás",         slug: "futomubeallit",     icon: "⚙️",  group: "auto", sortOrder: 49 },
-  { name: "Vontatás-autómentő",       slug: "vontato",           icon: "🚐",  group: "auto", sortOrder: 50 },
-  { name: "Diagnosztika",             slug: "diagnosztika",      icon: "🔍",  group: "auto", sortOrder: 51 },
-  { name: "Műszaki vizsga előkészítő",slug: "muszaki",           icon: "📋",  group: "auto", sortOrder: 52 },
-  { name: "Teherautó-szerelő",        slug: "teherszereleo",     icon: "🚚",  group: "auto", sortOrder: 53 },
+const catalogPath = fileURLToPath(new URL("../../artifacts/szakmester/public/data/category-catalog.json", import.meta.url));
+const exportPath = fileURLToPath(new URL("../../artifacts/szakmester/public/data/categories.json", import.meta.url));
+const catalog = JSON.parse(readFileSync(catalogPath, "utf8")) as Record<Group, string[]>;
+const oldExport = JSON.parse(readFileSync(exportPath, "utf8")) as { name: string; icon: string }[];
+const oldIcons = new Map(oldExport.map((item) => [item.name.toLocaleLowerCase("hu"), item.icon]));
 
-  // ── EGYÉB SZOLGÁLTATÁSOK ──────────────────────────────────
-  { name: "Fodrász",                  slug: "fodrasz",           icon: "✂️", group: "egyeb", sortOrder: 60 },
-  { name: "Körmös-manikűr",           slug: "kormos",            icon: "💅",  group: "egyeb", sortOrder: 61 },
-  { name: "Műszempilla",              slug: "muszempilla",       icon: "👁️", group: "egyeb", sortOrder: 62 },
-  { name: "Kozmetikus",               slug: "kozmetikus",        icon: "💄",  group: "egyeb", sortOrder: 63 },
-  { name: "Sminktetoválás",           slug: "sminktetovaalt",    icon: "🎨",  group: "egyeb", sortOrder: 64 },
-  { name: "Tetováló",                 slug: "tetovalo",          icon: "🖊️", group: "egyeb", sortOrder: 65 },
-  { name: "Masszőr",                  slug: "masszor",           icon: "💆",  group: "egyeb", sortOrder: 66 },
-  { name: "Személyi edző",            slug: "szem-edzo",         icon: "🏋️", group: "egyeb", sortOrder: 67 },
-  { name: "Jóga-pilates oktató",      slug: "yoga",              icon: "🧘",  group: "egyeb", sortOrder: 68 },
-  { name: "Kutyaszalon-állatgondozás",slug: "kutyaszalon",       icon: "🐕",  group: "egyeb", sortOrder: 69 },
-  { name: "Állatsétáltató-pet sitter",slug: "allatsitater",      icon: "🐾",  group: "egyeb", sortOrder: 70 },
-  { name: "Babysitter-gyermekőrzés",  slug: "babysitter",        icon: "👶",  group: "egyeb", sortOrder: 71 },
-  { name: "Idős gondozó",             slug: "idos-gondozo",      icon: "🤲",  group: "egyeb", sortOrder: 72 },
-  { name: "Virágüzlet-virágkötő",     slug: "viraguzlet",        icon: "💐",  group: "egyeb", sortOrder: 73 },
-  { name: "Szállítás-fuvarozás",      slug: "szallitas",         icon: "🚚",  group: "egyeb", sortOrder: 74 },
-  { name: "Szakács-catering",         slug: "szakacs",           icon: "👨‍🍳", group: "egyeb", sortOrder: 75 },
-  { name: "Rendezvényszervező",       slug: "rendezvenyszervez", icon: "🎪",  group: "egyeb", sortOrder: 76 },
-  { name: "Esküvőszervező",           slug: "eskuvoszervezo",    icon: "💍",  group: "egyeb", sortOrder: 77 },
-  { name: "Fotós-videós",             slug: "fotos-videos",      icon: "📷",  group: "egyeb", sortOrder: 78 },
-  { name: "Zenész-DJ",                slug: "zenész-dj",         icon: "🎵",  group: "egyeb", sortOrder: 79 },
-  { name: "Fordító-tolmács",          slug: "fordito",           icon: "🗣️", group: "egyeb", sortOrder: 80 },
-  { name: "Könyvelő-adótanácsadó",    slug: "konyvelo",          icon: "📊",  group: "egyeb", sortOrder: 81 },
-  { name: "Ügyvéd-jogi segítség",     slug: "ugyved",            icon: "⚖️",  group: "egyeb", sortOrder: 82 },
-  { name: "Informatikus-webfejlesztő",slug: "informatikus",      icon: "💻",  group: "egyeb", sortOrder: 83 },
-  { name: "Közösségi média kezelő",   slug: "koz-media",         icon: "📱",  group: "egyeb", sortOrder: 84 },
-  { name: "Hímző-varrónő",            slug: "varrono",           icon: "🧵",  group: "egyeb", sortOrder: 85 },
-  { name: "Nyelvtanár-különóra",      slug: "nyelvtanar",        icon: "📚",  group: "egyeb", sortOrder: 86 },
-  { name: "Pincér-felszolgáló",       slug: "pincer",            icon: "🍽️", group: "egyeb", sortOrder: 87 },
-  { name: "Kisüzlet-vállalkozás",     slug: "kisuzlet",          icon: "🏪",  group: "egyeb", sortOrder: 88 },
-  { name: "Egyéb szolgáltatás",       slug: "egyeb-svc",         icon: "📌",  group: "egyeb", sortOrder: 99 },
-];
+const slugify = (name: string) => name
+  .normalize("NFD")
+  .replace(/[\u0300-\u036f]/g, "")
+  .toLowerCase()
+  .replace(/[^a-z0-9]+/g, "-")
+  .replace(/^-|-$/g, "");
 
-async function seed() {
-  console.log(`🌱 Kategóriák seed-elése — ${categories.length} kategória...`);
+const groupIcons: Record<Group, string> = { haz: "🏠", auto: "🚗", egyeb: "⭐" };
+const groups: Group[] = ["haz", "auto", "egyeb"];
+const collator = new Intl.Collator("hu-HU", { sensitivity: "base" });
+const categories: Category[] = groups.flatMap((group) =>
+  catalog[group].map((name, index) => ({
+    name,
+    slug: slugify(name),
+    icon: oldIcons.get(name.toLocaleLowerCase("hu")) ?? groupIcons[group],
+    group,
+    sortOrder: index + 1,
+  }))
+);
 
-  for (const cat of categories) {
-    await db
-      .insert(szakmesterCategoriesTable)
-      .values({ ...cat, isActive: true })
-      .onConflictDoUpdate({
-        target: szakmesterCategoriesTable.slug,
-        set: {
-          name:      sql`excluded.name`,
-          icon:      sql`excluded.icon`,
-          group:     sql`excluded.group`,
-          sortOrder: sql`excluded.sort_order`,
-          isActive:  true,
-        },
-      });
+function validate() {
+  const slugs = categories.map((item) => item.slug);
+  if (new Set(slugs).size !== slugs.length || slugs.some((slug) => !slug)) {
+    throw new Error("Duplicate or empty category slug; no changes made");
   }
-
-  console.log(`✅ ${categories.length} kategória feltöltve/frissítve.`);
-  process.exit(0);
+  for (const group of groups) {
+    if (!Array.isArray(catalog[group]) || catalog[group].some((item) => !item.trim())) {
+      throw new Error(`Missing or empty entries for ${group}; no changes made`);
+    }
+    const outOfOrder = catalog[group].findIndex(
+      (item, index) => index > 0 && collator.compare(catalog[group][index - 1], item) > 0
+    );
+    if (outOfOrder >= 0) throw new Error(`${group} list is not in Hungarian ABC order; no changes made`);
+  }
 }
 
-seed().catch((e) => {
-  console.error("❌ Seed hiba:", e);
-  process.exit(1);
+async function seed() {
+  validate();
+  await db.transaction(async (tx) => {
+    // Keep old rows and their IDs for old references/SEO pages; hide only
+    // categories superseded by the approved list.
+    await tx.update(szakmesterCategoriesTable).set({ isActive: false });
+    for (const category of categories) {
+      await tx.insert(szakmesterCategoriesTable)
+        .values({ ...category, isActive: true })
+        .onConflictDoUpdate({
+          target: szakmesterCategoriesTable.slug,
+          set: {
+            name: sql`excluded.name`,
+            icon: sql`excluded.icon`,
+            group: sql`excluded."group"`,
+            sortOrder: sql`excluded.sort_order`,
+            isActive: true,
+          },
+        });
+    }
+  });
+  const rows = await db.select().from(szakmesterCategoriesTable);
+  const bySlug = new Map(rows.map((row) => [row.slug, row]));
+  const result = categories.map((category) => {
+    const row = bySlug.get(category.slug);
+    if (!row?.isActive) throw new Error(`Missing active category: ${category.slug}`);
+    return {
+      id: row.id,
+      name: row.name,
+      slug: row.slug,
+      icon: row.icon,
+      group: row.group,
+      isActive: row.isActive,
+      sortOrder: row.sortOrder,
+    };
+  });
+  writeFileSync(exportPath, JSON.stringify(result, null, 2) + "\n");
+  process.stdout.write(`Synced ${result.length} categories in three groups; old rows remain inactive.\n`);
+}
+
+seed().catch((error) => {
+  process.stderr.write(`Category sync failed: ${String(error)}\n`);
+  process.exitCode = 1;
 });

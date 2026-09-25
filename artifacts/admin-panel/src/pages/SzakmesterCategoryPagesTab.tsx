@@ -1,12 +1,12 @@
 import { useState, useEffect } from "react";
 import { szApi } from "../lib/szakmester-api";
-import type { SzCategoryPage } from "../lib/szakmester-api";
-import { CATEGORY_GROUPS } from "../lib/szakmester-categories";
+import type { SzCategory, SzCategoryPage } from "../lib/szakmester-api";
 
-// Build flat list of all known categories from client-side list
-const ALL_KNOWN_CATS = CATEGORY_GROUPS.flatMap((g) =>
-  g.items.map((i) => ({ slug: i.id, name: i.label, groupLabel: g.label }))
-);
+const CATEGORY_GROUPS: Record<string, string> = {
+  haz: "Ház & Lakás",
+  auto: "Autó & Jármű",
+  egyeb: "Egyéb szolgáltatások",
+};
 
 const EMPTY_FORM: Omit<SzCategoryPage, "id" | "updatedAt"> = {
   slug: "",
@@ -23,6 +23,7 @@ const EMPTY_FORM: Omit<SzCategoryPage, "id" | "updatedAt"> = {
 
 export default function SzakmesterCategoryPagesTab() {
   const [pages, setPages] = useState<SzCategoryPage[]>([]);
+  const [categories, setCategories] = useState<SzCategory[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [editing, setEditing] = useState<SzCategoryPage | null>(null);
@@ -34,9 +35,12 @@ export default function SzakmesterCategoryPagesTab() {
 
   const load = () => {
     setLoading(true);
-    szApi
-      .getCategoryPages()
-      .then(setPages)
+    setError(null);
+    Promise.all([szApi.getCategoryPages(), szApi.getCategories()])
+      .then(([categoryPages, liveCategories]) => {
+        setPages(categoryPages);
+        setCategories(liveCategories);
+      })
       .catch((e: unknown) => setError(e instanceof Error ? e.message : "Hiba"))
       .finally(() => setLoading(false));
   };
@@ -103,7 +107,20 @@ export default function SzakmesterCategoryPagesTab() {
   }
 
   const pageMap = new Map(pages.map((p) => [p.slug, p]));
-  const missingCats = ALL_KNOWN_CATS.filter((c) => !pageMap.has(c.slug));
+  const missingCats = categories
+    .filter((category) => !pageMap.has(category.slug))
+    .map((category) => ({
+      slug: category.slug,
+      name: category.name,
+      group: category.group,
+      groupLabel: CATEGORY_GROUPS[category.group] ?? CATEGORY_GROUPS.egyeb,
+    }))
+    .sort((a, b) => a.name.localeCompare(b.name, "hu"));
+  const groupedMissingCats = Object.entries(CATEGORY_GROUPS).map(([group, label]) => ({
+    group,
+    label,
+    items: missingCats.filter((category) => category.group === group),
+  }));
 
   const filteredPages = pages.filter(
     (p) =>
@@ -279,20 +296,27 @@ export default function SzakmesterCategoryPagesTab() {
       </div>
 
       {/* Missing categories */}
-      {missingCats.length > 0 && (
+      {!loading && !error && missingCats.length > 0 && (
         <div className="mb-6 bg-amber-50 border border-amber-200 rounded-2xl p-5">
           <h3 className="font-bold text-amber-800 text-sm mb-3">
             Még nincs leírás ({missingCats.length} db) — kattintson egyre a gyors hozzáadáshoz:
           </h3>
-          <div className="flex flex-wrap gap-2">
-            {missingCats.map((c) => (
-              <button
-                key={c.slug}
-                onClick={() => openCreate(c)}
-                className="px-3 py-1 bg-white border border-amber-300 text-amber-700 text-xs font-semibold rounded-full hover:bg-amber-100 transition-colors"
-              >
-                + {c.name}
-              </button>
+          <div className="space-y-4">
+            {groupedMissingCats.map(({ group, label, items }) => items.length > 0 && (
+              <div key={group}>
+                <h4 className="text-xs font-bold uppercase tracking-wide text-amber-700 mb-2">{label}</h4>
+                <div className="flex flex-wrap gap-2">
+                  {items.map((category) => (
+                    <button
+                      key={category.slug}
+                      onClick={() => openCreate(category)}
+                      className="px-3 py-1 bg-white border border-amber-300 text-amber-700 text-xs font-semibold rounded-full hover:bg-amber-100 transition-colors"
+                    >
+                      + {category.name}
+                    </button>
+                  ))}
+                </div>
+              </div>
             ))}
           </div>
         </div>

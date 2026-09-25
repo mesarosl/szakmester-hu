@@ -41,7 +41,7 @@ async function deploy() {
   await runStep("📦 1/4  Adatok exportálása DB-ből...", () => {
     execSync(
       "pnpm --filter @workspace/scripts run dump:data",
-      { stdio: "inherit", cwd: ROOT }
+      { stdio: "inherit", cwd: ROOT, env: { ...process.env, PRESERVE_LOOPIA_CATEGORIES: "1" } }
     );
   });
 

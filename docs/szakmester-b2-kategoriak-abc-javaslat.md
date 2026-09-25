@@ -1,6 +1,6 @@
 # B2 – Három főcsoport, ABC-rendű kategóriajavaslat
 
-**Állapot: egyeztetendő jegyzék, nem éles kategórialista.** A felhasználó döntése szerint pontosan három főcsoport marad: 🏠 Ház & Lakás, 🚗 Autó & Jármű és ⭐ Egyéb szolgáltatások. Az alábbiak a jelenlegi kódbeli és exportált listák összevezetéséből, a megjelölt példákból és külső szolgáltatói oldalak áttekintéséből készültek. Az írásmódok itt *javasolt megjelenített nevek*, nem jóváhagyott URL-slugok vagy adminmódosítások. Minden csoporton belül ABC-rend van.
+**Állapot: a felhasználó által jóváhagyott, 2026. szeptember 25-én a weboldalon, adatbázisban és Loopia szerveren alkalmazott kategórialista.** Pontosan három főcsoport marad: 🏠 Ház & Lakás, 🚗 Autó & Jármű és ⭐ Egyéb szolgáltatások. Az alábbiak a korábbi két lista összevezetéséből, a megjelölt példákból és külső oldalak áttekintéséből készültek. A 152 megjelenített név és a csoporton belüli ABC-rend éles; a régi azonosítók inaktív rekordként megmaradtak. Az egyedi SEO-leírások, régi URL-ek átirányításai és az admin élő, újrabuildelés nélküli szinkronja külön feladat.
 
 ## 🏠 Ház & Lakás – házhoz, lakáshoz, kerthez és ingatlanhoz kötődő szolgáltatások
 
@@ -163,7 +163,7 @@
 - Virágkötő és virágüzlet
 - Zenész és DJ
 
-## Áthelyezés, összevonás, megőrzés – egyeztetendő
+## Áthelyezések és régi alakok – megőrzendő hivatkozások
 
 - A jelenlegi export „Egyéb” csoportjában szereplő **Festő-mázoló, Gáz-fűtésszerelő, Klímaszerelő, Vízvezeték-szerelő, Lakberendező, Ingatlanközvetítő** házhoz/ingatlanhoz kötődik; a javaslatban a 🏠 csoportba kerültek. A **Festő-asztalos** két szakma összevonásának látszik; külön Festő-mázoló és Asztalos kategória javasolt, de a régi adatot nem szabad automatikusan szétosztani.
 - A régi **Ács-tetőfedő**, **Ablakcsere/Nyílászáró csere**, **Gumiszerelő** több írásmódja, **Medenceépítő/Medenceépítő-szerelő**, **Napelem szerelő/Napelem telepítő**, **Riasztó-kamera telepítő/Riasztó-kamerarendszer**, **Autóüveg csere**, **Autóvillamossági**, **Babysitter/Bébiszitter**, **Rendezvényszervező** és **Zenész-DJ/DJ-zenész** nem jelenhet meg kétszer ugyanabban a választóban. A pontos összevonást és a régi slugok átirányítását külön kell jóváhagyni.
@@ -179,4 +179,4 @@
 - [Sírgondozás Budapest](https://sirgondozas-budapest.hu/): a sírgondozás külön szolgáltatás; ezt a kategóriát a felhasználó is kérte.
 - A Google-keresések eredményoldalain látott kifejezések **nem keresési volumenadatok**. A kategóriák végleges nevét, egyedi ikonját, keresési szinonimáit, adminban kezelhető metaadatait és URL-alakját csak közös áttekintés után rögzítjük.
 
-**Következő lépés:** a tulajdonos tételesen véleményezi a három listát, különösen az új és összevont neveket. Csak az elfogadott listát szabad később összekötni az adminnal/főadminnal és a nyilvános oldallal.
+**Következő lépés:** a korábbi kategória-URL-ek és a régi profiladatok kompatibilitását, valamint az egyedi SEO-szövegeket és a PHP-admin/public weboldal közötti élő szerkesztési folyamatot külön kell rendezni. A szerveren az admin kiválasztói és a kategóriaadat már ezt a listát használják; későbbi teljes FTP deploy a Loopia-admin kategóriafájlját megtartja, ha az elérhető, és hiba esetén leáll.

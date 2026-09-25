@@ -24,8 +24,7 @@
 
 ## B2 – Kategóriák, ikonok, linkek és meta kulcsszavak
 
-- **Munkasorrend:** először a kategóriák tételes rendezése és jóváhagyása; ennek során következik az adminisztrációs oldal és a főadmin összekapcsolásának pontosítása. A jelenlegi eltérésekről, külső összevetésről és javasolt döntésekről külön [B2 felmérés](szakmester-b2-kategoria-felmeres.md) készült. Ez még nem jogosít fel éles módosításra.
-- **A három főcsoport jóváhagyva mint rendezési keret:** 🏠 házhoz kötődő, 🚗 autóhoz kötődő és ⭐ minden más szolgáltatás; az alkategóriák mindhárom csoportban ABC-rendben legyenek. A más oldalakon végzett kutatás és a meglévő listák alapján készült [tételes ABC-javaslat](szakmester-b2-kategoriak-abc-javaslat.md) még nem jóváhagyott éles kategórialista.
+- **Kategóriarendezés elkészült (2026. szeptember 25.):** a három főcsoport és az alkategóriák ABC-rendje a weboldalon, az adatbázisban és a Loopia szerveren él. A régi állapotot a [B2 felmérés](szakmester-b2-kategoria-felmeres.md), a jóváhagyott névsort a [tételes ABC-lista](szakmester-b2-kategoriak-abc-javaslat.md) tartalmazza. A régi rekordok nem törlődtek, csak inaktívak.
 - Következő átbeszélendő feladat: a szakmester.hu kategóriáinak és kategóriaikonjainak beállítása.
 - Pontosan rögzíteni kell, hogy a kategóriák hol és milyen formában jelenjenek meg a weboldal linkjeiben.
 - Át kell beszélni, hogyan lehessen az adminisztrációs felületen pótolni és közzétenni a hiányzó kategóriákat, valamint beállítani a hozzájuk tartozó ikonokat.
@@ -36,7 +35,7 @@
 - **Munkakereső linkje:** jelezze a munkakereső oldalt, a releváns kategóriát, a regisztráló nevét, életkorát, korábbi munkaköreit/szakmai területeit és azokat az országokat vagy helyeket, ahol munkát szeretne vállalni. A felhasználói példa személyes adatok nélküli szerkezete: `/munkakereso-munkat-keresek/turizmus/{korabbi-munkakor}-{nev}-{eletkor}-{szakteruletek}-{celorszagok}`. A korábbi tapasztalatot és a keresett munkakategóriát külön adatként kell értelmezni.
 - **Adatforrás és nyelv:** a mester, a cég, illetve a munkakereső a saját regisztrációs lapján adja meg a nevét, címét/helyét, kategóriáit, tapasztalatát és munkavégzési célhelyeit; a saját link ezekből generálódik minden regisztrációnál. A magyar weboldalon magyar, a más nyelvű oldalakon az adott nyelvnek megfelelő leíró URL-részek legyenek. A név és cím írásmódjának nyelve, valamint a több országhoz vagy kategóriához tartozó linkek viszonya még pontosítandó.
 - **Megvalósítás előtti tisztázás:** az URL-részek sorrendje/elválasztása, a hiányzó adatok kezelése, több kategória vagy változó életkor miatti linkváltás, valamint a régi linkek megőrzése/átirányítása. A teljes név, pontos cím és életkor nyilvános URL-be írását külön egyeztetni kell, mert a linket keresők és más szolgáltatások is eltárolhatják. A link regisztrációkori előállítása nem jelent automatikus nyilvános közzétételt.
-- **Állapot:** csak jegyzet; a kategórialistát, ikonokat, linkeket, metaadatokat és az adminfelületet most nem módosítjuk. A pontos szabályokat és kategóriákat később részletesen egyeztetjük, majd külön jóváhagyás után valósítjuk meg.
+- **Állapot:** a 152 elemű kategórialista éles; az egyedi ikonok, URL-szabályok, átirányítások, metaadatok és az adminból újrabuildelés nélkül publikáló kapcsolat további egyeztetést igényel.
 
 ## Következő lépés
 

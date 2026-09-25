@@ -83,7 +83,7 @@ export function KategoriaLeiras() {
           </div>
           <h1 className="text-2xl font-black text-[#0f1f4a] mb-3">{catItem?.label ?? slug}</h1>
           <p className="text-gray-500 mb-6">Ennek a kategóriának még nincs részletes leírása, de hamarosan elkészítjük.</p>
-          <Link href="/szakmesterek">
+          <Link href={`/szakmesterek?category=${encodeURIComponent(catItem?.label ?? slug)}`}>
             <button className="bg-[#f97316] hover:bg-[#ea6c0a] text-white font-bold px-6 py-3 rounded-xl transition-colors">
               Keresés {catItem?.label ?? slug} szakemberekre
             </button>

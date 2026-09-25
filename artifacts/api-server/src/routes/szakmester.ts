@@ -121,6 +121,7 @@ router.get("/categories", async (_req, res) => {
   const categories = await db
     .select()
     .from(szakmesterCategoriesTable)
+    .where(eq(szakmesterCategoriesTable.isActive, true))
     .orderBy(szakmesterCategoriesTable.name);
   res.json(categories);
 });
