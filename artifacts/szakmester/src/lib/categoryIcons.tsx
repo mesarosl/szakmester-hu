@@ -12,7 +12,7 @@ import {
   Palette, Star, MoreHorizontal, Triangle, Drill, Grid3x3, Recycle as RecycleIcon,
   Paintbrush2, CircleDot, HardHat, PaintRoller,
 } from "lucide-react";
-import { ALL_CATEGORIES } from "@/lib/categories";
+import { categorySlug } from "@/lib/categories";
 
 export type LucideIcon = ElementType;
 
@@ -116,7 +116,7 @@ const ICON_MAP: Record<string, ElementType> = {
 const FALLBACK = Wrench;
 
 function idFromLabel(label: string): string | undefined {
-  return ALL_CATEGORIES.find((c) => c.label === label)?.id;
+  return categorySlug(label);
 }
 
 export interface CategoryIconProps {

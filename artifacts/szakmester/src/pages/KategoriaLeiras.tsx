@@ -3,7 +3,7 @@ import { Link, useParams } from "wouter";
 import { useSeo } from "@/hooks/useSeo";
 import { ArrowLeft, CheckCircle, Tag, Wrench, Search } from "lucide-react";
 import { CategoryIcon } from "@/lib/categoryIcons";
-import { CATEGORY_GROUPS } from "@/lib/categories";
+import { useCategoryGroups } from "@/lib/categories-live";
 
 interface CategoryPage {
   id: number;
@@ -23,6 +23,7 @@ interface CategoryPage {
 export function KategoriaLeiras() {
   const params = useParams<{ slug: string }>();
   const slug = params.slug ?? "";
+  const { groups: CATEGORY_GROUPS, loading: categoriesLoading, error: categoriesError } = useCategoryGroups();
 
   const [page, setPage] = useState<CategoryPage | null>(null);
   const [loading, setLoading] = useState(true);
@@ -72,9 +73,13 @@ export function KategoriaLeiras() {
         </div>
       </div>
 
-      {loading ? (
+      {loading || categoriesLoading ? (
         <div className="flex items-center justify-center py-32">
           <div className="w-10 h-10 rounded-full border-4 border-[#0f1f4a] border-t-transparent animate-spin" />
+        </div>
+      ) : categoriesError ? (
+        <div className="max-w-2xl mx-auto px-4 py-20 text-center text-red-700" role="alert">
+          {categoriesError}
         </div>
       ) : notFound || !page ? (
         <div className="max-w-2xl mx-auto px-4 py-24 text-center">

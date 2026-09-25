@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "wouter";
 import { useSeo } from "@/hooks/useSeo";
 import { User, Building2, Phone, Mail, MapPin, Lock, ChevronRight, Check, CreditCard, FileText, ChevronDown, Star, Eye, Clock } from "lucide-react";
-import { MESTER_CATEGORY_GROUPS as CATEGORIES } from "@/lib/categories";
+import { useCategoryGroups } from "@/lib/categories-live";
 import { searchSettlements } from "@/lib/hu-settlements";
 
 const COUNTIES = [
@@ -243,6 +243,8 @@ function HogyMukodik() {
 export function MesterRegisztracio() {
   useSeo({ title: "Mester regisztráció | SZAKMESTER.hu", description: "Regisztrálj mesterként a szakmester.hu oldalon és kerülj be az adatbázisba." });
 
+  const { groups: categoryGroups, loading: categoriesLoading, error: categoriesError } = useCategoryGroups();
+  const categories = categoryGroups.flatMap((group) => group.items);
   const [, navigate] = useLocation();
   const [step, setStep] = useState<Step>(1);
   const [loading, setLoading] = useState(false);
@@ -281,7 +283,10 @@ export function MesterRegisztracio() {
   }
 
   function validateStep2(): string | null {
-    if (!s2.categorySlug) return "Válassz egy szakmát";
+    if (categoriesLoading) return "A szakmakategóriák betöltése folyamatban van. Próbáld újra később.";
+    if (categoriesError) return `A szakmakategóriák nem tölthetők be: ${categoriesError}`;
+    if (!categories.length) return "Jelenleg nem érhetők el szakmakategóriák.";
+    if (!s2.categorySlug || !categories.some((category) => category.id === s2.categorySlug)) return "Válassz egy elérhető szakmát";
     if (!s2.tiktok && !s2.instagram && !s2.facebook && !s2.youtube) return "Legalább egy közösségi média profil kötelező (TikTok / Instagram / Facebook / YouTube)";
     return null;
   }
@@ -327,14 +332,7 @@ export function MesterRegisztracio() {
   /* ── SUCCESS ── */
   if (success) {
     const displayName = s2.displayName || `${s1.firstName} ${s1.lastName}`;
-    const categoryLabel = (() => {
-      for (const g of CATEGORIES) {
-        for (const item of g.items) {
-          if (item.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-") === s2.categorySlug) return item;
-        }
-      }
-      return s2.categorySlug;
-    })();
+    const categoryLabel = categories.find((category) => category.id === s2.categorySlug)?.label ?? s2.categorySlug;
 
     return (
       <div className="min-h-screen bg-[#0f1f4a] flex items-center justify-center px-4 py-16">
@@ -427,7 +425,15 @@ export function MesterRegisztracio() {
           )}
 
           {step === 1 && <Step1Form data={s1} onChange={setS1} />}
-          {step === 2 && <Step2Form data={s2} onChange={setS2} />}
+          {step === 2 && (
+            <Step2Form
+              data={s2}
+              onChange={setS2}
+              groups={categoryGroups}
+              categoriesLoading={categoriesLoading}
+              categoriesError={categoriesError}
+            />
+          )}
 
           <div className="flex gap-3 mt-8">
             {step === 2 && (
@@ -545,7 +551,19 @@ function Step1Form({ data, onChange }: { data: Step1Data; onChange: (d: Step1Dat
   );
 }
 
-function Step2Form({ data, onChange }: { data: Step2Data; onChange: (d: Step2Data) => void }) {
+function Step2Form({
+  data,
+  onChange,
+  groups,
+  categoriesLoading,
+  categoriesError,
+}: {
+  data: Step2Data;
+  onChange: (d: Step2Data) => void;
+  groups: ReturnType<typeof useCategoryGroups>["groups"];
+  categoriesLoading: boolean;
+  categoriesError: string | null;
+}) {
   function set(k: keyof Step2Data, v: string) { onChange({ ...data, [k]: v }); }
 
   return (
@@ -562,19 +580,27 @@ function Step2Form({ data, onChange }: { data: Step2Data; onChange: (d: Step2Dat
         <Field label="Megjelenítési név (ha eltér a cégnévtől)"><TextInput value={data.displayName} onChange={(v) => set("displayName", v)} placeholder="Kovács Gábor Villanyszerelő" /></Field>
         <div>
           <Field label="Szakma / Kategória *">
-            <select value={data.categorySlug} onChange={(e) => set("categorySlug", e.target.value)} className="w-full rounded-xl border-2 border-gray-200 focus:border-[#f97316] px-4 py-3 text-sm outline-none transition-colors">
+            <select
+              value={data.categorySlug}
+              onChange={(e) => set("categorySlug", e.target.value)}
+              disabled={categoriesLoading || !!categoriesError || groups.length === 0}
+              className="w-full rounded-xl border-2 border-gray-200 focus:border-[#f97316] px-4 py-3 text-sm outline-none transition-colors disabled:bg-gray-100 disabled:text-gray-500"
+            >
               <option value="">Válassz kategóriát...</option>
-              {CATEGORIES.map((g) => (
-                <optgroup key={g.group} label={g.group}>
-                  {g.items.map((item) => (
-                    <option key={item} value={item.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-")}>
-                      {item}
+              {groups.map((group) => (
+                <optgroup key={group.id} label={`${group.emoji} ${group.label}`}>
+                  {group.items.map((item) => (
+                    <option key={item.id} value={item.id}>
+                      {item.emoji} {item.label}
                     </option>
                   ))}
                 </optgroup>
               ))}
             </select>
           </Field>
+          {categoriesLoading && <p role="status" className="mt-1 text-xs text-gray-500">Szakmakategóriák betöltése...</p>}
+          {categoriesError && <p role="alert" className="mt-1 text-xs text-red-600">Nem sikerült betölteni a szakmakategóriákat: {categoriesError}</p>}
+          {!categoriesLoading && !categoriesError && groups.length === 0 && <p role="status" className="mt-1 text-xs text-gray-500">Jelenleg nincs elérhető szakmakategória.</p>}
           <div className="mt-2 p-3 bg-orange-50 border border-orange-100 rounded-xl">
             <p className="text-xs text-orange-700 font-semibold mb-1.5">🔍 Nem találod a szakmádat? Javasold nekünk!</p>
             <input

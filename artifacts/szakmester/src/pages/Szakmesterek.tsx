@@ -1,13 +1,13 @@
 import { useState, useRef, useEffect } from "react";
 import { useSeo } from "@/hooks/useSeo";
 import { SzakmesterBenefits } from "@/components/szakmester/SzakmesterBenefits";
-import { useListMasters, useListCategories } from "@workspace/api-client-react";
+import { useListMasters } from "@workspace/api-client-react";
 import { MasterCard, MasterDetail } from "@/components/shared/MasterCard";
 import type { Master } from "@workspace/api-client-react";
 import { AdBanner } from "@/components/home/AdBanner";
 import { Search, MapPin, UserCheck, Star, ChevronDown, X, ExternalLink } from "lucide-react";
 import { Link } from "wouter";
-import { SZAKMESTER_CATEGORY_GROUPS } from "@/lib/categories";
+import { useCategoryGroups } from "@/lib/categories-live";
 import { searchSettlements } from "@/lib/hu-settlements";
 
 /* ── Sidebar rotating ad panel ───────────────────────────────── */
@@ -138,9 +138,6 @@ function MobileStickyAd() {
 }
 
 
-/* ── Category groups ─────────────────────────────────── */
-const CATEGORY_GROUPS = SZAKMESTER_CATEGORY_GROUPS;
-
 /* ── Location search dropdown ────────────────────────── */
 function LocationPicker({ value, onChange }: {
   value: string;
@@ -210,81 +207,103 @@ function LocationPicker({ value, onChange }: {
 }
 
 /* ── Category group selector ─────────────────────────── */
-function CategorySelector({ selectedGroup, selectedCategory, onGroupChange, onCategoryChange }: {
+function CategorySelector({ groups, loading, error, selectedGroup, selectedCategory, onGroupChange, onCategoryChange }: {
+  groups: {
+    id: string;
+    label: string;
+    emoji: string;
+    color: string;
+    bg: string;
+    categories: { slug: string; name: string; emoji: string }[];
+  }[];
+  loading: boolean;
+  error: string | null;
   selectedGroup: string | null;
   selectedCategory: string | null;
   onGroupChange: (g: string | null) => void;
   onCategoryChange: (c: string | null) => void;
 }) {
-  const activeGroup = CATEGORY_GROUPS.find((g) => g.id === selectedGroup);
+  const activeGroup = groups.find((g) => g.id === selectedGroup);
 
   return (
     <div className="flex flex-col gap-3">
-      {/* Group buttons */}
-      <div className="flex gap-2 flex-wrap">
-        {CATEGORY_GROUPS.map((g) => (
-          <button
-            key={g.id}
-            onClick={() => {
-              if (selectedGroup === g.id) {
-                onGroupChange(null);
-                onCategoryChange(null);
-              } else {
-                onGroupChange(g.id);
-                onCategoryChange(null);
-              }
-            }}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl font-bold text-sm transition-all border-2"
-            style={
-              selectedGroup === g.id
-                ? { background: g.color, color: "white", borderColor: g.color }
-                : { background: g.bg, color: g.color, borderColor: g.color + "50" }
-            }
-          >
-            <span className="text-lg">{g.emoji}</span>
-            {g.label}
-            <ChevronDown
-              className="w-3.5 h-3.5 transition-transform"
-              style={{ transform: selectedGroup === g.id ? "rotate(180deg)" : "rotate(0deg)" }}
-            />
-          </button>
-        ))}
-        {(selectedGroup || selectedCategory) && (
-          <button
-            onClick={() => { onGroupChange(null); onCategoryChange(null); }}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-gray-500 border border-gray-200 hover:bg-gray-50 transition-all"
-          >
-            <X className="w-3 h-3" /> Törlés
-          </button>
-        )}
-      </div>
-
-      {/* Sub-categories */}
-      {activeGroup && (
-        <div
-          className="rounded-2xl border-2 p-4"
-          style={{ borderColor: activeGroup.color + "30", background: activeGroup.bg }}
-        >
-          <p className="text-xs font-black uppercase tracking-widest mb-3" style={{ color: activeGroup.color }}>
-            {activeGroup.emoji} {activeGroup.label} — válasszon kategóriát
-          </p>
-          <div className="flex flex-wrap gap-2">
-            {activeGroup.categories.map((cat) => (
+      {loading ? (
+        <p className="rounded-xl border border-blue-100 bg-blue-50 px-4 py-3 text-sm font-semibold text-[#1e3a8a]" role="status">
+          Kategóriák betöltése…
+        </p>
+      ) : error ? (
+        <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700" role="alert">
+          A kategóriák betöltése sikertelen: {error}
+        </p>
+      ) : (
+        <>
+          {/* Group buttons */}
+          <div className="flex gap-2 flex-wrap">
+            {groups.map((g) => (
               <button
-                key={cat.slug}
-                onClick={() => onCategoryChange(selectedCategory === cat.slug ? null : cat.slug)}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm font-bold transition-all border"
+                key={g.id}
+                onClick={() => {
+                  if (selectedGroup === g.id) {
+                    onGroupChange(null);
+                    onCategoryChange(null);
+                  } else {
+                    onGroupChange(g.id);
+                    onCategoryChange(null);
+                  }
+                }}
+                className="flex items-center gap-2 px-4 py-2 rounded-xl font-bold text-sm transition-all border-2"
                 style={
-                  selectedCategory === cat.slug
-                    ? { background: activeGroup.color, color: "white", borderColor: activeGroup.color }
-                    : { background: "white", color: activeGroup.color, borderColor: activeGroup.color + "40" }
+                  selectedGroup === g.id
+                    ? { background: g.color, color: "white", borderColor: g.color }
+                    : { background: g.bg, color: g.color, borderColor: g.color + "50" }
                 }
               >
-                <span>{cat.emoji}</span> {cat.name}
+                <span className="text-lg">{g.emoji}</span>
+                {g.label}
+                <ChevronDown
+                  className="w-3.5 h-3.5 transition-transform"
+                  style={{ transform: selectedGroup === g.id ? "rotate(180deg)" : "rotate(0deg)" }}
+                />
               </button>
             ))}
+            {(selectedGroup || selectedCategory) && (
+              <button
+                onClick={() => { onGroupChange(null); onCategoryChange(null); }}
+                className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-gray-500 border border-gray-200 hover:bg-gray-50 transition-all"
+              >
+                <X className="w-3 h-3" /> Törlés
+              </button>
+            )}
           </div>
-        </div>
+
+          {/* Sub-categories */}
+          {activeGroup && (
+            <div
+              className="rounded-2xl border-2 p-4"
+              style={{ borderColor: activeGroup.color + "30", background: activeGroup.bg }}
+            >
+              <p className="text-xs font-black uppercase tracking-widest mb-3" style={{ color: activeGroup.color }}>
+                {activeGroup.emoji} {activeGroup.label} — válasszon kategóriát
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {activeGroup.categories.map((cat) => (
+                  <button
+                    key={cat.slug}
+                    onClick={() => onCategoryChange(selectedCategory === cat.slug ? null : cat.slug)}
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm font-bold transition-all border"
+                    style={
+                      selectedCategory === cat.slug
+                        ? { background: activeGroup.color, color: "white", borderColor: activeGroup.color }
+                        : { background: "white", color: activeGroup.color, borderColor: activeGroup.color + "40" }
+                    }
+                  >
+                    <span>{cat.emoji}</span> {cat.name}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+        </>
       )}
     </div>
   );
@@ -292,6 +311,15 @@ function CategorySelector({ selectedGroup, selectedCategory, onGroupChange, onCa
 
 /* ── Main page ───────────────────────────────────────── */
 export function Szakmesterek() {
+  const { groups: liveGroups, loading: categoriesLoading, error: categoriesError } = useCategoryGroups();
+  const categoryGroups = liveGroups.map((group) => ({
+    ...group,
+    categories: group.items.map((item) => ({
+      slug: item.id,
+      name: item.label,
+      emoji: item.emoji,
+    })),
+  }));
   const [search, setSearch] = useState("");
   const [city, setCity] = useState("");
   const [selectedGroup, setSelectedGroup] = useState<string | null>(null);
@@ -299,7 +327,7 @@ export function Szakmesterek() {
   const [selectedMaster, setSelectedMaster] = useState<Master | null>(null);
 
   /* ── Dinamikus SEO — szűrő alapján ── */
-  const activeGroupData = CATEGORY_GROUPS.find((g) => g.id === selectedGroup);
+  const activeGroupData = categoryGroups.find((g) => g.id === selectedGroup);
   const activeCategoryData = activeGroupData?.categories.find((c) => c.slug === selectedCategory);
   const activeCategoryLabel = activeCategoryData?.name ?? selectedCategory ?? null;
 
@@ -433,6 +461,9 @@ export function Szakmesterek() {
 
             {/* Category selector */}
             <CategorySelector
+              groups={categoryGroups}
+              loading={categoriesLoading}
+              error={categoriesError}
               selectedGroup={selectedGroup}
               selectedCategory={selectedCategory}
               onGroupChange={setSelectedGroup}

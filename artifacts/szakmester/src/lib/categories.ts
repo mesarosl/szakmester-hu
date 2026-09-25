@@ -1,5 +1,4 @@
-/* ─── Szakmester.hu – Teljes kategória lista (forrás az igazság) ─── */
-import categoryCatalog from "../../public/data/category-catalog.json";
+/* ─── Szakmester.hu – megjelenítési stílusok és élő kategóriakonverzió ─── */
 
 export interface CatItem {
   id: string;
@@ -193,54 +192,31 @@ const groupStyles = [
   { id: "egyeb", label: "Egyéb szolgáltatások", emoji: "⭐", color: "#15803d", bg: "#f0fdf4" },
 ] as const;
 
-export const CATEGORY_GROUPS: CatGroup[] = groupStyles.map((group) => ({
-  ...group,
-  items: categoryCatalog[group.id].map((label) => ({
-    id: categorySlug(label),
-    label,
-    emoji: legacyIconByName.get(label.toLocaleLowerCase("hu"))
-      ?? iconRules.find(([pattern]) => pattern.test(label))?.[1]
-      ?? group.emoji,
-    color: group.color,
-    bg: group.bg,
-  })),
-}));
+export interface LiveCategoryRecord {
+  id: number;
+  name: string;
+  slug: string;
+  icon: string;
+  group: "haz" | "auto" | "egyeb";
+  isActive: boolean;
+  sortOrder: number;
+}
 
-/* ─── Derived helpers ─── */
-
-/** Flat list of all categories */
-export const ALL_CATEGORIES: CatItem[] = CATEGORY_GROUPS.flatMap((g) => g.items);
-
-/** For HungaryMap / trade icon grids */
-export const HAZ_TRADES  = CATEGORY_GROUPS[0].items;
-export const AUTO_TRADES = CATEGORY_GROUPS[1].items;
-export const EGYEB_TRADES = CATEGORY_GROUPS[2].items;
-
-/** For MesterRegisztracio (group → string[] items) */
-export const MESTER_CATEGORY_GROUPS = CATEGORY_GROUPS.map((g) => ({
-  group: `${g.emoji} ${g.label}`,
-  items: g.items.map((c) => c.label),
-}));
-
-/** For MunkakersoRegisztracio (flat id/emoji/label list) */
-export const MUNKAS_CATEGORIES = ALL_CATEGORIES.map((c) => ({
-  id: c.id,
-  emoji: c.emoji,
-  label: c.label,
-}));
-
-/** For Szakmesterek page (groups with slug/name/emoji) */
-export const SZAKMESTER_CATEGORY_GROUPS = CATEGORY_GROUPS.map((g) => ({
-  id: g.id,
-  label: g.label,
-  emoji: g.emoji,
-  color: g.color,
-  bg: g.bg,
-  categories: g.items.map((c) => ({ slug: c.id, name: c.label, emoji: c.emoji })),
-}));
-
-/** For MunkatKeresok (specialty strings + emoji map) */
-export const MUNKAKERESO_SPECIALTIES = ALL_CATEGORIES.map((c) => c.label);
-export const MUNKAKERESO_EMOJI_MAP: Record<string, string> = Object.fromEntries(
-  ALL_CATEGORIES.map((c) => [c.label, c.emoji])
-);
+export function buildLiveCategoryGroups(records: LiveCategoryRecord[]): CatGroup[] {
+  const collator = new Intl.Collator("hu-HU", { sensitivity: "base" });
+  return groupStyles.map((group) => ({
+    ...group,
+    items: records
+      .filter((record) => record.isActive && record.group === group.id)
+      .sort((a, b) => collator.compare(a.name, b.name))
+      .map((record) => ({
+        id: record.slug,
+        label: record.name,
+        emoji: record.icon || legacyIconByName.get(record.name.toLocaleLowerCase("hu"))
+          || iconRules.find(([pattern]) => pattern.test(record.name))?.[1]
+          || group.emoji,
+        color: group.color,
+        bg: group.bg,
+      })),
+  }));
+}

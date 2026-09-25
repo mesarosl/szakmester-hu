@@ -1,6 +1,6 @@
 # B2 – Három főcsoport, ABC-rendű kategóriajavaslat
 
-**Állapot: a felhasználó által jóváhagyott, 2026. szeptember 25-én a weboldalon, adatbázisban és Loopia szerveren alkalmazott kategórialista.** Pontosan három főcsoport marad: 🏠 Ház & Lakás, 🚗 Autó & Jármű és ⭐ Egyéb szolgáltatások. Az alábbiak a korábbi két lista összevezetéséből, a megjelölt példákból és külső oldalak áttekintéséből készültek. A 152 megjelenített név és a csoporton belüli ABC-rend éles; a régi azonosítók inaktív rekordként megmaradtak. Az egyedi SEO-leírások, régi URL-ek átirányításai és az admin élő, újrabuildelés nélküli szinkronja külön feladat.
+**Állapot: a felhasználó által jóváhagyott, 2026. szeptember 25-én a weboldalon, adatbázisban és Loopia szerveren alkalmazott kiinduló kategórialista.** Pontosan három főcsoport marad: 🏠 Ház & Lakás, 🚗 Autó & Jármű és ⭐ Egyéb szolgáltatások. Az alábbiak a korábbi két lista összevezetéséből, a megjelölt példákból és külső oldalak áttekintéséből készültek. A 152 név a jóváhagyott kiinduló állapot; a Loopia-admin későbbi módosításai határozzák meg az aktuális nyilvános listát. A régi adatbázis-azonosítók inaktív rekordként megmaradtak. Az egyedi SEO-leírások és régi URL-ek átirányításai külön feladat.
 
 ## 🏠 Ház & Lakás – házhoz, lakáshoz, kerthez és ingatlanhoz kötődő szolgáltatások
 
@@ -179,4 +179,4 @@
 - [Sírgondozás Budapest](https://sirgondozas-budapest.hu/): a sírgondozás külön szolgáltatás; ezt a kategóriát a felhasználó is kérte.
 - A Google-keresések eredményoldalain látott kifejezések **nem keresési volumenadatok**. A kategóriák végleges nevét, egyedi ikonját, keresési szinonimáit, adminban kezelhető metaadatait és URL-alakját csak közös áttekintés után rögzítjük.
 
-**Következő lépés:** a korábbi kategória-URL-ek és a régi profiladatok kompatibilitását, valamint az egyedi SEO-szövegeket és a PHP-admin/public weboldal közötti élő szerkesztési folyamatot külön kell rendezni. A szerveren az admin kiválasztói és a kategóriaadat már ezt a listát használják; későbbi teljes FTP deploy a Loopia-admin kategóriafájlját megtartja, ha az elérhető, és hiba esetén leáll.
+**Következő lépés:** a korábbi kategória-URL-ek és a régi profiladatok kompatibilitását, valamint az egyedi SEO-szövegeket külön kell rendezni. A szerveren az admin kiválasztói és a kategóriaadat már ezt a listát használják; az adminban módosított aktív kategóriák a nyilvános oldalon új feltöltés nélkül, legkésőbb 30 másodperc múlva vagy az ablak újrafókuszálásakor frissülnek. Későbbi teljes FTP deploy a Loopia-admin kategóriafájlját megtartja, ha az elérhető, és hiba esetén leáll.

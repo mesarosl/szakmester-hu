@@ -621,15 +621,22 @@ if ($tab === 'categories') {
             'id'        => $id2 ?? nextId($cats),
             'name'      => trim($_POST['name'] ?? ''),
             'slug'      => $slug,
-            'icon'      => trim($_POST['icon'] ?? '🛠️'),
+            'icon'      => trim($_POST['icon'] ?? '') ?: '🛠️',
             'group'     => trim($_POST['group'] ?? 'haz'),
             'sortOrder' => (int)($_POST['sortOrder'] ?? 0),
             'isActive'  => isset($_POST['isActive']),
         ];
-        if ($id2) { foreach ($cats as &$c) { if ($c['id'] === $id2) { $c = $item; break; } } }
-        else { $cats[] = $item; }
-        writeJson(CATEGORIES_DATA_FILE, $cats);
-        $msg = $id2 ? 'Kategória mentve.' : 'Új kategória hozzáadva.'; $action = '';
+        $duplicate = array_filter($cats, fn($c) => ($c['slug'] ?? '') === $slug && (int)($c['id'] ?? 0) !== $id2);
+        if ($item['name'] === '' || $slug === '' || !in_array($item['group'], ['haz', 'auto', 'egyeb'], true) || $duplicate) {
+            $msgType = 'error';
+            $msg = 'A név, az egyedi URL-azonosító és a három csoport egyike kötelező. A kategória nem lett mentve.';
+        } else {
+            if ($id2) { foreach ($cats as &$c) { if ($c['id'] === $id2) { $c = $item; break; } } }
+            else { $cats[] = $item; }
+            writeJson(CATEGORIES_DATA_FILE, $cats);
+            $msg = $id2 ? 'Kategória mentve. A nyilvános oldalon rövidesen megjelenik.' : 'Új kategória hozzáadva. A nyilvános oldalon rövidesen megjelenik.';
+        }
+        $action = '';
     }
     if ($action === 'delete' && isset($_GET['id']) && isAdmin()) {
         $did = (int)$_GET['id'];
@@ -2762,12 +2769,12 @@ $refLabels = ['direct'=>'Közvetlen','search'=>'Keresőből','social'=>'Közöss
 elseif ($tab === 'categories' && isAdmin()):
 $cats = readJson(CATEGORIES_DATA_FILE);
 $editCat = $action === 'edit' && $id ? (current(array_filter($cats, fn($c) => $c['id'] === $id)) ?: null) : null;
-$groups = ['haz'=>'🏠 Ház & Lakás','auto'=>'🚗 Autó & Jármű','egyeb'=>'⭐ Egyéb szakmák'];
+$groups = ['haz'=>'🏠 Ház & Lakás','auto'=>'🚗 Autó & Jármű','egyeb'=>'⭐ Egyéb szolgáltatások'];
 ?>
 <div class="d-flex justify-content-between align-items-center mb-4">
   <div>
     <h4 class="mb-0">📂 Kategóriák</h4>
-    <small class="text-muted"><?= count($cats) ?> kategória — szerkeszthető az oldalon megjelenő lista</small>
+    <small class="text-muted"><?= count($cats) ?> kategória — a nyilvános oldalon az aktív kategóriák csoportonként ABC-rendben jelennek meg, új feltöltés nélkül</small>
   </div>
   <a href="?tab=categories&action=edit" class="btn btn-orange btn-sm">+ Új kategória</a>
 </div>

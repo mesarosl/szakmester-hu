@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
-import { MUNKAKERESO_SPECIALTIES as SPECIALTIES_LIST, MUNKAKERESO_EMOJI_MAP as SPECIALTY_EMOJIS } from "@/lib/categories";
+import { useCategoryGroups } from "@/lib/categories-live";
 import { ShareButtons } from "@/components/shared/ShareButtons";
 
 const HUNGARIAN_COUNTIES = [
@@ -18,13 +18,18 @@ const HUNGARIAN_COUNTIES = [
   "Szabolcs-Szatmár-Bereg", "Tolna", "Vas", "Veszprém", "Zala",
 ];
 
-const SPECIALTIES = SPECIALTIES_LIST;
-
 const STEPS = ["Fiók", "Születési év", "Tapasztalat", "Elérhetőség"];
 
 const currentYear = new Date().getFullYear();
 
 export function MunkatKeresok() {
+  const { groups, loading: categoriesLoading, error: categoriesError } = useCategoryGroups();
+  const specialties = groups.flatMap((group) => group.items);
+  const specialtyLabels = specialties.map((specialty) => specialty.label);
+  const specialtyEmojis = Object.fromEntries(
+    specialties.map((specialty) => [specialty.label, specialty.emoji]),
+  );
+
   useSeo({
     title: "Munkát keresők – szakmester.hu | Ingyenes munkakeresői hirdetések",
     description: "Munkát keresők listája Magyarország minden városából és falujából. Kőműves, villanyszerelő, festő, takarító, segédmunkás és számos más szakma. Regisztrálj ingyen, jelenj meg Budapesten, Debrecenben, Győrben, Pécsen és minden más városban!",
@@ -201,7 +206,7 @@ export function MunkatKeresok() {
               <div className="text-blue-200 text-sm mt-0.5">Megye</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-black text-white">{SPECIALTIES.length - 1}</div>
+              <div className="text-3xl font-black text-white">{specialtyLabels.length}</div>
               <div className="text-blue-200 text-sm mt-0.5">Szakterület</div>
             </div>
             <div className="text-center">
@@ -244,9 +249,11 @@ export function MunkatKeresok() {
               className="w-full pl-9 pr-8 h-10 text-sm border border-gray-200 rounded-md bg-white appearance-none focus:outline-none focus:ring-2 focus:ring-[#1e3a8a]"
             >
               <option value="">Összes szakterület</option>
-              {SPECIALTIES.map((s) => <option key={s} value={s}>{SPECIALTY_EMOJIS[s]} {s}</option>)}
+              {specialtyLabels.map((s) => <option key={s} value={s}>{specialtyEmojis[s]} {s}</option>)}
             </select>
             <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
+            {categoriesLoading && <p className="absolute top-full mt-1 text-xs text-gray-500">Szakterületek betöltése...</p>}
+            {categoriesError && <p className="absolute top-full mt-1 text-xs text-red-600">{categoriesError}</p>}
           </div>
           {(countyFilter || specialtyFilter || searchTerm) && (
             <button
@@ -304,7 +311,7 @@ export function MunkatKeresok() {
         {!isLoading && seekers.length > 0 && (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
             {seekers.flatMap((s, idx) => {
-              const emoji = SPECIALTY_EMOJIS[s.specialty] ?? "💼";
+              const emoji = specialtyEmojis[s.specialty] ?? "💼";
               const revealed = revealedCard === s.id;
               const card = (
                 <div
@@ -583,10 +590,12 @@ export function MunkatKeresok() {
                         className={`w-full h-10 pl-3 pr-8 text-sm border rounded-md bg-white appearance-none focus:outline-none focus:ring-2 focus:ring-[#1e3a8a] ${formErrors.specialty ? "border-red-400" : "border-gray-200"}`}
                       >
                         <option value="">Válasszon szakterületet...</option>
-                        {SPECIALTIES.map((s) => <option key={s} value={s}>{SPECIALTY_EMOJIS[s]} {s}</option>)}
+                        {specialtyLabels.map((s) => <option key={s} value={s}>{specialtyEmojis[s]} {s}</option>)}
                       </select>
                       <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
                     </div>
+                    {categoriesLoading && <p className="text-gray-500 text-xs mt-1">Szakterületek betöltése...</p>}
+                    {categoriesError && <p className="text-red-600 text-xs mt-1">{categoriesError}</p>}
                     {formErrors.specialty && <p className="text-red-500 text-xs mt-1">{formErrors.specialty}</p>}
                   </div>
                   <div>

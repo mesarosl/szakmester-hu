@@ -3,7 +3,7 @@ import type { ElementType } from "react";
 import { Link } from "wouter";
 import { Building2, Car, Briefcase } from "lucide-react";
 import { COUNTY_PATHS } from "./hungaryData";
-import { HAZ_TRADES, AUTO_TRADES, EGYEB_TRADES } from "@/lib/categories";
+import { useCategoryGroups } from "@/lib/categories-live";
 import { CategoryIcon } from "@/lib/categoryIcons";
 
 /* ─── Sub-components ─────────────────────────────────────────────── */
@@ -31,9 +31,10 @@ function TradeIcon({ id, label }: { id: string; label: string }) {
 /* ─── Main Component ─────────────────────────────────────────────── */
 
 export function HungaryMap() {
+  const { groups, loading: categoriesLoading, error: categoriesError } = useCategoryGroups();
   const [hovered, setHovered] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
-  const [activeTab, setActiveTab] = useState<"haz" | "auto" | "egyeb">("haz");
+  const [activeTab, setActiveTab] = useState("haz");
 
   const hoveredCounty  = COUNTY_PATHS.find((c) => c.id === hovered);
   const selectedCounty = COUNTY_PATHS.find((c) => c.id === selected);
@@ -220,55 +221,73 @@ export function HungaryMap() {
 
             {/* Tab gombsor */}
             {(() => {
-              const TABS: {
-                id: "haz" | "auto" | "egyeb";
+              const tabStyles: Record<string, {
                 label: string;
                 short: string;
                 Icon: ElementType;
-                trades: typeof HAZ_TRADES;
                 activeGrad: string;
                 activeBorder: string;
                 activeText: string;
-                count: number;
-              }[] = [
-                {
-                  id: "haz",
+              }> = {
+                haz: {
                   label: "Ház & Lakás",
                   short: "Ház",
                   Icon: Building2,
-                  trades: HAZ_TRADES,
                   activeGrad: "from-[#1e3a8a] to-[#1e40af]",
                   activeBorder: "border-[#1e3a8a]",
                   activeText: "#1e3a8a",
-                  count: HAZ_TRADES.length,
                 },
-                {
-                  id: "auto",
+                auto: {
                   label: "Autó & Jármű",
                   short: "Autó",
                   Icon: Car,
-                  trades: AUTO_TRADES,
                   activeGrad: "from-[#c2410c] to-[#f97316]",
                   activeBorder: "border-[#c2410c]",
                   activeText: "#c2410c",
-                  count: AUTO_TRADES.length,
                 },
-                {
-                  id: "egyeb",
+                egyeb: {
                   label: "Egyéb",
                   short: "Egyéb",
                   Icon: Briefcase,
-                  trades: EGYEB_TRADES,
                   activeGrad: "from-[#065f46] to-[#059669]",
                   activeBorder: "border-[#065f46]",
                   activeText: "#065f46",
-                  count: EGYEB_TRADES.length,
                 },
-              ];
+              };
+              const TABS = groups.map((group) => {
+                const style = tabStyles[group.id] ?? {
+                  label: group.label,
+                  short: group.label,
+                  Icon: Briefcase,
+                  activeGrad: "from-[#065f46] to-[#059669]",
+                  activeBorder: "border-[#065f46]",
+                  activeText: "#065f46",
+                };
+                return {
+                  ...style,
+                  id: group.id,
+                  label: group.label,
+                  trades: group.items,
+                  count: group.items.length,
+                };
+              });
 
-              const current = TABS.find((t) => t.id === activeTab)!;
+              const current = TABS.find((t) => t.id === activeTab) ?? TABS[0];
 
               return (
+                categoriesLoading ? (
+                  <div className="rounded-xl border border-blue-100 bg-blue-50 px-4 py-6 text-center text-sm font-semibold text-[#1e3a8a]" role="status">
+                    Kategóriák betöltése…
+                  </div>
+                ) : categoriesError ? (
+                  <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-6 text-center text-sm font-semibold text-red-700" role="alert">
+                    A kategóriák betöltése sikertelen: {categoriesError}
+                  </div>
+                ) : !current ? (
+                  <div className="rounded-xl border border-gray-200 bg-gray-50 px-4 py-6 text-center text-sm text-gray-500">
+                    Nincsenek elérhető kategóriák.
+                  </div>
+                ) : (
                 <>
                   {/* Tab gombok */}
                   <div className="grid grid-cols-3 gap-2 mb-3">
@@ -354,6 +373,7 @@ export function HungaryMap() {
                     </Link>
                   </div>
                 </>
+                )
               );
             })()}
           </div>

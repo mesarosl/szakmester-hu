@@ -3,7 +3,7 @@ import { Link } from "wouter";
 import { useSeo } from "@/hooks/useSeo";
 import { Search, ChevronRight, BookOpen } from "lucide-react";
 import { CategoryIcon } from "@/lib/categoryIcons";
-import { CATEGORY_GROUPS } from "@/lib/categories";
+import { useCategoryGroups } from "@/lib/categories-live";
 
 interface CategoryPage {
   id: number;
@@ -21,6 +21,8 @@ interface CategoryPage {
 }
 
 export function MesterségekLeirasa() {
+  const { groups, loading: categoriesLoading, error: categoriesError } = useCategoryGroups();
+
   useSeo({
     title: "Mesterségek leírása – Szakmák részletes bemutatása | szakmester.hu",
     description:
@@ -29,7 +31,7 @@ export function MesterségekLeirasa() {
   });
 
   const [pages, setPages] = useState<CategoryPage[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [pagesLoading, setPagesLoading] = useState(true);
   const [search, setSearch] = useState("");
 
   useEffect(() => {
@@ -37,14 +39,15 @@ export function MesterségekLeirasa() {
       .then((r) => r.json())
       .then((data: CategoryPage[]) => setPages(Array.isArray(data) ? data : []))
       .catch(() => setPages([]))
-      .finally(() => setLoading(false));
+      .finally(() => setPagesLoading(false));
   }, []);
 
-  // Build a flat list of all categories from CATEGORY_GROUPS, merge with DB pages
-  const allCats = CATEGORY_GROUPS.flatMap((g) =>
+  // Build a flat list of live categories and merge with DB pages
+  const allCats = groups.flatMap((g) =>
     g.items.map((item) => ({
       id: item.id,
       label: item.label,
+      groupId: g.id,
       groupLabel: g.label,
       page: pages.find((p) => p.slug === item.id) ?? null,
     }))
@@ -58,10 +61,10 @@ export function MesterségekLeirasa() {
       (c.page?.shortDescription ?? "").toLowerCase().includes(search.toLowerCase())
   );
 
-  // Group filtered by groupLabel
-  const grouped = CATEGORY_GROUPS.map((g) => ({
+  // Group filtered by live group ID, retaining the source order
+  const grouped = groups.map((g) => ({
     ...g,
-    items: filtered.filter((c) => c.groupLabel === g.label),
+    items: filtered.filter((c) => c.groupId === g.id),
   })).filter((g) => g.items.length > 0);
 
   return (
@@ -93,7 +96,18 @@ export function MesterségekLeirasa() {
       </div>
 
       <div className="max-w-6xl mx-auto px-4 py-10">
-        {loading ? (
+        {categoriesLoading ? (
+          <div className="flex items-center justify-center py-24">
+            <div className="flex flex-col items-center gap-3" role="status">
+              <div className="w-10 h-10 rounded-full border-4 border-[#0f1f4a] border-t-transparent animate-spin" />
+              <p className="text-sm font-semibold text-[#0f1f4a]">Kategóriák betöltése…</p>
+            </div>
+          </div>
+        ) : categoriesError ? (
+          <div className="text-center py-24 text-red-700" role="alert">
+            A kategóriák betöltése sikertelen: {categoriesError}
+          </div>
+        ) : pagesLoading ? (
           <div className="flex items-center justify-center py-24">
             <div className="w-10 h-10 rounded-full border-4 border-[#0f1f4a] border-t-transparent animate-spin" />
           </div>

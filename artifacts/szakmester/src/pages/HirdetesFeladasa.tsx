@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
-import { CATEGORY_GROUPS } from "@/lib/categories";
+import { useCategoryGroups } from "@/lib/categories-live";
 import { getTopAdKeywords, getAllAdKeywords } from "@/lib/seoKeywords";
 
 const PLANS = [
@@ -49,6 +49,8 @@ export function HirdetesFeladasa() {
     canonical: "/hirdetes-feladasa",
   });
 
+  const { groups: categoryGroups, loading: categoriesLoading, error: categoriesError } = useCategoryGroups();
+  const categories = categoryGroups.flatMap((group) => group.items);
   const [submitted, setSubmitted] = useState(false);
   const [showAllKw, setShowAllKw] = useState(false);
   const [form, setForm] = useState({
@@ -67,7 +69,7 @@ export function HirdetesFeladasa() {
 
   const handleCategoryChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const slug = e.target.value;
-    const label = e.target.options[e.target.selectedIndex].text;
+    const label = categories.find((category) => category.id === slug)?.label ?? "";
     setForm((f) => ({ ...f, categorySlug: slug, categoryLabel: label }));
     setShowAllKw(false);
   };
@@ -76,6 +78,22 @@ export function HirdetesFeladasa() {
     e.preventDefault();
     if (!form.name || !form.phone || !form.email) {
       toast.error("Kérjük töltse ki a kötelező mezőket!");
+      return;
+    }
+    if (categoriesLoading) {
+      toast.error("A szakmakategóriák betöltése folyamatban van. Próbálja újra később!");
+      return;
+    }
+    if (categoriesError) {
+      toast.error(`A szakmakategóriák nem tölthetők be: ${categoriesError}`);
+      return;
+    }
+    if (!categories.length) {
+      toast.error("Jelenleg nem érhetők el szakmakategóriák.");
+      return;
+    }
+    if (!form.categorySlug || !categories.some((category) => category.id === form.categorySlug)) {
+      toast.error("Kérjük válasszon egy elérhető szakmakategóriát!");
       return;
     }
     setSubmitted(true);
@@ -184,14 +202,16 @@ export function HirdetesFeladasa() {
 
                 {/* Kategória dropdown — csoportosítva */}
                 <div>
-                  <label className="text-sm font-semibold text-gray-700 mb-1 block">Szakma / kategória</label>
+                  <label className="text-sm font-semibold text-gray-700 mb-1 block">Szakma / kategória *</label>
                   <select
                     value={form.categorySlug}
                     onChange={handleCategoryChange}
+                    disabled={categoriesLoading || !!categoriesError || categories.length === 0}
+                    required
                     className="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm bg-white text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#1e3a8a] focus:border-transparent"
                   >
                     <option value="">— Válasszon szakmát —</option>
-                    {CATEGORY_GROUPS.map((group) => (
+                    {categoryGroups.map((group) => (
                       <optgroup key={group.id} label={`${group.emoji} ${group.label}`}>
                         {group.items.map((cat) => (
                           <option key={cat.id} value={cat.id}>
@@ -201,6 +221,12 @@ export function HirdetesFeladasa() {
                       </optgroup>
                     ))}
                   </select>
+                  {categoriesLoading && <p role="status" className="mt-1 text-xs text-gray-500">Szakmakategóriák betöltése...</p>}
+                  {categoriesError && <p role="alert" className="mt-1 text-xs text-red-600">Nem sikerült betölteni a szakmakategóriákat: {categoriesError}</p>}
+                  {!categoriesLoading && !categoriesError && categories.length === 0 && <p role="status" className="mt-1 text-xs text-gray-500">Jelenleg nincs elérhető szakmakategória.</p>}
+                  {!!form.categorySlug && !categoriesLoading && !categoriesError && !categories.some((category) => category.id === form.categorySlug) && (
+                    <p role="alert" className="mt-1 text-xs text-amber-700">A korábban választott kategória már nem érhető el. Válasszon másikat!</p>
+                  )}
                 </div>
 
                 <div>
