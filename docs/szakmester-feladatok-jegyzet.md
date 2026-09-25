@@ -14,7 +14,9 @@
 - A szakmester.hu-n megjelenő teszthirdetők, próbahirdetések és próba-munkakeresők eltávolítása a nyilvános oldalról és a Loopia éles szerveréről.
 - Az eddigi hirdetések nem felelnek meg a kért kategóriamegjelenítésnek a linkekben; a kategórialinkek pontos szabályát a javítás előtt részletesen egyeztetjük.
 - Egyetlen hirdető **egy** hirdetését mintaként őrizzük meg, hogy a teljes egyeztetés után ennek alapján készülhessenek az új hirdetések. A minta kiválasztása és tárolási/mutatási módja még nincs eldöntve.
-- **Tisztázandó:** a törlés már most történjen-e, vagy a többi pont megbeszélése után; a végleges törlés előtt el kell különíteni a próbaadatokat a valódi felhasználói adatoktól.
+- **Döntés:** a felhasználó a próbaadatok éles törlését most kérte, egy hirdető egy hirdetésének megőrzésével. A többi javításról továbbra is csak jegyzetelünk.
+- **Éles felmérés:** a nyilvános Loopia-adatfájlokban 298 hirdetői profil, 298 munkakeresői profil és 6 munkahirdetés van. A védett adminadatokban jóváhagyott és függőben lévő jelentkezések is szerepelnek. Csak az adatok egy része egyértelműen próbaadatként megjelölt; a többit nem szabad automatikusan próbának tekinteni.
+- **Törlés állapota:** még nem történt meg. Tisztázni kell, hogy a jóváhagyott/függő jelentkezések is törlendők-e, vagy csak a próbaként azonosítható adatok. Az egyetlen megőrzendő mintát nem nyilvános, személyes kapcsolati adatok nélküli formában kell tárolni.
 
 ## Következő lépés
 
