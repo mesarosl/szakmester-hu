@@ -18,6 +18,18 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
+// Re-enable only together with the public listing routes after the new content is approved.
+$publicSubmissionsPaused = true;
+if ($publicSubmissionsPaused) {
+    header('Cache-Control: no-store');
+    http_response_code(503);
+    echo json_encode(
+        ['error' => 'A nyilvános beküldés átmenetileg szünetel.'],
+        JSON_UNESCAPED_UNICODE
+    );
+    exit;
+}
+
 $raw  = file_get_contents('php://input');
 $data = json_decode($raw, true);
 if (!is_array($data)) $data = [];

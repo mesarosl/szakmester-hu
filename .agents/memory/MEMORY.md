@@ -10,7 +10,7 @@
 - [Szakmester hirdetések vizuális auditja](szakmester-visible-listing-audit.md) — üres adatlisták mellett is lehetnek látható, beégetett álprofilok és „regisztrált” stockfotók.
 - [PRIMARY PROJECT: szakmester.hu](primary-project.md) — ez a projekt elsődleges célja a szakmester.hu; minden session elején fókuszálj a canvas szakmester.hu frame-jére (artifact:v3:artifacts/szakmester); a többi projekt (fagyi, palacsinta) másodlagos.
 - [Testvérplatformok terv](sister-platforms-plan.md) — fachmeister.eu (DE+AT) + mojmajstor.eu (6 délszláv alút); közös DB, premium kereszthatáros hirdetés, nincs auto-szinkron, minden jóváhagyás kell.
-- [Loopia .htaccess korlátok](loopia-htaccess-limits.md) — IfModule mod_deflate/expires/headers blokkok 500-t okoznak; Options -MultiViews tiltott; RewriteRule relatív path kell (index.php nem /index.php); csak alapvető RewriteEngine+Rules engedélyezett.
+- [Loopia PHP routing és statikus cache](loopia-htaccess-limits.md) — csak alap RewriteRule engedélyezett; a régi belépőket és ujjlenyomatos asseteket külön kell ellenőrizni tartalomtörléskor.
 - [QR-kódos profilpublikáció](qr-code-profile-publishing.md) — QR-kód csak admin által jóváhagyott, aktív országos profil után jelenhet meg és nyithatja meg a nyilvános adatlapot
 - [Loopia FTP configuration inventory](loopia-ftp-inventory.md) — a secret-only ellenőrzés téves hiányt jelezhet; a megosztott környezeti változók meglétét is ellenőrizni kell, értékek kiírása nélkül.
 - [Testvéroldalak favicon-elvárása](sister-site-favicons.md) — a forgó ikon mindig az adott oldal nevének betűit mutassa; soha ne jelenjen meg helyette narancssárga négyzet.

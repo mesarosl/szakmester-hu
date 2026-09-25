@@ -5,7 +5,7 @@ import { Link } from "wouter";
 import { useSiteConfig } from "@/hooks/useSiteConfig";
 import { useCategoryGroups } from "@/lib/categories-live";
 
-export function HeroSlider() {
+export function HeroSlider({ paused = false }: { paused?: boolean }) {
   const { sliders } = useSiteConfig();
   const { groups } = useCategoryGroups();
   const categoryCount = groups.reduce((count, group) => count + group.items.length, 0);
@@ -24,16 +24,26 @@ export function HeroSlider() {
     }, 500);
   }, [animating]);
 
-  const count = sliders.length || 1;
+  const count = paused ? 1 : (sliders.length || 1);
   const next = useCallback(() => goTo((current + 1) % count), [current, goTo, count]);
   const prev = useCallback(() => goTo((current - 1 + count) % count), [current, goTo, count]);
 
   useEffect(() => {
+    if (paused) return;
     const id = setInterval(next, 6000);
     return () => clearInterval(id);
-  }, [next]);
+  }, [next, paused]);
 
-  const slide = sliders[current] ?? sliders[0];
+  const slide = paused ? {
+    ...sliders[0],
+    badge: "Szakmakategóriák és tájékoztatás",
+    title: "Szakmester.hu",
+    subtitle: "A szakmakategóriákat és tájékoztató oldalainkat továbbra is böngészheti. A nyilvános hirdetések átmenetileg szünetelnek.",
+    cta: "Kategóriák megtekintése",
+    ctaLink: "/mesterségek",
+    ctaSecondary: "Rólunk",
+    ctaSecondaryLink: "/rolunk",
+  } : (sliders[current] ?? sliders[0]);
 
   return (
     <div className="relative w-full h-[580px] md:h-[680px] overflow-hidden bg-[#0f1f4a]">
@@ -92,18 +102,18 @@ export function HeroSlider() {
 
       <button
         onClick={prev}
-        className="absolute left-4 top-1/2 -translate-y-1/2 z-20 bg-white/20 hover:bg-white/40 text-white rounded-full p-3 transition-all backdrop-blur-sm"
+        className={`absolute left-4 top-1/2 -translate-y-1/2 z-20 bg-white/20 hover:bg-white/40 text-white rounded-full p-3 transition-all backdrop-blur-sm ${paused ? "hidden" : ""}`}
       >
         <ChevronLeft className="w-6 h-6" />
       </button>
       <button
         onClick={next}
-        className="absolute right-4 top-1/2 -translate-y-1/2 z-20 bg-white/20 hover:bg-white/40 text-white rounded-full p-3 transition-all backdrop-blur-sm"
+        className={`absolute right-4 top-1/2 -translate-y-1/2 z-20 bg-white/20 hover:bg-white/40 text-white rounded-full p-3 transition-all backdrop-blur-sm ${paused ? "hidden" : ""}`}
       >
         <ChevronRight className="w-6 h-6" />
       </button>
 
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex gap-3">
+      <div className={`absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex gap-3 ${paused ? "hidden" : ""}`}>
         {sliders.map((_, i) => (
           <button
             key={i}

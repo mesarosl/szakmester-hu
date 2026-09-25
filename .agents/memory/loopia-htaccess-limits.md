@@ -38,6 +38,13 @@ Az éles statikus HTML `Cache-Control: public, max-age=3600` fejléccel érkezhe
 
 **How to apply:** Éles ellenőrzéshez használj új lekérdezési paramétert a `#` elé és valódi böngészőt, ne csak az adat-JSON-okat ellenőrizd. Régi gyorsítótár esetén adj cache-busting URL-t vagy kérj teljes frissítést; ne próbáld a tiltott `Header` direktívát `.htaccess`-be tenni.
 
+## Régi statikus verziók eltávolítása
+Az új FTP-feltöltés önmagában nem távolítja el a korábbi ujjlenyomatos JS-csomagokat vagy a külön közvetlenül megnyitható statikus belépőt. Üres adatfájlok mellett is maradhat elérhető régi felület, és egy már gyorsítótárazott böngésző tovább használhatja azt.
+
+**Why:** A tulajdonos által megmutatott régi munkásprofilok forrása egy korábbi statikus adatexport volt; az új főoldal feltöltése után a Loopia tárhelyen még több régi webes csomag és egy régi belépő maradt.
+
+**How to apply:** Régi nyilvános tartalom felszámolásakor ellenőrizd az összes belépő HTML-t, mentsd a korábbi csomagokat privát helyre, majd csak a jelenlegi HTML által már nem hivatkozott régi asseteket távolítsd el. Az éles URL-eket valódi böngészőben is ellenőrizd. Régi böngészőcache távolról nem törölhető biztosan; szükség lehet teljes újratöltésre.
+
 ## Diagnosztika
 - `test.php` echo PHP_VERSION → PHP 8.3.30 fut a Loopián
 - Server path: `/www/webvol26/o0/e4r512i707bc8hc/szakmester.hu/public_html`

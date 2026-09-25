@@ -165,6 +165,10 @@ $ns = '<noscript><div style="font-family:Arial,sans-serif;max-width:1100px;margi
   . '<p>Telefon: <a href="tel:+36306547123">+36 30 654 7123</a> | Email: <a href="mailto:info@szakmester.hu">info@szakmester.hu</a></p>'
   . '</div></noscript>';
 
+// Public listings are paused; do not expose historical listing claims to no-JS visitors.
+$ns = '<noscript><p>A nyilvános hirdetések és regisztrációk átmenetileg szünetelnek. '
+    . '<a href="/mesterségek">Kategóriák</a></p></noscript>';
+
 // ─── Placeholder csere (str_replace — nincs regex hiba) ──
 $html = str_replace('__SZ_TITLE__',    $title,    $html);
 $html = str_replace('__SZ_DESC__',     $desc,     $html);
@@ -173,7 +177,9 @@ $html = str_replace('__SZ_CANON__',    $canon,    $html);
 $html = str_replace('__SZ_NOSCRIPT__', $ns,       $html);
 
 header('Content-Type: text/html; charset=UTF-8');
-header('Cache-Control: public, max-age=3600');
+header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0, s-maxage=0');
+header('Pragma: no-cache');
+header('Expires: 0');
 header('Vary: Accept-Encoding');
 
 echo $html;

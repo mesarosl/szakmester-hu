@@ -34,6 +34,10 @@ import { MesterRegisztracio } from "@/pages/MesterRegisztracio";
 import { MunkakersoRegisztracio } from "@/pages/MunkakersoRegisztracio";
 import { MegrendeloRegisztracio } from "@/pages/MegrendeloRegisztracio";
 import { Belepés } from "@/pages/Belepés";
+import { PausedPublicRouter } from "@/PausedPublicRouter";
+
+// The Loopia public site stays empty until the new category-bound content is approved.
+const PUBLIC_CONTENT_PAUSED = true;
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -54,7 +58,7 @@ function Router() {
         <Route path="/szakmesterek/:id" component={MasterProfile} />
         <Route path="/munkaborze" component={Munkaborze} />
         <Route path="/munkaborze/:id" component={JobDetail} />
-        <Route path="/kontakt" component={Kontakt} />
+        <Route path="/kontakt" component={() => <Kontakt />} />
         <Route path="/tippek-trukkok" component={TippekTrukkok} />
         <Route path="/hirdetes-feladasa" component={HirdetesFeladasa} />
         <Route path="/reklamanyagok" component={Reklamanyagok} />
@@ -64,7 +68,7 @@ function Router() {
         <Route path="/cookie-kezeles" component={CookieKezeles} />
         <Route path="/arjegyzek" component={Arjegyzek} />
         <Route path="/impresszum" component={Impresszum} />
-        <Route path="/rolunk" component={Rolunk} />
+        <Route path="/rolunk" component={() => <Rolunk />} />
         <Route path="/szabalyzat" component={Szabalyzat} />
         <Route path="/regisztracio/mester" component={MesterRegisztracio} />
         <Route path="/regisztracio/munkas" component={MunkakersoRegisztracio} />
@@ -84,7 +88,7 @@ function AppStatic() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <WouterRouter hook={useHashLocation}>
-          <Router />
+          {PUBLIC_CONTENT_PAUSED ? <PausedPublicRouter /> : <Router />}
         </WouterRouter>
         <Toaster />
       </TooltipProvider>

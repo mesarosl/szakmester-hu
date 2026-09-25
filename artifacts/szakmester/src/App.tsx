@@ -31,6 +31,9 @@ import { MegrendeloRegisztracio } from "@/pages/MegrendeloRegisztracio";
 import { Belepés } from "@/pages/Belepés";
 import { AdSenseAutoAds } from "@/components/ads/AdSenseAutoAds";
 import { useAnimatedFavicon } from "@/hooks/useAnimatedFavicon";
+import { PausedPublicRouter } from "@/PausedPublicRouter";
+
+const PUBLIC_CONTENT_PAUSED = true;
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -51,7 +54,7 @@ function Router() {
         <Route path="/szakmesterek/:id" component={MasterProfile} />
         <Route path="/munkaborze" component={Munkaborze} />
         <Route path="/munkaborze/:id" component={JobDetail} />
-        <Route path="/kontakt" component={Kontakt} />
+        <Route path="/kontakt" component={() => <Kontakt />} />
         <Route path="/tippek-trukkok" component={TippekTrukkok} />
         <Route path="/mesterségek" component={MesterségekLeirasa} />
         <Route path="/mesterségek/:slug" component={KategoriaLeiras} />
@@ -63,7 +66,7 @@ function Router() {
         <Route path="/cookie-kezeles" component={CookieKezeles} />
         <Route path="/arjegyzek" component={Arjegyzek} />
         <Route path="/impresszum" component={Impresszum} />
-        <Route path="/rolunk" component={Rolunk} />
+        <Route path="/rolunk" component={() => <Rolunk />} />
         <Route path="/szabalyzat" component={Szabalyzat} />
         <Route path="/regisztracio/mester" component={MesterRegisztracio} />
         <Route path="/regisztracio/munkas" component={MunkakersoRegisztracio} />
@@ -80,9 +83,9 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <AdSenseAutoAds />
+        {!PUBLIC_CONTENT_PAUSED && <AdSenseAutoAds />}
         <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-          <Router />
+          {PUBLIC_CONTENT_PAUSED ? <PausedPublicRouter /> : <Router />}
         </WouterRouter>
         <Toaster />
       </TooltipProvider>
