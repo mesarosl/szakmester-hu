@@ -24,6 +24,7 @@
 
 ## B2 – Kategóriák, ikonok, linkek és meta kulcsszavak
 
+- **Munkasorrend:** először a kategóriák tételes rendezése és jóváhagyása; ennek során következik az adminisztrációs oldal és a főadmin összekapcsolásának pontosítása. A jelenlegi eltérésekről, külső összevetésről és javasolt döntésekről külön [B2 felmérés](szakmester-b2-kategoria-felmeres.md) készült. Ez még nem jogosít fel éles módosításra.
 - Következő átbeszélendő feladat: a szakmester.hu kategóriáinak és kategóriaikonjainak beállítása.
 - Pontosan rögzíteni kell, hogy a kategóriák hol és milyen formában jelenjenek meg a weboldal linkjeiben.
 - Át kell beszélni, hogyan lehessen az adminisztrációs felületen pótolni és közzétenni a hiányzó kategóriákat, valamint beállítani a hozzájuk tartozó ikonokat.
