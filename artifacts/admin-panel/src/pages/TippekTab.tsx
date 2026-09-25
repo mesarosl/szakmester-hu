@@ -136,8 +136,6 @@ export default function TippekTab() {
   const [error, setError] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
   const [editingId, setEditingId] = useState<number | null>(null);
-  const [seeding, setSeeding] = useState(false);
-  const [seedMsg, setSeedMsg] = useState<string | null>(null);
 
   async function load() {
     setLoading(true);
@@ -171,20 +169,6 @@ export default function TippekTab() {
     setTips((prev) => prev?.filter((t) => t.id !== id) ?? null);
   }
 
-  async function handleSeed() {
-    setSeeding(true);
-    setSeedMsg(null);
-    try {
-      const result = await api.seedTips();
-      setSeedMsg(result.seeded ? `✓ ${result.count} tipp betöltve az adatbázisba!` : result.message ?? "Már van tartalom.");
-      if (result.seeded) await load();
-    } catch {
-      setSeedMsg("✗ Seed sikertelen.");
-    } finally {
-      setSeeding(false);
-    }
-  }
-
   if (loading) return (
     <div className="flex items-center justify-center py-16">
       <div className="w-8 h-8 rounded-full border-4 border-primary border-t-transparent animate-spin" />
@@ -200,13 +184,6 @@ export default function TippekTab() {
       <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
         <h2 className="text-xl font-bold">Szakmester Tippek & Trükkök</h2>
         <div className="flex gap-2 items-center flex-wrap">
-          {seedMsg && <span className="text-sm text-muted-foreground">{seedMsg}</span>}
-          {(!tips || tips.length === 0) && (
-            <button onClick={() => void handleSeed()} disabled={seeding}
-              className="px-4 py-2 rounded-lg border border-blue-200 bg-blue-50 text-blue-700 text-sm font-semibold hover:bg-blue-100 transition-colors disabled:opacity-50">
-              {seeding ? "Betöltés…" : "🌱 Alapértelmezések betöltése"}
-            </button>
-          )}
           <button onClick={() => { setAdding(true); setEditingId(null); }}
             className="px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 transition-opacity">
             + Új tipp
@@ -225,7 +202,7 @@ export default function TippekTab() {
         <div className="rounded-xl border border-border bg-card px-6 py-12 text-center text-muted-foreground">
           <p className="text-4xl mb-3">📝</p>
           <p className="font-semibold">Még nincsenek tippek.</p>
-          <p className="text-sm mt-1">Adj hozzá egyet a fenti gombbal, vagy töltsd be az alapértelmezéseket.</p>
+          <p className="text-sm mt-1">Adj hozzá egyet a fenti gombbal.</p>
         </div>
       ) : (
         <div className="space-y-3">

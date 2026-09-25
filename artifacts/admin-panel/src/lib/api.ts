@@ -144,8 +144,6 @@ export const api = {
     fd.append("image", file);
     return upload(`/szakmester-tips/${id}/image`, fd);
   },
-  seedTips: () =>
-    req<{ seeded: boolean; count?: number; message?: string }>("/szakmester-tips/seed", { method: "POST" }),
 
   getMasters: () => req<AdminMaster[]>("/szakmester/masters"),
   updateMaster: (id: number, data: Partial<AdminMaster>) =>

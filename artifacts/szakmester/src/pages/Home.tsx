@@ -35,33 +35,6 @@ const INSURANCE_ITEMS = [
   { icon: Star, label: "Egészség", color: "text-green-600 bg-green-50" },
 ];
 
-const TIPS = [
-  {
-    emoji: "⚡",
-    title: "Hogyan válasszunk megbízható villanyszerelőt?",
-    cat: "Villanyszerelés",
-    mins: 5,
-    img: "https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=600&q=80",
-    color: "from-orange-500 to-amber-400",
-  },
-  {
-    emoji: "🖌️",
-    title: "Festés előtt: minden amit tudni kell az alapozásról",
-    cat: "Festés & Mázolás",
-    mins: 6,
-    img: "https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=600&q=80",
-    color: "from-purple-500 to-violet-400",
-  },
-  {
-    emoji: "🚗",
-    title: "Autójavítás: mit csinálhat saját maga, és mikor hívja a szerelőt?",
-    cat: "Autójavítás",
-    mins: 5,
-    img: "https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?auto=format&fit=crop&w=600&q=80",
-    color: "from-blue-600 to-cyan-500",
-  },
-];
-
 export function Home() {
   const { groups } = useCategoryGroups();
   useSeo({
@@ -286,73 +259,6 @@ export function Home() {
               Belépés itt →
             </Link>
           </p>
-        </div>
-      </div>
-
-      {/* ─── 8. TIPPEK ÉS TRÜKKÖK TEASER ─────────────────────── */}
-      <div className="py-14 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="flex items-end justify-between mb-8">
-            <div>
-              <div className="inline-block bg-[#f97316]/10 text-[#f97316] text-xs font-black uppercase tracking-widest px-3 py-1 rounded-full mb-2">
-                Tippek &amp; Trükkök
-              </div>
-              <h2 className="text-3xl font-black text-[#0f1f4a] mt-1">Hasznos tanácsok</h2>
-              <p className="text-gray-500 text-sm mt-1">Praktikus tudnivalók szakembereknek és megbízóknak</p>
-            </div>
-            <Link href="/tippek-trukkok">
-              <Button variant="outline" className="hidden sm:flex border-[#1e3a8a] text-[#1e3a8a] hover:bg-[#1e3a8a] hover:text-white font-bold">
-                Összes cikk →
-              </Button>
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {TIPS.map((tip) => (
-              <Link key={tip.title} href="/tippek-trukkok">
-                <div className="rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer group border border-gray-100">
-                  {/* Photo header */}
-                  <div className="relative h-44 overflow-hidden">
-                    <img
-                      src={tip.img}
-                      alt={tip.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                    {/* Category pill on photo */}
-                    <div className="absolute top-3 left-3">
-                      <span className={`bg-gradient-to-r ${tip.color} text-white text-[10px] font-black px-2.5 py-1 rounded-full uppercase tracking-wide shadow`}>
-                        {tip.cat}
-                      </span>
-                    </div>
-                    {/* Reading time */}
-                    <div className="absolute bottom-3 right-3 bg-black/50 backdrop-blur-sm text-white text-[11px] font-semibold px-2 py-0.5 rounded-full">
-                      {tip.mins} perc
-                    </div>
-                    {/* Emoji badge */}
-                    <div className="absolute bottom-3 left-3 text-2xl">{tip.emoji}</div>
-                  </div>
-                  {/* Text */}
-                  <div className="p-5 bg-white">
-                    <h3 className="font-black text-gray-900 leading-snug group-hover:text-[#1e3a8a] transition-colors line-clamp-2 mb-3">
-                      {tip.title}
-                    </h3>
-                    <div className="flex items-center gap-1 text-[#1e3a8a] font-bold text-sm">
-                      Elolvasom <ChevronRight className="w-4 h-4" />
-                    </div>
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
-
-          <div className="mt-6 text-center">
-            <Link href="/tippek-trukkok">
-              <Button size="lg" variant="outline" className="border-[#1e3a8a] text-[#1e3a8a] hover:bg-[#1e3a8a] hover:text-white font-bold px-10">
-                Összes tipp és trükk megtekintése →
-              </Button>
-            </Link>
-          </div>
         </div>
       </div>
 
