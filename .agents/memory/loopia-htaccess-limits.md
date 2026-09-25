@@ -31,6 +31,13 @@ RewriteRule ^ index.php [L]
 
 **How to apply:** Minden Loopia FTP deploy-nál CSAK ezt a minimális .htaccess-t használd. NE adj hozzá tömörítés/cache/security header direktívákat — ezek a Loopia vezérlőpultból kezelhetők.
 
+## Éles HTML gyorsítótár
+Az éles statikus HTML `Cache-Control: public, max-age=3600` fejléccel érkezhet, ezért az új FTP-feltöltés után egy korábban megnyitott URL-en a böngésző akár egy óráig a régi belépő HTML-t és annak régi JS-csomagját használhatja. A `#` utáni útvonal nem kerül a szerverhez, így annak módosítása nem kerüli meg a HTML gyorsítótárát.
+
+**Why:** Egy régi hash-útvonalon a felhasználó továbbra is régi tartalmat látott, miközben tiszta böngészőben az aktuális éles csomag már mást jelenített meg.
+
+**How to apply:** Éles ellenőrzéshez használj új lekérdezési paramétert a `#` elé és valódi böngészőt, ne csak az adat-JSON-okat ellenőrizd. Régi gyorsítótár esetén adj cache-busting URL-t vagy kérj teljes frissítést; ne próbáld a tiltott `Header` direktívát `.htaccess`-be tenni.
+
 ## Diagnosztika
 - `test.php` echo PHP_VERSION → PHP 8.3.30 fut a Loopián
 - Server path: `/www/webvol26/o0/e4r512i707bc8hc/szakmester.hu/public_html`

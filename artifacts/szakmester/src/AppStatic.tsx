@@ -12,6 +12,7 @@ installStaticFetchInterceptor();
 import { Layout } from "@/components/layout/Layout";
 import { Home } from "@/pages/Home";
 import { Szakmesterek } from "@/pages/Szakmesterek";
+import { RetiredSzakmestereknek } from "@/pages/RetiredSzakmestereknek";
 import { Munkaborze } from "@/pages/Munkaborze";
 import { Kontakt } from "@/pages/Kontakt";
 import { MasterProfile } from "@/pages/MasterProfile";
@@ -49,6 +50,7 @@ function Router() {
       <Switch>
         <Route path="/" component={Home} />
         <Route path="/szakmesterek" component={Szakmesterek} />
+        <Route path="/szakmestereknak" component={RetiredSzakmestereknek} />
         <Route path="/szakmesterek/:id" component={MasterProfile} />
         <Route path="/munkaborze" component={Munkaborze} />
         <Route path="/munkaborze/:id" component={JobDetail} />
