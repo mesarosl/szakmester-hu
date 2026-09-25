@@ -28,3 +28,10 @@ FTP deploy overwrites `data/masters.json` from Replit DB, losing any masters app
 - `artifacts/szakmester/public/php/approved-data.php` — endpoint
 - `artifacts/szakmester/public/admin/index.php` — approve-mester + approve-munkas actions
 - `scripts/src/dump-szakmester-data.ts` — fetchApproved() merge logic
+
+## Deletion rule
+Deleting a public Loopia listing file alone is not permanent. Cleanup must also remove the originating records from the database export source and any protected PHP-admin approved or pending lists; otherwise the next export or approval can republish them. Keep any single reference example outside the public and approved-list paths.
+
+**Why:** The live site merges independently maintained sources, so a successful-looking public deletion can silently reverse on the next upload.
+
+**How to apply:** Before a user-authorized listing purge, inventory both sources, verify a private rollback copy, then check the live public lists and the source counts afterward. Do not treat category rules as approved just because listings were removed.

@@ -6,6 +6,9 @@ const SLOT_SIDEBAR   = import.meta.env.VITE_ADSENSE_SLOT_SIDEBAR   as string | u
 
 type AdBannerVariant = "leaderboard" | "billboard" | "sidebar" | "skyscraper";
 
+// Kept off until the advertiser/category rules have been reviewed with the owner.
+const adPlacementsEnabled = false;
+
 interface AdBannerProps {
   variant?: AdBannerVariant;
   className?: string;
@@ -72,6 +75,8 @@ const SidebarPromo = (
 );
 
 export function AdBanner({ variant = "leaderboard", className = "" }: AdBannerProps) {
+  if (!adPlacementsEnabled) return null;
+
   /* ── Leaderboard: belső promo (soha nem forgó) ── */
   if (variant === "leaderboard") {
     return (
@@ -141,6 +146,8 @@ export function AdBanner({ variant = "leaderboard", className = "" }: AdBannerPr
 
 /* Grid of 8 advertiser spots */
 export function AdvertiserGrid() {
+  if (!adPlacementsEnabled) return null;
+
   const PARTNERS = [
     { name: "BoschService", emoji: "🔧", color: "bg-red-50 border-red-200 text-red-700" },
     { name: "OBI Áruház", emoji: "🏪", color: "bg-orange-50 border-orange-200 text-orange-700" },

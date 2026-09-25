@@ -1,6 +1,6 @@
 # szakmester.hu – közös feladatjegyzet
 
-Állapot: gyűjtjük és átbeszéljük a pontokat. Ez a jegyzet **nem jóváhagyás a megvalósításra**; a weboldal, az admin és a kategóriák módosítása csak a teljes lista átbeszélése és a felhasználó külön utasítása után kezdődhet.
+Állapot: gyűjtjük és átbeszéljük a pontokat. Ez a jegyzet **nem általános jóváhagyás a megvalósításra**. Kivétel: a B1 alatti próbaadatok éles törlését a felhasználó külön kérte. A további weboldal-, admin-, regisztrációs és kategóriajavítások csak a teljes lista átbeszélése és külön utasítás után kezdődhetnek.
 
 ## Eddig rögzített pontok
 
@@ -16,7 +16,19 @@
 - Egyetlen hirdető **egy** hirdetését mintaként őrizzük meg, hogy a teljes egyeztetés után ennek alapján készülhessenek az új hirdetések. A minta kiválasztása és tárolási/mutatási módja még nincs eldöntve.
 - **Döntés:** a felhasználó a próbaadatok éles törlését most kérte, egy hirdető egy hirdetésének megőrzésével. A többi javításról továbbra is csak jegyzetelünk.
 - **Éles felmérés:** a nyilvános Loopia-adatfájlokban 298 hirdetői profil, 298 munkakeresői profil és 6 munkahirdetés van. A védett adminadatokban jóváhagyott és függőben lévő jelentkezések is szerepelnek. Csak az adatok egy része egyértelműen próbaadatként megjelölt; a többit nem szabad automatikusan próbának tekinteni.
-- **Törlés állapota:** még nem történt meg. Tisztázni kell, hogy a jóváhagyott/függő jelentkezések is törlendők-e, vagy csak a próbaként azonosítható adatok. Az egyetlen megőrzendő mintát nem nyilvános, személyes kapcsolati adatok nélküli formában kell tárolni.
+- **Döntés a hatókörről:** a felhasználó külön jóváhagyta a jóváhagyott és függő jelentkezések törlését is az éles szerverről.
+- **B1 adattisztítás elvégezve:** a Loopia nyilvános három hirdetési/munkakeresői adatlistája és az érintett védett adminlisták üresek; négy admin-banner is törölve. A szakmesterhez tartozó három Replit-adatbázistábla rekordjai is törlődtek, hogy az export ne állítsa vissza őket. A korábbi egyszeri teszthirdetés-generáló fájl az éles szerverről és a projektből is eltávolítva.
+- **Egyetlen minta:** egy korábbi generált hirdető egy hirdetését a Loopia védett `admin-data/hirdetes-minta.json` fájlja őrzi nem nyilvános referenciaként; nem szerepel a közzétett listákban. A próba-partnerdobozok és a reklámhelyek megjelenítése szünetel.
+- **Még nyitott B1-rész:** a kategóriák és kategórialinkek pontos, elvárt megjelenítése nem lett átírva; ezt továbbra is közösen kell meghatározni és jóváhagyni.
+- **Észlelt Loopia-admin kérdés a későbbi átnézéshez:** a védett `admin-data` mappa közvetlen HTTP-kérésre 500-as hibát ad, nem rendes 403-as tiltást. A megőrzött minta nem érhető el nyilvánosan, de a tárhely beállítását az admin/Loopia felülvizsgálatakor rendezni kell.
+
+## B2 – Kategóriák, ikonok, linkek és meta kulcsszavak
+
+- Következő átbeszélendő feladat: a szakmester.hu kategóriáinak és kategóriaikonjainak beállítása.
+- Pontosan rögzíteni kell, hogy a kategóriák hol és milyen formában jelenjenek meg a weboldal linkjeiben.
+- Át kell beszélni, hogyan lehessen az adminisztrációs felületen pótolni és közzétenni a hiányzó kategóriákat, valamint beállítani a hozzájuk tartozó ikonokat.
+- Az adminisztrációs felületen legyen lehetőség a kategóriák meta kulcsszavainak megadására.
+- **Állapot:** csak jegyzet; a kategórialistát, ikonokat, linkeket, metaadatokat és az adminfelületet most nem módosítjuk. A pontos szabályokat és kategóriákat később részletesen egyeztetjük, majd külön jóváhagyás után valósítjuk meg.
 
 ## Következő lépés
 
