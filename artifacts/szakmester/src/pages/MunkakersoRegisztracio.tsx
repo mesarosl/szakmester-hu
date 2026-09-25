@@ -434,6 +434,9 @@ export function MunkakersoRegisztracio() {
           phone: form.phone.trim(),
           county: form.county,
           city: form.city.trim(),
+          categorySlugs: form.categories
+            .map((id) => categories.find((category) => category.id === id)?.id)
+            .filter((slug): slug is string => Boolean(slug)),
           specialty: form.categories
             .map((id) => categories.find((category) => category.id === id)?.label ?? id)
             .join(", "),

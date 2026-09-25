@@ -5,6 +5,7 @@ import { CategoryIcon } from "@/lib/categoryIcons";
 import { SiTiktok } from "react-icons/si";
 import type { Master } from "@workspace/api-client-react";
 import { ShareButtons } from "./ShareButtons";
+import { resolveCategoryLabel, useCategoryGroups } from "@/lib/categories-live";
 
 const CATEGORY_STYLES: Record<string, { emoji: string; bg: string; color: string; gradient: string }> = {
   "Villanyszerelő":    { emoji: "⚡", bg: "#fff7ed", color: "#c2410c", gradient: "linear-gradient(135deg,#f97316,#fb923c)" },
@@ -169,8 +170,10 @@ function getPhotos(category: string) {
 
 /* ─── Full-screen detail overlay ─── */
 export function MasterDetail({ master, onClose }: { master: Master; onClose: () => void }) {
-  const cat = getCat(master.category);
-  const photos = getPhotos(master.category);
+  const { groups } = useCategoryGroups();
+  const categoryLabel = resolveCategoryLabel(master.category, groups);
+  const cat = getCat(categoryLabel);
+  const photos = getPhotos(categoryLabel);
 
   return (
     <div className="fixed inset-0 z-50 bg-black/60 flex items-start justify-center overflow-y-auto py-8 px-4" onClick={onClose}>
@@ -191,7 +194,7 @@ export function MasterDetail({ master, onClose }: { master: Master; onClose: () 
           </button>
           <div className="relative z-10 flex flex-col items-center gap-2">
             <div className="w-20 h-20 rounded-2xl flex items-center justify-center shadow-lg" style={{ background: "rgba(255,255,255,0.2)", border: "2px solid rgba(255,255,255,0.4)" }}>
-              <CategoryIcon label={master.category} size={40} stroke="white" strokeWidth={1.5} />
+              <CategoryIcon label={categoryLabel} size={40} stroke="white" strokeWidth={1.5} />
             </div>
             <div className="flex items-center gap-2">
               <span className="bg-green-500 text-white text-[11px] font-black px-3 py-1 rounded-full flex items-center gap-1">
@@ -214,7 +217,7 @@ export function MasterDetail({ master, onClose }: { master: Master; onClose: () 
                 <span className="text-white font-black text-[11px] uppercase tracking-tight">MESTER</span>
               </div>
               <span className="text-[11px] font-black px-3 py-1 rounded-full" style={{ background: cat.bg, color: cat.color }}>
-                {master.category}
+                {categoryLabel}
               </span>
               <span className="text-xs text-gray-400 flex items-center gap-1 ml-auto">
                 <Eye className="w-3 h-3" /> {master.views.toLocaleString("hu-HU")}
@@ -374,7 +377,7 @@ export function MasterDetail({ master, onClose }: { master: Master; onClose: () 
 
           {/* Share buttons */}
           <ShareButtons
-            title={`${master.category} – szakmester.hu`}
+            title={`${categoryLabel} – szakmester.hu`}
             text={`${master.description.slice(0, 120)}... | ${master.city}, ${master.county} megye`}
             phone={"+36306547123"}
             url={`https://szakmester.hu/#/szakmesterek/${master.id}`}
@@ -435,8 +438,10 @@ function HighlightBadge({ master }: { master: Master }) {
 /* ─── Compact list card ─── */
 export function MasterCard({ master, onClick }: { master: Master; onClick?: () => void }) {
   const [showContact, setShowContact] = useState(false);
-  const cat = getCat(master.category);
-  const grp = GROUP_MAP[master.category];
+  const { groups } = useCategoryGroups();
+  const categoryLabel = resolveCategoryLabel(master.category, groups);
+  const cat = getCat(categoryLabel);
+  const grp = GROUP_MAP[categoryLabel];
   const highlightStyle = getHighlightStyle(master);
 
   return (
@@ -456,7 +461,7 @@ export function MasterCard({ master, onClick }: { master: Master; onClick?: () =
             <div
               className="w-14 h-14 rounded-xl flex items-center justify-center bg-white border border-gray-100"
             >
-              <CategoryIcon label={master.category} size={26} stroke="#1e3a8a" strokeWidth={1.5} />
+              <CategoryIcon label={categoryLabel} size={26} stroke="#1e3a8a" strokeWidth={1.5} />
             </div>
             {grp && (
               <div
@@ -482,8 +487,8 @@ export function MasterCard({ master, onClick }: { master: Master; onClick?: () =
           </div>
           {/* Category pill with profession emoji */}
           <span className="flex items-center gap-1 text-[10px] font-black px-2 py-0.5 rounded-full shrink-0 bg-white border border-[#1e3a8a40]" style={{ color: "#1e3a8a" }}>
-            <CategoryIcon label={master.category} size={12} stroke="#1e3a8a" strokeWidth={2} />
-            <span>{master.category}</span>
+            <CategoryIcon label={categoryLabel} size={12} stroke="#1e3a8a" strokeWidth={2} />
+            <span>{categoryLabel}</span>
           </span>
         </div>
 

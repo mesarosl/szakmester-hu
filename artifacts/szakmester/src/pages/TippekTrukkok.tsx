@@ -3,7 +3,6 @@ import { useSeo } from "@/hooks/useSeo";
 import { Search, Clock, ChevronRight, BookOpen, TrendingUp, X, ArrowLeft } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { AdBanner } from "@/components/home/AdBanner";
-import { FloatingAd } from "@/components/home/FloatingAd";
 import { Link } from "wouter";
 import { ShareButtons } from "@/components/shared/ShareButtons";
 
@@ -1096,7 +1095,7 @@ export function TippekTrukkok() {
               {featured.length > 0 ? "További cikkek" : "Cikkek"}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {rest.map((article, idx) => (
+              {rest.map((article) => (
                 <div key={article.id} className="contents">
                   <div
                     key={`a-${article.id}`}
@@ -1140,29 +1139,6 @@ export function TippekTrukkok() {
                       </div>
                     </div>
                   </div>
-                  {/* Native ad after every 3rd article */}
-                  {(idx + 1) % 3 === 0 && idx !== rest.length - 1 && (
-                    <Link key={`native-ad-${idx}`} href="/hirdetes-feladasa">
-                      <div className="cursor-pointer bg-gradient-to-br from-[#0f1f4a] to-[#1e3a8a] rounded-2xl overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col justify-between p-5 h-full min-h-[220px]">
-                        <div>
-                          <span className="text-[10px] font-black uppercase tracking-widest text-white/40 mb-3 block">Hirdetés</span>
-                          <div className="text-3xl mb-3">🏗️</div>
-                          <h3 className="font-black text-white text-sm leading-snug mb-2">
-                            Szakmester.hu prémium pozíció — Az Ön vállalkozása ide kerülhetne!
-                          </h3>
-                          <p className="text-blue-200 text-xs leading-relaxed">
-                            Napi 50 000+ látogató, célzott elérés, megbízható ügyfélkör.
-                          </p>
-                        </div>
-                        <div className="mt-4">
-                          <span className="inline-block bg-[#f97316] hover:bg-[#ea6c0a] text-white font-black text-xs px-4 py-2 rounded-lg transition-colors">
-                            Ajánlatkérés →
-                          </span>
-                          <div className="mt-2 text-[10px] text-white/30">szakmester.hu/reklamanyagok</div>
-                        </div>
-                      </div>
-                    </Link>
-                  )}
                 </div>
               ))}
             </div>
@@ -1195,7 +1171,6 @@ export function TippekTrukkok() {
           </div>
         </div>
       </div>
-      <FloatingAd />
     </div>
   );
 }

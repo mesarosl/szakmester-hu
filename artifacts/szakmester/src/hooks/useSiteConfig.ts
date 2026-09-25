@@ -39,7 +39,7 @@ const DEFAULT_CONFIG: SiteConfig = {
       image: "hero-1.png",
       title: "Magyarország szakember keresője",
       subtitle: "Villanyszerelőtől a kőművestig – minden szakma egy helyen, 24 órán belül!",
-      badge: "74+ szakma kategória",
+      badge: "Szakmakategóriák",
       cta: "Szakembert keresek",
       ctaLink: "/szakmesterek",
       ctaSecondary: "Hirdetést feladok",

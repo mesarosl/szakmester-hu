@@ -364,7 +364,7 @@ export function HungaryMap() {
                   <div className="mt-3 bg-gradient-to-r from-[#0f1f4a] to-[#1e3a8a] rounded-2xl p-4 text-white flex items-center gap-4">
                     <div className="flex-1">
                       <div className="text-sm font-black mb-0.5">Nem találja a szakmát?</div>
-                      <div className="text-blue-300 text-xs">74+ szakma, köztük biztos megtalálja</div>
+                      <div className="text-blue-300 text-xs">Böngésszen az aktuális szakmakategóriák között</div>
                     </div>
                     <Link href="/szakmesterek">
                       <button className="bg-[#f97316] hover:bg-[#ea6c0a] text-white font-black px-4 py-2.5 rounded-xl transition-colors text-sm whitespace-nowrap shadow-lg shadow-orange-900/30">

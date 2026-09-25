@@ -25,6 +25,7 @@ if (!basePath) {
     "BASE_PATH environment variable is required but was not provided.",
   );
 }
+const previewPrefix = basePath === "/" ? "" : basePath.replace(/\/$/, "");
 
 export default defineConfig({
   base: basePath,
@@ -63,6 +64,14 @@ export default defineConfig({
     strictPort: true,
     host: "0.0.0.0",
     allowedHosts: true,
+    // The Loopia-admin catalogue is authoritative; do not preview an older local JSON snapshot.
+    proxy: {
+      [`${previewPrefix}/data/categories.json`]: {
+        target: "https://www.szakmester.hu",
+        changeOrigin: true,
+        rewrite: (url) => url.slice(previewPrefix.length),
+      },
+    },
     fs: {
       strict: true,
     },

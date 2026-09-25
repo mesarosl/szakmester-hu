@@ -3,9 +3,12 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { useSiteConfig } from "@/hooks/useSiteConfig";
+import { useCategoryGroups } from "@/lib/categories-live";
 
 export function HeroSlider() {
   const { sliders } = useSiteConfig();
+  const { groups } = useCategoryGroups();
+  const categoryCount = groups.reduce((count, group) => count + group.items.length, 0);
   const [current, setCurrent] = useState(0);
   const [animating, setAnimating] = useState(false);
   const [zoom, setZoom] = useState(true);
@@ -61,7 +64,9 @@ export function HeroSlider() {
             }}
           >
             <span className="inline-block bg-[#f97316] text-white text-xs font-bold uppercase tracking-widest px-3 py-1 rounded mb-4">
-              {slide.badge}
+              {/^\d+\+?\s+szakma kategória$/i.test(slide.badge)
+                ? (categoryCount ? `${categoryCount} szakmakategória` : "Szakmakategóriák")
+                : slide.badge}
             </span>
             <h1 className="text-4xl md:text-6xl font-black text-white leading-tight mb-4 drop-shadow-lg">
               {slide.title}

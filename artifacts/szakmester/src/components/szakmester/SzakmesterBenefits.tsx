@@ -14,23 +14,6 @@ function useInView(threshold = 0.1) {
   return { ref, inView };
 }
 
-/* ── Animált számláló ── */
-function Counter({ target, suffix = "", inView }: { target: number; suffix?: string; inView: boolean }) {
-  const [val, setVal] = useState(0);
-  useEffect(() => {
-    if (!inView) return;
-    let start = 0;
-    const step = target / 40;
-    const timer = setInterval(() => {
-      start += step;
-      if (start >= target) { setVal(target); clearInterval(timer); }
-      else setVal(Math.floor(start));
-    }, 30);
-    return () => clearInterval(timer);
-  }, [inView, target]);
-  return <span>{val.toLocaleString("hu-HU")}{suffix}</span>;
-}
-
 /* ── Benefit kártya ── */
 function BenefitCard({ emoji, title, desc, detail, color, delay, inView }: {
   emoji: string; title: string; desc: string; detail: string[];
@@ -134,7 +117,6 @@ function WorkflowDiagram({ inView }: { inView: boolean }) {
 export function SzakmesterBenefits() {
   const benefitsView = useInView();
   const workerView = useInView();
-  const statsView = useInView();
   const trafficView = useInView();
 
   return (
@@ -151,7 +133,7 @@ export function SzakmesterBenefits() {
           </h2>
           <p className="text-blue-200 text-sm max-w-xl mx-auto">
             Ez az oldal nem csak keresőt üzemeltet — munkabörze, munkakereső adatbázis és szakember katalógus egyszerre.
-            Ezért olyan magas a látogatottság.
+            Ezek a felületek többféle módon segítik a szakemberek és a megrendelők egymásra találását.
           </p>
         </div>
       </div>
@@ -248,40 +230,6 @@ export function SzakmesterBenefits() {
         </div>
       </div>
 
-      {/* ── Statisztikák (animált számok) ── */}
-      <div ref={statsView.ref} className="bg-white py-10 px-4 border-b">
-        <div className="container mx-auto">
-          <p
-            className="text-center text-xs font-black uppercase tracking-widest text-gray-400 mb-6"
-            style={{ opacity: statsView.inView ? 1 : 0, transition: "opacity 0.5s ease" }}
-          >
-            Aktuális adatok
-          </p>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-            {[
-              { target: 282, suffix: "+", label: "Regisztrált\nszakember", color: "text-[#f97316]" },
-              { target: 2693, suffix: "", label: "Profil\nmegtekintés", color: "text-[#1e3a8a]" },
-              { target: 36, suffix: "", label: "Szakma\nkategória", color: "text-emerald-600" },
-              { target: 271, suffix: "+", label: "Lefedett\ntelepülés", color: "text-purple-600" },
-            ].map((s, i) => (
-              <div
-                key={i}
-                style={{
-                  opacity: statsView.inView ? 1 : 0,
-                  transform: statsView.inView ? "scale(1)" : "scale(0.85)",
-                  transition: `opacity 0.5s ease ${i * 100}ms, transform 0.5s ease ${i * 100}ms`,
-                }}
-              >
-                <div className={`text-4xl font-black ${s.color} mb-1`}>
-                  <Counter target={s.target} suffix={s.suffix} inView={statsView.inView} />
-                </div>
-                <p className="text-xs text-gray-500 font-semibold leading-tight whitespace-pre-line">{s.label}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
       {/* ── Miért ilyen látogatott ── */}
       <div ref={trafficView.ref} className="bg-gradient-to-br from-[#1e3a8a] to-[#0f1f4a] py-12 px-4">
         <div className="container mx-auto">
@@ -293,20 +241,20 @@ export function SzakmesterBenefits() {
             }}
           >
             <h3 className="text-xl font-black text-white mb-2">
-              📈 Miért ilyen látogatott ez az oldal?
+              Többféle lehetőség egy helyen
             </h3>
             <p className="text-blue-200 text-sm max-w-lg mx-auto">
-              Mert nem csak egy funkciót tölt be — ezért jönnek ide azok is, akik nem kifejezetten szakembert keresnek.
+              A szakemberkereső, a Munkabörze és a munkakeresők listája különböző igényekhez kínál kapcsolatfelvételi lehetőséget.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto mb-8">
-            <TrafficCard icon="🗺️" title="Interaktív Magyarország térkép" desc="Megye alapú keresés — sokan csak böngésznek, de közben megtalálják az Ön profilját" delay={0} inView={trafficView.inView} />
-            <TrafficCard icon="📋" title="Munkabörze oldal" desc="A hirdetők minden nap felkeresik — és miközben itt vannak, a szakembert is megnézik" delay={100} inView={trafficView.inView} />
-            <TrafficCard icon="🔍" title="Munkát keresők listája" desc="Vállalkozók és cégek keresnek kisegítőt — ők a szakembert is felkutatják" delay={200} inView={trafficView.inView} />
-            <TrafficCard icon="💡" title="Tippek & Trükkök blog" desc="Felhasználók a cikkek miatt jönnek, de a keresőben is rákattintanak a profilokra" delay={300} inView={trafficView.inView} />
-            <TrafficCard icon="🏠" title="Kategória böngésző" desc="12+ szakmakategória — az érdeklődők szakmánként böngészik a szakembereket" delay={400} inView={trafficView.inView} />
-            <TrafficCard icon="📣" title="Reklámok és bannerek" desc="Hirdetők is meglátogatják az oldalt — így az össz forgalom még magasabb" delay={500} inView={trafficView.inView} />
+            <TrafficCard icon="🗺️" title="Interaktív Magyarország térkép" desc="Megye alapú kereséssel böngészhet a szakemberek között" delay={0} inView={trafficView.inView} />
+            <TrafficCard icon="📋" title="Munkabörze oldal" desc="A megrendelők munkát hirdethetnek, a szakemberek pedig jelentkezhetnek" delay={100} inView={trafficView.inView} />
+            <TrafficCard icon="🔍" title="Munkát keresők listája" desc="A vállalkozások megtekinthetik a munkát keresők profiljait" delay={200} inView={trafficView.inView} />
+            <TrafficCard icon="💡" title="Tippek & Trükkök blog" desc="Tájékoztató cikkek a szakembereknek és megrendelőknek" delay={300} inView={trafficView.inView} />
+            <TrafficCard icon="🏠" title="Kategória böngésző" desc="Szakmák szerint szűrheti és tekintheti meg a szakembereket" delay={400} inView={trafficView.inView} />
+            <TrafficCard icon="📣" title="További tájékoztatók" desc="Hasznos tartalmak segítik az eligazodást a szolgáltatás felületein" delay={500} inView={trafficView.inView} />
           </div>
 
           {/* CTA */}
@@ -319,7 +267,7 @@ export function SzakmesterBenefits() {
             }}
           >
             <p className="text-blue-300 text-sm mb-4">
-              Mindez azt jelenti: az Ön profilja <strong className="text-white">sokkal több emberhez eljut</strong>, mint egy egyszerű hirdetőtáblán
+              Válassza az igényeinek megfelelő felületet, és tegye elérhetővé szakmai profilját
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               <Link href="/regisztracio/mester">

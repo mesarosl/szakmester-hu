@@ -14,7 +14,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import type { Job } from "@workspace/api-client-react";
 import { Link } from "wouter";
-import { AdBanner } from "@/components/home/AdBanner";
+import { resolveCategoryLabel, useCategoryGroups } from "@/lib/categories-live";
 
 /* Strip Hungarian accents for fuzzy matching */
 const normalize = (s: string) =>
@@ -52,7 +52,9 @@ const getCatColor = (cat: string) => {
 };
 
 function JobCard({ job }: { job: Job }) {
-  const color = getCatColor(job.category);
+  const { groups } = useCategoryGroups();
+  const categoryLabel = resolveCategoryLabel(job.category, groups);
+  const color = getCatColor(categoryLabel);
   const daysLeft = Math.max(0, Math.ceil((new Date(job.deadline).getTime() - Date.now()) / 86400000));
 
   return (
@@ -75,7 +77,7 @@ function JobCard({ job }: { job: Job }) {
               className="text-[11px] font-bold px-2 py-0.5 rounded-full"
               style={{ background: color.bg, color: color.text }}
             >
-              {job.category}
+              {categoryLabel}
             </span>
           </div>
         </div>
@@ -172,6 +174,8 @@ export function Munkaborze() {
   const [searchCity, setSearchCity] = useState("");
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const { groups: categoryGroups, loading: categoriesLoading, error: categoriesError } = useCategoryGroups();
+  const activeCategories = categoryGroups.flatMap((group) => group.items);
 
   const { data: jobs = [], isLoading, refetch } = useListJobs({
     city: searchCity || undefined,
@@ -187,14 +191,25 @@ export function Munkaborze() {
   });
 
   const onSubmit = (values: z.infer<typeof jobSchema>) => {
-    createJob.mutate(values, {
+    if (categoriesLoading || categoriesError || !activeCategories.some((category) => category.id === values.category)) {
+      form.setError("category", {
+        type: "validate",
+        message: categoriesLoading
+          ? "A szakmakategóriák betöltése folyamatban van."
+          : categoriesError
+            ? "A szakmakategóriák nem érhetők el."
+            : "A kiválasztott kategória már nem aktív. Válasszon másikat.",
+      });
+      return;
+    }
+    createJob.mutate({ data: values }, {
       onSuccess: () => {
-        toast.success("Sikeresen meghirdetve! A mesterek hamarosan értesülnek.");
+        toast.success("A hirdetést megkaptuk. Adminisztrátori jóváhagyás után jelenik meg.");
         setIsDialogOpen(false);
         form.reset();
         refetch();
       },
-      onError: () => toast.error("Hiba történt a feladás során."),
+      onError: (error) => toast.error(error instanceof Error ? error.message : "Hiba történt a feladás során."),
     });
   };
 
@@ -211,10 +226,10 @@ export function Munkaborze() {
         <div className="absolute inset-0 opacity-[0.04]"
           style={{ backgroundImage: "radial-gradient(circle, white 1.5px, transparent 1.5px)", backgroundSize: "28px 28px" }} />
         <div className="container mx-auto relative z-10">
-          <div className="flex flex-col lg:flex-row items-center gap-10">
+          <div className="max-w-4xl mx-auto">
 
             {/* LEFT: szöveg + gomb */}
-            <div className="flex-1">
+            <div className="w-full">
               <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 mb-3">
                 <Briefcase className="w-4 h-4 text-[#fbbf24]" />
                 <span className="text-[#fbbf24] text-xs font-black uppercase tracking-widest">Munkabörze</span>
@@ -254,7 +269,28 @@ export function Munkaborze() {
                       <FormField control={form.control} name="category" render={({ field }) => (
                         <FormItem>
                           <FormLabel className="font-bold">Szakma kategória <span className="text-red-400">*</span></FormLabel>
-                          <FormControl><Input {...field} placeholder="pl. Kőműves, Festő" /></FormControl>
+                          <FormControl>
+                            <select
+                              {...field}
+                              disabled={categoriesLoading || Boolean(categoriesError) || activeCategories.length === 0}
+                              className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-60"
+                            >
+                              <option value="">
+                                {categoriesLoading ? "Kategóriák betöltése..." : "Válasszon kategóriát..."}
+                              </option>
+                              {categoryGroups.map((group) => group.items.length > 0 && (
+                                <optgroup key={group.id} label={`${group.emoji} ${group.label}`}>
+                                  {group.items.map((category) => (
+                                    <option key={category.id} value={category.id}>{category.label}</option>
+                                  ))}
+                                </optgroup>
+                              ))}
+                            </select>
+                          </FormControl>
+                          {categoriesLoading && <p role="status" className="text-xs text-gray-500">Szakmakategóriák betöltése...</p>}
+                          {categoriesError && <p role="alert" className="text-xs text-red-600">Nem sikerült betölteni a szakmakategóriákat: {categoriesError}</p>}
+                          {!categoriesLoading && !categoriesError && activeCategories.length === 0 && <p role="status" className="text-xs text-gray-500">Jelenleg nincs elérhető szakmakategória.</p>}
+                          {!categoriesLoading && !categoriesError && field.value && !activeCategories.some((category) => category.id === field.value) && <p role="alert" className="text-xs text-amber-700">A kiválasztott kategória már nem aktív. Válasszon másikat.</p>}
                           <FormMessage />
                         </FormItem>
                       )} />
@@ -330,7 +366,7 @@ export function Munkaborze() {
                     </div>
                     <Button
                       type="submit"
-                      disabled={createJob.isPending}
+                      disabled={createJob.isPending || categoriesLoading || Boolean(categoriesError) || activeCategories.length === 0 || !activeCategories.some((category) => category.id === form.watch("category"))}
                       className="w-full h-12 text-base font-black bg-[#f97316] hover:bg-[#ea6c0a] text-white"
                     >
                       {createJob.isPending ? "Feltöltés..." : "🚀 Munka meghirdetése most"}
@@ -339,109 +375,6 @@ export function Munkaborze() {
                 </Form>
               </DialogContent>
               </Dialog>
-            </div>
-
-            {/* RIGHT: vizuális story — 2 megrendelő + 1 mester */}
-            <div className="shrink-0 w-full lg:w-[380px] flex flex-col gap-3">
-
-              {/* Megrendelő 1 — falazás */}
-              <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-4 flex items-center gap-4">
-                <div className="shrink-0 w-14 h-14 rounded-xl overflow-hidden border-2 border-white/30">
-                  <img
-                    src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80"
-                    alt="Megrendelő"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p className="text-white font-black text-sm">Kovács Péter</p>
-                  <p className="text-blue-200 text-xs mb-1.5">Budapest, XIV. ker.</p>
-                  <div className="bg-white/15 rounded-lg px-3 py-1.5 text-white text-xs font-medium">
-                    🧱 „Kerítés falazást keresek — 25 m"
-                  </div>
-                </div>
-                <div className="shrink-0">
-                  <span className="bg-green-400 text-green-900 text-[10px] font-black px-2 py-0.5 rounded-full">ÚJ</span>
-                </div>
-              </div>
-
-              {/* Megrendelő 2 — egyéb munka */}
-              <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-4 flex items-center gap-4">
-                <div className="shrink-0 w-14 h-14 rounded-xl overflow-hidden border-2 border-white/30">
-                  <img
-                    src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=120&q=80"
-                    alt="Megrendelő"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p className="text-white font-black text-sm">Nagy Éva</p>
-                  <p className="text-blue-200 text-xs mb-1.5">Debrecen</p>
-                  <div className="bg-white/15 rounded-lg px-3 py-1.5 text-white text-xs font-medium">
-                    🖌️ „Fürdőszoba csempézés, kb. 18 m²"
-                  </div>
-                </div>
-                <div className="shrink-0">
-                  <span className="bg-[#fbbf24] text-[#0f1f4a] text-[10px] font-black px-2 py-0.5 rounded-full">3 ajánlat</span>
-                </div>
-              </div>
-
-              {/* Nyíl + mester válasz */}
-              <div className="flex items-center gap-3 px-2">
-                <div className="flex-1 h-px bg-white/20" />
-                <span className="text-white/50 text-xs font-semibold">mester jelentkezik</span>
-                <div className="flex-1 h-px bg-white/20" />
-              </div>
-
-              {/* Mester — elfogadja */}
-              <div className="bg-[#f97316]/20 border-2 border-[#f97316]/50 rounded-2xl p-4 flex items-center gap-4">
-                <div className="shrink-0 w-14 h-14 rounded-xl overflow-hidden border-2 border-[#f97316]/60">
-                  <img
-                    src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=120&q=80"
-                    alt="Szakmester"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2 mb-0.5">
-                    <p className="text-white font-black text-sm">Szabó János mester</p>
-                    <span className="text-[10px] bg-[#f97316] text-white px-1.5 py-0.5 rounded font-bold">✓ Hitelesített</span>
-                  </div>
-                  <p className="text-orange-200 text-xs mb-1.5">Kőműves · ⭐ 4.9 · Pest megye</p>
-                  <div className="bg-[#f97316]/30 rounded-lg px-3 py-1.5 text-white text-xs font-medium">
-                    💬 „Megcsinálom! Holnap tudok menni — felhívom."
-                  </div>
-                </div>
-              </div>
-
-            </div>
-          </div>
-
-          {/* ── Google Ad sáv — hero alján ── */}
-          <div className="mt-8 border border-white/15 rounded-2xl overflow-hidden">
-            <div className="bg-white/5 px-3 py-1 flex items-center gap-2 border-b border-white/10">
-              <span className="text-[10px] text-white/40 uppercase tracking-widest font-bold">Hirdetés</span>
-            </div>
-            <div className="flex flex-col sm:flex-row items-center gap-6 px-6 py-5">
-              <div className="flex items-center gap-3 shrink-0">
-                <div className="w-12 h-12 rounded-xl bg-[#f97316]/20 border border-[#f97316]/40 flex items-center justify-center text-2xl">🎯</div>
-                <div>
-                  <p className="text-white font-black text-sm leading-tight">Hirdessen itt!</p>
-                  <p className="text-[#fbbf24] text-xs font-bold">Google Ads partnerfelület</p>
-                </div>
-              </div>
-              <div className="flex-1 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-blue-200">
-                <span className="flex items-center gap-1.5"><span className="text-green-400 font-black">✓</span> 50 000+ látogató / hó</span>
-                <span className="flex items-center gap-1.5"><span className="text-green-400 font-black">✓</span> Célzott helyi elérés</span>
-                <span className="flex items-center gap-1.5"><span className="text-green-400 font-black">✓</span> Szakember-célcsoport</span>
-                <span className="flex items-center gap-1.5"><span className="text-green-400 font-black">✓</span> Mérthető Google kampány</span>
-              </div>
-              <a
-                href="mailto:info@szakmester.hu?subject=Hirdetési ajánlatkérés"
-                className="shrink-0 bg-[#f97316] hover:bg-[#ea6c0a] text-white font-black px-5 py-2.5 rounded-xl text-sm transition-all hover:scale-105 whitespace-nowrap"
-              >
-                Ajánlatot kérek →
-              </a>
             </div>
           </div>
 
@@ -536,7 +469,8 @@ export function Munkaborze() {
               Összes ({jobs.length})
             </button>
             {categories.map((cat) => {
-              const c = getCatColor(cat);
+              const categoryLabel = resolveCategoryLabel(cat, categoryGroups);
+              const c = getCatColor(categoryLabel);
               return (
                 <button
                   key={cat}
@@ -546,7 +480,7 @@ export function Munkaborze() {
                   }`}
                   style={activeCategory === cat ? { background: c.text, color: "white" } : {}}
                 >
-                  {c.emoji} {cat}
+                  {c.emoji} {categoryLabel}
                 </button>
               );
             })}
@@ -617,8 +551,6 @@ export function Munkaborze() {
               ))}
             </div>
 
-            {/* Ad */}
-            <AdBanner variant="skyscraper" />
           </div>
         </div>
       </div>

@@ -25,14 +25,18 @@ function save(filename: string, data: unknown) {
 }
 
 /** Loopia PHP-admin által jóváhagyott adatok letöltése */
-async function fetchApproved(type: "masters" | "workers"): Promise<unknown[]> {
+async function fetchApproved(type: "masters" | "workers" | "jobs"): Promise<unknown[]> {
   const url = `https://www.szakmester.hu/php/approved-data.php?key=szak2024&type=${type}`;
   try {
     const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
-    if (!res.ok) return [];
+    if (!res.ok) {
+      if (type === "jobs") throw new Error(`Loopia approved jobs unavailable (${res.status}); refusing to omit approved PHP jobs`);
+      return [];
+    }
     const data = await res.json() as unknown;
     return Array.isArray(data) ? data : [];
   } catch {
+    if (type === "jobs") throw new Error("Loopia approved jobs unavailable; refusing to omit approved PHP jobs");
     console.log(`  ⚠️  Loopia ${type} lekérés sikertelen (offline?), kihagyva.`);
     return [];
   }
@@ -342,7 +346,43 @@ async function main() {
     approvedAt: j.approved_at,
     createdAt: j.created_at,
   }));
-  save("jobs-munkaborze.json", jobsJson);
+  // A Loopia adminban jóváhagyott hirdetések admin-data/-ban maradnak,
+  // ezért deploy előtt ezeket vissza kell merge-elni a publikus exportba.
+  const approvedPhpJobs = await fetchApproved("jobs") as Array<Record<string, unknown>>;
+  const jobsList = jobsJson as Array<Record<string, unknown>>;
+  const knownJobIds = new Set(jobsList.map((j) => String(j.id)));
+  let phpJobCount = 0;
+  let nextPhpJobId = Math.max(
+    1_000_000_000,
+    ...jobsList.map((j) => Number(j.id) + 1).filter(Number.isFinite),
+  );
+  for (const job of approvedPhpJobs) {
+    const sourceId = String(job.id ?? "");
+    if (sourceId && knownJobIds.has(sourceId)) continue;
+    const id = Number(job.id);
+    const publicJob = {
+      ...job,
+      id: Number.isSafeInteger(id) && id > 0 ? id : nextPhpJobId++,
+      title: String(job.title ?? ""),
+      description: String(job.description ?? ""),
+      category: String(job.category ?? ""),
+      city: String(job.city ?? ""),
+      county: String(job.county ?? ""),
+      startDate: job.startDate ?? null,
+      deadline: job.deadline ?? null,
+      posterName: String(job.posterName ?? ""),
+      phone: job.phone ?? null,
+      email: job.email ?? null,
+      images: Array.isArray(job.images) ? job.images : [],
+      approved: true,
+      source: "php-admin",
+    };
+    jobsList.push(publicJob);
+    if (sourceId) knownJobIds.add(sourceId);
+    phpJobCount++;
+  }
+  if (phpJobCount > 0) console.log(`  ➕ ${phpJobCount} Loopia-admin munkabörze hirdetés hozzáadva`);
+  save("jobs-munkaborze.json", jobsList);
 
   // ── 4. Kategóriák ─────────────────────────────────────────────────────
   const { rows: categories } = await client.query(`

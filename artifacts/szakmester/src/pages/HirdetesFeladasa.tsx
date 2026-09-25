@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useSeo } from "@/hooks/useSeo";
-import { CheckCircle, Star, Zap, Shield, Users, TrendingUp, Search, Tag } from "lucide-react";
+import { CheckCircle, Zap, Search, Tag } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -112,22 +112,6 @@ export function HirdetesFeladasa() {
       </div>
 
       <div className="container mx-auto px-4 py-12">
-        {/* Statisztikák */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
-          {[
-            { icon: Users, label: "Aktív felhasználó", value: "50 000+" },
-            { icon: TrendingUp, label: "Havi megtekintés", value: "200 000+" },
-            { icon: Star, label: "Értékelés átlag", value: "4.8 / 5" },
-            { icon: Shield, label: "Ellenőrzött mester", value: "100%" },
-          ].map(({ icon: Icon, label, value }) => (
-            <div key={label} className="bg-white rounded-xl p-5 text-center shadow-sm border">
-              <Icon className="w-8 h-8 text-[#f97316] mx-auto mb-2" />
-              <div className="text-2xl font-black text-[#1e3a8a]">{value}</div>
-              <div className="text-sm text-gray-500 mt-1">{label}</div>
-            </div>
-          ))}
-        </div>
-
         {/* Csomagok */}
         <h2 className="text-2xl font-black text-center text-[#1e3a8a] mb-8">Válasszon csomagot</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">

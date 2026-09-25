@@ -82,3 +82,8 @@ function getSnapshot() { return state; }
 export function useCategoryGroups(): CategoryState {
   return useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
 }
+
+/** Resolves slug-based records to the current display name, preserving legacy names. */
+export function resolveCategoryLabel(category: string, groups: CatGroup[]): string {
+  return groups.flatMap((group) => group.items).find((item) => item.id === category)?.label ?? category;
+}

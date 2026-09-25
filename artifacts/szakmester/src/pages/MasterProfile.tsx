@@ -7,12 +7,15 @@ import { Button } from "@/components/ui/button";
 import { useSeo } from "@/hooks/useSeo";
 import { getCategoryKeywords, getMasterDescription, getImageAlt } from "@/lib/seoKeywords";
 import { LikeButton } from "@/components/shared/LikeButton";
+import { resolveCategoryLabel, useCategoryGroups } from "@/lib/categories-live";
 
 export function MasterProfile() {
   const params = useParams();
   const id = parseInt(params.id || "0", 10);
+  const { groups } = useCategoryGroups();
 
   const { data: master, isLoading } = useGetMaster(id, { query: { enabled: !!id } });
+  const categoryLabel = master ? resolveCategoryLabel(master.category, groups) : "";
   const recordView = useRecordMasterView();
 
   useEffect(() => {
@@ -20,9 +23,9 @@ export function MasterProfile() {
   }, [id]);
 
   /* ── Dinamikus SEO ── */
-  const seoTitle    = master ? `${master.name} – ${master.category} | ${master.city} | SZAKMESTER.HU` : "Szakember profil | SZAKMESTER.HU";
-  const seoDesc     = master ? getMasterDescription(master.name, master.category, master.city, master.county ?? undefined, master.description ?? undefined) : "";
-  const seoKeywords = master ? getCategoryKeywords(master.category, master.city, master.county ?? undefined) : "";
+  const seoTitle    = master ? `${master.name} – ${categoryLabel} | ${master.city} | SZAKMESTER.HU` : "Szakember profil | SZAKMESTER.HU";
+  const seoDesc     = master ? getMasterDescription(master.name, categoryLabel, master.city, master.county ?? undefined, master.description ?? undefined) : "";
+  const seoKeywords = master ? getCategoryKeywords(categoryLabel, master.city, master.county ?? undefined) : "";
   const seoImage    = master?.image ?? undefined;
   const canonical   = master ? `/szakmesterek/${master.id}` : "/szakmesterek";
 
@@ -37,7 +40,7 @@ export function MasterProfile() {
       "@context": "https://schema.org",
       "@type": "LocalBusiness",
       "name": master.name,
-      "description": master.description ?? `${master.category} szakember ${master.city}ben`,
+      "description": master.description ?? `${categoryLabel} szakember ${master.city}ben`,
       "image": master.image ?? "",
       "telephone": master.phone ?? "",
       "email": master.email ?? "",
@@ -53,7 +56,7 @@ export function MasterProfile() {
       },
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
-        "name": master.category,
+        "name": categoryLabel,
       },
       "aggregateRating": {
         "@type": "AggregateRating",
@@ -72,7 +75,7 @@ export function MasterProfile() {
     return <div className="container mx-auto px-4 py-12 text-center text-xl font-bold">Mester nem található.</div>;
   }
 
-  const imgAlt = getImageAlt("master", master.name, master.category, master.city);
+  const imgAlt = getImageAlt("master", master.name, categoryLabel, master.city);
 
   return (
     <div className="container mx-auto px-4 py-12">
@@ -86,7 +89,7 @@ export function MasterProfile() {
                 <img
                   src={master.image}
                   alt={imgAlt}
-                  title={`${master.name} – ${master.category} szakember, ${master.city}`}
+                  title={`${master.name} – ${categoryLabel} szakember, ${master.city}`}
                   className="w-full h-full object-cover"
                   loading="eager"
                 />
@@ -98,7 +101,7 @@ export function MasterProfile() {
             </div>
             <div className="p-6 flex flex-col gap-4">
               <div className="flex items-center justify-between">
-                <Badge variant="secondary" className="bg-blue-50 text-primary hover:bg-blue-100">{master.category}</Badge>
+                <Badge variant="secondary" className="bg-blue-50 text-primary hover:bg-blue-100">{categoryLabel}</Badge>
                 <div className="flex items-center gap-1 text-amber-500 font-bold">
                   <Star className="w-4 h-4 fill-current" aria-hidden /> 4.9
                 </div>
@@ -137,7 +140,7 @@ export function MasterProfile() {
           <div>
             <h1 className="text-4xl font-extrabold text-primary mb-4">{master.name}</h1>
             <p className="text-lg text-muted-foreground mb-2">
-              {master.category} szakember — {master.city}{master.county ? `, ${master.county} megye` : ""}
+              {categoryLabel} szakember — {master.city}{master.county ? `, ${master.county} megye` : ""}
             </p>
             <div className="flex items-center gap-4 text-sm text-muted-foreground border-b pb-6">
               <div className="flex items-center gap-1">

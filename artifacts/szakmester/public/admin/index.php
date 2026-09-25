@@ -158,13 +158,33 @@ function readJson(string $f): array {
     $d = json_decode(file_get_contents($f), true);
     return is_array($d) ? $d : [];
 }
-function writeJson(string $f, array $d): void {
-    file_put_contents($f, json_encode($d, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+function writeJson(string $f, array $d): bool {
+    $json = json_encode($d, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
+    return $json !== false && file_put_contents($f, $json, LOCK_EX) === strlen($json);
 }
 function nextId(array $items): int {
     if (empty($items)) return 1;
     $ids = array_filter(array_column($items, 'id'), 'is_int');
     return empty($ids) ? 1 : max($ids) + 1;
+}
+function activeCategorySlug(string $value): ?string {
+    foreach (readJson(CATEGORIES_DATA_FILE) as $cat) {
+        if (!empty($cat['isActive']) && !empty($cat['slug'])
+            && ($value === $cat['slug'] || $value === ($cat['name'] ?? ''))) {
+            return $cat['slug'];
+        }
+    }
+    return null;
+}
+function categoryLabel(string $value): string {
+    static $labels = null;
+    if ($labels === null) {
+        $labels = [];
+        foreach (readJson(CATEGORIES_DATA_FILE) as $cat) {
+            if (!empty($cat['slug']) && !empty($cat['name'])) $labels[$cat['slug']] = $cat['name'];
+        }
+    }
+    return $labels[$value] ?? $value;
 }
 function h(mixed $s): string { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
 function nowStr(): string { return date('Y-m-d H:i:s'); }
@@ -457,12 +477,15 @@ if ($tab === 'masters') {
         writeJson(MASTERS_FILE, $masters);
         $msg = 'Mester törölve.'; $action = '';
     }
+    if ($action === 'save' && $_SERVER['REQUEST_METHOD'] === 'POST' && canDo('masters') && activeCategorySlug(trim($_POST['category'] ?? '')) === null) {
+        $msgType = 'error'; $msg = 'Válasszon aktív kategóriát a kategórialistából.'; $action = 'edit';
+    }
     if ($action === 'save' && $_SERVER['REQUEST_METHOD'] === 'POST' && canDo('masters')) {
         $ex = $id ? (current(array_filter($masters, fn($m) => $m['id'] === $id)) ?: []) : [];
         $item = array_merge($ex, [
             'id'          => $id ?? nextId($masters),
             'name'        => trim($_POST['name'] ?? ''),
-            'category'    => trim($_POST['category'] ?? ''),
+            'category'    => activeCategorySlug(trim($_POST['category'] ?? '')),
             'city'        => trim($_POST['city'] ?? ''),
             'county'      => trim($_POST['county'] ?? ''),
             'zip_code'    => trim($_POST['zip_code'] ?? '') ?: null,
@@ -544,10 +567,36 @@ if ($tab === 'workers') {
 // ── HIRDETÉSEK (munkabörze) ───────────────────────────────────────────────────
 if ($tab === 'jobs') {
     $jobs = readJson(JOBS_FILE);
+    $pendingSubmissionsFile = ADM_DIR . 'pending-job.json';
+    $approvedSubmissionsFile = ADM_DIR . 'approved-jobs.json';
+    $pendingSubmissions = readJson($pendingSubmissionsFile);
+    $approvedSubmissions = readJson($approvedSubmissionsFile);
+    $knownJobIds = array_map(fn($j) => (int)($j['id'] ?? 0), $jobs);
+    foreach ($approvedSubmissions as $submittedJob) {
+        $submittedJob['approved'] = true;
+        $submittedJob['submissionPending'] = false;
+        if (!in_array((int)($submittedJob['id'] ?? 0), $knownJobIds, true)) {
+            $jobs[] = $submittedJob;
+            $knownJobIds[] = (int)($submittedJob['id'] ?? 0);
+        }
+    }
+    foreach ($pendingSubmissions as $submittedJob) {
+        if (($submittedJob['status'] ?? 'pending') === 'approved') continue;
+        if (!in_array((int)($submittedJob['id'] ?? 0), $knownJobIds, true)) {
+            $submittedJob['submissionPending'] = true;
+            if (($submittedJob['status'] ?? 'pending') === 'rejected') {
+                $submittedJob['rejected'] = true;
+                $submittedJob['rejectReason'] = $submittedJob['rejectReason'] ?? '';
+            }
+            $jobs[] = $submittedJob;
+            $knownJobIds[] = (int)($submittedJob['id'] ?? 0);
+        }
+    }
 
     if ($action === 'approve' && $id && canDo('jobs')) {
         $days = isset($_POST['duration']) ? (int)$_POST['duration'] : 30;
         if ($days < 1) $days = 30;
+        $approvedSubmission = null;
         foreach ($jobs as &$j) {
             if ($j['id'] === $id) {
                 $j['approved']     = true;
@@ -556,10 +605,41 @@ if ($tab === 'jobs') {
                 $j['expiresAt']    = addDays($days);
                 $j['rejected']     = false;
                 $j['rejectReason'] = null;
+                if (!empty($j['submissionPending'])) {
+                    unset($j['submissionPending'], $j['pendingType'], $j['status']);
+                    $j['source'] = 'php-admin';
+                    $approvedSubmission = $j;
+                }
                 break;
             }
         }
-        writeJson(JOBS_FILE, $jobs); $msg = "Hirdetés jóváhagyva — {$days} napra."; $action = '';
+        unset($j);
+        $publicJobs = array_values(array_filter($jobs, fn($job) => empty($job['submissionPending'])));
+        $approvedSaved = true;
+        if ($approvedSubmission !== null) {
+            $approvedSubmissions = array_values(array_filter($approvedSubmissions, fn($job) => (int)($job['id'] ?? 0) !== $id));
+            $approvedSubmissions[] = $approvedSubmission;
+            $approvedSaved = writeJson($approvedSubmissionsFile, $approvedSubmissions);
+            if ($approvedSaved) {
+                foreach ($pendingSubmissions as &$pendingJob) {
+                    if ((int)($pendingJob['id'] ?? 0) === $id) {
+                        $pendingJob['status'] = 'approved';
+                        $pendingJob['approvedAt'] = nowStr();
+                        break;
+                    }
+                }
+                unset($pendingJob);
+                writeJson($pendingSubmissionsFile, $pendingSubmissions);
+            }
+        }
+        if (!$approvedSaved || !writeJson(JOBS_FILE, $publicJobs)) {
+            $msgType = 'danger';
+            $msg = 'A hirdetés jóváhagyása nem menthető. Próbálja újra később.';
+            $jobs = readJson(JOBS_FILE);
+        } else {
+            $msg = "Hirdetés jóváhagyva — {$days} napra.";
+        }
+        $action = '';
     }
 
     if ($action === 'reject' && $id && canDo('jobs')) {
@@ -579,21 +659,41 @@ if ($tab === 'jobs') {
                 break;
             }
         }
-        writeJson(JOBS_FILE, $jobs); $msg = 'Hirdetés elutasítva — értesítő email elküldve.'; $action = '';
+        unset($j);
+        foreach ($pendingSubmissions as &$pendingJob) {
+            if ((int)($pendingJob['id'] ?? 0) === $id) {
+                $pendingJob['status'] = 'rejected';
+                $pendingJob['rejectedAt'] = nowStr();
+                $pendingJob['rejectReason'] = $reason;
+                break;
+            }
+        }
+        unset($pendingJob);
+        writeJson($pendingSubmissionsFile, $pendingSubmissions);
+        $publicJobs = array_values(array_filter($jobs, fn($job) => empty($job['submissionPending'])));
+        writeJson(JOBS_FILE, $publicJobs); $msg = 'Hirdetés elutasítva — értesítő email elküldve.'; $action = '';
     }
 
     if ($action === 'delete' && $id && canDo('jobs')) {
         $jobs = array_values(array_filter($jobs, fn($j) => $j['id'] !== $id));
-        writeJson(JOBS_FILE, $jobs); $msg = 'Hirdetés törölve.'; $action = '';
+        $pendingSubmissions = array_values(array_filter($pendingSubmissions, fn($j) => (int)($j['id'] ?? 0) !== $id));
+        $approvedSubmissions = array_values(array_filter($approvedSubmissions, fn($j) => (int)($j['id'] ?? 0) !== $id));
+        writeJson($pendingSubmissionsFile, $pendingSubmissions);
+        writeJson($approvedSubmissionsFile, $approvedSubmissions);
+        $publicJobs = array_values(array_filter($jobs, fn($job) => empty($job['submissionPending'])));
+        writeJson(JOBS_FILE, $publicJobs); $msg = 'Hirdetés törölve.'; $action = '';
     }
 
+    if ($action === 'save' && $_SERVER['REQUEST_METHOD'] === 'POST' && canDo('jobs') && activeCategorySlug(trim($_POST['category'] ?? '')) === null) {
+        $msgType = 'error'; $msg = 'Válasszon aktív kategóriát a kategórialistából.'; $action = 'edit';
+    }
     if ($action === 'save' && $_SERVER['REQUEST_METHOD'] === 'POST' && canDo('jobs')) {
         $ex = $id ? (current(array_filter($jobs, fn($j) => $j['id'] === $id)) ?: []) : [];
         $item = array_merge($ex, [
             'id'          => $id ?? nextId($jobs),
             'title'       => trim($_POST['title'] ?? ''),
             'description' => trim($_POST['description'] ?? ''),
-            'category'    => trim($_POST['category'] ?? ''),
+            'category'    => activeCategorySlug(trim($_POST['category'] ?? '')),
             'city'        => trim($_POST['city'] ?? ''),
             'county'      => trim($_POST['county'] ?? ''),
             'posterName'  => trim($_POST['posterName'] ?? ''),
@@ -605,7 +705,16 @@ if ($tab === 'jobs') {
         ]);
         if ($id) { foreach ($jobs as &$j) { if ($j['id'] === $id) { $j = $item; break; } } }
         else { $jobs[] = $item; }
-        writeJson(JOBS_FILE, $jobs);
+        $publicJobs = array_values(array_filter($jobs, fn($job) => empty($job['submissionPending'])));
+        writeJson(JOBS_FILE, $publicJobs);
+        foreach ($pendingSubmissions as &$pendingJob) {
+            if ((int)($pendingJob['id'] ?? 0) === (int)$item['id']) {
+                $pendingJob = array_merge($pendingJob, $item);
+                break;
+            }
+        }
+        unset($pendingJob);
+        writeJson($pendingSubmissionsFile, $pendingSubmissions);
         $msg = $id ? 'Hirdetés módosítva.' : 'Új hirdetés hozzáadva.';
         $id = null; $action = '';
     }
@@ -919,12 +1028,17 @@ if ($tab === 'pending' && canDo('masters')) {
             }
         }
         unset($p);
+        if ($found && activeCategorySlug((string)($found['categorySlug'] ?? '')) === null) {
+            $msgType = 'error';
+            $msg = 'A mester kategóriája már nem aktív. Válasszon érvényes kategóriát a szerkesztésnél.';
+            $found = null;
+        }
         if ($found) {
             writeJson(PENDING_MESTER_FILE, $pendings);
             $newMaster = [
                 'id'          => 0, // ideiglenes, merge-nél felülíródik
                 'name'        => trim(($found['firstName'] ?? '') . ' ' . ($found['lastName'] ?? '')),
-                'category'    => $found['categorySlug'] ?? '',
+                'category'    => activeCategorySlug((string)($found['categorySlug'] ?? '')),
                 'city'        => $found['city'] ?? '',
                 'county'      => $found['county'] ?? '',
                 'zipCode'     => $found['zipCode'] ?? null,
@@ -1008,6 +1122,9 @@ if ($tab === 'pending' && canDo('masters')) {
         }
         $msg = 'Mester regisztráció elutasítva.'; $action = '';
     }
+    if ($action === 'save-mester-edit' && $_SERVER['REQUEST_METHOD'] === 'POST' && isAdmin() && activeCategorySlug(trim($_POST['categorySlug'] ?? '')) === null) {
+        $msgType = 'error'; $msg = 'Válasszon aktív kategóriát a kategórialistából.'; $action = 'edit-mester';
+    }
     if ($action === 'save-mester-edit' && $_SERVER['REQUEST_METHOD'] === 'POST' && isAdmin()) {
         $pendings = readJson(PENDING_MESTER_FILE);
         foreach ($pendings as &$p) {
@@ -1020,7 +1137,7 @@ if ($tab === 'pending' && canDo('masters')) {
                 $p['city']         = trim($_POST['city']         ?? $p['city']        ?? '');
                 $p['county']       = trim($_POST['county']       ?? $p['county']      ?? '');
                 $p['description']  = trim($_POST['description']  ?? $p['description'] ?? '');
-                $p['categorySlug'] = trim($_POST['categorySlug'] ?? $p['categorySlug'] ?? '');
+                $p['categorySlug'] = activeCategorySlug(trim($_POST['categorySlug'] ?? ''));
                 $p['whatsapp']     = trim($_POST['whatsapp']     ?? '') ?: null;
                 $p['facebook']     = trim($_POST['facebook']     ?? '') ?: null;
                 $p['instagram']    = trim($_POST['instagram']    ?? '') ?: null;
@@ -1051,6 +1168,7 @@ if ($tab === 'pending' && canDo('masters')) {
                 'email'       => $found['email'] ?? '',
                 'phone'       => $found['phone'] ?? '',
                 'specialty'   => $found['specialty'] ?? '',
+                'categorySlugs' => $found['categorySlugs'] ?? [],
                 'county'      => $found['county'] ?? '',
                 'city'        => $found['city'] ?? '',
                 'birthYear'   => $found['birthYear'] ?? null,
@@ -1122,15 +1240,16 @@ if ($tab === 'pending' && canDo('masters')) {
     if ($action === 'add-suggested-category') {
         $catName = trim(urldecode($_GET['cat'] ?? ''));
         if ($catName) {
-            $extraCats = readJson(EXTRA_CATEGORIES_FILE);
-            $exists = false;
-            foreach ($extraCats as $ec) {
-                if (mb_strtolower($ec['name'] ?? '') === mb_strtolower($catName)) { $exists = true; break; }
-            }
-            if (!$exists) {
-                $extraCats[] = ['name' => $catName, 'group' => 'egyeb', 'addedAt' => nowStr()];
-                writeJson(EXTRA_CATEGORIES_FILE, $extraCats);
-                $msg = "✅ \"$catName\" kategória hozzáadva a listához!";
+            $cats = readJson(CATEGORIES_DATA_FILE);
+            $transliterated = function_exists('iconv') ? @iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $catName) : false;
+            $slug = $transliterated === false ? '' : trim(strtolower(preg_replace('/[^a-z0-9]+/i', '-', $transliterated)), '-');
+            $exists = array_filter($cats, fn($cat) => mb_strtolower($cat['name'] ?? '') === mb_strtolower($catName) || ($slug !== '' && ($cat['slug'] ?? '') === $slug));
+            if ($slug === '') {
+                $msgType = 'error'; $msg = 'A kategória URL-azonosítója nem állítható elő. Adja hozzá a Kategóriák lapon.';
+            } elseif (!$exists) {
+                $cats[] = ['id' => nextId($cats), 'name' => $catName, 'slug' => $slug, 'icon' => '🛠️', 'group' => 'egyeb', 'sortOrder' => max(array_map(fn($cat) => ($cat['group'] ?? '') === 'egyeb' ? (int)($cat['sortOrder'] ?? 0) : 0, $cats) ?: [0]) + 1, 'isActive' => true];
+                writeJson(CATEGORIES_DATA_FILE, $cats);
+                $msg = "✅ \"$catName\" aktív kategória lett; a regisztrációban is megjelenik.";
             } else {
                 $msg = "⚠️ Ez a kategória már szerepel a listában.";
             }
@@ -1180,7 +1299,7 @@ if ($tab === 'settings' && isAdmin()) {
 // ═══════════════════════════════════════════════════════════════════════════════
 $masters      = readJson(MASTERS_FILE);
 $workers      = readJson(WORKERS_FILE);
-$jobs         = readJson(JOBS_FILE);
+$jobs         = ($tab === 'jobs' && isset($jobs)) ? $jobs : readJson(JOBS_FILE);
 $articles     = readJson(ARTICLES_FILE);
 $banners      = readJson(BANNERS_FILE);
 $mods         = readJson(MODS_FILE);
@@ -1219,15 +1338,14 @@ $rejectedJobs = array_filter($jobs, fn($j) => !empty($j['rejected']));
 $expiredJobs  = array_filter($jobs, fn($j) => !empty($j['approved']) && !empty($j['expiresAt']) && isExpired($j['expiresAt']));
 
 $CATEGORIES = [];
-foreach (readJson(CATEGORIES_DATA_FILE) as $cat) {
-    if (!empty($cat['isActive']) && !empty($cat['name']) && in_array($cat['group'] ?? '', ['haz', 'auto', 'egyeb'], true)) {
-        $CATEGORIES[] = $cat['name'];
-    }
-}
-// Admin által jóváhagyott extra kategóriák
-foreach (readJson(EXTRA_CATEGORIES_FILE) as $ec) {
-    if (!empty($ec['name']) && !in_array($ec['name'], $CATEGORIES)) $CATEGORIES[] = $ec['name'];
-}
+$categoryRows = array_values(array_filter(readJson(CATEGORIES_DATA_FILE), fn($cat) =>
+    !empty($cat['isActive']) && !empty($cat['slug']) && !empty($cat['name'])
+    && in_array($cat['group'] ?? '', ['haz', 'auto', 'egyeb'], true)));
+usort($categoryRows, fn($a, $b) =>
+    (array_search($a['group'], ['haz', 'auto', 'egyeb'], true) <=> array_search($b['group'], ['haz', 'auto', 'egyeb'], true))
+    ?: ((int)($a['sortOrder'] ?? 0) <=> (int)($b['sortOrder'] ?? 0))
+    ?: ((int)($a['id'] ?? 0) <=> (int)($b['id'] ?? 0)));
+foreach ($categoryRows as $cat) $CATEGORIES[$cat['slug']] = $cat['name'];
 $COUNTIES = [
     'Budapest','Pest','Fejér','Komárom-Esztergom','Veszprém',
     'Győr-Moson-Sopron','Vas','Zala','Somogy','Tolna','Baranya',
@@ -1430,7 +1548,7 @@ if ($tab === 'dashboard'): ?>
     <?php else: ?>
     <table class="table table-sm table-hover mb-2"><thead><tr><th>Cím</th><th>Kategória</th><th>Hirdető</th></tr></thead><tbody>
       <?php foreach (array_slice(array_values($pendingJobs),0,6) as $j): ?>
-      <tr><td><a href="?tab=jobs&filter=pending" class="fw-bold text-decoration-none"><?= h($j['title']) ?></a></td><td><span class="bc bc-cat"><?= h($j['category']) ?></span></td><td><?= h($j['posterName'] ?? '') ?></td></tr>
+      <tr><td><a href="?tab=jobs&filter=pending" class="fw-bold text-decoration-none"><?= h($j['title']) ?></a></td><td><span class="bc bc-cat"><?= h(categoryLabel($j['category'])) ?></span></td><td><?= h($j['posterName'] ?? '') ?></td></tr>
       <?php endforeach; ?>
     </tbody></table>
     <a href="?tab=jobs&filter=pending" class="btn btn-orange btn-sm">Összes moderálása →</a>
@@ -1440,7 +1558,7 @@ if ($tab === 'dashboard'): ?>
     <h6 class="fw-black mb-3" style="color:var(--navy)">👷 Utolsó 5 mester</h6>
     <table class="table table-sm table-hover mb-2"><thead><tr><th>Név</th><th>Kategória</th><th>Város</th></tr></thead><tbody>
       <?php foreach (array_slice(array_reverse($masters),0,5) as $m): ?>
-      <tr><td class="fw-bold"><?= h($m['name']) ?></td><td><span class="bc bc-cat"><?= h($m['category']) ?></span></td><td><?= h($m['city']) ?></td></tr>
+      <tr><td class="fw-bold"><?= h($m['name']) ?></td><td><span class="bc bc-cat"><?= h(categoryLabel($m['category'])) ?></span></td><td><?= h($m['city']) ?></td></tr>
       <?php endforeach; ?>
     </tbody></table>
     <a href="?tab=masters&action=add" class="btn btn-orange btn-sm">+ Új mester</a>
@@ -1547,7 +1665,7 @@ $editPW = ($action === 'edit-munkas' && $id) ? (current(array_filter($allPending
       <td><a href="mailto:<?= h($pm['email']??'') ?>"><?= h($pm['email']??'-') ?></a></td>
       <td><?= h($pm['phone']??'-') ?><?php if(!empty($pm['whatsapp'])): ?><br><small class="text-success">WA: <?= h($pm['whatsapp']) ?></small><?php endif; ?></td>
       <td>
-        <span class="bc bc-cat"><?= h($pm['categorySlug']??'-') ?></span>
+        <span class="bc bc-cat"><?= h(categoryLabel($pm['categorySlug']??'-')) ?></span>
         <?php if(!empty($pm['suggestedCategory'])): ?>
         <br><span class="badge bg-warning text-dark mt-1" title="Javasolt kategória">💡 <?= h($pm['suggestedCategory']) ?></span>
         <?php endif; ?>
@@ -1806,7 +1924,7 @@ if ($action==='edit'||$action==='add'): ?>
         <tr data-county="<?= h($m['county']??'') ?>">
           <td class="text-muted small"><?= $m['id'] ?></td>
           <td class="fw-bold"><?= h($m['name']) ?></td>
-          <td><span class="bc bc-cat"><?= h($m['category']) ?></span></td>
+          <td><span class="bc bc-cat"><?= h(categoryLabel($m['category'])) ?></span></td>
           <td><?= h($m['city']) ?></td>
           <td><?= h($m['county']) ?></td>
           <td><?= h($m['phone']??'') ?></td>
@@ -1979,7 +2097,7 @@ elseif ($tab === 'jobs'):
             ><?= h($j['title']) ?></a>
             <br><small class="text-muted"><?= mb_substr(h($j['description']),0,60) ?>…</small>
           </td>
-          <td><span class="bc bc-cat"><?= h($j['category']) ?></span></td>
+          <td><span class="bc bc-cat"><?= h(categoryLabel($j['category'])) ?></span></td>
           <td><?= h($j['city']) ?></td>
           <td><?= h($j['posterName']??'') ?><br><small class="text-muted"><?= h($j['phone']??'') ?></small></td>
           <td>

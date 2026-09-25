@@ -1,8 +1,11 @@
 import { useSeo } from "@/hooks/useSeo";
+import { useGetSzakmesterStats } from "@workspace/api-client-react";
 import { Link } from "wouter";
 import { ChevronRight, Users, Target, Heart, Award } from "lucide-react";
 
 export function Rolunk() {
+  const { data: stats } = useGetSzakmesterStats();
+
   useSeo({
     title: "Rólunk | Szakmester.hu",
     description: "Ismerje meg a Szakmester.hu csapatát és küldetését. Magyarország megbízható szakember-kereső platformja.",
@@ -59,20 +62,29 @@ export function Rolunk() {
           </div>
         </div>
 
-        {/* Számok */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {[
-            { num: "282+", label: "Regisztrált szakmester" },
-            { num: "270+", label: "Lefedett település" },
-            { num: "12+", label: "Szakterület" },
-            { num: "20", label: "Magyar megye" },
-          ].map(({ num, label }) => (
-            <div key={label} className="bg-white rounded-2xl border border-gray-100 p-6 text-center">
-              <div className="text-3xl font-black text-[#f97316] mb-1">{num}</div>
-              <div className="text-sm text-gray-500 font-semibold">{label}</div>
-            </div>
-          ))}
-        </div>
+        {/* Valós, API-ból érkező platformadatok */}
+        {stats ? (
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+            {[
+              { num: stats.totalMasters, label: "Regisztrált szakmester" },
+              { num: stats.totalJobs, label: "Kiadott munka" },
+              { num: stats.totalViews, label: "Profilmegtekintés" },
+              { num: stats.totalCategories, label: "Szakmakategória" },
+              { num: stats.totalCities, label: "Lefedett település" },
+            ].map(({ num, label }) => (
+              <div key={label} className="bg-white rounded-2xl border border-gray-100 p-6 text-center">
+                <div className="text-3xl font-black text-[#f97316] mb-1">
+                  {num?.toLocaleString("hu-HU") ?? "—"}
+                </div>
+                <div className="text-sm text-gray-500 font-semibold">{label}</div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p className="text-center text-sm text-gray-500" role="status">
+            A platform statisztikái jelenleg nem érhetők el.
+          </p>
+        )}
 
         {/* Hogyan működik */}
         <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 md:p-12">

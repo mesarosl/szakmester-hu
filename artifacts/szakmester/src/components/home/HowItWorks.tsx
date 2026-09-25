@@ -1,48 +1,8 @@
 import { useState, useEffect, useRef } from "react";
 import { Link } from "wouter";
-import { Lock, Eye, EyeOff, ChevronRight, UserCheck, Hammer } from "lucide-react";
+import { Lock, Eye, ChevronRight, UserCheck, Hammer } from "lucide-react";
 
-/* ── Real worker photo collage data ───────────────────── */
-const WORKER_PHOTOS = [
-  {
-    url: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=85",
-    label: "Építőmunkás",
-    emoji: "🏗️",
-    tall: true,
-  },
-  {
-    url: "https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=600&q=85",
-    label: "Festő & Mázoló",
-    emoji: "🖌️",
-    tall: false,
-  },
-  {
-    url: "https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=600&q=85",
-    label: "Villanyszerelő",
-    emoji: "⚡",
-    tall: false,
-  },
-  {
-    url: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=600&q=85",
-    label: "Építész csapat",
-    emoji: "👷",
-    tall: true,
-  },
-  {
-    url: "https://images.unsplash.com/photo-1588854337115-1c67d9247e4d?auto=format&fit=crop&w=600&q=85",
-    label: "Asztalos",
-    emoji: "🪵",
-    tall: false,
-  },
-  {
-    url: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=600&q=85",
-    label: "Gipszkartonozó",
-    emoji: "🧱",
-    tall: false,
-  },
-];
-
-/* ── Vertical timeline steps with real photos ──────────── */
+/* ── Vertical instructional timeline steps ─────────────── */
 const STEPS = [
   {
     number: "01",
@@ -88,14 +48,12 @@ const STEPS = [
     overlay: (
       <div className="absolute bottom-4 left-4 right-4 flex flex-col gap-2">
         <div className="bg-black/70 backdrop-blur-md border border-sky-400/30 rounded-xl p-3">
-          <p className="text-sky-300 text-[10px] font-black mb-1.5">60 km-es körzetben találva:</p>
-          {["👷 Kovács Péter — 12 km", "🔧 Szabó János — 28 km"].map((m) => (
-            <div key={m} className="flex items-center gap-1.5 mb-1">
-              <div className="w-1.5 h-1.5 rounded-full bg-sky-400" />
-              <span className="text-white/80 text-[10px]">{m}</span>
-              <span className="ml-auto text-[9px] bg-sky-400/20 text-sky-300 px-1.5 py-0.5 rounded-full font-bold">🔔</span>
-            </div>
-          ))}
+          <p className="text-sky-300 text-[10px] font-black mb-1.5">Értesítések a megfelelő szakembereknek</p>
+          <div className="flex items-center gap-2 text-white/80 text-[10px]">
+            <div className="w-1.5 h-1.5 rounded-full bg-sky-400" />
+            A szakemberek értesítést kapnak a munkáról
+            <span className="ml-auto text-[9px] bg-sky-400/20 text-sky-300 px-1.5 py-0.5 rounded-full font-bold">🔔</span>
+          </div>
         </div>
       </div>
     ),
@@ -116,15 +74,9 @@ const STEPS = [
         <div className="bg-black/70 backdrop-blur-md border border-green-400/30 rounded-xl p-3">
           <div className="flex items-center gap-2 mb-2">
             <UserCheck className="w-4 h-4 text-green-400" />
-            <span className="text-green-300 text-[11px] font-black">Kovács Péter mester</span>
+            <span className="text-green-300 text-[11px] font-black">Szakember ajánlatot küld</span>
           </div>
-          <div className="flex gap-1.5 flex-wrap">
-            <span className="text-[9px] bg-green-400/20 text-green-300 border border-green-400/30 px-2 py-0.5 rounded-full font-bold">🏗️ Kőműves</span>
-            <span className="text-[9px] bg-green-400/20 text-green-300 border border-green-400/30 px-2 py-0.5 rounded-full font-bold">🧱 Burkoló</span>
-          </div>
-        </div>
-        <div className="flex items-center gap-1.5 text-green-400 text-[11px] font-bold bg-black/50 rounded-lg px-3 py-1.5 backdrop-blur-sm">
-          ✅ Munka elvégezve — elégedett megrendelő
+          <p className="text-white/80 text-[10px]">A kapcsolatfelvétel biztonságosan, a rendszeren belül zajlik.</p>
         </div>
       </div>
     ),
@@ -242,22 +194,18 @@ function TimelineStep({ step, index, visible }: {
 
 export function HowItWorks() {
   const [visible, setVisible] = useState(false);
-  const [photosVisible, setPhotosVisible] = useState(false);
   const [regVisible, setRegVisible] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
-  const photosRef = useRef<HTMLDivElement>(null);
   const regRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const makeObs = (setter: (v: boolean) => void, threshold = 0.1) =>
       new IntersectionObserver(([e]) => { if (e.isIntersecting) setter(true); }, { threshold });
     const obs1 = makeObs(setVisible);
-    const obs2 = makeObs(setPhotosVisible, 0.15);
     const obs3 = makeObs(setRegVisible, 0.2);
     if (ref.current) obs1.observe(ref.current);
-    if (photosRef.current) obs2.observe(photosRef.current);
     if (regRef.current) obs3.observe(regRef.current);
-    return () => { obs1.disconnect(); obs2.disconnect(); obs3.disconnect(); };
+    return () => { obs1.disconnect(); obs3.disconnect(); };
   }, []);
 
   return (
@@ -286,69 +234,6 @@ export function HowItWorks() {
           ))}
         </div>
       </div>
-
-      {/* ── Worker photo collage ── */}
-      <section
-        ref={photosRef}
-        className="py-14 border-t border-white/5"
-        style={{ background: "#0a1628" }}
-      >
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-10">
-            <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 mb-3">
-              <Hammer className="w-4 h-4 text-[#f97316]" />
-              <span className="text-[#f97316] text-xs font-black uppercase tracking-widest">Regisztrált szakembereink</span>
-            </div>
-            <h2 className="text-3xl md:text-4xl font-black text-white">
-              Megbízható helyi mesterek
-            </h2>
-            <p className="text-slate-400 mt-2 text-sm max-w-lg mx-auto">
-              Építőmunkásoktól a festőkig — minden szakma egy helyen
-            </p>
-          </div>
-
-          {/* Photo grid */}
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4 max-w-5xl mx-auto">
-            {WORKER_PHOTOS.map((photo, i) => (
-              <div
-                key={photo.url}
-                className={`relative rounded-2xl overflow-hidden group cursor-pointer transition-all duration-500 ${
-                  photosVisible ? "opacity-100 scale-100" : "opacity-0 scale-95"
-                } ${photo.tall ? "row-span-2" : ""}`}
-                style={{
-                  transitionDelay: `${i * 80}ms`,
-                  aspectRatio: photo.tall ? undefined : "4/3",
-                  height: photo.tall ? "100%" : undefined,
-                  minHeight: photo.tall ? "360px" : "180px",
-                }}
-              >
-                <img
-                  src={photo.url}
-                  alt={photo.label}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-                {/* Gradient */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                {/* Label */}
-                <div className="absolute bottom-3 left-3 right-3 flex items-center gap-2">
-                  <span className="text-lg">{photo.emoji}</span>
-                  <span className="text-white font-black text-sm drop-shadow">{photo.label}</span>
-                </div>
-                {/* Hover overlay */}
-                <div className="absolute inset-0 bg-[#f97316]/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              </div>
-            ))}
-          </div>
-
-          <div className="text-center mt-8">
-            <Link href="/szakmesterek">
-              <button className="inline-flex items-center gap-2 border-2 border-[#f97316] text-[#f97316] hover:bg-[#f97316] hover:text-[#0f1f4a] font-black px-6 py-3 rounded-xl transition-all">
-                Összes szakember böngészése →
-              </button>
-            </Link>
-          </div>
-        </div>
-      </section>
 
       {/* ── Main how-it-works section ── */}
       <section

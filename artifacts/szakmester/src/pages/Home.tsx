@@ -1,12 +1,8 @@
-import { useState, useEffect } from "react";
 import { useSeo } from "@/hooks/useSeo";
 import { useListTopMasters, useGetSzakmesterStats, useListJobs, useCreateInsuranceLead } from "@workspace/api-client-react";
 import { MasterCard } from "@/components/shared/MasterCard";
 import { HeroSlider } from "@/components/home/HeroSlider";
 import { HungaryMap } from "@/components/home/HungaryMap";
-import { FloatingAd } from "@/components/home/FloatingAd";
-import { AdBanner, AdvertiserGrid } from "@/components/home/AdBanner";
-import { WorkGallery } from "@/components/home/WorkGallery";
 import { HowItWorks } from "@/components/home/HowItWorks";
 import { PricingTable } from "@/components/home/PricingTable";
 import { toast } from "sonner";
@@ -17,6 +13,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
+import { resolveCategoryLabel, useCategoryGroups } from "@/lib/categories-live";
 import {
   Shield, CheckCircle, Star, TrendingUp, MapPin, Calendar,
   Phone, Lightbulb, Hammer, Wrench, Car, Home as HomeIcon,
@@ -66,6 +63,7 @@ const TIPS = [
 ];
 
 export function Home() {
+  const { groups } = useCategoryGroups();
   useSeo({
     title: "SZAKMESTER.HU – Jó mesterek, top szakemberek Magyarországon",
     description: "Szakmester.hu – Találja meg a legjobb, legolcsóbb és legmegbízhatóbb mesterembert közelében! Jó mesterek, ügyes szakik, top mesteremberek 70+ szakmában. Ingyenes, gyors, ellenőrzött.",
@@ -84,12 +82,6 @@ export function Home() {
   const { data: stats } = useGetSzakmesterStats();
   const { data: jobs = [] } = useListJobs({});
   const insuranceMutation = useCreateInsuranceLead();
-  const [adVisible, setAdVisible] = useState(false);
-
-  useEffect(() => {
-    const t = setTimeout(() => setAdVisible(true), 4000);
-    return () => clearTimeout(t);
-  }, []);
 
   const insuranceForm = useForm<z.infer<typeof insuranceSchema>>({
     resolver: zodResolver(insuranceSchema),
@@ -120,11 +112,6 @@ export function Home() {
 
       {/* ─── 2. HUNGARY MAP + CATEGORIES ──────────────────────── */}
       <HungaryMap />
-
-      {/* ─── 3. AD BANNER (after map) ─────────────────────────── */}
-      <div className="container mx-auto px-4 pb-8">
-        <AdBanner variant="leaderboard" />
-      </div>
 
       {/* ─── 4. STATISTICS ────────────────────────────────────── */}
       <div className="bg-gradient-to-r from-[#0f1f4a] via-[#1e3a8a] to-[#0f1f4a] text-white py-12 border-y-4 border-[#f97316]">
@@ -178,7 +165,7 @@ export function Home() {
                 <div className="bg-white border border-gray-100 rounded-2xl p-5 hover:shadow-xl transition-all cursor-pointer group hover:border-[#1e3a8a] hover:-translate-y-1 duration-200">
                   <div className="flex items-start justify-between gap-2 mb-3">
                     <span className="bg-blue-50 text-[#1e3a8a] text-xs font-bold px-2.5 py-1 rounded-full border border-blue-100">
-                      {job.category}
+                      {resolveCategoryLabel(job.category, groups)}
                     </span>
                     <span className="text-xs text-gray-400 flex items-center gap-1 shrink-0">
                       <Calendar className="w-3 h-3" />
@@ -220,11 +207,6 @@ export function Home() {
             </Link>
           </div>
         </div>
-      </div>
-
-      {/* ─── 5b. AD BANNER (after munkabörze) ────────────────── */}
-      <div className="container mx-auto px-4 pb-10">
-        <AdBanner variant="billboard" />
       </div>
 
       {/* ─── 6. HOW IT WORKS ──────────────────────────────────── */}
@@ -374,11 +356,6 @@ export function Home() {
         </div>
       </div>
 
-      {/* ─── 8. AD BANNER (after tippek) ──────────────────────── */}
-      <div className="container mx-auto px-4 pb-10">
-        <AdBanner variant="leaderboard" />
-      </div>
-
       {/* ─── 9. TOP MASTERS ───────────────────────────────────── */}
       <div className="py-14 bg-white">
         <div className="container mx-auto px-4">
@@ -405,16 +382,8 @@ export function Home() {
         </div>
       </div>
 
-      {/* ─── 10. WORK GALLERY ─────────────────────────────────── */}
-      <WorkGallery />
-
       {/* ─── 11. PRICING TABLE ────────────────────────────────── */}
       <PricingTable />
-
-      {/* ─── 11. AD BANNER (before insurance) ────────────────── */}
-      <div className="container mx-auto px-4 pb-10">
-        {adVisible && <AdBanner variant="leaderboard" />}
-      </div>
 
       {/* ─── 11. INSURANCE — new design ───────────────────────── */}
       <div
@@ -589,20 +558,17 @@ export function Home() {
         </div>
       </div>
 
-      {/* ─── 12. ADVERTISER GRID ──────────────────────────────── */}
-      <AdvertiserGrid />
-
       {/* ─── 13. TRUST BAR ────────────────────────────────────── */}
       <div className="bg-[#0f1f4a] text-white py-8">
         <div className="container mx-auto px-4">
           <div className="flex flex-wrap items-center justify-center gap-8 md:gap-16">
             {[
-              { icon: <Star className="w-5 h-5 text-[#fbbf24]" />, text: "4.8/5 értékelés" },
-              { icon: <Shield className="w-5 h-5 text-[#f97316]" />, text: "100% ellenőrzött" },
-              { icon: <CheckCircle className="w-5 h-5 text-green-400" />, text: "Garantált minőség" },
+              { icon: <Star className="w-5 h-5 text-[#fbbf24]" />, text: "Szakemberkeresés egy helyen" },
+              { icon: <Shield className="w-5 h-5 text-[#f97316]" />, text: "Közvetlen kapcsolat a mesterekkel" },
+              { icon: <CheckCircle className="w-5 h-5 text-green-400" />, text: "Ingyenes alap regisztráció" },
               { icon: <Lightbulb className="w-5 h-5 text-yellow-300" />, text: "Magyar fejlesztés" },
-              { icon: <Hammer className="w-5 h-5 text-blue-300" />, text: "50.000+ befejezett munka" },
-              { icon: <Wrench className="w-5 h-5 text-purple-300" />, text: "74+ szakma kategória" },
+              { icon: <Hammer className="w-5 h-5 text-blue-300" />, text: "Munkalehetőségek szakembereknek" },
+              { icon: <Wrench className="w-5 h-5 text-purple-300" />, text: "Szakmák és helyszín szerinti keresés" },
             ].map(({ icon, text }) => (
               <div key={text} className="flex items-center gap-2 text-sm font-semibold text-white/80">
                 {icon}
@@ -612,8 +578,6 @@ export function Home() {
           </div>
         </div>
       </div>
-
-      <FloatingAd />
     </div>
   );
 }

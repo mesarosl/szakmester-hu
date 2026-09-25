@@ -55,24 +55,82 @@ function s($data, $key) {
 
 function nl() { return "\n"; }
 
-function savePending(string $type, array $data): void {
-    $admDir = __DIR__ . '/../admin-data/';
-    if (!is_dir($admDir)) mkdir($admDir, 0755, true);
-    $file = $admDir . "pending-{$type}.json";
-    $items = [];
-    if (file_exists($file)) {
-        $decoded = json_decode(file_get_contents($file), true);
-        if (is_array($decoded)) $items = $decoded;
+// The same Loopia catalogue used by the public selectors and the PHP admin.
+if (in_array($type, ['job', 'register-master', 'register-worker'], true)) {
+    $catalogue = json_decode((string)@file_get_contents(__DIR__ . '/../data/categories.json'), true);
+    if (!is_array($catalogue) || !$catalogue) {
+        http_response_code(503);
+        echo json_encode(['error' => 'A kategóriák jelenleg nem érhetők el. Próbálja újra később.'], JSON_UNESCAPED_UNICODE);
+        exit;
     }
+    $activeSlugs = [];
+    foreach ($catalogue as $cat) {
+        if (!empty($cat['isActive']) && is_string($cat['slug'] ?? null)) $activeSlugs[$cat['slug']] = true;
+    }
+    $selected = $type === 'register-worker' ? ($data['categorySlugs'] ?? null)
+        : ($type === 'register-master' ? ($data['categorySlug'] ?? null) : ($data['category'] ?? null));
+    $valid = $type === 'register-worker'
+        ? (is_array($selected) && count($selected) > 0
+            && count($selected) <= 20
+            && count(array_filter($selected, fn($slug) => !is_string($slug) || !isset($activeSlugs[$slug]))) === 0
+            && count($selected) === count(array_unique($selected)))
+        : (is_string($selected) && isset($activeSlugs[$selected]));
+    if (!$valid) {
+        http_response_code(422);
+        echo json_encode(['error' => 'Válasszon egy jelenleg aktív kategóriát.'], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+}
+
+function savePending(string $type, array $data): bool {
+    $admDir = __DIR__ . '/../admin-data/';
+    if (!is_dir($admDir) && !mkdir($admDir, 0755, true) && !is_dir($admDir)) return false;
+    $htFile = $admDir . '.htaccess';
+    if (!file_exists($htFile)) file_put_contents($htFile, "Deny from all\n", LOCK_EX);
+    $file = $admDir . "pending-{$type}.json";
+    $handle = @fopen($file, 'c+');
+    if (!$handle || !flock($handle, LOCK_EX)) {
+        if ($handle) fclose($handle);
+        return false;
+    }
+    rewind($handle);
+    $contents = stream_get_contents($handle);
+    $items = json_decode($contents ?: '[]', true);
+    if (!is_array($items)) $items = [];
+
     $ids = array_filter(array_column($items, 'id'), 'is_int');
     $nextId = empty($ids) ? 1 : max($ids) + 1;
-    $items[] = array_merge($data, [
-        'id'        => $nextId,
+    if ($type === 'job') {
+        foreach ([__DIR__ . '/../data/jobs-munkaborze.json', $admDir . 'approved-jobs.json'] as $otherFile) {
+            $other = is_file($otherFile) ? json_decode((string)file_get_contents($otherFile), true) : [];
+            if (!is_array($other)) continue;
+            $otherIds = array_filter(array_column($other, 'id'), 'is_int');
+            if ($otherIds) $nextId = max($nextId, max($otherIds) + 1);
+        }
+        // Reserve a high numeric range for PHP-admin listings to avoid clashes
+        // with IDs allocated by the application database.
+        $nextId = max($nextId, 1000000000);
+    }
+    $record = array_merge($data, [
+        'id'          => $nextId,
         'pendingType' => $type,
-        'status'    => 'pending',
-        'createdAt' => date('Y-m-d H:i:s'),
+        'status'      => 'pending',
+        'createdAt'   => date('Y-m-d H:i:s'),
     ]);
-    file_put_contents($file, json_encode($items, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+    if ($type === 'job') $record['submissionPending'] = true;
+    $items[] = $record;
+    $json = json_encode($items, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
+    if ($json === false) {
+        flock($handle, LOCK_UN);
+        fclose($handle);
+        return false;
+    }
+    rewind($handle);
+    ftruncate($handle, 0);
+    $saved = fwrite($handle, $json) === strlen($json) && fflush($handle);
+    flock($handle, LOCK_UN);
+    fclose($handle);
+    return $saved;
 }
 
 // Regisztrációs típusok (savePending() hívja, email küldési hiba nem blokkol)
@@ -82,6 +140,36 @@ $pendingSaved   = false;
 switch ($type) {
 
     case 'job':
+        $required = ['title', 'description', 'category', 'city', 'county', 'startDate', 'deadline', 'posterName', 'phone'];
+        foreach ($required as $field) {
+            if (!isset($data[$field]) || !is_string($data[$field]) || trim($data[$field]) === '') {
+                http_response_code(422);
+                echo json_encode(['error' => 'Kérjük, töltse ki a munkahirdetés minden kötelező mezőjét.'], JSON_UNESCAPED_UNICODE);
+                exit;
+            }
+            $data[$field] = trim($data[$field]);
+        }
+        if (mb_strlen($data['title']) < 5 || mb_strlen($data['description']) < 10
+            || mb_strlen($data['category']) > 120 || mb_strlen($data['city']) > 120
+            || mb_strlen($data['county']) > 120 || mb_strlen($data['posterName']) < 2
+            || mb_strlen($data['phone']) < 6) {
+            http_response_code(422);
+            echo json_encode(['error' => 'Ellenőrizze a címet, leírást és elérhetőségi adatokat.'], JSON_UNESCAPED_UNICODE);
+            exit;
+        }
+        $data['email'] = isset($data['email']) && is_string($data['email']) ? trim($data['email']) : '';
+        if ($data['email'] !== '' && !filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
+            http_response_code(422);
+            echo json_encode(['error' => 'Adjon meg érvényes email-címet.'], JSON_UNESCAPED_UNICODE);
+            exit;
+        }
+        $data['images'] = [];
+        if (!savePending('job', $data)) {
+            http_response_code(500);
+            echo json_encode(['error' => 'A hirdetést nem sikerült tartósan elmenteni. Kérjük, próbálja újra később.'], JSON_UNESCAPED_UNICODE);
+            exit;
+        }
+        $pendingSaved = true;
         $subject = '=?UTF-8?B?' . base64_encode('Új munkabörze hirdetés: ' . s($data, 'title')) . '?=';
         $body  = "ÚJ MUNKABÖRZE HIRDETÉS" . nl() . str_repeat('-', 40) . nl();
         $body .= "Cím: "       . s($data, 'title')       . nl();
@@ -165,7 +253,11 @@ switch ($type) {
         $body .= "Admin panel: https://www.szakmester.hu/admin/" . nl();
         $body .= "Jelszó: szakmester2024" . nl();
         $body .= str_repeat('-', 50) . nl();
-        savePending('mester', $data);
+        if (!savePending('mester', $data)) {
+            http_response_code(500);
+            echo json_encode(['error' => 'A regisztráció mentése sikertelen. Próbálja újra később.'], JSON_UNESCAPED_UNICODE);
+            exit;
+        }
         $pendingSaved = true;
         break;
 
@@ -186,7 +278,11 @@ switch ($type) {
         $body .= "Admin panel: https://www.szakmester.hu/admin/" . nl();
         $body .= "Jelszó: szakmester2024" . nl();
         $body .= str_repeat('-', 50) . nl();
-        savePending('munkas', $data);
+        if (!savePending('munkas', $data)) {
+            http_response_code(500);
+            echo json_encode(['error' => 'A regisztráció mentése sikertelen. Próbálja újra később.'], JSON_UNESCAPED_UNICODE);
+            exit;
+        }
         $pendingSaved = true;
         break;
 
@@ -202,7 +298,11 @@ switch ($type) {
         $body .= "Admin panel: https://www.szakmester.hu/admin/" . nl();
         $body .= "Jelszó: szakmester2024" . nl();
         $body .= str_repeat('-', 50) . nl();
-        savePending('megrendelo', $data);
+        if (!savePending('megrendelo', $data)) {
+            http_response_code(500);
+            echo json_encode(['error' => 'A regisztráció mentése sikertelen. Próbálja újra később.'], JSON_UNESCAPED_UNICODE);
+            exit;
+        }
         $pendingSaved = true;
         break;
 

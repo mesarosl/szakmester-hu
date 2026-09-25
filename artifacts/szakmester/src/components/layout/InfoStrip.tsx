@@ -1,21 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 
 const MESSAGES = [
-  "🚀 Az oldal teljes működése július 20-ra várható – addig is regisztráljon és legyen az elsők között!",
-  "📞 Július 15-től fogadjuk a hívásokat! Már most elérhető vagyunk e-mailben és az oldalon.",
-  "🎁 Az első 600 hirdető INGYEN kap 6 hónapos hirdetést! Semmi rejtett költség, semmi szerződés – 0 forint! Regisztráljon és töltse fel hirdetését!",
   "🔨 Keresse meg Magyarország legjobb szakembereit gyorsan és megbízhatóan!",
-  "⭐ Regisztrált mesterek száma folyamatosan növekszik – csatlakozzon Ön is!",
   "📞 Hívjon minket: 0630 654 7123 – szívesen segítünk!",
   "🔧 Villanyszerelő, vízszerelő, festő, kőműves – minden szakma egy helyen!",
   "🏠 Ház, lakás, iroda – megtalálja a megfelelő mestert percek alatt!",
   "🚗 Autószerviz, karosszéria, festés – autós szakemberek is elérhetők!",
   "💡 Tippek és trükkök otthoni felújításhoz – nézze meg cikkeinket!",
   "📋 Munkabörze: adja fel munkáját és kapjon ajánlatokat szakemberektől!",
-  "🎯 Első 600 regisztráló: 6 hónap hirdetés teljesen díjmentesen – regisztráljon most!",
   "📍 60 km sugarú keresés – találjon mestert a közelében!",
-  "💼 Próbálja ki kockázatmentesen: 0 forint, szerződés nélkül, bármikor lemondható!",
-  "✅ Regisztráljon még ma és legyen az első 600 ingyenes hirdető egyike!",
 ];
 
 export function InfoStrip() {

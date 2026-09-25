@@ -197,9 +197,34 @@ export function useGetJob(id: number) {
 
 export function useCreateJob(opts?: { onSuccess?: () => void }) {
   return useMutation({
-    mutationFn: async (data: unknown) => {
-      console.log("Static mode: job submit", data);
-      return data;
+    mutationFn: async (input: unknown) => {
+      const wrapped = input as { data?: unknown } | null;
+      const payload = wrapped && typeof wrapped === "object" && "data" in wrapped
+        ? wrapped.data
+        : input;
+      let response: Response;
+      try {
+        response = await fetch(`${BASE}php/submit.php?type=job`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+      } catch {
+        throw new Error("A munkahirdetést nem sikerült elküldeni. Ellenőrizze az internetkapcsolatot, majd próbálja újra.");
+      }
+
+      let result: { ok?: boolean; error?: string };
+      try {
+        result = await response.json();
+      } catch {
+        result = {};
+      }
+      if (!response.ok || result.ok !== true) {
+        throw new Error(
+          result.error || `A munkahirdetés mentése sikertelen (HTTP ${response.status}). Próbálja újra később.`
+        );
+      }
+      return result;
     },
     onSuccess: opts?.onSuccess,
   });

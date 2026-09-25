@@ -51,8 +51,7 @@ export function MunkatKeresok() {
       "mainEntity": {
         "@type": "ItemList",
         "name": "Munkát kereső szakemberek Magyarországon",
-        "description": "Regisztrált munkakeresők listája minden magyar városból és faluból",
-        "numberOfItems": 296
+        "description": "Regisztrált munkakeresők listája minden magyar városból és faluból"
       }
     }
   });
@@ -310,7 +309,7 @@ export function MunkatKeresok() {
         {/* ── Cards grid ── */}
         {!isLoading && seekers.length > 0 && (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-            {seekers.flatMap((s, idx) => {
+            {seekers.map((s) => {
               const emoji = specialtyEmojis[s.specialty] ?? "💼";
               const revealed = revealedCard === s.id;
               const card = (
@@ -386,27 +385,7 @@ export function MunkatKeresok() {
                   </div>
                 </div>
               );
-              const nodes: React.ReactNode[] = [card];
-              if ((idx + 1) % 8 === 0) {
-                nodes.push(
-                  <div key={`ad-${idx}`} className="col-span-full border border-[#f97316]/25 bg-orange-50 rounded-2xl px-5 py-4 flex flex-col sm:flex-row items-center gap-4">
-                    <div className="flex items-center gap-3 shrink-0">
-                      <div className="w-10 h-10 rounded-xl bg-[#f97316]/20 border border-[#f97316]/40 flex items-center justify-center text-xl">🎯</div>
-                      <div>
-                        <p className="font-black text-gray-900 text-sm">Hirdessen a munkakeresők között!</p>
-                        <p className="text-[#f97316] text-xs font-bold">Google Ads partnerfelület</p>
-                      </div>
-                    </div>
-                    <div className="flex-1 flex flex-wrap gap-x-5 gap-y-1 text-xs text-gray-500">
-                      <span className="flex items-center gap-1"><span className="text-green-500 font-bold">✓</span> 50 000+ látogató / hó</span>
-                      <span className="flex items-center gap-1"><span className="text-green-500 font-bold">✓</span> Célzott helyi elérés</span>
-                      <span className="flex items-center gap-1"><span className="text-green-500 font-bold">✓</span> Szakember-célcsoport</span>
-                    </div>
-                    <a href="mailto:info@szakmester.hu?subject=Hirdetési ajánlatkérés" className="shrink-0 bg-[#f97316] hover:bg-[#ea6c0a] text-white font-black px-5 py-2.5 rounded-xl text-xs transition-all hover:scale-105 whitespace-nowrap">Ajánlatot kérek →</a>
-                  </div>
-                );
-              }
-              return nodes;
+              return card;
             })}
           </div>
         )}
@@ -430,33 +409,6 @@ export function MunkatKeresok() {
             </button>
           </div>
         )}
-      </div>
-
-      {/* ── 4 oszlopos hirdetés — oldal alján ── */}
-      <div className="bg-white border-t border-gray-100 py-5 px-4">
-        <div className="container mx-auto">
-          <p className="text-[10px] text-gray-400 uppercase tracking-widest font-bold text-center mb-3">Hirdetés</p>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            {[
-              { emoji: "🏗️", title: "Munkások keresve", sub: "Hirdetőknek ideális felület" },
-              { emoji: "📋", title: "Állásajánlat feladás", sub: "Célzott szakember elérés" },
-              { emoji: "💼", title: "Toborzási csomag", sub: "Google kampány — helyi célzás" },
-              { emoji: "🎯", title: "Hirdessen itt!", sub: "50 000+ látogató / hó" },
-            ].map((ad) => (
-              <a
-                key={ad.title}
-                href="mailto:info@szakmester.hu?subject=Hirdetési érdeklődés"
-                className="group flex items-center gap-3 bg-gray-50 hover:bg-orange-50 border border-gray-200 hover:border-[#f97316]/40 rounded-xl px-4 py-3 transition-all"
-              >
-                <span className="text-xl shrink-0">{ad.emoji}</span>
-                <div className="min-w-0">
-                  <p className="text-xs font-black text-gray-900 leading-tight group-hover:text-[#f97316] transition-colors">{ad.title}</p>
-                  <p className="text-[10px] text-gray-500 leading-tight mt-0.5">{ad.sub}</p>
-                </div>
-              </a>
-            ))}
-          </div>
-        </div>
       </div>
 
       {/* ── Registration Modal ── */}
