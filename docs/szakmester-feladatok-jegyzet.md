@@ -28,6 +28,7 @@
 - Pontosan rögzíteni kell, hogy a kategóriák hol és milyen formában jelenjenek meg a weboldal linkjeiben.
 - Át kell beszélni, hogyan lehessen az adminisztrációs felületen pótolni és közzétenni a hiányzó kategóriákat, valamint beállítani a hozzájuk tartozó ikonokat.
 - Az adminisztrációs felületen legyen lehetőség a kategóriák meta kulcsszavainak megadására.
+- A kategóriák későbbi felülvizsgálatakor hasonló szakembergyűjtő oldalak kategóriafelosztását és a releváns Google-keresési kifejezéseket is vizsgáljuk meg. Ezek alapján készítsünk javaslatot; az átvett vagy új kategóriákról külön egyeztetünk.
 - **Állapot:** csak jegyzet; a kategórialistát, ikonokat, linkeket, metaadatokat és az adminfelületet most nem módosítjuk. A pontos szabályokat és kategóriákat később részletesen egyeztetjük, majd külön jóváhagyás után valósítjuk meg.
 
 ## Következő lépés
