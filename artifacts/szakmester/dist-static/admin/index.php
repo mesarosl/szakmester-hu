@@ -5,8 +5,6 @@
 // ══════════════════════════════════════════════════════════════════════════════
 
 // ── Konfiguráció ──────────────────────────────────────────────────────────────
-define('ADMIN_PASSWORD', 'szakmester2024');
-define('ADMIN_SALT',     'szak_v4_2024');
 define('AUTH_COOKIE',    'sz_adm4');
 define('SITE_URL',       'https://www.szakmester.hu');
 
@@ -89,22 +87,36 @@ foreach ($defaults as $f => $d) {
 // ═══════════════════════════════════════════════════════════════════════════════
 // AUTH RENDSZER
 // ═══════════════════════════════════════════════════════════════════════════════
+function adminCredentials(): ?array {
+    static $credentials = null;
+    if ($credentials !== null) return $credentials ?: null;
+    // PHP return file: direct HTTP access never displays its contents, even if .htaccess is unavailable.
+    $file = ADM_DIR . 'admin-credentials.php';
+    $value = is_file($file) ? require $file : null;
+    $credentials = is_array($value) && is_string($value['passwordHash'] ?? null)
+        && is_string($value['sessionKey'] ?? null)
+        && preg_match('/^[a-f0-9]{64}$/D', $value['sessionKey']) ? $value : [];
+    return $credentials ?: null;
+}
 function adminToken(): string {
-    return hash('sha256', ADMIN_PASSWORD . ':admin:' . ADMIN_SALT);
+    $credentials = adminCredentials();
+    return $credentials ? hash_hmac('sha256', 'szakmester:admin:v2', $credentials['sessionKey']) : '';
 }
 function modToken(string $pw, string $uname): string {
-    return hash('sha256', $pw . ':mod:' . $uname . ':' . ADMIN_SALT);
+    $credentials = adminCredentials();
+    return $credentials ? 'v2:' . hash_hmac('sha256', $pw . ':mod:' . $uname, $credentials['sessionKey']) : '';
 }
 
 function getAuthUser(): ?array {
-    if (!isset($_COOKIE[AUTH_COOKIE])) return null;
+    if (!adminCredentials() || !is_string($_COOKIE[AUTH_COOKIE] ?? null)) return null;
     $tok = $_COOKIE[AUTH_COOKIE];
-    if ($tok === adminToken()) {
+    if (hash_equals(adminToken(), $tok)) {
         return ['role' => 'admin', 'name' => 'Főadmin', 'perms' => ['all']];
     }
     $mods = readJson(MODS_FILE);
     foreach ($mods as $m) {
-        if (!empty($m['active']) && isset($m['token']) && $tok === $m['token']) {
+        if (!empty($m['active']) && is_string($m['token'] ?? null)
+            && strncmp($m['token'], 'v2:', 3) === 0 && hash_equals($m['token'], $tok)) {
             return ['role' => 'moderator', 'name' => $m['name'], 'uname' => $m['username'], 'perms' => $m['permissions'] ?? []];
         }
     }
@@ -124,7 +136,7 @@ function canDo(string $p): bool {
 
 function setCookieHeader(string $value, int $maxAge = 2592000): void {
     $exp = gmdate('D, d-M-Y H:i:s T', time() + $maxAge);
-    $secure = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? '; Secure' : '';
+    $secure = (strpos(SITE_URL, 'https://') === 0) ? '; Secure' : '';
     header("Set-Cookie: " . AUTH_COOKIE . "={$value}; Expires={$exp}; Max-Age={$maxAge}; Path=/; HttpOnly; SameSite=Lax" . $secure);
 }
 
@@ -137,17 +149,18 @@ if (isset($_POST['logout'])) {
 
 // ── Belépés ───────────────────────────────────────────────────────────────────
 if (isset($_POST['login_pw'])) {
-    $pw    = $_POST['login_pw'] ?? '';
-    $uname = trim($_POST['login_user'] ?? '');
+    $pw    = is_string($_POST['login_pw']) ? $_POST['login_pw'] : '';
+    $uname = trim(is_string($_POST['login_user'] ?? null) ? $_POST['login_user'] : '');
     $role  = $_POST['login_role'] ?? 'admin';
 
-    if ($role === 'admin' && $pw === ADMIN_PASSWORD) {
+    $credentials = adminCredentials();
+    if ($role === 'admin' && $credentials && password_verify($pw, $credentials['passwordHash'])) {
         setCookieHeader(adminToken());
         header('Location: ' . SITE_URL . '/admin/');
         exit;
     }
 
-    if ($role === 'moderator' && $uname) {
+    if ($role === 'moderator' && $uname && $credentials) {
         $mods = readJson(MODS_FILE);
         foreach ($mods as $m) {
             if ($m['username'] === $uname && !empty($m['active']) && isset($m['pw_hash']) && password_verify($pw, $m['pw_hash'])) {
@@ -1279,7 +1292,7 @@ if ($tab === 'banners') {
             . '; Max-Age=2592000; Path=/admin/; HttpOnly; SameSite=Lax' . $secure);
     }
     $bannerCsrfToken = preg_match('/^[a-f0-9]{64}$/D', $bannerCsrfCookie)
-        ? hash_hmac('sha256', 'banner-actions', $bannerCsrfCookie . ADMIN_SALT) : '';
+        ? hash_hmac('sha256', 'banner-actions', $bannerCsrfCookie . adminToken()) : '';
     $submittedBannerCsrf = $_POST['_bannerCsrf'] ?? null;
     $bannerCsrfValid = $_SERVER['REQUEST_METHOD'] === 'POST'
         && $bannerCsrfToken !== '' && is_string($submittedBannerCsrf)
@@ -3441,7 +3454,7 @@ elseif ($tab === 'settings' && isAdmin()): ?>
     </div>
     <h6 class="fw-black mb-3" style="color:var(--navy)">🔐 Admin jelszó csere</h6>
     <div class="alert alert-secondary rounded-3 small">
-      Az admin jelszó megváltoztatásához szerkessze az <code>index.php</code> fájl tetején az <code>ADMIN_PASSWORD</code> konstanst.
+      Az adminjelszó nem szerepel a forráskódban. A módosításához a védett hitelesítési fájlt kell biztonságosan frissíteni; a régi munkameneteket a munkamenetkulcs cseréje érvényteleníti.
     </div>
     <button type="submit" name="save_settings" class="btn btn-orange px-5">💾 Beállítások mentése</button>
   </form>
