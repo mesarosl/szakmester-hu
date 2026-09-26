@@ -63,6 +63,7 @@ function Router() {
         <Route path="/munkaborze"><Redirect to={JOB_BASE_PATH + window.location.search} /></Route>
         <Route path="/munkaborze/:id">{p => <Redirect to={jobPath(p.id)} />}</Route>
         <Route path="/kontakt" component={() => <Kontakt />} />
+        <Route path="/tippek-trukkok/:id" component={TippekTrukkok} />
         <Route path="/tippek-trukkok" component={TippekTrukkok} />
         <Route path={CATEGORY_BASE_PATH} component={MesterségekLeirasa} />
         <Route path={`${CATEGORY_BASE_PATH}/:slug/:subslug`} component={SubcategoryDetail} />

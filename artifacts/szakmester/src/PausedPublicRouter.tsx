@@ -48,6 +48,7 @@ export function PausedPublicRouter() {
         <Route path="/belepés" component={RegistrationPaused} />
         <Route path="/kontakt" component={PausedContact} />
         <Route path="/rolunk" component={PausedAbout} />
+        <Route path="/tippek-trukkok/:id" component={TippekTrukkok} />
         <Route path="/tippek-trukkok" component={TippekTrukkok} />
         <Route path="/arjegyzek" component={Arjegyzek} />
         <Route path="/aszf" component={Aszf} />

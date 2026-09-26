@@ -117,6 +117,8 @@ function canDo(string $p): bool {
     $u = getAuthUser();
     if (!$u) return false;
     if ($u['role'] === 'admin') return true;
+    // A hírek és ajánlatok minden aktív moderátor számára szerkeszthetők.
+    if ($p === 'news' && $u['role'] === 'moderator') return true;
     return in_array($p, $u['perms'], true) || in_array('all', $u['perms'], true);
 }
 
@@ -492,7 +494,7 @@ $msgType = 'success';
 $tabPerms = [
     'pricing'      => 'admin_only',
     'info-strip'   => 'admin_only',
-    'news'         => 'admin_only',
+    'news'         => 'news',
     'masters'      => 'masters',
     'workers'      => 'workers',
     'jobs'         => 'jobs',
@@ -518,7 +520,7 @@ if (isset($tabPerms[$tab])) {
 // ═══════════════════════════════════════════════════════════════════════════════
 
 // ── HÍREK, AJÁNLATOK ÉS OLDALON MEGJELENŐ ÉRTESÍTÉSEK ──────────────────────
-if ($tab === 'news' && isAdmin() && $_SERVER['REQUEST_METHOD'] === 'POST') {
+if ($tab === 'news' && canDo('news') && $_SERVER['REQUEST_METHOD'] === 'POST') {
     $expectedCsrf = hash_hmac('sha256', 'szakmester-news', (string)($_COOKIE[AUTH_COOKIE] ?? ''));
     if (!hash_equals($expectedCsrf, (string)($_POST['csrf_token'] ?? ''))) {
         $msg = 'Érvénytelen űrlap. Frissítse az oldalt, majd próbálja újra.';
@@ -2183,9 +2185,11 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
     <?php if (canDo('banners')): ?>
     <a href="?tab=banners" class="<?= $tab==='banners'?'active':'' ?>">🖼️ Bannerek <span class="badge-cnt"><?= count($banners) ?></span></a>
     <?php endif; ?>
+    <?php if (canDo('news')): ?>
+    <a href="?tab=news" class="<?= $tab==='news'?'active':'' ?>">📰 Hírek és ajánlatok</a>
+    <?php endif; ?>
     <?php if (isAdmin()): ?>
     <a href="?tab=analytics" class="<?= $tab==='analytics'?'active':'' ?>">📈 Analitika</a>
-    <a href="?tab=news" class="<?= $tab==='news'?'active':'' ?>">📰 Hírek és ajánlatok</a>
     <a href="?tab=pricing" class="<?= $tab==='pricing'?'active':'' ?>">🏷️ Árjegyzék</a>
     <a href="?tab=info-strip" class="<?= $tab==='info-strip'?'active':'' ?>">📣 Infósáv</a>
     <div class="nav-sep">Kategóriák</div>
@@ -3356,7 +3360,7 @@ elseif ($tab === 'settings' && isAdmin()): ?>
     <button type="submit" name="save_settings" class="btn btn-orange px-5">💾 Beállítások mentése</button>
   </form>
 </div>
-<?php elseif ($tab === 'news' && isAdmin()):
+<?php elseif ($tab === 'news' && canDo('news')):
   $editNews = ($action === 'edit' && $id)
     ? (current(array_filter($newsItems, fn($entry) => (int)($entry['id'] ?? 0) === $id)) ?: null)
     : null;
