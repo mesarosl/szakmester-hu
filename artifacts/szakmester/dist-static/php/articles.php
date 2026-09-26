@@ -38,11 +38,17 @@ function safeArticleHtml(string $html): string {
         if ($node instanceof DOMText) return htmlspecialchars($node->nodeValue ?? '', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
         if (!$node instanceof DOMElement) return '';
         $tag = strtolower($node->tagName);
-        if (in_array($tag, ['script', 'style', 'iframe', 'object', 'embed', 'svg', 'form', 'img'], true)) return '';
+        if (in_array($tag, ['script', 'style', 'iframe', 'object', 'embed', 'svg', 'form'], true)) return '';
+        if ($tag === 'img') {
+            $src = $node->getAttribute('src');
+            if (!filter_var($src, FILTER_VALIDATE_URL) || parse_url($src, PHP_URL_SCHEME) !== 'https') return '';
+            return '<img src="' . htmlspecialchars($src, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')
+                . '" alt="' . htmlspecialchars($node->getAttribute('alt'), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '">';
+        }
         $children = '';
         foreach ($node->childNodes as $child) $children .= $render($child);
         if ($tag === 'br') return '<br>';
-        if (in_array($tag, ['p', 'h2', 'h3', 'h4', 'ul', 'ol', 'li', 'strong', 'em', 'blockquote'], true)) {
+        if (in_array($tag, ['p', 'h2', 'h3', 'h4', 'ul', 'ol', 'li', 'strong', 'em', 'blockquote', 'figure', 'figcaption'], true)) {
             return '<' . $tag . '>' . $children . '</' . $tag . '>';
         }
         return $children;

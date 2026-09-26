@@ -4,11 +4,10 @@ import { Link } from "wouter";
 import { Building2, Car, Briefcase } from "lucide-react";
 import { COUNTY_PATHS } from "./hungaryData";
 import { useCategoryGroups } from "@/lib/categories-live";
-import { CategoryIcon } from "@/lib/categoryIcons";
 
 /* ─── Sub-components ─────────────────────────────────────────────── */
 
-function TradeIcon({ id, label, paused = false }: { id: string; label: string; paused?: boolean }) {
+function TradeIcon({ id, label, emoji, paused = false }: { id: string; label: string; emoji: string; paused?: boolean }) {
   return (
     <Link href={paused ? `/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/${id}` : `/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester?search=${encodeURIComponent(label)}`}>
       <div className="flex flex-col items-center gap-1.5 group cursor-pointer">
@@ -16,7 +15,7 @@ function TradeIcon({ id, label, paused = false }: { id: string; label: string; p
           className="w-14 h-14 rounded-full flex items-center justify-center shadow-sm group-hover:shadow-md group-hover:scale-110 transition-all duration-200 border-2 bg-white"
           style={{ borderColor: "#1e3a8a33" }}
         >
-          <CategoryIcon id={id} size={26} stroke="#1e3a8a" strokeWidth={1.5} />
+          <span aria-hidden="true" className="text-[27px] leading-none">{emoji}</span>
         </div>
         <span className="text-[10px] font-semibold text-gray-600 text-center leading-tight max-w-[64px] group-hover:text-[#1e3a8a] transition-colors">
           {label}
@@ -340,7 +339,7 @@ export function HungaryMap({ paused = false }: { paused?: boolean }) {
                     <div className="bg-white px-4 py-4">
                       <div className="grid grid-cols-4 sm:grid-cols-5 gap-x-2 gap-y-3">
                         {current.trades.map((t) => (
-                          <TradeIcon key={t.id} id={t.id} label={t.label} paused={paused} />
+                          <TradeIcon key={t.id} id={t.id} label={t.label} emoji={t.emoji} paused={paused} />
                         ))}
                       </div>
                     </div>

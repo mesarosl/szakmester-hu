@@ -1,8 +1,10 @@
-# Szakmester.hu — egyedi kategóriaikonok, jóváhagyási javaslat
+# Szakmester.hu — jóváhagyott egyedi kategóriaikonok
 
-Állapot: **javaslat, még nincs bevezetve**. Forrás: az éles oldal 149 aktív kategóriája. Az azonosító a meglévő adminrekord azonosítója; a név, URL, csoport és sorrend nem változik. Minden kategória saját, a szakmához kapcsolódó színes emoji-jelet kap. A három csoport fejléce nem számít szakmakategóriának.
+Állapot: **jóváhagyva és az éles oldalon bevezetve**. Forrás: az éles oldal 149 aktív kategóriája. Az azonosító a meglévő adminrekord azonosítója; a név, URL, csoport és sorrend nem változott. Minden kategória saját, a szakmához kapcsolódó színes emoji-jelet kapott. A három csoport fejléce nem számít szakmakategóriának.
 
-Az éles adatokban most csak 31 különböző jel szerepel, miközben a frontend sok helyen a ténylegesen mentett emoji helyett egy régi, hiányos vonalas ikonlistából rajzol; több kategória emiatt ugyanolyan csavarkulcsnak látszik. Jóváhagyás után a kategóriakártyák és a kategóriaoldalak az adminban szerkeszthető, élő ikonértéket mutatnák. Az admin nem engedne két aktív szakmakategóriának azonos ikont menteni; új kategóriához az ikon kiválasztása kötelező lenne. Az ikonok maguk nem jelentenek új kategóriát vagy kategória-átcsoportosítást.
+A módosítás előtt az éles adatokban csak 31 különböző jel szerepelt, miközben a frontend sok helyen a ténylegesen mentett emoji helyett egy régi, hiányos vonalas ikonlistából rajzolt; több kategória emiatt ugyanolyan csavarkulcsnak látszott. A kategóriakártyák és a kategóriaoldalak most az adminban szerkeszthető, élő ikonértéket mutatják. Az admin nem engedi két aktív szakmakategóriának azonos ikont menteni; új aktív kategóriához az ikon kiválasztása kötelező. Az ikonok maguk nem jelentenek új kategóriát vagy kategória-átcsoportosítást.
+
+Az éles admin-kategóriafájl a hiteles forrás; a Replit munkaterület régebbi, eltérő helyi adatmásolatát nem szabad az éles fájlra feltölteni.
 
 ## Ház & Lakás — 58 kategória
 

@@ -37,3 +37,10 @@ Accept existing path-safe category identifiers even when they end in a hyphen; d
 **Why:** Historical admin edits generated trailing-hyphen identifiers from accented Hungarian input. Rejecting those otherwise safe identifiers made the entire public category catalogue disappear, not just the affected categories.
 
 **How to apply:** Check validation changes against the current Loopia catalogue before deployment. Clean new identifiers at save time, but preserve old identifiers and their links until an approved redirect or migration exists.
+
+## Egyedi szakmaikonok
+A tulajdonos az összes élő, aktív szakmakategóriához különböző, színes emoji-ikont hagyott jóvá; ne térj vissza a régi, hiányos vonalas ikonlistához. Az adminban mentett ikon a nyilvános megjelenítés forrása.
+
+**Why:** A régi katalógusban sok azonos ház/autó/csillag szerepelt, a frontend pedig több kategóriára ugyanazt a tartalék csavarkulcsot rajzolta. A tulajdonos kifejezetten minden aktív kategóriára egyedi jelet kért.
+
+**How to apply:** Új aktív kategória vagy szerkesztés esetén őrizd meg a csoportot, nevet, URL-t és sorrendet, és ellenőrizd az ikonok egyediségét. Az éles adminadatot tekintsd hitelesnek, ne a régi helyi statikus másolatot.

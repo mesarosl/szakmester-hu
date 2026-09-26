@@ -958,7 +958,7 @@ if ($tab === 'categories') {
             'id'        => $id2 ?? nextId($cats),
             'name'      => trim($_POST['name'] ?? ''),
             'slug'      => $slug,
-            'icon'      => trim($_POST['icon'] ?? '') ?: '🛠️',
+            'icon'      => trim($_POST['icon'] ?? ''),
             'group'     => trim($_POST['group'] ?? 'haz'),
             'sortOrder' => (int)($_POST['sortOrder'] ?? 0),
             'isActive'  => isset($_POST['isActive']),
@@ -971,18 +971,28 @@ if ($tab === 'categories') {
         }
         $duplicate = array_filter($cats, fn($c) => (int)($c['id'] ?? 0) !== $id2
             && (($c['slug'] ?? '') === $slug || in_array($slug, $c['aliases'] ?? [], true)));
+        $normalizeIcon = static fn($icon) => preg_replace('/[\x{FE0E}\x{FE0F}]/u', '', trim((string)$icon));
+        $duplicateIcon = $item['isActive'] && $item['icon'] !== '' && count(array_filter(
+            $cats,
+            fn($c) => (int)($c['id'] ?? 0) !== (int)$item['id']
+                && !empty($c['isActive'])
+                && $normalizeIcon($c['icon'] ?? '') === $normalizeIcon($item['icon'])
+        )) > 0;
         $oldPages = readCategoryPages();
         $oldChildren = readSubcategories();
         $hasChildren = $oldCat && count(array_filter($oldChildren ?? [], fn($s) => ($s['parentSlug'] ?? '') === $oldSlug)) > 0;
         $changedGroup = $hasChildren && ($oldCat['group'] ?? '') !== $item['group'];
         if ($oldChildren === null || ($id2 && !$oldCat) || $item['name'] === '' || $slug === ''
-            || !in_array($item['group'], ['haz', 'auto', 'egyeb'], true) || $duplicate || $changedGroup) {
+            || !in_array($item['group'], ['haz', 'auto', 'egyeb'], true) || $duplicate || $changedGroup
+            || ($item['isActive'] && $item['icon'] === '') || $duplicateIcon) {
             $msgType = 'error';
             $msg = $oldChildren === null
                 ? 'Az alkategória-adatfájl nem olvasható; a kategória nem módosult.'
+                : ($duplicateIcon
+                ? 'Ezt az ikont már másik aktív kategória használja. Válasszon különböző ikont.'
                 : ($changedGroup
                 ? 'A főcsoport nem módosítható, amíg a kategóriának alkategóriái vannak.'
-                : 'A név, az egyedi URL-azonosító és a három csoport egyike kötelező. A kategória nem lett mentve.');
+                : 'A név, az egyedi URL-azonosító, az aktív kategóriához egyedi ikon és a három csoport egyike kötelező. A kategória nem lett mentve.'));
         } else {
             $pages = $oldPages;
             $groupLabels = ['haz' => 'Ház & Lakás', 'auto' => 'Autó & Jármű', 'egyeb' => 'Egyéb szolgáltatások'];
@@ -1056,8 +1066,22 @@ if ($tab === 'categories') {
     }
     if ($action === 'toggle' && isset($_GET['id']) && isAdmin()) {
         $tid = (int)$_GET['id'];
-        foreach ($cats as &$c) { if ($c['id'] === $tid) { $c['isActive'] = !($c['isActive'] ?? true); break; } }
-        writeJson(CATEGORIES_DATA_FILE, $cats); $msg = 'Állapot módosítva.'; $action = '';
+        $target = current(array_filter($cats, fn($c) => (int)($c['id'] ?? 0) === $tid)) ?: null;
+        $icon = $target ? trim((string)($target['icon'] ?? '')) : '';
+        $duplicateIcon = $target && empty($target['isActive']) && $icon !== '' && count(array_filter(
+            $cats,
+            fn($c) => (int)($c['id'] ?? 0) !== $tid && !empty($c['isActive'])
+                && preg_replace('/[\x{FE0E}\x{FE0F}]/u', '', (string)($c['icon'] ?? ''))
+                    === preg_replace('/[\x{FE0E}\x{FE0F}]/u', '', $icon)
+        )) > 0;
+        if (!$target || (empty($target['isActive']) && ($icon === '' || $duplicateIcon))) {
+            $msgType = 'error';
+            $msg = 'Az aktiváláshoz válasszon olyan ikont, amelyet másik aktív kategória nem használ.';
+        } else {
+            foreach ($cats as &$c) { if ((int)$c['id'] === $tid) { $c['isActive'] = !($c['isActive'] ?? true); break; } }
+            unset($c);
+            writeJson(CATEGORIES_DATA_FILE, $cats); $msg = 'Állapot módosítva.'; $action = '';
+        }
     }
 }
 
@@ -1896,9 +1920,9 @@ if ($tab === 'pending' && canDo('masters')) {
             if ($slug === '') {
                 $msgType = 'error'; $msg = 'A kategória URL-azonosítója nem állítható elő. Adja hozzá a Kategóriák lapon.';
             } elseif (!$exists) {
-                $cats[] = ['id' => nextId($cats), 'name' => $catName, 'slug' => $slug, 'icon' => '🛠️', 'group' => 'egyeb', 'sortOrder' => max(array_map(fn($cat) => ($cat['group'] ?? '') === 'egyeb' ? (int)($cat['sortOrder'] ?? 0) : 0, $cats) ?: [0]) + 1, 'isActive' => true];
+                $cats[] = ['id' => nextId($cats), 'name' => $catName, 'slug' => $slug, 'icon' => '', 'group' => 'egyeb', 'sortOrder' => max(array_map(fn($cat) => ($cat['group'] ?? '') === 'egyeb' ? (int)($cat['sortOrder'] ?? 0) : 0, $cats) ?: [0]) + 1, 'isActive' => false];
                 writeJson(CATEGORIES_DATA_FILE, $cats);
-                $msg = "✅ \"$catName\" aktív kategória lett; a regisztrációban is megjelenik.";
+                $msg = "✅ \"$catName\" vázlatkategóriaként létrejött. A Kategóriák lapon adjon hozzá egyedi ikont, majd aktiválja.";
             } else {
                 $msg = "⚠️ Ez a kategória már szerepel a listában.";
             }
@@ -4136,7 +4160,8 @@ $groups = ['haz'=>'🏠 Ház & Lakás','auto'=>'🚗 Autó & Jármű','egyeb'=>'
         </div>
         <div class="col-md-2">
           <label class="form-label fw-semibold">Ikon (emoji)</label>
-          <input name="icon" class="form-control" value="<?= h($categoryDraft['icon'] ?? $editCat['icon'] ?? '🛠️') ?>">
+          <input name="icon" class="form-control" value="<?= h($categoryDraft['icon'] ?? $editCat['icon'] ?? '') ?>" placeholder="pl. 🪚">
+          <div class="form-text">Aktív kategóriához egyedi ikon szükséges; másik aktív kategória ikonját nem használhatja.</div>
         </div>
         <div class="col-md-3">
           <label class="form-label fw-semibold">Főkategória *</label>
