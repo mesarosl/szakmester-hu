@@ -38,9 +38,9 @@ A regisztráló négy lehetőség közül választana: három állandó főcsoma
 - **Saját hirdetések a mester profilján:** a Maximalista csomagban **legfeljebb 5 hirdetés lehet egyszerre aktív**. A mester megadja a hirdetést, az admin dönt a megjelenéséről: **jóváhagyja vagy elutasítja**. A keresés kezdő- és záródátumát meg kell adni; **legfeljebb kétszer**, alkalmanként **legfeljebb 21 nappal** hosszabbítható meg. Ha később is szükség van rá, újra fel kell adni a hirdetést. A „Mesterek hirdetései” fülhöz és a profilhoz való pontos kapcsolódás még tisztázandó.
 - **Saját webshop az oldalon belül, legfeljebb 55 termékkel**: **előbb egyeztetendő**, nem végleges csomagelem.
 
-## Két tervezett fül az oldalon – új egyeztetési jegyzet
+## Két új fül az oldalon – egyeztetési jegyzet
 
-**Még nem létrehozandó funkciók:** külön „Mesterek hirdetései” és „Webshop” fül/menüpont merült fel.
+**A menüpontok és tájékoztató oldalak jóváhagyva:** a „Reklámanyagok” helyére „Mesterek hirdetései” és „Webshop” kerül. A hirdetésfeladás, termékfeltöltés, jóváhagyás és rendelés működése továbbra is csak egyeztetési tervezet; az új oldalak nem mutatnak be kitalált hirdetéseket vagy termékeket.
 
 ### Munkabörze és Mesterek hirdetései – a tulajdonos pontosítása
 
@@ -54,6 +54,7 @@ A regisztráló négy lehetőség közül választana: három állandó főcsoma
 - Ez a fül **nem azonos a munkabörzével**, és **nem azonos a külön webshop termékkatalógusával**: itt a mester alkalmi igényei, szolgáltatáskeresései és apróhirdetései szerepelnének. A hirdetéstípusok pontos felosztása és jogosultságai még nincsenek jóváhagyva.
 - A Maximalista csomagban a mester legfeljebb **5 egyszerre aktív saját hirdetést** adhatna meg a profilján, de azok **csak adminjóváhagyás után** jelennének meg. Az admin el is utasíthatja a megjelenést.
 - A kereséshez **kezdő- és záródátumot kell megadni**. A keresés **legfeljebb kétszer hosszabbítható meg**, egy-egy hosszabbítás **legfeljebb 21 napos** lehet. Ha ezután is szükség van rá, **újra fel kell adni a hirdetést**. Az eredeti időtartam felső határa még nincs rögzítve.
+- A későbbi adminfelületen a **Mesterek hirdetései** külön menüpont legyen. Az admin a beküldött hirdetést **teljes egészében** nézhesse meg, kisebb hibát javíthasson, majd jóváhagyhassa vagy indoklással elutasíthassa. A beküldő eredeti adatai a javítás után is visszanézhetők legyenek, hogy látszódjon, mit adott meg.
 
 ### Webshop-elképzelés
 
@@ -65,6 +66,9 @@ A regisztráló négy lehetőség közül választana: három állandó főcsoma
 - **Csak regisztrált, bejelentkezett felhasználó rendelhet.** A termékeket néző látogatók jogosultságáról még nem született döntés.
 - Online fizetésről, szállításról, rendelés-visszaigazolásról és a webshophoz hozzáférő csomagokról most nem született döntés. A korábbi Maximalista-csomaghoz felvetett **55 termékes limit továbbra is csak egyeztetendő javaslat**.
 - A feltöltött termék **nem jelenik meg automatikusan** a webshopban: az admin ellenőrzi, majd jóváhagyja vagy elutasítja. Elutasítás oka lehet például a **hiányzó adat**, a **nem megfelelő tartalom** vagy a **nem megfelelő ár**; utóbbi pontos szempontjait még meg kell határozni. Jóváhagyás után a termék megjelenik a webshop részben.
+- A későbbi adminfelületen a **Webshop** külön menüpont legyen. Az admin a termékhirdetés **teljes beküldött tartalmát** nézhesse meg, beleértve azt is, hogy az eladó **pontosan milyen termékcsoportot és alkategóriát írt be vagy választott**. Kisebb hibát javíthasson, majd jóváhagyhassa vagy elutasíthassa. Az eredeti beküldés a javított változattól elkülönítve maradjon ellenőrizhető.
+- Termék csak akkor jelenhet meg a nyilvános webshopban, ha a **létező, odaillő termékcsoportok és alkategóriák egyikéhez tartozik**. A termékcsoportok/alkategóriák tényleges listáját külön egyeztetni és jóváhagyni kell; ez a jegyzet nem hoz létre új kategóriát.
+- **Termék elutasításakor indokolni kell a döntést**, és az elutasítás okát **e-mailben el kell küldeni a beküldőnek**. Az e-mail szövege a tényleges okot tükrözze (például hiányzó adat vagy nem megfelelő tartalom), ne általános üzenet legyen.
 
 ### Megfontolás – nem elfogadott döntés
 
@@ -82,10 +86,12 @@ Első változatként érdemes lehet a termékeket minden látogatónak megmutatn
 - A „Mesterek hirdetései” fül egyes hirdetéstípusainál ki és milyen módon válaszolhat? Kell-e külön szabály a munkatárskeresésre, a szállás-/rendezvényszervezésre és a használt eszközök eladására/ajándékozására?
 - A jóváhagyott mesterhirdetés a profilon, a külön fülön vagy mindkét helyen jelenik meg? Az időkorlát és a hosszabbítás az eladási/ajándékozási hirdetésekre is vonatkozik, vagy csak a keresésekre?
 - Milyen hosszú lehet eredetileg egy keresés, és az újbóli feladás ismét adminjóváhagyást igényel-e?
-- A termékeknél mit jelent pontosan a „nem megfelelő ár”, és milyen visszajelzést kap az eladó az elutasítás okáról, hogy javíthassa a hirdetést?
+- A termékeknél mit jelent pontosan a „nem megfelelő ár”, és az indoklást tartalmazó e-mail után hogyan javíthatja, majd küldheti be újra az eladó a terméket?
+- Pontosan mely, közösen jóváhagyott **termékcsoportok és alkategóriák** használhatók a webshopban? A nem illő besorolás javítható-e az adminban, vagy vissza kell küldeni az eladónak?
+- A mesterek hirdetésének elutasításáról is ugyanolyan indoklást és e-mail-értesítést kapjon-e a beküldő, mint a webshoptermék esetén? Mely mezőket javíthatja az admin önállóan, és mikor kell a beküldő jóváhagyása?
 - A regisztrált munkakereső valódi neve mikor és milyen hozzájárulással jut el a mesterhez, ha a nyilvános profiljában nem szerepel?
 - A termékek megtekintéséhez is szükséges regisztráció, vagy csak rendeléshez? Melyik csomagban hány termék jelenhet meg?
 - Az e-mailben elküldött kérés már kötelező rendelésnek számít, vagy az eladó visszaigazolásával válik azzá? **A tulajdonos későbbre halasztotta ezt a döntést.** Mi történik elfogyott készletnél vagy egyidejű rendelések esetén?
 - Ki kezeli a termékek jóváhagyását, az árak és készletek helyességét, valamint a szállítás, számlázás, elállás és panaszok szabályait?
 
-**Következő lépés:** további közös egyeztetés és a feltételek jóváhagyása. Addig nincs módosítás az adminban, a regisztrációban, a jogosultságokban, a navigációban vagy az éles oldalon.
+**Következő lépés:** a működési feltételek további közös egyeztetése és jóváhagyása. A két menüpont és a tájékoztató oldalak kivételével nincs változtatás az adminban, a regisztrációban vagy a csomagjogosultságokban.

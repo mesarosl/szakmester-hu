@@ -20,7 +20,7 @@ const LEADERBOARD_ADS = [
     label: "PRÉMIUM PARTNER",
     headline: "Hirdessenek nálunk! Érje el napi 50.000+ szakmester-kereső látogatót.",
     cta: "Ajánlatkérés",
-    link: "/reklamanyagok",
+    link: "/kontakt",
     bg: "from-[#0f1f4a] to-[#1e3a8a]",
   },
   {
@@ -47,7 +47,7 @@ const BillboardPromo = (
         <div className="text-3xl font-black text-[#fbbf24]">9.900 Ft</div>
         <div className="text-blue-200 text-xs">/ hónaptól</div>
       </div>
-      <Link href="/reklamanyagok">
+      <Link href="/kontakt">
         <button className="bg-[#f97316] hover:bg-[#ea6c0a] text-white font-black px-8 py-3 rounded-xl transition-colors">
           Érdekel! →
         </button>

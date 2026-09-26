@@ -45,7 +45,8 @@ export function Footer({ paused = false }: { paused?: boolean }) {
                 <li><Link href="/tippek-trukkok" className="hover:text-white">Tippek és trükkök</Link></li>
                 <li><Link href="/mesterségek" className="hover:text-white">Mesterségek leírása</Link></li>
                 <li><Link href="/hirdetes-feladasa" className="hover:text-white">Hirdetés feladása</Link></li>
-                <li><Link href="/reklamanyagok" className="hover:text-white">Reklámanyagok</Link></li>
+                <li><Link href="/mesterek-hirdetesei" className="hover:text-white">Mesterek hirdetései</Link></li>
+                <li><Link href="/webshop" className="hover:text-white">Webshop</Link></li>
                 <li><Link href="/kontakt" className="hover:text-white">Kontakt</Link></li>
               </ul>
             </div>

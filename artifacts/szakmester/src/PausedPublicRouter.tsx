@@ -1,4 +1,4 @@
-import { Route, Switch } from "wouter";
+import { Redirect, Route, Switch } from "wouter";
 import { PausedSiteLayout, PublicContentPaused, RegistrationPaused } from "@/pages/PublicContentPaused";
 import { InformationalHome } from "@/pages/InformationalHome";
 import { MesterségekLeirasa } from "@/pages/MesterségekLeirasa";
@@ -14,6 +14,7 @@ import { Adatvedelem } from "@/pages/Adatvedelem";
 import { CookieKezeles } from "@/pages/CookieKezeles";
 import { Impresszum } from "@/pages/Impresszum";
 import { Szabalyzat } from "@/pages/Szabalyzat";
+import { MesterekHirdetesei, Webshop } from "@/pages/NewSections";
 
 function PausedContact() { return <Kontakt paused />; }
 function PausedAbout() { return <Rolunk paused />; }
@@ -27,6 +28,9 @@ export function PausedPublicRouter() {
         <Route path="/mesterségek/:slug/:subslug" component={SubcategoryDetail} />
         <Route path="/mesterségek/:slug" component={KategoriaLeiras} />
         <Route path="/szakmesterek" component={PausedMasterSearch} />
+        <Route path="/mesterek-hirdetesei" component={MesterekHirdetesei} />
+        <Route path="/webshop" component={Webshop} />
+        <Route path="/reklamanyagok"><Redirect to="/kontakt" /></Route>
         <Route path="/regisztracio" component={RegistrationPaused} />
         <Route path="/regisztracio/:role" component={RegistrationPaused} />
         <Route path="/belepés" component={RegistrationPaused} />

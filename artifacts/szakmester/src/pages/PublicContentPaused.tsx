@@ -19,7 +19,8 @@ const navigation = [
   { href: "/hirdetes-feladasa", label: "Hirdetés feladása" },
   { href: "/rolunk", label: "Rólunk" },
   { href: "/kontakt", label: "Kapcsolat" },
-  { href: "/reklamanyagok", label: "Reklámanyagok" },
+  { href: "/mesterek-hirdetesei", label: "Mesterek hirdetései" },
+  { href: "/webshop", label: "Webshop" },
 ];
 
 const registrationOptions = [
@@ -134,9 +135,9 @@ export function PausedSiteLayout({ children }: { children: ReactNode }) {
           <SocialIcons socials={socials} />
         </div>
         <nav aria-label="Fő navigáció" className="site-desktop-navigation bg-[#1e3a8a]">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center px-3 text-sm font-semibold">
+           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center px-3 text-xs font-semibold">
               {navigation.map(item => (
-                 <Link key={item.href} href={item.href} aria-current={location === item.href ? "page" : undefined} className="shrink-0 px-3 py-2.5 hover:bg-white/10 hover:text-[#fbbf24] focus-visible:outline-2 focus-visible:outline-[#fbbf24]">{item.label}</Link>
+                  <Link key={item.href} href={item.href} aria-current={location === item.href ? "page" : undefined} className="shrink-0 px-2 py-2.5 hover:bg-white/10 hover:text-[#fbbf24] focus-visible:outline-2 focus-visible:outline-[#fbbf24]">{item.label}</Link>
               ))}
           </div>
         </nav>

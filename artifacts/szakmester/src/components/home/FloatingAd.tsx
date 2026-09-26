@@ -9,7 +9,7 @@ const ADS = [
     body: "Érje el Magyarország 50.000+ szakemberét és háztulajdonosát. Prémium banner pozíciók elérhetők!",
     cta: "Érdekel a hirdetés",
     color: "from-[#1e3a8a] to-[#1e40af]",
-    link: "/reklamanyagok",
+    link: "/kontakt",
   },
   {
     title: "Regisztráljon mesterként!",

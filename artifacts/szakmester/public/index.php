@@ -8,6 +8,10 @@
 
 $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $uri = rtrim($uri ?: '/', '/') ?: '/';
+if ($uri === '/reklamanyagok') {
+  header('Location: /kontakt', true, 301);
+  exit;
+}
 $qs  = array();
 parse_str(parse_url($_SERVER['REQUEST_URI'], PHP_URL_QUERY) ?: '', $qs);
 

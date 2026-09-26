@@ -1,4 +1,4 @@
-import { Switch, Route, Router as WouterRouter } from "wouter";
+import { Switch, Route, Redirect, Router as WouterRouter } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -17,7 +17,7 @@ import { MesterségekLeirasa } from "@/pages/MesterségekLeirasa";
 import { KategoriaLeiras } from "@/pages/KategoriaLeiras";
 import { SubcategoryDetail } from "@/components/categories/Subcategories";
 import { HirdetesFeladasa } from "@/pages/HirdetesFeladasa";
-import { Reklamanyagok } from "@/pages/Reklamanyagok";
+import { MesterekHirdetesei, Webshop } from "@/pages/NewSections";
 import { MunkatKeresok } from "@/pages/MunkatKeresok";
 import { Aszf } from "@/pages/Aszf";
 import { Adatvedelem } from "@/pages/Adatvedelem";
@@ -61,7 +61,9 @@ function Router() {
         <Route path="/mesterségek/:slug/:subslug" component={SubcategoryDetail} />
         <Route path="/mesterségek/:slug" component={KategoriaLeiras} />
         <Route path="/hirdetes-feladasa" component={HirdetesFeladasa} />
-        <Route path="/reklamanyagok" component={Reklamanyagok} />
+        <Route path="/mesterek-hirdetesei" component={MesterekHirdetesei} />
+        <Route path="/webshop" component={Webshop} />
+        <Route path="/reklamanyagok"><Redirect to="/kontakt" /></Route>
         <Route path="/munkat-keresok" component={MunkatKeresok} />
         <Route path="/aszf" component={Aszf} />
         <Route path="/adatvedelem" component={Adatvedelem} />
