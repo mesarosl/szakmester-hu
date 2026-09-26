@@ -35,7 +35,7 @@ A regisztráló négy lehetőség közül választana: három állandó főcsoma
 
 - Minden korábban felsorolt funkció, több telephellyel; elhangzott határ: **legfeljebb 12 telephely egy országban**.
 - Minden közösségimédia-platform; hosszabb cégleírás.
-- **Saját hirdetések** munkatárs vagy alkatrész keresésére: **még egyeztetendő**, nem végleges csomagelem.
+- **Saját hirdetések a mester profilján:** a Maximalista csomag **legfeljebb 5 saját hirdetés** feladását tenné lehetővé. A mester megadja a hirdetést, az admin dönt a megjelenéséről: **jóváhagyja vagy elutasítja**. A „Mesterek hirdetései” fülhöz és a profilhoz való pontos kapcsolódás, illetve hogy az ötös limit egyszerre aktív vagy összesen feladott hirdetésre vonatkozik, még tisztázandó.
 - **Saját webshop az oldalon belül, legfeljebb 55 termékkel**: **előbb egyeztetendő**, nem végleges csomagelem.
 
 ## Két tervezett fül az oldalon – új egyeztetési jegyzet
@@ -52,6 +52,7 @@ A regisztráló négy lehetőség közül választana: három állandó főcsoma
   - eladnának vagy elajándékoznának egy már nem szükséges eszközt, például régi talicskát.
 - A munkást kereső mester hirdetésére a **regisztrált munkakereső** elküldhetné a profilját és a valódi nevét, ha az nem szerepel a profilban; alternatívaként **beszélgetést kérhetne**. A jelentkezés és az adatok megosztásának részletei még egyeztetendők.
 - Ez a fül **nem azonos a munkabörzével**, és **nem azonos a külön webshop termékkatalógusával**: itt a mester alkalmi igényei, szolgáltatáskeresései és apróhirdetései szerepelnének. A hirdetéstípusok pontos felosztása és jogosultságai még nincsenek jóváhagyva.
+- A Maximalista csomagban a mester legfeljebb **5 saját hirdetést** adhatna meg a profilján, de azok **csak adminjóváhagyás után** jelennének meg. Az admin el is utasíthatja a megjelenést.
 
 ### Webshop-elképzelés
 
@@ -62,6 +63,7 @@ A regisztráló négy lehetőség közül választana: három állandó főcsoma
 - **Később döntjük el**, hogy az e-mail elküldése már végleges rendelést jelent-e, vagy az eladó visszaigazolására váró igényt. Egyik megoldás sem jóváhagyott még.
 - **Csak regisztrált, bejelentkezett felhasználó rendelhet.** A termékeket néző látogatók jogosultságáról még nem született döntés.
 - Online fizetésről, szállításról, rendelés-visszaigazolásról és a webshophoz hozzáférő csomagokról most nem született döntés. A korábbi Maximalista-csomaghoz felvetett **55 termékes limit továbbra is csak egyeztetendő javaslat**.
+- A feltöltött termék **nem jelenik meg automatikusan** a webshopban: az admin ellenőrzi, majd jóváhagyja vagy elutasítja. Elutasítás oka lehet például a **hiányzó adat**, a **nem megfelelő tartalom** vagy a **nem megfelelő ár**; utóbbi pontos szempontjait még meg kell határozni. Jóváhagyás után a termék megjelenik a webshop részben.
 
 ### Megfontolás – nem elfogadott döntés
 
@@ -77,6 +79,8 @@ Első változatként érdemes lehet a termékeket minden látogatónak megmutatn
 - Honnan és milyen ellenőrzéssel származik a választható Google-pontszám, valamint ki tölti fel a weboldal képernyőképét?
 - A saját hirdetések és az 55 termékes webshop pontos tartalma, működése, moderálása és díjazása külön megbeszélendő.
 - A „Mesterek hirdetései” fül egyes hirdetéstípusainál ki és milyen módon válaszolhat? Kell-e külön szabály a munkatárskeresésre, a szállás-/rendezvényszervezésre és a használt eszközök eladására/ajándékozására?
+- A Maximalista csomag **5 saját hirdetéses korlátja** az egyszerre aktív vagy az összes valaha feladott hirdetésre vonatkozik? A jóváhagyott hirdetés a profilon, a külön fülön vagy mindkét helyen jelenik meg?
+- A termékeknél mit jelent pontosan a „nem megfelelő ár”, és milyen visszajelzést kap az eladó az elutasítás okáról, hogy javíthassa a hirdetést?
 - A regisztrált munkakereső valódi neve mikor és milyen hozzájárulással jut el a mesterhez, ha a nyilvános profiljában nem szerepel?
 - A termékek megtekintéséhez is szükséges regisztráció, vagy csak rendeléshez? Melyik csomagban hány termék jelenhet meg?
 - Az e-mailben elküldött kérés már kötelező rendelésnek számít, vagy az eladó visszaigazolásával válik azzá? **A tulajdonos későbbre halasztotta ezt a döntést.** Mi történik elfogyott készletnél vagy egyidejű rendelések esetén?
