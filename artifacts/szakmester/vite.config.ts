@@ -66,6 +66,16 @@ export default defineConfig({
     allowedHosts: true,
     // The Loopia-admin catalogue is authoritative; do not preview an older local JSON snapshot.
     proxy: {
+      [`${previewPrefix}/images/banners/`]: {
+        target: "https://www.szakmester.hu",
+        changeOrigin: true,
+        rewrite: (url) => url.slice(previewPrefix.length),
+      },
+      [`${previewPrefix}/api/banners.php`]: {
+        target: "https://www.szakmester.hu",
+        changeOrigin: true,
+        rewrite: (url) => url.slice(previewPrefix.length),
+      },
       [`${previewPrefix}/data/categories.json`]: {
         target: "https://www.szakmester.hu",
         changeOrigin: true,

@@ -1,0 +1,128 @@
+<?php
+declare(strict_types=1);
+
+header('Content-Type: application/json; charset=utf-8');
+header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+header('Pragma: no-cache');
+header('Expires: 0');
+
+$bannerFile = __DIR__ . '/../admin-data/banners.json';
+$records = [];
+if (is_file($bannerFile)) {
+    if (!is_readable($bannerFile)) {
+        http_response_code(500);
+        echo json_encode(['error' => 'Banner data is temporarily unavailable.'], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+    $contents = @file_get_contents($bannerFile);
+    $decoded = $contents === false ? null : json_decode($contents, true);
+    if ($contents === false || json_last_error() !== JSON_ERROR_NONE || !is_array($decoded)) {
+        http_response_code(500);
+        echo json_encode(['error' => 'Banner data is invalid or unreadable.'], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+    $records = $decoded;
+}
+
+$vienna = new DateTimeZone('Europe/Vienna');
+$now = new DateTimeImmutable('now', $vienna);
+$legacy = [
+    'all' => ['*', 'top'], 'all_leaderboard' => ['*', 'top'], 'all_floating' => ['*', 'floating'],
+    'home_hero' => ['/', 'top'], 'home_billboard' => ['/', 'middle'],
+    'home_sidebar' => ['/', 'bottom'], 'home_floating' => ['/', 'floating'],
+    'masters_top' => ['/szakmesterek', 'top'], 'masters_left' => ['/szakmesterek', 'middle'],
+    'masters_right' => ['/szakmesterek', 'middle'],
+    'munkaborze_top' => ['/munkaborze', 'top'], 'munkaborze_side' => ['/munkaborze', 'middle'],
+    'tips_top' => ['/tippek-trukkok', 'top'],
+];
+
+$publicUrl = static function (mixed $url, bool $image = false): ?string {
+    if (!is_string($url) || trim($url) === '' || preg_match('/[\x00-\x1F\x7F]/', $url)) return null;
+    $url = trim($url);
+    if (str_starts_with($url, '/') && !str_starts_with($url, '//') && !str_contains($url, '\\')) return $url;
+    $scheme = strtolower((string)parse_url($url, PHP_URL_SCHEME));
+    if (in_array($scheme, ['http', 'https'], true) && filter_var($url, FILTER_VALIDATE_URL)) return $url;
+    if (!$image && $scheme === 'mailto' && filter_var(substr($url, 7), FILTER_VALIDATE_EMAIL)) return $url;
+    return null;
+};
+
+$publicBanners = [];
+foreach ($records as $record) {
+    if (!is_array($record) || empty($record['active'])) continue;
+    $expiresAt = trim((string)($record['expiresAt'] ?? ''));
+    $expiresIso = null;
+    if ($expiresAt !== '') {
+        try {
+            if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $expiresAt)) {
+                $expiry = DateTimeImmutable::createFromFormat('!Y-m-d', $expiresAt, $vienna);
+                if (!$expiry) continue;
+                $expiry = $expiry->setTime(23, 59, 59);
+            } else {
+                $expiry = new DateTimeImmutable($expiresAt, $vienna);
+            }
+            if ($expiry <= $now) continue;
+            $expiresIso = $expiry->setTimezone($vienna)->format('Y-m-d\TH:i:sP');
+        } catch (Throwable $e) {
+            continue;
+        }
+    }
+
+    $page = trim((string)($record['page'] ?? 'all'));
+    $slot = trim((string)($record['slot'] ?? ''));
+    if (isset($legacy[$page])) {
+        [$page, $legacySlot] = $legacy[$page];
+        if ($slot === '') $slot = $legacySlot;
+    } elseif ($page === 'all' || $page === '*') {
+        $page = '*';
+        if ($slot === '') $slot = 'top';
+    } elseif ($page === '/tippek') {
+        // Compatibility with canonical records emitted by an earlier admin build.
+        $page = '/tippek-trukkok';
+    } elseif (preg_match('#^/(szakmesterek|munkaborze)/[^/]+$#u', $page)) {
+        // Specific profile/detail URLs use the same placement rule as their wildcard.
+    } elseif (preg_match('/^(home|masters|munkaborze|tips)_(top|left|right|side|hero|billboard|sidebar|floating)$/', $page, $match)) {
+        $oldPage = $page;
+        [$page, $legacySlot] = $legacy[$oldPage] ?? ['/szakmesterek', 'middle'];
+        if ($slot === '') $slot = $legacySlot;
+    }
+    if (!in_array($slot, ['top', 'middle', 'bottom', 'floating'], true)) $slot = 'top';
+    $validPages = [
+        '*', '/', '/szakmesterek', '/szakmesterek/*', '/munkaborze', '/munkaborze/*',
+        '/kontakt', '/tippek-trukkok', '/hirdetes-feladasa', '/reklamanyagok',
+        '/munkat-keresok', '/aszf', '/adatvedelem', '/cookie-kezeles', '/arjegyzek',
+        '/impresszum', '/rolunk', '/szabalyzat', '/regisztracio/mester',
+        '/regisztracio/munkas', '/regisztracio/megrendelo', '/belepés',
+        '/szakmestereknak', '/mesterségek', '/mesterségek/*',
+    ];
+    if (!in_array($page, $validPages, true)
+        && !preg_match('#^/mesterségek/[^/]+$#u', $page)
+        && !preg_match('#^/(szakmesterek|munkaborze)/[^/]+$#u', $page)) {
+        // Preserve known historic page identifiers using the explicit mappings above;
+        // never expose arbitrary admin routing values as a public placement.
+        continue;
+    }
+
+    $imageUrl = $publicUrl($record['imageUrl'] ?? null, true);
+    if ($imageUrl === null) continue;
+    $linkUrl = $publicUrl($record['linkUrl'] ?? null);
+    $publicBanners[] = [
+        'id' => $record['id'] ?? null,
+        'name' => (string)($record['name'] ?? ''),
+        'page' => $page,
+        'slot' => $slot,
+        'placement' => in_array(($record['placement'] ?? ''), ['leaderboard', 'billboard', 'sidebar', 'mobile', 'interstitial'], true) ? $record['placement'] : 'leaderboard',
+        'imageUrl' => $imageUrl,
+        'title' => (string)($record['title'] ?? ''),
+        'body' => (string)($record['body'] ?? ''),
+        'altText' => (string)($record['altText'] ?? ''),
+        'metaTitle' => (string)($record['metaTitle'] ?? ''),
+        'metaDescription' => (string)($record['metaDescription'] ?? ''),
+        'metaKeywords' => (string)($record['metaKeywords'] ?? ''),
+        'contactEmail' => filter_var(($record['contactEmail'] ?? ''), FILTER_VALIDATE_EMAIL) ? (string)$record['contactEmail'] : null,
+        'linkMode' => in_array(($record['linkMode'] ?? ''), ['external', 'internal', 'profile', 'email'], true) ? $record['linkMode'] : null,
+        'linkUrl' => $linkUrl,
+        'expiresAt' => $expiresIso,
+    ];
+}
+
+echo json_encode($publicBanners, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE);

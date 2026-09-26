@@ -10,6 +10,7 @@ import { toast } from "sonner";
 import { SiFacebook, SiInstagram, SiYoutube, SiTiktok } from "react-icons/si";
 import useEmblaCarousel from "embla-carousel-react";
 import { useEffect } from "react";
+import { BannerSlot } from "@/components/ads/BannerSlot";
 
 const contactSchema = z.object({
   name: z.string().min(2, "Név kötelező"),
@@ -67,6 +68,7 @@ export function Kontakt({ paused = false }: { paused?: boolean } = {}) {
         </div>
       </div>
 
+      <BannerSlot slot="middle" />
       <div className="container mx-auto px-4 py-16">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
           {/* Contact Info */}

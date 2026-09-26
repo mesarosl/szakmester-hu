@@ -6,6 +6,7 @@ import { PricingTable } from "@/components/home/PricingTable";
 import { InsuranceSection } from "@/components/home/InsuranceSection";
 import { useCategoryGroups } from "@/lib/categories-live";
 import { useSeo } from "@/hooks/useSeo";
+import { BannerSlot } from "@/components/ads/BannerSlot";
 import { Briefcase, Hammer, MapPin, Shield, Star, Users, Wrench } from "lucide-react";
 
 export function InformationalHome() {
@@ -58,6 +59,7 @@ export function InformationalHome() {
         </div>
       </section>
       <HowItWorks paused />
+      <BannerSlot slot="middle" />
       <section className="bg-gradient-to-br from-[#0f1f4a] to-[#1e3a8a] px-5 py-16 text-white">
         <div className="mx-auto max-w-6xl text-center">
           <span className="text-xs font-black uppercase tracking-widest text-[#fbbf24]">Csatlakozz te is!</span>
