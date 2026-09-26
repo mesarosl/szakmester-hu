@@ -76,7 +76,24 @@ export function SubcategoryDetail() {
       cache: "no-store", signal: controller.signal,
     })
       .then(async response => {
-        if (response.status === 404) { setStatus("missing"); return null; }
+        if (response.status === 404) {
+          try {
+            const catalogue = await fetch(`${import.meta.env.BASE_URL}data/categories.json`, { signal: controller.signal });
+            if (catalogue.ok) {
+              const categories = await catalogue.json() as { slug: string; aliases?: string[]; isActive?: boolean }[];
+              const current = categories.find(category =>
+                category.isActive !== false && category.aliases?.includes(slug));
+              if (current) {
+                window.location.replace(`/mesters%C3%A9gek/${encodeURIComponent(current.slug)}/${encodeURIComponent(subslug)}`);
+                return null;
+              }
+            }
+          } catch (error) {
+            if (controller.signal.aborted) return null;
+          }
+          setStatus("missing");
+          return null;
+        }
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         return response.json() as Promise<Subcategory>;
       })

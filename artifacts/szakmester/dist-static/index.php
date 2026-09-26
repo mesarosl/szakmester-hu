@@ -61,15 +61,19 @@ $BASE = 'https://www.szakmester.hu';
 $categoryPath = rawurldecode($uri);
 $categoryIndex = $categoryPath === '/mesterségek';
 $categorySlug = null;
-if (preg_match('#^/mesterségek/([a-z0-9]+(?:-[a-z0-9]+)*)$#u', $categoryPath, $categoryMatch)) {
-  $categorySlug = $categoryMatch[1];
+$categoryParent = null;
+$categoryChild = null;
+if (preg_match('#^/mesterségek/([a-z0-9]+(?:-[a-z0-9]+)*)(?:/([a-z0-9]+(?:-[a-z0-9]+)*))?$#u', $categoryPath, $categoryMatch)) {
+  $categoryParent = $categoryMatch[1];
+  $categoryChild = $categoryMatch[2] ?? null;
+  if ($categoryChild === null) $categorySlug = $categoryParent;
 }
 $categoryItems = array();
 $categoryPages = array();
 $categoryItem = null;
 $categoryPage = null;
 $robots = 'index, follow';
-if ($categoryIndex || $categorySlug !== null) {
+if ($categoryIndex || $categoryParent !== null) {
   $catalogue = json_decode((string)@file_get_contents(__DIR__ . '/data/categories.json'), true);
   if (!is_array($catalogue)) {
     http_response_code(503);
@@ -78,6 +82,15 @@ if ($categoryIndex || $categorySlug !== null) {
     foreach ($catalogue as $item) {
       if (is_array($item) && !empty($item['slug']) && !empty($item['name']) && ($item['isActive'] ?? true)) {
         $categoryItems[$item['slug']] = $item;
+      }
+    }
+    if ($categoryParent !== null && !isset($categoryItems[$categoryParent])) {
+      foreach ($categoryItems as $currentSlug => $item) {
+        if (in_array($categoryParent, is_array($item['aliases'] ?? null) ? $item['aliases'] : [], true)) {
+          header('Location: /mesters%C3%A9gek/' . rawurlencode($currentSlug)
+            . ($categoryChild === null ? '' : '/' . rawurlencode($categoryChild)), true, 301);
+          exit;
+        }
       }
     }
   }

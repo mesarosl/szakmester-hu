@@ -49,8 +49,24 @@ export function KategoriaLeiras() {
     setLoadError(false);
     setPage(null);
     fetch(`/api/szakmester/category-pages/${slug}`)
-      .then((r) => {
-        if (r.status === 404) { setNotFound(true); return null; }
+      .then(async (r) => {
+        if (r.status === 404) {
+          // A korábbi hash-linkek is az adminban átnevezett kategória új URL-jére mutassanak.
+          try {
+            const catalogue = await fetch(`${import.meta.env.BASE_URL}data/categories.json`);
+            if (catalogue.ok) {
+              const categories = await catalogue.json() as { slug: string; aliases?: string[]; isActive?: boolean }[];
+              const current = categories.find((item) =>
+                item.isActive !== false && item.aliases?.includes(slug));
+              if (current) {
+                window.location.replace(`/mesters%C3%A9gek/${encodeURIComponent(current.slug)}`);
+                return null;
+              }
+            }
+          } catch { /* A régi katalógus nem érhető el a dinamikus környezetben. */ }
+          setNotFound(true);
+          return null;
+        }
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         return r.json();
       })
