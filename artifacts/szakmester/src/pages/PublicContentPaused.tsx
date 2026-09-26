@@ -1,8 +1,11 @@
 import type { ReactNode } from "react";
 import { Link } from "wouter";
 import { useSeo } from "@/hooks/useSeo";
+import { useSiteConfig } from "@/hooks/useSiteConfig";
+import { InfoStrip } from "@/components/layout/InfoStrip";
 
 export function PausedSiteLayout({ children }: { children: ReactNode }) {
+  const { slogan } = useSiteConfig();
   return (
     <div className="flex min-h-screen flex-col bg-slate-50">
       <header className="bg-[#0f1f4a] text-white">
@@ -10,6 +13,9 @@ export function PausedSiteLayout({ children }: { children: ReactNode }) {
           <Link href="/" className="text-2xl font-black tracking-tight">
             <span className="text-[#f97316]">SZAK</span>MESTER<span className="text-xs">.HU</span>
           </Link>
+          <span className="w-full text-center text-xl text-[#fbbf24] sm:w-auto sm:flex-1" style={{ fontFamily: "'Dancing Script', cursive" }}>
+            {slogan}
+          </span>
           <nav aria-label="Fő navigáció" className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold">
             <Link href="/" className="hover:text-[#fbbf24]">Főoldal</Link>
             <Link href="/mesterségek" className="hover:text-[#fbbf24]">Kategóriák</Link>
@@ -21,6 +27,7 @@ export function PausedSiteLayout({ children }: { children: ReactNode }) {
           </nav>
         </div>
       </header>
+      <InfoStrip paused />
       <div className="flex-1">{children}</div>
       <footer className="bg-[#0f1f4a] px-5 py-7 text-center text-sm text-blue-100">
         <nav aria-label="Jogi információk" className="mb-4 flex flex-wrap justify-center gap-x-5 gap-y-2">

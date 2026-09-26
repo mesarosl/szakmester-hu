@@ -49,6 +49,14 @@ $defaults = [
         'email'           => 'mesarosl@gmail.com',
         'insurance_email' => 'mesarosl@gmail.com',
         'address'         => '1111 Budapest, Szakmester utca 1.',
+        'slogan'          => 'Ide egy szakmester kell!',
+        'info_messages'   => [
+            '🔨 Szakmakategóriák és a Magyarország-térkép egy helyen.',
+            '💡 Tippek és trükkök otthoni felújításhoz – nézze meg cikkeinket!',
+            '📋 A nyilvános hirdetések és regisztrációk átmenetileg szünetelnek.',
+        ],
+        'insurance_title' => 'Védett szakember = sikeres vállalkozás',
+        'insurance_description' => 'Felelősségbiztosítás nélkül minden munkánál kockázatot vállal. Kérjen tájékoztatást az elérhető biztosítási lehetőségekről.',
         'sliders' => [
             ['image'=>'hero-1.png','title'=>'Magyarország szakember keresője','subtitle'=>'Villanyszerelőtől a kőművestig – minden szakma egy helyen!','badge'=>'74+ szakma kategória','cta'=>'Szakembert keresek','ctaLink'=>'/szakmesterek','ctaSecondary'=>'Hirdetést feladok','ctaSecondaryLink'=>'/hirdetes-feladasa'],
             ['image'=>'hero-2.png','title'=>'Adj fel munkát – kapj ajánlatokat!','subtitle'=>'A Munkabörze segítségével a szakemberek megtalálják az Ön projektjét.','badge'=>'Ingyenes regisztráció','cta'=>'Munkát adok fel','ctaLink'=>'/munkaborze','ctaSecondary'=>'Megnézem a hirdetéseket','ctaSecondaryLink'=>'/munkaborze'],
@@ -915,16 +923,26 @@ if ($tab === 'content' && isAdmin()) {
             $siteConfig['email']           = trim($_POST['email'] ?? '');
             $siteConfig['insurance_email'] = trim($_POST['insurance_email'] ?? '');
             $siteConfig['address']         = trim($_POST['address'] ?? '');
-            writeJson(SITECONFIG_FILE, $siteConfig);
+            $siteConfig['slogan']          = mb_substr(trim((string)($_POST['slogan'] ?? '')), 0, 120);
+            $infoLines = preg_split('/\R/u', (string)($_POST['info_messages'] ?? '')) ?: [];
+            $siteConfig['info_messages']   = array_slice(array_values(array_filter(
+                array_map(fn($line) => mb_substr(trim($line), 0, 200), $infoLines),
+                fn($line) => $line !== ''
+            )), 0, 12);
+            $siteConfig['insurance_title'] = mb_substr(trim((string)($_POST['insurance_title'] ?? '')), 0, 160);
+            $siteConfig['insurance_description'] = mb_substr(trim((string)($_POST['insurance_description'] ?? '')), 0, 600);
+            $savedPrivate = writeJson(SITECONFIG_FILE, $siteConfig);
             // Azonnali hatás: frissítjük a publikus site-settings.json-t is
             $curSettings = readJson(SETTINGS_FILE);
-            writeJson(DATA_DIR . 'site-settings.json', array_merge($siteConfig, [
+            $savedPublic = writeJson(DATA_DIR . 'site-settings.json', array_merge($siteConfig, [
                 'facebook' => $curSettings['facebook'] ?? '',
                 'instagram'=> $curSettings['instagram']?? '',
                 'tiktok'   => $curSettings['tiktok']   ?? '',
                 'youtube'  => $curSettings['youtube']  ?? '',
             ]));
-            $msg = 'Kapcsolati adatok mentve és azonnal érvényes a weboldalon!';
+            $msg = $savedPrivate && $savedPublic
+                ? 'Oldaltartalom mentve és azonnal érvényes a weboldalon!'
+                : 'A mentés nem sikerült teljesen. Ellenőrizze a tárhely írási jogosultságait!';
         }
         if (isset($_POST['save_sliders'])) {
             $slides = [];
@@ -1278,17 +1296,15 @@ if ($tab === 'settings' && isAdmin()) {
         $publicSettingsFile = DATA_DIR . 'site-settings.json';
         // Betöltjük az aktuális site-config.json-t (phone, email, sliders stb.) és merge-eljük
         $currentSiteConfig = readJson(SITECONFIG_FILE);
-        $publicSettings = [
-            'phone'           => $currentSiteConfig['phone']           ?? '+36 30 654 7123',
-            'email'           => $currentSiteConfig['email']           ?? 'info@szakmester.hu',
-            'insurance_email' => $currentSiteConfig['insurance_email'] ?? 'info@szakmester.hu',
-            'address'         => $currentSiteConfig['address']         ?? '',
+        $publicSettings = array_merge($currentSiteConfig, [
+            'insurance_email' => $settings['insurance_email'],
             'facebook'        => $settings['facebook'],
             'instagram'       => $settings['instagram'],
             'tiktok'          => $settings['tiktok'],
             'youtube'         => $settings['youtube'],
-            'sliders'         => $currentSiteConfig['sliders']         ?? [],
-        ];
+        ]);
+        $currentSiteConfig['insurance_email'] = $settings['insurance_email'];
+        writeJson(SITECONFIG_FILE, $currentSiteConfig);
         writeJson($publicSettingsFile, $publicSettings);
         $msg = 'Beállítások mentve — a social linkek azonnal megjelennek a weboldalon!';
     }
@@ -2480,7 +2496,7 @@ elseif ($tab === 'settings' && isAdmin()): ?>
 <div class="topbar"><h5 class="mb-0 fw-black" style="color:var(--navy)">✏️ Oldaltartalom szerkesztése</h5></div>
 
 <div class="form-card mb-4">
-  <h6 class="fw-black mb-3" style="color:var(--navy)">📞 Kapcsolati adatok (Navbar + Footer + Ajánlatkérő)</h6>
+  <h6 class="fw-black mb-3" style="color:var(--navy)">📣 Főoldal, infósáv és biztosítás</h6>
   <form method="post">
     <div class="row g-2 mb-3">
       <div class="col-md-6">
@@ -2493,19 +2509,41 @@ elseif ($tab === 'settings' && isAdmin()): ?>
         <input type="email" name="email" class="form-control" value="<?= h($siteConfig['email']??'info@szakmester.hu') ?>">
       </div>
       <div class="col-md-6">
-        <label class="form-label fw-bold">E-mail cím (hirdetés / biztosítás)</label>
+        <label class="form-label fw-bold">Biztosítási ajánlatkérések címzettje</label>
         <input type="email" name="insurance_email" class="form-control" value="<?= h($siteConfig['insurance_email']??'info@szakmester.hu') ?>">
-        <div class="form-text">Ez jelenik meg a Reklámanyagok és Biztosítás oldalakon.</div>
+        <div class="form-text">Az ajánlatkérő űrlap erre az e-mail címre továbbítja a kéréseket.</div>
       </div>
       <div class="col-md-6">
         <label class="form-label fw-bold">Székhely cím</label>
         <input type="text" name="address" class="form-control" value="<?= h($siteConfig['address']??'1111 Budapest, Szakmester utca 1.') ?>">
       </div>
     </div>
-    <div class="alert alert-info small rounded-3">
-      ⚠️ A kapcsolati adatok a <strong>statikus React oldalon</strong> jelennek meg. Módosítás után <strong>FTP deploy</strong> szükséges az érvényesítéshez.
+    <div class="row g-2 mb-3">
+      <div class="col-12">
+        <label class="form-label fw-bold">Szlogen a fejlécben</label>
+        <input type="text" name="slogan" maxlength="120" class="form-control" value="<?= h($siteConfig['slogan']??'Ide egy szakmester kell!') ?>">
+      </div>
+      <div class="col-12">
+        <label class="form-label fw-bold">Infósáv üzenetei (soronként egy, legfeljebb 12)</label>
+        <textarea name="info_messages" class="form-control" rows="4"><?= h(implode("\n", $siteConfig['info_messages'] ?? [
+          '🔨 Szakmakategóriák és a Magyarország-térkép egy helyen.',
+          '💡 Tippek és trükkök otthoni felújításhoz – nézze meg cikkeinket!',
+          '📋 A nyilvános hirdetések és regisztrációk átmenetileg szünetelnek.',
+        ])) ?></textarea>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-bold">Biztosítós blokk címe</label>
+        <input type="text" name="insurance_title" maxlength="160" class="form-control" value="<?= h($siteConfig['insurance_title']??'Védett szakember = sikeres vállalkozás') ?>">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-bold">Biztosítós blokk leírása</label>
+        <textarea name="insurance_description" class="form-control" rows="3" maxlength="600"><?= h($siteConfig['insurance_description']??'Felelősségbiztosítás nélkül minden munkánál kockázatot vállal. Kérjen tájékoztatást az elérhető biztosítási lehetőségekről.') ?></textarea>
+      </div>
     </div>
-    <button type="submit" name="save_contact" class="btn btn-orange px-5">💾 Kapcsolati adatok mentése</button>
+    <div class="alert alert-info small rounded-3">
+      A módosítások mentés után a nyilvános oldalon, újratöltéskor megjelennek. A hirdetési és profilbeküldések ettől nem nyílnak meg.
+    </div>
+    <button type="submit" name="save_contact" class="btn btn-orange px-5">💾 Oldaltartalom mentése</button>
   </form>
 </div>
 

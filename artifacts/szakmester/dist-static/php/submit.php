@@ -18,9 +18,10 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-// Re-enable only together with the public listing routes after the new content is approved.
+// Listings and registrations remain closed; insurance enquiries are not public listings.
+$type = isset($_GET['type']) ? trim((string)$_GET['type']) : '';
 $publicSubmissionsPaused = true;
-if ($publicSubmissionsPaused) {
+if ($publicSubmissionsPaused && $type !== 'insurance') {
     header('Cache-Control: no-store');
     http_response_code(503);
     echo json_encode(
@@ -31,10 +32,36 @@ if ($publicSubmissionsPaused) {
 }
 
 $raw  = file_get_contents('php://input');
+$raw = is_string($raw) ? $raw : '';
+if (strlen($raw) > 16384) {
+    http_response_code(413);
+    echo json_encode(['error' => 'A kérés túl nagy.'], JSON_UNESCAPED_UNICODE);
+    exit;
+}
 $data = json_decode($raw, true);
 if (!is_array($data)) $data = [];
 
-$type = isset($_GET['type']) ? trim($_GET['type']) : '';
+if ($type === 'insurance') {
+    if (!empty($data['website'])) {
+        http_response_code(422);
+        echo json_encode(['error' => 'Érvénytelen kérés.'], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+    $name = trim((string)($data['name'] ?? ''));
+    $phone = trim((string)($data['phone'] ?? ''));
+    $email = trim((string)($data['email'] ?? ''));
+    if (mb_strlen($name) < 2 || mb_strlen($name) > 100
+        || strlen($phone) > 35 || strlen(preg_replace('/\D/', '', $phone)) < 6
+        || ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL))
+        || empty($data['consent'])) {
+        http_response_code(422);
+        echo json_encode(['error' => 'Adjon meg nevet, érvényes telefonszámot és fogadja el az adatkezelést.'], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+    $data['name'] = $name;
+    $data['phone'] = $phone;
+    $data['email'] = $email;
+}
 $from = 'noreply@szakmester.hu';
 
 // Beállítások betöltése — biztosítási email dinamikus
@@ -46,6 +73,18 @@ if (file_exists($admSettingsFile)) {
 }
 $to              = $admSettings['contact_email'] ?? 'mesarosl@gmail.com';
 $insuranceEmail  = $admSettings['insurance_email'] ?? 'hajnal.luca@generalimail.hu';
+$siteConfigFile = __DIR__ . '/../admin-data/site-config.json';
+if (file_exists($siteConfigFile)) {
+    $siteConfig = json_decode((string)file_get_contents($siteConfigFile), true);
+    if (is_array($siteConfig) && !empty($siteConfig['insurance_email'])) {
+        $insuranceEmail = $siteConfig['insurance_email'];
+    }
+}
+if ($type === 'insurance' && !filter_var($insuranceEmail, FILTER_VALIDATE_EMAIL)) {
+    http_response_code(503);
+    echo json_encode(['error' => 'A biztosítási ajánlatkérés jelenleg nem érhető el.'], JSON_UNESCAPED_UNICODE);
+    exit;
+}
 $msgId = '<' . time() . '.' . rand(1000,9999) . '@szakmester.hu>';
 $headers = implode("\r\n", [
     "From: Szakmester.hu Ertesito <$from>",

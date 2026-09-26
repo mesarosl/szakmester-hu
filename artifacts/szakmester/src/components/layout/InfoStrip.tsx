@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useSiteConfig } from "@/hooks/useSiteConfig";
 
 const MESSAGES = [
   "🔨 Keresse meg Magyarország legjobb szakembereit gyorsan és megbízhatóan!",
@@ -11,7 +12,9 @@ const MESSAGES = [
   "📍 60 km sugarú keresés – találjon mestert a közelében!",
 ];
 
-export function InfoStrip() {
+export function InfoStrip({ paused = false }: { paused?: boolean }) {
+  const { infoMessages } = useSiteConfig();
+  const messages = paused ? infoMessages : MESSAGES;
   const [currentIndex, setCurrentIndex] = useState(0);
   const [fade, setFade] = useState(true);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -20,7 +23,7 @@ export function InfoStrip() {
     intervalRef.current = setInterval(() => {
       setFade(false);
       setTimeout(() => {
-        setCurrentIndex((prev) => (prev + 1) % MESSAGES.length);
+        setCurrentIndex((prev) => (prev + 1) % Math.max(messages.length, 1));
         setFade(true);
       }, 400);
     }, 4000);
@@ -31,7 +34,9 @@ export function InfoStrip() {
     return () => {
       if (intervalRef.current) clearInterval(intervalRef.current);
     };
-  }, []);
+  }, [messages.length]);
+
+  if (messages.length === 0) return null;
 
   return (
     <div className="w-full bg-[#f97316] text-white py-2 overflow-hidden">
@@ -43,10 +48,10 @@ export function InfoStrip() {
           className="text-sm font-medium truncate transition-all duration-400"
           style={{ opacity: fade ? 1 : 0, transition: "opacity 0.4s ease" }}
         >
-          {MESSAGES[currentIndex]}
+          {messages[currentIndex % messages.length]}
         </p>
         <div className="flex gap-1 ml-auto shrink-0">
-          {MESSAGES.slice(0, 5).map((_, i) => (
+          {messages.slice(0, 5).map((_, i) => (
             <button
               key={i}
               onClick={() => { setCurrentIndex(i); setFade(true); }}

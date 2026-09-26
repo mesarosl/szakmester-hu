@@ -71,6 +71,11 @@ export default defineConfig({
         changeOrigin: true,
         rewrite: (url) => url.slice(previewPrefix.length),
       },
+      [`${previewPrefix}/data/site-settings.json`]: {
+        target: "https://www.szakmester.hu",
+        changeOrigin: true,
+        rewrite: (url) => url.slice(previewPrefix.length),
+      },
     },
     fs: {
       strict: true,

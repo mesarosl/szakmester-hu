@@ -22,6 +22,10 @@ export interface SiteConfig {
   tiktok: string;
   youtube: string;
   sliders: SlideConfig[];
+  slogan: string;
+  infoMessages: string[];
+  insuranceTitle: string;
+  insuranceDescription: string;
 }
 
 const DEFAULT_CONFIG: SiteConfig = {
@@ -34,6 +38,14 @@ const DEFAULT_CONFIG: SiteConfig = {
   instagram: "",
   tiktok: "",
   youtube: "",
+  slogan: "Ide egy szakmester kell!",
+  infoMessages: [
+    "🔨 Szakmakategóriák és a Magyarország-térkép egy helyen.",
+    "💡 Tippek és trükkök otthoni felújításhoz – nézze meg cikkeinket!",
+    "📋 A nyilvános hirdetések és regisztrációk átmenetileg szünetelnek.",
+  ],
+  insuranceTitle: "Védett szakember = sikeres vállalkozás",
+  insuranceDescription: "Felelősségbiztosítás nélkül minden munkánál kockázatot vállal. Kérjen tájékoztatást az elérhető biztosítási lehetőségekről.",
   sliders: [
     {
       image: "hero-1.png",
@@ -80,7 +92,7 @@ export function useSiteConfig(): SiteConfig {
 
   useEffect(() => {
     if (_cache) return;
-    fetch("/data/site-settings.json", { cache: "no-cache" })
+    fetch(`${import.meta.env.BASE_URL}data/site-settings.json`, { cache: "no-store" })
       .then((r) => r.ok ? r.json() as Promise<Record<string, unknown>> : Promise.reject())
       .then((data) => {
         const merged: SiteConfig = {
@@ -94,6 +106,12 @@ export function useSiteConfig(): SiteConfig {
           instagram:     (data.instagram as string)      || "",
           tiktok:        (data.tiktok as string)         || "",
           youtube:       (data.youtube as string)        || "",
+          slogan:        typeof data.slogan === "string" ? data.slogan : DEFAULT_CONFIG.slogan,
+          infoMessages:  Array.isArray(data.info_messages) && data.info_messages.every((item: unknown) => typeof item === "string")
+            ? (data.info_messages as string[]).filter(Boolean)
+            : DEFAULT_CONFIG.infoMessages,
+          insuranceTitle: typeof data.insurance_title === "string" ? data.insurance_title : DEFAULT_CONFIG.insuranceTitle,
+          insuranceDescription: typeof data.insurance_description === "string" ? data.insurance_description : DEFAULT_CONFIG.insuranceDescription,
           sliders: Array.isArray(data.sliders) && (data.sliders as unknown[]).length > 0
             ? (data.sliders as SlideConfig[])
             : DEFAULT_CONFIG.sliders,

@@ -3,6 +3,7 @@ import { HeroSlider } from "@/components/home/HeroSlider";
 import { HungaryMap } from "@/components/home/HungaryMap";
 import { HowItWorks } from "@/components/home/HowItWorks";
 import { PricingTable } from "@/components/home/PricingTable";
+import { InsuranceSection } from "@/components/home/InsuranceSection";
 import { useCategoryGroups } from "@/lib/categories-live";
 import { useSeo } from "@/hooks/useSeo";
 import { Briefcase, Hammer, MapPin, Shield, Star, Users, Wrench } from "lucide-react";
@@ -89,26 +90,7 @@ export function InformationalHome() {
         </div>
       </section>
       <PricingTable paused />
-      <section className="bg-[#0a1628] px-5 py-16 text-white">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-2">
-          <div>
-            <span className="text-xs font-black uppercase tracking-widest text-[#fbbf24]">Biztosítási információk</span>
-            <h2 className="mt-3 text-3xl font-black md:text-4xl">Védett szakember = <span className="text-[#fbbf24]">sikeres vállalkozás</span></h2>
-            <p className="mt-5 leading-7 text-blue-200">A megfelelő felelősségbiztosítás segíthet csökkenteni a szakmai munkával járó kockázatokat. Tájékozódjon a lehetőségekről, mielőtt dönt.</p>
-            <div className="mt-7 flex flex-wrap gap-2 text-sm">
-              {["Ház / lakás", "Vagyontárgyak", "Gépjármű", "Életbiztosítás", "Egészség"].map((name) => (
-                <span key={name} className="rounded-full border border-white/20 bg-white/10 px-4 py-2">{name}</span>
-              ))}
-            </div>
-          </div>
-          <div className="rounded-3xl border border-white/15 bg-white/5 p-8">
-            <Shield className="mb-5 h-10 w-10 text-[#fbbf24]" />
-            <h3 className="text-2xl font-black">Ajánlatkérés szünetel</h3>
-            <p className="mt-3 leading-7 text-blue-200">Az oldalon jelenleg nem fogadunk biztosítási ajánlatkérést. A kapcsolatfelvételi lehetőségeket a Kapcsolat oldalon találja.</p>
-            <Link href="/kontakt" className="mt-6 inline-flex rounded-xl bg-[#f97316] px-6 py-3 font-bold text-white hover:bg-[#ea6c0a]">Kapcsolat →</Link>
-          </div>
-        </div>
-      </section>
+      <InsuranceSection />
       <section className="mx-auto max-w-6xl px-5 py-16" aria-labelledby="categories-heading">
         <div className="mb-9 flex flex-wrap items-end justify-between gap-5">
           <div>
