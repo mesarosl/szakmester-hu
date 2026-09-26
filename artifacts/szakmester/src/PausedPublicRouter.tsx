@@ -3,6 +3,7 @@ import { PausedSiteLayout, PublicContentPaused } from "@/pages/PublicContentPaus
 import { InformationalHome } from "@/pages/InformationalHome";
 import { MesterségekLeirasa } from "@/pages/MesterségekLeirasa";
 import { KategoriaLeiras } from "@/pages/KategoriaLeiras";
+import { PausedMasterSearch } from "@/pages/PausedMasterSearch";
 import { Kontakt } from "@/pages/Kontakt";
 import { Rolunk } from "@/pages/Rolunk";
 import { TippekTrukkok } from "@/pages/TippekTrukkok";
@@ -23,6 +24,7 @@ export function PausedPublicRouter() {
         <Route path="/" component={InformationalHome} />
         <Route path="/mesterségek" component={MesterségekLeirasa} />
         <Route path="/mesterségek/:slug" component={KategoriaLeiras} />
+        <Route path="/szakmesterek" component={PausedMasterSearch} />
         <Route path="/kontakt" component={PausedContact} />
         <Route path="/rolunk" component={PausedAbout} />
         <Route path="/tippek-trukkok" component={TippekTrukkok} />

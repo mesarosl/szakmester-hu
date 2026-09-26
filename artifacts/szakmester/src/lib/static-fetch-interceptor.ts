@@ -125,16 +125,21 @@ async function _handleGet(pathname: string, params: URLSearchParams): Promise<Re
     return _json(await _loadJson("/data/categories.json"));
   }
   if (pathname === "/api/szakmester/category-pages") {
-    try { return _json(await _loadJson("/data/category-pages.json")); }
-    catch { return _json([]); }
+    try {
+      const response = await _originalFetch("/php/category-pages.php", { cache: "no-store" });
+      if (!response.ok) throw new Error("Category pages unavailable");
+      return _json(await response.json());
+    } catch { return _json({ error: "A kategórialeírások nem érhetők el." }, 503); }
   }
   if (/^\/api\/szakmester\/category-pages\/[^/]+$/.test(pathname)) {
     const slug = pathname.split("/").pop()!;
     try {
-      const data = await _loadJson("/data/category-pages.json");
+      const response = await _originalFetch("/php/category-pages.php", { cache: "no-store" });
+      if (!response.ok) throw new Error("Category pages unavailable");
+      const data = await response.json() as JsonRecord[];
       const page = data.find((p) => (p as {slug:string}).slug === slug);
       return page ? _json(page) : _json({ error: "Not found" }, 404);
-    } catch { return _json({ error: "Not found" }, 404); }
+    } catch { return _json({ error: "A kategórialeírások nem érhetők el." }, 503); }
   }
   if (pathname === "/api/szakmester/stats") {
     const res = await _originalFetch("/data/stats.json");

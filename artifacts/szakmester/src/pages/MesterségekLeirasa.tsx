@@ -32,13 +32,17 @@ export function MesterségekLeirasa() {
 
   const [pages, setPages] = useState<CategoryPage[]>([]);
   const [pagesLoading, setPagesLoading] = useState(true);
+  const [pagesError, setPagesError] = useState(false);
   const [search, setSearch] = useState("");
 
   useEffect(() => {
     fetch(`/api/szakmester/category-pages`)
-      .then((r) => r.json())
+      .then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json();
+      })
       .then((data: CategoryPage[]) => setPages(Array.isArray(data) ? data : []))
-      .catch(() => setPages([]))
+      .catch(() => setPagesError(true))
       .finally(() => setPagesLoading(false));
   }, []);
 
@@ -111,6 +115,8 @@ export function MesterségekLeirasa() {
           <div className="flex items-center justify-center py-24">
             <div className="w-10 h-10 rounded-full border-4 border-[#0f1f4a] border-t-transparent animate-spin" />
           </div>
+        ) : pagesError ? (
+          <div className="text-center py-24 text-red-700" role="alert">A kategórialeírások betöltése sikertelen. Kérjük, próbálja meg később.</div>
         ) : grouped.length === 0 ? (
           <div className="text-center py-24 text-gray-400">Nincs találat</div>
         ) : (

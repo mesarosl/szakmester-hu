@@ -8,7 +8,7 @@ import type { Master } from "@workspace/api-client-react";
 import { Search, MapPin, UserCheck, ChevronDown, X } from "lucide-react";
 import { Link } from "wouter";
 import { useCategoryGroups } from "@/lib/categories-live";
-import { searchSettlements } from "@/lib/hu-settlements";
+import { HU_SETTLEMENTS, searchSettlements } from "@/lib/hu-settlements";
 
 /* ── Location search dropdown ────────────────────────── */
 function LocationPicker({ value, onChange }: {
@@ -185,6 +185,7 @@ function CategorySelector({ groups, loading, error, selectedGroup, selectedCateg
 export function Szakmesterek() {
   const listingAds = useListingBanners();
   const { groups: liveGroups, loading: categoriesLoading, error: categoriesError } = useCategoryGroups();
+  const counties = [...new Set(HU_SETTLEMENTS.map((s) => s.county))].sort((a, b) => a.localeCompare(b, "hu"));
   const categoryGroups = liveGroups.map((group) => ({
     ...group,
     categories: group.items.map((item) => ({
@@ -195,9 +196,23 @@ export function Szakmesterek() {
   }));
   const [search, setSearch] = useState("");
   const [city, setCity] = useState("");
+  const [county, setCounty] = useState("");
+  const [zipCode, setZipCode] = useState("");
+  const [street, setStreet] = useState("");
   const [selectedGroup, setSelectedGroup] = useState<string | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [selectedMaster, setSelectedMaster] = useState<Master | null>(null);
+
+  useEffect(() => {
+    if (categoriesLoading) return;
+    const query = new URLSearchParams(window.location.hash.split("?")[1] ?? window.location.search);
+    const slug = query.get("category");
+    const group = categoryGroups.find((g) => g.categories.some((c) => c.slug === slug));
+    if (group && slug) {
+      setSelectedGroup(group.id);
+      setSelectedCategory(slug);
+    }
+  }, [categoriesLoading, liveGroups]);
 
   /* ── Dinamikus SEO — szűrő alapján ── */
   const activeGroupData = categoryGroups.find((g) => g.id === selectedGroup);
@@ -268,20 +283,30 @@ export function Szakmesterek() {
     },
   });
 
-  const { data: masters = [], isLoading } = useListMasters({
+  const { data: allMasters = [], isLoading } = useListMasters({
     search: search || undefined,
     city: city || undefined,
     category: selectedCategory || undefined,
+  });
+  const masters = allMasters.filter((master) => {
+    const profile = master as Master & { zipCode?: string | null; zip_code?: string | null; publicStreet?: string | null };
+    if (county && master.county.toLocaleLowerCase("hu") !== county.toLocaleLowerCase("hu")) return false;
+    if (zipCode && !(profile.zipCode ?? profile.zip_code ?? "").startsWith(zipCode)) return false;
+    if (street && !(profile.publicStreet ?? "").toLocaleLowerCase("hu").includes(street.trim().toLocaleLowerCase("hu"))) return false;
+    return true;
   });
 
   const resetFilters = () => {
     setSearch("");
     setCity("");
+    setCounty("");
+    setZipCode("");
+    setStreet("");
     setSelectedGroup(null);
     setSelectedCategory(null);
   };
 
-  const hasFilter = search || city || selectedGroup || selectedCategory;
+  const hasFilter = search || city || county || zipCode || street || selectedGroup || selectedCategory;
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -331,6 +356,20 @@ export function Szakmesterek() {
               {/* Location picker */}
               <LocationPicker value="" onChange={(c) => setCity(c)} />
             </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <label className="text-xs font-semibold text-gray-700">Megye
+                <select aria-label="Megye" value={county} onChange={(e) => setCounty(e.target.value)} className="mt-1 w-full h-11 rounded-xl border border-gray-200 px-3 text-sm">
+                  <option value="">Minden megye</option>
+                  {counties.map((name) => <option key={name} value={name}>{name}</option>)}
+                </select>
+              </label>
+              <label className="text-xs font-semibold text-gray-700">Irányítószám
+                <input aria-label="Irányítószám" inputMode="numeric" maxLength={4} value={zipCode} onChange={(e) => setZipCode(e.target.value.replace(/\D/g, "").slice(0, 4))} placeholder="Pl. 1051" className="mt-1 w-full h-11 rounded-xl border border-gray-200 px-3 text-sm" />
+              </label>
+              <label className="text-xs font-semibold text-gray-700">Utcanév
+                <input aria-label="Utcanév" value={street} onChange={(e) => setStreet(e.target.value)} placeholder="Csak nyilvános utcával" className="mt-1 w-full h-11 rounded-xl border border-gray-200 px-3 text-sm" />
+              </label>
+            </div>
 
             {/* Category selector */}
             <CategorySelector
@@ -368,6 +407,9 @@ export function Szakmesterek() {
                   <MapPin className="w-3 h-3" /> {city}
                 </span>
               )}
+              {county && <span className="text-xs font-bold text-[#1e3a8a]">{county} megye</span>}
+              {zipCode && <span className="text-xs font-bold text-[#1e3a8a]">{zipCode}</span>}
+              {street && <span className="text-xs font-bold text-[#1e3a8a]">{street}</span>}
               {activeGroupData && (
                 <span
                   className="flex items-center gap-1 text-xs font-bold px-2 py-1 rounded-full"

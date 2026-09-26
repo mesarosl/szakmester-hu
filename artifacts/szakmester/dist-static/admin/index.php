@@ -18,6 +18,7 @@ define('MASTERS_FILE',    DATA_DIR . 'masters.json');
 define('WORKERS_FILE',    DATA_DIR . 'jobs.json');
 define('JOBS_FILE',       DATA_DIR . 'jobs-munkaborze.json');
 define('ARTICLES_FILE',   ADM_DIR  . 'articles.json');
+define('NEWS_FILE',       ADM_DIR  . 'news.json');
 define('BANNERS_FILE',    ADM_DIR  . 'banners.json');
 define('MODS_FILE',       ADM_DIR  . 'moderators.json');
 define('SETTINGS_FILE',   ADM_DIR  . 'settings.json');
@@ -26,7 +27,7 @@ define('PENDING_MESTER_FILE',    ADM_DIR . 'pending-mester.json');
 define('PENDING_MUNKAS_FILE',    ADM_DIR . 'pending-munkas.json');
 define('PENDING_MEGRENDELO_FILE', ADM_DIR . 'pending-megrendelo.json');
 define('EXTRA_CATEGORIES_FILE',  ADM_DIR . 'extra-categories.json');
-define('CATEGORY_PAGES_FILE',    DATA_DIR . 'category-pages.json');
+define('CATEGORY_PAGES_FILE',    ADM_DIR . 'category-pages.json');
 define('CATEGORIES_DATA_FILE',   DATA_DIR . 'categories.json');
 define('PRICING_FILE',           ADM_DIR . 'pricing.json');
 define('PRICING_DEFAULT_FILE',   DATA_DIR . 'pricing-default.json');
@@ -40,6 +41,7 @@ if (!file_exists($htFile)) file_put_contents($htFile, "Deny from all\n");
 
 $defaults = [
     ARTICLES_FILE          => [],
+    NEWS_FILE              => [],
     BANNERS_FILE           => [],
     MODS_FILE              => [],
     PENDING_MESTER_FILE    => [],
@@ -167,6 +169,10 @@ function readJson(string $f): array {
     if (!file_exists($f)) return [];
     $d = json_decode(file_get_contents($f), true);
     return is_array($d) ? $d : [];
+}
+function readCategoryPages(): array {
+    // A régi leírásokat az első mentésig is megőrizzük; az üres védett fájl már szándékos állapot.
+    return readJson(file_exists(CATEGORY_PAGES_FILE) ? CATEGORY_PAGES_FILE : DATA_DIR . 'category-pages.json');
 }
 function writeJson(string $f, array $d): bool {
     $json = json_encode($d, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
@@ -458,6 +464,7 @@ $msgType = 'success';
 $tabPerms = [
     'pricing'      => 'admin_only',
     'info-strip'   => 'admin_only',
+    'news'         => 'admin_only',
     'masters'      => 'masters',
     'workers'      => 'workers',
     'jobs'         => 'jobs',
@@ -480,6 +487,72 @@ if (isset($tabPerms[$tab])) {
 // ═══════════════════════════════════════════════════════════════════════════════
 // CRUD LOGIKA
 // ═══════════════════════════════════════════════════════════════════════════════
+
+// ── HÍREK, AJÁNLATOK ÉS OLDALON MEGJELENŐ ÉRTESÍTÉSEK ──────────────────────
+if ($tab === 'news' && isAdmin() && $_SERVER['REQUEST_METHOD'] === 'POST') {
+    $expectedCsrf = hash_hmac('sha256', 'szakmester-news', (string)($_COOKIE[AUTH_COOKIE] ?? ''));
+    if (!hash_equals($expectedCsrf, (string)($_POST['csrf_token'] ?? ''))) {
+        $msg = 'Érvénytelen űrlap. Frissítse az oldalt, majd próbálja újra.';
+        $msgType = 'danger';
+    } else {
+        $newsItems = readJson(NEWS_FILE);
+        $newsAction = is_string($_POST['news_action'] ?? null) ? $_POST['news_action'] : '';
+        $newsId = filter_var($_POST['news_id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+        $existingIndex = $newsId ? array_search($newsId, array_column($newsItems, 'id'), true) : false;
+        if ($newsAction === 'save') {
+            $title = trim(is_string($_POST['title'] ?? null) ? $_POST['title'] : '');
+            $body = trim(is_string($_POST['body'] ?? null) ? $_POST['body'] : '');
+            $type = $_POST['type'] ?? '';
+            $linkLabel = trim(is_string($_POST['linkLabel'] ?? null) ? $_POST['linkLabel'] : '');
+            $linkUrl = trim(is_string($_POST['linkUrl'] ?? null) ? $_POST['linkUrl'] : '');
+            $expiryInput = trim(is_string($_POST['expiresAt'] ?? null) ? $_POST['expiresAt'] : '');
+            $expiresAt = '';
+            if ($expiryInput !== '') {
+                $date = DateTimeImmutable::createFromFormat('!Y-m-d\TH:i', $expiryInput, new DateTimeZone('Europe/Budapest'));
+                if ($date && $date->format('Y-m-d\TH:i') === $expiryInput) $expiresAt = $date->format(DateTimeInterface::ATOM);
+            }
+            $validLink = $linkUrl === '' || (
+                (str_starts_with($linkUrl, '/') && !str_starts_with($linkUrl, '//') && !str_starts_with($linkUrl, '/\\'))
+                || (filter_var($linkUrl, FILTER_VALIDATE_URL) && parse_url($linkUrl, PHP_URL_SCHEME) === 'https')
+            );
+            if (($newsId && $existingIndex === false) || mb_strlen($title) < 3 || mb_strlen($title) > 120
+                || mb_strlen($body) < 10 || mb_strlen($body) > 4000
+                || !in_array($type, ['news', 'offer', 'notice'], true)
+                || mb_strlen($linkLabel) > 60 || strlen($linkUrl) > 500 || !$validLink
+                || ($linkUrl !== '' && $linkLabel === '') || ($expiryInput !== '' && $expiresAt === '')) {
+                $msg = 'Ellenőrizze a címet, szöveget, típust, linket és a lejárati dátumot.';
+                $msgType = 'danger';
+                $action = $newsId ? 'edit' : 'add';
+                $id = $newsId ?: null;
+            } else {
+                $old = $existingIndex !== false ? $newsItems[$existingIndex] : [];
+                $entry = [
+                    'id' => $newsId ?: nextId($newsItems),
+                    'type' => $type,
+                    'title' => $title,
+                    'body' => $body,
+                    'linkLabel' => $linkLabel,
+                    'linkUrl' => $linkUrl,
+                    'expiresAt' => $expiresAt,
+                    'published' => isset($_POST['published']),
+                    'createdAt' => $old['createdAt'] ?? gmdate(DateTimeInterface::ATOM),
+                    'updatedAt' => gmdate(DateTimeInterface::ATOM),
+                ];
+                if ($existingIndex !== false) $newsItems[$existingIndex] = $entry;
+                else $newsItems[] = $entry;
+                if (writeJson(NEWS_FILE, $newsItems)) {
+                    $msg = $newsId ? 'Bejegyzés módosítva.' : 'Új bejegyzés létrehozva.';
+                    $action = ''; $id = null;
+                } else { $msg = 'A mentés sikertelen. Ellenőrizze a tárhely írási jogát.'; $msgType = 'danger'; }
+            }
+        } elseif (in_array($newsAction, ['toggle', 'delete'], true) && $existingIndex !== false) {
+            if ($newsAction === 'delete') array_splice($newsItems, $existingIndex, 1);
+            else $newsItems[$existingIndex]['published'] = empty($newsItems[$existingIndex]['published']);
+            if (writeJson(NEWS_FILE, $newsItems)) $msg = $newsAction === 'delete' ? 'Bejegyzés törölve.' : 'Megjelenés módosítva.';
+            else { $msg = 'A módosítás sikertelen.'; $msgType = 'danger'; }
+        } else { $msg = 'Nem található a kiválasztott bejegyzés.'; $msgType = 'danger'; }
+    }
+}
 
 // ── INFÓSÁV: önálló szerkesztő, a többi oldalbeállítás módosítása nélkül ──────
 if ($tab === 'info-strip' && isAdmin() && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_info_strip'])) {
@@ -586,6 +659,8 @@ if ($tab === 'masters') {
             'city'        => trim($_POST['city'] ?? ''),
             'county'      => trim($_POST['county'] ?? ''),
             'zip_code'    => trim($_POST['zip_code'] ?? '') ?: null,
+            // Csak önként nyilvánossá tett utcanév, nem a regisztráció privát címe.
+            'publicStreet' => trim($_POST['publicStreet'] ?? '') ?: null,
             'phone'       => trim($_POST['phone'] ?? ''),
             'email'       => trim($_POST['email'] ?? ''),
             'description' => trim($_POST['description'] ?? ''),
@@ -615,6 +690,7 @@ if ($tab === 'masters') {
             'whatsapp'  => $item['whatsapp']  ?? null,
             'viber'     => $item['viber']     ?? null,
             'website'   => $item['website']   ?? null,
+            'publicStreet' => $item['publicStreet'] ?? null,
             'phone'     => $item['phone']     ?? null,
             'email'     => $item['email']     ?? null,
         ], fn($v) => $v !== null && $v !== '');
@@ -833,9 +909,14 @@ if ($tab === 'categories') {
             'isActive'  => isset($_POST['isActive']),
         ];
         $duplicate = array_filter($cats, fn($c) => ($c['slug'] ?? '') === $slug && (int)($c['id'] ?? 0) !== $id2);
-        if ($item['name'] === '' || $slug === '' || !in_array($item['group'], ['haz', 'auto', 'egyeb'], true) || $duplicate) {
+        $oldCat = $id2 ? (current(array_filter($cats, fn($c) => (int)($c['id'] ?? 0) === $id2)) ?: null) : null;
+        $linkedPage = $oldCat && ($oldCat['slug'] ?? '') !== $slug
+            && count(array_filter(readCategoryPages(), fn($p) => ($p['slug'] ?? '') === $oldCat['slug'])) > 0;
+        if ($item['name'] === '' || $slug === '' || !in_array($item['group'], ['haz', 'auto', 'egyeb'], true) || $duplicate || $linkedPage) {
             $msgType = 'error';
-            $msg = 'A név, az egyedi URL-azonosító és a három csoport egyike kötelező. A kategória nem lett mentve.';
+            $msg = $linkedPage
+                ? 'Ehhez a kategóriához már tartozik leírás. Az URL-azonosító módosítása külön átirányítást igényel; a kategória nem lett mentve.'
+                : 'A név, az egyedi URL-azonosító és a három csoport egyike kötelező. A kategória nem lett mentve.';
         } else {
             if ($id2) { foreach ($cats as &$c) { if ($c['id'] === $id2) { $c = $item; break; } } }
             else { $cats[] = $item; }
@@ -846,8 +927,13 @@ if ($tab === 'categories') {
     }
     if ($action === 'delete' && isset($_GET['id']) && isAdmin()) {
         $did = (int)$_GET['id'];
-        $cats = array_values(array_filter($cats, fn($c) => $c['id'] !== $did));
-        writeJson(CATEGORIES_DATA_FILE, $cats); $msg = 'Kategória törölve.'; $action = '';
+        $oldCat = current(array_filter($cats, fn($c) => (int)($c['id'] ?? 0) === $did)) ?: null;
+        $hasPage = $oldCat && count(array_filter(readCategoryPages(), fn($p) => ($p['slug'] ?? '') === $oldCat['slug'])) > 0;
+        if ($hasPage) { $msgType = 'error'; $msg = 'Előbb törölje a kategória leírását, majd a kategóriát.'; }
+        else {
+            $cats = array_values(array_filter($cats, fn($c) => $c['id'] !== $did));
+            writeJson(CATEGORIES_DATA_FILE, $cats); $msg = 'Kategória törölve.'; $action = '';
+        }
     }
     if ($action === 'toggle' && isset($_GET['id']) && isAdmin()) {
         $tid = (int)$_GET['id'];
@@ -858,15 +944,23 @@ if ($tab === 'categories') {
 
 // ── KATEGÓRIA LEÍRÁSOK (SEO) ──────────────────────────────────────────────────
 if ($tab === 'category-seo') {
-    $catPages = readJson(CATEGORY_PAGES_FILE);
+    $catPages = readCategoryPages();
     if ($action === 'save' && $_SERVER['REQUEST_METHOD'] === 'POST' && isAdmin()) {
         $id2 = isset($_GET['id']) ? (int)$_GET['id'] : null;
-        $slug = trim(strtolower(preg_replace('/[^a-z0-9-]+/', '-', trim($_POST['slug'] ?? ''))));
-        $item = [
-            'id'               => $id2 ?? nextId($catPages),
-            'slug'             => $slug,
-            'name'             => trim($_POST['name'] ?? ''),
-            'groupLabel'       => trim($_POST['groupLabel'] ?? ''),
+        $slug = trim((string)($_POST['slug'] ?? ''));
+        $cat = current(array_filter(readJson(CATEGORIES_DATA_FILE), fn($c) => ($c['slug'] ?? '') === $slug)) ?: null;
+        $existing = current(array_filter($catPages, fn($p) => ($p['slug'] ?? '') === $slug)) ?: null;
+        $edit = $id2 ? (current(array_filter($catPages, fn($p) => (int)($p['id'] ?? 0) === $id2)) ?: null) : null;
+        if (!$cat || !($cat['isActive'] ?? true) || ($id2 && (!$edit || ($edit['slug'] ?? '') !== $slug))) {
+            $msgType = 'error';
+            $msg = 'Válasszon létező, aktív kategóriát. A leírás nem lett mentve.';
+        } else {
+        $groupLabels = ['haz' => 'Ház & Lakás', 'auto' => 'Autó & Jármű', 'egyeb' => 'Egyéb szolgáltatások'];
+        $item = array_merge($existing ?: [], [
+            'id'               => $existing['id'] ?? nextId($catPages),
+            'slug'             => $cat['slug'],
+            'name'             => $cat['name'],
+            'groupLabel'       => $groupLabels[$cat['group'] ?? ''] ?? '',
             'shortDescription' => trim($_POST['shortDescription'] ?? ''),
             'description'      => trim($_POST['description'] ?? ''),
             'servicesOffered'  => trim($_POST['servicesOffered'] ?? ''),
@@ -875,16 +969,21 @@ if ($tab === 'category-seo') {
             'metaDescription'  => trim($_POST['metaDescription'] ?? ''),
             'keywords'         => trim($_POST['keywords'] ?? ''),
             'updatedAt'        => nowStr(),
-        ];
-        if ($id2) { foreach ($catPages as &$p) { if ($p['id'] === $id2) { $p = $item; break; } } }
+        ]);
+        if ($existing) { foreach ($catPages as &$p) { if (($p['slug'] ?? '') === $slug) { $p = $item; break; } } unset($p); }
         else { $catPages[] = $item; }
-        writeJson(CATEGORY_PAGES_FILE, $catPages);
-        $msg = $id2 ? 'Leírás mentve.' : 'Új leírás hozzáadva.'; $action = '';
+        if (writeJson(CATEGORY_PAGES_FILE, $catPages)) {
+            $msg = $existing ? 'Leírás mentve.' : 'Új leírás hozzáadva.'; $action = '';
+        } else {
+            $msgType = 'error'; $msg = 'A leírás mentése sikertelen.';
+        }
+        }
     }
     if ($action === 'delete' && isset($_GET['id']) && isAdmin()) {
         $did = (int)$_GET['id'];
         $catPages = array_values(array_filter($catPages, fn($p) => $p['id'] !== $did));
-        writeJson(CATEGORY_PAGES_FILE, $catPages); $msg = 'Leírás törölve.'; $action = '';
+        if (writeJson(CATEGORY_PAGES_FILE, $catPages)) { $msg = 'Leírás törölve.'; $action = ''; }
+        else { $msgType = 'error'; $msg = 'A leírás törlése sikertelen.'; }
     }
 }
 
@@ -1633,12 +1732,13 @@ $masters      = readJson(MASTERS_FILE);
 $workers      = readJson(WORKERS_FILE);
 $jobs         = ($tab === 'jobs' && isset($jobs)) ? $jobs : readJson(JOBS_FILE);
 $articles     = readJson(ARTICLES_FILE);
+$newsItems    = readJson(NEWS_FILE);
 $banners      = readJson(BANNERS_FILE);
 $mods         = readJson(MODS_FILE);
 $settings     = readJson(SETTINGS_FILE);
 $authUser     = getAuthUser();
 $catsData     = readJson(CATEGORIES_DATA_FILE);
-$catPages     = readJson(CATEGORY_PAGES_FILE);
+$catPages     = readCategoryPages();
 
 $pendingMesterek    = array_values(array_filter(readJson(PENDING_MESTER_FILE),    fn($p) => ($p['status'] ?? 'pending') === 'pending'));
 $pendingMunkasok    = array_values(array_filter(readJson(PENDING_MUNKAS_FILE),    fn($p) => ($p['status'] ?? 'pending') === 'pending'));
@@ -1841,6 +1941,7 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
     <?php endif; ?>
     <?php if (isAdmin()): ?>
     <a href="?tab=analytics" class="<?= $tab==='analytics'?'active':'' ?>">📈 Analitika</a>
+    <a href="?tab=news" class="<?= $tab==='news'?'active':'' ?>">📰 Hírek és ajánlatok</a>
     <a href="?tab=pricing" class="<?= $tab==='pricing'?'active':'' ?>">🏷️ Árjegyzék</a>
     <a href="?tab=info-strip" class="<?= $tab==='info-strip'?'active':'' ?>">📣 Infósáv</a>
     <div class="nav-sep">Kategóriák</div>
@@ -2189,6 +2290,7 @@ if ($action==='edit'||$action==='add'): ?>
       <div class="col-md-6"><label class="form-label fw-bold">Város *</label><input type="text" name="city" class="form-control mb-2" required value="<?= h($editM['city']??'') ?>"></div>
       <div class="col-md-6"><?php selField($COUNTIES,'county',$editM['county']??'','Megye *',true); ?></div>
       <div class="col-md-4"><label class="form-label fw-bold">Irányítószám</label><input type="text" name="zip_code" class="form-control mb-2" value="<?= h($editM['zip_code']??'') ?>"></div>
+      <div class="col-md-4"><label class="form-label fw-bold">Nyilvános utcanév (opcionális)</label><input type="text" name="publicStreet" class="form-control mb-2" value="<?= h($editM['publicStreet']??'') ?>"><small class="text-muted">Csak ha az utcát nyilvánosan meg lehet jeleníteni; magáncímet ne adjon meg.</small></div>
       <div class="col-md-4"><label class="form-label fw-bold">Telefon *</label><input type="text" name="phone" class="form-control mb-2" required value="<?= h($editM['phone']??'') ?>"></div>
       <div class="col-md-4"><label class="form-label fw-bold">Email</label><input type="email" name="email" class="form-control mb-2" value="<?= h($editM['email']??'') ?>"></div>
       <div class="col-12"><label class="form-label fw-bold">Bemutatkozás *</label><textarea name="description" class="form-control mb-2" required><?= h($editM['description']??'') ?></textarea></div>
@@ -2945,6 +3047,115 @@ elseif ($tab === 'settings' && isAdmin()): ?>
     <button type="submit" name="save_settings" class="btn btn-orange px-5">💾 Beállítások mentése</button>
   </form>
 </div>
+<?php elseif ($tab === 'news' && isAdmin()):
+  $editNews = ($action === 'edit' && $id)
+    ? (current(array_filter($newsItems, fn($entry) => (int)($entry['id'] ?? 0) === $id)) ?: null)
+    : null;
+  if ($msgType === 'danger' && ($_POST['news_action'] ?? '') === 'save') {
+    $editNews = [
+      'id' => $id,
+      'type' => $_POST['type'] ?? 'news',
+      'title' => $_POST['title'] ?? '',
+      'body' => $_POST['body'] ?? '',
+      'linkLabel' => $_POST['linkLabel'] ?? '',
+      'linkUrl' => $_POST['linkUrl'] ?? '',
+      'expiresAt' => $_POST['expiresAt'] ?? '',
+      'published' => isset($_POST['published']),
+    ];
+  }
+  $expiresDisplay = $editNews['expiresAt'] ?? '';
+  if ($expiresDisplay && !preg_match('/^\d{4}-\d\d-\d\dT\d\d:\d\d$/', $expiresDisplay)) {
+    try { $expiresDisplay = (new DateTimeImmutable($expiresDisplay))->setTimezone(new DateTimeZone('Europe/Budapest'))->format('Y-m-d\TH:i'); }
+    catch (Throwable $e) { $expiresDisplay = ''; }
+  }
+  $newsCsrf = hash_hmac('sha256', 'szakmester-news', (string)($_COOKIE[AUTH_COOKIE] ?? ''));
+?>
+<div class="topbar">
+  <h5 class="mb-0 fw-black" style="color:var(--navy)">📰 Hírek és ajánlatok (<?= count($newsItems) ?>)</h5>
+  <a href="?tab=news&action=add" class="btn btn-orange btn-sm">+ Új bejegyzés</a>
+</div>
+<p class="text-muted">A publikált hírek, ajánlatok és értesítések a főoldal „Hírek és ajánlatok” szakaszában jelennek meg. Ez <strong>nem</strong> küld e-mailt vagy push értesítést a látogatóknak.</p>
+<?php if ($action === 'add' || $action === 'edit'): ?>
+<div class="form-card mb-4">
+  <h5 class="fw-black mb-3" style="color:var(--navy)"><?= $action === 'edit' ? 'Bejegyzés szerkesztése' : 'Új hír, ajánlat vagy értesítés' ?></h5>
+  <form method="post" action="?tab=news">
+    <input type="hidden" name="csrf_token" value="<?= h($newsCsrf) ?>">
+    <input type="hidden" name="news_action" value="save">
+    <input type="hidden" name="news_id" value="<?= (int)($editNews['id'] ?? 0) ?>">
+    <div class="row g-3">
+      <div class="col-md-4"><label for="news-type" class="form-label fw-bold">Típus *</label>
+        <select id="news-type" name="type" class="form-select" required>
+          <?php foreach (['news'=>'Hír', 'offer'=>'Ajánlat', 'notice'=>'Értesítés'] as $key=>$label): ?>
+          <option value="<?= $key ?>" <?= ($editNews['type'] ?? 'news') === $key ? 'selected' : '' ?>><?= $label ?></option>
+          <?php endforeach; ?>
+        </select>
+      </div>
+      <div class="col-md-8"><label for="news-title" class="form-label fw-bold">Cím *</label>
+        <input id="news-title" name="title" class="form-control" required minlength="3" maxlength="120" value="<?= h($editNews['title'] ?? '') ?>">
+      </div>
+      <div class="col-12"><label for="news-body" class="form-label fw-bold">Szöveg *</label>
+        <textarea id="news-body" name="body" class="form-control" rows="6" required minlength="10" maxlength="4000"><?= h($editNews['body'] ?? '') ?></textarea>
+      </div>
+      <div class="col-md-6"><label for="news-link-label" class="form-label fw-bold">Gomb felirata (opcionális)</label>
+        <input id="news-link-label" name="linkLabel" class="form-control" maxlength="60" placeholder="Részletek" value="<?= h($editNews['linkLabel'] ?? '') ?>">
+      </div>
+      <div class="col-md-6"><label for="news-link-url" class="form-label fw-bold">Gomb hivatkozása (opcionális)</label>
+        <input id="news-link-url" name="linkUrl" class="form-control" maxlength="500" placeholder="/arjegyzek vagy https://..." value="<?= h($editNews['linkUrl'] ?? '') ?>">
+      </div>
+      <div class="col-md-6"><label for="news-expiry" class="form-label fw-bold">Lejárat (opcionális)</label>
+        <input id="news-expiry" type="datetime-local" name="expiresAt" class="form-control" value="<?= h($expiresDisplay) ?>">
+        <div class="form-text">Magyarországi idő szerint. Lejárat után automatikusan eltűnik.</div>
+      </div>
+      <div class="col-md-6 d-flex align-items-center"><label class="form-check mt-3">
+        <input type="checkbox" name="published" class="form-check-input" <?= !empty($editNews['published']) ? 'checked' : '' ?>>
+        <span class="form-check-label fw-bold">Közzététel mentéskor</span>
+      </label></div>
+    </div>
+    <div class="mt-4 d-flex gap-2">
+      <button type="submit" class="btn btn-orange px-4">💾 Mentés</button>
+      <a href="?tab=news" class="btn btn-outline-secondary px-4">Mégse</a>
+    </div>
+  </form>
+</div>
+<?php endif; ?>
+<div class="tbl-card">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead class="table-light"><tr><th>Típus</th><th>Cím</th><th>Állapot</th><th>Lejárat</th><th>Létrehozva</th><th>Műveletek</th></tr></thead>
+      <tbody>
+        <?php foreach (array_reverse($newsItems) as $entry):
+          $entryId = (int)($entry['id'] ?? 0);
+          $typeLabel = ['news'=>'Hír', 'offer'=>'Ajánlat', 'notice'=>'Értesítés'][$entry['type'] ?? 'news'] ?? 'Hír';
+          $expired = !empty($entry['expiresAt']) && strtotime($entry['expiresAt']) < time();
+        ?>
+        <tr>
+          <td><?= h($typeLabel) ?></td>
+          <td class="fw-bold"><?= h($entry['title'] ?? '') ?><br><small class="text-muted"><?= h(mb_strimwidth($entry['body'] ?? '', 0, 90, '…')) ?></small></td>
+          <td><?= $expired ? '<span class="bc bc-pend">Lejárt</span>' : (!empty($entry['published']) ? '<span class="bc bc-ok">Publikált</span>' : '<span class="bc bc-pend">Vázlat</span>') ?></td>
+          <td class="small"><?= h($entry['expiresAt'] ? (new DateTimeImmutable($entry['expiresAt']))->setTimezone(new DateTimeZone('Europe/Budapest'))->format('Y.m.d. H:i') : 'Nincs') ?></td>
+          <td class="small"><?= h(substr($entry['createdAt'] ?? '', 0, 10)) ?></td>
+          <td class="text-nowrap">
+            <a href="?tab=news&action=edit&id=<?= $entryId ?>" class="btn btn-sm btn-outline-primary me-1">✏️ Szerkesztés</a>
+            <form method="post" action="?tab=news" class="d-inline">
+              <input type="hidden" name="csrf_token" value="<?= h($newsCsrf) ?>">
+              <input type="hidden" name="news_action" value="toggle">
+              <input type="hidden" name="news_id" value="<?= $entryId ?>">
+              <button class="btn btn-sm btn-outline-secondary me-1"><?= !empty($entry['published']) ? 'Elrejt' : 'Közzétesz' ?></button>
+            </form>
+            <form method="post" action="?tab=news" class="d-inline" onsubmit="return confirm('Biztosan törli ezt a bejegyzést?')">
+              <input type="hidden" name="csrf_token" value="<?= h($newsCsrf) ?>">
+              <input type="hidden" name="news_action" value="delete">
+              <input type="hidden" name="news_id" value="<?= $entryId ?>">
+              <button class="btn btn-sm btn-outline-danger">🗑️ Törlés</button>
+            </form>
+          </td>
+        </tr>
+        <?php endforeach; ?>
+        <?php if (!$newsItems): ?><tr><td colspan="6" class="text-center text-muted py-4">Még nincs bejegyzés. Hozza létre az első hírt vagy ajánlatot!</td></tr><?php endif; ?>
+      </tbody>
+    </table>
+  </div>
+</div>
 <?php elseif ($tab === 'pricing' && isAdmin()):
   $pricing = readJson(is_file(PRICING_FILE) ? PRICING_FILE : PRICING_DEFAULT_FILE);
   $planRows = array_merge($pricing['plans'] ?? [], [$pricing['lucky'] ?? []]);
@@ -3146,14 +3357,38 @@ $events = file_exists($analyticsFile) ? (json_decode(file_get_contents($analytic
 
 // Összesítések
 $today       = date('Y-m-d');
+$firstDay    = date('Y-m-d', strtotime('-29 days'));
+$events     = array_values(array_filter($events, static fn($e) =>
+    is_array($e) && ($e['date'] ?? '') >= $firstDay && ($e['date'] ?? '') <= $today
+));
 $yesterday   = date('Y-m-d', strtotime('-1 day'));
 $last7days   = [];
 for ($i = 6; $i >= 0; $i--) $last7days[] = date('Y-m-d', strtotime("-{$i} days"));
+$last30days  = [];
+for ($i = 29; $i >= 0; $i--) $last30days[] = date('Y-m-d', strtotime("-{$i} days"));
 
 // Napi bontás
 $byDay     = [];
 $byCountry = [];
 $byDevice  = [];
+$byPlatform = [
+    'windows' => ['views'=>0, 'sessions'=>[]],
+    'linux'   => ['views'=>0, 'sessions'=>[]],
+    'apple'   => ['views'=>0, 'sessions'=>[]],
+    'android' => ['views'=>0, 'sessions'=>[]],
+    'other'   => ['views'=>0, 'sessions'=>[]],
+    'unknown' => ['views'=>0, 'sessions'=>[]],
+];
+$byBrowser = [
+    'chrome'  => ['views'=>0, 'sessions'=>[]],
+    'safari'  => ['views'=>0, 'sessions'=>[]],
+    'opera'   => ['views'=>0, 'sessions'=>[]],
+    'firefox' => ['views'=>0, 'sessions'=>[]],
+    'edge'    => ['views'=>0, 'sessions'=>[]],
+    'samsung' => ['views'=>0, 'sessions'=>[]],
+    'other'   => ['views'=>0, 'sessions'=>[]],
+    'unknown' => ['views'=>0, 'sessions'=>[]],
+];
 $byPage    = [];
 $byRefCat  = [];
 $sessions  = [];
@@ -3169,21 +3404,32 @@ foreach ($events as $e) {
     $rc  = $e['ref_cat'] ?? 'direct';
 
     if (!isset($byDay[$d])) $byDay[$d] = ['visits'=>0,'sessions'=>[],'duration_sum'=>0,'duration_cnt'=>0];
-    $byDay[$d]['visits']++;
-    $byDay[$d]['sessions'][$s] = true;
     if ($dur > 0) { $byDay[$d]['duration_sum'] += $dur; $byDay[$d]['duration_cnt']++; }
 
-    if (!isset($byCountry[$cc])) $byCountry[$cc] = ['name'=>$cn,'count'=>0];
-    $byCountry[$cc]['count']++;
+    // A tracker egy belépési és egy időtartam-eseményt küldhet oldalanként.
+    // A látogatásokat, oldalak és eszközök megtekintéseit csak belépéskor számoljuk.
+    if ($dur === 0) {
+        $byDay[$d]['visits']++;
+        if ($s !== '') $byDay[$d]['sessions'][$s] = true;
+        if (!isset($byCountry[$cc])) $byCountry[$cc] = ['name'=>$cn,'count'=>0];
+        $byCountry[$cc]['count']++;
+        $byDevice[$dev] = ($byDevice[$dev] ?? 0) + 1;
+        $platform = $e['platform'] ?? 'unknown';
+        if (!is_string($platform) || !isset($byPlatform[$platform])) $platform = 'unknown';
+        $byPlatform[$platform]['views']++;
+        if ($s !== '') $byPlatform[$platform]['sessions'][$s] = true;
+        $browser = $e['browser'] ?? 'unknown';
+        if (!is_string($browser) || !isset($byBrowser[$browser])) $browser = 'unknown';
+        $byBrowser[$browser]['views']++;
+        if ($s !== '') $byBrowser[$browser]['sessions'][$s] = true;
+        // A statikus oldal belső útvonalai /#/oldal formájúak.
+        $hashRoute = strpos($pg, '#/');
+        $pgKey = $hashRoute === false ? (preg_split('/[?#]/', $pg)[0] ?: '/') : substr($pg, $hashRoute + 1);
+        $pgKey = preg_split('/[?#]/', $pgKey)[0] ?: '/';
+        $byPage[$pgKey] = ($byPage[$pgKey] ?? 0) + 1;
+        $byRefCat[$rc] = ($byRefCat[$rc] ?? 0) + 1;
+    }
 
-    $byDevice[$dev] = ($byDevice[$dev] ?? 0) + 1;
-
-    // Oldal-lista (hash nélkül rövidítve)
-    $pgKey = preg_replace('/#.*/', '', $pg);
-    $pgKey = strlen($pgKey) > 50 ? substr($pgKey, 0, 47).'...' : $pgKey;
-    $byPage[$pgKey] = ($byPage[$pgKey] ?? 0) + 1;
-
-    $byRefCat[$rc] = ($byRefCat[$rc] ?? 0) + 1;
 }
 
 arsort($byCountry);
@@ -3195,7 +3441,7 @@ $todayVisits   = $todayData['visits'];
 $todaySessions = count($todayData['sessions']);
 $todayAvgDur   = $todayData['duration_cnt'] > 0 ? round($todayData['duration_sum'] / $todayData['duration_cnt']) : 0;
 
-$totalVisits = count($events);
+$totalVisits = array_sum(array_column($byDay, 'visits'));
 $totalSessions = count(array_unique(array_column($events, 'session')));
 
 // Legutóbbi 15 látogató
@@ -3204,8 +3450,33 @@ $recent = array_slice(array_reverse($events), 0, 15);
 // Heti max (bar chart skálázáshoz)
 $weekMax = 1;
 foreach ($last7days as $d) { if (($byDay[$d]['visits'] ?? 0) > $weekMax) $weekMax = $byDay[$d]['visits']; }
+$chartMax = 1;
+$chartTotal = 0;
+foreach ($last30days as $d) {
+    $count = $byDay[$d]['visits'] ?? 0;
+    $chartMax = max($chartMax, $count);
+    $chartTotal += $count;
+}
 
 $refLabels = ['direct'=>'Közvetlen','search'=>'Keresőből','social'=>'Közösségi','referral'=>'Más oldalról'];
+$platformLabels = [
+    'windows' => 'Windows', 'linux' => 'Linux', 'apple' => 'Apple (macOS / iOS)',
+    'android' => 'Android', 'other' => 'Egyéb', 'unknown' => 'Korábbi / ismeretlen',
+];
+$platformIcons = ['windows'=>'🪟','linux'=>'🐧','apple'=>'🍎','android'=>'🤖','other'=>'💻','unknown'=>'❔'];
+$platformColors = ['windows'=>'#1e3a8a','linux'=>'#475569','apple'=>'#7c3aed','android'=>'#16a34a','other'=>'#0284c7','unknown'=>'#94a3b8'];
+$platformTotal = array_sum(array_column($byPlatform, 'views'));
+$browserLabels = [
+    'chrome'=>'Google Chrome', 'safari'=>'Safari', 'opera'=>'Opera',
+    'firefox'=>'Firefox', 'edge'=>'Microsoft Edge', 'samsung'=>'Samsung Internet',
+    'other'=>'Egyéb', 'unknown'=>'Korábbi / ismeretlen',
+];
+$browserColors = [
+    'chrome'=>'#4285f4', 'safari'=>'#0ea5e9', 'opera'=>'#dc2626',
+    'firefox'=>'#f97316', 'edge'=>'#0d9488', 'samsung'=>'#7c3aed',
+    'other'=>'#64748b', 'unknown'=>'#94a3b8',
+];
+$browserTotal = array_sum(array_column($byBrowser, 'views'));
 ?>
 <div class="topbar" style="justify-content:space-between;align-items:center">
   <h5 class="mb-0 fw-black" style="color:var(--navy)">📈 Analitika</h5>
@@ -3251,6 +3522,46 @@ $refLabels = ['direct'=>'Közvetlen','search'=>'Keresőből','social'=>'Közöss
       <div class="ic">🌐</div>
     </div>
   </div>
+</div>
+
+<!-- ── NAPI OLDALMEGTEKINTÉSEK ───────────────────────────────────────────── -->
+<div class="form-card mb-3" style="max-width:none">
+  <h6 class="fw-black mb-1" style="color:var(--navy)">📊 Napi látogatások – utolsó 30 nap</h6>
+  <p class="text-muted small mb-3"><?= number_format($chartTotal,0,',',' ') ?> oldalmegnyitás · egy megnyitás egyszer számít, az időmérési események nélkül. Az ábra a megőrzött analitikai adatokból készül.</p>
+  <?php if ($chartTotal): ?>
+  <div style="overflow-x:auto">
+    <svg viewBox="0 0 960 225" aria-hidden="true" focusable="false" style="display:block;min-width:620px;width:100%;height:auto">
+      <line x1="42" y1="40" x2="950" y2="40" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+      <line x1="42" y1="185" x2="950" y2="185" stroke="#94a3b8"/>
+      <text x="36" y="45" text-anchor="end" fill="#64748b" font-size="12"><?= $chartMax ?></text>
+      <text x="36" y="189" text-anchor="end" fill="#64748b" font-size="12">0</text>
+      <?php foreach ($last30days as $index => $date):
+        $visits = $byDay[$date]['visits'] ?? 0;
+        $height = round($visits / $chartMax * 145, 2);
+        $x = 46 + $index * 30;
+        $y = 185 - $height;
+      ?>
+      <rect x="<?= $x ?>" y="<?= $y ?>" width="20" height="<?= $height ?>" rx="3" fill="#1e3a8a">
+        <title><?= h($date) ?>: <?= $visits ?> oldalmegnyitás</title>
+      </rect>
+      <?php if ($index % 5 === 0 || $index === 29): ?>
+      <text x="<?= $x + 10 ?>" y="210" text-anchor="middle" fill="#64748b" font-size="12"><?= h(date('m.d.', strtotime($date))) ?></text>
+      <?php endif; ?>
+      <?php endforeach; ?>
+    </svg>
+  </div>
+  <table class="visually-hidden">
+    <caption>Napi oldalmegtekintések az utolsó 30 napban</caption>
+    <thead><tr><th>Dátum</th><th>Oldalmegtekintések</th></tr></thead>
+    <tbody>
+      <?php foreach ($last30days as $date): ?>
+      <tr><td><?= h($date) ?></td><td><?= (int)($byDay[$date]['visits'] ?? 0) ?></td></tr>
+      <?php endforeach; ?>
+    </tbody>
+  </table>
+  <?php else: ?>
+  <p class="text-muted mb-0">Még nincs oldalmegnyitás az elmúlt 30 napban.</p>
+  <?php endif; ?>
 </div>
 
 <div class="row g-3 mb-3">
@@ -3329,6 +3640,54 @@ $refLabels = ['direct'=>'Közvetlen','search'=>'Keresőből','social'=>'Közöss
 
 </div>
 
+<!-- ── PLATFORMOK ────────────────────────────────────────────────────────── -->
+<div class="form-card mb-3">
+  <h6 class="fw-black mb-2" style="color:var(--navy)">💻 Milyen platformról nézik az oldalt?</h6>
+  <p class="text-muted small mb-3">Az utolsó 30 nap oldalmegtekintései a böngésző által jelzett operációs rendszer alapján. Apple = macOS, iPhone és iPad. Egy oldalmegtekintést egyszer számolunk; a régebbi, platformadat nélküli megtekintések „Korábbi / ismeretlen” kategóriába kerülnek.</p>
+  <div class="row g-3">
+    <?php foreach ($byPlatform as $key => $info):
+      $count = $info['views'];
+      if (!$count && in_array($key, ['other', 'unknown'], true)) continue;
+      $pct = $platformTotal > 0 ? round($count / $platformTotal * 100) : 0;
+    ?>
+    <div class="col-12 col-md-6">
+      <div class="d-flex justify-content-between gap-2 mb-1">
+        <span class="fw-bold small"><?= $platformIcons[$key] ?> <?= h($platformLabels[$key]) ?></span>
+        <span class="small text-muted"><?= number_format($count,0,',',' ') ?> megtekintés · <?= count($info['sessions']) ?> munkamenet · <?= $pct ?>%</span>
+      </div>
+      <div style="background:#e2e8f0;border-radius:5px;height:12px;overflow:hidden">
+        <div style="background:<?= $platformColors[$key] ?>;height:100%;width:<?= $pct ?>%;border-radius:5px"></div>
+      </div>
+    </div>
+    <?php endforeach; ?>
+  </div>
+  <?php if (!$platformTotal): ?><p class="small text-muted mb-0 mt-3">Még nincs platform szerint mérhető oldalmegtekintés.</p><?php endif; ?>
+</div>
+
+<!-- ── BÖNGÉSZŐK ─────────────────────────────────────────────────────────── -->
+<div class="form-card mb-3">
+  <h6 class="fw-black mb-2" style="color:var(--navy)">🌐 Melyik böngészőből nézik az oldalt?</h6>
+  <p class="text-muted small mb-3">Az utolsó 30 nap oldalmegtekintései a böngésző által jelzett típus alapján. A régebbi, böngészőadat nélküli megtekintések külön „Korábbi / ismeretlen” kategóriában láthatók. Egy oldalmegtekintést csak egyszer számolunk.</p>
+  <div class="row g-3">
+    <?php foreach ($byBrowser as $key => $info):
+      $count = $info['views'];
+      if (!$count && in_array($key, ['other', 'unknown'], true)) continue;
+      $pct = $browserTotal > 0 ? round($count / $browserTotal * 100) : 0;
+    ?>
+    <div class="col-12 col-md-6">
+      <div class="d-flex justify-content-between gap-2 mb-1">
+        <span class="fw-bold small"><?= h($browserLabels[$key]) ?></span>
+        <span class="small text-muted"><?= number_format($count,0,',',' ') ?> megtekintés · <?= count($info['sessions']) ?> munkamenet · <?= $pct ?>%</span>
+      </div>
+      <div style="background:#e2e8f0;border-radius:5px;height:12px;overflow:hidden">
+        <div style="background:<?= $browserColors[$key] ?>;height:100%;width:<?= $pct ?>%;border-radius:5px"></div>
+      </div>
+    </div>
+    <?php endforeach; ?>
+  </div>
+  <?php if (!$browserTotal): ?><p class="small text-muted mb-0 mt-3">Még nincs böngésző szerint mérhető oldalmegtekintés.</p><?php endif; ?>
+</div>
+
 <div class="row g-3 mb-3">
 
   <!-- ── ORSZÁGOK ──────────────────────────────────────────────────────── -->
@@ -3358,22 +3717,26 @@ $refLabels = ['direct'=>'Közvetlen','search'=>'Keresőből','social'=>'Közöss
   <!-- ── TOP OLDALAK ──────────────────────────────────────────────────── -->
   <div class="col-12 col-md-6">
     <div class="form-card h-100">
-      <h6 class="fw-black mb-3" style="color:var(--navy)">📄 Legnézettebb oldalak (top 10)</h6>
+      <h6 class="fw-black mb-1" style="color:var(--navy)">📄 Oldalak látogatása (top 10)</h6>
+      <p class="text-muted small mb-3">Oldalankénti megnyitások, a legnézettebbhez viszonyított oszlopokkal.</p>
       <?php
         $topPages = array_slice($byPage, 0, 10, true);
         $maxPg    = max(array_values($topPages) ?: [1]);
         foreach ($topPages as $pg => $cnt):
-          $pct = $maxPg > 0 ? round($cnt/$maxPg*100) : 0;
+          $pct = $maxPg > 0 ? round($cnt/$maxPg*100, 1) : 0;
           $pgLabel = $pg === '/' ? '🏠 Főoldal' : ($pg ?: '🏠 Főoldal');
       ?>
-      <div class="d-flex align-items-center gap-2 mb-2">
-        <span style="flex:1;font-size:.8rem;color:#374151;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="<?= h($pg) ?>"><?= h($pgLabel) ?></span>
-        <div style="min-width:80px;background:#e2e8f0;border-radius:4px;height:12px;overflow:hidden">
-          <div style="background:#f97316;height:100%;width:<?= $pct ?>%;border-radius:4px"></div>
+      <div class="mb-3">
+        <div class="d-flex justify-content-between gap-2 mb-1">
+          <span style="font-size:.82rem;color:#374151;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="<?= h($pg) ?>"><?= h($pgLabel) ?></span>
+          <strong class="small text-nowrap"><?= number_format($cnt,0,',',' ') ?></strong>
         </div>
-        <span style="font-size:.8rem;min-width:32px;text-align:right;color:#64748b"><?= $cnt ?></span>
+        <div role="img" aria-label="<?= h($pgLabel) ?>: <?= $cnt ?> oldalmegnyitás" style="background:#e2e8f0;border-radius:5px;height:18px;overflow:hidden">
+          <div style="background:#f97316;height:100%;width:<?= $pct ?>%;border-radius:5px"></div>
+        </div>
       </div>
       <?php endforeach; ?>
+      <?php if (!$topPages): ?><p class="text-muted small mb-0">Még nincs oldalmegnyitás.</p><?php endif; ?>
     </div>
   </div>
 
@@ -3385,7 +3748,7 @@ $refLabels = ['direct'=>'Közvetlen','search'=>'Keresőből','social'=>'Közöss
   <div class="table-responsive">
     <table class="table table-sm table-hover" style="font-size:.8rem">
       <thead class="table-light">
-        <tr><th>Időpont</th><th>Ország / Város</th><th>Oldal</th><th>Idő az oldalon</th><th>Eszköz</th><th>Forrás</th></tr>
+        <tr><th>Időpont</th><th>Ország / Város</th><th>Oldal</th><th>Idő az oldalon</th><th>Eszköz</th><th>Platform</th><th>Böngésző</th><th>Forrás</th></tr>
       </thead>
       <tbody>
         <?php foreach ($recent as $e):
@@ -3397,6 +3760,10 @@ $refLabels = ['direct'=>'Közvetlen','search'=>'Keresőből','social'=>'Közöss
           $ts = $e['ts'] ?? '';
           $tsLocal = $ts ? date('M j. H:i', strtotime($ts)) : '';
           $dev = ($e['device']??'desktop') === 'mobile' ? '📱' : '🖥️';
+          $platformKey = $e['platform'] ?? 'unknown';
+          if (!is_string($platformKey) || !isset($platformLabels[$platformKey])) $platformKey = 'unknown';
+          $browserKey = $e['browser'] ?? 'unknown';
+          if (!is_string($browserKey) || !isset($browserLabels[$browserKey])) $browserKey = 'unknown';
           $refL = $refLabels[$e['ref_cat']??'direct'] ?? ($e['ref_cat']??'—');
           $pgShow = $e['page'] ?? '/';
           if (strlen($pgShow) > 35) $pgShow = substr($pgShow,0,32).'…';
@@ -3407,6 +3774,8 @@ $refLabels = ['direct'=>'Közvetlen','search'=>'Keresőből','social'=>'Közöss
           <td><code style="font-size:.77rem"><?= h($pgShow) ?></code></td>
           <td><?= $durStr ?></td>
           <td><?= $dev ?></td>
+          <td><?= h($platformLabels[$platformKey]) ?></td>
+          <td><?= h($browserLabels[$browserKey]) ?></td>
           <td><span class="bc bc-cat" style="font-size:.7rem"><?= h($refL) ?></span></td>
         </tr>
         <?php endforeach; ?>
@@ -3507,6 +3876,7 @@ $groups = ['haz'=>'🏠 Ház & Lakás','auto'=>'🚗 Autó & Jármű','egyeb'=>'
         </td>
         <td>
           <a href="?tab=categories&action=edit&id=<?= $c['id'] ?>" class="btn btn-sm btn-outline-primary me-1">✏️</a>
+          <a href="?tab=category-seo&action=edit&slug=<?= urlencode($c['slug']) ?>" class="btn btn-sm btn-outline-secondary me-1">📄 Leírás</a>
           <a href="?tab=categories&action=delete&id=<?= $c['id'] ?>" class="btn btn-sm btn-outline-danger" onclick="return confirm('Biztosan törlöd?')">🗑️</a>
         </td>
       </tr>
@@ -3520,14 +3890,18 @@ $groups = ['haz'=>'🏠 Ház & Lakás','auto'=>'🚗 Autó & Jármű','egyeb'=>'
 
 // ── KATEGÓRIA LEÍRÁSOK (SEO) ──────────────────────────────────────────────────
 elseif ($tab === 'category-seo' && isAdmin()):
-$catPages = readJson(CATEGORY_PAGES_FILE);
-$editPage = ($action === 'edit' && $id) ? (current(array_filter($catPages, fn($p) => $p['id'] === $id)) ?: null) : null;
-$groups = ['Ház & Lakás' => '🏠', 'Autó & Jármű' => '🚗', 'Egyéb szakmák' => '⭐'];
+$catPages = readCategoryPages();
+$catalogue = array_values(array_filter(readJson(CATEGORIES_DATA_FILE), fn($c) => ($c['isActive'] ?? true) && !empty($c['slug'])));
+$requestedSlug = (string)($_GET['slug'] ?? '');
+$editPage = ($action === 'edit' && $id) ? (current(array_filter($catPages, fn($p) => (int)$p['id'] === $id)) ?: null)
+    : (($action === 'edit' && $requestedSlug) ? (current(array_filter($catPages, fn($p) => ($p['slug'] ?? '') === $requestedSlug)) ?: null) : null);
+$selectedSlug = $editPage['slug'] ?? $requestedSlug;
+$selectedCat = current(array_filter($catalogue, fn($c) => $c['slug'] === $selectedSlug)) ?: null;
 ?>
 <div class="d-flex justify-content-between align-items-center mb-4">
   <div>
     <h4 class="mb-0">📄 Kategória leírások</h4>
-    <small class="text-muted"><?= count($catPages) ?> leírás — ezek jelennek meg a footerben lévő kategória oldalon (/mesterségek/slug)</small>
+    <small class="text-muted"><?= count($catPages) ?> leírás — a név és a csoport a meglévő kategóriákból származik</small>
   </div>
   <a href="?tab=category-seo&action=edit" class="btn btn-orange btn-sm">+ Új leírás</a>
 </div>
@@ -3535,26 +3909,20 @@ $groups = ['Ház & Lakás' => '🏠', 'Autó & Jármű' => '🚗', 'Egyéb szakm
 
 <?php if ($action === 'edit'): ?>
 <div class="card shadow-sm mb-4">
-  <div class="card-header fw-bold"><?= $editPage ? '✏️ Leírás szerkesztése: '.h($editPage['name'] ?? '') : '➕ Új kategória leírás' ?></div>
+  <div class="card-header fw-bold"><?= $editPage ? '✏️ Leírás szerkesztése: '.h($selectedCat['name'] ?? $selectedSlug) : '➕ Kategória leírása' ?></div>
   <div class="card-body">
     <form method="post" action="?tab=category-seo&action=save<?= $editPage ? '&id='.$editPage['id'] : '' ?>">
       <div class="row g-3">
-        <div class="col-md-4">
-          <label class="form-label fw-semibold">Kategória neve *</label>
-          <input name="name" class="form-control" value="<?= h($editPage['name'] ?? '') ?>" required placeholder="pl. Villanyszerelő">
-        </div>
-        <div class="col-md-3">
-          <label class="form-label fw-semibold">Slug (URL) *</label>
-          <input name="slug" class="form-control font-monospace" value="<?= h($editPage['slug'] ?? '') ?>" required placeholder="pl. villanyszerelo">
-          <small class="text-muted">Az URL-ben szerepel: /mesterségek/<strong>slug</strong></small>
-        </div>
-        <div class="col-md-5">
-          <label class="form-label fw-semibold">Főkategória csoport</label>
-          <select name="groupLabel" class="form-select">
-            <?php foreach ($groups as $glabel => $gemoji): ?>
-            <option value="<?= h($glabel) ?>" <?= ($editPage['groupLabel'] ?? '') === $glabel ? 'selected' : '' ?>><?= $gemoji ?> <?= h($glabel) ?></option>
+        <div class="col-12">
+          <label class="form-label fw-semibold" for="category-slug">Meglévő kategória *</label>
+          <select id="category-slug" name="slug" class="form-select" required <?= $editPage ? 'disabled' : '' ?>>
+            <option value="">Válasszon kategóriát…</option>
+            <?php foreach ($catalogue as $c): ?>
+            <option value="<?= h($c['slug']) ?>" <?= $selectedSlug === $c['slug'] ? 'selected' : '' ?>><?= h($c['name']) ?> (<?= h($c['slug']) ?>)</option>
             <?php endforeach; ?>
           </select>
+          <?php if ($editPage): ?><input type="hidden" name="slug" value="<?= h($selectedSlug) ?>"><?php endif; ?>
+          <small class="text-muted">A nevet, URL-t és csoportot a Kategóriák fülön lehet módosítani.</small>
         </div>
         <div class="col-12">
           <label class="form-label fw-semibold">Rövid leírás (kártyán jelenik meg)</label>
@@ -3587,7 +3955,7 @@ $groups = ['Ház & Lakás' => '🏠', 'Autó & Jármű' => '🚗', 'Egyéb szakm
       <?php if (!empty($editPage['metaTitle']) || !empty($editPage['metaDescription'])): ?>
       <div class="mt-3 p-3 rounded" style="background:#f8f5ff;border:1px solid #ddd6fe">
         <div class="fw-bold text-purple mb-1" style="color:#7c3aed;font-size:.75rem">🔍 GOOGLE ELŐNÉZET</div>
-        <div style="color:#1a0dab;font-size:1rem;font-weight:600"><?= h($editPage['metaTitle'] ?? $editPage['name'] ?? '') ?></div>
+        <div style="color:#1a0dab;font-size:1rem;font-weight:600"><?= h($editPage['metaTitle'] ?? $selectedCat['name'] ?? '') ?></div>
         <div style="color:#188038;font-size:.8rem">https://szakmester.hu/mesterségek/<?= h($editPage['slug'] ?? '') ?></div>
         <div style="color:#4d5156;font-size:.85rem"><?= h($editPage['metaDescription'] ?? '') ?></div>
       </div>
@@ -3596,36 +3964,37 @@ $groups = ['Ház & Lakás' => '🏠', 'Autó & Jármű' => '🚗', 'Egyéb szakm
       <div class="mt-3 d-flex gap-2">
         <button type="submit" class="btn btn-orange px-4">💾 Mentés</button>
         <a href="?tab=category-seo" class="btn btn-outline-secondary px-4">Mégse</a>
-        <a href="<?= SITE_URL ?>/mesterségek/<?= h($editPage['slug'] ?? '') ?>" target="_blank" class="btn btn-outline-primary px-4 ms-auto">👁️ Oldal megtekintése →</a>
+        <?php if ($selectedCat): ?><a href="<?= SITE_URL ?>/mesterségek/<?= h($selectedSlug) ?>" target="_blank" class="btn btn-outline-primary px-4 ms-auto">👁️ Oldal megtekintése →</a><?php endif; ?>
       </div>
     </form>
   </div>
 </div>
 <?php endif; ?>
 
-<?php if (!empty($catPages)): ?>
+<?php if (!empty($catalogue)): ?>
 <div class="card shadow-sm">
-  <div class="card-header fw-bold">Meglévő kategória leírások</div>
+  <div class="card-header fw-bold">Kategóriák és leírásaik</div>
   <div class="table-responsive">
     <table class="table table-hover align-middle mb-0">
       <thead class="table-light">
         <tr><th>Kategória</th><th>Csoport</th><th>Rövid leírás</th><th>Meta title</th><th>Frissítve</th><th>Műveletek</th></tr>
       </thead>
       <tbody>
-      <?php foreach ($catPages as $p): ?>
+      <?php foreach ($catalogue as $c): ?>
+      <?php $p = current(array_filter($catPages, fn($page) => ($page['slug'] ?? '') === $c['slug'])) ?: null; ?>
       <tr>
         <td>
-          <div class="fw-semibold"><?= h($p['name']) ?></div>
-          <code class="text-muted small"><?= h($p['slug']) ?></code>
+          <div class="fw-semibold"><?= h($c['name']) ?></div>
+          <code class="text-muted small"><?= h($c['slug']) ?></code>
         </td>
-        <td><small><?= h($p['groupLabel'] ?? '—') ?></small></td>
+        <td><small><?= h(['haz' => 'Ház & Lakás', 'auto' => 'Autó & Jármű', 'egyeb' => 'Egyéb szolgáltatások'][$c['group'] ?? ''] ?? '—') ?></small></td>
         <td style="max-width:200px"><small class="text-muted"><?= h(mb_substr($p['shortDescription'] ?? '—', 0, 80)) ?></small></td>
         <td style="max-width:180px"><small><?= !empty($p['metaTitle']) ? '✓ ' . h(mb_substr($p['metaTitle'], 0, 40)) . '…' : '<span class="text-warning">⚠️ Hiányzik</span>' ?></small></td>
         <td><small class="text-muted"><?= h(substr($p['updatedAt'] ?? '—', 0, 10)) ?></small></td>
         <td class="text-nowrap">
-          <a href="?tab=category-seo&action=edit&id=<?= $p['id'] ?>" class="btn btn-sm btn-outline-primary me-1">✏️</a>
-          <a href="<?= SITE_URL ?>/mesterségek/<?= h($p['slug']) ?>" target="_blank" class="btn btn-sm btn-outline-secondary me-1">👁️</a>
-          <a href="?tab=category-seo&action=delete&id=<?= $p['id'] ?>" class="btn btn-sm btn-outline-danger" onclick="return confirm('Biztosan törlöd?')">🗑️</a>
+          <a href="?tab=category-seo&action=edit<?= $p ? '&id='.(int)$p['id'] : '&slug='.urlencode($c['slug']) ?>" class="btn btn-sm btn-outline-primary me-1"><?= $p ? '✏️' : '+ Leírás' ?></a>
+          <a href="<?= SITE_URL ?>/mesterségek/<?= h($c['slug']) ?>" target="_blank" class="btn btn-sm btn-outline-secondary me-1">👁️</a>
+          <?php if ($p): ?><a href="?tab=category-seo&action=delete&id=<?= (int)$p['id'] ?>" class="btn btn-sm btn-outline-danger" onclick="return confirm('Biztosan törlöd?')">🗑️</a><?php endif; ?>
         </td>
       </tr>
       <?php endforeach; ?>
@@ -3637,7 +4006,7 @@ $groups = ['Ház & Lakás' => '🏠', 'Autó & Jármű' => '🚗', 'Egyéb szakm
 <div class="card shadow-sm">
   <div class="card-body text-center text-muted py-5">
     <div class="fs-1 mb-3">📄</div>
-    <p>Még nincs kategória leírás. <a href="?tab=category-seo&action=edit" class="text-orange">Hozzon létre egyet!</a></p>
+    <p>Nincs aktív kategória. A Kategóriák fülön előbb hozzon létre egyet.</p>
   </div>
 </div>
 <?php endif; ?>

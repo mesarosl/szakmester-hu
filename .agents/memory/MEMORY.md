@@ -14,3 +14,4 @@
 - [QR-kódos profilpublikáció](qr-code-profile-publishing.md) — QR-kód csak admin által jóváhagyott, aktív országos profil után jelenhet meg és nyithatja meg a nyilvános adatlapot
 - [Loopia FTP configuration inventory](loopia-ftp-inventory.md) — a secret-only ellenőrzés téves hiányt jelezhet; a megosztott környezeti változók meglétét is ellenőrizni kell, értékek kiírása nélkül.
 - [Testvéroldalak favicon-elvárása](sister-site-favicons.md) — a forgó ikon mindig az adott oldal nevének betűit mutassa; soha ne jelenjen meg helyette narancssárga négyzet.
+- [Desktop navigation detection](desktop-navigation-detection.md) — a live desktop screenshot may report no fine pointer; pointer-only CSS can hide the full menu.

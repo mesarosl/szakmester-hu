@@ -20,6 +20,25 @@ $session  = substr(preg_replace('/[^a-zA-Z0-9_-]/', '', $data['session'] ?? ''),
 // ── Device detektálás ──────────────────────────────────────────────────────
 $ua     = $_SERVER['HTTP_USER_AGENT'] ?? '';
 $device = preg_match('/Mobile|Android|iPhone|iPad|tablet/i', $ua) ? 'mobile' : 'desktop';
+// Csak az összesített kategória kerül a naplóba; a teljes user-agent nem.
+// Az Android UA gyakran tartalmazza a "Linux" szót, ezért előbb vizsgáljuk.
+$platform = 'unknown';
+if (preg_match('/Android/i', $ua)) $platform = 'android';
+elseif (preg_match('/iPhone|iPad|iPod|Macintosh|Mac OS X|Mac_PowerPC/i', $ua)) $platform = 'apple';
+elseif (preg_match('/Windows/i', $ua)) $platform = 'windows';
+elseif (preg_match('/Linux|Ubuntu|Fedora|Debian/i', $ua)) $platform = 'linux';
+elseif ($ua !== '') $platform = 'other';
+
+// A Chromium-alapú böngészők UA-ja gyakran Chrome/Safari jelölést is tartalmaz:
+// a specifikusakat előbb ellenőrizzük. Csak a kategóriát tároljuk.
+$browser = 'unknown';
+if (preg_match('/OPR\/|OPiOS\/|Opera(?: Mini| Mobi)?\//i', $ua)) $browser = 'opera';
+elseif (preg_match('/Edg(?:A|iOS)?\/|Edge\//i', $ua)) $browser = 'edge';
+elseif (preg_match('/SamsungBrowser\//i', $ua)) $browser = 'samsung';
+elseif (preg_match('/FxiOS\/|Firefox\//i', $ua)) $browser = 'firefox';
+elseif (preg_match('/CriOS\/|Chrome\/|Chromium\//i', $ua)) $browser = 'chrome';
+elseif (preg_match('/Safari\//i', $ua)) $browser = 'safari';
+elseif ($ua !== '') $browser = 'other';
 
 // ── Referrer kategorizálás ──────────────────────────────────────────────────
 $refCat = 'direct';
@@ -48,6 +67,8 @@ $event = [
     'referrer'     => $referrer,
     'ref_cat'      => $refCat,
     'device'       => $device,
+    'platform'     => $platform,
+    'browser'      => $browser,
     'session'      => $session,
 ];
 

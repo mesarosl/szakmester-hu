@@ -4,6 +4,7 @@ import { Phone, Menu, User, X, Hammer, Search, ClipboardList, ChevronDown } from
 import { SiFacebook, SiInstagram, SiYoutube, SiTiktok } from "react-icons/si";
 import { Button } from "@/components/ui/button";
 import { useSiteConfig } from "@/hooks/useSiteConfig";
+import { isHandheldDevice } from "@/lib/navigation-device";
 
 const NAV_ITEMS = [
   { label: "Főoldal", path: "/" },
@@ -26,6 +27,7 @@ export function Navbar() {
   const siteConfig = useSiteConfig();
   const [location] = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [touchNavigation] = useState(isHandheldDevice);
   const [regOpen, setRegOpen] = useState(false);
   const regRef = useRef<HTMLDivElement>(null);
 
@@ -40,7 +42,7 @@ export function Navbar() {
   }, []);
 
   return (
-    <header className="w-full z-50 sticky top-0 shadow-lg">
+    <header className={`${touchNavigation ? "site-touch-navigation " : ""}w-full z-50 sticky top-0 shadow-lg`}>
       {/* Main Header */}
       <div className="bg-[#0f1f4a] text-white">
         <div className="container mx-auto px-4 py-3 flex items-center justify-between gap-4">
@@ -165,8 +167,12 @@ export function Navbar() {
               </div>
             </div>
             <button
+              type="button"
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="lg:hidden p-2 text-white hover:bg-white/10 rounded transition-colors"
+              aria-label={mobileOpen ? "Menü bezárása" : "Menü megnyitása"}
+              aria-controls="main-mobile-navigation"
+              aria-expanded={mobileOpen}
+              className="site-mobile-navigation-toggle p-2 text-white hover:bg-white/10 rounded transition-colors"
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -175,16 +181,16 @@ export function Navbar() {
       </div>
 
       {/* Navigation Bar */}
-      <nav className="bg-[#1e3a8a] text-white hidden lg:block">
+      <nav aria-label="Fő navigáció" className="site-desktop-navigation bg-[#1e3a8a] text-white">
         <div className="container mx-auto px-4">
-          <ul className="flex items-center">
+          <ul className="flex flex-wrap items-center justify-center">
             {NAV_ITEMS.map((item) => {
               const active = location === item.path || (item.path !== "/" && location.startsWith(item.path));
               return (
                 <li key={item.path}>
                   <Link
                     href={item.path}
-                    className={`block px-4 py-3 text-sm font-semibold transition-all whitespace-nowrap hover:bg-white/10 hover:text-[#fbbf24] ${
+                    className={`block px-3 py-3 text-xs xl:text-sm font-semibold transition-all whitespace-nowrap hover:bg-white/10 hover:text-[#fbbf24] ${
                       active ? "bg-white/15 text-[#fbbf24] border-b-2 border-[#f97316]" : "text-white/85"
                     }`}
                   >
@@ -206,7 +212,7 @@ export function Navbar() {
 
       {/* Mobile Menu */}
       {mobileOpen && (
-        <div className="lg:hidden bg-[#0f1f4a] border-t border-white/10">
+        <div id="main-mobile-navigation" className="site-mobile-navigation bg-[#0f1f4a] border-t border-white/10">
           <div className="container mx-auto px-4 py-4">
             <div
               className="text-xl text-[#fbbf24] text-center mb-4 pb-4 border-b border-white/10"

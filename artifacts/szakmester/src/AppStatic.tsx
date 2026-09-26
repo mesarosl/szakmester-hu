@@ -39,6 +39,13 @@ import { PausedPublicRouter } from "@/PausedPublicRouter";
 // The Loopia public site stays empty until the new category-bound content is approved.
 const PUBLIC_CONTENT_PAUSED = true;
 
+// A kimásolt #/szakmesterek?category=... linknél a hash-beli query ne legyen a route része.
+function useHashPathLocation() {
+  const [location, navigate] = useHashLocation();
+  return [location.split("?")[0], navigate] as ReturnType<typeof useHashLocation>;
+}
+useHashPathLocation.hrefs = useHashLocation.hrefs;
+
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
@@ -87,7 +94,7 @@ function AppStatic() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <WouterRouter hook={useHashLocation}>
+        <WouterRouter hook={useHashPathLocation}>
           {PUBLIC_CONTENT_PAUSED ? <PausedPublicRouter /> : <Router />}
         </WouterRouter>
         <Toaster />

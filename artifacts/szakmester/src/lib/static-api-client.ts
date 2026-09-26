@@ -8,6 +8,8 @@ export interface Master {
   city: string;
   county: string;
   zip_code: string | null;
+  zipCode?: string | null;
+  publicStreet?: string | null;
   phone: string;
   email: string;
   description: string;

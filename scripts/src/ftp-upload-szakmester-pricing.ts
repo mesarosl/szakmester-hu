@@ -18,7 +18,10 @@ const files = [
   ["admin/index.php", "admin/index.php"],
   ["php/pricing.php", "php/pricing.php"],
   ["php/recommend-master.php", "php/recommend-master.php"],
+  ["php/news.php", "php/news.php"],
+  ["php/track.php", "php/track.php"],
   ["data/pricing-default.json", "data/pricing-default.json"],
+  ["data/news-default.json", "data/news-default.json"],
 ] as const;
 if (!fs.existsSync(html) || !fs.existsSync(path.join(dist, "assets"))) {
   throw new Error("Build the static Szakmester site first.");

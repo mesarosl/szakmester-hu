@@ -6,6 +6,7 @@ import { useSiteConfig } from "@/hooks/useSiteConfig";
 import { InfoStrip } from "@/components/layout/InfoStrip";
 import { Footer } from "@/components/layout/Footer";
 import { BannerSlot, BannerOutsideListings, MiddleBannerFallback } from "@/components/ads/BannerSlot";
+import { isHandheldDevice } from "@/lib/navigation-device";
 
 const navigation = [
   { href: "/", label: "Főoldal" },
@@ -21,6 +22,7 @@ export function PausedSiteLayout({ children }: { children: ReactNode }) {
   const { slogan } = useSiteConfig();
   const [location] = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [touchNavigation] = useState(isHandheldDevice);
 
   useEffect(() => {
     setMenuOpen(false);
@@ -28,18 +30,20 @@ export function PausedSiteLayout({ children }: { children: ReactNode }) {
 
   return (
     <div className="flex min-h-screen flex-col bg-slate-50">
-      <header className="relative z-50 bg-[#0f1f4a] text-white">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-4 sm:gap-4 sm:px-5">
+      <header className={`${touchNavigation ? "site-touch-navigation " : ""}relative z-50 bg-[#0f1f4a] text-white`}>
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:gap-3 sm:px-5">
           <Link href="/" onClick={() => setMenuOpen(false)} className="shrink-0 text-xl font-black tracking-tight sm:text-2xl">
             <span className="text-[#f97316]">SZAK</span>MESTER<span className="text-xs">.HU</span>
           </Link>
-          <span className="hidden flex-1 text-center text-xl text-[#fbbf24] md:block" style={{ fontFamily: "'Dancing Script', cursive" }}>
+          <span className="site-paused-slogan hidden flex-1 text-center text-xl text-[#fbbf24] md:block" style={{ fontFamily: "'Dancing Script', cursive" }}>
             {slogan}
           </span>
-          <nav aria-label="Fő navigáció" className="hidden items-center gap-5 whitespace-nowrap text-sm font-semibold xl:flex">
-            {navigation.map(item => (
-              <Link key={item.href} href={item.href} className="hover:text-[#fbbf24]">{item.label}</Link>
-            ))}
+          <nav aria-label="Fő navigáció" className="site-desktop-navigation min-w-0 flex-1">
+            <div className="flex items-center justify-between gap-1 overflow-x-auto whitespace-nowrap py-1 text-[13px] font-semibold xl:gap-2 xl:text-sm">
+              {navigation.map(item => (
+                <Link key={item.href} href={item.href} aria-current={location === item.href ? "page" : undefined} className="shrink-0 rounded px-1 py-1 hover:text-[#fbbf24] focus-visible:outline-2 focus-visible:outline-[#fbbf24]">{item.label}</Link>
+              ))}
+            </div>
           </nav>
           <button
             type="button"
@@ -47,7 +51,7 @@ export function PausedSiteLayout({ children }: { children: ReactNode }) {
             aria-controls="paused-mobile-navigation"
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen(open => !open)}
-            className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-lg border border-white/30 px-2.5 text-sm font-bold hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fbbf24] xl:hidden"
+            className="site-mobile-navigation-toggle min-h-11 shrink-0 items-center gap-1.5 rounded-lg border border-white/30 px-2.5 text-sm font-bold hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fbbf24]"
           >
             {menuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
             Menü
@@ -56,7 +60,7 @@ export function PausedSiteLayout({ children }: { children: ReactNode }) {
         <nav
           id="paused-mobile-navigation"
           aria-label="Mobil navigáció"
-          className={`${menuOpen ? "flex" : "hidden"} absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] flex-col overflow-y-auto border-t border-white/15 bg-[#0f1f4a] px-5 py-2 shadow-xl xl:hidden`}
+          className={`${menuOpen ? "flex" : "hidden"} site-mobile-navigation absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] flex-col overflow-y-auto border-t border-white/15 bg-[#0f1f4a] px-5 py-2 shadow-xl`}
           onKeyDown={event => { if (event.key === "Escape") setMenuOpen(false); }}
         >
           {navigation.map(item => (

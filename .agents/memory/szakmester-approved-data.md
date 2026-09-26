@@ -14,3 +14,9 @@ For admin-managed display content such as banners, keep the live, protected reco
 **Why:** Admin edits must appear without rebuilding the site, and a later static FTP deployment must not silently replace the latest live content.
 
 **How to apply:** When deploying frontend code, upload only code and assets. Read back, back up, and merge protected live content before changing it; never replace it with a build-time copy.
+
+Street-level search must use a separately approved, explicitly public street field, not the private address supplied during registration.
+
+**Why:** A registration address may identify a person's home; a request to filter by street is not permission to publish that address.
+
+**How to apply:** Keep private and public location fields separate in each country's profile model. Only index an optional public street after the account owner has chosen to show it and the market admin has approved that appearance.

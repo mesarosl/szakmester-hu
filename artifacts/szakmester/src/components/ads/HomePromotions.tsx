@@ -1,5 +1,6 @@
 import { safeBannerHref, safeImageSrc } from "@/components/ads/BannerSlot";
 import { useBanners } from "@/hooks/useBanners";
+import { useNews } from "@/hooks/useNews";
 
 const dateTime = new Intl.DateTimeFormat("hu-HU", {
   year: "numeric", month: "long", day: "numeric", hour: "2-digit", minute: "2-digit",
@@ -8,6 +9,7 @@ const dateTime = new Intl.DateTimeFormat("hu-HU", {
 
 export function HomePromotions() {
   const { banners, loading, error } = useBanners();
+  const { items: newsItems, loading: newsLoading, error: newsError } = useNews();
   const now = Date.now();
   const promotions = banners.filter((banner) =>
     banner.slot === "house" && banner.page === "/"
@@ -21,9 +23,29 @@ export function HomePromotions() {
           <p className="text-xs font-black uppercase tracking-[0.2em] text-[#ea580c]">A Szakmester.hu ajánlatai</p>
           <h2 id="home-promotions-title" className="mt-2 text-3xl font-black text-[#0f1f4a] md:text-4xl">Hírek és ajánlatok</h2>
         </div>
-        {loading && <p className="text-slate-600" role="status">Ajánlatok betöltése…</p>}
-        {!loading && error && <p className="rounded-xl bg-red-50 p-4 text-red-800" role="alert">Az ajánlatok most nem tölthetők be. Kérjük, próbálja újra később.</p>}
-        {!loading && !error && promotions.length === 0 && <p className="rounded-2xl border border-slate-200 bg-slate-50 px-6 py-8 text-slate-600">Jelenleg nincs aktív ajánlatunk.</p>}
+        {(loading || newsLoading) && !newsItems.length && !promotions.length && <p className="text-slate-600" role="status">Hírek és ajánlatok betöltése…</p>}
+        {newsError && <p className="mb-5 rounded-xl bg-red-50 p-4 text-red-800" role="alert">A hírek most nem tölthetők be. Kérjük, próbálja újra később.</p>}
+        {!loading && error && <p className="mb-5 rounded-xl bg-red-50 p-4 text-red-800" role="alert">A bannerajánlatok most nem tölthetők be. Kérjük, próbálja újra később.</p>}
+        {!loading && !newsLoading && !error && !newsError && newsItems.length === 0 && promotions.length === 0 &&
+          <p className="rounded-2xl border border-slate-200 bg-slate-50 px-6 py-8 text-slate-600">Jelenleg nincs közzétett hír vagy aktív ajánlat.</p>}
+        {newsItems.length > 0 && (
+          <div className="mb-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {newsItems.map((item) => {
+              const href = safeBannerHref(item.linkUrl);
+              const label = { news: "Hír", offer: "Ajánlat", notice: "Értesítés" }[item.type];
+              return (
+                <article key={item.id} className="flex min-w-0 flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                  <span className={`w-fit rounded-full px-3 py-1 text-xs font-black uppercase tracking-wide ${item.type === "offer" ? "bg-orange-100 text-orange-700" : item.type === "notice" ? "bg-blue-100 text-blue-800" : "bg-slate-100 text-[#0f1f4a]"}`}>{label}</span>
+                  <h3 className="mt-4 text-xl font-black text-[#0f1f4a]">{item.title}</h3>
+                  <p className="mt-3 flex-1 whitespace-pre-line break-words leading-relaxed text-slate-700">{item.body}</p>
+                  {item.expiresAt && !Number.isNaN(Date.parse(item.expiresAt)) &&
+                    <p className="mt-5 border-t border-slate-100 pt-3 text-xs text-slate-500">Érvényes: {dateTime.format(new Date(item.expiresAt))}-ig</p>}
+                  {href && item.linkLabel && <a href={href} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex w-fit rounded-xl bg-[#f97316] px-4 py-2 font-bold text-white hover:bg-[#dc5e0a]">{item.linkLabel} →</a>}
+                </article>
+              );
+            })}
+          </div>
+        )}
         {promotions.length > 0 && <div className="grid gap-6 md:grid-cols-2">
           {promotions.map((promotion) => {
             const media = safeImageSrc(promotion.mediaType === "video" ? promotion.videoUrl : promotion.imageUrl);

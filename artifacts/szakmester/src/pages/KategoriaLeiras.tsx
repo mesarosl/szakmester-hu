@@ -28,6 +28,7 @@ export function KategoriaLeiras() {
   const [page, setPage] = useState<CategoryPage | null>(null);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
+  const [loadError, setLoadError] = useState(false);
 
   // Find label from categories
   const catItem = CATEGORY_GROUPS.flatMap((g) => g.items).find((i) => i.id === slug);
@@ -42,13 +43,16 @@ export function KategoriaLeiras() {
   useEffect(() => {
     setLoading(true);
     setNotFound(false);
+    setLoadError(false);
+    setPage(null);
     fetch(`/api/szakmester/category-pages/${slug}`)
       .then((r) => {
         if (r.status === 404) { setNotFound(true); return null; }
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
         return r.json();
       })
       .then((data) => { if (data) setPage(data as CategoryPage); })
-      .catch(() => setNotFound(true))
+      .catch(() => setLoadError(true))
       .finally(() => setLoading(false));
   }, [slug]);
 
@@ -81,6 +85,8 @@ export function KategoriaLeiras() {
         <div className="max-w-2xl mx-auto px-4 py-20 text-center text-red-700" role="alert">
           {categoriesError}
         </div>
+      ) : loadError ? (
+        <div className="max-w-2xl mx-auto px-4 py-20 text-center text-red-700" role="alert">A kategórialeírás betöltése sikertelen. Kérjük, próbálja meg később.</div>
       ) : notFound || !page ? (
         <div className="max-w-2xl mx-auto px-4 py-24 text-center">
           <div className="w-20 h-20 rounded-full bg-[#eff6ff] flex items-center justify-center mx-auto mb-5">
@@ -88,7 +94,7 @@ export function KategoriaLeiras() {
           </div>
           <h1 className="text-2xl font-black text-[#0f1f4a] mb-3">{catItem?.label ?? slug}</h1>
           <p className="text-gray-500 mb-6">Ennek a kategóriának még nincs részletes leírása, de hamarosan elkészítjük.</p>
-          <Link href={`/szakmesterek?category=${encodeURIComponent(catItem?.label ?? slug)}`}>
+          <Link href={`/szakmesterek?category=${encodeURIComponent(slug)}`}>
             <button className="bg-[#f97316] hover:bg-[#ea6c0a] text-white font-bold px-6 py-3 rounded-xl transition-colors">
               Keresés {catItem?.label ?? slug} szakemberekre
             </button>
@@ -111,13 +117,13 @@ export function KategoriaLeiras() {
               </Link>
               <div className="flex items-center gap-5">
                 <div className="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center shrink-0">
-                  <CategoryIcon label={page.name} size={32} stroke="white" strokeWidth={1.5} />
+                   <CategoryIcon label={catItem?.label ?? page.name} size={32} stroke="white" strokeWidth={1.5} />
                 </div>
                 <div>
                   {catGroup && (
                     <div className="text-white/60 text-sm font-semibold mb-1">{catGroup.label}</div>
                   )}
-                  <h1 className="text-3xl md:text-4xl font-black">{page.name}</h1>
+                   <h1 className="text-3xl md:text-4xl font-black">{catItem?.label ?? page.name}</h1>
                   {page.shortDescription && (
                     <p className="text-white/75 text-lg mt-1">{page.shortDescription}</p>
                   )}
@@ -180,9 +186,9 @@ export function KategoriaLeiras() {
               {/* Sidebar */}
               <div className="space-y-4">
                 <div className="bg-[#0f1f4a] text-white rounded-2xl p-6">
-                  <h3 className="font-black text-lg mb-2">Keressen {page.name} szakembert!</h3>
-                  <p className="text-white/70 text-sm mb-4">Helyi mesterek az Ön közelében, akik elvégzik a munkát.</p>
-                  <Link href={`/szakmesterek?category=${encodeURIComponent(page.name)}`}>
+                   <h3 className="font-black text-lg mb-2">Keressen {catItem?.label ?? page.name} szakembert!</h3>
+                   <p className="text-white/70 text-sm mb-4">Böngéssze az ehhez a kategóriához tartozó mestereket.</p>
+                   <Link href={`/szakmesterek?category=${encodeURIComponent(slug)}`}>
                     <button className="w-full bg-[#f97316] hover:bg-[#ea6c0a] text-white font-bold py-3 rounded-xl transition-colors flex items-center justify-center gap-2">
                       <Search className="w-4 h-4" />
                       Mesterek keresése

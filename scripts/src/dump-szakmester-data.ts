@@ -183,6 +183,7 @@ async function main() {
       city: am.city as string ?? "",
       county: am.county as string ?? "",
       zipCode: (am.zipCode as string) ?? null,
+      publicStreet: (am.publicStreet as string) ?? null,
       phone: (am.phone as string) ?? null,
       email: (am.email as string) ?? null,
       description: am.description as string ?? "",
@@ -223,7 +224,7 @@ async function main() {
     for (const m of mastersList) {
       const ov = overrides[String(m.id)];
       if (!ov) continue;
-      const fields: Array<keyof typeof ov> = ["facebook","instagram","tiktok","youtube","whatsapp","viber","website","phone","email"];
+      const fields: Array<keyof typeof ov> = ["facebook","instagram","tiktok","youtube","whatsapp","viber","website","phone","email","publicStreet"];
       for (const f of fields) {
         if (ov[f] !== undefined) (m as Record<string, unknown>)[f] = ov[f] || null;
       }
