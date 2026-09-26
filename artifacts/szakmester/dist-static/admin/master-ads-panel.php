@@ -3,6 +3,7 @@
  * Dedicated moderator panel for master-owned classified ads.
  * Shares the public endpoint's lock and protected admin-data JSON store.
  */
+require_once __DIR__ . '/../php/master-ads-eligibility.php';
 
 function masterAdsPanelRead()
 {
@@ -68,6 +69,9 @@ function masterAdsPanelMutate(string $actionName, int $id): string
             if ($actionName === 'delete') {
                 $item = null;
             } else {
+                if ($actionName === 'approve' && !masterAdsEligible($item)) {
+                    throw new RuntimeException('Jóváhagyás csak igazolt, aktív Maximalista mester hirdetésénél lehetséges. Ellenőrizze a mester e-mail-címét és az igazolás dátumát.');
+                }
                 $item['status'] = $actionName === 'approve' ? 'approved' : 'rejected';
                 $item[$actionName === 'approve' ? 'approvedAt' : 'rejectedAt'] = gmdate('c');
             }
@@ -85,9 +89,91 @@ function masterAdsPanelMutate(string $actionName, int $id): string
     }
 }
 
+function masterAdsPanelSave(array $input, int $id, bool $isMainAdmin): string
+{
+    if (!$isMainAdmin) throw new RuntimeException('Hirdetést csak a főadmin hozhat létre és módosíthat.');
+    $fields = ['type', 'title', 'description', 'name', 'city', 'email', 'phone', 'ownerEmail', 'expiresAt', 'logoUrl', 'imageUrl', 'maximalistaVerifiedUntil'];
+    $data = [];
+    foreach ($fields as $field) {
+        if (!is_string($input[$field] ?? null)) throw new RuntimeException('Hiányzó vagy hibás hirdetési adat.');
+        $data[$field] = trim($input[$field]);
+    }
+    foreach (['title' => 120, 'description' => 3000, 'name' => 100, 'city' => 100, 'phone' => 35] as $field => $max) {
+        $len = mb_strlen($data[$field], 'UTF-8');
+        if ($len < ($field === 'description' ? 10 : 2) || $len > $max
+            || strpbrk($data[$field], '<>') !== false
+            || preg_match('/[\x00-\x09\x0B-\x1F\x7F]/', $data[$field])) {
+            throw new RuntimeException('Ellenőrizze a hirdetés szöveges mezőit és azok hosszát.');
+        }
+    }
+    if (!in_array($data['type'], ['team', 'accommodation', 'events', 'tools'], true)
+        || !filter_var($data['email'], FILTER_VALIDATE_EMAIL)
+        || !filter_var($data['ownerEmail'], FILTER_VALIDATE_EMAIL)
+        || !preg_match('/^\+?[0-9 ()-]{6,35}$/D', $data['phone'])) {
+        throw new RuntimeException('Érvénytelen kategória vagy kapcsolattartási adat.');
+    }
+    foreach (['expiresAt', 'maximalistaVerifiedUntil'] as $field) {
+        if ($data[$field] === '') continue;
+        if (!preg_match('/^\d{4}-\d{2}-\d{2}$/D', $data[$field])) throw new RuntimeException('Érvénytelen dátum.');
+        [$year, $month, $day] = array_map('intval', explode('-', $data[$field]));
+        if (!checkdate($month, $day, $year)) throw new RuntimeException('Érvénytelen dátum.');
+    }
+    if ($data['expiresAt'] !== '' && $data['expiresAt'] < gmdate('Y-m-d')) throw new RuntimeException('Lejárt hirdetés nem menthető.');
+    foreach (['logoUrl', 'imageUrl'] as $field) {
+        if ($data[$field] === '') continue;
+        if (!preg_match('~^/images/[a-zA-Z0-9/_-]+\.(?:png|jpe?g|webp)$~D', $data[$field])
+            || !is_file(__DIR__ . '/..' . $data[$field])) {
+            throw new RuntimeException('A logó vagy a kép nem található a helyi /images/ mappában.');
+        }
+    }
+    if (($input['consent'] ?? '') !== '1') throw new RuntimeException('A hirdető nyilvános kapcsolatfelvételi hozzájárulása szükséges.');
+    if ($data['maximalistaVerifiedUntil'] !== '' && ($input['maximalistaConfirmed'] ?? '') !== '1') {
+        throw new RuntimeException('A Maximalista csomag ellenőrzését külön meg kell erősíteni.');
+    }
+    $lock = @fopen(__DIR__ . '/../admin-data/master-ads.lock', 'c');
+    if (!$lock || !flock($lock, LOCK_EX)) {
+        if ($lock) fclose($lock);
+        throw new RuntimeException('A hirdetések zárolása nem sikerült.');
+    }
+    try {
+        $items = masterAdsPanelRead();
+        $index = null;
+        foreach ($items as $key => $item) if ($item['id'] === $id) $index = $key;
+        if ($id && $index === null) throw new RuntimeException('A hirdetés nem található.');
+        if (count($items) >= 5000 && $index === null) throw new RuntimeException('A hirdetési tárhely megtelt.');
+        $old = $index === null ? [] : $items[$index];
+        $ad = [
+            'id' => $id ?: (max(array_column($items, 'id') ?: [0]) + 1),
+            'type' => $data['type'], 'title' => $data['title'], 'description' => $data['description'],
+            'name' => $data['name'], 'city' => $data['city'], 'email' => $data['email'],
+            'phone' => $data['phone'], 'ownerEmail' => $data['ownerEmail'],
+            'consent' => true, 'ownerConfirmed' => true,
+            'status' => 'pending', 'createdAt' => $old['createdAt'] ?? gmdate('c'),
+        ];
+        foreach (['expiresAt', 'logoUrl', 'imageUrl', 'maximalistaVerifiedUntil'] as $field) {
+            if ($data[$field] !== '') $ad[$field] = $data[$field];
+        }
+        if ($index === null) $items[] = $ad;
+        else $items[$index] = $ad;
+        if (!masterAdsPanelWrite($items)) throw new RuntimeException('A hirdetés mentése sikertelen.');
+        return 'A hirdetés moderálásra vár. Nem jelent meg automatikusan a nyilvános oldalon.';
+    } finally {
+        flock($lock, LOCK_UN);
+        fclose($lock);
+    }
+}
+
 function renderMasterAdsPanel(string $csrf): void
 {
     $items = masterAdsPanelRead();
+    $editId = filter_var($_GET['edit'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+    if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['master_ads_action'] ?? '') === 'save' && $GLOBALS['msgType'] === 'danger') {
+        $editId = filter_var($_POST['master_ads_id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+    }
+    $editing = null;
+    foreach ($items as $item) if ($item['id'] === $editId) $editing = $item;
+    $form = ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['master_ads_action'] ?? '') === 'save' && $GLOBALS['msgType'] === 'danger')
+        ? $_POST : ($editing ?? []);
     $filter = $_GET['filter'] ?? 'pending';
     if (!in_array($filter, ['pending', 'approved', 'rejected', 'all'], true)) $filter = 'pending';
     $counts = ['pending' => 0, 'approved' => 0, 'rejected' => 0];
@@ -107,8 +193,40 @@ function renderMasterAdsPanel(string $csrf): void
   <h5 class="mb-0 fw-black" style="color:var(--navy)">📌 Mesterek hirdetései</h5>
   <a href="/mesterek-hirdetesei" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-secondary">Nyilvános hirdetőtábla ↗</a>
 </div>
-<div class="alert alert-info">Hirdetést kizárólag igazolt Maximalista csomaggal rendelkező mesterek adhatnak fel; a nyilvános beküldés addig szünetel, amíg a jogosultság ellenőrzése nem készül el. A meglévő rekordok moderálása továbbra is elérhető. Jóváhagyás előtt semmilyen mező nem nyilvános.</div>
-<article class="form-card mb-4" aria-label="Próbahirdetés adminisztrátori előnézete">
+<div class="alert alert-info">Csak a főadmin hozhat létre és módosíthat hirdetést. A Maximalista csomagot a főadminnak külön ellenőriznie kell; az ellenőrzés érvényességi dátumát és a jóváhagyott mester e-mail-címét a szerver az oldal megjelenítésekor is ellenőrzi. Mentés után a hirdetés moderálásra vár, nem kerül ki automatikusan. A nyilvános beküldés továbbra is tiltott.</div>
+<?php if (isAdmin()): ?>
+<section class="form-card mb-4" aria-label="Mesterhirdetés létrehozása vagy szerkesztése">
+  <h5 class="fw-bold"><?= $editing ? 'Hirdetés szerkesztése #' . (int)$editing['id'] : 'Új hirdetés létrehozása' ?></h5>
+  <p class="small text-muted">Módosításkor a korábban jóváhagyott hirdetés is visszakerül moderálásra. A feladás dátumát a rendszer állítja be.</p>
+  <form method="post" action="?tab=master-ads&filter=pending" class="row g-3">
+    <input type="hidden" name="csrf_token" value="<?= h($csrf) ?>">
+    <input type="hidden" name="master_ads_id" value="<?= (int)($editing['id'] ?? 0) ?>">
+    <input type="hidden" name="master_ads_action" value="save">
+    <div class="col-md-6"><label class="form-label fw-bold" for="ad-type">Téma</label>
+      <select id="ad-type" name="type" class="form-select" required>
+        <?php foreach ($labels as $value => $label): ?><option value="<?= h($value) ?>" <?= ($form['type'] ?? '') === $value ? 'selected' : '' ?>><?= h($label) ?></option><?php endforeach; ?>
+      </select>
+    </div>
+    <div class="col-md-6"><label class="form-label fw-bold" for="ad-owner-email">Jóváhagyott mester fiókjának e-mailje</label><input id="ad-owner-email" type="email" name="ownerEmail" class="form-control" required maxlength="254" value="<?= h($form['ownerEmail'] ?? '') ?>"></div>
+    <div class="col-12"><label class="form-label fw-bold" for="ad-title">Hirdetés címe</label><input id="ad-title" name="title" class="form-control" required minlength="2" maxlength="120" value="<?= h($form['title'] ?? '') ?>"></div>
+    <div class="col-12"><label class="form-label fw-bold" for="ad-description">Leírás</label><textarea id="ad-description" name="description" class="form-control" required minlength="10" maxlength="3000" rows="5"><?= h($form['description'] ?? '') ?></textarea></div>
+    <div class="col-md-6"><label class="form-label fw-bold" for="ad-name">Hirdető neve</label><input id="ad-name" name="name" class="form-control" required maxlength="100" value="<?= h($form['name'] ?? '') ?>"></div>
+    <div class="col-md-6"><label class="form-label fw-bold" for="ad-city">Város / helyszín</label><input id="ad-city" name="city" class="form-control" required maxlength="100" value="<?= h($form['city'] ?? '') ?>"></div>
+    <div class="col-md-6"><label class="form-label fw-bold" for="ad-email">Nyilvános kapcsolati e-mail</label><input id="ad-email" type="email" name="email" class="form-control" required maxlength="254" value="<?= h($form['email'] ?? '') ?>"></div>
+    <div class="col-md-6"><label class="form-label fw-bold" for="ad-phone">Nyilvános telefonszám</label><input id="ad-phone" type="tel" name="phone" class="form-control" required maxlength="35" value="<?= h($form['phone'] ?? '') ?>"></div>
+    <div class="col-md-6"><label class="form-label fw-bold" for="ad-expires">Hirdetés lejárata (opcionális)</label><input id="ad-expires" type="date" name="expiresAt" class="form-control" value="<?= h($form['expiresAt'] ?? '') ?>"></div>
+    <div class="col-md-6"><label class="form-label fw-bold" for="ad-verified">Maximalista csomag kézi igazolása eddig</label><input id="ad-verified" type="date" name="maximalistaVerifiedUntil" class="form-control" value="<?= h($form['maximalistaVerifiedUntil'] ?? '') ?>"><small class="text-muted">Igazolás nélkül a hirdetés nem hagyható jóvá.</small></div>
+    <div class="col-md-6"><label class="form-label fw-bold" for="ad-logo">Hirdető logója: helyi kép útvonala</label><input id="ad-logo" name="logoUrl" class="form-control" placeholder="/images/logom.png" value="<?= h($form['logoUrl'] ?? '') ?>"></div>
+    <div class="col-md-6"><label class="form-label fw-bold" for="ad-image">Hirdetés képe: helyi kép útvonala</label><input id="ad-image" name="imageUrl" class="form-control" placeholder="/images/hirdetes.jpg" value="<?= h($form['imageUrl'] ?? '') ?>"></div>
+    <div class="col-12 form-check ms-3"><input id="ad-consent" type="checkbox" class="form-check-input" name="consent" value="1" required <?= !empty($form['consent']) ? 'checked' : '' ?>><label for="ad-consent" class="form-check-label">A hirdető hozzájárult az e-mail, telefon és név nyilvános megjelenítéséhez.</label></div>
+    <div class="col-12 form-check ms-3"><input id="ad-confirm" type="checkbox" class="form-check-input" name="maximalistaConfirmed" value="1"><label for="ad-confirm" class="form-check-label">A Maximalista csomagot személyesen ellenőriztem a megadott érvényességi dátumig.</label></div>
+    <div class="col-12 d-flex gap-2"><button type="submit" class="btn btn-primary">Mentés moderálásra</button><?php if ($editing): ?><a class="btn btn-outline-secondary" href="?tab=master-ads">Szerkesztés bezárása</a><?php endif; ?></div>
+  </form>
+</section>
+<?php endif; ?>
+<details class="form-card mb-4">
+<summary class="fw-bold mb-3">Nem valódi próbahirdetés megtekintése</summary>
+<article aria-label="Próbahirdetés adminisztrátori előnézete">
   <div class="d-flex justify-content-between align-items-start gap-2 flex-wrap mb-3">
     <div><span class="badge bg-info text-dark">PRÓBA – nem valódi hirdetés</span> <span class="badge bg-secondary">Csapatot keres / kínál</span></div>
     <span class="text-muted small">Nem szerepel az adatbázisban, nem hagyható jóvá</span>
@@ -132,6 +250,7 @@ Ez a hirdetés kizárólag a megjelenést szemlélteti; jelenleg nem fogadunk je
     <div class="col-md-6"><strong>Állapot:</strong> Csak előnézet, nem nyilvános rekord</div>
   </div>
 </article>
+</details>
 <div class="d-flex gap-2 mb-3 flex-wrap">
   <a href="?tab=master-ads&filter=pending" class="btn btn-sm <?= $filter === 'pending' ? 'btn-warning fw-bold' : 'btn-outline-secondary' ?>">⏳ Várakozik (<?= $counts['pending'] ?>)</a>
   <a href="?tab=master-ads&filter=approved" class="btn btn-sm <?= $filter === 'approved' ? 'btn-success fw-bold' : 'btn-outline-secondary' ?>">✅ Jóváhagyott (<?= $counts['approved'] ?>)</a>
@@ -148,7 +267,7 @@ Ez a hirdetés kizárólag a megjelenést szemlélteti; jelenleg nem fogadunk je
         <span class="badge bg-secondary"><?= h($labels[$ad['type'] ?? ''] ?? ($ad['type'] ?? 'Ismeretlen típus')) ?></span>
         <span class="text-muted small">#<?= (int)$ad['id'] ?> · Beküldve: <?= h($ad['createdAt'] ?? '—') ?></span>
       </div>
-      <?php if ($ad['status'] === 'approved'): ?><span class="text-success fw-bold">Nyilvánosan látható</span><?php else: ?><span class="text-muted">Nem nyilvános</span><?php endif; ?>
+      <?php if ($ad['status'] === 'approved' && masterAdsEligible($ad)): ?><span class="text-success fw-bold">Nyilvánosan látható</span><?php else: ?><span class="text-muted">Nem nyilvános<?= $ad['status'] === 'approved' ? ' – a Maximalista igazolás hiányzik vagy lejárt' : '' ?></span><?php endif; ?>
     </div>
     <h5 class="fw-bold"><?= h($ad['title'] ?? '') ?></h5>
     <?php if (!empty($ad['logoUrl']) && preg_match('~^/images/[a-zA-Z0-9/_-]+\.(?:png|jpe?g|webp)$~', $ad['logoUrl'])): ?>
@@ -163,11 +282,14 @@ Ez a hirdetés kizárólag a megjelenést szemlélteti; jelenleg nem fogadunk je
       <div class="col-md-6"><strong>Város:</strong> <?= h($ad['city'] ?? '') ?></div>
       <div class="col-md-6"><strong>Email:</strong> <a href="mailto:<?= h($ad['email'] ?? '') ?>"><?= h($ad['email'] ?? '') ?></a></div>
       <div class="col-md-6"><strong>Telefon:</strong> <?= h($ad['phone'] ?? '') ?></div>
+      <div class="col-md-6"><strong>Mesterfiók e-mailje:</strong> <?= h($ad['ownerEmail'] ?? 'Nincs igazolva') ?></div>
+      <div class="col-md-6"><strong>Maximalista igazolás lejárata:</strong> <?= h($ad['maximalistaVerifiedUntil'] ?? 'Nincs igazolva') ?></div>
       <div class="col-md-6"><strong>Lejárat:</strong> <?= h($ad['expiresAt'] ?? 'Nincs megadva') ?></div>
       <div class="col-md-6"><strong>Tulajdonjog megerősítve:</strong> <?= !empty($ad['ownerConfirmed']) ? 'Igen' : 'Nem' ?></div>
       <div class="col-md-6"><strong>Nyilvános kapcsolatfelvételi hozzájárulás:</strong> <?= !empty($ad['consent']) ? 'Igen' : 'Nem' ?></div>
     </div>
     <div class="d-flex gap-2 flex-wrap">
+      <?php if (isAdmin()): ?><a href="?tab=master-ads&filter=<?= h($filter) ?>&edit=<?= (int)$ad['id'] ?>" class="btn btn-outline-primary btn-sm">✏️ Átnézés / szerkesztés</a><?php endif; ?>
       <?php if ($ad['status'] !== 'approved'): ?>
       <form method="post" action="?tab=master-ads&filter=<?= h($filter) ?>">
         <input type="hidden" name="csrf_token" value="<?= h($csrf) ?>"><input type="hidden" name="master_ads_id" value="<?= (int)$ad['id'] ?>">

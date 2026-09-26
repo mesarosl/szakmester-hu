@@ -11,6 +11,7 @@ header('X-Content-Type-Options: nosniff');
 define('MASTER_ADS_FILE', __DIR__ . '/../admin-data/master-ads.json');
 define('MASTER_ADS_THROTTLE_FILE', __DIR__ . '/../admin-data/master-ads-throttle.json');
 define('MASTER_ADS_LOCK_FILE', __DIR__ . '/../admin-data/master-ads.lock');
+require_once __DIR__ . '/master-ads-eligibility.php';
 
 function masterAdsRespond(int $status, array $payload): void
 {
@@ -143,7 +144,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET') {
         $approved = masterAdsWithLock(function () {
             $public = [];
             foreach (masterAdsReadRecords() as $record) {
-                if (($record['status'] ?? '') !== 'approved') continue;
+                if (($record['status'] ?? '') !== 'approved' || !masterAdsEligible($record)) continue;
                 if (isset($record['expiresAt']) && $record['expiresAt'] < gmdate('Y-m-d')) continue;
                 foreach (['type', 'title', 'description', 'name', 'city', 'email', 'phone', 'createdAt'] as $field) {
                     if (!isset($record[$field]) || !is_string($record[$field])) {

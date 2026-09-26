@@ -526,7 +526,14 @@ if ($tab === 'master-ads' && canDo('jobs')) {
         } else {
             $masterAdsAction = is_string($_POST['master_ads_action'] ?? null) ? $_POST['master_ads_action'] : '';
             $masterAdsId = filter_var($_POST['master_ads_id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
-            if (!$masterAdsId || !in_array($masterAdsAction, ['approve', 'reject', 'delete'], true)) {
+            if ($masterAdsAction === 'save') {
+                try {
+                    $msg = masterAdsPanelSave($_POST, $masterAdsId ? (int)$masterAdsId : 0, isAdmin());
+                } catch (Throwable $error) {
+                    $msg = $error->getMessage();
+                    $msgType = 'danger';
+                }
+            } elseif (!$masterAdsId || !in_array($masterAdsAction, ['approve', 'reject', 'delete'], true)) {
                 $msg = 'Érvénytelen mesterhirdetés-művelet.';
                 $msgType = 'danger';
             } else {
