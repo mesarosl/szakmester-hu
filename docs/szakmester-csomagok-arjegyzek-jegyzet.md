@@ -40,7 +40,18 @@ A regisztráló négy lehetőség közül választana: három állandó főcsoma
 
 ## Két tervezett fül az oldalon – új egyeztetési jegyzet
 
-**Még nem létrehozandó funkciók:** külön „Mesterek hirdetései” és „Webshop” fül/menüpont merült fel. Az első pontos tartalma és viszonya a meglévő munkabörzéhez még tisztázandó.
+**Még nem létrehozandó funkciók:** külön „Mesterek hirdetései” és „Webshop” fül/menüpont merült fel.
+
+### Munkabörze és Mesterek hirdetései – a tulajdonos pontosítása
+
+- **Munkabörze:** a regisztrált látogatók/megrendelők adnak fel hirdetést, mert **mestert keresnek egy elvégzendő munkára**. Nem a szakmesterek saját hirdetéseinek helye. Példák: kerti munka, vízszerelés, autóbontás, sittszállítás.
+- **Mesterek hirdetései:** a **szakmesterek adják fel** a saját, különféle célú hirdetéseiket. Például:
+  - munkást keresnek, ha nekik nincs idejük jelölteket felkutatni;
+  - panziót vagy más szállást keresnek a munkásaiknak;
+  - DJ-t keresnek vagy céges bulit/rendezvényt szerveznének;
+  - eladnának vagy elajándékoznának egy már nem szükséges eszközt, például régi talicskát.
+- A munkást kereső mester hirdetésére a **regisztrált munkakereső** elküldhetné a profilját és a valódi nevét, ha az nem szerepel a profilban; alternatívaként **beszélgetést kérhetne**. A jelentkezés és az adatok megosztásának részletei még egyeztetendők.
+- Ez a fül **nem azonos a munkabörzével**, és **nem azonos a külön webshop termékkatalógusával**: itt a mester alkalmi igényei, szolgáltatáskeresései és apróhirdetései szerepelnének. A hirdetéstípusok pontos felosztása és jogosultságai még nincsenek jóváhagyva.
 
 ### Webshop-elképzelés
 
@@ -65,7 +76,8 @@ Első változatként érdemes lehet a termékeket minden látogatónak megmutatn
 - A Maximalista 12 telephelyes korlátja országonként értendő-e, és hány országban szerepelhet?
 - Honnan és milyen ellenőrzéssel származik a választható Google-pontszám, valamint ki tölti fel a weboldal képernyőképét?
 - A saját hirdetések és az 55 termékes webshop pontos tartalma, működése, moderálása és díjazása külön megbeszélendő.
-- A „Mesterek hirdetései” fülben pontosan ki, mit hirdethet, és ez miben különbözik a munkabörzétől?
+- A „Mesterek hirdetései” fül egyes hirdetéstípusainál ki és milyen módon válaszolhat? Kell-e külön szabály a munkatárskeresésre, a szállás-/rendezvényszervezésre és a használt eszközök eladására/ajándékozására?
+- A regisztrált munkakereső valódi neve mikor és milyen hozzájárulással jut el a mesterhez, ha a nyilvános profiljában nem szerepel?
 - A termékek megtekintéséhez is szükséges regisztráció, vagy csak rendeléshez? Melyik csomagban hány termék jelenhet meg?
 - Az e-mailben elküldött kérés már kötelező rendelésnek számít, vagy az eladó visszaigazolásával válik azzá? **A tulajdonos későbbre halasztotta ezt a döntést.** Mi történik elfogyott készletnél vagy egyidejű rendelések esetén?
 - Ki kezeli a termékek jóváhagyását, az árak és készletek helyességét, valamint a szállítás, számlázás, elállás és panaszok szabályait?
