@@ -935,7 +935,9 @@ if ($tab === 'banners') {
         $linkMode = trim((string)($_POST['linkMode'] ?? ''));
         $linkInput = trim((string)($_POST['linkInput'] ?? ''));
         $advertiserId = trim((string)($_POST['advertiserId'] ?? ''));
+        $startInput = trim((string)($_POST['startsAt'] ?? ''));
         $expiryInput = trim((string)($_POST['expiresAt'] ?? ''));
+        $mediaType = trim((string)($_POST['mediaType'] ?? 'image'));
         $errors = [];
         $validPages = ['*', '/', '/szakmesterek', '/szakmesterek/*', '/munkaborze', '/munkaborze/*', '/kontakt', '/tippek-trukkok', '/hirdetes-feladasa', '/reklamanyagok', '/munkat-keresok', '/aszf', '/adatvedelem', '/cookie-kezeles', '/arjegyzek', '/impresszum', '/rolunk', '/szabalyzat', '/regisztracio/mester', '/regisztracio/munkas', '/regisztracio/megrendelo', '/belepés', '/szakmestereknak', '/mesterségek', '/mesterségek/*'];
         foreach (readJson(CATEGORIES_DATA_FILE) as $category) {
@@ -943,9 +945,12 @@ if ($tab === 'banners') {
         }
         if ($name === '') $errors[] = 'A banner neve kötelező.';
         if (!in_array($page, $validPages, true)) $errors[] = 'Válasszon érvényes oldalt vagy kategóriát.';
-        if (!in_array($slot, ['top', 'middle', 'bottom', 'floating', 'inline'], true)) $errors[] = 'Válasszon érvényes pozíciót.';
+        if (!in_array($slot, ['top', 'middle', 'bottom', 'floating', 'inline', 'house'], true)) $errors[] = 'Válasszon érvényes pozíciót.';
+        if ($slot === 'house' && $page !== '/') $errors[] = 'A saját hirdetések kizárólag a főoldalon jelenhetnek meg: válassza a Főoldalt.';
+        if ($slot === 'house' && !in_array($mediaType, ['image', 'video'], true)) $errors[] = 'Válasszon képet vagy videót.';
+        if ($slot === 'house' && (trim((string)($_POST['title'] ?? '')) === '' || trim((string)($_POST['body'] ?? '')) === '')) $errors[] = 'A saját hirdetés címe és szövege kötelező.';
         if (!in_array($placement, ['leaderboard', 'billboard', 'sidebar', 'mobile', 'interstitial'], true)) $errors[] = 'Válasszon érvényes bannerméretet.';
-        if (!in_array($linkMode, ['external', 'internal', 'profile', 'email'], true)) $errors[] = 'Válasszon érvényes hivatkozástípust.';
+        if (!in_array($linkMode, ['none', 'external', 'internal', 'profile', 'email'], true)) $errors[] = 'Válasszon érvényes hivatkozástípust.';
         if (!in_array($advertiserId, array_map(fn($master) => (string)($master['id'] ?? ''), readJson(MASTERS_FILE)), true) && $advertiserId !== '') {
             $errors[] = 'A kiválasztott hirdető nem található a mesterek között.';
         }
@@ -965,11 +970,33 @@ if ($tab === 'banners') {
         }
         $contactEmail = trim((string)($_POST['contactEmail'] ?? ''));
         if ($contactEmail !== '' && !filter_var($contactEmail, FILTER_VALIDATE_EMAIL)) $errors[] = 'A kapcsolattartói e-mail cím formátuma hibás.';
+        $startValue = null;
+        if ($startInput !== '') {
+            $startDate = DateTimeImmutable::createFromFormat('!Y-m-d\TH:i', $startInput, new DateTimeZone('Europe/Vienna'));
+            if (!$startDate || $startDate->format('Y-m-d\TH:i') !== $startInput) $errors[] = 'A kezdési idő formátuma hibás.';
+            else $startValue = $startDate->format('Y-m-d\TH:i:sP');
+        }
         $expiryValue = null;
         if ($expiryInput !== '') {
             $expiryDate = DateTimeImmutable::createFromFormat('!Y-m-d\TH:i', $expiryInput, new DateTimeZone('Europe/Vienna'));
             if (!$expiryDate || $expiryDate->format('Y-m-d\TH:i') !== $expiryInput) $errors[] = 'A lejárati idő formátuma hibás.';
             else $expiryValue = $expiryDate->format('Y-m-d\TH:i:sP');
+        }
+        if ($slot === 'house' && (!$startValue || !$expiryValue)) $errors[] = 'A saját hirdetéshez kezdési és lejárati idő is szükséges.';
+        if ($startValue && $expiryValue && new DateTimeImmutable($startValue) >= new DateTimeImmutable($expiryValue)) $errors[] = 'A lejáratnak a kezdési idő után kell lennie.';
+        $videoUpload = $_FILES['bannerVideo'] ?? null;
+        $uploadedVideoUrl = null;
+        if ($videoUpload && ($videoUpload['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
+            if ($slot !== 'house' || $mediaType !== 'video') $errors[] = 'Videó csak saját videós hirdetéshez tölthető fel.';
+            elseif (($videoUpload['error'] ?? UPLOAD_ERR_OK) !== UPLOAD_ERR_OK) $errors[] = 'A videófeltöltés hibával leállt (kód: ' . (int)$videoUpload['error'] . '). Ellenőrizze a szerver feltöltési méretkorlátját.';
+            elseif (($videoUpload['size'] ?? 0) < 1 || $videoUpload['size'] > 25 * 1024 * 1024) $errors[] = 'A videó legfeljebb 25 MB lehet.';
+            elseif (!is_uploaded_file($videoUpload['tmp_name'] ?? '')) $errors[] = 'A videó nem érvényes feltöltés.';
+            else {
+                $videoMime = (new finfo(FILEINFO_MIME_TYPE))->file($videoUpload['tmp_name']);
+                $videoExtensions = ['video/mp4' => 'mp4', 'video/webm' => 'webm'];
+                if (!isset($videoExtensions[$videoMime])) $errors[] = 'Csak MP4 vagy WebM videó tölthető fel.';
+                else $uploadedVideoUrl = '/images/banners/' . bin2hex(random_bytes(16)) . '.' . $videoExtensions[$videoMime];
+            }
         }
         $upload = $_FILES['bannerImage'] ?? null;
         $uploadedImageUrl = null;
@@ -992,11 +1019,13 @@ if ($tab === 'banners') {
             $isRemoteImageUrl = filter_var($imageUrl, FILTER_VALIDATE_URL) && in_array($scheme, ['http', 'https'], true) && parse_url($imageUrl, PHP_URL_HOST) && !parse_url($imageUrl, PHP_URL_USER) && !parse_url($imageUrl, PHP_URL_PASS);
             if (!$isLocalImagePath && !$isRemoteImageUrl) $errors[] = 'A kép URL-je webhelyen belüli /útvonal vagy érvényes http:// vagy https:// URL legyen.';
         }
-        if (!$uploadedImageUrl && $imageUrl === '' && empty($ex['imageUrl'])) $errors[] = 'Töltsön fel képet vagy adjon meg kép URL-t.';
+        if (($slot !== 'house' || $mediaType === 'image') && !$uploadedImageUrl && $imageUrl === '' && empty($ex['imageUrl'])) $errors[] = 'Töltsön fel képet vagy adjon meg kép URL-t.';
+        if ($slot === 'house' && $mediaType === 'video' && !$uploadedVideoUrl && empty($ex['videoUrl'])) $errors[] = 'Töltsön fel MP4 vagy WebM videót.';
         if ($errors) {
             $bannerError(implode(' ', $errors));
         } else {
             $imagePath = null;
+            $videoPath = null;
             if ($uploadedImageUrl) {
                 $imageDir = __DIR__ . '/../images/banners';
                 if (!is_dir($imageDir) && !@mkdir($imageDir, 0755, true) && !is_dir($imageDir)) {
@@ -1006,9 +1035,18 @@ if ($tab === 'banners') {
                     if (!@move_uploaded_file($upload['tmp_name'], $imagePath)) $bannerError('A bannerkép mentése sikertelen.');
                 }
             }
+            if ($uploadedVideoUrl && (!$msg || $msgType !== 'danger')) {
+                $videoDir = __DIR__ . '/../images/banners';
+                if (!is_dir($videoDir) && !@mkdir($videoDir, 0755, true) && !is_dir($videoDir)) {
+                    $bannerError('A videók mappája nem hozható létre.');
+                } else {
+                    $videoPath = __DIR__ . '/..' . $uploadedVideoUrl;
+                    if (!@move_uploaded_file($videoUpload['tmp_name'], $videoPath)) $bannerError('A videó mentése sikertelen.');
+                }
+            }
             if (!$msg || $msgType !== 'danger') {
                 $saveFound = $id === null;
-                $ok = $saveBannerRecords(static function (array $records) use ($id, $ex, $name, $page, $slot, $placement, $imageUrl, $uploadedImageUrl, $finalLink, $linkMode, $contactEmail, $expiryValue, $advertiserId, &$saveFound): array {
+                $ok = $saveBannerRecords(static function (array $records) use ($id, $ex, $name, $page, $slot, $placement, $imageUrl, $uploadedImageUrl, $uploadedVideoUrl, $mediaType, $finalLink, $linkMode, $contactEmail, $startValue, $expiryValue, $advertiserId, &$saveFound): array {
                     $item = array_merge($ex, [
                         'id' => $ex['id'] ?? ($id ?? nextId($records)),
                         'name' => $name,
@@ -1016,6 +1054,8 @@ if ($tab === 'banners') {
                         'slot' => $slot,
                         'placement' => $placement,
                         'imageUrl' => $uploadedImageUrl ?? ($imageUrl !== '' ? $imageUrl : ($ex['imageUrl'] ?? '')),
+                        'videoUrl' => $uploadedVideoUrl ?? ($ex['videoUrl'] ?? ''),
+                        'mediaType' => $slot === 'house' ? $mediaType : 'image',
                         'title' => trim((string)($_POST['title'] ?? '')),
                         'body' => trim((string)($_POST['body'] ?? '')),
                         'altText' => trim((string)($_POST['altText'] ?? '')),
@@ -1027,6 +1067,7 @@ if ($tab === 'banners') {
                         'linkUrl' => $finalLink,
                         'advertiserId' => $advertiserId !== '' ? $advertiserId : null,
                         'active' => isset($_POST['active']),
+                        'startsAt' => $startValue,
                         'expiresAt' => $expiryValue,
                         'createdAt' => $ex['createdAt'] ?? date('c'),
                     ]);
@@ -1044,6 +1085,7 @@ if ($tab === 'banners') {
                     $id = null; $action = '';
                 } else {
                     if ($imagePath && file_exists($imagePath)) @unlink($imagePath);
+                    if ($videoPath && file_exists($videoPath)) @unlink($videoPath);
                     $bannerError('A banner mentése sikertelen; a korábbi privát adatfájl változatlan maradt.');
                 }
             }
@@ -2501,22 +2543,26 @@ elseif ($tab === 'articles'):
 elseif ($tab === 'banners'):
   $editB = ($action==='edit'||$action==='add') ? ($id ? current(array_filter($banners, fn($b) => $b['id']===$id)) ?: null : null) : null;
   $bannerValues = $bannerFormValues ?? [];
-  $editPage = $editB['page'] ?? '*';
+  $newHouseAd = $action === 'add' && ($_GET['kind'] ?? '') === 'house';
+  $editPage = $editB['page'] ?? ($newHouseAd ? '/' : '*');
   if (isset($BANNER_LEGACY_MAP[$editPage])) $editPage = $BANNER_LEGACY_MAP[$editPage]['page'];
-  $editSlot = $editB['slot'] ?? ($BANNER_LEGACY_MAP[$editB['page'] ?? '']['slot'] ?? 'top');
+  $editSlot = $editB['slot'] ?? ($newHouseAd ? 'house' : ($BANNER_LEGACY_MAP[$editB['page'] ?? '']['slot'] ?? 'top'));
+  $startEdit = $editB['startsAt'] ?? '';
+  if ($startEdit) { try { $startEdit = (new DateTimeImmutable($startEdit))->setTimezone(new DateTimeZone('Europe/Vienna'))->format('Y-m-d\TH:i'); } catch (Throwable $e) { $startEdit = ''; } }
   $expiryEdit = $editB['expiresAt'] ?? '';
   if ($expiryEdit && preg_match('/^\d{4}-\d{2}-\d{2}$/', $expiryEdit)) $expiryEdit .= 'T23:59';
   elseif ($expiryEdit) { try { $expiryEdit = (new DateTimeImmutable($expiryEdit))->setTimezone(new DateTimeZone('Europe/Vienna'))->format('Y-m-d\TH:i'); } catch (Throwable $e) { $expiryEdit = ''; } }
 ?>
 <div class="topbar">
   <h5 class="mb-0 fw-black" style="color:var(--navy)">🖼️ Bannerek (<?= count($banners) ?>)</h5>
-  <a href="?tab=banners&action=add" class="btn btn-orange btn-sm">+ Új banner</a>
+  <div class="d-flex gap-2"><a href="?tab=banners&action=add&kind=house" class="btn btn-outline-primary btn-sm">+ Saját hirdetés</a><a href="?tab=banners&action=add" class="btn btn-orange btn-sm">+ Új banner</a></div>
 </div>
 <?php if ($action==='edit'||$action==='add'): ?>
 <div class="form-card mb-4">
   <h5 class="fw-black mb-4" style="color:var(--navy)"><?= $editB ? '✏️ Banner szerkesztése' : '➕ Új banner' ?></h5>
   <div class="alert alert-info">
-    <strong>Hova kerül a reklám?</strong> Felső: a főoldalon a térkép alatt, nem a fejlécnél.
+    <strong>Hova kerül a reklám?</strong> Saját hirdetés: külön főoldali részben kép vagy videó, szöveg és érvényességi idő.
+    Felső: a főoldalon a térkép alatt, nem a fejlécnél.
     Középső: a hirdetéslista felénél; alsó: az utolsó hirdetés után.
     Listakártya: hét valódi hirdetésenként egy, ugyanakkora kártya, mint a hirdetések.
     Üres listán nem jelenik meg listakártya. A nyilvános hirdetéslisták jelenleg szünetelnek.
@@ -2534,9 +2580,13 @@ elseif ($tab === 'banners'):
         </select>
       </div>
       <div class="col-md-3"><label class="form-label fw-bold">Pozíció *</label><select name="slot" id="bannerSlot" class="form-select mb-2" required>
-        <?php foreach (['top'=>'Felső (lejjebb)','middle'=>'Lista közepe / oldal közepe','bottom'=>'Lista vége / oldal alja','inline'=>'Listakártya (minden 7. után)','floating'=>'Lebegő'] as $sk=>$sv): ?>
+         <?php foreach (['house'=>'Saját hirdetések – főoldal','top'=>'Felső (lejjebb)','middle'=>'Lista közepe / oldal közepe','bottom'=>'Lista vége / oldal alja','inline'=>'Listakártya (minden 7. után)','floating'=>'Lebegő'] as $sk=>$sv): ?>
         <option value="<?= h($sk) ?>"<?= ($bannerValues['slot'] ?? $editSlot)===$sk?' selected':'' ?>><?= h($sv) ?></option>
         <?php endforeach; ?>
+      </select></div>
+      <div class="col-md-3" id="bannerMediaTypeWrap"><label class="form-label fw-bold">Saját hirdetés médiája *</label><select name="mediaType" id="bannerMediaType" class="form-select mb-2">
+        <option value="image"<?= ($bannerValues['mediaType'] ?? $editB['mediaType'] ?? 'image') === 'image' ? ' selected' : '' ?>>Kép</option>
+        <option value="video"<?= ($bannerValues['mediaType'] ?? $editB['mediaType'] ?? '') === 'video' ? ' selected' : '' ?>>Videó</option>
       </select></div>
       <div class="col-md-6">
         <label class="form-label fw-bold">Banner típus (méret) *</label>
@@ -2547,8 +2597,9 @@ elseif ($tab === 'banners'):
         </select>
         <small id="bannerDimensions" class="text-muted"></small>
       </div>
-      <div class="col-md-6"><label class="form-label fw-bold">Kép feltöltése (JPEG/PNG/GIF/WebP, max. 5 MB)</label><input type="file" name="bannerImage" accept="image/jpeg,image/png,image/gif,image/webp" class="form-control mb-2"><small class="text-muted">A képet a választott méret arányában készítse el; telefonon a helyhez igazítjuk.</small></div>
-      <div class="col-md-6"><label class="form-label fw-bold">Vagy kép URL *</label><input type="text" name="imageUrl" class="form-control mb-2" placeholder="https://... vagy /images/..." value="<?= h($bannerValues['imageUrl'] ?? $editB['imageUrl'] ?? '') ?>"></div>
+      <div class="col-md-6 banner-image-field"><label class="form-label fw-bold">Kép feltöltése (JPEG/PNG/GIF/WebP, max. 5 MB)</label><input type="file" name="bannerImage" accept="image/jpeg,image/png,image/gif,image/webp" class="form-control mb-2"><small class="text-muted">A képet a választott méret arányában készítse el; telefonon a helyhez igazítjuk.</small></div>
+      <div class="col-md-6 banner-image-field"><label class="form-label fw-bold">Vagy kép URL</label><input type="text" name="imageUrl" class="form-control mb-2" placeholder="https://... vagy /images/..." value="<?= h($bannerValues['imageUrl'] ?? $editB['imageUrl'] ?? '') ?>"></div>
+      <div class="col-12" id="bannerVideoWrap"><label class="form-label fw-bold">Videó feltöltése (MP4/WebM, max. 25 MB) *</label><input type="file" name="bannerVideo" accept="video/mp4,video/webm" class="form-control mb-2"><small class="text-muted">A saját hirdetéshez töltsön fel videót. Nagyobb fájl esetén a szerver feltöltési korlátja is számít; új videóval a régit lecserélheti.</small><?php if (!empty($editB['videoUrl'])): ?><div class="small">Jelenlegi videó: <a href="<?= h($editB['videoUrl']) ?>" target="_blank" rel="noopener noreferrer">megtekintés</a></div><?php endif; ?></div>
       <div class="col-md-6"><label class="form-label fw-bold">Cím</label><input type="text" name="title" class="form-control mb-2" placeholder="Példa: Kedvezményes tetőfelújítás" value="<?= h($bannerValues['title'] ?? $editB['title'] ?? '') ?>"><small class="text-muted">Ez a reklámkártyán látható főcím.</small></div>
       <div class="col-md-6"><label class="form-label fw-bold">Alternatív szöveg</label><input type="text" name="altText" class="form-control mb-2" placeholder="Példa: Tetőfedő munka közben" value="<?= h($bannerValues['altText'] ?? $editB['altText'] ?? '') ?>"><small class="text-muted">A képet írja le, nem a hirdetés címét.</small></div>
       <div class="col-12"><label class="form-label fw-bold">Szöveg (egyszerű szöveg + **félkövér**, _dőlt_, - lista, [link](https://...))</label>
@@ -2569,15 +2620,16 @@ elseif ($tab === 'banners'):
       <div class="col-md-6"><label class="form-label fw-bold">Meta keywords</label><input type="text" name="metaKeywords" class="form-control mb-2" value="<?= h($bannerValues['metaKeywords'] ?? $editB['metaKeywords'] ?? '') ?>"></div>
       <div class="col-md-6"><label class="form-label fw-bold">Kapcsolattartó e-mail</label><input type="email" name="contactEmail" class="form-control mb-2" value="<?= h($bannerValues['contactEmail'] ?? $editB['contactEmail'] ?? '') ?>"></div>
       <div class="col-md-6"><label class="form-label fw-bold">Hivatkozás típusa</label><select name="linkMode" id="bannerLinkMode" class="form-select mb-2">
-        <?php foreach (['external'=>'Külső URL','internal'=>'Belső útvonal','profile'=>'Mesterprofil','email'=>'E-mail'] as $lk=>$lv): ?>
-        <option value="<?= h($lk) ?>"<?= ($bannerValues['linkMode'] ?? $editB['linkMode'] ?? 'external')===$lk?' selected':'' ?>><?= h($lv) ?></option>
+        <?php foreach (['none'=>'Nincs hivatkozás','external'=>'Külső URL','internal'=>'Belső útvonal','profile'=>'Mesterprofil','email'=>'E-mail'] as $lk=>$lv): ?>
+        <option value="<?= h($lk) ?>"<?= ($bannerValues['linkMode'] ?? $editB['linkMode'] ?? ($newHouseAd ? 'none' : 'external'))===$lk?' selected':'' ?>><?= h($lv) ?></option>
         <?php endforeach; ?>
       </select></div>
       <div class="col-md-6" id="bannerLinkInputWrap"><label class="form-label fw-bold">URL / e-mail</label><input type="text" name="linkInput" class="form-control mb-2" placeholder="Példa: https://partner.hu/ajanlat" value="<?= h($bannerValues['linkInput'] ?? (($editB['linkMode'] ?? '') === 'email' ? substr((string)($editB['linkUrl'] ?? ''), 7) : ($editB['linkUrl'] ?? ''))) ?>"><small class="text-muted">Ide jut az olvasó a képre vagy a Részletek gombra kattintva.</small></div>
       <div class="col-md-6" id="bannerProfileWrap"><label class="form-label fw-bold">Mesterprofil</label><select name="advertiserId" class="form-select mb-2"><option value="">Válasszon mestert…</option>
         <?php foreach ($masters as $master): ?><option value="<?= h($master['id'] ?? '') ?>"<?= (string)($bannerValues['advertiserId'] ?? $editB['advertiserId'] ?? '')===(string)($master['id'] ?? '')?' selected':'' ?>><?= h(trim(($master['firstName']??'').' '.($master['lastName']??'')) ?: ($master['name']??'Mester')) ?> (ID: <?= h($master['id'] ?? '') ?>)</option><?php endforeach; ?>
       </select><small class="text-warning">A mesterprofil URL-ek jelenleg szünetelhetnek; mentés előtt ellenőrizze a profil elérhetőségét.</small></div>
-      <div class="col-md-3"><label class="form-label fw-bold">Lejárat (Europe/Vienna)</label><input type="datetime-local" name="expiresAt" class="form-control mb-2" value="<?= h($bannerValues['expiresAt'] ?? $expiryEdit) ?>"></div>
+      <div class="col-md-3"><label class="form-label fw-bold">Érvényes ettől (Europe/Vienna)</label><input type="datetime-local" name="startsAt" id="bannerStartsAt" class="form-control mb-2" value="<?= h($bannerValues['startsAt'] ?? $startEdit) ?>"></div>
+      <div class="col-md-3"><label class="form-label fw-bold">Érvényes eddig (Europe/Vienna)</label><input type="datetime-local" name="expiresAt" id="bannerExpiresAt" class="form-control mb-2" value="<?= h($bannerValues['expiresAt'] ?? $expiryEdit) ?>"></div>
       <div class="col-md-3 d-flex align-items-end mb-2"><div class="form-check ms-2"><input type="checkbox" name="active" id="activeCheck" class="form-check-input" <?= ($editB['active']??true)?'checked':'' ?>><label for="activeCheck" class="form-check-label fw-bold">Aktív</label></div></div>
       <?php if (!empty($editB['imageUrl'])): ?>
       <div class="col-12"><div class="p-2 bg-light rounded"><small class="text-muted fw-bold">Előnézet:</small><br><img src="<?= h($editB['imageUrl']) ?>" style="max-width:100%;max-height:120px;margin-top:.4rem" alt="banner preview" onerror="this.style.display='none'"></div></div>
@@ -2602,15 +2654,35 @@ function bannerInsert(text) {
 function bannerLinkFields() {
   const mode = document.getElementById('bannerLinkMode').value;
   document.getElementById('bannerProfileWrap').style.display = mode === 'profile' ? '' : 'none';
-  document.getElementById('bannerLinkInputWrap').style.display = mode === 'profile' ? 'none' : '';
+  document.getElementById('bannerLinkInputWrap').style.display = mode === 'profile' || mode === 'none' ? 'none' : '';
 }
 document.getElementById('bannerLinkMode').addEventListener('change', bannerLinkFields); bannerLinkFields();
+function bannerHouseFields() {
+  const house = document.getElementById('bannerSlot').value === 'house';
+  const video = house && document.getElementById('bannerMediaType').value === 'video';
+  document.getElementById('bannerMediaTypeWrap').style.display = house ? '' : 'none';
+  document.getElementById('bannerVideoWrap').style.display = video ? '' : 'none';
+  document.querySelectorAll('.banner-image-field').forEach(field => field.style.display = video ? 'none' : '');
+  document.getElementById('bannerStartsAt').required = house;
+  document.getElementById('bannerExpiresAt').required = house;
+  if (house) {
+    document.querySelector('[name="page"]').value = '/';
+    const mode = document.getElementById('bannerLinkMode');
+    if (mode.value === 'external' && !document.querySelector('[name="linkInput"]').value.trim()) {
+      mode.value = 'none';
+      bannerLinkFields();
+    }
+  }
+}
+document.getElementById('bannerSlot').addEventListener('change', bannerHouseFields);
+document.getElementById('bannerMediaType').addEventListener('change', bannerHouseFields);
+bannerHouseFields();
 const bannerSizes = {leaderboard:'970 × 90 px', billboard:'970 × 250 px', sidebar:'300 × 250 px', mobile:'320 × 100 px', interstitial:'468 × 60 px'};
 function bannerSizeHint() {
   const slot = document.getElementById('bannerSlot').value, type = document.getElementById('bannerPlacement').value;
   document.getElementById('bannerDimensions').textContent = 'Ajánlott képméret: ' + bannerSizes[type] + (slot === 'inline' ? ' · Listakártyához a 300 × 250 px ajánlott.' : '');
 }
-document.getElementById('bannerSlot').addEventListener('change', bannerSizeHint);
+ document.getElementById('bannerSlot').addEventListener('change', bannerSizeHint);
 document.getElementById('bannerPlacement').addEventListener('change', bannerSizeHint);
 bannerSizeHint();
 </script>
@@ -2635,24 +2707,26 @@ bannerSizeHint();
   <input type="text" id="searchInput" class="form-control search-box mb-3" placeholder="🔍 Keresés…">
   <div class="table-responsive">
     <table class="table table-hover align-middle" id="dataTable">
-      <thead class="table-light"><tr><th>Kép</th><th>Név</th><th>Oldal</th><th>Típus</th><th>Állapot</th><th>Lejár</th><th>Műveletek</th></tr></thead>
+      <thead class="table-light"><tr><th>Média</th><th>Név</th><th>Oldal</th><th>Típus</th><th>Állapot</th><th>Érvényesség</th><th>Műveletek</th></tr></thead>
       <tbody>
         <?php foreach ($banners as $b):
           $bActive = !empty($b['active']);
           $bExp = !empty($b['expiresAt']) && isExpired($b['expiresAt']);
+          $bScheduled = !empty($b['startsAt']) && strtotime($b['startsAt']) > time();
         ?>
         <tr>
-          <td style="width:80px"><?php if (!empty($b['imageUrl'])): ?><img src="<?= h($b['imageUrl']) ?>" style="max-width:70px;max-height:35px;object-fit:contain;border-radius:.3rem" onerror="this.style.display='none'"><?php endif; ?></td>
+          <td style="width:80px"><?php if (($b['mediaType'] ?? '') === 'video'): ?>🎬 Videó<?php elseif (!empty($b['imageUrl'])): ?><img src="<?= h($b['imageUrl']) ?>" style="max-width:70px;max-height:35px;object-fit:contain;border-radius:.3rem" onerror="this.style.display='none'"><?php endif; ?></td>
           <td class="fw-bold"><?= h($b['name']) ?></td>
            <?php $bannerPage = $BANNER_LEGACY_MAP[$b['page']??''] ?? null; $bannerPageValue = $bannerPage['page'] ?? ($b['page']??'*'); $bannerSlotValue = $b['slot'] ?? ($bannerPage['slot'] ?? 'top'); ?>
-           <td><span class="bc bc-cat"><?= h($BANNER_PAGES[$bannerPageValue] ?? $bannerPageValue) ?> · <?= h($bannerSlotValue) ?></span></td>
+           <td><span class="bc bc-cat"><?= h($BANNER_PAGES[$bannerPageValue] ?? $bannerPageValue) ?> · <?= $bannerSlotValue === 'house' ? 'Saját hirdetés' : h($bannerSlotValue) ?></span></td>
           <td class="small"><?= h($BANNER_TYPES[$b['placement']??''] ?? $b['placement']??'') ?></td>
           <td>
-            <?php if ($bExp): echo '<span class="bc bc-exp">⌛ Lejárt</span>';
-            elseif ($bActive): echo '<span class="bc bc-ok">✅ Aktív</span>';
-            else: echo '<span class="bc bc-off">⏸️ Inaktív</span>'; endif; ?>
+             <?php if (!$bActive): echo '<span class="bc bc-off">⏸️ Inaktív</span>';
+             elseif ($bExp): echo '<span class="bc bc-exp">⌛ Lejárt</span>';
+             elseif ($bScheduled): echo '<span class="bc bc-cat">🕒 Ütemezve</span>';
+             else: echo '<span class="bc bc-ok">✅ Aktív</span>'; endif; ?>
           </td>
-          <td class="small text-muted"><?= h($b['expiresAt']??'Nincs') ?></td>
+           <td class="small text-muted"><?= h($b['startsAt'] ?? 'Azonnal') ?> – <?= h($b['expiresAt'] ?? 'Nincs lejárat') ?></td>
           <td class="text-nowrap">
             <form method="post" action="?tab=banners&action=toggle&id=<?= h($b['id']) ?>" class="d-inline">
               <input type="hidden" name="_bannerCsrf" value="<?= h($bannerCsrfToken ?? '') ?>">

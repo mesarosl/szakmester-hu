@@ -7,6 +7,7 @@ import { InsuranceSection } from "@/components/home/InsuranceSection";
 import { useCategoryGroups } from "@/lib/categories-live";
 import { useSeo } from "@/hooks/useSeo";
 import { BannerSlot } from "@/components/ads/BannerSlot";
+import { HomePromotions } from "@/components/ads/HomePromotions";
 import { Briefcase, Hammer, MapPin, Shield, Star, Users, Wrench } from "lucide-react";
 
 export function InformationalHome() {
@@ -31,6 +32,7 @@ export function InformationalHome() {
       </div>
       <HungaryMap paused />
       <BannerSlot slot="top" />
+      <HomePromotions />
       <section className="border-y-4 border-[#f97316] bg-gradient-to-r from-[#0f1f4a] via-[#1e3a8a] to-[#0f1f4a] py-10 text-white" aria-label="Oldaladatok">
         <div className="container mx-auto grid grid-cols-2 gap-6 px-4 text-center md:grid-cols-4">
           {[

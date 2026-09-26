@@ -3,6 +3,7 @@ import { useListTopMasters, useGetSzakmesterStats, useListJobs, useCreateInsuran
 import { MasterCard } from "@/components/shared/MasterCard";
 import { HeroSlider } from "@/components/home/HeroSlider";
 import { BannerSlot } from "@/components/ads/BannerSlot";
+import { HomePromotions } from "@/components/ads/HomePromotions";
 import { HungaryMap } from "@/components/home/HungaryMap";
 import { HowItWorks } from "@/components/home/HowItWorks";
 import { PricingTable } from "@/components/home/PricingTable";
@@ -87,6 +88,7 @@ export function Home() {
 
       {/* ─── 2. HUNGARY MAP + CATEGORIES ──────────────────────── */}
       <HungaryMap />
+      <HomePromotions />
 
       {/* ─── 4. STATISTICS ────────────────────────────────────── */}
       <div className="bg-gradient-to-r from-[#0f1f4a] via-[#1e3a8a] to-[#0f1f4a] text-white py-12 border-y-4 border-[#f97316]">

@@ -25,7 +25,7 @@ export function safeBannerHref(input: string): string | null {
   }
 }
 
-function safeImageSrc(input: string): string | null {
+export function safeImageSrc(input: string): string | null {
   const value = input.trim();
   if (!value || /[\u0000-\u001f\u007f]/.test(value) || value.startsWith("//")) return null;
   try {

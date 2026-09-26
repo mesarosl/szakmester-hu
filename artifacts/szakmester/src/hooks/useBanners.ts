@@ -1,7 +1,7 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { useLocation } from "wouter";
 
-export type BannerSlotName = "top" | "middle" | "bottom" | "floating" | "inline";
+export type BannerSlotName = "top" | "middle" | "bottom" | "floating" | "inline" | "house";
 export interface PublicBanner {
   id: string | number;
   name: string;
@@ -11,12 +11,15 @@ export interface PublicBanner {
   title: string;
   body: string;
   imageUrl: string;
+  videoUrl: string;
+  mediaType: "image" | "video";
   altText: string;
   metaTitle: string;
   metaDescription: string;
   metaKeywords: string;
   contactEmail: string;
   linkUrl: string;
+  startsAt: string;
   expiresAt: string;
 }
 
@@ -26,7 +29,7 @@ const listeners = new Set<() => void>();
 let pending: Promise<void> | null = null;
 let interval: ReturnType<typeof setInterval> | null = null;
 const endpoint = `${import.meta.env.BASE_URL}api/banners.php`;
-const slots = new Set<BannerSlotName>(["top", "middle", "bottom", "floating", "inline"]);
+const slots = new Set<BannerSlotName>(["top", "middle", "bottom", "floating", "inline", "house"]);
 const text = (value: unknown) => typeof value === "string" ? value : "";
 
 function publish(next: BannerState) {
@@ -43,12 +46,15 @@ function parseBanners(value: unknown): PublicBanner[] {
     return [{
       id: row.id, name: text(row.name), page: text(row.page) || "*",
       slot: row.slot as BannerSlotName, placement: text(row.placement).toLowerCase(),
-      title: text(row.title), body: text(row.body), imageUrl: text(row.imageUrl),
+       title: text(row.title), body: text(row.body), imageUrl: text(row.imageUrl),
+       videoUrl: text(row.videoUrl), mediaType: row.mediaType === "video" ? "video" : "image",
       altText: text(row.altText), metaTitle: text(row.metaTitle),
       metaDescription: text(row.metaDescription), metaKeywords: text(row.metaKeywords),
-      contactEmail: text(row.contactEmail), linkUrl: text(row.linkUrl), expiresAt: text(row.expiresAt),
+       contactEmail: text(row.contactEmail), linkUrl: text(row.linkUrl), startsAt: text(row.startsAt), expiresAt: text(row.expiresAt),
     }];
-  }).filter((banner) => !banner.expiresAt || (Number.isFinite(Date.parse(banner.expiresAt)) && Date.parse(banner.expiresAt) > Date.now()));
+  }).filter((banner) =>
+    (!banner.startsAt || (Number.isFinite(Date.parse(banner.startsAt)) && Date.parse(banner.startsAt) <= Date.now()))
+    && (!banner.expiresAt || (Number.isFinite(Date.parse(banner.expiresAt)) && Date.parse(banner.expiresAt) > Date.now())));
 }
 
 export function refreshBanners(): Promise<void> {

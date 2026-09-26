@@ -49,6 +49,17 @@ $publicUrl = static function (mixed $url, bool $image = false): ?string {
 $publicBanners = [];
 foreach ($records as $record) {
     if (!is_array($record) || empty($record['active'])) continue;
+    $startsIso = null;
+    $startsAt = trim((string)($record['startsAt'] ?? ''));
+    if ($startsAt !== '') {
+        try {
+            $start = new DateTimeImmutable($startsAt, $vienna);
+            if ($start > $now) continue;
+            $startsIso = $start->setTimezone($vienna)->format('Y-m-d\TH:i:sP');
+        } catch (Throwable $e) {
+            continue;
+        }
+    }
     $expiresAt = trim((string)($record['expiresAt'] ?? ''));
     $expiresIso = null;
     if ($expiresAt !== '') {
@@ -85,7 +96,8 @@ foreach ($records as $record) {
         [$page, $legacySlot] = $legacy[$oldPage] ?? ['/szakmesterek', 'middle'];
         if ($slot === '') $slot = $legacySlot;
     }
-    if (!in_array($slot, ['top', 'middle', 'bottom', 'floating', 'inline'], true)) $slot = 'top';
+    if (!in_array($slot, ['top', 'middle', 'bottom', 'floating', 'inline', 'house'], true)) $slot = 'top';
+    if ($slot === 'house' && ($page !== '/' || $startsIso === null || $expiresAt === '')) continue;
     $validPages = [
         '*', '/', '/szakmesterek', '/szakmesterek/*', '/munkaborze', '/munkaborze/*',
         '/kontakt', '/tippek-trukkok', '/hirdetes-feladasa', '/reklamanyagok',
@@ -103,7 +115,9 @@ foreach ($records as $record) {
     }
 
     $imageUrl = $publicUrl($record['imageUrl'] ?? null, true);
-    if ($imageUrl === null) continue;
+    $mediaType = $slot === 'house' && ($record['mediaType'] ?? '') === 'video' ? 'video' : 'image';
+    $videoUrl = $mediaType === 'video' ? $publicUrl($record['videoUrl'] ?? null, true) : null;
+    if (($mediaType === 'image' && $imageUrl === null) || ($mediaType === 'video' && $videoUrl === null)) continue;
     $linkUrl = $publicUrl($record['linkUrl'] ?? null);
     $publicBanners[] = [
         'id' => $record['id'] ?? null,
@@ -112,6 +126,8 @@ foreach ($records as $record) {
         'slot' => $slot,
         'placement' => in_array(($record['placement'] ?? ''), ['leaderboard', 'billboard', 'sidebar', 'mobile', 'interstitial'], true) ? $record['placement'] : 'leaderboard',
         'imageUrl' => $imageUrl,
+        'videoUrl' => $videoUrl,
+        'mediaType' => $mediaType,
         'title' => (string)($record['title'] ?? ''),
         'body' => (string)($record['body'] ?? ''),
         'altText' => (string)($record['altText'] ?? ''),
@@ -121,6 +137,7 @@ foreach ($records as $record) {
         'contactEmail' => filter_var(($record['contactEmail'] ?? ''), FILTER_VALIDATE_EMAIL) ? (string)$record['contactEmail'] : null,
         'linkMode' => in_array(($record['linkMode'] ?? ''), ['external', 'internal', 'profile', 'email'], true) ? $record['linkMode'] : null,
         'linkUrl' => $linkUrl,
+        'startsAt' => $startsIso,
         'expiresAt' => $expiresIso,
     ];
 }
