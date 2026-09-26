@@ -11,8 +11,14 @@ $uri = rtrim($uri ?: '/', '/') ?: '/';
 $qs  = array();
 parse_str(parse_url($_SERVER['REQUEST_URI'], PHP_URL_QUERY) ?: '', $qs);
 
-$varos   = isset($qs['varos'])     ? trim($qs['varos'])     : '';
-$katSlug = isset($qs['kategoria']) ? preg_replace('/[^a-z]/', '', strtolower(trim($qs['kategoria']))) : '';
+$rawVaros = $qs['varos'] ?? '';
+$varos = is_string($rawVaros) && strlen($rawVaros) <= 160
+  ? (preg_replace('/[\x00-\x1F\x7F]/', '', trim($rawVaros)) ?? '')
+  : '';
+$rawKatSlug = $qs['kategoria'] ?? '';
+$katSlug = is_string($rawKatSlug)
+  ? preg_replace('/[^a-z]/', '', strtolower(trim($rawKatSlug)))
+  : '';
 
 $kat = array(
   'villanyszerelo' => 'Villanyszerelo',
@@ -170,10 +176,13 @@ $ns = '<noscript><p>A nyilvános hirdetések és regisztrációk átmenetileg sz
     . '<a href="/mesterségek">Kategóriák</a></p></noscript>';
 
 // ─── Placeholder csere (str_replace — nincs regex hiba) ──
-$html = str_replace('__SZ_TITLE__',    $title,    $html);
-$html = str_replace('__SZ_DESC__',     $desc,     $html);
-$html = str_replace('__SZ_KW__',       $kw,       $html);
-$html = str_replace('__SZ_CANON__',    $canon,    $html);
+$escapeMeta = static function ($value) {
+  return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+};
+$html = str_replace('__SZ_TITLE__',    $escapeMeta($title), $html);
+$html = str_replace('__SZ_DESC__',     $escapeMeta($desc),  $html);
+$html = str_replace('__SZ_KW__',       $escapeMeta($kw),    $html);
+$html = str_replace('__SZ_CANON__',    $escapeMeta($canon), $html);
 $html = str_replace('__SZ_NOSCRIPT__', $ns,       $html);
 
 header('Content-Type: text/html; charset=UTF-8');

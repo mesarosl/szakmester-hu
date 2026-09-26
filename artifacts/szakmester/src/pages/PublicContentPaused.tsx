@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useLocation } from "wouter";
-import { Menu, X } from "lucide-react";
+import { Menu, Phone, X } from "lucide-react";
+import { SiFacebook, SiInstagram, SiTiktok, SiYoutube } from "react-icons/si";
 import { useSeo } from "@/hooks/useSeo";
 import { useSiteConfig } from "@/hooks/useSiteConfig";
 import { InfoStrip } from "@/components/layout/InfoStrip";
@@ -18,11 +19,26 @@ const navigation = [
   { href: "/kontakt", label: "Kapcsolat" },
 ];
 
+function safeSocialUrl(value: string): string | null {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" || url.protocol === "http:" ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
 export function PausedSiteLayout({ children }: { children: ReactNode }) {
-  const { slogan } = useSiteConfig();
+  const { slogan, phone, phoneHref, facebook, instagram, tiktok, youtube } = useSiteConfig();
   const [location] = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [touchNavigation] = useState(isHandheldDevice);
+  const socials = [
+    { label: "Facebook", href: safeSocialUrl(facebook), Icon: SiFacebook },
+    { label: "TikTok", href: safeSocialUrl(tiktok), Icon: SiTiktok },
+    { label: "YouTube", href: safeSocialUrl(youtube), Icon: SiYoutube },
+    { label: "Instagram", href: safeSocialUrl(instagram), Icon: SiInstagram },
+  ].filter((item): item is typeof item & { href: string } => item.href !== null);
 
   useEffect(() => {
     setMenuOpen(false);
@@ -31,20 +47,26 @@ export function PausedSiteLayout({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col bg-slate-50">
       <header className={`${touchNavigation ? "site-touch-navigation " : ""}relative z-50 bg-[#0f1f4a] text-white`}>
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:gap-3 sm:px-5">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-5">
           <Link href="/" onClick={() => setMenuOpen(false)} className="shrink-0 text-xl font-black tracking-tight sm:text-2xl">
             <span className="text-[#f97316]">SZAK</span>MESTER<span className="text-xs">.HU</span>
           </Link>
-          <span className="site-paused-slogan hidden flex-1 text-center text-xl text-[#fbbf24] md:block" style={{ fontFamily: "'Dancing Script', cursive" }}>
+          <span className="site-paused-slogan hidden flex-1 text-center text-xl text-[#fbbf24] lg:block" style={{ fontFamily: "'Dancing Script', cursive" }}>
             {slogan}
           </span>
-          <nav aria-label="Fő navigáció" className="site-desktop-navigation min-w-0 flex-1">
-            <div className="flex items-center justify-between gap-1 overflow-x-auto whitespace-nowrap py-1 text-[13px] font-semibold xl:gap-2 xl:text-sm">
-              {navigation.map(item => (
-                <Link key={item.href} href={item.href} aria-current={location === item.href ? "page" : undefined} className="shrink-0 rounded px-1 py-1 hover:text-[#fbbf24] focus-visible:outline-2 focus-visible:outline-[#fbbf24]">{item.label}</Link>
-              ))}
-            </div>
-          </nav>
+          <div className="hidden items-center gap-2 md:flex">
+            {socials.map(({ label, href, Icon }) => (
+              <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}
+                className="rounded p-1.5 text-white/80 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-[#fbbf24]">
+                <Icon className="h-4 w-4" aria-hidden="true" />
+              </a>
+            ))}
+            {phone && (
+              <a href={phoneHref} className="ml-1 inline-flex items-center gap-1.5 border-l border-white/20 pl-3 text-sm font-semibold hover:text-[#fbbf24]">
+                <Phone className="h-4 w-4 text-[#f97316]" aria-hidden="true" />{phone}
+              </a>
+            )}
+          </div>
           <button
             type="button"
             aria-label={menuOpen ? "Menü bezárása" : "Menü megnyitása"}
@@ -57,12 +79,34 @@ export function PausedSiteLayout({ children }: { children: ReactNode }) {
             Menü
           </button>
         </div>
+        <nav aria-label="Fő navigáció" className="site-desktop-navigation bg-[#1e3a8a]">
+          <div className="mx-auto flex max-w-6xl items-center justify-center gap-2 px-5 text-sm font-semibold">
+              {navigation.map(item => (
+                 <Link key={item.href} href={item.href} aria-current={location === item.href ? "page" : undefined} className="shrink-0 px-3 py-2.5 hover:bg-white/10 hover:text-[#fbbf24] focus-visible:outline-2 focus-visible:outline-[#fbbf24]">{item.label}</Link>
+              ))}
+          </div>
+        </nav>
         <nav
           id="paused-mobile-navigation"
           aria-label="Mobil navigáció"
           className={`${menuOpen ? "flex" : "hidden"} site-mobile-navigation absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] flex-col overflow-y-auto border-t border-white/15 bg-[#0f1f4a] px-5 py-2 shadow-xl`}
           onKeyDown={event => { if (event.key === "Escape") setMenuOpen(false); }}
         >
+          {socials.length > 0 && (
+            <div className="flex justify-center gap-4 border-b border-white/10 py-3">
+              {socials.map(({ label, href, Icon }) => (
+                <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}
+                  className="rounded p-2 text-white/80 hover:text-[#fbbf24] focus-visible:outline-2 focus-visible:outline-[#fbbf24]">
+                  <Icon className="h-5 w-5" aria-hidden="true" />
+                </a>
+              ))}
+            </div>
+          )}
+          {phone && (
+            <a href={phoneHref} className="flex items-center justify-center gap-2 border-b border-white/10 py-3 font-semibold">
+              <Phone className="h-4 w-4 text-[#f97316]" aria-hidden="true" />{phone}
+            </a>
+          )}
           {navigation.map(item => (
             <Link
               key={item.href}

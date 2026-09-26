@@ -130,6 +130,14 @@ description: Teljes fejlesztési feladatlista — főoldal + 5 modul, felhaszná
 
 ## Fejlesztési prioritások (javasolt sorrend)
 
+### Jóváhagyott kiadási irány (2026. szeptember 26.)
+
+A tulajdonos fokozatos indulást választott, de a teljes végcél mindhárom fő használatot tartalmazza: ötletek és trükkök keresése, munkalehetőségek megtalálása, valamint mindennapi feladatok feladása és vállalása (például fűnyírás vagy olajcsere). A szakaszok éles, valódi működést jelentsenek, ne látszatfunkciókat. A részletes felmérés és kiadási feltételek a `docs/szakmester-release-audit.md` fájlban vannak.
+
+**Why:** A csak tájékoztató oldal nem a kívánt végtermék; ugyanakkor a piactér félkész aktiválása nem elfogadható. A korábbi alábbi prioritáslista megvalósítási javaslat, nem egyszerre élesítendő modulok listája.
+
+**How to apply:** Először a biztonságos tájékoztató/tipp szakaszt, utána a valós, moderált munkákat és jelentkezéseket, végül a jóváhagyott profilokat és szolgáltatásra jelentkezést ellenőrizd Loopián. A kategóriákhoz továbbra is külön egyeztetés és jóváhagyás kell.
+
 1. DB séma bővítés (user auth, subscriptions, job visibility logika)
 2. Regisztráció + email verifikáció (munkás + mester)
 3. Mester admin panel (profil, portfólió, social linkek)

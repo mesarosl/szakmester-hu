@@ -1706,22 +1706,42 @@ if ($tab === 'settings' && isAdmin()) {
             'youtube'         => trim($_POST['youtube'] ?? ''),
             'footer_note'     => trim($_POST['footer_note'] ?? ''),
         ];
-        writeJson(SETTINGS_FILE, $settings);
-        // Azonnali hatás a weboldalon: data/site-settings.json-ba is írunk
-        $publicSettingsFile = DATA_DIR . 'site-settings.json';
-        // Betöltjük az aktuális site-config.json-t (phone, email, sliders stb.) és merge-eljük
-        $currentSiteConfig = readJson(SITECONFIG_FILE);
-        $publicSettings = array_merge($currentSiteConfig, [
-            'insurance_email' => $settings['insurance_email'],
-            'facebook'        => $settings['facebook'],
-            'instagram'       => $settings['instagram'],
-            'tiktok'          => $settings['tiktok'],
-            'youtube'         => $settings['youtube'],
-        ]);
-        $currentSiteConfig['insurance_email'] = $settings['insurance_email'];
-        writeJson(SITECONFIG_FILE, $currentSiteConfig);
-        writeJson($publicSettingsFile, $publicSettings);
-        $msg = 'Beállítások mentve — a social linkek azonnal megjelennek a weboldalon!';
+        $invalidSocial = false;
+        foreach (['facebook', 'instagram', 'tiktok', 'youtube'] as $network) {
+            $url = $settings[$network];
+            if ($url !== '' && (!filter_var($url, FILTER_VALIDATE_URL)
+                || !in_array(strtolower((string)parse_url($url, PHP_URL_SCHEME)), ['https', 'http'], true))) {
+                $invalidSocial = true;
+                break;
+            }
+        }
+        if ($invalidSocial) {
+            $msg = 'A közösségi linkekhez teljes http:// vagy https:// címet adjon meg.';
+            $msgType = 'danger';
+        } else {
+            $currentSiteConfig = readJson(SITECONFIG_FILE);
+            if ($settings['contact_phone'] !== '') {
+                $currentSiteConfig['phone'] = $settings['contact_phone'];
+                $digits = preg_replace('/\D/', '', $settings['contact_phone']);
+                $currentSiteConfig['phone_href'] = $digits ? 'tel:+' . $digits : '';
+            }
+            if ($settings['contact_email'] !== '') $currentSiteConfig['email'] = $settings['contact_email'];
+            $slogan = trim($_POST['header_slogan'] ?? '');
+            if ($slogan !== '') $currentSiteConfig['slogan'] = $slogan;
+            $currentSiteConfig['insurance_email'] = $settings['insurance_email'];
+            foreach (['facebook', 'instagram', 'tiktok', 'youtube'] as $network) {
+                $currentSiteConfig[$network] = $settings[$network];
+            }
+            $savedConfig = writeJson(SITECONFIG_FILE, $currentSiteConfig);
+            $savedPublic = writeJson(DATA_DIR . 'site-settings.json', $currentSiteConfig);
+            $savedSettings = writeJson(SETTINGS_FILE, $settings);
+            if ($savedConfig && $savedPublic && $savedSettings) {
+                $msg = 'Fejléc és közösségi linkek mentve — frissítés után az éles oldalon is láthatók.';
+            } else {
+                $msg = 'A fejléc mentése nem sikerült minden adatfájlba. Ellenőrizze a szerver írási jogait.';
+                $msgType = 'danger';
+            }
+        }
     }
 }
 
@@ -1950,7 +1970,7 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
     <div class="nav-sep">Adminisztráció</div>
     <a href="?tab=mods" class="<?= $tab==='mods'?'active':'' ?>">👤 Moderátorok <span class="badge-cnt"><?= count($mods) ?></span></a>
     <a href="?tab=content" class="<?= $tab==='content'?'active':'' ?>">✏️ Oldaltartalom</a>
-    <a href="?tab=settings" class="<?= $tab==='settings'?'active':'' ?>">⚙️ Beállítások</a>
+    <a href="?tab=settings#header-social" class="<?= $tab==='settings'?'active':'' ?>">📱 Fejléc és közösségi linkek</a>
     <?php endif; ?>
     <div class="nav-sep">Oldal</div>
     <a href="<?= SITE_URL ?>" target="_blank">🌐 Oldal megnyitása</a>
@@ -3017,15 +3037,18 @@ elseif ($tab === 'mods' && isAdmin()):
 // BEÁLLÍTÁSOK
 // ══════════════════════════════════════════════════════════════════════════════
 elseif ($tab === 'settings' && isAdmin()): ?>
-<div class="topbar"><h5 class="mb-0 fw-black" style="color:var(--navy)">⚙️ Webhely beállítások</h5></div>
+<?php $headerSettings = array_merge(readJson(DATA_DIR . 'site-settings.json'), readJson(SITECONFIG_FILE)); ?>
+<div class="topbar"><h5 class="mb-0 fw-black" style="color:var(--navy)">📱 Fejléc és webhely beállítások</h5></div>
 <div class="form-card">
   <form method="post">
+    <p id="header-social" class="text-muted small">Itt módosítható a nyilvános fejléc szlogenje, telefonszáma és közösségi hivatkozásai. Üres közösségi linkhez nem jelenik meg ikon.</p>
     <h6 class="fw-black mb-3" style="color:var(--navy)">🌐 Alap adatok</h6>
     <div class="row g-2 mb-4">
       <div class="col-md-6"><label class="form-label fw-bold">Webhely neve</label><input type="text" name="site_name" class="form-control mb-2" value="<?= h($settings['site_name']??'') ?>"></div>
       <div class="col-md-6"><label class="form-label fw-bold">Szlogen / tagline</label><input type="text" name="tagline" class="form-control mb-2" value="<?= h($settings['tagline']??'') ?>"></div>
-      <div class="col-md-6"><label class="form-label fw-bold">Kapcsolati email</label><input type="email" name="contact_email" class="form-control mb-2" value="<?= h($settings['contact_email']??'') ?>"></div>
-      <div class="col-md-6"><label class="form-label fw-bold">Kapcsolati telefon</label><input type="text" name="contact_phone" class="form-control mb-2" value="<?= h($settings['contact_phone']??'') ?>"></div>
+      <div class="col-md-6"><label class="form-label fw-bold">Fejléc szlogenje</label><input type="text" name="header_slogan" class="form-control mb-2" value="<?= h($headerSettings['slogan']??'Ide egy szakmester kell!') ?>"></div>
+      <div class="col-md-6"><label class="form-label fw-bold">Kapcsolati email</label><input type="email" name="contact_email" class="form-control mb-2" value="<?= h(($settings['contact_email']??'') ?: ($headerSettings['email']??'')) ?>"></div>
+      <div class="col-md-6"><label class="form-label fw-bold">Fejléc telefonszáma</label><input type="text" name="contact_phone" class="form-control mb-2" value="<?= h($headerSettings['phone']??($settings['contact_phone']??'')) ?>"></div>
       <div class="col-12">
         <label class="form-label fw-bold">🛡️ Biztosítási kérelmek email-je <span class="badge bg-warning text-dark ms-1">Partner email</span></label>
         <input type="email" name="insurance_email" class="form-control mb-1" value="<?= h($settings['insurance_email']??'hajnal.luca@generalimail.hu') ?>" placeholder="hajnal.luca@generalimail.hu">
@@ -3035,10 +3058,10 @@ elseif ($tab === 'settings' && isAdmin()): ?>
     </div>
     <h6 class="fw-black mb-3" style="color:var(--navy)">📱 Közösségi média linkek</h6>
     <div class="row g-2 mb-4">
-      <div class="col-md-6"><label class="form-label fw-bold">Facebook</label><input type="url" name="facebook" class="form-control mb-2" placeholder="https://facebook.com/..." value="<?= h($settings['facebook']??'') ?>"></div>
-      <div class="col-md-6"><label class="form-label fw-bold">Instagram</label><input type="url" name="instagram" class="form-control mb-2" placeholder="https://instagram.com/..." value="<?= h($settings['instagram']??'') ?>"></div>
-      <div class="col-md-6"><label class="form-label fw-bold">TikTok</label><input type="url" name="tiktok" class="form-control mb-2" placeholder="https://tiktok.com/@..." value="<?= h($settings['tiktok']??'') ?>"></div>
-      <div class="col-md-6"><label class="form-label fw-bold">YouTube</label><input type="url" name="youtube" class="form-control mb-2" placeholder="https://youtube.com/..." value="<?= h($settings['youtube']??'') ?>"></div>
+      <div class="col-md-6"><label class="form-label fw-bold">Facebook</label><input type="url" name="facebook" class="form-control mb-2" placeholder="https://facebook.com/..." value="<?= h(($settings['facebook']??'') ?: ($headerSettings['facebook']??'')) ?>"></div>
+      <div class="col-md-6"><label class="form-label fw-bold">Instagram</label><input type="url" name="instagram" class="form-control mb-2" placeholder="https://instagram.com/..." value="<?= h(($settings['instagram']??'') ?: ($headerSettings['instagram']??'')) ?>"></div>
+      <div class="col-md-6"><label class="form-label fw-bold">TikTok</label><input type="url" name="tiktok" class="form-control mb-2" placeholder="https://tiktok.com/@..." value="<?= h(($settings['tiktok']??'') ?: ($headerSettings['tiktok']??'')) ?>"></div>
+      <div class="col-md-6"><label class="form-label fw-bold">YouTube</label><input type="url" name="youtube" class="form-control mb-2" placeholder="https://youtube.com/..." value="<?= h(($settings['youtube']??'') ?: ($headerSettings['youtube']??'')) ?>"></div>
     </div>
     <h6 class="fw-black mb-3" style="color:var(--navy)">🔐 Admin jelszó csere</h6>
     <div class="alert alert-secondary rounded-3 small">

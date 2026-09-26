@@ -1,6 +1,19 @@
 # szakmester.hu — lezárás előtti állapotfelmérés
 
-Állapot: 2026. szeptember 26. Ez **ellenőrzés és javítási terv**, nem kész kiadás vagy engedély a szüneteltetett funkciók élesítésére.
+Állapot: 2026. szeptember 26. Ez **ellenőrzés és javítási terv**, nem kész kiadás vagy engedély a szüneteltetett funkciók élesítésére. A modulleltár az első felmérés pillanatképét is tartalmazza.
+
+Az első, célzott biztonsági javítás Loopián ellenőrizve: a nyilvános levélteszt 404-et ad és nem küld levelet; a városparaméter HTML-metaadatban kódolt, a tömbként küldött paraméter nem okoz hibát. Csak a két érintett PHP-fájl változott; az admin és a 149 kategória/üres nyilvános hirdetéslisták változatlanok. A többi biztonsági akadály **még nyitott**.
+
+## Elfogadott cél: fokozatosan induló, végül teljes portál
+
+A tulajdonos mindhárom funkciót fontosnak tartja: kereshető ötletek és trükkök; munkalehetőségek keresése; hétköznapi feladatok feladása és vállalása. Példák: kertésznek fűnyírásra megbízás, autószerelőhöz olajcserére jelentkezés. Ezek valós feladatok és valódi jelentkezések legyenek, ne bemutató profilok vagy szimulált számlálók.
+
+**Javasolt sorrend:**
+1. Biztonságos alap és hasznos tájékoztató: működő tippek, kategóriaoldalak, kereshető információ; a jelenlegi 149 kategória változatlan, módosításuk csak külön dokumentált jóváhagyással. A biztonsági és kiadási akadályok javítása.
+2. Munkák: megbízói feladatfeladás és munkakeresők jelentkezése valós mentéssel, admin-jóváhagyással, területi kereséssel, visszajelzéssel. A fűnyírás és olajcsere példák a meglévő szakmákhoz kapcsolhatók; új kategóriát nem veszünk fel egyeztetés nélkül.
+3. Szakemberprofilok és szolgáltatásra jelentkezés: jóváhagyott nyilvános adatok, pontos elérhetőség, hiteles visszajelzés, jogosultságok és adatvédelem. Az országhatárokon átnyúló profilrendszert csak a piacok közti jóváhagyási szabályok szerint kapcsoljuk hozzá.
+
+Egy szakasz csak akkor számít késznek, ha az éles Loopián működik és a mentett állapot újratöltés után, másik böngészőből is helyes. A piactér szüneteltetését nem oldjuk fel félkész funkcióra.
 
 ## Mit ellenőriztem
 
@@ -30,7 +43,7 @@ A fájl jelenléte **nem bizonyítja**, hogy egy modul működik vagy a felület
 
 ## Javítási sorrend
 
-1. **Biztonság és személyes adatok.** A jelenlegi admin-hitelesítő adatok kódban szerepelnek; a beküldési kód egyes értesítésekhez hitelesítési adatot csatol, és a regisztrációs adatok kezelése nem megfelelő egy aktív regisztrációs kiadáshoz. Az adminnál hiányzik a megfelelő CSRF-védelem; a dinamikus SEO-paraméterek kimeneti szűrése is ellenőrzendő. A publikus levéltesztet zárjuk le. Titkokat és személyes adatokat nem írunk a jelentésbe.
+1. **Biztonság és személyes adatok.** A jelenlegi admin-hitelesítő adatok kódban szerepelnek; a beküldési kód egyes értesítésekhez hitelesítési adatot csatol, és a regisztrációs adatok kezelése nem megfelelő egy aktív regisztrációs kiadáshoz. Az adminnál hiányzik a megfelelő CSRF-védelem. A dinamikus SEO-paraméterek kimeneti szűrését javítani és a publikus levéltesztet lezárni kell. Titkokat és személyes adatokat nem írunk a jelentésbe.
 2. **Kiadási cél tisztázása.** A jelenlegi információs, szüneteltetett állapot lehet kész tájékoztató oldal, de **nem** kész működő szakember-piactér. El kell dönteni, melyiket jelenti a végleges kiadás; szüneteltetést nem kapcsolunk ki pusztán azért, hogy a menüpontok működőnek látszanak.
 3. **Loopia kiadási folyamat.** Csak a statikus csomag belépőjét, verziózott assetjeit és szándékosan megváltoztatott PHP-kódját töltsük fel. Az adminból jóváhagyott adat, kategória és tartalom az éles szerveren a forrás; teljes rekurzív feltöltés tilos. A jelenlegi FTP-script titkosítatlan átvitelt használ, ezt is rendezni kell.
 4. **Modulonkénti működéspróba.** Publikus útvonalak, űrlapok, jogosultság, e-mail és az admin általi mentés/újraolvasás. Az éles rendszerben adatírás előtt mentés, tesztadat és jóváhagyott eljárás kell.
@@ -38,4 +51,4 @@ A fájl jelenléte **nem bizonyítja**, hogy egy modul működik vagy a felület
 
 ## Verziókapu
 
-Javasolt név csak az ellenőrzött kiadáshoz: **Szakmester 1.0**. Ha az induló kiadás továbbra is csak tájékoztató, a névhez tegyünk pontos jelölést, például **Szakmester 1.0 – Kategóriatár**; az aktív piactér külön kiadás legyen. Végleges név és verzió csak a fenti döntés és az éles ellenőrzések után.
+Javasolt név csak az ellenőrzött teljes piactérhez: **Szakmester 1.0 – Mindennapi segítség**. Az addigi információs szakasz ne viselje a „kész piactér” nevet. A végleges név és verzió csak az éles működési ellenőrzések után rögzül.
