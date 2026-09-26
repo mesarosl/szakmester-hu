@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, type Dispatch, type SetStateAction } from "react";
 import { Link, useLocation } from "wouter";
 import { useSeo } from "@/hooks/useSeo";
 import { User, Building2, Phone, Mail, MapPin, Lock, ChevronRight, Check, CreditCard, FileText, ChevronDown, Star, Eye, Clock } from "lucide-react";
@@ -22,7 +22,9 @@ interface Step1Data {
 }
 
 interface Step2Data {
-  displayName: string; categorySlug: string; description: string;
+  displayName: string; categorySlug: string; categorySlugs: string[];
+  subcategories: Array<{ parentSlug: string; slug: string }>;
+  description: string;
   whatsapp: string; viber: string; website: string;
   facebook: string; instagram: string; tiktok: string; youtube: string;
   workingHoursWeekday: string; workingHoursWeekend: string;
@@ -259,7 +261,7 @@ export function MesterRegisztracio() {
   });
 
   const [s2, setS2] = useState<Step2Data>({
-    displayName: "", categorySlug: "",
+    displayName: "", categorySlug: "", categorySlugs: [], subcategories: [],
     description: "",
     whatsapp: "", viber: "",
     website: "", facebook: "", instagram: "", tiktok: "", youtube: "",
@@ -286,7 +288,9 @@ export function MesterRegisztracio() {
     if (categoriesLoading) return "A szakmakategóriák betöltése folyamatban van. Próbáld újra később.";
     if (categoriesError) return `A szakmakategóriák nem tölthetők be: ${categoriesError}`;
     if (!categories.length) return "Jelenleg nem érhetők el szakmakategóriák.";
-    if (!s2.categorySlug || !categories.some((category) => category.id === s2.categorySlug)) return "Válassz egy elérhető szakmát";
+    const categorySlugs = [...new Set(s2.categorySlugs)];
+    if (!categorySlugs.length || categorySlugs.length > 20 || categorySlugs.some((slug) => !categories.some((category) => category.id === slug))) return "Válassz legalább egy elérhető szakmát (legfeljebb 20-at)";
+    if (s2.subcategories.length > 50 || s2.subcategories.some((child) => !categorySlugs.includes(child.parentSlug))) return "Ellenőrizd a kiválasztott szakmákat és alkategóriákat";
     if (!s2.tiktok && !s2.instagram && !s2.facebook && !s2.youtube) return "Legalább egy közösségi média profil kötelező (TikTok / Instagram / Facebook / YouTube)";
     return null;
   }
@@ -312,7 +316,13 @@ export function MesterRegisztracio() {
       const res = await fetch("/php/submit.php?type=register-master", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...s1, ...s2 }),
+        body: JSON.stringify({
+          ...s1,
+          ...s2,
+          categorySlug: s2.categorySlugs[0],
+          categorySlugs: [...new Set(s2.categorySlugs)],
+          subcategories: s2.subcategories.filter((child) => s2.categorySlugs.includes(child.parentSlug)),
+        }),
       });
       if (!res.ok) {
         const data = await res.json().catch(() => ({})) as { error?: string };
@@ -332,7 +342,7 @@ export function MesterRegisztracio() {
   /* ── SUCCESS ── */
   if (success) {
     const displayName = s2.displayName || `${s1.firstName} ${s1.lastName}`;
-    const categoryLabel = categories.find((category) => category.id === s2.categorySlug)?.label ?? s2.categorySlug;
+    const categoryLabel = categories.find((category) => category.id === s2.categorySlugs[0])?.label ?? s2.categorySlugs[0];
 
     return (
       <div className="min-h-screen bg-[#0f1f4a] flex items-center justify-center px-4 py-16">
@@ -559,12 +569,85 @@ function Step2Form({
   categoriesError,
 }: {
   data: Step2Data;
-  onChange: (d: Step2Data) => void;
+  onChange: Dispatch<SetStateAction<Step2Data>>;
   groups: ReturnType<typeof useCategoryGroups>["groups"];
   categoriesLoading: boolean;
   categoriesError: string | null;
 }) {
+  const selectedParentKey = data.categorySlugs.join("|");
+  const [childrenByParent, setChildrenByParent] = useState<Record<string, Array<{ slug: string; name: string; parentSlug: string }>>>({});
+  const [loadingParents, setLoadingParents] = useState<string[]>([]);
+  const [childErrors, setChildErrors] = useState<Record<string, string>>({});
+  const [retry, setRetry] = useState(0);
+
+  useEffect(() => {
+    const parentSlugs = selectedParentKey ? selectedParentKey.split("|") : [];
+    const controller = new AbortController();
+    setChildrenByParent({});
+    setChildErrors({});
+    setLoadingParents(parentSlugs);
+    if (!parentSlugs.length) return () => controller.abort();
+
+    const endpoint = `${import.meta.env.BASE_URL}php/subcategories.php`;
+    void Promise.all(parentSlugs.map(async (parentSlug) => {
+      try {
+        const response = await fetch(`${endpoint}?parent=${encodeURIComponent(parentSlug)}`, {
+          cache: "no-store",
+          signal: controller.signal,
+        });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const items = await response.json() as Array<{ slug: string; name: string; parentSlug: string }>;
+        if (!Array.isArray(items) || items.some((item) => item.parentSlug !== parentSlug || typeof item.slug !== "string" || typeof item.name !== "string")) {
+          throw new Error("Érvénytelen alkategória-adatok");
+        }
+        setChildrenByParent((current) => ({ ...current, [parentSlug]: items }));
+        onChange((current) => {
+          const validSlugs = new Set(items.map((item) => item.slug));
+          return {
+            ...current,
+            subcategories: current.subcategories.filter((child) => child.parentSlug !== parentSlug || validSlugs.has(child.slug)),
+          };
+        });
+      } catch (requestError) {
+        if (requestError instanceof Error && requestError.name === "AbortError") return;
+        setChildErrors((current) => ({ ...current, [parentSlug]: requestError instanceof Error ? requestError.message : "Ismeretlen hiba" }));
+        onChange((current) => ({
+          ...current,
+          subcategories: current.subcategories.filter((child) => child.parentSlug !== parentSlug),
+        }));
+      } finally {
+        if (!controller.signal.aborted) setLoadingParents((current) => current.filter((slug) => slug !== parentSlug));
+      }
+    }));
+    return () => controller.abort();
+  }, [selectedParentKey, retry, onChange]);
+
   function set(k: keyof Step2Data, v: string) { onChange({ ...data, [k]: v }); }
+  function toggleParent(parentSlug: string) {
+    const selected = data.categorySlugs.includes(parentSlug);
+    if (!selected && data.categorySlugs.length >= 20) return;
+    onChange((current) => {
+      const categorySlugs = selected
+        ? current.categorySlugs.filter((slug) => slug !== parentSlug)
+        : [...current.categorySlugs, parentSlug];
+      return {
+        ...current,
+        categorySlugs,
+        categorySlug: categorySlugs[0] ?? "",
+        subcategories: selected ? current.subcategories.filter((child) => child.parentSlug !== parentSlug) : current.subcategories,
+      };
+    });
+  }
+  function toggleChild(parentSlug: string, slug: string) {
+    const selected = data.subcategories.some((child) => child.parentSlug === parentSlug && child.slug === slug);
+    if (!selected && data.subcategories.length >= 50) return;
+    onChange((current) => ({
+      ...current,
+      subcategories: selected
+        ? current.subcategories.filter((child) => child.parentSlug !== parentSlug || child.slug !== slug)
+        : [...current.subcategories, { parentSlug, slug }],
+    }));
+  }
 
   return (
     <div className="space-y-5">
@@ -578,29 +661,71 @@ function Step2Form({
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <Field label="Megjelenítési név (ha eltér a cégnévtől)"><TextInput value={data.displayName} onChange={(v) => set("displayName", v)} placeholder="Kovács Gábor Villanyszerelő" /></Field>
-        <div>
-          <Field label="Szakma / Kategória *">
-            <select
-              value={data.categorySlug}
-              onChange={(e) => set("categorySlug", e.target.value)}
-              disabled={categoriesLoading || !!categoriesError || groups.length === 0}
-              className="w-full rounded-xl border-2 border-gray-200 focus:border-[#f97316] px-4 py-3 text-sm outline-none transition-colors disabled:bg-gray-100 disabled:text-gray-500"
-            >
-              <option value="">Válassz kategóriát...</option>
+        <div className="sm:col-span-2">
+          <Field label="Szakmák / kategóriák *">
+            <p className="text-xs text-gray-500 mb-2">Jelöld be azokat a fő kategóriákat, amelyekben dolgozol. A fő kategória önmagában nem jelenti az összes alkategória kiválasztását.</p>
+            <div className="space-y-3">
               {groups.map((group) => (
-                <optgroup key={group.id} label={`${group.emoji} ${group.label}`}>
-                  {group.items.map((item) => (
-                    <option key={item.id} value={item.id}>
-                      {item.emoji} {item.label}
-                    </option>
-                  ))}
-                </optgroup>
+                <fieldset key={group.id} className="rounded-xl border border-gray-200 p-3">
+                  <legend className="px-1 text-sm font-bold text-gray-700">{group.emoji} {group.label}</legend>
+                  <div className="flex flex-wrap gap-2">
+                    {group.items.map((item) => {
+                      const checked = data.categorySlugs.includes(item.id);
+                      const disabled = categoriesLoading || !!categoriesError || (!checked && data.categorySlugs.length >= 20);
+                      return (
+                        <label key={item.id} className={`inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-sm ${checked ? "border-orange-300 bg-orange-50 text-orange-800" : "border-gray-200 bg-white text-gray-700"} ${disabled ? "opacity-50" : "cursor-pointer"}`}>
+                          <input type="checkbox" data-testid={`input-parent-category-${item.id}`} checked={checked} disabled={disabled} onChange={() => toggleParent(item.id)} />
+                          {item.emoji} {item.label}
+                        </label>
+                      );
+                    })}
+                  </div>
+                </fieldset>
               ))}
-            </select>
+            </div>
           </Field>
           {categoriesLoading && <p role="status" className="mt-1 text-xs text-gray-500">Szakmakategóriák betöltése...</p>}
           {categoriesError && <p role="alert" className="mt-1 text-xs text-red-600">Nem sikerült betölteni a szakmakategóriákat: {categoriesError}</p>}
           {!categoriesLoading && !categoriesError && groups.length === 0 && <p role="status" className="mt-1 text-xs text-gray-500">Jelenleg nincs elérhető szakmakategória.</p>}
+          {data.categorySlugs.length > 0 && (
+            <div className="mt-4 rounded-xl border border-blue-100 bg-blue-50 p-4">
+              <p className="text-sm font-bold text-[#0f1f4a] mb-1">Milyen konkrét munkákat vállalsz?</p>
+              <p className="text-xs text-gray-600 mb-3">Csak az alább külön bejelölt alkategóriák jelennek meg szakmai specialitásként. A fő kategória kiválasztása nem jelöli be automatikusan ezeket.</p>
+              {data.categorySlugs.map((parentSlug) => {
+                const parent = groups.flatMap((group) => group.items).find((category) => category.id === parentSlug);
+                const children = childrenByParent[parentSlug] ?? [];
+                return (
+                  <div key={parentSlug} className="mb-3 last:mb-0">
+                    <p className="text-xs font-bold text-gray-700 mb-2">{parent?.label ?? parentSlug}</p>
+                    {loadingParents.includes(parentSlug) ? (
+                      <p role="status" className="text-xs text-gray-500">Alkategóriák betöltése...</p>
+                    ) : childErrors[parentSlug] ? (
+                      <div role="alert" className="flex items-center gap-2 text-xs text-red-700">
+                        <span>Az alkategóriák betöltése sikertelen: {childErrors[parentSlug]}</span>
+                        <button type="button" data-testid={`button-retry-subcategories-${parentSlug}`} onClick={() => setRetry((value) => value + 1)} className="font-bold underline">Újrapróbálom</button>
+                      </div>
+                    ) : children.length === 0 ? (
+                      <p className="text-xs text-gray-500">Ehhez a kategóriához jelenleg nincs választható alkategória. A fő kategória így is érvényes.</p>
+                    ) : (
+                      <div className="flex flex-wrap gap-2">
+                        {children.map((child) => {
+                          const checked = data.subcategories.some((selected) => selected.parentSlug === parentSlug && selected.slug === child.slug);
+                          const disabled = !checked && data.subcategories.length >= 50;
+                          return (
+                            <label key={child.slug} className={`inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-xs ${checked ? "border-blue-300 bg-white text-[#1e3a8a]" : "border-blue-100 bg-white/70 text-gray-700"} ${disabled ? "opacity-50" : "cursor-pointer"}`}>
+                              <input type="checkbox" data-testid={`input-subcategory-${parentSlug}-${child.slug}`} checked={checked} disabled={disabled} onChange={() => toggleChild(parentSlug, child.slug)} />
+                              {child.name}
+                            </label>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+              <p className="mt-2 text-[11px] text-gray-500">{data.categorySlugs.length}/20 fő kategória · {data.subcategories.length}/50 alkategória kiválasztva</p>
+            </div>
+          )}
           <div className="mt-2 p-3 bg-orange-50 border border-orange-100 rounded-xl">
             <p className="text-xs text-orange-700 font-semibold mb-1.5">🔍 Nem találod a szakmádat? Javasold nekünk!</p>
             <input

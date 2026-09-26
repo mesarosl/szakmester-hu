@@ -1,10 +1,13 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { matchesMasterSearch } from "./masterSearch";
 
 /* ── Types ─────────────────────────────────────────────── */
 export interface Master {
   id: number;
   name: string;
   category: string;
+  categorySlugs?: string[];
+  subcategories?: Array<{ parentSlug: string; slug: string; name: string; keywords?: string }>;
   city: string;
   county: string;
   zip_code: string | null;
@@ -94,15 +97,14 @@ export function useListMasters(params?: {
     queryFn: async () => {
       const all = await fetchMasters();
       return all.filter((m) => {
-        if (
-          search &&
-          !m.name.toLowerCase().includes(search.toLowerCase()) &&
-          !m.category.toLowerCase().includes(search.toLowerCase()) &&
-          !m.city.toLowerCase().includes(search.toLowerCase())
-        )
-          return false;
+        const parents = m.categorySlugs?.length ? m.categorySlugs : [m.category];
+        const searchable = [
+          m.name, ...parents, m.city, m.description,
+          ...(m.subcategories ?? []).flatMap((child) => [child.name, child.slug, child.keywords ?? ""]),
+        ];
+        if (search && !matchesMasterSearch(search, searchable)) return false;
         if (city && m.city.toLowerCase() !== city.toLowerCase()) return false;
-        if (category && m.category !== category) return false;
+        if (category && !parents.includes(category)) return false;
         return true;
       });
     },
@@ -121,9 +123,13 @@ export function useListTopMasters() {
   });
 }
 
+export function getGetMasterQueryKey(id: number) {
+  return ["master", id] as const;
+}
+
 export function useGetMaster(id: number) {
   return useQuery({
-    queryKey: ["master", id],
+    queryKey: getGetMasterQueryKey(id),
     queryFn: async () => {
       const all = await fetchMasters();
       return all.find((m) => m.id === id) ?? null;

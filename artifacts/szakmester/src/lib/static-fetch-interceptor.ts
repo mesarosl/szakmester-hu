@@ -1,3 +1,4 @@
+import { matchesMasterSearch } from "./masterSearch";
 /**
  * Static Fetch Interceptor — Loopia statikus site számára
  *
@@ -37,16 +38,24 @@ function _json(data: unknown, status = 200): Response {
 
 function _applyMasterFilters(data: JsonRecord[], params: URLSearchParams): JsonRecord[] {
   return data.filter((m) => {
+    const parents = Array.isArray(m.categorySlugs) ? m.categorySlugs.filter((slug): slug is string => typeof slug === "string") : [_str(m.category)];
+    const children = Array.isArray(m.subcategories)
+      ? m.subcategories.filter((child): child is { parentSlug: string; slug: string; name: string; keywords?: string } =>
+        !!child && typeof child === "object" && typeof child.parentSlug === "string" && typeof child.slug === "string" && typeof child.name === "string")
+      : [];
     const search = params.get("search");
     if (search) {
-      const q = search.toLowerCase();
-      if (!_str(m.name).includes(q) && !_str(m.category).includes(q) &&
-          !_str(m.city).includes(q) && !_str(m.description).includes(q)) return false;
+      const searchable = [m.name, m.category, ...parents, m.city, m.description,
+        ...children.flatMap(child => [child.name, child.slug, child.keywords ?? ""])];
+      if (!matchesMasterSearch(search, searchable)) return false;
     }
     const city = params.get("city");
     if (city && _str(m.city) !== city.toLowerCase()) return false;
     const category = params.get("category");
-    if (category && _str(m.category) !== category.toLowerCase()) return false;
+    if (category && !parents.some(slug => _str(slug) === category.toLowerCase())) return false;
+    const subcategory = params.get("subcategory");
+    if (subcategory && !children.some(child =>
+      child.slug === subcategory && (!category || child.parentSlug === category))) return false;
     const county = params.get("county");
     if (county && _str(m.county) !== county.toLowerCase()) return false;
     return true;

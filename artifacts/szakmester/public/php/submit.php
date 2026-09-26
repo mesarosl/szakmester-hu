@@ -118,18 +118,36 @@ if (in_array($type, ['job', 'register-master', 'register-worker'], true)) {
     foreach ($catalogue as $cat) {
         if (!empty($cat['isActive']) && is_string($cat['slug'] ?? null)) $activeSlugs[$cat['slug']] = true;
     }
-    $selected = $type === 'register-worker' ? ($data['categorySlugs'] ?? null)
-        : ($type === 'register-master' ? ($data['categorySlug'] ?? null) : ($data['category'] ?? null));
+    $selected = $type === 'register-worker' ? ($data['categorySlugs'] ?? null) : ($data['category'] ?? null);
     $valid = $type === 'register-worker'
         ? (is_array($selected) && count($selected) > 0
             && count($selected) <= 20
             && count(array_filter($selected, fn($slug) => !is_string($slug) || !isset($activeSlugs[$slug]))) === 0
             && count($selected) === count(array_unique($selected)))
-        : (is_string($selected) && isset($activeSlugs[$selected]));
+        : ($type === 'register-master' || (is_string($selected) && isset($activeSlugs[$selected])));
     if (!$valid) {
         http_response_code(422);
         echo json_encode(['error' => 'Válasszon egy jelenleg aktív kategóriát.'], JSON_UNESCAPED_UNICODE);
         exit;
+    }
+    if ($type === 'register-master') {
+        require_once __DIR__ . '/master-specialties.php';
+        try {
+            $specialties = validatedMasterSpecialties($data);
+            // Keep only validated identifiers in the pending registration. Names are refreshed at approval.
+            $data['categorySlug'] = $specialties['categorySlug'];
+            $data['categorySlugs'] = $specialties['categorySlugs'];
+            $data['subcategories'] = array_map(static fn($child) =>
+                ['parentSlug' => $child['parentSlug'], 'slug' => $child['slug']], $specialties['subcategories']);
+        } catch (DomainException $e) {
+            http_response_code(422);
+            echo json_encode(['error' => $e->getMessage()], JSON_UNESCAPED_UNICODE);
+            exit;
+        } catch (RuntimeException $e) {
+            http_response_code(503);
+            echo json_encode(['error' => $e->getMessage()], JSON_UNESCAPED_UNICODE);
+            exit;
+        }
     }
 }
 
@@ -287,7 +305,9 @@ switch ($type) {
         $body .= "Cím: "       . s($data, 'zipCode') . ' ' . s($data, 'city') . ', ' . s($data, 'county') . nl();
         $body .= nl() . "PROFIL ADATOK:" . nl();
         $body .= "Megjelenő név: " . s($data, 'displayName') . nl();
-        $body .= "Kategória: "     . s($data, 'categorySlug') . nl();
+        $body .= "Kategóriák: " . implode(', ', $data['categorySlugs'] ?? [$data['categorySlug'] ?? '']) . nl();
+        $body .= "Alkategóriák: " . implode(', ', array_map(static fn($child) =>
+            ($child['parentSlug'] ?? '') . ' / ' . ($child['slug'] ?? ''), $data['subcategories'] ?? [])) . nl();
         $body .= "Leírás: "        . s($data, 'description')  . nl();
         $body .= "WhatsApp: "      . s($data, 'whatsapp')     . nl();
         $body .= "Viber: "         . s($data, 'viber')        . nl();

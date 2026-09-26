@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useParams } from "wouter";
-import { useGetMaster, useRecordMasterView } from "@workspace/api-client-react";
+import { getGetMasterQueryKey, useGetMaster, useRecordMasterView } from "@workspace/api-client-react";
 import { MapPin, Phone, Mail, Star, Eye, Calendar, Briefcase, Award } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -8,14 +8,16 @@ import { useSeo } from "@/hooks/useSeo";
 import { getCategoryKeywords, getMasterDescription, getImageAlt } from "@/lib/seoKeywords";
 import { LikeButton } from "@/components/shared/LikeButton";
 import { resolveCategoryLabel, useCategoryGroups } from "@/lib/categories-live";
+import { getMasterSpecialties } from "@/lib/masterSpecialties";
 
 export function MasterProfile() {
   const params = useParams();
   const id = parseInt(params.id || "0", 10);
   const { groups } = useCategoryGroups();
 
-  const { data: master, isLoading } = useGetMaster(id, { query: { enabled: !!id } });
-  const categoryLabel = master ? resolveCategoryLabel(master.category, groups) : "";
+  const { data: master, isLoading } = useGetMaster(id, { query: { enabled: !!id, queryKey: getGetMasterQueryKey(id) } });
+  const specialties = master ? getMasterSpecialties(master, groups) : { parents: [], children: [] };
+  const categoryLabel = master ? specialties.parents[0]?.label ?? resolveCategoryLabel(master.category, groups) : "";
   const recordView = useRecordMasterView();
 
   useEffect(() => {
@@ -101,7 +103,11 @@ export function MasterProfile() {
             </div>
             <div className="p-6 flex flex-col gap-4">
               <div className="flex items-center justify-between">
-                <Badge variant="secondary" className="bg-blue-50 text-primary hover:bg-blue-100">{categoryLabel}</Badge>
+                <div className="flex flex-wrap gap-1">
+                  {specialties.parents.map((parent) => (
+                    <Badge key={parent.slug} variant="secondary" className="bg-blue-50 text-primary hover:bg-blue-100">{parent.label}</Badge>
+                  ))}
+                </div>
                 <div className="flex items-center gap-1 text-amber-500 font-bold">
                   <Star className="w-4 h-4 fill-current" aria-hidden /> 4.9
                 </div>
@@ -140,8 +146,20 @@ export function MasterProfile() {
           <div>
             <h1 className="text-4xl font-extrabold text-primary mb-4">{master.name}</h1>
             <p className="text-lg text-muted-foreground mb-2">
-              {categoryLabel} szakember — {master.city}{master.county ? `, ${master.county} megye` : ""}
+              {specialties.parents.map((parent) => parent.label).join(", ") || categoryLabel} szakember — {master.city}{master.county ? `, ${master.county} megye` : ""}
             </p>
+            {specialties.children.length > 0 && (
+              <section className="mb-5" aria-labelledby="master-specialties-heading">
+                <h2 id="master-specialties-heading" className="text-sm font-bold text-primary mb-2">Vállalt konkrét munkák</h2>
+                <div className="flex flex-wrap gap-2">
+                  {specialties.children.map((child) => (
+                    <span key={`${child.parentSlug}:${child.slug}`} className="rounded-full border border-blue-100 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-800">
+                      {child.name}
+                    </span>
+                  ))}
+                </div>
+              </section>
+            )}
             <div className="flex items-center gap-4 text-sm text-muted-foreground border-b pb-6">
               <div className="flex items-center gap-1">
                 <Eye className="w-4 h-4" aria-hidden />

@@ -181,6 +181,12 @@ function CategorySelector({ groups, loading, error, selectedGroup, selectedCateg
   );
 }
 
+interface PublicSubcategory {
+  slug: string;
+  name: string;
+  parentSlug: string;
+}
+
 /* ── Main page ───────────────────────────────────────── */
 export function Szakmesterek() {
   const listingAds = useListingBanners();
@@ -201,12 +207,19 @@ export function Szakmesterek() {
   const [street, setStreet] = useState("");
   const [selectedGroup, setSelectedGroup] = useState<string | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [selectedSubcategory, setSelectedSubcategory] = useState<string | null>(null);
+  const [urlSubcategory, setUrlSubcategory] = useState<string | null>(null);
+  const [subcategories, setSubcategories] = useState<PublicSubcategory[]>([]);
+  const [subcategoriesLoading, setSubcategoriesLoading] = useState(false);
+  const [subcategoriesError, setSubcategoriesError] = useState<string | null>(null);
+  const [subcategoryRetry, setSubcategoryRetry] = useState(0);
   const [selectedMaster, setSelectedMaster] = useState<Master | null>(null);
 
   useEffect(() => {
     if (categoriesLoading) return;
     const query = new URLSearchParams(window.location.hash.split("?")[1] ?? window.location.search);
     const slug = query.get("category");
+    setUrlSubcategory(query.get("subcategory"));
     const group = categoryGroups.find((g) => g.categories.some((c) => c.slug === slug));
     if (group && slug) {
       setSelectedGroup(group.id);
@@ -214,10 +227,50 @@ export function Szakmesterek() {
     }
   }, [categoriesLoading, liveGroups]);
 
+  useEffect(() => {
+    if (!selectedCategory) {
+      setSubcategories([]);
+      setSubcategoriesLoading(false);
+      setSubcategoriesError(null);
+      setSelectedSubcategory(null);
+      return;
+    }
+    const controller = new AbortController();
+    setSubcategories([]);
+    setSubcategoriesLoading(true);
+    setSubcategoriesError(null);
+    const endpoint = `${import.meta.env.BASE_URL}php/subcategories.php`;
+    fetch(`${endpoint}?parent=${encodeURIComponent(selectedCategory)}`, { cache: "no-store", signal: controller.signal })
+      .then(async (response) => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.json() as Promise<PublicSubcategory[]>;
+      })
+      .then((items) => {
+        if (!Array.isArray(items) || items.some((item) => item.parentSlug !== selectedCategory || typeof item.slug !== "string" || typeof item.name !== "string")) {
+          throw new Error("Érvénytelen alkategória-adatok");
+        }
+        setSubcategories(items);
+        setSelectedSubcategory((current) => {
+          const candidate = current ?? urlSubcategory;
+          return candidate && items.some((item) => item.slug === candidate) ? candidate : null;
+        });
+      })
+      .catch((requestError) => {
+        if (requestError instanceof Error && requestError.name === "AbortError") return;
+        setSubcategoriesError(requestError instanceof Error ? requestError.message : "Ismeretlen hiba");
+        setSelectedSubcategory(null);
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setSubcategoriesLoading(false);
+      });
+    return () => controller.abort();
+  }, [selectedCategory, urlSubcategory, subcategoryRetry]);
+
   /* ── Dinamikus SEO — szűrő alapján ── */
   const activeGroupData = categoryGroups.find((g) => g.id === selectedGroup);
   const activeCategoryData = activeGroupData?.categories.find((c) => c.slug === selectedCategory);
   const activeCategoryLabel = activeCategoryData?.name ?? selectedCategory ?? null;
+  const activeSubcategory = subcategories.find((subcategory) => subcategory.slug === selectedSubcategory);
 
   const seoTitle = activeCategoryLabel
     ? `${activeCategoryLabel} szakember keresés${city ? ` – ${city}` : ""} | SZAKMESTER.HU`
@@ -290,6 +343,10 @@ export function Szakmesterek() {
   });
   const masters = allMasters.filter((master) => {
     const profile = master as Master & { zipCode?: string | null; zip_code?: string | null; publicStreet?: string | null };
+    if (selectedSubcategory) {
+      const children = (master as Master & { subcategories?: PublicSubcategory[] }).subcategories;
+      if (!Array.isArray(children) || !children.some((child) => child.parentSlug === selectedCategory && child.slug === selectedSubcategory)) return false;
+    }
     if (county && master.county.toLocaleLowerCase("hu") !== county.toLocaleLowerCase("hu")) return false;
     if (zipCode && !(profile.zipCode ?? profile.zip_code ?? "").startsWith(zipCode)) return false;
     if (street && !(profile.publicStreet ?? "").toLocaleLowerCase("hu").includes(street.trim().toLocaleLowerCase("hu"))) return false;
@@ -304,9 +361,11 @@ export function Szakmesterek() {
     setStreet("");
     setSelectedGroup(null);
     setSelectedCategory(null);
+    setSelectedSubcategory(null);
+    setUrlSubcategory(null);
   };
 
-  const hasFilter = search || city || county || zipCode || street || selectedGroup || selectedCategory;
+  const hasFilter = search || city || county || zipCode || street || selectedGroup || selectedCategory || selectedSubcategory;
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -379,8 +438,29 @@ export function Szakmesterek() {
               selectedGroup={selectedGroup}
               selectedCategory={selectedCategory}
               onGroupChange={setSelectedGroup}
-              onCategoryChange={setSelectedCategory}
+              onCategoryChange={(category) => { setSelectedCategory(category); setSelectedSubcategory(null); setUrlSubcategory(null); }}
             />
+            {selectedCategory && (
+              <div className="rounded-xl border border-blue-100 bg-blue-50 p-4">
+                <label htmlFor="master-subcategory-filter" className="block text-xs font-bold text-[#0f1f4a] mb-2">Konkrét szakmai specialitás</label>
+                {subcategoriesLoading ? (
+                  <p role="status" className="text-sm text-gray-500">Alkategóriák betöltése...</p>
+                ) : subcategoriesError ? (
+                  <div role="alert" className="text-sm text-red-700">
+                    <p>Az alkategóriák betöltése sikertelen: {subcategoriesError}</p>
+                    <button type="button" data-testid="button-retry-public-subcategories" onClick={() => setSubcategoryRetry((value) => value + 1)} className="mt-1 font-bold underline">Újrapróbálom</button>
+                  </div>
+                ) : subcategories.length === 0 ? (
+                  <p className="text-sm text-gray-500">Ehhez a kategóriához nincs külön alkategória-szűrő.</p>
+                ) : (
+                  <select id="master-subcategory-filter" data-testid="select-master-subcategory" value={selectedSubcategory ?? ""} onChange={(event) => setSelectedSubcategory(event.target.value || null)} className="w-full h-11 rounded-xl border border-blue-200 bg-white px-3 text-sm">
+                    <option value="">Minden szakmai specialitás</option>
+                    {subcategories.map((subcategory) => <option key={subcategory.slug} value={subcategory.slug}>{subcategory.name}</option>)}
+                  </select>
+                )}
+                <p className="mt-2 text-[11px] text-gray-500">A kiválasztott alkategória csak az adott konkrét munkát vállaló mestereket mutatja.</p>
+              </div>
+            )}
 
             {/* Search button */}
             <button
@@ -424,6 +504,11 @@ export function Szakmesterek() {
                   style={{ background: activeGroupData?.color, color: "white" }}
                 >
                   {activeCategoryData.emoji} {activeCategoryData.name}
+                </span>
+              )}
+              {activeSubcategory && (
+                <span className="flex items-center gap-1 text-xs font-bold px-2 py-1 rounded-full bg-blue-100 text-blue-800">
+                  {activeSubcategory.name}
                 </span>
               )}
               <button

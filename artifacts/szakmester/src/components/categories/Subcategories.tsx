@@ -116,6 +116,10 @@ export function SubcategoryDetail() {
         {item.description
           ? <div className="whitespace-pre-line rounded-2xl border border-slate-200 bg-white p-6 leading-relaxed text-slate-700 shadow-sm">{item.description}</div>
           : <p className="text-slate-600">Ehhez az alkategóriához még nincs részletes leírás.</p>}
+        <Link href={`/szakmesterek?category=${encodeURIComponent(slug)}&subcategory=${encodeURIComponent(subslug)}`}
+          className="mt-7 inline-flex rounded-xl bg-[#f97316] px-5 py-3 font-bold text-white hover:bg-[#ea6c0a]">
+          Ezzel foglalkozó szakmesterek keresése
+        </Link>
         <Link href={`/mesterségek/${slug}`} className="mt-7 inline-flex items-center gap-2 font-semibold text-[#1e3a8a] hover:underline">
           <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Vissza: {parent.label}
         </Link>

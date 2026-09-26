@@ -6,6 +6,7 @@ import { SiTiktok } from "react-icons/si";
 import type { Master } from "@workspace/api-client-react";
 import { ShareButtons } from "./ShareButtons";
 import { resolveCategoryLabel, useCategoryGroups } from "@/lib/categories-live";
+import { getMasterSpecialties } from "@/lib/masterSpecialties";
 
 const CATEGORY_STYLES: Record<string, { emoji: string; bg: string; color: string; gradient: string }> = {
   "Villanyszerelő":    { emoji: "⚡", bg: "#fff7ed", color: "#c2410c", gradient: "linear-gradient(135deg,#f97316,#fb923c)" },
@@ -171,7 +172,8 @@ function getPhotos(category: string) {
 /* ─── Full-screen detail overlay ─── */
 export function MasterDetail({ master, onClose }: { master: Master; onClose: () => void }) {
   const { groups } = useCategoryGroups();
-  const categoryLabel = resolveCategoryLabel(master.category, groups);
+  const specialties = getMasterSpecialties(master, groups);
+  const categoryLabel = specialties.parents[0]?.label ?? resolveCategoryLabel(master.category, groups);
   const cat = getCat(categoryLabel);
   const photos = getPhotos(categoryLabel);
 
@@ -216,9 +218,11 @@ export function MasterDetail({ master, onClose }: { master: Master; onClose: () 
                 <span className="text-[#f97316] font-black text-sm uppercase tracking-tight">SZAK</span>
                 <span className="text-white font-black text-[11px] uppercase tracking-tight">MESTER</span>
               </div>
-              <span className="text-[11px] font-black px-3 py-1 rounded-full" style={{ background: cat.bg, color: cat.color }}>
-                {categoryLabel}
-              </span>
+              {specialties.parents.map((parent) => (
+                <span key={parent.slug} className="text-[11px] font-black px-3 py-1 rounded-full" style={{ background: cat.bg, color: cat.color }}>
+                  {parent.label}
+                </span>
+              ))}
               <span className="text-xs text-gray-400 flex items-center gap-1 ml-auto">
                 <Eye className="w-3 h-3" /> {master.views.toLocaleString("hu-HU")}
               </span>
@@ -228,6 +232,16 @@ export function MasterDetail({ master, onClose }: { master: Master; onClose: () 
               <MapPin className="w-4 h-4 text-[#f97316] shrink-0" />
               <span>{master.city}{(master as any).zipCode ? ` (${(master as any).zipCode})` : ""}, {master.county} megye</span>
             </div>
+            {specialties.children.length > 0 && (
+              <div className="mt-3">
+                <p className="text-[10px] font-black uppercase tracking-wider text-gray-400 mb-1.5">Vállalt konkrét munkák</p>
+                <div className="flex flex-wrap gap-1.5">
+                  {specialties.children.map((child) => (
+                    <span key={`${child.parentSlug}:${child.slug}`} className="rounded-full bg-blue-50 px-2.5 py-1 text-[11px] font-semibold text-blue-800">{child.name}</span>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Description */}
@@ -439,7 +453,8 @@ function HighlightBadge({ master }: { master: Master }) {
 export function MasterCard({ master, onClick }: { master: Master; onClick?: () => void }) {
   const [showContact, setShowContact] = useState(false);
   const { groups } = useCategoryGroups();
-  const categoryLabel = resolveCategoryLabel(master.category, groups);
+  const specialties = getMasterSpecialties(master, groups);
+  const categoryLabel = specialties.parents[0]?.label ?? resolveCategoryLabel(master.category, groups);
   const cat = getCat(categoryLabel);
   const grp = GROUP_MAP[categoryLabel];
   const highlightStyle = getHighlightStyle(master);
@@ -485,12 +500,26 @@ export function MasterCard({ master, onClick }: { master: Master; onClick?: () =
               <span className="font-semibold truncate">{master.city}, {master.county}</span>
             </div>
           </div>
-          {/* Category pill with profession emoji */}
-          <span className="flex items-center gap-1 text-[10px] font-black px-2 py-0.5 rounded-full shrink-0 bg-white border border-[#1e3a8a40]" style={{ color: "#1e3a8a" }}>
-            <CategoryIcon label={categoryLabel} size={12} stroke="#1e3a8a" strokeWidth={2} />
-            <span>{categoryLabel}</span>
-          </span>
         </div>
+
+        <div className="flex flex-wrap gap-1.5" aria-label="Szakmai kategóriák">
+          {specialties.parents.map((parent) => (
+            <span key={parent.slug} className="flex items-center gap-1 rounded-full border border-[#1e3a8a40] bg-white px-2 py-0.5 text-[10px] font-black text-[#1e3a8a]">
+              {parent.slug === specialties.parents[0]?.slug && <CategoryIcon label={categoryLabel} size={12} stroke="#1e3a8a" strokeWidth={2} />}
+              {parent.label}
+            </span>
+          ))}
+        </div>
+        {specialties.children.length > 0 && (
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-wide text-gray-400 mb-1">Konkrét vállalt munkák</p>
+            <div className="flex flex-wrap gap-1">
+              {specialties.children.map((child) => (
+                <span key={`${child.parentSlug}:${child.slug}`} className="rounded-full bg-blue-50 px-2 py-0.5 text-[10px] font-semibold text-blue-800">{child.name}</span>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* Description */}
         <p className="text-gray-500 text-xs leading-relaxed line-clamp-3 flex-1">

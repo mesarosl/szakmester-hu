@@ -1546,17 +1546,25 @@ if ($tab === 'pending' && canDo('masters')) {
             }
         }
         unset($p);
-        if ($found && activeCategorySlug((string)($found['categorySlug'] ?? '')) === null) {
-            $msgType = 'error';
-            $msg = 'A mester kategóriája már nem aktív. Válasszon érvényes kategóriát a szerkesztésnél.';
-            $found = null;
+        $specialties = null;
+        if ($found) {
+            require_once __DIR__ . '/../php/master-specialties.php';
+            try {
+                $specialties = validatedMasterSpecialties($found);
+            } catch (DomainException | RuntimeException $e) {
+                $msgType = 'error';
+                $msg = 'A mester szakmáit ellenőrizni kell jóváhagyás előtt: ' . $e->getMessage();
+                $found = null;
+            }
         }
         if ($found) {
             writeJson(PENDING_MESTER_FILE, $pendings);
             $newMaster = [
                 'id'          => 0, // ideiglenes, merge-nél felülíródik
                 'name'        => trim(($found['firstName'] ?? '') . ' ' . ($found['lastName'] ?? '')),
-                'category'    => activeCategorySlug((string)($found['categorySlug'] ?? '')),
+                'category'    => $specialties['categorySlug'],
+                'categorySlugs' => $specialties['categorySlugs'],
+                'subcategories' => $specialties['subcategories'],
                 'city'        => $found['city'] ?? '',
                 'county'      => $found['county'] ?? '',
                 'zipCode'     => $found['zipCode'] ?? null,
@@ -1655,7 +1663,13 @@ if ($tab === 'pending' && canDo('masters')) {
                 $p['city']         = trim($_POST['city']         ?? $p['city']        ?? '');
                 $p['county']       = trim($_POST['county']       ?? $p['county']      ?? '');
                 $p['description']  = trim($_POST['description']  ?? $p['description'] ?? '');
-                $p['categorySlug'] = activeCategorySlug(trim($_POST['categorySlug'] ?? ''));
+                $newPrimary = activeCategorySlug(trim($_POST['categorySlug'] ?? ''));
+                $oldPrimary = $p['categorySlug'] ?? '';
+                $otherParents = array_values(array_filter($p['categorySlugs'] ?? [], fn($slug) => $slug !== $oldPrimary && $slug !== $newPrimary));
+                $p['categorySlug'] = $newPrimary;
+                $p['categorySlugs'] = array_merge([$newPrimary], $otherParents);
+                $p['subcategories'] = array_values(array_filter($p['subcategories'] ?? [], fn($child) =>
+                    is_array($child) && in_array($child['parentSlug'] ?? null, $p['categorySlugs'], true)));
                 $p['whatsapp']     = trim($_POST['whatsapp']     ?? '') ?: null;
                 $p['facebook']     = trim($_POST['facebook']     ?? '') ?: null;
                 $p['instagram']    = trim($_POST['instagram']    ?? '') ?: null;
@@ -2169,6 +2183,13 @@ $editPW = ($action === 'edit-munkas' && $id) ? (current(array_filter($allPending
       <div class="col-md-4"><label class="form-label fw-bold">Város *</label><input name="city" class="form-control" value="<?= h($editPM['city']??'') ?>" required></div>
       <div class="col-md-4"><?php selField($COUNTIES,'county',$editPM['county']??'','Megye *',true); ?></div>
       <div class="col-md-4"><?php selField($CATEGORIES,'categorySlug',$editPM['categorySlug']??'','Kategória *',true); ?></div>
+       <?php if (!empty($editPM['categorySlugs']) || !empty($editPM['subcategories'])): ?>
+       <div class="col-12"><strong>Regisztrációkor választott szakmák:</strong>
+         <?php foreach (($editPM['categorySlugs'] ?? []) as $slug): ?><span class="badge bg-primary me-1"><?= h(categoryLabel($slug)) ?></span><?php endforeach; ?>
+         <?php foreach (($editPM['subcategories'] ?? []) as $child): ?><span class="badge bg-info text-dark me-1"><?= h(($child['parentSlug'] ?? '') . ' / ' . ($child['slug'] ?? '')) ?></span><?php endforeach; ?>
+         <div class="form-text">Az első kategória itt módosítható. A többi kiválasztott szakma és alkategória megmarad; jóváhagyáskor az aktuális aktív listához ellenőrizzük őket.</div>
+       </div>
+       <?php endif; ?>
       <div class="col-12"><label class="form-label fw-bold">Bemutatkozás</label><textarea name="description" class="form-control" rows="3"><?= h($editPM['description']??'') ?></textarea></div>
       <div class="col-md-6"><label class="form-label fw-bold">Facebook URL</label><input name="facebook"  class="form-control" value="<?= h($editPM['facebook'] ??'') ?>"></div>
       <div class="col-md-6"><label class="form-label fw-bold">Instagram URL</label><input name="instagram" class="form-control" value="<?= h($editPM['instagram']??'') ?>"></div>
@@ -2236,7 +2257,12 @@ $editPW = ($action === 'edit-munkas' && $id) ? (current(array_filter($allPending
       <td><a href="mailto:<?= h($pm['email']??'') ?>"><?= h($pm['email']??'-') ?></a></td>
       <td><?= h($pm['phone']??'-') ?><?php if(!empty($pm['whatsapp'])): ?><br><small class="text-success">WA: <?= h($pm['whatsapp']) ?></small><?php endif; ?></td>
       <td>
-        <span class="bc bc-cat"><?= h(categoryLabel($pm['categorySlug']??'-')) ?></span>
+         <?php foreach (($pm['categorySlugs'] ?? [$pm['categorySlug'] ?? '-']) as $slug): ?>
+           <span class="bc bc-cat me-1"><?= h(categoryLabel($slug)) ?></span>
+         <?php endforeach; ?>
+         <?php foreach (($pm['subcategories'] ?? []) as $child): ?>
+           <div class="small text-muted">↳ <?= h(($child['parentSlug'] ?? '') . ' / ' . ($child['slug'] ?? '')) ?></div>
+         <?php endforeach; ?>
         <?php if(!empty($pm['suggestedCategory'])): ?>
         <br><span class="badge bg-warning text-dark mt-1" title="Javasolt kategória">💡 <?= h($pm['suggestedCategory']) ?></span>
         <?php endif; ?>
