@@ -24,7 +24,7 @@ try {
   await client.cd(remoteDir);
   await client.downloadTo(oldEntry, "index.html");
   const oldHtml = fs.readFileSync(oldEntry, "utf8");
-  if (!oldHtml.includes("/assets/index.static-B8toMVU4.js")) {
+  if (!oldHtml.includes("/assets/index.static-CjK5t65G.js")) {
     throw Error("Live entry is not the reviewed previous icon release");
   }
   const catsFile = path.join(temp, "categories.json");
@@ -54,6 +54,11 @@ try {
         const readback = path.join(temp, "read-" + path.basename(bundle));
         await client.downloadTo(readback, bundle);
         if (hash(fs.readFileSync(local)) !== hash(fs.readFileSync(readback))) throw Error("Bundle readback mismatch");
+      }
+      const latestEntry = path.join(temp, "latest-index.html");
+      await client.downloadTo(latestEntry, "index.html");
+      if (hash(fs.readFileSync(latestEntry)) !== hash(fs.readFileSync(oldEntry))) {
+        throw Error("Live entry changed during upload; not replacing it");
       }
       await client.uploadFrom(htmlFile, "index.html");
       changedEntry = true;
