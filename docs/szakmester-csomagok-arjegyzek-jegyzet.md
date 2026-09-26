@@ -38,6 +38,23 @@ A regisztráló négy lehetőség közül választana: három állandó főcsoma
 - **Saját hirdetések** munkatárs vagy alkatrész keresésére: **még egyeztetendő**, nem végleges csomagelem.
 - **Saját webshop az oldalon belül, legfeljebb 55 termékkel**: **előbb egyeztetendő**, nem végleges csomagelem.
 
+## Két tervezett fül az oldalon – új egyeztetési jegyzet
+
+**Még nem létrehozandó funkciók:** külön „Mesterek hirdetései” és „Webshop” fül/menüpont merült fel. Az első pontos tartalma és viszonya a meglévő munkabörzéhez még tisztázandó.
+
+### Webshop-elképzelés
+
+- A regisztrált mesterek vagy cégek a saját termékeiket kínálnák. A cél olyan **speciális, nehezen beszerezhető vagy kedvező áron kínált szakmai termékek** bemutatása, amelyeket a látogató nem feltétlenül kap meg egy átlagos boltban; példák: professzionális polírozáshoz vagy villamossági munkákhoz kapcsolódó termékek.
+- Minden terméknél látszana a **termék neve és kategóriája**, a hirdető/eladó, a **leírás**, a **raktárkészlet darabszáma**, a **régi ár** és az **új ár**.
+- A hirdető **5 termékképet** tölthetne fel; hogy ez pontosan maximum vagy kötelező darabszám, még egyeztetendő.
+- A vevő megadja a **rendelni kívánt darabszámot**; a rendelésről szóló **e-mail közvetlenül az eladóhoz érkezik**.
+- **Csak regisztrált, bejelentkezett felhasználó rendelhet.** A termékeket néző látogatók jogosultságáról még nem született döntés.
+- Online fizetésről, szállításról, rendelés-visszaigazolásról és a webshophoz hozzáférő csomagokról most nem született döntés. A korábbi Maximalista-csomaghoz felvetett **55 termékes limit továbbra is csak egyeztetendő javaslat**.
+
+### Megfontolás – nem elfogadott döntés
+
+Első változatként érdemes lehet a termékeket minden látogatónak megmutatni, de a rendelési igényt csak bejelentkezve engedni. Ha a rendelés közvetlenül e-mailben érkezik az eladóhoz, az eladó visszaigazolásáig célszerű **rendelési igényként** kezelni, nem automatikusan teljesített vásárlásként. Ez különösen fontos a készlet, a szállítás és az ár ellenőrzéséhez. Az online fizetés és a teljes rendeléskezelés későbbi, külön egyeztetést igénylő lépés lehet.
+
 ## Nyitott kérdések a következő beszélgetéshez
 
 - A három állandó csomag ára, időtartama, fizetési és megújítási feltételei; a Szerencse csomag próbaidejének vége után mi történik?
@@ -47,5 +64,9 @@ A regisztráló négy lehetőség közül választana: három állandó főcsoma
 - A Maximalista 12 telephelyes korlátja országonként értendő-e, és hány országban szerepelhet?
 - Honnan és milyen ellenőrzéssel származik a választható Google-pontszám, valamint ki tölti fel a weboldal képernyőképét?
 - A saját hirdetések és az 55 termékes webshop pontos tartalma, működése, moderálása és díjazása külön megbeszélendő.
+- A „Mesterek hirdetései” fülben pontosan ki, mit hirdethet, és ez miben különbözik a munkabörzétől?
+- A termékek megtekintéséhez is szükséges regisztráció, vagy csak rendeléshez? Melyik csomagban hány termék jelenhet meg?
+- Az e-mailben elküldött kérés már kötelező rendelésnek számít, vagy az eladó visszaigazolásával válik azzá? Mi történik elfogyott készletnél vagy egyidejű rendelések esetén?
+- Ki kezeli a termékek jóváhagyását, az árak és készletek helyességét, valamint a szállítás, számlázás, elállás és panaszok szabályait?
 
-**Következő lépés:** további közös egyeztetés és a feltételek jóváhagyása. Addig nincs módosítás az adminban, a regisztrációban, a jogosultságokban vagy az éles oldalon.
+**Következő lépés:** további közös egyeztetés és a feltételek jóváhagyása. Addig nincs módosítás az adminban, a regisztrációban, a jogosultságokban, a navigációban vagy az éles oldalon.
