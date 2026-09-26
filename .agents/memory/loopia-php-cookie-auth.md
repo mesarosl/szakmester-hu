@@ -27,6 +27,6 @@ exit;
 
 Serve the login form on the same hostname that receives its post-login redirect. A host-only cookie created on the bare domain is not sent to `www`, even when both resolve to the same site.
 
-**Why:** An admin POST on the bare domain returned success and a cookie, then redirected to `www`; the browser arrived without that cookie and showed the login form again. Server-side login tests run only on `www` passed, hiding the real user failure.
+**Why:** An admin POST on the bare domain returned success and a cookie, then redirected to `www`; the browser arrived without that cookie and showed the login form again. Server-side login tests run only on `www` passed, hiding the real user failure. The owner confirmed the corrected login worked after canonical-host handling and password rotation.
 
 **How to apply:** Redirect bare-domain admin GET requests to the canonical `www` host before showing the form. Preserve cached-form POSTs with a 307 redirect so the browser submits on the canonical host. Verify a fresh browser journey starting from both hostnames, not only an HTTP login response.
