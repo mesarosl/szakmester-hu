@@ -17,7 +17,7 @@ export function RetiredSzakmestereknek() {
           Az új tartalmakat később a megfelelő kategóriákhoz kapcsoljuk.
         </p>
         <Link
-          href="/mesterségek"
+          href="/szakember-kategoria-mester-kategoriak-mestersegek-leirasai"
           className="mt-8 inline-flex min-h-12 items-center justify-center rounded-xl bg-[#1e3a8a] px-6 py-3 font-bold text-white hover:bg-[#0f1f4a] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-300"
         >
           Kategóriák megtekintése

@@ -8,6 +8,20 @@
 
 $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $uri = rtrim($uri ?: '/', '/') ?: '/';
+$masterBasePath = '/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester';
+$jobBasePath = '/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok';
+if ($uri === '/szakmesterek' || preg_match('#^/szakmesterek/[a-zA-Z0-9-]+$#', $uri)) {
+  $legacyQuery = parse_url($_SERVER['REQUEST_URI'], PHP_URL_QUERY);
+  header('Location: ' . $masterBasePath . substr($uri, strlen('/szakmesterek'))
+    . ($legacyQuery === null ? '' : '?' . str_replace(array("\r", "\n"), '', $legacyQuery)), true, 301);
+  exit;
+}
+if ($uri === '/munkaborze' || preg_match('#^/munkaborze/[a-zA-Z0-9-]+$#', $uri)) {
+  $legacyQuery = parse_url($_SERVER['REQUEST_URI'], PHP_URL_QUERY);
+  header('Location: ' . $jobBasePath . substr($uri, strlen('/munkaborze'))
+    . ($legacyQuery === null ? '' : '?' . str_replace(array("\r", "\n"), '', $legacyQuery)), true, 301);
+  exit;
+}
 if ($uri === '/reklamanyagok') {
   header('Location: /kontakt', true, 301);
   exit;
@@ -62,12 +76,18 @@ $BASE = 'https://www.szakmester.hu';
 
 // A tiszta kategória-URL-ek metaadatai ugyanabból az élő katalógusból és
 // védett admin-leírásból származnak, mint a nyilvános kategória-végpont.
+$categoryBasePath = '/szakember-kategoria-mester-kategoriak-mestersegek-leirasai';
 $categoryPath = rawurldecode($uri);
-$categoryIndex = $categoryPath === '/mesterségek';
+if ($categoryPath === '/mesterségek'
+  || preg_match('#^/mesterségek(?:/[a-z0-9]+(?:-[a-z0-9]+)*){1,2}$#u', $categoryPath)) {
+  header('Location: ' . $categoryBasePath . substr($categoryPath, strlen('/mesterségek')), true, 301);
+  exit;
+}
+$categoryIndex = $categoryPath === $categoryBasePath;
 $categorySlug = null;
 $categoryParent = null;
 $categoryChild = null;
-if (preg_match('#^/mesterségek/([a-z0-9]+(?:-[a-z0-9]+)*)(?:/([a-z0-9]+(?:-[a-z0-9]+)*))?$#u', $categoryPath, $categoryMatch)) {
+if (preg_match('#^' . preg_quote($categoryBasePath, '#') . '/([a-z0-9]+(?:-[a-z0-9]+)*)(?:/([a-z0-9]+(?:-[a-z0-9]+)*))?$#', $categoryPath, $categoryMatch)) {
   $categoryParent = $categoryMatch[1];
   $categoryChild = $categoryMatch[2] ?? null;
   if ($categoryChild === null) $categorySlug = $categoryParent;
@@ -76,6 +96,7 @@ $categoryItems = array();
 $categoryPages = array();
 $categoryItem = null;
 $categoryPage = null;
+$subcategoryItem = null;
 $robots = 'index, follow';
 if ($categoryIndex || $categoryParent !== null) {
   $catalogue = json_decode((string)@file_get_contents(__DIR__ . '/data/categories.json'), true);
@@ -91,7 +112,7 @@ if ($categoryIndex || $categoryParent !== null) {
     if ($categoryParent !== null && !isset($categoryItems[$categoryParent])) {
       foreach ($categoryItems as $currentSlug => $item) {
         if (in_array($categoryParent, is_array($item['aliases'] ?? null) ? $item['aliases'] : [], true)) {
-          header('Location: /mesters%C3%A9gek/' . rawurlencode($currentSlug)
+          header('Location: ' . $categoryBasePath . '/' . rawurlencode($currentSlug)
             . ($categoryChild === null ? '' : '/' . rawurlencode($categoryChild)), true, 301);
           exit;
         }
@@ -120,42 +141,74 @@ if ($categoryIndex || $categoryParent !== null) {
       $robots = 'noindex, follow';
     }
   }
+  if ($categoryChild !== null) {
+    $children = json_decode((string)@file_get_contents(__DIR__ . '/admin-data/subcategories.json'), true);
+    if (is_array($children)) {
+      foreach ($children as $child) {
+        if (is_array($child) && ($child['parentSlug'] ?? '') === $categoryParent
+          && ($child['slug'] ?? '') === $categoryChild && !empty($child['isActive'])) {
+          $subcategoryItem = $child;
+          break;
+        }
+      }
+    }
+    if (!isset($categoryItems[$categoryParent]) || $subcategoryItem === null) {
+      http_response_code(404);
+      $robots = 'noindex, follow';
+    } elseif (trim((string)($subcategoryItem['description'] ?? '')) === ''
+      && trim((string)($subcategoryItem['shortDescription'] ?? '')) === '') {
+      $robots = 'noindex, follow';
+    }
+  }
 }
 
-if ($uri === '/szakmesterek') {
+if ($uri === $masterBasePath) {
   if ($varos && $katNev) {
     $title = $katNev . ' ' . $varos . ' - Megbizhato szakember kereses | SZAKMESTER.HU';
     $desc  = 'Keress ellenorzott ' . $katNev . '-t ' . $varos . ' es kozeleben! Tapasztalt mesterek, ingyenes arajanlat, kozvetlen kapcsolatfelvetel. Szakmester.hu - Magyarorszag #1 szakember-keresoje.';
     $kw    = $katNev . ' ' . $varos . ', megbizhato ' . $katNev . ' ' . $varos . ', olcso ' . $katNev . ' ' . $varos . ', legjobb ' . $katNev . ' ' . $varos . ', szakember ' . $varos . ', mester ' . $varos . ', felujitas ' . $varos;
-    $canon = $BASE . '/szakmesterek?varos=' . rawurlencode($varos) . '&kategoria=' . $katSlug;
+    $canon = $BASE . $masterBasePath . '?varos=' . rawurlencode($varos) . '&kategoria=' . $katSlug;
   } elseif ($varos) {
     $title = 'Szakemberek ' . $varos . ' - Villanyszerelo, Komuves, Festo es 70+ szakma | SZAKMESTER.HU';
     $desc  = 'Megbizhato mesteremberek ' . $varos . ' es kozeleben: villanyszerelo, vizszerelo, komuves, festo, burkolo, gazszerelo es 70+ mas szakma. Ingyenes kapcsolatfelvetel. Szakmester.hu.';
     $kw    = 'szakember ' . $varos . ', mester ' . $varos . ', villanyszerelo ' . $varos . ', vizszerelo ' . $varos . ', komuves ' . $varos . ', festo ' . $varos . ', burkolo ' . $varos . ', szaki ' . $varos . ', felujitas ' . $varos;
-    $canon = $BASE . '/szakmesterek?varos=' . rawurlencode($varos);
+    $canon = $BASE . $masterBasePath . '?varos=' . rawurlencode($varos);
   } elseif ($katNev) {
     $title = $katNev . ' kereses - Ellenorzott ' . $katNev . 'ok Magyarorszagon | SZAKMESTER.HU';
     $desc  = 'Talaldd meg a legjobb ' . $katNev . '-t Magyarorszag barmelyik varosaban! Ellenorzott, tapasztalt mesterek, ingyenes arajanlat. Szakmester.hu.';
     $kw    = $katNev . ', megbizhato ' . $katNev . ', olcso ' . $katNev . ', legjobb ' . $katNev . ', ' . $katNev . ' Budapest, ' . $katNev . ' Debrecen, ' . $katNev . ' Pecs';
-    $canon = $BASE . '/szakmesterek?kategoria=' . $katSlug;
+    $canon = $BASE . $masterBasePath . '?kategoria=' . $katSlug;
   } else {
     $title = 'Szakember kereses - Villanyszerelo, Komuves, Festo es 70+ szakma | SZAKMESTER.HU';
     $desc  = 'Magyarorszag legnagyobb szakember-keresoje. Villanyszerelo, vizszerelo, komuves, festo, burkolo, gazszerelo - 70+ szakma, 1400+ helyszin. Ellenorzott mesterek, ingyenes ajanlatkeresz.';
     $kw    = 'szakember kereso, mesterember kereso, villanyszerelo, vizszerelo, komuves, festo, burkolo, gazszerelo, acs, tetofedo, klimaszerelo, asztalos, kertesz, autoszerelo, megbizhato mester, jo szaki, joszaki';
-    $canon = $BASE . '/szakmesterek';
+    $canon = $BASE . $masterBasePath;
   }
-} elseif ($uri === '/munkaborze') {
+} elseif (preg_match('#^' . preg_quote($masterBasePath, '#') . '/[a-zA-Z0-9-]+$#', $uri)) {
+  // A nyilvános profilok szünetelnek; ne indexeljünk személyes adat nélküli héjoldalt.
+  $title = 'Szakmesterprofil – jelenleg nem elérhető | SZAKMESTER.HU';
+  $desc = 'A szakmesterprofilok nyilvános megjelenítése jelenleg szünetel.';
+  $kw = 'szakmesterprofil';
+  $canon = $BASE . $uri;
+  $robots = 'noindex, follow';
+} elseif ($uri === $jobBasePath) {
   if ($varos) {
     $title = 'Munkaborze ' . $varos . ' - Szakmai hirdetesek | SZAKMESTER.HU';
     $desc  = $varos . ' es kozeleben feladott munkahirdetek - komuves, festo, villanyszerelo es mas szakmak. Adj fel ingyen hirdetest. Szakmester.hu';
     $kw    = 'munkaborze ' . $varos . ', munka ' . $varos . ', szakmai munka ' . $varos . ', felujitasi munka ' . $varos;
-    $canon = $BASE . '/munkaborze?varos=' . rawurlencode($varos);
+    $canon = $BASE . $jobBasePath . '?varos=' . rawurlencode($varos);
   } else {
     $title = 'Munkaborze - Szakmai munkahirdetek Magyarorszagon | SZAKMESTER.HU';
     $desc  = 'Bongeszd Magyarorszag szakmai munkahirdetekeit! Komuves, festo, villanyszerelo es mas szakmak munkai. Adj fel ingyen hirdetest. Szakmester.hu';
     $kw    = 'munkaborze, szakmai munka, mester munka, villanyszerelo munka, komuves munka, festo munka, ingyenes munkahirdetes';
-    $canon = $BASE . '/munkaborze';
+    $canon = $BASE . $jobBasePath;
   }
+} elseif (preg_match('#^' . preg_quote($jobBasePath, '#') . '/[a-zA-Z0-9-]+$#', $uri)) {
+  $title = 'Munkahirdetés – jelenleg nem elérhető | SZAKMESTER.HU';
+  $desc = 'A munkahirdetések nyilvános megjelenítése jelenleg szünetel.';
+  $kw = 'munkahirdetés';
+  $canon = $BASE . $uri;
+  $robots = 'noindex, follow';
 } elseif ($uri === '/munkat-keresok') {
   $title = 'Munkat keresok - Szakemberek oneletrajzai | SZAKMESTER.HU';
   $desc  = 'Bongeszd Magyarorszag szakmai munkakeresiket! Villanyszerelok, komuvesek, festok es mas mesterek, akik munkat keresnek. Szakmester.hu';
@@ -185,14 +238,21 @@ if ($uri === '/szakmesterek') {
   $title = 'Mesterségek leírása – szakmakategóriák | SZAKMESTER.HU';
   $desc = 'Ismerje meg a szakmakategóriákat és a mesterségek leírását. Válasszon kategóriát a részletes tudnivalókhoz.';
   $kw = 'mesterségek, szakmák leírása, szakmakategóriák';
-  $canon = $BASE . '/mesters%C3%A9gek';
+  $canon = $BASE . $categoryBasePath;
 } elseif ($categorySlug !== null) {
   $name = $categoryItem['name'] ?? 'Ismeretlen kategória';
   $title = trim((string)($categoryPage['metaTitle'] ?? '')) ?: $name . ' – szakma leírása | SZAKMESTER.HU';
   $desc = trim((string)($categoryPage['metaDescription'] ?? ''))
     ?: (trim((string)($categoryPage['shortDescription'] ?? '')) ?: $name . ' kategória a Szakmester.hu-n.');
   $kw = trim((string)($categoryPage['keywords'] ?? '')) ?: $name;
-  $canon = $BASE . '/mesters%C3%A9gek/' . rawurlencode($categorySlug);
+  $canon = $BASE . $categoryBasePath . '/' . rawurlencode($categorySlug);
+} elseif ($categoryChild !== null) {
+  $name = $subcategoryItem['name'] ?? 'Ismeretlen alkategória';
+  $title = trim((string)($subcategoryItem['metaTitle'] ?? '')) ?: $name . ' – alkategória | SZAKMESTER.HU';
+  $desc = trim((string)($subcategoryItem['metaDescription'] ?? ''))
+    ?: (trim((string)($subcategoryItem['shortDescription'] ?? '')) ?: $name . ' alkategória a Szakmester.hu-n.');
+  $kw = trim((string)($subcategoryItem['keywords'] ?? '')) ?: $name;
+  $canon = $BASE . $categoryBasePath . '/' . rawurlencode($categoryParent) . '/' . rawurlencode($categoryChild);
 } else {
   $title = 'SZAKMESTER.HU - Jo mesterek, top szakemberek Magyarorszagon';
   $desc  = 'Szakmester.hu - Magyarorszag #1 mesterember-keresoje. Jo mesterek, ugyes szakik, olcso mesteremberek - 70+ szakma, ingyenes kereses. Villanyszerelo, vizszerelo, komuves, festo es mas szakemberek.';
@@ -245,21 +305,21 @@ $ns = '<noscript><div style="font-family:Arial,sans-serif;max-width:1100px;margi
   . '<li><a href="/szakmesterek?varos=Nyiregyhaza">Szakember Nyiregyhaza</a></li>'
   . '<li><a href="/szakmesterek?varos=Kecskemet">Szakember Kecskemet</a></li>'
   . '</ul>'
-  . '<p><a href="/">Fooldal</a> | <a href="/szakmesterek">Osszes szakember</a> | <a href="/munkaborze">Munkaborze</a></p>'
+  . '<p><a href="/">Fooldal</a> | <a href="' . $masterBasePath . '">Osszes szakember</a> | <a href="' . $jobBasePath . '">Munkaborze</a></p>'
   . '<p>Telefon: <a href="tel:+36306547123">+36 30 654 7123</a> | Email: <a href="mailto:info@szakmester.hu">info@szakmester.hu</a></p>'
   . '</div></noscript>';
 
 // Public listings are paused; do not expose historical listing claims to no-JS visitors.
 $ns = '<noscript><p>A nyilvános hirdetések és regisztrációk átmenetileg szünetelnek. '
-    . '<a href="/mesterségek">Kategóriák</a></p></noscript>';
-if ($categoryIndex || $categorySlug !== null) {
+    . '<a href="' . $categoryBasePath . '">Kategóriák</a></p></noscript>';
+if ($categoryIndex || $categorySlug !== null || $categoryChild !== null) {
   $escapeContent = static function ($value) {
     return htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
   };
   if ($categoryIndex) {
     $ns = '<noscript><main><h1>Mesterségek leírása</h1><ul>';
     foreach ($categoryItems as $slug => $item) {
-      $ns .= '<li><a href="/mesters%C3%A9gek/' . rawurlencode($slug) . '">'
+      $ns .= '<li><a href="' . $categoryBasePath . '/' . rawurlencode($slug) . '">'
         . $escapeContent($item['name']) . '</a>';
       if (!empty($categoryPages[$slug]['shortDescription'])) {
         $ns .= ' – ' . $escapeContent($categoryPages[$slug]['shortDescription']);
@@ -267,7 +327,7 @@ if ($categoryIndex || $categorySlug !== null) {
       $ns .= '</li>';
     }
     $ns .= '</ul></main></noscript>';
-  } else {
+  } elseif ($categorySlug !== null) {
     $ns = '<noscript><main><h1>' . $escapeContent($categoryItem['name'] ?? 'A kategória nem található')
       . '</h1>';
     if ($categoryPage && !empty($categoryPage['description'])) {
@@ -275,7 +335,16 @@ if ($categoryIndex || $categorySlug !== null) {
     } elseif ($categoryPage && !empty($categoryPage['shortDescription'])) {
       $ns .= '<p>' . $escapeContent($categoryPage['shortDescription']) . '</p>';
     }
-    $ns .= '<p><a href="/mesters%C3%A9gek">Összes mesterség</a></p></main></noscript>';
+    $ns .= '<p><a href="' . $categoryBasePath . '">Összes mesterség</a></p></main></noscript>';
+  } else {
+    $ns = '<noscript><main><h1>' . $escapeContent($subcategoryItem['name'] ?? 'Az alkategória nem található') . '</h1>';
+    if (!empty($subcategoryItem['description'])) {
+      $ns .= '<p>' . nl2br($escapeContent($subcategoryItem['description'])) . '</p>';
+    } elseif (!empty($subcategoryItem['shortDescription'])) {
+      $ns .= '<p>' . $escapeContent($subcategoryItem['shortDescription']) . '</p>';
+    }
+    $ns .= '<p><a href="' . $categoryBasePath . '/' . rawurlencode($categoryParent)
+      . '">Vissza a kategóriához</a></p></main></noscript>';
   }
 }
 

@@ -223,8 +223,8 @@ export function HowItWorks({ paused = false }: { paused?: boolean }) {
       <div style={{ background: "linear-gradient(160deg,#0d1b3e 0%,#0f1f4a 100%)" }} className="py-8">
         <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-4">
           {[
-            { icon: "🏠", text: "Van egy elvégzendő feladat a házon?", sub: paused ? "Ismerje meg az elérhető szakmákat" : "Keressen egy jó szakembert!", cta: paused ? "Szakmák" : "Szakembert keresek", href: paused ? "/mesterségek" : "/szakmesterek", accent: "#f97316" },
-            { icon: "🚗", text: "Nekiütközött a szomszéd kerítésének?", sub: paused ? "Tekintse meg a szakmakategóriákat" : "Keressen azonnal kettőt!", cta: paused ? "Kategóriák" : "Hirdetést feladok", href: paused ? "/mesterségek" : "/munkaborze", accent: "#fbbf24" },
+            { icon: "🏠", text: "Van egy elvégzendő feladat a házon?", sub: paused ? "Ismerje meg az elérhető szakmákat" : "Keressen egy jó szakembert!", cta: paused ? "Szakmák" : "Szakembert keresek", href: paused ? "/szakember-kategoria-mester-kategoriak-mestersegek-leirasai" : "/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester", accent: "#f97316" },
+            { icon: "🚗", text: "Nekiütközött a szomszéd kerítésének?", sub: paused ? "Tekintse meg a szakmakategóriákat" : "Keressen azonnal kettőt!", cta: paused ? "Kategóriák" : "Hirdetést feladok", href: paused ? "/szakember-kategoria-mester-kategoriak-mestersegek-leirasai" : "/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok", accent: "#fbbf24" },
           ].map((item) => (
             <div key={item.text} className="flex items-center gap-4 rounded-2xl p-5 border"
               style={{ background: `${item.accent}12`, borderColor: `${item.accent}30` }}>
@@ -311,7 +311,7 @@ export function HowItWorks({ paused = false }: { paused?: boolean }) {
             ))}
           </div>
           <div className="text-center mt-8">
-             <Link href={paused ? "/mesterségek" : "/belepés"}>
+             <Link href={paused ? "/szakember-kategoria-mester-kategoriak-mestersegek-leirasai" : "/belepés"}>
               <button className="inline-flex items-center gap-2 bg-[#f97316] hover:bg-[#ea6c0a] text-[#0f1f4a] font-black px-8 py-3.5 rounded-xl shadow-lg shadow-orange-900/30 transition-all hover:scale-105">
                 <UserCheck className="w-4 h-4" />
                  {paused ? "Kategóriák megtekintése" : "Regisztrálok ingyen — csak nevet adok meg"}

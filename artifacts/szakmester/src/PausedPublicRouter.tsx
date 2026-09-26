@@ -15,6 +15,9 @@ import { CookieKezeles } from "@/pages/CookieKezeles";
 import { Impresszum } from "@/pages/Impresszum";
 import { Szabalyzat } from "@/pages/Szabalyzat";
 import { MesterekHirdetesei, Webshop } from "@/pages/NewSections";
+import { CATEGORY_BASE_PATH, categoryPath } from "@/lib/category-paths";
+import { MASTER_BASE_PATH, masterPath } from "@/lib/master-paths";
+import { JOB_BASE_PATH, jobPath } from "@/lib/job-paths";
 
 function PausedContact() { return <Kontakt paused />; }
 function PausedAbout() { return <Rolunk paused />; }
@@ -24,10 +27,19 @@ export function PausedPublicRouter() {
     <PausedSiteLayout>
       <Switch>
         <Route path="/" component={InformationalHome} />
-        <Route path="/mesterségek" component={MesterségekLeirasa} />
-        <Route path="/mesterségek/:slug/:subslug" component={SubcategoryDetail} />
-        <Route path="/mesterségek/:slug" component={KategoriaLeiras} />
-        <Route path="/szakmesterek" component={PausedMasterSearch} />
+        <Route path={CATEGORY_BASE_PATH} component={MesterségekLeirasa} />
+        <Route path={`${CATEGORY_BASE_PATH}/:slug/:subslug`} component={SubcategoryDetail} />
+        <Route path={`${CATEGORY_BASE_PATH}/:slug`} component={KategoriaLeiras} />
+        <Route path="/mesterségek"><Redirect to={CATEGORY_BASE_PATH} /></Route>
+        <Route path="/mesterségek/:slug/:subslug">{p => <Redirect to={categoryPath(p.slug, p.subslug)} />}</Route>
+        <Route path="/mesterségek/:slug">{p => <Redirect to={categoryPath(p.slug)} />}</Route>
+        <Route path={MASTER_BASE_PATH} component={PausedMasterSearch} />
+        <Route path="/szakmesterek"><Redirect to={MASTER_BASE_PATH + (window.location.hash.includes("?") ? window.location.hash.slice(window.location.hash.indexOf("?")) : window.location.search)} /></Route>
+        <Route path="/szakmesterek/:id">{p => <Redirect to={masterPath(p.id)} />}</Route>
+        <Route path={JOB_BASE_PATH} component={PublicContentPaused} />
+        <Route path={`${JOB_BASE_PATH}/:id`} component={PublicContentPaused} />
+        <Route path="/munkaborze"><Redirect to={JOB_BASE_PATH + (window.location.hash.includes("?") ? window.location.hash.slice(window.location.hash.indexOf("?")) : window.location.search)} /></Route>
+        <Route path="/munkaborze/:id">{p => <Redirect to={jobPath(p.id)} />}</Route>
         <Route path="/mesterek-hirdetesei" component={MesterekHirdetesei} />
         <Route path="/webshop" component={Webshop} />
         <Route path="/reklamanyagok"><Redirect to="/kontakt" /></Route>

@@ -8,6 +8,7 @@ import type { Master } from "@workspace/api-client-react";
 import { Search, MapPin, UserCheck, ChevronDown, X } from "lucide-react";
 import { Link } from "wouter";
 import { useCategoryGroups } from "@/lib/categories-live";
+import { MASTER_BASE_PATH } from "@/lib/master-paths";
 import { HU_SETTLEMENTS, searchSettlements } from "@/lib/hu-settlements";
 
 /* ── Location search dropdown ────────────────────────── */
@@ -313,13 +314,13 @@ export function Szakmesterek() {
     title: seoTitle,
     description: seoDesc,
     keywords: seoKeywords,
-    canonical: "/szakmesterek",
+    canonical: MASTER_BASE_PATH,
     structuredData: {
       "@context": "https://schema.org",
       "@type": "WebPage",
       "name": activeCategoryLabel ? `${activeCategoryLabel} kereső – szakmester.hu` : "Szakmester kereső – szakmester.hu",
       "description": "Magyarország legnagyobb szakember-kereső portálja. Villanyszerelőtől az ácsmesterig minden szakma, minden városban.",
-      "url": "https://www.szakmester.hu/szakmesterek",
+      "url": `https://www.szakmester.hu${MASTER_BASE_PATH}`,
       "publisher": {
         "@type": "Organization",
         "name": "szakmester.hu",

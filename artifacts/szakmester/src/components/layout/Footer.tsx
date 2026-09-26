@@ -2,6 +2,9 @@ import { Link } from "wouter";
 import { Phone, Mail, MapPin } from "lucide-react";
 import { SiFacebook, SiInstagram, SiYoutube, SiTiktok } from "react-icons/si";
 import { useSiteConfig } from "@/hooks/useSiteConfig";
+import { CATEGORY_BASE_PATH } from "@/lib/category-paths";
+import { MASTER_BASE_PATH } from "@/lib/master-paths";
+import { JOB_BASE_PATH } from "@/lib/job-paths";
 import { ExpansionVote } from "./ExpansionVote";
 import { SisterPlatforms } from "./SisterPlatforms";
 
@@ -40,10 +43,10 @@ export function Footer({ paused = false }: { paused?: boolean }) {
               <h3 className="mb-1 text-sm font-black uppercase tracking-widest text-white/50">Navigáció</h3>
               <ul className="flex flex-col gap-2 text-sm text-gray-400">
                 <li><Link href="/" className="hover:text-white">Főoldal</Link></li>
-                <li><Link href="/szakmesterek" className="hover:text-white">Szakmester kereső</Link></li>
-                <li><Link href="/munkaborze" className="hover:text-white">Munkabörze</Link></li>
+                <li><Link href={MASTER_BASE_PATH} className="hover:text-white">Szakmester kereső</Link></li>
+                <li><Link href={JOB_BASE_PATH} className="hover:text-white">Munkabörze</Link></li>
                 <li><Link href="/tippek-trukkok" className="hover:text-white">Tippek és trükkök</Link></li>
-                <li><Link href="/mesterségek" className="hover:text-white">Mesterségek leírása</Link></li>
+                <li><Link href={CATEGORY_BASE_PATH} className="hover:text-white">Mesterségek leírása</Link></li>
                 <li><Link href="/hirdetes-feladasa" className="hover:text-white">Hirdetés feladása</Link></li>
                 <li><Link href="/mesterek-hirdetesei" className="hover:text-white">Mesterek hirdetései</Link></li>
                 <li><Link href="/webshop" className="hover:text-white">Webshop</Link></li>

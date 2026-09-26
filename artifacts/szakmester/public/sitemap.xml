@@ -10,20 +10,20 @@
   </url>
 
   <url>
-    <loc>https://www.szakmester.hu/mesters%C3%A9gek</loc>
+    <loc>https://www.szakmester.hu/szakember-kategoria-mester-kategoriak-mestersegek-leirasai</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://www.szakmester.hu/szakmesterek</loc>
+    <loc>https://www.szakmester.hu/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester</loc>
     <lastmod>2026-06-29</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.95</priority>
   </url>
 
   <url>
-    <loc>https://www.szakmester.hu/munkaborze</loc>
+    <loc>https://www.szakmester.hu/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok</loc>
     <lastmod>2026-06-29</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.90</priority>

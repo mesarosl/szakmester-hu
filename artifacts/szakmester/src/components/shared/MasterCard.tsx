@@ -394,7 +394,7 @@ export function MasterDetail({ master, onClose }: { master: Master; onClose: () 
             title={`${categoryLabel} – szakmester.hu`}
             text={`${master.description.slice(0, 120)}... | ${master.city}, ${master.county} megye`}
             phone={"+36306547123"}
-            url={`https://szakmester.hu/#/szakmesterek/${master.id}`}
+            url={`https://szakmester.hu/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester/${master.id}`}
           />
 
           {/* CTA */}
@@ -409,7 +409,7 @@ export function MasterDetail({ master, onClose }: { master: Master; onClose: () 
                 📞 Hívás most →
               </a>
               <a
-                href="/szakmester/munkaborze"
+                href="/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok"
                 className="inline-block bg-white/10 hover:bg-white/20 border border-white/30 text-white font-bold px-6 py-2.5 rounded-xl text-sm transition-all"
               >
                 Hirdetés feladása →

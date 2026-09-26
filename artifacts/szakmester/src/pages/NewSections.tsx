@@ -70,7 +70,7 @@ export function MesterekHirdetesei() {
         "Használt eszköz eladása vagy elajándékozása.",
         "A megjelenő hirdetéseket előbb az admin hagyja jóvá.",
       ]}
-      related={{ href: "/munkaborze", label: "A Munkabörze megtekintése" }}
+      related={{ href: "/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok", label: "A Munkabörze megtekintése" }}
     />
   );
 }

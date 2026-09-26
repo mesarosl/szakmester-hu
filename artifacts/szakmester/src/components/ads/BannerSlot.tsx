@@ -179,7 +179,7 @@ export function ListingAdsAfter({ index, total, ads }: { index: number; total: n
 export function BannerOutsideListings({ slot }: { slot: "top" | "middle" | "bottom" }) {
   useLocation();
   const route = currentBannerRoute();
-  if ((slot === "top" && route === "/") || ["/szakmesterek", "/munkaborze", "/munkat-keresok"].includes(route)) return null;
+  if ((slot === "top" && route === "/") || ["/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester", "/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok", "/munkat-keresok"].includes(route)) return null;
   return <BannerSlot slot={slot} />;
 }
 
@@ -193,5 +193,5 @@ export function MiddleBannerFallback() {
     return () => window.removeEventListener("hashchange", update);
   }, []);
   void hash;
-  return ["/", "/kontakt", "/szakmesterek", "/munkaborze", "/munkat-keresok"].includes(currentBannerRoute()) ? null : <BannerSlot slot="middle" />;
+  return ["/", "/kontakt", "/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester", "/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok", "/munkat-keresok"].includes(currentBannerRoute()) ? null : <BannerSlot slot="middle" />;
 }

@@ -59,7 +59,7 @@ export function JobDetail() {
     title: seoTitle,
     description: seoDesc,
     keywords: seoKeywords,
-    canonical: job ? `/munkaborze/${job.id}` : "/munkaborze",
+    canonical: job ? `/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok/${job.id}` : "/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok",
     ogImage: seoImage,
     ogType: "article",
     structuredData: job ? {
@@ -73,7 +73,7 @@ export function JobDetail() {
       "jobLocation": { "@type": "Place", "address": { "@type": "PostalAddress", "addressLocality": job.city, "addressRegion": job.county ?? "", "addressCountry": "HU" } },
       "occupationalCategory": categoryLabel,
       "employmentType": "CONTRACT",
-      "url": `https://www.szakmester.hu/munkaborze/${job.id}`,
+      "url": `https://www.szakmester.hu/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok/${job.id}`,
     } : undefined,
   });
 

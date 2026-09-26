@@ -3,6 +3,7 @@ import { Link, useParams } from "wouter";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useSeo } from "@/hooks/useSeo";
 import { useCategoryGroups } from "@/lib/categories-live";
+import { categoryPath } from "@/lib/category-paths";
 
 interface Subcategory {
   id: number;
@@ -47,7 +48,7 @@ export function SubcategoryList({ parentSlug }: { parentSlug: string }) {
       <h2 id="subcategories-heading" className="mb-4 text-xl font-black text-[#0f1f4a]">Alkategóriák</h2>
       <div className="grid gap-3 sm:grid-cols-2">
         {items.map(item => (
-          <Link key={item.id} href={`/mesterségek/${parentSlug}/${item.slug}`}
+          <Link key={item.id} href={categoryPath(parentSlug, item.slug)}
             className="group flex items-start justify-between gap-3 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-[#1e3a8a] hover:shadow-md focus-visible:outline-2 focus-visible:outline-[#1e3a8a]">
             <span>
               <strong className="block text-[#0f1f4a]">{item.name}</strong>
@@ -84,7 +85,7 @@ export function SubcategoryDetail() {
               const current = categories.find(category =>
                 category.isActive !== false && category.aliases?.includes(slug));
               if (current) {
-                window.location.replace(`/mesters%C3%A9gek/${encodeURIComponent(current.slug)}/${encodeURIComponent(subslug)}`);
+                window.location.replace(categoryPath(current.slug, subslug));
                 return null;
               }
             }
@@ -112,17 +113,19 @@ export function SubcategoryDetail() {
     title: item?.metaTitle || `${item?.name ?? "Alkategória"} – szakmester.hu`,
     description: item?.metaDescription || item?.shortDescription || `${item?.name ?? "Alkategória"} – szakmester.hu`,
     keywords: item?.keywords || item?.name || "",
+    canonical: categoryPath(slug, subslug),
+    noindex: !item?.description && !item?.shortDescription,
   });
 
   if (status === "loading" || categoriesLoading) return <main className="mx-auto max-w-4xl px-4 py-20 text-slate-600">Alkategória betöltése…</main>;
   if (status === "error" || categoriesError) return <main role="alert" className="mx-auto max-w-4xl px-4 py-20 text-red-700">Az alkategória most nem tölthető be. Próbálja újra később.</main>;
-  if (status === "missing" || !item || !parent) return <main className="mx-auto max-w-4xl px-4 py-20"><h1 className="text-2xl font-black text-[#0f1f4a]">Az alkategória nem található</h1><Link href={`/mesterségek/${slug}`} className="mt-4 inline-block text-[#1e3a8a] underline">Vissza a szülőkategóriához</Link></main>;
+  if (status === "missing" || !item || !parent) return <main className="mx-auto max-w-4xl px-4 py-20"><h1 className="text-2xl font-black text-[#0f1f4a]">Az alkategória nem található</h1><Link href={categoryPath(slug)} className="mt-4 inline-block text-[#1e3a8a] underline">Vissza a szülőkategóriához</Link></main>;
 
   return (
     <main className="min-h-[60vh] bg-slate-50">
       <div className="bg-[#0f1f4a] px-4 py-12 text-white">
         <div className="mx-auto max-w-4xl">
-          <Link href={`/mesterségek/${slug}`} className="mb-5 inline-flex items-center gap-2 text-sm text-white/80 hover:text-white">
+          <Link href={categoryPath(slug)} className="mb-5 inline-flex items-center gap-2 text-sm text-white/80 hover:text-white">
             <ArrowLeft className="h-4 w-4" aria-hidden="true" /> {parent.label}
           </Link>
           <h1 className="text-3xl font-black md:text-4xl">{item.name}</h1>
@@ -133,11 +136,11 @@ export function SubcategoryDetail() {
         {item.description
           ? <div className="whitespace-pre-line rounded-2xl border border-slate-200 bg-white p-6 leading-relaxed text-slate-700 shadow-sm">{item.description}</div>
           : <p className="text-slate-600">Ehhez az alkategóriához még nincs részletes leírás.</p>}
-        <Link href={`/szakmesterek?category=${encodeURIComponent(slug)}&subcategory=${encodeURIComponent(subslug)}`}
+        <Link href={`/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester?category=${encodeURIComponent(slug)}&subcategory=${encodeURIComponent(subslug)}`}
           className="mt-7 inline-flex rounded-xl bg-[#f97316] px-5 py-3 font-bold text-white hover:bg-[#ea6c0a]">
           Ezzel foglalkozó szakmesterek keresése
         </Link>
-        <Link href={`/mesterségek/${slug}`} className="mt-7 inline-flex items-center gap-2 font-semibold text-[#1e3a8a] hover:underline">
+        <Link href={categoryPath(slug)} className="mt-7 inline-flex items-center gap-2 font-semibold text-[#1e3a8a] hover:underline">
           <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Vissza: {parent.label}
         </Link>
       </div>

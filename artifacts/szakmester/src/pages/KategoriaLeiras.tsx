@@ -5,6 +5,7 @@ import { ArrowLeft, CheckCircle, Tag, Wrench, Search } from "lucide-react";
 import { CategoryIcon } from "@/lib/categoryIcons";
 import { useCategoryGroups } from "@/lib/categories-live";
 import { SubcategoryList } from "@/components/categories/Subcategories";
+import { CATEGORY_BASE_PATH, categoryPath } from "@/lib/category-paths";
 
 interface CategoryPage {
   id: number;
@@ -39,7 +40,7 @@ export function KategoriaLeiras() {
     title: page?.metaTitle || `${catItem?.label ?? slug} – szakmester.hu`,
     description: page?.metaDescription || page?.shortDescription || `${catItem?.label ?? slug} szakemberek Magyarországon.`,
     keywords: page?.keywords || catItem?.label || slug,
-    canonical: `/mesters%C3%A9gek/${encodeURIComponent(slug)}`,
+    canonical: categoryPath(slug),
     noindex: !page?.description && !page?.shortDescription,
   });
 
@@ -59,7 +60,7 @@ export function KategoriaLeiras() {
               const current = categories.find((item) =>
                 item.isActive !== false && item.aliases?.includes(slug));
               if (current) {
-                window.location.replace(`/mesters%C3%A9gek/${encodeURIComponent(current.slug)}`);
+                window.location.replace(categoryPath(current.slug));
                 return null;
               }
             }
@@ -90,7 +91,7 @@ export function KategoriaLeiras() {
         <div className="max-w-4xl mx-auto flex items-center gap-2 text-sm text-gray-500">
           <Link href="/" className="hover:text-[#1e3a8a] transition-colors">Főoldal</Link>
           <span>/</span>
-          <Link href="/mesterségek" className="hover:text-[#1e3a8a] transition-colors">Mesterségek leírása</Link>
+          <Link href={CATEGORY_BASE_PATH} className="hover:text-[#1e3a8a] transition-colors">Mesterségek leírása</Link>
           <span>/</span>
           <span className="text-gray-700 font-semibold">{catItem?.label ?? slug}</span>
         </div>
@@ -113,13 +114,13 @@ export function KategoriaLeiras() {
           </div>
           <h1 className="text-2xl font-black text-[#0f1f4a] mb-3">{catItem?.label ?? slug}</h1>
           <p className="text-gray-500 mb-6">Ennek a kategóriának még nincs részletes leírása, de hamarosan elkészítjük.</p>
-          <Link href={`/szakmesterek?category=${encodeURIComponent(slug)}`}>
+          <Link href={`/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester?category=${encodeURIComponent(slug)}`}>
             <button className="bg-[#f97316] hover:bg-[#ea6c0a] text-white font-bold px-6 py-3 rounded-xl transition-colors">
               Keresés {catItem?.label ?? slug} szakemberekre
             </button>
           </Link>
           <div className="mt-4">
-            <Link href="/mesterségek" className="text-[#1e3a8a] text-sm hover:underline flex items-center gap-1 justify-center">
+            <Link href={CATEGORY_BASE_PATH} className="text-[#1e3a8a] text-sm hover:underline flex items-center gap-1 justify-center">
               <ArrowLeft className="w-4 h-4" />
               Vissza a mesterségek listájára
             </Link>
@@ -131,7 +132,7 @@ export function KategoriaLeiras() {
           {/* Hero */}
           <div className="bg-[#0f1f4a] text-white py-12 px-4">
             <div className="max-w-4xl mx-auto">
-              <Link href="/mesterségek" className="inline-flex items-center gap-1 text-white/60 hover:text-white transition-colors text-sm mb-4">
+              <Link href={CATEGORY_BASE_PATH} className="inline-flex items-center gap-1 text-white/60 hover:text-white transition-colors text-sm mb-4">
                 <ArrowLeft className="w-4 h-4" />
                 Mesterségek leírása
               </Link>
@@ -208,7 +209,7 @@ export function KategoriaLeiras() {
                 <div className="bg-[#0f1f4a] text-white rounded-2xl p-6">
                    <h3 className="font-black text-lg mb-2">Keressen {catItem?.label ?? page.name} szakembert!</h3>
                    <p className="text-white/70 text-sm mb-4">Böngéssze az ehhez a kategóriához tartozó mestereket.</p>
-                   <Link href={`/szakmesterek?category=${encodeURIComponent(slug)}`}>
+                    <Link href={`/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester?category=${encodeURIComponent(slug)}`}>
                     <button className="w-full bg-[#f97316] hover:bg-[#ea6c0a] text-white font-bold py-3 rounded-xl transition-colors flex items-center justify-center gap-2">
                       <Search className="w-4 h-4" />
                       Mesterek keresése
@@ -223,14 +224,14 @@ export function KategoriaLeiras() {
                       .filter((i) => i.id !== slug)
                       .slice(0, 6)
                       .map((i) => (
-                        <Link key={i.id} href={`/mesterségek/${i.id}`}>
+                        <Link key={i.id} href={categoryPath(i.id)}>
                           <div className="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer group">
                             <CategoryIcon label={i.label} size={14} stroke="#6b7280" strokeWidth={1.5} />
                             <span className="text-sm text-gray-600 group-hover:text-[#1e3a8a] transition-colors">{i.label}</span>
                           </div>
                         </Link>
                       ))}
-                    <Link href="/mesterségek">
+                    <Link href={CATEGORY_BASE_PATH}>
                       <div className="text-center text-xs text-[#1e3a8a] hover:underline cursor-pointer mt-2 font-semibold">
                         Összes mesterség →
                       </div>

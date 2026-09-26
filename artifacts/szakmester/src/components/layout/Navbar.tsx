@@ -5,14 +5,15 @@ import { SiFacebook, SiInstagram, SiYoutube, SiTiktok } from "react-icons/si";
 import { Button } from "@/components/ui/button";
 import { useSiteConfig } from "@/hooks/useSiteConfig";
 import { isHandheldDevice } from "@/lib/navigation-device";
+import { MASTER_BASE_PATH } from "@/lib/master-paths";
+import { JOB_BASE_PATH } from "@/lib/job-paths";
 
 const NAV_ITEMS = [
   { label: "Főoldal", path: "/" },
-  { label: "Szakmester kereső", path: "/szakmesterek" },
-  { label: "Munkabörze", path: "/munkaborze" },
+  { label: "Szakmester kereső", path: MASTER_BASE_PATH },
+  { label: "Munkabörze", path: JOB_BASE_PATH },
   { label: "Munkát keresők", path: "/munkat-keresok" },
   { label: "Tippek és trükkök", path: "/tippek-trukkok" },
-  { label: "Hirdetés feladása", path: "/hirdetes-feladasa" },
   { label: "Kontakt", path: "/kontakt" },
   { label: "Mesterek hirdetései", path: "/mesterek-hirdetesei" },
   { label: "Webshop", path: "/webshop" },
@@ -200,13 +201,6 @@ export function Navbar() {
                 </li>
               );
             })}
-            <li className="ml-auto">
-              <Link href="/hirdetes-feladasa">
-                <button className="mx-3 my-1.5 bg-[#f97316] hover:bg-[#ea6c0a] text-white text-sm font-bold px-5 py-2 rounded transition-colors">
-                  + Hirdetést feladok
-                </button>
-              </Link>
-            </li>
           </ul>
         </div>
       </nav>

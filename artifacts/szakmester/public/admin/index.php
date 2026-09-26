@@ -65,8 +65,8 @@ $defaults = [
         'insurance_title' => 'Védett szakember = sikeres vállalkozás',
         'insurance_description' => 'Felelősségbiztosítás nélkül minden munkánál kockázatot vállal. Kérjen tájékoztatást az elérhető biztosítási lehetőségekről.',
         'sliders' => [
-            ['image'=>'hero-1.png','title'=>'Magyarország szakember keresője','subtitle'=>'Villanyszerelőtől a kőművestig – minden szakma egy helyen!','badge'=>'74+ szakma kategória','cta'=>'Szakembert keresek','ctaLink'=>'/szakmesterek','ctaSecondary'=>'Hirdetést feladok','ctaSecondaryLink'=>'/hirdetes-feladasa'],
-            ['image'=>'hero-2.png','title'=>'Adj fel munkát – kapj ajánlatokat!','subtitle'=>'A Munkabörze segítségével a szakemberek megtalálják az Ön projektjét.','badge'=>'Ingyenes regisztráció','cta'=>'Munkát adok fel','ctaLink'=>'/munkaborze','ctaSecondary'=>'Megnézem a hirdetéseket','ctaSecondaryLink'=>'/munkaborze'],
+            ['image'=>'hero-1.png','title'=>'Magyarország szakember keresője','subtitle'=>'Villanyszerelőtől a kőművestig – minden szakma egy helyen!','badge'=>'74+ szakma kategória','cta'=>'Szakembert keresek','ctaLink'=>'/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester','ctaSecondary'=>'Hirdetést feladok','ctaSecondaryLink'=>'/hirdetes-feladasa'],
+            ['image'=>'hero-2.png','title'=>'Adj fel munkát – kapj ajánlatokat!','subtitle'=>'A Munkabörze segítségével a szakemberek megtalálják az Ön projektjét.','badge'=>'Ingyenes regisztráció','cta'=>'Munkát adok fel','ctaLink'=>'/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok','ctaSecondary'=>'Megnézem a hirdetéseket','ctaSecondaryLink'=>'/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok'],
             ['image'=>'hero-3.png','title'=>'Legyen Ön is látható szakmesterként!','subtitle'=>'Regisztráljon mesternek és érje el a potenciális megbízókat.','badge'=>'Prémium megjelenés','cta'=>'Regisztrálok mesternek','ctaLink'=>'/hirdetes-feladasa','ctaSecondary'=>'Tudj meg többet','ctaSecondaryLink'=>'/kontakt'],
         ],
     ],
@@ -246,7 +246,7 @@ function sendActivationEmail(string $toEmail, string $name, string $type): void 
 
     $typeLabel = $type === 'mester' ? 'szakember' : 'munkakereső';
     $typeLabelBig = $type === 'mester' ? 'Szakember' : 'Munkakereső';
-    $profileUrl = 'https://www.szakmester.hu/szakmesterek';
+    $profileUrl = 'https://www.szakmester.hu/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester';
 
     $subject = "=?UTF-8?B?" . base64_encode("✅ Profilod aktiválva! – Szakmester.hu") . "?=";
 
@@ -419,7 +419,7 @@ function sendRejectionEmail(string $toEmail, string $posterName, string $jobTitl
             </div>
 
             <div style="text-align:center;margin:28px 0;">
-              <a href="https://www.szakmester.hu/munkaborze" style="display:inline-block;background:#f97316;color:#ffffff;text-decoration:none;padding:14px 36px;border-radius:8px;font-weight:700;font-size:15px;letter-spacing:0.5px;">
+              <a href="https://www.szakmester.hu/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok" style="display:inline-block;background:#f97316;color:#ffffff;text-decoration:none;padding:14px 36px;border-radius:8px;font-weight:700;font-size:15px;letter-spacing:0.5px;">
                 🔄 Új hirdetés feladása
               </a>
             </div>
@@ -1302,9 +1302,12 @@ if ($tab === 'banners') {
         $expiryInput = trim((string)($_POST['expiresAt'] ?? ''));
         $mediaType = trim((string)($_POST['mediaType'] ?? 'image'));
         $errors = [];
-        $validPages = ['*', '/', '/szakmesterek', '/szakmesterek/*', '/munkaborze', '/munkaborze/*', '/kontakt', '/tippek-trukkok', '/hirdetes-feladasa', '/reklamanyagok', '/munkat-keresok', '/aszf', '/adatvedelem', '/cookie-kezeles', '/arjegyzek', '/impresszum', '/rolunk', '/szabalyzat', '/regisztracio/mester', '/regisztracio/munkas', '/regisztracio/megrendelo', '/belepés', '/szakmestereknak', '/mesterségek', '/mesterségek/*'];
+        $validPages = ['*', '/', '/szakmesterek', '/szakmesterek/*', '/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester', '/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester/*', '/munkaborze', '/munkaborze/*', '/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok', '/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok/*', '/kontakt', '/tippek-trukkok', '/hirdetes-feladasa', '/reklamanyagok', '/munkat-keresok', '/aszf', '/adatvedelem', '/cookie-kezeles', '/arjegyzek', '/impresszum', '/rolunk', '/szabalyzat', '/regisztracio/mester', '/regisztracio/munkas', '/regisztracio/megrendelo', '/belepés', '/szakmestereknak', '/mesterségek', '/mesterségek/*', '/szakember-kategoria-mester-kategoriak-mestersegek-leirasai', '/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/*'];
         foreach (readJson(CATEGORIES_DATA_FILE) as $category) {
-            if (!empty($category['slug'])) $validPages[] = '/mesterségek/' . $category['slug'];
+            if (!empty($category['slug'])) {
+                $validPages[] = '/mesterségek/' . $category['slug'];
+                $validPages[] = '/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/' . $category['slug'];
+            }
         }
         if ($name === '') $errors[] = 'A banner neve kötelező.';
         if (!in_array($page, $validPages, true)) $errors[] = 'Válasszon érvényes oldalt vagy kategóriát.';
@@ -1326,7 +1329,7 @@ if ($tab === 'banners') {
             else $finalLink = $linkInput;
         } elseif ($linkMode === 'profile') {
             if ($advertiserId === '') $errors[] = 'Mesterprofil-hivatkozáshoz válasszon mestert.';
-            else $finalLink = '/szakmesterek/' . rawurlencode($advertiserId);
+            else $finalLink = '/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester/' . rawurlencode($advertiserId);
         } elseif ($linkMode === 'email') {
             if (!filter_var($linkInput, FILTER_VALIDATE_EMAIL)) $errors[] = 'Adjon meg érvényes kapcsolattartói e-mail címet a hivatkozáshoz.';
             else $finalLink = 'mailto:' . $linkInput;
@@ -1551,9 +1554,9 @@ if ($tab === 'content' && isAdmin()) {
                     'subtitle'       => trim($subtitles[$i] ?? ''),
                     'badge'          => trim($badges[$i] ?? ''),
                     'cta'            => trim($ctas[$i] ?? ''),
-                    'ctaLink'        => trim($ctaLinks[$i] ?? '/szakmesterek'),
+                    'ctaLink'        => trim($ctaLinks[$i] ?? '/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester'),
                     'ctaSecondary'   => trim($cta2s[$i] ?? ''),
-                    'ctaSecondaryLink' => trim($cta2Links[$i] ?? '/munkaborze'),
+                    'ctaSecondaryLink' => trim($cta2Links[$i] ?? '/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok'),
                 ];
             }
             if (!empty($slides)) {
@@ -2022,10 +2025,14 @@ $ARTICLE_CATS = ['Villanyszerelés','Vízszerelés','Festés','Kőműves','Álta
 $BANNER_PAGES = [
     '*'                 => '🌐 Minden oldal',
     '/'                 => '🏠 Főoldal',
-    '/szakmesterek'     => '👷 Szakmesterek',
-    '/szakmesterek/*'   => '👷 Mesterprofilok',
-    '/munkaborze'       => '📋 Munkabörze',
-    '/munkaborze/*'     => '📋 Munkabörze részletek',
+    '/szakmesterek'     => '👷 Szakmesterek (régi URL)',
+    '/szakmesterek/*'   => '👷 Mesterprofilok (régi URL)',
+    '/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester' => '👷 Szakmesterek',
+    '/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester/*' => '👷 Mesterprofilok',
+    '/munkaborze'       => '📋 Munkabörze (régi URL)',
+    '/munkaborze/*'     => '📋 Munkabörze részletek (régi URL)',
+    '/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok' => '📋 Munkabörze',
+    '/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok/*' => '📋 Munkabörze részletek',
     '/kontakt'          => '✉️ Kapcsolat',
     '/hirdetes-feladasa' => '📣 Hirdetés feladása',
     '/reklamanyagok' => '🖼️ Reklámanyagok',
@@ -2042,12 +2049,15 @@ $BANNER_PAGES = [
     '/regisztracio/megrendelo' => '📝 Megrendelő regisztráció',
     '/belepés' => '🔐 Belépés',
     '/szakmestereknak' => '👷 Szakmestereknek (archív)',
-    '/mesterségek' => '🧰 Mesterségek',
-    '/mesterségek/*'    => '🧰 Minden szakmakategória',
+    '/mesterségek' => '🧰 Mesterségek (régi URL)',
+    '/mesterségek/*'    => '🧰 Minden szakmakategória (régi URL)',
+    '/szakember-kategoria-mester-kategoriak-mestersegek-leirasai' => '🧰 Mesterségek',
+    '/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/*' => '🧰 Minden szakmakategória',
 ];
 $bannerCategoryRows = array_values(array_filter(readJson(CATEGORIES_DATA_FILE), fn($category) => !empty($category['slug']) && !empty($category['name'])));
 foreach ($bannerCategoryRows as $category) {
-    $BANNER_PAGES['/mesterségek/' . $category['slug']] = '🧰 ' . $category['name'];
+    $BANNER_PAGES['/mesterségek/' . $category['slug']] = '🧰 ' . $category['name'] . ' (régi URL)';
+    $BANNER_PAGES['/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/' . $category['slug']] = '🧰 ' . $category['name'];
 }
 $BANNER_LEGACY_MAP = [
     'all' => ['page' => '*', 'slot' => 'top'], 'all_leaderboard' => ['page' => '*', 'slot' => 'top'],
@@ -2056,7 +2066,7 @@ $BANNER_LEGACY_MAP = [
     'home_sidebar' => ['page' => '/', 'slot' => 'bottom'], 'home_floating' => ['page' => '/', 'slot' => 'floating'],
     'masters_top' => ['page' => '/szakmesterek', 'slot' => 'top'], 'masters_left' => ['page' => '/szakmesterek', 'slot' => 'middle'],
     'masters_right' => ['page' => '/szakmesterek', 'slot' => 'middle'],
-    'munkaborze_top' => ['page' => '/munkaborze', 'slot' => 'top'], 'munkaborze_side' => ['page' => '/munkaborze', 'slot' => 'middle'],
+    'munkaborze_top' => ['page' => '/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok', 'slot' => 'top'], 'munkaborze_side' => ['page' => '/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok', 'slot' => 'middle'],
     'tips_top' => ['page' => '/tippek-trukkok', 'slot' => 'top'],
     '/tippek' => ['page' => '/tippek-trukkok', 'slot' => 'top'],
 ];
@@ -3631,11 +3641,11 @@ if (is_dir($imgDir)) {
           <div class="col-md-6"><label class="form-label fw-bold small">CTA 1 szöveg</label>
             <input type="text" name="slide_cta[]" class="form-control form-control-sm" value="<?= h($slide['cta']??'') ?>"></div>
           <div class="col-md-6"><label class="form-label fw-bold small">CTA 1 link</label>
-            <input type="text" name="slide_ctaLink[]" class="form-control form-control-sm" value="<?= h($slide['ctaLink']??'/szakmesterek') ?>"></div>
+            <input type="text" name="slide_ctaLink[]" class="form-control form-control-sm" value="<?= h($slide['ctaLink']??'/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester') ?>"></div>
           <div class="col-md-6"><label class="form-label fw-bold small">CTA 2 szöveg</label>
             <input type="text" name="slide_cta2[]" class="form-control form-control-sm" value="<?= h($slide['ctaSecondary']??'') ?>"></div>
           <div class="col-md-6"><label class="form-label fw-bold small">CTA 2 link</label>
-            <input type="text" name="slide_cta2Link[]" class="form-control form-control-sm" value="<?= h($slide['ctaSecondaryLink']??'/munkaborze') ?>"></div>
+            <input type="text" name="slide_cta2Link[]" class="form-control form-control-sm" value="<?= h($slide['ctaSecondaryLink']??'/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok') ?>"></div>
         </div>
       </div>
     </div>
@@ -4161,7 +4171,7 @@ $groups = ['haz'=>'🏠 Ház & Lakás','auto'=>'🚗 Autó & Jármű','egyeb'=>'
         <div class="col-12"><label class="form-label fw-semibold">Meta Description (Google-találat leírása)</label>
           <textarea name="metaDescription" class="form-control" rows="2" maxlength="200"><?= $categoryValue('metaDescription') ?></textarea></div>
       </div>
-      <?php if ($editCat): ?><p class="mt-3 mb-0 small">Nyilvános URL: <a href="<?= SITE_URL ?>/mesters%C3%A9gek/<?= rawurlencode($editCat['slug']) ?>" target="_blank" rel="noopener noreferrer"><?= h(SITE_URL) ?>/mesterségek/<?= h($editCat['slug']) ?></a></p><?php endif; ?>
+      <?php if ($editCat): ?><p class="mt-3 mb-0 small">Nyilvános URL: <a href="<?= SITE_URL ?>/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/<?= rawurlencode($editCat['slug']) ?>" target="_blank" rel="noopener noreferrer"><?= h(SITE_URL) ?>/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/<?= h($editCat['slug']) ?></a></p><?php endif; ?>
       <div class="mt-3 d-flex gap-2">
         <button type="submit" class="btn btn-orange px-4">💾 Mentés</button>
         <a href="?tab=categories" class="btn btn-outline-secondary px-4">Mégse</a>
@@ -4361,7 +4371,7 @@ $seoValue = fn($field) => h($seoDraft[$field] ?? $editPage[$field] ?? '');
       <div class="mt-3 p-3 rounded" style="background:#f8f5ff;border:1px solid #ddd6fe">
         <div class="fw-bold text-purple mb-1" style="color:#7c3aed;font-size:.75rem">🔍 GOOGLE ELŐNÉZET</div>
         <div style="color:#1a0dab;font-size:1rem;font-weight:600"><?= h($editPage['metaTitle'] ?? $selectedCat['name'] ?? '') ?></div>
-        <div style="color:#188038;font-size:.8rem">https://szakmester.hu/mesterségek/<?= h($editPage['slug'] ?? '') ?></div>
+        <div style="color:#188038;font-size:.8rem">https://szakmester.hu/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/<?= h($editPage['slug'] ?? '') ?></div>
         <div style="color:#4d5156;font-size:.85rem"><?= h($editPage['metaDescription'] ?? '') ?></div>
       </div>
       <?php endif; ?>
@@ -4369,7 +4379,7 @@ $seoValue = fn($field) => h($seoDraft[$field] ?? $editPage[$field] ?? '');
       <div class="mt-3 d-flex gap-2">
         <button type="submit" class="btn btn-orange px-4">💾 Mentés</button>
         <a href="?tab=category-seo" class="btn btn-outline-secondary px-4">Mégse</a>
-        <?php if ($selectedCat): ?><a href="<?= SITE_URL ?>/mesterségek/<?= h($selectedSlug) ?>" target="_blank" class="btn btn-outline-primary px-4 ms-auto">👁️ Oldal megtekintése →</a><?php endif; ?>
+        <?php if ($selectedCat): ?><a href="<?= SITE_URL ?>/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/<?= rawurlencode($selectedSlug) ?>" target="_blank" class="btn btn-outline-primary px-4 ms-auto">👁️ Oldal megtekintése →</a><?php endif; ?>
       </div>
     </form>
   </div>
@@ -4398,7 +4408,7 @@ $seoValue = fn($field) => h($seoDraft[$field] ?? $editPage[$field] ?? '');
         <td><small class="text-muted"><?= h(substr($p['updatedAt'] ?? '—', 0, 10)) ?></small></td>
         <td class="text-nowrap">
           <a href="?tab=category-seo&action=edit<?= $p ? '&id='.(int)$p['id'] : '&slug='.urlencode($c['slug']) ?>" class="btn btn-sm btn-outline-primary me-1"><?= $p ? '✏️ Szerkesztés' : '+ Leírás és meta' ?></a>
-          <a href="<?= SITE_URL ?>/mesterségek/<?= h($c['slug']) ?>" target="_blank" class="btn btn-sm btn-outline-secondary me-1">👁️</a>
+          <a href="<?= SITE_URL ?>/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/<?= rawurlencode($c['slug']) ?>" target="_blank" class="btn btn-sm btn-outline-secondary me-1">👁️</a>
           <?php if ($p): ?><a href="?tab=category-seo&action=delete&id=<?= (int)$p['id'] ?>" class="btn btn-sm btn-outline-danger" onclick="return confirm('Biztosan törlöd?')">🗑️</a><?php endif; ?>
         </td>
       </tr>

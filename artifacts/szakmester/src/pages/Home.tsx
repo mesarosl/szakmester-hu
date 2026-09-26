@@ -128,7 +128,7 @@ export function Home() {
               <h2 className="text-3xl font-black text-[#0f1f4a] mt-1">Friss munkalehetőségek</h2>
               <p className="text-gray-500 text-sm mt-1">Aktuális megbízások helyi szakemberek számára — 60 km körzetben</p>
             </div>
-            <Link href="/munkaborze">
+            <Link href="/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok">
               <Button variant="outline" className="hidden sm:flex border-[#1e3a8a] text-[#1e3a8a] hover:bg-[#1e3a8a] hover:text-white font-bold">
                 Összes munka →
               </Button>
@@ -138,7 +138,7 @@ export function Home() {
           {/* Job cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {jobs.slice(0, 3).map((job) => (
-              <Link key={job.id} href={`/munkaborze/${job.id}`}>
+              <Link key={job.id} href={`/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok/${job.id}`}>
                 <div className="bg-white border border-gray-100 rounded-2xl p-5 hover:shadow-xl transition-all cursor-pointer group hover:border-[#1e3a8a] hover:-translate-y-1 duration-200">
                   <div className="flex items-start justify-between gap-2 mb-3">
                     <span className="bg-blue-50 text-[#1e3a8a] text-xs font-bold px-2.5 py-1 rounded-full border border-blue-100">
@@ -172,12 +172,12 @@ export function Home() {
 
           {/* CTA row */}
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link href="/munkaborze">
+            <Link href="/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok">
               <Button size="lg" className="bg-[#0f1f4a] hover:bg-[#1e3a8a] text-white font-black px-10 h-12 rounded-xl">
                 Összes hirdetés megtekintése
               </Button>
             </Link>
-            <Link href="/munkaborze">
+            <Link href="/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok">
               <Button size="lg" variant="outline" className="border-[#f97316] text-[#f97316] hover:bg-[#f97316] hover:text-white font-black px-10 h-12 rounded-xl">
                 + Munkát hirdetek
               </Button>
@@ -274,7 +274,7 @@ export function Home() {
               <span className="text-xs font-black uppercase tracking-widest text-[#f97316]">Kiemelt mesterek</span>
               <h2 className="text-3xl font-black text-[#0f1f4a] mt-1">Top 6 Szakmester</h2>
             </div>
-            <Link href="/szakmesterek">
+            <Link href="/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester">
               <Button variant="outline" className="hidden sm:flex border-[#1e3a8a] text-[#1e3a8a] hover:bg-[#1e3a8a] hover:text-white font-bold">
                 Összes megtekintése
               </Button>

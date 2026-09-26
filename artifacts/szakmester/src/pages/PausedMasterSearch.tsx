@@ -1,13 +1,16 @@
 import { useMemo, useState } from "react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { Search } from "lucide-react";
 import { useSeo } from "@/hooks/useSeo";
 import { useCategoryGroups } from "@/lib/categories-live";
+import { CATEGORY_BASE_PATH } from "@/lib/category-paths";
+import { MASTER_BASE_PATH } from "@/lib/master-paths";
 import { HU_SETTLEMENTS } from "@/lib/hu-settlements";
 
 const counties = [...new Set(HU_SETTLEMENTS.map((s) => s.county))].sort((a, b) => a.localeCompare(b, "hu"));
 
 export function PausedMasterSearch() {
+  const [, navigate] = useLocation();
   // A statikus oldal hash-útvonalat, a fejlesztői előnézet normál query stringet használ.
   const query = new URLSearchParams(window.location.hash.split("?")[1] ?? window.location.search);
   const requestedCategory = query.get("category") ?? "";
@@ -21,13 +24,13 @@ export function PausedMasterSearch() {
   useSeo({
     title: `${category?.label ?? "Szakember"} keresés | Szakmester.hu`,
     description: "Kategória és helyszín szerint szűrhető szakemberkereső. A nyilvános mesterprofilok jelenleg szünetelnek.",
-    canonical: "/szakmesterek",
+    canonical: MASTER_BASE_PATH,
   });
 
   return (
     <main className="min-h-[65vh] bg-slate-50 px-4 py-12">
       <div className="mx-auto max-w-4xl">
-        <Link href="/mesterségek" className="text-sm font-semibold text-[#1e3a8a] hover:underline">← Vissza a kategóriákhoz</Link>
+        <Link href={CATEGORY_BASE_PATH} className="text-sm font-semibold text-[#1e3a8a] hover:underline">← Vissza a kategóriákhoz</Link>
         <h1 className="mt-5 text-3xl font-black text-[#0f1f4a]">{category ? `${category.label} szakemberek` : "Szakemberkereső"}</h1>
         <p className="mt-2 text-slate-600">Kategória és helyszín alapján kereshet. Csak a jóváhagyott, nyilvánosan megjeleníthető profilok szerepelhetnek itt.</p>
         {loading ? (
@@ -40,7 +43,7 @@ export function PausedMasterSearch() {
               <label className="flex flex-col gap-2 text-sm font-semibold text-[#0f1f4a]">
                 Szakma
                 <select className="h-11 rounded-xl border border-slate-300 px-3" value={category?.id ?? ""} onChange={(e) => {
-                  window.location.hash = `#/szakmesterek${e.target.value ? `?category=${encodeURIComponent(e.target.value)}` : ""}`;
+                   navigate(`${MASTER_BASE_PATH}${e.target.value ? `?category=${encodeURIComponent(e.target.value)}` : ""}`);
                 }}>
                   <option value="">Minden szakma</option>
                   {categories.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}

@@ -39,7 +39,7 @@ export function HeroSlider({ paused = false }: { paused?: boolean }) {
     title: "Szakmester.hu",
     subtitle: "A szakmakategóriákat és tájékoztató oldalainkat továbbra is böngészheti. A nyilvános hirdetések átmenetileg szünetelnek.",
     cta: "Kategóriák megtekintése",
-    ctaLink: "/mesterségek",
+    ctaLink: "/szakember-kategoria-mester-kategoriak-mestersegek-leirasai",
     ctaSecondary: "Rólunk",
     ctaSecondaryLink: "/rolunk",
   } : (sliders[current] ?? sliders[0]);

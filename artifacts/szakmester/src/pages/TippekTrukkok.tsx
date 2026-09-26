@@ -52,7 +52,7 @@ export function TippekTrukkok() {
         </p>
 
         <Link
-          href="/mesterségek"
+          href="/szakember-kategoria-mester-kategoriak-mestersegek-leirasai"
           data-testid="link-mesterségek-listing"
           className="mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#1e3a8a] px-6 py-3 font-bold text-white shadow-md transition-colors hover:bg-[#0f1f4a] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-300"
         >

@@ -5,6 +5,7 @@ import { HowItWorks } from "@/components/home/HowItWorks";
 import { PricingTable } from "@/components/home/PricingTable";
 import { InsuranceSection } from "@/components/home/InsuranceSection";
 import { useCategoryGroups } from "@/lib/categories-live";
+import { CATEGORY_BASE_PATH } from "@/lib/category-paths";
 import { useSeo } from "@/hooks/useSeo";
 import { BannerSlot } from "@/components/ads/BannerSlot";
 import { HomePromotions } from "@/components/ads/HomePromotions";
@@ -52,7 +53,7 @@ export function InformationalHome() {
               <span className="text-xs font-black uppercase tracking-widest text-[#f97316]">Munkabörze</span>
               <h2 className="mt-1 text-3xl font-black text-[#0f1f4a]">Friss munkalehetőségek</h2>
             </div>
-            <Link href="/munkaborze" className="font-bold text-[#1e3a8a] hover:underline">Munkabörze megtekintése →</Link>
+            <Link href="/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok" className="font-bold text-[#1e3a8a] hover:underline">Munkabörze megtekintése →</Link>
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white px-6 py-10 text-center shadow-sm">
             <Briefcase className="mx-auto mb-3 h-9 w-9 text-[#f97316]" />
@@ -102,14 +103,14 @@ export function InformationalHome() {
             <h2 id="categories-heading" className="text-3xl font-black text-[#0f1f4a]">Szakmakategóriák</h2>
             <p className="mt-2 text-slate-600">Ismerje meg az oldalon megtalálható szakmákat.</p>
           </div>
-          <Link href="/mesterségek" className="rounded-xl bg-[#1e3a8a] px-5 py-3 font-bold text-white hover:bg-[#0f1f4a]">
+          <Link href={CATEGORY_BASE_PATH} className="rounded-xl bg-[#1e3a8a] px-5 py-3 font-bold text-white hover:bg-[#0f1f4a]">
             Összes kategória →
           </Link>
         </div>
         {error && <p role="alert" className="mb-5 rounded-lg bg-red-50 p-4 text-red-800">A kategóriák betöltése sikertelen: {error}</p>}
         <div className="grid gap-5 md:grid-cols-3">
           {groups.map((group) => (
-            <Link key={group.label} href="/mesterségek" className="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition-shadow hover:shadow-md">
+            <Link key={group.label} href={CATEGORY_BASE_PATH} className="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition-shadow hover:shadow-md">
               <h3 className="text-xl font-black text-[#0f1f4a]">{group.label}</h3>
               <p className="mt-2 text-slate-600">{group.items.length} szakmakategória</p>
               <span className="mt-5 inline-block font-bold text-[#1e3a8a]">Megtekintés →</span>

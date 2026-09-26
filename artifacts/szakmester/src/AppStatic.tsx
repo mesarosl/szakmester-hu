@@ -36,39 +36,41 @@ import { MunkakersoRegisztracio } from "@/pages/MunkakersoRegisztracio";
 import { MegrendeloRegisztracio } from "@/pages/MegrendeloRegisztracio";
 import { Belepés } from "@/pages/Belepés";
 import { PausedPublicRouter } from "@/PausedPublicRouter";
+import { CATEGORY_BASE_PATH, categoryPath } from "@/lib/category-paths";
+import { MASTER_BASE_PATH, masterPath } from "@/lib/master-paths";
+import { JOB_BASE_PATH, jobPath } from "@/lib/job-paths";
 
 // The Loopia public site stays empty until the new category-bound content is approved.
 const PUBLIC_CONTENT_PAUSED = true;
 
-// A kategóriaoldalak tiszta, szerver által indexelhető URL-t használnak.
+// A kategória-, szakember- és munkabörzeoldalak tiszta URL-t használnak.
 // A többi oldal és a korábban megosztott #/ linkek továbbra is működnek.
-const isCategoryPath = (path: string) => {
-  try {
-    return /^\/mesterségek(?:\/|$)/.test(decodeURI(path));
-  } catch {
-    return false;
-  }
+const isCleanPath = (path: string) => {
+  const pathname = path.split(/[?#]/, 1)[0];
+  return pathname === CATEGORY_BASE_PATH || pathname.startsWith(`${CATEGORY_BASE_PATH}/`)
+    || pathname === MASTER_BASE_PATH || pathname.startsWith(`${MASTER_BASE_PATH}/`)
+    || pathname === JOB_BASE_PATH || pathname.startsWith(`${JOB_BASE_PATH}/`);
 };
 
 function useHashPathLocation() {
   const [hashLocation, hashNavigate] = useHashLocation();
-  const cleanCategory = isCategoryPath(window.location.pathname);
+  const cleanPath = isCleanPath(window.location.pathname);
   const navigate: typeof hashNavigate = (to, options) => {
-    if (isCategoryPath(to)) {
+    if (isCleanPath(to)) {
       window.location.assign(to);
-    } else if (cleanCategory) {
+    } else if (cleanPath) {
       window.location.assign("/#" + to);
     } else {
       hashNavigate(to, options);
     }
   };
-  const location = cleanCategory
+  const location = cleanPath
     ? decodeURI(window.location.pathname)
     : hashLocation.split("?")[0];
   return [location, navigate] as ReturnType<typeof useHashLocation>;
 }
 useHashPathLocation.hrefs = (href: string) =>
-  isCategoryPath(href) ? href : "/#" + href;
+  isCleanPath(href) ? href : "/#" + href;
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -84,11 +86,15 @@ function Router() {
     <Layout>
       <Switch>
         <Route path="/" component={Home} />
-        <Route path="/szakmesterek" component={Szakmesterek} />
+        <Route path={MASTER_BASE_PATH} component={Szakmesterek} />
         <Route path="/szakmestereknak" component={RetiredSzakmestereknek} />
-        <Route path="/szakmesterek/:id" component={MasterProfile} />
-        <Route path="/munkaborze" component={Munkaborze} />
-        <Route path="/munkaborze/:id" component={JobDetail} />
+        <Route path={`${MASTER_BASE_PATH}/:id`} component={MasterProfile} />
+        <Route path="/szakmesterek"><Redirect to={MASTER_BASE_PATH + (window.location.hash.includes("?") ? window.location.hash.slice(window.location.hash.indexOf("?")) : window.location.search)} /></Route>
+        <Route path="/szakmesterek/:id">{p => <Redirect to={masterPath(p.id)} />}</Route>
+        <Route path={JOB_BASE_PATH} component={Munkaborze} />
+        <Route path={`${JOB_BASE_PATH}/:id`} component={JobDetail} />
+        <Route path="/munkaborze"><Redirect to={JOB_BASE_PATH + (window.location.hash.includes("?") ? window.location.hash.slice(window.location.hash.indexOf("?")) : window.location.search)} /></Route>
+        <Route path="/munkaborze/:id">{p => <Redirect to={jobPath(p.id)} />}</Route>
         <Route path="/kontakt" component={() => <Kontakt />} />
         <Route path="/tippek-trukkok" component={TippekTrukkok} />
         <Route path="/hirdetes-feladasa" component={HirdetesFeladasa} />
@@ -107,9 +113,12 @@ function Router() {
         <Route path="/regisztracio/munkas" component={MunkakersoRegisztracio} />
         <Route path="/regisztracio/megrendelo" component={MegrendeloRegisztracio} />
         <Route path="/belepés" component={Belepés} />
-        <Route path="/mesterségek" component={MesterségekLeirasa} />
-        <Route path="/mesterségek/:slug/:subslug" component={SubcategoryDetail} />
-        <Route path="/mesterségek/:slug" component={KategoriaLeiras} />
+        <Route path={CATEGORY_BASE_PATH} component={MesterségekLeirasa} />
+        <Route path={`${CATEGORY_BASE_PATH}/:slug/:subslug`} component={SubcategoryDetail} />
+        <Route path={`${CATEGORY_BASE_PATH}/:slug`} component={KategoriaLeiras} />
+        <Route path="/mesterségek"><Redirect to={CATEGORY_BASE_PATH} /></Route>
+        <Route path="/mesterségek/:slug/:subslug">{p => <Redirect to={categoryPath(p.slug, p.subslug)} />}</Route>
+        <Route path="/mesterségek/:slug">{p => <Redirect to={categoryPath(p.slug)} />}</Route>
         <Route component={NotFound} />
       </Switch>
     </Layout>

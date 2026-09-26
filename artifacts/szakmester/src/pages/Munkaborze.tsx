@@ -111,7 +111,7 @@ function JobCard({ job }: { job: Job }) {
           <ShareButtons
             title={job.title}
             text={`${job.description.slice(0, 100)}... | ${job.city}, ${job.county} megye`}
-            url={`https://szakmester.hu/#/munkaborze/${job.id}`}
+            url={`https://szakmester.hu/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok/${job.id}`}
           />
         </div>
 
@@ -129,7 +129,7 @@ function JobCard({ job }: { job: Job }) {
               <Calendar className="w-3 h-3" /> {new Date(job.deadline).toLocaleDateString("hu-HU")}
             </span>
           )}
-          <Link href={`/munkaborze/${job.id}`}>
+          <Link href={`/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok/${job.id}`}>
             <button
               className="flex items-center gap-1.5 text-sm font-black px-4 py-2 rounded-xl transition-all hover:brightness-110"
               style={{ background: color.text, color: "white" }}
@@ -165,13 +165,13 @@ export function Munkaborze() {
     title: "Munkabörze – Friss munkalehetőségek szakembereknek | SZAKMESTER.HU",
     description: "Aktuális szakmunkák és megbízások Magyarországon. Villanyszerelő, kőműves, festő, vízszerelő, asztalos, kertész és más szakember munkahirdetések. Hirdessen elvégzendő munkát ingyen!",
     keywords: "munkabörze, jó mesterek, top mesterek, ügyes mesterek, olcsó mesterek, jó szaki, jószaki, Magyarország top mesterei, megbízható mesterek, profi szakemberek, olcsó szaki, gyors szakember, helyi mesterember, szakember munka, felújítási munka, villanyszerelő állás, kőműves megbízás, munkahirdetés szakember, vízszerelő munka, festő megbízás, asztalos állás, kertész munka, autószerelő megbízás, gipszkartonos munka, tetőfedő állás, burkoló megbízás, gázszerelő munka, klímaszerelő állás, takarítás megbízás, informatikus munka, ingyenes munkahirdetés, helyi szakember megbízás, munkabörze Budapest, munkabörze Debrecen, munkabörze Miskolc, munkabörze Pécs, munkabörze Győr, munkabörze Szeged, munkabörze Nyíregyháza, munkabörze Kecskemét, elvégzendő munka, szakmunka Magyarország, megbízás szakmunkás, mesterember kereső, szakikeresés, mesteremberkereső",
-    canonical: "/munkaborze",
+    canonical: "/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok",
     structuredData: {
       "@context": "https://schema.org",
       "@type": "ItemList",
       "name": "Munkabörze – szakember munkahirdetések",
       "description": "Aktuális szakmunkák és megbízások Magyarországon. Villanyszerelőtől az autószerelőig, minden szakma.",
-      "url": "https://www.szakmester.hu/munkaborze",
+      "url": "https://www.szakmester.hu/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok",
       "publisher": {
         "@type": "Organization",
         "name": "szakmester.hu",

@@ -30,9 +30,9 @@ $legacy = [
     'all' => ['*', 'top'], 'all_leaderboard' => ['*', 'top'], 'all_floating' => ['*', 'floating'],
     'home_hero' => ['/', 'top'], 'home_billboard' => ['/', 'middle'],
     'home_sidebar' => ['/', 'bottom'], 'home_floating' => ['/', 'floating'],
-    'masters_top' => ['/szakmesterek', 'top'], 'masters_left' => ['/szakmesterek', 'middle'],
-    'masters_right' => ['/szakmesterek', 'middle'],
-    'munkaborze_top' => ['/munkaborze', 'top'], 'munkaborze_side' => ['/munkaborze', 'middle'],
+    'masters_top' => ['/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester', 'top'], 'masters_left' => ['/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester', 'middle'],
+    'masters_right' => ['/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester', 'middle'],
+    'munkaborze_top' => ['/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok', 'top'], 'munkaborze_side' => ['/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok', 'middle'],
     'tips_top' => ['/tippek-trukkok', 'top'],
 ];
 
@@ -93,22 +93,41 @@ foreach ($records as $record) {
         // Specific profile/detail URLs use the same placement rule as their wildcard.
     } elseif (preg_match('/^(home|masters|munkaborze|tips)_(top|left|right|side|hero|billboard|sidebar|floating)$/', $page, $match)) {
         $oldPage = $page;
-        [$page, $legacySlot] = $legacy[$oldPage] ?? ['/szakmesterek', 'middle'];
+        [$page, $legacySlot] = $legacy[$oldPage] ?? ['/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester', 'middle'];
         if ($slot === '') $slot = $legacySlot;
+    }
+    // Korábbi adminbejegyzések az eredeti érték megtartásával az új útvonalon jelenjenek meg.
+    if ($page === '/szakmesterek' || str_starts_with($page, '/szakmesterek/')) {
+        $page = '/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester'
+            . substr($page, strlen('/szakmesterek'));
+    }
+    if ($page === '/munkaborze' || str_starts_with($page, '/munkaborze/')) {
+        $page = '/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok'
+            . substr($page, strlen('/munkaborze'));
     }
     if (!in_array($slot, ['top', 'middle', 'bottom', 'floating', 'inline', 'house'], true)) $slot = 'top';
     if ($slot === 'house' && ($page !== '/' || $startsIso === null || $expiresAt === '')) continue;
     $validPages = [
-        '*', '/', '/szakmesterek', '/szakmesterek/*', '/munkaborze', '/munkaborze/*',
+        '*', '/', '/szakmesterek', '/szakmesterek/*',
+        '/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester',
+        '/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester/*',
+        '/munkaborze', '/munkaborze/*',
+        '/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok',
+        '/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok/*',
         '/kontakt', '/tippek-trukkok', '/hirdetes-feladasa', '/reklamanyagok',
         '/munkat-keresok', '/aszf', '/adatvedelem', '/cookie-kezeles', '/arjegyzek',
         '/impresszum', '/rolunk', '/szabalyzat', '/regisztracio/mester',
         '/regisztracio/munkas', '/regisztracio/megrendelo', '/belepés',
         '/szakmestereknak', '/mesterségek', '/mesterségek/*',
+        '/szakember-kategoria-mester-kategoriak-mestersegek-leirasai',
+        '/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/*',
     ];
     if (!in_array($page, $validPages, true)
+        && !preg_match('#^/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester/[^/]+$#', $page)
         && !preg_match('#^/mesterségek/[^/]+$#u', $page)
-        && !preg_match('#^/(szakmesterek|munkaborze)/[^/]+$#u', $page)) {
+        && !preg_match('#^/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/[^/]+(?:/[^/]+)?$#', $page)
+        && !preg_match('#^/(szakmesterek|munkaborze)/[^/]+$#u', $page)
+        && !preg_match('#^/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok/[^/]+$#', $page)) {
         // Preserve known historic page identifiers using the explicit mappings above;
         // never expose arbitrary admin routing values as a public placement.
         continue;

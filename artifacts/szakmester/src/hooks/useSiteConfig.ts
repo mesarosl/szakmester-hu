@@ -1,4 +1,6 @@
 import { useState, useEffect } from "react";
+import { currentMasterPath } from "@/lib/master-paths";
+import { currentJobPath } from "@/lib/job-paths";
 
 export interface SlideConfig {
   image: string;
@@ -57,7 +59,7 @@ const DEFAULT_CONFIG: SiteConfig = {
       subtitle: "Villanyszerelőtől a kőművestig – minden szakma egy helyen, 24 órán belül!",
       badge: "Szakmakategóriák",
       cta: "Szakembert keresek",
-      ctaLink: "/szakmesterek",
+      ctaLink: "/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester",
       ctaSecondary: "Hirdetést feladok",
       ctaSecondaryLink: "/hirdetes-feladasa",
     },
@@ -67,9 +69,9 @@ const DEFAULT_CONFIG: SiteConfig = {
       subtitle: "A Munkabörze segítségével a szakemberek megtalálják az Ön projektjét.",
       badge: "Ingyenes regisztráció",
       cta: "Munkát adok fel",
-      ctaLink: "/munkaborze",
+      ctaLink: "/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok",
       ctaSecondary: "Megnézem a hirdetéseket",
-      ctaSecondaryLink: "/munkaborze",
+      ctaSecondaryLink: "/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok",
     },
     {
       image: "hero-3.png",
@@ -121,7 +123,11 @@ export function useSiteConfig(): SiteConfig {
           insuranceTitle: typeof data.insurance_title === "string" ? data.insurance_title : DEFAULT_CONFIG.insuranceTitle,
           insuranceDescription: typeof data.insurance_description === "string" ? data.insurance_description : DEFAULT_CONFIG.insuranceDescription,
           sliders: Array.isArray(data.sliders) && (data.sliders as unknown[]).length > 0
-            ? (data.sliders as SlideConfig[])
+            ? (data.sliders as SlideConfig[]).map(slide => ({
+                ...slide,
+                ctaLink: currentJobPath(currentMasterPath(slide.ctaLink)),
+                ctaSecondaryLink: currentJobPath(currentMasterPath(slide.ctaSecondaryLink)),
+              }))
             : DEFAULT_CONFIG.sliders,
         };
         _cache = merged;

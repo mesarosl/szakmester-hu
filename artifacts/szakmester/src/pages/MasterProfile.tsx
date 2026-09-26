@@ -29,7 +29,7 @@ export function MasterProfile() {
   const seoDesc     = master ? getMasterDescription(master.name, categoryLabel, master.city, master.county ?? undefined, master.description ?? undefined) : "";
   const seoKeywords = master ? getCategoryKeywords(categoryLabel, master.city, master.county ?? undefined) : "";
   const seoImage    = master?.image ?? undefined;
-  const canonical   = master ? `/szakmesterek/${master.id}` : "/szakmesterek";
+  const canonical   = master ? `/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester/${master.id}` : "/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester";
 
   useSeo({
     title: seoTitle,
@@ -65,7 +65,7 @@ export function MasterProfile() {
         "ratingValue": "4.9",
         "reviewCount": "12",
       },
-      "url": `https://www.szakmester.hu/szakmesterek/${master.id}`,
+      "url": `https://www.szakmester.hu/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester/${master.id}`,
     } : undefined,
   });
 

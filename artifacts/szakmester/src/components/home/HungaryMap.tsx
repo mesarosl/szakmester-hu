@@ -10,7 +10,7 @@ import { CategoryIcon } from "@/lib/categoryIcons";
 
 function TradeIcon({ id, label, paused = false }: { id: string; label: string; paused?: boolean }) {
   return (
-    <Link href={paused ? `/mesterségek/${id}` : `/szakmesterek?search=${encodeURIComponent(label)}`}>
+    <Link href={paused ? `/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/${id}` : `/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester?search=${encodeURIComponent(label)}`}>
       <div className="flex flex-col items-center gap-1.5 group cursor-pointer">
         <div
           className="w-14 h-14 rounded-full flex items-center justify-center shadow-sm group-hover:shadow-md group-hover:scale-110 transition-all duration-200 border-2 bg-white"
@@ -161,7 +161,7 @@ export function HungaryMap({ paused = false }: { paused?: boolean }) {
                     <div className="text-blue-200 text-xs">szakmester</div>
                    </div>}
                    {paused && <span className="text-blue-200 text-xs">A hirdetések jelenleg szünetelnek.</span>}
-                   <Link href={paused ? "/mesterségek" : `/szakmesterek?county=${displayCounty.id}`}>
+                   <Link href={paused ? "/szakember-kategoria-mester-kategoriak-mestersegek-leirasai" : `/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester?county=${displayCounty.id}`}>
                     <button className="bg-[#f97316] hover:bg-[#ea6c0a] text-white font-bold px-4 py-2 rounded-lg text-sm whitespace-nowrap transition-colors shadow">
                        {paused ? "Kategóriák →" : "Megnézem →"}
                     </button>
@@ -329,7 +329,7 @@ export function HungaryMap({ paused = false }: { paused?: boolean }) {
                           {current.count} szakma
                         </span>
                       </div>
-                      <Link href={paused ? "/mesterségek" : "/szakmesterek"}>
+                      <Link href={paused ? "/szakember-kategoria-mester-kategoriak-mestersegek-leirasai" : "/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester"}>
                         <span className="text-white/80 text-[11px] font-semibold hover:text-white transition-colors">
                           Összes →
                         </span>
@@ -350,7 +350,7 @@ export function HungaryMap({ paused = false }: { paused?: boolean }) {
                       <span className="text-xs text-gray-400 font-medium">
                          {paused ? "Kattintson egy szakmára a leírás megtekintéséhez" : "Kattintson egy szakmára a mesterek kereséséhez"}
                       </span>
-                       <Link href={paused ? "/mesterségek" : "/szakmesterek"}>
+                       <Link href={paused ? "/szakember-kategoria-mester-kategoriak-mestersegek-leirasai" : "/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester"}>
                         <button
                           type="button"
                           className="text-xs font-black px-3 py-1.5 rounded-lg text-white transition-all hover:opacity-90"
@@ -368,7 +368,7 @@ export function HungaryMap({ paused = false }: { paused?: boolean }) {
                       <div className="text-sm font-black mb-0.5">Nem találja a szakmát?</div>
                       <div className="text-blue-300 text-xs">Böngésszen az aktuális szakmakategóriák között</div>
                     </div>
-                     <Link href={paused ? "/mesterségek" : "/szakmesterek"}>
+                     <Link href={paused ? "/szakember-kategoria-mester-kategoriak-mestersegek-leirasai" : "/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester"}>
                       <button className="bg-[#f97316] hover:bg-[#ea6c0a] text-white font-black px-4 py-2.5 rounded-xl transition-colors text-sm whitespace-nowrap shadow-lg shadow-orange-900/30">
                         🔍 Böngészés
                       </button>

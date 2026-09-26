@@ -3,6 +3,9 @@ import { Link, useLocation } from "wouter";
 import { ChevronDown, ClipboardList, Hammer, Menu, Phone, Search, User, X } from "lucide-react";
 import { SiFacebook, SiInstagram, SiTiktok, SiYoutube } from "react-icons/si";
 import { useSeo } from "@/hooks/useSeo";
+import { CATEGORY_BASE_PATH } from "@/lib/category-paths";
+import { MASTER_BASE_PATH } from "@/lib/master-paths";
+import { JOB_BASE_PATH } from "@/lib/job-paths";
 import { useSiteConfig } from "@/hooks/useSiteConfig";
 import { InfoStrip } from "@/components/layout/InfoStrip";
 import { Footer } from "@/components/layout/Footer";
@@ -11,12 +14,11 @@ import { isHandheldDevice } from "@/lib/navigation-device";
 
 const navigation = [
   { href: "/", label: "Főoldal" },
-  { href: "/mesterségek", label: "Kategóriák" },
-  { href: "/szakmesterek", label: "Szakmesterek" },
-  { href: "/munkaborze", label: "Munkabörze" },
+  { href: CATEGORY_BASE_PATH, label: "Kategóriák" },
+  { href: MASTER_BASE_PATH, label: "Szakmesterek" },
+  { href: JOB_BASE_PATH, label: "Munkabörze" },
   { href: "/munkat-keresok", label: "Munkát keresők" },
   { href: "/tippek-trukkok", label: "Tippek és trükkök" },
-  { href: "/hirdetes-feladasa", label: "Hirdetés feladása" },
   { href: "/rolunk", label: "Rólunk" },
   { href: "/kontakt", label: "Kapcsolat" },
   { href: "/mesterek-hirdetesei", label: "Mesterek hirdetései" },
@@ -204,7 +206,7 @@ export function PublicContentPaused() {
           Az új bejegyzések megjelenítése és a nyilvános beküldés átmenetileg szünetel.
         </p>
         <Link
-          href="/mesterségek"
+          href={CATEGORY_BASE_PATH}
           className="mt-8 inline-flex min-h-12 items-center justify-center rounded-xl bg-[#1e3a8a] px-6 py-3 font-bold text-white hover:bg-[#0f1f4a] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-300"
         >
           Kategóriák megtekintése
@@ -227,7 +229,7 @@ export function RegistrationPaused() {
           Új szakember-, munkakereső- és megrendelői regisztrációt jelenleg nem fogadunk.
           A szakmakategóriákat és a tippeket továbbra is böngészheti.
         </p>
-        <Link href="/mesterségek" className="mt-8 inline-flex rounded-xl bg-[#1e3a8a] px-6 py-3 font-bold text-white hover:bg-[#0f1f4a]">
+        <Link href={CATEGORY_BASE_PATH} className="mt-8 inline-flex rounded-xl bg-[#1e3a8a] px-6 py-3 font-bold text-white hover:bg-[#0f1f4a]">
           Kategóriák megtekintése
         </Link>
       </section>

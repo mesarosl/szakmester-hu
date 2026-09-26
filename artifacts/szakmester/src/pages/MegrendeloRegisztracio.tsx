@@ -287,7 +287,7 @@ export function MegrendeloRegisztracio() {
           </div>
 
           <div className="flex flex-col gap-2">
-            <Link href="/munkaborze">
+            <Link href="/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok">
               <button className="w-full py-3 rounded-xl bg-[#f97316] text-white font-bold hover:bg-[#ea6c0a] transition-colors text-sm">
                 Hirdetést adok fel →
               </button>

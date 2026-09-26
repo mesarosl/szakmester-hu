@@ -106,7 +106,7 @@ export function HirdetesFeladasa() {
           <p className="text-blue-200 text-lg max-w-2xl mx-auto">
             Ez az oldal hirdetési szolgáltatásokkal kapcsolatos tájékoztató és kapcsolatfelvételi oldal, nem munkahirdetés-feladás.
           </p>
-          <a href="/munkaborze" className="inline-flex mt-5 rounded-xl bg-[#f97316] px-6 py-3 font-bold text-white hover:bg-orange-600">Munkát hirdetek a Munkabörzén →</a>
+          <a href="/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok" className="inline-flex mt-5 rounded-xl bg-[#f97316] px-6 py-3 font-bold text-white hover:bg-orange-600">Munkát hirdetek a Munkabörzén →</a>
         </div>
       </div>
 
@@ -154,7 +154,7 @@ export function HirdetesFeladasa() {
         <div className="max-w-3xl mx-auto space-y-6">
           <div className="bg-white rounded-2xl shadow-sm border p-8">
             <h2 className="text-2xl font-black text-[#1e3a8a] mb-2 text-center">Kapcsolatfelvétel</h2>
-            <p className="text-gray-500 text-sm text-center mb-6">A kapcsolatfelvételi űrlap jelenleg nem menti és nem továbbítja az adatokat. Munkahirdetéshez használja a <a href="/munkaborze" className="font-bold text-[#1e3a8a] underline">Munkabörzét</a>.</p>
+            <p className="text-gray-500 text-sm text-center mb-6">A kapcsolatfelvételi űrlap jelenleg nem menti és nem továbbítja az adatokat. Munkahirdetéshez használja a <a href="/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok" className="font-bold text-[#1e3a8a] underline">Munkabörzét</a>.</p>
 
             <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
