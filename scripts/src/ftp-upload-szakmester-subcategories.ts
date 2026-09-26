@@ -21,7 +21,11 @@ const digest = (file: string) => sha(fs.readFileSync(file));
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "szakmester-subcategories-"));
 const client = new ftp.Client(30_000);
 const added: string[] = [];
-const baselineAdmin = execFileSync("git", ["show", "HEAD:artifacts/szakmester/public/admin/index.php"], { cwd: root });
+const adminPath = "artifacts/szakmester/public/admin/index.php";
+const previousRevision = execFileSync("git", ["rev-list", "-n", "2", "HEAD", "--", adminPath], { cwd: root, encoding: "utf8" })
+  .trim().split("\n")[1];
+if (!previousRevision) throw new Error("Cannot verify previous admin revision");
+const baselineAdmin = execFileSync("git", ["show", `${previousRevision}:${adminPath}`], { cwd: root });
 const checkOnly = process.argv.includes("--check");
 let adminChanged = false;
 let entryChanged = false;
@@ -34,6 +38,10 @@ try {
   await client.downloadTo(previousAdmin, "admin/index.php");
   await client.downloadTo(previousEntry, "index.html");
   if (digest(previousAdmin) !== sha(baselineAdmin) && digest(previousAdmin) !== digest(path.join(dist, "admin/index.php"))) {
+    const inspect = path.join(os.tmpdir(), "szakmester-live-admin-inspect.php");
+    fs.copyFileSync(previousAdmin, inspect);
+    fs.chmodSync(inspect, 0o600);
+    console.log(`Private live admin snapshot: ${inspect}`);
     throw new Error("Live admin differs from local baseline. Merge its changes before uploading.");
   }
   const oldHtml = fs.readFileSync(previousEntry, "utf8");
