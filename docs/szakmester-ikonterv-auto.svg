@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1250" height="787" viewBox="0 0 1250 787">
+    <rect width="100%" height="100%" fill="#f4f6f9"/>
+    <text x="28" y="51" font-size="30" font-weight="700" fill="#132744">Autó &amp; Jármű</text>
+    <text x="28" y="79" font-size="15" fill="#6c7d96">20 szakma · egyszínű vonalas ikonok · jóváhagyási terv, NEM éles oldal</text>
+    <rect x="28" y="115" width="390" height="80" rx="12" fill="#fff" stroke="#dce3eb"/>
+      <rect x="42" y="128" width="52" height="52" rx="9" fill="#fff" stroke="#bdcbdc" stroke-width="1.5"/>
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1a3156" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-recycle" x="54" y="140" aria-hidden="true"><path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"></path><path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12"></path><path d="m14 16-3 3 3 3"></path><path d="M8.293 13.596 7.196 9.5 3.1 10.598"></path><path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843"></path><path d="m13.378 9.633 4.096 1.098 1.097-4.096"></path></svg>
+      <text x="110" y="153" font-size="15" font-weight="600" fill="#132744"><tspan x="110" dy="0">Autóbontó</tspan></text>
+      <text x="110" y="182" font-size="10" fill="#8290a4">#116 · Recycle</text>
+<rect x="430" y="115" width="390" height="80" rx="12" fill="#fff" stroke="#dce3eb"/>
+      <rect x="444" y="128" width="52" height="52" rx="9" fill="#fff" stroke="#bdcbdc" stroke-width="1.5"/>
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1a3156" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-paintbrush" x="456" y="140" aria-hidden="true"><path d="m14.622 17.897-10.68-2.913"></path><path d="M18.376 2.622a1 1 0 1 1 3.002 3.002L17.36 9.643a.5.5 0 0 0 0 .707l.944.944a2.41 2.41 0 0 1 0 3.408l-.944.944a.5.5 0 0 1-.707 0L8.354 7.348a.5.5 0 0 1 0-.707l.944-.944a2.41 2.41 0 0 1 3.408 0l.944.944a.5.5 0 0 0 .707 0z"></path><path d="M9 8c-1.804 2.71-3.97 3.46-6.583 3.948a.507.507 0 0 0-.302.819l7.32 8.883a1 1 0 0 0 1.185.204C12.735 20.405 16 16.792 16 15"></path></svg>
+      <text x="512" y="153" font-size="15" font-weight="600" fill="#132744"><tspan x="512" dy="0">Autófényező</tspan></text>
+      <text x="512" y="182" font-size="10" fill="#8290a4">#31 · Paintbrush</text>
+<rect x="832" y="115" width="390" height="80" rx="12" fill="#fff" stroke="#dce3eb"/>
+      <rect x="846" y="128" width="52" height="52" rx="9" fill="#fff" stroke="#bdcbdc" stroke-width="1.5"/>
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1a3156" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-film" x="858" y="140" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M7 3v18"></path><path d="M3 7.5h4"></path><path d="M3 12h18"></path><path d="M3 16.5h4"></path><path d="M17 3v18"></path><path d="M17 7.5h4"></path><path d="M17 16.5h4"></path></svg>
+      <text x="914" y="153" font-size="15" font-weight="600" fill="#132744"><tspan x="914" dy="0">Autófóliázó</tspan></text>
+      <text x="914" y="182" font-size="10" fill="#8290a4">#968 · Film</text>
+<rect x="28" y="207" width="390" height="80" rx="12" fill="#fff" stroke="#dce3eb"/>
+      <rect x="42" y="220" width="52" height="52" rx="9" fill="#fff" stroke="#bdcbdc" stroke-width="1.5"/>
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1a3156" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-car-front" x="54" y="232" aria-hidden="true"><path d="m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8"></path><path d="M7 14h.01"></path><path d="M17 14h.01"></path><rect width="18" height="8" x="3" y="10" rx="2"></rect><path d="M5 18v2"></path><path d="M19 18v2"></path></svg>
+      <text x="110" y="245" font-size="15" font-weight="600" fill="#132744"><tspan x="110" dy="0">Autókárpitos</tspan></text>
+      <text x="110" y="274" font-size="10" fill="#8290a4">#32 · CarFront</text>
+<rect x="430" y="207" width="390" height="80" rx="12" fill="#fff" stroke="#dce3eb"/>
+      <rect x="444" y="220" width="52" height="52" rx="9" fill="#fff" stroke="#bdcbdc" stroke-width="1.5"/>
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1a3156" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-snowflake" x="456" y="232" aria-hidden="true"><path d="m10 20-1.25-2.5L6 18"></path><path d="M10 4 8.75 6.5 6 6"></path><path d="m14 20 1.25-2.5L18 18"></path><path d="m14 4 1.25 2.5L18 6"></path><path d="m17 21-3-6h-4"></path><path d="m17 3-3 6 1.5 3"></path><path d="M2 12h6.5L10 9"></path><path d="m20 10-1.5 2 1.5 2"></path><path d="M22 12h-6.5L14 15"></path><path d="m4 10 1.5 2L4 14"></path><path d="m7 21 3-6-1.5-3"></path><path d="m7 3 3 6h4"></path></svg>
+      <text x="512" y="245" font-size="15" font-weight="600" fill="#132744"><tspan x="512" dy="0">Autóklíma-szerelő</tspan></text>
+      <text x="512" y="274" font-size="10" fill="#8290a4">#970 · Snowflake</text>
+<rect x="832" y="207" width="390" height="80" rx="12" fill="#fff" stroke="#dce3eb"/>
+      <rect x="846" y="220" width="52" height="52" rx="9" fill="#fff" stroke="#bdcbdc" stroke-width="1.5"/>
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1a3156" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-soap-dispenser-droplet" x="858" y="232" aria-hidden="true"><path d="M10.5 2v4"></path><path d="M14 2H7a2 2 0 0 0-2 2"></path><path d="M19.29 14.76A6.67 6.67 0 0 1 17 11a6.6 6.6 0 0 1-2.29 3.76c-1.15.92-1.71 2.04-1.71 3.19 0 2.22 1.8 4.05 4 4.05s4-1.83 4-4.05c0-1.16-.57-2.26-1.71-3.19"></path><path d="M9.607 21H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h7V7a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"></path></svg>
+      <text x="914" y="245" font-size="15" font-weight="600" fill="#132744"><tspan x="914" dy="0">Autókozmetika és autómosó</tspan></text>
+      <text x="914" y="274" font-size="10" fill="#8290a4">#971 · SoapDispenserDroplet</text>
+<rect x="28" y="299" width="390" height="80" rx="12" fill="#fff" stroke="#dce3eb"/>
+      <rect x="42" y="312" width="52" height="52" rx="9" fill="#fff" stroke="#bdcbdc" stroke-width="1.5"/>
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1a3156" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-truck-electric" x="54" y="324" aria-hidden="true"><path d="M14 19V7a2 2 0 0 0-2-2H9"></path><path d="M15 19H9"></path><path d="M19 19h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62L18.3 9.38a1 1 0 0 0-.78-.38H14"></path><path d="M2 13v5a1 1 0 0 0 1 1h2"></path><path d="M4 3 2.15 5.15a.495.495 0 0 0 .35.86h2.15a.47.47 0 0 1 .35.86L3 9.02"></path><circle cx="17" cy="19" r="2"></circle><circle cx="7" cy="19" r="2"></circle></svg>
+      <text x="110" y="337" font-size="15" font-weight="600" fill="#132744"><tspan x="110" dy="0">Autómentő és vontatás</tspan></text>
+      <text x="110" y="366" font-size="10" fill="#8290a4">#972 · TruckElectric</text>
+<rect x="430" y="299" width="390" height="80" rx="12" fill="#fff" stroke="#dce3eb"/>
+      <rect x="444" y="312" width="52" height="52" rx="9" fill="#fff" stroke="#bdcbdc" stroke-width="1.5"/>
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1a3156" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-car" x="456" y="324" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"></path><circle cx="7" cy="17" r="2"></circle><path d="M9 17h6"></path><circle cx="17" cy="17" r="2"></circle></svg>
+      <text x="512" y="337" font-size="15" font-weight="600" fill="#132744"><tspan x="512" dy="0">Autószalon</tspan></text>
+      <text x="512" y="366" font-size="10" fill="#8290a4">#973 · Car</text>
+<rect x="832" y="299" width="390" height="80" rx="12" fill="#fff" stroke="#dce3eb"/>
+      <rect x="846" y="312" width="52" height="52" rx="9" fill="#fff" stroke="#bdcbdc" stroke-width="1.5"/>
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1a3156" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-tool-case" x="858" y="324" aria-hidden="true"><path d="M10 15h4"></path><path d="m14.817 10.995-.971-1.45 1.034-1.232a2 2 0 0 0-2.025-3.238l-1.82.364L9.91 3.885a2 2 0 0 0-3.625.748L6.141 6.55l-1.725.426a2 2 0 0 0-.19 3.756l.657.27"></path><path d="m18.822 10.995 2.26-5.38a1 1 0 0 0-.557-1.318L16.954 2.9a1 1 0 0 0-1.281.533l-.924 2.122"></path><path d="M4 12.006A1 1 0 0 1 4.994 11H19a1 1 0 0 1 1 1v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"></path></svg>
+      <text x="914" y="337" font-size="15" font-weight="600" fill="#132744"><tspan x="914" dy="0">Autószerelő</tspan></text>
+      <text x="914" y="366" font-size="10" fill="#8290a4">#15 · ToolCase</text>
+<rect x="28" y="391" width="390" height="80" rx="12" fill="#fff" stroke="#dce3eb"/>
+      <rect x="42" y="404" width="52" height="52" rx="9" fill="#fff" stroke="#bdcbdc" stroke-width="1.5"/>
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1a3156" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-scan-search" x="54" y="416" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><circle cx="12" cy="12" r="3"></circle><path d="m16 16-1.9-1.9"></path></svg>
+      <text x="110" y="429" font-size="15" font-weight="600" fill="#132744"><tspan x="110" dy="0">Autóüveg- és szélvédőjavító</tspan></text>
+      <text x="110" y="458" font-size="10" fill="#8290a4">#975 · ScanSearch</text>
+<rect x="430" y="391" width="390" height="80" rx="12" fill="#fff" stroke="#dce3eb"/>
+      <rect x="444" y="404" width="52" height="52" rx="9" fill="#fff" stroke="#bdcbdc" stroke-width="1.5"/>
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1a3156" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-battery-charging" x="456" y="416" aria-hidden="true"><path d="m11 7-3 5h4l-3 5"></path><path d="M14.856 6H16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.935"></path><path d="M22 14v-4"></path><path d="M5.14 18H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2.936"></path></svg>
+      <text x="512" y="429" font-size="15" font-weight="600" fill="#132744"><tspan x="512" dy="0">Autóvillamossági szerelő</tspan></text>
+      <text x="512" y="458" font-size="10" fill="#8290a4">#976 · BatteryCharging</text>
+<rect x="832" y="391" width="390" height="80" rx="12" fill="#fff" stroke="#dce3eb"/>
+      <rect x="846" y="404" width="52" height="52" rx="9" fill="#fff" stroke="#bdcbdc" stroke-width="1.5"/>
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1a3156" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-scan-eye" x="858" y="416" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><circle cx="12" cy="12" r="1"></circle><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"></path></svg>
+      <text x="914" y="429" font-size="15" font-weight="600" fill="#132744"><tspan x="914" dy="0">Diagnosztika</tspan></text>
+      <text x="914" y="458" font-size="10" fill="#8290a4">#56 · ScanEye</text>
+<rect x="28" y="483" width="390" height="80" rx="12" fill="#fff" stroke="#dce3eb"/>
+      <rect x="42" y="496" width="52" height="52" rx="9" fill="#fff" stroke="#bdcbdc" stroke-width="1.5"/>
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1a3156" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-crosshair" x="54" y="508" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="22" x2="18" y1="12" y2="12"></line><line x1="6" x2="2" y1="12" y2="12"></line><line x1="12" x2="12" y1="6" y2="2"></line><line x1="12" x2="12" y1="22" y2="18"></line></svg>
+      <text x="110" y="521" font-size="15" font-weight="600" fill="#132744"><tspan x="110" dy="0">Futómű-beállítás</tspan></text>
+      <text x="110" y="550" font-size="10" fill="#8290a4">#978 · Crosshair</text>
+<rect x="430" y="483" width="390" height="80" rx="12" fill="#fff" stroke="#dce3eb"/>
+      <rect x="444" y="496" width="52" height="52" rx="9" fill="#fff" stroke="#bdcbdc" stroke-width="1.5"/>
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1a3156" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-gauge" x="456" y="508" aria-hidden="true"><path d="M15.6 2.7a10 10 0 1 0 5.7 5.7"></path><circle cx="12" cy="12" r="2"></circle><path d="M13.4 10.6 19 5"></path></svg>
+      <text x="512" y="521" font-size="15" font-weight="600" fill="#132744"><tspan x="512" dy="0">Gumiszerelő</tspan></text>
+      <text x="512" y="550" font-size="10" fill="#8290a4">#33 · CircleGauge</text>
+<rect x="832" y="483" width="390" height="80" rx="12" fill="#fff" stroke="#dce3eb"/>
+      <rect x="846" y="496" width="52" height="52" rx="9" fill="#fff" stroke="#bdcbdc" stroke-width="1.5"/>
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1a3156" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-caravan" x="858" y="508" aria-hidden="true"><path d="M18 19V9a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v8a2 2 0 0 0 2 2h2"></path><path d="M2 9h3a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H2"></path><path d="M22 17v1a1 1 0 0 1-1 1H10v-9a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v9"></path><circle cx="8" cy="19" r="2"></circle></svg>
+      <text x="914" y="521" font-size="15" font-weight="600" fill="#132744"><tspan x="914" dy="0">Kamion- és pótkocsiszerelő</tspan></text>
+      <text x="914" y="550" font-size="10" fill="#8290a4">#980 · Caravan</text>
+<rect x="28" y="575" width="390" height="80" rx="12" fill="#fff" stroke="#dce3eb"/>
+      <rect x="42" y="588" width="52" height="52" rx="9" fill="#fff" stroke="#bdcbdc" stroke-width="1.5"/>
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1a3156" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-panels-left-bottom" x="54" y="600" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 3v18"></path><path d="M9 15h12"></path></svg>
+      <text x="110" y="613" font-size="15" font-weight="600" fill="#132744"><tspan x="110" dy="0">Karosszérialakatos</tspan></text>
+      <text x="110" y="642" font-size="10" fill="#8290a4">#981 · PanelsLeftBottom</text>
+<rect x="430" y="575" width="390" height="80" rx="12" fill="#fff" stroke="#dce3eb"/>
+      <rect x="444" y="588" width="52" height="52" rx="9" fill="#fff" stroke="#bdcbdc" stroke-width="1.5"/>
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1a3156" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-motorbike" x="456" y="600" aria-hidden="true"><path d="m18 14-1-3"></path><path d="m3 9 6 2a2 2 0 0 1 2-2h2a2 2 0 0 1 1.99 1.81"></path><path d="M8 17h3a1 1 0 0 0 1-1 6 6 0 0 1 6-6 1 1 0 0 0 1-1v-.75A5 5 0 0 0 17 5"></path><circle cx="19" cy="17" r="3"></circle><circle cx="5" cy="17" r="3"></circle></svg>
+      <text x="512" y="613" font-size="15" font-weight="600" fill="#132744"><tspan x="512" dy="0">Motorkerékpár- és robogószerelő</tspan></text>
+      <text x="512" y="642" font-size="10" fill="#8290a4">#982 · Motorbike</text>
+<rect x="832" y="575" width="390" height="80" rx="12" fill="#fff" stroke="#dce3eb"/>
+      <rect x="846" y="588" width="52" height="52" rx="9" fill="#fff" stroke="#bdcbdc" stroke-width="1.5"/>
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1a3156" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clipboard-list" x="858" y="600" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="M12 11h4"></path><path d="M12 16h4"></path><path d="M8 11h.01"></path><path d="M8 16h.01"></path></svg>
+      <text x="914" y="607" font-size="15" font-weight="600" fill="#132744"><tspan x="914" dy="0">Műszaki vizsga előkészítő és</tspan><tspan x="914" dy="19">vizsgáztató</tspan></text>
+      <text x="914" y="642" font-size="10" fill="#8290a4">#983 · ClipboardList</text>
+<rect x="28" y="667" width="390" height="80" rx="12" fill="#fff" stroke="#dce3eb"/>
+      <rect x="42" y="680" width="52" height="52" rx="9" fill="#fff" stroke="#bdcbdc" stroke-width="1.5"/>
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1a3156" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-forklift" x="54" y="692" aria-hidden="true"><path d="M12 12H5a2 2 0 0 0-2 2v5"></path><circle cx="13" cy="19" r="2"></circle><circle cx="5" cy="19" r="2"></circle><path d="M8 19h3m5-17v17h6M6 12V7c0-1.1.9-2 2-2h3l5 5"></path></svg>
+      <text x="110" y="705" font-size="15" font-weight="600" fill="#132744"><tspan x="110" dy="0">Teherautó-szerelő</tspan></text>
+      <text x="110" y="734" font-size="10" fill="#8290a4">#984 · Forklift</text>
+<rect x="430" y="667" width="390" height="80" rx="12" fill="#fff" stroke="#dce3eb"/>
+      <rect x="444" y="680" width="52" height="52" rx="9" fill="#fff" stroke="#bdcbdc" stroke-width="1.5"/>
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1a3156" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-droplet" x="456" y="692" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"></path></svg>
+      <text x="512" y="705" font-size="15" font-weight="600" fill="#132744"><tspan x="512" dy="0">Teherautó mosó</tspan></text>
+      <text x="512" y="734" font-size="10" fill="#8290a4">#1047 · Droplet</text>
+  </svg>
