@@ -2992,7 +2992,14 @@ elseif ($tab === 'articles'):
   <form method="post" action="?tab=articles&action=save<?= $id?"&id=$id":'' ?>">
     <div class="row g-2">
       <div class="col-12"><label class="form-label fw-bold">Cím *</label><input type="text" name="title" class="form-control mb-2" required value="<?= h($editA['title']??'') ?>"></div>
-      <div class="col-md-6"><?php selField($ARTICLE_CATS,'category',$editA['category']??'','Kategória *',true); ?></div>
+      <div class="col-md-6"><?php
+        // A korábbi cikkek szerkesztésekor az eredeti címke ne vesszen el mentéskor.
+        $articleCategoryOptions = $ARTICLE_CATS;
+        if (!empty($editA['category']) && !in_array($editA['category'], $articleCategoryOptions, true)) {
+            array_unshift($articleCategoryOptions, $editA['category']);
+        }
+        selField($articleCategoryOptions,'category',$editA['category']??'','Kategória *',true);
+      ?></div>
       <div class="col-md-3"><label class="form-label fw-bold">Olvasási idő (perc)</label><input type="number" name="readMins" class="form-control mb-2" min="1" max="60" value="<?= h($editA['readMins']??3) ?>"></div>
       <div class="col-md-3 d-flex align-items-end mb-2"><div class="form-check ms-2"><input type="checkbox" name="published" id="pubCheck" class="form-check-input" <?= !empty($editA['published'])?'checked':'' ?>><label for="pubCheck" class="form-check-label fw-bold">Publikált</label></div></div>
       <div class="col-12"><label class="form-label fw-bold">Rövid leírás (excerpt)</label><input type="text" name="excerpt" class="form-control mb-2" value="<?= h($editA['excerpt']??'') ?>"></div>

@@ -18,11 +18,11 @@ Keep exactly three top-level groups: house/home, car/vehicle, and other services
 **How to apply:** Preserve the current live admin-edited list unless the owner asks to change it. Treat admin-provided numbers—not the original ABC list—as the current display-order control in both the admin and public site. Discuss new additions and deduplications within the three buckets first and seek explicit approval of subsequent editorial changes before publishing them.
 
 ## Retired category content versus taxonomy
-Old articles, demo ads and category descriptions were cleared because they were tied to the wrong category grouping. Their removal is not approval to delete or rename active categories or their URLs. New copy is to be prepared later against the live catalogue.
+Old articles, demo ads and category descriptions were removed from public display because they were tied to the wrong category grouping. Their removal is not approval to delete or rename active categories or their URLs. Archived article drafts may be restored for editing, but that does not make their old copy fit for publication.
 
-**Why:** Many older SEO descriptions did not belong to any current active slug. Leaving a local seed or database export behind would restore retired content after a later deploy, while deleting category slugs would break links needed for the replacements.
+**Why:** Many older SEO descriptions did not belong to any current active slug. Older article copy also makes claims about publicly available master profiles and ratings that are no longer true while listings are paused. Leaving a local seed or database export behind would restore retired content after a later deploy, while deleting category slugs would break links needed for the replacements.
 
-**How to apply:** Check every category-bound content source and potential seed/export before publishing new material. Use existing active slugs and ask for editorial approval of category changes; keep category detail routes functional when their descriptions are empty.
+**How to apply:** Check every category-bound content source and potential seed/export before publishing new material. Review historical articles for factual and category accuracy before changing a draft to published; do not treat a blanket request to recover old titles as approval of outdated claims. Use existing active slugs and ask for editorial approval of category changes; keep category detail routes functional when their descriptions are empty.
 
 ## Nyilvános tartalom szüneteltetése
 Az új kategóriákhoz illő hirdetések és profilok elfogadásáig ne jelenjen meg nyilvánosan sem mester, sem munka, sem munkakereső, és a nyilvános beküldés se fogadjon újakat. A főoldal meglévő, hirdetésmentes szerkezete — különösen az interaktív Magyarország-térkép, kategóriaválasztó, működésbemutató és tájékoztató szekciók — a kapcsolat- és jogi oldalak, a kategóriakatalógus és az URL-ek, valamint az admin szerkesztési lehetősége maradjon meg.
