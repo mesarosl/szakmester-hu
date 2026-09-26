@@ -21,6 +21,8 @@ export interface SiteConfig {
   instagram: string;
   tiktok: string;
   youtube: string;
+  registrationVisible: boolean;
+  registrationLabel: string;
   sliders: SlideConfig[];
   slogan: string;
   infoMessages: string[];
@@ -38,6 +40,8 @@ const DEFAULT_CONFIG: SiteConfig = {
   instagram: "",
   tiktok: "",
   youtube: "",
+  registrationVisible: true,
+  registrationLabel: "Regisztráció",
   slogan: "Ide egy szakmester kell!",
   infoMessages: [
     "🔨 Szakmakategóriák és a Magyarország-térkép egy helyen.",
@@ -106,6 +110,10 @@ export function useSiteConfig(): SiteConfig {
           instagram:     (data.instagram as string)      || "",
           tiktok:        (data.tiktok as string)         || "",
           youtube:       (data.youtube as string)        || "",
+          registrationVisible: data.header_registration_visible !== false,
+          registrationLabel: typeof data.header_registration_label === "string" && data.header_registration_label.trim()
+            ? data.header_registration_label.trim()
+            : DEFAULT_CONFIG.registrationLabel,
           slogan:        typeof data.slogan === "string" ? data.slogan : DEFAULT_CONFIG.slogan,
           infoMessages:  Array.isArray(data.info_messages) && data.info_messages.every((item: unknown) => typeof item === "string")
             ? (data.info_messages as string[]).filter(Boolean)

@@ -1,5 +1,5 @@
 import { Route, Switch } from "wouter";
-import { PausedSiteLayout, PublicContentPaused } from "@/pages/PublicContentPaused";
+import { PausedSiteLayout, PublicContentPaused, RegistrationPaused } from "@/pages/PublicContentPaused";
 import { InformationalHome } from "@/pages/InformationalHome";
 import { MesterségekLeirasa } from "@/pages/MesterségekLeirasa";
 import { KategoriaLeiras } from "@/pages/KategoriaLeiras";
@@ -25,6 +25,9 @@ export function PausedPublicRouter() {
         <Route path="/mesterségek" component={MesterségekLeirasa} />
         <Route path="/mesterségek/:slug" component={KategoriaLeiras} />
         <Route path="/szakmesterek" component={PausedMasterSearch} />
+        <Route path="/regisztracio" component={RegistrationPaused} />
+        <Route path="/regisztracio/:role" component={RegistrationPaused} />
+        <Route path="/belepés" component={RegistrationPaused} />
         <Route path="/kontakt" component={PausedContact} />
         <Route path="/rolunk" component={PausedAbout} />
         <Route path="/tippek-trukkok" component={TippekTrukkok} />

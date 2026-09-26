@@ -308,16 +308,10 @@
 .site-mobile-navigation-toggle { display: inline-flex; }
 @media (min-width: 768px) {
   .site-desktop-navigation { display: block; }
-  .site-paused-slogan { display: none; }
   .site-mobile-navigation-toggle,
   .site-mobile-navigation { display: none !important; }
   .site-touch-navigation .site-desktop-navigation { display: none; }
-  .site-touch-navigation .site-paused-slogan { display: block; }
   .site-touch-navigation .site-mobile-navigation-toggle { display: inline-flex !important; }
   .site-touch-navigation .site-mobile-navigation:not(.hidden) { display: block !important; }
   .site-touch-navigation nav.site-mobile-navigation:not(.hidden) { display: flex !important; }
-}
-@media (min-width: 1440px) {
-  .site-paused-slogan { display: block; flex: 0 1 12rem; white-space: nowrap; font-size: 1rem; }
-  .site-touch-navigation .site-paused-slogan { flex: 1; white-space: normal; font-size: 1.25rem; }
 }

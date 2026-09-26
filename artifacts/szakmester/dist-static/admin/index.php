@@ -54,6 +54,8 @@ $defaults = [
         'insurance_email' => 'mesarosl@gmail.com',
         'address'         => '1111 Budapest, Szakmester utca 1.',
         'slogan'          => 'Ide egy szakmester kell!',
+        'header_registration_visible' => true,
+        'header_registration_label' => 'Regisztráció',
         'info_messages'   => [
             '🔨 Szakmakategóriák és a Magyarország-térkép egy helyen.',
             '💡 Tippek és trükkök otthoni felújításhoz – nézze meg cikkeinket!',
@@ -1728,6 +1730,9 @@ if ($tab === 'settings' && isAdmin()) {
             if ($settings['contact_email'] !== '') $currentSiteConfig['email'] = $settings['contact_email'];
             $slogan = trim($_POST['header_slogan'] ?? '');
             if ($slogan !== '') $currentSiteConfig['slogan'] = $slogan;
+            $currentSiteConfig['header_registration_visible'] = isset($_POST['header_registration_visible']);
+            $registrationLabel = trim($_POST['header_registration_label'] ?? '');
+            $currentSiteConfig['header_registration_label'] = $registrationLabel !== '' ? $registrationLabel : 'Regisztráció';
             $currentSiteConfig['insurance_email'] = $settings['insurance_email'];
             foreach (['facebook', 'instagram', 'tiktok', 'youtube'] as $network) {
                 $currentSiteConfig[$network] = $settings[$network];
@@ -3041,12 +3046,12 @@ elseif ($tab === 'settings' && isAdmin()): ?>
 <div class="topbar"><h5 class="mb-0 fw-black" style="color:var(--navy)">📱 Fejléc és webhely beállítások</h5></div>
 <div class="form-card">
   <form method="post">
-    <p id="header-social" class="text-muted small">Itt módosítható a nyilvános fejléc szlogenje, telefonszáma és közösségi hivatkozásai. Üres közösségi linkhez nem jelenik meg ikon.</p>
+    <p id="header-social" class="text-muted small">Itt módosítható a nyilvános fejléc szlogenje, telefonszáma, regisztrációs menüpontja és közösségi hivatkozásai. A négy közösségi ikon mindig látszik; URL nélkül nem kattintható.</p>
     <h6 class="fw-black mb-3" style="color:var(--navy)">🌐 Alap adatok</h6>
     <div class="row g-2 mb-4">
       <div class="col-md-6"><label class="form-label fw-bold">Webhely neve</label><input type="text" name="site_name" class="form-control mb-2" value="<?= h($settings['site_name']??'') ?>"></div>
-      <div class="col-md-6"><label class="form-label fw-bold">Szlogen / tagline</label><input type="text" name="tagline" class="form-control mb-2" value="<?= h($settings['tagline']??'') ?>"></div>
-      <div class="col-md-6"><label class="form-label fw-bold">Fejléc szlogenje</label><input type="text" name="header_slogan" class="form-control mb-2" value="<?= h($headerSettings['slogan']??'Ide egy szakmester kell!') ?>"></div>
+      <div class="col-md-6"><label class="form-label fw-bold">Webhely tagline (nem a fejléc szlogenje)</label><input type="text" name="tagline" class="form-control mb-2" value="<?= h($settings['tagline']??'') ?>"></div>
+      <div class="col-md-6"><label class="form-label fw-bold" for="header_slogan">Fejléc szlogenje – minden képernyőn látható</label><input id="header_slogan" type="text" name="header_slogan" class="form-control mb-2" value="<?= h($headerSettings['slogan']??'Ide egy szakmester kell!') ?>"></div>
       <div class="col-md-6"><label class="form-label fw-bold">Kapcsolati email</label><input type="email" name="contact_email" class="form-control mb-2" value="<?= h(($settings['contact_email']??'') ?: ($headerSettings['email']??'')) ?>"></div>
       <div class="col-md-6"><label class="form-label fw-bold">Fejléc telefonszáma</label><input type="text" name="contact_phone" class="form-control mb-2" value="<?= h($headerSettings['phone']??($settings['contact_phone']??'')) ?>"></div>
       <div class="col-12">
@@ -3055,6 +3060,12 @@ elseif ($tab === 'settings' && isAdmin()): ?>
         <div class="form-text text-muted small">Erre a címre érkeznek az oldalról beküldött biztosítási ajánlatkérők. Ha partnert váltasz, csak írd át és mentsd el.</div>
       </div>
       <div class="col-12"><label class="form-label fw-bold">Lábléc megjegyzés</label><input type="text" name="footer_note" class="form-control mb-2" value="<?= h($settings['footer_note']??'') ?>"></div>
+    </div>
+    <h6 class="fw-black mb-3" style="color:var(--navy)">👤 Regisztrációs menü</h6>
+    <div class="row g-2 mb-4">
+      <div class="col-md-6"><label class="form-label fw-bold" for="header_registration_label">Menüpont felirata</label><input id="header_registration_label" type="text" name="header_registration_label" maxlength="60" class="form-control" value="<?= h($headerSettings['header_registration_label']??'Regisztráció') ?>"></div>
+      <div class="col-md-6 d-flex align-items-center"><label class="form-check-label fw-bold"><input type="checkbox" name="header_registration_visible" value="1" class="form-check-input me-2" <?= ($headerSettings['header_registration_visible']??true) ? 'checked' : '' ?>>Regisztrációs menüpont megjelenítése</label></div>
+      <div class="col-12 text-muted small">A szakember, munkakereső és megrendelő menüpont jelenleg a szüneteltetésről szóló oldalra vezet; ez a beállítás nem indítja el a regisztrációt.</div>
     </div>
     <h6 class="fw-black mb-3" style="color:var(--navy)">📱 Közösségi média linkek</h6>
     <div class="row g-2 mb-4">
