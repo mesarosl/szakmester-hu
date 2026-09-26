@@ -1,33 +1,76 @@
-import type { ReactNode } from "react";
-import { Link } from "wouter";
+import { useEffect, useState, type ReactNode } from "react";
+import { Link, useLocation } from "wouter";
+import { Menu, X } from "lucide-react";
 import { useSeo } from "@/hooks/useSeo";
 import { useSiteConfig } from "@/hooks/useSiteConfig";
 import { InfoStrip } from "@/components/layout/InfoStrip";
 import { Footer } from "@/components/layout/Footer";
 import { BannerSlot, BannerOutsideListings, MiddleBannerFallback } from "@/components/ads/BannerSlot";
 
+const navigation = [
+  { href: "/", label: "Főoldal" },
+  { href: "/mesterségek", label: "Kategóriák" },
+  { href: "/szakmesterek", label: "Szakmesterek" },
+  { href: "/munkaborze", label: "Munkabörze" },
+  { href: "/munkat-keresok", label: "Munkát keresők" },
+  { href: "/rolunk", label: "Rólunk" },
+  { href: "/kontakt", label: "Kapcsolat" },
+];
+
 export function PausedSiteLayout({ children }: { children: ReactNode }) {
   const { slogan } = useSiteConfig();
+  const [location] = useLocation();
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location]);
+
   return (
     <div className="flex min-h-screen flex-col bg-slate-50">
-      <header className="bg-[#0f1f4a] text-white">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-5">
-          <Link href="/" className="text-2xl font-black tracking-tight">
+      <header className="relative z-50 bg-[#0f1f4a] text-white">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-4 sm:gap-4 sm:px-5">
+          <Link href="/" onClick={() => setMenuOpen(false)} className="shrink-0 text-xl font-black tracking-tight sm:text-2xl">
             <span className="text-[#f97316]">SZAK</span>MESTER<span className="text-xs">.HU</span>
           </Link>
-          <span className="w-full text-center text-xl text-[#fbbf24] sm:w-auto sm:flex-1" style={{ fontFamily: "'Dancing Script', cursive" }}>
+          <span className="hidden flex-1 text-center text-xl text-[#fbbf24] md:block" style={{ fontFamily: "'Dancing Script', cursive" }}>
             {slogan}
           </span>
-          <nav aria-label="Fő navigáció" className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold">
-            <Link href="/" className="hover:text-[#fbbf24]">Főoldal</Link>
-            <Link href="/mesterségek" className="hover:text-[#fbbf24]">Kategóriák</Link>
-            <Link href="/szakmesterek" className="hover:text-[#fbbf24]">Szakmesterek</Link>
-            <Link href="/munkaborze" className="hover:text-[#fbbf24]">Munkabörze</Link>
-            <Link href="/munkat-keresok" className="hover:text-[#fbbf24]">Munkát keresők</Link>
-            <Link href="/rolunk" className="hover:text-[#fbbf24]">Rólunk</Link>
-            <Link href="/kontakt" className="hover:text-[#fbbf24]">Kapcsolat</Link>
+          <nav aria-label="Fő navigáció" className="hidden items-center gap-5 whitespace-nowrap text-sm font-semibold xl:flex">
+            {navigation.map(item => (
+              <Link key={item.href} href={item.href} className="hover:text-[#fbbf24]">{item.label}</Link>
+            ))}
           </nav>
+          <button
+            type="button"
+            aria-label={menuOpen ? "Menü bezárása" : "Menü megnyitása"}
+            aria-controls="paused-mobile-navigation"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen(open => !open)}
+            className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-lg border border-white/30 px-2.5 text-sm font-bold hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fbbf24] xl:hidden"
+          >
+            {menuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+            Menü
+          </button>
         </div>
+        <nav
+          id="paused-mobile-navigation"
+          aria-label="Mobil navigáció"
+          className={`${menuOpen ? "flex" : "hidden"} absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] flex-col overflow-y-auto border-t border-white/15 bg-[#0f1f4a] px-5 py-2 shadow-xl xl:hidden`}
+          onKeyDown={event => { if (event.key === "Escape") setMenuOpen(false); }}
+        >
+          {navigation.map(item => (
+            <Link
+              key={item.href}
+              href={item.href}
+              onClick={() => setMenuOpen(false)}
+              aria-current={location === item.href ? "page" : undefined}
+              className="border-b border-white/10 px-2 py-3 text-base font-semibold last:border-0 hover:text-[#fbbf24] focus-visible:outline-2 focus-visible:outline-[#fbbf24]"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
       </header>
       <InfoStrip paused />
       <div className="flex-1">{children}</div>
