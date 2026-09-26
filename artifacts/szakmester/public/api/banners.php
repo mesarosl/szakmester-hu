@@ -85,7 +85,7 @@ foreach ($records as $record) {
         [$page, $legacySlot] = $legacy[$oldPage] ?? ['/szakmesterek', 'middle'];
         if ($slot === '') $slot = $legacySlot;
     }
-    if (!in_array($slot, ['top', 'middle', 'bottom', 'floating'], true)) $slot = 'top';
+    if (!in_array($slot, ['top', 'middle', 'bottom', 'floating', 'inline'], true)) $slot = 'top';
     $validPages = [
         '*', '/', '/szakmesterek', '/szakmesterek/*', '/munkaborze', '/munkaborze/*',
         '/kontakt', '/tippek-trukkok', '/hirdetes-feladasa', '/reklamanyagok',

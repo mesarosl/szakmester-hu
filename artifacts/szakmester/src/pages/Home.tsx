@@ -2,6 +2,7 @@ import { useSeo } from "@/hooks/useSeo";
 import { useListTopMasters, useGetSzakmesterStats, useListJobs, useCreateInsuranceLead } from "@workspace/api-client-react";
 import { MasterCard } from "@/components/shared/MasterCard";
 import { HeroSlider } from "@/components/home/HeroSlider";
+import { BannerSlot } from "@/components/ads/BannerSlot";
 import { HungaryMap } from "@/components/home/HungaryMap";
 import { HowItWorks } from "@/components/home/HowItWorks";
 import { PricingTable } from "@/components/home/PricingTable";
@@ -75,6 +76,7 @@ export function Home() {
     <div className="flex flex-col w-full">
       {/* ─── 1. HERO SLIDER ────────────────────────────────────── */}
       <HeroSlider />
+      <BannerSlot slot="top" />
 
       {/* Section label */}
       <div className="bg-[#0f1f4a] text-white py-3 text-center">
@@ -289,6 +291,7 @@ export function Home() {
       </div>
 
       {/* ─── 11. PRICING TABLE ────────────────────────────────── */}
+      <BannerSlot slot="middle" />
       <PricingTable />
 
       {/* ─── 11. INSURANCE — new design ───────────────────────── */}

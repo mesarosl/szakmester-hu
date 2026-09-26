@@ -1,3 +1,5 @@
+import { Fragment } from "react";
+import { ListingAdsAfter, useListingBanners } from "@/components/ads/BannerSlot";
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useListJobSeekers, useCreateJobSeeker, getListJobSeekersQueryKey } from "@workspace/api-client-react";
@@ -23,6 +25,7 @@ const STEPS = ["Fiók", "Születési év", "Tapasztalat", "Elérhetőség"];
 const currentYear = new Date().getFullYear();
 
 export function MunkatKeresok() {
+  const listingAds = useListingBanners();
   const { groups, loading: categoriesLoading, error: categoriesError } = useCategoryGroups();
   const specialties = groups.flatMap((group) => group.items);
   const specialtyLabels = specialties.map((specialty) => specialty.label);
@@ -309,7 +312,7 @@ export function MunkatKeresok() {
         {/* ── Cards grid ── */}
         {!isLoading && seekers.length > 0 && (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-            {seekers.map((s) => {
+            {seekers.map((s, index) => {
               const emoji = specialtyEmojis[s.specialty] ?? "💼";
               const revealed = revealedCard === s.id;
               const card = (
@@ -385,7 +388,7 @@ export function MunkatKeresok() {
                   </div>
                 </div>
               );
-              return card;
+              return <Fragment key={s.id}>{card}<ListingAdsAfter index={index} total={seekers.length} ads={listingAds} /></Fragment>;
             })}
           </div>
         )}

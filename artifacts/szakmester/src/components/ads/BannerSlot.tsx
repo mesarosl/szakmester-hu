@@ -103,7 +103,7 @@ const sizeFormats: Record<string, string> = {
   "970x250": "billboard", "300x250": "sidebar", "300x600": "sidebar",
   "320x50": "mobile", "320x100": "mobile", "336x280": "interstitial",
 };
-function BannerCard({ banner }: { banner: PublicBanner }) {
+export function BannerCard({ banner, compact = false }: { banner: PublicBanner; compact?: boolean }) {
   const format = formats.has(banner.placement) ? banner.placement : (sizeFormats[banner.placement] || "leaderboard");
   const destination = safeBannerHref(banner.linkUrl);
   const image = safeImageSrc(banner.imageUrl);
@@ -111,7 +111,7 @@ function BannerCard({ banner }: { banner: PublicBanner }) {
   if (!image && !banner.title && !banner.body) return null;
   const label = banner.metaTitle || banner.title || banner.name || "Hirdetés";
   return (
-    <article className={`banner-card banner-card--${format}`} aria-label={`Hirdetés: ${label}`} itemScope itemType="https://schema.org/Advertisement" data-testid={`card-banner-${banner.id}`}>
+    <article className={`banner-card banner-card--${format}${compact ? " banner-card--in-grid" : ""}`} aria-label={`Hirdetés: ${label}`} itemScope itemType="https://schema.org/Advertisement" data-testid={`card-banner-${banner.id}`}>
       <meta itemProp="headline" content={banner.metaTitle || banner.title || banner.name} />
       {banner.metaDescription && <meta itemProp="description" content={banner.metaDescription} />}
       {banner.metaKeywords && <meta itemProp="keywords" content={banner.metaKeywords} />}
@@ -148,6 +148,41 @@ export function BannerSlot({ slot }: { slot: BannerSlotName }) {
   );
 }
 
+/** One card-sized advert after each seven real results; no adverts in an empty list. */
+export function useListingBanners() {
+  const { banners } = useBanners();
+  useLocation();
+  const route = currentBannerRoute();
+  const matching = (slot: BannerSlotName) =>
+    banners.filter((banner) => banner.slot === slot && bannerMatchesPage(banner.page, route));
+  return {
+    inline: matching("inline"),
+    // Older "top" inventory is kept visible, but no longer interrupts the header.
+    middle: [...matching("middle"), ...matching("top")],
+    bottom: matching("bottom"),
+  };
+}
+
+export function ListingAd({ banner, compact = false }: { banner: PublicBanner; compact?: boolean }) {
+  return <aside className={compact ? "listing-ad listing-ad--compact" : "listing-ad listing-ad--wide"} aria-label="Reklám"><BannerCard banner={banner} compact={compact} /></aside>;
+}
+
+export function ListingAdsAfter({ index, total, ads }: { index: number; total: number; ads: ReturnType<typeof useListingBanners> }) {
+  const shown = index + 1;
+  return <>
+    {shown % 7 === 0 && ads.inline.length > 0 && <ListingAd compact banner={ads.inline[(shown / 7 - 1) % ads.inline.length]} />}
+    {shown === Math.ceil(total / 2) && ads.middle.map((banner) => <ListingAd key={`middle-${banner.id}`} banner={banner} />)}
+    {shown === total && ads.bottom.map((banner) => <ListingAd key={`bottom-${banner.id}`} banner={banner} />)}
+  </>;
+}
+
+export function BannerOutsideListings({ slot }: { slot: "top" | "middle" | "bottom" }) {
+  useLocation();
+  const route = currentBannerRoute();
+  if ((slot === "top" && route === "/") || ["/szakmesterek", "/munkaborze", "/munkat-keresok"].includes(route)) return null;
+  return <BannerSlot slot={slot} />;
+}
+
 /** Home and contact own an in-content middle slot; every other route receives one here. */
 export function MiddleBannerFallback() {
   useLocation();
@@ -158,5 +193,5 @@ export function MiddleBannerFallback() {
     return () => window.removeEventListener("hashchange", update);
   }, []);
   void hash;
-  return ["/", "/kontakt"].includes(currentBannerRoute()) ? null : <BannerSlot slot="middle" />;
+  return ["/", "/kontakt", "/szakmesterek", "/munkaborze", "/munkat-keresok"].includes(currentBannerRoute()) ? null : <BannerSlot slot="middle" />;
 }

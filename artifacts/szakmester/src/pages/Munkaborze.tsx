@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, Fragment } from "react";
+import { ListingAdsAfter, useListingBanners } from "@/components/ads/BannerSlot";
 import { useSeo } from "@/hooks/useSeo";
 import { MunkaborzeExplainer } from "@/components/munkaborze/MunkaborzeExplainer";
 import { useListJobs, useCreateJob } from "@workspace/api-client-react";
@@ -151,6 +152,7 @@ const jobSchema = z.object({
 const COUNTIES = ["Pest","Fejér","Komárom-Esztergom","Veszprém","Győr-Moson-Sopron","Vas","Zala","Somogy","Tolna","Baranya","Bács-Kiskun","Csongrád-Csanád","Békés","Jász-Nagykun-Szolnok","Hajdú-Bihar","Szabolcs-Szatmár-Bereg","Borsod-Abaúj-Zemplén","Heves","Nógrád","Budapest"];
 
 export function Munkaborze() {
+  const listingAds = useListingBanners();
   useSeo({
     title: "Munkabörze – Friss munkalehetőségek szakembereknek | SZAKMESTER.HU",
     description: "Aktuális szakmunkák és megbízások Magyarországon. Villanyszerelő, kőműves, festő, vízszerelő, asztalos, kertész és más szakember munkahirdetések. Hirdessen elvégzendő munkát ingyen!",
@@ -511,7 +513,10 @@ export function Munkaborze() {
             </div>
           ) : filtered.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {filtered.map((job) => <JobCard key={job.id} job={job} />)}
+              {filtered.map((job, index) => <Fragment key={job.id}>
+                <JobCard job={job} />
+                <ListingAdsAfter index={index} total={filtered.length} ads={listingAds} />
+              </Fragment>)}
             </div>
           ) : (
             <div className="text-center py-16 bg-white rounded-2xl border border-dashed border-gray-300">

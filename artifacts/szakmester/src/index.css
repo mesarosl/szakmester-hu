@@ -41,6 +41,15 @@
 .banner-card__cta:hover, .banner-card__cta:focus-visible { background: #fbbf24; }
 .banner-card__email { font-size: .82rem; font-weight: 700; text-decoration: underline; overflow-wrap: anywhere; }
 .banner-card a:focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }
+.listing-ad--wide { grid-column: 1 / -1; width: 100%; margin: 1rem 0; }
+.listing-ad--compact { min-width: 0; display: flex; }
+.listing-ad--compact .banner-card { width: 100%; min-width: 0; max-width: none; display: flex; flex-direction: column; }
+.listing-ad--compact .banner-card__image { width: 100%; aspect-ratio: 6 / 5; height: auto; max-height: 16rem; object-fit: cover; }
+.listing-ad--compact .banner-card__content { padding: 1rem; }
+.listing-ad--compact .banner-card__title { font-size: 1.1rem; }
+.listing-ad--compact .banner-card__body { font-size: .82rem; line-height: 1.4; }
+.listing-ad--compact .banner-card__actions { margin-top: .6rem; }
+.listing-ad--wide .banner-card { max-width: 72rem; margin-inline: auto; }
 .banner-error { margin: 0 auto; max-width: 72rem; padding: .65rem 1rem; border-left: 3px solid #b45309; color: #78350f; font-size: .83rem; background: #fffbeb; }
 .banner-error button { margin-left: .5rem; text-decoration: underline; font-weight: 700; }
 @media (max-width: 767px) {

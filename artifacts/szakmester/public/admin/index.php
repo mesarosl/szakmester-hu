@@ -943,7 +943,7 @@ if ($tab === 'banners') {
         }
         if ($name === '') $errors[] = 'A banner neve kötelező.';
         if (!in_array($page, $validPages, true)) $errors[] = 'Válasszon érvényes oldalt vagy kategóriát.';
-        if (!in_array($slot, ['top', 'middle', 'bottom', 'floating'], true)) $errors[] = 'Válasszon érvényes pozíciót.';
+        if (!in_array($slot, ['top', 'middle', 'bottom', 'floating', 'inline'], true)) $errors[] = 'Válasszon érvényes pozíciót.';
         if (!in_array($placement, ['leaderboard', 'billboard', 'sidebar', 'mobile', 'interstitial'], true)) $errors[] = 'Válasszon érvényes bannerméretet.';
         if (!in_array($linkMode, ['external', 'internal', 'profile', 'email'], true)) $errors[] = 'Válasszon érvényes hivatkozástípust.';
         if (!in_array($advertiserId, array_map(fn($master) => (string)($master['id'] ?? ''), readJson(MASTERS_FILE)), true) && $advertiserId !== '') {
@@ -2515,6 +2515,12 @@ elseif ($tab === 'banners'):
 <?php if ($action==='edit'||$action==='add'): ?>
 <div class="form-card mb-4">
   <h5 class="fw-black mb-4" style="color:var(--navy)"><?= $editB ? '✏️ Banner szerkesztése' : '➕ Új banner' ?></h5>
+  <div class="alert alert-info">
+    <strong>Hova kerül a reklám?</strong> Felső: a főoldalon a térkép alatt, nem a fejlécnél.
+    Középső: a hirdetéslista felénél; alsó: az utolsó hirdetés után.
+    Listakártya: hét valódi hirdetésenként egy, ugyanakkora kártya, mint a hirdetések.
+    Üres listán nem jelenik meg listakártya. A nyilvános hirdetéslisták jelenleg szünetelnek.
+  </div>
   <form method="post" enctype="multipart/form-data" action="?tab=banners&action=save<?= $id?"&id=$id":'' ?>">
     <input type="hidden" name="_bannerCsrf" value="<?= h($bannerCsrfToken ?? '') ?>">
     <div class="row g-2">
@@ -2527,23 +2533,24 @@ elseif ($tab === 'banners'):
           <?php endforeach; ?>
         </select>
       </div>
-      <div class="col-md-3"><label class="form-label fw-bold">Pozíció *</label><select name="slot" class="form-select mb-2" required>
-        <?php foreach (['top'=>'Felső','middle'=>'Középső','bottom'=>'Alsó','floating'=>'Lebegő'] as $sk=>$sv): ?>
+      <div class="col-md-3"><label class="form-label fw-bold">Pozíció *</label><select name="slot" id="bannerSlot" class="form-select mb-2" required>
+        <?php foreach (['top'=>'Felső (lejjebb)','middle'=>'Lista közepe / oldal közepe','bottom'=>'Lista vége / oldal alja','inline'=>'Listakártya (minden 7. után)','floating'=>'Lebegő'] as $sk=>$sv): ?>
         <option value="<?= h($sk) ?>"<?= ($bannerValues['slot'] ?? $editSlot)===$sk?' selected':'' ?>><?= h($sv) ?></option>
         <?php endforeach; ?>
       </select></div>
       <div class="col-md-6">
         <label class="form-label fw-bold">Banner típus (méret) *</label>
-        <select name="placement" class="form-select mb-2" required>
+        <select name="placement" id="bannerPlacement" class="form-select mb-2" required>
           <?php foreach ($BANNER_TYPES as $tk => $tv): ?>
           <option value="<?= h($tk) ?>"<?= ($bannerValues['placement'] ?? $editB['placement'] ?? 'leaderboard')===$tk?' selected':'' ?>><?= h($tv) ?></option>
           <?php endforeach; ?>
         </select>
+        <small id="bannerDimensions" class="text-muted"></small>
       </div>
-      <div class="col-md-6"><label class="form-label fw-bold">Kép feltöltése (JPEG/PNG/GIF/WebP, max. 5 MB)</label><input type="file" name="bannerImage" accept="image/jpeg,image/png,image/gif,image/webp" class="form-control mb-2"></div>
+      <div class="col-md-6"><label class="form-label fw-bold">Kép feltöltése (JPEG/PNG/GIF/WebP, max. 5 MB)</label><input type="file" name="bannerImage" accept="image/jpeg,image/png,image/gif,image/webp" class="form-control mb-2"><small class="text-muted">A képet a választott méret arányában készítse el; telefonon a helyhez igazítjuk.</small></div>
       <div class="col-md-6"><label class="form-label fw-bold">Vagy kép URL *</label><input type="text" name="imageUrl" class="form-control mb-2" placeholder="https://... vagy /images/..." value="<?= h($bannerValues['imageUrl'] ?? $editB['imageUrl'] ?? '') ?>"></div>
-      <div class="col-md-6"><label class="form-label fw-bold">Cím</label><input type="text" name="title" class="form-control mb-2" value="<?= h($bannerValues['title'] ?? $editB['title'] ?? '') ?>"></div>
-      <div class="col-md-6"><label class="form-label fw-bold">Alternatív szöveg</label><input type="text" name="altText" class="form-control mb-2" value="<?= h($bannerValues['altText'] ?? $editB['altText'] ?? '') ?>"></div>
+      <div class="col-md-6"><label class="form-label fw-bold">Cím</label><input type="text" name="title" class="form-control mb-2" placeholder="Példa: Kedvezményes tetőfelújítás" value="<?= h($bannerValues['title'] ?? $editB['title'] ?? '') ?>"><small class="text-muted">Ez a reklámkártyán látható főcím.</small></div>
+      <div class="col-md-6"><label class="form-label fw-bold">Alternatív szöveg</label><input type="text" name="altText" class="form-control mb-2" placeholder="Példa: Tetőfedő munka közben" value="<?= h($bannerValues['altText'] ?? $editB['altText'] ?? '') ?>"><small class="text-muted">A képet írja le, nem a hirdetés címét.</small></div>
       <div class="col-12"><label class="form-label fw-bold">Szöveg (egyszerű szöveg + **félkövér**, _dőlt_, - lista, [link](https://...))</label>
         <div class="btn-group btn-group-sm mb-1" role="group">
           <button type="button" class="btn btn-outline-secondary" onclick="bannerWrap('**','**')"><b>B</b></button>
@@ -2555,9 +2562,9 @@ elseif ($tab === 'banners'):
           <button type="button" class="btn btn-outline-secondary" onclick="bannerWrap('==','==')">Kiemelés</button>
           <button type="button" class="btn btn-outline-secondary" onclick="bannerWrap('[','](https://example.com)')">🔗 Link</button>
         </div>
-        <textarea id="bannerBody" name="body" class="form-control mb-2" rows="5"><?= h($bannerValues['body'] ?? $editB['body'] ?? '') ?></textarea>
+        <textarea id="bannerBody" name="body" class="form-control mb-2" rows="5" placeholder="Példa: Kérjen ajánlatot még ma!&#10;- Ingyenes felmérés&#10;- Gyors kiszállás"><?= h($bannerValues['body'] ?? $editB['body'] ?? '') ?></textarea>
       </div>
-      <div class="col-md-6"><label class="form-label fw-bold">Meta title</label><input type="text" name="metaTitle" class="form-control mb-2" value="<?= h($bannerValues['metaTitle'] ?? $editB['metaTitle'] ?? '') ?>"></div>
+      <div class="col-md-6"><label class="form-label fw-bold">Meta title</label><input type="text" name="metaTitle" class="form-control mb-2" placeholder="Példa: Tetőfelújítás – Partner neve" value="<?= h($bannerValues['metaTitle'] ?? $editB['metaTitle'] ?? '') ?>"><small class="text-muted">Nem a képre írt szöveg; a reklám géppel olvasható címe.</small></div>
       <div class="col-md-6"><label class="form-label fw-bold">Meta description</label><textarea name="metaDescription" class="form-control mb-2" rows="2"><?= h($bannerValues['metaDescription'] ?? $editB['metaDescription'] ?? '') ?></textarea></div>
       <div class="col-md-6"><label class="form-label fw-bold">Meta keywords</label><input type="text" name="metaKeywords" class="form-control mb-2" value="<?= h($bannerValues['metaKeywords'] ?? $editB['metaKeywords'] ?? '') ?>"></div>
       <div class="col-md-6"><label class="form-label fw-bold">Kapcsolattartó e-mail</label><input type="email" name="contactEmail" class="form-control mb-2" value="<?= h($bannerValues['contactEmail'] ?? $editB['contactEmail'] ?? '') ?>"></div>
@@ -2566,7 +2573,7 @@ elseif ($tab === 'banners'):
         <option value="<?= h($lk) ?>"<?= ($bannerValues['linkMode'] ?? $editB['linkMode'] ?? 'external')===$lk?' selected':'' ?>><?= h($lv) ?></option>
         <?php endforeach; ?>
       </select></div>
-      <div class="col-md-6" id="bannerLinkInputWrap"><label class="form-label fw-bold">URL / e-mail</label><input type="text" name="linkInput" class="form-control mb-2" placeholder="https://... vagy /útvonal vagy e-mail" value="<?= h($bannerValues['linkInput'] ?? (($editB['linkMode'] ?? '') === 'email' ? substr((string)($editB['linkUrl'] ?? ''), 7) : ($editB['linkUrl'] ?? ''))) ?>"></div>
+      <div class="col-md-6" id="bannerLinkInputWrap"><label class="form-label fw-bold">URL / e-mail</label><input type="text" name="linkInput" class="form-control mb-2" placeholder="Példa: https://partner.hu/ajanlat" value="<?= h($bannerValues['linkInput'] ?? (($editB['linkMode'] ?? '') === 'email' ? substr((string)($editB['linkUrl'] ?? ''), 7) : ($editB['linkUrl'] ?? ''))) ?>"><small class="text-muted">Ide jut az olvasó a képre vagy a Részletek gombra kattintva.</small></div>
       <div class="col-md-6" id="bannerProfileWrap"><label class="form-label fw-bold">Mesterprofil</label><select name="advertiserId" class="form-select mb-2"><option value="">Válasszon mestert…</option>
         <?php foreach ($masters as $master): ?><option value="<?= h($master['id'] ?? '') ?>"<?= (string)($bannerValues['advertiserId'] ?? $editB['advertiserId'] ?? '')===(string)($master['id'] ?? '')?' selected':'' ?>><?= h(trim(($master['firstName']??'').' '.($master['lastName']??'')) ?: ($master['name']??'Mester')) ?> (ID: <?= h($master['id'] ?? '') ?>)</option><?php endforeach; ?>
       </select><small class="text-warning">A mesterprofil URL-ek jelenleg szünetelhetnek; mentés előtt ellenőrizze a profil elérhetőségét.</small></div>
@@ -2598,6 +2605,14 @@ function bannerLinkFields() {
   document.getElementById('bannerLinkInputWrap').style.display = mode === 'profile' ? 'none' : '';
 }
 document.getElementById('bannerLinkMode').addEventListener('change', bannerLinkFields); bannerLinkFields();
+const bannerSizes = {leaderboard:'970 × 90 px', billboard:'970 × 250 px', sidebar:'300 × 250 px', mobile:'320 × 100 px', interstitial:'468 × 60 px'};
+function bannerSizeHint() {
+  const slot = document.getElementById('bannerSlot').value, type = document.getElementById('bannerPlacement').value;
+  document.getElementById('bannerDimensions').textContent = 'Ajánlott képméret: ' + bannerSizes[type] + (slot === 'inline' ? ' · Listakártyához a 300 × 250 px ajánlott.' : '');
+}
+document.getElementById('bannerSlot').addEventListener('change', bannerSizeHint);
+document.getElementById('bannerPlacement').addEventListener('change', bannerSizeHint);
+bannerSizeHint();
 </script>
 <?php else: ?>
 <div class="tbl-card">

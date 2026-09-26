@@ -30,6 +30,7 @@ export function InformationalHome() {
         ✦ &nbsp;Szakmester Kereső&nbsp; ✦
       </div>
       <HungaryMap paused />
+      <BannerSlot slot="top" />
       <section className="border-y-4 border-[#f97316] bg-gradient-to-r from-[#0f1f4a] via-[#1e3a8a] to-[#0f1f4a] py-10 text-white" aria-label="Oldaladatok">
         <div className="container mx-auto grid grid-cols-2 gap-6 px-4 text-center md:grid-cols-4">
           {[

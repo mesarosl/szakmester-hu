@@ -3,7 +3,7 @@ import { Link } from "wouter";
 import { useSeo } from "@/hooks/useSeo";
 import { useSiteConfig } from "@/hooks/useSiteConfig";
 import { InfoStrip } from "@/components/layout/InfoStrip";
-import { BannerSlot, MiddleBannerFallback } from "@/components/ads/BannerSlot";
+import { BannerSlot, BannerOutsideListings, MiddleBannerFallback } from "@/components/ads/BannerSlot";
 
 export function PausedSiteLayout({ children }: { children: ReactNode }) {
   const { slogan } = useSiteConfig();
@@ -29,8 +29,8 @@ export function PausedSiteLayout({ children }: { children: ReactNode }) {
         </div>
       </header>
       <InfoStrip paused />
-      <BannerSlot slot="top" />
       <div className="flex-1">{children}</div>
+      <BannerOutsideListings slot="top" />
       <MiddleBannerFallback />
       <BannerSlot slot="bottom" />
       <footer className="bg-[#0f1f4a] px-5 py-7 text-center text-sm text-blue-100">

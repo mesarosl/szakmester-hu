@@ -1,7 +1,7 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { useLocation } from "wouter";
 
-export type BannerSlotName = "top" | "middle" | "bottom" | "floating";
+export type BannerSlotName = "top" | "middle" | "bottom" | "floating" | "inline";
 export interface PublicBanner {
   id: string | number;
   name: string;
@@ -26,7 +26,7 @@ const listeners = new Set<() => void>();
 let pending: Promise<void> | null = null;
 let interval: ReturnType<typeof setInterval> | null = null;
 const endpoint = `${import.meta.env.BASE_URL}api/banners.php`;
-const slots = new Set<BannerSlotName>(["top", "middle", "bottom", "floating"]);
+const slots = new Set<BannerSlotName>(["top", "middle", "bottom", "floating", "inline"]);
 const text = (value: unknown) => typeof value === "string" ? value : "";
 
 function publish(next: BannerState) {

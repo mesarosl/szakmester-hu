@@ -1,4 +1,5 @@
-import { useState, useRef, useEffect } from "react";
+import { ListingAdsAfter, useListingBanners } from "@/components/ads/BannerSlot";
+import { useState, useRef, useEffect, Fragment } from "react";
 import { useSeo } from "@/hooks/useSeo";
 import { SzakmesterBenefits } from "@/components/szakmester/SzakmesterBenefits";
 import { useListMasters } from "@workspace/api-client-react";
@@ -182,6 +183,7 @@ function CategorySelector({ groups, loading, error, selectedGroup, selectedCateg
 
 /* ── Main page ───────────────────────────────────────── */
 export function Szakmesterek() {
+  const listingAds = useListingBanners();
   const { groups: liveGroups, loading: categoriesLoading, error: categoriesError } = useCategoryGroups();
   const categoryGroups = liveGroups.map((group) => ({
     ...group,
@@ -406,8 +408,11 @@ export function Szakmesterek() {
             </div>
           ) : masters.length > 0 ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {masters.map((master) => (
-                <MasterCard key={master.id} master={master} onClick={() => setSelectedMaster(master)} />
+              {masters.map((master, index) => (
+                <Fragment key={master.id}>
+                  <MasterCard master={master} onClick={() => setSelectedMaster(master)} />
+                  <ListingAdsAfter index={index} total={masters.length} ads={listingAds} />
+                </Fragment>
               ))}
             </div>
           ) : (
