@@ -18,3 +18,4 @@
 - [Loopia upload baseline](loopia-upload-baseline.md) — Replit checkpoints can move HEAD during a live upload; verify remote against the last reviewed pre-change version.
 - [Asset card metadata validation](asset-card-metadata.md) — asset presentation checks all older metadata; valid TOML alone may still fail schema validation.
 - [Mesterhirdetőtábla iránya](master-ads-direction.md) — a papírlapos, négy témás vizuális tábla tetszik a tulajdonosnak; a szöveg az érdeklődők jelentkezésére és a Maximalista-jogosultságra fókuszáljon.
+- [Mesterhirdetések csomagjogosultsága](master-ads-entitlement.md) — a hirdetés közzététele tárolt mesterfiók-csomagszinttől függjön, ne hirdetésenkénti kézi igazolástól.

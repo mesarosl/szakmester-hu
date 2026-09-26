@@ -143,8 +143,10 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET') {
     try {
         $approved = masterAdsWithLock(function () {
             $public = [];
+            $masters = masterAdsReadList(__DIR__ . '/../data/masters.json');
+            $packages = masterAdsReadList(__DIR__ . '/../admin-data/master-packages.json');
             foreach (masterAdsReadRecords() as $record) {
-                if (($record['status'] ?? '') !== 'approved' || !masterAdsEligible($record)) continue;
+                if (($record['status'] ?? '') !== 'approved' || !masterAdsEligible($record, $masters, $packages)) continue;
                 if (isset($record['expiresAt']) && $record['expiresAt'] < gmdate('Y-m-d')) continue;
                 foreach (['type', 'title', 'description', 'name', 'city', 'email', 'phone', 'createdAt'] as $field) {
                     if (!isset($record[$field]) || !is_string($record[$field])) {

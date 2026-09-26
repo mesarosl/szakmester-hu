@@ -526,7 +526,14 @@ if ($tab === 'master-ads' && canDo('jobs')) {
         } else {
             $masterAdsAction = is_string($_POST['master_ads_action'] ?? null) ? $_POST['master_ads_action'] : '';
             $masterAdsId = filter_var($_POST['master_ads_id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
-            if ($masterAdsAction === 'save') {
+            if ($masterAdsAction === 'save-package') {
+                try {
+                    $msg = masterAdsPanelSavePackage($_POST, isAdmin());
+                } catch (Throwable $error) {
+                    $msg = $error->getMessage();
+                    $msgType = 'danger';
+                }
+            } elseif ($masterAdsAction === 'save') {
                 try {
                     $msg = masterAdsPanelSave($_POST, $masterAdsId ? (int)$masterAdsId : 0, isAdmin());
                 } catch (Throwable $error) {
