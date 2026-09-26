@@ -1,8 +1,8 @@
-# Szakmester.hu — jóváhagyott egyedi kategóriaikonok
+# Szakmester.hu — visszavont emoji-kiosztás (NEM használható újra)
 
-Állapot: **jóváhagyva és az éles oldalon bevezetve**. Forrás: az éles oldal 149 aktív kategóriája. Az azonosító a meglévő adminrekord azonosítója; a név, URL, csoport és sorrend nem változott. Minden kategória saját, a szakmához kapcsolódó színes emoji-jelet kapott. A három csoport fejléce nem számít szakmakategóriának.
+Állapot: **a tulajdonos elutasította; a színes emojikat ne használd újra.** Az alábbi táblázat a tévesen élesített régi kiosztást dokumentálja, nem jóváhagyott terv. Az új elvárás: szakmánként eltérő, komoly, egyszínű vonalas ikon fehér keretben. Az új, részletes kiosztást előbb meg kell mutatni és kifejezetten jóvá kell hagyatni. A kategóriák neve, URL-je, csoportja és sorrendje nem változhat.
 
-A módosítás előtt az éles adatokban csak 31 különböző jel szerepelt, miközben a frontend sok helyen a ténylegesen mentett emoji helyett egy régi, hiányos vonalas ikonlistából rajzolt; több kategória emiatt ugyanolyan csavarkulcsnak látszott. A kategóriakártyák és a kategóriaoldalak most az adminban szerkeszthető, élő ikonértéket mutatják. Az admin nem engedi két aktív szakmakategóriának azonos ikont menteni; új aktív kategóriához az ikon kiválasztása kötelező. Az ikonok maguk nem jelentenek új kategóriát vagy kategória-átcsoportosítást.
+A korábbi vonalas ikonlista hiányos volt és sokszor ugyanazt a tartalék csavarkulcsot mutatta. A színes emoji erre nem megfelelő megoldás. Az adminban jelenleg mentett élő értékek használata önmagában nem elég: az új készletnek egységes stílusúnak, egyszínűnek és kategóriánként különbözőnek kell lennie.
 
 Az éles admin-kategóriafájl a hiteles forrás; a Replit munkaterület régebbi, eltérő helyi adatmásolatát nem szabad az éles fájlra feltölteni.
 

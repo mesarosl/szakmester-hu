@@ -39,8 +39,8 @@ Accept existing path-safe category identifiers even when they end in a hyphen; d
 **How to apply:** Check validation changes against the current Loopia catalogue before deployment. Clean new identifiers at save time, but preserve old identifiers and their links until an approved redirect or migration exists.
 
 ## Egyedi szakmaikonok
-A tulajdonos az összes élő, aktív szakmakategóriához különböző, színes emoji-ikont hagyott jóvá; ne térj vissza a régi, hiányos vonalas ikonlistához. Az adminban mentett ikon a nyilvános megjelenítés forrása.
+A tulajdonos az összes élő, aktív szakmakategóriához különböző, komoly, egyszínű vonalas szakmaikont kér, fehér keretben. A színes emojikat kifejezetten elutasította; a korábbi emoji-kiosztás jóváhagyottnak nevezése tévedés volt. A kiválasztott ikonok teljes, kategóriánkénti listáját élesítés előtt vele kell egyeztetni.
 
-**Why:** A régi katalógusban sok azonos ház/autó/csillag szerepelt, a frontend pedig több kategóriára ugyanazt a tartalék csavarkulcsot rajzolta. A tulajdonos kifejezetten minden aktív kategóriára egyedi jelet kért.
+**Why:** A régi katalógusban sok ismétlődő jel szerepelt, de a helyére tévesen bevezetett színes emoji-készletet a tulajdonos gyerekesnek és visszalépésnek tartja. Az egyediség mellett az egységes, visszafogott megjelenés is kötelező.
 
-**How to apply:** Új aktív kategória vagy szerkesztés esetén őrizd meg a csoportot, nevet, URL-t és sorrendet, és ellenőrizd az ikonok egyediségét. Az éles adminadatot tekintsd hitelesnek, ne a régi helyi statikus másolatot.
+**How to apply:** Ne élesíts új emoji-kiosztást. Készíts szemléltethető, kategóriánként dokumentált monokróm ikonkészletet és szerezz rá kifejezett jóváhagyást. Az ikonokon kívül őrizd meg a csoportot, nevet, URL-t és sorrendet; az éles adminadatot tekintsd hitelesnek, ne a régi helyi statikus másolatot.
