@@ -28,6 +28,8 @@ define('PENDING_MEGRENDELO_FILE', ADM_DIR . 'pending-megrendelo.json');
 define('EXTRA_CATEGORIES_FILE',  ADM_DIR . 'extra-categories.json');
 define('CATEGORY_PAGES_FILE',    DATA_DIR . 'category-pages.json');
 define('CATEGORIES_DATA_FILE',   DATA_DIR . 'categories.json');
+define('PRICING_FILE',           ADM_DIR . 'pricing.json');
+define('PRICING_DEFAULT_FILE',   DATA_DIR . 'pricing-default.json');
 
 // ── Admin-data mappa létrehozása + alapfájlok ─────────────────────────────────
 if (!is_dir(ADM_DIR)) mkdir(ADM_DIR, 0755, true);
@@ -454,6 +456,7 @@ $msgType = 'success';
 
 // Jogosultság-ellenőrzés
 $tabPerms = [
+    'pricing'      => 'admin_only',
     'masters'      => 'masters',
     'workers'      => 'workers',
     'jobs'         => 'jobs',
@@ -476,6 +479,48 @@ if (isset($tabPerms[$tab])) {
 // ═══════════════════════════════════════════════════════════════════════════════
 // CRUD LOGIKA
 // ═══════════════════════════════════════════════════════════════════════════════
+
+// ── ÁRJEGYZÉK (a publikus PHP végpont ugyanazt a védett fájlt olvassa) ────────
+if ($tab === 'pricing' && isAdmin() && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_pricing'])) {
+    $expectedCsrf = hash_hmac('sha256', 'szakmester-pricing', (string)($_COOKIE[AUTH_COOKIE] ?? ''));
+    if (!hash_equals($expectedCsrf, (string)($_POST['csrf_token'] ?? ''))) {
+        $msg = 'Érvénytelen űrlap. Frissítse az oldalt, majd próbálja újra.';
+        $msgType = 'danger';
+    } else {
+        $plans = [];
+        $slugs = [];
+        foreach (range(0, 3) as $i) {
+            $row = $_POST['plans'][$i] ?? [];
+            if (!is_array($row)) { $msg = 'Négy csomag adata szükséges.'; break; }
+            $name = trim((string)($row['name'] ?? ''));
+            $slug = trim((string)($row['slug'] ?? ''));
+            $description = trim((string)($row['description'] ?? ''));
+            $price = trim((string)($row['price'] ?? ''));
+            $metaTitle = trim((string)($row['metaTitle'] ?? ''));
+            $metaDescription = trim((string)($row['metaDescription'] ?? ''));
+            $features = array_values(array_filter(array_map('trim', preg_split('/\r\n|\r|\n/', (string)($row['features'] ?? ''))), fn($s) => $s !== ''));
+            if ($name === '' || mb_strlen($name) > 80 || !preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/', $slug)
+                || strlen($slug) > 80 || in_array($slug, $slugs, true)
+                || $description === '' || mb_strlen($description) > 400
+                || mb_strlen($price) > 80 || mb_strlen($metaTitle) > 150
+                || mb_strlen($metaDescription) > 300 || count($features) < 1 || count($features) > 10
+                || array_reduce($features, fn($long, $f) => $long || mb_strlen($f) > 160, false)) {
+                $msg = 'Ellenőrizze a négy csomagot: név, egyedi kisbetűs slug, leírás és 1–10 rövid funkció kötelező.';
+                break;
+            }
+            $slugs[] = $slug;
+            $plans[] = compact('name', 'slug', 'description', 'price', 'features', 'metaTitle', 'metaDescription');
+        }
+        if ($msg !== '') {
+            $msgType = 'danger';
+        } elseif (writeJson(PRICING_FILE, ['plans' => array_slice($plans, 0, 3), 'lucky' => $plans[3]])) {
+            $msg = 'Az árjegyzék mentve. A nyilvános oldal a következő betöltéskor frissül.';
+        } else {
+            $msg = 'Nem sikerült elmenteni az árjegyzéket. Ellenőrizze az admin-data mappa írási jogát.';
+            $msgType = 'danger';
+        }
+    }
+}
 
 // ── MESTEREK ──────────────────────────────────────────────────────────────────
 if ($tab === 'masters') {
@@ -1757,6 +1802,7 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
     <?php endif; ?>
     <?php if (isAdmin()): ?>
     <a href="?tab=analytics" class="<?= $tab==='analytics'?'active':'' ?>">📈 Analitika</a>
+    <a href="?tab=pricing" class="<?= $tab==='pricing'?'active':'' ?>">🏷️ Árjegyzék</a>
     <div class="nav-sep">Kategóriák</div>
     <a href="?tab=categories" class="<?= $tab==='categories'?'active':'' ?>">📂 Kategóriák <span class="badge-cnt"><?= count($catsData) ?></span></a>
     <a href="?tab=category-seo" class="<?= $tab==='category-seo'?'active':'' ?>">📄 Kategória leírások <span class="badge-cnt"><?= count($catPages) ?></span></a>
@@ -2859,6 +2905,32 @@ elseif ($tab === 'settings' && isAdmin()): ?>
     <button type="submit" name="save_settings" class="btn btn-orange px-5">💾 Beállítások mentése</button>
   </form>
 </div>
+<?php elseif ($tab === 'pricing' && isAdmin()):
+  $pricing = readJson(is_file(PRICING_FILE) ? PRICING_FILE : PRICING_DEFAULT_FILE);
+  $planRows = array_merge($pricing['plans'] ?? [], [$pricing['lucky'] ?? []]);
+?>
+<div class="topbar"><h5 class="mb-0 fw-black" style="color:var(--navy)">🏷️ Árjegyzék szerkesztése</h5></div>
+<div class="alert alert-info">A csomagok ára csak itt, az adminban látható; a nyilvános oldalon nem jelenik meg. Az első három csomag egymás mellett jelenik meg, a negyedik, Szerencsés csomag külön vízszintes blokkban.</div>
+<form method="post" action="?tab=pricing">
+  <input type="hidden" name="csrf_token" value="<?= h(hash_hmac('sha256', 'szakmester-pricing', (string)($_COOKIE[AUTH_COOKIE] ?? ''))) ?>">
+  <?php foreach (range(0, 3) as $i):
+    $plan = $planRows[$i] ?? [];
+  ?>
+  <div class="form-card mb-4">
+    <h6 class="fw-black mb-3" style="color:var(--navy)">Csomag <?= $i + 1 ?><?= $i === 3 ? ' · Szerencsés (vízszintes)' : '' ?></h6>
+    <div class="row g-3">
+      <div class="col-md-6"><label class="form-label fw-bold">Név</label><input class="form-control" required maxlength="80" name="plans[<?= $i ?>][name]" value="<?= h($plan['name'] ?? '') ?>"></div>
+      <div class="col-md-6"><label class="form-label fw-bold">Meta slug (egyedi, kisbetűs)</label><input class="form-control" required maxlength="80" pattern="[a-z0-9]+(-[a-z0-9]+)*" name="plans[<?= $i ?>][slug]" value="<?= h($plan['slug'] ?? '') ?>"></div>
+      <div class="col-12"><label class="form-label fw-bold">Rövid leírás</label><textarea class="form-control" required maxlength="400" name="plans[<?= $i ?>][description]"><?= h($plan['description'] ?? '') ?></textarea></div>
+      <div class="col-md-6"><label class="form-label fw-bold">Ár (csak admin, nem publikus)</label><input class="form-control" maxlength="80" name="plans[<?= $i ?>][price]" value="<?= h($plan['price'] ?? '') ?>" placeholder="Később megadható"></div>
+      <div class="col-12"><label class="form-label fw-bold">Mit tartalmaz? (funkciónként egy sor)</label><textarea class="form-control" required name="plans[<?= $i ?>][features]"><?= h(implode("\n", $plan['features'] ?? [])) ?></textarea></div>
+      <div class="col-md-6"><label class="form-label fw-bold">Meta cím (csomagadat)</label><input class="form-control" maxlength="150" name="plans[<?= $i ?>][metaTitle]" value="<?= h($plan['metaTitle'] ?? '') ?>"></div>
+      <div class="col-md-6"><label class="form-label fw-bold">Meta leírás</label><input class="form-control" maxlength="300" name="plans[<?= $i ?>][metaDescription]" value="<?= h($plan['metaDescription'] ?? '') ?>"></div>
+    </div>
+  </div>
+  <?php endforeach; ?>
+  <button type="submit" name="save_pricing" value="1" class="btn btn-orange px-5">💾 Árjegyzék mentése</button>
+</form>
 <?php elseif ($tab === 'content' && isAdmin()):
   $siteConfig = readJson(SITECONFIG_FILE);
   $sliders = $siteConfig['sliders'] ?? [];

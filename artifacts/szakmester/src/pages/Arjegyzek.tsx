@@ -1,17 +1,13 @@
 import { Link } from "wouter";
-import { ChevronRight, Crown, Hammer, Search, ShieldCheck, Sparkles, Tag } from "lucide-react";
+import { ChevronRight, Hammer, Search, Tag } from "lucide-react";
 import { useSeo } from "@/hooks/useSeo";
-
-const packages = [
-  { name: "Minimum", Icon: ShieldCheck, className: "border-slate-200 bg-white text-[#0f1f4a]", iconClass: "bg-slate-100 text-[#0f1f4a]" },
-  { name: "Standard", Icon: Sparkles, className: "border-[#f97316] bg-[#0f1f4a] text-white", iconClass: "bg-[#f97316] text-white" },
-  { name: "Maximalista", Icon: Crown, className: "border-amber-200 bg-white text-[#0f1f4a]", iconClass: "bg-amber-100 text-amber-700" },
-] as const;
+import { PricingOverview, usePricing } from "@/components/home/PricingOverview";
 
 export function Arjegyzek() {
+  const { data } = usePricing();
   useSeo({
     title: "Árjegyzék | Szakmester.hu",
-    description: "Minimum, Standard és Maximalista csomagok. Tájékoztató az első 600 hirdető szakmester novemberi ajánlatáról, az ingyenes munkakeresésről és munkahirdetésről.",
+    description: data?.plans.map((plan) => plan.metaDescription || plan.description).join(" ") || "Minimalista, Profi és Maximalista csomagok, valamint a Szerencsés csomag az első 600 mesternek.",
     canonical: "/arjegyzek",
   });
 
@@ -32,31 +28,9 @@ export function Arjegyzek() {
       </header>
 
       <main className="container mx-auto max-w-6xl px-4 py-12 md:py-16">
-        <section aria-label="Csomagok">
-          <div className="grid gap-5 md:grid-cols-3">
-            {packages.map(({ name, Icon, className, iconClass }) => (
-              <div key={name} className={`flex min-h-52 flex-col items-center justify-center gap-5 rounded-3xl border-2 p-8 text-center shadow-sm ${className}`}>
-                <div className={`flex h-20 w-20 items-center justify-center rounded-2xl ${iconClass}`}>
-                  <Icon aria-hidden="true" className="h-10 w-10" strokeWidth={1.8} />
-                </div>
-                <h2 className="text-2xl font-black">{name}</h2>
-              </div>
-            ))}
-          </div>
-        </section>
+        <PricingOverview paused />
 
-        <section aria-label="Regisztrációs ajánlat és ingyenes lehetőségek" className="mt-10 overflow-hidden rounded-3xl bg-white shadow-sm">
-          <div className="bg-gradient-to-br from-[#0f1f4a] via-[#193775] to-[#0f1f4a] px-6 py-10 text-white sm:px-10 md:py-14">
-            <div className="max-w-3xl">
-              <span className="inline-block rounded-full bg-[#f97316] px-4 py-1.5 text-xs font-black uppercase tracking-widest">Novembertől · az első 600 szakmesternek</span>
-              <h2 className="mt-5 text-3xl font-black leading-tight md:text-5xl">Hirdetés 0 Ft-ért</h2>
-              <p className="mt-4 text-lg leading-relaxed text-blue-100">
-                Az első 600 hirdető szakmester számára: nincs szerződés, nincsenek rejtett költségek.
-                A leggyorsabbak járnak a legjobban!
-              </p>
-            </div>
-          </div>
-
+        <section aria-label="Ingyenes lehetőségek" className="mt-10 overflow-hidden rounded-3xl bg-white shadow-sm">
           <div className="grid divide-y divide-slate-100 md:grid-cols-2 md:divide-x md:divide-y-0">
             <div className="p-7 sm:p-10">
               <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-orange-100 text-[#ea580c]">
