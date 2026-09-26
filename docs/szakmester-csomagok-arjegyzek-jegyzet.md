@@ -48,6 +48,7 @@ A regisztráló négy lehetőség közül választana: három állandó főcsoma
 - Minden terméknél látszana a **termék neve és kategóriája**, a hirdető/eladó, a **leírás**, a **raktárkészlet darabszáma**, a **régi ár** és az **új ár**.
 - A hirdető **5 termékképet** tölthetne fel; hogy ez pontosan maximum vagy kötelező darabszám, még egyeztetendő.
 - A vevő megadja a **rendelni kívánt darabszámot**; a rendelésről szóló **e-mail közvetlenül az eladóhoz érkezik**.
+- **Később döntjük el**, hogy az e-mail elküldése már végleges rendelést jelent-e, vagy az eladó visszaigazolására váró igényt. Egyik megoldás sem jóváhagyott még.
 - **Csak regisztrált, bejelentkezett felhasználó rendelhet.** A termékeket néző látogatók jogosultságáról még nem született döntés.
 - Online fizetésről, szállításról, rendelés-visszaigazolásról és a webshophoz hozzáférő csomagokról most nem született döntés. A korábbi Maximalista-csomaghoz felvetett **55 termékes limit továbbra is csak egyeztetendő javaslat**.
 
@@ -66,7 +67,7 @@ Első változatként érdemes lehet a termékeket minden látogatónak megmutatn
 - A saját hirdetések és az 55 termékes webshop pontos tartalma, működése, moderálása és díjazása külön megbeszélendő.
 - A „Mesterek hirdetései” fülben pontosan ki, mit hirdethet, és ez miben különbözik a munkabörzétől?
 - A termékek megtekintéséhez is szükséges regisztráció, vagy csak rendeléshez? Melyik csomagban hány termék jelenhet meg?
-- Az e-mailben elküldött kérés már kötelező rendelésnek számít, vagy az eladó visszaigazolásával válik azzá? Mi történik elfogyott készletnél vagy egyidejű rendelések esetén?
+- Az e-mailben elküldött kérés már kötelező rendelésnek számít, vagy az eladó visszaigazolásával válik azzá? **A tulajdonos későbbre halasztotta ezt a döntést.** Mi történik elfogyott készletnél vagy egyidejű rendelések esetén?
 - Ki kezeli a termékek jóváhagyását, az árak és készletek helyességét, valamint a szállítás, számlázás, elállás és panaszok szabályait?
 
 **Következő lépés:** további közös egyeztetés és a feltételek jóváhagyása. Addig nincs módosítás az adminban, a regisztrációban, a jogosultságokban, a navigációban vagy az éles oldalon.
