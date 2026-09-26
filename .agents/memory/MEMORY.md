@@ -1,5 +1,5 @@
 - [Workflow port monitoring requires .replit [[ports]]](port-mapping-fix.md) — workflows fail if localPort not listed in .replit [[ports]]; reuse existing mapped ports as workaround
-- [Loopia PHP cookie auth](loopia-php-cookie-auth.md) — setcookie() fails in browsers over HTTPS; must use header() directly with SameSite=Lax; Secure; also PHP sessions unreliable on Loopia shared hosting.
+- [Loopia PHP cookie auth](loopia-php-cookie-auth.md) — use explicit cookie headers and canonicalize www/apex before login; host-only cookies vanish across host redirects.
 - [Fagyi dark espresso theme](fagyi-dark-theme.md) — site-wide dark theme applied; coral primary kept for CTAs, gold accent for decorative elements.
 - [Szakmester.hu fejlesztési spec](szakmester-spec.md) — felhasználó által adott részletes UI/UX elvárások: 60km-es körzet, kabalafigurák, 3-lépéses képregény-animáció, marketing zóna fix szövegei.
 - [Future: iPhone admin app](iphone-admin-plan.md) — after go-live, build a mobile admin app (Expo) where user picks a site (fagyi/palacsinta) by tapping its logo, then manages that site's content; requested explicitly for iPhone use.

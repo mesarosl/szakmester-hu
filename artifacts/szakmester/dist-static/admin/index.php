@@ -8,6 +8,16 @@
 define('AUTH_COOKIE',    'sz_adm4');
 define('SITE_URL',       'https://www.szakmester.hu');
 
+// Keep the login form and its host-only session cookie on the same canonical host.
+// 307 preserves an already submitted form from an older cached apex login page.
+if (strtolower((string)($_SERVER['HTTP_HOST'] ?? '')) === 'szakmester.hu') {
+    $query = $_SERVER['QUERY_STRING'] ?? '';
+    if (!is_string($query) || preg_match('/[\r\n]/', $query)) $query = '';
+    header('Location: ' . SITE_URL . '/admin/' . ($query !== '' ? '?' . $query : ''),
+        true, ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' ? 307 : 302);
+    exit;
+}
+
 // ── Elérési utak ──────────────────────────────────────────────────────────────
 define('DATA_DIR',    __DIR__ . '/../data/');      // DB exportok (deploy felülírja)
 define('ADM_DIR',     __DIR__ . '/../admin-data/'); // Admin által kezelt adatok (NEM írja felül deploy)
