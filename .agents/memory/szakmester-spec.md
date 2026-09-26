@@ -98,7 +98,7 @@ description: Teljes fejlesztési feladatlista — főoldal + 5 modul, felhaszná
 
 ### Előfizetési csomagok
 - Ingyenes próbaidőszak is elérhető
-- Csomagok (árak később): 30 napos / 180 napos / 360 napos
+- Korábbi, már nem irányadó időtartam-javaslat: 30 napos / 180 napos / 360 napos. A tulajdonos újabb pontosítása szerint az aktiváláskor rögzítendő időtartamok 6, 8, 12 és 14 hónap; a fizetés utáni adategyeztetéses aktiválás és a nyitott kérdések a `docs/szakmester-csomagok-arjegyzek-jegyzet.md` fájlban szerepelnek.
 
 ---
 

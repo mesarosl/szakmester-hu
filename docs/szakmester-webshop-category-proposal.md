@@ -12,6 +12,7 @@ A nyilvános oldalnak cégek szerint és termékcsoportok szerint is böngészhe
 ## A webshop működési és jogosultsági modellje
 
 - **Cégek:** saját termékeiket maguk töltik fel a webshopba. Nem a szakmester.hu adminisztrációja viszi fel helyettük a termékeket.
+- **Csomagjogosultság:** a feltöltés nem jár automatikusan egy regisztrációval; a mester/cég aktív, admin által aktivált csomagjához tartozó jogokat ellenőrizni kell. Hogy pontosan melyik csomag jogosít webshopos feltöltésre, még nincs eldöntve; lásd `docs/szakmester-csomagok-arjegyzek-jegyzet.md`.
 - **Szakmester.hu adminisztráció:** létrehozza és kezeli a webshop alkategóriáit, ellenőrzi a cégek által beküldött termékeket, majd jóváhagyja vagy elutasítja azokat.
 - **Nyilvános webshop:** csak jóváhagyott termék jelenhet meg. A beküldött, még el nem bírált vagy elutasított termék nem lehet nyilvánosan böngészhető.
 - Az admin-felület termékkel kapcsolatos feladata **moderálás**, nem termékfeltöltés. A cégek saját feltöltőfelülete és az admin moderálási felülete külön szerepkör.

@@ -1,10 +1,20 @@
 # Szakmester.hu – csomagok és árjegyzék: egyeztetési jegyzet
 
-**Állapot: tervezet, nincs jóváhagyva.** Ez a dokumentum a tulajdonos elmondott elképzeléseit rögzíti. Nem jelent árváltoztatást, új csomag bevezetését vagy fejlesztési felhatalmazást. Konkrét díjak még nem hangzottak el.
+**Állapot: működési folyamat pontosítva; a konkrét árak és a csomagonkénti jogosultságok még nincsenek jóváhagyva.** Ez a dokumentum a tulajdonos elmondott elképzeléseit rögzíti. Nem jelent éles árváltoztatást, új csomag bevezetését vagy fejlesztési felhatalmazást. Konkrét díjak még nem hangzottak el.
 
 ## Csomagválasztás a regisztrációnál
 
 A regisztráló négy lehetőség közül választana: három állandó főcsomagból (**Minimalista**, **Profi**, **Maximalista**) és egy ideiglenes **Szerencse csomagból**.
+
+### Pontosított jelentkezési, fizetési és aktiválási folyamat
+
+1. Az alap regisztrációs űrlap már megmutatja az elérhető csomagokat, **áraikat és az egyes csomagok tényleges lehetőségeit**. A jelentkező ezek alapján eldönti, mire van szüksége, és kiválasztja a csomagot. A tényleges árakat még egyeztetni kell; üres vagy kitalált árakat nem szabad végleges ajánlatként feltüntetni.
+2. A jelentkező befizeti a választott csomag díját. Az űrlap kitöltése vagy a csomag kiválasztása **önmagában nem ad aktív mesterfiókot, jogosultságot vagy nyilvános megjelenést**.
+3. A szakmester.hu csapata a **befizetés ellenőrzése és az adatok egyeztetése után** véglegesíti a regisztrációt és aktiválja a kiválasztott csomagot, legfeljebb **24 órán belül**. A 24 óra pontos kezdőpontja (befizetés beérkezése vagy sikeres adategyeztetés) még tisztázandó; ne ígérjünk automatikus, azonnali aktiválást.
+4. Aktiváláskor az admin rögzíti a **kezdődátumot**, a választott **időtartamot** és a belőlük számított **lejárati dátumot**. Az elhangzott időtartamok **6, 8, 12 és 14 hónap**. A csomagokhoz és árakhoz rendelésüket még tisztázni kell; nem jelentik automatikusan négy külön csomag létrehozását.
+5. A mester csak az **aktív, még le nem járt csomagjához tartozó funkciókat** használhatja. A Maximalista-szinthez kötött lehetőségek más csomagban nem nyílnak meg pusztán attól, hogy valaki jelentkezett vagy befizetést jelzett. A jogosultságot a védett, admin által aktivált fiókadatból kell ellenőrizni, lejáratkor meg kell szűnnie.
+
+Ez a tulajdonos által pontosított **tervezett működés**, nem a jelenlegi regisztrációs űrlap és árjegyzék kész, éles funkcióinak leírása. A webshop termékfeltöltéséhez szükséges konkrét csomagszint továbbra is eldöntendő; a fizetés nem helyettesíti a beküldött termékek külön adminjóváhagyását.
 
 ### Ideiglenes Szerencse csomag
 
@@ -76,7 +86,8 @@ Első változatként érdemes lehet a termékeket minden látogatónak megmutatn
 
 ## Nyitott kérdések a következő beszélgetéshez
 
-- A három állandó csomag ára, időtartama, fizetési és megújítási feltételei; a Szerencse csomag próbaidejének vége után mi történik?
+- A három állandó csomag pontos ára és jogosultságai; a 6, 8, 12 és 14 hónapos időtartam mindegyikhez választható-e, vagy csomagonként eltér; a fizetés és megújítás feltételei; a Szerencse csomag próbaidejének vége után mi történik?
+- A legfeljebb 24 órás aktiválási határidő mely eseménynél kezdődik: a befizetés beérkezésekor vagy a sikeres adategyeztetéskor?
 - Pontosan mikor és hogyan számítjuk a 600 új regisztrációt? Egy cég többszöri jelentkezése beleszámít-e?
 - Milyen szabály alapján kapnak az itt nem nevesített települések 2–6 ajándék hónapot? A regisztrációkor megadott telephely alapján döntünk?
 - A Profi „egy másik ország” korlátja pontosan hogyan működik; kötelező-e ott tényleges telephely és helyi telefonszám?
