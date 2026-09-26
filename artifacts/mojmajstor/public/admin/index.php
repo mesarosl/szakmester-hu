@@ -1,4 +1,9 @@
 <?php
+// Legacy /admin/ entrypoint is intentionally Slovenia-only.
+if (!defined('COUNTRY')) {
+    header('Location: /admin/si/', true, 302);
+    exit;
+}
 // ══════════════════════════════════════════════════════════════════════════════
 //  MOJMAJSTOR.EU — Teljes Admin Panel v4.0
 //  Moderátorok • Hirdetés jóváhagyás • Tippek & Trükkök • Bannerek • Beállítások
@@ -12,24 +17,33 @@ define('ME_ADMIN_PASSWORD', 'mojmajstor-me2024');
 define('RS_ADMIN_PASSWORD', 'mojmajstor-rs2024');
 define('MK_ADMIN_PASSWORD', 'mojmajstor-mk2024');
 define('ADMIN_SALT',        'moj_v4_2024');
-define('AUTH_COOKIE',       'moj_adm4');
-define('COUNTRY_COOKIE',    'moj_country');
 define('SITE_URL',          'https://www.mojmajstor.eu');
 
-// ── Ország meghatározása (cookie alapján, default: si) ─────────────────────────
-$_moj_country = $_COOKIE[COUNTRY_COOKIE] ?? 'si';
-$_valid_countries = ['si', 'hr', 'ba', 'me', 'rs', 'mk'];
-if (!in_array($_moj_country, $_valid_countries)) $_moj_country = 'si';
-define('COUNTRY', $_moj_country);
+// Country is pinned by the URL-specific entrypoint; cookies never select data.
+$_valid_countries = ['si', 'hr', 'rs', 'me', 'ba', 'mk'];
+if (!defined('COUNTRY') || !in_array(COUNTRY, $_valid_countries, true)) {
+    header('Location: /admin/si/', true, 302);
+    exit;
+}
+define('AUTH_COOKIE', 'moj_adm4_' . COUNTRY);
+define('ADMIN_URL', SITE_URL . '/admin/' . COUNTRY . '/');
 $_country_labels = [
     'si' => '🇸🇮 Slovenija',
     'hr' => '🇭🇷 Hrvatska',
-    'ba' => '🇧🇦 Bosna i Hercegovina',
+    'ba' => '🇧🇦 BiH',
     'me' => '🇲🇪 Crna Gora',
     'rs' => '🇷🇸 Srbija',
     'mk' => '🇲🇰 Makedonija',
 ];
 define('COUNTRY_LABEL', $_country_labels[COUNTRY] ?? '🇸🇮 Slovenija');
+define('COUNTRY_ADMIN_LINKS', [
+    'si' => '🇸🇮 Slovenija',
+    'hr' => '🇭🇷 Hrvatska',
+    'rs' => '🇷🇸 Srbija',
+    'me' => '🇲🇪 Crna Gora',
+    'ba' => '🇧🇦 BiH',
+    'mk' => '🇲🇰 Makedonija',
+]);
 
 // ── Elérési utak (ország-specifikus) ──────────────────────────────────────────
 define('DATA_DIR',    __DIR__ . '/../data-' . COUNTRY . '/');
@@ -133,6 +147,7 @@ foreach ($defaults as $f => $d) {
 // ═══════════════════════════════════════════════════════════════════════════════
 function adminToken(string $c = ''): string {
     $c = $c ?: COUNTRY;
+    if ($c !== COUNTRY) return '';
     $pwMap = [
         'si' => SI_ADMIN_PASSWORD,
         'hr' => HR_ADMIN_PASSWORD,
@@ -141,26 +156,23 @@ function adminToken(string $c = ''): string {
         'rs' => RS_ADMIN_PASSWORD,
         'mk' => MK_ADMIN_PASSWORD,
     ];
-    $pw = $pwMap[$c] ?? SI_ADMIN_PASSWORD;
+    $pw = $pwMap[$c] ?? '';
     return hash('sha256', $pw . ':admin:' . ADMIN_SALT . ':' . $c);
 }
 function modToken(string $pw, string $uname): string {
-    return hash('sha256', $pw . ':mod:' . $uname . ':' . ADMIN_SALT);
+    return hash('sha256', $pw . ':mod:' . $uname . ':' . ADMIN_SALT . ':' . COUNTRY);
 }
 
 function getAuthUser(): ?array {
     if (!isset($_COOKIE[AUTH_COOKIE])) return null;
     $tok = $_COOKIE[AUTH_COOKIE];
-    foreach (['si','hr','ba','me','rs','mk'] as $_c) {
-        if ($tok === adminToken($_c)) {
-            $labels = ['si'=>'🇸🇮','hr'=>'🇭🇷','ba'=>'🇧🇦','me'=>'🇲🇪','rs'=>'🇷🇸','mk'=>'🇲🇰'];
-            return ['role'=>'admin','name'=>'Főadmin '.$labels[$_c],'perms'=>['all'],'country'=>$_c];
-        }
+    if ($tok === adminToken()) {
+        return ['role'=>'admin','name'=>'Főadmin '.COUNTRY_LABEL,'perms'=>['all'],'country'=>COUNTRY];
     }
     $mods = readJson(MODS_FILE);
     foreach ($mods as $m) {
         if (!empty($m['active']) && isset($m['token']) && $tok === $m['token']) {
-            return ['role' => 'moderator', 'name' => $m['name'], 'uname' => $m['username'], 'perms' => $m['permissions'] ?? []];
+            return ['role' => 'moderator', 'name' => $m['name'], 'uname' => $m['username'], 'perms' => $m['permissions'] ?? [], 'country' => COUNTRY];
         }
     }
     return null;
@@ -175,22 +187,16 @@ function canDo(string $p): bool {
     return in_array($p, $u['perms'], true) || in_array('all', $u['perms'], true);
 }
 
-function setCountryCookie(string $country): void {
-    $exp = gmdate('D, d-M-Y H:i:s T', time() + 2592000);
-    $secure = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? '; Secure' : '';
-    header("Set-Cookie: " . COUNTRY_COOKIE . "={$country}; Expires={$exp}; Max-Age=2592000; Path=/; HttpOnly; SameSite=Lax" . $secure, false);
-}
-
 function setCookieHeader(string $value, int $maxAge = 2592000): void {
     $exp = gmdate('D, d-M-Y H:i:s T', time() + $maxAge);
     $secure = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? '; Secure' : '';
-    header("Set-Cookie: " . AUTH_COOKIE . "={$value}; Expires={$exp}; Max-Age={$maxAge}; Path=/; HttpOnly; SameSite=Lax" . $secure);
+    header("Set-Cookie: " . AUTH_COOKIE . "={$value}; Expires={$exp}; Max-Age={$maxAge}; Path=/admin/" . COUNTRY . "/; HttpOnly; SameSite=Lax" . $secure);
 }
 
 // ── Kilépés ───────────────────────────────────────────────────────────────────
 if (isset($_POST['logout'])) {
     setCookieHeader('', -86400);
-    header('Location: ' . SITE_URL . '/admin/');
+    header('Location: ' . ADMIN_URL);
     exit;
 }
 
@@ -199,17 +205,14 @@ if (isset($_POST['login_pw'])) {
     $pw      = $_POST['login_pw'] ?? '';
     $uname   = trim($_POST['login_user'] ?? '');
     $role    = $_POST['login_role'] ?? 'admin';
-    $_vc = ['si','hr','ba','me','rs','mk'];
-    $loginC = in_array($_POST['login_country'] ?? 'si', $_vc) ? $_POST['login_country'] : 'si';
     $pwMap2 = ['si'=>SI_ADMIN_PASSWORD,'hr'=>HR_ADMIN_PASSWORD,'ba'=>BA_ADMIN_PASSWORD,
                'me'=>ME_ADMIN_PASSWORD,'rs'=>RS_ADMIN_PASSWORD,'mk'=>MK_ADMIN_PASSWORD];
 
     if ($role === 'admin') {
-        $validPw = $pwMap2[$loginC] ?? SI_ADMIN_PASSWORD;
+        $validPw = $pwMap2[COUNTRY];
         if ($pw === $validPw) {
-            setCountryCookie($loginC);
-            setCookieHeader(adminToken($loginC));
-            header('Location: ' . SITE_URL . '/admin/');
+            setCookieHeader(adminToken());
+            header('Location: ' . ADMIN_URL);
             exit;
         }
     }
@@ -218,9 +221,17 @@ if (isset($_POST['login_pw'])) {
         $mods = readJson(MODS_FILE);
         foreach ($mods as $m) {
             if ($m['username'] === $uname && !empty($m['active']) && isset($m['pw_hash']) && password_verify($pw, $m['pw_hash'])) {
-                setCookieHeader(modToken($pw, $uname));
-                // frissítjük a token-t az aktuális jelszóval
-                header('Location: ' . SITE_URL . '/admin/');
+                $m['token'] = modToken($pw, $uname);
+                foreach ($mods as &$storedMod) {
+                    if (($storedMod['id'] ?? null) === ($m['id'] ?? null)) {
+                        $storedMod['token'] = $m['token'];
+                        break;
+                    }
+                }
+                unset($storedMod);
+                writeJson(MODS_FILE, $mods);
+                setCookieHeader($m['token']);
+                header('Location: ' . ADMIN_URL);
                 exit;
             }
         }
@@ -1482,6 +1493,11 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
     <span class="szak">MOJ</span><span class="mester">MAJSTOR</span>
     <div style="font-size:.72rem;color:rgba(255,255,255,.55);margin-top:.2rem;font-weight:700"><?= COUNTRY_LABEL ?></div>
     <div style="font-size:.62rem;color:rgba(255,255,255,.28);margin-top:.1rem">Admin Panel v4</div>
+    <div style="display:flex;flex-wrap:wrap;gap:.25rem;margin-top:.55rem">
+      <?php foreach (COUNTRY_ADMIN_LINKS as $countryCode => $countryName): if ($countryCode === COUNTRY) continue; ?>
+      <a href="<?= h(SITE_URL . '/admin/' . $countryCode . '/') ?>" style="font-size:.58rem;color:rgba(255,255,255,.6);text-decoration:underline"><?= h($countryName) ?></a>
+      <?php endforeach; ?>
+    </div>
   </div>
   <nav class="mt-1">
     <a href="?tab=dashboard" class="<?= $tab==='dashboard'?'active':'' ?>">📊 Dashboard</a>
@@ -3895,22 +3911,10 @@ function showLogin(?string $err): void { ?>
 <div class="card p-5">
   <div class="text-center mb-4">
     <div><span class="szak">MOJ</span><span class="mester">MAJSTOR</span></div>
-    <div class="text-muted small mt-1 fw-bold">ADMIN PANEL</div>
+    <div class="text-muted small mt-1 fw-bold">ADMIN PANEL · <?= h(COUNTRY_LABEL) ?></div>
   </div>
   <?php if ($err): ?><div class="alert alert-danger rounded-3 py-2 text-center small"><?= htmlspecialchars($err, ENT_QUOTES) ?></div><?php endif; ?>
-  <form method="post" action="" id="loginForm">
-
-    <!-- Ország választó -->
-    <label class="form-label fw-bold mb-1">Zemlja / Country</label>
-    <div class="role-pills mb-3" style="flex-wrap:wrap;gap:.4rem">
-      <label><input type="radio" name="login_country" value="si" checked id="countrySI"><span class="role-pill">🇸🇮 Slovenija</span></label>
-      <label><input type="radio" name="login_country" value="hr" id="countryHR"><span class="role-pill">🇭🇷 Hrvatska</span></label>
-      <label><input type="radio" name="login_country" value="ba" id="countryBA"><span class="role-pill">🇧🇦 Bosna</span></label>
-      <label><input type="radio" name="login_country" value="me" id="countryME"><span class="role-pill">🇲🇪 Crna Gora</span></label>
-      <label><input type="radio" name="login_country" value="rs" id="countryRS"><span class="role-pill">🇷🇸 Srbija</span></label>
-      <label><input type="radio" name="login_country" value="mk" id="countryMK"><span class="role-pill">🇲🇰 Makedonija</span></label>
-    </div>
-
+  <form method="post" action="<?= h(ADMIN_URL) ?>" id="loginForm">
     <!-- Admin / Moderátor -->
     <label class="form-label fw-bold mb-1">Belépési típus</label>
     <div class="role-pills">
@@ -3925,6 +3929,14 @@ function showLogin(?string $err): void { ?>
     <input type="password" name="login_pw" class="form-control form-control-lg mb-3" placeholder="Jelszó" autofocus required autocomplete="current-password">
     <button type="submit" class="btn btn-orange w-100 fs-6">🔐 Belépés</button>
   </form>
+  <div class="text-center mt-3">
+    <div class="small fw-bold text-muted mb-1">Other country admin logins</div>
+    <div class="d-flex flex-wrap justify-content-center gap-2">
+      <?php foreach (COUNTRY_ADMIN_LINKS as $countryCode => $countryName): if ($countryCode === COUNTRY) continue; ?>
+      <a class="small" href="<?= h(SITE_URL . '/admin/' . $countryCode . '/') ?>"><?= h($countryName) ?></a>
+      <?php endforeach; ?>
+    </div>
+  </div>
   <div class="text-center mt-3"><small class="text-muted">www.mojmajstor.eu admin</small></div>
 </div>
 <script>

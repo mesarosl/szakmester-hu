@@ -80,6 +80,12 @@ Nagyon hasonlít a szakmester.hu főoldalához:
 - Ha a tulajdonos tartalmat készít → megjelenik minden oldalon a saját nyelvén
 - NINCS automatikus szinkron sehol — minden tartalom jóváhagyást igényel admintól/moderátortól
 
+Az országonkénti adminisztráció határa a szerver által rögzített ország legyen, ne egy böngészőből átírható országválasztó süti. A DE és AT, illetve a hat délszláv piac külön admin-munkamenetet és saját jóváhagyási adatokat használ.
+
+**Why:** Egy közös adminbelépőnél az ország-süti önmagában átállítható volt, így egy piac belépési állapotát másik piac adatai mellett is el lehetett fogadni.
+
+**How to apply:** Új admin- és moderációs funkciónál az adott URL-hez kötött országot és annak jogosultságát ellenőrizd minden írásnál; az országváltás új országpanelre vezet, nem jogosultságot vált a meglévő munkameneten belül.
+
 ## PREMIUM — Kereszthatáros hirdetés
 
 Mester/munkás hirdetés feladásakor pipálható régiók (térkép + lista):

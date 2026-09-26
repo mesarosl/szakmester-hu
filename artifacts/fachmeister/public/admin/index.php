@@ -8,15 +8,22 @@
 define('DE_ADMIN_PASSWORD', 'fachmeister-de2024');
 define('AT_ADMIN_PASSWORD', 'fachmeister-at2024');
 define('ADMIN_SALT',        'fach_v4_2024');
-define('AUTH_COOKIE',       'fach_adm4');
-define('COUNTRY_COOKIE',    'fach_country');
 define('SITE_URL',          'https://www.fachmeister.eu');
 
-// ── Ország meghatározása (cookie alapján, default: de) ─────────────────────────
-$_fach_country = $_COOKIE[COUNTRY_COOKIE] ?? 'de';
-if (!in_array($_fach_country, ['de', 'at'])) $_fach_country = 'de';
-define('COUNTRY', $_fach_country);
+// ── Ország meghatározása: kizárólag a megadott URL belépési pontja ──────────────
+if (!defined('PINNED_ADMIN_COUNTRY')) {
+    header('Location: /admin/de/', true, 302);
+    exit;
+}
+define('COUNTRY', PINNED_ADMIN_COUNTRY);
 define('COUNTRY_LABEL', COUNTRY === 'at' ? '🇦🇹 Österreich' : '🇩🇪 Deutschland');
+define('AUTH_COOKIE', 'fach_adm4_' . COUNTRY);
+define('ADMIN_URL', SITE_URL . '/admin/' . COUNTRY . '/');
+
+// A régi, közös cookie-kat érvénytelenítjük; azok többé nem adnak hozzáférést.
+$secureCookie = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? '; Secure' : '';
+header('Set-Cookie: fach_adm4=; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/; HttpOnly; SameSite=Lax' . $secureCookie, false);
+header('Set-Cookie: fach_country=; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/; HttpOnly; SameSite=Lax' . $secureCookie, false);
 
 // ── Elérési utak (ország-specifikus) ──────────────────────────────────────────
 define('DATA_DIR',    __DIR__ . '/../data-' . COUNTRY . '/');
@@ -107,23 +114,20 @@ function adminToken(string $c = ''): string {
     $pw = $c === 'at' ? AT_ADMIN_PASSWORD : DE_ADMIN_PASSWORD;
     return hash('sha256', $pw . ':admin:' . ADMIN_SALT . ':' . $c);
 }
-function modToken(string $pw, string $uname): string {
-    return hash('sha256', $pw . ':mod:' . $uname . ':' . ADMIN_SALT);
+function modToken(string $pw, string $uname, string $country = COUNTRY): string {
+    return hash('sha256', $pw . ':mod:' . $uname . ':' . ADMIN_SALT . ':' . $country);
 }
 
 function getAuthUser(): ?array {
     if (!isset($_COOKIE[AUTH_COOKIE])) return null;
     $tok = $_COOKIE[AUTH_COOKIE];
-    if ($tok === adminToken('de')) {
-        return ['role' => 'admin', 'name' => 'Főadmin 🇩🇪', 'perms' => ['all'], 'country' => 'de'];
-    }
-    if ($tok === adminToken('at')) {
-        return ['role' => 'admin', 'name' => 'Főadmin 🇦🇹', 'perms' => ['all'], 'country' => 'at'];
+    if ($tok === adminToken(COUNTRY)) {
+        return ['role' => 'admin', 'name' => COUNTRY === 'at' ? 'Főadmin 🇦🇹' : 'Főadmin 🇩🇪', 'perms' => ['all'], 'country' => COUNTRY];
     }
     $mods = readJson(MODS_FILE);
     foreach ($mods as $m) {
-        if (!empty($m['active']) && isset($m['token']) && $tok === $m['token']) {
-            return ['role' => 'moderator', 'name' => $m['name'], 'uname' => $m['username'], 'perms' => $m['permissions'] ?? []];
+        if (!empty($m['active']) && ($m['token_country'] ?? null) === COUNTRY && isset($m['token']) && hash_equals((string)$m['token'], $tok)) {
+            return ['role' => 'moderator', 'name' => $m['name'], 'uname' => $m['username'], 'perms' => $m['permissions'] ?? [], 'country' => COUNTRY];
         }
     }
     return null;
@@ -138,22 +142,16 @@ function canDo(string $p): bool {
     return in_array($p, $u['perms'], true) || in_array('all', $u['perms'], true);
 }
 
-function setCountryCookie(string $country): void {
-    $exp = gmdate('D, d-M-Y H:i:s T', time() + 2592000);
-    $secure = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? '; Secure' : '';
-    header("Set-Cookie: " . COUNTRY_COOKIE . "={$country}; Expires={$exp}; Max-Age=2592000; Path=/; HttpOnly; SameSite=Lax" . $secure, false);
-}
-
 function setCookieHeader(string $value, int $maxAge = 2592000): void {
     $exp = gmdate('D, d-M-Y H:i:s T', time() + $maxAge);
     $secure = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? '; Secure' : '';
-    header("Set-Cookie: " . AUTH_COOKIE . "={$value}; Expires={$exp}; Max-Age={$maxAge}; Path=/; HttpOnly; SameSite=Lax" . $secure);
+    header("Set-Cookie: " . AUTH_COOKIE . "={$value}; Expires={$exp}; Max-Age={$maxAge}; Path=/admin/" . COUNTRY . "/; HttpOnly; SameSite=Lax" . $secure);
 }
 
 // ── Kilépés ───────────────────────────────────────────────────────────────────
 if (isset($_POST['logout'])) {
     setCookieHeader('', -86400);
-    header('Location: ' . SITE_URL . '/admin/');
+    header('Location: ' . ADMIN_URL);
     exit;
 }
 
@@ -162,25 +160,25 @@ if (isset($_POST['login_pw'])) {
     $pw      = $_POST['login_pw'] ?? '';
     $uname   = trim($_POST['login_user'] ?? '');
     $role    = $_POST['login_role'] ?? 'admin';
-    $loginC  = in_array($_POST['login_country'] ?? 'de', ['de', 'at']) ? $_POST['login_country'] : 'de';
 
     if ($role === 'admin') {
-        $validPw = $loginC === 'at' ? AT_ADMIN_PASSWORD : DE_ADMIN_PASSWORD;
+        $validPw = COUNTRY === 'at' ? AT_ADMIN_PASSWORD : DE_ADMIN_PASSWORD;
         if ($pw === $validPw) {
-            setCountryCookie($loginC);
-            setCookieHeader(adminToken($loginC));
-            header('Location: ' . SITE_URL . '/admin/');
+            setCookieHeader(adminToken(COUNTRY));
+            header('Location: ' . ADMIN_URL);
             exit;
         }
     }
 
     if ($role === 'moderator' && $uname) {
         $mods = readJson(MODS_FILE);
-        foreach ($mods as $m) {
+        foreach ($mods as $index => $m) {
             if ($m['username'] === $uname && !empty($m['active']) && isset($m['pw_hash']) && password_verify($pw, $m['pw_hash'])) {
-                setCookieHeader(modToken($pw, $uname));
-                // frissítjük a token-t az aktuális jelszóval
-                header('Location: ' . SITE_URL . '/admin/');
+                $mods[$index]['token'] = modToken($pw, $uname, COUNTRY);
+                $mods[$index]['token_country'] = COUNTRY;
+                writeJson(MODS_FILE, $mods);
+                setCookieHeader($mods[$index]['token']);
+                header('Location: ' . ADMIN_URL);
                 exit;
             }
         }
@@ -845,7 +843,8 @@ if ($tab === 'mods' && isAdmin()) {
             ]);
             if ($pw) {
                 $item['pw_hash'] = password_hash($pw, PASSWORD_DEFAULT);
-                $item['token']   = modToken($pw, $uname);
+                $item['token']   = modToken($pw, $uname, COUNTRY);
+                $item['token_country'] = COUNTRY;
             }
             if ($id) { foreach ($mods as &$m) { if ($m['id'] === $id) { $m = $item; break; } } }
             else { $mods[] = $item; }
@@ -1442,6 +1441,9 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
     <span class="szak">FACH</span><span class="mester">MEISTER</span>
     <div style="font-size:.72rem;color:rgba(255,255,255,.55);margin-top:.2rem;font-weight:700"><?= COUNTRY_LABEL ?></div>
     <div style="font-size:.62rem;color:rgba(255,255,255,.28);margin-top:.1rem">Admin Panel v4</div>
+    <a href="<?= SITE_URL ?>/admin/<?= COUNTRY === 'at' ? 'de' : 'at' ?>/" style="display:block;font-size:.68rem;color:#f97316;margin-top:.3rem">
+      Wechseln zu <?= COUNTRY === 'at' ? '🇩🇪 Deutschland' : '🇦🇹 Österreich' ?>
+    </a>
   </div>
   <nav class="mt-1">
     <a href="?tab=dashboard" class="<?= $tab==='dashboard'?'active':'' ?>">📊 Dashboard</a>
@@ -3856,17 +3858,10 @@ function showLogin(?string $err): void { ?>
   <div class="text-center mb-4">
     <div><span class="szak">FACH</span><span class="mester">MEISTER</span></div>
     <div class="text-muted small mt-1 fw-bold">ADMIN PANEL</div>
+    <div class="text-muted small mt-2 fw-bold"><?= COUNTRY_LABEL ?></div>
   </div>
   <?php if ($err): ?><div class="alert alert-danger rounded-3 py-2 text-center small"><?= htmlspecialchars($err, ENT_QUOTES) ?></div><?php endif; ?>
   <form method="post" action="" id="loginForm">
-
-    <!-- Ország választó -->
-    <label class="form-label fw-bold mb-1">Ország</label>
-    <div class="role-pills mb-3">
-      <label><input type="radio" name="login_country" value="de" checked id="countryDE"><span class="role-pill">🇩🇪 Deutschland</span></label>
-      <label><input type="radio" name="login_country" value="at" id="countryAT"><span class="role-pill">🇦🇹 Österreich</span></label>
-    </div>
-
     <!-- Admin / Moderátor -->
     <label class="form-label fw-bold mb-1">Belépési típus</label>
     <div class="role-pills">
@@ -3881,6 +3876,11 @@ function showLogin(?string $err): void { ?>
     <input type="password" name="login_pw" class="form-control form-control-lg mb-3" placeholder="Jelszó" autofocus required autocomplete="current-password">
     <button type="submit" class="btn btn-orange w-100 fs-6">🔐 Belépés</button>
   </form>
+  <div class="text-center mt-3">
+    <a href="<?= SITE_URL ?>/admin/<?= COUNTRY === 'at' ? 'de' : 'at' ?>/" class="small">
+      <?= COUNTRY === 'at' ? '🇩🇪 Deutschland' : '🇦🇹 Österreich' ?> Admin-Login
+    </a>
+  </div>
   <div class="text-center mt-3"><small class="text-muted">www.fachmeister.eu admin</small></div>
 </div>
 <script>
