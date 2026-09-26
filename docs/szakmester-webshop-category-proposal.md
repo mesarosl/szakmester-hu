@@ -1,6 +1,6 @@
-# Szakmester.hu webshop – kategóriajavaslat egyeztetésre
+# Szakmester.hu webshop – jóváhagyott kategóriák
 
-**Állapot: NEM JÓVÁHAGYOTT JAVASLAT.** Az itt szereplő alkategóriákat nem szabad élesíteni, amíg a tulajdonos kifejezetten jóvá nem hagyja őket.
+**Állapot: JÓVÁHAGYVA (2026-09-27).** A tulajdonos a három termékfőcsoportot és az alábbi alkategóriákat kifejezetten jóváhagyta. Új nevekhez vagy átcsoportosításhoz újabb egyeztetés kell.
 
 ## Két külön böngészési szempont
 
@@ -9,18 +9,16 @@
 
 A nyilvános oldalnak cégek szerint és termékcsoportok szerint is böngészhetőnek kell lennie. Valódi céget vagy terméket nem jelenítünk meg próbaadatként. Termékfeltöltés, jóváhagyás, rendelés és az ehhez tartozó adminfelület későbbi szakasz.
 
-## Javasolt terméktaxonómia
+## Jóváhagyott terméktaxonómia
 
-| Főcsoport | Lehetséges alkategóriák, jóváhagyásra várnak |
+| Főcsoport | Alkategóriák |
 | --- | --- |
 | **Ház/lakás termékek** | Építőanyagok; Szerelvények; Szerszámok és gépek; Otthon és lakberendezés |
 | **Autós termékek** | Alkatrészek; Autós szerszámok; Ápolás és tisztítás; Autós kiegészítők |
 | **Egyéb termékek** | Munkavédelmi felszerelések; Kerti és kültéri termékek; Ipari kellékek; Szezonális termékek |
 
-## Nyitott jóváhagyási pontok
+## Későbbi adminrészben eldöntendő
 
-- A három termékfőcsoport nyilvános neve megfelel-e pontosan?
-- Melyik javasolt alkategória maradjon, mit kell átnevezni, elhagyni vagy hozzáadni?
 - Egy termék több termék-alkategóriába is kerülhet-e? A megjelenés tervezéséhez egy elsődleges alkategóriával számolunk, amíg más döntés nem születik.
 
-Jóváhagyás után először a nyilvános, reszponzív webshop megjelenés és a valós adatok hiányában is őszinte üres állapot készül el. Az adminrész külön későbbi lépés.
+Először a nyilvános, reszponzív webshop megjelenés és a valós adatok hiányában is őszinte üres állapot készül el. Az adminrész külön későbbi lépés.
