@@ -5,6 +5,12 @@
 >
 > A replben más projektek is vannak (fagyi.com, palacsinta.com) — ezek másodlagosak.
 
+## Jelenlegi fejlesztési fókusz
+
+- A tulajdonos kérése szerint jelenleg **csak a szakmester.hu oldalon** végzünk javításokat és változtatásokat.
+- A többi oldal (beleértve a testvéroldalakat is) módosításával várni kell addig, amíg a szakmester.hu elkészül, és a tulajdonos külön jelzi, hogy továbbléphetünk rájuk.
+- Ez nem jelenti a többi projekthez kapcsolódó korábbi ötletek vagy feladatok törlését; egyelőre nem hajtjuk végre őket.
+
 ## Run & Operate
 
 - `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
