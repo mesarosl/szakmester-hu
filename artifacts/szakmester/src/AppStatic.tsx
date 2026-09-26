@@ -19,6 +19,7 @@ import { MasterProfile } from "@/pages/MasterProfile";
 import { JobDetail } from "@/pages/JobDetail";
 import { MesterségekLeirasa } from "@/pages/MesterségekLeirasa";
 import { KategoriaLeiras } from "@/pages/KategoriaLeiras";
+import { SubcategoryDetail } from "@/components/categories/Subcategories";
 import { TippekTrukkok } from "@/pages/TippekTrukkok";
 import { HirdetesFeladasa } from "@/pages/HirdetesFeladasa";
 import { Reklamanyagok } from "@/pages/Reklamanyagok";
@@ -82,6 +83,7 @@ function Router() {
         <Route path="/regisztracio/megrendelo" component={MegrendeloRegisztracio} />
         <Route path="/belepés" component={Belepés} />
         <Route path="/mesterségek" component={MesterségekLeirasa} />
+        <Route path="/mesterségek/:slug/:subslug" component={SubcategoryDetail} />
         <Route path="/mesterségek/:slug" component={KategoriaLeiras} />
         <Route component={NotFound} />
       </Switch>

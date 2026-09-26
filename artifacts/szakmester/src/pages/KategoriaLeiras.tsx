@@ -4,6 +4,7 @@ import { useSeo } from "@/hooks/useSeo";
 import { ArrowLeft, CheckCircle, Tag, Wrench, Search } from "lucide-react";
 import { CategoryIcon } from "@/lib/categoryIcons";
 import { useCategoryGroups } from "@/lib/categories-live";
+import { SubcategoryList } from "@/components/categories/Subcategories";
 
 interface CategoryPage {
   id: number;
@@ -105,6 +106,7 @@ export function KategoriaLeiras() {
               Vissza a mesterségek listájára
             </Link>
           </div>
+          <SubcategoryList parentSlug={slug} />
         </div>
       ) : (
         <>
@@ -220,6 +222,7 @@ export function KategoriaLeiras() {
               </div>
             </div>
           </div>
+          <SubcategoryList parentSlug={slug} />
         </>
       )}
     </div>

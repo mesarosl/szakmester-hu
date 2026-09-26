@@ -29,6 +29,7 @@ define('PENDING_MEGRENDELO_FILE', ADM_DIR . 'pending-megrendelo.json');
 define('EXTRA_CATEGORIES_FILE',  ADM_DIR . 'extra-categories.json');
 define('CATEGORY_PAGES_FILE',    ADM_DIR . 'category-pages.json');
 define('CATEGORIES_DATA_FILE',   DATA_DIR . 'categories.json');
+define('SUBCATEGORIES_FILE',      ADM_DIR . 'subcategories.json');
 define('PRICING_FILE',           ADM_DIR . 'pricing.json');
 define('PRICING_DEFAULT_FILE',   DATA_DIR . 'pricing-default.json');
 
@@ -175,6 +176,20 @@ function readJson(string $f): array {
 function readCategoryPages(): array {
     // A régi leírásokat az első mentésig is megőrizzük; az üres védett fájl már szándékos állapot.
     return readJson(file_exists(CATEGORY_PAGES_FILE) ? CATEGORY_PAGES_FILE : DATA_DIR . 'category-pages.json');
+}
+function readSubcategories(): ?array {
+    if (!file_exists(SUBCATEGORIES_FILE)) return [];
+    $data = json_decode((string)@file_get_contents(SUBCATEGORIES_FILE), true);
+    return is_array($data) && array_is_list($data) ? $data : null;
+}
+function writeSubcategories(array $items): bool {
+    $json = json_encode($items, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
+    if ($json === false) return false;
+    $temp = @tempnam(ADM_DIR, 'subcategories-');
+    if ($temp === false) return false;
+    $saved = @file_put_contents($temp, $json) === strlen($json) && @rename($temp, SUBCATEGORIES_FILE);
+    if (!$saved) @unlink($temp);
+    return $saved;
 }
 function writeJson(string $f, array $d): bool {
     $json = json_encode($d, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
@@ -478,6 +493,7 @@ $tabPerms = [
     'content'      => 'admin_only',
     'analytics'    => 'admin_only',
     'categories'   => 'admin_only',
+    'subcategories'=> 'admin_only',
     'category-seo' => 'admin_only',
 ];
 if (isset($tabPerms[$tab])) {
@@ -914,11 +930,18 @@ if ($tab === 'categories') {
         $oldCat = $id2 ? (current(array_filter($cats, fn($c) => (int)($c['id'] ?? 0) === $id2)) ?: null) : null;
         $linkedPage = $oldCat && ($oldCat['slug'] ?? '') !== $slug
             && count(array_filter(readCategoryPages(), fn($p) => ($p['slug'] ?? '') === $oldCat['slug'])) > 0;
-        if ($item['name'] === '' || $slug === '' || !in_array($item['group'], ['haz', 'auto', 'egyeb'], true) || $duplicate || $linkedPage) {
+        $existingChildren = readSubcategories();
+        $hasChildren = $oldCat && count(array_filter($existingChildren ?? [], fn($s) => ($s['parentSlug'] ?? '') === $oldCat['slug'])) > 0;
+        $changedParent = $hasChildren && (($oldCat['slug'] ?? '') !== $slug || ($oldCat['group'] ?? '') !== $item['group']);
+        if ($existingChildren === null || $item['name'] === '' || $slug === '' || !in_array($item['group'], ['haz', 'auto', 'egyeb'], true) || $duplicate || $linkedPage || $changedParent) {
             $msgType = 'error';
-            $msg = $linkedPage
+            $msg = $existingChildren === null
+                ? 'Az alkategória-adatfájl nem olvasható; a kategória nem módosult.'
+                : ($changedParent
+                ? 'A kategória slugja vagy főcsoportja nem módosítható, amíg alkategóriái vannak.'
+                : ($linkedPage
                 ? 'Ehhez a kategóriához már tartozik leírás. Az URL-azonosító módosítása külön átirányítást igényel; a kategória nem lett mentve.'
-                : 'A név, az egyedi URL-azonosító és a három csoport egyike kötelező. A kategória nem lett mentve.';
+                : 'A név, az egyedi URL-azonosító és a három csoport egyike kötelező. A kategória nem lett mentve.'));
         } else {
             if ($id2) { foreach ($cats as &$c) { if ($c['id'] === $id2) { $c = $item; break; } } }
             else { $cats[] = $item; }
@@ -931,7 +954,11 @@ if ($tab === 'categories') {
         $did = (int)$_GET['id'];
         $oldCat = current(array_filter($cats, fn($c) => (int)($c['id'] ?? 0) === $did)) ?: null;
         $hasPage = $oldCat && count(array_filter(readCategoryPages(), fn($p) => ($p['slug'] ?? '') === $oldCat['slug'])) > 0;
-        if ($hasPage) { $msgType = 'error'; $msg = 'Előbb törölje a kategória leírását, majd a kategóriát.'; }
+        $existingChildren = readSubcategories();
+        $hasChildren = $oldCat && count(array_filter($existingChildren ?? [], fn($s) => ($s['parentSlug'] ?? '') === $oldCat['slug'])) > 0;
+        if ($existingChildren === null) { $msgType = 'error'; $msg = 'Az alkategóriák adatai nem olvashatók; a kategória nem törölhető.'; }
+        elseif ($hasChildren) { $msgType = 'error'; $msg = 'Előbb törölje az alkategóriákat, majd a kategóriát.'; }
+        elseif ($hasPage) { $msgType = 'error'; $msg = 'Előbb törölje a kategória leírását, majd a kategóriát.'; }
         else {
             $cats = array_values(array_filter($cats, fn($c) => $c['id'] !== $did));
             writeJson(CATEGORIES_DATA_FILE, $cats); $msg = 'Kategória törölve.'; $action = '';
@@ -941,6 +968,62 @@ if ($tab === 'categories') {
         $tid = (int)$_GET['id'];
         foreach ($cats as &$c) { if ($c['id'] === $tid) { $c['isActive'] = !($c['isActive'] ?? true); break; } }
         writeJson(CATEGORIES_DATA_FILE, $cats); $msg = 'Állapot módosítva.'; $action = '';
+    }
+}
+
+// ── ALKATEGÓRIÁK ──────────────────────────────────────────────────────────────
+if ($tab === 'subcategories' && isAdmin() && $_SERVER['REQUEST_METHOD'] === 'POST') {
+    $children = readSubcategories();
+    if ($children === null) {
+        $msgType = 'error';
+        $msg = 'Az alkategória-adatfájl nem olvasható. Nem történt mentés.';
+    } elseif ($action === 'save') {
+        $id2 = isset($_GET['id']) ? (int)$_GET['id'] : 0;
+        $old = $id2 ? (current(array_filter($children, fn($s) => (int)($s['id'] ?? 0) === $id2)) ?: null) : null;
+        $parent = trim((string)($_POST['parentSlug'] ?? ''));
+        $slug = strtolower(trim((string)($_POST['slug'] ?? '')));
+        $name = trim((string)($_POST['name'] ?? ''));
+        $catalogue = readJson(CATEGORIES_DATA_FILE);
+        $parentExists = count(array_filter($catalogue, fn($c) => ($c['slug'] ?? '') === $parent)) === 1;
+        $duplicate = count(array_filter($children, fn($s) =>
+            ($s['parentSlug'] ?? '') === $parent && ($s['slug'] ?? '') === $slug && (int)($s['id'] ?? 0) !== $id2)) > 0;
+        if (($id2 && !$old) || !$parentExists || $name === '' || !preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/', $slug) ||
+            $duplicate || ($old && (($old['parentSlug'] ?? '') !== $parent || ($old['slug'] ?? '') !== $slug))) {
+            $msgType = 'error';
+            $msg = 'Válasszon létező szülőt, adjon meg nevet és egyedi, ékezet nélküli slugot. A mentett alkategória szülője és URL-je nem változtatható.';
+        } else {
+            $entry = [
+                'id' => $old['id'] ?? nextId($children),
+                'parentSlug' => $parent,
+                'slug' => $slug,
+                'name' => $name,
+                'shortDescription' => trim((string)($_POST['shortDescription'] ?? '')),
+                'description' => trim((string)($_POST['description'] ?? '')),
+                'metaTitle' => trim((string)($_POST['metaTitle'] ?? '')),
+                'metaDescription' => trim((string)($_POST['metaDescription'] ?? '')),
+                'keywords' => trim((string)($_POST['keywords'] ?? '')),
+                'sortOrder' => (int)($_POST['sortOrder'] ?? 0),
+                'isActive' => isset($_POST['isActive']),
+            ];
+            if ($old) {
+                foreach ($children as &$child) { if ((int)$child['id'] === $id2) { $child = $entry; break; } }
+                unset($child);
+            } else $children[] = $entry;
+            if (writeSubcategories($children)) {
+                $msg = 'Alkategória mentve.'; $action = '';
+            } else {
+                $msgType = 'error'; $msg = 'A mentés sikertelen; az éles adat nem változott.';
+            }
+        }
+    } elseif ($action === 'delete') {
+        $id2 = (int)($_POST['id'] ?? 0);
+        $found = $id2 > 0 && count(array_filter($children, fn($s) => (int)($s['id'] ?? 0) === $id2)) === 1;
+        if ($found) $children = array_values(array_filter($children, fn($s) => (int)($s['id'] ?? 0) !== $id2));
+        if ($found && writeSubcategories($children)) {
+            $msg = 'Alkategória törölve.'; $action = '';
+        } else {
+            $msgType = 'error'; $msg = 'Az alkategória törlése sikertelen.';
+        }
     }
 }
 
@@ -1971,6 +2054,7 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
     <a href="?tab=info-strip" class="<?= $tab==='info-strip'?'active':'' ?>">📣 Infósáv</a>
     <div class="nav-sep">Kategóriák</div>
     <a href="?tab=categories" class="<?= $tab==='categories'?'active':'' ?>">📂 Kategóriák <span class="badge-cnt"><?= count($catsData) ?></span></a>
+    <a href="?tab=subcategories" class="<?= $tab==='subcategories'?'active':'' ?>">↳ Alkategóriák <span class="badge-cnt"><?= count(readSubcategories() ?? []) ?></span></a>
     <a href="?tab=category-seo" class="<?= $tab==='category-seo'?'active':'' ?>">📄 Kategória leírások <span class="badge-cnt"><?= count($catPages) ?></span></a>
     <div class="nav-sep">Adminisztráció</div>
     <a href="?tab=mods" class="<?= $tab==='mods'?'active':'' ?>">👤 Moderátorok <span class="badge-cnt"><?= count($mods) ?></span></a>
@@ -3910,7 +3994,8 @@ $groups = ['haz'=>'🏠 Ház & Lakás','auto'=>'🚗 Autó & Jármű','egyeb'=>'
         </td>
         <td>
           <a href="?tab=categories&action=edit&id=<?= $c['id'] ?>" class="btn btn-sm btn-outline-primary me-1">✏️</a>
-          <a href="?tab=category-seo&action=edit&slug=<?= urlencode($c['slug']) ?>" class="btn btn-sm btn-outline-secondary me-1">📄 Leírás</a>
+            <a href="?tab=category-seo&action=edit&slug=<?= urlencode($c['slug']) ?>" class="btn btn-sm btn-outline-secondary me-1">📄 Leírás</a>
+            <a href="?tab=subcategories&action=edit&parent=<?= urlencode($c['slug']) ?>" class="btn btn-sm btn-outline-secondary me-1">↳ Alkategória</a>
           <a href="?tab=categories&action=delete&id=<?= $c['id'] ?>" class="btn btn-sm btn-outline-danger" onclick="return confirm('Biztosan törlöd?')">🗑️</a>
         </td>
       </tr>
@@ -3920,6 +4005,85 @@ $groups = ['haz'=>'🏠 Ház & Lakás','auto'=>'🚗 Autó & Jármű','egyeb'=>'
   </div>
 </div>
 <?php endforeach; ?>
+<?php
+
+// ── ALKATEGÓRIÁK ──────────────────────────────────────────────────────────────
+elseif ($tab === 'subcategories' && isAdmin()):
+$children = readSubcategories();
+$catalogue = array_values(array_filter(readJson(CATEGORIES_DATA_FILE), fn($c) => !empty($c['slug'])));
+$parents = array_column($catalogue, null, 'slug');
+$editChild = $children !== null && $action === 'edit' && $id
+    ? (current(array_filter($children, fn($s) => (int)($s['id'] ?? 0) === $id)) ?: null)
+    : null;
+$selectedParent = $editChild['parentSlug'] ?? (string)($_GET['parent'] ?? '');
+$groupNames = ['haz' => 'Ház & Lakás', 'auto' => 'Autó & Jármű', 'egyeb' => 'Egyéb szolgáltatások'];
+?>
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div><h4 class="mb-0">↳ Alkategóriák</h4><small class="text-muted">A három főcsoport és a meglévő kategóriák változatlanok. Itt egyenként vehet fel alkategóriákat.</small></div>
+  <a href="?tab=subcategories&action=edit" class="btn btn-orange btn-sm">+ Új alkategória</a>
+</div>
+<?php if ($children === null): ?>
+  <div class="alert alert-danger">Az alkategória-adatfájl hibás vagy nem olvasható. A biztonság kedvéért a szerkesztés leállt.</div>
+<?php else: ?>
+<?php if ($msg): ?><div class="alert alert-<?= $msgType === 'success' ? 'success' : 'danger' ?>"><?= h($msg) ?></div><?php endif; ?>
+<?php if ($action === 'edit'): ?>
+<div class="card shadow-sm mb-4">
+  <div class="card-header fw-bold"><?= $editChild ? 'Alkategória szerkesztése' : 'Új alkategória' ?></div>
+  <div class="card-body">
+    <form method="post" action="?tab=subcategories&action=save<?= $editChild ? '&id='.(int)$editChild['id'] : '' ?>">
+      <div class="row g-3">
+        <div class="col-md-6"><label class="form-label fw-semibold" for="subcategory-parent">Szülőkategória *</label>
+          <select id="subcategory-parent" name="parentSlug" class="form-select" required <?= $editChild ? 'disabled' : '' ?>>
+            <option value="">Válasszon meglévő kategóriát…</option>
+            <?php foreach ($groupNames as $groupCode => $groupName): ?>
+              <optgroup label="<?= h($groupName) ?>">
+              <?php foreach ($catalogue as $cat): if (($cat['group'] ?? '') !== $groupCode) continue; ?>
+                <option value="<?= h($cat['slug']) ?>" <?= $selectedParent === $cat['slug'] ? 'selected' : '' ?>><?= h($cat['name']) ?><?= ($cat['isActive'] ?? true) ? '' : ' (inaktív)' ?></option>
+              <?php endforeach; ?>
+              </optgroup>
+            <?php endforeach; ?>
+          </select>
+          <?php if ($editChild): ?><input type="hidden" name="parentSlug" value="<?= h($editChild['parentSlug']) ?>"><?php endif; ?>
+        </div>
+        <div class="col-md-6"><label class="form-label fw-semibold" for="subcategory-name">Alkategória neve *</label><input id="subcategory-name" name="name" class="form-control" required maxlength="150" value="<?= h($editChild['name'] ?? '') ?>" placeholder="pl. Fa nyílászárók szigetelése"></div>
+        <div class="col-md-6"><label class="form-label fw-semibold" for="subcategory-slug">Slug (URL-azonosító) *</label><input id="subcategory-slug" name="slug" class="form-control font-monospace" required pattern="[a-z0-9]+(-[a-z0-9]+)*" value="<?= h($editChild['slug'] ?? '') ?>" placeholder="fa-nyilaszarok-szigetelese" <?= $editChild ? 'readonly' : '' ?>><small class="text-muted">Kisbetű, szám és kötőjel. Mentés után az URL nem módosítható.</small></div>
+        <div class="col-md-3"><label class="form-label fw-semibold" for="subcategory-order">Sorrend</label><input id="subcategory-order" name="sortOrder" type="number" class="form-control" value="<?= (int)($editChild['sortOrder'] ?? 0) ?>"></div>
+        <div class="col-md-3 d-flex align-items-center"><label class="form-check-label fw-semibold"><input type="checkbox" name="isActive" value="1" class="form-check-input me-2" <?= ($editChild['isActive'] ?? false) ? 'checked' : '' ?>>Nyilvánosan látható</label></div>
+        <div class="col-12"><label class="form-label fw-semibold" for="subcategory-short">Rövid leírás</label><textarea id="subcategory-short" name="shortDescription" rows="2" class="form-control"><?= h($editChild['shortDescription'] ?? '') ?></textarea></div>
+        <div class="col-12"><label class="form-label fw-semibold" for="subcategory-description">Részletes leírás</label><textarea id="subcategory-description" name="description" rows="5" class="form-control"><?= h($editChild['description'] ?? '') ?></textarea></div>
+        <div class="col-md-6"><label class="form-label fw-semibold" for="subcategory-title">SEO cím (meta title)</label><input id="subcategory-title" name="metaTitle" maxlength="160" class="form-control" value="<?= h($editChild['metaTitle'] ?? '') ?>"></div>
+        <div class="col-md-6"><label class="form-label fw-semibold" for="subcategory-meta">SEO leírás (meta description)</label><textarea id="subcategory-meta" name="metaDescription" maxlength="320" rows="2" class="form-control"><?= h($editChild['metaDescription'] ?? '') ?></textarea></div>
+        <div class="col-12"><label class="form-label fw-semibold" for="subcategory-keywords">Kulcsszavak (vesszővel elválasztva)</label><input id="subcategory-keywords" name="keywords" class="form-control" value="<?= h($editChild['keywords'] ?? '') ?>"></div>
+      </div>
+      <p class="small text-muted mt-3 mb-2">Mentés után az alkategória a szülőkategória oldalán jelenik meg, ha a „Nyilvánosan látható” be van jelölve. A hirdetések és regisztrációk továbbra is szünetelnek.</p>
+      <button type="submit" class="btn btn-orange">Mentés</button>
+      <a href="?tab=subcategories" class="btn btn-outline-secondary ms-2">Mégse</a>
+    </form>
+  </div>
+</div>
+<?php endif; ?>
+<?php foreach ($groupNames as $groupCode => $groupName): ?>
+  <?php $groupChildren = array_values(array_filter($children, fn($s) => ($parents[$s['parentSlug'] ?? '']['group'] ?? '') === $groupCode));
+    usort($groupChildren, fn($a, $b) => strcmp($parents[$a['parentSlug']]['name'] ?? '', $parents[$b['parentSlug']]['name'] ?? '')
+      ?: ((int)($a['sortOrder'] ?? 0) <=> (int)($b['sortOrder'] ?? 0))); ?>
+  <?php if (!$groupChildren) continue; ?>
+  <div class="card shadow-sm mb-4"><div class="card-header fw-bold"><?= h($groupName) ?> <span class="badge bg-secondary"><?= count($groupChildren) ?></span></div>
+    <div class="table-responsive"><table class="table table-hover align-middle mb-0">
+      <thead><tr><th>Szülőkategória</th><th>Alkategória</th><th>Slug</th><th>Sorrend</th><th>Állapot</th><th>Műveletek</th></tr></thead>
+      <tbody><?php foreach ($groupChildren as $child): ?>
+        <tr><td><?= h($parents[$child['parentSlug']]['name'] ?? $child['parentSlug']) ?></td><td class="fw-semibold"><?= h($child['name']) ?></td><td><code><?= h($child['slug']) ?></code></td><td><?= (int)($child['sortOrder'] ?? 0) ?></td><td><?= !empty($child['isActive']) ? 'Aktív' : 'Piszkozat' ?></td>
+          <td>
+            <a href="?tab=subcategories&action=edit&id=<?= (int)$child['id'] ?>" class="btn btn-sm btn-outline-primary">Szerkesztés</a>
+            <form method="post" action="?tab=subcategories&action=delete" class="d-inline" onsubmit="return confirm('Biztosan törli az alkategóriát? A régi URL megszűnik.')">
+              <input type="hidden" name="id" value="<?= (int)$child['id'] ?>"><button type="submit" class="btn btn-sm btn-outline-danger">Törlés</button>
+            </form>
+          </td>
+        </tr>
+      <?php endforeach; ?></tbody>
+    </table></div>
+  </div>
+<?php endforeach; ?>
+<?php endif; ?>
 <?php
 
 // ── KATEGÓRIA LEÍRÁSOK (SEO) ──────────────────────────────────────────────────

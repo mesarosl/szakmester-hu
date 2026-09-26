@@ -1,11 +1,11 @@
-# Szakmester.hu – alkategória-rendszer (egyeztetési javaslat)
+# Szakmester.hu – alkategória-rendszer
 
-**Állapot:** jóváhagyásra váró terv; nem élesített kategórialista.
+**Állapot:** a tulajdonos megerősítette, hogy a három fő csoport és minden meglévő kategória marad. Az alkategóriák kézi felvitelének működési leírása; konkrét alkategória-listát nem hoztunk létre.
 
 ## Jelenlegi állapot
 
 - Három felső csoport: Ház & Lakás, Autó & Jármű, Egyéb szolgáltatások.
-- A 2026. szeptember 26-i éles katalógusban 149 aktív szakmakategória szerepel: 58 + 20 + 71. A kért „142” szám ettől eltér; ezt egyeztetni kell, nem szabad kategóriákat automatikusan törölni.
+- A 2026. szeptember 26-i éles katalógusban 149 aktív szakmakategória szerepel: 58 + 20 + 71. A korábban említett „142” szám ettől eltér. A tulajdonos megerősítette, hogy minden jelenlegi kategória marad; emiatt semmit nem törlünk.
 - A kategóriák és a SEO-leírások jelenleg külön adatforrásban vannak. A Loopia-éles adminban módosított adatok az irányadók; statikus feltöltés nem írhatja felül őket.
 
 ## Javasolt szerkezet
@@ -29,7 +29,7 @@
 
 - A szülőkategória oldalán az aktív alkategóriák listája látszik, saját hivatkozással.
 - Javasolt teljes útvonal: `/mesterségek/<szülő-slug>/<alkategória-slug>` (a jelenlegi statikus oldal hash-routingjához igazítva az éles URL `/#/mesterségek/...`).
-- Az alkategória saját címmel, leírással, SEO title/description mezőkkel és a szülőre visszavezető navigációval jelenik meg. Az üres vagy nem publikált alkategória ne kerüljön az oldalra vagy a webhelytérképre.
+- Az alkategória saját címmel, leírással, SEO title/description mezőkkel és a szülőre visszavezető navigációval jelenik meg. A nem publikált alkategória nem látható nyilvánosan.
 - A szülőkategória korábbi URL-je és SEO-oldala működjön tovább; publikált slug változtatásához külön átirányítási terv szükséges.
 - A hirdetések és profilok jelenlegi szüneteltetése ettől nem oldódik fel.
 
@@ -37,11 +37,8 @@
 
 - A kézzel szerkesztett alkategóriák tartós, védett Loopia-adatban legyenek; új statikus kiadás nem törölheti vagy állíthatja vissza őket.
 - Szülő deaktiválásakor az alkategóriák nyilvánosan ne látszódjanak, de adataik megmaradjanak.
-- Törlés vagy slugcsere előtt ellenőrizni kell az oldalakra, hirdetésekre és profilokra mutató hivatkozásokat; nem lehet csendben megtörni régi URL-eket.
+- A már mentett alkategória slugja és szülője nem módosítható; a törlés megszünteti az URL-t, ezért az admin megerősítést kér. Ha később hirdetésekhez vagy profilokhoz kapcsolódik, törlés előtt a hivatkozásokat is vizsgálni kell.
 
-## Jóváhagyás előtt nyitott kérdések
+## Jelenlegi hatókör és későbbi döntés
 
-1. A jelenlegi 149 aktív szakmakategória mind maradjon szülőként, vagy a 142 egy külön jóváhagyott célkatalógust jelent?
-2. Az alkategória egyelőre csak navigációs/SEO-oldal legyen, vagy később a szakemberprofilok és hirdetések kategóriaválasztójában is szerepeljen?
-
-**Végrehajtás:** csak a fenti két döntés és a működési javaslat kifejezett jóváhagyása után.
+Az alkategória most az adminban kezelhető és nyilvános navigációs/SEO-oldallal rendelkezik. A későbbi szakemberprofil- és hirdetés-kategóriaválasztóhoz való hozzárendelés külön döntés és fejlesztés; a jelenleg szüneteltetett hirdetéseket ez nem kapcsolja vissza. A konkrét alkategóriák neveit és SEO-szövegeit a tulajdonos egyenként viheti fel.

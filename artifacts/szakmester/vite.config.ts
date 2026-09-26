@@ -91,6 +91,11 @@ export default defineConfig({
         changeOrigin: true,
         rewrite: (url) => url.slice(previewPrefix.length),
       },
+      [`${previewPrefix}/php/subcategories.php`]: {
+        target: "https://www.szakmester.hu",
+        changeOrigin: true,
+        rewrite: (url) => url.slice(previewPrefix.length),
+      },
     },
     fs: {
       strict: true,

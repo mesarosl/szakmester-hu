@@ -15,6 +15,7 @@ import { JobDetail } from "@/pages/JobDetail";
 import { TippekTrukkok } from "@/pages/TippekTrukkok";
 import { MesterségekLeirasa } from "@/pages/MesterségekLeirasa";
 import { KategoriaLeiras } from "@/pages/KategoriaLeiras";
+import { SubcategoryDetail } from "@/components/categories/Subcategories";
 import { HirdetesFeladasa } from "@/pages/HirdetesFeladasa";
 import { Reklamanyagok } from "@/pages/Reklamanyagok";
 import { MunkatKeresok } from "@/pages/MunkatKeresok";
@@ -57,6 +58,7 @@ function Router() {
         <Route path="/kontakt" component={() => <Kontakt />} />
         <Route path="/tippek-trukkok" component={TippekTrukkok} />
         <Route path="/mesterségek" component={MesterségekLeirasa} />
+        <Route path="/mesterségek/:slug/:subslug" component={SubcategoryDetail} />
         <Route path="/mesterségek/:slug" component={KategoriaLeiras} />
         <Route path="/hirdetes-feladasa" component={HirdetesFeladasa} />
         <Route path="/reklamanyagok" component={Reklamanyagok} />
