@@ -30,6 +30,9 @@ export interface JobSeeker {
   work_history: string;
   phone: string;
   email: string;
+  categorySlugs?: string[];
+  subcategories?: Array<{ parentSlug: string; slug: string; name?: string; keywords?: string }>;
+  experienceDescription?: string;
 }
 
 export interface Job {
@@ -45,6 +48,8 @@ export interface Job {
   phone: string;
   email: string;
   images: string[];
+  subcategories?: Array<{ parentSlug: string; slug: string; name?: string; keywords?: string }>;
+  workConstraints?: string;
 }
 
 export interface SzakmesterStats {
@@ -177,16 +182,23 @@ export function useListJobs(params?: {
   category?: string;
   city?: string;
   county?: string;
+  subcategory?: string;
+  search?: string;
 }) {
-  const { category, city, county } = params ?? {};
+  const { category, city, county, subcategory, search } = params ?? {};
   return useQuery({
-    queryKey: ["jobs", category, city, county],
+    queryKey: ["jobs", category, city, county, subcategory, search],
     queryFn: async () => {
       const all = await fetchJobs();
       return all.filter((j) => {
         if (category && j.category !== category) return false;
         if (city && j.city !== city) return false;
         if (county && j.county !== county) return false;
+        if (subcategory && !(j.subcategories ?? []).some((child) => child.slug === subcategory && (!category || child.parentSlug === category))) return false;
+        if (search && !matchesMasterSearch(search, [
+          j.title, j.description, j.category, j.city, j.county, j.workConstraints ?? "",
+          ...(j.subcategories ?? []).flatMap((child) => [child.name ?? "", child.slug, child.keywords ?? ""]),
+        ])) return false;
         return true;
       });
     },
@@ -259,7 +271,9 @@ export function useListJobSeekers(params?: {
         if (
           search &&
           !j.name.toLowerCase().includes(search.toLowerCase()) &&
-          !j.specialty.toLowerCase().includes(search.toLowerCase())
+          !j.specialty.toLowerCase().includes(search.toLowerCase()) &&
+          !(j.experienceDescription ?? "").toLowerCase().includes(search.toLowerCase()) &&
+          !(j.subcategories ?? []).some((child) => `${child.name ?? ""} ${child.slug} ${child.keywords ?? ""}`.toLowerCase().includes(search.toLowerCase()))
         )
           return false;
         return true;

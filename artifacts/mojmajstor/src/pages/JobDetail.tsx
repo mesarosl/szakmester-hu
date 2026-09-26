@@ -43,7 +43,7 @@ export function JobDetail() {
   const id = parseInt(params.id || "0", 10);
   const [lightbox, setLightbox] = useState<number | null>(null);
 
-  const { data: job, isLoading } = useGetJob(id, { query: { enabled: !!id } });
+  const { data: job, isLoading } = useGetJob(id);
 
   /* ── Dinamički SEO ── */
   const seoTitle    = job ? `${job.title} | ${job.category} oglas za posao – ${job.city} | MOJMAJSTOR.EU` : "Oglas za posao | MOJMAJSTOR.EU";
@@ -81,6 +81,12 @@ export function JobDetail() {
     return <div className="container mx-auto px-4 py-12 text-center text-xl font-bold">Posao nije pronađen.</div>;
   }
 
+  const jobSpecialty = job as typeof job & { parentCategory?: string; specialty?: string; subcategory?: string; constraints?: string };
+  const specialtyLabel = [
+    jobSpecialty.parentCategory,
+    jobSpecialty.specialty || job.category,
+    jobSpecialty.subcategory,
+  ].filter(Boolean).join(" · ");
   const youtubeId = (job as { youtube?: string | null }).youtube ? getYoutubeId((job as { youtube: string }).youtube) : null;
   const hasSocial = (job as { facebook?: string | null; instagram?: string | null; tiktok?: string | null; linkedin?: string | null }).facebook
     || (job as { instagram?: string | null }).instagram
@@ -93,7 +99,7 @@ export function JobDetail() {
 
         {/* ── Zaglavlje ── */}
         <div className="bg-primary p-8 text-primary-foreground">
-          <Badge variant="secondary" className="bg-white/20 text-white border-none hover:bg-white/30 mb-4">{job.category}</Badge>
+          <Badge variant="secondary" className="bg-white/20 text-white border-none hover:bg-white/30 mb-4">{specialtyLabel}</Badge>
           <h1 className="text-3xl sm:text-4xl font-extrabold mb-4">{job.title}</h1>
           <div className="flex flex-wrap items-center gap-6 text-sm font-medium text-white/80">
             <div className="flex items-center gap-2">
@@ -121,6 +127,12 @@ export function JobDetail() {
                   <p className="whitespace-pre-wrap leading-relaxed text-lg">{job.description}</p>
                 </div>
               </div>
+              {jobSpecialty.constraints && (
+                <div className="mt-5 rounded-xl border border-orange-200 bg-orange-50 p-4">
+                  <h3 className="font-bold text-orange-900 mb-1">Posebni uvjeti</h3>
+                  <p className="text-orange-900/80 whitespace-pre-wrap">{jobSpecialty.constraints}</p>
+                </div>
+              )}
 
               {/* Slike */}
               {job.images && job.images.length > 0 && (
@@ -262,7 +274,7 @@ export function JobDetail() {
 
               {/* SEO blok */}
               <div className="mt-4 p-4 bg-gray-50 rounded-xl border text-xs text-gray-500">
-                <p>📍 <strong>{job.category}</strong> traženo – <strong>{job.city}</strong>{job.county ? `, ${job.county} županija` : ""}</p>
+                <p>📍 <strong>{specialtyLabel}</strong> traženo – <strong>{job.city}</strong>{job.county ? `, ${job.county}` : ""}</p>
                 <p className="mt-1">⏰ Rok prijave: {new Date(job.deadline).toLocaleDateString("hr-HR")}</p>
                 <p className="mt-1">🔗 Izvor: <strong>MojMajstor.eu Berza poslova</strong></p>
               </div>

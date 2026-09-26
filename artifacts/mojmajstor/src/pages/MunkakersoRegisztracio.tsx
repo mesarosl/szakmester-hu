@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { Link } from "wouter";
 import { useSeo } from "@/hooks/useSeo";
 import { Check, ChevronRight, ChevronLeft, Shield, Eye, EyeOff, Briefcase, MapPin, Mail, Lock, Phone, ChevronDown } from "lucide-react";
-import { MUNKAS_CATEGORIES as CATEGORIES } from "@/lib/categories";
+import { CATEGORY_GROUPS } from "@/lib/categories";
 import { searchSettlements } from "@/lib/hr-settlements";
 
 /* ─────────────────────────────────────────── data ─── */
@@ -298,6 +298,7 @@ interface FormData {
   displayName: string;
   currentlyEmployed: boolean;
   workTypes: string[];
+  parentCategory: string;
   categories: string[];
   phone: string;
   county: string;
@@ -309,6 +310,7 @@ interface FormData {
 }
 
 const TOTAL_STEPS = 4;
+const CATEGORY_ITEMS = CATEGORY_GROUPS.flatMap((group) => group.items);
 
 export function MunkakersoRegisztracio() {
   useSeo({
@@ -328,6 +330,7 @@ export function MunkakersoRegisztracio() {
     displayName: "",
     currentlyEmployed: false,
     workTypes: [],
+    parentCategory: "",
     categories: [],
     phone: "",
     county: "",
@@ -366,9 +369,11 @@ export function MunkakersoRegisztracio() {
   function validateStep(): string | null {
     if (step === 0) {
       if (!form.firstName.trim() || !form.lastName.trim()) return "Add meg a nevedet!";
+      if (form.bio.trim().length < 30) return "Írj legalább 30 karakteres, konkrét leírást a tapasztalatodról!";
     }
     if (step === 1) {
       if (form.workTypes.length === 0) return "Válassz legalább egy munkaidő típust!";
+      if (!form.parentCategory) return "Válassz fő kategóriát!";
       if (form.categories.length === 0) return "Válassz legalább egy szakmát!";
     }
     if (step === 2) {
@@ -419,17 +424,20 @@ export function MunkakersoRegisztracio() {
           county: form.county,
           city: form.city.trim(),
           specialty: form.categories
-            .map((id) => CATEGORIES.find((c) => c.id === id)?.label ?? id)
+            .map((id) => CATEGORY_ITEMS.find((category) => category.id === id)?.label ?? id)
             .join(", "),
+          parentCategory: form.parentCategory,
           workType: form.workTypes.join(","),
           bio: form.bio.trim(),
           contactPreference: "phone",
         }),
       });
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({})) as { error?: string };
-        throw new Error(data.error ?? "Regisztráció sikertelen");
+      if (!(res.headers.get("content-type") ?? "").toLowerCase().includes("application/json")) {
+        throw new Error("A beküldést a szerver nem igazolta vissza JSON válasszal. A profil nincs regisztrálva.");
       }
+      const data = await res.json().catch(() => ({})) as { error?: string; ok?: boolean; status?: string };
+      if (!res.ok || !data.ok || data.status !== "pending")
+        throw new Error(data.error ?? "A regisztráció nincs megerősítve.");
       setSuccess(true);
       // Google Ads konverzió: munkakereső regisztráció
       (window as any).gtag?.('event', 'conversion', { send_to: 'AW-XXXXXXXXXX/munkas_reg' });
@@ -452,12 +460,12 @@ export function MunkakersoRegisztracio() {
           >
             <span className="text-5xl">🎉</span>
           </div>
-          <h2 className="text-2xl font-black text-gray-900 mb-2">Sikeresen regisztráltál!</h2>
+          <h2 className="text-2xl font-black text-gray-900 mb-2">Beküldés fogadva — moderációra vár</h2>
           <p className="text-gray-600 mb-1 text-sm">
-            Profilod hamarosan megjelenik a <strong>Munkát keresők</strong> oldalon.
+            Profilod csak moderátori jóváhagyás után jelenik meg nyilvánosan.
           </p>
           <p className="text-xs text-gray-400 mb-8">
-            Munkáltatók és cégek látják majd a profilodat — ők fognak megkeresni téged.
+            Addig a profilod nem látható munkáltatók és cégek számára.
           </p>
           <div className="bg-[#1e3a8a]/5 rounded-2xl p-4 mb-6 text-left">
             <p className="text-xs font-bold text-[#1e3a8a] uppercase tracking-wide mb-2">Ami megjelenik a profilodon:</p>
@@ -468,7 +476,7 @@ export function MunkakersoRegisztracio() {
               </div>
               <div className="flex items-center gap-2 text-sm text-gray-700">
                 <Check className="w-4 h-4 text-green-500 shrink-0" />
-                {form.categories.map((id) => CATEGORIES.find((c) => c.id === id)?.label).join(", ")}
+                {form.categories.map((id) => CATEGORY_ITEMS.find((category) => category.id === id)?.label).join(", ")}
               </div>
               <div className="flex items-center gap-2 text-sm text-gray-700">
                 <Check className="w-4 h-4 text-green-500 shrink-0" />
@@ -627,15 +635,16 @@ export function MunkakersoRegisztracio() {
 
                   <div>
                     <label className="block text-xs font-bold text-gray-700 mb-1">
-                      Rövid bemutatkozás (opcionális)
+                      Konkrét munkatapasztalat * (legalább 30 karakter)
                     </label>
                     <textarea
                       value={form.bio}
                       onChange={(e) => setF("bio", e.target.value)}
                       rows={2}
-                      placeholder="pl. 15 éve dolgozom villanyszerelőként, főleg lakásfelújításokon..."
+                      placeholder="Írd le konkrétan, milyen munkákat végeztél, milyen tapasztalattal és mely területen..."
                       className="w-full rounded-xl border-2 border-gray-200 focus:border-[#1e3a8a] px-3 py-2.5 text-sm outline-none resize-none transition-colors"
                     />
+                    <p className="text-xs text-gray-400 mt-1">{form.bio.length} karakter (minimum 30)</p>
                   </div>
                 </div>
               </div>
@@ -688,17 +697,26 @@ export function MunkakersoRegisztracio() {
                   })}
                 </div>
 
-                {/* Kategóriák */}
+                {/* Kategória és szakmák */}
                 <h2 className="text-sm font-black text-gray-900 mb-1 flex items-center gap-2">
-                  🔧 Szakma / Kategória
+                  🔧 Főkategória és szakmák
                   <span className="text-red-500">*</span>
-                  <span className="ml-auto text-xs text-gray-400 font-normal">Több is választható</span>
                 </h2>
                 <p className="text-xs text-gray-500 mb-3">
-                  Azok a munkáltatók és hirdetők látnak téged, akik az általad választott szakmában keresnek valakit.
+                  Válassz fő kategóriát, majd azon belül egy vagy több meglévő szakterületet.
                 </p>
+                <select
+                  value={form.parentCategory}
+                  onChange={(e) => setForm((prev) => ({ ...prev, parentCategory: e.target.value, categories: [] }))}
+                  className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm bg-white mb-3"
+                >
+                  <option value="">Válassz főkategóriát...</option>
+                  {CATEGORY_GROUPS.map((group) => (
+                    <option key={group.id} value={group.label}>{group.emoji} {group.label}</option>
+                  ))}
+                </select>
                 <div className="flex flex-wrap gap-2">
-                  {CATEGORIES.map((cat) => {
+                  {(CATEGORY_GROUPS.find((group) => group.label === form.parentCategory)?.items ?? []).map((cat) => {
                     const isActive = form.categories.includes(cat.id);
                     return (
                       <button
@@ -801,7 +819,7 @@ export function MunkakersoRegisztracio() {
                               : `${form.firstName} ${form.lastName}`)}
                           </p>
                           <p className="text-xs text-gray-500">
-                            {form.categories.slice(0, 2).map((id) => CATEGORIES.find((c) => c.id === id)?.label).join(", ")}
+                            {form.categories.slice(0, 2).map((id) => CATEGORY_ITEMS.find((category) => category.id === id)?.label).join(", ")}
                             {form.categories.length > 2 ? ` +${form.categories.length - 2}` : ""}
                           </p>
                           {form.city && <p className="text-xs text-gray-400">📍 {form.city}{form.county ? `, ${form.county}` : ""}</p>}

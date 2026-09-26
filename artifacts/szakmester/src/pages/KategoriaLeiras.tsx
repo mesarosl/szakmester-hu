@@ -39,6 +39,8 @@ export function KategoriaLeiras() {
     title: page?.metaTitle || `${catItem?.label ?? slug} – szakmester.hu`,
     description: page?.metaDescription || page?.shortDescription || `${catItem?.label ?? slug} szakemberek Magyarországon.`,
     keywords: page?.keywords || catItem?.label || slug,
+    canonical: `/mesters%C3%A9gek/${encodeURIComponent(slug)}`,
+    noindex: !page?.description && !page?.shortDescription,
   });
 
   useEffect(() => {

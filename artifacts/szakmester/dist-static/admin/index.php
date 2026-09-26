@@ -879,6 +879,24 @@ if ($tab === 'jobs') {
         $msgType = 'error'; $msg = 'Válasszon aktív kategóriát a kategórialistából.'; $action = 'edit';
     }
     if ($action === 'save' && $_SERVER['REQUEST_METHOD'] === 'POST' && canDo('jobs')) {
+        require_once __DIR__ . '/../php/master-specialties.php';
+        try {
+            $parentSlug = activeCategorySlug(trim($_POST['category'] ?? ''));
+            $childSlugs = $_POST['subcategorySlugs'] ?? [];
+            if (!is_array($childSlugs) || count($childSlugs) > 50) throw new DomainException('Érvénytelen alkategória-választás.');
+            $requestedChildren = array_map(static fn($slug) => ['parentSlug' => $parentSlug, 'slug' => $slug], $childSlugs);
+            $validatedJobSpecialties = validatedMasterSpecialties([
+                'categorySlug' => $parentSlug,
+                'categorySlugs' => [$parentSlug],
+                'subcategories' => $requestedChildren,
+            ]);
+        } catch (DomainException $e) {
+            $msgType = 'error'; $msg = $e->getMessage(); $action = 'edit';
+        } catch (RuntimeException $e) {
+            $msgType = 'error'; $msg = $e->getMessage(); $action = 'edit';
+        }
+    }
+    if ($action === 'save' && $_SERVER['REQUEST_METHOD'] === 'POST' && canDo('jobs')) {
         $ex = $id ? (current(array_filter($jobs, fn($j) => $j['id'] === $id)) ?: []) : [];
         $item = array_merge($ex, [
             'id'          => $id ?? nextId($jobs),
@@ -893,6 +911,8 @@ if ($tab === 'jobs') {
             'startDate'   => trim($_POST['startDate'] ?? ''),
             'deadline'    => trim($_POST['deadline'] ?? ''),
             'images'      => [],
+            'workConstraints' => trim($_POST['workConstraints'] ?? $ex['workConstraints'] ?? ''),
+            'subcategories' => $validatedJobSpecialties['subcategories'] ?? ($ex['subcategories'] ?? []),
         ]);
         if ($id) { foreach ($jobs as &$j) { if ($j['id'] === $id) { $j = $item; break; } } }
         else { $jobs[] = $item; }
@@ -1616,6 +1636,7 @@ if ($tab === 'pending' && canDo('masters')) {
                 $p['county']      = trim($_POST['county']      ?? $p['county']      ?? '');
                 $p['specialty']   = trim($_POST['specialty']   ?? $p['specialty']   ?? '');
                 $p['workHistory'] = trim($_POST['workHistory'] ?? $p['workHistory'] ?? '');
+                $p['experienceDescription'] = trim($_POST['experienceDescription'] ?? $p['experienceDescription'] ?? '');
                 $p['bio']         = trim($_POST['bio']         ?? '') ?: null;
                 $p['whatsapp']    = trim($_POST['whatsapp']    ?? '') ?: null;
                 break;
@@ -1692,6 +1713,26 @@ if ($tab === 'pending' && canDo('masters')) {
             }
         }
         unset($p);
+        if ($found && !empty($found['subcategories'])) {
+            require_once __DIR__ . '/../php/master-specialties.php';
+            try {
+                $checked = validatedMasterSpecialties($found);
+                $found['categorySlugs'] = $checked['categorySlugs'];
+                $found['subcategories'] = $checked['subcategories'];
+                foreach ($pendings as &$pendingWorker) {
+                    if ((int)($pendingWorker['id'] ?? 0) === $id) {
+                        $pendingWorker['categorySlugs'] = $checked['categorySlugs'];
+                        $pendingWorker['subcategories'] = $checked['subcategories'];
+                        break;
+                    }
+                }
+                unset($pendingWorker);
+            } catch (DomainException | RuntimeException $e) {
+                $msgType = 'error';
+                $msg = 'A munkakereső profilja nem hagyható jóvá: ' . $e->getMessage();
+                $found = null;
+            }
+        }
         if ($found) {
             writeJson(PENDING_MUNKAS_FILE, $pendings);
             $newWorker = [
@@ -1706,6 +1747,8 @@ if ($tab === 'pending' && canDo('masters')) {
                 'birthYear'   => $found['birthYear'] ?? null,
                 'workType'    => $found['workType'] ?? 'full',
                 'workHistory' => $found['workHistory'] ?? '',
+                'experienceDescription' => $found['experienceDescription'] ?? '',
+                'subcategories' => $found['subcategories'] ?? [],
                 'whatsapp'    => $found['whatsapp'] ?? null,
                 'viber'       => $found['viber'] ?? null,
                 'isApproved'  => true,
@@ -2069,7 +2112,7 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
     <div class="nav-sep">Kategóriák</div>
     <a href="?tab=categories" class="<?= $tab==='categories'?'active':'' ?>">📂 Kategóriák <span class="badge-cnt"><?= count($catsData) ?></span></a>
     <a href="?tab=subcategories" class="<?= $tab==='subcategories'?'active':'' ?>">↳ Alkategóriák <span class="badge-cnt"><?= count(readSubcategories() ?? []) ?></span></a>
-    <a href="?tab=category-seo" class="<?= $tab==='category-seo'?'active':'' ?>">📄 Kategória leírások <span class="badge-cnt"><?= count($catPages) ?></span></a>
+    <a href="?tab=category-seo" class="<?= $tab==='category-seo'?'active':'' ?>">📄 Leírások és Google-metaadatok <span class="badge-cnt"><?= count($catPages) ?></span></a>
     <div class="nav-sep">Adminisztráció</div>
     <a href="?tab=mods" class="<?= $tab==='mods'?'active':'' ?>">👤 Moderátorok <span class="badge-cnt"><?= count($mods) ?></span></a>
     <a href="?tab=content" class="<?= $tab==='content'?'active':'' ?>">✏️ Oldaltartalom</a>
@@ -2088,7 +2131,7 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
 <div class="main">
 
 <?php if ($msg): ?>
-<div class="alert alert-<?= $msgType === 'danger' ? 'danger' : 'success' ?> alert-dismissible fade show rounded-3 shadow-sm">
+<div class="alert alert-<?= $msgType === 'success' ? 'success' : 'danger' ?> alert-dismissible fade show rounded-3 shadow-sm">
   <?= $msgType === 'success' ? '✅ ' : '❌ ' ?><?= h($msg) ?> <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
 </div>
 <?php endif; ?>
@@ -2221,6 +2264,8 @@ $editPW = ($action === 'edit-munkas' && $id) ? (current(array_filter($allPending
       <div class="col-md-3"><?php selField($COUNTIES,'county',$editPW['county']??'','Megye *',true); ?></div>
       <div class="col-md-6"><label class="form-label fw-bold">Szakterület *</label><input name="specialty" class="form-control" value="<?= h($editPW['specialty']??'') ?>" required></div>
       <div class="col-md-6"><label class="form-label fw-bold">Munkatapasztalat</label><input name="workHistory" class="form-control" value="<?= h($editPW['workHistory']??'') ?>"></div>
+      <?php if (!empty($editPW['subcategories'])): ?><div class="col-12"><strong>Kiválasztott tapasztalati alkategóriák:</strong> <?php foreach ($editPW['subcategories'] as $child): ?><span class="badge bg-info text-dark me-1"><?= h($child['name'] ?? $child['slug'] ?? '') ?></span><?php endforeach; ?></div><?php endif; ?>
+      <div class="col-12"><label class="form-label fw-bold">Tapasztalat leírása</label><textarea name="experienceDescription" class="form-control" rows="3" maxlength="3000"><?= h($editPW['experienceDescription']??'') ?></textarea></div>
       <div class="col-12"><label class="form-label fw-bold">Rövid bemutatkozás</label><textarea name="bio" class="form-control" rows="3"><?= h($editPW['bio']??'') ?></textarea></div>
     </div>
     <div class="d-flex gap-2 mt-3">
@@ -2323,7 +2368,7 @@ $editPW = ($action === 'edit-munkas' && $id) ? (current(array_filter($allPending
       <td class="fw-bold"><?= h($pm['name']??'-') ?></td>
       <td><a href="mailto:<?= h($pm['email']??'') ?>"><?= h($pm['email']??'-') ?></a></td>
       <td><?= h($pm['phone']??'-') ?></td>
-      <td><span class="bc bc-cat"><?= h($pm['specialty']??'-') ?></span></td>
+      <td><span class="bc bc-cat"><?= h($pm['specialty']??'-') ?></span><?php if (!empty($pm['subcategories'])): ?><br><small class="text-muted"><?= h(implode(', ', array_map(static fn($child) => (string)($child['name'] ?? $child['slug'] ?? ''), $pm['subcategories']))) ?></small><?php endif; ?><?php if (!empty($pm['experienceDescription'])): ?><br><small><?= h(mb_substr($pm['experienceDescription'], 0, 80)) ?></small><?php endif; ?></td>
       <td><?= h($pm['city']??'-') ?>, <?= h($pm['county']??'-') ?></td>
       <td><small class="text-muted"><?= h(substr($pm['createdAt']??'',0,16)) ?></small></td>
       <td>
@@ -2650,12 +2695,38 @@ elseif ($tab === 'jobs'):
 </div>
 
 <?php if ($action==='edit'||$action==='add'): ?>
+<?php
+  $jobSubcategoryCatalogue = readSubcategories() ?? [];
+  $jobActiveCategoryNames = [];
+  foreach (readJson(CATEGORIES_DATA_FILE) as $categoryRow) {
+      if (!empty($categoryRow['isActive']) && !empty($categoryRow['slug'])) $jobActiveCategoryNames[$categoryRow['slug']] = $categoryRow['name'] ?? $categoryRow['slug'];
+  }
+?>
 <div class="form-card mb-4">
   <h5 class="fw-black mb-4" style="color:var(--navy)"><?= $editJ ? '✏️ Hirdetés szerkesztése' : '➕ Új hirdetés' ?></h5>
   <form method="post" action="?tab=jobs&action=save<?= $id?"&id=$id":'' ?>">
     <div class="row g-2">
       <div class="col-12"><label class="form-label fw-bold">Cím *</label><input type="text" name="title" class="form-control mb-2" required value="<?= h($editJ['title']??'') ?>"></div>
       <div class="col-12"><label class="form-label fw-bold">Leírás *</label><textarea name="description" class="form-control mb-2" required><?= h($editJ['description']??'') ?></textarea></div>
+      <div class="col-12">
+        <label class="form-label fw-bold">Publikált alkategóriák</label>
+        <div class="border rounded p-3 d-flex flex-wrap gap-3" id="job-subcategory-options">
+          <?php foreach ($jobSubcategoryCatalogue as $child):
+            $childParent = (string)($child['parentSlug'] ?? '');
+            if (empty($child['isActive']) || !isset($jobActiveCategoryNames[$childParent])) continue;
+            $isChosen = count(array_filter($editJ['subcategories'] ?? [], fn($selected) =>
+                is_array($selected) && ($selected['parentSlug'] ?? '') === $childParent && ($selected['slug'] ?? '') === ($child['slug'] ?? ''))) > 0;
+          ?>
+            <label class="small d-flex align-items-center gap-1 job-subcategory-choice" data-parent="<?= h($childParent) ?>">
+              <input type="checkbox" name="subcategorySlugs[]" value="<?= h($child['slug'] ?? '') ?>" <?= $isChosen ? 'checked' : '' ?>>
+              <?= h($child['name'] ?? $child['slug'] ?? '') ?> <span class="text-muted">(<?= h($jobActiveCategoryNames[$childParent]) ?>)</span>
+            </label>
+          <?php endforeach; ?>
+          <?php if (empty($jobSubcategoryCatalogue)): ?><span class="small text-muted">Nincsenek elérhető alkategóriák.</span><?php endif; ?>
+        </div>
+        <small class="text-muted">Csak a kiválasztott aktív kategória alatti aktív alkategóriák kerülnek mentésre.</small>
+      </div>
+      <div class="col-12"><label class="form-label fw-bold">Munkavégzési feltételek (opcionális)</label><textarea name="workConstraints" class="form-control mb-2" maxlength="1000" rows="2"><?= h($editJ['workConstraints']??'') ?></textarea><small class="text-muted">Az adott feladatra vonatkozó megjegyzés; nem általános jogi feltétel.</small></div>
       <div class="col-md-6"><?php selField($CATEGORIES,'category',$editJ['category']??'','Kategória *',true); ?></div>
       <div class="col-md-6"><?php selField($COUNTIES,'county',$editJ['county']??'','Megye *',true); ?></div>
       <div class="col-md-6"><label class="form-label fw-bold">Város *</label><input type="text" name="city" class="form-control mb-2" required value="<?= h($editJ['city']??'') ?>"></div>
@@ -2671,6 +2742,20 @@ elseif ($tab === 'jobs'):
     </div>
   </form>
 </div>
+<script>
+(() => {
+  const category = document.querySelector('select[name="category"]');
+  const choices = document.querySelectorAll('.job-subcategory-choice');
+  if (!category) return;
+  const update = () => choices.forEach((choice) => {
+    const show = choice.dataset.parent === category.value;
+    choice.hidden = !show;
+    if (!show) choice.querySelector('input').checked = false;
+  });
+  category.addEventListener('change', update);
+  update();
+})();
+</script>
 <?php else: ?>
 <div class="tbl-card">
   <input type="text" id="searchInput" class="form-control search-box mb-3" placeholder="🔍 Keresés…">
@@ -2717,6 +2802,7 @@ elseif ($tab === 'jobs'):
             <a href="?tab=jobs&action=delete&id=<?= $j['id'] ?>&filter=<?= h($filterView) ?>" class="btn btn-sm btn-outline-secondary" onclick="return confirm('Biztosan törli?')">🗑️</a>
           </td>
         </tr>
+        <?php if (!empty($j['subcategories']) || !empty($j['workConstraints'])): ?><tr class="table-light"><td></td><td colspan="8" class="small"><?php if (!empty($j['subcategories'])): ?><strong>Alkategóriák:</strong> <?= h(implode(', ', array_map(static fn($child) => (string)($child['name'] ?? $child['slug'] ?? ''), $j['subcategories']))) ?>. <?php endif; ?><?php if (!empty($j['workConstraints'])): ?><strong>Munkafeltételek:</strong> <?= h($j['workConstraints']) ?><?php endif; ?></td></tr><?php endif; ?>
         <?php endforeach; ?>
         <?php if (empty($displayJobs)): ?>
         <tr><td colspan="9" class="text-center text-muted py-4">Nincs ilyen hirdetés</td></tr>
@@ -3974,7 +4060,7 @@ $groups = ['haz'=>'🏠 Ház & Lakás','auto'=>'🚗 Autó & Jármű','egyeb'=>'
         <div class="col-md-2">
           <label class="form-label fw-semibold">Sorrend</label>
           <input type="number" name="sortOrder" class="form-control" value="<?= (int)($editCat['sortOrder'] ?? 0) ?>">
-          <div class="form-text">Kisebb szám előrébb, azonos számnál a régebbi kategória előbb.</div>
+    <div class="form-text">Kisebb szám előrébb, azonos számnál a régebbi kategória előbb.</div>
         </div>
         <div class="col-md-2 d-flex align-items-end pb-1">
           <div class="form-check">
@@ -4019,8 +4105,8 @@ $groups = ['haz'=>'🏠 Ház & Lakás','auto'=>'🚗 Autó & Jármű','egyeb'=>'
           </a>
         </td>
         <td>
-          <a href="?tab=categories&action=edit&id=<?= $c['id'] ?>" class="btn btn-sm btn-outline-primary me-1">✏️</a>
-            <a href="?tab=category-seo&action=edit&slug=<?= urlencode($c['slug']) ?>" class="btn btn-sm btn-outline-secondary me-1">📄 Leírás</a>
+           <a href="?tab=categories&action=edit&id=<?= $c['id'] ?>" class="btn btn-sm btn-outline-primary me-1">✏️ Név, slug, URL</a>
+             <a href="?tab=category-seo&action=edit&slug=<?= urlencode($c['slug']) ?>" class="btn btn-sm btn-outline-secondary me-1">📄 Leírás és meta</a>
             <a href="?tab=subcategories&action=edit&parent=<?= urlencode($c['slug']) ?>" class="btn btn-sm btn-outline-secondary me-1">↳ Alkategória</a>
           <a href="?tab=categories&action=delete&id=<?= $c['id'] ?>" class="btn btn-sm btn-outline-danger" onclick="return confirm('Biztosan törlöd?')">🗑️</a>
         </td>
@@ -4124,7 +4210,7 @@ $selectedCat = current(array_filter($catalogue, fn($c) => $c['slug'] === $select
 ?>
 <div class="d-flex justify-content-between align-items-center mb-4">
   <div>
-    <h4 class="mb-0">📄 Kategória leírások</h4>
+    <h4 class="mb-0">📄 Kategória leírások és Google-metaadatok</h4>
     <small class="text-muted"><?= count($catPages) ?> leírás — a név és a csoport a meglévő kategóriákból származik</small>
   </div>
   <a href="?tab=category-seo&action=edit" class="btn btn-orange btn-sm">+ Új leírás</a>
@@ -4146,7 +4232,7 @@ $selectedCat = current(array_filter($catalogue, fn($c) => $c['slug'] === $select
             <?php endforeach; ?>
           </select>
           <?php if ($editPage): ?><input type="hidden" name="slug" value="<?= h($selectedSlug) ?>"><?php endif; ?>
-          <small class="text-muted">A nevet, URL-t és csoportot a Kategóriák fülön lehet módosítani.</small>
+          <small class="text-muted">A kategória nevét és URL-azonosítóját a <a href="?tab=categories">Kategóriák</a> fülön lehet módosítani. Itt a leírások és a keresési metaadatok szerkeszthetők.</small>
         </div>
         <div class="col-12">
           <label class="form-label fw-semibold">Rövid leírás (kártyán jelenik meg)</label>
@@ -4216,7 +4302,7 @@ $selectedCat = current(array_filter($catalogue, fn($c) => $c['slug'] === $select
         <td style="max-width:180px"><small><?= !empty($p['metaTitle']) ? '✓ ' . h(mb_substr($p['metaTitle'], 0, 40)) . '…' : '<span class="text-warning">⚠️ Hiányzik</span>' ?></small></td>
         <td><small class="text-muted"><?= h(substr($p['updatedAt'] ?? '—', 0, 10)) ?></small></td>
         <td class="text-nowrap">
-          <a href="?tab=category-seo&action=edit<?= $p ? '&id='.(int)$p['id'] : '&slug='.urlencode($c['slug']) ?>" class="btn btn-sm btn-outline-primary me-1"><?= $p ? '✏️' : '+ Leírás' ?></a>
+          <a href="?tab=category-seo&action=edit<?= $p ? '&id='.(int)$p['id'] : '&slug='.urlencode($c['slug']) ?>" class="btn btn-sm btn-outline-primary me-1"><?= $p ? '✏️ Szerkesztés' : '+ Leírás és meta' ?></a>
           <a href="<?= SITE_URL ?>/mesterségek/<?= h($c['slug']) ?>" target="_blank" class="btn btn-sm btn-outline-secondary me-1">👁️</a>
           <?php if ($p): ?><a href="?tab=category-seo&action=delete&id=<?= (int)$p['id'] ?>" class="btn btn-sm btn-outline-danger" onclick="return confirm('Biztosan törlöd?')">🗑️</a><?php endif; ?>
         </td>

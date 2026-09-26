@@ -40,12 +40,35 @@ import { PausedPublicRouter } from "@/PausedPublicRouter";
 // The Loopia public site stays empty until the new category-bound content is approved.
 const PUBLIC_CONTENT_PAUSED = true;
 
-// A kimásolt #/szakmesterek?category=... linknél a hash-beli query ne legyen a route része.
+// A kategóriaoldalak tiszta, szerver által indexelhető URL-t használnak.
+// A többi oldal és a korábban megosztott #/ linkek továbbra is működnek.
+const isCategoryPath = (path: string) => {
+  try {
+    return /^\/mesterségek(?:\/|$)/.test(decodeURI(path));
+  } catch {
+    return false;
+  }
+};
+
 function useHashPathLocation() {
-  const [location, navigate] = useHashLocation();
-  return [location.split("?")[0], navigate] as ReturnType<typeof useHashLocation>;
+  const [hashLocation, hashNavigate] = useHashLocation();
+  const cleanCategory = isCategoryPath(window.location.pathname);
+  const navigate: typeof hashNavigate = (to, options) => {
+    if (isCategoryPath(to)) {
+      window.location.assign(to);
+    } else if (cleanCategory) {
+      window.location.assign("/#" + to);
+    } else {
+      hashNavigate(to, options);
+    }
+  };
+  const location = cleanCategory
+    ? decodeURI(window.location.pathname)
+    : hashLocation.split("?")[0];
+  return [location, navigate] as ReturnType<typeof useHashLocation>;
 }
-useHashPathLocation.hrefs = useHashLocation.hrefs;
+useHashPathLocation.hrefs = (href: string) =>
+  isCategoryPath(href) ? href : "/#" + href;
 
 const queryClient = new QueryClient({
   defaultOptions: {

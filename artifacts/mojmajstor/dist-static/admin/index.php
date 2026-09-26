@@ -1,4 +1,9 @@
 <?php
+// Legacy /admin/ entrypoint is intentionally Slovenia-only.
+if (!defined('COUNTRY')) {
+    header('Location: /admin/si/', true, 302);
+    exit;
+}
 // ══════════════════════════════════════════════════════════════════════════════
 //  MOJMAJSTOR.EU — Teljes Admin Panel v4.0
 //  Moderátorok • Hirdetés jóváhagyás • Tippek & Trükkök • Bannerek • Beállítások
@@ -12,24 +17,33 @@ define('ME_ADMIN_PASSWORD', 'mojmajstor-me2024');
 define('RS_ADMIN_PASSWORD', 'mojmajstor-rs2024');
 define('MK_ADMIN_PASSWORD', 'mojmajstor-mk2024');
 define('ADMIN_SALT',        'moj_v4_2024');
-define('AUTH_COOKIE',       'moj_adm4');
-define('COUNTRY_COOKIE',    'moj_country');
 define('SITE_URL',          'https://www.mojmajstor.eu');
 
-// ── Ország meghatározása (cookie alapján, default: si) ─────────────────────────
-$_moj_country = $_COOKIE[COUNTRY_COOKIE] ?? 'si';
-$_valid_countries = ['si', 'hr', 'ba', 'me', 'rs', 'mk'];
-if (!in_array($_moj_country, $_valid_countries)) $_moj_country = 'si';
-define('COUNTRY', $_moj_country);
+// Country is pinned by the URL-specific entrypoint; cookies never select data.
+$_valid_countries = ['si', 'hr', 'rs', 'me', 'ba', 'mk'];
+if (!defined('COUNTRY') || !in_array(COUNTRY, $_valid_countries, true)) {
+    header('Location: /admin/si/', true, 302);
+    exit;
+}
+define('AUTH_COOKIE', 'moj_adm4_' . COUNTRY);
+define('ADMIN_URL', SITE_URL . '/admin/' . COUNTRY . '/');
 $_country_labels = [
     'si' => '🇸🇮 Slovenija',
     'hr' => '🇭🇷 Hrvatska',
-    'ba' => '🇧🇦 Bosna i Hercegovina',
+    'ba' => '🇧🇦 BiH',
     'me' => '🇲🇪 Crna Gora',
     'rs' => '🇷🇸 Srbija',
     'mk' => '🇲🇰 Makedonija',
 ];
 define('COUNTRY_LABEL', $_country_labels[COUNTRY] ?? '🇸🇮 Slovenija');
+define('COUNTRY_ADMIN_LINKS', [
+    'si' => '🇸🇮 Slovenija',
+    'hr' => '🇭🇷 Hrvatska',
+    'rs' => '🇷🇸 Srbija',
+    'me' => '🇲🇪 Crna Gora',
+    'ba' => '🇧🇦 BiH',
+    'mk' => '🇲🇰 Makedonija',
+]);
 
 // ── Elérési utak (ország-specifikus) ──────────────────────────────────────────
 define('DATA_DIR',    __DIR__ . '/../data-' . COUNTRY . '/');
@@ -47,9 +61,12 @@ define('INFO_STRIP_FILE', DATA_DIR . 'info-strip.json');
 define('PENDING_MESTER_FILE',    ADM_DIR . 'pending-mester.json');
 define('PENDING_MUNKAS_FILE',    ADM_DIR . 'pending-munkas.json');
 define('PENDING_MEGRENDELO_FILE', ADM_DIR . 'pending-megrendelo.json');
+define('PENDING_JOBS_FILE',      ADM_DIR . 'pending-jobs.json');
 define('EXTRA_CATEGORIES_FILE',  ADM_DIR . 'extra-categories.json');
+define('SUBCATEGORIES_FILE',     ADM_DIR . 'subcategories.json');
 define('CATEGORY_PAGES_FILE',    DATA_DIR . 'category-pages.json');
 define('CATEGORIES_DATA_FILE',   DATA_DIR . 'categories.json');
+require_once __DIR__ . '/../php/taxonomy-validation.php';
 
 // ── Adatmappák létrehozása + alapfájlok ───────────────────────────────────────
 if (!is_dir(DATA_DIR)) mkdir(DATA_DIR, 0755, true);
@@ -99,6 +116,8 @@ $defaults = [
     PENDING_MESTER_FILE    => [],
     PENDING_MUNKAS_FILE    => [],
     PENDING_MEGRENDELO_FILE => [],
+    PENDING_JOBS_FILE      => [],
+    SUBCATEGORIES_FILE     => [],
     INFO_STRIP_FILE        => $infoStripDefaults,
     SITECONFIG_FILE => [
         'phone'           => '+36 30 654 7123',
@@ -133,6 +152,7 @@ foreach ($defaults as $f => $d) {
 // ═══════════════════════════════════════════════════════════════════════════════
 function adminToken(string $c = ''): string {
     $c = $c ?: COUNTRY;
+    if ($c !== COUNTRY) return '';
     $pwMap = [
         'si' => SI_ADMIN_PASSWORD,
         'hr' => HR_ADMIN_PASSWORD,
@@ -141,26 +161,23 @@ function adminToken(string $c = ''): string {
         'rs' => RS_ADMIN_PASSWORD,
         'mk' => MK_ADMIN_PASSWORD,
     ];
-    $pw = $pwMap[$c] ?? SI_ADMIN_PASSWORD;
+    $pw = $pwMap[$c] ?? '';
     return hash('sha256', $pw . ':admin:' . ADMIN_SALT . ':' . $c);
 }
 function modToken(string $pw, string $uname): string {
-    return hash('sha256', $pw . ':mod:' . $uname . ':' . ADMIN_SALT);
+    return hash('sha256', $pw . ':mod:' . $uname . ':' . ADMIN_SALT . ':' . COUNTRY);
 }
 
 function getAuthUser(): ?array {
     if (!isset($_COOKIE[AUTH_COOKIE])) return null;
     $tok = $_COOKIE[AUTH_COOKIE];
-    foreach (['si','hr','ba','me','rs','mk'] as $_c) {
-        if ($tok === adminToken($_c)) {
-            $labels = ['si'=>'🇸🇮','hr'=>'🇭🇷','ba'=>'🇧🇦','me'=>'🇲🇪','rs'=>'🇷🇸','mk'=>'🇲🇰'];
-            return ['role'=>'admin','name'=>'Főadmin '.$labels[$_c],'perms'=>['all'],'country'=>$_c];
-        }
+    if ($tok === adminToken()) {
+        return ['role'=>'admin','name'=>'Főadmin '.COUNTRY_LABEL,'perms'=>['all'],'country'=>COUNTRY];
     }
     $mods = readJson(MODS_FILE);
     foreach ($mods as $m) {
         if (!empty($m['active']) && isset($m['token']) && $tok === $m['token']) {
-            return ['role' => 'moderator', 'name' => $m['name'], 'uname' => $m['username'], 'perms' => $m['permissions'] ?? []];
+            return ['role' => 'moderator', 'name' => $m['name'], 'uname' => $m['username'], 'perms' => $m['permissions'] ?? [], 'country' => COUNTRY];
         }
     }
     return null;
@@ -175,22 +192,16 @@ function canDo(string $p): bool {
     return in_array($p, $u['perms'], true) || in_array('all', $u['perms'], true);
 }
 
-function setCountryCookie(string $country): void {
-    $exp = gmdate('D, d-M-Y H:i:s T', time() + 2592000);
-    $secure = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? '; Secure' : '';
-    header("Set-Cookie: " . COUNTRY_COOKIE . "={$country}; Expires={$exp}; Max-Age=2592000; Path=/; HttpOnly; SameSite=Lax" . $secure, false);
-}
-
 function setCookieHeader(string $value, int $maxAge = 2592000): void {
     $exp = gmdate('D, d-M-Y H:i:s T', time() + $maxAge);
     $secure = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? '; Secure' : '';
-    header("Set-Cookie: " . AUTH_COOKIE . "={$value}; Expires={$exp}; Max-Age={$maxAge}; Path=/; HttpOnly; SameSite=Lax" . $secure);
+    header("Set-Cookie: " . AUTH_COOKIE . "={$value}; Expires={$exp}; Max-Age={$maxAge}; Path=/admin/" . COUNTRY . "/; HttpOnly; SameSite=Lax" . $secure);
 }
 
 // ── Kilépés ───────────────────────────────────────────────────────────────────
 if (isset($_POST['logout'])) {
     setCookieHeader('', -86400);
-    header('Location: ' . SITE_URL . '/admin/');
+    header('Location: ' . ADMIN_URL);
     exit;
 }
 
@@ -199,17 +210,14 @@ if (isset($_POST['login_pw'])) {
     $pw      = $_POST['login_pw'] ?? '';
     $uname   = trim($_POST['login_user'] ?? '');
     $role    = $_POST['login_role'] ?? 'admin';
-    $_vc = ['si','hr','ba','me','rs','mk'];
-    $loginC = in_array($_POST['login_country'] ?? 'si', $_vc) ? $_POST['login_country'] : 'si';
     $pwMap2 = ['si'=>SI_ADMIN_PASSWORD,'hr'=>HR_ADMIN_PASSWORD,'ba'=>BA_ADMIN_PASSWORD,
                'me'=>ME_ADMIN_PASSWORD,'rs'=>RS_ADMIN_PASSWORD,'mk'=>MK_ADMIN_PASSWORD];
 
     if ($role === 'admin') {
-        $validPw = $pwMap2[$loginC] ?? SI_ADMIN_PASSWORD;
+        $validPw = $pwMap2[COUNTRY];
         if ($pw === $validPw) {
-            setCountryCookie($loginC);
-            setCookieHeader(adminToken($loginC));
-            header('Location: ' . SITE_URL . '/admin/');
+            setCookieHeader(adminToken());
+            header('Location: ' . ADMIN_URL);
             exit;
         }
     }
@@ -218,9 +226,17 @@ if (isset($_POST['login_pw'])) {
         $mods = readJson(MODS_FILE);
         foreach ($mods as $m) {
             if ($m['username'] === $uname && !empty($m['active']) && isset($m['pw_hash']) && password_verify($pw, $m['pw_hash'])) {
-                setCookieHeader(modToken($pw, $uname));
-                // frissítjük a token-t az aktuális jelszóval
-                header('Location: ' . SITE_URL . '/admin/');
+                $m['token'] = modToken($pw, $uname);
+                foreach ($mods as &$storedMod) {
+                    if (($storedMod['id'] ?? null) === ($m['id'] ?? null)) {
+                        $storedMod['token'] = $m['token'];
+                        break;
+                    }
+                }
+                unset($storedMod);
+                writeJson(MODS_FILE, $mods);
+                setCookieHeader($m['token']);
+                header('Location: ' . ADMIN_URL);
                 exit;
             }
         }
@@ -242,8 +258,40 @@ function readJson(string $f): array {
     $d = json_decode(file_get_contents($f), true);
     return is_array($d) ? $d : [];
 }
+function adminTaxonomyValidationError(array $record): ?string {
+    $parentCategory = trim((string)($record['parentCategory'] ?? ''));
+    $specialty = trim((string)($record['specialty'] ?? ''));
+    if (!mojIsActiveCategoryPair(COUNTRY, $parentCategory, $specialty)) {
+        return 'A kiválasztott főkategória és szakma nem aktív az ország kategóriakatalógusában.';
+    }
+    $subcategory = trim((string)($record['subcategory'] ?? ''));
+    if ($subcategory !== '' && !mojHasPublishedSubcategory(COUNTRY, $parentCategory, $specialty, $subcategory)) {
+        return 'A kiválasztott alkategória nincs közzétéve ehhez a főkategória/szakma párhoz.';
+    }
+    return null;
+}
 function writeJson(string $f, array $d): void {
     file_put_contents($f, json_encode($d, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+}
+function readModeratedJobs(): array {
+    $publicJobs = readJson(JOBS_FILE);
+    $pendingJobs = array_map(static function (array $job): array {
+        $job['_pendingSubmission'] = true;
+        return $job;
+    }, readJson(PENDING_JOBS_FILE));
+    return array_merge($publicJobs, $pendingJobs);
+}
+function writeModeratedJobs(array $jobs): void {
+    $publicJobs = [];
+    $pendingJobs = [];
+    foreach ($jobs as $job) {
+        $isPendingSubmission = !empty($job['_pendingSubmission']);
+        unset($job['_pendingSubmission']);
+        if ($isPendingSubmission) $pendingJobs[] = $job;
+        else $publicJobs[] = $job;
+    }
+    writeJson(JOBS_FILE, $publicJobs);
+    writeJson(PENDING_JOBS_FILE, $pendingJobs);
 }
 function nextId(array $items): int {
     if (empty($items)) return 1;
@@ -532,6 +580,9 @@ $action = $_GET['action'] ?? '';
 $id     = isset($_GET['id']) ? (int)$_GET['id'] : null;
 $msg    = '';
 $msgType = 'success';
+$invalidEditJob = null;
+$invalidEditSeeker = null;
+$invalidWorkerEdit = null;
 
 // Jogosultság-ellenőrzés
 $tabPerms = [
@@ -623,53 +674,108 @@ if ($tab === 'workers') {
         writeJson(WORKERS_FILE, $workers); $msg = 'Munkás törölve.'; $action = '';
     }
     if ($action === 'approve' && $id && canDo('workers')) {
-        foreach ($workers as &$w) { if ($w['id'] === $id) { $w['isApproved'] = true; $w['approvedAt'] = nowStr(); break; } }
-        writeJson(WORKERS_FILE, $workers); $msg = 'Munkás jóváhagyva.'; $action = '';
+        $workerIndex = null;
+        foreach ($workers as $index => $worker) {
+            if ((int)($worker['id'] ?? 0) === $id) { $workerIndex = $index; break; }
+        }
+        if ($workerIndex === null) {
+            $msg = 'A munkás nem található; nem történt módosítás.';
+            $msgType = 'danger';
+        } else {
+            $validationError = adminTaxonomyValidationError($workers[$workerIndex]);
+            if ($validationError !== null) {
+                $msg = $validationError . ' A jóváhagyás elutasítva; a nyilvános adatok nem változtak.';
+                $msgType = 'danger';
+            } else {
+                $workers[$workerIndex]['isApproved'] = true;
+                $workers[$workerIndex]['approvedAt'] = nowStr();
+                writeJson(WORKERS_FILE, $workers);
+                $msg = 'Munkás jóváhagyva.';
+            }
+        }
+        $action = '';
     }
     if ($action === 'reject' && $id && canDo('workers')) {
         foreach ($workers as &$w) { if ($w['id'] === $id) { $w['isApproved'] = false; $w['rejectedAt'] = nowStr(); break; } }
         writeJson(WORKERS_FILE, $workers); $msg = 'Munkás elutasítva.'; $action = '';
     }
     if ($action === 'save' && $id && canDo('workers')) {
-        foreach ($workers as &$w) {
-            if ($w['id'] === $id) {
-                $w['name']        = trim($_POST['name']        ?? $w['name'] ?? '');
-                $w['specialty']   = trim($_POST['specialty']   ?? $w['specialty'] ?? '');
-                $w['city']        = trim($_POST['city']        ?? $w['city'] ?? '');
-                $w['county']      = trim($_POST['county']      ?? $w['county'] ?? '');
-                $w['phone']       = trim($_POST['phone']       ?? $w['phone'] ?? '');
-                $w['email']       = trim($_POST['email']       ?? $w['email'] ?? '');
-                $w['workType']    = trim($_POST['workType']    ?? $w['workType'] ?? 'full');
-                $w['description'] = trim($_POST['description'] ?? $w['description'] ?? '');
-                $w['updatedAt']   = nowStr();
+        $workerIndex = null;
+        $candidate = null;
+        foreach ($workers as $index => $worker) {
+            if ((int)($worker['id'] ?? 0) === $id) {
+                $workerIndex = $index;
+                $candidate = array_merge($worker, [
+                    'name' => trim($_POST['name'] ?? $worker['name'] ?? ''),
+                    'parentCategory' => trim($_POST['parentCategory'] ?? $worker['parentCategory'] ?? ''),
+                    'specialty' => trim($_POST['specialty'] ?? $worker['specialty'] ?? ''),
+                    'subcategory' => trim($_POST['subcategory'] ?? $worker['subcategory'] ?? '') ?: null,
+                    'city' => trim($_POST['city'] ?? $worker['city'] ?? ''),
+                    'county' => trim($_POST['county'] ?? $worker['county'] ?? ''),
+                    'phone' => trim($_POST['phone'] ?? $worker['phone'] ?? ''),
+                    'email' => trim($_POST['email'] ?? $worker['email'] ?? ''),
+                    'workType' => trim($_POST['workType'] ?? $worker['workType'] ?? 'full'),
+                    'description' => trim($_POST['description'] ?? $worker['description'] ?? ''),
+                    'updatedAt' => nowStr(),
+                ]);
                 break;
             }
         }
-        unset($w);
-        writeJson(WORKERS_FILE, $workers);
-        $msg = 'Munkás adatai mentve.'; $action = '';
+        $validationError = $candidate ? adminTaxonomyValidationError($candidate) : 'A munkás nem található.';
+        if ($validationError !== null) {
+            $msg = $validationError . ' A módosításokat nem mentettük.';
+            $msgType = 'danger';
+            $invalidWorkerEdit = $candidate;
+            $action = 'edit';
+        } else {
+            $workers[$workerIndex] = $candidate;
+            writeJson(WORKERS_FILE, $workers);
+            $msg = 'Munkás adatai mentve.'; $action = '';
+        }
     }
 }
 
 // ── HIRDETÉSEK (munkabörze) ───────────────────────────────────────────────────
 if ($tab === 'jobs') {
-    $jobs = readJson(JOBS_FILE);
+    $jobs = readModeratedJobs();
+    $invalidEditJob = null;
 
     if ($action === 'approve' && $id && canDo('jobs')) {
         $days = isset($_POST['duration']) ? (int)$_POST['duration'] : 30;
         if ($days < 1) $days = 30;
+        $targetFound = false;
+        $validationError = null;
         foreach ($jobs as &$j) {
             if ($j['id'] === $id) {
-                $j['approved']     = true;
-                $j['approvedAt']   = nowStr();
-                $j['durationDays'] = $days;
-                $j['expiresAt']    = addDays($days);
-                $j['rejected']     = false;
-                $j['rejectReason'] = null;
+                $targetFound = true;
+                $validationError = adminTaxonomyValidationError($j);
+                if (($j['category'] ?? '') !== ($j['specialty'] ?? '')) {
+                    $validationError = 'A hirdetés kategóriája és szakmája nem egyezik.';
+                }
+                if ($validationError === null) {
+                    $j['approved']     = true;
+                    $j['approvedAt']   = nowStr();
+                    $j['durationDays'] = $days;
+                    $j['expiresAt']    = addDays($days);
+                    $j['rejected']     = false;
+                    $j['rejectReason'] = null;
+                    unset($j['_pendingSubmission']);
+                }
                 break;
             }
         }
-        writeJson(JOBS_FILE, $jobs); $msg = "Hirdetés jóváhagyva — {$days} napra."; $action = '';
+        unset($j);
+        if (!$targetFound) {
+            $msg = 'A hirdetés nem található; nem történt módosítás.';
+            $msgType = 'danger';
+        } elseif ($validationError !== null) {
+            $msg = $validationError . ' A hirdetés jóváhagyása elutasítva; a tárolt adatok nem változtak.';
+            $msgType = 'danger';
+        } else {
+            writeModeratedJobs($jobs);
+            $msg = "Hirdetés jóváhagyva — {$days} napra.";
+        }
+        $action = '';
     }
 
     if ($action === 'reject' && $id && canDo('jobs')) {
@@ -689,12 +795,12 @@ if ($tab === 'jobs') {
                 break;
             }
         }
-        writeJson(JOBS_FILE, $jobs); $msg = 'Hirdetés elutasítva — értesítő email elküldve.'; $action = '';
+        writeModeratedJobs($jobs); $msg = 'Hirdetés elutasítva — értesítő email elküldve.'; $action = '';
     }
 
     if ($action === 'delete' && $id && canDo('jobs')) {
         $jobs = array_values(array_filter($jobs, fn($j) => $j['id'] !== $id));
-        writeJson(JOBS_FILE, $jobs); $msg = 'Hirdetés törölve.'; $action = '';
+        writeModeratedJobs($jobs); $msg = 'Hirdetés törölve.'; $action = '';
     }
 
     if ($action === 'save' && $_SERVER['REQUEST_METHOD'] === 'POST' && canDo('jobs')) {
@@ -704,6 +810,10 @@ if ($tab === 'jobs') {
             'title'       => trim($_POST['title'] ?? ''),
             'description' => trim($_POST['description'] ?? ''),
             'category'    => trim($_POST['category'] ?? ''),
+            'parentCategory' => trim($_POST['parentCategory'] ?? ($ex['parentCategory'] ?? '')),
+            'specialty'   => trim($_POST['specialty'] ?? ($ex['specialty'] ?? '')),
+            'subcategory' => trim($_POST['subcategory'] ?? ($ex['subcategory'] ?? '')) ?: null,
+            'constraints' => trim($_POST['constraints'] ?? ($ex['constraints'] ?? '')),
             'city'        => trim($_POST['city'] ?? ''),
             'county'      => trim($_POST['county'] ?? ''),
             'posterName'  => trim($_POST['posterName'] ?? ''),
@@ -713,11 +823,22 @@ if ($tab === 'jobs') {
             'deadline'    => trim($_POST['deadline'] ?? ''),
             'images'      => [],
         ]);
-        if ($id) { foreach ($jobs as &$j) { if ($j['id'] === $id) { $j = $item; break; } } }
-        else { $jobs[] = $item; }
-        writeJson(JOBS_FILE, $jobs);
-        $msg = $id ? 'Hirdetés módosítva.' : 'Új hirdetés hozzáadva.';
-        $id = null; $action = '';
+        $validationError = adminTaxonomyValidationError($item);
+        if (($item['category'] ?? '') !== ($item['specialty'] ?? '')) {
+            $validationError = 'A hirdetés kategóriája és szakmája nem egyezik.';
+        }
+        if ($validationError !== null) {
+            $msg = $validationError . ' A módosításokat nem mentettük.';
+            $msgType = 'danger';
+            $invalidEditJob = $item;
+            $action = 'edit';
+        } else {
+            if ($id) { foreach ($jobs as &$j) { if ($j['id'] === $id) { $j = $item; break; } } }
+            else { $jobs[] = $item; }
+            writeModeratedJobs($jobs);
+            $msg = $id ? 'Hirdetés módosítva.' : 'Új hirdetés hozzáadva.';
+            $id = null; $action = '';
+        }
     }
 }
 
@@ -1112,23 +1233,38 @@ if ($tab === 'pending' && canDo('masters')) {
     }
     if ($action === 'save-munkas-edit' && $_SERVER['REQUEST_METHOD'] === 'POST' && isAdmin()) {
         $pendings = readJson(PENDING_MUNKAS_FILE);
-        foreach ($pendings as &$p) {
-            if ((int)($p['id'] ?? 0) === $id) {
-                $p['name']        = trim($_POST['name']        ?? $p['name']        ?? '');
-                $p['phone']       = trim($_POST['phone']       ?? $p['phone']       ?? '');
-                $p['email']       = trim($_POST['email']       ?? $p['email']       ?? '');
-                $p['city']        = trim($_POST['city']        ?? $p['city']        ?? '');
-                $p['county']      = trim($_POST['county']      ?? $p['county']      ?? '');
-                $p['specialty']   = trim($_POST['specialty']   ?? $p['specialty']   ?? '');
-                $p['workHistory'] = trim($_POST['workHistory'] ?? $p['workHistory'] ?? '');
-                $p['bio']         = trim($_POST['bio']         ?? '') ?: null;
-                $p['whatsapp']    = trim($_POST['whatsapp']    ?? '') ?: null;
+        $pendingIndex = null;
+        $candidate = null;
+        foreach ($pendings as $index => $pending) {
+            if ((int)($pending['id'] ?? 0) === $id) {
+                $pendingIndex = $index;
+                $candidate = array_merge($pending, [
+                    'name' => trim($_POST['name'] ?? $pending['name'] ?? ''),
+                    'phone' => trim($_POST['phone'] ?? $pending['phone'] ?? ''),
+                    'email' => trim($_POST['email'] ?? $pending['email'] ?? ''),
+                    'city' => trim($_POST['city'] ?? $pending['city'] ?? ''),
+                    'county' => trim($_POST['county'] ?? $pending['county'] ?? ''),
+                    'parentCategory' => trim($_POST['parentCategory'] ?? $pending['parentCategory'] ?? ''),
+                    'specialty' => trim($_POST['specialty'] ?? $pending['specialty'] ?? ''),
+                    'subcategory' => trim($_POST['subcategory'] ?? $pending['subcategory'] ?? '') ?: null,
+                    'workHistory' => trim($_POST['workHistory'] ?? $pending['workHistory'] ?? ''),
+                    'bio' => trim($_POST['bio'] ?? '') ?: null,
+                    'whatsapp' => trim($_POST['whatsapp'] ?? '') ?: null,
+                ]);
                 break;
             }
         }
-        unset($p);
-        writeJson(PENDING_MUNKAS_FILE, $pendings);
-        $msg = 'Munkakereső adatai módosítva.'; $action = '';
+        $validationError = $candidate ? adminTaxonomyValidationError($candidate) : 'A munkakereső nem található.';
+        if ($validationError !== null) {
+            $msg = $validationError . ' A módosításokat nem mentettük.';
+            $msgType = 'danger';
+            $invalidEditSeeker = $candidate;
+            $action = 'edit-munkas';
+        } else {
+            $pendings[$pendingIndex] = $candidate;
+            writeJson(PENDING_MUNKAS_FILE, $pendings);
+            $msg = 'Munkakereső adatai módosítva.'; $action = '';
+        }
     }
     if ($action === 'reject-mester' && $id) {
         $checks = (array)($_POST['reject_reasons'] ?? []);
@@ -1181,21 +1317,33 @@ if ($tab === 'pending' && canDo('masters')) {
     }
     if ($action === 'approve-munkas' && $id) {
         $pendings = readJson(PENDING_MUNKAS_FILE);
+        $pendingIndex = null;
         $found = null;
-        foreach ($pendings as &$p) {
-            if ($p['id'] === $id) {
-                $p['status'] = 'approved'; $p['approvedAt'] = nowStr(); $found = $p; break;
+        foreach ($pendings as $index => $pending) {
+            if ((int)($pending['id'] ?? 0) === $id) {
+                $pendingIndex = $index;
+                $found = $pending;
+                break;
             }
         }
-        unset($p);
         if ($found) {
-            writeJson(PENDING_MUNKAS_FILE, $pendings);
+            $validationError = adminTaxonomyValidationError($found);
+            if ($validationError !== null) {
+                $msg = $validationError . ' A jóváhagyás elutasítva; a nyilvános és függő adatok nem változtak.';
+                $msgType = 'danger';
+            } else {
+                $found['status'] = 'approved';
+                $found['approvedAt'] = nowStr();
+                $pendings[$pendingIndex] = $found;
+                writeJson(PENDING_MUNKAS_FILE, $pendings);
             $newWorker = [
                 'id'          => 0,
                 'name'        => $found['name'] ?? '',
                 'email'       => $found['email'] ?? '',
                 'phone'       => $found['phone'] ?? '',
                 'specialty'   => $found['specialty'] ?? '',
+                'parentCategory' => $found['parentCategory'] ?? '',
+                'subcategory' => $found['subcategory'] ?? null,
                 'county'      => $found['county'] ?? '',
                 'city'        => $found['city'] ?? '',
                 'birthYear'   => $found['birthYear'] ?? null,
@@ -1221,6 +1369,10 @@ if ($tab === 'pending' && canDo('masters')) {
             // Aktivációs email küldése a munkakeresőnek
             sendActivationEmail($found['email'] ?? '', $found['name'] ?? 'Kedves Munkakereső', 'munkas');
             $msg = 'Munkakereső jóváhagyva! Email értesítő elküldve. Megjelenik az oldalon.';
+            }
+        } else {
+            $msg = 'A munkakereső nem található; nem történt módosítás.';
+            $msgType = 'danger';
         }
         $action = '';
     }
@@ -1285,6 +1437,74 @@ if ($tab === 'pending' && canDo('masters')) {
 }
 
 // ── BEÁLLÍTÁSOK ───────────────────────────────────────────────────────────────
+if ($tab === 'subcategories' && isAdmin()) {
+    $subcategories = readJson(SUBCATEGORIES_FILE);
+    if ($action === 'save' && $_SERVER['REQUEST_METHOD'] === 'POST') {
+        $parentCategory = trim((string)($_POST['parentCategory'] ?? ''));
+        $specialty = trim((string)($_POST['specialty'] ?? ''));
+        $name = trim((string)($_POST['name'] ?? ''));
+        $length = static function (string $value): int {
+            return function_exists('mb_strlen') ? mb_strlen($value) : strlen($value);
+        };
+        if ($parentCategory === '' || $specialty === '' || $name === '' ||
+            $length($parentCategory) > 160 || $length($specialty) > 160 || $length($name) > 120) {
+            $msg = 'Addja meg a meglévő főkategóriát, kategóriát és az új alkategória nevét (max. 120 karakter).';
+            $msgType = 'danger';
+            $action = 'edit';
+        } else {
+            $duplicate = false;
+            foreach ($subcategories as $subcategory) {
+                if ((int)($subcategory['id'] ?? 0) === $id) continue;
+                if (($subcategory['parentCategory'] ?? '') === $parentCategory &&
+                    ($subcategory['specialty'] ?? '') === $specialty &&
+                    mb_strtolower($subcategory['name'] ?? '') === mb_strtolower($name)) {
+                    $duplicate = true;
+                    break;
+                }
+            }
+            if ($duplicate) {
+                $msg = 'Ez az alkategória már szerepel ehhez a kategóriához.';
+                $msgType = 'danger';
+                $action = 'edit';
+            } else {
+                $existing = $id ? (current(array_filter($subcategories, fn($item) => (int)($item['id'] ?? 0) === $id)) ?: []) : [];
+                if ($id && !$existing) {
+                    $msg = 'Az alkategória nem található; a változtatásokat nem mentettük.';
+                    $msgType = 'danger';
+                    $action = 'edit';
+                } else {
+                    $record = array_merge($existing, [
+                        'id' => $id ?: nextId($subcategories),
+                        'parentCategory' => $parentCategory,
+                        'specialty' => $specialty,
+                        'name' => $name,
+                        'published' => isset($_POST['published']),
+                        'createdAt' => $existing['createdAt'] ?? nowStr(),
+                        'updatedAt' => nowStr(),
+                    ]);
+                    if ($id) {
+                        foreach ($subcategories as &$subcategory) {
+                            if ((int)($subcategory['id'] ?? 0) === $id) { $subcategory = $record; break; }
+                        }
+                        unset($subcategory);
+                    } else {
+                        $subcategories[] = $record;
+                    }
+                    writeJson(SUBCATEGORIES_FILE, $subcategories);
+                    $msg = 'Az alkategória mentve.';
+                    $action = '';
+                }
+            }
+        }
+    }
+    if ($action === 'delete' && $id && $_SERVER['REQUEST_METHOD'] === 'POST') {
+        $subcategories = array_values(array_filter($subcategories, fn($item) => (int)($item['id'] ?? 0) !== $id));
+        writeJson(SUBCATEGORIES_FILE, $subcategories);
+        $msg = 'Az alkategória törölve.';
+        $action = '';
+    }
+}
+
 if ($tab === 'settings' && isAdmin()) {
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_settings'])) {
         $settings = [
@@ -1325,13 +1545,14 @@ if ($tab === 'settings' && isAdmin()) {
 // ═══════════════════════════════════════════════════════════════════════════════
 $masters      = readJson(MASTERS_FILE);
 $workers      = readJson(WORKERS_FILE);
-$jobs         = readJson(JOBS_FILE);
+$jobs         = readModeratedJobs();
 $articles     = readJson(ARTICLES_FILE);
 $banners      = readJson(BANNERS_FILE);
 $mods         = readJson(MODS_FILE);
 $settings     = readJson(SETTINGS_FILE);
 $authUser     = getAuthUser();
 $catsData     = readJson(CATEGORIES_DATA_FILE);
+$subcategoriesData = readJson(SUBCATEGORIES_FILE);
 $catPages     = readJson(CATEGORY_PAGES_FILE);
 
 $pendingMesterek    = array_values(array_filter(readJson(PENDING_MESTER_FILE),    fn($p) => ($p['status'] ?? 'pending') === 'pending'));
@@ -1482,6 +1703,11 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
     <span class="szak">MOJ</span><span class="mester">MAJSTOR</span>
     <div style="font-size:.72rem;color:rgba(255,255,255,.55);margin-top:.2rem;font-weight:700"><?= COUNTRY_LABEL ?></div>
     <div style="font-size:.62rem;color:rgba(255,255,255,.28);margin-top:.1rem">Admin Panel v4</div>
+    <div style="display:flex;flex-wrap:wrap;gap:.25rem;margin-top:.55rem">
+      <?php foreach (COUNTRY_ADMIN_LINKS as $countryCode => $countryName): if ($countryCode === COUNTRY) continue; ?>
+      <a href="<?= h(SITE_URL . '/admin/' . $countryCode . '/') ?>" style="font-size:.58rem;color:rgba(255,255,255,.6);text-decoration:underline"><?= h($countryName) ?></a>
+      <?php endforeach; ?>
+    </div>
   </div>
   <nav class="mt-1">
     <a href="?tab=dashboard" class="<?= $tab==='dashboard'?'active':'' ?>">📊 Dashboard</a>
@@ -1512,6 +1738,7 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
     <a href="?tab=analytics" class="<?= $tab==='analytics'?'active':'' ?>">📈 Analitika</a>
     <div class="nav-sep">Kategóriák</div>
     <a href="?tab=categories" class="<?= $tab==='categories'?'active':'' ?>">📂 Kategóriák <span class="badge-cnt"><?= count($catsData) ?></span></a>
+    <a href="?tab=subcategories" class="<?= $tab==='subcategories'?'active':'' ?>">↳ Alkategóriák <span class="badge-cnt"><?= count($subcategoriesData) ?></span></a>
     <a href="?tab=category-seo" class="<?= $tab==='category-seo'?'active':'' ?>">📄 Kategória leírások <span class="badge-cnt"><?= count($catPages) ?></span></a>
     <div class="nav-sep">Adminisztráció</div>
     <a href="?tab=mods" class="<?= $tab==='mods'?'active':'' ?>">👤 Moderátorok <span class="badge-cnt"><?= count($mods) ?></span></a>
@@ -1604,7 +1831,7 @@ $allPendingM  = readJson(PENDING_MESTER_FILE);
 $editPM = ($action === 'edit-mester' && $id) ? (current(array_filter($allPendingM, fn($p) => (int)($p['id']??0) === $id)) ?: null) : null;
 // ── Edit form — munkás
 $allPendingW  = readJson(PENDING_MUNKAS_FILE);
-$editPW = ($action === 'edit-munkas' && $id) ? (current(array_filter($allPendingW, fn($p) => (int)($p['id']??0) === $id)) ?: null) : null;
+$editPW = $invalidEditSeeker ?? (($action === 'edit-munkas' && $id) ? (current(array_filter($allPendingW, fn($p) => (int)($p['id']??0) === $id)) ?: null) : null);
 ?>
 <div class="topbar">
   <h5 class="mb-0 fw-black" style="color:var(--navy)">🔔 Beérkezett regisztrációk (<?= $totalPending ?>)</h5>
@@ -1655,9 +1882,11 @@ $editPW = ($action === 'edit-munkas' && $id) ? (current(array_filter($allPending
       <div class="col-md-3"><label class="form-label fw-bold">WhatsApp</label><input name="whatsapp" class="form-control" value="<?= h($editPW['whatsapp']??'') ?>"></div>
       <div class="col-md-6"><label class="form-label fw-bold">Email</label><input type="email" name="email" class="form-control" value="<?= h($editPW['email']??'') ?>"></div>
       <div class="col-md-3"><label class="form-label fw-bold">Város *</label><input name="city" class="form-control" value="<?= h($editPW['city']??'') ?>" required></div>
-      <div class="col-md-3"><?php selField($COUNTIES,'county',$editPW['county']??'','Megye *',true); ?></div>
+      <div class="col-md-3"><label class="form-label fw-bold">Regió *</label><input name="county" class="form-control" value="<?= h($editPW['county']??'') ?>" required></div>
+      <div class="col-md-6"><label class="form-label fw-bold">Főkategória</label><input name="parentCategory" class="form-control" value="<?= h($editPW['parentCategory']??'') ?>"></div>
       <div class="col-md-6"><label class="form-label fw-bold">Szakterület *</label><input name="specialty" class="form-control" value="<?= h($editPW['specialty']??'') ?>" required></div>
-      <div class="col-md-6"><label class="form-label fw-bold">Munkatapasztalat</label><input name="workHistory" class="form-control" value="<?= h($editPW['workHistory']??'') ?>"></div>
+      <div class="col-md-6"><label class="form-label fw-bold">Alkategória</label><input name="subcategory" class="form-control" value="<?= h($editPW['subcategory']??'') ?>"></div>
+      <div class="col-12"><label class="form-label fw-bold">Konkrét munkatapasztalat</label><textarea name="workHistory" class="form-control" rows="3"><?= h($editPW['workHistory']??'') ?></textarea></div>
       <div class="col-12"><label class="form-label fw-bold">Rövid bemutatkozás</label><textarea name="bio" class="form-control" rows="3"><?= h($editPW['bio']??'') ?></textarea></div>
     </div>
     <div class="d-flex gap-2 mt-3">
@@ -1755,7 +1984,7 @@ $editPW = ($action === 'edit-munkas' && $id) ? (current(array_filter($allPending
       <td class="fw-bold"><?= h($pm['name']??'-') ?></td>
       <td><a href="mailto:<?= h($pm['email']??'') ?>"><?= h($pm['email']??'-') ?></a></td>
       <td><?= h($pm['phone']??'-') ?></td>
-      <td><span class="bc bc-cat"><?= h($pm['specialty']??'-') ?></span></td>
+      <td><span class="bc bc-cat"><?= h(($pm['parentCategory']??'') ? ($pm['parentCategory'].' · ') : '') ?><?= h($pm['specialty']??'-') ?><?= h(($pm['subcategory']??'') ? (' · '.$pm['subcategory']) : '') ?></span></td>
       <td><?= h($pm['city']??'-') ?>, <?= h($pm['county']??'-') ?></td>
       <td><small class="text-muted"><?= h(substr($pm['createdAt']??'',0,16)) ?></small></td>
       <td>
@@ -1977,7 +2206,7 @@ if ($action==='edit'||$action==='add'): ?>
 // MUNKÁSOK
 // ══════════════════════════════════════════════════════════════════════════════
 elseif ($tab === 'workers'):
-  $editW = ($action==='edit') ? ($id ? current(array_filter($workers, fn($w) => $w['id']===$id)) ?: null : null) : null;
+  $editW = ($action==='edit') ? ($invalidWorkerEdit ?? ($id ? current(array_filter($workers, fn($w) => (int)($w['id']??0)===$id)) ?: null : null)) : null;
 ?>
 <div class="topbar">
   <h5 class="mb-0 fw-black" style="color:var(--navy)">🔧 Munkások (<?= count($workers) ?>)</h5>
@@ -1988,7 +2217,9 @@ elseif ($tab === 'workers'):
   <form method="post" action="?tab=workers&action=save&id=<?= $editW['id'] ?>">
     <div class="row g-2">
       <div class="col-md-6"><label class="form-label fw-bold">Név *</label><input type="text" name="name" class="form-control mb-2" required value="<?= h($editW['name']??'') ?>"></div>
+      <div class="col-md-6"><label class="form-label fw-bold">Főkategória</label><input type="text" name="parentCategory" class="form-control mb-2" value="<?= h($editW['parentCategory']??'') ?>"></div>
       <div class="col-md-6"><label class="form-label fw-bold">Szakterület</label><input type="text" name="specialty" class="form-control mb-2" value="<?= h($editW['specialty']??$editW['workHistory']??'') ?>"></div>
+      <div class="col-md-6"><label class="form-label fw-bold">Alkategória (opcionális)</label><input type="text" name="subcategory" class="form-control mb-2" value="<?= h($editW['subcategory']??'') ?>"></div>
       <div class="col-md-6"><label class="form-label fw-bold">Város</label><input type="text" name="city" class="form-control mb-2" value="<?= h($editW['city']??'') ?>"></div>
       <div class="col-md-6"><?php selField($COUNTIES,'county',$editW['county']??'','Megye'); ?></div>
       <div class="col-md-4"><label class="form-label fw-bold">Telefon</label><input type="text" name="phone" class="form-control mb-2" value="<?= h($editW['phone']??'') ?>"></div>
@@ -2027,7 +2258,7 @@ elseif ($tab === 'workers'):
         <tr data-approved="<?= $approved?'1':'0' ?>">
           <td class="text-muted small"><?= $w['id'] ?></td>
           <td class="fw-bold"><?= h($w['name']??'') ?></td>
-          <td><span class="bc bc-cat"><?= h($w['specialty']??$w['workHistory']??'') ?></span></td>
+          <td><span class="bc bc-cat"><?= h(($w['parentCategory']??'') ? ($w['parentCategory'].' · ') : '') ?><?= h($w['specialty']??$w['workHistory']??'') ?><?= h(($w['subcategory']??'') ? (' · '.$w['subcategory']) : '') ?></span></td>
           <td><?= h($w['county']??'') ?></td>
           <td><?= h($w['city']??'') ?></td>
           <td class="small"><?= ($w['workType']??'full') === 'full' ? 'Teljes idő' : 'Részmunkaidő' ?></td>
@@ -2065,7 +2296,7 @@ elseif ($tab === 'jobs'):
     'all'      => array_values($jobs),
     default    => array_values($pendingJobs),
   };
-  $editJ = ($action==='edit'||$action==='add') ? ($id ? (current(array_filter($jobs, fn($j) => (int)($j['id']??0) === $id)) ?: null) : null) : null;
+  $editJ = ($action==='edit'||$action==='add') ? ($invalidEditJob ?? ($id ? (current(array_filter($jobs, fn($j) => (int)($j['id']??0) === $id)) ?: null) : null)) : null;
 ?>
 <div class="topbar">
   <h5 class="mb-0 fw-black" style="color:var(--navy)">📋 Hirdetések moderálása</h5>
@@ -2088,6 +2319,10 @@ elseif ($tab === 'jobs'):
       <div class="col-12"><label class="form-label fw-bold">Cím *</label><input type="text" name="title" class="form-control mb-2" required value="<?= h($editJ['title']??'') ?>"></div>
       <div class="col-12"><label class="form-label fw-bold">Leírás *</label><textarea name="description" class="form-control mb-2" required><?= h($editJ['description']??'') ?></textarea></div>
       <div class="col-md-6"><?php selField($CATEGORIES,'category',$editJ['category']??'','Kategória *',true); ?></div>
+      <div class="col-md-6"><label class="form-label fw-bold">Főkategória</label><input name="parentCategory" class="form-control mb-2" value="<?= h($editJ['parentCategory']??'') ?>"></div>
+      <div class="col-md-6"><label class="form-label fw-bold">Specifikus szakma</label><input name="specialty" class="form-control mb-2" value="<?= h($editJ['specialty']??'') ?>"></div>
+      <div class="col-md-6"><label class="form-label fw-bold">Alkategória</label><input name="subcategory" class="form-control mb-2" value="<?= h($editJ['subcategory']??'') ?>"></div>
+      <div class="col-12"><label class="form-label fw-bold">Egyedi feltételek</label><textarea name="constraints" class="form-control mb-2" rows="2"><?= h($editJ['constraints']??'') ?></textarea></div>
       <div class="col-md-6"><?php selField($COUNTIES,'county',$editJ['county']??'','Megye *',true); ?></div>
       <div class="col-md-6"><label class="form-label fw-bold">Város *</label><input type="text" name="city" class="form-control mb-2" required value="<?= h($editJ['city']??'') ?>"></div>
       <div class="col-md-6"><label class="form-label fw-bold">Hirdető neve *</label><input type="text" name="posterName" class="form-control mb-2" required value="<?= h($editJ['posterName']??'') ?>"></div>
@@ -2126,7 +2361,7 @@ elseif ($tab === 'jobs'):
             ><?= h($j['title']) ?></a>
             <br><small class="text-muted"><?= mb_substr(h($j['description']),0,60) ?>…</small>
           </td>
-          <td><span class="bc bc-cat"><?= h($j['category']) ?></span></td>
+          <td><span class="bc bc-cat"><?= h(($j['parentCategory']??'') ? ($j['parentCategory'].' · ') : '') ?><?= h($j['specialty']??$j['category']) ?><?= h(($j['subcategory']??'') ? (' · '.$j['subcategory']) : '') ?></span></td>
           <td><?= h($j['city']) ?></td>
           <td><?= h($j['posterName']??'') ?><br><small class="text-muted"><?= h($j['phone']??'') ?></small></td>
           <td>
@@ -3062,6 +3297,86 @@ $groups = ['haz'=>'🏠 Ház & Lakás','auto'=>'🚗 Autó & Jármű','egyeb'=>'
 <?php endforeach; ?>
 <?php
 
+// ── ALKATEGÓRIÁK ──────────────────────────────────────────────────────────────
+elseif ($tab === 'subcategories' && isAdmin()):
+$subcategories = readJson(SUBCATEGORIES_FILE);
+$editSubcategory = $action === 'edit' && $_SERVER['REQUEST_METHOD'] === 'POST'
+    ? array_merge(['id' => $id], $_POST)
+    : ($action === 'edit' && $id
+        ? (current(array_filter($subcategories, fn($item) => (int)($item['id'] ?? 0) === $id)) ?: null)
+        : null);
+?>
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h4 class="mb-0">↳ Nyilvános alkategóriák</h4>
+    <small class="text-muted">Csak a közzétett, meglévő főkategóriához és kategóriához kapcsolt elemek jelennek meg az űrlapokon.</small>
+  </div>
+  <a href="?tab=subcategories&action=edit" class="btn btn-orange btn-sm">+ Új alkategória</a>
+</div>
+<?php if ($msg): ?><div class="alert alert-<?= $msgType === 'success' ? 'success' : 'danger' ?> py-2"><?= h($msg) ?></div><?php endif; ?>
+<?php if ($action === 'edit'): ?>
+<div class="card shadow-sm mb-4">
+  <div class="card-header fw-bold"><?= $editSubcategory ? '✏️ Alkategória szerkesztése' : '➕ Új alkategória' ?></div>
+  <div class="card-body">
+    <form method="post" action="?tab=subcategories&action=save<?= $editSubcategory ? '&id='.(int)$editSubcategory['id'] : '' ?>">
+      <div class="alert alert-info py-2 small">A főkategória és kategória mezőknek pontosan meg kell egyezniük a nyilvános űrlapon látható meglévő nevekkel. Ez az űrlap csak új alkategóriát ad hozzá; a meglévő taxonómiát nem módosítja.</div>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">Meglévő főkategória pontos neve *</label>
+          <input name="parentCategory" maxlength="160" class="form-control" value="<?= h($editSubcategory['parentCategory'] ?? '') ?>" required>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">Meglévő kategória pontos neve *</label>
+          <input name="specialty" maxlength="160" class="form-control" value="<?= h($editSubcategory['specialty'] ?? '') ?>" required>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">Új alkategória neve *</label>
+          <input name="name" maxlength="120" class="form-control" value="<?= h($editSubcategory['name'] ?? '') ?>" required>
+        </div>
+        <div class="col-12">
+          <div class="form-check">
+            <input type="checkbox" name="published" class="form-check-input" id="subcategoryPublished" <?= ($editSubcategory['published'] ?? false) ? 'checked' : '' ?>>
+            <label class="form-check-label fw-semibold" for="subcategoryPublished">Közzétéve a nyilvános űrlapokon</label>
+          </div>
+        </div>
+      </div>
+      <div class="mt-3 d-flex gap-2">
+        <button type="submit" class="btn btn-orange px-4">💾 Mentés</button>
+        <a href="?tab=subcategories" class="btn btn-outline-secondary px-4">Mégse</a>
+      </div>
+    </form>
+  </div>
+</div>
+<?php endif; ?>
+<?php if (!$subcategories): ?>
+<div class="alert alert-secondary">Még nincs alkategória. A nyilvános űrlapok továbbra is megkövetelik a konkrét leírást.</div>
+<?php else: ?>
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light"><tr><th>Főkategória</th><th>Kategória</th><th>Alkategória</th><th>Állapot</th><th>Műveletek</th></tr></thead>
+      <tbody>
+      <?php foreach ($subcategories as $subcategory): ?>
+      <tr>
+        <td><?= h($subcategory['parentCategory'] ?? '') ?></td>
+        <td><?= h($subcategory['specialty'] ?? '') ?></td>
+        <td class="fw-semibold"><?= h($subcategory['name'] ?? '') ?></td>
+        <td><span class="badge <?= !empty($subcategory['published']) ? 'bg-success' : 'bg-secondary' ?>"><?= !empty($subcategory['published']) ? 'Közzétéve' : 'Piszkozat' ?></span></td>
+        <td class="d-flex gap-1">
+          <a href="?tab=subcategories&action=edit&id=<?= (int)($subcategory['id'] ?? 0) ?>" class="btn btn-sm btn-outline-primary">✏️ Szerkesztés</a>
+          <form method="post" action="?tab=subcategories&action=delete&id=<?= (int)($subcategory['id'] ?? 0) ?>" onsubmit="return confirm('Biztosan törlöd ezt az alkategóriát?')">
+            <button type="submit" class="btn btn-sm btn-outline-danger">🗑️ Törlés</button>
+          </form>
+        </td>
+      </tr>
+      <?php endforeach; ?>
+      </tbody>
+    </table>
+  </div>
+</div>
+<?php endif; ?>
+<?php
+
 // ── KATEGÓRIA LEÍRÁSOK (SEO) ──────────────────────────────────────────────────
 elseif ($tab === 'category-seo' && isAdmin()):
 $catPages = readJson(CATEGORY_PAGES_FILE);
@@ -3273,7 +3588,11 @@ function openJobPreview(job) {
 
   // Fejléc
   document.getElementById('jpTitle').textContent    = job.title    || '(cím nélkül)';
-  document.getElementById('jpCategory').textContent = job.category || '';
+  document.getElementById('jpCategory').textContent = [
+    job.parentCategory,
+    job.specialty || job.category,
+    job.subcategory,
+  ].filter(Boolean).join(' · ');
 
   // Helyszín
   const loc = [job.city, job.county ? job.county + ' megye' : ''].filter(Boolean).join(', ');
@@ -3292,7 +3611,8 @@ function openJobPreview(job) {
   stEl.querySelector('span').textContent = st ? 'Kezdés: ' + st : '';
 
   // Leírás
-  document.getElementById('jpDescription').textContent = job.description || '';
+  document.getElementById('jpDescription').textContent = (job.description || '') +
+    (job.constraints ? '\n\nUvjeti: ' + job.constraints : '');
 
   // Képek
   const imgs = Array.isArray(job.images) ? job.images.filter(Boolean) : [];
@@ -3763,7 +4083,11 @@ function openWorkerPreview(w) {
   const modal = document.getElementById('workerPreviewModal');
   if (!modal) return;
   document.getElementById('wpName').textContent = w.name || '—';
-  document.getElementById('wpSpecialty').textContent = w.specialty || w.workHistory || 'Munkakereső';
+  document.getElementById('wpSpecialty').textContent = [
+    w.parentCategory,
+    w.specialty || w.workHistory || 'Munkakereső',
+    w.subcategory,
+  ].filter(Boolean).join(' · ');
   const details = document.getElementById('wpDetails');
   details.innerHTML = '';
   const row = (icon, label, val, href) => {
@@ -3895,22 +4219,10 @@ function showLogin(?string $err): void { ?>
 <div class="card p-5">
   <div class="text-center mb-4">
     <div><span class="szak">MOJ</span><span class="mester">MAJSTOR</span></div>
-    <div class="text-muted small mt-1 fw-bold">ADMIN PANEL</div>
+    <div class="text-muted small mt-1 fw-bold">ADMIN PANEL · <?= h(COUNTRY_LABEL) ?></div>
   </div>
   <?php if ($err): ?><div class="alert alert-danger rounded-3 py-2 text-center small"><?= htmlspecialchars($err, ENT_QUOTES) ?></div><?php endif; ?>
-  <form method="post" action="" id="loginForm">
-
-    <!-- Ország választó -->
-    <label class="form-label fw-bold mb-1">Zemlja / Country</label>
-    <div class="role-pills mb-3" style="flex-wrap:wrap;gap:.4rem">
-      <label><input type="radio" name="login_country" value="si" checked id="countrySI"><span class="role-pill">🇸🇮 Slovenija</span></label>
-      <label><input type="radio" name="login_country" value="hr" id="countryHR"><span class="role-pill">🇭🇷 Hrvatska</span></label>
-      <label><input type="radio" name="login_country" value="ba" id="countryBA"><span class="role-pill">🇧🇦 Bosna</span></label>
-      <label><input type="radio" name="login_country" value="me" id="countryME"><span class="role-pill">🇲🇪 Crna Gora</span></label>
-      <label><input type="radio" name="login_country" value="rs" id="countryRS"><span class="role-pill">🇷🇸 Srbija</span></label>
-      <label><input type="radio" name="login_country" value="mk" id="countryMK"><span class="role-pill">🇲🇰 Makedonija</span></label>
-    </div>
-
+  <form method="post" action="<?= h(ADMIN_URL) ?>" id="loginForm">
     <!-- Admin / Moderátor -->
     <label class="form-label fw-bold mb-1">Belépési típus</label>
     <div class="role-pills">
@@ -3925,6 +4237,14 @@ function showLogin(?string $err): void { ?>
     <input type="password" name="login_pw" class="form-control form-control-lg mb-3" placeholder="Jelszó" autofocus required autocomplete="current-password">
     <button type="submit" class="btn btn-orange w-100 fs-6">🔐 Belépés</button>
   </form>
+  <div class="text-center mt-3">
+    <div class="small fw-bold text-muted mb-1">Other country admin logins</div>
+    <div class="d-flex flex-wrap justify-content-center gap-2">
+      <?php foreach (COUNTRY_ADMIN_LINKS as $countryCode => $countryName): if ($countryCode === COUNTRY) continue; ?>
+      <a class="small" href="<?= h(SITE_URL . '/admin/' . $countryCode . '/') ?>"><?= h($countryName) ?></a>
+      <?php endforeach; ?>
+    </div>
+  </div>
   <div class="text-center mt-3"><small class="text-muted">www.mojmajstor.eu admin</small></div>
 </div>
 <script>

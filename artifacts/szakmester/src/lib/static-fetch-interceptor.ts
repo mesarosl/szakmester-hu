@@ -68,8 +68,18 @@ function _applyJobFilters(data: JsonRecord[], params: URLSearchParams): JsonReco
     if (city && _str(j.city) !== city.toLowerCase()) return false;
     const category = params.get("category");
     if (category && _str(j.category) !== category.toLowerCase()) return false;
+    const subcategory = params.get("subcategory");
+    const children = Array.isArray(j.subcategories) ? j.subcategories.filter((child) =>
+      !!child && typeof child === "object" && typeof child.slug === "string" && typeof child.parentSlug === "string") as Array<{ parentSlug: string; slug: string; name?: string; keywords?: string }> : [];
+    if (subcategory && !children.some((child) => child.slug === subcategory && (!category || child.parentSlug === category))) return false;
     const county = params.get("county");
     if (county && _str(j.county) !== county.toLowerCase()) return false;
+    const search = params.get("search");
+    if (search) {
+      const q = search.toLowerCase();
+      const childText = children.flatMap((child) => [child.name ?? "", child.slug, child.keywords ?? ""]).join(" ");
+      if (![j.title, j.description, j.category, j.city, j.county, j.workConstraints, childText].some((value) => _str(value).includes(q))) return false;
+    }
     return true;
   });
 }
@@ -79,11 +89,17 @@ function _applySeekerFilters(data: JsonRecord[], params: URLSearchParams): JsonR
     const county = params.get("county");
     if (county && _str(s.county) !== county.toLowerCase()) return false;
     const specialty = params.get("specialty");
-    if (specialty && _str(s.specialty) !== specialty.toLowerCase()) return false;
+    const children = Array.isArray(s.subcategories) ? s.subcategories.filter((child) =>
+      !!child && typeof child === "object" && typeof child.slug === "string" && typeof child.parentSlug === "string") as Array<{ parentSlug: string; slug: string; name?: string; keywords?: string }> : [];
+    const parents = Array.isArray(s.categorySlugs) ? s.categorySlugs.filter((slug): slug is string => typeof slug === "string") : [];
+    if (specialty && _str(s.specialty) !== specialty.toLowerCase() && !parents.includes(specialty) && !children.some((child) => child.slug === specialty)) return false;
     const search = params.get("search");
     if (search) {
       const q = search.toLowerCase();
-      if (!_str(s.name).includes(q) && !_str(s.specialty).includes(q) && !_str(s.city).includes(q)) return false;
+      const childText = children.flatMap((child) => [child.name ?? "", child.slug, child.keywords ?? ""]).join(" ");
+      if (!_str(s.name).includes(q) && !_str(s.specialty).includes(q) && !_str(s.city).includes(q)
+        && !_str(s.experienceDescription).includes(q) && !_str(s.workHistory).includes(q) && !_str(s.work_history).includes(q)
+        && !_str(childText).includes(q) && !parents.some((parent) => _str(parent).includes(q))) return false;
     }
     return true;
   });

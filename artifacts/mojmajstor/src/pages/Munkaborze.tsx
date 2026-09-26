@@ -1,20 +1,21 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useSeo } from "@/hooks/useSeo";
 import { MunkaborzeExplainer } from "@/components/munkaborze/MunkaborzeExplainer";
-import { useListJobs, useCreateJob } from "@workspace/api-client-react";
+import { useListJobs } from "@workspace/api-client-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { MapPin, Calendar, User, Search, PlusCircle, Clock, Briefcase, ChevronRight, Lock } from "lucide-react";
 import { ShareButtons } from "@/components/shared/ShareButtons";
-import { toast } from "sonner";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import type { Job } from "@workspace/api-client-react";
+import type { Job as ApiJob } from "@workspace/api-client-react";
 import { Link } from "wouter";
 import { AdBanner } from "@/components/home/AdBanner";
+import { CATEGORY_GROUPS } from "@/lib/categories";
+import { getMojMajstorCountry, WORK_SUBMISSION_COPY } from "@/lib/country";
 
 /* Strip Hungarian accents for fuzzy matching */
 const normalize = (s: string) =>
@@ -51,8 +52,12 @@ const getCatColor = (cat: string) => {
   return key ? CATEGORY_COLORS[key] : { bg: "#f1f5f9", text: "#475569", emoji: "🔨" };
 };
 
+type Job = ApiJob & { parentCategory?: string; specialty?: string; subcategory?: string; constraints?: string };
+type SubcategoryOption = { parentCategory: string; specialty: string; name: string };
+
 function JobCard({ job }: { job: Job }) {
-  const color = getCatColor(job.category);
+  const specialty = job.specialty || job.category;
+  const color = getCatColor(specialty);
   const daysLeft = Math.max(0, Math.ceil((new Date(job.deadline).getTime() - Date.now()) / 86400000));
 
   return (
@@ -75,12 +80,16 @@ function JobCard({ job }: { job: Job }) {
               className="text-[11px] font-bold px-2 py-0.5 rounded-full"
               style={{ background: color.bg, color: color.text }}
             >
-              {job.category}
+              {job.parentCategory ? `${job.parentCategory} · ` : ""}{specialty}
             </span>
+            {job.subcategory && <span className="text-xs text-blue-700 font-medium">{job.subcategory}</span>}
           </div>
         </div>
 
         <p className="text-gray-500 text-sm line-clamp-2 mb-4 leading-relaxed">{job.description}</p>
+        {job.constraints && (
+          <p className="text-gray-600 text-xs mb-4"><strong>Uvjeti:</strong> {job.constraints}</p>
+        )}
 
         <div className="flex flex-wrap gap-3 text-xs text-gray-500 mb-4">
           <div className="flex items-center gap-1">
@@ -136,8 +145,12 @@ function JobCard({ job }: { job: Job }) {
 
 const jobSchema = z.object({
   title: z.string().min(5, "Minimum 5 znakova"),
-  description: z.string().min(10, "Detaljan opis je obavezan"),
-  category: z.string().min(2, "Kategorija je obavezna"),
+  description: z.string().trim().min(30, "Opišite konkretan posao s najmanje 30 znakova"),
+  parentCategory: z.string().min(2, "Odaberite glavnu kategoriju"),
+  specialty: z.string().min(2, "Odaberite specifičnu struku"),
+  category: z.string().min(2, "Odaberite specifičnu struku"),
+  subcategory: z.string().optional(),
+  constraints: z.string().optional(),
   city: z.string().min(2, "Grad je obavezan"),
   county: z.string().min(2, "Županija je obavezna"),
   startDate: z.string().min(1, "Datum je obavezan"),
@@ -145,8 +158,6 @@ const jobSchema = z.object({
   posterName: z.string().min(2, "Ime ili nadimak je obavezan"),
   phone: z.string().min(6, "Broj telefona je obavezan"),
 });
-
-const COUNTIES = ["Zagrebačka","Krapinsko-zagorska","Sisačko-moslavačka","Karlovačka","Varaždinska","Koprivničko-križevačka","Bjelovarsko-bilogorska","Primorsko-goranska","Ličko-senjska","Virovitičko-podravska","Požeško-slavonska","Brodsko-posavska","Zadarska","Osječko-baranjska","Šibensko-kninska","Vukovarsko-srijemska","Splitsko-dalmatinska","Istarska","Dubrovačko-neretvanska","Međimurska","Grad Zagreb"];
 
 export function Munkaborze() {
   useSeo({
@@ -169,37 +180,81 @@ export function Munkaborze() {
       }
     }
   });
-  const [searchCity, setSearchCity] = useState("");
+  const [searchTerm, setSearchTerm] = useState("");
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [subcategoryOptions, setSubcategoryOptions] = useState<SubcategoryOption[]>([]);
+  const [subcategoryLoading, setSubcategoryLoading] = useState(true);
+  const [subcategoryLoadError, setSubcategoryLoadError] = useState("");
+  const submissionCopy = WORK_SUBMISSION_COPY[getMojMajstorCountry()];
 
-  const { data: jobs = [], isLoading, refetch } = useListJobs({
-    city: searchCity || undefined,
-  });
+  useEffect(() => {
+    let active = true;
+    const country = getMojMajstorCountry();
+    fetch(`/php/subcategories.php?country=${encodeURIComponent(country)}`, { headers: { Accept: "application/json" } })
+      .then(async (response) => {
+        if (!(response.headers.get("content-type") ?? "").toLowerCase().includes("application/json")) {
+          throw new Error("The subcategory service returned a non-JSON response.");
+        }
+        const result: unknown = await response.json();
+        if (!response.ok || !Array.isArray(result)) throw new Error("The published subcategory catalog could not be loaded.");
+        return result as SubcategoryOption[];
+      })
+      .then((items) => { if (active) setSubcategoryOptions(items); })
+      .catch((error: unknown) => {
+        if (active) setSubcategoryLoadError(error instanceof Error ? error.message : "The subcategory catalog could not be loaded.");
+      })
+      .finally(() => { if (active) setSubcategoryLoading(false); });
+    return () => { active = false; };
+  }, []);
 
-  const createJob = useCreateJob();
+  const { data: jobs = [], isLoading, refetch } = useListJobs();
+
   const form = useForm<z.infer<typeof jobSchema>>({
     resolver: zodResolver(jobSchema),
     defaultValues: {
-      title: "", description: "", category: "", city: "", county: "",
+      title: "", description: "", category: "", parentCategory: "", specialty: "", subcategory: "", constraints: "", city: "", county: "",
       startDate: "", deadline: "", posterName: "", phone: "",
     },
   });
 
-  const onSubmit = (values: z.infer<typeof jobSchema>) => {
-    createJob.mutate(values, {
-      onSuccess: () => {
-        toast.success("Uspješno objavljeno! Majstori uskoro dobivaju obavijest.");
-        setIsDialogOpen(false);
-        form.reset();
-        refetch();
-      },
-      onError: () => toast.error("Hiba történt a feladás során."),
-    });
+  const onSubmit = async (values: z.infer<typeof jobSchema>) => {
+    setIsSubmitting(true);
+    try {
+      const response = await fetch("/php/submit.php?type=job", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ ...values, country: getMojMajstorCountry() }),
+      });
+      if (!(response.headers.get("content-type") ?? "").toLowerCase().includes("application/json")) {
+        throw new Error("Submission endpoint returned an unexpected response. Your job was not confirmed.");
+      }
+      const result = await response.json() as { ok?: boolean; status?: string; error?: string };
+      if (!response.ok || !result.ok || result.status !== "pending") {
+        throw new Error(result.error ?? "Slanje nije uspjelo. Pokušajte ponovno.");
+      }
+      setIsDialogOpen(false);
+      form.reset();
+      await refetch();
+      window.alert(submissionCopy.pending);
+    } catch (error) {
+      window.alert(error instanceof Error ? error.message : "Slanje nije uspjelo. Pokušajte ponovno.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
-  const categories = [...new Set(jobs.map((j) => j.category))];
-  const filtered = activeCategory === "all" ? jobs : jobs.filter((j) => j.category === activeCategory);
+  const jobRecords = jobs as Job[];
+  const categories = [...new Set(jobRecords.map((j) => j.specialty || j.category))];
+  const filtered = jobRecords.filter((j) => {
+    const specialty = j.specialty || j.category;
+    const matchesCategory = activeCategory === "all" || specialty === activeCategory;
+    const q = searchTerm.trim().toLocaleLowerCase();
+    const matchesSearch = !q || [j.title, j.description, j.category, j.specialty, j.parentCategory, j.subcategory, j.constraints]
+      .some((value) => String(value ?? "").toLocaleLowerCase().includes(q));
+    return matchesCategory && matchesSearch;
+  });
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -239,7 +294,7 @@ export function Munkaborze() {
               <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
                 <DialogHeader>
                   <DialogTitle className="text-2xl font-black text-[#0f1f4a]">Objava posla</DialogTitle>
-                  <p className="text-sm text-gray-500 mt-1">Ispunite podatke — osobni podaci ostaju tajni!</p>
+                  <p className="text-sm text-gray-500 mt-1">Oglas će biti objavljen tek nakon pregleda i odobrenja moderatora.</p>
                 </DialogHeader>
                 <Form {...form}>
                   <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 pt-2">
@@ -251,13 +306,76 @@ export function Munkaborze() {
                       </FormItem>
                     )} />
                     <div className="grid grid-cols-2 gap-4">
-                      <FormField control={form.control} name="category" render={({ field }) => (
+                      <FormField control={form.control} name="parentCategory" render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="font-bold">Kategorija struke <span className="text-red-400">*</span></FormLabel>
-                          <FormControl><Input {...field} placeholder="npr. Zidar, Soboslikar" /></FormControl>
+                          <FormLabel className="font-bold">{submissionCopy.parentCategory} <span className="text-red-400">*</span></FormLabel>
+                          <FormControl>
+                            <select
+                              {...field}
+                              onChange={(event) => {
+                                field.onChange(event);
+                                form.setValue("specialty", "");
+                                form.setValue("category", "");
+                                form.setValue("subcategory", "");
+                              }}
+                              className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm"
+                            >
+                              <option value="">Odaberite kategoriju...</option>
+                              {CATEGORY_GROUPS.map((group) => <option key={group.id} value={group.label}>{group.emoji} {group.label}</option>)}
+                            </select>
+                          </FormControl>
                           <FormMessage />
                         </FormItem>
                       )} />
+                      <FormField control={form.control} name="specialty" render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="font-bold">{submissionCopy.specialty} <span className="text-red-400">*</span></FormLabel>
+                          <FormControl>
+                            <select
+                              {...field}
+                              disabled={!form.watch("parentCategory")}
+                              onChange={(event) => {
+                                field.onChange(event);
+                                form.setValue("category", event.target.value);
+                                form.setValue("subcategory", "");
+                              }}
+                              className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm disabled:opacity-50"
+                            >
+                              <option value="">Odaberite struku...</option>
+                              {CATEGORY_GROUPS.find((group) => group.label === form.watch("parentCategory"))?.items.map((item) => (
+                                <option key={item.id} value={item.label}>{item.emoji} {item.label}</option>
+                              ))}
+                            </select>
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )} />
+                      <FormField control={form.control} name="subcategory" render={({ field }) => {
+                        const options = subcategoryOptions.filter((option) =>
+                          option.parentCategory === form.watch("parentCategory") &&
+                          option.specialty === form.watch("specialty")
+                        );
+                        return (
+                          <FormItem className="col-span-2">
+                            <FormLabel className="font-bold">{submissionCopy.subcategory}</FormLabel>
+                            {!form.watch("parentCategory") || !form.watch("specialty") ? (
+                              <p className="text-xs text-gray-500">{submissionCopy.chooseCategoryForSubcategory}</p>
+                            ) : options.length > 0 ? (
+                              <FormControl>
+                                <select {...field} className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm">
+                                  <option value="">—</option>
+                                  {options.map((option) => <option key={option.name} value={option.name}>{option.name}</option>)}
+                                </select>
+                              </FormControl>
+                            ) : (
+                              <p className="text-xs text-gray-500">
+                                {subcategoryLoading ? "Loading published subcategories…" : subcategoryLoadError || submissionCopy.noSubcategories}
+                              </p>
+                            )}
+                            <FormMessage />
+                          </FormItem>
+                        );
+                      }} />
                       <FormField control={form.control} name="city" render={({ field }) => (
                         <FormItem>
                           <FormLabel className="font-bold">Grad <span className="text-red-400">*</span></FormLabel>
@@ -267,16 +385,8 @@ export function Munkaborze() {
                       )} />
                       <FormField control={form.control} name="county" render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="font-bold">Županija <span className="text-red-400">*</span></FormLabel>
-                          <FormControl>
-                            <select
-                              {...field}
-                              className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-                            >
-                              <option value="">Odaberite...</option>
-                              {COUNTIES.map((c) => <option key={c} value={c}>{c}</option>)}
-                            </select>
-                          </FormControl>
+                          <FormLabel className="font-bold">{submissionCopy.region} <span className="text-red-400">*</span></FormLabel>
+                          <FormControl><Input {...field} placeholder={submissionCopy.region} /></FormControl>
                           <FormMessage />
                         </FormItem>
                       )} />
@@ -311,16 +421,24 @@ export function Munkaborze() {
                         )} />
                       </div>
                     </div>
-                    <FormField control={form.control} name="description" render={({ field }) => (
+                      <FormField control={form.control} name="description" render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="font-bold">Detaljan opis <span className="text-red-400">*</span></FormLabel>
+                        <FormLabel className="font-bold">{submissionCopy.concreteDescription} <span className="text-red-400">*</span></FormLabel>
                         <FormControl>
                           <textarea
                             {...field}
-                            placeholder="Opišite detaljno zadatak: što treba napraviti, na kojoj površini, s kakvim materijalima..."
+                            placeholder={submissionCopy.descriptionHint}
                             className="flex w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring min-h-[120px]"
                           />
                         </FormControl>
+                        <p className="text-xs text-gray-500">{submissionCopy.descriptionHint} (30+ znakova)</p>
+                        <FormMessage />
+                      </FormItem>
+                    )} />
+                    <FormField control={form.control} name="constraints" render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="font-bold">{submissionCopy.optionalConstraints}</FormLabel>
+                        <FormControl><textarea {...field} rows={2} placeholder="Npr. dostupno samo vikendom, materijal osigurava naručitelj..." className="flex w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm" /></FormControl>
                         <FormMessage />
                       </FormItem>
                     )} />
@@ -330,10 +448,10 @@ export function Munkaborze() {
                     </div>
                     <Button
                       type="submit"
-                      disabled={createJob.isPending}
+                      disabled={isSubmitting}
                       className="w-full h-12 text-base font-black bg-[#f97316] hover:bg-[#ea6c0a] text-white"
                     >
-                      {createJob.isPending ? "Šaljem..." : "🚀 Objavi posao sada"}
+                      {isSubmitting ? "..." : `🚀 ${submissionCopy.submit}`}
                     </Button>
                   </form>
                 </Form>
@@ -520,10 +638,10 @@ export function Munkaborze() {
           <div className="relative flex-1 min-w-[200px]">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
             <Input
-              placeholder="Filtriranje po gradu..."
+              placeholder="Pretražite posao, struku ili grad..."
               className="pl-9 h-10"
-              value={searchCity}
-              onChange={(e) => setSearchCity(e.target.value)}
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
             />
           </div>
           <div className="flex items-center gap-2 overflow-x-auto">

@@ -1,0 +1,420 @@
+{
+  "countries": {
+    "si": "shared",
+    "hr": "shared",
+    "rs": "shared",
+    "ba": "shared",
+    "me": "shared",
+    "mk": "shared"
+  },
+  "catalogues": {
+    "shared": [
+      {
+        "id": "haz",
+        "name": "Kuća & Stan",
+        "categories": [
+          {
+            "id": "villanyszerelo",
+            "name": "Električar"
+          },
+          {
+            "id": "vizvezetekszerelo",
+            "name": "Vodoinstalater"
+          },
+          {
+            "id": "gazszerelo",
+            "name": "Plinoinstalatér"
+          },
+          {
+            "id": "komuves",
+            "name": "Zidar"
+          },
+          {
+            "id": "vakolo",
+            "name": "Žbukar"
+          },
+          {
+            "id": "gipszkartonos",
+            "name": "Suhogradnja"
+          },
+          {
+            "id": "festo",
+            "name": "Soboslikar / Bojadisar"
+          },
+          {
+            "id": "tapetazo",
+            "name": "Tapeter"
+          },
+          {
+            "id": "burkolo",
+            "name": "Keramičar / Pločičar"
+          },
+          {
+            "id": "padlos",
+            "name": "Parketar"
+          },
+          {
+            "id": "acs",
+            "name": "Tesar"
+          },
+          {
+            "id": "tetofedo",
+            "name": "Krovopokrivač"
+          },
+          {
+            "id": "szigetelo",
+            "name": "Izolater"
+          },
+          {
+            "id": "asztalos",
+            "name": "Stolar"
+          },
+          {
+            "id": "lakatos",
+            "name": "Bravar"
+          },
+          {
+            "id": "riaszto",
+            "name": "Instalater alarma / kamera"
+          },
+          {
+            "id": "klima",
+            "name": "Klima majstor"
+          },
+          {
+            "id": "napelem",
+            "name": "Instalater solarnih panela"
+          },
+          {
+            "id": "napelem-karbantartas",
+            "name": "Održavanje solarnih panela"
+          },
+          {
+            "id": "medence",
+            "name": "Gradnja bazena"
+          },
+          {
+            "id": "kutfuras",
+            "name": "Bušenje bunara"
+          },
+          {
+            "id": "beepitebutor",
+            "name": "Ugradbeni namještaj"
+          },
+          {
+            "id": "garazskapu",
+            "name": "Garažna vrata / ograda"
+          },
+          {
+            "id": "ablakcsere",
+            "name": "Zamjena prozora / vrata"
+          },
+          {
+            "id": "lomtalanitaas",
+            "name": "Odvoz otpada / selidba"
+          },
+          {
+            "id": "fakivagas",
+            "name": "Sječa stabala"
+          },
+          {
+            "id": "tuzifa",
+            "name": "Dostava ogrjevnog drva"
+          },
+          {
+            "id": "takaritas",
+            "name": "Čišćenje"
+          },
+          {
+            "id": "kertesz",
+            "name": "Vrtlar"
+          },
+          {
+            "id": "belsoepitesz",
+            "name": "Unutarnji arhitekt"
+          },
+          {
+            "id": "vizszigete",
+            "name": "Hidroizolacija"
+          },
+          {
+            "id": "keményseprő",
+            "name": "Dimnjačar"
+          },
+          {
+            "id": "uveges",
+            "name": "Staklar"
+          },
+          {
+            "id": "badogos",
+            "name": "Limar"
+          },
+          {
+            "id": "tetoterbep",
+            "name": "Uređenje potkrovlja"
+          },
+          {
+            "id": "karpitos",
+            "name": "Tapetar / Restauracija namještaja"
+          },
+          {
+            "id": "epuletgepesz",
+            "name": "Strojarski instalater"
+          },
+          {
+            "id": "szonyegtisztitas",
+            "name": "Čišćenje tepiha"
+          },
+          {
+            "id": "vegytisztitas",
+            "name": "Kemijsko čišćenje"
+          },
+          {
+            "id": "ipari-takaritas",
+            "name": "Industrijsko čišćenje"
+          },
+          {
+            "id": "haz-szolgaltatas",
+            "name": "Usluge za kuću & stan"
+          },
+          {
+            "id": "haz-egyeb",
+            "name": "Ostalo – Kuća & Stan"
+          }
+        ]
+      },
+      {
+        "id": "auto",
+        "name": "Auto & Vozila",
+        "categories": [
+          {
+            "id": "autoszerelo",
+            "name": "Automehaničar"
+          },
+          {
+            "id": "autofenyezo",
+            "name": "Autolakirer"
+          },
+          {
+            "id": "autokarpitos",
+            "name": "Autotapetar"
+          },
+          {
+            "id": "gumiszereolo",
+            "name": "Vulkanizer"
+          },
+          {
+            "id": "kezi-automoso",
+            "name": "Ručna autopraonica"
+          },
+          {
+            "id": "autobonto",
+            "name": "Autodijelovi"
+          },
+          {
+            "id": "autovillamossag",
+            "name": "Auto elektrika"
+          },
+          {
+            "id": "autouveq",
+            "name": "Zamjena auto stakla"
+          },
+          {
+            "id": "klimatoltes",
+            "name": "Punjenje auto klime"
+          },
+          {
+            "id": "futomubeallit",
+            "name": "Geometrija / podvozje"
+          },
+          {
+            "id": "vontatо",
+            "name": "Vuča / Auto spašavanje"
+          },
+          {
+            "id": "diagnosztika",
+            "name": "Auto dijagnostika"
+          },
+          {
+            "id": "muszaki",
+            "name": "Tehnički pregled"
+          },
+          {
+            "id": "teherszereleo",
+            "name": "Servis teretnih vozila"
+          },
+          {
+            "id": "autoszalon",
+            "name": "Autosaloni"
+          },
+          {
+            "id": "auto-szolgaltatas",
+            "name": "Auto usluge"
+          },
+          {
+            "id": "auto-egyeb",
+            "name": "Ostalo – Auto & Vozila"
+          }
+        ]
+      },
+      {
+        "id": "egyeb",
+        "name": "Ostale usluge",
+        "categories": [
+          {
+            "id": "fodrasz",
+            "name": "Frizer"
+          },
+          {
+            "id": "kormos",
+            "name": "Manikir / Noktić salon"
+          },
+          {
+            "id": "muszempilla",
+            "name": "Umetne trepavice"
+          },
+          {
+            "id": "kozmetikus",
+            "name": "Kozmetičar"
+          },
+          {
+            "id": "sminktetovaalt",
+            "name": "Trajni make-up"
+          },
+          {
+            "id": "tetovalo",
+            "name": "Tattoo majstor"
+          },
+          {
+            "id": "masszor",
+            "name": "Masažer"
+          },
+          {
+            "id": "szem-edzo",
+            "name": "Osobni trener"
+          },
+          {
+            "id": "yoga",
+            "name": "Joga / Pilates instruktor"
+          },
+          {
+            "id": "kutyaszalon",
+            "name": "Pas salon"
+          },
+          {
+            "id": "allatsitater",
+            "name": "Šetač pasa / Pet sitter"
+          },
+          {
+            "id": "babysitter",
+            "name": "Dadilja / Čuvanje djece"
+          },
+          {
+            "id": "idos-gondozo",
+            "name": "Njega starijih osoba"
+          },
+          {
+            "id": "viraguzlet",
+            "name": "Cvjećar"
+          },
+          {
+            "id": "szallitas",
+            "name": "Prijevoz / Dostava"
+          },
+          {
+            "id": "szakacs",
+            "name": "Kuhar / Catering"
+          },
+          {
+            "id": "rendezvenyszervez",
+            "name": "Organizator događaja"
+          },
+          {
+            "id": "eskuvoszervező",
+            "name": "Organizator vjenčanja"
+          },
+          {
+            "id": "fotos-videos",
+            "name": "Fotograf / Snimatelj"
+          },
+          {
+            "id": "zenész-dj",
+            "name": "Glazbenik / DJ"
+          },
+          {
+            "id": "fordito",
+            "name": "Prevoditelj / Tumač"
+          },
+          {
+            "id": "konyvelo",
+            "name": "Računovođa / Porezni savjetnik"
+          },
+          {
+            "id": "ugyved",
+            "name": "Odvjetnik / Pravna pomoć"
+          },
+          {
+            "id": "informatikus",
+            "name": "IT stručnjak / Web developer"
+          },
+          {
+            "id": "koz-media",
+            "name": "Upravljanje društvenim mrežama"
+          },
+          {
+            "id": "varrono",
+            "name": "Krojačica / Švelja"
+          },
+          {
+            "id": "nyelvtanar",
+            "name": "Profesor jezika / Instruktor"
+          },
+          {
+            "id": "pincer",
+            "name": "Konobar / Poslužitelj"
+          },
+          {
+            "id": "kisuzlet",
+            "name": "Mala tvrtka / Obrt"
+          },
+          {
+            "id": "cukrasz",
+            "name": "Slastičar / Pekar"
+          },
+          {
+            "id": "dietetikus",
+            "name": "Dijetetičar / Nutricionist"
+          },
+          {
+            "id": "orvos-venapunkcio",
+            "name": "Kućna njega / Medicinsko vađenje krvi"
+          },
+          {
+            "id": "pszichologus",
+            "name": "Psiholog / Terapeut"
+          },
+          {
+            "id": "biztositas",
+            "name": "Osiguranje / Financije"
+          },
+          {
+            "id": "festomuvesz",
+            "name": "Slikar / Grafičar"
+          },
+          {
+            "id": "gepi-funyiras",
+            "name": "Košnja trave / Vrtni strojevi"
+          },
+          {
+            "id": "altalanos-svc",
+            "name": "Opće usluge"
+          },
+          {
+            "id": "egyeb-svc",
+            "name": "Ostale usluge"
+          }
+        ]
+      }
+    ]
+  }
+}

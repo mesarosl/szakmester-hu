@@ -34,7 +34,7 @@ let submitChanged = false;
 let entryChanged = false;
 
 try {
-  await client.access({ host, user, password, secure: false });
+  await client.access({ host, user, password, secure: true });
   await client.cd("/szakmester.hu/public_html/");
   const previousAdmin = path.join(tmp, "previous-admin.php");
   const previousSubmit = path.join(tmp, "previous-submit.php");

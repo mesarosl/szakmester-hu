@@ -42,8 +42,30 @@ export function JobDetail() {
   const params = useParams();
   const id = parseInt(params.id || "0", 10);
   const [lightbox, setLightbox] = useState<number | null>(null);
+  const queryCountry = typeof window !== "undefined"
+    ? new URLSearchParams(window.location.search).get("country")
+    : null;
+  const requestedCountry = queryCountry === "AT" || queryCountry === "DE"
+    ? queryCountry
+    : typeof window !== "undefined" && window.location.pathname.startsWith("/at") ? "AT" : "DE";
+  const jobRequestPath = `/api/szakmester/jobs/${id}?country=${requestedCountry}`;
 
-  const { data: job, isLoading } = useGetJob(id, { query: { queryKey: [`/api/szakmester/jobs/${id}`], enabled: !!id } });
+  const { data: fetchedJob, isLoading } = useGetJob(id, {
+    query: { queryKey: [jobRequestPath], enabled: !!id },
+  });
+  const fetchedCountry = (fetchedJob as (typeof fetchedJob & { countryCode?: string }) | null)?.countryCode;
+  const job = fetchedJob && (!fetchedCountry || fetchedCountry.toUpperCase() === requestedCountry) ? fetchedJob : undefined;
+  const jobDetails = job as (typeof job & {
+    categoryGroup?: string;
+    specificSpecialty?: string;
+    subcategory?: string;
+    subcategoryId?: number | null;
+    workConstraints?: string;
+    countryCode?: string;
+    publicContactConsent?: boolean;
+  });
+  const countryCode = requestedCountry;
+  const countryLabel = countryCode === "AT" ? "🇦🇹 Österreich" : "🇩🇪 Deutschland";
 
   /* ── Dinamikus SEO ── */
   const seoTitle    = job ? `${job.title} | ${job.category} – ${job.city} | fachmeister.eu` : "Auftragsdetails | fachmeister.eu";
@@ -55,7 +77,7 @@ export function JobDetail() {
     title: seoTitle,
     description: seoDesc,
     keywords: seoKeywords,
-    canonical: job ? `/jobborse/${job.id}` : "/jobborse",
+    canonical: job ? `/jobborse/${job.id}?country=${countryCode}` : "/jobborse",
     ogImage: seoImage,
     ogType: "article",
     structuredData: job ? {
@@ -66,10 +88,10 @@ export function JobDetail() {
       "datePosted": job.createdAt ? new Date(job.createdAt).toISOString().split("T")[0] : new Date().toISOString().split("T")[0],
       "validThrough": job.deadline ? new Date(job.deadline).toISOString().split("T")[0] : undefined,
       "hiringOrganization": { "@type": "Organization", "name": job.posterName ?? "Privatperson", "sameAs": "https://www.fachmeister.eu" },
-      "jobLocation": { "@type": "Place", "address": { "@type": "PostalAddress", "addressLocality": job.city, "addressRegion": job.county ?? "", "addressCountry": "HU" } },
-      "occupationalCategory": job.category,
+      "jobLocation": { "@type": "Place", "address": { "@type": "PostalAddress", "addressLocality": job.city, "addressRegion": job.county ?? "", "addressCountry": countryCode } },
+      "occupationalCategory": jobDetails.specificSpecialty ?? job.category,
       "employmentType": "CONTRACT",
-      "url": `https://www.fachmeister.eu/jobborse/${job.id}`,
+      "url": `https://www.fachmeister.eu/jobborse/${job.id}?country=${countryCode}`,
     } : undefined,
   });
 
@@ -93,12 +115,15 @@ export function JobDetail() {
 
         {/* ── Kopfbereich ── */}
         <div className="bg-primary p-8 text-primary-foreground">
-          <Badge variant="secondary" className="bg-white/20 text-white border-none hover:bg-white/30 mb-4">{job.category}</Badge>
+          <Badge variant="secondary" className="bg-white/20 text-white border-none hover:bg-white/30 mb-4">
+            {jobDetails.categoryGroup ? `${jobDetails.categoryGroup} · ${jobDetails.specificSpecialty ?? job.category}` : job.category}
+            {jobDetails.subcategory ? ` · ${jobDetails.subcategory}` : ""}
+          </Badge>
           <h1 className="text-3xl sm:text-4xl font-extrabold mb-4">{job.title}</h1>
           <div className="flex flex-wrap items-center gap-6 text-sm font-medium text-white/80">
             <div className="flex items-center gap-2">
               <MapPin className="w-5 h-5" aria-hidden />
-              <span>{job.city}, {job.county}</span>
+              <span>{job.city}, {job.county} · {countryLabel}</span>
             </div>
             <div className="flex items-center gap-2 text-[#febb02]">
               <Clock className="w-5 h-5" aria-hidden />
@@ -121,6 +146,12 @@ export function JobDetail() {
                   <p className="whitespace-pre-wrap leading-relaxed text-lg">{job.description}</p>
                 </div>
               </div>
+              {jobDetails.workConstraints && (
+                <div className="rounded-xl border border-amber-200 bg-amber-50 p-4">
+                  <h3 className="font-bold text-amber-950 mb-2">Besondere Arbeitsbedingungen</h3>
+                  <p className="whitespace-pre-wrap text-amber-900">{jobDetails.workConstraints}</p>
+                </div>
+              )}
 
               {/* Képek */}
               {job.images && job.images.length > 0 && (
@@ -212,13 +243,13 @@ export function JobDetail() {
                     <div className="bg-background p-2 rounded-full border"><User className="w-5 h-5 text-muted-foreground" /></div>
                     <span className="font-medium">{job.posterName}</span>
                   </div>
-                  {job.phone && (
+                  {jobDetails.publicContactConsent === true && job.phone && (
                     <div className="flex items-center gap-3">
                       <div className="bg-background p-2 rounded-full border"><Phone className="w-5 h-5 text-primary" /></div>
                       <a href={`tel:${job.phone}`} className="font-bold text-primary hover:underline">{job.phone}</a>
                     </div>
                   )}
-                  {job.email && (
+                  {jobDetails.publicContactConsent === true && job.email && (
                     <div className="flex items-center gap-3">
                       <div className="bg-background p-2 rounded-full border"><Mail className="w-5 h-5 text-primary" /></div>
                       <a href={`mailto:${job.email}`} className="text-primary hover:underline break-all text-sm">{job.email}</a>

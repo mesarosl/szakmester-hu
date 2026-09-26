@@ -45,8 +45,9 @@ export function JobDetail() {
   const [lightbox, setLightbox] = useState<number | null>(null);
   const { groups } = useCategoryGroups();
 
-  const { data: job, isLoading } = useGetJob(id, { query: { enabled: !!id } });
+  const { data: job, isLoading } = useGetJob(id, { query: { queryKey: ["job", id], enabled: !!id } });
   const categoryLabel = job ? resolveCategoryLabel(job.category, groups) : "";
+  const jobExtra = job as (typeof job & { subcategories?: Array<{ name: string; slug: string }>; workConstraints?: string }) | undefined;
 
   /* ── Dinamikus SEO ── */
   const seoTitle    = job ? `${job.title} | ${categoryLabel} munkahirdetés – ${job.city} | SZAKMESTER.HU` : "Munkahirdetés | SZAKMESTER.HU";
@@ -123,6 +124,18 @@ export function JobDetail() {
                 <div className="prose max-w-none text-muted-foreground">
                   <p className="whitespace-pre-wrap leading-relaxed text-lg">{job.description}</p>
                 </div>
+                {!!jobExtra?.subcategories?.length && (
+                  <div className="mt-4">
+                    <h3 className="font-bold mb-2">Kapcsolódó munkatípusok</h3>
+                    <div className="flex flex-wrap gap-2">{jobExtra.subcategories.map((child) => <Badge key={child.slug} variant="secondary">{child.name}</Badge>)}</div>
+                  </div>
+                )}
+                {!!jobExtra?.workConstraints && (
+                  <div className="mt-4 rounded-xl bg-amber-50 border border-amber-200 p-4">
+                    <h3 className="font-bold text-amber-900 mb-1">Munkavégzési feltételek</h3>
+                    <p className="whitespace-pre-wrap text-amber-900">{jobExtra.workConstraints}</p>
+                  </div>
+                )}
               </div>
 
               {/* Képek */}

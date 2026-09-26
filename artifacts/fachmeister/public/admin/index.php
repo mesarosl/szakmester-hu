@@ -40,18 +40,42 @@ define('SITECONFIG_FILE', ADM_DIR  . 'site-config.json');
 define('INFO_STRIP_FILE', DATA_DIR . 'info-strip.json');
 define('PENDING_MESTER_FILE',    ADM_DIR . 'pending-mester.json');
 define('PENDING_MUNKAS_FILE',    ADM_DIR . 'pending-munkas.json');
+define('PENDING_JOBS_FILE',      ADM_DIR . 'pending-jobs.json');
+define('SUBCATEGORIES_FILE',     ADM_DIR . 'subcategories.json');
 define('PENDING_MEGRENDELO_FILE', ADM_DIR . 'pending-megrendelo.json');
 define('EXTRA_CATEGORIES_FILE',  ADM_DIR . 'extra-categories.json');
 define('CATEGORY_PAGES_FILE',    DATA_DIR . 'category-pages.json');
 define('CATEGORIES_DATA_FILE',   DATA_DIR . 'categories.json');
 
 // ── Adatmappák létrehozása + alapfájlok ───────────────────────────────────────
-if (!is_dir(DATA_DIR)) mkdir(DATA_DIR, 0755, true);
-if (!is_dir(ADM_DIR)) mkdir(ADM_DIR, 0755, true);
+if (!is_dir(DATA_DIR) && !@mkdir(DATA_DIR, 0755, true) && !is_dir(DATA_DIR)) {
+    http_response_code(503);
+    exit('Country data directory is unavailable.');
+}
+if (!is_dir(ADM_DIR) && !@mkdir(ADM_DIR, 0750, true) && !is_dir(ADM_DIR)) {
+    http_response_code(503);
+    exit('Protected admin data directory is unavailable.');
+}
 
-// .htaccess védi az admin-data mappát
 $htFile = ADM_DIR . '.htaccess';
-if (!file_exists($htFile)) file_put_contents($htFile, "Deny from all\n");
+$htContents = is_file($htFile) ? @file_get_contents($htFile) : '';
+if (!is_string($htContents)) {
+    http_response_code(503);
+    exit('Protected admin data access rules cannot be checked.');
+}
+if (!preg_match('/^\s*Deny\s+from\s+all\s*$/mi', $htContents)) {
+    $protectedContents = $htContents === '' ? "Deny from all\n" : rtrim($htContents) . "\nDeny from all\n";
+    $protectedBytes = @file_put_contents($htFile, $protectedContents, LOCK_EX);
+    if ($protectedBytes !== strlen($protectedContents)) {
+        http_response_code(503);
+        exit('Protected admin data access rules could not be written.');
+    }
+}
+$htVerify = @file_get_contents($htFile);
+if (!is_string($htVerify) || !preg_match('/^\s*Deny\s+from\s+all\s*$/mi', $htVerify)) {
+    http_response_code(503);
+    exit('Protected admin data directory is not secured.');
+}
 
 $infoStripDefaults = [
     'enabled' => true,
@@ -76,6 +100,8 @@ $defaults = [
     MODS_FILE              => [],
     PENDING_MESTER_FILE    => [],
     PENDING_MUNKAS_FILE    => [],
+    PENDING_JOBS_FILE      => [],
+    SUBCATEGORIES_FILE     => [],
     PENDING_MEGRENDELO_FILE => [],
     INFO_STRIP_FILE        => $infoStripDefaults,
     SITECONFIG_FILE => [
@@ -192,21 +218,106 @@ if (!loggedIn()) {
     exit;
 }
 
+if (session_status() !== PHP_SESSION_ACTIVE) {
+    session_set_cookie_params([
+        'lifetime' => 0,
+        'path' => '/admin/' . COUNTRY . '/',
+        'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
+        'httponly' => true,
+        'samesite' => 'Lax',
+    ]);
+    if (!session_start()) {
+        http_response_code(503);
+        exit('Admin security session is unavailable.');
+    }
+}
+if (!isset($_SESSION['fachmeister_csrf']) || !is_string($_SESSION['fachmeister_csrf'])) {
+    session_regenerate_id(true);
+    $_SESSION['fachmeister_csrf'] = bin2hex(random_bytes(32));
+}
+$adminCsrfToken = $_SESSION['fachmeister_csrf'];
+
 // ═══════════════════════════════════════════════════════════════════════════════
 // JSON HELPERS
 // ═══════════════════════════════════════════════════════════════════════════════
+function validAdminCsrf(): bool {
+    global $adminCsrfToken;
+    $submitted = $_POST['csrf_token'] ?? '';
+    return is_string($submitted) && hash_equals($adminCsrfToken, $submitted);
+}
+
 function readJson(string $f): array {
     if (!file_exists($f)) return [];
     $d = json_decode(file_get_contents($f), true);
     return is_array($d) ? $d : [];
 }
 function writeJson(string $f, array $d): void {
-    file_put_contents($f, json_encode($d, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+    $json = json_encode($d, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
+    $dir = dirname($f);
+    if (!is_string($json) || !is_dir($dir)) {
+        throw new RuntimeException('JSON-Datei kann nicht sicher serialisiert werden.');
+    }
+    $temp = tempnam($dir, '.json-');
+    if ($temp === false) {
+        throw new RuntimeException('Temporäre JSON-Datei konnte nicht angelegt werden.');
+    }
+    $written = file_put_contents($temp, $json, LOCK_EX);
+    if ($written !== strlen($json) || !rename($temp, $f)) {
+        @unlink($temp);
+        throw new RuntimeException('JSON-Datei konnte nicht atomar gespeichert werden.');
+    }
+    if ($f === PENDING_MUNKAS_FILE || $f === PENDING_JOBS_FILE || $f === SUBCATEGORIES_FILE) {
+        @chmod($f, 0600);
+    }
 }
 function nextId(array $items): int {
     if (empty($items)) return 1;
     $ids = array_filter(array_column($items, 'id'), 'is_int');
     return empty($ids) ? 1 : max($ids) + 1;
+}
+function readSubcategoryCatalog(): array {
+    if (!is_file(SUBCATEGORIES_FILE)) return [];
+    $raw = @file_get_contents(SUBCATEGORIES_FILE);
+    $items = is_string($raw) ? json_decode($raw, true) : null;
+    if (!is_array($items) || ($items !== [] && !array_is_list($items))) {
+        throw new RuntimeException('The country subcategory catalog is invalid.');
+    }
+    $seenIds = [];
+    foreach ($items as $item) {
+        if (!is_array($item)) {
+            throw new RuntimeException('The country subcategory catalog is invalid.');
+        }
+        $id = filter_var($item['id'] ?? null, FILTER_VALIDATE_INT);
+        if ($id === false || $id < 1 || isset($seenIds[$id]) ||
+            strtoupper((string)($item['countryCode'] ?? '')) !== strtoupper(COUNTRY) ||
+            !in_array($item['status'] ?? '', ['draft', 'published'], true) ||
+            trim((string)($item['name'] ?? '')) === '' ||
+            trim((string)($item['categoryGroupSlug'] ?? '')) === '' ||
+            trim((string)($item['specialtySlug'] ?? '')) === '') {
+            throw new RuntimeException('The country subcategory catalog is invalid.');
+        }
+        $seenIds[$id] = true;
+    }
+    return $items;
+}
+function currentPublishedSubcategory(array $submission): ?array {
+    $id = filter_var($submission['subcategoryId'] ?? null, FILTER_VALIDATE_INT);
+    if ($id === false || $id < 1 || strtoupper((string)($submission['countryCode'] ?? '')) !== strtoupper(COUNTRY)) {
+        return null;
+    }
+    $groupSlug = (string)($submission['categoryGroupSlug'] ?? '');
+    $specialtySlug = (string)($submission['specialtySlug'] ?? '');
+    foreach (readSubcategoryCatalog() as $item) {
+        if ((int)($item['id'] ?? 0) === $id &&
+            ($item['status'] ?? '') === 'published' &&
+            strtoupper((string)($item['countryCode'] ?? '')) === strtoupper(COUNTRY) &&
+            ($item['categoryGroupSlug'] ?? '') === $groupSlug &&
+            ($item['specialtySlug'] ?? '') === $specialtySlug &&
+            trim((string)($item['name'] ?? '')) !== '') {
+            return $item;
+        }
+    }
+    return null;
 }
 function h(mixed $s): string { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
 function nowStr(): string { return date('Y-m-d H:i:s'); }
@@ -488,6 +599,7 @@ function normalizeInfoStripConfig(array $config, array $fallback): array {
 $tab    = $_GET['tab']    ?? 'dashboard';
 $action = $_GET['action'] ?? '';
 $id     = isset($_GET['id']) ? (int)$_GET['id'] : null;
+$pendingId = isset($_GET['pending_id']) && ctype_digit((string)$_GET['pending_id']) ? (int)$_GET['pending_id'] : null;
 $msg    = '';
 $msgType = 'success';
 
@@ -506,11 +618,135 @@ $tabPerms = [
     'analytics'    => 'admin_only',
     'categories'   => 'admin_only',
     'category-seo' => 'admin_only',
+    'subcategories' => 'admin_only',
 ];
 if (isset($tabPerms[$tab])) {
     $req = $tabPerms[$tab];
     if ($req === 'admin_only' && !isAdmin()) { $tab = 'dashboard'; }
     elseif ($req !== 'admin_only' && !canDo($req)) { $tab = 'dashboard'; }
+}
+
+$csrfProtectedActions = [
+    'pending' => ['approve-munkas', 'reject-munkas', 'save-munkas-edit'],
+    'jobs' => ['approve-private', 'reject-private'],
+];
+if (in_array($action, $csrfProtectedActions[$tab] ?? [], true) &&
+    (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST' || !validAdminCsrf())) {
+    http_response_code(($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' ? 403 : 405);
+    $action = '';
+    $msg = 'Die Moderationsaktion wurde wegen fehlender oder ungültiger CSRF-Prüfung nicht ausgeführt.';
+    $msgType = 'danger';
+}
+
+$queueFileToLock = null;
+if ($tab === 'pending' && in_array($action, ['approve-munkas', 'reject-munkas', 'save-munkas-edit'], true)) {
+    $queueFileToLock = PENDING_MUNKAS_FILE;
+} elseif ($tab === 'jobs' && in_array($action, ['approve-private', 'reject-private'], true)) {
+    $queueFileToLock = PENDING_JOBS_FILE;
+} elseif ($tab === 'subcategories' && in_array($action, ['save', 'delete'], true)) {
+    $queueFileToLock = SUBCATEGORIES_FILE;
+}
+$queueLockHandle = null;
+if ($queueFileToLock !== null) {
+    $queueLockHandle = fopen($queueFileToLock . '.lock', 'c');
+    if ($queueLockHandle === false || !flock($queueLockHandle, LOCK_EX)) {
+        if (is_resource($queueLockHandle)) fclose($queueLockHandle);
+        $queueLockHandle = null;
+        $action = '';
+        $msg = 'Die Warteschlange ist vorübergehend gesperrt. Bitte erneut versuchen.';
+        $msgType = 'danger';
+    } else {
+        register_shutdown_function(static function () use ($queueLockHandle): void {
+            if (is_resource($queueLockHandle)) {
+                flock($queueLockHandle, LOCK_UN);
+                fclose($queueLockHandle);
+            }
+        });
+    }
+}
+
+if ($tab === 'subcategories' && isAdmin()) {
+    try {
+        $subcategories = readSubcategoryCatalog();
+        if ($action === 'save') {
+            if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+                throw new RuntimeException('Use the catalog form to save changes.');
+            }
+            $taxonomyRaw = @file_get_contents(__DIR__ . '/../php/submission-config.json');
+            $taxonomy = is_string($taxonomyRaw) ? json_decode($taxonomyRaw, true) : null;
+            if (!is_array($taxonomy) || !is_array($taxonomy['groups'] ?? null)) {
+                throw new RuntimeException('The existing category catalog is unavailable.');
+            }
+            $categoryPair = trim((string)($_POST['category'] ?? ''));
+            $pair = explode('|', $categoryPair, 2);
+            $groupSlug = $pair[0] ?? '';
+            $specialtySlug = $pair[1] ?? '';
+            $group = $taxonomy['groups'][$groupSlug] ?? null;
+            $name = trim((string)($_POST['name'] ?? ''));
+            $nameLength = function_exists('mb_strlen') ? mb_strlen($name, 'UTF-8') : strlen($name);
+            if (!is_array($group) || !is_array($group['children'] ?? null) ||
+                !is_string($group['children'][$specialtySlug] ?? null) ||
+                $name === '' || $nameLength > 120 ||
+                preg_match('/[\x00-\x1F\x7F]/u', $name)) {
+                throw new InvalidArgumentException('Choose an existing Fachmeister category and enter a child name of at most 120 characters.');
+            }
+            $existing = $id
+                ? (current(array_filter($subcategories, fn($item) => (int)($item['id'] ?? 0) === $id)) ?: null)
+                : null;
+            if ($id && !$existing) {
+                throw new InvalidArgumentException('The child category to edit was not found.');
+            }
+            $nameKey = function_exists('mb_strtolower') ? mb_strtolower($name, 'UTF-8') : strtolower($name);
+            foreach ($subcategories as $item) {
+                if ((int)($item['id'] ?? 0) === (int)($id ?? 0)) continue;
+                $otherName = (string)($item['name'] ?? '');
+                $otherKey = function_exists('mb_strtolower') ? mb_strtolower($otherName, 'UTF-8') : strtolower($otherName);
+                if (($item['categoryGroupSlug'] ?? '') === $groupSlug &&
+                    ($item['specialtySlug'] ?? '') === $specialtySlug &&
+                    $otherKey === $nameKey) {
+                    throw new InvalidArgumentException('That child name already exists under this Fachmeister category.');
+                }
+            }
+            $status = ($_POST['status'] ?? 'draft') === 'published' ? 'published' : 'draft';
+            $record = [
+                'id' => $id ?: nextId($subcategories),
+                'countryCode' => strtoupper(COUNTRY),
+                'categoryGroupSlug' => $groupSlug,
+                'specialtySlug' => $specialtySlug,
+                'name' => $name,
+                'status' => $status,
+                'createdAt' => $existing['createdAt'] ?? nowStr(),
+                'updatedAt' => nowStr(),
+            ];
+            if ($id) {
+                foreach ($subcategories as &$item) {
+                    if ((int)($item['id'] ?? 0) === $id) { $item = $record; break; }
+                }
+                unset($item);
+            } else {
+                $subcategories[] = $record;
+            }
+            writeJson(SUBCATEGORIES_FILE, $subcategories);
+            $msg = 'Child catalog entry saved.';
+            $action = '';
+        } elseif ($action === 'delete') {
+            if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !$id) {
+                throw new InvalidArgumentException('Delete the catalog entry using its form.');
+            }
+            $before = count($subcategories);
+            $subcategories = array_values(array_filter($subcategories, fn($item) => (int)($item['id'] ?? 0) !== $id));
+            if (count($subcategories) === $before) {
+                throw new InvalidArgumentException('The child category to delete was not found.');
+            }
+            writeJson(SUBCATEGORIES_FILE, $subcategories);
+            $msg = 'Child catalog entry deleted.';
+            $action = '';
+        }
+    } catch (Throwable $e) {
+        $msg = $e->getMessage();
+        $msgType = 'danger';
+        if ($action === 'save' || $action === 'delete') $action = 'edit';
+    }
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -612,6 +848,100 @@ if ($tab === 'workers') {
 // ── HIRDETÉSEK (munkabörze) ───────────────────────────────────────────────────
 if ($tab === 'jobs') {
     $jobs = readJson(JOBS_FILE);
+
+    if ($action === 'approve-private' && $pendingId && canDo('jobs')) {
+        $privateJobs = readJson(PENDING_JOBS_FILE);
+        $pendingJob = null;
+        foreach ($privateJobs as $index => $candidate) {
+            if ((int)($candidate['id'] ?? 0) === $pendingId && ($candidate['status'] ?? '') === 'pending') {
+                $pendingJob = $candidate;
+                break;
+            }
+        }
+        if ($pendingJob) {
+            $hasSubcategorySelection = isset($pendingJob['subcategoryId']) && $pendingJob['subcategoryId'] !== '';
+            $hasPublicContactConsent = ($pendingJob['publicContactConsent'] ?? false) === true;
+            $parsedSubcategoryId = filter_var($pendingJob['subcategoryId'] ?? null, FILTER_VALIDATE_INT);
+            $invalidSubcategorySelection = $hasSubcategorySelection && ($parsedSubcategoryId === false || $parsedSubcategoryId < 1);
+            $selectedSubcategoryId = $invalidSubcategorySelection ? 0 : (int)($parsedSubcategoryId ?: 0);
+            $subcategoryCatalogError = false;
+            try {
+                $currentSubcategory = currentPublishedSubcategory($pendingJob);
+            } catch (Throwable $e) {
+                $currentSubcategory = null;
+                $subcategoryCatalogError = true;
+            }
+            if (!$hasPublicContactConsent) {
+                $msg = 'Die Zustimmung zur öffentlichen Anzeige der Kontaktdaten fehlt. Der Auftrag bleibt ausstehend und wird nicht veröffentlicht.';
+                $msgType = 'warning';
+            } elseif ($subcategoryCatalogError) {
+                $msg = 'The country subcategory catalog is unavailable or invalid. Approval was blocked and the submission remains pending.';
+                $msgType = 'danger';
+            } elseif ($hasSubcategorySelection && ($invalidSubcategorySelection || $currentSubcategory === null)) {
+                $msg = 'This submission selected a child category that is no longer published for its country and category. It remains pending.';
+                $msgType = 'warning';
+            } else {
+            $existingPublished = current(array_filter($jobs, fn($job) => (int)($job['submissionId'] ?? 0) === $pendingId));
+            $publicId = is_array($existingPublished) ? (int)($existingPublished['id'] ?? 0) : 0;
+            if (!$existingPublished) {
+                $days = 30;
+                $publishedJob = $pendingJob;
+                if ($selectedSubcategoryId > 0) {
+                    $publishedJob['subcategory'] = (string)$currentSubcategory['name'];
+                }
+                $publishedJob['id'] = nextId($jobs);
+                $publishedJob['submissionId'] = $pendingId;
+                $publishedJob['approved'] = true;
+                $publishedJob['rejected'] = false;
+                $publishedJob['status'] = 'approved';
+                $publishedJob['approvedAt'] = nowStr();
+                $publishedJob['durationDays'] = $days;
+                $publishedJob['expiresAt'] = addDays($days);
+                $jobs[] = $publishedJob;
+                writeJson(JOBS_FILE, $jobs);
+                $publicId = (int)$publishedJob['id'];
+            }
+            foreach ($privateJobs as &$privateJob) {
+                if ((int)($privateJob['id'] ?? 0) === $pendingId) {
+                    $privateJob['status'] = 'approved';
+                    $privateJob['approvedAt'] = nowStr();
+                    $privateJob['publicId'] = $publicId;
+                    break;
+                }
+            }
+            unset($privateJob);
+            writeJson(PENDING_JOBS_FILE, $privateJobs);
+            $msg = 'Auftrag geprüft und in der öffentlichen JSON-Datei freigegeben.';
+            }
+        } else {
+            $msg = 'Dieser Auftrag ist nicht mehr zur Freigabe verfügbar.';
+            $msgType = 'warning';
+        }
+        $action = '';
+    }
+
+    if ($action === 'reject-private' && $pendingId && canDo('jobs')) {
+        $privateJobs = readJson(PENDING_JOBS_FILE);
+        $found = false;
+        foreach ($privateJobs as &$privateJob) {
+            if ((int)($privateJob['id'] ?? 0) === $pendingId && ($privateJob['status'] ?? '') === 'pending') {
+                $privateJob['status'] = 'rejected';
+                $privateJob['rejectedAt'] = nowStr();
+                $privateJob['rejectReason'] = 'Von der Moderation abgelehnt';
+                $found = true;
+                break;
+            }
+        }
+        unset($privateJob);
+        if ($found) {
+            writeJson(PENDING_JOBS_FILE, $privateJobs);
+            $msg = 'Auftrag abgelehnt; er bleibt ausschließlich in der privaten Warteschlange.';
+        } else {
+            $msg = 'Dieser Auftrag ist nicht mehr zur Ablehnung verfügbar.';
+            $msgType = 'warning';
+        }
+        $action = '';
+    }
 
     if ($action === 'approve' && $id && canDo('jobs')) {
         $days = isset($_POST['duration']) ? (int)$_POST['duration'] : 30;
@@ -1049,7 +1379,7 @@ if ($tab === 'pending' && canDo('masters')) {
                 'isApproved'  => true,
                 'highlightColor' => null,
                 'approvedAt'  => nowStr(),
-                'createdAt'   => nowStr(),
+                'createdAt'   => $found['createdAt'] ?? nowStr(),
                 'source'      => 'php-admin',
             ];
             // 1. Mentés az approved-masters.json-ba (deploy-biztos, nem íródik felül)
@@ -1142,44 +1472,103 @@ if ($tab === 'pending' && canDo('masters')) {
         $pendings = readJson(PENDING_MUNKAS_FILE);
         $found = null;
         foreach ($pendings as &$p) {
-            if ($p['id'] === $id) {
-                $p['status'] = 'approved'; $p['approvedAt'] = nowStr(); $found = $p; break;
+            if ((int)($p['id'] ?? 0) === $id && ($p['status'] ?? 'pending') === 'pending') {
+                if (array_key_exists('name', $_POST)) {
+                    $p['name'] = trim($_POST['name'] ?? $p['name'] ?? '');
+                    $p['phone'] = trim($_POST['phone'] ?? $p['phone'] ?? '');
+                    $p['whatsapp'] = trim($_POST['whatsapp'] ?? '') ?: null;
+                    $p['email'] = trim($_POST['email'] ?? $p['email'] ?? '');
+                    $p['city'] = trim($_POST['city'] ?? $p['city'] ?? '');
+                    $p['county'] = trim($_POST['county'] ?? $p['county'] ?? '');
+                    $p['specialty'] = trim($_POST['specialty'] ?? $p['specialty'] ?? '');
+                    $p['workHistory'] = trim($_POST['workHistory'] ?? $p['workHistory'] ?? '');
+                    $p['bio'] = trim($_POST['bio'] ?? $p['bio'] ?? '');
+                }
+                $found = $p;
+                break;
             }
         }
         unset($p);
         if ($found) {
-            writeJson(PENDING_MUNKAS_FILE, $pendings);
+            $hasSubcategorySelection = isset($found['subcategoryId']) && $found['subcategoryId'] !== '';
+            $parsedSubcategoryId = filter_var($found['subcategoryId'] ?? null, FILTER_VALIDATE_INT);
+            $invalidSubcategorySelection = $hasSubcategorySelection && ($parsedSubcategoryId === false || $parsedSubcategoryId < 1);
+            $selectedSubcategoryId = $invalidSubcategorySelection ? 0 : (int)($parsedSubcategoryId ?: 0);
+            $subcategoryCatalogError = false;
+            try {
+                $currentSubcategory = currentPublishedSubcategory($found);
+            } catch (Throwable $e) {
+                $currentSubcategory = null;
+                $subcategoryCatalogError = true;
+            }
+            if ($subcategoryCatalogError) {
+                $msg = 'The country subcategory catalog is unavailable or invalid. Approval was blocked and the submission remains pending.';
+                $msgType = 'danger';
+                $action = '';
+            } elseif ($hasSubcategorySelection && ($invalidSubcategorySelection || $currentSubcategory === null)) {
+                $msg = 'This submission selected a child category that is no longer published for its country and category. It remains pending.';
+                $msgType = 'warning';
+                $action = '';
+            } else {
+            foreach ($pendings as &$pendingWorker) {
+                if ((int)($pendingWorker['id'] ?? 0) === $id) {
+                    $pendingWorker['status'] = 'approved';
+                    $pendingWorker['approvedAt'] = nowStr();
+                    break;
+                }
+            }
+            unset($pendingWorker);
             $newWorker = [
                 'id'          => 0,
+                'submissionId' => COUNTRY . ':' . (int)$found['id'],
                 'name'        => $found['name'] ?? '',
                 'email'       => $found['email'] ?? '',
                 'phone'       => $found['phone'] ?? '',
                 'specialty'   => $found['specialty'] ?? '',
+                'specificSpecialty' => $found['specificSpecialty'] ?? $found['specialty'] ?? '',
+                'specificSpecialtySlug' => $found['specialtySlug'] ?? '',
+                'subcategoryId' => $selectedSubcategoryId > 0 ? $selectedSubcategoryId : null,
+                'subcategory' => $selectedSubcategoryId > 0 ? (string)$currentSubcategory['name'] : '',
+                'category'    => $found['category'] ?? '',
+                'categorySlug' => $found['categoryGroupSlug'] ?? '',
+                'country'     => $found['country'] ?? (COUNTRY === 'at' ? 'Österreich' : 'Deutschland'),
+                'countryCode' => strtoupper(COUNTRY),
                 'county'      => $found['county'] ?? '',
                 'city'        => $found['city'] ?? '',
                 'birthYear'   => $found['birthYear'] ?? null,
                 'workType'    => $found['workType'] ?? 'full',
                 'workHistory' => $found['workHistory'] ?? '',
+                'workConstraints' => $found['workConstraints'] ?? '',
+                'bio'         => $found['bio'] ?? '',
                 'whatsapp'    => $found['whatsapp'] ?? null,
                 'viber'       => $found['viber'] ?? null,
                 'isApproved'  => true,
+                'status'      => 'approved',
                 'approvedAt'  => nowStr(),
                 'createdAt'   => nowStr(),
                 'source'      => 'php-admin',
             ];
-            // 1. Mentés az approved-workers.json-ba (deploy-biztos)
+            // A public JSON az elsődleges commit; submissionId teszi az újrapróbálást idempotenssé.
+            $workers = readJson(WORKERS_FILE);
+            $publishedWorker = current(array_filter($workers, fn($worker) => ($worker['submissionId'] ?? '') === $newWorker['submissionId']));
+            if (!is_array($publishedWorker)) {
+                $newWorker['id'] = nextId($workers);
+                $workers[] = $newWorker;
+                writeJson(WORKERS_FILE, $workers);
+                $publishedWorker = $newWorker;
+            }
             $approvedFile = ADM_DIR . 'approved-workers.json';
             $approved = readJson($approvedFile);
-            $approved[] = $newWorker;
-            writeJson($approvedFile, $approved);
-            // 2. Azonnali megjelenítés a workers fájlban
-            $workers = readJson(WORKERS_FILE);
-            $newWorker['id'] = nextId($workers);
-            $workers[] = $newWorker;
-            writeJson(WORKERS_FILE, $workers);
+            $alreadyApproved = current(array_filter($approved, fn($worker) => ($worker['submissionId'] ?? '') === $newWorker['submissionId']));
+            if (!is_array($alreadyApproved)) {
+                $approved[] = $publishedWorker;
+                writeJson($approvedFile, $approved);
+            }
+            writeJson(PENDING_MUNKAS_FILE, $pendings);
             // Aktivációs email küldése a munkakeresőnek
             sendActivationEmail($found['email'] ?? '', $found['name'] ?? 'Kedves Munkakereső', 'munkas');
             $msg = 'Munkakereső jóváhagyva! Email értesítő elküldve. Megjelenik az oldalon.';
+            }
         }
         $action = '';
     }
@@ -1292,6 +1681,15 @@ $settings     = readJson(SETTINGS_FILE);
 $authUser     = getAuthUser();
 $catsData     = readJson(CATEGORIES_DATA_FILE);
 $catPages     = readJson(CATEGORY_PAGES_FILE);
+try {
+    $subcategoriesData = readSubcategoryCatalog();
+} catch (Throwable $e) {
+    $subcategoriesData = [];
+    if ($tab === 'subcategories') {
+        $msg = 'The subcategory catalog cannot be read safely; no catalog changes were made.';
+        $msgType = 'danger';
+    }
+}
 
 $pendingMesterek    = array_values(array_filter(readJson(PENDING_MESTER_FILE),    fn($p) => ($p['status'] ?? 'pending') === 'pending'));
 $pendingMunkasok    = array_values(array_filter(readJson(PENDING_MUNKAS_FILE),    fn($p) => ($p['status'] ?? 'pending') === 'pending'));
@@ -1317,7 +1715,19 @@ foreach ($allMesterPendings as $pm) {
 }
 
 // Hirdetés szűrők
-$pendingJobs  = array_filter($jobs, fn($j) => empty($j['approved']) && empty($j['rejected']));
+$protectedPendingJobs = array_values(array_filter(
+    readJson(PENDING_JOBS_FILE),
+    fn($job) => ($job['status'] ?? '') === 'pending'
+));
+$protectedPendingRows = array_map(function ($job) {
+    $job['protectedPending'] = true;
+    $job['protectedPendingId'] = (int)($job['id'] ?? 0);
+    return $job;
+}, $protectedPendingJobs);
+$pendingJobs  = array_merge(
+    array_values(array_filter($jobs, fn($j) => empty($j['approved']) && empty($j['rejected']))),
+    $protectedPendingRows
+);
 $approvedJobs = array_filter($jobs, fn($j) => !empty($j['approved']));
 $rejectedJobs = array_filter($jobs, fn($j) => !empty($j['rejected']));
 $expiredJobs  = array_filter($jobs, fn($j) => !empty($j['approved']) && !empty($j['expiresAt']) && isExpired($j['expiresAt']));
@@ -1474,6 +1884,7 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
     <a href="?tab=analytics" class="<?= $tab==='analytics'?'active':'' ?>">📈 Analitika</a>
     <div class="nav-sep">Kategóriák</div>
     <a href="?tab=categories" class="<?= $tab==='categories'?'active':'' ?>">📂 Kategóriák <span class="badge-cnt"><?= count($catsData) ?></span></a>
+    <a href="?tab=subcategories" class="<?= $tab==='subcategories'?'active':'' ?>">↳ Unterkategorien</a>
     <a href="?tab=category-seo" class="<?= $tab==='category-seo'?'active':'' ?>">📄 Kategória leírások <span class="badge-cnt"><?= count($catPages) ?></span></a>
     <div class="nav-sep">Adminisztráció</div>
     <a href="?tab=mods" class="<?= $tab==='mods'?'active':'' ?>">👤 Moderátorok <span class="badge-cnt"><?= count($mods) ?></span></a>
@@ -1539,7 +1950,7 @@ if ($tab === 'dashboard'): ?>
     <?php else: ?>
     <table class="table table-sm table-hover mb-2"><thead><tr><th>Cím</th><th>Kategória</th><th>Hirdető</th></tr></thead><tbody>
       <?php foreach (array_slice(array_values($pendingJobs),0,6) as $j): ?>
-      <tr><td><a href="?tab=jobs&filter=pending" class="fw-bold text-decoration-none"><?= h($j['title']) ?></a></td><td><span class="bc bc-cat"><?= h($j['category']) ?></span></td><td><?= h($j['posterName'] ?? '') ?></td></tr>
+      <tr><td><a href="?tab=jobs&filter=pending" class="fw-bold text-decoration-none"><?= h($j['title']) ?></a></td><td><span class="bc bc-cat"><?= h($j['category']) ?></span><?php if (!empty($j['subcategory'])): ?><br><small><?= h($j['subcategory']) ?></small><?php endif; ?></td><td><?= h($j['posterName'] ?? '') ?></td></tr>
       <?php endforeach; ?>
     </tbody></table>
     <a href="?tab=jobs&filter=pending" class="btn btn-orange btn-sm">Összes moderálása →</a>
@@ -1611,6 +2022,7 @@ $editPW = ($action === 'edit-munkas' && $id) ? (current(array_filter($allPending
     <span class="bc bc-pend ms-2">⏳ Jóváhagyásra vár</span>
   </div>
   <form method="post" action="?tab=pending&action=save-munkas-edit&id=<?= $editPW['id'] ?>">
+    <input type="hidden" name="csrf_token" value="<?= h($adminCsrfToken) ?>">
     <div class="row g-2">
       <div class="col-md-6"><label class="form-label fw-bold">Teljes név *</label><input name="name" class="form-control" value="<?= h($editPW['name']??'') ?>" required></div>
       <div class="col-md-3"><label class="form-label fw-bold">Telefon *</label><input name="phone" class="form-control" value="<?= h($editPW['phone']??'') ?>" required></div>
@@ -1624,7 +2036,7 @@ $editPW = ($action === 'edit-munkas' && $id) ? (current(array_filter($allPending
     </div>
     <div class="d-flex gap-2 mt-3">
       <button type="submit" class="btn btn-orange px-4">💾 Mentés</button>
-      <a href="?tab=pending&action=approve-munkas&id=<?= $editPW['id'] ?>" class="btn btn-success px-4" onclick="return confirm('Jóváhagyod a módosított adatokkal?')">✅ Mentés + Jóváhagyás</a>
+      <button type="submit" formaction="?tab=pending&action=approve-munkas&id=<?= $editPW['id'] ?>" class="btn btn-success px-4" onclick="return confirm('Jóváhagyod a módosított adatokkal?')">✅ Mentés + Jóváhagyás</button>
       <a href="?tab=pending" class="btn btn-outline-secondary px-4">Mégse</a>
     </div>
   </form>
@@ -1717,17 +2129,32 @@ $editPW = ($action === 'edit-munkas' && $id) ? (current(array_filter($allPending
       <td class="fw-bold"><?= h($pm['name']??'-') ?></td>
       <td><a href="mailto:<?= h($pm['email']??'') ?>"><?= h($pm['email']??'-') ?></a></td>
       <td><?= h($pm['phone']??'-') ?></td>
-      <td><span class="bc bc-cat"><?= h($pm['specialty']??'-') ?></span></td>
-      <td><?= h($pm['city']??'-') ?>, <?= h($pm['county']??'-') ?></td>
+      <td>
+        <span class="bc bc-cat"><?= h($pm['category']??'-') ?></span><br>
+        <small><?= h($pm['specificSpecialty']??$pm['specialty']??'-') ?></small>
+        <?php if (!empty($pm['subcategory'])): ?><br><small class="text-orange"><?= h($pm['subcategory']) ?></small><?php endif; ?>
+      </td>
+      <td><?= COUNTRY === 'at' ? '🇦🇹' : '🇩🇪' ?> <?= h($pm['city']??'-') ?>, <?= h($pm['county']??'-') ?></td>
       <td><small class="text-muted"><?= h(substr($pm['createdAt']??'',0,16)) ?></small></td>
       <td>
         <div class="d-flex gap-1 flex-wrap">
-          <a href="?tab=pending&action=approve-munkas&id=<?= (int)$pm['id'] ?>" class="btn btn-success btn-sm fw-bold" onclick="return confirm('Jóváhagyod?')">✅ Jóváhagyás</a>
+          <form method="post" action="?tab=pending&action=approve-munkas&id=<?= (int)$pm['id'] ?>" class="d-inline" onsubmit="return confirm('Jóváhagyod?')">
+            <input type="hidden" name="csrf_token" value="<?= h($adminCsrfToken) ?>">
+            <button type="submit" class="btn btn-success btn-sm fw-bold">✅ Jóváhagyás</button>
+          </form>
           <button type="button" class="btn btn-outline-danger btn-sm" onclick="openPendingReject('reject-munkas', <?= (int)$pm['id'] ?>, <?= h(json_encode($pm['name']??'')) ?>)">❌</button>
           <a href="?tab=pending&action=edit-munkas&id=<?= (int)$pm['id'] ?>" class="btn btn-outline-primary btn-sm">✏️</a>
         </div>
       </td>
     </tr>
+    <?php if (!empty($pm['workHistory']) || !empty($pm['workConstraints'])): ?>
+    <tr class="table-light">
+      <td colspan="7" class="small">
+        <strong>Berufserfahrung:</strong> <?= nl2br(h($pm['workHistory']??'')) ?>
+        <?php if (!empty($pm['workConstraints'])): ?><br><strong>Arbeitsbedingungen:</strong> <?= nl2br(h($pm['workConstraints'])) ?><?php endif; ?>
+      </td>
+    </tr>
+    <?php endif; ?>
     <?php endforeach; ?>
     </tbody>
   </table>
@@ -2074,22 +2501,28 @@ elseif ($tab === 'jobs'):
       </thead>
       <tbody>
         <?php foreach ($displayJobs as $j):
+          $isProtectedPending = !empty($j['protectedPending']);
           $isPending  = empty($j['approved']) && empty($j['rejected']);
           $isApproved = !empty($j['approved']);
           $isRejected = !empty($j['rejected']);
           $isExp      = $isApproved && !empty($j['expiresAt']) && isExpired($j['expiresAt']);
         ?>
         <tr>
-          <td class="text-muted small"><?= $j['id'] ?></td>
+          <td class="text-muted small"><?= $isProtectedPending ? 'P-' . (int)$j['protectedPendingId'] : h($j['id']??'') ?></td>
           <td class="fw-bold" style="max-width:220px">
             <a href="javascript:void(0)" class="text-decoration-none job-preview-link"
                style="color:var(--navy)"
                onclick="openJobPreview(<?= h(json_encode($j, JSON_UNESCAPED_UNICODE)) ?>)"
             ><?= h($j['title']) ?></a>
             <br><small class="text-muted"><?= mb_substr(h($j['description']),0,60) ?>…</small>
+            <?php if (!empty($j['workConstraints'])): ?><br><small class="text-warning-emphasis"><strong>Arbeitsbedingungen:</strong> <?= h($j['workConstraints']) ?></small><?php endif; ?>
           </td>
-          <td><span class="bc bc-cat"><?= h($j['category']) ?></span></td>
-          <td><?= h($j['city']) ?></td>
+          <td>
+            <span class="bc bc-cat"><?= h($j['categoryGroup']??$j['category']??'') ?></span>
+            <?php if (!empty($j['specificSpecialty'])): ?><br><small><?= h($j['specificSpecialty']) ?></small><?php endif; ?>
+            <?php if (!empty($j['subcategory'])): ?><br><small class="text-orange"><?= h($j['subcategory']) ?></small><?php endif; ?>
+          </td>
+          <td><?= h($j['city']) ?>, <?= h($j['county']??'') ?> <?= !empty($j['countryCode']) ? (strtoupper($j['countryCode']) === 'AT' ? '🇦🇹' : '🇩🇪') : (COUNTRY === 'at' ? '🇦🇹' : '🇩🇪') ?></td>
           <td><?= h($j['posterName']??'') ?><br><small class="text-muted"><?= h($j['phone']??'') ?></small></td>
           <td>
             <?php if ($isExp):     echo '<span class="bc bc-exp">⌛ Lejárt</span>';
@@ -2097,17 +2530,28 @@ elseif ($tab === 'jobs'):
             elseif ($isRejected):  echo '<span class="bc bc-rej">❌ Elutasítva</span>';
             else:                  echo '<span class="bc bc-pend">⏳ Függőben</span>'; endif; ?>
           </td>
-          <td class="small"><?= h($j['expiresAt']??'—') ?></td>
+          <td class="small"><?= $isProtectedPending ? '—' : h($j['expiresAt']??'—') ?></td>
           <td class="small text-muted"><?= h(substr($j['createdAt']??'',0,10)) ?></td>
           <td class="text-nowrap">
-            <?php if ($isPending||$isExp||$isRejected): ?>
+            <?php if ($isProtectedPending): ?>
+            <form class="d-inline" method="post" action="?tab=jobs&action=approve-private&pending_id=<?= (int)$j['protectedPendingId'] ?>&filter=<?= h($filterView) ?>" onsubmit="return confirm('Nach Moderationsprüfung in die öffentliche Liste übernehmen?')">
+              <input type="hidden" name="csrf_token" value="<?= h($adminCsrfToken) ?>">
+              <button type="submit" class="btn btn-sm btn-success me-1">✅ Freigeben</button>
+            </form>
+            <form class="d-inline" method="post" action="?tab=jobs&action=reject-private&pending_id=<?= (int)$j['protectedPendingId'] ?>&filter=<?= h($filterView) ?>" onsubmit="return confirm('Diesen Auftrag ablehnen? Er bleibt privat gespeichert.')">
+              <input type="hidden" name="csrf_token" value="<?= h($adminCsrfToken) ?>">
+              <button type="submit" class="btn btn-sm btn-danger me-1">❌ Ablehnen</button>
+            </form>
+            <?php elseif ($isPending||$isExp||$isRejected): ?>
             <button class="btn btn-sm btn-success me-1" onclick="openApprove(<?= $j['id'] ?>, <?= h(json_encode($j['title'])) ?>)">✅ Jóváhagy</button>
             <?php endif; ?>
-            <?php if ($isPending||$isApproved): ?>
+            <?php if (!$isProtectedPending && ($isPending||$isApproved)): ?>
             <button class="btn btn-sm btn-danger me-1" onclick="openReject(<?= $j['id'] ?>, <?= h(json_encode($j['title'])) ?>)">❌ Elutasít</button>
             <?php endif; ?>
-            <a href="?tab=jobs&action=edit&id=<?= $j['id'] ?>&filter=<?= h($filterView) ?>" class="btn btn-sm btn-outline-primary me-1">✏️</a>
-            <a href="?tab=jobs&action=delete&id=<?= $j['id'] ?>&filter=<?= h($filterView) ?>" class="btn btn-sm btn-outline-secondary" onclick="return confirm('Biztosan törli?')">🗑️</a>
+            <?php if (!$isProtectedPending): ?>
+            <a href="?tab=jobs&action=edit&id=<?= (int)$j['id'] ?>&filter=<?= h($filterView) ?>" class="btn btn-sm btn-outline-primary me-1">✏️</a>
+            <a href="?tab=jobs&action=delete&id=<?= (int)$j['id'] ?>&filter=<?= h($filterView) ?>" class="btn btn-sm btn-outline-secondary" onclick="return confirm('Biztosan törli?')">🗑️</a>
+            <?php endif; ?>
           </td>
         </tr>
         <?php endforeach; ?>
@@ -2152,6 +2596,7 @@ elseif ($tab === 'jobs'):
     <h5 class="fw-black mb-1" style="color:#991b1b">❌ Hirdetés elutasítása</h5>
     <p class="text-muted small mb-3" id="rejectTitle"></p>
     <form method="post" action="" id="rejectForm">
+      <input type="hidden" name="csrf_token" value="<?= h($adminCsrfToken) ?>">
       <input type="hidden" name="job_id_hidden" id="rejectId">
       <p class="fw-bold mb-2" style="font-size:.85rem">Miért utasítod el? (pipálj ki egyet vagy többet)</p>
       <div class="d-flex flex-column gap-2 mb-3 ps-1">
@@ -2178,6 +2623,7 @@ elseif ($tab === 'jobs'):
     <h5 class="fw-black mb-1" style="color:#991b1b">❌ Regisztráció elutasítása</h5>
     <p class="text-muted small mb-3" id="pendingRejectName"></p>
     <form method="post" action="" id="pendingRejectForm">
+      <input type="hidden" name="csrf_token" value="<?= h($adminCsrfToken) ?>">
       <p class="fw-bold mb-2" style="font-size:.85rem">Miért utasítod el? (pipálj ki egyet vagy többet)</p>
       <div class="d-flex flex-column gap-2 mb-3 ps-1">
         <label class="d-flex align-items-center gap-2"><input type="checkbox" name="reject_reasons[]" value="kepek" class="form-check-input mt-0"> 📷 Képek nem megfelelők vagy hiányoznak</label>
@@ -3025,6 +3471,108 @@ $groups = ['haz'=>'🏠 Ház & Lakás','auto'=>'🚗 Autó & Jármű','egyeb'=>'
 <?php
 
 // ── KATEGÓRIA LEÍRÁSOK (SEO) ──────────────────────────────────────────────────
+elseif ($tab === 'subcategories' && isAdmin()):
+$editSubcategory = null;
+if ($action === 'edit') {
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $editSubcategory = [
+            'id' => $id,
+            'name' => $_POST['name'] ?? '',
+            'status' => $_POST['status'] ?? 'draft',
+            'category' => $_POST['category'] ?? '',
+        ];
+    } elseif ($id) {
+        $editSubcategory = current(array_filter($subcategoriesData, fn($item) => (int)($item['id'] ?? 0) === $id)) ?: null;
+    }
+}
+$selectedSubcategoryCategory = $editSubcategory['category']
+    ?? (($editSubcategory['categoryGroupSlug'] ?? '') . '|' . ($editSubcategory['specialtySlug'] ?? ''));
+$taxonomyRaw = @file_get_contents(__DIR__ . '/../php/submission-config.json');
+$subcategoryTaxonomy = is_string($taxonomyRaw) ? json_decode($taxonomyRaw, true) : [];
+?>
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h4 class="mb-0">↳ Unterkategorien</h4>
+    <small class="text-muted">Optionale, veröffentlichte Unterkategorien unter unveränderten Fachmeister-Kategorien für <?= COUNTRY === 'at' ? 'Österreich' : 'Deutschland' ?>.</small>
+  </div>
+  <a href="?tab=subcategories&action=edit" class="btn btn-orange btn-sm">+ Unterkategorie hinzufügen</a>
+</div>
+<?php if ($msg && $tab === 'subcategories'): ?><div class="alert alert-<?= $msgType === 'success' ? 'success' : 'danger' ?> py-2"><?= h($msg) ?></div><?php endif; ?>
+<?php if ($action === 'edit'): ?>
+<div class="card shadow-sm mb-4">
+  <div class="card-header fw-bold"><?= $editSubcategory && !empty($editSubcategory['id']) ? 'Unterkategorie bearbeiten' : 'Neue Unterkategorie' ?></div>
+  <div class="card-body">
+    <form method="post" action="?tab=subcategories&action=save<?= !empty($editSubcategory['id']) ? '&id='.(int)$editSubcategory['id'] : '' ?>">
+      <div class="alert alert-info py-2 small">Der Eltern-Eintrag wird aus dem bestehenden Fachmeister-Katalog gewählt. Kategorien werden nicht geändert. Ein Entwurf erscheint nicht in öffentlichen Auswahlfeldern.</div>
+      <div class="row g-3">
+        <div class="col-md-7">
+          <label class="form-label fw-semibold">Bestehende Fachmeister-Kategorie *</label>
+          <select name="category" class="form-select" required>
+            <option value="">Kategorie auswählen...</option>
+            <?php foreach (($subcategoryTaxonomy['groups'] ?? []) as $groupSlug => $group): ?>
+              <optgroup label="<?= h($group['label'] ?? $groupSlug) ?>">
+                <?php foreach (($group['children'] ?? []) as $specialtySlug => $specialtyLabel):
+                    $pair = $groupSlug . '|' . $specialtySlug; ?>
+                  <option value="<?= h($pair) ?>" <?= $selectedSubcategoryCategory === $pair ? 'selected' : '' ?>>
+                    <?= h($specialtyLabel) ?>
+                  </option>
+                <?php endforeach; ?>
+              </optgroup>
+            <?php endforeach; ?>
+          </select>
+        </div>
+        <div class="col-md-5">
+          <label class="form-label fw-semibold">Unterkategorie-Name *</label>
+          <input name="name" maxlength="120" class="form-control" value="<?= h($editSubcategory['name'] ?? '') ?>" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Status</label>
+          <select name="status" class="form-select">
+            <option value="draft" <?= ($editSubcategory['status'] ?? 'draft') === 'draft' ? 'selected' : '' ?>>Entwurf</option>
+            <option value="published" <?= ($editSubcategory['status'] ?? '') === 'published' ? 'selected' : '' ?>>Veröffentlichen</option>
+          </select>
+        </div>
+      </div>
+      <div class="mt-3 d-flex gap-2">
+        <button type="submit" class="btn btn-orange px-4">Speichern</button>
+        <a href="?tab=subcategories" class="btn btn-outline-secondary px-4">Abbrechen</a>
+      </div>
+    </form>
+  </div>
+</div>
+<?php endif; ?>
+<?php if (!$subcategoriesData): ?>
+<div class="alert alert-secondary">Derzeit sind keine Unterkategorien angelegt. Neue Unterkategorien werden erst nach expliziter Veröffentlichung in den öffentlichen Formularen angeboten.</div>
+<?php else: ?>
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light"><tr><th>Bestehende Kategorie</th><th>Unterkategorie</th><th>Status</th><th>Aktionen</th></tr></thead>
+      <tbody>
+      <?php foreach ($subcategoriesData as $subcategory):
+        $group = $subcategoryTaxonomy['groups'][$subcategory['categoryGroupSlug'] ?? ''] ?? [];
+        $parentLabel = $group['label'] ?? ($subcategory['categoryGroupSlug'] ?? '');
+        $categoryLabel = $group['children'][$subcategory['specialtySlug'] ?? ''] ?? ($subcategory['specialtySlug'] ?? '');
+      ?>
+      <tr>
+        <td><small><?= h($parentLabel) ?></small><br><strong><?= h($categoryLabel) ?></strong></td>
+        <td class="fw-semibold"><?= h($subcategory['name'] ?? '') ?></td>
+        <td><span class="badge <?= ($subcategory['status'] ?? '') === 'published' ? 'bg-success' : 'bg-secondary' ?>"><?= ($subcategory['status'] ?? '') === 'published' ? 'Veröffentlicht' : 'Entwurf' ?></span></td>
+        <td class="d-flex gap-1">
+          <a href="?tab=subcategories&action=edit&id=<?= (int)($subcategory['id'] ?? 0) ?>" class="btn btn-sm btn-outline-primary">Bearbeiten</a>
+          <form method="post" action="?tab=subcategories&action=delete&id=<?= (int)($subcategory['id'] ?? 0) ?>" onsubmit="return confirm('Diese Unterkategorie löschen?')">
+            <button type="submit" class="btn btn-sm btn-outline-danger">Löschen</button>
+          </form>
+        </td>
+      </tr>
+      <?php endforeach; ?>
+      </tbody>
+    </table>
+  </div>
+</div>
+<?php endif; ?>
+<?php
+
 elseif ($tab === 'category-seo' && isAdmin()):
 $catPages = readJson(CATEGORY_PAGES_FILE);
 $editPage = ($action === 'edit' && $id) ? (current(array_filter($catPages, fn($p) => $p['id'] === $id)) ?: null) : null;
@@ -3149,7 +3697,7 @@ $groups = ['Ház & Lakás' => '🏠', 'Autó & Jármű' => '🚗', 'Egyéb szakm
 <?php endif; ?>
 <?php
 
-endif; // tab === analytics / categories / category-seo
+endif; // tab === analytics / categories / category-seo / subcategories
 
 ?>
 

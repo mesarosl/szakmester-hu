@@ -10,6 +10,12 @@
   </url>
 
   <url>
+    <loc>https://www.szakmester.hu/mesters%C3%A9gek</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
     <loc>https://www.szakmester.hu/szakmesterek</loc>
     <lastmod>2026-06-29</lastmod>
     <changefreq>hourly</changefreq>

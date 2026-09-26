@@ -43,15 +43,14 @@ const PLANS = [
 
 export function HirdetesFeladasa() {
   useSeo({
-    title: "Hirdetés feladása – Adja fel munkahirdetését ingyenesen",
-    description: "Adja fel munkahirdetését a Szakmester.hu munkabörze portálján. Több ezer szakember látja ajánlatát. Gyors, egyszerű, ingyenes hirdetésfeladás.",
+    title: "Hirdetési csomagok és kapcsolat | SZAKMESTER.hu",
+    description: "Hirdetési csomagokkal kapcsolatos tájékoztatás és kapcsolatfelvétel. Munkát a Munkabörzén hirdethet.",
     keywords: "munkahirdetés feladás, szakember hirdetés, felújítás hirdetés, munka feladás, szakmunkás keresés, 74 szakma kategória",
     canonical: "/hirdetes-feladasa",
   });
 
   const { groups: categoryGroups, loading: categoriesLoading, error: categoriesError } = useCategoryGroups();
   const categories = categoryGroups.flatMap((group) => group.items);
-  const [submitted, setSubmitted] = useState(false);
   const [showAllKw, setShowAllKw] = useState(false);
   const [form, setForm] = useState({
     name: "",
@@ -96,18 +95,18 @@ export function HirdetesFeladasa() {
       toast.error("Kérjük válasszon egy elérhető szakmakategóriát!");
       return;
     }
-    setSubmitted(true);
-    toast.success("Sikeres küldés! 24 órán belül visszahívjuk.");
+    toast.error("Ez a kapcsolatfelvételi űrlap jelenleg nem küldi el és nem menti az adatokat. Munkahirdetést a Munkabörzén adhat fel.");
   };
 
   return (
     <div className="min-h-screen bg-gray-50">
       <div className="bg-gradient-to-br from-[#1e3a8a] to-[#1e40af] text-white py-16">
         <div className="container mx-auto px-4 text-center">
-          <h1 className="text-4xl md:text-5xl font-black mb-4">Hirdetés feladása</h1>
+          <h1 className="text-4xl md:text-5xl font-black mb-4">Hirdetési csomagok és kapcsolat</h1>
           <p className="text-blue-200 text-lg max-w-2xl mx-auto">
-            Regisztráljon szakmesterként vagy adja fel munkahirdetését – egyszerűen, gyorsan, hatékonyan!
+            Ez az oldal hirdetési szolgáltatásokkal kapcsolatos tájékoztató és kapcsolatfelvételi oldal, nem munkahirdetés-feladás.
           </p>
+          <a href="/munkaborze" className="inline-flex mt-5 rounded-xl bg-[#f97316] px-6 py-3 font-bold text-white hover:bg-orange-600">Munkát hirdetek a Munkabörzén →</a>
         </div>
       </div>
 
@@ -155,16 +154,9 @@ export function HirdetesFeladasa() {
         <div className="max-w-3xl mx-auto space-y-6">
           <div className="bg-white rounded-2xl shadow-sm border p-8">
             <h2 className="text-2xl font-black text-[#1e3a8a] mb-2 text-center">Kapcsolatfelvétel</h2>
-            <p className="text-gray-500 text-sm text-center mb-6">Töltse ki az alábbi űrlapot és 24 órán belül visszahívjuk!</p>
+            <p className="text-gray-500 text-sm text-center mb-6">A kapcsolatfelvételi űrlap jelenleg nem menti és nem továbbítja az adatokat. Munkahirdetéshez használja a <a href="/munkaborze" className="font-bold text-[#1e3a8a] underline">Munkabörzét</a>.</p>
 
-            {submitted ? (
-              <div className="text-center py-8">
-                <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-4" />
-                <h3 className="text-xl font-bold text-gray-800 mb-2">Köszönjük az érdeklődést!</h3>
-                <p className="text-gray-500">Kollegánk hamarosan felveszi Önnel a kapcsolatot.</p>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-4">
+            <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="text-sm font-semibold text-gray-700 mb-1 block">Teljes név *</label>
@@ -225,8 +217,7 @@ export function HirdetesFeladasa() {
                 <Button type="submit" className="w-full bg-[#f97316] hover:bg-[#ea580c] text-white font-bold h-12 text-base">
                   Küldés – visszahívást kérek!
                 </Button>
-              </form>
-            )}
+            </form>
           </div>
 
           {/* Google Ads kulcsszó előnézet panel */}

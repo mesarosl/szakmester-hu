@@ -10,6 +10,7 @@
  */
 
 type JsonRecord = Record<string, unknown>;
+import { getMojMajstorCountry } from "@/lib/country";
 
 const _cache: Record<string, JsonRecord[]> = {};
 const _originalFetch = window.fetch.bind(window);
@@ -40,18 +41,13 @@ async function _loadMerged(filename: string): Promise<JsonRecord[]> {
   return merged;
 }
 
+async function _loadCountry(filename: string, country = getMojMajstorCountry()): Promise<JsonRecord[]> {
+  return _loadJson(`/data-${country}/${filename}`);
+}
+
 // ── Ország-specifikus kategóriák (HR az alapértelmezett) ──────────────────
 async function _loadCategories(): Promise<JsonRecord[]> {
-  // Próbáljuk HR-t először, majd SI-t, majd az összes többi
-  for (const c of _MM_COUNTRIES) {
-    const data = await _loadJson(`/data-${c}/categories.json`);
-    if (data.length > 0) return data;
-  }
-  try {
-    const res = await _originalFetch('/data/categories.json');
-    if (res.ok) return await res.json() as JsonRecord[];
-  } catch { /**/ }
-  return [];
+  return _loadCountry("categories.json");
 }
 
 function _str(v: unknown): string {
@@ -87,10 +83,13 @@ function _applyMasterFilters(data: JsonRecord[], params: URLSearchParams): JsonR
 
 function _applyJobFilters(data: JsonRecord[], params: URLSearchParams): JsonRecord[] {
   return data.filter((j) => {
+    if (j.approved === false || j.rejected === true) return false;
     const city = params.get("city");
     if (city && _str(j.city) !== city.toLowerCase()) return false;
     const category = params.get("category");
-    if (category && _str(j.category) !== category.toLowerCase()) return false;
+    if (category && _str(j.category) !== category.toLowerCase() &&
+        _str(j.specialty) !== category.toLowerCase() &&
+        _str(j.parentCategory) !== category.toLowerCase()) return false;
     const county = params.get("county");
     if (county && _str(j.county) !== county.toLowerCase()) return false;
     return true;
@@ -100,13 +99,17 @@ function _applyJobFilters(data: JsonRecord[], params: URLSearchParams): JsonReco
 function _applySeekerFilters(data: JsonRecord[], params: URLSearchParams): JsonRecord[] {
   return data.filter((s) => {
     const county = params.get("county");
-    if (county && _str(s.county) !== county.toLowerCase()) return false;
+    if (county && !_str(s.county).includes(county.toLowerCase())) return false;
     const specialty = params.get("specialty");
-    if (specialty && _str(s.specialty) !== specialty.toLowerCase()) return false;
+    if (specialty && _str(s.specialty) !== specialty.toLowerCase() &&
+        _str(s.parentCategory) !== specialty.toLowerCase()) return false;
     const search = params.get("search");
     if (search) {
       const q = search.toLowerCase();
-      if (!_str(s.name).includes(q) && !_str(s.specialty).includes(q) && !_str(s.city).includes(q)) return false;
+      if (!_str(s.name).includes(q) && !_str(s.specialty).includes(q) &&
+          !_str(s.subcategory).includes(q) &&
+          !_str(s.parentCategory).includes(q) && !_str(s.city).includes(q) &&
+          !_str(s.workHistory).includes(q)) return false;
     }
     return true;
   });
@@ -140,11 +143,16 @@ function _getLikeStatus(targetType: string, targetId: number): { liked: boolean;
 
 async function _submitToPhp(type: string, body: unknown): Promise<Response> {
   try {
-    return await _originalFetch(`/php/submit.php?type=${encodeURIComponent(type)}`, {
+    const values = body && typeof body === "object" ? body as JsonRecord : {};
+    const response = await _originalFetch(`/php/submit.php?type=${encodeURIComponent(type)}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
+      body: JSON.stringify({ ...values, country: values.country ?? getMojMajstorCountry() }),
     });
+    if (!(response.headers.get("content-type") ?? "").toLowerCase().includes("application/json")) {
+      return _json({ error: "Submission endpoint did not return JSON. No submission was confirmed." }, 502);
+    }
+    return response;
   } catch {
     return _json({ error: "Mrežna greška — pokušajte ponovo" }, 503);
   }
@@ -196,17 +204,19 @@ async function _handleGet(pathname: string, params: URLSearchParams): Promise<Re
     return _json(_getLikeStatus(likeMatch[1], Number(likeMatch[2])));
   }
   if (pathname.startsWith("/api/mojmajstor/job-seekers")) {
-    return _json(_applySeekerFilters(await _loadMerged("jobs.json"), params));
+    return _json(_applySeekerFilters(await _loadCountry("jobs.json"), params));
   }
   if (pathname.startsWith("/api/mojmajstor/jobs")) {
     // GET /jobs/:id
     const idMatch = pathname.match(/^\/api\/mojmajstor\/jobs\/(\d+)$/);
     if (idMatch) {
-      const data = await _loadMerged("jobs-munkaborze.json");
+      const data = await _loadCountry("jobs-munkaborze.json");
       const job = data.find((j) => j.id === Number(idMatch[1]));
-      return job ? _json(job) : _json({ error: "Not found" }, 404);
+      return job && job.approved !== false && job.rejected !== true
+        ? _json(job)
+        : _json({ error: "Not found" }, 404);
     }
-    return _json(_applyJobFilters(await _loadMerged("jobs-munkaborze.json"), params));
+    return _json(_applyJobFilters(await _loadCountry("jobs-munkaborze.json"), params));
   }
   // Also support legacy szakmester API paths (for backward compatibility with data files)
   if (pathname === "/api/szakmester/categories") {
@@ -236,16 +246,18 @@ async function _handleGet(pathname: string, params: URLSearchParams): Promise<Re
     return _json(_getLikeStatus(likeMatchLegacy[1], Number(likeMatchLegacy[2])));
   }
   if (pathname.startsWith("/api/szakmester/job-seekers")) {
-    return _json(_applySeekerFilters(await _loadMerged("jobs.json"), params));
+    return _json(_applySeekerFilters(await _loadCountry("jobs.json"), params));
   }
   if (pathname.startsWith("/api/szakmester/jobs")) {
     const idMatch = pathname.match(/^\/api\/szakmester\/jobs\/(\d+)$/);
     if (idMatch) {
-      const data = await _loadMerged("jobs-munkaborze.json");
+      const data = await _loadCountry("jobs-munkaborze.json");
       const job = data.find((j) => j.id === Number(idMatch[1]));
-      return job ? _json(job) : _json({ error: "Not found" }, 404);
+      return job && job.approved !== false && job.rejected !== true
+        ? _json(job)
+        : _json({ error: "Not found" }, 404);
     }
-    return _json(_applyJobFilters(await _loadMerged("jobs-munkaborze.json"), params));
+    return _json(_applyJobFilters(await _loadCountry("jobs-munkaborze.json"), params));
   }
   if (pathname === "/api/szakmester/category-pages") {
     try { return _json(await _loadMerged("category-pages.json")); }

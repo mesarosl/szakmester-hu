@@ -299,6 +299,7 @@ interface FormData {
   currentlyEmployed: boolean;
   workTypes: string[];
   categories: string[];
+  subcategories: Array<{ parentSlug: string; slug: string }>;
   phone: string;
   county: string;
   city: string;
@@ -306,18 +307,22 @@ interface FormData {
   password: string;
   password2: string;
   bio: string;
+  experienceDescription: string;
 }
 
 const TOTAL_STEPS = 4;
 
 export function MunkakersoRegisztracio() {
+  const PUBLIC_SUBMISSIONS_PAUSED = true;
   useSeo({
     title: "Munkakereső regisztráció | SZAKMESTER.hu",
-    description: "Regisztrálj munkakeresőként — ingyenes, névtelen, egyszerű.",
+    description: "A munkakereső-regisztráció átmenetileg szünetel.",
   });
 
   const { groups: categoryGroups, loading: categoriesLoading, error: categoriesError } = useCategoryGroups();
   const categories = categoryGroups.flatMap((group) => group.items);
+  const [subcategoryOptions, setSubcategoryOptions] = useState<Record<string, Array<{ slug: string; name: string }>>>({});
+  const [subcategoryError, setSubcategoryError] = useState<string | null>(null);
   const [step, setStep] = useState(0);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -331,6 +336,7 @@ export function MunkakersoRegisztracio() {
     currentlyEmployed: false,
     workTypes: [],
     categories: [],
+    subcategories: [],
     phone: "",
     county: "",
     city: "",
@@ -338,6 +344,7 @@ export function MunkakersoRegisztracio() {
     password: "",
     password2: "",
     bio: "",
+    experienceDescription: "",
   });
 
   function setF<K extends keyof FormData>(k: K, v: FormData[K]) {
@@ -361,6 +368,35 @@ export function MunkakersoRegisztracio() {
       categories: prev.categories.includes(id)
         ? prev.categories.filter((c) => c !== id)
         : [...prev.categories, id],
+      subcategories: prev.categories.includes(id) ? prev.subcategories.filter((child) => child.parentSlug !== id) : prev.subcategories,
+    }));
+    setError(null);
+  }
+
+  useEffect(() => {
+    let current = true;
+    const selected = form.categories;
+    setSubcategoryError(null);
+    Promise.all(selected.map(async (parent) => {
+      const response = await fetch(`${import.meta.env.BASE_URL}php/subcategories.php?parent=${encodeURIComponent(parent)}`, { cache: "no-store" });
+      if (!response.ok) throw new Error("Az alkategóriák nem érhetők el.");
+      const rows = await response.json();
+      if (!Array.isArray(rows)) throw new Error("Hibás alkategória-adatok.");
+      return [parent, rows] as const;
+    })).then((entries) => {
+      if (current) setSubcategoryOptions(Object.fromEntries(entries));
+    }).catch((error: unknown) => {
+      if (current) setSubcategoryError(error instanceof Error ? error.message : "Az alkategóriák nem érhetők el.");
+    });
+    return () => { current = false; };
+  }, [form.categories]);
+
+  function toggleSubcategory(parentSlug: string, slug: string) {
+    setForm((prev) => ({
+      ...prev,
+      subcategories: prev.subcategories.some((child) => child.parentSlug === parentSlug && child.slug === slug)
+        ? prev.subcategories.filter((child) => child.parentSlug !== parentSlug || child.slug !== slug)
+        : [...prev.subcategories, { parentSlug, slug }],
     }));
     setError(null);
   }
@@ -410,6 +446,10 @@ export function MunkakersoRegisztracio() {
   }
 
   async function handleSubmit() {
+    if (PUBLIC_SUBMISSIONS_PAUSED) {
+      setError("A munkakereső-regisztráció átmenetileg szünetel. A megadott adatok nem kerülnek beküldésre.");
+      return;
+    }
     const err = validateStep();
     if (err) { setError(err); return; }
     const categoryValidationError = validateCategories();
@@ -437,11 +477,13 @@ export function MunkakersoRegisztracio() {
           categorySlugs: form.categories
             .map((id) => categories.find((category) => category.id === id)?.id)
             .filter((slug): slug is string => Boolean(slug)),
+          subcategories: form.subcategories,
           specialty: form.categories
             .map((id) => categories.find((category) => category.id === id)?.label ?? id)
             .join(", "),
           workType: form.workTypes.join(","),
           bio: form.bio.trim(),
+          experienceDescription: form.experienceDescription.trim(),
           contactPreference: "phone",
         }),
       });
@@ -489,6 +531,13 @@ export function MunkakersoRegisztracio() {
                 <Check className="w-4 h-4 text-green-500 shrink-0" />
                 {form.categories.map((id) => categories.find((category) => category.id === id)?.label ?? id).join(", ")}
               </div>
+              {form.subcategories.length > 0 && (
+                <div className="flex items-start gap-2 text-sm text-gray-700">
+                  <Check className="w-4 h-4 text-green-500 shrink-0" />
+                  {form.subcategories.map((selected) => subcategoryOptions[selected.parentSlug]?.find((child) => child.slug === selected.slug)?.name ?? selected.slug).join(", ")}
+                </div>
+              )}
+              {form.experienceDescription && <p className="text-xs text-gray-600 mt-2">{form.experienceDescription}</p>}
               <div className="flex items-center gap-2 text-sm text-gray-700">
                 <Check className="w-4 h-4 text-green-500 shrink-0" />
                 {form.city}, {form.county}
@@ -536,6 +585,10 @@ export function MunkakersoRegisztracio() {
 
         {/* Step bar */}
         <StepBar step={step} total={TOTAL_STEPS} />
+
+        <div role="status" className="mb-4 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-950">
+          A munkakereső-regisztráció átmenetileg szünetel. Az űrlap kitölthető, de beküldeni nem lehet, és az adatokat nem továbbítjuk.
+        </div>
 
         <div className="bg-white rounded-3xl shadow-2xl overflow-hidden">
 
@@ -748,6 +801,24 @@ export function MunkakersoRegisztracio() {
                     ✓ {form.categories.length} szakma kiválasztva
                   </p>
                 )}
+                {subcategoryError && <p role="alert" className="mt-3 text-sm text-red-600">{subcategoryError}</p>}
+                {form.categories.map((parentSlug) => {
+                  const parent = categories.find((category) => category.id === parentSlug);
+                  const children = subcategoryOptions[parentSlug] ?? [];
+                  return children.length ? <fieldset key={parentSlug} className="mt-5 rounded-xl border p-4">
+                    <legend className="px-1 font-bold text-sm">{parent?.label ?? parentSlug} – tapasztalat részterületei</legend>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      {children.map((child) => <label key={child.slug} className="flex items-center gap-2 text-sm">
+                        <input type="checkbox" checked={form.subcategories.some((item) => item.parentSlug === parentSlug && item.slug === child.slug)} onChange={() => toggleSubcategory(parentSlug, child.slug)} />
+                        {child.name}
+                      </label>)}
+                    </div>
+                  </fieldset> : null;
+                })}
+                <div className="mt-5">
+                  <label className="block text-sm font-bold text-gray-700 mb-1.5">Tapasztalat leírása (opcionális)</label>
+                  <textarea value={form.experienceDescription} onChange={(e) => setF("experienceDescription", e.target.value)} maxLength={3000} rows={4} placeholder="Írja le röviden a kapcsolódó gyakorlati tapasztalatát." className="w-full px-3 py-2.5 text-sm border border-gray-200 rounded-md resize-y focus:outline-none focus:ring-2 focus:ring-[#1e3a8a]" />
+                </div>
               </div>
             </AnimatedStep>
           )}
@@ -978,10 +1049,10 @@ export function MunkakersoRegisztracio() {
                 <button
                   type="button"
                   onClick={() => void handleSubmit()}
-                  disabled={loading}
+                  disabled={PUBLIC_SUBMISSIONS_PAUSED || loading}
                   className="flex-1 py-3 rounded-xl bg-[#f97316] hover:bg-[#ea6c0a] text-white font-black text-sm transition-colors disabled:opacity-50"
                 >
-                  {loading ? "Regisztráció..." : "🎉 Ingyenes regisztráció →"}
+                  {PUBLIC_SUBMISSIONS_PAUSED ? "Regisztráció átmenetileg szünetel" : loading ? "Regisztráció..." : "🎉 Ingyenes regisztráció →"}
                 </button>
               )}
             </div>

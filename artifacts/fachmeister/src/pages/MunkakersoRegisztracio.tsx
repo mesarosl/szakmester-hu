@@ -397,50 +397,8 @@ export function MunkakersoRegisztracio() {
     setStep((s) => Math.max(s - 1, 0));
   }
 
-  async function handleSubmit() {
-    const err = validateStep();
-    if (err) { setError(err); return; }
-    setLoading(true);
-    setError(null);
-    try {
-      const displayName = form.displayName.trim() ||
-        (form.currentlyEmployed
-          ? `${form.firstName.charAt(0)}. ${form.lastName}`
-          : `${form.firstName} ${form.lastName}`);
-
-      const res = await fetch("/php/submit.php?type=register-worker", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email: form.email.toLowerCase().trim(),
-          password: form.password,
-          firstName: form.firstName.trim(),
-          lastName: form.lastName.trim(),
-          displayName,
-          phone: form.phone.trim(),
-          county: form.county,
-          city: form.city.trim(),
-          specialty: form.categories
-            .map((id) => CATEGORIES.find((c) => c.id === id)?.label ?? id)
-            .join(", "),
-          workType: form.workTypes.join(","),
-          bio: form.bio.trim(),
-          contactPreference: "phone",
-        }),
-      });
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({})) as { error?: string };
-        throw new Error(data.error ?? "Registrierung fehlgeschlagen");
-      }
-      setSuccess(true);
-      // Google Ads Konversion: Arbeitssuchenden-Registrierung
-      (window as any).gtag?.('event', 'conversion', { send_to: 'AW-XXXXXXXXXX/munkas_reg' });
-      (window as any).gtag?.('event', 'sign_up', { method: 'munkas' });
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "Ein Fehler ist aufgetreten");
-    } finally {
-      setLoading(false);
-    }
+  function handleSubmit() {
+    setError("Die Kontoerstellung ist derzeit nicht verfügbar. Es wird kein Passwort übertragen oder gespeichert; nutzen Sie für ein Stellengesuch die öffentliche, moderierte Profileinreichung.");
   }
 
   /* ── Erfolgreich ── */
@@ -828,6 +786,9 @@ export function MunkakersoRegisztracio() {
               </div>
 
               <div className="p-6">
+                <div role="alert" className="mb-4 rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
+                  Die Kontoerstellung ist derzeit nicht verfügbar. Passwörter werden nicht übertragen oder gespeichert. Ein moderiertes Stellengesuch können Sie über die öffentliche Arbeitssuchenden-Seite einreichen.
+                </div>
                 <InfoBox emoji="✉️" title="Wozu wird die E-Mail-Adresse benötigt?">
                   Die E-Mail-Adresse wird für die Anmeldung benötigt — <strong>wir geben sie niemals an Dritte weiter</strong> und sie erscheint nicht in Ihrem Profil. Falls Sie Ihr Passwort vergessen, können wir es darüber zurücksetzen.
                 </InfoBox>
@@ -955,10 +916,10 @@ export function MunkakersoRegisztracio() {
                 <button
                   type="button"
                   onClick={() => void handleSubmit()}
-                  disabled={loading}
-                  className="flex-1 py-3 rounded-xl bg-[#f97316] hover:bg-[#ea6c0a] text-white font-black text-sm transition-colors disabled:opacity-50"
+                  disabled
+                  className="flex-1 py-3 rounded-xl bg-gray-400 text-white font-black text-sm transition-colors cursor-not-allowed"
                 >
-                  {loading ? "Wird geladen..." : "🎉 Kostenlos registrieren →"}
+                  Kontoerstellung derzeit nicht verfügbar
                 </button>
               )}
             </div>

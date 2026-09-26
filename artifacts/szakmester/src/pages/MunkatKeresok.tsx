@@ -23,6 +23,7 @@ const HUNGARIAN_COUNTIES = [
 const STEPS = ["Fiók", "Születési év", "Tapasztalat", "Elérhetőség"];
 
 const currentYear = new Date().getFullYear();
+const PUBLIC_SUBMISSIONS_PAUSED = true;
 
 export function MunkatKeresok() {
   const listingAds = useListingBanners();
@@ -139,6 +140,10 @@ export function MunkatKeresok() {
     if (step < 3) {
       setStep(step + 1);
     } else {
+      if (PUBLIC_SUBMISSIONS_PAUSED) {
+        setFormErrors({ submissionPaused: "A munkakeresői regisztráció átmenetileg szünetel. A megadott adatokat nem küldjük el." });
+        return;
+      }
       mutation.mutate({
         data: {
           name: form.name.trim(),
@@ -313,6 +318,11 @@ export function MunkatKeresok() {
         {!isLoading && seekers.length > 0 && (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
             {seekers.map((s, index) => {
+              const workerExtra = s as typeof s & {
+                subcategories?: Array<{ slug: string; name?: string }>;
+                experienceDescription?: string;
+                categorySlugs?: string[];
+              };
               const emoji = specialtyEmojis[s.specialty] ?? "💼";
               const revealed = revealedCard === s.id;
               const card = (
@@ -336,12 +346,17 @@ export function MunkatKeresok() {
                           <span className="truncate">{s.city}, {s.county}</span>
                         </div>
                         <div className="text-[11px] text-[#1e3a8a] font-semibold mt-0.5">{s.specialty}</div>
+                        {!!workerExtra.subcategories?.length && (
+                          <div className="mt-1 flex flex-wrap gap-1">
+                            {workerExtra.subcategories.map((child) => <span key={`${child.slug}-${child.name ?? ""}`} className="rounded-full bg-blue-50 px-2 py-0.5 text-[10px] text-blue-800">{child.name ?? child.slug}</span>)}
+                          </div>
+                        )}
                       </div>
                     </div>
 
                     {/* Short description */}
                     <p className="text-gray-600 text-xs leading-relaxed line-clamp-4 flex-1">
-                      {s.workHistory}
+                      {workerExtra.experienceDescription || s.workHistory}
                     </p>
 
                     {/* Contact area */}
@@ -402,13 +417,13 @@ export function MunkatKeresok() {
             <div className="text-4xl mb-3">👷</div>
             <h3 className="text-2xl font-black mb-2">Ön is munkát keres?</h3>
             <p className="text-blue-200 text-sm mb-5 max-w-md mx-auto">
-              Ingyenes regisztrációval megjelenik a listán. A munkaadók közvetlenül keresik meg Önt.
+              A munkakeresői regisztráció jelenleg átmenetileg szünetel.
             </p>
             <button
               onClick={openModal}
               className="inline-flex items-center gap-2 bg-[#f97316] hover:bg-[#ea6c0a] text-white font-black px-8 py-3 rounded-xl transition-all text-base shadow-lg shadow-orange-500/25"
             >
-              <PlusCircle className="w-5 h-5" /> Ingyenes regisztráció
+              <PlusCircle className="w-5 h-5" /> Regisztráció (szünetel)
             </button>
           </div>
         )}
@@ -450,6 +465,10 @@ export function MunkatKeresok() {
             </div>
 
             <form onSubmit={handleNext} className="p-6">
+              <div role="status" className="mb-4 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm font-semibold text-amber-950">
+                A regisztráció átmenetileg szünetel. A mezők kitölthetők, de a profil nem küldhető be és az adatokat nem továbbítjuk.
+              </div>
+              {formErrors.submissionPaused && <p role="alert" className="mb-3 text-sm font-semibold text-amber-900">{formErrors.submissionPaused}</p>}
 
               {/* ── Step 0: Fiók (ki Ön?) ── */}
               {step === 0 && (
@@ -640,7 +659,7 @@ export function MunkatKeresok() {
                 )}
                 <button
                   type="submit"
-                  disabled={mutation.isPending}
+                  disabled={mutation.isPending || (PUBLIC_SUBMISSIONS_PAUSED && step === 3)}
                   className="flex-1 sm:flex-none sm:min-w-[140px] bg-[#f97316] hover:bg-[#ea6c0a] disabled:opacity-60 text-white font-black py-2.5 px-6 rounded-xl transition-all flex items-center justify-center gap-2"
                 >
                   {mutation.isPending ? (
@@ -651,7 +670,9 @@ export function MunkatKeresok() {
                   ) : step < 3 ? (
                     <>Tovább <ChevronRight className="w-4 h-4" /></>
                   ) : (
-                    <><Users className="w-4 h-4" /> Profil közzététele</>
+                    PUBLIC_SUBMISSIONS_PAUSED
+                      ? <>Regisztráció szünetel</>
+                      : <><Users className="w-4 h-4" /> Profil közzététele</>
                   )}
                 </button>
               </div>

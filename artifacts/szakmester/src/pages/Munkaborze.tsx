@@ -1,4 +1,4 @@
-import { useState, Fragment } from "react";
+import { useState, useEffect, Fragment } from "react";
 import { ListingAdsAfter, useListingBanners } from "@/components/ads/BannerSlot";
 import { useSeo } from "@/hooks/useSeo";
 import { MunkaborzeExplainer } from "@/components/munkaborze/MunkaborzeExplainer";
@@ -16,6 +16,9 @@ import { z } from "zod";
 import type { Job } from "@workspace/api-client-react";
 import { Link } from "wouter";
 import { resolveCategoryLabel, useCategoryGroups } from "@/lib/categories-live";
+
+type PublishedSubcategory = { parentSlug: string; slug: string; name: string; keywords?: string };
+const PUBLIC_SUBMISSIONS_PAUSED = true;
 
 /* Strip Hungarian accents for fuzzy matching */
 const normalize = (s: string) =>
@@ -56,6 +59,7 @@ function JobCard({ job }: { job: Job }) {
   const { groups } = useCategoryGroups();
   const categoryLabel = resolveCategoryLabel(job.category, groups);
   const color = getCatColor(categoryLabel);
+  const jobExtra = job as Job & { subcategories?: PublishedSubcategory[]; workConstraints?: string };
   const daysLeft = Math.max(0, Math.ceil((new Date(job.deadline).getTime() - Date.now()) / 86400000));
 
   return (
@@ -84,6 +88,8 @@ function JobCard({ job }: { job: Job }) {
         </div>
 
         <p className="text-gray-500 text-sm line-clamp-2 mb-4 leading-relaxed">{job.description}</p>
+        {jobExtra.subcategories?.length ? <p className="text-xs text-blue-800 mb-2"><strong>Részfeladat:</strong> {jobExtra.subcategories.map((child) => child.name).join(", ")}</p> : null}
+        {jobExtra.workConstraints ? <p className="text-xs text-gray-600 mb-3"><strong>Munkafeltétel:</strong> {jobExtra.workConstraints}</p> : null}
 
         <div className="flex flex-wrap gap-3 text-xs text-gray-500 mb-4">
           <div className="flex items-center gap-1">
@@ -147,6 +153,8 @@ const jobSchema = z.object({
   deadline: z.string().min(1, "Dátum kötelező"),
   posterName: z.string().min(2, "Név vagy becenév kötelező"),
   phone: z.string().min(6, "Telefonszám kötelező"),
+  subcategories: z.array(z.object({ parentSlug: z.string(), slug: z.string() })).max(50).optional(),
+  workConstraints: z.string().max(1000, "Legfeljebb 1000 karakter").optional(),
 });
 
 const COUNTIES = ["Pest","Fejér","Komárom-Esztergom","Veszprém","Győr-Moson-Sopron","Vas","Zala","Somogy","Tolna","Baranya","Bács-Kiskun","Csongrád-Csanád","Békés","Jász-Nagykun-Szolnok","Hajdú-Bihar","Szabolcs-Szatmár-Bereg","Borsod-Abaúj-Zemplén","Heves","Nógrád","Budapest"];
@@ -176,23 +184,41 @@ export function Munkaborze() {
   const [searchCity, setSearchCity] = useState("");
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [jobSubcategories, setJobSubcategories] = useState<PublishedSubcategory[]>([]);
   const { groups: categoryGroups, loading: categoriesLoading, error: categoriesError } = useCategoryGroups();
   const activeCategories = categoryGroups.flatMap((group) => group.items);
 
-  const { data: jobs = [], isLoading, refetch } = useListJobs({
-    city: searchCity || undefined,
-  });
+  const { data: jobs = [], isLoading, refetch } = useListJobs();
 
   const createJob = useCreateJob();
   const form = useForm<z.infer<typeof jobSchema>>({
     resolver: zodResolver(jobSchema),
     defaultValues: {
       title: "", description: "", category: "", city: "", county: "",
-      startDate: "", deadline: "", posterName: "", phone: "",
+      startDate: "", deadline: "", posterName: "", phone: "", subcategories: [], workConstraints: "",
     },
   });
+  const selectedCategory = form.watch("category");
+  useEffect(() => {
+    let current = true;
+    setJobSubcategories([]);
+    if (!selectedCategory) return () => { current = false; };
+    fetch(`${import.meta.env.BASE_URL}php/subcategories.php?parent=${encodeURIComponent(selectedCategory)}`, { cache: "no-store" })
+      .then(async (response) => {
+        if (!response.ok) throw new Error("Az alkategóriák nem érhetők el.");
+        const data = await response.json();
+        if (!Array.isArray(data)) throw new Error("Hibás alkategória-adatok.");
+        if (current) setJobSubcategories(data);
+      })
+      .catch(() => { if (current) setJobSubcategories([]); });
+    return () => { current = false; };
+  }, [selectedCategory]);
 
   const onSubmit = (values: z.infer<typeof jobSchema>) => {
+    if (PUBLIC_SUBMISSIONS_PAUSED) {
+      toast.error("A munkahirdetés feladása átmenetileg szünetel. A kitöltött adatok nem kerülnek beküldésre.");
+      return;
+    }
     if (categoriesLoading || categoriesError || !activeCategories.some((category) => category.id === values.category)) {
       form.setError("category", {
         type: "validate",
@@ -204,7 +230,7 @@ export function Munkaborze() {
       });
       return;
     }
-    createJob.mutate({ data: values }, {
+    createJob.mutate({ data: ({ ...values, subcategories: values.subcategories ?? [] }) as never }, {
       onSuccess: () => {
         toast.success("A hirdetést megkaptuk. Adminisztrátori jóváhagyás után jelenik meg.");
         setIsDialogOpen(false);
@@ -215,8 +241,17 @@ export function Munkaborze() {
     });
   };
 
+  const searchedJobs = jobs.filter((job) => {
+    if (!searchCity.trim()) return true;
+    const query = normalize(searchCity.trim());
+    const extra = job as Job & { subcategories?: PublishedSubcategory[]; workConstraints?: string };
+    return normalize([
+      job.city, job.county, job.title, job.description, job.category, extra.workConstraints ?? "",
+      ...(extra.subcategories ?? []).flatMap((child) => [child.name, child.slug, child.keywords ?? ""]),
+    ].join(" ")).includes(query);
+  });
   const categories = [...new Set(jobs.map((j) => j.category))];
-  const filtered = activeCategory === "all" ? jobs : jobs.filter((j) => j.category === activeCategory);
+  const filtered = activeCategory === "all" ? searchedJobs : searchedJobs.filter((j) => j.category === activeCategory);
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -240,8 +275,11 @@ export function Munkaborze() {
                 Hirdessen munkát — ingyen, anonim!
               </h1>
               <p className="text-blue-200 text-base max-w-xl">
-                Adja fel a feladatot, és a 60 km-es körzetben lévő szakemberek azonnal ajánlatot tesznek.
+                A munkahirdetés-feladás jelenleg átmenetileg szünetel.
               </p>
+              <div role="status" className="mt-4 rounded-xl border border-amber-300/70 bg-amber-100 px-4 py-3 text-left text-sm font-semibold text-amber-950">
+                A munkahirdetés beküldése jelenleg szünetel. Az űrlap kitölthető, de a beküldés le van tiltva, és az adatokat nem továbbítjuk.
+              </div>
               <div className="flex flex-wrap gap-4 mt-4 text-xs text-blue-300">
                 <span className="flex items-center gap-1"><Lock className="w-3 h-3" /> Teljesen anonim</span>
                 <span>✓ Ingyenes hirdetés</span>
@@ -303,6 +341,23 @@ export function Munkaborze() {
                           <FormMessage />
                         </FormItem>
                       )} />
+                      {jobSubcategories.length > 0 && (
+                        <div className="col-span-2">
+                          <p className="font-bold text-sm">Pontos munkatípusok (opcionális)</p>
+                          <div className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            {jobSubcategories.map((child) => {
+                              const selected = form.watch("subcategories") ?? [];
+                              const checked = selected.some((item) => item.slug === child.slug && item.parentSlug === selectedCategory);
+                              return <label key={child.slug} className="flex items-center gap-2 text-sm text-gray-700">
+                                <input type="checkbox" checked={checked} onChange={() => form.setValue("subcategories", checked
+                                  ? selected.filter((item) => !(item.slug === child.slug && item.parentSlug === selectedCategory))
+                                  : [...selected, { parentSlug: selectedCategory, slug: child.slug }])} />
+                                {child.name}
+                              </label>;
+                            })}
+                          </div>
+                        </div>
+                      )}
                       <FormField control={form.control} name="county" render={({ field }) => (
                         <FormItem>
                           <FormLabel className="font-bold">Megye <span className="text-red-400">*</span></FormLabel>
@@ -362,16 +417,24 @@ export function Munkaborze() {
                         <FormMessage />
                       </FormItem>
                     )} />
+                    <FormField control={form.control} name="workConstraints" render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="font-bold">Munkavégzési feltételek (opcionális)</FormLabel>
+                        <FormControl><textarea {...field} maxLength={1000} placeholder="Például: régi faablakok felújításában szerzett tapasztalat előny." className="flex w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm min-h-[80px]" /></FormControl>
+                        <p className="text-xs text-gray-500">Az adott feladatra vonatkozó elvárás; nem általános jogi feltétel.</p>
+                        <FormMessage />
+                      </FormItem>
+                    )} />
                     <div className="bg-blue-50 border border-blue-100 rounded-xl p-3 text-xs text-blue-700 flex items-start gap-2">
                       <Lock className="w-4 h-4 mt-0.5 shrink-0" />
                       <span>A telefonszáma <strong>nem jelenik meg nyilvánosan</strong>. Csak az érdeklődő mesterek kapják meg Önre vonatkozó döntése alapján.</span>
                     </div>
                     <Button
                       type="submit"
-                      disabled={createJob.isPending || categoriesLoading || Boolean(categoriesError) || activeCategories.length === 0 || !activeCategories.some((category) => category.id === form.watch("category"))}
+                      disabled={PUBLIC_SUBMISSIONS_PAUSED || createJob.isPending || categoriesLoading || Boolean(categoriesError) || activeCategories.length === 0 || !activeCategories.some((category) => category.id === form.watch("category"))}
                       className="w-full h-12 text-base font-black bg-[#f97316] hover:bg-[#ea6c0a] text-white"
                     >
-                      {createJob.isPending ? "Feltöltés..." : "🚀 Munka meghirdetése most"}
+                      {PUBLIC_SUBMISSIONS_PAUSED ? "Munkahirdetés-feladás átmenetileg szünetel" : createJob.isPending ? "Feltöltés..." : "🚀 Munka meghirdetése most"}
                     </Button>
                   </form>
                 </Form>
@@ -455,7 +518,7 @@ export function Munkaborze() {
           <div className="relative flex-1 min-w-[200px]">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
             <Input
-              placeholder="Helyszín szűrése..."
+              placeholder="Helyszín, munka vagy alkategória keresése..."
               className="pl-9 h-10"
               value={searchCity}
               onChange={(e) => setSearchCity(e.target.value)}

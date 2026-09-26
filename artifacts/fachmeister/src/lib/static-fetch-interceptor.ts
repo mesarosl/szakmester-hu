@@ -35,8 +35,25 @@ async function _loadJson(file: string): Promise<JsonRecord[]> {
   return _cache[file];
 }
 
+async function _loadCountryJson(country: "AT" | "DE", file: string): Promise<JsonRecord[]> {
+  return _loadJson(`/data-${country.toLowerCase()}/${file}`);
+}
+
 function _str(v: unknown): string {
   return String(v ?? "").toLowerCase();
+}
+
+function _isExplicitlyApproved(record: JsonRecord): boolean {
+  return record.approved === true || record.isApproved === true || record.status === "approved";
+}
+
+function _publicJobRecord(record: JsonRecord, country: "AT" | "DE"): JsonRecord {
+  const publicRecord: JsonRecord = { ...record, countryCode: country };
+  if (record.publicContactConsent !== true) {
+    delete publicRecord.phone;
+    delete publicRecord.email;
+  }
+  return publicRecord;
 }
 
 function _json(data: unknown, status = 200): Response {
@@ -68,6 +85,7 @@ function _applyMasterFilters(data: JsonRecord[], params: URLSearchParams): JsonR
 
 function _applyJobFilters(data: JsonRecord[], params: URLSearchParams): JsonRecord[] {
   return data.filter((j) => {
+    if (!_isExplicitlyApproved(j) || j.rejected === true) return false;
     const city = params.get("city");
     if (city && _str(j.city) !== city.toLowerCase()) return false;
     const category = params.get("category");
@@ -80,6 +98,7 @@ function _applyJobFilters(data: JsonRecord[], params: URLSearchParams): JsonReco
 
 function _applySeekerFilters(data: JsonRecord[], params: URLSearchParams): JsonRecord[] {
   return data.filter((s) => {
+    if (!_isExplicitlyApproved(s) || s.rejected === true) return false;
     const county = params.get("county");
     if (county && _str(s.county) !== county.toLowerCase()) return false;
     const specialty = params.get("specialty");
@@ -177,17 +196,43 @@ async function _handleGet(pathname: string, params: URLSearchParams): Promise<Re
     return _json(_getLikeStatus(likeMatch[1], Number(likeMatch[2])));
   }
   if (pathname.startsWith("/api/szakmester/job-seekers")) {
-    return _json(_applySeekerFilters(await _loadJson(`${_getDataDir()}/jobs.json`), params));
+    const [de, at] = await Promise.all([
+      _loadCountryJson("DE", "jobs.json"),
+      _loadCountryJson("AT", "jobs.json"),
+    ]);
+    const seekers = [
+      ...de.map((seeker) => ({ ...seeker, countryCode: "DE" })),
+      ...at.map((seeker) => ({ ...seeker, countryCode: "AT" })),
+    ].filter(_isExplicitlyApproved);
+    return _json(_applySeekerFilters(seekers, params));
   }
   if (pathname.startsWith("/api/szakmester/jobs")) {
     // GET /jobs/:id
     const idMatch = pathname.match(/^\/api\/szakmester\/jobs\/(\d+)$/);
     if (idMatch) {
-      const data = await _loadJson(`${_getDataDir()}/jobs-munkaborze.json`);
-      const job = data.find((j) => j.id === Number(idMatch[1]));
-      return job ? _json(job) : _json({ error: "Not found" }, 404);
+      const requestedCountry = params.get("country");
+      const country = requestedCountry === "AT" || requestedCountry === "DE"
+        ? requestedCountry
+        : window.location.pathname.startsWith("/at") ? "AT" : "DE";
+      const data = await _loadCountryJson(country, "jobs-munkaborze.json");
+      const job = data.find((j) =>
+        Number(j.id) === Number(idMatch[1]) &&
+        _isExplicitlyApproved(j) &&
+        j.rejected !== true &&
+        (typeof j.countryCode !== "string" || j.countryCode.toUpperCase() === country)
+      );
+      return job ? _json(_publicJobRecord(job, country)) : _json({ error: "Not found" }, 404);
     }
-    return _json(_applyJobFilters(await _loadJson(`${_getDataDir()}/jobs-munkaborze.json`), params));
+    const [de, at] = await Promise.all([
+      _loadCountryJson("DE", "jobs-munkaborze.json"),
+      _loadCountryJson("AT", "jobs-munkaborze.json"),
+    ]);
+    const tagCountry = (records: JsonRecord[], country: "AT" | "DE"): JsonRecord[] =>
+      records.map((job) => ({ ...job, countryCode: country }));
+    const jobs = [...tagCountry(de, "DE"), ...tagCountry(at, "AT")]
+      .filter((job) => _isExplicitlyApproved(job) && job.rejected !== true)
+      .map((job) => _publicJobRecord(job, job.countryCode as "AT" | "DE"));
+    return _json(_applyJobFilters(jobs, params));
   }
   return null;
 }

@@ -28,6 +28,7 @@ export function MesterségekLeirasa() {
     description:
       "Részletes leírások minden szakmáról: villanyszerelő, kőműves, festő, vízvezetékszerelő és még 70+ mesterség. Tudja meg, mit csinálnak, mikor hívja őket, és mire számítson.",
     keywords: "szakmák leírása, mesterségek, villanyszerelő, kőműves, festő, gázszerelő, asztalos, lakatos",
+    canonical: "/mesters%C3%A9gek",
   });
 
   const [pages, setPages] = useState<CategoryPage[]>([]);

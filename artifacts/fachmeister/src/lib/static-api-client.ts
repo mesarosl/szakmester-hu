@@ -25,6 +25,12 @@ export interface JobSeeker {
   work_history: string;
   phone: string;
   email: string;
+  countryCode?: string;
+  approved?: boolean;
+  isApproved?: boolean;
+  status?: string;
+  rejected?: boolean;
+  publicContactConsent?: boolean;
 }
 
 export interface Job {
@@ -40,6 +46,12 @@ export interface Job {
   phone: string;
   email: string;
   images: string[];
+  countryCode?: string;
+  approved?: boolean;
+  isApproved?: boolean;
+  status?: string;
+  rejected?: boolean;
+  publicContactConsent?: boolean;
 }
 
 export interface SzakmesterStats {
@@ -59,6 +71,39 @@ let mastersCache: Master[] | null = null;
 let jobSeekersCache: JobSeeker[] | null = null;
 let jobsCache: Job[] | null = null;
 
+function isExplicitlyApproved(record: {
+  approved?: unknown;
+  isApproved?: unknown;
+  status?: unknown;
+  rejected?: unknown;
+}): boolean {
+  return (record.approved === true || record.isApproved === true || record.status === "approved") &&
+    record.rejected !== true;
+}
+
+function publicJobRecord(record: Job, countryCode: "DE" | "AT"): Job {
+  return {
+    ...record,
+    countryCode,
+    ...(record.publicContactConsent === true ? {} : { phone: "", email: "" }),
+  };
+}
+
+async function fetchCountryRecords<T>(
+  country: "DE" | "AT",
+  filename: string,
+): Promise<T[]> {
+  const response = await fetch(`${BASE}data-${country.toLowerCase()}/${filename}`);
+  if (!response.ok) {
+    throw new Error(`Could not load public ${country} records (${response.status}).`);
+  }
+  const records: unknown = await response.json();
+  if (!Array.isArray(records)) {
+    throw new Error(`The public ${country} records file is invalid.`);
+  }
+  return records as T[];
+}
+
 async function fetchMasters(): Promise<Master[]> {
   if (mastersCache) return mastersCache;
   const res = await fetch(`${BASE}data/masters.json`);
@@ -68,15 +113,27 @@ async function fetchMasters(): Promise<Master[]> {
 
 async function fetchJobSeekers(): Promise<JobSeeker[]> {
   if (jobSeekersCache) return jobSeekersCache;
-  const res = await fetch(`${BASE}data/jobs.json`);
-  jobSeekersCache = await res.json();
+  const [de, at] = await Promise.all([
+    fetchCountryRecords<JobSeeker>("DE", "jobs.json"),
+    fetchCountryRecords<JobSeeker>("AT", "jobs.json"),
+  ]);
+  jobSeekersCache = [
+    ...de.map((record) => ({ ...record, countryCode: "DE" })),
+    ...at.map((record) => ({ ...record, countryCode: "AT" })),
+  ].filter(isExplicitlyApproved);
   return jobSeekersCache!;
 }
 
 async function fetchJobs(): Promise<Job[]> {
   if (jobsCache) return jobsCache;
-  const res = await fetch(`${BASE}data/jobs-munkaborze.json`);
-  jobsCache = await res.json();
+  const [de, at] = await Promise.all([
+    fetchCountryRecords<Job>("DE", "jobs-munkaborze.json"),
+    fetchCountryRecords<Job>("AT", "jobs-munkaborze.json"),
+  ]);
+  jobsCache = [
+    ...de.filter(isExplicitlyApproved).map((record) => publicJobRecord(record, "DE")),
+    ...at.filter(isExplicitlyApproved).map((record) => publicJobRecord(record, "AT")),
+  ];
   return jobsCache!;
 }
 
@@ -185,12 +242,24 @@ export function useListJobs(params?: {
   });
 }
 
-export function useGetJob(id: number) {
+export function useGetJob(
+  id: number,
+  options?: { query?: { queryKey?: readonly unknown[]; enabled?: boolean } },
+) {
+  const queryKey = options?.query?.queryKey ?? ["job", id];
+  const requestPath = typeof queryKey[0] === "string" ? queryKey[0] : "";
+  const countryParam = requestPath ? new URL(requestPath, window.location.origin).searchParams.get("country") : null;
+  const country = countryParam === "AT" ? "AT" : countryParam === "DE" ? "DE" : "DE";
   return useQuery({
-    queryKey: ["job", id],
+    queryKey,
+    enabled: options?.query?.enabled ?? !!id,
     queryFn: async () => {
       const all = await fetchJobs();
-      return all.find((j) => j.id === id) ?? null;
+      return all.find((j) =>
+        j.id === id &&
+        j.countryCode === country &&
+        isExplicitlyApproved(j)
+      ) ?? null;
     },
   });
 }

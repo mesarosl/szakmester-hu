@@ -130,15 +130,31 @@ if (in_array($type, ['job', 'register-master', 'register-worker'], true)) {
         echo json_encode(['error' => 'Válasszon egy jelenleg aktív kategóriát.'], JSON_UNESCAPED_UNICODE);
         exit;
     }
-    if ($type === 'register-master') {
+    if (in_array($type, ['job', 'register-master', 'register-worker'], true)) {
         require_once __DIR__ . '/master-specialties.php';
         try {
-            $specialties = validatedMasterSpecialties($data);
-            // Keep only validated identifiers in the pending registration. Names are refreshed at approval.
-            $data['categorySlug'] = $specialties['categorySlug'];
-            $data['categorySlugs'] = $specialties['categorySlugs'];
-            $data['subcategories'] = array_map(static fn($child) =>
-                ['parentSlug' => $child['parentSlug'], 'slug' => $child['slug']], $specialties['subcategories']);
+            if ($type === 'job') {
+                $specialties = validatedMasterSpecialties([
+                    'categorySlug' => $data['category'],
+                    'categorySlugs' => [$data['category']],
+                    'subcategories' => $data['subcategories'] ?? [],
+                ]);
+                $data['subcategories'] = $specialties['subcategories'];
+            } elseif ($type === 'register-worker') {
+                $specialties = validatedMasterSpecialties([
+                    'categorySlugs' => $data['categorySlugs'],
+                    'subcategories' => $data['subcategories'] ?? [],
+                ]);
+                $data['categorySlugs'] = $specialties['categorySlugs'];
+                $data['subcategories'] = $specialties['subcategories'];
+            } else {
+                $specialties = validatedMasterSpecialties($data);
+                // Keep only validated identifiers in the pending registration. Names are refreshed at approval.
+                $data['categorySlug'] = $specialties['categorySlug'];
+                $data['categorySlugs'] = $specialties['categorySlugs'];
+                $data['subcategories'] = array_map(static fn($child) =>
+                    ['parentSlug' => $child['parentSlug'], 'slug' => $child['slug']], $specialties['subcategories']);
+            }
         } catch (DomainException $e) {
             http_response_code(422);
             echo json_encode(['error' => $e->getMessage()], JSON_UNESCAPED_UNICODE);
@@ -233,6 +249,13 @@ switch ($type) {
             exit;
         }
         $data['images'] = [];
+        $data['workConstraints'] = isset($data['workConstraints']) && is_string($data['workConstraints'])
+            ? trim($data['workConstraints']) : '';
+        if (mb_strlen($data['workConstraints']) > 1000) {
+            http_response_code(422);
+            echo json_encode(['error' => 'A munkavégzési feltételek legfeljebb 1000 karakteresek lehetnek.'], JSON_UNESCAPED_UNICODE);
+            exit;
+        }
         if (!savePending('job', $data)) {
             http_response_code(500);
             echo json_encode(['error' => 'A hirdetést nem sikerült tartósan elmenteni. Kérjük, próbálja újra később.'], JSON_UNESCAPED_UNICODE);
@@ -243,6 +266,8 @@ switch ($type) {
         $body  = "ÚJ MUNKABÖRZE HIRDETÉS" . nl() . str_repeat('-', 40) . nl();
         $body .= "Cím: "       . s($data, 'title')       . nl();
         $body .= "Kategória: " . s($data, 'category')    . nl();
+        $body .= "Alkategóriák: " . implode(', ', array_map(static fn($child) => (string)($child['name'] ?? $child['slug'] ?? ''), $data['subcategories'] ?? [])) . nl();
+        $body .= "Munkavégzési feltételek: " . s($data, 'workConstraints') . nl();
         $body .= "Város: "     . s($data, 'city')        . nl();
         $body .= "Megye: "     . s($data, 'county')      . nl();
         $body .= "Kezdés: "    . s($data, 'startDate')   . nl();
@@ -333,12 +358,22 @@ switch ($type) {
         break;
 
     case 'register-worker':
+        $data['experienceDescription'] = isset($data['experienceDescription']) && is_string($data['experienceDescription'])
+            ? trim($data['experienceDescription']) : '';
+        if (mb_strlen($data['experienceDescription']) > 3000) {
+            http_response_code(422);
+            echo json_encode(['error' => 'A tapasztalatleírás legfeljebb 3000 karakteres lehet.'], JSON_UNESCAPED_UNICODE);
+            exit;
+        }
         $subject = '=?UTF-8?B?' . base64_encode('👷 Új munkakereső regisztráció: ' . s($data, 'name')) . '?=';
         $body  = "👷 ÚJ MUNKAKERESŐ REGISZTRÁCIÓ — szakmester.hu" . nl() . str_repeat('=', 50) . nl();
         $body .= "Név: "          . s($data, 'name')        . nl();
         $body .= "Email: "        . s($data, 'email')       . nl();
         $body .= "Telefon: "      . s($data, 'phone')       . nl();
         $body .= "Szakterület: "  . s($data, 'specialty')   . nl();
+        $body .= "Kategóriák: " . implode(', ', $data['categorySlugs'] ?? []) . nl();
+        $body .= "Alkategóriák: " . implode(', ', array_map(static fn($child) => (string)($child['name'] ?? $child['slug'] ?? ''), $data['subcategories'] ?? [])) . nl();
+        $body .= "Tapasztalat leírása: " . s($data, 'experienceDescription') . nl();
         $body .= "Megye: "        . s($data, 'county')      . nl();
         $body .= "Város: "        . s($data, 'city')        . nl();
         $body .= "Születési év: " . s($data, 'birthYear')   . nl();

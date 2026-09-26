@@ -49,3 +49,10 @@ Az új FTP-feltöltés önmagában nem távolítja el a korábbi ujjlenyomatos J
 - `test.php` echo PHP_VERSION → PHP 8.3.30 fut a Loopián
 - Server path: `/www/webvol26/o0/e4r512i707bc8hc/szakmester.hu/public_html`
 - `file_get_contents(__DIR__ . '/index.html')` → működik, ha index.html létezik
+
+## Hiányzó PHP és védett adatmappák
+Hiányzó PHP-végpontokra a testvéroldalak SPA-átírása HTTP 200-as HTML-t adhat JSON helyett. A Loopia-védett admin-adatmappák `Deny from all` szabálya HTTP 500-at adott a közvetlen JSON-kérésre (nem 403-at), de nem szolgálta ki az adatot.
+
+**Why:** A csak HTTP státuszt figyelő űrlap mentés nélkül is sikert jelezhetett volna; a védett adatmappák 500-as válasza pedig könnyen alkalmazáshibának tűnhet.
+
+**How to apply:** Beküldésnél ellenőrizd a JSON-választ és a kifejezett függő jóváhagyási státuszt, ne csak a 2xx kódot. Éles ellenőrzésnél vizsgáld az adatmappák válaszának tartalomtípusát is, sose feltételezd, hogy a 500-as státusz önmagában megfelelő jogosultságkezelés.

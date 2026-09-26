@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useSeo } from "@/hooks/useSeo";
 import { MunkaborzeExplainer } from "@/components/munkaborze/MunkaborzeExplainer";
-import { useListJobs, useCreateJob } from "@workspace/api-client-react";
+import { useListJobs } from "@workspace/api-client-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -16,6 +16,7 @@ import type { Job } from "@workspace/api-client-react";
 import { Link } from "wouter";
 import { AdBanner } from "@/components/home/AdBanner";
 import { ALL_BUNDESLAENDER } from "@/lib/de-at-settlements";
+import { CATEGORY_GROUPS } from "@/lib/categories";
 
 /* Strip Hungarian accents for fuzzy matching */
 const normalize = (s: string) =>
@@ -52,9 +53,29 @@ const getCatColor = (cat: string) => {
   return key ? CATEGORY_COLORS[key] : { bg: "#f1f5f9", text: "#475569", emoji: "🔨" };
 };
 
-function JobCard({ job }: { job: Job }) {
+type JobRecord = Job & {
+  categoryGroup?: string;
+  categoryGroupSlug?: string;
+  specificSpecialty?: string;
+  specialtySlug?: string;
+  subcategory?: string;
+  subcategoryId?: number | null;
+  workConstraints?: string;
+  countryCode?: string;
+};
+
+type PublishedSubcategory = {
+  id: number;
+  name: string;
+  categoryGroupSlug: string;
+  specialtySlug: string;
+};
+
+function JobCard({ job }: { job: JobRecord }) {
   const color = getCatColor(job.category);
   const daysLeft = Math.max(0, Math.ceil((new Date(job.deadline).getTime() - Date.now()) / 86400000));
+  const countryCode = job.countryCode ?? (ALL_BUNDESLAENDER.find((region) => region.bundesland === job.county)?.country ?? "");
+  const countryLabel = countryCode === "AT" ? "🇦🇹 Österreich" : countryCode === "DE" ? "🇩🇪 Deutschland" : "";
 
   return (
     <div className="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all overflow-hidden">
@@ -76,17 +97,23 @@ function JobCard({ job }: { job: Job }) {
               className="text-[11px] font-bold px-2 py-0.5 rounded-full"
               style={{ background: color.bg, color: color.text }}
             >
-              {job.category}
+              {job.categoryGroup ? `${job.categoryGroup} · ${job.specificSpecialty ?? job.category}` : job.category}
             </span>
+            {job.subcategory && <div className="mt-1 text-xs font-semibold text-[#1e3a8a]">Unterkategorie: {job.subcategory}</div>}
           </div>
         </div>
 
         <p className="text-gray-500 text-sm line-clamp-2 mb-4 leading-relaxed">{job.description}</p>
+        {job.workConstraints && (
+          <p className="text-xs text-amber-900 bg-amber-50 border border-amber-100 rounded-lg px-3 py-2 mb-3">
+            <strong>Arbeitsbedingungen:</strong> {job.workConstraints}
+          </p>
+        )}
 
         <div className="flex flex-wrap gap-3 text-xs text-gray-500 mb-4">
           <div className="flex items-center gap-1">
             <MapPin className="w-3.5 h-3.5 text-[#f97316]" />
-            <span className="font-semibold">{job.city}, {job.county}</span>
+            <span className="font-semibold">{job.city}, {job.county}{countryLabel ? ` · ${countryLabel}` : ""}</span>
           </div>
           <div className="flex items-center gap-1">
             <User className="w-3.5 h-3.5 text-gray-400" />
@@ -102,8 +129,8 @@ function JobCard({ job }: { job: Job }) {
         <div className="pt-3 border-t border-gray-100 mb-3">
           <ShareButtons
             title={job.title}
-            text={`${job.description.slice(0, 100)}... | ${job.city}, ${job.county}`}
-            url={`https://fachmeister.eu/#/stellenboerse/${job.id}`}
+            text={`${job.categoryGroup ? `${job.categoryGroup} · ${job.specificSpecialty ?? job.category} | ` : ""}${job.subcategory ? `${job.subcategory} | ` : ""}${job.description.slice(0, 100)}... | ${job.city}, ${job.county}${countryLabel ? ` · ${countryLabel}` : ""}${job.workConstraints ? ` | Bedingungen: ${job.workConstraints}` : ""}`}
+            url={`https://www.fachmeister.eu/jobborse/${job.id}?country=${countryCode}`}
           />
         </div>
 
@@ -121,7 +148,7 @@ function JobCard({ job }: { job: Job }) {
               <Calendar className="w-3 h-3" /> {new Date(job.deadline).toLocaleDateString("de-AT")}
             </span>
           )}
-          <Link href={`/munkaborze/${job.id}`}>
+          <Link href={`/jobborse/${job.id}?country=${countryCode}`}>
             <button
               className="flex items-center gap-1.5 text-sm font-black px-4 py-2 rounded-xl transition-all hover:brightness-110"
               style={{ background: color.text, color: "white" }}
@@ -137,29 +164,36 @@ function JobCard({ job }: { job: Job }) {
 
 const jobSchema = z.object({
   title: z.string().min(5, "Mindestens 5 Zeichen eingeben"),
-  description: z.string().min(10, "Bitte eine ausführliche Beschreibung eingeben"),
-  category: z.string().min(2, "Bitte eine Kategorie angeben"),
+  description: z.string().min(20, "Bitte mindestens 20 Zeichen konkret beschreiben"),
+  categoryGroupSlug: z.string().min(1, "Bitte eine Kategorie auswählen"),
+  specialtySlug: z.string().min(1, "Bitte ein konkretes Fachgebiet auswählen"),
+  subcategoryId: z.string(),
+  workConstraints: z.string().max(1500, "Maximal 1.500 Zeichen"),
+  country: z.string().refine((value): boolean => value === "AT" || value === "DE", "Bitte ein Land auswählen"),
   city: z.string().min(2, "Bitte einen Ort angeben"),
   county: z.string().min(2, "Bitte ein Bundesland angeben"),
-  startDate: z.string().min(1, "Bitte ein Startdatum angeben"),
+  startDate: z.string(),
   deadline: z.string().min(1, "Bitte eine Bewerbungsfrist angeben"),
   posterName: z.string().min(2, "Bitte Ihren Namen oder Spitznamen angeben"),
   phone: z.string().min(6, "Bitte eine Telefonnummer angeben"),
+  email: z.union([z.string().email("Bitte eine gültige E-Mail-Adresse eingeben"), z.literal("")]),
+  publicContactConsent: z.boolean().refine(
+    (consent) => consent,
+    "Bitte stimmen Sie der öffentlichen Anzeige Ihrer Kontaktdaten nach Freigabe zu.",
+  ),
 });
-
-const COUNTIES = ALL_BUNDESLAENDER.map(({ bundesland }) => bundesland);
 
 export function Munkaborze() {
   useSeo({
     title: "Stellenbörse – Aktuelle Stellenangebote für Fachleute | FACHMEISTER.EU",
-    description: "Aktuelle Aufträge und Stellen in Österreich. Elektriker, Maurer, Maler, Installateur, Tischler, Gärtner und weitere Fachkräfte gesucht. Inserieren Sie Ihren Auftrag kostenlos!",
-    keywords: "Stellenbörse, Jobbörse, Fachkräfte, Österreich, Handwerker, Elektriker, Maurer, Maler, Installateur, Tischler, Gärtner, Auftrag, Stelle, kostenlos inserieren",
+    description: "Aktuelle Aufträge und Stellen in Deutschland und Österreich. Inserate mit Berufskategorie, konkreter Beschreibung und Einsatzort.",
+    keywords: "Stellenbörse, Jobbörse, Fachkräfte, Deutschland, Österreich, Handwerker, Auftrag, Stelle",
     canonical: "/munkaborze",
     structuredData: {
       "@context": "https://schema.org",
       "@type": "ItemList",
       "name": "Stellenbörse – Inserate für Fachkräfte",
-      "description": "Aktuelle Aufträge und Stellen in Österreich. Vom Elektriker bis zum Kfz-Mechaniker, alle Berufe.",
+      "description": "Aufträge und Stellenangebote aus Deutschland und Österreich, nach Kategorie und Einsatzort.",
       "url": "https://www.fachmeister.eu/stellenboerse",
       "publisher": {
         "@type": "Organization",
@@ -173,34 +207,118 @@ export function Munkaborze() {
   const [searchCity, setSearchCity] = useState("");
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [publishedSubcategories, setPublishedSubcategories] = useState<PublishedSubcategory[]>([]);
+  const [subcategoriesLoading, setSubcategoriesLoading] = useState(false);
+  const [subcategoriesError, setSubcategoriesError] = useState("");
 
-  const { data: jobs = [], isLoading, refetch } = useListJobs({
-    city: searchCity || undefined,
-  });
+  const { data: jobs = [], isLoading } = useListJobs();
 
-  const createJob = useCreateJob();
   const form = useForm<z.infer<typeof jobSchema>>({
     resolver: zodResolver(jobSchema),
     defaultValues: {
-      title: "", description: "", category: "", city: "", county: "",
-      startDate: "", deadline: "", posterName: "", phone: "",
+      title: "", description: "", categoryGroupSlug: "", specialtySlug: "", workConstraints: "",
+      subcategoryId: "", country: "", city: "", county: "", startDate: "", deadline: "", posterName: "", phone: "", email: "",
+      publicContactConsent: false,
     },
   });
+  const selectedCountry = form.watch("country");
+  const selectedGroup = form.watch("categoryGroupSlug");
+  const selectedSpecialty = form.watch("specialtySlug");
 
-  const onSubmit = (values: z.infer<typeof jobSchema>) => {
-    createJob.mutate({ data: values }, {
-      onSuccess: () => {
-        toast.success("Ihr Auftrag wurde erfolgreich veröffentlicht! Fachkräfte werden in Kürze benachrichtigt.");
-        setIsDialogOpen(false);
-        form.reset();
-        refetch();
-      },
-      onError: () => toast.error("Fehler beim Aufgeben des Inserats."),
-    });
+  useEffect(() => {
+    if (!selectedCountry) {
+      setPublishedSubcategories([]);
+      setSubcategoriesError("");
+      setSubcategoriesLoading(false);
+      return;
+    }
+    const controller = new AbortController();
+    setSubcategoriesLoading(true);
+    setSubcategoriesError("");
+    fetch(`/php/subcategories.php?country=${encodeURIComponent(selectedCountry)}`, { signal: controller.signal })
+      .then(async (response) => {
+        const payload = await response.json().catch(() => null);
+        if (!response.ok || !Array.isArray(payload)) {
+          throw new Error(payload?.error ?? "Unterkategorien können derzeit nicht geladen werden.");
+        }
+        setPublishedSubcategories(payload as PublishedSubcategory[]);
+      })
+      .catch((error: unknown) => {
+        if (error instanceof DOMException && error.name === "AbortError") return;
+        setPublishedSubcategories([]);
+        setSubcategoriesError(error instanceof Error ? error.message : "Unterkategorien können derzeit nicht geladen werden.");
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setSubcategoriesLoading(false);
+      });
+    return () => controller.abort();
+  }, [selectedCountry]);
+  const matchingSubcategories = publishedSubcategories.filter((item) =>
+    item.categoryGroupSlug === selectedGroup && item.specialtySlug === selectedSpecialty
+  );
+
+  const onSubmit = async (values: z.infer<typeof jobSchema>) => {
+    const group = CATEGORY_GROUPS.find((item) => item.id === values.categoryGroupSlug);
+    const specialty = group?.items.find((item) => item.id === values.specialtySlug);
+    if (!group || !specialty) {
+      toast.error("Die ausgewählte Kategorie ist nicht verfügbar.");
+      return;
+    }
+    if (isSubmitting) return;
+    setIsSubmitting(true);
+    try {
+      const response = await fetch("/php/submit.php?type=job", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          country: values.country,
+          county: values.county,
+          city: values.city,
+          categoryGroupSlug: values.categoryGroupSlug,
+          specialtySlug: values.specialtySlug,
+          subcategoryId: values.subcategoryId,
+          title: values.title,
+          description: values.description,
+          workConstraints: values.workConstraints,
+          startDate: values.startDate,
+          deadline: values.deadline,
+          posterName: values.posterName,
+          phone: values.phone,
+          email: values.email,
+          publicContactConsent: values.publicContactConsent,
+        }),
+      });
+      const contentType = response.headers.get("content-type") ?? "";
+      if (!contentType.toLowerCase().includes("application/json")) {
+        throw new Error("Der Einreichungsserver hat keine JSON-Antwort geliefert. Ihr Auftrag wurde nicht als eingereicht markiert.");
+      }
+      const result = await response.json().catch(() => null) as { success?: boolean; status?: string; error?: string } | null;
+      if (!response.ok || !result?.success || result.status !== "pending") {
+        throw new Error(result?.error ?? "Keine ausstehende Moderatorenprüfung bestätigt.");
+      }
+      toast.success("Auftrag zur Moderation eingereicht. Er wird erst nach Freigabe veröffentlicht.");
+      setIsDialogOpen(false);
+      form.reset();
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Der Auftrag konnte nicht sicher eingereicht werden.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
-  const categories = [...new Set(jobs.map((j) => j.category))];
-  const filtered = activeCategory === "all" ? jobs : jobs.filter((j) => j.category === activeCategory);
+  const jobRecords = jobs as JobRecord[];
+  const categories = [...new Set(jobRecords.map((job) => job.category))];
+  const normalizedSearch = searchCity.trim().toLocaleLowerCase("de");
+  const filtered = jobRecords.filter((job) => {
+    if (activeCategory !== "all" && job.category !== activeCategory) return false;
+    if (!normalizedSearch) return true;
+    const searchable = [
+      job.title, job.category, job.categoryGroup ?? "", job.specificSpecialty ?? "", job.subcategory ?? "",
+      job.city, job.county, job.countryCode ?? "", job.description, job.workConstraints ?? "",
+    ].join(" ").toLocaleLowerCase("de");
+    return searchable.includes(normalizedSearch);
+  });
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -227,7 +345,7 @@ export function Munkaborze() {
                 Beschreiben Sie Ihren Auftrag – Fachkräfte im Umkreis von 60 km können sich direkt bei Ihnen melden.
               </p>
               <div className="flex flex-wrap gap-4 mt-4 text-xs text-blue-300">
-                <span className="flex items-center gap-1"><Lock className="w-3 h-3" /> Vollständig anonym</span>
+                <span className="flex items-center gap-1"><Lock className="w-3 h-3" /> Kontaktdaten nur mit Zustimmung</span>
                 <span>✓ Kostenlos inserieren</span>
                 <span>✓ Sofortige Benachrichtigung</span>
               </div>
@@ -240,8 +358,11 @@ export function Munkaborze() {
               <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
                 <DialogHeader>
                   <DialogTitle className="text-2xl font-black text-[#0f1f4a]">Auftrag inserieren</DialogTitle>
-                  <p className="text-sm text-gray-500 mt-1">Füllen Sie die Daten aus — Ihre persönlichen Angaben bleiben vertraulich!</p>
+                  <p className="text-sm text-gray-500 mt-1">Neue Aufträge werden erst nach manueller Prüfung veröffentlicht.</p>
                 </DialogHeader>
+                <div className="rounded-xl border border-blue-200 bg-blue-50 p-3 text-sm text-blue-900">
+                  Ihre Angaben werden in einer privaten Warteschlange gespeichert. Sie erscheinen erst nach Freigabe durch die Moderation.
+                </div>
                 <Form {...form}>
                   <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 pt-2">
                     <FormField control={form.control} name="title" render={({ field }) => (
@@ -252,10 +373,63 @@ export function Munkaborze() {
                       </FormItem>
                     )} />
                     <div className="grid grid-cols-2 gap-4">
-                      <FormField control={form.control} name="category" render={({ field }) => (
+                      <FormField control={form.control} name="country" render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="font-bold">Kategorie <span className="text-red-400">*</span></FormLabel>
-                          <FormControl><Input {...field} placeholder="z.B. Maurer, Maler" /></FormControl>
+                          <FormLabel className="font-bold">Land <span className="text-red-400">*</span></FormLabel>
+                          <FormControl>
+                            <select {...field} onChange={(event) => { field.onChange(event); form.setValue("county", ""); form.setValue("subcategoryId", ""); }} className="flex h-9 w-full rounded-md border border-input bg-white px-3 py-1 text-sm">
+                              <option value="">Bitte wählen...</option>
+                              <option value="AT">🇦🇹 Österreich</option>
+                              <option value="DE">🇩🇪 Deutschland</option>
+                            </select>
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )} />
+                      <FormField control={form.control} name="categoryGroupSlug" render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="font-bold">Berufskategorie <span className="text-red-400">*</span></FormLabel>
+                          <FormControl>
+                            <select {...field} onChange={(event) => { field.onChange(event); form.setValue("specialtySlug", ""); form.setValue("subcategoryId", ""); }} className="flex h-9 w-full rounded-md border border-input bg-white px-3 py-1 text-sm">
+                              <option value="">Kategorie wählen...</option>
+                              {CATEGORY_GROUPS.map((group) => <option key={group.id} value={group.id}>{group.label}</option>)}
+                            </select>
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )} />
+                      <FormField control={form.control} name="specialtySlug" render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="font-bold">Konkretes Fachgebiet <span className="text-red-400">*</span></FormLabel>
+                          <FormControl>
+                            <select {...field} onChange={(event) => { field.onChange(event); form.setValue("subcategoryId", ""); }} disabled={!form.watch("categoryGroupSlug")} className="flex h-9 w-full rounded-md border border-input bg-white px-3 py-1 text-sm">
+                              <option value="">Fachgebiet wählen...</option>
+                              {CATEGORY_GROUPS.find((group) => group.id === form.watch("categoryGroupSlug"))?.items.map((item) => (
+                                <option key={item.id} value={item.id}>{item.label}</option>
+                              ))}
+                            </select>
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )} />
+                      <FormField control={form.control} name="subcategoryId" render={({ field }) => (
+                        <FormItem className="col-span-2">
+                          <FormLabel className="font-bold">Unterkategorie (optional)</FormLabel>
+                          <FormControl>
+                            <select
+                              {...field}
+                              disabled={!selectedGroup || !selectedSpecialty || subcategoriesLoading || !!subcategoriesError}
+                              className="flex h-9 w-full rounded-md border border-input bg-white px-3 py-1 text-sm disabled:bg-gray-50"
+                            >
+                              <option value="">Keine Unterkategorie</option>
+                              {matchingSubcategories.map((item) => <option key={item.id} value={String(item.id)}>{item.name}</option>)}
+                            </select>
+                          </FormControl>
+                          {subcategoriesLoading && <p className="text-xs text-gray-500">Veröffentlichte Unterkategorien werden geladen...</p>}
+                          {subcategoriesError && <p role="alert" className="text-xs text-red-700">{subcategoriesError}</p>}
+                          {!subcategoriesLoading && !subcategoriesError && selectedGroup && selectedSpecialty && matchingSubcategories.length === 0 && (
+                            <p className="text-xs text-amber-800">Für dieses Fachgebiet gibt es derzeit keine veröffentlichten Unterkategorien. Bitte beschreiben Sie die auszuführenden Arbeiten konkret (mindestens 20 Zeichen).</p>
+                          )}
                           <FormMessage />
                         </FormItem>
                       )} />
@@ -272,10 +446,13 @@ export function Munkaborze() {
                           <FormControl>
                             <select
                               {...field}
+                              disabled={!form.watch("country")}
                               className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
                             >
                               <option value="">Bitte wählen...</option>
-                              {COUNTIES.map((c) => <option key={c} value={c}>{c}</option>)}
+                              {ALL_BUNDESLAENDER.filter((region) => region.country === form.watch("country")).map(({ bundesland }) => (
+                                <option key={bundesland} value={bundesland}>{bundesland}</option>
+                              ))}
                             </select>
                           </FormControl>
                           <FormMessage />
@@ -295,17 +472,24 @@ export function Munkaborze() {
                           <FormMessage />
                         </FormItem>
                       )} />
+                      <FormField control={form.control} name="email" render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="font-bold">E-Mail-Adresse (optional)</FormLabel>
+                          <FormControl><Input type="email" {...field} placeholder="name@beispiel.de" /></FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )} />
                       <div className="grid grid-cols-2 gap-3 col-span-2">
                         <FormField control={form.control} name="startDate" render={({ field }) => (
                           <FormItem>
-                            <FormLabel className="font-bold">Beginn</FormLabel>
+                            <FormLabel className="font-bold">Beginn (optional)</FormLabel>
                             <FormControl><Input type="date" {...field} /></FormControl>
                             <FormMessage />
                           </FormItem>
                         )} />
                         <FormField control={form.control} name="deadline" render={({ field }) => (
                           <FormItem>
-                            <FormLabel className="font-bold">Bewerbungsfrist</FormLabel>
+                            <FormLabel className="font-bold">Bewerbungsfrist <span className="text-red-400">*</span></FormLabel>
                             <FormControl><Input type="date" {...field} /></FormControl>
                             <FormMessage />
                           </FormItem>
@@ -318,23 +502,54 @@ export function Munkaborze() {
                         <FormControl>
                           <textarea
                             {...field}
-                            placeholder="Beschreiben Sie den Auftrag detailliert: Was ist zu tun, welche Fläche, welche Materialien..."
+                            placeholder="Beschreiben Sie konkret die auszuführenden Arbeiten, Umfang, Materialien und Anforderungen (mind. 20 Zeichen)."
                             className="flex w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring min-h-[120px]"
                           />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
                     )} />
-                    <div className="bg-blue-50 border border-blue-100 rounded-xl p-3 text-xs text-blue-700 flex items-start gap-2">
-                      <Lock className="w-4 h-4 mt-0.5 shrink-0" />
-                      <span>Ihre Telefonnummer <strong>wird nicht öffentlich angezeigt</strong>. Nur interessierte Fachkräfte erhalten sie auf Ihre Entscheidung hin.</span>
-                    </div>
+                    <FormField control={form.control} name="workConstraints" render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="font-bold">Besondere Arbeitsbedingungen (optional)</FormLabel>
+                        <FormControl>
+                          <textarea
+                            {...field}
+                            rows={2}
+                            placeholder="z. B. Erfahrung mit historischen Fenstern erforderlich, bestimmte Arbeitszeiten oder Einsatzbedingungen"
+                            className="flex w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )} />
+                    <FormField control={form.control} name="publicContactConsent" render={({ field }) => (
+                      <FormItem className="rounded-xl border border-blue-200 bg-blue-50 p-3">
+                        <div className="flex items-start gap-2">
+                          <FormControl>
+                            <input
+                              type="checkbox"
+                              name={field.name}
+                              ref={field.ref}
+                              onBlur={field.onBlur}
+                              onChange={(event) => field.onChange(event.target.checked)}
+                              checked={field.value}
+                              className="mt-1 h-4 w-4 shrink-0 accent-blue-700"
+                            />
+                          </FormControl>
+                          <FormLabel className="text-sm font-medium text-blue-900">
+                            Ich willige ein, dass meine Telefonnummer und meine (falls angegebene) E-Mail-Adresse nach der Moderationsfreigabe öffentlich im Inserat angezeigt werden. <span className="text-red-600">*</span>
+                          </FormLabel>
+                        </div>
+                        <FormMessage />
+                      </FormItem>
+                    )} />
                     <Button
                       type="submit"
-                      disabled={createJob.isPending}
-                      className="w-full h-12 text-base font-black bg-[#f97316] hover:bg-[#ea6c0a] text-white"
+                      disabled={isSubmitting}
+                      className="w-full h-12 text-base font-black bg-[#f97316] text-white disabled:opacity-60"
                     >
-                      {createJob.isPending ? "Wird veröffentlicht …" : "🚀 Auftrag jetzt veröffentlichen"}
+                      {isSubmitting ? "Wird eingereicht..." : "Zur Moderation einreichen"}
                     </Button>
                   </form>
                 </Form>
@@ -521,7 +736,7 @@ export function Munkaborze() {
           <div className="relative flex-1 min-w-[200px]">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
             <Input
-              placeholder="Nach Ort filtern..."
+              placeholder="Suche in Ort, Fachgebiet, Beschreibung, Bedingungen..."
               className="pl-9 h-10"
               value={searchCity}
               onChange={(e) => setSearchCity(e.target.value)}
@@ -534,7 +749,7 @@ export function Munkaborze() {
                 activeCategory === "all" ? "bg-[#0f1f4a] text-white" : "bg-gray-100 text-gray-600"
               }`}
             >
-              Alle ({jobs.length})
+              Alle ({filtered.length})
             </button>
             {categories.map((cat) => {
               const c = getCatColor(cat);

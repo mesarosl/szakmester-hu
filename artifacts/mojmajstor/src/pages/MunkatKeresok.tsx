@@ -1,6 +1,5 @@
-import { useState } from "react";
-import { useQueryClient } from "@tanstack/react-query";
-import { useListJobSeekers, useCreateJobSeeker, getListJobSeekersQueryKey } from "@workspace/api-client-react";
+import { useEffect, useState } from "react";
+import { useListJobSeekers } from "@workspace/api-client-react";
 import { useSeo } from "@/hooks/useSeo";
 import {
   Search, MapPin, Phone, Mail, Briefcase, X,
@@ -8,17 +7,12 @@ import {
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
-import { MUNKAKERESO_SPECIALTIES as SPECIALTIES_LIST, MUNKAKERESO_EMOJI_MAP as SPECIALTY_EMOJIS } from "@/lib/categories";
+import { CATEGORY_GROUPS, MUNKAKERESO_SPECIALTIES as SPECIALTIES_LIST, MUNKAKERESO_EMOJI_MAP as SPECIALTY_EMOJIS } from "@/lib/categories";
 import { ShareButtons } from "@/components/shared/ShareButtons";
-
-const HUNGARIAN_COUNTIES = [
-  "Grad Zagreb", "Splitsko-dalmatinska", "Primorsko-goranska", "Osječko-baranjska", "Zadarska",
-  "Vukovarsko-srijemska", "Istarska", "Dubrovačko-neretvanska", "Varaždinska", "Koprivničko-križevačka",
-  "Bjelovarsko-bilogorska", "Krapinsko-zagorska", "Sisačko-moslavačka", "Karlovačka", "Međimurska",
-  "Virovitičko-podravska", "Požeško-slavonska", "Brodsko-posavska", "Šibensko-kninska", "Ličko-senjska", "Zagrebačka",
-];
+import { getMojMajstorCountry, WORK_SUBMISSION_COPY } from "@/lib/country";
 
 const SPECIALTIES = SPECIALTIES_LIST;
+type SubcategoryOption = { parentCategory: string; specialty: string; name: string };
 
 const STEPS = ["Fiók", "Születési év", "Tapasztalat", "Elérhetőség"];
 
@@ -53,7 +47,7 @@ export function MunkatKeresok() {
   });
 
   const { toast } = useToast();
-  const queryClient = useQueryClient();
+  const submissionCopy = WORK_SUBMISSION_COPY[getMojMajstorCountry()];
 
   /* ── Filter state ── */
   const [countyFilter, setCountyFilter] = useState("");
@@ -66,15 +60,39 @@ export function MunkatKeresok() {
   /* ── Modal state ── */
   const [showModal, setShowModal] = useState(false);
   const [step, setStep] = useState(0);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [subcategoryOptions, setSubcategoryOptions] = useState<SubcategoryOption[]>([]);
+  const [subcategoryLoading, setSubcategoryLoading] = useState(true);
+  const [subcategoryLoadError, setSubcategoryLoadError] = useState("");
 
   /* ── Form state ── */
   const emptyForm = {
     name: "", county: "", city: "",
-    birthYear: "", specialty: "", workHistory: "",
+    birthYear: "", parentCategory: "", specialty: "", subcategory: "", workHistory: "",
     phone: "", email: "",
   };
   const [form, setForm] = useState(emptyForm);
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    let active = true;
+    const country = getMojMajstorCountry();
+    fetch(`/php/subcategories.php?country=${encodeURIComponent(country)}`, { headers: { Accept: "application/json" } })
+      .then(async (response) => {
+        if (!(response.headers.get("content-type") ?? "").toLowerCase().includes("application/json")) {
+          throw new Error("The subcategory service returned a non-JSON response.");
+        }
+        const result: unknown = await response.json();
+        if (!response.ok || !Array.isArray(result)) throw new Error("The published subcategory catalog could not be loaded.");
+        return result as SubcategoryOption[];
+      })
+      .then((items) => { if (active) setSubcategoryOptions(items); })
+      .catch((error: unknown) => {
+        if (active) setSubcategoryLoadError(error instanceof Error ? error.message : "The subcategory catalog could not be loaded.");
+      })
+      .finally(() => { if (active) setSubcategoryLoading(false); });
+    return () => { active = false; };
+  }, []);
 
   /* ── Data ── */
   const queryParams = {
@@ -84,27 +102,12 @@ export function MunkatKeresok() {
   };
   const { data: seekers = [], isLoading } = useListJobSeekers(queryParams);
 
-  const mutation = useCreateJobSeeker({
-    mutation: {
-      onSuccess: () => {
-        queryClient.invalidateQueries({ queryKey: getListJobSeekersQueryKey() });
-        setShowModal(false);
-        setStep(0);
-        setForm(emptyForm);
-        toast({ title: "✅ Profil kreiran!", description: "Vaš oglas odmah se pojavio na listi." });
-      },
-      onError: () => {
-        toast({ title: "Hiba", description: "Registracija nije uspjela. Pokušajte ponovo!", variant: "destructive" });
-      },
-    },
-  });
-
   /* ── Validation per step ── */
   function validateStep(): Record<string, string> {
     const e: Record<string, string> = {};
     if (step === 0) {
       if (!form.name.trim()) e.name = "Név megadása kötelező";
-      if (!form.county) e.county = "Megye kiválasztása kötelező";
+      if (!form.county.trim()) e.county = "Unesite regiju";
       if (!form.city.trim()) e.city = "Város megadása kötelező";
     }
     if (step === 1) {
@@ -113,9 +116,10 @@ export function MunkatKeresok() {
         e.birthYear = "Érvényes születési év szükséges (pl. 1985)";
     }
     if (step === 2) {
-      if (!form.specialty) e.specialty = "Szakterület kiválasztása kötelező";
-      if (!form.workHistory.trim() || form.workHistory.trim().length < 20)
-        e.workHistory = "Legalább 20 karakter szükséges";
+      if (!form.parentCategory) e.parentCategory = "Odaberite glavnu kategoriju";
+      if (!form.specialty) e.specialty = "Odaberite specifičnu struku";
+      if (!form.workHistory.trim() || form.workHistory.trim().length < 30)
+        e.workHistory = "Unesite konkretno iskustvo (najmanje 30 znakova)";
     }
     if (step === 3) {
       if (!form.phone.trim() && !form.email.trim())
@@ -124,7 +128,7 @@ export function MunkatKeresok() {
     return e;
   }
 
-  function handleNext(e: React.FormEvent) {
+  async function handleNext(e: React.FormEvent) {
     e.preventDefault();
     const errs = validateStep();
     setFormErrors(errs);
@@ -132,18 +136,45 @@ export function MunkatKeresok() {
     if (step < 3) {
       setStep(step + 1);
     } else {
-      mutation.mutate({
-        data: {
+      setIsSubmitting(true);
+      try {
+        const response = await fetch("/php/submit.php?type=seeker", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+          country: getMojMajstorCountry(),
           name: form.name.trim(),
           county: form.county,
           city: form.city.trim(),
           birthYear: Number(form.birthYear),
+          parentCategory: form.parentCategory,
           specialty: form.specialty,
+          subcategory: form.subcategory || undefined,
           workHistory: form.workHistory.trim(),
           phone: form.phone.trim() || undefined,
           email: form.email.trim() || undefined,
-        },
-      });
+          }),
+        });
+        if (!(response.headers.get("content-type") ?? "").toLowerCase().includes("application/json")) {
+          throw new Error("Submission endpoint returned an unexpected response. Profile submission was not confirmed.");
+        }
+        const result = await response.json() as { ok?: boolean; status?: string; error?: string };
+        if (!response.ok || !result.ok || result.status !== "pending") {
+          throw new Error(result.error ?? "Slanje nije uspjelo. Pokušajte ponovno.");
+        }
+        setShowModal(false);
+        setStep(0);
+        setForm(emptyForm);
+        toast({ title: "Poslano na pregled", description: submissionCopy.pending });
+      } catch (error) {
+        toast({
+          title: "Slanje nije potvrđeno",
+          description: error instanceof Error ? error.message : "Pokušajte ponovno.",
+          variant: "destructive",
+        });
+      } finally {
+        setIsSubmitting(false);
+      }
     }
   }
 
@@ -197,8 +228,8 @@ export function MunkatKeresok() {
               <div className="text-blue-200 text-sm mt-0.5">Aktív profil</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-black text-[#fbbf24]">{HUNGARIAN_COUNTIES.length}</div>
-              <div className="text-blue-200 text-sm mt-0.5">Megye</div>
+              <div className="text-3xl font-black text-[#fbbf24]">6</div>
+              <div className="text-blue-200 text-sm mt-0.5">Zemalja</div>
             </div>
             <div className="text-center">
               <div className="text-3xl font-black text-white">{SPECIALTIES.length - 1}</div>
@@ -226,15 +257,12 @@ export function MunkatKeresok() {
           </div>
           <div className="relative min-w-[150px]">
             <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
-            <select
+            <Input
+              placeholder={submissionCopy.region}
               value={countyFilter}
               onChange={(e) => setCountyFilter(e.target.value)}
-              className="w-full pl-9 pr-8 h-10 text-sm border border-gray-200 rounded-md bg-white appearance-none focus:outline-none focus:ring-2 focus:ring-[#1e3a8a]"
-            >
-              <option value="">Összes megye</option>
-              {HUNGARIAN_COUNTIES.map((c) => <option key={c} value={c}>{c}</option>)}
-            </select>
-            <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
+              className="pl-9 h-10 text-sm"
+            />
           </div>
           <div className="relative min-w-[160px]">
             <Briefcase className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
@@ -304,6 +332,7 @@ export function MunkatKeresok() {
         {!isLoading && seekers.length > 0 && (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
             {seekers.flatMap((s, idx) => {
+              const worker = s as typeof s & { parentCategory?: string; subcategory?: string };
               const emoji = SPECIALTY_EMOJIS[s.specialty] ?? "💼";
               const revealed = revealedCard === s.id;
               const card = (
@@ -326,7 +355,10 @@ export function MunkatKeresok() {
                           <MapPin className="w-3 h-3 text-[#f97316] shrink-0" />
                           <span className="truncate">{s.city}, {s.county}</span>
                         </div>
-                        <div className="text-[11px] text-[#1e3a8a] font-semibold mt-0.5">{s.specialty}</div>
+                        <div className="text-[11px] text-[#1e3a8a] font-semibold mt-0.5">
+                          {worker.parentCategory ? `${worker.parentCategory} · ` : ""}{s.specialty}
+                        </div>
+                        {worker.subcategory && <div className="text-[11px] text-gray-500">↳ {worker.subcategory}</div>}
                       </div>
                     </div>
 
@@ -371,7 +403,7 @@ export function MunkatKeresok() {
                     <div className="border-t border-gray-100 pt-3 mt-1">
                       <ShareButtons
                         title={`${s.name} – ${s.specialty} majstor traži posao`}
-                        text={`${s.specialty} | ${s.city}, ${s.county} | ${s.workHistory.slice(0, 120)}${s.workHistory.length > 120 ? "…" : ""}`}
+                        text={`${worker.parentCategory ? `${worker.parentCategory} · ` : ""}${s.specialty}${worker.subcategory ? ` · ${worker.subcategory}` : ""} | ${s.city}, ${s.county} | ${s.workHistory.slice(0, 120)}${s.workHistory.length > 120 ? "…" : ""}`}
                         phone={s.phone ?? undefined}
                         url={typeof window !== "undefined" ? `${window.location.origin}/trazitelji-posla` : "https://mojmajstor.eu/trazitelji-posla"}
                       />
@@ -510,18 +542,13 @@ export function MunkatKeresok() {
                   </div>
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-sm font-bold text-gray-700 mb-1.5">Megye *</label>
-                      <div className="relative">
-                        <select
-                          value={form.county}
-                          onChange={(e) => setForm({ ...form, county: e.target.value })}
-                          className={`w-full h-10 pl-3 pr-7 text-sm border rounded-md bg-white appearance-none focus:outline-none focus:ring-2 focus:ring-[#1e3a8a] ${formErrors.county ? "border-red-400" : "border-gray-200"}`}
-                        >
-                          <option value="">Válasszon...</option>
-                          {HUNGARIAN_COUNTIES.map((c) => <option key={c} value={c}>{c}</option>)}
-                        </select>
-                        <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400 pointer-events-none" />
-                      </div>
+                       <label className="block text-sm font-bold text-gray-700 mb-1.5">{submissionCopy.region} *</label>
+                       <Input
+                         placeholder={submissionCopy.region}
+                         value={form.county}
+                         onChange={(e) => setForm({ ...form, county: e.target.value })}
+                         className={formErrors.county ? "border-red-400" : ""}
+                       />
                       {formErrors.county && <p className="text-red-500 text-xs mt-1">{formErrors.county}</p>}
                     </div>
                     <div>
@@ -575,24 +602,64 @@ export function MunkatKeresok() {
                     <p className="text-gray-500 text-sm mt-1">Ovo se prikazuje na oglasu</p>
                   </div>
                   <div>
-                    <label className="block text-sm font-bold text-gray-700 mb-1.5">Szakterület *</label>
+                     <label className="block text-sm font-bold text-gray-700 mb-1.5">{submissionCopy.parentCategory} *</label>
                     <div className="relative">
                       <select
-                        value={form.specialty}
-                        onChange={(e) => setForm({ ...form, specialty: e.target.value })}
-                        className={`w-full h-10 pl-3 pr-8 text-sm border rounded-md bg-white appearance-none focus:outline-none focus:ring-2 focus:ring-[#1e3a8a] ${formErrors.specialty ? "border-red-400" : "border-gray-200"}`}
+                         value={form.parentCategory}
+                         onChange={(e) => setForm({ ...form, parentCategory: e.target.value, specialty: "", subcategory: "" })}
+                         className={`w-full h-10 pl-3 pr-8 text-sm border rounded-md bg-white appearance-none focus:outline-none focus:ring-2 focus:ring-[#1e3a8a] ${formErrors.parentCategory ? "border-red-400" : "border-gray-200"}`}
                       >
-                        <option value="">Válasszon szakterületet...</option>
-                        {SPECIALTIES.map((s) => <option key={s} value={s}>{SPECIALTY_EMOJIS[s]} {s}</option>)}
+                         <option value="">Odaberite kategoriju...</option>
+                         {CATEGORY_GROUPS.map((group) => <option key={group.id} value={group.label}>{group.emoji} {group.label}</option>)}
                       </select>
                       <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
                     </div>
-                    {formErrors.specialty && <p className="text-red-500 text-xs mt-1">{formErrors.specialty}</p>}
+                     {formErrors.parentCategory && <p className="text-red-500 text-xs mt-1">{formErrors.parentCategory}</p>}
+                   </div>
+                   <div>
+                     <label className="block text-sm font-bold text-gray-700 mb-1.5">{submissionCopy.specialty} *</label>
+                     <div className="relative">
+                       <select
+                         value={form.specialty}
+                         disabled={!form.parentCategory}
+                         onChange={(e) => setForm({ ...form, specialty: e.target.value, subcategory: "" })}
+                         className={`w-full h-10 pl-3 pr-8 text-sm border rounded-md bg-white appearance-none focus:outline-none focus:ring-2 focus:ring-[#1e3a8a] disabled:opacity-50 ${formErrors.specialty ? "border-red-400" : "border-gray-200"}`}
+                       >
+                         <option value="">Odaberite specifičnu struku...</option>
+                         {CATEGORY_GROUPS.find((group) => group.label === form.parentCategory)?.items.map((item) => (
+                           <option key={item.id} value={item.label}>{item.emoji} {item.label}</option>
+                         ))}
+                       </select>
+                       <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
+                     </div>
+                     {formErrors.specialty && <p className="text-red-500 text-xs mt-1">{formErrors.specialty}</p>}
                   </div>
+                   <div>
+                     <label className="block text-sm font-bold text-gray-700 mb-1.5">{submissionCopy.subcategory}</label>
+                     {!form.parentCategory || !form.specialty ? (
+                       <p className="text-xs text-gray-500">{submissionCopy.chooseCategoryForSubcategory}</p>
+                     ) : subcategoryOptions.some((option) => option.parentCategory === form.parentCategory && option.specialty === form.specialty) ? (
+                       <select
+                         value={form.subcategory}
+                         onChange={(e) => setForm({ ...form, subcategory: e.target.value })}
+                         className="w-full h-10 px-3 text-sm border border-gray-200 rounded-md bg-white"
+                       >
+                         <option value="">—</option>
+                         {subcategoryOptions
+                           .filter((option) => option.parentCategory === form.parentCategory && option.specialty === form.specialty)
+                           .map((option) => <option key={option.name} value={option.name}>{option.name}</option>)}
+                       </select>
+                     ) : (
+                       <p className="text-xs text-gray-500">
+                         {subcategoryLoading ? "Loading published subcategories…" : subcategoryLoadError || submissionCopy.noSubcategories}
+                       </p>
+                     )}
+                   </div>
                   <div>
                     <label className="block text-sm font-bold text-gray-700 mb-1.5">
-                      Rövid leírás <span className="text-gray-400 font-normal">(min. 20 karakter)</span> *
+                       {submissionCopy.concreteDescription} <span className="text-gray-400 font-normal">(min. 30 znakova)</span> *
                     </label>
+                     <p className="text-xs text-gray-500 mb-1">{submissionCopy.descriptionHint}</p>
                     <textarea
                       rows={4}
                       placeholder="pl. 8 éve dolgozom kőművesként Pécs és környékén. Lakásfelújítások, burkolás, vakolás. Azonnali munkakezdés."
@@ -676,10 +743,10 @@ export function MunkatKeresok() {
                 )}
                 <button
                   type="submit"
-                  disabled={mutation.isPending}
+                  disabled={isSubmitting}
                   className="flex-1 sm:flex-none sm:min-w-[140px] bg-[#f97316] hover:bg-[#ea6c0a] disabled:opacity-60 text-white font-black py-2.5 px-6 rounded-xl transition-all flex items-center justify-center gap-2"
                 >
-                  {mutation.isPending ? (
+                  {isSubmitting ? (
                     <span className="flex items-center gap-2">
                       <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
                       Feltöltés...
@@ -687,7 +754,7 @@ export function MunkatKeresok() {
                   ) : step < 3 ? (
                     <>Tovább <ChevronRight className="w-4 h-4" /></>
                   ) : (
-                    <><Users className="w-4 h-4" /> Profil közzététele</>
+                    <><Users className="w-4 h-4" /> {submissionCopy.submit}</>
                   )}
                 </button>
               </div>
