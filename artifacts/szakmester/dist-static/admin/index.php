@@ -932,6 +932,7 @@ if ($tab === 'banners') {
         $slot = trim((string)($_POST['slot'] ?? ''));
         $placement = trim((string)($_POST['placement'] ?? ''));
         $imageUrl = trim((string)($_POST['imageUrl'] ?? ''));
+        $videoUrl = trim((string)($_POST['videoUrl'] ?? ''));
         $linkMode = trim((string)($_POST['linkMode'] ?? ''));
         $linkInput = trim((string)($_POST['linkInput'] ?? ''));
         $advertiserId = trim((string)($_POST['advertiserId'] ?? ''));
@@ -998,6 +999,12 @@ if ($tab === 'banners') {
                 else $uploadedVideoUrl = '/images/banners/' . bin2hex(random_bytes(16)) . '.' . $videoExtensions[$videoMime];
             }
         }
+        if ($slot === 'house' && $mediaType === 'video' && $videoUrl !== '') {
+            $videoScheme = strtolower((string)parse_url($videoUrl, PHP_URL_SCHEME));
+            $localVideo = str_starts_with($videoUrl, '/') && !str_starts_with($videoUrl, '//') && !str_contains($videoUrl, '\\') && !preg_match('/[\x00-\x1F\x7F]/', $videoUrl);
+            $remoteVideo = filter_var($videoUrl, FILTER_VALIDATE_URL) && $videoScheme === 'https' && parse_url($videoUrl, PHP_URL_HOST) && !parse_url($videoUrl, PHP_URL_USER) && !parse_url($videoUrl, PHP_URL_PASS);
+            if (!$localVideo && !$remoteVideo) $errors[] = 'A videó URL-je belső /útvonal vagy biztonságos https:// cím legyen.';
+        }
         $upload = $_FILES['bannerImage'] ?? null;
         $uploadedImageUrl = null;
         if ($upload && ($upload['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
@@ -1020,7 +1027,7 @@ if ($tab === 'banners') {
             if (!$isLocalImagePath && !$isRemoteImageUrl) $errors[] = 'A kép URL-je webhelyen belüli /útvonal vagy érvényes http:// vagy https:// URL legyen.';
         }
         if (($slot !== 'house' || $mediaType === 'image') && !$uploadedImageUrl && $imageUrl === '' && empty($ex['imageUrl'])) $errors[] = 'Töltsön fel képet vagy adjon meg kép URL-t.';
-        if ($slot === 'house' && $mediaType === 'video' && !$uploadedVideoUrl && empty($ex['videoUrl'])) $errors[] = 'Töltsön fel MP4 vagy WebM videót.';
+        if ($slot === 'house' && $mediaType === 'video' && !$uploadedVideoUrl && $videoUrl === '' && empty($ex['videoUrl'])) $errors[] = 'Töltsön fel MP4/WebM videót vagy adja meg a videó URL-jét.';
         if ($errors) {
             $bannerError(implode(' ', $errors));
         } else {
@@ -1046,7 +1053,7 @@ if ($tab === 'banners') {
             }
             if (!$msg || $msgType !== 'danger') {
                 $saveFound = $id === null;
-                $ok = $saveBannerRecords(static function (array $records) use ($id, $ex, $name, $page, $slot, $placement, $imageUrl, $uploadedImageUrl, $uploadedVideoUrl, $mediaType, $finalLink, $linkMode, $contactEmail, $startValue, $expiryValue, $advertiserId, &$saveFound): array {
+                $ok = $saveBannerRecords(static function (array $records) use ($id, $ex, $name, $page, $slot, $placement, $imageUrl, $videoUrl, $uploadedImageUrl, $uploadedVideoUrl, $mediaType, $finalLink, $linkMode, $contactEmail, $startValue, $expiryValue, $advertiserId, &$saveFound): array {
                     $item = array_merge($ex, [
                         'id' => $ex['id'] ?? ($id ?? nextId($records)),
                         'name' => $name,
@@ -1054,7 +1061,7 @@ if ($tab === 'banners') {
                         'slot' => $slot,
                         'placement' => $placement,
                         'imageUrl' => $uploadedImageUrl ?? ($imageUrl !== '' ? $imageUrl : ($ex['imageUrl'] ?? '')),
-                        'videoUrl' => $uploadedVideoUrl ?? ($ex['videoUrl'] ?? ''),
+                        'videoUrl' => $uploadedVideoUrl ?? ($videoUrl !== '' ? $videoUrl : ($ex['videoUrl'] ?? '')),
                         'mediaType' => $slot === 'house' ? $mediaType : 'image',
                         'title' => trim((string)($_POST['title'] ?? '')),
                         'body' => trim((string)($_POST['body'] ?? '')),
@@ -2599,7 +2606,7 @@ elseif ($tab === 'banners'):
       </div>
       <div class="col-md-6 banner-image-field"><label class="form-label fw-bold">Kép feltöltése (JPEG/PNG/GIF/WebP, max. 5 MB)</label><input type="file" name="bannerImage" accept="image/jpeg,image/png,image/gif,image/webp" class="form-control mb-2"><small class="text-muted">A képet a választott méret arányában készítse el; telefonon a helyhez igazítjuk.</small></div>
       <div class="col-md-6 banner-image-field"><label class="form-label fw-bold">Vagy kép URL</label><input type="text" name="imageUrl" class="form-control mb-2" placeholder="https://... vagy /images/..." value="<?= h($bannerValues['imageUrl'] ?? $editB['imageUrl'] ?? '') ?>"></div>
-      <div class="col-12" id="bannerVideoWrap"><label class="form-label fw-bold">Videó feltöltése (MP4/WebM, max. 25 MB) *</label><input type="file" name="bannerVideo" accept="video/mp4,video/webm" class="form-control mb-2"><small class="text-muted">A saját hirdetéshez töltsön fel videót. Nagyobb fájl esetén a szerver feltöltési korlátja is számít; új videóval a régit lecserélheti.</small><?php if (!empty($editB['videoUrl'])): ?><div class="small">Jelenlegi videó: <a href="<?= h($editB['videoUrl']) ?>" target="_blank" rel="noopener noreferrer">megtekintés</a></div><?php endif; ?></div>
+      <div class="col-12" id="bannerVideoWrap"><label class="form-label fw-bold">Videó feltöltése (MP4/WebM, max. 25 MB)</label><input type="file" name="bannerVideo" accept="video/mp4,video/webm" class="form-control mb-2"><small class="text-muted">Nagyobb fájlnál a szerver feltöltési korlátja is számít; új videóval a régit lecserélheti.</small><label class="form-label fw-bold mt-2">Vagy videó URL (HTTPS / belső útvonal)</label><input type="text" name="videoUrl" class="form-control mb-2" placeholder="https://.../video.mp4 vagy /images/banners/video.mp4" value="<?= h($bannerValues['videoUrl'] ?? $editB['videoUrl'] ?? '') ?>"></div>
       <div class="col-md-6"><label class="form-label fw-bold">Cím</label><input type="text" name="title" class="form-control mb-2" placeholder="Példa: Kedvezményes tetőfelújítás" value="<?= h($bannerValues['title'] ?? $editB['title'] ?? '') ?>"><small class="text-muted">Ez a reklámkártyán látható főcím.</small></div>
       <div class="col-md-6"><label class="form-label fw-bold">Alternatív szöveg</label><input type="text" name="altText" class="form-control mb-2" placeholder="Példa: Tetőfedő munka közben" value="<?= h($bannerValues['altText'] ?? $editB['altText'] ?? '') ?>"><small class="text-muted">A képet írja le, nem a hirdetés címét.</small></div>
       <div class="col-12"><label class="form-label fw-bold">Szöveg (egyszerű szöveg + **félkövér**, _dőlt_, - lista, [link](https://...))</label>

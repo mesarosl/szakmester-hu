@@ -227,7 +227,7 @@ function BalkanPanel() {
 }
 
 /* ─── Main Footer ─────────────────────────────────────────────────────── */
-export function Footer() {
+export function Footer({ paused = false }: { paused?: boolean }) {
   const siteConfig = useSiteConfig();
   return (
     <>
@@ -263,7 +263,9 @@ export function Footer() {
                 </span>
               </Link>
               <p className="text-gray-400 text-sm leading-relaxed">
-                Magyarország legmegbízhatóbb szakember keresője. Találja meg a megfelelő mestert, vagy jelentkezzen kivitelezőnek!
+                {paused
+                  ? "A szakmakategóriák és tájékoztató oldalak elérhetők. A nyilvános hirdetések és regisztrációk átmenetileg szünetelnek."
+                  : "Magyarország legmegbízhatóbb szakember keresője. Találja meg a megfelelő mestert, vagy jelentkezzen kivitelezőnek!"}
               </p>
               <div className="flex gap-4 text-gray-400">
                 <a href="#" className="hover:text-[#f97316] transition-colors"><SiFacebook className="w-5 h-5" /></a>

@@ -15,7 +15,7 @@ export function HomePromotions() {
     && Date.parse(banner.startsAt) <= now && Date.parse(banner.expiresAt) > now);
 
   return (
-    <section className="bg-white px-4 py-12 md:py-16" aria-labelledby="home-promotions-title">
+    <section className="px-4 py-12 md:py-16" aria-labelledby="home-promotions-title">
       <div className="mx-auto max-w-6xl">
         <div className="mb-8">
           <p className="text-xs font-black uppercase tracking-[0.2em] text-[#ea580c]">A Szakmester.hu ajánlatai</p>
@@ -30,13 +30,13 @@ export function HomePromotions() {
             const href = safeBannerHref(promotion.linkUrl);
             if (!media) return null;
             return (
-              <article key={promotion.id} className="overflow-hidden rounded-3xl border border-slate-200 bg-slate-50 shadow-sm" aria-label={promotion.title}>
-                <div className="aspect-video w-full bg-[#0f1f4a]">
+              <article key={promotion.id} className="min-w-0" aria-label={promotion.title}>
+                <div className="aspect-video w-full">
                   {promotion.mediaType === "video"
                     ? <video src={media} controls playsInline preload="metadata" className="h-full w-full object-contain" aria-label={promotion.title} />
                     : <img src={media} alt={promotion.altText || promotion.title} loading="lazy" className="h-full w-full object-cover" />}
                 </div>
-                <div className="p-6 md:p-8">
+                <div className="py-5">
                   <h3 className="text-2xl font-black text-[#0f1f4a]">{promotion.title}</h3>
                   <p className="mt-3 whitespace-pre-line leading-relaxed text-slate-700">{promotion.body}</p>
                   <p className="mt-6 border-t border-slate-200 pt-4 text-sm font-semibold text-slate-600">

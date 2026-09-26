@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { useSeo } from "@/hooks/useSeo";
 import { useSiteConfig } from "@/hooks/useSiteConfig";
 import { InfoStrip } from "@/components/layout/InfoStrip";
+import { Footer } from "@/components/layout/Footer";
 import { BannerSlot, BannerOutsideListings, MiddleBannerFallback } from "@/components/ads/BannerSlot";
 
 export function PausedSiteLayout({ children }: { children: ReactNode }) {
@@ -33,16 +34,7 @@ export function PausedSiteLayout({ children }: { children: ReactNode }) {
       <BannerOutsideListings slot="top" />
       <MiddleBannerFallback />
       <BannerSlot slot="bottom" />
-      <footer className="bg-[#0f1f4a] px-5 py-7 text-center text-sm text-blue-100">
-        <nav aria-label="Jogi információk" className="mb-4 flex flex-wrap justify-center gap-x-5 gap-y-2">
-          <Link href="/aszf" className="hover:text-white">ÁSZF</Link>
-          <Link href="/adatvedelem" className="hover:text-white">Adatvédelem</Link>
-          <Link href="/cookie-kezeles" className="hover:text-white">Cookie-kezelés</Link>
-          <Link href="/impresszum" className="hover:text-white">Impresszum</Link>
-          <Link href="/szabalyzat" className="hover:text-white">Szabályzat</Link>
-        </nav>
-        Szakmester.hu · A nyilvános hirdetések és regisztrációk átmenetileg szünetelnek.
-      </footer>
+      <Footer paused />
       <BannerSlot slot="floating" />
     </div>
   );
