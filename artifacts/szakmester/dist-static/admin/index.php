@@ -498,6 +498,7 @@ $tabPerms = [
     'masters'      => 'masters',
     'workers'      => 'workers',
     'jobs'         => 'jobs',
+    'master-ads'   => 'jobs',
     'pending'      => 'masters',
     'articles'     => 'articles',
     'banners'      => 'banners',
@@ -513,6 +514,31 @@ if (isset($tabPerms[$tab])) {
     $req = $tabPerms[$tab];
     if ($req === 'admin_only' && !isAdmin()) { $tab = 'dashboard'; }
     elseif ($req !== 'admin_only' && !canDo($req)) { $tab = 'dashboard'; }
+}
+
+if ($tab === 'master-ads' && canDo('jobs')) {
+    require_once __DIR__ . '/master-ads-panel.php';
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $expectedCsrf = hash_hmac('sha256', 'szakmester-master-ads', (string)($_COOKIE[AUTH_COOKIE] ?? ''));
+        if (!hash_equals($expectedCsrf, (string)($_POST['csrf_token'] ?? ''))) {
+            $msg = 'Érvénytelen űrlap. Frissítse az oldalt, majd próbálja újra.';
+            $msgType = 'danger';
+        } else {
+            $masterAdsAction = is_string($_POST['master_ads_action'] ?? null) ? $_POST['master_ads_action'] : '';
+            $masterAdsId = filter_var($_POST['master_ads_id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+            if (!$masterAdsId || !in_array($masterAdsAction, ['approve', 'reject', 'delete'], true)) {
+                $msg = 'Érvénytelen mesterhirdetés-művelet.';
+                $msgType = 'danger';
+            } else {
+                try {
+                    $msg = masterAdsPanelMutate($masterAdsAction, (int)$masterAdsId);
+                } catch (Throwable $error) {
+                    $msg = $error->getMessage();
+                    $msgType = 'danger';
+                }
+            }
+        }
+    }
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -2195,8 +2221,9 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
     <?php endif; ?>
     <?php if (canDo('jobs')): ?>
     <a href="?tab=jobs" class="<?= $tab==='jobs'?'active':'' ?>">📋 Hirdetések
-      <?php $p = count($pendingJobs); if($p>0): ?><span class="badge-cnt" style="background:#f97316"><?= $p ?></span><?php endif; ?>
+      <?php $p = isset($pendingJobs) ? count($pendingJobs) : 0; if($p>0): ?><span class="badge-cnt" style="background:#f97316"><?= $p ?></span><?php endif; ?>
     </a>
+    <a href="?tab=master-ads" class="<?= $tab==='master-ads'?'active':'' ?>">🛠️ Mesterhirdetések</a>
     <?php endif; ?>
     <?php if (canDo('masters')): ?>
     <a href="?tab=pending" class="<?= $tab==='pending'?'active':'' ?>">🔔 Regisztrációk
@@ -2998,6 +3025,17 @@ elseif ($tab === 'jobs'):
 </div>
 
 <?php endif; ?>
+
+<?php
+// ══════════════════════════════════════════════════════════════════════════════
+// MESTER SAJÁT HIRDETÉSEI — külön moderációs sor
+// ══════════════════════════════════════════════════════════════════════════════
+elseif ($tab === 'master-ads' && canDo('jobs')):
+  $masterAdsCsrf = hash_hmac('sha256', 'szakmester-master-ads', (string)($_COOKIE[AUTH_COOKIE] ?? ''));
+?>
+<?php try { renderMasterAdsPanel($masterAdsCsrf); } catch (Throwable $error) { ?>
+  <div class="alert alert-danger"><?= h($error->getMessage()) ?></div>
+<?php } ?>
 
 <?php
 // ══════════════════════════════════════════════════════════════════════════════

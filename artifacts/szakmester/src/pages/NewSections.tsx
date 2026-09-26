@@ -1,6 +1,7 @@
 import { Link } from "wouter";
 import { ArrowRight, Megaphone, ShoppingBag } from "lucide-react";
 import { useSeo } from "@/hooks/useSeo";
+export { MesterekHirdetesei } from "./MasterAds";
 
 function SectionIntro({
   title,
@@ -54,24 +55,6 @@ function SectionIntro({
         </div>
       </section>
     </main>
-  );
-}
-
-export function MesterekHirdetesei() {
-  return (
-    <SectionIntro
-      title="Mesterek hirdetései"
-      description="Itt a szakmesterek saját hirdetései kapnak majd helyet. Ez nem a Munkabörze: ott a megrendelők keresnek mestert egy feladathoz."
-      Icon={Megaphone}
-      unavailable="Hirdetésfeladás és jelentkezés ezen a részen jelenleg nem érhető el."
-      points={[
-        "Munkatárs vagy szállás keresése a csapat számára.",
-        "Rendezvénnyel kapcsolatos megkeresések.",
-        "Használt eszköz eladása vagy elajándékozása.",
-        "A megjelenő hirdetéseket előbb az admin hagyja jóvá.",
-      ]}
-      related={{ href: "/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok", label: "A Munkabörze megtekintése" }}
-    />
   );
 }
 
