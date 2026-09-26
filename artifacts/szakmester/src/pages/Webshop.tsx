@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "wouter";
 import { ArrowUpRight, Boxes, CarFront, ChevronDown, ChevronRight, House, ShieldCheck, Sparkles } from "lucide-react";
 import { useSeo } from "@/hooks/useSeo";
+import { ProductAdPreview } from "./ProductAdCard";
 import "./Webshop.css";
 
 const PRODUCT_GROUPS = [
@@ -171,6 +172,25 @@ export function Webshop() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="ws-wrap ws-ad-section" aria-labelledby="ws-ad-title">
+        <div className="ws-ad-heading">
+          <div>
+            <span className="ws-section-mark">02 / A hirdetések megjelenése</span>
+            <h2 id="ws-ad-title">Nem sablon.<br /><em>Karakter.</em></h2>
+          </div>
+          <p>A későbbi termékhirdetések önálló, jól olvasható felületet kapnak: helyet a képnek, a lényegnek és a hirdető cégnek.</p>
+        </div>
+        <div className="ws-ad-note" role="note">
+          <ShieldCheck size={18} strokeWidth={1.8} aria-hidden="true" />
+          <span><strong>Vizuális elrendezési előnézet.</strong> Az alábbi minta nem termék, nem ajánlat, és nem vásárolható meg. Jelenleg nincs közzétett cég vagy termék.</span>
+        </div>
+        <ProductAdPreview />
+        <div className="ws-ad-legend">
+          <span><strong>Elrendezési terv, nem élő hirdetés.</strong> A grafika kizárólag a megjelenést szemlélteti.</span>
+          <span>Valódi termékhirdetés csak jóváhagyott adatokkal jelenhet meg.</span>
         </div>
       </section>
 
