@@ -1,14 +1,14 @@
 import { ExternalLink, Globe2 } from "lucide-react";
 
 const sisterSites = [
-  { flag: "🇭🇺", name: "szakmester.hu", country: "Magyarország", current: true },
-  { flag: "🇦🇹🇩🇪", name: "fachmeister.eu", country: "Ausztria · Németország", url: "https://www.fachmeister.eu" },
-  { flag: "🇭🇷", name: "mojmajstor.eu/hr", country: "Horvátország", url: "https://www.mojmajstor.eu/hr" },
-  { flag: "🇷🇸", name: "mojmajstor.eu/rs", country: "Szerbia", url: "https://www.mojmajstor.eu/rs" },
-  { flag: "🇸🇮", name: "mojmajstor.eu/si", country: "Szlovénia", url: "https://www.mojmajstor.eu/si" },
-  { flag: "🇧🇦", name: "mojmajstor.eu/ba", country: "Bosznia-Hercegovina", url: "https://www.mojmajstor.eu/ba" },
-  { flag: "🇲🇪", name: "mojmajstor.eu/me", country: "Montenegró", url: "https://www.mojmajstor.eu/me" },
-  { flag: "🇲🇰", name: "mojmajstor.eu/mk", country: "Észak-Macedónia", url: "https://www.mojmajstor.eu/mk" },
+  { flags: ["hu"], name: "szakmester.hu", country: "Magyarország", current: true },
+  { flags: ["at", "de"], name: "fachmeister.eu", country: "Ausztria · Németország", url: "https://www.fachmeister.eu" },
+  { flags: ["hr"], name: "mojmajstor.eu/hr", country: "Horvátország", url: "https://www.mojmajstor.eu/hr" },
+  { flags: ["rs"], name: "mojmajstor.eu/rs", country: "Szerbia", url: "https://www.mojmajstor.eu/rs" },
+  { flags: ["si"], name: "mojmajstor.eu/si", country: "Szlovénia", url: "https://www.mojmajstor.eu/si" },
+  { flags: ["ba"], name: "mojmajstor.eu/ba", country: "Bosznia-Hercegovina", url: "https://www.mojmajstor.eu/ba" },
+  { flags: ["me"], name: "mojmajstor.eu/me", country: "Montenegró", url: "https://www.mojmajstor.eu/me" },
+  { flags: ["mk"], name: "mojmajstor.eu/mk", country: "Észak-Macedónia", url: "https://www.mojmajstor.eu/mk" },
 ];
 
 export function SisterPlatforms() {
@@ -28,7 +28,12 @@ export function SisterPlatforms() {
           {sisterSites.map((site) => {
             const content = (
               <>
-                <span className="text-2xl leading-none" aria-hidden="true">{site.flag}</span>
+                <span className="flex h-6 items-center justify-center gap-1" aria-hidden="true">
+                  {site.flags.map(code => (
+                    <img key={code} src={`${import.meta.env.BASE_URL}flags/${code}.svg`} alt="" width="32" height="24" loading="lazy"
+                      className="h-6 w-8 rounded-sm border border-slate-200 object-cover shadow-sm" />
+                  ))}
+                </span>
                 <span className="text-center text-[11px] font-black leading-tight text-[#0f1f4a] [overflow-wrap:anywhere]">{site.name}</span>
                 <span className="text-center text-[10px] leading-tight text-slate-500">{site.country}</span>
                 {site.current

@@ -223,34 +223,6 @@ export function installStaticFetchInterceptor(): void {
       : input instanceof URL ? input.href
       : (input as Request).url;
 
-    // ── Country vote mock (dev only) ─────────────────────────────────────────
-    if (url.includes("/php/country-vote.php")) {
-      const VALID = ["it","ro","al","gr","nl","be","no","sk"];
-      const STORE_KEY = "szakmester_country_votes";
-      const stored = (): Record<string,number> => {
-        try { return JSON.parse(localStorage.getItem(STORE_KEY) ?? "{}") as Record<string,number>; } catch { return {}; }
-      };
-      const method = (init?.method ?? "GET").toUpperCase();
-      if (method === "GET") {
-        const counts: Record<string,number> = {};
-        const s = stored();
-        VALID.forEach(c => { counts[c] = s[c] ?? 0; });
-        return _json({ counts });
-      }
-      if (method === "POST") {
-        let body: { country?: string } = {};
-        try { body = JSON.parse(init?.body as string ?? "{}") as { country?: string }; } catch { /**/ }
-        const code = (body.country ?? "").toLowerCase();
-        if (!VALID.includes(code)) return _json({ error: "Invalid" }, 400);
-        const alreadyKey = "szakmester_voted_" + code;
-        if (localStorage.getItem(alreadyKey)) return _json({ success: false, alreadyVoted: true, count: stored()[code] ?? 0 });
-        const s = stored(); s[code] = (s[code] ?? 0) + 1;
-        localStorage.setItem(STORE_KEY, JSON.stringify(s));
-        localStorage.setItem(alreadyKey, "1");
-        return _json({ success: true, alreadyVoted: false, count: s[code] });
-      }
-    }
-
     // Csak szakmester API kérések — admin kérések átmennek a valódi szerverre
     if (!url.startsWith("/api/szakmester") || url.includes("/admin")) {
       return _originalFetch(input, init);

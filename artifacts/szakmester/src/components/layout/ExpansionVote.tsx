@@ -22,26 +22,29 @@ export function ExpansionVote() {
   const [voteError, setVoteError] = useState("");
 
   useEffect(() => {
-    const previous: Record<string, boolean> = {};
-    COUNTRIES.forEach(({ code }) => {
-      if (localStorage.getItem("szakmester_voted_" + code)) previous[code] = true;
-    });
-    setVoted(previous);
-
     const controller = new AbortController();
-    fetch(`${BASE_URL}/php/country-vote.php`, { signal: controller.signal })
-      .then(async response => {
+    const loadVotes = async () => {
+      try {
+        const response = await fetch(`${BASE_URL}/php/country-vote.php`, { signal: controller.signal, cache: "no-store" });
         if (!response.ok) throw new Error("Szavazatok nem érhetők el");
-        return response.json() as Promise<{ counts: Record<string, number> }>;
-      })
-      .then(data => {
+        const data = await response.json() as { counts: Record<string, number>; voted: Record<string, boolean> };
+        if (!data.counts || !data.voted) throw new Error("Hiányos szavazási adat");
         setCounts(data.counts);
+        setVoted(data.voted);
         setStatus("ready");
-      })
-      .catch(error => {
-        if (error.name !== "AbortError") setStatus("error");
-      });
-    return () => controller.abort();
+      } catch (error) {
+        if (!(error instanceof DOMException && error.name === "AbortError")) setStatus("error");
+      }
+    };
+    void loadVotes();
+    const refresh = () => { if (document.visibilityState === "visible") void loadVotes(); };
+    window.addEventListener("focus", refresh);
+    const timer = window.setInterval(refresh, 60_000);
+    return () => {
+      controller.abort();
+      window.removeEventListener("focus", refresh);
+      window.clearInterval(timer);
+    };
   }, []);
 
   async function handleVote(code: string) {
@@ -57,11 +60,9 @@ export function ExpansionVote() {
       if (!response.ok) throw new Error("Szavazás sikertelen");
       const result = (await response.json()) as { success?: boolean; count?: number; alreadyVoted?: boolean };
       if (!result.success && !result.alreadyVoted) throw new Error("Szavazás sikertelen");
+      if (typeof result.count !== "number") throw new Error("Hiányzó szavazatszám");
       setVoted(current => ({ ...current, [code]: true }));
-      try { localStorage.setItem("szakmester_voted_" + code, "1"); } catch { /* server records the vote */ }
-      if (result.success) {
-        setCounts(current => ({ ...current, [code]: result.count ?? (current[code] ?? 0) + 1 }));
-      }
+      setCounts(current => ({ ...current, [code]: result.count as number }));
     } catch {
       setVoteError("A szavazatot most nem sikerült elküldeni. Próbáld újra később.");
     } finally {

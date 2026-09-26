@@ -86,6 +86,11 @@ export default defineConfig({
         changeOrigin: true,
         rewrite: (url) => url.slice(previewPrefix.length),
       },
+      [`${previewPrefix}/php/country-vote.php`]: {
+        target: "https://www.szakmester.hu",
+        changeOrigin: true,
+        rewrite: (url) => url.slice(previewPrefix.length),
+      },
     },
     fs: {
       strict: true,
