@@ -19,3 +19,4 @@
 - [Asset card metadata validation](asset-card-metadata.md) — asset presentation checks all older metadata; valid TOML alone may still fail schema validation.
 - [Mesterhirdetőtábla iránya](master-ads-direction.md) — a papírlapos, négy témás vizuális tábla tetszik a tulajdonosnak; a szöveg az érdeklődők jelentkezésére és a Maximalista-jogosultságra fókuszáljon.
 - [Mesterhirdetések csomagjogosultsága](master-ads-entitlement.md) — a hirdetés közzététele tárolt mesterfiók-csomagszinttől függjön, ne hirdetésenkénti kézi igazolástól.
+- [Loopia adminjelszó forgatása](loopia-admin-rotation.md) — korábbi admin PHP-verzió visszatöltése újra érvényessé teheti a régi, nyilvánossá vált jelszót; éles visszaállításnál külön ellenőrzés kell.
