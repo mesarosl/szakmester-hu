@@ -106,7 +106,31 @@ function renderMasterAdsPanel(string $csrf): void
 <div class="topbar">
   <h5 class="mb-0 fw-black" style="color:var(--navy)">🛠️ Mesterhirdetések moderálása</h5>
 </div>
-<div class="alert alert-info">Ezeket a hirdetéseket mesterek saját tulajdonú csapat-, szállás-, esemény- vagy eszközhirdetésként küldték be. Jóváhagyás előtt semmilyen mező nem nyilvános.</div>
+<div class="alert alert-info">Hirdetést kizárólag igazolt Maximalista csomaggal rendelkező mesterek adhatnak fel; a nyilvános beküldés addig szünetel, amíg a jogosultság ellenőrzése nem készül el. A meglévő rekordok moderálása továbbra is elérhető. Jóváhagyás előtt semmilyen mező nem nyilvános.</div>
+<article class="form-card mb-4" aria-label="Próbahirdetés adminisztrátori előnézete">
+  <div class="d-flex justify-content-between align-items-start gap-2 flex-wrap mb-3">
+    <div><span class="badge bg-info text-dark">PRÓBA – nem valódi hirdetés</span> <span class="badge bg-secondary">Csapatot keres / kínál</span></div>
+    <span class="text-muted small">Nem szerepel az adatbázisban, nem hagyható jóvá</span>
+  </div>
+  <div class="d-flex flex-wrap gap-3 align-items-center mb-3">
+    <div style="background:#0f1f4a;color:#fff;padding:8px 12px;border-radius:4px;font-weight:900"><span style="color:#f97316">SZAK</span>MESTER<span style="font-size:10px">.HU</span></div>
+    <strong>Szakmester.hu · Hirdetői logó</strong>
+  </div>
+  <img src="/images/master-ads-community.jpg" alt="Szakemberek közösen terveznek egy műhelyben – próbahirdetés képe" style="width:100%;max-width:540px;max-height:260px;object-fit:cover;border-radius:5px;margin-bottom:16px">
+  <h5 class="fw-bold">Csatlakozzon a Szakmester.hu közösségéhez!</h5>
+  <p class="mb-3" style="white-space:pre-wrap">Szeretné, hogy többen megismerjék a munkáját, és új szakmai kapcsolatokat építene? A Szakmester.hu közösségében a mesterek bemutathatják szakértelmüket és egymásra találhatnak a következő feladathoz.
+
+Ez a hirdetés kizárólag a megjelenést szemlélteti; jelenleg nem fogadunk jelentkezést ezen a kártyán.</p>
+  <div class="row small g-2">
+    <div class="col-md-6"><strong>Hirdető:</strong> Szakmester.hu</div>
+    <div class="col-md-6"><strong>Helyszín:</strong> Országos / online</div>
+    <div class="col-md-6"><strong>Feladva (minta):</strong> <?= h(date('Y. m. d.')) ?></div>
+    <div class="col-md-6"><strong>Lejárat (minta):</strong> <?= h(date('Y. m. d.', strtotime('+30 days'))) ?></div>
+    <div class="col-md-6"><strong>E-mail:</strong> info@szakmester.hu</div>
+    <div class="col-md-6"><strong>Telefon:</strong> +36 30 654 7123</div>
+    <div class="col-md-6"><strong>Állapot:</strong> Csak előnézet, nem nyilvános rekord</div>
+  </div>
+</article>
 <div class="d-flex gap-2 mb-3 flex-wrap">
   <a href="?tab=master-ads&filter=pending" class="btn btn-sm <?= $filter === 'pending' ? 'btn-warning fw-bold' : 'btn-outline-secondary' ?>">⏳ Várakozik (<?= $counts['pending'] ?>)</a>
   <a href="?tab=master-ads&filter=approved" class="btn btn-sm <?= $filter === 'approved' ? 'btn-success fw-bold' : 'btn-outline-secondary' ?>">✅ Jóváhagyott (<?= $counts['approved'] ?>)</a>
@@ -126,12 +150,19 @@ function renderMasterAdsPanel(string $csrf): void
       <?php if ($ad['status'] === 'approved'): ?><span class="text-success fw-bold">Nyilvánosan látható</span><?php else: ?><span class="text-muted">Nem nyilvános</span><?php endif; ?>
     </div>
     <h5 class="fw-bold"><?= h($ad['title'] ?? '') ?></h5>
+    <?php if (!empty($ad['logoUrl']) && preg_match('~^/images/[a-zA-Z0-9/_-]+\.(?:png|jpe?g|webp)$~', $ad['logoUrl'])): ?>
+      <img src="<?= h($ad['logoUrl']) ?>" alt="<?= h($ad['name']) ?> logója" style="max-width:130px;max-height:70px;object-fit:contain;margin-bottom:12px">
+    <?php endif; ?>
+    <?php if (!empty($ad['imageUrl']) && preg_match('~^/images/[a-zA-Z0-9/_-]+\.(?:png|jpe?g|webp)$~', $ad['imageUrl'])): ?>
+      <img src="<?= h($ad['imageUrl']) ?>" alt="Hirdetés képe" style="width:100%;max-width:540px;max-height:260px;object-fit:cover;border-radius:5px;margin-bottom:16px">
+    <?php endif; ?>
     <p class="mb-3" style="white-space:pre-wrap"><?= h($ad['description'] ?? '') ?></p>
     <div class="row small g-2 mb-3">
       <div class="col-md-6"><strong>Név:</strong> <?= h($ad['name'] ?? '') ?></div>
       <div class="col-md-6"><strong>Város:</strong> <?= h($ad['city'] ?? '') ?></div>
       <div class="col-md-6"><strong>Email:</strong> <a href="mailto:<?= h($ad['email'] ?? '') ?>"><?= h($ad['email'] ?? '') ?></a></div>
       <div class="col-md-6"><strong>Telefon:</strong> <?= h($ad['phone'] ?? '') ?></div>
+      <div class="col-md-6"><strong>Lejárat:</strong> <?= h($ad['expiresAt'] ?? 'Nincs megadva') ?></div>
       <div class="col-md-6"><strong>Tulajdonjog megerősítve:</strong> <?= !empty($ad['ownerConfirmed']) ? 'Igen' : 'Nem' ?></div>
       <div class="col-md-6"><strong>Nyilvános kapcsolatfelvételi hozzájárulás:</strong> <?= !empty($ad['consent']) ? 'Igen' : 'Nem' ?></div>
     </div>

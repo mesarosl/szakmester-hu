@@ -28,6 +28,18 @@ function masterAdsIsList(array $value): bool
     return true;
 }
 
+function masterAdsLocalImage($value): bool
+{
+    return is_string($value) && preg_match('~^/images/[a-zA-Z0-9/_-]+\.(?:png|jpe?g|webp)$~', $value) === 1;
+}
+
+function masterAdsValidDate($value): bool
+{
+    if (!is_string($value) || !preg_match('/^\d{4}-\d{2}-\d{2}$/', $value)) return false;
+    [$year, $month, $day] = array_map('intval', explode('-', $value));
+    return checkdate($month, $day, $year);
+}
+
 function masterAdsReadRecords()
 {
     if (!file_exists(MASTER_ADS_FILE)) return [];
@@ -46,7 +58,10 @@ function masterAdsReadRecords()
             || !is_string($record['name']) || !is_string($record['city']) || !is_string($record['email'])
             || !is_string($record['phone']) || !is_string($record['createdAt'])
             || !in_array($record['type'], ['team', 'accommodation', 'events', 'tools'], true)
-            || ($record['consent'] ?? false) !== true || ($record['ownerConfirmed'] ?? false) !== true) {
+             || ($record['consent'] ?? false) !== true || ($record['ownerConfirmed'] ?? false) !== true
+             || (array_key_exists('expiresAt', $record) && !masterAdsValidDate($record['expiresAt']))
+             || (array_key_exists('logoUrl', $record) && !masterAdsLocalImage($record['logoUrl']))
+             || (array_key_exists('imageUrl', $record) && !masterAdsLocalImage($record['imageUrl']))) {
             throw new RuntimeException('A hirdetések adatfájlja hibás rekordot tartalmaz; az adatok védelmében a művelet leállt.');
         }
     }
@@ -129,6 +144,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET') {
             $public = [];
             foreach (masterAdsReadRecords() as $record) {
                 if (($record['status'] ?? '') !== 'approved') continue;
+                if (isset($record['expiresAt']) && $record['expiresAt'] < gmdate('Y-m-d')) continue;
                 foreach (['type', 'title', 'description', 'name', 'city', 'email', 'phone', 'createdAt'] as $field) {
                     if (!isset($record[$field]) || !is_string($record[$field])) {
                         throw new RuntimeException('A jóváhagyott hirdetés hiányos adatot tartalmaz; a nyilvános lista nem érhető el.');
@@ -144,6 +160,9 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET') {
                     'email' => $record['email'],
                     'phone' => $record['phone'],
                     'createdAt' => $record['createdAt'],
+                    'expiresAt' => $record['expiresAt'] ?? null,
+                    'logoUrl' => $record['logoUrl'] ?? null,
+                    'imageUrl' => $record['imageUrl'] ?? null,
                 ];
             }
             return array_reverse($public);
@@ -153,6 +172,11 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET') {
         error_log('master-ads GET: ' . $error->getMessage());
         masterAdsRespond(503, ['error' => 'A hirdetések jelenleg nem érhetők el.']);
     }
+}
+
+// No anonymous submissions: future publishing must verify an active Maximalista master server-side.
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
+    masterAdsRespond(403, ['error' => 'Hirdetést csak igazolt Maximalista csomaggal rendelkező mesterek adhatnak fel. A beküldés jelenleg nem elérhető.']);
 }
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {

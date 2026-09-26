@@ -17,3 +17,4 @@
 - [Shared expansion poll counts](cross-market-vote-counts.md) — static fetch mocks can hide real PHP vote endpoints; only server-backed tallies aggregate visitors.
 - [Loopia upload baseline](loopia-upload-baseline.md) — Replit checkpoints can move HEAD during a live upload; verify remote against the last reviewed pre-change version.
 - [Asset card metadata validation](asset-card-metadata.md) — asset presentation checks all older metadata; valid TOML alone may still fail schema validation.
+- [Mesterhirdetőtábla iránya](master-ads-direction.md) — a papírlapos, négy témás vizuális tábla tetszik a tulajdonosnak; a szöveg az érdeklődők jelentkezésére és a Maximalista-jogosultságra fókuszáljon.
