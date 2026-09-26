@@ -35,7 +35,7 @@ A regisztráló négy lehetőség közül választana: három állandó főcsoma
 
 - Minden korábban felsorolt funkció, több telephellyel; elhangzott határ: **legfeljebb 12 telephely egy országban**.
 - Minden közösségimédia-platform; hosszabb cégleírás.
-- **Saját hirdetések a mester profilján:** a Maximalista csomagban **legfeljebb 5 hirdetés lehet egyszerre aktív**. A mester megadja a hirdetést, az admin dönt a megjelenéséről: **jóváhagyja vagy elutasítja**. A keresés kezdő- és záródátumát meg kell adni; legfeljebb **21 nappal hosszabbítható meg**, később újra fel kell adni a hirdetést. A „Mesterek hirdetései” fülhöz és a profilhoz való pontos kapcsolódás még tisztázandó.
+- **Saját hirdetések a mester profilján:** a Maximalista csomagban **legfeljebb 5 hirdetés lehet egyszerre aktív**. A mester megadja a hirdetést, az admin dönt a megjelenéséről: **jóváhagyja vagy elutasítja**. A keresés kezdő- és záródátumát meg kell adni; **legfeljebb kétszer**, alkalmanként **legfeljebb 21 nappal** hosszabbítható meg. Ha később is szükség van rá, újra fel kell adni a hirdetést. A „Mesterek hirdetései” fülhöz és a profilhoz való pontos kapcsolódás még tisztázandó.
 - **Saját webshop az oldalon belül, legfeljebb 55 termékkel**: **előbb egyeztetendő**, nem végleges csomagelem.
 
 ## Két tervezett fül az oldalon – új egyeztetési jegyzet
@@ -53,7 +53,7 @@ A regisztráló négy lehetőség közül választana: három állandó főcsoma
 - A munkást kereső mester hirdetésére a **regisztrált munkakereső** elküldhetné a profilját és a valódi nevét, ha az nem szerepel a profilban; alternatívaként **beszélgetést kérhetne**. A jelentkezés és az adatok megosztásának részletei még egyeztetendők.
 - Ez a fül **nem azonos a munkabörzével**, és **nem azonos a külön webshop termékkatalógusával**: itt a mester alkalmi igényei, szolgáltatáskeresései és apróhirdetései szerepelnének. A hirdetéstípusok pontos felosztása és jogosultságai még nincsenek jóváhagyva.
 - A Maximalista csomagban a mester legfeljebb **5 egyszerre aktív saját hirdetést** adhatna meg a profilján, de azok **csak adminjóváhagyás után** jelennének meg. Az admin el is utasíthatja a megjelenést.
-- A kereséshez **kezdő- és záródátumot kell megadni**. A keresés időtartama **legfeljebb 21 nappal hosszabbítható meg**; ha később is szükség van rá, **újra fel kell adni a hirdetést**. Az eredeti időtartam felső határa és a hosszabbítás alkalmainak száma még nincs rögzítve.
+- A kereséshez **kezdő- és záródátumot kell megadni**. A keresés **legfeljebb kétszer hosszabbítható meg**, egy-egy hosszabbítás **legfeljebb 21 napos** lehet. Ha ezután is szükség van rá, **újra fel kell adni a hirdetést**. Az eredeti időtartam felső határa még nincs rögzítve.
 
 ### Webshop-elképzelés
 
@@ -81,7 +81,7 @@ Első változatként érdemes lehet a termékeket minden látogatónak megmutatn
 - A saját hirdetések és az 55 termékes webshop pontos tartalma, működése, moderálása és díjazása külön megbeszélendő.
 - A „Mesterek hirdetései” fül egyes hirdetéstípusainál ki és milyen módon válaszolhat? Kell-e külön szabály a munkatárskeresésre, a szállás-/rendezvényszervezésre és a használt eszközök eladására/ajándékozására?
 - A jóváhagyott mesterhirdetés a profilon, a külön fülön vagy mindkét helyen jelenik meg? Az időkorlát és a hosszabbítás az eladási/ajándékozási hirdetésekre is vonatkozik, vagy csak a keresésekre?
-- Milyen hosszú lehet eredetileg egy keresés, hányszor kérhető a legfeljebb 21 napos hosszabbítás, és az újbóli feladás ismét adminjóváhagyást igényel-e?
+- Milyen hosszú lehet eredetileg egy keresés, és az újbóli feladás ismét adminjóváhagyást igényel-e?
 - A termékeknél mit jelent pontosan a „nem megfelelő ár”, és milyen visszajelzést kap az eladó az elutasítás okáról, hogy javíthassa a hirdetést?
 - A regisztrált munkakereső valódi neve mikor és milyen hozzájárulással jut el a mesterhez, ha a nyilvános profiljában nem szerepel?
 - A termékek megtekintéséhez is szükséges regisztráció, vagy csak rendeléshez? Melyik csomagban hány termék jelenhet meg?
