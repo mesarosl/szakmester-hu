@@ -104,7 +104,8 @@ function renderMasterAdsPanel(string $csrf): void
     $statusLabels = ['pending' => '⏳ Moderálásra vár', 'approved' => '✅ Jóváhagyva – nyilvános', 'rejected' => '❌ Elutasítva – nem nyilvános'];
 ?>
 <div class="topbar">
-  <h5 class="mb-0 fw-black" style="color:var(--navy)">🛠️ Mesterhirdetések moderálása</h5>
+  <h5 class="mb-0 fw-black" style="color:var(--navy)">📌 Mesterek hirdetései</h5>
+  <a href="/mesterek-hirdetesei" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-secondary">Nyilvános hirdetőtábla ↗</a>
 </div>
 <div class="alert alert-info">Hirdetést kizárólag igazolt Maximalista csomaggal rendelkező mesterek adhatnak fel; a nyilvános beküldés addig szünetel, amíg a jogosultság ellenőrzése nem készül el. A meglévő rekordok moderálása továbbra is elérhető. Jóváhagyás előtt semmilyen mező nem nyilvános.</div>
 <article class="form-card mb-4" aria-label="Próbahirdetés adminisztrátori előnézete">

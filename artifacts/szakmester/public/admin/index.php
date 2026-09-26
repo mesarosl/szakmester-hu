@@ -2212,6 +2212,10 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
   </div>
   <nav class="mt-1">
     <a href="?tab=dashboard" class="<?= $tab==='dashboard'?'active':'' ?>">📊 Dashboard</a>
+    <?php if (canDo('jobs')): ?>
+    <div class="nav-sep">Mesterek hirdetései</div>
+    <a href="?tab=master-ads" class="<?= $tab==='master-ads'?'active':'' ?>">📌 Mesterek hirdetései</a>
+    <?php endif; ?>
     <div class="nav-sep">Tartalom</div>
     <?php if (canDo('masters')): ?>
     <a href="?tab=masters" class="<?= $tab==='masters'?'active':'' ?>">👷 Mesterek <span class="badge-cnt"><?= count($masters) ?></span></a>
@@ -2223,7 +2227,6 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
     <a href="?tab=jobs" class="<?= $tab==='jobs'?'active':'' ?>">📋 Hirdetések
       <?php $p = isset($pendingJobs) ? count($pendingJobs) : 0; if($p>0): ?><span class="badge-cnt" style="background:#f97316"><?= $p ?></span><?php endif; ?>
     </a>
-    <a href="?tab=master-ads" class="<?= $tab==='master-ads'?'active':'' ?>">🛠️ Mesterhirdetések</a>
     <?php endif; ?>
     <?php if (canDo('masters')): ?>
     <a href="?tab=pending" class="<?= $tab==='pending'?'active':'' ?>">🔔 Regisztrációk
