@@ -457,6 +457,7 @@ $msgType = 'success';
 // Jogosultság-ellenőrzés
 $tabPerms = [
     'pricing'      => 'admin_only',
+    'info-strip'   => 'admin_only',
     'masters'      => 'masters',
     'workers'      => 'workers',
     'jobs'         => 'jobs',
@@ -479,6 +480,49 @@ if (isset($tabPerms[$tab])) {
 // ═══════════════════════════════════════════════════════════════════════════════
 // CRUD LOGIKA
 // ═══════════════════════════════════════════════════════════════════════════════
+
+// ── INFÓSÁV: önálló szerkesztő, a többi oldalbeállítás módosítása nélkül ──────
+if ($tab === 'info-strip' && isAdmin() && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_info_strip'])) {
+    $expectedCsrf = hash_hmac('sha256', 'szakmester-info-strip', (string)($_COOKIE[AUTH_COOKIE] ?? ''));
+    if (!hash_equals($expectedCsrf, (string)($_POST['csrf_token'] ?? ''))) {
+        $msg = 'Érvénytelen űrlap. Frissítse az oldalt és próbálja újra.';
+        $msgType = 'danger';
+    } else {
+        $raw = isset($_POST['info_messages']) && is_string($_POST['info_messages']) ? $_POST['info_messages'] : '';
+        $lines = preg_split('/\R/u', $raw);
+        $messages = is_array($lines) ? array_values(array_filter(array_map('trim', $lines), fn($line) => $line !== '')) : [];
+        if (count($messages) < 1 || count($messages) > 12 ||
+            array_reduce($messages, fn($tooLong, $line) => $tooLong || mb_strlen($line) > 200, false)) {
+            $msg = 'Adjon meg 1–12 üzenetet, soronként egyet, legfeljebb 200 karakterrel.';
+            $msgType = 'danger';
+        } else {
+            $publicFile = DATA_DIR . 'site-settings.json';
+            $previousPrivate = readJson(SITECONFIG_FILE);
+            $previousPublic = readJson($publicFile);
+            if (!$previousPublic || !is_file($publicFile)) {
+                $msg = 'Nem található az élő oldal beállításfájlja. Az infósáv nem lett módosítva.';
+                $msgType = 'danger';
+            } else {
+                $nextPrivate = $previousPrivate;
+                $nextPublic = $previousPublic;
+                $nextPrivate['info_messages'] = $messages;
+                $nextPublic['info_messages'] = $messages;
+                if (writeJson(SITECONFIG_FILE, $nextPrivate)) {
+                    if (writeJson($publicFile, $nextPublic)) {
+                        $msg = 'Az infósáv mentve. A nyilvános oldalon újratöltés után látható.';
+                    } else {
+                        writeJson(SITECONFIG_FILE, $previousPrivate);
+                        $msg = 'A nyilvános infósáv mentése sikertelen. Ellenőrizze a tárhely írási jogát.';
+                        $msgType = 'danger';
+                    }
+                } else {
+                    $msg = 'Az infósáv mentése sikertelen. Ellenőrizze a tárhely írási jogát.';
+                    $msgType = 'danger';
+                }
+            }
+        }
+    }
+}
 
 // ── ÁRJEGYZÉK (a publikus PHP végpont ugyanazt a védett fájlt olvassa) ────────
 if ($tab === 'pricing' && isAdmin() && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_pricing'])) {
@@ -1201,11 +1245,6 @@ if ($tab === 'content' && isAdmin()) {
             $siteConfig['insurance_email'] = trim($_POST['insurance_email'] ?? '');
             $siteConfig['address']         = trim($_POST['address'] ?? '');
             $siteConfig['slogan']          = mb_substr(trim((string)($_POST['slogan'] ?? '')), 0, 120);
-            $infoLines = preg_split('/\R/u', (string)($_POST['info_messages'] ?? '')) ?: [];
-            $siteConfig['info_messages']   = array_slice(array_values(array_filter(
-                array_map(fn($line) => mb_substr(trim($line), 0, 200), $infoLines),
-                fn($line) => $line !== ''
-            )), 0, 12);
             $siteConfig['insurance_title'] = mb_substr(trim((string)($_POST['insurance_title'] ?? '')), 0, 160);
             $siteConfig['insurance_description'] = mb_substr(trim((string)($_POST['insurance_description'] ?? '')), 0, 600);
             $savedPrivate = writeJson(SITECONFIG_FILE, $siteConfig);
@@ -1803,6 +1842,7 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
     <?php if (isAdmin()): ?>
     <a href="?tab=analytics" class="<?= $tab==='analytics'?'active':'' ?>">📈 Analitika</a>
     <a href="?tab=pricing" class="<?= $tab==='pricing'?'active':'' ?>">🏷️ Árjegyzék</a>
+    <a href="?tab=info-strip" class="<?= $tab==='info-strip'?'active':'' ?>">📣 Infósáv</a>
     <div class="nav-sep">Kategóriák</div>
     <a href="?tab=categories" class="<?= $tab==='categories'?'active':'' ?>">📂 Kategóriák <span class="badge-cnt"><?= count($catsData) ?></span></a>
     <a href="?tab=category-seo" class="<?= $tab==='category-seo'?'active':'' ?>">📄 Kategória leírások <span class="badge-cnt"><?= count($catPages) ?></span></a>
@@ -2931,6 +2971,27 @@ elseif ($tab === 'settings' && isAdmin()): ?>
   <?php endforeach; ?>
   <button type="submit" name="save_pricing" value="1" class="btn btn-orange px-5">💾 Árjegyzék mentése</button>
 </form>
+<?php elseif ($tab === 'info-strip' && isAdmin()):
+  $privateInfo = readJson(SITECONFIG_FILE);
+  $publicInfo = readJson(DATA_DIR . 'site-settings.json');
+  $currentMessages = $publicInfo['info_messages'] ?? $privateInfo['info_messages'] ?? [
+    '🔨 Szakmakategóriák és a Magyarország-térkép egy helyen.',
+    '💡 Tippek és trükkök otthoni felújításhoz – nézze meg cikkeinket!',
+    '📋 A nyilvános hirdetések és regisztrációk átmenetileg szünetelnek.',
+  ];
+?>
+<div class="topbar"><h5 class="mb-0 fw-black" style="color:var(--navy)">📣 Infósáv szerkesztése</h5></div>
+<div class="form-card mb-4">
+  <h5 class="fw-black mb-2" style="color:var(--navy)">Felső narancssárga infósáv</h5>
+  <p class="text-muted">Az üzenetek felváltva jelennek meg a fejléc alatt. Soronként egy szöveget írjon be (1–12 üzenet, legfeljebb 200 karakter/üzenet).</p>
+  <form method="post" action="?tab=info-strip">
+    <input type="hidden" name="csrf_token" value="<?= h(hash_hmac('sha256', 'szakmester-info-strip', (string)($_COOKIE[AUTH_COOKIE] ?? ''))) ?>">
+    <label for="info-strip-messages" class="form-label fw-bold">Infósáv üzenetei</label>
+    <textarea id="info-strip-messages" name="info_messages" class="form-control" rows="8" required><?= h($msgType === 'danger' && isset($_POST['info_messages']) && is_string($_POST['info_messages']) ? $_POST['info_messages'] : implode("\n", $currentMessages)) ?></textarea>
+    <p class="form-text">Mentés után frissítse újra a nyilvános oldalt az üzenetek ellenőrzéséhez.</p>
+    <button type="submit" name="save_info_strip" value="1" class="btn btn-orange px-5">💾 Infósáv mentése</button>
+  </form>
+</div>
 <?php elseif ($tab === 'content' && isAdmin()):
   $siteConfig = readJson(SITECONFIG_FILE);
   $sliders = $siteConfig['sliders'] ?? [];
@@ -2938,7 +2999,8 @@ elseif ($tab === 'settings' && isAdmin()): ?>
 <div class="topbar"><h5 class="mb-0 fw-black" style="color:var(--navy)">✏️ Oldaltartalom szerkesztése</h5></div>
 
 <div class="form-card mb-4">
-  <h6 class="fw-black mb-3" style="color:var(--navy)">📣 Főoldal, infósáv és biztosítás</h6>
+  <h6 class="fw-black mb-3" style="color:var(--navy)">Főoldal és biztosítás</h6>
+  <p class="text-muted">Az infósáv üzeneteit a külön <a href="?tab=info-strip">Infósáv</a> menüpontban találja.</p>
   <form method="post">
     <div class="row g-2 mb-3">
       <div class="col-md-6">
@@ -2964,14 +3026,6 @@ elseif ($tab === 'settings' && isAdmin()): ?>
       <div class="col-12">
         <label class="form-label fw-bold">Szlogen a fejlécben</label>
         <input type="text" name="slogan" maxlength="120" class="form-control" value="<?= h($siteConfig['slogan']??'Ide egy szakmester kell!') ?>">
-      </div>
-      <div class="col-12">
-        <label class="form-label fw-bold">Infósáv üzenetei (soronként egy, legfeljebb 12)</label>
-        <textarea name="info_messages" class="form-control" rows="4"><?= h(implode("\n", $siteConfig['info_messages'] ?? [
-          '🔨 Szakmakategóriák és a Magyarország-térkép egy helyen.',
-          '💡 Tippek és trükkök otthoni felújításhoz – nézze meg cikkeinket!',
-          '📋 A nyilvános hirdetések és regisztrációk átmenetileg szünetelnek.',
-        ])) ?></textarea>
       </div>
       <div class="col-md-6">
         <label class="form-label fw-bold">Biztosítós blokk címe</label>

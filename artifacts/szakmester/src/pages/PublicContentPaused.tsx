@@ -72,7 +72,7 @@ export function PausedSiteLayout({ children }: { children: ReactNode }) {
           ))}
         </nav>
       </header>
-      <InfoStrip paused />
+      <InfoStrip />
       <div className="flex-1">{children}</div>
       <BannerOutsideListings slot="top" />
       <MiddleBannerFallback />

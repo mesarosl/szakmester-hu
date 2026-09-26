@@ -1,5 +1,5 @@
 /**
- * Targeted upload for the Szakmester price list.
+ * Targeted upload for Szakmester frontend and PHP admin changes.
  * Never upload data exports or admin-data: they may contain live admin edits.
  */
 import * as ftp from "basic-ftp";
@@ -41,7 +41,7 @@ try {
     await client.uploadFrom(path.join(dist, source), target);
   }
   await client.uploadFrom(html, "index.html");
-  console.log("Szakmester árjegyzék: frontend, admin és PHP végpontok feltöltve.");
+  console.log("Szakmester frontend és PHP admin célzott feltöltése kész.");
 } finally {
   client.close();
 }

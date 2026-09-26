@@ -1,20 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { useSiteConfig } from "@/hooks/useSiteConfig";
 
-const MESSAGES = [
-  "🔨 Keresse meg Magyarország legjobb szakembereit gyorsan és megbízhatóan!",
-  "📞 Hívjon minket: 0630 654 7123 – szívesen segítünk!",
-  "🔧 Villanyszerelő, vízszerelő, festő, kőműves – minden szakma egy helyen!",
-  "🏠 Ház, lakás, iroda – megtalálja a megfelelő mestert percek alatt!",
-  "🚗 Autószerviz, karosszéria, festés – autós szakemberek is elérhetők!",
-  "💡 Tippek és trükkök otthoni felújításhoz – nézze meg cikkeinket!",
-  "📋 Munkabörze: adja fel munkáját és kapjon ajánlatokat szakemberektől!",
-  "📍 60 km sugarú keresés – találjon mestert a közelében!",
-];
-
-export function InfoStrip({ paused = false }: { paused?: boolean }) {
+export function InfoStrip() {
   const { infoMessages } = useSiteConfig();
-  const messages = paused ? infoMessages : MESSAGES;
+  const messages = infoMessages;
   const [currentIndex, setCurrentIndex] = useState(0);
   const [fade, setFade] = useState(true);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -51,11 +40,13 @@ export function InfoStrip({ paused = false }: { paused?: boolean }) {
           {messages[currentIndex % messages.length]}
         </p>
         <div className="flex gap-1 ml-auto shrink-0">
-          {messages.slice(0, 5).map((_, i) => (
+          {messages.map((_, i) => (
             <button
               key={i}
+              type="button"
+              aria-label={`${i + 1}. infósáv üzenet`}
               onClick={() => { setCurrentIndex(i); setFade(true); }}
-              className={`w-1.5 h-1.5 rounded-full transition-all ${i === currentIndex % 5 ? "bg-white" : "bg-white/40"}`}
+              className={`w-1.5 h-1.5 rounded-full transition-all ${i === currentIndex % messages.length ? "bg-white" : "bg-white/40"}`}
             />
           ))}
         </div>
