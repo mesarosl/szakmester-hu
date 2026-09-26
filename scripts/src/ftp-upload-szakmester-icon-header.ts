@@ -24,7 +24,7 @@ try {
   await client.cd(remoteDir);
   await client.downloadTo(oldEntry, "index.html");
   const oldHtml = fs.readFileSync(oldEntry, "utf8");
-  if (!oldHtml.includes("/assets/index.static-CjK5t65G.js")) {
+  if (!oldHtml.includes("/assets/index.static-B2p_s-3l.js")) {
     throw Error("Live entry is not the reviewed previous icon release");
   }
   const catsFile = path.join(temp, "categories.json");

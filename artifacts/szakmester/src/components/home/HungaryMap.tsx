@@ -233,7 +233,7 @@ export function HungaryMap({ paused = false }: { paused?: boolean }) {
               }> = {
                 haz: {
                   label: "Ház & Lakás",
-                  short: "Ház",
+                  short: "Ház és Lakás",
                   Icon: Building2,
                   activeGrad: "from-[#1e3a8a] to-[#1e40af]",
                   activeBorder: "border-[#1e3a8a]",
