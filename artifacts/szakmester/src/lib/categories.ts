@@ -187,9 +187,9 @@ const iconRules: [RegExp, string][] = [
 ];
 
 const groupStyles = [
-  { id: "haz", label: "Ház & Lakás", emoji: "🏠", color: "#1e3a8a", bg: "#eff6ff" },
-  { id: "auto", label: "Autó & Jármű", emoji: "🚗", color: "#b91c1c", bg: "#fef2f2" },
-  { id: "egyeb", label: "Egyéb szolgáltatások", emoji: "⭐", color: "#15803d", bg: "#f0fdf4" },
+  { id: "haz", label: "Ház & Lakás", emoji: "", color: "#1e3a8a", bg: "#eff6ff" },
+  { id: "auto", label: "Autó & Jármű", emoji: "", color: "#b91c1c", bg: "#fef2f2" },
+  { id: "egyeb", label: "Egyéb szolgáltatások", emoji: "", color: "#15803d", bg: "#f0fdf4" },
 ] as const;
 
 export interface LiveCategoryRecord {

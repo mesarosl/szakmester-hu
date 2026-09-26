@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -31,16 +31,32 @@ if (ids.length !== 149 || mapping.length !== 149 || new Set(ids).size !== 149 ||
   throw new Error("A terv nem fedi le pontosan a 149 különböző, létező Lucide-ikont.");
 }
 
+const iconsDir = resolve(root, "artifacts/szakmester/public/icons/categories");
+mkdirSync(iconsDir, { recursive: true });
+const drawings = new Set();
+for (const [id, name] of mapping) {
+  const svg = renderToStaticMarkup(React.createElement(lucide[name], {
+    xmlns: "http://www.w3.org/2000/svg",
+    size: 24,
+    color: "#1a3156",
+    strokeWidth: 1.7,
+  }));
+  const drawing = svg.slice(svg.indexOf(">") + 1, svg.lastIndexOf("</svg>"));
+  if (drawings.has(drawing)) throw new Error(`Két kategória azonos rajzot kapott: ${id}`);
+  drawings.add(drawing);
+  writeFileSync(resolve(iconsDir, `${id}.svg`), svg + "\n");
+}
+
 const escapeXml = (value) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 const markdown = [
-  "# Szakmester.hu – egyszínű szakmaikonok, jóváhagyási terv",
+  "# Szakmester.hu – jóváhagyott egyszínű szakmaikonok",
   "",
-  "**Állapot: TERV, nem élesített ikonok.** A színes emoji-kiosztás helyére javasolt,",
+  "**Állapot: jóváhagyva és élesítve a Loopia oldalon.** A színes emoji-kiosztás helyére bevezetett,",
   "egységes Lucide vonalas ikonok: sötétkék, egyszínű vonal, fehér vékonyan keretezett lapka.",
   "Minden aktív szakmának másik ikon jut. A kategória neve, azonosítója, URL-je, csoportja és sorrendje változatlan.",
   "",
   "Az SVG ikonok eredeti készlete: https://lucide.dev/icons/ . A három mellékelt képen",
-  "az összes javaslat együtt látható; csak kifejezett jóváhagyás után kerülhetnek az éles oldalra.",
+  "a teljes jóváhagyott kiosztás együtt látható.",
   "",
 ];
 for (const group of groups) {
@@ -80,7 +96,7 @@ for (const group of groups) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
     <rect width="100%" height="100%" fill="#f4f6f9"/>
     <text x="${margin}" y="51" font-size="30" font-weight="700" fill="#132744">${escapeXml(group.title)}</text>
-    <text x="${margin}" y="79" font-size="15" fill="#6c7d96">${group.rows.length} szakma · egyszínű vonalas ikonok · jóváhagyási terv, NEM éles oldal</text>
+    <text x="${margin}" y="79" font-size="15" fill="#6c7d96">${group.rows.length} szakma · egyszínű vonalas ikonok · jóváhagyva és élesítve</text>
     ${cards.join("\n")}
   </svg>`;
   writeFileSync(resolve(root, `docs/szakmester-ikonterv-${group.key}.svg`), svg);

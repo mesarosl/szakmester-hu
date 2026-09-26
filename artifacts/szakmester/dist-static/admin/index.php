@@ -4159,8 +4159,12 @@ $groups = ['haz'=>'🏠 Ház & Lakás','auto'=>'🚗 Autó & Jármű','egyeb'=>'
           <input name="name" class="form-control" value="<?= h($categoryDraft['name'] ?? $editCat['name'] ?? '') ?>" required placeholder="pl. Villanyszerelő">
         </div>
         <div class="col-md-2">
-          <label class="form-label fw-semibold">Ikon (emoji)</label>
-          <input name="icon" class="form-control" value="<?= h($categoryDraft['icon'] ?? $editCat['icon'] ?? '') ?>" placeholder="pl. 🪚">
+          <label class="form-label fw-semibold">Ikon (egyszínű SVG)</label>
+          <input name="icon" class="form-control" value="<?= h($categoryDraft['icon'] ?? $editCat['icon'] ?? '') ?>" placeholder="icons/categories/895.svg">
+          <?php $draftIcon = $categoryDraft['icon'] ?? $editCat['icon'] ?? ''; ?>
+          <?php if (preg_match('~^icons/categories/[0-9]+\.svg$~', $draftIcon)): ?>
+            <img src="/<?= h($draftIcon) ?>" width="40" height="40" alt="" class="border rounded bg-white p-1 mt-2">
+          <?php endif; ?>
           <div class="form-text">Aktív kategóriához egyedi ikon szükséges; másik aktív kategória ikonját nem használhatja.</div>
         </div>
         <div class="col-md-3">
@@ -4234,7 +4238,11 @@ $groups = ['haz'=>'🏠 Ház & Lakás','auto'=>'🚗 Autó & Jármű','egyeb'=>'
       <tbody>
       <?php foreach ($grpCats as $c): ?>
       <tr>
-        <td class="fs-4 text-center"><?= h($c['icon'] ?? '🛠️') ?></td>
+        <td class="fs-4 text-center">
+          <?php if (preg_match('~^icons/categories/[0-9]+\.svg$~', (string)($c['icon'] ?? ''))): ?>
+            <img src="/<?= h($c['icon']) ?>" width="40" height="40" alt="" class="border rounded bg-white p-1">
+          <?php else: ?><?= h($c['icon'] ?? '') ?><?php endif; ?>
+        </td>
         <td class="fw-semibold"><?= h($c['name']) ?></td>
         <td><code class="text-muted"><?= h($c['slug']) ?></code></td>
         <td><?= (int)($c['sortOrder'] ?? 0) ?></td>

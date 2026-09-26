@@ -4,6 +4,7 @@ import { Link } from "wouter";
 import { Building2, Car, Briefcase } from "lucide-react";
 import { COUNTY_PATHS } from "./hungaryData";
 import { useCategoryGroups } from "@/lib/categories-live";
+import { CategoryGlyph } from "@/components/categories/CategoryGlyph";
 
 /* ─── Sub-components ─────────────────────────────────────────────── */
 
@@ -15,7 +16,7 @@ function TradeIcon({ id, label, emoji, paused = false }: { id: string; label: st
           className="w-14 h-14 rounded-full flex items-center justify-center shadow-sm group-hover:shadow-md group-hover:scale-110 transition-all duration-200 border-2 bg-white"
           style={{ borderColor: "#1e3a8a33" }}
         >
-          <span aria-hidden="true" className="text-[27px] leading-none">{emoji}</span>
+          <CategoryGlyph icon={emoji} size={27} className="text-[27px]" />
         </div>
         <span className="text-[10px] font-semibold text-gray-600 text-center leading-tight max-w-[64px] group-hover:text-[#1e3a8a] transition-colors">
           {label}

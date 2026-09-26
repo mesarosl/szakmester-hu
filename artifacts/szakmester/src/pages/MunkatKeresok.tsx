@@ -30,9 +30,6 @@ export function MunkatKeresok() {
   const { groups, loading: categoriesLoading, error: categoriesError } = useCategoryGroups();
   const specialties = groups.flatMap((group) => group.items);
   const specialtyLabels = specialties.map((specialty) => specialty.label);
-  const specialtyEmojis = Object.fromEntries(
-    specialties.map((specialty) => [specialty.label, specialty.emoji]),
-  );
 
   useSeo({
     title: "Munkát keresők – szakmester.hu | Ingyenes munkakeresői hirdetések",
@@ -256,7 +253,7 @@ export function MunkatKeresok() {
               className="w-full pl-9 pr-8 h-10 text-sm border border-gray-200 rounded-md bg-white appearance-none focus:outline-none focus:ring-2 focus:ring-[#1e3a8a]"
             >
               <option value="">Összes szakterület</option>
-              {specialtyLabels.map((s) => <option key={s} value={s}>{specialtyEmojis[s]} {s}</option>)}
+              {specialtyLabels.map((s) => <option key={s} value={s}>{s}</option>)}
             </select>
             <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
             {categoriesLoading && <p className="absolute top-full mt-1 text-xs text-gray-500">Szakterületek betöltése...</p>}
@@ -323,7 +320,6 @@ export function MunkatKeresok() {
                 experienceDescription?: string;
                 categorySlugs?: string[];
               };
-              const emoji = specialtyEmojis[s.specialty] ?? "💼";
               const revealed = revealedCard === s.id;
               const card = (
                 <div
@@ -564,7 +560,7 @@ export function MunkatKeresok() {
                         className={`w-full h-10 pl-3 pr-8 text-sm border rounded-md bg-white appearance-none focus:outline-none focus:ring-2 focus:ring-[#1e3a8a] ${formErrors.specialty ? "border-red-400" : "border-gray-200"}`}
                       >
                         <option value="">Válasszon szakterületet...</option>
-                        {specialtyLabels.map((s) => <option key={s} value={s}>{specialtyEmojis[s]} {s}</option>)}
+                        {specialtyLabels.map((s) => <option key={s} value={s}>{s}</option>)}
                       </select>
                       <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
                     </div>

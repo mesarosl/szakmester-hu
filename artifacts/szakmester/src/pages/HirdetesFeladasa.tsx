@@ -191,7 +191,7 @@ export function HirdetesFeladasa() {
                       <optgroup key={group.id} label={`${group.emoji} ${group.label}`}>
                         {group.items.map((cat) => (
                           <option key={cat.id} value={cat.id}>
-                            {cat.emoji} {cat.label}
+                            {cat.label}
                           </option>
                         ))}
                       </optgroup>

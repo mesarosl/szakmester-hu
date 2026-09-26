@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { CategoryGlyph } from "@/components/categories/CategoryGlyph";
 import type React from "react";
 import { MapPin, Phone, Mail, Eye, ChevronRight, Star, X, ArrowLeft, Facebook, Instagram, Globe, CheckCircle, Youtube } from "lucide-react";
 import { SiTiktok } from "react-icons/si";
@@ -197,7 +198,7 @@ export function MasterDetail({ master, onClose }: { master: Master; onClose: () 
           </button>
           <div className="relative z-10 flex flex-col items-center gap-2">
             <div className="w-20 h-20 rounded-2xl flex items-center justify-center shadow-lg" style={{ background: "rgba(255,255,255,0.2)", border: "2px solid rgba(255,255,255,0.4)" }}>
-              <span aria-hidden="true" className="text-[40px] leading-none">{categoryIcon}</span>
+              <CategoryGlyph icon={categoryIcon} size={40} />
             </div>
             <div className="flex items-center gap-2">
               <span className="bg-green-500 text-white text-[11px] font-black px-3 py-1 rounded-full flex items-center gap-1">
@@ -479,7 +480,7 @@ export function MasterCard({ master, onClick }: { master: Master; onClick?: () =
             <div
               className="w-14 h-14 rounded-xl flex items-center justify-center bg-white border border-gray-100"
             >
-              <span aria-hidden="true" className="text-[26px] leading-none">{categoryIcon}</span>
+              <CategoryGlyph icon={categoryIcon} size={26} />
             </div>
             {grp && (
               <div
@@ -508,7 +509,7 @@ export function MasterCard({ master, onClick }: { master: Master; onClick?: () =
         <div className="flex flex-wrap gap-1.5" aria-label="Szakmai kategóriák">
           {specialties.parents.map((parent) => (
             <span key={parent.slug} className="flex items-center gap-1 rounded-full border border-[#1e3a8a40] bg-white px-2 py-0.5 text-[10px] font-black text-[#1e3a8a]">
-              {parent.slug === specialties.parents[0]?.slug && <span aria-hidden="true" className="text-xs leading-none">{categoryIcon}</span>}
+              {parent.slug === specialties.parents[0]?.slug && <CategoryGlyph icon={categoryIcon} size={12} />}
               {parent.label}
             </span>
           ))}

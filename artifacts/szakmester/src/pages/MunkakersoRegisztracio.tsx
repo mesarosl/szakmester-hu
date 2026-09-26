@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { useSeo } from "@/hooks/useSeo";
 import { Check, ChevronRight, ChevronLeft, Shield, Eye, EyeOff, Briefcase, MapPin, Mail, Lock, Phone, ChevronDown } from "lucide-react";
 import { useCategoryGroups } from "@/lib/categories-live";
+import { CategoryGlyph } from "@/components/categories/CategoryGlyph";
 import { searchSettlements } from "@/lib/hu-settlements";
 
 /* ─────────────────────────────────────────── data ─── */
@@ -786,7 +787,7 @@ export function MunkakersoRegisztracio() {
                             : "border-gray-200 bg-white text-gray-700 hover:border-[#1e3a8a]/50"
                         }`}
                       >
-                        <span>{cat.emoji}</span>
+                        <CategoryGlyph icon={cat.emoji} size={16} />
                         {cat.label}
                         {isActive && <Check className="w-3 h-3 ml-0.5" />}
                       </button>

@@ -1,11 +1,11 @@
-# Szakmester.hu – egyszínű szakmaikonok, jóváhagyási terv
+# Szakmester.hu – jóváhagyott egyszínű szakmaikonok
 
-**Állapot: TERV, nem élesített ikonok.** A színes emoji-kiosztás helyére javasolt,
+**Állapot: jóváhagyva és élesítve a Loopia oldalon.** A színes emoji-kiosztás helyére bevezetett,
 egységes Lucide vonalas ikonok: sötétkék, egyszínű vonal, fehér vékonyan keretezett lapka.
 Minden aktív szakmának másik ikon jut. A kategória neve, azonosítója, URL-je, csoportja és sorrendje változatlan.
 
 Az SVG ikonok eredeti készlete: https://lucide.dev/icons/ . A három mellékelt képen
-az összes javaslat együtt látható; csak kifejezett jóváhagyás után kerülhetnek az éles oldalra.
+a teljes jóváhagyott kiosztás együtt látható.
 
 ## Ház & Lakás (58)
 

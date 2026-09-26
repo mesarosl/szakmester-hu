@@ -4,6 +4,7 @@ import { useSeo } from "@/hooks/useSeo";
 import { Search, ChevronRight, BookOpen } from "lucide-react";
 import { useCategoryGroups } from "@/lib/categories-live";
 import { CATEGORY_BASE_PATH, categoryPath } from "@/lib/category-paths";
+import { CategoryGlyph, CategoryGroupGlyph } from "@/components/categories/CategoryGlyph";
 
 interface CategoryPage {
   id: number;
@@ -126,16 +127,16 @@ export function MesterségekLeirasa() {
             {grouped.map((group) => (
               <section key={group.id}>
                 <h2 className="text-lg font-black text-[#0f1f4a] mb-4 flex items-center gap-2">
-                  <span className="text-2xl">{group.emoji}</span>
+                   <CategoryGroupGlyph group={group.id} />
                   {group.label}
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   {group.items.map((cat) => (
                     <Link key={cat.id} href={categoryPath(cat.id)}>
                       <div className="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all p-5 flex gap-4 cursor-pointer group">
-                        <div className="w-12 h-12 rounded-xl bg-[#eff6ff] flex items-center justify-center shrink-0">
-                          <span aria-hidden="true" className="text-[24px] leading-none">{cat.emoji}</span>
-                        </div>
+                         <div className="w-12 h-12 flex items-center justify-center shrink-0">
+                           <CategoryGlyph icon={cat.emoji} size={28} className="text-2xl" />
+                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="font-bold text-gray-900 text-sm group-hover:text-[#1e3a8a] transition-colors leading-tight">
                             {cat.label}

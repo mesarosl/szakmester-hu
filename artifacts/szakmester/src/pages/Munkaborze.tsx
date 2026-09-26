@@ -16,6 +16,7 @@ import { z } from "zod";
 import type { Job } from "@workspace/api-client-react";
 import { Link } from "wouter";
 import { resolveCategoryLabel, useCategoryGroups } from "@/lib/categories-live";
+import { CategoryGlyph } from "@/components/categories/CategoryGlyph";
 
 type PublishedSubcategory = { parentSlug: string; slug: string; name: string; keywords?: string };
 const PUBLIC_SUBMISSIONS_PAUSED = true;
@@ -545,7 +546,7 @@ export function Munkaborze() {
                   }`}
                   style={activeCategory === cat ? { background: c.text, color: "white" } : {}}
                 >
-                  {c.emoji} {categoryLabel}
+                  <CategoryGlyph icon={c.emoji} size={16} /> {categoryLabel}
                 </button>
               );
             })}

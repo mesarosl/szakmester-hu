@@ -675,7 +675,7 @@ function Step2Form({
                       return (
                         <label key={item.id} className={`inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-sm ${checked ? "border-orange-300 bg-orange-50 text-orange-800" : "border-gray-200 bg-white text-gray-700"} ${disabled ? "opacity-50" : "cursor-pointer"}`}>
                           <input type="checkbox" data-testid={`input-parent-category-${item.id}`} checked={checked} disabled={disabled} onChange={() => toggleParent(item.id)} />
-                          {item.emoji} {item.label}
+                          {item.label}
                         </label>
                       );
                     })}

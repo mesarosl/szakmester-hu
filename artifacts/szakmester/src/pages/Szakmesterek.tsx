@@ -8,6 +8,7 @@ import type { Master } from "@workspace/api-client-react";
 import { Search, MapPin, UserCheck, ChevronDown, X } from "lucide-react";
 import { Link } from "wouter";
 import { useCategoryGroups } from "@/lib/categories-live";
+import { CategoryGlyph } from "@/components/categories/CategoryGlyph";
 import { MASTER_BASE_PATH } from "@/lib/master-paths";
 import { HU_SETTLEMENTS, searchSettlements } from "@/lib/hu-settlements";
 
@@ -170,7 +171,7 @@ function CategorySelector({ groups, loading, error, selectedGroup, selectedCateg
                         : { background: "white", color: activeGroup.color, borderColor: activeGroup.color + "40" }
                     }
                   >
-                    <span>{cat.emoji}</span> {cat.name}
+                    <CategoryGlyph icon={cat.emoji} size={16} /> {cat.name}
                   </button>
                 ))}
               </div>
@@ -504,7 +505,7 @@ export function Szakmesterek() {
                   className="flex items-center gap-1 text-xs font-bold px-2 py-1 rounded-full"
                   style={{ background: activeGroupData?.color, color: "white" }}
                 >
-                  {activeCategoryData.emoji} {activeCategoryData.name}
+                  <CategoryGlyph icon={activeCategoryData.emoji} size={16} /> {activeCategoryData.name}
                 </span>
               )}
               {activeSubcategory && (

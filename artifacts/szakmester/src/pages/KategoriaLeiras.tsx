@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useParams } from "wouter";
 import { useSeo } from "@/hooks/useSeo";
 import { ArrowLeft, CheckCircle, Tag, Wrench, Search } from "lucide-react";
+import { CategoryGlyph } from "@/components/categories/CategoryGlyph";
 import { useCategoryGroups } from "@/lib/categories-live";
 import { SubcategoryList } from "@/components/categories/Subcategories";
 import { CATEGORY_BASE_PATH, categoryPath } from "@/lib/category-paths";
@@ -109,7 +110,7 @@ export function KategoriaLeiras() {
       ) : notFound || !page ? (
         <div className="max-w-2xl mx-auto px-4 py-24 text-center">
           <div className="w-20 h-20 rounded-full bg-[#eff6ff] flex items-center justify-center mx-auto mb-5">
-            <span aria-hidden="true" className="text-4xl leading-none">{catItem?.emoji ?? "🧰"}</span>
+            <CategoryGlyph icon={catItem?.emoji} size={36} />
           </div>
           <h1 className="text-2xl font-black text-[#0f1f4a] mb-3">{catItem?.label ?? slug}</h1>
           <p className="text-gray-500 mb-6">Ennek a kategóriának még nincs részletes leírása, de hamarosan elkészítjük.</p>
@@ -137,7 +138,7 @@ export function KategoriaLeiras() {
               </Link>
               <div className="flex items-center gap-5">
                 <div className="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center shrink-0">
-                   <span aria-hidden="true" className="text-3xl leading-none">{catItem?.emoji ?? "🧰"}</span>
+                   <CategoryGlyph icon={catItem?.emoji} size={32} />
                 </div>
                 <div>
                   {catGroup && (
@@ -225,7 +226,7 @@ export function KategoriaLeiras() {
                       .map((i) => (
                         <Link key={i.id} href={categoryPath(i.id)}>
                           <div className="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer group">
-                             <span aria-hidden="true" className="text-base leading-none">{i.emoji}</span>
+                             <CategoryGlyph icon={i.emoji} size={18} className="text-base" />
                             <span className="text-sm text-gray-600 group-hover:text-[#1e3a8a] transition-colors">{i.label}</span>
                           </div>
                         </Link>
