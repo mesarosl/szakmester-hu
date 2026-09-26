@@ -1254,12 +1254,31 @@ if ($tab === 'category-seo') {
 if ($tab === 'articles') {
     $articles = readJson(ARTICLES_FILE);
     if ($action === 'delete' && $id && canDo('articles')) {
-        $articles = array_values(array_filter($articles, fn($a) => $a['id'] !== $id));
-        writeJson(ARTICLES_FILE, $articles); $msg = 'Cikk törölve.'; $action = '';
+        $remaining = array_values(array_filter($articles, fn($a) => $a['id'] !== $id));
+        if (count($remaining) === count($articles)) {
+            $msgType = 'danger'; $msg = 'A cikk nem található.';
+        } elseif (writeCategoryJson(ARTICLES_FILE, $remaining)) {
+            $articles = $remaining; $msg = 'Cikk törölve.';
+        } else {
+            $msgType = 'danger'; $msg = 'A cikk törlése nem sikerült. Próbálja újra később.';
+        }
+        $action = '';
     }
     if ($action === 'toggle' && $id && canDo('articles')) {
-        foreach ($articles as &$a) { if ($a['id'] === $id) { $a['published'] = !($a['published'] ?? false); break; } }
-        writeJson(ARTICLES_FILE, $articles); $msg = 'Megjelenés állapota módosítva.'; $action = '';
+        $found = false;
+        foreach ($articles as &$a) {
+            if ($a['id'] === $id) { $a['published'] = !($a['published'] ?? false); $found = true; break; }
+        }
+        unset($a);
+        if (!$found) {
+            $msgType = 'danger'; $msg = 'A cikk nem található.';
+        } elseif (writeCategoryJson(ARTICLES_FILE, $articles)) {
+            $msg = 'Megjelenés állapota módosítva.';
+        } else {
+            $articles = readJson(ARTICLES_FILE);
+            $msgType = 'danger'; $msg = 'A publikálás mentése nem sikerült. A cikk állapota nem változott.';
+        }
+        $action = '';
     }
     if ($action === 'save' && $_SERVER['REQUEST_METHOD'] === 'POST' && canDo('articles')) {
         $ex = $id ? (current(array_filter($articles, fn($a) => $a['id'] === $id)) ?: []) : [];
@@ -1280,9 +1299,14 @@ if ($tab === 'articles') {
         ]);
         if ($id) { foreach ($articles as &$a) { if ($a['id'] === $id) { $a = $item; break; } } }
         else { $articles[] = $item; }
-        writeJson(ARTICLES_FILE, $articles);
-        $msg = $id ? 'Cikk módosítva.' : 'Új cikk hozzáadva.';
-        $id = null; $action = '';
+        if (writeCategoryJson(ARTICLES_FILE, $articles)) {
+            $msg = $id ? 'Cikk módosítva.' : 'Új cikk hozzáadva.';
+            $id = null; $action = '';
+        } else {
+            $submittedArticle = $item;
+            $msgType = 'danger'; $msg = 'A cikk mentése nem sikerült. A változtatások nem kerültek az éles oldalra.';
+            $action = $id ? 'edit' : 'add';
+        }
     }
 }
 
@@ -3082,7 +3106,7 @@ elseif ($tab === 'master-ads' && canDo('jobs')):
 // TIPPEK & TRÜKKÖK
 // ══════════════════════════════════════════════════════════════════════════════
 elseif ($tab === 'articles'):
-  $editA = ($action==='edit'||$action==='add') ? ($id ? current(array_filter($articles, fn($a) => $a['id']===$id)) ?: null : null) : null;
+  $editA = ($action==='edit'||$action==='add') ? ($submittedArticle ?? ($id ? current(array_filter($articles, fn($a) => $a['id']===$id)) ?: null : null)) : null;
 ?>
 <div class="topbar">
   <h5 class="mb-0 fw-black" style="color:var(--navy)">📚 Tippek & Trükkök (<?= count($articles) ?>)</h5>
