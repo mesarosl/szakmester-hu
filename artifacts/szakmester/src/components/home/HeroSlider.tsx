@@ -10,6 +10,7 @@ const image = (filename: string) => `${import.meta.env.BASE_URL}images/${filenam
 const directions = [
   {
     label: "Szakmesterek",
+    compactLabel: ["Szak-", "mesterek"],
     eyebrow: "01 / Szakemberkereső",
     heading: "A jó munka jó emberrel kezdődik.",
     description: "Böngésszen a szakmák között, és ismerje meg, milyen mestert keres a következő feladathoz.",
@@ -21,6 +22,7 @@ const directions = [
   },
   {
     label: "Munkabörze",
+    compactLabel: ["Munka-", "börze"],
     eyebrow: "02 / Feladatok és megbízások",
     heading: "Van egy munka a kert körül?",
     description: "A Munkabörze a feladatok helye. A nyilvános hirdetésfeladás jelenleg szünetel; nézze meg, hogyan működik az oldal.",
@@ -32,34 +34,37 @@ const directions = [
   },
   {
     label: "Munkát keresek",
+    compactLabel: ["Munkát", "keresek"],
     eyebrow: "03 / Munkavállalóknak",
     heading: "Új lehetőségek felé.",
     description: "Tájékozódjon a munkakeresőknek szóló lehetőségről. A nyilvános regisztráció jelenleg szünetel.",
     cta: "Munkakereső oldal",
     href: "/munkat-keresok",
-    image: image("hero-1-1408.webp"),
+    image: image("hero-jobseeker.jpg"),
     fallback: image("hero-1.png"),
     alt: "Szakember villamos munkán dolgozik",
   },
   {
     label: "Mesterhirdetések",
+    compactLabel: ["Mester-", "hirdetések"],
     eyebrow: "04 / Mestereknek",
     heading: "A szakma mögött emberek állnak.",
     description: "Ismerje meg a mesterek hirdetési felületét. Új nyilvános hirdetések feladása átmenetileg szünetel.",
     cta: "Mesterhirdetések oldala",
     href: "/mesterek-hirdetesei",
-    image: image("master-ads-community.jpg"),
+    image: image("hero-masters.jpg"),
     fallback: image("hero-3-1408.webp"),
     alt: "Szakemberek közösen néznek át egy tervrajzot a műhelyben",
   },
   {
     label: "Webshop",
+    compactLabel: ["Webshop"],
     eyebrow: "05 / Webshop",
     heading: "Eszközök helye. Hamarosan.",
     description: "Nézzen be a webshop felületére. Jelenleg még nincsenek megvásárolható termékek.",
     cta: "Webshop megtekintése",
     href: "/webshop",
-    image: image("hero-3-1408.webp"),
+    image: image("hero-shop.jpg"),
     fallback: image("hero-3.png"),
     alt: "Asztalos munkája és szerszámai egy műhelyben",
   },
@@ -126,7 +131,9 @@ export function HeroSlider({ paused = false }: { paused?: boolean }) {
                 aria-hidden="true"
               />
               <span className="direction-hero__column-number" aria-hidden="true">0{index + 1}</span>
-              <span className="direction-hero__column-label" aria-hidden={index === active}>{direction.label}</span>
+              <span className="direction-hero__column-label" aria-hidden={index === active}>
+                {direction.compactLabel.map((line) => <span key={line}>{line}</span>)}
+              </span>
               <span className="direction-hero__column-expanded" aria-hidden={index !== active}>
                 <strong>{direction.label}</strong>
                 <small>Oldal megnyitása ↗</small>
