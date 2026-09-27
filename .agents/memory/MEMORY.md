@@ -15,7 +15,7 @@
 - [Testvéroldalak favicon-elvárása](sister-site-favicons.md) — a forgó ikon mindig az adott oldal nevének betűit mutassa; soha ne jelenjen meg helyette narancssárga négyzet.
 - [Desktop navigation detection](desktop-navigation-detection.md) — a live desktop screenshot may report no fine pointer; pointer-only CSS can hide the full menu.
 - [Shared expansion poll counts](cross-market-vote-counts.md) — static fetch mocks can hide real PHP vote endpoints; only server-backed tallies aggregate visitors.
-- [Loopia upload baseline](loopia-upload-baseline.md) — Replit checkpoints can move HEAD during a live upload; verify remote against the last reviewed pre-change version.
+- [Loopia upload baseline](loopia-upload-baseline.md) — compare live PHP and bundles byte-for-byte to reviewed versions; rebuild from live source before a targeted release.
 - [Asset card metadata validation](asset-card-metadata.md) — asset presentation checks all older metadata; valid TOML alone may still fail schema validation.
 - [Mesterhirdetőtábla iránya](master-ads-direction.md) — a papírlapos, négy témás vizuális tábla tetszik a tulajdonosnak; a szöveg az érdeklődők jelentkezésére és a Maximalista-jogosultságra fókuszáljon.
 - [Munkabörze feladatfeloldás](munkaborze-release.md) — a megrendelői feladat látható, de elérhetősége előbb a mestereké; 24 óra után csak jelentkezés nélkül oldható fel.

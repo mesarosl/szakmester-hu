@@ -229,6 +229,14 @@
   transition: opacity .75s ease, transform 7.8s ease-out;
 }
 .direction-hero__image.is-active { opacity: 1; transform: scale(1); }
+.direction-hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: direction-in .6s ease both;
+}
 .direction-hero__shade {
   position: absolute;
   inset: 0;

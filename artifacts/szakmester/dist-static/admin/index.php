@@ -221,6 +221,83 @@ function writeJson(string $f, array $d): bool {
     $json = json_encode($d, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
     return $json !== false && file_put_contents($f, $json, LOCK_EX) === strlen($json);
 }
+function homeHeroTextLength(string $value): int {
+    if (function_exists('mb_strlen')) return mb_strlen($value, 'UTF-8');
+    $matched = preg_match_all('/./us', $value, $characters);
+    return $matched === false ? -1 : $matched;
+}
+function homeHeroSafeMediaPath(mixed $path, string $kind): bool {
+    if (!is_string($path) || strlen($path) > 220 || str_contains($path, '..')
+        || !preg_match('~^images/(?:[a-zA-Z0-9_-]+/)*[a-zA-Z0-9_-]+\.(jpg|jpeg|png|webp|mp4|webm)$~iD', $path, $match)) {
+        return false;
+    }
+    $extension = strtolower($match[1]);
+    return $kind === 'video'
+        ? in_array($extension, ['mp4', 'webm'], true)
+        : ($kind === 'image'
+            ? in_array($extension, ['jpg', 'jpeg', 'png', 'webp'], true)
+            : ($kind === 'media' && in_array($extension, ['jpg', 'jpeg', 'png', 'webp', 'mp4', 'webm'], true)));
+}
+function homeHeroUploadedFile(string $field, string $id): ?array {
+    $upload = $_FILES[$field] ?? null;
+    if (!is_array($upload) || !isset($upload['error'][$id])) return null;
+    return [
+        'name' => $upload['name'][$id] ?? '',
+        'type' => $upload['type'][$id] ?? '',
+        'tmp_name' => $upload['tmp_name'][$id] ?? '',
+        'error' => $upload['error'][$id],
+        'size' => $upload['size'][$id] ?? 0,
+    ];
+}
+function homeHeroValidateUpload(?array $file, string $kind): ?array {
+    if ($file === null || (int)$file['error'] === UPLOAD_ERR_NO_FILE) return null;
+    $error = (int)$file['error'];
+    if ($error !== UPLOAD_ERR_OK) {
+        throw new RuntimeException($error === UPLOAD_ERR_INI_SIZE || $error === UPLOAD_ERR_FORM_SIZE
+            ? 'A kiválasztott fájl túllépi a szerver feltöltési korlátját.'
+            : 'A fájl feltöltése nem sikerült. Válassza ki újra, majd próbálja meg ismét.');
+    }
+    $tmpName = $file['tmp_name'];
+    if (!is_string($tmpName) || !is_uploaded_file($tmpName) || !is_int($file['size']) && !ctype_digit((string)$file['size'])) {
+        throw new RuntimeException('A feltöltött fájl nem érvényes.');
+    }
+    $size = (int)$file['size'];
+    $extension = '';
+    if ($kind === 'image') {
+        if ($size < 1 || $size > 8 * 1024 * 1024) throw new RuntimeException('A kép legfeljebb 8 MB lehet.');
+        $finfo = new finfo(FILEINFO_MIME_TYPE);
+        $mime = $finfo->file($tmpName);
+        $image = @getimagesize($tmpName);
+        $extensions = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
+        if (!is_array($image) || !isset($extensions[$mime]) || ($image['mime'] ?? '') !== $mime) {
+            throw new RuntimeException('Csak valódi JPG, PNG vagy WebP kép tölthető fel.');
+        }
+        $extension = $extensions[$mime];
+    } elseif ($kind === 'media') {
+        if ($size < 1) throw new RuntimeException('A kiválasztott fájl üres.');
+        $finfo = new finfo(FILEINFO_MIME_TYPE);
+        $mime = $finfo->file($tmpName);
+        if (in_array($mime, ['image/jpeg', 'image/png', 'image/webp'], true)) {
+            if ($size > 8 * 1024 * 1024) throw new RuntimeException('A kép legfeljebb 8 MB lehet.');
+            $image = @getimagesize($tmpName);
+            $extensions = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
+            if (!is_array($image) || ($image['mime'] ?? '') !== $mime) {
+                throw new RuntimeException('A feltöltött fájl nem érvényes kép.');
+            }
+            $extension = $extensions[$mime];
+            $kind = 'image';
+        } else {
+            if ($size > 25 * 1024 * 1024) throw new RuntimeException('A videó legfeljebb 25 MB lehet.');
+            $extensions = ['video/mp4' => 'mp4', 'video/webm' => 'webm'];
+            if (!isset($extensions[$mime])) throw new RuntimeException('Csak JPG, PNG, WebP, MP4 vagy WebM fájl tölthető fel.');
+            $extension = $extensions[$mime];
+            $kind = 'video';
+        }
+    } else {
+        throw new RuntimeException('A média típusa nem támogatott.');
+    }
+    return ['tmpName' => $tmpName, 'extension' => $extension, 'kind' => $kind];
+}
 function writeCategoryJson(string $file, array $items): bool {
     $json = json_encode($items, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
     if ($json === false) return false;
@@ -675,6 +752,7 @@ if ($tab === 'info-strip' && isAdmin() && $_SERVER['REQUEST_METHOD'] === 'POST' 
                 $nextPublic = $previousPublic;
                 $nextPrivate['info_messages'] = $messages;
                 $nextPublic['info_messages'] = $messages;
+                unset($nextPublic['homeHero']);
                 if (writeJson(SITECONFIG_FILE, $nextPrivate)) {
                     if (writeJson($publicFile, $nextPublic)) {
                         $msg = 'Az infósáv mentve. A nyilvános oldalon újratöltés után látható.';
@@ -1624,6 +1702,19 @@ if ($tab === 'mods' && isAdmin()) {
 // ── OLDALTARTALOM (slider, kapcsolati adatok) ─────────────────────────────────
 if ($tab === 'content' && isAdmin()) {
     $siteConfig = readJson(SITECONFIG_FILE);
+    $contentLength = (int)($_SERVER['CONTENT_LENGTH'] ?? 0);
+    $postLimit = trim((string)ini_get('post_max_size'));
+    $postLimitBytes = (int)$postLimit;
+    if (preg_match('/^(\d+)\s*([KMG])$/i', $postLimit, $postLimitMatch)) {
+        $postLimitBytes = (int)$postLimitMatch[1] * match (strtoupper($postLimitMatch[2])) {
+            'G' => 1024 * 1024 * 1024,
+            'M' => 1024 * 1024,
+            default => 1024,
+        };
+    }
+    if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && $contentLength > 0 && $postLimitBytes > 0 && $contentLength > $postLimitBytes) {
+        $homeHeroSaveError = 'A feltöltés meghaladja a tárhely teljes kérésméret-korlátját. Válasszon egyszerre kevesebb fájlt, vagy töltsön fel kisebb videót.';
+    }
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (isset($_POST['save_contact'])) {
             $phone = trim($_POST['phone'] ?? '');
@@ -1640,15 +1731,156 @@ if ($tab === 'content' && isAdmin()) {
             $savedPrivate = writeJson(SITECONFIG_FILE, $siteConfig);
             // Azonnali hatás: frissítjük a publikus site-settings.json-t is
             $curSettings = readJson(SETTINGS_FILE);
-            $savedPublic = writeJson(DATA_DIR . 'site-settings.json', array_merge($siteConfig, [
+            $publicConfig = array_merge($siteConfig, [
                 'facebook' => $curSettings['facebook'] ?? '',
                 'instagram'=> $curSettings['instagram']?? '',
                 'tiktok'   => $curSettings['tiktok']   ?? '',
                 'youtube'  => $curSettings['youtube']  ?? '',
-            ]));
+            ]);
+            unset($publicConfig['homeHero']);
+            $savedPublic = writeJson(DATA_DIR . 'site-settings.json', $publicConfig);
             $msg = $savedPrivate && $savedPublic
                 ? 'Oldaltartalom mentve és azonnal érvényes a weboldalon!'
                 : 'A mentés nem sikerült teljesen. Ellenőrizze a tárhely írási jogosultságait!';
+        }
+        if (isset($_POST['save_home_hero'])) {
+            $newlyUploaded = [];
+            try {
+                $cookie = is_string($_COOKIE[AUTH_COOKIE] ?? null) ? $_COOKIE[AUTH_COOKIE] : '';
+                $csrf = is_string($_POST['csrf_token'] ?? null) ? $_POST['csrf_token'] : '';
+                $expectedCsrf = hash_hmac('sha256', 'szakmester-home-hero', $cookie);
+                if ($cookie === '' || $csrf === '' || !hash_equals($expectedCsrf, $csrf)) {
+                    throw new RuntimeException('A munkamenet ellenőrzése lejárt. Frissítse az oldalt, majd próbálja meg újra.');
+                }
+
+                $defaultsData = readJson(DATA_DIR . 'home-hero-defaults.json');
+                $defaultEntries = $defaultsData['entries'] ?? [];
+                $postedEntries = $_POST['hero'] ?? null;
+                if (!is_array($defaultEntries) || count($defaultEntries) !== 5 || !is_array($postedEntries) || count($postedEntries) !== 5) {
+                    throw new RuntimeException('Az öt főoldali menü hiánytalan mentése nem sikerült. Frissítse az oldalt.');
+                }
+
+                $existingEntries = $siteConfig['homeHero']['entries'] ?? [];
+                $existingById = [];
+                if (is_array($existingEntries)) {
+                    foreach ($existingEntries as $existingEntry) {
+                        if (is_array($existingEntry) && is_string($existingEntry['id'] ?? null)) {
+                            $existingById[$existingEntry['id']] = $existingEntry;
+                        }
+                    }
+                }
+
+                $newEntries = [];
+                $uploadsToMove = [];
+                $textLimits = [
+                    'label' => ['Menünév', 45, true],
+                    'eyebrow' => ['Kis címsor', 80, false],
+                    'heading' => ['Főcím', 110, true],
+                    'description' => ['Leírás', 600, false],
+                    'cta' => ['Gomb felirata', 55, true],
+                ];
+                foreach ($defaultEntries as $defaultEntry) {
+                    if (!is_array($defaultEntry) || !is_string($defaultEntry['id'] ?? null)) {
+                        throw new RuntimeException('A főoldali menük alapbeállítása hibás.');
+                    }
+                    $id = $defaultEntry['id'];
+                    $input = $postedEntries[$id] ?? null;
+                    if (!is_array($input)) throw new RuntimeException('Mind az öt főoldali menüt mentse el.');
+                    $existing = $existingById[$id] ?? $defaultEntry;
+                    $entry = ['id' => $id];
+                    foreach ($textLimits as $field => [$fieldName, $maxLength, $required]) {
+                        $value = $input[$field] ?? null;
+                        if (!is_string($value) || preg_match('//u', $value) !== 1 || preg_match('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/', $value)) {
+                            throw new RuntimeException($fieldName . ': érvénytelen szöveg.');
+                        }
+                        $value = trim($value);
+                        $length = homeHeroTextLength($value);
+                        if ($length < 0 || $length > $maxLength || ($required && $length === 0)) {
+                            throw new RuntimeException($fieldName . ': ' . ($required ? 'kötelező mező' : 'túl hosszú szöveg') . ' (legfeljebb ' . $maxLength . ' karakter).');
+                        }
+                        $entry[$field] = $value;
+                    }
+
+                    $compactInput = $input['compactLabel'] ?? null;
+                    if (!is_array($compactInput)) throw new RuntimeException('A rövid menüfelirat mind az öt menünél kötelező.');
+                    $compactLabel = [];
+                    foreach ($compactInput as $line) {
+                        if (!is_string($line) || preg_match('//u', $line) !== 1) throw new RuntimeException('A rövid menüfelirat formátuma nem érvényes.');
+                        $line = trim($line);
+                        if ($line !== '') $compactLabel[] = $line;
+                    }
+                    if (count($compactLabel) < 1 || count($compactLabel) > 2) {
+                        throw new RuntimeException('A rövid menüfelirat egy vagy két nem üres sorból állhat.');
+                    }
+                    foreach ($compactLabel as $line) {
+                        if (homeHeroTextLength($line) > 24) throw new RuntimeException('A rövid menüfelirat soronként legfeljebb 24 karakter lehet.');
+                    }
+                    $entry['compactLabel'] = $compactLabel;
+
+                    $tileImage = $existing['tileImage'] ?? $defaultEntry['tileImage'];
+                    $mediaUrl = $existing['mediaUrl'] ?? $defaultEntry['mediaUrl'];
+                    $mediaType = $existing['mediaType'] ?? $defaultEntry['mediaType'];
+                    if (!homeHeroSafeMediaPath($tileImage, 'image')) $tileImage = $defaultEntry['tileImage'];
+                    if (!in_array($mediaType, ['image', 'video'], true)
+                        || !homeHeroSafeMediaPath($mediaUrl, $mediaType === 'video' ? 'video' : 'image')) {
+                        $mediaType = $defaultEntry['mediaType'];
+                        $mediaUrl = $defaultEntry['mediaUrl'];
+                    }
+
+                    $tileUpload = homeHeroValidateUpload(homeHeroUploadedFile('hero_tile', $id), 'image');
+                    if ($tileUpload !== null) $uploadsToMove[] = ['id' => $id, 'target' => 'tileImage', 'upload' => $tileUpload];
+                    $mediaUpload = homeHeroValidateUpload(homeHeroUploadedFile('hero_media', $id), 'media');
+                    if ($mediaUpload !== null) $uploadsToMove[] = ['id' => $id, 'target' => 'media', 'upload' => $mediaUpload];
+
+                    $entry['tileImage'] = $tileImage;
+                    $entry['mediaType'] = $mediaType;
+                    $entry['mediaUrl'] = $mediaUrl;
+                    $newEntries[$id] = $entry;
+                }
+                if (count($newEntries) !== 5) throw new RuntimeException('Pontosan öt főoldali menü mentése szükséges.');
+
+                if (!empty($uploadsToMove)) {
+                    $uploadDirectory = __DIR__ . '/../images/hero-admin';
+                    if (is_link($uploadDirectory) || (!is_dir($uploadDirectory) && !@mkdir($uploadDirectory, 0755, true) && !is_dir($uploadDirectory))) {
+                        throw new RuntimeException('A médiafeltöltések mappája nem hozható létre.');
+                    }
+                    // Loopia tiltja a legtöbb .htaccess direktívát. Csak a
+                    // hitelesített kép/videó-típusokat engedjük itt menteni,
+                    // és egyszerű indexszel akadályozzuk meg a mappa listázását.
+                    $indexFile = $uploadDirectory . '/index.html';
+                    if (!is_file($indexFile) && @file_put_contents($indexFile, '<!doctype html><title></title>', LOCK_EX) === false) {
+                        throw new RuntimeException('A feltöltési mappa nem készíthető elő.');
+                    }
+                    foreach ($uploadsToMove as $uploadInfo) {
+                        $filename = bin2hex(random_bytes(18)) . '.' . $uploadInfo['upload']['extension'];
+                        $destination = $uploadDirectory . '/' . $filename;
+                        if (!move_uploaded_file($uploadInfo['upload']['tmpName'], $destination)) {
+                            throw new RuntimeException('Egy médiafájl mentése nem sikerült. A többi mezőt nem mentettük.');
+                        }
+                        $newlyUploaded[] = $destination;
+                        if ($uploadInfo['target'] === 'tileImage') {
+                            $newEntries[$uploadInfo['id']]['tileImage'] = 'images/hero-admin/' . $filename;
+                        } else {
+                            $newEntries[$uploadInfo['id']]['mediaUrl'] = 'images/hero-admin/' . $filename;
+                            $newEntries[$uploadInfo['id']]['mediaType'] = $uploadInfo['upload']['kind'];
+                        }
+                    }
+                }
+
+                $nextSiteConfig = $siteConfig;
+                $nextSiteConfig['homeHero'] = ['entries' => array_values($newEntries)];
+                if (!writeJson(SITECONFIG_FILE, $nextSiteConfig)) {
+                    throw new RuntimeException('A beállítások mentése nem sikerült. Ellenőrizze a tárhely írási jogosultságát.');
+                }
+                $siteConfig = $nextSiteConfig;
+                $msg = 'A főoldali menük tartalma biztonságosan elmentve az admin által kezelt tárhelyre.';
+                $msgType = 'success';
+            } catch (Throwable $exception) {
+                foreach ($newlyUploaded as $uploadedPath) {
+                    if (is_file($uploadedPath)) @unlink($uploadedPath);
+                }
+                $homeHeroSaveError = $exception->getMessage();
+            }
         }
         if (isset($_POST['save_sliders'])) {
             $slides = [];
@@ -1677,12 +1909,14 @@ if ($tab === 'content' && isAdmin()) {
                 $siteConfig['sliders'] = $slides;
                 writeJson(SITECONFIG_FILE, $siteConfig);
                 $curSettings2 = readJson(SETTINGS_FILE);
-                writeJson(DATA_DIR . 'site-settings.json', array_merge($siteConfig, [
+                $publicConfig = array_merge($siteConfig, [
                     'facebook' => $curSettings2['facebook'] ?? '',
                     'instagram'=> $curSettings2['instagram']?? '',
                     'tiktok'   => $curSettings2['tiktok']   ?? '',
                     'youtube'  => $curSettings2['youtube']  ?? '',
-                ]));
+                ]);
+                unset($publicConfig['homeHero']);
+                writeJson(DATA_DIR . 'site-settings.json', $publicConfig);
                 $msg = 'Sliderek mentve és azonnal érvényes!';
             }
         }
@@ -2064,7 +2298,9 @@ if ($tab === 'settings' && isAdmin()) {
                 $currentSiteConfig[$network] = $settings[$network];
             }
             $savedConfig = writeJson(SITECONFIG_FILE, $currentSiteConfig);
-            $savedPublic = writeJson(DATA_DIR . 'site-settings.json', $currentSiteConfig);
+            $publicConfig = $currentSiteConfig;
+            unset($publicConfig['homeHero']);
+            $savedPublic = writeJson(DATA_DIR . 'site-settings.json', $publicConfig);
             $savedSettings = writeJson(SETTINGS_FILE, $settings);
             if ($savedConfig && $savedPublic && $savedSettings) {
                 $msg = 'Fejléc és közösségi linkek mentve — frissítés után az éles oldalon is láthatók.';
@@ -2416,12 +2652,6 @@ $editPW = ($action === 'edit-munkas' && $id) ? (current(array_filter($allPending
     <div class="fw-black fs-5" style="color:var(--navy)">✏️ Mester regisztráció szerkesztése</div>
     <span class="bc bc-pend ms-2">⏳ Jóváhagyásra vár</span>
   </div>
-  <div class="alert alert-light border mb-3">
-    <strong>Kért csomag:</strong> <?= h($editPM['requestedPlan'] ?? 'Nincs megadva') ?>
-    <span class="text-muted">(csak kérés, nem jelent jóváhagyást vagy aktiválást)</span><br>
-    <strong>Kért extrák:</strong>
-    <?= !empty($editPM['requestedExtras']) ? h(implode(', ', $editPM['requestedExtras'])) : 'Nincs' ?>
-  </div>
   <form method="post" action="?tab=pending&action=save-mester-edit&id=<?= $editPM['id'] ?>">
     <div class="row g-2">
       <div class="col-md-3"><label class="form-label fw-bold">Keresztnév *</label><input name="firstName" class="form-control" value="<?= h($editPM['firstName']??'') ?>" required></div>
@@ -2505,8 +2735,6 @@ $editPW = ($action === 'edit-munkas' && $id) ? (current(array_filter($allPending
         <div class="fw-bold"><?= h(trim(($pm['firstName']??'').' '.($pm['lastName']??''))) ?></div>
         <?php if(!empty($pm['companyName'])): ?><small class="text-muted"><?= h($pm['companyName']) ?></small><?php endif; ?>
         <?php if(!empty($pm['displayName'])): ?><div><small class="text-muted">Megjelenő: <?= h($pm['displayName']) ?></small></div><?php endif; ?>
-        <div><small class="text-muted">Kért csomag: <?= h($pm['requestedPlan'] ?? 'Nincs megadva') ?></small></div>
-        <div><small class="text-muted">Kért extrák: <?= !empty($pm['requestedExtras']) ? h(implode(', ', $pm['requestedExtras'])) : 'Nincs' ?></small></div>
       </td>
       <td><a href="mailto:<?= h($pm['email']??'') ?>"><?= h($pm['email']??'-') ?></a></td>
       <td><?= h($pm['phone']??'-') ?><?php if(!empty($pm['whatsapp'])): ?><br><small class="text-success">WA: <?= h($pm['whatsapp']) ?></small><?php endif; ?></td>
@@ -3662,7 +3890,23 @@ elseif ($tab === 'settings' && isAdmin()): ?>
 </div>
 <?php elseif ($tab === 'content' && isAdmin()):
   $siteConfig = readJson(SITECONFIG_FILE);
-  $sliders = $siteConfig['sliders'] ?? [];
+  $heroDefaultData = readJson(DATA_DIR . 'home-hero-defaults.json');
+  $heroDefaultEntries = $heroDefaultData['entries'] ?? [];
+  $heroStoredEntries = $siteConfig['homeHero']['entries'] ?? [];
+  $heroStoredById = [];
+  if (is_array($heroStoredEntries)) {
+      foreach ($heroStoredEntries as $heroStoredEntry) {
+          if (is_array($heroStoredEntry) && is_string($heroStoredEntry['id'] ?? null)) $heroStoredById[$heroStoredEntry['id']] = $heroStoredEntry;
+      }
+  }
+  $heroSubmittedEntries = isset($_POST['save_home_hero']) && is_array($_POST['hero'] ?? null) ? $_POST['hero'] : [];
+  $heroDestinations = [
+      'master' => '/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester',
+      'jobs' => '/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok',
+      'worker' => '/munkat-keresok',
+      'ads' => '/mesterek-hirdetesei',
+      'shop' => '/webshop',
+  ];
 ?>
 <div class="topbar"><h5 class="mb-0 fw-black" style="color:var(--navy)">✏️ Oldaltartalom szerkesztése</h5></div>
 
@@ -3767,44 +4011,100 @@ if (is_dir($imgDir)) {
   <?php endif; ?>
 </div>
 
-<div class="form-card">
-  <h6 class="fw-black mb-3" style="color:var(--navy)">🖼️ Hero Sliderek (<?= count($sliders) ?> db)</h6>
-  <form method="post">
-    <?php foreach ($sliders as $si => $slide): ?>
-    <div class="card mb-3 border-0 bg-light rounded-3">
-      <div class="card-body p-3">
-        <div class="d-flex justify-content-between align-items-center mb-2">
-          <h6 class="fw-bold mb-0 small" style="color:var(--navy)">Slide <?= $si + 1 ?></h6>
-          <button type="submit" name="del_slide" value="<?= $si ?>" class="btn btn-sm btn-outline-danger" onclick="return confirm('Biztosan törli ezt a slide-ot?')">🗑️ Törlés</button>
+<div class="form-card" id="home-hero">
+  <h6 class="fw-black mb-2" style="color:var(--navy)">Főoldali hősáv — öt szerkeszthető irány</h6>
+  <p class="text-muted">Mindegyik panel saját menüfeliratot, címet, leírást, képet vagy videót kap. A céloldalak kötöttek, így a hirdetési és regisztrációs útvonalak nem változnak.</p>
+  <?php if (!empty($homeHeroSaveError)): ?>
+    <div class="alert alert-danger rounded-3" role="alert"><?= h($homeHeroSaveError) ?></div>
+  <?php elseif (!empty($msgType) && $msgType === 'success' && isset($_POST['save_home_hero'])): ?>
+    <div class="alert alert-success rounded-3" role="status"><?= h($msg ?? 'A főoldali menük mentése sikerült.') ?></div>
+  <?php endif; ?>
+  <form method="post" enctype="multipart/form-data" action="?tab=content#home-hero">
+    <input type="hidden" name="csrf_token" value="<?= h(hash_hmac('sha256', 'szakmester-home-hero', (string)($_COOKIE[AUTH_COOKIE] ?? ''))) ?>">
+    <?php foreach ($heroDefaultEntries as $heroIndex => $defaultEntry): ?>
+    <?php
+      $heroId = is_string($defaultEntry['id'] ?? null) ? $defaultEntry['id'] : '';
+      if ($heroId === '' || !isset($heroDestinations[$heroId])) continue;
+      $heroEntry = array_merge($defaultEntry, $heroStoredById[$heroId] ?? []);
+      foreach (['label', 'eyebrow', 'heading', 'description', 'cta'] as $heroTextField) {
+          if (!is_string($heroEntry[$heroTextField] ?? null)) $heroEntry[$heroTextField] = (string)($defaultEntry[$heroTextField] ?? '');
+      }
+      if (!empty($heroSubmittedEntries[$heroId]) && is_array($heroSubmittedEntries[$heroId])) {
+          foreach (['label', 'eyebrow', 'heading', 'description', 'cta'] as $heroTextField) {
+              if (is_string($heroSubmittedEntries[$heroId][$heroTextField] ?? null)) $heroEntry[$heroTextField] = $heroSubmittedEntries[$heroId][$heroTextField];
+          }
+          if (is_array($heroSubmittedEntries[$heroId]['compactLabel'] ?? null)) {
+              $heroEntry['compactLabel'] = array_values(array_filter($heroSubmittedEntries[$heroId]['compactLabel'], 'is_string'));
+          }
+      }
+      if (!isset($heroEntry['compactLabel']) || !is_array($heroEntry['compactLabel'])) $heroEntry['compactLabel'] = $defaultEntry['compactLabel'] ?? [$defaultEntry['label']];
+      $heroEntry['compactLabel'] = array_values(array_filter($heroEntry['compactLabel'], 'is_string'));
+      if (empty($heroEntry['compactLabel'])) $heroEntry['compactLabel'] = $defaultEntry['compactLabel'] ?? [$defaultEntry['label']];
+      $heroEntry['tileImage'] = homeHeroSafeMediaPath($heroEntry['tileImage'] ?? null, 'image')
+          ? $heroEntry['tileImage'] : $defaultEntry['tileImage'];
+      $heroMediaType = in_array($heroEntry['mediaType'] ?? null, ['image', 'video'], true) ? $heroEntry['mediaType'] : 'image';
+      if (!homeHeroSafeMediaPath($heroEntry['mediaUrl'] ?? null, $heroMediaType)) {
+          $heroMediaType = $defaultEntry['mediaType'];
+          $heroEntry['mediaUrl'] = $defaultEntry['mediaUrl'];
+      }
+    ?>
+    <div class="card mb-4 border-0 bg-light rounded-3">
+      <div class="card-body p-3 p-md-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+          <div>
+            <h6 class="fw-bold mb-1" style="color:var(--navy)">0<?= (int)$heroIndex + 1 ?> · <?= h($defaultEntry['label']) ?></h6>
+            <span class="small text-muted">Rögzített céloldal: <?= h($heroDestinations[$heroId]) ?></span>
+          </div>
         </div>
-        <div class="row g-2">
-          <div class="col-md-6"><label class="form-label fw-bold small">Kép fájlnév</label>
-            <input type="text" name="slide_image[]" class="form-control form-control-sm" value="<?= h($slide['image']??'hero-1.png') ?>" placeholder="hero-1.png"></div>
-          <div class="col-md-6"><label class="form-label fw-bold small">Badge szöveg</label>
-            <input type="text" name="slide_badge[]" class="form-control form-control-sm" value="<?= h($slide['badge']??'') ?>" placeholder="74+ szakma kategória"></div>
-          <div class="col-12"><label class="form-label fw-bold small">Főcím</label>
-            <input type="text" name="slide_title[]" class="form-control form-control-sm" value="<?= h($slide['title']??'') ?>"></div>
-          <div class="col-12"><label class="form-label fw-bold small">Alcím</label>
-            <textarea name="slide_subtitle[]" class="form-control form-control-sm" rows="2"><?= h($slide['subtitle']??'') ?></textarea></div>
-          <div class="col-md-6"><label class="form-label fw-bold small">CTA 1 szöveg</label>
-            <input type="text" name="slide_cta[]" class="form-control form-control-sm" value="<?= h($slide['cta']??'') ?>"></div>
-          <div class="col-md-6"><label class="form-label fw-bold small">CTA 1 link</label>
-            <input type="text" name="slide_ctaLink[]" class="form-control form-control-sm" value="<?= h($slide['ctaLink']??'/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester') ?>"></div>
-          <div class="col-md-6"><label class="form-label fw-bold small">CTA 2 szöveg</label>
-            <input type="text" name="slide_cta2[]" class="form-control form-control-sm" value="<?= h($slide['ctaSecondary']??'') ?>"></div>
-          <div class="col-md-6"><label class="form-label fw-bold small">CTA 2 link</label>
-            <input type="text" name="slide_cta2Link[]" class="form-control form-control-sm" value="<?= h($slide['ctaSecondaryLink']??'/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok') ?>"></div>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label fw-bold small">Menünév</label>
+            <input type="text" name="hero[<?= h($heroId) ?>][label]" class="form-control" maxlength="45" required value="<?= h($heroEntry['label'] ?? '') ?>">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-bold small">Rövid felirat a keskeny oszlopon (legfeljebb két sor)</label>
+            <?php for ($compactLine = 0; $compactLine < 2; $compactLine++): ?>
+              <input type="text" name="hero[<?= h($heroId) ?>][compactLabel][]" class="form-control form-control-sm mb-1" maxlength="24" <?= $compactLine === 0 ? 'required' : '' ?> aria-label="<?= h($defaultEntry['label']) ?> rövid felirat <?= $compactLine + 1 ?>. sora" placeholder="<?= $compactLine === 0 ? 'Első sor' : 'Második sor, opcionális' ?>" value="<?= h($heroEntry['compactLabel'][$compactLine] ?? '') ?>">
+            <?php endfor; ?>
+          </div>
+          <div class="col-12 col-lg-5">
+            <label class="form-label fw-bold small">Menü képe</label>
+            <img src="<?= h('../' . $heroEntry['tileImage']) ?>" alt="" loading="lazy" class="d-block rounded-3 mb-2" style="width:100%;height:140px;object-fit:cover;background:#e2e8f0">
+            <input type="file" name="hero_tile[<?= h($heroId) ?>]" class="form-control form-control-sm" accept="image/jpeg,image/png,image/webp">
+            <div class="form-text">JPG, PNG vagy WebP · legfeljebb 8 MB. Ha nem választ új fájlt, marad a jelenlegi.</div>
+          </div>
+          <div class="col-12 col-lg-7">
+            <label class="form-label fw-bold small">A kiválasztott tartalom — <?= h($heroMediaType === 'video' ? 'videó' : 'kép') ?></label>
+            <?php if ($heroMediaType === 'video'): ?>
+              <video src="<?= h('../' . $heroEntry['mediaUrl']) ?>" controls preload="metadata" class="d-block rounded-3 mb-2" style="width:100%;height:140px;object-fit:cover;background:#111827"></video>
+            <?php else: ?>
+              <img src="<?= h('../' . $heroEntry['mediaUrl']) ?>" alt="" loading="lazy" class="d-block rounded-3 mb-2" style="width:100%;height:140px;object-fit:cover;background:#e2e8f0">
+            <?php endif; ?>
+            <input type="file" name="hero_media[<?= h($heroId) ?>]" class="form-control form-control-sm" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm">
+            <div class="form-text">JPG / PNG / WebP legfeljebb 8 MB · MP4 / WebM legfeljebb 25 MB. Az új fájl típusa dönti el, kép vagy videó jelenik meg.</div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-bold small">Kis címsor</label>
+            <input type="text" name="hero[<?= h($heroId) ?>][eyebrow]" class="form-control" maxlength="80" value="<?= h($heroEntry['eyebrow'] ?? '') ?>">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-bold small">Főcím</label>
+            <input type="text" name="hero[<?= h($heroId) ?>][heading]" class="form-control" maxlength="110" required value="<?= h($heroEntry['heading'] ?? '') ?>">
+          </div>
+          <div class="col-12">
+            <label class="form-label fw-bold small">Leírás</label>
+            <textarea name="hero[<?= h($heroId) ?>][description]" class="form-control" rows="3" maxlength="600"><?= h($heroEntry['description'] ?? '') ?></textarea>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-bold small">Gomb felirata</label>
+            <input type="text" name="hero[<?= h($heroId) ?>][cta]" class="form-control" maxlength="55" required value="<?= h($heroEntry['cta'] ?? '') ?>">
+          </div>
         </div>
       </div>
     </div>
     <?php endforeach; ?>
-    <?php if (empty($sliders)): ?>
-    <div class="alert alert-secondary small">Még nincsenek sliderek. Adjon hozzá egyet az alábbi gombbal.</div>
-    <?php endif; ?>
-    <?php if (!empty($sliders)): ?>
-    <button type="submit" name="save_sliders" class="btn btn-orange px-5 me-2">💾 Sliderek mentése</button>
-    <?php endif; ?>
-    <button type="submit" name="add_slide" class="btn btn-outline-secondary px-4">➕ Új slide hozzáadása</button>
+    <div class="alert alert-info small rounded-3">A mentés megőrzi a védett admin-adatokat, és nem írja át a régi sliderbeállításokat.</div>
+    <button type="submit" name="save_home_hero" value="1" class="btn btn-orange px-5">Főoldali menük mentése</button>
   </form>
 </div>
 <?php elseif ($tab === 'analytics' && isAdmin()):

@@ -9,6 +9,7 @@ const image = (filename: string) => `${import.meta.env.BASE_URL}images/${filenam
 
 const directions = [
   {
+    id: "master",
     label: "Szakmesterek",
     compactLabel: ["Szak-", "mesterek"],
     eyebrow: "01 / Szakemberkereső",
@@ -21,6 +22,7 @@ const directions = [
     alt: "Asztalos dolgozik egy faanyagon a műhelyében",
   },
   {
+    id: "jobs",
     label: "Munkabörze",
     compactLabel: ["Munka-", "börze"],
     eyebrow: "02 / Feladatok és megbízások",
@@ -33,6 +35,7 @@ const directions = [
     alt: "Idős hölgy megmutatja a kertjét",
   },
   {
+    id: "worker",
     label: "Munkát keresek",
     compactLabel: ["Munkát", "keresek"],
     eyebrow: "03 / Munkavállalóknak",
@@ -45,6 +48,7 @@ const directions = [
     alt: "Szakember villamos munkán dolgozik",
   },
   {
+    id: "ads",
     label: "Mesterhirdetések",
     compactLabel: ["Mester-", "hirdetések"],
     eyebrow: "04 / Mestereknek",
@@ -57,6 +61,7 @@ const directions = [
     alt: "Szakemberek közösen néznek át egy tervrajzot a műhelyben",
   },
   {
+    id: "shop",
     label: "Webshop",
     compactLabel: ["Webshop"],
     eyebrow: "05 / Webshop",
@@ -70,13 +75,102 @@ const directions = [
   },
 ] as const;
 
+type HeroEntry = {
+  id: string;
+  label: string;
+  compactLabel: string[];
+  eyebrow: string;
+  heading: string;
+  description: string;
+  cta: string;
+  tileImage: string;
+  mediaType: "image" | "video";
+  mediaUrl: string;
+};
+
+const localMedia = (path: unknown, kind: "image" | "video", fallback: string) =>
+  typeof path === "string" &&
+  /^images\/[a-zA-Z0-9/_-]+\.(?:jpe?g|png|webp|gif|mp4|webm)$/i.test(path) &&
+  !path.includes("..") &&
+  (kind === "video" ? /\.(?:mp4|webm)$/i : /\.(?:jpe?g|png|webp|gif)$/i).test(path)
+    ? `${import.meta.env.BASE_URL}${path}`
+    : fallback;
+
+function mergeHeroEntries(entries: unknown): HeroEntry[] {
+  const byId = new Map(
+    Array.isArray(entries)
+      ? entries.filter((item): item is Record<string, unknown> => !!item && typeof item === "object")
+          .map((item) => [item.id, item] as const)
+      : []
+  );
+  return directions.map((fallback) => {
+    const saved = byId.get(fallback.id);
+    const text = (key: "label" | "eyebrow" | "heading" | "description" | "cta", original: string, optional = false) =>
+      typeof saved?.[key] === "string" && (optional || (saved[key] as string).trim())
+        ? (saved[key] as string).trim()
+        : original;
+    const requestedType = saved?.mediaType === "video" ? "video" : "image";
+    const mediaUrl = localMedia(saved?.mediaUrl, requestedType, "");
+    const compactLabel = Array.isArray(saved?.compactLabel) &&
+      saved.compactLabel.length >= 1 && saved.compactLabel.length <= 2 &&
+      saved.compactLabel.every((line: unknown) => typeof line === "string" && !!line.trim() && line.length <= 24)
+        ? saved.compactLabel as string[]
+        : fallback.compactLabel.slice();
+    return {
+      id: fallback.id,
+      label: text("label", fallback.label),
+      compactLabel,
+      eyebrow: text("eyebrow", fallback.eyebrow, true),
+      heading: text("heading", fallback.heading),
+      description: text("description", fallback.description, true),
+      cta: text("cta", fallback.cta),
+      tileImage: localMedia(saved?.tileImage, "image", fallback.image),
+      mediaType: mediaUrl ? requestedType : "image",
+      mediaUrl: mediaUrl || fallback.image,
+    };
+  });
+}
+
 export function HeroSlider({ paused = false }: { paused?: boolean }) {
+  const [entries, setEntries] = useState<HeroEntry[]>(() => mergeHeroEntries(null));
   const [active, setActive] = useState(0);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(
     () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
   );
+  const [videoFailed, setVideoFailed] = useState(false);
+
+  useEffect(() => {
+    let mounted = true;
+    const base = import.meta.env.BASE_URL;
+    const load = async () => {
+      // Loopia serves the protected admin configuration through PHP. Vite's local
+      // preview cannot execute PHP, so it uses the bundled default JSON instead.
+      try {
+        const response = await fetch(`${base}api/content.php`, { cache: "no-store" });
+        if (response.ok && response.headers.get("content-type")?.includes("application/json")) {
+          const data = await response.json();
+          if (Array.isArray(data?.homeHero?.entries)) {
+            if (mounted) setEntries(mergeHeroEntries(data.homeHero.entries));
+            return;
+          }
+        }
+      } catch (error) {
+        console.warn("A slider adminbeállításai nem érhetők el; helyi alapadatok betöltése.", error);
+      }
+      try {
+        const response = await fetch(`${base}data/home-hero-defaults.json`, { cache: "no-store" });
+        if (!response.ok) throw new Error(`Hero defaults: ${response.status}`);
+        const data = await response.json();
+        if (mounted) setEntries(mergeHeroEntries(data.entries));
+      } catch (error) {
+        console.error("A slider beállításai nem tölthetők be; a beépített adatok látszanak.", error);
+      }
+    };
+    void load();
+    return () => { mounted = false; };
+  }, []);
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -88,11 +182,12 @@ export function HeroSlider({ paused = false }: { paused?: boolean }) {
   const rotationPaused = hovered || focused || reducedMotion;
   useEffect(() => {
     if (rotationPaused) return;
-    const timeout = window.setTimeout(() => setActive((index) => (index + 1) % directions.length), 8000);
+    const timeout = window.setTimeout(() => setActive((index) => (index + 1) % entries.length), 8000);
     return () => window.clearTimeout(timeout);
-  }, [active, rotationPaused]);
+  }, [active, rotationPaused, entries.length]);
 
-  const current = directions[active];
+  const current = entries[active];
+  useEffect(() => setVideoFailed(false), [active, current.mediaUrl]);
 
   return (
     <section
@@ -114,10 +209,12 @@ export function HeroSlider({ paused = false }: { paused?: boolean }) {
           <span className="direction-hero__count">01 — 05</span>
         </div>
         <nav className="direction-hero__columns" aria-label="Válasszon területet">
-          {directions.map((direction, index) => (
+          {entries.map((direction, index) => {
+            const fallback = directions[index];
+            return (
             <Link
-              key={direction.label}
-              href={direction.href}
+              key={direction.id}
+              href={fallback.href}
               className={`direction-hero__column${index === active ? " is-active" : ""}`}
               aria-label={`${direction.label} oldal megnyitása`}
               aria-current={index === active ? "true" : undefined}
@@ -127,7 +224,7 @@ export function HeroSlider({ paused = false }: { paused?: boolean }) {
             >
               <span
                 className="direction-hero__column-art"
-                style={{ backgroundImage: `url("${direction.image}")` }}
+                style={{ backgroundImage: `url("${direction.tileImage}")` }}
                 aria-hidden="true"
               />
               <span className="direction-hero__column-number" aria-hidden="true">0{index + 1}</span>
@@ -139,7 +236,8 @@ export function HeroSlider({ paused = false }: { paused?: boolean }) {
                 <small>Oldal megnyitása ↗</small>
               </span>
             </Link>
-          ))}
+            );
+          })}
         </nav>
         <div className="direction-hero__rail" aria-hidden="true">
           <span key={`${active}-${rotationPaused ? "pause" : "run"}`} />
@@ -147,22 +245,37 @@ export function HeroSlider({ paused = false }: { paused?: boolean }) {
       </div>
 
       <div className="direction-hero__right">
-        {directions.map((direction, index) => (
+        {entries.map((direction, index) => (
           <img
-            key={direction.label}
+            key={direction.id}
             className={`direction-hero__image${index === active ? " is-active" : ""}`}
-            src={direction.image}
-            alt={index === active ? direction.alt : ""}
+            src={direction.mediaType === "image" ? direction.mediaUrl : direction.tileImage}
+            alt={index === active ? directions[index].alt : ""}
             aria-hidden={index !== active}
             loading={index === 0 ? "eager" : "lazy"}
             fetchPriority={index === 0 ? "high" : "auto"}
             onError={(event) => {
-              if (event.currentTarget.src !== new URL(direction.fallback, window.location.href).href) {
-                event.currentTarget.src = direction.fallback;
+              if (event.currentTarget.src !== new URL(directions[index].fallback, window.location.href).href) {
+                event.currentTarget.src = directions[index].fallback;
               }
             }}
           />
         ))}
+        {current.mediaType === "video" && !videoFailed && (
+          <video
+            key={current.mediaUrl}
+            className="direction-hero__video"
+            src={current.mediaUrl}
+            poster={current.tileImage}
+            autoPlay={!reducedMotion}
+            muted
+            playsInline
+            loop
+            controls={reducedMotion}
+            preload="metadata"
+            onError={() => setVideoFailed(true)}
+          />
+        )}
         <div className="direction-hero__shade" aria-hidden="true" />
         <div className="direction-hero__topline" aria-hidden="true">
           <span>Öt irány. Egy hely.</span>
@@ -172,7 +285,7 @@ export function HeroSlider({ paused = false }: { paused?: boolean }) {
           <p className="direction-hero__eyebrow">{current.eyebrow}{paused ? " / Tájékoztató" : ""}</p>
           <h2>{current.heading}</h2>
           <p>{current.description}</p>
-          <Link href={current.href} className="direction-hero__cta" data-testid="link-hero-active-cta">
+          <Link href={directions[active].href} className="direction-hero__cta" data-testid="link-hero-active-cta">
             {current.cta}
             <ArrowUpRight aria-hidden="true" />
           </Link>
