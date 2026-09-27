@@ -5,6 +5,8 @@ export type NewsItem = {
   type: "news" | "offer" | "notice";
   title: string;
   body: string;
+  mediaType: "none" | "image" | "video";
+  mediaPath: string;
   linkLabel: string;
   linkUrl: string;
   expiresAt: string;
@@ -13,12 +15,17 @@ export type NewsItem = {
 
 function parseNews(value: unknown): NewsItem[] {
   if (!Array.isArray(value)) throw new Error("Érvénytelen hírválasz.");
-  return value.filter((row): row is NewsItem =>
+  return value.filter((row) =>
     row !== null && typeof row === "object" && Number.isInteger(row.id) &&
     ["news", "offer", "notice"].includes(row.type) &&
-    typeof row.title === "string" && typeof row.body === "string" &&
-    typeof row.linkLabel === "string" && typeof row.linkUrl === "string" &&
-    typeof row.expiresAt === "string" && typeof row.createdAt === "string");
+     typeof row.title === "string" && typeof row.body === "string" &&
+     typeof row.linkLabel === "string" && typeof row.linkUrl === "string" &&
+     typeof row.expiresAt === "string" && typeof row.createdAt === "string")
+    .map((row) => ({
+      ...row,
+      mediaType: row.mediaType === "image" || row.mediaType === "video" ? row.mediaType : "none",
+      mediaPath: typeof row.mediaPath === "string" ? row.mediaPath : "",
+    } as NewsItem));
 }
 
 export function useNews() {

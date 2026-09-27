@@ -36,6 +36,13 @@ export function HomePromotions() {
               return (
                 <article key={item.id} className="flex min-w-0 flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
                   <span className={`w-fit rounded-full px-3 py-1 text-xs font-black uppercase tracking-wide ${item.type === "offer" ? "bg-orange-100 text-orange-700" : item.type === "notice" ? "bg-blue-100 text-blue-800" : "bg-slate-100 text-[#0f1f4a]"}`}>{label}</span>
+                   {item.mediaPath && item.mediaType !== "none" && safeImageSrc(item.mediaPath) && (
+                     <div className="mt-4 h-[150px] overflow-hidden rounded-xl bg-slate-100">
+                       {item.mediaType === "video"
+                         ? <video src={safeImageSrc(item.mediaPath) ?? undefined} controls playsInline preload="metadata" className="h-full w-full object-contain" aria-label={`Videó: ${item.title}`} />
+                         : <img src={safeImageSrc(item.mediaPath) ?? undefined} alt={item.title} loading="lazy" className="h-full w-full object-cover" />}
+                     </div>
+                   )}
                   <h3 className="mt-4 text-xl font-black text-[#0f1f4a]">{item.title}</h3>
                   <p className="mt-3 flex-1 whitespace-pre-line break-words leading-relaxed text-slate-700">{item.body}</p>
                   {item.expiresAt && !Number.isNaN(Date.parse(item.expiresAt)) &&

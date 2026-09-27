@@ -675,6 +675,32 @@ if ($tab === 'news' && canDo('news') && $_SERVER['REQUEST_METHOD'] === 'POST') {
             $title = trim(is_string($_POST['title'] ?? null) ? $_POST['title'] : '');
             $body = trim(is_string($_POST['body'] ?? null) ? $_POST['body'] : '');
             $type = $_POST['type'] ?? '';
+            $mediaType = is_string($_POST['mediaType'] ?? null) ? $_POST['mediaType'] : 'none';
+            $upload = $_FILES['newsMedia'] ?? null;
+            $uploadedMediaPath = '';
+            $mediaError = '';
+            if (!in_array($mediaType, ['none', 'image', 'video'], true)) $mediaError = 'Válasszon érvényes médiatípust.';
+            if ($upload && ($upload['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
+                if ($mediaType === 'none') $mediaError = 'Feltöltéshez előbb válasszon képet vagy videót.';
+                elseif (($upload['error'] ?? UPLOAD_ERR_OK) !== UPLOAD_ERR_OK) $mediaError = 'A feltöltés hibával leállt (kód: ' . (int)$upload['error'] . '). Ellenőrizze a szerver feltöltési korlátját.';
+                elseif (!is_uploaded_file($upload['tmp_name'] ?? '')) $mediaError = 'A feltöltött fájl nem érvényes.';
+                elseif (($upload['size'] ?? 0) < 1 || $upload['size'] > ($mediaType === 'image' ? 5 : 25) * 1024 * 1024) $mediaError = $mediaType === 'image' ? 'A kép legfeljebb 5 MB lehet.' : 'A videó legfeljebb 25 MB lehet.';
+                else {
+                    $mime = (new finfo(FILEINFO_MIME_TYPE))->file($upload['tmp_name']);
+                    if ($mediaType === 'image') {
+                        $imageInfo = @getimagesize($upload['tmp_name']);
+                        $extensions = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
+                        if (!$imageInfo || ($imageInfo['mime'] ?? '') !== $mime || !isset($extensions[$mime])
+                            || $imageInfo[0] > 4096 || $imageInfo[1] > 4096) {
+                            $mediaError = 'Csak valódi, legfeljebb 4096 × 4096 pixeles JPG, PNG vagy WebP kép tölthető fel.';
+                        }
+                    } else {
+                        $extensions = ['video/mp4' => 'mp4', 'video/webm' => 'webm'];
+                        if (!isset($extensions[$mime])) $mediaError = 'Csak MP4 vagy WebM videó tölthető fel.';
+                    }
+                    if ($mediaError === '') $uploadedMediaPath = '/images/news/' . bin2hex(random_bytes(16)) . '.' . $extensions[$mime];
+                }
+            }
             $linkLabel = trim(is_string($_POST['linkLabel'] ?? null) ? $_POST['linkLabel'] : '');
             $linkUrl = trim(is_string($_POST['linkUrl'] ?? null) ? $_POST['linkUrl'] : '');
             $expiryInput = trim(is_string($_POST['expiresAt'] ?? null) ? $_POST['expiresAt'] : '');
@@ -691,18 +717,40 @@ if ($tab === 'news' && canDo('news') && $_SERVER['REQUEST_METHOD'] === 'POST') {
                 || mb_strlen($body) < 10 || mb_strlen($body) > 4000
                 || !in_array($type, ['news', 'offer', 'notice'], true)
                 || mb_strlen($linkLabel) > 60 || strlen($linkUrl) > 500 || !$validLink
-                || ($linkUrl !== '' && $linkLabel === '') || ($expiryInput !== '' && $expiresAt === '')) {
-                $msg = 'Ellenőrizze a címet, szöveget, típust, linket és a lejárati dátumot.';
+                || ($linkUrl !== '' && $linkLabel === '') || ($expiryInput !== '' && $expiresAt === '') || $mediaError !== '') {
+                $msg = $mediaError ?: 'Ellenőrizze a címet, szöveget, típust, linket és a lejárati dátumot.';
                 $msgType = 'danger';
                 $action = $newsId ? 'edit' : 'add';
                 $id = $newsId ?: null;
             } else {
                 $old = $existingIndex !== false ? $newsItems[$existingIndex] : [];
+                $previousPath = (string)($old['mediaPath'] ?? '');
+                $mediaPath = $mediaType !== 'none' && ($old['mediaType'] ?? '') === $mediaType
+                    ? $previousPath : '';
+                if ($uploadedMediaPath !== '') $mediaPath = $uploadedMediaPath;
+                if ($mediaType !== 'none' && $mediaPath === '') {
+                    $mediaError = 'A kiválasztott képhez vagy videóhoz töltsön fel fájlt.';
+                }
+                $storedPath = '';
+                if ($uploadedMediaPath !== '' && $mediaError === '') {
+                    $mediaDir = __DIR__ . '/../images/news';
+                    if (!is_dir($mediaDir) && !@mkdir($mediaDir, 0755, true) && !is_dir($mediaDir)) {
+                        $mediaError = 'A hírek médiamappája nem hozható létre.';
+                    } else {
+                        $storedPath = __DIR__ . '/..' . $uploadedMediaPath;
+                        if (!@move_uploaded_file($upload['tmp_name'], $storedPath)) {
+                            $storedPath = '';
+                            $mediaError = 'A médiafájl mentése sikertelen.';
+                        }
+                    }
+                }
                 $entry = [
                     'id' => $newsId ?: nextId($newsItems),
                     'type' => $type,
                     'title' => $title,
                     'body' => $body,
+                    'mediaType' => $mediaType,
+                    'mediaPath' => $mediaPath,
                     'linkLabel' => $linkLabel,
                     'linkUrl' => $linkUrl,
                     'expiresAt' => $expiresAt,
@@ -710,12 +758,20 @@ if ($tab === 'news' && canDo('news') && $_SERVER['REQUEST_METHOD'] === 'POST') {
                     'createdAt' => $old['createdAt'] ?? gmdate(DateTimeInterface::ATOM),
                     'updatedAt' => gmdate(DateTimeInterface::ATOM),
                 ];
-                if ($existingIndex !== false) $newsItems[$existingIndex] = $entry;
-                else $newsItems[] = $entry;
-                if (writeJson(NEWS_FILE, $newsItems)) {
-                    $msg = $newsId ? 'Bejegyzés módosítva.' : 'Új bejegyzés létrehozva.';
-                    $action = ''; $id = null;
-                } else { $msg = 'A mentés sikertelen. Ellenőrizze a tárhely írási jogát.'; $msgType = 'danger'; }
+                if ($mediaError !== '') {
+                    $msg = $mediaError; $msgType = 'danger';
+                    $action = $newsId ? 'edit' : 'add'; $id = $newsId ?: null;
+                } else {
+                    if ($existingIndex !== false) $newsItems[$existingIndex] = $entry;
+                    else $newsItems[] = $entry;
+                    if (writeJson(NEWS_FILE, $newsItems)) {
+                        $msg = $newsId ? 'Bejegyzés módosítva.' : 'Új bejegyzés létrehozva.';
+                        $action = ''; $id = null;
+                    } else {
+                        if ($storedPath !== '') @unlink($storedPath);
+                        $msg = 'A mentés sikertelen. Ellenőrizze a tárhely írási jogát.'; $msgType = 'danger';
+                    }
+                }
             }
         } elseif (in_array($newsAction, ['toggle', 'delete'], true) && $existingIndex !== false) {
             if ($newsAction === 'delete') array_splice($newsItems, $existingIndex, 1);
@@ -3737,11 +3793,14 @@ elseif ($tab === 'settings' && isAdmin()): ?>
     ? (current(array_filter($newsItems, fn($entry) => (int)($entry['id'] ?? 0) === $id)) ?: null)
     : null;
   if ($msgType === 'danger' && ($_POST['news_action'] ?? '') === 'save') {
+    $savedMediaPath = $editNews['mediaPath'] ?? '';
     $editNews = [
       'id' => $id,
       'type' => $_POST['type'] ?? 'news',
       'title' => $_POST['title'] ?? '',
       'body' => $_POST['body'] ?? '',
+      'mediaType' => $_POST['mediaType'] ?? 'none',
+      'mediaPath' => $savedMediaPath,
       'linkLabel' => $_POST['linkLabel'] ?? '',
       'linkUrl' => $_POST['linkUrl'] ?? '',
       'expiresAt' => $_POST['expiresAt'] ?? '',
@@ -3759,11 +3818,11 @@ elseif ($tab === 'settings' && isAdmin()): ?>
   <h5 class="mb-0 fw-black" style="color:var(--navy)">📰 Hírek és ajánlatok (<?= count($newsItems) ?>)</h5>
   <a href="?tab=news&action=add" class="btn btn-orange btn-sm">+ Új bejegyzés</a>
 </div>
-<p class="text-muted">A publikált hírek, ajánlatok és értesítések a főoldal „Hírek és ajánlatok” szakaszában jelennek meg. Ez <strong>nem</strong> küld e-mailt vagy push értesítést a látogatóknak.</p>
+  <p class="text-muted">A publikált hírek, ajánlatok és értesítések a főoldal „Hírek és ajánlatok” szakaszában jelennek meg. Kép vagy videó a meglévő, kis méretű kártyán belül jelenik meg. Ez <strong>nem</strong> küld e-mailt vagy push értesítést a látogatóknak.</p>
 <?php if ($action === 'add' || $action === 'edit'): ?>
 <div class="form-card mb-4">
   <h5 class="fw-black mb-3" style="color:var(--navy)"><?= $action === 'edit' ? 'Bejegyzés szerkesztése' : 'Új hír, ajánlat vagy értesítés' ?></h5>
-  <form method="post" action="?tab=news">
+  <form method="post" action="?tab=news" enctype="multipart/form-data">
     <input type="hidden" name="csrf_token" value="<?= h($newsCsrf) ?>">
     <input type="hidden" name="news_action" value="save">
     <input type="hidden" name="news_id" value="<?= (int)($editNews['id'] ?? 0) ?>">
@@ -3780,6 +3839,25 @@ elseif ($tab === 'settings' && isAdmin()): ?>
       </div>
       <div class="col-12"><label for="news-body" class="form-label fw-bold">Szöveg *</label>
         <textarea id="news-body" name="body" class="form-control" rows="6" required minlength="10" maxlength="4000"><?= h($editNews['body'] ?? '') ?></textarea>
+      </div>
+      <div class="col-md-4"><label for="news-media-type" class="form-label fw-bold">Média (opcionális)</label>
+        <select id="news-media-type" name="mediaType" class="form-select">
+          <?php foreach (['none'=>'Nincs – csak szöveg', 'image'=>'Kép', 'video'=>'Videó'] as $key=>$label): ?>
+          <option value="<?= $key ?>" <?= ($editNews['mediaType'] ?? 'none') === $key ? 'selected' : '' ?>><?= $label ?></option>
+          <?php endforeach; ?>
+        </select>
+      </div>
+      <div class="col-md-8"><label for="news-media" class="form-label fw-bold">Kép vagy videó feltöltése</label>
+        <input id="news-media" name="newsMedia" type="file" class="form-control" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm">
+        <div class="form-text">Kép: javasolt 1200 × 675 px (16:9), JPG/PNG/WebP, legfeljebb 5 MB és 4096 × 4096 px. Videó: 16:9, MP4/WebM, legfeljebb 25 MB; rövid, webre tömörített felvétel ajánlott. A média a kártyán belül, legfeljebb 150 px magas sávban jelenik meg. Új fájl választása lecseréli a meglévőt; a „Nincs” választás eltávolítja a bejegyzésből.</div>
+        <?php if (!empty($editNews['mediaPath']) && preg_match('~^/images/news/[a-f0-9]{32}\.(?:jpg|png|webp|mp4|webm)$~', $editNews['mediaPath'])): ?>
+          <div class="form-text fw-bold">Jelenlegi fájl: <?= h(basename($editNews['mediaPath'])) ?></div>
+          <?php if (($editNews['mediaType'] ?? '') === 'video'): ?>
+            <video src="<?= h($editNews['mediaPath']) ?>" controls preload="metadata" style="display:block;width:100%;max-width:360px;max-height:150px;margin-top:8px;background:#f1f5f9"></video>
+          <?php elseif (($editNews['mediaType'] ?? '') === 'image'): ?>
+            <img src="<?= h($editNews['mediaPath']) ?>" alt="A bejegyzés jelenlegi képe" style="display:block;width:100%;max-width:360px;height:150px;object-fit:cover;margin-top:8px;border-radius:8px">
+          <?php endif; ?>
+        <?php endif; ?>
       </div>
       <div class="col-md-6"><label for="news-link-label" class="form-label fw-bold">Gomb felirata (opcionális)</label>
         <input id="news-link-label" name="linkLabel" class="form-control" maxlength="60" placeholder="Részletek" value="<?= h($editNews['linkLabel'] ?? '') ?>">

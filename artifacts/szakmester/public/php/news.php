@@ -29,6 +29,9 @@ foreach ($items as $item) {
         'type' => in_array($item['type'] ?? '', ['news', 'offer', 'notice'], true) ? $item['type'] : 'news',
         'title' => (string)$item['title'],
         'body' => (string)$item['body'],
+        'mediaType' => in_array($item['mediaType'] ?? '', ['image', 'video'], true) ? $item['mediaType'] : 'none',
+        'mediaPath' => preg_match('~^/images/news/[a-f0-9]{32}\.(?:jpg|png|webp|mp4|webm)$~', (string)($item['mediaPath'] ?? ''))
+            ? (string)$item['mediaPath'] : '',
         'linkLabel' => (string)($item['linkLabel'] ?? ''),
         'linkUrl' => (string)($item['linkUrl'] ?? ''),
         'expiresAt' => (string)$expires,

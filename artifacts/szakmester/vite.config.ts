@@ -71,6 +71,16 @@ export default defineConfig({
         changeOrigin: true,
         rewrite: (url) => url.slice(previewPrefix.length),
       },
+      [`${previewPrefix}/images/news/`]: {
+        target: "https://www.szakmester.hu",
+        changeOrigin: true,
+        rewrite: (url) => url.slice(previewPrefix.length),
+      },
+      [`${previewPrefix}/php/news.php`]: {
+        target: "https://www.szakmester.hu",
+        changeOrigin: true,
+        rewrite: (url) => url.slice(previewPrefix.length),
+      },
       [`${previewPrefix}/api/banners.php`]: {
         target: "https://www.szakmester.hu",
         changeOrigin: true,
