@@ -2413,6 +2413,12 @@ $editPW = ($action === 'edit-munkas' && $id) ? (current(array_filter($allPending
     <div class="fw-black fs-5" style="color:var(--navy)">✏️ Mester regisztráció szerkesztése</div>
     <span class="bc bc-pend ms-2">⏳ Jóváhagyásra vár</span>
   </div>
+  <div class="alert alert-light border mb-3">
+    <strong>Kért csomag:</strong> <?= h($editPM['requestedPlan'] ?? 'Nincs megadva') ?>
+    <span class="text-muted">(csak kérés, nem jelent jóváhagyást vagy aktiválást)</span><br>
+    <strong>Kért extrák:</strong>
+    <?= !empty($editPM['requestedExtras']) ? h(implode(', ', $editPM['requestedExtras'])) : 'Nincs' ?>
+  </div>
   <form method="post" action="?tab=pending&action=save-mester-edit&id=<?= $editPM['id'] ?>">
     <div class="row g-2">
       <div class="col-md-3"><label class="form-label fw-bold">Keresztnév *</label><input name="firstName" class="form-control" value="<?= h($editPM['firstName']??'') ?>" required></div>
@@ -2496,6 +2502,8 @@ $editPW = ($action === 'edit-munkas' && $id) ? (current(array_filter($allPending
         <div class="fw-bold"><?= h(trim(($pm['firstName']??'').' '.($pm['lastName']??''))) ?></div>
         <?php if(!empty($pm['companyName'])): ?><small class="text-muted"><?= h($pm['companyName']) ?></small><?php endif; ?>
         <?php if(!empty($pm['displayName'])): ?><div><small class="text-muted">Megjelenő: <?= h($pm['displayName']) ?></small></div><?php endif; ?>
+        <div><small class="text-muted">Kért csomag: <?= h($pm['requestedPlan'] ?? 'Nincs megadva') ?></small></div>
+        <div><small class="text-muted">Kért extrák: <?= !empty($pm['requestedExtras']) ? h(implode(', ', $pm['requestedExtras'])) : 'Nincs' ?></small></div>
       </td>
       <td><a href="mailto:<?= h($pm['email']??'') ?>"><?= h($pm['email']??'-') ?></a></td>
       <td><?= h($pm['phone']??'-') ?><?php if(!empty($pm['whatsapp'])): ?><br><small class="text-success">WA: <?= h($pm['whatsapp']) ?></small><?php endif; ?></td>

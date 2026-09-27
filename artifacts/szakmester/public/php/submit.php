@@ -40,6 +40,47 @@ if (strlen($raw) > 16384) {
 }
 $data = json_decode($raw, true);
 if (!is_array($data)) $data = [];
+$rawData = json_decode($raw);
+
+function configuredMasterPlanSlugs(): ?array {
+    $adminPricing = __DIR__ . '/../admin-data/pricing.json';
+    $pricingFile = is_file($adminPricing)
+        ? $adminPricing
+        : __DIR__ . '/../data/pricing-default.json';
+    $contents = @file_get_contents($pricingFile);
+    if (!is_string($contents)) return null;
+    $pricing = json_decode($contents, true);
+    if (!is_array($pricing) || !isset($pricing['plans']) || !is_array($pricing['plans'])) return null;
+    $slugs = [];
+    foreach ($pricing['plans'] as $plan) {
+        if (is_array($plan) && is_string($plan['slug'] ?? null)) $slugs[] = $plan['slug'];
+    }
+    return array_values(array_unique($slugs));
+}
+
+function validateRequestedMasterPlan(array &$data): ?string {
+    $supportedPlans = ['minimalista', 'profi', 'maximalista'];
+    $configuredPlans = configuredMasterPlanSlugs();
+    if ($configuredPlans === null) return 'unavailable';
+
+    $plan = $data['requestedPlan'] ?? null;
+    $extras = $data['requestedExtras'] ?? null;
+    $allowedExtras = ['kiemelt-megjelenes', 'mesterhirdetotabla', 'hataron-tuli-megjelenes'];
+    if (!is_string($plan) || !in_array($plan, $supportedPlans, true)
+        || !in_array($plan, $configuredPlans, true)
+        || !is_array($extras) || count($extras) > 3
+        || ($extras !== [] && array_keys($extras) !== range(0, count($extras) - 1))) {
+        return 'invalid';
+    }
+    $seenExtras = [];
+    foreach ($extras as $extra) {
+        if (!is_string($extra) || !in_array($extra, $allowedExtras, true) || isset($seenExtras[$extra])) return 'invalid';
+        $seenExtras[$extra] = true;
+    }
+    $data['requestedPlan'] = $plan;
+    $data['requestedExtras'] = array_values($extras);
+    return null;
+}
 
 if ($type === 'insurance') {
     if (!empty($data['website'])) {
@@ -61,6 +102,26 @@ if ($type === 'insurance') {
     $data['name'] = $name;
     $data['phone'] = $phone;
     $data['email'] = $email;
+}
+if ($type === 'register-master') {
+    $requestError = is_object($rawData) && property_exists($rawData, 'requestedExtras')
+        && is_array($rawData->requestedExtras)
+        ? validateRequestedMasterPlan($data)
+        : 'invalid';
+    if ($requestError !== null) {
+        if ($requestError === 'unavailable') {
+            http_response_code(503);
+            echo json_encode(['error' => 'A csomagbeállítások jelenleg nem érhetők el.'], JSON_UNESCAPED_UNICODE);
+        } else {
+            http_response_code(422);
+            echo json_encode(['error' => 'Érvénytelen csomag- vagy extra-választás.'], JSON_UNESCAPED_UNICODE);
+        }
+        exit;
+    }
+}
+// Pending registration records are review data, not credential storage.
+if (in_array($type, ['register-master', 'register-worker', 'register-megrendelo'], true)) {
+    unset($data['password'], $data['password2']);
 }
 $from = 'noreply@szakmester.hu';
 
@@ -331,6 +392,8 @@ switch ($type) {
         $body .= nl() . "PROFIL ADATOK:" . nl();
         $body .= "Megjelenő név: " . s($data, 'displayName') . nl();
         $body .= "Kategóriák: " . implode(', ', $data['categorySlugs'] ?? [$data['categorySlug'] ?? '']) . nl();
+        $body .= "Kért csomag (nem aktivál): " . s($data, 'requestedPlan') . nl();
+        $body .= "Kért extrák (nem aktivál): " . implode(', ', $data['requestedExtras'] ?? []) . nl();
         $body .= "Alkategóriák: " . implode(', ', array_map(static fn($child) =>
             ($child['parentSlug'] ?? '') . ' / ' . ($child['slug'] ?? ''), $data['subcategories'] ?? [])) . nl();
         $body .= "Leírás: "        . s($data, 'description')  . nl();
@@ -347,7 +410,6 @@ switch ($type) {
         $body .= nl() . str_repeat('-', 50) . nl();
         $body .= "🔐 ADMIN HOZZÁFÉRÉS:" . nl();
         $body .= "Admin panel: https://www.szakmester.hu/admin/" . nl();
-        $body .= "Jelszó: szakmester2024" . nl();
         $body .= str_repeat('-', 50) . nl();
         if (!savePending('mester', $data)) {
             http_response_code(500);
@@ -382,7 +444,6 @@ switch ($type) {
         $body .= nl() . str_repeat('-', 50) . nl();
         $body .= "🔐 ADMIN HOZZÁFÉRÉS:" . nl();
         $body .= "Admin panel: https://www.szakmester.hu/admin/" . nl();
-        $body .= "Jelszó: szakmester2024" . nl();
         $body .= str_repeat('-', 50) . nl();
         if (!savePending('munkas', $data)) {
             http_response_code(500);
@@ -402,7 +463,6 @@ switch ($type) {
         $body .= nl() . str_repeat('-', 50) . nl();
         $body .= "🔐 ADMIN HOZZÁFÉRÉS:" . nl();
         $body .= "Admin panel: https://www.szakmester.hu/admin/" . nl();
-        $body .= "Jelszó: szakmester2024" . nl();
         $body .= str_repeat('-', 50) . nl();
         if (!savePending('megrendelo', $data)) {
             http_response_code(500);
