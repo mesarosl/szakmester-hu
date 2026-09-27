@@ -221,6 +221,14 @@ function writeJson(string $f, array $d): bool {
     $json = json_encode($d, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
     return $json !== false && file_put_contents($f, $json, LOCK_EX) === strlen($json);
 }
+function cleanupNewsMedia(string $path, array $remainingItems): void {
+    if (!preg_match('~^/images/news/[a-f0-9]{32}\.(?:jpg|png|webp|mp4|webm)$~D', $path)) return;
+    foreach ($remainingItems as $item) {
+        if (($item['mediaPath'] ?? '') === $path) return;
+    }
+    $file = __DIR__ . '/..' . $path;
+    if (is_file($file)) @unlink($file);
+}
 function homeHeroTextLength(string $value): int {
     if (function_exists('mb_strlen')) return mb_strlen($value, 'UTF-8');
     $matched = preg_match_all('/./us', $value, $characters);
@@ -765,6 +773,7 @@ if ($tab === 'news' && canDo('news') && $_SERVER['REQUEST_METHOD'] === 'POST') {
                     if ($existingIndex !== false) $newsItems[$existingIndex] = $entry;
                     else $newsItems[] = $entry;
                     if (writeJson(NEWS_FILE, $newsItems)) {
+                        if ($previousPath !== '' && $previousPath !== $mediaPath) cleanupNewsMedia($previousPath, $newsItems);
                         $msg = $newsId ? 'Bejegyzés módosítva.' : 'Új bejegyzés létrehozva.';
                         $action = ''; $id = null;
                     } else {
@@ -774,9 +783,13 @@ if ($tab === 'news' && canDo('news') && $_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
             }
         } elseif (in_array($newsAction, ['toggle', 'delete'], true) && $existingIndex !== false) {
+            $removedPath = $newsAction === 'delete' ? (string)($newsItems[$existingIndex]['mediaPath'] ?? '') : '';
             if ($newsAction === 'delete') array_splice($newsItems, $existingIndex, 1);
             else $newsItems[$existingIndex]['published'] = empty($newsItems[$existingIndex]['published']);
-            if (writeJson(NEWS_FILE, $newsItems)) $msg = $newsAction === 'delete' ? 'Bejegyzés törölve.' : 'Megjelenés módosítva.';
+            if (writeJson(NEWS_FILE, $newsItems)) {
+                if ($removedPath !== '') cleanupNewsMedia($removedPath, $newsItems);
+                $msg = $newsAction === 'delete' ? 'Bejegyzés törölve.' : 'Megjelenés módosítva.';
+            }
             else { $msg = 'A módosítás sikertelen.'; $msgType = 'danger'; }
         } else { $msg = 'Nem található a kiválasztott bejegyzés.'; $msgType = 'danger'; }
     }
@@ -3849,7 +3862,7 @@ elseif ($tab === 'settings' && isAdmin()): ?>
       </div>
       <div class="col-md-8"><label for="news-media" class="form-label fw-bold">Kép vagy videó feltöltése</label>
         <input id="news-media" name="newsMedia" type="file" class="form-control" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm">
-        <div class="form-text">Kép: javasolt 1200 × 675 px (16:9), JPG/PNG/WebP, legfeljebb 5 MB és 4096 × 4096 px. Videó: 16:9, MP4/WebM, legfeljebb 25 MB; rövid, webre tömörített felvétel ajánlott. A média a kártyán belül, legfeljebb 150 px magas sávban jelenik meg. Új fájl választása lecseréli a meglévőt; a „Nincs” választás eltávolítja a bejegyzésből.</div>
+        <div class="form-text">Kép: javasolt 1200 × 675 px (16:9), JPG/PNG/WebP, legfeljebb 5 MB és 4096 × 4096 px. Videó: 16:9, MP4/WebM, legfeljebb 25 MB; rövid, webre tömörített felvétel ajánlott. A szerver korlátja alacsonyabb is lehet (egyszerre egy fájl: <?= h(ini_get('upload_max_filesize')) ?>, teljes kérés: <?= h(ini_get('post_max_size')) ?>); mindig a kisebb határ érvényes. A média a kártyán belül, legfeljebb 150 px magas sávban jelenik meg. Új fájl választása lecseréli a meglévőt; a „Nincs” választás eltávolítja a bejegyzésből.</div>
         <?php if (!empty($editNews['mediaPath']) && preg_match('~^/images/news/[a-f0-9]{32}\.(?:jpg|png|webp|mp4|webm)$~', $editNews['mediaPath'])): ?>
           <div class="form-text fw-bold">Jelenlegi fájl: <?= h(basename($editNews['mediaPath'])) ?></div>
           <?php if (($editNews['mediaType'] ?? '') === 'video'): ?>
