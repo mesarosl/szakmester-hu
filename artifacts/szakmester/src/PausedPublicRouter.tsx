@@ -5,6 +5,8 @@ import { MesterségekLeirasa } from "@/pages/MesterségekLeirasa";
 import { KategoriaLeiras } from "@/pages/KategoriaLeiras";
 import { SubcategoryDetail } from "@/components/categories/Subcategories";
 import { PausedMasterSearch } from "@/pages/PausedMasterSearch";
+import { PausedJobSearch } from "@/pages/PausedJobSearch";
+import { PausedWorkerSearch } from "@/pages/PausedWorkerSearch";
 import { Kontakt } from "@/pages/Kontakt";
 import { Rolunk } from "@/pages/Rolunk";
 import { TippekTrukkok } from "@/pages/TippekTrukkok";
@@ -35,9 +37,10 @@ export function PausedPublicRouter() {
         <Route path="/mesterségek/:slug/:subslug">{p => <Redirect to={categoryPath(p.slug, p.subslug)} />}</Route>
         <Route path="/mesterségek/:slug">{p => <Redirect to={categoryPath(p.slug)} />}</Route>
         <Route path={MASTER_BASE_PATH} component={PausedMasterSearch} />
+        <Route path="/munkat-keresok" component={PausedWorkerSearch} />
         <Route path="/szakmesterek"><Redirect to={MASTER_BASE_PATH + (window.location.hash.includes("?") ? window.location.hash.slice(window.location.hash.indexOf("?")) : window.location.search)} /></Route>
         <Route path="/szakmesterek/:id">{p => <Redirect to={masterPath(p.id)} />}</Route>
-        <Route path={JOB_BASE_PATH} component={PublicContentPaused} />
+        <Route path={JOB_BASE_PATH} component={PausedJobSearch} />
         <Route path={`${JOB_BASE_PATH}/:id`} component={PublicContentPaused} />
         <Route path="/munkaborze"><Redirect to={JOB_BASE_PATH + (window.location.hash.includes("?") ? window.location.hash.slice(window.location.hash.indexOf("?")) : window.location.search)} /></Route>
         <Route path="/munkaborze/:id">{p => <Redirect to={jobPath(p.id)} />}</Route>
