@@ -119,9 +119,9 @@ Ugyanolyan mint a mojmajstor.eu — azonos struktúra, ugyanolyan gazdag főolda
 
 ## werkbijons.eu indítási sorrend
 
-A holland domain már a Loopia tárhelyére mutat, de az oldal jelenleg még csak az alapértelmezett építés alatti oldal. A tulajdonos terve: **előbb a szakmester.hu készüljön el**, utána annak tartalmát hollandul adaptáljuk és a werkbijons.eu oldalt a Fachmeister/MojMajstor működési mintájával indítjuk el.
+ A holland domain már a Loopia tárhelyére mutat. A tulajdonos 2026-09-27-én külön kérte, hogy a Loopia alapértelmezett építés alatti oldala helyére kerüljön egy holland nyelvű, szakmester.hu-hangulatú, egyszerű „dolgozunk rajta” oldal. A **teljes holland platform** továbbra is a szakmester.hu elkészülte után indulhat, annak tartalmát akkor adaptáljuk hollandul a Fachmeister/MojMajstor működési mintájával.
 
-**Why:** A holland domain megadása nem jelentette azt, hogy a holland tartalom vagy működő oldal már elkészült; a tulajdonos külön megadta az indulás sorrendjét.
+ **Why:** A felhasználó a korábbi sorrendet kizárólag az építés alatti bemutatkozó oldal erejéig módosította; a domain nyilvános jelenléte nem jelent működő holland piacteret.
 
 **How to apply:** Az építés alatti domaint ne szerepeltessük nl-NL hreflang célként, amíg nincs működő, kölcsönösen hivatkozó holland megfelelője. A holland kategóriák és jogi tartalmak előzetes jóváhagyást igényelnek; ne publikáljunk automatikus fordítást.
 

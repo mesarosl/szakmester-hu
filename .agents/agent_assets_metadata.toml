@@ -1393,18 +1393,10 @@ type = "image"
 title = "Hungarian craftsman contact page banner 2"
 
 [[generated]]
-id = "zh4lUfKQDVH3MoNG6KCqa"
-uri = "file://artifacts/szakmester/public/images/prof-titkarno.png"
-
-[[generated]]
 id = "BuHrBH0Fy9yDuld8sCR-t"
 uri = "file://artifacts/szakmester/public/images/tippek/villanyszerelo-tipp-szakember-valasztas.png"
 type = "image"
 title = "generated_image"
-
-[[generated]]
-id = "mrPVycT7oD1ExASZqCt6j"
-uri = "file://artifacts/szakmester/public/images/prof-takarito.png"
 
 [[generated]]
 id = "-ym0hEY9eDKtrmddxvPmk"
@@ -1413,18 +1405,10 @@ type = "image"
 title = "generated_image"
 
 [[generated]]
-id = "x1HMQkyZXXb4iHlnq3A1j"
-uri = "file://artifacts/szakmester/public/images/prof-favago.png"
-
-[[generated]]
 id = "G73g_Prj5gPotuYEdPxiQ"
 uri = "file://artifacts/szakmester/public/images/tippek/festes-mazolas-tipp-alapozo-technika.png"
 type = "image"
 title = "generated_image"
-
-[[generated]]
-id = "6GGgrsgqGksG3nvPZuBjH"
-uri = "file://artifacts/szakmester/public/images/prof-acs.png"
 
 [[generated]]
 id = "lmk6NZRvBcq1vRkX2h3JO"
@@ -1433,28 +1417,16 @@ type = "image"
 title = "generated_image"
 
 [[generated]]
-id = "VtDIgo8zFmDLcWFu7pPVh"
-uri = "file://artifacts/szakmester/public/images/prof-villanyszerelo.png"
-
-[[generated]]
 id = "YqpIaAhR4LnXFNKSTWvK6"
 uri = "file://artifacts/szakmester/public/images/tippek/acs-tetofedes-tipp-tetofujitas-ellenorzes.png"
 type = "image"
 title = "generated_image"
 
 [[generated]]
-id = "JXpiSkslKpEnt8nLnH9z_"
-uri = "file://artifacts/szakmester/public/images/prof-autojavito.png"
-
-[[generated]]
 id = "bXPlWYcTMoxVsEfWqYj1V"
 uri = "file://artifacts/szakmester/public/images/tippek/autojavitas-tipp-sajatkezujavitas-szakember.png"
 type = "image"
 title = "generated_image"
-
-[[generated]]
-id = "uWZevvb-tYc6Z8_36ai_b"
-uri = "file://artifacts/szakmester/public/images/prof-elado.png"
 
 [[generated]]
 id = "IeQc5v3gXIzntqwnd1J60"
@@ -1511,10 +1483,6 @@ type = "image"
 title = "generated_image"
 
 [[generated]]
-id = "RMo9x4MbZJVPCmZAZAYaP"
-uri = "file://artifacts/szakmester/public/images/prof-csempezo.png"
-
-[[generated]]
 id = "lGzapklOH9a_h5BADPjx4"
 uri = "file://artifacts/szakmester/public/images/tippek/takaritas-tipp-hazi-profitakaritas-modszerek.png"
 type = "image"
@@ -1543,32 +1511,37 @@ id = "1I4LVWl7AOdVCZ4wa3Ilj"
 uri = "file://artifacts/szakmester/public/images/tippek/kerteszet-fuzvagas-nyar-locsolas-viragok.png"
 type = "image"
 title = "garden lawn mowing summer"
-[[outputs]]
-id = "ZphrtlTtMIWmmGKOdHA86"
-uri = "file://fagylalt-fagyi-com.zip"
-type = "unspecified"
-title = "fagylalt-fagyi-com.zip – Teljes forráskód + összes kép"
-
-[[outputs]]
-id = "1t1fmO1ogpO-EK5GvzE8C"
-uri = "file://fagyi-com.zip"
-type = "unspecified"
-title = "fagyi.com – letöltés"
-
-[[outputs]]
-id = "XojC_yAO-pLFBAC8rEzUz"
-uri = "file://fagyi-forras.zip"
-type = "unspecified"
-title = "fagyi.com forráskód (képek nélkül)"
-
-[[outputs]]
-id = "dza8vsOXSCmM4bYaqspnT"
-uri = "file://szakmester-hu.zip"
-type = "unspecified"
-title = "szakmester.hu – PHP admin panellel + megosztó gombokkal"
 
 [[generated]]
 id = "-nKe5YRQ4VRsICmqFo9I_"
 uri = "file://artifacts/szakmester/public/favicon.svg"
 type = "image"
 title = "Új animált favicon — SZAKMESTER.HU forgó betűk"
+
+[[outputs]]
+id = "ZphrtlTtMIWmmGKOdHA86"
+uri = "file://fagylalt-fagyi-com.zip"
+type = "unspecified"
+title = "fagylalt-fagyi-com.zip – Teljes forráskód + összes kép"
+logical_id = "5e4e6c62-4cc7-4c49-94b9-da1b6c8058aa"
+
+[[outputs]]
+id = "1t1fmO1ogpO-EK5GvzE8C"
+uri = "file://fagyi-com.zip"
+type = "unspecified"
+title = "fagyi.com – letöltés"
+logical_id = "9f96c7f1-699e-4e92-950a-39b96d732d87"
+
+[[outputs]]
+id = "XojC_yAO-pLFBAC8rEzUz"
+uri = "file://fagyi-forras.zip"
+type = "unspecified"
+title = "fagyi.com forráskód (képek nélkül)"
+logical_id = "b4a2f634-dd01-4aa1-baf8-9d4af82703d8"
+
+[[outputs]]
+id = "dza8vsOXSCmM4bYaqspnT"
+uri = "file://szakmester-hu.zip"
+type = "unspecified"
+title = "szakmester.hu – PHP admin panellel + megosztó gombokkal"
+logical_id = "528ea30c-f465-4fe8-bede-4aa6370b60a0"

@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/werkbijons/"
+title = "werkbijons.eu"
+description = "Holland nyelvű, szakmester.hu arculatú építés alatti bemutatkozó oldal a werkbijons.eu számára."
+version = "1.0.0"
+id = "artifacts/werkbijons"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/werkbijons/" ]
+localPort = 21092
+
+[services.development]
+run = "pnpm --filter @workspace/werkbijons run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/werkbijons", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/werkbijons/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21092"
+BASE_PATH = "/werkbijons/"
