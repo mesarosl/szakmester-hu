@@ -32,9 +32,22 @@ function WavingFlag({
     img.src = `https://flagcdn.com/w320/${code}.png`;
 
     let startTime = 0;
+    let inViewport = false;
+    let reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const FREQ = 0.055;
 
+    function drawStatic() {
+      const cvs = canvasRef.current;
+      const ctx = cvs?.getContext("2d");
+      if (!ctx || !img.complete || !img.naturalWidth) return;
+      ctx.clearRect(0, 0, width, height + amplitude * 2);
+      for (let x = 0; x < width; x++) {
+        ctx.drawImage(img, (x / width) * img.naturalWidth, 0, img.naturalWidth / width, img.naturalHeight, x, 0, 1, height);
+      }
+    }
+
     function draw(now: number) {
+      if (!inViewport || reducedMotion) return;
       if (!startTime) startTime = now;
       const t   = (now - startTime) / 1000;
       const cvs = canvasRef.current;
@@ -66,11 +79,41 @@ function WavingFlag({
       animRef.current = requestAnimationFrame(draw);
     }
 
-    const kick = () => { startTime = 0; animRef.current = requestAnimationFrame(draw); };
-    img.onload = kick;
-    if (img.complete) kick();
+    const start = () => {
+      cancelAnimationFrame(animRef.current);
+      if (!img.complete || !img.naturalWidth) return;
+      if (inViewport && !reducedMotion) {
+        startTime = 0;
+        animRef.current = requestAnimationFrame(draw);
+      } else {
+        drawStatic();
+      }
+    };
+    const observer = canvasRef.current && "IntersectionObserver" in window
+      ? new IntersectionObserver(([entry]) => {
+          inViewport = entry.isIntersecting;
+          start();
+        })
+      : null;
+    if (canvasRef.current) {
+      if (observer) observer.observe(canvasRef.current);
+      else inViewport = true;
+    }
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const onMotionChange = (event: MediaQueryListEvent) => {
+      reducedMotion = event.matches;
+      start();
+    };
+    motionQuery.addEventListener("change", onMotionChange);
+    img.onload = start;
+    if (img.complete) start();
 
-    return () => cancelAnimationFrame(animRef.current);
+    return () => {
+      observer?.disconnect();
+      motionQuery.removeEventListener("change", onMotionChange);
+      img.onload = null;
+      cancelAnimationFrame(animRef.current);
+    };
   }, [code, width, height, speed, amplitude]);
 
   return (
@@ -148,22 +191,49 @@ function WerkbijonsPanel() {
 function BalkanPanel() {
   const [idx,     setIdx]     = useState(0);
   const [visible, setVisible] = useState(true);
+  const [inViewport, setInViewport] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const panelRef = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
+    const panel = panelRef.current;
+    if (!panel) return;
+    const observer = new IntersectionObserver(([entry]) => setInViewport(entry.isIntersecting));
+    observer.observe(panel);
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updateMotionPreference = () => setReducedMotion(motionQuery.matches);
+    updateMotionPreference();
+    motionQuery.addEventListener("change", updateMotionPreference);
+    return () => {
+      observer.disconnect();
+      motionQuery.removeEventListener("change", updateMotionPreference);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!inViewport || reducedMotion) {
+      setVisible(true);
+      return;
+    }
+    let timeout: ReturnType<typeof setTimeout>;
     const iv = setInterval(() => {
       setVisible(false);
-      setTimeout(() => {
+      timeout = setTimeout(() => {
         setIdx((i) => (i + 1) % BALKAN.length);
         setVisible(true);
       }, 400);
     }, 3200);
-    return () => clearInterval(iv);
-  }, []);
+    return () => {
+      clearInterval(iv);
+      clearTimeout(timeout);
+    };
+  }, [inViewport, reducedMotion]);
 
   const cur = BALKAN[idx];
 
   return (
     <a
+      ref={panelRef}
       href="https://www.mojmajstor.eu"
       target="_blank"
       rel="noopener noreferrer"
@@ -246,11 +316,11 @@ export function Footer() {
               <p className="text-gray-400 text-sm leading-relaxed">
                 Österreichs & Deutschlands zuverlässigstes Handwerker-Portal. Finden Sie den richtigen Fachmann oder registrieren Sie sich als Handwerker!
               </p>
-              <div className="flex gap-4 text-gray-400">
-                <a href="#" className="hover:text-[#f97316] transition-colors"><SiFacebook className="w-5 h-5" /></a>
-                <a href="#" className="hover:text-[#f97316] transition-colors"><SiTiktok   className="w-5 h-5" /></a>
-                <a href="#" className="hover:text-[#f97316] transition-colors"><SiYoutube  className="w-5 h-5" /></a>
-                <a href="#" className="hover:text-[#f97316] transition-colors"><SiInstagram className="w-5 h-5" /></a>
+              <div className="flex gap-2 text-gray-400">
+                {siteConfig.facebook && <a href={siteConfig.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="flex min-h-11 min-w-11 items-center justify-center hover:text-[#f97316] transition-colors"><SiFacebook className="w-5 h-5" /></a>}
+                {siteConfig.tiktok && <a href={siteConfig.tiktok} target="_blank" rel="noopener noreferrer" aria-label="TikTok" className="flex min-h-11 min-w-11 items-center justify-center hover:text-[#f97316] transition-colors"><SiTiktok className="w-5 h-5" /></a>}
+                {siteConfig.youtube && <a href={siteConfig.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube" className="flex min-h-11 min-w-11 items-center justify-center hover:text-[#f97316] transition-colors"><SiYoutube className="w-5 h-5" /></a>}
+                {siteConfig.instagram && <a href={siteConfig.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="flex min-h-11 min-w-11 items-center justify-center hover:text-[#f97316] transition-colors"><SiInstagram className="w-5 h-5" /></a>}
               </div>
             </div>
 

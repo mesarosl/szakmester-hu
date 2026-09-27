@@ -31,20 +31,20 @@ export function Footer({ paused = false }: { paused?: boolean }) {
                   ? "A szakmakategóriák és tájékoztató oldalak elérhetők. A nyilvános hirdetések és regisztrációk átmenetileg szünetelnek."
                   : "Magyarország legmegbízhatóbb szakember keresője. Találja meg a megfelelő mestert, vagy jelentkezzen kivitelezőnek!"}
               </p>
-              <div className="flex gap-4 text-gray-400">
-                <a href="#" aria-label="Facebook" className="transition-colors hover:text-[#f97316]"><SiFacebook className="h-5 w-5" /></a>
-                <a href="#" aria-label="TikTok" className="transition-colors hover:text-[#f97316]"><SiTiktok className="h-5 w-5" /></a>
-                <a href="#" aria-label="YouTube" className="transition-colors hover:text-[#f97316]"><SiYoutube className="h-5 w-5" /></a>
-                <a href="#" aria-label="Instagram" className="transition-colors hover:text-[#f97316]"><SiInstagram className="h-5 w-5" /></a>
+              <div className="flex gap-2 text-gray-400">
+                {siteConfig.facebook && <a href={siteConfig.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="flex min-h-11 min-w-11 items-center justify-center transition-colors hover:text-[#f97316]"><SiFacebook className="h-5 w-5" /></a>}
+                {siteConfig.tiktok && <a href={siteConfig.tiktok} target="_blank" rel="noopener noreferrer" aria-label="TikTok" className="flex min-h-11 min-w-11 items-center justify-center transition-colors hover:text-[#f97316]"><SiTiktok className="h-5 w-5" /></a>}
+                {siteConfig.youtube && <a href={siteConfig.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube" className="flex min-h-11 min-w-11 items-center justify-center transition-colors hover:text-[#f97316]"><SiYoutube className="h-5 w-5" /></a>}
+                {siteConfig.instagram && <a href={siteConfig.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="flex min-h-11 min-w-11 items-center justify-center transition-colors hover:text-[#f97316]"><SiInstagram className="h-5 w-5" /></a>}
               </div>
             </div>
 
             <div className="flex flex-col gap-3">
               <h3 className="mb-1 text-sm font-black uppercase tracking-widest text-white/50">Navigáció</h3>
               <ul className="flex flex-col gap-2 text-sm text-gray-400">
-                <li><Link href="/" className="hover:text-white">Főoldal</Link></li>
-                <li><Link href={MASTER_BASE_PATH} className="hover:text-white">Szakmester kereső</Link></li>
-                <li><Link href={JOB_BASE_PATH} className="hover:text-white">Munkabörze</Link></li>
+                <li><Link href="/" className="flex min-h-11 items-center hover:text-white">Főoldal</Link></li>
+                <li><Link href={MASTER_BASE_PATH} className="flex min-h-11 items-center hover:text-white">Szakmester kereső</Link></li>
+                <li><Link href={JOB_BASE_PATH} className="flex min-h-11 items-center hover:text-white">Munkabörze</Link></li>
                 <li><Link href="/tippek-trukkok" className="hover:text-white">Tippek és trükkök</Link></li>
                 <li><Link href={CATEGORY_BASE_PATH} className="hover:text-white">Mesterségek leírása</Link></li>
                 <li><Link href="/hirdetes-feladasa" className="hover:text-white">Hirdetés feladása</Link></li>

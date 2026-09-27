@@ -6,6 +6,11 @@ import { SiTiktok } from "react-icons/si";
 import type { Master } from "@workspace/api-client-react";
 import { ShareButtons } from "./ShareButtons";
 
+function toTelHref(phone: string) {
+  const digits = phone.replace(/\D/g, "");
+  return `tel:${phone.trim().startsWith("+") ? "+" : ""}${digits}`;
+}
+
 const CATEGORY_STYLES: Record<string, { emoji: string; bg: string; color: string; gradient: string }> = {
   "Villanyszerelő":    { emoji: "⚡", bg: "#fff7ed", color: "#c2410c", gradient: "linear-gradient(135deg,#f97316,#fb923c)" },
   "Vízszerelő":        { emoji: "🚿", bg: "#eff6ff", color: "#1d4ed8", gradient: "linear-gradient(135deg,#0ea5e9,#38bdf8)" },
@@ -287,8 +292,8 @@ export function MasterDetail({ master, onClose }: { master: Master; onClose: () 
             <h3 className="font-black text-base" style={{ color: cat.color }}>📞 Direkte Kontaktdaten</h3>
             {master.phone && (
             <a
-              href={`tel:${master.phone.replace(/\s/g, '')}`}
-              className="flex items-center gap-3 bg-white rounded-xl px-4 py-3 shadow-sm hover:shadow-md transition-all group"
+              href={toTelHref(master.phone)}
+              className="flex min-h-11 items-center gap-3 bg-white rounded-xl px-4 py-3 shadow-sm hover:shadow-md transition-all group"
             >
               <div className="w-10 h-10 rounded-full flex items-center justify-center" style={{ background: cat.color }}>
                 <Phone className="w-4 h-4 text-white" />

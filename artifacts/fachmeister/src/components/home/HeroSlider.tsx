@@ -31,6 +31,14 @@ export function HeroSlider() {
   }, [next]);
 
   const slide = sliders[current] ?? sliders[0];
+  const imageSrc = slide.image.startsWith("http") || slide.image.startsWith("/")
+    ? slide.image
+    : `${import.meta.env.BASE_URL}images/${slide.image}`;
+  const knownHeroMatch = /^(?:hero-([123])\.png|\/images\/hero-([123])\.png)$/i.exec(slide.image);
+  const knownHeroNumber = knownHeroMatch?.[1] ?? knownHeroMatch?.[2];
+  const heroSrcSet = knownHeroNumber
+    ? `${imageSrc.replace(/hero-[123]\.png$/i, `hero-${knownHeroNumber}-960.webp`)} 960w, ${imageSrc.replace(/hero-[123]\.png$/i, `hero-${knownHeroNumber}-1408.webp`)} 1408w`
+    : undefined;
 
   return (
     <div className="relative w-full h-[580px] md:h-[680px] overflow-hidden bg-[#0f1f4a]">
@@ -38,15 +46,22 @@ export function HeroSlider() {
         className="absolute inset-0 transition-opacity duration-500"
         style={{ opacity: zoom ? 1 : 0 }}
       >
-        <img
-          src={slide.image.startsWith("http") || slide.image.startsWith("/") ? slide.image : `${import.meta.env.BASE_URL}images/${slide.image}`}
-          alt={slide.title}
-          className="w-full h-full object-cover"
-          style={{
-            transform: zoom ? "scale(1.08)" : "scale(1.0)",
-            transition: "transform 6s ease-out, opacity 0.5s ease",
-          }}
-        />
+        <picture className="absolute inset-0 block">
+          {heroSrcSet && <source type="image/webp" srcSet={heroSrcSet} sizes="100vw" />}
+          <img
+            src={imageSrc}
+            alt={slide.title}
+            width={1408}
+            height={768}
+            loading="eager"
+            fetchPriority={current === 0 ? "high" : "auto"}
+            className="w-full h-full object-cover"
+            style={{
+              transform: zoom ? "scale(1.08)" : "scale(1.0)",
+              transition: "transform 6s ease-out, opacity 0.5s ease",
+            }}
+          />
+        </picture>
         <div className="absolute inset-0 bg-gradient-to-r from-[#0f1f4a]/85 via-[#0f1f4a]/50 to-transparent" />
       </div>
 
@@ -87,30 +102,37 @@ export function HeroSlider() {
 
       <button
         onClick={prev}
-        className="absolute left-4 top-1/2 -translate-y-1/2 z-20 bg-white/20 hover:bg-white/40 text-white rounded-full p-3 transition-all backdrop-blur-sm"
+        aria-label="Vorherige Folie"
+        className="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 z-20 flex h-11 w-11 items-center justify-center bg-white/20 hover:bg-white/40 text-white rounded-full transition-all backdrop-blur-sm"
       >
         <ChevronLeft className="w-6 h-6" />
       </button>
       <button
         onClick={next}
-        className="absolute right-4 top-1/2 -translate-y-1/2 z-20 bg-white/20 hover:bg-white/40 text-white rounded-full p-3 transition-all backdrop-blur-sm"
+        aria-label="Nächste Folie"
+        className="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 z-20 flex h-11 w-11 items-center justify-center bg-white/20 hover:bg-white/40 text-white rounded-full transition-all backdrop-blur-sm"
       >
         <ChevronRight className="w-6 h-6" />
       </button>
 
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex gap-3">
+      <div role="group" aria-label="Folie auswählen" className="absolute bottom-4 md:bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1">
         {sliders.map((_, i) => (
           <button
             key={i}
             onClick={() => goTo(i)}
-            className={`transition-all rounded-full ${i === current ? "w-8 h-3 bg-[#f97316]" : "w-3 h-3 bg-white/50 hover:bg-white/80"}`}
-          />
+            type="button"
+            aria-label={`Folie ${i + 1}`}
+            aria-pressed={i === current}
+            className="flex h-11 w-11 items-center justify-center rounded-full"
+          >
+            <span aria-hidden="true" className={`transition-all rounded-full ${i === current ? "w-8 h-3 bg-[#f97316]" : "w-3 h-3 bg-white/50 hover:bg-white/80"}`} />
+          </button>
         ))}
       </div>
 
       <div className="absolute bottom-0 left-0 right-0 h-1 bg-white/10 z-20">
         <div
-          className="h-full bg-[#f97316] transition-none"
+          className="hero-progress h-full bg-[#f97316] transition-none"
           style={{
             width: "100%",
             animation: "progress 6s linear infinite",
@@ -122,6 +144,9 @@ export function HeroSlider() {
         @keyframes progress {
           from { width: 0%; }
           to { width: 100%; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .hero-progress { animation: none !important; }
         }
       `}</style>
     </div>

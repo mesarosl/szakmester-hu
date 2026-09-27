@@ -125,8 +125,9 @@ export function Navbar() {
               <Link href="/belepés">
                 <Button
                   size="sm"
+                  aria-label="Belépés"
                   variant="outline"
-                  className="border-white/30 text-white hover:bg-white/10 hover:text-white bg-transparent font-semibold px-3 flex items-center gap-1.5"
+                  className="min-h-11 border-white/30 text-white hover:bg-white/10 hover:text-white bg-transparent font-semibold px-3 flex items-center gap-1.5"
                 >
                   <User className="w-3.5 h-3.5" />
                   <span className="hidden sm:inline">Belépés</span>
@@ -136,8 +137,10 @@ export function Navbar() {
               <div className="relative" ref={regRef}>
                 <Button
                   size="sm"
+                  aria-label="Regisztráció"
+                  aria-expanded={regOpen}
                   onClick={() => setRegOpen(!regOpen)}
-                  className="bg-[#f97316] hover:bg-[#ea6c0a] text-white font-bold px-4 flex items-center gap-1.5 shadow-lg shadow-orange-500/20"
+                  className="min-h-11 bg-[#f97316] hover:bg-[#ea6c0a] text-white font-bold px-4 flex items-center gap-1.5 shadow-lg shadow-orange-500/20"
                 >
                   <span className="hidden sm:inline">Regisztráció</span>
                   <span className="sm:hidden">+</span>
@@ -174,7 +177,7 @@ export function Navbar() {
               aria-label={mobileOpen ? "Menü bezárása" : "Menü megnyitása"}
               aria-controls="main-mobile-navigation"
               aria-expanded={mobileOpen}
-              className="site-mobile-navigation-toggle p-2 text-white hover:bg-white/10 rounded transition-colors"
+              className="site-mobile-navigation-toggle min-h-11 min-w-11 flex items-center justify-center p-2 text-white hover:bg-white/10 rounded transition-colors"
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -192,7 +195,7 @@ export function Navbar() {
                 <li key={item.path}>
                   <Link
                     href={item.path}
-                    className={`block px-3 py-3 text-xs xl:text-sm font-semibold transition-all whitespace-nowrap hover:bg-white/10 hover:text-[#fbbf24] ${
+                   className={`flex min-h-11 items-center px-3 py-3 text-xs xl:text-sm font-semibold transition-all whitespace-nowrap hover:bg-white/10 hover:text-[#fbbf24] ${
                       active ? "bg-white/15 text-[#fbbf24] border-b-2 border-[#f97316]" : "text-white/85"
                     }`}
                   >
@@ -215,11 +218,11 @@ export function Navbar() {
             >
               Ide egy szakmester kell!
             </div>
-            <div className="flex justify-center gap-5 mb-4 text-white/70">
-              <a href="#"><SiFacebook className="w-5 h-5 hover:text-white" /></a>
-              <a href="#"><SiTiktok className="w-5 h-5 hover:text-white" /></a>
-              <a href="#"><SiYoutube className="w-5 h-5 hover:text-white" /></a>
-              <a href="#"><SiInstagram className="w-5 h-5 hover:text-white" /></a>
+            <div className="flex justify-center gap-3 mb-4 text-white/70">
+              {siteConfig.facebook && <a href={siteConfig.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="min-h-11 min-w-11 flex items-center justify-center hover:text-white"><SiFacebook className="w-5 h-5" /></a>}
+              {siteConfig.tiktok && <a href={siteConfig.tiktok} target="_blank" rel="noopener noreferrer" aria-label="TikTok" className="min-h-11 min-w-11 flex items-center justify-center hover:text-white"><SiTiktok className="w-5 h-5" /></a>}
+              {siteConfig.youtube && <a href={siteConfig.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube" className="min-h-11 min-w-11 flex items-center justify-center hover:text-white"><SiYoutube className="w-5 h-5" /></a>}
+              {siteConfig.instagram && <a href={siteConfig.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="min-h-11 min-w-11 flex items-center justify-center hover:text-white"><SiInstagram className="w-5 h-5" /></a>}
             </div>
             <nav className="flex flex-col gap-1">
               {NAV_ITEMS.map((item) => (
@@ -227,7 +230,7 @@ export function Navbar() {
                   key={item.path}
                   href={item.path}
                   onClick={() => setMobileOpen(false)}
-                  className="px-4 py-3 text-white hover:bg-white/10 rounded font-medium transition-colors"
+                  className="flex min-h-11 items-center px-4 py-3 text-white hover:bg-white/10 rounded font-medium transition-colors"
                 >
                   {item.label}
                 </Link>
@@ -235,7 +238,7 @@ export function Navbar() {
             </nav>
             <a
               href="tel:+36306547123"
-              className="mt-4 flex items-center justify-center gap-2 text-white font-semibold py-3 border border-white/20 rounded"
+              className="mt-4 flex min-h-11 items-center justify-center gap-2 text-white font-semibold py-3 border border-white/20 rounded"
             >
               <Phone className="w-4 h-4 text-[#f97316]" />
               0630 654 7123

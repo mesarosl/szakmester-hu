@@ -45,6 +45,35 @@ function setJsonLd(id: string, data: object) {
 
 const BASE_URL = "https://www.szakmester.hu";
 const DEFAULT_OG_IMAGE = `${BASE_URL}/og-image.jpg`;
+const HOMEPAGE_ALTERNATES = [
+  ["hu-HU", "https://www.szakmester.hu/"],
+  ["de-DE", "https://www.fachmeister.eu/"],
+  ["de-AT", "https://www.fachmeister.eu/"],
+  ["hr-HR", "https://www.mojmajstor.eu/"],
+] as const;
+
+function clearAlternateLinks() {
+  document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove());
+}
+
+function syncHomepageAlternates() {
+  clearAlternateLinks();
+  const hash = window.location.hash;
+  const isUnparameterizedHomepage =
+    window.location.pathname === "/" &&
+    !window.location.search &&
+    (!hash || hash === "#/");
+  if (isUnparameterizedHomepage) {
+    HOMEPAGE_ALTERNATES.forEach(([language, href]) => {
+      const link = document.createElement("link");
+      link.rel = "alternate";
+      link.hreflang = language;
+      link.href = href;
+      link.dataset.seoHreflang = "true";
+      document.head.appendChild(link);
+    });
+  }
+}
 
 export function useSeo({
   title,
@@ -71,6 +100,10 @@ export function useSeo({
       : `${BASE_URL}${window.location.pathname}`;
 
     setLink("canonical", url);
+    const refreshAlternateLinks = () => syncHomepageAlternates();
+    refreshAlternateLinks();
+    window.addEventListener("hashchange", refreshAlternateLinks);
+    window.addEventListener("popstate", refreshAlternateLinks);
 
     setMeta("og:type", ogType, true);
     setMeta("og:title", fullTitle, true);
@@ -89,5 +122,10 @@ export function useSeo({
     if (structuredData) {
       setJsonLd("page", structuredData);
     }
+    return () => {
+      window.removeEventListener("hashchange", refreshAlternateLinks);
+      window.removeEventListener("popstate", refreshAlternateLinks);
+      document.querySelectorAll('link[data-seo-hreflang="true"]').forEach((el) => el.remove());
+    };
   }, [title, description, keywords, canonical, ogImage, ogType, noindex, structuredData]);
 }

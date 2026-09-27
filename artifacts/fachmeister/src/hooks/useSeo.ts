@@ -43,8 +43,37 @@ function setJsonLd(id: string, data: object) {
   el.textContent = JSON.stringify(data);
 }
 
-const BASE_URL = "https://www.szakmester.hu";
+const BASE_URL = "https://www.fachmeister.eu";
 const DEFAULT_OG_IMAGE = `${BASE_URL}/og-image.jpg`;
+const HOMEPAGE_ALTERNATES = [
+  ["hu-HU", "https://www.szakmester.hu/"],
+  ["de-DE", "https://www.fachmeister.eu/"],
+  ["de-AT", "https://www.fachmeister.eu/"],
+  ["hr-HR", "https://www.mojmajstor.eu/"],
+] as const;
+
+function clearAlternateLinks() {
+  document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove());
+}
+
+function syncHomepageAlternates() {
+  clearAlternateLinks();
+  const hash = window.location.hash;
+  const isUnparameterizedHomepage =
+    window.location.pathname === "/" &&
+    !window.location.search &&
+    (!hash || hash === "#/");
+  if (isUnparameterizedHomepage) {
+    HOMEPAGE_ALTERNATES.forEach(([language, href]) => {
+      const link = document.createElement("link");
+      link.rel = "alternate";
+      link.hreflang = language;
+      link.href = href;
+      link.dataset.seoHreflang = "true";
+      document.head.appendChild(link);
+    });
+  }
+}
 
 export function useSeo({
   title,
@@ -65,21 +94,24 @@ export function useSeo({
     setMeta("description", description);
     setMeta("robots", noindex ? "noindex, nofollow" : "index, follow");
     if (keywords) setMeta("keywords", keywords);
+    setMeta("og:site_name", "Fachmeister.eu", true);
+    setMeta("og:locale", "de_AT", true);
 
     const url = canonical
       ? `${BASE_URL}${canonical}`
       : `${BASE_URL}${window.location.pathname}`;
 
     setLink("canonical", url);
+    const refreshAlternateLinks = () => syncHomepageAlternates();
+    refreshAlternateLinks();
+    window.addEventListener("hashchange", refreshAlternateLinks);
+    window.addEventListener("popstate", refreshAlternateLinks);
 
     setMeta("og:type", ogType, true);
     setMeta("og:title", fullTitle, true);
     setMeta("og:description", description, true);
     setMeta("og:url", url, true);
     setMeta("og:image", ogImage || DEFAULT_OG_IMAGE, true);
-    setMeta("og:site_name", "Szakmester.hu", true);
-    setMeta("og:locale", "hu_HU", true);
-
     setMeta("twitter:card", "summary_large_image");
     setMeta("twitter:title", fullTitle);
     setMeta("twitter:description", description);
@@ -89,5 +121,10 @@ export function useSeo({
     if (structuredData) {
       setJsonLd("page", structuredData);
     }
+    return () => {
+      window.removeEventListener("hashchange", refreshAlternateLinks);
+      window.removeEventListener("popstate", refreshAlternateLinks);
+      document.querySelectorAll('link[data-seo-hreflang="true"]').forEach((el) => el.remove());
+    };
   }, [title, description, keywords, canonical, ogImage, ogType, noindex, structuredData]);
 }

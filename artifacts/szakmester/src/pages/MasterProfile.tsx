@@ -10,6 +10,11 @@ import { LikeButton } from "@/components/shared/LikeButton";
 import { resolveCategoryLabel, useCategoryGroups } from "@/lib/categories-live";
 import { getMasterSpecialties } from "@/lib/masterSpecialties";
 
+function toTelHref(phone: string) {
+  const digits = phone.replace(/\D/g, "");
+  return `tel:${phone.trim().startsWith("+") ? "+" : ""}${digits}`;
+}
+
 export function MasterProfile() {
   const params = useParams();
   const id = parseInt(params.id || "0", 10);
@@ -120,7 +125,7 @@ export function MasterProfile() {
                 {master.phone && (
                   <div className="flex items-center gap-3 text-muted-foreground">
                     <Phone className="w-5 h-5 shrink-0 text-primary" aria-hidden />
-                    <a href={`tel:${master.phone}`} className="font-medium text-foreground hover:underline">{master.phone}</a>
+                    <a href={toTelHref(master.phone)} className="inline-flex min-h-11 items-center font-medium text-foreground hover:underline">{master.phone}</a>
                   </div>
                 )}
                 {master.email && (
