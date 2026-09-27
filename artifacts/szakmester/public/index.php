@@ -361,6 +361,7 @@ $html = str_replace('__SZ_NOSCRIPT__', $ns,       $html);
 // The reviewed live bundle predates the subcategory filter. This small bridge
 // is inert once a newer bundle renders its own select-subcategory control.
 $html = str_replace('</body>', '<script defer src="/js/master-subcategory-live-v1.js"></script></body>', $html);
+$html = str_replace('</body>', '<link rel="stylesheet" href="/css/job-search-live-v1.css"><script defer src="/js/job-search-live-v1.js"></script></body>', $html);
 
 header('Content-Type: text/html; charset=UTF-8');
 header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0, s-maxage=0');
