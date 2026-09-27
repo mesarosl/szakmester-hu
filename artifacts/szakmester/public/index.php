@@ -8,6 +8,10 @@
 
 $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $uri = rtrim($uri ?: '/', '/') ?: '/';
+if ($uri === '/regisztracio/munkas') {
+  header('Location: /munkakereso-jelentkezes.php', true, 302);
+  exit;
+}
 $masterBasePath = '/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester';
 $jobBasePath = '/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok';
 if ($uri === '/szakmesterek' || preg_match('#^/szakmesterek/[a-zA-Z0-9-]+$#', $uri)) {
@@ -362,6 +366,7 @@ $html = str_replace('__SZ_NOSCRIPT__', $ns,       $html);
 // is inert once a newer bundle renders its own select-subcategory control.
 $html = str_replace('</body>', '<script defer src="/js/master-subcategory-live-v1.js"></script></body>', $html);
 $html = str_replace('</body>', '<link rel="stylesheet" href="/css/job-search-live-v1.css"><script defer src="/js/job-search-live-v1.js"></script></body>', $html);
+$html = str_replace('</body>', '<link rel="stylesheet" href="/css/worker-search-live-v1.css"><script defer src="/js/worker-search-live-v1.js"></script></body>', $html);
 
 header('Content-Type: text/html; charset=UTF-8');
 header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0, s-maxage=0');

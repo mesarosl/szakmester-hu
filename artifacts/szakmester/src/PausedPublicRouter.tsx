@@ -12,6 +12,7 @@ import { Rolunk } from "@/pages/Rolunk";
 import { TippekTrukkok } from "@/pages/TippekTrukkok";
 import { Arjegyzek } from "@/pages/Arjegyzek";
 import { MesterRegisztracio } from "@/pages/MesterRegisztracio";
+import { MunkakersoRegisztracio } from "@/pages/MunkakersoRegisztracio";
 import { Aszf } from "@/pages/Aszf";
 import { Adatvedelem } from "@/pages/Adatvedelem";
 import { CookieKezeles } from "@/pages/CookieKezeles";
@@ -48,6 +49,7 @@ export function PausedPublicRouter() {
         <Route path="/webshop" component={Webshop} />
         <Route path="/reklamanyagok"><Redirect to="/kontakt" /></Route>
         <Route path="/regisztracio/mester">{import.meta.env.DEV ? <MesterRegisztracio previewOnly /> : <RegistrationPaused />}</Route>
+        <Route path="/regisztracio/munkas" component={MunkakersoRegisztracio} />
         <Route path="/regisztracio" component={RegistrationPaused} />
         <Route path="/regisztracio/:role" component={RegistrationPaused} />
         <Route path="/belepés" component={RegistrationPaused} />

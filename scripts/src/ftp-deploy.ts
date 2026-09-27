@@ -14,6 +14,17 @@ import { execSync } from "child_process";
 
 const ROOT = path.resolve(import.meta.dirname, "../..");
 const DIST = path.resolve(ROOT, "artifacts/szakmester/dist-static");
+const PUBLIC_WORKERS = path.resolve(ROOT, "artifacts/szakmester/public/data/jobs.json");
+
+function assertPublicWorkerFeedIsEmpty(file: string) {
+  if (!fs.existsSync(file)) {
+    throw new Error(`Nyilvános munkakereső-feed nem található: ${file}`);
+  }
+  const parsed: unknown = JSON.parse(fs.readFileSync(file, "utf-8"));
+  if (!Array.isArray(parsed) || parsed.length !== 0) {
+    throw new Error("A publikálás leállt: a nyilvános jobs.json fájlnak üresnek kell lennie.");
+  }
+}
 
 async function runStep(label: string, fn: () => void | Promise<void>) {
   console.log(`\n${label}`);
@@ -43,6 +54,7 @@ async function deploy() {
       "pnpm --filter @workspace/scripts run dump:data",
       { stdio: "inherit", cwd: ROOT, env: { ...process.env, PRESERVE_LOOPIA_CATEGORIES: "1" } }
     );
+    assertPublicWorkerFeedIsEmpty(PUBLIC_WORKERS);
   });
 
   // 2. Static build
@@ -69,6 +81,10 @@ async function deploy() {
       console.log("   index.html már létezik");
     } else {
       throw new Error("Sem index.static.html, sem index.html nem található a dist-static-ban!");
+    }
+    assertPublicWorkerFeedIsEmpty(path.join(DIST, "data", "jobs.json"));
+    if (fs.existsSync(path.join(DIST, "admin-data"))) {
+      throw new Error("A statikus build tartalmaz admin-data könyvtárat; védett munkakereső-adatok feltöltését megtagadom.");
     }
   });
 

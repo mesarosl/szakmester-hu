@@ -106,6 +106,12 @@ export default defineConfig({
         changeOrigin: true,
         rewrite: (url) => url.slice(previewPrefix.length),
       },
+      // Preview only the consent-filtered, public worker search feed.
+      [`${previewPrefix}/php/public-workers.php`]: {
+        target: "https://www.szakmester.hu",
+        changeOrigin: true,
+        rewrite: (url) => url.slice(previewPrefix.length),
+      },
     },
     fs: {
       strict: true,

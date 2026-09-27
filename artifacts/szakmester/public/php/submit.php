@@ -18,10 +18,11 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-// Listings and registrations remain closed; insurance enquiries are not public listings.
+// Listings and other registrations remain closed; worker applications are a
+// protected review queue, not public profiles or user accounts.
 $type = isset($_GET['type']) ? trim((string)$_GET['type']) : '';
 $publicSubmissionsPaused = true;
-if ($publicSubmissionsPaused && $type !== 'insurance') {
+if ($publicSubmissionsPaused && !in_array($type, ['insurance', 'register-worker'], true)) {
     header('Cache-Control: no-store');
     http_response_code(503);
     echo json_encode(
@@ -41,6 +42,51 @@ if (strlen($raw) > 16384) {
 $data = json_decode($raw, true);
 if (!is_array($data)) $data = [];
 $rawData = json_decode($raw);
+
+if ($type === 'register-worker') {
+    $contentType = strtolower(trim(explode(';', (string)($_SERVER['CONTENT_TYPE'] ?? ''))[0]));
+    $origin = isset($_SERVER['HTTP_ORIGIN']) ? parse_url((string)$_SERVER['HTTP_ORIGIN']) : false;
+    $originHost = is_array($origin) ? strtolower((string)($origin['host'] ?? '')) : '';
+    $requestHost = strtolower(preg_replace('/:\d+$/', '', (string)($_SERVER['HTTP_HOST'] ?? '')));
+    $allowedSiteHosts = ['szakmester.hu', 'www.szakmester.hu'];
+    $sameSiteHost = static function (string $host): string {
+        return preg_replace('/^www\./', '', $host);
+    };
+    $originIsSameSite = is_array($origin)
+        && strtolower((string)($origin['scheme'] ?? '')) === 'https'
+        && in_array($originHost, $allowedSiteHosts, true)
+        && in_array($requestHost, $allowedSiteHosts, true)
+        && $sameSiteHost($originHost) === $sameSiteHost($requestHost)
+        && (!isset($origin['port']) || (int)$origin['port'] === 443)
+        && !isset($origin['user']) && !isset($origin['pass'])
+        && !isset($origin['path']) && !isset($origin['query']) && !isset($origin['fragment']);
+    if ($contentType !== 'application/json' || !$originIsSameSite) {
+        http_response_code(403);
+        header('Cache-Control: no-store');
+        echo json_encode(['error' => 'A jelentkezés csak erről az oldalról küldhető el.'], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+    // Honeypot: acknowledge automated form fills without storing or emailing them.
+    if (isset($data['website']) && (!is_string($data['website']) || trim($data['website']) !== '')) {
+        header('Cache-Control: no-store');
+        echo json_encode(['ok' => true], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+    if (!allowWorkerSubmission()) {
+        http_response_code(429);
+        header('Retry-After: 3600');
+        header('Cache-Control: no-store');
+        echo json_encode(['error' => 'Túl sok jelentkezés érkezett erről a hálózatról. Próbálja újra később.'], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+    $workerValidationError = validateWorkerSubmission($data);
+    if ($workerValidationError !== null) {
+        http_response_code(422);
+        header('Cache-Control: no-store');
+        echo json_encode(['error' => $workerValidationError], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+}
 
 function configuredMasterPlanSlugs(): ?array {
     $adminPricing = __DIR__ . '/../admin-data/pricing.json';
@@ -176,8 +222,12 @@ if (in_array($type, ['job', 'register-master', 'register-worker'], true)) {
         exit;
     }
     $activeSlugs = [];
+    $activeCategoryNames = [];
     foreach ($catalogue as $cat) {
-        if (!empty($cat['isActive']) && is_string($cat['slug'] ?? null)) $activeSlugs[$cat['slug']] = true;
+        if (!empty($cat['isActive']) && is_string($cat['slug'] ?? null)) {
+            $activeSlugs[$cat['slug']] = true;
+            if (is_string($cat['name'] ?? null)) $activeCategoryNames[$cat['slug']] = trim($cat['name']);
+        }
     }
     $selected = $type === 'register-worker' ? ($data['categorySlugs'] ?? null) : ($data['category'] ?? null);
     $valid = $type === 'register-worker'
@@ -226,6 +276,34 @@ if (in_array($type, ['job', 'register-master', 'register-worker'], true)) {
             exit;
         }
     }
+}
+
+if ($type === 'register-worker') {
+    $fullName = trim($data['firstName'] . ' ' . $data['lastName']);
+    $data = [
+        'name' => $fullName,
+        'firstName' => $data['firstName'],
+        'lastName' => $data['lastName'],
+        'displayName' => $data['displayName'],
+        'email' => $data['email'],
+        'phone' => $data['phone'],
+        'county' => $data['county'],
+        'city' => $data['city'],
+        'categorySlugs' => $data['categorySlugs'],
+        'subcategories' => $data['subcategories'],
+        'specialty' => implode(', ', array_map(
+            static fn($slug) => $activeCategoryNames[$slug] ?? $slug,
+            $data['categorySlugs']
+        )),
+        'workTypes' => $data['workTypes'],
+        'workType' => implode(',', $data['workTypes']),
+        'workerStatus' => $data['workerStatus'],
+        'workCountries' => $data['workCountries'],
+        'workCounties' => $data['workCounties'],
+        'bio' => $data['bio'],
+        'experienceDescription' => $data['experienceDescription'],
+        'publicSearchConsent' => true,
+    ];
 }
 
 function savePending(string $type, array $data): bool {
@@ -277,6 +355,157 @@ function savePending(string $type, array $data): bool {
     flock($handle, LOCK_UN);
     fclose($handle);
     return $saved;
+}
+
+/** Rate-limit worker applications without retaining raw IP addresses. */
+function allowWorkerSubmission(): bool {
+    $ip = trim((string)($_SERVER['REMOTE_ADDR'] ?? ''));
+    if ($ip === '' || !filter_var($ip, FILTER_VALIDATE_IP)) return false;
+    $directory = __DIR__ . '/../admin-data/';
+    if (!is_dir($directory) && !mkdir($directory, 0755, true) && !is_dir($directory)) return false;
+    $deny = $directory . '.htaccess';
+    if (!is_file($deny) && @file_put_contents($deny, "Deny from all\n", LOCK_EX) === false) return false;
+    $file = $directory . 'worker-submit-rate.json';
+    $handle = @fopen($file, 'c+');
+    if (!$handle || !flock($handle, LOCK_EX)) {
+        if ($handle) fclose($handle);
+        return false;
+    }
+    rewind($handle);
+    $decoded = json_decode((string)stream_get_contents($handle), true);
+    if (!is_array($decoded)) $decoded = [];
+    $now = time();
+    $cutoff = $now - 3600;
+    foreach ($decoded as $key => $times) {
+        if (!is_string($key) || !is_array($times)) {
+            unset($decoded[$key]);
+            continue;
+        }
+        $times = array_values(array_filter($times, static fn($time) =>
+            is_int($time) && $time > $cutoff && $time <= $now
+        ));
+        if ($times) $decoded[$key] = $times;
+        else unset($decoded[$key]);
+    }
+    $key = hash('sha256', $ip);
+    if (count($decoded[$key] ?? []) >= 3 || (!isset($decoded[$key]) && count($decoded) >= 2000)) {
+        flock($handle, LOCK_UN);
+        fclose($handle);
+        return false;
+    }
+    $decoded[$key][] = $now;
+    $json = json_encode($decoded);
+    if ($json === false) {
+        flock($handle, LOCK_UN);
+        fclose($handle);
+        return false;
+    }
+    rewind($handle);
+    ftruncate($handle, 0);
+    $saved = fwrite($handle, $json) === strlen($json) && fflush($handle);
+    flock($handle, LOCK_UN);
+    fclose($handle);
+    return $saved;
+}
+
+function validateWorkerSubmission(array &$data): ?string {
+    $text = static function (string $key, int $max, bool $required = true) use (&$data): ?string {
+        $value = $data[$key] ?? null;
+        if ($value === null && !$required) {
+            $data[$key] = '';
+            return null;
+        }
+        if (!is_string($value)) return $key;
+        $value = trim($value);
+        if (($required && $value === '') || mb_strlen($value, 'UTF-8') > $max
+            || preg_match('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/', $value)) return $key;
+        $data[$key] = $value;
+        return null;
+    };
+    foreach ([
+        'firstName' => [80, true], 'lastName' => [80, true],
+        'displayName' => [100, true], 'email' => [200, true],
+        'phone' => [40, true], 'county' => [100, true], 'city' => [100, true],
+        'bio' => [1500, false], 'experienceDescription' => [3000, false],
+    ] as $key => [$max, $required]) {
+        $invalid = $text($key, $max, $required);
+        if ($invalid !== null) return 'Adja meg helyesen az összes kötelező személyes és bemutatkozó adatot.';
+    }
+    if (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)
+        || strlen(preg_replace('/\D/', '', $data['phone'])) < 6) {
+        return 'Adjon meg érvényes e-mail-címet és telefonszámot.';
+    }
+    $counties = [
+        'Budapest', 'Baranya', 'Bács-Kiskun', 'Békés', 'Borsod-Abaúj-Zemplén',
+        'Csongrád-Csanád', 'Fejér', 'Győr-Moson-Sopron', 'Hajdú-Bihar', 'Heves',
+        'Jász-Nagykun-Szolnok', 'Komárom-Esztergom', 'Nógrád', 'Pest', 'Somogy',
+        'Szabolcs-Szatmár-Bereg', 'Tolna', 'Vas', 'Veszprém', 'Zala',
+    ];
+    if (!in_array($data['county'], $counties, true)) return 'Válasszon érvényes magyarországi megyét.';
+
+    $list = static function (string $key, int $max, bool $required = true) use (&$data): bool {
+        $value = $data[$key] ?? ($required ? null : []);
+        if (!is_array($value) || ($value !== [] && array_keys($value) !== range(0, count($value) - 1))
+            || count($value) > $max || ($required && count($value) === 0)) return false;
+        $data[$key] = array_values($value);
+        return true;
+    };
+    if (!$list('categorySlugs', 20) || !$list('subcategories', 60, false)
+        || !$list('workTypes', 4) || !$list('workCountries', 10)
+        || !$list('workCounties', 20, false)) {
+        return 'Válasszon érvényes szakmákat, munkavégzési formákat és célországokat.';
+    }
+    foreach (['categorySlugs', 'workTypes', 'workCountries', 'workCounties'] as $key) {
+        foreach ($data[$key] as $value) {
+            if (!is_string($value)) return 'Válasszon érvényes szakmákat, munkavégzési formákat és célországokat.';
+        }
+    }
+    if (count(array_unique($data['categorySlugs'])) !== count($data['categorySlugs'])
+        || count(array_unique($data['workTypes'])) !== count($data['workTypes'])
+        || count(array_unique($data['workCountries'])) !== count($data['workCountries'])
+        || count(array_unique($data['workCounties'])) !== count($data['workCounties'])) {
+        return 'Ugyanazt a szakmát vagy munkavégzési helyet csak egyszer adja meg.';
+    }
+    foreach ($data['categorySlugs'] as $slug) {
+        if (!is_string($slug) || !preg_match('/^[a-z0-9][a-z0-9-]{0,99}$/', $slug)) {
+            return 'Érvénytelen szakmakategória.';
+        }
+    }
+    foreach ($data['subcategories'] as $child) {
+        if (!is_array($child) || !is_string($child['parentSlug'] ?? null)
+            || !is_string($child['slug'] ?? null)) return 'Érvénytelen alkategória.';
+    }
+    $allowedWorkTypes = ['full', 'part', 'occasional', 'side'];
+    foreach ($data['workTypes'] as $workType) {
+        if (!is_string($workType) || !in_array($workType, $allowedWorkTypes, true)) {
+            return 'Válasszon érvényes munkavégzési formát.';
+        }
+    }
+    if (!in_array($data['workerStatus'] ?? null, ['other', 'student', 'retired'], true)) {
+        return 'Válassza ki, hogy tanuló, nyugdíjas vagy egyéb munkakereső.';
+    }
+    $countriesFile = __DIR__ . '/../data/work-countries.json';
+    $countriesData = json_decode((string)@file_get_contents($countriesFile), true);
+    if (!is_array($countriesData) || !$countriesData) return 'A célországlista jelenleg nem érhető el.';
+    $validCountries = [];
+    foreach ($countriesData as $country) {
+        if (is_array($country) && is_string($country['code'] ?? null)
+            && preg_match('/^[A-Z]{2}$/', $country['code'])) $validCountries[$country['code']] = true;
+    }
+    foreach ($data['workCountries'] as $country) {
+        if (!is_string($country) || !isset($validCountries[$country])) return 'Válasszon egy elérhető munkavégzési célországot.';
+    }
+    foreach ($data['workCounties'] as $county) {
+        if (!is_string($county) || !in_array($county, $counties, true)) return 'Válasszon érvényes munkavégzési megyét.';
+    }
+    if ($data['workCounties'] && !in_array('HU', $data['workCountries'], true)) {
+        return 'Magyarországi megye választásához jelölje meg Magyarországot célországként.';
+    }
+    if (($data['publicSearchConsent'] ?? null) !== true) {
+        return 'A nyilvános munkakereső-profil jóváhagyásához járuljon hozzá.';
+    }
+    $data['email'] = strtolower($data['email']);
+    return null;
 }
 
 // Regisztrációs típusok (savePending() hívja, email küldési hiba nem blokkol)

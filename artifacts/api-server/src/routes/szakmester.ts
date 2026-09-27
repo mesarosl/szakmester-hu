@@ -5,7 +5,6 @@ import {
   szakmesterCategoriesTable,
   szakmesterJobsTable,
   szakmesterInsuranceLeadsTable,
-  szakmesterJobSeekersTable,
   szakmesterLikesTable,
   szakmesterMasterProfilesTable,
   szakmesterUsersTable,
@@ -23,7 +22,7 @@ import {
   GetJobParams,
   CreateInsuranceLeadBody,
   ListJobSeekersQueryParams,
-  CreateJobSeekerBody,
+  ListJobSeekersResponse,
 } from "@workspace/api-zod";
 
 const router = Router();
@@ -198,48 +197,22 @@ router.post("/insurance-leads", async (req, res) => {
   res.status(201).json({ success: true });
 });
 
-router.get("/job-seekers", async (req, res) => {
+router.get("/job-seekers", async (req, res): Promise<void> => {
   const parsed = ListJobSeekersQueryParams.safeParse(req.query);
   if (!parsed.success) {
     res.status(400).json({ error: "Invalid query params" });
     return;
   }
-  const { county, specialty, search } = parsed.data;
-
-  const filters = [];
-  filters.push(eq(szakmesterJobSeekersTable.isApproved, true));
-  if (county) filters.push(ilike(szakmesterJobSeekersTable.county, `%${county}%`));
-  if (specialty) filters.push(ilike(szakmesterJobSeekersTable.specialty, `%${specialty}%`));
-  if (search) {
-    filters.push(
-      or(
-        ilike(szakmesterJobSeekersTable.name, `%${search}%`),
-        ilike(szakmesterJobSeekersTable.workHistory, `%${search}%`),
-        ilike(szakmesterJobSeekersTable.specialty, `%${search}%`),
-      )!,
-    );
-  }
-
-  const seekers = await db
-    .select()
-    .from(szakmesterJobSeekersTable)
-    .where(and(...filters))
-    .orderBy(desc(szakmesterJobSeekersTable.createdAt));
-
-  res.json(seekers);
+  // This legacy DB schema has no explicit public-search consent or profile
+  // version. Fail closed rather than exposing approved rows with private fields.
+  res.json(ListJobSeekersResponse.parse([]));
 });
 
-router.post("/job-seekers", async (req, res) => {
-  const parsed = CreateJobSeekerBody.safeParse(req.body);
-  if (!parsed.success) {
-    res.status(400).json({ error: "Invalid body", details: parsed.error.issues });
-    return;
-  }
-  const [seeker] = await db
-    .insert(szakmesterJobSeekersTable)
-    .values({ ...parsed.data, isApproved: true })
-    .returning();
-  res.status(201).json(seeker);
+router.post("/job-seekers", async (_req, res): Promise<void> => {
+  // Job-seeker applications use the Loopia protected pending-review queue.
+  res.status(503).json({
+    error: "Public job-seeker registration is unavailable through this API. Please use the moderated registration flow.",
+  });
 });
 
 router.get("/tips", async (_req, res) => {

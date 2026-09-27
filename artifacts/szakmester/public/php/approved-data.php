@@ -39,5 +39,27 @@ if (!file_exists($file)) {
     exit;
 }
 
-$data = json_decode(file_get_contents($file), true);
+if ($type === 'workers') {
+    header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+    define('PUBLIC_WORKERS_TEST_MODE', true);
+    require_once __DIR__ . '/public-workers.php';
+    $allowedCountries = publicWorkerAllowedCountries();
+    $contents = @file_get_contents($file);
+    $data = is_string($contents) ? json_decode($contents, true) : null;
+    if ($allowedCountries === null || !is_array($data)) {
+        http_response_code(503);
+        echo json_encode(['error' => 'Worker export is temporarily unavailable.']);
+        exit;
+    }
+    $publicWorkers = projectApprovedWorkerExport($data, $allowedCountries);
+    if ($publicWorkers === null) {
+        http_response_code(503);
+        echo json_encode(['error' => 'Worker export is temporarily unavailable.']);
+        exit;
+    }
+    echo json_encode($publicWorkers, JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
+$data = json_decode((string)@file_get_contents($file), true);
 echo json_encode(is_array($data) ? $data : []);

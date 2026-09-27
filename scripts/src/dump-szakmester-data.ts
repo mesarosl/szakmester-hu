@@ -1,13 +1,14 @@
 /**
  * DB → JSON export script
  * Valós adatokat exportál a PostgreSQL DB-ből a statikus JSON fájlokba.
- * A Loopia PHP admin által jóváhagyott adatokat is bevonja (merge).
+ * A jóváhagyott Loopia master- és munkaadatokat is bevonja (merge).
  *
  * Futtatás: pnpm --filter @workspace/scripts run dump:data
  */
 import pg from "pg";
 import { writeFileSync, mkdirSync } from "fs";
 import path from "path";
+import { buildPublicWorkerExport } from "./public-worker-export.js";
 
 const { Client } = pg;
 
@@ -25,7 +26,7 @@ function save(filename: string, data: unknown) {
 }
 
 /** Loopia PHP-admin által jóváhagyott adatok letöltése */
-async function fetchApproved(type: "masters" | "workers" | "jobs"): Promise<unknown[]> {
+async function fetchApproved(type: "masters" | "jobs"): Promise<unknown[]> {
   const url = `https://www.szakmester.hu/php/approved-data.php?key=szak2024&type=${type}`;
   try {
     const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
@@ -238,80 +239,9 @@ async function main() {
   save("masters.json", mastersJson);
 
   // ── 2. Munkát keresők ──────────────────────────────────────────────────
-  const { rows: seekers } = await client.query(`
-    SELECT
-      id, name, county, city, birth_year,
-      specialty, work_history, work_type,
-      phone, email, whatsapp, viber,
-      contact_preference, bio,
-      available_from, available_to,
-      likes, is_approved, created_at
-    FROM szakmester_job_seekers
-    WHERE is_approved = true
-    ORDER BY created_at DESC
-  `);
-
-  const seekersJson = (seekers as Record<string, unknown>[]).map((s) => ({
-    id: s.id,
-    name: s.name,
-    county: s.county,
-    city: s.city,
-    birthYear: s.birth_year,
-    specialty: s.specialty,
-    workHistory: s.work_history,
-    workType: s.work_type ?? "full",
-    phone: s.phone ?? null,
-    email: s.email ?? null,
-    whatsapp: s.whatsapp ?? null,
-    viber: s.viber ?? null,
-    contactPreference: s.contact_preference ?? "phone",
-    bio: s.bio ?? null,
-    availableFrom: s.available_from ?? null,
-    availableTo: s.available_to ?? null,
-    likes: s.likes ?? 0,
-    createdAt: s.created_at,
-    source: "db" as const,
-  }));
-
-  // PHP-admin jóváhagyott munkakeresők merge-elése
-  const approvedWorkers = await fetchApproved("workers") as Array<Record<string, unknown>>;
-  const seekersList = seekersJson as Array<Record<string, unknown>>;
-  const dbWorkerEmails = new Set(seekersList.map((s) => s.email as string | null).filter(Boolean));
-  let phpWorkerCount = 0;
-  let maxWorkerId = seekersList.reduce((mx: number, s) => Math.max(mx, s.id as number), 0);
-
-  for (const aw of approvedWorkers) {
-    const email = aw.email as string | null;
-    if (email && dbWorkerEmails.has(email)) continue;
-    maxWorkerId++;
-    seekersList.push({
-      id: maxWorkerId,
-      name: aw.name as string ?? "",
-      county: aw.county as string ?? "",
-      city: aw.city as string ?? "",
-      birthYear: aw.birthYear as number ?? 1990,
-      specialty: aw.specialty as string ?? "",
-      workHistory: aw.workHistory as string ?? "",
-      workType: aw.workType as string ?? "full",
-      phone: (aw.phone as string) ?? null,
-      email: (aw.email as string) ?? null,
-      whatsapp: (aw.whatsapp as string) ?? null,
-      viber: (aw.viber as string) ?? null,
-      contactPreference: "phone",
-      bio: null,
-      availableFrom: null,
-      availableTo: null,
-      likes: 0,
-      createdAt: aw.createdAt as string ?? new Date().toISOString(),
-      source: "php-admin",
-    });
-    dbWorkerEmails.add(email ?? "");
-    phpWorkerCount++;
-  }
-
-  if (phpWorkerCount > 0) {
-    console.log(`  ➕ ${phpWorkerCount} PHP-admin munkakereső hozzáadva`);
-  }
+  // Public worker search reads the PHP-approved, opt-in projection at runtime.
+  // Keep the legacy static feed empty regardless of DB or protected export data.
+  const seekersJson = buildPublicWorkerExport([], []);
   save("jobs.json", seekersJson);
 
   // ── 3. Munkabörze hirdetések ───────────────────────────────────────────

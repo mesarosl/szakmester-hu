@@ -21,8 +21,8 @@ An identical frontend JavaScript bundle does not guarantee identical Tailwind CS
 
 **How to apply:** If JS matches but CSS does not, inspect the CSS diff and reproduce the earlier build sequence before making a narrow release. Do not publish until both assets match the reviewed live baseline.
 
-The live szakmester.hu master and Munkabörze searches temporarily use narrow compatibility layers to expose filters without replacing the unreproducible live frontend bundle. They stay inert when their native search interfaces exist; they are not substitutes for a verified frontend release.
+The live szakmester.hu master, Munkabörze, and worker searches temporarily use narrow compatibility layers to expose filters without replacing the unreproducible live frontend bundle. They stay inert when their native search interfaces exist; they are not substitutes for a verified frontend release.
 
 **Why:** The live bundle could not be recreated byte-for-byte without risking publication of unrelated workspace changes. It lacked the master subcategory selector and displayed only a pause notice in Munkabörze, even though the corresponding interfaces existed in development.
 
-**How to apply:** On a later audited frontend release, verify both native search interfaces, their URL persistence, and continued hiding of paused results on the live pages before removing the compatibility layers. Do not remove them merely because filters exist in local source or the API returns data.
+**How to apply:** On a later audited frontend release, verify the native search interfaces, their URL persistence, and continued hiding of paused results on the live pages before removing the compatibility layers. Do not remove them merely because filters exist in local source or the API returns data.

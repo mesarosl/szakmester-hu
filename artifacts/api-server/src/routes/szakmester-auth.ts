@@ -98,74 +98,12 @@ router.post("/register-master", async (req: Request, res: Response) => {
 });
 
 // POST /api/szakmester/auth/register-worker
-router.post("/register-worker", async (req: Request, res: Response) => {
-  const {
-    email, password,
-    firstName, lastName,
-    phone, zipCode, city, county,
-    displayName, whatsapp, viber, contactPreference,
-    availableFrom, availableTo, bio,
-    workType,
-  } = req.body as Record<string, string>;
-  const birthYear = Number((req.body as Record<string, unknown>).birthYear);
-  const specialty = (req.body as Record<string, string>).specialty;
-
-  if (!email || !password || !firstName || !lastName || !phone || !county || !city) {
-    res.status(400).json({ error: "Hiányzó kötelező mezők" });
-    return;
-  }
-  if (password.length < 8) {
-    res.status(400).json({ error: "Jelszó minimum 8 karakter" });
-    return;
-  }
-
-  const existing = await db
-    .select({ id: szakmesterUsersTable.id })
-    .from(szakmesterUsersTable)
-    .where(eq(szakmesterUsersTable.email, email.toLowerCase().trim()));
-  if (existing.length > 0) {
-    res.status(409).json({ error: "Ez az e-mail cím már regisztrálva van" });
-    return;
-  }
-
-  const salt = generateSalt();
-  const passwordHash = `${salt}:${hashPassword(password, salt)}`;
-
-  const [user] = await db
-    .insert(szakmesterUsersTable)
-    .values({
-      email: email.toLowerCase().trim(),
-      passwordHash,
-      role: "worker",
-      firstName: firstName.trim(),
-      lastName: lastName.trim(),
-      phone: phone?.trim(),
-      zipCode: zipCode?.trim(),
-      city: city?.trim(),
-      county: county?.trim(),
-      isVerified: false,
-      isActive: true,
-    })
-    .returning({ id: szakmesterUsersTable.id, email: szakmesterUsersTable.email });
-
-  await db.insert(szakmesterWorkerProfilesTable).values({
-    userId: user.id,
-    displayName: displayName?.trim() || `${firstName} ${lastName}`.trim(),
-    birthYear: isNaN(birthYear) ? undefined : birthYear,
-    specialty: specialty?.trim(),
-    workType: workType || "full",
-    phone: phone?.trim(),
-    whatsapp: whatsapp?.trim(),
-    viber: viber?.trim(),
-    contactPreference: contactPreference || "phone",
-    availableFrom: availableFrom?.trim(),
-    availableTo: availableTo?.trim(),
-    bio: bio?.trim(),
-    isPublic: true,
-    likes: 0,
+router.post("/register-worker", (_req: Request, res: Response) => {
+  res.setHeader("Cache-Control", "no-store");
+  res.status(503).json({
+    error: "A munkakeresői jelentkezést ezen az API-felületen nem lehet beküldeni. Kérjük, használja a Szakmester.hu jelentkezési űrlapját; az adatok adminisztrátori jóváhagyásra kerülnek, és nem hoz létre belépési fiókot.",
+    registrationUrl: "https://www.szakmester.hu/munkakereso-jelentkezes.php",
   });
-
-  res.status(201).json({ ok: true, email: user.email });
 });
 
 // POST /api/szakmester/auth/register-megrendelo
