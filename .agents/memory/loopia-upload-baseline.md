@@ -20,3 +20,9 @@ An identical frontend JavaScript bundle does not guarantee identical Tailwind CS
 **Why:** The observed generated stylesheet depended on the build sequence even though the final application source and JavaScript matched. Treat CSS byte differences as a failed baseline check, not as harmless noise.
 
 **How to apply:** If JS matches but CSS does not, inspect the CSS diff and reproduce the earlier build sequence before making a narrow release. Do not publish until both assets match the reviewed live baseline.
+
+The live szakmester.hu search temporarily uses a narrow compatibility layer to expose the new subcategory selector without replacing the unreproducible live frontend bundle. It stays inert when the native selector exists; it is not a substitute for a verified frontend release.
+
+**Why:** The live bundle could not be recreated byte-for-byte without risking publication of unrelated workspace changes, while the owner needed the selector on the live search page now.
+
+**How to apply:** On a later audited frontend release, verify the native selector and its URL persistence on the live page before removing the compatibility layer. Do not remove it merely because the selector exists in local source or the API returns data.
