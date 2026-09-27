@@ -1,6 +1,6 @@
 ---
-name: Testvérplatformok — fachmeister.eu + mojmajstor.eu
-description: Teljes tervdokumentum a szakmester.hu testvérplatformjaihoz; domainstruktúra, nyelvek, DB-bővítés, premium kereszthatáros hirdetés, tartalomkezelési logika.
+name: Testvérplatformok — fachmeister.eu, mojmajstor.eu, werkbijons.eu
+description: Terv a szakmester.hu testvérplatformjaihoz; domainstruktúra, nyelvek, tartalomkezelés, valamint a holland oldal későbbi indításának sorrendje.
 ---
 
 ## Domainstruktúra — VÉGLEGES (v2)
@@ -116,6 +116,14 @@ Az okokat el kell menteni a rekordhoz és el kell küldeni a hirdetőnek.
 ## fachmeister.eu felépítése
 
 Ugyanolyan mint a mojmajstor.eu — azonos struktúra, ugyanolyan gazdag főoldal, ugyanolyan moderálási logika.
+
+## werkbijons.eu indítási sorrend
+
+A holland domain már a Loopia tárhelyére mutat, de az oldal jelenleg még csak az alapértelmezett építés alatti oldal. A tulajdonos terve: **előbb a szakmester.hu készüljön el**, utána annak tartalmát hollandul adaptáljuk és a werkbijons.eu oldalt a Fachmeister/MojMajstor működési mintájával indítjuk el.
+
+**Why:** A holland domain megadása nem jelentette azt, hogy a holland tartalom vagy működő oldal már elkészült; a tulajdonos külön megadta az indulás sorrendjét.
+
+**How to apply:** Az építés alatti domaint ne szerepeltessük nl-NL hreflang célként, amíg nincs működő, kölcsönösen hivatkozó holland megfelelője. A holland kategóriák és jogi tartalmak előzetes jóváhagyást igényelnek; ne publikáljunk automatikus fordítást.
 
 ## Csomagok árazása
 
