@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { ArrowLeft, ArrowRight, ArrowUpDown, BriefcaseBusiness, Clock3, Info, MapPin, RotateCcw, SlidersHorizontal } from "lucide-react";
 import { useSeo } from "@/hooks/useSeo";
@@ -13,11 +13,14 @@ const counties = [...new Set(HU_SETTLEMENTS.map((settlement) => settlement.count
 
 type JobOrder = "newest" | "oldest";
 
-function initialCategory() {
+function initialSearchParam(name: string) {
   if (typeof window === "undefined") return "";
   const query = new URLSearchParams(window.location.hash.split("?")[1] ?? window.location.search);
-  return query.get("category") ?? "";
+  return query.get(name) ?? "";
 }
+
+type Subcategory = { id: number; parentSlug: string; slug: string; name: string };
+type SubcategoryState = { parent: string; items: Subcategory[]; loading: boolean; error: boolean };
 
 function normalize(value: string) {
   return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("hu");
@@ -26,13 +29,42 @@ function normalize(value: string) {
 export function PausedJobSearch() {
   const [, navigate] = useLocation();
   const { groups, loading, error } = useCategoryGroups();
-  const [categoryId, setCategoryId] = useState(initialCategory);
+  const [categoryId, setCategoryId] = useState(() => initialSearchParam("category"));
+  const [subcategoryId, setSubcategoryId] = useState(() => initialSearchParam("subcategory"));
+  const [subcategories, setSubcategories] = useState<SubcategoryState>({ parent: "", items: [], loading: false, error: false });
+  const [retrySubcategories, setRetrySubcategories] = useState(0);
   const [county, setCounty] = useState("");
   const [city, setCity] = useState("");
   const [order, setOrder] = useState<JobOrder>("newest");
 
   const categories = useMemo(() => groups.flatMap((group) => group.items), [groups]);
   const selectedCategory = categories.find((item) => item.id === categoryId);
+  const subcategoryItems = subcategories.parent === categoryId ? subcategories.items : [];
+  const selectedSubcategory = subcategoryItems.find((item) => item.slug === subcategoryId);
+  useEffect(() => {
+    if (!selectedCategory) return;
+    const controller = new AbortController();
+    setSubcategories({ parent: categoryId, items: [], loading: true, error: false });
+    fetch(`${import.meta.env.BASE_URL}php/subcategories.php?parent=${encodeURIComponent(categoryId)}`, {
+      cache: "no-store",
+      signal: controller.signal,
+    })
+      .then(async (response) => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data: unknown = await response.json();
+        if (!Array.isArray(data) || !data.every((item) =>
+          item && typeof item === "object" && item.parentSlug === categoryId &&
+          typeof item.slug === "string" && typeof item.name === "string"
+        )) throw new Error("Hibás alkategóriaadat");
+        return data as Subcategory[];
+      })
+      .then((items) => setSubcategories({ parent: categoryId, items, loading: false, error: false }))
+      .catch(() => {
+        if (controller.signal.aborted) return;
+        setSubcategories({ parent: categoryId, items: [], loading: false, error: true });
+      });
+    return () => controller.abort();
+  }, [categoryId, selectedCategory?.id, retrySubcategories]);
   const citySuggestions = useMemo(() => {
     const search = normalize(city.trim());
     return [...new Set(HU_SETTLEMENTS
@@ -43,6 +75,7 @@ export function PausedJobSearch() {
 
   const conditions = [
     ...(selectedCategory ? [selectedCategory.label] : []),
+    ...(selectedSubcategory ? [`Alkategória: ${selectedSubcategory.name}`] : []),
     ...(county ? [county] : []),
     ...(city.trim() ? [`Település: ${city.trim()}`] : []),
     `Rendezés: ${order === "newest" ? "legújabb elöl" : "legrégebbi elöl"}`,
@@ -57,9 +90,10 @@ export function PausedJobSearch() {
   function resetFilters() {
     setOrder("newest");
     setCategoryId("");
+    setSubcategoryId("");
     setCounty("");
     setCity("");
-    if (initialCategory()) navigate(JOB_BASE_PATH);
+    if (initialSearchParam("category") || initialSearchParam("subcategory")) navigate(JOB_BASE_PATH);
   }
 
   return (
@@ -113,13 +147,37 @@ export function PausedJobSearch() {
                     <button type="button" onClick={() => window.location.reload()} data-testid="button-retry-categories">Újrapróbálkozás</button>
                   </div>
                 ) : (
-                  <select id="job-category" value={categoryId} onChange={(event) => setCategoryId(event.target.value)} data-testid="select-category">
+                  <select id="job-category" value={categoryId} onChange={(event) => { setCategoryId(event.target.value); setSubcategoryId(""); }} data-testid="select-category">
                     <option value="">Bármely kategória</option>
                     {groups.map((group) => (
                       <optgroup key={group.id} label={group.label}>
                         {group.items.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
                       </optgroup>
                     ))}
+                  </select>
+                )}
+              </div>
+              <div className="job-search__field">
+                <label htmlFor="job-subcategory">Alkategória</label>
+                {subcategories.parent === categoryId && subcategories.error && selectedCategory ? (
+                  <div className="job-search__category-error" role="alert" data-testid="status-subcategories-error">
+                    <span>Az alkategóriák nem tölthetők be.</span>
+                    <button type="button" onClick={() => setRetrySubcategories((count) => count + 1)}>Újrapróbálkozás</button>
+                  </div>
+                ) : (
+                  <select
+                    id="job-subcategory"
+                    value={selectedSubcategory?.slug ?? ""}
+                    onChange={(event) => setSubcategoryId(event.target.value)}
+                    disabled={!selectedCategory || subcategories.parent !== categoryId || subcategories.loading || subcategoryItems.length === 0}
+                    data-testid="select-subcategory"
+                  >
+                    <option value="">
+                      {!selectedCategory ? "Előbb válasszon kategóriát" :
+                        subcategories.parent !== categoryId || subcategories.loading ? "Alkategóriák betöltése…" :
+                        subcategoryItems.length === 0 ? "Nincs alkategória ehhez a kategóriához" : "Bármely alkategória"}
+                    </option>
+                    {subcategoryItems.map((item) => <option key={item.slug} value={item.slug}>{item.name}</option>)}
                   </select>
                 )}
               </div>
