@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/article-media.php';
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store, max-age=0');
 if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
@@ -64,12 +65,23 @@ foreach ($articles as $article) {
         || !isset($article['id'], $article['title'], $article['content'])) continue;
     $image = (string)($article['image'] ?? '');
     if (!filter_var($image, FILTER_VALIDATE_URL) || parse_url($image, PHP_URL_SCHEME) !== 'https') $image = '';
+    $youtubeId = articleYouTubeId((string)($article['youtube'] ?? ''));
+    $contentHtml = safeArticleHtml((string)$article['content']);
+    if ($youtubeId !== null) {
+        $contentHtml .= '<div style="margin-top:2rem"><iframe loading="lazy"'
+            . ' src="https://www.youtube-nocookie.com/embed/' . $youtubeId . '"'
+            . ' title="YouTube-videó: ' . htmlspecialchars((string)$article['title'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '"'
+            . ' style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"'
+            . ' allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"'
+            . ' referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>';
+    }
+    $kind = ($article['kind'] ?? 'Tipp') === 'Trükk' ? 'Trükk' : 'Tipp';
     $visible[] = [
         'id' => (int)$article['id'],
         'title' => (string)$article['title'],
-        'category' => (string)($article['category'] ?? ''),
+        'category' => $kind . ' · ' . (string)($article['category'] ?? ''),
         'excerpt' => (string)($article['excerpt'] ?? ''),
-        'contentHtml' => safeArticleHtml((string)$article['content']),
+        'contentHtml' => $contentHtml,
         'image' => $image,
         'readMins' => max(1, (int)($article['readMins'] ?? 3)),
         'createdAt' => (string)($article['createdAt'] ?? ''),

@@ -8,6 +8,7 @@
 define('AUTH_COOKIE',    'sz_adm4');
 define('SITE_URL',       'https://www.szakmester.hu');
 require_once __DIR__ . '/../php/worker-approval-security.php';
+require_once __DIR__ . '/../php/article-media.php';
 
 // Keep the login form and its host-only session cookie on the same canonical host.
 // 307 preserves an already submitted form from an older cached apex login page.
@@ -140,7 +141,7 @@ function loggedIn(): bool  { return getAuthUser() !== null; }
 function canDo(string $p): bool {
     $u = getAuthUser();
     if (!$u) return false;
-    if ($p === 'categories' || $p === 'subcategories') return true;
+    if ($p === 'categories' || $p === 'subcategories' || $p === 'articles') return true;
     if ($u['role'] === 'admin') return true;
     // A hírek és ajánlatok minden aktív moderátor számára szerkeszthetők.
     if ($p === 'news' && $u['role'] === 'moderator') return true;
@@ -1511,8 +1512,17 @@ if ($tab === 'category-seo') {
 // ── TIPPEK & TRÜKKÖK ──────────────────────────────────────────────────────────
 if ($tab === 'articles') {
     $articles = readJson(ARTICLES_FILE);
+    $articleCsrf = hash_hmac('sha256', 'szakmester-articles', (string)($_COOKIE[AUTH_COOKIE] ?? ''));
+    if (in_array($action, ['save', 'delete', 'toggle'], true) && canDo('articles')
+        && ($_SERVER['REQUEST_METHOD'] !== 'POST'
+            || !is_string($_POST['article_csrf'] ?? null)
+            || !hash_equals($articleCsrf, $_POST['article_csrf']))) {
+        http_response_code(403);
+        $msgType = 'danger'; $msg = 'A módosításhoz a Tippek és trükkök űrlapját használja.';
+        $action = '';
+    }
     if ($action === 'delete' && $id && canDo('articles')) {
-        $remaining = array_values(array_filter($articles, fn($a) => $a['id'] !== $id));
+        $remaining = array_values(array_filter($articles, fn($a) => (int)$a['id'] !== $id));
         if (count($remaining) === count($articles)) {
             $msgType = 'danger'; $msg = 'A cikk nem található.';
         } elseif (writeCategoryJson(ARTICLES_FILE, $remaining)) {
@@ -1539,30 +1549,60 @@ if ($tab === 'articles') {
         $action = '';
     }
     if ($action === 'save' && $_SERVER['REQUEST_METHOD'] === 'POST' && canDo('articles')) {
-        $ex = $id ? (current(array_filter($articles, fn($a) => $a['id'] === $id)) ?: []) : [];
-        $title = trim($_POST['title'] ?? '');
-        $slug  = strtolower(preg_replace('/[^a-z0-9]+/i', '-', $title));
-        $item  = array_merge($ex, [
-            'id'        => $id ?? nextId($articles),
-            'title'     => $title,
-            'slug'      => $slug,
-            'category'  => trim($_POST['category'] ?? ''),
-            'excerpt'   => trim($_POST['excerpt'] ?? ''),
-            'content'   => trim($_POST['content'] ?? ''),
-            'image'     => trim($_POST['image'] ?? '') ?: null,
-            'readMins'  => (int)($_POST['readMins'] ?? 3),
-            'published' => isset($_POST['published']),
-            'createdAt' => $ex['createdAt'] ?? nowStr(),
-            'updatedAt' => nowStr(),
-        ]);
-        if ($id) { foreach ($articles as &$a) { if ($a['id'] === $id) { $a = $item; break; } } }
-        else { $articles[] = $item; }
-        if (writeCategoryJson(ARTICLES_FILE, $articles)) {
-            $msg = $id ? 'Cikk módosítva.' : 'Új cikk hozzáadva.';
-            $id = null; $action = '';
-        } else {
-            $submittedArticle = $item;
-            $msgType = 'danger'; $msg = 'A cikk mentése nem sikerült. A változtatások nem kerültek az éles oldalra.';
+        $ex = $id ? (current(array_filter($articles, fn($a) => (int)$a['id'] === $id)) ?: null) : null;
+        $submittedArticle = array_merge($ex ?? [], $_POST);
+        $uploadedPath = null;
+        try {
+            $title = trim((string)($_POST['title'] ?? ''));
+            $category = trim((string)($_POST['category'] ?? ''));
+            $content = trim((string)($_POST['content'] ?? ''));
+            $kind = (string)($_POST['kind'] ?? '');
+            $readMins = (int)($_POST['readMins'] ?? 3);
+            $youtube = trim((string)($_POST['youtube'] ?? ''));
+            $image = trim((string)($_POST['image'] ?? ''));
+            if ($id && !$ex) throw new RuntimeException('A szerkesztett bejegyzés már nem található.');
+            if ($title === '' || $category === '' || $content === '' || !in_array($kind, ['Tipp', 'Trükk'], true)
+                || $readMins < 1 || $readMins > 60) {
+                throw new RuntimeException('A cím, a típus, a kategória és a tartalom kötelező; az olvasási idő 1–60 perc lehet.');
+            }
+            if ($youtube !== '' && articleYouTubeId($youtube) === null) {
+                throw new RuntimeException('Csak érvényes YouTube- vagy youtu.be-videólink adható meg.');
+            }
+            if ($image !== '' && (!filter_var($image, FILTER_VALIDATE_URL) || parse_url($image, PHP_URL_SCHEME) !== 'https')) {
+                throw new RuntimeException('A külső kép URL-jének biztonságos https-címnek kell lennie.');
+            }
+            $upload = $_FILES['articleImage'] ?? null;
+            if (is_array($upload) && (int)($upload['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
+                $uploadedPath = saveArticleWebp($upload, (string)($_POST['newImageName'] ?? ''));
+                $image = SITE_URL . $uploadedPath;
+            }
+            $item = array_merge($ex ?? [], [
+                'id' => $id ?? nextId($articles),
+                'title' => $title,
+                'slug' => strtolower(trim(preg_replace('/[^a-z0-9]+/i', '-', $title), '-')),
+                'kind' => $kind,
+                'category' => $category,
+                'excerpt' => trim((string)($_POST['excerpt'] ?? '')),
+                'content' => $content,
+                'image' => $image !== '' ? $image : null,
+                'youtube' => $youtube !== '' ? 'https://www.youtube.com/watch?v=' . articleYouTubeId($youtube) : null,
+                'readMins' => $readMins,
+                'published' => isset($_POST['published']),
+                'createdAt' => $ex['createdAt'] ?? nowStr(),
+                'updatedAt' => nowStr(),
+            ]);
+            $updated = $articles;
+            if ($id) {
+                foreach ($updated as &$a) { if ((int)$a['id'] === $id) { $a = $item; break; } }
+                unset($a);
+            } else { $updated[] = $item; }
+            if (!writeCategoryJson(ARTICLES_FILE, $updated)) throw new RuntimeException('A bejegyzés mentése sikertelen; a régi adatok megmaradtak.');
+            $articles = $updated;
+            $msg = $id ? 'Bejegyzés módosítva.' : 'Új bejegyzés hozzáadva.';
+            $id = null; $action = ''; $submittedArticle = null;
+        } catch (Throwable $error) {
+            if ($uploadedPath !== null) @unlink(__DIR__ . '/..' . $uploadedPath);
+            $msgType = 'danger'; $msg = $error->getMessage();
             $action = $id ? 'edit' : 'add';
         }
     }
@@ -3657,9 +3697,16 @@ elseif ($tab === 'articles'):
 <?php if ($action==='edit'||$action==='add'): ?>
 <div class="form-card mb-4">
   <h5 class="fw-black mb-4" style="color:var(--navy)"><?= $editA ? '✏️ Cikk szerkesztése' : '➕ Új cikk' ?></h5>
-  <form method="post" action="?tab=articles&action=save<?= $id?"&id=$id":'' ?>">
+  <form method="post" enctype="multipart/form-data" action="?tab=articles&action=save<?= $id?"&id=$id":'' ?>">
+    <input type="hidden" name="article_csrf" value="<?= h($articleCsrf) ?>">
     <div class="row g-2">
       <div class="col-12"><label class="form-label fw-bold">Cím *</label><input type="text" name="title" class="form-control mb-2" required value="<?= h($editA['title']??'') ?>"></div>
+      <div class="col-md-3"><label class="form-label fw-bold">Bejegyzés típusa *</label>
+        <select name="kind" class="form-select mb-2" required>
+          <option value="Tipp" <?= ($editA['kind'] ?? 'Tipp') === 'Tipp' ? 'selected' : '' ?>>💡 Tipp</option>
+          <option value="Trükk" <?= ($editA['kind'] ?? '') === 'Trükk' ? 'selected' : '' ?>>🛠️ Trükk</option>
+        </select>
+      </div>
       <div class="col-md-6"><?php
         // A korábbi cikkek szerkesztésekor az eredeti címke ne vesszen el mentéskor.
         $articleCategoryOptions = $ARTICLE_CATS;
@@ -3671,7 +3718,22 @@ elseif ($tab === 'articles'):
       <div class="col-md-3"><label class="form-label fw-bold">Olvasási idő (perc)</label><input type="number" name="readMins" class="form-control mb-2" min="1" max="60" value="<?= h($editA['readMins']??3) ?>"></div>
       <div class="col-md-3 d-flex align-items-end mb-2"><div class="form-check ms-2"><input type="checkbox" name="published" id="pubCheck" class="form-check-input" <?= !empty($editA['published'])?'checked':'' ?>><label for="pubCheck" class="form-check-label fw-bold">Publikált</label></div></div>
       <div class="col-12"><label class="form-label fw-bold">Rövid leírás (excerpt)</label><input type="text" name="excerpt" class="form-control mb-2" value="<?= h($editA['excerpt']??'') ?>"></div>
-      <div class="col-12"><label class="form-label fw-bold">Kép URL (opcionális)</label><input type="text" name="image" class="form-control mb-2" placeholder="https://..." value="<?= h($editA['image']??'') ?>"></div>
+      <div class="col-md-6"><label class="form-label fw-bold">Kép feltöltése (JPG, PNG, WebP · max. 8 MB)</label>
+        <input type="file" id="articleImage" name="articleImage" accept="image/jpeg,image/png,image/webp" class="form-control mb-2" onchange="document.getElementById('newImageName').required = this.files.length > 0">
+        <small class="text-muted">A feltöltött képet legfeljebb 1400 × 1000 px-es, legfeljebb 550 KB-os WebP-képpé alakítjuk.</small>
+      </div>
+      <div class="col-md-6"><label class="form-label fw-bold">Új képfájlnév feltöltéskor *</label>
+        <input type="text" id="newImageName" name="newImageName" class="form-control mb-2" maxlength="80" placeholder="pl. festesi-tipp-nappali" value="<?= h($editA['newImageName'] ?? '') ?>">
+        <small class="text-muted">Új kép csak az eredetitől eltérő, még szabad névvel menthető. A .webp kiterjesztést automatikusan hozzáadjuk.</small>
+      </div>
+      <div class="col-12"><label class="form-label fw-bold">Meglévő kép URL-je (opcionális)</label>
+        <input type="url" name="image" class="form-control mb-2" placeholder="https://..." value="<?= h($editA['image']??'') ?>">
+        <small class="text-muted">Új kép kiválasztása esetén a feltöltött, átnevezett és tömörített kép kerül a cikkhez. Üres URL és feltöltés nélkül a kép eltávolítható.</small>
+      </div>
+      <div class="col-12"><label class="form-label fw-bold">YouTube-videó linkje (opcionális)</label>
+        <input type="url" name="youtube" class="form-control mb-2" placeholder="https://www.youtube.com/watch?v=..." value="<?= h($editA['youtube']??'') ?>">
+        <small class="text-muted">YouTube, Shorts és youtu.be videólink is használható. A videó a publikált bejegyzés alatt jelenik meg.</small>
+      </div>
       <div class="col-12"><label class="form-label fw-bold">Tartalom *</label><textarea name="content" class="form-control mb-2" rows="12" required style="min-height:280px"><?= h($editA['content']??'') ?></textarea><small class="text-muted">HTML formázás engedélyezett (h2, h3, p, ul, li, strong, em stb.)</small></div>
     </div>
     <div class="d-flex gap-2 mt-3">
@@ -3685,25 +3747,32 @@ elseif ($tab === 'articles'):
   <input type="text" id="searchInput" class="form-control search-box mb-3" placeholder="🔍 Keresés…">
   <div class="table-responsive">
     <table class="table table-hover align-middle" id="dataTable">
-      <thead class="table-light"><tr><th>#</th><th>Cím</th><th>Kategória</th><th>Perc</th><th>Állapot</th><th>Létrehozva</th><th>Műveletek</th></tr></thead>
+      <thead class="table-light"><tr><th>#</th><th>Cím</th><th>Típus</th><th>Kategória</th><th>Perc</th><th>Állapot</th><th>Létrehozva</th><th>Műveletek</th></tr></thead>
       <tbody>
         <?php foreach (array_reverse($articles) as $a): ?>
         <tr>
           <td class="text-muted small"><?= $a['id'] ?></td>
           <td class="fw-bold"><?= h($a['title']) ?><?php if (!empty($a['excerpt'])): ?><br><small class="text-muted"><?= mb_substr(h($a['excerpt']),0,60) ?>…</small><?php endif; ?></td>
+          <td><?= h($a['kind'] ?? 'Tipp') ?></td>
           <td><span class="bc bc-cat"><?= h($a['category']??'') ?></span></td>
           <td class="small"><?= (int)($a['readMins']??3) ?> p</td>
           <td><?= !empty($a['published']) ? '<span class="bc bc-ok">✅ Publikált</span>' : '<span class="bc bc-pend">📝 Vázlat</span>' ?></td>
           <td class="small text-muted"><?= h(substr($a['createdAt']??'',0,10)) ?></td>
           <td class="text-nowrap">
             <button onclick="openArticlePreview(<?= h(json_encode($a, JSON_UNESCAPED_UNICODE)) ?>)" class="btn btn-sm btn-outline-success me-1" title="Előnézet">👁️</button>
-            <a href="?tab=articles&action=toggle&id=<?= $a['id'] ?>" class="btn btn-sm btn-outline-secondary me-1"><?= !empty($a['published'])?'Elrejt':'✅ Publikál' ?></a>
+            <form method="post" action="?tab=articles&action=toggle&id=<?= (int)$a['id'] ?>" class="d-inline">
+              <input type="hidden" name="article_csrf" value="<?= h($articleCsrf) ?>">
+              <button type="submit" class="btn btn-sm btn-outline-secondary me-1"><?= !empty($a['published'])?'Elrejt':'✅ Publikál' ?></button>
+            </form>
             <a href="?tab=articles&action=edit&id=<?= $a['id'] ?>" class="btn btn-sm btn-outline-primary me-1">✏️</a>
-            <a href="?tab=articles&action=delete&id=<?= $a['id'] ?>" class="btn btn-sm btn-outline-danger" onclick="return confirm('Biztosan törli ezt a cikket?')">🗑️</a>
+            <form method="post" action="?tab=articles&action=delete&id=<?= (int)$a['id'] ?>" class="d-inline" onsubmit="return confirm('Biztosan törli ezt a bejegyzést?')">
+              <input type="hidden" name="article_csrf" value="<?= h($articleCsrf) ?>">
+              <button type="submit" class="btn btn-sm btn-outline-danger">🗑️</button>
+            </form>
           </td>
         </tr>
         <?php endforeach; ?>
-        <?php if (empty($articles)): ?><tr><td colspan="7" class="text-center text-muted py-4">Még nincs cikk. <a href="?tab=articles&action=add">Hozzon létre egyet!</a></td></tr><?php endif; ?>
+        <?php if (empty($articles)): ?><tr><td colspan="8" class="text-center text-muted py-4">Még nincs cikk. <a href="?tab=articles&action=add">Hozzon létre egyet!</a></td></tr><?php endif; ?>
       </tbody>
     </table>
   </div>
@@ -5882,11 +5951,21 @@ function openArticlePreview(a) {
   btnEdit.className = 'btn btn-outline-primary fw-bold';
   btnEdit.textContent = '✏️ Szerkesztés';
   actions.appendChild(btnEdit);
-  const btnToggle = document.createElement('a');
-  btnToggle.href = '?tab=articles&action=toggle&id=' + a.id;
+  const toggleForm = document.createElement('form');
+  toggleForm.method = 'post';
+  toggleForm.action = '?tab=articles&action=toggle&id=' + a.id;
+  toggleForm.className = 'd-inline';
+  const csrf = document.createElement('input');
+  csrf.type = 'hidden';
+  csrf.name = 'article_csrf';
+  csrf.value = <?= json_encode($tab === 'articles' ? $articleCsrf : '', JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_QUOT | JSON_HEX_APOS) ?>;
+  toggleForm.appendChild(csrf);
+  const btnToggle = document.createElement('button');
+  btnToggle.type = 'submit';
   btnToggle.className = 'btn btn-outline-secondary';
   btnToggle.textContent = published ? '👁️ Elrejt' : '✅ Publikál';
-  actions.appendChild(btnToggle);
+  toggleForm.appendChild(btnToggle);
+  actions.appendChild(toggleForm);
   const btnClose = document.createElement('button');
   btnClose.className = 'btn btn-outline-secondary ms-auto';
   btnClose.textContent = '✕ Bezárás';
