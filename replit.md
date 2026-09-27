@@ -11,6 +11,12 @@
 - A többi oldal (beleértve a testvéroldalakat is) módosításával várni kell addig, amíg a szakmester.hu elkészül, és a tulajdonos külön jelzi, hogy továbbléphetünk rájuk.
 - Ez nem jelenti a többi projekthez kapcsolódó korábbi ötletek vagy feladatok törlését; egyelőre nem hajtjuk végre őket.
 
+## Kötelező változtatási és éles működési szabályok
+
+- A tulajdonos kifejezett kérése és előzetes jóváhagyása nélkül **ne törölj, rejts el vagy szüntess meg** meglévő főmenüt, menüpontot, oldalt, adminfunkciót vagy más látható tartalmat. A hiányzó korábbi elemet hibának tekintsd, ne hallgatólagos egyszerűsítésnek.
+- A szakmester.hu minden érintett weboldalrésze és adminfunkciója a **Loopia éles szerverén is legyen elérhető és működőképes**. A Replit-előnézet vagy egy helyi sikeres ellenőrzés önmagában nem jelenti a feladat befejezését. Ugyanez vonatkozik a többi Loopia-oldalra, ha a tulajdonos később azok módosítását kéri.
+- Éles változtatásnál a kapcsolódó fájlokat és függőségeiket együtt ellenőrizd; a meglévő éles menük, oldalak és adminadatok megőrzését, valamint az érintett funkciók működését a Loopia oldalon ellenőrizd. Ha az éles ellenőrzés vagy megvalósítás nem lehetséges, ezt egyértelműen jelezd; ne állítsd, hogy kész.
+
 ## Run & Operate
 
 - `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
