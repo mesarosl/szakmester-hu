@@ -2657,7 +2657,7 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
 <style>
   :root{--navy:#0f1f4a;--orange:#f97316;--gold:#fbbf24}
   body{background:#f1f5f9;font-family:'Segoe UI',sans-serif;font-size:.91rem}
-  .sidebar{width:230px;min-height:100vh;background:var(--navy);position:fixed;top:0;left:0;z-index:100;display:flex;flex-direction:column;overflow-y:auto}
+  .sidebar{width:230px;height:100vh;background:var(--navy);position:fixed;top:0;left:0;z-index:100;display:flex;flex-direction:column;overflow-y:auto}
   .sidebar .brand{padding:1.3rem 1.1rem;border-bottom:1px solid rgba(255,255,255,.1)}
   .szak{color:var(--orange);font-weight:900;font-size:1.3rem}.mester{color:#fff;font-weight:900;font-size:1.05rem}
   .sidebar nav a{display:flex;align-items:center;gap:.6rem;padding:.65rem 1.1rem;color:rgba(255,255,255,.65);text-decoration:none;border-left:3px solid transparent;transition:.15s;font-weight:600;font-size:.85rem}
@@ -2706,6 +2706,9 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
   </div>
   <nav class="mt-1">
     <a href="?tab=dashboard" class="<?= $tab==='dashboard'?'active':'' ?>">📊 Dashboard</a>
+    <?php if (isAdmin()): ?>
+    <a href="?tab=analytics" class="<?= $tab==='analytics'?'active':'' ?>">📈 Analitika</a>
+    <?php endif; ?>
     <div class="nav-sep">Kategóriák</div>
     <a href="?tab=categories" class="<?= $tab==='categories'?'active':'' ?>">📂 Kategóriák <span class="badge-cnt"><?= count($catsData) ?></span></a>
     <a href="?tab=subcategories" class="<?= $tab==='subcategories'?'active':'' ?>">↳ Alkategóriák <span class="badge-cnt"><?= count(readSubcategories() ?? []) ?></span></a>
@@ -2774,7 +2777,7 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
 // DASHBOARD
 // ══════════════════════════════════════════════════════════════════════════════
 if ($tab === 'dashboard'): ?>
-<div class="topbar"><h5 class="mb-0 fw-black" style="color:var(--navy)">📊 Dashboard</h5><span class="text-muted small"><?= date('Y. F j. l') ?></span></div>
+<div class="topbar"><h5 class="mb-0 fw-black" style="color:var(--navy)">📊 Dashboard</h5><?php if (isAdmin()): ?><a class="btn btn-orange btn-sm" href="?tab=analytics">📈 Analitika megnyitása</a><?php endif; ?><span class="text-muted small"><?= date('Y. F j. l') ?></span></div>
 <div class="row g-3 mb-4">
   <div class="col-6 col-md-3"><div class="stat-card"><div><div class="num"><?= count($masters) ?></div><div class="lbl">Mesterek</div></div><div class="ic">👷</div></div></div>
   <div class="col-6 col-md-3"><div class="stat-card"><div><div class="num"><?= count($workers) ?></div><div class="lbl">Munkások</div></div><div class="ic">🔧</div></div></div>
