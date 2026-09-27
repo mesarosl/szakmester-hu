@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { Link, useSearch, useLocation } from "wouter";
 import { motion } from "framer-motion";
 import { recipeCategories, recipes as localRecipes } from "@/lib/data";
@@ -92,11 +92,68 @@ export default function Recipes() {
   const [videoRecipe, setVideoRecipe] = useState<Recipe | null>(null);
   const debounceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  const [suggestions, setSuggestions] = useState<Array<{ title: string; slug: string }>>([]);
+  const [showSuggestions, setShowSuggestions] = useState(false);
+  const [activeSuggestion, setActiveSuggestion] = useState(-1);
+  const searchContainerRef = useRef<HTMLDivElement>(null);
+
+  const computeSuggestions = useCallback((q: string) => {
+    if (q.trim().length < 2) {
+      setSuggestions([]);
+      setShowSuggestions(false);
+      return;
+    }
+    const lower = q.trim().toLowerCase();
+    const matches = localRecipes
+      .filter((r) => r.title.toLowerCase().includes(lower))
+      .slice(0, 6)
+      .map((r) => ({ title: r.title, slug: r.slug }));
+    setSuggestions(matches);
+    setShowSuggestions(matches.length > 0);
+    setActiveSuggestion(-1);
+  }, []);
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (searchContainerRef.current && !searchContainerRef.current.contains(e.target as Node)) {
+        setShowSuggestions(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
   const handleSearchChange = (value: string) => {
     setSearchQuery(value);
     setPage(1);
+    computeSuggestions(value);
     if (debounceTimer.current) clearTimeout(debounceTimer.current);
     debounceTimer.current = setTimeout(() => setDebouncedQuery(value), 350);
+  };
+
+  const handleSuggestionSelect = (suggestion: { title: string; slug: string }) => {
+    setSearchQuery(suggestion.title);
+    setDebouncedQuery(suggestion.title);
+    setShowSuggestions(false);
+    setActiveSuggestion(-1);
+    setPage(1);
+  };
+
+  const handleSearchKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (!showSuggestions) return;
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setActiveSuggestion((prev) => Math.min(prev + 1, suggestions.length - 1));
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setActiveSuggestion((prev) => Math.max(prev - 1, -1));
+    } else if (e.key === "Enter" && activeSuggestion >= 0) {
+      e.preventDefault();
+      handleSuggestionSelect(suggestions[activeSuggestion]!);
+    } else if (e.key === "Escape") {
+      setShowSuggestions(false);
+      setActiveSuggestion(-1);
+    }
   };
 
   const handleCategoryChange = (cat: string) => {
@@ -189,17 +246,48 @@ export default function Recipes() {
               Klasszikus vaníliástól az egzotikus perzsa sáfrányos gelatóig — minden ízlésnek és tudásszintnek.
             </motion.p>
 
-            <div className="relative max-w-md mx-auto">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+            <div className="relative max-w-md mx-auto" ref={searchContainerRef}>
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none z-10" />
               <input
                 type="text"
                 placeholder="Keress receptet..."
                 value={searchQuery}
                 onChange={(e) => handleSearchChange(e.target.value)}
+                onKeyDown={handleSearchKeyDown}
+                onFocus={() => searchQuery.trim().length >= 2 && suggestions.length > 0 && setShowSuggestions(true)}
                 className="w-full pl-10 pr-4 py-3 rounded-full border border-border bg-background focus:outline-none focus:ring-2 focus:ring-primary/30"
                 data-testid="input-recipe-search"
                 aria-label="Fagylalt recept keresés"
+                aria-autocomplete="list"
+                aria-expanded={showSuggestions}
+                autoComplete="off"
               />
+              {showSuggestions && suggestions.length > 0 && (
+                <ul
+                  className="absolute left-0 right-0 top-full mt-2 bg-white border border-border rounded-2xl shadow-xl overflow-hidden z-50"
+                  role="listbox"
+                  aria-label="Recept javaslatok"
+                >
+                  {suggestions.map((s, i) => (
+                    <li
+                      key={s.slug}
+                      role="option"
+                      aria-selected={i === activeSuggestion}
+                      onMouseDown={(e) => { e.preventDefault(); handleSuggestionSelect(s); }}
+                      onMouseEnter={() => setActiveSuggestion(i)}
+                      className={`flex items-center gap-3 px-4 py-3 cursor-pointer transition-colors text-sm ${
+                        i === activeSuggestion
+                          ? "bg-primary/10 text-primary font-semibold"
+                          : "text-foreground hover:bg-muted/50"
+                      }`}
+                      data-testid={`suggestion-${i}`}
+                    >
+                      <Search className="w-3.5 h-3.5 text-muted-foreground flex-shrink-0" />
+                      {s.title}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           </div>
         </div>

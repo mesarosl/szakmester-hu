@@ -1,7 +1,24 @@
 import { Router, type Request, type Response } from "express";
 import { recipeStorage, ratingStorage } from "../lib/storage.js";
+import { db } from "@workspace/db";
+import { fagyi_recipes } from "@workspace/db/schema";
+import { ilike } from "drizzle-orm";
 
 const router = Router();
+
+router.get("/recipes/suggest", async (req: Request, res: Response) => {
+  const q = typeof req.query.q === "string" ? req.query.q.trim() : "";
+  if (q.length < 2) {
+    res.json([]);
+    return;
+  }
+  const rows = await db
+    .select({ title: fagyi_recipes.title, slug: fagyi_recipes.slug })
+    .from(fagyi_recipes)
+    .where(ilike(fagyi_recipes.title, `%${q}%`))
+    .limit(6);
+  res.json(rows);
+});
 
 router.get("/recipes", async (req: Request, res: Response) => {
   const search = typeof req.query.search === "string" ? req.query.search.trim() : "";
