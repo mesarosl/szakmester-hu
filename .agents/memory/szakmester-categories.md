@@ -17,6 +17,13 @@ Keep exactly three top-level groups: house/home, car/vehicle, and other services
 
 **How to apply:** Preserve the current live admin-edited list unless the owner asks to change it. Treat admin-provided numbers—not the original ABC list—as the current display-order control in both the admin and public site. Discuss new additions and deduplications within the three buckets first and seek explicit approval of subsequent editorial changes before publishing them.
 
+## Admin-hozzáférés a kategóriákhoz
+A kategória- és alkategória-szerkesztő menüpont minden belépett adminfelhasználónak elérhető legyen, nem csak a Főadminnak. Ez nem jelenti a nyilvános látogatók hozzáférését vagy a kategórialeírások külön jogosultságának automatikus kiterjesztését.
+
+**Why:** A tulajdonos jelezte, hogy a kategóriák javításához ezekre a menüpontokra minden adminbeli felhasználónak szüksége van; a korábbi, csak Főadminnak látható menü akadályozta a munkát.
+
+**How to apply:** Új adminnézet vagy jogosultsági refaktor esetén a kategória- és alkategória-fül láthatóságát, megnyitását és tényleges szerkesztését együtt kezeld. Az éles adatokat ne írd felül fejlesztői exporttal.
+
 ## Retired category content versus taxonomy
 Old articles, demo ads and category descriptions were removed from public display because they were tied to the wrong category grouping. Their removal is not approval to delete or rename active categories or their URLs. Archived article drafts may be restored for editing, but that does not make their old copy fit for publication.
 
