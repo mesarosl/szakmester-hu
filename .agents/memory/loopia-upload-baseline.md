@@ -14,3 +14,9 @@ For frontend releases, a current workspace build is not necessarily a safe basel
 **Why:** The live site can contain a small targeted change to a generated bundle while the workspace has many newer, unpublished changes. Uploading the whole workspace build would silently publish those changes or undo the live-only edit.
 
 **How to apply:** Verify the reproduced bundle's bytes against the remote bundle, then build only the new feature on that source. Upload its new versioned assets first, update only the asset references in the existing live HTML, and read back every replaced file. Preserve live-only PHP edits and protected admin data separately.
+
+An identical frontend JavaScript bundle does not guarantee identical Tailwind CSS when recreating a live release in a fresh temporary source tree. One direct build produced additional unused utility rules; rebuilding the prior source state first and then the reviewed live state reproduced the live stylesheet byte-for-byte.
+
+**Why:** The observed generated stylesheet depended on the build sequence even though the final application source and JavaScript matched. Treat CSS byte differences as a failed baseline check, not as harmless noise.
+
+**How to apply:** If JS matches but CSS does not, inspect the CSS diff and reproduce the earlier build sequence before making a narrow release. Do not publish until both assets match the reviewed live baseline.

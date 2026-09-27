@@ -26,7 +26,8 @@ export function HungaryMap({ paused = false }: { paused?: boolean }) {
   const { groups, loading: categoriesLoading, error: categoriesError } = useCategoryGroups();
   const [hovered, setHovered] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
-  const [openGroup, setOpenGroup] = useState<string | null>(null);
+  const [openGroup, setOpenGroup] = useState("haz");
+  const [showAllTrades, setShowAllTrades] = useState(false);
 
   const hoveredCounty  = COUNTY_PATHS.find((c) => c.id === hovered);
   const selectedCounty = COUNTY_PATHS.find((c) => c.id === selected);
@@ -212,7 +213,7 @@ export function HungaryMap({ paused = false }: { paused?: boolean }) {
           {/* RIGHT: összecsukható kategóriák, változatlan admin-sorrendben */}
           <div className="flex flex-col gap-0">
             <h3 className="text-xl font-black text-[#0f1f4a] mb-2">Keresés szakma szerint</h3>
-            <p className="mb-4 text-sm text-slate-500">Nyisson meg egy főcsoportot a szakmák böngészéséhez.</p>
+            <p className="mb-4 text-sm text-slate-500">Az első szakmák már láthatók. Válasszon főcsoportot, vagy nyissa meg a teljes listát.</p>
 
             {/* Tab gombsor */}
             {(() => {
@@ -262,7 +263,7 @@ export function HungaryMap({ paused = false }: { paused?: boolean }) {
                 };
               });
 
-              const current = TABS.find((t) => t.id === openGroup);
+              const current = TABS.find((t) => t.id === openGroup) ?? TABS[0];
 
               return (
                 categoriesLoading ? (
@@ -282,12 +283,12 @@ export function HungaryMap({ paused = false }: { paused?: boolean }) {
                   {/* Tab gombok */}
                   <div className="grid grid-cols-3 gap-2 mb-3">
                     {TABS.map((tab) => {
-                      const isActive = openGroup === tab.id;
+                      const isActive = current?.id === tab.id;
                       return (
                         <button
                           key={tab.id}
                           type="button"
-                          onClick={() => setOpenGroup(isActive ? null : tab.id)}
+                          onClick={() => { setOpenGroup(tab.id); setShowAllTrades(false); }}
                           aria-expanded={isActive}
                           aria-controls="home-category-panel"
                           className={`flex items-center justify-center gap-2 py-3 px-2 rounded-xl border-2 transition-colors duration-200 font-bold text-sm cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500
@@ -326,11 +327,23 @@ export function HungaryMap({ paused = false }: { paused?: boolean }) {
 
                     {/* Sűrűbb, olvasható szakmalista az eredeti hivatkozásokkal */}
                     <div className="bg-white p-3">
-                      <div className="grid grid-cols-2 gap-1.5">
-                        {current.trades.map((t) => (
+                      <div id="home-trade-links" className="grid grid-cols-2 gap-1.5">
+                        {(showAllTrades ? current.trades : current.trades.slice(0, 8)).map((t) => (
                           <TradeLink key={t.id} id={t.id} label={t.label} emoji={t.emoji} paused={paused} />
                         ))}
                       </div>
+                      {current.count > 8 && (
+                        <button
+                          type="button"
+                          aria-expanded={showAllTrades}
+                          aria-controls="home-trade-links"
+                          onClick={() => setShowAllTrades((value) => !value)}
+                          className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg border border-blue-100 bg-blue-50 px-3 py-2.5 text-sm font-bold text-[#1e3a8a] transition-colors hover:bg-blue-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500"
+                        >
+                          {showAllTrades ? "Csak az első 8 szakma" : `Mind a ${current.count} szakma megjelenítése`}
+                          <ChevronDown className={`h-4 w-4 transition-transform ${showAllTrades ? "rotate-180" : ""}`} aria-hidden="true" />
+                        </button>
+                      )}
                     </div>
                   </div> : <div id="home-category-panel" className="rounded-xl border border-slate-100 bg-slate-50 p-4 text-sm text-slate-600" role="status">
                     Válasszon egy főcsoportot; a szakmák csak akkor foglalnak helyet, amikor megnyitja őket.
