@@ -137,7 +137,7 @@
 }
 .direction-hero__column-number {
   position: absolute;
-  top: 19px;
+  bottom: 19px;
   left: 50%;
   transform: translateX(-50%);
   color: #a9b8d5;
@@ -149,7 +149,7 @@
 .direction-hero__column.is-active .direction-hero__column-number { left: 22px; transform: none; color: #ffae6b; }
 .direction-hero__column-label {
   position: absolute;
-  bottom: 31px;
+  top: 29px;
   left: 12px;
   right: 8px;
   display: block;
@@ -169,7 +169,7 @@
 .direction-hero__column-label span { display: block; }
 .direction-hero__column-expanded {
   position: absolute;
-  inset: auto 12px 33px 22px;
+  inset: 29px 12px auto 22px;
   opacity: 0;
   transform: translateY(12px);
   pointer-events: none;
@@ -330,10 +330,10 @@
   .direction-hero__count { font-size: 10px; }
   .direction-hero__columns { height: 215px; flex: none; }
   .direction-hero__column.is-active { flex-grow: 2.25; }
-  .direction-hero__column-number { top: 12px; font-size: 10px; }
+  .direction-hero__column-number { bottom: 12px; font-size: 10px; }
   .direction-hero__column.is-active .direction-hero__column-number { left: 10px; }
-  .direction-hero__column-label { bottom: 13px; left: 5px; right: 3px; font-size: clamp(10px, 2.5vw, 14px); line-height: 1.04; }
-  .direction-hero__column-expanded { inset: auto 5px 16px 10px; }
+  .direction-hero__column-label { top: 17px; left: 5px; right: 3px; font-size: clamp(10px, 2.5vw, 14px); line-height: 1.04; }
+  .direction-hero__column-expanded { inset: 17px 5px auto 10px; }
   .direction-hero__column-expanded strong { font-size: clamp(19px, 5.2vw, 28px); line-height: .95; }
   .direction-hero__column-expanded small { display: none; }
   .direction-hero__right { height: 430px; flex: none; }

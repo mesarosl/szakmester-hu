@@ -8,3 +8,9 @@ Az öt gyors belépési pont mindegyikének legyen saját, látható képe és k
 **Why:** A tulajdonos a kezdeti helyi előnézetet kifejezetten elutasította, mert a menünevek nem látszottak jól, és a nem aktív oszlopok képtelenek voltak.
 
 **How to apply:** A slider későbbi áttervezésekor és finomításakor minden állapotban ellenőrizd a teljes ötös menü képeit és feliratainak olvashatóságát, ne csak a kiemelt panelt.
+
+A tulajdonos a képes ötmenüs változatot kifejezetten jobbnak találta. A menük neve felül, a sorszám alul legyen mind a keskeny, mind a kiemelt oszlopon.
+
+**Why:** Asztali nézetben a lent elhelyezett kategórianév a fejléc és a látható képernyőmagasság miatt könnyen kicsúszik a szem elé kerülő területből.
+
+**How to apply:** Későbbi finomításnál tartsd meg a felül azonnal olvasható kategórianeveket és az alul másodlagos sorszámokat; külön ellenőrizd asztali és mobilnézetben.
