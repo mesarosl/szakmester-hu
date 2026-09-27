@@ -10,19 +10,19 @@ const PRODUCT_GROUPS = [
     id: "home",
     label: "Ház/lakás termékek",
     Icon: House,
-    categories: ["Építőanyagok", "Szerelvények", "Szerszámok és gépek", "Otthon és lakberendezés"],
+    categories: ["Építőanyagok", "Szerelvények", "Szerszámok és gépek", "Otthon és lakberendezés", "Festékek és felületkezelés"],
   },
   {
     id: "auto",
     label: "Autós termékek",
     Icon: CarFront,
-    categories: ["Alkatrészek", "Autós szerszámok", "Ápolás és tisztítás", "Autós kiegészítők"],
+    categories: ["Alkatrészek", "Autós szerszámok", "Ápolás és tisztítás", "Autós kiegészítők", "Gumiabroncsok és felnik"],
   },
   {
     id: "other",
     label: "Egyéb termékek",
     Icon: Boxes,
-    categories: ["Munkavédelmi felszerelések", "Kerti és kültéri termékek", "Ipari kellékek", "Szezonális termékek"],
+    categories: ["Munkavédelmi felszerelések", "Kerti és kültéri termékek", "Ipari kellékek", "Szezonális termékek", "Munkaruházat"],
   },
 ] as const;
 

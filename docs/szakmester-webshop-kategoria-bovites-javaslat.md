@@ -1,4 +1,4 @@
-# Szakmester.hu webshop – kis kategóriabővítés (jóváhagyásra váró javaslat)
+# Szakmester.hu webshop – jóváhagyott kis kategóriabővítés
 
 ## Jelenlegi felosztás
 
@@ -24,4 +24,4 @@ A webshop termékei három, a szakember-katalógustól független főcsoportban 
 - Ezek kizárólag a webshop termékszűrőjének megnevezései, nem szakmakategóriák. A szakember-katalógus csoportjaihoz és kategóriaadataihoz nem nyúlunk.
 - A webshopban jelenleg nincs közzétett cég, termék vagy rendelés. Az új alkategóriák sem jelentenek valódi készletet vagy vásárlási lehetőséget; kiválasztásuk az üres találati állapotban a választott nevet jelenítené meg.
 - Az új nevekre nem készül külön URL, keresőoptimalizálási oldal vagy adminos termékkezelés ebben a kis bővítésben.
-- Ez **tervezet**, nem jóváhagyás és nem élesített változás. A kategóriák megnevezését és elhelyezését a tulajdonossal egyeztetni kell a kód és a Loopia-éles oldal módosítása előtt.
+- A tulajdonos mindhárom fenti alkategóriát és elhelyezésüket kifejezetten jóváhagyta. Ettől eltérő új kategória vagy átsorolás külön egyeztetést igényel.

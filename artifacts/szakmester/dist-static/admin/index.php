@@ -138,6 +138,7 @@ function loggedIn(): bool  { return getAuthUser() !== null; }
 function canDo(string $p): bool {
     $u = getAuthUser();
     if (!$u) return false;
+    if ($p === 'categories' || $p === 'subcategories') return true;
     if ($u['role'] === 'admin') return true;
     // A hírek és ajánlatok minden aktív moderátor számára szerkeszthetők.
     if ($p === 'news' && $u['role'] === 'moderator') return true;
@@ -529,8 +530,8 @@ $tabPerms = [
     'settings'     => 'admin_only',
     'content'      => 'admin_only',
     'analytics'    => 'admin_only',
-    'categories'   => 'admin_only',
-    'subcategories'=> 'admin_only',
+    'categories'   => 'categories',
+    'subcategories'=> 'subcategories',
     'category-seo' => 'admin_only',
 ];
 if (isset($tabPerms[$tab])) {
@@ -1010,7 +1011,7 @@ if ($tab === 'jobs') {
 // ── KATEGÓRIÁK ───────────────────────────────────────────────────────────────
 if ($tab === 'categories') {
     $cats = readJson(CATEGORIES_DATA_FILE);
-    if ($action === 'save' && $_SERVER['REQUEST_METHOD'] === 'POST' && isAdmin()) {
+    if ($action === 'save' && $_SERVER['REQUEST_METHOD'] === 'POST' && canDo('categories')) {
         $id2 = isset($_GET['id']) ? (int)$_GET['id'] : null;
         $slug = trim(strtolower(preg_replace('/[^a-z0-9]+/i', '-', trim($_POST['slug'] ?? ''))), '-');
         $oldCats = $cats;
@@ -1113,7 +1114,7 @@ if ($tab === 'categories') {
         }
         $action = $msgType === 'success' ? '' : 'edit';
     }
-    if ($action === 'delete' && isset($_GET['id']) && isAdmin()) {
+    if ($action === 'delete' && isset($_GET['id']) && canDo('categories')) {
         $did = (int)$_GET['id'];
         $oldCat = current(array_filter($cats, fn($c) => (int)($c['id'] ?? 0) === $did)) ?: null;
         $hasPage = $oldCat && count(array_filter(readCategoryPages(), fn($p) => ($p['slug'] ?? '') === $oldCat['slug'])) > 0;
@@ -1127,7 +1128,7 @@ if ($tab === 'categories') {
             writeJson(CATEGORIES_DATA_FILE, $cats); $msg = 'Kategória törölve.'; $action = '';
         }
     }
-    if ($action === 'toggle' && isset($_GET['id']) && isAdmin()) {
+    if ($action === 'toggle' && isset($_GET['id']) && canDo('categories')) {
         $tid = (int)$_GET['id'];
         $target = current(array_filter($cats, fn($c) => (int)($c['id'] ?? 0) === $tid)) ?: null;
         $icon = $target ? trim((string)($target['icon'] ?? '')) : '';
@@ -1149,7 +1150,7 @@ if ($tab === 'categories') {
 }
 
 // ── ALKATEGÓRIÁK ──────────────────────────────────────────────────────────────
-if ($tab === 'subcategories' && isAdmin() && $_SERVER['REQUEST_METHOD'] === 'POST') {
+if ($tab === 'subcategories' && canDo('subcategories') && $_SERVER['REQUEST_METHOD'] === 'POST') {
     $children = readSubcategories();
     if ($children === null) {
         $msgType = 'error';
@@ -2273,6 +2274,12 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
   </div>
   <nav class="mt-1">
     <a href="?tab=dashboard" class="<?= $tab==='dashboard'?'active':'' ?>">📊 Dashboard</a>
+    <div class="nav-sep">Kategóriák</div>
+    <a href="?tab=categories" class="<?= $tab==='categories'?'active':'' ?>">📂 Kategóriák <span class="badge-cnt"><?= count($catsData) ?></span></a>
+    <a href="?tab=subcategories" class="<?= $tab==='subcategories'?'active':'' ?>">↳ Alkategóriák <span class="badge-cnt"><?= count(readSubcategories() ?? []) ?></span></a>
+    <?php if (isAdmin()): ?>
+    <a href="?tab=category-seo" class="<?= $tab==='category-seo'?'active':'' ?>">📄 Leírások és Google-metaadatok <span class="badge-cnt"><?= count($catPages) ?></span></a>
+    <?php endif; ?>
     <?php if (canDo('jobs')): ?>
     <div class="nav-sep">Mesterek hirdetései</div>
     <a href="?tab=master-ads" class="<?= $tab==='master-ads'?'active':'' ?>">📌 Mesterek hirdetései</a>
@@ -2307,10 +2314,6 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
     <a href="?tab=analytics" class="<?= $tab==='analytics'?'active':'' ?>">📈 Analitika</a>
     <a href="?tab=pricing" class="<?= $tab==='pricing'?'active':'' ?>">🏷️ Árjegyzék</a>
     <a href="?tab=info-strip" class="<?= $tab==='info-strip'?'active':'' ?>">📣 Infósáv</a>
-    <div class="nav-sep">Kategóriák</div>
-    <a href="?tab=categories" class="<?= $tab==='categories'?'active':'' ?>">📂 Kategóriák <span class="badge-cnt"><?= count($catsData) ?></span></a>
-    <a href="?tab=subcategories" class="<?= $tab==='subcategories'?'active':'' ?>">↳ Alkategóriák <span class="badge-cnt"><?= count(readSubcategories() ?? []) ?></span></a>
-    <a href="?tab=category-seo" class="<?= $tab==='category-seo'?'active':'' ?>">📄 Leírások és Google-metaadatok <span class="badge-cnt"><?= count($catPages) ?></span></a>
     <div class="nav-sep">Adminisztráció</div>
     <a href="?tab=mods" class="<?= $tab==='mods'?'active':'' ?>">👤 Moderátorok <span class="badge-cnt"><?= count($mods) ?></span></a>
     <a href="?tab=content" class="<?= $tab==='content'?'active':'' ?>">✏️ Oldaltartalom</a>
@@ -4241,7 +4244,7 @@ $browserTotal = array_sum(array_column($byBrowser, 'views'));
 <?php endif; // empty $events
 
 // ── KATEGÓRIÁK ───────────────────────────────────────────────────────────────
-elseif ($tab === 'categories' && isAdmin()):
+elseif ($tab === 'categories' && canDo('categories')):
 $cats = readJson(CATEGORIES_DATA_FILE);
 $editCat = $action === 'edit' && $id ? (current(array_filter($cats, fn($c) => $c['id'] === $id)) ?: null) : null;
 $editSeo = $editCat ? (current(array_filter(readCategoryPages(), fn($p) => ($p['slug'] ?? '') === $editCat['slug'])) ?: []) : [];
@@ -4363,7 +4366,7 @@ $groups = ['haz'=>'🏠 Ház & Lakás','auto'=>'🚗 Autó & Jármű','egyeb'=>'
         </td>
         <td>
            <a href="?tab=categories&action=edit&id=<?= $c['id'] ?>" class="btn btn-sm btn-outline-primary me-1">✏️ Név, slug, URL</a>
-             <a href="?tab=category-seo&action=edit&slug=<?= urlencode($c['slug']) ?>" class="btn btn-sm btn-outline-secondary me-1">📄 Leírás és meta</a>
+             <?php if (isAdmin()): ?><a href="?tab=category-seo&action=edit&slug=<?= urlencode($c['slug']) ?>" class="btn btn-sm btn-outline-secondary me-1">📄 Leírás és meta</a><?php endif; ?>
             <a href="?tab=subcategories&action=edit&parent=<?= urlencode($c['slug']) ?>" class="btn btn-sm btn-outline-secondary me-1">↳ Alkategória</a>
           <a href="?tab=categories&action=delete&id=<?= $c['id'] ?>" class="btn btn-sm btn-outline-danger" onclick="return confirm('Biztosan törlöd?')">🗑️</a>
         </td>
@@ -4377,7 +4380,7 @@ $groups = ['haz'=>'🏠 Ház & Lakás','auto'=>'🚗 Autó & Jármű','egyeb'=>'
 <?php
 
 // ── ALKATEGÓRIÁK ──────────────────────────────────────────────────────────────
-elseif ($tab === 'subcategories' && isAdmin()):
+elseif ($tab === 'subcategories' && canDo('subcategories')):
 $children = readSubcategories();
 $catalogue = array_values(array_filter(readJson(CATEGORIES_DATA_FILE), fn($c) => !empty($c['slug'])));
 $parents = array_column($catalogue, null, 'slug');
