@@ -134,7 +134,9 @@
   padding: 8px 12px; color: #9f4e17; font-size: 11px; font-weight: 800;
 }
 .master-search__paused-pill span { width: 7px; height: 7px; border-radius: 50%; background: #e88434; }
-.master-search__fields { display: grid; grid-template-columns: 1.2fr 1.2fr .75fr 1.05fr; gap: 13px; padding: 0 34px 30px; }
+.master-search__fields { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 17px 13px; padding: 0 34px 30px; }
+.master-search__fields > :nth-child(-n+2) { grid-column: span 3; }
+.master-search__fields > :nth-child(n+3) { grid-column: span 2; }
 .master-search__field { display: block; min-width: 0; }
 .master-search__label { display: block; margin-bottom: 9px; color: #27365b; font-size: 12px; font-weight: 800; }
 .master-search__control {
@@ -149,7 +151,10 @@
   padding: 0 14px; color: #18294f; font-family: inherit; font-size: 13px; font-weight: 600;
 }
 .master-search__control select { cursor: pointer; }
+.master-search__control select:disabled { cursor: not-allowed; color: #667186; }
 .master-search__control input::placeholder { color: #9aa5b5; font-weight: 400; }
+.master-search__subcategory-error { margin-top: 8px; color: #973d18; font-size: 12px; }
+.master-search__subcategory-error button { margin-left: 8px; border: 0; background: transparent; padding: 3px; color: #973d18; font: inherit; font-weight: 800; text-decoration: underline; cursor: pointer; }
 .master-search__panel-footer {
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   border-top: 1px solid #ecece7; background: #fafaf6; padding: 17px 34px;
@@ -186,7 +191,8 @@
 .master-search a:focus-visible, .master-search button:focus-visible { outline: 3px solid #f97316; outline-offset: 3px; }
 @media (max-width: 1050px) {
   .master-search__drawing { flex-basis: 245px; transform: scale(.85); transform-origin: center right; margin-right: 0; }
-  .master-search__fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+   .master-search__fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+   .master-search__fields > :nth-child(n) { grid-column: span 1; }
   .master-search__skeletons { grid-template-columns: repeat(2, 1fr); }
   .master-search__availability { grid-template-columns: auto 1fr; }
   .master-search__availability-link { grid-column: 2; justify-self: start; }
