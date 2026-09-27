@@ -1,32 +1,24 @@
 import { useState } from "react";
 import type { ElementType } from "react";
 import { Link } from "wouter";
-import { Building2, Car, Briefcase } from "lucide-react";
+import { Building2, Car, Briefcase, ChevronDown } from "lucide-react";
 import { COUNTY_PATHS } from "./hungaryData";
 import { useCategoryGroups } from "@/lib/categories-live";
 import { CategoryGlyph } from "@/components/categories/CategoryGlyph";
 
 /* ─── Sub-components ─────────────────────────────────────────────── */
 
-function TradeIcon({ id, label, emoji, paused = false }: { id: string; label: string; emoji: string; paused?: boolean }) {
+function TradeLink({ id, label, emoji, paused = false }: { id: string; label: string; emoji: string; paused?: boolean }) {
   return (
-    <Link href={paused ? `/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/${id}` : `/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester?search=${encodeURIComponent(label)}`}>
-      <div className="flex flex-col items-center gap-1.5 group cursor-pointer">
-        <div
-          className="w-14 h-14 rounded-full flex items-center justify-center shadow-sm group-hover:shadow-md group-hover:scale-110 transition-all duration-200 border-2 bg-white"
-          style={{ borderColor: "#1e3a8a33" }}
-        >
-          <CategoryGlyph icon={emoji} size={27} className="text-[27px]" />
-        </div>
-        <span className="text-[10px] font-semibold text-gray-600 text-center leading-tight max-w-[64px] group-hover:text-[#1e3a8a] transition-colors">
-          {label}
-        </span>
-      </div>
+    <Link
+      href={paused ? `/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/${id}` : `/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester?search=${encodeURIComponent(label)}`}
+      className="flex min-h-11 items-center gap-2 rounded-lg border border-slate-100 bg-white px-2.5 py-2 text-sm font-semibold leading-tight text-[#0f1f4a] transition-colors hover:border-blue-200 hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500"
+    >
+      <CategoryGlyph icon={emoji} size={19} className="shrink-0 text-[19px]" />
+      <span>{label}</span>
     </Link>
   );
 }
-
-/* CategoryGroup eltávolítva — tab-alapú design váltotta fel */
 
 /* ─── Main Component ─────────────────────────────────────────────── */
 
@@ -34,7 +26,7 @@ export function HungaryMap({ paused = false }: { paused?: boolean }) {
   const { groups, loading: categoriesLoading, error: categoriesError } = useCategoryGroups();
   const [hovered, setHovered] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
-  const [activeTab, setActiveTab] = useState("haz");
+  const [openGroup, setOpenGroup] = useState<string | null>(null);
 
   const hoveredCounty  = COUNTY_PATHS.find((c) => c.id === hovered);
   const selectedCounty = COUNTY_PATHS.find((c) => c.id === selected);
@@ -57,11 +49,11 @@ export function HungaryMap({ paused = false }: { paused?: boolean }) {
   }
 
   return (
-    <section className="py-16 bg-white">
+    <section className="py-12 bg-white">
       <div className="container mx-auto px-4">
 
         {/* ── Section header ── */}
-        <div className="text-center mb-10">
+        <div className="text-center mb-8">
           <div className="inline-block bg-[#f97316]/10 text-[#f97316] text-sm font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-3">
             Interaktív térkép
           </div>
@@ -74,7 +66,7 @@ export function HungaryMap({ paused = false }: { paused?: boolean }) {
         </div>
 
         {/* ── Two-column layout ── */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
 
           {/* LEFT: Map */}
           <div>
@@ -217,9 +209,10 @@ export function HungaryMap({ paused = false }: { paused?: boolean }) {
             </div>}
           </div>
 
-          {/* RIGHT: Tab-alapú kategória választó */}
+          {/* RIGHT: összecsukható kategóriák, változatlan admin-sorrendben */}
           <div className="flex flex-col gap-0">
-            <h3 className="text-xl font-black text-[#0f1f4a] mb-4">Keresés szakma szerint</h3>
+            <h3 className="text-xl font-black text-[#0f1f4a] mb-2">Keresés szakma szerint</h3>
+            <p className="mb-4 text-sm text-slate-500">Nyisson meg egy főcsoportot a szakmák böngészéséhez.</p>
 
             {/* Tab gombsor */}
             {(() => {
@@ -229,7 +222,6 @@ export function HungaryMap({ paused = false }: { paused?: boolean }) {
                 Icon: ElementType;
                 activeGrad: string;
                 activeBorder: string;
-                activeText: string;
               }> = {
                 haz: {
                   label: "Ház & Lakás",
@@ -237,7 +229,6 @@ export function HungaryMap({ paused = false }: { paused?: boolean }) {
                   Icon: Building2,
                   activeGrad: "from-[#1e3a8a] to-[#1e40af]",
                   activeBorder: "border-[#1e3a8a]",
-                  activeText: "#1e3a8a",
                 },
                 auto: {
                   label: "Autó & Jármű",
@@ -245,7 +236,6 @@ export function HungaryMap({ paused = false }: { paused?: boolean }) {
                   Icon: Car,
                   activeGrad: "from-[#c2410c] to-[#f97316]",
                   activeBorder: "border-[#c2410c]",
-                  activeText: "#c2410c",
                 },
                 egyeb: {
                   label: "Egyéb",
@@ -253,7 +243,6 @@ export function HungaryMap({ paused = false }: { paused?: boolean }) {
                   Icon: Briefcase,
                   activeGrad: "from-[#065f46] to-[#059669]",
                   activeBorder: "border-[#065f46]",
-                  activeText: "#065f46",
                 },
               };
               const TABS = groups.map((group) => {
@@ -263,7 +252,6 @@ export function HungaryMap({ paused = false }: { paused?: boolean }) {
                   Icon: Briefcase,
                   activeGrad: "from-[#065f46] to-[#059669]",
                   activeBorder: "border-[#065f46]",
-                  activeText: "#065f46",
                 };
                 return {
                   ...style,
@@ -274,7 +262,7 @@ export function HungaryMap({ paused = false }: { paused?: boolean }) {
                 };
               });
 
-              const current = TABS.find((t) => t.id === activeTab) ?? TABS[0];
+              const current = TABS.find((t) => t.id === openGroup);
 
               return (
                 categoriesLoading ? (
@@ -285,7 +273,7 @@ export function HungaryMap({ paused = false }: { paused?: boolean }) {
                   <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-6 text-center text-sm font-semibold text-red-700" role="alert">
                     A kategóriák betöltése sikertelen: {categoriesError}
                   </div>
-                ) : !current ? (
+                ) : !TABS.length ? (
                   <div className="rounded-xl border border-gray-200 bg-gray-50 px-4 py-6 text-center text-sm text-gray-500">
                     Nincsenek elérhető kategóriák.
                   </div>
@@ -294,30 +282,30 @@ export function HungaryMap({ paused = false }: { paused?: boolean }) {
                   {/* Tab gombok */}
                   <div className="grid grid-cols-3 gap-2 mb-3">
                     {TABS.map((tab) => {
-                      const isActive = activeTab === tab.id;
+                      const isActive = openGroup === tab.id;
                       return (
                         <button
                           key={tab.id}
                           type="button"
-                          onClick={() => setActiveTab(tab.id)}
-                          className={`flex flex-col items-center gap-1 py-3 px-2 rounded-xl border-2 transition-all duration-200 font-bold text-sm cursor-pointer
+                          onClick={() => setOpenGroup(isActive ? null : tab.id)}
+                          aria-expanded={isActive}
+                          aria-controls="home-category-panel"
+                          className={`flex items-center justify-center gap-2 py-3 px-2 rounded-xl border-2 transition-colors duration-200 font-bold text-sm cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500
                             ${isActive
-                              ? `bg-gradient-to-b ${tab.activeGrad} text-white ${tab.activeBorder} shadow-md scale-[1.03]`
+                              ? `bg-gradient-to-b ${tab.activeGrad} text-white ${tab.activeBorder} shadow-md`
                               : "bg-white border-gray-200 text-gray-500 hover:border-gray-300 hover:text-gray-700 hover:shadow-sm"
                             }`}
                         >
-                          <tab.Icon className="w-5 h-5" strokeWidth={2} />
-                          <span className="text-xs font-black leading-tight">{tab.short}</span>
-                          <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${isActive ? "bg-white/20 text-white" : "bg-gray-100 text-gray-400"}`}>
-                            {tab.count} szakma
-                          </span>
+                          <tab.Icon className="w-4 h-4 shrink-0" strokeWidth={2} aria-hidden="true" />
+                          <span className="text-xs font-black leading-tight">{tab.short}<span className="block text-[10px] opacity-75">{tab.count} szakma</span></span>
+                          <ChevronDown className={`h-4 w-4 shrink-0 transition-transform ${isActive ? "rotate-180" : ""}`} aria-hidden="true" />
                         </button>
                       );
                     })}
                   </div>
 
                   {/* Ikonrács panel */}
-                  <div className="rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+                  {current ? <div id="home-category-panel" className="rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
                     {/* Panel fejléc */}
                     <div
                       className={`flex items-center justify-between px-4 py-3 bg-gradient-to-r ${current.activeGrad}`}
@@ -336,44 +324,23 @@ export function HungaryMap({ paused = false }: { paused?: boolean }) {
                       </Link>
                     </div>
 
-                    {/* Ikonok */}
-                    <div className="bg-white px-4 py-4">
-                      <div className="grid grid-cols-4 sm:grid-cols-5 gap-x-2 gap-y-3">
+                    {/* Sűrűbb, olvasható szakmalista az eredeti hivatkozásokkal */}
+                    <div className="bg-white p-3">
+                      <div className="grid grid-cols-2 gap-1.5">
                         {current.trades.map((t) => (
-                          <TradeIcon key={t.id} id={t.id} label={t.label} emoji={t.emoji} paused={paused} />
+                          <TradeLink key={t.id} id={t.id} label={t.label} emoji={t.emoji} paused={paused} />
                         ))}
                       </div>
                     </div>
-
-                    {/* CTA alul */}
-                    <div className="bg-gray-50 border-t border-gray-100 px-4 py-3 flex items-center justify-between">
-                      <span className="text-xs text-gray-400 font-medium">
-                         {paused ? "Kattintson egy szakmára a leírás megtekintéséhez" : "Kattintson egy szakmára a mesterek kereséséhez"}
-                      </span>
-                       <Link href={paused ? "/szakember-kategoria-mester-kategoriak-mestersegek-leirasai" : "/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester"}>
-                        <button
-                          type="button"
-                          className="text-xs font-black px-3 py-1.5 rounded-lg text-white transition-all hover:opacity-90"
-                          style={{ background: current.activeText }}
-                        >
-                          Összes {current.label} →
-                        </button>
-                      </Link>
-                    </div>
-                  </div>
-
-                  {/* Nem találja a szakmát */}
-                  <div className="mt-3 bg-gradient-to-r from-[#0f1f4a] to-[#1e3a8a] rounded-2xl p-4 text-white flex items-center gap-4">
-                    <div className="flex-1">
-                      <div className="text-sm font-black mb-0.5">Nem találja a szakmát?</div>
-                      <div className="text-blue-300 text-xs">Böngésszen az aktuális szakmakategóriák között</div>
-                    </div>
-                     <Link href={paused ? "/szakember-kategoria-mester-kategoriak-mestersegek-leirasai" : "/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester"}>
-                      <button className="bg-[#f97316] hover:bg-[#ea6c0a] text-white font-black px-4 py-2.5 rounded-xl transition-colors text-sm whitespace-nowrap shadow-lg shadow-orange-900/30">
-                        🔍 Böngészés
-                      </button>
-                    </Link>
-                  </div>
+                  </div> : <div id="home-category-panel" className="rounded-xl border border-slate-100 bg-slate-50 p-4 text-sm text-slate-600" role="status">
+                    Válasszon egy főcsoportot; a szakmák csak akkor foglalnak helyet, amikor megnyitja őket.
+                  </div>}
+                  <Link
+                    href={paused ? "/szakember-kategoria-mester-kategoriak-mestersegek-leirasai" : "/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester"}
+                    className="mt-3 inline-flex self-start text-sm font-bold text-[#1e3a8a] hover:underline"
+                  >
+                    Az összes szakmakategória →
+                  </Link>
                 </>
                 )
               );

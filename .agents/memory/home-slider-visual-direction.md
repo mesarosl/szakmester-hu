@@ -11,6 +11,8 @@ Az öt gyors belépési pont mindegyikének legyen saját, látható képe és k
 
 A tulajdonos a képes ötmenüs változatot kifejezetten jobbnak találta. A menük neve felül, a sorszám alul legyen mind a keskeny, mind a kiemelt oszlopon.
 
+Az áthelyezett feliratok és sorszámok éles változatára később azt mondta, hogy „nagyon jó sikerült”; ezt a pozíciót megtartandó iránynak tekinti.
+
 **Why:** Asztali nézetben a lent elhelyezett kategórianév a fejléc és a látható képernyőmagasság miatt könnyen kicsúszik a szem elé kerülő területből.
 
 **How to apply:** Későbbi finomításnál tartsd meg a felül azonnal olvasható kategórianeveket és az alul másodlagos sorszámokat; külön ellenőrizd asztali és mobilnézetben.
