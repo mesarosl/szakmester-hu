@@ -39,7 +39,7 @@ function validatedMasterSpecialties(array $input): array {
     }
     $available = [];
     foreach ($catalogueChildren as $child) {
-        if (!is_array($child) || empty($child['isActive'])) continue;
+        if (!is_array($child)) continue;
         $p = $child['parentSlug'] ?? null;
         $s = $child['slug'] ?? null;
         if (is_string($p) && is_string($s) && isset($active[$p])) {
@@ -59,7 +59,7 @@ function validatedMasterSpecialties(array $input): array {
         $slug = $child['slug'];
         $key = $parent . '/' . $slug;
         if (!in_array($parent, $parents, true) || !isset($available[$key]) || isset($seen[$key])) {
-            throw new DomainException('Csak a választott szakmák aktív alkategóriái jelölhetők meg.');
+            throw new DomainException('Csak a választott szakmák alkategóriái jelölhetők meg.');
         }
         $seen[$key] = true;
         $selected[] = [

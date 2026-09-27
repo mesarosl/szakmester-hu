@@ -155,7 +155,7 @@ export function PausedMasterSearch() {
                         {!category ? "Előbb válasszon szakmát" :
                           subcategories.parent !== requestedCategory || subcategories.loading ? "Alkategóriák betöltése…" :
                           subcategories.error ? "Nem tölthető be" :
-                          subcategoryItems.length === 0 ? "Nincs aktív alkategória" : "Minden alkategória"}
+                          subcategoryItems.length === 0 ? "Nincs alkategória" : "Minden alkategória"}
                       </option>
                       {subcategoryItems.map((item) => <option key={item.slug} value={item.slug}>{item.name}</option>)}
                     </select>

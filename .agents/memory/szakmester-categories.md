@@ -24,6 +24,13 @@ A kategória- és alkategória-szerkesztő menüpont minden belépett adminfelha
 
 **How to apply:** Új adminnézet vagy jogosultsági refaktor esetén a kategória- és alkategória-fül láthatóságát, megnyitását és tényleges szerkesztését együtt kezeld. Az éles adatokat ne írd felül fejlesztői exporttal.
 
+## Alkategóriák azonnali megjelenése
+Az adminok által mentett alkategóriákhoz nem kell külön piszkozat- vagy jóváhagyási lépés: aktív szülőkategória esetén azonnal jelenjenek meg a nyilvános katalógusban és a hozzá tartozó választókban. Ez az alkategóriákra vonatkozó kifejezett döntés, nem a főkategóriák szerkesztési jóváhagyásának és nem a szünetelő profilok/hirdetések feloldása.
+
+**Why:** A tulajdonos jelezte, hogy az alkategóriákat maguk az adminok töltik fel, ezért a külön publikálási kapcsoló miatt eltűnő, már mentett alkategóriák nem elfogadhatók.
+
+**How to apply:** Az adminhitelesítést, az érvényes szülő, slug és név ellenőrzését és az adatmentési hibák jelzését tartsd meg; csak a második publikálási döntést mellőzd. A főkategóriák és az éles adminadatok védelmére vonatkozó többi szabály továbbra is érvényes.
+
 ## Retired category content versus taxonomy
 Old articles, demo ads and category descriptions were removed from public display because they were tied to the wrong category grouping. Their removal is not approval to delete or rename active categories or their URLs. Archived article drafts may be restored for editing, but that does not make their old copy fit for publication.
 

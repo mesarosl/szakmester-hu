@@ -1315,7 +1315,7 @@ if ($tab === 'subcategories' && canDo('subcategories') && $_SERVER['REQUEST_METH
                 'metaDescription' => trim((string)($_POST['metaDescription'] ?? '')),
                 'keywords' => trim((string)($_POST['keywords'] ?? '')),
                 'sortOrder' => (int)($_POST['sortOrder'] ?? 0),
-                'isActive' => isset($_POST['isActive']),
+                'isActive' => true,
             ];
             if ($old) {
                 foreach ($children as &$child) { if ((int)$child['id'] === $id2) { $child = $entry; break; } }
@@ -4764,7 +4764,7 @@ $selectedParent = $editChild['parentSlug'] ?? (string)($_GET['parent'] ?? '');
 $groupNames = ['haz' => 'Ház & Lakás', 'auto' => 'Autó & Jármű', 'egyeb' => 'Egyéb szolgáltatások'];
 ?>
 <div class="d-flex justify-content-between align-items-center mb-4">
-  <div><h4 class="mb-0">↳ Alkategóriák</h4><small class="text-muted">A három főcsoport és a meglévő kategóriák változatlanok. Itt egyenként vehet fel alkategóriákat.</small></div>
+  <div><h4 class="mb-0">↳ Alkategóriák</h4><small class="text-muted">Az itt mentett alkategóriák azonnal nyilvánosan megjelennek az aktív szülőkategória alatt. A három főcsoport és a meglévő kategóriák változatlanok.</small></div>
   <a href="?tab=subcategories&action=edit" class="btn btn-orange btn-sm">+ Új alkategória</a>
 </div>
 <?php if ($children === null): ?>
@@ -4793,14 +4793,13 @@ $groupNames = ['haz' => 'Ház & Lakás', 'auto' => 'Autó & Jármű', 'egyeb' =>
         <div class="col-md-6"><label class="form-label fw-semibold" for="subcategory-name">Alkategória neve *</label><input id="subcategory-name" name="name" class="form-control" required maxlength="150" value="<?= h($editChild['name'] ?? '') ?>" placeholder="pl. Fa nyílászárók szigetelése"></div>
         <div class="col-md-6"><label class="form-label fw-semibold" for="subcategory-slug">Slug (URL-azonosító) *</label><input id="subcategory-slug" name="slug" class="form-control font-monospace" required pattern="[a-z0-9]+(-[a-z0-9]+)*" value="<?= h($editChild['slug'] ?? '') ?>" placeholder="fa-nyilaszarok-szigetelese" <?= $editChild ? 'readonly' : '' ?>><small class="text-muted">Kisbetű, szám és kötőjel. Mentés után az URL nem módosítható.</small></div>
         <div class="col-md-3"><label class="form-label fw-semibold" for="subcategory-order">Sorrend</label><input id="subcategory-order" name="sortOrder" type="number" class="form-control" value="<?= (int)($editChild['sortOrder'] ?? 0) ?>"></div>
-        <div class="col-md-3 d-flex align-items-center"><label class="form-check-label fw-semibold"><input type="checkbox" name="isActive" value="1" class="form-check-input me-2" <?= ($editChild['isActive'] ?? false) ? 'checked' : '' ?>>Nyilvánosan látható</label></div>
         <div class="col-12"><label class="form-label fw-semibold" for="subcategory-short">Rövid leírás</label><textarea id="subcategory-short" name="shortDescription" rows="2" class="form-control"><?= h($editChild['shortDescription'] ?? '') ?></textarea></div>
         <div class="col-12"><label class="form-label fw-semibold" for="subcategory-description">Részletes leírás</label><textarea id="subcategory-description" name="description" rows="5" class="form-control"><?= h($editChild['description'] ?? '') ?></textarea></div>
         <div class="col-md-6"><label class="form-label fw-semibold" for="subcategory-title">SEO cím (meta title)</label><input id="subcategory-title" name="metaTitle" maxlength="160" class="form-control" value="<?= h($editChild['metaTitle'] ?? '') ?>"></div>
         <div class="col-md-6"><label class="form-label fw-semibold" for="subcategory-meta">SEO leírás (meta description)</label><textarea id="subcategory-meta" name="metaDescription" maxlength="320" rows="2" class="form-control"><?= h($editChild['metaDescription'] ?? '') ?></textarea></div>
         <div class="col-12"><label class="form-label fw-semibold" for="subcategory-keywords">Kulcsszavak (vesszővel elválasztva)</label><input id="subcategory-keywords" name="keywords" class="form-control" value="<?= h($editChild['keywords'] ?? '') ?>"></div>
       </div>
-      <p class="small text-muted mt-3 mb-2">Mentés után az alkategória a szülőkategória oldalán jelenik meg, ha a „Nyilvánosan látható” be van jelölve. A hirdetések és regisztrációk továbbra is szünetelnek.</p>
+      <p class="small text-muted mt-3 mb-2">Mentés után az alkategória azonnal megjelenik az aktív szülőkategória oldalán. A hirdetések és regisztrációk továbbra is szünetelnek.</p>
       <button type="submit" class="btn btn-orange">Mentés</button>
       <a href="?tab=subcategories" class="btn btn-outline-secondary ms-2">Mégse</a>
     </form>
@@ -4816,7 +4815,7 @@ $groupNames = ['haz' => 'Ház & Lakás', 'auto' => 'Autó & Jármű', 'egyeb' =>
     <div class="table-responsive"><table class="table table-hover align-middle mb-0">
       <thead><tr><th>Szülőkategória</th><th>Alkategória</th><th>Slug</th><th>Sorrend</th><th>Állapot</th><th>Műveletek</th></tr></thead>
       <tbody><?php foreach ($groupChildren as $child): ?>
-        <tr><td><?= h($parents[$child['parentSlug']]['name'] ?? $child['parentSlug']) ?></td><td class="fw-semibold"><?= h($child['name']) ?></td><td><code><?= h($child['slug']) ?></code></td><td><?= (int)($child['sortOrder'] ?? 0) ?></td><td><?= !empty($child['isActive']) ? 'Aktív' : 'Piszkozat' ?></td>
+        <tr><td><?= h($parents[$child['parentSlug']]['name'] ?? $child['parentSlug']) ?></td><td class="fw-semibold"><?= h($child['name']) ?></td><td><code><?= h($child['slug']) ?></code></td><td><?= (int)($child['sortOrder'] ?? 0) ?></td><td><?= empty($parents[$child['parentSlug']]['isActive']) ? 'Inaktív szülő' : 'Nyilvános' ?></td>
           <td>
             <a href="?tab=subcategories&action=edit&id=<?= (int)$child['id'] ?>" class="btn btn-sm btn-outline-primary">Szerkesztés</a>
             <form method="post" action="?tab=subcategories&action=delete" class="d-inline" onsubmit="return confirm('Biztosan törli az alkategóriát? A régi URL megszűnik.')">

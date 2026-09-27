@@ -52,7 +52,7 @@ if ($parent === null) {
 }
 
 $visible = array_values(array_filter($children, static fn($child) =>
-    is_array($child) && ($child['parentSlug'] ?? '') === $parentSlug && !empty($child['isActive'])));
+    is_array($child) && ($child['parentSlug'] ?? '') === $parentSlug));
 usort($visible, static fn($a, $b) =>
     ((int)($a['sortOrder'] ?? 0) <=> (int)($b['sortOrder'] ?? 0))
     ?: ((int)($a['id'] ?? 0) <=> (int)($b['id'] ?? 0)));

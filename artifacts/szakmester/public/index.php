@@ -146,7 +146,7 @@ if ($categoryIndex || $categoryParent !== null) {
     if (is_array($children)) {
       foreach ($children as $child) {
         if (is_array($child) && ($child['parentSlug'] ?? '') === $categoryParent
-          && ($child['slug'] ?? '') === $categoryChild && !empty($child['isActive'])) {
+          && ($child['slug'] ?? '') === $categoryChild) {
           $subcategoryItem = $child;
           break;
         }
