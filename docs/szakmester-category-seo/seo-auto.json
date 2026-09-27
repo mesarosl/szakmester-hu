@@ -1,0 +1,222 @@
+[
+  {
+    "id": 116,
+    "slug": "autobonto",
+    "name": "Autóbontó",
+    "group": "auto",
+    "shortDescription": "Az autóbontás során a járművet szakszerűen szétszerelik, az alkatrészeket állapot szerint válogatják, a hulladékot pedig kezelési mód szerint különítik el.",
+    "description": "Az autóbontó a forgalomból kivont vagy javításra már nem szánt járművek szétszerelésével foglalkozik. A munkafolyamat része lehet a jármű azonosítása, a folyadékok és veszélyes összetevők kezelése, majd az alkatrészek állapot szerinti vizsgálata és rendszerezése. A használható elemeket típus, cikkszám és kompatibilitás alapján tartják nyilván, a további részeket anyagfajtánként választják szét. Alkatrész keresésekor a pontos márka, modell, évjárat, motorkód és azonosító megadása segíti az egyeztetést. Érdemes tisztázni az alkatrész állapotát, eredetét, garanciális feltételeit és átvételi módját. A bontásra szánt autóknál a tulajdonjogot és a szükséges járműokmányokat is egyeztetni kell a dokumentált bontási folyamat során.",
+    "metaTitle": "Autóbontó és alkatrészbontás | szakmester.hu",
+    "metaDescription": "Autóbontás, alkatrész-azonosítás és járműleadás tudnivalói. Ismerje meg, milyen adatok segítik a kompatibilis alkatrészek keresését.",
+    "keywords": "autóbontó, autóbontás, bontott autóalkatrész, alkatrész-azonosítás, járműbontás"
+  },
+  {
+    "id": 31,
+    "slug": "autofenyezo",
+    "name": "Autófényező",
+    "group": "auto",
+    "shortDescription": "Az autófényezés a karosszéria előkészítésétől a színrétegek felhordásáig terjed; a javítás terjedelme és a színillesztés határozza meg a munkát.",
+    "description": "Az autófényező a jármű karosszériájának festett felületeit készíti elő, javítja vagy fényezi újra. A feladat a sérüléstől függően magában foglalhatja a régi bevonat eltávolítását, a felület csiszolását és javítását, az alapozást, a szín kikeverését, majd a fedőréteg és a lakkréteg felhordását. A kisebb karc, a helyi javítás és egy teljes elem fényezése eltérő előkészítést igényel. Ajánlatkéréskor érdemes megmutatni a sérülést, megadni a jármű típusát és a gyári színkódot, valamint tisztázni, hogy szükséges-e elemleszerelés vagy karosszériajavítás. A kiválasztásnál a munkaterület, a színátmenet kezelése, a vállalt javítási terjedelem és az átadási feltételek is mérlegelhetők.",
+    "metaTitle": "Autófényezés és karosszériafestés | szakmester.hu",
+    "metaDescription": "Autófényezés karc, sérülés vagy elemcsere után. Tudnivalók az előkészítésről, színkódról és a javítás terjedelmének egyeztetéséről.",
+    "keywords": "autófényezés, karosszériafestés, autó fényezése, színkód szerinti fényezés, fényezési javítás"
+  },
+  {
+    "id": 968,
+    "slug": "autofoliazo",
+    "name": "Autófóliázó",
+    "group": "auto",
+    "shortDescription": "Az autófóliázás lehet dekorációs vagy felületvédelmi célú; a fólia típusa, a karosszéria állapota és a lefedendő felület szabja meg a munkát.",
+    "description": "Az autófóliázó járművek külső vagy belső felületeire helyez fel dekorációs, színváltó vagy védőfóliát. A kivitelezés a felület megtisztításával és állapotfelmérésével kezdődik, majd a fólia méretre vágása, formázása és buborékmentes felhelyezése következik. Más előkészítést igényel egy teljes karosszéria bevonása, néhány elem dekorálása vagy a fényezést óvó fólia alkalmazása. Egyeztetés előtt célszerű meghatározni a jármű pontos típusát, a kívánt színt vagy mintát, valamint a bevonni kívánt elemeket. A választásnál fontos a fólia anyaga, felülete, illesztéseinek elhelyezése, a tisztítási útmutató és az eltávolítás módja. Üvegre kerülő fóliánál külön kérdésként kell tisztázni az adott felhasználás műszaki és közlekedési előírásait.",
+    "metaTitle": "Autófóliázás és járműfólia | szakmester.hu",
+    "metaDescription": "Színváltó, dekorációs és felületvédő autófóliázás: a fóliatípus, a felület-előkészítés és a jármű elemeinek egyeztetése.",
+    "keywords": "autófóliázás, autó dekorfólia, színváltó fólia, fényezésvédő fólia, járműfólia"
+  },
+  {
+    "id": 32,
+    "slug": "autokarpitos",
+    "name": "Autókárpitos",
+    "group": "auto",
+    "shortDescription": "Az autókárpitos az ülések, ajtókárpitok és más belső felületek javítását vagy újrakárpitozását végzi, az anyag és a sérülés szerint.",
+    "description": "Az autókárpitos a jármű utasterének textil-, bőr- vagy műbőr borításait javítja, cseréli vagy készíti el. Munkája érintheti az üléshuzatot, a tömést, az ajtóburkolatot, a tetőkárpitot, a kartámaszt vagy a csomagtér egyes felületeit. A teendőket a szakadás, kopás, elszíneződés, meglazult varrás vagy deformálódott szivacs határozza meg. A megkereséshez hasznos a jármű márkája, modellje, évjárata és a sérült részről készített fénykép. Érdemes előre tisztázni, hogy javítás, részleges anyagcsere vagy teljes újrakárpitozás indokolt-e, illetve milyen szín és anyag illik a meglévő belsőhöz. A kiválasztásnál az anyag tisztíthatósága, varrásmintája, a bontás terjedelme és a visszaszerelés módja is szempont lehet.",
+    "metaTitle": "Autókárpitozás és belső tér javítása | szakmester.hu",
+    "metaDescription": "Ülések, ajtókárpitok és tetőkárpitok javítása vagy cseréje. Egyeztetési szempontok anyaghoz, sérüléshez és járműtípushoz.",
+    "keywords": "autókárpitos, autókárpitozás, üléskárpit javítás, tetőkárpit javítás, autó belső kárpit"
+  },
+  {
+    "id": 970,
+    "slug": "autoklima-szerelo",
+    "name": "Autóklíma-szerelő",
+    "group": "auto",
+    "shortDescription": "Az autóklíma műszaki ellenőrzése kiterjedhet a hűtőkörre, szivárgásra, szűrőkre és vezérlésre; a beavatkozás a hiba okától függ.",
+    "description": "Az autóklíma-szerelő a jármű légkondicionáló rendszerének állapotát vizsgálja, és a feltárt hibához igazodó karbantartást vagy javítást végez. A munkába tartozhat a hűtési teljesítmény ellenőrzése, a szivárgás keresése, a csőcsatlakozások és tömítések vizsgálata, valamint a szűrő vagy egyes rendszeralkatrészek cseréje. A hűtőközeg kezelése a járműben lévő rendszer és az alkalmazandó előírások figyelembevételét igényli. Egyeztetéskor érdemes megadni az autó márkáját, modelljét, évjáratát, a tapasztalt jelenséget és az előző karbantartás idejét, ha ismert. Fontos tisztázni, hogy a vizsgálat, a szivárgáskeresés és az esetleges alkatrészcsere külön munkafázis-e. A kategória leírása tájékoztató jellegű, nem helyettesít műszaki vizsgálatot.",
+    "metaTitle": "Autóklíma ellenőrzés és javítás | szakmester.hu",
+    "metaDescription": "Autóklíma-hibák, hűtőkör és szivárgás vizsgálata. Tájékozódjon az egyeztetéshez szükséges járműadatokról és munkafázisokról.",
+    "keywords": "autóklíma-szerelő, autóklíma javítás, autóklíma ellenőrzés, klímaszivárgás keresés, autóklíma karbantartás"
+  },
+  {
+    "id": 971,
+    "slug": "autokozmetika-es-automoso",
+    "name": "Autókozmetika és autómosó",
+    "group": "auto",
+    "shortDescription": "Az autókozmetikai szolgáltatás a külső mosástól a belső tisztításig terjedhet; az eljárást a szennyeződés és a felületek anyaga befolyásolja.",
+    "description": "Az autókozmetika a jármű külső és belső felületeinek tisztításával, ápolásával és megjelenésének felfrissítésével foglalkozik. A feladat lehet kézi vagy gépi mosás, kárpittisztítás, műanyag- és bőrfelületek kezelése, üvegtisztítás, illetve a fényezés polírozása vagy védőréteggel való ellátása. A szükséges munka a szennyeződés mértékétől, a felületek állapotától és a kívánt eredménytől függ. Megkereséskor érdemes megadni a jármű méretét, a belső kárpit típusát, a problémás foltokat és a kért szolgáltatási csomag elemeit. A választásnál tisztázandó, milyen tisztítószereket használnak az adott anyagon, mennyi száradási idővel kell számolni, és mely részek maradnak ki a munkából. Külön kezelendő a mélyebb karc vagy sérülés, mert ezek nem egyszerű tisztítási feladatok.",
+    "metaTitle": "Autókozmetika és autómosás | szakmester.hu",
+    "metaDescription": "Külső mosás, utastér-tisztítás és fényezésápolás járművekhez. Milyen adatokat érdemes megadni és mire kérdezzen rá egyeztetéskor?",
+    "keywords": "autókozmetika, autómosás, autó belső tisztítás, kárpittisztítás autóban, fényezésápolás"
+  },
+  {
+    "id": 972,
+    "slug": "automento-es-vontatas",
+    "name": "Autómentő és vontatás",
+    "group": "auto",
+    "shortDescription": "Az autómentés és vontatás mozgásképtelen vagy szállítást igénylő járművek továbbítását jelenti, a helyszín és a jármű állapota szerint.",
+    "description": "Az autómentő és vontató járművek meghibásodott, balesetet szenvedett vagy más okból továbbhaladásra képtelen járművek mozgatásában segít. A szállítás történhet emelővillás vagy platós járművel, illetve a helyzetnek megfelelő vontatási móddal. A megoldást befolyásolja az autó tömege, hajtásmódja, sérülése, kerékállapota, hozzáférhetősége és a célállomás távolsága. Segítségkéréskor pontos helyszínt, járműtípust, rendszámot, a hiba vagy sérülés rövid leírását és a kívánt célcímet célszerű megadni. Jelezni kell, ha az autó szűk parkolóban, mélygarázsban vagy nehezen megközelíthető helyen áll. Az egyeztetés során tisztázható a rakodás módja, a várható útvonal, az átadás helye és a szállításhoz szükséges iratok köre.",
+    "metaTitle": "Autómentés és járművontatás | szakmester.hu",
+    "metaDescription": "Mozgásképtelen járművek mentése és szállítása. A helyszín, járműállapot és célcím pontos megadása segíti a megfelelő módszer egyeztetését.",
+    "keywords": "autómentő, autómentés, járművontatás, lerobbant autó szállítása, sérült jármű szállítása"
+  },
+  {
+    "id": 973,
+    "slug": "autoszalon",
+    "name": "Autószalon",
+    "group": "auto",
+    "shortDescription": "Az autószalonok új vagy használt járművek bemutatásával és értékesítésével foglalkoznak; vásárlás előtt a felszereltség és az iratok ellenőrzendők.",
+    "description": "Az autószalon járművek bemutatásával, értékesítésével és az érdeklődők tájékoztatásával foglalkozik. A kínálatban új vagy használt személyautók, illetve márkától függően más járműkategóriák szerepelhetnek. A tájékozódás során fontos a pontos modell, motorváltozat, felszereltség, gyártási év és a jármű állapotának megismerése. Használt autó esetén az előélet, a karbantartási dokumentumok, az azonosítók és a műszaki állapot külön figyelmet igényelnek; az iratok és az adatok ellenőrzése nem helyettesíti a független átvizsgálást. Érdemes előre tisztázni, hogy a feltüntetett felszereltség mely elemeket tartalmazza, milyen feltételekkel tekinthető meg vagy próbálható ki a jármű, és milyen dokumentumok járnak az adásvételhez. Finanszírozás vagy beszámítás esetén a vonatkozó feltételek külön egyeztetendők.",
+    "metaTitle": "Autószalon és járműbemutató | szakmester.hu",
+    "metaDescription": "Új és használt autók kiválasztásának szempontjai: felszereltség, állapot, előélet és az adásvételhez kapcsolódó dokumentumok.",
+    "keywords": "autószalon, autóvásárlás, használt autó szalon, új autó bemutató, járműértékesítés"
+  },
+  {
+    "id": 15,
+    "slug": "autoszerelo",
+    "name": "Autószerelő",
+    "group": "auto",
+    "shortDescription": "Az autószerelő a járművek mechanikus rendszereit vizsgálja és javítja; a pontos hiba, típus és előzmények ismerete segíti a munkafelmérést.",
+    "description": "Az autószerelő személyautók mechanikus és egyes kapcsolódó rendszereinek karbantartását, hibafeltárását és javítását végzi. A munkák közé tartozhat az időszakos szerviz, a motor vagy erőátvitel vizsgálata, a fék- és futóműalkatrészek cseréje, valamint a szivárgások és rendellenes zajok felderítése. Az elektronikus vezérlőegységek hibáinak értelmezése külön diagnosztikai eszközt is igényelhet. A megkereséshez érdemes megadni a márkát, modellt, évjáratot, motorkódot, futásteljesítményt és a tapasztalt tüneteket, továbbá jelezni a korábbi javításokat. A kiválasztásnál fontos egyeztetni, hogy a vizsgálat milyen elemekre terjed ki, szükséges-e alkatrészbeszerzés, és milyen dokumentáció készül az elvégzett munkáról. A javítási terjedelem a műszaki ellenőrzés után pontosítható.",
+    "metaTitle": "Autószerelő és gépjárműjavítás | szakmester.hu",
+    "metaDescription": "Autókarbantartás, hibafeltárás és mechanikus javítás. A járműadatok és a tünetek pontos leírása segíti a munka körének egyeztetését.",
+    "keywords": "autószerelő, autójavítás, gépjármű-karbantartás, autó hibafeltárás, személyautó szerviz"
+  },
+  {
+    "id": 975,
+    "slug": "autouveg-es-szelvedojavito",
+    "name": "Autóüveg- és szélvédőjavító",
+    "group": "auto",
+    "shortDescription": "Az autóüveg-szakember a szélvédő és más járműüvegek sérüléseit vizsgálja, javítja vagy cseréli, a kár helye és mérete alapján.",
+    "description": "Az autóüveg- és szélvédőjavító a jármű szélvédőjén, oldal- vagy hátsó üvegén keletkezett sérülésekkel foglalkozik. A kavicsfelverődés egyes eseteiben javítás jöhet szóba, míg repedés, nagyobb sérülés vagy az üveg szerkezeti érintettsége cserét tehet szükségessé; a döntést a helyszíni vizsgálat és az adott jármű kialakítása befolyásolja. A megkereséshez célszerű fényképet küldeni a sérülésről, megadni annak hozzávetőleges méretét és helyét, valamint a jármű márkáját, modelljét és évjáratát. A kiválasztásnál tisztázandó az üveg típusa, a beépített érzékelők vagy kamerák kezelése, a ragasztó kötési ideje és a kalibrálás szükségessége. A sérült üveg biztonságos használatáról csak a konkrét állapot felmérése alapján lehet tájékoztatást adni.",
+    "metaTitle": "Autóüveg- és szélvédőjavítás | szakmester.hu",
+    "metaDescription": "Szélvédő- és járműüveg-sérülés javítása vagy cseréje. Egyeztetési szempontok a kár méretéhez, üvegtípushoz és érzékelőkhöz.",
+    "keywords": "autóüveg javítás, szélvédőjavítás, szélvédőcsere, kavicsfelverődés javítás, járműüveg"
+  },
+  {
+    "id": 976,
+    "slug": "autovillamossagi-szerelo",
+    "name": "Autóvillamossági szerelő",
+    "group": "auto",
+    "shortDescription": "Az autóvillamossági szerelő a jármű elektromos hálózatát, indítási és töltési rendszerét, valamint áramköreit vizsgálja és javítja.",
+    "description": "Az autóvillamossági szerelő a jármű elektromos és elektronikus rendszereinek hibafeltárásával, javításával vagy alkatrészcseréjével foglalkozik. A feladat lehet az akkumulátor, az indítómotor vagy a generátor ellenőrzése, világítási hiba keresése, biztosíték- és vezetékezési probléma vizsgálata, illetve egyes vezérlőegységekhez kapcsolódó munka. A modern autóknál a hálózatok és az elektronikus modulok összefüggése miatt a pontos diagnózis gyakran mérőeszközöket és járműspecifikus adatokat kíván. Egyeztetéskor érdemes leírni, mikor és milyen körülmények között jelentkezik a hiba, világít-e figyelmeztető jelzés, és történt-e korábban akkumulátor- vagy alkatrészcsere. A kiválasztásnál tisztázandó a vizsgálat terjedelme, a szükséges bontás, a hibakódok értelmezése és a javítás utáni ellenőrzés módja.",
+    "metaTitle": "Autóvillamossági javítás és hibafeltárás | szakmester.hu",
+    "metaDescription": "Indítási, töltési, világítási és vezetékezési hibák vizsgálata autóknál. A tünetek és járműadatok megadásával pontosítható a feladat.",
+    "keywords": "autóvillamossági szerelő, autóvillamosság, autó elektromos hiba, indítómotor javítás, töltőrendszer vizsgálat"
+  },
+  {
+    "id": 56,
+    "slug": "diagnosztika",
+    "name": "Diagnosztika",
+    "group": "auto",
+    "shortDescription": "A járműdiagnosztika műszeres hibakódolvasással és rendszerellenőrzéssel segíti a hibajelenség behatárolását, de önmagában nem javítás.",
+    "description": "Az autódiagnosztika a jármű elektronikus rendszereinek és vezérlőegységeinek műszeres vizsgálatát jelenti. A folyamat során hibakódokat olvashatnak ki, élő adatokat ellenőrizhetnek, illetve a jelenséghez kapcsolódó érzékelők és áramkörök működését vizsgálhatják. A tárolt kód önmagában nem mindig azonosítja a meghibásodott alkatrészt, ezért a tünetek és a mérési eredmények együtt értelmezendők. A vizsgálat előtt hasznos megadni a jármű pontos típusát, motorváltozatát, évjáratát, a műszerfalon megjelenő jelzéseket és a hiba előfordulási körülményeit. Egyeztetni kell arról, hogy a szolgáltatás csak kódolvasást, részletes hibafeltárást vagy javítás utáni ellenőrzést is tartalmaz-e. A diagnosztikai eredmény tájékoztató műszaki adat, nem helyettesíti a szükséges fizikai ellenőrzést.",
+    "metaTitle": "Autódiagnosztika és hibakódolvasás | szakmester.hu",
+    "metaDescription": "Műszeres autódiagnosztika, hibakódok és élő adatok vizsgálata. Tudnivalók arról, mit mutat és mit nem dönt el önmagában a mérés.",
+    "keywords": "autódiagnosztika, hibakódolvasás, autó elektronika vizsgálat, járműdiagnosztika, autó hibafeltárás"
+  },
+  {
+    "id": 978,
+    "slug": "futomu-beallitas",
+    "name": "Futómű-beállítás",
+    "group": "auto",
+    "shortDescription": "A futómű-beállítás a kerekek szögértékeinek mérését és korrekcióját foglalja magában, a jármű gyári adatai és műszaki állapota szerint.",
+    "description": "A futómű-beállítás során mérőberendezéssel ellenőrzik és a gyártói értékekhez igazítják a kerekek meghatározott szögadatait. A beavatkozás érintheti az összetartást, a kerékdőlést vagy az utánfutást, a jármű konstrukciójától függően. Az egyenetlen gumikopás, az oldalra húzás vagy egy futóműalkatrész cseréje indokolhat ellenőrzést, de a pontos okot vizsgálattal kell megállapítani. A beállítás előtt fontos a gumiabroncsok, a keréknyomás, a futóműalkatrészek és a kormányrendszer állapotának ellenőrzése, mert kopott vagy sérült alkatrészek mellett az értékek nem feltétlenül állíthatók megfelelően. Egyeztetéskor célszerű megadni a jármű típusát, a tüneteket és az előző javításokat. A kiválasztásnál kérdezhető, hogy készül-e mérési jegyzőkönyv, és milyen ellenőrzések tartoznak a munkához.",
+    "metaTitle": "Futómű-beállítás és kerékszögmérés | szakmester.hu",
+    "metaDescription": "Kerékszögek műszeres mérése és futómű-beállítás a jármű adatai alapján. Ismerje meg az előzetes állapotellenőrzés szerepét.",
+    "keywords": "futómű-beállítás, kerékösszetartás, kerékszögmérés, futómű ellenőrzés, autó oldalra húz"
+  },
+  {
+    "id": 33,
+    "slug": "gumiszerelo",
+    "name": "Gumiszerelő",
+    "group": "auto",
+    "shortDescription": "A gumiszerelő abroncsot szerel, javít vagy cserél, és ellenőrzi a kerék kiegyensúlyozását; a megfelelő méret és állapot a járműtől függ.",
+    "description": "A gumiszerelő személyautók és más járművek kerekeinek abroncsszerelését, javítását és kiegyensúlyozását végzi. A munkák közé tartozhat a nyári és téli gumi cseréje, defektvizsgálat, szelepellenőrzés, centrírozás, illetve a kerékszett állapotának felmérése. A javíthatóságot a sérülés helye, mérete és az abroncs belső állapota határozza meg; a külső szemrevételezés önmagában nem mindig elegendő. Egyeztetés előtt ellenőrizhető az abroncs mérete, terhelési és sebességindexe, valamint hogy lemez- vagy könnyűfém kerékről van-e szó. Érdemes jelezni a jármű típusát, a kerékszett darabszámát és a kért műveletet. A választás során tisztázandó a szerelés, kiegyensúlyozás, tárolás és a leszerelt abroncsok kezelése, továbbá a javításra vonatkozó feltételek.",
+    "metaTitle": "Gumiszerelés, abroncsjavítás és centrírozás | szakmester.hu",
+    "metaDescription": "Abroncs csere, defektvizsgálat és kerékkiegyensúlyozás. A méret, sérülés és keréktípus alapján egyeztethető a szükséges gumis munka.",
+    "keywords": "gumiszerelő, gumiszerelés, abroncsjavítás, defektjavítás, kerékcentrírozás"
+  },
+  {
+    "id": 980,
+    "slug": "kamion-es-potkocsiszerelo",
+    "name": "Kamion- és pótkocsiszerelő",
+    "group": "auto",
+    "shortDescription": "A kamion- és pótkocsiszerelő nehézgépjárművek mechanikus, fék- és kapcsolódó rendszereit tartja karban, a jármű és a feladat jellegéhez igazodva.",
+    "description": "A kamion- és pótkocsiszerelő tehergépkocsik, vontatók és pótkocsik karbantartását, hibafeltárását és javítását végzi. A munkák közé tartozhat a fék- és légrendszer, a tengelyek, futóművek, kapcsolószerkezetek, világítás vagy egyes hajtáslánc-elemek ellenőrzése. A jármű nagy tömege és összetett rendszerei miatt a javítás terjedelmét a konkrét típus, kivitel és meghibásodás határozza meg. Ajánlatkéréskor érdemes megadni a gyártmányt, modellt, járműkategóriát, alváz- vagy rendszámadatot, a hiba tüneteit és azt, hogy vontatóról vagy pótkocsiról van-e szó. A kiválasztásnál fontos tisztázni a műhely által kezelhető járműméretet, a helyszíni vagy műhelyben végzett munkát, a diagnosztika hatókörét és a dokumentációt. Biztonsági rendszerek vizsgálatánál a vonatkozó műszaki követelmények tájékoztató jellegű ismertetése kérhető.",
+    "metaTitle": "Kamion- és pótkocsiszerelés | szakmester.hu",
+    "metaDescription": "Nehézgépjárművek, vontatók és pótkocsik karbantartása, javítása. A típus és hibajelenség megadása segíti a megfelelő feladat egyeztetését.",
+    "keywords": "kamionszerelő, pótkocsiszerelő, tehergépkocsi javítás, kamion fékrendszer, nehézgépjármű szerviz"
+  },
+  {
+    "id": 981,
+    "slug": "karosszerialakatos",
+    "name": "Karosszérialakatos",
+    "group": "auto",
+    "shortDescription": "A karosszérialakatos járművek lemez- és karosszériaelemeit javítja vagy cseréli, a sérülés, illesztések és szerkezeti érintettség vizsgálatával.",
+    "description": "A karosszérialakatos a jármű külső lemezeinek, tartóelemeinek és karosszériarészeinek helyreállításával foglalkozik. A munka lehet horpadásjavítás, elemigazítás, hegesztés, sérült alkatrész cseréje vagy baleseti károk bontása és felmérése. A tényleges javítási terjedelem gyakran csak a burkolatok eltávolítása után válik láthatóvá, mert rejtett deformációk vagy rögzítési sérülések is előfordulhatnak. A megkereséshez érdemes képeket küldeni a jármű több oldaláról, megadni a típust, évjáratot és a káresemény rövid leírását. A kiválasztás során tisztázandó, hogy a munka tartalmaz-e elemcserét, illesztésellenőrzést, korrózióvédelmet vagy fényezésre való előkészítést. Külön egyeztetendő a biztosítói kárfelméréshez szükséges dokumentáció és az, hogy a fényezés más munkafázisként készül-e.",
+    "metaTitle": "Karosszérialakatos és karosszériajavítás | szakmester.hu",
+    "metaDescription": "Horpadás, lemezsérülés és baleseti karosszériakár javítása. A fotók, járműadatok és javítási terjedelem előzetes egyeztetése fontos.",
+    "keywords": "karosszérialakatos, karosszériajavítás, autó horpadásjavítás, baleseti kár javítása, karosszériaelem csere"
+  },
+  {
+    "id": 982,
+    "slug": "motorkerekpar-es-robogoszerelo",
+    "name": "Motorkerékpár- és robogószerelő",
+    "group": "auto",
+    "shortDescription": "A motorkerékpár- és robogószerelő kétkerekű járművek karbantartását és hibajavítását végzi, a típus, hajtás és műszaki állapot szerint.",
+    "description": "A motorkerékpár- és robogószerelő kétkerekű motoros járművek karbantartásával, műszaki ellenőrzésével és javításával foglalkozik. A feladatok közé tartozhat az olaj- és szűrőcsere, a fékek, lánchajtás, gumiabroncsok, akkumulátor, elektromos rendszer vagy motor működésének vizsgálata. A robogók és motorkerékpárok konstrukciója, hengerűrtartalma és használati módja eltérő munkafolyamatot kívánhat. Megkereséskor hasznos a gyártmány, modell, évjárat, hengerűrtartalom, futásteljesítmény és a tünetek pontos leírása, továbbá jelezni, ha a jármű hosszabb ideje állt. A kiválasztásnál érdemes tisztázni, hogy az adott típushoz szükséges alkatrész és diagnosztikai eszköz kezelése a feladat része-e, milyen ellenőrzéseket végeznek, és készül-e munkalap. A javítási igény a műszaki állapot felmérése után pontosítható.",
+    "metaTitle": "Motorkerékpár- és robogószerelés | szakmester.hu",
+    "metaDescription": "Motorok és robogók karbantartása, hibafeltárása és javítása. A típus, évjárat és tünetek megadása segíti a munka egyeztetését.",
+    "keywords": "motorkerékpár-szerelő, robogószerelő, motor szerviz, robogó javítás, motorkerékpár karbantartás"
+  },
+  {
+    "id": 983,
+    "slug": "muszaki-vizsga-elokeszito",
+    "name": "Műszaki vizsga előkészítő és vizsgáztató",
+    "group": "auto",
+    "shortDescription": "A műszaki vizsgára felkészítés a jármű vizsgálati állapotának ellenőrzését jelenti; a hivatalos vizsgáztatás külön jogosultsághoz kötött tevékenység.",
+    "description": "A műszaki vizsga előkészítése során a jármű olyan állapotát ellenőrzik, amely a vizsgálat szempontjából lényeges lehet. Az átvizsgálás érintheti a világító- és jelzőberendezéseket, a fékeket, futóművet, gumiabroncsokat, karosszériát, azonosító adatokat és a kötelező felszereléseket. A feltárt hiányosságok javítása külön feladat lehet, a hivatalos műszaki vizsgát pedig erre jogosult vizsgálóhely végzi az aktuális eljárási követelmények szerint. A tájékozódáshoz szükséges lehet a jármű kategóriája, rendszáma, forgalmi engedélyének adatai és a korábbi vizsgálat dokumentációja. Érdemes előre tisztázni, hogy az egyeztetett munka előzetes állapotfelmérés, javítás vagy vizsgáztatás-e, illetve milyen iratok szükségesek. Ez a leírás általános tájékoztató, az érvényes műszaki és hatósági követelmények helyben ellenőrzendők.",
+    "metaTitle": "Műszaki vizsga előkészítése | szakmester.hu",
+    "metaDescription": "Jármű-ellenőrzés a műszaki vizsga előtt, valamint a hivatalos vizsgáztatás szerepének áttekintése. Tájékoztató jellegű információk.",
+    "keywords": "műszaki vizsga előkészítés, műszaki vizsga előtti átvizsgálás, jármű állapotellenőrzés, autó műszaki vizsga, vizsgáztatás"
+  },
+  {
+    "id": 984,
+    "slug": "teherauto-szerelo",
+    "name": "Teherautó-szerelő",
+    "group": "auto",
+    "shortDescription": "A teherautó-szerelő haszonjárművek karbantartását és hibajavítását végzi, a jármű mérete, felépítménye és műszaki rendszerei alapján.",
+    "description": "A teherautó-szerelő könnyű és nehéz haszonjárművek műszaki karbantartásával, vizsgálatával és javításával foglalkozik. A munkák kiterjedhetnek a motorra, erőátvitelre, fék- és légrendszerre, futóműre, hűtésre, elektromos hálózatra vagy a felépítményhez kapcsolódó berendezésekre. A hiba feltárásához a jármű típusa, össztömege, motorváltozata és használati körülményei is számítanak. Egyeztetéskor célszerű ismertetni a hibajelenséget, a figyelmeztető jelzéseket, az esetleges rakományt és azt, hogy a jármű mozgásképes-e. A kiválasztásnál tisztázandó a kezelhető járműméret, a helyszíni munka lehetősége, a diagnosztika terjedelme és az alkatrészek beszerzésének módja. A javítás megtervezése előtt egyes hibák további műszeres vagy fizikai ellenőrzést igényelhetnek.",
+    "metaTitle": "Teherautó-szerelés és haszonjármű-javítás | szakmester.hu",
+    "metaDescription": "Teherautók karbantartása és műszaki hibáinak vizsgálata. A járműméret, kivitel és tünetek ismerete segít meghatározni a feladatot.",
+    "keywords": "teherautó-szerelő, teherautó javítás, haszonjármű szerviz, teherautó karbantartás, tehergépkocsi hibafeltárás"
+  },
+  {
+    "id": 1047,
+    "slug": "teheraut-mos-kamion-mos-",
+    "name": "Teherautó mosó",
+    "group": "auto",
+    "shortDescription": "A teherautómosás haszonjárművek külső és esetenként belső tisztítását jelenti; a jármű mérete, szennyeződése és felépítménye határozza meg.",
+    "description": "A teherautómosó haszonjárművek, kamionok és egyes pótkocsik külső tisztítására szakosodott szolgáltatás. A mosás kiterjedhet a fülkére, alvázra, keréktárcsákra, ponyvára vagy a felépítmény külső felületeire, a jármű kialakítása és a választott munkafolyamat szerint. A szennyeződés fajtája, a jármű magassága, a felület anyaga és az esetleges rakomány befolyásolja az alkalmazható mosási módot. Érdeklődéskor érdemes megadni a jármű vagy szerelvény méretét, a felépítmény típusát, a tisztítandó részeket és a szennyeződés jellegét. Egyeztetendő, hogy a helyszínen milyen behajtási méretek és tisztítási feltételek érvényesek, szükséges-e előzetes időpont, illetve elérhető-e belső fülketisztítás. Speciális árut szállító tartályok belső tisztítása külön eljárás, nem azonos az általános külső mosással.",
+    "metaTitle": "Teherautó- és kamionmosás | szakmester.hu",
+    "metaDescription": "Haszonjárművek, kamionok és pótkocsik külső tisztítása. Egyeztetési szempontok a mérethez, felépítményhez és szennyeződéshez.",
+    "keywords": "teherautómosó, kamionmosás, teherautó külső tisztítás, pótkocsi mosás, haszonjármű tisztítás"
+  }
+]

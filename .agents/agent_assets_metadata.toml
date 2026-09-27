@@ -1545,3 +1545,17 @@ uri = "file://szakmester-hu.zip"
 type = "unspecified"
 title = "szakmester.hu – PHP admin panellel + megosztó gombokkal"
 logical_id = "528ea30c-f465-4fe8-bede-4aa6370b60a0"
+
+[[outputs]]
+id = "gdcydfRAETw19T1XkU1J3"
+uri = "file://docs/szakmester-category-seo/ATTEKINTES.md"
+type = "text"
+title = "Szakmester kategória-SEO – jóváhagyási áttekintés"
+description = "Az 148 aktív kategória hiányzó mezőinek tervezete, hivatkozásokkal az öt részletes fájlra. Még nem éles."
+logical_id = "750c5f69-bd4c-4b4e-9ec2-813b188ba803"
+content_hash = "sha256:9d4ca8e63f6bbc7dacd8efe6f54b559e03ac69de3a2eaead8169b23315ac2c1d"
+size = 2987
+mtime_ms = 1790546572792
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/750c5f69-bd4c-4b4e-9ec2-813b188ba803/16d62d0a-668b-4176-a7fc-3d19d5b46bb9"
+storage_version_token = "1790546607303925"
+content_type = "text/markdown"

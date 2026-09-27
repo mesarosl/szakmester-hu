@@ -53,6 +53,12 @@ foreach ($heroDefaultEntries as $defaultEntry) {
     ));
     if (count($compact) < 1 || count($compact) > 2) $compact = $defaultEntry['compactLabel'] ?? [];
     $safeEntry['compactLabel'] = $compact;
+    foreach (['tileZoom', 'mediaZoom'] as $zoomField) {
+        $zoomValue = $entry[$zoomField] ?? null;
+        $safeEntry[$zoomField] = is_int($zoomValue) && $zoomValue >= 50 && $zoomValue <= 200
+            ? $zoomValue
+            : 100;
+    }
     $safeEntry['tileImage'] = $safeHeroPath($entry['tileImage'] ?? null, 'image')
         ? $entry['tileImage']
         : (string)($defaultEntry['tileImage'] ?? '');

@@ -367,6 +367,7 @@ $html = str_replace('__SZ_NOSCRIPT__', $ns,       $html);
 $html = str_replace('</body>', '<script defer src="/js/master-subcategory-live-v1.js"></script></body>', $html);
 $html = str_replace('</body>', '<link rel="stylesheet" href="/css/job-search-live-v1.css"><script defer src="/js/job-search-live-v1.js"></script></body>', $html);
 $html = str_replace('</body>', '<link rel="stylesheet" href="/css/worker-search-live-v1.css"><script defer src="/js/worker-search-live-v1.js"></script></body>', $html);
+$html = str_replace('</body>', '<script defer src="/js/home-hero-zoom.js"></script></body>', $html);
 
 header('Content-Type: text/html; charset=UTF-8');
 header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0, s-maxage=0');

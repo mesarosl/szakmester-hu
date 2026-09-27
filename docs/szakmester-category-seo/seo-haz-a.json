@@ -1,0 +1,310 @@
+[
+  {
+    "id": 895,
+    "slug": "ablakcsere-es-nyilaszaro-beepites-szerelo-arnyekolastechnika-ablakos-uveges",
+    "name": "Nyílászáró és árnyékolástechnikai szerelő, beépítő",
+    "group": "haz",
+    "description": "A nyílászáró-beépítés az ablakok, ajtók és kapcsolódó árnyékolók felmérésétől a szerelésen át a csatlakozások kialakításáig többféle feladatot foglalhat magában. A munka érintheti a régi szerkezet bontását, az új ablak vagy ajtó rögzítését, a tok körüli szigetelést és a párkányok illesztését is. Az árnyékolástechnikai munkák között redőny, reluxa vagy más külső-belső árnyékoló felszerelése, javítása szerepelhet. A feladat egyeztetésekor érdemes tisztázni a nyílások méretét, a falazat állapotát, a bontás és elszállítás részleteit, valamint azt, hogy a befejező javítások is a munka részét képezik-e. A pontos felmérés és a csatlakozási részletek előzetes rögzítése segíti a megfelelő szerelési megoldás kiválasztását.",
+    "metaDescription": "Nyílászárócsere, ablak- és ajtóbeépítés, valamint árnyékolók szerelése. Ismerje meg a feladatokat és a munka egyeztetésekor fontos szempontokat."
+  },
+  {
+    "id": 831,
+    "slug": "acs-teto-gerenda-fa-faszerkezet-javit-tetofedo",
+    "name": "Ács",
+    "group": "haz",
+    "keywords": "ácsmunka, tetőszerkezet, faszerkezet-javítás, zsaluzat, faanyag"
+  },
+  {
+    "id": 898,
+    "slug": "ajtoszereles-z-rszerel-lakatos",
+    "name": "Zárszerelö-lakatos",
+    "group": "haz",
+    "shortDescription": "A zárszerelő-lakatos ajtók, zárak és vasalatok javításával, cseréjével, illetve egyedi fémszerkezetek kialakításával foglalkozik.",
+    "description": "A zárszerelő-lakatos munkája kiterjedhet ajtózárak, cilinderbetétek és vasalatok javítására vagy cseréjére, továbbá ajtók és kapuk illesztésének korrekciójára. Lakatosfeladatként fém alkatrészek, rácsok, korlátok vagy kisebb szerkezetek méretre igazítása és javítása is szóba kerülhet. A szükséges beavatkozás függ a szerkezet típusától, anyagától, állapotától és a hiba okától; ezért érdemes előre megadni az ajtó vagy zár adatait, illetve a tapasztalt problémát. Egyeztetéskor tisztázandó, hogy alkatrészcsere, helyszíni igazítás, hegesztés vagy új elem készítése szükséges-e, és milyen felületi befejezésre van igény. A munkaterület hozzáférhetősége és a meglévő szerkezet megőrzése szintén befolyásolhatja a választott eljárást, a helyszíni adottságokkal együtt.",
+    "metaTitle": "Zárszerelő-lakatos feladatok | szakmester.hu",
+    "metaDescription": "Zárak, ajtóvasalatok és fém szerkezetek javításának áttekintése. Tudja meg, milyen adatokat érdemes egyeztetni a lakatosmunkáról.",
+    "keywords": "zárszerelő, lakatosmunka, zárjavítás, cilinderbetét-csere, fém szerkezet javítása"
+  },
+  {
+    "id": 10,
+    "slug": "asztalos-beepitett-butor",
+    "name": "Asztalos",
+    "group": "haz",
+    "shortDescription": "Az asztalos fa- és lapanyagból készít, javít vagy alakít bútorokat, beépített tárolókat és más belsőépítészeti elemeket.",
+    "description": "Az asztalos egyedi bútorokat, beépített szekrényeket, konyhai elemeket és más fa- vagy lapanyagú szerkezeteket tervezhet, készíthet, javíthat, illetve szerelhet. A feladat lehet meglévő bútor méretre igazítása, ajtók és fiókok beállítása, sérült felületek javítása vagy egy új tároló kialakítása. A pontos méretfelvétel, a helyszíni adottságok és a használati igények meghatározzák az anyagválasztást és a szerkezeti megoldásokat. Érdemes előre tisztázni a kívánt méreteket, felületet, vasalatokat, beépítés módját, továbbá azt, hogy a tervezés, szállítás és helyszíni szerelés mely részei tartoznak a vállalásba. A beépített bútoroknál a falak eltérései, a gépészeti kiállások és az ajtónyitások helye is hatással lehet a részletekre.",
+    "metaTitle": "Asztalosmunka és beépített bútor | szakmester.hu",
+    "metaDescription": "Egyedi bútor, beépített szekrény vagy javítás tervezésekor fontos méretek és anyagok. Tájékozódjon az asztalosfeladatokról és egyeztetésről.",
+    "keywords": "asztalosmunka, beépített bútor, egyedi szekrény, bútorjavítás, konyhabútor"
+  },
+  {
+    "id": 901,
+    "slug": "badogos-tetofedo-csatorna-vizelvezeto-ereszcsatorna-lefolyocsatorna",
+    "name": "Bádogos",
+    "group": "haz",
+    "keywords": "bádogosmunka, ereszcsatorna, lemezfedés, tetőszegély, vízelvezetés"
+  },
+  {
+    "id": 109,
+    "slug": "belsoepitesz",
+    "name": "Belsőépítész",
+    "group": "haz",
+    "shortDescription": "A belsőépítész a helyiségek elrendezését, anyagait és használhatóságát hangolja össze, a megrendelő igényeihez igazodó koncepcióval.",
+    "description": "A belsőépítész a lakó- vagy üzleti terek funkcionális elrendezésén, hangulatán és anyaghasználatán dolgozik. Feladata lehet alaprajzi változatok készítése, világítási és burkolati koncepció kialakítása, színek, bútorok és beépített elemek összehangolása, valamint a kivitelezéshez szükséges tervanyag előkészítése. Egyes munkák látványterveket vagy részletes csomóponti rajzokat is tartalmaznak, mások elsősorban tanácsadással támogatják a döntést. A megbízás előtt célszerű áttekinteni a helyiségek méretét, a meglévő közműveket, a költségkeretet és a használati prioritásokat. Tisztázandó a tervdokumentáció részletessége, a módosítások kezelése és a kivitelezőkkel való egyeztetés terjedelme. A feladatleírásban érdemes külön megnevezni az érintett helyiségeket és a döntéshez szükséges átadandó tervfájlokat.",
+    "metaTitle": "Belsőépítészeti tervezés otthonra | szakmester.hu",
+    "metaDescription": "Alaprajz, világítás, burkolat és bútorok összehangolása belsőépítészeti tervezéskor. Ismerje meg a koncepció és a tervanyag fő szempontjait.",
+    "keywords": "belsőépítészet, lakásbelső tervezés, alaprajzi elrendezés, anyagválasztás, belsőépítészeti terv"
+  },
+  {
+    "id": 905,
+    "slug": "betonozas",
+    "name": "Betonozás",
+    "group": "haz",
+    "shortDescription": "A betonozási munkák közé tartozhat alapok, aljzatok, járdák és kisebb szerkezetek előkészítése, bedolgozása és utókezelése.",
+    "description": "A betonozás során az adott szerkezethez előkészítik az alapfelületet vagy zsaluzatot, szükség szerint elhelyezik a vasalást, majd beöntik és tömörítik a betonkeveréket. A feladat lehet alap, aljzat, lépcső, járda vagy más kültéri és beltéri elem kivitelezése, illetve kisebb javítása. A megfelelő rétegrend és anyag függ a terheléstől, a méretektől, a környezeti hatásoktól és a kapcsolódó szerkezetektől. A munka egyeztetésekor érdemes megadni a terület méretét, a hozzáférés lehetőségét, a szükséges bontást és a tervezett használatot. Tisztázandó továbbá a zsaluzás, vasalás, betonbeszerzés, felületképzés és utókezelés feladatmegosztása. Kültéri munkánál az időjárás, a vízelvezetés és a friss beton védelme is tervezési szempont.",
+    "metaTitle": "Betonozás alapoktól aljzatokig | szakmester.hu",
+    "metaDescription": "Alap, aljzat, lépcső vagy járda betonozásának fő lépései. Tekintse át, milyen méreteket, rétegrendi és hozzáférési részleteket érdemes egyeztetni.",
+    "keywords": "betonozás, aljzatbeton, beton alap, zsaluzás, vasalás"
+  },
+  {
+    "id": 906,
+    "slug": "burkolo-es-csempezo",
+    "name": "Hideg és meleg burkoló",
+    "group": "haz",
+    "shortDescription": "A burkoló hideg és meleg burkolatok előkészítését, fektetését és javítását végzi, az aljzat és a helyiség adottságaihoz igazodva.",
+    "description": "A hideg- és melegburkoló a felület előkészítésétől a burkolat kiosztásán és rögzítésén át a szegélyezésig végezhet munkát. Hidegburkolatnál csempe, járólap vagy természetes kő, melegburkolatnál például laminált, vinyl vagy más padlóanyag kerülhet sorra. A munka része lehet régi burkolat bontása, aljzatkiegyenlítés, vízszigetelés, fugázás és dilatáció kialakítása is, a helyiség és a termék előírásai szerint. A választást befolyásolja a felület állapota, a nedvességterhelés, a forgalom, a mintakép és a szükséges szegélyek. Egyeztetéskor célszerű rögzíteni a bontás, anyagbeszerzés, hulladékkezelés és felület-előkészítés részleteit. A burkolat gyártói előírásai és a helyiség használata a ragasztó, fugázó és alátét kiválasztásánál is lényeges.",
+    "metaTitle": "Hideg- és melegburkolás | szakmester.hu",
+    "metaDescription": "Csempe, járólap és padlóburkolat előkészítése, fektetése és javítása. Ismerje meg az aljzat, a vízszigetelés és a kiosztás szerepét.",
+    "keywords": "burkolás, csempézés, járólapozás, laminált padló, aljzat-előkészítés"
+  },
+  {
+    "id": 907,
+    "slug": "butorszereles",
+    "name": "Bútorszerelés",
+    "group": "haz",
+    "shortDescription": "A bútorszerelés lapra szerelt és kész bútorok összeállítását, rögzítését, beállítását és kisebb igazítását foglalhatja magában.",
+    "description": "A bútorszerelési feladat lehet lapra szerelt szekrény, ágy, polc, íróasztal vagy konyhai elem összeállítása, továbbá kész bútor falhoz rögzítése és beállítása. A szerelés során ellenőrizni kell az alkatrészeket, követni a szerkezeti sorrendet, majd pontosan illeszteni az ajtókat, fiókokat és vasalatokat. A fal anyaga, a bútor mérete és a helyiség hozzáférhetősége hatással van a rögzítés módjára. Egyedi esetekben meglévő bútor áthelyezése vagy kisebb igazítása is felmerülhet. A munka egyeztetésekor célszerű megadni a bútor típusát, a csomagok számát, a helyszín adottságait, valamint azt, hogy fúrás, falhoz rögzítés vagy csomagolóanyag elszállítása szükséges-e. Helyszíni szerelésnél a megfelelő szabad terület és az alkatrészek előzetes ellenőrzése egyszerűsíti a munkaszervezést.",
+    "metaTitle": "Bútorszerelés és bútorbeállítás | szakmester.hu",
+    "metaDescription": "Szekrények, polcok és lapra szerelt bútorok összeszerelésének szempontjai. Egyeztesse előre a bútor típusát, a rögzítést és a helyszíni adottságokat.",
+    "keywords": "bútorszerelés, lapra szerelt bútor, szekrény összeszerelés, bútor rögzítés, bútorbeállítás"
+  },
+  {
+    "id": 908,
+    "slug": "cserepkalyha-es-kandalloepites",
+    "name": "Cserépkályha- és kandallóépítés",
+    "group": "haz",
+    "shortDescription": "Cserépkályha és kandalló tervezése, építése vagy javítása a helyiség, a tüzelőberendezés és a kémény adottságainak figyelembevételével.",
+    "description": "A cserépkályha- és kandallóépítés magában foglalhatja a helyszíni adottságok felmérését, a berendezés elhelyezésének megtervezését, az alapozást, az elemek összeépítését és a burkolat kialakítását. Meglévő kályhánál javítás, átrakás vagy egyes elemek cseréje is szóba kerülhet. A megoldás kiválasztásához fontos a helyiség mérete, a kívánt tüzelőanyag, a füstjáratok kialakítása és a kémény állapota; az égéstermék-elvezetés ellenőrzése külön szakági feladatot is igényelhet. Egyeztetés előtt érdemes összegyűjteni a kéményre és a meglévő fűtésre vonatkozó adatokat. Tisztázandó a tervezés, anyagbeszerzés, bontás, építés és beüzemelés pontos terjedelme. Régi berendezésnél a korábbi javítások és a hozzáférhető dokumentumok is segíthetnek a felmérésben.",
+    "metaTitle": "Cserépkályha- és kandallóépítés | szakmester.hu",
+    "metaDescription": "Kályha vagy kandalló építésének, átrakásának fő szempontjai, a helyiség és a kémény adottságait is figyelembe véve. Tájékozódjon a munkafolyamatokról.",
+    "keywords": "cserépkályha-építés, kandallóépítés, kályhaátrakás, kályhajavítás, füstjárat"
+  },
+  {
+    "id": 909,
+    "slug": "dugulaselharitas",
+    "name": "Duguláselhárítás",
+    "group": "haz",
+    "shortDescription": "A duguláselhárítás lefolyók, szifonok és csatornaszakaszok átjárhatóságának helyreállítására irányuló, a hiba helyéhez igazított munka.",
+    "description": "Duguláselhárításkor a szakember először a jelenség helyét és kiterjedését igyekszik behatárolni, majd a csőhálózatnak és a lerakódásnak megfelelő eljárást választ. A munka érintheti mosogató, mosdó, zuhanyzó, WC vagy kültéri csatornaszakasz tisztítását; alkalmazható kézi eszköz, gépi spirál vagy más, a körülményekhez illő módszer. Visszatérő probléma esetén kamerás vizsgálat is segíthet a cső állapotának feltárásában. Egyeztetéskor fontos jelezni, mely lefolyók érintettek, mikor jelentkezett a hiba, történt-e korábbi beavatkozás, illetve hozzáférhető-e a tisztítónyílás. A munka előtt érdemes tisztázni a vizsgálat, tisztítás és esetleges bontás határait. A csőhálózat életkora és anyaga szintén fontos lehet a beavatkozás megtervezésénél.",
+    "metaTitle": "Duguláselhárítás lefolyóknál | szakmester.hu",
+    "metaDescription": "Lefolyó- és csatornadugulás lehetséges vizsgálati és tisztítási módszerei. Tudja meg, milyen információ segíti a hiba helyének előzetes egyeztetését.",
+    "keywords": "duguláselhárítás, lefolyótisztítás, csatornatisztítás, gépi spirálozás, csőkamerás vizsgálat"
+  },
+  {
+    "id": 910,
+    "slug": "energetikai-tanacsadas-es-tanusitvany",
+    "name": "Energetikai tanácsadás és tanúsítvány",
+    "group": "haz",
+    "shortDescription": "Az energetikai tanácsadás és tanúsítás az épület energiajellemzőinek felmérését, dokumentálását és korszerűsítési lehetőségeinek áttekintését szolgálja.",
+    "description": "Az energetikai tanácsadás során az épület szerkezetei, gépészeti rendszerei és rendelkezésre álló dokumentumai alapján áttekinthetők az energiafelhasználást befolyásoló tényezők. A tanúsítvány elkészítéséhez jellemzően helyszíni felmérés, méret- és adatgyűjtés, majd előírt módszertan szerinti számítás és dokumentálás szükséges. Tanácsadási feladat lehet a szigetelés, nyílászárócsere, fűtéskorszerűsítés vagy szabályozás lehetséges hatásainak összevetése is. A megbízás pontos tartalma függ az ingatlan típusától, a rendelkezésre álló tervektől és a dokumentum felhasználási céljától. Egyeztetéskor tisztázandó a szükséges iratok köre, a felmérés időigénye és az, hogy tanúsítványra vagy külön korszerűsítési elemzésre van-e szükség. A vizsgálat eredménye az adott épületre és a rendelkezésre álló adatokra vonatkozik.",
+    "metaTitle": "Energetikai tanúsítvány és tanácsadás | szakmester.hu",
+    "metaDescription": "Épületfelmérés, energetikai dokumentálás és korszerűsítési lehetőségek áttekintése. Ismerje meg, milyen adatokat és iratokat érdemes előkészíteni.",
+    "keywords": "energetikai tanúsítvány, energetikai tanácsadás, épületenergetika, energiafelmérés, korszerűsítési javaslat"
+  },
+  {
+    "id": 911,
+    "slug": "epitesi-muszaki-ellenor",
+    "name": "Építési műszaki ellenőr",
+    "group": "haz",
+    "shortDescription": "Az építési műszaki ellenőr a kivitelezés dokumentumait és munkafolyamatait követi, a szerződéses és műszaki követelmények figyelembevételével.",
+    "description": "Az építési műszaki ellenőr a megbízás keretei között figyelemmel kísérheti a kivitelezés műszaki tartalmát, a tervdokumentáció és a szerződés szerinti teljesítést, valamint a fontosabb munkafázisok dokumentálását. Tevékenységéhez tartozhat helyszíni ellenőrzés, észrevételek rögzítése, egyeztetés a résztvevőkkel és a kapcsolódó dokumentumok áttekintése. A feladat terjedelme projektenként eltér, ezért előzetesen tisztázni kell az ellenőrizendő szakágakat, a helyszíni jelenlét gyakoriságát, a jelentések formáját és a felelősségi határokat. Megbízás előtt hasznos átadni a terveket, műszaki leírást, vállalkozói szerződéseket és ütemezést. A szerep nem helyettesíti a tervezői vagy kivitelezői feladatokat. A dokumentált észrevételek, határidők és kapcsolattartók meghatározása átláthatóbbá teszi az együttműködést.",
+    "metaTitle": "Építési műszaki ellenőrzés | szakmester.hu",
+    "metaDescription": "A műszaki ellenőrzés feladatai, dokumentumai és egyeztetési szempontjai építkezésen. Tekintse át, hogyan határozható meg az ellenőrzés terjedelme.",
+    "keywords": "építési műszaki ellenőr, műszaki ellenőrzés, kivitelezés ellenőrzése, építési dokumentáció, helyszíni ellenőrzés"
+  },
+  {
+    "id": 912,
+    "slug": "epitesz",
+    "name": "Építész",
+    "group": "haz",
+    "shortDescription": "Az építész épületek és átalakítások koncepcióját, terveit és térbeli megoldásait dolgozza ki a program és a helyszín adottságai alapján.",
+    "description": "Az építész új épület vagy meglévő ingatlan átalakításának térbeli koncepcióját dolgozhatja ki, és a feladatnak megfelelő tervdokumentációt készíthet. A tervezés során figyelembe veszi a telek és környezet adottságait, a használati igényeket, a szerkezeti lehetőségeket és a vonatkozó követelményeket. A megbízás része lehet vázlatterv, engedélyezési vagy kiviteli terv, illetve szakági tervezőkkel történő koordináció; ezek terjedelmét külön szükséges rögzíteni. Első egyeztetésre célszerű összegyűjteni az ingatlan adatait, felmérési rajzait, a tervezett funkciókat és a keretfeltételeket. Érdemes tisztázni a tervfázisokat, a szükséges egyeztetéseket, az átadandó dokumentumokat és a hatósági eljárásokkal kapcsolatos közreműködés határait. A részletes programban a helyiségek kapcsolatait, tájolását és jövőbeli használatát is célszerű rögzíteni.",
+    "metaTitle": "Építészeti tervezés és átalakítás | szakmester.hu",
+    "metaDescription": "Új épület vagy átalakítás építészeti koncepciója és tervfázisai. Tájékozódjon a helyszíni adatok, dokumentumok és tervezési feladatok köréről.",
+    "keywords": "építész, építészeti tervezés, háztervezés, épületátalakítás, tervdokumentáció"
+  },
+  {
+    "id": 913,
+    "slug": "epuletbontas",
+    "name": "Épületbontás",
+    "group": "haz",
+    "shortDescription": "Az épületbontás lehet teljes vagy részleges, és a szerkezetek, közművek, hozzáférés, valamint a keletkező hulladék szerint tervezendő.",
+    "description": "Az épületbontási munka terjedhet kisebb belső szerkezetek eltávolításától egy teljes épület bontásáig. A feladat első lépése a bontandó részek és a megőrzendő szerkezetek azonosítása, az épület állapotának és környezetének felmérése, valamint a szükséges leválasztások megtervezése. A bontás történhet kézi vagy gépi eszközökkel, a szerkezet, a hozzáférés és a környező épületek figyelembevételével. Fontos előre tisztázni a közművek állapotát, a bontási dokumentáció és engedélyezési kötelezettségek ellenőrzését, a por- és zajkezelést, illetve a hulladék szétválogatását és elszállítását. A megbízásban érdemes rögzíteni, hogy az alapok, burkolatok és tereprendezés is a feladat része-e. Szomszédos épületek és közterület közelségénél a munkaterület védelmét külön is meg kell tervezni.",
+    "metaTitle": "Épületbontás és részleges bontás | szakmester.hu",
+    "metaDescription": "Teljes vagy részleges bontás előkészítése, szerkezeti és hulladékkezelési szempontok. Ismerje meg, mit célszerű felmérni a munka egyeztetése előtt.",
+    "keywords": "épületbontás, részleges bontás, belső bontás, bontási munka, építési hulladék"
+  },
+  {
+    "id": 914,
+    "slug": "epuletgepeszet",
+    "name": "Épületgépészet",
+    "group": "haz",
+    "shortDescription": "Az épületgépészet fűtési, hűtési, vízellátási, szennyvíz- és szellőzési rendszerek tervezését, szerelését vagy karbantartását foglalhatja magában.",
+    "description": "Az épületgépészeti feladatok az ingatlan komfortját és közműellátását szolgáló rendszerekhez kapcsolódnak. Ide tartozhat fűtési és hűtési berendezések, vízellátás, szennyvízelvezetés, szellőzés vagy szabályozás tervezése, szerelése, átalakítása és karbantartása. A munka pontos köre az épület típusától, a meglévő hálózatoktól és a kívánt műszaki megoldástól függ; egyes munkafázisokhoz külön szakági jogosultság vagy tervezői dokumentáció lehet szükséges. Egyeztetés előtt hasznos összegyűjteni a rendszer tervét, berendezéseinek adatait, a tapasztalt hibát és a hozzáférési lehetőségeket. Érdemes részletezni, hogy felmérés, hibakeresés, csere, beszabályozás vagy teljes rendszer kialakítása a cél, és mely szakágak tartoznak a megbízásba. Felújításkor a meglévő berendezésekkel való kompatibilitást és a munkafázisok sorrendjét is át kell tekinteni.",
+    "metaTitle": "Épületgépészeti rendszerek és munkák | szakmester.hu",
+    "metaDescription": "Fűtés, hűtés, vízellátás és szellőzés épületgépészeti feladatai. Tekintse át a felméréshez és a munka pontos meghatározásához szükséges szempontokat.",
+    "keywords": "épületgépészet, fűtési rendszer, vízellátás, szellőzés, gépészeti karbantartás"
+  },
+  {
+    "id": 3,
+    "slug": "festo-mazolo-tapetazo",
+    "name": "Festő-mázoló-tapétázó",
+    "group": "haz",
+    "shortDescription": "A festő-mázoló-tapétázó beltéri és kültéri felületeket készít elő, fest, mázol vagy tapétáz, az alap állapotához igazodó technológiával.",
+    "description": "A festő-mázoló-tapétázó munkája a felületek állapotának felmérésével és előkészítésével kezdődik. A teendők között lehet repedések javítása, glettelés, csiszolás, alapozás, majd fal- és mennyezetfestés, fa- vagy fémfelületek mázolása, illetve tapétázás. A megfelelő anyag és rétegrend függ a felület típusától, a nedvességterheléstől, a korábbi bevonatoktól és a kívánt megjelenéstől. A helyiség használata és bútorozottsága befolyásolhatja az ütemezést, a takarást és a munkaterület előkészítését. Egyeztetéskor célszerű megadni a felületek méretét, állapotát, a szín- és anyagigényt, továbbá rögzíteni, hogy a javítás, takarás és takarítás mely részei tartoznak a feladatba. Tapétázásnál a minta illesztése és az aljzat egyenletessége különösen fontos a kívánt megjelenéshez.",
+    "metaTitle": "Festés, mázolás és tapétázás | szakmester.hu",
+    "metaDescription": "Falak előkészítése, festése, mázolása és tapétázása. Ismerje meg, hogyan befolyásolja a felület állapota, az anyagválasztás és a helyiség a munkát.",
+    "keywords": "szobafestés, mázolás, tapétázás, glettelés, felület-előkészítés"
+  },
+  {
+    "id": 917,
+    "slug": "foldmeres",
+    "name": "Földmérés",
+    "group": "haz",
+    "shortDescription": "A földmérés telekhatárok, épületek és tereppontok helyzetének meghatározásához, felméréséhez és tervi rögzítéséhez ad mérési adatokat.",
+    "description": "A földmérési munka során terepi mérésekkel határozzák meg pontok, telekhatárok, épületek vagy terepfelszínek helyzetét, majd az adatokat a feladatnak megfelelően feldolgozzák. Készülhet helyszínrajzi felmérés, kitűzési adat, magassági felmérés vagy változási dokumentáció; a szükséges tartalom az ingatlan és a felhasználás céljától függ. Egyes földmérési eljárások hivatalos nyilvántartási vagy jogosultsági követelményekhez kötődnek, ezért előre érdemes tisztázni a kívánt eredményt. Egyeztetéskor hasznos megadni az ingatlan címét és helyrajzi számát, a rendelkezésre álló terveket, valamint azt, hogy kitűzésre, felmérésre vagy dokumentumra van-e szükség. A hozzáférés, növényzet és terepviszonyok a helyszíni munka szervezését is befolyásolják. A leadott állomány formátumát és a pontossági igényt a felhasználás előtt célszerű egyeztetni.",
+    "metaTitle": "Földmérés és helyszíni felmérés | szakmester.hu",
+    "metaDescription": "Telek, épület és terep földmérési feladatai, a kitűzéstől a dokumentálásig. Tájékozódjon a megbízás céljához szükséges adatok és iratok köréről.",
+    "keywords": "földmérés, telekfelmérés, épületkitűzés, helyszínrajz, magassági felmérés"
+  },
+  {
+    "id": 918,
+    "slug": "foldmunka-markolo-kotro",
+    "name": "Földmunka",
+    "group": "haz",
+    "shortDescription": "A földmunka tereprendezést, ásást, alap- és árokkiemelést, valamint földanyag mozgatását jelenti, a terület és a gépi hozzáférés szerint.",
+    "description": "A földmunka során a terepet a tervezett építési vagy kertészeti feladathoz alakítják. A munkák közé tartozhat humuszleszedés, alap- és árokkiemelés, feltöltés, talajcsere, rézsűkialakítás vagy föld elszállítása. Gépválasztásnál számít a talaj típusa, munkaterület mérete, kapuk és behajtók szélessége, közművek nyomvonala, valamint az, hogy a kitermelt anyag helyben marad-e. A munka előtt fontos ellenőrizni a rendelkezésre álló terveket és a föld alatti vezetékek ismert helyét. Egyeztetéskor érdemes megadni a terület méreteit, a kívánt szinteket, a gépi hozzáférés korlátait, továbbá tisztázni a rakodás, szállítás, depónia és tereprendező befejezés felelősségi körét. A csapadékvíz elvezetése és a szomszédos területek védelme szintén része lehet az előkészítésnek.",
+    "metaTitle": "Földmunka, árokásás és tereprendezés | szakmester.hu",
+    "metaDescription": "Alapkiemelés, árokásás és tereprendezés gépi földmunkával. Ismerje meg, milyen talaj-, hozzáférési és szállítási adatokat célszerű előre tisztázni.",
+    "keywords": "földmunka, gépi földmunka, árokásás, alapkiemelés, tereprendezés"
+  },
+  {
+    "id": 919,
+    "slug": "futesszerelo",
+    "name": "Fűtésszerelő",
+    "group": "haz",
+    "shortDescription": "A fűtésszerelő fűtési rendszerek hibakeresését, szerelését és karbantartását végzi, a berendezés típusának és a rendszer állapotának figyelembevételével.",
+    "description": "A fűtésszerelő radiátorok, csőhálózatok, szelepek és fűtési berendezések szerelésével, karbantartásával vagy hibakeresésével foglalkozhat. A feladat lehet radiátorcsere, rendszer átmosásának előkészítése, szivárgás keresése, termosztatikus elemek cseréje vagy új fűtési kör kialakítása. A munka típusa függ a hőtermelő berendezéstől, a hálózat kialakításától és az épület használatától; gázüzemű készülék esetén az arra jogosult szakági közreműködés különösen fontos. Egyeztetéskor érdemes megadni a rendszer típusát, a berendezés adatait, a hiba jellegét és az elvégzett korábbi beavatkozásokat. Tisztázandó, hogy a feladat felmérésre, javításra, alkatrészcserére vagy átalakításra terjed ki, illetve szükséges-e leürítés vagy rendszerleállás. A munka ütemezésénél a fűtési idény és a lakók hozzáférése is számításba vehető.",
+    "metaTitle": "Fűtésszerelés és rendszerkarbantartás | szakmester.hu",
+    "metaDescription": "Radiátorok, csőhálózatok és fűtési rendszerek szerelése vagy hibakeresése. Tekintse át, milyen készülékadatok segítik a feladat pontos egyeztetését.",
+    "keywords": "fűtésszerelő, fűtésjavítás, radiátorcsere, fűtési rendszer, fűtéskarbantartás"
+  },
+  {
+    "id": 920,
+    "slug": "elektromos-garazskapu-keritesszereles",
+    "name": "Garázskapu- és kerítésszerelés",
+    "group": "haz",
+    "shortDescription": "Garázskapuk és kerítések szerelése, javítása vagy cseréje a nyílás, a fogadószerkezet, a működtetés és a helyszín adottságai szerint.",
+    "description": "A garázskapu- és kerítésszerelési munka új szerkezet felmérését, összeállítását, rögzítését és beállítását, illetve meglévő elemek javítását foglalhatja magában. Garázskapunál fontos a nyílás mérete, a szemöldök és oldalfalak állapota, a nyitás iránya, valamint kézi vagy motoros működtetés igénye. Kerítésnél a nyomvonal, tereplejtés, oszlopalapok, anyag és kapunyílás határozza meg a szerelési módot. A motor és elektromos csatlakozás külön egyeztetést igényelhet. A megbízás előtt érdemes fényképet, méreteket és a meglévő szerkezet adatait megosztani. Tisztázandó a bontás, alapozás, szállítás, beállítás, vezérlés és a munkaterület helyreállításának terjedelme. A kültéri szerkezeteknél a talajviszonyok és az időjárási kitettség szintén befolyásolja a rögzítést.",
+    "metaTitle": "Garázskapu és kerítés szerelése | szakmester.hu",
+    "metaDescription": "Garázskapu, kapunyitó és kerítés felmérésének, szerelésének szempontjai. Ismerje meg, milyen méretek és szerkezeti adatok segítik az egyeztetést.",
+    "keywords": "garázskapu-szerelés, kerítésszerelés, kapunyitó, kapujavítás, kerítésjavítás"
+  },
+  {
+    "id": 83,
+    "slug": "gazszerelo",
+    "name": "Gázszerelő",
+    "group": "haz",
+    "shortDescription": "A gázszerelő gázvezetékekkel és gázkészülékekkel kapcsolatos, szabályozott szerelési és ellenőrzési feladatokat végezhet megfelelő jogosultsággal.",
+    "description": "A gázszerelési feladatok közé tartozhat gázvezetékek kialakítása vagy átalakítása, készülékcsere előkészítése, csatlakozások ellenőrzése és a rendszerhez kapcsolódó dokumentáció kezelése. A teendőket az alkalmazandó előírások, a készülék típusa és a meglévő hálózat állapota határozza meg. Gázüzemű berendezéseken és vezetékeken kizárólag az adott feladatra jogosult szakember végezhet munkát; a kategória tájékoztató jellegű, nem helyettesít műszaki vizsgálatot. Egyeztetéskor fontos megadni a készülék gyártóját és típusát, a tapasztalt jelenséget, valamint rendelkezésre bocsátani a tervet vagy korábbi jegyzőkönyvet. A munka előtt tisztázandó, hogy felmérés, javítás, csere, átalakítás vagy hatósági eljáráshoz kapcsolódó dokumentálás szükséges-e. A lehetséges munkafázisok és a szükséges közreműködők köre mindig az adott rendszerhez igazodik.",
+    "metaTitle": "Gázszerelési feladatok és tudnivalók | szakmester.hu",
+    "metaDescription": "Gázvezetékek és készülékek szerelésének szabályozott feladatai. Tájékozódjon a szükséges készülékadatokról, dokumentumokról és jogosultsági szempontokról.",
+    "keywords": "gázszerelés, gázkészülék, gázvezeték, készülékcsere, gázrendszer ellenőrzése"
+  },
+  {
+    "id": 922,
+    "slug": "generalkivitelezo",
+    "name": "Generálkivitelező",
+    "group": "haz",
+    "shortDescription": "A generálkivitelező több építési szakág munkáját hangolja össze, az ütemezéstől és alvállalkozói feladatoktól a kivitelezés követéséig.",
+    "description": "A generálkivitelező építési vagy felújítási projektekben több szakág munkájának szervezését, ütemezését és összehangolását vállalhatja. A feladat része lehet a munkafázisok előkészítése, alvállalkozók koordinálása, anyagbeszerzés követése és a helyszíni előrehaladás egyeztetése. A pontos felelősségi kör projektenként eltér: egyes megbízások teljes kivitelezésre, mások meghatározott szakágak vagy munkafázisok koordinálására szólnak. A megbízás előtt célszerű rögzíteni a tervdokumentáció állapotát, a műszaki tartalmat, az ütemezési elvárásokat, a munkaterület átadását és a változtatások jóváhagyásának módját. Az ajánlat összevetéséhez hasznos tételes feladatleírást és egyértelmű átadási pontokat kérni; a tervezői és műszaki ellenőri szerep külön kezelendő. A kommunikációs rend, a döntési felelősök és a dokumentumok átadási módja szintén legyen rögzítve.",
+    "metaTitle": "Generálkivitelezés és projektkoordináció | szakmester.hu",
+    "metaDescription": "Építés és felújítás szakágainak koordinálása, ütemezése és feladatmeghatározása. Ismerje meg, mit érdemes rögzíteni a generálkivitelezési megbízásban.",
+    "keywords": "generálkivitelező, generálkivitelezés, felújítás koordináció, építési ütemezés, szakági kivitelezés"
+  },
+  {
+    "id": 20,
+    "slug": "gipszkartonozas-szarazepites",
+    "name": "Gipszkartonozó-szárazépitő",
+    "group": "haz",
+    "shortDescription": "A szárazépítő gipszkarton válaszfalakat, előtétfalakat és álmennyezeteket készít, a vázszerkezethez és a helyiség igényeihez igazítva.",
+    "description": "A gipszkartonozó-szárazépítő könnyűszerkezetes belső falakat, előtétfalakat, álmennyezeteket és dobozolásokat alakít ki. A munka a vázszerkezet kitűzésével és rögzítésével kezdődik, majd a lapok felhelyezése, hézagolása és a szükséges felület-előkészítés következik. A falban elhelyezhetők gépészeti vagy elektromos vezetékek, illetve a terv szerinti hő- vagy hangszigetelés, de ezek egyeztetett szakági feladatokkal készülnek. A szerkezet kialakítását befolyásolja a belmagasság, a várható terhelés, a nedvességnek kitett környezet és a rögzítendő tárgyak helye. Érdemes előre tisztázni a nyílások, szerelőajtók, lámpakiállások, szigetelés, glettelés és festés határait, valamint a kész felület elvárt állapotát. Konyhabútorok vagy nehéz polcok tervezett rögzítési pontjait a vázszerkezet kialakítása előtt kell megadni.",
+    "metaTitle": "Gipszkartonozás és szárazépítés | szakmester.hu",
+    "metaDescription": "Válaszfal, előtétfal és álmennyezet gipszkartonból. Tekintse át a vázszerkezet, szigetelés, nyílások és kész felület egyeztetendő részleteit.",
+    "keywords": "gipszkartonozás, szárazépítés, gipszkarton válaszfal, álmennyezet, előtétfal"
+  },
+  {
+    "id": 925,
+    "slug": "haztartasi-gep-szerelo",
+    "name": "Háztartási gép szerelő",
+    "group": "haz",
+    "shortDescription": "A háztartási gép szerelő mosógépek, hűtők, sütők és más készülékek hibafeltárását, javítását vagy beüzemelését végezheti.",
+    "description": "A háztartási gép szerelő különféle otthoni készülékek hibájának feltárásával, javításával, karbantartásával vagy bekötésével foglalkozhat. A munka érintheti mosógép, mosogatógép, hűtőszekrény, sütő, főzőlap vagy páraelszívó ellenőrzését; a javíthatóság a készülék korától, típusától és az alkatrészek elérhetőségétől függ. Bizonyos elektromos vagy gázüzemű berendezéseknél a feladathoz megfelelő szakképesítés és külön szakági jogosultság szükséges. A bejelentéshez hasznos megadni a márkát, típusszámot, a hibakódot és a tapasztalt tünetet, valamint jelezni a készülék beépítettségét. Egyeztetéskor tisztázandó, hogy a kiszállás, diagnosztika, alkatrészbeszerzés, javítás vagy üzembe helyezés mely elemeket foglalja magában. A készülék garanciális státuszát és korábbi javításait is célszerű közölni az első egyeztetéskor.",
+    "metaTitle": "Háztartási gépek javítása és szerelése | szakmester.hu",
+    "metaDescription": "Mosógép, mosogatógép, hűtő és sütő hibafeltárásának szempontjai. Tudja meg, milyen készülékadatok segítik a javítási feladat előzetes egyeztetését.",
+    "keywords": "háztartási gép javítás, mosógépszerelő, mosogatógép-javítás, hűtőjavítás, sütőbekötés"
+  },
+  {
+    "id": 929,
+    "slug": "kaputelefon-szerelo",
+    "name": "Kaputelefon-szerelő",
+    "group": "haz",
+    "shortDescription": "A kaputelefon-szerelő lakások, társasházak és kapuk kommunikációs egységeit telepíti, vizsgálja vagy javítja, a meglévő hálózathoz igazodva.",
+    "description": "A kaputelefon-szerelő kaputáblák, beltéri készülékek, tápegységek, elektromos zárak és a hozzájuk tartozó vezetékezés telepítésével vagy javításával foglalkozhat. A munka lehet egy lakáskészülék cseréje, egy hibás csengő vagy hangkapcsolat vizsgálata, illetve új rendszer kialakításának előkészítése. Társasházaknál fontos a meglévő rendszer típusa, a lakásszám, a közös tulajdonú vezetékekhez való hozzáférés és a lakóközösségi egyeztetés. Videós vagy hálózati funkciók esetén az eszközök kompatibilitását is tisztázni kell. A hibabejelentéshez érdemes leírni, hogy a hiba egy lakást vagy több készüléket érint-e. A megbízás előtt egyeztetendő a felmérés, kábelezés, zárvezérlés és faljavítás terjedelme. Társasházi rendszernél a közös képviselettel egyeztetett hozzáférés és időpont segíti a munkaszervezést.",
+    "metaTitle": "Kaputelefon-szerelés és javítás | szakmester.hu",
+    "metaDescription": "Kaputábla, beltéri egység, elektromos zár és vezetékezés kaputelefonos munkái. Ismerje meg, milyen rendszeradatokat érdemes előre megadni.",
+    "keywords": "kaputelefon-szerelés, kaputelefon-javítás, videókaputelefon, elektromos zár, társasházi kaputelefon"
+  },
+  {
+    "id": 930,
+    "slug": "karpitos-es-butorapolo",
+    "name": "Kárpitos",
+    "group": "haz",
+    "shortDescription": "A kárpitos ülőbútorok és más kárpitozott tárgyak huzatát, tömését vagy szerkezeti részeit javítja, az anyaghoz és használathoz igazodva.",
+    "description": "A kárpitos kanapék, fotelek, székek és más kárpitozott bútorok felújításával vagy javításával foglalkozhat. A munka magában foglalhatja a régi huzat eltávolítását, a rugózat és hevederek vizsgálatát, a tömőanyag cseréjét, új szövet szabását és felhelyezését, illetve kisebb vázjavítást. A beavatkozás módját a bútor szerkezete, állapota, formája és használati igénye határozza meg. Kiválasztás előtt érdemes tisztázni, megőrizhető-e az eredeti forma, milyen szövetek jöhetnek szóba, és az anyagbeszerzés kinek a feladata. A bútor méreteiről, fényképeiről és a hibáról adott információ segítheti az előzetes felmérést. Egyeztetendő a szállítás, szétszerelés és a javítás pontos terjedelme is. Mintadarab vagy anyagfotó alapján a szín és tapintás kiválasztása is előzetesen átbeszélhető.",
+    "metaTitle": "Kárpitosmunka és bútorfelújítás | szakmester.hu",
+    "metaDescription": "Kanapé, fotel vagy szék kárpitozásának és javításának lehetőségei. Tájékozódjon a huzat, tömés, szerkezet és szállítás egyeztetendő részleteiről.",
+    "keywords": "kárpitos, bútor kárpitozás, kanapéfelújítás, fotel kárpitozás, bútorjavítás"
+  },
+  {
+    "id": 932,
+    "slug": "kemenybeleles",
+    "name": "Kéménybélelés",
+    "group": "haz",
+    "shortDescription": "A kéménybélelés a meglévő égéstermék-elvezető belső felületének megfelelő bélésrendszerrel történő kialakítását vagy felújítását jelenti.",
+    "description": "A kéménybélelés során a meglévő kémény járatába az égéstermék és a csatlakozó készülék követelményeihez illő bélésrendszer kerülhet. A munka megkezdése előtt fel kell mérni a járat keresztmetszetét, magasságát, állapotát, hozzáférhetőségét és a csatlakoztatott tüzelőberendezés adatait. A kivitelezéshez szükséges rendszer anyagát és méretét a műszaki feltételek határozzák meg; a kapcsolódó ellenőrzéseket és dokumentációt az alkalmazandó szabályok szerint kell kezelni. A megbízás egyeztetésekor érdemes megadni a készülék típusát, a kémény korábbi vizsgálatának eredményét, valamint jelezni, van-e terv vagy korábbi bélés. Tisztázandó a felmérés, bontás, bekötés, helyreállítás és az ellenőrzési folyamat terjedelme. Több bekötés vagy eltérő tüzelőberendezés esetén valamennyi csatlakozás adatait célszerű előkészíteni.",
+    "metaTitle": "Kéménybélelés és kéményfelújítás | szakmester.hu",
+    "metaDescription": "Kéményjárat felmérése és bélésrendszer kiválasztása a csatlakozó készülékhez. Ismerje meg a kéménybélelés előtt tisztázandó műszaki adatokat.",
+    "keywords": "kéménybélelés, kéményfelújítás, kéménybélés, égéstermék-elvezetés, kéményfelmérés"
+  },
+  {
+    "id": 933,
+    "slug": "kemenysepro",
+    "name": "Kéményseprő",
+    "group": "haz",
+    "shortDescription": "A kéményseprő az égéstermék-elvezető rendszerek ellenőrzésével, tisztításával és állapotuk dokumentálásával kapcsolatos feladatokat végez.",
+    "description": "A kéményseprői tevékenység az égéstermék-elvezetők és kapcsolódó tüzelőberendezések ellenőrzéséhez, tisztításához és állapotuk felméréséhez kapcsolódik. A vizsgálat kiterjedhet a járat átjárhatóságára, a tisztítónyílásokra, a bekötésre és a látható szerkezeti állapotra; a pontos szolgáltatást a rendszer kialakítása és a vonatkozó szabályozás határozza meg. A kémény állapotáról és a szükséges teendőkről dokumentum készülhet. A feladat egyeztetésekor hasznos megadni az ingatlan címét, a tüzelőanyag és készülék típusát, a kémények számát és az utolsó ellenőrzés ismert idejét. Érdemes hozzáférhetővé tenni a tisztítónyílásokat, és tisztázni, hogy időszakos ellenőrzésről, tisztításról vagy rendkívüli vizsgálatról van-e szó. Az esetleges átalakítások és korábbi hibák ismertetése szintén segíti a vizsgálat előkészítését.",
+    "metaTitle": "Kéményseprés és égéstermék-elvezetés | szakmester.hu",
+    "metaDescription": "Kémények ellenőrzése, tisztítása és állapotfelmérése. Tájékozódjon arról, milyen készülék- és ingatlanadatok segítik a kéményseprői feladat egyeztetését.",
+    "keywords": "kéményseprés, kéményellenőrzés, kéménytisztítás, égéstermék-elvezető, kéményfelülvizsgálat"
+  }
+]

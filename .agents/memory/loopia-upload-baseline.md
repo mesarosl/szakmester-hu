@@ -26,3 +26,9 @@ The live szakmester.hu master, Munkabörze, and worker searches temporarily use 
 **Why:** The live bundle could not be recreated byte-for-byte without risking publication of unrelated workspace changes. It lacked the master subcategory selector and displayed only a pause notice in Munkabörze, even though the corresponding interfaces existed in development.
 
 **How to apply:** On a later audited frontend release, verify the native search interfaces, their URL persistence, and continued hiding of paused results on the live pages before removing the compatibility layers. Do not remove them merely because filters exist in local source or the API returns data.
+
+When adding admin-managed visual settings, verify that the **live** frontend actually consumes the new settings; successfully saving them and returning them from the API is not enough. If the live bundle predates the current source and cannot be reproduced safely, use a narrowly scoped compatibility reader that becomes inert when native support arrives rather than releasing unrelated frontend changes.
+
+**Why:** The admin PHP and content API may match live byte-for-byte even while a clean build of the current frontend differs substantially from the reviewed live bundle. A PHP-only update would leave a convincing control that has no visible effect.
+
+**How to apply:** Compare both the server files and the frontend bundle before release. Check the saved setting's complete path from admin form to API to live display, including defaults and rotation/state changes. Remove compatibility code only after auditing a native bundle release against the live baseline.

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import type { CSSProperties } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "wouter";
 import { MASTER_BASE_PATH } from "@/lib/master-paths";
@@ -84,9 +85,14 @@ type HeroEntry = {
   description: string;
   cta: string;
   tileImage: string;
+  tileZoom: number;
   mediaType: "image" | "video";
   mediaUrl: string;
+  mediaZoom: number;
 };
+
+const validZoom = (value: unknown) =>
+  typeof value === "number" && Number.isInteger(value) && value >= 50 && value <= 200 ? value : 100;
 
 const localMedia = (path: unknown, kind: "image" | "video", fallback: string) =>
   typeof path === "string" &&
@@ -125,8 +131,10 @@ function mergeHeroEntries(entries: unknown): HeroEntry[] {
       description: text("description", fallback.description, true),
       cta: text("cta", fallback.cta),
       tileImage: localMedia(saved?.tileImage, "image", fallback.image),
+      tileZoom: validZoom(saved?.tileZoom),
       mediaType: mediaUrl ? requestedType : "image",
       mediaUrl: mediaUrl || fallback.image,
+      mediaZoom: validZoom(saved?.mediaZoom),
     };
   });
 }
@@ -224,7 +232,12 @@ export function HeroSlider({ paused = false }: { paused?: boolean }) {
             >
               <span
                 className="direction-hero__column-art"
-                style={{ backgroundImage: `url("${direction.tileImage}")` }}
+                style={{
+                  backgroundImage: `url("${direction.tileImage}")`,
+                  "--tile-zoom-idle": String((direction.tileZoom / 100) * 1.08),
+                  "--tile-zoom-start": String(direction.tileZoom / 100),
+                  "--tile-zoom-end": String((direction.tileZoom / 100) * 1.1),
+                } as CSSProperties}
                 aria-hidden="true"
               />
               <span className="direction-hero__column-number" aria-hidden="true">0{index + 1}</span>
@@ -254,6 +267,10 @@ export function HeroSlider({ paused = false }: { paused?: boolean }) {
             aria-hidden={index !== active}
             loading={index === 0 ? "eager" : "lazy"}
             fetchPriority={index === 0 ? "high" : "auto"}
+            style={{
+              "--media-zoom": String(direction.mediaZoom / 100),
+              "--media-zoom-start": String((direction.mediaZoom / 100) * 1.045),
+            } as CSSProperties}
             onError={(event) => {
               if (event.currentTarget.src !== new URL(directions[index].fallback, window.location.href).href) {
                 event.currentTarget.src = directions[index].fallback;
@@ -267,6 +284,7 @@ export function HeroSlider({ paused = false }: { paused?: boolean }) {
             className="direction-hero__video"
             src={current.mediaUrl}
             poster={current.tileImage}
+            style={{ "--media-zoom": String(current.mediaZoom / 100) } as CSSProperties}
             autoPlay={!reducedMotion}
             muted
             playsInline

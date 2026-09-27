@@ -2007,6 +2007,13 @@ if ($tab === 'content' && isAdmin()) {
                     if (!is_array($input)) throw new RuntimeException('Mind az öt főoldali menüt mentse el.');
                     $existing = $existingById[$id] ?? $defaultEntry;
                     $entry = ['id' => $id];
+                    foreach (['tileZoom' => 'Menükép nagyítása', 'mediaZoom' => 'Tartalom nagyítása'] as $zoomField => $zoomLabel) {
+                        $zoomValue = $input[$zoomField] ?? null;
+                        if (!is_string($zoomValue) || !preg_match('/\A(?:50|[5-9][0-9]|1[0-9]{2}|200)\z/', $zoomValue)) {
+                            throw new RuntimeException($zoomLabel . ': 50 és 200 közötti egész százalékértéket adjon meg.');
+                        }
+                        $entry[$zoomField] = (int)$zoomValue;
+                    }
                     foreach ($textLimits as $field => [$fieldName, $maxLength, $required]) {
                         $value = $input[$field] ?? null;
                         if (!is_string($value) || preg_match('//u', $value) !== 1 || preg_match('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/', $value)) {
@@ -4420,6 +4427,11 @@ if (is_dir($imgDir)) {
       $heroId = is_string($defaultEntry['id'] ?? null) ? $defaultEntry['id'] : '';
       if ($heroId === '' || !isset($heroDestinations[$heroId])) continue;
       $heroEntry = array_merge($defaultEntry, $heroStoredById[$heroId] ?? []);
+      foreach (['tileZoom', 'mediaZoom'] as $heroZoomField) {
+          if (!is_int($heroEntry[$heroZoomField] ?? null) || $heroEntry[$heroZoomField] < 50 || $heroEntry[$heroZoomField] > 200) {
+              $heroEntry[$heroZoomField] = 100;
+          }
+      }
       foreach (['label', 'eyebrow', 'heading', 'description', 'cta'] as $heroTextField) {
           if (!is_string($heroEntry[$heroTextField] ?? null)) $heroEntry[$heroTextField] = (string)($defaultEntry[$heroTextField] ?? '');
       }
@@ -4463,17 +4475,31 @@ if (is_dir($imgDir)) {
           </div>
           <div class="col-12 col-lg-5">
             <label class="form-label fw-bold small">Menü képe</label>
-            <img src="<?= h('../' . $heroEntry['tileImage']) ?>" alt="" loading="lazy" class="d-block rounded-3 mb-2" style="width:100%;height:140px;object-fit:cover;background:#e2e8f0">
+            <div class="hero-zoom-preview rounded-3 mb-2" style="height:140px;overflow:hidden;background:#e2e8f0">
+              <img data-zoom-preview="tile" src="<?= h('../' . $heroEntry['tileImage']) ?>" alt="" loading="lazy" class="d-block" style="width:100%;height:100%;object-fit:cover;transform:scale(<?= h((string)($heroEntry['tileZoom'] / 100)) ?>);transition:transform .12s ease">
+            </div>
+            <label class="form-label small mb-1" for="hero-tile-zoom-<?= h($heroId) ?>">Menükép nagyítása</label>
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <input id="hero-tile-zoom-<?= h($heroId) ?>" type="range" name="hero[<?= h($heroId) ?>][tileZoom]" class="form-range mb-0" min="50" max="200" step="1" value="<?= h((string)$heroEntry['tileZoom']) ?>" data-zoom-control="tile">
+              <output class="small fw-bold text-nowrap" data-zoom-value><?= h((string)$heroEntry['tileZoom']) ?>%</output>
+            </div>
             <input type="file" name="hero_tile[<?= h($heroId) ?>]" class="form-control form-control-sm" accept="image/jpeg,image/png,image/webp">
             <div class="form-text">JPG, PNG vagy WebP · legfeljebb 8 MB. Ha nem választ új fájlt, marad a jelenlegi.</div>
           </div>
           <div class="col-12 col-lg-7">
             <label class="form-label fw-bold small">A kiválasztott tartalom — <?= h($heroMediaType === 'video' ? 'videó' : 'kép') ?></label>
-            <?php if ($heroMediaType === 'video'): ?>
-              <video src="<?= h('../' . $heroEntry['mediaUrl']) ?>" controls preload="metadata" class="d-block rounded-3 mb-2" style="width:100%;height:140px;object-fit:cover;background:#111827"></video>
-            <?php else: ?>
-              <img src="<?= h('../' . $heroEntry['mediaUrl']) ?>" alt="" loading="lazy" class="d-block rounded-3 mb-2" style="width:100%;height:140px;object-fit:cover;background:#e2e8f0">
-            <?php endif; ?>
+            <div class="hero-zoom-preview rounded-3 mb-2" style="height:140px;overflow:hidden;background:#111827">
+              <?php if ($heroMediaType === 'video'): ?>
+                <video data-zoom-preview="media" src="<?= h('../' . $heroEntry['mediaUrl']) ?>" controls preload="metadata" class="d-block" style="width:100%;height:100%;object-fit:cover;transform:scale(<?= h((string)($heroEntry['mediaZoom'] / 100)) ?>);transition:transform .12s ease"></video>
+              <?php else: ?>
+                <img data-zoom-preview="media" src="<?= h('../' . $heroEntry['mediaUrl']) ?>" alt="" loading="lazy" class="d-block" style="width:100%;height:100%;object-fit:cover;transform:scale(<?= h((string)($heroEntry['mediaZoom'] / 100)) ?>);transition:transform .12s ease">
+              <?php endif; ?>
+            </div>
+            <label class="form-label small mb-1" for="hero-media-zoom-<?= h($heroId) ?>">Tartalom nagyítása</label>
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <input id="hero-media-zoom-<?= h($heroId) ?>" type="range" name="hero[<?= h($heroId) ?>][mediaZoom]" class="form-range mb-0" min="50" max="200" step="1" value="<?= h((string)$heroEntry['mediaZoom']) ?>" data-zoom-control="media">
+              <output class="small fw-bold text-nowrap" data-zoom-value><?= h((string)$heroEntry['mediaZoom']) ?>%</output>
+            </div>
             <input type="file" name="hero_media[<?= h($heroId) ?>]" class="form-control form-control-sm" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm">
             <div class="form-text">JPG / PNG / WebP legfeljebb 8 MB · MP4 / WebM legfeljebb 25 MB. Az új fájl típusa dönti el, kép vagy videó jelenik meg.</div>
           </div>
@@ -4500,6 +4526,41 @@ if (is_dir($imgDir)) {
     <div class="alert alert-info small rounded-3">A mentés megőrzi a védett admin-adatokat, és nem írja át a régi sliderbeállításokat.</div>
     <button type="submit" name="save_home_hero" value="1" class="btn btn-orange px-5">Főoldali menük mentése</button>
   </form>
+  <script>
+    document.querySelectorAll('#home-hero [data-zoom-control]').forEach(function (control) {
+      var card = control.closest('.card');
+      var output = control.parentElement.querySelector('[data-zoom-value]');
+      function updateZoom() {
+        var percentage = Number(control.value);
+        if (output) output.value = percentage + '%';
+        var preview = card && card.querySelector('[data-zoom-preview="' + control.dataset.zoomControl + '"]');
+        if (preview) preview.style.transform = 'scale(' + (percentage / 100) + ')';
+      }
+      control.addEventListener('input', updateZoom);
+      control.addEventListener('change', updateZoom);
+      updateZoom();
+    });
+    document.querySelectorAll('#home-hero input[type="file"]').forEach(function (fileInput) {
+      fileInput.addEventListener('change', function () {
+        var file = fileInput.files && fileInput.files[0];
+        if (!file || !/^image\/(jpeg|png|webp)$/i.test(file.type)) return;
+        var kind = fileInput.name.indexOf('hero_tile[') === 0 ? 'tile' : 'media';
+        var card = fileInput.closest('.card');
+        var preview = card && card.querySelector('[data-zoom-preview="' + kind + '"]');
+        if (!preview) return;
+        if (preview.tagName !== 'IMG') {
+          var imagePreview = document.createElement('img');
+          imagePreview.className = preview.className;
+          imagePreview.style.cssText = preview.style.cssText;
+          imagePreview.alt = '';
+          imagePreview.dataset.zoomPreview = kind;
+          preview.replaceWith(imagePreview);
+          preview = imagePreview;
+        }
+        preview.src = URL.createObjectURL(file);
+      });
+    });
+  </script>
 </div>
 <?php elseif ($tab === 'analytics' && isAdmin()):
 // ── Analytics adatok betöltése és aggregálása ──────────────────────────────
