@@ -41,6 +41,7 @@ define('CATEGORIES_DATA_FILE',   DATA_DIR . 'categories.json');
 define('SUBCATEGORIES_FILE',      ADM_DIR . 'subcategories.json');
 define('PRICING_FILE',           ADM_DIR . 'pricing.json');
 define('PRICING_DEFAULT_FILE',   DATA_DIR . 'pricing-default.json');
+define('DELETED_CATEGORIES_FILE', ADM_DIR . 'deleted-categories.json');
 
 // ── Admin-data mappa létrehozása + alapfájlok ─────────────────────────────────
 if (!is_dir(ADM_DIR)) mkdir(ADM_DIR, 0755, true);
@@ -1231,6 +1232,10 @@ if ($tab === 'categories') {
     if ($action === 'save' && $_SERVER['REQUEST_METHOD'] === 'POST' && canDo('categories')) {
         $id2 = isset($_GET['id']) ? (int)$_GET['id'] : null;
         $slug = trim(strtolower(preg_replace('/[^a-z0-9]+/i', '-', trim($_POST['slug'] ?? ''))), '-');
+        $iconChoice = is_string($_POST['icon_choice'] ?? null) ? trim($_POST['icon_choice']) : '';
+        $icon = $iconChoice !== '' ? $iconChoice : trim((string)($_POST['icon'] ?? ''));
+        $validIcon = $icon === '' || (preg_match('~^icons/categories/[0-9]+\.svg$~D', $icon)
+            && is_file(__DIR__ . '/../' . $icon));
         $oldCats = $cats;
         $oldCat = $id2 ? (current(array_filter($cats, fn($c) => (int)($c['id'] ?? 0) === $id2)) ?: null) : null;
         $oldSlug = $oldCat['slug'] ?? '';
@@ -1239,7 +1244,7 @@ if ($tab === 'categories') {
             'id'        => $id2 ?? nextId($cats),
             'name'      => trim($_POST['name'] ?? ''),
             'slug'      => $slug,
-            'icon'      => trim($_POST['icon'] ?? ''),
+            'icon'      => $icon,
             'group'     => trim($_POST['group'] ?? 'haz'),
             'sortOrder' => (int)($_POST['sortOrder'] ?? 0),
             'isActive'  => isset($_POST['isActive']),
@@ -1265,7 +1270,7 @@ if ($tab === 'categories') {
         $changedGroup = $hasChildren && ($oldCat['group'] ?? '') !== $item['group'];
         if ($oldChildren === null || ($id2 && !$oldCat) || $item['name'] === '' || $slug === ''
             || !in_array($item['group'], ['haz', 'auto', 'egyeb'], true) || $duplicate || $changedGroup
-            || ($item['isActive'] && $item['icon'] === '') || $duplicateIcon) {
+            || !$validIcon || ($item['isActive'] && $item['icon'] === '') || $duplicateIcon) {
             $msgType = 'error';
             $msg = $oldChildren === null
                 ? 'Az alkategória-adatfájl nem olvasható; a kategória nem módosult.'
@@ -1273,7 +1278,9 @@ if ($tab === 'categories') {
                 ? 'Ezt az ikont már másik aktív kategória használja. Válasszon különböző ikont.'
                 : ($changedGroup
                 ? 'A főcsoport nem módosítható, amíg a kategóriának alkategóriái vannak.'
-                : 'A név, az egyedi URL-azonosító, az aktív kategóriához egyedi ikon és a három csoport egyike kötelező. A kategória nem lett mentve.'));
+                : (!$validIcon
+                ? 'A megadott SVG-ikon nem található. Válasszon a megjelenített ikonok közül.'
+                : 'A név, az egyedi URL-azonosító, az aktív kategóriához egyedi ikon és a három csoport egyike kötelező. A kategória nem lett mentve.')));
         } else {
             $pages = $oldPages;
             $groupLabels = ['haz' => 'Ház & Lakás', 'auto' => 'Autó & Jármű', 'egyeb' => 'Egyéb szolgáltatások'];
@@ -1334,15 +1341,48 @@ if ($tab === 'categories') {
     if ($action === 'delete' && isset($_GET['id']) && canDo('categories')) {
         $did = (int)$_GET['id'];
         $oldCat = current(array_filter($cats, fn($c) => (int)($c['id'] ?? 0) === $did)) ?: null;
-        $hasPage = $oldCat && count(array_filter(readCategoryPages(), fn($p) => ($p['slug'] ?? '') === $oldCat['slug'])) > 0;
-        $existingChildren = readSubcategories();
-        $hasChildren = $oldCat && count(array_filter($existingChildren ?? [], fn($s) => ($s['parentSlug'] ?? '') === $oldCat['slug'])) > 0;
-        if ($existingChildren === null) { $msgType = 'error'; $msg = 'Az alkategóriák adatai nem olvashatók; a kategória nem törölhető.'; }
-        elseif ($hasChildren) { $msgType = 'error'; $msg = 'Előbb törölje az alkategóriákat, majd a kategóriát.'; }
-        elseif ($hasPage) { $msgType = 'error'; $msg = 'Előbb törölje a kategória leírását, majd a kategóriát.'; }
-        else {
-            $cats = array_values(array_filter($cats, fn($c) => $c['id'] !== $did));
-            writeJson(CATEGORIES_DATA_FILE, $cats); $msg = 'Kategória törölve.'; $action = '';
+        $cookie = is_string($_COOKIE[AUTH_COOKIE] ?? null) ? $_COOKIE[AUTH_COOKIE] : '';
+        $expectedCsrf = hash_hmac('sha256', 'szakmester-category-delete:' . $did, $cookie);
+        $postedCsrf = is_string($_POST['csrf_token'] ?? null) ? $_POST['csrf_token'] : '';
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST' || $did < 1 || $cookie === ''
+            || !hash_equals($expectedCsrf, $postedCsrf)) {
+            http_response_code(403);
+            $msgType = 'error'; $msg = 'A törléshez a Kategóriák lapon található Törlés gombot használja.';
+        } elseif (!$oldCat) {
+            $msgType = 'error'; $msg = 'A kategória már nem található.';
+        } else {
+            $hadArchive = is_file(DELETED_CATEGORIES_FILE);
+            $archiveRaw = $hadArchive ? @file_get_contents(DELETED_CATEGORIES_FILE) : '[]';
+            $archive = is_string($archiveRaw) ? json_decode($archiveRaw, true) : null;
+            $children = readSubcategories();
+            if (!is_array($archive) || !array_is_list($archive) || $children === null) {
+                $msgType = 'error'; $msg = 'A biztonsági mentés vagy az alkategóriák nem olvashatók; a kategória nem változott.';
+            } else {
+                $previousArchive = $archive;
+                $archive[] = [
+                    'deletedAt' => nowStr(), 'category' => $oldCat,
+                    'pages' => array_values(array_filter(readCategoryPages(), fn($p) => ($p['slug'] ?? '') === $oldCat['slug'])),
+                    'subcategories' => array_values(array_filter($children, fn($s) => ($s['parentSlug'] ?? '') === $oldCat['slug'])),
+                ];
+                if (!writeCategoryJson(DELETED_CATEGORIES_FILE, $archive)) {
+                    $msgType = 'error'; $msg = 'Nem készült biztonsági mentés, ezért a kategória nem változott.';
+                } else {
+                    $remaining = array_values(array_filter($cats, fn($c) => (int)($c['id'] ?? 0) !== $did));
+                    if (writeCategoryJson(CATEGORIES_DATA_FILE, $remaining)) {
+                        $cats = $remaining;
+                        $msg = 'Kategória törölve. A kapcsolódó adatok biztonsági másolatban megmaradtak.';
+                        $action = '';
+                    } else {
+                        $restored = $hadArchive
+                            ? writeCategoryJson(DELETED_CATEGORIES_FILE, $previousArchive)
+                            : @unlink(DELETED_CATEGORIES_FILE);
+                        $msgType = 'error';
+                        $msg = $restored
+                            ? 'A kategória törlése nem sikerült; a régi adatok megmaradtak.'
+                            : 'A kategória törlése nem sikerült, és a biztonsági mentés visszaállítása sem. Ellenőrizze az élő adatokat.';
+                    }
+                }
+            }
         }
     }
     if ($action === 'toggle' && isset($_GET['id']) && canDo('categories')) {
@@ -2662,6 +2702,14 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
   .szak{color:var(--orange);font-weight:900;font-size:1.3rem}.mester{color:#fff;font-weight:900;font-size:1.05rem}
   .sidebar nav a{display:flex;align-items:center;gap:.6rem;padding:.65rem 1.1rem;color:rgba(255,255,255,.65);text-decoration:none;border-left:3px solid transparent;transition:.15s;font-weight:600;font-size:.85rem}
   .sidebar nav a:hover,.sidebar nav a.active{color:#fff;background:rgba(255,255,255,.1);border-left-color:var(--orange)}
+  .category-icon-picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:.5rem;max-height:300px;overflow-y:auto;padding:.65rem;border:1px solid #dee2e6;border-radius:.5rem;background:#f8fafc}
+  .category-icon-choice{cursor:pointer;position:relative}
+  .category-icon-choice input{position:absolute;opacity:0;width:1px;height:1px}
+  .category-icon-choice span{display:flex;min-height:83px;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;padding:.45rem;border:2px solid #dee2e6;border-radius:.5rem;background:#fff;font-size:.68rem;text-align:center;line-height:1.2}
+  .category-icon-choice img{width:38px;height:38px}
+  .category-icon-choice input:checked+span{border-color:var(--orange);background:#fff7ed}
+  .category-icon-choice input:focus-visible+span{outline:2px solid var(--navy);outline-offset:2px}
+  .category-icon-choice input:disabled+span{opacity:.48;cursor:not-allowed}
   .badge-cnt{margin-left:auto;font-size:.7rem;background:rgba(255,255,255,.15);padding:.2em .5em;border-radius:.4rem}
   .nav-sep{padding:.5rem 1.1rem;font-size:.67rem;font-weight:700;color:rgba(255,255,255,.28);text-transform:uppercase;letter-spacing:.08em;margin-top:.4rem}
   .sidebar-footer{margin-top:auto;padding:.9rem 1.1rem;border-top:1px solid rgba(255,255,255,.1)}
@@ -4828,6 +4876,14 @@ $editSeo = $editCat ? (current(array_filter(readCategoryPages(), fn($p) => ($p['
 $categoryDraft = $_SERVER['REQUEST_METHOD'] === 'POST' && $msgType !== 'success' ? $_POST : [];
 $categoryValue = fn($key, $default = '') => h($categoryDraft[$key] ?? $editSeo[$key] ?? $default);
 $groups = ['haz'=>'🏠 Ház & Lakás','auto'=>'🚗 Autó & Jármű','egyeb'=>'⭐ Egyéb szolgáltatások'];
+$iconFiles = glob(__DIR__ . '/../icons/categories/[0-9]*.svg') ?: [];
+natsort($iconFiles);
+$occupiedIcons = [];
+foreach ($cats as $categoryRow) {
+    if (!empty($categoryRow['isActive']) && (int)($categoryRow['id'] ?? 0) !== (int)($editCat['id'] ?? 0)) {
+        $occupiedIcons[$categoryRow['icon'] ?? ''] = $categoryRow['name'] ?? '';
+    }
+}
 ?>
 <div class="d-flex justify-content-between align-items-center mb-4">
   <div>
@@ -4850,8 +4906,8 @@ $groups = ['haz'=>'🏠 Ház & Lakás','auto'=>'🚗 Autó & Jármű','egyeb'=>'
         </div>
         <div class="col-md-2">
           <label class="form-label fw-semibold">Ikon (egyszínű SVG)</label>
-          <input name="icon" class="form-control" value="<?= h($categoryDraft['icon'] ?? $editCat['icon'] ?? '') ?>" placeholder="icons/categories/895.svg">
-          <?php $draftIcon = $categoryDraft['icon'] ?? $editCat['icon'] ?? ''; ?>
+          <input name="icon" id="category-icon-input" class="form-control" value="<?= h($categoryDraft['icon_choice'] ?? $categoryDraft['icon'] ?? $editCat['icon'] ?? '') ?>" placeholder="icons/categories/895.svg" oninput="document.querySelectorAll('input[name=icon_choice]').forEach(input => input.checked = false)">
+          <?php $draftIcon = $categoryDraft['icon_choice'] ?? $categoryDraft['icon'] ?? $editCat['icon'] ?? ''; ?>
           <?php if (preg_match('~^icons/categories/[0-9]+\.svg$~', $draftIcon)): ?>
             <img src="/<?= h($draftIcon) ?>" width="40" height="40" alt="" class="border rounded bg-white p-1 mt-2">
           <?php endif; ?>
@@ -4879,6 +4935,21 @@ $groups = ['haz'=>'🏠 Ház & Lakás','auto'=>'🚗 Autó & Jármű','egyeb'=>'
           <div class="form-check">
             <input type="checkbox" name="isActive" class="form-check-input" id="isActive" <?= ($categoryDraft ? isset($categoryDraft['isActive']) : ($editCat['isActive'] ?? true)) ? 'checked' : '' ?>>
             <label class="form-check-label fw-semibold" for="isActive">Aktív</label>
+          </div>
+        </div>
+        <div class="col-12">
+          <label class="form-label fw-semibold">Ikon választása</label>
+          <div class="form-text mb-2">Kattintson egy szabad ikonra. A foglalt ikonok láthatók, de másik aktív kategóriától nem vehetők el. <?= count($iconFiles) - count($occupiedIcons) ?> szabad ikon van.</div>
+          <div class="category-icon-picker" role="group" aria-label="Választható kategóriaikonok">
+            <?php foreach ($iconFiles as $iconFile):
+              $iconPath = 'icons/categories/' . basename($iconFile);
+              $occupiedBy = $occupiedIcons[$iconPath] ?? null;
+            ?>
+            <label class="category-icon-choice" title="<?= $occupiedBy !== null ? 'Használja: ' . h($occupiedBy) : 'Szabad ikon: ' . h(basename($iconFile)) ?>">
+              <input type="radio" name="icon_choice" value="<?= h($iconPath) ?>" <?= $draftIcon === $iconPath ? 'checked' : '' ?> <?= $occupiedBy !== null ? 'disabled' : '' ?> onchange="document.getElementById('category-icon-input').value=this.value">
+              <span><img src="/<?= h($iconPath) ?>" alt="" loading="lazy"><small><?= $occupiedBy !== null ? 'Foglalt: ' . h($occupiedBy) : 'Szabad: ' . h(basename($iconFile)) ?></small></span>
+            </label>
+            <?php endforeach; ?>
           </div>
         </div>
       </div>
@@ -4945,7 +5016,10 @@ $groups = ['haz'=>'🏠 Ház & Lakás','auto'=>'🚗 Autó & Jármű','egyeb'=>'
            <a href="?tab=categories&action=edit&id=<?= $c['id'] ?>" class="btn btn-sm btn-outline-primary me-1">✏️ Név, slug, URL</a>
              <?php if (isAdmin()): ?><a href="?tab=category-seo&action=edit&slug=<?= urlencode($c['slug']) ?>" class="btn btn-sm btn-outline-secondary me-1">📄 Leírás és meta</a><?php endif; ?>
             <a href="?tab=subcategories&action=edit&parent=<?= urlencode($c['slug']) ?>" class="btn btn-sm btn-outline-secondary me-1">↳ Alkategória</a>
-          <a href="?tab=categories&action=delete&id=<?= $c['id'] ?>" class="btn btn-sm btn-outline-danger" onclick="return confirm('Biztosan törlöd?')">🗑️</a>
+          <form method="post" action="?tab=categories&action=delete&id=<?= (int)$c['id'] ?>" class="d-inline">
+            <input type="hidden" name="csrf_token" value="<?= h(hash_hmac('sha256', 'szakmester-category-delete:' . (int)$c['id'], (string)($_COOKIE[AUTH_COOKIE] ?? ''))) ?>">
+            <button type="submit" class="btn btn-sm btn-outline-danger" title="Törlés egy kattintással; a kapcsolódó leírás és alkategóriák biztonsági mentésben megmaradnak">🗑️ Törlés</button>
+          </form>
         </td>
       </tr>
       <?php endforeach; ?>
