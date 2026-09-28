@@ -305,7 +305,6 @@ export function PausedWorkerSearch() {
       </header>
 
       <div className="worker-search__container worker-search__body">
-        <WorkerSeekerPresentation />
         <section className="worker-search__panel" aria-labelledby="worker-filters-title">
           <div className="worker-search__panel-heading">
             <div className="worker-search__title-wrap">
@@ -450,6 +449,7 @@ export function PausedWorkerSearch() {
             Kategóriák böngészése <ArrowRight size={17} aria-hidden="true" />
           </Link>
         </section>
+        <div className="worker-search__guide"><WorkerSeekerPresentation /></div>
       </div>
     </main>
   );

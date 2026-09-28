@@ -6,6 +6,7 @@ import { useCategoryGroups } from "@/lib/categories-live";
 import { CATEGORY_BASE_PATH } from "@/lib/category-paths";
 import { HU_SETTLEMENTS } from "@/lib/hu-settlements";
 import { JOB_BASE_PATH } from "@/lib/job-paths";
+import { JobPostingPresentation } from "@/components/home/JobPostingPresentation";
 import "./PausedJobSearch.css";
 
 const counties = [...new Set(HU_SETTLEMENTS.map((settlement) => settlement.county))]
@@ -98,6 +99,7 @@ export function PausedJobSearch() {
 
   return (
     <main className="job-search">
+      <div className="job-search__prelude"><JobPostingPresentation /></div>
       <header className="job-search__hero">
         <div className="job-search__container">
           <Link href={CATEGORY_BASE_PATH} className="job-search__back" data-testid="link-back-categories">

@@ -1,0 +1,16 @@
+.context-routes { max-width: 1152px; margin: 0 auto; padding: 27px clamp(20px,4vw,38px); border: 1px solid #cbd9da; border-radius: 22px; background: #edf2ef; color: #142d47; box-shadow: 0 12px 38px #142d470d; font-family: "DM Sans", sans-serif; }
+.context-routes__heading { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+.context-routes__symbol { display: grid; place-items: center; flex: 0 0 41px; height: 41px; border-radius: 11px; background: #142d47; color: #f7f4e9; }
+.context-routes__heading p { margin: 0 0 4px; color: #a34d1a; font-size: 10px; font-weight: 850; letter-spacing: .15em; }
+.context-routes__heading h2 { margin: 0; font-family: "Outfit", sans-serif; font-size: clamp(20px,2.4vw,28px); font-weight: 700; line-height: 1.17; letter-spacing: -.025em; }
+.context-routes__grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
+.context-routes__link { display: flex; flex-direction: column; min-width: 0; padding: 19px; border: 1px solid #d9e2df; border-radius: 13px; background: #fbfaf5; text-decoration: none; transition: transform .2s ease, border-color .2s ease; }
+.context-routes__link:hover { transform: translateY(-3px); border-color: #e87932; }
+.context-routes__link:focus-visible { outline: 3px solid #e87932; outline-offset: 3px; }
+.context-routes__eyebrow { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 13px; color: #a75021; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
+.context-routes__link strong { display: flex; justify-content: space-between; align-items: center; gap: 9px; color: #142d47; font-family: "Outfit",sans-serif; font-size: 18px; line-height: 1.25; }
+.context-routes__link strong svg { flex: 0 0 auto; color: #de7131; }
+.context-routes__text { display: block; margin-top: 9px; color: #4b6170; font-size: 13px; line-height: 1.55; }
+.context-routes__note { margin: 15px 0 0; color: #526673; font-size: 12px; line-height: 1.5; }
+@media (max-width:767px) { .context-routes__grid { grid-template-columns: 1fr; } .context-routes { padding: 20px; } .context-routes__link { padding: 16px; } }
+@media (prefers-reduced-motion: reduce) { .context-routes__link { transition: none; } }

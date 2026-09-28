@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useSeo } from "@/hooks/useSeo";
 import { useCategoryGroups } from "@/lib/categories-live";
 import { categoryPath } from "@/lib/category-paths";
+import { ContextualRoutes } from "./ContextualRoutes";
 
 interface Subcategory {
   id: number;
@@ -143,6 +144,7 @@ export function SubcategoryDetail() {
         <Link href={categoryPath(slug)} className="mt-7 inline-flex items-center gap-2 font-semibold text-[#1e3a8a] hover:underline">
           <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Vissza: {parent.label}
         </Link>
+        <div className="mt-9"><ContextualRoutes profession={item.name} category={slug} subcategory={subslug} /></div>
       </div>
     </main>
   );

@@ -6,6 +6,7 @@ import { CategoryGlyph } from "@/components/categories/CategoryGlyph";
 import { useCategoryGroups } from "@/lib/categories-live";
 import { SubcategoryList } from "@/components/categories/Subcategories";
 import { CATEGORY_BASE_PATH, categoryPath } from "@/lib/category-paths";
+import { ContextualRoutes } from "@/components/categories/ContextualRoutes";
 
 interface CategoryPage {
   id: number;
@@ -126,6 +127,7 @@ export function KategoriaLeiras() {
             </Link>
           </div>
           <SubcategoryList parentSlug={slug} />
+          <div className="max-w-4xl mx-auto px-4 pb-10"><ContextualRoutes profession={catItem?.label ?? slug} category={slug} /></div>
         </div>
       ) : (
         <>
@@ -242,6 +244,7 @@ export function KategoriaLeiras() {
             </div>
           </div>
           <SubcategoryList parentSlug={slug} />
+          <div className="max-w-4xl mx-auto px-4 pb-10"><ContextualRoutes profession={catItem?.label ?? page.name} category={slug} /></div>
         </>
       )}
     </div>

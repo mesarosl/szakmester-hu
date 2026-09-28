@@ -108,8 +108,9 @@
 .master-search__drawing-rule { bottom: 0; right: 0; }
 .master-search__drawing-number { top: 0; left: 0; }
 .master-search__body { padding-bottom: 75px; }
+.master-search__guide { margin-top: clamp(32px, 5vw, 62px); }
 .master-search__panel {
-  margin-top: -67px;
+  margin-top: 30px;
   position: relative;
   z-index: 2;
   overflow: hidden;
@@ -204,7 +205,7 @@
   .master-search__drawing { display: none; }
   .master-search h1 { margin-top: 17px; font-size: clamp(36px, 9vw, 51px); }
   .master-search__lead { font-size: 14px; }
-  .master-search__panel { margin-top: -54px; border-radius: 15px; }
+  .master-search__panel { margin-top: 24px; border-radius: 15px; }
   .master-search__panel-header { align-items: flex-start; padding: 23px 20px 21px; }
   .master-search__panel-icon { width: 40px; height: 40px; flex-basis: 40px; }
   .master-search__panel-header h2 { font-size: 20px; }

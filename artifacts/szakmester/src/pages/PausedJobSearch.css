@@ -39,7 +39,8 @@
 .job-search__blueprint-symbol { align-self: center; display: grid; place-items: center; width: 76px; height: 76px; border: 1px solid #ffb47d7d; border-radius: 50%; color: #ffb47d; }
 .job-search__blueprint-symbol::after { content: ""; position: absolute; width: 103px; height: 1px; background: #ffb47d55; transform: rotate(-45deg); }
 .job-search__body { position: relative; padding-bottom: 70px; }
-.job-search__panel { position: relative; z-index: 1; overflow: hidden; margin-top: -50px; border: 1px solid #e3e4e0; border-radius: 16px; background: #fffefa; box-shadow: 0 18px 44px #11214817; }
+.job-search__panel { position: relative; z-index: 1; overflow: hidden; margin-top: 30px; border: 1px solid #e3e4e0; border-radius: 16px; background: #fffefa; box-shadow: 0 18px 44px #11214817; }
+.job-search__prelude { padding: 36px 20px 44px; background: #edf2ef; }
 .job-search__panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 27px 31px 24px; }
 .job-search__title-wrap { display: flex; align-items: center; gap: 14px; }
 .job-search__title-icon { flex: 0 0 43px; height: 43px; display: grid; place-items: center; border-radius: 10px; background: #fff0e5; color: #c65e19; }
@@ -93,7 +94,7 @@
   .job-search__hero .job-search__container { padding-bottom: 83px; }
   .job-search__hero-grid { padding-top: 13px; }
   .job-search__lead { font-size: 14px; }
-  .job-search__panel { margin-top: -43px; }
+  .job-search__panel { margin-top: 24px; }
   .job-search__panel-heading { padding: 21px 19px; }
   .job-search__panel-heading h2 { font-size: 19px; }
   .job-search__pause-badge { display: none; }

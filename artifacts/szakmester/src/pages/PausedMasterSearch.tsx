@@ -103,7 +103,6 @@ export function PausedMasterSearch() {
       </div>
 
       <div className="master-search__body">
-        <MasterRegistrationPresentation />
         <section className="master-search__panel" aria-labelledby="master-filter-heading">
           <div className="master-search__panel-header">
             <div className="master-search__panel-heading">
@@ -213,6 +212,7 @@ export function PausedMasterSearch() {
             Kategóriák böngészése <ArrowRight size={18} aria-hidden="true" />
           </Link>
         </section>
+        <div className="master-search__guide"><MasterRegistrationPresentation /></div>
       </div>
     </main>
   );

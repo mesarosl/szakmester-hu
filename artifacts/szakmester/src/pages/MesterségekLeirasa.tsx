@@ -5,6 +5,7 @@ import { Search, ChevronRight, BookOpen } from "lucide-react";
 import { useCategoryGroups } from "@/lib/categories-live";
 import { CATEGORY_BASE_PATH, categoryPath } from "@/lib/category-paths";
 import { CategoryGlyph, CategoryGroupGlyph } from "@/components/categories/CategoryGlyph";
+import { ContextualRoutes } from "@/components/categories/ContextualRoutes";
 
 interface CategoryPage {
   id: number;
@@ -102,6 +103,7 @@ export function MesterségekLeirasa() {
         </div>
       </div>
 
+      <div className="max-w-6xl mx-auto px-4 pt-9"><ContextualRoutes /></div>
       <div className="max-w-6xl mx-auto px-4 py-10">
         {categoriesLoading ? (
           <div className="flex items-center justify-center py-24">

@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Link } from "wouter";
-import { Lock, Eye, ChevronRight, UserCheck, Hammer } from "lucide-react";
+import { Lock, Eye, ChevronRight, UserCheck, Hammer, Bell, House, MapPinned } from "lucide-react";
 import { JobPostingPresentation } from "./JobPostingPresentation";
 
 /* ── Vertical instructional timeline steps ─────────────── */
@@ -53,7 +53,7 @@ const STEPS = [
           <div className="flex items-center gap-2 text-white/80 text-[10px]">
             <div className="w-1.5 h-1.5 rounded-full bg-sky-400" />
             A szakemberek értesítést kapnak a munkáról
-            <span className="ml-auto text-[9px] bg-sky-400/20 text-sky-300 px-1.5 py-0.5 rounded-full font-bold">🔔</span>
+            <Bell className="ml-auto h-3.5 w-3.5 text-sky-300" aria-hidden="true" />
           </div>
         </div>
       </div>
@@ -91,21 +91,21 @@ const REGISTRATION_CARDS = [
     color: "#f97316",
     title: "Nyilvánosság",
     desc: "Csak a neved (vagy beceneved) és a választott 1-2 szakmád látható mindenki számára.",
-    items: ["👤 Keresztnév vagy becenév", "🔨 1-2 szakma kategória"],
+    items: ["Keresztnév vagy becenév", "1-2 szakma kategória"],
   },
   {
     icon: <Lock className="w-5 h-5" />,
     color: "#38bdf8",
     title: "Titkos marad",
     desc: "Telefonszámod, email-ed, pontos lakcímed senki sem látja — csak te döntöd el.",
-    items: ["📵 Telefonszám", "📧 Email cím", "🏠 Pontos cím"],
+    items: ["Telefonszám", "Email cím", "Pontos cím"],
   },
   {
     icon: <UserCheck className="w-5 h-5" />,
     color: "#4ade80",
     title: "Mit kapsz",
     desc: "Regisztrálva megjelensz a Mesterkereső-ben ÉS feladhatsz hirdetést a Munkabörze-n.",
-    items: ["🔍 Megjelenés a keresőben", "📋 Munkabörze hozzáférés"],
+    items: ["Megjelenés a keresőben", "Munkabörze hozzáférés"],
   },
 ];
 
@@ -224,12 +224,12 @@ export function HowItWorks({ paused = false }: { paused?: boolean }) {
       <div style={{ background: "linear-gradient(160deg,#0d1b3e 0%,#0f1f4a 100%)" }} className="py-8">
         <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-4">
           {[
-            { icon: "🏠", text: "Van egy elvégzendő feladat a házon?", sub: paused ? "Ismerje meg az elérhető szakmákat" : "Keressen egy jó szakembert!", cta: paused ? "Szakmák" : "Szakembert keresek", href: paused ? "/szakember-kategoria-mester-kategoriak-mestersegek-leirasai" : "/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester", accent: "#f97316" },
-            { icon: "🚗", text: "Nekiütközött a szomszéd kerítésének?", sub: paused ? "Tekintse meg a szakmakategóriákat" : "Keressen azonnal kettőt!", cta: paused ? "Kategóriák" : "Hirdetést feladok", href: paused ? "/szakember-kategoria-mester-kategoriak-mestersegek-leirasai" : "/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok", accent: "#fbbf24" },
+            { icon: House, text: "Van egy elvégzendő feladat a házon?", sub: paused ? "Ismerje meg az elérhető szakmákat" : "Keressen egy jó szakembert!", cta: paused ? "Szakmák" : "Szakembert keresek", href: paused ? "/szakember-kategoria-mester-kategoriak-mestersegek-leirasai" : "/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester", accent: "#f97316" },
+            { icon: MapPinned, text: "Nekiütközött a szomszéd kerítésének?", sub: paused ? "Tekintse meg a szakmakategóriákat" : "Keressen azonnal kettőt!", cta: paused ? "Kategóriák" : "Hirdetést feladok", href: paused ? "/szakember-kategoria-mester-kategoriak-mestersegek-leirasai" : "/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok", accent: "#fbbf24" },
           ].map((item) => (
             <div key={item.text} className="flex items-center gap-4 rounded-2xl p-5 border"
               style={{ background: `${item.accent}12`, borderColor: `${item.accent}30` }}>
-              <span className="text-4xl shrink-0">{item.icon}</span>
+              <item.icon className="h-9 w-9 shrink-0" style={{ color: item.accent }} aria-hidden="true" />
               <div className="flex-1 min-w-0">
                 <p className="text-white font-black text-base leading-snug">{item.text}</p>
                 <p className="font-bold mt-0.5" style={{ color: item.accent }}>{item.sub}</p>
