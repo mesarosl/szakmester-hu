@@ -6,6 +6,7 @@ import { useCategoryGroups } from "@/lib/categories-live";
 import { CATEGORY_BASE_PATH } from "@/lib/category-paths";
 import { MASTER_BASE_PATH } from "@/lib/master-paths";
 import { HU_SETTLEMENTS } from "@/lib/hu-settlements";
+import { MasterRegistrationPresentation } from "@/components/MasterRegistrationPresentation";
 import "./PausedMasterSearch.css";
 
 const counties = [...new Set(HU_SETTLEMENTS.map((s) => s.county))].sort((a, b) => a.localeCompare(b, "hu"));
@@ -102,6 +103,7 @@ export function PausedMasterSearch() {
       </div>
 
       <div className="master-search__body">
+        <MasterRegistrationPresentation />
         <section className="master-search__panel" aria-labelledby="master-filter-heading">
           <div className="master-search__panel-header">
             <div className="master-search__panel-heading">

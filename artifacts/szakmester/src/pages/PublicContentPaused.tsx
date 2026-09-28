@@ -11,6 +11,7 @@ import { InfoStrip } from "@/components/layout/InfoStrip";
 import { Footer } from "@/components/layout/Footer";
 import { BannerSlot, BannerOutsideListings, MiddleBannerFallback } from "@/components/ads/BannerSlot";
 import { isHandheldDevice } from "@/lib/navigation-device";
+import { MasterRegistrationPresentation } from "@/components/MasterRegistrationPresentation";
 
 const navigation = [
   { href: "/", label: "Főoldal" },
@@ -234,5 +235,16 @@ export function RegistrationPaused() {
         </Link>
       </section>
     </main>
+  );
+}
+
+export function MasterRegistrationPaused() {
+  return (
+    <div className="mx-auto w-full max-w-6xl px-5 pt-12 sm:pt-16">
+      <MasterRegistrationPresentation />
+      <div className="mx-auto max-w-3xl">
+        <RegistrationPaused />
+      </div>
+    </div>
   );
 }

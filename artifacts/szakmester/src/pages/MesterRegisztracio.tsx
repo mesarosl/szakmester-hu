@@ -5,6 +5,7 @@ import { User, Building2, Phone, Mail, MapPin, Lock, Check, CreditCard, FileText
 import { useCategoryGroups } from "@/lib/categories-live";
 import { searchSettlements } from "@/lib/hu-settlements";
 import { usePricing } from "@/components/home/PricingOverview";
+import { MasterRegistrationPresentation } from "@/components/MasterRegistrationPresentation";
 import { PlanSelection, RequestReview, type RequestedPlan, type RequestedExtra } from "./MesterPlanSelection";
 
 const COUNTIES = [
@@ -417,7 +418,8 @@ export function MesterRegisztracio({ previewOnly = false }: { previewOnly?: bool
            <p className="mx-auto mt-2 max-w-lg text-sm leading-6 text-[#d3dcea]">Négy rövid lépésben megadhatod a profilodat és az elbírálásra kért csomagot. A beküldés nem jelent automatikus megjelenést.</p>
         </div>
 
-         <HogyMukodik />
+          <MasterRegistrationPresentation />
+          <HogyMukodik />
 
          <nav aria-label="Regisztráció lépései" className="mb-5 grid grid-cols-4 gap-1.5 sm:gap-3">
            {(["Cég", "Profil", "Csomag", "Áttekintés"] as const).map((label, index) => {
