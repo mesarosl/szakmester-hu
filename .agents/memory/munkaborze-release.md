@@ -1,10 +1,12 @@
 ---
 name: Munkabörze feladatok és feloldás
-description: A megrendelői feladatok, a mesterek elsőbbségi elérhetősége és a 24 órás feloldás tulajdonosi szabálya.
+description: A megrendelői feladatok, a helyi mesterek elsőbbsége, az ajánlatok és a kapcsolati adatok védelmének tulajdonosi szabályai.
 ---
 
-A Munkabörze a regisztrált megrendelők által feladott munkák és feladatok helye, nem a mesterek saját hirdetési felülete. A feladat a weboldalon látszik, de a feladó elérhetőségét először a mesterek kapják meg a jelentkezéshez. Ha 24 órán belül egyetlen szakember sem jelentkezik, a Munkabörzében feloldott feladat feladói elérhetősége nyilvánossá válhat. A felület jelenleg szünetel; a szabály rögzítése nem engedély az újraindítására.
+A Munkabörze a regisztrált megrendelők által feladott munkák és feladatok helye, nem a mesterek saját hirdetési felülete. A regisztráció, a feladat közzététele és az ajánlatkérés a megrendelőnek ingyenes; ez nem jelenti az elvégzett munka ingyenességét. A feladatból és a megadott, meglévő szakmakategóriákból a rendszer 60 km-en belüli mestereket keres; az ő adatlapjukon és e-mailben, a feladatra mutató linkkel kell jelezni az új lehetőséget. A mester a feladat leírását és a feladó választott nevét látja, valamint kizárólag a feladó által engedélyezett telefonos vagy e-mailes kapcsolatot kapja meg. A megrendelő használhat álnevet/anonim megjelenést; a nyilvános helyadat település és megye szintű, utca és házszám nélkül. A mesterek elsőbbségi időablakában érkezett ajánlatok közül a feladó választja ki az igényeinek megfelelőt.
 
-**Why:** A tulajdonos kifejezetten korrigálta a mesterek hirdetéseivel való összekeverést és megadta a 24 órás, jelentkezés nélküli feloldási feltételt.
+Ha egy nap elteltével nem érkezik az összes elvárt munkát teljesítő ajánlat, a feladó saját gombbal kérheti a feladat szélesebb körű megjelenítését; ilyenkor is rejtve marad a pontos munkavégzési cím, és csak a feladó által engedélyezett elérhetőség lehet nyilvános. A tulajdonos 24–48 órás mesterelsőbbséget is említett: az automatikus nyitás idejét, illetve hogy 48 óra után egyáltalán automatikus-e, külön tisztázni kell. A felület jelenleg szünetel; a szabály rögzítése nem engedély az újraindítására.
 
-**How to apply:** A feladat láthatóságát külön kell kezelni a feladói elérhetőség kiadásától. A 24 óra elteltét és a nulla szakember-jelentkezést szerveroldalon ellenőrizzük; az aktuális szüneteltetést nem kapcsoljuk ki pusztán a leírás javítása miatt.
+**Why:** A tulajdonos korrigálta a mesterek hirdetéseivel való összekeverést, később pedig pontosította, hogy a feladó számára az ajánlatkérés ingyenes, a helyi mesterek kapnak elsőbbséget, és a szélesebb közzétételhez nem pusztán a jelentkezések száma, hanem az elvárt munkára alkalmas ajánlat hiánya számít.
+
+**How to apply:** Külön kezeld a feladat láthatóságát, a mesterértesítést, az ajánlatot és a feladói elérhetőség kiadását. Ne tegyél közzé címet vagy nem engedélyezett kapcsolati adatot; az időablakot és a feladó döntését szerveroldalon ellenőrizd. A 48 órás feloldás szabályát tisztázni kell, mielőtt megvalósítod. Az aktuális szüneteltetést ne kapcsold ki pusztán a leírás javítása miatt.
