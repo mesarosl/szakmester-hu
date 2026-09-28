@@ -1,0 +1,50 @@
+[
+  {
+    "id": "3b767127-75e9-4470-a20e-3697d053513a",
+    "position": 1,
+    "filepath": "src/pages/slides/Opening.tsx",
+    "title": "Munka feladása – 3 egyszerű lépésben",
+    "description": "A Munkabörze három lépésének áttekintése.",
+    "speakerNotes": ""
+  },
+  {
+    "id": "ddfe9549-4d0b-4770-bab6-11808f78f921",
+    "position": 2,
+    "filepath": "src/pages/slides/PostJob.tsx",
+    "title": "1. Feladod a munkát – ingyen",
+    "description": "Ingyenes feladatfeladás és kapcsolattartási választás.",
+    "speakerNotes": ""
+  },
+  {
+    "id": "00c843d8-158b-4e45-bb6f-fd58e3125d14",
+    "position": 3,
+    "filepath": "src/pages/slides/NotifyMasters.tsx",
+    "title": "2. A helyi mesterek értesülnek róla",
+    "description": "A 60 km-es körzet és a mesterek elsőbbsége.",
+    "speakerNotes": ""
+  },
+  {
+    "id": "0d60352e-4537-43e7-95a1-38e42ebc7845",
+    "position": 4,
+    "filepath": "src/pages/slides/ChooseOffer.tsx",
+    "title": "3. Ajánlatokat kapsz, és te döntesz",
+    "description": "A megrendelő maga választ a megfelelő ajánlatok közül.",
+    "speakerNotes": ""
+  },
+  {
+    "id": "54bfd8b5-482a-4ab1-b53f-c529dd68bcdb",
+    "position": 5,
+    "filepath": "src/pages/slides/NoOffer.tsx",
+    "title": "Mi történik, ha nincs megfelelő ajánlat?",
+    "description": "A 24 órás kézi és 48 órás automatikus szélesebb megjelenés.",
+    "speakerNotes": ""
+  },
+  {
+    "id": "e936cfd4-dfbf-4ed0-9793-9237e7c00ac3",
+    "position": 6,
+    "filepath": "src/pages/slides/Privacy.tsx",
+    "title": "Te döntesz az adataidról",
+    "description": "Helyadatok, név, kapcsolat és a jelenlegi szünetelés.",
+    "speakerNotes": ""
+  }
+]

@@ -22,3 +22,4 @@
 - [Mesterhirdetések csomagjogosultsága](master-ads-entitlement.md) — a hirdetés közzététele tárolt mesterfiók-csomagszinttől függjön, ne hirdetésenkénti kézi igazolástól.
 - [Loopia adminjelszó forgatása](loopia-admin-rotation.md) — korábbi admin PHP-verzió visszatöltése újra érvényessé teheti a régi, nyilvánossá vált jelszót; éles visszaállításnál külön ellenőrzés kell.
 - [Főoldali slider vizuális iránya](home-slider-visual-direction.md) — az öt gyors menüpont mindegyike legyen képes és olvasható; a sötét, függőleges feliratú oszlopok nem feleltek meg.
+- [Slides HTML asset paths](slides-html-asset-paths.md) — slide-artifact HTML-ben a %BASE_URL% kétszeres útvonalat adhat; a relatív favicon-útvonalat a kiszolgált HTML-en ellenőrizd.

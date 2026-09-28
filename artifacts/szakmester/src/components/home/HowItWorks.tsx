@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Link } from "wouter";
 import { Lock, Eye, ChevronRight, UserCheck, Hammer } from "lucide-react";
+import { JobPostingPresentation } from "./JobPostingPresentation";
 
 /* ── Vertical instructional timeline steps ─────────────── */
 const STEPS = [
@@ -260,19 +261,23 @@ export function HowItWorks({ paused = false }: { paused?: boolean }) {
               <Hammer className="w-4 h-4 text-[#f97316]" />
               <span className="text-[#f97316] text-xs font-black uppercase tracking-widest">Hogy működik?</span>
             </div>
-            <h2 className="text-3xl md:text-4xl font-black text-white">
-               3 lépés — megrendelőtől a mesterig
-            </h2>
+             <h2 className="text-3xl md:text-4xl font-black text-white">
+                {paused ? "Hogyan működik a Munkabörze?" : "3 lépés — megrendelőtől a mesterig"}
+             </h2>
             <p className="text-slate-400 mt-2 text-sm max-w-lg mx-auto">
                {paused ? "Így működik a szolgáltatás, amikor a hirdetések újra elérhetők" : "Egyszerű, anonim, gyors — a személyes adatok mindig biztonságban"}
             </p>
           </div>
 
-          <div className="flex flex-col gap-10 md:gap-16 max-w-5xl mx-auto">
-            {STEPS.map((step, i) => (
-               <TimelineStep key={step.number} step={step} index={i} visible={visible} paused={paused} />
-            ))}
-          </div>
+           {paused ? (
+             <JobPostingPresentation />
+           ) : (
+             <div className="flex flex-col gap-10 md:gap-16 max-w-5xl mx-auto">
+               {STEPS.map((step, i) => (
+                 <TimelineStep key={step.number} step={step} index={i} visible={visible} paused={paused} />
+               ))}
+             </div>
+           )}
         </div>
       </section>
 

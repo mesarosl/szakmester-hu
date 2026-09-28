@@ -1,0 +1,28 @@
+kind = "slides"
+previewPath = "/szakmester-munkaborze-bemutato/"
+title = "Szakmester.hu – Hogyan működik a Munkabörze?"
+description = "Közérthető, hatdiás 1–2–3 lépéses bemutató a megrendelői feladatfeladásról, a 60 km-en belüli mesterek értesítéséről, az ajánlatokról és a 24/48 órás szabályról."
+version = "1.0.0"
+id = "artifacts/szakmester-munkaborze-bemutato"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/szakmester-munkaborze-bemutato/" ]
+localPort = 22297
+
+[services.development]
+run = "pnpm --filter @workspace/szakmester-munkaborze-bemutato run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/szakmester-munkaborze-bemutato", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/szakmester-munkaborze-bemutato/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22297"
+BASE_PATH = "/szakmester-munkaborze-bemutato/"
