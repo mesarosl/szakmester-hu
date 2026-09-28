@@ -23,6 +23,27 @@ function articleYouTubeId(string $url): ?string {
     return is_string($id) && preg_match('/^[a-zA-Z0-9_-]{11}$/D', $id) ? $id : null;
 }
 
+function articleSafeLinkUrl(string $url): ?string {
+    $url = trim($url);
+    if ($url === '' || strlen($url) > 500 || preg_match('/[\x00-\x20\x7f]/', $url)) return null;
+    if ($url[0] === '/') {
+        return str_starts_with($url, '//') || str_contains($url, '..') ? null : $url;
+    }
+    $parts = parse_url($url);
+    return is_array($parts) && strtolower((string)($parts['scheme'] ?? '')) === 'https'
+        && !empty($parts['host']) && !isset($parts['user']) && !isset($parts['pass'])
+        && !isset($parts['port']) ? $url : null;
+}
+
+function articleSafeImageUrl(string $url): ?string {
+    $url = trim($url);
+    if (strlen($url) > 1000 || !filter_var($url, FILTER_VALIDATE_URL)) return null;
+    $parts = parse_url($url);
+    return is_array($parts) && strtolower((string)($parts['scheme'] ?? '')) === 'https'
+        && !empty($parts['host']) && !isset($parts['user']) && !isset($parts['pass'])
+        && !isset($parts['port']) ? $url : null;
+}
+
 function saveArticleWebp(array $upload, string $newName): string {
     $error = (int)($upload['error'] ?? UPLOAD_ERR_NO_FILE);
     if ($error !== UPLOAD_ERR_OK) {

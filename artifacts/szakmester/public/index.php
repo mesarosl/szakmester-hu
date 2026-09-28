@@ -368,6 +368,11 @@ $html = str_replace('</body>', '<script defer src="/js/master-subcategory-live-v
 $html = str_replace('</body>', '<link rel="stylesheet" href="/css/job-search-live-v1.css"><script defer src="/js/job-search-live-v1.js"></script></body>', $html);
 $html = str_replace('</body>', '<link rel="stylesheet" href="/css/worker-search-live-v1.css"><script defer src="/js/worker-search-live-v1.js"></script></body>', $html);
 $html = str_replace('</body>', '<script defer src="/js/home-hero-zoom.js"></script></body>', $html);
+$html = str_replace('</head>', '<link rel="stylesheet" href="/css/banner-studio.css?v=1"></head>', $html);
+$html = str_replace('</body>', '<script defer src="/js/banner-studio-text.js?v=1"></script><script defer src="/js/banner-studio-live.js?v=1"></script></body>', $html);
+if ($uri === '/tippek-trukkok' || str_starts_with($uri, '/tippek-trukkok/')) {
+  $html = str_replace('</head>', '<link rel="stylesheet" href="/css/article-designs.css?v=1"></head>', $html);
+}
 
 header('Content-Type: text/html; charset=UTF-8');
 header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0, s-maxage=0');

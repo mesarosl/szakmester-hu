@@ -59,11 +59,15 @@ export function HomePromotions() {
             const href = safeBannerHref(promotion.linkUrl);
             if (!media) return null;
             return (
-              <article key={promotion.id} className="min-w-0" aria-label={promotion.title}>
+              <article key={promotion.id} className="min-w-0" aria-label={promotion.title} itemScope itemType="https://schema.org/Advertisement">
+                <meta itemProp="name" content={promotion.metaTitle || promotion.title} />
+                <meta itemProp="headline" content={promotion.metaTitle || promotion.title} />
+                {promotion.metaDescription && <meta itemProp="description" content={promotion.metaDescription} />}
+                {promotion.metaKeywords && <meta itemProp="keywords" content={promotion.metaKeywords} />}
                 <div className="aspect-video w-full">
                   {promotion.mediaType === "video"
                     ? <video src={media} controls playsInline preload="metadata" className="h-full w-full object-contain" aria-label={promotion.title} />
-                    : <img src={media} alt={promotion.altText || promotion.title} loading="lazy" className="h-full w-full object-cover" />}
+                    : <img src={media} alt={promotion.altText || promotion.title} loading="lazy" itemProp="image" className="h-full w-full object-cover" />}
                 </div>
                 <div className="py-5">
                   <h3 className="text-2xl font-black text-[#0f1f4a]">{promotion.title}</h3>

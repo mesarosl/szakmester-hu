@@ -1,0 +1,602 @@
+/*
+ * Szakmester banner studio
+ * Shared by the public placements and the Bootstrap-based admin preview.
+ * The five treatments use one content contract; a missing media element is valid.
+ */
+
+.managed-banner-slot,
+.banner-studio-options,
+.banner-studio-preview,
+.banner-studio-slot-guide {
+  --sb-navy: #0f1f4a;
+  --sb-orange: #f97316;
+  --sb-rust: #a84208;
+  --sb-paper: #f5f1e9;
+  --sb-cream: #fff9ef;
+  --sb-line: #d5cbbd;
+  --sb-ink: #14223c;
+  --sb-muted: #46546d;
+}
+
+.managed-banner-slot,
+.managed-banner-slot *,
+.banner-studio-options *,
+.banner-studio-preview *,
+.banner-studio-slot-guide * {
+  box-sizing: border-box;
+}
+
+/* Numbered positions are deliberately separated from surrounding editorial content. */
+.managed-banner-slot {
+  display: flow-root;
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  margin-block: clamp(2.75rem, 6vw, 6.5rem);
+  padding: 1.55rem 0 0;
+  border-top: 1px solid var(--sb-line);
+  isolation: isolate;
+}
+
+.managed-banner-slot[data-slot-number]::before {
+  content: "HIRDETÉSI HELY  /  " attr(data-slot-number);
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--sb-muted);
+  font: 700 0.67rem/1.1 "Arial Narrow", "Trebuchet MS", sans-serif;
+  letter-spacing: 0.17em;
+  transform: translateY(-50%);
+  padding-right: 0.8rem;
+  background: var(--sb-paper);
+}
+
+.managed-banner-slot[data-slot-number="1"] { margin-top: clamp(1rem, 2vw, 2rem); }
+.managed-banner-slot[data-slot-number="2"] { margin-block: clamp(4rem, 8vw, 8rem); }
+.managed-banner-slot[data-slot-number="3"] { margin-bottom: clamp(4rem, 8vw, 8rem); }
+
+.managed-banner {
+  /* Desktop inventory: 970×90 / 970×250 / 300×250 / 320×100 / 336×280.
+     These are minimum canvases, never fixed heights: real copy may expand them. */
+  --sb-width: 970px;
+  --sb-height: 120px;
+  position: relative;
+  display: grid;
+  width: min(100%, var(--sb-width));
+  min-height: var(--sb-height);
+  margin-inline: auto;
+  color: var(--sb-ink);
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  line-height: 1.5;
+  text-align: left;
+  overflow-wrap: anywhere;
+  background: var(--sb-paper);
+  isolation: isolate;
+}
+
+.managed-banner--leaderboard { --sb-width: 970px; --sb-height: 120px; }
+.managed-banner--billboard { --sb-width: 970px; --sb-height: 250px; }
+.managed-banner--sidebar { --sb-width: 300px; --sb-height: 250px; }
+.managed-banner--mobile { --sb-width: 320px; --sb-height: 100px; }
+.managed-banner--interstitial { --sb-width: 336px; --sb-height: 280px; }
+
+.managed-banner__media,
+.managed-banner__copy { min-width: 0; }
+.managed-banner__media { position: relative; }
+.managed-banner__media img,
+.managed-banner__media iframe {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  min-height: 100%;
+  border: 0;
+}
+.managed-banner__media img { object-fit: cover; }
+.managed-banner__media iframe { position: relative; z-index: 0; background: var(--sb-navy); }
+.managed-banner__copy { position: relative; z-index: 3; align-self: center; }
+.managed-banner__eyebrow {
+  display: block;
+  margin-bottom: 0.85em;
+  color: var(--sb-rust);
+  font-size: 0.67rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+.managed-banner__title {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.5rem, 2.7vw, 2.65rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.13;
+  text-wrap: balance;
+}
+.managed-banner__body,
+.managed-banner__extra {
+  max-width: 52ch;
+  margin: 0.85rem 0 0;
+  font-size: 0.94rem;
+  line-height: 1.58;
+}
+.managed-banner__body p { margin: .25rem 0; }
+.managed-banner__body h3 { margin: .7rem 0 .3rem; font-size: 1.08em; }
+.managed-banner__body ul,
+.managed-banner__body ol { margin: .35rem 0; padding-left: 1.3rem; }
+.managed-banner__body a { color: inherit; font-weight: 700; text-decoration: underline; }
+.managed-banner__extra { color: var(--sb-muted); font-size: 0.82rem; }
+.managed-banner__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  max-width: 100%;
+  margin-top: 1.35rem;
+  padding: 0.65rem 1.1rem;
+  border: 2px solid transparent;
+  background: var(--sb-orange);
+  color: #17213b;
+  font-size: 0.85rem;
+  font-weight: 800;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+.managed-banner__cta:hover { background: #ffd29f; color: #17213b; text-decoration: none; }
+.managed-banner__cta:focus-visible,
+.banner-studio-option:focus-within,
+.banner-studio-slot-guide__item a:focus-visible {
+  outline: 3px solid var(--sb-orange);
+  outline-offset: 3px;
+}
+
+/* Alignment controls the actual position of the copy inside its allotted field. */
+.managed-banner[data-align="left"] .managed-banner__copy { justify-self: start; text-align: left; }
+.managed-banner[data-align="center"] .managed-banner__copy { justify-self: center; text-align: center; }
+.managed-banner[data-align="right"] .managed-banner__copy { justify-self: end; text-align: right; }
+.managed-banner[data-align="center"] .managed-banner__body,
+.managed-banner[data-align="center"] .managed-banner__extra { margin-inline: auto; }
+.managed-banner[data-align="right"] .managed-banner__body,
+.managed-banner[data-align="right"] .managed-banner__extra { margin-left: auto; }
+.managed-banner[data-extra-align="left"] .managed-banner__extra { margin-left: 0; margin-right: auto; text-align: left; }
+.managed-banner[data-extra-align="center"] .managed-banner__extra { margin-left: auto; margin-right: auto; text-align: center; }
+.managed-banner[data-extra-align="right"] .managed-banner__extra { margin-left: auto; margin-right: 0; text-align: right; }
+
+/* 01 / Editorial: a photo column, offset paper headline, and a visible orange rule. */
+.managed-banner--editorial {
+  grid-template-columns: minmax(0, 42%) minmax(0, 58%);
+  align-items: stretch;
+  background: #e9e1d5;
+}
+.managed-banner--editorial .managed-banner__media {
+  grid-column: 1;
+  grid-row: 1;
+  min-height: 100%;
+  background: #c5b9a8;
+}
+.managed-banner--editorial .managed-banner__copy {
+  grid-column: 2;
+  grid-row: 1;
+  width: calc(100% + clamp(0px, 3vw, 38px));
+  max-width: calc(100% + 38px);
+  margin-left: calc(-1 * clamp(0px, 3vw, 38px));
+  padding: clamp(1.5rem, 4vw, 3.2rem);
+  border-top: 5px solid var(--sb-orange);
+  background: var(--sb-cream);
+  box-shadow: -10px 16px 0 rgb(15 31 74 / 9%);
+}
+.managed-banner--editorial:not(:has(.managed-banner__media)) {
+  grid-template-columns: minmax(0, 1fr);
+  background: linear-gradient(90deg, var(--sb-orange) 0 1.1%, #e9e1d5 1.1% 100%);
+}
+.managed-banner--editorial:not(:has(.managed-banner__media)) .managed-banner__copy {
+  grid-column: 1;
+  width: min(92%, 720px);
+  margin: clamp(1rem, 3vw, 2rem) auto;
+}
+
+/* 02 / Cinematic: photograph fills the canvas, copy sits in a protected foreground. */
+.managed-banner--cinematic {
+  display: flex;
+  align-items: end;
+  min-height: max(var(--sb-height), 290px);
+  background: #172945;
+  color: #fff7e9;
+}
+.managed-banner--cinematic .managed-banner__media {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+}
+.managed-banner--cinematic .managed-banner__media::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgb(8 19 41 / 94%) 0%, rgb(8 19 41 / 79%) 42%, rgb(8 19 41 / 47%) 100%);
+}
+.managed-banner--cinematic[data-align="center"] .managed-banner__media::after {
+  background: linear-gradient(0deg, rgb(8 19 41 / 91%), rgb(8 19 41 / 55%) 70%, rgb(8 19 41 / 32%));
+}
+.managed-banner--cinematic[data-align="right"] .managed-banner__media::after {
+  background: linear-gradient(270deg, rgb(8 19 41 / 95%), rgb(8 19 41 / 76%) 51%, rgb(8 19 41 / 47%));
+}
+.managed-banner--cinematic .managed-banner__copy {
+  width: min(100%, 720px);
+  margin: auto 0;
+  padding: clamp(1.6rem, 4vw, 3.25rem);
+}
+.managed-banner--cinematic[data-align="center"] .managed-banner__copy { margin-inline: auto; }
+.managed-banner--cinematic[data-align="right"] .managed-banner__copy { margin-left: auto; }
+.managed-banner--cinematic .managed-banner__eyebrow { color: #ffc592; }
+.managed-banner--cinematic .managed-banner__extra { color: #e9dfd2; }
+.managed-banner--cinematic .managed-banner__title { font-size: clamp(1.65rem, 3.5vw, 3.4rem); }
+.managed-banner--cinematic .managed-banner__cta { background: #ffac64; }
+
+/* 03 / Print: framed cream sheet with an inset image as a quiet side illustration. */
+.managed-banner--print {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 35%);
+  gap: clamp(1rem, 3vw, 2.3rem);
+  align-items: center;
+  padding: clamp(1.2rem, 2.8vw, 2rem);
+  border: 1px solid #988e80;
+  outline: 5px solid #f0e8dc;
+  outline-offset: -12px;
+  background: #f8f3e8;
+}
+.managed-banner--print::before {
+  content: "";
+  position: absolute;
+  inset: 19px;
+  border: 1px solid #c5b9aa;
+  pointer-events: none;
+}
+.managed-banner--print .managed-banner__copy {
+  grid-column: 1;
+  grid-row: 1;
+  width: 100%;
+  padding: clamp(0.6rem, 2vw, 1.5rem);
+}
+.managed-banner--print .managed-banner__media {
+  grid-column: 2;
+  grid-row: 1;
+  height: min(100%, 260px);
+  min-height: 120px;
+  padding: 4px;
+  border: 1px solid #a49a8b;
+  background: #e1d7ca;
+}
+.managed-banner--print .managed-banner__media img { filter: saturate(0.75); }
+.managed-banner--print .managed-banner__eyebrow { color: #805022; }
+.managed-banner--print .managed-banner__title { font-style: italic; }
+.managed-banner--print .managed-banner__cta {
+  border-color: var(--sb-navy);
+  background: transparent;
+  color: var(--sb-navy);
+}
+.managed-banner--print .managed-banner__cta:hover { background: var(--sb-navy); color: #fff7e9; }
+.managed-banner--print:not(:has(.managed-banner__media)) { grid-template-columns: 1fr; }
+.managed-banner--print:not(:has(.managed-banner__media)) .managed-banner__copy { max-width: 760px; margin-inline: auto; }
+
+/* 04 / Workshop: technical plan panel, numbered rail and contained media window. */
+.managed-banner--workshop {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 38%);
+  align-items: stretch;
+  padding-left: clamp(0.5rem, 1.2vw, 1rem);
+  border-left: 6px solid var(--sb-orange);
+  background-color: #0f1f4a;
+  background-image: linear-gradient(rgb(234 242 255 / 5%) 1px, transparent 1px), linear-gradient(90deg, rgb(234 242 255 / 5%) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: #f8f2e9;
+}
+.managed-banner--workshop::before {
+  content: "SZAKMESTER / 01";
+  position: absolute;
+  top: 1rem;
+  left: clamp(1.25rem, 3vw, 2.5rem);
+  color: #a7bad8;
+  font: 700 0.6rem/1.4 ui-monospace, "Courier New", monospace;
+  letter-spacing: 0.18em;
+  pointer-events: none;
+}
+.managed-banner--workshop .managed-banner__copy {
+  grid-column: 1;
+  grid-row: 1;
+  width: 100%;
+  padding: clamp(2.9rem, 5vw, 4rem) clamp(1.2rem, 3vw, 2.5rem) clamp(1.4rem, 3vw, 2.5rem);
+}
+.managed-banner--workshop .managed-banner__media {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: stretch;
+  min-height: 170px;
+  margin: clamp(0.75rem, 1.7vw, 1.3rem);
+  border: 1px solid #7586a3;
+  background: #253657;
+}
+.managed-banner--workshop .managed-banner__title {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.04;
+}
+.managed-banner--workshop .managed-banner__eyebrow {
+  color: #ffb77c;
+  font-family: ui-monospace, "Courier New", monospace;
+}
+.managed-banner--workshop .managed-banner__extra { color: #bdcbe1; }
+.managed-banner--workshop .managed-banner__cta { background: #ffad67; }
+.managed-banner--workshop:not(:has(.managed-banner__media)) { grid-template-columns: 1fr; }
+
+/* 05 / Minimal: oversized typography leads; media becomes a thin secondary strip. */
+.managed-banner--minimal {
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  min-height: max(var(--sb-height), 220px);
+  padding: clamp(1.4rem, 3.6vw, 3.5rem);
+  border-top: 2px solid var(--sb-navy);
+  border-bottom: 1px solid var(--sb-line);
+  background: #ecece5;
+}
+.managed-banner--minimal .managed-banner__copy {
+  grid-row: 1;
+  width: min(100%, 850px);
+  padding-block: 0.65rem 1rem;
+}
+.managed-banner--minimal .managed-banner__title {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-size: clamp(1.9rem, 4.7vw, 4.8rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.065em;
+}
+.managed-banner--minimal .managed-banner__media {
+  grid-row: 2;
+  height: clamp(56px, 8vw, 105px);
+  margin-top: clamp(0.9rem, 2vw, 1.6rem);
+}
+.managed-banner--minimal .managed-banner__media img { object-position: center 42%; }
+.managed-banner--minimal .managed-banner__cta {
+  min-height: 2rem;
+  margin-top: 0.9rem;
+  padding: 0 0 0.2rem;
+  border: 0;
+  border-bottom: 2px solid var(--sb-orange);
+  background: none;
+  color: var(--sb-navy);
+}
+.managed-banner--minimal .managed-banner__cta:hover { background: none; color: var(--sb-rust); }
+
+/* Compact inventories retain their treatment, but reduce the design's scale. */
+.managed-banner--leaderboard .managed-banner__title { font-size: clamp(1.25rem, 2.2vw, 2rem); }
+.managed-banner--leaderboard .managed-banner__body { font-size: 0.85rem; }
+.managed-banner--leaderboard .managed-banner__copy { padding-top: 1.1rem; padding-bottom: 1.1rem; }
+.managed-banner--leaderboard.managed-banner--minimal .managed-banner__title { font-size: clamp(1.55rem, 3vw, 2.8rem); }
+.managed-banner--leaderboard.managed-banner--minimal { min-height: 145px; }
+.managed-banner--leaderboard.managed-banner--cinematic { min-height: 160px; }
+.managed-banner--sidebar,
+.managed-banner--mobile,
+.managed-banner--interstitial { font-size: 0.88rem; }
+.managed-banner--sidebar .managed-banner__title,
+.managed-banner--mobile .managed-banner__title,
+.managed-banner--interstitial .managed-banner__title { font-size: clamp(1.25rem, 5vw, 1.85rem); }
+.managed-banner--sidebar .managed-banner__body,
+.managed-banner--mobile .managed-banner__body,
+.managed-banner--interstitial .managed-banner__body { font-size: 0.82rem; }
+.managed-banner--sidebar .managed-banner__cta,
+.managed-banner--mobile .managed-banner__cta,
+.managed-banner--interstitial .managed-banner__cta { margin-top: 0.85rem; }
+.managed-banner--sidebar.managed-banner--editorial,
+.managed-banner--mobile.managed-banner--editorial,
+.managed-banner--interstitial.managed-banner--editorial { grid-template-columns: 1fr; }
+.managed-banner--sidebar.managed-banner--editorial .managed-banner__media,
+.managed-banner--mobile.managed-banner--editorial .managed-banner__media,
+.managed-banner--interstitial.managed-banner--editorial .managed-banner__media {
+  grid-column: 1;
+  grid-row: 1;
+  height: 115px;
+}
+.managed-banner--sidebar.managed-banner--editorial .managed-banner__copy,
+.managed-banner--mobile.managed-banner--editorial .managed-banner__copy,
+.managed-banner--interstitial.managed-banner--editorial .managed-banner__copy {
+  grid-column: 1;
+  grid-row: 2;
+  width: calc(100% - 20px);
+  max-width: none;
+  margin: -17px auto 12px;
+  padding: 1rem;
+}
+.managed-banner--sidebar.managed-banner--print,
+.managed-banner--mobile.managed-banner--print,
+.managed-banner--interstitial.managed-banner--print { grid-template-columns: 1fr; }
+.managed-banner--sidebar.managed-banner--print .managed-banner__media,
+.managed-banner--mobile.managed-banner--print .managed-banner__media,
+.managed-banner--interstitial.managed-banner--print .managed-banner__media {
+  grid-column: 1;
+  grid-row: 1;
+  height: 100px;
+  min-height: 0;
+}
+.managed-banner--sidebar.managed-banner--print .managed-banner__copy,
+.managed-banner--mobile.managed-banner--print .managed-banner__copy,
+.managed-banner--interstitial.managed-banner--print .managed-banner__copy { grid-column: 1; grid-row: 2; }
+.managed-banner--sidebar.managed-banner--workshop,
+.managed-banner--mobile.managed-banner--workshop,
+.managed-banner--interstitial.managed-banner--workshop { grid-template-columns: 1fr; }
+.managed-banner--sidebar.managed-banner--workshop .managed-banner__copy,
+.managed-banner--mobile.managed-banner--workshop .managed-banner__copy,
+.managed-banner--interstitial.managed-banner--workshop .managed-banner__copy { grid-column: 1; grid-row: 1; }
+.managed-banner--sidebar.managed-banner--workshop .managed-banner__media,
+.managed-banner--mobile.managed-banner--workshop .managed-banner__media,
+.managed-banner--interstitial.managed-banner--workshop .managed-banner__media {
+  grid-column: 1;
+  grid-row: 2;
+  min-height: 0;
+  height: 100px;
+}
+.managed-banner--sidebar.managed-banner--minimal .managed-banner__title,
+.managed-banner--mobile.managed-banner--minimal .managed-banner__title,
+.managed-banner--interstitial.managed-banner--minimal .managed-banner__title { font-size: clamp(1.6rem, 6vw, 2.5rem); }
+.managed-banner--sidebar.managed-banner--cinematic,
+.managed-banner--mobile.managed-banner--cinematic,
+.managed-banner--interstitial.managed-banner--cinematic { min-height: max(var(--sb-height), 250px); }
+
+/* Admin: radio labels become a considered specimen wall rather than generic cards. */
+.banner-studio-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 1.2rem;
+  margin-block: 1.5rem 2rem;
+}
+.banner-studio-option {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-width: 0;
+  padding: 0.9rem;
+  border: 1px solid #cfc6b9;
+  background: #f8f5ee;
+  color: var(--sb-navy);
+  cursor: pointer;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+.banner-studio-option:hover,
+.banner-studio-option:has(input:checked) {
+  border-color: var(--sb-rust);
+  background: #fff7e9;
+}
+.banner-studio-option:has(input:checked) { box-shadow: inset 0 0 0 2px var(--sb-rust); }
+.banner-studio-option input[type="radio"] { accent-color: var(--sb-rust); flex: none; }
+.banner-studio-option .managed-banner {
+  width: 100%;
+  min-height: 210px;
+  max-height: none;
+  pointer-events: none;
+}
+.banner-studio-option .managed-banner__title { font-size: clamp(1.2rem, 1.8vw, 1.65rem); }
+.banner-studio-option .managed-banner__copy { padding: 1rem; }
+.banner-studio-option .managed-banner__body { font-size: 0.77rem; }
+.banner-studio-option .managed-banner__extra { font-size: 0.72rem; }
+.banner-studio-option .managed-banner__cta { min-height: 2rem; font-size: 0.72rem; }
+.banner-studio-option .managed-banner--editorial,
+.banner-studio-option .managed-banner--print,
+.banner-studio-option .managed-banner--workshop { grid-template-columns: 1fr; }
+.banner-studio-option .managed-banner--editorial .managed-banner__media,
+.banner-studio-option .managed-banner--print .managed-banner__media,
+.banner-studio-option .managed-banner--workshop .managed-banner__media {
+  grid-column: 1;
+  grid-row: 1;
+  height: 85px;
+  min-height: 0;
+  margin: 0;
+}
+.banner-studio-option .managed-banner--editorial .managed-banner__copy,
+.banner-studio-option .managed-banner--print .managed-banner__copy,
+.banner-studio-option .managed-banner--workshop .managed-banner__copy {
+  grid-column: 1;
+  grid-row: 2;
+  width: 100%;
+  margin: 0;
+}
+.banner-studio-option .managed-banner--cinematic .managed-banner__media { height: 100%; }
+.banner-studio-option .managed-banner--cinematic .managed-banner__copy { margin-block: auto; }
+
+.banner-studio-preview {
+  min-width: 0;
+  margin-block: 1.75rem;
+  padding: clamp(1.1rem, 3vw, 2rem);
+  border: 1px solid #d4cabc;
+  background: #eeeae2;
+}
+.banner-studio-preview .managed-banner-slot {
+  margin: 1.5rem auto 0;
+  background: transparent;
+}
+.banner-studio-preview .managed-banner-slot[data-slot-number]::before { background: #eeeae2; }
+.banner-studio-preview > .managed-banner { margin-inline: auto; }
+
+.banner-studio-slot-guide {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr));
+  gap: 0.75rem;
+  margin-block: 1.5rem;
+}
+.banner-studio-slot-guide__item {
+  position: relative;
+  min-width: 0;
+  padding: 1.25rem 1.2rem 1.1rem;
+  border-top: 3px solid var(--sb-orange);
+  background: #f3eee5;
+  color: var(--sb-navy);
+  overflow-wrap: anywhere;
+}
+.banner-studio-slot-guide__item strong { color: var(--sb-rust); }
+.banner-studio-slot-guide__item small { display: block; margin-top: 0.45rem; color: var(--sb-muted); line-height: 1.45; }
+
+@media (max-width: 767px) {
+  .managed-banner-slot {
+    margin-block: 2.75rem;
+    padding-top: 1.35rem;
+  }
+  .managed-banner {
+    --sb-height: 120px;
+    width: 100%;
+    max-width: 100%;
+  }
+  .managed-banner--billboard { --sb-height: 240px; }
+  .managed-banner--sidebar { --sb-height: 250px; }
+  .managed-banner--mobile { --sb-height: 100px; }
+  .managed-banner--interstitial { --sb-height: 280px; }
+  .managed-banner__title { font-size: clamp(1.4rem, 5.6vw, 2.1rem); }
+  .managed-banner__body { font-size: 0.86rem; }
+  .managed-banner--editorial,
+  .managed-banner--print,
+  .managed-banner--workshop { grid-template-columns: minmax(0, 1fr); }
+  .managed-banner--editorial .managed-banner__media,
+  .managed-banner--print .managed-banner__media,
+  .managed-banner--workshop .managed-banner__media {
+    grid-column: 1;
+    grid-row: 1;
+    height: clamp(105px, 32vw, 200px);
+    min-height: 0;
+  }
+  .managed-banner--editorial .managed-banner__copy,
+  .managed-banner--print .managed-banner__copy,
+  .managed-banner--workshop .managed-banner__copy {
+    grid-column: 1;
+    grid-row: 2;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 1.35rem;
+  }
+  .managed-banner--editorial .managed-banner__copy { width: calc(100% - 1.5rem); margin: -1.5rem auto 0.75rem; }
+  .managed-banner--print { gap: 0; padding: 1rem; }
+  .managed-banner--print .managed-banner__media { margin: 0.55rem 0.55rem 0; width: calc(100% - 1.1rem); }
+  .managed-banner--workshop .managed-banner__copy { padding-top: 3rem; }
+  .managed-banner--workshop .managed-banner__media { margin: 0.75rem; width: calc(100% - 1.5rem); }
+  .managed-banner--workshop::before { top: 1rem; left: 1.3rem; }
+  .managed-banner--cinematic .managed-banner__copy { padding: 1.5rem; }
+  .managed-banner--cinematic .managed-banner__media::after,
+  .managed-banner--cinematic[data-align="right"] .managed-banner__media::after {
+    background: linear-gradient(0deg, rgb(8 19 41 / 95%), rgb(8 19 41 / 65%) 70%, rgb(8 19 41 / 42%));
+  }
+  .managed-banner--minimal .managed-banner__title { font-size: clamp(1.8rem, 8vw, 3.2rem); }
+  .managed-banner--minimal { padding: 1.5rem; }
+  .banner-studio-option .managed-banner--workshop .managed-banner__copy { padding-top: 1.35rem; }
+}
+
+@media (max-width: 380px) {
+  .managed-banner__copy { padding-inline: 1rem; }
+  .managed-banner--minimal .managed-banner__title { font-size: 1.8rem; }
+  .managed-banner__cta { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .managed-banner__cta,
+  .banner-studio-option { transition: none; }
+}
