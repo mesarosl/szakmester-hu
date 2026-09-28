@@ -5,6 +5,7 @@ import { useSeo } from "@/hooks/useSeo";
 import { useCategoryGroups, resolveCategoryLabel } from "@/lib/categories-live";
 import { CATEGORY_BASE_PATH } from "@/lib/category-paths";
 import { HU_SETTLEMENTS } from "@/lib/hu-settlements";
+import { WorkerSeekerPresentation } from "@/components/WorkerSeekerPresentation";
 import "./PausedWorkerSearch.css";
 
 const counties = [...new Set(HU_SETTLEMENTS.map((settlement) => settlement.county))]
@@ -304,6 +305,7 @@ export function PausedWorkerSearch() {
       </header>
 
       <div className="worker-search__container worker-search__body">
+        <WorkerSeekerPresentation />
         <section className="worker-search__panel" aria-labelledby="worker-filters-title">
           <div className="worker-search__panel-heading">
             <div className="worker-search__title-wrap">

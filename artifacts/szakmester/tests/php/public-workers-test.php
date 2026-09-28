@@ -72,6 +72,24 @@ check(is_array($longPublicProjection), 'Public profiles within the expanded form
 check(mb_strlen($longPublicProjection['displayName'], 'UTF-8') === 95, 'Public display names retain the accepted 100-character form limit.');
 check(mb_strlen($longPublicProjection['bio'], 'UTF-8') === 1200, 'Public bios retain the accepted 1500-character form limit.');
 
+foreach ([
+    'private@example.test',
+    '+36 30 123 4567',
+    'https://example.test/profile',
+    'example.test',
+    'Budapest Fő utca 12',
+    '12 Main Street',
+    '12 Main St.',
+    'Main St. 12',
+] as $unsafeAlias) {
+    $legacyUnsafeAlias = $worker;
+    $legacyUnsafeAlias['displayName'] = $unsafeAlias;
+    check(
+        projectPublicWorker($legacyUnsafeAlias, $countries) === null,
+        "Legacy approved aliases containing contact/address data are hidden: {$unsafeAlias}."
+    );
+}
+
 $filtered = filterPublicWorkers([$worker, $legacy, $notApproved], [
     'category' => 'ablakos',
     'subcategory' => 'ablak-csere',
@@ -101,5 +119,100 @@ $orFiltered = filterPublicWorkers([$worker], ['workTypes' => ['full', 'side']], 
 check($orFiltered['total'] === 1, 'Multiple work-type filters use OR semantics.');
 $limited = filterPublicWorkers(array_fill(0, 55, $worker), ['limit' => 200], $countries);
 check($limited['total'] === 55 && count($limited['items']) === 50, 'The public result set is capped at 50 profiles.');
+
+$localizedWorker = $worker;
+$localizedWorker['publicProfileVersion'] = 3;
+$localizedWorker['displayName'] = 'Ilona';
+$localizedWorker['visibilityMode'] = 'named';
+$localizedWorker['age'] = 26;
+$localizedWorker['originCountry'] = 'HU';
+$localizedWorker['careerChange'] = true;
+$localizedWorker['iconId'] = 'worker-07';
+$localizedWorker['bio'] = str_repeat('Magyar bemutatkozó és szakmai tapasztalati leírás. ', 6);
+$localizedWorker['workCountries'] = ['HU', 'AT', 'DE'];
+$localizedWorker['approvedMarkets'] = ['HU', 'AT', 'DE'];
+$localizedWorker['approvedLocalizedBios'] = [
+    'AT' => str_repeat('Deutsche Beschreibung und Berufserfahrung. ', 6),
+    'DE' => str_repeat('Deutsche Beschreibung und Berufserfahrung. ', 6),
+];
+$localizedWorker['localizedBios'] = [
+    'AT' => $localizedWorker['approvedLocalizedBios']['AT'],
+    'DE' => $localizedWorker['approvedLocalizedBios']['DE'],
+];
+$localizedWorker['experienceCategorySlugs'] = ['villanyszerelo'];
+$localizedWorker['name'] = 'PRIVATE LEGAL NAME';
+$localizedWorker['lastName'] = 'PRIVATE SURNAME';
+$hungarianProfile = projectPublicWorker($localizedWorker, $countries, 'HU');
+check(is_array($hungarianProfile), 'An approved version-3 Hungarian worker projects.');
+check($hungarianProfile['age'] === 26 && $hungarianProfile['originCountry'] === 'HU', 'Public age and server-stamped origin are available.');
+check($hungarianProfile['experienceCategorySlugs'] === ['villanyszerelo'], 'Previously worked categories are projected separately.');
+check($hungarianProfile['iconId'] === 'worker-07'
+    && !array_key_exists('photoId', $hungarianProfile)
+    && !array_key_exists('avatarUrl', $hungarianProfile), 'Icon profiles expose the allowlisted icon rather than a photo reference or URL.');
+foreach (['name', 'lastName', 'email', 'phone', 'city', 'photoId', 'localizedBios', 'approvedLocalizedBios', 'approvedMarkets', 'workerAccountId', 'sourceAccountId'] as $privateField) {
+    check(!array_key_exists($privateField, $hungarianProfile), "Version-3 private field {$privateField} is not exposed.");
+}
+$austrianProfile = projectPublicWorker($localizedWorker, $countries, 'AT');
+check(is_array($austrianProfile) && $austrianProfile['bio'] === trim($localizedWorker['approvedLocalizedBios']['AT']), 'Austria receives only its approved localized copy.');
+check($austrianProfile['county'] === '' && $austrianProfile['workCounties'] === [], 'The Austrian projection does not show Hungarian county details.');
+check(projectPublicWorker($localizedWorker, $countries, 'NL') === null, 'Unsupported publication markets fail closed.');
+$unapprovedMarket = $localizedWorker;
+$unapprovedMarket['approvedMarkets'] = ['HU'];
+check(projectPublicWorker($unapprovedMarket, $countries, 'AT') === null, 'A market without explicit approval is not published.');
+$missingTranslation = $localizedWorker;
+unset($missingTranslation['approvedLocalizedBios']['DE']);
+check(projectPublicWorker($missingTranslation, $countries, 'DE') === null, 'A missing German approval copy is not published.');
+$changedCopy = $localizedWorker;
+$changedCopy['localizedBios']['AT'] = str_repeat('Changed but unreviewed copy. ', 8);
+check(projectPublicWorker($changedCopy, $countries, 'AT')['bio'] === trim($localizedWorker['approvedLocalizedBios']['AT']), 'An unreviewed edit cannot replace the approved translation.');
+$unsafeTranslation = $localizedWorker;
+$unsafeTranslation['approvedLocalizedBios']['AT'] = str_repeat('Kontakt: private@example.test ', 8);
+check(projectPublicWorker($unsafeTranslation, $countries, 'AT') === null, 'Contact information in a public translation fails closed.');
+$invalidIcon = $localizedWorker;
+$invalidIcon['iconId'] = '../photo.jpg';
+check(projectPublicWorker($invalidIcon, $countries, 'HU') === null, 'Arbitrary icon paths are rejected.');
+foreach ([
+    'private@example.test',
+    '+36 30 123 4567',
+    'https://example.test/profile',
+    'example.test',
+    'Budapest Fő utca 12',
+    '12 Main Street',
+    '12 Main St.',
+    'Main St. 12',
+] as $unsafeAlias) {
+    $unsafeAliasWorker = $localizedWorker;
+    $unsafeAliasWorker['displayName'] = $unsafeAlias;
+    check(
+        projectPublicWorker($unsafeAliasWorker, $countries, 'HU') === null,
+        "Version-3 aliases containing contact/address data fail closed: {$unsafeAlias}."
+    );
+}
+$photoWorker = $localizedWorker;
+unset($photoWorker['iconId']);
+$photoWorker['photoId'] = 'Abcdefghijklmnopqrstuvwxyz012345';
+$photoProfile = projectPublicWorker($photoWorker, $countries, 'HU');
+check(is_array($photoProfile)
+    && $photoProfile['avatarUrl'] === 'https://www.szakmester.hu/php/worker-photo.php?id=Abcdefghijklmnopqrstuvwxyz012345'
+    && !array_key_exists('photoId', $photoProfile)
+    && !array_key_exists('iconId', $photoProfile), 'Approved photo profiles expose only the secure image endpoint URL.');
+$bothAvatars = $photoWorker;
+$bothAvatars['iconId'] = 'worker-07';
+check(projectPublicWorker($bothAvatars, $countries, 'HU') === null, 'A profile cannot publish both a photo and an icon.');
+$invalidPhoto = $photoWorker;
+$invalidPhoto['photoId'] = '../private.jpg';
+check(projectPublicWorker($invalidPhoto, $countries, 'HU') === null, 'Unsafe photo identifiers are rejected.');
+$legacyPhoto = $worker;
+$legacyPhoto['photoId'] = 'Abcdefghijklmnopqrstuvwxyz012345';
+$legacyProjection = projectPublicWorker($legacyPhoto, $countries, 'HU');
+check(is_array($legacyProjection) && !array_key_exists('avatarUrl', $legacyProjection)
+    && !array_key_exists('photoId', $legacyProjection), 'Legacy profiles never expose new photo references.');
+$unrecognizedOrigin = $localizedWorker;
+$unrecognizedOrigin['originCountry'] = 'AT';
+check(projectPublicWorker($unrecognizedOrigin, $countries, 'HU') === null, 'Client-selected origin countries are not accepted.');
+$foreignLegacy = $worker;
+check(projectPublicWorker($foreignLegacy, $countries, 'AT') === null, 'Legacy Hungarian-only profiles do not enter foreign markets.');
+$marketFiltered = filterPublicWorkers([$localizedWorker], [], $countries, 'AT');
+check($marketFiltered['total'] === 1 && $marketFiltered['items'][0]['bio'] === trim($localizedWorker['approvedLocalizedBios']['AT']), 'Country-market search returns the approved country-specific profile.');
 
 echo "PASS: public worker privacy, opt-in, approval, and search filters.\n";

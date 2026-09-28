@@ -9,6 +9,7 @@ define('AUTH_COOKIE',    'sz_adm4');
 define('SITE_URL',       'https://www.szakmester.hu');
 require_once __DIR__ . '/../php/worker-approval-security.php';
 require_once __DIR__ . '/../php/article-media.php';
+require_once __DIR__ . '/../php/worker-profile-text-core.php';
 
 // Keep the login form and its host-only session cookie on the same canonical host.
 // 307 preserves an already submitted form from an older cached apex login page.
@@ -395,6 +396,10 @@ function workerReviewPreferences(array $worker): array {
 }
 function h(mixed $s): string { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
 function nowStr(): string { return date('Y-m-d H:i:s'); }
+
+function workerModerationTextIsPublicSafe(string $value): bool {
+    return workerProfilePublicTextIsSafe($value);
+}
 function addDays(int $n): string { return date('Y-m-d', strtotime("+{$n} days")); }
 function isExpired(?string $d): bool { return $d && strtotime($d) < time(); }
 
@@ -2492,16 +2497,95 @@ if ($tab === 'pending' && canDo('masters')) {
             $msgType = 'error';
             $msg = 'Ez a munkakeresői jelentkezés már feldolgozásra került; a jóváhagyás ismétlése nem engedélyezett.';
         }
-        $publicProfileReady = $found !== null
+        $workerProfileVersion = $found['publicProfileVersion'] ?? 2;
+        $approvedTranslations = $found['localizedBios'] ?? [];
+        $requiredTranslationsReady = true;
+        if ($workerProfileVersion === 3) {
+            if (!is_array($approvedTranslations)) $requiredTranslationsReady = false;
+            foreach (['AT', 'DE'] as $market) {
+                if (in_array($market, $found['workCountries'] ?? [], true)) {
+                    $translation = is_array($approvedTranslations) ? ($approvedTranslations[$market] ?? null) : null;
+                    if (!is_string($translation) || mb_strlen(trim($translation), 'UTF-8') < 200
+                        || mb_strlen(trim($translation), 'UTF-8') > 800
+                        || !workerModerationTextIsPublicSafe($translation)) {
+                        $requiredTranslationsReady = false;
+                    }
+                } elseif (is_array($approvedTranslations) && isset($approvedTranslations[$market])) {
+                    $requiredTranslationsReady = false;
+                }
+            }
+        }
+        $profileVersionReady = in_array($workerProfileVersion, [2, 3], true);
+        $workerAvatarReady = true;
+        if ($workerProfileVersion === 3) {
+            $hasWorkerPhoto = array_key_exists('photoId', $found ?? []);
+            $hasWorkerIcon = array_key_exists('iconId', $found ?? []);
+            if ($hasWorkerPhoto && !$hasWorkerIcon && is_string($found['photoId'] ?? null)) {
+                require_once __DIR__ . '/../php/worker-photo-core.php';
+                $workerAvatarReady = function_exists('workerPhotoOpaqueIdValid')
+                    && workerPhotoOpaqueIdValid($found['photoId'])
+                    && function_exists('workerPhotoOwnedByAccount')
+                    && is_string($found['workerAccountId'] ?? null)
+                    && workerPhotoOwnedByAccount($found['photoId'], $found['workerAccountId']);
+            } elseif ($hasWorkerIcon && !$hasWorkerPhoto) {
+                $workerAvatarReady = is_string($found['iconId'] ?? null)
+                    && preg_match('/^worker-(?:0[1-9]|1[0-9]|20)$/', $found['iconId']) === 1;
+            } else {
+                $workerAvatarReady = false;
+            }
+        }
+        $workerDisplayNameReady = true;
+        if ($workerProfileVersion === 3) {
+            $publicName = $found['displayName'] ?? null;
+            $privateLastName = $found['lastName'] ?? null;
+            if (($found['visibilityMode'] ?? '') === 'anonymous') {
+                $workerDisplayNameReady = $publicName === 'Munkakereső';
+            } elseif (($found['visibilityMode'] ?? '') === 'named'
+                && is_string($publicName) && trim($publicName) !== ''
+                && mb_strlen(trim($publicName), 'UTF-8') <= 60
+                && workerModerationTextIsPublicSafe($publicName)
+                && is_string($privateLastName) && trim($privateLastName) !== '') {
+                $publicNameParts = preg_split('/[^\p{L}\p{N}]+/u', mb_strtolower($publicName, 'UTF-8'), -1, PREG_SPLIT_NO_EMPTY);
+                $privateLastNameParts = preg_split('/[^\p{L}\p{N}]+/u', mb_strtolower($privateLastName, 'UTF-8'), -1, PREG_SPLIT_NO_EMPTY);
+                $workerDisplayNameReady = is_array($publicNameParts) && is_array($privateLastNameParts)
+                    && !array_intersect($publicNameParts, $privateLastNameParts);
+            } else {
+                $workerDisplayNameReady = false;
+            }
+        }
+        $newProfileReady = $workerProfileVersion !== 3 || (
+            is_int($found['age'] ?? null) && $found['age'] >= 16 && $found['age'] <= 99
+            && in_array($found['visibilityMode'] ?? null, ['anonymous', 'named'], true)
+            && is_bool($found['careerChange'] ?? null)
+            && $workerAvatarReady
+            && ($found['originCountry'] ?? null) === 'HU'
+            && is_string($found['workerAccountId'] ?? null)
+            && $found['workerAccountId'] !== ''
+            && is_array($found['experienceCategorySlugs'] ?? null)
+            && count($found['experienceCategorySlugs']) <= 20
+            && count(array_filter($found['experienceCategorySlugs'], static fn($slug) =>
+                !is_string($slug) || activeCategorySlug($slug) !== $slug
+            )) === 0
+            && $workerDisplayNameReady
+            && is_string($found['bio'] ?? null)
+            && mb_strlen(trim($found['bio']), 'UTF-8') >= 200
+            && mb_strlen(trim($found['bio']), 'UTF-8') <= 800
+            && workerModerationTextIsPublicSafe($found['bio'])
+            && is_array($found['workCountries'] ?? null)
+            && count(array_diff($found['workCountries'], ['HU', 'AT', 'DE'])) === 0
+            && $requiredTranslationsReady
+        );
+        $publicProfileReady = $found !== null && $profileVersionReady && $newProfileReady
             && ($found['publicSearchConsent'] ?? null) === true
             && is_string($found['displayName'] ?? null) && trim($found['displayName']) !== ''
+            && workerModerationTextIsPublicSafe(trim($found['displayName']))
             && is_array($found['categorySlugs'] ?? null) && !empty($found['categorySlugs'])
             && is_array($found['workTypes'] ?? null) && !empty($found['workTypes'])
             && is_array($found['workCountries'] ?? null) && !empty($found['workCountries'])
             && in_array($found['workerStatus'] ?? null, ['other', 'student', 'retired'], true);
         if (!$publicProfileReady && $matchingStatus === null) {
             $msgType = 'error';
-            $msg = 'A munkakereső profilja nem hagyható jóvá: hiányzik a nyilvános megjelenéshez szükséges adat vagy a hozzájárulás.';
+            $msg = 'A munkakereső profilja nem hagyható jóvá: hiányzik vagy hibás a nyilvános megjelenéshez szükséges adat, célországi fordítás, biztonságos ikon vagy hozzájárulás.';
             $found = null;
         }
         if ($found) {
@@ -2522,7 +2606,18 @@ if ($tab === 'pending' && canDo('masters')) {
         if ($found) {
             $found['status'] = 'approved';
             $found['approvedAt'] = nowStr();
-            $found['publicProfileVersion'] = 2;
+            $workerProfileVersion = $found['publicProfileVersion'] ?? 2;
+            $found['publicProfileVersion'] = $workerProfileVersion;
+            if ($workerProfileVersion === 3) {
+                $found['originCountry'] = 'HU';
+                $found['approvedMarkets'] = array_values($found['workCountries']);
+                $found['approvedLocalizedBios'] = [];
+                foreach (['AT', 'DE'] as $market) {
+                    if (in_array($market, $found['approvedMarkets'], true)) {
+                        $found['approvedLocalizedBios'][$market] = $found['localizedBios'][$market];
+                    }
+                }
+            }
             $pendings[$pendingIndex] = $found;
             $approvedFile = ADM_DIR . 'approved-workers.json';
             $approvedContents = is_file($approvedFile) ? @file_get_contents($approvedFile) : '[]';
@@ -2550,23 +2645,42 @@ if ($tab === 'pending' && canDo('masters')) {
                 'workCountries' => $found['workCountries'],
                 'workCounties' => $found['workCounties'] ?? [],
                 'bio' => $found['bio'] ?? '',
-                'experienceDescription' => $found['experienceDescription'] ?? '',
                 'subcategories' => $found['subcategories'] ?? [],
                 'publicSearchConsent' => true,
-                'publicProfileVersion' => 2,
+                'publicProfileVersion' => $workerProfileVersion,
                 'isApproved'  => true,
                 'approvedAt'  => nowStr(),
                 'createdAt'   => $found['createdAt'] ?? nowStr(),
                 'source'      => 'php-admin',
                 'sourcePendingId' => $id,
             ];
+            if ($workerProfileVersion === 3) {
+                $newWorker = array_merge($newWorker, [
+                    'age' => $found['age'],
+                    'visibilityMode' => $found['visibilityMode'],
+                    'originCountry' => 'HU',
+                    'experienceCategorySlugs' => $found['experienceCategorySlugs'],
+                    'careerChange' => $found['careerChange'],
+                    'approvedMarkets' => $found['approvedMarkets'],
+                    'approvedLocalizedBios' => $found['approvedLocalizedBios'],
+                    'sourceAccountId' => $found['workerAccountId'],
+                ]);
+                if (isset($found['photoId'])) $newWorker['photoId'] = $found['photoId'];
+                else $newWorker['iconId'] = $found['iconId'];
+            } else {
+                $newWorker['experienceDescription'] = $found['experienceDescription'] ?? '';
+            }
             // Private admin data remains authoritative; the public PHP endpoint
             // applies a strict projection. Never copy contact or home-location
             // data into the publicly downloadable workers JSON feed.
             $approvedIndex = null;
             foreach ($approved as $index => $approvedWorker) {
                 if (is_array($approvedWorker)
-                    && (int)($approvedWorker['sourcePendingId'] ?? 0) === $id) {
+                    && (
+                        (is_string($found['workerAccountId'] ?? null)
+                            && ($approvedWorker['sourceAccountId'] ?? null) === $found['workerAccountId'])
+                        || (int)($approvedWorker['sourcePendingId'] ?? 0) === $id
+                    )) {
                     $approvedIndex = $index;
                     break;
                 }
@@ -2587,7 +2701,9 @@ if ($tab === 'pending' && canDo('masters')) {
                 if (!$alreadyPublished) {
                     sendActivationEmail($found['email'] ?? '', $found['name'] ?? 'Kedves Munkakereső', 'munkas');
                 }
-                $msg = 'Munkakereső jóváhagyva! Az anonimizált profil megjelenik a keresőben.';
+                $msg = $workerProfileVersion === 3
+                    ? 'Munkakereső jóváhagyva. A profil csak a kiválasztott, jóváhagyott országok nyilvános keresőiben jelenik meg.'
+                    : 'Munkakereső jóváhagyva! Az adatvédelmi szűréssel ellátott profil megjelenik a magyar keresőben.';
             }
         }
         $action = '';
@@ -3111,6 +3227,8 @@ $editPW = ($action === 'edit-munkas' && $id) ? (current(array_filter($allPending
     $editWorkerCountries = is_array($editPW['workCountries'] ?? null) ? array_values(array_filter($editPW['workCountries'], 'is_string')) : [];
     $editWorkerCounties = is_array($editPW['workCounties'] ?? null) ? array_values(array_filter($editPW['workCounties'], 'is_string')) : [];
     $editWorkerCategories = is_array($editPW['categorySlugs'] ?? null) ? array_values(array_filter($editPW['categorySlugs'], 'is_string')) : [];
+    $editWorkerExperienceCategories = is_array($editPW['experienceCategorySlugs'] ?? null) ? array_values(array_filter($editPW['experienceCategorySlugs'], 'is_string')) : [];
+    $editWorkerTranslations = is_array($editPW['localizedBios'] ?? null) ? $editPW['localizedBios'] : [];
     $editWorkerSubcategories = is_array($editPW['subcategories'] ?? null) ? array_values(array_filter($editPW['subcategories'], 'is_array')) : [];
   ?>
   <div class="alert alert-info">
@@ -3121,6 +3239,17 @@ $editPW = ($action === 'edit-munkas' && $id) ? (current(array_filter($allPending
         · <strong>Alkategóriák:</strong> <?= h(implode(', ', array_map(static fn($item) => (string)($item['name'] ?? $item['slug'] ?? ''), $editWorkerSubcategories))) ?>
       <?php endif; ?>
     </div>
+    <?php if (($editPW['publicProfileVersion'] ?? 2) === 3): ?>
+      <div class="mt-1"><strong>Korábbi munkák kategóriái:</strong>
+        <?= h(implode(', ', array_map('categoryLabel', $editWorkerExperienceCategories)) ?: 'Nincs megadva') ?>
+      </div>
+      <div class="mt-1"><strong>Nyilvános név:</strong> <?= h($editPW['displayName'] ?? '') ?>
+        · <strong>Mód:</strong> <?= ($editPW['visibilityMode'] ?? '') === 'anonymous' ? 'Anonim' : 'Névvel' ?>
+        · <strong>Életkor:</strong> <?= (int)($editPW['age'] ?? 0) ?>
+        · <strong>Profilkép:</strong> <?= !empty($editPW['photoId']) ? 'Feltöltött kép — jóváhagyáskor újraellenőrizzük' : h($editPW['iconId'] ?? '') ?>
+      </div>
+      <div class="mt-1"><strong>Új munkaterületet keres:</strong> <?= !empty($editPW['careerChange']) ? 'Igen' : 'Nem' ?></div>
+    <?php endif; ?>
     <div class="mt-1"><strong>Munkavégzés:</strong>
       <?= h(implode(', ', array_map(static fn($type) => $editWorkerWorkTypes[$type] ?? $type, $editWorkerTypes)) ?: 'Nincs megadva') ?>
       · <strong>Helyzet:</strong> <?= h($editWorkerStatuses[$editPW['workerStatus'] ?? ''] ?? 'Nincs megadva') ?>
@@ -3131,6 +3260,13 @@ $editPW = ($action === 'edit-munkas' && $id) ? (current(array_filter($allPending
       <?= h($editWorkerCounties ? implode(', ', $editWorkerCounties) : (in_array('HU', $editWorkerCountries, true) ? 'Bármely megye' : 'Nincs külön magyarországi megye megadva')) ?>
     </div>
     <div class="mt-1"><strong>Nyilvános bemutatkozás:</strong> <?= h(is_string($editPW['bio'] ?? null) ? $editPW['bio'] : 'Nincs megadva') ?></div>
+    <?php foreach (['AT' => 'Ausztria', 'DE' => 'Németország'] as $translationMarket => $translationLabel): ?>
+      <?php if (isset($editWorkerTranslations[$translationMarket])): ?>
+        <div class="mt-2"><strong><?= h($translationLabel) ?> — fordítás, ellenőrizendő közzététel előtt:</strong>
+          <div class="border rounded p-2 mt-1"><?= nl2br(h($editWorkerTranslations[$translationMarket])) ?></div>
+        </div>
+      <?php endif; ?>
+    <?php endforeach; ?>
     <div class="mt-1"><strong>Tapasztalat:</strong> <?= h(is_string($editPW['experienceDescription'] ?? null) ? $editPW['experienceDescription'] : 'Nincs megadva') ?></div>
     <?php if (($editPW['publicSearchConsent'] ?? null) === true): ?>
       <div class="mt-2 text-success fw-bold">✅ Hozzájárult a bemutatkozó profil közzétételéhez jóváhagyás után.</div>

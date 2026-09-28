@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { CATEGORY_GROUPS, MUNKAKERESO_SPECIALTIES as SPECIALTIES_LIST, MUNKAKERESO_EMOJI_MAP as SPECIALTY_EMOJIS } from "@/lib/categories";
 import { ShareButtons } from "@/components/shared/ShareButtons";
 import { ALL_BUNDESLAENDER } from "@/lib/de-at-settlements";
+import { HungarianCrossmarketWorkers } from "@/components/HungarianCrossmarketWorkers";
 
 const BUNDESLAENDER = ALL_BUNDESLAENDER.map(({ bundesland }) => bundesland);
 
@@ -560,6 +561,13 @@ export function MunkatKeresok() {
             </button>
           </div>
         )}
+
+        <HungarianCrossmarketWorkers
+          marketFilter={countryFilter}
+          countyFilter={countyFilter}
+          searchTerm={searchTerm}
+          specialtyFilter={specialtyFilter}
+        />
       </div>
 
       {/* ── 4-spaltige Anzeige — Seitenende ── */}

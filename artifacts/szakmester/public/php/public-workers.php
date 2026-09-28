@@ -10,6 +10,22 @@ header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: no-referrer');
+require_once __DIR__ . '/worker-profile-text-core.php';
+
+$publicWorkerOrigin = (string)($_SERVER['HTTP_ORIGIN'] ?? '');
+$publicWorkerAllowedOrigins = ['https://fachmeister.eu', 'https://www.fachmeister.eu'];
+if (in_array($publicWorkerOrigin, $publicWorkerAllowedOrigins, true)) {
+    header('Access-Control-Allow-Origin: ' . $publicWorkerOrigin);
+    header('Vary: Origin');
+}
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'OPTIONS') {
+    if (in_array($publicWorkerOrigin, $publicWorkerAllowedOrigins, true)) {
+        header('Access-Control-Allow-Methods: GET, OPTIONS');
+        header('Access-Control-Allow-Headers: Accept');
+    }
+    http_response_code(204);
+    exit;
+}
 
 function publicWorkerCountyNames(): array {
     return [
@@ -42,6 +58,10 @@ function publicWorkerSafeText($value, int $max): string {
     return mb_substr($value, 0, $max, 'UTF-8');
 }
 
+function publicWorkerTextIsPublicSafe(string $value): bool {
+    return workerProfilePublicTextIsSafe($value);
+}
+
 function publicWorkerStringList($value, int $maxItems, int $maxItemLength): array {
     if (!is_array($value) || ($value !== [] && array_keys($value) !== range(0, count($value) - 1))
         || count($value) > $maxItems) return [];
@@ -58,11 +78,12 @@ function publicWorkerStringList($value, int $maxItems, int $maxItemLength): arra
 function publicWorkerCanPublish(array $worker): bool {
     return ($worker['isApproved'] ?? null) === true
         && ($worker['publicSearchConsent'] ?? null) === true
-        && ($worker['publicProfileVersion'] ?? null) === 2;
+        && in_array($worker['publicProfileVersion'] ?? null, [2, 3], true);
 }
 
-function projectPublicWorker(array $worker, ?array $allowedCountries = null): ?array {
+function projectPublicWorker(array $worker, ?array $allowedCountries = null, string $market = 'HU'): ?array {
     if (!publicWorkerCanPublish($worker)) return null;
+    if (!in_array($market, ['HU', 'AT', 'DE'], true)) return null;
     $allowedCountries = $allowedCountries ?? publicWorkerAllowedCountries();
     if (!is_array($allowedCountries)) return null;
     $displayName = publicWorkerSafeText($worker['displayName'] ?? null, 100);
@@ -74,7 +95,8 @@ function projectPublicWorker(array $worker, ?array $allowedCountries = null): ?a
     $workTypes = publicWorkerStringList($rawWorkTypes, 4, 16);
     $countries = publicWorkerStringList($rawCountries, 10, 2);
     $workCounties = publicWorkerStringList($rawWorkCounties, 20, 100);
-    if ($displayName === '' || !$categories || !$workTypes || !$countries
+    if ($displayName === '' || !publicWorkerTextIsPublicSafe($displayName)
+        || !$categories || !$workTypes || !$countries
         || !is_array($rawCategories) || count($categories) !== count($rawCategories)
         || !is_array($rawWorkTypes) || count($workTypes) !== count($rawWorkTypes)
         || !is_array($rawCountries) || count($countries) !== count($rawCountries)
@@ -109,6 +131,79 @@ function projectPublicWorker(array $worker, ?array $allowedCountries = null): ?a
             'name' => publicWorkerSafeText($subcategory['name'] ?? $subcategory['slug'], 120) ?: $subcategory['slug'],
         ];
     }
+    if (($worker['publicProfileVersion'] ?? null) === 3) {
+        $allowedWorkerCountries = ['HU', 'AT', 'DE'];
+        $rawExperienceCategories = $worker['experienceCategorySlugs'] ?? null;
+        $experienceCategories = publicWorkerStringList($rawExperienceCategories, 20, 100);
+        $rawMarkets = $worker['approvedMarkets'] ?? null;
+        $markets = publicWorkerStringList($rawMarkets, 3, 2);
+        $visibilityMode = $worker['visibilityMode'] ?? null;
+        $age = $worker['age'] ?? null;
+        $hasPhotoId = array_key_exists('photoId', $worker);
+        $hasIconId = array_key_exists('iconId', $worker);
+        $photoId = $worker['photoId'] ?? null;
+        $iconId = $worker['iconId'] ?? null;
+        if ($visibilityMode !== 'anonymous' && $visibilityMode !== 'named') return null;
+        if (!is_int($age) || $age < 16 || $age > 99) return null;
+        if ($hasPhotoId === $hasIconId) return null;
+        if ($hasPhotoId) {
+            if (!is_string($photoId) || !preg_match('/^[A-Za-z0-9_-]{32}$/', $photoId)) return null;
+        } elseif (!is_string($iconId) || !preg_match('/^worker-(?:0[1-9]|1[0-9]|20)$/', $iconId)) {
+            return null;
+        }
+        if (!is_array($rawExperienceCategories)
+            || count($experienceCategories) !== count($rawExperienceCategories)
+            || !is_array($rawMarkets) || count($markets) !== count($rawMarkets)
+            || !$markets || !in_array($market, $markets, true)
+            || !in_array($market, $countries, true)
+            || count(array_diff($countries, $allowedWorkerCountries)) > 0
+            || !in_array($worker['originCountry'] ?? null, ['HU'], true)) return null;
+        foreach ($experienceCategories as $slug) {
+            if (!preg_match('/^[a-z0-9][a-z0-9-]{0,99}$/', $slug)) return null;
+        }
+        foreach ($markets as $approvedMarket) {
+            if (!in_array($approvedMarket, $allowedWorkerCountries, true)
+                || !in_array($approvedMarket, $countries, true)) return null;
+        }
+        if (!is_bool($worker['careerChange'] ?? null)) return null;
+        $bio = null;
+        if ($market === 'HU') {
+            $bio = publicWorkerSafeText($worker['bio'] ?? null, 800);
+        } else {
+            $approvedTranslations = $worker['approvedLocalizedBios'] ?? null;
+            $bio = is_array($approvedTranslations) && is_string($approvedTranslations[$market] ?? null)
+                ? publicWorkerSafeText($approvedTranslations[$market], 800)
+                : null;
+        }
+        if (!is_string($bio) || mb_strlen($bio, 'UTF-8') < 200
+            || !publicWorkerTextIsPublicSafe($bio)) return null;
+        $publicCounty = $market === 'HU' && in_array('HU', $countries, true)
+            ? ($workCounties[0] ?? '')
+            : '';
+        $public = [
+            'displayName' => $displayName,
+            'age' => $age,
+            'originCountry' => 'HU',
+            'county' => $publicCounty,
+            'categorySlugs' => $categories,
+            'experienceCategorySlugs' => $experienceCategories,
+            'subcategories' => $subcategories,
+            'workTypes' => $workTypes,
+            'workerStatus' => $status,
+            'workCountries' => $countries,
+            'workCounties' => $market === 'HU' ? $workCounties : [],
+            'bio' => $bio,
+            'careerChange' => $worker['careerChange'],
+        ];
+        if ($hasPhotoId) {
+            $public['avatarUrl'] = 'https://www.szakmester.hu/php/worker-photo.php?id=' . rawurlencode($photoId);
+        } else {
+            $public['iconId'] = $iconId;
+        }
+        if (is_int($worker['id'] ?? null) && $worker['id'] > 0) $public['id'] = $worker['id'];
+        return $public;
+    }
+    if ($market !== 'HU') return null;
     $publicCounty = in_array('HU', $countries, true) ? ($workCounties[0] ?? '') : '';
     $public = [
         'displayName' => $displayName,
@@ -154,11 +249,11 @@ function projectApprovedWorkerExport(array $rows, ?array $allowedCountries = nul
     return $result;
 }
 
-function filterPublicWorkers(array $rows, array $filters, ?array $allowedCountries = null): array {
+function filterPublicWorkers(array $rows, array $filters, ?array $allowedCountries = null, string $market = 'HU'): array {
     $items = [];
     foreach ($rows as $worker) {
         if (!is_array($worker)) continue;
-        $public = projectPublicWorker($worker, $allowedCountries);
+        $public = projectPublicWorker($worker, $allowedCountries, $market);
         if ($public === null) continue;
         if (($filters['category'] ?? '') !== ''
             && !in_array($filters['category'], $public['categorySlugs'], true)) continue;
@@ -185,8 +280,9 @@ function filterPublicWorkers(array $rows, array $filters, ?array $allowedCountri
                 || ($public['workCounties'] && !in_array($filters['county'], $public['workCounties'], true)))) continue;
         $search = trim((string)($filters['search'] ?? ''));
         if ($search !== '') {
-            $haystack = $public['displayName'] . ' ' . $public['bio'] . ' ' . $public['experienceDescription'];
+            $haystack = $public['displayName'] . ' ' . $public['bio'] . ' ' . ($public['experienceDescription'] ?? '');
             $haystack .= ' ' . implode(' ', $public['categorySlugs']);
+            $haystack .= ' ' . implode(' ', $public['experienceCategorySlugs'] ?? []);
             foreach ($public['subcategories'] as $subcategory) $haystack .= ' ' . $subcategory['name'];
             if (mb_stripos($haystack, $search, 0, 'UTF-8') === false) continue;
         }
@@ -215,6 +311,12 @@ function runPublicWorkerSearch(): void {
         return;
     }
     $query = $_GET;
+    $market = $query['market'] ?? 'HU';
+    if (!is_string($market) || !in_array($market, ['HU', 'AT', 'DE'], true)) {
+        http_response_code(400);
+        echo json_encode(['error' => 'Érvénytelen megjelenítési ország.'], JSON_UNESCAPED_UNICODE);
+        return;
+    }
     $filters = [];
     foreach (['category', 'subcategory'] as $key) {
         $value = $query[$key] ?? '';
@@ -295,7 +397,7 @@ function runPublicWorkerSearch(): void {
         echo json_encode(['error' => 'A munkakeresői profilok jelenleg nem érhetők el.'], JSON_UNESCAPED_UNICODE);
         return;
     }
-    echo json_encode(filterPublicWorkers($rows, $filters, $countries), JSON_UNESCAPED_UNICODE);
+    echo json_encode(filterPublicWorkers($rows, $filters, $countries, $market), JSON_UNESCAPED_UNICODE);
 }
 
 if (!defined('PUBLIC_WORKERS_TEST_MODE')) runPublicWorkerSearch();
