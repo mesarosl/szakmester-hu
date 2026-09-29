@@ -38,6 +38,8 @@ A fachmeister.eu központi kezdőoldala **nem** azonos az ausztriai `/at` és n�
 
 A werkbijons.eu holland országos oldalnál ez különösen fontos: a tulajdonos elutasította az önálló, kék „építés alatt” kezdőlapot, majd külön pontosította, hogy a szakmester.hu tényleges oldalszerkezetét, színeit és betűit változtatás nélkül akarja viszontlátni; csak a nyelv, térkép és országadat legyen holland. **Why:** A korábbi kék arculatú, pusztán hasonló hangulatú oldal nem teljesítette a „tükörváltozat” elvárást; a legújabb pontosítás felülírja a régi kék arculatot. **How to apply:** A holland változást a magyar megfelelő képernyőhöz viszonyítsd asztali és mobilnézetben; a nem elérhető országos adatokat ne helyettesítsd hamis profilokkal vagy hirdetésekkel.
 
+A WerkBijOns.eu új változatát nem szabad részleges kezdőlapként élesíteni; a tulajdonos a teljes holland oldal elkészültéig várni szeretne a szerverre feltöltéssel. **Why:** A jelenlegi előnézetben a településkeresők hiányoznak, a szakmakategóriák pedig jóváhagyásra várnak; a tulajdonos a két felkínált lehetőség közül kifejezetten a várakozást választotta. **How to apply:** Ne cseréld le a nyilvános „hamarosan” oldalt a részleges előnézetre. A teljes változat elkészülte után ellenőrizd a célmappát, a korábbi éles fájlokat és a biztonságos feltöltési hozzáférést.
+
 ## Nyelvek és írás — VÉGLEGES
 
 | Oldal | Nyilvános írás | Admin írás |
