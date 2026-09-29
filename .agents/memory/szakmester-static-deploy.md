@@ -14,3 +14,9 @@ The normal app and the Loopia static bundle resolve their API client imports dif
 **Why:** A shared profile change passed the normal type check but initially failed only in the Loopia static build because the static client lacked a matching export.
 
 **How to apply:** After adding any API-client import to a shared page, ensure both client implementations provide it and verify the static build before uploading.
+
+The managed development workflow supplies runtime configuration that a standalone shell build does not inherit. A successful preview does not mean a bare shell build command will run without supplying its required environment.
+
+**Why:** A standalone Vite build first failed for missing `PORT`, then for missing `BASE_PATH`, even though the managed preview was healthy.
+
+**How to apply:** For local bundle checks, set the build's required environment explicitly rather than treating those configuration errors as source failures. This does not make a normal build suitable for Loopia; the static build and live-baseline rules above still apply.

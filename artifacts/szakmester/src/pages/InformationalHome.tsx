@@ -9,7 +9,10 @@ import { CATEGORY_BASE_PATH } from "@/lib/category-paths";
 import { useSeo } from "@/hooks/useSeo";
 import { BannerSlot } from "@/components/ads/BannerSlot";
 import { HomePromotions } from "@/components/ads/HomePromotions";
-import { Briefcase, Hammer, MapPin, Shield, Star, Users, Wrench } from "lucide-react";
+import { Briefcase, MapPin, Shield, Star, Wrench } from "lucide-react";
+import "./InformationalHome.css";
+
+const image = (name: string) => `${import.meta.env.BASE_URL}images/${name}`;
 
 export function InformationalHome() {
   const { groups, loading, error } = useCategoryGroups();
@@ -32,113 +35,170 @@ export function InformationalHome() {
         ✦ &nbsp;Szakmester Kereső&nbsp; ✦
       </div>
       <HungaryMap paused />
-      <BannerSlot slot="top" />
-      <HomePromotions />
-      <section className="border-y-4 border-[#f97316] bg-gradient-to-r from-[#0f1f4a] via-[#1e3a8a] to-[#0f1f4a] py-10 text-white" aria-label="Oldaladatok">
-        <div className="container mx-auto grid grid-cols-2 gap-6 px-4 text-center md:grid-cols-4">
-          {[
-            { value: loading ? "…" : error ? "—" : categoryCount.toLocaleString("hu-HU"), label: "Szakmakategória" },
-            { value: loading ? "…" : error ? "—" : groups.length, label: "Kategóriacsoport" },
-            { value: "0", label: "Nyilvános mesterprofil" },
-            { value: "0", label: "Nyilvános munkahirdetés" },
-          ].map(({ value, label }) => (
-            <div key={label}><strong className="block text-4xl font-black">{value}</strong><span className="text-xs font-semibold uppercase tracking-wide text-blue-200">{label}</span></div>
-          ))}
-        </div>
-      </section>
-      <section className="bg-gradient-to-b from-slate-50 to-white py-14">
-        <div className="container mx-auto px-4">
-          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+
+      <div className="home-editorial">
+        <BannerSlot slot="top" />
+        <HomePromotions />
+
+        <section className="editorial-intro" aria-labelledby="intro-heading">
+          <div className="editorial-shell editorial-intro__grid">
             <div>
-              <span className="text-xs font-black uppercase tracking-widest text-[#f97316]">Munkabörze</span>
-              <h2 className="mt-1 text-3xl font-black text-[#0f1f4a]">Friss munkalehetőségek</h2>
-            </div>
-            <Link href="/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok" className="font-bold text-[#1e3a8a] hover:underline">Munkabörze megtekintése →</Link>
-          </div>
-          <div className="rounded-2xl border border-slate-200 bg-white px-6 py-10 text-center shadow-sm">
-            <Briefcase className="mx-auto mb-3 h-9 w-9 text-[#f97316]" />
-            <h3 className="text-xl font-black text-[#0f1f4a]">Jelenleg nincsenek nyilvános munkahirdetések</h3>
-            <p className="mt-2 text-slate-600">Az új munkák beküldése és megjelenítése átmenetileg szünetel.</p>
-          </div>
-        </div>
-      </section>
-      <HowItWorks paused />
-      <BannerSlot slot="middle" />
-      <section className="bg-gradient-to-br from-[#0f1f4a] to-[#1e3a8a] px-5 py-16 text-white">
-        <div className="mx-auto max-w-6xl text-center">
-          <span className="text-xs font-black uppercase tracking-widest text-[#fbbf24]">Csatlakozz te is!</span>
-          <h2 className="mt-3 text-3xl font-black md:text-4xl">Kinek szól a Szakmester.hu?</h2>
-          <p className="mt-3 text-blue-200">A nyilvános regisztrációk most szünetelnek; addig ismerje meg a lehetőségeket.</p>
-          <div className="mt-9 grid gap-5 text-left md:grid-cols-3">
-            {[
-              { icon: Hammer, title: "Szakember vagyok", text: "Szakmáját és szolgáltatását mutathatja majd be a megrendelőknek." },
-              { icon: Users, title: "Munkát keresek", text: "Munkakeresőként a megfelelő szakmához kapcsolódó lehetőségeket találhatja majd meg." },
-              { icon: Briefcase, title: "Munkát adok fel", text: "Megrendelőként szakembert kereshet majd a feladathoz." },
-            ].map(({ icon: Icon, title, text }) => (
-              <div key={title} className="rounded-3xl bg-white p-7 text-[#0f1f4a] shadow-xl">
-                <Icon className="mb-4 h-9 w-9 text-[#f97316]" />
-                <h3 className="text-xl font-black">{title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
-                <span className="mt-5 inline-block text-sm font-bold text-[#1e3a8a]">Regisztráció átmenetileg szünetel</span>
+              <span className="editorial-kicker">A szakma mögött ember van</span>
+              <h2 id="intro-heading">A jó munka <em>megértéssel</em> kezdődik.</h2>
+              <p>Akár szakemberként, akár megrendelőként érkezett, itt megismerheti a szakmákat és a működés részleteit. Egy átlátható kiindulópont akkor is fontos, amikor a nyilvános hirdetések szünetelnek.</p>
+              <div className="editorial-intro__steps" aria-label="Böngészési lehetőségek">
+                <span><b>01</b> Szakmák böngészése</span>
+                <span><b>02</b> Tájékozódás</span>
+                <span><b>03</b> Kapcsolatfelvétel</span>
               </div>
+            </div>
+            <figure className="editorial-intro__visual">
+              <img src={image("hero-masters.jpg")} alt="Szakemberek munka közben – illusztráció" loading="lazy" />
+              <figcaption>Illusztráció · A szakmák sokféle arca</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <div className="editorial-workflow" id="hogyan-mukodik">
+          <HowItWorks paused />
+        </div>
+        <div className="editorial-middle-banner"><BannerSlot slot="middle" /></div>
+
+        <section className="editorial-jobs" aria-labelledby="jobs-heading">
+          <div className="editorial-shell">
+            <div className="editorial-section-head">
+              <div>
+                <span className="editorial-kicker">Munkabörze</span>
+                <h2 id="jobs-heading">Friss munkalehetőségek</h2>
+              </div>
+              <Link href="/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok" className="editorial-link" data-testid="link-home-jobs">Munkabörze megtekintése <span aria-hidden="true">↗</span></Link>
+            </div>
+            <div className="editorial-empty-jobs" data-testid="status-home-jobs-empty">
+              <div className="editorial-empty-jobs__icon"><Briefcase size={29} strokeWidth={1.6} aria-hidden="true" /></div>
+              <div>
+                <h3>Jelenleg nincsenek nyilvános munkahirdetések.</h3>
+                <p>Az új munkák beküldése és megjelenítése átmenetileg szünetel. A munkabörze működéséről továbbra is tájékozódhat.</p>
+              </div>
+              <Link href="/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok" className="editorial-link" data-testid="link-home-jobs-info">Részletek <span aria-hidden="true">↗</span></Link>
+            </div>
+          </div>
+        </section>
+
+        <section className="editorial-audiences" aria-labelledby="audiences-heading">
+          <div className="editorial-shell">
+            <div className="editorial-section-head">
+              <div>
+                <span className="editorial-kicker">Három nézőpont, egy találkozási hely</span>
+                <h2 id="audiences-heading">Kinek szól a Szakmester.hu?</h2>
+              </div>
+              <p>A nyilvános regisztrációk most szünetelnek; addig ismerje meg a lehetőségeket.</p>
+            </div>
+            <div className="editorial-audiences__grid">
+              {[
+                { number: "01", title: "Szakember vagyok", text: "Szakmáját és szolgáltatását mutathatja majd be a megrendelőknek.", src: "hero-carpenter.jpg", alt: "Asztalos munka közben a műhelyében – illusztráció" },
+                { number: "02", title: "Munkát keresek", text: "Munkakeresőként a megfelelő szakmához kapcsolódó lehetőségeket találhatja majd meg.", src: "hero-jobseeker.jpg", alt: "Munkalehetőségek iránt érdeklődő ember – illusztráció" },
+                { number: "03", title: "Munkát adok fel", text: "Megrendelőként szakembert kereshet majd a feladathoz.", src: "hero-garden.jpg", alt: "Kerti munkával foglalkozó ember – illusztráció" },
+              ].map((item) => (
+                <article className="editorial-audience" key={item.number}>
+                  <img src={image(item.src)} alt={item.alt} loading="lazy" />
+                  <div className="editorial-audience__body">
+                    <span className="editorial-audience__number">{item.number} / SZAKMESTER</span>
+                    <h3>{item.title}</h3>
+                    <p>{item.text}</p>
+                    <span className="editorial-audience__status">Regisztráció átmenetileg szünetel</span>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <p className="editorial-audiences__note">A képek illusztrációk, nem regisztrált szakemberek vagy megrendelők profiljai.</p>
+          </div>
+        </section>
+
+        <section className="editorial-stats" aria-label="Oldaladatok">
+          <div className="editorial-shell editorial-stats__grid">
+            {[
+              { value: loading ? "…" : error ? "—" : categoryCount.toLocaleString("hu-HU"), label: "Szakmakategória" },
+              { value: loading ? "…" : error ? "—" : groups.length, label: "Kategóriacsoport" },
+              { value: "0", label: "Nyilvános mesterprofil" },
+              { value: "0", label: "Nyilvános munkahirdetés" },
+            ].map(({ value, label }) => (
+              <div className="editorial-stat" key={label}><strong data-testid={`stat-${label === "Szakmakategória" ? "categories" : label === "Kategóriacsoport" ? "groups" : label === "Nyilvános mesterprofil" ? "profiles" : "jobs"}`}>{value}</strong><span>{label}</span></div>
             ))}
           </div>
-        </div>
-      </section>
-      <section className="bg-white px-5 py-14">
-        <div className="mx-auto max-w-6xl">
-          <span className="text-xs font-black uppercase tracking-widest text-[#f97316]">Kiemelt mesterek</span>
-          <h2 className="mt-1 text-3xl font-black text-[#0f1f4a]">Top 6 Szakmester</h2>
-          <div className="mt-8 rounded-2xl border border-slate-200 bg-slate-50 px-6 py-10 text-center">
-            <Star className="mx-auto mb-3 h-9 w-9 text-[#f97316]" />
-            <p className="font-bold text-[#0f1f4a]">Jelenleg nem jelenítünk meg mesterprofilokat.</p>
-            <p className="mt-1 text-sm text-slate-600">A szakmakategóriák azonban változatlanul böngészhetők.</p>
+        </section>
+
+        <section className="editorial-top" aria-labelledby="top-heading">
+          <div className="editorial-shell editorial-top__layout">
+            <div>
+              <span className="editorial-kicker">Kiemelt mesterek</span>
+              <h2 id="top-heading">Top 6 Szakmester</h2>
+              <p>A bemutatkozás helye készen áll, de jelenleg nem jelenítünk meg nyilvános mesterprofilokat. A szakmakategóriák változatlanul böngészhetők.</p>
+              <Link href={CATEGORY_BASE_PATH} className="editorial-link mt-6" data-testid="link-top-categories">Szakmakategóriák <span aria-hidden="true">↗</span></Link>
+            </div>
+            <div className="editorial-top__card" data-testid="status-home-top-empty">
+              <img src={image("prof-villanyszerelo.png")} alt="Villanyszerelő munkavégzés közben – illusztráció, nem mesterprofil" loading="lazy" />
+              <div>
+                <Star size={22} strokeWidth={1.5} color="#b94f2b" aria-hidden="true" />
+                <h3>Most nincsenek kiemelt profilok.</h3>
+                <p>A kép illusztráció; nem egy regisztrált szakember bemutatkozása.</p>
+              </div>
+            </div>
           </div>
-        </div>
-      </section>
-      <PricingTable paused />
-      <InsuranceSection />
-      <section className="mx-auto max-w-6xl px-5 py-16" aria-labelledby="categories-heading">
-        <div className="mb-9 flex flex-wrap items-end justify-between gap-5">
-          <div>
-            <h2 id="categories-heading" className="text-3xl font-black text-[#0f1f4a]">Szakmakategóriák</h2>
-            <p className="mt-2 text-slate-600">Ismerje meg az oldalon megtalálható szakmákat.</p>
+        </section>
+
+        <div className="editorial-pricing"><PricingTable paused /></div>
+        <div className="editorial-insurance"><InsuranceSection /></div>
+
+        <section className="editorial-categories" aria-labelledby="categories-heading">
+          <div className="editorial-shell">
+            <div className="editorial-section-head">
+              <div>
+                <span className="editorial-kicker">Szakmák szerint</span>
+                <h2 id="categories-heading">Szakmakategóriák</h2>
+                <p>Ismerje meg az oldalon megtalálható szakmákat.</p>
+              </div>
+              <Link href={CATEGORY_BASE_PATH} className="editorial-link" data-testid="link-all-categories">Összes kategória <span aria-hidden="true">↗</span></Link>
+            </div>
+            {error && <p role="alert" className="promotions-error">A kategóriák betöltése sikertelen: {error}</p>}
+            {loading && <div className="editorial-categories__loading" role="status" aria-label="Kategóriák betöltése"><span /><span /><span /></div>}
+            {!loading && !error && groups.length === 0 && <p role="status" className="promotions-error">Jelenleg nincsenek elérhető kategóriacsoportok. A teljes kategóriaoldalt továbbra is megnyithatja.</p>}
+            {!loading && groups.length > 0 && <div className="editorial-categories__grid">
+              {groups.map((group) => (
+                <Link key={group.label} href={CATEGORY_BASE_PATH} className="editorial-category" data-testid={`link-category-group-${group.id}`}>
+                  <div><h3>{group.label}</h3><p>{group.items.length} szakmakategória</p></div>
+                  <span>Megtekintés ↗</span>
+                </Link>
+              ))}
+            </div>}
           </div>
-          <Link href={CATEGORY_BASE_PATH} className="rounded-xl bg-[#1e3a8a] px-5 py-3 font-bold text-white hover:bg-[#0f1f4a]">
-            Összes kategória →
-          </Link>
-        </div>
-        {error && <p role="alert" className="mb-5 rounded-lg bg-red-50 p-4 text-red-800">A kategóriák betöltése sikertelen: {error}</p>}
-        <div className="grid gap-5 md:grid-cols-3">
-          {groups.map((group) => (
-            <Link key={group.label} href={CATEGORY_BASE_PATH} className="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition-shadow hover:shadow-md">
-              <h3 className="text-xl font-black text-[#0f1f4a]">{group.label}</h3>
-              <p className="mt-2 text-slate-600">{group.items.length} szakmakategória</p>
-              <span className="mt-5 inline-block font-bold text-[#1e3a8a]">Megtekintés →</span>
-            </Link>
-          ))}
-        </div>
-      </section>
-      <section className="bg-white px-5 py-14">
-        <div className="mx-auto grid max-w-6xl gap-5 md:grid-cols-3">
-          {[
-            { title: "Rólunk", description: "Ismerje meg a Szakmester.hu célját.", href: "/rolunk" },
-            { title: "Kapcsolat", description: "Elérhetőségeink és kapcsolatfelvétel.", href: "/kontakt" },
-            { title: "Árjegyzék", description: "Tájékoztató a szolgáltatásokról.", href: "/arjegyzek" },
-          ].map((item) => (
-            <Link key={item.href} href={item.href} className="rounded-2xl border border-slate-200 p-7 hover:border-[#1e3a8a]">
-              <h3 className="text-xl font-black text-[#0f1f4a]">{item.title}</h3>
-              <p className="mt-2 text-slate-600">{item.description}</p>
-            </Link>
-          ))}
-        </div>
-      </section>
-      <div className="bg-[#0f1f4a] px-5 py-8 text-white">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-12 gap-y-4 text-sm font-semibold">
-          {[
-            { icon: MapPin, text: "Magyarországi szakmakategóriák" },
-            { icon: Wrench, text: "Szakmák szerinti böngészés" },
-            { icon: Shield, text: "Tájékoztatás és kapcsolat" },
-          ].map(({ icon: Icon, text }) => <span key={text} className="flex items-center gap-2"><Icon className="h-5 w-5 text-[#f97316]" />{text}</span>)}
+        </section>
+
+        <section className="editorial-information" aria-labelledby="information-heading">
+          <div className="editorial-shell">
+            <div className="editorial-section-head">
+              <div><span className="editorial-kicker">További tájékoztatás</span><h2 id="information-heading">A részletek is számítanak.</h2></div>
+            </div>
+            <div className="editorial-information__grid">
+              {[
+                { number: "01 / ISMERJEN MEG", title: "Rólunk", description: "Ismerje meg a Szakmester.hu célját.", href: "/rolunk" },
+                { number: "02 / KÉRDEZZEN", title: "Kapcsolat", description: "Elérhetőségeink és kapcsolatfelvétel.", href: "/kontakt" },
+                { number: "03 / TÁJÉKOZÓDJON", title: "Árjegyzék", description: "Tájékoztató a szolgáltatásokról.", href: "/arjegyzek" },
+              ].map((item) => (
+                <Link key={item.href} href={item.href} className="editorial-information__item" data-testid={`link-home-${item.href.slice(1)}`}>
+                  <span>{item.number}</span><h3>{item.title} ↗</h3><p>{item.description}</p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+        <div className="editorial-footer-strip">
+          <div className="editorial-shell editorial-footer-strip__inner">
+            {[
+              { icon: MapPin, text: "Magyarországi szakmakategóriák" },
+              { icon: Wrench, text: "Szakmák szerinti böngészés" },
+              { icon: Shield, text: "Tájékoztatás és kapcsolat" },
+            ].map(({ icon: Icon, text }) => <span key={text}><Icon size={17} aria-hidden="true" />{text}</span>)}
+          </div>
         </div>
       </div>
     </div>
