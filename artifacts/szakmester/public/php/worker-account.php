@@ -29,30 +29,37 @@ function workerAccountPublicBaseUrl(): ?string
     return 'https://' . $host;
 }
 
-function workerAccountSendVerification(string $email, string $firstName, string $token): bool
+function workerAccountRolePath(string $role): string
+{
+    return $role === 'worker' ? 'munkas' : ($role === 'master' ? 'mester' : 'megrendelo');
+}
+
+function workerAccountSendVerification(string $email, string $firstName, string $token, string $role): bool
 {
     $base = workerAccountPublicBaseUrl();
     if ($base === null) {
         return false;
     }
-    $url = $base . '/regisztracio/munkas?worker_verify=' . rawurlencode($token);
+    $url = $base . '/regisztracio/' . workerAccountRolePath($role) . '?worker_verify=' . rawurlencode($token);
+    $roleName = $role === 'master' ? 'mesteri' : ($role === 'megrendelo' ? 'megrendelői' : 'munkakeresői');
     $body = "Kedves {$firstName}!\n\n"
-        . "A munkakeresői fiók létrehozásához erősítse meg az e-mail-címét az alábbi oldalon:\n"
+        . "A {$roleName} fiók létrehozásához erősítse meg az e-mail-címét az alábbi oldalon:\n"
         . $url . "\n\n"
         . "A hivatkozás 48 órán át használható, és egyszeri megerősítő kódot tartalmaz. "
         . "Ha nem Ön kérte a regisztrációt, hagyja figyelmen kívül ezt az üzenetet.\n";
     return workerAccountMail($email, 'Szakmester.hu – e-mail-cím megerősítése', $body);
 }
 
-function workerAccountSendReset(string $email, string $firstName, string $token): bool
+function workerAccountSendReset(string $email, string $firstName, string $token, string $role): bool
 {
     $base = workerAccountPublicBaseUrl();
     if ($base === null) {
         return false;
     }
-    $url = $base . '/regisztracio/munkas?worker_reset=' . rawurlencode($token);
+    $url = $base . '/regisztracio/' . workerAccountRolePath($role) . '?worker_reset=' . rawurlencode($token);
+    $roleName = $role === 'master' ? 'mesteri' : ($role === 'megrendelo' ? 'megrendelői' : 'munkakeresői');
     $body = "Kedves {$firstName}!\n\n"
-        . "A munkakeresői fiók jelszavának megújításához nyissa meg az alábbi oldalt:\n"
+        . "A {$roleName} fiók jelszavának megújításához nyissa meg az alábbi oldalt:\n"
         . $url . "\n\n"
         . "A hivatkozás egy órán át és egyszer használható. Ha nem Ön kérte a jelszó megújítását, "
         . "hagyja figyelmen kívül ezt az üzenetet; a jelszava változatlan marad.\n";
@@ -77,12 +84,13 @@ $allowedActions = ['status', 'register', 'login', 'logout', 'verify', 'reset-req
 if (!in_array($action, $allowedActions, true)) {
     workerAccountJsonResponse(404, ['error' => 'A kért fiókművelet nem található.']);
 }
+$role = isset($_GET['role']) && is_string($_GET['role']) ? trim($_GET['role']) : 'worker';
+if (!in_array($role, ['worker', 'master', 'megrendelo'], true)) {
+    workerAccountJsonResponse(400, ['error' => 'A megadott fióktípus nem támogatott.']);
+}
 
 if ($action === 'status') {
-    $account = workerCurrentAccount();
-    if ($account === null && isset($_SESSION['worker_account_id'])) {
-        workerAccountRotateSession();
-    }
+    $account = workerCurrentAccount($role);
     workerAccountJsonResponse(200, [
         'authenticated' => $account !== null,
         'csrfToken' => (string)($_SESSION['worker_csrf'] ?? ''),
@@ -117,9 +125,24 @@ if ($action === 'register') {
     $firstName = workerAccountNormalizeName($request['firstName'] ?? null);
     $lastName = workerAccountNormalizeName($request['lastName'] ?? null);
     $email = workerAccountNormalizeEmail($request['email'] ?? null);
-    $phone = workerAccountNormalizePhone($request['phone'] ?? null);
-    $county = workerAccountNormalizeLocation($request['county'] ?? null);
-    $city = workerAccountNormalizeLocation($request['city'] ?? null);
+    $phoneInput = $request['phone'] ?? '';
+    $countyInput = $request['county'] ?? '';
+    $cityInput = $request['city'] ?? '';
+    if ($role !== 'worker') {
+        $phone = $phoneInput === null || (is_string($phoneInput) && trim($phoneInput) === '')
+            ? ''
+            : workerAccountNormalizePhone($phoneInput);
+        $county = $countyInput === null || (is_string($countyInput) && trim($countyInput) === '')
+            ? ''
+            : workerAccountNormalizeLocation($countyInput);
+        $city = $cityInput === null || (is_string($cityInput) && trim($cityInput) === '')
+            ? ''
+            : workerAccountNormalizeLocation($cityInput);
+    } else {
+        $phone = workerAccountNormalizePhone($phoneInput);
+        $county = workerAccountNormalizeLocation($countyInput);
+        $city = workerAccountNormalizeLocation($cityInput);
+    }
     $password = workerAccountValidatePassword($request['password'] ?? null);
     $countyNames = [
         'Budapest', 'Baranya', 'Bács-Kiskun', 'Békés', 'Borsod-Abaúj-Zemplén',
@@ -129,9 +152,11 @@ if ($action === 'register') {
     ];
     if ($firstName === null || $lastName === null || $email === null || $phone === null
         || $county === null || $city === null || $password === null
-        || !in_array($county, $countyNames, true)) {
+        || ($role === 'worker' && !in_array($county, $countyNames, true))) {
         workerAccountJsonResponse(422, [
-            'error' => 'Adja meg a valós nevét, működő e-mail-címét, telefonszámát és magyarországi lakóhelyét, valamint egy legalább 12 karakteres jelszót.',
+            'error' => $role === 'worker'
+                ? 'Adja meg a valós nevét, működő e-mail-címét, telefonszámát és magyarországi lakóhelyét, valamint egy legalább 12 karakteres jelszót.'
+                : 'Adja meg a vezeték- és keresztnevét, érvényes e-mail-címét, valamint egy legalább 12 karakteres jelszót.',
         ]);
     }
     $ip = workerAccountRequestIp();
@@ -146,7 +171,7 @@ if ($action === 'register') {
     $token = workerAccountNewOpaqueToken();
     $now = time();
     $result = workerAccountWithStore(static function (array &$state) use (
-        $ip, $email, $firstName, $lastName, $phone, $county, $city, $passwordHash, $token, $now
+        $ip, $email, $firstName, $lastName, $phone, $county, $city, $password, $passwordHash, $token, $now, $role
     ): array {
         if (!workerAccountConsumeLimit($state, 'register-ip', $ip, 3, 3600)
             || !workerAccountConsumeLimit($state, 'register-email', $email, 5, 3600)) {
@@ -154,8 +179,22 @@ if ($action === 'register') {
         }
         $existing = workerAccountFindByEmail($state, $email);
         if ($existing !== null) {
-            // Do not replace an account's pending credentials before email
-            // ownership is proven. Its owner can use the reset-token flow.
+            // A pending registration can only be retried by proving possession
+            // of its original password. Never replace its profile or credentials.
+            $pending = workerAccountRotatePendingVerification(
+                $state,
+                $email,
+                $role,
+                $password,
+                $token,
+                $now
+            );
+            if ($pending !== null) {
+                return [[
+                    'sendVerification' => true,
+                    'firstName' => $pending['firstName'],
+                ], true];
+            }
             return [['sendVerification' => false], true];
         }
         if (count($state['accounts']) >= 50000) {
@@ -163,6 +202,7 @@ if ($action === 'register') {
         }
         $account = [
             'id' => bin2hex(random_bytes(16)),
+            'role' => $role,
             'verified' => false,
             'sessionVersion' => 1,
             'firstName' => $firstName,
@@ -199,11 +239,11 @@ if ($action === 'register') {
             'message' => 'Ha új fiók hozható létre, érkezik megerősítő levél. Ha már van fiókja vagy nem kap levelet, kérjen jelszó-megújító hivatkozást.',
         ]);
     }
-    $emailSent = workerAccountSendVerification($email, (string)$outcome['firstName'], $token);
+    $emailSent = workerAccountSendVerification($email, (string)$outcome['firstName'], $token, $role);
     if (!$emailSent) {
         error_log('Worker-account verification email delivery failed.');
         workerAccountJsonResponse(503, [
-            'error' => 'A fiók még nincs aktiválva: a megerősítő levelet most nem sikerült elküldeni. Próbáljon később jelszó-megújító hivatkozást kérni.',
+            'error' => 'A fiók még nincs aktiválva: a megerősítő levelet most nem sikerült elküldeni. Próbálja meg később újra ugyanazzal az e-mail-címmel és jelszóval.',
         ]);
     }
     workerAccountJsonResponse(200, [
@@ -219,13 +259,13 @@ if ($action === 'login') {
     if ($email === null || $password === null || $ip === null) {
         workerAccountJsonResponse(422, ['error' => 'Adja meg a regisztrált e-mail-címét és jelszavát.']);
     }
-    $result = workerAccountWithStore(static function (array &$state) use ($ip, $email): array {
+    $result = workerAccountWithStore(static function (array &$state) use ($ip, $email, $role): array {
         $ipAllowed = workerAccountConsumeLimit($state, 'login-ip', $ip, 12, 900);
         $emailAllowed = workerAccountConsumeLimit($state, 'login-email', $email, 6, 900);
         if (!$ipAllowed || !$emailAllowed) {
             return [['error' => 'Túl sok belépési kísérlet történt. Várjon, majd próbálja újra.'], true];
         }
-        $account = workerAccountFindByEmail($state, $email);
+        $account = workerAccountFindByEmailAndRole($state, $email, $role);
         if ($account === null) {
             return [[
                 'passwordHash' => '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi.',
@@ -239,6 +279,7 @@ if ($action === 'login') {
             'verified' => ($account['verified'] ?? false) === true,
             'id' => $account['id'],
             'sessionVersion' => (int)($account['sessionVersion'] ?? 1),
+            'role' => workerAccountRole($account),
         ], true];
     });
     if ($result === null || !is_array($result[0] ?? null)) {
@@ -250,13 +291,14 @@ if ($action === 'login') {
         workerAccountJsonResponse($status, ['error' => $outcome['error']]);
     }
     $passwordMatches = password_verify($password, (string)$outcome['passwordHash']);
-    if (!$passwordMatches || ($outcome['verified'] ?? false) !== true || !is_string($outcome['id'] ?? null)) {
+    if (!$passwordMatches || ($outcome['verified'] ?? false) !== true
+        || ($outcome['role'] ?? null) !== $role || !is_string($outcome['id'] ?? null)) {
         workerAccountJsonResponse(401, ['error' => 'A megadott e-mail-cím vagy jelszó nem megfelelő, vagy a fiók még nincs megerősítve.']);
     }
     if (!workerAccountRotateSession((string)$outcome['id'], (int)$outcome['sessionVersion'])) {
         workerAccountJsonResponse(503, ['error' => 'A biztonságos munkamenetet nem sikerült létrehozni. Próbálja újra.']);
     }
-    $account = workerCurrentAccount();
+    $account = workerCurrentAccount($role);
     if ($account === null) {
         workerAccountEndSession();
         workerAccountJsonResponse(401, ['error' => 'A fiók hitelesítési állapota közben megváltozott. Jelentkezzen be újra.']);
@@ -269,7 +311,7 @@ if ($action === 'login') {
 }
 
 if ($action === 'logout') {
-    if (workerCurrentAccount() === null) {
+    if (workerCurrentAccount($role) === null) {
         workerAccountJsonResponse(401, ['error' => 'Nincs aktív, ellenőrzött munkakeresői fiók.']);
     }
     workerAccountEndSession();
@@ -283,7 +325,7 @@ if ($action === 'verify') {
     }
     $tokenHash = workerAccountTokenHash($token);
     $now = time();
-    $result = workerAccountWithStore(static function (array &$state) use ($tokenHash, $now): array {
+    $result = workerAccountWithStore(static function (array &$state) use ($tokenHash, $now, $role): array {
         foreach ($state['accounts'] as $index => $account) {
             if (!is_array($account) || !is_string($account['verificationTokenHash'] ?? null)) {
                 continue;
@@ -291,7 +333,8 @@ if ($action === 'verify') {
             if (!hash_equals($account['verificationTokenHash'], $tokenHash)
                 || !is_int($account['verificationExpiresAt'] ?? null)
                 || $account['verificationExpiresAt'] < $now
-                || ($account['verified'] ?? false) !== false) {
+                || ($account['verified'] ?? false) !== false
+                || workerAccountRole($account) !== $role) {
                 continue;
             }
             $account['verified'] = true;
@@ -316,7 +359,7 @@ if ($action === 'verify') {
     if (!workerAccountRotateSession($outcome['id'], $outcome['sessionVersion'])) {
         workerAccountJsonResponse(503, ['error' => 'A megerősítés sikerült, de a bejelentkezést nem sikerült elindítani. Jelentkezzen be az oldalon.']);
     }
-    $account = workerCurrentAccount();
+    $account = workerCurrentAccount($role);
     if ($account === null) {
         workerAccountEndSession();
         workerAccountJsonResponse(401, ['error' => 'A fiók hitelesítési állapota közben megváltozott. Jelentkezzen be újra.']);
@@ -337,13 +380,13 @@ if ($action === 'reset-request') {
     }
     $token = workerAccountNewOpaqueToken();
     $now = time();
-    $result = workerAccountWithStore(static function (array &$state) use ($ip, $email, $token, $now): array {
+    $result = workerAccountWithStore(static function (array &$state) use ($ip, $email, $token, $now, $role): array {
         $ipAllowed = workerAccountConsumeLimit($state, 'reset-ip', $ip, 4, 3600);
         $emailAllowed = workerAccountConsumeLimit($state, 'reset-email', $email, 3, 86400);
         if (!$ipAllowed || !$emailAllowed) {
             return [['error' => 'Túl sok jelszó-megújítási kérés érkezett. Próbálja újra később.'], true];
         }
-        $account = workerAccountFindByEmail($state, $email);
+        $account = workerAccountFindByEmailAndRole($state, $email, $role);
         if ($account === null) {
             return [['sent' => false], true];
         }
@@ -365,7 +408,7 @@ if ($action === 'reset-request') {
         workerAccountJsonResponse(429, ['error' => $outcome['error']]);
     }
     $sent = ($outcome['sent'] ?? false) === true
-        ? workerAccountSendReset($outcome['email'], $outcome['firstName'], $token)
+        ? workerAccountSendReset($outcome['email'], $outcome['firstName'], $token, $role)
         : true;
     if (!$sent) {
         // Keep the public response indistinguishable from an unknown address.
@@ -394,12 +437,13 @@ if ($action === 'reset') {
     }
     $tokenHash = workerAccountTokenHash($token);
     $now = time();
-    $result = workerAccountWithStore(static function (array &$state) use ($tokenHash, $passwordHash, $now): array {
+    $result = workerAccountWithStore(static function (array &$state) use ($tokenHash, $passwordHash, $now, $role): array {
         foreach ($state['accounts'] as $index => $account) {
             if (!is_array($account) || !is_string($account['resetTokenHash'] ?? null)
                 || !hash_equals($account['resetTokenHash'], $tokenHash)
                 || !is_int($account['resetExpiresAt'] ?? null)
-                || $account['resetExpiresAt'] < $now) {
+                || $account['resetExpiresAt'] < $now
+                || workerAccountRole($account) !== $role) {
                 continue;
             }
             $account['passwordHash'] = $passwordHash;

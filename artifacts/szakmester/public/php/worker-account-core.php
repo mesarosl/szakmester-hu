@@ -253,6 +253,53 @@ function workerAccountFindByEmail(array $state, string $email): ?array
     return null;
 }
 
+function workerAccountRole(array $account): string
+{
+    if (!array_key_exists('role', $account)) {
+        return 'worker';
+    }
+    $role = $account['role'];
+    return is_string($role) && in_array($role, ['worker', 'master', 'megrendelo'], true) ? $role : '';
+}
+
+function workerAccountFindByEmailAndRole(array $state, string $email, string $role): ?array
+{
+    foreach ($state['accounts'] as $index => $account) {
+        if (is_array($account) && isset($account['email'])
+            && hash_equals((string)$account['email'], $email)
+            && workerAccountRole($account) === $role) {
+            $account['_index'] = $index;
+            return $account;
+        }
+    }
+    return null;
+}
+
+function workerAccountRotatePendingVerification(
+    array &$state,
+    string $email,
+    string $role,
+    string $password,
+    string $token,
+    int $now
+): ?array {
+    $account = workerAccountFindByEmail($state, $email);
+    if ($account === null
+        || ($account['verified'] ?? null) !== false
+        || workerAccountRole($account) !== $role
+        || !is_string($account['passwordHash'] ?? null)
+        || !password_verify($password, $account['passwordHash'])) {
+        return null;
+    }
+
+    $account['verificationTokenHash'] = workerAccountTokenHash($token);
+    $account['verificationExpiresAt'] = $now + WORKER_ACCOUNT_VERIFY_TTL;
+    $account['updatedAt'] = gmdate('c', $now);
+    $state['accounts'][$account['_index']] = $account;
+
+    return ['firstName' => (string)($account['firstName'] ?? '')];
+}
+
 function workerAccountConsumeLimit(array &$state, string $scope, string $identity, int $maximum, int $window): bool
 {
     $key = $scope . ':' . hash('sha256', $identity);
@@ -461,7 +508,7 @@ function workerValidCsrf(string $token): bool
         && hash_equals($_SESSION['worker_csrf'], $token);
 }
 
-function workerCurrentAccount(): ?array
+function workerCurrentAccount(string $expectedRole = 'worker'): ?array
 {
     if (session_status() !== PHP_SESSION_ACTIVE
         || session_name() !== WORKER_ACCOUNT_SESSION_NAME
@@ -471,7 +518,7 @@ function workerCurrentAccount(): ?array
     }
 
     $accountId = $_SESSION['worker_account_id'];
-    $result = workerAccountWithStore(static function (array &$state) use ($accountId): array {
+    $result = workerAccountWithStore(static function (array &$state) use ($accountId, $expectedRole): array {
         foreach ($state['accounts'] as $account) {
             if (is_array($account) && isset($account['id'])
                 && is_string($account['id']) && hash_equals($account['id'], $accountId)
@@ -479,17 +526,9 @@ function workerCurrentAccount(): ?array
                 && isset($_SESSION['worker_session_version'])
                 && is_int($_SESSION['worker_session_version'])
                 && $_SESSION['worker_session_version'] === $account['sessionVersion']
-                && ($account['verified'] ?? null) === true) {
-                return [[
-                    'id' => $account['id'],
-                    'verified' => true,
-                    'firstName' => $account['firstName'] ?? '',
-                    'lastName' => $account['lastName'] ?? '',
-                    'email' => $account['email'] ?? '',
-                    'phone' => $account['phone'] ?? '',
-                    'county' => $account['county'] ?? '',
-                    'city' => $account['city'] ?? '',
-                ], false];
+                && ($account['verified'] ?? null) === true
+                && workerAccountRole($account) === $expectedRole) {
+                return [workerAccountPublicIdentity($account), false];
             }
         }
         return [null, false];
@@ -532,13 +571,14 @@ function workerAccountPublicIdentity(array $account): array
 {
     return [
         'id' => (string)$account['id'],
+        'role' => workerAccountRole($account),
         'verified' => true,
-        'firstName' => (string)$account['firstName'],
-        'lastName' => (string)$account['lastName'],
-        'email' => (string)$account['email'],
-        'phone' => (string)$account['phone'],
-        'county' => (string)$account['county'],
-        'city' => (string)$account['city'],
+        'firstName' => (string)($account['firstName'] ?? ''),
+        'lastName' => (string)($account['lastName'] ?? ''),
+        'email' => (string)($account['email'] ?? ''),
+        'phone' => (string)($account['phone'] ?? ''),
+        'county' => (string)($account['county'] ?? ''),
+        'city' => (string)($account['city'] ?? ''),
     ];
 }
 

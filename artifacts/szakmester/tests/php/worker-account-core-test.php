@@ -62,6 +62,9 @@ try {
     workerAccountTestAssert(workerAccountNormalizePhone('abc123') === null, 'Non-phone characters should be rejected.');
     workerAccountTestAssert(workerAccountValidatePassword('abcdefghijkl') === 'abcdefghijkl', 'A 12-character password should pass.');
     workerAccountTestAssert(workerAccountValidatePassword('short') === null, 'A short password should fail.');
+    workerAccountTestAssert(workerAccountRole(['email' => 'legacy@example.com']) === 'worker', 'Legacy records without a role must remain worker accounts.');
+    workerAccountTestAssert(workerAccountRole(['role' => 'master']) === 'master', 'The master role should be preserved.');
+    workerAccountTestAssert(workerAccountRole(['role' => 'unknown']) === '', 'An invalid persisted role must fail closed.');
 
     $secret = workerAccountNewOpaqueToken();
     workerAccountTestAssert(preg_match('/^[a-f0-9]{64}$/', $secret) === 1, 'Opaque tokens should contain 256 bits of hexadecimal entropy.');
@@ -90,6 +93,116 @@ try {
         return [true, true];
     });
     workerAccountTestAssert(is_array($saved) && $saved[0] === true, 'The locked account store should accept a valid update.');
+    $masterFixture = [
+        'id' => 'master-account-test-id',
+        'role' => 'master',
+        'verified' => true,
+        'sessionVersion' => 1,
+        'firstName' => 'Mester',
+        'lastName' => 'Példa',
+        'email' => 'master@example.com',
+        'phone' => '',
+        'county' => '',
+        'city' => '',
+        'passwordHash' => password_hash('master-correct-password', PASSWORD_DEFAULT),
+    ];
+    $savedMaster = workerAccountWithStore(static function (array &$state) use ($masterFixture): array {
+        $state['accounts'][] = $masterFixture;
+        return [true, true];
+    });
+    workerAccountTestAssert(is_array($savedMaster) && $savedMaster[0] === true, 'A separate master-role account should share the existing account store.');
+    $legacyLookup = workerAccountWithStore(static function (array &$state): array {
+        return [
+            [
+                'legacyWorker' => workerAccountFindByEmailAndRole($state, 'eva@example.com', 'worker'),
+                'masterMismatch' => workerAccountFindByEmailAndRole($state, 'eva@example.com', 'master'),
+            ],
+            false,
+        ];
+    });
+    workerAccountTestAssert(
+        is_array($legacyLookup)
+            && is_array($legacyLookup[0]['legacyWorker'] ?? null)
+            && ($legacyLookup[0]['masterMismatch'] ?? null) === null,
+        'A legacy worker email must not authenticate as a master account.'
+    );
+    $crossRoleLookup = workerAccountWithStore(static function (array &$state): array {
+        return [workerAccountFindByEmailAndRole($state, 'master@example.com', 'worker'), false];
+    });
+    workerAccountTestAssert(is_array($crossRoleLookup) && $crossRoleLookup[0] === null, 'Role-specific lookup must reject cross-role access.');
+    $pendingPasswordHash = password_hash('pending-original-password', PASSWORD_DEFAULT);
+    $pendingFixture = [
+        'id' => 'pending-account-test-id',
+        'role' => 'megrendelo',
+        'verified' => false,
+        'sessionVersion' => 1,
+        'firstName' => 'Megrendelő',
+        'lastName' => 'Példa',
+        'email' => 'pending@example.com',
+        'phone' => '',
+        'county' => '',
+        'city' => '',
+        'passwordHash' => $pendingPasswordHash,
+        'verificationTokenHash' => workerAccountTokenHash(str_repeat('a', 64)),
+        'verificationExpiresAt' => time() - 1,
+        'createdAt' => gmdate('c'),
+        'updatedAt' => gmdate('c'),
+    ];
+    $pendingState = ['accounts' => [$pendingFixture]];
+    $wrongPasswordState = $pendingState;
+    $wrongPasswordRetry = workerAccountRotatePendingVerification(
+        $wrongPasswordState,
+        'pending@example.com',
+        'megrendelo',
+        'different-password',
+        str_repeat('b', 64),
+        time()
+    );
+    workerAccountTestAssert($wrongPasswordRetry === null && $wrongPasswordState === $pendingState, 'A pending signup retry must not rotate its token for a different password.');
+    $wrongRoleState = $pendingState;
+    $wrongRoleRetry = workerAccountRotatePendingVerification(
+        $wrongRoleState,
+        'pending@example.com',
+        'master',
+        'pending-original-password',
+        str_repeat('c', 64),
+        time()
+    );
+    workerAccountTestAssert($wrongRoleRetry === null && $wrongRoleState === $pendingState, 'A pending signup retry must preserve exact role and global email uniqueness.');
+    $newVerificationToken = str_repeat('d', 64);
+    $retryNow = time();
+    $pendingRetry = workerAccountRotatePendingVerification(
+        $pendingState,
+        'pending@example.com',
+        'megrendelo',
+        'pending-original-password',
+        $newVerificationToken,
+        $retryNow
+    );
+    workerAccountTestAssert(is_array($pendingRetry) && $pendingRetry['firstName'] === 'Megrendelő', 'The original pending account owner should be able to retry verification.');
+    workerAccountTestAssert(
+        $pendingState['accounts'][0]['verificationTokenHash'] === workerAccountTokenHash($newVerificationToken)
+            && $pendingState['accounts'][0]['verificationExpiresAt'] === $retryNow + WORKER_ACCOUNT_VERIFY_TTL,
+        'A retry must rotate the stored token hash and extend its validity.'
+    );
+    workerAccountTestAssert(
+        $pendingState['accounts'][0]['passwordHash'] === $pendingPasswordHash
+            && $pendingState['accounts'][0]['role'] === 'megrendelo'
+            && $pendingState['accounts'][0]['firstName'] === 'Megrendelő',
+        'A pending verification retry must not overwrite credentials, role, or profile fields.'
+    );
+    $verifiedState = ['accounts' => [$fixture]];
+    workerAccountTestAssert(
+        workerAccountRotatePendingVerification(
+            $verifiedState,
+            'eva@example.com',
+            'worker',
+            'correct-horse-battery',
+            str_repeat('e', 64),
+            time()
+        ) === null,
+        'Verified duplicate accounts must never be re-registered or have verification tokens rotated.'
+    );
     workerAccountTestAssert(is_file($private . '/worker-accounts.json'), 'The account JSON should be written only to private storage.');
     $storePermissions = fileperms($private . '/worker-accounts.json');
     workerAccountTestAssert(is_int($storePermissions) && ($storePermissions & 0077) === 0, 'The account JSON must be owner-only.');
@@ -155,8 +268,15 @@ try {
     workerAccountTestAssert(!workerValidCsrf('not-the-session-token'), 'A token from another session should fail.');
     workerAccountTestAssert(workerAccountRotateSession($fixture['id'], 3), 'The login path should regenerate the session and bind the verified account.');
     workerAccountTestAssert(workerCurrentAccount()['email'] === 'eva@example.com', 'The current account should expose its verified identity to same-site PHP callers.');
+    workerAccountTestAssert(workerCurrentAccount()['role'] === 'worker', 'Legacy worker identity should explicitly expose its worker role.');
+    workerAccountTestAssert(workerCurrentAccount('master') === null, 'A worker session must not satisfy a master status/profile check.');
     workerAccountTestAssert(workerOwnsProfileRecord(['ownerAccountId' => $fixture['id']]), 'The active account should own its own record.');
     workerAccountTestAssert(!workerOwnsProfileRecord(['ownerAccountId' => 'some-other-account']), 'The active account must not own another account record.');
+    workerAccountTestAssert(workerAccountRotateSession($masterFixture['id'], 1), 'A master login should use the shared session mechanism.');
+    workerAccountTestAssert(workerCurrentAccount('master')['role'] === 'master', 'A master session should expose its exact role.');
+    workerAccountTestAssert(workerCurrentAccount() === null, 'A master session must not be treated as a worker for current profile access.');
+    workerAccountTestAssert(!workerOwnsProfileRecord(['ownerAccountId' => $masterFixture['id']]), 'Master sessions must not own worker profile records.');
+    workerAccountTestAssert(workerAccountRotateSession($fixture['id'], 3), 'The worker session should be restorable for revocation checks.');
 
     $rotated = workerAccountWithStore(static function (array &$state): array {
         $state['accounts'][0]['sessionVersion'] = 4;
