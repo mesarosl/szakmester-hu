@@ -294,6 +294,7 @@ export function PausedWorkerSearch() {
               <p className="worker-search__eyebrow"><span /> SZAKMESTER.HU / MUNKÁT KERESŐK</p>
               <h1 data-testid="text-worker-search-heading">Találja meg<br /><em>a megfelelő embert.</em></h1>
               <p className="worker-search__lead">Keressen jóváhagyott munkakeresői profilokat szakma, vállalt helyszín és munkarend szerint.</p>
+              <p className="worker-search__free"><strong>0 Ft</strong><span>A munkát kereső hirdetése és munkakeresése díjmentes. A nyilvános megjelenés jelenleg szünetel.</span></p>
             </div>
             <div className="worker-search__hero-aside" aria-hidden="true">
               <span className="worker-search__hero-aside-index">01 / MUNKAKERESŐK</span>

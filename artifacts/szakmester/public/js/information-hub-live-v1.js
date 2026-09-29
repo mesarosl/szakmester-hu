@@ -13,13 +13,13 @@
       notice: "Jelenleg a jelentkezési űrlap csak adminisztrátori ellenőrzésre küld adatlapot; nem hoz létre belépési fiókot. A külföldi társoldali megjelenés fejlesztés alatt áll, a nyilvános munkafeladat-feladás pedig szünetel.",
       image: "worker-profile.svg",
       alt: "Munkakeresői profil szemléltető illusztrációja",
-      takeaways: ["A bemutató tervezett működést ismertet.", "Az adatlap még nem hoz létre belépési fiókot."],
+      takeaways: ["A munkakeresői hirdetés 0 Ft; a munkakeresés 0 Ft.", "Az adatlap még nem hoz létre belépési fiókot; a nyilvános megjelenés szünetel."],
       details: ["A külföldi társoldali megjelenés fejlesztés alatt áll. A nyilvános munkafeladat-feladás jelenleg szünetel."]
     },
     {
-      title: "1. Ingyenes regisztráció, valódi adatokkal",
+      title: "1. A hirdetésed 0 Ft – valódi adatokkal",
       image: "worker-profile.svg", alt: "Munkakeresői profil szemléltető illusztrációja",
-      takeaways: ["A munkakeresés, a tervezett fiók és a hirdetésfeladás díjmentes.", "A nyilvános profil lehet anonim vagy névvel megjelenő."],
+      takeaways: ["A munkakeresés, a tervezett fiók és a munkakeresői hirdetés egyaránt 0 Ft.", "A nyilvános profil lehet anonim vagy névvel megjelenő."],
       details: ["A regisztrációhoz valós személyes adatokat adsz meg; ezek nem kerülnek automatikusan a nyilvános profilra.", "Névvel is megjelenhetsz keresztnévvel vagy becenévvel, vezetéknév nélkül – például: Ilona 26."]
     },
     {
@@ -60,11 +60,11 @@
       intro: "Így jut el a feladatod a közeledben dolgozó mesterekhez.",
       notice: "Jelenleg tájékoztató: a nyilvános feladatfeladás átmenetileg szünetel.",
       image: "job-steps.svg", alt: "Munkafeladat útja a feladástól az ajánlatig",
-      takeaways: ["A feladatfeladás és az ajánlatkérés ingyenes.", "A leírás a közelben dolgozó mesterekhez juthat el."],
-      details: ["Ez a tájékoztató a tervezett működést mutatja be; a nyilvános feladatfeladás jelenleg szünetel."]
+      takeaways: ["A munka meghirdetése 0 Ft, az ajánlatkérés 0 Ft a megrendelőnek.", "A leírás a közelben dolgozó mesterekhez juthat el; a feladás jelenleg szünetel."],
+      details: ["Ez a tájékoztató a tervezett működést mutatja be; a nyilvános feladatfeladás jelenleg szünetel.", "A 0 Ft a hirdetésre és az ajánlatkérésre vonatkozik, az elvégzett munka díjáról a mesterrel kell megállapodni."]
     },
     {
-      title: "1. Feladod a munkát – ingyen",
+      title: "1. Meghirdeted a munkát – 0 Ft",
       image: "job-steps.svg", alt: "Munkafeladat feladásának lépései",
       takeaways: ["Leírod a munkát, kiválasztod a szakmát és a települést.", "Az utca és a házszám nem kerül közzétételre."],
       details: ["Regisztrálsz, majd leírod, milyen munkát kell elvégezni.", "Választasz nevet és kapcsolattartást: telefon vagy e-mail. A feladat feladása és az ajánlatkérés ingyenes; az elvégzett munka díjáról később egyeztek meg."]
@@ -152,6 +152,102 @@
       .ih-category-info__topics{grid-template-columns:1fr}
     }
     @media(prefers-reduced-motion:reduce){.ih-live-guide *,.ih-category-info *{scroll-behavior:auto!important;transition:none!important}}
+    /* A compact editorial layout, distinct from the old beige information boxes. */
+    .ih-live-guide{width:min(100% - 32px,1120px);margin:34px auto 46px}
+    .ih-live-guide__card{border:1px solid #ced8e2;border-radius:25px;background:#fffaf2;box-shadow:0 22px 60px rgba(13,35,71,.14)}
+    .ih-live-guide--worker .ih-live-guide__card{border-color:#244a73;background:#132c50;color:#fff}
+    .ih-live-guide__warning{padding:12px 28px;border:0;background:#102a4a;color:#fff;font-weight:700}
+    .ih-worker-fee{display:flex;align-items:center;gap:13px;width:fit-content;max-width:640px;margin:20px 0 0;padding:10px 17px;border:1px solid rgba(255,173,117,.45);border-radius:14px;background:rgba(255,156,91,.15);color:#fff4e8}
+    .ih-worker-fee strong{flex:none;color:#ffb376;font-family:"Outfit","DM Sans",sans-serif;font-size:32px;line-height:1}
+    .ih-worker-fee span{font-size:12px;font-weight:650;line-height:1.45}
+    .ih-live-guide--worker .ih-live-guide__warning{background:#0b1b38;color:#f5ebd8}
+    .ih-live-guide__pricing{display:flex;align-items:center;gap:25px;min-height:113px;padding:17px 32px;background:linear-gradient(115deg,#fff0d3 0%,#ffe1b7 62%,#ffd3a2 100%);border-bottom:1px solid rgba(170,102,36,.16)}
+    .ih-live-guide--worker .ih-live-guide__pricing{background:linear-gradient(115deg,#f47722 0%,#fa9a4d 100%)}
+    .ih-live-guide__price{color:#102a4a;font-family:"Outfit","DM Sans",sans-serif;font-size:clamp(48px,6vw,82px);font-weight:900;line-height:.84;letter-spacing:-.08em;white-space:nowrap}
+    .ih-live-guide__pricing-text{display:grid;gap:5px;padding-left:22px;border-left:1px solid rgba(16,42,74,.22);color:#102a4a}
+    .ih-live-guide__pricing-text strong{font-size:clamp(15px,1.7vw,21px);line-height:1.2}
+    .ih-live-guide__pricing-text span{font-size:13px;line-height:1.4}
+    .ih-live-guide__body{grid-template-columns:minmax(0,1fr) minmax(210px,34%);min-height:300px;gap:32px;padding:30px 32px}
+    .ih-live-guide__eyebrow{width:fit-content;margin-bottom:14px;padding:7px 12px;border-radius:100px;background:#e9eff4;color:#21446e}
+    .ih-live-guide--worker .ih-live-guide__eyebrow{background:#244a73;color:#ffcb88}
+    .ih-live-guide__title{max-width:660px;font-family:"Outfit","DM Sans",sans-serif;font-size:clamp(29px,3.4vw,46px);letter-spacing:-.045em;line-height:1.07}
+    .ih-live-guide__takeaways{gap:12px;margin-top:20px}
+    .ih-live-guide__takeaways li{padding-left:23px;font-size:15px;font-weight:600}
+    .ih-live-guide__takeaways li:before{width:10px;height:10px;background:#f27321;box-shadow:0 0 0 4px #fde5d0}
+    .ih-live-guide__details{margin-top:24px}
+    .ih-live-guide__details summary{font-size:14px}
+    .ih-live-guide__art{position:relative;min-height:245px;padding:22px;border-radius:21px;background:radial-gradient(circle at 70% 22%,#fff6e8 0%,transparent 48%),linear-gradient(145deg,#dee9ee,#bed4dd);overflow:hidden}
+    .ih-live-guide__art:before{position:absolute;inset:12px;border:1px solid rgba(16,42,74,.12);border-radius:16px;content:"";pointer-events:none}
+    .ih-live-guide--worker .ih-live-guide__art{background:radial-gradient(circle at 70% 25%,#386c99,#102643 72%)}
+    .ih-live-guide__art img{position:relative;height:230px;filter:drop-shadow(0 12px 14px rgba(16,42,74,.14))}
+    .ih-live-guide__controls{min-height:66px;padding:11px 24px 14px;border-top:1px solid rgba(16,42,74,.12);background:#f2f5f4}
+    .ih-live-guide--worker .ih-live-guide__controls{background:#e7edef}
+    .ih-live-guide__controls button{border-radius:12px}
+    .ih-category-info{position:relative;overflow:hidden;width:min(100% - 32px,1120px);margin:26px auto 42px;padding:32px;border:0;border-radius:24px;background:radial-gradient(circle at 95% 0%,#345484 0%,transparent 42%),#132b50;color:white;box-shadow:0 22px 58px rgba(12,33,66,.2)}
+    .ih-category-info:before{position:absolute;top:-70px;right:-60px;width:250px;height:250px;border:1px solid rgba(255,255,255,.16);border-radius:50%;content:"";pointer-events:none}
+    .ih-category-info__eyebrow{color:#ffad6c;font-size:11px}
+    .ih-category-info h2{position:relative;max-width:730px;color:#fff;font-family:"Outfit","DM Sans",sans-serif;font-size:clamp(27px,3.5vw,43px);letter-spacing:-.045em}
+    .ih-category-info__intro{max-width:790px;margin:13px 0 25px;color:#d4e1ee;font-size:15px}
+    .ih-category-info__topics{gap:14px}
+    .ih-category-info__topic{position:relative;display:flex;flex-direction:column;min-height:235px;padding:23px;border:1px solid rgba(255,255,255,.17);border-radius:17px;background:#fffaf2;box-shadow:0 10px 25px rgba(3,15,34,.13);transition:transform .2s,box-shadow .2s}
+    .ih-category-info__topic:hover{transform:translateY(-5px);box-shadow:0 18px 32px rgba(3,15,34,.2)}
+    .ih-category-info__topic h3{margin:0 0 10px;font-size:21px;letter-spacing:-.02em}
+    .ih-category-info__topic p{font-size:13px;line-height:1.55}
+    .ih-category-info__topic a{margin-top:auto;padding-top:22px;color:#98410f;font-size:13px}
+    .ih-category-info__fee{align-self:flex-start;margin-bottom:22px;padding:6px 11px;border-radius:100px;background:#ffdfbd;color:#703110;font-size:12px;font-weight:900;letter-spacing:.04em}
+    .ih-category-info__fee--master{background:#dde7f0;color:#24466b}
+    .ih-master-quote{display:flex;align-items:center;gap:18px;margin:26px auto 15px;padding:16px 24px;width:min(100% - 32px,1120px);border-radius:19px;background:linear-gradient(110deg,#142f54,#285484);color:#fff;box-shadow:0 16px 34px rgba(12,33,66,.18)}
+    .ih-master-quote strong{flex:none;color:#ffb376;font-family:"Outfit","DM Sans",sans-serif;font-size:clamp(25px,3vw,38px);letter-spacing:-.04em}
+    .ih-master-quote span{font-size:14px;font-weight:650;line-height:1.5}
+    .master-guide-live:not(.ih-upgraded-master){max-width:1050px;width:min(100% - 32px,1050px);margin:30px auto 24px}
+    .master-guide-live:not(.ih-upgraded-master) .master-guide-live__card{padding:30px 34px;border:1px solid #c7d9dc;border-radius:23px;background:linear-gradient(125deg,#fffaf2 50%,#edf3f1);box-shadow:0 25px 60px rgba(12,33,66,.13)}
+    .master-guide-live:not(.ih-upgraded-master) .master-guide-live__top{margin-bottom:23px}
+    .master-guide-live:not(.ih-upgraded-master) .master-guide-live__eyebrow{padding:8px 12px;border-radius:100px;background:#e8eef0;color:#21446e}
+    .master-guide-live:not(.ih-upgraded-master) .master-guide-live__body{grid-template-columns:minmax(0,1fr) minmax(200px,32%);gap:29px}
+    .master-guide-live:not(.ih-upgraded-master) .master-guide-live__title{font-family:"Outfit","DM Sans",sans-serif;font-size:clamp(29px,3.4vw,43px);line-height:1.08;letter-spacing:-.045em}
+    .master-guide-live:not(.ih-upgraded-master) .master-guide-live__takeaways{gap:11px;margin-top:22px}
+    .master-guide-live:not(.ih-upgraded-master) .master-guide-live__takeaways li{font-size:15px}
+    .master-guide-live:not(.ih-upgraded-master) .master-guide-live__art{min-height:260px;border-radius:20px;background:radial-gradient(circle at 72% 18%,#faf5e9,#cbdfe0 75%)}
+    .master-guide-live:not(.ih-upgraded-master) .master-guide-live__art img{height:225px}
+    .ih-upgraded-master{width:min(100% - 32px,1120px);max-width:none;filter:drop-shadow(0 22px 35px rgba(12,33,66,.14))}
+    .ih-upgraded-master .master-guide-live__card{padding:30px 32px;border:1px solid #d4dee4;border-radius:24px;background:#fffaf2}
+    .ih-upgraded-master .master-guide-live__top{margin-bottom:22px}
+    .ih-upgraded-master .master-guide-live__body{grid-template-columns:minmax(0,1fr) minmax(210px,34%);gap:32px}
+    .ih-upgraded-master .master-guide-live__eyebrow{padding:8px 12px;border-radius:100px;background:#e9eff4;color:#21446e}
+    .ih-upgraded-master .master-guide-live__title{font-family:"Outfit","DM Sans",sans-serif;font-size:clamp(29px,3.4vw,44px);line-height:1.08;letter-spacing:-.045em}
+    .ih-upgraded-master .master-guide-live__takeaways{gap:11px;margin-top:22px}
+    .ih-upgraded-master .master-guide-live__takeaways li{font-size:15px}
+    .ih-upgraded-master .master-guide-live__art{min-height:260px;border-radius:20px;background:radial-gradient(circle at 75% 20%,#f9f3e9,#cfdee4 72%)}
+    .ih-upgraded-master .master-guide-live__art img{height:225px}
+    .ih-upgraded-master .master-guide-live__controls button{border-radius:11px}
+    @media(max-width:650px){
+      .ih-live-guide{margin:22px auto 34px}
+      .ih-live-guide__card{border-radius:19px}
+      .ih-live-guide__warning{padding:11px 17px;font-size:12px}
+      .ih-live-guide__pricing{min-height:96px;gap:15px;padding:16px}
+      .ih-live-guide__price{font-size:53px}
+      .ih-live-guide__pricing-text{gap:2px;padding-left:13px}
+      .ih-live-guide__pricing-text strong{font-size:14px}
+      .ih-live-guide__pricing-text span{font-size:11px}
+      .ih-live-guide__body{grid-template-columns:minmax(0,1fr);gap:20px;padding:22px 18px}
+      .ih-live-guide__title{font-size:30px}
+      .ih-live-guide__takeaways li{font-size:14px}
+      .ih-live-guide__art{min-height:160px}
+      .ih-live-guide__art img{height:155px}
+      .ih-category-info{padding:23px 18px}
+      .ih-category-info__topic{min-height:0;padding:20px}
+      .ih-master-quote{align-items:flex-start;flex-direction:column;gap:4px;padding:17px}
+      .master-guide-live:not(.ih-upgraded-master) .master-guide-live__card{padding:20px 17px}
+      .master-guide-live:not(.ih-upgraded-master) .master-guide-live__body{grid-template-columns:minmax(0,1fr);gap:18px}
+      .master-guide-live:not(.ih-upgraded-master) .master-guide-live__title{font-size:29px}
+      .master-guide-live:not(.ih-upgraded-master) .master-guide-live__art{min-height:170px}
+      .master-guide-live:not(.ih-upgraded-master) .master-guide-live__art img{height:150px}
+      .ih-upgraded-master .master-guide-live__card{padding:20px 17px}
+      .ih-upgraded-master .master-guide-live__body{grid-template-columns:minmax(0,1fr);gap:18px}
+      .ih-upgraded-master .master-guide-live__title{font-size:29px}
+      .ih-upgraded-master .master-guide-live__art{min-height:170px}
+      .ih-upgraded-master .master-guide-live__art img{height:150px}
+    }
   `;
 
   const mounted = new Map();
@@ -198,6 +294,13 @@
     const warning = node("p", "ih-live-guide__warning", kind === "worker"
       ? "Fontos: ez a tervezett munkakeresői profil bemutatója. Az adatlap nem hoz létre fiókot, a nyilvános munkafeladat-feladás pedig szünetel."
       : "Fontos: a nyilvános munkafeladat-feladás jelenleg szünetel. A 24/48 órás szélesebb megjelenés csak tervezett működés, most nem aktív.");
+    const pricing = node("div", "ih-live-guide__pricing");
+    const pricingCopy = node("div", "ih-live-guide__pricing-text");
+    pricingCopy.append(
+      node("strong", "", kind === "worker" ? "Munkakeresői hirdetés és munkakeresés" : "Munka meghirdetése és ajánlatkérés"),
+      node("span", "", kind === "worker" ? "Mindkettő díjmentes a munkát keresőnek · a nyilvános megjelenés most szünetel." : "Mindkettő díjmentes a megrendelőnek · a munka elvégzése nem ingyenes.")
+    );
+    pricing.append(node("span", "ih-live-guide__price", "0 Ft"), pricingCopy);
     const body = node("div", "ih-live-guide__body");
     const copy = node("div", "ih-live-guide__copy");
     const art = node("div", "ih-live-guide__art");
@@ -268,7 +371,7 @@
       render(current + (event.key === "ArrowRight" ? 1 : -1));
     }, { signal });
     controls.append(previous, steps, next, announce);
-    card.append(warning, body);
+    card.append(warning, pricing, body);
     guide.append(card, controls);
     render(0);
     mounted.set(guide, controller);
@@ -300,16 +403,22 @@
 
   function scanMaster(path) {
     const masterRoutes = ["/regisztracio/mester", MASTER_PATH, "/mesterek", "/szakmesterek"];
-    if (!masterRoutes.includes(path) || path === "/regisztracio/mester") return;
+    if (!masterRoutes.includes(path) || path === "/regisztracio/mester") { removeByClass(".ih-master-quote"); return; }
     if (document.querySelector("[data-master-registration-presentation]")) return;
     const guide = document.querySelector(".master-guide-live");
     const availability = document.querySelector(".master-search__availability, .master-live__availability, .master-search__status");
     const panel = document.querySelector(".master-search__panel, .master-live__panel, .master-search-panel, [data-testid='master-search-filters']");
     const destination = availability || panel;
     if (!guide || !destination || !destination.parentNode) return;
+    guide.classList.add("ih-upgraded-master");
     const next = destination.nextSibling;
     if (guide.parentNode !== destination.parentNode || guide !== next) {
       destination.parentNode.insertBefore(guide, next);
+    }
+    if (!destination.parentNode.querySelector(".ih-master-quote")) {
+      const quote = node("div", "ih-master-quote");
+      quote.append(node("strong", "", "Ajánlatkérés: 0 Ft"), node("span", "", "A megrendelőnek az ajánlatkérés díjmentes; a munka díját a mesterrel egyezteti. A nyilvános mesterprofilok jelenleg szünetelnek."));
+      destination.parentNode.insertBefore(quote, guide);
     }
   }
   function scanWorker(path) {
@@ -320,6 +429,13 @@
     const panel = document.querySelector(".worker-search__panel, .worker-live__panel, .job-live__panel");
     const hero = document.querySelector(".worker-search__hero, .worker-live__hero, .job-live__hero");
     const target = availability || results || panel || hero;
+    const headingSibling = hero?.querySelector("h1")?.nextElementSibling;
+    const lead = headingSibling?.tagName === "P" ? headingSibling : hero?.querySelector(".worker-search__lead, .worker-live__lead, p");
+    if (lead && !hero.querySelector(".ih-worker-fee")) {
+      const fee = node("p", "ih-worker-fee");
+      fee.append(node("strong", "", "0 Ft"), node("span", "", "A munkát kereső hirdetése és munkakeresése díjmentes. A nyilvános megjelenés jelenleg szünetel."));
+      lead.after(fee);
+    }
     if (target) placeGuide("worker", workerSlides, target, "after");
   }
   function scanJob(path) {
@@ -354,12 +470,13 @@
     section.append(node("p", "ih-category-info__intro", "A kategóriák segítenek eligazodni a szakmák között. Az alábbi oldalak különböző célokra adnak tájékoztatást; a jelenlegi szüneteltetéseket és feltételeket minden esetben érdemes figyelembe venni."));
     const topics = node("div", "ih-category-info__topics");
     const items = [
-      ["Szakemberek", `${context}a mesterek tervezett bemutatkozásánál a kategóriák és alkategóriák segítenek pontosan leírni a vállalt munkát. Az új mesterregisztráció jelenleg szünetel.`, "Mesterek tájékoztatója", `${MASTER_PATH}${categoryQuery}`],
-      ["Munkát keresők", `${context}a munkakeresői útmutató az adatvédelemről, a tapasztalat bemutatásáról és a tervezett profilról szól. A jelentkezési adatlap nem hoz létre belépési fiókot.`, "Munkakeresők keresőoldala", `${WORKER_PATH}${categoryQuery}`],
-      ["Munkabörze", `${context}a feladatfeladás és ajánlatkérés tervezett folyamatáról, a helyi mesterek elsőbbségéről és az adatok védelméről olvashatsz. A nyilvános feladatfeladás most szünetel.`, "Munkabörze tájékoztató", `${JOB_PATH}${categoryQuery}`]
+      ["Szakemberek", `${context}a szakemberkeresőben a megrendelő ajánlatkérése 0 Ft; a mesterek csomagjai ettől külön fizetősek. A nyilvános mesterprofilok és az új regisztráció jelenleg szünetelnek.`, "Mesterek tájékoztatója", `${MASTER_PATH}${categoryQuery}`],
+      ["Munkát keresők", `${context}a munkakeresői hirdetés 0 Ft, a munkakeresés 0 Ft. A jelentkezési adatlap jelenleg nem hoz létre belépési fiókot, a nyilvános megjelenés szünetel.`, "Munkakeresők keresőoldala", `${WORKER_PATH}${categoryQuery}`],
+      ["Munkabörze", `${context}a munka meghirdetése 0 Ft, az ajánlatkérés 0 Ft a megrendelőnek; a munka díja külön megállapodás. A nyilvános feladatfeladás most szünetel.`, "Munkabörze tájékoztató", `${JOB_PATH}${categoryQuery}`]
     ];
-    items.forEach(([title, text, label, href]) => {
+    items.forEach(([title, text, label, href], index) => {
       const topic = node("article", "ih-category-info__topic");
+      topic.append(node("span", `ih-category-info__fee${index === 0 ? " ih-category-info__fee--master" : ""}`, index === 0 ? "AJÁNLATKÉRÉS · 0 Ft" : index === 1 ? "HIRDETÉS · 0 Ft" : "FELADÁS + AJÁNLAT · 0 Ft"));
       topic.append(node("h3", "", title), node("p", "", text));
       const link = node("a", "", label);
       link.href = href;

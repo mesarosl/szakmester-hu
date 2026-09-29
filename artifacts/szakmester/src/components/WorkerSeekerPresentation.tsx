@@ -4,10 +4,10 @@ import path from "../assets/information-hub/worker-path.svg";
 
 const slides: GuideSlide[] = [
   { title: "Munkát keresel? Mutasd meg, mit tudsz.", image: profile, imageAlt: "Munkakeresői profil és jóváhagyás rajza",
-    takeaways: ["A profil lehetőségeiről tájékozódhatsz; a nyilvános megjelenés jelenleg szünetel.", "A jelentkezési űrlap most csak adminisztrátori ellenőrzésre küld adatlapot, nem hoz létre belépési fiókot."],
+    takeaways: ["A munkakeresői hirdetés feladása 0 Ft, a munkakeresés 0 Ft – jelenleg a nyilvános megjelenés szünetel.", "A jelentkezési űrlap most csak adminisztrátori ellenőrzésre küld adatlapot, nem hoz létre belépési fiókot."],
     details: ["A külföldi társoldali megjelenés fejlesztés alatt áll, a nyilvános munkafeladat-feladás szünetel. A lentiek a tervezett működés feltételei, nem elérhető állásajánlatok."] },
-  { title: "1. Ingyenes profil, valós adatokkal", image: profile, imageAlt: "Munkakeresői profil rajza",
-    takeaways: ["A tervezett fiók, munkakeresés és hirdetésfeladás díjmentes.", "A valós regisztrációs adataid nem kerülnek automatikusan a nyilvános profilra."],
+  { title: "1. A hirdetésed 0 Ft, valós adatokkal", image: profile, imageAlt: "Munkakeresői profil rajza",
+    takeaways: ["A tervezett fiók, a munkakeresés és a munkakeresői hirdetés egyaránt 0 Ft.", "A valós regisztrációs adataid nem kerülnek automatikusan a nyilvános profilra."],
     details: ["A nyilvános megjelenésnél te választasz az anonim vagy a névvel megjelenő profil között.", "Névvel is megjelenhetsz keresztnévvel vagy becenévvel, vezetéknév nélkül – például: Ilona 26."] },
   { title: "2. Óvd a személyes adataidat", image: profile, imageAlt: "Védett profil illusztrációja",
     takeaways: ["Nyilvános profilhoz ne tölts fel önéletrajzot, és ne írj bele elérhetőséget.", "Te döntöd el, kivel osztod meg közvetlenül a kapcsolati adataidat."],
@@ -26,5 +26,5 @@ const slides: GuideSlide[] = [
     details: ["A munkáltatóval való megállapodás nem a Szakmester.hu-n keresztül történik.", "A munkakeresés ingyenes; a platform felől nem terhel jutalék, fizetési vagy szerződéskötési kötelezettség.", "A Szakmester.hu feladata a jóváhagyott hirdetés nyilvánossá tétele, nem a felek közötti tárgyalás. Jelenleg a nyilvános profilmegjelenés szünetel."] },
 ];
 export function WorkerSeekerPresentation() {
-  return <InformationGuide slides={slides} audience="Munkát keresőknek" label="Tájékoztató a munkakeresői profilról" marker="data-worker-seeker-presentation" testId="worker-guide" />;
+  return <InformationGuide slides={slides} audience="Munkát keresőknek" label="Tájékoztató a munkakeresői profilról" marker="data-worker-seeker-presentation" testId="worker-guide" freeHighlights={["Munkakeresői hirdetés: 0 Ft", "Munkakeresés: 0 Ft"]} />;
 }

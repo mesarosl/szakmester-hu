@@ -10,12 +10,13 @@ export type GuideSlide = {
   details: readonly string[];
 };
 
-export function InformationGuide({ slides, audience, label, marker, testId }: {
+export function InformationGuide({ slides, audience, label, marker, testId, freeHighlights }: {
   slides: readonly GuideSlide[];
   audience: string;
   label: string;
   marker: string;
   testId: string;
+  freeHighlights?: readonly string[];
 }) {
   const [current, setCurrent] = useState(0);
   const id = useId();
@@ -36,6 +37,14 @@ export function InformationGuide({ slides, audience, label, marker, testId }: {
             <p className="information-guide__index">Útmutató · {String(current + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}</p>
             <h2 className="information-guide__title">{slide.title}</h2>
             <ul className="information-guide__points">{slide.takeaways.map(point => <li key={point}>{point}</li>)}</ul>
+            {freeHighlights && freeHighlights.length > 0 && (
+              <div className="information-guide__free" data-testid={`${testId}-free-highlights`}>
+                <strong className="information-guide__free-amount">0 Ft</strong>
+                <ul className="information-guide__free-list">
+                  {freeHighlights.map((highlight, index) => <li key={`${index}-${highlight}`}>{highlight}</li>)}
+                </ul>
+              </div>
+            )}
             <details className="information-guide__details">
               <summary data-testid={testId === "master-guide" ? "button-master-guide-details" : undefined}>Részletek és feltételek <ChevronDown size={17} aria-hidden="true" /></summary>
               <div className="information-guide__detail-copy">{slide.details.map(detail => <p key={detail}>{detail}</p>)}</div>

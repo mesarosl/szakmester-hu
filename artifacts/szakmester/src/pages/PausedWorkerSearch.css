@@ -28,6 +28,9 @@
 .worker-search h1 { margin: 14px 0 12px; font-size: clamp(36px, 5vw, 58px); font-weight: 800; letter-spacing: -.05em; line-height: 1.08; }
 .worker-search h1 em { color: #ffad75; font-style: normal; }
 .worker-search__lead { max-width: 600px; margin: 0; color: #c7d1e2; font-size: 15px; line-height: 1.65; }
+.worker-search__free { display: flex; align-items: center; gap: 15px; width: fit-content; max-width: 640px; margin: 22px 0 0; padding: 10px 17px; border: 1px solid rgba(255,173,117,.45); border-radius: 14px; background: rgba(255,156,91,.13); color: #fff4e8; }
+.worker-search__free strong { flex: none; color: #ffb376; font-family: "Outfit", sans-serif; font-size: 31px; line-height: 1; }
+.worker-search__free span { font-size: 12px; font-weight: 650; line-height: 1.45; }
 .worker-search__hero-aside { height: 170px; border: 1px solid #7188b04d; background: #2440714f; display: flex; flex-direction: column; justify-content: space-between; padding: 13px 15px; color: #b9c9e4; }
 .worker-search__hero-aside-index, .worker-search__hero-aside-caption { font-size: 9px; letter-spacing: .13em; font-weight: 700; line-height: 1.5; }
 .worker-search__hero-aside-symbol { align-self: center; color: #ffad75; }
