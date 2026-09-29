@@ -1,0 +1,612 @@
+[
+  {
+    "parentSlug": "ablakcsere-es-nyilaszaro-beepites-szerelo-arnyekolastechnika-ablakos-uveges",
+    "sourceSlug": "aluminium-ablakok-ajtok-beepitese-csereje-szervizelese",
+    "sourceName": "Aluminium ablakok és ajtók cseréje és beépitése",
+    "nlName": "Aluminium ramen en deuren plaatsen en vervangen",
+    "seoTitle": "Aluminium ramen en deuren plaatsen en vervangen",
+    "metaDescription": "Zoekt u hulp bij aluminium ramen of deuren? Bekijk diensten voor het plaatsen, vervangen en onderhouden van aluminium kozijnen.",
+    "searchPhrases": ["aluminium ramen plaatsen", "aluminium deuren vervangen", "aluminium kozijnen monteren"],
+    "needsReview": true
+  },
+  {
+    "parentSlug": "ablakcsere-es-nyilaszaro-beepites-szerelo-arnyekolastechnika-ablakos-uveges",
+    "sourceSlug": "ablak-csere-beepites",
+    "sourceName": "Ablak csere és beépítés",
+    "nlName": "Ramen vervangen en plaatsen",
+    "seoTitle": "Ramen vervangen en plaatsen",
+    "metaDescription": "Van het verwijderen van oude ramen tot het plaatsen van nieuwe kozijnen: vind diensten voor raamvervanging en montage.",
+    "searchPhrases": ["ramen vervangen", "nieuwe ramen plaatsen", "kozijnen monteren"],
+    "needsReview": false
+  },
+  {
+    "parentSlug": "acs-teto-gerenda-fa-faszerkezet-javit-tetofedo",
+    "sourceSlug": "uj-tetoszerkezet-epitese",
+    "sourceName": "Új tetőszerkezet építése",
+    "nlName": "Nieuwe dakconstructie bouwen",
+    "seoTitle": "Een nieuwe dakconstructie laten bouwen",
+    "metaDescription": "Diensten voor het timmeren en monteren van een nieuwe dakconstructie, inclusief maatwerk voor woningen en bijgebouwen.",
+    "searchPhrases": ["dakconstructie bouwen", "dak timmeren", "houten dakconstructie"],
+    "needsReview": false
+  },
+  {
+    "parentSlug": "acs-teto-gerenda-fa-faszerkezet-javit-tetofedo",
+    "sourceSlug": "tetofelujitas-es-csere",
+    "sourceName": "Tetőfelújítás és csere",
+    "nlName": "Dakrenovatie en dakconstructie vervangen",
+    "seoTitle": "Dakrenovatie en dakconstructie vervangen",
+    "metaDescription": "Bekijk diensten voor het renoveren van een dak, het vervangen van beschadigde dakbalken en het vernieuwen van daklatten.",
+    "searchPhrases": ["dakrenovatie", "dakbalken vervangen", "dakconstructie herstellen"],
+    "needsReview": false
+  },
+  {
+    "parentSlug": "acs-teto-gerenda-fa-faszerkezet-javit-tetofedo",
+    "sourceSlug": "kocsibeallok-es-garazsok",
+    "sourceName": "Kocsibeállók és garázsok",
+    "nlName": "Carports en houten garages",
+    "seoTitle": "Carports en houten garages bouwen",
+    "metaDescription": "Diensten voor het bouwen van een houten carport of garage, afgestemd op de beschikbare ruimte en de gewenste afmetingen.",
+    "searchPhrases": ["houten carport bouwen", "garage bouwen", "carport op maat"],
+    "needsReview": false
+  },
+  {
+    "parentSlug": "acs-teto-gerenda-fa-faszerkezet-javit-tetofedo",
+    "sourceSlug": "pergolak-teraszok-es-elotetok",
+    "sourceName": "Pergolák, teraszok és előtetők",
+    "nlName": "Pergola's, terrassen en luifels",
+    "seoTitle": "Pergola, terrasoverkapping of luifel laten bouwen",
+    "metaDescription": "Zoek hulp voor houten pergola's, terrasconstructies en luifels boven een entree, van timmerwerk tot montage.",
+    "searchPhrases": ["pergola bouwen", "terrasoverkapping plaatsen", "houten luifel maken"],
+    "needsReview": false
+  },
+  {
+    "parentSlug": "acs-teto-gerenda-fa-faszerkezet-javit-tetofedo",
+    "sourceSlug": "konnyuszerkezetes-epites-es-fahazak",
+    "sourceName": "Könnyűszerkezetes építés és faházak",
+    "nlName": "Houtskeletbouw en houten huizen",
+    "seoTitle": "Houtskeletbouw en houten huizen",
+    "metaDescription": "Diensten voor houten draagconstructies van woningen, tuinhuisjes en andere gebouwen met een lichte constructie.",
+    "searchPhrases": ["houtskeletbouw", "houten huis bouwen", "tuinhuis timmeren"],
+    "needsReview": false
+  },
+  {
+    "parentSlug": "acs-teto-gerenda-fa-faszerkezet-javit-tetofedo",
+    "sourceSlug": "tetoter-beepites-es-szigeteles",
+    "sourceName": "Tetőtér beépítés és szigetelés",
+    "nlName": "Zolder verbouwen en isoleren",
+    "seoTitle": "Zolder verbouwen en isoleren",
+    "metaDescription": "Maak van een zolder bruikbare woonruimte met timmerwerk aan dakwanden, verstevigingen en isolatie tussen de dakspanten.",
+    "searchPhrases": ["zolder verbouwen", "zolder isoleren", "dakspanten isoleren"],
+    "needsReview": false
+  },
+  {
+    "parentSlug": "asztalos-beepitett-butor",
+    "sourceSlug": "egyedi-butor-keszites",
+    "sourceName": "Egyedi bútorok készítése",
+    "nlName": "Meubels op maat maken",
+    "seoTitle": "Meubels op maat laten maken",
+    "metaDescription": "Van ontwerp tot montage: bekijk diensten voor meubels op maat die passen bij de ruimte en uw wensen.",
+    "searchPhrases": ["meubels op maat", "meubelmaker", "maatwerk meubels laten maken"],
+    "needsReview": false
+  },
+  {
+    "parentSlug": "asztalos-beepitett-butor",
+    "sourceSlug": "konyhabutor-etkezo-egyedi-butorok",
+    "sourceName": "Konyhabútor és étkező bútorork",
+    "nlName": "Keuken- en eetkamermeubels",
+    "seoTitle": "Keuken- en eetkamermeubels op maat",
+    "metaDescription": "Diensten voor het ontwerpen, maken en monteren van een keuken, kookeiland of eettafel op maat.",
+    "searchPhrases": ["keuken op maat", "keukenmeubels maken", "eetkamermeubels op maat"],
+    "needsReview": true
+  },
+  {
+    "parentSlug": "asztalos-beepitett-butor",
+    "sourceSlug": "beepitett-szekrenyek-gardobok",
+    "sourceName": "Beépített szekrények és gardróbok",
+    "nlName": "Inbouwkasten en garderobekasten",
+    "seoTitle": "Inbouwkast of garderobekast op maat",
+    "metaDescription": "Vind diensten voor maatwerk inbouwkasten, garderobekasten en slimme opbergruimte voor onder meer gangen en zolders.",
+    "searchPhrases": ["inbouwkast op maat", "garderobekast laten maken", "maatwerk kledingkast"],
+    "needsReview": false
+  },
+  {
+    "parentSlug": "asztalos-beepitett-butor",
+    "sourceSlug": "irodabutorok",
+    "sourceName": "Irodabútorok",
+    "nlName": "Kantoormeubels op maat",
+    "seoTitle": "Kantoormeubels op maat laten maken",
+    "metaDescription": "Diensten voor bureaus, vergadertafels, receptiebalies en opbergsystemen die passen bij een kantoorruimte.",
+    "searchPhrases": ["kantoormeubels op maat", "bureau laten maken", "receptiebalie op maat"],
+    "needsReview": false
+  },
+  {
+    "parentSlug": "asztalos-beepitett-butor",
+    "sourceSlug": "nappali-es-haloszoba-butor",
+    "sourceName": "Nappali és hálószoba bútor",
+    "nlName": "Meubels voor woon- en slaapkamer",
+    "seoTitle": "Meubels voor woon- en slaapkamer op maat",
+    "metaDescription": "Bekijk maatwerk voor onder meer tv-meubels, bedden, nachtkastjes en boekenkasten voor woon- en slaapkamers.",
+    "searchPhrases": ["woonkamermeubel op maat", "bed op maat laten maken", "boekenkast op maat"],
+    "needsReview": false
+  },
+  {
+    "parentSlug": "asztalos-beepitett-butor",
+    "sourceSlug": "furdoszoba-butor",
+    "sourceName": "Fürdőszoba bútor",
+    "nlName": "Badkamermeubels op maat",
+    "seoTitle": "Badkamermeubels op maat laten maken",
+    "metaDescription": "Diensten voor badkamerkasten, wastafelmeubels en opbergmeubels die op de afmetingen van de badkamer worden afgestemd.",
+    "searchPhrases": ["badkamermeubel op maat", "wastafelmeubel laten maken", "badkamerkast op maat"],
+    "needsReview": false
+  },
+  {
+    "parentSlug": "asztalos-beepitett-butor",
+    "sourceSlug": "ajtok-ablakok",
+    "sourceName": "Ajtók és ablakok",
+    "nlName": "Houten deuren en ramen",
+    "seoTitle": "Houten deuren en ramen op maat",
+    "metaDescription": "Diensten voor houten binnen- en buitendeuren en ramen op maat, met mogelijkheden voor vervanging en plaatsing.",
+    "searchPhrases": ["houten deur op maat", "houten ramen plaatsen", "houten kozijnen vervangen"],
+    "needsReview": false
+  },
+  {
+    "parentSlug": "asztalos-beepitett-butor",
+    "sourceSlug": "lepcsok-es-korlatok",
+    "sourceName": "Lépcsők és korlátok",
+    "nlName": "Trappen en leuningen",
+    "seoTitle": "Trappen en leuningen op maat",
+    "metaDescription": "Bekijk diensten voor houten binnentrappen, trapbekleding en leuningen op maat, inclusief montage.",
+    "searchPhrases": ["houten trap op maat", "trap bekleden met hout", "trapleuning laten maken"],
+    "needsReview": false
+  },
+  {
+    "parentSlug": "asztalos-beepitett-butor",
+    "sourceSlug": "parkettazas-es-melegburkolas",
+    "sourceName": "Parkettázás és melegburkolás",
+    "nlName": "Parket en andere vloerbedekking leggen",
+    "seoTitle": "Parket en andere vloeren laten leggen",
+    "metaDescription": "Diensten voor het leggen van laminaat, parket en vinylvloeren, en voor het schuren en afwerken van houten parket.",
+    "searchPhrases": ["parket laten leggen", "laminaat leggen", "houten vloer schuren en lakken"],
+    "needsReview": true
+  },
+  {
+    "parentSlug": "asztalos-beepitett-butor",
+    "sourceSlug": "terasz-autobeallo-es-eloteto",
+    "sourceName": "Terasz, autóbeálló és előtető",
+    "nlName": "Terrassen, carports en luifels",
+    "seoTitle": "Houten terras, carport of luifel op maat",
+    "metaDescription": "Diensten voor houten terrassen, pergola's, carports en luifels, van maatwerk tot montage op locatie.",
+    "searchPhrases": ["houten terras aanleggen", "carport op maat", "houten luifel plaatsen"],
+    "needsReview": false
+  },
+  {
+    "parentSlug": "asztalos-beepitett-butor",
+    "sourceSlug": "kerites-es-kerti-butor",
+    "sourceName": "Kerítés és kerti bútor",
+    "nlName": "Houten schuttingen en tuinmeubels",
+    "seoTitle": "Houten schutting of tuinmeubel op maat",
+    "metaDescription": "Bekijk diensten voor houten schuttingen, tuinpoorten, banken, tafels en andere meubels voor buiten.",
+    "searchPhrases": ["houten schutting laten maken", "tuinmeubels op maat", "houten tuinpoort"],
+    "needsReview": false
+  },
+  {
+    "parentSlug": "asztalos-beepitett-butor",
+    "sourceSlug": "butorjavitas",
+    "sourceName": "Bútorjavítás",
+    "nlName": "Meubels repareren",
+    "seoTitle": "Meubels laten repareren",
+    "metaDescription": "Diensten voor meubelreparatie, het verstevigen van constructies en het vervangen van scharnieren of ladegeleiders.",
+    "searchPhrases": ["meubelreparatie", "kast repareren", "scharnieren vervangen"],
+    "needsReview": false
+  },
+  {
+    "parentSlug": "asztalos-beepitett-butor",
+    "sourceSlug": "butor-osszeszereles",
+    "sourceName": "Bútor összeszerelés",
+    "nlName": "Meubels monteren",
+    "seoTitle": "Meubels laten monteren",
+    "metaDescription": "Zoek hulp bij het monteren, afstellen en waar nodig aan de muur bevestigen van bouwpakketmeubels.",
+    "searchPhrases": ["meubels monteren", "kast in elkaar zetten", "meubelmontage"],
+    "needsReview": false
+  },
+  {
+    "parentSlug": "badogos-tetofedo-csatorna-vizelvezeto-ereszcsatorna-lefolyocsatorna",
+    "sourceSlug": "ereszcsatorna-lefolyo-csatorna-lombfogok-madarracsok",
+    "sourceName": "Ereszcsatorna szerelés,javítás vagy tisztítás",
+    "nlName": "Dakgoten monteren, repareren en reinigen",
+    "seoTitle": "Dakgoten monteren, repareren en reinigen",
+    "metaDescription": "Diensten voor het monteren, herstellen en reinigen van dakgoten en regenpijpen, inclusief het verhelpen van verstoppingen.",
+    "searchPhrases": ["dakgoot repareren", "dakgoten reinigen", "regenpijp monteren"],
+    "needsReview": true
+  },
+  {
+    "parentSlug": "badogos-tetofedo-csatorna-vizelvezeto-ereszcsatorna-lefolyocsatorna",
+    "sourceSlug": "fem-lemez-teto",
+    "sourceName": "Lemezfedés és korcolt fémtetők",
+    "nlName": "Metalen dakbedekking en felsdaken",
+    "seoTitle": "Metalen dakbedekking en felsdaken",
+    "metaDescription": "Bekijk diensten voor dakbedekking met metalen dakplaten en voor het aanbrengen van staande felsdaken.",
+    "searchPhrases": ["metalen dakbedekking", "dakplaten leggen", "felsdak plaatsen"],
+    "needsReview": true
+  },
+  {
+    "parentSlug": "badogos-tetofedo-csatorna-vizelvezeto-ereszcsatorna-lefolyocsatorna",
+    "sourceSlug": "hibaelharitas-vihrkarok-javitas",
+    "sourceName": "Sürgősségi hibaelhárítás és viharkárok javítása",
+    "nlName": "Spoedreparaties en stormschade aan het dak",
+    "seoTitle": "Dakreparaties na stormschade",
+    "metaDescription": "Zoek hulp bij stormschade aan dakranden, dakgoten en metalen dakbedekking, of bij andere dringende dakproblemen.",
+    "searchPhrases": ["stormschade dak repareren", "spoed dakreparatie", "dakgoot stormschade"],
+    "needsReview": false
+  },
+  {
+    "parentSlug": "badogos-tetofedo-csatorna-vizelvezeto-ereszcsatorna-lefolyocsatorna",
+    "sourceSlug": "egyedi-badogos-munkak-diszek",
+    "sourceName": "Egyedi bádogos munkák és díszek",
+    "nlName": "Maatwerk zinkwerk en metalen dakornamenten",
+    "seoTitle": "Maatwerk zinkwerk en metalen dakornamenten",
+    "metaDescription": "Diensten voor op maat gemaakte metalen bekleding, dakornamenten en bijzondere onderdelen van zink- en plaatwerk.",
+    "searchPhrases": ["zinkwerk op maat", "metalen dakornament", "maatwerk plaatwerk"],
+    "needsReview": true
+  },
+  {
+    "parentSlug": "badogos-tetofedo-csatorna-vizelvezeto-ereszcsatorna-lefolyocsatorna",
+    "sourceSlug": "kemenyek-szellozok-badogos-munkak",
+    "sourceName": "Kémények és szellőzők bádogos munkái",
+    "nlName": "Lood- en zinkwerk rond schoorstenen en ventilatie",
+    "seoTitle": "Lood- en zinkwerk rond schoorstenen",
+    "metaDescription": "Bekijk diensten voor metalen aansluitingen en dakbekleding rond schoorstenen, dakdoorvoeren en ventilatieopeningen.",
+    "searchPhrases": ["schoorsteen loodwerk", "zinkwerk dakdoorvoer", "schoorsteenbekleding metaal"],
+    "needsReview": true
+  },
+  {
+    "parentSlug": "badogos-tetofedo-csatorna-vizelvezeto-ereszcsatorna-lefolyocsatorna",
+    "sourceSlug": "tetoablak-beepites-es-szegelyezes",
+    "sourceName": "Tetőablak beépítés és szegélyezés",
+    "nlName": "Dakramen plaatsen en aansluiten",
+    "seoTitle": "Dakramen plaatsen en waterdicht aansluiten",
+    "metaDescription": "Zoek hulp bij het plaatsen en vervangen van dakramen en bij de metalen aansluitingen rond het raam.",
+    "searchPhrases": ["dakraam plaatsen", "dakraam vervangen", "dakraam waterdicht aansluiten"],
+    "needsReview": false
+  },
+  {
+    "parentSlug": "badogos-tetofedo-csatorna-vizelvezeto-ereszcsatorna-lefolyocsatorna",
+    "sourceSlug": "ablakparkany-es-falfedes-keszitese",
+    "sourceName": "Ablakpárkány és falfedés készítése",
+    "nlName": "Metalen vensterbanken en muurafdekkingen",
+    "seoTitle": "Metalen vensterbanken en muurafdekkingen",
+    "metaDescription": "Diensten voor op maat gemaakte metalen vensterbanken en afdekkingen van muren, tuinmuren en schoorstenen.",
+    "searchPhrases": ["metalen vensterbank op maat", "muurafdekking metaal", "zinkwerk vensterbank"],
+    "needsReview": true
+  },
+  {
+    "parentSlug": "belsoepitesz",
+    "sourceSlug": "teljes-koru-lakas-es-haztervezes",
+    "sourceName": "Teljes körű lakás- és háztervezés",
+    "nlName": "Compleet interieurontwerp voor woning en huis",
+    "seoTitle": "Compleet interieurontwerp voor uw woning",
+    "metaDescription": "Bekijk diensten voor een compleet interieurontwerp, van de indeling en het concept tot de uitwerking van een woning.",
+    "searchPhrases": ["interieurontwerp woning", "huis interieur laten ontwerpen", "interieurplan maken"],
+    "needsReview": true
+  },
+  {
+    "parentSlug": "belsoepitesz",
+    "sourceSlug": "konyha-es-furdoszoba-tervezes",
+    "sourceName": "Konyha és fürdőszoba tervezés",
+    "nlName": "Keuken- en badkamerontwerp",
+    "seoTitle": "Keuken- en badkamerontwerp op maat",
+    "metaDescription": "Diensten voor het ontwerpen van een praktische keuken of badkamer, met aandacht voor indeling, materialen en gebruik.",
+    "searchPhrases": ["keuken laten ontwerpen", "badkamerontwerp", "keukenindeling maken"],
+    "needsReview": false
+  },
+  {
+    "parentSlug": "belsoepitesz",
+    "sourceSlug": "3d-latvanytervezes-es-fotorealisztikus-kepek",
+    "sourceName": "3D látványtervezés és fotórealisztikus képek",
+    "nlName": "3D-interieurvisualisatie en realistische impressies",
+    "seoTitle": "3D-interieurvisualisatie en impressies",
+    "metaDescription": "Bekijk diensten voor 3D-visualisaties van interieurs om kleuren, materialen en meubels vooraf in beeld te brengen.",
+    "searchPhrases": ["3D interieurvisualisatie", "interieur 3D ontwerp", "3D impressie woning"],
+    "needsReview": false
+  },
+  {
+    "parentSlug": "belsoepitesz",
+    "sourceSlug": "kiviteli-es-gepeszeti-tervdokumentacio",
+    "sourceName": "Kiviteli és gépészeti tervdokumentáció",
+    "nlName": "Uitvoerings- en installatietekeningen",
+    "seoTitle": "Uitvoerings- en installatietekeningen voor interieurs",
+    "metaDescription": "Diensten voor maatvaste interieurtekeningen en installatietekeningen als voorbereiding op de uitvoering.",
+    "searchPhrases": ["uitvoeringstekeningen interieur", "installatietekening woning", "interieur technisch tekenwerk"],
+    "needsReview": true
+  },
+  {
+    "parentSlug": "belsoepitesz",
+    "sourceSlug": "tervezoi-muvezetes-es-projektmenedzsment",
+    "sourceName": "Tervezői művezetés és projektmenedzsment",
+    "nlName": "Ontwerpbegeleiding en projectmanagement",
+    "seoTitle": "Ontwerpbegeleiding en projectmanagement",
+    "metaDescription": "Zoek begeleiding bij de uitvoering van interieurplannen en hulp bij de afstemming en coördinatie van werkzaamheden.",
+    "searchPhrases": ["interieur projectbegeleiding", "bouwbegeleiding interieur", "renovatie projectmanagement"],
+    "needsReview": true
+  },
+  {
+    "parentSlug": "belsoepitesz",
+    "sourceSlug": "anyagkivalasztas-es-konszignacio",
+    "sourceName": "Anyagkiválasztás és konszignáció",
+    "nlName": "Materialen kiezen en een productspecificatie opstellen",
+    "seoTitle": "Interieurmaterialen kiezen en specificeren",
+    "metaDescription": "Diensten voor het selecteren van vloeren, meubels, verlichting en sanitair en het vastleggen van productspecificaties.",
+    "searchPhrases": ["materialen kiezen interieur", "interieur productspecificatie", "meubel- en materiaaladvies"],
+    "needsReview": true
+  },
+  {
+    "parentSlug": "burkolo-es-csempezo",
+    "sourceSlug": "furdoszoba-es-vizeshelyiseg-hidegburkolas",
+    "sourceName": "Fürdőszoba és vizeshelyiség hidegburkolás",
+    "nlName": "Tegelwerk in badkamers en natte ruimtes",
+    "seoTitle": "Tegelwerk in badkamers en natte ruimtes",
+    "metaDescription": "Diensten voor het betegelen van badkamers, douches, toiletten en keukenwanden, inclusief voorbereiding van natte ruimtes.",
+    "searchPhrases": ["badkamer betegelen", "tegels zetten douche", "tegelwerk natte ruimte"],
+    "needsReview": false
+  },
+  {
+    "parentSlug": "burkolo-es-csempezo",
+    "sourceSlug": "terasz-es-kulteri-hidegburkolas",
+    "sourceName": "Terasz és kültéri hidegburkolás",
+    "nlName": "Tegelwerk voor terrassen en buitenruimtes",
+    "seoTitle": "Terras en buitenruimte laten betegelen",
+    "metaDescription": "Zoek diensten voor vorstbestendige tegels op terrassen, balkons, buitentrappen en tuinpaden.",
+    "searchPhrases": ["terras betegelen", "buitentegels leggen", "balkon betegelen"],
+    "needsReview": false
+  },
+  {
+    "parentSlug": "burkolo-es-csempezo",
+    "sourceSlug": "nagymeregu-lapok-burkolasa",
+    "sourceName": "Nagyméretű lapok burkolása (Giga és XXL burkolás)",
+    "nlName": "Grootformaat tegels plaatsen",
+    "seoTitle": "Grootformaat tegels laten plaatsen",
+    "metaDescription": "Diensten voor het nauwkeurig plaatsen van grote keramische tegels en dunne keramische platen.",
+    "searchPhrases": ["grootformaat tegels leggen", "XXL tegels plaatsen", "grote keramische tegels"],
+    "needsReview": false
+  },
+  {
+    "parentSlug": "burkolo-es-csempezo",
+    "sourceSlug": "melegburkolas-laminat-padlo-vinyl-es-lvt",
+    "sourceName": "Melegburkolás (Laminált padló, Vinyl és LVT)",
+    "nlName": "Laminaat-, vinyl- en LVT-vloeren leggen",
+    "seoTitle": "Laminaat-, vinyl- en LVT-vloeren leggen",
+    "metaDescription": "Bekijk diensten voor het leggen en afwerken van laminaat, vinyl, pvc en LVT-vloeren, verlijmd of met kliksysteem.",
+    "searchPhrases": ["laminaat laten leggen", "vinylvloer leggen", "LVT vloer plaatsen"],
+    "needsReview": false
+  },
+  {
+    "parentSlug": "burkolo-es-csempezo",
+    "sourceSlug": "hagyomanyos-parketta-lerakas-es-felujitas",
+    "sourceName": "Hagyományos parketta lerakás és felújítás",
+    "nlName": "Parket leggen en renoveren",
+    "seoTitle": "Parket leggen, schuren en renoveren",
+    "metaDescription": "Diensten voor het leggen en verlijmen van parket en voor het schuren en afwerken van versleten houten vloeren.",
+    "searchPhrases": ["parket leggen", "parketvloer schuren", "houten vloer renoveren"],
+    "needsReview": false
+  },
+  {
+    "parentSlug": "burkolo-es-csempezo",
+    "sourceSlug": "aljzatkiegyenlites-es-felulet-elokeszites",
+    "sourceName": "Aljzatkiegyenlítés és felület-előkészítés",
+    "nlName": "Vloer egaliseren en ondergrond voorbereiden",
+    "seoTitle": "Vloer egaliseren en ondergrond voorbereiden",
+    "metaDescription": "Zoek hulp bij het egaliseren van een vloer, het herstellen van scheuren en het voorbereiden van een ondergrond.",
+    "searchPhrases": ["vloer egaliseren", "ondergrond voorbereiden vloer", "oude tegels verwijderen"],
+    "needsReview": false
+  },
+  {
+    "parentSlug": "burkolo-es-csempezo",
+    "sourceSlug": "terkovezes-es-kulteri-burkolas",
+    "sourceName": "Térkövezés és kültéri burkolás",
+    "nlName": "Bestrating en buitenverharding",
+    "seoTitle": "Oprit, tuinpad of terras laten bestraten",
+    "metaDescription": "Diensten voor het bestraten van opritten en tuinpaden en het plaatsen van betontegels rond tuin en zwembad.",
+    "searchPhrases": ["oprit bestraten", "tuinpad aanleggen", "terras bestraten"],
+    "needsReview": false
+  },
+  {
+    "parentSlug": "festo-mazolo-tapetazo",
+    "sourceSlug": "belso-falfestes-es-tisztasagi-festes",
+    "sourceName": "Belső falfestés és tisztasági festés",
+    "nlName": "Binnenmuren schilderen en witten",
+    "seoTitle": "Binnenmuren laten schilderen of witten",
+    "metaDescription": "Bekijk diensten voor het schilderen van binnenmuren en plafonds of het opnieuw witten van woonruimtes.",
+    "searchPhrases": ["binnenmuren schilderen", "plafond schilderen", "woning witten"],
+    "needsReview": false
+  },
+  {
+    "parentSlug": "festo-mazolo-tapetazo",
+    "sourceSlug": "gletteles-es-faljavitas",
+    "sourceName": "Glettelés és faljavítás",
+    "nlName": "Muren plamuren en herstellen",
+    "seoTitle": "Muren plamuren en herstellen",
+    "metaDescription": "Diensten voor het glad afwerken van muren en plafonds en het repareren van scheuren of beschadigingen.",
+    "searchPhrases": ["muren plamuren", "muur glad maken", "scheuren in muur herstellen"],
+    "needsReview": false
+  },
+  {
+    "parentSlug": "festo-mazolo-tapetazo",
+    "sourceSlug": "tapetazas-papir-vinyl-es-posztertapeta",
+    "sourceName": "Tapétázás (Papír, Vinyl és Posztertapéta)",
+    "nlName": "Behangen met papier-, vinyl- en fotobehang",
+    "seoTitle": "Behangen en oud behang verwijderen",
+    "metaDescription": "Zoek hulp bij het aanbrengen van papier-, vlies- of vinylbehang en bij het verwijderen van bestaand behang.",
+    "searchPhrases": ["behang laten aanbrengen", "fotobehang plaatsen", "oud behang verwijderen"],
+    "needsReview": false
+  },
+  {
+    "parentSlug": "festo-mazolo-tapetazo",
+    "sourceSlug": "mazolas-ajto-ablak-radiator-es-kerites",
+    "sourceName": "Mázolás (Ajtó, ablak, radiátor és kerítés)",
+    "nlName": "Hout en metaal schilderen",
+    "seoTitle": "Deuren, ramen, radiatoren en hekwerk schilderen",
+    "metaDescription": "Diensten voor schilderwerk aan houten en metalen deuren, ramen, radiatoren, leuningen en hekwerken.",
+    "searchPhrases": ["deuren schilderen", "radiator schilderen", "hekwerk schilderen"],
+    "needsReview": true
+  },
+  {
+    "parentSlug": "festo-mazolo-tapetazo",
+    "sourceSlug": "diszitofestes-es-stukkozas",
+    "sourceName": "Díszítőfestés és stukkózás",
+    "nlName": "Decoratief schilderwerk en sierlijsten",
+    "seoTitle": "Decoratief schilderwerk en sierlijsten aanbrengen",
+    "metaDescription": "Bekijk diensten voor decoratieve muurafwerkingen en het aanbrengen van sierlijsten en ornamenten.",
+    "searchPhrases": ["decoratief schilderwerk", "sierlijsten plaatsen", "wandafwerking met structuur"],
+    "needsReview": false
+  },
+  {
+    "parentSlug": "festo-mazolo-tapetazo",
+    "sourceSlug": "homlokzatfestes-es-kulteri-falak",
+    "sourceName": "Homlokzatfestés és kültéri falak",
+    "nlName": "Gevels en buitenmuren schilderen",
+    "seoTitle": "Gevel en buitenmuren laten schilderen",
+    "metaDescription": "Zoek diensten voor het schilderen van gevels, buitenmuren, plinten en tuinmuren met geschikte buitenverf.",
+    "searchPhrases": ["gevel schilderen", "buitenmuur verven", "gevel opnieuw schilderen"],
+    "needsReview": false
+  },
+  {
+    "parentSlug": "gipszkartonozas-szarazepites",
+    "sourceSlug": "valaszfal-epites-es-terelvalasztas",
+    "sourceName": "Válaszfal építés és térelválasztás",
+    "nlName": "Gipsplaten scheidingswanden plaatsen",
+    "seoTitle": "Gipsplaten scheidingswand laten plaatsen",
+    "metaDescription": "Diensten voor het maken van nieuwe kamers en het indelen van ruimtes met een scheidingswand van gipsplaten.",
+    "searchPhrases": ["gipsplaten scheidingswand", "gipswand plaatsen", "ruimte verdelen met wand"],
+    "needsReview": false
+  },
+  {
+    "parentSlug": "gipszkartonozas-szarazepites",
+    "sourceSlug": "almennyezet-keszites-es-mennyezet-sullyesztes",
+    "sourceName": "Álmennyezet készítés és mennyezet süllyesztés",
+    "nlName": "Verlaagd plafond van gipsplaten",
+    "seoTitle": "Verlaagd plafond laten plaatsen",
+    "metaDescription": "Bekijk diensten voor een verlaagd plafond van gipsplaten, het wegwerken van een oneffen plafond en plafondisolatie.",
+    "searchPhrases": ["verlaagd plafond plaatsen", "gipsplaten plafond", "plafond verlagen"],
+    "needsReview": false
+  },
+  {
+    "parentSlug": "gipszkartonozas-szarazepites",
+    "sourceSlug": "tetoter-beepites-es-burkolas",
+    "sourceName": "Tetőtér beépítés és burkolás",
+    "nlName": "Zolder afwerken met gipsplaten",
+    "seoTitle": "Zolder afwerken en isoleren met gipsplaten",
+    "metaDescription": "Diensten voor het afwerken van schuine zolderwanden met gipsplaten, inclusief isolatie en dampremmende folie.",
+    "searchPhrases": ["zolder aftimmeren", "schuine wand gipsplaten", "zolder isoleren en afwerken"],
+    "needsReview": false
+  },
+  {
+    "parentSlug": "gipszkartonozas-szarazepites",
+    "sourceSlug": "rejtett-vilagitas-dobozolas-es-led-szigetek",
+    "sourceName": "Rejtett világítás dobozolás és LED szigetek",
+    "nlName": "Gipsplaten koof en nis voor indirecte ledverlichting",
+    "seoTitle": "Gipsplaten koof voor indirecte ledverlichting",
+    "metaDescription": "Zoek hulp bij gipsplaten koofconstructies, lichtniches, gebogen elementen en uitsparingen voor spotverlichting.",
+    "searchPhrases": ["koof voor ledverlichting", "gipsplaten lichtnis", "gipsplaten koof maken"],
+    "needsReview": true
+  },
+  {
+    "parentSlug": "gipszkartonozas-szarazepites",
+    "sourceSlug": "csodobozolas-es-strang-burkolas",
+    "sourceName": "Csődobozolás és strang burkolás",
+    "nlName": "Leidingen en standleidingen wegwerken met gipsplaten",
+    "seoTitle": "Leidingen wegwerken met een gipsplaten koof",
+    "metaDescription": "Diensten voor het aftimmeren van zichtbare leidingen, standleidingen en ventilatiekanalen met gipsplaten.",
+    "searchPhrases": ["leidingen wegwerken", "gipsplaten koof om buizen", "standleiding aftimmeren"],
+    "needsReview": true
+  },
+  {
+    "parentSlug": "gipszkartonozas-szarazepites",
+    "sourceSlug": "gipszkarton-szarazvakolas-fali-ragasztas",
+    "sourceName": "Gipszkarton szárazvakolás (Fali ragasztás)",
+    "nlName": "Gipsplaten rechtstreeks op de muur lijmen",
+    "seoTitle": "Muren vlak maken met verlijmde gipsplaten",
+    "metaDescription": "Bekijk diensten voor het vlak afwerken van ongelijke muren door gipsplaten rechtstreeks op de ondergrond te verlijmen.",
+    "searchPhrases": ["gipsplaten op muur lijmen", "muur vlak maken met gipsplaten", "droge bepleistering"],
+    "needsReview": true
+  },
+  {
+    "parentSlug": "komuves",
+    "sourceSlug": "falazas-es-valaszfal-epites",
+    "sourceName": "Falazás és válaszfal építés",
+    "nlName": "Metselwerk en scheidingswanden",
+    "seoTitle": "Metselwerk en scheidingswanden laten bouwen",
+    "metaDescription": "Zoek diensten voor het metselen van binnen- en draagmuren, het bouwen van scheidingswanden en het plaatsen van lateien.",
+    "searchPhrases": ["metselwerk laten uitvoeren", "scheidingswand metselen", "binnenmuur bouwen"],
+    "needsReview": false
+  },
+  {
+    "parentSlug": "komuves",
+    "sourceSlug": "vakolas-es-falelsimitas",
+    "sourceName": "Vakolás és falelsimítás (Kézi és gépi)",
+    "nlName": "Muren handmatig of machinaal laten stukadoren",
+    "seoTitle": "Muren handmatig of machinaal laten stukadoren",
+    "metaDescription": "Diensten voor het stukadoren van nieuwe muren, het vernieuwen van beschadigd stucwerk en het glad afwerken van wanden.",
+    "searchPhrases": ["muur laten stukadoren", "machinaal stucwerk", "stucwerk herstellen"],
+    "needsReview": false
+  },
+  {
+    "parentSlug": "komuves",
+    "sourceSlug": "betonozas-aljzatkeszites-es-esztrich",
+    "sourceName": "Betonozás, aljzatkészítés és esztrich",
+    "nlName": "Betonwerk, dekvloeren en ondervloeren",
+    "seoTitle": "Betonwerk en dekvloeren laten aanleggen",
+    "metaDescription": "Bekijk diensten voor betonwerk, het voorbereiden van vloeren en het aanbrengen van een dekvloer of cementdekvloer.",
+    "searchPhrases": ["betonvloer laten storten", "dekvloer aanbrengen", "cementdekvloer maken"],
+    "needsReview": true
+  },
+  {
+    "parentSlug": "komuves",
+    "sourceSlug": "keritesepites-es-labazati-munkak",
+    "sourceName": "Kerítésépítés és lábazati munkák",
+    "nlName": "Metselwerk voor schuttingen en tuinmuren",
+    "seoTitle": "Gemetselde schutting of tuinmuur laten bouwen",
+    "metaDescription": "Diensten voor het metselen van een schutting of tuinmuur en het aanleggen of herstellen van een betonnen fundering.",
+    "searchPhrases": ["gemetselde schutting bouwen", "tuinmuur metselen", "fundering voor schutting"],
+    "needsReview": true
+  },
+  {
+    "parentSlug": "komuves",
+    "sourceSlug": "kisebb-komuves-javitasok-es-bontas",
+    "sourceName": "Kisebb kőműves javítások és bontás",
+    "nlName": "Klein metselwerk, reparaties en sloopwerk",
+    "seoTitle": "Klein metselwerk, muurherstel en sloopwerk",
+    "metaDescription": "Zoek hulp voor kleine metselwerkreparaties, het herstellen van muren na werkzaamheden en het slopen van lichte wanden.",
+    "searchPhrases": ["klein metselwerk", "muur repareren na kozijnwerk", "binnenmuur slopen"],
+    "needsReview": false
+  },
+  {
+    "parentSlug": "mugyantapadlo-keszito-ipari-padlo-specialista",
+    "sourceSlug": "garazs-es-muhely-mugyantazas",
+    "sourceName": "Garázs és műhely műgyantázás",
+    "nlName": "Epoxyvloer in garage of werkplaats",
+    "seoTitle": "Epoxyvloer voor garage of werkplaats",
+    "metaDescription": "Diensten voor slijtvaste epoxy- of polyurethaancoatings op vloeren van garages, werkplaatsen en carports.",
+    "searchPhrases": ["garagevloer coaten", "epoxyvloer garage", "vloercoating werkplaats"],
+    "needsReview": false
+  },
+  {
+    "parentSlug": "mugyantapadlo-keszito-ipari-padlo-specialista",
+    "sourceSlug": "design-es-lakossagi-ontott-mugyantapadlo",
+    "sourceName": "Design és lakossági öntött műgyantapadló",
+    "nlName": "Gietvloer voor woningen",
+    "seoTitle": "Gietvloer voor woning of appartement",
+    "metaDescription": "Bekijk diensten voor naadloze gietvloeren van polyurethaan in woonruimtes, keukens en badkamers.",
+    "searchPhrases": ["gietvloer woning", "gietvloer woonkamer", "naadloze vloer laten plaatsen"],
+    "needsReview": false
+  },
+  {
+    "parentSlug": "mugyantapadlo-keszito-ipari-padlo-specialista",
+    "sourceSlug": "vegyszerallo-es-esd-antisztatikus-mugyanta-padlo",
+    "sourceName": "Vegyszerálló és ESD (Antisztatikus) műgyantapadló",
+    "nlName": "Chemisch bestendige en ESD-vloeren",
+    "seoTitle": "Chemisch bestendige en ESD-vloeren",
+    "metaDescription": "Diensten voor antistatische ESD-vloersystemen en harsvloeren die bestand zijn tegen zuren, logen en chemicaliën.",
+    "searchPhrases": ["ESD vloer laten plaatsen", "antistatische vloercoating", "chemisch bestendige gietvloer"],
+    "needsReview": true
+  }
+]

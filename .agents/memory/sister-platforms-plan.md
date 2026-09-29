@@ -127,11 +127,11 @@ Ugyanolyan mint a mojmajstor.eu — azonos struktúra, ugyanolyan gazdag főolda
 
 ## werkbijons.eu indítási sorrend
 
- A holland domain már a Loopia tárhelyére mutat. A tulajdonos 2026-09-27-én külön kérte, hogy a Loopia alapértelmezett építés alatti oldala helyére kerüljön egy holland nyelvű, szakmester.hu-hangulatú, egyszerű „dolgozunk rajta” oldal. A **teljes holland platform** továbbra is a szakmester.hu elkészülte után indulhat, annak tartalmát akkor adaptáljuk hollandul a Fachmeister/MojMajstor működési mintájával.
+A tulajdonos később kifejezetten engedélyezte, hogy a meglévő holland kezdőoldal helyén induljon a szakmester.hu országos platform holland változatának építése. A teljes éles magyar kategóriakészletből holland javaslat készülhet, de a kategóriák tényleges beépítéséhez a teljes magyar–holland megfeleltetés és SEO-szövegek részletes egyeztetése, majd kifejezett tulajdonosi jóváhagyás kell. Más országok mesterei és munkahirdetései nem kerülhetnek át. A magyar oldal későbbi módosításai ellenőrzött, kézi döntéssel követhetők, nem automatikus közzététellel.
 
- **Why:** A felhasználó a korábbi sorrendet kizárólag az építés alatti bemutatkozó oldal erejéig módosította; a domain nyilvános jelenléte nem jelent működő holland piacteret.
+**Why:** A tulajdonos módosította a korábbi „csak építés alatt, majd később platform” sorrendet, de az adminadatok országonként elkülönítését és a kategóriajóváhagyási feltételt nem oldotta fel.
 
-**How to apply:** Az építés alatti domaint ne szerepeltessük nl-NL hreflang célként, amíg nincs működő, kölcsönösen hivatkozó holland megfelelője. A holland kategóriák és jogi tartalmak előzetes jóváhagyást igényelnek; ne publikáljunk automatikus fordítást.
+**How to apply:** A holland oldalt építsd külön országos platformként a jóváhagyott kezdőoldal helyén; amíg a kategórialista nincs jóváhagyva, csak a nem-kategória részeket tedd láthatóvá. Az építés alatti domaint ne szerepeltessük nl-NL hreflang célként, amíg nincs működő, kölcsönösen hivatkozó holland megfelelője. Ne publikáljunk automatikus fordítást.
 
 ## Csomagok árazása
 

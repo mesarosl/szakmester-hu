@@ -1559,3 +1559,17 @@ mtime_ms = 1790546572792
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/750c5f69-bd4c-4b4e-9ec2-813b188ba803/16d62d0a-668b-4176-a7fc-3d19d5b46bb9"
 storage_version_token = "1790546607303925"
 content_type = "text/markdown"
+
+[[outputs]]
+id = "n4InslJWHrXLNo-pqVo1j"
+uri = "file://artifacts/werkbijons/review/holland-catalogue-review.html"
+type = "html"
+title = "Holland kategóriák és SEO-tervezet — jóváhagyásra"
+description = "148 fő- és 61 alkategória magyar–holland megfeleltetése, holland cím/meta-tervezetek, kereshető ellenőrző nézet. Nem publikált tartalom."
+logical_id = "0767c18d-0b21-46b8-9830-03ce0d313c04"
+content_hash = "sha256:8c1525803ce714520e246b887b73f8cea5d509d20effcbbb7eece5cce5d361a0"
+size = 129748
+mtime_ms = 1790686532706
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/0767c18d-0b21-46b8-9830-03ce0d313c04/28b53309-6ba6-46f7-aa32-e0aef69077a9"
+storage_version_token = "1790686602741079"
+content_type = "text/html"
