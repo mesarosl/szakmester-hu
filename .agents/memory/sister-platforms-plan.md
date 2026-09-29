@@ -28,6 +28,14 @@ description: Terv a szakmester.hu testvérplatformjaihoz; domainstruktúra, nyel
 
 Alútvonalak egy dominen belül — NEM külön domainek a délszláv oldalaknak.
 
+## Központi kezdőoldalak és országos platformok — tulajdonosi pontosítás
+
+A fachmeister.eu központi kezdőoldala **nem** azonos az ausztriai `/at` és németországi `/de` országos oldalakkal. A mojmajstor.eu központi kezdőoldala **nem** azonos a horvát `/hrvatska`, szerb `/srbija` és többi országos oldallal. Az országos platformoldalaknak a szakmester.hu megfelelő oldalaihoz kell igazodniuk teljes tartalmi, dizájn- és funkcionális felépítésben; a nyelv, országadatok, kulcsszavak és SEO-meta az adott országra szabandók. Ne másold a központi kezdőoldal különleges elrendezését az országos változatokra, és ne értelmezd a német vagy délszláv központi kezdőoldalt a szakmester.hu közvetlen másolataként.
+
+**Why:** A tulajdonos külön pontosította, hogy az országválasztó/központi kezdőoldalak önállóak, míg az országos változatoknak a szakmester.hu oldalaival kell egyezniük; a korábbi „testvéroldal” szó ezt a két szintet összemosta.
+
+**How to apply:** Minden közös dizájn-/tartalom-/SEO-változásnál előbb határozd meg, hogy országos platformoldalról vagy központi kezdőoldalról van szó. Az országos változatok egyezőségét oldalanként és saját nyelvükön ellenőrizd; a lentebbi admin/moderátori jóváhagyási szabály továbbra is érvényes, az egyezőség nem jelent automatikus publikálást.
+
 ## Nyelvek és írás — VÉGLEGES
 
 | Oldal | Nyilvános írás | Admin írás |
