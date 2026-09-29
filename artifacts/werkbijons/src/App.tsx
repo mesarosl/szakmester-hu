@@ -1,151 +1,483 @@
+import { useEffect, useState, type CSSProperties } from "react";
+import { ArrowUpRight, Briefcase, ChevronDown, MapPin, Menu, Shield, User, Wrench, X } from "lucide-react";
+import { SiFacebook, SiInstagram, SiTiktok, SiYoutube } from "react-icons/si";
+import { NetherlandsMap } from "@/components/NetherlandsMap";
+
+const image = (filename: string) => `${import.meta.env.BASE_URL}images/${filename}`;
+
+const directions = [
+  {
+    id: "vakmensen",
+    label: "Vakmensen",
+    compactLabel: ["Vak-", "mensen"],
+    eyebrow: "01 / Vakmensen zoeken",
+    heading: "Goed werk begint met de juiste vakman.",
+    description: "Ontdek hoe het vakmensenoverzicht bedoeld is om vraag en vakmanschap bij elkaar te brengen.",
+    cta: "Meer over vakgebieden",
+    href: "#vakmensen",
+    image: "hero-carpenter.jpg",
+    alt: "Timmerman aan het werk in zijn werkplaats",
+  },
+  {
+    id: "klussen",
+    label: "Klussenmarkt",
+    compactLabel: ["Klussen-", "markt"],
+    eyebrow: "02 / Opdrachten en werk",
+    heading: "Een klus in huis of in de tuin?",
+    description: "De Klussenmarkt is bedoeld voor opdrachten en werk. Openbare plaatsingen zijn op dit moment nog niet beschikbaar.",
+    cta: "Naar de Klussenmarkt",
+    href: "#werkbeurs",
+    image: "hero-garden.jpg",
+    alt: "Tuinwerk als voorbeeld van een mogelijke opdracht",
+  },
+  {
+    id: "werkzoekenden",
+    label: "Ik zoek werk",
+    compactLabel: ["Ik zoek", "werk"],
+    eyebrow: "03 / Voor werkzoekenden",
+    heading: "Op weg naar een nieuwe kans.",
+    description: "WerkBijOns wil ook werkzoekenden informeren over mogelijkheden. De openbare functies zijn nog in voorbereiding.",
+    cta: "Voor wie is WerkBijOns?",
+    href: "#doelgroepen",
+    image: "hero-jobseeker.jpg",
+    alt: "Vakmens aan het werk aan een elektrische installatie",
+  },
+  {
+    id: "vakmensen-adverteren",
+    label: "Advertenties van vakmensen",
+    compactLabel: ["Vakmensen", "advertenties"],
+    eyebrow: "04 / Voor vakmensen",
+    heading: "Achter elk vak staat een mens.",
+    description: "Lees hoe de presentatie van vakmensen eruit kan zien zodra openbare profielen beschikbaar zijn.",
+    cta: "Bekijk de huidige status",
+    href: "#status",
+    image: "hero-masters.jpg",
+    alt: "Vakmensen bekijken samen een bouwtekening",
+  },
+  {
+    id: "webshop",
+    label: "Webshop",
+    compactLabel: ["Web-", "shop"],
+    eyebrow: "05 / Webshop",
+    heading: "Een plek voor gereedschap en meer.",
+    description: "De webshop is nog niet beschikbaar. Er zijn op dit moment geen producten te bekijken of te bestellen.",
+    cta: "Meer informatie",
+    href: "#webshop",
+    image: "hero-shop.jpg",
+    alt: "Gereedschap en houtbewerking in een werkplaats",
+  },
+] as const;
+
+const navigation = [
+  ["Start", "#top"],
+  ["Categorieën", "#categorieen"],
+  ["Vakmensen zoeken", "#vakmensen"],
+  ["Klussenmarkt", "#werkbeurs"],
+  ["Ik zoek werk", "#doelgroepen"],
+  ["Tips en informatie", "#informatie"],
+  ["Over ons", "#over"],
+  ["Contact", "#contact"],
+  ["Advertenties", "#adverteren"],
+  ["Webshop", "#webshop"],
+] as const;
+
+const infoMessages = [
+  "De Nederlandse vakgebieden worden zorgvuldig beoordeeld.",
+  "Openbare profielen, opdrachten en registratie zijn nog niet beschikbaar.",
+  "Bekijk de informatie over het platform en de beoogde werking.",
+];
+
 function App() {
-  const heroImage = `${import.meta.env.BASE_URL}images/hero-tradesperson.webp`;
+  const [active, setActive] = useState(0);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [infoIndex, setInfoIndex] = useState(0);
+  const [reducedMotion, setReducedMotion] = useState(
+    () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReducedMotion(media.matches);
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    if (hovered || focused || reducedMotion) return;
+    const timeout = window.setTimeout(() => setActive((current) => (current + 1) % directions.length), 8000);
+    return () => window.clearTimeout(timeout);
+  }, [active, hovered, focused, reducedMotion]);
+
+  const current = directions[active];
+  const selectActive = (index: number) => setActive(index);
 
   return (
     <div className="site-shell">
       <a className="skip-link" href="#main">Ga naar de inhoud</a>
-      <header className="masthead">
-        <div className="masthead-inner">
-          <a className="wordmark" href="#top" aria-label="WerkBijOns — naar boven">
-            <span className="wordmark-blue">WERK</span><span className="wordmark-light">BIJONS</span>
-          </a>
-          <nav className="main-nav" aria-label="Hoofdnavigatie">
-            <a href="#over">Over WerkBijOns</a>
-            <a href="#categorieen">Categorieën</a>
-            <a className="nav-status" href="#status">Huidige status</a>
-          </nav>
+      <header className="site-header">
+        <div className="header-main">
+          <div className="header-inner">
+            <a className="wordmark" href="#top" aria-label="WerkBijOns.eu — naar de startpagina">
+              <span>WERK</span>BIJONS<small>.eu</small>
+            </a>
+            <div className="header-slogan">Hier is vakmanschap nodig.</div>
+            <div className="header-actions">
+              <div className="header-social" aria-label="Sociale media">
+                <span aria-label="Facebook" title="Facebook"><SiFacebook size={16} /></span>
+                <span aria-label="TikTok" title="TikTok"><SiTiktok size={16} /></span>
+                <span aria-label="YouTube" title="YouTube"><SiYoutube size={16} /></span>
+                <span aria-label="Instagram" title="Instagram"><SiInstagram size={16} /></span>
+              </div>
+              <button className="header-action" type="button" disabled title="Inloggen is nog niet beschikbaar">
+                <User size={14} aria-hidden="true" /><span>Inloggen</span>
+              </button>
+              <button className="header-action header-action--primary" type="button" disabled title="Registratie is nog niet beschikbaar">
+                <span>Registratie niet beschikbaar</span><ChevronDown size={13} aria-hidden="true" />
+              </button>
+              <button
+                className="mobile-menu-toggle"
+                type="button"
+                onClick={() => setMenuOpen((open) => !open)}
+                aria-label={menuOpen ? "Menu sluiten" : "Menu openen"}
+                aria-controls="mobile-navigation"
+                aria-expanded={menuOpen}
+              >
+                {menuOpen ? <X size={21} aria-hidden="true" /> : <Menu size={21} aria-hidden="true" />}
+                <span>Menu</span>
+              </button>
+            </div>
+          </div>
         </div>
+        <nav className="site-desktop-nav" aria-label="Hoofdnavigatie">
+          <ul>
+            {navigation.map(([label, href]) => <li key={href}><a href={href}>{label}</a></li>)}
+          </ul>
+        </nav>
+        <div className="mobile-slogan">Hier is vakmanschap nodig.</div>
+        <div className="mobile-social" aria-label="Sociale media">
+          <span aria-label="Facebook" title="Facebook"><SiFacebook size={17} /></span>
+          <span aria-label="TikTok" title="TikTok"><SiTiktok size={17} /></span>
+          <span aria-label="YouTube" title="YouTube"><SiYoutube size={17} /></span>
+          <span aria-label="Instagram" title="Instagram"><SiInstagram size={17} /></span>
+        </div>
+        {menuOpen && (
+          <div className="site-mobile-nav" id="mobile-navigation">
+            <div className="mobile-nav-inner">
+              <nav className="mobile-nav-links" aria-label="Mobiele hoofdnavigatie">
+                {navigation.map(([label, href]) => (
+                  <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>
+                ))}
+              </nav>
+            </div>
+          </div>
+        )}
       </header>
 
+      <div className="info-strip" role="status">
+        <span className="info-strip__badge">INFO</span>
+        <span className="info-strip__message" key={infoIndex}>{infoMessages[infoIndex]}</span>
+        <div className="info-strip__dots" aria-label="Informatieberichten">
+          {infoMessages.map((message, index) => (
+            <button
+              key={message}
+              type="button"
+              aria-label={`Informatiebericht ${index + 1}`}
+              aria-current={index === infoIndex}
+              onClick={() => setInfoIndex(index)}
+            />
+          ))}
+        </div>
+      </div>
+
       <main id="main">
-        <section className="hero" id="top" aria-labelledby="hero-heading">
-          <img
-            className="hero-image"
-            src={heroImage}
-            alt="Vakman aan het werk bij een elektrische installatie"
-            width="1408"
-            height="768"
-            fetchPriority="high"
-          />
-          <div className="hero-inner">
-            <div className="hero-copy">
-              <span className="eyebrow">Een Nederlands platform in voorbereiding</span>
-              <h1 id="hero-heading">Vakwerk begint <br />bij <span>elkaar vinden.</span></h1>
-              <p className="hero-description">
-                WerkBijOns werkt aan een overzichtelijke plek rond vakmensen en hun werk. We delen hier wat al duidelijk is — en wat nog in ontwikkeling is.
-              </p>
-              <div className="hero-actions">
-                <a className="button" href="#over">Ontdek WerkBijOns</a>
-                <a className="button button-secondary" href="#status">Bekijk de status</a>
+        <section
+          className={`direction-hero${hovered || focused || reducedMotion ? " is-paused" : ""}`}
+          id="top"
+          aria-label="Ontdek de vijf onderdelen van WerkBijOns"
+          onMouseEnter={() => setHovered(true)}
+          onMouseLeave={() => setHovered(false)}
+          onFocusCapture={() => setFocused(true)}
+          onBlurCapture={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false);
+          }}
+        >
+          <div className="direction-hero__left">
+            <div className="direction-hero__intro">
+              <div>
+                <p className="direction-hero__kicker">WerkBijOns / Ontdek</p>
+                <h1>Waar <em>beginnen?</em></h1>
               </div>
+              <span className="direction-hero__count">0{active + 1} — 05</span>
             </div>
+            <nav className="direction-hero__columns" aria-label="Kies een onderdeel">
+              {directions.map((direction, index) => (
+                <a
+                  key={direction.id}
+                  href={direction.href}
+                  className={`direction-hero__column${active === index ? " is-active" : ""}`}
+                  aria-label={`${direction.label} bekijken`}
+                  aria-current={active === index ? "true" : undefined}
+                  onMouseEnter={() => selectActive(index)}
+                  onFocus={() => selectActive(index)}
+                >
+                  <span
+                    className="direction-hero__column-art"
+                    style={{ backgroundImage: `url("${image(direction.image)}")` } as CSSProperties}
+                    aria-hidden="true"
+                  />
+                  <span className="direction-hero__column-number" aria-hidden="true">0{index + 1}</span>
+                  <span className="direction-hero__column-label" aria-hidden={active === index}>
+                    {direction.compactLabel.map((line) => <span key={line}>{line}</span>)}
+                  </span>
+                  <span className="direction-hero__column-expanded" aria-hidden={active !== index}>
+                    <strong>{direction.label}</strong>
+                    <small>Onderdeel bekijken ↗</small>
+                  </span>
+                </a>
+              ))}
+            </nav>
+            <div className="direction-hero__rail" aria-hidden="true"><span key={active} /></div>
           </div>
-          <div className="hero-bottom-line" aria-hidden="true" />
+          <div className="direction-hero__right">
+            {directions.map((direction, index) => (
+              <img
+                key={direction.id}
+                className={`direction-hero__image${active === index ? " is-active" : ""}`}
+                src={image(direction.image)}
+                alt={active === index ? direction.alt : ""}
+                aria-hidden={active !== index}
+                loading={index === 0 ? "eager" : "lazy"}
+                fetchPriority={index === 0 ? "high" : "auto"}
+                style={{ "--media-zoom": "1", "--media-zoom-start": "1.045" } as CSSProperties}
+              />
+            ))}
+            <div className="direction-hero__shade" aria-hidden="true" />
+            <div className="direction-hero__topline" aria-hidden="true">
+              <span>Vijf onderdelen. Eén plek.</span><span>0{active + 1} / 05</span>
+            </div>
+            <div className="direction-hero__story" key={active}>
+              <p className="direction-hero__eyebrow">{current.eyebrow} / Informatie</p>
+              <h2>{current.heading}</h2>
+              <p>{current.description}</p>
+              <a className="direction-hero__cta" href={current.href}>
+                {current.cta}<ArrowUpRight aria-hidden="true" />
+              </a>
+            </div>
+            <div className="direction-hero__footer" aria-hidden="true" />
+          </div>
         </section>
 
-        <section className="status-band" id="status" aria-labelledby="status-heading" role="status">
-          <div className="status-band-inner">
-            <span className="status-mark" aria-hidden="true" />
-            <div>
-              <strong id="status-heading">WerkBijOns is nog niet geopend.</strong>
-              <p>Categorieën worden vertaald en gecontroleerd. Aanbod bekijken en registreren is op dit moment nog niet mogelijk.</p>
-            </div>
+        <section className="status-band" id="status" aria-labelledby="status-heading">
+          <div className="status-band__inner">
+            <strong id="status-heading">Openbare profielen, werkopdrachten en registratie zijn nog niet beschikbaar.</strong>
+            <p>WerkBijOns is een informatieve homepage. De Nederlandse vakgebieden worden zorgvuldig vertaald en beoordeeld voordat ze worden gepubliceerd.</p>
           </div>
         </section>
+        <div className="search-ribbon">WerkBijOns · vakmensen zoeken</div>
 
-        <section className="intro-section" id="over" aria-labelledby="intro-heading">
-          <div className="section-shell intro-grid">
-            <div className="intro-copy">
-              <span className="section-kicker">Over WerkBijOns</span>
-              <h2 id="intro-heading">Een helder vertrekpunt voor vakwerk.</h2>
-              <p>
-                WerkBijOns is in ontwikkeling als informatief platform voor Nederland. De bedoeling is om straks een duidelijk overzicht te bieden van vakgebieden en de mensen die daarin werken.
-              </p>
-              <p className="intro-note">
-                Dit is een informatieve homepage. Er zijn nog geen openbare profielen of aanbiedingen beschikbaar.
-              </p>
+        <div className="map-section" id="vakmensen">
+          <NetherlandsMap />
+        </div>
+
+        <div className="home-editorial">
+          <aside className="banner-region banner-region--top" aria-label="Platforminformatie over vakgebieden">
+            <div className="banner-region__list">
+              <article className="banner-card banner-card--leaderboard">
+                <img className="banner-card__image" src={image("hero-3-1408.webp")} alt="Timmerman meet hout in een werkplaats — illustratie" loading="lazy" />
+                <div className="banner-card__content">
+                  <p className="banner-card__eyebrow">Platforminformatie</p>
+                  <h2 className="banner-card__title">Nederlandse vakgebieden in beoordeling</h2>
+                  <div className="banner-card__body">
+                    <p>De vertalingen en indeling worden nagekeken voordat ze openbaar worden. Er zijn nog geen gepubliceerde categorieën of openbare profielen.</p>
+                  </div>
+                  <div className="banner-card__actions">
+                    <a className="banner-card__cta" href="#categorieen">Bekijk de stand van zaken <span aria-hidden="true">↗</span></a>
+                  </div>
+                </div>
+              </article>
             </div>
-            <div className="editorial-visual" aria-label="Over WerkBijOns">
-              <div className="visual-panel">
-                <span className="visual-index">WERKBIJONS / IN ONTWIKKELING</span>
+          </aside>
+
+          <section className="promotions-editorial" aria-labelledby="home-promotions-title">
+            <div className="editorial-shell">
+              <div className="promotions-editorial__heading">
                 <div>
-                  <blockquote>Goed werk verdient een plek die duidelijk begint.</blockquote>
-                  <p>We bouwen eerst aan een zorgvuldige basis en heldere informatie.</p>
+                  <span className="editorial-kicker">WerkBijOns / Informatie</span>
+                  <h2 id="home-promotions-title">Nieuws en aanbiedingen</h2>
+                </div>
+                <p>Hier is ruimte voor actueel nieuws en aanbiedingen. Zolang openbare plaatsingen stilliggen, vindt u hier informatie over de status van het platform.</p>
+              </div>
+              <div className="promotions-empty" role="status">
+                <div className="promotions-empty__image">
+                  <img src={image("hero-carpenter.jpg")} alt="Timmerman aan het werk in een werkplaats — illustratie" loading="lazy" />
+                </div>
+                <div className="promotions-empty__body">
+                  <span className="editorial-kicker">Juiste plek</span>
+                  <h3>Wegwijs worden hoeft niet te wachten.</h3>
+                  <p>Ontdek hoe WerkBijOns is opgezet. De vakgebieden worden beoordeeld; openbare profielen, opdrachten en aanbiedingen zijn nu niet beschikbaar.</p>
+                  <div className="promotions-empty__actions">
+                    <a className="editorial-link" href="#categorieen">Vakgebieden <span aria-hidden="true">↗</span></a>
+                    <a className="editorial-link" href="#over">Over WerkBijOns <span aria-hidden="true">↗</span></a>
+                  </div>
+                  <span className="promotions-empty__status">Er zijn momenteel geen gepubliceerde nieuwsberichten of aanbiedingen.</span>
                 </div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        <section className="category-section" id="categorieen" aria-labelledby="categories-heading">
-          <div className="section-shell">
-            <div className="section-heading">
-              <span className="section-kicker">Vakgebieden</span>
-              <h2 id="categories-heading">Categorieën in voorbereiding.</h2>
-              <p>
-                De categorieën worden momenteel naar het Nederlands vertaald en inhoudelijk beoordeeld. We tonen ze pas wanneer de benamingen en indeling zijn nagekeken.
-              </p>
-            </div>
-            <div className="category-notice" role="note">
-              <span className="notice-symbol" aria-hidden="true">i</span>
+          <section className="editorial-intro" id="over" aria-labelledby="intro-heading">
+            <div className="editorial-shell editorial-intro__grid">
               <div>
-                <h3>Er zijn nog geen categorieën te bekijken.</h3>
-                <p>
-                  We publiceren hier geen voorlopige of onbevestigde lijst. Ook openbare aanbiedingen en registratie zijn nog niet beschikbaar.
-                </p>
+                <span className="editorial-kicker">Achter elk vak staat een mens</span>
+                <h2 id="intro-heading">Goed werk begint met <em>elkaar begrijpen.</em></h2>
+                <p>Of je nu vakman, vakvrouw, werkzoekende of opdrachtgever bent: een helder vertrekpunt helpt. WerkBijOns brengt informatie over vakgebieden en de manier waarop het platform is bedoeld bij elkaar.</p>
+                <div className="editorial-intro__steps" aria-label="Informatie op WerkBijOns">
+                  <span><b>01</b> Vakgebieden</span><span><b>02</b> Inzicht in de werking</span><span><b>03</b> Stand van zaken</span>
+                </div>
+              </div>
+              <figure className="editorial-intro__visual">
+                <img src={image("hero-masters.jpg")} alt="Vakmensen bekijken samen een bouwtekening — illustratie" loading="lazy" />
+                <figcaption>Illustratie · verschillende vakgebieden</figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <section className="editorial-workflow" id="hoe-werkt-het" aria-labelledby="workflow-heading">
+            <div className="workflow-inner">
+              <div className="workflow-title">
+                <span className="editorial-kicker">Hoe werkt het?</span>
+                <h2 id="workflow-heading">Zo is de Klussenmarkt bedoeld.</h2>
+                <p>Een korte uitleg van het beoogde proces. Op dit moment zijn nieuwe opdrachten en openbare profielen nog niet actief.</p>
+              </div>
+              <div className="workflow-rows">
+                <article className="workflow-row">
+                  <div className="workflow-copy"><span className="workflow-number">01 / OPDRACHTGEVER</span><h3>Een opdracht beschrijven</h3><p>Een opdrachtgever zou de werkzaamheden en de gewenste vakrichting kunnen omschrijven. Het insturen van openbare opdrachten is momenteel niet mogelijk.</p></div>
+                  <img src={image("hero-garden.jpg")} alt="Voorbeeld van een tuinopdracht — illustratie" loading="lazy" />
+                </article>
+                <article className="workflow-row">
+                  <div className="workflow-copy"><span className="workflow-number">02 / KLUSSENMARKT</span><h3>De juiste vakrichting vinden</h3><p>De Klussenmarkt is opgezet om opdrachten aan relevante vakgebieden te koppelen. Er worden nu geen meldingen of nieuwe opdrachten verstuurd.</p></div>
+                  <img src={image("hero-jobseeker.jpg")} alt="Een vakman aan het werk — illustratie" loading="lazy" />
+                </article>
+                <article className="workflow-row">
+                  <div className="workflow-copy"><span className="workflow-number">03 / VAKMAN</span><h3>Contact en afspraken</h3><p>Wanneer de openbare onderdelen beschikbaar zijn, kunnen opdrachtgever en vakman de verdere afspraken bespreken. Er zijn nog geen openbare profielen.</p></div>
+                  <img src={image("hero-carpenter.jpg")} alt="Timmerman aan het werk — illustratie" loading="lazy" />
+                </article>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        <section className="process-section" aria-labelledby="approach-heading">
-          <div className="section-shell">
-            <div className="process-heading">
-              <div className="section-heading">
-                <span className="section-kicker">Een zorgvuldige start</span>
-                <h2 id="approach-heading">Eerst duidelijkheid, dan aanbod.</h2>
-                <p>We houden de informatie op deze pagina actueel en maken geen functies zichtbaar die nog niet klaar zijn.</p>
+          <section className="editorial-jobs" id="werkbeurs" aria-labelledby="jobs-heading">
+            <div className="editorial-shell">
+              <div className="editorial-section-head">
+                <div><span className="editorial-kicker">Klussenmarkt</span><h2 id="jobs-heading">Recente opdrachten</h2></div>
+                <p>Er worden geen voorbeelden of niet-bestaande opdrachten getoond.</p>
               </div>
-              <p className="process-heading-aside">Zo weet je waar WerkBijOns staat, zonder vooruit te lopen op wat nog wordt uitgewerkt.</p>
+              <div className="editorial-empty-jobs" role="status">
+                <div className="editorial-empty-jobs__icon"><Briefcase size={29} strokeWidth={1.6} aria-hidden="true" /></div>
+                <div><h3>Er zijn momenteel geen openbare opdrachten.</h3><p>Het plaatsen en bekijken van werkopdrachten is tijdelijk niet beschikbaar. Deze pagina licht alleen de beoogde werking toe.</p></div>
+              </div>
             </div>
-            <div className="process-rows">
-              <article className="process-row">
-                <span className="process-number">FASE 01</span>
-                <h3>Lokaliseren</h3>
-                <p>Categoriebenamingen worden passend gemaakt voor de Nederlandse taal.</p>
-              </article>
-              <article className="process-row">
-                <span className="process-number">FASE 02</span>
-                <h3>Controleren</h3>
-                <p>De inhoud en indeling worden beoordeeld voordat categorieën worden getoond.</p>
-              </article>
-              <article className="process-row">
-                <span className="process-number">FASE 03</span>
-                <h3>Informeren</h3>
-                <p>Wanneer er iets verandert, wordt de status op deze pagina aangepast.</p>
-              </article>
-            </div>
-          </div>
-        </section>
+          </section>
 
-        <section className="closing-section" aria-labelledby="closing-heading">
-          <div className="section-shell closing-layout">
-            <div className="closing-copy">
-              <span className="section-kicker">De huidige stand</span>
-              <h2 id="closing-heading">Nog niet beschikbaar — wel in voorbereiding.</h2>
-              <p>
-                Op dit moment kun je nog geen aanbod bekijken of een account registreren. Deze pagina geeft alleen informatie over de ontwikkeling van WerkBijOns.
-              </p>
+          <section className="editorial-audiences" id="doelgroepen" aria-labelledby="audiences-heading">
+            <div className="editorial-shell">
+              <div className="editorial-section-head">
+                <div><span className="editorial-kicker">Drie perspectieven, één ontmoetingsplek</span><h2 id="audiences-heading">Voor wie is WerkBijOns?</h2></div>
+                <p>Openbare registratie is nog niet mogelijk. Bekijk alvast voor wie het platform bedoeld is.</p>
+              </div>
+              <div className="editorial-audiences__grid">
+                {[
+                  { number: "01", title: "Ik ben vakman", text: "Een plek om straks je vakgebied en diensten onder de aandacht te brengen.", src: "hero-carpenter.jpg", alt: "Timmerman werkt in zijn werkplaats — illustratie", status: "Registratie nog niet beschikbaar" },
+                  { number: "02", title: "Ik zoek werk", text: "Informatie voor mensen die een volgende stap in hun werk zoeken.", src: "hero-jobseeker.jpg", alt: "Vakman bezig met een elektrische installatie — illustratie", status: "Openbare functies in voorbereiding" },
+                  { number: "03", title: "Ik heb een opdracht", text: "Een vertrekpunt om straks een vakman voor een klus te vinden.", src: "hero-garden.jpg", alt: "Tuinwerk als voorbeeld van een mogelijke opdracht — illustratie", status: "Opdrachten plaatsen niet beschikbaar" },
+                ].map((item) => (
+                  <article className="editorial-audience" key={item.number}>
+                    <img src={image(item.src)} alt={item.alt} loading="lazy" />
+                    <div className="editorial-audience__body">
+                      <span className="editorial-audience__number">{item.number} / WERKBIJONS</span>
+                      <h3>{item.title}</h3><p>{item.text}</p><span className="editorial-audience__status">{item.status}</span>
+                    </div>
+                  </article>
+                ))}
+              </div>
+              <p className="editorial-audiences__note">De foto's zijn illustraties. Het zijn geen profielen van geregistreerde vakmensen of opdrachtgevers.</p>
             </div>
-            <a className="closing-link" href="#top">Terug naar boven <span aria-hidden="true">↑</span></a>
+          </section>
+
+          <section className="editorial-stats" aria-label="Huidige openbare inhoud">
+            <div className="editorial-shell editorial-stats__grid">
+              <div className="editorial-stat"><strong>0</strong><span>Openbare profielen van vakmensen</span></div>
+              <div className="editorial-stat"><strong>0</strong><span>Openbare werkopdrachten</span></div>
+              <div className="editorial-stat"><strong>In voorbereiding</strong><span>Nederlandse vakgebieden</span></div>
+            </div>
+          </section>
+
+          <section className="editorial-top" id="adverteren" aria-labelledby="top-heading">
+            <div className="editorial-shell editorial-top__layout">
+              <div><span className="editorial-kicker">Uitgelichte vakmensen</span><h2 id="top-heading">Top 6 vakmensen</h2><p>Deze plek is bedoeld voor uitgelichte profielen. Omdat er nog geen openbare profielen zijn, tonen we hier geen namen of beoordelingen.</p></div>
+              <div className="editorial-top__card" role="status">
+                <img src={image("prof-villanyszerelo.png")} alt="Vakman aan het werk — illustratie, geen profiel" loading="lazy" />
+                <div><h3>Er zijn nog geen profielen uitgelicht.</h3><p>De afbeelding is uitsluitend ter illustratie; dit is geen profiel van een geregistreerde vakman.</p></div>
+              </div>
+            </div>
+          </section>
+
+          <section className="editorial-pricing" id="tarieven" aria-labelledby="pricing-heading">
+            <div className="editorial-shell">
+              <div className="pricing-head">
+                <div><span className="editorial-kicker">Tarieven</span><h2 id="pricing-heading">Informatie over tarieven</h2></div>
+                <p>De tariefinformatie wordt nog uitgewerkt. Er zijn op dit moment geen actieve pakketten of gepubliceerde prijzen. Zodra informatie beschikbaar is, wordt die hier helder toegelicht.</p>
+              </div>
+              <div className="pricing-note" role="note">Dit is uitsluitend een informatieve toelichting. We noemen geen bedragen of voorwaarden zolang die niet officieel zijn vastgesteld.</div>
+            </div>
+          </section>
+
+          <section className="editorial-insurance insurance" aria-labelledby="insurance-heading">
+            <div className="editorial-shell insurance-grid">
+              <div><span className="insurance-label"><Shield size={17} aria-hidden="true" /> Verzekeringsinformatie</span><h2 id="insurance-heading">Goed geïnformeerd verder.</h2><p>Verzekeringen kunnen relevant zijn bij werkzaamheden en opdrachten. WerkBijOns geeft hier op dit moment geen verzekeringsadvies en bemiddelt niet in een verzekering.</p></div>
+              <div className="insurance-box"><strong>Geen aanbod of garantie</strong><p>Er is momenteel geen verzekeringspartner, aanvraagformulier of concrete dekking beschikbaar via WerkBijOns. Raadpleeg voor persoonlijk advies een erkende adviseur.</p><ul className="insurance-list"><li>Geen verzekeringsproducten te kiezen</li><li>Geen offerteaanvragen via deze pagina</li><li>Voorwaarden en dekking zijn afhankelijk van aanbieder</li></ul></div>
+            </div>
+          </section>
+
+          <section className="editorial-categories" id="categorieen" aria-labelledby="categories-heading">
+            <div className="editorial-shell">
+              <div className="editorial-section-head">
+                <div><span className="editorial-kicker">Op basis van vakgebieden</span><h2 id="categories-heading">Vakgebieden</h2><p>Ontdek straks de verschillende beroepen en vakrichtingen.</p></div>
+              </div>
+              <div className="editorial-categories__pending" role="status">
+                <span className="editorial-categories__mark" aria-hidden="true">i</span>
+                <div><h3>De vakgebieden worden nog beoordeeld.</h3><p>De Nederlandse vertaling en indeling moeten eerst zorgvuldig worden gecontroleerd. Daarom tonen we nu geen voorlopige categorieën. Er zijn nog geen categorieën te bekijken en er is geen openbaar overzicht van vakmensen beschikbaar.</p></div>
+              </div>
+            </div>
+          </section>
+
+          <section className="editorial-information" id="informatie" aria-labelledby="information-heading">
+            <div className="editorial-shell">
+              <div className="editorial-section-head"><div><span className="editorial-kicker">Meer informatie</span><h2 id="information-heading">Ook de details tellen.</h2></div></div>
+              <div className="editorial-information__grid">
+                <a className="editorial-information__item" href="#over"><span>01 / OVER ONS</span><h3>Over WerkBijOns ↗</h3><p>Lees over het doel en de ontwikkeling van het platform.</p></a>
+                <div className="editorial-information__item" id="contact"><span>02 / VRAGEN</span><h3>Contact</h3><p>Openbare contactgegevens zijn nog niet beschikbaar.</p></div>
+                <a className="editorial-information__item" href="#tarieven"><span>03 / INFORMATIE</span><h3>Tarieven ↗</h3><p>Lees wat er op dit moment wel en nog niet bekend is.</p></a>
+                <div className="editorial-information__item" id="webshop"><span>04 / WEBSHOP</span><h3>Webshop</h3><p>Er zijn momenteel geen producten of bestelmogelijkheden beschikbaar.</p></div>
+              </div>
+            </div>
+          </section>
+
+          <div className="editorial-footer-strip">
+            <div className="editorial-shell editorial-footer-strip__inner">
+              <span><MapPin size={17} aria-hidden="true" />Nederlandse vakgebieden</span>
+              <span><Wrench size={17} aria-hidden="true" />Informatie per vakgebied</span>
+              <span><Shield size={17} aria-hidden="true" />Heldere stand van zaken</span>
+            </div>
           </div>
-        </section>
+        </div>
       </main>
-
-      <footer className="footer">
-        <div className="footer-inner">
-          <span className="footer-domain">WerkBijOns.eu</span>
-          <span className="footer-note">Een Nederlands platform in voorbereiding.</span>
+      <footer className="site-footer">
+        <div className="site-footer__inner">
+          <span className="site-footer__brand">WerkBijOns.eu</span>
+          <span className="site-footer__note">Een informatief platform in ontwikkeling voor Nederland.</span>
         </div>
       </footer>
     </div>

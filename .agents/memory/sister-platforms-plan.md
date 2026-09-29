@@ -36,6 +36,8 @@ A fachmeister.eu központi kezdőoldala **nem** azonos az ausztriai `/at` és n�
 
 **How to apply:** Minden közös dizájn-/tartalom-/SEO-változásnál előbb határozd meg, hogy országos platformoldalról vagy központi kezdőoldalról van szó. Az országos változatok egyezőségét oldalanként és saját nyelvükön ellenőrizd; a lentebbi admin/moderátori jóváhagyási szabály továbbra is érvényes, az egyezőség nem jelent automatikus publikálást.
 
+A werkbijons.eu holland országos oldalnál ez különösen fontos: a tulajdonos elutasította az önálló, kék „építés alatt” kezdőlapot, majd külön pontosította, hogy a szakmester.hu tényleges oldalszerkezetét, színeit és betűit változtatás nélkül akarja viszontlátni; csak a nyelv, térkép és országadat legyen holland. **Why:** A korábbi kék arculatú, pusztán hasonló hangulatú oldal nem teljesítette a „tükörváltozat” elvárást; a legújabb pontosítás felülírja a régi kék arculatot. **How to apply:** A holland változást a magyar megfelelő képernyőhöz viszonyítsd asztali és mobilnézetben; a nem elérhető országos adatokat ne helyettesítsd hamis profilokkal vagy hirdetésekkel.
+
 ## Nyelvek és írás — VÉGLEGES
 
 | Oldal | Nyilvános írás | Admin írás |
