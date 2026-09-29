@@ -5,6 +5,6 @@ description: How to check whether Loopia upload access exists without exposing c
 
 Do not conclude that Loopia FTP access is unavailable solely because the Replit Secrets inventory shows no FTP keys. Check the existence of shared environment variables as well, without displaying their values or recording them in memory. In particular, `viewEnvVars` can return the actual value of an ordinary environment variable even if its name looks like a password: reduce the response to booleans inside CodeExecution before logging anything, including nested `envVars.shared` / `envVars.development` / `envVars.production` fields.
 
-**Why:** A secret-only check incorrectly blocked a Fachmeister live update even though the deployment process could use existing environment variables. Logging an insufficiently redacted inventory response can expose an ordinary environment variable's credential value.
+**Why:** A secret-only check incorrectly blocked a Fachmeister live update even though the deployment process could use existing environment variables. An insufficiently redacted inventory response exposed an ordinary environment variable's credential value; never log the raw response, even for an existence check.
 
 **How to apply:** Before requesting credentials for a Loopia deployment, use the environment-secrets skill to inspect the presence of both secrets and ordinary environment variable names. If access exists, assess the upload scope before deploying so PHP, admin, and mutable production files are not unintentionally overwritten.
