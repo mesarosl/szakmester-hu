@@ -1629,3 +1629,17 @@ mtime_ms = 1790773715505
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/048071d7-b8fc-4d71-a66d-edea5fdadf9f/63597cf3-34c9-446d-8599-0e23c1129694"
 storage_version_token = "1790773833772633"
 content_type = "text/markdown"
+
+[[outputs]]
+id = "ZCVGqMNkKqaScUNX6Mo14"
+uri = "file://documents/orszagos-kategoria-egyeztetes.html"
+type = "html"
+title = "Kategóriák és alkategóriák – DE, AT, SI, HR, RS egyeztetés"
+description = "Kereshető, országonkénti fordítási tervezetek és döntendő elnevezések. Még nem éles és nem jóváhagyott."
+logical_id = "75e252e8-3aac-4d30-b3a0-6e4939e6d462"
+content_hash = "sha256:10ef4918381d1842df09b8829332ad9be063d7c7de6baa72b17c18cb0fc96fda"
+size = 256294
+mtime_ms = 1790776576738
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/75e252e8-3aac-4d30-b3a0-6e4939e6d462/f10b29ec-01e6-44f1-85f5-a818c0d01d90"
+storage_version_token = "1790776593502070"
+content_type = "text/html"
