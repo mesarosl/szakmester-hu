@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { Link, useLocation } from "wouter";
+import { countryPath } from "@/lib/country-routes";
 
 type InfoMessage = { id: string; text: string; active: boolean };
 type InfoStripConfig = { enabled: boolean; label: string; intervalMs: number; messages: InfoMessage[] };
@@ -65,6 +67,36 @@ function parseConfig(value: unknown): InfoStripConfig {
 }
 
 export function InfoStrip() {
+  const [location] = useLocation();
+  const country = location === "/at" || location.startsWith("/at/")
+    ? "at"
+    : location === "/de" || location.startsWith("/de/")
+      ? "de"
+      : null;
+
+  if (country) {
+    const countryName = country === "at" ? "Österreich" : "Deutschland";
+    return (
+      <div className="w-full bg-[#f97316] text-white py-2">
+        <div className="container mx-auto px-4 flex flex-wrap items-center gap-x-3 gap-y-1">
+          <span className="text-xs font-black uppercase tracking-widest bg-white text-[#f97316] px-2 py-0.5 rounded shrink-0">
+            Status
+          </span>
+          <p className="min-w-0 flex-1 text-sm font-medium">
+            Fachmeister {countryName}: Öffentliche Registrierungen und Einreichungen sind derzeit pausiert. Der Länderkatalog ist verfügbar.
+          </p>
+          <Link href={countryPath(country, "/info")} className="shrink-0 text-sm font-bold underline underline-offset-2">
+            Informationen
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  return <ManagedInfoStrip />;
+}
+
+function ManagedInfoStrip() {
   const infoUrl = getInfoStripUrl();
   const [config, setConfig] = useState<InfoStripConfig>(FALLBACK_CONFIG);
   const [currentIndex, setCurrentIndex] = useState(0);

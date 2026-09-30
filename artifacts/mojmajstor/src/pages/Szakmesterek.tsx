@@ -10,6 +10,8 @@ import { Link } from "wouter";
 import { SZAKMESTER_CATEGORY_GROUPS } from "@/lib/categories";
 import { searchSettlements } from "@/lib/hr-settlements";
 
+const publicAsset = (path: string) => `${import.meta.env.BASE_URL.replace(/\/$/, "")}/${path.replace(/^\//, "")}`;
+
 /* ── Sidebar rotating ad panel ───────────────────────────────── */
 const SIDEBAR_ADS = [
   {
@@ -386,7 +388,7 @@ export function Szakmesterek() {
       <div
         className="relative overflow-hidden py-14 px-4"
         style={{
-          backgroundImage: "url('/images/hero-collage.jpg')",
+          backgroundImage: `url('${publicAsset("images/hero-collage.jpg")}')`,
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}

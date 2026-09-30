@@ -30,6 +30,7 @@ import { AuftraggeberRegistrierung } from "@/pages/AuftraggeberRegistrierung";
 import { Anmelden } from "@/pages/Anmelden";
 import { Austria } from "@/pages/Austria";
 import { Germany } from "@/pages/Germany";
+import { CountryPublicPages } from "@/pages/CountryPublicPages";
 import { FachAdmin } from "@/pages/FachAdmin";
 import { AdSenseAutoAds } from "@/components/ads/AdSenseAutoAds";
 import { useAnimatedFavicon } from "@/hooks/useAnimatedFavicon";
@@ -76,8 +77,15 @@ function Router() {
             <Route path="/registrierung/arbeiter" component={ArbeiterRegistrierung} />
             <Route path="/registrierung/auftraggeber" component={AuftraggeberRegistrierung} />
             <Route path="/anmelden" component={Anmelden} />
+            {/* Keep the existing country landing pages and expose the new read-only parity routes below them. */}
             <Route path="/at" component={Austria} />
             <Route path="/de" component={Germany} />
+            <Route path="/at/:section/:slug/:subslug" component={CountryPublicPages} />
+            <Route path="/de/:section/:slug/:subslug" component={CountryPublicPages} />
+            <Route path="/at/:section/:slug" component={CountryPublicPages} />
+            <Route path="/de/:section/:slug" component={CountryPublicPages} />
+            <Route path="/at/:section" component={CountryPublicPages} />
+            <Route path="/de/:section" component={CountryPublicPages} />
             <Route component={NotFound} />
           </Switch>
         </Layout>

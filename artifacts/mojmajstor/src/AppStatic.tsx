@@ -22,6 +22,7 @@ import { TippekTrukkok } from "@/pages/TippekTrukkok";
 import { HirdetesFeladasa } from "@/pages/HirdetesFeladasa";
 import { Reklamanyagok } from "@/pages/Reklamanyagok";
 import { MunkatKeresok } from "@/pages/MunkatKeresok";
+import { CountryPage } from "@/pages/CountryPage";
 import { Aszf } from "@/pages/Aszf";
 import { Adatvedelem } from "@/pages/Adatvedelem";
 import { CookieKezeles } from "@/pages/CookieKezeles";
@@ -42,6 +43,43 @@ const queryClient = new QueryClient({
     },
   },
 });
+
+/**
+ * Static hosting supports both hash URLs written as `/#/path?query` and the
+ * Wouter form `/?query#/path`. Normalize the former before child pages read
+ * `window.location.search`, while stripping it from the route Wouter matches.
+ */
+function useStaticHashLocation() {
+  const [rawLocation, navigate] = useHashLocation();
+  const queryIndex = rawLocation.indexOf("?");
+  const route = queryIndex < 0 ? rawLocation : rawLocation.slice(0, queryIndex);
+
+  if (queryIndex >= 0 && typeof window !== "undefined") {
+    const url = new URL(window.location.href);
+    const params = new URLSearchParams(url.search);
+    new URLSearchParams(rawLocation.slice(queryIndex + 1)).forEach((value, key) => {
+      params.set(key, value);
+    });
+    url.search = params.toString();
+    url.hash = route || "/";
+    window.history.replaceState(window.history.state, "", url);
+  }
+
+  const navigatePreservingScript: typeof navigate = (to, options) => {
+    const [path, search = ""] = to.split("?");
+    const params = new URLSearchParams(search);
+    const currentScript = typeof window === "undefined"
+      ? null
+      : new URLSearchParams(window.location.search).get("script");
+    if (!params.has("script") && (currentScript === "cyr" || currentScript === "lat")) {
+      params.set("script", currentScript);
+    }
+    const query = params.toString();
+    return navigate(query ? `${path}?${query}` : path, options);
+  };
+
+  return [route || "/", navigatePreservingScript] as [string, typeof navigate];
+}
 
 function Router() {
   return (
@@ -93,6 +131,11 @@ function Router() {
         <Route path="/regisztracio/munkas" component={MunkakersoRegisztracio} />
         <Route path="/regisztracio/megrendelo" component={MegrendeloRegisztracio} />
         <Route path="/belepés" component={Belepés} />
+        {/* Local country portals and short country aliases. Keep the root hub untouched. */}
+        <Route path="/:country/:section/:slug/:subslug" component={CountryPage} />
+        <Route path="/:country/:section/:slug" component={CountryPage} />
+        <Route path="/:country/:section" component={CountryPage} />
+        <Route path="/:country" component={CountryPage} />
         <Route component={NotFound} />
       </Switch>
     </Layout>
@@ -104,7 +147,7 @@ function AppStatic() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <WouterRouter hook={useHashLocation}>
+        <WouterRouter hook={useStaticHashLocation}>
           <Router />
         </WouterRouter>
         <Toaster />

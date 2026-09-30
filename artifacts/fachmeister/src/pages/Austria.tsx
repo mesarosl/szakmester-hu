@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
 import { useSeo } from "@/hooks/useSeo";
-import { useListTopMasters, useGetSzakmesterStats, useListJobs, useCreateInsuranceLead } from "@workspace/api-client-react";
-import { MasterCard } from "@/components/shared/MasterCard";
+import { useCreateInsuranceLead } from "@workspace/api-client-react";
 import { AustriaMap } from "@/components/home/AustriaMap";
+import { CountryScopedLinks } from "@/components/home/CountryScopedLinks";
 import { AdBanner } from "@/components/home/AdBanner";
 import { WorkGallery } from "@/components/home/WorkGallery";
 import { PricingTable } from "@/components/home/PricingTable";
@@ -15,8 +15,9 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
+import { countryPath } from "@/lib/country-routes";
 import {
-  Shield, Star, TrendingUp, MapPin, Calendar,
+  Shield, Star, TrendingUp,
   Phone, Hammer, Wrench, Car, Home as HomeIcon,
   HeartHandshake, ChevronRight, Briefcase, Search
 } from "lucide-react";
@@ -78,22 +79,19 @@ const AT = {
 
 export function Austria() {
   useSeo({
-    title: "Handwerker in Österreich finden — FACHMEISTER.EU/AT",
-    description: "Alle 9 Bundesländer Österreichs auf einen Blick. Finden Sie den besten Elektriker, Installateur, Maler oder Maurer in Ihrer Nähe — Wien, Graz, Linz, Salzburg und überall in Österreich.",
+    title: "Gewerke und Informationen für Österreich — FACHMEISTER.EU/AT",
+    description: "Der Fachmeister-Länderkatalog für Österreich: 142 Gewerke und 103 Unterkategorien. Öffentliche Profile, Inserate und Registrierungen sind derzeit pausiert.",
     keywords: "handwerker österreich, elektriker wien, installateur graz, maler linz, handwerker salzburg, fachmeister österreich",
     canonical: "/at",
     structuredData: {
       "@context": "https://schema.org",
       "@type": "WebPage",
-      "name": "Fachmeister.eu – Handwerker in Österreich finden",
-      "description": "Österreichs #1 Handwerker-Portal. Finden Sie den besten Elektriker, Installateur, Maler oder Maurer in Ihrer Nähe.",
+      "name": "Fachmeister.eu – Gewerke in Österreich",
+      "description": "Öffentlicher Länderkatalog für Österreich mit 142 Gewerken und 103 Unterkategorien. Profile, Inserate und Registrierungen sind derzeit pausiert.",
       "url": "https://www.fachmeister.eu/at",
     }
   });
 
-  const { data: topMasters = [] } = useListTopMasters();
-  const { data: stats } = useGetSzakmesterStats();
-  const { data: jobs = [] } = useListJobs({});
   const insuranceMutation = useCreateInsuranceLead();
   const [adVisible, setAdVisible] = useState(false);
 
@@ -110,7 +108,7 @@ export function Austria() {
   const onInsuranceSubmit = (values: z.infer<typeof insuranceSchema>) => {
     insuranceMutation.mutate({ data: values }, {
       onSuccess: () => {
-        toast.success("Erfolgreich gesendet! Wir rufen Sie bald zurück.");
+        toast.success("Ihre Anfrage wurde übermittelt.");
         insuranceForm.reset();
       },
       onError: () => toast.error("Ein Fehler ist beim Senden aufgetreten."),
@@ -140,27 +138,29 @@ export function Austria() {
               </div>
             </div>
             <h1 className="text-4xl md:text-5xl font-black mb-4 drop-shadow-sm">
-              Handwerker in Österreich finden
+              Gewerke und Informationen für Österreich
             </h1>
             <p className="text-red-100 text-lg max-w-2xl mx-auto mb-8">
-              Österreichs größtes Handwerker-Portal — Wien bis Vorarlberg.<br />
-              Elektriker, Installateur, Maler, Maurer und 70+ weitere Berufe.
+              142 Gewerke und 103 Unterkategorien im Länderkatalog.<br />
+              Öffentliche Profile, Inserate und Registrierungen sind derzeit pausiert.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
-              <Link href="/meister?land=AT">
+              <Link href={countryPath("at", "/categories")}>
                 <button className="bg-white text-[#c8102e] font-black px-8 py-3.5 rounded-xl hover:bg-red-50 transition-colors shadow-lg text-base flex items-center gap-2">
-                  <Search className="w-4 h-4" /> Handwerker suchen
+                  <Search className="w-4 h-4" /> Gewerke entdecken
                 </button>
               </Link>
-              <Link href="/inserat-aufgeben">
+              <Link href={countryPath("at", "/info")}>
                 <button className="bg-white/10 border-2 border-white/40 text-white font-bold px-6 py-3.5 rounded-xl hover:bg-white/20 transition-colors text-base">
-                  + Inserat aufgeben
+                  Status &amp; Informationen
                 </button>
               </Link>
             </div>
           </div>
         </div>
       </div>
+
+      <CountryScopedLinks country="at" />
 
       {/* Section label */}
       <div className="py-3 text-center" style={{ background: AT.dark }}>
@@ -175,14 +175,14 @@ export function Austria() {
           <div className="grid grid-cols-2 md:grid-cols-5 gap-6 text-center">
             {[
               { value: "9",                                           label: "Bundesländer" },
-              { value: stats?.totalMasters ?? "740+",                label: "Handwerker" },
-              { value: stats?.totalJobs ?? "1.200+",                 label: "Aufträge" },
-              { value: stats?.totalCategories ?? "74+",              label: "Berufskategorien" },
-              { value: "100%",                                        label: "Kostenlos suchen" },
+              { value: "142",                                        label: "Gewerke" },
+              { value: "103",                                        label: "Unterkategorien" },
+              { value: "Pausiert",                                   label: "Profile & Inserate" },
+              { value: "Pausiert",                                   label: "Registrierung" },
             ].map(({ value, label }) => (
               <div key={label} className="flex flex-col items-center">
                 <span className="text-4xl md:text-5xl font-black mb-1">
-                  {typeof value === "number" ? value.toLocaleString("de-AT") : value}
+                  {value}
                 </span>
                 <span className="text-xs text-red-200 font-semibold uppercase tracking-wide">{label}</span>
               </div>
@@ -208,60 +208,30 @@ export function Austria() {
                 <Briefcase className="w-3.5 h-3.5" style={{ color: AT.primary }} />
                 <span className="text-xs font-black uppercase tracking-widest" style={{ color: AT.primary }}>Jobbörse Österreich</span>
               </div>
-              <h2 className="text-3xl font-black text-[#0f1f4a] mt-1">Aktuelle Aufträge</h2>
-              <p className="text-gray-500 text-sm mt-1">Aktuelle Aufträge für österreichische Handwerker — im 60-km-Umkreis</p>
+              <h2 className="text-3xl font-black text-[#0f1f4a] mt-1">Aufträge in Österreich</h2>
+              <p className="text-gray-500 text-sm mt-1">Öffentliche Auftragsinserate sind derzeit nicht freigeschaltet.</p>
             </div>
-            <Link href="/jobborse">
+            <Link href={countryPath("at", "/jobs")}>
               <Button variant="outline" className="hidden sm:flex font-bold" style={{ borderColor: AT.primary, color: AT.primary }}>
-                Alle Aufträge →
+                Status ansehen →
               </Button>
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {jobs.slice(0, 3).map((job) => (
-              <Link key={job.id} href={`/jobborse/${job.id}`}>
-                <div className="bg-white border border-gray-100 rounded-2xl p-5 hover:shadow-xl transition-all cursor-pointer group hover:-translate-y-1 duration-200" style={{ borderColor: "transparent" }}
-                  onMouseEnter={(e) => (e.currentTarget.style.borderColor = AT.border)}
-                  onMouseLeave={(e) => (e.currentTarget.style.borderColor = "transparent")}
-                >
-                  <div className="flex items-start justify-between gap-2 mb-3">
-                    <span className="text-xs font-bold px-2.5 py-1 rounded-full border" style={{ background: "#fef2f2", color: AT.primary, borderColor: AT.border }}>
-                      {job.category}
-                    </span>
-                    <span className="text-xs text-gray-400 flex items-center gap-1 shrink-0">
-                      <Calendar className="w-3 h-3" />
-                      {new Date(job.deadline).toLocaleDateString("de-AT")}
-                    </span>
-                  </div>
-                  <h3 className="font-black text-gray-900 mb-2 line-clamp-2 text-base group-hover:text-[#c8102e] transition-colors">{job.title}</h3>
-                  <p className="text-gray-500 text-sm line-clamp-2 mb-4">{job.description}</p>
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="flex items-center gap-1 text-gray-400">
-                      <MapPin className="w-3 h-3" style={{ color: AT.primary }} />
-                      {job.city}, {job.county}
-                    </span>
-                    <span className="flex items-center gap-1 font-bold group-hover:gap-2 transition-all" style={{ color: AT.primary }}>
-                      Interessiert <ChevronRight className="w-3.5 h-3.5" />
-                    </span>
-                  </div>
-                </div>
-              </Link>
-            ))}
-            {jobs.length === 0 && Array.from({ length: 3 }).map((_, i) => (
-              <div key={i} className="h-48 bg-gray-100 border border-gray-100 rounded-2xl animate-pulse" />
-            ))}
+          <div className="rounded-2xl border border-[#fecaca] bg-white p-7 text-center shadow-sm" role="status">
+            <p className="font-black text-[#7f0018]">Inserate derzeit pausiert</p>
+            <p className="mt-2 text-sm leading-6 text-gray-600">Es werden keine Aufträge angenommen oder als aktuell dargestellt. Informationen zum Veröffentlichungsstatus finden Sie auf der Länderseite.</p>
           </div>
 
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link href="/jobborse">
+            <Link href={countryPath("at", "/jobs")}>
               <Button size="lg" className="font-black px-10 h-12 rounded-xl text-white" style={{ background: AT.dark }}>
-                Alle Inserate ansehen
+                Auftragsstatus ansehen
               </Button>
             </Link>
-            <Link href="/jobborse">
+            <Link href={countryPath("at", "/info")}>
               <Button size="lg" variant="outline" className="font-black px-10 h-12 rounded-xl" style={{ borderColor: AT.primary, color: AT.primary }}>
-                + Auftrag aufgeben
+                Einreichungen derzeit pausiert · Infos
               </Button>
             </Link>
           </div>
@@ -281,67 +251,67 @@ export function Austria() {
         <div className="container mx-auto px-4">
           <div className="text-center mb-10">
             <span className="inline-block bg-white/20 text-white text-xs font-black uppercase tracking-widest px-3 py-1 rounded-full mb-3">
-              Kostenlose Registrierung in Österreich
+              Österreich · Vorbereitungsphase
             </span>
-            <h2 className="text-3xl md:text-4xl font-black text-white mb-3">Machen Sie mit!</h2>
+            <h2 className="text-3xl md:text-4xl font-black text-white mb-3">Registrierung derzeit pausiert</h2>
             <p className="text-red-100 text-sm max-w-md mx-auto">
-              Wählen Sie die passende Kategorie — Registrierung in 2 Minuten, völlig kostenlos.
+              Die drei Wege zur Teilnahme bleiben sichtbar. Profile, Gesuche und neue Aufträge können derzeit noch nicht eingereicht werden.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-4xl mx-auto">
-            <Link href="/registrierung/handwerker">
+            <Link href={countryPath("at", "/info")}>
               <div className="bg-white rounded-3xl p-6 shadow-xl hover:scale-105 transition-transform cursor-pointer group border-2 border-transparent hover:border-[#f97316]">
                 <div className="text-5xl mb-4 text-center">🔨</div>
                 <h3 className="text-lg font-black text-[#f97316] text-center mb-2">Ich bin Handwerker</h3>
-                <p className="text-sm text-gray-600 text-center mb-4">Elektriker, Maurer, Maler — bewerben Sie sich kostenlos auf Österreichs größtem Portal</p>
+                <p className="text-sm text-gray-600 text-center mb-4">Öffentliche Fachprofile werden erst nach redaktioneller Freigabe angezeigt.</p>
                 <ul className="space-y-1.5 mb-5">
-                  {["Kostenloses Basisprofil","Auftraggeber finden Sie","TikTok, Instagram-Link im Profil"].map(t => (
+                  {["Profilfreigabe derzeit pausiert","Keine Einreichung möglich","Status auf der Infoseite"].map(t => (
                     <li key={t} className="flex items-center gap-2 text-xs text-gray-600"><span className="text-green-500 font-bold">✓</span> {t}</li>
                   ))}
                 </ul>
                 <div className="w-full py-2.5 rounded-xl bg-[#f97316] text-white font-black text-sm text-center group-hover:bg-[#ea6c0a] transition-colors">
-                  Als Handwerker registrieren →
+                  Registrierungsstatus ansehen →
                 </div>
               </div>
             </Link>
 
-            <Link href="/registrierung/arbeiter">
+            <Link href={countryPath("at", "/info")}>
               <div className="bg-white rounded-3xl p-6 shadow-xl hover:scale-105 transition-transform cursor-pointer group border-2 border-transparent hover:border-[#c8102e]">
                 <div className="text-5xl mb-4 text-center">🔍</div>
                 <h3 className="text-lg font-black text-center mb-2" style={{ color: AT.primary }}>Ich suche Arbeit</h3>
-                <p className="text-sm text-gray-600 text-center mb-4">Sie suchen eine Anstellung in Österreich? Erscheinen Sie in der Liste — Betriebe melden sich</p>
+                <p className="text-sm text-gray-600 text-center mb-4">Öffentliche Gesuche werden derzeit nicht veröffentlicht.</p>
                 <ul className="space-y-1.5 mb-5">
-                  {["Echter Name bleibt anonym","Voll-, Teilzeit oder Aushilfe","Völlig kostenlos"].map(t => (
+                  {["Gesuchseinreichung pausiert","Keine öffentliche Profilliste","Status auf der Infoseite"].map(t => (
                     <li key={t} className="flex items-center gap-2 text-xs text-gray-600"><span className="text-green-500 font-bold">✓</span> {t}</li>
                   ))}
                 </ul>
                 <div className="w-full py-2.5 rounded-xl text-white font-black text-sm text-center transition-colors" style={{ background: AT.primary }}>
-                  Als Arbeitssuchender registrieren →
+                  Registrierungsstatus ansehen →
                 </div>
               </div>
             </Link>
 
-            <Link href="/registrierung/auftraggeber">
+            <Link href={countryPath("at", "/info")}>
               <div className="bg-white rounded-3xl p-6 shadow-xl hover:scale-105 transition-transform cursor-pointer group border-2 border-transparent hover:border-[#8b0000]">
                 <div className="text-5xl mb-4 text-center">📋</div>
                 <h3 className="text-lg font-black text-center mb-2" style={{ color: AT.dark }}>Ich vergebe Aufträge</h3>
-                <p className="text-sm text-gray-600 text-center mb-4">Planen Sie eine Renovierung in Österreich? Schalten Sie ein Inserat — Handwerker melden sich</p>
+                <p className="text-sm text-gray-600 text-center mb-4">Neue Auftragsinserate können derzeit nicht eingereicht werden.</p>
                 <ul className="space-y-1.5 mb-5">
-                  {["Nur Name und Telefon nötig","Handwerker senden Angebote","Völlig kostenlos"].map(t => (
+                  {["Einreichungen derzeit pausiert","Keine Angebotsvermittlung","Status auf der Infoseite"].map(t => (
                     <li key={t} className="flex items-center gap-2 text-xs text-gray-600"><span className="text-green-500 font-bold">✓</span> {t}</li>
                   ))}
                 </ul>
                 <div className="w-full py-2.5 rounded-xl text-white font-black text-sm text-center transition-colors" style={{ background: AT.dark }}>
-                  Als Auftraggeber registrieren →
+                  Einreichungsstatus ansehen →
                 </div>
               </div>
             </Link>
           </div>
 
           <p className="text-center text-red-200 text-sm mt-8">
-            Haben Sie bereits ein Konto?{" "}
-            <Link href="/anmelden" className="text-[#fbbf24] font-bold hover:underline">Hier anmelden →</Link>
+            Registrierungen sind derzeit pausiert.{" "}
+            <Link href={countryPath("at", "/info")} className="text-[#fbbf24] font-bold hover:underline">Informationen zum Status →</Link>
           </p>
         </div>
       </div>
@@ -408,22 +378,21 @@ export function Austria() {
         <div className="container mx-auto px-4">
           <div className="flex items-end justify-between mb-8">
             <div>
-              <span className="text-xs font-black uppercase tracking-widest" style={{ color: AT.primary }}>Empfohlene Handwerker</span>
-              <h2 className="text-3xl font-black text-[#0f1f4a] mt-1">Top 6 Fachmeister in Österreich</h2>
+              <span className="text-xs font-black uppercase tracking-widest" style={{ color: AT.primary }}>Öffentliche Übersicht</span>
+              <h2 className="text-3xl font-black text-[#0f1f4a] mt-1">Fachprofile in Österreich</h2>
             </div>
-            <Link href="/meister?land=AT">
+            <Link href={countryPath("at", "/worker-search")}>
               <Button variant="outline" className="hidden sm:flex font-bold" style={{ borderColor: AT.primary, color: AT.primary }}>
-                Alle ansehen
+                Status ansehen
               </Button>
             </Link>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {topMasters.slice(0, 6).map((master) => (
-              <MasterCard key={master.id} master={master} />
-            ))}
-            {topMasters.length === 0 && Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="h-[360px] bg-gray-50 border rounded-2xl animate-pulse" />
-            ))}
+            <div className="sm:col-span-2 lg:col-span-3 rounded-2xl border border-red-100 bg-[#fef2f2] p-8 text-center" role="status">
+              <p className="font-black text-[#7f0018]">Noch keine Fachprofile veröffentlicht</p>
+              <p className="mt-2 text-sm text-gray-600">Öffentliche Profile werden erst nach Prüfung und Freigabe angezeigt.</p>
+              <Link href={countryPath("at", "/worker-search")} className="mt-4 inline-flex font-bold text-[#8b0000] underline underline-offset-4">Status und Informationen ansehen</Link>
+            </div>
           </div>
         </div>
       </div>
@@ -457,24 +426,24 @@ export function Austria() {
           <div className="flex justify-center mb-10">
             <div className="inline-flex items-center gap-2 border border-[#fbbf24]/30 bg-[#fbbf24]/10 rounded-full px-4 py-1.5">
               <Shield className="w-4 h-4 text-[#fbbf24]" />
-              <span className="text-[#fbbf24] text-xs font-black uppercase tracking-widest">Versicherungs-Partner Österreich</span>
+              <span className="text-[#fbbf24] text-xs font-black uppercase tracking-widest">Versicherungsthemen · Österreich</span>
             </div>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center max-w-6xl mx-auto">
             <div className="text-white">
               <h2 className="text-4xl md:text-5xl font-black leading-tight mb-4">
-                Versicherter Handwerker =<br />
-                <span className="text-[#fbbf24]">erfolgreiches Gewerbe</span>
+                Versicherungsfragen<br />
+                <span className="text-[#fbbf24]">für Handwerksbetriebe</span>
               </h2>
               <p className="text-red-200 text-base leading-relaxed mb-10 max-w-md">
-                Ohne Haftpflichtversicherung riskieren Sie bei jeder Arbeit in Österreich Ihr gesamtes Unternehmen. Mit unseren Partnern finden wir innerhalb von 24 Stunden das beste Angebot.
+                Prüfen Sie, welche Absicherung zu Ihrer Tätigkeit passt. Die folgenden Themen dienen der Orientierung und ersetzen keine individuelle Beratung.
               </p>
               <div className="flex flex-col gap-4 mb-10">
                 {[
-                  { step: "01", title: "Formular ausfüllen", sub: "Nur 2 Minuten — Name und Telefonnummer genügen", color: "#f97316" },
-                  { step: "02", title: "Rückruf innerhalb von 24 Stunden", sub: "Unser erfahrener österreichischer Versicherungsberater meldet sich", color: "#fbbf24" },
-                  { step: "03", title: "Maßgeschneidertes Angebot", sub: "Von mehreren Versicherern verglichen, kostenlos", color: "#34d399" },
+                  { step: "01", title: "Kontaktwunsch übermitteln", sub: "Name und Telefonnummer sind Pflichtangaben.", color: "#f97316" },
+                  { step: "02", title: "Anfrage wird geprüft", sub: "Eine Kontaktaufnahme erfolgt nur, sofern verfügbar.", color: "#fbbf24" },
+                  { step: "03", title: "Individuelle Rückmeldung", sub: "Leistungen und Konditionen sind nicht Bestandteil dieser Seite.", color: "#34d399" },
                 ].map((s) => (
                   <div key={s.step} className="flex items-start gap-4">
                     <div className="w-10 h-10 rounded-xl flex items-center justify-center font-black text-sm shrink-0"
@@ -503,8 +472,8 @@ export function Austria() {
             <div className="bg-white rounded-3xl p-8 shadow-2xl">
               <div className="text-center mb-6">
                 <div className="text-3xl mb-2">🛡️</div>
-                <h3 className="text-xl font-black text-[#0f1f4a] mb-1">Versicherungsangebot anfordern</h3>
-                <p className="text-gray-500 text-sm">Kostenlose Beratung für österreichische Handwerker — innerhalb von 24 Stunden</p>
+                <h3 className="text-xl font-black text-[#0f1f4a] mb-1">Kontaktwunsch übermitteln</h3>
+                <p className="text-gray-500 text-sm">Eine Kontaktaufnahme kann nicht zugesichert werden.</p>
               </div>
               <Form {...insuranceForm}>
                 <form onSubmit={insuranceForm.handleSubmit(onInsuranceSubmit)} className="space-y-4">
@@ -541,12 +510,12 @@ export function Austria() {
                     className="w-full h-12 rounded-xl font-black text-white text-base"
                     style={{ background: AT.gradient }}
                   >
-                    {insuranceMutation.isPending ? "Wird gesendet..." : "🛡️ Kostenloses Angebot anfordern →"}
+                    {insuranceMutation.isPending ? "Wird übermittelt..." : "Anfrage übermitteln →"}
                   </Button>
                 </form>
               </Form>
               <p className="text-center text-gray-400 text-xs mt-4">
-                Keine Verpflichtung · Datenschutz gemäß DSGVO · Österreichische Partner
+                Anfrageübermittlung · Rückmeldung nach Verfügbarkeit
               </p>
             </div>
           </div>
@@ -556,10 +525,10 @@ export function Austria() {
       {/* ─── 15. CROSS-LINK TO GERMANY ───────────────────── */}
       <div className="py-10 bg-gray-50 border-t border-gray-100">
         <div className="container mx-auto px-4 text-center">
-          <p className="text-gray-500 text-sm mb-4">Suchen Sie auch in Deutschland?</p>
+          <p className="text-gray-500 text-sm mb-4">Auch Informationen zum deutschen Katalog anzeigen?</p>
           <Link href="/de">
             <button className="inline-flex items-center gap-3 bg-[#1a1a1a] hover:bg-[#333] text-white font-black px-8 py-3.5 rounded-xl transition-colors shadow-md text-base">
-              <span className="text-2xl">🇩🇪</span> Handwerker in Deutschland finden →
+              <span className="text-2xl">🇩🇪</span> Deutschland: Gewerke &amp; Status →
             </button>
           </Link>
         </div>

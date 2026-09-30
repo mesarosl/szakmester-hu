@@ -32,3 +32,9 @@ When adding admin-managed visual settings, verify that the **live** frontend act
 **Why:** The admin PHP and content API may match live byte-for-byte even while a clean build of the current frontend differs substantially from the reviewed live bundle. A PHP-only update would leave a convincing control that has no visible effect.
 
 **How to apply:** Compare both the server files and the frontend bundle before release. Check the saved setting's complete path from admin form to API to live display, including defaults and rotation/state changes. Remove compatibility code only after auditing a native bundle release against the live baseline.
+
+For static hash-routed country pages, preserve query parameters **before** the fragment when turning a clean URL into a client-side route. Certificate-validated explicit FTPS is available for narrow Loopia uploads; do not rely on the older recursive plain-FTP scripts.
+
+**Why:** A clean country URL with a script-selection query returned HTTP 200 but rendered the app's 404 because the query was appended inside the hash route. The broad upload scripts can also replace protected PHP/admin files and use unencrypted FTP.
+
+**How to apply:** Test direct clean URLs with query parameters in an actual static build and on the live site, not only by HTTP status. Upload only new versioned assets and the verified entry HTML through FTPS, preserving any live-only redirect logic and reading replaced files back.

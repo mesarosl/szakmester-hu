@@ -1,5 +1,6 @@
 import { CheckCircle, XCircle, Star, Zap, Crown } from "lucide-react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
+import { countryPath } from "@/lib/country-routes";
 
 const PLANS = [
   {
@@ -83,6 +84,11 @@ const PLANS = [
 ];
 
 export function PricingTable() {
+  const [location] = useLocation();
+  const country = location.startsWith("/at") ? "at" : location.startsWith("/de") ? "de" : null;
+  const countryInfoPath = country ? countryPath(country, "/info") : null;
+  const ctaPath = countryInfoPath ?? "/inserat-aufgeben";
+
   return (
     <section className="py-16 bg-gray-50">
       <div className="container mx-auto px-4">
@@ -95,9 +101,16 @@ export function PricingTable() {
             Wählen Sie das passende Paket!
           </h2>
           <p className="text-gray-500 mt-2 max-w-lg mx-auto text-sm">
-            Registrieren Sie sich und erscheinen Sie auf dem größten Handwerkerportal Österreichs & Deutschlands
+            Registrieren Sie sich und erscheinen Sie auf dem größten Handwerkerportal Österreichs &amp; Deutschlands
           </p>
         </div>
+
+        {countryInfoPath && (
+          <div className="mx-auto mb-8 max-w-5xl rounded-xl border border-amber-300 bg-amber-50 px-5 py-4 text-sm text-amber-950" role="status">
+            <strong>Hinweis für {country === "at" ? "Österreich" : "Deutschland"}:</strong> Öffentliche Registrierungen und Buchungen sind derzeit pausiert. Die angezeigten Pakete und Funktionen bleiben zur Information sichtbar; Details und Preise bitte vor einer Buchung bestätigen.
+            {" "}<Link href={countryInfoPath} className="font-bold underline underline-offset-2">Länderstatus ansehen</Link>
+          </div>
+        )}
 
         {/* Plans grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
@@ -151,7 +164,7 @@ export function PricingTable() {
 
               {/* CTA */}
               <div className="bg-white px-6 pb-6">
-                <Link href="/inserat-aufgeben">
+                <Link href={ctaPath}>
                   <button className={`w-full py-3 rounded-xl font-black text-sm transition-all ${plan.ctaStyle}`}>
                     {plan.cta} →
                   </button>

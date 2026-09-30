@@ -4,6 +4,7 @@ import { Phone, Menu, User, X, Hammer, Search, ClipboardList, ChevronDown } from
 import { SiFacebook, SiInstagram, SiYoutube, SiTiktok } from "react-icons/si";
 import { Button } from "@/components/ui/button";
 import { useSiteConfig } from "@/hooks/useSiteConfig";
+import { countryPath } from "@/lib/country-routes";
 
 const NAV_ITEMS = [
   { label: "Startseite", path: "/" },
@@ -25,6 +26,15 @@ const REG_OPTIONS = [
 export function Navbar() {
   const siteConfig = useSiteConfig();
   const [location] = useLocation();
+  const country = location.startsWith("/at") ? "at" : location.startsWith("/de") ? "de" : null;
+  const countryInfoPath = country ? countryPath(country, "/info") : "/";
+  const navItems = NAV_ITEMS.map((item) => {
+    if (!country) return item;
+    if (item.path === "/meister") return { ...item, path: countryPath(country, "/worker-search") };
+    if (item.path === "/jobborse") return { ...item, path: countryPath(country, "/jobs") };
+    if (item.path === "/inserat-aufgeben") return { ...item, label: "Einreichungen pausiert", path: countryInfoPath };
+    return item;
+  });
   const [mobileOpen, setMobileOpen] = useState(false);
   const [regOpen, setRegOpen] = useState(false);
   const regRef = useRef<HTMLDivElement>(null);
@@ -118,7 +128,7 @@ export function Navbar() {
               {siteConfig.phone}
             </a>
             <div className="flex items-center gap-0 sm:gap-1.5">
-              <Link href="/anmelden">
+              <Link href={country ? countryInfoPath : "/anmelden"}>
                 <Button
                   size="sm"
                   aria-label="Anmelden"
@@ -126,7 +136,7 @@ export function Navbar() {
                   className="min-h-11 min-w-11 border-white/30 text-white hover:bg-white/10 hover:text-white bg-transparent font-semibold px-1 sm:px-3 flex items-center justify-center gap-1.5"
                 >
                   <User className="w-3.5 h-3.5" />
-                  <span className="hidden sm:inline">Anmelden</span>
+                  <span className="hidden sm:inline">{country ? "Status" : "Anmelden"}</span>
                 </Button>
               </Link>
               {/* Registrierung dropdown */}
@@ -138,13 +148,16 @@ export function Navbar() {
                   onClick={() => setRegOpen(!regOpen)}
                   className="min-h-11 min-w-11 bg-[#f97316] hover:bg-[#ea6c0a] text-white font-bold px-2 sm:px-4 flex items-center justify-center gap-1.5 shadow-lg shadow-orange-500/20"
                 >
-                  <span className="hidden sm:inline">Registrierung</span>
+                  <span className="hidden sm:inline">{country ? "Registrierung pausiert" : "Registrierung"}</span>
                   <span className="sm:hidden">+</span>
                   <ChevronDown className={`w-3 h-3 transition-transform ${regOpen ? "rotate-180" : ""}`} />
                 </Button>
                 {regOpen && (
                   <div className="absolute right-0 top-full mt-2 w-64 bg-white rounded-2xl shadow-2xl border border-gray-100 py-2 z-50">
-                    {REG_OPTIONS.map((opt) => {
+                    {REG_OPTIONS.map((sourceOption) => {
+                      const opt = country
+                        ? { ...sourceOption, href: countryInfoPath, sub: "Derzeit pausiert · Statusinformationen" }
+                        : sourceOption;
                       const Icon = opt.icon;
                       return (
                         <Link
@@ -185,7 +198,7 @@ export function Navbar() {
       <nav className="bg-[#1e3a8a] text-white hidden lg:block">
         <div className="container mx-auto px-4">
           <ul className="flex items-center">
-            {NAV_ITEMS.map((item) => {
+            {navItems.map((item) => {
               const active = location === item.path || (item.path !== "/" && location.startsWith(item.path));
               return (
                 <li key={item.path}>
@@ -201,10 +214,8 @@ export function Navbar() {
               );
             })}
             <li className="ml-auto">
-              <Link href="/inserat-aufgeben">
-                <button className="mx-3 my-1.5 min-h-11 bg-[#f97316] hover:bg-[#ea6c0a] text-white text-sm font-bold px-5 py-2 rounded transition-colors">
-                  + Inserat aufgeben
-                </button>
+              <Link href={country ? countryInfoPath : "/inserat-aufgeben"} className="mx-3 my-1.5 inline-flex min-h-11 items-center bg-[#f97316] hover:bg-[#ea6c0a] text-white text-sm font-bold px-5 py-2 rounded transition-colors">
+                {country ? "Status: Einreichungen pausiert" : "+ Inserat aufgeben"}
               </Link>
             </li>
           </ul>
@@ -228,7 +239,7 @@ export function Navbar() {
               {siteConfig.instagram && <a href={siteConfig.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="min-h-11 min-w-11 flex items-center justify-center hover:text-white"><SiInstagram className="w-5 h-5" /></a>}
             </div>
             <nav className="flex flex-col gap-1">
-              {NAV_ITEMS.map((item) => (
+              {navItems.map((item) => (
                 <Link
                   key={item.path}
                   href={item.path}

@@ -31,6 +31,7 @@ import { Belepés } from "@/pages/Belepés";
 import { MojAdmin } from "@/pages/MojAdmin";
 import { AdSenseAutoAds } from "@/components/ads/AdSenseAutoAds";
 import { useAnimatedFavicon } from "@/hooks/useAnimatedFavicon";
+import { CountryPage } from "@/pages/CountryPage";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -92,6 +93,11 @@ function Router() {
         <Route path="/regisztracio/megrendelo" component={MegrendeloRegisztracio} />
         <Route path="/belepés" component={Belepés} />
         <Route path="/admin" component={MojAdmin} />
+        {/* Local country portals and short country aliases. Keep the root hub untouched. */}
+        <Route path="/:country/:section/:slug/:subslug" component={CountryPage} />
+        <Route path="/:country/:section/:slug" component={CountryPage} />
+        <Route path="/:country/:section" component={CountryPage} />
+        <Route path="/:country" component={CountryPage} />
         <Route component={NotFound} />
       </Switch>
     </Layout>

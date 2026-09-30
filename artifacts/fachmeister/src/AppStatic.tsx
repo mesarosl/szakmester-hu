@@ -35,6 +35,7 @@ import { AuftraggeberRegistrierung } from "@/pages/AuftraggeberRegistrierung";
 import { Anmelden } from "@/pages/Anmelden";
 import { Austria } from "@/pages/Austria";
 import { Germany } from "@/pages/Germany";
+import { CountryPublicPages } from "@/pages/CountryPublicPages";
 import { FachAdmin } from "@/pages/FachAdmin";
 
 const queryClient = new QueryClient({
@@ -79,6 +80,13 @@ function Router() {
             <Route path="/anmelden" component={Anmelden} />
             <Route path="/at" component={Austria} />
             <Route path="/de" component={Germany} />
+            {/* Static Loopia routes mirror the public country-scoped routes. */}
+            <Route path="/at/:section/:slug/:subslug" component={CountryPublicPages} />
+            <Route path="/de/:section/:slug/:subslug" component={CountryPublicPages} />
+            <Route path="/at/:section/:slug" component={CountryPublicPages} />
+            <Route path="/de/:section/:slug" component={CountryPublicPages} />
+            <Route path="/at/:section" component={CountryPublicPages} />
+            <Route path="/de/:section" component={CountryPublicPages} />
             <Route path="/berufe" component={BerufeUebersicht} />
             <Route path="/berufe/:slug" component={BerufeDetail} />
             <Route component={NotFound} />

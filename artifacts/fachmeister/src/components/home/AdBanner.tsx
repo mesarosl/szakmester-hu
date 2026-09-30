@@ -1,5 +1,6 @@
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { AdRotator } from "@/components/ads/AdRotator";
+import { countryPath } from "@/lib/country-routes";
 
 const SLOT_BILLBOARD = import.meta.env.VITE_ADSENSE_SLOT_BILLBOARD as string | undefined;
 const SLOT_SIDEBAR   = import.meta.env.VITE_ADSENSE_SLOT_SIDEBAR   as string | undefined;
@@ -50,14 +51,14 @@ const BillboardPromo = (
 );
 
 /* ── Promo content: sidebar / skyscraper (vertical) ── */
-const SidebarPromo = (
+const SidebarPromo = ({ registrationHref }: { registrationHref: string }) => (
   <div className="w-full h-full bg-gradient-to-b from-[#0f1f4a] to-[#1e3a8a] rounded-2xl flex flex-col items-center justify-center gap-4 p-5 text-white text-center">
     <div className="text-4xl">👷</div>
     <div>
       <p className="text-xs font-black uppercase tracking-widest text-[#fbbf24]">Sind Sie Handwerker?</p>
       <p className="text-base font-black mt-1">Registrieren Sie sich kostenlos!</p>
     </div>
-    <Link href="/registrierung/handwerker">
+    <Link href={registrationHref}>
       <button className="bg-[#f97316] hover:bg-[#ea6c0a] text-white font-black px-5 py-2 rounded-xl text-sm transition-colors">
         Profil erstellen →
       </button>
@@ -67,6 +68,16 @@ const SidebarPromo = (
 );
 
 export function AdBanner({ variant = "leaderboard", className = "" }: AdBannerProps) {
+  const [location] = useLocation();
+  const country = location.startsWith("/at") ? "at" : location.startsWith("/de") ? "de" : null;
+  const registrationHref = country ? countryPath(country, "/info") : "/registrierung/handwerker";
+  const countryName = country === "at" ? "Österreich" : "Deutschland";
+  const statusNote = country ? (
+    <p className="mt-2 rounded-md bg-amber-50 px-3 py-2 text-xs leading-5 text-amber-950" role="status">
+      Hinweis für {countryName}: öffentliche Registrierungen sind pausiert; Reichweiten- und Angebotsangaben sind nicht bestätigt.{" "}
+      <Link href={registrationHref} className="font-bold underline underline-offset-2">Status ansehen</Link>
+    </p>
+  ) : null;
   /* ── Leaderboard: internal promotion (does not rotate) ── */
   if (variant === "leaderboard") {
     return (
@@ -89,6 +100,7 @@ export function AdBanner({ variant = "leaderboard", className = "" }: AdBannerPr
         <div className="text-right mt-1">
           <span className="text-[10px] text-gray-300 italic">Anzeige</span>
         </div>
+        {statusNote}
       </div>
     );
   }
@@ -108,6 +120,7 @@ export function AdBanner({ variant = "leaderboard", className = "" }: AdBannerPr
         <div className="text-right mt-1">
           <span className="text-[10px] text-gray-300 italic">Anzeige</span>
         </div>
+        {statusNote}
       </div>
     );
   }
@@ -119,7 +132,7 @@ export function AdBanner({ variant = "leaderboard", className = "" }: AdBannerPr
         <AdRotator
           slot={SLOT_SIDEBAR}
           adFormat="vertical"
-          promoContent={SidebarPromo}
+          promoContent={<SidebarPromo registrationHref={registrationHref} />}
           promoSeconds={4}
           minHeight={280}
           className="w-full rounded-2xl overflow-hidden shadow-lg"
@@ -127,6 +140,7 @@ export function AdBanner({ variant = "leaderboard", className = "" }: AdBannerPr
         <div className="text-right mt-1">
           <span className="text-[10px] text-gray-300 italic">Anzeige</span>
         </div>
+        {statusNote}
       </div>
     );
   }

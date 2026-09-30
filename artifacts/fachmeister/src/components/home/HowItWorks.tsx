@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { Lock, Eye, EyeOff, ChevronRight, UserCheck, Hammer } from "lucide-react";
+import { countryPath } from "@/lib/country-routes";
 
 /* ── Real worker photo collage data ───────────────────── */
 const WORKER_PHOTOS = [
@@ -241,6 +242,12 @@ function TimelineStep({ step, index, visible }: {
 }
 
 export function HowItWorks() {
+  const [location] = useLocation();
+  const country = location.startsWith("/at") ? "at" : location.startsWith("/de") ? "de" : null;
+  const infoPath = country ? countryPath(country, "/info") : countryPath("at", "/info");
+  const searchPath = country ? countryPath(country, "/worker-search") : "/meister";
+  const jobsPath = country ? countryPath(country, "/jobs") : "/jobborse";
+  const registrationPath = country ? infoPath : "/anmelden";
   const [visible, setVisible] = useState(false);
   const [photosVisible, setPhotosVisible] = useState(false);
   const [regVisible, setRegVisible] = useState(false);
@@ -266,8 +273,8 @@ export function HowItWorks() {
       <div style={{ background: "linear-gradient(160deg,#0d1b3e 0%,#0f1f4a 100%)" }} className="py-8">
         <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-4">
           {[
-            { icon: "🏠", text: "Haben Sie eine Aufgabe am Haus?", sub: "Finden Sie sofort den passenden Handwerker!", cta: "Handwerker suchen", href: "/meister", accent: "#f97316" },
-            { icon: "🚗", text: "Hat der Nachbar Ihren Zaun beschädigt?", sub: "Finden Sie sofort einen Fachmann!", cta: "Inserat aufgeben", href: "/jobborse", accent: "#fbbf24" },
+            { icon: "🏠", text: "Haben Sie eine Aufgabe am Haus?", sub: "Finden Sie sofort den passenden Handwerker!", cta: "Handwerker suchen", href: searchPath, accent: "#f97316" },
+            { icon: "🚗", text: "Hat der Nachbar Ihren Zaun beschädigt?", sub: "Finden Sie sofort einen Fachmann!", cta: "Inserat aufgeben", href: country ? infoPath : jobsPath, accent: "#fbbf24" },
           ].map((item) => (
             <div key={item.text} className="flex items-center gap-4 rounded-2xl p-5 border"
               style={{ background: `${item.accent}12`, borderColor: `${item.accent}30` }}>
@@ -286,6 +293,13 @@ export function HowItWorks() {
           ))}
         </div>
       </div>
+
+      {country && (
+        <div className="border-b border-amber-200 bg-amber-50 px-4 py-3 text-center text-sm text-amber-950" role="status">
+          <strong>{country === "at" ? "Österreich" : "Deutschland"}:</strong> Öffentliche Registrierungen und Einreichungen sind derzeit pausiert. Die folgenden Inhalte beschreiben Funktionen und Beispiele, nicht verfügbare öffentliche Angebote.{" "}
+          <Link href={infoPath} className="font-bold underline underline-offset-2">Statusinformationen</Link>
+        </div>
+      )}
 
       {/* ── Worker photo collage ── */}
       <section
@@ -341,7 +355,7 @@ export function HowItWorks() {
           </div>
 
           <div className="text-center mt-8">
-            <Link href="/meister">
+            <Link href={searchPath}>
               <button className="inline-flex items-center gap-2 border-2 border-[#f97316] text-[#f97316] hover:bg-[#f97316] hover:text-[#0f1f4a] font-black px-6 py-3 rounded-xl transition-all">
                 Alle Handwerker durchsuchen →
               </button>
@@ -364,7 +378,7 @@ export function HowItWorks() {
           <div className="text-center mb-12">
             <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 mb-3">
               <Hammer className="w-4 h-4 text-[#f97316]" />
-              <span className="text-[#f97316] text-xs font-black uppercase tracking-widest">Wie funktioniert es?</span>
+                <span className="text-[#f97316] text-xs font-black uppercase tracking-widest">Wie funktioniert es?</span>
             </div>
             <h2 className="text-3xl md:text-4xl font-black text-white">
               3 Schritte — vom Auftraggeber zum Fachmann
@@ -417,7 +431,7 @@ export function HowItWorks() {
             ))}
           </div>
           <div className="text-center mt-8">
-            <Link href="/anmelden">
+            <Link href={registrationPath}>
               <button className="inline-flex items-center gap-2 bg-[#f97316] hover:bg-[#ea6c0a] text-[#0f1f4a] font-black px-8 py-3.5 rounded-xl shadow-lg shadow-orange-900/30 transition-all hover:scale-105">
                 <UserCheck className="w-4 h-4" />
                 Kostenlos registrieren — nur Name erforderlich

@@ -1,8 +1,9 @@
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { Phone, Mail, MapPin } from "lucide-react";
 import { SiFacebook, SiInstagram, SiYoutube, SiTiktok } from "react-icons/si";
 import { useSiteConfig } from "@/hooks/useSiteConfig";
 import { useEffect, useRef, useState } from "react";
+import { countryPath } from "@/lib/country-routes";
 
 /* ─── Canvas waving flag ──────────────────────────────────────────────────
    Draws the flag image column-by-column with a sine-wave vertical offset
@@ -283,6 +284,9 @@ function BalkanPanel() {
 /* ─── Main Footer ─────────────────────────────────────────────────────── */
 export function Footer() {
   const siteConfig = useSiteConfig();
+  const [location] = useLocation();
+  const country = location.startsWith("/at") ? "at" : location.startsWith("/de") ? "de" : null;
+  const countryInfoPath = country ? countryPath(country, "/info") : "/";
   return (
     <>
       {/* ── Schwesternplattformen-Bereich ── */}
@@ -329,11 +333,11 @@ export function Footer() {
               <h3 className="text-sm font-black uppercase tracking-widest text-white/50 mb-1">Navigation</h3>
               <ul className="flex flex-col gap-2 text-sm text-gray-400">
                 <li><Link href="/"                    className="hover:text-white transition-colors">Startseite</Link></li>
-                <li><Link href="/meister"           className="hover:text-white transition-colors">Handwerker-Suche</Link></li>
-                <li><Link href="/jobborse"            className="hover:text-white transition-colors">Jobbörse</Link></li>
+                <li><Link href={country ? countryPath(country, "/worker-search") : "/meister"} className="hover:text-white transition-colors">{country ? "Fachprofile · Status" : "Handwerker-Suche"}</Link></li>
+                <li><Link href={country ? countryPath(country, "/jobs") : "/jobborse"} className="hover:text-white transition-colors">{country ? "Aufträge · Status" : "Jobbörse"}</Link></li>
                 <li><Link href="/tipps-tricks"        className="hover:text-white transition-colors">Tipps &amp; Tricks</Link></li>
                 <li><Link href="/berufe"              className="hover:text-white transition-colors">Berufsübersicht</Link></li>
-                <li><Link href="/inserat-aufgeben"    className="hover:text-white transition-colors">Inserat aufgeben</Link></li>
+                <li><Link href={country ? countryInfoPath : "/inserat-aufgeben"} className="hover:text-white transition-colors">{country ? "Einreichungen pausiert · Status" : "Inserat aufgeben"}</Link></li>
                 <li><Link href="/werbematerialien"    className="hover:text-white transition-colors">Werbematerialien</Link></li>
                 <li><Link href="/kontakt"             className="hover:text-white transition-colors">Kontakt</Link></li>
               </ul>
