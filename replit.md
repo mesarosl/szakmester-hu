@@ -71,6 +71,7 @@
 - Logo: SZAK #f97316 (narancs) + MESTER fehér, nincs ikon, nagybetűs bold — SOHA ne változtasd
 - A Fachmeister, MojMajstor és WerkBijOns szöveges fejléc-logója minden oldalon a szakmester.hu feliratának tipográfiáját kövesse: Inter, 900-as vastagság, 30 px mobilon / 36 px asztali nézetben, -0,025em betűköz; az első márkanévrész #f97316, a többi fehér. Csak a márkanév és az országvégződés különbözhet; a végződés 10 px-es, halvány fehér, és mobilon nem látszik. A többi szövegstílust nem szabad emiatt általánosan átírni.
 - A fejléc szlogenje nem része a kötött szöveges logónak: országonként, helyi nyelven változhat. Javasolt új szlogent csak külön elfogadás után tegyél élesbe; nyilvános keresés alapján ne állítsd egy kifejezésről, hogy biztosan védjegymentes.
+- A WerkBijOns.eu tulajdonos által elfogadott holland fejlécszlogenje: „Laten we samenwerken.” A szöveges WERKBIJONS logó ettől függetlenül változatlan marad.
 - Fejléc: bal=logo, közép=kurzív arany szöveg, jobb=social + telefon + Belépés
 - Színek: primary #0f1f4a (sötét navy), accent #1e3a8a (kék), orange #f97316, arany #fbbf24
 - Sorrend: térkép → kategória ikonok → többi fejlesztés

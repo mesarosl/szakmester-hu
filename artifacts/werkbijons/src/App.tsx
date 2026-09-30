@@ -130,7 +130,7 @@ function App() {
             <a className="wordmark" href={home} aria-label="WerkBijOns.eu — naar de startpagina">
               <span>WERK</span>BIJONS<small>.eu</small>
             </a>
-            <div className="header-slogan">Hier is vakmanschap nodig.</div>
+            <div className="header-slogan">Laten we samenwerken.</div>
             <div className="header-actions">
               <div className="header-social" aria-label="Sociale media">
                 <span aria-label="Facebook" title="Facebook"><SiFacebook size={16} /></span>
@@ -163,7 +163,7 @@ function App() {
             {navigation.map(([label, href]) => <li key={href}><a href={href}>{label}</a></li>)}
           </ul>
         </nav>
-        <div className="mobile-slogan">Hier is vakmanschap nodig.</div>
+        <div className="mobile-slogan">Laten we samenwerken.</div>
         <div className="mobile-social" aria-label="Sociale media">
           <span aria-label="Facebook" title="Facebook"><SiFacebook size={17} /></span>
           <span aria-label="TikTok" title="TikTok"><SiTiktok size={17} /></span>
