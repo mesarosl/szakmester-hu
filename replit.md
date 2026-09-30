@@ -11,6 +11,7 @@
 - Cél a közös kód ellenőrzött, automatikus élesítése minden érintett ország sikeres vizsgálata után. Ez még nem engedély a jelenlegi eltérő éles fájlok, adminadatok vagy helyi szerkesztői tartalom tömeges felülírására.
 - A helyi hirdetés országon belül marad; csak kifejezetten nemzetközinek jelölt és jóváhagyott hirdetés jelenhet meg más országban. A kategória- és tartalomváltozások országos jóváhagyása továbbra is kötelező.
 - A fachmeister.eu `/at` és `/de` országos platform teljes működésű első élesítését halaszd addig, amíg a szakmester.hu minden megfelelő része és működése elkészült, és az éles oldalon ellenőrzött. A `/de` szöveg legyen természetes németországi német, a `/at` pedig természetes ausztriai német; a két ország saját adatai és hirdetései maradjanak külön.
+- Az addigi előkészítő állapotban minden országos weboldal legyen nyilvánosan látható: a regisztráció nélkül használható oldalak és navigáció működjenek, az üres hirdetés- és keresőrészek ne mutassanak kitalált adatot, regisztráció még ne induljon. A meglévő, jóváhagyott kategóriák és alkategóriák saját szöveggel, működő oldalakként jelenjenek meg; a jóvá nem hagyott országos kategóriatervezeteket ne publikáld hallgatólagosan.
 
 ## Kötelező változtatási és éles működési szabályok
 
