@@ -7,9 +7,10 @@
 
 ## Jelenlegi fejlesztési fókusz
 
-- A tulajdonos kérése szerint jelenleg **csak a szakmester.hu oldalon** végzünk javításokat és változtatásokat.
-- A többi oldal (beleértve a testvéroldalakat is) módosításával várni kell addig, amíg a szakmester.hu elkészül, és a tulajdonos külön jelzi, hogy továbbléphetünk rájuk.
-- Ez nem jelenti a többi projekthez kapcsolódó korábbi ötletek vagy feladatok törlését; egyelőre nem hajtjuk végre őket.
+- A szakmester.hu az országos platformoldalak működési és vizuális alapja. A tulajdonos külön kérte, hogy a holland, német/osztrák és délszláv országos platformoldalak is kövessék a közös funkciók változásait; a különleges központi kezdőoldalakat ne írjuk felül.
+- Cél a közös kód ellenőrzött, automatikus élesítése minden érintett ország sikeres vizsgálata után. Ez még nem engedély a jelenlegi eltérő éles fájlok, adminadatok vagy helyi szerkesztői tartalom tömeges felülírására.
+- A helyi hirdetés országon belül marad; csak kifejezetten nemzetközinek jelölt és jóváhagyott hirdetés jelenhet meg más országban. A kategória- és tartalomváltozások országos jóváhagyása továbbra is kötelező.
+- A fachmeister.eu `/at` és `/de` országos platform teljes működésű első élesítését halaszd addig, amíg a szakmester.hu minden megfelelő része és működése elkészült, és az éles oldalon ellenőrzött. A `/de` szöveg legyen természetes németországi német, a `/at` pedig természetes ausztriai német; a két ország saját adatai és hirdetései maradjanak külön.
 
 ## Kötelező változtatási és éles működési szabályok
 

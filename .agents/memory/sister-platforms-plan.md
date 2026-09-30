@@ -38,6 +38,8 @@ A fachmeister.eu központi kezdőoldala **nem** azonos az ausztriai `/at` és n�
 
 A werkbijons.eu holland országos oldalnál ez különösen fontos: a tulajdonos elutasította az önálló, kék „építés alatt” kezdőlapot, majd külön pontosította, hogy a szakmester.hu tényleges oldalszerkezetét, színeit és betűit változtatás nélkül akarja viszontlátni; csak a nyelv, térkép és országadat legyen holland. A vizuális egyezés önmagában nem elég: a menüpontok külön oldalakra és a szüneteltetés alatt is következetes, működő állapotokhoz vezessenek. **Why:** A pusztán hasonló hangulatú oldal és a szakaszokra ugró menü nem teljesítette a „tükörváltozat” elvárást; a tulajdonos külön jelezte a hiányzó működést. **How to apply:** A holland változást a magyar megfelelő képernyőhöz és felhasználói útvonalhoz viszonyítsd asztali és mobilnézetben; a nem elérhető országos adatokat ne helyettesítsd hamis profilokkal vagy hirdetésekkel.
 
+A fachmeister.eu `/at` és `/de` országos változatának **teljes működésű első élesítése** csak akkor történhet meg, amikor a szakmester.hu valamennyi megfelelő oldala és funkciója élesben is elkészült és ellenőrzött. A német változat szövege németországi, az osztrák változaté ausztriai használatú legyen, ne egy azonos, gépies német fordítás. **Why:** A tulajdonos a teljes szakmester-működést akarja viszontlátni mindkét piacon, de külön kérte a helyileg természetes kifejezéseket; egy részleges, szüneteltetett forrásoldal túl korai tükörkiadást eredményezne. **How to apply:** Előbb ellenőrizd a magyar éles funkciókat, utána külön a DE és AT szóhasználatot és működést; a későbbi automatikus közöskód-terítés sem kerülheti meg ezt az első kiadási feltételt vagy a minden országra vonatkozó ellenőrzéseket.
+
 A WerkBijOns.eu korábbi „csak a teljes oldal után” feltöltési döntését a tulajdonos később felülírta, és kifejezetten kérte a részleges, őszintén szüneteltetett oldal élesítését. **Why:** Tájékoztatást kapott arról, hogy a településkeresők és a jóváhagyásra váró kategóriák hiányoznak, ennek ellenére újra kérte az élesítést. **How to apply:** Ne állítsd késznek a teljes platformot, és ne nevezd puszta kezdőlapnak azokat a későbbi kiadásokat, amelyek már aloldalakat is tartalmaznak. Feltöltés előtt azonosítsd a szerver célmappáját és a korábbi éles fájlokat, és ne írj felül admin által kezelt adatot.
 
 ## Nyelvek és írás — VÉGLEGES
@@ -89,8 +91,12 @@ Nagyon hasonlít a szakmester.hu főoldalához:
 - Minden oldalt más-más ember kezeli (különböző adminok/moderátorok)
 - Induláskor: minden oldal ugyanolyan (azonos képek, tartalom)
 - Idővel: mindenki maga dönt a saját tartalmáról
-- Ha a tulajdonos tartalmat készít → megjelenik minden oldalon a saját nyelvén
-- NINCS automatikus szinkron sehol — minden tartalom jóváhagyást igényel admintól/moderátortól
+- Ha a tulajdonos tartalmat készít → csak az érintett ország adminjának/moderátorának jóváhagyása után jelenik meg annak nyelvén
+- A közös oldalműködés és megjelenés szakmester.hu-változásai az országos változatokra automatikusan kerüljenek át, de az élesítés csak minden érintett ország sikeres ellenőrzése után történjen. A helyi tartalom és hirdetés továbbra is külön jóváhagyású; csak a kifejezetten nemzetközinek jelölt és jóváhagyott hirdetés lépheti át az országhatárt.
+
+**Why:** A tulajdonos a különálló másolatokban hiányzó funkciók miatt kérte az automatikusan követő közös alapot, majd kifejezetten az összes ország ellenőrzése utáni automatikus élesítést választotta. A korábbi „nincs automatikus szinkron” a szerkesztői tartalomra és jóváhagyásra marad érvényes, nem a közös kódra.
+
+**How to apply:** A közös kód és funkció terítése országonkénti build-, működés-, adatvédelmi és éles-baseline ellenőrzéssel történjen; egyetlen sikertelen ország blokkolja a kiadást. Ne szinkronizálj országos adminadatot, hirdetést vagy kategóriát általános kóddeployjal. Az országos hirdetés alapállapota helyi, nemzetközivé csak kifejezett jogosult jelölés és jóváhagyás teheti.
 
 Az országonkénti adminisztráció határa a szerver által rögzített ország legyen, ne egy böngészőből átírható országválasztó süti. A DE és AT, illetve a hat délszláv piac külön admin-munkamenetet és saját jóváhagyási adatokat használ.
 
