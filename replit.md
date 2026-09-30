@@ -12,6 +12,7 @@
 - A helyi hirdetés országon belül marad; csak kifejezetten nemzetközinek jelölt és jóváhagyott hirdetés jelenhet meg más országban. A kategória- és tartalomváltozások országos jóváhagyása továbbra is kötelező.
 - A fachmeister.eu `/at` és `/de` országos platform teljes működésű első élesítését halaszd addig, amíg a szakmester.hu minden megfelelő része és működése elkészült, és az éles oldalon ellenőrzött. A `/de` szöveg legyen természetes németországi német, a `/at` pedig természetes ausztriai német; a két ország saját adatai és hirdetései maradjanak külön.
 - Az addigi előkészítő állapotban minden országos weboldal legyen nyilvánosan látható: a regisztráció nélkül használható oldalak és navigáció működjenek, az üres hirdetés- és keresőrészek ne mutassanak kitalált adatot, regisztráció még ne induljon. A meglévő, jóváhagyott kategóriák és alkategóriák saját szöveggel, működő oldalakként jelenjenek meg; a jóvá nem hagyott országos kategóriatervezeteket ne publikáld hallgatólagosan.
+- Az országos kategóriatervezetek alapja a szakmester.hu aktuális, élő, jóváhagyott kategória- és alkategória-struktúrája. Minden kategóriát, alkategóriát és hozzájuk tartozó szöveget az adott ország nyelvére és piacára kell lefordítani, a három csoportot és a kategóriák megfeleltetését megőrizve. Az országonkénti konkrét elnevezéseket és szövegeket publikálás előtt részletesen dokumentáld és egyeztesd a tulajdonossal.
 
 ## Kötelező változtatási és éles működési szabályok
 
@@ -68,6 +69,8 @@
 ## User preferences
 
 - Logo: SZAK #f97316 (narancs) + MESTER fehér, nincs ikon, nagybetűs bold — SOHA ne változtasd
+- A Fachmeister, MojMajstor és WerkBijOns szöveges fejléc-logója minden oldalon a szakmester.hu feliratának tipográfiáját kövesse: Inter, 900-as vastagság, 30 px mobilon / 36 px asztali nézetben, -0,025em betűköz; az első márkanévrész #f97316, a többi fehér. Csak a márkanév és az országvégződés különbözhet; a végződés 10 px-es, halvány fehér, és mobilon nem látszik. A többi szövegstílust nem szabad emiatt általánosan átírni.
+- A fejléc szlogenje nem része a kötött szöveges logónak: országonként, helyi nyelven változhat. Javasolt új szlogent csak külön elfogadás után tegyél élesbe; nyilvános keresés alapján ne állítsd egy kifejezésről, hogy biztosan védjegymentes.
 - Fejléc: bal=logo, közép=kurzív arany szöveg, jobb=social + telefon + Belépés
 - Színek: primary #0f1f4a (sötét navy), accent #1e3a8a (kék), orange #f97316, arany #fbbf24
 - Sorrend: térkép → kategória ikonok → többi fejlesztés

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&family=Dancing+Script:wght@500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&family=Dancing+Script:wght@500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@500;900&display=swap');
 @import 'tailwindcss';
 
 :root {
@@ -102,9 +102,9 @@ button { font: inherit; }
 .site-header { width: 100%; position: sticky; top: 0; z-index: 50; box-shadow: 0 8px 18px rgba(3, 12, 30, .2); }
 .header-main { background: #0f1f4a; color: white; }
 .header-inner { width: min(100% - 32px, 1140px); min-height: 70px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; }
-.wordmark { flex: none; color: #fff; text-decoration: none; font-size: clamp(22px, 2.8vw, 36px); font-weight: 900; letter-spacing: -.06em; line-height: 1; white-space: nowrap; }
+.wordmark { flex: none; color: #fff; text-decoration: none; font-family: 'Inter', sans-serif; font-size: 30px; font-weight: 900; letter-spacing: -.025em; line-height: 1; white-space: nowrap; }
 .wordmark span:first-child { color: #f97316; }
-.wordmark small { display: inline; margin-left: 1px; color: rgba(255,255,255,.5); font-size: 10px; font-weight: 600; letter-spacing: .02em; }
+.wordmark small { display: none; margin-top: -4px; margin-left: 2px; color: rgba(255,255,255,.5); font-size: 10px; font-weight: 500; letter-spacing: .1em; line-height: normal; text-transform: uppercase; }
 .header-slogan { display: none; flex: 1; justify-content: center; color: #fbbf24; font: 600 26px/1 'Dancing Script', cursive; }
 .header-actions { display: flex; align-items: center; justify-content: flex-end; gap: 7px; flex: none; }
 .header-social { display: none; align-items: center; gap: 8px; color: rgba(255,255,255,.7); }
@@ -133,6 +133,8 @@ button { font: inherit; }
 .info-strip__dots button { width: 7px; height: 7px; flex: none; border: 0; border-radius: 50%; background: rgba(255,255,255,.42); padding: 0; cursor: pointer; }
 .info-strip__dots button[aria-current="true"] { background: white; }
 @media (min-width: 768px) {
+  .wordmark { font-size: 36px; }
+  .wordmark small { display: block; }
   .header-inner { width: min(100% - 32px, 1140px); height: 59px; min-height: 59px; padding: 0 16px; }
   .header-slogan { display: flex; }
   .header-social { display: flex; }
@@ -143,7 +145,6 @@ button { font: inherit; }
 @media (max-width: 767px) {
   html { scroll-padding-top: 20px; }
   .header-inner { min-height: 68px; }
-  .wordmark { font-size: 26px; }
   .mobile-slogan { height: 44px; display: flex; align-items: center; justify-content: center; padding: 0 16px; }
   .info-strip { height: 35px; min-height: 35px; }
   .header-action { display: none; }

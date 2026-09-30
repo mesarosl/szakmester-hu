@@ -57,6 +57,7 @@ function Router() {
           <Switch>
             <Route path="/" component={Home} />
             <Route path="/meister" component={Fachleute} />
+             <Route path="/fachleute" component={Fachleute} />
             <Route path="/meister/:id" component={MasterProfile} />
             <Route path="/jobborse" component={Jobborse} />
             <Route path="/jobborse/:id" component={JobDetail} />

@@ -72,7 +72,11 @@
       (function() {
         var path = window.location.pathname;
         var hash = window.location.hash;
-        if (path && path !== '/' && !hash) {
+        if ((path === '/fachleute' || path === '/fachleute/') && !hash) {
+          window.location.replace('/#/meister' + window.location.search);
+        } else if (hash === '#/fachleute' || hash.indexOf('#/fachleute?') === 0) {
+          window.location.replace('/#/meister' + hash.slice('#/fachleute'.length));
+        } else if (path && path !== '/' && !hash) {
           window.location.replace('/#' + path + window.location.search);
         }
       })();

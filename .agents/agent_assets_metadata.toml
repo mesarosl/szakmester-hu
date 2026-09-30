@@ -1573,3 +1573,59 @@ mtime_ms = 1790686532706
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/0767c18d-0b21-46b8-9830-03ce0d313c04/28b53309-6ba6-46f7-aa32-e0aef69077a9"
 storage_version_token = "1790686602741079"
 content_type = "text/html"
+
+[[outputs]]
+id = "Vm3UWZD5CKNezKu-z6sL3"
+uri = "file://artifacts/fachmeister/review/category-localization-review.md"
+type = "text"
+title = "Német és osztrák kategóriák – fordítási egyeztetés"
+description = "142 főkategória és 103 alkategória németországi és ausztriai elnevezési javaslata. Nem közzétett tartalom."
+logical_id = "e8c3af46-9733-4226-828c-90199949563d"
+content_hash = "sha256:3d752b24385611dcc78dc1b1ea8394286d95776801deb9f72044cae1ece96e3a"
+size = 56444
+mtime_ms = 1790773573908
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/e8c3af46-9733-4226-828c-90199949563d/09128020-b478-4f98-bf18-8fdf54f9eb8a"
+storage_version_token = "1790773824389171"
+content_type = "text/markdown"
+
+[[outputs]]
+id = "Du501MU-VqT7J4TtHPzsc"
+uri = "file://artifacts/werkbijons/review/source-catalogue-localization.md"
+type = "text"
+title = "Holland kategóriák – fordítási egyeztetés"
+description = "A 142 magyar főkategória és 103 alkategória holland megfeleltetése; a régi holland tervezetek eltérései is jelölve."
+logical_id = "487b7c05-9d58-46f6-a5af-5c2f08cb0260"
+content_hash = "sha256:dbe88d4066fc6b9aeb6fbcaec51764d8f7ad95c866184f24fc48aefb3d3219f4"
+size = 65234
+mtime_ms = 1790773624347
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/487b7c05-9d58-46f6-a5af-5c2f08cb0260/87043f3c-bd5e-442b-84b5-a9d28380ed8a"
+storage_version_token = "1790773832393398"
+content_type = "text/markdown"
+
+[[outputs]]
+id = "q0VzFd-AyN2RNgvEQ657k"
+uri = "file://artifacts/mojmajstor/review/si-hr-ba-category-localization.md"
+type = "text"
+title = "Szlovén, horvát és boszniai kategóriák – egyeztetés"
+description = "A magyar élő katalógus országonkénti terminológiai javaslatai; publikálás előtt jóváhagyandó."
+logical_id = "a71d70d8-2669-471d-9bc9-5429e73067fe"
+content_hash = "sha256:6d3857a993722e130da03f53b654e9d92999b14d1861754b8e25bb165e3ca512"
+size = 64444
+mtime_ms = 1790773583995
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/a71d70d8-2669-471d-9bc9-5429e73067fe/1c2d5228-30bf-464d-9410-a260e9a5d992"
+storage_version_token = "1790773833107089"
+content_type = "text/markdown"
+
+[[outputs]]
+id = "w8X54KvcpimfufL-1D_lD"
+uri = "file://artifacts/mojmajstor/review/rs-me-mk-category-localization.md"
+type = "text"
+title = "Szerb, montenegrói és északmacedón kategóriák – egyeztetés"
+description = "Szerb latin/cirill, montenegrói latin és macedón cirill elnevezési javaslatok, jóváhagyásra."
+logical_id = "048071d7-b8fc-4d71-a66d-edea5fdadf9f"
+content_hash = "sha256:7e18de6d8904d0bbd8fdd1754e991b83743895c2e6810b2478581dd263c8d621"
+size = 84324
+mtime_ms = 1790773715505
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/048071d7-b8fc-4d71-a66d-edea5fdadf9f/63597cf3-34c9-446d-8599-0e23c1129694"
+storage_version_token = "1790773833772633"
+content_type = "text/markdown"

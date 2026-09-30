@@ -47,7 +47,7 @@ export function Navbar() {
 
           {/* LEFT: Logo */}
           <Link href="/" className="shrink-0">
-            <span className="text-xl min-[360px]:text-2xl sm:text-3xl md:text-4xl font-black tracking-tight leading-none select-none">
+            <span className="text-3xl md:text-4xl font-black tracking-tight leading-none select-none">
               <span className="text-[#f97316]">MOJ</span>
               <span className="text-white">MAJSTOR</span>
             </span>
