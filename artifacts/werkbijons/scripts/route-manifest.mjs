@@ -1,0 +1,6 @@
+export const routes = [
+  "categorieen", "vakmensen", "klussenmarkt", "werkzoekenden",
+  "tips", "over-ons", "contact", "advertenties", "webshop",
+  "inloggen", "registratie", "tarieven", "privacy",
+  "voorwaarden", "cookiebeleid", "impressum",
+];

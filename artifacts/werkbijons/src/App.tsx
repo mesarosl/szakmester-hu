@@ -2,8 +2,12 @@ import { useEffect, useState, type CSSProperties } from "react";
 import { ArrowUpRight, Briefcase, ChevronDown, MapPin, Menu, Shield, User, Wrench, X } from "lucide-react";
 import { SiFacebook, SiInstagram, SiTiktok, SiYoutube } from "react-icons/si";
 import { NetherlandsMap } from "@/components/NetherlandsMap";
+import PausedPages from "@/pages/PausedPages";
 
 const image = (filename: string) => `${import.meta.env.BASE_URL}images/${filename}`;
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
+const page = (path: string) => `${basePath}/${path}/`;
+const home = `${basePath}/`;
 
 const directions = [
   {
@@ -14,7 +18,7 @@ const directions = [
     heading: "Goed werk begint met de juiste vakman.",
     description: "Ontdek hoe het vakmensenoverzicht bedoeld is om vraag en vakmanschap bij elkaar te brengen.",
     cta: "Meer over vakgebieden",
-    href: "#vakmensen",
+    href: page("vakmensen"),
     image: "hero-carpenter.jpg",
     alt: "Timmerman aan het werk in zijn werkplaats",
   },
@@ -26,7 +30,7 @@ const directions = [
     heading: "Een klus in huis of in de tuin?",
     description: "De Klussenmarkt is bedoeld voor opdrachten en werk. Openbare plaatsingen zijn op dit moment nog niet beschikbaar.",
     cta: "Naar de Klussenmarkt",
-    href: "#werkbeurs",
+    href: page("klussenmarkt"),
     image: "hero-garden.jpg",
     alt: "Tuinwerk als voorbeeld van een mogelijke opdracht",
   },
@@ -38,7 +42,7 @@ const directions = [
     heading: "Op weg naar een nieuwe kans.",
     description: "WerkBijOns wil ook werkzoekenden informeren over mogelijkheden. De openbare functies zijn nog in voorbereiding.",
     cta: "Voor wie is WerkBijOns?",
-    href: "#doelgroepen",
+    href: page("werkzoekenden"),
     image: "hero-jobseeker.jpg",
     alt: "Vakmens aan het werk aan een elektrische installatie",
   },
@@ -50,7 +54,7 @@ const directions = [
     heading: "Achter elk vak staat een mens.",
     description: "Lees hoe de presentatie van vakmensen eruit kan zien zodra openbare profielen beschikbaar zijn.",
     cta: "Bekijk de huidige status",
-    href: "#status",
+    href: page("advertenties"),
     image: "hero-masters.jpg",
     alt: "Vakmensen bekijken samen een bouwtekening",
   },
@@ -62,23 +66,23 @@ const directions = [
     heading: "Een plek voor gereedschap en meer.",
     description: "De webshop is nog niet beschikbaar. Er zijn op dit moment geen producten te bekijken of te bestellen.",
     cta: "Meer informatie",
-    href: "#webshop",
+    href: page("webshop"),
     image: "hero-shop.jpg",
     alt: "Gereedschap en houtbewerking in een werkplaats",
   },
 ] as const;
 
 const navigation = [
-  ["Start", "#top"],
-  ["Categorieën", "#categorieen"],
-  ["Vakmensen zoeken", "#vakmensen"],
-  ["Klussenmarkt", "#werkbeurs"],
-  ["Ik zoek werk", "#doelgroepen"],
-  ["Tips en informatie", "#informatie"],
-  ["Over ons", "#over"],
-  ["Contact", "#contact"],
-  ["Advertenties", "#adverteren"],
-  ["Webshop", "#webshop"],
+  ["Start", home],
+  ["Categorieën", page("categorieen")],
+  ["Vakmensen zoeken", page("vakmensen")],
+  ["Klussenmarkt", page("klussenmarkt")],
+  ["Ik zoek werk", page("werkzoekenden")],
+  ["Tips en informatie", page("tips")],
+  ["Over ons", page("over-ons")],
+  ["Contact", page("contact")],
+  ["Advertenties", page("advertenties")],
+  ["Webshop", page("webshop")],
 ] as const;
 
 const infoMessages = [
@@ -88,6 +92,10 @@ const infoMessages = [
 ];
 
 function App() {
+  const route = window.location.pathname.startsWith(`${basePath}/`)
+    ? window.location.pathname.slice(basePath.length).replace(/^\/+|\/+$/g, "")
+    : "unknown";
+  const isHome = route === "";
   const [active, setActive] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
   const [hovered, setHovered] = useState(false);
@@ -119,7 +127,7 @@ function App() {
       <header className="site-header">
         <div className="header-main">
           <div className="header-inner">
-            <a className="wordmark" href="#top" aria-label="WerkBijOns.eu — naar de startpagina">
+            <a className="wordmark" href={home} aria-label="WerkBijOns.eu — naar de startpagina">
               <span>WERK</span>BIJONS<small>.eu</small>
             </a>
             <div className="header-slogan">Hier is vakmanschap nodig.</div>
@@ -130,12 +138,12 @@ function App() {
                 <span aria-label="YouTube" title="YouTube"><SiYoutube size={16} /></span>
                 <span aria-label="Instagram" title="Instagram"><SiInstagram size={16} /></span>
               </div>
-              <button className="header-action" type="button" disabled title="Inloggen is nog niet beschikbaar">
+              <a className="header-action" href={page("inloggen")} title="Inloggen is nog niet beschikbaar">
                 <User size={14} aria-hidden="true" /><span>Inloggen</span>
-              </button>
-              <button className="header-action header-action--primary" type="button" disabled title="Registratie is nog niet beschikbaar">
+              </a>
+              <a className="header-action header-action--primary" href={page("registratie")} title="Registratie is nog niet beschikbaar">
                 <span>Registratie niet beschikbaar</span><ChevronDown size={13} aria-hidden="true" />
-              </button>
+              </a>
               <button
                 className="mobile-menu-toggle"
                 type="button"
@@ -192,6 +200,8 @@ function App() {
       </div>
 
       <main id="main">
+        {isHome ? (
+        <>
         <section
           className={`direction-hero${hovered || focused || reducedMotion ? " is-paused" : ""}`}
           id="top"
@@ -473,10 +483,21 @@ function App() {
             </div>
           </div>
         </div>
+        </>
+        ) : <PausedPages route={route} />}
       </main>
       <footer className="site-footer">
         <div className="site-footer__inner">
-          <span className="site-footer__brand">WerkBijOns.eu</span>
+          <a className="site-footer__brand" href={home}>WerkBijOns.eu</a>
+          <nav className="site-footer__links" aria-label="Aanvullende navigatie">
+            <a href={page("over-ons")}>Over ons</a>
+            <a href={page("contact")}>Contact</a>
+            <a href={page("tarieven")}>Tarieven</a>
+            <a href={page("voorwaarden")}>Voorwaarden</a>
+            <a href={page("privacy")}>Privacy</a>
+            <a href={page("cookiebeleid")}>Cookies</a>
+            <a href={page("impressum")}>Impressum</a>
+          </nav>
           <span className="site-footer__note">Een informatief platform in ontwikkeling voor Nederland.</span>
         </div>
       </footer>
