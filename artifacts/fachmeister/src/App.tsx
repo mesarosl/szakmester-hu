@@ -28,8 +28,8 @@ import { HandwerkerRegistrierung } from "@/pages/HandwerkerRegistrierung";
 import { ArbeiterRegistrierung } from "@/pages/ArbeiterRegistrierung";
 import { AuftraggeberRegistrierung } from "@/pages/AuftraggeberRegistrierung";
 import { Anmelden } from "@/pages/Anmelden";
-import { Austria } from "@/pages/Austria";
-import { Germany } from "@/pages/Germany";
+import { Austria, Germany } from "@/pages/CountryHomeAdapter";
+import { CountryPrelaunchPage } from "@/pages/CountryPrelaunchPage";
 import { CountryPublicPages } from "@/pages/CountryPublicPages";
 import { FachAdmin } from "@/pages/FachAdmin";
 import { AdSenseAutoAds } from "@/components/ads/AdSenseAutoAds";
@@ -80,6 +80,10 @@ function Router() {
             {/* Keep the existing country landing pages and expose the new read-only parity routes below them. */}
             <Route path="/at" component={Austria} />
             <Route path="/de" component={Germany} />
+            <Route path="/at/meisteranzeigen"><CountryPrelaunchPage page="meisteranzeigen" /></Route>
+            <Route path="/de/meisteranzeigen"><CountryPrelaunchPage page="meisteranzeigen" /></Route>
+            <Route path="/at/webshop"><CountryPrelaunchPage page="webshop" /></Route>
+            <Route path="/de/webshop"><CountryPrelaunchPage page="webshop" /></Route>
             <Route path="/at/:section/:slug/:subslug" component={CountryPublicPages} />
             <Route path="/de/:section/:slug/:subslug" component={CountryPublicPages} />
             <Route path="/at/:section/:slug" component={CountryPublicPages} />

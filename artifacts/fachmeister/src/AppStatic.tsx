@@ -1,5 +1,5 @@
 import { Switch, Route, Router as WouterRouter } from "wouter";
-import { useHashLocation } from "wouter/use-hash-location";
+import { useCountryHashLocation } from "@workspace/country-platform";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -33,8 +33,8 @@ import { HandwerkerRegistrierung } from "@/pages/HandwerkerRegistrierung";
 import { ArbeiterRegistrierung } from "@/pages/ArbeiterRegistrierung";
 import { AuftraggeberRegistrierung } from "@/pages/AuftraggeberRegistrierung";
 import { Anmelden } from "@/pages/Anmelden";
-import { Austria } from "@/pages/Austria";
-import { Germany } from "@/pages/Germany";
+import { Austria, Germany } from "@/pages/CountryHomeAdapter";
+import { CountryPrelaunchPage } from "@/pages/CountryPrelaunchPage";
 import { CountryPublicPages } from "@/pages/CountryPublicPages";
 import { FachAdmin } from "@/pages/FachAdmin";
 
@@ -80,6 +80,10 @@ function Router() {
             <Route path="/anmelden" component={Anmelden} />
             <Route path="/at" component={Austria} />
             <Route path="/de" component={Germany} />
+            <Route path="/at/meisteranzeigen"><CountryPrelaunchPage page="meisteranzeigen" /></Route>
+            <Route path="/de/meisteranzeigen"><CountryPrelaunchPage page="meisteranzeigen" /></Route>
+            <Route path="/at/webshop"><CountryPrelaunchPage page="webshop" /></Route>
+            <Route path="/de/webshop"><CountryPrelaunchPage page="webshop" /></Route>
             {/* Static Loopia routes mirror the public country-scoped routes. */}
             <Route path="/at/:section/:slug/:subslug" component={CountryPublicPages} />
             <Route path="/de/:section/:slug/:subslug" component={CountryPublicPages} />
@@ -102,7 +106,7 @@ function AppStatic() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <WouterRouter hook={useHashLocation}>
+        <WouterRouter hook={useCountryHashLocation}>
           <Router />
         </WouterRouter>
         <Toaster />

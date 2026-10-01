@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { Link, useLocation, useSearch } from "wouter";
-import { ArrowRight, BriefcaseBusiness, BookOpen, Car, ChevronRight, CircleAlert, Compass, Hammer, House, Mail, MapPin, Search, ShieldCheck, Users, Wrench } from "lucide-react";
+import { ArrowRight, BriefcaseBusiness, BookOpen, Car, ChevronRight, CircleAlert, Compass, House, Mail, MapPin, Search, ShieldCheck, Users, Wrench } from "lucide-react";
 import { useSeo } from "@/hooks/useSeo";
 import { childCategories, parentCategories } from "@/data/country-taxonomy";
 import { countryPath, normalizeCountrySection, type PublicCountry } from "@/lib/country-routes";
@@ -9,6 +9,7 @@ import { getCountryInfoPage, type CountryInfoPageContent, type CountryInfoSectio
 import { CategoryIcon } from "@/lib/categoryIcons";
 import { useCountryPublicFeed, type CountryFeedType, type SafeCountryListing } from "@/hooks/useCountryPublicFeed";
 import { mergeCountryQueries } from "@/lib/country-public-query";
+import "@/country-parity.css";
 
 type Country = PublicCountry;
 type ParentCategory = (typeof parentCategories)[number];
@@ -359,9 +360,8 @@ export function CountryPublicPages() {
   const showHeroSearch = section === "home" || section === "categories" || isListingsSection;
 
   return (
-    <main className="min-h-[70vh] bg-[#f8fafc] text-[#0f1f4a]">
-      <section className="relative overflow-hidden bg-[#0f1f4a] text-white">
-          <div className="absolute inset-0 opacity-20" aria-hidden="true" style={{ backgroundImage: "linear-gradient(120deg,transparent 45%,rgba(251,191,36,.5) 45.2%,transparent 45.6%),radial-gradient(circle at 82% 20%,#fbbf24 0 1px,transparent 2px)", backgroundSize: "auto,28px 28px" }} />
+    <main className="country-public-main min-h-[70vh] bg-[#f8fafc] text-[#0f1f4a]">
+      <section className="country-public-hero relative overflow-hidden bg-[#0f1f4a] text-white">
         <div className="relative mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[1.2fr_.8fr] md:items-center md:py-20">
           <div>
             <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-bold uppercase tracking-[.16em] text-[#fbbf24]"><Compass className="h-4 w-4" aria-hidden="true" /> Fachmeister · {text.country}</p>
@@ -383,12 +383,9 @@ export function CountryPublicPages() {
             {showHeroSearch && <p className="mt-3 text-xs text-slate-300">{text.registerNote}</p>}
           </div>
           <div className="hidden md:block">
-            <div className="relative mx-auto aspect-square max-w-[330px] rounded-[42%_58%_62%_38%/43%_38%_62%_57%] border border-white/15 bg-[#1e3a8a] p-8 shadow-[inset_0_0_0_14px_rgba(255,255,255,.025)]">
-              <div className="flex h-full flex-col justify-between rounded-[42%_58%_62%_38%/43%_38%_62%_57%] border border-[#fbbf24]/35 p-7">
-                <Hammer className="h-9 w-9 text-[#fbbf24]" strokeWidth={1.4} aria-hidden="true" />
-                <div><span className="text-[11px] uppercase tracking-[.22em] text-[#fbbf24]">Gewerke vor Ort</span><p className="mt-2 text-2xl font-semibold leading-tight">Handwerk.<br />Regional gedacht.</p></div>
-                <div className="flex items-center gap-2 text-xs text-slate-200"><ShieldCheck className="h-4 w-4 text-[#fbbf24]" aria-hidden="true" /> Öffentliche Einträge nach Freigabe</div>
-              </div>
+            <div className="country-public-art">
+              <img src={`${import.meta.env.BASE_URL}images/country-hero-masters.jpg`} alt="" />
+              <span>Handwerk.<br />Regional gedacht.</span>
             </div>
           </div>
         </div>
@@ -399,6 +396,7 @@ export function CountryPublicPages() {
           {[
             ["/", text.button], ["/categories", text.categories], ["/masters-search", "Fachbetriebssuche"],
             ["/jobs", text.jobs], ["/worker-search", text.workers], ["/tips", "Tipps & Tricks"],
+            ["/meisteranzeigen", "Meisteranzeigen"], ["/webshop", "Webshop"],
             ["/about", "Über uns"], ["/contact", "Kontakt"], ["/ads", text.ads],
             ["/info", text.info], ["/legal", text.legal],
           ].map(([path, label]) => <Link key={path} href={hrefWithListingFilters(country, path)} className={`rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${section === (path === "/" ? "home" : normalizeCountrySection(path.slice(1))) ? "border-[#1e3a8a] bg-[#1e3a8a] text-white" : "border-[#dbe3ed] bg-white text-[#334155] hover:border-[#1e3a8a] hover:text-[#1e3a8a]"}`} data-testid={`link-country-${path === "/" ? "home" : path.slice(1)}`}>{label}</Link>)}
@@ -582,9 +580,7 @@ function CountryCategoryImage({
         if (currentSrc !== fallbackSrc) setCurrentSrc(fallbackSrc);
         else setImageUnavailable(true);
       }}
-    /> : <div role="img" aria-label={alt} className="relative flex h-full items-center overflow-hidden bg-[radial-gradient(ellipse_at_76%_22%,rgba(249,115,22,.15),transparent_30%),linear-gradient(135deg,#eaf1f7,#dce7f1)] px-7 md:px-12">
-      <div className="absolute -right-10 -top-16 h-72 w-72 rounded-full border border-[#1e3a8a]/10" aria-hidden="true" />
-      <div className="absolute -right-1 -top-7 h-52 w-52 rounded-full border border-[#1e3a8a]/10" aria-hidden="true" />
+    /> : <div role="img" aria-label={alt} className="country-public-placeholder relative flex h-full items-center overflow-hidden px-7 md:px-12">
       <div className="relative flex max-w-xl items-center gap-6">
         <span className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl border border-white/80 bg-white/70 text-[#1e3a8a] shadow-sm md:h-24 md:w-24">
           <CategoryIcon id={iconId} label={label} size={48} stroke="#1e3a8a" />

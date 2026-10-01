@@ -1,5 +1,5 @@
 import { Switch, Route, Router as WouterRouter } from "wouter";
-import { useHashLocation } from "wouter/use-hash-location";
+import { useCountryHashLocation } from "@workspace/country-platform";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -50,7 +50,7 @@ const queryClient = new QueryClient({
  * `window.location.search`, while stripping it from the route Wouter matches.
  */
 function useStaticHashLocation() {
-  const [rawLocation, navigate] = useHashLocation();
+  const [rawLocation, navigate] = useCountryHashLocation();
   const queryIndex = rawLocation.indexOf("?");
   const route = queryIndex < 0 ? rawLocation : rawLocation.slice(0, queryIndex);
 
@@ -71,7 +71,7 @@ function useStaticHashLocation() {
     const currentScript = typeof window === "undefined"
       ? null
       : new URLSearchParams(window.location.search).get("script");
-    if (!params.has("script") && (currentScript === "cyr" || currentScript === "lat")) {
+    if (/^\/srbija(?:\/|$)/.test(path) && !params.has("script") && (currentScript === "cyr" || currentScript === "lat")) {
       params.set("script", currentScript);
     }
     const query = params.toString();

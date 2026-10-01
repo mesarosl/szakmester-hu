@@ -10,7 +10,7 @@
 - [PRIMARY PROJECT: szakmester.hu](primary-project.md) — ez a projekt elsődleges célja a szakmester.hu; minden session elején fókuszálj a canvas szakmester.hu frame-jére (artifact:v3:artifacts/szakmester); a többi projekt (fagyi, palacsinta) másodlagos.
 - [Testvérplatformok terv](sister-platforms-plan.md) — a holland országos platform építése megkezdhető, de kategóriái csak külön jóváhagyás után publikálhatók; addig nincs holland hreflang.
 - [Központi országadmin és üzenetküldés](central-country-admin.md) — tulajdonosi országválasztás és országokon átívelő üzenetek; a szerveroldali országjogosultság maradjon elkülönített.
-- [Loopia PHP routing és statikus cache](loopia-htaccess-limits.md) — csak alap RewriteRule engedélyezett; a régi belépőket és ujjlenyomatos asseteket külön kell ellenőrizni tartalomtörléskor.
+- [Loopia routing és statikus cache](loopia-htaccess-limits.md) — alap RewriteRule; az apex→www útvonalvesztés szolgáltatói javítást igényel; régi belépőket és asseteket külön ellenőrizz.
 - [QR-kódos profilpublikáció](qr-code-profile-publishing.md) — QR-kód csak admin által jóváhagyott, aktív országos profil után jelenhet meg és nyithatja meg a nyilvános adatlapot
 - [Loopia FTP configuration inventory](loopia-ftp-inventory.md) — a secret-only ellenőrzés téves hiányt jelezhet; a megosztott környezeti változók meglétét is ellenőrizni kell, értékek kiírása nélkül.
 - [Testvéroldalak favicon-elvárása](sister-site-favicons.md) — a forgó ikon mindig az adott oldal nevének betűit mutassa; soha ne jelenjen meg helyette narancssárga négyzet.

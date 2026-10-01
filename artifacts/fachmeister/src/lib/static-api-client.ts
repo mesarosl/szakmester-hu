@@ -321,9 +321,8 @@ export function useCreateJobSeeker(opts?: { onSuccess?: () => void }) {
 /* ── Insurance Lead ────────────────────────────────────── */
 export function useCreateInsuranceLead(opts?: { onSuccess?: () => void }) {
   return useMutation({
-    mutationFn: async (data: unknown) => {
-      console.log("Static mode: insurance lead", data);
-      return data;
+    mutationFn: async (_data: unknown) => {
+      throw new Error("Insurance inquiries are not supported without an API transport.");
     },
     onSuccess: opts?.onSuccess,
   });

@@ -1,8 +1,15 @@
+import { useEffect } from "react";
+import { useLocation } from "wouter";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
 import { InfoStrip } from "./InfoStrip";
 
 export function Layout({ children }: { children: React.ReactNode }) {
+  const [location] = useLocation();
+  useEffect(() => {
+    const locale = location.startsWith("/at") ? "de-AT" : location.startsWith("/de") ? "de-DE" : "de";
+    document.documentElement.lang = locale;
+  }, [location]);
   return (
     <div className="min-h-[100dvh] flex flex-col bg-background font-sans overflow-x-hidden w-full">
       <Navbar />

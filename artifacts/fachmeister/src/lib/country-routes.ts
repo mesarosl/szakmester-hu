@@ -33,6 +33,8 @@ const LOCALIZED_SECTIONS: Record<string, string> = {
   datenschutz: "datenschutz",
   agb: "agb",
   "cookie-richtlinien": "cookie-richtlinien",
+  meisteranzeigen: "meisteranzeigen",
+  webshop: "webshop",
 };
 
 const SECTION_ALIASES: Record<string, string> = {
@@ -73,6 +75,8 @@ const SECTION_ALIASES: Record<string, string> = {
   privacy: "legal",
   terms: "legal",
   imprint: "legal",
+  meisteranzeigen: "meisteranzeigen",
+  webshop: "webshop",
 };
 
 const LOCALIZED_DETAIL_SEGMENTS: Record<string, string> = {

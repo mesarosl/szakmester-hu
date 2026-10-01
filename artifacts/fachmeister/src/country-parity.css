@@ -1,0 +1,42 @@
+.country-prelaunch{min-height:70vh;background:#f6f4ee;color:#13244a;font-family:'DM Sans',sans-serif}
+.country-prelaunch__head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px max(20px,calc((100% - 1160px)/2));background:#101f42;color:#d7deea;font-size:12px}
+.country-prelaunch__back{display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:700}.country-prelaunch__back svg{width:16px}
+.country-prelaunch__hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,.55fr);align-items:center;gap:50px;max-width:1160px;margin:auto;padding:90px 20px 85px}
+.country-prelaunch__copy h1{max-width:700px;margin:17px 0 18px;font:600 clamp(44px,6vw,76px)/.98 'Fraunces',Georgia,serif;letter-spacing:-.05em}
+.country-prelaunch__lead{max-width:650px;color:#526071;font-size:17px;line-height:1.75}
+.country-prelaunch__status{display:flex;gap:15px;align-items:flex-start;max-width:650px;margin-top:28px;padding:20px;background:#fff3d4;border:1px solid #ead7a7;color:#263654}.country-prelaunch__status>svg{flex:none;color:#a6572d}.country-prelaunch__status p{margin-top:4px;color:#5e6570;font-size:14px;line-height:1.6}
+.country-prelaunch__illustration{display:grid;place-items:center;aspect-ratio:1;background:#e8e5dc;color:#b94f2b}.country-prelaunch__illustration svg{width:35%;height:35%;stroke-width:1}
+.country-prelaunch__nav{padding:55px max(20px,calc((100% - 1160px)/2)) 75px;background:#e9eee9}.country-prelaunch__nav h2{margin:12px 0 25px;font:600 38px 'Fraunces',Georgia,serif}
+.country-prelaunch__nav>div{display:grid;grid-template-columns:repeat(5,1fr);margin-bottom:30px;border-top:1px solid #c8d0c9;border-left:1px solid #c8d0c9}
+.country-prelaunch__destination{display:flex;min-height:105px;align-items:center;justify-content:space-between;gap:10px;padding:17px;background:#f7f8f3;border-right:1px solid #c8d0c9;border-bottom:1px solid #c8d0c9;color:#13244a;font-weight:700;text-decoration:none}.country-prelaunch__destination:hover{background:#fffefa}.country-prelaunch__destination svg{width:16px;flex:none;color:#b94f2b}
+.country-prelaunch .editorial-kicker{display:inline-flex;align-items:center;gap:9px;color:#b94f2b;font-size:11px;font-weight:800;letter-spacing:.17em;text-transform:uppercase}.country-prelaunch .editorial-kicker::before{content:"";width:22px;height:1px;background:currentColor}.country-prelaunch .editorial-link{display:inline-flex;align-items:center;gap:8px;color:#173c77;font-size:14px;font-weight:800;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:5px}
+.country-public-main{background:#f6f4ee!important;color:#13244a!important;font-family:'DM Sans',sans-serif}.country-public-hero{background:#13244a!important}
+.country-public-placeholder{background:#e9eee9}
+.country-public-art{position:relative;overflow:hidden;aspect-ratio:1/1;max-width:350px;margin:auto;border:1px solid rgba(255,255,255,.2);background:#182c50}.country-public-art img{width:100%;height:100%;object-fit:cover;opacity:.76}.country-public-art span{position:absolute;inset:auto 0 0;padding:55px 24px 24px;background:linear-gradient(transparent,rgba(8,22,43,.9));color:#fff9ed;font:600 28px/1.15 'Fraunces',Georgia,serif}
+.country-insurance-note{display:flex;align-items:center;justify-content:space-between;gap:35px;padding:74px max(20px,calc((100% - 1160px)/2));background:#13244a;color:#f8f5eb}
+.country-insurance-note .editorial-kicker{color:#e5a77c}.country-insurance-note h2{font-size:clamp(32px,4vw,52px);margin:15px 0}.country-insurance-note p{max-width:650px;color:#ccd5e3;line-height:1.75}.country-insurance-note .editorial-link{color:#ffd0ad;flex:none}
+.country-insurance-topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:25px 0}.country-insurance-topics li{padding:11px;background:rgba(255,255,255,.09);color:#e4e9f0;font-size:12px}
+.country-insurance-paused{margin-top:18px;padding:14px 16px;border-left:3px solid #e5a77c;background:rgba(255,255,255,.1);color:#fff4e9!important;font-size:13px}
+.country-insurance-form{display:grid;gap:13px;max-width:430px;flex:0 0 39%;padding:26px;background:#fff;color:#13244a}.country-insurance-form h3{font:600 25px 'Fraunces',Georgia,serif}.country-insurance-form>p,.country-insurance-form small{color:#667080;font-size:12px;line-height:1.55}.country-insurance-form label{display:grid;gap:5px;color:#3b465a;font-size:12px;font-weight:700}.country-insurance-form input{width:100%;height:42px;border:1px solid #dcdedb;background:#fff;padding:0 11px;font:inherit;color:#13244a}.country-insurance-form button{height:46px;border:0;background:#d65d30;color:white;font:700 14px 'DM Sans',sans-serif;cursor:pointer}.country-insurance-form button:disabled{opacity:.6;cursor:wait}
+.country-insurance-form input:disabled{background:#f0f0ec;color:#7c8490;cursor:not-allowed}.country-insurance-form button:disabled{background:#8c9299;cursor:not-allowed}
+.country-crosslink{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:20px;padding:36px 20px;background:#ebe9e1}.country-crosslink p{color:#526071;font-size:14px}
+.country-gallery{padding:76px max(20px,calc((100% - 1160px)/2));background:#fffefa}.country-gallery__head{display:flex;align-items:end;justify-content:space-between;gap:28px;margin-bottom:28px}.country-gallery__head h2,.country-pricing-status h2{margin:12px 0;font:600 clamp(32px,4vw,50px)/1.1 'Fraunces',Georgia,serif;letter-spacing:-.045em}.country-gallery__head p{max-width:360px;color:#5c6674;font-size:14px;line-height:1.7}.country-gallery__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.country-gallery__grid figure{position:relative;height:240px;margin:0;background:#e8e5dc;overflow:hidden}.country-gallery__grid img{width:100%;height:100%;object-fit:cover;filter:saturate(.75)}.country-gallery__grid figcaption{position:absolute;inset:auto 0 0;padding:35px 18px 16px;background:linear-gradient(transparent,rgba(8,22,43,.86));color:#fff;font:600 18px 'Fraunces',Georgia,serif}.country-gallery__note{margin-top:15px;color:#69717c;font-size:12px;line-height:1.6}
+.country-pricing-status{display:flex;align-items:center;justify-content:space-between;gap:35px;padding:75px max(20px,calc((100% - 1160px)/2));background:#e9eee9}.country-pricing-status h2{max-width:700px}.country-pricing-status p{color:#5c6674;line-height:1.7}.country-pricing-status .editorial-link{flex:none}
+@media(max-width:767px){
+  .country-prelaunch__head{align-items:flex-start;flex-direction:column}
+  .country-prelaunch__hero{grid-template-columns:1fr;padding:55px 20px}
+  .country-prelaunch__illustration{max-width:250px;margin:auto}
+  .country-prelaunch__nav>div{grid-template-columns:1fr}
+  .country-prelaunch__destination{min-height:70px}
+  .country-public-art{aspect-ratio:1.2/1}
+  .country-insurance-note{display:block;padding:55px 20px}
+  .country-insurance-note .editorial-link{margin-top:20px}
+  .country-insurance-form{max-width:none;margin-top:30px}
+  .country-insurance-topics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .country-gallery,.country-pricing-status{padding:55px 20px}
+  .country-gallery__head,.country-pricing-status{display:block}
+  .country-gallery__head{margin-bottom:22px}
+  .country-gallery__grid{grid-template-columns:1fr}
+  .country-gallery__grid figure{height:230px}
+  .country-pricing-status .editorial-link{margin-top:20px}
+}

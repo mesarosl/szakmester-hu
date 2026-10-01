@@ -327,7 +327,7 @@ export function Austria() {
               <h2 className="text-3xl font-black text-[#0f1f4a] mt-1">Nützliche Ratschläge</h2>
               <p className="text-gray-500 text-sm mt-1">Praktische Tipps für österreichische Handwerker und Auftraggeber</p>
             </div>
-            <Link href="/tipps-tricks">
+            <Link href={countryPath("at", "/tips")}>
               <Button variant="outline" className="hidden sm:flex font-bold" style={{ borderColor: AT.primary, color: AT.primary }}>
                 Alle Artikel →
               </Button>
@@ -336,7 +336,7 @@ export function Austria() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {TIPS.map((tip) => (
-              <Link key={tip.title} href="/tipps-tricks">
+              <Link key={tip.title} href={countryPath("at", "/tips")}>
                 <div className="rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer group border border-gray-100">
                   <div className="relative h-44 overflow-hidden">
                     <img src={tip.img} alt={tip.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
@@ -359,7 +359,7 @@ export function Austria() {
           </div>
 
           <div className="mt-6 text-center">
-            <Link href="/tipps-tricks">
+            <Link href={countryPath("at", "/tips")}>
               <Button size="lg" variant="outline" className="font-bold px-10" style={{ borderColor: AT.primary, color: AT.primary }}>
                 Alle Tipps &amp; Tricks ansehen →
               </Button>

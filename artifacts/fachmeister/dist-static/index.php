@@ -2,7 +2,9 @@
 // Fachmeister.eu — Static React SPA entry point
 // Loopia Apache+PHP shared hosting compatible
 header('Content-Type: text/html; charset=UTF-8');
-header('Cache-Control: public, max-age=3600');
+header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+header('Pragma: no-cache');
+header('Expires: 0');
 header('Vary: Accept-Encoding');
 
 require_once __DIR__ . '/php/country-category-seo.php';

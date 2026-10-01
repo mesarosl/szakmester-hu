@@ -28,7 +28,7 @@ export function Navbar() {
   const [location] = useLocation();
   const country = location.startsWith("/at") ? "at" : location.startsWith("/de") ? "de" : null;
   const countryInfoPath = country ? countryPath(country, "/info") : "/";
-  const navItems = NAV_ITEMS.map((item) => {
+  const localizedNavItems = NAV_ITEMS.map((item) => {
     if (!country) return item;
     if (item.path === "/meister") return { ...item, label: "Fachbetriebssuche", path: countryPath(country, "/masters-search") };
     if (item.path === "/jobborse") return { ...item, path: countryPath(country, "/jobs") };
@@ -37,6 +37,17 @@ export function Navbar() {
     if (item.path === "/kontakt") return { ...item, path: countryPath(country, "/contact") };
     return item;
   });
+  const navItems = country
+    ? localizedNavItems.flatMap((item) => {
+      if (item.path !== countryPath(country, "/jobs")) return [item];
+      return [
+        item,
+        { label: "Arbeitssuchende", path: countryPath(country, "/worker-search") },
+        { label: "Meisteranzeigen", path: `/${country}/meisteranzeigen` },
+        { label: "Webshop", path: `/${country}/webshop` },
+      ];
+    })
+    : localizedNavItems;
   const [mobileOpen, setMobileOpen] = useState(false);
   const [regOpen, setRegOpen] = useState(false);
   const regRef = useRef<HTMLDivElement>(null);
@@ -130,16 +141,13 @@ export function Navbar() {
               {siteConfig.phone}
             </a>
             <div className="flex items-center gap-0 sm:gap-1.5">
-              <Link href={country ? countryInfoPath : "/anmelden"}>
-                <Button
-                  size="sm"
-                  aria-label="Anmelden"
-                  variant="outline"
-                  className="min-h-11 min-w-11 border-white/30 text-white hover:bg-white/10 hover:text-white bg-transparent font-semibold px-1 sm:px-3 flex items-center justify-center gap-1.5"
-                >
-                  <User className="w-3.5 h-3.5" />
-                  <span className="hidden sm:inline">{country ? "Status" : "Anmelden"}</span>
-                </Button>
+              <Link
+                href={country ? countryInfoPath : "/anmelden"}
+                className="min-h-11 min-w-11 border border-white/30 rounded-md text-white hover:bg-white/10 hover:text-white bg-transparent font-semibold px-1 sm:px-3 flex items-center justify-center gap-1.5 transition-colors"
+                aria-label="Anmelden"
+              >
+                <User className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">{country ? "Status" : "Anmelden"}</span>
               </Link>
               {/* Registrierung dropdown */}
               <div className="relative" ref={regRef}>
@@ -199,11 +207,12 @@ export function Navbar() {
       {/* Navigation Bar */}
       <nav className="bg-[#1e3a8a] text-white hidden lg:block">
         <div className="container mx-auto px-4">
-          <ul className="flex items-center">
+          <ul className="flex flex-wrap items-center">
             {navItems.map((item) => {
-              const active = location === item.path || (item.path !== "/" && location.startsWith(item.path));
+              const isCountrySwitcher = item.path === "/at" || item.path === "/de";
+              const active = location === item.path || (!isCountrySwitcher && item.path !== "/" && location.startsWith(item.path));
               return (
-                <li key={item.path}>
+                <li key={item.path} className="shrink-0">
                   <Link
                     href={item.path}
                     className={`flex min-h-11 items-center px-4 py-3 text-sm font-semibold transition-all whitespace-nowrap hover:bg-white/10 hover:text-[#fbbf24] ${
@@ -215,7 +224,7 @@ export function Navbar() {
                 </li>
               );
             })}
-            <li className="ml-auto">
+            <li className="ml-auto shrink-0">
               <Link href={country ? countryInfoPath : "/inserat-aufgeben"} className="mx-3 my-1.5 inline-flex min-h-11 items-center bg-[#f97316] hover:bg-[#ea6c0a] text-white text-sm font-bold px-5 py-2 rounded transition-colors">
                 {country ? "Status: Einreichungen pausiert" : "+ Inserat aufgeben"}
               </Link>

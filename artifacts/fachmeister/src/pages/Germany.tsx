@@ -323,7 +323,7 @@ export function Germany() {
               <h2 className="text-3xl font-black text-[#0f1f4a] mt-1">Nützliche Ratschläge</h2>
               <p className="text-gray-500 text-sm mt-1">Praktische Tipps für deutsche Handwerker und Auftraggeber</p>
             </div>
-            <Link href="/tipps-tricks">
+            <Link href={countryPath("de", "/tips")}>
               <Button variant="outline" className="hidden sm:flex font-bold border-[#2563eb] text-[#2563eb] hover:bg-[#2563eb] hover:text-white">
                 Alle Artikel →
               </Button>
@@ -331,7 +331,7 @@ export function Germany() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {TIPS.map((tip) => (
-              <Link key={tip.title} href="/tipps-tricks">
+              <Link key={tip.title} href={countryPath("de", "/tips")}>
                 <div className="rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer group border border-gray-100">
                   <div className="relative h-44 overflow-hidden">
                     <img src={tip.img} alt={tip.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />

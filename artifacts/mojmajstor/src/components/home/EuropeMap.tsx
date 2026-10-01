@@ -62,8 +62,23 @@ export function EuropeMap() {
 
   function handleRegionSelect(region: string) {
     setSelectedRegion(region);
-    // Navigate to majstori filtered by county
-    window.location.href = `/majstori?county=${encodeURIComponent(region)}`;
+    const marketPaths: Record<string, string> = {
+      hr: "/hrvatska/majstori",
+      si: "/slovenija/mojstri",
+      rs: "/srbija/majstori",
+      ba: "/bosna/majstori",
+      me: "/crna-gora/majstori",
+      mk: "/makedonija/majstori",
+    };
+    const marketPath = marketPaths[selectedCountry?.code ?? "hr"] ?? "/hrvatska/majstori";
+    const params = new URLSearchParams({ region });
+    if (selectedCountry?.code === "rs") {
+      try {
+        const script = window.localStorage.getItem("mojmajstor:serbian-script");
+        if (script === "lat" || script === "cyr") params.set("script", script);
+      } catch { /* The map remains usable when storage is unavailable. */ }
+    }
+    window.location.href = `${marketPath}?${params.toString()}`;
   }
 
   /* ── Dynamic header text ── */
@@ -204,6 +219,15 @@ export function EuropeMap() {
                 </p>
               )}
             </div>
+
+            <Link
+              href="/hrvatska"
+              className="mt-3 flex items-center justify-between gap-3 rounded-xl border border-blue-100 bg-blue-50 px-4 py-3 text-sm font-bold text-[#173c77] transition-colors hover:bg-blue-100"
+              data-testid="link-country-portals"
+            >
+              <span>Pregledajte lokalne stranice za Hrvatsku, Sloveniju, Srbiju, BiH, Crnu Goru i Makedoniju</span>
+              <span aria-hidden="true">→</span>
+            </Link>
 
             {/* Active countries scroll list */}
             <div className="mt-4 bg-white rounded-xl overflow-hidden border shadow-sm">

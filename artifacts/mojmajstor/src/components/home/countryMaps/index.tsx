@@ -4,36 +4,25 @@ interface CountryRegionMapProps {
   countryCode: string;
   onRegionSelect: (region: string) => void;
   selectedRegion: string | null;
+  formatRegion?: (region: string) => string;
+  labels?: Partial<{
+    legend: string;
+    hover: string;
+    selected: string;
+    chooseRegion: string;
+    mapUnavailable: (countryCode: string) => string;
+  }>;
 }
 
-/* ── Helper: seed a fake "master count" from a string ─────────────── */
-function hashString(s: string): number {
-  let h = 0;
-  for (let i = 0; i < s.length; i++) {
-    h = (Math.imul(31, h) + s.charCodeAt(i)) | 0;
-  }
-  return Math.abs(h);
-}
-function fakeMasters(name: string): number {
-  return 5 + (hashString(name) % 76); // 5–80
-}
-
-/* ── Fill colour helper (HungaryMap style) ────────────────────────── */
+/* The map is a regional orientation aid only; no unverified local counts. */
 function regionFill(
-  name: string,
+  _name: string,
   hovered: string | null,
   selected: string | null,
-  allNames: string[]
 ): string {
-  if (selected === name) return "#f59e0b";
-  if (hovered === name) return "#fde68a";
-  const counts = allNames.map(fakeMasters);
-  const max = Math.max(...counts, 1);
-  const ratio = fakeMasters(name) / max;
-  const r = Math.round(191 - ratio * (191 - 30));
-  const g = Math.round(219 - ratio * (219 - 58));
-  const b = Math.round(254 - ratio * (254 - 138));
-  return `rgb(${r},${g},${b})`;
+  if (selected === _name) return "#e3a052";
+  if (hovered === _name) return "#f2c98c";
+  return "#7890a3";
 }
 
 /* ── Map wrapper ────────────────────────────────────────────────────── */
@@ -44,10 +33,11 @@ interface MapProps {
   selected: string | null;
   onHover: (id: string | null) => void;
   onSelect: (id: string) => void;
+  formatRegion: (id: string) => string;
+  labels: { chooseRegion: string; selected: string };
 }
 
-function RegionMap({ viewBox, regions, hovered, selected, onHover, onSelect }: MapProps) {
-  const allNames = regions.map((r) => r.id);
+function RegionMap({ viewBox, regions, hovered, selected, onHover, onSelect, formatRegion, labels }: MapProps) {
   return (
     <svg
       viewBox={viewBox}
@@ -61,10 +51,19 @@ function RegionMap({ viewBox, regions, hovered, selected, onHover, onSelect }: M
           <path
             key={r.id}
             d={r.d}
-            fill={regionFill(r.id, hovered, selected, allNames)}
+            fill={regionFill(r.id, hovered, selected)}
             stroke="#0d1117"
             strokeWidth={isSelected || isHovered ? 2 : 0.8}
             strokeLinejoin="round"
+            role="button"
+            tabIndex={0}
+            aria-label={`${selected === r.id ? labels.selected : labels.chooseRegion}: ${formatRegion(r.id)}`}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                onSelect(r.id);
+              }
+            }}
             style={{
               cursor: "pointer",
               transition: "fill 0.15s ease",
@@ -77,7 +76,7 @@ function RegionMap({ viewBox, regions, hovered, selected, onHover, onSelect }: M
             onMouseEnter={() => onHover(r.id)}
             onMouseLeave={() => onHover(null)}
             onClick={() => onSelect(r.id)}
-          />
+          ><title>{formatRegion(r.id)}</title></path>
         );
       })}
       {regions.map((r) => (
@@ -96,7 +95,7 @@ function RegionMap({ viewBox, regions, hovered, selected, onHover, onSelect }: M
             textShadow: "0 1px 2px rgba(0,0,0,0.7)",
           }}
         >
-          {r.id.length > 14 ? r.id.slice(0, 13) + "…" : r.id}
+          {formatRegion(r.id).length > 14 ? formatRegion(r.id).slice(0, 13) + "…" : formatRegion(r.id)}
         </text>
       ))}
     </svg>
@@ -204,18 +203,23 @@ function RegionButtonGrid({
   countryCode,
   onRegionSelect,
   selectedRegion,
+  formatRegion,
+  labels,
 }: CountryRegionMapProps) {
   const placeholders = ["Regija 1", "Regija 2", "Regija 3", "Regija 4", "Regija 5", "Regija 6"];
+  const unavailable = labels?.mapUnavailable?.(countryCode) ?? `Karta za ${countryCode.toUpperCase()} nije još dostupna — odaberite regiju:`;
   return (
     <div className="p-4">
       <p className="text-white/60 text-sm mb-3 text-center">
-        Karta za <strong className="text-white">{countryCode.toUpperCase()}</strong> nije još dostupna — odaberite regiju:
+        {unavailable}
       </p>
       <div className="grid grid-cols-3 gap-2">
-        {placeholders.map((r) => (
+            {placeholders.map((raw) => {
+              const r = formatRegion?.(raw) ?? raw;
+              return (
           <button
             key={r}
-            onClick={() => onRegionSelect(r)}
+                onClick={() => onRegionSelect(raw)}
             className={`px-3 py-2 rounded-lg text-sm font-bold border transition-all ${
               selectedRegion === r
                 ? "bg-[#f59e0b] border-[#f59e0b] text-white"
@@ -224,7 +228,8 @@ function RegionButtonGrid({
           >
             {r}
           </button>
-        ))}
+              );
+            })}
       </div>
     </div>
   );
@@ -235,6 +240,8 @@ export function CountryRegionMap({
   countryCode,
   onRegionSelect,
   selectedRegion,
+  formatRegion,
+  labels,
 }: CountryRegionMapProps) {
   const [hovered, setHovered] = useState<string | null>(null);
 
@@ -270,7 +277,14 @@ export function CountryRegionMap({
 
   /* Tooltip state */
   const tooltipRegion = hovered ?? selectedRegion;
-  const masters = tooltipRegion ? fakeMasters(tooltipRegion) : null;
+  const localizeRegion = formatRegion ?? ((region:string) => region);
+  const text = {
+    legend: labels?.legend ?? "Regija",
+    hover: labels?.hover ?? "Pokazivač miša",
+    selected: labels?.selected ?? "Odabrano",
+    chooseRegion: labels?.chooseRegion ?? "Odaberite regiju",
+    mapUnavailable: labels?.mapUnavailable,
+  };
 
   if (!regions) {
     return (
@@ -278,6 +292,8 @@ export function CountryRegionMap({
         countryCode={countryCode}
         onRegionSelect={onRegionSelect}
         selectedRegion={selectedRegion}
+        formatRegion={formatRegion}
+        labels={labels}
       />
     );
   }
@@ -291,15 +307,14 @@ export function CountryRegionMap({
         selected={selectedRegion}
         onHover={setHovered}
         onSelect={onRegionSelect}
+        formatRegion={localizeRegion}
+        labels={{ chooseRegion: text.chooseRegion, selected: text.selected }}
       />
 
       {/* Hover tooltip */}
       {tooltipRegion && (
         <div className="mt-1 px-2 py-1 bg-white/10 rounded-lg text-center">
-          <span className="text-white text-xs font-bold">{tooltipRegion}</span>
-          {masters !== null && (
-            <span className="text-blue-200 text-xs ml-2">~ {masters} majstora</span>
-          )}
+          <span className="text-white text-xs font-bold" role="status" aria-live="polite">{localizeRegion(tooltipRegion)}</span>
         </div>
       )}
 
@@ -307,19 +322,15 @@ export function CountryRegionMap({
       <div className="flex items-center justify-between mt-2 px-1 text-xs text-gray-400">
         <div className="flex items-center gap-3">
           <span className="flex items-center gap-1">
-            <span className="w-3 h-3 rounded-sm inline-block" style={{ background: "rgb(191,219,254)" }} />
-            Manje majstora
-          </span>
-          <span className="flex items-center gap-1">
-            <span className="w-3 h-3 rounded-sm inline-block" style={{ background: "rgb(30,58,138)" }} />
-            Više majstora
+            <span className="w-3 h-3 rounded-sm inline-block" style={{ background: "#7890a3" }} />
+            {text.legend}
           </span>
         </div>
         <span className="flex items-center gap-1">
           <span className="w-3 h-3 rounded-full inline-block bg-[#fde68a]" />
-          Hover&nbsp;
+          {text.hover}&nbsp;
           <span className="w-3 h-3 rounded-full inline-block bg-[#f59e0b]" />
-          Odabrano
+          {text.selected}
         </span>
       </div>
     </div>

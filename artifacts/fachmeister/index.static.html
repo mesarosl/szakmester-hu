@@ -73,11 +73,11 @@
         var path = window.location.pathname;
         var hash = window.location.hash;
         if ((path === '/fachleute' || path === '/fachleute/') && !hash) {
-          window.location.replace('/#/meister' + window.location.search);
+          window.location.replace('/' + window.location.search + '#/meister');
         } else if (hash === '#/fachleute' || hash.indexOf('#/fachleute?') === 0) {
-          window.location.replace('/#/meister' + hash.slice('#/fachleute'.length));
+          window.location.replace('/' + (window.location.search || hash.slice('#/fachleute'.length)) + '#/meister');
         } else if (path && path !== '/' && !hash) {
-          window.location.replace('/#' + path + window.location.search);
+          window.location.replace('/' + window.location.search + '#' + path);
         }
       })();
     </script>

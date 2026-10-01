@@ -560,6 +560,9 @@ importers:
       '@workspace/api-client-react':
         specifier: workspace:*
         version: link:../../lib/api-client-react
+      '@workspace/country-platform':
+        specifier: workspace:*
+        version: link:../../lib/country-platform
       class-variance-authority:
         specifier: 'catalog:'
         version: 0.7.1
@@ -1091,6 +1094,9 @@ importers:
       '@workspace/api-client-react':
         specifier: workspace:*
         version: link:../../lib/api-client-react
+      '@workspace/country-platform':
+        specifier: workspace:*
+        version: link:../../lib/country-platform
       class-variance-authority:
         specifier: 'catalog:'
         version: 0.7.1
@@ -2025,6 +2031,24 @@ importers:
       zod:
         specifier: 'catalog:'
         version: 3.25.76
+
+  lib/country-platform:
+    devDependencies:
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.2.14
+      lucide-react:
+        specifier: 'catalog:'
+        version: 0.545.0(react@19.1.0)
+      react:
+        specifier: 'catalog:'
+        version: 19.1.0
+      vite:
+        specifier: 'catalog:'
+        version: 7.3.3(@types/node@25.6.2)(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.48.0)(tsx@4.21.0)(yaml@2.8.3)
+      wouter:
+        specifier: 'catalog:'
+        version: 3.10.0(react@19.1.0)
 
   lib/db:
     dependencies:

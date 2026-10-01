@@ -8,6 +8,8 @@ import { COUNTRY_INFO_CONTENT, type CountryInfoPage, type CountryInfoPageKey, ty
 import { CountryPublicFeedError, useCountryPublicFeed, type CountryPublicFeed, type CountryPublicListing, type MarketFeedType } from "@/hooks/useCountryPublicFeed";
 import { countrySearchParams, normalizeCountryFilter, parseCountryQuery, updateCountryQuery, type CountryQueryUpdate } from "@/lib/country-query";
 import { useSeo } from "@/hooks/useSeo";
+import { CountryHomeAdapter } from "@/pages/CountryHomeAdapter";
+import type { CountryHomeLocale } from "@/pages/CountryHomeCopy";
 
 type CountryCode = "si" | "hr" | "rs" | "ba" | "me" | "mk";
 type Locale = CountryLocale;
@@ -24,8 +26,6 @@ const imageByCategoryId: Record<number, string> = {
   1050: "prof-vizszerelo.png",
 };
 const assetUrl = (path: string) => `${import.meta.env.BASE_URL.replace(/\/$/, "")}/${path.replace(/^\//, "")}`;
-const countryHeroImage = assetUrl("images/hero-collage.jpg");
-const countryHeroFallback = assetUrl("images/hero-1-1408.webp");
 const categoryRows: Category[] = COUNTRY_CATEGORIES.map((category) => ({
   ...category,
   image: imageByCategoryId[category.id] ? assetUrl(`images/${imageByCategoryId[category.id]}`) : undefined,
@@ -99,14 +99,23 @@ const publicFeedEmptyCopy:Record<Locale,{masters:string;workers:string;jobs:stri
 const countries: Record<string, CountryCode> = { slovenija:"si",si:"si", hr:"hr",hrvatska:"hr", srbija:"rs",rs:"rs", bosna:"ba",ba:"ba", bosnaihercegovina:"ba", crnagora:"me",me:"me", makedonija:"mk",mk:"mk" };
 const countrySlugs: Record<CountryCode,string> = {si:"slovenija",hr:"hrvatska",rs:"srbija",ba:"bosna",me:"crna-gora",mk:"makedonija"};
 function getLocale(code:CountryCode, latin:boolean):Locale { return code==="rs" ? (latin?"rs-lat":"rs-cyr") : code==="si"?"si":code==="hr"?"hr":code==="ba"?"ba":code==="me"?"me":"mk"; }
-type SectionKey = "categories" | "masters" | "jobs" | "seeking" | "tips" | "about" | "contact" | "pricing" | "info" | "ads" | "legal" | "terms" | "privacy" | "cookies" | "rules" | "impressum" | "login" | "register" | "post";
+type SectionKey = "categories" | "masters" | "jobs" | "seeking" | "tips" | "about" | "contact" | "pricing" | "info" | "ads" | "legal" | "terms" | "privacy" | "cookies" | "rules" | "impressum" | "login" | "register" | "post" | "masterAds" | "shop";
 const sectionPaths: Record<CountryCode, Record<SectionKey, string>> = {
-  si: {categories:"kategorije",masters:"mojstri",jobs:"prosta-delovna-mesta",seeking:"iscem-delo",tips:"nasveti",about:"o-nas",contact:"kontakt",pricing:"cenik",info:"informacije",ads:"oglasavanje",legal:"pravne-informacije",terms:"pogoji-uporabe",privacy:"zasebnost",cookies:"piskotki",rules:"pravila",impressum:"impresum",login:"prijava",register:"registracija",post:"objavi-oglas"},
-  hr: {categories:"zanati",masters:"majstori",jobs:"burza-rada",seeking:"trazim-posao",tips:"savjeti",about:"o-nama",contact:"kontakt",pricing:"cjenik",info:"informacije",ads:"reklamni-materijali",legal:"pravne-informacije",terms:"uvjeti-koristenja",privacy:"privatnost",cookies:"kolacici",rules:"pravila",impressum:"impresum",login:"prijava",register:"registracija",post:"objavi-oglas"},
-  rs: {categories:"kategorije",masters:"majstori",jobs:"oglasi-za-posao",seeking:"trazim-posao",tips:"saveti",about:"o-nama",contact:"kontakt",pricing:"cenovnik",info:"informacije",ads:"reklamni-materijali",legal:"pravne-informacije",terms:"uslovi-koriscenja",privacy:"privatnost",cookies:"kolacici",rules:"pravila",impressum:"impresum",login:"prijava",register:"registracija",post:"objavi-oglas"},
-  ba: {categories:"zanati",masters:"majstori",jobs:"burza-rada",seeking:"trazim-posao",tips:"savjeti",about:"o-nama",contact:"kontakt",pricing:"cjenik",info:"informacije",ads:"reklamni-materijali",legal:"pravne-informacije",terms:"uslovi-koristenja",privacy:"privatnost",cookies:"kolacici",rules:"pravila",impressum:"impresum",login:"prijava",register:"registracija",post:"objavi-oglas"},
-  me: {categories:"zanati",masters:"majstori",jobs:"burza-rada",seeking:"trazim-posao",tips:"savjeti",about:"o-nama",contact:"kontakt",pricing:"cjenik",info:"informacije",ads:"reklamni-materijali",legal:"pravne-informacije",terms:"uslovi-koriscenja",privacy:"privatnost",cookies:"kolacici",rules:"pravila",impressum:"impresum",login:"prijava",register:"registracija",post:"objavi-oglas"},
-  mk: {categories:"zanati",masters:"majstori",jobs:"burza-rada",seeking:"baram-rabota",tips:"soveti",about:"za-nas",contact:"kontakt",pricing:"cenovnik",info:"informacii",ads:"reklamni-materijali",legal:"pravni-informacii",terms:"uslovi-za-koristenje",privacy:"privatnost",cookies:"kolacinja",rules:"pravila",impressum:"impresum",login:"prijava",register:"registracija",post:"objavi-oglas"},
+  si: {categories:"kategorije",masters:"mojstri",jobs:"prosta-delovna-mesta",seeking:"iscem-delo",tips:"nasveti",about:"o-nas",contact:"kontakt",pricing:"cenik",info:"informacije",ads:"oglasavanje",legal:"pravne-informacije",terms:"pogoji-uporabe",privacy:"zasebnost",cookies:"piskotki",rules:"pravila",impressum:"impresum",login:"prijava",register:"registracija",post:"objavi-oglas",masterAds:"oglasi-za-mojstre",shop:"spletna-trgovina"},
+  hr: {categories:"zanati",masters:"majstori",jobs:"burza-rada",seeking:"trazim-posao",tips:"savjeti",about:"o-nama",contact:"kontakt",pricing:"cjenik",info:"informacije",ads:"reklamni-materijali",legal:"pravne-informacije",terms:"uvjeti-koristenja",privacy:"privatnost",cookies:"kolacici",rules:"pravila",impressum:"impresum",login:"prijava",register:"registracija",post:"objavi-oglas",masterAds:"oglasi-majstora",shop:"webshop"},
+  rs: {categories:"kategorije",masters:"majstori",jobs:"oglasi-za-posao",seeking:"trazim-posao",tips:"saveti",about:"o-nama",contact:"kontakt",pricing:"cenovnik",info:"informacije",ads:"reklamni-materijali",legal:"pravne-informacije",terms:"uslovi-koriscenja",privacy:"privatnost",cookies:"kolacici",rules:"pravila",impressum:"impresum",login:"prijava",register:"registracija",post:"objavi-oglas",masterAds:"oglasi-majstora",shop:"webshop"},
+  ba: {categories:"zanati",masters:"majstori",jobs:"burza-rada",seeking:"trazim-posao",tips:"savjeti",about:"o-nama",contact:"kontakt",pricing:"cjenik",info:"informacije",ads:"reklamni-materijali",legal:"pravne-informacije",terms:"uslovi-koristenja",privacy:"privatnost",cookies:"kolacici",rules:"pravila",impressum:"impresum",login:"prijava",register:"registracija",post:"objavi-oglas",masterAds:"oglasi-majstora",shop:"webshop"},
+  me: {categories:"zanati",masters:"majstori",jobs:"burza-rada",seeking:"trazim-posao",tips:"savjeti",about:"o-nama",contact:"kontakt",pricing:"cenovnik",info:"informacije",ads:"reklamni-materijali",legal:"pravne-informacije",terms:"uslovi-koriscenja",privacy:"privatnost",cookies:"kolacici",rules:"pravila",impressum:"impresum",login:"prijava",register:"registracija",post:"objavi-oglas",masterAds:"oglasi-majstora",shop:"webshop"},
+  mk: {categories:"zanati",masters:"majstori",jobs:"oglasi-za-rabota",seeking:"baram-rabota",tips:"soveti",about:"za-nas",contact:"kontakt",pricing:"cenovnik",info:"informacii",ads:"reklamni-materijali",legal:"pravni-informacii",terms:"uslovi-za-koristenje",privacy:"privatnost",cookies:"kolacinja",rules:"pravila",impressum:"impresum",login:"prijava",register:"registracija",post:"objavi-oglas",masterAds:"oglasi-za-majstori",shop:"veb-prodavnica"},
+};
+const countryExtraNavigation: Record<Locale, Array<{section:"masterAds"|"shop";label:string}>> = {
+  si:[{section:"masterAds",label:"Oglasi za mojstre"},{section:"shop",label:"Spletna trgovina"}],
+  hr:[{section:"masterAds",label:"Oglasi za majstore"},{section:"shop",label:"Internetska trgovina"}],
+  ba:[{section:"masterAds",label:"Oglasi za majstore"},{section:"shop",label:"Internet trgovina"}],
+  me:[{section:"masterAds",label:"Oglasi za majstore"},{section:"shop",label:"Internet prodavnica"}],
+  mk:[{section:"masterAds",label:"Огласи за мајстори"},{section:"shop",label:"Веб-продавница"}],
+  "rs-lat":[{section:"masterAds",label:"Oglasi za majstore"},{section:"shop",label:"Veb-prodavnica"}],
+  "rs-cyr":[{section:"masterAds",label:"Огласи за мајсторе"},{section:"shop",label:"Веб-продавница"}],
 };
 function resolveSection(code:CountryCode, section:string):SectionKey | null {
   const aliases:Record<string,SectionKey> = {
@@ -195,7 +204,7 @@ export function CountryPage({ params }: { params?: { country?:string; section?:s
   const countryParams = useMemo(() => countrySearchParams(browserSearch,hashLocation),[browserSearch,hashLocation]);
   const permalink = useMemo(() => parseCountryQuery(browserSearch,hashLocation),[browserSearch,hashLocation]);
   const [menuOpen,setMenuOpen] = useState(false);
-  const [query,setQuery] = useState("");
+  const [query,setQuery] = useState(()=>parseCountryQuery(browserSearch,hashLocation).q ?? "");
   const [storedLatin,setStoredLatin] = useState(readSerbianScriptChoice);
   const path = location.split("?")[0].replace(/\/$/,"");
   const pieces = path.split("/").filter(Boolean);
@@ -208,6 +217,13 @@ export function CountryPage({ params }: { params?: { country?:string; section?:s
   const slug = params?.slug || pieces[2] || "";
   const subslug = params?.subslug || pieces[3] || "";
   const locale = getLocale(code,latin);
+  const documentLang = locale==="si"?"sl":locale==="mk"?"mk":locale==="rs-lat"?"sr-Latn":locale==="rs-cyr"?"sr-Cyrl":locale==="hr"?"hr":locale==="me"?"sr-Latn-ME":"bs";
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    const previousLang = document.documentElement.lang;
+    document.documentElement.lang = documentLang;
+    return () => { document.documentElement.lang = previousLang; };
+  }, [documentLang]);
   const routeSection = resolveSection(code, section);
   const text = copy[locale];
   const policyLocale = countryInfoLocale(locale);
@@ -227,11 +243,23 @@ export function CountryPage({ params }: { params?: { country?:string; section?:s
   const countryFeed = useCountryPublicFeed(code,feedType,listingId,isPortalList && !invalidListingRoute && Boolean(countries[key]));
   const feedQuery = permalink.q;
   const feedRegion = permalink.region;
+  const countryMastersPath = `${base}/${sectionPaths[code].masters}`;
+  const homeMastersHref = updateCountryQuery(countryMastersPath,"","",{
+    region:feedRegion || null,
+    script:code==="rs"?preferredScript:null,
+  });
+  const selectHomeRegion = (region:string) => setLocation(updateCountryQuery(countryMastersPath,browserSearch,hashLocation,{
+    q:null,
+    id:null,
+    region,
+    script:code==="rs"?preferredScript:null,
+  }));
   const updatePermalink = (updates:CountryQueryUpdate) => {
+    const clearingFilters = updates.q === null || updates.region === null;
     setLocation(updateCountryQuery(path,browserSearch,hashLocation,{
       ...updates,
       ...(preferredScript?{script:preferredScript}:{}),
-    }),{replace:true});
+    }),{replace:!clearingFilters});
   };
   const navPaths = [
     base,
@@ -263,9 +291,19 @@ export function CountryPage({ params }: { params?: { country?:string; section?:s
       }
     }
   }, [code,location,browserSearch,hashLocation,permalink.script]);
+  useEffect(() => {
+    if (routeSection==="categories") setQuery(permalink.q ?? "");
+  }, [routeSection,permalink.q]);
+  const updateCategorySearch = (value:string) => {
+    setQuery(value);
+    setLocation(updateCountryQuery(path,browserSearch,hashLocation,{
+      q:value || null,
+      ...(preferredScript?{script:preferredScript}:{}),
+    }),{replace:value.length > 0});
+  };
   if (!countries[key]) return <NotFound />;
   const isCategories = routeSection==="categories";
-  const isUnavailable = ["login","register","post"].includes(routeSection || "");
+  const isUnavailable = ["login","register","post","masterAds","shop"].includes(routeSection || "");
   const isInfo = ["tips","contact","about","pricing","info","ads","legal","terms","privacy","cookies","rules","impressum"].includes(routeSection || "");
   const listingDetail = listingId ? countryFeed.data?.items.find(item=>item.id===listingId) : undefined;
   const visibleListings = countryFeed.data?.items.filter(item=>{
@@ -279,7 +317,7 @@ export function CountryPage({ params }: { params?: { country?:string; section?:s
     ].some(value=>typeof value==="string"&&normalizeCountryFilter(value).includes(search));
     return regionMatches&&searchMatches;
   }) ?? [];
-  const unavailableTitle = routeSection==="masters" ? text.nav[2] : routeSection==="jobs" ? text.nav[3] : routeSection==="seeking" ? text.nav[4] : routeSection==="post" ? (locale==="si"?"Oddaj oglas":locale==="mk"?"Објави оглас":locale==="rs-cyr"?"Објави оглас":"Objavi oglas") : routeSection==="login" ? (locale==="si"?"Prijava":locale==="mk"?"Најава":locale==="rs-cyr"?"Пријава":"Prijava") : routeSection==="register" ? (locale==="si"?"Registracija":locale==="mk"?"Регистрација":locale==="rs-cyr"?"Регистрација":"Registracija") : text.notice;
+  const unavailableTitle = routeSection==="masters" ? text.nav[2] : routeSection==="jobs" ? text.nav[3] : routeSection==="seeking" ? text.nav[4] : routeSection==="masterAds" || routeSection==="shop" ? countryExtraNavigation[locale].find(item=>item.section===routeSection)?.label ?? text.notice : routeSection==="post" ? (locale==="si"?"Oddaj oglas":locale==="mk"?"Објави оглас":locale==="rs-cyr"?"Објави оглас":"Objavi oglas") : routeSection==="login" ? (locale==="si"?"Prijava":locale==="mk"?"Најава":locale==="rs-cyr"?"Пријава":"Prijava") : routeSection==="register" ? (locale==="si"?"Registracija":locale==="mk"?"Регистрација":locale==="rs-cyr"?"Регистрација":"Registracija") : text.notice;
   const infoTitle = policyPage?.title || (
     routeSection==="tips" ? text.nav[5] :
       routeSection==="about" ? text.nav[6] :
@@ -322,7 +360,8 @@ export function CountryPage({ params }: { params?: { country?:string; section?:s
     const targetCode=countryCodeBySlug[countrySlug]??"hr";
     return withLocaleScript(`/${countrySlug}`,getLocale(targetCode,targetCode==="rs"?storedLatin:true));
   };
-  return <div className="country-page" lang={locale==="si"?"sl":locale==="mk"?"mk":locale==="rs-lat"?"sr-Latn":locale==="rs-cyr"?"sr-Cyrl":locale==="hr"?"hr":"bs"}>
+  const ContentContainer = section ? "main" : "div";
+  return <div className="country-page" lang={documentLang}>
     <header className="country-header">
       <div className="country-topbar">
         <CountryMark title={text.country}/>
@@ -336,23 +375,37 @@ export function CountryPage({ params }: { params?: { country?:string; section?:s
       </div>
       <nav className={`country-nav ${menuOpen?"is-open":""}`} aria-label={pageUiLabels[locale].mainNav}>
         {text.nav.map((item,index)=><Link key={item} href={withLocaleScript(navPaths[index],locale)} onClick={()=>setMenuOpen(false)} aria-current={path===navPaths[index]?"page":undefined}>{item}</Link>)}
+        {countryExtraNavigation[locale].map(item=>{
+          const href=`${base}/${sectionPaths[code][item.section]}`;
+          return <Link key={item.section} href={withLocaleScript(href,locale)} onClick={()=>setMenuOpen(false)} aria-current={path===href?"page":undefined}>{item.label}</Link>;
+        })}
       </nav>
     </header>
-    <main>
-      {(!section || section==="") && <><section className="country-hero">
-        <div className="hero-copy"><p className="eyebrow"><span className="eyebrow-rule"/> {text.country} · mojmajstor.eu</p><h1>{text.homeLead}</h1><p>{text.homeSub}</p><div className="hero-actions"><Link href={withLocaleScript(`${base}/${categorySection(locale)}`,locale)} className="button-primary">{text.explore}<ArrowRight size={17}/></Link><Link href={withLocaleScript(`${base}/${sectionPaths[code].masters}`,locale)} className="button-quiet">{text.nav[2]}</Link></div><div className="prelaunch-note"><span className="status-dot"/> <strong>{text.notice}</strong><span>{text.inactive}</span></div></div>
-         <div className="country-hero-image"><img src={countryHeroImage} alt="" onError={(event) => {
-           const image = event.currentTarget;
-           if (!image.dataset.fallbackApplied) {
-             image.dataset.fallbackApplied = "true";
-             image.src = countryHeroFallback;
-           }
-         }}/><div className="image-caption"><Wrench size={17}/><span>{text.browse}</span></div></div>
-        </section><section className="country-catalogue"><div className="section-heading"><div><p className="eyebrow">{text.family}</p><h2>{text.browse}</h2></div><Link href={withLocaleScript(`${base}/${categorySection(locale)}`,locale)} className="text-link">{text.explore}<ArrowRight size={16}/></Link></div><CategoryGroups locale={locale} base={base} limit={9}/></section><CountryNotice text={text}/></>}
-       {isCategories && !slug && <section className="country-content"><div className="content-heading"><p className="eyebrow">{text.country} · {text.family}</p><h1>{text.browse}</h1><p>{text.categoryIntro}</p></div><label className="category-search"><Search size={18}/><input value={query} onChange={event=>setQuery(event.target.value)} placeholder={text.search} aria-label={text.search}/>{query&&<button onClick={()=>setQuery("")} aria-label={pageUiLabels[locale].clearSearch}><X size={15}/></button>}</label>{query&&<p className="search-count">{filtered.length} {locale==="si"?"rezultatov":locale==="mk"?"резултати":"rezultata"}</p>}<CategoryGroups locale={locale} base={base} data={filtered}/></section>}
+    <ContentContainer>
+      {(!section || section==="") && <CountryHomeAdapter
+        code={code}
+        locale={locale as CountryHomeLocale}
+        countryName={text.country}
+        groups={text.groups}
+        selectedRegion={feedRegion || null}
+        onRegionSelect={selectHomeRegion}
+        paths={{
+          categories:withLocaleScript(`${base}/${sectionPaths[code].categories}`,locale),
+          masters:homeMastersHref,
+          jobs:withLocaleScript(`${base}/${sectionPaths[code].jobs}`,locale),
+          seeking:withLocaleScript(`${base}/${sectionPaths[code].seeking}`,locale),
+          about:withLocaleScript(`${base}/${sectionPaths[code].about}`,locale),
+          contact:withLocaleScript(`${base}/${sectionPaths[code].contact}`,locale),
+          pricing:withLocaleScript(`${base}/${sectionPaths[code].pricing}`,locale),
+          info:withLocaleScript(`${base}/${sectionPaths[code].info}`,locale),
+          masterAds:withLocaleScript(`${base}/${sectionPaths[code].masterAds}`,locale),
+          shop:withLocaleScript(`${base}/${sectionPaths[code].shop}`,locale),
+        }}
+      />}
+       {isCategories && !slug && <section className="country-content"><div className="content-heading"><p className="eyebrow">{text.country} · {text.family}</p><h1>{text.browse}</h1><p>{text.categoryIntro}</p></div><label className="category-search"><Search size={18}/><input value={query} onChange={event=>updateCategorySearch(event.target.value)} placeholder={text.search} aria-label={text.search}/>{query&&<button onClick={()=>updateCategorySearch("")} aria-label={pageUiLabels[locale].clearSearch}><X size={15}/></button>}</label>{query&&<p className="search-count">{filtered.length} {locale==="si"?"rezultatov":locale==="mk"?"резултати":"rezultata"}</p>}<CategoryGroups locale={locale} base={base} data={filtered}/></section>}
         {isCategories && slug && chosenCategory && <section className="country-content detail-content"><Link href={withLocaleScript(`${base}/${categorySection(locale)}`,locale)} className="back-link">← {text.explore}</Link><div className="category-detail-hero"><CategoryArtwork src={chosenCategory.image} hero/><div><p className="eyebrow">{text.groups[chosenCategory.group==="haz"?0:chosenCategory.group==="auto"?1:2]}{chosenSubcategory&&` / ${chosenCategory.names[locale]}`}</p><h1>{detailTitle}</h1><p>{detailCopy?.shortDescription || text.categoryIntro}</p></div></div>{detailCopy?.description&&<div className="category-editorial-copy">{detailCopy.description.split(/\n{2,}/).map((paragraph,index)=><p key={index}>{paragraph}</p>)}</div>}{!chosenSubcategory&&chosenCategory.children.length>0&&<div className="subcategories"><h2>{locale==="si"?"Področja storitev":locale==="mk"?"Подрачја на услуги":locale==="rs-cyr"?"Области услуга":"Područja usluga"}</h2>{chosenCategory.children.map(child=><Link key={child.id} href={withLocaleScript(childHref(base,chosenCategory,child,locale),locale)} className="subcategory-row">{child.names[locale]}<span>{text.inactive}</span></Link>)}</div>}<CountryNotice text={text}/></section>}
        {isCategories && slug && !chosenCategory && <section className="country-content"><h1>{text.browse}</h1><p>{text.categoryIntro}</p><Link href={withLocaleScript(`${base}/${categorySection(locale)}`,locale)} className="button-primary">{text.explore}</Link></section>}
-       {isUnavailable && <section className="status-page"><div className="status-symbol"><Wrench size={28}/></div><p className="eyebrow">{text.country} · {text.family}</p><h1>{unavailableTitle}</h1><div className="status-panel"><span className="status-pill">{text.inactive}</span><h2>{text.notice}</h2><p>{text.noticeDetail}</p><Link href={withLocaleScript(`${base}/${categorySection(locale)}`,locale)} className="button-primary">{text.explore}<ArrowRight size={16}/></Link></div></section>}
+       {isUnavailable && <section className="status-page"><div className="status-symbol"><Wrench size={28}/></div><p className="eyebrow">{text.country} · {text.family}</p><h1>{unavailableTitle}</h1><div className="status-panel"><span className="status-pill">{text.inactive}</span><h2>{routeSection==="shop"?(locale==="si"?"Ponudba še ni odprta":locale==="mk"?"Понудата сè уште не е отворена":locale==="rs-cyr"?"Понуда још није отворена":"Ponuda još nije otvorena"):routeSection==="masterAds"?(locale==="si"?"Javni oglasi še niso objavljeni":locale==="mk"?"Јавните огласи сè уште не се објавени":locale==="rs-cyr"?"Јавни огласи још нису објављени":"Javni oglasi još nisu objavljeni"):text.notice}</h2><p>{routeSection==="shop"?(locale==="si"?"Na voljo še ni izdelkov za nakup. To je informativni predogled brez aktivne prodaje.":locale==="mk"?"Моментално нема производи за купување. Ова е информативен преглед без активна продажба.":locale==="rs-cyr"?"Тренутно нема производа за куповину. Ово је информативни преглед без активне продаје.":"Trenutno nema proizvoda za kupovinu. Ovo je informativni pregled bez aktivne prodaje."):routeSection==="masterAds"?(locale==="si"?"V tem predogledu ni lokalno objavljenih oglasov za mojstre.":"U ovom pregledu nema lokalno objavljenih oglasa za majstore."):text.noticeDetail}</p><Link href={withLocaleScript(`${base}/${categorySection(locale)}`,locale)} className="button-primary">{text.explore}<ArrowRight size={16}/></Link></div></section>}
        {isInfo && policyPage && policyKey && <CountryEditorialPage page={policyPage} country={countryInfo} pageKey={policyKey} emailNote={routeSection==="contact"?contactEmailNote[locale]:undefined}/>}
         {isPortalList && <CountryListingsPage
           title={routeSection==="masters"?text.nav[2]:routeSection==="seeking"?text.nav[4]:text.nav[3]}
@@ -379,7 +432,7 @@ export function CountryPage({ params }: { params?: { country?:string; section?:s
           action={text.explore}
            categoriesHref={withLocaleScript(`${base}/${categorySection(locale)}`,locale)}
         />}
-    </main>
+    </ContentContainer>
     <footer className="country-footer"><div className="footer-main"><CountryMark title={text.country}/><p>{text.footer}</p><nav className="footer-country-nav" aria-label={pageUiLabels[locale].countryNav}>{countrySwitch.map(([slug,name])=><Link key={slug} href={countryHref(slug)}>{name}</Link>)}</nav><nav className="footer-info-nav" aria-label={pageUiLabels[locale].infoNav}>
       <Link href={withLocaleScript(`${base}/${sectionPaths[code].info}`,locale)}>{countryInfo.labels.pages.information}</Link>
       <Link href={withLocaleScript(`${base}/${sectionPaths[code].about}`,locale)}>{countryInfo.labels.pages.about}</Link>
