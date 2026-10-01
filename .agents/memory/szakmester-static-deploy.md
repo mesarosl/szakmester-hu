@@ -20,3 +20,9 @@ The managed development workflow supplies runtime configuration that a standalon
 **Why:** A standalone Vite build first failed for missing `PORT`, then for missing `BASE_PATH`, even though the managed preview was healthy.
 
 **How to apply:** For local bundle checks, set the build's required environment explicitly rather than treating those configuration errors as source failures. This does not make a normal build suitable for Loopia; the static build and live-baseline rules above still apply.
+
+Verify the actual deploy output and every known static entry point, not only the root page or the application bundle.
+
+**Why:** A menu journey can use an already-loaded new app while a fresh deep-link request still serves a separate entry page with old assets and obsolete status metadata. Post-build processing can also replace public server-routing files copied by Vite.
+
+**How to apply:** Check generated routing bytes and asset references before preparing a release. Include existing deep entry pages in guarded updates, preserve unrelated content, and verify direct requests and reloads in a fresh document.

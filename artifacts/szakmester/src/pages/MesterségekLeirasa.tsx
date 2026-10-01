@@ -103,7 +103,6 @@ export function MesterségekLeirasa() {
         </div>
       </div>
 
-      <div className="max-w-6xl mx-auto px-4 pt-9"><ContextualRoutes /></div>
       <div className="max-w-6xl mx-auto px-4 py-10">
         {categoriesLoading ? (
           <div className="flex items-center justify-center py-24">
@@ -164,6 +163,7 @@ export function MesterségekLeirasa() {
           </div>
         )}
       </div>
+      <div className="max-w-6xl mx-auto px-4 pt-9"><ContextualRoutes /></div>
     </div>
   );
 }

@@ -19,6 +19,18 @@ const remoteRoot = "/werkbijons.eu/public_html";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const dist = path.join(root, "artifacts/werkbijons/dist/public");
 const sha = (content) => createHash("sha256").update(content).digest("hex");
+const normalizeEntryAssets = (html, nextHtml) => {
+  const js = nextHtml.match(/src="(\/assets\/index-[^"/]+\.js)"/)?.[1];
+  const css = nextHtml.match(/href="(\/assets\/index-[^"/]+\.css)"/)?.[1];
+  if (!js || !css) throw new Error("Missing versioned JS/CSS references in release entry.");
+  if (!/src="\/assets\/index-[^"/]+\.js"/.test(html) ||
+      !/href="\/assets\/index-[^"/]+\.css"/.test(html)) {
+    throw new Error("Unrecognized existing entry asset references.");
+  }
+  return html
+    .replace(/src="\/assets\/index-[^"/]+\.js"/, `src="${js}"`)
+    .replace(/href="\/assets\/index-[^"/]+\.css"/, `href="${css}"`);
+};
 
 if (!["inspect", "publish"].includes(action)) throw new Error("Use inspect or publish.");
 if (action === "publish" && !/^[a-f0-9]{64}$/.test(expectedLiveHash || "")) {
@@ -66,12 +78,13 @@ try {
     if (!nextIndex.includes('src="/assets/index-') || !nextIndex.includes('href="/assets/index-')) {
       throw new Error("Release HTML does not use root-relative versioned assets.");
     }
+    if (normalizeEntryAssets(liveText, nextIndex.toString("utf8")) !== nextIndex.toString("utf8")) {
+      throw new Error("Live root entry contains changes beyond asset references; reconcile before publishing.");
+    }
     const files = (await releaseFiles(dist)).filter((name) =>
-      (name.startsWith("assets/") || name.startsWith("images/") ||
-        name === "favicon.svg" || /^[a-z-]+\/index\.html$/.test(name)) &&
-      name !== "images/hero-tradesperson.webp"
+      name.startsWith("assets/") || /^[a-z-]+(?:\/[a-z-]+)*\/index\.html$/.test(name)
     ).sort((a, b) => {
-      const priority = (name) => name === "favicon.svg" ? 2 : name.endsWith("/index.html") ? 1 : 0;
+      const priority = (name) => name.endsWith("/index.html") ? 1 : 0;
       return priority(a) - priority(b);
     });
     const expectedRoutes = new Set(routes.map((route) => `${route}/index.html`));
@@ -90,9 +103,22 @@ try {
       }
       const dir = path.posix.dirname(remote);
       const basename = path.posix.basename(remote);
-      const topLevelExists = dir === "." || current.some((entry) => entry.name === dir);
-      if (topLevelExists && dir !== ".") await client.cd(path.posix.join(remoteRoot, dir));
-      const entries = topLevelExists ? (dir === "." ? current : await client.list()) : [];
+       // Inspect each existing parent, including nested registration-role routes.
+       // Never treat an existing nested directory as absent and skip its guards.
+       await client.cd(remoteRoot);
+       let entries = current;
+       if (dir !== ".") {
+         for (const segment of dir.split("/")) {
+           const entry = entries.find((candidate) => candidate.name === segment);
+           if (!entry) {
+             entries = [];
+             break;
+           }
+           if (!entry.isDirectory) throw new Error(`Route parent is not a directory: ${dir}`);
+           await client.cd(segment);
+           entries = await client.list();
+         }
+       }
       const isRouteIndex = remote.endsWith("/index.html");
       if (isRouteIndex && entries.some((entry) => entry.name === "index.php" || entry.name === ".htaccess")) {
         throw new Error(`Protected entry point in route directory: ${dir}`);
@@ -106,7 +132,12 @@ try {
         const oldHash = sha(await readFile(backup));
         unchanged = oldHash === sha(await readFile(local));
         if (!unchanged) {
-          if (remote !== "favicon.svg" && !(isRouteIndex && oldHash === liveHash)) {
+          if (isRouteIndex) {
+            const existingHtml = (await readFile(backup)).toString("utf8");
+            if (normalizeEntryAssets(existingHtml, nextIndex.toString("utf8")) !== nextIndex.toString("utf8")) {
+              throw new Error(`Route entry has other live changes: ${remote}`);
+            }
+          } else if (remote !== "favicon.svg") {
             throw new Error(`Different remote file already exists: ${remote}`);
           }
         }

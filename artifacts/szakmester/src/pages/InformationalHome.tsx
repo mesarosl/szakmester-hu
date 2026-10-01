@@ -147,7 +147,6 @@ export function InformationalHome() {
         </section>
 
         <div className="editorial-pricing"><PricingTable paused /></div>
-        <div className="editorial-insurance"><InsuranceSection /></div>
 
         <section className="editorial-categories" aria-labelledby="categories-heading">
           <div className="editorial-shell">
@@ -200,6 +199,7 @@ export function InformationalHome() {
             ].map(({ icon: Icon, text }) => <span key={text}><Icon size={17} aria-hidden="true" />{text}</span>)}
           </div>
         </div>
+        <div className="editorial-insurance"><InsuranceSection /></div>
       </div>
     </div>
   );

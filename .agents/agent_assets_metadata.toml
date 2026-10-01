@@ -1657,3 +1657,17 @@ mtime_ms = 1790828784318
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/10e092c2-cf5d-47c7-ab9b-3dce6d482da2/00fad64c-811b-445c-a291-0d3436deddd7"
 storage_version_token = "1790828826140763"
 content_type = "text/html"
+
+[[outputs]]
+id = "eSz-69Kr5D9AUbGYh1sHw"
+uri = "file://reports/orszagos-oldalak-egyezosegi-ellenorzese.html"
+type = "html"
+title = "Országos oldalak – tételes ellenőrzési jegyzék"
+description = "Elvégzett ellenőrzések, megmaradt működési és szerkezeti eltérések, valamint a részletes kategória-változáslista."
+logical_id = "1135e406-8aff-480f-a558-3b9231fb13e4"
+content_hash = "sha256:eb317f14c92c76363b9c076c9b9a3369efa825af1dac0a161ef06c1fd251a1f1"
+size = 16643
+mtime_ms = 1790864700348
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/1135e406-8aff-480f-a558-3b9231fb13e4/92a97aa1-1af5-4551-8e73-5b0297030628"
+storage_version_token = "1790864702493748"
+content_type = "text/html"

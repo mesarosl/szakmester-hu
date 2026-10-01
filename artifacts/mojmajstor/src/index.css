@@ -266,6 +266,13 @@
 .country-brand .brand-domain { color:#fff; margin-left:2px; font:900 12px/36px "Barlow Condensed",sans-serif; }
 .country-slogan { flex:1; text-align:center; color:#f0c270; font: italic 19px "Fraunces", Georgia, serif; margin:0; }
 .country-actions { display:flex; align-items:center; gap:13px; }
+.country-register { position:relative; z-index:40; }
+.country-register__trigger { min-height:36px; display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:0 12px; border:1px solid #e98139; border-radius:4px; background:#e98139; color:#fff; font:700 12px "DM Sans",sans-serif; cursor:pointer; transition:background .16s,border-color .16s; }
+.country-register__trigger:hover { background:#d86b27; border-color:#d86b27; }
+.country-register__menu { position:absolute; z-index:50; top:calc(100% + 9px); right:0; width:min(278px,calc(100vw - 34px)); padding:11px; border:1px solid #d9d5ca; background:#fffefa; color:var(--cp-ink); box-shadow:0 14px 34px #102b4340; }
+.country-register__menu p { margin:0 0 8px; padding:4px 5px 10px; border-bottom:1px solid var(--cp-line); color:#66737a; font-size:11px; line-height:1.5; }
+.country-register__menu a { display:block; padding:10px 7px; color:var(--cp-navy); font-size:12px; font-weight:700; }
+.country-register__menu a:hover { color:#a55220; background:#f3efe6; }
 .country-switch { height:36px; display:flex; align-items:center; gap:5px; color:#eee; border:1px solid #ffffff42; border-radius:4px; padding:0 8px; }
 .country-switch select { border:0; color:inherit; background:transparent; max-width:120px; outline:none; font:600 12px "DM Sans",sans-serif; }
 .country-switch option { color:#18324b; }
@@ -307,11 +314,13 @@
 .category-group h3 { margin:0; background:#183b5b; color:#fff; display:flex; gap:11px; align-items:center; padding:13px 15px; font-size:14px; }
 .category-group h3 span { color:#f5b76f; font:600 12px "DM Sans",sans-serif; }
 .category-list { padding:4px 14px 8px; }
-.category-item { min-height:49px; border-bottom:1px solid #ece9e1; display:flex; align-items:center; gap:10px; font-size:12px; line-height:1.35; font-weight:600; }
+.category-item { min-height:49px; border-bottom:1px solid #ece9e1; display:flex; align-items:center; gap:10px; padding:7px 0; font-size:12px; line-height:1.35; font-weight:600; }
 .category-item:last-child { border:0; }
 .category-item>img,.category-icon { width:31px; height:31px; object-fit:cover; flex:none; }
 .category-icon { background:#e9e5d9; display:grid; place-items:center; color:#9a541f; }
 .category-item>span:nth-child(2) { flex:1; }
+.category-item-copy { display:flex; flex-direction:column; gap:3px; }
+.category-item-description { color:#64748b; font-size:11px; font-weight:400; line-height:1.45; }
 .category-item>svg { color:#b1a99b; flex:none; transition:transform .16s,color .16s; }
 .category-item:hover { color:#b0541b; }
 .category-item:hover>svg { color:var(--cp-orange); transform:translateX(3px); }
@@ -333,10 +342,11 @@
 .detail-content { max-width:1050px; }
 .back-link { color:#96501f!important; display:inline-block; font-size:13px; font-weight:700; margin-bottom:26px; }
 .category-detail-hero { display:flex; align-items:center; gap:28px; padding:28px; background:#efede5; }
+.category-detail-hero>div { min-width:0; }
 .category-detail-hero>img { width:180px; height:155px; flex:none; object-fit:cover; object-position:center; background:#e7e2d6; }
 .category-detail-image-fallback { width:180px; height:155px; flex:none; display:grid; place-items:center; background:#e7e2d6; color:#946135; }
-.category-detail-hero h1 { font:600 clamp(31px,4vw,44px)/1.12 "Fraunces",Georgia,serif; color:var(--cp-navy); margin:0 0 10px; }
-.category-detail-hero p:last-child { color:var(--cp-muted); line-height:1.65; margin:0; max-width:650px; }
+.category-detail-hero h1 { min-width:0; overflow-wrap:anywhere; font:600 clamp(31px,4vw,44px)/1.12 "Fraunces",Georgia,serif; color:var(--cp-navy); margin:0 0 10px; }
+.category-detail-hero p:last-child { min-width:0; overflow-wrap:anywhere; color:var(--cp-muted); line-height:1.65; margin:0; max-width:650px; }
 .category-editorial-copy { max-width:790px; padding:26px 0 8px; color:#495c63; font-size:15px; line-height:1.8; }
 .category-editorial-copy p { margin:0 0 17px; }
 .country-editorial { max-width:940px; }
@@ -355,8 +365,10 @@
 .editorial-contact strong { color:var(--cp-navy); font-size:13px; }
 .editorial-contact a { width:fit-content; margin-top:4px; color:#9a541f; font-size:15px; font-weight:700; text-decoration:underline!important; text-underline-offset:3px; }
 .editorial-contact p { margin:7px 0 0; max-width:620px; color:var(--cp-muted); font-size:12px; line-height:1.6; }
-.subcategory-row { display:flex; justify-content:space-between; align-items:center; padding:15px 2px; border-bottom:1px solid var(--cp-line); font-size:14px; font-weight:700; }
-.subcategory-row span { background:#ece9e1; padding:5px 8px; font-size:10px; color:#606a6d; text-transform:uppercase; letter-spacing:.04em; }
+.subcategory-row { display:flex; justify-content:space-between; align-items:center; gap:14px; padding:15px 2px; border-bottom:1px solid var(--cp-line); font-size:14px; font-weight:700; }
+.subcategory-copy { display:flex; flex-direction:column; gap:4px; }
+.subcategory-description { color:var(--cp-muted); font-size:12px; font-weight:400; line-height:1.5; }
+.subcategory-inactive { flex:none; background:#ece9e1; padding:5px 8px; font-size:10px; color:#606a6d; text-transform:uppercase; letter-spacing:.04em; }
 .subcategories { margin-top:38px; }
 .subcategories h2 { font:600 25px "Fraunces",Georgia,serif; color:var(--cp-navy); }
 .status-page { min-height:66vh; max-width:890px; padding:68px 28px 90px; margin:0 auto; text-align:center; }
@@ -379,6 +391,22 @@
 .market-search { flex:1; max-width:620px; margin:0; }
 .market-region-filter { flex:0 0 240px; max-width:280px; margin:0; }
 .market-region-filter select { flex:1; width:100%; border:0; outline:0; background:transparent; color:var(--cp-ink); font:13px "DM Sans",sans-serif; }
+.country-filter-fieldset { display:flex; min-width:0; flex-direction:column; gap:15px; margin:0 0 18px; padding:0; border:0; }
+.country-filter-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; align-items:end; }
+.country-filter-field { display:flex; min-width:0; min-height:71px; flex-direction:column; gap:7px; padding:11px 12px 9px; border:1px solid #d9d5ca; background:#fffefa; color:#56666b; }
+.country-filter-field>span { overflow:hidden; color:#788186; font-size:10px; font-weight:800; text-overflow:ellipsis; white-space:nowrap; }
+.country-filter-field input,.country-filter-field select { width:100%; min-width:0; min-height:24px; padding:0; border:0; outline:0; background:transparent; color:var(--cp-ink); font:13px "DM Sans",sans-serif; }
+.country-filter-field select { cursor:pointer; }
+.country-filter-field select option,.country-filter-field select optgroup { color:#18324b; }
+.country-filter-field select:disabled { color:#879196; cursor:not-allowed; }
+.country-filter-checks { min-width:0; min-height:71px; margin:0; padding:7px 12px 9px; border:1px solid #d9d5ca; background:#fffefa; }
+.country-filter-checks legend { padding:0 3px; color:#788186; font-size:10px; font-weight:800; }
+.country-filter-checks>div { display:flex; min-height:40px; flex-wrap:wrap; align-items:center; gap:8px 14px; }
+.country-filter-checks label { display:flex; align-items:center; gap:5px; color:#4e5e64; font-size:11px; }
+.country-filter-checks input { accent-color:#bd6327; }
+.country-filter-summary { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px 11px; border:1px solid #e3dbc9; background:#f4f0e6; color:#68747a; font-size:11px; }
+.country-filter-summary button { border:0; padding:0; background:transparent; color:#96501f; font:700 11px "DM Sans",sans-serif; cursor:pointer; text-decoration:underline; text-underline-offset:3px; }
+.country-filter-address-note { margin:-6px 0 0; color:#748086; font-size:10px; line-height:1.45; }
 .market-result-count { margin:0 0 15px; color:#69767b; font-size:12px; font-weight:700; }
 .market-listings { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
 .market-listing-card { min-width:0; display:grid; grid-template-columns:132px minmax(0,1fr) 18px; gap:15px; align-items:start; padding:14px; border:1px solid var(--cp-line); background:#fffefa; transition:transform .18s,border-color .18s,background .18s; }
@@ -433,6 +461,22 @@
 .status-panel h2 { font:600 25px "Fraunces",Georgia,serif; color:var(--cp-navy); margin:14px 0 8px; }
 .status-panel p { max-width:470px; margin:0 auto 22px; color:var(--cp-muted); font-size:14px; line-height:1.65; }
 .country-footer { color:#e9ecea; background:#102b43; }
+.country-footer__content { width:min(100% - 56px,1164px); margin:0 auto; padding:51px 0 43px; display:grid; grid-template-columns:minmax(195px,1.2fr) minmax(170px,.95fr) minmax(170px,.95fr) minmax(165px,.85fr); gap:32px; }
+.country-footer__brand { display:flex; flex-direction:column; align-items:flex-start; gap:13px; }
+.country-footer__brand>.country-brand { align-items:baseline; }
+.country-footer__brand>p { max-width:255px; margin:0; color:#bdc9cd; font-size:12px; line-height:1.7; }
+.country-footer__badge { padding:5px 9px; border:1px solid #ffffff2b; color:#f1bd80; font-size:10px; font-weight:700; letter-spacing:.04em; }
+.country-footer__column { display:flex; min-width:0; flex-direction:column; align-items:flex-start; gap:11px; }
+.country-footer__column h2 { margin:0 0 6px; color:#fff; font:600 17px/1.25 "Fraunces",Georgia,serif; }
+.country-footer__column>a { display:flex; min-height:16px; align-items:center; gap:6px; color:#c7d2d5; font-size:11px; line-height:1.5; text-decoration:none; }
+.country-footer__column>a:hover { color:#ffc276; }
+.country-footer__markets>p { display:flex; align-items:center; gap:7px; margin:0; color:#bdc9cd; font-size:11px; line-height:1.5; }
+.country-footer__markets nav { display:grid; width:100%; grid-template-columns:1fr; gap:10px; padding:3px 0; }
+.country-footer__markets nav a { color:#c7d2d5; font-size:11px; line-height:1.4; }
+.country-footer__markets nav a:hover { color:#ffc276; }
+.country-footer__contact { margin-top:5px; color:#f1bd80!important; }
+.country-footer__status { font-size:10px!important; }
+.country-footer__bottom { width:min(100% - 56px,1164px); margin:0 auto; border-top:1px solid #ffffff1d; padding:12px 0 16px; display:flex; justify-content:space-between; gap:14px; color:#9baab0; font-size:10px; }
 .footer-main { max-width:1164px; padding:32px 28px 27px; margin:0 auto; display:grid; grid-template-columns:auto minmax(145px,.75fr) minmax(180px,1fr) minmax(300px,1.7fr); align-items:center; gap:24px; }
 .footer-main p { margin:0; font-size:11px; color:#c2cbcf; }
 .footer-main nav { display:flex; flex-wrap:wrap; gap:9px 13px; }
@@ -453,7 +497,9 @@
  .country-hero-image { height:320px; }
  .country-catalogue { padding:42px 22px 52px; }
  .category-groups { grid-template-columns:repeat(2,minmax(0,1fr)); }
- .footer-main { grid-template-columns:1fr auto; }
+  .country-footer__content { grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px 40px; }
+  .country-footer__brand { grid-column:1/-1; max-width:620px; }
+  .footer-main { grid-template-columns:1fr auto; }
  .footer-main p { grid-column:1; grid-row:2; }
  .footer-main nav { grid-column:1/-1; }
 }
@@ -463,8 +509,9 @@
 @media (max-width:600px) {
  .country-topbar { padding:10px 14px; gap:8px; }
   .country-topbar { flex-wrap:wrap; }
-  .country-actions { margin-left:0; }
+  .country-actions { width:100%; margin-left:0; flex-wrap:wrap; justify-content:flex-end; }
  .country-actions { gap:8px; }
+ .country-menu-toggle { order:-1; }
  .country-switch { max-width:115px; padding:0 5px; }
  .country-switch select { max-width:78px; font-size:10px; }
  .country-login { display:none; }
@@ -493,6 +540,8 @@
   .market-feed-status>span:last-child { margin-left:19px; }
   .market-filter-row { flex-direction:column; align-items:stretch; }
   .market-search,.market-region-filter { flex:initial; width:100%; max-width:none; }
+  .country-filter-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+  .country-filter-fieldset { gap:11px; }
   .market-listing-card { grid-template-columns:84px minmax(0,1fr) 16px; gap:11px; padding:10px; }
   .market-listing-art { width:84px; height:105px; }
   .market-card-copy h2 { font-size:17px; }
@@ -506,7 +555,11 @@
   .market-no-match { align-items:flex-start; flex-direction:column; }
  .status-page { min-height:64vh; padding:48px 16px 60px; }
  .status-panel { padding:23px 18px; }
- .footer-main { display:flex; flex-direction:column; align-items:flex-start; padding:27px 18px 22px; gap:15px; }
+  .country-footer__content { width:calc(100% - 34px); grid-template-columns:1fr; gap:27px; padding:34px 0; }
+  .country-footer__brand { grid-column:auto; }
+  .country-footer__column { gap:9px; }
+  .country-footer__bottom { width:calc(100% - 34px); flex-direction:column; padding:12px 0 16px; gap:7px; }
+  .footer-main { display:flex; flex-direction:column; align-items:flex-start; padding:27px 18px 22px; gap:15px; }
  .footer-main nav { gap:12px; }
  .footer-bottom { padding:12px 18px 16px; flex-wrap:wrap; justify-content:flex-start; }
 }

@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { CountryHome } from "@workspace/country-platform";
 import type { CountryHomeProps } from "@workspace/country-platform";
 import { CountryRegionMap } from "@/components/home/countryMaps";
+import { formatCountryRegion } from "@/lib/country-regions";
 import { useCountryPublicFeed, type MarketCountry } from "@/hooks/useCountryPublicFeed";
 import type { CountryHomeLocale } from "@/pages/CountryHomeCopy";
 import { homeCopy, homeFeedCopy, makeCountryHomeContent } from "@/pages/CountryHomeCopy";
@@ -59,50 +60,10 @@ const mapText: Record<CountryHomeLocale, { legend:string; hover:string; selected
   "rs-cyr":{legend:"Регион",hover:"Показивач миша",selected:"Изабрано",chooseRegion:"Изаберите регион",unavailable:(code)=>`Мапа за ${code.toUpperCase()} још није доступна — изаберите регион.`},
 };
 
-const regionNames: Record<string, Partial<Record<CountryHomeLocale,string>>> = {
-  "Grad Zagreb":{hr:"Grad Zagreb"},
-  "Zagrebačka":{hr:"Zagrebačka županija"},
-  "Krapinsko-zagorska":{hr:"Krapinsko-zagorska županija"},
-  "Varaždinska":{hr:"Varaždinska županija"},
-  "Koprivničko-križevačka":{hr:"Koprivničko-križevačka županija"},
-  "Međimurska":{hr:"Međimurska županija"},
-  "Bjelovarsko-bilogorska":{hr:"Bjelovarsko-bilogorska županija"},
-  "Virovitičko-podravska":{hr:"Virovitičko-podravska županija"},
-  "Požeško-slavonska":{hr:"Požeško-slavonska županija"},
-  "Brodsko-posavska":{hr:"Brodsko-posavska županija"},
-  "Osječko-baranjska":{hr:"Osječko-baranjska županija"},
-  "Vukovarsko-srijemska":{hr:"Vukovarsko-srijemska županija"},
-  "Sisačko-moslavačka":{hr:"Sisačko-moslavačka županija"},
-  "Karlovačka":{hr:"Karlovačka županija"},
-  "Ličko-senjska":{hr:"Ličko-senjska županija"},
-  "Zadarska":{hr:"Zadarska županija"},
-  "Šibensko-kninska":{hr:"Šibensko-kninska županija"},
-  "Splitsko-dalmatinska":{hr:"Splitsko-dalmatinska županija"},
-  "Dubrovačko-neretvanska":{hr:"Dubrovačko-neretvanska županija"},
-  "Primorsko-goranska":{hr:"Primorsko-goranska županija"},
-  "Istarska":{hr:"Istarska županija"},
-  Pomurska:{si:"Pomurska"},Podravska:{si:"Podravska"},Koroška:{si:"Koroška"},Savinjska:{si:"Savinjska"},Zasavska:{si:"Zasavska"},Posavska:{si:"Posavska"},
-  "Jugovzhodna Slovenija":{si:"Jugovzhodna Slovenija"},"Primorsko-notranjska":{si:"Primorsko-notranjska"},"Osrednjeslovenska":{si:"Osrednjeslovenska"},Gorenjska:{si:"Gorenjska"},Goriška:{si:"Goriška"},"Obalno-kraška":{si:"Obalno-kraška"},
-  "Una-sanska":{ba:"Unsko-sanski kanton"},"Posavska kanton":{ba:"Posavski kanton"},Tuzlanski:{ba:"Tuzlanski kanton"},"Zeničko-dobojski":{ba:"Zeničko-dobojski kanton"},"Bosansko-podrinjski":{ba:"Bosansko-podrinjski kanton"},Srednjobosanski:{ba:"Srednjobosanski kanton"},"Herceg-bosanski":{ba:"Kanton 10"},Sarajevski:{ba:"Kanton Sarajevo"},"Republika Srpska":{ba:"Republika Srpska"},Brčko:{ba:"Brčko distrikt"},
-  Sjeverni:{me:"Sjeverna regija"},Centralni:{me:"Centralna regija"},Primorski:{me:"Primorska regija"},Južni:{me:"Južna regija"},
-  Vojvodina:{"rs-lat":"Vojvodina","rs-cyr":"Војводина"},Beograd:{"rs-lat":"Beograd","rs-cyr":"Београд"},
-  "Šumadija i Zapadna Srbija":{"rs-lat":"Šumadija i Zapadna Srbija","rs-cyr":"Шумадија и Западна Србија"},
-  "Južna i Istočna Srbija":{"rs-lat":"Južna i Istočna Srbija","rs-cyr":"Јужна и Источна Србија"},
-  Kosovo:{"rs-lat":"Kosovo","rs-cyr":"Косово"},
-  Vardar:{mk:"Вардарски"},Istočen:{mk:"Источен"},Jugozapaden:{mk:"Југозападен"},Jugoistočen:{mk:"Југоисточен"},Pelagonija:{mk:"Пелагониски"},Polog:{mk:"Полошки"},Severoistochen:{mk:"Североисточен"},Skopje:{mk:"Скопски"},
-};
-
-function formatCountryRegion(code:string, locale:CountryHomeLocale, region:string) {
-  const translated=regionNames[region]?.[locale];
-  if(translated) return translated;
-  if(code==="rs"&&locale==="rs-cyr") return region;
-  return region;
-}
-
 export function CountryRegionSlot({ code, locale, href, selectedRegion, onRegionSelect }: { code:string; locale:CountryHomeLocale; href:string; selectedRegion:string|null; onRegionSelect:(region:string)=>void }) {
   const status = localStatus[locale];
   const labels = mapText[locale];
-  const formatRegion = (region:string) => formatCountryRegion(code,locale,region);
+  const formatRegion = (region:string) => formatCountryRegion(locale,region);
   return <section className="country-home-map-slot" aria-labelledby="country-map-heading">
     <div className="country-home-map-copy">
       <span className="country-home-kicker"><MapPin size={14}/>{status.map}</span>
@@ -150,7 +111,7 @@ export function CountryHomeAdapter({
   };
   const masterStat = masterState === "loading" ? "…" : masterState === "error" ? "—" : masterTotal;
   const jobsStat = jobsState === "loading" ? "…" : jobsState === "error" ? "—" : jobsTotal;
-  const extraSections = <section className="country-home-extra" aria-label={`${features.priceEyebrow} · ${features.insuranceEyebrow}`}>
+   const extraSections = <section className="country-home-extra" aria-label={features.priceEyebrow}>
     <article className="country-home-feature">
       <span className="country-home-feature__eyebrow">{features.priceEyebrow}</span>
       <h2>{features.priceTitle}</h2>
@@ -158,6 +119,8 @@ export function CountryHomeAdapter({
       <span className="country-home-feature__status">{features.priceStatus}</span>
       <Link href={paths.pricing} className="country-home-feature__link">{features.priceAction}<ArrowUpRight size={16}/></Link>
     </article>
+   </section>;
+   const insuranceSection = <section className="country-home-extra country-home-extra--insurance" aria-label={features.insuranceEyebrow}>
     <article className="country-home-feature">
       <span className="country-home-feature__eyebrow">{features.insuranceEyebrow}</span>
       <h2>{features.insuranceTitle}</h2>
@@ -199,5 +162,5 @@ export function CountryHomeAdapter({
       action:features.promoAction,
     },
   };
-  return <div className="country-home-adapter" lang={locale==="si"?"sl":locale==="hr"?"hr":locale==="ba"?"bs":locale==="mk"?"mk":locale==="rs-cyr"?"sr-Cyrl":"sr-Latn"}><CountryHome {...props}/></div>;
+    return <div className="country-home-adapter" lang={locale==="si"?"sl":locale==="hr"?"hr":locale==="ba"?"bs":locale==="mk"?"mk":locale==="rs-cyr"?"sr-Cyrl":"sr-Latn"}><CountryHome {...props}/>{insuranceSection}</div>;
 }

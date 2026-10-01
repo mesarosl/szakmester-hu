@@ -27,9 +27,12 @@ export function Navbar() {
   const siteConfig = useSiteConfig();
   const [location] = useLocation();
   const country = location.startsWith("/at") ? "at" : location.startsWith("/de") ? "de" : null;
+  const countryHome = country ? countryPath(country, "/") : "/";
   const countryInfoPath = country ? countryPath(country, "/info") : "/";
   const localizedNavItems = NAV_ITEMS.map((item) => {
     if (!country) return item;
+    if (item.path === "/") return { ...item, path: countryHome };
+    if (item.path === "/at" || item.path === "/de") return { ...item, isCountrySwitcher: true };
     if (item.path === "/meister") return { ...item, label: "Fachbetriebssuche", path: countryPath(country, "/masters-search") };
     if (item.path === "/jobborse") return { ...item, path: countryPath(country, "/jobs") };
     if (item.path === "/tipps-tricks") return { ...item, path: countryPath(country, "/tips") };
@@ -38,15 +41,23 @@ export function Navbar() {
     return item;
   });
   const navItems = country
-    ? localizedNavItems.flatMap((item) => {
-      if (item.path !== countryPath(country, "/jobs")) return [item];
-      return [
-        item,
-        { label: "Arbeitssuchende", path: countryPath(country, "/worker-search") },
-        { label: "Meisteranzeigen", path: `/${country}/meisteranzeigen` },
-        { label: "Webshop", path: `/${country}/webshop` },
-      ];
-    })
+    ? [
+      ...localizedNavItems.flatMap((item) => {
+        if (item.path !== countryPath(country, "/jobs")) return [item];
+        return [
+          item,
+          { label: "Arbeitssuchende", path: countryPath(country, "/worker-search") },
+          { label: "Meisteranzeigen", path: `/${country}/meisteranzeigen` },
+          { label: "Webshop", path: `/${country}/webshop` },
+        ];
+      }),
+      { label: "Gewerke", path: countryPath(country, "/categories") },
+      { label: "Über uns", path: countryPath(country, "/about") },
+      { label: "Länderinformationen", path: countryPath(country, "/legal") },
+      { label: "AT", path: "/at", isCountrySwitcher: true },
+      { label: "DE", path: "/de", isCountrySwitcher: true },
+      { label: "Portalübersicht", path: "/" },
+    ]
     : localizedNavItems;
   const [mobileOpen, setMobileOpen] = useState(false);
   const [regOpen, setRegOpen] = useState(false);
@@ -69,7 +80,11 @@ export function Navbar() {
         <div className="container mx-auto px-2 sm:px-4 py-3 flex items-center justify-between gap-1 sm:gap-4">
 
           {/* LEFT: Logo */}
-          <Link href="/" className="shrink-0">
+          <Link
+            href={countryHome}
+            className="shrink-0"
+            aria-label={`Fachmeister — ${country === "at" ? "Startseite Österreich" : country === "de" ? "Startseite Deutschland" : "Startseite"}`}
+          >
             <span className="text-3xl md:text-4xl font-black tracking-tight leading-none select-none">
               <span className="text-[#f97316]">FACH</span>
               <span className="text-white">MEISTER</span>
@@ -133,13 +148,13 @@ export function Navbar() {
                 </a>
               )}
             </div>
-            <a
+            {!country && <a
               href={siteConfig.phoneHref}
               className="hidden md:flex items-center gap-1.5 text-sm font-semibold text-white/90 hover:text-white transition-colors border-l border-white/20 pl-3"
             >
               <Phone className="w-3.5 h-3.5 text-[#f97316]" />
               {siteConfig.phone}
-            </a>
+            </a>}
             <div className="flex items-center gap-0 sm:gap-1.5">
               <Link
                 href={country ? countryInfoPath : "/anmelden"}
@@ -208,11 +223,11 @@ export function Navbar() {
       <nav className="bg-[#1e3a8a] text-white hidden lg:block">
         <div className="container mx-auto px-4">
           <ul className="flex flex-wrap items-center">
-            {navItems.map((item) => {
-              const isCountrySwitcher = item.path === "/at" || item.path === "/de";
+            {navItems.map((item, index) => {
+              const isCountrySwitcher = "isCountrySwitcher" in item && item.isCountrySwitcher === true;
               const active = location === item.path || (!isCountrySwitcher && item.path !== "/" && location.startsWith(item.path));
               return (
-                <li key={item.path} className="shrink-0">
+                <li key={`${item.path}-${index}`} className="shrink-0">
                   <Link
                     href={item.path}
                     className={`flex min-h-11 items-center px-4 py-3 text-sm font-semibold transition-all whitespace-nowrap hover:bg-white/10 hover:text-[#fbbf24] ${
@@ -250,9 +265,9 @@ export function Navbar() {
               {siteConfig.instagram && <a href={siteConfig.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="min-h-11 min-w-11 flex items-center justify-center hover:text-white"><SiInstagram className="w-5 h-5" /></a>}
             </div>
             <nav className="flex flex-col gap-1">
-              {navItems.map((item) => (
+            {navItems.map((item, index) => (
                 <Link
-                  key={item.path}
+                key={`${item.path}-${index}`}
                   href={item.path}
                   onClick={() => setMobileOpen(false)}
                   className="flex min-h-11 items-center px-4 py-3 text-white hover:bg-white/10 rounded font-medium transition-colors"
@@ -261,13 +276,13 @@ export function Navbar() {
                 </Link>
               ))}
             </nav>
-            <a
+            {!country && <a
               href={siteConfig.phoneHref}
               className="mt-4 flex min-h-11 items-center justify-center gap-2 text-white font-semibold py-3 border border-white/20 rounded"
             >
               <Phone className="w-4 h-4 text-[#f97316]" />
               {siteConfig.phone}
-            </a>
+            </a>}
           </div>
         </div>
       )}

@@ -141,46 +141,48 @@ export function CountryHomeAdapter({ country }: { country: PublicCountry }) {
     { value: profileState === "loading" ? "…" : profileState === "error" ? "–" : profilesTotal, label: "Profile & Gesuche" },
     { value: jobsState === "loading" ? "…" : jobsState === "error" ? "–" : jobFeed.total, label: "Aufträge" },
   ];
-  return <CountryHome
-    brand="Fachmeister"
-    countryName={text.name}
-    copy={text.hero}
-    directions={directions}
-    introImage="country-hero-masters.jpg"
-    profileImage="country-hero-masters.jpg"
-    jobsHref={countryPath(market, "/jobs")}
-    jobsAction="Status der Jobbörse"
-    audienceCards={text.audience}
-    categoryCards={categoryCards}
-    infoCards={text.infos}
-    statistics={stats}
-    publicFeeds={{
-      profiles: {
-        state: profileState,
-        total: profilesTotal,
-        retry: () => { masterFeed.retry(); workerFeed.retry(); },
-      },
-      jobs: { state: jobsState, total: jobFeed.total, retry: jobFeed.retry },
-      copy: text.feedCopy,
-    }}
-    promotionContent={{
-      eyebrow: "Werbung und Angebote",
-      title: `Informationen für ${text.name}`,
-      description: "Derzeit gibt es keine bestätigten Werbeangebote oder veröffentlichten Aktionen. Hinweise zu Werbemöglichkeiten finden Sie auf der Länderseite.",
-      status: "Zurzeit sind keine Angebote veröffentlicht.",
-      image: "country-hero-masters.jpg",
-      imageAlt: `Bildbeispiel aus dem Handwerk in ${text.name}`,
-      href: countryPath(market, "/ads"),
-      action: "Informationen ansehen",
-    }}
-    regionSlot={country === "at" ? <AustriaMap /> : <GermanyMap />}
-    extraSections={<div className="country-retained-sections">
-      <CountryGallery countryName={text.name} />
-      <CountryPricingStatus country={market} countryName={text.name} />
-      <InsuranceContact country={market} countryName={text.name} />
-      <section className="country-crosslink"><p>{country === "at" ? "Auch den deutschen Katalog ansehen?" : "Auch den österreichischen Katalog ansehen?"}</p><Link href={country === "at" ? "/de" : "/at"} className="editorial-link">{country === "at" ? "Deutschland" : "Österreich"} · Gewerke &amp; Status ↗</Link></section>
-    </div>}
-  />;
+  return <>
+    <CountryHome
+      brand="Fachmeister"
+      countryName={text.name}
+      copy={text.hero}
+      directions={directions}
+      introImage="country-hero-masters.jpg"
+      profileImage="country-hero-masters.jpg"
+      jobsHref={countryPath(market, "/jobs")}
+      jobsAction="Status der Jobbörse"
+      audienceCards={text.audience}
+      categoryCards={categoryCards}
+      infoCards={text.infos}
+      statistics={stats}
+      publicFeeds={{
+        profiles: {
+          state: profileState,
+          total: profilesTotal,
+          retry: () => { masterFeed.retry(); workerFeed.retry(); },
+        },
+        jobs: { state: jobsState, total: jobFeed.total, retry: jobFeed.retry },
+        copy: text.feedCopy,
+      }}
+      promotionContent={{
+        eyebrow: "Werbung und Angebote",
+        title: `Informationen für ${text.name}`,
+        description: "Derzeit gibt es keine bestätigten Werbeangebote oder veröffentlichten Aktionen. Hinweise zu Werbemöglichkeiten finden Sie auf der Länderseite.",
+        status: "Zurzeit sind keine Angebote veröffentlicht.",
+        image: "country-hero-masters.jpg",
+        imageAlt: `Bildbeispiel aus dem Handwerk in ${text.name}`,
+        href: countryPath(market, "/ads"),
+        action: "Informationen ansehen",
+      }}
+      regionSlot={country === "at" ? <AustriaMap /> : <GermanyMap />}
+      extraSections={<div className="country-retained-sections">
+        <CountryGallery countryName={text.name} />
+        <CountryPricingStatus country={market} countryName={text.name} />
+        <section className="country-crosslink"><p>{country === "at" ? "Auch den deutschen Katalog ansehen?" : "Auch den österreichischen Katalog ansehen?"}</p><Link href={country === "at" ? "/de" : "/at"} className="editorial-link">{country === "at" ? "Deutschland" : "Österreich"} · Gewerke &amp; Status ↗</Link></section>
+      </div>}
+    />
+    <InsuranceContact country={market} countryName={text.name} />
+  </>;
 }
 
 function CountryGallery({ countryName }: { countryName: string }) {

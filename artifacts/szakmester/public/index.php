@@ -386,6 +386,7 @@ $html = str_replace('</head>', '<link rel="stylesheet" href="/css/banner-studio.
 $html = str_replace('</body>', '<script defer src="/js/banner-studio-text.js?v=1"></script><script defer src="/js/banner-studio-live.js?v=1"></script></body>', $html);
 $html = str_replace('</head>', '<link rel="stylesheet" href="/css/home-middle-live-v1.css"></head>', $html);
 $html = str_replace('</body>', '<script defer src="/js/home-middle-live-v1.js"></script></body>', $html);
+$html = str_replace('</body>', '<script defer src="/js/insurance-bottom-live-v1.js"></script></body>', $html);
 $html = str_replace('</body>', '<script defer src="/js/account-route-live-v1.js"></script></body>', $html);
 if ($uri === '/tippek-trukkok' || str_starts_with($uri, '/tippek-trukkok/')) {
   $html = str_replace('</head>', '<link rel="stylesheet" href="/css/article-designs.css?v=1"></head>', $html);

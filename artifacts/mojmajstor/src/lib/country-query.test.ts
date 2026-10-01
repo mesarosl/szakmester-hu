@@ -53,3 +53,36 @@ assert.equal(
   "/srbija/majstori?q=varioc&region=Ni%C5%A1&script=cyr&keep=1",
   "back to list preserves query, region, script, and unrelated parameters",
 );
+
+const filteredHref = updateCountryQuery(
+  "/hrvatska/burza-rada",
+  "?q=elektri%C4%8Dar&region=Zagreba%C4%8Dka&script=lat",
+  "",
+  { category: "23", subcategory: "104", city: "Zagreb", order: "desc", country: "hr" },
+);
+const detailWithFilters = updateCountryQuery(
+  "/hrvatska/burza-rada",
+  filteredHref.slice(filteredHref.indexOf("?")),
+  "",
+  { id: "31" },
+);
+assert.match(detailWithFilters, /q=elektri%C4%8Dar/);
+assert.match(detailWithFilters, /region=Zagreba%C4%8Dka/);
+assert.match(detailWithFilters, /script=lat/);
+assert.match(detailWithFilters, /category=23/);
+assert.match(detailWithFilters, /subcategory=104/);
+assert.match(detailWithFilters, /city=Zagreb/);
+assert.match(detailWithFilters, /order=desc/);
+assert.match(detailWithFilters, /country=hr/);
+assert.match(detailWithFilters, /id=31/);
+const restoredFilters = updateCountryQuery(
+  "/hrvatska/burza-rada",
+  detailWithFilters.slice(detailWithFilters.indexOf("?")),
+  "",
+  { id: null },
+);
+assert.equal(
+  restoredFilters,
+  filteredHref,
+  "detail/back round-trips all public list filters and the Serbian script choice",
+);

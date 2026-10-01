@@ -1,4 +1,18 @@
-export type CountryQueryKey = "q" | "region" | "id" | "script";
+export type CountryQueryKey =
+  | "q"
+  | "region"
+  | "id"
+  | "script"
+  | "category"
+  | "subcategory"
+  | "postalCode"
+  | "street"
+  | "city"
+  | "order"
+  | "country"
+  | "workTypes"
+  | "workerStatus"
+  | "role";
 export type CountryQueryUpdate = Partial<Record<CountryQueryKey, string | null>>;
 
 function cleanSearch(search: string): string {

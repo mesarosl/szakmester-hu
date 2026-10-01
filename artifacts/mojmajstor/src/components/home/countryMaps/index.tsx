@@ -198,6 +198,20 @@ const MK_REGIONS = [
   { id: "Skopje",            d: "M 175 120 L 240 118 L 242 160 L 173 162 Z",       labelX: 208, labelY: 140 },
 ];
 
+/**
+ * The same fixed regional set used by each country's illustrated homepage map.
+ * Keep public search filters tied to these local market regions, not to the
+ * places mentioned in whatever happens to be present in the listings feed.
+ */
+export const COUNTRY_MAP_REGION_IDS = {
+  si: SI_REGIONS.map(({ id }) => id),
+  hr: HR_REGIONS.map(({ id }) => id),
+  rs: RS_REGIONS.map(({ id }) => id),
+  ba: BA_REGIONS.map(({ id }) => id),
+  me: ME_REGIONS.map(({ id }) => id),
+  mk: MK_REGIONS.map(({ id }) => id),
+} as const;
+
 /* ── Default fallback: button grid ──────────────────────────────── */
 function RegionButtonGrid({
   countryCode,

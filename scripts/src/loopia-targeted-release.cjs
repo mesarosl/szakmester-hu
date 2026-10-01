@@ -18,7 +18,7 @@ async function run(manifestPath = process.argv[2], options = {}) {
     if (seen.has(item.remote)) fail("Duplicate remote path");
     seen.add(item.remote);
     if (/(^|\/)admin-data[^/]*(\/|$)/.test(item.remote) || (item.remote.startsWith("admin/") && item.remote !== "admin/index.php")) fail("Protected admin storage is not a release target");
-    if (!/^(assets\/[\w.-]+\.(js|css)|images\/[\w.-]+|php\/[\w./-]+\.php|php\/country-category-seo-manifest\.json|data\/country-[\w.-]+\.json|country-[\w.-]+\.xml|admin\/index\.php|index\.(html|php))$/.test(item.remote)) fail("Target is outside the code/publication allowlist");
+    if (!/^(assets\/[\w.-]+\.(js|css)|images\/[\w.-]+|php\/[\w./-]+\.php|php\/country-category-seo-manifest\.json|data\/country-[\w.-]+\.json|country-[\w.-]+\.xml|admin\/index\.php|index\.(html|php)|site\.webmanifest)$/.test(item.remote)) fail("Target is outside the code/publication allowlist");
     if (item.remote === "admin/index.php" && item.mode !== "replace") fail("Admin entry requires a checked replacement baseline");
     if (!["new", "versioned", "replace"].includes(item.mode)) fail("Invalid release mode");
     if (item.mode === "replace" && !/^[a-f0-9]{64}$/.test(item.expectedSha256 || "")) fail("Replacement requires a verified baseline hash");

@@ -1,0 +1,25 @@
+# szakmester.hu — kötelező javításátvezetés
+
+Kategórialeírások: a kategórialista, részletes szöveg és alkategóriák előzzék meg a kiegészítő útmutatót; a hosszú cím és bevezető mobilon se vágódjon le. A védett élő szövegek megjelenési hiba miatt nem írhatók felül helyi exporttal. Ha kifejezett tulajdonosi javítás érint hiányzó leírást, előbb készíts privát, hash-ellenőrzött élő mentést; kizárólag a jóváhagyott üres mezőt módosítsd, majd igazold vissza az összes többi rekord és a nyilvános végpont változatlanságát.
+- A Gázkészülék javítás, karbantartás és gázszerviz (ID 92) hiányzó részletes leírása a védett élő `admin-data/subcategories.json` fájlban, privát mentés után, kizárólag ezen az egy mezőn lett javítva; a rövid leírás és az összes többi adat változatlan maradt.
+- Az élő magyar katalógus jelenleg mind a 139 főszakma és 121 alkategória rövid és részletes mezőjét tartalmazza; a 92-es alkategória a 1050-es főszakmához tartozik. A korábbi javítás nem adott engedélyt más védett rekord módosítására.
+
+## Éles állapot — országos oldalak
+
+- A korábbi, kilenc osztrák/német és délszláv nyelvi változatot érintő kategóriamegjelenítési javítások már élesben vannak; ez nem igazolja az összes országos modul vagy taxonómia azonosságát.
+- A WerkBijOns holland oldalon külön, információs célú kategóriakatalógus jelent meg: 3 csoport, 139 főszakma és 121 alkategória, a friss magyar élő leírásmezőkből származó szövegekkel és stringként tárolt azonosítókkal. Ez nem jelenti, hogy a többi ország azonos ID-ket vagy elemszámokat használ.
+- A holland kiadás az összes 19 meglévő belépőoldal és a gyökéroldal JS/CSS hivatkozását, valamint a három közös státusz-meta mezőt frissítette. Az új `index-CzjIUF7x.js` és `index-BNAtOoD6.css` bájtra visszaolvasott; a katalógus SHA-256: `2afaf06523631124058a898b12dd267aba4e06077512cdb2365745b69922c041`. A PHP dispatcher, JSON és category-only `.htaccess` kiadása 25 célon sikeres volt.
+- A holland útvonalak natív `urlSlug` szülő/gyermek URL-t és a `sourceSlug`, `sourceAliases`, `routeAliases` aliasokat támogatják; a PHP aliasfeloldás szülőre szűkít. A kategóriaoldalak `noindex` állapotúak és nincs `hreflang`. Regisztráció, profil- és megbízáslistázás továbbra is szünetel.
+- A tulajdonos kifejezett, minden ismert hiányjavításra kiterjedő utasítása engedélyezte ezt a korlátozott holland információs katalógus-kiadást; ez nem az 148/61 régi holland tervezet minden egyes tételének külön felülvizsgálata, és nem szünteti meg a jövőbeni kategóriamódosítások jóváhagyási szabályát. Ne tekintsd a platform összes függő funkcióját késznek.
+- A publisher HTTP-próbái mellett a holland kategóriaút tényleges böngészős ellenőrzése is sikeres: friss www-s index 139 eredménnyel/3 csoporttal, „meubels op maat” keresés 5 találattal, teljes szülőleírás, gyermekleírás és hierarchia, gyermekoldal-frissítés HTTP 200, kereső-visszaállítás 139-re, 390px mobilnézet túlcsordulás és böngészőhiba nélkül; az app-preview mobil gyermekoldal is tiszta. A külön vakmensen-böngészőfolyamat nem történt meg. Nem történt API-írás vagy regisztráció. A www nélküli `werkbijons.eu` útvonalvesztő 301-et publikáció után is újra megerősítették; ez upstream, nem a kiadás javítása. A www-s mély kategóriaútvonalak HTTP 200-at adnak.
+
+Ha a szakmester.hu-n javítást alkalmazunk, ugyanazt a javítást automatikusan át kell vezetni az összes országos testvéroldal megfelelő fő- és aloldalaira is, külön országonkénti kérés nélkül, ugyanabban a munkakörben.
+
+Érintett platformok:
+- fachmeister.eu: Ausztria és Németország.
+- mojmajstor.eu: Szlovénia, Horvátország, Szerbia latin és cirill változata, Bosznia-Hercegovina, Montenegró és Észak-Macedónia.
+- werkbijons.eu: Hollandia.
+
+A javítás csak az összes érintett platform Loopia-éles átvezetése és ellenőrzése után tekinthető késznek. Akadály esetén külön jelezd, mely országon maradt el és miért.
+
+A helyi nyelv, márka, országadatok, jóváhagyott tartalom és jogosultságok maradjanak elkülönítve. A meglévő kategóriajóváhagyási, tartalommegőrzési és élesadat-védelmi szabályokat a központi `replit.md` tartalmazza; az automatikus hibajavítás nem írja felül ezeket.

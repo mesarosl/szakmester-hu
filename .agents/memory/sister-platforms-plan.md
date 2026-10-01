@@ -46,6 +46,12 @@ Az országos katalógusok nem egymástól független, eltérő kategóriaállom�
 
 A WerkBijOns.eu korábbi „csak a teljes oldal után” feltöltési döntését a tulajdonos később felülírta, és kifejezetten kérte a részleges, őszintén szüneteltetett oldal élesítését. **Why:** Tájékoztatást kapott arról, hogy a településkeresők és a jóváhagyásra váró kategóriák hiányoznak, ennek ellenére újra kérte az élesítést. **How to apply:** Ne állítsd késznek a teljes platformot, és ne nevezd puszta kezdőlapnak azokat a későbbi kiadásokat, amelyek már aloldalakat is tartalmaznak. Feltöltés előtt azonosítsd a szerver célmappáját és a korábbi éles fájlokat, és ne írj felül admin által kezelt adatot.
 
+A feltárt kategória- és leíráshiányok kijavítására szóló kifejezett tulajdonosi utasítás az aktuális magyar készlet teljes holland, informatív megfeleltetésének elkészítését és közzétételét is engedélyezte. Ez nem a korábbi, eltérő holland tervezet valamennyi elemének egyedi jóváhagyása.
+
+**Why:** A holland katalógus hiányát és a magyar leíráshiányt külön ismertettük, ezután a tulajdonos az összes feltárt hiány kijavítását kérte. Újabb általános engedélykérés ugyanarra a javításra nem szükséges.
+
+**How to apply:** A meglévő magyar készlet azonosságait és a három csoportot őrizd meg, dokumentáld a teljes helyi megfeleltetést. Ne állítsd vissza a holland vakgids helyére a régi „nincs katalógus” tájékoztatót. A regisztráció és a hirdetések szüneteltetése, valamint a későbbi új taxonómia előzetes egyeztetése ettől nem változik; holland hreflang/SEO-indításra ez nem felhatalmazás.
+
 ## Nyelvek és írás — VÉGLEGES
 
 | Oldal | Nyilvános írás | Admin írás |

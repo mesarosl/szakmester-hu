@@ -8,7 +8,7 @@
 - [Szakmester admin-managed data](szakmester-approved-data.md) — a védett élő adat a forrás; statikus export vagy FTP-feltöltés ne írja felül.
 - [Szakmester hirdetések vizuális auditja](szakmester-visible-listing-audit.md) — üres adatlisták mellett is lehetnek látható, beégetett álprofilok és „regisztrált” stockfotók.
 - [PRIMARY PROJECT: szakmester.hu](primary-project.md) — ez a projekt elsődleges célja a szakmester.hu; minden session elején fókuszálj a canvas szakmester.hu frame-jére (artifact:v3:artifacts/szakmester); a többi projekt (fagyi, palacsinta) másodlagos.
-- [Testvérplatformok terv](sister-platforms-plan.md) — a holland országos platform építése megkezdhető, de kategóriái csak külön jóváhagyás után publikálhatók; addig nincs holland hreflang.
+- [Testvérplatformok terv](sister-platforms-plan.md) — a holland teljes lokalizáció engedélye nem általános taxonómiaváltás; a hirdetés-/regisztrációs szünet és a hreflang-korlát megmarad.
 - [Központi országadmin és üzenetküldés](central-country-admin.md) — tulajdonosi országválasztás és országokon átívelő üzenetek; a szerveroldali országjogosultság maradjon elkülönített.
 - [Loopia routing és statikus cache](loopia-htaccess-limits.md) — alap RewriteRule; az apex→www útvonalvesztés szolgáltatói javítást igényel; régi belépőket és asseteket külön ellenőrizz.
 - [QR-kódos profilpublikáció](qr-code-profile-publishing.md) — QR-kód csak admin által jóváhagyott, aktív országos profil után jelenhet meg és nyithatja meg a nyilvános adatlapot
@@ -23,8 +23,8 @@
 - [Mesterhirdetések csomagjogosultsága](master-ads-entitlement.md) — a hirdetés közzététele tárolt mesterfiók-csomagszinttől függjön, ne hirdetésenkénti kézi igazolástól.
 - [Loopia adminjelszó forgatása](loopia-admin-rotation.md) — korábbi admin PHP-verzió visszatöltése újra érvényessé teheti a régi, nyilvánossá vált jelszót; éles visszaállításnál külön ellenőrzés kell.
 - [Főoldali slider vizuális iránya](home-slider-visual-direction.md) — az öt gyors menüpont mindegyike legyen képes és olvasható; a sötét, függőleges feliratú oszlopok nem feleltek meg.
-- [Slides HTML asset paths](slides-html-asset-paths.md) — slide-artifact HTML-ben a %BASE_URL% kétszeres útvonalat adhat; a relatív favicon-útvonalat a kiszolgált HTML-en ellenőrizd.
-- [Régi Loopia-oldalak bemutatóinak elrendezése](legacy-guide-layout.md) — önálló JS-bemutató beszúrásakor a tényleges éles flex-elrendezést kell ellenőrizni, nem elég a React-előnézet.
+- [Vite HTML asset paths](slides-html-asset-paths.md) — HTML-ben a %BASE_URL% kétszeres útvonalat adhat; favicon és webmanifest tényleges kiszolgált URL-jét ellenőrizd.
+- [Loopia útmutatók elrendezése](legacy-guide-layout.md) — éles DOM-ellenőrzés kell; kategóriaoldalon a leírás és a lista előzze meg a kiegészítő útmutatót.
 - [Szakmester regisztrációs szerepkörök](registration-role-methods.md) — mesterek: e-mail vagy Google, külön adatlap és csomagválasztás; munkakeresők és megrendelők: e-mail, Google vagy Facebook.
-- [Offline lokalizációk tokenkerete](offline-localization.md) — nagy JSON-fordításnál a reasoning is fogyasztja a kimeneti keretet; ellenőrzött támogatás mellett kapcsold ki.
+- [Offline lokalizációk](offline-localization.md) — reasoning-tokenkeret és biztonságos checkpoint: külön tartalomtípusok azonosítói átfedhetnek.
 - [Országos írásmód egységessége](country-script-consistency.md) — az URL-ben választott szerb írásmód a teljes felületre vonatkozzon, ne csak a törzsre és a SEO-ra.

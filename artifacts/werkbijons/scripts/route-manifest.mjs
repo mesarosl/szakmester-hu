@@ -3,4 +3,5 @@ export const routes = [
   "tips", "over-ons", "contact", "advertenties", "webshop",
   "inloggen", "registratie", "tarieven", "privacy",
   "voorwaarden", "cookiebeleid", "impressum",
+  "registratie/vakman", "registratie/werkzoekende", "registratie/opdrachtgever",
 ];

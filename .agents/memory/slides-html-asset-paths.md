@@ -1,10 +1,10 @@
 ---
-name: Slides HTML asset paths
-description: A slide-artifact Vite HTML asset path és a több artifactot kiszolgáló Replit előnézeti proxy kölcsönhatása.
+name: Vite HTML asset paths
+description: Vite HTML assethivatkozások kétszeres előtagolása több artifactot kiszolgáló Replit előnézetben.
 ---
 
-A slide-artifact HTML belépőjében a `%BASE_URL%` behelyettesítését a több artifactot kezelő előnézeti útvonal újra előtagolhatja. Statikus faviconhoz a relatív útvonal biztonságosabb. Ez csak a HTML-es assethivatkozásra vonatkozik; a slide-komponensben használt `public/` képek továbbra is a Vite runtime base URL-jét igénylik.
+A Vite HTML belépőjében a `%BASE_URL%` behelyettesítését a több artifactot kezelő előnézeti útvonal újra előtagolhatja. Ez faviconon és webmanifesten is előfordult, nem csak slide-artifacton. Ez csak a HTML-es assethivatkozásra vonatkozik; a React-komponensek `public/` képei továbbra is a megfelelő runtime base URL-t igénylik.
 
-**Why:** A látszólag helyes HTML-változóval a favicon útvonalában kétszer szerepelt az artifact neve, ami 404-et okozott; a relatív hivatkozás a jó előnézeti útvonalra fordult.
+**Why:** A látszólag helyes HTML-változóval az asset útvonalában kétszer szerepelt az artifact neve, ami 404-et okozott. A sablon forrásából nem látszik a kiszolgálás közbeni második előtagolás.
 
-**How to apply:** Új slide-artifact HTML assethivatkozásainál a kiszolgált HTML-ben nézd meg a tényleges `href` értéket, és ellenőrizd, hogy az asset 200-as választ ad. A React diák `public/` assetjeinél kövesd külön a slides skill runtime base URL szabályát.
+**How to apply:** HTML assethivatkozásnál a kiszolgált HTML tényleges `href` értékét és a HTTP-választ ellenőrizd, ne csak a sablonváltozót. Az előnézet és a standalone kiadás külön ellenőrzendő. A React-komponensek assetjeinél kövesd külön a runtime base URL szabályát.

@@ -2,7 +2,9 @@ import { useEffect, useState, type CSSProperties } from "react";
 import { ArrowUpRight, Briefcase, ChevronDown, MapPin, Menu, Shield, User, Wrench, X } from "lucide-react";
 import { SiFacebook, SiInstagram, SiTiktok, SiYoutube } from "react-icons/si";
 import { NetherlandsMap } from "@/components/NetherlandsMap";
+import { SiteFooter } from "@/components/SiteFooter";
 import PausedPages from "@/pages/PausedPages";
+import CategoryJourneys from "@/pages/CategoryJourneys";
 
 const image = (filename: string) => `${import.meta.env.BASE_URL}images/${filename}`;
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -85,8 +87,14 @@ const navigation = [
   ["Webshop", page("webshop")],
 ] as const;
 
+const registrationRoles = [
+  { href: "registratie/vakman", label: "Ik ben vakmens" },
+  { href: "registratie/werkzoekende", label: "Ik zoek werk" },
+  { href: "registratie/opdrachtgever", label: "Ik geef een opdracht" },
+] as const;
+
 const infoMessages = [
-  "De Nederlandse vakgebieden worden zorgvuldig beoordeeld.",
+  "De Nederlandse vakgids is beschikbaar met beschrijvingen van beroepen en vakrichtingen.",
   "Openbare profielen, opdrachten en registratie zijn nog niet beschikbaar.",
   "Bekijk de informatie over het platform en de beoogde werking.",
 ];
@@ -98,6 +106,7 @@ function App() {
   const isHome = route === "";
   const [active, setActive] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [registrationOpen, setRegistrationOpen] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [infoIndex, setInfoIndex] = useState(0);
@@ -120,6 +129,7 @@ function App() {
 
   const current = directions[active];
   const selectActive = (index: number) => setActive(index);
+  const isCurrentPage = (href: string) => window.location.pathname.replace(/\/+$/, "") === href.replace(/\/+$/, "");
 
   return (
     <div className="site-shell">
@@ -141,9 +151,31 @@ function App() {
               <a className="header-action" href={page("inloggen")} title="Inloggen is nog niet beschikbaar">
                 <User size={14} aria-hidden="true" /><span>Inloggen</span>
               </a>
-              <a className="header-action header-action--primary" href={page("registratie")} title="Registratie is nog niet beschikbaar">
-                <span>Registratie niet beschikbaar</span><ChevronDown size={13} aria-hidden="true" />
-              </a>
+              <div className="header-registration">
+                <button
+                  className="header-action header-action--primary"
+                  type="button"
+                  aria-expanded={registrationOpen}
+                  aria-controls="registration-options"
+                  data-testid="button-registration-options"
+                  onClick={() => setRegistrationOpen((open) => !open)}
+                >
+                  <span>Registratie gepauzeerd</span><ChevronDown size={13} aria-hidden="true" />
+                </button>
+                <div
+                  className="header-registration-menu"
+                  id="registration-options"
+                  hidden={!registrationOpen}
+                  onKeyDown={(event) => { if (event.key === "Escape") setRegistrationOpen(false); }}
+                >
+                  <p>Inschrijving is niet beschikbaar.</p>
+                  {registrationRoles.map(({ href, label }) => (
+                    <a key={href} href={page(href)} data-testid={`link-register-${href.split("/")[1]}`}>
+                      {label}<span aria-hidden="true">→</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
               <button
                 className="mobile-menu-toggle"
                 type="button"
@@ -160,7 +192,7 @@ function App() {
         </div>
         <nav className="site-desktop-nav" aria-label="Hoofdnavigatie">
           <ul>
-            {navigation.map(([label, href]) => <li key={href}><a href={href}>{label}</a></li>)}
+            {navigation.map(([label, href]) => <li key={href}><a href={href} aria-current={isCurrentPage(href) ? "page" : undefined}>{label}</a></li>)}
           </ul>
         </nav>
         <div className="mobile-slogan">Laten we samenwerken.</div>
@@ -170,17 +202,24 @@ function App() {
           <span aria-label="YouTube" title="YouTube"><SiYoutube size={17} /></span>
           <span aria-label="Instagram" title="Instagram"><SiInstagram size={17} /></span>
         </div>
-        {menuOpen && (
-          <div className="site-mobile-nav" id="mobile-navigation">
-            <div className="mobile-nav-inner">
-              <nav className="mobile-nav-links" aria-label="Mobiele hoofdnavigatie">
-                {navigation.map(([label, href]) => (
-                  <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>
+        <div className="site-mobile-nav" id="mobile-navigation" hidden={!menuOpen}>
+          <div className="mobile-nav-inner">
+            <nav className="mobile-nav-links" aria-label="Mobiele hoofdnavigatie">
+              {navigation.map(([label, href]) => (
+                <a key={href} href={href} aria-current={isCurrentPage(href) ? "page" : undefined} onClick={() => setMenuOpen(false)}>{label}</a>
+              ))}
+            </nav>
+            <nav className="mobile-account-nav" aria-label="Account en gepauzeerde registratie">
+              <a href={page("inloggen")} onClick={() => setMenuOpen(false)}>Inloggen — gepauzeerd</a>
+              <div>
+                <strong>Registratie — gepauzeerd</strong>
+                {registrationRoles.map(({ href, label }) => (
+                  <a key={href} href={page(href)} data-testid={`link-register-${href.split("/")[1]}`} onClick={() => setMenuOpen(false)}>{label}</a>
                 ))}
-              </nav>
-            </div>
+              </div>
+            </nav>
           </div>
-        )}
+        </div>
       </header>
 
       <div className="info-strip" role="status">
@@ -282,7 +321,7 @@ function App() {
         <section className="status-band" id="status" aria-labelledby="status-heading">
           <div className="status-band__inner">
             <strong id="status-heading">Openbare profielen, werkopdrachten en registratie zijn nog niet beschikbaar.</strong>
-            <p>WerkBijOns is een informatieve homepage. De Nederlandse vakgebieden worden zorgvuldig vertaald en beoordeeld voordat ze worden gepubliceerd.</p>
+            <p>WerkBijOns is een informatieve homepage. De vakgids beschrijft Nederlandse beroepen; openbare profielen, opdrachten en registratie blijven gepauzeerd.</p>
           </div>
         </section>
         <div className="search-ribbon">WerkBijOns · vakmensen zoeken</div>
@@ -298,12 +337,12 @@ function App() {
                 <img className="banner-card__image" src={image("hero-3-1408.webp")} alt="Timmerman meet hout in een werkplaats — illustratie" loading="lazy" />
                 <div className="banner-card__content">
                   <p className="banner-card__eyebrow">Platforminformatie</p>
-                  <h2 className="banner-card__title">Nederlandse vakgebieden in beoordeling</h2>
+                  <h2 className="banner-card__title">Een Nederlandse gids voor vakgebieden</h2>
                   <div className="banner-card__body">
-                    <p>De vertalingen en indeling worden nagekeken voordat ze openbaar worden. Er zijn nog geen gepubliceerde categorieën of openbare profielen.</p>
+                    <p>Lees wat beroepen en vakrichtingen inhouden. De gids is informatief; openbare profielen en opdrachten zijn niet beschikbaar.</p>
                   </div>
                   <div className="banner-card__actions">
-                    <a className="banner-card__cta" href="#categorieen">Bekijk de stand van zaken <span aria-hidden="true">↗</span></a>
+                    <a className="banner-card__cta" href={page("categorieen")}>Bekijk de vakgids <span aria-hidden="true">↗</span></a>
                   </div>
                 </div>
               </article>
@@ -326,9 +365,9 @@ function App() {
                 <div className="promotions-empty__body">
                   <span className="editorial-kicker">Juiste plek</span>
                   <h3>Wegwijs worden hoeft niet te wachten.</h3>
-                  <p>Ontdek hoe WerkBijOns is opgezet. De vakgebieden worden beoordeeld; openbare profielen, opdrachten en aanbiedingen zijn nu niet beschikbaar.</p>
+                  <p>Ontdek hoe WerkBijOns is opgezet. De vakgids is beschikbaar; openbare profielen, opdrachten en aanbiedingen zijn nu niet beschikbaar.</p>
                   <div className="promotions-empty__actions">
-                    <a className="editorial-link" href="#categorieen">Vakgebieden <span aria-hidden="true">↗</span></a>
+                    <a className="editorial-link" href={page("categorieen")}>Vakgebieden <span aria-hidden="true">↗</span></a>
                     <a className="editorial-link" href="#over">Over WerkBijOns <span aria-hidden="true">↗</span></a>
                   </div>
                   <span className="promotions-empty__status">Er zijn momenteel geen gepubliceerde nieuwsberichten of aanbiedingen.</span>
@@ -420,7 +459,7 @@ function App() {
             <div className="editorial-shell editorial-stats__grid">
               <div className="editorial-stat"><strong>0</strong><span>Openbare profielen van vakmensen</span></div>
               <div className="editorial-stat"><strong>0</strong><span>Openbare werkopdrachten</span></div>
-              <div className="editorial-stat"><strong>In voorbereiding</strong><span>Nederlandse vakgebieden</span></div>
+              <div className="editorial-stat"><strong>Informatieve gids</strong><span>Nederlandse vakgebieden</span></div>
             </div>
           </section>
 
@@ -444,21 +483,14 @@ function App() {
             </div>
           </section>
 
-          <section className="editorial-insurance insurance" aria-labelledby="insurance-heading">
-            <div className="editorial-shell insurance-grid">
-              <div><span className="insurance-label"><Shield size={17} aria-hidden="true" /> Verzekeringsinformatie</span><h2 id="insurance-heading">Goed geïnformeerd verder.</h2><p>Verzekeringen kunnen relevant zijn bij werkzaamheden en opdrachten. WerkBijOns geeft hier op dit moment geen verzekeringsadvies en bemiddelt niet in een verzekering.</p></div>
-              <div className="insurance-box"><strong>Geen aanbod of garantie</strong><p>Er is momenteel geen verzekeringspartner, aanvraagformulier of concrete dekking beschikbaar via WerkBijOns. Raadpleeg voor persoonlijk advies een erkende adviseur.</p><ul className="insurance-list"><li>Geen verzekeringsproducten te kiezen</li><li>Geen offerteaanvragen via deze pagina</li><li>Voorwaarden en dekking zijn afhankelijk van aanbieder</li></ul></div>
-            </div>
-          </section>
-
           <section className="editorial-categories" id="categorieen" aria-labelledby="categories-heading">
             <div className="editorial-shell">
               <div className="editorial-section-head">
-                <div><span className="editorial-kicker">Op basis van vakgebieden</span><h2 id="categories-heading">Vakgebieden</h2><p>Ontdek straks de verschillende beroepen en vakrichtingen.</p></div>
+                <div><span className="editorial-kicker">Op basis van vakgebieden</span><h2 id="categories-heading">Vakgebieden</h2><p>Verken beroepen en vakrichtingen in de Nederlandse vakgids.</p></div>
               </div>
-              <div className="editorial-categories__pending" role="status">
+              <div className="editorial-categories__pending">
                 <span className="editorial-categories__mark" aria-hidden="true">i</span>
-                <div><h3>De vakgebieden worden nog beoordeeld.</h3><p>De Nederlandse vertaling en indeling moeten eerst zorgvuldig worden gecontroleerd. Daarom tonen we nu geen voorlopige categorieën. Er zijn nog geen categorieën te bekijken en er is geen openbaar overzicht van vakmensen beschikbaar.</p></div>
+                <div><h3>Bekijk de vakgids.</h3><p>Lees korte en uitgebreide beschrijvingen van beroepen en hun onderliggende vakrichtingen. Openbare profielen, registratie en opdrachten zijn afzonderlijk gepauzeerd.</p><a className="editorial-link" href={page("categorieen")}>Alle beroepen en vakgebieden <span aria-hidden="true">↗</span></a></div>
               </div>
             </div>
           </section>
@@ -484,23 +516,11 @@ function App() {
           </div>
         </div>
         </>
+        ) : route === "categorieen" || route.startsWith("categorieen/") ? (
+          <CategoryJourneys route={route} />
         ) : <PausedPages route={route} />}
       </main>
-      <footer className="site-footer">
-        <div className="site-footer__inner">
-          <a className="site-footer__brand" href={home}>WerkBijOns.eu</a>
-          <nav className="site-footer__links" aria-label="Aanvullende navigatie">
-            <a href={page("over-ons")}>Over ons</a>
-            <a href={page("contact")}>Contact</a>
-            <a href={page("tarieven")}>Tarieven</a>
-            <a href={page("voorwaarden")}>Voorwaarden</a>
-            <a href={page("privacy")}>Privacy</a>
-            <a href={page("cookiebeleid")}>Cookies</a>
-            <a href={page("impressum")}>Impressum</a>
-          </nav>
-          <span className="site-footer__note">Een informatief platform in ontwikkeling voor Nederland.</span>
-        </div>
-      </footer>
+      <SiteFooter home={home} page={page} />
     </div>
   );
 }

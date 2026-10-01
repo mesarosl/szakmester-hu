@@ -141,6 +141,13 @@
     .ih-category-info__topic h3{margin:0 0 6px;color:#102a4a;font-size:15px}
     .ih-category-info__topic p{margin:0;color:#40576d;font-size:12px;line-height:1.5}
     .ih-category-info__topic a{display:inline-block;margin-top:9px;color:#9b4613;font-size:12px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+    [data-ih-category-detail-hero] .flex.items-center.gap-5{min-width:0}
+    @media(max-width:639px){
+      [data-ih-category-detail-hero] .flex.items-center.gap-5{align-items:flex-start;flex-direction:column;gap:12px}
+      [data-ih-category-detail-hero] .flex.items-center.gap-5>:last-child{width:100%;min-width:0}
+      [data-ih-category-detail-hero] h1,
+      [data-ih-category-detail-hero] p{overflow-wrap:anywhere}
+    }
     @media(max-width:650px){
       .ih-live-guide{width:calc(100% - 24px);margin:14px auto 22px}
       .ih-live-guide__body{grid-template-columns:minmax(0,1fr) 86px;gap:10px;padding:15px 15px 11px}
@@ -445,16 +452,83 @@
     const hero = document.querySelector(".job-search__hero, .job-live__hero");
     if (hero) placeGuide("job", jobSlides, hero, "before");
   }
+  function childContaining(root, element) {
+    let child = element;
+    while (child && child.parentElement !== root) child = child.parentElement;
+    return child?.parentElement === root ? child : null;
+  }
+  function categoryContent(host, pageRoot, categorySegments, pageHeading) {
+    if (!categorySegments.length) {
+      const categoryLink = Array.from(host.querySelectorAll("a[href]")).find((link) => {
+        const href = (link.getAttribute("href") || "").split(/[?#]/)[0];
+        const segments = href.startsWith(`${CATEGORY_BASE}/`)
+          ? href.slice(CATEGORY_BASE.length + 1).split("/").filter(Boolean)
+          : [];
+        return segments.length === 1;
+      });
+      if (categoryLink) {
+        return categoryLink.closest(".space-y-10") || categoryLink.closest(".py-10") || categoryLink;
+      }
+      return Array.from(pageRoot.querySelectorAll("div")).find((element) =>
+        element.classList.contains("py-10")
+      ) || null;
+    }
+
+    const subcategories = host.querySelector('section[aria-labelledby="subcategories-heading"]');
+    if (subcategories) return subcategories;
+
+    const detailHeading = Array.from(host.querySelectorAll("h2")).find((heading) =>
+      heading.textContent?.trim() === "Részletes leírás"
+    );
+    if (detailHeading) {
+      return detailHeading.closest(".grid.grid-cols-1") ||
+        detailHeading.closest(".whitespace-pre-line") ||
+        detailHeading;
+    }
+
+    const detailCopy = host.querySelector(".whitespace-pre-line");
+    if (detailCopy) {
+      let content = detailCopy;
+      while (content.parentElement && content.parentElement !== pageRoot &&
+        !content.classList.contains("py-10")) {
+        content = content.parentElement;
+      }
+      return content;
+    }
+
+    return pageHeading.closest('[class*="bg-[#0f1f4a]"]') || pageHeading;
+  }
   function scanCategory(path) {
     if (!path.startsWith(CATEGORY_BASE)) { removeByClass(".ih-category-info"); return; }
+    const host = document.querySelector("#root") || document.body;
+    const guide = host.querySelector(".ih-category-info");
     if (document.querySelector("[data-category-information], [data-category-info], [data-category-info-section], [data-category-contextual-info], .category-information-section, .category-info-section")) {
       removeByClass(".ih-category-info");
       return;
     }
-    const host = document.querySelector("#root") || document.body;
     const pageHeading = host.querySelector("h1");
-    if (!pageHeading || host.querySelector(".ih-category-info")) return;
+    if (!pageHeading) {
+      guide?.remove();
+      return;
+    }
     const categorySegments = path.slice(CATEGORY_BASE.length).split("/").filter(Boolean);
+    const pageRoot = pageHeading.closest(".min-h-screen, main") || host;
+    const categoryHero = pageHeading.closest('[class*="bg-[#0f1f4a]"]');
+    if (categorySegments.length && categoryHero &&
+      !categoryHero.hasAttribute("data-ih-category-detail-hero")) {
+      categoryHero.setAttribute("data-ih-category-detail-hero", "");
+    }
+    const primaryContent = categoryContent(host, pageRoot, categorySegments, pageHeading);
+    const anchor = childContaining(pageRoot, primaryContent) ||
+      childContaining(pageRoot, categoryHero) ||
+      childContaining(pageRoot, pageHeading);
+    if (guide) {
+      if (anchor?.parentNode && (guide.parentNode !== anchor.parentNode || anchor.nextElementSibling !== guide)) {
+        anchor.parentNode.insertBefore(guide, anchor.nextSibling);
+      }
+      return;
+    }
+
     const profession = categorySegments.length ? pageHeading?.textContent?.trim() : "";
     const context = profession ? `${profession}: ` : "";
     const categoryQuery = categorySegments.length
@@ -484,10 +558,6 @@
       topics.append(topic);
     });
     section.append(topics);
-    const categoryHero = pageHeading?.closest('[class*="bg-[#0f1f4a]"]');
-    const pageRoot = pageHeading?.closest(".min-h-screen, main");
-    const headingSection = pageRoot && Array.from(pageRoot.children).find((child) => child.contains(pageHeading));
-    const anchor = categoryHero || headingSection || pageHeading?.parentElement;
     if (anchor?.parentNode) anchor.parentNode.insertBefore(section, anchor.nextSibling);
   }
   function scan() {

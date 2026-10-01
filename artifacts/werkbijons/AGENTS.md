@@ -1,0 +1,20 @@
+# werkbijons.eu — kötelező javításátvezetés
+
+Kategórialeírások: a holland információs célú kategóriakatalógus kiadása már engedélyezett és élesben elérhető. Ez kizárólag a friss magyar élő leírásmezőkből felépített, 3 csoportos, 139 főkategóriás és 121 alkategóriás NL-katalógusra vonatkozik; azonosítóit stringként tárolja. A nyilvános kategóriaoldalak tájékoztató jellegűek, `noindex` állapotúak, `hreflang` nélküliek; regisztráció, profil- és megbízáslistázás továbbra is szünetel.
+
+## Éles holland kategóriakiadás
+
+- A tulajdonos kifejezett, minden ismert hiányjavításra kiterjedő utasítása engedélyezte ezt a korlátozott, információs kategóriakiadást. Ez nem az összes régi, 148 főkategóriás/61 alkategóriás holland tervezet minden tételének külön felülvizsgálata: ezek a régi tervezetek nem kerültek kiadásra. Jövőbeli kategóriamódosítás, új tartalom vagy funkció továbbra is külön jóváhagyást igényel.
+- A magyar élő katalógus most 139/139 fő- és 121/121 alkategória-rövid/részletes leírásmezőt tartalmaz; a korábbi, védett, egymezős javítás a 92-es gyermeket a 1050-es főszakmához tartozóként egészítette ki. Ez az NL-katalógusra adott engedély nem állítja, hogy minden ország ID-je vagy kategóriaszáma azonos.
+- A kiadás mind a 19 meglévő statikus belépőt és a gyökéroldalt új JS/CSS hivatkozásra, továbbá a három közös státusz-meta értékre frissítette. Végleges bundle: `index-CzjIUF7x.js` és `index-BNAtOoD6.css`; katalógus SHA-256: `2afaf06523631124058a898b12dd267aba4e06077512cdb2365745b69922c041`. A kiadó 25 célt publikált és visszaolvasott, köztük a PHP dispatchert, a kategória-JSON-t és a category-only `.htaccess`-t. Privát terv és eredeti mentések: `/tmp/werkbijons-category-routes-Biq2fZ/manifest.json`.
+- A natív szülő- és gyermek-URL-ek a kanonikus holland slugokat használják; a PHP dispatcher a `sourceSlug`, `sourceAliases` és `routeAliases` értékeket szülőn belül oldja fel. A publisher HTTP-próbái a főoldalt, regisztrációt, bemutatkozó oldalt, kategóriaindexet, szülő- és gyermekútvonalat (200), valamint az ismeretlen útvonalat (404) ellenőrizték. A tényleges holland böngészős journey is sikeres: friss www-s index 139 eredménnyel és 3 csoporttal; „meubels op maat” 5 találattal; teljes szülőleírás; teljes gyermekleírás és hierarchia; gyermekoldal-frissítés HTTP 200; „Wissen”/reset után 139 találat; 390px mobilnézet vízszintes túlcsordulás és böngészőhiba nélkül. Az app-preview mobil gyermekoldala tiszta. A külön Vakmensen böngészőfolyamatot nem ellenőrizték; API-írás és regisztráció nem történt.
+- Ismert, nem javított upstream viselkedés: a www nélküli `werkbijons.eu` kategória- és regisztrációs útvonalak 301-gyel a `https://www.werkbijons.eu/` gyökérre irányulnak, elveszítve az útvonalat; ezt publikáció után is újra ellenőrizték. Ez a FTP-kiadás előtti szolgáltatói viselkedés, nem a kategóriapublisher kódja. A www-s mély kategóriaútvonalak 200-at adnak.
+- A korábbi, kilenc osztrák/német és délszláv nyelvi változatot érintő kategóriamegjelenítési javítások már élesben vannak; ettől sem tekinthető minden függő országos funkció vagy taxonómia elkészültnek.
+
+Ha a szakmester.hu-n javítást alkalmazunk, ugyanazt a javítást automatikusan át kell vezetni a werkbijons.eu holland változatának minden megfelelő fő- és aloldalára is, külön kérés nélkül, ugyanabban a munkakörben.
+
+Ez az összes országos testvéroldalra vonatkozó közös szabály: szakmester.hu, fachmeister.eu (AT, DE), mojmajstor.eu (SI, HR, RS latin és cirill, BA, ME, MK), werkbijons.eu (NL).
+
+A javítás csak az összes érintett platform Loopia-éles átvezetése és ellenőrzése után tekinthető késznek. Akadály esetén külön jelezd, mely országon maradt el és miért.
+
+A helyi nyelv, márka, országadatok, jóváhagyott tartalom és jogosultságok maradjanak elkülönítve. A meglévő kategóriajóváhagyási, tartalommegőrzési és élesadat-védelmi szabályokat a központi `replit.md` tartalmazza; az automatikus hibajavítás nem írja felül ezeket.

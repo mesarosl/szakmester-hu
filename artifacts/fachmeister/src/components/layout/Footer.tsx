@@ -4,6 +4,7 @@ import { SiFacebook, SiInstagram, SiYoutube, SiTiktok } from "react-icons/si";
 import { useSiteConfig } from "@/hooks/useSiteConfig";
 import { useEffect, useRef, useState } from "react";
 import { countryPath } from "@/lib/country-routes";
+import { ExpansionVote } from "./ExpansionVote";
 
 /* ─── Canvas waving flag ──────────────────────────────────────────────────
    Draws the flag image column-by-column with a sine-wave vertical offset
@@ -305,12 +306,14 @@ export function Footer() {
         </div>
       </div>
 
+      <ExpansionVote />
+
       <footer className="bg-[#0a1628] text-white pt-14 pb-6 mt-auto">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-10">
             {/* Column 1 */}
             <div className="md:col-span-1 flex flex-col gap-4">
-              <Link href="/" className="inline-block">
+              <Link href={country ? countryPath(country, "/") : "/"} className="inline-block">
                 <span className="text-3xl font-black tracking-tight">
                   <span className="text-[#f97316]">FACH</span>
                   <span className="text-white">MEISTER</span>
@@ -318,7 +321,11 @@ export function Footer() {
                 </span>
               </Link>
               <p className="text-gray-400 text-sm leading-relaxed">
-                Österreichs & Deutschlands zuverlässigstes Handwerker-Portal. Finden Sie den richtigen Fachmann oder registrieren Sie sich als Handwerker!
+                {country
+                  ? country === "at"
+                    ? "Informationen und geprüfte Gewerke für Österreich. Öffentliche Einträge und neue Einreichungen sind derzeit pausiert."
+                    : "Informationen und geprüfte Gewerke für Deutschland. Öffentliche Einträge und neue Einreichungen sind derzeit pausiert."
+                  : "Österreichs & Deutschlands zuverlässigstes Handwerker-Portal. Finden Sie den richtigen Fachmann oder registrieren Sie sich als Handwerker!"}
               </p>
               <div className="flex gap-2 text-gray-400">
                 {siteConfig.facebook && <a href={siteConfig.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="flex min-h-11 min-w-11 items-center justify-center hover:text-[#f97316] transition-colors"><SiFacebook className="w-5 h-5" /></a>}
@@ -332,14 +339,18 @@ export function Footer() {
             <div className="flex flex-col gap-3">
               <h3 className="text-sm font-black uppercase tracking-widest text-white/50 mb-1">Navigation</h3>
               <ul className="flex flex-col gap-2 text-sm text-gray-400">
-                <li><Link href="/"                    className="hover:text-white transition-colors">Startseite</Link></li>
+                <li><Link href={country ? countryPath(country, "/") : "/"} className="hover:text-white transition-colors">{country ? `Startseite ${country === "at" ? "Österreich" : "Deutschland"}` : "Startseite"}</Link></li>
                 <li><Link href={country ? countryPath(country, "/masters-search") : "/meister"} className="hover:text-white transition-colors">{country ? "Fachbetriebssuche" : "Handwerker-Suche"}</Link></li>
                 <li><Link href={country ? countryPath(country, "/jobs") : "/jobborse"} className="hover:text-white transition-colors">{country ? "Aufträge · Status" : "Jobbörse"}</Link></li>
+                <li><Link href={country ? countryPath(country, "/worker-search") : "/arbeitssuchende"} className="hover:text-white transition-colors">{country ? "Arbeitssuchende" : "Arbeitssuchende"}</Link></li>
                 <li><Link href={country ? countryPath(country, "/tips") : "/tipps-tricks"} className="hover:text-white transition-colors">Tipps &amp; Tricks</Link></li>
                 <li><Link href={country ? countryPath(country, "/categories") : "/berufe"} className="hover:text-white transition-colors">{country ? "Gewerke" : "Berufsübersicht"}</Link></li>
                 <li><Link href={country ? countryInfoPath : "/inserat-aufgeben"} className="hover:text-white transition-colors">{country ? "Einreichungen pausiert · Status" : "Inserat aufgeben"}</Link></li>
                 <li><Link href={country ? countryPath(country, "/ads") : "/werbematerialien"} className="hover:text-white transition-colors">{country ? "Werbung & Preise" : "Werbematerialien"}</Link></li>
                 <li><Link href={country ? countryPath(country, "/contact") : "/kontakt"} className="hover:text-white transition-colors">Kontakt</Link></li>
+                {country && <li><Link href="/" className="hover:text-white transition-colors">Portalübersicht</Link></li>}
+                {country && <li><Link href="/at" className="hover:text-white transition-colors">Österreich</Link></li>}
+                {country && <li><Link href="/de" className="hover:text-white transition-colors">Deutschland</Link></li>}
               </ul>
             </div>
 
@@ -363,6 +374,18 @@ export function Footer() {
             <div className="flex flex-col gap-3">
               <h3 className="text-sm font-black uppercase tracking-widest text-white/50 mb-1">Kontakt</h3>
               <ul className="flex flex-col gap-3 text-sm text-gray-400">
+                {country ? (
+                  <>
+                    <li className="flex items-start gap-2">
+                      <MapPin className="w-4 h-4 text-[#f97316] shrink-0 mt-0.5" />
+                      <span>Für diesen Markt sind keine öffentlichen Kontakt- oder Adressangaben bestätigt.</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <Mail className="w-4 h-4 text-[#f97316] shrink-0 mt-0.5" />
+                      <Link href={countryPath(country, "/contact")} className="hover:text-white transition-colors">Kontakt- und Informationsstatus</Link>
+                    </li>
+                  </>
+                ) : <>
                 <li className="flex items-start gap-2">
                   <Phone className="w-4 h-4 text-[#f97316] shrink-0 mt-0.5" />
                   <a href={siteConfig.phoneHref} className="hover:text-white transition-colors">{siteConfig.phone}</a>
@@ -375,13 +398,14 @@ export function Footer() {
                   <MapPin className="w-4 h-4 text-[#f97316] shrink-0 mt-0.5" />
                   <span>{siteConfig.address}</span>
                 </li>
+                </>}
               </ul>
             </div>
           </div>
 
           <div className="pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-3 text-sm text-gray-500">
             <p>© {new Date().getFullYear()} FACHMEISTER.EU — Alle Rechte vorbehalten.</p>
-            <p>Österreichs &amp; Deutschlands Handwerker-Plattform</p>
+            <p>{country ? `Fachmeister · ${country === "at" ? "Österreich" : "Deutschland"}` : "Österreichs & Deutschlands Handwerker-Plattform"}</p>
           </div>
         </div>
       </footer>

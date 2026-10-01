@@ -1,0 +1,22 @@
+# mojmajstor.eu — kötelező javításátvezetés
+
+Kategórialeírások: minden ország és mindkét szerb írásmód a meglévő helyi rövid szöveget jelenítse meg a kategóriakártyán és alkategória-hivatkozáson. A részletes szöveg megmarad; hosszú cím vagy bevezető mobilon sem vágódhat le. Nincs katalógus- vagy szövegátírás.
+
+Ha a szakmester.hu-n javítást alkalmazunk, ugyanazt a javítást automatikusan át kell vezetni a mojmajstor.eu minden megfelelő országos fő- és aloldalára is, külön kérés nélkül, ugyanabban a munkakörben.
+
+Helyi hatókör: Szlovénia, Horvátország, Szerbia latin és cirill változata, Bosznia-Hercegovina, Montenegró és Észak-Macedónia.
+
+Ez az összes országos testvéroldalra vonatkozó közös szabály: szakmester.hu, fachmeister.eu (AT, DE), mojmajstor.eu (SI, HR, RS latin és cirill, BA, ME, MK), werkbijons.eu (NL).
+
+A javítás csak az összes érintett platform Loopia-éles átvezetése és ellenőrzése után tekinthető késznek. Akadály esetén külön jelezd, mely országon maradt el és miért.
+
+A helyi nyelv és a választott szerb írásmód a teljes felületen érvényesüljön; márka, országadatok, jóváhagyott tartalom és jogosultságok maradjanak elkülönítve. A meglévő kategóriajóváhagyási, tartalommegőrzési és élesadat-védelmi szabályokat a központi `replit.md` tartalmazza; az automatikus hibajavítás nem írja felül ezeket.
+
+## Éles állapot — országos oldalak
+
+- A korábbi, kilenc osztrák/német és délszláv nyelvi változatot érintő kategóriamegjelenítési javítások már élesben vannak; ez nem igazolja az összes országos modul vagy taxonómia azonosságát.
+- A WerkBijOns holland oldalon külön, információs célú kategóriakatalógus jelent meg: 3 csoport, 139 főszakma és 121 alkategória, a friss magyar élő leírásmezőkből származó szövegekkel és stringként tárolt azonosítókkal. Ez nem jelenti, hogy a többi ország azonos ID-ket vagy elemszámokat használ.
+- A holland kiadás az összes 19 meglévő belépőoldal és a gyökéroldal JS/CSS hivatkozását, valamint a három közös státusz-meta mezőt frissítette. Az új `index-CzjIUF7x.js` és `index-BNAtOoD6.css` bájtra visszaolvasott; a katalógus SHA-256: `2afaf06523631124058a898b12dd267aba4e06077512cdb2365745b69922c041`. A PHP dispatcher, JSON és category-only `.htaccess` kiadása 25 célon sikeres volt.
+- A holland natív szülő/gyermek kategória-URL-ek és deklarált forrás-/útvonalaliasok működnek; a kategóriaoldalak `noindex` állapotúak és nincs `hreflang`. A regisztráció, profil- és megbízáslistázás továbbra is szünetel.
+- A tulajdonos kifejezett, minden ismert hiányjavításra kiterjedő utasítása engedélyezte ezt a korlátozott holland információs katalógus-kiadást; ez nem az 148/61 régi holland tervezet minden tételének külön felülvizsgálata, és nem szünteti meg a jövőbeni kategóriamódosítások jóváhagyási szabályát. Ne tekintsd a platform összes függő funkcióját késznek.
+- A kiadó HTTP-próbái sikeresek voltak (főoldal, regisztráció/névjegy, index, szülő, gyermek, ismeretlen útvonal 404). A holland kategóriaút böngészőben is sikeres: az index 139 találatot/3 csoportot mutatott, a „meubels op maat” keresés 5 találatot adott, a szülő- és gyermekleírás/hierarchia megjelent, gyermekfrissítés HTTP 200-at adott, a „Wissen” visszaállított 139 találatot, és a 390px mobilnézet nem túlcsordult; nem volt böngészőhiba, az app-preview gyermekoldala is tiszta. Külön vakmensen-böngészőellenőrzés nem történt; API-írás és regisztráció sem. A www nélküli kategória-/regisztrációs útvonal útvonalvesztő 301-je publikáció után is megerősítést kapott; a www-s mélylinkek 200-at adnak.

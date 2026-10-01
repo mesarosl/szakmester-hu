@@ -44,3 +44,15 @@ On a failed multi-file release, newly introduced fixed-name executable endpoints
 **Why:** A PHP/API endpoint becomes accessible immediately after upload, independently of whether the new frontend entry was activated. Leaving it behind can expose a partially upgraded backend even after the old HTML is restored.
 
 **How to apply:** Track which files this release actually introduced or replaced; restore or remove only those still matching this release's bytes. Never remove or overwrite an externally changed target or mutable production data during recovery.
+
+Preview prefixes and standalone Loopia root deployments are distinct release targets; a successful preview-targeted build is not a valid standalone release.
+
+**Why:** A successful build with the preview prefix still generates the wrong asset and navigation paths for the standalone domain. The checked publisher correctly rejects that build before uploading.
+
+**How to apply:** Validate assets and navigation against the actual publication target and all deep-link entries. Do not change the managed preview prefix to fix a standalone release.
+
+Capture the verified pre-release asset digests before rebuilding.
+
+**Why:** A rebuild overwrites the output folder, and a previously published release may not be represented by Git HEAD. The evidence needed to distinguish a safe update from production/source drift can otherwise disappear.
+
+**How to apply:** First establish the source-to-live byte match and preserve its digests; then require the live files to still match that reviewed baseline before publishing. Never waive a mismatch by simply accepting whatever is currently on the server.

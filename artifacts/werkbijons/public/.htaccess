@@ -1,0 +1,5 @@
+RewriteEngine On
+RewriteRule ^categorieen/index\.php$ - [L]
+RewriteRule ^categorieen/?$ /categorieen/index.php [L]
+RewriteRule ^categorieen/([^/]+)/?$ /categorieen/index.php [L]
+RewriteRule ^categorieen/([^/]+)/([^/]+)/?$ /categorieen/index.php [L]

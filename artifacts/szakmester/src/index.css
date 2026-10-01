@@ -3,6 +3,13 @@
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
 
+@media (max-width: 639px) {
+  .category-detail-hero__row { align-items: flex-start; flex-direction: column; gap: 0.75rem; }
+  .category-detail-hero__copy { width: 100%; }
+  .category-detail-hero__copy h1,
+  .category-detail-hero__copy p { overflow-wrap: anywhere; }
+}
+
 /* Paid inventory keeps its placement and content; only the surrounding visual surface changes. */
 .banner-region { width: 100%; padding: 1.25rem max(1rem, calc((100vw - 72rem) / 2)); background: transparent; }
 .banner-region--middle { padding-top: 2.25rem; padding-bottom: 2.25rem; }

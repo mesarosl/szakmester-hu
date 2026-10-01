@@ -138,11 +138,11 @@ export function KategoriaLeiras() {
                 <ArrowLeft className="w-4 h-4" />
                 Mesterségek leírása
               </Link>
-              <div className="flex items-center gap-5">
+              <div className="category-detail-hero__row flex items-center gap-5">
                 <div className="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center shrink-0">
                    <CategoryGlyph icon={catItem?.emoji} size={32} />
                 </div>
-                <div>
+                <div className="category-detail-hero__copy min-w-0">
                   {catGroup && (
                     <div className="text-white/60 text-sm font-semibold mb-1">{catGroup.label}</div>
                   )}
