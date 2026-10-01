@@ -5,6 +5,7 @@ header('Content-Type: application/json; charset=UTF-8');
 header('Cache-Control: no-store');
 const MAX_SUBMISSION_BYTES = 65536;
 require_once __DIR__ . '/taxonomy-validation.php';
+require_once __DIR__ . '/country-job-publication.php';
 
 function respond(int $status, array $payload): void
 {
@@ -58,7 +59,6 @@ if (!in_array($country, $countries, true)) {
 }
 
 $root = dirname(__DIR__);
-$dataDir = $root . '/data-' . $country;
 $adminDataDir = $root . '/admin-data-' . $country;
 
 function value(array $input, string $key, int $max = 5000): string
@@ -74,6 +74,29 @@ function textLength(string $value): int
     if (function_exists('mb_strlen')) return mb_strlen($value);
     preg_match_all('/./us', $value, $characters);
     return count($characters[0] ?? str_split($value));
+}
+
+function ensureProtectedAdminDataDirectory(string $adminDataDir): void
+{
+    if (!is_dir($adminDataDir) && !mkdir($adminDataDir, 0755, true) && !is_dir($adminDataDir)) {
+        throw new RuntimeException('Could not create the country moderation directory.');
+    }
+    $protectFile = $adminDataDir . '/.htaccess';
+    if (!file_exists($protectFile)) {
+        $handle = @fopen($protectFile, 'x');
+        if ($handle !== false) {
+            $contents = "RewriteEngine On\nRewriteRule ^ - [F,L]\n";
+            $written = fwrite($handle, $contents);
+            $flushed = fflush($handle);
+            fclose($handle);
+            if ($written !== strlen($contents) || !$flushed) {
+                throw new RuntimeException('Could not protect the country moderation directory.');
+            }
+        } elseif (!file_exists($protectFile)) {
+            throw new RuntimeException('Could not protect the country moderation directory.');
+        }
+    }
+    country_job_assert_protected_dir($adminDataDir);
 }
 
 function appendPending(string $file, array $record, int $idFloor = 0): int
@@ -135,22 +158,17 @@ try {
             'images' => [],
             'approved' => false,
             'rejected' => false,
+            'status' => 'pending',
             'createdAt' => date('Y-m-d H:i:s'),
             'submissionCountry' => $country,
             'source' => 'public-form',
         ];
-        if (!is_dir($adminDataDir) && !mkdir($adminDataDir, 0755, true) && !is_dir($adminDataDir)) {
-            throw new RuntimeException('Could not create the country moderation directory.');
+        ensureProtectedAdminDataDirectory($adminDataDir);
+        country_job_append_pending_job($country, $adminDataDir, $record);
+        if (!is_int($record['id'] ?? null)) {
+            throw new RuntimeException('The country job queue did not assign a valid pending ID.');
         }
-        $protectFile = $adminDataDir . '/.htaccess';
-        if (!file_exists($protectFile) && file_put_contents($protectFile, "Deny from all\n") === false) {
-            throw new RuntimeException('Could not protect the country moderation directory.');
-        }
-        $publicJobsFile = $dataDir . '/jobs-munkaborze.json';
-        $publicJobs = file_exists($publicJobsFile) ? json_decode((string)file_get_contents($publicJobsFile), true) : [];
-        if (!is_array($publicJobs)) throw new RuntimeException('The country jobs file contains invalid JSON.');
-        $jobIds = array_map(static fn($row) => is_array($row) ? (int)($row['id'] ?? 0) : 0, $publicJobs);
-        $id = appendPending($adminDataDir . '/pending-jobs.json', $record, $jobIds ? max($jobIds) : 0);
+        $id = $record['id'];
     } elseif ($type === 'seeker') {
         $required = ['name' => 2, 'county' => 2, 'city' => 2, 'parentCategory' => 2, 'specialty' => 2, 'workHistory' => 30];
         $record = [];
@@ -189,13 +207,7 @@ try {
         if ($record['phone'] === '' && !$record['email']) {
             respond(422, ['error' => 'Provide a phone number or email address.']);
         }
-        if (!is_dir($adminDataDir) && !mkdir($adminDataDir, 0755, true) && !is_dir($adminDataDir)) {
-            throw new RuntimeException('Could not create the country moderation directory.');
-        }
-        $protectFile = $adminDataDir . '/.htaccess';
-        if (!file_exists($protectFile) && file_put_contents($protectFile, "Deny from all\n") === false) {
-            throw new RuntimeException('Could not protect the country moderation directory.');
-        }
+        ensureProtectedAdminDataDirectory($adminDataDir);
         $id = appendPending($adminDataDir . '/pending-munkas.json', $record);
     } else {
         respond(400, ['error' => 'Unsupported submission type.']);
@@ -207,6 +219,8 @@ try {
         'status' => 'pending',
         'message' => 'Submission received and waiting for moderation.',
     ]);
+} catch (CountryJobConflictException $error) {
+    respond(409, ['error' => $error->getMessage()]);
 } catch (Throwable $error) {
     error_log('MojMajstor pending submission failed: ' . $error->getMessage());
     respond(500, ['error' => 'We could not save your submission. Please try again later.']);

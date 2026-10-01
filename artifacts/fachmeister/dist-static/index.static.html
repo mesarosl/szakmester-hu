@@ -65,8 +65,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-    <script type="module" crossorigin src="/assets/index.static-MzaxB61e.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-VnyePVCX.css">
+    <script type="module" crossorigin src="/assets/index.static-sZdS2mJ2.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BrYggXvc.css">
   </head>
   <body>
     <div id="root"></div>
@@ -74,7 +74,11 @@
       (function() {
         var path = window.location.pathname;
         var hash = window.location.hash;
-        if (path && path !== '/' && !hash) {
+        if ((path === '/fachleute' || path === '/fachleute/') && !hash) {
+          window.location.replace('/#/meister' + window.location.search);
+        } else if (hash === '#/fachleute' || hash.indexOf('#/fachleute?') === 0) {
+          window.location.replace('/#/meister' + hash.slice('#/fachleute'.length));
+        } else if (path && path !== '/' && !hash) {
           window.location.replace('/#' + path + window.location.search);
         }
       })();

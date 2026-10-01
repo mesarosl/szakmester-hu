@@ -57,14 +57,20 @@ if (!is_dir(ADM_DIR) && !@mkdir(ADM_DIR, 0750, true) && !is_dir(ADM_DIR)) {
     exit('Protected admin data directory is unavailable.');
 }
 
+require_once __DIR__ . '/../php/country-job-publication.php';
+
 $htFile = ADM_DIR . '.htaccess';
 $htContents = is_file($htFile) ? @file_get_contents($htFile) : '';
 if (!is_string($htContents)) {
     http_response_code(503);
     exit('Protected admin data access rules cannot be checked.');
 }
-if (!preg_match('/^\s*Deny\s+from\s+all\s*$/mi', $htContents)) {
-    $protectedContents = $htContents === '' ? "Deny from all\n" : rtrim($htContents) . "\nDeny from all\n";
+if (!cpl_has_unscoped_deny_rule($htContents)) {
+    if (file_exists($htFile)) {
+        http_response_code(503);
+        exit('Existing protected admin data access rules require reviewed provisioning.');
+    }
+    $protectedContents = "RewriteEngine On\nRewriteRule ^ - [F,L]\n";
     $protectedBytes = @file_put_contents($htFile, $protectedContents, LOCK_EX);
     if ($protectedBytes !== strlen($protectedContents)) {
         http_response_code(503);
@@ -72,7 +78,7 @@ if (!preg_match('/^\s*Deny\s+from\s+all\s*$/mi', $htContents)) {
     }
 }
 $htVerify = @file_get_contents($htFile);
-if (!is_string($htVerify) || !preg_match('/^\s*Deny\s+from\s+all\s*$/mi', $htVerify)) {
+if (!is_string($htVerify) || !cpl_has_unscoped_deny_rule($htVerify)) {
     http_response_code(503);
     exit('Protected admin data directory is not secured.');
 }
@@ -269,6 +275,71 @@ function writeJson(string $f, array $d): void {
     if ($f === PENDING_MUNKAS_FILE || $f === PENDING_JOBS_FILE || $f === SUBCATEGORIES_FILE) {
         @chmod($f, 0600);
     }
+}
+function writeModeratedJobs(array $jobs, ?array $pendingJobs = null): bool {
+    try {
+        country_job_write_publication_with_pending(COUNTRY, ADM_DIR, DATA_DIR, $jobs, $pendingJobs);
+        unset($GLOBALS['country_job_request_snapshots'][rtrim(ADM_DIR, DIRECTORY_SEPARATOR)]);
+        return true;
+    } catch (RuntimeException $e) {
+        if ($e->getCode() !== 409) throw $e;
+        global $msg, $msgType, $action;
+        $GLOBALS['jobWriteConflict'] = true;
+        http_response_code(409);
+        $msg = $e->getMessage();
+        $msgType = 'warning';
+        $action = '';
+        return false;
+    }
+}
+function readAdminProfiles(string $type): array {
+    return cpl_read_admin_profiles(COUNTRY, ADM_DIR, DATA_DIR, $type);
+}
+function nextAdminProfileId(string $type): int {
+    return cpl_next_public_profile_id(COUNTRY, ADM_DIR, DATA_DIR, $type);
+}
+function writeAdminProfiles(string $type, array $rows): array {
+    try {
+        return cpl_save_admin_profiles(COUNTRY, ADM_DIR, DATA_DIR, $type, $rows);
+    } catch (RuntimeException $e) {
+        if ($e->getCode() !== 409) throw $e;
+        global $msg, $msgType, $action;
+        $GLOBALS['profileWriteConflict'] = true;
+        http_response_code(409);
+        $msg = $e->getMessage();
+        $msgType = 'warning';
+        $action = '';
+        try {
+            return cpl_read_admin_profiles(COUNTRY, ADM_DIR, DATA_DIR, $type);
+        } catch (Throwable $readError) {
+            return $rows;
+        }
+    }
+}
+function findAdminProfileIndex(array $rows, string $submissionId, array $candidate): ?int {
+    foreach ($rows as $index => $row) {
+        if (($row['submissionId'] ?? null) === $submissionId) return $index;
+    }
+    $email = strtolower(trim((string)($candidate['email'] ?? '')));
+    $phone = preg_replace('/\D+/', '', (string)($candidate['phone'] ?? ''));
+    $name = strtolower(trim((string)($candidate['name'] ?? '')));
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($phone) < 6 || $name === '') return null;
+    foreach ($rows as $index => $row) {
+        if (($row['source'] ?? '') !== 'php-admin'
+            || strtolower(trim((string)($row['email'] ?? ''))) !== $email
+            || preg_replace('/\D+/', '', (string)($row['phone'] ?? '')) !== $phone
+            || strtolower(trim((string)($row['name'] ?? ''))) !== $name) {
+            continue;
+        }
+        foreach (['category', 'specialty', 'city'] as $field) {
+            $candidateValue = strtolower(trim((string)($candidate[$field] ?? '')));
+            if ($candidateValue !== '' && strtolower(trim((string)($row[$field] ?? ''))) !== $candidateValue) {
+                continue 2;
+            }
+        }
+        return $index;
+    }
+    return null;
 }
 function nextId(array $items): int {
     if (empty($items)) return 1;
@@ -602,6 +673,8 @@ $id     = isset($_GET['id']) ? (int)$_GET['id'] : null;
 $pendingId = isset($_GET['pending_id']) && ctype_digit((string)$_GET['pending_id']) ? (int)$_GET['pending_id'] : null;
 $msg    = '';
 $msgType = 'success';
+$GLOBALS['profileWriteConflict'] = false;
+$GLOBALS['jobWriteConflict'] = false;
 
 // Jogosultság-ellenőrzés
 $tabPerms = [
@@ -641,8 +714,6 @@ if (in_array($action, $csrfProtectedActions[$tab] ?? [], true) &&
 $queueFileToLock = null;
 if ($tab === 'pending' && in_array($action, ['approve-munkas', 'reject-munkas', 'save-munkas-edit'], true)) {
     $queueFileToLock = PENDING_MUNKAS_FILE;
-} elseif ($tab === 'jobs' && in_array($action, ['approve-private', 'reject-private'], true)) {
-    $queueFileToLock = PENDING_JOBS_FILE;
 } elseif ($tab === 'subcategories' && in_array($action, ['save', 'delete'], true)) {
     $queueFileToLock = SUBCATEGORIES_FILE;
 }
@@ -755,16 +826,16 @@ if ($tab === 'subcategories' && isAdmin()) {
 
 // ── MESTEREK ──────────────────────────────────────────────────────────────────
 if ($tab === 'masters') {
-    $masters = readJson(MASTERS_FILE);
+    $masters = readAdminProfiles('masters');
     if ($action === 'delete' && $id && canDo('masters')) {
         $masters = array_values(array_filter($masters, fn($m) => $m['id'] !== $id));
-        writeJson(MASTERS_FILE, $masters);
-        $msg = 'Mester törölve.'; $action = '';
+        $masters = writeAdminProfiles('masters', $masters);
+        if (!$GLOBALS['profileWriteConflict']) { $msg = 'Mester törölve.'; $action = ''; }
     }
     if ($action === 'save' && $_SERVER['REQUEST_METHOD'] === 'POST' && canDo('masters')) {
         $ex = $id ? (current(array_filter($masters, fn($m) => $m['id'] === $id)) ?: []) : [];
         $item = array_merge($ex, [
-            'id'          => $id ?? nextId($masters),
+            'id'          => $id ?? nextAdminProfileId('masters'),
             'name'        => trim($_POST['name'] ?? ''),
             'category'    => trim($_POST['category'] ?? ''),
             'city'        => trim($_POST['city'] ?? ''),
@@ -775,6 +846,10 @@ if ($tab === 'masters') {
             'description' => trim($_POST['description'] ?? ''),
             'rating'      => (float)($_POST['rating'] ?? 5.0),
             'views'       => (int)($_POST['views'] ?? 0),
+            'approved'    => $ex['approved'] ?? true,
+            'isApproved'  => $ex['isApproved'] ?? true,
+            'status'      => $ex['status'] ?? 'approved',
+            'countryCode' => strtoupper(COUNTRY),
             'facebook'    => trim($_POST['facebook'] ?? '') ?: null,
             'instagram'   => trim($_POST['instagram'] ?? '') ?: null,
             'tiktok'      => trim($_POST['tiktok'] ?? '') ?: null,
@@ -785,44 +860,69 @@ if ($tab === 'masters') {
         ]);
         if ($id) { foreach ($masters as &$m) { if ($m['id'] === $id) { $m = $item; break; } } }
         else { $masters[] = $item; }
-        writeJson(MASTERS_FILE, $masters);
+        $masters = writeAdminProfiles('masters', $masters);
 
-        // ── Overrides mentése admin-data/-ba (deploy nem írja felül) ──
-        $overridesFile = ADM_DIR . 'masters-overrides.json';
-        $overrides = readJson($overridesFile);
-        if (!is_array($overrides)) $overrides = [];
-        $overrides[(string)$item['id']] = array_filter([
-            'facebook'  => $item['facebook']  ?? null,
-            'instagram' => $item['instagram'] ?? null,
-            'tiktok'    => $item['tiktok']    ?? null,
-            'youtube'   => $item['youtube']   ?? null,
-            'whatsapp'  => $item['whatsapp']  ?? null,
-            'viber'     => $item['viber']     ?? null,
-            'website'   => $item['website']   ?? null,
-            'phone'     => $item['phone']     ?? null,
-            'email'     => $item['email']     ?? null,
-        ], fn($v) => $v !== null && $v !== '');
-        writeJson($overridesFile, $overrides);
-
-        $msg = $id ? 'Mester módosítva — social linkek elmentve.' : 'Új mester hozzáadva.';
+        if (!$GLOBALS['profileWriteConflict']) {
+            // ── Overrides mentése admin-data/-ba (deploy nem írja felül) ──
+            $overridesFile = ADM_DIR . 'masters-overrides.json';
+            $overrides = readJson($overridesFile);
+            if (!is_array($overrides)) $overrides = [];
+            $overrides[(string)$item['id']] = array_filter([
+                'facebook'  => $item['facebook']  ?? null,
+                'instagram' => $item['instagram'] ?? null,
+                'tiktok'    => $item['tiktok']    ?? null,
+                'youtube'   => $item['youtube']   ?? null,
+                'whatsapp'  => $item['whatsapp']  ?? null,
+                'viber'     => $item['viber']     ?? null,
+                'website'   => $item['website']   ?? null,
+                'phone'     => $item['phone']     ?? null,
+                'email'     => $item['email']     ?? null,
+            ], fn($v) => $v !== null && $v !== '');
+            writeJson($overridesFile, $overrides);
+            $msg = $id ? 'Mester módosítva — social linkek elmentve.' : 'Új mester hozzáadva.';
+        }
         $id = null; $action = '';
     }
 }
 
 // ── MUNKÁSOK ──────────────────────────────────────────────────────────────────
 if ($tab === 'workers') {
-    $workers = readJson(WORKERS_FILE);
+    $workers = readAdminProfiles('workers');
     if ($action === 'delete' && $id && canDo('workers')) {
         $workers = array_values(array_filter($workers, fn($w) => $w['id'] !== $id));
-        writeJson(WORKERS_FILE, $workers); $msg = 'Munkás törölve.'; $action = '';
+        $workers = writeAdminProfiles('workers', $workers);
+        if (!$GLOBALS['profileWriteConflict']) { $msg = 'Munkás törölve.'; $action = ''; }
     }
     if ($action === 'approve' && $id && canDo('workers')) {
-        foreach ($workers as &$w) { if ($w['id'] === $id) { $w['isApproved'] = true; $w['approvedAt'] = nowStr(); break; } }
-        writeJson(WORKERS_FILE, $workers); $msg = 'Munkás jóváhagyva.'; $action = '';
+        foreach ($workers as &$w) {
+            if ($w['id'] === $id) {
+                $w['isApproved'] = true;
+                $w['approved'] = true;
+                $w['status'] = 'approved';
+                $w['rejected'] = false;
+                $w['approvedAt'] = nowStr();
+                unset($w['rejectedAt']);
+                break;
+            }
+        }
+        unset($w);
+        $workers = writeAdminProfiles('workers', $workers);
+        if (!$GLOBALS['profileWriteConflict']) { $msg = 'Munkás jóváhagyva.'; $action = ''; }
     }
     if ($action === 'reject' && $id && canDo('workers')) {
-        foreach ($workers as &$w) { if ($w['id'] === $id) { $w['isApproved'] = false; $w['rejectedAt'] = nowStr(); break; } }
-        writeJson(WORKERS_FILE, $workers); $msg = 'Munkás elutasítva.'; $action = '';
+        foreach ($workers as &$w) {
+            if ($w['id'] === $id) {
+                $w['isApproved'] = false;
+                $w['approved'] = false;
+                $w['status'] = 'rejected';
+                $w['rejected'] = true;
+                $w['rejectedAt'] = nowStr();
+                break;
+            }
+        }
+        unset($w);
+        $workers = writeAdminProfiles('workers', $workers);
+        if (!$GLOBALS['profileWriteConflict']) { $msg = 'Munkás elutasítva.'; $action = ''; }
     }
     if ($action === 'save' && $id && canDo('workers')) {
         foreach ($workers as &$w) {
@@ -840,17 +940,17 @@ if ($tab === 'workers') {
             }
         }
         unset($w);
-        writeJson(WORKERS_FILE, $workers);
-        $msg = 'Munkás adatai mentve.'; $action = '';
+        $workers = writeAdminProfiles('workers', $workers);
+        if (!$GLOBALS['profileWriteConflict']) { $msg = 'Munkás adatai mentve.'; $action = ''; }
     }
 }
 
 // ── HIRDETÉSEK (munkabörze) ───────────────────────────────────────────────────
 if ($tab === 'jobs') {
-    $jobs = readJson(JOBS_FILE);
+    $jobs = country_job_read_admin_jobs(COUNTRY, ADM_DIR);
 
     if ($action === 'approve-private' && $pendingId && canDo('jobs')) {
-        $privateJobs = readJson(PENDING_JOBS_FILE);
+        $privateJobs = country_job_read_pending_jobs(COUNTRY, ADM_DIR);
         $pendingJob = null;
         foreach ($privateJobs as $index => $candidate) {
             if ((int)($candidate['id'] ?? 0) === $pendingId && ($candidate['status'] ?? '') === 'pending') {
@@ -889,7 +989,7 @@ if ($tab === 'jobs') {
                 if ($selectedSubcategoryId > 0) {
                     $publishedJob['subcategory'] = (string)$currentSubcategory['name'];
                 }
-                $publishedJob['id'] = nextId($jobs);
+                $publishedJob['id'] = country_job_allocate_public_id(COUNTRY, ADM_DIR);
                 $publishedJob['submissionId'] = $pendingId;
                 $publishedJob['approved'] = true;
                 $publishedJob['rejected'] = false;
@@ -898,7 +998,6 @@ if ($tab === 'jobs') {
                 $publishedJob['durationDays'] = $days;
                 $publishedJob['expiresAt'] = addDays($days);
                 $jobs[] = $publishedJob;
-                writeJson(JOBS_FILE, $jobs);
                 $publicId = (int)$publishedJob['id'];
             }
             foreach ($privateJobs as &$privateJob) {
@@ -910,8 +1009,9 @@ if ($tab === 'jobs') {
                 }
             }
             unset($privateJob);
-            writeJson(PENDING_JOBS_FILE, $privateJobs);
-            $msg = 'Auftrag geprüft und in der öffentlichen JSON-Datei freigegeben.';
+            if (writeModeratedJobs($jobs, $privateJobs)) {
+                $msg = 'Auftrag geprüft und in der öffentlichen JSON-Datei freigegeben.';
+            }
             }
         } else {
             $msg = 'Dieser Auftrag ist nicht mehr zur Freigabe verfügbar.';
@@ -921,7 +1021,7 @@ if ($tab === 'jobs') {
     }
 
     if ($action === 'reject-private' && $pendingId && canDo('jobs')) {
-        $privateJobs = readJson(PENDING_JOBS_FILE);
+        $privateJobs = country_job_read_pending_jobs(COUNTRY, ADM_DIR);
         $found = false;
         foreach ($privateJobs as &$privateJob) {
             if ((int)($privateJob['id'] ?? 0) === $pendingId && ($privateJob['status'] ?? '') === 'pending') {
@@ -934,8 +1034,9 @@ if ($tab === 'jobs') {
         }
         unset($privateJob);
         if ($found) {
-            writeJson(PENDING_JOBS_FILE, $privateJobs);
-            $msg = 'Auftrag abgelehnt; er bleibt ausschließlich in der privaten Warteschlange.';
+            if (writeModeratedJobs($jobs, $privateJobs)) {
+                $msg = 'Auftrag abgelehnt; er bleibt ausschließlich in der privaten Warteschlange.';
+            }
         } else {
             $msg = 'Dieser Auftrag ist nicht mehr zur Ablehnung verfügbar.';
             $msgType = 'warning';
@@ -957,13 +1058,14 @@ if ($tab === 'jobs') {
                 break;
             }
         }
-        writeJson(JOBS_FILE, $jobs); $msg = "Hirdetés jóváhagyva — {$days} napra."; $action = '';
+        if (writeModeratedJobs($jobs)) { $msg = "Hirdetés jóváhagyva — {$days} napra."; $action = ''; }
     }
 
     if ($action === 'reject' && $id && canDo('jobs')) {
         $checks = (array)($_POST['reject_reasons'] ?? []);
         $free   = trim($_POST['reason'] ?? '');
         $reason = buildRejectReasons($checks, $free) ?: 'Nem megfelelő tartalom';
+        $rejectionEmail = null;
         foreach ($jobs as &$j) {
             if ($j['id'] === $id) {
                 $j['approved']        = false;
@@ -972,23 +1074,28 @@ if ($tab === 'jobs') {
                 $j['rejectReasons']   = $checks;
                 $j['rejectedAt']      = nowStr();
                 if (!empty($j['email'])) {
-                    sendRejectionEmail($j['email'], $j['posterName'] ?? 'Feladó', $j['title'] ?? 'Hirdetés', $reason);
+                    $rejectionEmail = [$j['email'], $j['posterName'] ?? 'Feladó', $j['title'] ?? 'Hirdetés'];
                 }
                 break;
             }
         }
-        writeJson(JOBS_FILE, $jobs); $msg = 'Hirdetés elutasítva — értesítő email elküldve.'; $action = '';
+        if (writeModeratedJobs($jobs)) {
+            if (is_array($rejectionEmail)) {
+                sendRejectionEmail($rejectionEmail[0], $rejectionEmail[1], $rejectionEmail[2], $reason);
+            }
+            $msg = 'Hirdetés elutasítva — értesítő email elküldve.'; $action = '';
+        }
     }
 
     if ($action === 'delete' && $id && canDo('jobs')) {
         $jobs = array_values(array_filter($jobs, fn($j) => $j['id'] !== $id));
-        writeJson(JOBS_FILE, $jobs); $msg = 'Hirdetés törölve.'; $action = '';
+        if (writeModeratedJobs($jobs)) { $msg = 'Hirdetés törölve.'; $action = ''; }
     }
 
     if ($action === 'save' && $_SERVER['REQUEST_METHOD'] === 'POST' && canDo('jobs')) {
         $ex = $id ? (current(array_filter($jobs, fn($j) => $j['id'] === $id)) ?: []) : [];
         $item = array_merge($ex, [
-            'id'          => $id ?? nextId($jobs),
+            'id'          => $id ?? country_job_allocate_public_id(COUNTRY, ADM_DIR),
             'title'       => trim($_POST['title'] ?? ''),
             'description' => trim($_POST['description'] ?? ''),
             'category'    => trim($_POST['category'] ?? ''),
@@ -999,13 +1106,14 @@ if ($tab === 'jobs') {
             'email'       => trim($_POST['email'] ?? '') ?: null,
             'startDate'   => trim($_POST['startDate'] ?? ''),
             'deadline'    => trim($_POST['deadline'] ?? ''),
-            'images'      => [],
+            'images'      => $ex['images'] ?? [],
         ]);
         if ($id) { foreach ($jobs as &$j) { if ($j['id'] === $id) { $j = $item; break; } } }
         else { $jobs[] = $item; }
-        writeJson(JOBS_FILE, $jobs);
-        $msg = $id ? 'Hirdetés módosítva.' : 'Új hirdetés hozzáadva.';
-        $id = null; $action = '';
+        if (writeModeratedJobs($jobs)) {
+            $msg = $id ? 'Hirdetés módosítva.' : 'Új hirdetés hozzáadva.';
+            $id = null; $action = '';
+        }
     }
 }
 
@@ -1354,7 +1462,6 @@ if ($tab === 'pending' && canDo('masters')) {
         }
         unset($p);
         if ($found) {
-            writeJson(PENDING_MESTER_FILE, $pendings);
             $newMaster = [
                 'id'          => 0, // ideiglenes, merge-nél felülíródik
                 'name'        => trim(($found['firstName'] ?? '') . ' ' . ($found['lastName'] ?? '')),
@@ -1377,25 +1484,34 @@ if ($tab === 'pending' && canDo('masters')) {
                 'likes'       => 0,
                 'rating'      => '5.0',
                 'isApproved'  => true,
+                'approved'    => true,
+                'status'      => 'approved',
+                'rejected'    => false,
+                'countryCode' => strtoupper(COUNTRY),
                 'highlightColor' => null,
                 'approvedAt'  => nowStr(),
                 'createdAt'   => $found['createdAt'] ?? nowStr(),
                 'source'      => 'php-admin',
+                'submissionId' => strtoupper(COUNTRY) . ':master:' . (string)($found['id'] ?? ''),
             ];
-            // 1. Mentés az approved-masters.json-ba (deploy-biztos, nem íródik felül)
-            $approvedFile = ADM_DIR . 'approved-masters.json';
-            $approved = readJson($approvedFile);
-            $approved[] = $newMaster;
-            writeJson($approvedFile, $approved);
-            // 2. Hozzáadjuk a masters.json-hoz is (azonnali megjelenítés)
-            $masters = readJson(MASTERS_FILE);
-            $newMaster['id'] = nextId($masters);
-            $masters[] = $newMaster;
-            writeJson(MASTERS_FILE, $masters);
-            // Aktivációs email küldése az ügyfélnek
-            $mesterName = trim(($found['firstName'] ?? '') . ' ' . ($found['lastName'] ?? ''));
-            sendActivationEmail($found['email'] ?? '', $mesterName ?: 'Kedves Mester', 'mester');
-            $msg = 'Mester jóváhagyva! Email értesítő elküldve az ügyfélnek. Megjelenik az oldalon.';
+            $masters = readAdminProfiles('masters');
+            $existingIndex = findAdminProfileIndex($masters, $newMaster['submissionId'], $newMaster);
+            if ($existingIndex !== null) {
+                $newMaster['id'] = $masters[$existingIndex]['id'];
+                $newMaster['createdAt'] = $masters[$existingIndex]['createdAt'] ?? $newMaster['createdAt'];
+                $masters[$existingIndex] = array_merge($masters[$existingIndex], $newMaster);
+            } else {
+                $newMaster['id'] = nextAdminProfileId('masters');
+                $masters[] = $newMaster;
+            }
+            $masters = writeAdminProfiles('masters', $masters);
+            if (!$GLOBALS['profileWriteConflict']) {
+                writeJson(PENDING_MESTER_FILE, $pendings);
+                // Aktivációs email küldése az ügyfélnek
+                $mesterName = trim(($found['firstName'] ?? '') . ' ' . ($found['lastName'] ?? ''));
+                sendActivationEmail($found['email'] ?? '', $mesterName ?: 'Kedves Mester', 'mester');
+                $msg = 'Mester jóváhagyva! Email értesítő elküldve az ügyfélnek. Megjelenik az oldalon.';
+            }
         }
         $action = '';
     }
@@ -1548,26 +1664,26 @@ if ($tab === 'pending' && canDo('masters')) {
                 'createdAt'   => nowStr(),
                 'source'      => 'php-admin',
             ];
-            // A public JSON az elsődleges commit; submissionId teszi az újrapróbálást idempotenssé.
-            $workers = readJson(WORKERS_FILE);
-            $publishedWorker = current(array_filter($workers, fn($worker) => ($worker['submissionId'] ?? '') === $newWorker['submissionId']));
-            if (!is_array($publishedWorker)) {
-                $newWorker['id'] = nextId($workers);
+            if (array_key_exists('publicSearchConsent', $found) && is_bool($found['publicSearchConsent'])) {
+                $newWorker['publicSearchConsent'] = $found['publicSearchConsent'];
+            }
+            $workers = readAdminProfiles('workers');
+            $existingWorkerIndex = findAdminProfileIndex($workers, $newWorker['submissionId'], $newWorker);
+            if ($existingWorkerIndex === null) {
+                $newWorker['id'] = nextAdminProfileId('workers');
                 $workers[] = $newWorker;
-                writeJson(WORKERS_FILE, $workers);
-                $publishedWorker = $newWorker;
+            } else {
+                $newWorker['id'] = $workers[$existingWorkerIndex]['id'];
+                $newWorker['createdAt'] = $workers[$existingWorkerIndex]['createdAt'] ?? $newWorker['createdAt'];
+                $workers[$existingWorkerIndex] = array_merge($workers[$existingWorkerIndex], $newWorker);
             }
-            $approvedFile = ADM_DIR . 'approved-workers.json';
-            $approved = readJson($approvedFile);
-            $alreadyApproved = current(array_filter($approved, fn($worker) => ($worker['submissionId'] ?? '') === $newWorker['submissionId']));
-            if (!is_array($alreadyApproved)) {
-                $approved[] = $publishedWorker;
-                writeJson($approvedFile, $approved);
+            $workers = writeAdminProfiles('workers', $workers);
+            if (!$GLOBALS['profileWriteConflict']) {
+                writeJson(PENDING_MUNKAS_FILE, $pendings);
+                // Aktivációs email küldése a munkakeresőnek
+                sendActivationEmail($found['email'] ?? '', $found['name'] ?? 'Kedves Munkakereső', 'munkas');
+                $msg = 'Munkakereső jóváhagyva! Email értesítő elküldve. Megjelenik az oldalon.';
             }
-            writeJson(PENDING_MUNKAS_FILE, $pendings);
-            // Aktivációs email küldése a munkakeresőnek
-            sendActivationEmail($found['email'] ?? '', $found['name'] ?? 'Kedves Munkakereső', 'munkas');
-            $msg = 'Munkakereső jóváhagyva! Email értesítő elküldve. Megjelenik az oldalon.';
             }
         }
         $action = '';
@@ -1671,9 +1787,9 @@ if ($tab === 'settings' && isAdmin()) {
 // ═══════════════════════════════════════════════════════════════════════════════
 // ADATOK BETÖLTÉSE RENDERINGHEZ
 // ═══════════════════════════════════════════════════════════════════════════════
-$masters      = readJson(MASTERS_FILE);
-$workers      = readJson(WORKERS_FILE);
-$jobs         = readJson(JOBS_FILE);
+$masters      = readAdminProfiles('masters');
+$workers      = readAdminProfiles('workers');
+$jobs         = country_job_read_admin_jobs(COUNTRY, ADM_DIR);
 $articles     = readJson(ARTICLES_FILE);
 $banners      = readJson(BANNERS_FILE);
 $mods         = readJson(MODS_FILE);
@@ -1716,7 +1832,7 @@ foreach ($allMesterPendings as $pm) {
 
 // Hirdetés szűrők
 $protectedPendingJobs = array_values(array_filter(
-    readJson(PENDING_JOBS_FILE),
+    country_job_read_pending_jobs(COUNTRY, ADM_DIR),
     fn($job) => ($job['status'] ?? '') === 'pending'
 ));
 $protectedPendingRows = array_map(function ($job) {

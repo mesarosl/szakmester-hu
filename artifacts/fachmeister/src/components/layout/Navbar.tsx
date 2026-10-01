@@ -30,9 +30,11 @@ export function Navbar() {
   const countryInfoPath = country ? countryPath(country, "/info") : "/";
   const navItems = NAV_ITEMS.map((item) => {
     if (!country) return item;
-    if (item.path === "/meister") return { ...item, path: countryPath(country, "/worker-search") };
+    if (item.path === "/meister") return { ...item, label: "Fachbetriebssuche", path: countryPath(country, "/masters-search") };
     if (item.path === "/jobborse") return { ...item, path: countryPath(country, "/jobs") };
+    if (item.path === "/tipps-tricks") return { ...item, path: countryPath(country, "/tips") };
     if (item.path === "/inserat-aufgeben") return { ...item, label: "Einreichungen pausiert", path: countryInfoPath };
+    if (item.path === "/kontakt") return { ...item, path: countryPath(country, "/contact") };
     return item;
   });
   const [mobileOpen, setMobileOpen] = useState(false);

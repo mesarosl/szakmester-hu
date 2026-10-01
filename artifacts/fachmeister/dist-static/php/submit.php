@@ -4,6 +4,8 @@ declare(strict_types=1);
 const FM_MAX_BODY_BYTES = 24576;
 const FM_MAX_PENDING_BYTES = 16777216;
 
+require_once __DIR__ . '/country-job-publication.php';
+
 function fm_json_response(array $body, int $status = 200): never
 {
     http_response_code($status);
@@ -231,22 +233,22 @@ function fm_ensure_protected_storage_dir(string $publicRoot, string $country): s
     }
 
     $htaccess = $storageDir . DIRECTORY_SEPARATOR . '.htaccess';
-    $existing = is_file($htaccess) ? @file_get_contents($htaccess) : '';
-    if (!is_string($existing)) {
-        throw new RuntimeException('The pending directory protection could not be checked.');
-    }
-    if (!preg_match('/^\s*Deny\s+from\s+all\s*$/mi', $existing)) {
-        $contents = $existing === '' ? "Deny from all\n" : rtrim($existing) . "\nDeny from all\n";
-        $written = @file_put_contents($htaccess, $contents, LOCK_EX);
-        if ($written !== strlen($contents)) {
-            throw new RuntimeException('The pending directory protection could not be written.');
+    if (!file_exists($htaccess)) {
+        $handle = @fopen($htaccess, 'x');
+        if ($handle !== false) {
+            $contents = "RewriteEngine On\nRewriteRule ^ - [F,L]\n";
+            $written = fwrite($handle, $contents);
+            $flushed = fflush($handle);
+            fclose($handle);
+            if ($written !== strlen($contents) || !$flushed) {
+                throw new RuntimeException('The pending directory protection could not be written.');
+            }
+        } elseif (!file_exists($htaccess)) {
+            throw new RuntimeException('The pending directory protection could not be created.');
         }
     }
 
-    $verified = @file_get_contents($htaccess);
-    if (!is_string($verified) || !preg_match('/^\s*Deny\s+from\s+all\s*$/mi', $verified)) {
-        throw new RuntimeException('The pending directory is not protected from public access.');
-    }
+    country_job_assert_protected_dir($storageDir);
     return $storageDir;
 }
 
@@ -310,6 +312,11 @@ function fm_store_pending(string $publicRoot, string $type, array $record): arra
 function fm_process_submission(string $type, array $input, string $publicRoot): array
 {
     $record = fm_validate_submission($type, $input, fm_config(), $publicRoot);
+    if ($type === 'job') {
+        $adminDir = fm_ensure_protected_storage_dir($publicRoot, $record['countryCode']);
+        country_job_append_pending_job(strtolower($record['countryCode']), $adminDir, $record);
+        return $record;
+    }
     return fm_store_pending($publicRoot, $type, $record);
 }
 
@@ -350,6 +357,8 @@ function fm_handle_http_request(): never
         fm_json_response(['success' => true, 'status' => 'pending', 'id' => $record['id'], 'message' => 'Zur Moderation eingereicht. Noch nicht veröffentlicht.'], 201);
     } catch (InvalidArgumentException $e) {
         fm_json_response(['status' => 'error', 'error' => $e->getMessage()], 422);
+    } catch (CountryJobConflictException $e) {
+        fm_json_response(['status' => 'error', 'error' => $e->getMessage()], 409);
     } catch (Throwable $e) {
         error_log('Fachmeister submission failed: ' . $e->getMessage());
         fm_json_response(['status' => 'error', 'error' => 'Submission could not be safely stored.'], 503);

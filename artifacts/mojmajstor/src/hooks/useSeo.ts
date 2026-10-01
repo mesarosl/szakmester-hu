@@ -7,6 +7,7 @@ interface SeoProps {
   canonical?: string;
   ogImage?: string;
   ogType?: string;
+  ogLocale?: string;
   noindex?: boolean;
   structuredData?: object;
 }
@@ -82,6 +83,7 @@ export function useSeo({
   canonical,
   ogImage,
   ogType = "website",
+  ogLocale = "hr_HR",
   noindex = false,
   structuredData,
 }: SeoProps) {
@@ -94,8 +96,9 @@ export function useSeo({
     setMeta("description", description);
     setMeta("robots", noindex ? "noindex, nofollow" : "index, follow");
     if (keywords) setMeta("keywords", keywords);
+    else document.querySelector('meta[name="keywords"]')?.remove();
     setMeta("og:site_name", "MojMajstor.eu", true);
-    setMeta("og:locale", "hr_HR", true);
+    setMeta("og:locale", ogLocale, true);
 
     const url = canonical
       ? `${BASE_URL}${canonical}`
@@ -126,5 +129,5 @@ export function useSeo({
       window.removeEventListener("popstate", refreshAlternateLinks);
       document.querySelectorAll('link[data-seo-hreflang="true"]').forEach((el) => el.remove());
     };
-  }, [title, description, keywords, canonical, ogImage, ogType, noindex, structuredData]);
+  }, [title, description, keywords, canonical, ogImage, ogType, ogLocale, noindex, structuredData]);
 }

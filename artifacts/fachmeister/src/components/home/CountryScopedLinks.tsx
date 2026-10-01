@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { ArrowUpRight, BadgeEuro, BookOpen, BriefcaseBusiness, Info, Scale, Users } from "lucide-react";
+import { ArrowUpRight, BadgeEuro, BookOpen, BriefcaseBusiness, Contact, Info, Lightbulb, Scale, Search, Users } from "lucide-react";
 import { countryPath } from "@/lib/country-routes";
 
 type CountryScopedLinksProps = { country: "at" | "de" };
@@ -8,11 +8,15 @@ export function CountryScopedLinks({ country }: CountryScopedLinksProps) {
   const locale = country === "at" ? "Österreich" : "Deutschland";
   const links = [
     { href: "categories", label: "Alle Gewerke", Icon: BookOpen },
+    { href: "masters-search", label: "Fachbetriebssuche", Icon: Search },
     { href: "jobs", label: "Aufträge & Jobs", Icon: BriefcaseBusiness },
     { href: "worker-search", label: "Arbeitssuchende", Icon: Users },
     { href: "info", label: "Plattform-Info", Icon: Info },
     { href: "ads", label: "Werbung", Icon: BadgeEuro },
     { href: "legal", label: "Rechtliches", Icon: Scale },
+    { href: "about", label: "Über uns", Icon: Contact },
+    { href: "tips", label: "Tipps & Tricks", Icon: Lightbulb },
+    { href: "contact", label: "Kontakt", Icon: Contact },
   ];
 
   return (

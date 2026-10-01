@@ -27,12 +27,11 @@ export function Kontakt() {
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: "center", dragFree: true });
   
   useEffect(() => {
-    if (emblaApi) {
-      const autoplay = setInterval(() => {
-        emblaApi.scrollNext();
-      }, 4000);
-      return () => clearInterval(autoplay);
-    }
+    if (!emblaApi) return undefined;
+    const autoplay = setInterval(() => {
+      emblaApi.scrollNext();
+    }, 4000);
+    return () => clearInterval(autoplay);
   }, [emblaApi]);
 
   const form = useForm<z.infer<typeof contactSchema>>({

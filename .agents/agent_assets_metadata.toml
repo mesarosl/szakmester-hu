@@ -1643,3 +1643,17 @@ mtime_ms = 1790776576738
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/75e252e8-3aac-4d30-b3a0-6e4939e6d462/f10b29ec-01e6-44f1-85f5-a818c0d01d90"
 storage_version_token = "1790776593502070"
 content_type = "text/html"
+
+[[outputs]]
+id = "yM7hXA0Y3o2CAKeg0bS1H"
+uri = "file://docs/country-platform-live-audit-2026-10-01.html"
+type = "html"
+title = "Országos oldalak – tételes éles ellenőrzés"
+description = "A nyolc országos oldal megjelenése, menüi, katalógusai, keresői, hiányzó moduljai és igazolt hibái. Szerbia mindkét írásmóddal; külön jelzett ellenőrzési korlátok. 2026. október 1."
+logical_id = "10e092c2-cf5d-47c7-ab9b-3dce6d482da2"
+content_hash = "sha256:3d657b341819de0491da96e52674d21d2ec599a4b7e0011d836be7d3f011dde1"
+size = 17053
+mtime_ms = 1790828784318
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/10e092c2-cf5d-47c7-ab9b-3dce6d482da2/00fad64c-811b-445c-a291-0d3436deddd7"
+storage_version_token = "1790828826140763"
+content_type = "text/html"

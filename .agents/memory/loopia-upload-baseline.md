@@ -38,3 +38,9 @@ For static hash-routed country pages, preserve query parameters **before** the f
 **Why:** A clean country URL with a script-selection query returned HTTP 200 but rendered the app's 404 because the query was appended inside the hash route. The broad upload scripts can also replace protected PHP/admin files and use unencrypted FTP.
 
 **How to apply:** Test direct clean URLs with query parameters in an actual static build and on the live site, not only by HTTP status. Upload only new versioned assets and the verified entry HTML through FTPS, preserving any live-only redirect logic and reading replaced files back.
+
+On a failed multi-file release, newly introduced fixed-name executable endpoints must be withdrawn as well as restoring replaced code. Unreferenced fingerprinted frontend assets can safely remain.
+
+**Why:** A PHP/API endpoint becomes accessible immediately after upload, independently of whether the new frontend entry was activated. Leaving it behind can expose a partially upgraded backend even after the old HTML is restored.
+
+**How to apply:** Track which files this release actually introduced or replaced; restore or remove only those still matching this release's bytes. Never remove or overwrite an externally changed target or mutable production data during recovery.

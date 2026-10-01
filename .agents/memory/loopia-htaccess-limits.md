@@ -56,3 +56,10 @@ Hiányzó PHP-végpontokra a testvéroldalak SPA-átírása HTTP 200-as HTML-t a
 **Why:** A csak HTTP státuszt figyelő űrlap mentés nélkül is sikert jelezhetett volna; a védett adatmappák 500-as válasza pedig könnyen alkalmazáshibának tűnhet.
 
 **How to apply:** Beküldésnél ellenőrizd a JSON-választ és a kifejezett függő jóváhagyási státuszt, ne csak a 2xx kódot. Éles ellenőrzésnél vizsgáld az adatmappák válaszának tartalomtípusát is, sose feltételezd, hogy a 500-as státusz önmagában megfelelő jogosultságkezelés.
+
+## Privát mappák és a tényleges ellenőrzési host
+A Fachmeister és MojMajstor privát mappáiban az egyszerű `RewriteEngine On` + `RewriteRule ^ - [F,L]` tiltás tényleges HTTP 403-at ad. Védett publikációs forrás használata előtt a mappát ártalmatlan, üres próbafájllal is ellenőrizni kell; a szabályfájl megléte önmagában nem bizonyíték.
+
+**Why:** A korábbi tiltás 500-at adott, míg az alap átírási tiltás működött. Az apex domainek a vizsgált tiszta útvonalakat a `www` kezdőoldalra irányították, az útvonal elvesztésével; így a rossz hoston végzett próba félrevezető HTML-választ adott.
+
+**How to apply:** A két oldal éles API-, privátfájl- és SEO-próbáinál a tényleges `https://www.fachmeister.eu` / `https://www.mojmajstor.eu` hostot használd, kövesd vagy vizsgáld meg az átirányítás célját, és ne írj felül egyedi meglévő védelmi szabályokat.

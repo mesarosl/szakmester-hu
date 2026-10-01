@@ -26,3 +26,5 @@
 - [Slides HTML asset paths](slides-html-asset-paths.md) — slide-artifact HTML-ben a %BASE_URL% kétszeres útvonalat adhat; a relatív favicon-útvonalat a kiszolgált HTML-en ellenőrizd.
 - [Régi Loopia-oldalak bemutatóinak elrendezése](legacy-guide-layout.md) — önálló JS-bemutató beszúrásakor a tényleges éles flex-elrendezést kell ellenőrizni, nem elég a React-előnézet.
 - [Szakmester regisztrációs szerepkörök](registration-role-methods.md) — mesterek: e-mail vagy Google, külön adatlap és csomagválasztás; munkakeresők és megrendelők: e-mail, Google vagy Facebook.
+- [Offline lokalizációk tokenkerete](offline-localization.md) — nagy JSON-fordításnál a reasoning is fogyasztja a kimeneti keretet; ellenőrzött támogatás mellett kapcsold ki.
+- [Országos írásmód egységessége](country-script-consistency.md) — az URL-ben választott szerb írásmód a teljes felületre vonatkozzon, ne csak a törzsre és a SEO-ra.

@@ -119,9 +119,13 @@ export function useListTopMasters() {
   });
 }
 
+export function getGetMasterQueryKey(id: number) {
+  return ["master", id] as const;
+}
+
 export function useGetMaster(id: number) {
   return useQuery({
-    queryKey: ["master", id],
+    queryKey: getGetMasterQueryKey(id),
     queryFn: async () => {
       const all = await fetchMasters();
       return all.find((m) => m.id === id) ?? null;

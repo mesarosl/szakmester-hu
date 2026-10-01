@@ -333,13 +333,13 @@ export function Footer() {
               <h3 className="text-sm font-black uppercase tracking-widest text-white/50 mb-1">Navigation</h3>
               <ul className="flex flex-col gap-2 text-sm text-gray-400">
                 <li><Link href="/"                    className="hover:text-white transition-colors">Startseite</Link></li>
-                <li><Link href={country ? countryPath(country, "/worker-search") : "/meister"} className="hover:text-white transition-colors">{country ? "Fachprofile · Status" : "Handwerker-Suche"}</Link></li>
+                <li><Link href={country ? countryPath(country, "/masters-search") : "/meister"} className="hover:text-white transition-colors">{country ? "Fachbetriebssuche" : "Handwerker-Suche"}</Link></li>
                 <li><Link href={country ? countryPath(country, "/jobs") : "/jobborse"} className="hover:text-white transition-colors">{country ? "Aufträge · Status" : "Jobbörse"}</Link></li>
-                <li><Link href="/tipps-tricks"        className="hover:text-white transition-colors">Tipps &amp; Tricks</Link></li>
-                <li><Link href="/berufe"              className="hover:text-white transition-colors">Berufsübersicht</Link></li>
+                <li><Link href={country ? countryPath(country, "/tips") : "/tipps-tricks"} className="hover:text-white transition-colors">Tipps &amp; Tricks</Link></li>
+                <li><Link href={country ? countryPath(country, "/categories") : "/berufe"} className="hover:text-white transition-colors">{country ? "Gewerke" : "Berufsübersicht"}</Link></li>
                 <li><Link href={country ? countryInfoPath : "/inserat-aufgeben"} className="hover:text-white transition-colors">{country ? "Einreichungen pausiert · Status" : "Inserat aufgeben"}</Link></li>
-                <li><Link href="/werbematerialien"    className="hover:text-white transition-colors">Werbematerialien</Link></li>
-                <li><Link href="/kontakt"             className="hover:text-white transition-colors">Kontakt</Link></li>
+                <li><Link href={country ? countryPath(country, "/ads") : "/werbematerialien"} className="hover:text-white transition-colors">{country ? "Werbung & Preise" : "Werbematerialien"}</Link></li>
+                <li><Link href={country ? countryPath(country, "/contact") : "/kontakt"} className="hover:text-white transition-colors">Kontakt</Link></li>
               </ul>
             </div>
 
@@ -347,12 +347,12 @@ export function Footer() {
             <div className="flex flex-col gap-3">
               <h3 className="text-sm font-black uppercase tracking-widest text-white/50 mb-1">Rechtliches</h3>
               <ul className="flex flex-col gap-2 text-sm text-gray-400">
-                <li><Link href="/agb"                 className="hover:text-white transition-colors">AGB</Link></li>
-                <li><Link href="/datenschutz"         className="hover:text-white transition-colors">Datenschutz (DSGVO)</Link></li>
-                <li><Link href="/cookie-richtlinien"  className="hover:text-white transition-colors">Cookie-Richtlinien</Link></li>
-                <li><Link href="/preise"              className="hover:text-white transition-colors">Preise</Link></li>
-                <li><Link href="/impressum"           className="hover:text-white transition-colors">Impressum</Link></li>
-                <li><Link href="/uber-uns"            className="hover:text-white transition-colors">Über uns</Link></li>
+                <li><Link href={country ? countryPath(country, "/legal/terms") : "/agb"} className="hover:text-white transition-colors">AGB</Link></li>
+                <li><Link href={country ? countryPath(country, "/legal/privacy") : "/datenschutz"} className="hover:text-white transition-colors">Datenschutz (DSGVO)</Link></li>
+                <li><Link href={country ? countryPath(country, "/legal/cookies") : "/cookie-richtlinien"} className="hover:text-white transition-colors">Cookie-Richtlinien</Link></li>
+                <li><Link href={country ? countryPath(country, "/ads") : "/preise"} className="hover:text-white transition-colors">Preise</Link></li>
+                <li><Link href={country ? countryPath(country, "/legal/imprint") : "/impressum"} className="hover:text-white transition-colors">Impressum</Link></li>
+                <li><Link href={country ? countryPath(country, "/about") : "/uber-uns"} className="hover:text-white transition-colors">Über uns</Link></li>
                 <li><Link href="/richtlinien"         className="hover:text-white transition-colors">Richtlinien</Link></li>
               </ul>
             </div>

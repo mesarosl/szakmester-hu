@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useParams } from "wouter";
-import { useGetMaster, useRecordMasterView } from "@workspace/api-client-react";
+import { getGetMasterQueryKey, useGetMaster, useRecordMasterView } from "@workspace/api-client-react";
 import { MapPin, Phone, Mail, Star, Eye, Calendar, Briefcase, Award } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -17,7 +17,9 @@ export function MasterProfile() {
   const params = useParams();
   const id = parseInt(params.id || "0", 10);
 
-  const { data: master, isLoading } = useGetMaster(id, { query: { enabled: !!id } });
+  const { data: master, isLoading } = useGetMaster(id, {
+    query: { enabled: !!id, queryKey: getGetMasterQueryKey(id) },
+  });
   const recordView = useRecordMasterView();
 
   useEffect(() => {

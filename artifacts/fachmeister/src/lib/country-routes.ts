@@ -7,6 +7,22 @@ const LOCALIZED_SECTIONS: Record<string, string> = {
   info: "informationen",
   ads: "werbung",
   legal: "rechtliches",
+  "masters-search": "fachbetriebssuche",
+  fachbetriebssuche: "fachbetriebssuche",
+  meister: "fachbetriebssuche",
+  meistersuche: "fachbetriebssuche",
+  about: "ueber-uns",
+  "ueber-uns": "ueber-uns",
+  "uber-uns": "ueber-uns",
+  tips: "tipps-tricks",
+  "tipps-tricks": "tipps-tricks",
+  contact: "kontakt",
+  kontakt: "kontakt",
+  berufe: "gewerke",
+  jobborse: "auftraege",
+  werbematerialien: "werbung",
+  preise: "werbung",
+  "inserat-aufgeben": "informationen",
   gewerke: "gewerke",
   auftraege: "auftraege",
   arbeitssuchende: "arbeitssuchende",
@@ -32,10 +48,44 @@ const SECTION_ALIASES: Record<string, string> = {
   werbung: "ads",
   legal: "legal",
   rechtliches: "legal",
+  "masters-search": "masters-search",
+  fachbetriebssuche: "masters-search",
+  meister: "masters-search",
+  meistersuche: "masters-search",
+  about: "about",
+  "ueber-uns": "about",
+  "uber-uns": "about",
+  tips: "tips",
+  "tipps-tricks": "tips",
+  contact: "contact",
+  kontakt: "contact",
+  berufe: "categories",
+  jobborse: "jobs",
+  werbematerialien: "ads",
+  preise: "ads",
+  "inserat-aufgeben": "info",
   impressum: "legal",
   datenschutz: "legal",
   agb: "legal",
   "cookie-richtlinien": "legal",
+  nutzungsbedingungen: "legal",
+  cookies: "legal",
+  privacy: "legal",
+  terms: "legal",
+  imprint: "legal",
+};
+
+const LOCALIZED_DETAIL_SEGMENTS: Record<string, string> = {
+  agb: "nutzungsbedingungen",
+  terms: "nutzungsbedingungen",
+  nutzungsbedingungen: "nutzungsbedingungen",
+  privacy: "datenschutz",
+  datenschutz: "datenschutz",
+  cookies: "cookies",
+  "cookie-richtlinien": "cookies",
+  imprint: "impressum",
+  impressum: "impressum",
+  "impressum-und-anbieterangaben": "impressum",
 };
 
 export function normalizeCountrySection(segment: string): string {
@@ -56,5 +106,6 @@ export function countryPath(country: PublicCountry, path: string): string {
   if (segments.length === 0) return `/${country}${query ? `?${query}` : ""}`;
 
   const section = countrySectionPath(country, segments.shift()!);
-  return `${section}${segments.length ? `/${segments.join("/")}` : ""}${query ? `?${query}` : ""}`;
+  const details = segments.map((segment) => LOCALIZED_DETAIL_SEGMENTS[segment] ?? segment);
+  return `${section}${details.length ? `/${details.join("/")}` : ""}${query ? `?${query}` : ""}`;
 }
