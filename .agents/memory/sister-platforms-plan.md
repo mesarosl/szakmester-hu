@@ -153,6 +153,14 @@ A tulajdonos később kifejezetten engedélyezte, hogy a meglévő holland kezd�
 
 **How to apply:** A holland oldalt építsd külön országos platformként a jóváhagyott kezdőoldal helyén; amíg a kategórialista nincs jóváhagyva, csak a nem-kategória részeket tedd láthatóvá. Az építés alatti domaint ne szerepeltessük nl-NL hreflang célként, amíg nincs működő, kölcsönösen hivatkozó holland megfelelője. Ne publikáljunk automatikus fordítást.
 
+## Holland üzemeltető
+
+A WerkBijOns hivatalos üzemeltetője ugyanaz, mint a szakmester.hu-é; a holland kapcsolat- és jogi oldalakhoz az ő jóváhagyott adatait kell használni.
+
+**Why:** A tulajdonos kifejezetten a szakmester.hu üzemeltetőjét választotta a holland oldalhoz. Ez nem igazolja automatikusan a korábban beégetett mintacímet vagy hiányos cégadatokat.
+
+**How to apply:** Ne találj ki külön holland céget vagy elérhetőséget. A közös üzemeltető tényleges, publikálásra jóváhagyott adatait kérd be, ha a magyar oldalon csak márkanév vagy nem igazolt sablonadat található. A regisztrációs szünetet ez a döntés nem oldja fel.
+
 ## Csomagok árazása
 
 Minden oldalon más — a legvégén állítjuk be.
