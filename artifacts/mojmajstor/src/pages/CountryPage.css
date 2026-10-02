@@ -1,0 +1,25 @@
+.country-breadcrumbs { display:flex; flex-wrap:wrap; align-items:center; gap:9px; width:min(100% - 40px,1160px); margin:18px auto 0; color:#66717b; font-size:11px; line-height:1.5; }
+.country-breadcrumbs a { color:#a25420; font-weight:700; text-decoration:none; }
+.country-breadcrumbs a:hover { text-decoration:underline; text-underline-offset:3px; }
+.country-breadcrumbs>span[aria-current="page"] { color:#263a50; font-weight:700; }
+.country-page main>.country-content:first-of-type { margin-top:20px; }
+.editorial-related { margin-top:40px; padding:27px; background:#e9eee9; }
+.editorial-related h2 { margin:0 0 16px; color:#142b49; font:600 25px/1.15 "Fraunces",Georgia,serif; }
+.editorial-related>div { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
+.editorial-related a { display:flex; min-height:64px; align-items:center; justify-content:space-between; gap:12px; padding:13px 15px; background:#fffefa; color:#9d542c; font-size:11px; font-weight:800; text-decoration:none; }
+.editorial-related a svg { width:15px; flex:none; }
+.editorial-related a:hover { background:#f8e8d8; }
+.market-context { margin-top:38px; padding:28px; background:#e9eee9; }
+.market-context>header { max-width:650px; margin-bottom:20px; }
+.market-context>header>p { margin:0; color:#a25420; font-size:9px; font-weight:900; letter-spacing:.15em; text-transform:uppercase; }
+.market-context>header h2 { margin:8px 0; color:#142b49; font:600 clamp(24px,3vw,34px)/1.15 "Fraunces",Georgia,serif; }
+.market-context>header>span { color:#606e79; font-size:11px; line-height:1.65; }
+.market-context>div { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-top:1px solid #cbd4ce; border-left:1px solid #cbd4ce; }
+.market-context article { display:flex; min-height:185px; flex-direction:column; align-items:flex-start; padding:18px; border-right:1px solid #cbd4ce; border-bottom:1px solid #cbd4ce; background:#f7f8f3; }
+.market-context article>b { color:#ac673d; font:600 20px "Fraunces",Georgia,serif; }
+.market-context article h3 { margin:12px 0 6px; color:#142b49; font:600 18px/1.2 "Fraunces",Georgia,serif; }
+.market-context article p { margin:0; color:#63717b; font-size:10px; line-height:1.65; }
+.market-context article a { display:flex; align-items:center; gap:8px; margin-top:auto; padding-top:15px; color:#9d542c; font-size:10px; font-weight:900; text-decoration:none; }
+.market-context article a svg { width:14px; }
+@media(max-width:720px) { .country-breadcrumbs { width:min(100% - 30px,1160px); margin-top:13px; font-size:10px; gap:7px; } }
+@media(max-width:720px) { .editorial-related { padding:19px; }.editorial-related>div,.market-context>div { grid-template-columns:1fr; }.market-context { padding:19px; }.market-context article { min-height:150px; } }

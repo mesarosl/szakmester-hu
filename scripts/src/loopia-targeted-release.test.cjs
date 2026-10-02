@@ -4,7 +4,7 @@ const crypto = require("node:crypto");
 const fs = require("node:fs/promises");
 const os = require("node:os");
 const path = require("node:path");
-const { run } = require("./loopia-targeted-release.cjs");
+const { run, allowedTarget } = require("./loopia-targeted-release.cjs");
 
 const remoteRoot = "/fachmeister.eu/public_html";
 const fakeSyntheticFTPenv = Object.freeze({
@@ -28,9 +28,32 @@ async function fixture() {
       await fs.writeFile(file, contents);
       return file;
     },
-    async manifest(files) {
+    async manifest(
+      files,
+      site = "fachmeister",
+      profile = site === "werkbijons" ? "visual-only" : "country-footer",
+      extra = {},
+    ) {
       const manifestPath = path.join(directory, "manifest.json");
-      await fs.writeFile(manifestPath, JSON.stringify({ site: "fachmeister", files }));
+      const protectedPaths = site === "werkbijons"
+        ? [".htaccess", "categorieen/index.php", "data/category-catalog.nl.json"]
+        : ["index.php", ".htaccess", "php/country-category-seo.php"];
+      const protectedChecks = profile === "visual-only"
+        ? protectedPaths.map((remote) => ({
+          remote,
+          expectedSha256: sha256(Buffer.from(`protected:${remote}`)),
+        }))
+        : undefined;
+      await fs.writeFile(
+        manifestPath,
+        JSON.stringify({
+          profile,
+          site,
+          ...(protectedChecks ? { protectedChecks } : {}),
+          ...extra,
+          files,
+        }),
+      );
       return manifestPath;
     },
     async cleanup() {
@@ -387,6 +410,238 @@ test("a staged checksum mismatch cannot modify a live target and cleans its stag
     assert.equal(remote.calls.renames.length, 0);
     assert.equal(remote.hasStagingOrphans(), false);
     assert.ok(remote.calls.uploads.every(({ remote: target }) => target !== remotePath));
+  } finally {
+    await temp.cleanup();
+  }
+});
+
+test("WerkBijOns visual allowlist includes static entries and assets but excludes live controllers and data", () => {
+  assert.equal(allowedTarget("werkbijons", "index.html"), true);
+  assert.equal(allowedTarget("werkbijons", "categorieen/index.html"), true);
+  assert.equal(allowedTarget("werkbijons", "registratie/vakman/index.html"), true);
+  assert.equal(allowedTarget("werkbijons", "assets/index-newhash.js"), true);
+  assert.equal(allowedTarget("werkbijons", "assets/font-newhash.woff2"), true);
+  assert.equal(allowedTarget("werkbijons", "images/new-hero.webp"), true);
+  assert.equal(allowedTarget("werkbijons", "categorieen/index.php"), false);
+  assert.equal(allowedTarget("werkbijons", "data/category-catalog.nl.json"), false);
+  assert.equal(allowedTarget("werkbijons", ".htaccess"), false);
+  assert.equal(allowedTarget("werkbijons", "admin-data/users.json"), false);
+  assert.equal(allowedTarget("werkbijons", "not-in-the-reviewed-route-list/index.html"), false);
+  assert.equal(allowedTarget("fachmeister", "index.html", "visual-only"), true);
+  assert.equal(allowedTarget("fachmeister", "php/controller.php", "visual-only"), false);
+  assert.equal(allowedTarget("fachmeister", "php/controller.php", "country-footer"), true);
+  assert.equal(allowedTarget("werkbijons", "index.html", "country-footer"), false);
+});
+
+test("WerkBijOns guarded publisher rejects controller/catalog targets before connecting", async () => {
+  const temp = await fixture();
+  try {
+    const local = await temp.candidate("dispatcher.php", "<?php // must remain untouched");
+    const remote = makeMockFTP();
+    const manifestPath = await temp.manifest([{
+      local,
+      remote: "categorieen/index.php",
+      mode: "replace",
+      expectedSha256: sha256(Buffer.from("current controller baseline")),
+    }], "werkbijons", "visual-only");
+    await assert.rejects(
+      run(manifestPath, {
+        validateOnly: true,
+        client: remote.client,
+        environment: fakeSyntheticFTPenv,
+      }),
+      /outside the code\/publication allowlist/,
+    );
+    assert.equal(remote.calls.access.length, 0);
+    assert.equal(remote.calls.uploads.length, 0);
+  } finally {
+    await temp.cleanup();
+  }
+});
+
+test("visual-only profile validates reviewed entries, bundle links, and complete media inventory offline", async () => {
+  const temp = await fixture();
+  try {
+    const js = await temp.candidate("app.js", "window.release='safe'");
+    const css = await temp.candidate("app.css", "body{color:#123}");
+    const mediaBytes = Buffer.from("reviewed image payload");
+    const media = await temp.candidate("hero.png", mediaBytes);
+    const entry = await temp.candidate(
+      "index.html",
+      '<link rel="stylesheet" href="/assets/app-release.css"><script src="/assets/app-release.js"></script>',
+    );
+    const remote = makeMockFTP();
+    const manifestPath = await temp.manifest([
+      { local: js, remote: "assets/app-release.js", mode: "versioned" },
+      { local: css, remote: "assets/app-release.css", mode: "versioned" },
+      { local: media, remote: "images/hero.png", mode: "new" },
+      {
+        local: entry,
+        remote: "index.html",
+        mode: "replace",
+        expectedSha256: "a".repeat(64),
+        entry: true,
+      },
+    ], "fachmeister", "visual-only", {
+      entryScope: ["index.html"],
+      mediaInventory: {
+        complete: true,
+        roots: ["assets/** media", "images/**", "flags/**", "fonts/**", "root-level media"],
+        files: [{ remote: "images/hero.png", sha256: sha256(mediaBytes) }],
+      },
+    });
+    await run(manifestPath, {
+      validateOnly: true,
+      client: remote.client,
+      environment: fakeSyntheticFTPenv,
+    });
+    assert.equal(remote.calls.access.length, 0);
+    assert.equal(remote.calls.uploads.length, 0);
+  } finally {
+    await temp.cleanup();
+  }
+});
+
+test("visual-only profile rejects PHP/data, incomplete entry scope, and missing inventory", async (t) => {
+  await t.test("protected targets", async () => {
+    const temp = await fixture();
+    try {
+      const local = await temp.candidate("controller.php", "<?php return;");
+      const remote = makeMockFTP();
+      const manifestPath = await temp.manifest([{
+        local,
+        remote: "php/controller.php",
+        mode: "replace",
+        expectedSha256: "a".repeat(64),
+      }], "fachmeister", "visual-only");
+      await assert.rejects(
+        run(manifestPath, { validateOnly: true, client: remote.client }),
+        /outside the code\/publication allowlist/,
+      );
+      assert.equal(remote.calls.access.length, 0);
+    } finally {
+      await temp.cleanup();
+    }
+  });
+
+  await t.test("missing inventory/scope", async () => {
+    const temp = await fixture();
+    try {
+      const js = await temp.candidate("app.js", "bundle");
+      const css = await temp.candidate("app.css", "style");
+      const entry = await temp.candidate(
+        "index.html",
+        '<link rel="stylesheet" href="/assets/app.css"><script src="/assets/app.js"></script>',
+      );
+      const remote = makeMockFTP();
+      const manifestPath = await temp.manifest([
+        { local: js, remote: "assets/app.js", mode: "versioned" },
+        { local: css, remote: "assets/app.css", mode: "versioned" },
+        {
+          local: entry,
+          remote: "index.html",
+          mode: "replace",
+          expectedSha256: "a".repeat(64),
+          entry: true,
+        },
+      ], "fachmeister", "visual-only", { entryScope: ["index.html"] });
+      await assert.rejects(
+        run(manifestPath, { validateOnly: true, client: remote.client }),
+        /complete explicit media inventory/,
+      );
+      assert.equal(remote.calls.access.length, 0);
+    } finally {
+      await temp.cleanup();
+    }
+  });
+});
+
+test("visual-only release aborts on protected controller drift before any write", async () => {
+  const temp = await fixture();
+  try {
+    const js = await temp.candidate("protected-check.js", "release js");
+    const css = await temp.candidate("protected-check.css", "release css");
+    const entry = await temp.candidate(
+      "protected-check.html",
+      '<link rel="stylesheet" href="/assets/release.css"><script src="/assets/release.js"></script>',
+    );
+    const oldEntry = Buffer.from("old reviewed live html");
+    const manifestPath = await temp.manifest([
+      { local: js, remote: "assets/release.js", mode: "versioned" },
+      { local: css, remote: "assets/release.css", mode: "versioned" },
+      {
+        local: entry,
+        remote: "index.html",
+        mode: "replace",
+        expectedSha256: sha256(oldEntry),
+        entry: true,
+      },
+    ], "fachmeister", "visual-only", {
+      entryScope: ["index.html"],
+      mediaInventory: {
+        complete: true,
+        roots: ["assets/** media", "images/**", "flags/**", "fonts/**", "root-level media"],
+        files: [],
+      },
+    });
+    const remote = makeMockFTP({
+      [livePath("index.html")]: oldEntry,
+      [livePath("index.php")]: "protected:index.php",
+      [livePath(".htaccess")]: "changed since the reviewed snapshot",
+      [livePath("php/country-category-seo.php")]: "protected:php/country-category-seo.php",
+    });
+    await assert.rejects(
+      run(manifestPath, { client: remote.client, environment: fakeSyntheticFTPenv }),
+      /Protected live baseline changed: \.htaccess/,
+    );
+    assert.equal(remote.calls.uploads.length, 0);
+    assert.equal(remote.calls.renames.length, 0);
+    assert.deepEqual(remote.contents(livePath("index.html")), oldEntry);
+  } finally {
+    await temp.cleanup();
+  }
+});
+
+test("WerkBijOns visual-only profile requires every physical entry including category dispatcher entry", async () => {
+  const temp = await fixture();
+  try {
+    const js = await temp.candidate("wbo.js", "window.release='wbo'");
+    const css = await temp.candidate("wbo.css", "body{color:#123}");
+    const html = '<link rel="stylesheet" href="/assets/wbo-release.css"><script src="/assets/wbo-release.js"></script>';
+    const expectedEntries = [
+      "index.html",
+      ...require("./country-parity-release-manifest.cjs").allowedStaticRoutes
+        .map((route) => `${route}/index.html`),
+    ];
+    const entryTargets = await Promise.all(expectedEntries.map(async (remote) => {
+      const local = await temp.candidate(`wbo-entries/${remote}`, html);
+      return {
+        local,
+        remote,
+        mode: "replace",
+        expectedSha256: sha256(Buffer.from(`reviewed:${remote}`)),
+        entry: true,
+      };
+    }));
+    const remote = makeMockFTP();
+    const manifestPath = await temp.manifest([
+      { local: js, remote: "assets/wbo-release.js", mode: "versioned" },
+      { local: css, remote: "assets/wbo-release.css", mode: "versioned" },
+      ...entryTargets,
+    ], "werkbijons", "visual-only", {
+      entryScope: expectedEntries,
+      mediaInventory: {
+        complete: true,
+        roots: ["assets/** media", "images/**", "flags/**", "fonts/**", "root-level media"],
+        files: [],
+      },
+    });
+    await run(manifestPath, {
+      validateOnly: true,
+      client: remote.client,
+      environment: fakeSyntheticFTPenv,
+    });
+    assert.equal(remote.calls.access.length, 0);
   } finally {
     await temp.cleanup();
   }

@@ -1,0 +1,26 @@
+.country-pricing-page{width:min(100% - 40px,1080px);margin:0 auto 72px;color:#142b49}
+.country-pricing-hero{padding:clamp(24px,5vw,56px);background:#e9eee9;border-top:4px solid #d66a35}
+.country-pricing-hero>p,.country-pricing-roles>header>p{margin:0;color:#a25420;font-size:10px;font-weight:900;letter-spacing:.15em;text-transform:uppercase}
+.country-pricing-hero h1{max-width:780px;margin:16px 0 9px;font:600 clamp(36px,5vw,61px)/1.02 "Fraunces",Georgia,serif;letter-spacing:-.04em}
+.country-pricing-hero>span{display:block;max-width:620px;color:#576877;font-size:14px;line-height:1.7}
+.country-pricing-hero aside{display:flex;align-items:flex-start;gap:14px;max-width:680px;margin-top:26px;padding:17px 20px;background:#132b4b;color:#f7f2e9}
+.country-pricing-hero aside>svg{width:20px;flex:none;color:#efaa6a}
+.country-pricing-hero aside strong{font-size:13px}
+.country-pricing-hero aside p{margin:6px 0 0;color:#ced5dd;font-size:11px;line-height:1.65}
+.country-pricing-roles{padding:48px 0 39px}
+.country-pricing-roles>header h2,.country-pricing-table h2{margin:10px 0 20px;font:600 clamp(25px,3vw,36px)/1.15 "Fraunces",Georgia,serif}
+.country-pricing-roles>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #d5dcd9;border-left:1px solid #d5dcd9}
+.country-pricing-roles article{min-height:215px;padding:22px;border-right:1px solid #d5dcd9;border-bottom:1px solid #d5dcd9;background:#fffefa}
+.country-pricing-roles article>svg{width:20px;height:20px;color:#a25420}
+.country-pricing-roles h3{margin:13px 0 6px;font:600 20px/1.2 "Fraunces",Georgia,serif}
+.country-pricing-roles article p{min-height:42px;margin:0;color:#65717c;font-size:12px;line-height:1.6}
+.country-pricing-roles article span{display:inline-block;margin-top:18px;padding:6px 8px;background:#f5e7d8;color:#8b4d27;font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:.08em}
+.country-pricing-table{padding:28px;background:#f4f2ec}
+.country-pricing-table h2{margin-top:0}
+.country-pricing-table dl{margin:0;border-top:1px solid #d7d6cf}
+.country-pricing-table dl>div{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-bottom:1px solid #d7d6cf;font-size:12px}
+.country-pricing-table dt{font-weight:700}.country-pricing-table dd{margin:0;color:#8b4d27;font-weight:800;text-align:right}
+.country-pricing-table>p{max-width:740px;margin:21px 0;color:#596978;font-size:12px;line-height:1.7}
+.country-pricing-table>a{display:inline-flex;align-items:center;gap:12px;min-height:46px;padding:0 16px;background:#d66a35;color:#fff;font-size:11px;font-weight:900;text-decoration:none}
+.country-pricing-table>a svg{width:15px}
+@media(max-width:720px){.country-pricing-page{width:min(100% - 30px,1080px)}.country-pricing-roles>div{grid-template-columns:1fr}.country-pricing-roles article{min-height:160px}.country-pricing-table{padding:20px}.country-pricing-table dl>div{font-size:11px}}

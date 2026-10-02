@@ -1,0 +1,98 @@
+.editorial-job-explainer__slide.editorial-job-explainer__illustrated {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 32px;
+}
+.editorial-job-explainer__illustrated > div {
+  min-width: 0;
+  padding: 28px 0;
+}
+.editorial-job-explainer__illustrated b {
+  display: block;
+  margin-bottom: 20px;
+  font-size: 56px;
+}
+.editorial-job-explainer__illustrated figure {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  min-height: 300px;
+  background: #eef3f4;
+}
+.editorial-job-explainer__illustrated img {
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  object-fit: cover;
+}
+.editorial-job-explainer__illustrated svg {
+  display: block;
+  width: 100%;
+  min-height: 300px;
+  height: 100%;
+}
+.editorial-job-explainer__illustrated figcaption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 12px 16px;
+  background: #0f1f4a;
+  color: #fff;
+  font-size: 12px;
+}
+.editorial-job-explainer__controls button:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+.country-category-promo__groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.country-category-promo__groups a {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 20px;
+  border: 1px solid #dcdedb;
+}
+.country-category-promo__groups span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.country-home-visibility {
+  padding: 72px max(24px, calc((100% - 1160px) / 2));
+  background: #0a1628;
+  color: #fff;
+}
+.country-home-visibility > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 32px 0;
+}
+.country-home-visibility article {
+  padding: 24px;
+  border: 1px solid #ffffff30;
+}
+.country-home-visibility article a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #f97316;
+}
+@media (max-width: 760px) {
+  .editorial-job-explainer__slide.editorial-job-explainer__illustrated,
+  .country-category-promo__groups,
+  .country-home-visibility > div {
+    grid-template-columns: 1fr;
+  }
+  .editorial-job-explainer__illustrated figure,
+  .editorial-job-explainer__illustrated img {
+    min-height: 220px;
+  }
+}

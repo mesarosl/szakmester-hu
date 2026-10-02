@@ -2,14 +2,66 @@ import { useEffect, useState, type CSSProperties } from "react";
 import { ArrowUpRight, Briefcase, ChevronDown, MapPin, Menu, Shield, User, Wrench, X } from "lucide-react";
 import { SiFacebook, SiInstagram, SiTiktok, SiYoutube } from "react-icons/si";
 import { NetherlandsMap } from "@/components/NetherlandsMap";
-import { SiteFooter } from "@/components/SiteFooter";
+import { HomeInsurancePanel, SiteFooter } from "@/components/SiteFooter";
 import PausedPages from "@/pages/PausedPages";
 import CategoryJourneys from "@/pages/CategoryJourneys";
+import categoryCatalog from "@/data/category-catalog.nl.json";
 
 const image = (filename: string) => `${import.meta.env.BASE_URL}images/${filename}`;
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
 const page = (path: string) => `${basePath}/${path}/`;
 const home = `${basePath}/`;
+const homeCategoryGroups = categoryCatalog.groups.map((group) => {
+  const groupParents = categoryCatalog.parents.filter((parent) => parent.groupId === group.id);
+  const representative = groupParents[0];
+  return {
+    ...group,
+    count: groupParents.length,
+    example: representative,
+    href: representative ? page(`categorieen/${encodeURIComponent(representative.urlSlug)}`) : page("categorieen"),
+  };
+});
+const homeJobSlides = [
+  { title: "Beschrijf de werkzaamheden", text: "Een opdrachtgever zou de klus en de gewenste vakrichting helder kunnen omschrijven.", image: "hero-garden.jpg", alt: "Tuinwerk als illustratie van een opdracht" },
+  { title: "Kies een vakgebied", text: "De vakgids helpt bij het vinden van beroepen en vakrichtingen die bij de vraag passen.", image: "hero-masters.jpg", alt: "Vakmensen bekijken samen een bouwtekening" },
+  { title: "Geef de situatie aan", text: "Locatie, planning en bijzonderheden kunnen helpen om de opdracht goed af te stemmen.", image: "hero-carpenter.jpg", alt: "Timmerman aan het werk in zijn werkplaats" },
+  { title: "Ontvang reacties", text: "Wanneer openbare opdrachten beschikbaar zijn, kunnen vakmensen op een plaatsing reageren.", image: "hero-jobseeker.jpg", alt: "Vakman aan het werk aan een installatie" },
+  { title: "Vergelijk voorstellen", text: "De opdrachtgever kan de ontvangen informatie bekijken en zelf vragen stellen.", image: "hero-masters.jpg", alt: "Vakmensen bespreken een bouwtekening" },
+  { title: "Maak samen afspraken", text: "Uitvoering, planning en kosten zouden rechtstreeks besproken worden. De openbare Klussenmarkt is nu gepauzeerd.", image: "hero-garden.jpg", alt: "Een tuin als voorbeeld van een toekomstige opdracht" },
+] as const;
+
+function HomeJobGuide() {
+  const [active, setActive] = useState(0);
+  const current = homeJobSlides[active];
+  return (
+    <section className="editorial-workflow" id="hoe-werkt-het" aria-labelledby="workflow-heading">
+      <div className="workflow-inner">
+        <div className="workflow-title">
+          <span className="editorial-kicker">Klussenmarkt / 6 stappen</span>
+          <h2 id="workflow-heading">Zo zou een opdracht verlopen.</h2>
+          <p>Een uitleg van de beoogde werking. Op dit moment zijn openbare opdrachten en profielen niet beschikbaar.</p>
+        </div>
+        <div className="home-job-guide" aria-label="Uitleg Klussenmarkt">
+          <figure className="home-job-guide__image"><img src={image(current.image)} alt={`${current.alt} — illustratie`} loading="lazy" /><figcaption>Illustratie · geen openbare opdracht</figcaption></figure>
+          <div className="home-job-guide__copy">
+            <span className="workflow-number">STAP 0{active + 1} / 06</span>
+            <h3>{current.title}</h3>
+            <p>{current.text}</p>
+            <div className="home-job-guide__controls">
+              <div role="group" aria-label="Kies een stap in de Klussenmarkt">
+                {homeJobSlides.map((slide, index) => <button type="button" key={slide.title} aria-label={`Stap ${index + 1}: ${slide.title}`} aria-current={index === active ? "step" : undefined} onClick={() => setActive(index)}>{String(index + 1).padStart(2, "0")}</button>)}
+              </div>
+              <div>
+                <button type="button" disabled={active === 0} onClick={() => setActive((step) => Math.max(0, step - 1))}>Vorige</button>
+                <button type="button" disabled={active === homeJobSlides.length - 1} onClick={() => setActive((step) => Math.min(homeJobSlides.length - 1, step + 1))}>Volgende <ArrowUpRight size={14} aria-hidden="true" /></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 const directions = [
   {
@@ -77,13 +129,13 @@ const directions = [
 const navigation = [
   ["Start", home],
   ["Categorieën", page("categorieen")],
-  ["Vakmensen zoeken", page("vakmensen")],
+  ["Vakmensen", page("vakmensen")],
   ["Klussenmarkt", page("klussenmarkt")],
   ["Ik zoek werk", page("werkzoekenden")],
-  ["Tips en informatie", page("tips")],
+  ["Tips en trucs", page("tips")],
   ["Over ons", page("over-ons")],
   ["Contact", page("contact")],
-  ["Advertenties", page("advertenties")],
+  ["Advertenties van vakmensen", page("advertenties")],
   ["Webshop", page("webshop")],
 ] as const;
 
@@ -318,34 +370,41 @@ function App() {
           </div>
         </section>
 
-        <section className="status-band" id="status" aria-labelledby="status-heading">
-          <div className="status-band__inner">
-            <strong id="status-heading">Openbare profielen, werkopdrachten en registratie zijn nog niet beschikbaar.</strong>
-            <p>WerkBijOns is een informatieve homepage. De vakgids beschrijft Nederlandse beroepen; openbare profielen, opdrachten en registratie blijven gepauzeerd.</p>
-          </div>
-        </section>
-        <div className="search-ribbon">WerkBijOns · vakmensen zoeken</div>
-
-        <div className="map-section" id="vakmensen">
-          <NetherlandsMap />
-        </div>
-
         <div className="home-editorial">
           <aside className="banner-region banner-region--top" aria-label="Platforminformatie over vakgebieden">
-            <div className="banner-region__list">
-              <article className="banner-card banner-card--leaderboard">
-                <img className="banner-card__image" src={image("hero-3-1408.webp")} alt="Timmerman meet hout in een werkplaats — illustratie" loading="lazy" />
-                <div className="banner-card__content">
-                  <p className="banner-card__eyebrow">Platforminformatie</p>
-                  <h2 className="banner-card__title">Een Nederlandse gids voor vakgebieden</h2>
-                  <div className="banner-card__body">
-                    <p>Lees wat beroepen en vakrichtingen inhouden. De gids is informatief; openbare profielen en opdrachten zijn niet beschikbaar.</p>
-                  </div>
-                  <div className="banner-card__actions">
-                    <a className="banner-card__cta" href={page("categorieen")}>Bekijk de vakgids <span aria-hidden="true">↗</span></a>
-                  </div>
-                </div>
-              </article>
+            <div className="editorial-shell home-category-promo">
+              <div className="home-category-promo__copy">
+                <span className="editorial-kicker">Advertentieplaatsing 1 / Nederlandse vakgids</span>
+                <h2>Ontdek 139 beroepen in drie vakgroepen.</h2>
+                <p>Van huis en wonen tot auto en vervoer: de vakgids helpt je de juiste richting te vinden.</p>
+                <a href={page("categorieen")}>Bekijk alle vakgebieden <ArrowUpRight size={16} aria-hidden="true" /></a>
+              </div>
+              <div className="home-category-promo__groups" aria-label="Vakgroepen in de Nederlandse gids">
+                {homeCategoryGroups.map((group) => (
+                  <a href={group.href} key={group.id}>
+                    <span>{group.count} beroepen</span><strong>{group.name}</strong><ArrowUpRight size={15} aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
+            </div>
+          </aside>
+
+          <section className="status-band" id="status" aria-labelledby="status-heading">
+            <div className="status-band__inner">
+              <strong id="status-heading">Openbare profielen, werkopdrachten en registratie zijn nog niet beschikbaar.</strong>
+              <p>De Nederlandse vakgids is beschikbaar. Openbare vakmensenprofielen, opdrachten en registratie blijven gepauzeerd.</p>
+            </div>
+          </section>
+          <div className="search-ribbon">Vakgebieden in Nederland · 139 beroepen in 3 groepen</div>
+          <div className="map-section" id="vakmensen">
+            <NetherlandsMap />
+          </div>
+
+          <aside className="editorial-middle-banner" aria-label="Advertentieplaatsing 2">
+            <div className="editorial-shell editorial-promo-strip editorial-promo-strip--tips">
+              <span className="editorial-promo-strip__number">02 / TIPS EN TRUCS</span>
+              <div><strong>Praktische vakinformatie volgt hier.</strong><p>Er zijn nog geen artikelen gepubliceerd.</p></div>
+              <a href={page("tips")}>Naar tips en trucs <ArrowUpRight size={15} aria-hidden="true" /></a>
             </div>
           </aside>
 
@@ -353,7 +412,7 @@ function App() {
             <div className="editorial-shell">
               <div className="promotions-editorial__heading">
                 <div>
-                  <span className="editorial-kicker">WerkBijOns / Informatie</span>
+                  <span className="editorial-kicker">Advertentieplaatsing 2 / WerkBijOns</span>
                   <h2 id="home-promotions-title">Nieuws en aanbiedingen</h2>
                 </div>
                 <p>Hier is ruimte voor actueel nieuws en aanbiedingen. Zolang openbare plaatsingen stilliggen, vindt u hier informatie over de status van het platform.</p>
@@ -393,27 +452,12 @@ function App() {
             </div>
           </section>
 
-          <section className="editorial-workflow" id="hoe-werkt-het" aria-labelledby="workflow-heading">
-            <div className="workflow-inner">
-              <div className="workflow-title">
-                <span className="editorial-kicker">Hoe werkt het?</span>
-                <h2 id="workflow-heading">Zo is de Klussenmarkt bedoeld.</h2>
-                <p>Een korte uitleg van het beoogde proces. Op dit moment zijn nieuwe opdrachten en openbare profielen nog niet actief.</p>
-              </div>
-              <div className="workflow-rows">
-                <article className="workflow-row">
-                  <div className="workflow-copy"><span className="workflow-number">01 / OPDRACHTGEVER</span><h3>Een opdracht beschrijven</h3><p>Een opdrachtgever zou de werkzaamheden en de gewenste vakrichting kunnen omschrijven. Het insturen van openbare opdrachten is momenteel niet mogelijk.</p></div>
-                  <img src={image("hero-garden.jpg")} alt="Voorbeeld van een tuinopdracht — illustratie" loading="lazy" />
-                </article>
-                <article className="workflow-row">
-                  <div className="workflow-copy"><span className="workflow-number">02 / KLUSSENMARKT</span><h3>De juiste vakrichting vinden</h3><p>De Klussenmarkt is opgezet om opdrachten aan relevante vakgebieden te koppelen. Er worden nu geen meldingen of nieuwe opdrachten verstuurd.</p></div>
-                  <img src={image("hero-jobseeker.jpg")} alt="Een vakman aan het werk — illustratie" loading="lazy" />
-                </article>
-                <article className="workflow-row">
-                  <div className="workflow-copy"><span className="workflow-number">03 / VAKMAN</span><h3>Contact en afspraken</h3><p>Wanneer de openbare onderdelen beschikbaar zijn, kunnen opdrachtgever en vakman de verdere afspraken bespreken. Er zijn nog geen openbare profielen.</p></div>
-                  <img src={image("hero-carpenter.jpg")} alt="Timmerman aan het werk — illustratie" loading="lazy" />
-                </article>
-              </div>
+          <section className="editorial-stats" aria-label="Huidige openbare inhoud">
+            <div className="editorial-shell editorial-stats__grid">
+              <div className="editorial-stat"><strong>139</strong><span>Beroepen in de Nederlandse gids</span></div>
+              <div className="editorial-stat"><strong>3</strong><span>Vakgroepen</span></div>
+              <div className="editorial-stat"><strong>0</strong><span>Openbare vakmensenprofielen</span></div>
+              <div className="editorial-stat"><strong>0</strong><span>Openbare werkopdrachten</span></div>
             </div>
           </section>
 
@@ -430,67 +474,77 @@ function App() {
             </div>
           </section>
 
-          <section className="editorial-audiences" id="doelgroepen" aria-labelledby="audiences-heading">
+          <section className="editorial-audiences editorial-group-links" id="doelgroepen" aria-labelledby="audiences-heading">
             <div className="editorial-shell">
               <div className="editorial-section-head">
-                <div><span className="editorial-kicker">Drie perspectieven, één ontmoetingsplek</span><h2 id="audiences-heading">Voor wie is WerkBijOns?</h2></div>
-                <p>Openbare registratie is nog niet mogelijk. Bekijk alvast voor wie het platform bedoeld is.</p>
+                <div><span className="editorial-kicker">Verken de vakgids</span><h2 id="audiences-heading">Waar wil je beginnen?</h2></div>
+                <p>Open de twee grootste vakgroepen en bekijk de beroepen die erbij horen.</p>
               </div>
               <div className="editorial-audiences__grid">
-                {[
-                  { number: "01", title: "Ik ben vakman", text: "Een plek om straks je vakgebied en diensten onder de aandacht te brengen.", src: "hero-carpenter.jpg", alt: "Timmerman werkt in zijn werkplaats — illustratie", status: "Registratie nog niet beschikbaar" },
-                  { number: "02", title: "Ik zoek werk", text: "Informatie voor mensen die een volgende stap in hun werk zoeken.", src: "hero-jobseeker.jpg", alt: "Vakman bezig met een elektrische installatie — illustratie", status: "Openbare functies in voorbereiding" },
-                  { number: "03", title: "Ik heb een opdracht", text: "Een vertrekpunt om straks een vakman voor een klus te vinden.", src: "hero-garden.jpg", alt: "Tuinwerk als voorbeeld van een mogelijke opdracht — illustratie", status: "Opdrachten plaatsen niet beschikbaar" },
-                ].map((item) => (
-                  <article className="editorial-audience" key={item.number}>
-                    <img src={image(item.src)} alt={item.alt} loading="lazy" />
+                {homeCategoryGroups.slice(0, 2).map((group, index) => (
+                  <a className="editorial-audience" href={group.href} key={group.id}>
+                    <img src={image(index === 0 ? "hero-carpenter.jpg" : "hero-garden.jpg")} alt={`${group.name} — illustratie`} loading="lazy" />
                     <div className="editorial-audience__body">
-                      <span className="editorial-audience__number">{item.number} / WERKBIJONS</span>
-                      <h3>{item.title}</h3><p>{item.text}</p><span className="editorial-audience__status">{item.status}</span>
+                      <span className="editorial-audience__number">0{index + 1} / {group.count} BEROEPEN</span>
+                      <h3>{group.name}</h3><p>{group.example?.shortDescription}</p><span className="editorial-audience__status">Bekijk de Nederlandse vakgids</span>
                     </div>
-                  </article>
+                  </a>
                 ))}
               </div>
-              <p className="editorial-audiences__note">De foto's zijn illustraties. Het zijn geen profielen van geregistreerde vakmensen of opdrachtgevers.</p>
+              <p className="editorial-audiences__note">De foto's zijn illustraties van vakgebieden; het zijn geen profielen van geregistreerde vakmensen.</p>
             </div>
           </section>
 
-          <section className="editorial-stats" aria-label="Huidige openbare inhoud">
-            <div className="editorial-shell editorial-stats__grid">
-              <div className="editorial-stat"><strong>0</strong><span>Openbare profielen van vakmensen</span></div>
-              <div className="editorial-stat"><strong>0</strong><span>Openbare werkopdrachten</span></div>
-              <div className="editorial-stat"><strong>Informatieve gids</strong><span>Nederlandse vakgebieden</span></div>
-            </div>
-          </section>
+          <HomeJobGuide />
 
-          <section className="editorial-top" id="adverteren" aria-labelledby="top-heading">
-            <div className="editorial-shell editorial-top__layout">
-              <div><span className="editorial-kicker">Uitgelichte vakmensen</span><h2 id="top-heading">Top 6 vakmensen</h2><p>Deze plek is bedoeld voor uitgelichte profielen. Omdat er nog geen openbare profielen zijn, tonen we hier geen namen of beoordelingen.</p></div>
-              <div className="editorial-top__card" role="status">
-                <img src={image("prof-villanyszerelo.png")} alt="Vakman aan het werk — illustratie, geen profiel" loading="lazy" />
-                <div><h3>Er zijn nog geen profielen uitgelicht.</h3><p>De afbeelding is uitsluitend ter illustratie; dit is geen profiel van een geregistreerde vakman.</p></div>
+          <section className="editorial-visibility" aria-labelledby="visibility-heading">
+            <div className="editorial-shell editorial-visibility__inner">
+              <div><span className="editorial-kicker">Openbare zichtbaarheid</span><h2 id="visibility-heading">Nog geen profielen of werkadvertenties.</h2><p>Registratie, openbare vakmensenprofielen en werkopdrachten zijn gepauzeerd. De stappen hieronder zijn uitleg, geen aanmeldroute.</p></div>
+              <div className="editorial-visibility__steps">
+                <div><b>01</b><strong>Profiel voorbereiden</strong><span>Registratie is niet beschikbaar.</span></div>
+                <div><b>02</b><strong>Vakgebied kiezen</strong><span>De vakgids is informatief.</span></div>
+                <div><b>03</b><strong>Openbaar verschijnen</strong><span>Profielen en plaatsingen staan uit.</span></div>
               </div>
             </div>
           </section>
 
-          <section className="editorial-pricing" id="tarieven" aria-labelledby="pricing-heading">
-            <div className="editorial-shell">
-              <div className="pricing-head">
-                <div><span className="editorial-kicker">Tarieven</span><h2 id="pricing-heading">Informatie over tarieven</h2></div>
-                <p>De tariefinformatie wordt nog uitgewerkt. Er zijn op dit moment geen actieve pakketten of gepubliceerde prijzen. Zodra informatie beschikbaar is, wordt die hier helder toegelicht.</p>
-              </div>
-              <div className="pricing-note" role="note">Dit is uitsluitend een informatieve toelichting. We noemen geen bedragen of voorwaarden zolang die niet officieel zijn vastgesteld.</div>
+          <section className="editorial-referral" id="adverteren" aria-labelledby="referral-heading">
+            <div className="editorial-shell editorial-referral__layout">
+              <div><span className="editorial-kicker">Voor vakmensen</span><h2 id="referral-heading">Ken je een goede vakmens?</h2><p>De registratie- en aanbevelingsfuncties zijn nog niet actief. Er worden geen persoonsgegevens verzameld.</p></div>
+              <form className="editorial-referral__form" onSubmit={(event) => event.preventDefault()}>
+                <label>E-mailadres van de vakmens<input type="email" autoComplete="off" placeholder="Niet beschikbaar" disabled /></label>
+                <label><input type="checkbox" disabled /> Ik geef toestemming om een aanbeveling te versturen.</label>
+                <button type="submit" disabled>Aanbeveling versturen <ArrowUpRight size={15} aria-hidden="true" /></button>
+                <small role="status">Formulier niet beschikbaar · er wordt niets verstuurd.</small>
+              </form>
             </div>
           </section>
+
+          <aside className="editorial-middle-banner editorial-middle-banner--contact" aria-label="Advertentieplaatsing 3">
+            <div className="editorial-shell editorial-promo-strip">
+              <span className="editorial-promo-strip__number">03 / CONTACT</span>
+              <div><strong>Vragen over WerkBijOns?</strong><p>Er zijn nog geen openbare contactkanalen gepubliceerd.</p></div>
+              <a href={page("contact")}>Contactstatus bekijken <ArrowUpRight size={15} aria-hidden="true" /></a>
+            </div>
+          </aside>
+
+          <HomeInsurancePanel />
 
           <section className="editorial-categories" id="categorieen" aria-labelledby="categories-heading">
             <div className="editorial-shell">
               <div className="editorial-section-head">
                 <div><span className="editorial-kicker">Op basis van vakgebieden</span><h2 id="categories-heading">Vakgebieden</h2><p>Verken beroepen en vakrichtingen in de Nederlandse vakgids.</p></div>
               </div>
-              <div className="editorial-categories__pending">
-                <span className="editorial-categories__mark" aria-hidden="true">i</span>
-                <div><h3>Bekijk de vakgids.</h3><p>Lees korte en uitgebreide beschrijvingen van beroepen en hun onderliggende vakrichtingen. Openbare profielen, registratie en opdrachten zijn afzonderlijk gepauzeerd.</p><a className="editorial-link" href={page("categorieen")}>Alle beroepen en vakgebieden <span aria-hidden="true">↗</span></a></div>
+              <div className="editorial-categories__groups">
+                {homeCategoryGroups.map((group, index) => (
+                  <a className={`editorial-category-group editorial-category-group--${index + 1}`} key={group.id} href={group.href}>
+                    <span className="editorial-category-group__number">0{index + 1} / VAKGIDS</span>
+                    <span className="editorial-category-group__count">{group.count} beroepen</span>
+                    <h3>{group.name}</h3>
+                    <p>{group.example?.shortDescription ?? "Verken de beroepen en vakrichtingen in de Nederlandse vakgids."}</p>
+                    <span className="editorial-category-group__link">Bekijk dit vakgebied <ArrowUpRight size={16} aria-hidden="true" /></span>
+                  </a>
+                ))}
               </div>
             </div>
           </section>
@@ -500,18 +554,17 @@ function App() {
               <div className="editorial-section-head"><div><span className="editorial-kicker">Meer informatie</span><h2 id="information-heading">Ook de details tellen.</h2></div></div>
               <div className="editorial-information__grid">
                 <a className="editorial-information__item" href="#over"><span>01 / OVER ONS</span><h3>Over WerkBijOns ↗</h3><p>Lees over het doel en de ontwikkeling van het platform.</p></a>
-                <div className="editorial-information__item" id="contact"><span>02 / VRAGEN</span><h3>Contact</h3><p>Openbare contactgegevens zijn nog niet beschikbaar.</p></div>
-                <a className="editorial-information__item" href="#tarieven"><span>03 / INFORMATIE</span><h3>Tarieven ↗</h3><p>Lees wat er op dit moment wel en nog niet bekend is.</p></a>
-                <div className="editorial-information__item" id="webshop"><span>04 / WEBSHOP</span><h3>Webshop</h3><p>Er zijn momenteel geen producten of bestelmogelijkheden beschikbaar.</p></div>
+                <a className="editorial-information__item" id="contact" href={page("contact")}><span>02 / VRAGEN</span><h3>Contact ↗</h3><p>Openbare contactgegevens zijn nog niet beschikbaar.</p></a>
+                <a className="editorial-information__item" href={page("tarieven")}><span>03 / INFORMATIE</span><h3>Tarieven ↗</h3><p>Bekijk de stand van zaken rond pakketten en prijzen.</p></a>
               </div>
             </div>
           </section>
 
           <div className="editorial-footer-strip">
             <div className="editorial-shell editorial-footer-strip__inner">
-              <span><MapPin size={17} aria-hidden="true" />Nederlandse vakgebieden</span>
-              <span><Wrench size={17} aria-hidden="true" />Informatie per vakgebied</span>
-              <span><Shield size={17} aria-hidden="true" />Heldere stand van zaken</span>
+              <span><MapPin size={17} aria-hidden="true" />Vakgebieden in Nederland</span>
+              <span><Wrench size={17} aria-hidden="true" />Duidelijke informatie</span>
+              <span><Shield size={17} aria-hidden="true" />Geen fictief aanbod</span>
             </div>
           </div>
         </div>

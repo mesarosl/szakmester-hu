@@ -18,9 +18,9 @@
 .site-footer__brand {
   display: inline-block;
   color: #f8f5eb;
-  font-family: "Barlow Condensed", sans-serif;
-  font-size: 31px;
-  font-weight: 800;
+  font-family: "Inter", sans-serif;
+  font-size: 30px;
+  font-weight: 900;
   letter-spacing: -.025em;
   line-height: 1;
   text-decoration: none;
@@ -98,6 +98,9 @@
 @media (max-width: 900px) {
   .site-footer__columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 42px; }
   .site-footer__brand-column { max-width: 420px; }
+}
+@media (min-width: 768px) {
+  .site-footer__brand { font-size: 36px; }
 }
 @media (max-width: 560px) {
   .site-footer--full { padding-top: 43px; }

@@ -1,0 +1,23 @@
+.country-category-journeys { margin-top:34px; padding:clamp(19px,3vw,32px); border:1px solid #d7dcd4; background:#e9eee9; }
+.country-category-journeys__head { display:grid; grid-template-columns:minmax(0,1fr) minmax(220px,.72fr); align-items:end; gap:28px; margin-bottom:23px; }
+.country-category-journeys__head p { margin:0; color:#a25420; font-size:10px; font-weight:900; letter-spacing:.16em; text-transform:uppercase; }
+.country-category-journeys__head h2 { margin:9px 0 0; color:#102b4b; font:600 clamp(24px,3vw,34px)/1.15 "Fraunces",Georgia,serif; }
+.country-category-journeys__head>span { color:#647178; font-size:12px; line-height:1.7; }
+.country-category-journeys__grid { display:grid; grid-template-columns:minmax(0,1.16fr) minmax(260px,.84fr); gap:9px; }
+.country-category-journeys__grid article { position:relative; min-width:0; display:flex; flex-direction:column; align-items:flex-start; padding:20px 22px; border:1px solid #cad2c9; background:#f7f8f3; }
+.country-category-journeys__grid article.is-primary { grid-row:span 2; min-height:288px; padding:25px; background:#102b4b; color:#fff; }
+.country-category-journeys__step { color:#a25420; font-size:9px; font-weight:900; letter-spacing:.13em; text-transform:uppercase; }
+.country-category-journeys__grid article.is-primary .country-category-journeys__step { color:#f3b37f; }
+.country-category-journeys__icon { display:grid; width:37px; height:37px; margin-top:14px; place-items:center; background:#dbe4da; color:#315a56; }
+.country-category-journeys__grid article.is-primary .country-category-journeys__icon { width:49px; height:49px; background:#ed741f; color:#fff; }
+.country-category-journeys__icon svg { width:17px; height:17px; }
+.country-category-journeys__grid article.is-primary .country-category-journeys__icon svg { width:22px; height:22px; }
+.country-category-journeys__grid h3 { margin:12px 0 5px; color:#102b4b; font:600 18px/1.25 "Fraunces",Georgia,serif; }
+.country-category-journeys__grid article.is-primary h3 { margin-top:19px; color:#fff; font-size:clamp(22px,3vw,31px); }
+.country-category-journeys__grid p { max-width:440px; margin:0; color:#647178; font-size:11px; line-height:1.6; }
+.country-category-journeys__grid article.is-primary p { color:#cbd5d8; }
+.country-category-journeys__grid a { display:flex; align-items:center; gap:8px; margin-top:auto; padding-top:16px; color:#a25420; font-size:10px; font-weight:900; }
+.country-category-journeys__grid article.is-primary a { color:#f3b37f; }
+.country-category-journeys__grid a svg { width:14px; transition:transform .2s; }
+.country-category-journeys__grid a:hover svg { transform:translateX(3px); }
+@media(max-width:700px) { .country-category-journeys__head{grid-template-columns:1fr;gap:12px}.country-category-journeys__grid{grid-template-columns:1fr}.country-category-journeys__grid article.is-primary{grid-row:auto;min-height:225px}.country-category-journeys__grid article{min-height:160px} }

@@ -20,8 +20,39 @@
 .country-insurance-form{display:grid;gap:13px;max-width:430px;flex:0 0 39%;padding:26px;background:#fff;color:#13244a}.country-insurance-form h3{font:600 25px 'Fraunces',Georgia,serif}.country-insurance-form>p,.country-insurance-form small{color:#667080;font-size:12px;line-height:1.55}.country-insurance-form label{display:grid;gap:5px;color:#3b465a;font-size:12px;font-weight:700}.country-insurance-form input{width:100%;height:42px;border:1px solid #dcdedb;background:#fff;padding:0 11px;font:inherit;color:#13244a}.country-insurance-form button{height:46px;border:0;background:#d65d30;color:white;font:700 14px 'DM Sans',sans-serif;cursor:pointer}.country-insurance-form button:disabled{opacity:.6;cursor:wait}
 .country-insurance-form input:disabled{background:#f0f0ec;color:#7c8490;cursor:not-allowed}.country-insurance-form button:disabled{background:#8c9299;cursor:not-allowed}
 .country-crosslink{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:20px;padding:36px 20px;background:#ebe9e1}.country-crosslink p{color:#526071;font-size:14px}
+.country-ribbon{padding:12px 20px;background:#0f1f4a;color:#fbbf24;font-size:11px;font-weight:900;letter-spacing:.24em}
+.country-category-showcase{display:grid;grid-template-columns:minmax(230px,.82fr) minmax(0,1fr);width:min(100% - 40px,1160px);min-height:235px;margin:34px auto 14px;background:#fffaf1;border-top:3px solid #f97316}
+.country-category-showcase>img{width:100%;height:100%;min-height:235px;max-height:310px;object-fit:cover}
+.country-category-showcase__copy{align-self:center;padding:28px 34px}
+.country-category-showcase__copy .editorial-kicker{color:#c65b2c}
+.country-category-showcase__copy h2{margin-top:8px;color:#13244a;font:600 clamp(27px,3vw,38px)/1.08 'Fraunces',Georgia,serif;letter-spacing:-.045em}
+.country-category-showcase__copy>p{margin-top:11px;color:#505b69;font-size:13px;line-height:1.65}
+.country-category-showcase__group{font-weight:800}
+.country-category-showcase__link{display:inline-flex;align-items:center;min-height:42px;margin-top:17px;padding:0 16px;background:#f97316;color:#fff;font-size:12px;font-weight:900;text-decoration:none}
+.country-ad-slot{display:grid;place-items:center;width:min(100% - 40px,1160px);min-height:82px;margin:0 auto;color:#90949a}
+.country-ad-slot span{font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.country-ad-slot--middle{min-height:118px;background:#f0eee8}
 .country-gallery{padding:76px max(20px,calc((100% - 1160px)/2));background:#fffefa}.country-gallery__head{display:flex;align-items:end;justify-content:space-between;gap:28px;margin-bottom:28px}.country-gallery__head h2,.country-pricing-status h2{margin:12px 0;font:600 clamp(32px,4vw,50px)/1.1 'Fraunces',Georgia,serif;letter-spacing:-.045em}.country-gallery__head p{max-width:360px;color:#5c6674;font-size:14px;line-height:1.7}.country-gallery__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.country-gallery__grid figure{position:relative;height:240px;margin:0;background:#e8e5dc;overflow:hidden}.country-gallery__grid img{width:100%;height:100%;object-fit:cover;filter:saturate(.75)}.country-gallery__grid figcaption{position:absolute;inset:auto 0 0;padding:35px 18px 16px;background:linear-gradient(transparent,rgba(8,22,43,.86));color:#fff;font:600 18px 'Fraunces',Georgia,serif}.country-gallery__note{margin-top:15px;color:#69717c;font-size:12px;line-height:1.6}
 .country-pricing-status{display:flex;align-items:center;justify-content:space-between;gap:35px;padding:75px max(20px,calc((100% - 1160px)/2));background:#e9eee9}.country-pricing-status h2{max-width:700px}.country-pricing-status p{color:#5c6674;line-height:1.7}.country-pricing-status .editorial-link{flex:none}
+.country-insurance-note{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.82fr);align-items:center;gap:56px;padding:80px max(20px,calc((100% - 1160px)/2));background:#0a1628;color:#fff}
+.country-insurance-note__copy{min-width:0}
+.country-insurance-kicker{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border:1px solid rgba(251,191,36,.32);border-radius:999px;background:rgba(251,191,36,.1);color:#fbbf24;font-size:11px;font-weight:900;letter-spacing:.13em;text-transform:uppercase}
+.country-insurance-note h2{max-width:650px;margin:20px 0 0;color:#fff;font:900 clamp(34px,4.2vw,52px)/1.08 'DM Sans',sans-serif;letter-spacing:-.04em}
+.country-insurance-note__copy>p{max-width:620px;margin-top:17px;color:#b9c7dc;line-height:1.75}
+.country-insurance-steps{display:grid;gap:18px;margin-top:30px}
+.country-insurance-step{display:flex;align-items:flex-start;gap:14px}
+.country-insurance-step>span{display:grid;place-items:center;flex:0 0 40px;height:40px;border:1px solid rgba(249,115,22,.4);border-radius:12px;background:rgba(249,115,22,.15);color:#fbbf24;font-size:12px;font-weight:900}
+.country-insurance-step h3{color:#fff;font-size:14px;font-weight:900}
+.country-insurance-step p{margin-top:3px;color:#aebed4;font-size:13px;line-height:1.55}
+.country-insurance-topics{display:flex;flex-wrap:wrap;gap:8px;margin:27px 0 0}
+.country-insurance-topics>span{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid rgba(255,255,255,.15);border-radius:999px;background:rgba(255,255,255,.08);color:#dbe6f4;font-size:11px;font-weight:700}
+.country-insurance-topics svg{color:#fbbf24}
+.country-insurance-form{display:grid;align-content:start;gap:15px;width:100%;max-width:none;padding:30px;border:1px solid rgba(255,255,255,.16);border-radius:24px;background:rgba(255,255,255,.06);color:#fff;box-shadow:0 25px 60px rgba(0,0,0,.2)}
+.country-insurance-form h3{color:#fff;font:900 25px/1.2 'DM Sans',sans-serif}
+.country-insurance-form>p,.country-insurance-form small{color:#b9c7dc;font-size:13px;line-height:1.65}
+.country-insurance-unavailable{display:flex;align-items:center;gap:10px;padding:18px 16px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.07);color:#f7c671;font-size:14px;font-weight:800}
+.country-insurance-contact{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 16px;border-radius:10px;background:#f97316;color:#fff;font-size:13px;font-weight:900;text-decoration:none;transition:background .18s ease}
+.country-insurance-contact:hover{background:#ea6c0a}
 @media(max-width:767px){
   .country-prelaunch__head{align-items:flex-start;flex-direction:column}
   .country-prelaunch__hero{grid-template-columns:1fr;padding:55px 20px}
@@ -29,14 +60,418 @@
   .country-prelaunch__nav>div{grid-template-columns:1fr}
   .country-prelaunch__destination{min-height:70px}
   .country-public-art{aspect-ratio:1.2/1}
-  .country-insurance-note{display:block;padding:55px 20px}
-  .country-insurance-note .editorial-link{margin-top:20px}
+  .country-category-showcase{grid-template-columns:1fr;margin-top:22px}
+  .country-category-showcase>img{height:190px;min-height:190px}
+  .country-category-showcase__copy{padding:22px}
+  .country-ad-slot{min-height:65px}
+  .country-insurance-note{grid-template-columns:1fr;gap:30px;padding:55px 20px}
   .country-insurance-form{max-width:none;margin-top:30px}
-  .country-insurance-topics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .country-insurance-topics{display:flex;flex-wrap:wrap}
   .country-gallery,.country-pricing-status{padding:55px 20px}
   .country-gallery__head,.country-pricing-status{display:block}
   .country-gallery__head{margin-bottom:22px}
   .country-gallery__grid{grid-template-columns:1fr}
   .country-gallery__grid figure{height:230px}
   .country-pricing-status .editorial-link{margin-top:20px}
+}
+
+.country-home-visibility{padding:78px max(20px,calc((100% - 1160px)/2));background:#13244a;color:#fff}
+.country-home-visibility h2{max-width:790px;margin:18px 0;color:#fff;font:600 clamp(38px,5vw,64px)/1.05 'Fraunces',Georgia,serif;letter-spacing:-.05em}
+.country-home-visibility>p{max-width:740px;color:#cbd5e3;font-size:15px;line-height:1.75}
+.country-home-visibility>div{display:flex;flex-wrap:wrap;gap:10px;margin-top:29px}
+.country-home-visibility>div>span{padding:10px 13px;border:1px solid rgba(255,255,255,.17);background:rgba(255,255,255,.06);color:#f1c097;font-size:10px;font-weight:800}
+.country-home-referral{display:grid;grid-template-columns:1fr minmax(300px,.72fr);align-items:center;gap:45px;padding:72px max(20px,calc((100% - 1160px)/2));background:#fffefa}
+.country-home-referral h2{max-width:660px;margin:13px 0;color:#192d4a;font:600 clamp(33px,4.2vw,52px)/1.06 'Fraunces',Georgia,serif;letter-spacing:-.045em}
+.country-home-referral>div>p{max-width:600px;color:#626e7d;font-size:14px;line-height:1.75}
+.country-home-referral form{display:grid;gap:13px;padding:22px;border:1px solid #d8d8cf;background:#f5f3eb}
+.country-home-referral form>label:first-child{display:grid;gap:6px;color:#46566c;font-size:11px;font-weight:800}
+.country-home-referral input[type=email]{height:43px;padding:0 12px;border:1px solid #d8d5cb;background:#e9e7df;color:#727b86}
+.country-home-referral__consent{display:flex;align-items:flex-start;gap:8px;color:#6d7580;font-size:10px;line-height:1.5}
+.country-home-referral form button{min-height:44px;border:0;background:#8e9295;color:#fff;font-size:12px;font-weight:900}
+.country-home-referral form small{color:#727b86;font-size:10px}
+.country-platform-home .editorial-information__item:nth-child(3) h3{color:#a34e30}
+.country-insurance-note{grid-template-columns:minmax(0,1fr) minmax(320px,.82fr);align-items:center;gap:56px;padding:80px max(20px,calc((100% - 1160px)/2));background:#0a1628;color:#fff}
+.country-insurance-note__copy>p{max-width:620px;color:#b9c7dc}
+.country-insurance-form{align-content:start;gap:13px;padding:30px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff}
+.country-insurance-form label{display:grid;gap:5px;color:#dbe4f0;font-size:11px;font-weight:800}
+.country-insurance-form input:not([type=checkbox]),.country-insurance-form select{width:100%;height:43px;padding:0 12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#c3ccda;font:12px 'DM Sans',sans-serif}
+.country-insurance-form select{background:#152641}
+.country-insurance-form input:disabled,.country-insurance-form select:disabled{opacity:.62;cursor:not-allowed}
+.country-insurance-form .country-insurance-consent{display:flex;align-items:flex-start;gap:8px;color:#b9c7dc;font-size:10px;line-height:1.5}
+.country-insurance-form input[type=checkbox]{margin-top:2px;accent-color:#f97316}
+.country-insurance-form button{height:45px;border:0;background:#7d838a;color:#fff;font:800 12px 'DM Sans',sans-serif;cursor:not-allowed}
+.country-insurance-form .country-insurance-contact{min-height:44px}
+.country-insurance-form small{color:#b9c7dc}
+.country-service-page .country-service-page__cover{grid-template-columns:minmax(0,1fr) minmax(230px,.55fr);padding:clamp(44px,7vw,86px) max(22px,calc((100% - 1160px)/2))}
+.country-service-page .country-service-page__cover h2{max-width:760px;margin:10px 0;color:#192d4a;font:700 clamp(42px,6.5vw,78px)/.98 'Fraunces',Georgia,serif}
+.country-service-page .country-service-page__cover>p{max-width:660px;color:#59697a;font-size:16px;line-height:1.8}
+.country-service-page .country-service-page__cover>div[role=status]{display:flex;align-items:flex-start;gap:12px;width:fit-content;max-width:680px;margin-top:12px;padding:15px 17px;border:1px solid #e9d7bd;background:#fff8e9;color:#66432f;font-size:12px;line-height:1.6}
+@media(max-width:767px){
+ .country-home-referral{grid-template-columns:1fr;gap:25px;padding:55px 20px}
+ .country-platform-home .country-insurance-note{grid-template-columns:1fr;gap:30px;padding:55px 20px}
+ .country-service-page .country-service-page__cover{grid-template-columns:1fr;padding:53px 22px}
+}
+
+/* Fully navigable country versions of the master-board and product catalogue. */
+.country-service-page__cover{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,.55fr);align-items:center;gap:40px;overflow:hidden;padding:clamp(44px,7vw,86px) max(22px,calc((100% - 1160px)/2));background:#e7ece5}
+.country-service-page__cover>.country-editorial-kicker,.country-service-page__cover>h2,.country-service-page__cover>p,.country-service-cover-note{grid-column:1}
+.country-service-page__cover h2{max-width:760px;margin:10px 0;color:#192d4a;font:700 clamp(42px,6.5vw,78px)/.98 'Fraunces',Georgia,serif;letter-spacing:-.055em}
+.country-service-page__cover h2 em{color:#ba5935;font-weight:500}
+.country-service-page__cover>p{max-width:660px;color:#59697a;font-size:16px;line-height:1.8}
+.country-service-cover-note{display:flex;align-items:flex-start;gap:12px;max-width:680px;margin-top:12px;padding:15px 17px;border:1px solid #e9d7bd;background:#fff8e9;color:#66432f;font-size:12px;font-weight:700;line-height:1.6}
+.country-service-cover-note svg{flex:none;color:#b35735}
+.country-service-cover-art{position:absolute;z-index:-1;right:max(22px,calc((100% - 1160px)/2));top:50%;width:320px;height:320px;transform:translateY(-50%);border:1px solid rgba(26,45,74,.18);background:#d1dbd0}
+.country-service-cover-art__label{position:absolute;top:22px;left:24px;color:#66796e;font-size:9px;font-weight:900;letter-spacing:.2em}
+.country-service-cover-art__shape{position:absolute;inset:70px 55px 54px;background:#bf6544;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);opacity:.92}
+.country-service-cover-art__stamp{position:absolute;right:16px;bottom:18px;padding:9px 12px;background:#172e4e;color:#fff4e6;font:700 11px 'DM Sans',sans-serif;letter-spacing:.12em}
+.country-service-cover-art.is-shop{background:#d9d0bc}
+.country-service-cover-art.is-shop .country-service-cover-art__shape{background:#df9367;clip-path:polygon(12% 12%,88% 12%,88% 88%,12% 88%)}
+.country-service-page__cover>*:not(.country-service-cover-art){position:relative}
+.country-service-browse{padding:74px max(22px,calc((100% - 1160px)/2));background:#f6f4ee}
+.country-service-section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:28px}
+.country-service-section-head h3{margin:9px 0 0;color:#192d4a;font:600 clamp(34px,4vw,48px)/1.05 'Fraunces',Georgia,serif;letter-spacing:-.04em}
+.country-service-section-head>p{max-width:420px;color:#667181;font-size:13px;line-height:1.75}
+.country-service-workspace{display:grid;grid-template-columns:minmax(245px,300px) minmax(0,1fr);border:1px solid #d9d4c8;background:#fffefa}
+.country-service-filters{padding:21px;border-right:1px solid #e1ddd3;background:#f8f6ef}
+.country-service-search{display:flex;align-items:center;gap:10px;height:46px;padding:0 12px;border:1px solid #d7d2c7;background:#fffefa;color:#52657d}
+.country-service-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#243a56;font:13px 'DM Sans',sans-serif}
+.country-service-filter-label{display:block;margin:23px 0 10px;color:#b25232;font-size:9px;font-weight:900;letter-spacing:.15em;text-transform:uppercase}
+.country-service-group-list{display:grid}
+.country-service-group-list button{display:flex;align-items:center;gap:10px;min-height:47px;padding:0 9px;border:0;border-top:1px solid #e3dfd4;background:transparent;color:#536276;text-align:left;font:600 12px 'DM Sans',sans-serif;cursor:pointer}
+.country-service-group-list button>span{flex:1}
+.country-service-group-list button svg:first-child{color:#52657d}
+.country-service-group-list button[aria-pressed=true]{background:#e7ece5;color:#192d4a}
+.country-service-sublist{display:grid}
+.country-service-sublist button{display:flex;align-items:center;justify-content:space-between;min-height:39px;padding:0 9px;border:0;border-top:1px solid #e6e2d8;background:transparent;color:#5f6e7d;text-align:left;font:12px 'DM Sans',sans-serif;cursor:pointer}
+.country-service-sublist button[aria-pressed=true]{color:#b25232;font-weight:800}
+.country-service-independent{margin-top:23px;padding:16px;border:1px solid #d8ddd5;background:#edf0e9}
+.country-service-independent .country-service-filter-label{margin:0 0 10px}
+.country-service-independent>strong{color:#253c57;font-size:13px}
+.country-service-independent>p{margin-top:7px;color:#697485;font-size:11px;line-height:1.6}
+.country-service-chips{display:grid;gap:6px;margin-top:12px}
+.country-service-chips button{min-height:33px;padding:5px 8px;border:1px solid #d1d8ce;background:#f7f7f1;color:#4e6170;font-size:10px;text-align:left;cursor:pointer}
+.country-service-chips button[aria-pressed=true]{border-color:#233b58;background:#233b58;color:#f8f5ec}
+.country-service-company{display:grid;gap:8px;margin-top:20px}
+.country-service-company .country-service-filter-label{margin:0}
+.country-service-company strong{color:#30465e;font-size:12px}
+.country-service-company select{height:41px;padding:0 9px;border:1px solid #d9d4c8;background:#eeece5;color:#7a828b;font:12px 'DM Sans',sans-serif}
+.country-service-company small{color:#747d87;font-size:10px;line-height:1.55}
+.country-service-results{min-width:0;padding:22px}
+.country-service-results__top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-bottom:17px;border-bottom:1px solid #e2ddd2}
+.country-service-results__top .country-service-filter-label{margin:0 0 5px}
+.country-service-results__top strong{color:#243a56;font:600 24px 'Fraunces',Georgia,serif}
+.country-service-results__top>span{padding:7px 10px;background:#f6eadc;color:#9c4f34;font-size:9px;font-weight:900;letter-spacing:.09em;text-transform:uppercase}
+.country-service-context{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:15px 0;color:#75808d;font-size:11px}
+.country-service-context strong{color:#273e58}
+.country-service-context__separator{margin-left:auto}
+.country-service-topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+.country-service-topic-card{position:relative;display:flex;min-height:175px;flex-direction:column;overflow:hidden;padding:17px;border:1px solid #d4d7ca;background:#e5e8dc;color:#244d45;text-align:left;cursor:pointer}
+.country-service-topic-card--accommodation{background:#e8e0d5;color:#8e503f}
+.country-service-topic-card--events{background:#dce6e6;color:#27666c}
+.country-service-topic-card--tools{background:#eee5cc;color:#78562b}
+.country-service-topic-card>span{padding-bottom:9px;border-bottom:1px solid currentColor;font-size:8px;font-weight:900;letter-spacing:.15em}
+.country-service-topic-card>strong{max-width:80%;margin-top:15px;font:600 22px/1.1 'Fraunces',Georgia,serif}
+.country-service-topic-card>p{max-width:85%;margin-top:7px;color:color-mix(in srgb,currentColor 78%,transparent);font-size:10px;line-height:1.5}
+.country-service-topic-card>small{display:flex;align-items:center;gap:6px;margin-top:auto;padding-top:13px;font-size:9px;font-weight:900}
+.country-service-topic-card>i{position:absolute;right:12px;bottom:5px;opacity:.13;font:600 68px 'Fraunces',Georgia,serif}
+.country-service-no-topic{grid-column:1/-1;padding:22px;background:#f3f0e8;color:#637080;font-size:12px}
+.country-service-product-index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:17px}
+.country-service-product-index button{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:8px 11px;border:1px solid #e1ddd3;background:#fbfaf5;color:#40566d;text-align:left;font-size:11px;cursor:pointer}
+.country-service-product-index button[aria-pressed=true]{border-color:#243b59;background:#e9eee9;color:#192d4a;font-weight:800}
+.country-service-product-index p{grid-column:1/-1;padding:15px;background:#f3f0e8;color:#637080;font-size:12px}
+.country-service-empty--designed{position:relative;display:grid;justify-items:center;margin-top:22px;padding:30px 24px;border:1px solid #d9d4c8;background:#f5f3eb;text-align:center}
+.country-service-empty__art{position:relative;width:92px;height:62px;margin-bottom:12px}
+.country-service-empty__art span{position:absolute;bottom:0;width:35px;height:39px;border:1px solid #9baf9c;background:#e0e7dd}
+.country-service-empty__art span:nth-child(1){left:6px;transform:rotate(-8deg)}
+.country-service-empty__art span:nth-child(2){left:29px;bottom:8px;background:#ead8c7;transform:rotate(5deg)}
+.country-service-empty__art span:nth-child(3){right:5px;transform:rotate(10deg)}
+.country-service-empty--designed .country-editorial-kicker{margin:0}
+.country-service-empty--designed h4{margin-top:8px;color:#1d304b;font:600 26px 'Fraunces',Georgia,serif}
+.country-service-empty--designed>p{max-width:530px;margin-top:8px;color:#647181;font-size:12px;line-height:1.7}
+.country-service-empty--designed>a{display:inline-flex;align-items:center;gap:8px;margin-top:17px;color:#ad5232;font-size:11px;font-weight:900;text-decoration:none}
+.country-service-bottom{display:grid;grid-template-columns:1fr minmax(270px,.52fr);gap:35px;padding:53px max(22px,calc((100% - 1160px)/2));background:#13244a;color:#f8f5ec}
+.country-service-bottom h3{max-width:650px;margin:12px 0;color:#fff;font:600 clamp(27px,3.5vw,41px)/1.1 'Fraunces',Georgia,serif}
+.country-service-bottom>div>p{max-width:670px;color:#c3cddd;font-size:13px;line-height:1.7}
+.country-service-bottom aside{display:grid;align-content:center;padding:22px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06)}
+.country-service-bottom aside .country-service-filter-label{margin:0 0 10px;color:#e4ae85}
+.country-service-bottom aside strong{color:#fff;font:600 20px 'Fraunces',Georgia,serif}
+.country-service-bottom aside>a{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.16);color:#ffd0ad;font-size:12px;font-weight:800;text-decoration:none}
+@media(max-width:767px){
+  .country-platform-home .country-home-guide{grid-template-columns:1fr;min-height:0}
+  .country-home-guide__copy{width:100%;margin:0;padding:54px 24px}
+  .country-home-guide figure{min-height:275px}
+  .country-platform-home .country-gallery,.country-platform-home .country-pricing-status{padding:54px 20px!important}
+  .country-pricing-table__row{grid-template-columns:1fr 1fr;gap:9px;padding:14px}
+  .country-pricing-table__row--head{display:none}
+  .country-pricing-table__row>span{font-size:11px}
+  .country-service-page__cover{grid-template-columns:1fr;padding:53px 22px}
+  .country-service-page__cover>*:not(.country-service-cover-art){grid-column:1}
+  .country-service-cover-art{right:20px;top:auto;bottom:15px;width:112px;height:112px;opacity:.22;transform:none}
+  .country-service-cover-art__label,.country-service-cover-art__stamp{display:none}
+  .country-service-section-head{display:block}
+  .country-service-section-head>p{margin-top:14px}
+  .country-service-browse{padding:54px 16px}
+  .country-service-workspace{grid-template-columns:1fr}
+  .country-service-filters{border-right:0;border-bottom:1px solid #e1ddd3}
+  .country-service-results{padding:16px}
+  .country-service-topic-grid,.country-service-product-index{grid-template-columns:1fr}
+  .country-service-bottom{grid-template-columns:1fr;padding:45px 20px}
+}
+
+/* Country surfaces — editorial workshop, soft bone stock and a vivid signal orange. */
+.country-public-main{background:#f3f0e7!important;color:#182b47!important;font-family:'DM Sans',sans-serif}
+.country-public-main h1,.country-public-main h2,.country-public-main h3,.country-public-main h4{font-family:'Bricolage Grotesque','DM Sans',sans-serif}
+.country-public-main a{transition:transform .18s ease}
+.country-public-hero{isolation:isolate;background:#142746!important}
+.country-public-hero::before{position:absolute;z-index:-1;inset:0;content:"";background:radial-gradient(ellipse at 80% 20%,rgba(64,95,125,.33),transparent 36%),linear-gradient(115deg,transparent 42%,rgba(12,25,45,.7))}
+.country-public-hero::after{position:absolute;z-index:-1;inset:0;content:"";opacity:.16;background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(90deg,transparent 20%,#000)}
+.country-public-hero>div{padding-top:clamp(55px,8vw,102px);padding-bottom:clamp(55px,8vw,102px)}
+.country-public-hero h1{margin-top:18px;color:#fff9ef;font:700 clamp(40px,6.3vw,77px)/.98 'Fraunces',Georgia,serif;letter-spacing:-.055em}
+.country-public-hero h1 em{color:#ffc18b;font-style:normal}
+.country-public-hero__lead{max-width:640px;margin-top:20px;color:#c4d0de;font-size:16px;line-height:1.75}
+.country-public-back{display:inline-flex;align-items:center;gap:9px;margin-bottom:24px;color:#d3deea;font-size:13px;font-weight:700;text-decoration:none}
+.country-public-back:hover{color:#ffc18b}
+.country-public-eyebrow{display:flex;align-items:center;gap:10px;color:#ffba83;font-size:10px;font-weight:800;letter-spacing:.19em}
+.country-public-eyebrow>span{width:22px;height:2px;background:#f0783d}
+.country-public-eyebrow i{width:3px;height:3px;border-radius:50%;background:#8fa4bb}
+.country-public-hero form{max-width:710px;margin-top:28px!important;padding:7px!important;border:1px solid rgba(255,255,255,.3);border-radius:3px!important;background:#fffcf5!important;box-shadow:0 18px 50px rgba(8,17,34,.2)!important}
+.country-public-hero form input{min-height:48px;color:#182b47;font-size:14px}
+.country-public-hero form button{min-height:48px;border-radius:2px;background:#ed7040!important;font-weight:800}
+.country-public-hero form button:hover{background:#d65830!important}
+.country-public-hero--jobs,.country-public-hero--worker-search,.country-public-hero--masters-search{min-height:354px}
+.country-public-hero--jobs>div,.country-public-hero--worker-search>div,.country-public-hero--masters-search>div{padding-top:54px;padding-bottom:58px}
+.country-public-hero--categories h1{max-width:780px}
+.country-search-drawing{position:relative;display:block;overflow:hidden;width:100%;max-width:400px;height:310px;margin-left:auto;border:1px solid rgba(226,236,245,.2);background:linear-gradient(140deg,rgba(255,255,255,.075),rgba(255,255,255,.015))}
+.country-search-drawing__grid{position:absolute;inset:0;background-image:linear-gradient(rgba(208,222,237,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(208,222,237,.13) 1px,transparent 1px);background-size:28px 28px}
+.country-search-drawing__ring{position:absolute;left:50%;top:45%;border:1px solid rgba(255,190,137,.64);border-radius:50%;transform:translate(-50%,-50%)}
+.country-search-drawing__ring--outer{width:210px;height:210px}
+.country-search-drawing__ring--inner{width:114px;height:114px;border-color:rgba(228,239,246,.38)}
+.country-search-drawing::before,.country-search-drawing::after{position:absolute;content:"";left:50%;top:45%;background:rgba(228,239,246,.34);transform:translate(-50%,-50%)}
+.country-search-drawing::before{width:1px;height:78%}.country-search-drawing::after{width:78%;height:1px}
+.country-search-drawing__mark{position:absolute;top:calc(45% - 8px);left:calc(50% - 42px);z-index:1;display:grid;place-items:center;width:84px;height:18px;background:#ee7844;color:#fff;font:700 8px 'DM Sans',sans-serif;letter-spacing:.13em}
+.country-search-drawing__caption{position:absolute;bottom:16px;left:18px;color:#d1dce8;font:700 8px 'DM Sans',sans-serif;letter-spacing:.17em}
+.country-search-drawing--jobs .country-search-drawing__ring--outer{border-color:rgba(147,194,177,.7)}
+.country-search-drawing--worker-search .country-search-drawing__ring--outer{border-color:rgba(225,209,151,.74)}
+.country-site-header{font-family:Inter,sans-serif}
+.country-site-header>div:first-child>div:first-child>a>span:first-child{font-size:24px!important;font-weight:900!important;line-height:1}
+.country-site-header nav a{font-family:Inter,sans-serif;font-size:12px!important;font-weight:600!important}
+.country-site-header .country-info-strip{display:flex;align-items:center;justify-content:center;gap:13px;min-height:29px;padding:5px 14px;background:#e87525;color:#fff9ed;font:600 10px/1.25 Inter,sans-serif;letter-spacing:.035em}
+.country-site-header .country-info-strip>span{font-size:9px;font-weight:900;letter-spacing:.15em}
+.country-site-header .country-info-strip>p{margin:0}
+.country-site-header .country-info-strip>p::first-letter{font-weight:900}
+.country-service-page .country-service-browse{padding:74px max(22px,calc((100% - 1160px)/2));background:#f6f4ee}
+.country-service-page .country-service-workspace{display:grid;grid-template-columns:minmax(245px,300px) minmax(0,1fr);border:1px solid #d9d4c8;background:#fffefa}
+.country-service-page .country-service-topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+.country-service-page .country-service-topic-card{display:flex;min-height:175px;flex-direction:column;padding:17px;border:1px solid #d4d7ca;background:#e5e8dc;text-align:left;cursor:pointer}
+.country-service-page .country-service-product-index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:17px}
+.country-service-page .country-service-empty--designed{display:grid;justify-items:center;margin-top:22px;padding:30px 24px;border:1px solid #d9d4c8;background:#f5f3eb;text-align:center}
+@media(max-width:767px){
+ .country-site-header .country-info-strip{justify-content:space-between;font-size:9px}
+ .country-site-header .country-info-strip>p{flex:1}
+ .country-service-page .country-service-workspace{grid-template-columns:1fr}
+ .country-service-page .country-service-topic-grid,.country-service-page .country-service-product-index{grid-template-columns:1fr}
+ .country-service-page .country-service-browse{padding:54px 16px}
+}
+.country-breadcrumb{display:flex;align-items:center;gap:8px;margin:0 0 34px;color:#817c70;font-size:12px;font-weight:600}
+.country-breadcrumb a{color:#52657d;text-decoration:none}
+.country-breadcrumb a:hover{color:#d65b32}
+.country-breadcrumb svg{color:#aa9f8f}
+.country-breadcrumb span{color:#1c2e49}
+.country-public-main>div.max-w-6xl{padding-top:20px;padding-bottom:72px}
+.country-public-main>div>nav[aria-label="Breadcrumb"]+section{margin-top:0}
+.country-public-main [data-testid^="country-page-"],.country-category-detail,.country-category-index,.country-listing-page{animation:country-enter .48s cubic-bezier(.2,.7,.2,1) both}
+@keyframes country-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.country-public-main section[aria-labelledby="country-listing-title"]>div:first-child{align-items:start;gap:34px}
+.country-public-main section[aria-labelledby="country-listing-title"]>div:first-child>div>p:first-child{color:#ca5730;letter-spacing:.18em}
+.country-public-main section[aria-labelledby="country-listing-title"] h2{color:#1a2c48;font:600 clamp(30px,4vw,44px)/1.04 'Fraunces',Georgia,serif;letter-spacing:-.045em}
+.country-public-main section[aria-labelledby="country-listing-title"]>div:first-child>div>p:last-child{max-width:690px;color:#657181;line-height:1.8}
+.country-public-main section[aria-labelledby="country-listing-title"] aside{border:1px solid #e9d7bd!important;border-radius:2px!important;background:#fff8e9!important}
+.country-public-main section[aria-labelledby="country-listing-title"] aside h3{color:#864c2e!important}
+.country-public-main section[aria-labelledby="country-listing-title"] aside p{color:#6f665c!important}
+.country-public-main section[aria-labelledby="country-listing-title"] form{border:1px solid #d9d4c8!important;border-radius:3px!important;background:#fffdf7!important;box-shadow:0 18px 44px rgba(29,40,54,.055)}
+.country-public-main section[aria-labelledby="country-listing-title"] form input,
+.country-public-main section[aria-labelledby="country-listing-title"] form select{border-color:#d9d6cd;background:#fffdf8;color:#23344d}
+.country-public-main section[aria-labelledby="country-listing-title"] form label{color:#43546a}
+.country-public-main section[aria-labelledby="country-listing-title"] form button[type="submit"]{border-radius:2px;background:#e76b3d!important}
+.country-public-main section[aria-labelledby="country-listing-title"] form>div+div{border-color:#e8e2d6!important}
+.country-public-main [data-testid="feed-error"]{border-color:#e9c3b4;background:#fff3ec;color:#743d2c}
+.country-category-detail__layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;align-items:start;gap:22px}
+.country-category-detail__layout>div{overflow:hidden;border:1px solid #ddd8cc!important;border-radius:2px!important;background:#fffdf8!important;box-shadow:0 14px 35px rgba(27,42,61,.055)}
+.country-category-detail__layout>div>div:last-child{padding:clamp(22px,4vw,42px)}
+.country-category-detail__layout h2{color:#1a2c48;font:600 clamp(30px,4vw,42px)/1.08 'Fraunces',Georgia,serif;letter-spacing:-.04em}
+.country-category-detail__layout h3{color:#1c2e49}
+.country-category-context{position:sticky;top:26px;padding:23px;border:1px solid #d8d7ce;background:#e8ede6}
+.country-category-context h3{margin:13px 0 8px;font:600 25px/1.1 'Fraunces',Georgia,serif}
+.country-category-context>p{color:#637064;font-size:13px;line-height:1.65}
+.country-category-context__action{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;margin-top:20px;padding:0 14px;background:#e86f40;color:#fff;font-size:13px;font-weight:800;text-decoration:none}
+.country-category-context__action:hover{background:#ca5730}
+.country-category-context__meta{display:grid;gap:5px;margin:21px 0;padding:17px 0;border-top:1px solid #cdd3c8;border-bottom:1px solid #cdd3c8}
+.country-category-context__meta span{margin-top:8px;color:#7a8276;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.country-category-context__meta strong,.country-category-context__meta a{color:#273b53;font-size:13px;text-decoration:none}
+.country-text-link{display:inline-flex;align-items:center;gap:7px;color:#314a68;font-size:13px;font-weight:800;text-decoration:none}
+.country-category-detail a.rounded-lg,.country-category-detail a.rounded-full{border-radius:2px!important}
+.country-category-detail ul a{background:#f0f1ea!important;color:#2d4260!important}
+.country-category-detail ul a:hover{background:#e7ebdf!important}
+.country-editorial,.country-category-index{width:100%;max-width:none}
+.country-editorial-cover{padding:clamp(26px,5vw,56px);background:#e7ece5}
+.country-editorial-cover h2,.country-contact-page__intro h2,.country-role-page__cover h2,.country-service-page__cover h2,.country-ads-cover h2{max-width:780px;margin:13px 0 12px;color:#192d4a;font:600 clamp(33px,5vw,58px)/1.02 'Fraunces',Georgia,serif;letter-spacing:-.05em}
+.country-editorial-cover>p,.country-contact-page__intro>p,.country-role-page__cover>p,.country-service-page__cover>p,.country-ads-cover>p{max-width:760px;color:#5a6877;font-size:15px;line-height:1.8}
+.country-editorial-kicker{color:#c35732;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.country-editorial-body{padding:clamp(24px,5vw,58px);background:#fffdf7}
+.country-editorial-body>p,.country-legal-copy>p,.country-editorial-block p{max-width:820px;color:#59697a;font-size:15px;line-height:1.85}
+.country-editorial-block{max-width:820px;margin-top:32px;padding-top:24px;border-top:1px solid #e3ded2}
+.country-editorial-block h3{margin-bottom:10px;color:#1d304b;font:600 25px 'Fraunces',Georgia,serif}
+.country-about-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:38px 0 28px;border-top:1px solid #dbd8cd;border-left:1px solid #dbd8cd}
+.country-about-steps>div{min-height:180px;padding:22px;border-right:1px solid #dbd8cd;border-bottom:1px solid #dbd8cd}
+.country-about-steps>div>span,.country-role-steps article>span{color:#d46038;font:600 25px 'Fraunces',Georgia,serif}
+.country-about-steps h3{margin:18px 0 8px;color:#1d304b;font:600 19px 'Bricolage Grotesque',sans-serif}
+.country-about-steps p,.country-role-steps p{color:#657181;font-size:13px;line-height:1.7}
+.country-editorial-action{display:inline-flex;align-items:center;gap:10px;min-height:46px;margin-top:12px;padding:0 16px;background:#e86f40;color:#fff;font-size:13px;font-weight:800;text-decoration:none}
+.country-editorial-action:hover{background:#ca5730}
+.country-role-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:34px 0}
+.country-role-links>a{display:flex;flex-direction:column;min-height:175px;padding:20px;border:1px solid #dedacd;background:#f4f1e8;text-decoration:none}
+.country-role-links>a>span{color:#1d304b;font:600 22px/1.1 'Fraunces',Georgia,serif}
+.country-role-links>a>p{margin-top:12px;color:#697382;font-size:13px;line-height:1.6}
+.country-role-links>a>strong{display:flex;align-items:center;gap:7px;margin-top:auto;padding-top:18px;color:#c4532f;font-size:12px}
+.country-article-hub{overflow:hidden;border:1px solid #ded8ca;background:#fffdf7}
+.country-article-hub .country-editorial-cover{background:#e7ece5}
+.country-article-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#dbd7cc}
+.country-article-card{display:flex;min-height:260px;flex-direction:column;padding:25px;background:#fffdf7;color:inherit;text-decoration:none}
+.country-article-card>span{display:flex;align-items:center;justify-content:space-between;color:#d36339;font-size:11px;font-weight:800;letter-spacing:.12em}
+.country-article-card h3{margin:25px 0 9px;color:#1d304b;font:600 24px/1.08 'Fraunces',Georgia,serif}
+.country-article-card p{color:#657181;font-size:13px;line-height:1.7}
+.country-article-card strong{display:flex;align-items:center;gap:7px;margin-top:auto;padding-top:18px;color:#c4532f;font-size:12px}
+.country-article-card:hover{background:#f6f0e5}
+.country-article-note{padding:18px 25px;background:#f0eee6;color:#72776f;font-size:12px;line-height:1.65}
+.country-article-detail{padding:clamp(24px,5vw,55px)}
+.country-article-detail__index{margin-top:40px;color:#d36339;font-size:10px;font-weight:800;letter-spacing:.16em}
+.country-article-detail h3{margin:12px 0;color:#1d304b;font:600 clamp(28px,4vw,42px)/1.05 'Fraunces',Georgia,serif}
+.country-article-detail>p:not(.country-article-detail__index){max-width:780px;color:#5d6978;font-size:15px;line-height:1.85}
+.country-contact-page{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(290px,.65fr);gap:20px}
+.country-contact-page__intro,.country-contact-card{padding:clamp(23px,4vw,44px);background:#e7ece5}
+.country-contact-status{display:flex;gap:14px;max-width:700px;margin-top:30px;padding:18px;border-left:3px solid #e97441;background:#f7eadb;color:#834e35}
+.country-contact-status svg{flex:0 0 auto}
+.country-contact-status strong{font-size:13px}
+.country-contact-status p{margin-top:5px;color:#715f53;font-size:12px;line-height:1.65}
+.country-contact-card{background:#182d4a;color:#f9f4e9}
+.country-contact-card h3{margin:14px 0;font:600 27px/1.08 'Fraunces',Georgia,serif}
+.country-contact-card>p:not(.country-editorial-kicker){color:#c1ccda;font-size:13px;line-height:1.7}
+.country-contact-card>a:not(.country-text-link){display:flex;align-items:center;gap:9px;margin:18px 0;color:#ffc08d;font-size:13px;font-weight:800;overflow-wrap:anywhere}
+.country-contact-card small{display:block;margin:9px 0 22px;color:#bdc6d0;font-size:11px;line-height:1.6}
+.country-contact-card .country-text-link{margin-top:28px;color:#f4bb8d}
+.country-legal-page{border:1px solid #ded8ca;background:#fffdf7}
+.country-editorial-cover--legal{background:#182d4a}
+.country-editorial-cover--legal h2{color:#fff8ea}
+.country-editorial-cover--legal>p{color:#c2cddb}
+.country-editorial-cover--legal .country-editorial-kicker{color:#ffc08d}
+.country-legal-layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:35px;padding:clamp(24px,5vw,52px)}
+.country-legal-index{display:grid;align-content:start;gap:5px}
+.country-legal-index a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 13px;color:#52627a;font-size:12px;font-weight:700;text-decoration:none}
+.country-legal-index a:hover,.country-legal-index a[aria-current=page]{background:#eeeae0;color:#c35732}
+.country-legal-copy h3{margin:0 0 15px;color:#1d304b;font:600 25px 'Fraunces',Georgia,serif}
+.country-legal-copy .country-editorial-block:first-of-type{margin-top:0;padding-top:0;border:0}
+.country-info-callout{display:flex;gap:12px;margin-top:25px;padding:16px;border:1px solid #ead8bf;background:#fff8e9;color:#76573c}
+.country-info-callout svg{flex:none}
+.country-info-callout p{font-size:12px;line-height:1.7}
+.country-ads-page{border:1px solid #ded8ca;background:#fffdf7}
+.country-ads-cover{padding:clamp(27px,5vw,55px);background:#182d4a}
+.country-ads-cover h2{color:#fff8ea}
+.country-ads-cover>p{color:#c2cddb}
+.country-ads-cover .country-editorial-kicker{color:#ffc08d}
+.country-ads-paused{display:flex;align-items:center;gap:12px;max-width:760px;margin-top:24px;padding:16px;border:1px solid rgba(248,196,146,.25);background:rgba(248,196,146,.08);color:#ffe1bd;font-size:13px;line-height:1.6}
+.country-ads-paused svg{flex:none;color:#ffb67f}
+.country-ads-intro{padding:28px clamp(24px,5vw,56px);background:#f1eee4;color:#59697a;font-size:14px;line-height:1.8}
+.country-ads-intro p+p{margin-top:12px}
+.country-ads-formats{padding:clamp(26px,5vw,55px)}
+.country-ads-section-head h3,.country-ads-packages h3,.country-ads-contact h3{margin:12px 0;color:#1d304b;font:600 clamp(27px,4vw,40px)/1.08 'Fraunces',Georgia,serif}
+.country-ads-section-head>p,.country-ads-packages>div>p,.country-ads-contact>div>p{max-width:690px;color:#657181;font-size:13px;line-height:1.75}
+.country-ads-format-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:27px}
+.country-ads-format-grid article{min-height:200px;padding:20px;border-top:2px solid #e67041;background:#f1eee5}
+.country-ads-format-grid article>span{color:#d36339;font-size:10px;font-weight:800;letter-spacing:.15em}
+.country-ads-format-grid h4{margin:20px 0 8px;color:#233752;font:600 19px 'Bricolage Grotesque',sans-serif}
+.country-ads-format-grid p{color:#667181;font-size:12px;line-height:1.6}
+.country-ads-format-grid small{display:block;margin-top:15px;color:#9a674c;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+.country-ads-packages{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:35px;padding:clamp(27px,5vw,55px);background:#e7ece5}
+.country-ads-package-status{border-top:1px solid #cdd4ca}
+.country-ads-package-status>div{display:flex;align-items:center;gap:17px;padding:16px 0;border-bottom:1px solid #cdd4ca}
+.country-ads-package-status>div>span{color:#d36339;font:600 23px 'Fraunces',Georgia,serif}
+.country-ads-package-status p{display:grid;gap:4px;color:#273b54;font-size:13px}
+.country-ads-package-status small{color:#737c75;font-size:11px}
+.country-ads-editorial{padding:0 clamp(24px,5vw,55px)}
+.country-ads-contact{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:clamp(27px,5vw,55px);background:#f1eee5}
+.country-ads-contact>a,.country-service-side>a{display:inline-flex;align-items:center;gap:10px;min-height:45px;flex:none;padding:0 15px;background:#e86f40;color:#fff;font-size:12px;font-weight:800;text-decoration:none}
+.country-ads-contact>a:hover,.country-service-side>a:hover{background:#ca5730}
+.country-role-page,.country-service-page{border:1px solid #ded8ca;background:#fffdf7}
+.country-role-page__cover,.country-service-page__cover{padding:clamp(27px,5vw,54px);background:#e7ece5}
+.country-role-page__grid,.country-service-page__body{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(270px,.8fr);gap:1px;background:#d9d6cb}
+.country-role-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#ddd9ce}
+.country-role-steps article{padding:23px;background:#fffdf7}
+.country-role-steps h3{margin:18px 0 8px;color:#1d304b;font:600 20px/1.1 'Fraunces',Georgia,serif}
+.country-role-status,.country-service-side{align-self:stretch;padding:clamp(23px,4vw,38px);background:#182d4a;color:#fff8ea}
+.country-role-status>svg{color:#ffbf86}
+.country-role-status .country-editorial-kicker,.country-service-side>span{display:block;margin:14px 0;color:#ffbf86}
+.country-role-status h3,.country-service-side h3{margin:14px 0;color:#fff8ea;font:600 25px/1.08 'Fraunces',Georgia,serif}
+.country-role-status>p:not(.country-editorial-kicker),.country-service-side>p{color:#c2cddb;font-size:12px;line-height:1.7}
+.country-role-status>a{display:inline-flex;align-items:center;gap:9px;margin-top:22px;color:#ffc08d;font-size:12px;font-weight:800;text-decoration:none}
+.country-service-page__cover>div[role=status]{display:flex;align-items:center;gap:10px;width:fit-content;margin-top:22px;padding:12px 15px;background:#f7eadb;color:#8e5133;font-size:12px;font-weight:800}
+.country-service-overview{padding:clamp(25px,5vw,48px);background:#fffdf7}
+.country-service-overview h3{margin:12px 0;color:#1d304b;font:600 31px 'Fraunces',Georgia,serif}
+.country-service-overview>p{max-width:620px;color:#657181;font-size:14px;line-height:1.75}
+.country-service-empty{margin-top:26px;padding:25px;border:1px dashed #cfcabc;background:#f5f2e9}
+.country-service-empty>span{color:#283d59;font:600 23px 'Fraunces',Georgia,serif}
+.country-service-empty>p{margin-top:7px;color:#707a83;font-size:12px}
+.country-service-side{padding-top:clamp(28px,5vw,50px)}
+.country-service-side>span{font:800 10px 'DM Sans',sans-serif;letter-spacing:.16em}
+.country-service-side>a{margin-top:23px}
+.country-category-index>section>h2{margin-top:9px;color:#1b2d49;font:600 clamp(32px,4vw,46px)/1.05 'Fraunces',Georgia,serif}
+.country-category-index>section>p{color:#667181}
+.country-category-index label{border-color:#d9d4c8!important;border-radius:2px!important;background:#fffdf7!important}
+.country-category-index input{color:#1d304b}
+.country-category-index>div>section{border-color:#d8d4c8!important;border-radius:2px!important;background:#fffdf7!important}
+.country-category-index>div>section>header{background:#e7ece5!important}
+.country-category-index>div>section a{border-color:#e9e4da!important;color:#233752!important}
+.country-category-index>div>section a:hover{background:#f4efe4!important}
+@media(max-width:767px){
+ .country-public-hero>div{grid-template-columns:1fr!important;padding-top:56px;padding-bottom:56px}
+ .country-public-hero h1{font-size:clamp(39px,11vw,56px)}
+ .country-public-hero__lead{font-size:14px}
+ .country-public-main>div.max-w-6xl{padding:16px 18px 48px}
+ .country-breadcrumb{margin-bottom:22px;flex-wrap:wrap}
+ .country-category-detail__layout,.country-contact-page,.country-legal-layout,.country-ads-packages,.country-role-page__grid,.country-service-page__body{grid-template-columns:1fr}
+ .country-category-context{position:static}
+ .country-about-steps,.country-role-links,.country-article-grid,.country-ads-format-grid,.country-role-steps{grid-template-columns:1fr}
+ .country-about-steps>div{min-height:unset}
+ .country-article-card{min-height:220px}
+ .country-legal-layout{gap:24px}
+ .country-legal-index{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .country-ads-contact{align-items:flex-start;flex-direction:column}
+ .country-public-main section[aria-labelledby="country-listing-title"]>div:first-child{grid-template-columns:1fr}
+ .country-search-drawing{height:210px;margin:0}
+}
+.country-home-tips{display:flex;align-items:center;justify-content:space-between;gap:36px;padding:60px max(20px,calc((100% - 1160px)/2));background:#e9eee9}
+.country-home-tips>div{max-width:720px}
+.country-home-tips h2{margin:12px 0;color:#192d4a;font:600 clamp(34px,4vw,49px)/1.06 'Fraunces',Georgia,serif;letter-spacing:-.04em}
+.country-home-tips p{max-width:650px;color:#626f7e;font-size:13px;line-height:1.75}
+.country-home-tips>a{display:inline-flex;flex:none;align-items:center;gap:10px;min-height:47px;padding:0 16px;background:#b94f2b;color:#fff9ed;font-size:11px;font-weight:900;text-decoration:none}
+.country-home-tips>a svg{width:16px}
+.country-platform-home .country-info-strip{display:none}
+.country-platform-home .editorial-audiences,
+.country-platform-home .editorial-top,
+.country-platform-home .editorial-footer-strip{display:none}
+.country-home-news{padding:48px max(20px,calc((100% - 1160px)/2));border-block:1px solid #e2e0d8;background:#fffefa}
+.country-home-news>.editorial-shell{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.country-home-news .editorial-kicker{color:#b94f2b}
+.country-home-news h2{margin:9px 0;color:#192d4a;font:600 clamp(30px,4vw,44px)/1.05 'Fraunces',Georgia,serif}
+.country-home-news p{max-width:390px;color:#667181;font-size:13px;line-height:1.7}
+.country-platform-home .home-middle-guide{background:#13244a;color:#fff}
+.country-platform-home .home-middle-guide__content{background:#13244a;color:#fff}
+.country-platform-home .home-middle-guide .editorial-kicker{color:#eab28b}
+.country-platform-home .home-middle-guide__content h2{color:#fff}
+.country-platform-home .home-middle-guide__content p{color:#d2dbe8}
+.country-platform-home .home-middle-guide__links a{color:#ffe7d4;border-color:#e5ad86}
+@media(max-width:767px){
+ .country-home-tips{align-items:flex-start;flex-direction:column;padding:48px 20px}
+ .country-home-tips>a{width:100%;justify-content:space-between}
+ .country-home-news>.editorial-shell{align-items:flex-start;flex-direction:column;gap:14px}
+ .country-home-news{padding:42px 20px}
 }

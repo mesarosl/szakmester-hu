@@ -17,9 +17,9 @@ const NAV_ITEMS = [
 ];
 
 const REG_OPTIONS = [
-  { href: "/registracija/majstor", icon: Hammer, label: "Ja sam majstor", sub: "Oglašavam svoje usluge", color: "text-[#f97316]" },
-  { href: "/registracija/radnik", icon: Search, label: "Tražim posao", sub: "Tražim zaposlenje ili mijenjam posao", color: "text-[#1e3a8a]" },
-  { href: "/registracija/narudzba", icon: ClipboardList, label: "Dajem posao", sub: "Postavljam oglas na burzu rada", color: "text-[#0f1f4a]" },
+  { href: "/hrvatska/registracija?role=master", icon: Hammer, label: "Ja sam majstor", sub: "Informacije za majstore · registracija pauzirana", color: "text-[#f97316]" },
+  { href: "/hrvatska/registracija?role=worker", icon: Search, label: "Tražim posao", sub: "Informacije za tražitelje posla · registracija pauzirana", color: "text-[#1e3a8a]" },
+  { href: "/hrvatska/registracija?role=customer", icon: ClipboardList, label: "Dajem posao", sub: "Informacije za naručitelje · registracija pauzirana", color: "text-[#0f1f4a]" },
 ];
 
 export function Navbar() {
@@ -133,13 +133,15 @@ export function Navbar() {
               <div className="relative" ref={regRef}>
                 <Button
                   size="sm"
-                  aria-label="Registracija"
+                  aria-label="Registracija — pauzirana"
+                  title="Registracija je privremeno pauzirana; informacije i izbor uloge ostaju dostupni."
                   aria-expanded={regOpen}
                   onClick={() => setRegOpen(!regOpen)}
-                  className="min-h-11 min-w-11 bg-[#f97316] hover:bg-[#ea6c0a] text-white font-bold px-2 sm:px-4 flex items-center justify-center gap-1.5 shadow-lg shadow-orange-500/20"
+                  className="min-h-11 min-w-11 bg-[#66737a] hover:bg-[#59676d] text-white font-bold px-2 sm:px-3 flex items-center justify-center gap-1.5 shadow-none"
                 >
                   <span className="hidden sm:inline">Registracija</span>
-                  <span className="sm:hidden">+</span>
+                  <span className="hidden sm:inline rounded bg-white/15 px-1.5 py-0.5 text-[9px] uppercase tracking-wide">Pauzirana</span>
+                  <span className="sm:hidden text-[9px] uppercase tracking-wide">Pauza</span>
                   <ChevronDown className={`w-3 h-3 transition-transform ${regOpen ? "rotate-180" : ""}`} />
                 </Button>
                 {regOpen && (

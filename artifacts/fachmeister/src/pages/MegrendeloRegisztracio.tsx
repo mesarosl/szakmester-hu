@@ -12,6 +12,9 @@ const COUNTIES = [
   "Sachsen-Anhalt","Schleswig-Holstein","Thüringen",
 ];
 
+const REGISTRATION_PAUSED = true;
+const REGISTRATION_PAUSE_NOTICE = "Registrierungen für Auftraggeber und neue Inserate sind derzeit pausiert. Dieses Formular bleibt zur Information sichtbar; es werden keine Daten übermittelt.";
+
 interface FormData {
   email: string; password: string; password2: string;
   firstName: string; lastName: string;
@@ -215,6 +218,10 @@ export function MegrendeloRegisztracio() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (REGISTRATION_PAUSED) {
+      setError(REGISTRATION_PAUSE_NOTICE);
+      return;
+    }
     const err = validate();
     if (err) { setError(err); return; }
     setLoading(true);
@@ -328,6 +335,10 @@ export function MegrendeloRegisztracio() {
         <WieFunktioniertEs />
 
         <div className="bg-white rounded-3xl shadow-2xl p-8">
+          <div role="alert" className="mb-5 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950">
+            <strong className="block">Registrierungen derzeit pausiert</strong>
+            <span>{REGISTRATION_PAUSE_NOTICE}</span>
+          </div>
           {error && (
             <div className="mb-5 rounded-xl bg-red-50 border border-red-200 text-red-700 px-4 py-3 text-sm font-medium">
               ⚠️ {error}
@@ -335,6 +346,7 @@ export function MegrendeloRegisztracio() {
           )}
 
           <form onSubmit={(e) => void handleSubmit(e)} className="space-y-5">
+            <fieldset disabled={REGISTRATION_PAUSED} className="m-0 min-w-0 space-y-5 border-0 p-0">
             {/* Persönliche Daten */}
             <div>
               <h2 className="text-base font-bold text-gray-900 flex items-center gap-2 mb-3">
@@ -405,11 +417,12 @@ export function MegrendeloRegisztracio() {
 
             <button
               type="submit"
-              disabled={loading}
+              disabled={REGISTRATION_PAUSED || loading}
               className="w-full py-3.5 rounded-xl bg-[#f97316] hover:bg-[#ea6c0a] text-white font-bold text-sm transition-colors disabled:opacity-50"
             >
-              {loading ? "Wird geladen..." : "Registrieren — sofort Anzeige aufgeben →"}
+              {loading ? "Wird geladen..." : REGISTRATION_PAUSED ? "Registrierung derzeit pausiert" : "Registrieren — sofort Anzeige aufgeben →"}
             </button>
+            </fieldset>
 
             <p className="text-center text-xs text-gray-500">
               Haben Sie bereits ein Konto?{" "}

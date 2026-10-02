@@ -1,3 +1,41 @@
+.country-home-adapter .country-category-promo {
+  display: grid;
+  grid-template-columns: 45% 55%;
+  width: min(1160px, calc(100% - 48px));
+  margin: 48px auto;
+  padding: 0;
+  gap: 0;
+  border-top: 3px solid #ed761b;
+  background: #fffaf1;
+}
+.country-home-adapter .country-category-promo > img {
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  object-fit: cover;
+}
+.country-home-adapter .country-category-promo > div {
+  padding: 32px;
+}
+.country-home-adapter .country-category-promo__groups a {
+  padding: 12px;
+  gap: 16px;
+  font-size: 13px;
+}
+@media (max-width: 760px) {
+  .country-home-adapter .country-category-promo {
+    grid-template-columns: 1fr;
+    width: calc(100% - 32px);
+    margin-block: 24px;
+  }
+  .country-home-adapter .country-category-promo > img {
+    height: 240px;
+    min-height: 0;
+  }
+  .country-home-adapter .country-category-promo > div {
+    padding: 24px;
+  }
+}
 .country-home-adapter .country-home-map-slot {
   width: min(100% - 40px, 1160px);
   margin: 46px auto 30px;
@@ -51,6 +89,7 @@
   grid-template-columns: .92fr 1.08fr;
   gap: 14px;
 }
+.country-home-adapter .country-home-extra--pricing { grid-template-columns: minmax(0, 1fr); }
 .country-home-adapter .country-home-extra--insurance {
   grid-template-columns: minmax(0, 1fr);
 }
@@ -107,6 +146,115 @@
 }
 .country-home-adapter .country-home-feature:nth-child(2) .country-home-feature__link { color: #173c77; }
 .country-home-adapter .country-home-extra--insurance .country-home-feature__link { color: #173c77; }
+.country-home-adapter .country-ribbon {
+  background: #10224a;
+  color: #fbbf24;
+}
+.country-home-banner-slot {
+  display: flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px max(20px, calc((100vw - 1160px) / 2));
+  border-bottom: 1px solid #e1ded9;
+  background: #f7f8fa;
+  color: #556174;
+  font-size: 10px;
+  line-height: 1.4;
+}
+.country-home-banner-slot span {
+  color: #fff;
+  background: #f97316;
+  padding: 3px 8px;
+  font-weight: 900;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.country-home-banner-slot strong { font-weight: 600; }
+.country-home-insurance {
+  position: relative;
+  overflow: hidden;
+  padding: 76px 20px 82px;
+  background: #0a1628;
+  color: #fff;
+}
+.country-home-insurance::before,
+.country-home-insurance::after {
+  position: absolute;
+  width: 290px;
+  height: 290px;
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+.country-home-insurance::before { top: -160px; left: -110px; background: #f9731610; }
+.country-home-insurance::after { right: -120px; bottom: -170px; background: #fbbf2410; }
+.country-home-insurance__inner { position: relative; z-index: 1; width: min(100%, 1152px); margin: 0 auto; }
+.country-home-insurance__badge {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 9px;
+  margin: 0 auto 40px;
+  padding: 8px 16px;
+  border: 1px solid #fbbf244c;
+  border-radius: 99px;
+  background: #fbbf2418;
+  color: #fbbf24;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.country-home-insurance__badge svg { width: 16px; height: 16px; }
+.country-home-insurance__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(330px, .82fr); gap: clamp(36px, 6vw, 76px); align-items: center; }
+.country-home-insurance__copy h2 { max-width: 580px; margin: 0; color: #fffaf5; font: 800 clamp(36px, 4.5vw, 58px)/1.05 "DM Sans", sans-serif; letter-spacing: -.04em; }
+.country-home-insurance__copy > p { max-width: 560px; margin: 18px 0 0; color: #bfd0e8; font-size: 15px; line-height: 1.8; }
+.country-home-insurance__steps { display: grid; gap: 19px; margin-top: 34px; }
+.country-home-insurance__steps article { display: flex; gap: 15px; align-items: flex-start; }
+.country-home-insurance__steps article > span { display: grid; width: 40px; height: 40px; flex: none; place-items: center; border: 1px solid #f9731666; border-radius: 12px; background: #f9731626; color: #fbbf24; font-size: 12px; font-weight: 900; }
+.country-home-insurance__steps h3 { margin: 1px 0 4px; color: #fff; font-size: 14px; font-weight: 800; }
+.country-home-insurance__steps p { margin: 0; color: #afc1d9; font-size: 12px; line-height: 1.65; }
+.country-home-insurance__topics { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 27px; }
+.country-home-insurance__topics span { padding: 7px 11px; border: 1px solid #ffffff2b; border-radius: 99px; background: #ffffff12; color: #e6edf6; font-size: 11px; font-weight: 700; }
+.country-home-insurance__status { padding: 31px; border: 1px solid #ffffff2b; border-radius: 24px; background: #ffffff0c; box-shadow: 0 22px 70px #030a1550; }
+.country-home-insurance__status-pill { display: inline-block; padding: 6px 9px; border-radius: 999px; background: #fbbf241a; color: #f6d394; font-size: 10px; font-weight: 800; letter-spacing: .05em; }
+.country-home-insurance__status h3 { margin: 22px 0 9px; color: #fff; font-size: clamp(22px, 2.3vw, 29px); line-height: 1.2; font-weight: 900; }
+.country-home-insurance__status p { margin: 0; color: #bfd0e8; font-size: 13px; line-height: 1.75; }
+.country-home-insurance__status fieldset { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; margin: 22px 0 0; padding: 0; border: 0; }
+.country-home-insurance__status fieldset > label:not(.country-home-insurance__consent) { display: grid; gap: 6px; color: #e3eaf2; font-size: 11px; font-weight: 700; }
+.country-home-insurance__status input:not([type="checkbox"]), .country-home-insurance__status select { width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid #ffffff33; border-radius: 10px; background: #ffffff12; color: #dfe7f0; font: inherit; }
+.country-home-insurance__status input::placeholder { color: #ffffff65; }
+.country-home-insurance__status input:disabled, .country-home-insurance__status select:disabled { opacity: .76; cursor: not-allowed; }
+.country-home-insurance__consent { grid-column: 1 / -1; display: flex; align-items: flex-start; gap: 9px; color: #b9c8dc; font-size: 11px; line-height: 1.5; }
+.country-home-insurance__consent input { margin-top: 2px; accent-color: #f97316; }
+.country-home-insurance__status fieldset button { grid-column: 1 / -1; display: flex; min-height: 46px; align-items: center; justify-content: space-between; padding: 0 15px; border: 0; background: #f97316; color: white; font: inherit; font-size: 12px; font-weight: 900; opacity: .62; cursor: not-allowed; }
+.country-home-insurance__status .country-home-insurance__disabled-note { margin-top: 13px; color: #aebed2; font-size: 11px; }
+.country-home-insurance__status a { display: flex; min-height: 48px; align-items: center; justify-content: space-between; gap: 14px; margin-top: 25px; padding: 0 15px; background: #f97316; color: white; font-size: 12px; font-weight: 900; text-decoration: none; }
+.country-home-insurance__status a:hover { background: #e76712; }
+.country-home-referral {
+  width: min(100% - 40px, 1160px);
+  margin: 0 auto;
+  padding: clamp(26px, 4vw, 44px);
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  gap: 34px;
+  background: #e9eee9;
+  color: #13244a;
+}
+.country-home-referral h2 { max-width: 480px; margin: 14px 0 10px; font: 600 clamp(28px, 3.5vw, 43px)/1.08 "Fraunces", Georgia, serif; }
+.country-home-referral > div > p { max-width: 470px; color: #586777; font-size: 13px; line-height: 1.7; }
+.country-home-referral fieldset { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 0; border: 0; }
+.country-home-referral fieldset label { display: grid; gap: 6px; color: #263a50; font-size: 11px; font-weight: 700; }
+.country-home-referral input, .country-home-referral textarea { width: 100%; min-height: 42px; padding: 10px; resize: vertical; border: 1px solid #c8d1cc; border-radius: 0; background: #f8f7f1; color: #556171; font: inherit; }
+.country-home-referral input:disabled, .country-home-referral textarea:disabled { opacity: .72; cursor: not-allowed; }
+.country-home-referral__wide, .country-home-referral__disabled, .country-home-referral fieldset button { grid-column: 1 / -1; }
+.country-home-referral__disabled { margin: 0; color: #6b7280; font-size: 11px; }
+.country-home-referral fieldset button { display: flex; min-height: 46px; align-items: center; justify-content: space-between; padding: 0 14px; border: 0; background: #bd5a31; color: white; font-size: 12px; font-weight: 800; opacity: .6; cursor: not-allowed; }
+.country-home-placement { padding: 22px 20px; text-align: center; background: #f6f4ee; border-block: 1px solid #e0ddd5; }
+.country-home-placement span { color: #a44f2d; font-size: 10px; font-weight: 900; letter-spacing: .13em; text-transform: uppercase; }
+.country-home-placement p { margin: 8px 0 0; color: #66717b; font-size: 12px; }
 .country-page .country-sister-platforms {
   padding: 54px 0 62px;
   background: #f6f4ee;
@@ -166,6 +314,13 @@
   flex: none;
   font-size: 22px;
 }
+.country-page .country-sister-platforms__flag {
+  width: 34px;
+  height: 23px;
+  flex: none;
+  border: 1px solid #d8dce1;
+  object-fit: cover;
+}
 .country-page .country-sister-platforms__grid strong {
   min-width: 0;
   font-size: 12px;
@@ -190,6 +345,13 @@
     grid-template-columns: 1fr;
   }
   .country-home-adapter .country-home-feature { min-height: 260px; }
+  .country-home-insurance { padding: 56px 18px; }
+  .country-home-insurance__badge { margin-bottom: 28px; }
+  .country-home-insurance__grid { grid-template-columns: 1fr; gap: 28px; }
+  .country-home-insurance__status { padding: 24px; }
+  .country-home-referral { width: min(100% - 30px, 1160px); grid-template-columns: 1fr; gap: 20px; padding: 22px; }
   .country-page .country-sister-platforms__inner { width: min(100% - 30px, 1160px); }
   .country-page .country-sister-platforms__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .country-home-insurance__status fieldset { grid-template-columns: 1fr; }
+  .country-home-referral fieldset { grid-template-columns: 1fr; }
 }

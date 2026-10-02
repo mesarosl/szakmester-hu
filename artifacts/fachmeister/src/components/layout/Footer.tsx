@@ -6,6 +6,8 @@ import { useEffect, useRef, useState } from "react";
 import { countryPath } from "@/lib/country-routes";
 import { ExpansionVote } from "./ExpansionVote";
 
+const localFlagSrc = (code: string) => `${import.meta.env.BASE_URL}flags/${code}.svg`;
+
 /* ─── Canvas waving flag ──────────────────────────────────────────────────
    Draws the flag image column-by-column with a sine-wave vertical offset
    that grows from left (flagpole) to right (free end) — real wind effect.
@@ -30,8 +32,7 @@ function WavingFlag({
 
   useEffect(() => {
     const img = new Image();
-    img.crossOrigin = "anonymous";
-    img.src = `https://flagcdn.com/w320/${code}.png`;
+    img.src = localFlagSrc(code);
 
     let startTime = 0;
     let inViewport = false;
@@ -119,14 +120,16 @@ function WavingFlag({
   }, [code, width, height, speed, amplitude]);
 
   return (
-    <canvas
-      ref={canvasRef}
+    <img
+      src={localFlagSrc(code)}
+      alt=""
       width={width}
-      height={height + amplitude * 2}
+      height={height}
       style={{
         display: "block",
         borderRadius: 6,
         boxShadow: "0 6px 24px rgba(0,0,0,.55)",
+        objectFit: "cover",
         ...style,
       }}
     />
@@ -135,12 +138,12 @@ function WavingFlag({
 
 /* ─── Balkan cycling data ─────────────────────────────────────────────── */
 const BALKAN = [
-  { code: "si", emoji: "🇸🇮", lang: "Slowenisch", welcome: "Willkommen in Slowenien", country: "Slowenien" },
-  { code: "hr", emoji: "🇭🇷", lang: "Kroatisch", welcome: "Willkommen in Kroatien", country: "Kroatien" },
-  { code: "rs", emoji: "🇷🇸", lang: "Serbisch", welcome: "Willkommen in Serbien", country: "Serbien" },
-  { code: "ba", emoji: "🇧🇦", lang: "Bosnisch", welcome: "Willkommen in Bosnien und Herzegowina", country: "Bosnien und Herzegowina" },
-  { code: "mk", emoji: "🇲🇰", lang: "Mazedonisch", welcome: "Willkommen in Nordmazedonien", country: "Nordmazedonien" },
-  { code: "me", emoji: "🇲🇪", lang: "Montenegrinisch", welcome: "Willkommen in Montenegro", country: "Montenegro" },
+  { code: "si", lang: "Slowenisch", welcome: "Willkommen in Slowenien", country: "Slowenien" },
+  { code: "hr", lang: "Kroatisch", welcome: "Willkommen in Kroatien", country: "Kroatien" },
+  { code: "rs", lang: "Serbisch", welcome: "Willkommen in Serbien", country: "Serbien" },
+  { code: "ba", lang: "Bosnisch", welcome: "Willkommen in Bosnien und Herzegowina", country: "Bosnien und Herzegowina" },
+  { code: "mk", lang: "Mazedonisch", welcome: "Willkommen in Nordmazedonien", country: "Nordmazedonien" },
+  { code: "me", lang: "Montenegrinisch", welcome: "Willkommen in Montenegro", country: "Montenegro" },
 ];
 
 /* ─── szakmester.hu panel ─────────────────────────────────────────────── */
@@ -155,7 +158,7 @@ function SzakmesterPanel() {
       <WavingFlag code="hu" width={180} height={110} speed={2.1} amplitude={10} />
       <div className="text-center space-y-1">
         <p className="text-white/80 text-base font-semibold tracking-wide group-hover:text-white transition-colors">
-          🤝 Partnerplattform in Ungarn
+          Partnerplattform in Ungarn
         </p>
       </div>
       <span className="text-lg font-black tracking-wide text-orange-400 group-hover:text-orange-300 transition-colors">
@@ -178,7 +181,7 @@ function WerkbijonsPanel() {
       <WavingFlag code="nl" width={180} height={110} speed={2.1} amplitude={10} />
       <div className="text-center space-y-1">
         <p className="text-white/80 text-base font-semibold tracking-wide group-hover:text-white transition-colors">
-          🤝 Partnerplattform in den Niederlanden
+        Partnerplattform in den Niederlanden
         </p>
       </div>
       <span className="text-lg font-black tracking-wide text-orange-400 group-hover:text-orange-300 transition-colors">
@@ -254,7 +257,7 @@ function BalkanPanel() {
       >
         <p className="text-white/40 text-xs uppercase tracking-widest">{cur.lang} — {cur.country}</p>
         <p className="text-white/90 text-2xl font-black group-hover:text-white transition-colors">
-          🤝 {cur.welcome}
+          {cur.welcome}
         </p>
       </div>
 
@@ -262,15 +265,16 @@ function BalkanPanel() {
         {BALKAN.map((b, i) => (
           <span
             key={b.code}
-            className="text-2xl select-none transition-all duration-300"
+            className="block select-none transition-all duration-300"
             style={{
+              width: 30,
+              height: 20,
+              objectFit: "cover",
               opacity:   i === idx ? 1 : 0.3,
               transform: i === idx ? "scale(1.3)" : "scale(1)",
               filter:    i === idx ? "drop-shadow(0 2px 8px rgba(0,0,0,.6))" : "none",
             }}
-          >
-            {b.emoji}
-          </span>
+          ><img src={localFlagSrc(b.code)} alt={b.country} width="30" height="20" /></span>
         ))}
       </div>
 

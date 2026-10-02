@@ -14,6 +14,9 @@ const COUNTIES = [
   "Sachsen-Anhalt","Schleswig-Holstein","Thüringen",
 ];
 
+const REGISTRATION_PAUSED = true;
+const REGISTRATION_PAUSE_NOTICE = "Registrierungen für Fachbetriebe und neue Einreichungen sind derzeit pausiert. Dieses Formular bleibt zur Information sichtbar; es werden keine Daten übermittelt.";
+
 type Step = 1 | 2;
 
 interface Step1Data {
@@ -289,6 +292,10 @@ export function MesterRegisztracio() {
   }
 
   async function handleSubmit() {
+    if (REGISTRATION_PAUSED) {
+      setError(REGISTRATION_PAUSE_NOTICE);
+      return;
+    }
     const err = validateStep2();
     if (err) { setError(err); return; }
     setLoading(true);
@@ -401,6 +408,11 @@ export function MesterRegisztracio() {
           <p className="text-white/60 mt-2">Werden Sie in das führende Fachkräfteverzeichnis für Österreich und Deutschland aufgenommen!</p>
         </div>
 
+        <div role="alert" className="mb-6 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950 shadow">
+          <strong className="block">Registrierungen derzeit pausiert</strong>
+          <span>{REGISTRATION_PAUSE_NOTICE}</span>
+        </div>
+
         {/* Wie funktioniert es Accordion */}
         <WieFunktioniertEs />
 
@@ -428,8 +440,8 @@ export function MesterRegisztracio() {
             </div>
           )}
 
-          {step === 1 && <Step1Form data={s1} onChange={setS1} />}
-          {step === 2 && <Step2Form data={s2} onChange={setS2} />}
+          {step === 1 && <fieldset disabled={REGISTRATION_PAUSED} className="m-0 min-w-0 border-0 p-0"><Step1Form data={s1} onChange={setS1} /></fieldset>}
+          {step === 2 && <fieldset disabled={REGISTRATION_PAUSED} className="m-0 min-w-0 border-0 p-0"><Step2Form data={s2} onChange={setS2} /></fieldset>}
 
           <div className="flex gap-3 mt-8">
             {step === 2 && (
@@ -443,6 +455,11 @@ export function MesterRegisztracio() {
             <button
               onClick={() => {
                 if (step === 1) {
+                  if (REGISTRATION_PAUSED) {
+                    setError(null);
+                    setStep(2);
+                    return;
+                  }
                   const err = validateStep1();
                   if (err) { setError(err); return; }
                   setError(null);
@@ -451,10 +468,10 @@ export function MesterRegisztracio() {
                   void handleSubmit();
                 }
               }}
-              disabled={loading}
+              disabled={REGISTRATION_PAUSED || loading}
               className="flex-1 py-3 rounded-xl bg-[#f97316] hover:bg-[#ea6c0a] text-white font-bold transition-colors disabled:opacity-50"
             >
-              {loading ? "Wird geladen..." : step === 1 ? "Weiter →" : "Registrierung abschließen"}
+              {loading ? "Wird geladen..." : step === 1 ? (REGISTRATION_PAUSED ? "Vorschau ansehen →" : "Weiter →") : REGISTRATION_PAUSED ? "Registrierung pausiert" : "Registrierung abschließen"}
             </button>
           </div>
 

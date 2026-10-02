@@ -56,3 +56,15 @@ Capture the verified pre-release asset digests before rebuilding.
 **Why:** A rebuild overwrites the output folder, and a previously published release may not be represented by Git HEAD. The evidence needed to distinguish a safe update from production/source drift can otherwise disappear.
 
 **How to apply:** First establish the source-to-live byte match and preserve its digests; then require the live files to still match that reviewed baseline before publishing. Never waive a mismatch by simply accepting whatever is currently on the server.
+
+For a multi-site FTPS release, capture each site independently when a full capture exceeds shell execution limits. Combine only authentic, complete site captures and verify every site's media inventory before using the combined baseline.
+
+**Why:** A three-site capture timed out while collecting the last site; partially downloaded directories existed but did not form a valid release baseline. Separate site captures completed within the execution limit.
+
+**How to apply:** Do not accept a partial directory as a successful snapshot or fabricate missing hashes. Preserve completed captures, verify completeness per site, and combine their original records without recapturing unchanged sites unnecessarily.
+
+Verify that temporary release evidence still exists after a session interruption or continuation.
+
+**Why:** Previously validated manifests and captures under `/tmp` were unavailable after an interrupted continuation, even though their paths remained in the conversation.
+
+**How to apply:** An earlier successful validation is not a substitute for available evidence. If the capture is gone, recover authentic records and re-establish the reviewed live baseline before publication; never fabricate hashes or silently accept unexplained live changes.

@@ -3,29 +3,29 @@ import { Globe2, Heart } from "lucide-react";
 
 const pollUrl = "https://www.szakmester.hu/php/country-vote.php";
 const voteGoal = 1000;
+const publicAsset = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`;
 
 const sisterSites = [
-  { flag: "🇭🇺", country: "Hongarije", name: "szakmester.hu", href: "https://www.szakmester.hu/" },
-  { flag: "🇦🇹", country: "Oostenrijk", name: "fachmeister.eu/at", href: "https://www.fachmeister.eu/at" },
-  { flag: "🇩🇪", country: "Duitsland", name: "fachmeister.eu/de", href: "https://www.fachmeister.eu/de" },
-  { flag: "🇸🇮", country: "Slovenië", name: "mojmajstor.eu/slovenija", href: "https://www.mojmajstor.eu/slovenija" },
-  { flag: "🇭🇷", country: "Kroatië", name: "mojmajstor.eu/hrvatska", href: "https://www.mojmajstor.eu/hrvatska" },
-  { flag: "🇷🇸", country: "Servië", name: "mojmajstor.eu/srbija", href: "https://www.mojmajstor.eu/srbija?script=lat" },
-  { flag: "🇧🇦", country: "Bosnië en Herzegovina", name: "mojmajstor.eu/bosna", href: "https://www.mojmajstor.eu/bosna" },
-  { flag: "🇲🇪", country: "Montenegro", name: "mojmajstor.eu/crna-gora", href: "https://www.mojmajstor.eu/crna-gora" },
-  { flag: "🇲🇰", country: "Noord-Macedonië", name: "mojmajstor.eu/makedonija", href: "https://www.mojmajstor.eu/makedonija" },
+  { flags: ["hu"], country: "Hongarije", name: "szakmester.hu", href: "https://www.szakmester.hu/" },
+  { flags: ["at", "de"], country: "Oostenrijk · Duitsland", name: "fachmeister.eu", href: "https://www.fachmeister.eu/" },
+  { flags: ["hr"], country: "Kroatië", name: "mojmajstor.eu/hr", href: "https://www.mojmajstor.eu/hr" },
+  { flags: ["rs"], country: "Servië", name: "mojmajstor.eu/rs", href: "https://www.mojmajstor.eu/rs" },
+  { flags: ["si"], country: "Slovenië", name: "mojmajstor.eu/si", href: "https://www.mojmajstor.eu/si" },
+  { flags: ["ba"], country: "Bosnië en Herzegovina", name: "mojmajstor.eu/ba", href: "https://www.mojmajstor.eu/ba" },
+  { flags: ["me"], country: "Montenegro", name: "mojmajstor.eu/me", href: "https://www.mojmajstor.eu/me" },
+  { flags: ["mk"], country: "Noord-Macedonië", name: "mojmajstor.eu/mk", href: "https://www.mojmajstor.eu/mk" },
 ];
 
 // Nederland is already served by WerkBijOns; these are the seven other countries
 // offered by the shared expansion poll.
 const candidates = [
-  { code: "it", flag: "🇮🇹", name: "Italië" },
-  { code: "ro", flag: "🇷🇴", name: "Roemenië" },
-  { code: "al", flag: "🇦🇱", name: "Albanië" },
-  { code: "gr", flag: "🇬🇷", name: "Griekenland" },
-  { code: "be", flag: "🇧🇪", name: "België" },
-  { code: "no", flag: "🇳🇴", name: "Noorwegen" },
-  { code: "sk", flag: "🇸🇰", name: "Slowakije" },
+  { code: "it", name: "Italië" },
+  { code: "ro", name: "Roemenië" },
+  { code: "al", name: "Albanië" },
+  { code: "gr", name: "Griekenland" },
+  { code: "be", name: "België" },
+  { code: "no", name: "Noorwegen" },
+  { code: "sk", name: "Slowakije" },
 ] as const;
 
 type VoteSnapshot = { counts: Record<string, number>; voted: Record<string, boolean> };
@@ -45,22 +45,24 @@ export function SisterPlatforms() {
     <section className="international-sisters" aria-labelledby="sisters-title">
       <div className="editorial-shell">
         <span className="editorial-kicker"><Globe2 size={15} aria-hidden="true" /> Zusterplatforms</span>
-        <h2 id="sisters-title">Ook over de grens.</h2>
-        <p>Ontdek de andere landelijke platforms. Je verlaat WerkBijOns via deze links.</p>
+        <h2 id="sisters-title">Onze platforms in de buurlanden.</h2>
+        <p>Bekijk de landelijke vakplatforms in de omliggende landen.</p>
         <div className="international-sisters__grid">
+          <div className="international-sisters__card international-sisters__card--current" aria-label="Nederland: WerkBijOns.eu, binnenkort">
+            <span aria-hidden="true" className="international-sisters__flags"><img src={publicAsset("flags/nl.svg")} alt="" loading="lazy" /></span>
+            <strong>Nederland</strong>
+            <small>WerkBijOns.eu · binnenkort</small>
+          </div>
           {sisterSites.map((site) => (
             <a key={site.href} href={site.href} target="_blank" rel="noopener noreferrer" className="international-sisters__card"
               aria-label={`${site.country}: ${site.name} (opent in een nieuw tabblad)`}>
-              <span aria-hidden="true" className="international-sisters__flag">{site.flag}</span>
+              <span aria-hidden="true" className="international-sisters__flags">
+                {site.flags.map((flag) => <img key={flag} src={publicAsset(`flags/${flag}.svg`)} alt="" loading="lazy" />)}
+              </span>
               <strong>{site.country}</strong>
               <small>{site.name} ↗</small>
             </a>
           ))}
-          <div className="international-sisters__card international-sisters__card--current" aria-current="page">
-            <span aria-hidden="true" className="international-sisters__flag">🇳🇱</span>
-            <strong>Nederland</strong>
-            <small>WerkBijOns · je bent hier</small>
-          </div>
         </div>
       </div>
     </section>
@@ -134,7 +136,7 @@ export function ExpansionVote() {
         <h2 id="vote-title">In welk land zou je dit platform nog willen zien?</h2>
         <p>Stem op een land. De stemmen worden gezamenlijk geteld; het doel is 1.000 stemmen per land.</p>
         <div className="international-vote__grid">
-          {candidates.map(({ code, flag, name }) => {
+          {candidates.map(({ code, name }) => {
             const count = snapshot?.counts[code];
             const voted = snapshot?.voted[code] ?? false;
             return (
@@ -142,7 +144,9 @@ export function ExpansionVote() {
                 disabled={!snapshot || loadError || !!pending || voted} aria-pressed={voted}
                 aria-label={`${name}: ${count === undefined ? "stemmen worden geladen" : `${count} van ${voteGoal} stemmen`}${voted ? ", je hebt al gestemd" : ""}`}
                 className="international-vote__card">
-                <span className="international-vote__flag" aria-hidden="true">{flag}</span>
+                <span className="international-vote__flag" aria-hidden="true">
+                  <img src={publicAsset(`flags/${code}.svg`)} alt="" loading="lazy" />
+                </span>
                 <strong>{name}</strong>
                 <span><Heart size={14} fill={voted ? "currentColor" : "none"} aria-hidden="true" />
                   {count === undefined || loadError ? "—" : `${count} / ${voteGoal}`}

@@ -1,19 +1,21 @@
 import { Globe2 } from "lucide-react";
+import { Link } from "wouter";
 import type { CountryHomeLocale } from "@/pages/CountryHomeCopy";
 import { ExpansionVote } from "@/components/layout/ExpansionVote";
 
 const platforms = [
-  { market: "hu", flag: "🇭🇺", name: "szakmester.hu", href: "https://www.szakmester.hu/" },
-  { market: "at", flag: "🇦🇹", name: "fachmeister.eu/at", href: "https://www.fachmeister.eu/at" },
-  { market: "de", flag: "🇩🇪", name: "fachmeister.eu/de", href: "https://www.fachmeister.eu/de" },
-  { market: "nl", flag: "🇳🇱", name: "werkbijons.eu", href: "https://www.werkbijons.eu/" },
-  { market: "si", flag: "🇸🇮", name: "mojmajstor.eu/slovenija", href: "https://www.mojmajstor.eu/slovenija" },
-  { market: "hr", flag: "🇭🇷", name: "mojmajstor.eu/hrvatska", href: "https://www.mojmajstor.eu/hrvatska" },
-  { market: "rs", flag: "🇷🇸", name: "mojmajstor.eu/srbija", href: "https://www.mojmajstor.eu/srbija?script=lat" },
-  { market: "ba", flag: "🇧🇦", name: "mojmajstor.eu/bosna", href: "https://www.mojmajstor.eu/bosna" },
-  { market: "me", flag: "🇲🇪", name: "mojmajstor.eu/crna-gora", href: "https://www.mojmajstor.eu/crna-gora" },
-  { market: "mk", flag: "🇲🇰", name: "mojmajstor.eu/makedonija", href: "https://www.mojmajstor.eu/makedonija" },
+  { market: "hu", name: "szakmester.hu", href: "https://www.szakmester.hu/" },
+  { market: "at", name: "fachmeister.eu/at", href: "https://www.fachmeister.eu/at" },
+  { market: "de", name: "fachmeister.eu/de", href: "https://www.fachmeister.eu/de" },
+  { market: "nl", name: "werkbijons.eu", href: "https://www.werkbijons.eu/" },
+  { market: "si", name: "mojmajstor.eu/slovenija", href: "/slovenija" },
+  { market: "hr", name: "mojmajstor.eu/hrvatska", href: "/hrvatska" },
+  { market: "rs", name: "mojmajstor.eu/srbija", href: "/srbija?script=lat" },
+  { market: "ba", name: "mojmajstor.eu/bosna", href: "/bosna" },
+  { market: "me", name: "mojmajstor.eu/crna-gora", href: "/crna-gora" },
+  { market: "mk", name: "mojmajstor.eu/makedonija", href: "/makedonija" },
 ];
+const flagUrl = (market: string) => `${import.meta.env.BASE_URL}flags/${market}.svg`;
 
 const platformText: Record<CountryHomeLocale, {
   eyebrow: string; heading: string; description: string; openLink: string;
@@ -40,18 +42,13 @@ export function CountryInternationalSections({ locale }: { locale: CountryHomeLo
           <h2 id="country-sister-platforms-heading">{text.heading}</h2>
           <p>{text.description}</p>
           <nav className="country-sister-platforms__grid" aria-label={text.eyebrow}>
-            {otherPlatforms.map(platform => (
-              <a key={platform.market}
-                href={platform.market === "rs"
-                  ? `https://www.mojmajstor.eu/srbija?script=${locale === "rs-cyr" ? "cyr" : "lat"}`
-                  : platform.href}
-                target="_blank" rel="noopener noreferrer"
-                aria-label={`${platform.flag} ${platform.name} — ${text.openLink}`}>
-                <span aria-hidden="true">{platform.flag}</span>
-                <strong>{platform.name}</strong>
-                <small aria-hidden="true">↗</small>
-              </a>
-            ))}
+            {otherPlatforms.map(platform => {
+              const href = platform.market === "rs" ? `/srbija?script=${locale === "rs-cyr" ? "cyr" : "lat"}` : platform.href;
+              const content = <><img className="country-sister-platforms__flag" src={flagUrl(platform.market)} alt="" aria-hidden="true" loading="lazy"/><strong>{platform.name}</strong><small aria-hidden="true">↗</small></>;
+              return ["si","hr","rs","ba","me","mk"].includes(platform.market)
+                ? <Link key={platform.market} href={href} aria-label={`${platform.name} — ${text.openLink}`}>{content}</Link>
+                : <a key={platform.market} href={href} target="_blank" rel="noopener noreferrer" aria-label={`${platform.name} — ${text.openLink}`}>{content}</a>;
+            })}
           </nav>
         </div>
       </section>

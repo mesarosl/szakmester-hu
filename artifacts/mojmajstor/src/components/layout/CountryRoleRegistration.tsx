@@ -10,6 +10,7 @@ type RoleCopy = { label: string; heading: string };
 export type CountryRoleCopy = {
   register: string;
   paused: string;
+  pausedShort: string;
   roles: Record<RegistrationRole, RoleCopy>;
 };
 
@@ -17,6 +18,7 @@ const menuLabels: Record<CountryLocale, CountryRoleCopy> = {
   si: {
     register: "Registracija",
     paused: "Registracija trenutno ni na voljo",
+    pausedShort: "Začasno ustavljeno",
     roles: {
       master: { label: "Sem izvajalec storitev", heading: "Registracija izvajalca storitev" },
       worker: { label: "Iščem delo", heading: "Registracija iskalca zaposlitve" },
@@ -26,6 +28,7 @@ const menuLabels: Record<CountryLocale, CountryRoleCopy> = {
   hr: {
     register: "Registracija",
     paused: "Registracija trenutačno nije dostupna",
+    pausedShort: "Pauzirano",
     roles: {
       master: { label: "Ja sam majstor", heading: "Registracija majstora" },
       worker: { label: "Tražim posao", heading: "Registracija tražitelja posla" },
@@ -35,6 +38,7 @@ const menuLabels: Record<CountryLocale, CountryRoleCopy> = {
   ba: {
     register: "Registracija",
     paused: "Registracija trenutno nije dostupna",
+    pausedShort: "Pauzirano",
     roles: {
       master: { label: "Ja sam majstor", heading: "Registracija majstora" },
       worker: { label: "Tražim posao", heading: "Registracija osobe koja traži posao" },
@@ -44,6 +48,7 @@ const menuLabels: Record<CountryLocale, CountryRoleCopy> = {
   me: {
     register: "Registracija",
     paused: "Registracija trenutno nije dostupna",
+    pausedShort: "Pauzirano",
     roles: {
       master: { label: "Ja sam majstor", heading: "Registracija majstora" },
       worker: { label: "Tražim posao", heading: "Registracija osobe koja traži posao" },
@@ -53,6 +58,7 @@ const menuLabels: Record<CountryLocale, CountryRoleCopy> = {
   mk: {
     register: "Регистрација",
     paused: "Регистрацијата моментално не е достапна",
+    pausedShort: "Паузирано",
     roles: {
       master: { label: "Јас сум мајстор", heading: "Регистрација на мајстор" },
       worker: { label: "Барам работа", heading: "Регистрација на барател на работа" },
@@ -62,6 +68,7 @@ const menuLabels: Record<CountryLocale, CountryRoleCopy> = {
   "rs-lat": {
     register: "Registracija",
     paused: "Registracija trenutno nije dostupna",
+    pausedShort: "Pauzirano",
     roles: {
       master: { label: "Ja sam majstor", heading: "Registracija majstora" },
       worker: { label: "Tražim posao", heading: "Registracija osobe koja traži posao" },
@@ -71,6 +78,7 @@ const menuLabels: Record<CountryLocale, CountryRoleCopy> = {
   "rs-cyr": {
     register: "Регистрација",
     paused: "Регистрација тренутно није доступна",
+    pausedShort: "Паузирано",
     roles: {
       master: { label: "Ја сам мајстор", heading: "Регистрација мајстора" },
       worker: { label: "Тражим посао", heading: "Регистрација особе која тражи посао" },
@@ -142,13 +150,16 @@ export function CountryRoleRegistration({
       <button
         className="country-register__trigger"
         type="button"
-        aria-label={ariaLabel}
+        aria-label={`${ariaLabel} — ${copy.paused}`}
         aria-haspopup="menu"
         aria-expanded={open}
+        title={copy.paused}
+        style={{ background: "#66737a", borderColor: "#7b8885", color: "#fff" }}
         onClick={() => setOpen((value) => !value)}
       >
         <UserPlus size={15} aria-hidden="true" />
         <span>{copy.register}</span>
+        <small style={{ borderRadius: 3, background: "#ffffff24", padding: "3px 5px", color: "#fff", fontSize: 9, fontWeight: 800, letterSpacing: ".04em", lineHeight: 1, whiteSpace: "nowrap" }}>{copy.pausedShort}</small>
         <ChevronDown size={13} aria-hidden="true" />
       </button>
       {open && (

@@ -1,15 +1,17 @@
 import { useState, useRef, useEffect } from "react";
-import { Link, useLocation } from "wouter";
+import { Link, useLocation, useSearch } from "wouter";
 import { Phone, Menu, User, X, Hammer, Search, ClipboardList, ChevronDown } from "lucide-react";
 import { SiFacebook, SiInstagram, SiYoutube, SiTiktok } from "react-icons/si";
 import { Button } from "@/components/ui/button";
 import { useSiteConfig } from "@/hooks/useSiteConfig";
-import { countryPath } from "@/lib/country-routes";
+import { countryPath, normalizeCountrySection, type PublicCountry } from "@/lib/country-routes";
+import { countryMarketSwitchSearch, mergeCountryQueries } from "@/lib/country-public-query";
+import { PUBLIC_REGISTRATIONS_PAUSED } from "./InfoStrip";
 
 const NAV_ITEMS = [
   { label: "Startseite", path: "/" },
-  { label: "🇦🇹 Österreich", path: "/at" },
-  { label: "🇩🇪 Deutschland", path: "/de" },
+  { label: "Österreich", path: "/at" },
+  { label: "Deutschland", path: "/de" },
   { label: "Handwerker-Suche", path: "/meister" },
   { label: "Jobbörse", path: "/jobborse" },
   { label: "Tipps & Tricks", path: "/tipps-tricks" },
@@ -26,43 +28,28 @@ const REG_OPTIONS = [
 export function Navbar() {
   const siteConfig = useSiteConfig();
   const [location] = useLocation();
+  const browserSearch = useSearch();
   const country = location.startsWith("/at") ? "at" : location.startsWith("/de") ? "de" : null;
+  const marketHref = (destination: PublicCountry) => countryMenuHref(location, browserSearch, country, destination);
   const countryHome = country ? countryPath(country, "/") : "/";
   const countryInfoPath = country ? countryPath(country, "/info") : "/";
-  const localizedNavItems = NAV_ITEMS.map((item) => {
-    if (!country) return item;
-    if (item.path === "/") return { ...item, path: countryHome };
-    if (item.path === "/at" || item.path === "/de") return { ...item, isCountrySwitcher: true };
-    if (item.path === "/meister") return { ...item, label: "Fachbetriebssuche", path: countryPath(country, "/masters-search") };
-    if (item.path === "/jobborse") return { ...item, path: countryPath(country, "/jobs") };
-    if (item.path === "/tipps-tricks") return { ...item, path: countryPath(country, "/tips") };
-    if (item.path === "/inserat-aufgeben") return { ...item, label: "Einreichungen pausiert", path: countryInfoPath };
-    if (item.path === "/kontakt") return { ...item, path: countryPath(country, "/contact") };
-    return item;
-  });
   const navItems = country
     ? [
-      ...localizedNavItems.flatMap((item) => {
-        if (item.path !== countryPath(country, "/jobs")) return [item];
-        return [
-          item,
-          { label: "Arbeitssuchende", path: countryPath(country, "/worker-search") },
-          { label: "Meisteranzeigen", path: `/${country}/meisteranzeigen` },
-          { label: "Webshop", path: `/${country}/webshop` },
-        ];
-      }),
+      { label: "Startseite", path: countryHome },
       { label: "Gewerke", path: countryPath(country, "/categories") },
+      { label: "Fachbetriebssuche", path: countryPath(country, "/masters-search") },
+      { label: country === "at" ? "Aufträge & Jobs" : "Aufträge & Stellen", path: countryPath(country, "/jobs") },
+      { label: "Arbeitssuchende", path: countryPath(country, "/worker-search") },
+      { label: "Tipps & Tricks", path: countryPath(country, "/tips") },
       { label: "Über uns", path: countryPath(country, "/about") },
-      { label: "Länderinformationen", path: countryPath(country, "/legal") },
-      { label: "AT", path: "/at", isCountrySwitcher: true },
-      { label: "DE", path: "/de", isCountrySwitcher: true },
-      { label: "Portalübersicht", path: "/" },
+      { label: "Kontakt", path: countryPath(country, "/contact") },
+      { label: "Meisteranzeigen", path: `/${country}/meisteranzeigen` },
+      { label: "Webshop", path: `/${country}/webshop` },
     ]
-    : localizedNavItems;
+    : NAV_ITEMS;
   const [mobileOpen, setMobileOpen] = useState(false);
   const [regOpen, setRegOpen] = useState(false);
   const regRef = useRef<HTMLDivElement>(null);
-
   useEffect(() => {
     function handleClick(e: MouseEvent) {
       if (regRef.current && !regRef.current.contains(e.target as Node)) {
@@ -73,8 +60,12 @@ export function Navbar() {
     return () => document.removeEventListener("mousedown", handleClick);
   }, []);
 
+  useEffect(() => {
+    if (country) setRegOpen(false);
+  }, [country]);
+
   return (
-    <header className="w-full z-50 sticky top-0 shadow-lg">
+    <header className={`w-full z-50 sticky top-0 shadow-lg${country ? " country-site-header" : ""}`}>
       {/* Main Header */}
       <div className="bg-[#0f1f4a] text-white">
         <div className="container mx-auto px-2 sm:px-4 py-3 flex items-center justify-between gap-1 sm:gap-4">
@@ -148,6 +139,14 @@ export function Navbar() {
                 </a>
               )}
             </div>
+            {country && <div className="hidden sm:flex items-center gap-1 border-r border-white/20 pr-2 text-xs font-bold">
+              <Link href={marketHref("at")} aria-label="Fachmeister Österreich" aria-current={country === "at" ? "page" : undefined} className={`rounded px-2 py-2 transition-colors hover:bg-white/10 ${country === "at" ? "text-[#fbbf24]" : "text-white/75"}`}>
+                <img src={`${import.meta.env.BASE_URL}flags/at.svg`} alt="" width="20" height="14" className="mr-1.5 inline-block align-[-2px]" />AT
+              </Link>
+              <Link href={marketHref("de")} aria-label="Fachmeister Deutschland" aria-current={country === "de" ? "page" : undefined} className={`rounded px-2 py-2 transition-colors hover:bg-white/10 ${country === "de" ? "text-[#fbbf24]" : "text-white/75"}`}>
+                <img src={`${import.meta.env.BASE_URL}flags/de.svg`} alt="" width="20" height="14" className="mr-1.5 inline-block align-[-2px]" />DE
+              </Link>
+            </div>}
             {!country && <a
               href={siteConfig.phoneHref}
               className="hidden md:flex items-center gap-1.5 text-sm font-semibold text-white/90 hover:text-white transition-colors border-l border-white/20 pl-3"
@@ -168,20 +167,25 @@ export function Navbar() {
               <div className="relative" ref={regRef}>
                 <Button
                   size="sm"
-                  aria-label="Registrierung"
+                  aria-label={PUBLIC_REGISTRATIONS_PAUSED ? "Registrierung pausiert — Rolleninformationen öffnen" : "Registrierung"}
                   aria-expanded={regOpen}
                   onClick={() => setRegOpen(!regOpen)}
-                  className="min-h-11 min-w-11 bg-[#f97316] hover:bg-[#ea6c0a] text-white font-bold px-2 sm:px-4 flex items-center justify-center gap-1.5 shadow-lg shadow-orange-500/20"
+                  className={`min-h-11 min-w-11 text-white font-bold px-2 sm:px-4 flex items-center justify-center gap-1.5 ${PUBLIC_REGISTRATIONS_PAUSED ? "bg-[#657181] hover:bg-[#526071] shadow-none" : "bg-[#f97316] hover:bg-[#ea6c0a] shadow-lg shadow-orange-500/20"}`}
                 >
-                  <span className="hidden sm:inline">{country ? "Registrierung pausiert" : "Registrierung"}</span>
-                  <span className="sm:hidden">+</span>
+                  <span className="hidden sm:inline">{PUBLIC_REGISTRATIONS_PAUSED ? "Registrierung pausiert" : "Registrierung"}</span>
+                  <span className="sm:hidden max-w-[62px] text-center text-[9px] leading-tight">{PUBLIC_REGISTRATIONS_PAUSED ? "Registrierung pausiert" : "+"}</span>
                   <ChevronDown className={`w-3 h-3 transition-transform ${regOpen ? "rotate-180" : ""}`} />
                 </Button>
                 {regOpen && (
                   <div className="absolute right-0 top-full mt-2 w-64 bg-white rounded-2xl shadow-2xl border border-gray-100 py-2 z-50">
                     {REG_OPTIONS.map((sourceOption) => {
                       const opt = country
-                        ? { ...sourceOption, href: countryInfoPath, sub: "Derzeit pausiert · Statusinformationen" }
+                        ? {
+                          ...sourceOption,
+                          href: countryPath(country, `/info/${sourceOption.icon === Hammer ? "fachkraefte" : sourceOption.icon === Search ? "arbeitssuche" : "auftrag"}`),
+                          label: sourceOption.icon === Hammer ? "Ich bin Fachkraft" : sourceOption.icon === Search ? "Ich suche Arbeit" : "Ich vergebe Aufträge",
+                          sub: "Derzeit pausiert · Informationen",
+                        }
                         : sourceOption;
                       const Icon = opt.icon;
                       return (
@@ -222,7 +226,7 @@ export function Navbar() {
       {/* Navigation Bar */}
       <nav className="bg-[#1e3a8a] text-white hidden lg:block">
         <div className="container mx-auto px-4">
-          <ul className="flex flex-wrap items-center">
+          <ul className="flex flex-wrap items-center justify-center">
             {navItems.map((item, index) => {
               const isCountrySwitcher = "isCountrySwitcher" in item && item.isCountrySwitcher === true;
               const active = location === item.path || (!isCountrySwitcher && item.path !== "/" && location.startsWith(item.path));
@@ -230,24 +234,25 @@ export function Navbar() {
                 <li key={`${item.path}-${index}`} className="shrink-0">
                   <Link
                     href={item.path}
-                    className={`flex min-h-11 items-center px-4 py-3 text-sm font-semibold transition-all whitespace-nowrap hover:bg-white/10 hover:text-[#fbbf24] ${
-                      active ? "bg-white/15 text-[#fbbf24] border-b-2 border-[#f97316]" : "text-white/85"
+                    className={`flex min-h-11 items-center px-3 xl:px-4 py-3 text-xs xl:text-sm font-semibold transition-all whitespace-nowrap hover:bg-white/10 hover:text-[#fbbf24] ${
+                      `${country ? "text-[12px] font-semibold" : "text-xs xl:text-sm font-semibold"} ${active ? "bg-white/15 text-[#fbbf24] border-b-2 border-[#f97316]" : "text-white/85"}`
                     }`}
                   >
+                    {!country && item.path === "/at" && <img src={`${import.meta.env.BASE_URL}flags/at.svg`} alt="" aria-hidden="true" width="18" height="12" className="mr-1.5 inline-block" />}
+                    {!country && item.path === "/de" && <img src={`${import.meta.env.BASE_URL}flags/de.svg`} alt="" aria-hidden="true" width="18" height="12" className="mr-1.5 inline-block" />}
                     {item.label}
                   </Link>
                 </li>
               );
             })}
-            <li className="ml-auto shrink-0">
-              <Link href={country ? countryInfoPath : "/inserat-aufgeben"} className="mx-3 my-1.5 inline-flex min-h-11 items-center bg-[#f97316] hover:bg-[#ea6c0a] text-white text-sm font-bold px-5 py-2 rounded transition-colors">
-                {country ? "Status: Einreichungen pausiert" : "+ Inserat aufgeben"}
+            {!country && <li className="ml-auto shrink-0">
+              <Link href="/inserat-aufgeben" className="mx-3 my-1.5 inline-flex min-h-11 items-center bg-[#f97316] hover:bg-[#ea6c0a] text-white text-sm font-bold px-5 py-2 rounded transition-colors">
+                + Inserat aufgeben
               </Link>
-            </li>
+            </li>}
           </ul>
         </div>
       </nav>
-
       {/* Mobile Menu */}
       {mobileOpen && (
         <div id="main-mobile-navigation" className="lg:hidden bg-[#0f1f4a] border-t border-white/10">
@@ -258,6 +263,14 @@ export function Navbar() {
             >
               Hier braucht man einen Fachmeister!
             </div>
+            {country && <div className="flex justify-center gap-3 pb-3 sm:hidden" aria-label="Länderauswahl">
+              <Link href={marketHref("at")} aria-current={country === "at" ? "page" : undefined} className="flex min-h-11 items-center gap-2 rounded border border-white/20 px-4 text-white">
+                <img src={`${import.meta.env.BASE_URL}flags/at.svg`} alt="" width="20" height="14" />Österreich
+              </Link>
+              <Link href={marketHref("de")} aria-current={country === "de" ? "page" : undefined} className="flex min-h-11 items-center gap-2 rounded border border-white/20 px-4 text-white">
+                <img src={`${import.meta.env.BASE_URL}flags/de.svg`} alt="" width="20" height="14" />Deutschland
+              </Link>
+            </div>}
             <div className="flex justify-center gap-3 mb-4 text-white/70">
               {siteConfig.facebook && <a href={siteConfig.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="min-h-11 min-w-11 flex items-center justify-center hover:text-white"><SiFacebook className="w-5 h-5" /></a>}
               {siteConfig.tiktok && <a href={siteConfig.tiktok} target="_blank" rel="noopener noreferrer" aria-label="TikTok" className="min-h-11 min-w-11 flex items-center justify-center hover:text-white"><SiTiktok className="w-5 h-5" /></a>}
@@ -272,6 +285,8 @@ export function Navbar() {
                   onClick={() => setMobileOpen(false)}
                   className="flex min-h-11 items-center px-4 py-3 text-white hover:bg-white/10 rounded font-medium transition-colors"
                 >
+                  {!country && item.path === "/at" && <img src={`${import.meta.env.BASE_URL}flags/at.svg`} alt="" aria-hidden="true" width="20" height="14" className="mr-2" />}
+                  {!country && item.path === "/de" && <img src={`${import.meta.env.BASE_URL}flags/de.svg`} alt="" aria-hidden="true" width="20" height="14" className="mr-2" />}
                   {item.label}
                 </Link>
               ))}
@@ -288,4 +303,26 @@ export function Navbar() {
       )}
     </header>
   );
+}
+
+function countryMenuHref(
+  location: string,
+  browserSearch: string,
+  sourceCountry: PublicCountry | null,
+  destinationCountry: PublicCountry,
+) {
+  if (!sourceCountry) return `/${destinationCountry}`;
+  const path = location.split("?")[0].split("#")[0] ?? "/";
+  const segments = path.split("/").filter(Boolean);
+  const sectionRaw = segments[1] ?? "";
+  const section = normalizeCountrySection(sectionRaw);
+  const search = mergeCountryQueries(location, browserSearch);
+  const childPath = section === "categories" ? "" : segments.length > 2 ? `/${segments.slice(2).join("/")}` : "";
+  const sectionPath = section === "home"
+    ? `/${destinationCountry}`
+    : countryPath(destinationCountry, `/${section}${childPath}`);
+  const switched = countryMarketSwitchSearch(search, sourceCountry, destinationCountry, section);
+  if (["masters-search", "jobs", "worker-search"].includes(section)) switched.delete("id");
+  const query = switched.toString();
+  return `${sectionPath}${query ? `?${query}` : ""}`;
 }

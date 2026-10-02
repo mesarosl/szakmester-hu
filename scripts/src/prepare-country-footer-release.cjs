@@ -445,7 +445,7 @@ async function prepare(reviewedBaselinePath = process.argv[2], targetSites = SIT
       });
 
       const manifestPath = path.join(siteDir, "manifest.json");
-      const manifest = { site, files };
+      const manifest = { profile: "country-footer", site, files };
       await fs.writeFile(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`, { flag: "wx" });
 
       console.log(`${site}: prepared explicit release manifest ${manifestPath}`);

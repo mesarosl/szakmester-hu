@@ -5,22 +5,24 @@ import { countryPath } from "@/lib/country-routes";
 type InfoMessage = { id: string; text: string; active: boolean };
 type InfoStripConfig = { enabled: boolean; label: string; intervalMs: number; messages: InfoMessage[] };
 
+export const PUBLIC_REGISTRATIONS_PAUSED = true;
+
 const FALLBACK_MESSAGES = [
-  "🚀 Die vollständige Seite wird am 20. Juli erwartet – Registrieren Sie sich jetzt und seien Sie unter den Ersten!",
-  "📞 Ab 15. Juli nehmen wir Anrufe entgegen! Bereits jetzt per E-Mail und auf der Website erreichbar.",
-  "🎁 Die ersten 600 Inserenten erhalten 6 Monate KOSTENLOSE Werbung! Keine versteckten Kosten, kein Vertrag – 0 Euro! Registrieren Sie sich und schalten Sie Ihr Inserat!",
-  "🔨 Finden Sie Österreichs und Deutschlands beste Handwerker – schnell und zuverlässig!",
-  "⭐ Die Anzahl der registrierten Handwerker wächst ständig – werden Sie auch dabei!",
-  "📞 Rufen Sie uns an: +43 650 963 6300 – wir helfen Ihnen gerne!",
-  "🔧 Elektriker, Installateur, Maler, Maurer – alle Berufe an einem Ort!",
-  "🏠 Haus, Wohnung, Büro – finden Sie den richtigen Handwerker in Minuten!",
-  "🚗 KFZ-Werkstatt, Karosserie, Lackierung – Fahrzeug-Fachleute auch verfügbar!",
-  "💡 Tipps und Tricks für Heimrenovierungen – lesen Sie unsere Artikel!",
-  "📋 Jobbörse: Schalten Sie Ihren Auftrag und erhalten Sie Angebote von Handwerkern!",
-  "🎯 Erste 600 Registrierungen: 6 Monate Inserat völlig kostenlos – jetzt registrieren!",
-  "📍 Suche im 60-km-Umkreis – finden Sie Handwerker in Ihrer Nähe!",
-  "💼 Risikofrei ausprobieren: 0 Euro, kein Vertrag, jederzeit kündbar!",
-  "✅ Registrieren Sie sich noch heute und werden Sie einer der ersten 600 kostenlosen Inserenten!",
+  "Die vollständige Seite wurde angekündigt. Neue Registrierungen sind derzeit pausiert; Informationen zur Freischaltung folgen hier.",
+  "Allgemeine Fragen sind per E-Mail und über die Website möglich. Registrierungen bleiben pausiert.",
+  "Einführungswerbung war vorgesehen; Tarife und Angebote sind derzeit nicht buchbar.",
+  "Der Gewerke-Katalog für Österreich und Deutschland bleibt verfügbar; neue Profile und öffentliche Einträge sind pausiert.",
+  "Öffentliche Handwerkerprofile werden nach Prüfung freigeschaltet. Neue Registrierungen sind derzeit pausiert.",
+  "Für allgemeine Fragen erreichen Sie uns unter +43 650 963 6300; Registrierungen nehmen wir derzeit nicht an.",
+  "Elektriker, Installateur, Maler, Maurer und weitere Gewerke finden Sie im Katalog.",
+  "Für Haus, Wohnung und Büro können Sie Gewerke im Katalog entdecken; aktive Profile sind derzeit nicht zugesichert.",
+  "Der Kfz-Gewerkebereich bleibt im Katalog sichtbar; neue öffentliche Fachprofile sind derzeit pausiert.",
+  "Tipps und Hinweise für Heimrenovierungen finden Sie im Informationsbereich.",
+  "Die Jobbörse ist vorbereitet; neue Aufträge und Jobangebote sind derzeit pausiert.",
+  "Geplante Einführungsangebote sind derzeit nicht buchbar; Registrierungen bleiben pausiert.",
+  "Die Umkreissuche ist als Plattformfunktion vorgesehen. Öffentliche Einträge und neue Registrierungen sind derzeit pausiert.",
+  "Preise und Werbemöglichkeiten sind zur Information einsehbar; Buchungen und Registrierungen sind derzeit pausiert.",
+  "Neue Einträge werden erst nach Freischaltung angenommen; derzeit sind Registrierungen und Inserate pausiert.",
 ];
 
 const FALLBACK_CONFIG: InfoStripConfig = {
@@ -28,6 +30,19 @@ const FALLBACK_CONFIG: InfoStripConfig = {
   label: "INFO",
   intervalMs: 4000,
   messages: FALLBACK_MESSAGES.map((text, index) => ({ id: `fallback-${index}`, text, active: true })),
+};
+
+const COUNTRY_MESSAGES: Record<"at" | "de", string[]> = {
+  at: [
+    "Gewerke und die Karte Österreichs entdecken.",
+    "Tipps und Informationen rund um gute Arbeit.",
+    "Neue Registrierungen und Inserate sind derzeit pausiert.",
+  ],
+  de: [
+    "Gewerke und die Karte Deutschlands entdecken.",
+    "Tipps und Informationen rund um gute Arbeit.",
+    "Neue Registrierungen und Inserate sind derzeit pausiert.",
+  ],
 };
 
 function getInfoStripUrl(): string {
@@ -41,6 +56,25 @@ function getInfoStripUrl(): string {
   return `/data-${country}/info-strip.json`;
 }
 
+function makePauseSafeMessage(text: string): string {
+  const sentenceHasActiveCallToAction = /\b(?:registrier\w*|anmeld\w*|einreich\w*|schalten Sie|geben Sie.{0,30}(?:Inserat|Auftrag)|(?:Inserat|Auftrag|Anzeige).{0,24}(?:aufgeben|schalten|veröffentlichen)|jetzt.{0,25}(?:Inserat|Auftrag|registrier|anmeld)|werden Sie(?: auch)? dabei|(?:holen|erhalten|bekommen) Sie.{0,35}(?:Angebot|Handwerker|Profil|Anfrage))\b/i;
+  return (text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) ?? [text])
+    .map((sentence) => {
+      if (!sentenceHasActiveCallToAction.test(sentence)) return sentence.trim();
+      if (/\b(?:werbung|600|kostenlos|gratis|0\s*euro|tarif|preis)\b/i.test(sentence)) {
+        return "Geplante Werbe- und Einführungsangebote sind derzeit nicht verfügbar.";
+      }
+      if (/\b(?:job|auftrag|stellen|arbeit)\b/i.test(sentence)) {
+        return "Die Jobbörse bleibt zur Information verfügbar; neue Aufträge und Jobangebote sind derzeit pausiert.";
+      }
+      if (/\b(?:handwerker|fachbetrieb|profil|gewerk)\b/i.test(sentence)) {
+        return "Der Gewerke-Katalog bleibt zur Information verfügbar; neue Fachkraftprofile und Registrierungen sind derzeit pausiert.";
+      }
+      return "Neue Registrierungen und Einreichungen sind derzeit pausiert.";
+    })
+    .join(" ");
+}
+
 function parseConfig(value: unknown): InfoStripConfig {
   if (!value || typeof value !== "object") return FALLBACK_CONFIG;
   const data = value as Record<string, unknown>;
@@ -49,7 +83,7 @@ function parseConfig(value: unknown): InfoStripConfig {
   const messages = rawMessages.flatMap((item, index): InfoMessage[] => {
     if (!item || typeof item !== "object") return [];
     const message = item as Record<string, unknown>;
-    const text = typeof message.text === "string" ? message.text.trim() : "";
+    const text = typeof message.text === "string" ? makePauseSafeMessage(message.text.trim()) : "";
     if (!text) return [];
     return [{
       id: typeof message.id === "string" ? message.id : `message-${index}`,
@@ -74,26 +108,56 @@ export function InfoStrip() {
       ? "de"
       : null;
 
-  if (country) {
-    const countryName = country === "at" ? "Österreich" : "Deutschland";
-    return (
-      <div className="w-full bg-[#f97316] text-white py-2">
-        <div className="container mx-auto px-4 flex flex-wrap items-center gap-x-3 gap-y-1">
-          <span className="text-xs font-black uppercase tracking-widest bg-white text-[#f97316] px-2 py-0.5 rounded shrink-0">
-            Status
-          </span>
-          <p className="min-w-0 flex-1 text-sm font-medium">
-            Fachmeister {countryName}: Öffentliche Registrierungen und Einreichungen sind derzeit pausiert. Der Länderkatalog ist verfügbar.
-          </p>
-          <Link href={countryPath(country, "/info")} className="shrink-0 text-sm font-bold underline underline-offset-2">
-            Informationen
-          </Link>
-        </div>
-      </div>
-    );
+  if (country && PUBLIC_REGISTRATIONS_PAUSED) {
+    return <CountryInfoStrip country={country} />;
   }
 
   return <ManagedInfoStrip />;
+}
+
+function CountryInfoStrip({ country }: { country: "at" | "de" }) {
+  const countryName = country === "at" ? "Österreich" : "Deutschland";
+  const messages = COUNTRY_MESSAGES[country];
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  useEffect(() => {
+    setCurrentIndex(0);
+    const interval = window.setInterval(() => {
+      setCurrentIndex((index) => (index + 1) % messages.length);
+    }, 6000);
+    return () => window.clearInterval(interval);
+  }, [country, messages.length]);
+
+  return (
+    <div className="w-full bg-[#f97316] text-white py-2">
+      <div className="container mx-auto px-4 flex flex-wrap items-center gap-x-3 gap-y-1">
+        <span className="text-xs font-black uppercase tracking-widest bg-white text-[#f97316] px-2 py-0.5 rounded shrink-0">
+          INFO
+        </span>
+        <p className="min-w-0 flex-1 text-sm font-medium">
+          Fachmeister {countryName}: Öffentliche Registrierungen und Einreichungen sind derzeit pausiert. Der Länderkatalog ist verfügbar.
+        </p>
+        <p key={`${country}-${currentIndex}`} className="min-w-0 text-sm font-medium" aria-live="polite">
+          {messages[currentIndex]}
+        </p>
+        <Link href={countryPath(country, "/info")} className="shrink-0 text-sm font-bold underline underline-offset-2">
+          Informationen
+        </Link>
+        <div className="ml-auto flex items-center gap-1" aria-label="Weitere Länderinformationen">
+          {messages.map((message, index) => (
+            <button
+              key={message}
+              type="button"
+              onClick={() => setCurrentIndex(index)}
+              aria-label={`Informationsmeldung ${index + 1}`}
+              aria-current={index === currentIndex ? "true" : undefined}
+              className={`h-2 w-2 rounded-full ${index === currentIndex ? "bg-white" : "bg-white/45"}`}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
 }
 
 function ManagedInfoStrip() {

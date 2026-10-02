@@ -1,5 +1,13 @@
 # mojmajstor.eu — kötelező javításátvezetés
 
+## Országos felületek vizuális paritása
+
+- A mojmajstor.eu minden országos kezdő- és aloldala a szakmester.hu tényleges élő kiadásának megfelelő szerkezetet és vizuális hierarchiát kövesse; önálló egyszerűsített sablon nem elfogadható. A főoldali referenciakép: `screenshots/szakmester-live-parity-reference.png`.
+- Az élő magyar fejléc tízpontos sorrendjének pontos helyi megfelelője: Főoldal, Kategóriák, Szakmesterek, Munkabörze, Munkát keresők, Tippek és trükkök, Rólunk, Kapcsolat, Mesterek hirdetései, Webshop. Országválasztó és szerb írásmódváltó csak a főmenün kívül lehet.
+- Az országos útvonalak, lokalizált kategóriaadatok, aliasok, oldalak, lábléc-funkciók és meglévő hozzáférés-védelem megőrzendők. A szünetelő publikálás/regisztráció nem aktiválható; helyi partner és ellenőrzött adatok nélkül nincs biztosítási ajánlatkérő űrlap, kitalált profil, hirdetés, értékelés, ár vagy jogi/partneri állítás.
+- A biztosítás helyi elérhetetlenség esetén is az élő magyar oldal struktúráját és vizuális hierarchiáját kövesse, de egyértelműen jelezze a helyi elérhetőség hiányát. Testvéroldali zászlókhoz valódi zászlóképet használj, ne emoji-helyettesítőt.
+- A magyar élő oldal szerkezetének és forrásainak auditja folyamatban van; részjavítás nem jelent teljes paritást, közzétételt vagy éles ellenőrzést.
+
 Kategórialeírások: minden ország és mindkét szerb írásmód a meglévő helyi rövid szöveget jelenítse meg a kategóriakártyán és alkategória-hivatkozáson. A részletes szöveg megmarad; hosszú cím vagy bevezető mobilon sem vágódhat le. Nincs katalógus- vagy szövegátírás.
 
 Ha a szakmester.hu-n javítást alkalmazunk, ugyanazt a javítást automatikusan át kell vezetni a mojmajstor.eu minden megfelelő országos fő- és aloldalára is, külön kérés nélkül, ugyanabban a munkakörben.

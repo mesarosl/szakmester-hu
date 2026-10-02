@@ -1,10 +1,11 @@
 import { useEffect } from "react";
 import { Link } from "wouter";
-import { CountryHome, type CountryHomeCopy, type CountryHomeProps } from "@workspace/country-platform";
+import { CountryHome, type CountryHomeCopy } from "@workspace/country-platform";
 import "@workspace/country-platform/styles.css";
 import "@/country-parity.css";
 import { useSeo } from "@/hooks/useSeo";
 import { countryPath, type PublicCountry } from "@/lib/country-routes";
+import { Car, HeartHandshake, Home as House, Shield, Star, TrendingUp } from "lucide-react";
 import { AustriaMap } from "@/components/home/AustriaMap";
 import { GermanyMap } from "@/components/home/GermanyMap";
 import { parentCategories } from "@/data/country-taxonomy";
@@ -15,10 +16,25 @@ type MarketCopy = {
   name: string;
   locale: string;
   hero: CountryHomeCopy;
-  feedCopy: NonNullable<CountryHomeProps["publicFeeds"]>["copy"];
-  audience: CountryHomeProps["audienceCards"];
-  infos: CountryHomeProps["infoCards"];
+  feedCopy: {
+    loading: string;
+    unavailable: string;
+    retry: string;
+    profilesCount: string;
+    jobsCount: string;
+  };
+  audience: { title: string; description: string; href: string; action: string; image: string }[];
+  infos: { title: string; description: string; href: string; action: string }[];
 };
+
+const jobGuideSteps: CountryHomeCopy["workflowSteps"] = [
+  { title: "Aufträge veröffentlichen – der geplante Ablauf", description: "Die folgenden Schritte erklären das geplante Verfahren. Neue Registrierungen, Aufträge und Angebote sind derzeit pausiert." },
+  { title: "Das Vorhaben beschreiben", description: "Gewerk, Ort und Aufgabe angeben. Die genaue Anschrift bleibt geschützt; neue Einreichungen sind derzeit nicht möglich." },
+  { title: "Zuerst die Fachbetriebe vor Ort erreichen", description: "Passende Fachbetriebe könnten anhand von Gewerk und Einsatzgebiet benachrichtigt werden. Der öffentliche Versand ist derzeit pausiert." },
+  { title: "Selbst über Angebote entscheiden", description: "Angebote vergleichen und die Details mit dem ausgewählten Fachbetrieb vereinbaren. Kein unpassendes Angebot muss angenommen werden." },
+  { title: "Bei Bedarf einen größeren Kreis erreichen", description: "Eine spätere Erweiterung ist nur ohne angenommenes passendes Angebot vorgesehen. Der öffentliche Ablauf ist noch nicht freigeschaltet." },
+  { title: "Die eigenen Kontaktdaten schützen", description: "Nur freigegebene Kontaktmöglichkeiten würden geteilt. Die genaue Anschrift bleibt privat; diese Darstellung ist kein aktives Auftragsformular." },
+];
 
 const marketText: Record<PublicCountry, MarketCopy> = {
   at: {
@@ -34,7 +50,9 @@ const marketText: Record<PublicCountry, MarketCopy> = {
       eyebrow: "Österreich entdecken", heading: "WO GEHT'S FÜR SIE LOS?",
        pauseTitle: "Neue Inserate und Registrierungen sind derzeit pausiert.",
       pauseDescription: "Karte, Gewerke und Informationsseiten bleiben verfügbar.",
-      searchHeading: "Fünf Bereiche bei Fachmeister", introEyebrow: "Gute Arbeit beginnt mit Verständnis",
+      infoMessages: ["Gewerke und die Karte Österreichs entdecken.", "Tipps und Informationen rund um gute Arbeit.", "Neue Registrierungen und Inserate sind derzeit pausiert."],
+      searchHeading: "Fünf Bereiche bei Fachmeister", newsTitle: "Neuigkeiten aus Österreich", newsEmpty: "Derzeit sind keine Neuigkeiten veröffentlicht.",
+      introEyebrow: "Gute Arbeit beginnt mit Verständnis",
       introTitle: "Gute Arbeit beginnt mit dem richtigen Verständnis.",
        introDescription: "Ob Sie einen Fachbetrieb suchen oder selbst im Handwerk tätig sind: Hier finden Sie Gewerke und Informationen für Österreich. Neue Registrierungen und Einreichungen sind derzeit pausiert; freigegebene Inhalte werden im jeweiligen Länderbereich angezeigt.",
       workflowTitle: "So finden Sie sich zurecht",
@@ -58,7 +76,7 @@ const marketText: Record<PublicCountry, MarketCopy> = {
     infos: [
       { title: "Über Fachmeister", description: "Hintergrund und Informationen zur Plattform.", href: "/at/ueber-uns", action: "Mehr erfahren" },
       { title: "Kontakt", description: "Kontaktinformationen für allgemeine Plattformfragen.", href: "/at/kontakt", action: "Kontaktseite" },
-      { title: "Richtlinien", description: "Informationen zu Regeln und verantwortungsvoller Nutzung.", href: "/at/rechtliches", action: "Richtlinien lesen" },
+      { title: "Preise & Werbung", description: "Tarifstruktur und Werbemöglichkeiten; derzeit nicht buchbar.", href: "/at/werbung", action: "Preisübersicht" },
     ],
   },
   de: {
@@ -74,7 +92,9 @@ const marketText: Record<PublicCountry, MarketCopy> = {
       eyebrow: "Deutschland entdecken", heading: "WO GEHT'S FÜR SIE LOS?",
        pauseTitle: "Neue Inserate und Registrierungen sind derzeit pausiert.",
       pauseDescription: "Karte, Gewerke und Informationsseiten bleiben verfügbar.",
-      searchHeading: "Fünf Bereiche bei Fachmeister", introEyebrow: "Gute Arbeit beginnt mit Verständnis",
+      infoMessages: ["Gewerke und die Karte Deutschlands entdecken.", "Tipps und Informationen rund um gute Arbeit.", "Neue Registrierungen und Inserate sind derzeit pausiert."],
+      searchHeading: "Fünf Bereiche bei Fachmeister", newsTitle: "Neuigkeiten aus Deutschland", newsEmpty: "Derzeit sind keine Neuigkeiten veröffentlicht.",
+      introEyebrow: "Gute Arbeit beginnt mit Verständnis",
       introTitle: "Gute Arbeit beginnt mit dem richtigen Verständnis.",
        introDescription: "Ob Sie einen Fachbetrieb suchen oder selbst im Handwerk tätig sind: Hier finden Sie Gewerke und Informationen für Deutschland. Neue Registrierungen und Einreichungen sind derzeit pausiert; freigegebene Inhalte werden im jeweiligen Länderbereich angezeigt.",
       workflowTitle: "So finden Sie sich zurecht",
@@ -98,7 +118,7 @@ const marketText: Record<PublicCountry, MarketCopy> = {
     infos: [
       { title: "Über Fachmeister", description: "Hintergrund und Informationen zur Plattform.", href: "/de/ueber-uns", action: "Mehr erfahren" },
       { title: "Kontakt", description: "Kontaktinformationen für allgemeine Plattformfragen.", href: "/de/kontakt", action: "Kontaktseite" },
-      { title: "Richtlinien", description: "Informationen zu Regeln und verantwortungsvoller Nutzung.", href: "/de/rechtliches", action: "Richtlinien lesen" },
+      { title: "Preise & Werbung", description: "Tarifstruktur und Werbemöglichkeiten; derzeit nicht buchbar.", href: "/de/werbung", action: "Preisübersicht" },
     ],
   },
 };
@@ -131,7 +151,7 @@ export function CountryHomeAdapter({ country }: { country: PublicCountry }) {
     { title: "Meisteranzeigen", eyebrow: "04 / Für Fachbetriebe", description: "Die Informationsseite für Meisteranzeigen ist vorbereitet. Öffentliche Anzeigen können derzeit nicht eingereicht werden.", action: "Status ansehen", href: `/${market}/meisteranzeigen`, image: "country-hero-masters.jpg" },
     { title: "Webshop", eyebrow: "05 / Fachbedarf", description: "Der Fachmeister-Webshop ist noch nicht eröffnet. Es werden keine Produkte oder Preise angezeigt.", action: "Status ansehen", href: `/${market}/webshop`, image: "country-hero-shop.jpg" },
   ];
-  const categoryCards = categories.slice(0, 6).map(group => ({
+  const categoryCards = categories.slice(0, 3).map(group => ({
     title: group.label,
     description: `${group.items.length} Gewerke im Katalog für ${text.name}.`,
     href: countryPath(market, "/categories"), action: "Katalog öffnen",
@@ -141,90 +161,144 @@ export function CountryHomeAdapter({ country }: { country: PublicCountry }) {
     { value: profileState === "loading" ? "…" : profileState === "error" ? "–" : profilesTotal, label: "Profile & Gesuche" },
     { value: jobsState === "loading" ? "…" : jobsState === "error" ? "–" : jobFeed.total, label: "Aufträge" },
   ];
-  return <>
-    <CountryHome
-      brand="Fachmeister"
-      countryName={text.name}
-      copy={text.hero}
-      directions={directions}
-      introImage="country-hero-masters.jpg"
-      profileImage="country-hero-masters.jpg"
-      jobsHref={countryPath(market, "/jobs")}
-      jobsAction="Status der Jobbörse"
-      audienceCards={text.audience}
-      categoryCards={categoryCards}
-      infoCards={text.infos}
-      statistics={stats}
-      publicFeeds={{
-        profiles: {
-          state: profileState,
-          total: profilesTotal,
-          retry: () => { masterFeed.retry(); workerFeed.retry(); },
-        },
-        jobs: { state: jobsState, total: jobFeed.total, retry: jobFeed.retry },
-        copy: text.feedCopy,
-      }}
-      promotionContent={{
-        eyebrow: "Werbung und Angebote",
-        title: `Informationen für ${text.name}`,
-        description: "Derzeit gibt es keine bestätigten Werbeangebote oder veröffentlichten Aktionen. Hinweise zu Werbemöglichkeiten finden Sie auf der Länderseite.",
-        status: "Zurzeit sind keine Angebote veröffentlicht.",
-        image: "country-hero-masters.jpg",
-        imageAlt: `Bildbeispiel aus dem Handwerk in ${text.name}`,
-        href: countryPath(market, "/ads"),
-        action: "Informationen ansehen",
-      }}
-      regionSlot={country === "at" ? <AustriaMap /> : <GermanyMap />}
-      extraSections={<div className="country-retained-sections">
-        <CountryGallery countryName={text.name} />
-        <CountryPricingStatus country={market} countryName={text.name} />
-        <section className="country-crosslink"><p>{country === "at" ? "Auch den deutschen Katalog ansehen?" : "Auch den österreichischen Katalog ansehen?"}</p><Link href={country === "at" ? "/de" : "/at"} className="editorial-link">{country === "at" ? "Deutschland" : "Österreich"} · Gewerke &amp; Status ↗</Link></section>
-      </div>}
-    />
-    <InsuranceContact country={market} countryName={text.name} />
-  </>;
-}
-
-function CountryGallery({ countryName }: { countryName: string }) {
-  const illustrations = [
-    { image: "country-hero-carpenter.jpg", label: "Holz- und Ausbauarbeiten" },
-    { image: "country-hero-garden.jpg", label: "Arbeiten rund ums Haus" },
-    { image: "country-hero-jobseeker.jpg", label: "Technische Gewerke" },
-  ];
-  return <section className="country-gallery" aria-labelledby="country-gallery-title">
-    <div className="country-gallery__head"><div><span className="editorial-kicker">Referenzgalerie · {countryName}</span><h2 id="country-gallery-title">Arbeiten aus verschiedenen Gewerken</h2></div><p>Öffentliche Referenzarbeiten werden erst nach Prüfung und Freigabe angezeigt.</p></div>
-    <div className="country-gallery__grid">{illustrations.map(item => <figure key={item.image}><img src={`${import.meta.env.BASE_URL}images/${item.image}`} alt={`${item.label} · Symbolbild, keine Kundenreferenz`} loading="lazy" /><figcaption>{item.label}</figcaption></figure>)}</div>
-    <p className="country-gallery__note" role="status">Diese Bilder sind illustrative Bereichsmotive. Sie zeigen keine verifizierten Aufträge, Kundenbewertungen oder Fachprofile.</p>
-  </section>;
-}
-
-function CountryPricingStatus({ country, countryName }: { country: PublicCountry; countryName: string }) {
-  return <section className="country-pricing-status" aria-labelledby="country-pricing-title">
-    <div><span className="editorial-kicker">Pakete und Preise · {countryName}</span><h2 id="country-pricing-title">Tarife werden zum Plattformstart bekanntgegeben.</h2><p>Für {countryName} sind derzeit keine bestätigten Paketpreise oder buchbaren Leistungen veröffentlicht.</p></div>
-    <Link href={countryPath(country, "/ads")} className="editorial-link">Informationen zu Werbemöglichkeiten ↗</Link>
-  </section>;
+  const leadCategoryGroup = categories[0];
+  const categoryShowcase = (
+    <section className="country-category-showcase" aria-labelledby="country-category-showcase-title">
+      <img src={`${import.meta.env.BASE_URL}images/country-hero-masters.jpg`} alt="" loading="lazy" />
+      <div className="country-category-showcase__copy">
+        <span className="editorial-kicker">Fachmeister · Gewerke</span>
+        <h2 id="country-category-showcase-title">Gewerke für {text.name} entdecken</h2>
+        <p>Der geprüfte Katalog bündelt 142 Gewerke in drei Gruppen. Entdecken Sie Fachbereiche und regionale Beschreibungen für Ihren Markt.</p>
+        {leadCategoryGroup && <p className="country-category-showcase__group">{leadCategoryGroup.label} · {leadCategoryGroup.items.length} Gewerke</p>}
+        <Link href={countryPath(market, "/categories")} className="country-category-showcase__link">Zum Gewerke-Katalog ↗</Link>
+      </div>
+    </section>
+  );
+  const bannerSlot = (slot: "top" | "middle" | "footer") => (
+    <aside className={`country-ad-slot country-ad-slot--${slot}`} aria-label="Werbefläche">
+      <span>Anzeige</span>
+    </aside>
+  );
+  const regionMap = country === "at" ? <AustriaMap /> : <GermanyMap />;
+  return <CountryHome
+    brand="Fachmeister"
+    countryName={text.name}
+    copy={{ ...text.hero, workflowTitle: "So funktioniert die Jobbörse", workflowSteps: jobGuideSteps }}
+    showInfoStrip={false}
+    workflowLabels={{ previous: "Vorheriger Schritt", next: "Nächster Schritt", illustration: "Illustration – kein öffentliches Profil" }}
+    directions={directions}
+    introImage="country-hero-masters.jpg"
+    profileImage="country-hero-masters.jpg"
+    jobsHref={countryPath(market, "/jobs")}
+    jobsAction="Status der Jobbörse"
+    audienceCards={text.audience}
+    categoryCards={categoryCards}
+    infoCards={text.infos}
+    statistics={stats}
+    publicFeeds={{
+      profiles: {
+        state: profileState,
+        total: profilesTotal,
+        retry: () => { masterFeed.retry(); workerFeed.retry(); },
+      },
+      jobs: { state: jobsState, total: jobFeed.total, retry: jobFeed.retry },
+      copy: text.feedCopy,
+    }}
+    promotionContent={{
+      eyebrow: "Werbung und Angebote",
+      title: `Informationen für ${text.name}`,
+      description: "Derzeit gibt es keine bestätigten Werbeangebote oder veröffentlichten Aktionen. Hinweise zu Werbemöglichkeiten finden Sie auf der Länderseite.",
+      status: "Zurzeit sind keine Angebote veröffentlicht.",
+      image: "country-hero-masters.jpg",
+      imageAlt: `Bildbeispiel aus dem Handwerk in ${text.name}`,
+      href: countryPath(market, "/ads"),
+      action: "Informationen ansehen",
+    }}
+    regionSlot={regionMap}
+    topBanner={<>{bannerSlot("top")}{categoryShowcase}</>}
+    middleBanner={<>{bannerSlot("middle")}<CountryHomeTips country={market} countryName={text.name} /></>}
+    extraSections={<>
+      <CountryVisibilityNotice countryName={text.name} />
+      <CountryReferralNotice countryName={text.name} />
+      {bannerSlot("footer")}
+      <InsuranceContact country={market} countryName={text.name} />
+    </>}
+    guideLinks={[
+      { label: "Gewerke entdecken", href: countryPath(market, "/categories") },
+      { label: "Tipps & Tricks", href: countryPath(market, "/tips") },
+    ]}
+    reassuranceCards={[
+      { title: "Klare Länderzuordnung", description: `Inhalte für ${text.name} bleiben vom anderen Markt getrennt.` },
+      { title: "Prüfung vor Freigabe", description: "Es erscheinen keine ungeprüften Inserate oder Beispielprofile." },
+      { title: "Pausenstatus sichtbar", description: "Registrierungen und neue Einreichungen sind als pausiert gekennzeichnet." },
+    ]}
+  />;
 }
 
 function InsuranceContact({ country, countryName }: { country: PublicCountry; countryName: string }) {
-  const topics = ["Haus / Wohnung", "Vermögenswerte", "Kfz", "Drohne", "Lebensversicherung", "Krankenversicherung"];
+  const topics = [
+    { Icon: House, label: "Haus / Wohnung" },
+    { Icon: Shield, label: "Vermögenswerte" },
+    { Icon: Car, label: "Kfz" },
+    { Icon: TrendingUp, label: "Drohne" },
+    { Icon: HeartHandshake, label: "Lebensversicherung" },
+    { Icon: Star, label: "Krankenversicherung" },
+  ];
+  const steps = [
+    { number: "01", title: "Thema auswählen", text: "Wählen Sie den Bereich, zu dem Sie sich informieren möchten." },
+    { number: "02", title: "Ansprechpartner finden", text: "Für diesen Markt ist derzeit kein bestätigter Versicherungspartner hinterlegt." },
+    { number: "03", title: "Individuell beraten lassen", text: "Bitte wenden Sie sich an einen selbst gewählten, örtlich zugelassenen Versicherungsberater." },
+  ];
   return <section className="country-insurance-note" aria-labelledby="insurance-status">
     <div className="country-insurance-note__copy">
-      <span className="editorial-kicker">Versicherungsthemen · {countryName}</span>
-      <h2 id="insurance-status">Versicherungsfragen für Handwerksbetriebe</h2>
-      <p>Die folgenden Themen dienen der Orientierung und ersetzen keine individuelle Beratung. Eine Rückmeldung zu einem Kontaktwunsch kann nicht zugesichert werden.</p>
-      <p className="country-insurance-paused" role="status"><strong>Kontaktfunktion derzeit pausiert.</strong> Das Formular ist nicht betriebsbereit; eingegebene Angaben werden nicht übermittelt.</p>
-      <ul className="country-insurance-topics">{topics.map(topic => <li key={topic}>{topic}</li>)}</ul>
-      <Link href={countryPath(country, "/info")} className="editorial-link">Informationen zum Status ↗</Link>
+      <span className="country-insurance-kicker"><Shield size={16} aria-hidden="true" /> Versicherung · {countryName}</span>
+      <h2 id="insurance-status">Versicherungsschutz für Handwerksbetriebe</h2>
+      <p>Informationen zu möglichen Versicherungsthemen. Diese Übersicht ist keine Versicherungsberatung und stellt kein Angebot für den lokalen Markt dar.</p>
+      <div className="country-insurance-steps">{steps.map(step => <div className="country-insurance-step" key={step.number}>
+        <span>{step.number}</span><div><h3>{step.title}</h3><p>{step.text}</p></div>
+      </div>)}</div>
+      <div className="country-insurance-topics">{topics.map(({ Icon, label }) => <span key={label}><Icon size={15} aria-hidden="true" />{label}</span>)}</div>
     </div>
-    <form className="country-insurance-form" onSubmit={event => event.preventDefault()}>
-      <h3>Kontaktformular · pausiert</h3>
-      <p>Die Anfragefunktion ist noch nicht betriebsbereit.</p>
-      <label>Name<input name="name" autoComplete="name" minLength={2} required disabled /></label>
-      <label>Telefon<input name="phone" type="tel" autoComplete="tel" minLength={6} required disabled /></label>
-      <label>E-Mail (optional)<input name="email" type="email" autoComplete="email" disabled /></label>
-      <button type="submit" disabled>Kontaktfunktion nicht verfügbar</button>
-      <small>Keine Angaben werden gespeichert oder versendet. Leistungen und Konditionen sind nicht Bestandteil dieser Informationsseite.</small>
+    <form className="country-insurance-form" aria-label={`Versicherungsinformation ${countryName}`}>
+      <h3>Versicherungspartner</h3>
+      <p>Für {countryName} ist derzeit kein lokaler Versicherungspartner bestätigt. Eine Anfrage ist nicht möglich.</p>
+      <label>Vollständiger Name<input type="text" disabled placeholder="Derzeit nicht verfügbar" /></label>
+      <label>Telefonnummer<input type="tel" disabled placeholder="Derzeit nicht verfügbar" /></label>
+      <label>E-Mail (optional)<input type="email" disabled placeholder="Derzeit nicht verfügbar" /></label>
+      <label>Versicherungsthema<select disabled defaultValue="Haus / Wohnung">{topics.map(topic => <option key={topic.label}>{topic.label}</option>)}</select></label>
+      <label className="country-insurance-consent"><input type="checkbox" disabled /><span>Einwilligung zur Kontaktaufnahme · derzeit nicht verfügbar</span></label>
+      <button type="button" disabled>Keine Anfrage möglich</button>
+      <small>Es werden keine personenbezogenen Daten erhoben oder weitergegeben. Eine lokale Versicherungsleistung oder Deckung wird nicht zugesichert.</small>
+      <Link href={countryPath(country, "/contact")} className="country-insurance-contact">Allgemeine Plattformfragen ↗</Link>
     </form>
+  </section>;
+}
+
+function CountryVisibilityNotice({ countryName }: { countryName: string }) {
+  return <section className="country-home-visibility" aria-labelledby="country-home-visibility-title">
+    <span className="country-insurance-kicker">Öffentlichkeit &amp; Freigabe · {countryName}</span>
+    <h2 id="country-home-visibility-title">Nur freigegebene Inhalte werden öffentlich.</h2>
+    <p>Neue Profile, Inserate und Registrierungen sind derzeit pausiert. Dieser Länderbereich zeigt ausschließlich Inhalte, die für den jeweiligen Markt geprüft und freigegeben wurden.</p>
+    <div><span>01 / Keine Demo-Profile</span><span>02 / Freigabe vor Veröffentlichung</span><span>03 / Länderfeed getrennt geführt</span></div>
+  </section>;
+}
+
+function CountryReferralNotice({ countryName }: { countryName: string }) {
+  return <section className="country-home-referral" aria-labelledby="country-home-referral-title">
+    <div><span className="editorial-kicker">Fachbetriebe empfehlen</span><h2 id="country-home-referral-title">Kennen Sie einen guten Fachbetrieb?</h2><p>Empfehlungen und neue Registrierungen werden in {countryName} derzeit nicht entgegengenommen. Der Bereich bleibt bis zur Freigabe geschlossen.</p></div>
+    <form aria-label={`Empfehlungsformular für ${countryName}`} onSubmit={event => event.preventDefault()}>
+      <label>Kontakt-E-Mail<input type="email" disabled placeholder="Derzeit nicht verfügbar" /></label>
+      <label className="country-home-referral__consent"><input type="checkbox" disabled />Einwilligung zur einmaligen Kontaktaufnahme</label>
+      <button type="button" disabled>Empfehlungen pausiert</button>
+      <small>Es werden keine Kontaktdaten erhoben oder weitergeleitet.</small>
+    </form>
+  </section>;
+}
+
+function CountryHomeTips({ country, countryName }: { country: PublicCountry; countryName: string }) {
+  return <section className="country-home-tips" aria-labelledby="country-home-tips-title">
+    <div><span className="editorial-kicker">Orientierung · {countryName}</span><h2 id="country-home-tips-title">Tipps &amp; Tricks für gute Planung.</h2><p>Wissenswertes rund um Handwerk, Aufträge und die Vorbereitung Ihres Vorhabens. Neue Fachbeiträge werden veröffentlicht, sobald geprüfte Inhalte für diesen Markt vorliegen.</p></div>
+    <Link href={countryPath(country, "/tips")}>Tipps &amp; Tricks ansehen ↗</Link>
   </section>;
 }
 

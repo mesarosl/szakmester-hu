@@ -36,6 +36,7 @@ export interface CountryHomeCopy {
   heading: string;
   pauseTitle: string;
   pauseDescription: string;
+  infoMessages: [string, string, string];
   searchHeading: string;
   introEyebrow: string;
   introTitle: string;
@@ -45,6 +46,8 @@ export interface CountryHomeCopy {
   jobsTitle: string;
   jobsDescription: string;
   jobsEmpty: string;
+  newsTitle: string;
+  newsEmpty: string;
   audienceTitle: string;
   profilesTitle: string;
   profilesEmpty: string;
@@ -67,10 +70,14 @@ export interface CountryHomeProps {
   infoCards: CountryContentCard[];
   statistics: Array<{ label: string; value: number | string }>;
   regionSlot: ReactNode;
+  guideLinks?: Array<{ label: string; href: string }>;
   /** Existing country-specific gallery, pricing, insurance and other content. */
   extraSections?: ReactNode;
+  reassuranceCards?: Array<{ title: string; description: string }>;
   topBanner?: ReactNode;
   middleBanner?: ReactNode;
+  showInfoStrip?: boolean;
+  workflowLabels?: { previous: string; next: string; illustration: string };
   /** Honest empty-state content for the existing paused promotions placement. */
   promotionContent?: {
     eyebrow: string;

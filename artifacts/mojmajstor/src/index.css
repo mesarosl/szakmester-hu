@@ -259,11 +259,11 @@
 .country-page a { color: inherit; text-decoration: none; }
 .country-header { background: var(--cp-navy); color: #f7f4ed; }
 .country-topbar { min-height: 76px; max-width: 1220px; padding: 12px 28px; margin: 0 auto; display:flex; align-items:center; gap:28px; }
-.country-brand { display:inline-flex; align-items:baseline; white-space:nowrap; color:#fff; font-family:"Barlow Condensed",sans-serif; font-size:30px; font-weight:900; line-height:36px; }
-.country-brand .brand-script,.country-brand .brand-word { font:900 30px/36px "Barlow Condensed",sans-serif; letter-spacing:-1.4px; }
+.country-brand { display:inline-flex; align-items:baseline; white-space:nowrap; color:#fff; font-family:"DM Sans",sans-serif; font-size:24px; font-weight:900; line-height:30px; }
+.country-brand .brand-script,.country-brand .brand-word { font:900 24px/30px "DM Sans",sans-serif; letter-spacing:-1.1px; }
 .country-brand .brand-script { color:var(--cp-orange); margin-right:2px; }
 .country-brand .brand-word { color:#fff; }
-.country-brand .brand-domain { color:#fff; margin-left:2px; font:900 12px/36px "Barlow Condensed",sans-serif; }
+.country-brand .brand-domain { color:#fff; margin-left:2px; font:900 10px/30px "DM Sans",sans-serif; }
 .country-slogan { flex:1; text-align:center; color:#f0c270; font: italic 19px "Fraunces", Georgia, serif; margin:0; }
 .country-actions { display:flex; align-items:center; gap:13px; }
 .country-register { position:relative; z-index:40; }
@@ -274,13 +274,14 @@
 .country-register__menu a { display:block; padding:10px 7px; color:var(--cp-navy); font-size:12px; font-weight:700; }
 .country-register__menu a:hover { color:#a55220; background:#f3efe6; }
 .country-switch { height:36px; display:flex; align-items:center; gap:5px; color:#eee; border:1px solid #ffffff42; border-radius:4px; padding:0 8px; }
+.country-switch-flag { width:21px; height:14px; border:1px solid #ffffff55; object-fit:cover; }
 .country-switch select { border:0; color:inherit; background:transparent; max-width:120px; outline:none; font:600 12px "DM Sans",sans-serif; }
 .country-switch option { color:#18324b; }
 .country-login { color:#fff; font-size:13px; font-weight:700; }
 .script-switch { background:transparent; color:#f1c16c; border:1px solid #ffffff40; border-radius:4px; padding:8px 10px; font-size:12px; font-weight:700; cursor:pointer; }
 .country-menu-toggle { display:none; border:1px solid #ffffff55; background:transparent; color:white; border-radius:5px; padding:8px; }
-.country-nav { display:flex; justify-content:center; flex-wrap:wrap; min-height:42px; background:#1b4770; border-top:1px solid #ffffff1c; }
-.country-nav a { padding:12px 15px 11px; color:#f4f5f4; font-size:12px; font-weight:700; border-bottom:3px solid transparent; transition:background .16s,color .16s; }
+.country-nav { display:flex; justify-content:center; flex-wrap:wrap; min-height:42px; background:#1e3a8a; border-top:1px solid #ffffff1c; }
+.country-nav a { padding:12px 12px 11px; color:#f4f5f4; font-size:12px; font-weight:600; border-bottom:3px solid transparent; transition:background .16s,color .16s; }
 .country-nav a:hover,.country-nav a[aria-current="page"] { color:#ffd08a; background:#ffffff0c; border-bottom-color:var(--cp-orange); }
 .country-page main { flex:1; }
 .country-hero { max-width:1220px; margin:0 auto; padding:66px 28px 58px; display:grid; grid-template-columns:1.05fr .95fr; gap:58px; align-items:center; }

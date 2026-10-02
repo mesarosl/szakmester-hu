@@ -1,4 +1,4 @@
-import { MapPin, Shield, Wrench } from "lucide-react";
+import { ArrowUpRight, Car, HeartHandshake, Home, MapPin, Shield, Star, TrendingUp, Wrench } from "lucide-react";
 import { ExpansionVote, SisterPlatforms } from "@/components/InternationalFooter";
 import "./SiteFooter.css";
 
@@ -7,27 +7,61 @@ type SiteFooterProps = {
   page: (path: string) => string;
 };
 
+export function HomeInsurancePanel() {
+  const topics = [
+    { label: "Huis / Wonen", Icon: Home },
+    { label: "Bezittingen", Icon: Shield },
+    { label: "Voertuig", Icon: Car },
+    { label: "Drone", Icon: TrendingUp },
+    { label: "Levensverzekering", Icon: HeartHandshake },
+    { label: "Gezondheid", Icon: Star },
+  ];
+  return (
+    <section className="editorial-insurance insurance" aria-labelledby="insurance-heading">
+      <div className="editorial-shell insurance-shell">
+        <div className="insurance-badge"><span><Shield size={15} aria-hidden="true" /> Verzekeringsinformatie</span></div>
+        <div className="insurance-intro">
+          <div>
+            <h2 id="insurance-heading">Een beschermde vakmens bouwt met vertrouwen.</h2>
+            <p>WerkBijOns biedt op dit moment geen verzekeringsadvies of bemiddeling aan. Er is nog geen Nederlandse verzekeringspartner beschikbaar.</p>
+            <div className="insurance-steps" aria-label="Beoogde werkwijze, nog niet beschikbaar">
+              {[
+                ["01", "Vul de aanvraag in", "Geef aan welke informatie je zoekt."],
+                ["02", "Doorsturen naar een partner", "Dit kan pas met een bevestigde lokale aanbieder."],
+                ["03", "Persoonlijke toelichting", "Een aanbieder zou de mogelijkheden rechtstreeks toelichten."],
+              ].map(([number, title, detail]) => (
+                <article className="insurance-step" key={number}>
+                  <span>{number}</span><div><h3>{title}</h3><p>{detail}</p></div>
+                </article>
+              ))}
+            </div>
+            <div className="insurance-topics" aria-label="Onderwerpen ter oriëntatie; geen lokaal aanbod">
+              {topics.map(({ label, Icon }) => <span key={label}><Icon size={15} aria-hidden="true" />{label}</span>)}
+            </div>
+            <small className="insurance-topics-note">Oriënterende onderwerpen · geen lokale producten of dekking beschikbaar.</small>
+          </div>
+          <form className="insurance-box" aria-label="Verzekeringsaanvraag niet beschikbaar" onSubmit={(event) => event.preventDefault()}>
+            <div className="insurance-form-heading"><strong>Verzekeringsinformatie aanvragen</strong><span>Niet beschikbaar</span></div>
+            <p>Er is nog geen partner om aanvragen aan door te sturen. De velden hieronder zijn daarom uitgeschakeld.</p>
+            <div className="insurance-form-grid">
+              <label>Volledige naam<input type="text" autoComplete="name" placeholder="Niet beschikbaar" disabled /></label>
+              <label>Telefoonnummer<input type="tel" autoComplete="tel" placeholder="Niet beschikbaar" disabled /></label>
+              <label>E-mailadres (optioneel)<input type="email" autoComplete="email" placeholder="Niet beschikbaar" disabled /></label>
+              <label>Type verzekering<select disabled defaultValue="Huis / Wonen"><option>Huis / Wonen</option>{topics.slice(1).map(({ label }) => <option key={label}>{label}</option>)}</select></label>
+            </div>
+            <label className="insurance-consent"><input type="checkbox" disabled /> Ik stem in met de verwerking van gegevens voor deze aanvraag.</label>
+            <button type="submit" disabled>Informatie aanvragen <ArrowUpRight size={15} aria-hidden="true" /></button>
+            <small>Geen verzekeringsproduct, advies, offerte of dekking beschikbaar via WerkBijOns.</small>
+          </form>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function SiteFooter({ home, page }: SiteFooterProps) {
   return (
     <>
-      <section className="editorial-insurance insurance" aria-labelledby="insurance-heading">
-        <div className="editorial-shell insurance-grid">
-          <div>
-            <span className="insurance-label"><Shield size={17} aria-hidden="true" /> Verzekeringsinformatie</span>
-            <h2 id="insurance-heading">Goed geïnformeerd verder.</h2>
-            <p>Verzekeringen kunnen relevant zijn bij werkzaamheden en opdrachten. WerkBijOns geeft hier op dit moment geen verzekeringsadvies en bemiddelt niet in een verzekering.</p>
-          </div>
-          <div className="insurance-box">
-            <strong>Geen aanbod of garantie</strong>
-            <p>Er is momenteel geen verzekeringspartner, aanvraagformulier of concrete dekking beschikbaar via WerkBijOns. Raadpleeg voor persoonlijk advies een erkende adviseur.</p>
-            <ul className="insurance-list">
-              <li>Geen verzekeringsproducten te kiezen</li>
-              <li>Geen offerteaanvragen via deze pagina</li>
-              <li>Voorwaarden en dekking zijn afhankelijk van aanbieder</li>
-            </ul>
-          </div>
-        </div>
-      </section>
       <SisterPlatforms />
       <ExpansionVote />
       <footer className="site-footer site-footer--full">

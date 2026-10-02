@@ -88,7 +88,11 @@ export function InfoStrip() {
     return () => { cancelled = true; };
   }, [country]);
 
-  const messages = config.messages.filter((message) => message.active);
+  // Preserve the older messages as quoted information, not active launch offers.
+  const messages = config.messages.filter((message) => message.active).map((message) => ({
+    ...message,
+    text: `Registracija i objava su pauzirane. Raniji informativni prikaz: ${message.text}`,
+  }));
 
   useEffect(() => {
     if (messages.length < 2) return;
@@ -113,6 +117,7 @@ export function InfoStrip() {
         </span>
         <p
           className="text-sm font-medium truncate transition-all duration-400"
+          title={messages[currentIndex]?.text}
           style={{ opacity: fade ? 1 : 0, transition: "opacity 0.4s ease" }}
         >
           {messages[currentIndex]?.text}

@@ -1,5 +1,13 @@
 # fachmeister.eu — kötelező javításátvezetés
 
+## Kötelező vizuális paritás — országos AT/DE oldalak
+
+- A tulajdonos kifejezetten a szakmester.hu tényleges, élő felületével való teljes és determinisztikus vizuális/funkcionális paritást kérte, nem újratervezést. A már megadott élő referenciafelvétel: `screenshots/szakmester-live-parity-reference.png`; a főoldal további hajtás alatti szerkezetéhez az audit folytatódik.
+- A tényleges élő magyar főmenü tíz elemét ebben a sorrendben kell helyi német nyelvre átültetni: Főoldal, Kategóriák, Szakmesterek, Munkabörze, Munkát keresők, Tippek és trükkök, Rólunk, Kapcsolat, Mesterek hirdetései, Webshop. Az AT/DE országválasztás különálló legyen, ne kerülhessen be ismételt ország-, státusz- vagy portál-áttekintési menüpontként a főmenübe.
+- A főoldal és minden országos aloldal a magyar élő oldalak szerkezetét és vizuális hierarchiáját követi. Teljes route-archetípusok maradjanak elérhetők; a meglévő aliasok és nem főmenü linkek ne törlődjenek, a másodlagos célok a láblécből továbbra is elérhetők.
+- A magyar forrásban meglévő modulokat, zászló- és partnerplatform-elemeket a helyi oldalakhoz kell igazítani. Ne legyen kitalált AT/DE hirdetés, profil, értékelés, partner, kapcsolat, jogi adat, biztosítási fedezet vagy helyi ár. A biztosítási rész maradjon látható és szerkezetében megfelelő, de csak ellenőrzött helyi partnerrel legyen ajánlatkérő; enélkül a státusz legyen őszinte, személyes adatot ne kérjen.
+- Az országos publikálás/regisztráció szüneteltetése, noindex, nyelvi és országos adatok, jóváhagyott kategóriák, központi országválasztó, backend/admin védelem és szavazófunkció változatlanul megőrzendő. A főoldali auditfelvétel alapján most végzett részjavítás nem bizonyít teljes paritást, éles kiadást vagy Loopia-ellenőrzést.
+
 Kategórialeírások: mindkét országban a meglévő rövid szöveg két sorban is olvasható a kártyán; a részletes leírás az adatlapon marad. A hosszú kategóriacím és bevezető mobilon törjön sorba, levágás nélkül; a javítás nem változtatja a katalógust.
 
 Ha a szakmester.hu-n javítást alkalmazunk, ugyanazt a javítást automatikusan át kell vezetni a fachmeister.eu osztrák és német országos változatának minden megfelelő fő- és aloldalára is, külön kérés nélkül, ugyanabban a munkakörben.

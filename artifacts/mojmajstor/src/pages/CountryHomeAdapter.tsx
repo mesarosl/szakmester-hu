@@ -1,4 +1,4 @@
-import { ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowUpRight, MapPin, ShieldCheck } from "lucide-react";
 import { Link } from "wouter";
 import { CountryHome } from "@workspace/country-platform";
 import type { CountryHomeProps } from "@workspace/country-platform";
@@ -7,10 +7,11 @@ import { formatCountryRegion } from "@/lib/country-regions";
 import { useCountryPublicFeed, type MarketCountry } from "@/hooks/useCountryPublicFeed";
 import type { CountryHomeLocale } from "@/pages/CountryHomeCopy";
 import { homeCopy, homeFeedCopy, makeCountryHomeContent } from "@/pages/CountryHomeCopy";
+import { jobGuideLabels, jobGuideSteps } from "@/pages/CountryJobGuideCopy";
 import "@workspace/country-platform/styles.css";
 import "@/pages/CountryHomeAdapter.css";
 
-type Paths = Record<"categories" | "masters" | "jobs" | "seeking" | "about" | "contact" | "pricing" | "info" | "masterAds" | "shop", string>;
+type Paths = Record<"categories" | "masters" | "jobs" | "seeking" | "about" | "contact" | "pricing" | "info" | "tips" | "masterAds" | "shop", string>;
 
 const featureCopy: Record<CountryHomeLocale, {
   promoEyebrow:string; promoTitle:string; promoDescription:string; promoStatus:string; promoAlt:string; promoAction:string;
@@ -60,6 +61,34 @@ const mapText: Record<CountryHomeLocale, { legend:string; hover:string; selected
   "rs-cyr":{legend:"Регион",hover:"Показивач миша",selected:"Изабрано",chooseRegion:"Изаберите регион",unavailable:(code)=>`Мапа за ${code.toUpperCase()} још није доступна — изаберите регион.`},
 };
 
+const tipsPromoCopy:Record<CountryHomeLocale,{label:string;title:string;description:string;action:string}> = {
+  si:{label:"Nasveti in vodniki",title:"Preden se lotite dela",description:"Praktične informacije za orientacijo pri izbiri storitve in razumevanju posameznih obrti.",action:"Preberite nasvete"},
+  hr:{label:"Savjeti i vodiči",title:"Prije nego što posao počne",description:"Praktične informacije za lakši odabir usluge i bolje razumijevanje pojedinih zanata.",action:"Pročitajte savjete"},
+  ba:{label:"Savjeti i vodiči",title:"Prije nego što posao počne",description:"Praktične informacije za lakši odabir usluge i bolje razumijevanje pojedinih zanata.",action:"Pročitajte savjete"},
+  me:{label:"Savjeti i vodiči",title:"Prije nego što posao počne",description:"Praktične informacije za lakši odabir usluge i bolje razumijevanje pojedinih zanata.",action:"Pročitajte savjete"},
+  mk:{label:"Совети и водичи",title:"Пред да започне работата",description:"Практични информации за полесен избор на услуга и разбирање на различните занаети.",action:"Прочитајте ги советите"},
+  "rs-lat":{label:"Saveti i vodiči",title:"Pre nego što posao počne",description:"Praktične informacije za lakši izbor usluge i bolje razumevanje pojedinih zanata.",action:"Pročitajte savete"},
+  "rs-cyr":{label:"Савети и водичи",title:"Пре него што посао почне",description:"Практичне информације за лакши избор услуге и боље разумевање појединих заната.",action:"Прочитајте савете"},
+};
+const reassuranceCopy:Record<CountryHomeLocale,[{title:string;description:string},{title:string;description:string},{title:string;description:string}]> = {
+  si:[{title:"Kategorije so na voljo za ogled",description:"Brskajte po storitvah in lokalnih skupinah."},{title:"Nove objave so začasno ustavljene",description:"Obstoječa oddaja oglasov in registracije ostajajo zaprte."},{title:"Lokalni partnerji niso potrjeni",description:"Platforma trenutno ne predstavlja zavarovalnih ali drugih lokalnih partnerjev."}],
+  hr:[{title:"Kategorije možete pregledavati",description:"Istražite usluge i lokalne skupine."},{title:"Nove objave su privremeno pauzirane",description:"Predaja oglasa i registracije trenutačno nisu otvorene."},{title:"Lokalni partneri nisu potvrđeni",description:"Platforma trenutačno ne predstavlja lokalne osiguravatelje ni druge partnere."}],
+  ba:[{title:"Kategorije možete pregledati",description:"Istražite usluge i lokalne grupe."},{title:"Nove objave su privremeno pauzirane",description:"Predaja oglasa i registracije trenutno nisu otvorene."},{title:"Lokalni partneri nisu potvrđeni",description:"Platforma trenutno ne predstavlja lokalne osiguravatelje ni druge partnere."}],
+  me:[{title:"Kategorije možete pregledati",description:"Istražite usluge i lokalne grupe."},{title:"Nove objave su privremeno pauzirane",description:"Predaja oglasa i registracije trenutno nijesu otvorene."},{title:"Lokalni partneri nijesu potvrđeni",description:"Platforma trenutno ne predstavlja lokalne osiguravače ni druge partnere."}],
+  mk:[{title:"Категориите се достапни за преглед",description:"Разгледајте ги услугите и локалните групи."},{title:"Новите објави се привремено паузирани",description:"Објавувањето огласи и регистрациите моментално не се отворени."},{title:"Локалните партнери не се потврдени",description:"Платформата моментално не претставува локални осигурители или други партнери."}],
+  "rs-lat":[{title:"Kategorije možete pregledati",description:"Istražite usluge i lokalne grupe."},{title:"Nove objave su privremeno pauzirane",description:"Predaja oglasa i registracije trenutno nisu otvorene."},{title:"Lokalni partneri nisu potvrđeni",description:"Platforma trenutno ne predstavlja lokalne osiguravače ni druge partnere."}],
+  "rs-cyr":[{title:"Категорије можете прегледати",description:"Истражите услуге и локалне групе."},{title:"Нове објаве су привремено паузиране",description:"Предаја огласа и регистрације тренутно нису отворене."},{title:"Локални партнери нису потврђени",description:"Платформа тренутно не представља локалне осигураваче ни друге партнере."}],
+};
+const placement3Copy:Record<CountryHomeLocale,{title:string;description:string}> = {
+  si:{title:"Informativni prostor",description:"Aktivna lokalna vsebina za ta prostor ni potrjena."},
+  hr:{title:"Informativni prostor",description:"Aktivan lokalni sadržaj za ovaj prostor nije potvrđen."},
+  ba:{title:"Informativni prostor",description:"Aktivan lokalni sadržaj za ovaj prostor nije potvrđen."},
+  me:{title:"Informativni prostor",description:"Aktivan lokalni sadržaj za ovaj prostor nije potvrđen."},
+  mk:{title:"Информативен простор",description:"Нема потврдена активна локална содржина за овој простор."},
+  "rs-lat":{title:"Informativni prostor",description:"Aktivan lokalni sadržaj za ovaj prostor nije potvrđen."},
+  "rs-cyr":{title:"Информативни простор",description:"Активан локални садржај за овај простор није потврђен."},
+};
+
 export function CountryRegionSlot({ code, locale, href, selectedRegion, onRegionSelect }: { code:string; locale:CountryHomeLocale; href:string; selectedRegion:string|null; onRegionSelect:(region:string)=>void }) {
   const status = localStatus[locale];
   const labels = mapText[locale];
@@ -77,10 +106,11 @@ export function CountryRegionSlot({ code, locale, href, selectedRegion, onRegion
 }
 
 export function CountryHomeAdapter({
-  code, locale, countryName, paths, groups, banner, selectedRegion, onRegionSelect,
+  code, locale, countryName, paths, groups, categoryCount, selectedRegion, onRegionSelect,
 }: {
   code:MarketCountry; locale:CountryHomeLocale; countryName:string; paths:Paths;
-  groups:string[]; banner?:CountryHomeProps["topBanner"];
+  groups:string[];
+  categoryCount: number;
   selectedRegion:string|null; onRegionSelect:(region:string)=>void;
 }) {
   const masterFeed = useCountryPublicFeed(code, "masters", undefined, true);
@@ -111,30 +141,81 @@ export function CountryHomeAdapter({
   };
   const masterStat = masterState === "loading" ? "…" : masterState === "error" ? "—" : masterTotal;
   const jobsStat = jobsState === "loading" ? "…" : jobsState === "error" ? "—" : jobsTotal;
-   const extraSections = <section className="country-home-extra" aria-label={features.priceEyebrow}>
-    <article className="country-home-feature">
-      <span className="country-home-feature__eyebrow">{features.priceEyebrow}</span>
-      <h2>{features.priceTitle}</h2>
-      <p>{features.priceDescription}</p>
-      <span className="country-home-feature__status">{features.priceStatus}</span>
-      <Link href={paths.pricing} className="country-home-feature__link">{features.priceAction}<ArrowUpRight size={16}/></Link>
-    </article>
+   const insuranceTopics:Record<CountryHomeLocale,string[]> = {
+     si:["Dom in stanovanje","Premoženje","Vozila","Droni","Življenjsko zavarovanje","Zdravje"],
+     hr:["Kuća i stan","Imovina","Vozila","Dronovi","Životno osiguranje","Zdravlje"],
+     ba:["Kuća i stan","Imovina","Vozila","Dronovi","Životno osiguranje","Zdravlje"],
+     me:["Kuća i dom","Imovina","Vozila","Dronovi","Životno osiguranje","Zdravlje"],
+     mk:["Дом и стан","Имот","Возила","Дронови","Животно осигурување","Здравје"],
+     "rs-lat":["Kuća i stan","Imovina","Vozila","Dronovi","Životno osiguranje","Zdravlje"],
+     "rs-cyr":["Кућа и стан","Имовина","Возила","Дронови","Животно осигурање","Здравље"],
+   };
+   const insuranceSteps:Record<CountryHomeLocale,[string,string,string][]> = {
+     si:[["01","Preverite lokalno ponudbo","Trenutno ni potrjenega lokalnega zavarovalnega partnerja."],["02","Brez oddaje povpraševanja","Na tej strani ne zbiramo osebnih ali kontaktnih podatkov."],["03","Informacije bodo posodobljene","Morebitna lokalna ponudba bo objavljena po preverjanju."],],
+     hr:[["01","Provjerite lokalnu ponudu","Trenutačno nije potvrđen lokalni partner za osiguranje."],["02","Bez slanja upita","Ova stranica ne prikuplja osobne ni kontaktne podatke."],["03","Informacije će biti ažurirane","Lokalna ponuda bit će objavljena nakon provjere."],],
+     ba:[["01","Provjerite lokalnu ponudu","Trenutno nije potvrđen lokalni partner za osiguranje."],["02","Bez slanja upita","Ova stranica ne prikuplja lične ni kontaktne podatke."],["03","Informacije će biti ažurirane","Lokalna ponuda bit će objavljena nakon provjere."],],
+     me:[["01","Provjerite lokalnu ponudu","Trenutno nije potvrđen lokalni partner za osiguranje."],["02","Bez slanja upita","Ova stranica ne prikuplja lične ni kontaktne podatke."],["03","Informacije će biti ažurirane","Lokalna ponuda biće objavljena nakon provjere."],],
+     mk:[["01","Проверете ја локалната понуда","Моментално нема потврден локален партнер за осигурување."],["02","Без испраќање барање","Оваа страница не собира лични или контакт-податоци."],["03","Информациите ќе се ажурираат","Локалната понуда ќе биде објавена по проверка."],],
+     "rs-lat":[["01","Proverite lokalnu ponudu","Trenutno nije potvrđen lokalni partner za osiguranje."],["02","Bez slanja upita","Ova stranica ne prikuplja lične ni kontakt podatke."],["03","Informacije će biti ažurirane","Lokalna ponuda biće objavljena nakon provere."],],
+     "rs-cyr":[["01","Проверите локалну понуду","Тренутно није потврђен локални партнер за осигурање."],["02","Без слања упита","Ова страница не прикупља личне ни контакт податке."],["03","Информације ће бити ажуриране","Локална понуда биће објављена након провере."],],
+   };
+   const insuranceHeadings:Record<CountryHomeLocale,{badge:string;form:string;formSub:string;action:string}> = {
+     si:{badge:"Zavarovalni partner",form:"Lokalna ponudba še ni na voljo",formSub:"V tej državi ni potrjenega zavarovalnega partnerja.",action:"Informacije o platformi"},
+     hr:{badge:"Partner za osiguranje",form:"Lokalna ponuda još nije dostupna",formSub:"U ovoj državi nije potvrđen partner za osiguranje.",action:"Informacije o platformi"},
+     ba:{badge:"Partner za osiguranje",form:"Lokalna ponuda još nije dostupna",formSub:"U ovoj državi nije potvrđen partner za osiguranje.",action:"Informacije o platformi"},
+     me:{badge:"Partner za osiguranje",form:"Lokalna ponuda još nije dostupna",formSub:"U ovoj državi nije potvrđen partner za osiguranje.",action:"Informacije o platformi"},
+     mk:{badge:"Партнер за осигурување",form:"Локалната понуда сè уште не е достапна",formSub:"Во оваа земја нема потврден партнер за осигурување.",action:"Информации за платформата"},
+     "rs-lat":{badge:"Partner za osiguranje",form:"Lokalna ponuda još nije dostupna",formSub:"U ovoj državi nije potvrđen partner za osiguranje.",action:"Informacije o platformi"},
+     "rs-cyr":{badge:"Партнер за осигурање",form:"Локална понуда још није доступна",formSub:"У овој држави није потврђен партнер за осигурање.",action:"Информације о платформи"},
+   };
+   const insurance = insuranceHeadings[locale];
+    const insuranceSection = <section className="country-home-insurance" aria-labelledby="country-insurance-heading">
+     <div className="country-home-insurance__inner">
+       <div className="country-home-insurance__badge"><ShieldCheck aria-hidden="true"/>{insurance.badge}</div>
+       <div className="country-home-insurance__grid">
+         <div className="country-home-insurance__copy">
+           <h2 id="country-insurance-heading">{features.insuranceTitle}</h2>
+           <p>{features.insuranceDescription}</p>
+           <div className="country-home-insurance__steps">
+             {insuranceSteps[locale].map(([number,title,description])=><article key={number}><span>{number}</span><div><h3>{title}</h3><p>{description}</p></div></article>)}
+           </div>
+           <div className="country-home-insurance__topics">{insuranceTopics[locale].map(topic=><span key={topic}>{topic}</span>)}</div>
+         </div>
+          <aside className="country-home-insurance__status" aria-label={insurance.form}>
+           <span className="country-home-insurance__status-pill">{features.insuranceStatus}</span>
+            <h3>{insurance.form}</h3><p>{insurance.formSub}</p>
+            <fieldset disabled aria-describedby="country-insurance-disabled">
+              <label>{locale==="mk"?"Име и презиме":locale==="rs-cyr"?"Име и презиме":"Ime i prezime"}<input type="text" placeholder="—"/></label>
+              <label>{locale==="mk"?"Телефон":locale==="rs-cyr"?"Телефон":"Telefon"}<input type="tel" placeholder="—"/></label>
+              <label>{locale==="mk"?"Е-пошта":locale==="rs-cyr"?"Е-пошта":"E-pošta"}<input type="email" placeholder="—"/></label>
+              <label>{locale==="mk"?"Вид осигурување":locale==="rs-cyr"?"Врста осигурања":"Vrsta osiguranja"}<select defaultValue=""><option value="">{locale==="mk"?"Не е достапно":locale==="rs-cyr"?"Није доступно":"Nije dostupno"}</option></select></label>
+              <label className="country-home-insurance__consent"><input type="checkbox" disabled/><span>{locale==="mk"?"Барањата не се собираат во оваа земја.":locale==="rs-cyr"?"У овојој земљи се не прикупљају захтеви.":"Upiti se ne prikupljaju u ovoj državi."}</span></label>
+              <button type="button" disabled>{locale==="mk"?"Не е достапно":locale==="rs-cyr"?"Није доступно":"Nije dostupno"}<ArrowUpRight size={16}/></button>
+            </fieldset>
+            <p id="country-insurance-disabled" className="country-home-insurance__disabled-note">{insurance.formSub}</p>
+            <Link href={paths.info}>{insurance.action}<ArrowUpRight size={16}/></Link>
+         </aside>
+       </div>
+     </div>
    </section>;
-   const insuranceSection = <section className="country-home-extra country-home-extra--insurance" aria-label={features.insuranceEyebrow}>
-    <article className="country-home-feature">
-      <span className="country-home-feature__eyebrow">{features.insuranceEyebrow}</span>
-      <h2>{features.insuranceTitle}</h2>
-      <p>{features.insuranceDescription}</p>
-      <span className="country-home-feature__status">{features.insuranceStatus}</span>
-      <Link href={paths.info} className="country-home-feature__link">{features.insuranceAction}<ArrowUpRight size={16}/></Link>
-    </article>
-  </section>;
+    const referralSection = <section className="country-home-referral" aria-labelledby="country-referral-heading">
+      <div><span className="country-home-kicker">{copy.infoTitle}</span><h2 id="country-referral-heading">{copy.pauseTitle}</h2><p>{copy.pauseDescription}</p></div>
+      <fieldset disabled aria-describedby="country-referral-disabled">
+        <label>{locale==="mk"?"Име и презиме":locale==="rs-cyr"?"Име и презиме":"Ime i prezime"}<input type="text" placeholder="—"/></label>
+        <label>{locale==="mk"?"Е-пошта":locale==="rs-cyr"?"Е-пошта":"E-pošta"}<input type="email" placeholder="—"/></label>
+        <label className="country-home-referral__wide">{locale==="mk"?"Порака":locale==="rs-cyr"?"Порука":"Poruka"}<textarea rows={3} placeholder="—"/></label>
+        <p id="country-referral-disabled" className="country-home-referral__disabled">{copy.pauseTitle}</p>
+        <button type="button" disabled>{locale==="mk"?"Не е достапно":locale==="rs-cyr"?"Није доступно":"Nije dostupno"}<ArrowUpRight size={16}/></button>
+      </fieldset>
+    </section>;
+    const placement3 = <aside className="country-home-placement" aria-label={placement3Copy[locale].title}><span>{placement3Copy[locale].title}</span><p>{placement3Copy[locale].description}</p></aside>;
   const props: CountryHomeProps = {
     brand:"MojMajstor.eu",
     countryName,
-    copy,
+    copy: { ...copy, workflowTitle: jobGuideLabels[locale].title, workflowSteps: jobGuideSteps[locale] },
+    workflowLabels: { ...jobGuideLabels[locale], illustration: features.promoAlt },
     directions:content.directions,
-    introImage:"country-hero-masters.jpg",
+      introImage:"country-hero-masters.jpg",
     profileImage:"prof-villanyszerelo.png",
     jobsHref:paths.jobs,
      jobsAction:locale==="si" ? "Oglejte si oglase" : locale==="mk" ? "Погледнете ги огласите" : locale==="rs-cyr" ? "Погледајте огласе" : "Pogledajte oglase",
@@ -142,25 +223,37 @@ export function CountryHomeAdapter({
     categoryCards:content.categories,
     infoCards:content.info,
      statistics:[
-       {label:locale==="si"?"Kategorije storitev":locale==="mk"?"Категории на услуги":locale==="rs-cyr"?"Категорије услуга":"Kategorije usluga",value:142},
+        {label:copy.categoriesTitle,value:categoryCount},
        {label:locale==="si"?"Skupine kategorij":locale==="mk"?"Групи на категории":locale==="rs-cyr"?"Групе категорија":"Grupe kategorija",value:groups.length},
         {label:locale==="si"?"Javni profili mojstrov":locale==="mk"?"Јавни профили на мајстори":locale==="rs-cyr"?"Јавни профили мајстора":"Javni profili majstora",value:masterStat},
         {label:locale==="si"?"Javni oglasi za delo":locale==="mk"?"Јавни огласи за работа":locale==="rs-cyr"?"Јавни огласи за посао":"Javni oglasi za posao",value:jobsStat},
      ],
-    regionSlot:<CountryRegionSlot code={code} locale={locale} href={paths.masters} selectedRegion={selectedRegion} onRegionSelect={onRegionSelect}/>,
+     regionSlot:<CountryRegionSlot code={code} locale={locale} href={paths.masters} selectedRegion={selectedRegion} onRegionSelect={onRegionSelect}/>,
+      guideLinks:[
+        {label:locale==="si"?"Brskajte po poklicih":locale==="mk"?"Прегледајте ги категориите":locale==="rs-cyr"?"Прегледајте категорије":"Pregledajte kategorije",href:paths.categories},
+        {label:locale==="si"?"Nasveti in vodniki":locale==="mk"?"Совети и водичи":locale==="rs-cyr"?"Савети и водичи":"Savjeti i vodiči",href:paths.tips},
+        {label:locale==="si"?"Kontakt":locale==="mk"?"Контакт":locale==="rs-cyr"?"Контакт":"Kontakt",href:paths.contact},
+      ],
      publicFeeds,
-    extraSections,
-    topBanner:banner,
-    promotionContent:{
-      eyebrow:features.promoEyebrow,
-      title:features.promoTitle,
-      description:features.promoDescription,
-      status:features.promoStatus,
-      image:"country-hero-masters.jpg",
-      imageAlt:features.promoAlt,
-      href:paths.masterAds,
-      action:features.promoAction,
-    },
+     reassuranceCards:reassuranceCopy[locale],
+    topBanner:<section className="country-tips-promo country-category-promo" aria-labelledby="country-category-promo-title">
+      <img src={`${import.meta.env.BASE_URL}images/country-hero-masters.jpg`} alt={features.promoAlt} loading="lazy"/>
+      <div><span>{copy.categoriesTitle}</span><h2 id="country-category-promo-title">{copy.categoriesDescription}</h2><p>{countryName}</p>
+        <div className="country-category-promo__groups">{content.categories.map(card => <Link key={card.title} href={card.href}><strong>{card.title}</strong><span>{card.action}<ArrowUpRight size={16}/></span></Link>)}</div>
+      </div>
+    </section>,
+    extraSections:<>
+      <section className="country-home-visibility" aria-labelledby="country-visibility-heading">
+        <span className="country-home-kicker">{copy.audienceTitle}</span><h2 id="country-visibility-heading">{copy.profilesTitle}</h2><p>{copy.profilesEmpty}</p>
+        <div>{content.audiences.map((card, index) => <article key={card.title}><span>{String(index + 1).padStart(2, "0")}</span><h3>{card.title}</h3><p>{card.description}</p><Link href={card.href}>{card.action}<ArrowUpRight size={16}/></Link></article>)}</div>
+        <p>{copy.pauseDescription}</p>
+      </section>
+      {referralSection}{placement3}{insuranceSection}
+    </>,
+      middleBanner:<section className="country-tips-promo" aria-labelledby="country-tips-promo-title">
+        <div><span>{tipsPromoCopy[locale].label}</span><h2 id="country-tips-promo-title">{tipsPromoCopy[locale].title}</h2><p>{tipsPromoCopy[locale].description}</p></div>
+        <Link href={paths.tips}>{tipsPromoCopy[locale].action}<ArrowUpRight size={17}/></Link>
+      </section>,
   };
-    return <div className="country-home-adapter" lang={locale==="si"?"sl":locale==="hr"?"hr":locale==="ba"?"bs":locale==="mk"?"mk":locale==="rs-cyr"?"sr-Cyrl":"sr-Latn"}><CountryHome {...props}/>{insuranceSection}</div>;
+      return <div className="country-home-adapter" lang={locale==="si"?"sl":locale==="hr"?"hr":locale==="ba"?"bs":locale==="mk"?"mk":locale==="rs-cyr"?"sr-Cyrl":"sr-Latn"}><CountryHome {...props}/></div>;
 }

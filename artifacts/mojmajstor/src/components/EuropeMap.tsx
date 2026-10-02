@@ -1,6 +1,17 @@
 import { useState } from "react";
 import { PLATFORM_COUNTRIES, PlatformCountry } from "@/lib/europe-countries";
 
+// These routes are country-market pages in this artifact, independent of
+// whether account registration or public submissions are currently enabled.
+export const LOCAL_MARKET_PATHS: Readonly<Record<string, string>> = {
+  si: "/slovenija",
+  hr: "/hrvatska",
+  rs: "/srbija",
+  ba: "/bosna",
+  me: "/crna-gora",
+  mk: "/makedonija",
+};
+
 // Static pre-projected SVG paths — Mercator center=[15,52] scale=560 viewBox=700×520
 // Generated from world-atlas@2 countries-110m.json — zero CDN/runtime dependency
 const COUNTRIES: { code:string; isPlatform:boolean; d:string }[] = [
@@ -254,10 +265,12 @@ export function EuropeMap({ onCountryClick }: Props) {
               <div className="text-[11px] text-blue-300">{tooltip.country.nameHr}</div>
               <div className="mt-1 text-[11px] font-mono text-orange-300">{tooltip.country.platform}</div>
               <div className="mt-1.5">
-                {tooltip.country.isActive ? (
-                  <span className="rounded-full bg-green-500/20 px-2 py-0.5 text-[10px] font-bold text-green-400">● Aktivna</span>
+                {LOCAL_MARKET_PATHS[tooltip.country.code] ? (
+                  <span className="rounded-full bg-green-500/20 px-2 py-0.5 text-[10px] font-bold text-green-400">Lokalna stranica dostupna</span>
+                ) : tooltip.country.isActive ? (
+                  <span className="rounded-full bg-green-500/20 px-2 py-0.5 text-[10px] font-bold text-green-400">Platforma dostupna</span>
                 ) : tooltip.country.comingSoon ? (
-                  <span className="rounded-full bg-orange-500/20 px-2 py-0.5 text-[10px] font-bold text-orange-400">◌ Uskoro</span>
+                  <span className="rounded-full bg-orange-500/20 px-2 py-0.5 text-[10px] font-bold text-orange-400">Uskoro</span>
                 ) : null}
               </div>
             </>

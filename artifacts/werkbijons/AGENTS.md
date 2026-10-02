@@ -18,3 +18,24 @@ Ez az összes országos testvéroldalra vonatkozó közös szabály: szakmester.
 A javítás csak az összes érintett platform Loopia-éles átvezetése és ellenőrzése után tekinthető késznek. Akadály esetén külön jelezd, mely országon maradt el és miért.
 
 A helyi nyelv, márka, országadatok, jóváhagyott tartalom és jogosultságok maradjanak elkülönítve. A meglévő kategóriajóváhagyási, tartalommegőrzési és élesadat-védelmi szabályokat a központi `replit.md` tartalmazza; az automatikus hibajavítás nem írja felül ezeket.
+
+## Kötelező élő HU-paritás a WerkBijOns felületén
+
+- A tulajdonos teljes, determinisztikus vizuális és szerkezeti egyezést kér a ténylegesen élő szakmester.hu megfelelő oldal-archetípusaival, nem önálló újratervezést. A legfrissebb, tulajdonos által megadott referencia: `screenshots/szakmester-live-parity-reference.png`; az élő oldal megelőzi a korábbi, forrásból feltételezett menüszámot és sorrendet.
+- A főmenü pontosan tíz elemének sorrendje: Főoldal, Kategóriák, Szakmesterek, Munkabörze, Munkát keresők, Tippek és trükkök, Rólunk, Kapcsolat, Mesterek hirdetései, Webshop. Ezek helyi holland megfelelői maradnak a főmenüben; állapot-, fiók-, ország- és egyéb link nem kerülhet oda duplikált menüpontként. A régi útvonalak és aliasok megmaradnak, nem főmenüs linkjeik a láblécben érhetők el.
+- A főoldal forrás szerinti sorrendje: hero slider → szüneteltetési tájékoztató → kereső/masthead → holland térkép és kategóriák → felső banner és hírek/ajánlatok → bemutatkozás → működés bemutatása → középső bannerhely → munkabörze → további szerkesztőségi blokkok, hirdetések, munkakeresők, árjegyzék és kategóriák → információs sáv → biztosítási szakasz közvetlenül az oldal lábléce előtt. A bannerhely maradhat üres, de nem jelenhet meg kitalált hirdetés.
+- Minden aktív aloldal-archetípusnak — kategóriaindex/szülő/gyermek, kereső, munkabörze, munkakeresők, tippek/cikkek, hirdetések/webshop/árak, kapcsolat/rólunk/jogi és mindhárom szerepkör — az élő magyar megfelelő teljes szerkezete legyen holland nyelven; a meglévő kategóriaadatok, route-ok, aliasok, SEO/noindex és működő vezérlők megőrzendők.
+- Az oldal Hollandia adatait és a már jóváhagyott helyi holland leírásokat használja. Nem jelenhet meg kitalált hirdetés, értékelés, kapcsolat, jogi állítás vagy biztosítási partner/fedezet; a regisztráció és a publikálás továbbra is szünetel. A biztosítási szakasz vizuális szerkezete maradjon meg, a helyi partner hiányát és a kikapcsolt jelentkezést egyértelműen közölje.
+- A testvéroldalak zászlói tényleges SVG eszközök legyenek, ne emoji vagy szöveges helyettesítő. Az ismert testvérországok és szavazási szolgáltatás maradjanak meg; a bővítési szavazat meglévő központi végpontja továbbra is a `https://www.szakmester.hu/php/country-vote.php`.
+- Csak ezt az artefaktumot szabad módosítani. Ne módosíts backend-et, shared libet, adminisztrációt, más artefaktumot, függőséget vagy közzétételi beállítást. Forráskód-paritás vagy helyi ellenőrzés nem jelenti az élő holland kiadást; ne állítsd, hogy a Loopia éles ellenőrzés megtörtént, amíg külön nem igazolt.
+
+Módosítás előtti biztonságos forrás-alapállapot (SHA-256):
+
+- `src/App.tsx` — `755f201fd886a1ce63d4eed60573e273c1574b43e9bf9b37e7229ad4e95edf55`
+- `src/pages/CategoryJourneys.tsx` — `c9ed758b5716cec7b21ebb9a902fc766848dc244351d5bce50d7896375b99289`
+- `src/pages/CategoryJourneys.css` — `69794c3628a3d45a7ab48d3b9e40bdac95375d7a5c84c1ddab8a0891234f2f61`
+- `src/index.css` — `58f63b711fb61e2f2d8cd257f0b9ec11d2f6bec21774d8ca2a67b86805e780e3`
+- `src/components/SiteFooter.tsx` — `9f261bcacb897fe6bcc556fc8ae89c14fe10c403859d28cdcd0ec9e2c12d1886`
+- `src/components/SiteFooter.css` — `b76941b9e95f407d500451a1a36624108a2df6e599fbd0cab4878e7bc0bf0f1d`
+- `src/pages/PausedPages.tsx` — `9aee262f13be51fab09139246a3f9b9d8d9b3d13e5c961e8cb312e5f13a9bb87`
+- `src/pages/PausedPages.css` — `8a2eacc0f6eb7864d486968bcd076e92b8a4104b681618f7161a90182c28ffb1`

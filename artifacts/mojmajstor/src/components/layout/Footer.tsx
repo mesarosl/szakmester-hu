@@ -29,8 +29,7 @@ function WavingFlag({
 
   useEffect(() => {
     const img = new Image();
-    img.crossOrigin = "anonymous";
-    img.src = `https://flagcdn.com/w320/${code}.png`;
+    img.src = `${import.meta.env.BASE_URL}flags/${code}.svg`;
 
     let startTime = 0;
     let inViewport = false;
@@ -134,12 +133,12 @@ function WavingFlag({
 
 /* ─── Balkan cycling data ─────────────────────────────────────────────── */
 const BALKAN = [
-  { code: "si", emoji: "🇸🇮", lang: "Slovenščina",  welcome: "Dobrodošli",    country: "Slovenija"            },
-  { code: "hr", emoji: "🇭🇷", lang: "Hrvatski",     welcome: "Dobrodošli",    country: "Hrvatska"             },
-  { code: "rs", emoji: "🇷🇸", lang: "Српски",       welcome: "Добродошли",    country: "Srbija"               },
-  { code: "ba", emoji: "🇧🇦", lang: "Bosanski",     welcome: "Dobrodošli",    country: "Bosna i Hercegovina"  },
-  { code: "mk", emoji: "🇲🇰", lang: "Македонски",   welcome: "Добредојдовте", country: "Makedonija"           },
-  { code: "me", emoji: "🇲🇪", lang: "Crnogorski",   welcome: "Dobrodošli",    country: "Crna Gora"            },
+  { code: "si", lang: "Slovenščina",  welcome: "Dobrodošli",    country: "Slovenija"            },
+  { code: "hr", lang: "Hrvatski",     welcome: "Dobrodošli",    country: "Hrvatska"             },
+  { code: "rs", lang: "Српски",       welcome: "Добродошли",    country: "Srbija"               },
+  { code: "ba", lang: "Bosanski",     welcome: "Dobrodošli",    country: "Bosna i Hercegovina"  },
+  { code: "mk", lang: "Македонски",   welcome: "Добредојдовте", country: "Makedonija"           },
+  { code: "me", lang: "Crnogorski",   welcome: "Dobrodošli",    country: "Crna Gora"            },
 ];
 
 /* ─── NL panel — werkbijons.eu ──────────────────── */
@@ -154,7 +153,7 @@ function NLPanel() {
       <WavingFlag code="nl" width={180} height={110} speed={2.1} amplitude={10} />
       <div className="text-center space-y-1">
         <p className="text-white/80 text-base font-semibold tracking-wide group-hover:text-white transition-colors">
-          🤝 Welkom, Nederland
+          Welkom, Nederland
         </p>
       </div>
       <span className="text-lg font-black tracking-wide text-orange-400 group-hover:text-orange-300 transition-colors">
@@ -183,10 +182,10 @@ function DACHPanel() {
       {/* welcome */}
       <div className="text-center space-y-1.5">
         <p className="text-white/80 text-base font-semibold tracking-wide group-hover:text-white transition-colors">
-          🤝 Willkommen, Deutschland
+          Willkommen, Deutschland
         </p>
         <p className="text-white/80 text-base font-semibold tracking-wide group-hover:text-white transition-colors">
-          🤝 Willkommen, Österreich
+          Willkommen, Österreich
         </p>
       </div>
 
@@ -199,11 +198,11 @@ function DACHPanel() {
   );
 }
 
-/* ─── mojmajstor.eu panel ──────────────────────────────────────────────── */
+/* ─── Hungarian sibling platform ───────────────────────────────────────── */
 function HUPanel() {
   return (
     <a
-      href="https://www.mojmajstor.eu"
+      href="https://www.szakmester.hu/"
       target="_blank"
       rel="noopener noreferrer"
       className="group flex flex-col items-center gap-5 flex-1 min-w-[220px] max-w-xs px-7 py-8 rounded-2xl border border-white/10 hover:border-orange-400/40 hover:bg-white/5 transition-all duration-300 cursor-pointer no-underline"
@@ -211,13 +210,13 @@ function HUPanel() {
       <WavingFlag code="hu" width={180} height={110} speed={2.3} amplitude={10} />
       <div className="text-center space-y-1">
         <p className="text-white/80 text-base font-semibold tracking-wide group-hover:text-white transition-colors">
-          🤝 Dobrodošli!
+          Dobrodošli!
         </p>
       </div>
       <span className="text-lg font-black tracking-wide text-orange-400 group-hover:text-orange-300 transition-colors">
-        www.mojmajstor.eu
+          www.szakmester.hu
       </span>
-      <span className="text-xs text-white/30">Aktivna platforma 🟢</span>
+      <span className="text-xs text-white/30">Aktivna platforma</span>
     </a>
   );
 }
@@ -269,7 +268,7 @@ function BalkanPanel() {
   return (
     <a
       ref={panelRef}
-      href="https://www.mojmajstor.eu"
+      href={`${import.meta.env.BASE_URL}slovenija`}
       target="_blank"
       rel="noopener noreferrer"
       className="group flex flex-col items-center gap-5 flex-1 min-w-[280px] max-w-sm px-8 py-8 rounded-2xl border border-white/10 hover:border-sky-500/40 hover:bg-white/5 transition-all duration-300 cursor-pointer no-underline"
@@ -289,7 +288,7 @@ function BalkanPanel() {
       >
         <p className="text-white/40 text-xs uppercase tracking-widest">{cur.lang} — {cur.country}</p>
         <p className="text-white/90 text-2xl font-black group-hover:text-white transition-colors">
-          🤝 {cur.welcome}
+          {cur.welcome}
         </p>
       </div>
 
@@ -298,14 +297,14 @@ function BalkanPanel() {
         {BALKAN.map((b, i) => (
           <span
             key={b.code}
-            className="text-2xl select-none transition-all duration-300"
+            className="select-none transition-all duration-300"
             style={{
               opacity:   i === idx ? 1 : 0.3,
               transform: i === idx ? "scale(1.3)" : "scale(1)",
               filter:    i === idx ? "drop-shadow(0 2px 8px rgba(0,0,0,.6))" : "none",
             }}
           >
-            {b.emoji}
+            <img src={`${import.meta.env.BASE_URL}flags/${b.code}.svg`} alt="" aria-hidden="true" loading="lazy" className="h-5 w-8 rounded-sm object-cover" />
           </span>
         ))}
       </div>
@@ -418,9 +417,9 @@ export function Footer() {
               <div className="mt-4">
                 <p className="text-xs font-bold uppercase tracking-widest text-white/30 mb-2">Sestrinske platforme</p>
                 <ul className="flex flex-col gap-1.5 text-xs text-gray-500">
-                  <li><a href="https://www.mojmajstor.eu" target="_blank" rel="noopener noreferrer" className="hover:text-orange-400 transition-colors">🇭🇺 mojmajstor.eu (Mađarska)</a></li>
-                  <li><a href="https://www.fachmeister.eu" target="_blank" rel="noopener noreferrer" className="hover:text-orange-400 transition-colors">🇩🇪🇦🇹 fachmeister.eu (AT+DE)</a></li>
-                  <li><a href="https://www.werkbijons.eu" target="_blank" rel="noopener noreferrer" className="hover:text-orange-400 transition-colors">🇳🇱 werkbijons.eu (Nizozemska)</a></li>
+                  <li><a href="https://www.szakmester.hu/" target="_blank" rel="noopener noreferrer" className="hover:text-orange-400 transition-colors"><img src={`${import.meta.env.BASE_URL}flags/hu.svg`} alt="" aria-hidden="true" className="mr-1 inline-block h-3 w-5 object-cover"/> szakmester.hu (Mađarska)</a></li>
+                  <li><a href="https://www.fachmeister.eu" target="_blank" rel="noopener noreferrer" className="hover:text-orange-400 transition-colors"><img src={`${import.meta.env.BASE_URL}flags/de.svg`} alt="" aria-hidden="true" className="mr-1 inline-block h-3 w-5 object-cover"/><img src={`${import.meta.env.BASE_URL}flags/at.svg`} alt="" aria-hidden="true" className="mr-1 inline-block h-3 w-5 object-cover"/> fachmeister.eu (AT+DE)</a></li>
+                  <li><a href="https://www.werkbijons.eu" target="_blank" rel="noopener noreferrer" className="hover:text-orange-400 transition-colors"><img src={`${import.meta.env.BASE_URL}flags/nl.svg`} alt="" aria-hidden="true" className="mr-1 inline-block h-3 w-5 object-cover"/> werkbijons.eu (Nizozemska)</a></li>
                 </ul>
               </div>
             </div>

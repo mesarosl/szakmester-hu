@@ -17,6 +17,8 @@
 - [Desktop navigation detection](desktop-navigation-detection.md) — a live desktop screenshot may report no fine pointer; pointer-only CSS can hide the full menu.
 - [Shared expansion poll counts](cross-market-vote-counts.md) — static fetch mocks can hide real PHP vote endpoints; only server-backed tallies aggregate visitors.
 - [Loopia upload baseline](loopia-upload-baseline.md) — compare live files before targeted FTPS releases; test query-aware static hash redirects on the live site.
+- [Éles vizuális referencia](live-visual-reference.md) — azonos megjelenés előtt a renderelt éles DOM legyen a közös referencia; a betöltött overlay még nem bizonyítja, hogy aktív.
+- [Közös országos UI ellenőrzése](shared-ui-verification.md) — újraépített deklarációk, valódi lapozóállapot és közvetlen régi regisztrációs útvonalak is kellenek.
 - [Asset card metadata validation](asset-card-metadata.md) — asset presentation checks all older metadata; valid TOML alone may still fail schema validation.
 - [Mesterhirdetőtábla iránya](master-ads-direction.md) — a papírlapos, négy témás vizuális tábla tetszik a tulajdonosnak; a szöveg az érdeklődők jelentkezésére és a Maximalista-jogosultságra fókuszáljon.
 - [Munkabörze feladatfeloldás](munkaborze-release.md) — a megrendelői feladat látható, de elérhetősége előbb a mestereké; 24 óra után csak jelentkezés nélkül oldható fel.

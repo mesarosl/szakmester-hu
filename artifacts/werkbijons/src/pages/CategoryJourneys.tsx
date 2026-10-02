@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { ArrowLeft, ArrowRight, BookOpen, Search } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, BriefcaseBusiness, Hammer, Search } from "lucide-react";
 import catalog from "@/data/category-catalog.nl.json";
 import "./CategoryJourneys.css";
 
@@ -35,6 +35,11 @@ const childPath = (parent: CategoryParent, child: CategoryChild) => `${parentPat
 const canonicalFor = (path: string) => new URL(path, window.location.origin).href;
 const normalized = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("nl").trim();
 const keywordText = (value: string | string[]) => Array.isArray(value) ? value.join(" ") : value;
+const informationRoutes = [
+  { number: "01", title: "De vakgids", detail: "Kies een beroep en lees over het werk en de vakrichtingen.", Icon: BookOpen, href: indexPath, steps: ["Kies een vakgebied", "Lees de omschrijving", "Verken verwante vakrichtingen"] },
+  { number: "02", title: "Vakmensen zoeken", detail: "De zoekfilters zijn informatief; openbare profielen zijn gepauzeerd.", Icon: BriefcaseBusiness, href: `${basePath}vakmensen/`, steps: ["Kies een vakgebied", "Stel zoekvoorkeuren in", "Openbare profielen zijn niet beschikbaar"] },
+  { number: "03", title: "Een opdracht vinden", detail: "De Klussenmarkt is voorbereid; openbare opdrachten zijn gepauzeerd.", Icon: Hammer, href: `${basePath}klussenmarkt/`, steps: ["Kies een vakgebied", "Beschrijf de opdracht", "Openbaar aanbod is niet beschikbaar"] },
+] as const;
 type CategoryRouteRecord = {
   id: string;
   urlSlug: string;
@@ -42,6 +47,37 @@ type CategoryRouteRecord = {
   sourceAliases?: string[];
   routeAliases?: string[];
 };
+
+function CategoryInformationGuide({ parent }: { parent?: CategoryParent }) {
+  const routes = parent
+    ? informationRoutes.map((route) => ({
+      ...route,
+      href: route.number === "01"
+        ? parentPath(parent)
+        : `${route.href}?vakgebied=${encodeURIComponent(parent.id)}`,
+    }))
+    : informationRoutes;
+  return (
+    <section className="category-journey__context category-information-guide" aria-labelledby="category-context-title">
+      <div className="category-information-guide__heading">
+        <p className="category-journey__article-label">{parent ? `VERDER MET ${parent.name.toLocaleUpperCase("nl")}` : "VERDER OP WERKBIJONS"}</p>
+        <h2 id="category-context-title">Drie routes om verder te kijken.</h2>
+        <p>Deze stappen zijn bedoeld als wegwijzer. Zoeken, registreren en opdrachten plaatsen zijn niet actief.</p>
+      </div>
+      <div className="category-information-guide__grid">
+        {routes.map(({ number, title, detail, Icon, href, steps }) => (
+          <article className={`category-information-guide__card category-information-guide__card--${number}`} key={number}>
+            <div className="category-information-guide__top"><span>{number} / WEGWIJZER</span><Icon size={21} aria-hidden="true" /></div>
+            <h3>{title}</h3>
+            <p>{detail}</p>
+            <ol>{steps.map((step, index) => <li key={step}><b>0{index + 1}</b>{step}</li>)}</ol>
+            <a href={href}>Verder bekijken <ArrowUpRight size={15} aria-hidden="true" /></a>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
 
 export function resolveCategoryRouteRecord<T extends CategoryRouteRecord>(
   records: T[],
@@ -111,10 +147,6 @@ function useCategorySeo(title: string, description: string, canonical: string) {
   }, [title, description, canonical]);
 }
 
-function BackLink({ href, children }: { href: string; children: string }) {
-  return <a className="category-journey__back" href={href}><ArrowLeft size={15} aria-hidden="true" />{children}</a>;
-}
-
 function DirectoryPage() {
   const [search, setSearch] = useState("");
   const query = normalized(search);
@@ -132,7 +164,7 @@ function DirectoryPage() {
     <div className="category-journey">
       <header className="category-journey__hero">
         <div className="category-journey__wrap">
-          <BackLink href={basePath}>WerkBijOns / Start</BackLink>
+          <nav className="category-journey__crumbs" aria-label="Broodkruimel"><a href={basePath}>Start</a><span>/</span><span aria-current="page">Vakgebieden</span></nav>
           <p className="category-journey__eyebrow">WERKBIJONS / VAKGIDS NEDERLAND</p>
           <h1>Beroepen en <em>vakgebieden.</em></h1>
           <p className="category-journey__lead">Een praktische gids om te begrijpen wat een beroep inhoudt, welke werkzaamheden erbij horen en hoe vakrichtingen zich tot elkaar verhouden.</p>
@@ -189,6 +221,7 @@ function DirectoryPage() {
           <span>INFORMATIEVE VAKGIDS</span>
           <p>Deze beschrijvingen helpen je vakgebieden te verkennen. Openbare profielen, registratie en het plaatsen of bekijken van opdrachten blijven gepauzeerd.</p>
         </aside>
+        <CategoryInformationGuide />
       </div>
     </div>
   );
@@ -206,7 +239,6 @@ function CategoryDetail({ parent, child }: { parent: CategoryParent; child?: Cat
     <div className="category-journey">
       <header className="category-journey__hero category-journey__hero--detail">
         <div className="category-journey__wrap">
-          <BackLink href={indexPath}>Alle vakgebieden</BackLink>
           <nav className="category-journey__crumbs" aria-label="Broodkruimel">
             <a href={basePath}>Start</a><span>/</span><a href={indexPath}>Vakgebieden</a><span>/</span>
             {!child ? <span aria-current="page">{parent.name}</span> : <><a href={parentPath(parent)}>{parent.name}</a><span>/</span><span aria-current="page">{child.name}</span></>}
@@ -242,7 +274,7 @@ function CategoryDetail({ parent, child }: { parent: CategoryParent; child?: Cat
           <span>INFORMATIEVE VAKGIDS</span>
           <p>Deze pagina beschrijft een beroep. WerkBijOns toont geen vakmensenprofielen en biedt momenteel geen registratie of actieve opdrachten aan.</p>
         </aside>
-        <a className="category-journey__all-link" href={indexPath}><ArrowLeft size={16} aria-hidden="true" />Terug naar alle vakgebieden</a>
+        <CategoryInformationGuide parent={parent} />
       </div>
     </div>
   );

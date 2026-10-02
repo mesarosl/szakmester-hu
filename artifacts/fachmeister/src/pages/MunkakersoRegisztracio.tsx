@@ -16,6 +16,9 @@ const COUNTIES = [
   "Sachsen-Anhalt","Schleswig-Holstein","Thüringen",
 ];
 
+const REGISTRATION_PAUSED = true;
+const REGISTRATION_PAUSE_NOTICE = "Registrierungen für Arbeitssuchende und neue öffentliche Einreichungen sind derzeit pausiert. Das Formular bleibt zur Information sichtbar; es werden keine Daten übermittelt.";
+
 const WORK_TYPES = [
   {
     key: "full",
@@ -387,8 +390,11 @@ export function MunkakersoRegisztracio() {
   }
 
   function next() {
-    const err = validateStep();
-    if (err) { setError(err); return; }
+    if (!REGISTRATION_PAUSED) {
+      const err = validateStep();
+      if (err) { setError(err); return; }
+    }
+    setError(null);
     setStep((s) => Math.min(s + 1, TOTAL_STEPS - 1));
   }
 
@@ -398,6 +404,10 @@ export function MunkakersoRegisztracio() {
   }
 
   function handleSubmit() {
+    if (REGISTRATION_PAUSED) {
+      setError(REGISTRATION_PAUSE_NOTICE);
+      return;
+    }
     setError("Die Kontoerstellung ist derzeit nicht verfügbar. Es wird kein Passwort übertragen oder gespeichert; nutzen Sie für ein Stellengesuch die öffentliche, moderierte Profileinreichung.");
   }
 
@@ -475,6 +485,11 @@ export function MunkakersoRegisztracio() {
         {/* Wie funktioniert es Accordion */}
         <WieFunktioniertEs />
 
+        <div role="alert" className="mb-6 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950 shadow">
+          <strong className="block">Registrierungen derzeit pausiert</strong>
+          <span>{REGISTRATION_PAUSE_NOTICE}</span>
+        </div>
+
         {/* Step bar */}
         <StepBar step={step} total={TOTAL_STEPS} />
 
@@ -483,6 +498,7 @@ export function MunkakersoRegisztracio() {
           {/* ── SCHRITT 0: Identität + Datenschutz ── */}
           {step === 0 && (
             <AnimatedStep stepKey={0}>
+              <fieldset disabled={REGISTRATION_PAUSED} className="m-0 min-w-0 border-0 p-0">
               {/* Hero-Illustration */}
               <div className="bg-gradient-to-br from-[#1e3a8a] to-[#0f1f4a] px-6 py-8 text-center">
                 <div className="text-7xl mb-3" style={{ animation: "pulse 2s infinite" }}>🛡️</div>
@@ -599,12 +615,14 @@ export function MunkakersoRegisztracio() {
                   </div>
                 </div>
               </div>
+              </fieldset>
             </AnimatedStep>
           )}
 
           {/* ── SCHRITT 1: Arbeitszeitmodell + Kategorien ── */}
           {step === 1 && (
             <AnimatedStep stepKey={1}>
+              <fieldset disabled={REGISTRATION_PAUSED} className="m-0 min-w-0 border-0 p-0">
               <div className="bg-gradient-to-br from-[#f97316] to-[#c2410c] px-6 py-7 text-center">
                 <div className="text-6xl mb-2">🎯</div>
                 <h1 className="text-xl font-black text-white mb-1">Welche Art von Arbeit suchen Sie?</h1>
@@ -684,12 +702,14 @@ export function MunkakersoRegisztracio() {
                   </p>
                 )}
               </div>
+              </fieldset>
             </AnimatedStep>
           )}
 
           {/* ── SCHRITT 2: Kontakt + Standort ── */}
           {step === 2 && (
             <AnimatedStep stepKey={2}>
+              <fieldset disabled={REGISTRATION_PAUSED} className="m-0 min-w-0 border-0 p-0">
               <div className="bg-gradient-to-br from-emerald-700 to-emerald-900 px-6 py-7 text-center">
                 <div className="text-6xl mb-2">📍</div>
                 <h1 className="text-xl font-black text-white mb-1">Wo sind Sie und wie kann man Sie erreichen?</h1>
@@ -771,12 +791,14 @@ export function MunkakersoRegisztracio() {
                   )}
                 </div>
               </div>
+              </fieldset>
             </AnimatedStep>
           )}
 
           {/* ── SCHRITT 3: Konto (E-Mail + Passwort) ── */}
           {step === 3 && (
             <AnimatedStep stepKey={3}>
+              <fieldset disabled={REGISTRATION_PAUSED} className="m-0 min-w-0 border-0 p-0">
               <div className="bg-gradient-to-br from-purple-700 to-purple-900 px-6 py-7 text-center">
                 <div className="text-6xl mb-2">🔐</div>
                 <h1 className="text-xl font-black text-white mb-1">Konto erstellen</h1>
@@ -786,8 +808,8 @@ export function MunkakersoRegisztracio() {
               </div>
 
               <div className="p-6">
-                <div role="alert" className="mb-4 rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
-                  Die Kontoerstellung ist derzeit nicht verfügbar. Passwörter werden nicht übertragen oder gespeichert. Ein moderiertes Stellengesuch können Sie über die öffentliche Arbeitssuchenden-Seite einreichen.
+                <div role="status" className="mb-4 rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
+                  {REGISTRATION_PAUSE_NOTICE}
                 </div>
                 <InfoBox emoji="✉️" title="Wozu wird die E-Mail-Adresse benötigt?">
                   Die E-Mail-Adresse wird für die Anmeldung benötigt — <strong>wir geben sie niemals an Dritte weiter</strong> und sie erscheint nicht in Ihrem Profil. Falls Sie Ihr Passwort vergessen, können wir es darüber zurücksetzen.
@@ -882,6 +904,7 @@ export function MunkakersoRegisztracio() {
                   </div>
                 </div>
               </div>
+              </fieldset>
             </AnimatedStep>
           )}
 
@@ -916,10 +939,10 @@ export function MunkakersoRegisztracio() {
                 <button
                   type="button"
                   onClick={() => void handleSubmit()}
-                  disabled
+                  disabled={REGISTRATION_PAUSED}
                   className="flex-1 py-3 rounded-xl bg-gray-400 text-white font-black text-sm transition-colors cursor-not-allowed"
                 >
-                  Kontoerstellung derzeit nicht verfügbar
+                  Registrierung derzeit pausiert
                 </button>
               )}
             </div>
