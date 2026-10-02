@@ -1671,3 +1671,17 @@ mtime_ms = 1790864700348
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/1135e406-8aff-480f-a558-3b9231fb13e4/92a97aa1-1af5-4551-8e73-5b0297030628"
 storage_version_token = "1790864702493748"
 content_type = "text/html"
+
+[[outputs]]
+id = "oQYSoQc86ylkmPMXtvN4t"
+uri = "file://artifacts/werkbijons/review/werkbijons-szakmester-osszehasonlitas.html"
+type = "html"
+title = "WerkBijOns ↔ Szakmester.hu – oldalankénti összehasonlítás"
+description = "280 holland oldal ellenőrzése magyar megfelelőikkel: funkciók, megjelenés, tartalom, eltérések, képi referenciák és kereshető tételes melléklet. A jelentés nyomtatható és PDF-ként menthető."
+logical_id = "f7d2d7cb-7da1-4fb0-8dfa-6429f72a2274"
+content_hash = "sha256:4533cc77b0a4c57b31d8dced3cb3fe524a302de2f07dc95c84a7da0946f834a6"
+size = 4464450
+mtime_ms = 1790969715716
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/f7d2d7cb-7da1-4fb0-8dfa-6429f72a2274/49c2eceb-a99b-4c44-9dfa-e7d31a3962b8"
+storage_version_token = "1790969821407855"
+content_type = "text/html"

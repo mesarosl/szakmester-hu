@@ -74,3 +74,15 @@ Verify that temporary release evidence still exists after a session interruption
 **Why:** Previously validated manifests and captures under `/tmp` were unavailable after an interrupted continuation, even though their paths remained in the conversation.
 
 **How to apply:** An earlier successful validation is not a substitute for available evidence. If the capture is gone, recover authentic records and re-establish the reviewed live baseline before publication; never fabricate hashes or silently accept unexplained live changes.
+
+An isolated source-reproduction build must retain the monorepo's base TypeScript configuration and referenced shared projects, not just the artifact directory.
+
+**Why:** Artifact-only archival caused repeated build failures before any module transformed because the inherited configuration and project references resolved outside the copied tree.
+
+**How to apply:** Prepare the complete configuration/reference scope before building a reviewed historical source. A dependency link alone does not restore TypeScript project references. Accept reproduction only when the resulting bundle hashes match the live baseline.
+
+Keep additive accessibility helpers independent of the primary JS/CSS entry contract.
+
+**Why:** An extra external JavaScript entry would change the dependency count expected by narrow country release validation and baseline discovery, obstructing later otherwise-valid releases.
+
+**How to apply:** Preserve a bounded, reviewed helper in the entry's existing compatibility layer or inline body when CSP permits, and retain it byte-for-byte during later primary-bundle updates. Do not silently treat it as a second primary entry.

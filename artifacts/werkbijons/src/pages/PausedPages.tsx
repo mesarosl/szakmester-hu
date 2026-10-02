@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { ArrowRight, ArrowUpRight, BookOpen, Boxes, BriefcaseBusiness, Building2, CalendarDays, CarFront, Check, ChevronDown, ChevronRight, CircleDollarSign, Clock3, FileText, Hammer, House, Mail, MapPin, Megaphone, PackageSearch, Phone, RotateCcw, Search, Shield, ShieldCheck, ShoppingBag, Sparkles, UserRound, UsersRound, Wrench } from "lucide-react";
 import categoryCatalog from "@/data/category-catalog.nl.json";
+import { AdContactPage, CommunityRulesPage, DutchAboutSections, DutchRates, DutchRoleRegistration, TyreArticleArchive, TyreChangeArticle } from "@/pages/DutchParityContent";
 import "./PausedPages.css";
 
 const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
@@ -16,6 +17,9 @@ const routeTitles: Record<string, string> = {
   voorwaarden: "Gebruiksvoorwaarden", cookiebeleid: "Cookiebeleid", impressum: "Impressum",
   "registratie/vakman": "Registratie vakmens", "registratie/werkzoekende": "Registratie werkzoekende",
   "registratie/opdrachtgever": "Registratie opdrachtgever",
+  "advertenties/contact": "Advertentiecontact",
+  "advertenties/communityregels": "Prikbordregels",
+  "tips/wielen-wisselen": "Zelf wielen wisselen",
 };
 const routeUrl = (slug: string) => `${base}${slug}/`;
 const homeUrl = (section?: string) => `${base}${section ? `#${section}` : ""}`;
@@ -161,6 +165,20 @@ const pages: Record<string, PageCopy> = {
       "Deze informatieve pagina vervangt geen wettelijk vereist impressum. Zodra officiële gegevens zijn vastgesteld, moeten die hier worden gepubliceerd.",
     ], status: "Officiële impressumgegevens zijn niet gepubliceerd.",
     links: [{ label: "Contactstatus", href: routeUrl("contact") }, { label: "Gebruiksvoorwaarden", href: routeUrl("voorwaarden") }],
+  },
+  "advertenties/contact": {
+    eyebrow: "Advertenties / Contact", heading: "Contact over een advertentie.",
+    intro: "Er is nog geen openbaar advertentiecontactkanaal of inzendformulier beschikbaar.",
+    paragraphs: ["Advertenties en inzendingen worden momenteel niet aangenomen. Er zijn geen geverifieerde Nederlandse contactgegevens gepubliceerd."],
+    status: "Advertentiecontact en inzendingen zijn niet beschikbaar.",
+    links: [{ label: "Terug naar het prikbord", href: routeUrl("advertenties") }, { label: "Prikbordregels", href: routeUrl("advertenties/communityregels") }],
+  },
+  "advertenties/communityregels": {
+    eyebrow: "Advertenties / Richtlijnen", heading: "Duidelijke regels voor een toekomstig prikbord.",
+    intro: "Informatieve richtlijnen in voorbereiding; dit is geen officieel vastgestelde gebruiksvoorwaarde.",
+    paragraphs: ["Het prikbord en de inzendmogelijkheden zijn gepauzeerd. Definitieve regels vereisen operatorgoedkeuring en publicatie."],
+    status: "Informatieve richtlijnen; geen actieve advertentiedienst.",
+    links: [{ label: "Terug naar het prikbord", href: routeUrl("advertenties") }, { label: "Advertentiecontact", href: routeUrl("advertenties/contact") }],
   },
 };
 
@@ -732,14 +750,16 @@ function LoginPanel() {
 }
 
 function RouteSupplement({ route }: { route: string }) {
-  if (route === "tips") return <TipsArchive />;
-  if (route === "advertenties") return <AdsBoard />;
+  if (route === "tips") return <TyreArticleArchive />;
+  if (route === "advertenties") return <><AdsBoard /><div className="paused-page-links"><a href={routeUrl("advertenties/contact")}>Contact over advertenties <ArrowRight size={16} /></a><a href={routeUrl("advertenties/communityregels")}>Prikbordregels <ArrowRight size={16} /></a></div></>;
+  if (route === "advertenties/contact") return <AdContactPage />;
+  if (route === "advertenties/communityregels") return <CommunityRulesPage />;
   if (route === "webshop") return <WebshopCatalog />;
-  if (route === "tarieven") return <RatesOverview />;
-  if (route === "over-ons") return <AboutOverview />;
+  if (route === "tarieven") return <DutchRates />;
+  if (route === "over-ons") return <><AboutOverview /><DutchAboutSections /></>;
   if (route === "contact") return <ContactOverview />;
   if (route === "inloggen") return <LoginPanel />;
-  if (route.startsWith("registratie/")) return <RoleRegistrationForm route={route} />;
+  if (route.startsWith("registratie/")) return <DutchRoleRegistration route={route} />;
   if (legalSections[route]) return <LegalOverview route={route} />;
   return null;
 }
@@ -750,6 +770,7 @@ export default function PausedPages({ route }: { route: string }) {
   }, [route]);
   if (route === "vakmensen" || route === "klussenmarkt" || route === "werkzoekenden") return <SearchPage kind={route} />;
   if (route.startsWith("tips/")) {
+    if (route === "tips/wielen-wisselen") return <TyreChangeArticle />;
     const articleSlug = route.slice("tips/".length).split("/")[0];
     const requestedTitle = safeDecode(articleSlug).replace(/[-_]+/g, " ").trim();
     return <div className="paused-page">

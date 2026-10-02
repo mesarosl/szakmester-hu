@@ -6,6 +6,7 @@ import { HomeInsurancePanel, SiteFooter } from "@/components/SiteFooter";
 import PausedPages from "@/pages/PausedPages";
 import CategoryJourneys from "@/pages/CategoryJourneys";
 import categoryCatalog from "@/data/category-catalog.nl.json";
+import { startBrandFavicon } from "@/lib/brand-favicon";
 
 const image = (filename: string) => `${import.meta.env.BASE_URL}images/${filename}`;
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -152,6 +153,7 @@ const infoMessages = [
 ];
 
 function App() {
+  useEffect(startBrandFavicon, []);
   const route = window.location.pathname.startsWith(`${basePath}/`)
     ? window.location.pathname.slice(basePath.length).replace(/^\/+|\/+$/g, "")
     : "unknown";

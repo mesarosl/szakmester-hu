@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-02",
+  "auditFinalizedAt": "2026-10-02T19:31:18.984Z",
+  "publicNLPages": 280,
+  "corePairs": 20,
+  "mobileCorePairs": 20,
+  "categoryPairs": 260,
+  "parents": 139,
+  "children": 121,
+  "renderFailures": 0,
+  "unvisitedCategories": 0,
+  "sourceParentIdAndGroupParity": true,
+  "categoryHttp200": 260,
+  "limits": [
+    "260 kategóriaoldal egyenkénti asztali DOM-ellenőrzés; nem mind a260 oldal külön mobiltesztje.",
+    "20 fő oldalpár egyenként megnyitva asztali és390px mobilnézetben; részletes interakciók célzottan tesztelve.",
+    "Nem történt belépés, POST, üzenetküldés, regisztráció, szavazat, vásárlás vagy adminadat-módosítás.",
+    "A védett admin, fiók és élő beküldési folyamat nincs igazolva.",
+    "A nyelvi lektorálás és hivatalos helyi jogi megfelelőség nincs igazolva.",
+    "A korai navigációs mérési hibák nem termékhibák; a gyanús magyar oldalak ellenőrzése megismételve."
+  ]
+}

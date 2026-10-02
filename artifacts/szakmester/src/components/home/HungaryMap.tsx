@@ -96,6 +96,10 @@ export function HungaryMap({ paused = false }: { paused?: boolean }) {
                     <path
                       key={county.id}
                       d={county.d}
+                      role="button"
+                      tabIndex={0}
+                      aria-label={county.name}
+                      aria-pressed={isSelected}
                       fill={countyFill(county)}
                       stroke="#ffffff"
                       strokeWidth={isSelected || isHovered ? 2.5 : 1.2}
@@ -112,6 +116,14 @@ export function HungaryMap({ paused = false }: { paused?: boolean }) {
                       onMouseEnter={() => setHovered(county.id)}
                       onMouseLeave={() => setHovered(null)}
                       onClick={() => setSelected(selected === county.id ? null : county.id)}
+                      onFocus={() => setHovered(county.id)}
+                      onBlur={() => setHovered(null)}
+                      onKeyDown={(event) => {
+                        if (event.key === "Enter" || event.key === " ") {
+                          event.preventDefault();
+                          setSelected(selected === county.id ? null : county.id);
+                        }
+                      }}
                     />
                   );
                 })}

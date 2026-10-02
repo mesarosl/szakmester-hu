@@ -1,0 +1,2082 @@
+[
+  {
+    "type": "parent",
+    "id": "10",
+    "nlName": "Meubelmaker en timmerman",
+    "huName": "Asztalos",
+    "nl": "https://www.werkbijons.eu/categorieen/meubelmaker-en-timmerman/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/asztalos-beepitett-butor"
+  },
+  {
+    "type": "parent",
+    "id": "831",
+    "nlName": "Timmerman voor dak- en houtconstructies",
+    "huName": "Ács",
+    "nl": "https://www.werkbijons.eu/categorieen/timmerman-voor-dak-en-houtconstructies/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/acs-teto-gerenda-fa-faszerkezet-javit-tetofedo"
+  },
+  {
+    "type": "parent",
+    "id": "901",
+    "nlName": "Dakwerker voor zink- en gootwerk",
+    "huName": "Bádogos",
+    "nl": "https://www.werkbijons.eu/categorieen/dakwerker-voor-zink-en-gootwerk/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/badogos-tetofedo-csatorna-vizelvezeto-ereszcsatorna-lefolyocsatorna"
+  },
+  {
+    "type": "parent",
+    "id": "109",
+    "nlName": "Interieurarchitect",
+    "huName": "Belsőépítész",
+    "nl": "https://www.werkbijons.eu/categorieen/interieurarchitect/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/belsoepitesz"
+  },
+  {
+    "type": "parent",
+    "id": "905",
+    "nlName": "Betonwerker",
+    "huName": "Betonmunkák és Betontechnológia",
+    "nl": "https://www.werkbijons.eu/categorieen/betonwerker/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/betonozas-betonmunkak-beton-betontechnologia"
+  },
+  {
+    "type": "parent",
+    "id": "906",
+    "nlName": "Tegelzetter en vloerlegger",
+    "huName": "Hideg és meleg burkoló",
+    "nl": "https://www.werkbijons.eu/categorieen/tegelzetter-en-vloerlegger/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/burkolo-es-csempezo"
+  },
+  {
+    "type": "parent",
+    "id": "908",
+    "nlName": "Bouwer van tegelkachels en haarden",
+    "huName": "Kályhás, cserépkályha- és kandallóépítés",
+    "nl": "https://www.werkbijons.eu/categorieen/bouwer-van-tegelkachels-en-haarden/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/kalyhas-cserepkalyha-es-kandallo-epites"
+  },
+  {
+    "type": "parent",
+    "id": "909",
+    "nlName": "Ontstoppingsdienst",
+    "huName": "Duguláselhárítás",
+    "nl": "https://www.werkbijons.eu/categorieen/ontstoppingsdienst/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/dugulaselharitas"
+  },
+  {
+    "type": "parent",
+    "id": "910",
+    "nlName": "Energieadvies en energielabel",
+    "huName": "Energetikai tanácsadás és tanúsítvány",
+    "nl": "https://www.werkbijons.eu/categorieen/energieadvies-en-energielabel/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/energetikai-tanacsadas-es-tanusitvany"
+  },
+  {
+    "type": "parent",
+    "id": "911",
+    "nlName": "Bouwkundig toezichthouder",
+    "huName": "Építési műszaki ellenőr",
+    "nl": "https://www.werkbijons.eu/categorieen/bouwkundig-toezichthouder/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/epitesi-muszaki-ellenor"
+  },
+  {
+    "type": "parent",
+    "id": "912",
+    "nlName": "Architect",
+    "huName": "Építész",
+    "nl": "https://www.werkbijons.eu/categorieen/architect/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/epitesz"
+  },
+  {
+    "type": "parent",
+    "id": "913",
+    "nlName": "Sloopbedrijf",
+    "huName": "Épületbontás",
+    "nl": "https://www.werkbijons.eu/categorieen/sloopbedrijf/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/epuletbontas"
+  },
+  {
+    "type": "parent",
+    "id": "914",
+    "nlName": "Installatietechniek voor gebouwen",
+    "huName": "Épületgépészet",
+    "nl": "https://www.werkbijons.eu/categorieen/installatietechniek-voor-gebouwen/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/epuletgepeszet"
+  },
+  {
+    "type": "parent",
+    "id": "3",
+    "nlName": "Schilder en behanger",
+    "huName": "Festő-mázoló-tapétázó",
+    "nl": "https://www.werkbijons.eu/categorieen/schilder-en-behanger/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/festo-mazolo-tapetazo"
+  },
+  {
+    "type": "parent",
+    "id": "917",
+    "nlName": "Landmeter",
+    "huName": "Földmérés",
+    "nl": "https://www.werkbijons.eu/categorieen/landmeter/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/foldmeres"
+  },
+  {
+    "type": "parent",
+    "id": "918",
+    "nlName": "Grondwerker",
+    "huName": "Földmunka",
+    "nl": "https://www.werkbijons.eu/categorieen/grondwerker/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/foldmunka-markolo-kotro"
+  },
+  {
+    "type": "parent",
+    "id": "922",
+    "nlName": "Aannemer voor complete verbouwingen",
+    "huName": "Generálkivitelező",
+    "nl": "https://www.werkbijons.eu/categorieen/aannemer-voor-complete-verbouwingen/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/generalkivitelezo"
+  },
+  {
+    "type": "parent",
+    "id": "20",
+    "nlName": "Gipsplaten- en droogbouwer",
+    "huName": "Gipszkartonozó-szárazépitő",
+    "nl": "https://www.werkbijons.eu/categorieen/gipsplaten-en-droogbouwer/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/gipszkartonozas-szarazepites"
+  },
+  {
+    "type": "parent",
+    "id": "925",
+    "nlName": "Reparateur van huishoudelijke apparaten",
+    "huName": "Háztartási gép szerelő",
+    "nl": "https://www.werkbijons.eu/categorieen/reparateur-van-huishoudelijke-apparaten/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/haztartasi-gep-szerelo"
+  },
+  {
+    "type": "parent",
+    "id": "930",
+    "nlName": "Meubelstoffeerder",
+    "huName": "Kárpitos",
+    "nl": "https://www.werkbijons.eu/categorieen/meubelstoffeerder/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/karpitos-es-butorapolo"
+  },
+  {
+    "type": "parent",
+    "id": "933",
+    "nlName": "Schoorsteenveger",
+    "huName": "Kéményseprő",
+    "nl": "https://www.werkbijons.eu/categorieen/schoorsteenveger/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/kemenysepro"
+  },
+  {
+    "type": "parent",
+    "id": "934",
+    "nlName": "Tuinaanleg en landschapsinrichting",
+    "huName": "Kertépítő-tájrendező",
+    "nl": "https://www.werkbijons.eu/categorieen/tuinaanleg-en-landschapsinrichting/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/kertepito-t-jrendez-"
+  },
+  {
+    "type": "parent",
+    "id": "935",
+    "nlName": "Hovenier",
+    "huName": "Kertész",
+    "nl": "https://www.werkbijons.eu/categorieen/hovenier/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/kertesz-es-tajrendezo"
+  },
+  {
+    "type": "parent",
+    "id": "936",
+    "nlName": "Installateur van airco en warmtepompen",
+    "huName": "Klímaszerelés és légtechnika",
+    "nl": "https://www.werkbijons.eu/categorieen/installateur-van-airco-en-warmtepompen/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/klimaszereles-es-legtechnika"
+  },
+  {
+    "type": "parent",
+    "id": "4",
+    "nlName": "Metselaar",
+    "huName": "Kőműves",
+    "nl": "https://www.werkbijons.eu/categorieen/metselaar/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/komuves"
+  },
+  {
+    "type": "parent",
+    "id": "938",
+    "nlName": "Bronboorder en putreiniger",
+    "huName": "Kútfúró és kúttisztitó",
+    "nl": "https://www.werkbijons.eu/categorieen/bronboorder-en-putreiniger/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/kutfuro-k-ttisztit-"
+  },
+  {
+    "type": "parent",
+    "id": "7",
+    "nlName": "Lasser en metaalbewerker",
+    "huName": "Lakatos",
+    "nl": "https://www.werkbijons.eu/categorieen/lasser-en-metaalbewerker/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/lakatos"
+  },
+  {
+    "type": "parent",
+    "id": "65",
+    "nlName": "Interieurstylist",
+    "huName": "Lakberendező",
+    "nl": "https://www.werkbijons.eu/categorieen/interieurstylist/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/lakberendezo"
+  },
+  {
+    "type": "parent",
+    "id": "941",
+    "nlName": "Ontruiming en afvalafvoer",
+    "huName": "Lomtalanítás és szemét elszállitás",
+    "nl": "https://www.werkbijons.eu/categorieen/ontruiming-en-afvalafvoer/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/lomtalanitas-szem-t-elsz-llit-sittsz-ll-t-s"
+  },
+  {
+    "type": "parent",
+    "id": "48",
+    "nlName": "Zwembadbouwer en zwembadonderhoud",
+    "huName": "Medenceépítő és karbantartó",
+    "nl": "https://www.werkbijons.eu/categorieen/zwembadbouwer-en-zwembadonderhoud/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/medenceepito"
+  },
+  {
+    "type": "parent",
+    "id": "895",
+    "nlName": "Monteur voor ramen, deuren en zonwering",
+    "huName": "Nyílászáró és Árnyékolástechnika",
+    "nl": "https://www.werkbijons.eu/categorieen/monteur-voor-ramen-deuren-en-zonwering/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/nyilaszaro-es-arnyekolastechnika"
+  },
+  {
+    "type": "parent",
+    "id": "1049",
+    "nlName": "Specialist in epoxy- en gietvloeren",
+    "huName": "Műgyantapadló-készítő és ipari padló specialista",
+    "nl": "https://www.werkbijons.eu/categorieen/specialist-in-epoxy-en-gietvloeren/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/mugyantapadlo-keszito-ipari-padlo-specialista"
+  },
+  {
+    "type": "parent",
+    "id": "944",
+    "nlName": "Irrigatie en beregening",
+    "huName": "Öntözéstechnika",
+    "nl": "https://www.werkbijons.eu/categorieen/irrigatie-en-beregening/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/ontozestechnika"
+  },
+  {
+    "type": "parent",
+    "id": "49",
+    "nlName": "Vloerschuren",
+    "huName": "Padlócsiszolás",
+    "nl": "https://www.werkbijons.eu/categorieen/vloerschuren/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/padlocsiszolas"
+  },
+  {
+    "type": "parent",
+    "id": "946",
+    "nlName": "Parketteur",
+    "huName": "Parkettás",
+    "nl": "https://www.werkbijons.eu/categorieen/parketteur/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/parkettazas-parketta-szalagparketta"
+  },
+  {
+    "type": "parent",
+    "id": "947",
+    "nlName": "Bestrijding van ongedierte",
+    "huName": "Rágcsáló- és rovarirtás",
+    "nl": "https://www.werkbijons.eu/categorieen/bestrijding-van-ongedierte/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/ragcsalo-es-rovarirtas"
+  },
+  {
+    "type": "parent",
+    "id": "949",
+    "nlName": "Afvoer van bouwpuin",
+    "huName": "Sittszállítás",
+    "nl": "https://www.werkbijons.eu/categorieen/afvoer-van-bouwpuin/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/sittszallitas"
+  },
+  {
+    "type": "parent",
+    "id": "950",
+    "nlName": "Constructeur",
+    "huName": "Statikus",
+    "nl": "https://www.werkbijons.eu/categorieen/constructeur/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/statikus"
+  },
+  {
+    "type": "parent",
+    "id": "951",
+    "nlName": "Isolatiebedrijf",
+    "huName": "Szigetelő (hő-, hang- és vízszigetelés)",
+    "nl": "https://www.werkbijons.eu/categorieen/isolatiebedrijf/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/szigetelo-ho-hang-es-vizszigeteles"
+  },
+  {
+    "type": "parent",
+    "id": "953",
+    "nlName": "Schoonmaak en huishoudelijke hulp",
+    "huName": "Ház és lakás takaritás",
+    "nl": "https://www.werkbijons.eu/categorieen/schoonmaak-en-huishoudelijke-hulp/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/takaritas-es-haztartasi-segitseg"
+  },
+  {
+    "type": "parent",
+    "id": "956",
+    "nlName": "Bestrating met sierklinkers",
+    "huName": "Térkövezés",
+    "nl": "https://www.werkbijons.eu/categorieen/bestrating-met-sierklinkers/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/terkovezes"
+  },
+  {
+    "type": "parent",
+    "id": "52",
+    "nlName": "Dakdekker",
+    "huName": "Tetőfedő",
+    "nl": "https://www.werkbijons.eu/categorieen/dakdekker/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/tetofedo"
+  },
+  {
+    "type": "parent",
+    "id": "960",
+    "nlName": "Glaszetter",
+    "huName": "Üveges és Üvegtechnika",
+    "nl": "https://www.werkbijons.eu/categorieen/glaszetter/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/uveges-es-uvegtechnikai-munkak"
+  },
+  {
+    "type": "parent",
+    "id": "1048",
+    "nlName": "Smid en siersmid",
+    "huName": "Kovács mester",
+    "nl": "https://www.werkbijons.eu/categorieen/smid-en-siersmid/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/kovacs-mester-kovacsoltvas-kovacsolt-vas-kovacsolt-kerites"
+  },
+  {
+    "type": "parent",
+    "id": "1",
+    "nlName": "Elektricien",
+    "huName": "Villanyszerelő",
+    "nl": "https://www.werkbijons.eu/categorieen/elektricien/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/villanyszerelo-szakemberek"
+  },
+  {
+    "type": "parent",
+    "id": "1050",
+    "nlName": "Loodgieter, gastechnicus, verwarmingsmonteur en installatietechniek",
+    "huName": "Víz-, gáz-, fűtésszerelő és gépészet",
+    "nl": "https://www.werkbijons.eu/categorieen/loodgieter-gastechnicus-verwarmingsmonteur-en-installatietechniek/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/viz-gaz-futes-szerelo-szakemberek"
+  },
+  {
+    "type": "parent",
+    "id": "898",
+    "nlName": "Slotenmaker en metaalbewerker",
+    "huName": "Zárszerelö-lakatos",
+    "nl": "https://www.werkbijons.eu/categorieen/slotenmaker-en-metaalbewerker/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/ajtoszereles-z-rszerel-lakatos"
+  },
+  {
+    "type": "parent",
+    "id": "116",
+    "nlName": "Autodemontagebedrijf",
+    "huName": "Autóbontó",
+    "nl": "https://www.werkbijons.eu/categorieen/autodemontagebedrijf/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/autobonto"
+  },
+  {
+    "type": "parent",
+    "id": "31",
+    "nlName": "Autospuiter",
+    "huName": "Autófényező",
+    "nl": "https://www.werkbijons.eu/categorieen/autospuiter/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/autofenyezo"
+  },
+  {
+    "type": "parent",
+    "id": "968",
+    "nlName": "Autofoliespecialist",
+    "huName": "Autófóliázó",
+    "nl": "https://www.werkbijons.eu/categorieen/autofoliespecialist/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/autofoliazo"
+  },
+  {
+    "type": "parent",
+    "id": "32",
+    "nlName": "Autostoffeerder",
+    "huName": "Autókárpitos",
+    "nl": "https://www.werkbijons.eu/categorieen/autostoffeerder/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/autokarpitos"
+  },
+  {
+    "type": "parent",
+    "id": "970",
+    "nlName": "Autoaircospecialist",
+    "huName": "Autóklíma-szerelő",
+    "nl": "https://www.werkbijons.eu/categorieen/autoaircospecialist/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/autoklima-szerelo"
+  },
+  {
+    "type": "parent",
+    "id": "971",
+    "nlName": "Autopoetsbedrijf en autowasstraat",
+    "huName": "Autókozmetika és autómosó",
+    "nl": "https://www.werkbijons.eu/categorieen/autopoetsbedrijf-en-autowasstraat/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/autokozmetika-es-automoso"
+  },
+  {
+    "type": "parent",
+    "id": "972",
+    "nlName": "Pechhulp en autosleepdienst",
+    "huName": "Autómentő és vontatás",
+    "nl": "https://www.werkbijons.eu/categorieen/pechhulp-en-autosleepdienst/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/automento-es-vontatas"
+  },
+  {
+    "type": "parent",
+    "id": "973",
+    "nlName": "Autodealer en autoshowroom",
+    "huName": "Autószalon",
+    "nl": "https://www.werkbijons.eu/categorieen/autodealer-en-autoshowroom/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/autoszalon"
+  },
+  {
+    "type": "parent",
+    "id": "15",
+    "nlName": "Automonteur",
+    "huName": "Autószerelő",
+    "nl": "https://www.werkbijons.eu/categorieen/automonteur/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/autoszerelo"
+  },
+  {
+    "type": "parent",
+    "id": "975",
+    "nlName": "Autoschadehersteller voor glas en ruiten",
+    "huName": "Autóüveg- és szélvédőjavító",
+    "nl": "https://www.werkbijons.eu/categorieen/autoschadehersteller-voor-glas-en-ruiten/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/autouveg-es-szelvedojavito"
+  },
+  {
+    "type": "parent",
+    "id": "976",
+    "nlName": "Autotechnicus voor auto-elektra",
+    "huName": "Autóvillamossági szerelő",
+    "nl": "https://www.werkbijons.eu/categorieen/autotechnicus-voor-auto-elektra/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/autovillamossagi-szerelo"
+  },
+  {
+    "type": "parent",
+    "id": "56",
+    "nlName": "Autodiagnostiek",
+    "huName": "Diagnosztika",
+    "nl": "https://www.werkbijons.eu/categorieen/autodiagnostiek/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/diagnosztika"
+  },
+  {
+    "type": "parent",
+    "id": "978",
+    "nlName": "Uitlijnen van auto's",
+    "huName": "Futómű-beállítás",
+    "nl": "https://www.werkbijons.eu/categorieen/uitlijnen-van-auto-s/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/futomu-beallitas"
+  },
+  {
+    "type": "parent",
+    "id": "33",
+    "nlName": "Bandenservice",
+    "huName": "Gumiszerelő",
+    "nl": "https://www.werkbijons.eu/categorieen/bandenservice/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/gumiszerelo"
+  },
+  {
+    "type": "parent",
+    "id": "980",
+    "nlName": "Monteur voor vrachtwagens en aanhangwagens",
+    "huName": "Kamion- és pótkocsiszerelő",
+    "nl": "https://www.werkbijons.eu/categorieen/monteur-voor-vrachtwagens-en-aanhangwagens/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/kamion-es-potkocsiszerelo"
+  },
+  {
+    "type": "parent",
+    "id": "981",
+    "nlName": "Autoschadehersteller en plaatwerker",
+    "huName": "Karosszérialakatos",
+    "nl": "https://www.werkbijons.eu/categorieen/autoschadehersteller-en-plaatwerker/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/karosszerialakatos"
+  },
+  {
+    "type": "parent",
+    "id": "982",
+    "nlName": "Motor- en scooterwerkplaats",
+    "huName": "Motorkerékpár- és robogószerelő",
+    "nl": "https://www.werkbijons.eu/categorieen/motor-en-scooterwerkplaats/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/motorkerekpar-es-robogoszerelo"
+  },
+  {
+    "type": "parent",
+    "id": "983",
+    "nlName": "Voorbereiding en keuring van voertuigen",
+    "huName": "Műszaki vizsga előkészítő és vizsgáztató",
+    "nl": "https://www.werkbijons.eu/categorieen/voorbereiding-en-keuring-van-voertuigen/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/muszaki-vizsga-elokeszito"
+  },
+  {
+    "type": "parent",
+    "id": "984",
+    "nlName": "Vrachtwagenmonteur",
+    "huName": "Teherautó-szerelő",
+    "nl": "https://www.werkbijons.eu/categorieen/vrachtwagenmonteur/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/teherauto-szerelo"
+  },
+  {
+    "type": "parent",
+    "id": "1047",
+    "nlName": "Vrachtwagenwasstraat",
+    "huName": "Teherautó mosó",
+    "nl": "https://www.werkbijons.eu/categorieen/vrachtwagenwasstraat/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/teheraut-mos-kamion-mos-"
+  },
+  {
+    "type": "parent",
+    "id": "985",
+    "nlName": "3D-printservice",
+    "huName": "3D nyomtatás",
+    "nl": "https://www.werkbijons.eu/categorieen/3d-printservice/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/3d-nyomtatas"
+  },
+  {
+    "type": "parent",
+    "id": "986",
+    "nlName": "Dierenhotel en dierenpension",
+    "huName": "Állathotel és állatpanzió",
+    "nl": "https://www.werkbijons.eu/categorieen/dierenhotel-en-dierenpension/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/allathotel-es-allatpanzio"
+  },
+  {
+    "type": "parent",
+    "id": "74",
+    "nlName": "Dierenarts",
+    "huName": "Állatorvos",
+    "nl": "https://www.werkbijons.eu/categorieen/dierenarts/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/allatorvos"
+  },
+  {
+    "type": "parent",
+    "id": "988",
+    "nlName": "Hondenuitlaatservice en dierenoppas",
+    "huName": "Állatsétáltató és állatszitter",
+    "nl": "https://www.werkbijons.eu/categorieen/hondenuitlaatservice-en-dierenoppas/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/allatsetaltato-es-allatszitter"
+  },
+  {
+    "type": "parent",
+    "id": "989",
+    "nlName": "Oppas en kinderopvang aan huis",
+    "huName": "Babysitter és gyermekfelügyelet",
+    "nl": "https://www.werkbijons.eu/categorieen/oppas-en-kinderopvang-aan-huis/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/babysitter-es-gyermekfelugyelet"
+  },
+  {
+    "type": "parent",
+    "id": "71",
+    "nlName": "Verzekeringsadviseur",
+    "huName": "Biztosítási tanácsadó",
+    "nl": "https://www.werkbijons.eu/categorieen/verzekeringsadviseur/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/biztositasi-tanacsado"
+  },
+  {
+    "type": "parent",
+    "id": "991",
+    "nlName": "Ceremoniemeester voor bruiloften",
+    "huName": "Ceremóniamester és vőfély",
+    "nl": "https://www.werkbijons.eu/categorieen/ceremoniemeester-voor-bruiloften/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/ceremoniamester-es-vofely"
+  },
+  {
+    "type": "parent",
+    "id": "992",
+    "nlName": "Schoenmaker",
+    "huName": "Cipész",
+    "nl": "https://www.werkbijons.eu/categorieen/schoenmaker/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/cipesz"
+  },
+  {
+    "type": "parent",
+    "id": "903",
+    "nlName": "Huishoudelijke hulp",
+    "huName": "Bejárónő és házvezetőnő",
+    "nl": "https://www.werkbijons.eu/categorieen/huishoudelijke-hulp/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/bejarono-es-hazvezetono"
+  },
+  {
+    "type": "parent",
+    "id": "994",
+    "nlName": "Banketbakker",
+    "huName": "Cukrász",
+    "nl": "https://www.werkbijons.eu/categorieen/banketbakker/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/cukrasz"
+  },
+  {
+    "type": "parent",
+    "id": "995",
+    "nlName": "Diëtist",
+    "huName": "Dietetikus",
+    "nl": "https://www.werkbijons.eu/categorieen/dietist/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/dietetikus"
+  },
+  {
+    "type": "parent",
+    "id": "78",
+    "nlName": "Medische massage",
+    "huName": "Egészségügyi masszázs",
+    "nl": "https://www.werkbijons.eu/categorieen/medische-massage/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/egeszsegugyi-masszazs"
+  },
+  {
+    "type": "parent",
+    "id": "41",
+    "nlName": "Weddingplanner",
+    "huName": "Esküvőszervező",
+    "nl": "https://www.werkbijons.eu/categorieen/weddingplanner/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/eskuvoszervezo"
+  },
+  {
+    "type": "parent",
+    "id": "998",
+    "nlName": "Beeldend kunstenaar en grafisch ontwerper",
+    "huName": "Festőművész és grafikus",
+    "nl": "https://www.werkbijons.eu/categorieen/beeldend-kunstenaar-en-grafisch-ontwerper/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/festomuvesz-es-grafikus"
+  },
+  {
+    "type": "parent",
+    "id": "34",
+    "nlName": "Kapper en barbier",
+    "huName": "Fodrász",
+    "nl": "https://www.werkbijons.eu/categorieen/kapper-en-barbier/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/fodrasz-hajvagas-barber-shop"
+  },
+  {
+    "type": "parent",
+    "id": "1000",
+    "nlName": "Vertaler en tolk",
+    "huName": "Fordító és tolmács",
+    "nl": "https://www.werkbijons.eu/categorieen/vertaler-en-tolk/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/fordito-es-tolmacs"
+  },
+  {
+    "type": "parent",
+    "id": "1001",
+    "nlName": "Fotograaf en videograaf",
+    "huName": "Fotós és videós",
+    "nl": "https://www.werkbijons.eu/categorieen/fotograaf-en-videograaf/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/fotos-es-videos"
+  },
+  {
+    "type": "parent",
+    "id": "1002",
+    "nlName": "Koeriersdienst",
+    "huName": "Futárszolgálat",
+    "nl": "https://www.werkbijons.eu/categorieen/koeriersdienst/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/futarszolgalat"
+  },
+  {
+    "type": "parent",
+    "id": "1003",
+    "nlName": "Zorgverlener en verpleegkundige",
+    "huName": "Gondozó és ápoló",
+    "nl": "https://www.werkbijons.eu/categorieen/zorgverlener-en-verpleegkundige/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/gondozo-es-apolo"
+  },
+  {
+    "type": "parent",
+    "id": "1004",
+    "nlName": "Bloedafname aan huis",
+    "huName": "Házi vérvétel",
+    "nl": "https://www.werkbijons.eu/categorieen/bloedafname-aan-huis/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/hazi-vervetel"
+  },
+  {
+    "type": "parent",
+    "id": "915",
+    "nlName": "Boomverzorging en risicobomen verwijderen",
+    "huName": "Veszélyes fák kivágása",
+    "nl": "https://www.werkbijons.eu/categorieen/boomverzorging-en-risicobomen-verwijderen/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/fa-kivagasa"
+  },
+  {
+    "type": "parent",
+    "id": "1005",
+    "nlName": "Borduur- en naaiwerk",
+    "huName": "Hímzés és varrás",
+    "nl": "https://www.werkbijons.eu/categorieen/borduur-en-naaiwerk/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/himzes-es-varras"
+  },
+  {
+    "type": "parent",
+    "id": "1006",
+    "nlName": "Gids en rondleider",
+    "huName": "Idegenvezető",
+    "nl": "https://www.werkbijons.eu/categorieen/gids-en-rondleider/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/idegenvezeto"
+  },
+  {
+    "type": "parent",
+    "id": "1007",
+    "nlName": "Ouderenzorg aan huis",
+    "huName": "Idősgondozó-ápoló",
+    "nl": "https://www.werkbijons.eu/categorieen/ouderenzorg-aan-huis/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/idosgondozo-apolo-idos-betegek-apolasa"
+  },
+  {
+    "type": "parent",
+    "id": "1008",
+    "nlName": "IT-specialist en webontwikkelaar",
+    "huName": "Informatikus és webfejlesztő",
+    "nl": "https://www.werkbijons.eu/categorieen/it-specialist-en-webontwikkelaar/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/informatikus-es-webfejleszto"
+  },
+  {
+    "type": "parent",
+    "id": "1009",
+    "nlName": "Yoga- en pilatesdocent",
+    "huName": "Jóga- és pilatesoktató",
+    "nl": "https://www.werkbijons.eu/categorieen/yoga-en-pilatesdocent/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/joga-es-pilatesoktato"
+  },
+  {
+    "type": "parent",
+    "id": "1010",
+    "nlName": "Fietsreparateur",
+    "huName": "Kerékpár-szerelő",
+    "nl": "https://www.werkbijons.eu/categorieen/fietsreparateur/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/kerekpar-szerelo"
+  },
+  {
+    "type": "parent",
+    "id": "1011",
+    "nlName": "Crematie van huisdieren",
+    "huName": "Kisállat-hamvasztás",
+    "nl": "https://www.werkbijons.eu/categorieen/crematie-van-huisdieren/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/kisallat-hamvasztas"
+  },
+  {
+    "type": "parent",
+    "id": "1012",
+    "nlName": "Winkel en detailhandel",
+    "huName": "Kisüzlet és kiskereskedelem",
+    "nl": "https://www.werkbijons.eu/categorieen/winkel-en-detailhandel/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/kisuzlet-es-kiskereskedelem"
+  },
+  {
+    "type": "parent",
+    "id": "13",
+    "nlName": "Verhuisbedrijf",
+    "huName": "Költöztetés",
+    "nl": "https://www.werkbijons.eu/categorieen/verhuisbedrijf/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/koltoztetes"
+  },
+  {
+    "type": "parent",
+    "id": "923",
+    "nlName": "Grasmaaiservice",
+    "huName": "Fűnyírás",
+    "nl": "https://www.werkbijons.eu/categorieen/grasmaaiservice/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/gepi-funyiras"
+  },
+  {
+    "type": "parent",
+    "id": "1014",
+    "nlName": "Boekhouder en belastingadviseur",
+    "huName": "Könyvelő és adótanácsadó",
+    "nl": "https://www.werkbijons.eu/categorieen/boekhouder-en-belastingadviseur/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/konyvelo-es-adotanacsado"
+  },
+  {
+    "type": "parent",
+    "id": "1015",
+    "nlName": "Nagelstylist en manicure",
+    "huName": "Körmös és manikűrös",
+    "nl": "https://www.werkbijons.eu/categorieen/nagelstylist-en-manicure/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/kormos-es-manikuros"
+  },
+  {
+    "type": "parent",
+    "id": "926",
+    "nlName": "Taxateur van onroerend goed",
+    "huName": "Ingatlan értékbecslő",
+    "nl": "https://www.werkbijons.eu/categorieen/taxateur-van-onroerend-goed/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/ingatlan-ertekbecslo"
+  },
+  {
+    "type": "parent",
+    "id": "1016",
+    "nlName": "Socialmediamanager",
+    "huName": "Közösségi média kezelő",
+    "nl": "https://www.werkbijons.eu/categorieen/socialmediamanager/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/kozossegi-media-kezelo"
+  },
+  {
+    "type": "parent",
+    "id": "927",
+    "nlName": "Makelaar",
+    "huName": "Ingatlanközvetítő",
+    "nl": "https://www.werkbijons.eu/categorieen/makelaar/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/ingatlankozvetito"
+  },
+  {
+    "type": "parent",
+    "id": "1017",
+    "nlName": "Hondentrainer",
+    "huName": "Kutyakiképző",
+    "nl": "https://www.werkbijons.eu/categorieen/hondentrainer/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/kutyakikepzo"
+  },
+  {
+    "type": "parent",
+    "id": "928",
+    "nlName": "Industriële schoonmaak",
+    "huName": "Ipari takarítás",
+    "nl": "https://www.werkbijons.eu/categorieen/industriele-schoonmaak/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/ipari-takaritas"
+  },
+  {
+    "type": "parent",
+    "id": "1018",
+    "nlName": "Hondentrimsalon",
+    "huName": "Kutyakozmetikus",
+    "nl": "https://www.werkbijons.eu/categorieen/hondentrimsalon/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/kutyakozmetikus"
+  },
+  {
+    "type": "parent",
+    "id": "1019",
+    "nlName": "Dagopvang voor honden",
+    "huName": "Kutyanapközi",
+    "nl": "https://www.werkbijons.eu/categorieen/dagopvang-voor-honden/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/kutyanapkozi"
+  },
+  {
+    "type": "parent",
+    "id": "1020",
+    "nlName": "Logistiek en transportplanning",
+    "huName": "Logisztika és fuvarszervezés",
+    "nl": "https://www.werkbijons.eu/categorieen/logistiek-en-transportplanning/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/logisztika-es-fuvarszervezes"
+  },
+  {
+    "type": "parent",
+    "id": "60",
+    "nlName": "Massagetherapeut",
+    "huName": "Masszőr",
+    "nl": "https://www.werkbijons.eu/categorieen/massagetherapeut/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/masszor"
+  },
+  {
+    "type": "parent",
+    "id": "931",
+    "nlName": "Reiniging van meubelbekleding",
+    "huName": "Kárpittisztítás",
+    "nl": "https://www.werkbijons.eu/categorieen/reiniging-van-meubelbekleding/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/karpittisztitas"
+  },
+  {
+    "type": "parent",
+    "id": "1022",
+    "nlName": "Reparateur van mobiele telefoons",
+    "huName": "Mobiltelefon-szerelő",
+    "nl": "https://www.werkbijons.eu/categorieen/reparateur-van-mobiele-telefoons/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/mobiltelefon-szerelo"
+  },
+  {
+    "type": "parent",
+    "id": "1023",
+    "nlName": "Wimperstylist",
+    "huName": "Műszempilla-építő",
+    "nl": "https://www.werkbijons.eu/categorieen/wimperstylist/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/muszempilla-epito"
+  },
+  {
+    "type": "parent",
+    "id": "151",
+    "nlName": "Taaldocent",
+    "huName": "Nyelvtanár",
+    "nl": "https://www.werkbijons.eu/categorieen/taaldocent/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/nyelvtanar"
+  },
+  {
+    "type": "parent",
+    "id": "1025",
+    "nlName": "Horlogemaker",
+    "huName": "Órás",
+    "nl": "https://www.werkbijons.eu/categorieen/horlogemaker/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/oras"
+  },
+  {
+    "type": "parent",
+    "id": "1026",
+    "nlName": "Beveiliging en bewaking",
+    "huName": "Őrzés-védelem",
+    "nl": "https://www.werkbijons.eu/categorieen/beveiliging-en-bewaking/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/orzes-vedelem"
+  },
+  {
+    "type": "parent",
+    "id": "1027",
+    "nlName": "Bedienend personeel",
+    "huName": "Pincér és felszolgáló",
+    "nl": "https://www.werkbijons.eu/categorieen/bedienend-personeel/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/pincer-es-felszolgalo"
+  },
+  {
+    "type": "parent",
+    "id": "1028",
+    "nlName": "Psycholoog",
+    "huName": "Pszichológus",
+    "nl": "https://www.werkbijons.eu/categorieen/psycholoog/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/pszichologus"
+  },
+  {
+    "type": "parent",
+    "id": "73",
+    "nlName": "Evenementenorganisator",
+    "huName": "Rendezvényszervező",
+    "nl": "https://www.werkbijons.eu/categorieen/evenementenorganisator/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/rendezvenyszervezo"
+  },
+  {
+    "type": "parent",
+    "id": "1030",
+    "nlName": "Evenemententechniek",
+    "huName": "Rendezvénytechnika",
+    "nl": "https://www.werkbijons.eu/categorieen/evenemententechniek/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/rendezvenytechnika"
+  },
+  {
+    "type": "parent",
+    "id": "1031",
+    "nlName": "Grafonderhoud",
+    "huName": "Sírgondozó",
+    "nl": "https://www.werkbijons.eu/categorieen/grafonderhoud/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/sirgondozo"
+  },
+  {
+    "type": "parent",
+    "id": "1032",
+    "nlName": "Grafsteenmaker",
+    "huName": "Sírkőkészítő",
+    "nl": "https://www.werkbijons.eu/categorieen/grafsteenmaker/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/sirkokeszito"
+  },
+  {
+    "type": "parent",
+    "id": "1033",
+    "nlName": "Permanente make-up specialist",
+    "huName": "Sminktetováló",
+    "nl": "https://www.werkbijons.eu/categorieen/permanente-make-up-specialist/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/sminktetovalo"
+  },
+  {
+    "type": "parent",
+    "id": "1034",
+    "nlName": "Chauffeursdienst",
+    "huName": "Sofőrszolgálat",
+    "nl": "https://www.werkbijons.eu/categorieen/chauffeursdienst/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/soforszolgalat"
+  },
+  {
+    "type": "parent",
+    "id": "1035",
+    "nlName": "Kok en catering",
+    "huName": "Szakács és catering",
+    "nl": "https://www.werkbijons.eu/categorieen/kok-en-catering/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/szakacs-es-catering"
+  },
+  {
+    "type": "parent",
+    "id": "1036",
+    "nlName": "Transport en goederenvervoer",
+    "huName": "Szállítás és fuvarozás",
+    "nl": "https://www.werkbijons.eu/categorieen/transport-en-goederenvervoer/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/szallitas-es-fuvarozas"
+  },
+  {
+    "type": "parent",
+    "id": "1037",
+    "nlName": "Hotelreceptionist",
+    "huName": "Szállodai recepciós",
+    "nl": "https://www.werkbijons.eu/categorieen/hotelreceptionist/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/szallodai-recepcios"
+  },
+  {
+    "type": "parent",
+    "id": "1038",
+    "nlName": "Hotelmedewerker voor schoonmaak",
+    "huName": "Szállodai szobalány",
+    "nl": "https://www.werkbijons.eu/categorieen/hotelmedewerker-voor-schoonmaak/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/szallodai-szobalany"
+  },
+  {
+    "type": "parent",
+    "id": "1039",
+    "nlName": "Computerreparatie en IT-service",
+    "huName": "Számítástechnikai szerviz",
+    "nl": "https://www.werkbijons.eu/categorieen/computerreparatie-en-it-service/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/szamitastechnikai-szerviz"
+  },
+  {
+    "type": "parent",
+    "id": "61",
+    "nlName": "Personal trainer",
+    "huName": "Személyi edző",
+    "nl": "https://www.werkbijons.eu/categorieen/personal-trainer/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/szemelyi-edzo"
+  },
+  {
+    "type": "parent",
+    "id": "130",
+    "nlName": "Tatoeëerder",
+    "huName": "Tetováló",
+    "nl": "https://www.werkbijons.eu/categorieen/tatoeeerder/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/tetovalo"
+  },
+  {
+    "type": "parent",
+    "id": "952",
+    "nlName": "Tapijtreiniging",
+    "huName": "Szőnyegtisztítás",
+    "nl": "https://www.werkbijons.eu/categorieen/tapijtreiniging/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/szonyegtisztitas"
+  },
+  {
+    "type": "parent",
+    "id": "1042",
+    "nlName": "Reisorganisatie en toerisme",
+    "huName": "Turizmus és utazásszervezés",
+    "nl": "https://www.werkbijons.eu/categorieen/reisorganisatie-en-toerisme/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/turizmus-es-utazasszervezes"
+  },
+  {
+    "type": "parent",
+    "id": "1043",
+    "nlName": "Advocaat en juridisch adviseur",
+    "huName": "Ügyvéd és jogi tanácsadó",
+    "nl": "https://www.werkbijons.eu/categorieen/advocaat-en-juridisch-adviseur/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/ugyved-es-jogi-tanacsado"
+  },
+  {
+    "type": "parent",
+    "id": "1044",
+    "nlName": "Kleermaker en naaister",
+    "huName": "Varró és szabó",
+    "nl": "https://www.werkbijons.eu/categorieen/kleermaker-en-naaister/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/varro-es-szabo"
+  },
+  {
+    "type": "parent",
+    "id": "955",
+    "nlName": "VvE- en gebouwbeheer",
+    "huName": "Társasházkezelő",
+    "nl": "https://www.werkbijons.eu/categorieen/vve-en-gebouwbeheer/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/tarsashazkezelo"
+  },
+  {
+    "type": "parent",
+    "id": "1045",
+    "nlName": "Bloemist en bloemenwinkel",
+    "huName": "Virágkötő és virágüzlet",
+    "nl": "https://www.werkbijons.eu/categorieen/bloemist-en-bloemenwinkel/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/viragkoto-es-viraguzlet"
+  },
+  {
+    "type": "parent",
+    "id": "1046",
+    "nlName": "Muzikant en dj",
+    "huName": "Zenész és DJ",
+    "nl": "https://www.werkbijons.eu/categorieen/muzikant-en-dj/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/zenesz-es-dj"
+  },
+  {
+    "type": "parent",
+    "id": "959",
+    "nlName": "Bezorging van haardhout",
+    "huName": "Tűzifa-szállítás",
+    "nl": "https://www.werkbijons.eu/categorieen/bezorging-van-haardhout/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/tuzifa-szallitas"
+  },
+  {
+    "type": "parent",
+    "id": "962",
+    "nlName": "Stomerij en wasserij",
+    "huName": "Vegytisztítás és mosoda",
+    "nl": "https://www.werkbijons.eu/categorieen/stomerij-en-wasserij/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/vegytisztitas-es-mosoda"
+  },
+  {
+    "type": "child",
+    "id": "10",
+    "nlName": "Meubels op maat maken",
+    "huName": "Egyedi bútorok készítése",
+    "nl": "https://www.werkbijons.eu/categorieen/meubelmaker-en-timmerman/meubels-op-maat-maken/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/asztalos-beepitett-butor/egyedi-butor-keszites"
+  },
+  {
+    "type": "child",
+    "id": "11",
+    "nlName": "Keuken- en eetkamermeubels",
+    "huName": "Konyhabútor és étkező bútorork",
+    "nl": "https://www.werkbijons.eu/categorieen/meubelmaker-en-timmerman/keuken-en-eetkamermeubels/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/asztalos-beepitett-butor/konyhabutor-etkezo-egyedi-butorok"
+  },
+  {
+    "type": "child",
+    "id": "12",
+    "nlName": "Inbouwkasten en garderobekasten",
+    "huName": "Beépített szekrények és gardróbok",
+    "nl": "https://www.werkbijons.eu/categorieen/meubelmaker-en-timmerman/inbouwkasten-en-garderobekasten/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/asztalos-beepitett-butor/beepitett-szekrenyek-gardobok"
+  },
+  {
+    "type": "child",
+    "id": "13",
+    "nlName": "Kantoormeubels op maat",
+    "huName": "Irodabútorok",
+    "nl": "https://www.werkbijons.eu/categorieen/meubelmaker-en-timmerman/kantoormeubels-op-maat/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/asztalos-beepitett-butor/irodabutorok"
+  },
+  {
+    "type": "child",
+    "id": "14",
+    "nlName": "Meubels voor woon- en slaapkamer",
+    "huName": "Nappali és hálószoba bútor",
+    "nl": "https://www.werkbijons.eu/categorieen/meubelmaker-en-timmerman/meubels-voor-woon-en-slaapkamer/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/asztalos-beepitett-butor/nappali-es-haloszoba-butor"
+  },
+  {
+    "type": "child",
+    "id": "15",
+    "nlName": "Badkamermeubels op maat",
+    "huName": "Fürdőszoba bútor",
+    "nl": "https://www.werkbijons.eu/categorieen/meubelmaker-en-timmerman/badkamermeubels-op-maat/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/asztalos-beepitett-butor/furdoszoba-butor"
+  },
+  {
+    "type": "child",
+    "id": "16",
+    "nlName": "Houten deuren en ramen",
+    "huName": "Ajtók és ablakok",
+    "nl": "https://www.werkbijons.eu/categorieen/meubelmaker-en-timmerman/houten-deuren-en-ramen/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/asztalos-beepitett-butor/ajtok-ablakok"
+  },
+  {
+    "type": "child",
+    "id": "17",
+    "nlName": "Trappen en leuningen",
+    "huName": "Lépcsők és korlátok",
+    "nl": "https://www.werkbijons.eu/categorieen/meubelmaker-en-timmerman/trappen-en-leuningen/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/asztalos-beepitett-butor/lepcsok-es-korlatok"
+  },
+  {
+    "type": "child",
+    "id": "18",
+    "nlName": "Parket en andere vloerbedekking leggen",
+    "huName": "Parkettázás és melegburkolás",
+    "nl": "https://www.werkbijons.eu/categorieen/meubelmaker-en-timmerman/parket-en-andere-vloerbedekking-leggen/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/asztalos-beepitett-butor/parkettazas-es-melegburkolas"
+  },
+  {
+    "type": "child",
+    "id": "19",
+    "nlName": "Terrassen, carports en luifels",
+    "huName": "Terasz, autóbeálló és előtető",
+    "nl": "https://www.werkbijons.eu/categorieen/meubelmaker-en-timmerman/terrassen-carports-en-luifels/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/asztalos-beepitett-butor/terasz-autobeallo-es-eloteto"
+  },
+  {
+    "type": "child",
+    "id": "20",
+    "nlName": "Houten schuttingen en tuinmeubels",
+    "huName": "Kerítés és kerti bútor",
+    "nl": "https://www.werkbijons.eu/categorieen/meubelmaker-en-timmerman/houten-schuttingen-en-tuinmeubels/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/asztalos-beepitett-butor/kerites-es-kerti-butor"
+  },
+  {
+    "type": "child",
+    "id": "21",
+    "nlName": "Meubels repareren",
+    "huName": "Bútorjavítás",
+    "nl": "https://www.werkbijons.eu/categorieen/meubelmaker-en-timmerman/meubels-repareren/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/asztalos-beepitett-butor/butorjavitas"
+  },
+  {
+    "type": "child",
+    "id": "22",
+    "nlName": "Meubels monteren",
+    "huName": "Bútor összeszerelés",
+    "nl": "https://www.werkbijons.eu/categorieen/meubelmaker-en-timmerman/meubels-monteren/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/asztalos-beepitett-butor/butor-osszeszereles"
+  },
+  {
+    "type": "child",
+    "id": "25",
+    "nlName": "Nieuwe dakconstructie bouwen",
+    "huName": "Új tetőszerkezet építése",
+    "nl": "https://www.werkbijons.eu/categorieen/timmerman-voor-dak-en-houtconstructies/nieuwe-dakconstructie-bouwen/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/acs-teto-gerenda-fa-faszerkezet-javit-tetofedo/uj-tetoszerkezet-epitese"
+  },
+  {
+    "type": "child",
+    "id": "26",
+    "nlName": "Dakrenovatie en dakconstructie vervangen",
+    "huName": "Tetőfelújítás és csere",
+    "nl": "https://www.werkbijons.eu/categorieen/timmerman-voor-dak-en-houtconstructies/dakrenovatie-en-dakconstructie-vervangen/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/acs-teto-gerenda-fa-faszerkezet-javit-tetofedo/tetofelujitas-es-csere"
+  },
+  {
+    "type": "child",
+    "id": "27",
+    "nlName": "Carports en houten garages",
+    "huName": "Kocsibeállók és garázsok",
+    "nl": "https://www.werkbijons.eu/categorieen/timmerman-voor-dak-en-houtconstructies/carports-en-houten-garages/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/acs-teto-gerenda-fa-faszerkezet-javit-tetofedo/kocsibeallok-es-garazsok"
+  },
+  {
+    "type": "child",
+    "id": "28",
+    "nlName": "Pergola's, terrassen en luifels",
+    "huName": "Pergolák, teraszok és előtetők",
+    "nl": "https://www.werkbijons.eu/categorieen/timmerman-voor-dak-en-houtconstructies/pergola-s-terrassen-en-luifels/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/acs-teto-gerenda-fa-faszerkezet-javit-tetofedo/pergolak-teraszok-es-elotetok"
+  },
+  {
+    "type": "child",
+    "id": "29",
+    "nlName": "Houtskeletbouw en houten huizen",
+    "huName": "Könnyűszerkezetes építés és faházak",
+    "nl": "https://www.werkbijons.eu/categorieen/timmerman-voor-dak-en-houtconstructies/houtskeletbouw-en-houten-huizen/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/acs-teto-gerenda-fa-faszerkezet-javit-tetofedo/konnyuszerkezetes-epites-es-fahazak"
+  },
+  {
+    "type": "child",
+    "id": "30",
+    "nlName": "Zolder verbouwen en isoleren",
+    "huName": "Tetőtér beépítés és szigetelés",
+    "nl": "https://www.werkbijons.eu/categorieen/timmerman-voor-dak-en-houtconstructies/zolder-verbouwen-en-isoleren/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/acs-teto-gerenda-fa-faszerkezet-javit-tetofedo/tetoter-beepites-es-szigeteles"
+  },
+  {
+    "type": "child",
+    "id": "5",
+    "nlName": "Dakgoten monteren, repareren en reinigen",
+    "huName": "Ereszcsatorna szerelés,javítás vagy tisztítás",
+    "nl": "https://www.werkbijons.eu/categorieen/dakwerker-voor-zink-en-gootwerk/dakgoten-monteren-repareren-en-reinigen/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/badogos-tetofedo-csatorna-vizelvezeto-ereszcsatorna-lefolyocsatorna/ereszcsatorna-lefolyo-csatorna-lombfogok-madarracsok"
+  },
+  {
+    "type": "child",
+    "id": "6",
+    "nlName": "Metalen dakbedekking en felsdaken",
+    "huName": "Lemezfedés és korcolt fémtetők",
+    "nl": "https://www.werkbijons.eu/categorieen/dakwerker-voor-zink-en-gootwerk/metalen-dakbedekking-en-felsdaken/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/badogos-tetofedo-csatorna-vizelvezeto-ereszcsatorna-lefolyocsatorna/fem-lemez-teto"
+  },
+  {
+    "type": "child",
+    "id": "7",
+    "nlName": "Spoedreparaties en stormschade aan het dak",
+    "huName": "Sürgősségi hibaelhárítás és viharkárok javítása",
+    "nl": "https://www.werkbijons.eu/categorieen/dakwerker-voor-zink-en-gootwerk/spoedreparaties-en-stormschade-aan-het-dak/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/badogos-tetofedo-csatorna-vizelvezeto-ereszcsatorna-lefolyocsatorna/hibaelharitas-vihrkarok-javitas"
+  },
+  {
+    "type": "child",
+    "id": "8",
+    "nlName": "Maatwerk zinkwerk en metalen dakornamenten",
+    "huName": "Egyedi bádogos munkák és díszek",
+    "nl": "https://www.werkbijons.eu/categorieen/dakwerker-voor-zink-en-gootwerk/maatwerk-zinkwerk-en-metalen-dakornamenten/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/badogos-tetofedo-csatorna-vizelvezeto-ereszcsatorna-lefolyocsatorna/egyedi-badogos-munkak-diszek"
+  },
+  {
+    "type": "child",
+    "id": "9",
+    "nlName": "Lood- en zinkwerk rond schoorstenen en ventilatie",
+    "huName": "Kémények és szellőzők bádogos munkái",
+    "nl": "https://www.werkbijons.eu/categorieen/dakwerker-voor-zink-en-gootwerk/lood-en-zinkwerk-rond-schoorstenen-en-ventilatie/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/badogos-tetofedo-csatorna-vizelvezeto-ereszcsatorna-lefolyocsatorna/kemenyek-szellozok-badogos-munkak"
+  },
+  {
+    "type": "child",
+    "id": "23",
+    "nlName": "Dakramen plaatsen en aansluiten",
+    "huName": "Tetőablak beépítés és szegélyezés",
+    "nl": "https://www.werkbijons.eu/categorieen/dakwerker-voor-zink-en-gootwerk/dakramen-plaatsen-en-aansluiten/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/badogos-tetofedo-csatorna-vizelvezeto-ereszcsatorna-lefolyocsatorna/tetoablak-beepites-es-szegelyezes"
+  },
+  {
+    "type": "child",
+    "id": "24",
+    "nlName": "Metalen vensterbanken en muurafdekkingen",
+    "huName": "Ablakpárkány és falfedés készítése",
+    "nl": "https://www.werkbijons.eu/categorieen/dakwerker-voor-zink-en-gootwerk/metalen-vensterbanken-en-muurafdekkingen/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/badogos-tetofedo-csatorna-vizelvezeto-ereszcsatorna-lefolyocsatorna/ablakparkany-es-falfedes-keszitese"
+  },
+  {
+    "type": "child",
+    "id": "31",
+    "nlName": "Volledig interieurontwerp voor woning en huis",
+    "huName": "Teljes körű lakás- és háztervezés",
+    "nl": "https://www.werkbijons.eu/categorieen/interieurarchitect/volledig-interieurontwerp-voor-woning-en-huis/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/belsoepitesz/teljes-koru-lakas-es-haztervezes"
+  },
+  {
+    "type": "child",
+    "id": "32",
+    "nlName": "Keuken- en badkamerontwerp",
+    "huName": "Konyha és fürdőszoba tervezés",
+    "nl": "https://www.werkbijons.eu/categorieen/interieurarchitect/keuken-en-badkamerontwerp/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/belsoepitesz/konyha-es-furdoszoba-tervezes"
+  },
+  {
+    "type": "child",
+    "id": "33",
+    "nlName": "3D-interieurvisualisatie en realistische impressies",
+    "huName": "3D látványtervezés és fotórealisztikus képek",
+    "nl": "https://www.werkbijons.eu/categorieen/interieurarchitect/3d-interieurvisualisatie-en-realistische-impressies/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/belsoepitesz/3d-latvanytervezes-es-fotorealisztikus-kepek"
+  },
+  {
+    "type": "child",
+    "id": "34",
+    "nlName": "Uitvoerings- en installatietekeningen",
+    "huName": "Kiviteli és gépészeti tervdokumentáció",
+    "nl": "https://www.werkbijons.eu/categorieen/interieurarchitect/uitvoerings-en-installatietekeningen/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/belsoepitesz/kiviteli-es-gepeszeti-tervdokumentacio"
+  },
+  {
+    "type": "child",
+    "id": "35",
+    "nlName": "Ontwerpbegeleiding en projectmanagement",
+    "huName": "Tervezői művezetés és projektmenedzsment",
+    "nl": "https://www.werkbijons.eu/categorieen/interieurarchitect/ontwerpbegeleiding-en-projectmanagement/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/belsoepitesz/tervezoi-muvezetes-es-projektmenedzsment"
+  },
+  {
+    "type": "child",
+    "id": "36",
+    "nlName": "Materialen kiezen en een productspecificatie opstellen",
+    "huName": "Anyagkiválasztás és konszignáció",
+    "nl": "https://www.werkbijons.eu/categorieen/interieurarchitect/materialen-kiezen-en-een-productspecificatie-opstellen/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/belsoepitesz/anyagkivalasztas-es-konszignacio"
+  },
+  {
+    "type": "child",
+    "id": "64",
+    "nlName": "Stribfundering, plaatfundering en constructiebeton",
+    "huName": "Sávalap, lemezalap és szerkezetbetonozás",
+    "nl": "https://www.werkbijons.eu/categorieen/betonwerker/stribfundering-plaatfundering-en-constructiebeton/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/betonozas-betonmunkak-beton-betontechnologia/savalap-lemezalap-es-szerkezetbetonozas"
+  },
+  {
+    "type": "child",
+    "id": "65",
+    "nlName": "Tuinbeton, trottoirs en opritten",
+    "huName": "Kerti betonozás, járdák és kocsibeállók",
+    "nl": "https://www.werkbijons.eu/categorieen/betonwerker/tuinbeton-trottoirs-en-opritten/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/betonozas-betonmunkak-beton-betontechnologia/kerti-betonozas-jardak-es-kocsibeallok"
+  },
+  {
+    "type": "child",
+    "id": "66",
+    "nlName": "Zichtbeton en designbetonbekledingen",
+    "huName": "Látszóbeton és design betonburkolatok",
+    "nl": "https://www.werkbijons.eu/categorieen/betonwerker/zichtbeton-en-designbetonbekledingen/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/betonozas-betonmunkak-beton-betontechnologia/latszobeton-es-design-betonburkolatok"
+  },
+  {
+    "type": "child",
+    "id": "67",
+    "nlName": "Waterdicht beton en speciale betontechnieken",
+    "huName": "Vízzáró és speciális betontechnológiák",
+    "nl": "https://www.werkbijons.eu/categorieen/betonwerker/waterdicht-beton-en-speciale-betontechnieken/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/betonozas-betonmunkak-beton-betontechnologia/vizzaro-es-specialis-betontechnologiak"
+  },
+  {
+    "type": "child",
+    "id": "68",
+    "nlName": "Betonboren, betonzagen en diamanttechniek",
+    "huName": "Betonfúrás, betonvágás és gyémánttechnológia",
+    "nl": "https://www.werkbijons.eu/categorieen/betonwerker/betonboren-betonzagen-en-diamanttechniek/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/betonozas-betonmunkak-beton-betontechnologia/betonfuras-betonvagas-es-gyemanttechnologia"
+  },
+  {
+    "type": "child",
+    "id": "69",
+    "nlName": "Betonconstructies repareren, injecteren en spuitbeton",
+    "huName": "Betonszerkezet javítás, injektálás és torkret",
+    "nl": "https://www.werkbijons.eu/categorieen/betonwerker/betonconstructies-repareren-injecteren-en-spuitbeton/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/betonozas-betonmunkak-beton-betontechnologia/betonszerkezet-javitas-injektalas-es-torkret"
+  },
+  {
+    "type": "child",
+    "id": "70",
+    "nlName": "Transparant beton en betoncentrales",
+    "huName": "Transzportbeton gyártás és betonüzemek",
+    "nl": "https://www.werkbijons.eu/categorieen/betonwerker/transparant-beton-en-betoncentrales/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/betonozas-betonmunkak-beton-betontechnologia/transzportbeton-gyartas-es-betonuzemek"
+  },
+  {
+    "type": "child",
+    "id": "71",
+    "nlName": "Betonmixervervoer",
+    "huName": "Betonmixeres szállítás (Mixerbeton és földnedves beton szállítás)",
+    "nl": "https://www.werkbijons.eu/categorieen/betonwerker/betonmixervervoer/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/betonozas-betonmunkak-beton-betontechnologia/betonmixeres-szallitas"
+  },
+  {
+    "type": "child",
+    "id": "72",
+    "nlName": "Betonpompen en pumi",
+    "huName": "Betonpumpálás és pumi szolgáltatás",
+    "nl": "https://www.werkbijons.eu/categorieen/betonwerker/betonpompen-en-pumi/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/betonozas-betonmunkak-beton-betontechnologia/betonpumpalas-es-pumi-szolgaltatas"
+  },
+  {
+    "type": "child",
+    "id": "73",
+    "nlName": "Bekisting, steigers en bekistingssystemen",
+    "huName": "Zsaluzás, állványozás és zsalurendszer bérlés",
+    "nl": "https://www.werkbijons.eu/categorieen/betonwerker/bekisting-steigers-en-bekistingssystemen/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/betonozas-betonmunkak-beton-betontechnologia/zsaluzas-allvanyozas-es-zsalurendszer-berles"
+  },
+  {
+    "type": "child",
+    "id": "74",
+    "nlName": "Betonstaalbewerking en wapening",
+    "huName": "Betonacél feldolgozás, vashajlítás és armatúra gyártás",
+    "nl": "https://www.werkbijons.eu/categorieen/betonwerker/betonstaalbewerking-en-wapening/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/betonozas-betonmunkak-beton-betontechnologia/betonacel-feldolgozas-vashajlitas-es-armatura-gyartas"
+  },
+  {
+    "type": "child",
+    "id": "75",
+    "nlName": "Voorgefabriceerde betonelementen en transporters",
+    "huName": "Előregyártott betonelemek és transzporterek",
+    "nl": "https://www.werkbijons.eu/categorieen/betonwerker/voorgefabriceerde-betonelementen-en-transporters/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/betonozas-betonmunkak-beton-betontechnologia/eloregyartott-betonelemek-es-transzporterek"
+  },
+  {
+    "type": "child",
+    "id": "37",
+    "nlName": "Tegelwerk in badkamers en natte ruimtes",
+    "huName": "Fürdőszoba és vizeshelyiség hidegburkolás",
+    "nl": "https://www.werkbijons.eu/categorieen/tegelzetter-en-vloerlegger/tegelwerk-in-badkamers-en-natte-ruimtes/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/burkolo-es-csempezo/furdoszoba-es-vizeshelyiseg-hidegburkolas"
+  },
+  {
+    "type": "child",
+    "id": "38",
+    "nlName": "Tegelwerk voor terrassen en buitenruimtes",
+    "huName": "Terasz és kültéri hidegburkolás",
+    "nl": "https://www.werkbijons.eu/categorieen/tegelzetter-en-vloerlegger/tegelwerk-voor-terrassen-en-buitenruimtes/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/burkolo-es-csempezo/terasz-es-kulteri-hidegburkolas"
+  },
+  {
+    "type": "child",
+    "id": "39",
+    "nlName": "Grootformaat tegels plaatsen",
+    "huName": "Nagyméretű lapok burkolása (Giga és XXL burkolás)",
+    "nl": "https://www.werkbijons.eu/categorieen/tegelzetter-en-vloerlegger/grootformaat-tegels-plaatsen/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/burkolo-es-csempezo/nagymeregu-lapok-burkolasa"
+  },
+  {
+    "type": "child",
+    "id": "40",
+    "nlName": "Laminaat-, vinyl- en LVT-vloeren leggen",
+    "huName": "Melegburkolás (Laminált padló, Vinyl és LVT)",
+    "nl": "https://www.werkbijons.eu/categorieen/tegelzetter-en-vloerlegger/laminaat-vinyl-en-lvt-vloeren-leggen/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/burkolo-es-csempezo/melegburkolas-laminat-padlo-vinyl-es-lvt"
+  },
+  {
+    "type": "child",
+    "id": "41",
+    "nlName": "Parket leggen en renoveren",
+    "huName": "Hagyományos parketta lerakás és felújítás",
+    "nl": "https://www.werkbijons.eu/categorieen/tegelzetter-en-vloerlegger/parket-leggen-en-renoveren/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/burkolo-es-csempezo/hagyomanyos-parketta-lerakas-es-felujitas"
+  },
+  {
+    "type": "child",
+    "id": "42",
+    "nlName": "Vloer egaliseren en ondergrond voorbereiden",
+    "huName": "Aljzatkiegyenlítés és felület-előkészítés",
+    "nl": "https://www.werkbijons.eu/categorieen/tegelzetter-en-vloerlegger/vloer-egaliseren-en-ondergrond-voorbereiden/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/burkolo-es-csempezo/aljzatkiegyenlites-es-felulet-elokeszites"
+  },
+  {
+    "type": "child",
+    "id": "55",
+    "nlName": "Bestrating en buitenverharding",
+    "huName": "Térkövezés és kültéri burkolás",
+    "nl": "https://www.werkbijons.eu/categorieen/tegelzetter-en-vloerlegger/bestrating-en-buitenverharding/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/burkolo-es-csempezo/terkovezes-es-kulteri-burkolas"
+  },
+  {
+    "type": "child",
+    "id": "106",
+    "nlName": "Nieuwe tegelkachel ontwerpen en bouwen",
+    "huName": "Új cserépkályha tervezése és építése",
+    "nl": "https://www.werkbijons.eu/categorieen/bouwer-van-tegelkachels-en-haarden/nieuwe-tegelkachel-ontwerpen-en-bouwen/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/kalyhas-cserepkalyha-es-kandallo-epites/uj-cserepkalyha-tervezese-es-epitese"
+  },
+  {
+    "type": "child",
+    "id": "107",
+    "nlName": "Tegelkachel opnieuw opbouwen, repareren en reinigen",
+    "huName": "Cserépkályha átrakás, javítás és időszakos tisztítás",
+    "nl": "https://www.werkbijons.eu/categorieen/bouwer-van-tegelkachels-en-haarden/tegelkachel-opnieuw-opbouwen-repareren-en-reinigen/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/kalyhas-cserepkalyha-es-kandallo-epites/cserepkalyha-atrakas-javitas-es-tisztitas"
+  },
+  {
+    "type": "child",
+    "id": "108",
+    "nlName": "Inbouw van haarden en maatwerk haarden",
+    "huName": "Kandalló beépítés és egyedi látványkandallók készítése",
+    "nl": "https://www.werkbijons.eu/categorieen/bouwer-van-tegelkachels-en-haarden/inbouw-van-haarden-en-maatwerk-haarden/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/kalyhas-cserepkalyha-es-kandallo-epites/kandallo-beepites-es-egyedi-lanyvanykandallok"
+  },
+  {
+    "type": "child",
+    "id": "109",
+    "nlName": "Tuinkeukens, ovens en barbecues bouwen",
+    "huName": "Kerti konyhák, kemencék és grillezők építése",
+    "nl": "https://www.werkbijons.eu/categorieen/bouwer-van-tegelkachels-en-haarden/tuinkeukens-ovens-en-barbecues-bouwen/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/kalyhas-cserepkalyha-es-kandallo-epites/kerti-konyhak-kemencek-es-grillezok-epitese"
+  },
+  {
+    "type": "child",
+    "id": "43",
+    "nlName": "Binnenmuren schilderen en witten",
+    "huName": "Belső falfestés és tisztasági festés",
+    "nl": "https://www.werkbijons.eu/categorieen/schilder-en-behanger/binnenmuren-schilderen-en-witten/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/festo-mazolo-tapetazo/belso-falfestes-es-tisztasagi-festes"
+  },
+  {
+    "type": "child",
+    "id": "44",
+    "nlName": "Muren plamuren en herstellen",
+    "huName": "Glettelés és faljavítás",
+    "nl": "https://www.werkbijons.eu/categorieen/schilder-en-behanger/muren-plamuren-en-herstellen/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/festo-mazolo-tapetazo/gletteles-es-faljavitas"
+  },
+  {
+    "type": "child",
+    "id": "45",
+    "nlName": "Behangen met papier-, vinyl- en fotobehang",
+    "huName": "Tapétázás (Papír, Vinyl és Posztertapéta)",
+    "nl": "https://www.werkbijons.eu/categorieen/schilder-en-behanger/behangen-met-papier-vinyl-en-fotobehang/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/festo-mazolo-tapetazo/tapetazas-papir-vinyl-es-posztertapeta"
+  },
+  {
+    "type": "child",
+    "id": "46",
+    "nlName": "Hout en metaal schilderen",
+    "huName": "Mázolás (Ajtó, ablak, radiátor és kerítés)",
+    "nl": "https://www.werkbijons.eu/categorieen/schilder-en-behanger/hout-en-metaal-schilderen/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/festo-mazolo-tapetazo/mazolas-ajto-ablak-radiator-es-kerites"
+  },
+  {
+    "type": "child",
+    "id": "47",
+    "nlName": "Decoratief schilderwerk en sierlijsten",
+    "huName": "Díszítőfestés és stukkózás",
+    "nl": "https://www.werkbijons.eu/categorieen/schilder-en-behanger/decoratief-schilderwerk-en-sierlijsten/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/festo-mazolo-tapetazo/diszitofestes-es-stukkozas"
+  },
+  {
+    "type": "child",
+    "id": "48",
+    "nlName": "Gevels en buitenmuren schilderen",
+    "huName": "Homlokzatfestés és kültéri falak",
+    "nl": "https://www.werkbijons.eu/categorieen/schilder-en-behanger/gevels-en-buitenmuren-schilderen/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/festo-mazolo-tapetazo/homlokzatfestes-es-kulteri-falak"
+  },
+  {
+    "type": "child",
+    "id": "49",
+    "nlName": "Gipsplaten scheidingswanden plaatsen",
+    "huName": "Válaszfal építés és térelválasztás",
+    "nl": "https://www.werkbijons.eu/categorieen/gipsplaten-en-droogbouwer/gipsplaten-scheidingswanden-plaatsen/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/gipszkartonozas-szarazepites/valaszfal-epites-es-terelvalasztas"
+  },
+  {
+    "type": "child",
+    "id": "50",
+    "nlName": "Verlaagd plafond van gipsplaten",
+    "huName": "Álmennyezet készítés és mennyezet süllyesztés",
+    "nl": "https://www.werkbijons.eu/categorieen/gipsplaten-en-droogbouwer/verlaagd-plafond-van-gipsplaten/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/gipszkartonozas-szarazepites/almennyezet-keszites-es-mennyezet-sullyesztes"
+  },
+  {
+    "type": "child",
+    "id": "51",
+    "nlName": "Zolder afwerken met gipsplaten",
+    "huName": "Tetőtér beépítés és burkolás",
+    "nl": "https://www.werkbijons.eu/categorieen/gipsplaten-en-droogbouwer/zolder-afwerken-met-gipsplaten/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/gipszkartonozas-szarazepites/tetoter-beepites-es-burkolas"
+  },
+  {
+    "type": "child",
+    "id": "52",
+    "nlName": "Koof en led-sots voor indirecte verlichting",
+    "huName": "Rejtett világítás dobozolás és LED szigetek",
+    "nl": "https://www.werkbijons.eu/categorieen/gipsplaten-en-droogbouwer/koof-en-led-sots-voor-indirecte-verlichting/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/gipszkartonozas-szarazepites/rejtett-vilagitas-dobozolas-es-led-szigetek"
+  },
+  {
+    "type": "child",
+    "id": "53",
+    "nlName": "Leidingen en standleidingen wegwerken met gipsplaten",
+    "huName": "Csődobozolás és strang burkolás",
+    "nl": "https://www.werkbijons.eu/categorieen/gipsplaten-en-droogbouwer/leidingen-en-standleidingen-wegwerken-met-gipsplaten/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/gipszkartonozas-szarazepites/csodobozolas-es-strang-burkolas"
+  },
+  {
+    "type": "child",
+    "id": "54",
+    "nlName": "Gipsplaten rechtstreeks op de muur lijmen",
+    "huName": "Gipszkarton szárazvakolás (Fali ragasztás)",
+    "nl": "https://www.werkbijons.eu/categorieen/gipsplaten-en-droogbouwer/gipsplaten-rechtstreeks-op-de-muur-lijmen/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/gipszkartonozas-szarazepites/gipszkarton-szarazvakolas-fali-ragasztas"
+  },
+  {
+    "type": "child",
+    "id": "99",
+    "nlName": "Split- en multi-split airco installeren",
+    "huName": "Lakossági split és multi-split klíma telepítés",
+    "nl": "https://www.werkbijons.eu/categorieen/installateur-van-airco-en-warmtepompen/split-en-multi-split-airco-installeren/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/klimaszereles-es-legtechnika/lakossagi-klima-telepites-es-beuzemeles"
+  },
+  {
+    "type": "child",
+    "id": "100",
+    "nlName": "Airco reinigen, onderhouden en antibacterieel ontsmetten",
+    "huName": "Garanciális klímatisztítás, karbantartás és antibakteriális fertőtlenítés",
+    "nl": "https://www.werkbijons.eu/categorieen/installateur-van-airco-en-warmtepompen/airco-reinigen-onderhouden-en-antibacterieel-ontsmetten/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/klimaszereles-es-legtechnika/klimatisztitas-karbantartas-es-fertotlenites"
+  },
+  {
+    "type": "child",
+    "id": "101",
+    "nlName": "Airco repareren, foutcodes uitlezen en bijvullen",
+    "huName": "Klíma javítás, hibakód olvasás és gázutántöltés",
+    "nl": "https://www.werkbijons.eu/categorieen/installateur-van-airco-en-warmtepompen/airco-repareren-foutcodes-uitlezen-en-bijvullen/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/klimaszereles-es-legtechnika/klimajavitas-es-hutoanyag-toltes"
+  },
+  {
+    "type": "child",
+    "id": "102",
+    "nlName": "Industriële ventilatie, luchtkanalen en VRV/VRF-installaties",
+    "huName": "Ipari légtechnika, szellőzőrendszerek és VRV/VRF gépészet (B2B)",
+    "nl": "https://www.werkbijons.eu/categorieen/installateur-van-airco-en-warmtepompen/industriele-ventilatie-luchtkanalen-en-vrv-vrf-installaties/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/klimaszereles-es-legtechnika/ipari-legtechnika-es-szellozorendszerek"
+  },
+  {
+    "type": "child",
+    "id": "56",
+    "nlName": "Metselwerk en scheidingswanden",
+    "huName": "Falazás és válaszfal építés",
+    "nl": "https://www.werkbijons.eu/categorieen/metselaar/metselwerk-en-scheidingswanden/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/komuves/falazas-es-valaszfal-epites"
+  },
+  {
+    "type": "child",
+    "id": "57",
+    "nlName": "Muren handmatig of machinaal laten stukadoren",
+    "huName": "Vakolás és falelsimítás (Kézi és gépi)",
+    "nl": "https://www.werkbijons.eu/categorieen/metselaar/muren-handmatig-of-machinaal-laten-stukadoren/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/komuves/vakolas-es-falelsimitas"
+  },
+  {
+    "type": "child",
+    "id": "58",
+    "nlName": "Betonwerk, dekvloeren en ondervloeren",
+    "huName": "Betonozás, aljzatkészítés és esztrich",
+    "nl": "https://www.werkbijons.eu/categorieen/metselaar/betonwerk-dekvloeren-en-ondervloeren/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/komuves/betonozas-aljzatkeszites-es-esztrich"
+  },
+  {
+    "type": "child",
+    "id": "59",
+    "nlName": "Metselwerk voor schuttingen en tuinmuren",
+    "huName": "Kerítésépítés és lábazati munkák",
+    "nl": "https://www.werkbijons.eu/categorieen/metselaar/metselwerk-voor-schuttingen-en-tuinmuren/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/komuves/keritesepites-es-labazati-munkak"
+  },
+  {
+    "type": "child",
+    "id": "60",
+    "nlName": "Klein metselwerk, reparaties en sloopwerk",
+    "huName": "Kisebb kőműves javítások és bontás",
+    "nl": "https://www.werkbijons.eu/categorieen/metselaar/klein-metselwerk-reparaties-en-sloopwerk/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/komuves/kisebb-komuves-javitasok-es-bontas"
+  },
+  {
+    "type": "child",
+    "id": "111",
+    "nlName": "Inbouw en vervanging van kunststof ramen en deuren",
+    "huName": "Műanyag ablak és ajtó beépítés, csere",
+    "nl": "https://www.werkbijons.eu/categorieen/monteur-voor-ramen-deuren-en-zonwering/inbouw-en-vervanging-van-kunststof-ramen-en-deuren/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/nyilaszaro-es-arnyekolastechnika/muanyag-ablak-es-ajto-beepites-csere"
+  },
+  {
+    "type": "child",
+    "id": "112",
+    "nlName": "Houten en premium aluminium kozijnen",
+    "huName": "Fa és prémium alumínium nyílászárók gyártása, szerelése",
+    "nl": "https://www.werkbijons.eu/categorieen/monteur-voor-ramen-deuren-en-zonwering/houten-en-premium-aluminium-kozijnen/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/nyilaszaro-es-arnyekolastechnika/fa-es-aluminium-nyilaszaro-szereles"
+  },
+  {
+    "type": "child",
+    "id": "113",
+    "nlName": "Rolluiken plaatsen, repareren en motoriseren",
+    "huName": "Redőny szerelés, javítás és motorizálás (Alu és PVC)",
+    "nl": "https://www.werkbijons.eu/categorieen/monteur-voor-ramen-deuren-en-zonwering/rolluiken-plaatsen-repareren-en-motoriseren/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/nyilaszaro-es-arnyekolastechnika/redony-szereles-javitas-es-motorizalas"
+  },
+  {
+    "type": "child",
+    "id": "114",
+    "nlName": "Buitenzonwering met jaloezieën en luiken",
+    "huName": "Zsaluzia, zsalugáter és modern külső árnyékolók",
+    "nl": "https://www.werkbijons.eu/categorieen/monteur-voor-ramen-deuren-en-zonwering/buitenzonwering-met-jaloezieen-en-luiken/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/nyilaszaro-es-arnyekolastechnika/zsaluzia-zsalugater-es-kulteri-arnyekolok"
+  },
+  {
+    "type": "child",
+    "id": "115",
+    "nlName": "Horren plaatsen en repareren",
+    "huName": "Szúnyoghálók beépítése és javítása (Fix, rolós, pliszé)",
+    "nl": "https://www.werkbijons.eu/categorieen/monteur-voor-ramen-deuren-en-zonwering/horren-plaatsen-en-repareren/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/nyilaszaro-es-arnyekolastechnika/szunyoghalo-beepites-es-javitas"
+  },
+  {
+    "type": "child",
+    "id": "116",
+    "nlName": "Binnenzonwering",
+    "huName": "Beltéri árnyékolás (Szalagfüggöny, roletta, reluxa)",
+    "nl": "https://www.werkbijons.eu/categorieen/monteur-voor-ramen-deuren-en-zonwering/binnenzonwering/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/nyilaszaro-es-arnyekolastechnika/belteri-arnyekolas-roletta-reluxa-szalagfuggony"
+  },
+  {
+    "type": "child",
+    "id": "117",
+    "nlName": "Zonwering voor terras en pergola's",
+    "huName": "Napellenzők, pergolák és teraszárnyékolás",
+    "nl": "https://www.werkbijons.eu/categorieen/monteur-voor-ramen-deuren-en-zonwering/zonwering-voor-terras-en-pergola-s/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/nyilaszaro-es-arnyekolastechnika/napellenzok-pergolak-es-teraszarnyekolas"
+  },
+  {
+    "type": "child",
+    "id": "118",
+    "nlName": "Afbouw, isolatie en sloten vervangen bij ramen en deuren",
+    "huName": "Nyílászáró javítás, szigetelés, zárcsere és ablakbeállítás",
+    "nl": "https://www.werkbijons.eu/categorieen/monteur-voor-ramen-deuren-en-zonwering/afbouw-isolatie-en-sloten-vervangen-bij-ramen-en-deuren/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/nyilaszaro-es-arnyekolastechnika/nyilaszaro-javitas-szigeteles-es-ablakbeallitas"
+  },
+  {
+    "type": "child",
+    "id": "119",
+    "nlName": "Garagedeuren montage, automatisering en service",
+    "huName": "Garázskapu szerelés, automatizálás és szerviz",
+    "nl": "https://www.werkbijons.eu/categorieen/monteur-voor-ramen-deuren-en-zonwering/garagedeuren-montage-automatisering-en-service/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/nyilaszaro-es-arnyekolastechnika/garazskapu-szereles-automatizalas-es-szerviz"
+  },
+  {
+    "type": "child",
+    "id": "61",
+    "nlName": "Epoxyvloer in garage of werkplaats",
+    "huName": "Garázs és műhely műgyantázás",
+    "nl": "https://www.werkbijons.eu/categorieen/specialist-in-epoxy-en-gietvloeren/epoxyvloer-in-garage-of-werkplaats/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/mugyantapadlo-keszito-ipari-padlo-specialista/garazs-es-muhely-mugyantazas"
+  },
+  {
+    "type": "child",
+    "id": "62",
+    "nlName": "Gietvloer voor woningen",
+    "huName": "Design és lakossági öntött műgyantapadló",
+    "nl": "https://www.werkbijons.eu/categorieen/specialist-in-epoxy-en-gietvloeren/gietvloer-voor-woningen/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/mugyantapadlo-keszito-ipari-padlo-specialista/design-es-lakossagi-ontott-mugyantapadlo"
+  },
+  {
+    "type": "child",
+    "id": "63",
+    "nlName": "Chemisch bestendige en ESD-vloeren",
+    "huName": "Vegyszerálló és ESD (Antisztatikus) műgyantapadló",
+    "nl": "https://www.werkbijons.eu/categorieen/specialist-in-epoxy-en-gietvloeren/chemisch-bestendige-en-esd-vloeren/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/mugyantapadlo-keszito-ipari-padlo-specialista/vegyszerallo-es-esd-antisztatikus-mugyanta-padlo"
+  },
+  {
+    "type": "child",
+    "id": "120",
+    "nlName": "Spoedbeglazing en thermische glasvervanging",
+    "huName": "SOS ablaküvegezés és hőszigetelő (Thermo) üvegcsere",
+    "nl": "https://www.werkbijons.eu/categorieen/glaszetter/spoedbeglazing-en-thermische-glasvervanging/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/uveges-es-uvegtechnikai-munkak/sos-ablakuvegezes-es-thermo-uvegcsere"
+  },
+  {
+    "type": "child",
+    "id": "121",
+    "nlName": "Kirakat- en portaalglas vervangen",
+    "huName": "Kirakatüvegezés és nagyméretű portálüvegek cseréje (B2B)",
+    "nl": "https://www.werkbijons.eu/categorieen/glaszetter/kirakat-en-portaalglas-vervangen/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/uveges-es-uvegtechnikai-munkak/kirakatuvegezes-es-portaluveg-csere"
+  },
+  {
+    "type": "child",
+    "id": "122",
+    "nlName": "Maatwerk spiegels en spiegelmontage",
+    "huName": "Egyedi tükör készítés, méretre vágás és fali tükör szerelés",
+    "nl": "https://www.werkbijons.eu/categorieen/glaszetter/maatwerk-spiegels-en-spiegelmontage/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/uveges-es-uvegtechnikai-munkak/egyedi-tukor-keszites-es-szereles"
+  },
+  {
+    "type": "child",
+    "id": "123",
+    "nlName": "Maatwerk glazen douchecabines en glazen wanden",
+    "huName": "Egyedi üveg zuhanykabinok, üvegajtók és üvegfalak",
+    "nl": "https://www.werkbijons.eu/categorieen/glaszetter/maatwerk-glazen-douchecabines-en-glazen-wanden/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/uveges-es-uvegtechnikai-munkak/egyedi-uveg-zuhanykabinok-es-uvegfalak"
+  },
+  {
+    "type": "child",
+    "id": "124",
+    "nlName": "Glazen balustrades, luifels en beloopbaar glas",
+    "huName": "Üvegkorlátok, üveg előtetők és járható üvegek kivitelezése",
+    "nl": "https://www.werkbijons.eu/categorieen/glaszetter/glazen-balustrades-luifels-en-beloopbaar-glas/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/uveges-es-uvegtechnikai-munkak/uvegkorlatok-es-uveg-elotetok"
+  },
+  {
+    "type": "child",
+    "id": "125",
+    "nlName": "Maatwerk glasbewerking voor keuken en meubelglas",
+    "huName": "Egyedi üvegmegmunkálás (Konyhai üveghátfalak, bútorüvegek)",
+    "nl": "https://www.werkbijons.eu/categorieen/glaszetter/maatwerk-glasbewerking-voor-keuken-en-meubelglas/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/uveges-es-uvegtechnikai-munkak/egyedi-uvegmegmunkalas-es-konyhai-uveghatfal"
+  },
+  {
+    "type": "child",
+    "id": "76",
+    "nlName": "Complete vernieuwing van elektrische installaties",
+    "huName": "Teljes körű hálózatfelújítás és alapszerelés",
+    "nl": "https://www.werkbijons.eu/categorieen/elektricien/complete-vernieuwing-van-elektrische-installaties/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/villanyszerelo-szakemberek/lakas-villanyszereles-es-vezetekcsere"
+  },
+  {
+    "type": "child",
+    "id": "77",
+    "nlName": "Storingsdiagnose, snelle service en kortsluitingsopsporing",
+    "huName": "Hibaelhárítás, gyorsszerviz és zárlatkeresés",
+    "nl": "https://www.werkbijons.eu/categorieen/elektricien/storingsdiagnose-snelle-service-en-kortsluitingsopsporing/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/villanyszerelo-szakemberek/sos-villanyszerelo-gyorsszerviz-hibaelharitas"
+  },
+  {
+    "type": "child",
+    "id": "78",
+    "nlName": "Aansluiten van schakelmateriaal en apparaten",
+    "huName": "Szerelvényezés és fogyasztók bekötése (Konnektor, lámpa, tűzhely)",
+    "nl": "https://www.werkbijons.eu/categorieen/elektricien/aansluiten-van-schakelmateriaal-en-apparaten/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/villanyszerelo-szakemberek/villanytuzhely-bekotes-es-szerelvenyezes-konektorok-lampak"
+  },
+  {
+    "type": "child",
+    "id": "79",
+    "nlName": "Erkend elektricien en verzwaring van de aansluiting",
+    "huName": "Regisztrált villanyszerelő és teljesítménybővítés (Amperbővítés)",
+    "nl": "https://www.werkbijons.eu/categorieen/elektricien/erkend-elektricien-en-verzwaring-van-de-aansluiting/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/villanyszerelo-szakemberek/regisztralt-villanyszerelo-amperbovites"
+  },
+  {
+    "type": "child",
+    "id": "80",
+    "nlName": "Smart home-systemen en automatisering",
+    "huName": "Okosotthon (Smart Home) rendszerek és automatizálás",
+    "nl": "https://www.werkbijons.eu/categorieen/elektricien/smart-home-systemen-en-automatisering/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/villanyszerelo-szakemberek/okosotthon-rendszerek-es-automatizalas"
+  },
+  {
+    "type": "child",
+    "id": "81",
+    "nlName": "Laagspanningsnetwerken, camera’s en intercoms",
+    "huName": "Gyengeáramú hálózatok, kamerák és kaputelefonok",
+    "nl": "https://www.werkbijons.eu/categorieen/elektricien/laagspanningsnetwerken-camera-s-en-intercoms/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/villanyszerelo-szakemberek/gyengearamu-halozatok-kamerak-es-kaputelefonok"
+  },
+  {
+    "type": "child",
+    "id": "82",
+    "nlName": "Zonnepanelen plaatsen en onderhouden",
+    "huName": "Napelem rendszer telepítés és karbantartás",
+    "nl": "https://www.werkbijons.eu/categorieen/elektricien/zonnepanelen-plaatsen-en-onderhouden/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/villanyszerelo-szakemberek/napelem-rendszer-telepites"
+  },
+  {
+    "type": "child",
+    "id": "83",
+    "nlName": "Elektromosautó-töltő telepítés",
+    "huName": "Elektromos autó töltő (EV) telepítés",
+    "nl": "https://www.werkbijons.eu/categorieen/elektricien/elektromosauto-tolto-telepites/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/villanyszerelo-szakemberek/elektromos-auto-tolto-telepites"
+  },
+  {
+    "type": "child",
+    "id": "84",
+    "nlName": "Elektrische veiligheidskeuring",
+    "huName": "Érintésvédelmi, szabványossági és tűzvédelmi felülvizsgálat (EBF, ÉV, VVF)",
+    "nl": "https://www.werkbijons.eu/categorieen/elektricien/elektrische-veiligheidskeuring/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/villanyszerelo-szakemberek/erintesvedelmi-szabvanyossagi-es-tuzvedelmi-felulvizsgalat"
+  },
+  {
+    "type": "child",
+    "id": "85",
+    "nlName": "Bliksembeveiliging en overspanningsbeveiliging",
+    "huName": "Villámvédelem és túlfeszültség-védelem kiépítése",
+    "nl": "https://www.werkbijons.eu/categorieen/elektricien/bliksembeveiliging-en-overspanningsbeveiliging/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/villanyszerelo-szakemberek/villamvedelem-es-tulfeszultseg-vedelem-kiepitese"
+  },
+  {
+    "type": "child",
+    "id": "86",
+    "nlName": "Elektrosmogmeting en afscherming",
+    "huName": "Elektroszmog mérés és árnyékolás",
+    "nl": "https://www.werkbijons.eu/categorieen/elektricien/elektrosmogmeting-en-afscherming/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/villanyszerelo-szakemberek/elektroszmog-meres-es-arnyekolas"
+  },
+  {
+    "type": "child",
+    "id": "87",
+    "nlName": "Tuindecoratieverlichting en gevelverlichting",
+    "huName": "Kerti- és medencevilágítás, térkő- és homlokzat-díszvilágítás",
+    "nl": "https://www.werkbijons.eu/categorieen/elektricien/tuindecoratieverlichting-en-gevelverlichting/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/villanyszerelo-szakemberek/kertvilagitas-es-diszvilagitas-szereles"
+  },
+  {
+    "type": "child",
+    "id": "88",
+    "nlName": "Industriële elektrotechniek, halverlichting en arbeidsfactorcorrectie",
+    "huName": "Ipari villanyszerelés, csarnokvilágítás és fázisjavítás (B2B)",
+    "nl": "https://www.werkbijons.eu/categorieen/elektricien/industriele-elektrotechniek-halverlichting-en-arbeidsfactorcorrectie/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/villanyszerelo-szakemberek/ipari-villanyszereles-es-csarnokvilagitas"
+  },
+  {
+    "type": "child",
+    "id": "89",
+    "nlName": "Spoedreparatie leidingbreuk en lekdetectie",
+    "huName": "SOS csőtörés elhárítás és műszeres csőrepedés keresés",
+    "nl": "https://www.werkbijons.eu/categorieen/loodgieter-gastechnicus-verwarmingsmonteur-en-installatietechniek/spoedreparatie-leidingbreuk-en-lekdetectie/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/viz-gaz-futes-szerelo-szakemberek/sos-csotores-elharitas-es-csorepedes-kereses"
+  },
+  {
+    "type": "child",
+    "id": "90",
+    "nlName": "Ontstoppen en camerainspectie van leidingen",
+    "huName": "Duguláselhárítás és kamerás csővizsgálat",
+    "nl": "https://www.werkbijons.eu/categorieen/loodgieter-gastechnicus-verwarmingsmonteur-en-installatietechniek/ontstoppen-en-camerainspectie-van-leidingen/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/viz-gaz-futes-szerelo-szakemberek/dugulaselharitas-es-kameras-csovizsgalat"
+  },
+  {
+    "type": "child",
+    "id": "91",
+    "nlName": "Loodgieterswerk en vervanging van sanitair",
+    "huName": "Vízvezeték-szerelés és szaniterek cseréje (Csaptelep, WC, kád)",
+    "nl": "https://www.werkbijons.eu/categorieen/loodgieter-gastechnicus-verwarmingsmonteur-en-installatietechniek/loodgieterswerk-en-vervanging-van-sanitair/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/viz-gaz-futes-szerelo-szakemberek/vizvezetek-szereles-es-szaniter-csere"
+  },
+  {
+    "type": "child",
+    "id": "92",
+    "nlName": "Reparatie en onderhoud van gasapparaten",
+    "huName": "Gázkészülék javítás, karbantartás és gázszerviz",
+    "nl": "https://www.werkbijons.eu/categorieen/loodgieter-gastechnicus-verwarmingsmonteur-en-installatietechniek/reparatie-en-onderhoud-van-gasapparaten/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/viz-gaz-futes-szerelo-szakemberek/gazkeszulek-javitas-es-gazszerviz"
+  },
+  {
+    "type": "child",
+    "id": "93",
+    "nlName": "Ontwerp, vergunning en MEO van gasnetten",
+    "huName": "Gázhálózat tervezés, engedélyeztetés és MEO (MEOH)",
+    "nl": "https://www.werkbijons.eu/categorieen/loodgieter-gastechnicus-verwarmingsmonteur-en-installatietechniek/ontwerp-vergunning-en-meo-van-gasnetten/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/viz-gaz-futes-szerelo-szakemberek/gazhalozat-tervezes-es-meo-ugyintezes"
+  },
+  {
+    "type": "child",
+    "id": "94",
+    "nlName": "Radiator- en vloerverwarming, systeemreiniging",
+    "huName": "Radiátoros és padlófűtés szerelés, rendszerátmosás",
+    "nl": "https://www.werkbijons.eu/categorieen/loodgieter-gastechnicus-verwarmingsmonteur-en-installatietechniek/radiator-en-vloerverwarming-systeemreiniging/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/viz-gaz-futes-szerelo-szakemberek/futes-szerele-es-padlofutes-tisztitas"
+  },
+  {
+    "type": "child",
+    "id": "95",
+    "nlName": "Warmtepomp- en klimaatsystemen",
+    "huName": "Hőszivattyú és klíma alapú fűtésrendszerek (Zöldenergia)",
+    "nl": "https://www.werkbijons.eu/categorieen/loodgieter-gastechnicus-verwarmingsmonteur-en-installatietechniek/warmtepomp-en-klimaatsystemen/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/viz-gaz-futes-szerelo-szakemberek/hoszivattyu-es-megujulo-energia-rendszerek"
+  },
+  {
+    "type": "child",
+    "id": "96",
+    "nlName": "Boiler installatie, ontkalking en vervanging",
+    "huName": "Bojler szerelés, vízkőtelenítés és csere (Gáz és villany)",
+    "nl": "https://www.werkbijons.eu/categorieen/loodgieter-gastechnicus-verwarmingsmonteur-en-installatietechniek/boiler-installatie-ontkalking-en-vervanging/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/viz-gaz-futes-szerelo-szakemberek/bojler-szereles-es-vizkotelenites"
+  },
+  {
+    "type": "child",
+    "id": "97",
+    "nlName": "Waterontharders en drinkwaterfilters installeren",
+    "huName": "Vízlágyító és ivóvíz-tisztító rendszerek telepítése",
+    "nl": "https://www.werkbijons.eu/categorieen/loodgieter-gastechnicus-verwarmingsmonteur-en-installatietechniek/waterontharders-en-drinkwaterfilters-installeren/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/viz-gaz-futes-szerelo-szakemberek/vizlagyito-es-ivoviz-tisztito-telepites"
+  },
+  {
+    "type": "child",
+    "id": "98",
+    "nlName": "Industriële installatietechniek en leidingwerk",
+    "huName": "Ipari gépészet, távhő és B2B csőhálózat szerelés",
+    "nl": "https://www.werkbijons.eu/categorieen/loodgieter-gastechnicus-verwarmingsmonteur-en-installatietechniek/industriele-installatietechniek-en-leidingwerk/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/viz-gaz-futes-szerelo-szakemberek/ipari-gepeszet-es-csorandszerek"
+  },
+  {
+    "type": "child",
+    "id": "103",
+    "nlName": "Kanaalvoeringen, rookgasafvoer en camera-inspectie",
+    "huName": "Kéménybélelés, kondenzációs kémények és kamerás vizsgálat",
+    "nl": "https://www.werkbijons.eu/categorieen/loodgieter-gastechnicus-verwarmingsmonteur-en-installatietechniek/kanaalvoeringen-rookgasafvoer-en-camera-inspectie/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/viz-gaz-futes-szerelo-szakemberek/kemenybeleles-kondenzacios-kemeny-szereles"
+  },
+  {
+    "type": "child",
+    "id": "104",
+    "nlName": "Ontluchten, waterzijdig inregelen en zonebesturing",
+    "huName": "Légtelenítés, beszabályozás és fűtési padló- és falfűtés zónázás",
+    "nl": "https://www.werkbijons.eu/categorieen/loodgieter-gastechnicus-verwarmingsmonteur-en-installatietechniek/ontluchten-waterzijdig-inregelen-en-zonebesturing/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/viz-gaz-futes-szerelo-szakemberek/futes-legtelenedes-es-hidraulikai-beszabalyozas"
+  },
+  {
+    "type": "child",
+    "id": "105",
+    "nlName": "Aansluiten van huishoudelijke apparaten",
+    "huName": "Háztartási gép bekötés és garanciális pecsételés (Mosógép, mosogatógép)",
+    "nl": "https://www.werkbijons.eu/categorieen/loodgieter-gastechnicus-verwarmingsmonteur-en-installatietechniek/aansluiten-van-huishoudelijke-apparaten/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/viz-gaz-futes-szerelo-szakemberek/mosogep-es-mosogatogep-bekotes"
+  },
+  {
+    "type": "child",
+    "id": "110",
+    "nlName": "Plaatsen en inbedrijfstellen van pelletkachels en luchtverwarmingskachels",
+    "huName": "Pellet kályhák, hordozható kandallók és légfűtéses kályhák beüzemelése",
+    "nl": "https://www.werkbijons.eu/categorieen/loodgieter-gastechnicus-verwarmingsmonteur-en-installatietechniek/plaatsen-en-inbedrijfstellen-van-pelletkachels-en-luchtverwarmingskachels/",
+    "hu": "https://www.szakmester.hu/#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/viz-gaz-futes-szerelo-szakemberek/pellet-kalyha-es-kandallo-bekotes-futesgapesz"
+  }
+]

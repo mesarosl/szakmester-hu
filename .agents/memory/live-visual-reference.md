@@ -8,3 +8,17 @@ Az országos felületek teljes vizuális egyezőségénél a renderelt éles mag
 **Why:** Az éles kiadás és a helyi forrás eltérhet. Egy betöltött overlay a saját feltételei miatt inaktív lehet; a jelenlétéből kikövetkeztetett menü, szakaszsorrend vagy biztosítási elhelyezés egymásnak ellentmondó javításokhoz vezetett.
 
 **How to apply:** Egy közös böngészős referenciában rögzítsük a tényleges menüt, szakaszsorrendet, főbb sablonokat, biztosítási blokkot és mobilmenüt. Ugyanezt a referenciát kapja minden országos segítő. A betöltött szkriptek feltételeit és a renderelt DOM-ot együtt ellenőrizzük; a helyi forrásból levont feltételezést ne nevezzük éles bizonyítéknak.
+
+## Betöltés és auditbizonyíték
+
+Kategóriaoldal hiányát csak a végső útvonal és a tartalom betöltése után állapítsd meg. Egy böngészőlapon ne induljanak párhuzamos navigációk. A HTTP 200 és a helyes canonical önmagában nem bizonyítja a megjelenő törzsszöveget.
+
+**Why:** Az éles összehasonlítás korai magyar pillanatfelvételei csak fejlécet/láblécet mutattak, és navigációs ütközések is előfordultak. Stabil betöltéssel a gyanús kategóriák címe és tartalma megjelent.
+
+**How to apply:** Várd meg az átirányítás végét, a várt H1-et és az érdemi oldalszöveget; az ütközött mérést ne sorold termékhibának. A végső lefedettséget az egyedi típus/azonosító/URL rekordokból számold, ne a részellenőrzésekből megmaradt összesítő mezőkből.
+
+A dia sorszáma és a bemutatott munkalépés száma nem feltétlenül azonos. A borító utáni második dia lehet az első munkalépés; ez nem lapozási hiba.
+
+**Why:** A magyar hatdiás munkabörze-bemutató korábbi összehasonlításában az 02/06 és az „1. Meghirdeted…” együttállását tévesen hibának minősítettük. Friss lapon az összes cím és az állapotjelzés helyesen változott.
+
+**How to apply:** Hibajavítás előtt léptesd végig a teljes bemutatót; az előző és következő tartalmat hasonlítsd össze, ne a munkalépés számát a diák számlálójával.

@@ -1,0 +1,69 @@
+{
+  "huParents": 139,
+  "nlParents": 139,
+  "nlChildren": 121,
+  "groups": [
+    {
+      "id": "haz",
+      "name": "Huis en wonen"
+    },
+    {
+      "id": "auto",
+      "name": "Auto en vervoer"
+    },
+    {
+      "id": "egyeb",
+      "name": "Overige vakgebieden"
+    }
+  ],
+  "missingHU": [],
+  "missingNL": [],
+  "slugDifferences": [
+    {
+      "id": "917",
+      "sourceSlug": "foldmeres",
+      "liveSlug": "foldmeres-geodezia",
+      "knownAlias": true
+    },
+    {
+      "id": "918",
+      "sourceSlug": "foldmunka-markolo-kotro",
+      "liveSlug": "foldmunka-gepi-tereprendezes-es-alapasas",
+      "knownAlias": true
+    },
+    {
+      "id": "934",
+      "sourceSlug": "kertepito-t-jrendez-",
+      "liveSlug": "kertepites-es-tajrendezes",
+      "knownAlias": true
+    },
+    {
+      "id": "935",
+      "sourceSlug": "kertesz-es-tajrendezo",
+      "liveSlug": "kerteszet-kertgondozas-es-fuvesites",
+      "knownAlias": true
+    },
+    {
+      "id": "944",
+      "sourceSlug": "ontozestechnika",
+      "liveSlug": "ontozorendszer-es-ontozestechnika",
+      "knownAlias": true
+    }
+  ],
+  "groupDifferences": [],
+  "emptyDescriptions": [],
+  "duplicateParentUrls": [],
+  "orphanChildren": [],
+  "descriptionWords": {
+    "parents": {
+      "min": 81,
+      "max": 149,
+      "average": 125
+    },
+    "children": {
+      "min": 64,
+      "max": 128,
+      "average": 100
+    }
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "root": {
+    "name": "Főoldal",
+    "functional": "Az öt gyors irány, a menük és a biztonságosan próbált térkép/kereső elérhető. Nyilvános profilok és feladatok mindkét oldalon szünetelnek.",
+    "visual": "Közös sötétkék–narancs fejléc, azonos jellegű öt képes panel. A holland cím hosszabb; a fejlécben nincs megadott helyi telefonszám. A reklámhelyek kialakítása eltér.",
+    "content": "NL 139 szakmát jelez; a magyar főoldali egyik promóció 149-et, miközben a csoportok összege és az élő fő kategórialista 139."
+  },
+  "categorieen": {
+    "name": "Szakmák áttekintése",
+    "functional": "Három csoport, fő szakmák és alkategória-linkek; a holland kereső timmer kifejezésre két találatot adott.",
+    "visual": "NL világos, nagy talpas betűs szerkesztőségi lista; HU eltérő kártyás/kategóriás megjelenés. Nem teljes vizuális egyezés.",
+    "content": "139 fő szakma azonosítója és csoportja egyezik. NL 121 részletes alkategóriaoldalt is tartalmaz."
+  },
+  "vakmensen": {
+    "name": "Szakemberkereső",
+    "functional": "Helyi szűrők és keresési preferenciák; nincs nyilvános profilkínálat. Holland tartományok szerepelnek magyar megyék helyett.",
+    "visual": "Közös témaszínek, de külön holland feliratok és elrendezési részletek.",
+    "content": "A holland felület a szolgáltatás tervezett működését magyarázza; jelenleg nem élő szakember-adatbázis."
+  },
+  "klussenmarkt": {
+    "name": "Munkabörze",
+    "functional": "Tájékoztató és szűrőnézet; nyilvános feladatok szünetelnek. Beküldést és jelentkezést nem teszteltünk.",
+    "visual": "A folyamatbemutató, képek és feliratok nem mindenben azonosak.",
+    "content": "NL feltételes, fejlesztés alatti működést ír le. Korrekció: a magyar lapozó helyesen működik. Az 01/06 borító után a 02/06 dián az első munkalépés következik; mind a hat dia címe és állapotjelzése megfelelően változik."
+  },
+  "werkzoekenden": {
+    "name": "Munkát keresők",
+    "functional": "A kereső külön oldalon megnyílik. NL országmező rögzítetten Nederland, helyi tartományokkal; kínálat nincs.",
+    "visual": "Közös arculati alap, eltérő címek és űrlap-/szűrőfelépítés.",
+    "content": "A magyar oldal embert kereső nézetként fogalmaz; a holland cím munkakeresésként. A célközönség megfogalmazását egyeztetni kell."
+  },
+  "tips": {
+    "name": "Tippek és cikkek",
+    "functional": "Az archívum megnyílik; NL nincs közzétett cikk. HU legalább egy gumiszerelési/kerékcsere-cikk látható.",
+    "visual": "NL üresállapot/tájékoztató, HU tényleges cikkkártya.",
+    "content": "Nem teljes tartalmi megfelelés. A magyar cikk holland, ellenőrzött megfelelője hiányzik."
+  },
+  "over-ons": {
+    "name": "Rólunk",
+    "functional": "Mindkét országban külön oldal és továbblépési hivatkozások.",
+    "visual": "A magyar küldetés/működés/kártyás blokkok nem azonosak a holland szerkesztőségi bemutatóval.",
+    "content": "HU Küldetésünk, Hogyan működik?, Ön is szakmester? részek; NL általános platformbemutató és útválasztó. Nem teljes, szakaszról szakaszra fordított megfelelő."
+  },
+  "contact": {
+    "name": "Kapcsolat",
+    "functional": "Mindkét oldalon LÁTHATÓ kapcsolatfelvételi űrlap. A holland küldés nem működő csatorna; a magyar nyilvános beküldés is szünetel. Üzenetet nem küldtünk.",
+    "visual": "HU képes fejléc és elérhetőségi blokkok; NL általános tájékoztató és további tárgymező az űrlapon.",
+    "content": "NL hitelesített telefon/e-mail/üzemeltetői adatok nincsenek közzétéve. A magyar oldalon megadott elérhetőségek nem tekinthetők automatikusan holland adatoknak."
+  },
+  "advertenties": {
+    "name": "Mesterek hirdetései",
+    "functional": "Hirdetőtábla/rovatok és üresállapot; valódi hirdetésbeküldést vagy jóváhagyást nem végeztünk.",
+    "visual": "NL saját rovatkártyás megoldás, nem teljesen azonos a magyar papírlapos táblával.",
+    "content": "NL a jövőbeli, jóváhagyott megjelenést magyarázza. A csomagjogosultság élő végrehajtását nem igazolja ez az olvasási audit."
+  },
+  "webshop": {
+    "name": "Webshop",
+    "functional": "Mindkét oldal megnyílik; valódi vásárlást, rendelést és fizetést nem teszteltünk. NL nincsenek közzétett termékek.",
+    "visual": "NL grafikus, kifejezetten nem eladó mintakártyát mutat; nem teljes HU-sablonegyezés.",
+    "content": "A termékcsoportok tájékoztató jellegűek; nem jelentenek működő boltot."
+  },
+  "inloggen": {
+    "name": "Belépés",
+    "functional": "Mindkét oldalon szüneteltetett belépés; hitelesítés és belépés utáni felület nem került tesztelésre.",
+    "visual": "NL látható saját belépőpanel, HU általános szüneteltetési tájékoztató.",
+    "content": "A szünet egyezik, a megjelenített felület eltér."
+  },
+  "registratie": {
+    "name": "Regisztráció – szerepválasztó",
+    "functional": "A három holland szerephez külön link van; regisztráció szünetel.",
+    "visual": "NL három szerepkártya, HU általános szüneteltetési oldal.",
+    "content": "Nem azonos nyitó tartalom, de a szerepek szakember / munkakereső / megrendelő."
+  },
+  "tarieven": {
+    "name": "Árjegyzék / csomagok",
+    "functional": "Oldal és ajánlási űrlap előnézete elérhető; rendelést/ajánlást nem küld.",
+    "visual": "NL három névtelen csomagkártya; HU négy megnevezett csomag. A kártyaszám sem egyezik.",
+    "content": "NL helyi csomagnevek, tartalom és díjak nincsenek közzétéve. Nem szabad jóváhagyás nélkül magyar díjakat átmásolni."
+  },
+  "privacy": {
+    "name": "Adatvédelem",
+    "functional": "A hivatkozás külön oldalt nyit.",
+    "visual": "NL fejezetstruktúra és hiányjelzések; HU tényleges tájékoztatószöveg.",
+    "content": "A holland oldal maga jelzi, hogy nincs hivatalos adatvédelmi tájékoztató. Nem kész jogi dokumentum."
+  },
+  "voorwaarden": {
+    "name": "ÁSZF / használati feltételek",
+    "functional": "A hivatkozás külön oldalt nyit.",
+    "visual": "NL témalistás előzetes oldal, nem a magyar dokumentum teljes helyi megfelelője.",
+    "content": "Holland, jóváhagyott feltételek hiányoznak. A magyar dokumentum megnyílása sem igazol jogi megfelelőséget."
+  },
+  "cookiebeleid": {
+    "name": "Cookie-tájékoztató",
+    "functional": "Az oldal megnyílik; az audit alatt cookie-választó overlay nem jelent meg.",
+    "visual": "NL táblázatokban közzé nem tett adatok jelzései vannak.",
+    "content": "Hivatalos holland cookie-leltár és tájékoztató hiányzik. Nem állítottuk, hogy a felsorolt kategóriák ténylegesen használatban vannak."
+  },
+  "impressum": {
+    "name": "Impresszum",
+    "functional": "Külön oldal, működő navigáció.",
+    "visual": "Kialakított fejezetek, de holland konkrét adatok nélkül.",
+    "content": "Helyi üzemeltetői és joghatósági adatok nincsenek közzétéve; jóváhagyás szükséges."
+  },
+  "registratie-vakman": {
+    "name": "Szakember-regisztráció",
+    "functional": "Mindkét országban saját oldalon látható űrlap; létrehozást nem végeztünk.",
+    "visual": "NL szakmaválasztó és egyszerűbb fiókmezők; HU eltérő fiókűrlap.",
+    "content": "NL nem a magyar teljes fiók/adatlap/csomag-folyamat megfelelője. Hiányzik a magyar jelszóismétlés, és a további regisztrációs lépések egyezése nincs igazolva."
+  },
+  "registratie-werkzoekende": {
+    "name": "Munkakereső-regisztráció",
+    "functional": "NL csak alap fiókadatok előnézete; HU részletes jelentkezési adatlap. Beküldés nem tesztelt.",
+    "visual": "A magyar többszakaszos adatlap nem jelenik meg holland megfelelőként.",
+    "content": "NL-ből hiányoznak a HU-n látható nyilvános név, telefon, lakóhely/régió, szakma/alkategória, munkavállalói helyzet, munkarend, bemutatkozás, tapasztalat és területi vállalás részletes mezői."
+  },
+  "registratie-opdrachtgever": {
+    "name": "Megrendelő-regisztráció",
+    "functional": "Saját űrlap előnézet, nincs igazolt fióklétrehozás.",
+    "visual": "NL szervezetmező és egyszerűbb adatlap; HU más felépítés.",
+    "content": "Nem azonos fiókűrlap és folyamat. Jelszóismétlés és a magyar további mezők/lépések megfelelése hiányos."
+  }
+}
