@@ -1,0 +1,85 @@
+.home-category-map-browser {
+  display: grid;
+  grid-template-columns: minmax(310px,.78fr) minmax(0,1.22fr);
+  gap: clamp(16px,2.2vw,28px);
+  width: min(100% - 40px,1280px);
+  margin: 34px auto 50px;
+  padding: clamp(14px,2vw,24px);
+  border: 1px solid #dfe3df;
+  background: #f0f1ec;
+  box-shadow: 0 18px 44px rgb(19 36 74 / 7%);
+}
+.home-category-map-browser__map {
+  position: sticky;
+  top: 16px;
+  align-self: start;
+  min-width: 0;
+  padding: 22px;
+  background: #13244a;
+  color: #f7f5ef;
+}
+.home-category-map-browser__map-copy > span { color: #ffad6c; font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.home-category-map-browser__map-copy h2 { margin: 12px 0 7px; color: #fffaf2; font: 600 clamp(23px,2.4vw,32px)/1.08 "Fraunces",Georgia,serif; }
+.home-category-map-browser__map-copy p { margin: 0 0 14px; color: #c7d1df; font-size: 12px; line-height: 1.6; }
+.home-category-map-browser__map-content { overflow: hidden; border: 1px solid #dce2e5; background: #fffefa; }
+.home-category-map-browser__map-content > .netherlands-map { padding: 12px 0; }
+.home-category-map-browser__map-content .netherlands-map__container { padding: 0 10px; }
+.home-category-map-browser__map-content .netherlands-map__intro { margin-bottom: 12px; }
+.home-category-map-browser__map-content .netherlands-map__intro h2 { font-size: 21px; }
+.home-category-map-browser__map-content .netherlands-map__intro p { font-size: 11px; }
+.home-category-map-browser__map-content .netherlands-map__visual { min-height: 300px; }
+.home-category-map-browser__map-content .netherlands-map__svg { max-height: 370px; }
+.home-category-map-browser__map-content .netherlands-map__province-panel { padding: 0 4px; }
+.home-category-map-browser__selected { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 13px 0 0; padding: 10px; background: #20345b; color: #f5ceb1; font-size: 11px; }
+.home-category-map-browser__selected strong { color: #fff8f1; }
+.home-category-map-browser__search-link { display: inline-flex; align-items: center; gap: 7px; margin-top: 14px; color: #ffad6c; font-size: 11px; font-weight: 800; text-decoration: none; }
+.home-category-map-browser__search-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.home-category-map-browser__catalog { min-width: 0; padding: clamp(19px,2.4vw,32px); background: #fffefa; }
+.home-category-map-browser__heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 17px; }
+.home-category-map-browser__heading > div > span { color: #a85228; font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.home-category-map-browser__heading h2 { margin: 7px 0; color: #13244a; font: 600 clamp(26px,3vw,38px)/1.06 "Fraunces",Georgia,serif; }
+.home-category-map-browser__heading p { margin: 0; color: #64717b; font-size: 12px; line-height: 1.55; }
+.home-category-map-browser__heading > a { display: inline-flex; flex: none; align-items: center; gap: 5px; color: #aa5121; font-size: 11px; font-weight: 800; text-decoration: none; }
+.home-category-map-browser__heading > a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.home-category-map-browser__search { display: flex; min-height: 43px; align-items: center; gap: 9px; padding: 0 11px; border: 1px solid #d5dbd9; background: #f8f8f4; color: #66717d; }
+.home-category-map-browser__search:focus-within { border-color: #c96a31; box-shadow: 0 0 0 3px rgb(249 115 22 / 12%); }
+.home-category-map-browser__search input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: #13244a; font: inherit; font-size: 12px; }
+.home-category-map-browser__search button { border: 0; background: transparent; color: #66717d; cursor: pointer; }
+.home-category-map-browser__tabs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin: 14px 0; border-bottom: 1px solid #d8ddda; }
+.home-category-map-browser__tabs button { display: flex; min-height: 45px; align-items: center; justify-content: space-between; gap: 5px; padding: 8px; border: 0; border-bottom: 3px solid transparent; background: transparent; color: #65717c; font: inherit; font-size: 10px; font-weight: 800; text-align: left; cursor: pointer; }
+.home-category-map-browser__tabs button[aria-selected=true] { border-bottom-color: #f97316; color: #13244a; }
+.home-category-map-browser__tabs small { display: grid; min-width: 21px; height: 21px; place-items: center; border-radius: 50%; background: #eef0eb; color: #697580; font: 700 9px "DM Sans",sans-serif; }
+.home-category-map-browser__grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(165px,1fr)); gap: 8px; }
+.home-category-map-browser__card { min-width: 0; padding: 9px; border: 1px solid #dce1dd; background: #fff; transition: border-color .18s ease,transform .18s ease; }
+.home-category-map-browser__card:hover { transform: translateY(-2px); border-color: #ce784a; }
+.home-category-map-browser__card-top { display: grid; grid-template-columns: 42px minmax(0,1fr); min-height: 42px; align-items: start; gap: 4px 8px; margin-bottom: 8px; }
+.home-category-map-browser__card-top > span { display: grid; width: 42px; height: 42px; flex: none; place-items: center; border: 1px solid #e0e3df; background: #fffefa; }
+.home-category-map-browser__card-top small { grid-column: 2; color: #78828a; font-size: 10px; text-align: left; }
+.home-category-map-browser__card-top > span { grid-row: span 2; }
+.home-category-map-browser__title { display: flex; min-width: 0; align-items: flex-start; justify-content: space-between; gap: 6px; color: #13244a; font-size: 12px; font-weight: 800; line-height: 1.4; overflow-wrap: anywhere; text-decoration: none; }
+.home-category-map-browser__description { margin: 0 0 10px; color: #56636c; font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+.home-category-map-browser__child-description { display: block; margin-top: 4px; color: #56636c; font-size: 11px; font-weight: 400; line-height: 1.5; }
+.home-category-map-browser__title svg { width: 14px; flex: none; color: #bd5d28; }
+.home-category-map-browser__title:hover { color: #a84f21; text-decoration: underline; text-underline-offset: 3px; }
+.home-category-map-browser__details { border-top: 1px solid #edf0ec; }
+.home-category-map-browser__details summary { padding-top: 5px; color: #727d84; font-size: 9px; cursor: pointer; }
+.home-category-map-browser__details summary:hover { color: #a44c20; }
+.home-category-map-browser__children { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; padding-top: 6px; border-top: 1px solid #edf0ec; }
+.home-category-map-browser__children a { max-width: 100%; padding: 4px 6px; background: #f2f3ef; color: #56636c; font-size: 9px; line-height: 1.3; text-decoration: none; }
+.home-category-map-browser__children a:hover { background: #f9eadf; color: #a44c20; }
+.home-category-map-browser__result-count { color: #697680; font-size: 11px; }
+.home-category-map-browser__empty { display: grid; min-height: 110px; place-items: center; border: 1px dashed #cfd6d1; color: #64717b; font-size: 12px; text-align: center; }
+.home-category-map-browser a:focus-visible,.home-category-map-browser button:focus-visible,.home-category-map-browser input:focus-visible { outline: 2px solid #f97316; outline-offset: 2px; }
+@media(max-width:900px) {
+  .home-category-map-browser { grid-template-columns: minmax(0,1fr); }
+  .home-category-map-browser__map { position: static; }
+  .home-category-map-browser__map-content { max-width: 700px; margin-inline: auto; }
+}
+@media(max-width:600px) {
+  .home-category-map-browser { width: min(100% - 28px,1280px); margin-block: 22px; padding: 10px; }
+  .home-category-map-browser__map { padding: 16px; }
+  .home-category-map-browser__catalog { padding: 19px 13px; }
+  .home-category-map-browser__heading { align-items: flex-start; flex-direction: column; gap: 9px; }
+  .home-category-map-browser__grid { grid-template-columns: 1fr; }
+  .home-category-map-browser__tabs button { flex-direction: column; align-items: flex-start; justify-content: center; font-size: 9px; }
+}

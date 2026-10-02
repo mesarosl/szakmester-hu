@@ -45,6 +45,7 @@ export function Footer({ paused = false }: { paused?: boolean }) {
                 <li><Link href="/" className="flex min-h-11 items-center hover:text-white">Főoldal</Link></li>
                 <li><Link href={MASTER_BASE_PATH} className="flex min-h-11 items-center hover:text-white">Szakmester kereső</Link></li>
                 <li><Link href={JOB_BASE_PATH} className="flex min-h-11 items-center hover:text-white">Munkabörze</Link></li>
+                <li><Link href="/munkat-keresok" className="flex min-h-11 items-center hover:text-white">Munkát keresők</Link></li>
                 <li><Link href="/tippek-trukkok" className="hover:text-white">Tippek és trükkök</Link></li>
                 <li><Link href={CATEGORY_BASE_PATH} className="hover:text-white">Mesterségek leírása</Link></li>
                 <li><Link href="/hirdetes-feladasa" className="hover:text-white">Hirdetés feladása</Link></li>

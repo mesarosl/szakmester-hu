@@ -9,6 +9,12 @@ Before replacing a live Loopia PHP file, compare its contents with the **reviewe
 
 **How to apply:** Identify the exact pre-change revision of the affected file, verify that the live copy matches it byte-for-byte, and only then do a narrow upload with readback. If the live file differs from that verified baseline, stop and reconcile the difference before publishing. Never upload mutable production data as part of this comparison.
 
+Stopping an authorized release worker does not establish that no remote files were written. A missing final receipt or absent workspace process is not a remote-state check.
+
+**Why:** A later guarded continuation found some newly introduced icon assets already present with the intended bytes, although the previous worker had not returned a publication result. The publisher safely verified and skipped them.
+
+**How to apply:** Preserve the original protected-file guards. Before continuing an interrupted release, inspect actual remote targets and accept already-present assets only when their bytes match the reviewed candidate; never overwrite a different remote file or infer rollback from cancellation. Count both identical skipped assets and committed/readback assets in the verification evidence.
+
 For frontend releases, a current workspace build is not necessarily a safe baseline for Loopia. Reproduce the live JS/CSS byte-for-byte from its original source plus any approved live-only edits before adding the requested change; keep unrelated workspace work out of the release.
 
 **Why:** The live site can contain a small targeted change to a generated bundle while the workspace has many newer, unpublished changes. Uploading the whole workspace build would silently publish those changes or undo the live-only edit.

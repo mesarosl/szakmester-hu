@@ -241,8 +241,82 @@ async function snapshot(outDir = process.argv[2], targetSites = SITES) {
     return results;
   } finally { client.close(); }
 }
+
+/* Fast refresh of entry/protected/current-bundle evidence while reusing a reviewed
+ * complete v3 media inventory. This performs read-only FTPS downloads only. */
+async function refreshEntryScope(outDir, targetSites = SITES, options = {}) {
+  if (!outDir || !path.isAbsolute(outDir) || !underTmp(outDir)) {
+    throw new Error("Absolute refresh directory under /tmp required");
+  }
+  if (!Array.isArray(targetSites) || !targetSites.length ||
+      targetSites.some((site) => !SITES.includes(site)) ||
+      new Set(targetSites).size !== targetSites.length) {
+    throw new Error("Invalid refresh site scope");
+  }
+  await fs.mkdir(outDir, { recursive: true, mode: 0o700 });
+  await fs.chmod(outDir, 0o700);
+  const client = options.client || new ftp.Client(30000);
+  const results = {};
+  try {
+    const env = options.environment || process.env;
+    await client.access({
+      host: env.FTP_HOST, user: env.FTP_USER, password: env.FTP_PASSWORD,
+      secure: true, secureOptions: { rejectUnauthorized: true },
+    });
+    for (const site of targetSites) {
+      const root = `/${site}.eu/public_html`;
+      const remotes = site === "werkbijons"
+        ? ["index.html", ...WERKBIJONS_STATIC_ROUTES.map((route) => `${route}/index.html`),
+          ".htaccess", "categorieen/index.php", "data/category-catalog.nl.json"]
+        : ["index.html", "index.php", ".htaccess", "php/country-category-seo.php"];
+      const records = [];
+      const saved = new Set();
+      async function save(remote, role, required = true) {
+        if (saved.has(remote)) return records.find((record) => record.remote === remote);
+        const local = path.join(outDir, site, ...remote.split("/"));
+        await fs.mkdir(path.dirname(local), { recursive: true, mode: 0o700 });
+        try {
+          await client.downloadTo(local, `${root}/${remote}`);
+        } catch (error) {
+          if (!required) return { remote, role, exists: false };
+          throw new Error(`Required live target is missing: ${site}.eu/${remote}: ${error.message}`);
+        }
+        await fs.chmod(local, 0o600);
+        const bytes = await fs.readFile(local);
+        const record = { remote, role, exists: true, sha256: sha256(bytes), bytes: bytes.length };
+        records.push(record);
+        saved.add(remote);
+        return record;
+      }
+      const entryRemotes = site === "werkbijons"
+        ? remotes.slice(0, 1 + WERKBIJONS_STATIC_ROUTES.length)
+        : ["index.html"];
+      for (const remote of entryRemotes) {
+        const role = site === "werkbijons" ? "html-entry" : "protected-live-baseline";
+        const entry = await save(remote, role, remote === "index.html");
+        if (!entry.exists) continue;
+        const bytes = await fs.readFile(path.join(outDir, site, ...remote.split("/")));
+        for (const match of bytes.toString("utf8").matchAll(ENTRY_ASSET)) {
+          await save(match[2].slice(1), "entry-bundle");
+        }
+      }
+      for (const remote of remotes.slice(entryRemotes.length)) {
+        await save(remote, site === "werkbijons"
+          ? "protected-controller-or-catalog" : "protected-live-baseline");
+      }
+      results[site] = records;
+    }
+    await fs.writeFile(
+      path.join(outDir, "baseline.json"),
+      `${JSON.stringify({ refreshedAt: new Date().toISOString(), ...results }, null, 2)}\n`,
+      { mode: 0o600 },
+    );
+    return results;
+  } finally { client.close(); }
+}
 module.exports = {
   snapshot,
+  refreshEntryScope,
   WERKBIJONS_STATIC_ROUTES,
   dependencyRemotes,
   localMediaInventory,

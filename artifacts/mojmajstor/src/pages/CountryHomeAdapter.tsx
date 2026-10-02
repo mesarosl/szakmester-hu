@@ -1,5 +1,7 @@
 import { ArrowUpRight, MapPin, ShieldCheck } from "lucide-react";
 import { Link } from "wouter";
+import { CountryHomeCategoryBrowser } from "@/pages/CountryHomeCategoryBrowser";
+import type { CountryCategory, CountryLocale } from "@/lib/country-catalogue";
 import { CountryHome } from "@workspace/country-platform";
 import type { CountryHomeProps } from "@workspace/country-platform";
 import { CountryRegionMap } from "@/components/home/countryMaps";
@@ -89,29 +91,42 @@ const placement3Copy:Record<CountryHomeLocale,{title:string;description:string}>
   "rs-cyr":{title:"Информативни простор",description:"Активан локални садржај за овај простор није потврђен."},
 };
 
-export function CountryRegionSlot({ code, locale, href, selectedRegion, onRegionSelect }: { code:string; locale:CountryHomeLocale; href:string; selectedRegion:string|null; onRegionSelect:(region:string)=>void }) {
+export function CountryRegionSlot({ code, locale, href, selectedRegion, onRegionSelect, groups, categories, categoryIndexHref }: {
+  code:string;
+  locale:CountryHomeLocale;
+  href:string;
+  selectedRegion:string|null;
+  onRegionSelect:(region:string)=>void;
+  groups:string[];
+  categories:{category:CountryCategory;href:string;shortDescription?:string;children:{id:number;name:string;href:string;shortDescription?:string}[]}[];
+  categoryIndexHref:string;
+}) {
   const status = localStatus[locale];
   const labels = mapText[locale];
   const formatRegion = (region:string) => formatCountryRegion(locale,region);
-  return <section className="country-home-map-slot" aria-labelledby="country-map-heading">
-    <div className="country-home-map-copy">
-      <span className="country-home-kicker"><MapPin size={14}/>{status.map}</span>
-       <h2 id="country-map-heading">{status.heading}</h2>
-      <p>{status.note}</p>
-      <Link className="country-home-map-link" href={href}>{status.masters}<ArrowUpRight size={16}/></Link>
-      {selectedRegion && <p className="country-home-map-selected">{formatRegion(selectedRegion)} · {status.unavailable}</p>}
+  return <section className="country-home-map-slot" aria-label={`${status.map} and service categories`}>
+    <div className="country-home-map-panel">
+      <div className="country-home-map-copy">
+        <span className="country-home-kicker"><MapPin size={14}/>{status.map}</span>
+        <h2 id="country-map-heading">{status.heading}</h2>
+        <p>{status.note}</p>
+        {selectedRegion && <p className="country-home-map-selected">{formatRegion(selectedRegion)} · {status.unavailable}</p>}
+        <Link className="country-home-map-link" href={href}>{status.masters}<ArrowUpRight size={16}/></Link>
+      </div>
+      <div className="country-home-map"><CountryRegionMap countryCode={code} selectedRegion={selectedRegion} onRegionSelect={onRegionSelect} formatRegion={formatRegion} labels={{legend:labels.legend,hover:labels.hover,selected:labels.selected,chooseRegion:labels.chooseRegion,mapUnavailable:labels.unavailable}}/></div>
     </div>
-    <div className="country-home-map"><CountryRegionMap countryCode={code} selectedRegion={selectedRegion} onRegionSelect={onRegionSelect} formatRegion={formatRegion} labels={{legend:labels.legend,hover:labels.hover,selected:labels.selected,chooseRegion:labels.chooseRegion,mapUnavailable:labels.unavailable}}/></div>
+    <CountryHomeCategoryBrowser locale={locale as CountryLocale} groups={groups} categories={categories} indexHref={categoryIndexHref}/>
   </section>;
 }
 
 export function CountryHomeAdapter({
-  code, locale, countryName, paths, groups, categoryCount, selectedRegion, onRegionSelect,
+  code, locale, countryName, paths, groups, categoryCount, selectedRegion, onRegionSelect, categoryLinks,
 }: {
   code:MarketCountry; locale:CountryHomeLocale; countryName:string; paths:Paths;
   groups:string[];
   categoryCount: number;
   selectedRegion:string|null; onRegionSelect:(region:string)=>void;
+  categoryLinks:{category:CountryCategory;href:string;shortDescription?:string;children:{id:number;name:string;href:string;shortDescription?:string}[]}[];
 }) {
   const masterFeed = useCountryPublicFeed(code, "masters", undefined, true);
   const jobsFeed = useCountryPublicFeed(code, "jobs", undefined, true);
@@ -228,7 +243,7 @@ export function CountryHomeAdapter({
         {label:locale==="si"?"Javni profili mojstrov":locale==="mk"?"Јавни профили на мајстори":locale==="rs-cyr"?"Јавни профили мајстора":"Javni profili majstora",value:masterStat},
         {label:locale==="si"?"Javni oglasi za delo":locale==="mk"?"Јавни огласи за работа":locale==="rs-cyr"?"Јавни огласи за посао":"Javni oglasi za posao",value:jobsStat},
      ],
-     regionSlot:<CountryRegionSlot code={code} locale={locale} href={paths.masters} selectedRegion={selectedRegion} onRegionSelect={onRegionSelect}/>,
+     regionSlot:<CountryRegionSlot code={code} locale={locale} href={paths.masters} selectedRegion={selectedRegion} onRegionSelect={onRegionSelect} groups={groups} categories={categoryLinks} categoryIndexHref={paths.categories}/>,
       guideLinks:[
         {label:locale==="si"?"Brskajte po poklicih":locale==="mk"?"Прегледајте ги категориите":locale==="rs-cyr"?"Прегледајте категорије":"Pregledajte kategorije",href:paths.categories},
         {label:locale==="si"?"Nasveti in vodniki":locale==="mk"?"Совети и водичи":locale==="rs-cyr"?"Савети и водичи":"Savjeti i vodiči",href:paths.tips},
@@ -236,12 +251,6 @@ export function CountryHomeAdapter({
       ],
      publicFeeds,
      reassuranceCards:reassuranceCopy[locale],
-    topBanner:<section className="country-tips-promo country-category-promo" aria-labelledby="country-category-promo-title">
-      <img src={`${import.meta.env.BASE_URL}images/country-hero-masters.jpg`} alt={features.promoAlt} loading="lazy"/>
-      <div><span>{copy.categoriesTitle}</span><h2 id="country-category-promo-title">{copy.categoriesDescription}</h2><p>{countryName}</p>
-        <div className="country-category-promo__groups">{content.categories.map(card => <Link key={card.title} href={card.href}><strong>{card.title}</strong><span>{card.action}<ArrowUpRight size={16}/></span></Link>)}</div>
-      </div>
-    </section>,
     extraSections:<>
       <section className="country-home-visibility" aria-labelledby="country-visibility-heading">
         <span className="country-home-kicker">{copy.audienceTitle}</span><h2 id="country-visibility-heading">{copy.profilesTitle}</h2><p>{copy.profilesEmpty}</p>
@@ -250,10 +259,16 @@ export function CountryHomeAdapter({
       </section>
       {referralSection}{placement3}{insuranceSection}
     </>,
-      middleBanner:<section className="country-tips-promo" aria-labelledby="country-tips-promo-title">
-        <div><span>{tipsPromoCopy[locale].label}</span><h2 id="country-tips-promo-title">{tipsPromoCopy[locale].title}</h2><p>{tipsPromoCopy[locale].description}</p></div>
-        <Link href={paths.tips}>{tipsPromoCopy[locale].action}<ArrowUpRight size={17}/></Link>
-      </section>,
+      middleBanner:<>
+        <section className="country-tips-promo" aria-labelledby="country-tips-promo-title">
+          <div><span>{tipsPromoCopy[locale].label}</span><h2 id="country-tips-promo-title">{tipsPromoCopy[locale].title}</h2><p>{tipsPromoCopy[locale].description}</p></div>
+          <Link href={paths.tips}>{tipsPromoCopy[locale].action}<ArrowUpRight size={17}/></Link>
+        </section>
+        <section className="country-category-group-links" aria-label={copy.categoriesTitle}>
+          <span>{copy.categoriesTitle}</span>
+          <div>{content.categories.map(card => <Link key={card.title} href={card.href}><strong>{card.title}</strong><span>{card.action}<ArrowUpRight size={16}/></span></Link>)}</div>
+        </section>
+      </>,
   };
       return <div className="country-home-adapter" lang={locale==="si"?"sl":locale==="hr"?"hr":locale==="ba"?"bs":locale==="mk"?"mk":locale==="rs-cyr"?"sr-Cyrl":"sr-Latn"}><CountryHome {...props}/></div>;
 }

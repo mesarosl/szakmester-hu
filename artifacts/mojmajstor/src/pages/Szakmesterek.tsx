@@ -8,6 +8,7 @@ import { AdBanner } from "@/components/home/AdBanner";
 import { Search, MapPin, UserCheck, Star, ChevronDown, X, ExternalLink } from "lucide-react";
 import { Link } from "wouter";
 import { SZAKMESTER_CATEGORY_GROUPS } from "@/lib/categories";
+import { CategoryIcon } from "@/lib/categoryIcons";
 import { searchSettlements } from "@/lib/hr-settlements";
 
 const publicAsset = (path: string) => `${import.meta.env.BASE_URL.replace(/\/$/, "")}/${path.replace(/^\//, "")}`;
@@ -282,7 +283,7 @@ function CategorySelector({ selectedGroup, selectedCategory, onGroupChange, onCa
                     : { background: "white", color: activeGroup.color, borderColor: activeGroup.color + "40" }
                 }
               >
-                <span>{cat.emoji}</span> {cat.name}
+                <CategoryIcon id={cat.slug} size={17} stroke="#1e3a8a" strokeWidth={1.5} className="shrink-0" /> {cat.name}
               </button>
             ))}
           </div>

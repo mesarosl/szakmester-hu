@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, ArrowUpRight, BookOpen, BriefcaseBusiness, Hammer, Search } from "lucide-react";
 import catalog from "@/data/category-catalog.nl.json";
+import { CategoryIcon } from "@/lib/categoryIcons";
 import "./CategoryJourneys.css";
 
 type CategoryGroup = { id: string; name: string };
@@ -200,7 +201,7 @@ function DirectoryPage() {
                 return (
                   <article className="category-journey__card" key={parent.id}>
                     <a className="category-journey__card-main" href={parentPath(parent)}>
-                      <span className="category-journey__card-mark"><BookOpen size={19} aria-hidden="true" /></span>
+                      <span className="category-journey__card-mark"><CategoryIcon id={parent.id} size={27} /></span>
                       <span className="category-journey__card-copy">
                         <strong>{parent.name}</strong>
                         <span>{parent.shortDescription}</span>
@@ -244,7 +245,17 @@ function CategoryDetail({ parent, child }: { parent: CategoryParent; child?: Cat
             {!child ? <span aria-current="page">{parent.name}</span> : <><a href={parentPath(parent)}>{parent.name}</a><span>/</span><span aria-current="page">{child.name}</span></>}
           </nav>
           <p className="category-journey__eyebrow">{group?.name ?? "BEROEP"} / VAKGIDS</p>
-          <h1>{heading}</h1>
+          <div className="category-journey__detail-title">
+            <CategoryIcon
+              id={child?.id ?? parent.id}
+              sourceSlug={child?.sourceSlug}
+              parentId={parent.id}
+              parentSlug={parent.sourceSlug}
+              isChild={Boolean(child)}
+              size={25}
+            />
+            <h1>{heading}</h1>
+          </div>
           {(child?.shortDescription || parent.shortDescription) && <p className="category-journey__lead">{child?.shortDescription || parent.shortDescription}</p>}
         </div>
       </header>

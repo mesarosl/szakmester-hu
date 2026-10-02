@@ -1,5 +1,5 @@
-import { useEffect } from "react";
-import { Link } from "wouter";
+import { useEffect, useMemo } from "react";
+import { Link, useLocation, useSearch } from "wouter";
 import { CountryHome, type CountryHomeCopy } from "@workspace/country-platform";
 import "@workspace/country-platform/styles.css";
 import "@/country-parity.css";
@@ -8,9 +8,11 @@ import { countryPath, type PublicCountry } from "@/lib/country-routes";
 import { Car, HeartHandshake, Home as House, Shield, Star, TrendingUp } from "lucide-react";
 import { AustriaMap } from "@/components/home/AustriaMap";
 import { GermanyMap } from "@/components/home/GermanyMap";
-import { parentCategories } from "@/data/country-taxonomy";
-import { groupCountryCategories } from "@/lib/country-category-content";
+import { childCategories, parentCategories } from "@/data/country-taxonomy";
+import { getCountryCategoryLocalization, getCountryParentGroupId, groupCountryCategories } from "@/lib/country-category-content";
 import { useCountryPublicFeed } from "@/hooks/useCountryPublicFeed";
+import { parentPathSlug, childPathSlug } from "@/pages/CountryPublicPages";
+import { FachHomeCategoryBrowser } from "@/pages/FachHomeCategoryBrowser";
 
 type MarketCopy = {
   name: string;
@@ -124,6 +126,9 @@ const marketText: Record<PublicCountry, MarketCopy> = {
 };
 
 export function CountryHomeAdapter({ country }: { country: PublicCountry }) {
+  const [, setHomeLocation] = useLocation();
+  const homeSearch = useSearch();
+  const selectedRegion = useMemo(() => new URLSearchParams(homeSearch).get("region"), [homeSearch]);
   const text = marketText[country];
   const masterFeed = useCountryPublicFeed(country, "masters");
   const workerFeed = useCountryPublicFeed(country, "workers");
@@ -139,6 +144,28 @@ export function CountryHomeAdapter({ country }: { country: PublicCountry }) {
   });
   const market = country === "at" ? "at" : "de";
   const categories = groupCountryCategories(parentCategories, country);
+  const homeGroups = categories.map((group) => ({ id: group.id, label: group.label, count: group.items.length }));
+  const categoryEntries = parentCategories.map((parent) => {
+    const parentSlug = parentPathSlug(parent, country);
+    return {
+      id: parent.id,
+      name: parent[country],
+      groupId: getCountryParentGroupId(parent.id),
+      href: countryPath(country, `/categories/${parentSlug}`),
+      shortDescription: getCountryCategoryLocalization(country, "parents", parent.id)?.shortDescription,
+      children: childCategories.filter((child) => child.parentId === parent.id).map((child) => ({
+        id: child.id,
+        name: child[country],
+        href: countryPath(country, `/categories/${parentSlug}/${childPathSlug(child, country)}`),
+        shortDescription: getCountryCategoryLocalization(country, "children", child.id)?.shortDescription,
+      })),
+    };
+  });
+  const onRegionSelect = (region: string) => {
+    const next = selectedRegion === region ? null : region;
+    const root = countryPath(country, "/");
+    setHomeLocation(`${root}${next ? `?region=${encodeURIComponent(next)}` : ""}`);
+  };
   const profileState = masterFeed.isLoading || workerFeed.isLoading
     ? "loading"
     : masterFeed.error || workerFeed.error ? "error" : "ready";
@@ -179,7 +206,21 @@ export function CountryHomeAdapter({ country }: { country: PublicCountry }) {
       <span>Anzeige</span>
     </aside>
   );
-  const regionMap = country === "at" ? <AustriaMap /> : <GermanyMap />;
+  const regionMap = country === "at"
+    ? <AustriaMap selectedRegion={selectedRegion} onRegionSelect={onRegionSelect} />
+    : <GermanyMap selectedRegion={selectedRegion} onRegionSelect={onRegionSelect} />;
+  const mastersHref = countryPath(country, `/masters-search${selectedRegion ? `?region=${encodeURIComponent(selectedRegion)}` : ""}`);
+  const categoryMapAndBrowse = <FachHomeCategoryBrowser
+    country={country}
+    countryName={text.name}
+    groups={homeGroups}
+    categories={categoryEntries}
+    map={regionMap}
+    selectedRegion={selectedRegion}
+    mastersHref={mastersHref}
+    indexHref={countryPath(country, "/categories")}
+    onRegionSelect={onRegionSelect}
+  />;
   return <CountryHome
     brand="Fachmeister"
     countryName={text.name}
@@ -214,9 +255,9 @@ export function CountryHomeAdapter({ country }: { country: PublicCountry }) {
       href: countryPath(market, "/ads"),
       action: "Informationen ansehen",
     }}
-    regionSlot={regionMap}
-    topBanner={<>{bannerSlot("top")}{categoryShowcase}</>}
-    middleBanner={<>{bannerSlot("middle")}<CountryHomeTips country={market} countryName={text.name} /></>}
+    regionSlot={categoryMapAndBrowse}
+    topBanner={bannerSlot("top")}
+    middleBanner={<>{bannerSlot("middle")}<CountryHomeTips country={market} countryName={text.name} />{categoryShowcase}</>}
     extraSections={<>
       <CountryVisibilityNotice countryName={text.name} />
       <CountryReferralNotice countryName={text.name} />

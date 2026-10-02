@@ -21,7 +21,6 @@ const LOCALIZED_SECTIONS: Record<string, string> = {
   berufe: "gewerke",
   jobborse: "auftraege",
   werbematerialien: "werbung",
-  preise: "werbung",
   "inserat-aufgeben": "informationen",
   gewerke: "gewerke",
   auftraege: "auftraege",
@@ -97,6 +96,7 @@ export function normalizeCountrySection(segment: string): string {
 }
 
 export function countrySectionPath(country: PublicCountry, section: string): string {
+  if (section === "preise") return `/${country}/preise`;
   const normalized = normalizeCountrySection(section);
   const localized = LOCALIZED_SECTIONS[normalized] ?? LOCALIZED_SECTIONS[section] ?? section;
   return `/${country}/${localized}`;

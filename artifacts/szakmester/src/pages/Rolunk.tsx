@@ -29,6 +29,9 @@ export function Rolunk({ paused = false }: { paused?: boolean } = {}) {
       </div>
 
       <div className="container mx-auto px-4 py-12 max-w-5xl space-y-12">
+        {paused && <p role="status" className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-amber-900">
+          A nyilvános regisztráció és hirdetésfeladás átmenetileg szünetel. A bemutató és a működés leírása továbbra is elérhető.
+        </p>}
 
         {/* Küldetés */}
         <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 md:p-12">
@@ -63,7 +66,7 @@ export function Rolunk({ paused = false }: { paused?: boolean } = {}) {
         </div>
 
         {/* Valós, API-ból érkező platformadatok */}
-        {!paused && (stats ? (
+        {stats ? (
           <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
             {[
               { num: stats.totalMasters, label: "Regisztrált szakmester" },
@@ -84,10 +87,10 @@ export function Rolunk({ paused = false }: { paused?: boolean } = {}) {
           <p className="text-center text-sm text-gray-500" role="status">
             A platform statisztikái jelenleg nem érhetők el.
           </p>
-        ))}
+        )}
 
         {/* Hogyan működik */}
-        {!paused && <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 md:p-12">
+        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 md:p-12">
           <h2 className="text-2xl font-black text-[#0f1f4a] mb-8">Hogyan működik?</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
@@ -104,12 +107,14 @@ export function Rolunk({ paused = false }: { paused?: boolean } = {}) {
               </div>
             ))}
           </div>
-        </div>}
+        </div>
 
         {/* CTA */}
-        {!paused && <div className="bg-[#0f1f4a] rounded-2xl p-8 md:p-12 text-center text-white">
+        <div className="bg-[#0f1f4a] rounded-2xl p-8 md:p-12 text-center text-white">
           <h2 className="text-2xl font-black mb-3">Ön is szakmester?</h2>
-          <p className="text-blue-200 mb-8 max-w-xl mx-auto">Regisztráljon most és érjen el több ügyfelet! Az alap hirdetés teljesen ingyenes.</p>
+          <p className="text-blue-200 mb-8 max-w-xl mx-auto">{paused
+            ? "Ismerje meg a hirdetési és regisztrációs lehetőségeket. A tájékoztatók megnyithatók, az adatküldés jelenleg szünetel."
+            : "Regisztráljon most és érjen el több ügyfelet! Az alap hirdetés teljesen ingyenes."}</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/hirdetes-feladasa"
               className="inline-block bg-[#f97316] hover:bg-[#ea6c0a] text-white font-black px-8 py-3 rounded-xl transition-all">
@@ -120,7 +125,7 @@ export function Rolunk({ paused = false }: { paused?: boolean } = {}) {
               Kapcsolatfelvétel
             </Link>
           </div>
-        </div>}
+        </div>
       </div>
     </div>
   );

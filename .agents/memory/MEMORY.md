@@ -30,3 +30,4 @@
 - [Szakmester regisztrációs szerepkörök](registration-role-methods.md) — mesterek: e-mail vagy Google, külön adatlap és csomagválasztás; munkakeresők és megrendelők: e-mail, Google vagy Facebook.
 - [Offline lokalizációk](offline-localization.md) — reasoning-tokenkeret és biztonságos checkpoint: külön tartalomtípusok azonosítói átfedhetnek.
 - [Országos írásmód egységessége](country-script-consistency.md) — az URL-ben választott szerb írásmód a teljes felületre vonatkozzon, ne csak a törzsre és a SEO-ra.
+- [Footer tartalmának megőrzése](footer-content-preservation.md) — a működő link és cím mellett az oldalszakaszokat is ellenőrizd; a szünet ne helyettesítse a tájékoztatót.

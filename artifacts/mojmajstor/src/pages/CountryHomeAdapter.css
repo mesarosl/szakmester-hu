@@ -37,14 +37,25 @@
   }
 }
 .country-home-adapter .country-home-map-slot {
-  width: min(100% - 40px, 1160px);
-  margin: 46px auto 30px;
-  padding: clamp(22px, 4vw, 42px);
+  width: min(100% - 40px, 1280px);
+  margin: 34px auto 48px;
+  padding: clamp(14px, 2vw, 24px);
   display: grid;
-  grid-template-columns: minmax(240px, .8fr) minmax(0, 1.2fr);
-  gap: clamp(24px, 5vw, 64px);
-  align-items: center;
-  background: #12264a;
+  grid-template-columns: minmax(310px, .78fr) minmax(0, 1.22fr);
+  gap: clamp(16px, 2.2vw, 28px);
+  align-items: stretch;
+  background: #f0f1ec;
+  border: 1px solid #dfe3df;
+  box-shadow: 0 18px 44px rgb(19 36 74 / 7%);
+}
+.country-home-adapter .country-home-map-panel {
+  min-width: 0;
+  position: sticky;
+  top: 16px;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  background: #13244a;
   color: #f6f4ee;
 }
 .country-home-adapter .country-home-kicker {
@@ -58,13 +69,13 @@
   text-transform: uppercase;
 }
 .country-home-adapter .country-home-map-copy h2 {
-  margin: 18px 0 12px;
+  margin: 14px 0 10px;
   color: #fff8f1;
-  font: 700 clamp(28px, 3.3vw, 43px)/1.03 "Barlow Condensed", sans-serif;
-  text-transform: uppercase;
+  font: 700 clamp(24px, 2.6vw, 34px)/1.04 "Fraunces", Georgia, serif;
 }
 .country-home-adapter .country-home-map-copy p {
-  max-width: 360px;
+  max-width: 390px;
+  margin: 0 0 8px;
   color: #c3cee0;
   font-size: 13px;
   line-height: 1.65;
@@ -73,14 +84,56 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-top: 16px;
+  margin: 12px 0 16px;
   color: #ffae6b;
   font-size: 13px;
   font-weight: 800;
 }
 .country-home-adapter .country-home-map-selected { color: #f8c894 !important; font-weight: 700; }
-.country-home-adapter .country-home-map { min-width: 0; padding: 18px; background: #0d1f35; }
-.country-home-adapter .country-home-map svg { display: block; max-height: 330px; margin: auto; }
+.country-home-adapter .country-home-map-copy { padding: clamp(18px, 2.4vw, 30px) clamp(18px, 2.4vw, 30px) 0; }
+.country-home-adapter .country-home-map { min-width: 0; margin-top: auto; padding: 8px 16px 20px; background: #0d1f35; }
+.country-home-adapter .country-home-map svg { display: block; width: 100%; max-height: 390px; margin: auto; }
+.country-home-adapter .country-home-category-browser { min-width: 0; padding: clamp(20px, 2.5vw, 34px); background: #fffefa; }
+.country-home-adapter .country-home-category-browser__header { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 19px; }
+.country-home-adapter .country-home-category-browser__header h2 { margin: 7px 0 7px; color: #13244a; font: 600 clamp(25px, 3vw, 37px)/1.08 "Fraunces", Georgia, serif; }
+.country-home-adapter .country-home-category-browser__header p { max-width: 480px; margin: 0; color: #626f7c; font-size: 13px; line-height: 1.55; }
+.country-home-adapter .country-home-category-browser__index { display: inline-flex; flex: none; align-items: center; gap: 6px; padding: 10px 0; color: #b4511d; font-size: 12px; font-weight: 800; text-decoration: none; }
+.country-home-adapter .country-home-category-browser__index:hover { text-decoration: underline; text-underline-offset: 4px; }
+.country-home-adapter .country-home-category-browser__search { display: flex; height: 43px; align-items: center; gap: 10px; padding: 0 12px; border: 1px solid #d5dbd9; background: #f8f8f4; color: #65727c; }
+.country-home-adapter .country-home-category-browser__search:focus-within { border-color: #c96a31; box-shadow: 0 0 0 3px rgb(249 115 22 / 12%); }
+.country-home-adapter .country-home-category-browser__search input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: #13244a; font: inherit; font-size: 13px; }
+.country-home-adapter .country-home-category-browser__search button { display: grid; width: 28px; height: 28px; place-items: center; flex: none; border: 0; background: transparent; color: #66717b; cursor: pointer; }
+.country-home-adapter .country-home-category-browser__tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 15px 0; border-bottom: 1px solid #d8ddda; }
+.country-home-adapter .country-home-category-browser__tabs button { display: flex; min-height: 48px; align-items: center; justify-content: space-between; gap: 6px; padding: 9px 10px; border: 0; border-bottom: 3px solid transparent; background: transparent; color: #65717c; font: inherit; font-size: 12px; font-weight: 750; text-align: left; cursor: pointer; }
+.country-home-adapter .country-home-category-browser__tabs button[aria-selected="true"] { border-bottom-color: #f97316; color: #13244a; }
+.country-home-adapter .country-home-category-browser__tabs small { display: grid; min-width: 24px; height: 22px; place-items: center; border-radius: 20px; background: #eef0eb; color: #697580; font: 700 10px/1 "DM Sans", sans-serif; }
+.country-home-adapter .country-home-category-browser__tabs button:focus-visible,
+.country-home-adapter .country-home-category-browser__search button:focus-visible { outline: 2px solid #f97316; outline-offset: 2px; }
+.country-home-adapter .country-home-category-browser__count { margin: -3px 0 11px; color: #737e85; font-size: 11px; }
+.country-home-adapter .country-home-category-browser__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 8px; padding: 1px 5px 2px 1px; }
+.country-home-adapter .country-home-category-card { min-width: 0; padding: 9px; border: 1px solid #dce1dd; background: #fff; transition: border-color .18s ease, transform .18s ease; }
+.country-home-adapter .country-home-category-card:hover { transform: translateY(-2px); border-color: #d17a47; }
+.country-home-adapter .country-home-category-card__top { display: grid; grid-template-columns: 42px minmax(0,1fr); align-items: start; gap: 4px 8px; margin-bottom: 8px; }
+.country-home-adapter .country-home-category-card__icon { display: grid; grid-row: span 2; width: 42px; height: 42px; place-items: center; border: 1px solid #e0e3df; background: #f9faf7; }
+.country-home-adapter .country-home-category-card__meta { grid-column: 2; color: #78828a; font-size: 10px; text-align: left; }
+.country-home-adapter .country-home-category-card__title { display: flex; min-width: 0; align-items: flex-start; justify-content: space-between; gap: 6px; color: #13244a; font-size: 12px; font-weight: 800; line-height: 1.4; overflow-wrap: anywhere; text-decoration: none; }
+.country-home-adapter .country-home-category-card__description { margin: 0 0 10px; color: #56636c; font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+.country-home-adapter .country-home-category-card__child-description { display: block; margin-top: 4px; color: #56636c; font-size: 11px; font-weight: 400; line-height: 1.5; }
+.country-home-adapter .country-home-category-card__title svg { width: 14px; flex: none; color: #bd5d28; }
+.country-home-adapter .country-home-category-card__title:hover { color: #ad4f20; text-decoration: underline; text-underline-offset: 3px; }
+.country-home-adapter .country-home-category-card__details { border-top: 1px solid #edf0ec; }
+.country-home-adapter .country-home-category-card__details summary { padding-top: 5px; color: #727d84; font-size: 9px; cursor: pointer; }
+.country-home-adapter .country-home-category-card__details summary:hover { color: #a44c20; }
+.country-home-adapter .country-home-category-card__children { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; padding-top: 6px; border-top: 1px solid #edf0ec; }
+.country-home-adapter .country-home-category-card__children a { max-width: 100%; padding: 4px 6px; background: #f2f3ef; color: #56636c; font-size: 9px; line-height: 1.25; text-decoration: none; }
+.country-home-adapter .country-home-category-card__children a:hover { background: #f9eadf; color: #a44c20; }
+.country-home-adapter .country-home-category-browser__empty { display: grid; min-height: 120px; place-items: center; margin: 0; border: 1px dashed #cfd6d1; color: #64717b; font-size: 13px; text-align: center; }
+.country-home-adapter .country-category-group-links { width: min(100% - 40px, 1160px); margin: 0 auto 42px; padding: 22px; border-top: 2px solid #f97316; background: #f3f2ec; }
+.country-home-adapter .country-category-group-links > span { display: block; margin-bottom: 12px; color: #13244a; font: 600 21px/1.2 "Fraunces", Georgia, serif; }
+.country-home-adapter .country-category-group-links > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.country-home-adapter .country-category-group-links a { display: flex; min-height: 58px; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border: 1px solid #dce1dd; background: #fffefa; color: #13244a; font-size: 12px; text-decoration: none; }
+.country-home-adapter .country-category-group-links a span { display: inline-flex; align-items: center; gap: 6px; color: #aa5424; font-size: 10px; font-weight: 800; }
+.country-home-adapter .country-category-group-links a:hover { border-color: #c96a31; }
 .country-home-adapter .country-home-extra {
   width: min(100% - 40px, 1160px);
   margin: 0 auto;
@@ -335,10 +388,20 @@
     width: min(100% - 30px, 1160px);
     margin-block: 26px;
     grid-template-columns: 1fr;
-    gap: 14px;
-    padding: 22px;
+    gap: 12px;
+    padding: 12px;
   }
-  .country-home-adapter .country-home-map { padding: 10px; }
+  .country-home-adapter .country-home-map-panel { position: static; }
+  .country-home-adapter .country-home-map { padding: 8px 10px 14px; }
+  .country-home-adapter .country-home-map svg { max-height: 340px; }
+  .country-home-adapter .country-home-category-browser { padding: 20px 15px; }
+  .country-home-adapter .country-home-category-browser__header { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .country-home-adapter .country-home-category-browser__header h2 { font-size: 28px; }
+  .country-home-adapter .country-home-category-browser__grid { grid-template-columns: 1fr; }
+  .country-home-adapter .country-home-category-browser__tabs button { flex-direction: column; align-items: flex-start; justify-content: center; padding-inline: 6px; font-size: 10px; }
+  .country-home-adapter .country-home-category-browser__tabs small { min-width: 20px; height: 19px; }
+  .country-home-adapter .country-category-group-links { width: min(100% - 30px, 1160px); padding: 17px; }
+  .country-home-adapter .country-category-group-links > div { grid-template-columns: 1fr; }
   .country-home-adapter .country-home-extra {
     width: min(100% - 30px, 1160px);
     padding-block: 48px;

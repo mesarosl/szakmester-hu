@@ -1,4 +1,5 @@
 import type { ElementType } from "react";
+import { getApprovedCategoryIconPath } from "../../../../lib/category-icons/src";
 import {
   Zap, Droplets, Flame, Hammer, Paintbrush, Layers, Home, Lock,
   ShieldAlert, Thermometer, Wind, Sun, Waves, Droplet, LayoutDashboard,
@@ -9,7 +10,7 @@ import {
   PawPrint, Baby, Heart, Package, ChefHat, PartyPopper, Gem, Camera,
   Music2, Globe, BarChart2, Scale, Monitor, Share2, BookOpen,
   UtensilsCrossed, Store, CakeSlice, Apple, Stethoscope, Brain, Shield,
-  Palette, Star, MoreHorizontal, Triangle, Drill, Grid3x3, Recycle as RecycleIcon,
+  Palette, Star, MoreHorizontal, Triangle, Drill, Grid3x3,
   Paintbrush2, CircleDot, HardHat, PaintRoller,
 } from "lucide-react";
 import { ALL_CATEGORIES } from "@/lib/categories";
@@ -24,8 +25,15 @@ const ICON_MAP: Record<string, ElementType> = {
   "komuves":              HardHat,
   "vakolo":               PaintRoller,
   "gipszkartonos":        Layers,
+  "festo":                Paintbrush,
+  "tapetazo":             Paintbrush,
   "festo-mazolo":         Paintbrush,
+  "burkolo":              Grid3x3,
   "burkolo-csempéző":     Grid3x3,
+  "padlos":               Layers,
+  "acs":                  Hammer,
+  "tetofedo":             Triangle,
+  "szigetelo":            Layers,
   "acs-tetofedo":         Triangle,
   "asztalos":             Armchair,
   "lakatos":              Lock,
@@ -37,6 +45,10 @@ const ICON_MAP: Record<string, ElementType> = {
   "kutfuras":             Droplet,
   "beepitebutor":         LayoutDashboard,
   "garazskapu":           DoorOpen,
+  "ablakcsere":           AppWindow,
+  "lomtalanitaas":        Truck,
+  "fakivagas":            Drill,
+  "tuzifa":               Package,
   "takaritas":            Sparkles,
   "kertesz":              Leaf,
   "belsoepitesz":         Layout,
@@ -65,6 +77,7 @@ const ICON_MAP: Record<string, ElementType> = {
   "klimatoltes":          Snowflake,
   "futomubeallit":        Settings,
   "vontato":              Truck,
+  "vontatо":              Truck,
   "diagnosztika":         Activity,
   "muszaki":              ClipboardCheck,
   "teherszereleo":        Truck,
@@ -113,14 +126,13 @@ const ICON_MAP: Record<string, ElementType> = {
   "egyeb-svc":            MoreHorizontal,
 };
 
-const FALLBACK = Wrench;
-
 function idFromLabel(label: string): string | undefined {
-  return ALL_CATEGORIES.find((c) => c.label === label)?.id;
+  const normalized = label.trim().toLocaleLowerCase();
+  return ALL_CATEGORIES.find((c) => c.label.trim().toLocaleLowerCase() === normalized)?.id;
 }
 
 export interface CategoryIconProps {
-  id?: string;
+  id?: string | number;
   label?: string;
   size?: number;
   stroke?: string;
@@ -137,7 +149,15 @@ export function CategoryIcon({
   className,
 }: CategoryIconProps) {
   const resolvedId = id ?? (label ? idFromLabel(label) : undefined);
-  const Icon: ElementType = (resolvedId ? ICON_MAP[resolvedId] : undefined) ?? FALLBACK;
+  if (resolvedId !== undefined) {
+    const src = getApprovedCategoryIconPath(resolvedId, import.meta.env.BASE_URL);
+    if (src) return <img src={src} width={size} height={size} alt="" className={className} aria-hidden="true" />;
+    // Keep unmatched country categories 1049/1050 on their established local line art.
+    const LegacyIcon = Number(resolvedId) === 1049 ? Grid3x3 : Number(resolvedId) === 1050 ? Wrench : null;
+    if (LegacyIcon) return <LegacyIcon size={size} stroke={stroke} strokeWidth={strokeWidth} fill="none" className={className} aria-hidden="true" />;
+  }
+  const Icon: ElementType | undefined = resolvedId ? ICON_MAP[resolvedId] : undefined;
+  if (!Icon) return null;
   return (
     <Icon
       size={size}

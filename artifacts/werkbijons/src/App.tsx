@@ -1,7 +1,7 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import { ArrowUpRight, Briefcase, ChevronDown, MapPin, Menu, Shield, User, Wrench, X } from "lucide-react";
 import { SiFacebook, SiInstagram, SiTiktok, SiYoutube } from "react-icons/si";
-import { NetherlandsMap } from "@/components/NetherlandsMap";
+import { HomeCategoryMapBrowser } from "@/components/HomeCategoryMapBrowser";
 import { HomeInsurancePanel, SiteFooter } from "@/components/SiteFooter";
 import PausedPages from "@/pages/PausedPages";
 import CategoryJourneys from "@/pages/CategoryJourneys";
@@ -396,9 +396,7 @@ function App() {
             </div>
           </section>
           <div className="search-ribbon">Vakgebieden in Nederland · 139 beroepen in 3 groepen</div>
-          <div className="map-section" id="vakmensen">
-            <NetherlandsMap />
-          </div>
+          <div className="map-section" id="vakmensen"><HomeCategoryMapBrowser /></div>
 
           <aside className="editorial-middle-banner" aria-label="Advertentieplaatsing 2">
             <div className="editorial-shell editorial-promo-strip editorial-promo-strip--tips">

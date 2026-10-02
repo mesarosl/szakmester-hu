@@ -19,6 +19,7 @@ import { CookieKezeles } from "@/pages/CookieKezeles";
 import { Impresszum } from "@/pages/Impresszum";
 import { Szabalyzat } from "@/pages/Szabalyzat";
 import { MesterekHirdetesei, Webshop } from "@/pages/NewSections";
+import { HirdetesFeladasa } from "@/pages/HirdetesFeladasa";
 import { CATEGORY_BASE_PATH, categoryPath } from "@/lib/category-paths";
 import { MASTER_BASE_PATH, masterPath } from "@/lib/master-paths";
 import { JOB_BASE_PATH, jobPath } from "@/lib/job-paths";
@@ -46,6 +47,7 @@ export function PausedPublicRouter() {
         <Route path="/munkaborze"><Redirect to={JOB_BASE_PATH + (window.location.hash.includes("?") ? window.location.hash.slice(window.location.hash.indexOf("?")) : window.location.search)} /></Route>
         <Route path="/munkaborze/:id">{p => <Redirect to={jobPath(p.id)} />}</Route>
         <Route path="/mesterek-hirdetesei" component={MesterekHirdetesei} />
+         <Route path="/hirdetes-feladasa"><HirdetesFeladasa paused /></Route>
         <Route path="/webshop" component={Webshop} />
         <Route path="/reklamanyagok"><Redirect to="/kontakt" /></Route>
         <Route path="/regisztracio/mester"><RoleAccountRegistration role="master" /></Route>

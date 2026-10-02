@@ -7,11 +7,14 @@ import {
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
-import { CATEGORY_GROUPS, MUNKAKERESO_SPECIALTIES as SPECIALTIES_LIST, MUNKAKERESO_EMOJI_MAP as SPECIALTY_EMOJIS } from "@/lib/categories";
+import { CategoryIcon } from "@/lib/categoryIcons";
+import { CATEGORY_GROUPS, MUNKAKERESO_SPECIALTIES as SPECIALTIES_LIST } from "@/lib/categories";
 import { ShareButtons } from "@/components/shared/ShareButtons";
 import { getMojMajstorCountry, WORK_SUBMISSION_COPY } from "@/lib/country";
 
 const SPECIALTIES = SPECIALTIES_LIST;
+const getCategoryIconIdByLabel = (label: string) =>
+  CATEGORY_GROUPS.flatMap((group) => group.items).find((item) => item.label === label)?.id;
 type SubcategoryOption = { parentCategory: string; specialty: string; name: string };
 
 const STEPS = ["Fiók", "Születési év", "Tapasztalat", "Elérhetőség"];
@@ -73,6 +76,8 @@ export function MunkatKeresok() {
   };
   const [form, setForm] = useState(emptyForm);
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
+  const specialtyFilterIconId = getCategoryIconIdByLabel(specialtyFilter);
+  const formSpecialtyIconId = getCategoryIconIdByLabel(form.specialty);
 
   useEffect(() => {
     let active = true;
@@ -265,14 +270,16 @@ export function MunkatKeresok() {
             />
           </div>
           <div className="relative min-w-[160px]">
-            <Briefcase className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
+            {specialtyFilterIconId
+              ? <CategoryIcon id={specialtyFilterIconId} size={18} className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              : <Briefcase className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />}
             <select
               value={specialtyFilter}
               onChange={(e) => setSpecialtyFilter(e.target.value)}
               className="w-full pl-9 pr-8 h-10 text-sm border border-gray-200 rounded-md bg-white appearance-none focus:outline-none focus:ring-2 focus:ring-[#1e3a8a]"
             >
               <option value="">Összes szakterület</option>
-              {SPECIALTIES.map((s) => <option key={s} value={s}>{SPECIALTY_EMOJIS[s]} {s}</option>)}
+              {SPECIALTIES.map((s) => <option key={s} value={s}>{s}</option>)}
             </select>
             <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
           </div>
@@ -333,7 +340,6 @@ export function MunkatKeresok() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
             {seekers.flatMap((s, idx) => {
               const worker = s as typeof s & { parentCategory?: string; subcategory?: string };
-              const emoji = SPECIALTY_EMOJIS[s.specialty] ?? "💼";
               const revealed = revealedCard === s.id;
               const card = (
                 <div
@@ -610,7 +616,7 @@ export function MunkatKeresok() {
                          className={`w-full h-10 pl-3 pr-8 text-sm border rounded-md bg-white appearance-none focus:outline-none focus:ring-2 focus:ring-[#1e3a8a] ${formErrors.parentCategory ? "border-red-400" : "border-gray-200"}`}
                       >
                          <option value="">Odaberite kategoriju...</option>
-                         {CATEGORY_GROUPS.map((group) => <option key={group.id} value={group.label}>{group.emoji} {group.label}</option>)}
+                          {CATEGORY_GROUPS.map((group) => <option key={group.id} value={group.label}>{group.label}</option>)}
                       </select>
                       <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
                     </div>
@@ -623,13 +629,14 @@ export function MunkatKeresok() {
                          value={form.specialty}
                          disabled={!form.parentCategory}
                          onChange={(e) => setForm({ ...form, specialty: e.target.value, subcategory: "" })}
-                         className={`w-full h-10 pl-3 pr-8 text-sm border rounded-md bg-white appearance-none focus:outline-none focus:ring-2 focus:ring-[#1e3a8a] disabled:opacity-50 ${formErrors.specialty ? "border-red-400" : "border-gray-200"}`}
+                          className={`w-full h-10 ${formSpecialtyIconId ? "pl-10" : "pl-3"} pr-8 text-sm border rounded-md bg-white appearance-none focus:outline-none focus:ring-2 focus:ring-[#1e3a8a] disabled:opacity-50 ${formErrors.specialty ? "border-red-400" : "border-gray-200"}`}
                        >
                          <option value="">Odaberite specifičnu struku...</option>
                          {CATEGORY_GROUPS.find((group) => group.label === form.parentCategory)?.items.map((item) => (
-                           <option key={item.id} value={item.label}>{item.emoji} {item.label}</option>
+                            <option key={item.id} value={item.label}>{item.label}</option>
                          ))}
                        </select>
+                        {formSpecialtyIconId && <CategoryIcon id={formSpecialtyIconId} size={20} className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />}
                        <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
                      </div>
                      {formErrors.specialty && <p className="text-red-500 text-xs mt-1">{formErrors.specialty}</p>}

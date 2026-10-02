@@ -6,19 +6,15 @@ import { HAZ_TRADES, AUTO_TRADES, EGYEB_TRADES } from "@/lib/categories";
 import { CategoryIcon } from "@/lib/categoryIcons";
 import { AT_STATE_PATHS } from "./atData";
 import { DE_STATE_PATHS } from "./deData";
+import "./MapCategoryPicker.css";
 
 /* ─── Trade icon ────────────────────────────────────────────── */
 function TradeIcon({ id, label, country }: { id: string; label: string; country: "AT" | "DE" }) {
   return (
-    <Link href={`/meister?suche=${encodeURIComponent(label)}&land=${country}`}>
-      <div className="flex flex-col items-center gap-1.5 group cursor-pointer">
-        <div
-          className="w-14 h-14 rounded-full flex items-center justify-center shadow-sm group-hover:shadow-md group-hover:scale-110 transition-all duration-200 border-2 bg-white"
-          style={{ borderColor: "#1e3a8a33" }}
-        >
-          <CategoryIcon id={id} size={26} stroke="#1e3a8a" strokeWidth={1.5} />
-        </div>
-        <span className="text-[10px] font-semibold text-gray-600 text-center leading-tight max-w-[64px] group-hover:text-[#1e3a8a] transition-colors">
+    <Link className="fach-map-category-picker__trade" href={`/meister?suche=${encodeURIComponent(label)}&land=${country}`}>
+      <div className="fach-map-category-picker__tile">
+        <span className="fach-map-category-picker__icon"><CategoryIcon id={id} size={18} stroke="#1e3a8a" strokeWidth={1.5} /></span>
+        <span className="fach-map-category-picker__label">
           {label}
         </span>
       </div>
@@ -34,8 +30,7 @@ export function AustriaGermanyMap() {
   const [activeTab, setActiveTab] = useState<"haz" | "auto" | "egyeb">("haz");
 
   const paths = activeCountry === "AT" ? AT_STATE_PATHS : DE_STATE_PATHS;
-  const sorted = [...paths].sort((a, b) => b.masters - a.masters);
-  const maxMasters = sorted[0]?.masters ?? 1;
+  const regions = paths;
 
   const hoveredRegion  = paths.find((s) => s.id === hovered);
   const selectedRegion = paths.find((s) => s.id === selected);
@@ -52,19 +47,7 @@ export function AustriaGermanyMap() {
   function regionFill(state: (typeof paths)[0]) {
     if (selected === state.id) return activeCountry === "AT" ? "#c8102e" : "#FFCE00";
     if (hovered  === state.id) return "#fde68a";
-    const ratio = state.masters / maxMasters;
-    if (activeCountry === "AT") {
-      const r = Math.round(245 - ratio * (245 - 200));
-      const g = Math.round(245 - ratio * (245 - 16));
-      const b = Math.round(245 - ratio * (245 - 46));
-      return `rgb(${r},${g},${b})`;
-    } else {
-      // Sky blue (#bfdbfe) → vivid blue (#2563eb) — never goes to dark/black
-      const r = Math.round(191 - ratio * 154);
-      const g = Math.round(219 - ratio * 120);
-      const b = Math.round(254 - ratio * 19);
-      return `rgb(${r},${g},${b})`;
-    }
+    return activeCountry === "AT" ? "#f5cbd0" : "#d8e4ff";
   }
 
   function regionStroke(state: (typeof paths)[0]) {
@@ -125,10 +108,10 @@ export function AustriaGermanyMap() {
             Interaktive Karte
           </div>
           <h2 className="text-3xl md:text-4xl font-black text-[#0f1f4a]">
-            Finden Sie Handwerker in Ihrer Nähe!
+            Gewerke und Regionen entdecken
           </h2>
           <p className="text-gray-500 mt-2 max-w-xl mx-auto text-sm">
-            Klicken Sie auf ein Bundesland — sehen Sie sofort die lokalen Handwerker
+            Wählen Sie ein Bundesland, um die Region hervorzuheben. Profile und Inserate sind derzeit pausiert.
           </p>
 
           {/* Country toggle */}
@@ -245,15 +228,9 @@ export function AustriaGermanyMap() {
               <div className="flex items-center justify-between mt-2 px-1 text-xs text-gray-500">
                 <div className="flex items-center gap-3">
                   {activeCountry === "AT" ? (
-                    <>
-                      <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-sm inline-block bg-[#f5a0a8]" />Wenige</span>
-                      <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-sm inline-block bg-[#c8102e]" />Viele</span>
-                    </>
+                    <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-sm inline-block bg-[#f5cbd0]" />Bundesland</span>
                   ) : (
-                    <>
-                      <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-sm inline-block bg-[#dbeafe]" />Wenige</span>
-                      <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-sm inline-block bg-[#1e3a8a]" />Viele</span>
-                    </>
+                    <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-sm inline-block bg-[#d8e4ff]" />Bundesland</span>
                   )}
                 </div>
                 <span className="flex items-center gap-1">
@@ -277,17 +254,8 @@ export function AustriaGermanyMap() {
                   <div>
                     <div className="text-lg font-black">{displayRegion.name}</div>
                     <div className="text-xs opacity-70">
-                      {activeCountry === "AT" ? "🇦🇹 Österreich" : "🇩🇪 Deutschland"} — Bundesland
+                      {activeCountry === "AT" ? "🇦🇹 Österreich" : "🇩🇪 Deutschland"} — Region ausgewählt
                     </div>
-                  </div>
-                  <div className="text-center">
-                    <div
-                      className="text-3xl font-black"
-                      style={{ color: activeCountry === "AT" ? "#fbbf24" : "#FFCE00" }}
-                    >
-                      {displayRegion.masters}
-                    </div>
-                    <div className="text-xs opacity-70">Handwerker</div>
                   </div>
                   <Link href={`/meister?bundesland=${displayRegion.id}&land=${activeCountry}`}>
                     <button
@@ -303,29 +271,22 @@ export function AustriaGermanyMap() {
                 </div>
               ) : (
                 <p className="text-sm text-center py-1.5 opacity-70">
-                  🗺️ Klicken Sie auf ein Bundesland, um lokale Handwerker anzuzeigen!
+                  🗺️ Wählen Sie ein Bundesland, um die Region hervorzuheben. Profile und Inserate sind pausiert.
                 </p>
               )}
             </div>
 
-            {/* Top 5 */}
+            {/* Complete informational state list */}
             <div className="mt-4 bg-white rounded-xl overflow-hidden border shadow-sm">
               <div
                 className="text-white text-xs font-black uppercase px-4 py-2.5 tracking-widest flex items-center gap-2"
                 style={{ background: activeCountry === "AT" ? "#8b0000" : "#1e3a8a" }}
               >
-                <span>🏆</span> Top 5 Bundesländer — Handwerker
+                <span>🗺️</span> Alle Bundesländer — Kartenübersicht
               </div>
               <table className="w-full">
                 <tbody>
-                  {sorted.slice(0, 5).map((state, i) => {
-                    const rankColors = activeCountry === "AT"
-                      ? ["text-[#c8102e]","text-gray-400","text-amber-600","text-gray-300","text-gray-200"]
-                      : ["text-[#FFCE00]","text-gray-400","text-amber-600","text-gray-300","text-gray-200"];
-                    const barColors  = activeCountry === "AT"
-                      ? ["bg-[#c8102e]","bg-gray-400","bg-amber-500","bg-gray-300","bg-gray-200"]
-                      : ["bg-[#FFCE00]","bg-gray-400","bg-amber-500","bg-gray-300","bg-gray-200"];
-                    const pct = Math.round((state.masters / maxMasters) * 100);
+                  {regions.map((state) => {
                     const hoverBg = activeCountry === "AT" ? "bg-red-50" : "bg-yellow-50";
                     return (
                       <tr
@@ -337,20 +298,11 @@ export function AustriaGermanyMap() {
                         onMouseLeave={() => setHovered(null)}
                         onClick={() => setSelected(selected === state.id ? null : state.id)}
                       >
-                        <td className="px-4 py-2.5 w-8">
-                          <span className={`font-black text-base ${rankColors[i]}`}>{i + 1}.</span>
-                        </td>
                         <td className="py-2.5 font-semibold text-gray-800 text-sm">
                           {activeCountry === "AT" ? "🇦🇹" : "🇩🇪"} {state.name}
                         </td>
-                        <td className="px-4 py-2.5 text-right font-black text-sm whitespace-nowrap"
-                          style={{ color: activeCountry === "AT" ? "#c8102e" : "#333" }}>
-                          {state.masters} Handwerker
-                        </td>
-                        <td className="px-4 py-2.5 w-20">
-                          <div className="w-full bg-gray-100 rounded-full h-1.5">
-                            <div className={`${barColors[i]} h-1.5 rounded-full transition-all`} style={{ width: `${pct}%` }} />
-                          </div>
+                        <td className="px-4 py-2.5 text-right text-gray-500 text-xs whitespace-nowrap">
+                          Profile und Inserate pausiert
                         </td>
                       </tr>
                     );
@@ -360,7 +312,7 @@ export function AustriaGermanyMap() {
               <div className="px-4 py-2 border-t bg-gray-50 text-center">
                 <Link href={activeCountry === "AT" ? "/at" : "/de"}>
                   <span className="text-xs font-bold text-[#1e3a8a] hover:underline">
-                    Alle {activeCountry === "AT" ? "österreichischen" : "deutschen"} Bundesländer →
+                    Alle {activeCountry === "AT" ? "österreichischen" : "deutschen"} Bundesländer
                   </span>
                 </Link>
               </div>
@@ -407,13 +359,14 @@ export function AustriaGermanyMap() {
                   <span className="text-white/80 text-[11px] font-semibold hover:text-white transition-colors">Alle →</span>
                 </Link>
               </div>
-              <div className="bg-white px-4 py-4">
-                <div className="grid grid-cols-4 sm:grid-cols-5 gap-x-2 gap-y-3">
+              <details className="fach-map-category-picker" data-testid="map-category-picker">
+                <summary>Alle {currentTab.trades.length} {currentTab.label} anzeigen</summary>
+                <div className="fach-map-category-picker__list" aria-label={`${currentTab.label}: alle Gewerke`}>
                   {currentTab.trades.map((t) => (
                     <TradeIcon key={t.id} id={t.id} label={t.label} country={activeCountry} />
                   ))}
                 </div>
-              </div>
+              </details>
               <div className="bg-gray-50 border-t border-gray-100 px-4 py-3 flex items-center justify-between">
                 <span className="text-xs text-gray-400 font-medium">Klicken Sie auf einen Beruf zum Suchen</span>
                 <Link href={`/meister?land=${activeCountry}`}>

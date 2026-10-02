@@ -1,0 +1,130 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fraunces:wght@500;600&display=swap");
+
+[data-middle-section],
+.home-middle-guide,
+[data-home-middle-root="true"] > .managed-banner-slot[data-slot-number="2"] {
+  font-family: "DM Sans", sans-serif;
+}
+[data-middle-section] h2,
+.home-middle-guide h2 {
+  font-family: "Fraunces", Georgia, serif;
+  letter-spacing: -.04em;
+  line-height: 1.13;
+}
+.home-middle-guide {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 500px;
+  color: #f8f5ec;
+  background: #13244a;
+  overflow: hidden;
+}
+.home-middle-guide__content {
+  align-self: center;
+  width: min(100%, 650px);
+  margin-left: auto;
+  padding: 72px clamp(24px, 6vw, 100px) 72px 24px;
+}
+.home-middle-guide__eyebrow {
+  color: #f1b68d;
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .17em;
+}
+.home-middle-guide h2 {
+  margin: 18px 0 22px;
+  font-size: clamp(38px, 4.2vw, 62px);
+}
+.home-middle-guide p { max-width: 510px; color: #d2dbe8; line-height: 1.8; }
+.home-middle-guide__links { display: flex; gap: 14px 25px; flex-wrap: wrap; margin-top: 30px; }
+.home-middle-guide__links a {
+  color: #fff1dd;
+  font-size: 13px;
+  font-weight: 700;
+  border-bottom: 1px solid #e5ad86;
+  padding-bottom: 5px;
+}
+.home-middle-guide__links a:focus-visible { outline: 3px solid #f97316; outline-offset: 4px; }
+.home-middle-guide__visual { min-height: 500px; position: relative; margin: 0; }
+.home-middle-guide__visual img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+.home-middle-guide__visual figcaption {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  background: #f8f5ec;
+  color: #39485e;
+  padding: 9px 12px;
+  font-size: 11px;
+}
+[data-middle-section="promotions"] {
+  background: #f6f4ee;
+  padding-block: 75px;
+}
+[data-middle-section="promotions"] h2 { font-size: clamp(36px, 4vw, 56px); }
+[data-middle-section="promotions"] p.rounded-2xl {
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  padding: 32px 40px 32px min(42%, 440px);
+  color: #13244a;
+  font-weight: 600;
+  background: #e9e8df url("/images/hero-carpenter.jpg") left center / 38% auto no-repeat;
+  border: 1px solid #dcdedb;
+  border-radius: 5px;
+}
+[data-middle-section="stats"] {
+  border-color: #13244a;
+  background: #13244a;
+}
+[data-middle-section="stats"] strong {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 500;
+}
+[data-middle-section="jobs"] { background: #fffefa; padding-block: 90px; }
+[data-middle-section="jobs"] h2 { font-size: clamp(36px, 4vw, 54px); }
+[data-middle-section="jobs"] .rounded-2xl {
+  background: #f6f4ee;
+  border: 1px solid #dcdedb;
+  border-radius: 5px;
+}
+[data-middle-section="audiences"] { background: #e9eee9; padding-block: 90px; }
+[data-middle-section="audiences"] h2 { font-size: clamp(36px, 4vw, 54px); }
+[data-middle-section="audiences"] .grid > div {
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background-color: #13244a;
+  background-position: center;
+  background-size: cover;
+  border-radius: 4px;
+  color: #fff8ee;
+}
+[data-middle-section="audiences"] .grid > div:nth-child(1) { background-image: linear-gradient(0deg, #101d37 5%, #101d3766 80%), url("/images/hero-carpenter.jpg"); }
+[data-middle-section="audiences"] .grid > div:nth-child(2) { background-image: linear-gradient(0deg, #101d37 5%, #101d3766 80%), url("/images/hero-jobseeker.jpg"); }
+[data-middle-section="audiences"] .grid > div:nth-child(3) { background-image: linear-gradient(0deg, #101d37 5%, #101d3766 80%), url("/images/hero-garden.jpg"); }
+[data-middle-section="audiences"] .grid > div h3 { font-family: "Fraunces", Georgia, serif; font-size: 29px; color: #fff8ee; }
+[data-middle-section="audiences"] .grid > div p { color: #e5e5e5; }
+[data-middle-section="audiences"] .grid > div span { color: #f3c4a5; }
+[data-middle-section="masters"] { background: #f6f4ee; padding-block: 85px; }
+[data-middle-section="masters"] h2 { font-size: clamp(36px, 4vw, 54px); }
+[data-middle-section="categories"] { background: #e9eee9; }
+[data-home-middle-root="true"] > .managed-banner-slot[data-slot-number="2"] { background: #f6f4ee; padding-block: 26px; }
+@media (max-width: 700px) {
+  .home-middle-guide { grid-template-columns: 1fr; }
+  .home-middle-guide__content { padding: 60px 25px; margin: 0; }
+  .home-middle-guide__visual { min-height: 270px; }
+  [data-middle-section="promotions"],
+  [data-middle-section="jobs"],
+  [data-middle-section="audiences"],
+  [data-middle-section="masters"] { padding-block: 60px; }
+  [data-middle-section="promotions"] p.rounded-2xl {
+    display: block;
+    min-height: 290px;
+    padding: 210px 22px 24px;
+    background-position: center top;
+    background-size: auto 190px;
+  }
+  [data-middle-section="audiences"] .grid > div { min-height: 340px; }
+}

@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import { CATEGORY_GROUPS } from "@/lib/categories";
+import { CategoryIcon } from "@/lib/categoryIcons";
 import { getTopAdKeywords, getAllAdKeywords } from "@/lib/seoKeywords";
 
 const PLANS = [
@@ -185,22 +186,25 @@ export function HirdetesFeladasa() {
                 {/* Kategória dropdown — csoportosítva */}
                 <div>
                   <label className="text-sm font-semibold text-gray-700 mb-1 block">Szakma / kategória</label>
-                  <select
-                    value={form.categorySlug}
-                    onChange={handleCategoryChange}
-                    className="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm bg-white text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#1e3a8a] focus:border-transparent"
-                  >
-                    <option value="">— Válasszon szakmát —</option>
-                    {CATEGORY_GROUPS.map((group) => (
-                      <optgroup key={group.id} label={`${group.emoji} ${group.label}`}>
-                        {group.items.map((cat) => (
-                          <option key={cat.id} value={cat.id}>
-                            {cat.emoji} {cat.label}
-                          </option>
-                        ))}
-                      </optgroup>
-                    ))}
-                  </select>
+                  <div className="flex items-center gap-3">
+                    <select
+                      value={form.categorySlug}
+                      onChange={handleCategoryChange}
+                      className="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm bg-white text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#1e3a8a] focus:border-transparent"
+                    >
+                      <option value="">— Válasszon szakmát —</option>
+                      {CATEGORY_GROUPS.map((group) => (
+                        <optgroup key={group.id} label={group.label}>
+                          {group.items.map((cat) => (
+                            <option key={cat.id} value={cat.id}>
+                              {cat.label}
+                            </option>
+                          ))}
+                        </optgroup>
+                      ))}
+                    </select>
+                    {form.categorySlug && <CategoryIcon id={form.categorySlug} size={24} stroke="#1e3a8a" className="shrink-0" />}
+                  </div>
                 </div>
 
                 <div>

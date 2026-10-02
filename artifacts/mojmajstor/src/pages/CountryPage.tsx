@@ -16,6 +16,7 @@ import { getCountryRegions } from "@/lib/country-regions";
 import { countryFilterCopy, localizedCountryNames } from "@/lib/country-filter-copy";
 import { useSeo } from "@/hooks/useSeo";
 import { CountryHomeAdapter } from "@/pages/CountryHomeAdapter";
+import { CategoryIcon } from "@/lib/categoryIcons";
 import { CountryFeaturePage } from "@/pages/CountryFeaturePage";
 import { CountryCategoryJourneys } from "@/pages/CountryCategoryJourneys";
 import { CountryPricingPage } from "@/pages/CountryPricingPage";
@@ -25,23 +26,8 @@ import "./CountryPage.css";
 
 type CountryCode = MarketCountryCode;
 type Locale = CountryLocale;
-type Category = CountryCategory & { image?: string };
-const imageByCategoryId: Record<number, string> = {
-  1: "prof-villanyszerelo.png",
-  3: "prof-festo.png",
-  4: "prof-komuves.png",
-  15: "prof-autojavito.png",
-  33: "prof-gumi.png",
-  831: "prof-acs.png",
-  906: "prof-csempezo.png",
-  935: "prof-kertesz.png",
-  1050: "prof-vizszerelo.png",
-};
-const assetUrl = (path: string) => `${import.meta.env.BASE_URL.replace(/\/$/, "")}/${path.replace(/^\//, "")}`;
-const categoryRows: Category[] = COUNTRY_CATEGORIES.map((category) => ({
-  ...category,
-  image: imageByCategoryId[category.id] ? assetUrl(`images/${imageByCategoryId[category.id]}`) : undefined,
-}));
+type Category = CountryCategory;
+const categoryRows: Category[] = COUNTRY_CATEGORIES;
 
 const copy: Record<Locale, {country:string; slogan:string; nav:string[]; groups:string[]; title:string; intro:string; browse:string; notice:string; noticeDetail:string; inactive:string; learn:string; search:string; explore:string; family:string; switch:string; footer:string; homeLead:string; homeSub:string; categoryIntro:string}> = {
 si:{country:"Slovenija",slogan:"Poiščite mojstra za svoj dom",nav:["Domov","Kategorije","Mojstri","Oglasi za delo","Iščem delo","Nasveti","O nas","Kontakt"],groups:["Dom in vrt","Vozila","Ostale storitve"],title:"Mojstri, ki jih iščete.",intro:"Preglejte področja storitev in spoznajte MojMajstor v Sloveniji.",browse:"Raziščite storitve",notice:"Slovenska platforma je v pripravi",noticeDetail:"Javni profili, oglasi in oddaja povpraševanj še niso na voljo. To je informativni predogled.",inactive:"Še ni na voljo",learn:"Informacije",search:"Iščite storitev",explore:"Vse kategorije",family:"Javne storitve",switch:"Jezik",footer:"Informativna različica · funkcije še niso aktivirane",homeLead:"Poiščite pravega mojstra za naslednji korak.",homeSub:"Kategorije storitev so na voljo za ogled. Profili in oddaje se bodo odprli po lokalnem zagonu.",categoryIntro:"Prebrskajte pregled storitev. Podrobni opisi in prijave bodo dodani po uredniškem pregledu."},
@@ -200,6 +186,12 @@ function countryInfoPageKey(section:SectionKey|null):CountryInfoPageKey|undefine
     default: return undefined;
   }
 }
+function communityRulesTitle(locale:Locale) {
+  return locale==="si"?"Pravila skupnosti"
+    : locale==="mk"?"Правила на заедницата"
+      : locale==="rs-cyr"?"Правила заједнице"
+        : "Pravila zajednice";
+}
 function categorySection(locale:Locale) { return sectionPaths[localeCountry[locale]].categories; }
 function categoryHref(base:string, locale:Locale, category:Category) {
   return `${base}/${categorySection(locale)}/${localRouteSlug(category,categoryRows,locale)}`;
@@ -263,7 +255,14 @@ export function CountryPage({ params }: { params?: { country?:string; section?:s
   const policyLocale = countryInfoLocale(locale);
   const countryInfo = COUNTRY_INFO_CONTENT[policyLocale];
   const policyKey = countryInfoPageKey(routeSection);
-  const policyPage = policyKey ? countryInfo.pages[policyKey] : undefined;
+  const sourcePolicyPage = policyKey ? countryInfo.pages[policyKey] : undefined;
+  const policyPage = routeSection === "rules" && sourcePolicyPage
+    ? {
+      ...sourcePolicyPage,
+      title: communityRulesTitle(locale),
+      sections: sourcePolicyPage.sections.slice(1, 2),
+    }
+    : sourcePolicyPage;
   const isPortalList = ["masters","jobs","seeking"].includes(routeSection || "");
   const feedType:MarketFeedType = routeSection==="jobs" ? "jobs" : routeSection==="seeking" ? "workers" : "masters";
   const pathListingId = slug && /^[1-9]\d*$/.test(slug) ? slug : undefined;
@@ -291,10 +290,10 @@ export function CountryPage({ params }: { params?: { country?:string; section?:s
     region:feedRegion || null,
     script:code==="rs"?preferredScript:null,
   });
-  const selectHomeRegion = (region:string) => setLocation(updateCountryQuery(countryMastersPath,browserSearch,hashLocation,{
+  const selectHomeRegion = (region:string) => setLocation(updateCountryQuery(path,browserSearch,hashLocation,{
     q:null,
     id:null,
-    region,
+    region:feedRegion===region?null:region,
     script:code==="rs"?preferredScript:null,
   }));
   const updatePermalink = (updates:CountryQueryUpdate, replace=false) => {
@@ -512,6 +511,13 @@ export function CountryPage({ params }: { params?: { country?:string; section?:s
     howItWorks:pageHref("tips"),
     advertising:pageHref("ads"),
     imprint:pageHref("impressum"),
+    pricing:pageHref("pricing"),
+    rules:pageHref("rules"),
+  };
+  const informationLabels={
+    ...countryInfo.labels.pages,
+    pricing:pricingPageTitle,
+    rules:communityRulesTitle(locale),
   };
   const relatedInfoKeys:CountryInfoPageKey[]=policyKey&&["privacy","cookies","terms","imprint"].includes(policyKey)
     ? ["privacy","cookies","terms","imprint"].filter(key=>key!==policyKey) as CountryInfoPageKey[]
@@ -554,6 +560,17 @@ export function CountryPage({ params }: { params?: { country?:string; section?:s
         countryName={text.country}
         categoryCount={categoryRows.length}
         groups={text.groups}
+        categoryLinks={categoryRows.map(category=>({
+          category,
+          href:withLocaleScript(categoryHref(base,locale,category),locale),
+          shortDescription:resolveCategoryCopy(locale,"parent",category.id)?.shortDescription,
+          children:category.children.map(child=>({
+            id:child.id,
+            name:child.names[locale],
+            href:withLocaleScript(childHref(base,category,child,locale),locale),
+            shortDescription:resolveCategoryCopy(locale,"child",child.id)?.shortDescription,
+          })),
+        }))}
         selectedRegion={feedRegion || null}
         onRegionSelect={selectHomeRegion}
         paths={{
@@ -571,7 +588,7 @@ export function CountryPage({ params }: { params?: { country?:string; section?:s
         }}
       />}
         {isCategories && !slug && <section className="country-content"><div className="content-heading"><p className="eyebrow">{text.country} · {text.family}</p><h1>{text.browse}</h1><p>{text.categoryIntro}</p></div><label className="category-search"><Search size={18}/><input value={query} onChange={event=>updateCategorySearch(event.target.value)} placeholder={text.search} aria-label={text.search}/>{query&&<button onClick={()=>updateCategorySearch("")} aria-label={pageUiLabels[locale].clearSearch}><X size={15}/></button>}</label>{query&&<p className="search-count">{filtered.length} {locale==="si"?"rezultatov":locale==="mk"?"резултати":"rezultata"}</p>}<CategoryGroups locale={locale} base={base} data={filtered}/><CountryCategoryJourneys locale={locale as CountryHomeLocale} mastersHref={homeMastersHref} jobsHref={pageHref("jobs")} seekingHref={pageHref("seeking")}/></section>}
-        {isCategories && slug && chosenCategory && <section className="country-content detail-content"><Link href={withLocaleScript(`${base}/${categorySection(locale)}`,locale)} className="back-link">← {text.explore}</Link><div className="category-detail-hero"><CategoryArtwork src={chosenCategory.image} hero/><div><p className="eyebrow">{text.groups[chosenCategory.group==="haz"?0:chosenCategory.group==="auto"?1:2]}{chosenSubcategory&&` / ${chosenCategory.names[locale]}`}</p><h1>{detailTitle}</h1><p>{detailCopy?.shortDescription || text.categoryIntro}</p></div></div>{detailCopy?.description&&<div className="category-editorial-copy">{detailCopy.description.split(/\n{2,}/).map((paragraph,index)=><p key={index}>{paragraph}</p>)}</div>}{!chosenSubcategory&&chosenCategory.children.length>0&&<div className="subcategories"><h2>{locale==="si"?"Področja storitev":locale==="mk"?"Подрачја на услуги":locale==="rs-cyr"?"Области услуга":"Područja usluga"}</h2>{chosenCategory.children.map(child=>{const childCopy=resolveCategoryCopy(locale,"child",child.id);return <Link key={child.id} href={withLocaleScript(childHref(base,chosenCategory,child,locale),locale)} className="subcategory-row"><span className="subcategory-copy"><span>{child.names[locale]}</span>{childCopy?.shortDescription&&<span className="subcategory-description">{childCopy.shortDescription}</span>}</span><span className="subcategory-inactive">{text.inactive}</span></Link>;})}</div>}<CountryCategoryJourneys locale={locale as CountryHomeLocale} profession={detailTitle} categoryId={String(chosenCategory.id)} mastersHref={homeMastersHref} jobsHref={pageHref("jobs")} seekingHref={pageHref("seeking")}/><CountryNotice text={text}/></section>}
+        {isCategories && slug && chosenCategory && <section className="country-content detail-content"><Link href={withLocaleScript(`${base}/${categorySection(locale)}`,locale)} className="back-link">← {text.explore}</Link><div className="category-detail-hero"><CategoryArtwork id={chosenCategory.id} hero/><div><p className="eyebrow">{text.groups[chosenCategory.group==="haz"?0:chosenCategory.group==="auto"?1:2]}{chosenSubcategory&&` / ${chosenCategory.names[locale]}`}</p><h1>{detailTitle}</h1><p>{detailCopy?.shortDescription || text.categoryIntro}</p></div></div>{detailCopy?.description&&<div className="category-editorial-copy">{detailCopy.description.split(/\n{2,}/).map((paragraph,index)=><p key={index}>{paragraph}</p>)}</div>}{!chosenSubcategory&&chosenCategory.children.length>0&&<div className="subcategories"><h2>{locale==="si"?"Področja storitev":locale==="mk"?"Подрачја на услуги":locale==="rs-cyr"?"Области услуга":"Područja usluga"}</h2>{chosenCategory.children.map(child=>{const childCopy=resolveCategoryCopy(locale,"child",child.id);return <Link key={child.id} href={withLocaleScript(childHref(base,chosenCategory,child,locale),locale)} className="subcategory-row"><span className="subcategory-copy"><span>{child.names[locale]}</span>{childCopy?.shortDescription&&<span className="subcategory-description">{childCopy.shortDescription}</span>}</span><span className="subcategory-inactive">{text.inactive}</span></Link>;})}</div>}<CountryCategoryJourneys locale={locale as CountryHomeLocale} profession={detailTitle} categoryId={String(chosenCategory.id)} mastersHref={homeMastersHref} jobsHref={pageHref("jobs")} seekingHref={pageHref("seeking")}/><CountryNotice text={text}/></section>}
        {isCategories && slug && !chosenCategory && <section className="country-content"><h1>{text.browse}</h1><p>{text.categoryIntro}</p><Link href={withLocaleScript(`${base}/${categorySection(locale)}`,locale)} className="button-primary">{text.explore}</Link></section>}
        {isUnavailable && (routeSection==="masterAds"||routeSection==="shop"||routeSection==="register") && <CountryFeaturePage
          locale={locale as CountryHomeLocale}
@@ -647,7 +664,7 @@ export function CountryPage({ params }: { params?: { country?:string; section?:s
        loginHref={pageHref("login")}
        loginLabel={loginLabel}
        navigationLinks={footerNavigation}
-       informationLabels={countryInfo.labels.pages}
+       informationLabels={informationLabels}
        informationLinks={informationLinks}
        countryHref={countryHrefForCode}
        roleHref={registrationRoleHref}
@@ -657,12 +674,10 @@ export function CountryPage({ params }: { params?: { country?:string; section?:s
 
 function CategoryGroups({locale,base,data=categoryRows,limit}:{locale:Locale;base:string;data?:Category[];limit?:number}) {
   const text=copy[locale]; const grouped:Category[][]=[data.filter(item=>item.group==="haz"),data.filter(item=>item.group==="auto"),data.filter(item=>item.group==="egyeb")];
-  return <div className="category-groups">{grouped.map((rows,index)=>{const shown=limit?rows.slice(0, index===0?limit-3:3):rows;return <section className="category-group" key={text.groups[index]}><h3><span>0{index+1}</span>{text.groups[index]}</h3><div className="category-list">{shown.map(row=>{const parentCopy=resolveCategoryCopy(locale,"parent",row.id);return <Link key={row.id} href={withLocaleScript(categoryHref(base,locale,row),locale)} className="category-item"><CategoryArtwork src={row.image}/><span className="category-item-copy"><span>{row.names[locale]}</span>{parentCopy?.shortDescription&&<span className="category-item-description">{parentCopy.shortDescription}</span>}</span><ArrowRight size={15}/></Link>})}</div></section>})}</div>
+  return <div className="category-groups">{grouped.map((rows,index)=>{const shown=limit?rows.slice(0, index===0?limit-3:3):rows;return <section className="category-group" key={text.groups[index]}><h3><span>0{index+1}</span>{text.groups[index]}</h3><div className="category-list">{shown.map(row=>{const parentCopy=resolveCategoryCopy(locale,"parent",row.id);return <Link key={row.id} href={withLocaleScript(categoryHref(base,locale,row),locale)} className="category-item"><CategoryArtwork id={row.id}/><span className="category-item-copy"><span>{row.names[locale]}</span>{parentCopy?.shortDescription&&<span className="category-item-description">{parentCopy.shortDescription}</span>}</span><ArrowRight size={15}/></Link>})}</div></section>})}</div>
 }
-function CategoryArtwork({src,hero=false}:{src?:string;hero?:boolean}) {
-  const [failed,setFailed]=useState(false);
-  if(!src||failed) return <span className={`category-icon${hero?" category-detail-image-fallback":""}`} aria-hidden="true"><Wrench size={hero?27:16}/></span>;
-  return <img src={src} alt="" loading="lazy" width={hero?360:64} height={hero?310:64} className={hero?"category-detail-image":undefined} onError={()=>setFailed(true)}/>;
+function CategoryArtwork({id,hero=false}:{id:number;hero?:boolean}) {
+  return <span className={`category-icon${hero?" category-detail-image-fallback":""}`} aria-hidden="true"><CategoryIcon id={id} size={hero?54:20} stroke="#13244a" strokeWidth={1.55}/></span>;
 }
 function listingSkills(item:CountryPublicListing):string[] {
   if(Array.isArray(item.skills)) return item.skills.filter(skill=>skill.trim().length>0);

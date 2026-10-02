@@ -3,6 +3,18 @@
 .country-breadcrumbs a:hover { text-decoration:underline; text-underline-offset:3px; }
 .country-breadcrumbs>span[aria-current="page"] { color:#263a50; font-weight:700; }
 .country-page main>.country-content:first-of-type { margin-top:20px; }
+.country-page .category-item .category-icon {
+  width: 42px;
+  height: 42px;
+  border: 1px solid #dfe3df;
+  background: #fffefa;
+  color: #13244a;
+}
+.country-page .category-detail-image-fallback {
+  border: 1px solid #dfe3df;
+  background: #fffefa;
+  color: #13244a;
+}
 .editorial-related { margin-top:40px; padding:27px; background:#e9eee9; }
 .editorial-related h2 { margin:0 0 16px; color:#142b49; font:600 25px/1.15 "Fraunces",Georgia,serif; }
 .editorial-related>div { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }

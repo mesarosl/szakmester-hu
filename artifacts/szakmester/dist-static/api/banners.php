@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__ . '/../php/article-media.php';
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
@@ -105,7 +106,7 @@ foreach ($records as $record) {
         $page = '/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok'
             . substr($page, strlen('/munkaborze'));
     }
-    if (!in_array($slot, ['top', 'middle', 'bottom', 'floating', 'inline', 'house'], true)) $slot = 'top';
+    if (!in_array($slot, ['top', 'middle', 'bottom', 'floating', 'inline', 'house', 'studio'], true)) $slot = 'top';
     if ($slot === 'house' && ($page !== '/' || $startsIso === null || $expiresAt === '')) continue;
     $validPages = [
         '*', '/', '/szakmesterek', '/szakmesterek/*',
@@ -114,7 +115,7 @@ foreach ($records as $record) {
         '/munkaborze', '/munkaborze/*',
         '/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok',
         '/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok/*',
-        '/kontakt', '/tippek-trukkok', '/hirdetes-feladasa', '/reklamanyagok',
+        '/kontakt', '/tippek-trukkok', '/tippek-trukkok/*', '/hirdetes-feladasa', '/reklamanyagok',
         '/munkat-keresok', '/aszf', '/adatvedelem', '/cookie-kezeles', '/arjegyzek',
         '/impresszum', '/rolunk', '/szabalyzat', '/regisztracio/mester',
         '/regisztracio/munkas', '/regisztracio/megrendelo', '/belepés',
@@ -136,13 +137,27 @@ foreach ($records as $record) {
     $imageUrl = $publicUrl($record['imageUrl'] ?? null, true);
     $mediaType = $slot === 'house' && ($record['mediaType'] ?? '') === 'video' ? 'video' : 'image';
     $videoUrl = $mediaType === 'video' ? $publicUrl($record['videoUrl'] ?? null, true) : null;
-    if (($mediaType === 'image' && $imageUrl === null) || ($mediaType === 'video' && $videoUrl === null)) continue;
+    $studioYoutubeId = $slot === 'studio' ? articleYouTubeId((string)($record['studioYoutube'] ?? '')) : null;
+    if ($slot === 'studio') {
+        if (!in_array((int)($record['studioPosition'] ?? 0), [1, 2, 3], true)) continue;
+        if ($imageUrl === null && $studioYoutubeId === null
+            && trim((string)($record['title'] ?? '')) === '' && trim((string)($record['body'] ?? '')) === '') continue;
+    } elseif (($mediaType === 'image' && $imageUrl === null) || ($mediaType === 'video' && $videoUrl === null)) continue;
     $linkUrl = $publicUrl($record['linkUrl'] ?? null);
     $publicBanners[] = [
         'id' => $record['id'] ?? null,
         'name' => (string)($record['name'] ?? ''),
         'page' => $page,
         'slot' => $slot,
+        'studioPosition' => $slot === 'studio' ? (int)$record['studioPosition'] : null,
+        'studioDesign' => in_array($record['studioDesign'] ?? '', ['editorial', 'cinematic', 'print', 'workshop', 'minimal'], true) ? $record['studioDesign'] : 'editorial',
+        'studioAlign' => in_array($record['studioAlign'] ?? '', ['left', 'center', 'right'], true) ? $record['studioAlign'] : 'left',
+        'studioExtraAlign' => in_array($record['studioExtraAlign'] ?? '', ['left', 'center', 'right'], true) ? $record['studioExtraAlign'] : 'left',
+        'studioWidth' => $slot === 'studio' && (int)($record['studioWidth'] ?? 0) >= 280 && (int)($record['studioWidth'] ?? 0) <= 1600 ? (int)$record['studioWidth'] : null,
+        'studioHeight' => $slot === 'studio' && (int)($record['studioHeight'] ?? 0) >= 80 && (int)($record['studioHeight'] ?? 0) <= 800 ? (int)$record['studioHeight'] : null,
+        'studioExtra' => $slot === 'studio' ? (string)($record['studioExtra'] ?? '') : '',
+        'studioCta' => $slot === 'studio' ? (string)($record['studioCta'] ?? '') : '',
+        'studioYoutubeId' => $studioYoutubeId,
         'placement' => in_array(($record['placement'] ?? ''), ['leaderboard', 'billboard', 'sidebar', 'mobile', 'interstitial'], true) ? $record['placement'] : 'leaderboard',
         'imageUrl' => $imageUrl,
         'videoUrl' => $videoUrl,

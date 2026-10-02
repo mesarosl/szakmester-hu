@@ -71,7 +71,7 @@ function Router() {
         <Route path="/mesterségek"><Redirect to={CATEGORY_BASE_PATH} /></Route>
         <Route path="/mesterségek/:slug/:subslug">{p => <Redirect to={categoryPath(p.slug, p.subslug)} />}</Route>
         <Route path="/mesterségek/:slug">{p => <Redirect to={categoryPath(p.slug)} />}</Route>
-        <Route path="/hirdetes-feladasa" component={HirdetesFeladasa} />
+        <Route path="/hirdetes-feladasa"><HirdetesFeladasa /></Route>
         <Route path="/mesterek-hirdetesei" component={MesterekHirdetesei} />
         <Route path="/webshop" component={Webshop} />
         <Route path="/reklamanyagok"><Redirect to="/kontakt" /></Route>

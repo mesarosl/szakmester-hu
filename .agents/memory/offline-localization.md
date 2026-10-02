@@ -13,4 +13,4 @@ A fordítási checkpoint azonosítója tartalmazza a tartalomtípust is; külön
 
 **Why:** Az éles kategóriaforrásban főkategória és alkategória kaphat ugyanazon értékű azonosítót. Egy közös, csak azonosítóval kulcsolt fordítási cache felülírhatja a másik típus szövegét, és a visszatöltés hibás fordítást tekinthet késznek.
 
-**How to apply:** A típust és az azonosítót együtt ellenőrizd, a checkpointot kösd a forrás ujjlenyomatához. A régi, típus nélküli cache-ből csak bizonyíthatóan egyértelmű bejegyzést használj újra; az ütköző elemeket generáld újra.
+**How to apply:** A típust és az azonosítót együtt ellenőrizd, a checkpointot kösd a forrás ujjlenyomatához. A régi, típus nélküli cache-ből csak bizonyíthatóan egyértelmű bejegyzést használj újra; az ütköző elemeket generáld újra. Az ikon-hozzárendelésnél ugyanez a névtérszabály érvényes: egy alkategória száma nem jogosít az azonos számú, más jelentésű főkategória ikonjának használatára; külön jóváhagyott alkategóriaikon hiányában a saját szülője ikonja az elfogadott irány.

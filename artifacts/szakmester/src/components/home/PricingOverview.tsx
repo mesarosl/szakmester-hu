@@ -65,7 +65,7 @@ export function usePricing() {
   return { data, error };
 }
 
-function RecommendMaster() {
+function RecommendMaster({ paused }: { paused: boolean }) {
   const [email, setEmail] = useState("");
   const [consent, setConsent] = useState(false);
   const [website, setWebsite] = useState("");
@@ -75,6 +75,10 @@ function RecommendMaster() {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (paused) {
+      setStatus("Az ajánlásküldés átmenetileg szünetel.");
+      return;
+    }
     setSending(true);
     setStatus("");
     try {
@@ -107,6 +111,7 @@ function RecommendMaster() {
         </div>
       </div>
       <form onSubmit={submit} className="mt-6 max-w-2xl">
+        <fieldset disabled={paused || sending}>
         <label htmlFor="recommended-master-email" className="block text-sm font-bold text-[#0f1f4a]">A mester e-mail címe</label>
         <div className="mt-2 flex flex-col gap-3 sm:flex-row">
           <input id="recommended-master-email" type="email" autoComplete="off" required maxLength={254}
@@ -125,6 +130,8 @@ function RecommendMaster() {
           <span>Hozzájárulok, hogy a megadott e-mail címre egyszeri meghívást küldjenek, és a címet az ajánlás céljából a szerkesztőségnek továbbítsák.</span>
         </label>
         {status && <p role="status" className={`mt-3 text-sm font-semibold ${success ? "text-green-700" : "text-red-700"}`}>{status}</p>}
+        </fieldset>
+        {paused && <p role="status" className="mt-3 text-sm text-slate-600">Az ajánlóűrlap megtekinthető; az ajánlásküldés átmenetileg szünetel.</p>}
       </form>
     </section>
   );
@@ -137,7 +144,7 @@ export function PricingOverview({ heading = "Szakmester csomagok", paused = true
       <div className="mb-9 text-center">
         <span className="text-xs font-black uppercase tracking-widest text-[#ea580c]">Árjegyzék</span>
         <h2 className="mt-2 text-3xl font-black text-[#0f1f4a] md:text-4xl">{heading}</h2>
-        <p className="mx-auto mt-3 max-w-2xl text-slate-600">Ismerje meg a tervezett csomagok néhány lehetőségét. Az árak és a pontos feltételek később lesznek elérhetők.</p>
+        <p className="mx-auto mt-3 max-w-2xl text-slate-600">A rögzített csomagleírások és a csomagokhoz tartozó lehetőségek. A regisztráció szünete nem teszi elérhetetlenné ezt a tájékoztatót.</p>
       </div>
       {error && <p role="alert" className="mb-5 rounded-xl bg-amber-50 p-4 text-amber-900">Az élő árlista jelenleg nem tölthető be. Az alapértelmezett tájékoztatót mutatjuk.</p>}
       {!data ? <p className="text-center text-slate-600">Csomagok betöltése…</p> : (
@@ -151,7 +158,7 @@ export function PricingOverview({ heading = "Szakmester csomagok", paused = true
                 </div>
                 <h3 className="text-2xl font-black">{plan.name}</h3>
                 <p className="mt-3 min-h-12 leading-relaxed text-slate-600">{plan.description}</p>
-                <p className="mt-6 text-xs font-black uppercase tracking-widest text-orange-600">Néhány tervezett lehetőség</p>
+                <p className="mt-6 text-xs font-black uppercase tracking-widest text-orange-600">A csomag tartalma</p>
                 <ul className="mt-3 space-y-3">
                   {plan.features.map((feature, featureIndex) => (
                     <li key={`${plan.slug}-${featureIndex}`} className="flex items-start gap-2.5 text-sm text-slate-700">
@@ -180,7 +187,7 @@ export function PricingOverview({ heading = "Szakmester csomagok", paused = true
           <Crown aria-hidden="true" className="hidden h-24 w-24 shrink-0 text-amber-300 md:block" strokeWidth={1.2} />
         </div>
       </section>
-      <RecommendMaster />
+      <RecommendMaster paused={paused} />
     </section>
   );
 }

@@ -5,19 +5,15 @@ import { countryPath } from "@/lib/country-routes";
 import { Building2, Car, Briefcase } from "lucide-react";
 import { HAZ_TRADES, AUTO_TRADES, EGYEB_TRADES } from "@/lib/categories";
 import { CategoryIcon } from "@/lib/categoryIcons";
-import { AT_STATE_PATHS } from "./atData";
+import { AT_MAP_SOURCE, AT_MAP_VIEWBOX, AT_STATE_PATHS } from "./atData";
+import "./MapCategoryPicker.css";
 
 function TradeIcon({ id, label }: { id: string; label: string }) {
   return (
-    <Link href={countryPath("at", "/categories")}>
-      <div className="flex flex-col items-center gap-1.5 group cursor-pointer">
-        <div
-          className="w-14 h-14 rounded-full flex items-center justify-center shadow-sm group-hover:shadow-md group-hover:scale-110 transition-all duration-200 border-2 bg-white"
-          style={{ borderColor: "#c8102e33" }}
-        >
-          <CategoryIcon id={id} size={26} stroke="#c8102e" strokeWidth={1.5} />
-        </div>
-        <span className="text-[10px] font-semibold text-gray-600 text-center leading-tight max-w-[64px] group-hover:text-[#c8102e] transition-colors">
+    <Link className="fach-map-category-picker__trade" href={countryPath("at", "/categories")}>
+      <div className="fach-map-category-picker__tile">
+        <span className="fach-map-category-picker__icon"><CategoryIcon id={id} size={18} stroke="#c8102e" strokeWidth={1.5} /></span>
+        <span className="fach-map-category-picker__label">
           {label}
         </span>
       </div>
@@ -25,14 +21,41 @@ function TradeIcon({ id, label }: { id: string; label: string }) {
   );
 }
 
-export function AustriaMap() {
+export function AustriaMap({
+  selectedRegion: externalSelectedRegion,
+  onRegionSelect,
+}: {
+  selectedRegion?: string | null;
+  onRegionSelect?: (region: string) => void;
+} = {}) {
   const [hovered, setHovered] = useState<string | null>(null);
-  const [selected, setSelected] = useState<string | null>(null);
+  const [localSelected, setLocalSelected] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<"haz" | "auto" | "egyeb">("haz");
 
+  const selected = externalSelectedRegion === undefined
+    ? localSelected
+    : AT_STATE_PATHS.find((state) => state.id === externalSelectedRegion || state.name === externalSelectedRegion)?.id ?? null;
   const hoveredState  = AT_STATE_PATHS.find((s) => s.id === hovered);
   const selectedState = AT_STATE_PATHS.find((s) => s.id === selected);
   const displayState  = selectedState || hoveredState;
+
+  function toggleState(stateId: string) {
+    const state = AT_STATE_PATHS.find((candidate) => candidate.id === stateId);
+    if (!state) return;
+    if (onRegionSelect) {
+      onRegionSelect(state.name);
+    } else {
+      setLocalSelected((current) => current === state.id ? null : state.id);
+    }
+  }
+
+  function clearSelection() {
+    if (onRegionSelect && selectedState) {
+      onRegionSelect(selectedState.name);
+    } else {
+      setLocalSelected(null);
+    }
+  }
 
   function stateFill(state: (typeof AT_STATE_PATHS)[0]) {
     if (selected === state.id) return "#c8102e";
@@ -109,10 +132,14 @@ export function AustriaMap() {
           <div>
             <div className="rounded-2xl overflow-hidden shadow-inner bg-gradient-to-br from-[#fef2f2] to-[#fff5f5] p-4 border border-red-100">
               <svg
-                viewBox="0 0 700 280"
+                viewBox={AT_MAP_VIEWBOX}
                 className="w-full"
                 style={{ display: "block" }}
               >
+                <title>Bundesländer Österreichs</title>
+                <desc>
+                  Verwaltungsgrenzen: {AT_MAP_SOURCE.name}. Lizenz: {AT_MAP_SOURCE.license}.
+                </desc>
                 {/* Paths */}
                 {AT_STATE_PATHS.map((state) => (
                   <path
@@ -122,9 +149,24 @@ export function AustriaMap() {
                     stroke={stateStroke(state)}
                     strokeWidth={selected === state.id ? 2.5 : hovered === state.id ? 2 : 1.5}
                     style={{ cursor: "pointer", transition: "fill 0.15s" }}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`Bundesland ${state.name}`}
+                    aria-pressed={selected === state.id}
                     onMouseEnter={() => setHovered(state.id)}
                     onMouseLeave={() => setHovered(null)}
-                    onClick={() => setSelected(selected === state.id ? null : state.id)}
+                    onFocus={() => setHovered(state.id)}
+                    onBlur={() => setHovered(null)}
+                    onKeyDown={(event) => {
+                      if (event.key === "Enter" || event.key === " ") {
+                        event.preventDefault();
+                        toggleState(state.id);
+                      } else if (event.key === "Escape") {
+                        setHovered(null);
+                        clearSelection();
+                      }
+                    }}
+                    onClick={() => toggleState(state.id)}
                   />
                 ))}
                 {/* Labels */}
@@ -144,7 +186,7 @@ export function AustriaMap() {
                         x={cx} y={cy}
                         textAnchor="middle"
                         dominantBaseline="middle"
-                        fontSize={9}
+                        fontSize={state.name.length > 13 ? 7 : state.name.length > 9 ? 8 : 9}
                         fontWeight="700"
                         fontFamily="system-ui, sans-serif"
                         fill="white"
@@ -153,19 +195,19 @@ export function AustriaMap() {
                         strokeLinejoin="round"
                         paintOrder="stroke"
                       >
-                        {state.label}
+                        {state.name}
                       </text>
                       {/* Actual label */}
                       <text
                         x={cx} y={cy}
                         textAnchor="middle"
                         dominantBaseline="middle"
-                        fontSize={9}
+                        fontSize={state.name.length > 13 ? 7 : state.name.length > 9 ? 8 : 9}
                         fontWeight="700"
                         fontFamily="system-ui, sans-serif"
                         fill={isSelected ? "#fff" : isHovered ? "#7f0018" : "#1a1a1a"}
                       >
-                        {state.label}
+                        {state.name}
                       </text>
                     </g>
                   );
@@ -226,7 +268,7 @@ export function AustriaMap() {
                         }`}
                         onMouseEnter={() => setHovered(state.id)}
                         onMouseLeave={() => setHovered(null)}
-                        onClick={() => setSelected(selected === state.id ? null : state.id)}
+                        onClick={() => toggleState(state.id)}
                       >
                         <td className="py-2.5 pl-4 font-semibold text-gray-800 text-sm">
                           🇦🇹 {state.name}
@@ -282,13 +324,14 @@ export function AustriaMap() {
                   <span className="text-white/80 text-[11px] font-semibold hover:text-white transition-colors">Alle →</span>
                 </Link>
               </div>
-              <div className="bg-white px-4 py-4">
-                <div className="grid grid-cols-4 sm:grid-cols-5 gap-x-2 gap-y-3">
+              <details className="fach-map-category-picker" data-testid="map-category-picker">
+                <summary>Alle {currentTab.trades.length} Gewerke in {currentTab.label} anzeigen</summary>
+                <div className="fach-map-category-picker__list" aria-label={`${currentTab.label}: alle Gewerke`}>
                   {currentTab.trades.map((t) => (
                     <TradeIcon key={t.id} id={t.id} label={t.label} />
                   ))}
                 </div>
-              </div>
+              </details>
               <div className="bg-gray-50 border-t border-gray-100 px-4 py-3 flex items-center justify-between">
                 <span className="text-xs text-gray-400 font-medium">Der vollständige Länderkatalog umfasst 142 Gewerke und 103 Unterkategorien.</span>
                 <Link href={countryPath("at", "/categories")}>

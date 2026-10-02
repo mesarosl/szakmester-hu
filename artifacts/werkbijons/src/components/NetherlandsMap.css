@@ -113,6 +113,18 @@
   outline: none;
 }
 
+.netherlands-map__province-label {
+  fill: #fff;
+  font-family: Inter, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  pointer-events: none;
+  paint-order: stroke;
+  stroke: #1e3a8a;
+  stroke-linejoin: round;
+  stroke-width: 2.5px;
+}
+
 .netherlands-map__map-note {
   position: relative;
   z-index: 1;

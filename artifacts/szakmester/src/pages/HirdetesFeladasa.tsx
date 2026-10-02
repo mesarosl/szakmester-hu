@@ -7,6 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import { useCategoryGroups } from "@/lib/categories-live";
 import { getTopAdKeywords, getAllAdKeywords } from "@/lib/seoKeywords";
+import { PricingOverview } from "@/components/home/PricingOverview";
 
 const PLANS = [
   {
@@ -41,7 +42,7 @@ const PLANS = [
   },
 ];
 
-export function HirdetesFeladasa() {
+export function HirdetesFeladasa({ paused = false }: { paused?: boolean } = {}) {
   useSeo({
     title: "Hirdetési csomagok és kapcsolat | SZAKMESTER.hu",
     description: "Hirdetési csomagokkal kapcsolatos tájékoztatás és kapcsolatfelvétel. Munkát a Munkabörzén hirdethet.",
@@ -75,6 +76,10 @@ export function HirdetesFeladasa() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (paused) {
+      toast.info("A hirdetési adatküldés átmenetileg szünetel.");
+      return;
+    }
     if (!form.name || !form.phone || !form.email) {
       toast.error("Kérjük töltse ki a kötelező mezőket!");
       return;
@@ -113,7 +118,7 @@ export function HirdetesFeladasa() {
       <div className="container mx-auto px-4 py-12">
         {/* Csomagok */}
         <h2 className="text-2xl font-black text-center text-[#1e3a8a] mb-8">Válasszon csomagot</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
+        {paused ? <div className="mb-14"><PricingOverview paused heading="Hirdetési csomagok" /></div> : <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
           {PLANS.map((plan) => (
             <div
               key={plan.name}
@@ -148,7 +153,7 @@ export function HirdetesFeladasa() {
               </div>
             </div>
           ))}
-        </div>
+        </div>}
 
         {/* Kapcsolatfelvétel form + SEO kulcsszó előnézet */}
         <div className="max-w-3xl mx-auto space-y-6">
@@ -157,6 +162,7 @@ export function HirdetesFeladasa() {
             <p className="text-gray-500 text-sm text-center mb-6">A kapcsolatfelvételi űrlap jelenleg nem menti és nem továbbítja az adatokat. Munkahirdetéshez használja a <a href="/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok" className="font-bold text-[#1e3a8a] underline">Munkabörzét</a>.</p>
 
             <form onSubmit={handleSubmit} className="space-y-4">
+              <fieldset disabled={paused} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="text-sm font-semibold text-gray-700 mb-1 block">Teljes név *</label>
@@ -217,6 +223,7 @@ export function HirdetesFeladasa() {
                 <Button type="submit" className="w-full bg-[#f97316] hover:bg-[#ea580c] text-white font-bold h-12 text-base">
                   Küldés – visszahívást kérek!
                 </Button>
+              </fieldset>
             </form>
           </div>
 

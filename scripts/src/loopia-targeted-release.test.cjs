@@ -602,6 +602,125 @@ test("visual-only release aborts on protected controller drift before any write"
   }
 });
 
+test("country-bundles-only profile accepts only new JS/CSS plus a protected root entry", async (t) => {
+  const temp = await fixture();
+  try {
+    const js = await temp.candidate("new.js", "window.countryFooter='new';");
+    const css = await temp.candidate("new.css", ".country-footer{display:block}");
+    const html = await temp.candidate(
+      "index.html",
+      '<link rel="stylesheet" href="/assets/new.css"><script src="/assets/new.js"></script>',
+    );
+    const baselineHtml = Buffer.from(
+      '<link rel="stylesheet" href="/assets/old.css"><script src="/assets/old.js"></script>',
+    );
+    const baseline = await temp.candidate("baseline-index.html", baselineHtml);
+    const protectedPaths = ["index.php", ".htaccess", "php/country-category-seo.php"];
+    const protectedChecks = protectedPaths.map((remote) => ({
+      remote, expectedSha256: sha256(Buffer.from(`protected:${remote}`)),
+    }));
+    const files = [
+      { local: js, remote: "assets/new.js", mode: "versioned" },
+      { local: css, remote: "assets/new.css", mode: "versioned" },
+      {
+        local: html, remote: "index.html", mode: "replace",
+        expectedSha256: sha256(baselineHtml), entry: true,
+      },
+    ];
+    const remote = makeMockFTP();
+    const manifestPath = await temp.manifest(files, "fachmeister", "country-bundles-only", {
+      protectedChecks, entryScope: ["index.html"],
+      entryBaseline: { local: baseline, expectedSha256: sha256(baselineHtml) },
+      baselineChecks: [
+        { remote: "assets/old.js", expectedSha256: "c".repeat(64) },
+        { remote: "assets/old.css", expectedSha256: "d".repeat(64) },
+      ],
+    });
+    await run(manifestPath, { validateOnly: true, client: remote.client });
+    assert.equal(remote.calls.access.length, 0);
+    assert.equal(remote.calls.uploads.length, 0);
+
+    await fs.writeFile(html,
+      '<meta name="unexpected" content="edit"><link rel="stylesheet" href="/assets/new.css"><script src="/assets/new.js"></script>');
+    await assert.rejects(
+      run(manifestPath, { validateOnly: true }),
+      /changes bytes beyond the exact JS\/CSS references/,
+    );
+
+    for (const mutate of [
+      (manifest) => { manifest.files[0].remote = "images/new.png"; },
+      (manifest) => { manifest.files.push({ local: js, remote: "php/payload.php", mode: "new" }); },
+      (manifest) => { manifest.protectedChecks.pop(); },
+      (manifest) => { manifest.entryBaseline.local = path.resolve("package.json"); },
+    ]) {
+      const bad = JSON.parse(await fs.readFile(manifestPath, "utf8"));
+      mutate(bad);
+      await fs.writeFile(manifestPath, JSON.stringify(bad));
+      await assert.rejects(run(manifestPath, { validateOnly: true }), /country bundle|allowlist|Target is outside/i);
+    }
+  } finally {
+    await temp.cleanup();
+  }
+});
+
+test("country-bundles-only publisher checks current bundles/controllers and commits entry last", async (t) => {
+  const temp = await fixture();
+  const previous = Buffer.from('<link rel="stylesheet" href="/assets/old.css"><script src="/assets/old.js"></script>');
+  const candidate = Buffer.from('<link rel="stylesheet" href="/assets/new.css"><script src="/assets/new.js"></script>');
+  const js = await temp.candidate("bundle.js", "new JS");
+  const css = await temp.candidate("bundle.css", "new CSS");
+  const entry = await temp.candidate("entry.html", candidate);
+  const oldEntry = await temp.candidate("baseline.html", previous);
+  const protectedPaths = ["index.php", ".htaccess", "php/country-category-seo.php"];
+  const protectedChecks = protectedPaths.map((remote) => ({
+    remote, expectedSha256: sha256(Buffer.from(`protected:${remote}`)),
+  }));
+  const manifestPath = await temp.manifest([
+    { local: js, remote: "assets/new.js", mode: "versioned" },
+    { local: css, remote: "assets/new.css", mode: "versioned" },
+    { local: entry, remote: "index.html", mode: "replace", expectedSha256: sha256(previous), entry: true },
+  ], "fachmeister", "country-bundles-only", {
+    entryBaseline: { local: oldEntry, expectedSha256: sha256(previous) },
+    entryScope: ["index.html"],
+    protectedChecks,
+    baselineChecks: [
+      { remote: "assets/old.js", expectedSha256: sha256(Buffer.from("old JS")) },
+      { remote: "assets/old.css", expectedSha256: sha256(Buffer.from("old CSS")) },
+    ],
+  });
+  const initial = {
+    [livePath("index.html")]: previous,
+    [livePath("assets/old.js")]: "old JS",
+    [livePath("assets/old.css")]: "old CSS",
+    ...Object.fromEntries(protectedPaths.map((remote) => [
+      livePath(remote), `protected:${remote}`,
+    ])),
+  };
+  try {
+    await t.test("atomically verifies assets before entry", async () => {
+      const remote = makeMockFTP(initial);
+      await run(manifestPath, { client: remote.client, environment: fakeSyntheticFTPenv });
+      assert.deepEqual(remote.calls.renames.map((item) => item.to), [
+        livePath("assets/new.js"), livePath("assets/new.css"), livePath("index.html"),
+      ]);
+      assert.deepEqual(remote.contents(livePath("index.html")), candidate);
+      assert.ok(remote.calls.uploads.every((item) =>
+        !/(?:php|data|images)\//.test(item.remote)));
+    });
+    await t.test("protected controller drift blocks every write", async () => {
+      const remote = makeMockFTP({ ...initial, [livePath(".htaccess")]: "drift" });
+      await assert.rejects(
+        run(manifestPath, { client: remote.client, environment: fakeSyntheticFTPenv }),
+        /Protected live baseline changed/,
+      );
+      assert.equal(remote.calls.uploads.length, 0);
+      assert.equal(remote.calls.renames.length, 0);
+    });
+  } finally {
+    await temp.cleanup();
+  }
+});
+
 test("WerkBijOns visual-only profile requires every physical entry including category dispatcher entry", async () => {
   const temp = await fixture();
   try {

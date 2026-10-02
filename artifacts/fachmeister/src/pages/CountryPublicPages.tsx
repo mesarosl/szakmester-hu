@@ -195,11 +195,11 @@ function localizedSlug(label: string, id: number) {
   return `${readable || "gewerk"}--${id}`;
 }
 
-function parentPathSlug(item: ParentCategory, country: Country) {
+export function parentPathSlug(item: ParentCategory, country: Country) {
   return localizedSlug(item[country], item.id);
 }
 
-function childPathSlug(item: ChildCategory, country: Country) {
+export function childPathSlug(item: ChildCategory, country: Country) {
   return localizedSlug(item[country], item.id);
 }
 
@@ -341,6 +341,8 @@ export function CountryPublicPages() {
     ? scoped(country, `/categories/${parentPathSlug(category, country)}${subcategory ? `/${childPathSlug(subcategory, country)}` : ""}`)
     : isListingsSection && validRequestedListingId
       ? scoped(country, `/${section}?id=${encodeURIComponent(requestedListingId!)}`)
+    : isPricePage
+      ? scoped(country, "/preise")
     : section === "home"
       ? `/${country}`
       : scoped(country, `/${section}${slug ? `/${slug}` : ""}${subslug ? `/${subslug}` : ""}`);

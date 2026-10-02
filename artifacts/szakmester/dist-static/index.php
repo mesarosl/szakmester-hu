@@ -8,6 +8,24 @@
 
 $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $uri = rtrim($uri ?: '/', '/') ?: '/';
+if ($uri === '/regisztracio/munkas') {
+  header('Location: /munkakereso-jelentkezes.php', true, 302);
+  exit;
+}
+if ($uri === '/regisztracio/mester' || $uri === '/regisztracio/megrendelo') {
+  $accountRole = $uri === '/regisztracio/mester' ? 'master' : 'megrendelo';
+  $originalQuery = array();
+  parse_str((string)(parse_url($_SERVER['REQUEST_URI'], PHP_URL_QUERY) ?: ''), $originalQuery);
+  $accountQuery = 'role=' . $accountRole;
+  foreach (array('worker_verify', 'worker_reset') as $tokenType) {
+    if (isset($originalQuery[$tokenType]) && is_string($originalQuery[$tokenType])
+      && preg_match('/^[a-f0-9]{64}$/', $originalQuery[$tokenType])) {
+      $accountQuery .= '&' . $tokenType . '=' . rawurlencode($originalQuery[$tokenType]);
+    }
+  }
+  header('Location: /account-jelentkezes.php?' . $accountQuery, true, 302);
+  exit;
+}
 $masterBasePath = '/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester';
 $jobBasePath = '/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok';
 if ($uri === '/szakmesterek' || preg_match('#^/szakmesterek/[a-zA-Z0-9-]+$#', $uri)) {
@@ -361,6 +379,18 @@ $html = str_replace('__SZ_NOSCRIPT__', $ns,       $html);
 // The reviewed live bundle predates the subcategory filter. This small bridge
 // is inert once a newer bundle renders its own select-subcategory control.
 $html = str_replace('</body>', '<script defer src="/js/master-subcategory-live-v1.js"></script></body>', $html);
+$html = str_replace('</body>', '<link rel="stylesheet" href="/css/job-search-live-v1.css"><script defer src="/js/job-search-live-v1.js"></script></body>', $html);
+$html = str_replace('</body>', '<link rel="stylesheet" href="/css/worker-search-live-v1.css"><script defer src="/js/worker-search-live-v1.js"></script></body>', $html);
+$html = str_replace('</body>', '<script defer src="/js/home-hero-zoom.js"></script></body>', $html);
+$html = str_replace('</head>', '<link rel="stylesheet" href="/css/banner-studio.css?v=1"></head>', $html);
+$html = str_replace('</body>', '<script defer src="/js/banner-studio-text.js?v=1"></script><script defer src="/js/banner-studio-live.js?v=1"></script></body>', $html);
+$html = str_replace('</head>', '<link rel="stylesheet" href="/css/home-middle-live-v1.css"></head>', $html);
+$html = str_replace('</body>', '<script defer src="/js/home-middle-live-v1.js"></script></body>', $html);
+$html = str_replace('</body>', '<script defer src="/js/insurance-bottom-live-v1.js"></script></body>', $html);
+$html = str_replace('</body>', '<script defer src="/js/account-route-live-v1.js"></script></body>', $html);
+if ($uri === '/tippek-trukkok' || str_starts_with($uri, '/tippek-trukkok/')) {
+  $html = str_replace('</head>', '<link rel="stylesheet" href="/css/article-designs.css?v=1"></head>', $html);
+}
 
 header('Content-Type: text/html; charset=UTF-8');
 header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0, s-maxage=0');

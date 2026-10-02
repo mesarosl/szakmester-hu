@@ -17,7 +17,7 @@ const PROVINCES = [
   "Zuid-Holland",
 ];
 
-export function NetherlandsMap() {
+export function NetherlandsMap({ selectedRegion }: { selectedRegion?: string | null } = {}) {
   const [hovered, setHovered] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const displayProvince = selected || hovered;
@@ -49,6 +49,10 @@ export function NetherlandsMap() {
                 role="group"
                 aria-label="Interactieve kaart van de twaalf Nederlandse provincies"
               >
+                  <title>Provinciegrenzen van Nederland</title>
+                  <desc>
+                    Dataset 159152, grensdata van de Nederlandse provincies. CC0 1.0.
+                  </desc>
                 {provinceGeometry.paths.map(({ name, d }) => {
                   const isSelected = selected === name;
                   const isHovered = hovered === name;
@@ -63,7 +67,7 @@ export function NetherlandsMap() {
                       role="button"
                       tabIndex={0}
                       aria-label={name}
-                      aria-pressed={isSelected}
+                      aria-pressed={selectedRegion === name || isSelected}
                       onMouseEnter={() => setHovered(name)}
                       onMouseLeave={() => setHovered(null)}
                       onFocus={() => setHovered(name)}
@@ -73,6 +77,9 @@ export function NetherlandsMap() {
                         if (event.key === "Enter" || event.key === " ") {
                           event.preventDefault();
                           toggleProvince(name);
+                        } else if (event.key === "Escape") {
+                          setHovered(null);
+                          setSelected(null);
                         }
                       }}
                     >
@@ -80,6 +87,19 @@ export function NetherlandsMap() {
                     </path>
                   );
                 })}
+                {provinceGeometry.paths.map(({ name, labelX, labelY }) => (
+                  <text
+                    key={`label-${name}`}
+                    x={labelX}
+                    y={labelY}
+                    textAnchor="middle"
+                    dominantBaseline="middle"
+                    className="netherlands-map__province-label"
+                    aria-hidden="true"
+                  >
+                    {name}
+                  </text>
+                ))}
               </svg>
               <div className="netherlands-map__map-note">
                 <span className="netherlands-map__swatch" aria-hidden="true" />
@@ -113,7 +133,7 @@ export function NetherlandsMap() {
                   <button
                     type="button"
                     className="netherlands-map__province-button"
-                    aria-pressed={selected === province}
+                    aria-pressed={selectedRegion === province || selected === province}
                     onMouseEnter={() => setHovered(province)}
                     onMouseLeave={() => setHovered(null)}
                     onFocus={() => setHovered(province)}

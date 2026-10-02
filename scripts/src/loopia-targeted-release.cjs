@@ -6,6 +6,19 @@ const ftp = require("../node_modules/basic-ftp");
 
 const digest = (bytes) => crypto.createHash("sha256").update(bytes).digest("hex");
 const fail = (message) => { throw new Error(message); };
+function underTmp(target) {
+  const relative = path.relative("/tmp", path.resolve(target));
+  return relative !== "" && relative !== ".." && !relative.startsWith(`..${path.sep}`) && !path.isAbsolute(relative);
+}
+async function readPrivateFile(target, description) {
+  const absolute = path.resolve(target);
+  if (!underTmp(absolute)) fail(`${description} must be under /tmp`);
+  const [real, stat] = await Promise.all([fs.realpath(absolute), fs.lstat(absolute)]);
+  if (!underTmp(real) || stat.isSymbolicLink() || !stat.isFile()) {
+    fail(`${description} must be a regular non-symlink file in private /tmp storage`);
+  }
+  return fs.readFile(real);
+}
 const WERKBIJONS_STATIC_ROUTES = [
   "categorieen", "vakmensen", "klussenmarkt", "werkzoekenden",
   "tips", "over-ons", "contact", "advertenties", "webshop",
@@ -26,6 +39,10 @@ const VISUAL_PROTECTED_CHECKS = {
 };
 
 function allowedTarget(site, remote, profile = "visual-only") {
+  if (profile === "country-bundles-only" && SITES.includes(site)) {
+    return remote === "index.html" ||
+      /^assets\/[\w.-]+\.(?:js|css)$/.test(remote);
+  }
   if (profile === "visual-only") {
     if (!SITES.includes(site)) return false;
     if (remote === "index.html") return true;
@@ -43,6 +60,89 @@ function allowedTarget(site, remote, profile = "visual-only") {
     return /^(assets\/[\w./-]+\.(?:js|mjs|css|png|jpe?g|webp|svg|gif|avif|woff2?|ttf|otf)|images\/[\w./-]+|php\/[\w./-]+\.php|php\/country-category-seo-manifest\.json|data\/country-[\w.-]+\.json|country-[\w.-]+\.xml|admin\/index\.php|index\.(?:html|php)|site\.webmanifest)$/.test(remote);
   }
   return false;
+}
+
+function validateCountryBundlesManifest(manifest) {
+  if (manifest.profile !== "country-bundles-only" || !SITES.includes(manifest.site) ||
+      !Array.isArray(manifest.files) || manifest.files.length !== 3) {
+    fail("Country bundle release requires its explicit three-target profile and supported site");
+  }
+  const expectedProtected = VISUAL_PROTECTED_CHECKS[manifest.site];
+  if (!Array.isArray(manifest.protectedChecks) ||
+      manifest.protectedChecks.length !== expectedProtected.length ||
+      [...manifest.protectedChecks.map((item) => item.remote)].sort().join("\n") !==
+        [...expectedProtected].sort().join("\n") ||
+      manifest.protectedChecks.some((item) => !/^[a-f0-9]{64}$/.test(item.expectedSha256 || ""))) {
+    fail("Country bundle release must hash-check the complete protected live-controller scope");
+  }
+  if (!Array.isArray(manifest.entryScope) ||
+      manifest.entryScope.length !== 1 || manifest.entryScope[0] !== "index.html") {
+    fail("Country bundle release scope must be exactly the root index.html");
+  }
+  if (!manifest.entryBaseline || !path.isAbsolute(manifest.entryBaseline.local || "") ||
+      !underTmp(manifest.entryBaseline.local) ||
+      !/^[a-f0-9]{64}$/.test(manifest.entryBaseline.expectedSha256 || "")) {
+    fail("Country bundle release requires a private SHA-guarded live entry baseline");
+  }
+  if (!Array.isArray(manifest.baselineChecks) || manifest.baselineChecks.length !== 2 ||
+      manifest.baselineChecks.some((check) => !check ||
+        !/^assets\/[\w.-]+\.(?:js|css)$/.test(check.remote || "") ||
+        !/^[a-f0-9]{64}$/.test(check.expectedSha256 || "")) ||
+      new Set(manifest.baselineChecks.map((check) => check.remote)).size !== 2) {
+    fail("Country bundle release must hash-check both currently linked live bundles");
+  }
+  const entries = manifest.files.filter((item) => item.remote === "index.html");
+  const assets = manifest.files.filter((item) => /^assets\/.+\.(?:js|css)$/.test(item.remote));
+  if (entries.length !== 1 || assets.length !== 2 ||
+      !assets.some((item) => item.remote.endsWith(".js")) ||
+      !assets.some((item) => item.remote.endsWith(".css")) ||
+      entries[0].entry !== true || entries[0].mode !== "replace" ||
+      !/^[a-f0-9]{64}$/.test(entries[0].expectedSha256 || "") ||
+      assets.some((item) => item.entry || item.mode !== "versioned")) {
+    fail("Country bundle manifest requires a SHA-guarded root entry and only versioned JS/CSS");
+  }
+  const references = parseVisualEntryAssetReferences(entries[0].bytes.toString("utf8"), "index.html");
+  for (const remote of [...references.js, ...references.css]) {
+    if (!assets.some((asset) => asset.remote === remote)) {
+      fail(`Country root entry references an absent bundle: ${remote}`);
+    }
+  }
+}
+
+async function validateCountryBundleEntryBaseline(manifest) {
+  const entry = manifest.files.find((item) => item.remote === "index.html");
+  const baselineBytes = await readPrivateFile(manifest.entryBaseline.local, "Country live entry baseline");
+  if (digest(baselineBytes) !== manifest.entryBaseline.expectedSha256 ||
+      manifest.entryBaseline.expectedSha256 !== entry.expectedSha256) {
+    fail("Country entry baseline bytes do not match the reviewed SHA guard");
+  }
+  const original = baselineBytes.toString("utf8");
+  const candidate = entry.bytes.toString("utf8");
+  const oldAssets = parseVisualEntryAssetReferences(original, "reviewed country entry baseline");
+  const newAssets = parseVisualEntryAssetReferences(candidate, "candidate country entry");
+  let expected = original;
+  for (const type of ["js", "css"]) {
+    const from = `/${oldAssets[type][0]}`;
+    const to = `/${newAssets[type][0]}`;
+    const escaped = from.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const pattern = new RegExp(`(\\b${type === "js" ? "src" : "href"}\\s*=\\s*)(["'])${escaped}\\2`, "gi");
+    let count = 0;
+    expected = expected.replace(pattern, (_match, prefix, quote) => {
+      count++;
+      return `${prefix}${quote}${to}${quote}`;
+    });
+    if (count !== 1) fail(`Could not uniquely replace country ${type.toUpperCase()} reference`);
+  }
+  const expectedChecks = new Set([...oldAssets.js, ...oldAssets.css]);
+  if (expectedChecks.size !== 2 ||
+      manifest.baselineChecks.some((check) => !expectedChecks.has(check.remote)) ||
+      [...expectedChecks].some((remote) =>
+        !manifest.baselineChecks.some((check) => check.remote === remote))) {
+    fail("Country linked-bundle SHA checks do not match the reviewed live entry");
+  }
+  if (expected !== candidate) {
+    fail("Country root entry changes bytes beyond the exact JS/CSS references");
+  }
 }
 
 function parseVisualEntryAssetReferences(html, description) {
@@ -150,7 +250,7 @@ function validateVisualOnlyManifest(manifest) {
 async function run(manifestPath = process.argv[2], options = {}) {
   const manifest = JSON.parse(await fs.readFile(manifestPath, "utf8"));
   if (!["fachmeister", "mojmajstor", "werkbijons"].includes(manifest.site)) fail("Unsupported release site");
-  if (!["visual-only", "country-footer"].includes(manifest.profile)) {
+  if (!["visual-only", "country-footer", "country-bundles-only"].includes(manifest.profile)) {
     fail("An explicit supported release profile is required");
   }
   const root = `/${manifest.site}.eu/public_html`;
@@ -169,10 +269,16 @@ async function run(manifestPath = process.argv[2], options = {}) {
     if (item.remote === "admin/index.php" && item.mode !== "replace") fail("Admin entry requires a checked replacement baseline");
     if (!["new", "versioned", "replace"].includes(item.mode)) fail("Invalid release mode");
     if (item.mode === "replace" && !/^[a-f0-9]{64}$/.test(item.expectedSha256 || "")) fail("Replacement requires a verified baseline hash");
-    item.bytes = await fs.readFile(path.resolve(item.local));
+    item.bytes = manifest.profile === "country-bundles-only"
+      ? await readPrivateFile(item.local, `Country release payload ${item.remote}`)
+      : await fs.readFile(path.resolve(item.local));
     item.hash = digest(item.bytes);
   }
   if (manifest.profile === "visual-only") validateVisualOnlyManifest(manifest);
+  if (manifest.profile === "country-bundles-only") {
+    validateCountryBundlesManifest(manifest);
+    await validateCountryBundleEntryBaseline(manifest);
+  }
   if (options.validateOnly || process.argv.includes("--validate-only")) {
     console.log(`Validated ${manifest.files.length} explicit ${manifest.profile} targets for ${manifest.site}`);
     return;
@@ -211,13 +317,25 @@ async function run(manifestPath = process.argv[2], options = {}) {
       }
     }
   }
+  async function verifyCountryBaselineChecks() {
+    for (let index = 0; index < manifest.baselineChecks.length; index++) {
+      const check = manifest.baselineChecks[index];
+      if (!(await exists(check.remote))) fail(`Linked live baseline is missing: ${check.remote}`);
+      const local = path.join(backupDir, `linked-${index}.check`);
+      await client.downloadTo(local, `${root}/${check.remote}`);
+      if (digest(await fs.readFile(local)) !== check.expectedSha256) {
+        fail(`Linked live baseline changed: ${check.remote}`);
+      }
+    }
+  }
   try {
     await client.access({
       host: environment.FTP_HOST, user: environment.FTP_USER,
       password: environment.FTP_PASSWORD, secure: true,
       secureOptions: { rejectUnauthorized: true },
     });
-    if (manifest.profile === "visual-only") await verifyProtectedChecks();
+    if (["visual-only", "country-bundles-only"].includes(manifest.profile)) await verifyProtectedChecks();
+    if (manifest.profile === "country-bundles-only") await verifyCountryBaselineChecks();
     // Read and validate every existing target before writing anything.
     for (const item of manifest.files) {
       item.exists = await exists(item.remote);
@@ -236,7 +354,10 @@ async function run(manifestPath = process.argv[2], options = {}) {
     const ordered = [...manifest.files].sort((a, b) => (a.entry ? 1 : 0) - (b.entry ? 1 : 0));
     for (const item of ordered) {
       if (item.skip) continue;
-      if (item.entry && manifest.profile === "visual-only") await verifyProtectedChecks();
+      if (item.entry && ["visual-only", "country-bundles-only"].includes(manifest.profile)) {
+        await verifyProtectedChecks();
+        if (manifest.profile === "country-bundles-only") await verifyCountryBaselineChecks();
+      }
       const remote = `${root}/${item.remote}`;
       const directory = path.posix.dirname(remote);
       await client.ensureDir(directory);

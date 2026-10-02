@@ -9,7 +9,7 @@ import {
 
 type MarketCode = "si" | "hr" | "rs" | "ba" | "me" | "mk";
 type PageLabels = Record<
-  "information" | "privacy" | "cookies" | "terms" | "about" | "contact" | "howItWorks" | "advertising" | "imprint",
+  "information" | "privacy" | "cookies" | "terms" | "about" | "contact" | "howItWorks" | "advertising" | "imprint" | "pricing" | "rules",
   string
 >;
 type FooterLinks = Array<{ href: string; label: string }>;
@@ -67,7 +67,9 @@ export function CountryPortalFooter({
     "howItWorks",
     "contact",
     "advertising",
+    "pricing",
     "terms",
+    "rules",
     "privacy",
     "cookies",
     "imprint",

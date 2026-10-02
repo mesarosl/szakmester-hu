@@ -6,7 +6,8 @@ import {
   ChevronDown, CheckCircle, Users, PlusCircle, ChevronRight, Eye,
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
-import { CATEGORY_GROUPS, MUNKAKERESO_SPECIALTIES as SPECIALTIES_LIST, MUNKAKERESO_EMOJI_MAP as SPECIALTY_EMOJIS } from "@/lib/categories";
+import { CategoryIcon } from "@/lib/categoryIcons";
+import { CATEGORY_GROUPS, MUNKAKERESO_SPECIALTIES as SPECIALTIES_LIST } from "@/lib/categories";
 import { ShareButtons } from "@/components/shared/ShareButtons";
 import { ALL_BUNDESLAENDER } from "@/lib/de-at-settlements";
 import { HungarianCrossmarketWorkers } from "@/components/HungarianCrossmarketWorkers";
@@ -14,6 +15,8 @@ import { HungarianCrossmarketWorkers } from "@/components/HungarianCrossmarketWo
 const BUNDESLAENDER = ALL_BUNDESLAENDER.map(({ bundesland }) => bundesland);
 
 const SPECIALTIES = SPECIALTIES_LIST;
+const getCategoryIconIdByLabel = (label: string) =>
+  CATEGORY_GROUPS.flatMap((group) => group.items).find((item) => item.label === label)?.id;
 const LIST_FILTER_OPTIONS = [...new Set([
   ...CATEGORY_GROUPS.map((group) => group.label),
   ...SPECIALTIES,
@@ -93,6 +96,7 @@ export function MunkatKeresok() {
   const [countryFilter, setCountryFilter] = useState("");
   const [specialtyFilter, setSpecialtyFilter] = useState("");
   const [searchTerm, setSearchTerm] = useState("");
+  const specialtyFilterIconId = getCategoryIconIdByLabel(specialtyFilter);
 
   /* ── Card reveal state ── */
   const [revealedCard, setRevealedCard] = useState<number | null>(null);
@@ -362,14 +366,16 @@ export function MunkatKeresok() {
             <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
           </div>
           <div className="relative min-w-[160px]">
-            <Briefcase className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
+            {specialtyFilterIconId
+              ? <CategoryIcon id={specialtyFilterIconId} size={18} className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              : <Briefcase className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />}
             <select
               value={specialtyFilter}
               onChange={(e) => setSpecialtyFilter(e.target.value)}
               className="w-full pl-9 pr-8 h-10 text-sm border border-gray-200 rounded-md bg-white appearance-none focus:outline-none focus:ring-2 focus:ring-[#1e3a8a]"
             >
               <option value="">Alle Fachgebiete</option>
-              {LIST_FILTER_OPTIONS.map((s) => <option key={s} value={s}>{SPECIALTY_EMOJIS[s] ?? "📁"} {s}</option>)}
+              {LIST_FILTER_OPTIONS.map((s) => <option key={s} value={s}>{s}</option>)}
             </select>
             <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
           </div>
@@ -429,7 +435,6 @@ export function MunkatKeresok() {
         {!isLoading && filteredSeekers.length > 0 && (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
             {filteredSeekers.flatMap((s, idx) => {
-              const emoji = SPECIALTY_EMOJIS[s.specialty] ?? "💼";
               const revealed = revealedCard === s.id;
               const country = getCountryCode(s);
               const countryLabel = country === "AT" ? "🇦🇹 Österreich" : country === "DE" ? "🇩🇪 Deutschland" : "";
@@ -747,7 +752,7 @@ export function MunkatKeresok() {
                         className={`w-full h-10 pl-3 pr-8 text-sm border rounded-md bg-white appearance-none focus:outline-none focus:ring-2 focus:ring-[#1e3a8a] ${formErrors.category ? "border-red-400" : "border-gray-200"}`}
                       >
                         <option value="">Kategorie wählen...</option>
-                        {CATEGORY_GROUPS.map((group) => <option key={group.id} value={group.id}>{group.emoji} {group.label}</option>)}
+                        {CATEGORY_GROUPS.map((group) => <option key={group.id} value={group.id}>{group.label}</option>)}
                       </select>
                       <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
                     </div>
@@ -760,13 +765,14 @@ export function MunkatKeresok() {
                         value={form.specialty}
                         onChange={(e) => setForm({ ...form, specialty: e.target.value, subcategoryId: "" })}
                         disabled={!form.category}
-                        className={`w-full h-10 pl-3 pr-8 text-sm border rounded-md bg-white appearance-none focus:outline-none focus:ring-2 focus:ring-[#1e3a8a] ${formErrors.specialty ? "border-red-400" : "border-gray-200"}`}
+                        className={`w-full h-10 ${form.specialty ? "pl-10" : "pl-3"} pr-8 text-sm border rounded-md bg-white appearance-none focus:outline-none focus:ring-2 focus:ring-[#1e3a8a] ${formErrors.specialty ? "border-red-400" : "border-gray-200"}`}
                       >
                         <option value="">Zuerst Kategorie wählen...</option>
-                           {CATEGORY_GROUPS.find((group) => group.id === form.category)?.items.map((item) => (
-                          <option key={item.id} value={item.id}>{item.emoji} {item.label}</option>
+                        {CATEGORY_GROUPS.find((group) => group.id === form.category)?.items.map((item) => (
+                          <option key={item.id} value={item.id}>{item.label}</option>
                         ))}
                       </select>
+                      {form.specialty && <CategoryIcon id={form.specialty} size={20} className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />}
                       <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
                     </div>
                     {formErrors.specialty && <p className="text-red-500 text-xs mt-1">{formErrors.specialty}</p>}

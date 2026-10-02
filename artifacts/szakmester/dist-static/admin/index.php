@@ -7,6 +7,9 @@
 // ── Konfiguráció ──────────────────────────────────────────────────────────────
 define('AUTH_COOKIE',    'sz_adm4');
 define('SITE_URL',       'https://www.szakmester.hu');
+require_once __DIR__ . '/../php/worker-approval-security.php';
+require_once __DIR__ . '/../php/article-media.php';
+require_once __DIR__ . '/../php/worker-profile-text-core.php';
 
 // Keep the login form and its host-only session cookie on the same canonical host.
 // 307 preserves an already submitted form from an older cached apex login page.
@@ -40,6 +43,7 @@ define('CATEGORIES_DATA_FILE',   DATA_DIR . 'categories.json');
 define('SUBCATEGORIES_FILE',      ADM_DIR . 'subcategories.json');
 define('PRICING_FILE',           ADM_DIR . 'pricing.json');
 define('PRICING_DEFAULT_FILE',   DATA_DIR . 'pricing-default.json');
+define('DELETED_CATEGORIES_FILE', ADM_DIR . 'deleted-categories.json');
 
 // ── Admin-data mappa létrehozása + alapfájlok ─────────────────────────────────
 if (!is_dir(ADM_DIR)) mkdir(ADM_DIR, 0755, true);
@@ -138,7 +142,7 @@ function loggedIn(): bool  { return getAuthUser() !== null; }
 function canDo(string $p): bool {
     $u = getAuthUser();
     if (!$u) return false;
-    if ($p === 'categories' || $p === 'subcategories') return true;
+    if ($p === 'categories' || $p === 'subcategories' || $p === 'articles') return true;
     if ($u['role'] === 'admin') return true;
     // A hírek és ajánlatok minden aktív moderátor számára szerkeszthetők.
     if ($p === 'news' && $u['role'] === 'moderator') return true;
@@ -220,6 +224,14 @@ function writeSubcategories(array $items): bool {
 function writeJson(string $f, array $d): bool {
     $json = json_encode($d, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
     return $json !== false && file_put_contents($f, $json, LOCK_EX) === strlen($json);
+}
+function cleanupNewsMedia(string $path, array $remainingItems): void {
+    if (!preg_match('~^/images/news/[a-f0-9]{32}\.(?:jpg|png|webp|mp4|webm)$~D', $path)) return;
+    foreach ($remainingItems as $item) {
+        if (($item['mediaPath'] ?? '') === $path) return;
+    }
+    $file = __DIR__ . '/..' . $path;
+    if (is_file($file)) @unlink($file);
 }
 function homeHeroTextLength(string $value): int {
     if (function_exists('mb_strlen')) return mb_strlen($value, 'UTF-8');
@@ -333,8 +345,61 @@ function categoryLabel(string $value): string {
     }
     return $labels[$value] ?? $value;
 }
+function workerCountryLabel(string $code): string {
+    static $labels = null;
+    if ($labels === null) {
+        $labels = [];
+        $countries = json_decode((string)@file_get_contents(__DIR__ . '/../data/work-countries.json'), true);
+        foreach (is_array($countries) ? $countries : [] as $country) {
+            if (is_array($country) && is_string($country['code'] ?? null) && is_string($country['name'] ?? null)) {
+                $labels[$country['code']] = $country['name'];
+            }
+        }
+    }
+    return $labels[$code] ?? $code;
+}
+function workerReviewPreferences(array $worker): array {
+    $typeLabels = ['full' => 'Teljes munkaidő', 'part' => 'Részmunkaidő', 'occasional' => 'Alkalmi munka', 'side' => 'Másodállás'];
+    $statusLabels = ['other' => 'Egyéb munkakereső', 'student' => 'Tanuló', 'retired' => 'Nyugdíjas'];
+    $categories = is_array($worker['categorySlugs'] ?? null)
+        ? array_values(array_filter($worker['categorySlugs'], 'is_string')) : [];
+    $types = is_array($worker['workTypes'] ?? null)
+        ? array_values(array_filter($worker['workTypes'], 'is_string')) : [];
+    $countries = is_array($worker['workCountries'] ?? null)
+        ? array_values(array_filter($worker['workCountries'], 'is_string')) : [];
+    $counties = is_array($worker['workCounties'] ?? null)
+        ? array_values(array_filter($worker['workCounties'], 'is_string')) : [];
+    $status = is_string($worker['workerStatus'] ?? null) ? $worker['workerStatus'] : '';
+    $bio = is_string($worker['bio'] ?? null) ? $worker['bio'] : '';
+    $subcategories = is_array($worker['subcategories'] ?? null)
+        ? array_values(array_filter($worker['subcategories'], 'is_array')) : [];
+    return [
+        'categories' => $categories
+            ? implode(', ', array_map('categoryLabel', $categories))
+            : (is_string($worker['specialty'] ?? null) ? $worker['specialty'] : 'Nincs megadva'),
+        'subcategories' => $subcategories
+            ? implode(', ', array_map(static fn($child) => (string)($child['name'] ?? $child['slug'] ?? ''), $subcategories))
+            : 'Nincs megadva',
+        'workTypes' => $types
+            ? implode(', ', array_map(static fn($type) => $typeLabels[$type] ?? $type, $types))
+            : 'Nincs megadva',
+        'workerStatus' => $statusLabels[$status] ?? 'Nincs megadva',
+        'workCountries' => $countries
+            ? implode(', ', array_map(static fn($code) => workerCountryLabel($code), $countries))
+            : 'Nincs megadva',
+        'workCounties' => $counties
+            ? implode(', ', $counties)
+            : (in_array('HU', $countries, true) ? 'Bármely magyarországi megye' : 'Nincs magyarországi megye megadva'),
+        'bio' => $bio ?: 'Nincs megadva',
+        'consent' => ($worker['publicSearchConsent'] ?? null) === true,
+    ];
+}
 function h(mixed $s): string { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
 function nowStr(): string { return date('Y-m-d H:i:s'); }
+
+function workerModerationTextIsPublicSafe(string $value): bool {
+    return workerProfilePublicTextIsSafe($value);
+}
 function addDays(int $n): string { return date('Y-m-d', strtotime("+{$n} days")); }
 function isExpired(?string $d): bool { return $d && strtotime($d) < time(); }
 
@@ -617,6 +682,26 @@ if (isset($tabPerms[$tab])) {
     elseif ($req !== 'admin_only' && !canDo($req)) { $tab = 'dashboard'; }
 }
 
+if ($tab === 'pending' && $action === 'approve-munkas') {
+    $method = (string)($_SERVER['REQUEST_METHOD'] ?? '');
+    if ($method !== 'POST') {
+        header('Allow: POST');
+        http_response_code(405);
+        $msgType = 'error';
+        $msg = 'A munkakereső jóváhagyásához biztonságos POST űrlapot használjon.';
+        $action = '';
+    } else {
+        $postedToken = is_string($_POST['csrf_token'] ?? null) ? $_POST['csrf_token'] : '';
+        $authCookie = is_string($_COOKIE[AUTH_COOKIE] ?? null) ? $_COOKIE[AUTH_COOKIE] : '';
+        if (!workerApprovalRequestAllowed($method, (int)($id ?? 0), $postedToken, $authCookie, canDo('masters'))) {
+            http_response_code(403);
+            $msgType = 'error';
+            $msg = 'Érvénytelen vagy lejárt jóváhagyási űrlap. Frissítse az oldalt, majd próbálja újra.';
+            $action = '';
+        }
+    }
+}
+
 if ($tab === 'master-ads' && canDo('jobs')) {
     require_once __DIR__ . '/master-ads-panel.php';
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -765,6 +850,7 @@ if ($tab === 'news' && canDo('news') && $_SERVER['REQUEST_METHOD'] === 'POST') {
                     if ($existingIndex !== false) $newsItems[$existingIndex] = $entry;
                     else $newsItems[] = $entry;
                     if (writeJson(NEWS_FILE, $newsItems)) {
+                        if ($previousPath !== '' && $previousPath !== $mediaPath) cleanupNewsMedia($previousPath, $newsItems);
                         $msg = $newsId ? 'Bejegyzés módosítva.' : 'Új bejegyzés létrehozva.';
                         $action = ''; $id = null;
                     } else {
@@ -774,9 +860,13 @@ if ($tab === 'news' && canDo('news') && $_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
             }
         } elseif (in_array($newsAction, ['toggle', 'delete'], true) && $existingIndex !== false) {
+            $removedPath = $newsAction === 'delete' ? (string)($newsItems[$existingIndex]['mediaPath'] ?? '') : '';
             if ($newsAction === 'delete') array_splice($newsItems, $existingIndex, 1);
             else $newsItems[$existingIndex]['published'] = empty($newsItems[$existingIndex]['published']);
-            if (writeJson(NEWS_FILE, $newsItems)) $msg = $newsAction === 'delete' ? 'Bejegyzés törölve.' : 'Megjelenés módosítva.';
+            if (writeJson(NEWS_FILE, $newsItems)) {
+                if ($removedPath !== '') cleanupNewsMedia($removedPath, $newsItems);
+                $msg = $newsAction === 'delete' ? 'Bejegyzés törölve.' : 'Megjelenés módosítva.';
+            }
             else { $msg = 'A módosítás sikertelen.'; $msgType = 'danger'; }
         } else { $msg = 'Nem található a kiválasztott bejegyzés.'; $msgType = 'danger'; }
     }
@@ -1148,6 +1238,10 @@ if ($tab === 'categories') {
     if ($action === 'save' && $_SERVER['REQUEST_METHOD'] === 'POST' && canDo('categories')) {
         $id2 = isset($_GET['id']) ? (int)$_GET['id'] : null;
         $slug = trim(strtolower(preg_replace('/[^a-z0-9]+/i', '-', trim($_POST['slug'] ?? ''))), '-');
+        $iconChoice = is_string($_POST['icon_choice'] ?? null) ? trim($_POST['icon_choice']) : '';
+        $icon = $iconChoice !== '' ? $iconChoice : trim((string)($_POST['icon'] ?? ''));
+        $validIcon = $icon === '' || (preg_match('~^icons/categories/[0-9]+\.svg$~D', $icon)
+            && is_file(__DIR__ . '/../' . $icon));
         $oldCats = $cats;
         $oldCat = $id2 ? (current(array_filter($cats, fn($c) => (int)($c['id'] ?? 0) === $id2)) ?: null) : null;
         $oldSlug = $oldCat['slug'] ?? '';
@@ -1156,7 +1250,7 @@ if ($tab === 'categories') {
             'id'        => $id2 ?? nextId($cats),
             'name'      => trim($_POST['name'] ?? ''),
             'slug'      => $slug,
-            'icon'      => trim($_POST['icon'] ?? ''),
+            'icon'      => $icon,
             'group'     => trim($_POST['group'] ?? 'haz'),
             'sortOrder' => (int)($_POST['sortOrder'] ?? 0),
             'isActive'  => isset($_POST['isActive']),
@@ -1182,7 +1276,7 @@ if ($tab === 'categories') {
         $changedGroup = $hasChildren && ($oldCat['group'] ?? '') !== $item['group'];
         if ($oldChildren === null || ($id2 && !$oldCat) || $item['name'] === '' || $slug === ''
             || !in_array($item['group'], ['haz', 'auto', 'egyeb'], true) || $duplicate || $changedGroup
-            || ($item['isActive'] && $item['icon'] === '') || $duplicateIcon) {
+            || !$validIcon || ($item['isActive'] && $item['icon'] === '') || $duplicateIcon) {
             $msgType = 'error';
             $msg = $oldChildren === null
                 ? 'Az alkategória-adatfájl nem olvasható; a kategória nem módosult.'
@@ -1190,7 +1284,9 @@ if ($tab === 'categories') {
                 ? 'Ezt az ikont már másik aktív kategória használja. Válasszon különböző ikont.'
                 : ($changedGroup
                 ? 'A főcsoport nem módosítható, amíg a kategóriának alkategóriái vannak.'
-                : 'A név, az egyedi URL-azonosító, az aktív kategóriához egyedi ikon és a három csoport egyike kötelező. A kategória nem lett mentve.'));
+                : (!$validIcon
+                ? 'A megadott SVG-ikon nem található. Válasszon a megjelenített ikonok közül.'
+                : 'A név, az egyedi URL-azonosító, az aktív kategóriához egyedi ikon és a három csoport egyike kötelező. A kategória nem lett mentve.')));
         } else {
             $pages = $oldPages;
             $groupLabels = ['haz' => 'Ház & Lakás', 'auto' => 'Autó & Jármű', 'egyeb' => 'Egyéb szolgáltatások'];
@@ -1251,15 +1347,48 @@ if ($tab === 'categories') {
     if ($action === 'delete' && isset($_GET['id']) && canDo('categories')) {
         $did = (int)$_GET['id'];
         $oldCat = current(array_filter($cats, fn($c) => (int)($c['id'] ?? 0) === $did)) ?: null;
-        $hasPage = $oldCat && count(array_filter(readCategoryPages(), fn($p) => ($p['slug'] ?? '') === $oldCat['slug'])) > 0;
-        $existingChildren = readSubcategories();
-        $hasChildren = $oldCat && count(array_filter($existingChildren ?? [], fn($s) => ($s['parentSlug'] ?? '') === $oldCat['slug'])) > 0;
-        if ($existingChildren === null) { $msgType = 'error'; $msg = 'Az alkategóriák adatai nem olvashatók; a kategória nem törölhető.'; }
-        elseif ($hasChildren) { $msgType = 'error'; $msg = 'Előbb törölje az alkategóriákat, majd a kategóriát.'; }
-        elseif ($hasPage) { $msgType = 'error'; $msg = 'Előbb törölje a kategória leírását, majd a kategóriát.'; }
-        else {
-            $cats = array_values(array_filter($cats, fn($c) => $c['id'] !== $did));
-            writeJson(CATEGORIES_DATA_FILE, $cats); $msg = 'Kategória törölve.'; $action = '';
+        $cookie = is_string($_COOKIE[AUTH_COOKIE] ?? null) ? $_COOKIE[AUTH_COOKIE] : '';
+        $expectedCsrf = hash_hmac('sha256', 'szakmester-category-delete:' . $did, $cookie);
+        $postedCsrf = is_string($_POST['csrf_token'] ?? null) ? $_POST['csrf_token'] : '';
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST' || $did < 1 || $cookie === ''
+            || !hash_equals($expectedCsrf, $postedCsrf)) {
+            http_response_code(403);
+            $msgType = 'error'; $msg = 'A törléshez a Kategóriák lapon található Törlés gombot használja.';
+        } elseif (!$oldCat) {
+            $msgType = 'error'; $msg = 'A kategória már nem található.';
+        } else {
+            $hadArchive = is_file(DELETED_CATEGORIES_FILE);
+            $archiveRaw = $hadArchive ? @file_get_contents(DELETED_CATEGORIES_FILE) : '[]';
+            $archive = is_string($archiveRaw) ? json_decode($archiveRaw, true) : null;
+            $children = readSubcategories();
+            if (!is_array($archive) || !array_is_list($archive) || $children === null) {
+                $msgType = 'error'; $msg = 'A biztonsági mentés vagy az alkategóriák nem olvashatók; a kategória nem változott.';
+            } else {
+                $previousArchive = $archive;
+                $archive[] = [
+                    'deletedAt' => nowStr(), 'category' => $oldCat,
+                    'pages' => array_values(array_filter(readCategoryPages(), fn($p) => ($p['slug'] ?? '') === $oldCat['slug'])),
+                    'subcategories' => array_values(array_filter($children, fn($s) => ($s['parentSlug'] ?? '') === $oldCat['slug'])),
+                ];
+                if (!writeCategoryJson(DELETED_CATEGORIES_FILE, $archive)) {
+                    $msgType = 'error'; $msg = 'Nem készült biztonsági mentés, ezért a kategória nem változott.';
+                } else {
+                    $remaining = array_values(array_filter($cats, fn($c) => (int)($c['id'] ?? 0) !== $did));
+                    if (writeCategoryJson(CATEGORIES_DATA_FILE, $remaining)) {
+                        $cats = $remaining;
+                        $msg = 'Kategória törölve. A kapcsolódó adatok biztonsági másolatban megmaradtak.';
+                        $action = '';
+                    } else {
+                        $restored = $hadArchive
+                            ? writeCategoryJson(DELETED_CATEGORIES_FILE, $previousArchive)
+                            : @unlink(DELETED_CATEGORIES_FILE);
+                        $msgType = 'error';
+                        $msg = $restored
+                            ? 'A kategória törlése nem sikerült; a régi adatok megmaradtak.'
+                            : 'A kategória törlése nem sikerült, és a biztonsági mentés visszaállítása sem. Ellenőrizze az élő adatokat.';
+                    }
+                }
+            }
         }
     }
     if ($action === 'toggle' && isset($_GET['id']) && canDo('categories')) {
@@ -1388,8 +1517,17 @@ if ($tab === 'category-seo') {
 // ── TIPPEK & TRÜKKÖK ──────────────────────────────────────────────────────────
 if ($tab === 'articles') {
     $articles = readJson(ARTICLES_FILE);
+    $articleCsrf = hash_hmac('sha256', 'szakmester-articles', (string)($_COOKIE[AUTH_COOKIE] ?? ''));
+    if (in_array($action, ['save', 'delete', 'toggle'], true) && canDo('articles')
+        && ($_SERVER['REQUEST_METHOD'] !== 'POST'
+            || !is_string($_POST['article_csrf'] ?? null)
+            || !hash_equals($articleCsrf, $_POST['article_csrf']))) {
+        http_response_code(403);
+        $msgType = 'danger'; $msg = 'A módosításhoz a Tippek és trükkök űrlapját használja.';
+        $action = '';
+    }
     if ($action === 'delete' && $id && canDo('articles')) {
-        $remaining = array_values(array_filter($articles, fn($a) => $a['id'] !== $id));
+        $remaining = array_values(array_filter($articles, fn($a) => (int)$a['id'] !== $id));
         if (count($remaining) === count($articles)) {
             $msgType = 'danger'; $msg = 'A cikk nem található.';
         } elseif (writeCategoryJson(ARTICLES_FILE, $remaining)) {
@@ -1416,30 +1554,127 @@ if ($tab === 'articles') {
         $action = '';
     }
     if ($action === 'save' && $_SERVER['REQUEST_METHOD'] === 'POST' && canDo('articles')) {
-        $ex = $id ? (current(array_filter($articles, fn($a) => $a['id'] === $id)) ?: []) : [];
-        $title = trim($_POST['title'] ?? '');
-        $slug  = strtolower(preg_replace('/[^a-z0-9]+/i', '-', $title));
-        $item  = array_merge($ex, [
-            'id'        => $id ?? nextId($articles),
-            'title'     => $title,
-            'slug'      => $slug,
-            'category'  => trim($_POST['category'] ?? ''),
-            'excerpt'   => trim($_POST['excerpt'] ?? ''),
-            'content'   => trim($_POST['content'] ?? ''),
-            'image'     => trim($_POST['image'] ?? '') ?: null,
-            'readMins'  => (int)($_POST['readMins'] ?? 3),
-            'published' => isset($_POST['published']),
-            'createdAt' => $ex['createdAt'] ?? nowStr(),
-            'updatedAt' => nowStr(),
-        ]);
-        if ($id) { foreach ($articles as &$a) { if ($a['id'] === $id) { $a = $item; break; } } }
-        else { $articles[] = $item; }
-        if (writeCategoryJson(ARTICLES_FILE, $articles)) {
-            $msg = $id ? 'Cikk módosítva.' : 'Új cikk hozzáadva.';
-            $id = null; $action = '';
-        } else {
-            $submittedArticle = $item;
-            $msgType = 'danger'; $msg = 'A cikk mentése nem sikerült. A változtatások nem kerültek az éles oldalra.';
+        $ex = $id ? (current(array_filter($articles, fn($a) => (int)$a['id'] === $id)) ?: null) : null;
+        $submittedArticle = array_merge($ex ?? [], $_POST);
+        $newlyUploaded = [];
+        try {
+            $title = trim((string)($_POST['title'] ?? ''));
+            $subtitle = trim((string)($_POST['subtitle'] ?? ''));
+            $category = trim((string)($_POST['category'] ?? ''));
+            $content = trim((string)($_POST['content'] ?? ''));
+            $kind = (string)($_POST['kind'] ?? '');
+            $design = (string)($_POST['design'] ?? '');
+            $readMins = (int)($_POST['readMins'] ?? 3);
+            $youtube = trim((string)($_POST['youtube'] ?? ''));
+            $image = trim((string)($_POST['image'] ?? ''));
+            if ($id && !$ex) throw new RuntimeException('A szerkesztett bejegyzés már nem található.');
+            if ($title === '' || $category === '' || $content === '' || !in_array($kind, ['Tipp', 'Trükk'], true)
+                || $readMins < 1 || $readMins > 60) {
+                throw new RuntimeException('A cím, a típus, a kategória és a tartalom kötelező; az olvasási idő 1–60 perc lehet.');
+            }
+            if (!in_array($design, ['editorial', 'guide', 'visual', 'workshop', 'minimal'], true)) {
+                throw new RuntimeException('Válasszon egyet az öt cikkmegjelenés közül.');
+            }
+            if (homeHeroTextLength($title) > 180 || homeHeroTextLength($subtitle) > 240
+                || homeHeroTextLength($content) > 30000 || homeHeroTextLength((string)($_POST['excerpt'] ?? '')) > 700) {
+                throw new RuntimeException('A cím, alcím, rövid leírás vagy a cikk szövege túl hosszú.');
+            }
+            if ($youtube !== '' && articleYouTubeId($youtube) === null) {
+                throw new RuntimeException('Csak érvényes YouTube- vagy youtu.be-videólink adható meg.');
+            }
+            if ($image !== '' && articleSafeImageUrl($image) === null) {
+                throw new RuntimeException('A külső kép URL-jének biztonságos https-címnek kell lennie.');
+            }
+            $sectionsRaw = $_POST['sections'] ?? [];
+            if (!is_array($sectionsRaw) || count($sectionsRaw) > 6) throw new RuntimeException('Legfeljebb hat tartalmi szakasz adható hozzá.');
+            $sections = [];
+            foreach ($sectionsRaw as $raw) {
+                if (!is_array($raw)) throw new RuntimeException('A tartalmi szakasz formátuma hibás.');
+                foreach (['heading', 'body', 'linkLabel', 'linkUrl'] as $key) {
+                    if (!is_string($raw[$key] ?? '')) throw new RuntimeException('A szakasz egyik mezője érvénytelen.');
+                }
+                $heading = trim($raw['heading'] ?? '');
+                $body = trim($raw['body'] ?? '');
+                $linkLabel = trim($raw['linkLabel'] ?? '');
+                $linkUrl = trim($raw['linkUrl'] ?? '');
+                if ($heading === '' && $body === '' && $linkLabel === '' && $linkUrl === '') continue;
+                if ($heading === '' && $body === '') throw new RuntimeException('A szakaszhoz cím vagy leírás szükséges.');
+                if (homeHeroTextLength($heading) > 140 || homeHeroTextLength($body) > 3000 || homeHeroTextLength($linkLabel) > 100
+                    || ($linkUrl !== '' && articleSafeLinkUrl($linkUrl) === null)
+                    || (($linkLabel === '') !== ($linkUrl === ''))) {
+                    throw new RuntimeException('A szakasz túl hosszú vagy a hivatkozás hiányos/érvénytelen.');
+                }
+                $sections[] = compact('heading', 'body', 'linkLabel', 'linkUrl');
+            }
+            $galleryInput = $_POST['galleryUrls'] ?? '';
+            if (!is_string($galleryInput) || strlen($galleryInput) > 6500) {
+                throw new RuntimeException('A további képek listája túl hosszú.');
+            }
+            $gallery = [];
+            foreach (preg_split('/\R/u', trim($galleryInput)) ?: [] as $galleryLine) {
+                $galleryLine = trim($galleryLine);
+                if ($galleryLine === '') continue;
+                if (articleSafeImageUrl($galleryLine) === null) {
+                    throw new RuntimeException('A további képekhez csak biztonságos https-képcím adható meg.');
+                }
+                $gallery[] = $galleryLine;
+            }
+            if (count($gallery) > 6) throw new RuntimeException('Legfeljebb hat további kép adható a cikkhez.');
+            $upload = $_FILES['articleImage'] ?? null;
+            if (is_array($upload) && (int)($upload['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
+                $uploadedPath = saveArticleWebp($upload, (string)($_POST['newImageName'] ?? ''));
+                $newlyUploaded[] = $uploadedPath;
+                $image = SITE_URL . $uploadedPath;
+            }
+            $galleryUploads = $_FILES['galleryImages'] ?? null;
+            if (is_array($galleryUploads)) {
+                $errors = $galleryUploads['error'] ?? [];
+                if (!is_array($errors) || count($errors) > 3) {
+                    throw new RuntimeException('Egyszerre legfeljebb három további kép tölthető fel.');
+                }
+                foreach ($errors as $index => $error) {
+                    if ((int)$error === UPLOAD_ERR_NO_FILE) continue;
+                    if (count($gallery) >= 6) throw new RuntimeException('Legfeljebb hat további kép adható a cikkhez.');
+                    $file = [];
+                    foreach (['name', 'tmp_name', 'error', 'size', 'type'] as $key) {
+                        $file[$key] = $galleryUploads[$key][$index] ?? null;
+                    }
+                    $uploadedPath = saveArticleWebp($file, 'galeria-' . bin2hex(random_bytes(9)));
+                    $newlyUploaded[] = $uploadedPath;
+                    $gallery[] = SITE_URL . $uploadedPath;
+                }
+            }
+            $item = array_merge($ex ?? [], [
+                'id' => $id ?? nextId($articles),
+                'title' => $title,
+                'slug' => strtolower(trim(preg_replace('/[^a-z0-9]+/i', '-', $title), '-')),
+                'kind' => $kind,
+                'category' => $category,
+                'subtitle' => $subtitle,
+                'excerpt' => trim((string)($_POST['excerpt'] ?? '')),
+                'content' => $content,
+                'image' => $image !== '' ? $image : null,
+                'youtube' => $youtube !== '' ? 'https://www.youtube.com/watch?v=' . articleYouTubeId($youtube) : null,
+                'sections' => $sections,
+                'gallery' => $gallery,
+                'design' => $design,
+                'readMins' => $readMins,
+                'published' => isset($_POST['published']),
+                'createdAt' => $ex['createdAt'] ?? nowStr(),
+                'updatedAt' => nowStr(),
+            ]);
+            $updated = $articles;
+            if ($id) {
+                foreach ($updated as &$a) { if ((int)$a['id'] === $id) { $a = $item; break; } }
+                unset($a);
+            } else { $updated[] = $item; }
+            if (!writeCategoryJson(ARTICLES_FILE, $updated)) throw new RuntimeException('A bejegyzés mentése sikertelen; a régi adatok megmaradtak.');
+            $articles = $updated;
+            $msg = $id ? 'Bejegyzés módosítva.' : 'Új bejegyzés hozzáadva.';
+            $id = null; $action = ''; $submittedArticle = null;
+        } catch (Throwable $error) {
+            foreach ($newlyUploaded as $uploadedPath) @unlink(__DIR__ . '/..' . $uploadedPath);
+            $msgType = 'danger'; $msg = $error->getMessage();
             $action = $id ? 'edit' : 'add';
         }
     }
@@ -1549,8 +1784,17 @@ if ($tab === 'banners') {
         $startInput = trim((string)($_POST['startsAt'] ?? ''));
         $expiryInput = trim((string)($_POST['expiresAt'] ?? ''));
         $mediaType = trim((string)($_POST['mediaType'] ?? 'image'));
+        $studioPosition = filter_var($_POST['studioPosition'] ?? null, FILTER_VALIDATE_INT);
+        $studioDesign = (string)($_POST['studioDesign'] ?? 'editorial');
+        $studioAlign = (string)($_POST['studioAlign'] ?? 'left');
+        $studioExtraAlign = (string)($_POST['studioExtraAlign'] ?? 'left');
+        $studioWidth = filter_var($_POST['studioWidth'] ?? null, FILTER_VALIDATE_INT);
+        $studioHeight = filter_var($_POST['studioHeight'] ?? null, FILTER_VALIDATE_INT);
+        $studioExtra = trim((string)($_POST['studioExtra'] ?? ''));
+        $studioCta = trim((string)($_POST['studioCta'] ?? ''));
+        $studioYoutube = trim((string)($_POST['studioYoutube'] ?? ''));
         $errors = [];
-        $validPages = ['*', '/', '/szakmesterek', '/szakmesterek/*', '/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester', '/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester/*', '/munkaborze', '/munkaborze/*', '/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok', '/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok/*', '/kontakt', '/tippek-trukkok', '/hirdetes-feladasa', '/reklamanyagok', '/munkat-keresok', '/aszf', '/adatvedelem', '/cookie-kezeles', '/arjegyzek', '/impresszum', '/rolunk', '/szabalyzat', '/regisztracio/mester', '/regisztracio/munkas', '/regisztracio/megrendelo', '/belepés', '/szakmestereknak', '/mesterségek', '/mesterségek/*', '/szakember-kategoria-mester-kategoriak-mestersegek-leirasai', '/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/*'];
+        $validPages = ['*', '/', '/szakmesterek', '/szakmesterek/*', '/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester', '/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester/*', '/munkaborze', '/munkaborze/*', '/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok', '/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok/*', '/kontakt', '/tippek-trukkok', '/tippek-trukkok/*', '/hirdetes-feladasa', '/reklamanyagok', '/munkat-keresok', '/aszf', '/adatvedelem', '/cookie-kezeles', '/arjegyzek', '/impresszum', '/rolunk', '/szabalyzat', '/regisztracio/mester', '/regisztracio/munkas', '/regisztracio/megrendelo', '/belepés', '/szakmestereknak', '/mesterségek', '/mesterségek/*', '/szakember-kategoria-mester-kategoriak-mestersegek-leirasai', '/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/*'];
         foreach (readJson(CATEGORIES_DATA_FILE) as $category) {
             if (!empty($category['slug'])) {
                 $validPages[] = '/mesterségek/' . $category['slug'];
@@ -1558,8 +1802,36 @@ if ($tab === 'banners') {
             }
         }
         if ($name === '') $errors[] = 'A banner neve kötelező.';
+        if (mb_strlen(trim((string)($_POST['metaTitle'] ?? ''))) > 150
+            || mb_strlen(trim((string)($_POST['metaDescription'] ?? ''))) > 300
+            || mb_strlen(trim((string)($_POST['metaKeywords'] ?? ''))) > 250) {
+            $errors[] = 'A banner SEO-címe legfeljebb 150, leírása 300, kulcsszavai 250 karakter hosszúak lehetnek.';
+        }
         if (!in_array($page, $validPages, true)) $errors[] = 'Válasszon érvényes oldalt vagy kategóriát.';
-        if (!in_array($slot, ['top', 'middle', 'bottom', 'floating', 'inline', 'house'], true)) $errors[] = 'Válasszon érvényes pozíciót.';
+        if (!in_array($slot, ['top', 'middle', 'bottom', 'floating', 'inline', 'house', 'studio'], true)) $errors[] = 'Válasszon érvényes pozíciót.';
+        if ($slot === 'studio') {
+            if ($studioPosition === false || $studioPosition < 1 || $studioPosition > 3) $errors[] = 'Válassza ki az 1., 2. vagy 3. számozott bannerhelyet.';
+            foreach ($banners as $existingBanner) {
+                if ((string)($existingBanner['id'] ?? '') !== (string)($id ?? '')
+                    && ($existingBanner['slot'] ?? '') === 'studio'
+                    && ($existingBanner['page'] ?? '') === $page
+                    && (int)($existingBanner['studioPosition'] ?? 0) === (int)$studioPosition) {
+                    $errors[] = 'Ezen az oldalon ez a számozott bannerhely már foglalt. Szerkessze a meglévő bannert vagy válasszon másik helyet.';
+                    break;
+                }
+            }
+            if (!in_array($studioDesign, ['editorial', 'cinematic', 'print', 'workshop', 'minimal'], true)) $errors[] = 'Válasszon egyet az öt megjelenés közül.';
+            if (!in_array($studioAlign, ['left', 'center', 'right'], true)) $errors[] = 'Válasszon szövegigazítást.';
+            if (!in_array($studioExtraAlign, ['left', 'center', 'right'], true)) $errors[] = 'Válassza ki a második szöveg helyét.';
+            if ($studioWidth === false || $studioWidth < 280 || $studioWidth > 1600
+                || $studioHeight === false || $studioHeight < 80 || $studioHeight > 800) {
+                $errors[] = 'A banner mérete 280–1600 px széles és 80–800 px magas lehet.';
+            }
+            if (homeHeroTextLength($studioExtra) > 400 || homeHeroTextLength($studioCta) > 90
+                || homeHeroTextLength((string)($_POST['title'] ?? '')) > 180
+                || homeHeroTextLength((string)($_POST['body'] ?? '')) > 2500) $errors[] = 'A bannerszöveg túl hosszú.';
+            if ($studioYoutube !== '' && articleYouTubeId($studioYoutube) === null) $errors[] = 'Csak érvényes HTTPS YouTube- vagy youtu.be-linket adjon meg.';
+        }
         if ($slot === 'house' && $page !== '/') $errors[] = 'A saját hirdetések kizárólag a főoldalon jelenhetnek meg: válassza a Főoldalt.';
         if ($slot === 'house' && !in_array($mediaType, ['image', 'video'], true)) $errors[] = 'Válasszon képet vagy videót.';
         if ($slot === 'house' && (trim((string)($_POST['title'] ?? '')) === '' || trim((string)($_POST['body'] ?? '')) === '')) $errors[] = 'A saját hirdetés címe és szövege kötelező.';
@@ -1639,7 +1911,10 @@ if ($tab === 'banners') {
             $isRemoteImageUrl = filter_var($imageUrl, FILTER_VALIDATE_URL) && in_array($scheme, ['http', 'https'], true) && parse_url($imageUrl, PHP_URL_HOST) && !parse_url($imageUrl, PHP_URL_USER) && !parse_url($imageUrl, PHP_URL_PASS);
             if (!$isLocalImagePath && !$isRemoteImageUrl) $errors[] = 'A kép URL-je webhelyen belüli /útvonal vagy érvényes http:// vagy https:// URL legyen.';
         }
-        if (($slot !== 'house' || $mediaType === 'image') && !$uploadedImageUrl && $imageUrl === '' && empty($ex['imageUrl'])) $errors[] = 'Töltsön fel képet vagy adjon meg kép URL-t.';
+        if ($slot === 'studio' && !$uploadedImageUrl && $imageUrl === '' && empty($ex['imageUrl'])
+            && $studioYoutube === '' && trim((string)($_POST['title'] ?? '')) === ''
+            && trim((string)($_POST['body'] ?? '')) === '') $errors[] = 'A bannerhez kép, YouTube-videó vagy szöveg szükséges.';
+        if ($slot !== 'studio' && ($slot !== 'house' || $mediaType === 'image') && !$uploadedImageUrl && $imageUrl === '' && empty($ex['imageUrl'])) $errors[] = 'Töltsön fel képet vagy adjon meg kép URL-t.';
         if ($slot === 'house' && $mediaType === 'video' && !$uploadedVideoUrl && $videoUrl === '' && empty($ex['videoUrl'])) $errors[] = 'Töltsön fel MP4/WebM videót vagy adja meg a videó URL-jét.';
         if ($errors) {
             $bannerError(implode(' ', $errors));
@@ -1666,7 +1941,7 @@ if ($tab === 'banners') {
             }
             if (!$msg || $msgType !== 'danger') {
                 $saveFound = $id === null;
-                $ok = $saveBannerRecords(static function (array $records) use ($id, $ex, $name, $page, $slot, $placement, $imageUrl, $videoUrl, $uploadedImageUrl, $uploadedVideoUrl, $mediaType, $finalLink, $linkMode, $contactEmail, $startValue, $expiryValue, $advertiserId, &$saveFound): array {
+                $ok = $saveBannerRecords(static function (array $records) use ($id, $ex, $name, $page, $slot, $placement, $imageUrl, $videoUrl, $uploadedImageUrl, $uploadedVideoUrl, $mediaType, $finalLink, $linkMode, $contactEmail, $startValue, $expiryValue, $advertiserId, $studioPosition, $studioDesign, $studioAlign, $studioExtraAlign, $studioWidth, $studioHeight, $studioExtra, $studioCta, $studioYoutube, &$saveFound): array {
                     $item = array_merge($ex, [
                         'id' => $ex['id'] ?? ($id ?? nextId($records)),
                         'name' => $name,
@@ -1676,6 +1951,16 @@ if ($tab === 'banners') {
                         'imageUrl' => $uploadedImageUrl ?? ($imageUrl !== '' ? $imageUrl : ($ex['imageUrl'] ?? '')),
                         'videoUrl' => $uploadedVideoUrl ?? ($videoUrl !== '' ? $videoUrl : ($ex['videoUrl'] ?? '')),
                         'mediaType' => $slot === 'house' ? $mediaType : 'image',
+                        'studioPosition' => $slot === 'studio' ? $studioPosition : null,
+                        'studioDesign' => $slot === 'studio' ? $studioDesign : null,
+                        'studioAlign' => $slot === 'studio' ? $studioAlign : null,
+                        'studioExtraAlign' => $slot === 'studio' ? $studioExtraAlign : null,
+                        'studioWidth' => $slot === 'studio' ? $studioWidth : null,
+                        'studioHeight' => $slot === 'studio' ? $studioHeight : null,
+                        'studioExtra' => $slot === 'studio' ? $studioExtra : null,
+                        'studioCta' => $slot === 'studio' ? $studioCta : null,
+                        'studioYoutube' => $slot === 'studio' && $studioYoutube !== ''
+                            ? 'https://www.youtube.com/watch?v=' . articleYouTubeId($studioYoutube) : null,
                         'title' => trim((string)($_POST['title'] ?? '')),
                         'body' => trim((string)($_POST['body'] ?? '')),
                         'altText' => trim((string)($_POST['altText'] ?? '')),
@@ -1844,6 +2129,13 @@ if ($tab === 'content' && isAdmin()) {
                     if (!is_array($input)) throw new RuntimeException('Mind az öt főoldali menüt mentse el.');
                     $existing = $existingById[$id] ?? $defaultEntry;
                     $entry = ['id' => $id];
+                    foreach (['tileZoom' => 'Menükép nagyítása', 'mediaZoom' => 'Tartalom nagyítása'] as $zoomField => $zoomLabel) {
+                        $zoomValue = $input[$zoomField] ?? null;
+                        if (!is_string($zoomValue) || !preg_match('/\A(?:50|[5-9][0-9]|1[0-9]{2}|200)\z/', $zoomValue)) {
+                            throw new RuntimeException($zoomLabel . ': 50 és 200 közötti egész százalékértéket adjon meg.');
+                        }
+                        $entry[$zoomField] = (int)$zoomValue;
+                    }
                     foreach ($textLimits as $field => [$fieldName, $maxLength, $required]) {
                         $value = $input[$field] ?? null;
                         if (!is_string($value) || preg_match('//u', $value) !== 1 || preg_match('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/', $value)) {
@@ -2180,29 +2472,131 @@ if ($tab === 'pending' && canDo('masters')) {
         writeJson(PENDING_MESTER_FILE, $pendings);
         $msg = 'Mester adatai módosítva.'; $action = '';
     }
-    if ($action === 'approve-munkas' && $id) {
+    if ($action === 'approve-munkas' && $id
+        && workerApprovalRequestAllowed(
+            (string)($_SERVER['REQUEST_METHOD'] ?? ''),
+            (int)$id,
+            is_string($_POST['csrf_token'] ?? null) ? $_POST['csrf_token'] : '',
+            is_string($_COOKIE[AUTH_COOKIE] ?? null) ? $_COOKIE[AUTH_COOKIE] : '',
+            canDo('masters')
+        )) {
         $pendings = readJson(PENDING_MUNKAS_FILE);
         $found = null;
-        foreach ($pendings as &$p) {
-            if ($p['id'] === $id) {
-                $p['status'] = 'approved'; $p['approvedAt'] = nowStr(); $found = $p; break;
+        $pendingIndex = null;
+        $matchingStatus = null;
+        foreach ($pendings as $index => $pendingWorker) {
+            if ((int)($pendingWorker['id'] ?? 0) === $id) {
+                $matchingStatus = $pendingWorker['status'] ?? '';
+                if (!workerApprovalRecordIsPending($pendingWorker)) break;
+                $found = $pendingWorker;
+                $pendingIndex = $index;
+                break;
             }
         }
-        unset($p);
-        if ($found && !empty($found['subcategories'])) {
+        if ($matchingStatus !== null && $matchingStatus !== 'pending') {
+            $msgType = 'error';
+            $msg = 'Ez a munkakeresői jelentkezés már feldolgozásra került; a jóváhagyás ismétlése nem engedélyezett.';
+        }
+        $workerProfileVersion = $found['publicProfileVersion'] ?? 2;
+        $approvedTranslations = $found['localizedBios'] ?? [];
+        $requiredTranslationsReady = true;
+        if ($workerProfileVersion === 3) {
+            if (!is_array($approvedTranslations)) $requiredTranslationsReady = false;
+            foreach (['AT', 'DE'] as $market) {
+                if (in_array($market, $found['workCountries'] ?? [], true)) {
+                    $translation = is_array($approvedTranslations) ? ($approvedTranslations[$market] ?? null) : null;
+                    if (!is_string($translation) || mb_strlen(trim($translation), 'UTF-8') < 200
+                        || mb_strlen(trim($translation), 'UTF-8') > 800
+                        || !workerModerationTextIsPublicSafe($translation)) {
+                        $requiredTranslationsReady = false;
+                    }
+                } elseif (is_array($approvedTranslations) && isset($approvedTranslations[$market])) {
+                    $requiredTranslationsReady = false;
+                }
+            }
+        }
+        $profileVersionReady = in_array($workerProfileVersion, [2, 3], true);
+        $workerAvatarReady = true;
+        if ($workerProfileVersion === 3) {
+            $hasWorkerPhoto = array_key_exists('photoId', $found ?? []);
+            $hasWorkerIcon = array_key_exists('iconId', $found ?? []);
+            if ($hasWorkerPhoto && !$hasWorkerIcon && is_string($found['photoId'] ?? null)) {
+                require_once __DIR__ . '/../php/worker-photo-core.php';
+                $workerAvatarReady = function_exists('workerPhotoOpaqueIdValid')
+                    && workerPhotoOpaqueIdValid($found['photoId'])
+                    && function_exists('workerPhotoOwnedByAccount')
+                    && is_string($found['workerAccountId'] ?? null)
+                    && workerPhotoOwnedByAccount($found['photoId'], $found['workerAccountId']);
+            } elseif ($hasWorkerIcon && !$hasWorkerPhoto) {
+                $workerAvatarReady = is_string($found['iconId'] ?? null)
+                    && preg_match('/^worker-(?:0[1-9]|1[0-9]|20)$/', $found['iconId']) === 1;
+            } else {
+                $workerAvatarReady = false;
+            }
+        }
+        $workerDisplayNameReady = true;
+        if ($workerProfileVersion === 3) {
+            $publicName = $found['displayName'] ?? null;
+            $privateLastName = $found['lastName'] ?? null;
+            if (($found['visibilityMode'] ?? '') === 'anonymous') {
+                $workerDisplayNameReady = $publicName === 'Munkakereső';
+            } elseif (($found['visibilityMode'] ?? '') === 'named'
+                && is_string($publicName) && trim($publicName) !== ''
+                && mb_strlen(trim($publicName), 'UTF-8') <= 60
+                && workerModerationTextIsPublicSafe($publicName)
+                && is_string($privateLastName) && trim($privateLastName) !== '') {
+                $publicNameParts = preg_split('/[^\p{L}\p{N}]+/u', mb_strtolower($publicName, 'UTF-8'), -1, PREG_SPLIT_NO_EMPTY);
+                $privateLastNameParts = preg_split('/[^\p{L}\p{N}]+/u', mb_strtolower($privateLastName, 'UTF-8'), -1, PREG_SPLIT_NO_EMPTY);
+                $workerDisplayNameReady = is_array($publicNameParts) && is_array($privateLastNameParts)
+                    && !array_intersect($publicNameParts, $privateLastNameParts);
+            } else {
+                $workerDisplayNameReady = false;
+            }
+        }
+        $newProfileReady = $workerProfileVersion !== 3 || (
+            is_int($found['age'] ?? null) && $found['age'] >= 16 && $found['age'] <= 99
+            && in_array($found['visibilityMode'] ?? null, ['anonymous', 'named'], true)
+            && is_bool($found['careerChange'] ?? null)
+            && $workerAvatarReady
+            && ($found['originCountry'] ?? null) === 'HU'
+            && is_string($found['workerAccountId'] ?? null)
+            && $found['workerAccountId'] !== ''
+            && is_array($found['experienceCategorySlugs'] ?? null)
+            && count($found['experienceCategorySlugs']) <= 20
+            && count(array_filter($found['experienceCategorySlugs'], static fn($slug) =>
+                !is_string($slug) || activeCategorySlug($slug) !== $slug
+            )) === 0
+            && $workerDisplayNameReady
+            && is_string($found['bio'] ?? null)
+            && mb_strlen(trim($found['bio']), 'UTF-8') >= 200
+            && mb_strlen(trim($found['bio']), 'UTF-8') <= 800
+            && workerModerationTextIsPublicSafe($found['bio'])
+            && is_array($found['workCountries'] ?? null)
+            && count(array_diff($found['workCountries'], ['HU', 'AT', 'DE'])) === 0
+            && $requiredTranslationsReady
+        );
+        $publicProfileReady = $found !== null && $profileVersionReady && $newProfileReady
+            && ($found['publicSearchConsent'] ?? null) === true
+            && is_string($found['displayName'] ?? null) && trim($found['displayName']) !== ''
+            && workerModerationTextIsPublicSafe(trim($found['displayName']))
+            && is_array($found['categorySlugs'] ?? null) && !empty($found['categorySlugs'])
+            && is_array($found['workTypes'] ?? null) && !empty($found['workTypes'])
+            && is_array($found['workCountries'] ?? null) && !empty($found['workCountries'])
+            && in_array($found['workerStatus'] ?? null, ['other', 'student', 'retired'], true);
+        if (!$publicProfileReady && $matchingStatus === null) {
+            $msgType = 'error';
+            $msg = 'A munkakereső profilja nem hagyható jóvá: hiányzik vagy hibás a nyilvános megjelenéshez szükséges adat, célországi fordítás, biztonságos ikon vagy hozzájárulás.';
+            $found = null;
+        }
+        if ($found) {
             require_once __DIR__ . '/../php/master-specialties.php';
             try {
-                $checked = validatedMasterSpecialties($found);
+                $checked = validatedMasterSpecialties([
+                    'categorySlugs' => $found['categorySlugs'],
+                    'subcategories' => $found['subcategories'] ?? [],
+                ]);
                 $found['categorySlugs'] = $checked['categorySlugs'];
                 $found['subcategories'] = $checked['subcategories'];
-                foreach ($pendings as &$pendingWorker) {
-                    if ((int)($pendingWorker['id'] ?? 0) === $id) {
-                        $pendingWorker['categorySlugs'] = $checked['categorySlugs'];
-                        $pendingWorker['subcategories'] = $checked['subcategories'];
-                        break;
-                    }
-                }
-                unset($pendingWorker);
             } catch (DomainException | RuntimeException $e) {
                 $msgType = 'error';
                 $msg = 'A munkakereső profilja nem hagyható jóvá: ' . $e->getMessage();
@@ -2210,41 +2604,107 @@ if ($tab === 'pending' && canDo('masters')) {
             }
         }
         if ($found) {
-            writeJson(PENDING_MUNKAS_FILE, $pendings);
+            $found['status'] = 'approved';
+            $found['approvedAt'] = nowStr();
+            $workerProfileVersion = $found['publicProfileVersion'] ?? 2;
+            $found['publicProfileVersion'] = $workerProfileVersion;
+            if ($workerProfileVersion === 3) {
+                $found['originCountry'] = 'HU';
+                $found['approvedMarkets'] = array_values($found['workCountries']);
+                $found['approvedLocalizedBios'] = [];
+                foreach (['AT', 'DE'] as $market) {
+                    if (in_array($market, $found['approvedMarkets'], true)) {
+                        $found['approvedLocalizedBios'][$market] = $found['localizedBios'][$market];
+                    }
+                }
+            }
+            $pendings[$pendingIndex] = $found;
+            $approvedFile = ADM_DIR . 'approved-workers.json';
+            $approvedContents = is_file($approvedFile) ? @file_get_contents($approvedFile) : '[]';
+            $approved = is_string($approvedContents) ? json_decode($approvedContents, true) : null;
+            if (!is_array($approved)
+                || ($approved !== [] && array_keys($approved) !== range(0, count($approved) - 1))) {
+                $msgType = 'error';
+                $msg = 'A munkakeresői jóváhagyási tár nem olvasható; a profilt nem hagytuk jóvá.';
+                $found = null;
+            }
+        }
+        if ($found) {
+            $publicCounty = in_array('HU', $found['workCountries'], true)
+                ? (($found['workCounties'][0] ?? '') ?: '')
+                : '';
             $newWorker = [
                 'id'          => 0,
-                'name'        => $found['name'] ?? '',
-                'email'       => $found['email'] ?? '',
-                'phone'       => $found['phone'] ?? '',
+                'displayName' => $found['displayName'],
                 'specialty'   => $found['specialty'] ?? '',
                 'categorySlugs' => $found['categorySlugs'] ?? [],
-                'county'      => $found['county'] ?? '',
-                'city'        => $found['city'] ?? '',
-                'birthYear'   => $found['birthYear'] ?? null,
+                'county'      => $publicCounty,
                 'workType'    => $found['workType'] ?? 'full',
-                'workHistory' => $found['workHistory'] ?? '',
-                'experienceDescription' => $found['experienceDescription'] ?? '',
+                'workTypes'   => $found['workTypes'],
+                'workerStatus' => $found['workerStatus'],
+                'workCountries' => $found['workCountries'],
+                'workCounties' => $found['workCounties'] ?? [],
+                'bio' => $found['bio'] ?? '',
                 'subcategories' => $found['subcategories'] ?? [],
-                'whatsapp'    => $found['whatsapp'] ?? null,
-                'viber'       => $found['viber'] ?? null,
+                'publicSearchConsent' => true,
+                'publicProfileVersion' => $workerProfileVersion,
                 'isApproved'  => true,
                 'approvedAt'  => nowStr(),
-                'createdAt'   => nowStr(),
+                'createdAt'   => $found['createdAt'] ?? nowStr(),
                 'source'      => 'php-admin',
+                'sourcePendingId' => $id,
             ];
-            // 1. Mentés az approved-workers.json-ba (deploy-biztos)
-            $approvedFile = ADM_DIR . 'approved-workers.json';
-            $approved = readJson($approvedFile);
-            $approved[] = $newWorker;
-            writeJson($approvedFile, $approved);
-            // 2. Azonnali megjelenítés a workers fájlban
-            $workers = readJson(WORKERS_FILE);
-            $newWorker['id'] = nextId($workers);
-            $workers[] = $newWorker;
-            writeJson(WORKERS_FILE, $workers);
-            // Aktivációs email küldése a munkakeresőnek
-            sendActivationEmail($found['email'] ?? '', $found['name'] ?? 'Kedves Munkakereső', 'munkas');
-            $msg = 'Munkakereső jóváhagyva! Email értesítő elküldve. Megjelenik az oldalon.';
+            if ($workerProfileVersion === 3) {
+                $newWorker = array_merge($newWorker, [
+                    'age' => $found['age'],
+                    'visibilityMode' => $found['visibilityMode'],
+                    'originCountry' => 'HU',
+                    'experienceCategorySlugs' => $found['experienceCategorySlugs'],
+                    'careerChange' => $found['careerChange'],
+                    'approvedMarkets' => $found['approvedMarkets'],
+                    'approvedLocalizedBios' => $found['approvedLocalizedBios'],
+                    'sourceAccountId' => $found['workerAccountId'],
+                ]);
+                if (isset($found['photoId'])) $newWorker['photoId'] = $found['photoId'];
+                else $newWorker['iconId'] = $found['iconId'];
+            } else {
+                $newWorker['experienceDescription'] = $found['experienceDescription'] ?? '';
+            }
+            // Private admin data remains authoritative; the public PHP endpoint
+            // applies a strict projection. Never copy contact or home-location
+            // data into the publicly downloadable workers JSON feed.
+            $approvedIndex = null;
+            foreach ($approved as $index => $approvedWorker) {
+                if (is_array($approvedWorker)
+                    && (
+                        (is_string($found['workerAccountId'] ?? null)
+                            && ($approvedWorker['sourceAccountId'] ?? null) === $found['workerAccountId'])
+                        || (int)($approvedWorker['sourcePendingId'] ?? 0) === $id
+                    )) {
+                    $approvedIndex = $index;
+                    break;
+                }
+            }
+            $alreadyPublished = $approvedIndex !== null;
+            $newWorker['id'] = $alreadyPublished
+                ? (int)($approved[$approvedIndex]['id'] ?? nextId($approved))
+                : nextId($approved);
+            if ($alreadyPublished) $approved[$approvedIndex] = $newWorker;
+            else $approved[] = $newWorker;
+            if (!writeJson($approvedFile, $approved)) {
+                $msgType = 'error';
+                $msg = 'A munkakeresői jóváhagyás nem menthető; a profilt nem tettük közzé.';
+            } elseif (!writeJson(PENDING_MUNKAS_FILE, $pendings)) {
+                $msgType = 'error';
+                $msg = 'A profil jóváhagyása megtörtént, de az adminisztrációs várólista nem frissült. Ne hagyja jóvá újra; ellenőrizze a profilt.';
+            } else {
+                if (!$alreadyPublished) {
+                    sendActivationEmail($found['email'] ?? '', $found['name'] ?? 'Kedves Munkakereső', 'munkas');
+                }
+                $msg = $workerProfileVersion === 3
+                    ? 'Munkakereső jóváhagyva. A profil csak a kiválasztott, jóváhagyott országok nyilvános keresőiben jelenik meg.'
+                    : 'Munkakereső jóváhagyva! Az adatvédelmi szűréssel ellátott profil megjelenik a magyar keresőben.';
+            }
         }
         $action = '';
     }
@@ -2431,6 +2891,8 @@ $ARTICLE_CATS = ['Villanyszerelés','Vízszerelés','Festés','Kőműves','Álta
 $BANNER_PAGES = [
     '*'                 => '🌐 Minden oldal',
     '/'                 => '🏠 Főoldal',
+    '/tippek-trukkok' => '📚 Tippek és trükkök',
+    '/tippek-trukkok/*' => '📚 Tippek és trükkök cikkek',
     '/szakmesterek'     => '👷 Szakmesterek (régi URL)',
     '/szakmesterek/*'   => '👷 Mesterprofilok (régi URL)',
     '/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester' => '👷 Szakmesterek',
@@ -2517,11 +2979,19 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
 <style>
   :root{--navy:#0f1f4a;--orange:#f97316;--gold:#fbbf24}
   body{background:#f1f5f9;font-family:'Segoe UI',sans-serif;font-size:.91rem}
-  .sidebar{width:230px;min-height:100vh;background:var(--navy);position:fixed;top:0;left:0;z-index:100;display:flex;flex-direction:column;overflow-y:auto}
+  .sidebar{width:230px;height:100vh;background:var(--navy);position:fixed;top:0;left:0;z-index:100;display:flex;flex-direction:column;overflow-y:auto}
   .sidebar .brand{padding:1.3rem 1.1rem;border-bottom:1px solid rgba(255,255,255,.1)}
   .szak{color:var(--orange);font-weight:900;font-size:1.3rem}.mester{color:#fff;font-weight:900;font-size:1.05rem}
   .sidebar nav a{display:flex;align-items:center;gap:.6rem;padding:.65rem 1.1rem;color:rgba(255,255,255,.65);text-decoration:none;border-left:3px solid transparent;transition:.15s;font-weight:600;font-size:.85rem}
   .sidebar nav a:hover,.sidebar nav a.active{color:#fff;background:rgba(255,255,255,.1);border-left-color:var(--orange)}
+  .category-icon-picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:.5rem;max-height:300px;overflow-y:auto;padding:.65rem;border:1px solid #dee2e6;border-radius:.5rem;background:#f8fafc}
+  .category-icon-choice{cursor:pointer;position:relative}
+  .category-icon-choice input{position:absolute;opacity:0;width:1px;height:1px}
+  .category-icon-choice span{display:flex;min-height:83px;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;padding:.45rem;border:2px solid #dee2e6;border-radius:.5rem;background:#fff;font-size:.68rem;text-align:center;line-height:1.2}
+  .category-icon-choice img{width:38px;height:38px}
+  .category-icon-choice input:checked+span{border-color:var(--orange);background:#fff7ed}
+  .category-icon-choice input:focus-visible+span{outline:2px solid var(--navy);outline-offset:2px}
+  .category-icon-choice input:disabled+span{opacity:.48;cursor:not-allowed}
   .badge-cnt{margin-left:auto;font-size:.7rem;background:rgba(255,255,255,.15);padding:.2em .5em;border-radius:.4rem}
   .nav-sep{padding:.5rem 1.1rem;font-size:.67rem;font-weight:700;color:rgba(255,255,255,.28);text-transform:uppercase;letter-spacing:.08em;margin-top:.4rem}
   .sidebar-footer{margin-top:auto;padding:.9rem 1.1rem;border-top:1px solid rgba(255,255,255,.1)}
@@ -2566,6 +3036,9 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
   </div>
   <nav class="mt-1">
     <a href="?tab=dashboard" class="<?= $tab==='dashboard'?'active':'' ?>">📊 Dashboard</a>
+    <?php if (isAdmin()): ?>
+    <a href="?tab=analytics" class="<?= $tab==='analytics'?'active':'' ?>">📈 Analitika</a>
+    <?php endif; ?>
     <div class="nav-sep">Kategóriák</div>
     <a href="?tab=categories" class="<?= $tab==='categories'?'active':'' ?>">📂 Kategóriák <span class="badge-cnt"><?= count($catsData) ?></span></a>
     <a href="?tab=subcategories" class="<?= $tab==='subcategories'?'active':'' ?>">↳ Alkategóriák <span class="badge-cnt"><?= count(readSubcategories() ?? []) ?></span></a>
@@ -2634,7 +3107,7 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
 // DASHBOARD
 // ══════════════════════════════════════════════════════════════════════════════
 if ($tab === 'dashboard'): ?>
-<div class="topbar"><h5 class="mb-0 fw-black" style="color:var(--navy)">📊 Dashboard</h5><span class="text-muted small"><?= date('Y. F j. l') ?></span></div>
+<div class="topbar"><h5 class="mb-0 fw-black" style="color:var(--navy)">📊 Dashboard</h5><?php if (isAdmin()): ?><a class="btn btn-orange btn-sm" href="?tab=analytics">📈 Analitika megnyitása</a><?php endif; ?><span class="text-muted small"><?= date('Y. F j. l') ?></span></div>
 <div class="row g-3 mb-4">
   <div class="col-6 col-md-3"><div class="stat-card"><div><div class="num"><?= count($masters) ?></div><div class="lbl">Mesterek</div></div><div class="ic">👷</div></div></div>
   <div class="col-6 col-md-3"><div class="stat-card"><div><div class="num"><?= count($workers) ?></div><div class="lbl">Munkások</div></div><div class="ic">🔧</div></div></div>
@@ -2747,14 +3220,68 @@ $editPW = ($action === 'edit-munkas' && $id) ? (current(array_filter($allPending
     <div class="fw-black fs-5" style="color:var(--navy)">✏️ Munkakereső regisztráció szerkesztése</div>
     <span class="bc bc-pend ms-2">⏳ Jóváhagyásra vár</span>
   </div>
+  <?php
+    $editWorkerWorkTypes = ['full' => 'Teljes munkaidő', 'part' => 'Részmunkaidő', 'occasional' => 'Alkalmi munka', 'side' => 'Másodállás'];
+    $editWorkerStatuses = ['other' => 'Egyéb munkakereső', 'student' => 'Tanuló', 'retired' => 'Nyugdíjas'];
+    $editWorkerTypes = is_array($editPW['workTypes'] ?? null) ? array_values(array_filter($editPW['workTypes'], 'is_string')) : [];
+    $editWorkerCountries = is_array($editPW['workCountries'] ?? null) ? array_values(array_filter($editPW['workCountries'], 'is_string')) : [];
+    $editWorkerCounties = is_array($editPW['workCounties'] ?? null) ? array_values(array_filter($editPW['workCounties'], 'is_string')) : [];
+    $editWorkerCategories = is_array($editPW['categorySlugs'] ?? null) ? array_values(array_filter($editPW['categorySlugs'], 'is_string')) : [];
+    $editWorkerExperienceCategories = is_array($editPW['experienceCategorySlugs'] ?? null) ? array_values(array_filter($editPW['experienceCategorySlugs'], 'is_string')) : [];
+    $editWorkerTranslations = is_array($editPW['localizedBios'] ?? null) ? $editPW['localizedBios'] : [];
+    $editWorkerSubcategories = is_array($editPW['subcategories'] ?? null) ? array_values(array_filter($editPW['subcategories'], 'is_array')) : [];
+  ?>
+  <div class="alert alert-info">
+    <strong>Nyilvános profil és keresési feltételek — jóváhagyás előtt ellenőrizendő</strong>
+    <div class="mt-2"><strong>Kategóriák:</strong>
+      <?= h(implode(', ', array_map('categoryLabel', $editWorkerCategories)) ?: ($editPW['specialty'] ?? 'Nincs megadva')) ?>
+      <?php if ($editWorkerSubcategories): ?>
+        · <strong>Alkategóriák:</strong> <?= h(implode(', ', array_map(static fn($item) => (string)($item['name'] ?? $item['slug'] ?? ''), $editWorkerSubcategories))) ?>
+      <?php endif; ?>
+    </div>
+    <?php if (($editPW['publicProfileVersion'] ?? 2) === 3): ?>
+      <div class="mt-1"><strong>Korábbi munkák kategóriái:</strong>
+        <?= h(implode(', ', array_map('categoryLabel', $editWorkerExperienceCategories)) ?: 'Nincs megadva') ?>
+      </div>
+      <div class="mt-1"><strong>Nyilvános név:</strong> <?= h($editPW['displayName'] ?? '') ?>
+        · <strong>Mód:</strong> <?= ($editPW['visibilityMode'] ?? '') === 'anonymous' ? 'Anonim' : 'Névvel' ?>
+        · <strong>Életkor:</strong> <?= (int)($editPW['age'] ?? 0) ?>
+        · <strong>Profilkép:</strong> <?= !empty($editPW['photoId']) ? 'Feltöltött kép — jóváhagyáskor újraellenőrizzük' : h($editPW['iconId'] ?? '') ?>
+      </div>
+      <div class="mt-1"><strong>Új munkaterületet keres:</strong> <?= !empty($editPW['careerChange']) ? 'Igen' : 'Nem' ?></div>
+    <?php endif; ?>
+    <div class="mt-1"><strong>Munkavégzés:</strong>
+      <?= h(implode(', ', array_map(static fn($type) => $editWorkerWorkTypes[$type] ?? $type, $editWorkerTypes)) ?: 'Nincs megadva') ?>
+      · <strong>Helyzet:</strong> <?= h($editWorkerStatuses[$editPW['workerStatus'] ?? ''] ?? 'Nincs megadva') ?>
+    </div>
+    <div class="mt-1"><strong>Vállalt országok:</strong>
+      <?= h(implode(', ', array_map(static fn($code) => workerCountryLabel((string)$code), $editWorkerCountries)) ?: 'Nincs megadva') ?>
+      · <strong>Magyarországi munkavégzés:</strong>
+      <?= h($editWorkerCounties ? implode(', ', $editWorkerCounties) : (in_array('HU', $editWorkerCountries, true) ? 'Bármely megye' : 'Nincs külön magyarországi megye megadva')) ?>
+    </div>
+    <div class="mt-1"><strong>Nyilvános bemutatkozás:</strong> <?= h(is_string($editPW['bio'] ?? null) ? $editPW['bio'] : 'Nincs megadva') ?></div>
+    <?php foreach (['AT' => 'Ausztria', 'DE' => 'Németország'] as $translationMarket => $translationLabel): ?>
+      <?php if (isset($editWorkerTranslations[$translationMarket])): ?>
+        <div class="mt-2"><strong><?= h($translationLabel) ?> — fordítás, ellenőrizendő közzététel előtt:</strong>
+          <div class="border rounded p-2 mt-1"><?= nl2br(h($editWorkerTranslations[$translationMarket])) ?></div>
+        </div>
+      <?php endif; ?>
+    <?php endforeach; ?>
+    <div class="mt-1"><strong>Tapasztalat:</strong> <?= h(is_string($editPW['experienceDescription'] ?? null) ? $editPW['experienceDescription'] : 'Nincs megadva') ?></div>
+    <?php if (($editPW['publicSearchConsent'] ?? null) === true): ?>
+      <div class="mt-2 text-success fw-bold">✅ Hozzájárult a bemutatkozó profil közzétételéhez jóváhagyás után.</div>
+    <?php else: ?>
+      <div class="mt-2 text-danger fw-bold">⛔ Nincs igazolt nyilvános közzétételi hozzájárulás; a jóváhagyást a rendszer letiltja.</div>
+    <?php endif; ?>
+  </div>
   <form method="post" action="?tab=pending&action=save-munkas-edit&id=<?= $editPW['id'] ?>">
     <div class="row g-2">
       <div class="col-md-6"><label class="form-label fw-bold">Teljes név *</label><input name="name" class="form-control" value="<?= h($editPW['name']??'') ?>" required></div>
       <div class="col-md-3"><label class="form-label fw-bold">Telefon *</label><input name="phone" class="form-control" value="<?= h($editPW['phone']??'') ?>" required></div>
       <div class="col-md-3"><label class="form-label fw-bold">WhatsApp</label><input name="whatsapp" class="form-control" value="<?= h($editPW['whatsapp']??'') ?>"></div>
       <div class="col-md-6"><label class="form-label fw-bold">Email</label><input type="email" name="email" class="form-control" value="<?= h($editPW['email']??'') ?>"></div>
-      <div class="col-md-3"><label class="form-label fw-bold">Város *</label><input name="city" class="form-control" value="<?= h($editPW['city']??'') ?>" required></div>
-      <div class="col-md-3"><?php selField($COUNTIES,'county',$editPW['county']??'','Megye *',true); ?></div>
+      <div class="col-md-3"><label class="form-label fw-bold">Lakóhely városa — privát</label><input name="city" class="form-control" value="<?= h($editPW['city']??'') ?>" required></div>
+      <div class="col-md-3"><?php selField($COUNTIES,'county',$editPW['county']??'','Lakóhely megyéje — privát',true); ?></div>
       <div class="col-md-6"><label class="form-label fw-bold">Szakterület *</label><input name="specialty" class="form-control" value="<?= h($editPW['specialty']??'') ?>" required></div>
       <div class="col-md-6"><label class="form-label fw-bold">Munkatapasztalat</label><input name="workHistory" class="form-control" value="<?= h($editPW['workHistory']??'') ?>"></div>
       <?php if (!empty($editPW['subcategories'])): ?><div class="col-12"><strong>Kiválasztott tapasztalati alkategóriák:</strong> <?php foreach ($editPW['subcategories'] as $child): ?><span class="badge bg-info text-dark me-1"><?= h($child['name'] ?? $child['slug'] ?? '') ?></span><?php endforeach; ?></div><?php endif; ?>
@@ -2763,10 +3290,16 @@ $editPW = ($action === 'edit-munkas' && $id) ? (current(array_filter($allPending
     </div>
     <div class="d-flex gap-2 mt-3">
       <button type="submit" class="btn btn-orange px-4">💾 Mentés</button>
-      <a href="?tab=pending&action=approve-munkas&id=<?= $editPW['id'] ?>" class="btn btn-success px-4" onclick="return confirm('Jóváhagyod a módosított adatokkal?')">✅ Mentés + Jóváhagyás</a>
       <a href="?tab=pending" class="btn btn-outline-secondary px-4">Mégse</a>
     </div>
   </form>
+  <div class="d-flex align-items-center gap-2 mt-2 flex-wrap">
+    <form method="post" action="?tab=pending&action=approve-munkas&id=<?= (int)$editPW['id'] ?>" onsubmit="return confirm('Jóváhagyja az utoljára mentett adatokat?')">
+      <input type="hidden" name="csrf_token" value="<?= h(workerApprovalCsrfToken((string)($_COOKIE[AUTH_COOKIE] ?? ''), (int)$editPW['id'])) ?>">
+      <button type="submit" class="btn btn-success px-4">✅ Jóváhagyás (mentett adatok)</button>
+    </form>
+    <small class="text-muted">Előbb mentse a szerkesztéseket; a jóváhagyás az utoljára mentett adatokat használja.</small>
+  </div>
 </div>
 
 <?php elseif ($totalPending === 0): ?>
@@ -2856,7 +3389,7 @@ $editPW = ($action === 'edit-munkas' && $id) ? (current(array_filter($allPending
       <th>Név</th><th>Email</th><th>Telefon</th><th>Szakterület</th><th>Helyszín</th><th>Beérkezett</th><th>Műveletek</th>
     </tr></thead>
     <tbody>
-    <?php foreach ($pendingMunkasok as $pm): ?>
+    <?php foreach ($pendingMunkasok as $pm): $review = workerReviewPreferences($pm); ?>
     <tr>
       <td class="fw-bold"><?= h($pm['name']??'-') ?></td>
       <td><a href="mailto:<?= h($pm['email']??'') ?>"><?= h($pm['email']??'-') ?></a></td>
@@ -2866,10 +3399,26 @@ $editPW = ($action === 'edit-munkas' && $id) ? (current(array_filter($allPending
       <td><small class="text-muted"><?= h(substr($pm['createdAt']??'',0,16)) ?></small></td>
       <td>
         <div class="d-flex gap-1 flex-wrap">
-          <a href="?tab=pending&action=approve-munkas&id=<?= (int)$pm['id'] ?>" class="btn btn-success btn-sm fw-bold" onclick="return confirm('Jóváhagyod?')">✅ Jóváhagyás</a>
+          <form method="post" action="?tab=pending&action=approve-munkas&id=<?= (int)$pm['id'] ?>" onsubmit="return confirm('Jóváhagyja ezt a munkakeresőt?')">
+            <input type="hidden" name="csrf_token" value="<?= h(workerApprovalCsrfToken((string)($_COOKIE[AUTH_COOKIE] ?? ''), (int)$pm['id'])) ?>">
+            <button type="submit" class="btn btn-success btn-sm fw-bold">✅ Jóváhagyás</button>
+          </form>
           <button type="button" class="btn btn-outline-danger btn-sm" onclick="openPendingReject('reject-munkas', <?= (int)$pm['id'] ?>, <?= h(json_encode($pm['name']??'')) ?>)">❌</button>
           <a href="?tab=pending&action=edit-munkas&id=<?= (int)$pm['id'] ?>" class="btn btn-outline-primary btn-sm">✏️</a>
         </div>
+      </td>
+    </tr>
+    <tr class="table-light">
+      <td colspan="7" class="small">
+        <div><strong>Keresési kategóriák:</strong> <?= h($review['categories']) ?> · <strong>Alkategóriák:</strong> <?= h($review['subcategories']) ?></div>
+        <div><strong>Munkavégzés:</strong> <?= h($review['workTypes']) ?> · <strong>Helyzet:</strong> <?= h($review['workerStatus']) ?></div>
+        <div><strong>Vállalt országok:</strong> <?= h($review['workCountries']) ?> · <strong>Magyarországi munkamegyék:</strong> <?= h($review['workCounties']) ?></div>
+        <div class="text-break"><strong>Nyilvános bemutatkozás:</strong> <?= h($review['bio']) ?></div>
+        <?php if ($review['consent']): ?>
+          <div class="text-success fw-bold">✅ Hozzájárult a profil nyilvános megjelenítéséhez jóváhagyás után.</div>
+        <?php else: ?>
+          <div class="text-danger fw-bold">⛔ Nincs nyilvános közzétételi hozzájárulás; a rendszer letiltja a jóváhagyást.</div>
+        <?php endif; ?>
       </td>
     </tr>
     <?php endforeach; ?>
@@ -3410,9 +3959,22 @@ elseif ($tab === 'articles'):
 <?php if ($action==='edit'||$action==='add'): ?>
 <div class="form-card mb-4">
   <h5 class="fw-black mb-4" style="color:var(--navy)"><?= $editA ? '✏️ Cikk szerkesztése' : '➕ Új cikk' ?></h5>
-  <form method="post" action="?tab=articles&action=save<?= $id?"&id=$id":'' ?>">
+  <link rel="stylesheet" href="../css/article-designs.css?v=1">
+  <script defer src="../js/article-design-picker.js?v=1"></script>
+  <form id="article-editor" method="post" enctype="multipart/form-data" action="?tab=articles&action=save<?= $id?"&id=$id":'' ?>">
+    <input type="hidden" name="article_csrf" value="<?= h($articleCsrf) ?>">
+    <input type="hidden" name="design" value="<?= h(in_array($editA['design'] ?? '', ['editorial', 'guide', 'visual', 'workshop', 'minimal'], true) ? $editA['design'] : 'editorial') ?>">
+    <section data-article-stage="content">
+    <p class="text-muted small fw-bold">1 / 2 · Először írja meg a cikket. A megjelenéseket a következő lépésben, a saját tartalmával nézheti meg.</p>
     <div class="row g-2">
-      <div class="col-12"><label class="form-label fw-bold">Cím *</label><input type="text" name="title" class="form-control mb-2" required value="<?= h($editA['title']??'') ?>"></div>
+      <div class="col-12"><label class="form-label fw-bold">Cím *</label><input type="text" name="title" class="form-control mb-2" maxlength="180" required value="<?= h($editA['title']??'') ?>"></div>
+      <div class="col-12"><label class="form-label fw-bold">Alcím</label><input type="text" name="subtitle" class="form-control mb-2" maxlength="240" placeholder="Rövid kiegészítő cím a cikk elején" value="<?= h($editA['subtitle']??'') ?>"></div>
+      <div class="col-md-3"><label class="form-label fw-bold">Bejegyzés típusa *</label>
+        <select name="kind" class="form-select mb-2" required>
+          <option value="Tipp" <?= ($editA['kind'] ?? 'Tipp') === 'Tipp' ? 'selected' : '' ?>>💡 Tipp</option>
+          <option value="Trükk" <?= ($editA['kind'] ?? '') === 'Trükk' ? 'selected' : '' ?>>🛠️ Trükk</option>
+        </select>
+      </div>
       <div class="col-md-6"><?php
         // A korábbi cikkek szerkesztésekor az eredeti címke ne vesszen el mentéskor.
         $articleCategoryOptions = $ARTICLE_CATS;
@@ -3423,14 +3985,67 @@ elseif ($tab === 'articles'):
       ?></div>
       <div class="col-md-3"><label class="form-label fw-bold">Olvasási idő (perc)</label><input type="number" name="readMins" class="form-control mb-2" min="1" max="60" value="<?= h($editA['readMins']??3) ?>"></div>
       <div class="col-md-3 d-flex align-items-end mb-2"><div class="form-check ms-2"><input type="checkbox" name="published" id="pubCheck" class="form-check-input" <?= !empty($editA['published'])?'checked':'' ?>><label for="pubCheck" class="form-check-label fw-bold">Publikált</label></div></div>
-      <div class="col-12"><label class="form-label fw-bold">Rövid leírás (excerpt)</label><input type="text" name="excerpt" class="form-control mb-2" value="<?= h($editA['excerpt']??'') ?>"></div>
-      <div class="col-12"><label class="form-label fw-bold">Kép URL (opcionális)</label><input type="text" name="image" class="form-control mb-2" placeholder="https://..." value="<?= h($editA['image']??'') ?>"></div>
+      <div class="col-12"><label class="form-label fw-bold">Rövid leírás</label><input type="text" name="excerpt" class="form-control mb-2" maxlength="700" placeholder="A cikk bevezetője; a cikklistán is ez jelenik meg" value="<?= h($editA['excerpt']??'') ?>"></div>
+      <div class="col-md-6"><label class="form-label fw-bold">Kép feltöltése (JPG, PNG, WebP · max. 8 MB)</label>
+        <input type="file" id="articleImage" name="articleImage" accept="image/jpeg,image/png,image/webp" class="form-control mb-2" onchange="document.getElementById('newImageName').required = this.files.length > 0">
+        <small class="text-muted">A feltöltött képet legfeljebb 1400 × 1000 px-es, legfeljebb 550 KB-os WebP-képpé alakítjuk.</small>
+      </div>
+      <div class="col-md-6"><label class="form-label fw-bold">Új képfájlnév feltöltéskor *</label>
+        <input type="text" id="newImageName" name="newImageName" class="form-control mb-2" maxlength="80" placeholder="pl. festesi-tipp-nappali" value="<?= h($editA['newImageName'] ?? '') ?>">
+        <small class="text-muted">Új kép csak az eredetitől eltérő, még szabad névvel menthető. A .webp kiterjesztést automatikusan hozzáadjuk.</small>
+      </div>
+      <div class="col-12"><label class="form-label fw-bold">Meglévő kép URL-je (opcionális)</label>
+        <input type="url" name="image" class="form-control mb-2" placeholder="https://..." value="<?= h($editA['image']??'') ?>">
+        <small class="text-muted">Új kép kiválasztása esetén a feltöltött, átnevezett és tömörített kép kerül a cikkhez. Üres URL és feltöltés nélkül a kép eltávolítható.</small>
+      </div>
+      <div class="col-12"><label class="form-label fw-bold">YouTube-videó linkje (opcionális)</label>
+        <input type="url" name="youtube" class="form-control mb-2" placeholder="https://www.youtube.com/watch?v=..." value="<?= h($editA['youtube']??'') ?>">
+        <small class="text-muted">YouTube, Shorts és youtu.be videólink is használható. A videó a publikált bejegyzés alatt jelenik meg.</small>
+      </div>
       <div class="col-12"><label class="form-label fw-bold">Tartalom *</label><textarea name="content" class="form-control mb-2" rows="12" required style="min-height:280px"><?= h($editA['content']??'') ?></textarea><small class="text-muted">HTML formázás engedélyezett (h2, h3, p, ul, li, strong, em stb.)</small></div>
+      <div class="col-12 mt-4">
+        <h6 class="fw-bold">További címek, leírások és hivatkozások</h6>
+        <p class="text-muted small">Legfeljebb 6 külön szakaszt adhat hozzá. Minden szakaszhoz külön címet, leírást és opcionális hivatkozást írhat.</p>
+        <div data-article-sections>
+        <?php foreach (array_slice(is_array($editA['sections'] ?? null) ? $editA['sections'] : [], 0, 6) as $sectionIndex => $section): if (!is_array($section)) continue; ?>
+          <div class="article-section" style="border:1px solid #d7dfe1;border-radius:12px;padding:20px;margin:12px 0;background:#fffdfa">
+            <div class="d-flex align-items-center justify-content-between mb-2"><strong>Szakasz <span data-section-number><?= str_pad((string)($sectionIndex+1),2,'0',STR_PAD_LEFT) ?></span></strong><button type="button" class="btn btn-outline-secondary btn-sm" data-remove-section>Szakasz eltávolítása</button></div>
+            <label class="form-label fw-bold d-block">Szakasz címe<input type="text" class="form-control" name="sections[<?= $sectionIndex ?>][heading]" maxlength="140" value="<?= h($section['heading'] ?? '') ?>"></label>
+            <label class="form-label fw-bold d-block mt-2">Szakasz szövege<textarea class="form-control" name="sections[<?= $sectionIndex ?>][body]" rows="4" maxlength="3000"><?= h($section['body'] ?? '') ?></textarea></label>
+            <label class="form-label fw-bold d-block mt-2">Hivatkozás felirata<input type="text" class="form-control" name="sections[<?= $sectionIndex ?>][linkLabel]" maxlength="100" value="<?= h($section['linkLabel'] ?? '') ?>"></label>
+            <label class="form-label fw-bold d-block mt-2">Hivatkozás URL-je<input type="text" class="form-control" name="sections[<?= $sectionIndex ?>][linkUrl]" maxlength="500" placeholder="https://... vagy /oldal" value="<?= h($section['linkUrl'] ?? '') ?>"></label>
+          </div>
+        <?php endforeach; ?>
+        </div>
+        <button type="button" class="btn btn-outline-primary btn-sm mt-2" data-add-section>+ Új szakasz</button>
+      </div>
+      <div class="col-12 mt-4" data-article-gallery>
+        <h6 class="fw-bold">További képek a cikkhez</h6>
+        <label class="form-label fw-bold">Képek HTTPS-címei, soronként egy (legfeljebb 6)</label>
+        <textarea class="form-control mb-2" name="galleryUrls" rows="3" placeholder="https://..."><?= h($editA['galleryUrls'] ?? implode("\n", is_array($editA['gallery'] ?? null) ? $editA['gallery'] : [])) ?></textarea>
+        <label class="form-label fw-bold">Vagy további képek feltöltése (egyszerre legfeljebb 3)</label>
+        <input type="file" class="form-control" name="galleryImages[]" accept="image/jpeg,image/png,image/webp" multiple>
+        <small class="text-muted">A feltöltött képek saját új nevet és legfeljebb 550 KB-os WebP-formátumot kapnak. Szerkesztésnél a fenti listából egy sor törlésével az adott kép levehető a cikkről, de a fájl nem törlődik.</small>
+      </div>
     </div>
     <div class="d-flex gap-2 mt-3">
-      <button type="submit" class="btn btn-orange px-4">💾 Mentés</button>
+      <button type="button" class="btn btn-orange px-4" data-article-next>Megjelenések megtekintése →</button>
       <a href="?tab=articles" class="btn btn-outline-secondary px-4">Mégse</a>
     </div>
+    </section>
+    <section data-article-stage="design" hidden>
+      <span class="article-design-picker__eyebrow">2 / 2 · Az utolsó lépés</span>
+      <h2 class="article-design-picker__heading">Melyik legyen a cikk megjelenése?</h2>
+      <p class="article-design-picker__intro">Az alábbi öt változat a most beírt címmel, szöveggel, linkekkel, képekkel és videóval készül. Válasszon egyet; alatta a teljes cikket is megnézheti.</p>
+      <div data-article-options role="radiogroup" aria-label="A cikk megjelenése"></div>
+      <div data-article-preview aria-live="polite"></div>
+      <div class="d-flex flex-wrap gap-2 mt-4">
+        <button type="button" class="btn btn-outline-secondary px-4" data-article-back>← Vissza a tartalomhoz</button>
+        <button type="submit" class="btn btn-orange px-4" data-article-save>💾 <?= !empty($editA['published']) ? 'Mentés és közzététel' : 'Vázlat mentése' ?></button>
+        <a href="?tab=articles" class="btn btn-outline-secondary px-4">Mégse</a>
+      </div>
+      <p class="text-muted small mt-2">A választott megjelenés a mentett cikkel együtt kerül közzétételre. Ha a „Publikált” jelölő nincs bejelölve, a bejegyzés vázlat marad.</p>
+    </section>
   </form>
 </div>
 <?php else: ?>
@@ -3438,25 +4053,32 @@ elseif ($tab === 'articles'):
   <input type="text" id="searchInput" class="form-control search-box mb-3" placeholder="🔍 Keresés…">
   <div class="table-responsive">
     <table class="table table-hover align-middle" id="dataTable">
-      <thead class="table-light"><tr><th>#</th><th>Cím</th><th>Kategória</th><th>Perc</th><th>Állapot</th><th>Létrehozva</th><th>Műveletek</th></tr></thead>
+      <thead class="table-light"><tr><th>#</th><th>Cím</th><th>Típus</th><th>Kategória</th><th>Perc</th><th>Állapot</th><th>Létrehozva</th><th>Műveletek</th></tr></thead>
       <tbody>
         <?php foreach (array_reverse($articles) as $a): ?>
         <tr>
           <td class="text-muted small"><?= $a['id'] ?></td>
           <td class="fw-bold"><?= h($a['title']) ?><?php if (!empty($a['excerpt'])): ?><br><small class="text-muted"><?= mb_substr(h($a['excerpt']),0,60) ?>…</small><?php endif; ?></td>
+          <td><?= h($a['kind'] ?? 'Tipp') ?></td>
           <td><span class="bc bc-cat"><?= h($a['category']??'') ?></span></td>
           <td class="small"><?= (int)($a['readMins']??3) ?> p</td>
           <td><?= !empty($a['published']) ? '<span class="bc bc-ok">✅ Publikált</span>' : '<span class="bc bc-pend">📝 Vázlat</span>' ?></td>
           <td class="small text-muted"><?= h(substr($a['createdAt']??'',0,10)) ?></td>
           <td class="text-nowrap">
             <button onclick="openArticlePreview(<?= h(json_encode($a, JSON_UNESCAPED_UNICODE)) ?>)" class="btn btn-sm btn-outline-success me-1" title="Előnézet">👁️</button>
-            <a href="?tab=articles&action=toggle&id=<?= $a['id'] ?>" class="btn btn-sm btn-outline-secondary me-1"><?= !empty($a['published'])?'Elrejt':'✅ Publikál' ?></a>
+            <form method="post" action="?tab=articles&action=toggle&id=<?= (int)$a['id'] ?>" class="d-inline">
+              <input type="hidden" name="article_csrf" value="<?= h($articleCsrf) ?>">
+              <button type="submit" class="btn btn-sm btn-outline-secondary me-1"><?= !empty($a['published'])?'Elrejt':'✅ Publikál' ?></button>
+            </form>
             <a href="?tab=articles&action=edit&id=<?= $a['id'] ?>" class="btn btn-sm btn-outline-primary me-1">✏️</a>
-            <a href="?tab=articles&action=delete&id=<?= $a['id'] ?>" class="btn btn-sm btn-outline-danger" onclick="return confirm('Biztosan törli ezt a cikket?')">🗑️</a>
+            <form method="post" action="?tab=articles&action=delete&id=<?= (int)$a['id'] ?>" class="d-inline" onsubmit="return confirm('Biztosan törli ezt a bejegyzést?')">
+              <input type="hidden" name="article_csrf" value="<?= h($articleCsrf) ?>">
+              <button type="submit" class="btn btn-sm btn-outline-danger">🗑️</button>
+            </form>
           </td>
         </tr>
         <?php endforeach; ?>
-        <?php if (empty($articles)): ?><tr><td colspan="7" class="text-center text-muted py-4">Még nincs cikk. <a href="?tab=articles&action=add">Hozzon létre egyet!</a></td></tr><?php endif; ?>
+        <?php if (empty($articles)): ?><tr><td colspan="8" class="text-center text-muted py-4">Még nincs cikk. <a href="?tab=articles&action=add">Hozzon létre egyet!</a></td></tr><?php endif; ?>
       </tbody>
     </table>
   </div>
@@ -3471,9 +4093,9 @@ elseif ($tab === 'banners'):
   $editB = ($action==='edit'||$action==='add') ? ($id ? current(array_filter($banners, fn($b) => $b['id']===$id)) ?: null : null) : null;
   $bannerValues = $bannerFormValues ?? [];
   $newHouseAd = $action === 'add' && ($_GET['kind'] ?? '') === 'house';
-  $editPage = $editB['page'] ?? ($newHouseAd ? '/' : '*');
+  $editPage = $editB['page'] ?? '/';
   if (isset($BANNER_LEGACY_MAP[$editPage])) $editPage = $BANNER_LEGACY_MAP[$editPage]['page'];
-  $editSlot = $editB['slot'] ?? ($newHouseAd ? 'house' : ($BANNER_LEGACY_MAP[$editB['page'] ?? '']['slot'] ?? 'top'));
+  $editSlot = $editB['slot'] ?? ($newHouseAd ? 'house' : ($action === 'add' ? 'studio' : ($BANNER_LEGACY_MAP[$editB['page'] ?? '']['slot'] ?? 'top')));
   $startEdit = $editB['startsAt'] ?? '';
   if ($startEdit) { try { $startEdit = (new DateTimeImmutable($startEdit))->setTimezone(new DateTimeZone('Europe/Vienna'))->format('Y-m-d\TH:i'); } catch (Throwable $e) { $startEdit = ''; } }
   $expiryEdit = $editB['expiresAt'] ?? '';
@@ -3487,14 +4109,18 @@ elseif ($tab === 'banners'):
 <?php if ($action==='edit'||$action==='add'): ?>
 <div class="form-card mb-4">
   <h5 class="fw-black mb-4" style="color:var(--navy)"><?= $editB ? '✏️ Banner szerkesztése' : '➕ Új banner' ?></h5>
+  <link rel="stylesheet" href="../css/banner-studio.css?v=1">
+  <script defer src="../js/banner-studio-text.js?v=1"></script>
+  <script defer src="../js/banner-studio-admin.js?v=1"></script>
   <div class="alert alert-info">
     <strong>Hova kerül a reklám?</strong> Saját hirdetés: külön főoldali részben kép vagy videó, szöveg és érvényességi idő.
     Felső: a főoldalon a térkép alatt, nem a fejlécnél.
     Középső: a hirdetéslista felénél; alsó: az utolsó hirdetés után.
     Listakártya: hét valódi hirdetésenként egy, ugyanakkora kártya, mint a hirdetések.
-    Üres listán nem jelenik meg listakártya. A nyilvános hirdetéslisták jelenleg szünetelnek.
+     Üres listán nem jelenik meg listakártya. A nyilvános hirdetéslisták jelenleg szünetelnek.
+     Az új, számozott bannerhelyek a hirdetéslisták kártyáitól elkülönülnek.
   </div>
-  <form method="post" enctype="multipart/form-data" action="?tab=banners&action=save<?= $id?"&id=$id":'' ?>">
+  <form id="bannerStudioForm" method="post" enctype="multipart/form-data" action="?tab=banners&action=save<?= $id?"&id=$id":'' ?>">
     <input type="hidden" name="_bannerCsrf" value="<?= h($bannerCsrfToken ?? '') ?>">
     <div class="row g-2">
       <div class="col-12"><label class="form-label fw-bold">Banner neve (azonosításhoz) *</label><input type="text" name="name" class="form-control mb-2" required value="<?= h($bannerValues['name'] ?? $editB['name'] ?? '') ?>"></div>
@@ -3507,7 +4133,7 @@ elseif ($tab === 'banners'):
         </select>
       </div>
       <div class="col-md-3"><label class="form-label fw-bold">Pozíció *</label><select name="slot" id="bannerSlot" class="form-select mb-2" required>
-         <?php foreach (['house'=>'Saját hirdetések – főoldal','top'=>'Felső (lejjebb)','middle'=>'Lista közepe / oldal közepe','bottom'=>'Lista vége / oldal alja','inline'=>'Listakártya (minden 7. után)','floating'=>'Lebegő'] as $sk=>$sv): ?>
+         <?php foreach (['studio'=>'Számozott bannerhely (1–3)','house'=>'Saját hirdetések – főoldal','top'=>'Korábbi felső banner','middle'=>'Korábbi középső banner','bottom'=>'Korábbi alsó banner','inline'=>'Listakártya (minden 7. után)','floating'=>'Lebegő'] as $sk=>$sv): ?>
         <option value="<?= h($sk) ?>"<?= ($bannerValues['slot'] ?? $editSlot)===$sk?' selected':'' ?>><?= h($sv) ?></option>
         <?php endforeach; ?>
       </select></div>
@@ -3524,9 +4150,25 @@ elseif ($tab === 'banners'):
         </select>
         <small id="bannerDimensions" class="text-muted"></small>
       </div>
+      <div class="col-12" data-studio-only>
+        <div class="banner-studio-slot-guide">
+          <div class="banner-studio-slot-guide__item"><strong>01 · Nyitóhely</strong><span>Főoldal: nyitó képblokk után; más oldal: a tartalom elején. Ajánlott: 970 × 90 px.</span></div>
+          <div class="banner-studio-slot-guide__item"><strong>02 · Tartalmi hely</strong><span>Főoldal: a térkép után; más oldal: a tartalom közepén. Ajánlott: 970 × 250 px.</span></div>
+          <div class="banner-studio-slot-guide__item"><strong>03 · Záróhely</strong><span>Főoldal: az árak közelében; más oldal: a tartalom vége előtt. Ajánlott: 300 × 250 px.</span></div>
+        </div>
+        <small class="text-muted">Az „Oldal / kategória” mező határozza meg, melyik oldalon jelenik meg a kiválasztott számozott hely. A „Minden oldal” az összes oldalon ugyanazt a helyet jelenti. A régi hirdetés- és bannerhelyek változatlanok.</small>
+      </div>
+      <div class="col-md-4" data-studio-only><label class="form-label fw-bold">Bannerhely száma *</label><select name="studioPosition" class="form-select mb-2">
+        <?php foreach ([1=>'01 · Nyitóhely',2=>'02 · Tartalmi hely',3=>'03 · Záróhely'] as $number=>$label): ?>
+        <option value="<?= $number ?>"<?= (int)($bannerValues['studioPosition'] ?? $editB['studioPosition'] ?? 1)===$number?' selected':'' ?>><?= h($label) ?></option>
+        <?php endforeach; ?>
+      </select></div>
+      <div class="col-md-4" data-studio-only><label class="form-label fw-bold">Szélesség (px) *</label><input type="number" name="studioWidth" min="280" max="1600" class="form-control mb-2" value="<?= h($bannerValues['studioWidth'] ?? $editB['studioWidth'] ?? 970) ?>"></div>
+      <div class="col-md-4" data-studio-only><label class="form-label fw-bold">Magasság (px) *</label><input type="number" name="studioHeight" min="80" max="800" class="form-control mb-2" value="<?= h($bannerValues['studioHeight'] ?? $editB['studioHeight'] ?? 90) ?>"></div>
       <div class="col-md-6 banner-image-field"><label class="form-label fw-bold">Kép feltöltése (JPEG/PNG/GIF/WebP, max. 5 MB)</label><input type="file" name="bannerImage" accept="image/jpeg,image/png,image/gif,image/webp" class="form-control mb-2"><small class="text-muted">A képet a választott méret arányában készítse el; telefonon a helyhez igazítjuk.</small></div>
       <div class="col-md-6 banner-image-field"><label class="form-label fw-bold">Vagy kép URL</label><input type="text" name="imageUrl" class="form-control mb-2" placeholder="https://... vagy /images/..." value="<?= h($bannerValues['imageUrl'] ?? $editB['imageUrl'] ?? '') ?>"></div>
       <div class="col-12" id="bannerVideoWrap"><label class="form-label fw-bold">Videó feltöltése (MP4/WebM, max. 25 MB)</label><input type="file" name="bannerVideo" accept="video/mp4,video/webm" class="form-control mb-2"><small class="text-muted">Nagyobb fájlnál a szerver feltöltési korlátja is számít; új videóval a régit lecserélheti.</small><label class="form-label fw-bold mt-2">Vagy videó URL (HTTPS / belső útvonal)</label><input type="text" name="videoUrl" class="form-control mb-2" placeholder="https://.../video.mp4 vagy /images/banners/video.mp4" value="<?= h($bannerValues['videoUrl'] ?? $editB['videoUrl'] ?? '') ?>"></div>
+      <div class="col-12" data-studio-only><label class="form-label fw-bold">YouTube-videó linkje (opcionális)</label><input type="url" name="studioYoutube" class="form-control mb-2" placeholder="https://www.youtube.com/watch?v=..." value="<?= h($bannerValues['studioYoutube'] ?? $editB['studioYoutube'] ?? '') ?>"><small class="text-muted">A videó a kiválasztott bannerhelyen, a szöveg mellett jelenik meg. A képet felülírja, ha mindkettőt megadja.</small></div>
       <div class="col-md-6"><label class="form-label fw-bold">Cím</label><input type="text" name="title" class="form-control mb-2" placeholder="Példa: Kedvezményes tetőfelújítás" value="<?= h($bannerValues['title'] ?? $editB['title'] ?? '') ?>"><small class="text-muted">Ez a reklámkártyán látható főcím.</small></div>
       <div class="col-md-6"><label class="form-label fw-bold">Alternatív szöveg</label><input type="text" name="altText" class="form-control mb-2" placeholder="Példa: Tetőfedő munka közben" value="<?= h($bannerValues['altText'] ?? $editB['altText'] ?? '') ?>"><small class="text-muted">A képet írja le, nem a hirdetés címét.</small></div>
       <div class="col-12"><label class="form-label fw-bold">Szöveg (egyszerű szöveg + **félkövér**, _dőlt_, - lista, [link](https://...))</label>
@@ -3542,9 +4184,36 @@ elseif ($tab === 'banners'):
         </div>
         <textarea id="bannerBody" name="body" class="form-control mb-2" rows="5" placeholder="Példa: Kérjen ajánlatot még ma!&#10;- Ingyenes felmérés&#10;- Gyors kiszállás"><?= h($bannerValues['body'] ?? $editB['body'] ?? '') ?></textarea>
       </div>
-      <div class="col-md-6"><label class="form-label fw-bold">Meta title</label><input type="text" name="metaTitle" class="form-control mb-2" placeholder="Példa: Tetőfelújítás – Partner neve" value="<?= h($bannerValues['metaTitle'] ?? $editB['metaTitle'] ?? '') ?>"><small class="text-muted">Nem a képre írt szöveg; a reklám géppel olvasható címe.</small></div>
-      <div class="col-md-6"><label class="form-label fw-bold">Meta description</label><textarea name="metaDescription" class="form-control mb-2" rows="2"><?= h($bannerValues['metaDescription'] ?? $editB['metaDescription'] ?? '') ?></textarea></div>
-      <div class="col-md-6"><label class="form-label fw-bold">Meta keywords</label><input type="text" name="metaKeywords" class="form-control mb-2" value="<?= h($bannerValues['metaKeywords'] ?? $editB['metaKeywords'] ?? '') ?>"></div>
+      <div class="col-md-8" data-studio-only><label class="form-label fw-bold">Második szöveg / kiemelés</label><textarea name="studioExtra" class="form-control mb-2" rows="2" maxlength="400" placeholder="Akciós részletek vagy rövid kiegészítés"><?= h($bannerValues['studioExtra'] ?? $editB['studioExtra'] ?? '') ?></textarea></div>
+      <div class="col-md-4" data-studio-only><label class="form-label fw-bold">Gomb felirata</label><input type="text" name="studioCta" maxlength="90" class="form-control mb-2" placeholder="Tudjon meg többet" value="<?= h($bannerValues['studioCta'] ?? $editB['studioCta'] ?? '') ?>"></div>
+      <div class="col-md-4" data-studio-only><label class="form-label fw-bold">Szöveg helye</label><select name="studioAlign" class="form-select mb-2">
+        <?php foreach (['left'=>'Bal oldalon','center'=>'Középen','right'=>'Jobb oldalon'] as $align=>$label): ?>
+        <option value="<?= $align ?>"<?= ($bannerValues['studioAlign'] ?? $editB['studioAlign'] ?? 'left')===$align?' selected':'' ?>><?= h($label) ?></option>
+        <?php endforeach; ?>
+      </select></div>
+      <div class="col-md-4" data-studio-only><label class="form-label fw-bold">Második szöveg helye</label><select name="studioExtraAlign" class="form-select mb-2">
+        <?php foreach (['left'=>'Bal oldalon','center'=>'Középen','right'=>'Jobb oldalon'] as $align=>$label): ?>
+        <option value="<?= $align ?>"<?= ($bannerValues['studioExtraAlign'] ?? $editB['studioExtraAlign'] ?? 'left')===$align?' selected':'' ?>><?= h($label) ?></option>
+        <?php endforeach; ?>
+      </select></div>
+      <div class="col-12" data-studio-only>
+        <h6 class="fw-bold mt-3">Válasszon az öt megjelenés közül</h6>
+        <p class="text-muted small">Mindegyik az itt megadott szöveget és képet vagy videót mutatja. A választott dizájn a közzétett bannerre is érvényes.</p>
+        <div class="banner-studio-options" data-studio-options>
+          <?php foreach (['editorial'=>'Szerkesztőségi','cinematic'=>'Mozis','print'=>'Nyomtatott','workshop'=>'Műhely','minimal'=>'Letisztult'] as $style=>$label): ?>
+          <label class="banner-studio-option">
+            <input type="radio" name="studioDesign" value="<?= $style ?>"<?= ($bannerValues['studioDesign'] ?? $editB['studioDesign'] ?? 'editorial')===$style?' checked':'' ?>>
+            <strong><?= h($label) ?></strong><div data-studio-sample="<?= h($style) ?>"></div>
+          </label>
+          <?php endforeach; ?>
+        </div>
+        <h6 class="fw-bold mt-3">Teljes előnézet</h6>
+        <div class="banner-studio-preview" data-studio-preview></div>
+      </div>
+      <div class="col-12"><div class="alert alert-light border mb-0 mt-2"><strong>SEO minden bannerhez</strong> — a számozott, korábbi, listakártyás, lebegő és saját hirdetésekhez is külön megadható. Ezek a megjelenő banner saját adatai; az oldal SEO-címét és leírását nem írják felül.</div></div>
+      <div class="col-md-6"><label class="form-label fw-bold">Banner SEO-címe</label><input type="text" name="metaTitle" maxlength="150" class="form-control mb-2" placeholder="Példa: Tetőfelújítás – Partner neve" value="<?= h($bannerValues['metaTitle'] ?? $editB['metaTitle'] ?? '') ?>"><small class="text-muted">A banner keresők számára megadott címe; a látható főcímtől független.</small></div>
+      <div class="col-md-6"><label class="form-label fw-bold">Banner SEO-leírása</label><textarea name="metaDescription" maxlength="300" class="form-control mb-2" rows="2" placeholder="Írja le röviden, mit kínál a banner"><?= h($bannerValues['metaDescription'] ?? $editB['metaDescription'] ?? '') ?></textarea><small class="text-muted">A bannerhez tartozó szöveg, nem az egész oldal meta description mezője.</small></div>
+      <div class="col-md-6"><label class="form-label fw-bold">Banner SEO-kulcsszavai</label><input type="text" name="metaKeywords" maxlength="250" class="form-control mb-2" placeholder="Példa: tetőfelújítás, tetőfedő" value="<?= h($bannerValues['metaKeywords'] ?? $editB['metaKeywords'] ?? '') ?>"></div>
       <div class="col-md-6"><label class="form-label fw-bold">Kapcsolattartó e-mail</label><input type="email" name="contactEmail" class="form-control mb-2" value="<?= h($bannerValues['contactEmail'] ?? $editB['contactEmail'] ?? '') ?>"></div>
       <div class="col-md-6"><label class="form-label fw-bold">Hivatkozás típusa</label><select name="linkMode" id="bannerLinkMode" class="form-select mb-2">
         <?php foreach (['none'=>'Nincs hivatkozás','external'=>'Külső URL','internal'=>'Belső útvonal','profile'=>'Mesterprofil','email'=>'E-mail'] as $lk=>$lv): ?>
@@ -3586,12 +4255,14 @@ function bannerLinkFields() {
 document.getElementById('bannerLinkMode').addEventListener('change', bannerLinkFields); bannerLinkFields();
 function bannerHouseFields() {
   const house = document.getElementById('bannerSlot').value === 'house';
+  const studio = document.getElementById('bannerSlot').value === 'studio';
   const video = house && document.getElementById('bannerMediaType').value === 'video';
   document.getElementById('bannerMediaTypeWrap').style.display = house ? '' : 'none';
   document.getElementById('bannerVideoWrap').style.display = video ? '' : 'none';
   document.querySelectorAll('.banner-image-field').forEach(field => field.style.display = video ? 'none' : '');
   document.getElementById('bannerStartsAt').required = house;
   document.getElementById('bannerExpiresAt').required = house;
+  document.querySelectorAll('[data-studio-only]').forEach(field => field.hidden = !studio);
   if (house) {
     document.querySelector('[name="page"]').value = '/';
     const mode = document.getElementById('bannerLinkMode');
@@ -3849,9 +4520,14 @@ elseif ($tab === 'settings' && isAdmin()): ?>
       </div>
       <div class="col-md-8"><label for="news-media" class="form-label fw-bold">Kép vagy videó feltöltése</label>
         <input id="news-media" name="newsMedia" type="file" class="form-control" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm">
-        <div class="form-text">Kép: javasolt 1200 × 675 px (16:9), JPG/PNG/WebP, legfeljebb 5 MB és 4096 × 4096 px. Videó: 16:9, MP4/WebM, legfeljebb 25 MB; rövid, webre tömörített felvétel ajánlott. A média a kártyán belül, legfeljebb 150 px magas sávban jelenik meg. Új fájl választása lecseréli a meglévőt; a „Nincs” választás eltávolítja a bejegyzésből.</div>
+        <div class="form-text">Kép: javasolt 1200 × 675 px (16:9), JPG/PNG/WebP, legfeljebb 5 MB és 4096 × 4096 px. Videó: 16:9, MP4/WebM, legfeljebb 25 MB; rövid, webre tömörített felvétel ajánlott. A szerver korlátja alacsonyabb is lehet (egyszerre egy fájl: <?= h(ini_get('upload_max_filesize')) ?>, teljes kérés: <?= h(ini_get('post_max_size')) ?>); mindig a kisebb határ érvényes. A média a kártyán belül, legfeljebb 150 px magas sávban jelenik meg. Új fájl választása lecseréli a meglévőt; a „Nincs” választás eltávolítja a bejegyzésből.</div>
         <?php if (!empty($editNews['mediaPath']) && preg_match('~^/images/news/[a-f0-9]{32}\.(?:jpg|png|webp|mp4|webm)$~', $editNews['mediaPath'])): ?>
           <div class="form-text fw-bold">Jelenlegi fájl: <?= h(basename($editNews['mediaPath'])) ?></div>
+          <?php if (($editNews['mediaType'] ?? '') === 'video'): ?>
+            <video src="<?= h($editNews['mediaPath']) ?>" controls preload="metadata" style="display:block;width:100%;max-width:360px;max-height:150px;margin-top:8px;background:#f1f5f9"></video>
+          <?php elseif (($editNews['mediaType'] ?? '') === 'image'): ?>
+            <img src="<?= h($editNews['mediaPath']) ?>" alt="A bejegyzés jelenlegi képe" style="display:block;width:100%;max-width:360px;height:150px;object-fit:cover;margin-top:8px;border-radius:8px">
+          <?php endif; ?>
         <?php endif; ?>
       </div>
       <div class="col-md-6"><label for="news-link-label" class="form-label fw-bold">Gomb felirata (opcionális)</label>
@@ -4099,6 +4775,11 @@ if (is_dir($imgDir)) {
       $heroId = is_string($defaultEntry['id'] ?? null) ? $defaultEntry['id'] : '';
       if ($heroId === '' || !isset($heroDestinations[$heroId])) continue;
       $heroEntry = array_merge($defaultEntry, $heroStoredById[$heroId] ?? []);
+      foreach (['tileZoom', 'mediaZoom'] as $heroZoomField) {
+          if (!is_int($heroEntry[$heroZoomField] ?? null) || $heroEntry[$heroZoomField] < 50 || $heroEntry[$heroZoomField] > 200) {
+              $heroEntry[$heroZoomField] = 100;
+          }
+      }
       foreach (['label', 'eyebrow', 'heading', 'description', 'cta'] as $heroTextField) {
           if (!is_string($heroEntry[$heroTextField] ?? null)) $heroEntry[$heroTextField] = (string)($defaultEntry[$heroTextField] ?? '');
       }
@@ -4142,17 +4823,31 @@ if (is_dir($imgDir)) {
           </div>
           <div class="col-12 col-lg-5">
             <label class="form-label fw-bold small">Menü képe</label>
-            <img src="<?= h('../' . $heroEntry['tileImage']) ?>" alt="" loading="lazy" class="d-block rounded-3 mb-2" style="width:100%;height:140px;object-fit:cover;background:#e2e8f0">
+            <div class="hero-zoom-preview rounded-3 mb-2" style="height:140px;overflow:hidden;background:#e2e8f0">
+              <img data-zoom-preview="tile" src="<?= h('../' . $heroEntry['tileImage']) ?>" alt="" loading="lazy" class="d-block" style="width:100%;height:100%;object-fit:cover;transform:scale(<?= h((string)($heroEntry['tileZoom'] / 100)) ?>);transition:transform .12s ease">
+            </div>
+            <label class="form-label small mb-1" for="hero-tile-zoom-<?= h($heroId) ?>">Menükép nagyítása</label>
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <input id="hero-tile-zoom-<?= h($heroId) ?>" type="range" name="hero[<?= h($heroId) ?>][tileZoom]" class="form-range mb-0" min="50" max="200" step="1" value="<?= h((string)$heroEntry['tileZoom']) ?>" data-zoom-control="tile">
+              <output class="small fw-bold text-nowrap" data-zoom-value><?= h((string)$heroEntry['tileZoom']) ?>%</output>
+            </div>
             <input type="file" name="hero_tile[<?= h($heroId) ?>]" class="form-control form-control-sm" accept="image/jpeg,image/png,image/webp">
             <div class="form-text">JPG, PNG vagy WebP · legfeljebb 8 MB. Ha nem választ új fájlt, marad a jelenlegi.</div>
           </div>
           <div class="col-12 col-lg-7">
             <label class="form-label fw-bold small">A kiválasztott tartalom — <?= h($heroMediaType === 'video' ? 'videó' : 'kép') ?></label>
-            <?php if ($heroMediaType === 'video'): ?>
-              <video src="<?= h('../' . $heroEntry['mediaUrl']) ?>" controls preload="metadata" class="d-block rounded-3 mb-2" style="width:100%;height:140px;object-fit:cover;background:#111827"></video>
-            <?php else: ?>
-              <img src="<?= h('../' . $heroEntry['mediaUrl']) ?>" alt="" loading="lazy" class="d-block rounded-3 mb-2" style="width:100%;height:140px;object-fit:cover;background:#e2e8f0">
-            <?php endif; ?>
+            <div class="hero-zoom-preview rounded-3 mb-2" style="height:140px;overflow:hidden;background:#111827">
+              <?php if ($heroMediaType === 'video'): ?>
+                <video data-zoom-preview="media" src="<?= h('../' . $heroEntry['mediaUrl']) ?>" controls preload="metadata" class="d-block" style="width:100%;height:100%;object-fit:cover;transform:scale(<?= h((string)($heroEntry['mediaZoom'] / 100)) ?>);transition:transform .12s ease"></video>
+              <?php else: ?>
+                <img data-zoom-preview="media" src="<?= h('../' . $heroEntry['mediaUrl']) ?>" alt="" loading="lazy" class="d-block" style="width:100%;height:100%;object-fit:cover;transform:scale(<?= h((string)($heroEntry['mediaZoom'] / 100)) ?>);transition:transform .12s ease">
+              <?php endif; ?>
+            </div>
+            <label class="form-label small mb-1" for="hero-media-zoom-<?= h($heroId) ?>">Tartalom nagyítása</label>
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <input id="hero-media-zoom-<?= h($heroId) ?>" type="range" name="hero[<?= h($heroId) ?>][mediaZoom]" class="form-range mb-0" min="50" max="200" step="1" value="<?= h((string)$heroEntry['mediaZoom']) ?>" data-zoom-control="media">
+              <output class="small fw-bold text-nowrap" data-zoom-value><?= h((string)$heroEntry['mediaZoom']) ?>%</output>
+            </div>
             <input type="file" name="hero_media[<?= h($heroId) ?>]" class="form-control form-control-sm" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm">
             <div class="form-text">JPG / PNG / WebP legfeljebb 8 MB · MP4 / WebM legfeljebb 25 MB. Az új fájl típusa dönti el, kép vagy videó jelenik meg.</div>
           </div>
@@ -4179,6 +4874,41 @@ if (is_dir($imgDir)) {
     <div class="alert alert-info small rounded-3">A mentés megőrzi a védett admin-adatokat, és nem írja át a régi sliderbeállításokat.</div>
     <button type="submit" name="save_home_hero" value="1" class="btn btn-orange px-5">Főoldali menük mentése</button>
   </form>
+  <script>
+    document.querySelectorAll('#home-hero [data-zoom-control]').forEach(function (control) {
+      var card = control.closest('.card');
+      var output = control.parentElement.querySelector('[data-zoom-value]');
+      function updateZoom() {
+        var percentage = Number(control.value);
+        if (output) output.value = percentage + '%';
+        var preview = card && card.querySelector('[data-zoom-preview="' + control.dataset.zoomControl + '"]');
+        if (preview) preview.style.transform = 'scale(' + (percentage / 100) + ')';
+      }
+      control.addEventListener('input', updateZoom);
+      control.addEventListener('change', updateZoom);
+      updateZoom();
+    });
+    document.querySelectorAll('#home-hero input[type="file"]').forEach(function (fileInput) {
+      fileInput.addEventListener('change', function () {
+        var file = fileInput.files && fileInput.files[0];
+        if (!file || !/^image\/(jpeg|png|webp)$/i.test(file.type)) return;
+        var kind = fileInput.name.indexOf('hero_tile[') === 0 ? 'tile' : 'media';
+        var card = fileInput.closest('.card');
+        var preview = card && card.querySelector('[data-zoom-preview="' + kind + '"]');
+        if (!preview) return;
+        if (preview.tagName !== 'IMG') {
+          var imagePreview = document.createElement('img');
+          imagePreview.className = preview.className;
+          imagePreview.style.cssText = preview.style.cssText;
+          imagePreview.alt = '';
+          imagePreview.dataset.zoomPreview = kind;
+          preview.replaceWith(imagePreview);
+          preview = imagePreview;
+        }
+        preview.src = URL.createObjectURL(file);
+      });
+    });
+  </script>
 </div>
 <?php elseif ($tab === 'analytics' && isAdmin()):
 // ── Analytics adatok betöltése és aggregálása ──────────────────────────────
@@ -4624,6 +5354,14 @@ $editSeo = $editCat ? (current(array_filter(readCategoryPages(), fn($p) => ($p['
 $categoryDraft = $_SERVER['REQUEST_METHOD'] === 'POST' && $msgType !== 'success' ? $_POST : [];
 $categoryValue = fn($key, $default = '') => h($categoryDraft[$key] ?? $editSeo[$key] ?? $default);
 $groups = ['haz'=>'🏠 Ház & Lakás','auto'=>'🚗 Autó & Jármű','egyeb'=>'⭐ Egyéb szolgáltatások'];
+$iconFiles = glob(__DIR__ . '/../icons/categories/[0-9]*.svg') ?: [];
+natsort($iconFiles);
+$occupiedIcons = [];
+foreach ($cats as $categoryRow) {
+    if (!empty($categoryRow['isActive']) && (int)($categoryRow['id'] ?? 0) !== (int)($editCat['id'] ?? 0)) {
+        $occupiedIcons[$categoryRow['icon'] ?? ''] = $categoryRow['name'] ?? '';
+    }
+}
 ?>
 <div class="d-flex justify-content-between align-items-center mb-4">
   <div>
@@ -4637,7 +5375,7 @@ $groups = ['haz'=>'🏠 Ház & Lakás','auto'=>'🚗 Autó & Jármű','egyeb'=>'
 <?php if ($action === 'edit'): ?>
 <div class="card shadow-sm mb-4">
   <div class="card-header fw-bold"><?= $editCat ? '✏️ Kategória szerkesztése' : '➕ Új kategória' ?></div>
-  <div class="card-body">
+     <div class="card-body">
     <form method="post" action="?tab=categories&action=save<?= $editCat ? '&id='.$editCat['id'] : '' ?>">
       <div class="row g-3">
         <div class="col-md-4">
@@ -4646,8 +5384,8 @@ $groups = ['haz'=>'🏠 Ház & Lakás','auto'=>'🚗 Autó & Jármű','egyeb'=>'
         </div>
         <div class="col-md-2">
           <label class="form-label fw-semibold">Ikon (egyszínű SVG)</label>
-          <input name="icon" class="form-control" value="<?= h($categoryDraft['icon'] ?? $editCat['icon'] ?? '') ?>" placeholder="icons/categories/895.svg">
-          <?php $draftIcon = $categoryDraft['icon'] ?? $editCat['icon'] ?? ''; ?>
+          <input name="icon" id="category-icon-input" class="form-control" value="<?= h($categoryDraft['icon_choice'] ?? $categoryDraft['icon'] ?? $editCat['icon'] ?? '') ?>" placeholder="icons/categories/895.svg" oninput="document.querySelectorAll('input[name=icon_choice]').forEach(input => input.checked = false)">
+          <?php $draftIcon = $categoryDraft['icon_choice'] ?? $categoryDraft['icon'] ?? $editCat['icon'] ?? ''; ?>
           <?php if (preg_match('~^icons/categories/[0-9]+\.svg$~', $draftIcon)): ?>
             <img src="/<?= h($draftIcon) ?>" width="40" height="40" alt="" class="border rounded bg-white p-1 mt-2">
           <?php endif; ?>
@@ -4675,6 +5413,21 @@ $groups = ['haz'=>'🏠 Ház & Lakás','auto'=>'🚗 Autó & Jármű','egyeb'=>'
           <div class="form-check">
             <input type="checkbox" name="isActive" class="form-check-input" id="isActive" <?= ($categoryDraft ? isset($categoryDraft['isActive']) : ($editCat['isActive'] ?? true)) ? 'checked' : '' ?>>
             <label class="form-check-label fw-semibold" for="isActive">Aktív</label>
+          </div>
+        </div>
+        <div class="col-12">
+          <label class="form-label fw-semibold">Ikon választása</label>
+          <div class="form-text mb-2">Kattintson egy szabad ikonra. A foglalt ikonok láthatók, de másik aktív kategóriától nem vehetők el. <?= count($iconFiles) - count($occupiedIcons) ?> szabad ikon van.</div>
+          <div class="category-icon-picker" role="group" aria-label="Választható kategóriaikonok">
+            <?php foreach ($iconFiles as $iconFile):
+              $iconPath = 'icons/categories/' . basename($iconFile);
+              $occupiedBy = $occupiedIcons[$iconPath] ?? null;
+            ?>
+            <label class="category-icon-choice" title="<?= $occupiedBy !== null ? 'Használja: ' . h($occupiedBy) : 'Szabad ikon: ' . h(basename($iconFile)) ?>">
+              <input type="radio" name="icon_choice" value="<?= h($iconPath) ?>" <?= $draftIcon === $iconPath ? 'checked' : '' ?> <?= $occupiedBy !== null ? 'disabled' : '' ?> onchange="document.getElementById('category-icon-input').value=this.value">
+              <span><img src="/<?= h($iconPath) ?>" alt="" loading="lazy"><small><?= $occupiedBy !== null ? 'Foglalt: ' . h($occupiedBy) : 'Szabad: ' . h(basename($iconFile)) ?></small></span>
+            </label>
+            <?php endforeach; ?>
           </div>
         </div>
       </div>
@@ -4741,7 +5494,10 @@ $groups = ['haz'=>'🏠 Ház & Lakás','auto'=>'🚗 Autó & Jármű','egyeb'=>'
            <a href="?tab=categories&action=edit&id=<?= $c['id'] ?>" class="btn btn-sm btn-outline-primary me-1">✏️ Név, slug, URL</a>
              <?php if (isAdmin()): ?><a href="?tab=category-seo&action=edit&slug=<?= urlencode($c['slug']) ?>" class="btn btn-sm btn-outline-secondary me-1">📄 Leírás és meta</a><?php endif; ?>
             <a href="?tab=subcategories&action=edit&parent=<?= urlencode($c['slug']) ?>" class="btn btn-sm btn-outline-secondary me-1">↳ Alkategória</a>
-          <a href="?tab=categories&action=delete&id=<?= $c['id'] ?>" class="btn btn-sm btn-outline-danger" onclick="return confirm('Biztosan törlöd?')">🗑️</a>
+          <form method="post" action="?tab=categories&action=delete&id=<?= (int)$c['id'] ?>" class="d-inline">
+            <input type="hidden" name="csrf_token" value="<?= h(hash_hmac('sha256', 'szakmester-category-delete:' . (int)$c['id'], (string)($_COOKIE[AUTH_COOKIE] ?? ''))) ?>">
+            <button type="submit" class="btn btn-sm btn-outline-danger" title="Törlés egy kattintással; a kapcsolódó leírás és alkategóriák biztonsági mentésben megmaradnak">🗑️ Törlés</button>
+          </form>
         </td>
       </tr>
       <?php endforeach; ?>
@@ -5604,11 +6360,21 @@ function openArticlePreview(a) {
   btnEdit.className = 'btn btn-outline-primary fw-bold';
   btnEdit.textContent = '✏️ Szerkesztés';
   actions.appendChild(btnEdit);
-  const btnToggle = document.createElement('a');
-  btnToggle.href = '?tab=articles&action=toggle&id=' + a.id;
+  const toggleForm = document.createElement('form');
+  toggleForm.method = 'post';
+  toggleForm.action = '?tab=articles&action=toggle&id=' + a.id;
+  toggleForm.className = 'd-inline';
+  const csrf = document.createElement('input');
+  csrf.type = 'hidden';
+  csrf.name = 'article_csrf';
+  csrf.value = <?= json_encode($tab === 'articles' ? $articleCsrf : '', JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_QUOT | JSON_HEX_APOS) ?>;
+  toggleForm.appendChild(csrf);
+  const btnToggle = document.createElement('button');
+  btnToggle.type = 'submit';
   btnToggle.className = 'btn btn-outline-secondary';
   btnToggle.textContent = published ? '👁️ Elrejt' : '✅ Publikál';
-  actions.appendChild(btnToggle);
+  toggleForm.appendChild(btnToggle);
+  actions.appendChild(toggleForm);
   const btnClose = document.createElement('button');
   btnClose.className = 'btn btn-outline-secondary ms-auto';
   btnClose.textContent = '✕ Bezárás';

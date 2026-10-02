@@ -11,6 +11,7 @@ import { SiFacebook, SiInstagram, SiYoutube, SiTiktok } from "react-icons/si";
 import useEmblaCarousel from "embla-carousel-react";
 import { useEffect } from "react";
 import { BannerSlot } from "@/components/ads/BannerSlot";
+import { useSiteConfig } from "@/hooks/useSiteConfig";
 
 const contactSchema = z.object({
   name: z.string().min(2, "Név kötelező"),
@@ -19,6 +20,7 @@ const contactSchema = z.object({
 });
 
 export function Kontakt({ paused = false }: { paused?: boolean } = {}) {
+  const siteConfig = useSiteConfig();
   useSeo({
     title: "Kapcsolat – Írjon nekünk",
     description: "Vegye fel velünk a kapcsolatot! Szakmester.hu – Magyarország szakember keresője. Telefon: +36 30 654 7123. Válaszidő: 24 órán belül.",
@@ -43,6 +45,10 @@ export function Kontakt({ paused = false }: { paused?: boolean } = {}) {
   });
 
   const onSubmit = (values: z.infer<typeof contactSchema>) => {
+    if (paused) {
+      toast.info("Az üzenetküldés átmenetileg szünetel.");
+      return;
+    }
     toast.success("Üzenet sikeresen elküldve! Munkatársunk hamarosan felveszi Önnel a kapcsolatot.");
     form.reset();
   };
@@ -76,51 +82,59 @@ export function Kontakt({ paused = false }: { paused?: boolean } = {}) {
             <div>
               <h2 className="text-3xl font-bold text-primary mb-6">Elérhetőségeink</h2>
               <div className="space-y-6">
-                {!paused && <div className="flex items-start gap-4">
+                <div className="flex items-start gap-4">
                   <div className="bg-blue-50 p-3 rounded-full text-primary shrink-0"><MapPin className="w-6 h-6"/></div>
                   <div>
                     <h3 className="font-bold text-lg">Központ</h3>
-                    <p className="text-muted-foreground">1111 Budapest, Példa utca 1.<br/>Magyarország</p>
+                    <p className="text-muted-foreground">{/^(1111 Budapest, (Példa|Szakmester) utca 1\.?)$/i.test(siteConfig.address.trim())
+                      ? "A központ pontos címe nincs megadva."
+                      : siteConfig.address}</p>
                   </div>
-                </div>}
+                </div>
                 <div className="flex items-start gap-4">
                   <div className="bg-blue-50 p-3 rounded-full text-primary shrink-0"><Phone className="w-6 h-6"/></div>
                   <div>
                     <h3 className="font-bold text-lg">Telefon</h3>
-                    <p className="text-muted-foreground">+36 30 654 7123<br/>H-P: 08:00 - 18:00</p>
+                    <p className="text-muted-foreground"><a href={siteConfig.phoneHref}>{siteConfig.phone}</a><br/>H-P: 08:00 - 18:00</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-4">
                   <div className="bg-blue-50 p-3 rounded-full text-primary shrink-0"><Mail className="w-6 h-6"/></div>
                   <div>
                     <h3 className="font-bold text-lg">Email</h3>
-                    <p className="text-muted-foreground">info@szakmester.hu<br/>support@szakmester.hu</p>
+                    <p className="text-muted-foreground"><a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a><br/><a href="mailto:support@szakmester.hu">support@szakmester.hu</a></p>
                   </div>
                 </div>
               </div>
             </div>
 
-            {!paused && <div>
+            <div>
               <h3 className="text-xl font-bold mb-4">Kövess minket</h3>
               <div className="flex items-center gap-4">
-                <a href="#" className="bg-muted p-3 rounded-full hover:bg-primary hover:text-white transition-colors"><SiFacebook className="w-6 h-6"/></a>
-                <a href="#" className="bg-muted p-3 rounded-full hover:bg-primary hover:text-white transition-colors"><SiInstagram className="w-6 h-6"/></a>
-                <a href="#" className="bg-muted p-3 rounded-full hover:bg-primary hover:text-white transition-colors"><SiYoutube className="w-6 h-6"/></a>
-                <a href="#" className="bg-muted p-3 rounded-full hover:bg-primary hover:text-white transition-colors"><SiTiktok className="w-6 h-6"/></a>
+                {[
+                  { label: "Facebook", href: siteConfig.facebook, Icon: SiFacebook },
+                  { label: "Instagram", href: siteConfig.instagram, Icon: SiInstagram },
+                  { label: "YouTube", href: siteConfig.youtube, Icon: SiYoutube },
+                  { label: "TikTok", href: siteConfig.tiktok, Icon: SiTiktok },
+                ].map(({ label, href, Icon }) => href
+                  ? <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="bg-muted p-3 rounded-full hover:bg-primary hover:text-white transition-colors"><Icon className="w-6 h-6"/></a>
+                  : <button key={label} type="button" disabled aria-label={`${label} – nincs beállított hivatkozás`} className="bg-muted p-3 rounded-full opacity-50"><Icon className="w-6 h-6"/></button>)}
               </div>
-            </div>}
+            </div>
           </div>
 
           {/* Contact Form */}
           <div className="bg-card border shadow-xl rounded-2xl p-8">
              <h2 className="text-2xl font-bold text-primary mb-6">Írjon nekünk üzenetet</h2>
-              {paused ? (
+              {paused && (
                 <div className="space-y-5">
                   <p className="text-slate-600">A nyilvános űrlapok átmenetileg szünetelnek. Kérdését közvetlenül e-mailben is elküldheti.</p>
-                  <a href="mailto:info@szakmester.hu" className="inline-flex rounded-xl bg-[#1e3a8a] px-6 py-3 font-bold text-white hover:bg-[#0f1f4a]">E-mail küldése</a>
+                  <a href={`mailto:${siteConfig.email}`} className="inline-flex rounded-xl bg-[#1e3a8a] px-6 py-3 font-bold text-white hover:bg-[#0f1f4a]">E-mail küldése</a>
                 </div>
-              ) : <Form {...form}>
+              )}
+              <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                  <fieldset disabled={paused} className="space-y-6">
                   <FormField control={form.control} name="name" render={({field}) => (
                     <FormItem><FormLabel>Teljes Név</FormLabel><FormControl><Input {...field} className="h-12 bg-muted/50"/></FormControl><FormMessage/></FormItem>
                   )} />
@@ -131,8 +145,9 @@ export function Kontakt({ paused = false }: { paused?: boolean } = {}) {
                     <FormItem><FormLabel>Üzenet</FormLabel><FormControl><textarea {...field} className="flex w-full rounded-md border border-input bg-muted/50 px-3 py-2 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 min-h-[150px]"/></FormControl><FormMessage/></FormItem>
                   )} />
                   <Button type="submit" size="lg" className="w-full h-14 text-lg font-bold">Üzenet küldése</Button>
+                  </fieldset>
                 </form>
-              </Form>}
+              </Form>
           </div>
         </div>
       </div>

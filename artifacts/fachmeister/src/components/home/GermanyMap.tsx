@@ -5,19 +5,15 @@ import { countryPath } from "@/lib/country-routes";
 import { Building2, Car, Briefcase } from "lucide-react";
 import { HAZ_TRADES, AUTO_TRADES, EGYEB_TRADES } from "@/lib/categories";
 import { CategoryIcon } from "@/lib/categoryIcons";
-import { DE_STATE_PATHS } from "./deData";
+import { DE_MAP_SOURCE, DE_MAP_VIEWBOX, DE_STATE_PATHS } from "./deData";
+import "./MapCategoryPicker.css";
 
 function TradeIcon({ id, label }: { id: string; label: string }) {
   return (
-    <Link href={countryPath("de", "/categories")}>
-      <div className="flex flex-col items-center gap-1.5 group cursor-pointer">
-        <div
-          className="w-14 h-14 rounded-full flex items-center justify-center shadow-sm group-hover:shadow-md group-hover:scale-110 transition-all duration-200 border-2 bg-white"
-          style={{ borderColor: "#00000033" }}
-        >
-          <CategoryIcon id={id} size={26} stroke="#333" strokeWidth={1.5} />
-        </div>
-        <span className="text-[10px] font-semibold text-gray-600 text-center leading-tight max-w-[64px] group-hover:text-gray-900 transition-colors">
+    <Link className="fach-map-category-picker__trade" href={countryPath("de", "/categories")}>
+      <div className="fach-map-category-picker__tile">
+        <span className="fach-map-category-picker__icon"><CategoryIcon id={id} size={18} stroke="#333" strokeWidth={1.5} /></span>
+        <span className="fach-map-category-picker__label">
           {label}
         </span>
       </div>
@@ -25,14 +21,41 @@ function TradeIcon({ id, label }: { id: string; label: string }) {
   );
 }
 
-export function GermanyMap() {
+export function GermanyMap({
+  selectedRegion: externalSelectedRegion,
+  onRegionSelect,
+}: {
+  selectedRegion?: string | null;
+  onRegionSelect?: (region: string) => void;
+} = {}) {
   const [hovered, setHovered] = useState<string | null>(null);
-  const [selected, setSelected] = useState<string | null>(null);
+  const [localSelected, setLocalSelected] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<"haz" | "auto" | "egyeb">("haz");
 
+  const selected = externalSelectedRegion === undefined
+    ? localSelected
+    : DE_STATE_PATHS.find((state) => state.id === externalSelectedRegion || state.name === externalSelectedRegion)?.id ?? null;
   const hoveredState  = DE_STATE_PATHS.find((s) => s.id === hovered);
   const selectedState = DE_STATE_PATHS.find((s) => s.id === selected);
   const displayState  = selectedState || hoveredState;
+
+  function toggleState(stateId: string) {
+    const state = DE_STATE_PATHS.find((candidate) => candidate.id === stateId);
+    if (!state) return;
+    if (onRegionSelect) {
+      onRegionSelect(state.name);
+    } else {
+      setLocalSelected((current) => current === state.id ? null : state.id);
+    }
+  }
+
+  function clearSelection() {
+    if (onRegionSelect && selectedState) {
+      onRegionSelect(selectedState.name);
+    } else {
+      setLocalSelected(null);
+    }
+  }
 
   function stateFill(state: (typeof DE_STATE_PATHS)[0]) {
     if (selected === state.id) return "#FFCE00";
@@ -109,10 +132,14 @@ export function GermanyMap() {
           <div>
             <div className="rounded-2xl overflow-hidden shadow-inner bg-gradient-to-br from-[#eff6ff] to-[#dbeafe] p-4 border border-[#bfdbfe]">
               <svg
-                viewBox="0 0 700 800"
+                viewBox={DE_MAP_VIEWBOX}
                 className="w-full max-h-[500px]"
                 style={{ display: "block" }}
-              >
+                >
+                <title>Bundesländer Deutschlands</title>
+                <desc>
+                  Verwaltungsgrenzen: {DE_MAP_SOURCE.name}. Lizenz: {DE_MAP_SOURCE.license}.
+                </desc>
                 {/* Paths */}
                 {DE_STATE_PATHS.map((state) => (
                   <path
@@ -122,9 +149,24 @@ export function GermanyMap() {
                     stroke={stateStroke(state)}
                     strokeWidth={selected === state.id ? 2.5 : hovered === state.id ? 2 : 1.5}
                     style={{ cursor: "pointer", transition: "fill 0.15s" }}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`Bundesland ${state.name}`}
+                    aria-pressed={selected === state.id}
                     onMouseEnter={() => setHovered(state.id)}
                     onMouseLeave={() => setHovered(null)}
-                    onClick={() => setSelected(selected === state.id ? null : state.id)}
+                    onFocus={() => setHovered(state.id)}
+                    onBlur={() => setHovered(null)}
+                    onKeyDown={(event) => {
+                      if (event.key === "Enter" || event.key === " ") {
+                        event.preventDefault();
+                        toggleState(state.id);
+                      } else if (event.key === "Escape") {
+                        setHovered(null);
+                        clearSelection();
+                      }
+                    }}
+                    onClick={() => toggleState(state.id)}
                   />
                 ))}
                 {/* Labels — tiny city-states get leader lines */}
@@ -134,13 +176,13 @@ export function GermanyMap() {
 
                   // Tiny city-states: render dot + offset label
                   const tinyStates: Record<string, [number, number]> = {
-                    berlin:  [510, 295],
-                    hamburg: [305, 220],
-                    bremen:  [240, 255],
+                    berlin:  [452, 220],
+                    hamburg: [247, 145],
+                    bremen:  [130, 187],
                   };
                   // Brandenburg centroid overlaps Berlin — push it left/up
                   const labelOverrides: Record<string, [number, number]> = {
-                    brandenburg: [520, 310],
+                    brandenburg: [350, 232],
                   };
 
                   const isTiny = state.id in tinyStates;
@@ -164,7 +206,7 @@ export function GermanyMap() {
                         x={textPos[0]} y={textPos[1]}
                         textAnchor="middle"
                         dominantBaseline="middle"
-                        fontSize={isTiny ? 8 : 10}
+                        fontSize={isTiny ? 8 : state.name.length > 15 ? 7 : state.name.length > 10 ? 8 : 10}
                         fontWeight="700"
                         fontFamily="system-ui, sans-serif"
                         fill="white"
@@ -173,19 +215,19 @@ export function GermanyMap() {
                         strokeLinejoin="round"
                         paintOrder="stroke"
                       >
-                        {state.label}
+                        {state.name}
                       </text>
                       {/* Label */}
                       <text
                         x={textPos[0]} y={textPos[1]}
                         textAnchor="middle"
                         dominantBaseline="middle"
-                        fontSize={isTiny ? 8 : 10}
+                        fontSize={isTiny ? 8 : state.name.length > 15 ? 7 : state.name.length > 10 ? 8 : 10}
                         fontWeight="700"
                         fontFamily="system-ui, sans-serif"
                         fill={isSelected ? "#FFCE00" : isHovered ? "#1a1a1a" : "#1a1a1a"}
                       >
-                        {state.label}
+                        {state.name}
                       </text>
                     </g>
                   );
@@ -246,7 +288,7 @@ export function GermanyMap() {
                         }`}
                         onMouseEnter={() => setHovered(state.id)}
                         onMouseLeave={() => setHovered(null)}
-                        onClick={() => setSelected(selected === state.id ? null : state.id)}
+                        onClick={() => toggleState(state.id)}
                       >
                         <td className="py-2.5 pl-4 font-semibold text-gray-800 text-sm">
                           🇩🇪 {state.name}
@@ -302,13 +344,14 @@ export function GermanyMap() {
                   <span className="text-white/80 text-[11px] font-semibold hover:text-white transition-colors">Alle →</span>
                 </Link>
               </div>
-              <div className="bg-white px-4 py-4">
-                <div className="grid grid-cols-4 sm:grid-cols-5 gap-x-2 gap-y-3">
+              <details className="fach-map-category-picker" data-testid="map-category-picker">
+                <summary>Alle {currentTab.trades.length} Gewerke in {currentTab.label} anzeigen</summary>
+                <div className="fach-map-category-picker__list" aria-label={`${currentTab.label}: alle Gewerke`}>
                   {currentTab.trades.map((t) => (
                     <TradeIcon key={t.id} id={t.id} label={t.label} />
                   ))}
                 </div>
-              </div>
+              </details>
               <div className="bg-gray-50 border-t border-gray-100 px-4 py-3 flex items-center justify-between">
                 <span className="text-xs text-gray-400 font-medium">Der vollständige Länderkatalog umfasst 142 Gewerke und 103 Unterkategorien.</span>
                 <Link href={countryPath("de", "/categories")}>

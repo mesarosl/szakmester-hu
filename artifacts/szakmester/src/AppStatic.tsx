@@ -98,7 +98,7 @@ function Router() {
         <Route path="/kontakt" component={() => <Kontakt />} />
         <Route path="/tippek-trukkok/:id" component={TippekTrukkok} />
         <Route path="/tippek-trukkok" component={TippekTrukkok} />
-        <Route path="/hirdetes-feladasa" component={HirdetesFeladasa} />
+        <Route path="/hirdetes-feladasa"><HirdetesFeladasa /></Route>
         <Route path="/mesterek-hirdetesei" component={MesterekHirdetesei} />
         <Route path="/webshop" component={Webshop} />
         <Route path="/reklamanyagok"><Redirect to="/kontakt" /></Route>

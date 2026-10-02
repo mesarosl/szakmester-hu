@@ -365,7 +365,7 @@ export function Footer() {
                 <li><Link href={country ? countryPath(country, "/legal/terms") : "/agb"} className="hover:text-white transition-colors">AGB</Link></li>
                 <li><Link href={country ? countryPath(country, "/legal/privacy") : "/datenschutz"} className="hover:text-white transition-colors">Datenschutz (DSGVO)</Link></li>
                 <li><Link href={country ? countryPath(country, "/legal/cookies") : "/cookie-richtlinien"} className="hover:text-white transition-colors">Cookie-Richtlinien</Link></li>
-                <li><Link href={country ? countryPath(country, "/ads") : "/preise"} className="hover:text-white transition-colors">Preise</Link></li>
+                <li><Link href={country ? countryPath(country, "/preise") : "/preise"} className="hover:text-white transition-colors">Preise</Link></li>
                 <li><Link href={country ? countryPath(country, "/legal/imprint") : "/impressum"} className="hover:text-white transition-colors">Impressum</Link></li>
                 <li><Link href={country ? countryPath(country, "/about") : "/uber-uns"} className="hover:text-white transition-colors">Über uns</Link></li>
                 <li><Link href={country ? countryPath(country, "/legal") : "/richtlinien"} className="hover:text-white transition-colors">Richtlinien</Link></li>

@@ -14,3 +14,27 @@ A fejléc szüneteltetési felirata önmagában nem szünetelteti a közvetlen r
 **Why:** Országos szerepkör-tájékoztatók mellett régi közvetlen útvonalon még aktív küldési kezelő maradhatott.
 
 **How to apply:** Szüneteltetésnél a szerepkörös és a régi közvetlen útvonalakat is vizsgáld. Az űrlap és tájékoztatása megmaradjon, de ne csak a gomb legyen szürke: legyen natív tiltás és kérés előtti kezelői védelem is. A szerveroldali tiltást külön kell igazolni; a kliensoldali tiltás ezt nem bizonyítja.
+
+Az országos megjelenési egyezőséghez a valódi helyi közigazgatási térkép és a főoldalon böngészhető teljes meglévő kategóriakatalógus is hozzátartozik; három csoportpromóció és sematikus poligonok nem helyettesítik ezeket.
+
+**Why:** A tulajdonos az előző egységesítés után külön jelezte, hogy a MojMajstor országoldalakon nem jó a térkép, hiányoznak a kategóriák, és a megjelenés még nem egyezik a szakmester.hu-val; minden megye-/régiótérkép és ikon javítását kérte.
+
+**How to apply:** Tényleges határadatot használj dokumentált forrással. A teljes terület és a jelenlegi közigazgatási egységek jelenjenek meg akkor is, ha a kereső régebbi, összevont régióazonosítókat használ. A meglévő országos taxonómiát ne cseréld magyarra; a jóváhagyott ikonok megfeleltetését forrásazonosítóval ellenőrizd.
+
+A testvéroldalak kategórialeírásai és kategóriaikonjai is kövessék a tényleges szakmester.hu-t; a teljes névlista és a feltöltött SVG-k megléte önmagában nem teljesíti a kérést.
+
+**Why:** A tulajdonos a térkép- és katalógusjavítás után ismét jelezte: „a többi országon is hiányoznak a kategóriák leírásai”, az eltérő vagy hibás ikonok pedig nem követik a szakmester.hu-t.
+
+**How to apply:** Rövid leírás a böngészőkártyákon, teljes helyi leírás a fő- és alkategóriaoldalakon; az éles magyar ikon-hozzárendelést minden tényleges kategóriafelületen ellenőrizd, ne csak egy új főoldali komponensben. A magyar kliens forrásában megmaradt régi emoji nem írhatja felül az éles adatból betöltött SVG-referenciát.
+
+A belső ország-/írásmód-kód nem feltétlenül érvényes BCP47 nyelvi címke.
+
+**Why:** A cirill szerb főoldal típushelyes és sikeresen buildelt keresője a belső írásmód-kód `toLocaleLowerCase`-nak átadásakor futásidőben összeomlott.
+
+**How to apply:** Intl és locale-paraméteres műveletek előtt explicit nyelvi megfeleltetést használj, vagy locale-független Unicode kisbetűsítést, amikor ez megfelel a keresésnek. A latin és cirill útvonalat külön jelenítsd meg.
+
+A főoldal keskeny térképoszlopába ágyazott komponens töréspontja a rendelkezésére álló szélességet kövesse, ne a teljes asztali viewportot.
+
+**Why:** Egy kétoszlopos régi térkép/kategóriaválasztó széles képernyőn is két részre osztotta a keskeny befoglaló oszlopot; a lenyitható listára váltás önmagában nem javította a feliratok és a kiválasztott régió gombjának átfedését.
+
+**How to apply:** Beágyazott nézetben konténerméret vagy célzott egyszlopos elrendezés alapján dönts. A kiválasztott régiót és a teljesen kinyitott kategóriaválasztót együtt ellenőrizd, ne csak az összecsukott kezdőállapotot.
