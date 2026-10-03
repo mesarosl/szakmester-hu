@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, BookOpen, Check, Clock3, X } from "lucide-react";
 import { useArticles, useSeo } from "./_preview-data";
+import { PaperSurface } from "./_PaperSurface";
 import "./_group.css";
 import "./sticky-notes.css";
 
@@ -67,6 +68,7 @@ export function StickyNotes() {
           <div className="sn-grid">
             {items.slice(0, 6).map((article, index) => (
               <article className={`sn-note sn-note-${index + 1}`} key={article.id}>
+                <PaperSurface variant={index} />
                 <span className="sn-note-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
                 <p className="sn-category">{article.category}</p>
                 <h3>{article.title}</h3>

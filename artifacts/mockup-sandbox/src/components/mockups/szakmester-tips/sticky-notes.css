@@ -73,8 +73,9 @@
 .sn-grid {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: clamp(.75rem, 1.4vw, 1.3rem);
-  padding: 2.35rem .25rem 1.5rem;
+  gap: clamp(.6rem, 1.1vw, 1rem);
+  align-items: start;
+  padding: 3rem .25rem 2.7rem;
 }
 .sn-note {
   --paper: #f7e9a9;
@@ -84,16 +85,24 @@
   min-width: 0;
   min-height: 336px;
   flex-direction: column;
-  padding: 1.35rem 1.2rem 1.1rem;
+  padding: 2rem 1.3rem 1.65rem;
   isolation: isolate;
-  background: var(--paper);
-  box-shadow: 0 15px 27px -19px var(--paper-shadow), 0 3px 8px rgba(40, 38, 31, .1), inset 0 1px rgba(255,255,255,.64);
-  transform: rotate(var(--tilt, 0deg));
+  background: transparent;
+  transform: translateY(var(--offset, 0px)) rotate(var(--tilt, 0deg));
   transition: transform .22s ease, box-shadow .22s ease;
 }
-.sn-note:hover { z-index: 2; transform: rotate(0deg) translateY(-5px); box-shadow: 0 22px 30px -18px var(--paper-shadow), 0 7px 14px rgba(40,38,31,.1); }
+.sn-note:hover { z-index: 2; transform: translateY(calc(var(--offset, 0px) - 4px)) rotate(var(--tilt, 0deg)); }
+.sn-paper {
+  position: absolute;
+  inset: -2% -2%;
+  width: 104%;
+  height: 104%;
+  overflow: visible;
+  z-index: -1;
+  pointer-events: none;
+}
 .sn-note::after {
-  content: "";
+  content: none;
   position: absolute;
   right: 0;
   bottom: 0;
@@ -104,16 +113,16 @@
   clip-path: polygon(0 0, 100% 100%, 0 100%);
   filter: drop-shadow(-2px -2px 2px rgba(40,35,20,.08));
 }
-.sn-note-1 { --paper:#f4e6aa; --tilt:-1.35deg; }
-.sn-note-2 { --paper:#f4d9d0; --tilt:.9deg; }
-.sn-note-3 { --paper:#d9e9d6; --tilt:-.7deg; }
-.sn-note-4 { --paper:#dce8f0; --tilt:1.2deg; }
-.sn-note-5 { --paper:#eadcf0; --tilt:-1deg; }
-.sn-note-6 { --paper:#f1dfc5; --tilt:.65deg; }
+.sn-note-1 { --paper:#fae779; --tilt:-3deg; --offset:7px; }
+.sn-note-2 { --paper:#f6b8cb; --tilt:2deg; --offset:21px; min-height:320px; }
+.sn-note-3 { --paper:#d7eb9e; --tilt:-1.8deg; --offset:-8px; padding-top:3.25rem; }
+.sn-note-4 { --paper:#b9e0ed; --tilt:3deg; --offset:14px; min-height:324px; }
+.sn-note-5 { --paper:#dcc5ed; --tilt:-2deg; --offset:2px; padding-left:1.65rem; }
+.sn-note-6 { --paper:#facda7; --tilt:2.2deg; --offset:25px; min-height:312px; padding-bottom:2.3rem; }
 .sn-note-number {
   position: absolute;
-  top: 1rem;
-  right: 1rem;
+  top: 1.3rem;
+  right: 1.2rem;
   color: rgba(32, 54, 76, .34);
   font-family: "Fraunces", Georgia, serif;
   font-size: 1.05rem;
@@ -123,7 +132,8 @@
   align-self: flex-start;
   margin: 0 2rem 1.1rem 0;
   padding: .3rem .5rem;
-  border-left: 2px solid var(--sn-orange);
+  border-left: 0;
+  padding-left: 0;
   color: #4a5667;
   font-size: .62rem;
   font-weight: 800;
@@ -154,7 +164,7 @@
   gap: .4rem;
   margin-top: auto;
   padding-top: .8rem;
-  border-top: 1px solid rgba(31,47,59,.17);
+  border-top: 0;
 }
 .sn-read-time { display: inline-flex; align-items: center; gap: .34rem; color: #5b6571; font-size: .67rem; white-space: nowrap; }
 .sn-read-time svg { width: 13px; height: 13px; }
@@ -168,6 +178,7 @@
   background: transparent;
   font: 800 .72rem/1 "DM Sans", "Trebuchet MS", sans-serif;
   cursor: pointer;
+  min-height: 44px;
 }
 .sn-read svg { width: 15px; height: 15px; transition: transform .18s ease; }
 .sn-read:hover svg { transform: translateX(3px); }
@@ -205,11 +216,16 @@
   .sn-heading-copy h2 { font-size: clamp(2.4rem, 11vw, 3.35rem); }
   .sn-subtitle { margin-top: .75rem; font-size: .92rem; }
   .sn-demo-badge { margin: 0; }
-  .sn-grid, .sn-loading { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .9rem; padding: 1.7rem .05rem 1rem; }
-  .sn-note { min-height: 0; padding: 1.15rem 1rem 1rem; }
+  .sn-grid, .sn-loading { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2.2rem .9rem; padding: 2.2rem .2rem 2.2rem; }
+  .sn-note { min-height: 0; padding: 1.65rem 1.15rem 1.7rem; --offset:0px; }
+  .sn-note-3 { padding-top:2.7rem; }
+  .sn-note-5 { padding-left:1.45rem; }
+  .sn-note-6 { padding-bottom:2.15rem; }
   .sn-note h3 { font-size: clamp(1.15rem, 4.4vw, 1.45rem); }
   .sn-tip { font-size: .81rem; }
-  .sn-category { margin-bottom: .85rem; font-size: .59rem; }
+  .sn-category { margin-bottom: .85rem; font-size: .59rem; letter-spacing:.06em; }
+  .sn-note-bottom { flex-wrap: wrap; column-gap:.3rem; }
+  .sn-note-number { top:1rem; right:.9rem; }
   .sn-footer { gap: .65rem; font-size: .6rem; }
   .sn-loading .sn-skeleton { min-height: 295px; }
 }
