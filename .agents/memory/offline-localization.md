@@ -17,6 +17,12 @@ A fordítási checkpoint azonosítója tartalmazza a tartalomtípust is; külön
 
 ## Szakmai tartalom és országfüggő állítások
 
+Statikus UI-fordításnál se támaszkodj pusztán a válasz tömbjének sorrendjére: használj stabil kulcsokat és minden kulcsot kötelezővé tevő kimeneti sémát.
+
+**Why:** Egy fordítási köteg a kért elemszám ellenére nem teljes választ adott; pozíció szerinti visszaillesztésnél ez más feliratokhoz rendelhet szöveget.
+
+**How to apply:** Minden köteg kulcskészletét és nem üres értékeit ellenőrizd a forrással szemben. Csak a teljes köteget mentsd, a részlegeset ne illeszd vissza és ne tekintsd kész nyelvi fájlnak.
+
 Az országos szakmaleírás fordítása őrizze meg a szolgáltatási kört, de ne örökölje automatikusan a forrásoldal működő piactérre, elérhető szolgáltatókra, garantált eredményekre vagy helyi jogi kötelezettségekre vonatkozó állításait. A helyes azonosítók és a nyelvi forma ellenőrzése nem helyettesíti a tartalmi ellenőrzést.
 
 **Why:** A román fordítás első, szerkezetileg helyes változatában is megmaradtak a forrásból átvett elérhetőségi állítások és magyar eljárásokból levezetett jogi érvényességi kijelentések, a fordítási utasítás ellenére. Egyes szakkifejezések és foglalkozásnevek szó szerinti fordítása szintén pontatlan szakmai jelentést adott.

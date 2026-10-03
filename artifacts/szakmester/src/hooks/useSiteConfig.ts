@@ -44,7 +44,7 @@ const DEFAULT_CONFIG: SiteConfig = {
   youtube: "",
   registrationVisible: true,
   registrationLabel: "Regisztráció",
-  slogan: "Ide egy szakmester kell!",
+  slogan: "Dolgozzunk együtt!",
   infoMessages: [
     "🔨 Szakmakategóriák és a Magyarország-térkép egy helyen.",
     "💡 Tippek és trükkök otthoni felújításhoz – nézze meg cikkeinket!",
@@ -116,7 +116,7 @@ export function useSiteConfig(): SiteConfig {
           registrationLabel: typeof data.header_registration_label === "string" && data.header_registration_label.trim()
             ? data.header_registration_label.trim()
             : DEFAULT_CONFIG.registrationLabel,
-          slogan:        typeof data.slogan === "string" ? data.slogan : DEFAULT_CONFIG.slogan,
+          slogan:        typeof data.slogan === "string" && data.slogan !== "Ide egy szakmester kell!" ? data.slogan : DEFAULT_CONFIG.slogan,
           infoMessages:  Array.isArray(data.info_messages) && data.info_messages.every((item: unknown) => typeof item === "string")
             ? (data.info_messages as string[]).filter(Boolean)
             : DEFAULT_CONFIG.infoMessages,

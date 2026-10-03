@@ -1,5 +1,17 @@
 # fachmeister.eu — kötelező javításátvezetés
 
+## Jóváhagyott háromdiás hirdetéssáv
+
+Közös admin-alap: a magyar admin sorrendje és mobilos kerete, német feliratokkal. Az országos PHP-kezelők, DE/AT-adatok és hozzáférések megmaradnak; a nyelvi réteg mentett mezőértéket nem fordíthat át. A moderátorok saját országuk adminjában dolgoznak. A magyar admin további funkcióinak bekötése még szükséges.
+
+Az általános szlogen a magyar hálózati módosítás helyi megfelelője: **Arbeiten wir zusammen!** (DE/AT). Menüt, tájékoztatót vagy keresési funkciót ez nem vált ki.
+
+Időzítés: a képes diák 9 másodpercesek; a videóhirdetés hossza az adminban másodpercben megadható, üresen legfeljebb 15 másodperc. A korábbi általános 9 másodperces leírás csak a képes diákra érvényes.
+
+A Bannerek fül mobilnézetében a teljes meglévő menü a szerkesztő fölé kerül, látható rácsban; semmilyen menüpont nem tűnik el. A többi adminfül elrendezését ez nem módosítja.
+
+A közös, 3 diás, 9 másodperces sáv minden nyilvános oldalon jelenjen meg, 278/294 px kreatívval, német „Werbung” felirattal és kék, szerkeszthető képaláírással. A DE és AT csatornák a saját meglévő adminjuk Bannerek fülén szerkeszthetők; jogosultság és tárolás országonként marad. A közös forrás `scripts/ad-slider/`, a kiadás célzott és élő fájlhashhez kötött. Nem engedély új regisztráció vagy teljes piactér indítására, illetve korábbi menük vagy banneradatok törlésére.
+
 ## Kötelező vizuális paritás — országos AT/DE oldalak
 
 - A tulajdonos kifejezetten a szakmester.hu tényleges, élő felületével való teljes és determinisztikus vizuális/funkcionális paritást kérte, nem újratervezést. A már megadott élő referenciafelvétel: `screenshots/szakmester-live-parity-reference.png`; a főoldal további hajtás alatti szerkezetéhez az audit folytatódik.

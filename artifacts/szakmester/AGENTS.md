@@ -1,5 +1,17 @@
 # szakmester.hu — kötelező javításátvezetés
 
+## Jóváhagyott háromdiás hirdetéssáv
+
+Közös országos admin-alap: a meglévő magyar admin felépítése, helyi nyelvű feliratokkal. A `scripts/admin-parity` közös keretet és nyelvi szótárakat ad; nem helyettesíti a PHP-funkciókat és nem vonja össze az országok adatait. A moderátorok saját országuk adminjában lépnek be. A teljes funkcióegyezés és a hiányzó országadminok még külön bekötést igényelnek.
+
+Általános szlogen: **Dolgozzunk együtt!** A régi **Ide egy szakmester kell!** csak a Szakmester Keresőben és a főoldali keresőszakaszban jelenjen meg, ne az általános fejlécben vagy mobilmenüben.
+
+Időzítés: a képes diák 9 másodpercesek; a videóhirdetés hossza az adminban másodpercben megadható, üresen legfeljebb 15 másodperc. A korábbi általános 9 másodperces leírás csak a képes diákra érvényes.
+
+A Bannerek fül mobilnézetében a teljes meglévő menü a szerkesztő fölé kerül, látható rácsban; semmilyen menüpont nem tűnik el. A többi adminfül elrendezését ez nem módosítja.
+
+A tulajdonos minden országos oldalra és adminra kérte az átvezetést. Pontosan 3 dia, 9 másodperces váltás, 278/294 px kreatív, narancssárga hirdetésjelölés és szerkeszthető kék képaláírás. Az új szerkesztő a Bannerek fülön van; a magyar főadmin külön HU/NL/RO/PL/IT csatornát választhat, más moderátor nem. A német és délszláv adatok saját országos adminjaikban maradnak. Közös forrás: `scripts/ad-slider/`; célzott kiadás, nem teljes élő PHP vagy React-bundle cseréje. Minden korábbi menü, banneradat és a piactéri szünet megmarad.
+
 Kategórialeírások: a kategórialista, részletes szöveg és alkategóriák előzzék meg a kiegészítő útmutatót; a hosszú cím és bevezető mobilon se vágódjon le. A védett élő szövegek megjelenési hiba miatt nem írhatók felül helyi exporttal. Ha kifejezett tulajdonosi javítás érint hiányzó leírást, előbb készíts privát, hash-ellenőrzött élő mentést; kizárólag a jóváhagyott üres mezőt módosítsd, majd igazold vissza az összes többi rekord és a nyilvános végpont változatlanságát.
 - A Gázkészülék javítás, karbantartás és gázszerviz (ID 92) hiányzó részletes leírása a védett élő `admin-data/subcategories.json` fájlban, privát mentés után, kizárólag ezen az egy mezőn lett javítva; a rövid leírás és az összes többi adat változatlan maradt.
 - Az élő magyar katalógus jelenleg mind a 139 főszakma és 121 alkategória rövid és részletes mezőjét tartalmazza; a 92-es alkategória a 1050-es főszakmához tartozik. A korábbi javítás nem adott engedélyt más védett rekord módosítására.

@@ -91,7 +91,7 @@ export function Navbar() {
               className="text-2xl xl:text-3xl text-[#fbbf24] select-none"
               style={{ fontFamily: "'Dancing Script', cursive" }}
             >
-              Hier braucht man einen Fachmeister!
+              Arbeiten wir zusammen!
             </span>
           </div>
 
@@ -261,7 +261,7 @@ export function Navbar() {
               className="text-xl text-[#fbbf24] text-center mb-4 pb-4 border-b border-white/10"
               style={{ fontFamily: "'Dancing Script', cursive" }}
             >
-              Hier braucht man einen Fachmeister!
+              Arbeiten wir zusammen!
             </div>
             {country && <div className="flex justify-center gap-3 pb-3 sm:hidden" aria-label="Länderauswahl">
               <Link href={marketHref("at")} aria-current={country === "at" ? "page" : undefined} className="flex min-h-11 items-center gap-2 rounded border border-white/20 px-4 text-white">

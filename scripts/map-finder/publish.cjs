@@ -1,0 +1,82 @@
+/* Narrow byte-guarded Loopia release: never upload an owner store or rebuild the site's main bundle. */
+const fs=require("node:fs/promises"),path=require("node:path"),crypto=require("node:crypto");
+const ftp=require("../node_modules/basic-ftp");
+const sha=bytes=>crypto.createHash("sha256").update(bytes).digest("hex");
+const sites={szakmester:"szakmester.hu",fachmeister:"fachmeister.eu",mojmajstor:"mojmajstor.eu",werkbijons:"werkbijons.eu",masterbun:"masterbun.ro",dobrymistrz:"dobrymistrz.pl"};
+async function run() {
+ const requested=process.argv.slice(2);
+ if(requested.some(site=>!Object.hasOwn(sites,site)))throw Error("Invalid publication site");
+ const root=path.resolve(__dirname,"../.."),backup=await fs.mkdtemp("/tmp/map-finder-release-");
+ await fs.chmod(backup,0o700);
+ if(!process.env.FTP_HOST||!process.env.FTP_USER||!process.env.FTP_PASSWORD)throw Error("FTP configuration incomplete");
+ const client=new ftp.Client(45000);let serial=0;
+ const receipt=[];
+ async function read(remote) {const p=path.join(backup,"read-"+serial++);await client.downloadTo(p,remote);return fs.readFile(p);}
+ async function upload(bytes,remote) {
+   const local=path.join(backup,"upload-"+serial++);await fs.writeFile(local,bytes,{mode:0o600});
+   const stage=remote+".stage-"+crypto.randomUUID();await client.uploadFrom(local,stage);
+   if(sha(await read(stage))!==sha(bytes))throw Error("Staged public asset readback failed");
+   await client.rename(stage,remote);
+   if(sha(await read(remote))!==sha(bytes))throw Error("Public asset readback failed");
+ }
+ try {
+  await client.access({host:process.env.FTP_HOST,user:process.env.FTP_USER,password:process.env.FTP_PASSWORD,secure:true,secureOptions:{rejectUnauthorized:true}});
+  for(const [site,domain] of Object.entries(sites).filter(([site])=>!requested.length||requested.includes(site))) {
+   const remote="/"+domain+"/public_html",base=path.join(root,"artifacts",site,"public");
+   const original=await read(remote+"/index.html"),html=original.toString("utf8");
+   if(!html.includes("</body>"))throw Error(site+": unrecognized entry");
+   const publicOrigin=site==="dobrymistrz"?"https://"+domain:"https://www."+domain;
+   const current=await fetch(publicOrigin+"/",{cache:"no-store"});
+   if(!current.ok || current.headers.get("content-security-policy"))throw Error(site+": public entry/CSP requires review");
+   const script=await fs.readFile(path.join(base,"js/map-finder.js"));
+   const version=sha(script).slice(0,16);
+   const old=html.match(/<script\b[^>]*data-unified-map-search="[^"]+"[^>]*>[\s\S]*?<\/script>\n?/g)||[];
+   if(old.length>1)throw Error(site+": duplicate existing map controllers");
+   let clean=html;
+   for(const tag of old)clean=clean.replace(tag,"");
+   // Keep the original primary bundle, menus, canonical routes and older additive bridges byte-for-byte.
+   const inline=script.toString("utf8").replace(/<\/script/gi,"<\\/script");
+   const next=Buffer.from(clean.replace("</body>",`<script data-unified-map-search="${version}" data-site="${site}" data-base="/">${inline}</script>\n</body>`));
+   const snapshot={};
+   for(const folder of ["data","php","js"]) {
+    try {snapshot[folder]=new Set((await client.list(remote+"/"+folder)).map(file=>file.name));}
+    catch(error){if(error.code!==550)throw error;snapshot[folder]=new Set();}
+   }
+   const assets=["data/map-finder-config.json","php/map-master-search.php","js/map-finder.js"];
+   const prior=new Map();
+   for(const asset of assets) {
+    const [folder,file]=asset.split("/");
+    prior.set(asset,snapshot[folder].has(file)?sha(await read(remote+"/"+asset)):null);
+   }
+   for(const asset of assets) {
+    const [folder,file]=asset.split("/");
+    await client.ensureDir(remote+"/"+folder);
+    if(prior.get(asset)!==null && sha(await read(remote+"/"+asset))!==prior.get(asset))throw Error(site+": public helper changed concurrently");
+    if(prior.get(asset)===null && (await client.list(remote+"/"+folder)).some(entry=>entry.name===file))throw Error(site+": new helper collision");
+    await upload(await fs.readFile(path.join(base,asset)),remote+"/"+asset);
+   }
+   const config=JSON.parse(await fs.readFile(path.join(base,"data/map-finder-config.json"),"utf8"));
+   for(const country of config.codes) {
+    const response=await fetch(publicOrigin+"/php/map-master-search.php?country="+country,{cache:"no-store",headers:{Origin:"https://preview.replit.dev"}});
+    const data=await response.json();
+    if(!response.ok||String(data.country).toLowerCase()!==country||data.type!=="masters"||!Array.isArray(data.items)||data.submissionsPaused!==true)
+      throw Error(site+": country approval feed not ready");
+    if(response.headers.get("access-control-allow-origin")!=="*")throw Error(site+": public preview origin denied");
+   }
+   await fs.writeFile(path.join(backup,site+"-index-before.html"),original,{mode:0o600});
+   if(sha(await read(remote+"/index.html"))!==sha(original))throw Error(site+": entry changed concurrently");
+   if(sha(next)!==sha(original))await upload(next,remote+"/index.html");
+   let confirmed=false;
+   for(let attempt=0;attempt<3&&!confirmed;attempt++) {
+    if(attempt)await new Promise(resolve=>setTimeout(resolve,1500));
+    const readback=await fetch(publicOrigin+"/?map-search="+version+"&verify="+Date.now(),{cache:"no-store"});
+    confirmed=(await readback.text()).includes(`data-unified-map-search="${version}"`);
+   }
+   if(!confirmed)throw Error(site+": HTTPS entry marker missing");
+   receipt.push({site,version,entryBefore:sha(original),entryAfter:sha(next),countries:config.codes,verified:true});
+   console.log(site+": guarded additive map search published; "+config.codes.join(", "));
+  }
+ } finally {client.close();await fs.writeFile(path.join(backup,"receipt.json"),JSON.stringify(receipt,null,2),{mode:0o600});}
+ console.log("Public release receipt: "+path.join(backup,"receipt.json"));
+}
+run().catch(error=>{console.error(error.message);process.exitCode=1;});

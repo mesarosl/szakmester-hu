@@ -12,6 +12,7 @@ export function Home() {
         <a className="brand" href="#top" aria-label="dobrymistrz.pl — początek strony">
           <BrandMark className="brand-mark" />
         </a>
+        <span data-site-slogan="true" style={{ fontSize: "clamp(.85rem,1.5vw,1.1rem)", fontWeight: 600, textAlign: "center", minWidth: 0, color: "#f97316" }}>Pracujmy razem!</span>
         <div className="top-note">
           <span className="status-dot" aria-hidden="true" />
           Wkrótce

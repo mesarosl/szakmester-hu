@@ -1,0 +1,22 @@
+/* Shared HU-based shell. Native forms, permission gates and all navigation links remain intact. */
+.sidebar{width:230px!important;max-width:100%;box-sizing:border-box}
+.main{margin-left:230px!important;min-width:0;box-sizing:border-box}
+.network-admin-menu>summary{display:none}
+.network-admin-menu nav{display:flex;flex-direction:column}
+.network-admin-menu nav a{overflow-wrap:anywhere}
+.sidebar .brand{overflow-wrap:anywhere}
+.main .table-responsive{max-width:100%;overflow-x:auto}
+.main input,.main select,.main textarea{max-width:100%}
+@media(max-width:860px){
+  .sidebar{position:relative!important;width:100%!important;height:auto!important;max-height:none!important;overflow:visible!important;z-index:100}
+  .sidebar .brand{padding:.75rem 1rem!important}
+  .network-admin-menu>summary{display:block;cursor:pointer;padding:.85rem 1rem;color:#fff;font-weight:700;border-top:1px solid rgba(255,255,255,.15)}
+  .network-admin-menu>summary:after{content:" ▾"}
+  .network-admin-menu[open]>summary:after{content:" ▴"}
+  .network-admin-menu nav{max-height:55vh;overflow-y:auto;overscroll-behavior:contain}
+  .sidebar-footer{padding:.65rem 1rem!important}
+  .main{margin-left:0!important;width:100%;padding:1rem!important}
+  .main .row{--bs-gutter-x:1rem}
+  .main .d-flex{flex-wrap:wrap}
+  .main .card{min-width:0}
+}

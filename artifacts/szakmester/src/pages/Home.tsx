@@ -84,6 +84,7 @@ export function Home() {
         <span className="text-xs font-black uppercase tracking-[0.25em] text-[#fbbf24]">
           ✦ &nbsp;Szakmester Kereső&nbsp; ✦
         </span>
+        <p data-finder-slogan="true" className="mt-2 text-xl font-medium normal-case tracking-normal" style={{ fontFamily: "'Dancing Script', cursive" }}>Ide egy szakmester kell!</p>
       </div>
 
       {/* ─── 2. HUNGARY MAP + CATEGORIES ──────────────────────── */}

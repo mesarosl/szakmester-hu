@@ -1,0 +1,142 @@
+.nmf-map-credit { display: block; max-width: 1120px; margin: 8px auto 20px; padding: 0 16px; font-size: 11px; color: #64748b; }
+.nmf-map-credit a { text-decoration: underline; }
+.network-map-finder {
+  --nmf-navy: #0f1f4a;
+  --nmf-blue: #1e3a8a;
+  --nmf-orange: #f97316;
+  --nmf-ink: #18233b;
+  --nmf-muted: #596579;
+  --nmf-line: #d6dfeb;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  color: var(--nmf-ink);
+  font-family: inherit;
+}
+.network-map-finder *,
+.network-map-finder *::before,
+.network-map-finder *::after { box-sizing: border-box; }
+.network-map-finder .nmf-title {
+  margin: 0 0 1rem;
+  color: var(--nmf-navy);
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  font-weight: 850;
+  line-height: 1.18;
+}
+.network-map-finder .nmf-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .8rem;
+  align-items: end;
+  width: 100%;
+}
+.network-map-finder .nmf-field { display: grid; gap: .38rem; min-width: 0; }
+.network-map-finder .nmf-label {
+  color: var(--nmf-navy);
+  font-size: .84rem;
+  font-weight: 750;
+}
+.network-map-finder .nmf-select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: .65rem 2.3rem .65rem .8rem;
+  border: 1px solid var(--nmf-line);
+  border-radius: .65rem;
+  background-color: #fff;
+  color: var(--nmf-ink);
+  font: inherit;
+  font-size: .95rem;
+}
+.network-map-finder .nmf-select:focus-visible,
+.network-map-finder .nmf-submit:focus-visible,
+.network-map-finder .nmf-retry:focus-visible,
+.network-map-finder .nmf-profile-link:focus-visible {
+  outline: 3px solid rgba(249, 115, 22, .42);
+  outline-offset: 2px;
+}
+.network-map-finder .nmf-submit,
+.network-map-finder .nmf-retry {
+  min-height: 46px;
+  border: 0;
+  border-radius: .65rem;
+  padding: .7rem 1.15rem;
+  background: var(--nmf-orange);
+  color: #fff;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color .15s ease, transform .15s ease;
+}
+.network-map-finder .nmf-submit:hover:not(:disabled),
+.network-map-finder .nmf-retry:hover { background: #e9670c; transform: translateY(-1px); }
+.network-map-finder .nmf-submit:disabled {
+  background: #b8c3d3;
+  color: #fff;
+  cursor: not-allowed;
+}
+.network-map-finder .nmf-map-area {
+  margin-top: 1rem;
+  overflow: hidden;
+  border: 1px solid #dbe7f5;
+  border-radius: .9rem;
+  padding: .6rem;
+  background: linear-gradient(135deg, #dbeafe, #f4f8ff 65%, #bfdbfe);
+}
+.network-map-finder .nmf-map { display: block; width: 100%; max-height: 320px; }
+.network-map-finder .nmf-map-region {
+  fill: #1e3a8a;
+  stroke: #fff;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  cursor: pointer;
+  transition: fill .15s ease;
+}
+.network-map-finder .nmf-map-region:hover,
+.network-map-finder .nmf-map-region:focus { fill: #fde68a; outline: none; }
+.network-map-finder .nmf-map-region.is-selected { fill: #f59e0b; }
+.network-map-finder .nmf-map-region:focus-visible { stroke: var(--nmf-navy); stroke-width: 3; }
+.network-map-finder .nmf-status {
+  min-height: 1.4rem;
+  margin-top: 1rem;
+  color: var(--nmf-blue);
+  font-size: .92rem;
+  font-weight: 700;
+}
+.network-map-finder .nmf-results {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .75rem;
+  min-width: 0;
+}
+.network-map-finder .nmf-card {
+  min-width: 0;
+  border: 1px solid #e0e6ef;
+  border-left: 4px solid var(--nmf-orange);
+  border-radius: .7rem;
+  padding: .9rem 1rem;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(15, 31, 74, .06);
+}
+.network-map-finder .nmf-card-title {
+  margin: 0;
+  color: var(--nmf-navy);
+  font-size: 1.05rem;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+.network-map-finder .nmf-profile-link { color: inherit; text-decoration: none; }
+.network-map-finder .nmf-profile-link:hover { text-decoration: underline; text-decoration-color: var(--nmf-orange); }
+.network-map-finder .nmf-card-meta,
+.network-map-finder .nmf-card-summary {
+  margin: .45rem 0 0;
+  color: var(--nmf-muted);
+  font-size: .9rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 700px) {
+  .network-map-finder .nmf-form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: .7rem; }
+  .network-map-finder .nmf-submit { min-width: 138px; }
+}

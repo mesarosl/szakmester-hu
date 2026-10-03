@@ -3,6 +3,30 @@ name: Testvérplatformok — fachmeister.eu, mojmajstor.eu, werkbijons.eu
 description: Terv a szakmester.hu testvérplatformjaihoz; domainstruktúra, nyelvek, tartalomkezelés, valamint a holland oldal későbbi indításának sorrendje.
 ---
 
+## Közös módosítások munkarendje
+
+Ezek után sorrendben haladunk, és minden országos oldalon egyidejűleg készítjük el a változtatásokat a nyilvános lapon és az adminfelületen is.
+
+**Why:** a tulajdonos ezt kérte munkarendként.
+
+**How to apply:** egy megbeszélt módosítás nyilvános és adminos részét együtt készítsd el a teljes országos hálózaton, mielőtt a következő módosításra térsz át.
+
+## Egységes országos adminfelületek
+
+Minden ország adminfelülete azonos legyen, csak a nyelve különbözzön. A közös alap a szakmester.hu jelenlegi adminfelülete.
+
+**Why:** a tulajdonos ezt kérte az adminok fejlesztésének következő céljaként, és a szakmester.hu jelenlegi adminját választotta alapul.
+
+**How to apply:** az adminok felépítését és funkcióit közösen egységesítsd, helyi nyelvű feliratokkal. Az országok adatainak és jogosultságainak meglévő elkülönítése ettől nem változik; működő menüpontot vagy funkciót ne törölj.
+
+## Jóváhagyott hirdetéssáv hatóköre
+
+A tulajdonos a magyar oldalon elfogadott háromdiás hirdetéssávot minden országos oldalba és adminpanelbe kérte bevezetni. Ez feloldja a korábbi, kizárólag szakmester.hu-s próbakorlátot, de nem terjed ki a különálló fagyi/palacsinta termékekre, és nem szünteti meg az indulás előtti piactéri korlátozásokat.
+
+**Why:** a tulajdonos jóváhagyta a megjelenést, és kifejezetten minden országos platformra kérte az átvezetést; teljes piactéri indulást nem kért.
+
+**How to apply:** a hirdetéssáv és szerkesztése országonkénti adatokkal terjeszthető, de regisztrációt vagy valódi piactéri funkciót nem szabad emiatt elindítani.
+
 ## Domainstruktúra — VÉGLEGES (v2)
 
 | Domain | Ország | Platform neve |

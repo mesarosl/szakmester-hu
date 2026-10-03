@@ -1,4 +1,9 @@
 <?php
+// Start the new editor's CSRF session before any existing HTML output.
+if (($_GET['tab'] ?? '') === 'banners' && session_status() !== PHP_SESSION_ACTIVE) {
+    session_set_cookie_params(['path'=>'/admin/','secure'=>!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS']!=='off','httponly'=>true,'samesite'=>'Lax']);
+    if (!session_start()) { http_response_code(503); exit('Admin security session is unavailable.'); }
+}
 // ══════════════════════════════════════════════════════════════════════════════
 //  SZAKMESTER.HU — Teljes Admin Panel v4.0
 //  Moderátorok • Hirdetés jóváhagyás • Tippek & Trükkök • Bannerek • Beállítások
@@ -3025,6 +3030,8 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
   .approve-modal.show{display:flex}
   .approve-box{background:#fff;border-radius:1rem;padding:1.8rem;max-width:440px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3)}
 </style>
+<link rel="stylesheet" href="/css/admin-network.css?v=1">
+<script defer data-country="<?= defined('COUNTRY') ? htmlspecialchars((string)COUNTRY, ENT_QUOTES, 'UTF-8') : 'hu' ?>" src="/js/admin-network.js?v=2"></script>
 </head>
 <body>
 
@@ -4090,6 +4097,7 @@ elseif ($tab === 'articles'):
 // BANNEREK
 // ══════════════════════════════════════════════════════════════════════════════
 elseif ($tab === 'banners'):
+  require __DIR__ . '/ad-slider-admin.php';
   $editB = ($action==='edit'||$action==='add') ? ($id ? current(array_filter($banners, fn($b) => $b['id']===$id)) ?: null : null) : null;
   $bannerValues = $bannerFormValues ?? [];
   $newHouseAd = $action === 'add' && ($_GET['kind'] ?? '') === 'house';
@@ -6425,6 +6433,8 @@ function showLogin(?string $err): void { ?>
   .role-pill{display:block;padding:.5rem;border:2px solid #e2e8f0;border-radius:.6rem;font-weight:700;font-size:.85rem;transition:.15s}
   .role-pills input:checked + .role-pill{border-color:#f97316;background:#fff7ed;color:#f97316}
 </style>
+<link rel="stylesheet" href="/css/admin-network.css?v=1">
+<script defer data-country="<?= defined('COUNTRY') ? htmlspecialchars((string)COUNTRY, ENT_QUOTES, 'UTF-8') : 'hu' ?>" src="/js/admin-network.js?v=2"></script>
 </head>
 <body>
 <div class="card p-5">

@@ -395,6 +395,7 @@ export function Szakmesterek() {
             <h1 className="text-4xl md:text-5xl font-black text-white mb-2">
               Találja meg a tökéletes szakembert!
             </h1>
+            <p data-finder-slogan="true" className="mb-2 text-xl text-[#fbbf24]" style={{ fontFamily: "'Dancing Script', cursive" }}>Ide egy szakmester kell!</p>
             <p className="text-blue-200 text-base max-w-xl mx-auto">
               Keressen szakembert szakma és helyszín szerint — villanyszerelőtől az ácsmesterig.
             </p>

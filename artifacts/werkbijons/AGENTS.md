@@ -1,5 +1,17 @@
 # werkbijons.eu — kötelező javításátvezetés
 
+## Jóváhagyott háromdiás hirdetéssáv
+
+Közös admin-alap: a szakmester.hu adminja, holland feliratokkal. A közös keret és nyelvi fájlok elő vannak készítve, de az éles holland teljes adminbelépő és funkciókezelők még nincsenek kiépítve. A moderátorok saját országuk adminjában lépjenek be; a piactéri szünet marad.
+
+Általános szlogen: **Laten we samenwerken!**, a magyar „Dolgozzunk együtt!” helyi megfelelője, asztali és mobilos fejlécben is.
+
+Időzítés: a képes diák 9 másodpercesek; a videóhirdetés hossza az adminban másodpercben megadható, üresen legfeljebb 15 másodperc. A korábbi általános 9 másodperces leírás csak a képes diákra érvényes.
+
+A központi Bannerek fül mobilnézetében a teljes menü a szerkesztő fölé kerül, látható rácsban; a többi adminfül változatlan marad.
+
+A közös, 3 diás, 9 másodperces sáv minden meglévő holland belépőre és kategóriaoldalra kerüljön át, 278/294 px kreatívval, „Advertentie” felirattal és szerkeszthető kék képaláírással. Az NL csatorna a magyar főadmin Bannerek fülén választható; kizárólag főadmin kezelheti, a magyar csatorna adataitól elkülönül. Közös forrás: `scripts/ad-slider/`. A hirdetéssáv nem teljes piactéri indulás; minden meglévő információs oldal és navigáció marad.
+
 Kategórialeírások: a holland információs célú kategóriakatalógus kiadása már engedélyezett és élesben elérhető. Ez kizárólag a friss magyar élő leírásmezőkből felépített, 3 csoportos, 139 főkategóriás és 121 alkategóriás NL-katalógusra vonatkozik; azonosítóit stringként tárolja. A nyilvános kategóriaoldalak tájékoztató jellegűek, `noindex` állapotúak, `hreflang` nélküliek; regisztráció, profil- és megbízáslistázás továbbra is szünetel.
 
 ## Éles holland kategóriakiadás

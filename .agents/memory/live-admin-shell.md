@@ -1,0 +1,22 @@
+---
+name: Élő adminhéj ellenőrzése
+description: Miért kell a közös szerkesztők valódi adminhéját és cookie/munkamenet-életciklusát külön ellenőrizni
+---
+
+A közös szerkesztő funkcionális tesztje használhat izolált PHP-harness-t, de a mobilnézetet a tényleges, bejelentkezés mögötti országos adminhéjban is ellenőrizni kell. A szülő fix oldalsó navigációjától függetlenül a kreatív a rendelkezésre álló konténerszélességhez igazodjon, ne csak a viewporthoz.
+
+**Why:** az izolált szerkesztő működött, miközben az éles admin szülőelrendezése mobilon majdnem teljesen összenyomta. A videószövegnek emellett a Grid alapértelmezett minimális tartalomszélessége is okozhat levágást.
+
+**How to apply:** a valódi bejelentkezett oldalon, tartalommentés nélkül mérj szerkesztő- és szövegszélességet, ellenőrizd a vízszintes túlcsordulást. Mobilos javításnál a meglévő navigáció összes eleme maradjon hozzáférhető; csak az érintett fül héját változtasd.
+
+A szerkesztő CSRF-munkamenete bármilyen HTML-kimenet előtt induljon. Egy későn beillesztett PHP-modul vagy egy munkamenetet indító függvény puszta létezése nem bizonyítja, hogy a szükséges cookie időben kiadható.
+
+**Why:** egy izolált harness korai munkamenet-indítása elfedheti, hogy az éles admin később tölti be a modult. A Loopia-n a feltöltött PHP változása és a kiszolgált változat rövid ideig eltérhet.
+
+**How to apply:** a valódi bejelentkezett GET-válaszon ellenőrizd az új szerkesztőt, a munkamenetcookie megmaradását, az újratöltéskor stabil CSRF-t és a PHP-figyelmeztetések hiányát. Ehhez nincs szükség éles hirdetés létrehozására.
+
+Az egységes országos adminfelület nem jelentheti az országos PHP-kezelők vak lecserélését a magyar változatra. A közös menükeret és fordítás önmagában nem bizonyít funkcióegyezést.
+
+**Why:** Az élő országos adminok eltérnek a helyi forrásoktól és egymástól; egyes országos kezelők külön, erősebb jogosultsági, kategória- és jóváhagyási őrökkel dolgoznak.
+
+**How to apply:** Az aktuális élő kezelőkre célzottan építsd rá a közös UI-t. A hiányzó műveleteket országonkénti tárolással és tényleges nyilvános felhasználással kösd be; ne kínálj működés nélküli menüpontot, és ne nevezd teljes egységesítésnek a keret elkészültét.

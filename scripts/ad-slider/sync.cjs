@@ -1,0 +1,23 @@
+/* One canonical engine and editor; generated copies are identical across all sister portals. */
+const fs = require("node:fs");
+const path = require("node:path");
+const root = path.resolve(__dirname, "../..");
+for (const site of ["szakmester","fachmeister","mojmajstor","werkbijons","masterbun","dobrymistrz","mastrolavoro"]) {
+  const publicDir = path.join(root,"artifacts",site,"public");
+  const sources = [
+    ["artifacts/szakmester/public/js/ad-slider-trial.js","js/ad-slider-trial.js"],
+    ["artifacts/szakmester/public/css/ad-slider-trial.css","css/ad-slider-trial.css"],
+    ["scripts/ad-slider/network-ad-slider.js","js/network-ad-slider.js"],
+    ["scripts/ad-slider/ad-slider.php","php/ad-slider.php"],
+    ["scripts/ad-slider/ad-slider-admin.php","admin/ad-slider-admin.php"],
+    ["scripts/ad-slider/ad-slider-editor.js","js/ad-slider-editor.js"],
+    ["scripts/ad-slider/ad-slider-editor.css","css/ad-slider-editor.css"],
+  ];
+  for (const [source,target] of sources) {
+    const from = path.join(root,source), to = path.join(publicDir,target);
+    if (from === to) continue;
+    fs.mkdirSync(path.dirname(to), {recursive:true});
+    fs.copyFileSync(from,to);
+  }
+}
+console.log("Shared ad-slider source assets synchronized; no protected data was copied.");

@@ -95,6 +95,7 @@
   }
 
   function recordForPosition(route, position) {
+    if (position === 1 && window.NetworkAdRecord) return window.NetworkAdRecord.active ? window.NetworkAdRecord : null;
     if (!Array.isArray(banners)) return null;
     const studio = matchingRecord(banners, "studio", position, route);
     if (studio) return studio;
@@ -443,12 +444,12 @@
         record.id, record.name, record.title, record.body, record.imageUrl, record.altText,
         record.studioExtra, record.studioCta, record.studioYoutubeId, record.studioDesign, record.studioExtraAlign,
         record.studioAlign, record.studioWidth, record.studioHeight, record.placement,
-        record.linkUrl, record.contactEmail, record.metaTitle, record.metaDescription, record.metaKeywords
+        record.linkUrl, record.contactEmail, record.metaTitle, record.metaDescription, record.metaKeywords, record._key
       ]);
       let slot = existing;
       if (!slot || slot.dataset.bannerRecordKey !== key) {
         if (slot) slot.remove();
-        slot = home && position === 1 && window.SzakmesterAdTrial
+        slot = position === 1 && window.SzakmesterAdTrial
           ? window.SzakmesterAdTrial.build(record, position)
           : buildBanner(record, position);
         slot.dataset.bannerRecordKey = key;
@@ -489,6 +490,7 @@
     window.addEventListener("popstate", onNavigation);
     window.addEventListener("focus", () => { void fetchBanners(); });
     window.addEventListener("pageshow", onNavigation);
+    window.addEventListener("network-ad-update", schedule);
     window.setInterval(() => { void fetchBanners(); }, 30000);
     void fetchBanners();
     schedule();

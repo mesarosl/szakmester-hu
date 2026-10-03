@@ -531,7 +531,7 @@ export function CountryPage({ params }: { params?: { country?:string; section?:s
     <header className="country-header">
       <div className="country-topbar">
         <CountryMark title={text.country} href={base}/>
-        <p className="country-slogan">{text.slogan}</p>
+        <p className="country-slogan">{{si:"Delajmo skupaj!",hr:"Radimo zajedno!",ba:"Radimo zajedno!",me:"Radimo zajedno!","rs-lat":"Radimo zajedno!","rs-cyr":"Радимо заједно!",mk:"Да работиме заедно!"}[locale]}</p>
         <div className="country-actions">
           <label className="country-switch" aria-label={text.switch}><Globe2 size={15}/><img className="country-switch-flag" src={`${import.meta.env.BASE_URL}flags/${code}.svg`} alt="" aria-hidden="true"/><select value={code} onChange={event=>{const targetCode=event.target.value as CountryCode;setLocation(withLocaleScript(`/${countrySlugs[targetCode]}`,getLocale(targetCode,targetCode==="rs"?storedLatin:true)));}} aria-label={text.switch}>{countrySwitch.map(([slug,name])=><option key={slug} value={countryCodeBySlug[slug]}>{name}</option>)}</select><ChevronDown size={13}/></label>
           {code==="rs" && <button className="script-switch" onClick={toggleSerbianScript} aria-label={pageUiLabels[locale].scriptSwitch}>{latin?"Ćirilica":"Латиница"}</button>}

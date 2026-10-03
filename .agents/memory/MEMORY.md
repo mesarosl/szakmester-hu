@@ -8,7 +8,7 @@
 - [Szakmester admin-managed data](szakmester-approved-data.md) — a védett élő adat a forrás; statikus export vagy FTP-feltöltés ne írja felül.
 - [Szakmester hirdetések vizuális auditja](szakmester-visible-listing-audit.md) — üres adatlisták mellett is lehetnek látható, beégetett álprofilok és „regisztrált” stockfotók.
 - [PRIMARY PROJECT: szakmester.hu](primary-project.md) — ez a projekt elsődleges célja a szakmester.hu; minden session elején fókuszálj a canvas szakmester.hu frame-jére (artifact:v3:artifacts/szakmester); a többi projekt (fagyi, palacsinta) másodlagos.
-- [Testvérplatformok terv](sister-platforms-plan.md) — a holland teljes lokalizáció engedélye nem általános taxonómiaváltás; a hirdetés-/regisztrációs szünet és a hreflang-korlát megmarad.
+- [Testvérplatformok terv](sister-platforms-plan.md) — sorrendben, minden ország nyilvános oldala és adminja együtt módosul; az indulás előtti és lokalizációs korlátok maradnak.
 - [Központi országadmin és üzenetküldés](central-country-admin.md) — tulajdonosi országválasztás és országokon átívelő üzenetek; a szerveroldali országjogosultság maradjon elkülönített.
 - [Loopia routing és statikus cache](loopia-htaccess-limits.md) — alap RewriteRule; az apex→www útvonalvesztés szolgáltatói javítást igényel; régi belépőket és asseteket külön ellenőrizz.
 - [QR-kódos profilpublikáció](qr-code-profile-publishing.md) — QR-kód csak admin által jóváhagyott, aktív országos profil után jelenhet meg és nyithatja meg a nyilvános adatlapot
@@ -33,3 +33,5 @@
 - [Footer tartalmának megőrzése](footer-content-preservation.md) — a működő link és cím mellett az oldalszakaszokat is ellenőrizd; a szünet ne helyettesítse a tájékoztatót.
 - [Új országok indulás előtt](masterbun-prelaunch.md) — román/lengyel/olasz tájékoztató a Loopián; a teljes platform még nem publikálható, a meglévő kategóriák maradjanak.
 - [Megvett olasz domain](italian-domain.md) — a tulajdonos az olasz testvéroldalhoz a mastrolavoro.it domaint vette meg.
+- [Élő adminhéj ellenőrzése](live-admin-shell.md) — az izolált szerkesztőteszt nem bizonyítja a valódi mobilos szülőelrendezést vagy a PHP-munkamenet működését.
+- [Országos térképes keresési egyezés](national-map-parity.md) — megye/régió → kategória → saját jóváhagyott mesterek; a térkép és a meglévő régiólista is vezérelje a keresőt.

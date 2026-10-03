@@ -66,7 +66,7 @@ export function Navbar() {
               className="text-2xl xl:text-3xl text-[#fbbf24] select-none"
               style={{ fontFamily: "'Dancing Script', cursive" }}
             >
-              Ide egy szakmester kell!
+              Dolgozzunk együtt!
             </span>
           </div>
 
@@ -216,7 +216,7 @@ export function Navbar() {
               className="text-xl text-[#fbbf24] text-center mb-4 pb-4 border-b border-white/10"
               style={{ fontFamily: "'Dancing Script', cursive" }}
             >
-              Ide egy szakmester kell!
+              Dolgozzunk együtt!
             </div>
             <div className="flex justify-center gap-3 mb-4 text-white/70">
               {siteConfig.facebook && <a href={siteConfig.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="min-h-11 min-w-11 flex items-center justify-center hover:text-white"><SiFacebook className="w-5 h-5" /></a>}

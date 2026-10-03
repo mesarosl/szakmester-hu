@@ -1,0 +1,75 @@
+<?php
+declare(strict_types=1);
+/* Read-only public master projection. No authentication, approval or owner data is modified. */
+header('Content-Type: application/json; charset=utf-8');
+header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+header('X-Content-Type-Options: nosniff');
+// This endpoint exposes only approved public projections, never cookies or admin data.
+header('Access-Control-Allow-Origin: *');
+header('Access-Control-Allow-Methods: GET, OPTIONS');
+header('Access-Control-Allow-Headers: Accept');
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'OPTIONS') {
+    http_response_code(204);
+    exit;
+}
+$allowed = ['it'];
+$country = $_GET['country'] ?? '';
+if (!is_string($country) || !in_array($country, $allowed, true) || ($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'GET') {
+    http_response_code(400);
+    echo json_encode(['error'=>'Invalid country or method']);
+    exit;
+}
+if (count($allowed) > 1) {
+    // Reuse the existing country's stronger consent, moderation and privacy guards.
+    if (!is_file(__DIR__.'/country-public-listings.php')) {
+        http_response_code(503);
+        echo json_encode(['error'=>'Country publication service unavailable']);
+        exit;
+    }
+    require_once __DIR__.'/country-public-listings.php';
+    $_GET['type'] = 'masters';
+    cpl_run_country_public_listings(strtoupper($country));
+    exit;
+}
+$file = __DIR__.'/../admin-data/approved-masters.json';
+$rows = [];
+if (is_file($file)) {
+    $raw = file_get_contents($file);
+    $decoded = is_string($raw) ? json_decode($raw, true) : null;
+    if (!is_array($decoded) || !array_is_list($decoded)) {
+        http_response_code(503);
+        echo json_encode(['error'=>'Invalid approved master store']);
+        exit;
+    }
+    $rows = $decoded;
+}
+function nmf_text($value, int $limit=160): string {
+    return is_string($value) ? mb_substr(trim(strip_tags($value)), 0, $limit, 'UTF-8') : '';
+}
+function nmf_false($value): bool {
+    return $value === false || $value === 0 || (is_string($value) && in_array(strtolower(trim($value)), ['false','0','no','inactive'], true));
+}
+function nmf_true($value): bool {
+    return $value === true || $value === 1 || (is_string($value) && in_array(strtolower(trim($value)), ['true','1','yes'], true));
+}
+$items = [];
+foreach ($rows as $row) {
+    if (!is_array($row)) continue;
+    $status = strtolower(nmf_text($row['status'] ?? $row['moderationStatus'] ?? 'approved'));
+    if (!in_array($status, ['approved', 'active'], true) || nmf_true($row['rejected'] ?? false) ||
+        nmf_false($row['approved'] ?? true) || nmf_false($row['isActive'] ?? true) ||
+        nmf_false($row['active'] ?? true)) continue;
+    $origin = strtolower(nmf_text($row['countryCode'] ?? $row['country'] ?? $country));
+    if ($origin !== $country) continue;
+    $title = nmf_text($row['title'] ?? $row['name'] ?? $row['fullName'] ?? '');
+    $id = $row['id'] ?? null;
+    if ($title === '' || (!is_int($id) && !is_string($id))) continue;
+    $safe = ['id'=>(string)$id, 'title'=>$title, 'country'=>$country, 'approved'=>true];
+    foreach (['category','categoryId','category_id','county','countyId','region','regionId','city','shortDescription'] as $key) {
+        $value = $row[$key] ?? null;
+        if (is_int($value)) $safe[$key] = (string)$value;
+        elseif (is_string($value)) $safe[$key] = nmf_text($value, $key === 'shortDescription' ? 500 : 160);
+    }
+    $items[] = $safe;
+}
+echo json_encode(['country'=>$country, 'type'=>'masters', 'items'=>$items, 'total'=>count($items), 'submissionsPaused'=>true], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);

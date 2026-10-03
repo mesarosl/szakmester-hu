@@ -7,6 +7,7 @@ export function Home() {
   return (
     <main className="site-shell">
       <header className="topbar">
+        <span data-site-slogan="true" style={{ fontSize: "clamp(.85rem,1.5vw,1.1rem)", fontWeight: 600, textAlign: "center", minWidth: 0, color: "#f97316" }}>Lavoriamo insieme!</span>
         <a className="brand" href="#top" aria-label="mastrolavoro.it, inizio pagina">
           <BrandMark className="brand-mark" />
         </a>

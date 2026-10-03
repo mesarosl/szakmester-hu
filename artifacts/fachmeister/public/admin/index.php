@@ -1958,6 +1958,8 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
   .approve-modal.show{display:flex}
   .approve-box{background:#fff;border-radius:1rem;padding:1.8rem;max-width:440px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3)}
 </style>
+<link rel="stylesheet" href="/css/admin-network.css?v=1">
+<script defer data-country="<?= defined('COUNTRY') ? htmlspecialchars((string)COUNTRY, ENT_QUOTES, 'UTF-8') : 'de' ?>" src="/js/admin-network.js?v=2"></script>
 </head>
 <body>
 
@@ -4516,6 +4518,8 @@ function showLogin(?string $err): void { ?>
   .role-pill{display:block;padding:.5rem;border:2px solid #e2e8f0;border-radius:.6rem;font-weight:700;font-size:.85rem;transition:.15s}
   .role-pills input:checked + .role-pill{border-color:#f97316;background:#fff7ed;color:#f97316}
 </style>
+<link rel="stylesheet" href="/css/admin-network.css?v=1">
+<script defer data-country="<?= defined('COUNTRY') ? htmlspecialchars((string)COUNTRY, ENT_QUOTES, 'UTF-8') : 'de' ?>" src="/js/admin-network.js?v=2"></script>
 </head>
 <body>
 <div class="card p-5">

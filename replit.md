@@ -7,10 +7,13 @@
 
 ## Jelenlegi fejlesztési fókusz
 
-- **Az 1-es hirdetési hely követelményei:** először a szakmester.hu-n készül el, majd a többi országos testvéroldalon is átvezetendő. A tulajdonos a feljegyzett követelmények alapján most a Szakmester.hu-n kért háromhirdetéses próbát, benne egy ablakmosásról szóló YouTube-videóval. A próba nem jelenti a külön főadminos szerkesztő vagy az összes országos változat elkészültét:
+- **Az 1-es hirdetési hely követelményei:** a tulajdonos jóváhagyta a szakmester.hu háromhirdetéses sávját, és kérte: „minden oldalba es admin panelbe vezesd ezt be”. Az engedély minden országos testvérplatformra és azok meglévő védett adminjaira vonatkozik, nem a különálló fagyi/palacsinta termékekre. A regisztrációs és teljes piactéri indulási szünet továbbra is érvényes:
   - Minden országos oldalon a tulajdonos által jelzett helyen jelenjen meg a hirdetési rész.
   - A hirdetés lapozható slider legyen, **pontosan 3 diával**.
-  - A képes és videós diák **9 másodpercenként automatikusan váltsanak**.
+  - A képes diák **9 másodpercenként automatikusan váltsanak**. A videós hirdetés megjelenési ideje diákként állítható az adminban; ha nincs megadva, **legfeljebb 15 másodperc**, utána a következő hirdetés következik. Ez minden országos testvéroldalon érvényes.
+  - **Általános szlogen: „Dolgozzunk együtt!”** A korábbi **„Ide egy szakmester kell!” kizárólag a Szakmester keresőben marad meg**, beleértve a főoldali keresőszakaszt. A testvéroldalak általános szlogenje ennek helyi nyelvű megfelelője; az indulás előtti tájékoztatók és szünetek maradnak.
+  - A jóváhagyott kreatív magassága **278 px asztali**, **294 px mobil** nézetben. A videó mellett a szöveg az admin előnézet keskenyebb oszlopában is legyen olvasható.
+  - Közös forrás és célzott Loopia-kiadás: `scripts/ad-slider/`. A klasszikus bannerek adatfájljait, országos jogosultságait és a meglévő admin funkcióit nem szabad tömegesen felülírni.
   - A vékony próbasávot a tulajdonos előbb **100 pixellel**, majd **további 50 pixellel magasabbra** kérte; a YouTube-videó **automatikusan induljon**, amikor a videós dia kerül sorra. A böngészők automatikus lejátszási korlátozása miatt kezdetben némított legyen, a hang a lejátszóban bekapcsolható.
   - A hirdetés fölött minden országos oldalon saját nyelvű hirdetésjelölés szerepeljen: magyarul **„Hirdetés”**, németül **„Werbung”**, szerbül **„Reklama”**. A felirat **narancssárga, nagyobb méretű, dőlt, kézzel ráírt hatású** legyen. A többi nyelvi változatban is az adott nyelv megfelelő hirdetésjelölését kell használni.
   - **Vékony, vízszintes hirdetési sáv** legyen, mint a korábbi hirdetés; **a fölötte lévő szekció teljes szélességét kövesse**. A nagy, négyzetes próba nem felelt meg a tulajdonosnak, nem ez a végleges irány. Képes és YouTube-videós hirdetés is ugyanebben a vékony sávban jelenjen meg.

@@ -1,5 +1,17 @@
 # mojmajstor.eu — kötelező javításátvezetés
 
+## Jóváhagyott háromdiás hirdetéssáv
+
+Közös admin-alap: a magyar admin sorrendje és mobilos kerete, országos nyelvű feliratokkal. A szerb URL-ben megadott latin/cirill írásmód elsőbbséget élvez a tárolt beállítással szemben. A moderátorok saját országuk adminjában dolgoznak; a szerveres országjogosultság és mentett adatok elkülönítése megmarad. A magyar admin további funkcióinak bekötése még szükséges.
+
+Új általános szlogen: **Radimo zajedno!**; szlovénül **Delajmo skupaj!**, szerb cirillül **Радимо заједно!**, macedónul **Да работиме заедно!**. Az URL-hez választott nyelv/írásmód érvényes a szlogenre is; a tájékoztatók maradnak.
+
+Időzítés: a képes diák 9 másodpercesek; a videóhirdetés hossza az adminban másodpercben megadható, üresen legfeljebb 15 másodperc. A korábbi általános 9 másodperces leírás csak a képes diákra érvényes.
+
+A Bannerek fül mobilnézetében a teljes meglévő menü a szerkesztő fölé kerül, látható rácsban; semmilyen menüpont nem tűnik el. A többi adminfül elrendezését ez nem módosítja.
+
+A közös, 3 diás, 9 másodperces sáv minden országos nyilvános oldalon jelenjen meg, 278/294 px kreatívval, helyi hirdetésfelirattal és kék, szerkeszthető képaláírással. SI/HR/BA/ME/RS/MK saját adminjuk Bannerek fülén szerkeszthető; szerb latin és cirill tartalom külön csatorna ugyanazon szerb jogosultság alatt. Közös forrás: `scripts/ad-slider/`. Országos adatot, korábbi menüt vagy bannert a kiadás nem írhat felül; a teljes piactéri szünet megmarad.
+
 ## Országos felületek vizuális paritása
 
 - A mojmajstor.eu minden országos kezdő- és aloldala a szakmester.hu tényleges élő kiadásának megfelelő szerkezetet és vizuális hierarchiát kövesse; önálló egyszerűsített sablon nem elfogadható. A főoldali referenciakép: `screenshots/szakmester-live-parity-reference.png`.
