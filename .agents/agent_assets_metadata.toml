@@ -1727,3 +1727,31 @@ mtime_ms = 1791025241272
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/50ec65ba-8cc9-4cc1-8b16-1958a29f1b49/e2d0ce3c-d745-4a6b-b70d-b2f225423e81"
 storage_version_token = "1791025442484111"
 content_type = "text/html"
+
+[[outputs]]
+id = "n72j5CZK1PqAF9InFbAJh"
+uri = "file://screenshots/tippek-cetlik/asztali.jpg"
+type = "image"
+title = "Tippek és trükkök — asztali látványterv"
+description = "Hat különböző színű, Post-it jellegű cetli egy sorban. Mintatartalom, nem az éles oldal."
+logical_id = "f0f64265-ab83-40ee-a856-d2a5563bf0b1"
+content_hash = "sha256:8b4febc9aceab96d076efaf0f784f42cd4438d014f98a419bdeec8f84a059f55"
+size = 93063
+mtime_ms = 1791053617611
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/f0f64265-ab83-40ee-a856-d2a5563bf0b1/5fcefc9b-00a4-44e4-b852-1e589fb71f06"
+storage_version_token = "1791053630630480"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "Bw1a_iYeaspK1W7fuaR6B"
+uri = "file://screenshots/tippek-cetlik/telefon.jpg"
+type = "image"
+title = "Tippek és trükkök — telefonos látványterv"
+description = "Ugyanaz a hat cetli, két oszlopban és három sorban. Mintatartalom."
+logical_id = "7bc9953d-4e98-436d-88cd-577d4bd8584a"
+content_hash = "sha256:fce9345c0f87e11b5d1894b656673209bcee0f3f519a70ce46204a17d5dcd7fb"
+size = 77785
+mtime_ms = 1791053617612
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/7bc9953d-4e98-436d-88cd-577d4bd8584a/8ec7f0e1-c730-4c72-9c3b-246102716b13"
+storage_version_token = "1791053631438948"
+content_type = "image/jpeg"
