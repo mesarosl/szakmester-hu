@@ -9,6 +9,8 @@ A telefonos elrendezést megfelelőnek találta, de nem kér szabályos, táblá
 
 A változatosan görbülő szélekkel és felpöndörödő részekkel készült papírhatású irányt kifejezetten jóváhagyta: „Igen, ez az irány.”
 
+Ennél a cetlis módosításnál először csak a szakmester.hu szerveres változatába kéri a beépítést. A többi oldalba csak akkor kerülhet át, ha ott megnézte és tetszik neki. Ez ennek a funkciónak a lépcsőzetes bevezetése, nem az általános országos egyezési szabály visszavonása.
+
 **Why:** A felhasználó ezt a vizuális irányt és darabszámot kérte; az első terv lapos, szabályos kártyahatását külön kifogásolta, a görbülő papíros irányt pedig jóváhagyta.
 
 **How to apply:** A tartalmat és meglévő cikklinkeket megőrizve alkalmazd. Az országos oldalak közös elrendezésében a helyi nyelvű tippek maradjanak. Látványtervhez használt mintaszöveg nem publikált admincikk.
