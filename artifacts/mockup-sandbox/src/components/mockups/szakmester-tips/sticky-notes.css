@@ -242,7 +242,11 @@
 /* Owner-requested replacement: restrained, monochrome squared-paper notes. */
 .sn-section {
   --sn-orange: #687681;
-  background: #f5f6f7;
+  background-color: #f5f6f7;
+  background-image:
+    linear-gradient(to right, #c3c9ce 1px, transparent 1px),
+    linear-gradient(to bottom, #c3c9ce 1px, transparent 1px);
+  background-size: 16px 16px;
 }
 .sn-section::before { content: none; }
 .sn-heading-copy h2 {
@@ -266,10 +270,7 @@
   border: 1px solid #d5dadd;
   border-radius: 0;
   background-color: #fcfcfb;
-  background-image:
-    linear-gradient(to right, #c3c9ce 1px, transparent 1px),
-    linear-gradient(to bottom, #c3c9ce 1px, transparent 1px);
-  background-size: 16px 16px;
+  background-image: none;
   box-shadow: 0 3px 7px rgba(25, 37, 46, .045);
   transform: none;
 }
