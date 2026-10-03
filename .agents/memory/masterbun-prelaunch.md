@@ -1,6 +1,6 @@
 ---
 name: Masterbun és Dobrymistrz indulás előtti korlát
-description: A román és lengyel domainekre kért ideiglenes tájékoztatók célja és a teljes platform publikálásának tiltása.
+description: A román, lengyel és olasz domainekre kért ideiglenes tájékoztatók célja és a teljes platform publikálásának tiltása.
 ---
 
 A masterbun.ro-ra egyelőre csak román nyelvű „hamarosan indulunk” bemutatkozó oldal kerülhet. Az elkészült teljes weboldalt még nem szabad publikálni. A bemutató a legjobb román mesterek bemutatását, a munkák feladását és elvégzését, a romániai és európai munkakeresést, a mesterek hirdetéseit és a hirdetők termékeit árusító webshopot ismertesse tervezett szolgáltatásként.
@@ -16,3 +16,35 @@ A tulajdonos a dobrymistrz.pl domaint is megvette, és „ugyan ezt” kéri len
 **Why:** A tulajdonos kifejezetten a Masterbun bemutatójának lengyel megfelelőjét kérte, nem teljes platformot vagy újratervezést.
 
 **How to apply:** Ugyanaz a bemutató és teljes, változatlan szakmakategória-hierarchia készüljön lengyelül. A teljes működő piactér publikálási tilalma és a fordítások egyeztetése a lengyel változatra is érvényes.
+
+## Három ideiglenes bemutató
+
+Amíg a teljes oldalak nem készülnek el, a masterbun.ro, dobrymistrz.pl és mastrolavoro.it domaineken csak a kért indulás előtti tájékoztatók jelenhetnek meg, saját országuk nyelvén. A tulajdonos a Loopia-tárhelyre kéri őket, és látni szeretné a DNS-átállás utáni megjelenést.
+
+**Why:** A felhasználó megismételte, hogy a három új oldalon addig csak a korábban kért információk szerepeljenek, ne a teljes platform.
+
+**How to apply:** A bemutatók csak tervezett szolgáltatásként ismertessék a mestereket, megbízásokat, országos és európai munkalehetőségeket, hirdetéseket és a hirdetők saját termékeit árusító webshopot. Ne vezess be működő regisztrációt, feladást vagy vásárlást. A teljes olasz szakmakatalógus nincs külön kérve.
+
+## A kész kategóriák névlistája
+
+A már elkészült kategóriák és valamennyi alkategória neve kerüljön a nyitóoldal aljára, teljes névlistaként.
+
+**Why:** A tulajdonos megismételte: „ahogy írtam tedd ki a nevüket az első oldal aljára minden kategóriát és alkategóriát is”. A célja SEO: a Google már indulás előtt beolvashassa a várható tartalmakat, és később könnyebben megtalálhatók legyenek az oldalak.
+
+**How to apply:** A teljes kész névlista alapállapotban látszódjon; ne csak keresésből, külön oldalon vagy lenyitás után legyen elérhető. A fordítások, sorrend és kategóriakapcsolatok maradjanak változatlanok.
+
+## Portálhálózat és szavazás
+
+A bemutatók említsék a többi országos weboldalunkat, azok országait és elérhetőségeit, valamint a szavazást. Egyértelműen mondják el, hogy munkakereső portálhálózatról van szó.
+
+**Why:** A tulajdonos ezt külön kérte, miután elmagyarázta az indulás előtti tartalmak SEO-célját.
+
+**How to apply:** A tájékoztatás az adott oldal helyi nyelvén, a Google számára is olvasható HTML-ben jelenjen meg. Különböztesd meg a már elérhető hálózati oldalakat az új bemutatóktól; a teljes piacterek indulási szünete továbbra is érvényes.
+
+## Közös logóstílus és színek
+
+A három új bemutatóoldal logója legyen olyan, mint a többi országos oldalé; a színeket erős sötétkék–narancssárga kombinációval kell kialakítani.
+
+**Why:** A tulajdonos ezt kérte a korábbi, visszafogott bemutató megjelenés helyett.
+
+**How to apply:** A ténylegesen megjelenő éles testvéroldal-logó legyen a referencia. A már kért tartalom és a nyitóoldal alján lévő teljes névlista megőrzendő; a szín- és logóváltozás nem jelent új funkciók élesítését.

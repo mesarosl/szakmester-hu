@@ -2,6 +2,8 @@ import copy from '../data/coming-soon-copy.json';
 import { BrandMark } from '../components/BrandMark';
 import { Catalogue } from '../components/Catalogue';
 import { PurposeList } from '../components/PurposeList';
+import { CategoryNames } from '../components/CategoryNames';
+import { NetworkInfo } from '../components/NetworkInfo';
 
 export function Home() {
   return (
@@ -9,9 +11,6 @@ export function Home() {
       <header className="topbar">
         <a className="brand" href="#top" aria-label="masterbun.ro, începutul paginii">
           <BrandMark className="brand-mark" />
-          <span className="brand-name">
-            masterbun<span>.ro</span>
-          </span>
         </a>
         <div className="top-note">
           <span className="status-dot" aria-hidden="true" />
@@ -31,12 +30,8 @@ export function Home() {
         </div>
         <div className="hero-stamp" aria-label="Masterbun.ro, în curând">
           <div className="stamp-inner">
-            <BrandMark className="stamp-mark" />
+            <BrandMark className="brand-mark stamp-mark" />
             <span className="stamp-small">România · Europa</span>
-            <span className="stamp-main">
-              masterbun
-              <strong>.ro</strong>
-            </span>
             <span className="stamp-bottom">{copy.heroStampLine}</span>
           </div>
         </div>
@@ -65,6 +60,7 @@ export function Home() {
         <PurposeList />
       </section>
 
+      <NetworkInfo />
       <Catalogue />
 
       <section className="closing">
@@ -73,10 +69,11 @@ export function Home() {
           <p className="closing-note">{copy.closingNote}</p>
         </div>
         <div className="closing-wordmark">
-          <BrandMark />
-          masterbun.ro
+          <BrandMark className="brand-mark" />
         </div>
       </section>
+
+      <CategoryNames />
 
       <footer className="footer">
         <span>

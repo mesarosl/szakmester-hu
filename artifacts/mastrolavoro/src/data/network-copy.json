@@ -1,0 +1,21 @@
+{
+  "id": "rete-europea",
+  "title": "La nostra rete europea di portali per il lavoro",
+  "intro": "Mastrolavoro.it è in preparazione e fa parte della nostra rete di portali per cercare lavoro, professionisti e incarichi. La rete vuole mettere in contatto chi cerca lavoro, i professionisti e i clienti, nel proprio Paese e in Europa.",
+  "whereHeading": "Dove trovarci",
+  "availableLabel": "Sito della nostra rete",
+  "prelaunchLabel": "Pagina di presentazione · in preparazione",
+  "sites": [
+    {"domain":"szakmester.hu","url":"https://www.szakmester.hu/","country":"Ungheria","prelaunch":false},
+    {"domain":"fachmeister.eu","url":"https://www.fachmeister.eu/","country":"Austria e Germania","prelaunch":false},
+    {"domain":"mojmajstor.eu","url":"https://www.mojmajstor.eu/","country":"Slovenia, Croazia, Serbia, Bosnia ed Erzegovina, Montenegro e Macedonia del Nord","prelaunch":false},
+    {"domain":"werkbijons.eu","url":"https://www.werkbijons.eu/","country":"Paesi Bassi","prelaunch":false},
+    {"domain":"masterbun.ro","url":"https://masterbun.ro/","country":"Romania","prelaunch":true},
+    {"domain":"dobrymistrz.pl","url":null,"country":"Polonia","prelaunch":true},
+    {"domain":"mastrolavoro.it","url":null,"country":"Italia","prelaunch":true}
+  ],
+  "voteHeading": "Vota per l’espansione della rete",
+  "voteText": "Puoi sostenere l’espansione della rete votando per i Paesi in cui vorresti trovarci. La votazione si trova in fondo alla pagina Szakmester.hu. L’obiettivo è di 1.000 voti per ogni Paese; non indica una data di lancio.",
+  "voteLinkLabel": "Apri Szakmester.hu e vota in fondo alla pagina",
+  "voteUrl": "https://www.szakmester.hu/"
+}

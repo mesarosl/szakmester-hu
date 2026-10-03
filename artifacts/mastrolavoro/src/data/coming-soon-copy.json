@@ -1,0 +1,44 @@
+{
+  "domain": "mastrolavoro.it",
+  "title": "mastrolavoro.it — Il lavoro fatto bene, in Italia e in Europa",
+  "description": "mastrolavoro.it sarà il luogo dedicato alle competenze dei professionisti italiani, ai lavori da realizzare, alle opportunità di lavoro e ai loro prodotti.",
+  "eyebrow": "Un nuovo spazio per il saper fare italiano",
+  "headlineStart": "Il lavoro fatto bene",
+  "headlineEnd": "merita di farsi trovare.",
+  "intro": "Stiamo preparando mastrolavoro.it: un luogo dedicato ai professionisti italiani, al loro lavoro e a chi cerca competenza vera.",
+  "purposeEyebrow": "Cosa stiamo preparando",
+  "purposeHeading": "La competenza apre nuove strade.",
+  "purposeIntro": "mastrolavoro.it riunirà professionisti, lavori e prodotti, con uno sguardo rivolto all’Italia e all’Europa.",
+  "purposes": [
+    {
+      "number": "01",
+      "title": "Professionisti in primo piano",
+      "description": "I professionisti italiani potranno presentare le proprie competenze, specializzazioni e lavori."
+    },
+    {
+      "number": "02",
+      "title": "Lavori da realizzare",
+      "description": "Chi avrà un lavoro da affidare potrà pubblicarlo; gli artigiani potranno trovare incarichi e portarli a termine."
+    },
+    {
+      "number": "03",
+      "title": "Opportunità in Italia e in Europa",
+      "description": "Chi cercherà lavoro potrà trovare opportunità professionali in Italia e in altri Paesi europei."
+    },
+    {
+      "number": "04",
+      "title": "Annunci dei professionisti",
+      "description": "I professionisti potranno pubblicare annunci e presentare i propri servizi."
+    },
+    {
+      "number": "05",
+      "title": "Prodotti dei professionisti",
+      "description": "Gli inserzionisti potranno vendere i propri prodotti tramite il negozio online della piattaforma."
+    }
+  ],
+  "heroStampLine": "competenza, al suo posto",
+  "footerPromise": "In preparazione, con rispetto per il lavoro fatto bene.",
+  "closingHeading": "Un luogo per mani esperte e idee che prendono forma.",
+  "closingNote": "mastrolavoro.it è in preparazione. A presto.",
+  "footerNote": "In preparazione"
+}

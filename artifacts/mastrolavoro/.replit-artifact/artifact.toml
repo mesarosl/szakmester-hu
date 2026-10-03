@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/mastrolavoro/"
+title = "mastrolavoro.it — Prossimamente"
+description = "Olasz nyelvű indulás előtti bemutató a mesterekről, megbízásokról, olaszországi és európai munkalehetőségekről, hirdetésekről és termékekről. Csak tájékoztató; nem működő piactér."
+version = "1.0.0"
+id = "artifacts/mastrolavoro"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/mastrolavoro/" ]
+localPort = 19245
+
+[services.development]
+run = "pnpm --filter @workspace/mastrolavoro run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/mastrolavoro", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/mastrolavoro/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19245"
+BASE_PATH = "/mastrolavoro/"

@@ -1,8 +1,11 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { renderCategoryNames } from '../../../scripts/src/prelaunch-category-names.mjs';
+import { renderNetworkInfo } from '../../../scripts/src/prelaunch-network-info.mjs';
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const networkCopy = JSON.parse(await readFile(resolve(projectRoot, 'src/data/network-copy.json'), 'utf8'));
 const cataloguePath = resolve(projectRoot, 'src/data/category-catalog.ro.json');
 const copyPath = resolve(projectRoot, 'src/data/coming-soon-copy.json');
 const stylesheetPath = resolve(projectRoot, 'src/index.css');
@@ -75,7 +78,7 @@ function inlineStyles(source) {
     .replace(/@theme inline\s*\{[^}]*\}/s, '');
 }
 
-const brandMark = `<svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M8 35.5 24 7l16 28.5H8Z" stroke="currentColor" stroke-width="2.2"/><path d="m16 35.5 8-14.1 8 14.1M19.5 14.9h9" stroke="currentColor" stroke-width="2.2"/><path d="M24 21.4v14" stroke="currentColor" stroke-width="2.2"/></svg>`;
+const brandMark = `<span class="brand-mark" aria-hidden="true"><span class="wordmark-first">MASTER</span><span class="wordmark-second">BUN</span><span class="wordmark-domain">.RO</span></span>`;
 const groupTotals = new Map();
 for (const parent of catalogue.parents) {
   groupTotals.set(parent.groupId, (groupTotals.get(parent.groupId) || 0) + 1);
@@ -153,7 +156,7 @@ const html = `<!doctype html>
   <meta property="og:title" content="${escapeHtml(copy.title)}">
   <meta property="og:description" content="${escapeHtml(copy.description)}">
   <meta property="og:url" content="https://masterbun.ro/">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='9' fill='%2325362b'/%3E%3Ctext x='24' y='31' text-anchor='middle' font-family='Georgia,serif' font-size='21' fill='%23f5f1e8'%3EMB%3C/text%3E%3C/svg%3E">
+   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='9' fill='%230f1f4a'/%3E%3Ctext x='24' y='32' text-anchor='middle' font-family='system-ui,sans-serif' font-size='19' font-weight='900' fill='%23f97316'%3EMB%3C/text%3E%3C/svg%3E">
   <title>${escapeHtml(copy.title)}</title>
   <style>
 ${inlineStyles(rawStylesheet)}
@@ -162,7 +165,7 @@ ${inlineStyles(rawStylesheet)}
 <body>
   <main class="site-shell">
     <header class="topbar">
-      <a class="brand" href="#top" aria-label="masterbun.ro, începutul paginii">${brandMark}<span class="brand-name">masterbun<span>.ro</span></span></a>
+      <a class="brand" href="#top" aria-label="masterbun.ro, începutul paginii">${brandMark}</a>
       <div class="top-note"><span class="status-dot" aria-hidden="true"></span>În curând</div>
     </header>
     <section class="hero" id="top">
@@ -173,9 +176,8 @@ ${inlineStyles(rawStylesheet)}
       </div>
       <div class="hero-stamp" aria-label="Masterbun.ro, în curând">
         <div class="stamp-inner">
-          ${brandMark.replace('class="brand-mark"', 'class="stamp-mark"')}
+          ${brandMark.replace('class="brand-mark"', 'class="brand-mark stamp-mark"')}
           <span class="stamp-small">România · Europa</span>
-          <span class="stamp-main">masterbun<strong>.ro</strong></span>
           <span class="stamp-bottom">${escapeHtml(copy.heroStampLine)}</span>
         </div>
       </div>
@@ -190,6 +192,7 @@ ${inlineStyles(rawStylesheet)}
       </div>
       <div class="purpose-list">${purposesHtml}</div>
     </section>
+    ${renderNetworkInfo(networkCopy)}
     <section class="catalogue" id="catalog">
       <div class="catalogue-wrap">
         <div class="catalogue-heading">
@@ -207,8 +210,9 @@ ${inlineStyles(rawStylesheet)}
     </section>
     <section class="closing">
       <div><h2>${escapeHtml(copy.closingHeading)}</h2><p class="closing-note">${escapeHtml(copy.closingNote)}</p></div>
-      <div class="closing-wordmark">${brandMark}masterbun.ro</div>
+      <div class="closing-wordmark">${brandMark}</div>
     </section>
+    ${renderCategoryNames(catalogue, { id: 'categorii-si-subcategorii', title: 'Toate categoriile și subcategoriile' })}
     <footer class="footer"><span><strong>masterbun.ro</strong> · ${escapeHtml(copy.footerNote)}</span><span>${escapeHtml(copy.footerPromise)}</span></footer>
   </main>
   <script>

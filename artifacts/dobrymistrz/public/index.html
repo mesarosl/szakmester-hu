@@ -11,46 +11,47 @@
   <meta property="og:title" content="dobrymistrz.pl — wkrótce miejsce dla polskich fachowców">
   <meta property="og:description" content="Wkrótce dobrymistrz.pl połączy fachowców, zlecenia, możliwości pracy w Polsce i Europie oraz ogłoszenia i produkty rzemieślników.">
   <meta property="og:url" content="https://dobrymistrz.pl/">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='9' fill='%2325362b'/%3E%3Ctext x='24' y='32' text-anchor='middle' font-family='Georgia,serif' font-size='21' fill='%23f5f1e8'%3EDM%3C/text%3E%3C/svg%3E">
+   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='9' fill='%230f1f4a'/%3E%3Ctext x='24' y='32' text-anchor='middle' font-family='system-ui,sans-serif' font-size='18' font-weight='900' fill='%23f97316'%3EDM%3C/text%3E%3C/svg%3E">
   <title>dobrymistrz.pl — wkrótce miejsce dla polskich fachowców</title>
   <style>
 :root {
-  --background: 42 36% 94%;
-  --foreground: 166 24% 16%;
-  --border: 37 19% 79%;
-  --card: 43 38% 97%;
-  --card-foreground: 166 24% 16%;
-  --card-border: 37 19% 79%;
-  --sidebar: 42 36% 94%;
-  --sidebar-foreground: 166 24% 16%;
-  --sidebar-border: 37 19% 79%;
-  --sidebar-primary: 166 24% 16%;
-  --sidebar-primary-foreground: 42 36% 94%;
-  --sidebar-accent: 15 69% 50%;
-  --sidebar-accent-foreground: 42 36% 94%;
-  --sidebar-ring: 15 69% 50%;
-  --popover: 43 38% 97%;
-  --popover-foreground: 166 24% 16%;
-  --popover-border: 37 19% 79%;
-  --primary: 166 24% 16%;
-  --primary-foreground: 42 36% 94%;
-  --secondary: 39 22% 87%;
-  --secondary-foreground: 166 24% 16%;
-  --muted: 39 22% 87%;
-  --muted-foreground: 165 10% 39%;
-  --accent: 15 69% 50%;
-  --accent-foreground: 42 36% 94%;
+  --network-border: rgba(15,31,74,.18);
+  --background: 42 36% 96%;
+  --foreground: 224 66% 18%;
+  --border: 220 20% 80%;
+  --card: 42 40% 98%;
+  --card-foreground: 224 66% 18%;
+  --card-border: 220 20% 80%;
+  --sidebar: 42 36% 96%;
+  --sidebar-foreground: 224 66% 18%;
+  --sidebar-border: 220 20% 80%;
+  --sidebar-primary: 224 66% 18%;
+  --sidebar-primary-foreground: 42 36% 96%;
+  --sidebar-accent: 24 94% 53%;
+  --sidebar-accent-foreground: 42 36% 96%;
+  --sidebar-ring: 24 94% 53%;
+  --popover: 42 40% 98%;
+  --popover-foreground: 224 66% 18%;
+  --popover-border: 220 20% 80%;
+  --primary: 224 66% 18%;
+  --primary-foreground: 42 36% 96%;
+  --secondary: 219 28% 91%;
+  --secondary-foreground: 224 66% 18%;
+  --muted: 219 28% 91%;
+  --muted-foreground: 220 16% 42%;
+  --accent: 24 94% 53%;
+  --accent-foreground: 224 66% 18%;
   --destructive: 4 62% 43%;
   --destructive-foreground: 42 36% 94%;
-  --input: 37 19% 79%;
-  --ring: 15 69% 50%;
-  --chart-1: 15 69% 50%;
-  --chart-2: 166 24% 16%;
-  --chart-3: 41 65% 56%;
-  --chart-4: 144 22% 49%;
-  --chart-5: 5 40% 62%;
-  --app-font-sans: 'Avenir Next', Avenir, 'Segoe UI', sans-serif;
-  --app-font-serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  --input: 220 20% 80%;
+  --ring: 24 94% 53%;
+  --chart-1: 24 94% 53%;
+  --chart-2: 224 66% 18%;
+  --chart-3: 219 48% 50%;
+  --chart-4: 39 79% 63%;
+  --chart-5: 7 70% 59%;
+  --app-font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --app-font-serif: ui-serif, Georgia, "Times New Roman", serif;
   --app-font-mono: 'SFMono-Regular', Consolas, monospace;
   --radius: 0.5rem;
   font-family: var(--app-font-sans);
@@ -58,31 +59,31 @@
 }
 
 .dark {
-  --background: 166 24% 12%;
-  --foreground: 42 36% 94%;
-  --border: 165 13% 30%;
-  --card: 166 21% 16%;
-  --card-foreground: 42 36% 94%;
-  --card-border: 165 13% 30%;
-  --sidebar: 166 24% 12%;
-  --sidebar-foreground: 42 36% 94%;
-  --sidebar-border: 165 13% 30%;
-  --sidebar-primary: 42 36% 94%;
-  --sidebar-primary-foreground: 166 24% 12%;
-  --sidebar-accent: 15 69% 50%;
-  --sidebar-accent-foreground: 42 36% 94%;
-  --sidebar-ring: 15 69% 50%;
-  --popover: 166 21% 16%;
-  --popover-foreground: 42 36% 94%;
-  --popover-border: 165 13% 30%;
-  --primary: 42 36% 94%;
-  --primary-foreground: 166 24% 12%;
-  --secondary: 165 13% 24%;
-  --secondary-foreground: 42 36% 94%;
-  --muted: 165 13% 24%;
-  --muted-foreground: 165 10% 68%;
-  --accent: 15 69% 50%;
-  --accent-foreground: 42 36% 94%;
+  --background: 224 48% 11%;
+  --foreground: 42 36% 96%;
+  --border: 220 24% 30%;
+  --card: 224 48% 15%;
+  --card-foreground: 42 36% 96%;
+  --card-border: 220 24% 30%;
+  --sidebar: 224 48% 11%;
+  --sidebar-foreground: 42 36% 96%;
+  --sidebar-border: 220 24% 30%;
+  --sidebar-primary: 42 36% 96%;
+  --sidebar-primary-foreground: 224 48% 11%;
+  --sidebar-accent: 24 94% 53%;
+  --sidebar-accent-foreground: 42 36% 96%;
+  --sidebar-ring: 24 94% 53%;
+  --popover: 224 48% 15%;
+  --popover-foreground: 42 36% 96%;
+  --popover-border: 220 24% 30%;
+  --primary: 42 36% 96%;
+  --primary-foreground: 224 48% 11%;
+  --secondary: 220 24% 23%;
+  --secondary-foreground: 42 36% 96%;
+  --muted: 220 24% 23%;
+  --muted-foreground: 220 18% 70%;
+  --accent: 24 94% 53%;
+  --accent-foreground: 42 36% 96%;
   --destructive: 4 62% 43%;
   --destructive-foreground: 42 36% 94%;
   --input: 165 13% 30%;
@@ -477,15 +478,163 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .closing { grid-template-columns: 1fr; padding-top: 58px; padding-bottom: 50px; }
   .footer { flex-direction: column; gap: 7px; }
 }
+.category-names { max-width: 1280px; margin: 0 auto; padding: 64px 72px; border-top: 1px solid rgba(32,54,48,.18); }
+.network-info { max-width: 1280px; margin: 0 auto; padding: 64px 72px; border-top: 1px solid var(--network-border); }
+.network-info h2 { font-family: var(--app-font-serif); font-size: clamp(28px,4vw,46px); margin: 0 0 24px; }
+.network-info h3 { font-size: 21px; margin: 28px 0 16px; }
+.network-info p { max-width: 950px; color: #53685e; line-height: 1.75; }
+.network-info a { color: #9b402b; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.network-info a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.network-sites { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px 32px; list-style: none; padding: 0; }
+.network-sites li { display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--network-border); padding: 0 0 20px; }
+.network-sites span { line-height: 1.6; }.network-sites small { color: #53685e; }
+.network-vote { margin-top: 32px; border-left: 3px solid #bd593c; padding: 0 0 8px 24px; }
+html:has(.network-info:target) { scroll-behavior: auto; }
+@media (max-width: 800px) { .network-info { padding: 48px 32px; } .network-sites { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 600px) { .network-info { padding: 40px 24px; } .network-sites { grid-template-columns: 1fr; } }
+html:has(.category-names:target) { scroll-behavior: auto; }
+.category-names h2 { font-family: var(--app-font-serif); font-size: clamp(28px,4vw,46px); margin: 0 0 36px; }
+.name-group { margin-bottom: 40px; }
+.name-group h3 { font-size: 21px; margin: 0 0 20px; }
+.name-parents { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px 32px; padding: 0; list-style: none; }
+.name-parent { min-width: 0; break-inside: avoid; overflow-wrap: anywhere; font-size: 15px; line-height: 1.6; }
+.name-children { margin: 8px 0 0; padding-left: 20px; list-style: disc; color: #53685e; font-size: 14px; }
+@media (max-width: 800px) { .category-names { padding: 48px 32px; } .name-parents { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 600px) { .category-names { padding: 40px 24px; } .name-parents { grid-template-columns: 1fr; } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
+/* Shared European portal family identity: ink navy, signal orange, paper. */
+:root { --brand-navy: #0f1f4a; --brand-orange: #f97316; --paper: #f5f4ee; --paper-blue: #e9edf5; }
+body { background: var(--paper); color: var(--brand-navy); }
+::selection { background: var(--brand-orange); color: #fffaf2; }
+.topbar {
+  max-width: none;
+  padding: 19px clamp(22px, calc((100vw - 1260px) / 2), 88px);
+  background: var(--brand-navy);
+  border-bottom: 3px solid var(--brand-orange);
+}
+.brand { gap: 0; }
+.brand-mark {
+  display: inline-flex;
+  width: auto;
+  height: auto;
+  flex: none;
+  align-items: baseline;
+  gap: .17em;
+  color: #fffaf2;
+  font-family: var(--app-font-sans);
+  font-size: 23px;
+  font-weight: 950;
+  line-height: .9;
+  letter-spacing: -.085em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.wordmark-first { color: var(--brand-orange); }
+.wordmark-second { color: #fffaf2; }
+.wordmark-domain { margin-left: .08em; color: #d8dfef; font-size: .35em; font-weight: 800; letter-spacing: .04em; }
+.top-note { color: #dce3f2; }
+.status-dot { background: var(--brand-orange); box-shadow: 0 0 0 4px rgba(249,115,22,.16); }
+.hero { min-height: 570px; background: #f5f4ee; }
+.hero::before {
+  opacity: .55;
+  background-image: radial-gradient(rgba(15,31,74,.24) .65px, transparent .65px);
+  background-size: 9px 9px;
+  mask-image: linear-gradient(90deg, transparent 3%, #000 53%, transparent 100%);
+}
+.eyebrow, .section-kicker { color: #bd4a0c; }
+.hero h1 { color: var(--brand-navy); font-family: var(--app-font-sans); font-weight: 850; letter-spacing: -.075em; }
+.hero h1 em { color: var(--brand-orange); font-style: normal; font-weight: 850; }
+.hero-lead, .promise-intro, .purpose-row p, .network-info p { color: #4f5c78; }
+.hero-stamp {
+  border: 1px solid rgba(15,31,74,.3);
+  background: var(--brand-navy);
+  box-shadow: 14px 16px 0 rgba(15,31,74,.08);
+  transform: rotate(5deg);
+}
+.stamp-inner { border-color: rgba(249,115,22,.52); }
+.stamp-mark { width: auto; height: auto; flex: none; justify-content: center; font-size: clamp(19px, 2vw, 25px); margin-bottom: 19px; }
+.stamp-mark .wordmark-second { color: #fffaf2; }
+.stamp-mark .wordmark-domain { color: #c9d2e6; }
+.stamp-small, .stamp-bottom { color: #d1d9eb; }
+.stamp-main { color: #fffaf2; font-family: var(--app-font-sans); font-weight: 900; letter-spacing: -.075em; }
+.stamp-main strong { color: var(--brand-orange); font-weight: 900; }
+.ticker { color: #fffaf2; background: var(--brand-navy); border-color: var(--brand-navy); }
+.ticker-item::after { color: var(--brand-orange); }
+.promise { position: relative; }
+.purpose-list { border-color: rgba(15,31,74,.32); }
+.purpose-row { border-color: rgba(15,31,74,.17); }
+.purpose-number { color: var(--brand-orange); }
+.purpose-row h3, .promise h2, .catalogue h2, .network-info h2 { color: var(--brand-navy); }
+.purpose-row h3 { font-family: var(--app-font-sans); font-weight: 750; letter-spacing: -.04em; }
+.catalogue { background: var(--paper-blue); border-color: rgba(15,31,74,.18); }
+.catalogue h2, .network-info h2, .category-names h2 { font-family: var(--app-font-sans); font-weight: 850; letter-spacing: -.06em; }
+.catalogue-subtitle, .short-description, .child-description, .parent-description p { color: #56627c; }
+.catalogue-total { color: #56627c; }
+.catalogue-total strong { color: var(--brand-navy); font-family: var(--app-font-sans); font-weight: 850; }
+.catalogue-tools { border-color: rgba(15,31,74,.3); }
+.catalogue-search { border-color: #b9c3d6; background: #f9f8f3; color: var(--brand-navy); border-radius: 4px; }
+.catalogue-search:focus { border-color: var(--brand-orange); box-shadow: 0 0 0 2px rgba(249,115,22,.18); }
+.group-chip { border-color: #b9c3d6; color: #344466; border-radius: 3px; }
+.group-chip:hover, .group-chip.active { color: #fffaf2; background: var(--brand-navy); border-color: var(--brand-navy); }
+.results-line { color: #586581; }
+.results-line strong { color: var(--brand-navy); }
+.group-title { border-color: rgba(15,31,74,.3); }
+.group-index, .child-toggle { color: #c84f0d; }
+.group-title h3 { color: var(--brand-navy); font-family: var(--app-font-sans); font-weight: 800; }
+.parent-item { border-color: rgba(15,31,74,.15); }
+.parent-top h4 { color: var(--brand-navy); font-family: var(--app-font-sans); font-weight: 740; }
+.child-item { border-color: rgba(15,31,74,.12); }
+.child-name { color: #304269; }
+.parent-description summary { color: #b84b0b; }
+.catalogue-empty { color: #56627c; }
+.catalogue-empty strong { color: var(--brand-navy); font-family: var(--app-font-sans); font-weight: 800; }
+.catalogue-error { background: #fff1e7; border-color: #efb48e; color: #84320a; }
+.network-info, .category-names { border-color: rgba(15,31,74,.18); }
+.network-info h2, .category-names h2 { color: var(--brand-navy); }
+.network-info h3, .name-group h3 { color: var(--brand-navy); }
+.network-info a { color: #b84b0b; }
+.network-sites li { border-color: rgba(15,31,74,.18); }
+.network-sites small, .name-children { color: #56627c; }
+.network-vote { border-color: var(--brand-orange); }
+.name-parent { color: #304269; }
+.closing {
+  max-width: none;
+  padding-left: max(24px, calc((100% - 1116px) / 2));
+  padding-right: max(24px, calc((100% - 1116px) / 2));
+  background: var(--brand-navy);
+  color: #fffaf2;
+}
+.closing h2 { color: #fffaf2; font-family: var(--app-font-sans); font-weight: 850; }
+.closing h2 span { color: var(--brand-orange); }
+.closing-note { color: #d2daeb; }
+.closing-wordmark { font-size: 17px; }
+.closing-wordmark .brand-mark { font-size: 19px; }
+.footer { border-color: rgba(15,31,74,.2); color: #64708a; }
+.footer strong { color: var(--brand-navy); }
+.brand:focus-visible, .catalogue-search:focus-visible, .group-chip:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--brand-orange);
+  outline-offset: 4px;
+}
+.group-chip { transition: transform .18s ease, opacity .18s ease; }
+.group-chip:hover { transform: translateY(-1px); }
+@media (max-width: 600px) {
+  .topbar { padding: 17px 19px; }
+  .brand-mark { font-size: clamp(17px, 5vw, 20px); }
+  .top-note { font-size: 8px; }
+  .hero { padding-top: 59px; }
+  .hero h1 { font-size: clamp(49px, 13vw, 72px); }
+  .stamp-mark { font-size: 18px; }
+  .closing-wordmark .brand-mark { font-size: 18px; }
 }
   </style>
 </head>
 <body>
   <main class="site-shell">
     <header class="topbar">
-      <a class="brand" href="#top" aria-label="dobrymistrz.pl — początek strony"><svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M8 35.5 24 7l16 28.5H8Z" stroke="currentColor" stroke-width="2.2"/><path d="m16 35.5 8-14.1 8 14.1M19.5 14.9h9" stroke="currentColor" stroke-width="2.2"/><path d="M24 21.4v14" stroke="currentColor" stroke-width="2.2"/></svg><span class="brand-name">dobrymistrz<span>.pl</span></span></a>
+      <a class="brand" href="#top" aria-label="dobrymistrz.pl — początek strony"><span class="brand-mark" aria-hidden="true"><span class="wordmark-first">DOBRY</span><span class="wordmark-second">MISTRZ</span><span class="wordmark-domain">.PL</span></span></a>
       <div class="top-note"><span class="status-dot" aria-hidden="true"></span>Wkrótce</div>
     </header>
     <section class="hero" id="top">
@@ -496,9 +645,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
       </div>
       <div class="hero-stamp" aria-label="dobrymistrz.pl, wkrótce">
         <div class="stamp-inner">
-          <svg class="stamp-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M8 35.5 24 7l16 28.5H8Z" stroke="currentColor" stroke-width="2.2"/><path d="m16 35.5 8-14.1 8 14.1M19.5 14.9h9" stroke="currentColor" stroke-width="2.2"/><path d="M24 21.4v14" stroke="currentColor" stroke-width="2.2"/></svg>
+          <span class="brand-mark stamp-mark" aria-hidden="true"><span class="wordmark-first">DOBRY</span><span class="wordmark-second">MISTRZ</span><span class="wordmark-domain">.PL</span></span>
           <span class="stamp-small">Polska · Europa</span>
-          <span class="stamp-main">dobrymistrz<strong>.pl</strong></span>
           <span class="stamp-bottom">fachowość na swoim miejscu</span>
         </div>
       </div>
@@ -537,6 +685,35 @@ button, a { -webkit-tap-highlight-color: transparent; }
       <p>Sklep internetowy, w którym autorzy ogłoszeń będą mogli oferować własne produkty.</p>
     </article></div>
     </section>
+    <section class="network-info" id="europejska-siec" aria-labelledby="network-title">
+    <h2 id="network-title">Nasza europejska sieć portali pracy</h2><p>Dobrymistrz.pl jest w przygotowaniu i należy do naszej sieci portali służących do szukania pracy, fachowców i zleceń. Celem sieci jest łączenie osób szukających pracy, specjalistów i klientów we własnym kraju oraz w Europie.</p>
+    <h3>Gdzie nas znaleźć</h3>
+    <ul class="network-sites"><li>
+      <strong><a href="https://www.szakmester.hu/">szakmester.hu</a></strong>
+      <span>Węgry</span><small>Strona naszej sieci</small>
+    </li><li>
+      <strong><a href="https://www.fachmeister.eu/">fachmeister.eu</a></strong>
+      <span>Austria i Niemcy</span><small>Strona naszej sieci</small>
+    </li><li>
+      <strong><a href="https://www.mojmajstor.eu/">mojmajstor.eu</a></strong>
+      <span>Słowenia, Chorwacja, Serbia, Bośnia i Hercegowina, Czarnogóra i Macedonia Północna</span><small>Strona naszej sieci</small>
+    </li><li>
+      <strong><a href="https://www.werkbijons.eu/">werkbijons.eu</a></strong>
+      <span>Holandia</span><small>Strona naszej sieci</small>
+    </li><li>
+      <strong><a href="https://masterbun.ro/">masterbun.ro</a></strong>
+      <span>Rumunia</span><small>Strona zapowiedzi · w przygotowaniu</small>
+    </li><li>
+      <strong>dobrymistrz.pl</strong>
+      <span>Polska</span><small>Strona zapowiedzi · w przygotowaniu</small>
+    </li><li>
+      <strong>mastrolavoro.it</strong>
+      <span>Włochy</span><small>Strona zapowiedzi · w przygotowaniu</small>
+    </li></ul>
+    <aside class="network-vote"><h3>Zagłosuj na rozwój sieci</h3><p>Możesz wesprzeć rozwój sieci, głosując na kraje, w których chcesz nas zobaczyć. Głosowanie znajduje się na dole strony Szakmester.hu. Celem jest 1 000 głosów dla każdego kraju; nie jest to obietnica terminu uruchomienia.</p>
+      <a href="https://www.szakmester.hu/">Otwórz Szakmester.hu i zagłosuj na dole strony</a>
+    </aside>
+  </section>
     <section class="catalogue" id="katalog">
       <div class="catalogue-wrap">
         <div class="catalogue-heading">
@@ -2240,8 +2417,293 @@ Po pomiarze terenowym sporządza się oficjalną dokumentację zatwierdzoną prz
     </section>
     <section class="closing">
       <div><h2>Miejsce dla fachowych rąk i pomysłów, które nabierają kształtu.</h2><p class="closing-note">Dobrymistrz.pl jest w przygotowaniu. Do zobaczenia wkrótce.</p></div>
-      <div class="closing-wordmark"><svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M8 35.5 24 7l16 28.5H8Z" stroke="currentColor" stroke-width="2.2"/><path d="m16 35.5 8-14.1 8 14.1M19.5 14.9h9" stroke="currentColor" stroke-width="2.2"/><path d="M24 21.4v14" stroke="currentColor" stroke-width="2.2"/></svg>dobrymistrz.pl</div>
+      <div class="closing-wordmark"><span class="brand-mark" aria-hidden="true"><span class="wordmark-first">DOBRY</span><span class="wordmark-second">MISTRZ</span><span class="wordmark-domain">.PL</span></span></div>
     </section>
+    <section class="category-names" id="kategorie-i-podkategorie" aria-labelledby="category-names-title">
+    <h2 id="category-names-title">Wszystkie kategorie i podkategorie</h2>
+    <section class="name-group"><h3>Dom i mieszkanie</h3>
+      <ul class="name-parents"><li class="name-parent"><strong>Stolarz</strong>
+        <ul class="name-children"><li class="name-child">Meble na wymiar</li><li class="name-child">Meble kuchenne i jadalniane</li><li class="name-child">Szafy wnękowe i garderoby</li><li class="name-child">Meble biurowe</li><li class="name-child">Meble do salonu i sypialni</li><li class="name-child">Meble łazienkowe</li><li class="name-child">Drzwi i okna</li><li class="name-child">Schody i balustrady</li><li class="name-child">Układanie parkietu, paneli i podłóg winylowych</li><li class="name-child">Taras, wiata samochodowa i zadaszenie</li><li class="name-child">Ogrodzenia i meble ogrodowe</li><li class="name-child">Naprawa mebli</li><li class="name-child">Montaż mebli</li></ul>
+      </li><li class="name-parent"><strong>Cieśla</strong>
+        <ul class="name-children"><li class="name-child">Budowa nowej konstrukcji dachu</li><li class="name-child">Remont i wymiana dachu</li><li class="name-child">Wiaty samochodowe i garaże</li><li class="name-child">Pergole, tarasy i zadaszenia</li><li class="name-child">Budownictwo lekkie i domy drewniane</li><li class="name-child">Adaptacja i ocieplenie poddasza</li></ul>
+      </li><li class="name-parent"><strong>Blacharz</strong>
+        <ul class="name-children"><li class="name-child">Montaż, naprawa i czyszczenie rynien</li><li class="name-child">Pokrycia metalowe z blachy i dachy na rąbek stojący</li><li class="name-child">Interwencje awaryjne i naprawa szkód po burzy</li><li class="name-child">Specjalne prace blacharskie i ozdoby metalowe</li><li class="name-child">Prace blacharskie przy kominach i wentylacji</li><li class="name-child">Montaż i uszczelnianie okien dachowych</li><li class="name-child">Wykonywanie i montaż parapetów oraz nakryw murów</li></ul>
+      </li><li class="name-parent"><strong>Architekt wnętrz</strong>
+        <ul class="name-children"><li class="name-child">Kompletne projektowanie mieszkań i domów</li><li class="name-child">Projektowanie kuchni i łazienek</li><li class="name-child">Wizualizacje 3D i obrazy fotorealistyczne</li><li class="name-child">Dokumentacja wykonawcza i techniczna dla instalacji</li><li class="name-child">Nadzór autorski i zarządzanie projektem</li><li class="name-child">Dobór materiałów i zestawienie produktów</li></ul>
+      </li><li class="name-parent"><strong>Betonowanie i technologia betonu</strong>
+        <ul class="name-children"><li class="name-child">Wykonywanie fundamentów, płyt fundamentowych i betonów konstrukcyjnych</li><li class="name-child">Betonowanie zewnętrzne, aleje i miejsca postojowe</li><li class="name-child">Beton architektoniczny i dekoracyjne okładziny betonowe</li><li class="name-child">Specjalne technologie betonu i beton wodoszczelny</li><li class="name-child">Wiercenie w betonie, cięcie betonu i technologia diamentowa</li><li class="name-child">Naprawa konstrukcji betonowych, iniekcja i torkretowanie</li><li class="name-child">Produkcja betonu towarowego i wytwórnie betonu</li><li class="name-child">Transport betonu samochodem z betoniarką</li><li class="name-child">Pompowanie betonu</li><li class="name-child">Szalowanie, rusztowania i wynajem systemów szalunkowych</li><li class="name-child">Przetwarzanie zbrojenia</li><li class="name-child">Prefabrykowane elementy betonowe i ich transport</li></ul>
+      </li><li class="name-parent"><strong>Układanie podłóg i okładzin</strong>
+        <ul class="name-children"><li class="name-child">Okładziny ceramiczne do łazienek i pomieszczeń mokrych</li><li class="name-child">Okładziny ceramiczne na tarasy i zewnętrzne</li><li class="name-child">Układanie płyt wielkoformatowych</li><li class="name-child">Układanie paneli laminowanych oraz podłóg winylowych i LVT</li><li class="name-child">Układanie i renowacja tradycyjnego parkietu</li><li class="name-child">Wyrównywanie podłoża i przygotowanie powierzchni</li><li class="name-child">Brukowanie i okładziny zewnętrzne</li></ul>
+      </li><li class="name-parent"><strong>Budowa pieców, pieców kaflowych i kominków</strong>
+        <ul class="name-children"><li class="name-child">Montaż nowych pieców kaflowych</li><li class="name-child">Rozbieranie, naprawa i okresowe czyszczenie pieców kaflowych</li><li class="name-child">Montaż kominków i wykonywanie kominków dekoracyjnych na zamówienie</li><li class="name-child">Budowa kuchni ogrodowych, pieców i grilli</li></ul>
+      </li><li class="name-parent"><strong>Czyszczenie kanalizacji</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Doradztwo energetyczne i świadectwo energetyczne</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Inspektor techniczny budowy</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Architekt</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Rozbiórki budynków</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Instalacje budynkowe</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Malarz, lakiernik i tapeciarz</strong>
+        <ul class="name-children"><li class="name-child">Malowanie ścian wewnętrznych i odświeżające malowanie</li><li class="name-child">Gładzenie i naprawa ścian</li><li class="name-child">Tapetowanie (papier, winyl i fototapeta)</li><li class="name-child">Malowanie emalią i lakierowanie drzwi, okien, grzejników i ogrodzeń</li><li class="name-child">Malarstwo dekoracyjne i sztukateria</li><li class="name-child">Malowanie elewacji i ścian zewnętrznych</li></ul>
+      </li><li class="name-parent"><strong>Geodezja i pomiary terenowe</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Roboty ziemne, mechaniczne niwelowanie terenu i wykopy pod fundamenty</strong>
+        <ul class="name-children"><li class="name-child">Wykopy pod ławy fundamentowe, wykopy pod bloczki piwniczne i niecki basenowe</li><li class="name-child">Zgrubne i dokładne niwelowanie terenu, wyrównywanie gruntu</li><li class="name-child">Wykopy rowów, wykonanie tras dla instalacji i drenaż</li><li class="name-child">Frezowanie pni, usuwanie korzeni i rozdrabnianie leśne</li><li class="name-child">Usuwanie ziemi i gruzu, transport odpadów inertnych oraz załadunek do kontenerów</li></ul>
+      </li><li class="name-parent"><strong>Generalny wykonawca</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Montaż płyt gipsowo-kartonowych i sucha zabudowa</strong>
+        <ul class="name-children"><li class="name-child">Wznoszenie ścian działowych i wydzielanie przestrzeni</li><li class="name-child">Wykonywanie sufitów podwieszanych i obniżanie sufitu</li><li class="name-child">Zabudowa i okładanie poddasza</li><li class="name-child">Zabudowa ukrytego oświetlenia i wysp LED</li><li class="name-child">Zabudowa rur i obudowa pionów instalacyjnych</li><li class="name-child">Sucha zabudowa z płyt gipsowo-kartonowych przez klejenie do ściany</li></ul>
+      </li><li class="name-parent"><strong>Serwis i naprawa sprzętu AGD</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Tapicer</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Kominiarz</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Urządzanie ogrodów i kształtowanie terenu</strong>
+        <ul class="name-children"><li class="name-child">Kompleksowe projektowanie ogrodu (3D) i doradztwo stylistyczne</li><li class="name-child">Budowa oczek ogrodowych, kaskad i biologicznych stawów kąpielowych</li><li class="name-child">Budowa zielonych dachów, wykonanie ekstensywnych i intensywnych ogrodów dachowych</li></ul>
+      </li><li class="name-parent"><strong>Ogrodnik, pielęgnacja ogrodów i zakładanie trawników</strong>
+        <ul class="name-children"><li class="name-child">Układanie trawy z rolki, zakładanie trawnika i montaż siatki przeciw kretom</li><li class="name-child">Czyszczenie zaniedbanych działek, wycinka zarośli i wywóz odpadów zielonych</li><li class="name-child">Regularna i doraźna pielęgnacja ogrodu</li><li class="name-child">Wertykulacja trawnika, uzupełnianie składników odżywczych i zwalczanie chwastów</li><li class="name-child">Wycinka niebezpiecznych drzew, przycinanie gałęzi i prace arborystyczne na wysokości</li><li class="name-child">Sadzenie roślin, cięcie drzew owocowych i opryskiwanie</li></ul>
+      </li><li class="name-parent"><strong>Montaż klimatyzacji i wentylacja</strong>
+        <ul class="name-children"><li class="name-child">Montaż klimatyzacji split i multisplit do mieszkań</li><li class="name-child">Czyszczenie, konserwacja i dezynfekcja antybakteryjna klimatyzacji</li><li class="name-child">Naprawa klimatyzacji, odczyt kodów błędów i uzupełnianie czynnika chłodniczego</li><li class="name-child">Przemysłowe instalacje wentylacji, systemy nawiewno-wywiewne i mechanika VRV/VRF (B2B)</li></ul>
+      </li><li class="name-parent"><strong>Murarz</strong>
+        <ul class="name-children"><li class="name-child">Murowanie i budowa ścian działowych</li><li class="name-child">Tynkowanie i wygładzanie ścian</li><li class="name-child">Wylewanie betonu, wykonanie warstwy podkładowej i jastrychu</li><li class="name-child">Budowa ogrodzeń i prace przy cokole</li><li class="name-child">Drobne naprawy murarskie i wyburzenia</li></ul>
+      </li><li class="name-parent"><strong>Wiercenie i czyszczenie studni</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Ślusarz</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Dekorator wnętrz</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Wywóz starych rzeczy i transport odpadów</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Budowa i konserwacja basenów</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Stolarka otworowa i systemy zacieniania</strong>
+        <ul class="name-children"><li class="name-child">Montaż i wymiana plastikowych okien i drzwi</li><li class="name-child">Produkcja i montaż drewnianej oraz aluminiowej stolarki otworowej</li><li class="name-child">Montaż, naprawa i automatyzacja rolet zewnętrznych</li><li class="name-child">Żaluzje zewnętrzne, okiennice i nowoczesne zewnętrzne systemy zacieniania</li><li class="name-child">Montaż i naprawa siatek przeciw owadom</li><li class="name-child">Osłony wewnętrzne</li><li class="name-child">Markizy, pergole i osłony tarasowe</li><li class="name-child">Naprawa, uszczelnianie, wymiana zamków i regulacja okien oraz drzwi</li><li class="name-child">Montaż, automatyzacja i serwis bram garażowych</li></ul>
+      </li><li class="name-parent"><strong>Posadzki z żywicy i posadzki przemysłowe</strong>
+        <ul class="name-children"><li class="name-child">Posadzki żywiczne do garaży i warsztatów</li><li class="name-child">Dekoracyjne posadzki żywiczne wylewane do domów</li><li class="name-child">Posadzki z żywicy odporne na chemikalia i ESD (antystatyczne)</li></ul>
+      </li><li class="name-parent"><strong>Systemy nawadniania i technika nawadniania</strong>
+        <ul class="name-children"><li class="name-child">Projektowanie i kompletna instalacja automatycznych systemów nawadniania</li><li class="name-child">Wykonanie systemów kroplowych i mikrozraszających</li><li class="name-child">Konserwacja systemów nawadniania, uruchomienie wiosenne i przygotowanie do zimy sprężarką</li><li class="name-child">Instalacje studzienne, pompy i podłączenie systemów zbierania wody deszczowej</li><li class="name-child">Naprawa systemów nawadniania, elektronika i ustawianie inteligentnego sterowania</li></ul>
+      </li><li class="name-parent"><strong>Szlifowanie podłóg</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Parkieciarz</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Zwalczanie gryzoni i owadów</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Wywóz gruzu</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Inżynier konstruktor</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Wykonawca izolacji termicznych, akustycznych i przeciwwodnych</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Sprzątanie domu i mieszkania</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Układanie kostki brukowej</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Dekarz</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Szklarstwo i obróbka szkła</strong>
+        <ul class="name-children"><li class="name-child">Awaryjne szklenie okien i wymiana szyb zespolonych</li><li class="name-child">Szklenie witryn i wymiana wielkoformatowych szyb (B2B)</li><li class="name-child">Wykonywanie luster na zamówienie, cięcie na wymiar i montaż luster ściennych</li><li class="name-child">Szklane kabiny prysznicowe, drzwi i ściany na zamówienie</li><li class="name-child">Montaż balustrad, zadaszeń i podłóg ze szkła</li><li class="name-child">Obróbka szkła na wymiar do paneli kuchennych i mebli</li></ul>
+      </li><li class="name-parent"><strong>Mistrz kowalski</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Elektryk</strong>
+        <ul class="name-children"><li class="name-child">Kompleksowa modernizacja instalacji elektrycznej i instalacja podstawowa</li><li class="name-child">Usuwanie usterek, szybki serwis i lokalizacja zwarć</li><li class="name-child">Montaż osprzętu i podłączanie odbiorników</li><li class="name-child">Elektryk uprawniony i zwiększenie mocy przyłączeniowej</li><li class="name-child">Systemy inteligentnego domu i automatyzacja</li><li class="name-child">Sieci niskoprądowe, kamery i domofony</li><li class="name-child">Montaż i konserwacja systemów fotowoltaicznych</li><li class="name-child">Montaż stacji ładowania pojazdów elektrycznych</li><li class="name-child">Weryfikacja ochrony przeciwporażeniowej, zgodności z normami i ochrony przeciwpożarowej</li><li class="name-child">Wykonanie ochrony odgromowej i przeciwprzepięciowej</li><li class="name-child">Pomiary pól elektromagnetycznych i ekranowanie</li><li class="name-child">Oświetlenie ogrodowe i basenowe, oświetlenie dekoracyjne kostki i elewacji</li><li class="name-child">Instalacje elektryczne przemysłowe, oświetlenie hali i kompensacja mocy biernej</li></ul>
+      </li><li class="name-parent"><strong>Instalator wodno-gazowo-grzewczy i technika instalacyjna</strong>
+        <ul class="name-children"><li class="name-child">Usuwanie awarii pęknięcia rury i lokalizacja pęknięć rur aparaturą</li><li class="name-child">Usuwanie zatorów i inspekcja kamerą rur</li><li class="name-child">Instalacje wodne i wymiana armatury sanitarnej (bateria, WC, wanna)</li><li class="name-child">Naprawa, konserwacja i serwis urządzeń gazowych</li><li class="name-child">Projektowanie sieci gazowych, uzgodnienia i odbiór techniczny</li><li class="name-child">Montaż grzejników i ogrzewania podłogowego oraz płukanie instalacji</li><li class="name-child">Systemy ogrzewania z pompą ciepła i na bazie klimatyzacji</li><li class="name-child">Montaż, odkamienianie i wymiana bojlera (gaz i elektryczny)</li><li class="name-child">Instalacja systemów zmiękczania wody i oczyszczania wody pitnej</li><li class="name-child">Instalacje przemysłowe, ciepłownictwo i montaż sieci rurowych B2B</li><li class="name-child">Wkłady kominowe, kominy do kotłów kondensacyjnych i kontrola kamerą</li><li class="name-child">Odpowietrzanie, regulacja i strefowanie ogrzewania podłogowego i ściennego</li><li class="name-child">Podłączanie urządzeń AGD i potwierdzenie montażu w karcie gwarancyjnej</li><li class="name-child">Uruchamianie pieców na pellet, przenośnych kominków i pieców nadmuchowych</li></ul>
+      </li><li class="name-parent"><strong>Ślusarz zamków i drzwi</strong>
+        <ul class="name-children"></ul>
+      </li></ul></section><section class="name-group"><h3>Motoryzacja i transport</h3>
+      <ul class="name-parents"><li class="name-parent"><strong>Centrum demontażu samochodów</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Lakiernik samochodowy</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Oklejanie samochodów folią</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Tapicer samochodowy</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Montaż i serwis klimatyzacji samochodowej</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Kosmetyka samochodowa i myjnia samochodowa</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Pomoc drogowa i holowanie</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Salon samochodowy</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Mechanik samochodowy</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Naprawa szyb samochodowych i przedniej szyby</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Elektryk samochodowy</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Diagnostyka samochodowa</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Regulacja geometrii kół</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Wulkanizator</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Mechanik samochodów ciężarowych i przyczep</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Blacharz samochodowy</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Mechanik motocykli i skuterów</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Przygotowanie i przeprowadzanie badania technicznego</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Mechanik samochodów ciężarowych</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Myjnia samochodów ciężarowych</strong>
+        <ul class="name-children"></ul>
+      </li></ul></section><section class="name-group"><h3>Pozostałe usługi</h3>
+      <ul class="name-parents"><li class="name-parent"><strong>Druk 3D</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Hotel dla zwierząt i pensjonat dla zwierząt</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Lekarz weterynarii</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Wyprowadzanie i opieka nad zwierzętami</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Niania i opieka nad dziećmi</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Doradca ubezpieczeniowy</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Mistrz ceremonii i starosta weselny</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Szewc</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Pomoc domowa i prowadzenie domu</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Cukiernik</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Dietetyk</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Masaż leczniczy</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Organizator wesel</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Malarz i grafik</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Fryzjer</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Tłumacz i tłumacz ustny</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Fotograf i wideograf</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Usługa kurierska</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Opiekun i pielęgniarz</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Pobieranie krwi w domu</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Usuwanie niebezpiecznych drzew</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Haft i szycie</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Przewodnik turystyczny</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Opieka nad osobami starszymi</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Informatyk i programista WWW</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Instruktor jogi i pilatesu</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Mechanik rowerowy</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Kremacja zwierząt domowych</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Mały sklep i handel detaliczny</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Przeprowadzki</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Koszenie trawnika</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Księgowy i doradca podatkowy</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Manikiur i pielęgnacja paznokci</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Rzeczoznawca majątkowy</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Obsługa mediów społecznościowych</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Pośrednictwo nieruchomości</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Tresura psów</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Sprzątanie przemysłowe</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Pielęgnacja psów</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Dzienna opieka nad psami</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Logistyka i organizacja transportu</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Masażysta</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Czyszczenie tapicerki</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Naprawa telefonów komórkowych</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Przedłużanie rzęs</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Nauczyciel języków obcych</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Zegarmistrz</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Ochrona i dozór</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Kelner i obsługa kelnerska</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Psycholog</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Organizator wydarzeń</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Technika eventowa</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Opieka nad grobami</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Wykonawca pomników nagrobnych</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Makijaż permanentny</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Usługa kierowcy</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Kucharz i catering</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Transport i przewóz</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Recepcjonista hotelowy</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Pokojowa hotelowa</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Serwis komputerowy</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Trener personalny</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Tatuator</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Czyszczenie dywanów</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Turystyka i organizacja podróży</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Adwokat i doradca prawny</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Krawiec i krawcowa</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Administrator wspólnoty mieszkaniowej</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Florysta i sklep z kwiatami</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Muzyk i DJ</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Transport drewna opałowego</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Pralnia chemiczna i pralnia</strong>
+        <ul class="name-children"></ul>
+      </li></ul></section>
+  </section>
     <footer class="footer"><span><strong>dobrymistrz.pl</strong> · Katalog zawodów · wkrótce</span><span>W przygotowaniu — z szacunkiem do dobrze wykonanej pracy.</span></footer>
   </main>
   <script>

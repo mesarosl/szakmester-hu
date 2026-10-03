@@ -1,0 +1,21 @@
+{
+  "id": "reteaua-europeana",
+  "title": "Rețeaua noastră europeană de portale de muncă",
+  "intro": "Masterbun.ro este în pregătire și face parte din rețeaua noastră de portale pentru căutarea de locuri de muncă, meșteri și lucrări. Scopul rețelei este să conecteze persoanele care caută muncă, profesioniștii și clienții, în propria țară și în Europa.",
+  "whereHeading": "Unde ne găsești",
+  "availableLabel": "Site al rețelei",
+  "prelaunchLabel": "Pagină de prezentare · în pregătire",
+  "sites": [
+    {"domain":"szakmester.hu","url":"https://www.szakmester.hu/","country":"Ungaria","prelaunch":false},
+    {"domain":"fachmeister.eu","url":"https://www.fachmeister.eu/","country":"Austria și Germania","prelaunch":false},
+    {"domain":"mojmajstor.eu","url":"https://www.mojmajstor.eu/","country":"Slovenia, Croația, Serbia, Bosnia și Herțegovina, Muntenegru și Macedonia de Nord","prelaunch":false},
+    {"domain":"werkbijons.eu","url":"https://www.werkbijons.eu/","country":"Țările de Jos","prelaunch":false},
+    {"domain":"masterbun.ro","url":"https://masterbun.ro/","country":"România","prelaunch":true},
+    {"domain":"dobrymistrz.pl","url":null,"country":"Polonia","prelaunch":true},
+    {"domain":"mastrolavoro.it","url":null,"country":"Italia","prelaunch":true}
+  ],
+  "voteHeading": "Votează pentru extinderea rețelei",
+  "voteText": "Poți susține extinderea rețelei votând pentru țările în care ai dori să fim prezenți. Votul se desfășoară pe Szakmester.hu, în partea de jos a paginii. Obiectivul este de 1.000 de voturi pentru fiecare țară; acesta nu reprezintă o dată de lansare.",
+  "voteLinkLabel": "Deschide Szakmester.hu și votează în partea de jos a paginii",
+  "voteUrl": "https://www.szakmester.hu/"
+}

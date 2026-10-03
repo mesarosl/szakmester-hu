@@ -1713,3 +1713,17 @@ mtime_ms = 1790987618427
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/34e1127f-2ae3-4c96-83ad-388bab597993/262ce808-9429-430a-8a4b-a52753e30622"
 storage_version_token = "1790987673640648"
 content_type = "text/html"
+
+[[outputs]]
+id = "6ySTnlFPXCOXFQkIBkR6D"
+uri = "file://artifacts/mastrolavoro/public/index.html"
+type = "html"
+title = "Mastrolavoro.it – olasz bemutatóoldal"
+description = "A teljes, önálló bemutató HTML. Ugyanaz a megjelenés, mint az előnézetben; a Loopia-webhely létrehozása után index.html néven feltölthető."
+logical_id = "50ec65ba-8cc9-4cc1-8b16-1958a29f1b49"
+content_hash = "sha256:8ebb850e81a079935236dfba9b408b0d2d50c160c962ca961c4e8a96d198f2a5"
+size = 13708
+mtime_ms = 1791025241272
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/50ec65ba-8cc9-4cc1-8b16-1958a29f1b49/e2d0ce3c-d745-4a6b-b70d-b2f225423e81"
+storage_version_token = "1791025442484111"
+content_type = "text/html"

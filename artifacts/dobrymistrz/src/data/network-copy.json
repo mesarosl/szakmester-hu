@@ -1,0 +1,21 @@
+{
+  "id": "europejska-siec",
+  "title": "Nasza europejska sieć portali pracy",
+  "intro": "Dobrymistrz.pl jest w przygotowaniu i należy do naszej sieci portali służących do szukania pracy, fachowców i zleceń. Celem sieci jest łączenie osób szukających pracy, specjalistów i klientów we własnym kraju oraz w Europie.",
+  "whereHeading": "Gdzie nas znaleźć",
+  "availableLabel": "Strona naszej sieci",
+  "prelaunchLabel": "Strona zapowiedzi · w przygotowaniu",
+  "sites": [
+    {"domain":"szakmester.hu","url":"https://www.szakmester.hu/","country":"Węgry","prelaunch":false},
+    {"domain":"fachmeister.eu","url":"https://www.fachmeister.eu/","country":"Austria i Niemcy","prelaunch":false},
+    {"domain":"mojmajstor.eu","url":"https://www.mojmajstor.eu/","country":"Słowenia, Chorwacja, Serbia, Bośnia i Hercegowina, Czarnogóra i Macedonia Północna","prelaunch":false},
+    {"domain":"werkbijons.eu","url":"https://www.werkbijons.eu/","country":"Holandia","prelaunch":false},
+    {"domain":"masterbun.ro","url":"https://masterbun.ro/","country":"Rumunia","prelaunch":true},
+    {"domain":"dobrymistrz.pl","url":null,"country":"Polska","prelaunch":true},
+    {"domain":"mastrolavoro.it","url":null,"country":"Włochy","prelaunch":true}
+  ],
+  "voteHeading": "Zagłosuj na rozwój sieci",
+  "voteText": "Możesz wesprzeć rozwój sieci, głosując na kraje, w których chcesz nas zobaczyć. Głosowanie znajduje się na dole strony Szakmester.hu. Celem jest 1 000 głosów dla każdego kraju; nie jest to obietnica terminu uruchomienia.",
+  "voteLinkLabel": "Otwórz Szakmester.hu i zagłosuj na dole strony",
+  "voteUrl": "https://www.szakmester.hu/"
+}

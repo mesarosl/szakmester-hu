@@ -11,46 +11,47 @@
   <meta property="og:title" content="masterbun.ro — În curând, locul meșterilor români">
   <meta property="og:description" content="În curând, masterbun.ro va aduce mai aproape meșterii români, proiectele, oportunitățile de lucru și produsele lor.">
   <meta property="og:url" content="https://masterbun.ro/">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='9' fill='%2325362b'/%3E%3Ctext x='24' y='31' text-anchor='middle' font-family='Georgia,serif' font-size='21' fill='%23f5f1e8'%3EMB%3C/text%3E%3C/svg%3E">
+   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='9' fill='%230f1f4a'/%3E%3Ctext x='24' y='32' text-anchor='middle' font-family='system-ui,sans-serif' font-size='19' font-weight='900' fill='%23f97316'%3EMB%3C/text%3E%3C/svg%3E">
   <title>masterbun.ro — În curând, locul meșterilor români</title>
   <style>
 :root {
-  --background: 42 36% 94%;
-  --foreground: 166 24% 16%;
-  --border: 37 19% 79%;
-  --card: 43 38% 97%;
-  --card-foreground: 166 24% 16%;
-  --card-border: 37 19% 79%;
-  --sidebar: 42 36% 94%;
-  --sidebar-foreground: 166 24% 16%;
-  --sidebar-border: 37 19% 79%;
-  --sidebar-primary: 166 24% 16%;
-  --sidebar-primary-foreground: 42 36% 94%;
-  --sidebar-accent: 15 69% 50%;
-  --sidebar-accent-foreground: 42 36% 94%;
-  --sidebar-ring: 15 69% 50%;
-  --popover: 43 38% 97%;
-  --popover-foreground: 166 24% 16%;
-  --popover-border: 37 19% 79%;
-  --primary: 166 24% 16%;
-  --primary-foreground: 42 36% 94%;
-  --secondary: 39 22% 87%;
-  --secondary-foreground: 166 24% 16%;
-  --muted: 39 22% 87%;
-  --muted-foreground: 165 10% 39%;
-  --accent: 15 69% 50%;
-  --accent-foreground: 42 36% 94%;
+  --network-border: rgba(15,31,74,.18);
+  --background: 42 36% 96%;
+  --foreground: 224 66% 18%;
+  --border: 220 20% 80%;
+  --card: 42 40% 98%;
+  --card-foreground: 224 66% 18%;
+  --card-border: 220 20% 80%;
+  --sidebar: 42 36% 96%;
+  --sidebar-foreground: 224 66% 18%;
+  --sidebar-border: 220 20% 80%;
+  --sidebar-primary: 224 66% 18%;
+  --sidebar-primary-foreground: 42 36% 96%;
+  --sidebar-accent: 24 94% 53%;
+  --sidebar-accent-foreground: 42 36% 96%;
+  --sidebar-ring: 24 94% 53%;
+  --popover: 42 40% 98%;
+  --popover-foreground: 224 66% 18%;
+  --popover-border: 220 20% 80%;
+  --primary: 224 66% 18%;
+  --primary-foreground: 42 36% 96%;
+  --secondary: 219 28% 91%;
+  --secondary-foreground: 224 66% 18%;
+  --muted: 219 28% 91%;
+  --muted-foreground: 220 16% 42%;
+  --accent: 24 94% 53%;
+  --accent-foreground: 224 66% 18%;
   --destructive: 4 62% 43%;
   --destructive-foreground: 42 36% 94%;
-  --input: 37 19% 79%;
-  --ring: 15 69% 50%;
-  --chart-1: 15 69% 50%;
-  --chart-2: 166 24% 16%;
-  --chart-3: 41 65% 56%;
-  --chart-4: 144 22% 49%;
-  --chart-5: 5 40% 62%;
-  --app-font-sans: 'Avenir Next', Avenir, 'Segoe UI', sans-serif;
-  --app-font-serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  --input: 220 20% 80%;
+  --ring: 24 94% 53%;
+  --chart-1: 24 94% 53%;
+  --chart-2: 224 66% 18%;
+  --chart-3: 219 48% 50%;
+  --chart-4: 39 79% 63%;
+  --chart-5: 7 70% 59%;
+  --app-font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --app-font-serif: ui-serif, Georgia, "Times New Roman", serif;
   --app-font-mono: 'SFMono-Regular', Consolas, monospace;
   --radius: 0.5rem;
   font-family: var(--app-font-sans);
@@ -58,31 +59,31 @@
 }
 
 .dark {
-  --background: 166 24% 12%;
-  --foreground: 42 36% 94%;
-  --border: 165 13% 30%;
-  --card: 166 21% 16%;
-  --card-foreground: 42 36% 94%;
-  --card-border: 165 13% 30%;
-  --sidebar: 166 24% 12%;
-  --sidebar-foreground: 42 36% 94%;
-  --sidebar-border: 165 13% 30%;
-  --sidebar-primary: 42 36% 94%;
-  --sidebar-primary-foreground: 166 24% 12%;
-  --sidebar-accent: 15 69% 50%;
-  --sidebar-accent-foreground: 42 36% 94%;
-  --sidebar-ring: 15 69% 50%;
-  --popover: 166 21% 16%;
-  --popover-foreground: 42 36% 94%;
-  --popover-border: 165 13% 30%;
-  --primary: 42 36% 94%;
-  --primary-foreground: 166 24% 12%;
-  --secondary: 165 13% 24%;
-  --secondary-foreground: 42 36% 94%;
-  --muted: 165 13% 24%;
-  --muted-foreground: 165 10% 68%;
-  --accent: 15 69% 50%;
-  --accent-foreground: 42 36% 94%;
+  --background: 224 48% 11%;
+  --foreground: 42 36% 96%;
+  --border: 220 24% 30%;
+  --card: 224 48% 15%;
+  --card-foreground: 42 36% 96%;
+  --card-border: 220 24% 30%;
+  --sidebar: 224 48% 11%;
+  --sidebar-foreground: 42 36% 96%;
+  --sidebar-border: 220 24% 30%;
+  --sidebar-primary: 42 36% 96%;
+  --sidebar-primary-foreground: 224 48% 11%;
+  --sidebar-accent: 24 94% 53%;
+  --sidebar-accent-foreground: 42 36% 96%;
+  --sidebar-ring: 24 94% 53%;
+  --popover: 224 48% 15%;
+  --popover-foreground: 42 36% 96%;
+  --popover-border: 220 24% 30%;
+  --primary: 42 36% 96%;
+  --primary-foreground: 224 48% 11%;
+  --secondary: 220 24% 23%;
+  --secondary-foreground: 42 36% 96%;
+  --muted: 220 24% 23%;
+  --muted-foreground: 220 18% 70%;
+  --accent: 24 94% 53%;
+  --accent-foreground: 42 36% 96%;
   --destructive: 4 62% 43%;
   --destructive-foreground: 42 36% 94%;
   --input: 165 13% 30%;
@@ -477,15 +478,166 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .closing { grid-template-columns: 1fr; padding-top: 58px; padding-bottom: 50px; }
   .footer { flex-direction: column; gap: 7px; }
 }
+.category-names { max-width: 1280px; margin: 0 auto; padding: 64px 72px; border-top: 1px solid rgba(32,54,48,.18); }
+.network-info { max-width: 1280px; margin: 0 auto; padding: 64px 72px; border-top: 1px solid var(--network-border); }
+.network-info h2 { font-family: var(--app-font-serif); font-size: clamp(28px,4vw,46px); margin: 0 0 24px; }
+.network-info h3 { font-size: 21px; margin: 28px 0 16px; }
+.network-info p { max-width: 950px; color: #53685e; line-height: 1.75; }
+.network-info a { color: #9b402b; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.network-info a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.network-sites { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px 32px; list-style: none; padding: 0; }
+.network-sites li { display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--network-border); padding: 0 0 20px; }
+.network-sites span { line-height: 1.6; }.network-sites small { color: #53685e; }
+.network-vote { margin-top: 32px; border-left: 3px solid #bd593c; padding: 0 0 8px 24px; }
+html:has(.network-info:target) { scroll-behavior: auto; }
+@media (max-width: 800px) { .network-info { padding: 48px 32px; } .network-sites { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 600px) { .network-info { padding: 40px 24px; } .network-sites { grid-template-columns: 1fr; } }
+html:has(.category-names:target) { scroll-behavior: auto; }
+.category-names h2 { font-family: var(--app-font-serif); font-size: clamp(28px,4vw,46px); margin: 0 0 36px; }
+.name-group { margin-bottom: 40px; }
+.name-group h3 { font-size: 21px; margin: 0 0 20px; }
+.name-parents { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px 32px; padding: 0; list-style: none; }
+.name-parent { min-width: 0; break-inside: avoid; overflow-wrap: anywhere; font-size: 15px; line-height: 1.6; }
+.name-children { margin: 8px 0 0; padding-left: 20px; list-style: disc; color: #53685e; font-size: 14px; }
+@media (max-width: 800px) { .category-names { padding: 48px 32px; } .name-parents { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 600px) { .category-names { padding: 40px 24px; } .name-parents { grid-template-columns: 1fr; } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
+/* Shared European portal family identity: ink navy, signal orange, paper. */
+:root { --brand-navy: #0f1f4a; --brand-orange: #f97316; --paper: #f5f4ee; --paper-blue: #e9edf5; }
+body { background: var(--paper); color: var(--brand-navy); }
+::selection { background: var(--brand-orange); color: #fffaf2; }
+.topbar {
+  max-width: none;
+  padding: 19px clamp(22px, calc((100vw - 1260px) / 2), 88px);
+  background: var(--brand-navy);
+  border-bottom: 3px solid var(--brand-orange);
+}
+.brand { gap: 0; }
+.brand-mark {
+  display: inline-flex;
+  width: auto;
+  height: auto;
+  flex: none;
+  align-items: baseline;
+  gap: .17em;
+  color: #fffaf2;
+  font-family: var(--app-font-sans);
+  font-size: 23px;
+  font-weight: 950;
+  line-height: .9;
+  letter-spacing: -.085em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.wordmark-first { color: var(--brand-orange); }
+.wordmark-second { color: #fffaf2; }
+.wordmark-domain { margin-left: .08em; color: #d8dfef; font-size: .35em; font-weight: 800; letter-spacing: .04em; }
+.top-note { color: #dce3f2; }
+.status-dot { background: var(--brand-orange); box-shadow: 0 0 0 4px rgba(249,115,22,.16); }
+.hero { min-height: 570px; background: #f5f4ee; }
+.hero::before {
+  opacity: .55;
+  background-image: radial-gradient(rgba(15,31,74,.24) .65px, transparent .65px);
+  background-size: 9px 9px;
+  mask-image: linear-gradient(90deg, transparent 3%, #000 53%, transparent 100%);
+}
+.eyebrow, .section-kicker { color: #bd4a0c; }
+.hero h1 { color: var(--brand-navy); font-family: var(--app-font-sans); font-weight: 850; letter-spacing: -.075em; }
+.hero h1 em { color: var(--brand-orange); font-style: normal; font-weight: 850; }
+.hero-lead, .promise-intro, .purpose-row p, .network-info p { color: #4f5c78; }
+.hero-stamp {
+  border: 1px solid rgba(15,31,74,.3);
+  background: var(--brand-navy);
+  box-shadow: 14px 16px 0 rgba(15,31,74,.08);
+  transform: rotate(5deg);
+}
+.stamp-inner { border-color: rgba(249,115,22,.52); }
+.stamp-mark { width: auto; height: auto; flex: none; justify-content: center; font-size: clamp(19px, 2vw, 25px); margin-bottom: 19px; }
+.stamp-mark .wordmark-second { color: #fffaf2; }
+.stamp-mark .wordmark-domain { color: #c9d2e6; }
+.stamp-small, .stamp-bottom { color: #d1d9eb; }
+.stamp-main { color: #fffaf2; font-family: var(--app-font-sans); font-weight: 900; letter-spacing: -.075em; }
+.stamp-main strong { color: var(--brand-orange); font-weight: 900; }
+.ticker { color: #fffaf2; background: var(--brand-navy); border-color: var(--brand-navy); }
+.ticker-item::after { color: var(--brand-orange); }
+.promise { position: relative; }
+.purpose-list { border-color: rgba(15,31,74,.32); }
+.purpose-row { border-color: rgba(15,31,74,.17); }
+.purpose-number { color: var(--brand-orange); }
+.purpose-row h3, .promise h2, .catalogue h2, .network-info h2 { color: var(--brand-navy); }
+.purpose-row h3 { font-family: var(--app-font-sans); font-weight: 750; letter-spacing: -.04em; }
+.catalogue {
+  background: var(--paper-blue);
+  border-color: rgba(15,31,74,.18);
+}
+.catalogue h2, .network-info h2, .category-names h2 { font-family: var(--app-font-sans); font-weight: 850; letter-spacing: -.06em; }
+.catalogue-subtitle, .short-description, .child-description, .parent-description p { color: #56627c; }
+.catalogue-total { color: #56627c; }
+.catalogue-total strong { color: var(--brand-navy); font-family: var(--app-font-sans); font-weight: 850; }
+.catalogue-tools { border-color: rgba(15,31,74,.3); }
+.catalogue-search { border-color: #b9c3d6; background: #f9f8f3; color: var(--brand-navy); border-radius: 4px; }
+.catalogue-search:focus { border-color: var(--brand-orange); box-shadow: 0 0 0 2px rgba(249,115,22,.18); }
+.group-chip { border-color: #b9c3d6; color: #344466; border-radius: 3px; }
+.group-chip:hover, .group-chip.active { color: #fffaf2; background: var(--brand-navy); border-color: var(--brand-navy); }
+.results-line { color: #586581; }
+.results-line strong { color: var(--brand-navy); }
+.group-title { border-color: rgba(15,31,74,.3); }
+.group-index, .child-toggle { color: #c84f0d; }
+.group-title h3 { color: var(--brand-navy); font-family: var(--app-font-sans); font-weight: 800; }
+.parent-item { border-color: rgba(15,31,74,.15); }
+.parent-top h4 { color: var(--brand-navy); font-family: var(--app-font-sans); font-weight: 740; }
+.child-item { border-color: rgba(15,31,74,.12); }
+.child-name { color: #304269; }
+.parent-description summary { color: #b84b0b; }
+.catalogue-empty { color: #56627c; }
+.catalogue-empty strong { color: var(--brand-navy); font-family: var(--app-font-sans); font-weight: 800; }
+.catalogue-error { background: #fff1e7; border-color: #efb48e; color: #84320a; }
+.network-info, .category-names { border-color: rgba(15,31,74,.18); }
+.network-info h2, .category-names h2 { color: var(--brand-navy); }
+.network-info h3, .name-group h3 { color: var(--brand-navy); }
+.network-info a { color: #b84b0b; }
+.network-sites li { border-color: rgba(15,31,74,.18); }
+.network-sites small, .name-children { color: #56627c; }
+.network-vote { border-color: var(--brand-orange); }
+.name-parent { color: #304269; }
+.closing {
+  max-width: none;
+  padding-left: max(24px, calc((100% - 1116px) / 2));
+  padding-right: max(24px, calc((100% - 1116px) / 2));
+  background: var(--brand-navy);
+  color: #fffaf2;
+}
+.closing h2 { color: #fffaf2; font-family: var(--app-font-sans); font-weight: 850; }
+.closing h2 span { color: var(--brand-orange); }
+.closing-note { color: #d2daeb; }
+.closing-wordmark { font-size: 17px; }
+.closing-wordmark .brand-mark { font-size: 19px; }
+.footer { border-color: rgba(15,31,74,.2); color: #64708a; }
+.footer strong { color: var(--brand-navy); }
+.brand:focus-visible, .catalogue-search:focus-visible, .group-chip:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--brand-orange);
+  outline-offset: 4px;
+}
+.group-chip { transition: transform .18s ease, opacity .18s ease; }
+.group-chip:hover { transform: translateY(-1px); }
+@media (max-width: 600px) {
+  .topbar { padding: 17px 19px; }
+  .brand-mark { font-size: clamp(17px, 5vw, 20px); }
+  .top-note { font-size: 8px; }
+  .hero { padding-top: 59px; }
+  .hero h1 { font-size: clamp(49px, 13vw, 72px); }
+  .stamp-mark { font-size: 18px; }
+  .closing-wordmark .brand-mark { font-size: 18px; }
 }
   </style>
 </head>
 <body>
   <main class="site-shell">
     <header class="topbar">
-      <a class="brand" href="#top" aria-label="masterbun.ro, începutul paginii"><svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M8 35.5 24 7l16 28.5H8Z" stroke="currentColor" stroke-width="2.2"/><path d="m16 35.5 8-14.1 8 14.1M19.5 14.9h9" stroke="currentColor" stroke-width="2.2"/><path d="M24 21.4v14" stroke="currentColor" stroke-width="2.2"/></svg><span class="brand-name">masterbun<span>.ro</span></span></a>
+      <a class="brand" href="#top" aria-label="masterbun.ro, începutul paginii"><span class="brand-mark" aria-hidden="true"><span class="wordmark-first">MASTER</span><span class="wordmark-second">BUN</span><span class="wordmark-domain">.RO</span></span></a>
       <div class="top-note"><span class="status-dot" aria-hidden="true"></span>În curând</div>
     </header>
     <section class="hero" id="top">
@@ -496,9 +648,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
       </div>
       <div class="hero-stamp" aria-label="Masterbun.ro, în curând">
         <div class="stamp-inner">
-          <svg class="stamp-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M8 35.5 24 7l16 28.5H8Z" stroke="currentColor" stroke-width="2.2"/><path d="m16 35.5 8-14.1 8 14.1M19.5 14.9h9" stroke="currentColor" stroke-width="2.2"/><path d="M24 21.4v14" stroke="currentColor" stroke-width="2.2"/></svg>
+          <span class="brand-mark stamp-mark" aria-hidden="true"><span class="wordmark-first">MASTER</span><span class="wordmark-second">BUN</span><span class="wordmark-domain">.RO</span></span>
           <span class="stamp-small">România · Europa</span>
-          <span class="stamp-main">masterbun<strong>.ro</strong></span>
           <span class="stamp-bottom">pricepere, la locul ei</span>
         </div>
       </div>
@@ -537,6 +688,35 @@ button, a { -webkit-tap-highlight-color: transparent; }
       <p>Un magazin online în care cei care publică anunțuri își vor putea vinde produsele.</p>
     </article></div>
     </section>
+    <section class="network-info" id="reteaua-europeana" aria-labelledby="network-title">
+    <h2 id="network-title">Rețeaua noastră europeană de portale de muncă</h2><p>Masterbun.ro este în pregătire și face parte din rețeaua noastră de portale pentru căutarea de locuri de muncă, meșteri și lucrări. Scopul rețelei este să conecteze persoanele care caută muncă, profesioniștii și clienții, în propria țară și în Europa.</p>
+    <h3>Unde ne găsești</h3>
+    <ul class="network-sites"><li>
+      <strong><a href="https://www.szakmester.hu/">szakmester.hu</a></strong>
+      <span>Ungaria</span><small>Site al rețelei</small>
+    </li><li>
+      <strong><a href="https://www.fachmeister.eu/">fachmeister.eu</a></strong>
+      <span>Austria și Germania</span><small>Site al rețelei</small>
+    </li><li>
+      <strong><a href="https://www.mojmajstor.eu/">mojmajstor.eu</a></strong>
+      <span>Slovenia, Croația, Serbia, Bosnia și Herțegovina, Muntenegru și Macedonia de Nord</span><small>Site al rețelei</small>
+    </li><li>
+      <strong><a href="https://www.werkbijons.eu/">werkbijons.eu</a></strong>
+      <span>Țările de Jos</span><small>Site al rețelei</small>
+    </li><li>
+      <strong><a href="https://masterbun.ro/">masterbun.ro</a></strong>
+      <span>România</span><small>Pagină de prezentare · în pregătire</small>
+    </li><li>
+      <strong>dobrymistrz.pl</strong>
+      <span>Polonia</span><small>Pagină de prezentare · în pregătire</small>
+    </li><li>
+      <strong>mastrolavoro.it</strong>
+      <span>Italia</span><small>Pagină de prezentare · în pregătire</small>
+    </li></ul>
+    <aside class="network-vote"><h3>Votează pentru extinderea rețelei</h3><p>Poți susține extinderea rețelei votând pentru țările în care ai dori să fim prezenți. Votul se desfășoară pe Szakmester.hu, în partea de jos a paginii. Obiectivul este de 1.000 de voturi pentru fiecare țară; acesta nu reprezintă o dată de lansare.</p>
+      <a href="https://www.szakmester.hu/">Deschide Szakmester.hu și votează în partea de jos a paginii</a>
+    </aside>
+  </section>
     <section class="catalogue" id="catalog">
       <div class="catalogue-wrap">
         <div class="catalogue-heading">
@@ -2240,8 +2420,293 @@ După măsurarea din teren se întocmesc documentațiile oficiale avizate și pl
     </section>
     <section class="closing">
       <div><h2>Un loc pentru mâini pricepute și idei care prind formă.</h2><p class="closing-note">Masterbun.ro este în pregătire. Revenim în curând.</p></div>
-      <div class="closing-wordmark"><svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M8 35.5 24 7l16 28.5H8Z" stroke="currentColor" stroke-width="2.2"/><path d="m16 35.5 8-14.1 8 14.1M19.5 14.9h9" stroke="currentColor" stroke-width="2.2"/><path d="M24 21.4v14" stroke="currentColor" stroke-width="2.2"/></svg>masterbun.ro</div>
+      <div class="closing-wordmark"><span class="brand-mark" aria-hidden="true"><span class="wordmark-first">MASTER</span><span class="wordmark-second">BUN</span><span class="wordmark-domain">.RO</span></span></div>
     </section>
+    <section class="category-names" id="categorii-si-subcategorii" aria-labelledby="category-names-title">
+    <h2 id="category-names-title">Toate categoriile și subcategoriile</h2>
+    <section class="name-group"><h3>Casă și locuință</h3>
+      <ul class="name-parents"><li class="name-parent"><strong>Tâmplar</strong>
+        <ul class="name-children"><li class="name-child">Mobilă la comandă</li><li class="name-child">Mobilier de bucătărie și sufragerie</li><li class="name-child">Dulapuri încastrate și garderobe</li><li class="name-child">Mobilier de birou</li><li class="name-child">Mobilier pentru camera de zi și dormitor</li><li class="name-child">Mobilier de baie</li><li class="name-child">Uși și ferestre</li><li class="name-child">Scări și balustrade</li><li class="name-child">Montaj de parchet și pardoseli calde</li><li class="name-child">Terasă, adăpost auto și copertină</li><li class="name-child">Garduri și mobilier de grădină</li><li class="name-child">Reparații de mobilier</li><li class="name-child">Asamblare mobilier</li></ul>
+      </li><li class="name-parent"><strong>Dulgher</strong>
+        <ul class="name-children"><li class="name-child">Construcția unei structuri noi de acoperiș</li><li class="name-child">Reabilitarea și înlocuirea acoperișului</li><li class="name-child">Copertine pentru mașini și garaje</li><li class="name-child">Pergole, terase și marchize</li><li class="name-child">Montaj de construcții ușoare și case din lemn</li><li class="name-child">Amenajare și izolare mansardă</li></ul>
+      </li><li class="name-parent"><strong>Tinichigiu</strong>
+        <ul class="name-children"><li class="name-child">Montaj, reparație și curățare de jgheaburi</li><li class="name-child">Învelitori metalice din tablă și acoperișuri fălțuite</li><li class="name-child">Intervenții de urgență și repararea pagubelor produse de furtună</li><li class="name-child">Lucrări speciale de tinichigerie și ornamente metalice</li><li class="name-child">Lucrări de tablă la coșuri de fum și ventilații</li><li class="name-child">Montaj și etanșare pentru ferestre de acoperiș</li><li class="name-child">Confecționare și montare de glafuri și acoperiri de perete</li></ul>
+      </li><li class="name-parent"><strong>Arhitect de interior</strong>
+        <ul class="name-children"><li class="name-child">Proiectare completă de apartamente și case</li><li class="name-child">Proiectare de bucătărie și baie</li><li class="name-child">Vizualizare 3D și imagini fotorealiste</li><li class="name-child">Documentație de execuție și tehnică pentru instalații</li><li class="name-child">Supraveghere de proiectare și management de proiect</li><li class="name-child">Selecția materialelor și centralizatorul de produse</li></ul>
+      </li><li class="name-parent"><strong>Lucrări de beton și tehnologia betonului</strong>
+        <ul class="name-children"><li class="name-child">Turnarea fundațiilor, a fundațiilor tip placă și a betoanelor structurale</li><li class="name-child">Betonări exterioare, alei și locuri de parcare</li><li class="name-child">Beton aparent și placări decorative din beton</li><li class="name-child">Tehnologii speciale de beton și beton etanș la apă</li><li class="name-child">Găurire în beton, tăiere în beton și tehnologie diamantată</li><li class="name-child">Reparații și injectări ale structurilor din beton</li><li class="name-child">Producția de beton de transport și stații de betoane</li><li class="name-child">Transport cu autobetoniera</li><li class="name-child">Pomparea betonului</li><li class="name-child">Cofrare și schelărie</li><li class="name-child">Prelucrarea armăturii</li><li class="name-child">Elemente prefabricate din beton și transportul acestora</li></ul>
+      </li><li class="name-parent"><strong>Montator de pardoseli și placări</strong>
+        <ul class="name-children"><li class="name-child">Placări ceramice pentru băi și spații umede</li><li class="name-child">Placări ceramice pentru terase și exterior</li><li class="name-child">Placarea plăcilor de mari dimensiuni</li><li class="name-child">Montaj de pardoseli calde</li><li class="name-child">Montaj și renovare de parchet tradițional</li><li class="name-child">Nivelarea stratului suport și pregătirea suprafeței</li><li class="name-child">Pavare și placări exterioare</li></ul>
+      </li><li class="name-parent"><strong>Construcție de sobe, sobe de teracotă și șeminee</strong>
+        <ul class="name-children"><li class="name-child">Proiectarea și construirea unei sobe de teracotă noi</li><li class="name-child">Desfacerea, repararea și curățarea periodică a sobei de teracotă</li><li class="name-child">Montarea șemineelor și realizarea șemineelor decorative personalizate</li><li class="name-child">Construirea bucătăriilor de grădină, a cuptoarelor și a grătarelor</li></ul>
+      </li><li class="name-parent"><strong>Desfundare canalizare</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Consultanță energetică și certificat energetic</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Inspector tehnic de șantier</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Arhitect</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Demolări de clădiri</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Instalații pentru clădiri</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Zugrav, vopsitor și tapetar</strong>
+        <ul class="name-children"><li class="name-child">Vopsirea pereților interiori și zugrăvire de întreținere</li><li class="name-child">Gletuire și repararea pereților</li><li class="name-child">Tapetare (hârtie, vinil și fototapet)</li><li class="name-child">Vopsire în email și lacuire pentru uși, ferestre, calorifere și garduri</li><li class="name-child">Pictură decorativă și stucatură</li><li class="name-child">Vopsirea fațadelor și a pereților exteriori</li></ul>
+      </li><li class="name-parent"><strong>Topografie și geodezie</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Terasamente, nivelare mecanizată și săpături pentru fundații</strong>
+        <ul class="name-children"><li class="name-child">Săpături pentru fundații continue, excavație pentru bloc de subsol și bazin de piscină</li><li class="name-child">Nivelație brută și fină a terenului, egalizarea solului</li><li class="name-child">Săpături de șanțuri, realizare trasee pentru utilități și drenaj</li><li class="name-child">Frezare de cioate, îndepărtarea rădăcinilor și tocarea forestieră</li><li class="name-child">Îndepărtarea pământului și a molozului, transportul deșeurilor inerte și încărcarea în containere</li></ul>
+      </li><li class="name-parent"><strong>Antreprenor general</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Montaj gips-carton și construcții uscate</strong>
+        <ul class="name-children"><li class="name-child">Construire de pereți de compartimentare și separare a spațiilor</li><li class="name-child">Executarea plafoanelor false și coborârea tavanului</li><li class="name-child">Amenajarea și placarea mansardei</li><li class="name-child">Mascarea corpurilor de iluminat și insule LED</li><li class="name-child">Mascarea țevilor și a coloanelor de instalații</li><li class="name-child">Tencuire uscată cu gips-carton prin lipire pe perete</li></ul>
+      </li><li class="name-parent"><strong>Service și reparații electrocasnice</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Tapițer</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Coșar</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Amenajare de grădini și peisagistică</strong>
+        <ul class="name-children"><li class="name-child">Proiectare completă de grădină și consultanță de stil</li><li class="name-child">Construirea iazurilor de grădină, a cascadelelor decorative și a iazurilor bio pentru înot</li><li class="name-child">Construirea acoperișurilor verzi, a grădinilor de acoperiș extensive și intensive</li></ul>
+      </li><li class="name-parent"><strong>Grădinar, întreținere de grădini și înființare de gazon</strong>
+        <ul class="name-children"><li class="name-child">Montarea gazonului rulou, însămânțarea gazonului și așezarea plasei anti-cârtițe</li><li class="name-child">Curățarea terenurilor neglijate, defrișarea vegetației și transportul deșeurilor verzi</li><li class="name-child">Întreținere periodică și ocazională a grădinii</li><li class="name-child">Scarificarea gazonului, completarea nutrienților și combaterea buruienilor</li><li class="name-child">Tăierea arborilor periculoși, curățarea crengilor și lucrări arboricole la înălțime</li><li class="name-child">Plantarea plantelor, tăierea pomilor fructiferi și stropirea</li></ul>
+      </li><li class="name-parent"><strong>Montaj climatizare și tehnică de ventilare</strong>
+        <ul class="name-children"><li class="name-child">Montarea aparatelor de aer condiționat split și multisplit pentru locuințe</li><li class="name-child">Curățarea, întreținerea și dezinfectarea antibacteriană a climatizării</li><li class="name-child">Reparații de climatizare, citirea codurilor de eroare și completarea agentului frigorific</li><li class="name-child">Instalații de ventilație industrială, sisteme de aerisire și mecanică VRV/VRF (B2B)</li></ul>
+      </li><li class="name-parent"><strong>Zidar</strong>
+        <ul class="name-children"><li class="name-child">Zidărie și construire de pereți despărțitori</li><li class="name-child">Tencuire și netezire a pereților</li><li class="name-child">Turnare beton, realizare strat suport și șapă</li><li class="name-child">Construire de garduri și lucrări la soclu</li><li class="name-child">Reparații minore de zidărie și demolări</li></ul>
+      </li><li class="name-parent"><strong>Forare și curățare puțuri</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Lăcătuș</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Decorator de interior</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Evacuare de obiecte vechi și transport de deșeuri</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Constructor și întreținător de piscine</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Ferestre, uși și sisteme de umbrire</strong>
+        <ul class="name-children"><li class="name-child">Montaj și înlocuire de ferestre și uși din plastic</li><li class="name-child">Fabricarea și montarea tâmplăriei din lemn și aluminiu premium</li><li class="name-child">Montajul, repararea și motorizarea rulourilor exterioare</li><li class="name-child">Jaluzele exterioare, obloane și alte sisteme moderne de umbrire exterioară</li><li class="name-child">Montarea și repararea plaselor de insecte</li><li class="name-child">Umbrire interioară</li><li class="name-child">Copertine, pergole și umbrire pentru terase</li><li class="name-child">Reparații, etanșare, schimbare de yale și reglare de ferestre și uși</li><li class="name-child">Montaj, automatizare și service pentru uși de garaj</li></ul>
+      </li><li class="name-parent"><strong>Pardoseli din rășină și pardoseli industriale</strong>
+        <ul class="name-children"><li class="name-child">Pardoseli din rășină pentru garaje și ateliere</li><li class="name-child">Pardoseli decorative turnate din rășină pentru locuințe</li><li class="name-child">Pardoseli din rășină rezistente la substanțe chimice și ESD (antistatice)</li></ul>
+      </li><li class="name-parent"><strong>Sisteme de irigații și tehnică de irigare</strong>
+        <ul class="name-children"><li class="name-child">Proiectarea și instalarea completă a sistemelor automate de irigații</li><li class="name-child">Execuția sistemelor de picurare și microaspersie</li><li class="name-child">Mentenanța sistemelor de irigații, pornire de primăvară și pregătire pentru iarnă cu compresor</li><li class="name-child">Instalații pentru puțuri, pompe și racordarea sistemelor de colectare a apei pluviale</li><li class="name-child">Reparații la sistemele de irigații, electronică și reglarea controlului inteligent</li></ul>
+      </li><li class="name-parent"><strong>Șlefuire de pardoseală</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Parchetar</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Deratizare și dezinsecție</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Evacuare moloz</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Inginer structurist</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Izolator termic, fonic și hidroizolator</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Curățenie casă și apartament</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Pavaj cu dale</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Acoperișar</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Geamgerie și prelucrarea sticlei</strong>
+        <ul class="name-children"><li class="name-child">Montaj de urgență al geamurilor și înlocuire de geam termoizolant</li><li class="name-child">Montaj de geamuri pentru vitrine și înlocuire de panouri mari din sticlă (B2B)</li><li class="name-child">Realizarea de oglinzi la comandă, tăiere la dimensiune și montaj de oglinzi pe perete</li><li class="name-child">Cabine de duș din sticlă, uși și pereți din sticlă la comandă</li><li class="name-child">Execuția de balustrade din sticlă, copertine din sticlă și sticlă circulabilă</li><li class="name-child">Prelucrare de sticlă la comandă pentru panouri de bucătărie și mobilier</li></ul>
+      </li><li class="name-parent"><strong>Fierărie</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Electrician</strong>
+        <ul class="name-children"><li class="name-child">Reabilitare completă a rețelei electrice și instalație de bază</li><li class="name-child">Depanare, service rapid și localizare de scurtcircuit</li><li class="name-child">Montaj de aparataj și racordarea consumatorilor</li><li class="name-child">Electrician autorizat și majorare de putere</li><li class="name-child">Sisteme de casă inteligentă și automatizare</li><li class="name-child">Rețele de curenți slabi, camere și interfoane</li><li class="name-child">Montaj și întreținere a sistemelor fotovoltaice</li><li class="name-child">Montaj de stații de încărcare pentru autovehicule electrice</li><li class="name-child">Verificarea protecției împotriva atingerii, a conformității cu normele și a protecției la incendiu</li><li class="name-child">Realizarea protecției la trăsnet și a protecției la supratensiune</li><li class="name-child">Măsurarea câmpurilor electromagnetice și ecranare electromagnetică</li><li class="name-child">Iluminat de grădină și de piscină, iluminat decorativ pentru pavaj și fațadă</li><li class="name-child">Instalații electrice industriale, iluminat de hală și compensarea factorului de putere</li></ul>
+      </li><li class="name-parent"><strong>Instalator apă-gaz-încălzire și instalații tehnice</strong>
+        <ul class="name-children"><li class="name-child">Intervenție de urgență la avarie de conductă și localizarea cu aparatură a fisurii în conductă</li><li class="name-child">Desfundarea canalizării și inspecția video a conductelor</li><li class="name-child">Instalare de apă și înlocuirea obiectelor sanitare (robinet, WC, cadă)</li><li class="name-child">Reparații, întreținere și service pentru aparate pe gaz</li><li class="name-child">Proiectarea rețelelor de gaz, autorizare și recepție tehnică și de securitate</li><li class="name-child">Montajul radiatoarelor și al încălzirii în pardoseală, spălarea instalației</li><li class="name-child">Sisteme de încălzire cu pompă de căldură și pe bază de climatizare</li><li class="name-child">Montaj, decalcifiere și înlocuire boiler (gaz și electric)</li><li class="name-child">Instalarea sistemelor de dedurizare a apei și de purificare a apei potabile</li><li class="name-child">Instalații industriale, termoficare și montaj rețele de conducte B2B</li><li class="name-child">Căptușirea coșurilor de fum, coșuri pentru centrale în condensare și verificare cu cameră video</li><li class="name-child">Aerisire, reglaj și zonare pentru încălzirea în pardoseală și în perete</li><li class="name-child">Conectarea aparatelor casnice și sigilare pentru garanție (mașină de spălat, mașină de spălat vase)</li><li class="name-child">Punerea în funcțiune a sobelor pe peleți, a șemineelor mobile și a sobelor cu încălzire prin aer</li></ul>
+      </li><li class="name-parent"><strong>Lăcătuș pentru încuietori și uși</strong>
+        <ul class="name-children"></ul>
+      </li></ul></section><section class="name-group"><h3>Auto și transport</h3>
+      <ul class="name-parents"><li class="name-parent"><strong>Centru de dezmembrare auto</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Vopsitor auto</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Colantator auto</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Tapițer auto</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Mecanic de aer condiționat auto</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Cosmetică auto și spălătorie auto</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Depanare auto și tractare</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Salon de vânzări auto</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Mecanic auto</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Reparator de geamuri auto și parbrize</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Electrician auto</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Diagnoză auto</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Reglaj geometrie roți</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Montator de anvelope</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Mecanic de camioane și remorci</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Tinichigiu auto caroserie</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Mecanic de motociclete și scutere</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Pregătitor și verificator pentru inspecția tehnică periodică</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Mecanic de camioane</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Spălătorie de camioane</strong>
+        <ul class="name-children"></ul>
+      </li></ul></section><section class="name-group"><h3>Alte servicii</h3>
+      <ul class="name-parents"><li class="name-parent"><strong>Imprimare 3D</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Hotel pentru animale și pensiune pentru animale</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Medic veterinar</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Plimbare și îngrijire animale</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Bonă și supravegherea copiilor</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Consultant în asigurări</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Maestru de ceremonii și staroste de nuntă</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Cizmar</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Menajeră și gospodină</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Cofetar</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Dietetician</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Masaj medical</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Organizator de nunți</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Pictor și grafician</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Coafor și frizer</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Traducător și interpret</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Fotograf și videograf</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Serviciu de curierat</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Îngrijitor și asistent de îngrijire</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Recoltare de sânge la domiciliu</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Tăierea arborilor periculoși</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Broderie și cusut</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Ghid turistic</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Îngrijire și asistență pentru vârstnici</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Informatician și dezvoltator web</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Instructor de yoga și pilates</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Mecanic de biciclete</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Incinerare pentru animale de companie</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Magazin mic și comerț cu amănuntul</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Mutări</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Tunsul gazonului</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Contabil și consultant fiscal</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Manichiură și îngrijirea unghiilor</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Evaluator imobiliar</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Administrare rețele sociale</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Intermediar imobiliar</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Dresor de câini</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Curățenie industrială</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Frizer canin</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Grădiniță canină</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Logistică și organizarea transporturilor</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Maseur</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Curățare tapițerie</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Reparator de telefoane mobile</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Extensii de gene</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Profesor de limbi străine</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Ceasornicar</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Pază și protecție</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Chelner și ospătar</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Psiholog</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Organizator de evenimente</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Tehnică pentru evenimente</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Îngrijitor de morminte</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Confecționer de monumente funerare</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Specialist în dermopigmentare estetică</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Serviciu de șofer</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Bucătar și catering</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Transport și expediere</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Recepționer hotel</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Cameristă de hotel</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Service IT</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Antrenor personal</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Tatuator</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Curățare covoare</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Turism și organizarea călătoriilor</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Avocat și consultant juridic</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Croitor și croitoreasă</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Administrator de condominiu</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Florist și magazin de flori</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Muzician și DJ</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Transport de lemne de foc</strong>
+        <ul class="name-children"></ul>
+      </li><li class="name-parent"><strong>Curățătorie chimică și spălătorie</strong>
+        <ul class="name-children"></ul>
+      </li></ul></section>
+  </section>
     <footer class="footer"><span><strong>masterbun.ro</strong> · Catalog de meserii · În curând</span><span>În pregătire, cu respect pentru munca bine făcută.</span></footer>
   </main>
   <script>

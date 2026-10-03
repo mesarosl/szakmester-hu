@@ -31,5 +31,5 @@
 - [Offline lokalizációk](offline-localization.md) — reasoning-tokenkeret és biztonságos checkpoint: külön tartalomtípusok azonosítói átfedhetnek.
 - [Országos írásmód egységessége](country-script-consistency.md) — az URL-ben választott szerb írásmód a teljes felületre vonatkozzon, ne csak a törzsre és a SEO-ra.
 - [Footer tartalmának megőrzése](footer-content-preservation.md) — a működő link és cím mellett az oldalszakaszokat is ellenőrizd; a szünet ne helyettesítse a tájékoztatót.
-- [Masterbun és Dobrymistrz indulás előtt](masterbun-prelaunch.md) — csak román/lengyel bemutató, változatlan kategóriahierarchiával; a teljes platform még nem publikálható.
+- [Új országok indulás előtt](masterbun-prelaunch.md) — román/lengyel/olasz tájékoztató a Loopián; a teljes platform még nem publikálható, a meglévő kategóriák maradjanak.
 - [Megvett olasz domain](italian-domain.md) — a tulajdonos az olasz testvéroldalhoz a mastrolavoro.it domaint vette meg.
