@@ -3,6 +3,7 @@
   "use strict";
 
   const endpoint = new URL("../api/banners.php", document.currentScript?.src || window.location.href).pathname;
+  const basePath = new URL("../", document.currentScript?.src || window.location.href).pathname.replace(/\/$/, "");
   const designNames = new Set(["editorial", "cinematic", "print", "workshop", "minimal"]);
   const alignments = new Set(["left", "center", "right"]);
   const placements = new Set(["leaderboard", "billboard", "sidebar", "mobile", "interstitial"]);
@@ -23,6 +24,7 @@
   function currentRoute() {
     const hash = window.location.hash || "";
     let path = hash.startsWith("#/") ? hash.slice(1).split(/[?#]/)[0] : window.location.pathname;
+    if (!hash.startsWith("#/") && basePath && (path === basePath || path.startsWith(basePath + "/"))) path = path.slice(basePath.length) || "/";
     try { path = decodeURIComponent(path); } catch (_) { /* Keep malformed literal paths safe. */ }
     return (path.replace(/\/+$/, "") || "/").normalize("NFC");
   }
@@ -446,7 +448,9 @@
       let slot = existing;
       if (!slot || slot.dataset.bannerRecordKey !== key) {
         if (slot) slot.remove();
-        slot = buildBanner(record, position);
+        slot = home && position === 1 && window.SzakmesterAdTrial
+          ? window.SzakmesterAdTrial.build(record, position)
+          : buildBanner(record, position);
         slot.dataset.bannerRecordKey = key;
       }
       const placed = home ? placeHomeSlot(root, slot, position) : placeOtherSlot(root, slot, position);

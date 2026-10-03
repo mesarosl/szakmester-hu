@@ -7,7 +7,7 @@
 
 ## Jelenlegi fejlesztési fókusz
 
-- **Az 1-es hirdetési hely tervezett változása:** először a szakmester.hu-n készül el, majd a többi országos testvéroldalon is átvezetendő. A tulajdonos egyelőre a következő követelmények feljegyzését kérte, nem a megvalósítást:
+- **Az 1-es hirdetési hely követelményei:** először a szakmester.hu-n készül el, majd a többi országos testvéroldalon is átvezetendő. A tulajdonos a feljegyzett követelmények alapján most a Szakmester.hu-n kért háromhirdetéses próbát, benne egy ablakmosásról szóló YouTube-videóval. A próba nem jelenti a külön főadminos szerkesztő vagy az összes országos változat elkészültét:
   - Minden országos oldalon a tulajdonos által jelzett helyen jelenjen meg a hirdetési rész.
   - A hirdetés lapozható slider legyen, **pontosan 3 diával**.
   - A képes és videós diák **9 másodpercenként automatikusan váltsanak**.
