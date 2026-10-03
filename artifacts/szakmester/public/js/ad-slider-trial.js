@@ -43,6 +43,22 @@
     return node;
   }
 
+  function startVideo(slide, muted) {
+    if (!slide || slide.hidden) return;
+    var video = slide.querySelector(".sza-trial__video");
+    if (!video || video.dataset.playing === "true") return;
+    var frame = document.createElement("iframe");
+    frame.src = "https://www.youtube-nocookie.com/embed/" + youtubeId +
+      "?autoplay=1&mute=" + (muted ? "1" : "0") + "&playsinline=1&rel=0";
+    frame.title = "Ungers Clean Windows Like a Pro | Window Cleaning";
+    frame.loading = "eager";
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    frame.allowFullscreen = true;
+    video.dataset.playing = "true";
+    video.replaceChildren(frame);
+  }
+
   function makeSlide(index, record) {
     var slide = element("section", "sza-trial__slide");
     slide.dataset.slide = String(index);
@@ -116,17 +132,7 @@
       play.appendChild(element("span", "sza-trial__play-mark", "▶"));
       play.appendChild(element("span", "", "Videó lejátszása"));
       play.addEventListener("click", function () {
-        if (!video.isConnected || slide.hidden || video.dataset.playing === "true") return;
-        video.dataset.playing = "true";
-        video.replaceChildren();
-        var frame = document.createElement("iframe");
-        frame.src = "https://www.youtube-nocookie.com/embed/" + youtubeId + "?autoplay=1&rel=0";
-        frame.title = "Ungers Clean Windows Like a Pro | Window Cleaning";
-        frame.loading = "eager";
-        frame.referrerPolicy = "strict-origin-when-cross-origin";
-        frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-        frame.allowFullscreen = true;
-        video.appendChild(frame);
+        if (video.isConnected) startVideo(slide, false);
       });
       video.appendChild(play);
       videoCreative.appendChild(video);
@@ -278,17 +284,7 @@
       play.setAttribute("aria-label", "Videó lejátszása: Ungers Clean Windows Like a Pro");
       play.append(element("span", "sza-trial__play-mark", "▶"), element("span", "", "Videó lejátszása"));
       play.addEventListener("click", function () {
-        if (!video.isConnected || slide.hidden || video.dataset.playing === "true") return;
-        video.dataset.playing = "true";
-        video.replaceChildren();
-        var frame = document.createElement("iframe");
-        frame.src = "https://www.youtube-nocookie.com/embed/" + youtubeId + "?autoplay=1&rel=0";
-        frame.title = "Ungers Clean Windows Like a Pro | Window Cleaning";
-        frame.loading = "eager";
-        frame.referrerPolicy = "strict-origin-when-cross-origin";
-        frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-        frame.allowFullscreen = true;
-        video.appendChild(frame);
+        if (video.isConnected) startVideo(slide, false);
       });
       video.replaceChildren(poster, scrim, play);
     }
@@ -304,6 +300,7 @@
         slide.setAttribute("aria-hidden", active ? "false" : "true");
         dotButtons[slideIndex].setAttribute("aria-pressed", active ? "true" : "false");
       });
+      startVideo(slides[current], true);
       statusText.textContent = (current + 1) + " / 3 · " +
         (paused ? "automatikus váltás szüneteltetve" : "automatikus váltás 9 mp múlva");
       if (manual) resetTimer();

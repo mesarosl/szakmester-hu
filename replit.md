@@ -11,6 +11,7 @@
   - Minden országos oldalon a tulajdonos által jelzett helyen jelenjen meg a hirdetési rész.
   - A hirdetés lapozható slider legyen, **pontosan 3 diával**.
   - A képes és videós diák **9 másodpercenként automatikusan váltsanak**.
+  - A vékony próbasávot a tulajdonos **100 pixellel magasabbra** kérte; a YouTube-videó **automatikusan induljon**, amikor a videós dia kerül sorra. A böngészők automatikus lejátszási korlátozása miatt kezdetben némított legyen, a hang a lejátszóban bekapcsolható.
   - A hirdetés fölött minden országos oldalon saját nyelvű hirdetésjelölés szerepeljen: magyarul **„Hirdetés”**, németül **„Werbung”**, szerbül **„Reklama”**. A felirat **narancssárga, nagyobb méretű, dőlt, kézzel ráírt hatású** legyen. A többi nyelvi változatban is az adott nyelv megfelelő hirdetésjelölését kell használni.
   - **Vékony, vízszintes hirdetési sáv** legyen, mint a korábbi hirdetés; **a fölötte lévő szekció teljes szélességét kövesse**. A nagy, négyzetes próba nem felelt meg a tulajdonosnak, nem ez a végleges irány. Képes és YouTube-videós hirdetés is ugyanebben a vékony sávban jelenjen meg.
   - A videókon írások, feliratok és szövegek is szerepelhessenek.
