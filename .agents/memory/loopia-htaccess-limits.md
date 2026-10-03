@@ -50,6 +50,13 @@ Az új FTP-feltöltés önmagában nem távolítja el a korábbi ujjlenyomatos J
 - Server path: `/www/webvol26/o0/e4r512i707bc8hc/szakmester.hu/public_html`
 - `file_get_contents(__DIR__ . '/index.html')` → működik, ha index.html létezik
 
+## PHP-val kiegészített belépő HTML
+A főoldalt kiszolgáló PHP a feltöltött HTML-hez további SEO- és konfigurációs elemeket adhat. Ezért az FTP-n visszaolvasott fájl és a HTTP-n kapott oldal SHA-256 értéke nem feltétlenül azonos, akkor sem, ha a feltöltés sikerült.
+
+**Why:** Egy célzott, kéttagos főoldali frissítés FTP-visszaellenőrzése sikerült, de a teljes HTTP-válasz byte-azonosságának ellenőrzése téves hibát adott a PHP által hozzáadott tartalom miatt.
+
+**How to apply:** Az FTP-fájlt továbbra is byte-pontosan ellenőrizd. A HTTP-válaszban a szükséges új és megőrzött assethivatkozásokat, majd a renderelt felületet ellenőrizd. Sikertelen ellenőrzés után előbb nézd meg a tényleges éles állapotot, ne kezdd újra vakon a feltöltést.
+
 ## Hiányzó PHP és védett adatmappák
 Hiányzó PHP-végpontokra a testvéroldalak SPA-átírása HTTP 200-as HTML-t adhat JSON helyett. A Loopia-védett admin-adatmappák `Deny from all` szabálya HTTP 500-at adott a közvetlen JSON-kérésre (nem 403-at), de nem szolgálta ki az adatot.
 
