@@ -140,7 +140,16 @@ function App() {
     );
   }
 
-  return <Gallery />;
+  // Open the active design directly; keep the original sandbox landing page accessible.
+  if (window.location.pathname.replace(/\/$/, '').endsWith('/gallery')) {
+    return <Gallery />;
+  }
+  return (
+    <PreviewRenderer
+      componentPath="szakmester-tips/StickyNotes"
+      modules={discoveredModules}
+    />
+  );
 }
 
 export default App;
