@@ -3,6 +3,7 @@
 A szerveres próbát megnézve a tulajdonos a színes, görbülő papírlapokat túl színesnek és nem üzletiesnek találta. Kérésére a jelenlegi változat egyszerű, fehér–világosszürke, négyzethálós cetliket, egyenes széleket, visszafogott árnyékot és letisztult betűket használ. A próba továbbra is kizárólag a szakmester.hu főoldalán jelenik meg.
 
 - Hat cetli egy sorban nagy kijelzőn; telefonon két oszlopban, három sorban.
+- A papíron egyértelműen látható, 16 pixeles szürke négyzetháló van; a tulajdonos visszajelzésére a korábbi, túl halvány rácsot megerősítettük.
 - Helye: a térképes kereső után, a meglévő Hírek és ajánlatok blokk előtt. A korábbi blokkok és navigáció megmaradtak.
 - A jelölés: **Próbamegjelenés · mintatartalom**. Nem új admincikkeket publikálunk.
 - A mintatippeket az Elolvasom gombok natív, bezárható párbeszédablakban mutatják.

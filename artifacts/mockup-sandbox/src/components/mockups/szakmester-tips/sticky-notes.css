@@ -267,9 +267,9 @@
   border-radius: 0;
   background-color: #fcfcfb;
   background-image:
-    linear-gradient(to right, rgba(104, 118, 129, .10) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(104, 118, 129, .10) 1px, transparent 1px);
-  background-size: 12px 12px;
+    linear-gradient(to right, #c3c9ce 1px, transparent 1px),
+    linear-gradient(to bottom, #c3c9ce 1px, transparent 1px);
+  background-size: 16px 16px;
   box-shadow: 0 3px 7px rgba(25, 37, 46, .045);
   transform: none;
 }
