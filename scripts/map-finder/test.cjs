@@ -16,6 +16,19 @@ assert.throws(()=>core.validateFeed({...envelope,total:9},"hu"));
 assert.throws(()=>core.validateFeed({...envelope,type:"workers"},"hu"));
 assert.throws(()=>core.validateFeed({...envelope,submissionsPaused:false},"hu"));
 assert.throws(()=>core.validateFeed({...envelope,items:[{title:"Wrong scope",country:"DE"}],total:1},"hu"));
+const controllerSource=fs.readFileSync(path.join(__dirname,"controller.js"),"utf8");
+const helperCss=fs.readFileSync(path.join(__dirname,"view.css"),"utf8");
+assert.equal(controllerSource.includes("nmf-reading-section"),false,"homepage catalog must not be moved to a reading section");
+assert.equal(helperCss.includes("nmf-reading-section"),false,"shared layout must not add a separate reading section");
+assert.match(controllerSource,/home\.insertAdjacentElement\("afterend",mount\)/,"the helper stays below the complete native map/catalog grid");
+for (const [file,checks] of [
+  ["../../artifacts/fachmeister/src/pages/FachHomeCategoryBrowser.tsx",[/visible\.slice\(0, 8\)/,/data-compact-native/]],
+  ["../../artifacts/mojmajstor/src/pages/CountryHomeCategoryBrowser.tsx",[/visible\.slice\(0, 8\)/,/data-compact-native/]],
+  ["../../artifacts/werkbijons/src/components/HomeCategoryMapBrowser.tsx",[/visibleParents\.slice\(0, 8\)/,/data-compact-native/]],
+]) {
+  const source=fs.readFileSync(path.join(__dirname,file),"utf8");
+  checks.forEach(pattern=>assert.match(source,pattern,`${file} must render the compact home selector`));
+}
 const tmp=fs.mkdtempSync(path.join(os.tmpdir(),"map-finder-test-"));
 try {
  fs.mkdirSync(path.join(tmp,"php"));fs.mkdirSync(path.join(tmp,"admin-data"));
@@ -40,15 +53,16 @@ const shape={tagName:"path",closest:()=>group,getAttribute:k=>k==="d"?"M 1 2 L 3
 const button={tagName:"BUTTON",getAttribute:k=>k==="aria-pressed"?"true":k==="aria-label"?"Provincie Drenthe":null,
   querySelector:()=>({textContent:"Drenthe"}),textContent:"Drenthe +",
   addEventListener:(key,fn)=>events.set("button:"+key,fn),removeEventListener:()=>{}};
-const section={querySelectorAll:()=>[button]},svg={contains:node=>node===group,closest:key=>key==="section"?section:null,querySelectorAll:()=>[shape]};
+const section={querySelectorAll:()=>[button]},svg={contains:node=>node===group,closest:key=>key==="section"?section:null,
+  parentElement:section,matches:()=>true,querySelectorAll:()=>[shape]};
 const browser={URL,URLSearchParams,WeakMap,Map,console,location,requestAnimationFrame:fn=>callbacks.push(fn),
   history:{state:null,replaceState:(_state,_title,url)=>{location.href=url.href;}},
   document:{currentScript:{dataset:{site:"werkbijons"},src:"https://example.nl/js/map-finder.js"},
-    querySelectorAll:key=>key==="svg"?[svg]:[button]},NetworkMapFinderCore:core};
+    querySelector:()=>null,querySelectorAll:key=>key==="svg"?[svg]:key.includes("svg")?[svg]:[button],addEventListener:()=>{}},NetworkMapFinderCore:core};
 browser.window=browser;browser.fetch=()=>new Promise(()=>{});browser.addEventListener=()=>{};
 const notifications=[];browser.PopStateEvent=function(type){this.type=type;};browser.dispatchEvent=event=>notifications.push(event.type);
 const controller=fs.readFileSync(path.join(__dirname,"controller.js"),"utf8")
-  .replace("})( );","window.__test={findNativeMap:findNativeMap,bindNative:bindNative,query:query,setCurrent:function(value){current=value;}};})( );");
+  .replace("})( );","window.__test={findNativeMap:findNativeMap,bindNative:bindNative,chooseRegion:chooseRegion,query:query,setCurrent:function(value){current=value;}};})( );");
 vm.runInNewContext(controller,browser);
 assert.equal(browser.__test.query().get("script"),"cyr");
 const native=browser.__test.findNativeMap({map:{regions:[{id:"Drenthe",name:"Drenthe",units:["M 1 2 L 3 4"]}]}});
@@ -68,4 +82,25 @@ events.get("button:keydown")({key:"Enter",timeStamp:11});
 assert.equal(instance.request,beforeKeyboard);
 events.get("g:click")({timeStamp:12});
 assert.equal(instance.region,"");
-console.log("PASS: intersected public filtering, approval/privacy guards, native province-list binding, query parity, and script preservation.");
+// Clearing a Dutch URL-selected province must reset local state, not toggle it
+// on by synthesizing another click after reload.
+const nativeResetEvents=[];
+group.dispatchEvent=event=>nativeResetEvents.push({type:event.type,key:event.key});
+browser.KeyboardEvent=function(type,options){this.type=type;Object.assign(this,options);};
+instance.region="Drenthe";
+browser.__test.chooseRegion(instance,"");
+assert.equal(instance.region,"");
+assert.deepEqual(nativeResetEvents,[{type:"keydown",key:"Escape"}]);
+assert.equal(browser.__test.query().get("region"),null);
+// Conservative old-bundle fallback: only a named Dutch map root and its labelled paths.
+const oldPath={tagName:"path",textContent:"",getAttribute:key=>key==="d"?"M OLD GEOMETRY":key==="aria-label"?"Drenthe":null,
+  querySelector:()=>null,closest:()=>oldPath,addEventListener:()=>{},removeEventListener:()=>{}};
+const oldSvg={tagName:"svg",children:[],matches:selector=>selector===".home-category-map-browser__map-content svg",
+  querySelectorAll:selector=>selector.includes("button[aria-pressed]")?[]:[oldPath],closest:()=>null,contains:node=>node===oldPath,parentElement:section};
+const mapRoot={querySelectorAll:()=>[]},host={dataset:{},classList:{add:()=>{},remove:()=>{}},contains:()=>true};
+const catalog={querySelector:()=>null},mapConfig={code:"nl",map:{regions:[{id:"Drenthe",name:"Drenthe",aliases:["Drenthe"],units:["M CURRENT GEOMETRY"]}]}};
+browser.document.querySelector=selector=>selector===".home-category-map-browser__map"?mapRoot:
+  selector===".home-category-map-browser"?host:selector===".home-category-map-browser__catalog"?catalog:null;
+browser.document.querySelectorAll=selector=>selector===".home-category-map-browser__map-content svg"?[oldSvg]:[];
+assert.equal(browser.__test.findNativeMap(mapConfig).ids.get(oldPath),"Drenthe");
+console.log("PASS: approved-feed filtering/privacy, map fallback and URL parity, country-script preservation, and compact-home/no-reading-section guards.");

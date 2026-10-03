@@ -1,6 +1,6 @@
 # Tippek és trükkök – papírcetlis szerveres próba
 
-A szerveres próbát megnézve a tulajdonos a színes, görbülő papírlapokat túl színesnek és nem üzletiesnek találta. Legutóbbi pontosítása szerint a szakasz háttere négyzethálós, a tartalmi cetlik pedig sima fehér felületek, egyenes szélekkel, visszafogott árnyékkal és letisztult betűkkel. A próba továbbra is kizárólag a szakmester.hu főoldalán jelenik meg.
+A szerveres próbát megnézve a tulajdonos a színes, görbülő papírlapokat túl színesnek és nem üzletiesnek találta. Legutóbbi pontosítása szerint a szakasz háttere négyzethálós, a tartalmi cetlik pedig sima fehér felületek, egyenes szélekkel, visszafogott árnyékkal és letisztult betűkkel. A hat mintacetlis próba kizárólag a szakmester.hu főoldalán jelenik meg; az országos átvétel a meglévő, helyi nyelvű cikkeket formázza.
 
 - Hat cetli egy sorban nagy kijelzőn; telefonon két oszlopban, három sorban.
 - A szakasz hátterén egyértelműen látható, 16 pixeles szürke négyzetháló van. A tulajdonos pontosítására a tartalmi cetlik sima fehér felületet kaptak: a szöveg mögött nincs rács.
@@ -16,4 +16,4 @@ A szerveres próbát megnézve a tulajdonos a színes, görbülő papírlapokat 
 
 Az éles böngészőellenőrzés igazolta a hatos asztali, a 2×3-as telefonos elrendezést, a vízszintes túlcsordulás hiányát, valamint a mintatipp megnyitását és Escape-pel történő bezárását. A nyilvános admincikk-válasz a kiadás előtt és után változatlan volt.
 
-**További országos kiadás csak a tulajdonos szerveres megtekintése és kifejezett jóváhagyása után engedélyezett.**
+**A tulajdonos jóváhagyta az országos átvételt, kizárólag a Tippek és trükkök részre és cikk-előnézeteire.** A részletek a `tips-paper-country-rollout.md` jegyzetben szerepelnek.

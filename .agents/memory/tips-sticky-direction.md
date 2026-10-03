@@ -19,8 +19,12 @@ A kockás háttér a cetlik körüli középső részen maradjon, felfelé és l
 
 **How to apply:** A szakasz háttere szürke négyzethálós legyen, a tartalmi lapok pedig mintázat nélküli fehér felületek. A szöveg mögött ne legyen rács.
 
-Ennél a cetlis módosításnál először csak a szakmester.hu szerveres változatába kéri a beépítést. A többi oldalba csak akkor kerülhet át, ha ott megnézte és tetszik neki. Ez ennek a funkciónak a lépcsőzetes bevezetése, nem az általános országos egyezési szabály visszavonása.
+A kezdeti szakmester.hu-s próba után a tulajdonos jóváhagyta az országos oldalakra és az admin-előnézetekre történő átvételt, kizárólag a Tippek és trükkök részre. Ez nem engedély az egész honlap vagy admin áttervezésére, illetve mintacikkek publikálására.
 
 **Why:** A felhasználó a valódi főoldal környezetében megnézve változtatott az irányon; üzletiesebb, visszafogott megjelenést kért.
 
 **How to apply:** A tartalmat és meglévő cikklinkeket megőrizve alkalmazd. Az országos oldalak közös elrendezésében a helyi nyelvű tippek maradjanak. Látványtervhez használt mintaszöveg nem publikált admincikk.
+
+**Why:** A hatókört a felhasználó külön pontosította: „Csak a Tippek és trükkök részre”.
+
+**How to apply:** Csak a létező tipplisták és cikk-előnézetek megjelenése változzon. Az indulás előtti oldalak teljes piacterét és hiányzó cikkadminját ez a jóváhagyás nem aktiválja.

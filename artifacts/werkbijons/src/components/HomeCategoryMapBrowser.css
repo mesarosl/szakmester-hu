@@ -83,3 +83,11 @@
   .home-category-map-browser__grid { grid-template-columns: 1fr; }
   .home-category-map-browser__tabs button { flex-direction: column; align-items: flex-start; justify-content: center; font-size: 9px; }
 }
+.home-category-map-browser__catalog[data-compact-native="true"] .home-category-map-browser__grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; }
+.home-category-map-browser__catalog[data-compact-native="true"] .home-category-map-browser__card { padding: 7px; }
+.home-category-map-browser__catalog[data-compact-native="true"] .home-category-map-browser__card-top { grid-template-columns: 28px minmax(0,1fr); min-height: 0; align-items: center; gap: 0 7px; margin: 0; }
+.home-category-map-browser__catalog[data-compact-native="true"] .home-category-map-browser__card-top > span { width: 28px; height: 28px; grid-row: 1; }
+.home-category-map-browser__catalog[data-compact-native="true"] .home-category-map-browser__card-top > span svg { width: 20px; height: 20px; }
+.home-category-map-browser__catalog[data-compact-native="true"] .home-category-map-browser__title { min-width: 0; align-items: center; gap: 3px; font-size: 11px; line-height: 1.25; overflow-wrap: anywhere; }
+.home-category-map-browser__show-all { display: block; min-height: 38px; margin: 12px auto 0; padding: 7px 14px; border: 1px solid #bd5d2b; background: transparent; color: #192d4a; font: inherit; font-size: 12px; font-weight: 750; cursor: pointer; }
+.home-category-map-browser__show-all:hover { background: #f7ece2; }

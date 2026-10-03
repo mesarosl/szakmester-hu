@@ -220,6 +220,7 @@ export function CountryHomeAdapter({ country }: { country: PublicCountry }) {
     mastersHref={mastersHref}
     indexHref={countryPath(country, "/categories")}
     onRegionSelect={onRegionSelect}
+    compact
   />;
   return <CountryHome
     brand="Fachmeister"

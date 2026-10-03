@@ -1,5 +1,97 @@
 .nmf-map-credit { display: block; max-width: 1120px; margin: 8px auto 20px; padding: 0 16px; font-size: 11px; color: #64748b; }
 .nmf-map-credit a { text-decoration: underline; }
+.nmf-compact-home .fach-map-category-picker { display: none !important; }
+.nmf-compact-home .fach-home-browse__map .grid[class~="lg:grid-cols-2"],
+.nmf-compact-home .netherlands-map__layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+.nmf-compact-home .netherlands-map__svg { max-height: 320px; }
+[data-unified-map-search]:not([data-unified-map-search="hu"]) {
+  box-sizing: border-box;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding: 24px 16px;
+}
+@media (min-width: 1024px) {
+  .nmf-compact-home {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.nmf-compact-catalog [data-nmf-compact-hidden][hidden] { display: none !important; }
+.nmf-compact-catalog .fach-home-browse__heading > div > p,
+.nmf-compact-catalog .fach-home-browse__search,
+.nmf-compact-catalog .fach-home-browse__results,
+.nmf-compact-catalog .fach-home-browse__card-top small,
+.nmf-compact-catalog .fach-home-browse__description,
+.nmf-compact-catalog .fach-home-browse__details,
+.nmf-compact-catalog .home-category-map-browser__heading > div > p,
+.nmf-compact-catalog .home-category-map-browser__search,
+.nmf-compact-catalog .home-category-map-browser__result-count,
+.nmf-compact-catalog .home-category-map-browser__card-top small,
+.nmf-compact-catalog .home-category-map-browser__description,
+.nmf-compact-catalog .home-category-map-browser__details,
+.nmf-compact-catalog .country-home-category-browser__header > div > p,
+.nmf-compact-catalog .country-home-category-browser__search,
+.nmf-compact-catalog .country-home-category-browser__count,
+.nmf-compact-catalog .country-home-category-card__meta,
+.nmf-compact-catalog .country-home-category-card__description,
+.nmf-compact-catalog .country-home-category-card__details { display: none !important; }
+.nmf-compact-catalog .fach-home-browse__grid,
+.nmf-compact-catalog .home-category-map-browser__grid,
+.nmf-compact-catalog .country-home-category-browser__grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+.nmf-compact-catalog .fach-home-browse__card,
+.nmf-compact-catalog .home-category-map-browser__card,
+.nmf-compact-catalog .country-home-category-card {
+  min-width: 0;
+  padding: 7px;
+}
+.nmf-compact-catalog .fach-home-browse__card-top,
+.nmf-compact-catalog .home-category-map-browser__card-top,
+.nmf-compact-catalog .country-home-category-card__top {
+  min-height: 0;
+  grid-template-columns: 28px minmax(0, 1fr);
+  align-items: center;
+  gap: 0 7px;
+  margin: 0;
+}
+.nmf-compact-catalog .fach-home-browse__icon,
+.nmf-compact-catalog .home-category-map-browser__card-top > span,
+.nmf-compact-catalog .country-home-category-card__icon {
+  width: 28px;
+  height: 28px;
+  grid-row: 1;
+}
+.nmf-compact-catalog .fach-home-browse__icon svg,
+.nmf-compact-catalog .home-category-map-browser__card-top > span svg,
+.nmf-compact-catalog .country-home-category-card__icon svg { width: 20px; height: 20px; }
+.nmf-compact-catalog .fach-home-browse__title,
+.nmf-compact-catalog .home-category-map-browser__title,
+.nmf-compact-catalog .country-home-category-card__title {
+  min-width: 0;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 3px;
+  font-size: 11px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.nmf-compact-catalog .nmf-show-all {
+  display: block;
+  min-height: 38px;
+  margin: 12px auto 0;
+  padding: 7px 14px;
+  border: 1px solid #bd5d2b;
+  background: transparent;
+  color: #192d4a;
+  font: inherit;
+  font-size: .86rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+.nmf-compact-catalog .nmf-show-all:hover { background: #f7ece2; }
 .network-map-finder {
   --nmf-navy: #0f1f4a;
   --nmf-blue: #1e3a8a;

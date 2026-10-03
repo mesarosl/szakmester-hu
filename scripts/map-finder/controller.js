@@ -10,6 +10,11 @@
   var core=window.NetworkMapFinderCore,configs,current=null,scheduled=false;
   var normalizePath=function(d){return String(d||"").replace(/\s+/g," ").trim();};
   var bound=new WeakMap();
+  var knownMapSelectors={
+    fachmeister:{map:".fach-home-browse__map",svg:".fach-home-browse__map svg",catalog:".fach-home-browse__catalog",host:".fach-home-browse"},
+    werkbijons:{map:".home-category-map-browser__map",svg:".home-category-map-browser__map-content svg",catalog:".home-category-map-browser__catalog",host:".home-category-map-browser"},
+    mojmajstor:{map:".country-home-map-panel",svg:".country-home-map svg",catalog:".country-home-category-browser",host:".country-home-map-slot"}
+  };
   function query() {
     var params=new URLSearchParams(location.search);
     if(location.hash.includes("?"))new URLSearchParams(location.hash.split("?")[1]).forEach(function(value,key){params.set(key,value);});
@@ -31,7 +36,8 @@
   }
   function cleanup() {
     if(!current) return;
-    current.abort?.abort(); current.view.destroy(); current.root.remove();current=null;
+    current.abort?.abort(); current.view.destroy(); current.root.remove();
+    restoreCompactCatalog(current);current=null;
   }
   function saveSelection() {
     var params=query();
@@ -61,33 +67,150 @@
       window.dispatchEvent(new PopStateEvent("popstate",{state:history.state}));
     });
   }
+  function regionFromLabels(config,labels) {
+    var normalized=(labels||[]).filter(Boolean).map(core.normalize);
+    return config.map.regions.find(function(row){
+      return [row.id,row.name].concat(row.aliases||[])
+        .filter(function(alias){return typeof alias==="string"&&alias.length>1&&!/^\d+$/.test(alias);})
+        .some(function(alias){
+          var name=core.normalize(alias);
+          return normalized.some(function(label){return label===name||label.endsWith(" "+name)||name.endsWith(" "+label);});
+        });
+    })||null;
+  }
+  function mapLabels(element) {
+    return [element.getAttribute("aria-label"),element.querySelector?.("title")?.textContent,
+      element.querySelector?.("span:not([aria-hidden])")?.textContent,element.textContent].filter(Boolean);
+  }
+  function layoutDefinition(config) {
+    if(config.code==="hu")return null;
+    var selectors=knownMapSelectors[site];
+    if(!selectors)return null;
+    var map=document.querySelector(selectors.map),host=document.querySelector(selectors.host),catalog=document.querySelector(selectors.catalog);
+    return map&&host&&catalog&&host.contains(catalog)?{map:map,host:host,catalog:catalog}:null;
+  }
+  var catalogSelectors={
+    fachmeister:{grid:".fach-home-browse__grid",card:".fach-home-browse__card"},
+    mojmajstor:{grid:".country-home-category-browser__grid",card:".country-home-category-card"},
+    werkbijons:{grid:".home-category-map-browser__grid",card:".home-category-map-browser__card"}
+  };
+  var compactCopy={
+    de:["Alle anzeigen","Weniger anzeigen"],at:["Alle anzeigen","Weniger anzeigen"],
+    si:["Prikaži vse","Prikaži manj"],hr:["Prikaži sve","Prikaži manje"],
+    ba:["Prikaži sve","Prikaži manje"],me:["Prikaži sve","Prikaži manje"],
+    mk:["Прикажи сè","Прикажи помалку"],"rs-lat":["Prikaži sve","Prikaži manje"],
+    "rs-cyr":["Прикажи све","Прикажи мање"],nl:["Toon alle vakgebieden","Toon minder"]
+  };
+  function applyCompactCatalog(instance) {
+    var definition=layoutDefinition(instance.config),selectors=catalogSelectors[site];
+    if(!definition||!selectors)return;
+    var catalog=definition.catalog,grid=catalog.querySelector(selectors.grid);
+    instance.compactCatalog=catalog;instance.compactHost=definition.host;
+    // Native home components render the same selector directly. Never override
+    // their own React state or duplicate their Show-all control.
+    if(catalog.hasAttribute("data-compact-native")) {
+      definition.host.classList.add("nmf-compact-home");
+      return;
+    }
+    catalog.classList.add("nmf-compact-catalog");
+    definition.host.classList.add("nmf-compact-home");
+    if(!grid)return;
+    var active=catalog.querySelector('[role="tab"][aria-selected="true"]');
+    var groupKey=active?.textContent?.trim()||"";
+    if(instance.compactGroup!==groupKey){instance.compactGroup=groupKey;instance.compactExpanded=false;}
+    var cards=Array.from(grid.querySelectorAll(selectors.card));
+    cards.forEach(function(card,index){
+      card.dataset.nmfCompactHidden="true";
+      card.hidden=!instance.compactExpanded&&index>=8;
+    });
+    var button=catalog.querySelector("[data-nmf-show-all]");
+    var labels=compactCopy[instance.config.locale]||compactCopy[instance.config.code]||compactCopy.de;
+    if(cards.length<=8) {
+      button?.remove();return;
+    }
+    if(!button) {
+      button=document.createElement("button");button.type="button";
+      button.className="nmf-show-all";button.dataset.nmfShowAll="true";
+      grid.insertAdjacentElement("afterend",button);
+    }
+    var label=instance.compactExpanded?labels[1]:labels[0];
+    if(button.textContent!==label)button.textContent=label;
+    var expanded=instance.compactExpanded?"true":"false";
+    if(button.getAttribute("aria-expanded")!==expanded)button.setAttribute("aria-expanded",expanded);
+  }
+  function restoreCompactCatalog(instance) {
+    if(!instance)return;
+    instance.compactCatalog?.classList.remove("nmf-compact-catalog");
+    instance.compactHost?.classList.remove("nmf-compact-home");
+    instance.compactCatalog?.querySelectorAll("[data-nmf-compact-hidden]").forEach(function(card){
+      card.hidden=false;delete card.dataset.nmfCompactHidden;
+    });
+    instance.compactCatalog?.querySelector("[data-nmf-show-all]")?.remove();
+  }
+  function handleCompactClick(event) {
+    if(!current?.compactCatalog)return;
+    var target=event.target?.nodeType===3?event.target.parentElement:event.target;
+    var more=target?.closest?.("[data-nmf-show-all]");
+    if(more&&current.compactCatalog.contains(more)) {
+      event.preventDefault();event.stopPropagation();
+      current.compactExpanded=!current.compactExpanded;applyCompactCatalog(current);return;
+    }
+    var tab=target?.closest?.('[role="tab"]');
+    if(tab&&current.compactCatalog.contains(tab)) {
+      current.compactExpanded=false;
+      requestAnimationFrame(function(){if(current)applyCompactCatalog(current);});
+    }
+  }
   function findNativeMap(config) {
     if(!config.map) return null;
     var paths=new Map();
     config.map.regions.forEach(function(region){region.units.forEach(function(d){paths.set(normalizePath(d),region.id);});});
-    var found=null;
-    document.querySelectorAll("svg").forEach(function(svg){
-      if(svg.closest(".network-map-finder"))return;
+    var found=null,definition=layoutDefinition(config),known=knownMapSelectors[site];
+    var candidates=definition&&known?Array.from(document.querySelectorAll(known.svg)):[];
+    // Exact boundary matching stays preferred. Limit the fallback to the known
+    // national-map component so unrelated SVG controls can never become regions.
+    (candidates.length?candidates:Array.from(document.querySelectorAll("svg"))).forEach(function(svg){
+      if(found||svg.closest(".network-map-finder"))return;
       var shapes=Array.from(svg.querySelectorAll("path[d]")).filter(function(shape){return paths.has(normalizePath(shape.getAttribute("d")));});
       if(shapes.length>=Math.min(3,config.map.regions.length)) found={svg,shapes,paths};
+      else if(definition&&known&&svg.matches(known.svg)) {
+        var idMap=new WeakMap(),fallback=[];
+        if(site==="mojmajstor") {
+          var groups=Array.from(svg.children).filter(function(child){return child.tagName.toLowerCase()==="g"&&child.querySelector("path[role='button']");});
+          var valid=groups.length===config.map.regions.length&&groups.every(function(group,index){
+            var groupPaths=Array.from(group.querySelectorAll("path[role='button']"));
+            var expected=config.map.regions[index].units.length;
+            if(groupPaths.length!==expected)return false;
+            groupPaths.forEach(function(shape){idMap.set(shape,config.map.regions[index].id);fallback.push(shape);});
+            return true;
+          });
+          if(!valid)fallback=[];
+        } else {
+          Array.from(svg.querySelectorAll("path[role='button'],path[aria-label]")).forEach(function(shape){
+            var region=regionFromLabels(config,mapLabels(shape));
+            if(region){idMap.set(shape,region.id);fallback.push(shape);}
+          });
+        }
+        if(fallback.length>=Math.min(3,config.map.regions.length)) {
+          found={svg:svg,shapes:fallback,paths:paths,ids:idMap};
+        }
+      }
     });
     if(found) {
-      found.ids=new WeakMap();
+      found.ids=found.ids||new WeakMap();
       var targets=new Set();
       found.shapes.forEach(function(shape){
         var parent=shape.closest?.('[role="button"]');
         var target=parent&&found.svg.contains(parent)?parent:shape;
-        found.ids.set(target,paths.get(normalizePath(shape.getAttribute("d"))));targets.add(target);
+        var id=found.ids.get(shape)||paths.get(normalizePath(shape.getAttribute("d")));
+        if(id){found.ids.set(target,id);targets.add(target);}
       });
       found.shapes=Array.from(targets);
-      // Visible region buttons can sit outside the SVG's closest section and use a localized prefix.
-      document.querySelectorAll("button[aria-pressed]").forEach(function(button){
+      // Region list buttons are read only inside the known country's map component.
+      var buttonScope=definition&&known?definition.map:found.svg.parentElement;
+      (buttonScope?buttonScope.querySelectorAll("button[aria-pressed]"):[]).forEach(function(button){
         if(button.closest?.(".network-map-finder"))return;
-        var labels=[button.getAttribute("aria-label"),button.querySelector("span:not([aria-hidden])")?.textContent,button.textContent].filter(Boolean).map(core.normalize);
-        var region=config.map.regions.find(function(row){
-          return [row.id,row.name].concat(row.aliases||[]).filter(function(alias){return typeof alias==="string"&&alias.length>2&&!/^\d+$/.test(alias);})
-            .some(function(alias){var name=core.normalize(alias);return labels.some(function(label){return label===name||label.endsWith(" "+name);});});
-        });
+        var region=regionFromLabels(config,mapLabels(button));
         if(region&&!targets.has(button)){found.ids.set(button,region.id);found.shapes.push(button);targets.add(button);}
       });
     }
@@ -149,8 +272,33 @@
       bound.set(shape,{instance:instance,click:select,key:key});
     });
   }
+  function chooseRegion(instance,id) {
+    if(current!==instance)return;
+    var shape=instance.native?.shapes.find(function(s){return instance.native.ids.get(s)===(id||instance.region);});
+    var already=instance.region===id;
+    if(shape&&!already) {
+      if(!id&&site==="werkbijons") {
+        // The Dutch map has both URL-driven and local selection. After reload,
+        // clicking the URL-selected province clears its prop but SELECTS the
+        // previously empty local state. Escape clears that local state without
+        // running the parent click handler; invalidate clears the URL prop.
+        shape.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true}));
+      } else if(id||shape.getAttribute("aria-pressed")==="true") {
+        shape.dispatchEvent(new MouseEvent("click",{bubbles:true}));
+      }
+    }
+    instance.region=id;invalidate();
+  }
   function scan() {
     scheduled=false;
+    // Older public category heroes rendered a line-break tag as literal text.
+    // Normalize only their caption, without interpreting HTML or changing data.
+    document.querySelectorAll(".country-public-art > span").forEach(function(caption) {
+      if(caption.children.length===0 && /<br\s*\/?>/i.test(caption.textContent)) {
+        caption.textContent=caption.textContent.replace(/<br\s*\/?>/gi,"\n");
+        caption.style.whiteSpace="pre-line";
+      }
+    });
     if(!configs)return;
     var key=locale(),config=configs.variants[key];
     if(!config || !config.map || !config.categories.length) {cleanup();return;}
@@ -159,14 +307,18 @@
     if(!native && !(config.prelaunch && r==="/")) {cleanup();return;}
     if(current && (current.config!==config || !document.body.contains(current.root)))cleanup();
     if(current) {
-      current.native=native;bindNative(current);return;
+      current.native=native;bindNative(current);applyCompactCatalog(current);return;
     }
     var mount=document.createElement("div");mount.dataset.unifiedMapSearch=config.code;
     if(native) {
-      var section=native.svg.closest("section");
-      var container=section?.querySelector(".container")||section;
-      if(!container)return;
-      container.appendChild(mount);
+      var known=knownMapSelectors[site],home=known&&document.querySelector(known.host);
+      if(home)home.insertAdjacentElement("afterend",mount);
+      else {
+        var section=native.svg.closest("section");
+        var container=section?.querySelector(".container")||section;
+        if(!container)return;
+        container.appendChild(mount);
+      }
     } else {
       var hero=document.querySelector(".hero");
       if(!hero)return;
@@ -177,15 +329,12 @@
     current={config:config,native:native,root:mount,region:regionOption?.id||"",
       category:config.categories.some(function(row){return row.id===category;})?category:"",request:0};
     var instance=current;
+    applyCompactCatalog(instance);
     instance.view=window.NetworkMapFinderView.create(mount,{
       copy:config.copy,regions:config.map.regions,categories:config.categories,selectedRegion:instance.region,
       selectedCategory:instance.category,map:native?null:config.map,
       onRegion:function(id) {
-        if(current!==instance)return;
-        var shape=instance.native?.shapes.find(function(s){return instance.native.ids.get(s)===(id||instance.region);});
-        var already=instance.region===id;
-        if(shape&&!already&&(id||shape.getAttribute("aria-pressed")==="true"))shape.dispatchEvent(new MouseEvent("click",{bubbles:true}));
-        instance.region=id;invalidate();
+        chooseRegion(instance,id);
       },
       onCategory:function(id){if(current===instance){instance.category=id;invalidate();}},
       onSubmit:submit
@@ -208,4 +357,5 @@
     .catch(function(error){console.error("Map search:",error.message);});
   window.addEventListener("hashchange",schedule);
   window.addEventListener("popstate",schedule);
+  document.addEventListener("click",handleCompactClick,true);
 })( );

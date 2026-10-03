@@ -1,5 +1,5 @@
 import { useMemo, useState, type MouseEvent, type ReactNode } from "react";
-import { ArrowUpRight, MapPin, Search, X } from "lucide-react";
+import { ArrowUpRight, MapPin } from "lucide-react";
 import { Link } from "wouter";
 import { CategoryIcon } from "@/lib/categoryIcons";
 import type { PublicCountry } from "@/lib/country-routes";
@@ -24,6 +24,7 @@ export function FachHomeCategoryBrowser({
   mastersHref,
   indexHref,
   onRegionSelect,
+  compact = false,
 }: {
   country: PublicCountry;
   countryName: string;
@@ -34,9 +35,11 @@ export function FachHomeCategoryBrowser({
   mastersHref: string;
   indexHref: string;
   onRegionSelect: (region: string) => void;
+  compact?: boolean;
 }) {
   const [activeGroup, setActiveGroup] = useState(groups[0]?.id ?? "haz");
   const [query, setQuery] = useState("");
+  const [showAll, setShowAll] = useState(false);
   const active = groups.find((group) => group.id === activeGroup) ?? groups[0];
   const needle = query.trim().toLocaleLowerCase(country === "at" ? "de-AT" : "de-DE");
   const visible = useMemo(() => categories.filter((category) =>
@@ -46,6 +49,7 @@ export function FachHomeCategoryBrowser({
       category.children.some((child) => child.name.toLocaleLowerCase(country === "at" ? "de-AT" : "de-DE").includes(needle) ||
         child.shortDescription?.toLocaleLowerCase(country === "at" ? "de-AT" : "de-DE").includes(needle))),
   ), [activeGroup, categories, country, needle]);
+  const shown = compact && !showAll ? visible.slice(0, 8) : visible;
   const regionLink = (event: MouseEvent<HTMLElement>) => {
     const target = event.target as Element;
     const pathLabel = target.closest('path[aria-label^="Bundesland "]')?.getAttribute("aria-label");
@@ -58,25 +62,25 @@ export function FachHomeCategoryBrowser({
   };
 
   return (
-    <section className="fach-home-browse" aria-label={`${countryName}: Karte und Gewerke`}>
+    <section className={`fach-home-browse${compact ? " fach-home-browse--compact" : ""}`} aria-label={`${countryName}: Karte und Gewerke`}>
       <div className="fach-home-browse__map" onClickCapture={regionLink}>
         <div className="fach-home-browse__map-head"><span><MapPin size={15}/>Bundesländer</span><h2>In welcher Region suchen Sie?</h2><p>Die Karte zeigt Bundesländer, keine bestätigte Verfügbarkeit.</p></div>
         {map}
         {selectedRegion && <div className="fach-home-browse__region-state" role="status"><strong>{selectedRegion}</strong><span>Ausgewählt · noch keine öffentlichen Einträge</span></div>}
         <Link className="fach-home-browse__region-link" href={mastersHref}>Fachbetriebssuche mit dieser Region öffnen <ArrowUpRight size={16}/></Link>
       </div>
-      <div className="fach-home-browse__catalog">
+      <div className="fach-home-browse__catalog" data-compact-native={compact ? "true" : undefined}>
         <header className="fach-home-browse__heading">
-          <div><span className="fach-home-browse__eyebrow">{categories.length} Gewerke · {countryName}</span><h2>Gewerke entdecken.</h2><p>Geprüfte, lokal bezeichnete Fachbereiche für den jeweiligen Markt.</p></div>
+          <div><span className="fach-home-browse__eyebrow">{categories.length} Gewerke · {countryName}</span><h2>Gewerke entdecken.</h2>{!compact && <p>Geprüfte, lokal bezeichnete Fachbereiche für den jeweiligen Markt.</p>}</div>
           <Link href={indexHref} className="fach-home-browse__index">Alle Gewerke <ArrowUpRight size={16}/></Link>
         </header>
-        <label className="fach-home-browse__search"><Search size={17}/><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Gewerk suchen" aria-label="Gewerk suchen"/>{query && <button type="button" onClick={() => setQuery("")} aria-label="Suche löschen"><X size={16}/></button>}</label>
+        {!compact && <label className="fach-home-browse__search"><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Gewerk suchen" aria-label="Gewerk suchen"/></label>}
         <div className="fach-home-browse__tabs" role="tablist" aria-label="Gewerkegruppen">
-          {groups.map((group) => <button type="button" key={group.id} role="tab" aria-selected={group.id === activeGroup} onClick={() => setActiveGroup(group.id)}><span>{group.label}</span><small>{group.count}</small></button>)}
+          {groups.map((group) => <button type="button" key={group.id} role="tab" aria-selected={group.id === activeGroup} onClick={() => { setActiveGroup(group.id); setShowAll(false); }}><span>{group.label}</span><small>{group.count}</small></button>)}
         </div>
-        {needle && <p className="fach-home-browse__results" role="status">{visible.length} Treffer in {active?.label}</p>}
-        {visible.length ? <div className="fach-home-browse__grid" role="tabpanel">
-          {visible.map((item) => {
+        {!compact && needle && <p className="fach-home-browse__results" role="status">{visible.length} Treffer in {active?.label}</p>}
+        {shown.length ? <div className="fach-home-browse__grid" role="tabpanel">
+          {shown.map((item) => {
             const matchingChild = needle && item.children.some((child) =>
               child.name.toLocaleLowerCase(country === "at" ? "de-AT" : "de-DE").includes(needle) ||
               child.shortDescription?.toLocaleLowerCase(country === "at" ? "de-AT" : "de-DE").includes(needle));
@@ -86,14 +90,15 @@ export function FachHomeCategoryBrowser({
                 <Link href={item.href} className="fach-home-browse__title">{item.name}<ArrowUpRight size={14}/></Link>
                 <small>{item.children.length} Richtungen</small>
               </div>
-              {item.shortDescription && <p className="fach-home-browse__description">{item.shortDescription}</p>}
-              {!!item.children.length && <details className="fach-home-browse__details" open={Boolean(matchingChild)}>
+              {!compact && item.shortDescription && <p className="fach-home-browse__description">{item.shortDescription}</p>}
+              {!compact && !!item.children.length && <details className="fach-home-browse__details" open={Boolean(matchingChild)}>
                 <summary>Fachrichtungen anzeigen</summary>
                 <div className="fach-home-browse__children">{item.children.map((child) => <Link key={child.id} href={child.href}><span>{child.name}</span>{child.shortDescription && <span className="fach-home-browse__child-description">{child.shortDescription}</span>}</Link>)}</div>
               </details>}
             </article>;
           })}
         </div> : <p className="fach-home-browse__empty" role="status">Keine Gewerke für diese Suche gefunden.</p>}
+        {compact && visible.length > 8 && <button className="fach-home-browse__show-all" data-compact-show-all type="button" aria-expanded={showAll} onClick={() => setShowAll((value) => !value)}>{showAll ? "Weniger anzeigen" : "Alle anzeigen"}</button>}
       </div>
     </section>
   );

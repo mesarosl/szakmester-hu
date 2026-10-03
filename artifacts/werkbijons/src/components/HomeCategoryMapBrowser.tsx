@@ -1,12 +1,11 @@
 import { useEffect, useMemo, useState, type MouseEvent } from "react";
-import { ArrowUpRight, Search, X } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import catalog from "@/data/category-catalog.nl.json";
 import { CategoryIcon } from "@/lib/categoryIcons";
 import { NetherlandsMap } from "@/components/NetherlandsMap";
 import "./HomeCategoryMapBrowser.css";
 
 type Parent = (typeof catalog.parents)[number];
-type Child = (typeof catalog.children)[number];
 const groups = catalog.groups.map((group) => ({
   ...group,
   count: catalog.parents.filter((parent) => parent.groupId === group.id).length,
@@ -14,23 +13,13 @@ const groups = catalog.groups.map((group) => ({
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
 const page = (path: string) => `${basePath}/${path}/`;
 const parentHref = (parent: Parent) => page(`categorieen/${encodeURIComponent(parent.urlSlug)}`);
-const childHref = (parent: Parent, child: Child) => `${parentHref(parent)}${encodeURIComponent(child.urlSlug)}/`;
-const normalizeSearch = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("nl");
 
 export function HomeCategoryMapBrowser() {
   const [activeGroup, setActiveGroup] = useState(groups[0]?.id ?? "haz");
-  const [search, setSearch] = useState("");
+  const [showAll, setShowAll] = useState(false);
   const [selectedRegion, setSelectedRegion] = useState(() => new URLSearchParams(window.location.search).get("region"));
-  const query = normalizeSearch(search.trim());
-  const visibleParents = useMemo(() => catalog.parents.filter((parent) =>
-    parent.groupId === activeGroup &&
-    (!query || normalizeSearch(`${parent.name} ${parent.shortDescription} ${parent.keywords.join(" ")}`).includes(query) ||
-      catalog.children.some((child) => child.parentId === parent.id && normalizeSearch(`${child.name} ${child.shortDescription} ${child.keywords.join(" ")}`).includes(query))),
-  ), [activeGroup, query]);
-  const visibleChildren = (parent: Parent) => catalog.children.filter((child) => child.parentId === parent.id);
-  const matchingChildren = (parent: Parent) => catalog.children.filter((child) =>
-    child.parentId === parent.id && query && normalizeSearch(`${child.name} ${child.shortDescription} ${child.keywords.join(" ")}`).includes(query),
-  );
+  const visibleParents = useMemo(() => catalog.parents.filter((parent) => parent.groupId === activeGroup), [activeGroup]);
+  const shownParents = showAll ? visibleParents : visibleParents.slice(0, 8);
 
   useEffect(() => {
     const sync = () => setSelectedRegion(new URLSearchParams(window.location.search).get("region"));
@@ -60,33 +49,25 @@ export function HomeCategoryMapBrowser() {
         {selectedRegion && <p className="home-category-map-browser__selected" role="status"><strong>{selectedRegion}</strong><span>Geselecteerd · geen openbare profielen</span></p>}
         <a className="home-category-map-browser__search-link" href={searchHref}>Vakmensen zoeken in deze regio <ArrowUpRight size={16}/></a>
       </div>
-      <div className="home-category-map-browser__catalog">
+      <div className="home-category-map-browser__catalog" data-compact-native="true">
         <header className="home-category-map-browser__heading">
-          <div><span>139 beroepen · Nederlandse vakgids</span><h2>Vakgebieden ontdekken.</h2><p>Helder omschreven Nederlandse beroepen en vakrichtingen.</p></div>
+          <div><span>139 beroepen · Nederlandse vakgids</span><h2>Vakgebieden ontdekken.</h2></div>
           <a href={page("categorieen")}>Alle vakgebieden <ArrowUpRight size={16}/></a>
         </header>
-        <label className="home-category-map-browser__search"><Search size={17}/><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Zoek een beroep" aria-label="Zoek een beroep"/>{search && <button type="button" onClick={() => setSearch("")} aria-label="Zoekopdracht wissen"><X size={16}/></button>}</label>
         <div className="home-category-map-browser__tabs" role="tablist" aria-label="Vakgroepen">
-          {groups.map((group) => <button type="button" key={group.id} role="tab" aria-selected={activeGroup === group.id} onClick={() => setActiveGroup(group.id)}><span>{group.name}</span><small>{group.count}</small></button>)}
+          {groups.map((group) => <button type="button" key={group.id} role="tab" aria-selected={activeGroup === group.id} onClick={() => { setActiveGroup(group.id); setShowAll(false); }}><span>{group.name}</span><small>{group.count}</small></button>)}
         </div>
-        {query && <p className="home-category-map-browser__result-count" role="status">{visibleParents.length} beroepen gevonden</p>}
-        {visibleParents.length ? <div className="home-category-map-browser__grid" role="tabpanel">
-          {visibleParents.map((parent) => {
-            const children = visibleChildren(parent);
+        {shownParents.length ? <div className="home-category-map-browser__grid" role="tabpanel">
+          {shownParents.map((parent) => {
             return <article className="home-category-map-browser__card" key={parent.id} data-testid={`home-category-${parent.id}`}>
               <div className="home-category-map-browser__card-top">
                 <span><CategoryIcon id={parent.id} size={32}/></span>
                 <a className="home-category-map-browser__title" href={parentHref(parent)}>{parent.name}<ArrowUpRight size={14}/></a>
-                <small>{children.length} vakrichtingen</small>
               </div>
-              <p className="home-category-map-browser__description">{parent.shortDescription}</p>
-              {children.length > 0 && <details className="home-category-map-browser__details" open={matchingChildren(parent).length > 0}>
-                <summary>Bekijk vakrichtingen</summary>
-                <div className="home-category-map-browser__children">{children.map((child) => <a href={childHref(parent, child)} key={child.id}><span>{child.name}</span><span className="home-category-map-browser__child-description">{child.shortDescription}</span></a>)}</div>
-              </details>}
             </article>;
           })}
         </div> : <p className="home-category-map-browser__empty" role="status">Geen vakgebieden gevonden. Pas je zoekopdracht aan.</p>}
+        {visibleParents.length > 8 && <button className="home-category-map-browser__show-all" data-compact-show-all type="button" aria-expanded={showAll} onClick={() => setShowAll((value) => !value)}>{showAll ? "Toon minder" : "Toon alle vakgebieden"}</button>}
       </div>
     </section>
   );

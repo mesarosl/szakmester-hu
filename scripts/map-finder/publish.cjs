@@ -4,7 +4,8 @@ const ftp=require("../node_modules/basic-ftp");
 const sha=bytes=>crypto.createHash("sha256").update(bytes).digest("hex");
 const sites={szakmester:"szakmester.hu",fachmeister:"fachmeister.eu",mojmajstor:"mojmajstor.eu",werkbijons:"werkbijons.eu",masterbun:"masterbun.ro",dobrymistrz:"dobrymistrz.pl"};
 async function run() {
- const requested=process.argv.slice(2);
+ const layoutOnly=process.argv.includes("--layout-only");
+ const requested=process.argv.slice(2).filter(argument=>argument!=="--layout-only");
  if(requested.some(site=>!Object.hasOwn(sites,site)))throw Error("Invalid publication site");
  const root=path.resolve(__dirname,"../.."),backup=await fs.mkdtemp("/tmp/map-finder-release-");
  await fs.chmod(backup,0o700);
@@ -42,7 +43,17 @@ async function run() {
     try {snapshot[folder]=new Set((await client.list(remote+"/"+folder)).map(file=>file.name));}
     catch(error){if(error.code!==550)throw error;snapshot[folder]=new Set();}
    }
-   const assets=["data/map-finder-config.json","php/map-master-search.php","js/map-finder.js"];
+    // Layout fixes must consume the authoritative live geography/catalogue and API, not
+    // replace them with a regenerated local export or an older PHP controller.
+    const assets=layoutOnly?["js/map-finder.js"]:["data/map-finder-config.json","php/map-master-search.php","js/map-finder.js"];
+    const protectedFiles=new Map();
+    if(layoutOnly) {
+     for(const file of ["data/map-finder-config.json","php/map-master-search.php"])
+      protectedFiles.set(file,sha(await read(remote+"/"+file)));
+     const topLevel=new Set((await client.list(remote)).map(entry=>entry.name));
+     for(const file of ["index.php",".htaccess"])if(topLevel.has(file))
+      protectedFiles.set(file,sha(await read(remote+"/"+file)));
+    }
    const prior=new Map();
    for(const asset of assets) {
     const [folder,file]=asset.split("/");
@@ -55,7 +66,7 @@ async function run() {
     if(prior.get(asset)===null && (await client.list(remote+"/"+folder)).some(entry=>entry.name===file))throw Error(site+": new helper collision");
     await upload(await fs.readFile(path.join(base,asset)),remote+"/"+asset);
    }
-   const config=JSON.parse(await fs.readFile(path.join(base,"data/map-finder-config.json"),"utf8"));
+    const config=JSON.parse(layoutOnly?await read(remote+"/data/map-finder-config.json"):await fs.readFile(path.join(base,"data/map-finder-config.json"),"utf8"));
    for(const country of config.codes) {
     const response=await fetch(publicOrigin+"/php/map-master-search.php?country="+country,{cache:"no-store",headers:{Origin:"https://preview.replit.dev"}});
     const data=await response.json();
@@ -64,6 +75,8 @@ async function run() {
     if(response.headers.get("access-control-allow-origin")!=="*")throw Error(site+": public preview origin denied");
    }
    await fs.writeFile(path.join(backup,site+"-index-before.html"),original,{mode:0o600});
+    for(const [file,hash] of protectedFiles)if(sha(await read(remote+"/"+file))!==hash)
+      throw Error(site+": protected live data/controller changed before entry promotion");
    if(sha(await read(remote+"/index.html"))!==sha(original))throw Error(site+": entry changed concurrently");
    if(sha(next)!==sha(original))await upload(next,remote+"/index.html");
    let confirmed=false;
@@ -73,6 +86,8 @@ async function run() {
     confirmed=(await readback.text()).includes(`data-unified-map-search="${version}"`);
    }
    if(!confirmed)throw Error(site+": HTTPS entry marker missing");
+    for(const [file,hash] of protectedFiles)if(sha(await read(remote+"/"+file))!==hash)
+      throw Error(site+": protected live data/controller changed after entry promotion");
    receipt.push({site,version,entryBefore:sha(original),entryAfter:sha(next),countries:config.codes,verified:true});
    console.log(site+": guarded additive map search published; "+config.codes.join(", "));
   }

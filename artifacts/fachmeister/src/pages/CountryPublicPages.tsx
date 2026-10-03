@@ -528,7 +528,7 @@ export function CountryPublicPages() {
           </div>
           <div className="hidden md:block">
             {isListingsSection ? <div className={`country-search-drawing country-search-drawing--${section}`} aria-hidden="true"><span className="country-search-drawing__grid" /><span className="country-search-drawing__ring country-search-drawing__ring--outer" /><span className="country-search-drawing__ring country-search-drawing__ring--inner" /><span className="country-search-drawing__mark">{section === "jobs" ? "02 / JOBS" : section === "worker-search" ? "03 / PROFIL" : "01 / SUCHE"}</span><span className="country-search-drawing__caption">GEPRÜFT. REGIONAL. TRANSPARENT.</span></div>
-              : <div className="country-public-art"><img src={`${import.meta.env.BASE_URL}images/country-hero-masters.jpg`} alt="" /><span>{section === "categories" ? "Gewerke.<br/>Regional gedacht." : section === "ads" ? "Information.<br/>Klar kommuniziert." : "Handwerk.<br/>Regional gedacht."}</span></div>}
+              : <div className="country-public-art"><img src={`${import.meta.env.BASE_URL}images/country-hero-masters.jpg`} alt="" /><span>{section === "categories" ? <>Gewerke.<br/>Regional gedacht.</> : section === "ads" ? "Information.<br/>Klar kommuniziert." : "Handwerk.<br/>Regional gedacht."}</span></div>}
           </div>
         </div>
       </section>
