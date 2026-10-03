@@ -239,12 +239,12 @@ function SearchPage({ kind }: { kind: SearchKind }) {
   const isMaster = kind === "vakmensen";
   const isJobs = kind === "klussenmarkt";
   const isWorkers = kind === "werkzoekenden";
-  const title = isMaster ? "Zoek een vakmens" : isJobs ? "Zoek een opdracht" : "Zoek werk";
+  const title = isMaster ? "Zoek een vakmens" : isJobs ? "Zoek een opdracht" : "Zoek werkzoekenden";
   const description = isMaster
     ? "Kies je vakgebied, woonplaats of straat. Openbare profielen zijn momenteel gepauzeerd."
     : isJobs
       ? "Kies een werkgebied en sorteervolgorde. Openbare opdrachten worden momenteel niet getoond."
-      : "Stel in waar en in welke vorm je werk zoekt. Er zijn nog geen goedgekeurde profielen om te tonen.";
+      : "Zoek werkzoekenden op vakgebied, regio en gewenste werkvorm. Openbare werkzoekendenprofielen zijn momenteel gepauzeerd.";
   const [filters, setFilters] = useState<SearchCriteria>(queryCriteria);
   const [applied, setApplied] = useState(() => window.location.search ? queryCriteria() : null);
   useEffect(() => {
@@ -314,7 +314,7 @@ function SearchPage({ kind }: { kind: SearchKind }) {
             <div className="paused-blueprint" aria-hidden="true">
               <span>01 / ZOEKEN</span>
               {isMaster ? <UserRound /> : isJobs ? <Hammer /> : <BriefcaseBusiness />}
-              <b>GOED BEGINT<br />BIJ HELDERE CRITERIA.</b>
+              <b>{isWorkers ? <>VIND VAKMENSEN<br />DIE WERK ZOEKEN.</> : <>GOED BEGINT<br />BIJ HELDERE CRITERIA.</>}</b>
             </div>
           </div>
         </div>
@@ -322,7 +322,7 @@ function SearchPage({ kind }: { kind: SearchKind }) {
       <div className="paused-page__wrap paused-search-body">
         <form className="paused-filter" onSubmit={submit} data-testid={`form-paused-search-${kind}`}>
           <div className="paused-filter__head">
-            <div><span className="paused-icon"><Search size={20} /></span><div><p className="paused-eyebrow">ZOEKCRITERIA</p><h2>{isMaster ? "Wie of wat zoek je?" : isJobs ? "Wat voor opdracht?" : "Waar ben je naar op zoek?"}</h2></div></div>
+            <div><span className="paused-icon"><Search size={20} /></span><div><p className="paused-eyebrow">ZOEKCRITERIA</p><h2>{isMaster ? "Wie of wat zoek je?" : isJobs ? "Wat voor opdracht?" : "Welke werkzoekende past?"}</h2></div></div>
             <span className="paused-pill"><i /> Zoeken gepauzeerd</span>
           </div>
           <div className="paused-fields">
@@ -338,7 +338,7 @@ function SearchPage({ kind }: { kind: SearchKind }) {
             {isWorkers && (
               <div className="paused-worker-options">
                 <fieldset className="paused-category-filters" data-testid="status-worker-category-filters-informational">
-                  <legend>De vakgids is beschikbaar. Je kunt voorkeuren bewaren; er worden geen profielen doorzocht.</legend>
+                  <legend>De vakgids is beschikbaar. Je kunt voorkeuren bewaren; er worden geen werkzoekendenprofielen doorzocht.</legend>
                   <div>
                     <label className="paused-field" htmlFor="werkzoekenden-category"><span>Vakgebied</span><select id="werkzoekenden-category" value={filters.categoryId} onChange={(event) => setFilters((current) => ({ ...current, categoryId: event.target.value, subcategoryId: "" }))} data-testid="select-category-filter"><option value="">Alle vakgebieden</option>{parents.map((parent) => <option key={parent.id} value={parent.id}>{parent.name}</option>)}</select></label>
                     <label className="paused-field" htmlFor="werkzoekenden-subcategory"><span>Vakrichting</span><select id="werkzoekenden-subcategory" value={filters.subcategoryId} disabled={!filters.categoryId} onChange={(event) => setFilters((current) => ({ ...current, subcategoryId: event.target.value }))} data-testid="select-subcategory-filter"><option value="">Alle vakrichtingen</option>{children.filter((child) => child.parentId === filters.categoryId).map((child) => <option key={child.id} value={child.id}>{child.name}</option>)}</select></label>
@@ -364,7 +364,7 @@ function SearchPage({ kind }: { kind: SearchKind }) {
               </div>
             )}
             <label className="paused-field paused-field--wide" htmlFor={`${kind}-keyword`}>
-              <span>{isMaster ? "Vakgebied of trefwoord" : isJobs ? "Soort opdracht of trefwoord" : "Trefwoord"}</span>
+              <span>{isMaster ? "Vakgebied of trefwoord" : isJobs ? "Soort opdracht of trefwoord" : "Vakgebied of trefwoord"}</span>
               <div className="paused-input-icon"><Search size={17} aria-hidden="true" /><input type="search" id={`${kind}-keyword`} maxLength={120} value={filters.keyword} onChange={(event) => setFilters((current) => ({ ...current, keyword: event.target.value }))} placeholder={isMaster ? "Bijvoorbeeld: schilderwerk" : isJobs ? "Bijvoorbeeld: renovatie" : "Bijvoorbeeld: techniek"} data-testid={`input-search-${kind}`} /></div>
             </label>
             <label className="paused-field" htmlFor={`${kind}-province`}>
@@ -402,8 +402,8 @@ function SearchPage({ kind }: { kind: SearchKind }) {
         </form>
         <section className="paused-results" role="status" aria-live="polite" data-testid={`status-paused-search-${kind}`}>
           <span className="paused-results__mark"><Clock3 size={24} /></span>
-          <div><p className="paused-eyebrow">HUIDIGE STATUS · {applied ? "ZOEKVOORKEUREN BEWAARD" : "OPENBAAR AANBOD"}</p><h2>{isMaster ? "Geen openbare profielen beschikbaar." : isJobs ? "Geen openbare opdrachten beschikbaar." : "Geen openbare werkmogelijkheden beschikbaar."}</h2>
-            <p>Er zijn momenteel <strong>0 openbare {isMaster ? "vakmensenprofielen" : isJobs ? "opdrachten" : "vacatures of opdrachten"}</strong>. De vakgids is beschikbaar, maar er zijn nog geen openbare plaatsingen om op basis van de gekozen voorkeuren te tonen.</p>
+          <div><p className="paused-eyebrow">HUIDIGE STATUS · {applied ? "ZOEKVOORKEUREN BEWAARD" : "OPENBAAR AANBOD"}</p><h2>{isMaster ? "Geen openbare vakmensenprofielen beschikbaar." : isJobs ? "Geen openbare opdrachten beschikbaar." : "Geen openbare werkzoekendenprofielen beschikbaar."}</h2>
+            <p>Er zijn momenteel <strong>0 openbare {isMaster ? "vakmensenprofielen" : isJobs ? "opdrachten" : "werkzoekendenprofielen"}</strong>. De vakgids is beschikbaar, maar er zijn geen openbare gegevens om op basis van de gekozen voorkeuren te tonen.</p>
             {applied && selectedConditions.length > 0 && <div className="paused-applied" data-testid={`list-selected-filters-${kind}`}><Check size={15} aria-hidden="true" />{selectedConditions.map((condition) => <span key={condition}>{condition}</span>)}</div>}
           </div>
           <a className="paused-text-link" href={homeUrl(isMaster ? "categorieen" : isJobs ? "werkbeurs" : "doelgroepen")}>Meer informatie <ArrowRight size={16} /></a>
@@ -431,9 +431,9 @@ function SearchInformationGuide({ kind }: { kind: "job" | "master" | "worker" })
     ]
     : kind === "worker"
       ? [
-      { title: "Een werkprofiel opbouwen", text: "Een werkzoekende profiel zou vakgebieden, ervaring en voorkeuren kunnen bundelen.", image: "worker-profile.svg", alt: "Schematische werkzoekende-profielkaart" },
-      { title: "Een passende werkroute kiezen", text: "Vakgebied, werkvorm en regio helpen om werkmogelijkheden te ordenen.", image: "worker-path.svg", alt: "Schematische route naar werk" },
-      { title: "Zichtbaar worden wanneer het kan", text: "Openbare profielen en registratie zijn nog gepauzeerd; deze gids verstuurt geen gegevens.", image: "worker-profile.svg", alt: "Schematische profielweergave" },
+      { title: "Zoek een werkzoekende", text: "Werkgevers kunnen straks profielen verkennen op vakgebied, ervaring en regio. Openbaar zoeken is gepauzeerd.", image: "worker-profile.svg", alt: "Schematische werkzoekendenprofielkaart" },
+      { title: "Kies passende criteria", text: "Vakgebied, gewenste werkvorm en regio helpen profielen te vinden die bij het werk passen.", image: "worker-path.svg", alt: "Schematische route door zoekcriteria" },
+      { title: "Bekijk beschikbare profielen", text: "Er zijn nu geen openbare werkzoekendenprofielen; deze gids haalt geen gegevens op.", image: "worker-profile.svg", alt: "Schematische profielweergave" },
       ]
       : [
         { title: "Een vakprofiel opbouwen", text: "Een vakmens zou werk, vakgebied en ervaring in een profiel kunnen samenbrengen.", image: "worker-profile.svg", alt: "Schematische profielkaart" },
@@ -443,7 +443,7 @@ function SearchInformationGuide({ kind }: { kind: "job" | "master" | "worker" })
   const [active, setActive] = useState(0);
   const current = slides[active];
   return (
-    <section className={`paused-information-guide paused-information-guide--${kind}`} aria-label={kind === "job" ? "Uitleg over de Klussenmarkt" : kind === "worker" ? "Uitleg voor werkzoekenden" : "Uitleg over het vakmensenprofiel"}>
+    <section className={`paused-information-guide paused-information-guide--${kind}`} aria-label={kind === "job" ? "Uitleg over de Klussenmarkt" : kind === "worker" ? "Werkzoekenden zoeken" : "Uitleg over het vakmensenprofiel"}>
       <div className="paused-information-guide__art">
         <img src={`${base}images/information-hub/${current.image}`} alt={current.alt} />
         <span>0{active + 1} / 0{slides.length}</span>
@@ -472,7 +472,7 @@ function SearchInformationGuide({ kind }: { kind: "job" | "master" | "worker" })
 function RegistrationRoles() {
   const roles = [
     { number: "01", title: "Ik ben vakmens", detail: "Voor vakmensen die hun werk en vakgebied onder de aandacht willen brengen.", Icon: Hammer, href: routeUrl("registratie/vakman") },
-    { number: "02", title: "Ik zoek werk", detail: "Voor mensen die zich oriënteren op werkmogelijkheden.", Icon: BriefcaseBusiness, href: routeUrl("registratie/werkzoekende") },
+    { number: "02", title: "Ik ben werkzoekende", detail: "Voor mensen die hun profiel voor werkgevers willen presenteren.", Icon: BriefcaseBusiness, href: routeUrl("registratie/werkzoekende") },
     { number: "03", title: "Ik heb een opdracht", detail: "Voor opdrachtgevers die een vakmens voor een klus zoeken.", Icon: UsersRound, href: routeUrl("registratie/opdrachtgever") },
   ];
   return <div className="paused-role-grid" aria-label="Doelgroep van registratie">{roles.map(({ number, title, detail, Icon, href }) => <a className="paused-role" href={href} key={number} data-testid={`link-register-role-${number}`}><span>{number} / WERKBIJONS</span><Icon size={23} aria-hidden="true" /><h3>{title}</h3><p>{detail}</p><b><Clock3 size={14} aria-hidden="true" /> Inschrijving niet beschikbaar <ArrowRight size={14} aria-hidden="true" /></b></a>)}</div>;
@@ -708,7 +708,7 @@ function RoleRegistrationForm({ route }: { route: string }) {
   return <section className="paused-route-section paused-role-registration" aria-labelledby="route-supplement-title">
     <div className="paused-section-heading"><div><p className="paused-eyebrow">ACCOUNT AANMAKEN / {role.toUpperCase()}</p><h2 id="route-supplement-title">Registratieformulier</h2><p>{roleIntro} Aanmelden is niet mogelijk zolang deze functie gepauzeerd is.</p></div><span className="paused-form-state"><i /> Gepauzeerd</span></div>
     <div className="paused-registration-layout">
-      <div className="paused-registration-context"><span><UserRound size={22} aria-hidden="true" /></span><p className="paused-eyebrow">JE GEKOZEN ROL</p><h3>{role === "vakmens" ? "Ik ben vakmens" : role === "werkzoekende" ? "Ik zoek werk" : "Ik heb een opdracht"}</h3><p>{roleIntro}</p><div><Clock3 size={16} aria-hidden="true" /> Inschrijving niet beschikbaar</div><a href={routeUrl("registratie")}>Andere rol bekijken <ArrowRight size={15} aria-hidden="true" /></a></div>
+      <div className="paused-registration-context"><span><UserRound size={22} aria-hidden="true" /></span><p className="paused-eyebrow">JE GEKOZEN ROL</p><h3>{role === "vakmens" ? "Ik ben vakmens" : role === "werkzoekende" ? "Ik ben werkzoekende" : "Ik heb een opdracht"}</h3><p>{roleIntro}</p><div><Clock3 size={16} aria-hidden="true" /> Inschrijving niet beschikbaar</div><a href={routeUrl("registratie")}>Andere rol bekijken <ArrowRight size={15} aria-hidden="true" /></a></div>
       <form className="paused-registration-form" onSubmit={(event) => event.preventDefault()}>
         <div className="paused-form-heading"><b>Accountgegevens</b><span>Alle velden uitgeschakeld</span></div>
         <fieldset disabled aria-describedby="registration-form-status">
@@ -804,6 +804,12 @@ export default function PausedPages({ route }: { route: string }) {
         <div className={`paused-copy-layout${wideRoute ? " paused-copy-layout--wide" : ""}`}>
           <article className="paused-copy">
             <p className="paused-eyebrow">WERKBIJONS / TOELICHTING</p>
+            {["contact", "privacy", "voorwaarden", "cookiebeleid", "impressum", "advertenties/contact"].includes(route) && <section className="paused-status" aria-label="Gezamenlijke beheerder">
+              <span><Building2 size={18} /></span>
+              <div><b>Dezelfde beheerder als Szakmester.hu</b><p>WerkBijOns wordt beheerd door de beheerder van Szakmester.hu. De definitieve juridische gegevens en lokale contactgegevens zijn nog niet geverifieerd.</p>
+                <a href="https://www.szakmester.hu/#/kontakt" target="_blank" rel="noopener noreferrer">Contactpagina van de gezamenlijke beheerder ↗</a>
+              </div>
+            </section>}
             {copy.paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
             {route === "registratie" && <RegistrationRoles />}
             <div className="paused-status"><span><Clock3 size={18} /></span><div><b>Huidige status</b><p>{copy.status}</p></div></div>

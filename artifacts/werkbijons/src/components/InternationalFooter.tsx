@@ -19,7 +19,7 @@ const sisterSites = [
 // Nederland is already served by WerkBijOns; these are the seven other countries
 // offered by the shared expansion poll.
 const candidates = [
-  { code: "it", name: "Italië" },
+  { code: "it", name: "Italië · mastrolavoro.it" },
   { code: "ro", name: "Roemenië" },
   { code: "al", name: "Albanië" },
   { code: "gr", name: "Griekenland" },

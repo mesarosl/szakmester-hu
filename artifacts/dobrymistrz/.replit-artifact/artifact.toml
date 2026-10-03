@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/dobrymistrz/"
+title = "dobrymistrz.pl — Wkrótce"
+description = "Lengyel indulás előtti bemutatóoldal, a Masterbun.ro bemutatójának megfelelő tartalommal és teljes, változatlan szakmakategória-hierarchiával. Nem a teljes piactér."
+version = "1.0.0"
+id = "artifacts/dobrymistrz"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/dobrymistrz/" ]
+localPort = 25207
+
+[services.development]
+run = "pnpm --filter @workspace/dobrymistrz run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/dobrymistrz", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/dobrymistrz/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25207"
+BASE_PATH = "/dobrymistrz/"

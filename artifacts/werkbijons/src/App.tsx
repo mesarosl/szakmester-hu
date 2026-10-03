@@ -23,12 +23,12 @@ const homeCategoryGroups = categoryCatalog.groups.map((group) => {
   };
 });
 const homeJobSlides = [
-  { title: "Beschrijf de werkzaamheden", text: "Een opdrachtgever zou de klus en de gewenste vakrichting helder kunnen omschrijven.", image: "hero-garden.jpg", alt: "Tuinwerk als illustratie van een opdracht" },
-  { title: "Kies een vakgebied", text: "De vakgids helpt bij het vinden van beroepen en vakrichtingen die bij de vraag passen.", image: "hero-masters.jpg", alt: "Vakmensen bekijken samen een bouwtekening" },
-  { title: "Geef de situatie aan", text: "Locatie, planning en bijzonderheden kunnen helpen om de opdracht goed af te stemmen.", image: "hero-carpenter.jpg", alt: "Timmerman aan het werk in zijn werkplaats" },
-  { title: "Ontvang reacties", text: "Wanneer openbare opdrachten beschikbaar zijn, kunnen vakmensen op een plaatsing reageren.", image: "hero-jobseeker.jpg", alt: "Vakman aan het werk aan een installatie" },
-  { title: "Vergelijk voorstellen", text: "De opdrachtgever kan de ontvangen informatie bekijken en zelf vragen stellen.", image: "hero-masters.jpg", alt: "Vakmensen bespreken een bouwtekening" },
-  { title: "Maak samen afspraken", text: "Uitvoering, planning en kosten zouden rechtstreeks besproken worden. De openbare Klussenmarkt is nu gepauzeerd.", image: "hero-garden.jpg", alt: "Een tuin als voorbeeld van een toekomstige opdracht" },
+  { title: "Zo werkt de Klussenmarkt", text: "Een praktische uitleg voor huishoudens die een vakmens zoeken. De stappen tonen de beoogde werking; plaatsen en reageren is gepauzeerd.", image: "information-hub/job-steps.svg", alt: "Illustratie bij de uitleg van de Klussenmarkt" },
+  { title: "1. Plaats de opdracht", text: "Omschrijf de werkzaamheden, kies een vakgebied en geef aan waar het werk moet gebeuren. Openbare opdrachtplaatsing is nu niet beschikbaar.", image: "information-hub/job-steps.svg", alt: "Schematische illustratie van een opdracht" },
+  { title: "2. Vakmensen uit de omgeving", text: "De beoogde werking brengt de opdracht onder de aandacht van passende vakmensen. Er worden nu geen opdrachten of reacties verwerkt.", image: "information-hub/job-steps.svg", alt: "Schematische illustratie van de route naar vakmensen" },
+  { title: "3. Bekijk reacties en kies", text: "De opdrachtgever kan reacties bekijken en zelf bepalen met wie verder wordt gesproken. Deze functie is gepauzeerd.", image: "information-hub/job-steps.svg", alt: "Schematische illustratie van reacties op een opdracht" },
+  { title: "Geen passende reactie?", text: "De uitleg beschrijft hoe een opdracht verder onder de aandacht kan komen als er geen geschikte reactie is. Dit is geen actieve functie.", image: "information-hub/job-steps.svg", alt: "Schematische illustratie van de verdere verspreiding" },
+  { title: "Gegevens en privacy", text: "De toelichting laat zien hoe opdrachtgegevens bedoeld zijn te worden behandeld. Er worden via deze uitleg geen gegevens verzameld.", image: "information-hub/job-privacy.svg", alt: "Schematische privacy-illustratie bij opdrachten" },
 ] as const;
 
 function HomeJobGuide() {
@@ -38,19 +38,19 @@ function HomeJobGuide() {
     <section className="editorial-workflow" id="hoe-werkt-het" aria-labelledby="workflow-heading">
       <div className="workflow-inner">
         <div className="workflow-title">
-          <span className="editorial-kicker">Klussenmarkt / 6 stappen</span>
-          <h2 id="workflow-heading">Zo zou een opdracht verlopen.</h2>
-          <p>Een uitleg van de beoogde werking. Op dit moment zijn openbare opdrachten en profielen niet beschikbaar.</p>
+          <span className="editorial-kicker">Klussenmarkt / uitleg in zes delen</span>
+          <h2 id="workflow-heading">Zo is de Klussenmarkt bedoeld.</h2>
+          <p>De Klussenmarkt is bedoeld om huishoudens en vakmensen bij elkaar te brengen. Plaatsen en reageren is gepauzeerd.</p>
         </div>
         <div className="home-job-guide" aria-label="Uitleg Klussenmarkt">
           <figure className="home-job-guide__image"><img src={image(current.image)} alt={`${current.alt} — illustratie`} loading="lazy" /><figcaption>Illustratie · geen openbare opdracht</figcaption></figure>
           <div className="home-job-guide__copy">
-            <span className="workflow-number">STAP 0{active + 1} / 06</span>
+            <span className="workflow-number">{active === 0 ? "INLEIDING" : active < 4 ? `STAP 0${active} / 03` : `TOELICHTING 0${active - 3} / 02`}</span>
             <h3>{current.title}</h3>
             <p>{current.text}</p>
             <div className="home-job-guide__controls">
-              <div role="group" aria-label="Kies een stap in de Klussenmarkt">
-                {homeJobSlides.map((slide, index) => <button type="button" key={slide.title} aria-label={`Stap ${index + 1}: ${slide.title}`} aria-current={index === active ? "step" : undefined} onClick={() => setActive(index)}>{String(index + 1).padStart(2, "0")}</button>)}
+              <div role="group" aria-label="Kies een onderdeel van de Klussenmarkt-uitleg">
+                {homeJobSlides.map((slide, index) => <button type="button" key={slide.title} aria-label={`Onderdeel ${index + 1}: ${slide.title}`} aria-current={index === active ? "step" : undefined} onClick={() => setActive(index)}>{String(index + 1).padStart(2, "0")}</button>)}
               </div>
               <div>
                 <button type="button" disabled={active === 0} onClick={() => setActive((step) => Math.max(0, step - 1))}>Vorige</button>
@@ -58,6 +58,55 @@ function HomeJobGuide() {
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const homeRolePresentations = [
+  {
+    id: "werkzoekenden",
+    title: "Werkzoekenden zoeken",
+    description: "Werkgevers kunnen straks werkzoekendenprofielen verkennen. Er zijn nu geen openbare profielen en deze uitleg verstuurt niets.",
+    image: "information-hub/worker-profile.svg",
+    alt: "Illustratie van een werkzoekendenprofiel",
+    stages: ["Zoek op vakgebied en regio", "Bekijk werkervaring en voorkeuren", "Werkgever neemt contact op zodra profielen beschikbaar zijn"],
+    href: page("werkzoekenden"),
+    action: "Naar werkzoekenden zoeken",
+  },
+  {
+    id: "vakman",
+    title: "Een vakprofiel opbouwen",
+    description: "Vakmensen kunnen hun werk en vakgebieden presenteren. Registratie, profielpublicatie en pakketkeuze zijn gepauzeerd.",
+    image: "hero-carpenter.jpg",
+    alt: "Timmerman aan het werk — illustratie",
+    stages: ["Account en basisgegevens", "Profiel en werkgebied", "Pakketoverzicht en controle — geen aanvraag"],
+    href: page("registratie/vakman"),
+    action: "Bekijk de registratiestatus",
+  },
+] as const;
+
+function HomeProfilePresentations() {
+  return (
+    <section className="home-profile-presentations" aria-labelledby="profile-presentations-heading">
+      <div className="editorial-shell">
+        <div className="editorial-section-head">
+          <div><span className="editorial-kicker">Profielen / uitleg</span><h2 id="profile-presentations-heading">Voor mensen die werk zoeken én aanbieden.</h2></div>
+          <p>De volgende presentaties laten zien hoe verschillende profielen bedoeld zijn. Inschrijven en openbaar zoeken blijven gepauzeerd.</p>
+        </div>
+        <div className="home-profile-presentations__grid">
+          {homeRolePresentations.map((item, index) => (
+            <article className="home-profile-presentation" key={item.id}>
+              <img src={image(item.image)} alt={item.alt} loading="lazy" />
+              <div className="home-profile-presentation__body">
+                <span>0{index + 1} / {index === 0 ? "WERKZOEKENDEN" : "VAKMENSEN"}</span>
+                <h3>{item.title}</h3><p>{item.description}</p>
+                <ol>{item.stages.map((stage, stageIndex) => <li key={stage}><b>0{stageIndex + 1}</b>{stage}</li>)}</ol>
+                <a href={item.href}>{item.action} <ArrowUpRight size={15} aria-hidden="true" /></a>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>
@@ -91,12 +140,12 @@ const directions = [
   },
   {
     id: "werkzoekenden",
-    label: "Ik zoek werk",
-    compactLabel: ["Ik zoek", "werk"],
-    eyebrow: "03 / Voor werkzoekenden",
-    heading: "Op weg naar een nieuwe kans.",
-    description: "WerkBijOns wil ook werkzoekenden informeren over mogelijkheden. De openbare functies zijn nog in voorbereiding.",
-    cta: "Voor wie is WerkBijOns?",
+    label: "Werkzoekenden",
+    compactLabel: ["Werk-", "zoekenden"],
+    eyebrow: "03 / Werkzoekenden zoeken",
+    heading: "Vind werkzoekenden voor je team.",
+    description: "Werkgevers kunnen straks openbare profielen van werkzoekenden vinden. Profielen en zoeken zijn nu gepauzeerd.",
+    cta: "Zoek werkzoekenden",
     href: page("werkzoekenden"),
     image: "hero-jobseeker.jpg",
     alt: "Vakmens aan het werk aan een elektrische installatie",
@@ -132,7 +181,7 @@ const navigation = [
   ["Categorieën", page("categorieen")],
   ["Vakmensen", page("vakmensen")],
   ["Klussenmarkt", page("klussenmarkt")],
-  ["Ik zoek werk", page("werkzoekenden")],
+  ["Werkzoekenden", page("werkzoekenden")],
   ["Tips en trucs", page("tips")],
   ["Over ons", page("over-ons")],
   ["Contact", page("contact")],
@@ -142,7 +191,7 @@ const navigation = [
 
 const registrationRoles = [
   { href: "registratie/vakman", label: "Ik ben vakmens" },
-  { href: "registratie/werkzoekende", label: "Ik zoek werk" },
+  { href: "registratie/werkzoekende", label: "Ik ben werkzoekende" },
   { href: "registratie/opdrachtgever", label: "Ik geef een opdracht" },
 ] as const;
 
@@ -375,18 +424,21 @@ function App() {
         <div className="home-editorial">
           <aside className="banner-region banner-region--top" aria-label="Platforminformatie over vakgebieden">
             <div className="editorial-shell home-category-promo">
-              <div className="home-category-promo__copy">
-                <span className="editorial-kicker">Advertentieplaatsing 1 / Nederlandse vakgids</span>
-                <h2>Ontdek 139 beroepen in drie vakgroepen.</h2>
-                <p>Van huis en wonen tot auto en vervoer: de vakgids helpt je de juiste richting te vinden.</p>
-                <a href={page("categorieen")}>Bekijk alle vakgebieden <ArrowUpRight size={16} aria-hidden="true" /></a>
-              </div>
-              <div className="home-category-promo__groups" aria-label="Vakgroepen in de Nederlandse gids">
-                {homeCategoryGroups.map((group) => (
-                  <a href={group.href} key={group.id}>
-                    <span>{group.count} beroepen</span><strong>{group.name}</strong><ArrowUpRight size={15} aria-hidden="true" />
-                  </a>
-                ))}
+              <img className="home-category-promo__visual" src={image("hero-masters.jpg")} alt="Vakmens aan het werk — illustratie van de vakgids" />
+              <div className="home-category-promo__content">
+                <div className="home-category-promo__copy">
+                  <span className="editorial-kicker">Nederlandse vakgids</span>
+                  <h2>Ontdek 139 beroepen in drie vakgroepen.</h2>
+                  <p>Van huis en wonen tot auto en vervoer: de vakgids helpt je de juiste richting te vinden.</p>
+                  <a href={page("categorieen")}>Bekijk alle vakgebieden <ArrowUpRight size={16} aria-hidden="true" /></a>
+                </div>
+                <div className="home-category-promo__groups" aria-label="Vakgroepen in de Nederlandse gids">
+                  {homeCategoryGroups.map((group) => (
+                    <a href={group.href} key={group.id}>
+                      <span>{group.count} beroepen</span><strong>{group.name}</strong><ArrowUpRight size={15} aria-hidden="true" />
+                    </a>
+                  ))}
+                </div>
               </div>
             </div>
           </aside>
@@ -496,14 +548,15 @@ function App() {
           </section>
 
           <HomeJobGuide />
+          <HomeProfilePresentations />
 
           <section className="editorial-visibility" aria-labelledby="visibility-heading">
             <div className="editorial-shell editorial-visibility__inner">
               <div><span className="editorial-kicker">Openbare zichtbaarheid</span><h2 id="visibility-heading">Nog geen profielen of werkadvertenties.</h2><p>Registratie, openbare vakmensenprofielen en werkopdrachten zijn gepauzeerd. De stappen hieronder zijn uitleg, geen aanmeldroute.</p></div>
               <div className="editorial-visibility__steps">
-                <div><b>01</b><strong>Profiel voorbereiden</strong><span>Registratie is niet beschikbaar.</span></div>
-                <div><b>02</b><strong>Vakgebied kiezen</strong><span>De vakgids is informatief.</span></div>
-                <div><b>03</b><strong>Openbaar verschijnen</strong><span>Profielen en plaatsingen staan uit.</span></div>
+                <div><b>01 / VAKMENS</b><strong>Presenteer je vak.</strong><span>Profiel en openbare zichtbaarheid zijn gepauzeerd.</span></div>
+                <div><b>02 / WERKZOEKENDE</b><strong>Vindbaar voor werkgevers.</strong><span>Werkzoekendenprofielen zijn niet openbaar.</span></div>
+                <div><b>03 / OPDRACHTGEVER</b><strong>Deel een klus.</strong><span>Opdrachten plaatsen en reacties bekijken is gepauzeerd.</span></div>
               </div>
             </div>
           </section>

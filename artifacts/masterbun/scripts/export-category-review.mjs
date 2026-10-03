@@ -1,0 +1,18 @@
+import { readFile, writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+
+const base = new URL('../', import.meta.url);
+const source = JSON.parse(await readFile(new URL('review/category-mapping.hu-ro.json', base), 'utf8'));
+const catalog = JSON.parse(await readFile(new URL('src/data/category-catalog.ro.json', base), 'utf8'));
+const escape = value => String(value).replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
+const sourceByKey = new Map(source.map(record => [`${record.kind}:${record.id}`, record]));
+function entry(record, kind) {
+  const original = sourceByKey.get(`${kind}:${record.id}`);
+  if (!original) throw new Error(`Missing source ${kind}:${record.id}`);
+  return `<div class="entry"><h${kind === 'parent' ? '3' : '4'}>${escape(original.sourceName)} → ${escape(record.name)}</h${kind === 'parent' ? '3' : '4'}><div class="columns"><div><strong>Magyar forrás</strong><p>${escape(original.shortDescription)}</p><p>${escape(original.description)}</p></div><div lang="ro"><strong>Román változat</strong><p>${escape(record.shortDescription)}</p><p>${escape(record.description)}</p></div></div></div>`;
+}
+const sections = catalog.groups.map(group => `<h2>${escape(group.name)}</h2>${catalog.parents.filter(parent => parent.groupId === group.id).map(parent => `<section class="category">${entry(parent, 'parent')}${catalog.children.filter(child => child.parentId === parent.id).map(child => entry(child, 'child')).join('')}</section>`).join('')}`).join('');
+const html = `<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Masterbun.ro – magyar–román kategóriaegyeztetés</title><style>body{margin:0 auto;max-width:1400px;padding:32px;font:16px/1.6 system-ui,sans-serif;color:#25362b;background:#f5f1e8}h1{font-size:30px}h2{margin-top:48px;border-bottom:2px solid #25362b}h3{font-size:22px}h4{font-size:18px}.category{border-bottom:1px solid #bdb7ac;padding:20px 0}.entry{margin-bottom:28px}.columns{display:grid;grid-template-columns:1fr 1fr;gap:28px}.columns>div{background:#fff;padding:20px;border-radius:8px}p{white-space:pre-line}input{font:inherit;width:min(100%,600px);box-sizing:border-box;padding:12px;border:1px solid #7d857d;border-radius:6px}[hidden]{display:none!important}@media(max-width:700px){body{padding:18px}.columns{grid-template-columns:1fr;gap:10px}}</style></head><body><h1>Masterbun.ro – magyar–román kategóriaegyeztetés</h1><p>${catalog.parents.length} kategória és ${catalog.children.length} alkategória, változatlan csoportokkal és szülő–alkategória kapcsolatokkal. Forrás: a Szakmester.hu élő katalógusa. A román leírások az indulás előtti tájékoztatóhoz készültek; nem állítják, hogy már működne a regisztráció, a hirdetésfeladás vagy a vásárlás.</p><p>A magyar eredetiben szereplő működő szolgáltatásra, ellenőrzött szolgáltatókra és garantált árakra vonatkozó marketingállítások nem kerültek át a román bemutatóba.</p><label>Keresés magyarul vagy románul<br><input type="search" aria-label="Kategóriák keresése"></label>${sections}<script>const fold=s=>s.toLocaleLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');document.querySelector('input').addEventListener('input',event=>{const query=fold(event.target.value.trim());document.querySelectorAll('.category').forEach(section=>section.hidden=!fold(section.textContent).includes(query))});</script></body></html>`;
+const output = new URL('review/masterbun-kategoriak-magyar-roman.html', base);
+await writeFile(output, html);
+console.log(`Bilingual category review exported: ${fileURLToPath(output)}`);

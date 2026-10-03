@@ -61,15 +61,20 @@ test("the former nested probe shape is rejected rather than silently producing b
   );
 });
 
-test("static entry allowlist is the exact fixed 19-route build manifest", () => {
+test("static entry allowlist is the exact fixed 22-route build manifest", () => {
   const remotes = staticEntryTargetRemotes();
-  assert.equal(remotes.length, 19);
-  assert.deepEqual(remotes.slice(-3), [
+  assert.equal(remotes.length, 22);
+  assert.deepEqual(remotes.slice(16, 19), [
     "registratie/vakman/index.html",
     "registratie/werkzoekende/index.html",
     "registratie/opdrachtgever/index.html",
   ]);
-  assert.equal(new Set(remotes).size, 19);
+  assert.deepEqual(remotes.slice(-3), [
+    "advertenties/contact/index.html",
+    "advertenties/communityregels/index.html",
+    "tips/wielen-wisselen/index.html",
+  ]);
+  assert.equal(new Set(remotes).size, 22);
 });
 
 test("static entry promotion replaces only the two reviewed bundle URLs", () => {

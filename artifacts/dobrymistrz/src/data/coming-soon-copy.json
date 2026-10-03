@@ -1,0 +1,65 @@
+{
+  "domain": "dobrymistrz.pl",
+  "title": "dobrymistrz.pl — wkrótce miejsce dla polskich fachowców",
+  "description": "Wkrótce dobrymistrz.pl połączy fachowców, zlecenia, możliwości pracy w Polsce i Europie oraz ogłoszenia i produkty rzemieślników.",
+  "eyebrow": "Nowe miejsce dla fachowej pracy",
+  "headlineStart": "Dobra praca",
+  "headlineEnd": "zasługuje na uznanie.",
+  "intro": "Przygotowujemy dobrymistrz.pl — miejsce, w którym najlepsi polscy fachowcy będą mogli pokazać swoje umiejętności, znaleźć zlecenia i możliwości pracy oraz zaprezentować własne produkty.",
+  "purposeEyebrow": "Co przygotowujemy",
+  "purposeHeading": "Fachowość otwiera wiele drzwi.",
+  "purposeIntro": "Wkrótce dobrymistrz.pl ma połączyć fachowców, zlecenia i produkty, otwierając perspektywy na całą Polskę i Europę.",
+  "catalogueEyebrow": "Zawody i specjalizacje",
+  "catalogueHeading": "Katalog zawodów",
+  "catalogueIntro": "Poznaj zawody i specjalizacje z katalogu, który przygotowujemy w języku polskim.",
+  "purposes": [
+    {
+      "number": "01",
+      "title": "Fachowcy, których widać",
+      "description": "Miejsce prezentacji dla fachowców z Polski, gdzie będą mogli przedstawić swoje umiejętności, specjalizacje i dotychczasową pracę."
+    },
+    {
+      "number": "02",
+      "title": "Zlecenia do wykonania",
+      "description": "Osoby szukające wykonawcy będą mogły opisać swoje zlecenie, a fachowcy — znaleźć pracę i podjąć się jej realizacji."
+    },
+    {
+      "number": "03",
+      "title": "Praca w Polsce i Europie",
+      "description": "Osoby szukające zatrudnienia będą mogły znaleźć możliwości pracy w Polsce oraz w innych krajach Europy."
+    },
+    {
+      "number": "04",
+      "title": "Ogłoszenia fachowców",
+      "description": "Przestrzeń na ogłoszenia, w których fachowcy będą mogli przedstawić swoje usługi."
+    },
+    {
+      "number": "05",
+      "title": "Sklep z produktami",
+      "description": "Sklep internetowy, w którym autorzy ogłoszeń będą mogli oferować własne produkty."
+    }
+  ],
+  "heroStampLine": "fachowość na swoim miejscu",
+  "footerPromise": "W przygotowaniu — z szacunkiem do dobrze wykonanej pracy.",
+  "catalogSearchPlaceholder": "Szukaj zawodu lub specjalizacji",
+  "catalogSearchLabel": "Szukaj w katalogu zawodów",
+  "catalogAllGroups": "Wszystkie dziedziny",
+  "catalogDescriptionLabel": "O specjalizacji",
+  "catalogChildDetails": "Szczegóły +",
+  "catalogEmptyTitle": "Nie znaleziono pasujących wyników.",
+  "catalogEmptyNote": "Spróbuj wpisać inne hasło lub wybierz „Wszystkie dziedziny”.",
+  "catalogAllSummary": "Pełny katalog zawodów",
+  "catalogDomainSummary": "Wybrana dziedzina",
+  "catalogCategoryCountOne": "kategoria",
+  "catalogCategoryCountFew": "kategorie",
+  "catalogCategoryCountMany": "kategorii",
+  "catalogChildCountOne": "podkategoria",
+  "catalogChildCountFew": "podkategorie",
+  "catalogChildCountMany": "podkategorii",
+  "catalogVisibleOne": "widoczna kategoria",
+  "catalogVisibleFew": "widoczne kategorie",
+  "catalogVisibleMany": "widocznych kategorii",
+  "closingHeading": "Miejsce dla fachowych rąk i pomysłów, które nabierają kształtu.",
+  "closingNote": "Dobrymistrz.pl jest w przygotowaniu. Do zobaczenia wkrótce.",
+  "footerNote": "Katalog zawodów · wkrótce"
+}

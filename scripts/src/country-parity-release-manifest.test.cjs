@@ -58,8 +58,8 @@ test("entry promotion refuses a non-baseline bundle before altering live HTML", 
 });
 
 test("WerkBijOns manifest tracks exactly the reviewed root and route entry scope", () => {
-  assert.equal(allowedStaticRoutes.length, 19);
-  assert.equal(new Set(allowedStaticRoutes).size, 19);
+  assert.equal(allowedStaticRoutes.length, 22);
+  assert.equal(new Set(allowedStaticRoutes).size, 22);
   assert.ok(allowedStaticRoutes.includes("categorieen"));
   assert.ok(allowedStaticRoutes.includes("registratie/opdrachtgever"));
   assert.deepEqual(WERKBIJONS_STATIC_ROUTES, allowedStaticRoutes);

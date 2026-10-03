@@ -25,6 +25,7 @@ const WERKBIJONS_STATIC_ROUTES = [
   "inloggen", "registratie", "tarieven", "privacy",
   "voorwaarden", "cookiebeleid", "impressum",
   "registratie/vakman", "registratie/werkzoekende", "registratie/opdrachtgever",
+  "advertenties/contact", "advertenties/communityregels", "tips/wielen-wisselen",
 ];
 const MEDIA_EXTENSIONS = new Set([
   ".png", ".jpg", ".jpeg", ".webp", ".svg", ".gif", ".avif", ".apng",

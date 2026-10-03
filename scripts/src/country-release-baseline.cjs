@@ -24,6 +24,7 @@ const WERKBIJONS_STATIC_ROUTES = [
   "inloggen", "registratie", "tarieven", "privacy",
   "voorwaarden", "cookiebeleid", "impressum",
   "registratie/vakman", "registratie/werkzoekende", "registratie/opdrachtgever",
+  "advertenties/contact", "advertenties/communityregels", "tips/wielen-wisselen",
 ];
 const ENTRY_ASSET = /(?:src|href)\s*=\s*(["'])(\/assets\/[\w.-]+\.(?:js|css))\1/gi;
 const DEPENDENCY_REFERENCE = /(?:["'(])((?:\/)?(?:assets|images|fonts|flags)\/[\w./@+-]+\.(?:js|mjs|css|png|jpe?g|webp|svg|gif|avif|apng|bmp|tiff?|ico|woff2?|ttf|otf|eot))(?:[?#][^"'()\s]*)?["')]/gi;

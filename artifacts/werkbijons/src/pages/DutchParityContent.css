@@ -81,4 +81,24 @@
 .nl-article-prose aside p { margin:0; }
 .nl-article-prose footer { border-top:1px solid var(--nl-line);background:transparent;color:#66727d; }
 @media(max-width:850px){.nl-package-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.nl-registration-grid{grid-template-columns:1fr;}.nl-registration-grid aside{padding:20px;}}
+
+.nl-registration-steps { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; margin:0 0 18px; }
+.nl-registration-steps button { display:flex; min-width:0; min-height:48px; align-items:center; gap:7px; border:1px solid #d9e0dc; background:#f4f6f2; padding:7px; color:#52616b; text-align:left; font:700 10px "DM Sans",sans-serif; cursor:pointer; }
+.nl-registration-steps button b { display:grid; width:24px; height:24px; flex:none; place-items:center; background:#e4e9e4; color:#43586b; font-size:9px; }
+.nl-registration-steps button[aria-current="step"] { border-color:#223e61; background:#e9eff2; color:#142d4f; }
+.nl-registration-steps button[aria-current="step"] b { background:#142d4f; color:#fffaf2; }
+.nl-registration-step-copy { margin:0 0 15px; padding:14px 16px; border-left:3px solid #bb6136; background:#f1f2ed; }
+.nl-registration-step-copy > span { color:#86513b; font-size:9px; font-weight:800; letter-spacing:.13em; }
+.nl-registration-step-copy h3 { margin:4px 0; color:#172f50; font:700 17px "DM Sans",sans-serif; }
+.nl-registration-step-copy p { margin:0; color:#62707a; font-size:11px; line-height:1.5; }
+.nl-registration-controls { display:flex; justify-content:space-between; gap:10px; margin-top:14px; }
+.nl-registration-controls button { display:inline-flex; min-height:39px; align-items:center; gap:7px; border:1px solid #284263; background:#203c60; padding:0 13px; color:#fffaf2; font:700 11px "DM Sans",sans-serif; cursor:pointer; }
+.nl-registration-controls button:disabled { border-color:#d6dad5; background:#eceeea; color:#909894; cursor:not-allowed; }
+.nl-paused-stage { padding:14px; border:1px solid #dce1dc; background:#f6f7f3; color:#415264; font-size:12px; }
+.nl-paused-stage strong { color:#182f50; font-size:13px; }
+.nl-paused-stage p { margin:5px 0; line-height:1.6; }
+.nl-paused-stage small { color:#718078; font-size:10px; }
+.nl-paused-stage > button,.nl-oauth-paused { display:flex; min-height:40px; align-items:center; justify-content:center; gap:8px; width:100%; margin-top:10px; border:1px solid #d3d8d3; background:#e9ece8; color:#737d77; font-weight:800; cursor:not-allowed; }
+.nl-registration .nl-consent { margin-top:10px; }
+@media(max-width:580px){.nl-registration-steps{grid-template-columns:repeat(2,minmax(0,1fr));}.nl-registration-grid form{padding:17px;}}
 @media(max-width:600px){.nl-form-two,.nl-about-mission,.nl-about-how > div{grid-template-columns:1fr;}.nl-about-mission > span{grid-column:auto;}.nl-package-grid{grid-template-columns:1fr;}.nl-package-grid article{min-height:0;}.nl-about-mission,.nl-about-how,.nl-about-trades,.nl-info-page{padding:19px;}.nl-section-head{flex-direction:column;}.nl-article-archive > a{grid-template-columns:1fr;}.nl-article-prose{padding:22px 18px 38px;}}

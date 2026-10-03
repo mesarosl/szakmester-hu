@@ -45,6 +45,7 @@ const EXPECTED_STATIC_ENTRY_ROUTES = [
   "inloggen", "registratie", "tarieven", "privacy",
   "voorwaarden", "cookiebeleid", "impressum",
   "registratie/vakman", "registratie/werkzoekende", "registratie/opdrachtgever",
+  "advertenties/contact", "advertenties/communityregels", "tips/wielen-wisselen",
 ];
 const EXPECTED_CATEGORY_RULES = [
   "RewriteEngine On",
@@ -78,7 +79,7 @@ function decodeUtf8(bytes, description) {
 function staticEntryTargetRemotes() {
   if (staticEntryRoutes.length !== EXPECTED_STATIC_ENTRY_ROUTES.length ||
       staticEntryRoutes.some((route, index) => route !== EXPECTED_STATIC_ENTRY_ROUTES[index])) {
-    fail("WerkBijOns static entry route manifest differs from the reviewed 19-entry allowlist");
+    fail("WerkBijOns static entry route manifest differs from the reviewed 22-entry allowlist");
   }
   return staticEntryRoutes.map((route) => `${route}/index.html`);
 }

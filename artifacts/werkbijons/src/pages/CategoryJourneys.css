@@ -107,6 +107,55 @@
   .category-journey__hero--detail { padding-bottom: 34px; }
   .category-journey__hero--detail .category-journey__eyebrow { margin-top: 24px; }
 }
+
+/* Category and search templates mirror the source's compact sans-serif directory. */
+.category-journey { background: #f6f7f9; }
+.category-journey h1,
+.category-journey h2,
+.category-journey__card-copy strong,
+.category-information-guide__heading h2,
+.category-information-guide__card h3 { font-family: "DM Sans", sans-serif; letter-spacing: -.025em; }
+.category-journey__hero { padding: 0 0 32px; background: #101f42; color: #fff8f1; }
+.category-journey__hero .category-journey__wrap::after { display: none; }
+.category-detail-breadcrumb { min-height: 35px; background: #fff; border-bottom: 1px solid #e1e4e8; }
+.category-detail-breadcrumb > div { display:flex; min-height:35px; align-items:center; flex-wrap:wrap; gap:8px; color:#657080; font-size:10px; }
+.category-detail-breadcrumb a { color:#48566a; text-decoration:none; }
+.category-detail-breadcrumb a:hover { color:#98410f; text-decoration:underline; }
+.category-journey__hero--detail .category-journey__eyebrow { margin: 25px 0 7px; color:#c6d0df; font-size:10px; }
+.category-journey__detail-title { gap:12px; }
+.category-journey__detail-title > svg { width:25px; height:25px; padding:10px; border-radius:7px; background:#f8fafc; color:#13244a; }
+.category-journey__hero--detail h1 { max-width:800px; font:700 clamp(28px,3.3vw,38px)/1.15 "DM Sans",sans-serif; letter-spacing:-.035em; }
+.category-journey__hero .category-journey__lead { max-width:680px; margin:7px 0 0; color:#d4dbe7; font-size:13px; line-height:1.55; }
+.category-journey__detail-body { grid-template-columns:minmax(0,2fr) minmax(250px,1fr); gap:14px 18px; padding-top:22px; }
+.category-journey__article { padding:18px; border:1px solid #e2e5e8; border-radius:9px; background:#fff; box-shadow:0 2px 5px rgba(21,36,57,.035); }
+.category-journey__article .category-journey__article-label { display:flex; width:fit-content; padding:0; background:transparent; color:#33435a; font-size:11px; letter-spacing:0; }
+.category-journey__article h2, .category-journey__related h2 { font:700 18px/1.3 "DM Sans",sans-serif; letter-spacing:-.02em; }
+.category-journey__prose { color:#374151; font-size:12px; line-height:1.65; }
+.category-journey__related { grid-column:2; grid-row:1 / span 2; padding:16px; border:1px solid #e2e5e8; border-radius:9px; background:#fff; box-shadow:0 2px 5px rgba(21,36,57,.035); }
+.category-journey__related h2 { margin-bottom:12px; font-size:14px; }
+.category-journey__related-list { gap:4px; }
+.category-journey__related-list a { min-height:37px; padding:7px 8px; border:0; border-radius:4px; background:#f7f8fa; }
+.category-journey__related-list a > span { gap:2px; }
+.category-journey__related-list strong { font-size:11px; font-weight:600; }
+.category-journey__related-list small { display:none; }
+.category-journey__related-list svg { width:13px; }
+.category-journey__detail-body > .category-journey__notice { grid-column:1/-1; margin-top:2px; border-radius:5px; }
+.category-journey__notice { padding:13px 15px; }
+.category-journey__context.category-information-guide { grid-column:1/-1; }
+.category-journey__detail-body > .category-journey__context { grid-column:1/-1; }
+.category-information-guide { border-radius:8px; }
+.category-information-guide__card { border-radius:5px; }
+.category-journey__card { overflow:hidden; border-radius:5px; background:#fff; }
+.category-journey__card-mark { border-radius:5px; }
+.category-journey__childlinks a { border-radius:3px; }
+.category-journey__search { border-radius:4px; }
+@media (max-width:760px) {
+  .category-journey__detail-body { grid-template-columns:minmax(0,1fr); }
+  .category-journey__related { grid-column:1; grid-row:auto; }
+  .category-journey__detail-body > .category-journey__notice,
+  .category-journey__detail-body > .category-journey__context { grid-column:1; }
+  .category-journey__hero--detail { padding-bottom:24px; }
+}
 @media (max-width: 420px) {
   .category-journey__wrap { width: min(100% - 28px, 1160px); }
   .category-journey h1 { font-size: clamp(39px, 11vw, 53px); }
@@ -149,6 +198,61 @@
 .category-journey__related-list a { background:#f8f8f3; }
 .category-journey__article { padding:24px;border:1px solid var(--cj-line);background:#fffefa; }
 .category-journey__article .category-journey__article-label { display:inline-flex;padding:7px 9px;background:#f4e8dc; }
+
+/* Final source-parity overrides (keep regular sans in category/search templates). */
+.category-journey h1,.category-journey h2,.category-journey h3,
+.category-journey__card-copy strong,.category-information-guide__heading h2,
+.category-information-guide__card h3 { font-family:"DM Sans",sans-serif; }
+.category-information-guide__heading h2 { font-size:clamp(24px,3vw,33px); }
+.category-information-guide__card h3 { font-size:19px; }
+.category-journey__article { border-radius:9px; box-shadow:0 2px 5px rgba(21,36,57,.035); }
+.category-journey__article .category-journey__article-label { display:flex; padding:0; background:transparent; }
+.category-journey__hero--detail .category-journey__detail-title > svg { flex:none; box-sizing:content-box; padding:10px; border-radius:7px; background:#f8fafc; color:#13244a; }
+.category-journey__hero--detail h1 { font-size:clamp(28px,3.3vw,38px); }
+.category-journey__detail-body > .category-journey__related { grid-column:2; grid-row:1/span 2; }
+.category-journey__related-list a { background:#f7f8fa; }
+@media(max-width:760px) {
+  .category-journey__detail-body > .category-journey__related { grid-column:1; grid-row:auto; }
+}
+
+/* Match the verified Szakmester detail template; keep every Dutch description and route. */
+.category-journey--detail { font-family: Inter, Arial, sans-serif; background: #f8fafc; }
+.category-journey--detail .category-journey__wrap { width: min(896px, calc(100% - 32px)); }
+.category-journey--detail .category-detail-breadcrumb { min-height: 45px; font-size: 14px; background: white; }
+.category-journey--detail .category-journey__hero--detail { padding: 48px 0; background: #14214b; }
+.category-detail-back { display: inline-block; margin-bottom: 18px; color: #aab6cc; font-size: 14px; }
+.category-journey--detail .category-journey__detail-title { display: flex; align-items: center; gap: 20px; }
+.category-detail-icon { display: flex; flex: 0 0 64px; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 12px; background: #fff; color: #18345c; box-shadow: 0 0 0 7px #ffffff16; }
+.category-detail-icon svg { padding: 0; background: none; }
+.category-journey--detail .category-journey__eyebrow { margin: 0 0 6px; color: #a8b4cf; font-size: 14px; letter-spacing: 0; text-transform: none; }
+.category-journey--detail .category-journey__hero h1 { font-family: Inter, Arial, sans-serif; font-size: clamp(28px, 3vw, 36px); font-weight: 900; line-height: 1.15; }
+.category-journey--detail .category-journey__lead { max-width: none; margin: 6px 0 0; font-size: 18px; line-height: 1.55; color: #bdc8df; }
+.category-journey--detail .category-journey__detail-body { grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: 24px 32px; padding: 40px 0 60px; }
+.category-journey--detail .category-journey__article { padding: 28px; border-radius: 18px; background: white; }
+.category-journey--detail .category-journey__article h2 { margin: 0 0 20px; font-size: 20px; font-weight: 900; }
+.category-journey--detail .category-journey__prose { font-size: 16px; line-height: 1.62; color: #37445d; }
+.category-detail-sidebar { grid-column: 2; grid-row: 1 / span 8; min-width: 0; align-self: start; display: grid; gap: 16px; }
+.category-detail-search { padding: 24px; border-radius: 16px; background: #14214b; color: #fff; }
+.category-detail-search h2 { margin: 0 0 12px; color: white; font-size: 18px; line-height: 1.45; font-weight: 900; }
+.category-detail-search p { margin: 0 0 16px; color: #b3c2df; font-size: 14px; line-height: 1.55; }
+.category-detail-search > a { display: inline-flex; align-items: center; gap: 8px; padding: 14px 16px; border-radius: 12px; background: #f97316; color: white; font-size: 14px; font-weight: 800; }
+.category-detail-other-trades { padding: 20px; border: 1px solid #e7e9ed; border-radius: 16px; background: white; }
+.category-detail-other-trades h2, .category-detail-terms h2 { margin: 0 0 14px; font-size: 14px; font-weight: 800; color: #14214b; }
+.category-detail-other-trades > a { display: flex; align-items: center; gap: 10px; padding: 8px 0; font-size: 14px; color: #46536a; }
+.category-detail-other-trades > a:last-child { justify-content: center; color: #24459e; font-weight: 700; font-size: 12px; }
+.category-detail-other-trades svg { box-sizing: content-box; flex-shrink: 0; padding: 6px; border: 1px solid #c8d5eb; border-radius: 5px; color: #18345c; }
+.category-detail-terms { grid-column: 1; padding: 24px 28px; border: 1px solid #e7e9ed; border-radius: 16px; background: white; }
+.category-detail-terms > div { display: flex; flex-wrap: wrap; gap: 7px; }
+.category-detail-terms span { padding: 6px 12px; border: 1px solid #c8d8ff; border-radius: 22px; background: #f2f7ff; color: #24459e; font-size: 13px; }
+.category-journey--detail .category-journey__detail-body > .category-journey__related { grid-column: 1; grid-row: auto; }
+@media (max-width: 760px) {
+  .category-journey--detail .category-journey__hero--detail { padding: 30px 0; }
+  .category-journey--detail .category-journey__detail-body { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 24px; }
+  .category-detail-sidebar { grid-column: 1; grid-row: auto; }
+  .category-journey--detail .category-journey__detail-title { gap: 14px; }
+  .category-detail-icon { flex-basis: 48px; width: 48px; height: 48px; }
+  .category-journey--detail .category-journey__lead { font-size: 16px; }
+}
 .category-journey__hero { background:#101f42;color:#fff8f1; }
 .category-journey__crumbs { color:#c3cfde; }
 .category-journey__crumbs a { color:#ffad6c; }
@@ -170,4 +274,18 @@
   .category-information-guide__grid { grid-template-columns: 1fr; }
   .category-information-guide__card { min-height: 0; }
   .category-information-guide__card > p { min-height: 0; }
+}
+.category-journey h1,.category-journey h2,.category-journey h3,
+.category-journey__card-copy strong,.category-information-guide__heading h2,
+.category-information-guide__card h3 { font-family:"DM Sans",sans-serif; }
+.category-information-guide__heading h2 { font-size:clamp(24px,3vw,33px); }
+.category-information-guide__card h3 { font-size:19px; }
+.category-journey__hero--detail .category-journey__detail-title > svg { flex:none; box-sizing:content-box; padding:10px; border-radius:7px; background:#f8fafc; color:#13244a; }
+.category-journey__hero--detail h1 { font-size:clamp(28px,3.3vw,38px); }
+.category-journey__article { border-radius:9px; box-shadow:0 2px 5px rgba(21,36,57,.035); }
+.category-journey__article .category-journey__article-label { display:flex; padding:0; background:transparent; }
+.category-journey__detail-body > .category-journey__related { grid-column:2; grid-row:1/span 2; }
+.category-journey__related-list a { background:#f7f8fa; }
+@media(max-width:760px) {
+  .category-journey__detail-body > .category-journey__related { grid-column:1; grid-row:auto; }
 }

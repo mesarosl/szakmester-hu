@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Heart } from "lucide-react";
 
 const COUNTRIES = [
-  { code: "it", flag: "🇮🇹", name: "Olaszország" },
+  { code: "it", flag: "🇮🇹", name: "Olaszország · mastrolavoro.it" },
   { code: "ro", flag: "🇷🇴", name: "Románia" },
   { code: "al", flag: "🇦🇱", name: "Albánia" },
   { code: "gr", flag: "🇬🇷", name: "Görögország" },

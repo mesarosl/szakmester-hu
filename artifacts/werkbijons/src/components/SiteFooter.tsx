@@ -86,7 +86,7 @@ export function SiteFooter({ home, page }: SiteFooterProps) {
                 <li><a href={page("categorieen")}>Categorieën</a></li>
                 <li><a href={page("vakmensen")}>Vakmensen zoeken</a></li>
                 <li><a href={page("klussenmarkt")}>Klussenmarkt</a></li>
-                <li><a href={page("werkzoekenden")}>Ik zoek werk</a></li>
+                <li><a href={page("werkzoekenden")}>Werkzoekenden</a></li>
                 <li><a href={page("tips")}>Tips en informatie</a></li>
                 <li><a href={page("advertenties")}>Advertenties</a></li>
                 <li><a href={page("webshop")}>Webshop</a></li>
@@ -112,8 +112,10 @@ export function SiteFooter({ home, page }: SiteFooterProps) {
 
             <div className="site-footer__column site-footer__contact">
               <h2>Contact</h2>
+              <p>WerkBijOns heeft dezelfde beheerder als Szakmester.hu.</p>
               <p>Openbare contactgegevens zijn nog niet beschikbaar. Er is geen telefoonnummer, e-mailadres of contactformulier gepubliceerd.</p>
               <a className="site-footer__contact-link" href={page("contact")}>Bekijk de contactstatus <span aria-hidden="true">↗</span></a>
+              <a className="site-footer__contact-link" href="https://www.szakmester.hu/#/kontakt" target="_blank" rel="noopener noreferrer">Contactpagina van onze gezamenlijke beheerder <span aria-hidden="true">↗</span></a>
             </div>
           </div>
           <div className="site-footer__bottom">

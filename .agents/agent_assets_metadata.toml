@@ -1685,3 +1685,31 @@ mtime_ms = 1790969715716
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/f7d2d7cb-7da1-4fb0-8dfa-6429f72a2274/49c2eceb-a99b-4c44-9dfa-e7d31a3962b8"
 storage_version_token = "1790969821407855"
 content_type = "text/html"
+
+[[outputs]]
+id = "NyhI8JV19KySlv5mVTu6M"
+uri = "file://artifacts/masterbun/review/masterbun-kategoriak-magyar-roman.html"
+type = "html"
+title = "Masterbun.ro – magyar–román kategóriaegyeztetés"
+description = "Mind a 139 szakmakategória és 140 alkategória magyar–román megfeleltetése, rövid és részletes leírásokkal. Kereshető, önálló dokumentum a publikálás előtti jóváhagyáshoz."
+logical_id = "ea1f3179-b673-4b58-a44b-3619552e9074"
+content_hash = "sha256:f966e4c9f7a23012080356678ed8cc7374ac5d6e148a84987e950bd52193e159"
+size = 607176
+mtime_ms = 1790986889803
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/ea1f3179-b673-4b58-a44b-3619552e9074/33cdfcf4-73c4-464c-97d0-bc8a78748f99"
+storage_version_token = "1790986965175820"
+content_type = "text/html"
+
+[[outputs]]
+id = "NGooDTdFMCNoL3YJZUyqT"
+uri = "file://artifacts/dobrymistrz/review/dobrymistrz-kategoria-ellenorzes.html"
+type = "html"
+title = "Dobrymistrz.pl – magyar–lengyel kategóriaegyeztetés"
+description = "A teljes 139 kategória és 140 alkategória összehasonlítása magyarul és lengyelül, rövid és részletes leírásokkal. A csoportok, sorrend és kapcsolatok változatlanok."
+logical_id = "34e1127f-2ae3-4c96-83ad-388bab597993"
+content_hash = "sha256:aa8ea726a516a28a78fb4d78a9069d3945e586c54f74b72cb808cb870d2c2518"
+size = 619941
+mtime_ms = 1790987618427
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/34e1127f-2ae3-4c96-83ad-388bab597993/262ce808-9429-430a-8a4b-a52753e30622"
+storage_version_token = "1790987673640648"
+content_type = "text/html"

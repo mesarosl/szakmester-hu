@@ -14,3 +14,11 @@ A fordítási checkpoint azonosítója tartalmazza a tartalomtípust is; külön
 **Why:** Az éles kategóriaforrásban főkategória és alkategória kaphat ugyanazon értékű azonosítót. Egy közös, csak azonosítóval kulcsolt fordítási cache felülírhatja a másik típus szövegét, és a visszatöltés hibás fordítást tekinthet késznek.
 
 **How to apply:** A típust és az azonosítót együtt ellenőrizd, a checkpointot kösd a forrás ujjlenyomatához. A régi, típus nélküli cache-ből csak bizonyíthatóan egyértelmű bejegyzést használj újra; az ütköző elemeket generáld újra. Az ikon-hozzárendelésnél ugyanez a névtérszabály érvényes: egy alkategória száma nem jogosít az azonos számú, más jelentésű főkategória ikonjának használatára; külön jóváhagyott alkategóriaikon hiányában a saját szülője ikonja az elfogadott irány.
+
+## Szakmai tartalom és országfüggő állítások
+
+Az országos szakmaleírás fordítása őrizze meg a szolgáltatási kört, de ne örökölje automatikusan a forrásoldal működő piactérre, elérhető szolgáltatókra, garantált eredményekre vagy helyi jogi kötelezettségekre vonatkozó állításait. A helyes azonosítók és a nyelvi forma ellenőrzése nem helyettesíti a tartalmi ellenőrzést.
+
+**Why:** A román fordítás első, szerkezetileg helyes változatában is megmaradtak a forrásból átvett elérhetőségi állítások és magyar eljárásokból levezetett jogi érvényességi kijelentések, a fordítási utasítás ellenére. Egyes szakkifejezések és foglalkozásnevek szó szerinti fordítása szintén pontatlan szakmai jelentést adott.
+
+**How to apply:** Publikálás előtt a címeket külön szakmai szempontból ellenőrizd, a leírásokban pedig külön keress piactéri és jogi állításokat. Szünetelő vagy indulás előtti országos oldalon semleges szakmaleírást használj; a helyi szabályozást ne állítsd tényként ellenőrzött helyi forrás nélkül.

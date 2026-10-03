@@ -19,6 +19,6 @@
 
 ## Nem indult újra / szükséges adatok
 - Regisztráció, belépés, nyilvános profil-, feladat- és hirdetésbeküldés továbbra is szünetel. Az űrlap nem állít sikeres beküldést.
-- Hivatalos holland üzemeltető, publikus elérhetőségek, jóváhagyott jogi dokumentumok, biztosítási partner/fedezet és holland díjak még hiányoznak.
+- A holland oldal üzemeltetője a tulajdonos jóváhagyása szerint azonos a Szakmester.hu üzemeltetőjével. Ellenőrzött hivatalos cégadatok, helyi publikus elérhetőségek, jóváhagyott jogi dokumentumok, biztosítási partner/fedezet és holland díjak még hiányoznak.
 - A csomagok bemutatása nem jelent közzétett holland ajánlatot; a jogosultságok és a Gelukspakket feltételei nincsenek holland ajánlatként igazolva.
 - Meglévő menüt, oldalt vagy nyilvános tartalmat nem töröltünk.

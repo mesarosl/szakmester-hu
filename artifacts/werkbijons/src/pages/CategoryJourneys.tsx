@@ -236,27 +236,35 @@ function CategoryDetail({ parent, child }: { parent: CategoryParent; child?: Cat
   const siblings = data.children.filter((item) => item.parentId === parent.id && item.id !== child?.id);
   const group = data.groups.find((item) => item.id === parent.groupId);
   const heading = child?.name ?? parent.name;
+  const otherTrades = data.parents.filter((item) => item.groupId === parent.groupId && item.id !== parent.id).slice(0, 6);
+  const terms = keywordText(child?.keywords ?? parent.keywords).split(",").map((term) => term.trim()).filter(Boolean);
+  const searchQuery = new URLSearchParams({ vakgebied: parent.id });
+  if (child) searchQuery.set("subcategorie", child.id);
   return (
-    <div className="category-journey">
+    <div className="category-journey category-journey--detail">
+      <nav className="category-detail-breadcrumb" aria-label="Broodkruimel">
+        <div className="category-journey__wrap"><a href={basePath}>Start</a><span>/</span><a href={indexPath}>Vakgebieden</a><span>/</span>
+          {!child ? <span aria-current="page">{parent.name}</span> : <><a href={parentPath(parent)}>{parent.name}</a><span>/</span><span aria-current="page">{child.name}</span></>}
+        </div>
+      </nav>
       <header className="category-journey__hero category-journey__hero--detail">
         <div className="category-journey__wrap">
-          <nav className="category-journey__crumbs" aria-label="Broodkruimel">
-            <a href={basePath}>Start</a><span>/</span><a href={indexPath}>Vakgebieden</a><span>/</span>
-            {!child ? <span aria-current="page">{parent.name}</span> : <><a href={parentPath(parent)}>{parent.name}</a><span>/</span><span aria-current="page">{child.name}</span></>}
-          </nav>
-          <p className="category-journey__eyebrow">{group?.name ?? "BEROEP"} / VAKGIDS</p>
+          <a className="category-detail-back" href={indexPath}>← Vakgebieden</a>
           <div className="category-journey__detail-title">
-            <CategoryIcon
+            <span className="category-detail-icon"><CategoryIcon
               id={child?.id ?? parent.id}
               sourceSlug={child?.sourceSlug}
               parentId={parent.id}
               parentSlug={parent.sourceSlug}
               isChild={Boolean(child)}
-              size={25}
-            />
-            <h1>{heading}</h1>
+              size={28}
+            /></span>
+            <div>
+              <p className="category-journey__eyebrow">{group?.name ?? "BEROEP"}</p>
+              <h1>{heading}</h1>
+              {(child?.shortDescription || parent.shortDescription) && <p className="category-journey__lead">{child?.shortDescription || parent.shortDescription}</p>}
+            </div>
           </div>
-          {(child?.shortDescription || parent.shortDescription) && <p className="category-journey__lead">{child?.shortDescription || parent.shortDescription}</p>}
         </div>
       </header>
       <div className="category-journey__wrap category-journey__detail-body">
@@ -269,6 +277,25 @@ function CategoryDetail({ parent, child }: { parent: CategoryParent; child?: Cat
             <div className="category-journey__prose">{parent.description}</div>
           </section>}
         </article>
+        <aside className="category-detail-sidebar" aria-label="Verder zoeken">
+          <section className="category-detail-search">
+            <h2>Vind een vakmens voor {heading.toLocaleLowerCase("nl")}.</h2>
+            <p>Bekijk de zoekfilters voor dit vakgebied. Openbare profielen zijn momenteel gepauzeerd.</p>
+            <a href={`${basePath}vakmensen/?${searchQuery.toString()}`}>Vakmensen zoeken <ArrowRight size={17} aria-hidden="true" /></a>
+          </section>
+          {otherTrades.length > 0 && <nav className="category-detail-other-trades" aria-label="Andere beroepen">
+            <h2>Andere beroepen</h2>
+            {otherTrades.map((item) => <a href={parentPath(item)} key={item.id}>
+              <CategoryIcon id={item.id} parentId={item.id} parentSlug={item.sourceSlug} size={20} />
+              <span>{item.name}</span>
+            </a>)}
+            <a href={indexPath}>Alle vakgebieden →</a>
+          </nav>}
+        </aside>
+        {terms.length > 0 && <section className="category-detail-terms" aria-label="Verwante begrippen">
+          <h2>Verwante begrippen</h2>
+          <div>{terms.map((term, index) => <span key={`${term}-${index}`}>{term}</span>)}</div>
+        </section>}
         {child && siblings.length > 0 && <section className="category-journey__related" aria-labelledby="related-heading">
           <div><p className="category-journey__article-label">BINNEN DIT VAKGEBIED</p><h2 id="related-heading">Andere vakrichtingen</h2></div>
           <div className="category-journey__related-list">

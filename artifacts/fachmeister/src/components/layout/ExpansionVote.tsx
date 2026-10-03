@@ -5,7 +5,7 @@ const POLL_URL = "https://www.szakmester.hu/php/country-vote.php";
 const GOAL = 1000;
 
 const COUNTRIES = [
-  { code: "it", flag: "🇮🇹", name: "Italien" },
+  { code: "it", flag: "🇮🇹", name: "Italien · mastrolavoro.it" },
   { code: "ro", flag: "🇷🇴", name: "Rumänien" },
   { code: "al", flag: "🇦🇱", name: "Albanien" },
   { code: "gr", flag: "🇬🇷", name: "Griechenland" },

@@ -86,3 +86,15 @@ Keep additive accessibility helpers independent of the primary JS/CSS entry cont
 **Why:** An extra external JavaScript entry would change the dependency count expected by narrow country release validation and baseline discovery, obstructing later otherwise-valid releases.
 
 **How to apply:** Preserve a bounded, reviewed helper in the entry's existing compatibility layer or inline body when CSP permits, and retain it byte-for-byte during later primary-bundle updates. Do not silently treat it as a second primary entry.
+
+Keep entry-only refresh snapshots separate from full release baselines.
+
+**Why:** An entry refresh replaces the manifest with an entry-only structure; using that directory as a full release baseline then fails the full-baseline contract. Complete public-release snapshots also retain the other files needed for guarded comparison.
+
+**How to apply:** Use a separate directory for entry-only checks, and a fresh complete snapshot for a public release. Do not bypass the baseline-format guard or change its version by hand. Keep the explicit route guards, snapshot scope and app route manifest consistent when adding reviewed deep links.
+
+Treat a transfer timeout as potentially partial publication, not proof that no live file changed.
+
+**Why:** A guarded Loopia release can exceed the shell deadline after some entries already reference the new bundle. The approved new payload may therefore coexist with unchanged reviewed entries.
+
+**How to apply:** Check the live state before retrying. Resume only when each target matches either its reviewed original or its exact approved replacement, retain protected-file checks, and verify the complete target set afterward. Keep old assets available while entries are being promoted.

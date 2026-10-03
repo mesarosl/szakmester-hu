@@ -6,7 +6,7 @@ const POLL_URL = "https://www.szakmester.hu/php/country-vote.php";
 const GOAL = 1000;
 
 const COUNTRIES = [
-  { code: "it", flag: "🇮🇹", names: { si: "Italija", hr: "Italija", ba: "Italija", me: "Italija", mk: "Италија", "rs-lat": "Italija", "rs-cyr": "Италија" } },
+  { code: "it", flag: "🇮🇹", names: { si: "Italija · mastrolavoro.it", hr: "Italija · mastrolavoro.it", ba: "Italija · mastrolavoro.it", me: "Italija · mastrolavoro.it", mk: "Италија · mastrolavoro.it", "rs-lat": "Italija · mastrolavoro.it", "rs-cyr": "Италија · mastrolavoro.it" } },
   { code: "ro", flag: "🇷🇴", names: { si: "Romunija", hr: "Rumunija", ba: "Rumunija", me: "Rumunija", mk: "Романија", "rs-lat": "Rumunija", "rs-cyr": "Румунија" } },
   { code: "al", flag: "🇦🇱", names: { si: "Albanija", hr: "Albanija", ba: "Albanija", me: "Albanija", mk: "Албанија", "rs-lat": "Albanija", "rs-cyr": "Албанија" } },
   { code: "gr", flag: "🇬🇷", names: { si: "Grčija", hr: "Grčka", ba: "Grčka", me: "Grčka", mk: "Грција", "rs-lat": "Grčka", "rs-cyr": "Грчка" } },

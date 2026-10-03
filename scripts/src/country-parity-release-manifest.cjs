@@ -11,6 +11,7 @@ const WERKBIJONS_STATIC_ROUTES = [
   "inloggen", "registratie", "tarieven", "privacy",
   "voorwaarden", "cookiebeleid", "impressum",
   "registratie/vakman", "registratie/werkzoekende", "registratie/opdrachtgever",
+  "advertenties/contact", "advertenties/communityregels", "tips/wielen-wisselen",
 ];
 const ENTRY_ATTRIBUTE = /\b(src|href)\s*=\s*(["'])([^"']+)\2/gi;
 const DEPENDENCY_REFERENCE = /(?:["'(])((?:\/)?(?:images|fonts|flags)\/[\w./@+-]+\.(?:png|jpe?g|webp|svg|gif|avif|apng|bmp|tiff?|ico|woff2?|ttf|otf|eot))(?:[?#][^"'()\s]*)?["')]/gi;

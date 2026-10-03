@@ -1,12 +1,10 @@
+import { useState } from "react";
 import { ArrowRight, BookOpen, Check, Clock3, FileText, Hammer, MapPin, ShieldCheck, UsersRound, Wrench } from "lucide-react";
-import catalog from "@/data/category-catalog.nl.json";
+import { ClientContactFields, MasterCompanyFields, MasterProfileFields, WorkerFields } from "./RegistrationFields";
 import "./DutchParityContent.css";
 
 const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 const url = (path: string) => `${base}${path}/`;
-const provinces = ["Drenthe", "Flevoland", "Friesland", "Gelderland", "Groningen", "Limburg", "Noord-Brabant", "Noord-Holland", "Overijssel", "Utrecht", "Zeeland", "Zuid-Holland"];
-const parents = catalog.parents.map((item) => ({ ...item, id: String(item.id) }));
-const children = catalog.children.map((item) => ({ ...item, id: String(item.id), parentId: String(item.parentId) }));
 
 type Role = "vakman" | "werkzoekende" | "opdrachtgever";
 
@@ -14,52 +12,65 @@ export function DutchRoleRegistration({ route }: { route: string }) {
   const role: Role = route.endsWith("vakman") ? "vakman" : route.endsWith("werkzoekende") ? "werkzoekende" : "opdrachtgever";
   const worker = role === "werkzoekende";
   const roleName = role === "vakman" ? "Vakmens" : worker ? "Werkzoekende" : "Opdrachtgever";
+  const [step, setStep] = useState(0);
+  const steps = role === "vakman"
+    ? ["Bedrijfsgegevens", "Profiel en vakgebied", "Pakket kiezen", "Controleren"]
+    : worker
+      ? ["Werkvorm en status", "Vakgebieden en werkregio", "Profiel en contact", "Account en toestemming"]
+      : ["Account"];
+  const stepDescriptions = role === "vakman"
+    ? ["Bedrijfs-, account- en contactgegevens", "Vakgebieden, profielomschrijving en contactkanalen", "Overzicht van vier pakketnamen; voorwaarden en prijzen zijn niet gepubliceerd", "Controleweergave; versturen blijft gepauzeerd"]
+    : worker
+      ? ["Welke werkvormen en profielstatus bij je passen", "Vakgebieden en regio’s waar je wilt werken", "Profielnaam, ervaring, introductie en contact", "Accountgegevens en toestemming; versturen blijft gepauzeerd"]
+      : ["Account- en contactgegevens; versturen blijft gepauzeerd"];
   return <section className="nl-parity nl-registration" aria-labelledby="nl-registration-title">
-    <header className="nl-section-head"><div><span>ACCOUNT / {roleName.toUpperCase()}</span><h2 id="nl-registration-title">Inschrijfformulier</h2><p>Dit formulier is zichtbaar om de beoogde gegevensstructuur uit te leggen. De registratie is gepauzeerd.</p></div><b><i /> Gepauzeerd</b></header>
+    <header className="nl-section-head"><div><span>ACCOUNT / {roleName.toUpperCase()}</span><h2 id="nl-registration-title">Registratie in stappen</h2><p>Bekijk de rolgerichte stappen. Registratie en definitief versturen zijn gepauzeerd.</p></div><b><i /> Gepauzeerd</b></header>
     <div className="nl-registration-grid">
-      <aside><span className="nl-symbol"><UsersRound size={22} /></span><small>GEKOZEN ROL</small><h3>{worker ? "Ik zoek werk" : role === "vakman" ? "Ik ben vakmens" : "Ik heb een opdracht"}</h3><p>{worker ? "Een werkprofiel zou vakgebied, ervaring, regio en gewenste werkvorm combineren." : role === "vakman" ? "Een vakprofiel zou beroep, contactgegevens en vakervaring bundelen." : "Een opdrachtgeveraccount zou bedoeld zijn om een opdracht voor te bereiden."}</p><b><Clock3 size={15} /> Inschrijving niet beschikbaar</b><a href={url("registratie")}>Andere rol bekijken <ArrowRight size={15} /></a></aside>
+      <aside><span className="nl-symbol"><UsersRound size={22} /></span><small>GEKOZEN ROL</small><h3>{worker ? "Ik ben werkzoekende" : role === "vakman" ? "Ik ben vakmens" : "Ik geef een opdracht"}</h3><p>{worker ? "Een profiel voor werkzoekenden brengt vakgebied, ervaring, regio en gewenste werkvorm samen." : role === "vakman" ? "Een vakprofiel brengt vakgebied, contactgegevens en vakervaring samen." : "Een opdrachtgever kan een account gebruiken om een klus voor te bereiden."}</p><b><Clock3 size={15} /> Inschrijving niet beschikbaar</b><a href={url("registratie")}>Andere rol bekijken <ArrowRight size={15} /></a></aside>
       <form onSubmit={(event) => event.preventDefault()} aria-describedby="nl-registration-state">
+        <nav className="nl-registration-steps" aria-label="Registratiestappen">
+          {steps.map((label, index) => <button type="button" key={label} aria-current={step === index ? "step" : undefined} onClick={() => setStep(index)}><b>0{index + 1}</b><span>{label}</span></button>)}
+        </nav>
+        <div className="nl-registration-step-copy"><span>STAP 0{step + 1} / 0{steps.length}</span><h3>{steps[step]}</h3><p>{stepDescriptions[step]}</p></div>
         <fieldset disabled>
-          <legend>Accountgegevens</legend>
-          <div className="nl-form-two"><label>Voornaam<input autoComplete="given-name" /></label><label>Achternaam<input autoComplete="family-name" /></label></div>
-          <label>E-mailadres<input type="email" autoComplete="email" /></label>
-          {role === "opdrachtgever" && <label>Organisatie (optioneel)<input autoComplete="organization" /></label>}
-          {role === "vakman" && <><label>Vakgebied<select defaultValue=""><option value="">Kies een vakgebied</option>{parents.map((item) => <option key={item.id}>{item.name}</option>)}</select></label><label>Vakrichting<select defaultValue=""><option value="">Kies een vakrichting</option>{children.map((item) => <option key={item.id}>{item.name}</option>)}</select></label><label>Telefoonnummer<input type="tel" autoComplete="tel" /></label><label>Woonplaats<input autoComplete="address-level2" /></label></>}
-          {worker && <WorkerFields />}
-          <div className="nl-form-two"><label>Wachtwoord<input type="password" autoComplete="new-password" /></label><label>Wachtwoord herhalen<input type="password" autoComplete="new-password" /></label></div>
-          <label className="nl-consent"><input type="checkbox" /> Ik heb de privacy- en voorwaardenstatus gelezen.</label>
-          <button type="submit">Registratie versturen <ArrowRight size={16} /></button>
+          {((!worker && step === 0) || (worker && step === 3)) && <>
+            <legend>{role === "vakman" ? "Bedrijfs- en accountgegevens" : "Accountgegevens"}</legend>
+            <div className="nl-form-two"><label>Voornaam<input autoComplete="given-name" /></label><label>Achternaam<input autoComplete="family-name" /></label></div>
+            <label>E-mailadres<input type="email" autoComplete="email" /></label>
+            {role === "opdrachtgever" && <label>Organisatie (optioneel)<input autoComplete="organization" /></label>}
+            <div className="nl-form-two"><label>Wachtwoord<input type="password" autoComplete="new-password" /></label><label>Wachtwoord herhalen<input type="password" autoComplete="new-password" /></label></div>
+          </>}
+          {role === "vakman" && step === 0 && <MasterCompanyFields />}
+          {role === "vakman" && step === 1 && <MasterProfileFields />}
+          {role === "opdrachtgever" && <ClientContactFields />}
+          {worker && <WorkerFields stage={step} />}
+          {role === "vakman" && step === 2 && <div className="nl-paused-stage"><strong>Pakketkeuze</strong><p>Minimalistisch · Professioneel · Maximalistisch · Gelukspakket</p><small>Geen prijzen of voorwaarden gepubliceerd. Er kan niets worden besteld.</small></div>}
+          {step === steps.length - 1 && <div className="nl-paused-stage"><strong>Controle en versturen</strong><p>Deze stap laat de beoogde afronding zien. Er worden geen gegevens verzonden of opgeslagen.</p><button type="submit" disabled>Registratie versturen — gepauzeerd <ArrowRight size={16} /></button></div>}
         </fieldset>
-        <p id="nl-registration-state" className="nl-state"><ShieldCheck size={16} /> Niet verzonden: registratie staat gepauzeerd. Er worden geen gegevens opgeslagen.</p>
-        <p className="nl-no-profile">Er is geen openbaar voorbeeldprofiel. Dit formulier is alleen een weergave van mogelijke gegevensvelden.</p>
+        <div className="nl-registration-controls"><button type="button" disabled={step === 0} onClick={() => setStep((current) => Math.max(0, current - 1))}>Vorige stap</button><button type="button" disabled={step === steps.length - 1} onClick={() => setStep((current) => Math.min(steps.length - 1, current + 1))}>Volgende stap <ArrowRight size={15} /></button></div>
+        <p id="nl-registration-state" className="nl-state"><ShieldCheck size={16} /> Definitief versturen is gepauzeerd; er worden geen gegevens verzonden of opgeslagen.</p>
+        <div role="group" aria-label="Registratiemethoden">
+          <button type="button" className="nl-oauth-paused" disabled>E-mail — gepauzeerd</button>
+          <button type="button" className="nl-oauth-paused" disabled>Verdergaan met Google — gepauzeerd</button>
+          {role !== "vakman" && <button type="button" className="nl-oauth-paused" disabled>Verdergaan met Facebook — gepauzeerd</button>}
+        </div>
+        <p id="registration-fields-paused" className="nl-no-profile">De velden zijn alleen ter inzage en uitgeschakeld. Er worden geen persoonsgegevens ingevuld of opgeslagen.</p>
+        <p className="nl-no-profile">Er is geen openbaar voorbeeldprofiel.</p>
       </form>
     </div>
-    <details className="nl-registration-notes"><summary>Hoe gaat registratie verder?</summary><p>De verdere Nederlandse stappen, controle en eventuele profielpublicatie zijn niet vastgesteld. Dit formulier dient geen aanvraag in en leidt niet tot een account.</p></details>
   </section>;
-}
-
-function WorkerFields() {
-  return <div className="nl-worker-fields">
-    <div className="nl-form-two"><label>Openbare naam<input autoComplete="name" /></label><label>Telefoonnummer<input type="tel" autoComplete="tel" /></label></div>
-    <div className="nl-form-two"><label>Woonplaats<input autoComplete="address-level2" /></label><label>Provincie<select defaultValue=""><option value="">Kies een provincie</option>{provinces.map((province) => <option key={province}>{province}</option>)}</select></label></div>
-    <div className="nl-form-two"><label>Vakgebied<select defaultValue=""><option value="">Kies een vakgebied</option>{parents.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label><label>Vakrichting<select defaultValue=""><option value="">Kies een vakrichting</option>{children.map((item) => <option key={item.id}>{item.name}</option>)}</select></label></div>
-    <div className="nl-form-two"><label>Werkstatus<select defaultValue=""><option value="">Kies je situatie</option><option>Anders</option><option>Student</option><option>Gepensioneerd</option></select></label><label>Gewenste werkvorm<select defaultValue=""><option value="">Kies een werkvorm</option><option>Voltijd</option><option>Deeltijd</option><option>Incidenteel werk</option><option>Nevenwerkzaamheden</option></select></label></div>
-    <label>Ervaring<textarea rows={3} /></label>
-    <label>Werkgebied<input placeholder="Bijvoorbeeld: binnen 25 km van je woonplaats" /></label>
-    <label>Korte introductie<textarea rows={3} /></label>
-  </div>;
 }
 
 const packages = [
   { tier: "01", name: "Minimalistisch", intent: "Eenvoudige mogelijkheid om jezelf als vakmens voor te stellen.", features: ["Professionele introductie", "Contactgegevens kunnen vermelden"] },
   { tier: "02", name: "Professioneel", intent: "Een uitgebreider profiel om je vak en referenties te tonen.", features: ["Uitgebreidere professionele introductie", "Mogelijkheid om referentiefoto’s te tonen"] },
-  { tier: "03", name: "Maximalistisch", intent: "Uitgebreidere mogelijkheden voor de presentatie van vakmanschap.", features: ["Uitgebreide professionele introductie", "Mogelijkheid om aanvullende referentiematerialen te tonen", "In de publieke HU-informatie is advertentieplaatsing aan dit hoogste niveau gekoppeld; de Nederlandse pakketkoppeling is niet bevestigd"] },
-  { tier: "04", name: "Gelukspakket", intent: "Afzonderlijke promotionele pakketvorm uit de publieke HU-prijsinformatie.", features: ["Nederlandse beschikbaarheid en toelating zijn niet bevestigd", "Promotionele inhoud en eventuele looptijd zijn voor Nederland niet vastgesteld"] },
+  { tier: "03", name: "Maximalistisch", intent: "Uitgebreidere mogelijkheden voor de presentatie van vakmanschap.", features: ["Uitgebreide professionele introductie", "Mogelijkheid om aanvullende referentiematerialen te tonen", "Advertentieplaatsing en pakketkoppeling zijn voor Nederland niet bevestigd"] },
+  { tier: "04", name: "Gelukspakket", intent: "Afzonderlijke pakketnaam uit de bestaande publieke pakketpresentatie.", features: ["Nederlandse beschikbaarheid en toelating zijn niet bevestigd", "Inhoud en eventuele looptijd zijn voor Nederland niet vastgesteld"] },
 ];
 
 export function DutchRates() {
   return <section className="nl-parity nl-rates">
-    <header className="nl-section-head"><div><span>TARIEVEN / PUBLIEKE PAKKETINFORMATIE</span><h2>Vier pakketnamen. Geen gepubliceerde Nederlandse tarieven.</h2><p>De eerste drie namen en profielmogelijkheden volgen de publieke Szakmester-pakketbeschrijvingen, vertaald naar het Nederlands. De Nederlandse toepassing is niet bevestigd. Het Gelukspakket verwijst naar de afzonderlijke promotionele vorm; HU-actietermijnen of aantallen zijn niet overgenomen.</p></div></header>
+    <header className="nl-section-head"><div><span>TARIEVEN / PAKKETINFORMATIE</span><h2>Vier pakketnamen. Geen gepubliceerde Nederlandse tarieven.</h2><p>De vier bestaande pakketnamen blijven zichtbaar. Nederlandse voorwaarden, prijzen, inhoud en beschikbaarheid zijn niet bevestigd.</p></div></header>
     <div className="nl-package-grid">{packages.map((plan) => <article key={plan.tier}><span>{plan.tier} / INFORMATIEVE BESCHRIJVING</span><h3>{plan.name}</h3><p>{plan.intent}</p><strong>Prijs niet gepubliceerd</strong><ul>{plan.features.map((feature) => <li key={feature}><Check size={15} />{feature}</li>)}</ul><small>Niet te bestellen · Nederlandse voorwaarden niet vastgesteld</small></article>)}</div>
     <p className="nl-state"><ShieldCheck size={16} /> Er zijn geen actieve pakketten, vastgestelde prijzen of aanmeldmogelijkheden voor Nederland.</p>
   </section>;

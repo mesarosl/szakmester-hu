@@ -1,0 +1,55 @@
+{
+  "domain": "masterbun.ro",
+  "title": "masterbun.ro — În curând, locul meșterilor români",
+  "description": "În curând, masterbun.ro va aduce mai aproape meșterii români, proiectele, oportunitățile de lucru și produsele lor.",
+  "eyebrow": "O nouă casă pentru priceperea românească",
+  "headlineStart": "Lucrul bine făcut",
+  "headlineEnd": "merită să fie găsit.",
+  "intro": "Pregătim masterbun.ro — un loc dedicat prezentării celor mai buni meșteri români, muncii lor și oamenilor care caută pricepere adevărată.",
+  "purposeEyebrow": "Ce pregătim",
+  "purposeHeading": "Priceperea are multe drumuri.",
+  "purposeIntro": "În curând, masterbun.ro își propune să aducă într-un singur loc meșteri, lucrări și produse — cu privirea deschisă spre România și Europa.",
+  "catalogueEyebrow": "Meserii și specializări",
+  "catalogueHeading": "Catalogul meseriilor",
+  "catalogueIntro": "Răsfoiește domeniile și specializările care alcătuiesc catalogul Szakmester, prezentate aici în limba română.",
+  "purposes": [
+    {
+      "number": "01",
+      "title": "Meșteri la vedere",
+      "description": "O prezentare dedicată meșterilor din România, pentru a-și face cunoscute priceperea, specializările și munca."
+    },
+    {
+      "number": "02",
+      "title": "Lucrări de publicat și finalizat",
+      "description": "Cei care au o lucrare de realizat o vor putea publica, iar meșterii vor putea găsi lucrări și le vor duce la bun sfârșit."
+    },
+    {
+      "number": "03",
+      "title": "Oportunități în România și Europa",
+      "description": "Cei care caută de lucru vor putea găsi oportunități atât în România, cât și în țări din Europa."
+    },
+    {
+      "number": "04",
+      "title": "Anunțuri pentru meseriași",
+      "description": "Un spațiu pentru anunțurile meșterilor și pentru prezentarea serviciilor lor."
+    },
+    {
+      "number": "05",
+      "title": "Magazin online pentru produse",
+      "description": "Un magazin online în care cei care publică anunțuri își vor putea vinde produsele."
+    }
+  ],
+  "heroStampLine": "pricepere, la locul ei",
+  "footerPromise": "În pregătire, cu respect pentru munca bine făcută.",
+  "catalogSearchPlaceholder": "Caută o meserie sau o specializare",
+  "catalogSearchLabel": "Caută în catalogul meseriilor",
+  "catalogAllGroups": "Toate domeniile",
+  "catalogDescriptionLabel": "Despre specializare",
+  "catalogChildDetails": "Detalii +",
+  "catalogEmptyTitle": "Nu am găsit potriviri.",
+  "catalogEmptyNote": "Încearcă un alt termen sau alege „Toate domeniile”.",
+  "catalogAllSummary": "Catalogul complet, în limba română",
+  "closingHeading": "Un loc pentru mâini pricepute și idei care prind formă.",
+  "closingNote": "Masterbun.ro este în pregătire. Revenim în curând.",
+  "footerNote": "Catalog de meserii · În curând"
+}

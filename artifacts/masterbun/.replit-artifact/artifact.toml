@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/masterbun/"
+title = "masterbun.ro — În curând"
+description = "Román nyelvű, indulás előtti tájékoztató kezdőoldal a Szakmester.hu változatlan kategóriáinak és alkategóriáinak román bemutatásával. Nem a teljes platform."
+version = "1.0.0"
+id = "artifacts/masterbun"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/masterbun/" ]
+localPort = 18196
+
+[services.development]
+run = "pnpm --filter @workspace/masterbun run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/masterbun", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/masterbun/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18196"
+BASE_PATH = "/masterbun/"
