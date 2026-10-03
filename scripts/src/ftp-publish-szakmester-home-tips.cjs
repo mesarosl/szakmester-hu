@@ -56,7 +56,14 @@ async function publish() {
       checks.push({ remote, sha256: sha(bytes) });
     }
     let html = entry.toString("utf8");
-    if (html.includes("home-tips-trial-")) throw new Error("A previous trial entry exists; review it before replacement.");
+    const previousStyles = html.match(/<link rel="stylesheet" href="\/css\/home-tips-trial-[a-f0-9]{12}\.css" data-home-tips-trial-style="true">\n/g) || [];
+    const previousScripts = html.match(/<script defer src="\/js\/home-tips-trial-[a-f0-9]{12}\.js" data-home-tips-trial-script="true"><\/script>\n/g) || [];
+    if (html.includes("home-tips-trial-") &&
+        (previousStyles.length !== 1 || previousScripts.length !== 1)) {
+      throw new Error("Unrecognized previous trial references; review before replacement.");
+    }
+    // Replace only the two explicitly owned trial tags; preserve everything else.
+    for (const tag of [...previousStyles, ...previousScripts]) html = html.replace(tag, "");
     if (!html.includes("</head>") || !html.includes("</body>")) throw new Error("Unrecognized live entry.");
     const next = Buffer.from(html.replace("</head>", `<link rel="stylesheet" href="/${manifest.css}" data-home-tips-trial-style="true">\n</head>`)
       .replace("</body>", `<script defer src="/${manifest.js}" data-home-tips-trial-script="true"></script>\n</body>`));
@@ -64,7 +71,7 @@ async function publish() {
     const reconstructed = next.toString("utf8")
       .replace(`<link rel="stylesheet" href="/${manifest.css}" data-home-tips-trial-style="true">\n`, "")
       .replace(`<script defer src="/${manifest.js}" data-home-tips-trial-script="true"></script>\n`, "");
-    if (sha(Buffer.from(reconstructed)) !== sha(entry)) throw new Error("Unexpected change outside the two new asset tags.");
+    if (sha(Buffer.from(reconstructed)) !== sha(Buffer.from(html))) throw new Error("Unexpected change outside the two owned trial asset tags.");
     await fs.writeFile(path.join(backup, "index.html.after"), next, { mode: 0o600 });
     await fs.writeFile(path.join(backup, "review.json"), JSON.stringify({
       site: "szakmester.hu", assets: [manifest.js, manifest.css],

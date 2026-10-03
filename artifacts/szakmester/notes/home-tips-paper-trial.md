@@ -1,6 +1,6 @@
 # Tippek és trükkök – papírcetlis szerveres próba
 
-A tulajdonos által jóváhagyott, görbülő szélű, több színű papírcetlis megjelenés első szerveres próbája kizárólag a szakmester.hu főoldalán jelenik meg.
+A szerveres próbát megnézve a tulajdonos a színes, görbülő papírlapokat túl színesnek és nem üzletiesnek találta. Kérésére a jelenlegi változat egyszerű, fehér–világosszürke, négyzethálós cetliket, egyenes széleket, visszafogott árnyékot és letisztult betűket használ. A próba továbbra is kizárólag a szakmester.hu főoldalán jelenik meg.
 
 - Hat cetli egy sorban nagy kijelzőn; telefonon két oszlopban, három sorban.
 - Helye: a térképes kereső után, a meglévő Hírek és ajánlatok blokk előtt. A korábbi blokkok és navigáció megmaradtak.
@@ -10,7 +10,7 @@ A tulajdonos által jóváhagyott, görbülő szélű, több színű papírcetli
 - Az éles kiadás csak két új, verziózott nyilvános megjelenítési fájlt és azok két főoldali hivatkozását adta hozzá. A meglévő alkalmazáscsomag, PHP-vezérlők és adatforrások nem kerültek felülírásra.
 - A forrásból újraépíthető önálló próba: `node artifacts/szakmester/scripts/build-home-tips-trial.cjs`.
 - A célzott kiadási eljárás: `scripts/src/ftp-publish-szakmester-home-tips.cjs`; a főoldal további változtatása előtt új élő összehasonlítás szükséges.
-- Közvetlen ellenőrzési cím: `https://www.szakmester.hu/?cetlik=1`, amely az új szakaszhoz görget.
+- Közvetlen ellenőrzési cím: `https://www.szakmester.hu/?cetlik=negyzethalos`, amely az új szakaszhoz görget.
 
 Az éles böngészőellenőrzés igazolta a hatos asztali, a 2×3-as telefonos elrendezést, a vízszintes túlcsordulás hiányát, valamint a mintatipp megnyitását és Escape-pel történő bezárását. A nyilvános admincikk-válasz a kiadás előtt és után változatlan volt.
 

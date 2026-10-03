@@ -35,5 +35,5 @@
 - [Megvett olasz domain](italian-domain.md) — a tulajdonos az olasz testvéroldalhoz a mastrolavoro.it domaint vette meg.
 - [Élő adminhéj ellenőrzése](live-admin-shell.md) — az izolált szerkesztőteszt nem bizonyítja a valódi mobilos szülőelrendezést vagy a PHP-munkamenet működését.
 - [Országos térképes keresési egyezés](national-map-parity.md) — megye/régió → kategória → saját jóváhagyott mesterek; a térkép és a meglévő régiólista is vezérelje a keresőt.
-- [Tippek és trükkök cetlis iránya](tips-sticky-direction.md) — hat többszínű Post-it jellegű tipp nagy kijelzőn egy sorban, telefonon több sorban.
+- [Tippek és trükkök cetlis iránya](tips-sticky-direction.md) — hat egyszerű, nem színes, négyzethálós cetli; a színes Post-it irányt az éles megtekintés után elvetette.
 - [Vizuális előnézet átadása](visual-preview-delivery.md) — sikertelen képkártya vagy vászonkézbesítés után ellenőrzött, közvetlen képlinket adj.
