@@ -10,6 +10,7 @@
 - **Az 1-es hirdetési hely tervezett változása:** először a szakmester.hu-n készül el, majd a többi országos testvéroldalon is átvezetendő. A tulajdonos egyelőre a következő követelmények feljegyzését kérte, nem a megvalósítást:
   - Minden országos oldalon a tulajdonos által jelzett helyen jelenjen meg a hirdetési rész.
   - A hirdetés lapozható slider legyen, **pontosan 3 diával**.
+  - A hirdetés fölött minden országos oldalon saját nyelvű hirdetésjelölés szerepeljen: magyarul **„Hirdetés”**, németül **„Werbung”**, szerbül **„Reklama”**. A felirat **narancssárga, nagyobb méretű, dőlt, kézzel ráírt hatású** legyen. A többi nyelvi változatban is az adott nyelv megfelelő hirdetésjelölését kell használni.
   - A négyzetes hirdetési elemek képet vagy videót tartalmazhassanak; méretük a fölöttük lévő szekcióhoz igazodjon.
   - A hirdetés alján külön kiegészítő szöveg jelenjen meg, a hirdetés teljes szélességében, kisebb betűmérettel.
   - A megjelenésben többféle betűtípus és dőlt betűs szöveg is szerepeljen.
