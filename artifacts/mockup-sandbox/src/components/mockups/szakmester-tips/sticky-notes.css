@@ -243,10 +243,7 @@
 .sn-section {
   --sn-orange: #687681;
   background-color: #f5f6f7;
-  background-image:
-    linear-gradient(to right, #c3c9ce 1px, transparent 1px),
-    linear-gradient(to bottom, #c3c9ce 1px, transparent 1px);
-  background-size: 16px 16px;
+  background-image: none;
 }
 .sn-section::before { content: none; }
 .sn-heading-copy h2 {
@@ -257,9 +254,27 @@
   line-height: 1.12;
 }
 .sn-grid {
+  position: relative;
+  isolation: isolate;
   gap: 1rem;
   align-items: stretch;
   padding: 2rem 0 1rem;
+}
+.sn-grid::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  top: 0;
+  bottom: 0;
+  left: calc((100% - 100vw) / 2);
+  right: calc((100% - 100vw) / 2);
+  background-image:
+    linear-gradient(to right, #c3c9ce 1px, transparent 1px),
+    linear-gradient(to bottom, #c3c9ce 1px, transparent 1px);
+  background-size: 16px 16px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 48px, #000 calc(100% - 48px), transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 48px, #000 calc(100% - 48px), transparent);
 }
 .sn-note {
   --paper: #fcfcfb;

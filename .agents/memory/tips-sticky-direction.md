@@ -9,6 +9,12 @@ Az éles szerveres megtekintés után a felhasználó elvetette a korábban jóv
 
 A négyzetháló legyen egyértelműen látható a szakasz hátterén; a megjelenített tartalom sima fehér cetliken legyen, rácsvonalak nélkül.
 
+A kockás háttér a cetlik körüli középső részen maradjon, felfelé és lefelé halványuljon teljesen átlátszóra. A címek és az alsó szöveg mögött ne legyen rács.
+
+**Why:** A sima fehér cetliket megfelelőbbnek találta („így jobb”), de a főcímet a rács miatt nehezen olvashatónak jelezte, és átlátszó felső/alsó átmenetet kért.
+
+**How to apply:** A rácsot a cetlik sorához igazítsd, ne a teljes szakaszra tedd; a középen látható mintázat szélein legyen fokozatos elhalványulás.
+
 **Why:** A felhasználó pontosítása: „a háttér legyen kockás és a megjelenített tartalom meg sima”.
 
 **How to apply:** A szakasz háttere szürke négyzethálós legyen, a tartalmi lapok pedig mintázat nélküli fehér felületek. A szöveg mögött ne legyen rács.
