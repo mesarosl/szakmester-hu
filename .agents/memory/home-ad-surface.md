@@ -8,3 +8,31 @@ A főoldali 2-es reklámhely legyen teljes szélességű, kicsit alacsonyabb, é
 **Why:** A tulajdonos ismételten kérte a teljes szélességet és a felesleges térköz csökkentését; külön jelezte, hogy a keret szélesítése önmagában nem teljesíti a kérését.
 
 **How to apply:** A reklám elrendezését javítsd, ne helyettesítsd a hirdetés tartalmát. A testvéroldalak helyi nyelvű feliratot kapjanak, az indulás előtt álló oldalakon ez nem engedély új nyilvános szakaszok aktiválására.
+
+A főoldali 3-as hirdetési hely három külön cég számára adjon helyet; a tulajdonos új pontosítása szerint ennek a felirata is „Reklám felület”.
+
+**Why:** A tulajdonos kifejezetten három részből álló szekciót kért, ahol három cég hirdetheti magát.
+
+**How to apply:** A három terület külön hirdetőknek szól, ne ugyanazt a céget ismételd háromszor, és ne keverd össze a hírekkel. Az üres hely nem jogosít fel kitalált cégek publikálására; a tulajdonos által kért testvéroldal-beharangozók viszont megengedettek.
+
+## Jóváhagyott indulási beharangozók
+
+A tulajdonos a WerkBijOns, MojMajstor és MasterBun.ro logóját kérte a három helyre, mozgással, nem statikus megjelenéssel. A szöveg minden ország helyi nyelvén azt mondja: hamarosan indul az Önök várva várt weboldala.
+
+**Why:** A tulajdonos kifejezetten ezt a három platformot és ezt az üzenetet kérte.
+
+**How to apply:** Ezek saját hálózati beharangozók, nem kitalált fizető ügyfelek. A meglévő, adminból mentett valódi hirdetések megőrzendők; az indulás előtti oldalak működési korlátait a beharangozó nem oldja fel.
+
+## A beharangozók megjelenésének pontosítása
+
+A felirat a fölötte látható reklámfelületével egyező narancssárga, kézírásos „Reklám felület” legyen. A logók az adott oldal tényleges logójával egyezzenek, ne hasonló betűs közelítések legyenek. A három reklámhoz három külön kép kell, rajtuk az oldalon korábban nem látott, különböző mesterekkel. A szöveg váltakozva mutassa a terjeszkedés országait.
+
+**Why:** A tulajdonos kifogásolta a feliratot és a logók eltérését, és kifejezetten unalmasnak nevezte a már látott képek ismétlését.
+
+**How to apply:** Reklámmódosítás előtt nézd meg az élő fejlécek logóit és a fölötte lévő feliratot. Ne használd újra a meglévő hero-képeket ebben a három reklámban; a kreatív képek nem jelentenek valódi regisztrált mesterprofilokat.
+
+A „Hirdetési hely 3” technikai alcím nem kell a nyilvános reklámblokkon; a szekciók közötti távolság legyen kisebb.
+
+**Why:** A tulajdonos kifejezetten kérte az alcím elhagyását és a szekcióköz csökkentését.
+
+**How to apply:** Csak a számozott technikai alcímet hagyd el; a „Reklám felület” főcím és a reklámok maradjanak.

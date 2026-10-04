@@ -1755,3 +1755,45 @@ mtime_ms = 1791053617612
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/7bc9953d-4e98-436d-88cd-577d4bd8584a/8ec7f0e1-c730-4c72-9c3b-246102716b13"
 storage_version_token = "1791053631438948"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "ekLqza6ohLyQA_ErwB7w1"
+uri = "file://attached_assets/generated_images/launch-werk-carpenter.jpg"
+type = "image"
+title = "WerkBijOns – új asztalos reklámkép"
+description = "Új, generált reklámillusztráció; nem valódi regisztrált mesterprofil."
+logical_id = "a7d16040-cff6-4818-b134-fb6a24ee3879"
+content_hash = "sha256:afa75604726c60c3ae03212ee1cb59532c1ca66042bd1bb469604fac97a45c06"
+size = 147625
+mtime_ms = 1791138141453
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/a7d16040-cff6-4818-b134-fb6a24ee3879/ce19d4aa-7fa8-4bbb-aa66-2e0bab60452c"
+storage_version_token = "1791139103511261"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "PDTmCVMdUdO7Snays0qtd"
+uri = "file://attached_assets/generated_images/launch-moj-painter.jpg"
+type = "image"
+title = "MojMajstor – új festőmester reklámkép"
+description = "Külön új személy és helyszín a második reklámhoz."
+logical_id = "017eedc4-f59f-4d49-8465-d57bb356260f"
+content_hash = "sha256:d566f331f1c1759b5effa82a05b4525dd5be9061241ad7ffd15a8fecedbb652f"
+size = 133413
+mtime_ms = 1791138140741
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/017eedc4-f59f-4d49-8465-d57bb356260f/97cac4a7-1c54-4efd-bf87-1850e0c510e6"
+storage_version_token = "1791139104360557"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "k7t3Nqc1Tewcw16YaUYrf"
+uri = "file://attached_assets/generated_images/launch-master-electrician.jpg"
+type = "image"
+title = "MasterBun – új villanyszerelő reklámkép"
+description = "Külön új személy és helyszín a harmadik reklámhoz."
+logical_id = "f47eac0c-4592-4c48-8a08-9cc01f85e112"
+content_hash = "sha256:afdc0af8460385ed212408913d98746a05ee0a9fa42e7e8da5cf67837c0e4f19"
+size = 181043
+mtime_ms = 1791138143057
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/f47eac0c-4592-4c48-8a08-9cc01f85e112/6377dcb7-9169-4376-91ea-60517de29a63"
+storage_version_token = "1791139105147729"
+content_type = "image/jpeg"

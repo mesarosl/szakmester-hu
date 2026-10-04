@@ -23,6 +23,10 @@ An account endpoint in the workspace is not proof that it exists on the live hos
 
 Stopping an authorized release worker does not establish that no remote files were written. A missing final receipt or absent workspace process is not a remote-state check.
 
+Keep reviewed manifests and payloads unchanged while their publisher or automatic recovery is running. Let that worker finish before capturing a new baseline or starting another release.
+
+**Why:** Successful individual activation readbacks can still be followed by a late publisher failure and automatic restoration. Changing the candidate or interrupting recovery can prevent a safe comparison and restoration.
+
 **Why:** A later guarded continuation found some newly introduced icon assets already present with the intended bytes, although the previous worker had not returned a publication result. The publisher safely verified and skipped them.
 
 **How to apply:** Preserve the original protected-file guards. Before continuing an interrupted release, inspect actual remote targets and accept already-present assets only when their bytes match the reviewed candidate; never overwrite a different remote file or infer rollback from cancellation. Count both identical skipped assets and committed/readback assets in the verification evidence.

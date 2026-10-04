@@ -2309,6 +2309,8 @@ $editPW = ($action === 'edit-munkas' && $id) ? (current(array_filter($allPending
 
 <?php endif; /* $totalPending === 0 */ ?>
 
+<?php require __DIR__ . '/community-admin.php'; ?>
+
 <?php if (!empty($catSuggestions)): ?>
 <div class="tbl-card mb-4">
   <h6 class="fw-black mb-1" style="color:var(--navy)">💡 Kategória javaslatok (<?= count($catSuggestions) ?>)</h6>

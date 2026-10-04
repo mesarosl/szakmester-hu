@@ -69,8 +69,12 @@ function admin(source) {
 function permitted(remote) {
   const local = remote.replace(/^\/[^/]+\/public_html\//,"");
   return ["index.php","admin/index.php","php/ad-slider.php","php/ad-surface.php","admin/ad-slider-admin.php","admin/ad-surface-admin.php",
-    "js/ad-slider-trial.js","js/network-ad-slider.js","js/package-panels.js","js/banner-studio-live.js","js/ad-slider-editor.js","css/ad-slider-trial.css","css/ad-slider-editor.css",
-    "js/admin-network.js","css/admin-network.css"].includes(local)
+    "js/ad-slider-trial.js","js/network-ad-slider.js","js/package-panels.js","js/paid-ads.js","js/banner-studio-live.js","js/ad-slider-editor.js","css/ad-slider-trial.css","css/ad-slider-editor.css",
+    "js/admin-network.js","css/admin-network.css",
+    "js/community-forms.js","css/community-forms.css","css/paid-ads-motion.css","php/community-store.php","php/community-suggestions.php",
+    "admin/community-admin.php","images/community-recommend.jpg","images/community-category.jpg",
+    "images/paid-launch/werk-carpenter.jpg","images/paid-launch/moj-painter.jpg","images/paid-launch/master-electrician.jpg"].includes(local)
+    || /^admin\/(?:at|de|si|hr|ba|me|rs|mk)\/index\.php$/.test(local)
     || /^js\/admin-i18n\/(?:hu|de|sl|hr|bs|sr-Latn|sr-Cyrl|sr-Latn-ME|mk|mk-Latn|nl|ro|pl|it)\.json$/.test(local)
     || local==="index.html" || /^[a-z0-9-]+(?:\/[a-z0-9-]+){0,2}\/index\.html$/.test(local);
 }
@@ -206,7 +210,7 @@ async function prepareSlotLayout() {
   await fs.chmod(dir, 0o700);
   const manifest = {files: [], protected: [], blocked: []};
   const client = await connect();
-  const layout = await fs.readFile(path.join(__dirname, "slot-two-layout.css"), "utf8") + "\n" + await fs.readFile(path.join(__dirname, "workflow-layout.css"), "utf8") + "\n" + await fs.readFile(path.join(__dirname, "../home-packages/package-panels.css"), "utf8");
+  const layout = await fs.readFile(path.join(__dirname, "slot-two-layout.css"), "utf8") + "\n" + await fs.readFile(path.join(__dirname, "workflow-layout.css"), "utf8") + "\n" + await fs.readFile(path.join(__dirname, "../home-packages/package-panels.css"), "utf8") + "\n" + await fs.readFile(path.join(__dirname, "paid-ads.css"), "utf8");
   try {
     for (const [, domain] of [...sites, ["mastrolavoro", "mastrolavoro.it", "it"]]) {
       const remoteRoot = "/" + domain + "/public_html/";
@@ -280,6 +284,71 @@ async function prepareSlotLayout() {
   console.log(JSON.stringify({manifest: file, sha256: digest(raw), targets: manifest.files.length, blocked: manifest.blocked}));
 }
 
+async function preparePaidAds() {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), "network-ad-release-"));
+  await fs.chmod(dir, 0o700);
+  const manifest = {files:[],protected:[],blocked:[]}, client = await connect();
+  const source = await fs.readFile(path.join(root,"artifacts/szakmester/public/js/banner-studio-live.js"),"utf8");
+  const block = source.slice(source.indexOf("      if (home && position === 3 && window.NetworkPaidAds)"),source.indexOf("      const record = recordForPosition(route, position);"));
+  const adminSource = await fs.readFile(path.join(root,"artifacts/szakmester/public/admin/index.php"),"utf8");
+  const adminStart = "            $studioOccupants = 0;";
+  const adminEnd = "            if (!in_array($studioDesign,";
+  const adminBlock = adminSource.slice(adminSource.indexOf(adminStart),adminSource.indexOf(adminEnd));
+  const networkSource = await fs.readFile(path.join(__dirname,"network-ad-slider.js"),"utf8");
+  const bootstrap = networkSource.slice(networkSource.indexOf('  if (!document.querySelector("script[data-paid-ads]")'),networkSource.indexOf('  if (!document.querySelector("script[data-package-panels]")'));
+  const paidCss = await fs.readFile(path.join(__dirname,"paid-ads.css"),"utf8");
+  try {
+    for (const [,domain] of [...sites,["mastrolavoro","mastrolavoro.it"]]) {
+      const prefix="/"+domain+"/public_html/";
+      if (!await exists(client,prefix+"index.html")) { manifest.blocked.push(domain+": existing hosting directory unavailable"); continue; }
+      const add=async(rel,transform,bytes) => {
+        const remote=prefix+rel, backup=path.join(dir,"original",domain,rel);
+        const old=await exists(client,remote)?await download(client,remote,backup):null;
+        if (transform && !old) throw Error("Required live baseline missing: "+remote);
+        const next=transform?Buffer.from(transform(old.toString())):bytes;
+        if(old && digest(old)===digest(next))return;
+        const payload=path.join(dir,"payload",domain,rel);
+        await fs.mkdir(path.dirname(payload),{recursive:true,mode:0o700}); await fs.writeFile(payload,next,{mode:0o600});
+        manifest.files.push({remote,backup:old?backup:null,payload,expected:old?digest(old):null,sha256:digest(next)});
+      };
+      await add("js/paid-ads.js",null,await fs.readFile(path.join(__dirname,"paid-ads.js")));
+      await add("js/network-ad-slider.js",text => {
+        if(text.includes('paid-ads.js?v=1')) return text;
+        const anchor="  var ownScript = document.currentScript;";
+        if(text.split(anchor).length!==2)throw Error("Nonunique network bootstrap anchor");
+        return text.replace(anchor,anchor+"\n"+bootstrap);
+      });
+      await add("css/ad-slider-trial.css",text => text.split("/* home-paid-ads:")[0].trimEnd()+"\n\n"+paidCss);
+      if(domain==="szakmester.hu") {
+        await add("js/banner-studio-live.js",text => {
+          if(text.includes("window.NetworkPaidAds.build"))return text;
+          const anchor="      const record = recordForPosition(route, position);";
+          if(text.split(anchor).length!==2 || text.split("  function onNavigation() {").length!==2)throw Error("Nonunique banner renderer anchor");
+          return text.replace(anchor,block+anchor).replace("  function onNavigation() {",'  window.addEventListener("paid-ads-ready", schedule);\n\n  function onNavigation() {');
+        });
+        await add("admin/index.php",text => {
+          if(text.includes("$studioCapacity ="))return text;
+          const start=text.indexOf("            foreach ($banners as $existingBanner) {",text.indexOf("if ($slot === 'studio')"));
+          const end=text.indexOf(adminEnd,start);
+          if(start<0||end<start || !text.slice(start,end).includes("Ezen az oldalon ez a számozott bannerhely már foglalt."))throw Error("Live admin capacity baseline changed");
+          return (text.slice(0,start)+adminBlock+text.slice(end)).replace("3=>'03 · Záróhely'","3=>'03 · Fizetett hirdetések · 3 cég'");
+        });
+      }
+      const bump=text=>text.replace(/(ad-slider-trial\.css|network-ad-slider\.js|banner-studio-live\.js)(?:\?v=[a-zA-Z0-9.-]+)?/g,"$1?v=paid-ads-1");
+      for(const rel of ["index.html","index.php"]) if(await exists(client,prefix+rel))await add(rel,bump);
+      if(domain==="werkbijons.eu") {
+        const walk=async(relative,depth)=>{if(depth>3)return;for(const entry of await client.list(prefix+relative)) {
+          if(entry.isFile&&entry.name==="index.html"&&relative)await add(relative+"index.html",bump);
+          else if(entry.isDirectory&&/^[a-z0-9-]+$/.test(entry.name)&&!/^(assets|images|flags|data|css|js|php|admin)/.test(entry.name))await walk(relative+entry.name+"/",depth+1);
+        }}; await walk("",0);
+      }
+    }
+  } finally { client.close(); }
+  const file=path.join(dir,"manifest.json"),raw=Buffer.from(JSON.stringify(manifest,null,2));
+  await fs.writeFile(file,raw,{mode:0o600});
+  console.log(JSON.stringify({manifest:file,sha256:digest(raw),targets:manifest.files.length,blocked:manifest.blocked}));
+}
+
 async function prepareEditorCss() {
   const dir=await fs.mkdtemp(path.join(os.tmpdir(),"network-ad-release-"));
   await fs.chmod(dir,0o700);
@@ -334,6 +403,7 @@ async function publish(file,approved) {
   const raw = await fs.readFile(file);
   if (approved !== digest(raw)) throw Error("Reviewed release digest required");
   const manifest = JSON.parse(raw), dir = path.dirname(file), suffix = crypto.randomBytes(12).toString("hex");
+  if (!Array.isArray(manifest.files) || !Array.isArray(manifest.protected)) throw Error("Incomplete release manifest");
   const client = await connect(), stages=[], activated=[];
   const listings = new Map();
   const present = async remote => {
@@ -393,10 +463,113 @@ async function publish(file,approved) {
         mark(restore,true);
         if (await hashRemote(restore)!==item.expected) throw Error("Recovery readback mismatch");
         await client.rename(restore,item.remote);
-      } else await client.remove(item.remote);
+        mark(restore,false); mark(item.remote,true);
+      } else { await client.remove(item.remote); mark(item.remote,false); }
     }
     throw e;
-  } finally { for (const stage of stages) if (await present(stage)) { await client.remove(stage); mark(stage,false); } client.close(); }
+  } finally {
+    try { for (const stage of stages) if (await present(stage)) { await client.remove(stage); mark(stage,false); } }
+    finally { client.close(); }
+  }
+}
+async function preparePaidMotion() {
+  const spacingOnly=process.argv[2]==="prepare-paid-spacing";
+  const dir=await fs.mkdtemp(path.join(os.tmpdir(),"network-ad-release-motion-"));
+  const manifest={files:[],protected:[],blocked:[]},client=await connect();
+  try {
+    for(const [,domain] of [...sites,["mastrolavoro","mastrolavoro.it"]]){
+      const prefix="/"+domain+"/public_html/";
+      if(!await exists(client,prefix+"index.html")){manifest.blocked.push(domain+": existing hosting directory unavailable");continue;}
+      const add=async(rel,transform,bytes)=>{
+        const remote=prefix+rel,backup=path.join(dir,"original",domain,rel);
+        const old=await exists(client,remote)?await download(client,remote,backup):null;
+        if(transform&&!old)throw Error("Required live baseline missing: "+remote);
+        const next=transform?Buffer.from(transform(old.toString())):bytes;
+        if(old&&digest(old)===digest(next))return;
+        const payload=path.join(dir,"payload",domain,rel);
+        await fs.mkdir(path.dirname(payload),{recursive:true,mode:0o700});await fs.writeFile(payload,next,{mode:0o600});
+        manifest.files.push({remote,backup:old?backup:null,payload,expected:old?digest(old):null,sha256:digest(next)});
+      };
+      await add("css/paid-ads-motion.css",null,await fs.readFile(path.join(root,"scripts/ad-slider/paid-ads-motion.css")));
+      for(const name of spacingOnly?[]:["werk-carpenter","moj-painter","master-electrician"]){
+        await add("images/paid-launch/"+name+".jpg",null,await fs.readFile(path.join(root,"attached_assets/generated_images/launch-"+name+".jpg")));
+      }
+      await add("js/paid-ads.js",null,await fs.readFile(path.join(root,"scripts/ad-slider/paid-ads.js")));
+      await add("js/network-ad-slider.js",text=>{
+        if(!text.includes('paid-ads.js?v='))throw Error("Paid ads bootstrap missing");
+        return text.replace(/paid-ads\.js\?v=\d+/g,"paid-ads.js?v=4");
+      });
+      const bump=text=>text.replace(/network-ad-slider\.js(?:\?v=[a-zA-Z0-9.-]+)?/g,"network-ad-slider.js?v=paid-compact-3");
+      for(const rel of ["index.html","index.php"])if(await exists(client,prefix+rel))await add(rel,bump);
+      if(domain==="werkbijons.eu"){
+        const walk=async(relative,depth)=>{if(depth>3)return;for(const entry of await client.list(prefix+relative)){
+          if(entry.isFile&&entry.name==="index.html"&&relative)await add(relative+"index.html",bump);
+          else if(entry.isDirectory&&/^[a-z0-9-]+$/.test(entry.name)&&!/^(assets|images|flags|data|css|js|php|admin)/.test(entry.name))await walk(relative+entry.name+"/",depth+1);
+        }};await walk("",0);
+      }
+    }
+  }finally{client.close();}
+  const file=path.join(dir,"manifest.json"),raw=Buffer.from(JSON.stringify(manifest,null,2));await fs.writeFile(file,raw,{mode:0o600});
+  console.log(JSON.stringify({manifest:file,sha256:digest(raw),targets:manifest.files.length,blocked:manifest.blocked}));
+}
+
+async function prepareCommunity() {
+  const dir=await fs.mkdtemp(path.join(os.tmpdir(),"network-ad-release-community-"));
+  const manifest={createdAt:new Date().toISOString(),files:[],protected:[],blocked:[]},client=await connect();
+  const source=await fs.readFile(path.join(__dirname,"network-ad-slider.js"),"utf8");
+  const start=source.indexOf('  if (!document.querySelector("script[data-community-forms]")');
+  const bootstrap=source.slice(start,source.indexOf('  if (!document.querySelector("script[data-paid-ads]")',start));
+  if(start<0 || !bootstrap.includes("community-forms.css?v=1"))throw Error("Community bootstrap missing");
+  try {
+    for(const [site,domain] of [...sites,["mastrolavoro","mastrolavoro.it"]]){
+      const prefix="/"+domain+"/public_html/";
+      if(!await exists(client,prefix+"index.html")){manifest.blocked.push(domain+": existing hosting directory unavailable");continue;}
+      const add=async(rel,transform,bytes)=>{
+        const remote=prefix+rel,backup=path.join(dir,"original",domain,rel);
+        const old=await exists(client,remote)?await download(client,remote,backup):null;
+        if(transform&&!old)throw Error("Required live baseline missing: "+remote);
+        const next=transform?Buffer.from(transform(old.toString())):bytes;
+        if(old&&digest(old)===digest(next))return;
+        const payload=path.join(dir,"payload",domain,rel);
+        await fs.mkdir(path.dirname(payload),{recursive:true,mode:0o700});await fs.writeFile(payload,next,{mode:0o600});
+        manifest.files.push({remote,backup:old?backup:null,payload,expected:old?digest(old):null,sha256:digest(next)});
+      };
+      for(const [remote,local] of [
+        ["js/community-forms.js","scripts/home-community/community-forms.js"],["css/community-forms.css","scripts/home-community/community-forms.css"],
+        ["php/community-store.php","scripts/home-community/community-store.php"],["php/community-suggestions.php","scripts/home-community/community-suggestions.php"],
+        ["admin/community-admin.php","scripts/home-community/community-admin.php"],
+        ["images/community-recommend.jpg","artifacts/szakmester/public/images/hero-carpenter.jpg"],
+        ["images/community-category.jpg","artifacts/szakmester/public/images/hero-jobseeker.jpg"]
+      ])await add(remote,null,await fs.readFile(path.join(root,local)));
+      await add("js/network-ad-slider.js",text=>{
+        if(text.includes("community-forms.js"))return text.replace(/community-forms\.js\?v=\d+/g,"community-forms.js?v=2");
+        const anchor="  var ownScript = document.currentScript;";
+        if(text.split(anchor).length!==2)throw Error("Nonunique shared-loader anchor");
+        return text.replace(anchor,anchor+"\n"+bootstrap);
+      });
+      const adminFiles=["admin/index.php"];
+      if(domain==="fachmeister.eu")for(const code of ["at","de"])adminFiles.push("admin/"+code+"/index.php");
+      if(domain==="mojmajstor.eu")for(const code of ["si","hr","ba","me","rs","mk"])adminFiles.push("admin/"+code+"/index.php");
+      for(const rel of adminFiles)if(await exists(client,prefix+rel))await add(rel,text=>{
+        if(text.includes("community-admin.php"))return text;
+        const marker="<?php if (!empty($catSuggestions)): ?>";
+        if(!text.includes(marker))return text;
+        if(text.split(marker).length!==2)throw Error("Nonunique moderation anchor");
+        const include=rel==="admin/index.php"?"__DIR__ . '/community-admin.php'":"dirname(__DIR__) . '/community-admin.php'";
+        return text.replace(marker,`<?php require ${include}; ?>\n\n${marker}`);
+      });
+      const bump=text=>text.replace(/network-ad-slider\.js(?:\?v=[a-zA-Z0-9.-]+)?/g,"network-ad-slider.js?v=community-2");
+      for(const rel of ["index.html","index.php"])if(await exists(client,prefix+rel))await add(rel,bump);
+      if(domain==="werkbijons.eu"){
+        const walk=async(relative,depth)=>{if(depth>3)return;for(const entry of await client.list(prefix+relative)){
+          if(entry.isFile&&entry.name==="index.html"&&relative)await add(relative+"index.html",bump);
+          else if(entry.isDirectory&&/^[a-z0-9-]+$/.test(entry.name)&&!/^(assets|images|flags|data|css|js|php|admin)/.test(entry.name))await walk(relative+entry.name+"/",depth+1);
+        }};await walk("",0);
+      }
+    }
+  }finally{client.close();}
+  const file=path.join(dir,"manifest.json"),raw=Buffer.from(JSON.stringify(manifest,null,2));await fs.writeFile(file,raw,{mode:0o600});
+  console.log(JSON.stringify({manifest:file,sha256:digest(raw),targets:manifest.files.length,blocked:manifest.blocked}));
 }
 (async()=>{
   if (process.argv[2]==="prepare") return prepare();
@@ -405,6 +578,10 @@ async function publish(file,approved) {
   if (process.argv[2]==="prepare-editor-css") return prepareEditorCss();
   if (["prepare-slot-layout", "prepare-package-modal"].includes(process.argv[2])) return prepareSlotLayout();
   if (process.argv[2]==="prepare-admin-shell") return prepareAdminShell();
+  if (process.argv[2]==="prepare-paid-ads") return preparePaidAds();
+  if (process.argv[2]==="prepare-community") return prepareCommunity();
+  if (process.argv[2]==="prepare-paid-motion") return preparePaidMotion();
+  if (process.argv[2]==="prepare-paid-spacing") return preparePaidMotion();
   if (process.argv[2]==="publish") return publish(process.argv[3],(process.argv[4]||"").replace(/^--approved-sha256=/,""));
   throw Error("Usage: node scripts/ad-slider/publish.cjs prepare | publish /tmp/.../manifest.json --approved-sha256=...");
 })().catch(e=>{ console.error(e.message); process.exitCode=1; });

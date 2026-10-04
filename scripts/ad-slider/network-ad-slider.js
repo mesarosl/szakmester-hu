@@ -1,6 +1,22 @@
 (function () {
   "use strict";
   var ownScript = document.currentScript;
+  if (!document.querySelector("script[data-community-forms]") && ownScript) {
+    var communityStyle = document.createElement("link");
+    communityStyle.rel = "stylesheet";
+    communityStyle.href = new URL("../css/community-forms.css?v=1", ownScript.src).href;
+    document.head.appendChild(communityStyle);
+    var communityScript = document.createElement("script");
+    communityScript.dataset.communityForms = "";
+    communityScript.src = new URL("community-forms.js?v=2", ownScript.src).href;
+    document.head.appendChild(communityScript);
+  }
+  if (!document.querySelector("script[data-paid-ads]") && ownScript) {
+    var paidScript = document.createElement("script");
+    paidScript.dataset.paidAds = "";
+    paidScript.src = new URL("paid-ads.js?v=4", ownScript.src).href;
+    document.head.appendChild(paidScript);
+  }
   if (!document.querySelector("script[data-package-panels]") && ownScript) {
     var packageScript = document.createElement("script");
     packageScript.dataset.packagePanels = "";

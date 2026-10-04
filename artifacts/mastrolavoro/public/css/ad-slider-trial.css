@@ -729,3 +729,20 @@ html[data-package-modal-open] { overflow: hidden !important; }
   .package-details-panel__bar { flex-direction: column; }
   .package-details-panel__close { width: 100%; }
 }
+/* home-paid-ads: three separate advertisers in position 3 */
+.paid-advertisements { width:100%; max-width:none; box-sizing:border-box; padding:1.25rem 0; }
+.paid-advertisements__title { margin:0 0 1rem; text-align:center; color:#f97316; font-size:clamp(1.5rem,3vw,2rem); font-weight:800; }
+.paid-advertisements__grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+.paid-advertisements__card { min-width:0; border:1px solid #d6d9df; background:#fffaf2; overflow:hidden; }
+.paid-advertisements__card--empty { min-height:200px; display:flex; align-items:center; justify-content:center; }
+.paid-advertisements__empty { color:#475569; text-align:center; padding:1rem; }
+.paid-advertisements__card .managed-banner-slot { width:100%; margin:0; padding:0; }
+.paid-advertisements__card .managed-banner { width:100%!important; max-width:none!important; min-height:200px; height:auto!important; display:flex; flex-direction:column; }
+.paid-advertisements__card .managed-banner__media { width:100%; min-height:140px; height:160px; }
+.paid-advertisements__card .managed-banner__media img,
+.paid-advertisements__card .managed-banner__media iframe { width:100%; height:100%; object-fit:cover; border:0; }
+.paid-advertisements__card .managed-banner__copy { position:relative!important; inset:auto!important; padding:1rem; box-sizing:border-box; }
+.paid-advertisements__card .managed-banner__title { font-size:clamp(1.2rem,2vw,1.6rem); }
+.paid-advertisements *, .paid-advertisements *::before, .paid-advertisements *::after { border-radius:0!important; }
+.country-ad-slot--footer.paid-advertisements { display:block; height:auto; min-height:0; }
+@media(max-width:700px) { .paid-advertisements__grid { grid-template-columns:1fr; } }

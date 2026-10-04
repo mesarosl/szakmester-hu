@@ -1,0 +1,202 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap");
+
+.paid-advertisements {
+  margin-block: .75rem !important;
+  padding-block: .5rem !important;
+  border-top: 0 !important;
+  --paid-ads-navy: #102349;
+  --paid-ads-orange: #f97316;
+  --paid-ads-white: #fffaf2;
+}
+.paid-advertisements::before {
+  content: none !important;
+  display: none !important;
+}
+section:has(+ .paid-advertisements) {
+  padding-bottom: 1.5rem !important;
+}
+.paid-advertisements + section {
+  padding-top: 1.5rem !important;
+}
+.paid-advertisements .paid-advertisements__title {
+  margin: 0 0 1rem;
+  padding: 0 0 0 .35rem;
+  color: var(--paid-ads-orange);
+  font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+  font-size: clamp(1.6rem, 4vw, 2rem);
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: -.075em;
+  line-height: 1;
+  text-align: left;
+  transform: rotate(-4deg);
+  transform-origin: left center;
+}
+.paid-advertisements .paid-advertisements__grid { align-items: stretch; }
+.paid-advertisements .paid-advertisements__card--launch {
+  position: relative;
+  aspect-ratio: 1;
+  min-width: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: var(--paid-ads-navy);
+}
+.paid-advertisements .paid-advertisements__launch {
+  box-sizing: border-box;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-height: 190px;
+  overflow: hidden;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: clamp(19px, 2.5vw, 30px);
+  color: var(--paid-ads-white);
+  background: var(--paid-ads-navy);
+  text-decoration: none;
+}
+.paid-advertisements .paid-advertisements__photo,
+.paid-advertisements .paid-advertisements__scrim {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.paid-advertisements .paid-advertisements__photo {
+  object-fit: cover;
+  object-position: center;
+  animation: paid-ads-photo-zoom 24s ease-in-out infinite alternate;
+}
+.paid-advertisements .paid-advertisements__launch--2 .paid-advertisements__photo { animation-delay: -8s; }
+.paid-advertisements .paid-advertisements__launch--3 .paid-advertisements__photo { animation-delay: -16s; }
+.paid-advertisements .paid-advertisements__scrim {
+  background: linear-gradient(180deg, rgba(9, 22, 49, .67) 0%, rgba(9, 22, 49, .24) 30%, rgba(9, 22, 49, .08) 45%, rgba(9, 22, 49, .94) 100%);
+}
+.paid-advertisements .paid-advertisements__wordmark {
+  position: absolute;
+  top: clamp(18px, 2.3vw, 26px);
+  left: clamp(18px, 2.3vw, 26px);
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: flex-start;
+  color: var(--paid-ads-white);
+  font-family: "Inter", sans-serif;
+  font-size: clamp(23px, 3vw, 34px);
+  font-weight: 900;
+  letter-spacing: -.025em;
+  line-height: .94;
+  white-space: nowrap;
+}
+.paid-advertisements__wordmark--2 { letter-spacing: -.025em; }
+.paid-advertisements .paid-advertisements__werk,
+.paid-advertisements .paid-advertisements__moj,
+.paid-advertisements .paid-advertisements__master { color: var(--paid-ads-orange); }
+.paid-advertisements .paid-advertisements__bijons,
+.paid-advertisements .paid-advertisements__majstor { color: #fff; }
+.paid-advertisements .paid-advertisements__bun { color: #fffaf2; }
+.paid-advertisements .paid-advertisements__wordmark--3 {
+  font-weight: 950;
+  letter-spacing: -.085em;
+}
+.paid-advertisements .paid-advertisements__bun { margin-left: .17em; }
+.paid-advertisements .paid-advertisements__domain {
+  position: absolute;
+  top: calc(100% + 1px);
+  left: 0;
+  margin: 0;
+  color: rgba(255, 255, 255, .5);
+  font-size: .31em;
+  font-weight: 500;
+  letter-spacing: .1em;
+  line-height: 1;
+}
+.paid-advertisements .paid-advertisements__wordmark--3 .paid-advertisements__domain {
+  position: static;
+  align-self: baseline;
+  margin: 0 0 0 .08em;
+  color: #d8dfef;
+  font-size: .35em;
+  font-weight: 800;
+  letter-spacing: .04em;
+}
+.paid-advertisements .paid-advertisements__frames {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 3.8em;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 250, 244, .44);
+}
+.paid-advertisements .paid-advertisements__frame {
+  position: absolute;
+  inset: 12px 0 auto;
+  display: block;
+  max-width: 31ch;
+  color: rgba(255, 250, 244, .96);
+  font-family: "Inter", sans-serif;
+  font-size: clamp(13px, 1.16vw, 16px);
+  font-weight: 650;
+  line-height: 1.45;
+  opacity: 0;
+  animation: paid-ads-copy-12 12s ease-in-out infinite both;
+}
+.paid-advertisements .paid-advertisements__launch--2 .paid-advertisements__frame {
+  animation-name: paid-ads-copy-16;
+  animation-duration: 16s;
+}
+.paid-advertisements .paid-advertisements__frame[data-frame-index="1"] { animation-delay: -4s; }
+.paid-advertisements .paid-advertisements__frame[data-frame-index="2"] { animation-delay: -8s; }
+.paid-advertisements .paid-advertisements__frame[data-frame-index="3"] { animation-delay: -12s; }
+.paid-advertisements .paid-advertisements__launch-mark {
+  position: absolute;
+  right: 18px;
+  bottom: 16px;
+  color: var(--paid-ads-orange);
+  font-size: 18px;
+  opacity: .9;
+  transition: transform .25s ease, opacity .25s ease;
+}
+.paid-advertisements .paid-advertisements__launch:hover .paid-advertisements__launch-mark,
+.paid-advertisements .paid-advertisements__launch:focus-visible .paid-advertisements__launch-mark {
+  opacity: 1;
+  transform: translate(2px, -2px);
+}
+.paid-advertisements .paid-advertisements__launch:focus-visible {
+  outline: 3px solid #ffb677;
+  outline-offset: -5px;
+}
+@keyframes paid-ads-photo-zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+@keyframes paid-ads-copy-12 {
+  0% { opacity: 0; transform: translateY(5px); }
+  3%, 29% { opacity: 1; transform: translateY(0); }
+  33.333%, 100% { opacity: 0; transform: translateY(-3px); }
+}
+@keyframes paid-ads-copy-16 {
+  0% { opacity: 0; transform: translateY(5px); }
+  2%, 23% { opacity: 1; transform: translateY(0); }
+  25%, 100% { opacity: 0; transform: translateY(-3px); }
+}
+@media (max-width: 767px) {
+  .paid-advertisements .paid-advertisements__grid { grid-template-columns: minmax(0, 1fr); }
+  .paid-advertisements .paid-advertisements__card--launch {
+    width: min(100%, 380px);
+    margin-inline: auto;
+  }
+  .paid-advertisements .paid-advertisements__wordmark { font-size: clamp(26px, 8vw, 38px); }
+  .paid-advertisements .paid-advertisements__frame { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .paid-advertisements .paid-advertisements__photo,
+  .paid-advertisements .paid-advertisements__frame { animation: none !important; }
+  .paid-advertisements .paid-advertisements__frame { position: relative; inset: auto; opacity: 1; transform: none; }
+  .paid-advertisements .paid-advertisements__frames { display: flex; flex-direction: column; gap: .55em; padding-top: 12px; }
+  .paid-advertisements .paid-advertisements__launch-mark { transition: none; }
+}

@@ -1816,15 +1816,22 @@ if ($tab === 'banners') {
         if (!in_array($slot, ['top', 'middle', 'bottom', 'floating', 'inline', 'house', 'studio'], true)) $errors[] = 'Válasszon érvényes pozíciót.';
         if ($slot === 'studio') {
             if ($studioPosition === false || $studioPosition < 1 || $studioPosition > 3) $errors[] = 'Válassza ki az 1., 2. vagy 3. számozott bannerhelyet.';
+            $studioOccupants = 0;
+            $studioCapacity = $page === '/' && (int)$studioPosition === 3 ? 3 : 1;
             foreach ($banners as $existingBanner) {
-                if ((string)($existingBanner['id'] ?? '') !== (string)($id ?? '')
-                    && ($existingBanner['slot'] ?? '') === 'studio'
+                $sameStudio = ($existingBanner['slot'] ?? '') === 'studio'
                     && ($existingBanner['page'] ?? '') === $page
-                    && (int)($existingBanner['studioPosition'] ?? 0) === (int)$studioPosition) {
-                    $errors[] = 'Ezen az oldalon ez a számozott bannerhely már foglalt. Szerkessze a meglévő bannert vagy válasszon másik helyet.';
-                    break;
+                    && (int)($existingBanner['studioPosition'] ?? 0) === (int)$studioPosition;
+                $legacyPaid = $studioCapacity === 3 && ($existingBanner['slot'] ?? '') === 'bottom'
+                    && in_array($existingBanner['page'] ?? '', ['/', '*', '/*'], true);
+                if ((string)($existingBanner['id'] ?? '') !== (string)($id ?? '')
+                    && ($sameStudio || $legacyPaid)) {
+                    $studioOccupants++;
                 }
             }
+            if ($studioOccupants >= $studioCapacity) $errors[] = $studioCapacity === 3
+                ? 'A Fizetett hirdetések szekció három céges helye már foglalt. Szerkessze az egyik meglévő hirdetést.'
+                : 'Ezen az oldalon ez a számozott bannerhely már foglalt. Szerkessze a meglévő bannert vagy válasszon másik helyet.';
             if (!in_array($studioDesign, ['editorial', 'cinematic', 'print', 'workshop', 'minimal'], true)) $errors[] = 'Válasszon egyet az öt megjelenés közül.';
             if (!in_array($studioAlign, ['left', 'center', 'right'], true)) $errors[] = 'Válasszon szövegigazítást.';
             if (!in_array($studioExtraAlign, ['left', 'center', 'right'], true)) $errors[] = 'Válassza ki a második szöveg helyét.';
@@ -3464,6 +3471,8 @@ $editPW = ($action === 'edit-munkas' && $id) ? (current(array_filter($allPending
 
 <?php endif; /* $totalPending === 0 */ ?>
 
+<?php require __DIR__ . '/community-admin.php'; ?>
+
 <?php if (!empty($catSuggestions)): ?>
 <div class="tbl-card mb-4">
   <h6 class="fw-black mb-1" style="color:var(--navy)">💡 Kategória javaslatok (<?= count($catSuggestions) ?>)</h6>
@@ -4167,7 +4176,7 @@ elseif ($tab === 'banners'):
         <small class="text-muted">Az „Oldal / kategória” mező határozza meg, melyik oldalon jelenik meg a kiválasztott számozott hely. A „Minden oldal” az összes oldalon ugyanazt a helyet jelenti. A régi hirdetés- és bannerhelyek változatlanok.</small>
       </div>
       <div class="col-md-4" data-studio-only><label class="form-label fw-bold">Bannerhely száma *</label><select name="studioPosition" class="form-select mb-2">
-        <?php foreach ([1=>'01 · Nyitóhely',2=>'02 · Tartalmi hely',3=>'03 · Záróhely'] as $number=>$label): ?>
+        <?php foreach ([1=>'01 · Nyitóhely',2=>'02 · Tartalmi hely',3=>'03 · Fizetett hirdetések · 3 cég'] as $number=>$label): ?>
         <option value="<?= $number ?>"<?= (int)($bannerValues['studioPosition'] ?? $editB['studioPosition'] ?? 1)===$number?' selected':'' ?>><?= h($label) ?></option>
         <?php endforeach; ?>
       </select></div>

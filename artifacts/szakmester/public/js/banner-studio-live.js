@@ -435,6 +435,20 @@
     const root = contentRoot();
     const home = isHome(route);
     for (let position = 1; position <= 3; position += 1) {
+      if (home && position === 3 && window.NetworkPaidAds) {
+        const rows = banners.filter(row => (row.slot === "bottom" || (row.slot === "studio" && Number(row.studioPosition) === 3)) && pageRank(row.page, route) > 0)
+          .sort((a, b) => pageRank(b.page, route) - pageRank(a.page, route)).slice(0, 3);
+        const key = JSON.stringify(rows);
+        let paid = document.querySelector(ownedSelector + '[data-slot-number="3"]');
+        if (!paid || paid.dataset.bannerRecordKey !== key) {
+          if (paid) paid.remove();
+          paid = window.NetworkPaidAds.build(rows, buildBanner);
+          paid.dataset.bannerStudioLive = "true";
+          paid.dataset.bannerRecordKey = key;
+        }
+        placeHomeSlot(root, paid, 3);
+        continue;
+      }
       const record = recordForPosition(route, position);
       const existing = document.querySelector(ownedSelector + '[data-slot-number="' + position + '"]');
       if (!record) {
@@ -468,6 +482,7 @@
     scheduled = true;
     window.setTimeout(scan, 140);
   }
+  window.addEventListener("paid-ads-ready", schedule);
 
   function onNavigation() {
     schedule();

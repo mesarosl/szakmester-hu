@@ -1,5 +1,5 @@
-import { useEffect, useState, type FormEvent } from "react";
-import { Check, Crown, Gift, Mail, ShieldCheck, Sparkles } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Check, Crown, Gift, ShieldCheck, Sparkles } from "lucide-react";
 
 export type PricingPlan = {
   name: string;
@@ -65,76 +65,8 @@ export function usePricing() {
   return { data, error };
 }
 
-function RecommendMaster({ paused }: { paused: boolean }) {
-  const [email, setEmail] = useState("");
-  const [consent, setConsent] = useState(false);
-  const [website, setWebsite] = useState("");
-  const [status, setStatus] = useState("");
-  const [success, setSuccess] = useState(false);
-  const [sending, setSending] = useState(false);
-
-  async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (paused) {
-      setStatus("Az ajánlásküldés átmenetileg szünetel.");
-      return;
-    }
-    setSending(true);
-    setStatus("");
-    try {
-      const res = await fetch(`${import.meta.env.BASE_URL}php/recommend-master.php`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: email.trim(), consent, website }),
-      });
-      const result: { message?: string; error?: string } = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(result.error || "Az ajánlás nem sikerült.");
-      setStatus(result.message || "Köszönjük az ajánlást!");
-      setSuccess(true);
-      setEmail("");
-      setConsent(false);
-    } catch {
-      setStatus("Az ajánlás nem sikerült. Kérjük, próbálja újra később.");
-      setSuccess(false);
-    } finally {
-      setSending(false);
-    }
-  }
-
-  return (
-    <section className="mt-8 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-9" aria-labelledby="recommend-heading">
-      <div className="flex items-start gap-4">
-        <div className="rounded-2xl bg-orange-100 p-3 text-orange-600"><Mail aria-hidden="true" className="h-7 w-7" /></div>
-        <div>
-          <h3 id="recommend-heading" className="text-xl font-black text-[#0f1f4a] sm:text-2xl">Ismer egy jó mestert? Szóljon neki!</h3>
-          <p className="mt-2 text-slate-600">Írja be a mester e-mail címét: értesítjük őt a Szakmester.hu-ról, mi pedig megtudjuk, hogy számíthatunk egy jó szakemberre.</p>
-        </div>
-      </div>
-      <form onSubmit={submit} className="mt-6 max-w-2xl">
-        <fieldset disabled={paused || sending}>
-        <label htmlFor="recommended-master-email" className="block text-sm font-bold text-[#0f1f4a]">A mester e-mail címe</label>
-        <div className="mt-2 flex flex-col gap-3 sm:flex-row">
-          <input id="recommended-master-email" type="email" autoComplete="off" required maxLength={254}
-            value={email} onChange={(event) => setEmail(event.target.value)} placeholder="mester@pelda.hu"
-            className="min-w-0 flex-1 rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200" />
-          <button type="submit" disabled={sending} className="rounded-xl bg-[#f97316] px-6 py-3 font-bold text-white hover:bg-[#ea580c] disabled:opacity-50">
-            {sending ? "Küldés…" : "Ajánlás elküldése"}
-          </button>
-        </div>
-        <div className="absolute left-[-9999px]" aria-hidden="true">
-          <label htmlFor="recommended-master-website">Weboldal</label>
-          <input id="recommended-master-website" tabIndex={-1} value={website} onChange={(event) => setWebsite(event.target.value)} />
-        </div>
-        <label className="mt-4 flex items-start gap-2 text-sm text-slate-600">
-          <input type="checkbox" required checked={consent} onChange={(event) => setConsent(event.target.checked)} className="mt-1 accent-orange-600" />
-          <span>Hozzájárulok, hogy a megadott e-mail címre egyszeri meghívást küldjenek, és a címet az ajánlás céljából a szerkesztőségnek továbbítsák.</span>
-        </label>
-        {status && <p role="status" className={`mt-3 text-sm font-semibold ${success ? "text-green-700" : "text-red-700"}`}>{status}</p>}
-        </fieldset>
-        {paused && <p role="status" className="mt-3 text-sm text-slate-600">Az ajánlóűrlap megtekinthető; az ajánlásküldés átmenetileg szünetel.</p>}
-      </form>
-    </section>
-  );
+function RecommendMaster() {
+  return <div data-community-suggestions="" />;
 }
 
 export function PricingOverview({ heading = "Szakmester csomagok", paused = true }: { heading?: string; paused?: boolean }) {
@@ -187,7 +119,7 @@ export function PricingOverview({ heading = "Szakmester csomagok", paused = true
           <Crown aria-hidden="true" className="hidden h-24 w-24 shrink-0 text-amber-300 md:block" strokeWidth={1.2} />
         </div>
       </section>
-      <RecommendMaster paused={paused} />
+      <RecommendMaster />
     </section>
   );
 }

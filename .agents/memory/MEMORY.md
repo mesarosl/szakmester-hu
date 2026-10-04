@@ -39,7 +39,8 @@
 - [Vizuális előnézet átadása](visual-preview-delivery.md) — sikertelen képkártya vagy vászonkézbesítés után ellenőrzött, közvetlen képlinket adj.
 - [Zászlók képi ellenőrzése](flag-visual-verification.md) — a teljes oldalkép lazy zászlókat üresen mutathat; a kis zászlók azonnal töltődjenek.
 - [Mesterek reklámvideója](master-promo-videos.md) — szoftveres előkészítés engedélyezve minden országra; a három jelenet közös egyeztetésre vár, generálás és publikálás még ne induljon.
-- [Főoldali reklámfelület](home-ad-surface.md) — a 2-es hely teljes szélességű, alacsonyabb és kompakt legyen; „Reklám felület” a „Hirdetés” stílusában.
+- [Főoldali reklámfelületek](home-ad-surface.md) — kézírásos „Reklám felület”; három külön új mesterkép, valódi márkalogók és váltakozó országos beharangozók.
 - [Főoldali működési tájékoztató](home-workflow-style.md) — a tartalom jóváhagyott; a laphoz igazodó szélesség és egységesen szögletes keretek a kért irány.
 - [Csomagrészletek jóváhagyása](package-details-approval.md) — szögletes kártyák és felugró ablak, nem lenyíló panel; új tartalom csak közös átbeszélés után.
 - [Munkaterületi memóriahiány](workspace-memory-pressure.md) — kimenet nélkül elakadó Node-parancsoknál a nyelvi indexelő memóriaigényét is ellenőrizd.
+- [Közösségi ajánlások](community-recommendations.md) — név, telefon vagy cégnév is elég; két egyforma, embereket ábrázoló kártya, külön hiányzó kategória/alkategória javaslat.
