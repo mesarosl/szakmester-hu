@@ -42,6 +42,15 @@ if (strlen($raw) > 16384) {
 $data = json_decode($raw, true);
 if (!is_array($data)) $data = [];
 $rawData = json_decode($raw);
+if ($type === 'register-master') {
+    require_once __DIR__ . '/master-video-preferences.php';
+    try { masterVideoApplyRegistration($data); }
+    catch (InvalidArgumentException $error) {
+        http_response_code(422);
+        echo json_encode(['error' => $error->getMessage()], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+}
 
 if ($type === 'register-worker') {
     $contentType = strtolower(trim(explode(';', (string)($_SERVER['CONTENT_TYPE'] ?? ''))[0]));

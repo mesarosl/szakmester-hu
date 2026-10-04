@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__ . '/master-video-preferences.php';
 
 header('Content-Type: application/json; charset=UTF-8');
 header('Cache-Control: no-store');

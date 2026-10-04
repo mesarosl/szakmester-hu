@@ -324,6 +324,7 @@ export function RoleAccountRegistration({ role }: { role: AccountRole }) {
                     </details>
                   </>
                 )}
+                {role === "master" && mode === "register" && <div data-master-video-registration />}
                 {mode === "login" && <>
                   <label className="block text-sm font-bold text-slate-700">E-mail-cím<input name="email" type="email" autoComplete="username" maxLength={200} required className="mt-1.5 min-h-11 w-full rounded-lg border border-slate-300 px-3 font-normal" data-testid="input-email" /></label>
                   <label className="block text-sm font-bold text-slate-700">Jelszó<input name="password" type="password" autoComplete="current-password" required className="mt-1.5 min-h-11 w-full rounded-lg border border-slate-300 px-3 font-normal" data-testid="input-password" /></label>

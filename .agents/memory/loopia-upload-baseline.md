@@ -7,6 +7,12 @@ Before replacing a live Loopia PHP file, compare its contents with the **reviewe
 
 A workspace restart invalidates assumptions about temporary release manifests, receipts and private audit evidence.
 
+An account endpoint in the workspace is not proof that it exists on the live host. For an additive feature, do not import a whole authentication system to supply a missing endpoint or inadvertently open a paused registration flow.
+
+**Why:** The development app and the deployed legacy site can have different registration implementations. A registration page returning HTTP 200 does not establish that its account-writing endpoint is installed.
+
+**How to apply:** Check the rendered live page, the actual called endpoint and the remote file inventory before claiming that preferences persist live. Bind to the approved live flow, or explicitly leave that integration prepared but inactive.
+
 **Why:** A restart removed temporary publication receipts and background evidence even though the remote release had already completed.
 
 **How to apply:** Verify temporary paths before resuming. If evidence is gone, capture a fresh read-only remote baseline and compare against the approved candidate; never interpret missing local evidence as an unsuccessful release.

@@ -122,6 +122,14 @@ if (!is_string($csrf) || !workerValidCsrf($csrf)) {
 }
 
 if ($action === 'register') {
+    $masterVideoPreference = null;
+    if ($role === 'master') {
+        require_once __DIR__ . '/master-video-preferences.php';
+        try { $masterVideoPreference = masterVideoNormalize($request['videoPreferences'] ?? null); }
+        catch (InvalidArgumentException $error) {
+            workerAccountJsonResponse(422, ['error' => $error->getMessage()]);
+        }
+    }
     $firstName = workerAccountNormalizeName($request['firstName'] ?? null);
     $lastName = workerAccountNormalizeName($request['lastName'] ?? null);
     $email = workerAccountNormalizeEmail($request['email'] ?? null);
@@ -171,7 +179,7 @@ if ($action === 'register') {
     $token = workerAccountNewOpaqueToken();
     $now = time();
     $result = workerAccountWithStore(static function (array &$state) use (
-        $ip, $email, $firstName, $lastName, $phone, $county, $city, $password, $passwordHash, $token, $now, $role
+        $ip, $email, $firstName, $lastName, $phone, $county, $city, $password, $passwordHash, $token, $now, $role, $masterVideoPreference
     ): array {
         if (!workerAccountConsumeLimit($state, 'register-ip', $ip, 3, 3600)
             || !workerAccountConsumeLimit($state, 'register-email', $email, 5, 3600)) {
@@ -203,6 +211,7 @@ if ($action === 'register') {
         $account = [
             'id' => bin2hex(random_bytes(16)),
             'role' => $role,
+            'videoPreferences' => $masterVideoPreference,
             'verified' => false,
             'sessionVersion' => 1,
             'firstName' => $firstName,

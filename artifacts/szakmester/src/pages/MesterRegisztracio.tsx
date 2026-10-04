@@ -440,6 +440,7 @@ export function MesterRegisztracio({ previewOnly = false }: { previewOnly?: bool
             </div>
           )}
 
+          <div data-master-video-registration />
           {step === 1 && <Step1Form data={s1} onChange={setS1} />}
           {step === 2 && (
             <Step2Form

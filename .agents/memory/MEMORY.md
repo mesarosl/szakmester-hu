@@ -38,4 +38,4 @@
 - [Tippek és trükkök cetlis iránya](tips-sticky-direction.md) — hat egyszerű, nem színes, négyzethálós cetli; a színes Post-it irányt az éles megtekintés után elvetette.
 - [Vizuális előnézet átadása](visual-preview-delivery.md) — sikertelen képkártya vagy vászonkézbesítés után ellenőrzött, közvetlen képlinket adj.
 - [Zászlók képi ellenőrzése](flag-visual-verification.md) — a teljes oldalkép lazy zászlókat üresen mutathat; a kis zászlók azonnal töltődjenek.
-- [Mesterek reklámvideója](master-promo-videos.md) — feljegyzett ötlet: kb. 25 mp, adatokból és képekből, zeneválasztás, letöltés vagy engedélyezett közösségi feltöltés; még ne fejleszd.
+- [Mesterek reklámvideója](master-promo-videos.md) — szoftveres előkészítés engedélyezve minden országra; a három jelenet közös egyeztetésre vár, generálás és publikálás még ne induljon.
