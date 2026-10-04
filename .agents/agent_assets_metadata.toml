@@ -1797,3 +1797,17 @@ mtime_ms = 1791138143057
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/f47eac0c-4592-4c48-8a08-9cc01f85e112/6377dcb7-9169-4376-91ea-60517de29a63"
 storage_version_token = "1791139105147729"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "FxEnjuTEqSj3wxe5GuI3N"
+uri = "file://screenshots/szakmester-csomagok-modern.jpg"
+type = "image"
+title = "Csomagrész — új megjelenési előnézet"
+description = "Szögletes, sötétkék–narancssárga megjelenés. Ez még nem az éles változat."
+logical_id = "570ec1e0-1c2c-4a26-9f6d-cfdf2c29dd7b"
+content_hash = "sha256:ab8ca48ad5cce265f59cd9605632ee23e71d4f3ca0ec52967b10cf2300036d5f"
+size = 109145
+mtime_ms = 1791145870868
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/570ec1e0-1c2c-4a26-9f6d-cfdf2c29dd7b/d02fa486-ca47-4e52-a0e8-ce5005058414"
+storage_version_token = "1791145953877780"
+content_type = "image/jpeg"
