@@ -40,3 +40,4 @@
 - [Zászlók képi ellenőrzése](flag-visual-verification.md) — a teljes oldalkép lazy zászlókat üresen mutathat; a kis zászlók azonnal töltődjenek.
 - [Mesterek reklámvideója](master-promo-videos.md) — szoftveres előkészítés engedélyezve minden országra; a három jelenet közös egyeztetésre vár, generálás és publikálás még ne induljon.
 - [Főoldali reklámfelület](home-ad-surface.md) — a 2-es hely teljes szélességű, alacsonyabb és kompakt legyen; „Reklám felület” a „Hirdetés” stílusában.
+- [Főoldali működési tájékoztató](home-workflow-style.md) — a tartalom jóváhagyott; a laphoz igazodó szélesség és egységesen szögletes keretek a kért irány.

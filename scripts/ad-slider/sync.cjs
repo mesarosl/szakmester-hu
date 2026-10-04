@@ -5,7 +5,7 @@ const root = path.resolve(__dirname, "../..");
 const layoutPath = path.join(root, "artifacts/szakmester/public/css/ad-slider-trial.css");
 const marker = "/* slot-two-layout:";
 const existingStyle = fs.readFileSync(layoutPath, "utf8").split(marker)[0].trimEnd();
-fs.writeFileSync(layoutPath, existingStyle + "\n\n" + fs.readFileSync(path.join(__dirname, "slot-two-layout.css"), "utf8"));
+fs.writeFileSync(layoutPath, existingStyle + "\n\n" + fs.readFileSync(path.join(__dirname, "slot-two-layout.css"), "utf8") + "\n" + fs.readFileSync(path.join(__dirname, "workflow-layout.css"), "utf8"));
 for (const site of ["szakmester","fachmeister","mojmajstor","werkbijons","masterbun","dobrymistrz","mastrolavoro"]) {
   const publicDir = path.join(root,"artifacts",site,"public");
   const sources = [
@@ -14,6 +14,8 @@ for (const site of ["szakmester","fachmeister","mojmajstor","werkbijons","master
     ["scripts/ad-slider/network-ad-slider.js","js/network-ad-slider.js"],
     ["scripts/ad-slider/ad-slider.php","php/ad-slider.php"],
     ["scripts/ad-slider/ad-slider-admin.php","admin/ad-slider-admin.php"],
+    ["scripts/ad-slider/ad-surface.php","php/ad-surface.php"],
+    ["scripts/ad-slider/ad-surface-admin.php","admin/ad-surface-admin.php"],
     ["scripts/ad-slider/ad-slider-editor.js","js/ad-slider-editor.js"],
     ["scripts/ad-slider/ad-slider-editor.css","css/ad-slider-editor.css"],
   ];

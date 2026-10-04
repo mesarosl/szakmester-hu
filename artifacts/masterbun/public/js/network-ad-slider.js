@@ -5,6 +5,68 @@
   var mounted = null, activeMarket = "", record = null, loading = false, scheduled = false;
   var pathKey = "";
   var retryAt = 0, attemptedMarket = "";
+  var surface = null, surfaceMounted = null, surfaceKey = "", surfaceRoute = "", hiddenSurfaceRegions = [];
+  function resetSurface() {
+    if (surfaceMounted) surfaceMounted.remove();
+    surfaceMounted = null;
+    hiddenSurfaceRegions.forEach(function(node) { node.hidden = false; });
+    hiddenSurfaceRegions = [];
+  }
+  function surfaceUrl(value) {
+    if (typeof value !== "string" || !value || value.indexOf("//") === 0 || /[\u0000-\u001f]/.test(value)) return null;
+    try {
+      var base = ownScript && ownScript.dataset.base || "/";
+      var path = value[0] === "/" && base !== "/" ? base.replace(/\/$/, "") + value : value;
+      var url = new URL(path, location.origin);
+      return /^(http|https):$/.test(url.protocol) ? url.href : null;
+    } catch (_) { return null; }
+  }
+  function placeSurface() {
+    if (activeMarket === "hu" && document.querySelector('script[src*="banner-studio-live.js"]')) return;
+    var route = location.hash.indexOf("#/") === 0 ? location.hash.slice(1).split("?")[0] : location.pathname;
+    var base = ownScript && ownScript.dataset.base || "/";
+    if (base !== "/" && route.indexOf(base) === 0) route = "/" + route.slice(base.length);
+    var home = /^\/(?:de|at|si|hr|ba|me|rs|mk)?\/?$/.test(route);
+    var routeKey = activeMarket + ":" + route;
+    if (surfaceRoute !== routeKey) { resetSurface(); surfaceRoute = routeKey; }
+    if (!surface || !home || location.pathname.indexOf("/admin") !== -1) { resetSurface(); return; }
+    if (surfaceMounted && surfaceMounted.isConnected) return;
+    resetSurface();
+    var root = document.querySelector("main") || document.querySelector("#root");
+    if (!root) return;
+    var map = Array.from(root.querySelectorAll("section")).find(function(section) { return section.querySelectorAll("svg path").length > 10 && !section.closest("header,footer"); });
+    if (!map) return; // Prelaunch pages must never acquire a new public section.
+    var shell = document.createElement("aside");
+    shell.className = "managed-banner-slot";
+    shell.dataset.slotNumber = "2";
+    shell.dataset.networkSurface = "true";
+    var labels = {hu:"Reklám felület",de:"Werbefläche",at:"Werbefläche",si:"Oglaševalski prostor",hr:"Reklamni prostor",ba:"Reklamni prostor",me:"Reklamni prostor",rs:"Reklamni prostor","rs-cyr":"Рекламни простор",mk:"Рекламен простор",nl:"Advertentieruimte",ro:"Spațiu publicitar",pl:"Powierzchnia reklamowa",it:"Spazio pubblicitario"};
+    shell.setAttribute("aria-label", labels[activeMarket]);
+    var banner = document.createElement("div");
+    banner.className = "managed-banner managed-banner--editorial";
+    var image = surfaceUrl(surface.imageUrl);
+    if (image) {
+      var media = document.createElement("div"); media.className = "managed-banner__media";
+      var img = document.createElement("img"); img.src = image; img.alt = surface.altText || surface.title || ""; img.loading = "eager";
+      Object.assign(img.style, {width:"100%",height:"100%",objectFit:"cover"});
+      media.appendChild(img); banner.appendChild(media);
+    }
+    var copy = document.createElement("div"); copy.className = "managed-banner__copy";
+    [["h2","managed-banner__title",surface.title],["div","managed-banner__body",surface.body]].forEach(function(row) {
+      if (!row[2]) return;
+      var node = document.createElement(row[0]); node.className = row[1]; node.textContent = row[2]; copy.appendChild(node);
+    });
+    var href = surfaceUrl(surface.linkUrl);
+    if (href) {
+      var link = document.createElement("a"); link.className = "managed-banner__cta";
+      link.href = href; link.target = "_blank"; link.rel = "noopener noreferrer"; link.textContent = surface.studioCta || labels[activeMarket]; copy.appendChild(link);
+    }
+    banner.appendChild(copy); shell.appendChild(banner);
+    hiddenSurfaceRegions = Array.from(root.querySelectorAll(".banner-region--middle")).filter(function(node) { return !node.hidden; });
+    hiddenSurfaceRegions.forEach(function(node) { node.hidden = true; });
+    map.insertAdjacentElement("afterend", shell);
+    surfaceMounted = shell;
+  }
   var slogans = {
     hu:"Dolgozzunk együtt!",de:"Arbeiten wir zusammen!",at:"Arbeiten wir zusammen!",
     si:"Delajmo skupaj!",hr:"Radimo zajedno!",ba:"Radimo zajedno!",me:"Radimo zajedno!",
@@ -14,6 +76,16 @@
   function updateSlogan() {
     var code = market(), slogan = slogans[code];
     if (!slogan || location.pathname.indexOf("/admin") !== -1) return;
+    var workflowRoute = location.hash.indexOf("#/") === 0 ? location.hash.slice(1).split("?")[0] : location.pathname;
+    var workflowBase = ownScript && ownScript.dataset.base || "/";
+    if (workflowBase !== "/" && workflowRoute.indexOf(workflowBase) === 0) workflowRoute = "/" + workflowRoute.slice(workflowBase.length);
+    if (/^\/(?:de|at|si|hr|ba|me|rs|mk)?\/?$/.test(workflowRoute)) {
+      document.querySelectorAll("h2").forEach(function(heading) {
+        if (!/Hogyan működik a Munkabörze|3 lépés.*megrendel|3 Schritte|3 koraka|3 кораци|3 чекори|Zo is de Klussenmarkt|Hoe werkt.*Klussenmarkt/i.test(heading.textContent)) return;
+        var section = heading.closest("section");
+        if (section && !section.hasAttribute("data-home-workflow")) section.setAttribute("data-home-workflow", "");
+      });
+    }
     document.querySelectorAll('header [style*="Dancing Script"],header .country-slogan,header .header-slogan,header .mobile-slogan,[data-site-slogan]').forEach(function(node) {
       if (node.textContent !== slogan) node.textContent = slogan;
     });
@@ -61,6 +133,7 @@
   }
   function place() {
     scheduled = false;
+    placeSurface();
     if (!record || !window.SzakmesterAdTrial) return;
     /* The existing HU placement controller retains its protected legacy records and other slots. */
     if (activeMarket === "hu" && document.querySelector('script[src*="banner-studio-live.js"]')) return;
@@ -86,7 +159,11 @@
     if (loading) return;
     if (attemptedMarket !== next) { attemptedMarket = next; retryAt = 0; }
     if (Date.now() < retryAt) return;
-    if (next !== activeMarket && mounted) { mounted.remove(); mounted = null; record = null; }
+    if (next !== activeMarket) {
+      if (mounted) mounted.remove();
+      mounted = null; record = null; resetSurface(); surface = null; surfaceKey = "";
+      window.NetworkSurfaceRecord = null;
+    }
     loading = true;
     try {
       var response = await fetch(api + (api.indexOf("?") === -1 ? "?" : "&") + "market=" + encodeURIComponent(next), {cache:"no-store"});
@@ -97,6 +174,16 @@
       var key = JSON.stringify(data.record);
       var changed = !record || record._key !== key;
       activeMarket = next;
+      var surfaceResponse = await fetch(api.replace("ad-slider.php", "ad-surface.php") + (api.indexOf("?") === -1 ? "?" : "&") + "market=" + encodeURIComponent(next), {cache:"no-store"});
+      if (!surfaceResponse.ok) throw Error("Advertising surface HTTP " + surfaceResponse.status);
+      var surfaceData = await surfaceResponse.json();
+      if (market() !== next) return;
+      var nextSurfaceKey = JSON.stringify(surfaceData.record);
+      if (surfaceKey !== nextSurfaceKey) {
+        surfaceKey = nextSurfaceKey; resetSurface(); surface = surfaceData.record;
+        window.NetworkSurfaceRecord = surface;
+        window.dispatchEvent(new Event("network-ad-update"));
+      }
       if (changed) {
         if (mounted) mounted.remove();
         mounted = null;

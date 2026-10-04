@@ -1,0 +1,45 @@
+/* home-workflow-layout: consistent full-width, square-edged job-market guide */
+.editorial-workflow,
+[data-home-workflow] {
+  width: 100% !important;
+  max-width: none !important;
+  margin-inline: 0 !important;
+  padding-inline: 0 !important;
+  box-sizing: border-box;
+}
+.editorial-workflow *,
+.editorial-workflow *::before,
+.editorial-workflow *::after,
+[data-home-workflow] *,
+[data-home-workflow] *::before,
+[data-home-workflow] *::after {
+  border-radius: 0 !important;
+}
+.editorial-workflow .container,
+.editorial-workflow .workflow-inner,
+[data-home-workflow] > .container {
+  width: 100% !important;
+  max-width: none !important;
+  margin-inline: 0 !important;
+  padding-inline: clamp(1rem, 2.5vw, 2rem) !important;
+  box-sizing: border-box;
+}
+.editorial-workflow .information-guide,
+.editorial-workflow .ih-live-guide--job,
+.editorial-workflow .home-job-guide,
+[data-home-workflow] .information-guide,
+[data-home-workflow] .ih-live-guide--job,
+[data-home-workflow] > .container > .flex {
+  width: 100% !important;
+  max-width: none !important;
+  margin-inline: 0 !important;
+  box-sizing: border-box;
+}
+.editorial-workflow .information-guide__frame,
+.editorial-workflow .ih-live-guide__card,
+.editorial-workflow .home-job-guide,
+[data-home-workflow] .information-guide__frame,
+[data-home-workflow] .ih-live-guide__card {
+  width: 100%;
+  min-width: 0;
+}

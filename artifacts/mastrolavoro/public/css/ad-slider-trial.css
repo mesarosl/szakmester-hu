@@ -531,6 +531,60 @@
 .managed-banner-slot[data-slot-number="2"] .managed-banner__media {
   min-height: 120px;
 }
+/* The photograph itself spans the entire surface, not a separate half-column. */
+.managed-banner-slot[data-slot-number="2"] > .managed-banner--editorial,
+.banner-region--middle .banner-card:has(.banner-card__image) {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 180px;
+  overflow: hidden;
+}
+.managed-banner-slot[data-slot-number="2"] .managed-banner--editorial .managed-banner__media,
+.banner-region--middle .banner-card__image-link,
+.banner-region--middle .banner-card > .banner-card__image {
+  grid-area: 1 / 1;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+}
+.managed-banner-slot[data-slot-number="2"] .managed-banner--editorial .managed-banner__media img,
+.banner-region--middle .banner-card__image-link img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+.managed-banner-slot[data-slot-number="2"] .managed-banner--editorial .managed-banner__copy,
+.banner-region--middle .banner-card:has(.banner-card__image) .banner-card__content {
+  position: relative;
+  z-index: 1;
+  grid-area: 1 / 1;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  box-shadow: none;
+  color: #fff7e9;
+  background: linear-gradient(90deg, rgb(10 24 55 / 93%), rgb(10 24 55 / 68%) 65%, rgb(10 24 55 / 24%));
+}
+.managed-banner-slot[data-slot-number="2"] .managed-banner--editorial .managed-banner__eyebrow,
+.banner-region--middle .banner-card:has(.banner-card__image) .banner-card__eyebrow {
+  color: #ffb274;
+}
+.managed-banner-slot[data-slot-number="2"] .managed-banner--editorial .managed-banner__title,
+.managed-banner-slot[data-slot-number="2"] .managed-banner--editorial .managed-banner__body,
+.banner-region--middle .banner-card:has(.banner-card__image) .banner-card__title,
+.banner-region--middle .banner-card:has(.banner-card__image) .banner-card__body {
+  color: inherit;
+}
 .banner-region--middle .banner-region__list {
   width: 100%;
   max-width: none;
@@ -544,4 +598,74 @@
 }
 .banner-region--middle .banner-card__content {
   padding: 1rem;
+}
+.managed-banner-slot[data-network-surface] .managed-banner {
+  background: #f5f1e9;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.managed-banner-slot[data-network-surface] .managed-banner__title {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.25rem, 2.2vw, 2rem);
+}
+.managed-banner-slot[data-network-surface] .managed-banner__body {
+  white-space: pre-line;
+}
+.managed-banner-slot[data-network-surface] .managed-banner__cta {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 0.65rem 1rem;
+  background: #f97316;
+  color: #102047;
+  font-weight: 800;
+  text-decoration: none;
+}
+.managed-banner-slot[data-network-surface] .managed-banner__copy:empty {
+  display: none;
+}
+/* home-workflow-layout: consistent full-width, square-edged job-market guide */
+.editorial-workflow,
+[data-home-workflow] {
+  width: 100% !important;
+  max-width: none !important;
+  margin-inline: 0 !important;
+  padding-inline: 0 !important;
+  box-sizing: border-box;
+}
+.editorial-workflow *,
+.editorial-workflow *::before,
+.editorial-workflow *::after,
+[data-home-workflow] *,
+[data-home-workflow] *::before,
+[data-home-workflow] *::after {
+  border-radius: 0 !important;
+}
+.editorial-workflow .container,
+.editorial-workflow .workflow-inner,
+[data-home-workflow] > .container {
+  width: 100% !important;
+  max-width: none !important;
+  margin-inline: 0 !important;
+  padding-inline: clamp(1rem, 2.5vw, 2rem) !important;
+  box-sizing: border-box;
+}
+.editorial-workflow .information-guide,
+.editorial-workflow .ih-live-guide--job,
+.editorial-workflow .home-job-guide,
+[data-home-workflow] .information-guide,
+[data-home-workflow] .ih-live-guide--job,
+[data-home-workflow] > .container > .flex {
+  width: 100% !important;
+  max-width: none !important;
+  margin-inline: 0 !important;
+  box-sizing: border-box;
+}
+.editorial-workflow .information-guide__frame,
+.editorial-workflow .ih-live-guide__card,
+.editorial-workflow .home-job-guide,
+[data-home-workflow] .information-guide__frame,
+[data-home-workflow] .ih-live-guide__card {
+  width: 100%;
+  min-width: 0;
 }

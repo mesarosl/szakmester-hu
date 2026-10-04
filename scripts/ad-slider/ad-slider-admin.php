@@ -14,6 +14,7 @@ if (!in_array($networkMarket, $networkAllowed, true)) { http_response_code(403);
 if (session_status() !== PHP_SESSION_ACTIVE) session_start();
 if (empty($_SESSION['network_ad_csrf'])) $_SESSION['network_ad_csrf'] = bin2hex(random_bytes(32));
 $networkError = '';
+require __DIR__.'/ad-surface-admin.php';
 $networkMessage = '';
 $networkData = null;
 try {

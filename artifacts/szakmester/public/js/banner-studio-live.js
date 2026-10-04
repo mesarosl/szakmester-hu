@@ -95,6 +95,7 @@
   }
 
   function recordForPosition(route, position) {
+    if (position === 2 && route === "/" && window.NetworkSurfaceRecord) return window.NetworkSurfaceRecord;
     if (position === 1 && window.NetworkAdRecord) return window.NetworkAdRecord.active ? window.NetworkAdRecord : null;
     if (!Array.isArray(banners)) return null;
     const studio = matchingRecord(banners, "studio", position, route);
