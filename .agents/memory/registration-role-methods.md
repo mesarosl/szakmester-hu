@@ -15,11 +15,11 @@ A részletes tulajdonosi mezőlistát és a nyitott csomagváltási kérdéseket
 
 **How to apply:** A későbbi megvalósításnál ezt a leírást használd: már a Profi és Maximalista tulajdonos által megadott eltéréseit is tartalmazza. A belső számlázási adatok nem válnak automatikusan nyilvánossá.
 
-A Profi hazai megjelenés mellett három további országot és 6 kategóriát ad; a Maximalista minden országos megjelenést, 12 kategóriát és 50 webshopterméket. Az országos bemutatkozásokat az ügyfél az adott ország nyelvén írja, teljes országos hirdetési adatlapot ad meg, használhatja saját magyar címét vagy helyi kirendeltségi adatokat. Mindkettőhöz minden megadott közösségi felület és WhatsApp/Viber-elérhetőség, valamint azonos feltételekkel reklámvideó tartozik.
+A Profi hazai megjelenés mellett három további országot és 6 kategóriát ad; a Maximalista minden országos megjelenést, 12 kategóriát és vállalkozásonként összesen 50 webshopterméket, közös országos termékkerettel. Az országos bemutatkozásokat az ügyfél az adott ország nyelvén írja, teljes országos hirdetési adatlapot ad meg, használhatja saját magyar címét vagy helyi kirendeltségi adatokat. Mindkettőhöz minden megadott közösségi felület és WhatsApp/Viber-elérhetőség, valamint azonos feltételekkel reklámvideó tartozik.
 
-**Why:** A tulajdonos külön részletezte a második és harmadik csomag tartalmát.
+**Why:** A tulajdonos külön részletezte a második és harmadik csomag tartalmát, és kifejezetten a „Vállalkozásonként összesen 50 termék” keretet választotta.
 
-**How to apply:** A még nyitott országonkénti/összesített kategória- és termékkeretet, valamint a csomagváltás elszámolását ne döntsd el helyette. Az országos csomagjogosultság nem oldja fel az országos indulási korlátozásokat.
+**How to apply:** Az országos megjelenéseknek ne adj külön 50 termékes keretet. A még nyitott országonkénti/összesített kategóriakeretet, ugyanazon termék nyelvi változatainak számítását és a csomagváltás elszámolását ne döntsd el helyette. Az országos csomagjogosultság nem oldja fel az országos indulási korlátozásokat.
 
 ## A regisztrációs fejlesztés sorrendje
 

@@ -133,7 +133,7 @@ A közös regisztrációs és hirdetési adatlapfolyamatra épül, az alábbi jo
 - Minden választott országra külön ki kell tölteni a teljes hirdetési adatlapot.
 - Minden ország számára az ott használt nyelven kell megírni a bemutatkozásokat.
 - A Profi elérhetőségi és címmegadási lehetőségei itt is érvényesek.
-- **50 webshoptermék** feltöltését használhatja.
+- **Vállalkozásonként összesen 50 webshoptermék** feltöltését használhatja. Az országos megjelenések közös termékkeretet használnak, nem országonként külön 50-et.
 - Ehhez a csomaghoz is jár a videó azonos lehetőségekkel, közzétételi és kommentelési kérdésekkel, valamint a videó végén QR-kóddal.
 
 A „minden ország” csomagjogosultság, nem a még el nem indult országos oldalak automatikus élesítésének engedélye. A tényleges megjelenés az országos platform indulási és jóváhagyási szabályait is követi.
@@ -146,7 +146,7 @@ A webshop termékfeltöltési jogosultsága a Maximalista csomaghoz rögzített.
 - A felhasználó által megadott, helyi nyelvű bemutatkozások szükségesek; nem tölthető ki helyettük automatikusan a magyar szöveg.
 - A regisztrációs és hivatalos számlázási cím továbbra is belső adat. Más országos hirdetés címe nem változtatja meg automatikusan a vállalkozás hivatalos címét.
 - A 6, illetve 12 kategóriás keret országonkénti vagy vállalkozás egészére vonatkozó értelmezése még egyeztetendő. Ne szorozzuk automatikusan a keretet az országok számával.
-- Az **50 webshoptermék** keretének értelmezése még egyeztetendő: vállalkozásonként összesen vagy országonként? Ugyanazon termék országos/nyelvi változatainak számítása szintén pontosítandó.
+- Az **50 webshoptermék vállalkozásonként összesített, közös országos keret**. Ugyanazon termék országos/nyelvi változatainak számítása még pontosítandó; a közös keret nem jogosít országonként külön 50 termékre.
 - A csomagváltás elszámolási kérdése továbbra is nyitott; az előző kérdésre nem érkezett választás.
 
 ## Kapcsolódó egyeztetés

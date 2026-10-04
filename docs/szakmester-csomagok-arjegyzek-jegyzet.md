@@ -1,6 +1,6 @@
 # Szakmester.hu – csomagok és árjegyzék: egyeztetési jegyzet
 
-**Állapot: a három fizetős csomag 12 hónapos időtartama megerősítve; a konkrét árak még nincsenek jóváhagyva.** A tulajdonos részletezte a Minimalista, Profi és Maximalista adatlapjogosultságait, a 3/6/12 kategóriás kereteket, az országos megjelenést és a Maximalista 50 webshoptermékét; a részletes leírás a `szakmester-mesterek-regisztracio-egyeztetes.md` jegyzetben található. Az országonkénti/összesített keretszámítás és a csomagváltás elszámolása még egyeztetendő. Ez a dokumentum nem jelent éles árváltoztatást, új csomag bevezetését vagy automatikus aktiválást. Konkrét díjak még nem hangzottak el.
+**Állapot: a három fizetős csomag 12 hónapos időtartama megerősítve; a konkrét árak még nincsenek jóváhagyva.** A tulajdonos részletezte a Minimalista, Profi és Maximalista adatlapjogosultságait, a 3/6/12 kategóriás kereteket, az országos megjelenést és a Maximalista vállalkozásonként összesen 50 webshoptermékét; a részletes leírás a `szakmester-mesterek-regisztracio-egyeztetes.md` jegyzetben található. A kategóriák országonkénti/összesített keretszámítása és a csomagváltás elszámolása még egyeztetendő. Ez a dokumentum nem jelent éles árváltoztatást, új csomag bevezetését vagy automatikus aktiválást. Konkrét díjak még nem hangzottak el.
 
 ## Csomagválasztás a regisztrációnál
 
@@ -14,7 +14,7 @@ A regisztráló négy lehetőség közül választana: három állandó főcsoma
 4. Aktiváláskor az admin rögzíti a **kezdődátumot**, az **időtartamot** és a belőlük számított **lejárati dátumot**. A tulajdonos legutóbbi pontosítása szerint a három állandó **fizetős csomag mindegyike 12 hónapos**. A korábban említett 6, 8 és 14 hónap nem irányadó e három csomag időtartamaként. Az ideiglenes Szerencse csomag próbaideje külön, még egyeztetendő ajánlat.
 5. A mester csak az **aktív, még le nem járt csomagjához tartozó funkciókat** használhatja. A Maximalista-szinthez kötött lehetőségek más csomagban nem nyílnak meg pusztán attól, hogy valaki jelentkezett vagy befizetést jelzett. A jogosultságot a védett, admin által aktivált fiókadatból kell ellenőrizni, lejáratkor meg kell szűnnie.
 
-Ez a tulajdonos által pontosított **tervezett működés**, nem a jelenlegi regisztrációs űrlap és árjegyzék kész, éles funkcióinak leírása. A webshop termékfeltöltéséhez szükséges csomagszint **Maximalista**, a megadott keret **50 termék**; a keret országonkénti vagy összesített értelmezése még egyeztetendő. A fizetés nem helyettesíti a beküldött termékek külön adminjóváhagyását.
+Ez a tulajdonos által pontosított **tervezett működés**, nem a jelenlegi regisztrációs űrlap és árjegyzék kész, éles funkcióinak leírása. A webshop termékfeltöltéséhez szükséges csomagszint **Maximalista**, a megadott keret **vállalkozásonként összesen 50 termék**, közösen az országos megjelenések között. A fizetés nem helyettesíti a beküldött termékek külön adminjóváhagyását.
 
 ### Ideiglenes Szerencse csomag
 
@@ -46,7 +46,7 @@ Ez a tulajdonos által pontosított **tervezett működés**, nem a jelenlegi re
 - Minden korábban felsorolt funkció, több telephellyel; elhangzott határ: **legfeljebb 12 telephely egy országban**.
 - Minden közösségimédia-platform; hosszabb cégleírás.
 - **Saját hirdetések a mester profilján:** a Maximalista csomagban **legfeljebb 5 hirdetés lehet egyszerre aktív**. A mester megadja a hirdetést, az admin dönt a megjelenéséről: **jóváhagyja vagy elutasítja**. A keresés kezdő- és záródátumát meg kell adni; **legfeljebb kétszer**, alkalmanként **legfeljebb 21 nappal** hosszabbítható meg. Ha később is szükség van rá, újra fel kell adni a hirdetést. A „Mesterek hirdetései” fülhöz és a profilhoz való pontos kapcsolódás még tisztázandó.
-- **Saját webshop az oldalon belül, legfeljebb 55 termékkel**: **előbb egyeztetendő**, nem végleges csomagelem.
+- **Saját webshop az oldalon belül, vállalkozásonként összesen legfeljebb 50 termékkel**, közös országos kerettel. A tulajdonos ezt pontosította a korábban felvetett 55 termék helyett; nem jelent éles aktiválást.
 
 ## Két új fül az oldalon – egyeztetési jegyzet
 
@@ -74,7 +74,7 @@ Ez a tulajdonos által pontosított **tervezett működés**, nem a jelenlegi re
 - A vevő megadja a **rendelni kívánt darabszámot**; a rendelésről szóló **e-mail közvetlenül az eladóhoz érkezik**.
 - **Később döntjük el**, hogy az e-mail elküldése már végleges rendelést jelent-e, vagy az eladó visszaigazolására váró igényt. Egyik megoldás sem jóváhagyott még.
 - **Csak regisztrált, bejelentkezett felhasználó rendelhet.** A termékeket néző látogatók jogosultságáról még nem született döntés.
-- Online fizetésről, szállításról, rendelés-visszaigazolásról és a webshophoz hozzáférő csomagokról most nem született döntés. A korábbi Maximalista-csomaghoz felvetett **55 termékes limit továbbra is csak egyeztetendő javaslat**.
+- Online fizetésről, szállításról és rendelés-visszaigazolásról még nem született döntés. A webshop termékfeltöltési jogosultsága **Maximalista**, **vállalkozásonként összesen 50 termékkel**, nem országonként külön kerettel; ez a későbbi tulajdonosi pontosítás a korábbi 55 termékes javaslatot váltja fel.
 - A feltöltött termék **nem jelenik meg automatikusan** a webshopban: az admin ellenőrzi, majd jóváhagyja vagy elutasítja. Elutasítás oka lehet például a **hiányzó adat**, a **nem megfelelő tartalom** vagy a **nem megfelelő ár**; utóbbi pontos szempontjait még meg kell határozni. Jóváhagyás után a termék megjelenik a webshop részben.
 - A későbbi adminfelületen a **Webshop** külön menüpont legyen. Az admin a termékhirdetés **teljes beküldött tartalmát** nézhesse meg, beleértve azt is, hogy az eladó **pontosan milyen termékcsoportot és alkategóriát írt be vagy választott**. Kisebb hibát javíthasson, majd jóváhagyhassa vagy elutasíthassa. Az eredeti beküldés a javított változattól elkülönítve maradjon ellenőrizhető.
 - Termék csak akkor jelenhet meg a nyilvános webshopban, ha a **létező, odaillő termékcsoportok és alkategóriák egyikéhez tartozik**. A termékcsoportok/alkategóriák tényleges listáját külön egyeztetni és jóváhagyni kell; ez a jegyzet nem hoz létre új kategóriát.
@@ -93,7 +93,7 @@ Első változatként érdemes lehet a termékeket minden látogatónak megmutatn
 - A Profi „egy másik ország” korlátja pontosan hogyan működik; kötelező-e ott tényleges telephely és helyi telefonszám?
 - A Maximalista 12 telephelyes korlátja országonként értendő-e, és hány országban szerepelhet?
 - Honnan és milyen ellenőrzéssel származik a választható Google-pontszám, valamint ki tölti fel a weboldal képernyőképét?
-- A saját hirdetések és az 55 termékes webshop pontos tartalma, működése, moderálása és díjazása külön megbeszélendő.
+- A saját hirdetések és a vállalkozásonként összesen 50 termékes webshop további működési, moderálási és díjazási részletei külön megbeszélendők.
 - A „Mesterek hirdetései” fül egyes hirdetéstípusainál ki és milyen módon válaszolhat? Kell-e külön szabály a munkatárskeresésre, a szállás-/rendezvényszervezésre és a használt eszközök eladására/ajándékozására?
 - A jóváhagyott mesterhirdetés a profilon, a külön fülön vagy mindkét helyen jelenik meg? Az időkorlát és a hosszabbítás az eladási/ajándékozási hirdetésekre is vonatkozik, vagy csak a keresésekre?
 - Milyen hosszú lehet eredetileg egy keresés, és az újbóli feladás ismét adminjóváhagyást igényel-e?
@@ -101,7 +101,7 @@ Első változatként érdemes lehet a termékeket minden látogatónak megmutatn
 - Pontosan mely, közösen jóváhagyott **termékcsoportok és alkategóriák** használhatók a webshopban? A nem illő besorolás javítható-e az adminban, vagy vissza kell küldeni az eladónak?
 - A mesterek hirdetésének elutasításáról is ugyanolyan indoklást és e-mail-értesítést kapjon-e a beküldő, mint a webshoptermék esetén? Mely mezőket javíthatja az admin önállóan, és mikor kell a beküldő jóváhagyása?
 - A regisztrált munkakereső valódi neve mikor és milyen hozzájárulással jut el a mesterhez, ha a nyilvános profiljában nem szerepel?
-- A termékek megtekintéséhez is szükséges regisztráció, vagy csak rendeléshez? Melyik csomagban hány termék jelenhet meg?
+- A termékek megtekintéséhez is szükséges regisztráció, vagy csak rendeléshez? A termékfeltöltéshez rögzített csomag a Maximalista, vállalkozásonként összesen 50 termékes kerettel.
 - Az e-mailben elküldött kérés már kötelező rendelésnek számít, vagy az eladó visszaigazolásával válik azzá? **A tulajdonos későbbre halasztotta ezt a döntést.** Mi történik elfogyott készletnél vagy egyidejű rendelések esetén?
 - Ki kezeli a termékek jóváhagyását, az árak és készletek helyességét, valamint a szállítás, számlázás, elállás és panaszok szabályait?
 
