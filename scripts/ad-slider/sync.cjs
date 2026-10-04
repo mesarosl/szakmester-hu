@@ -2,6 +2,10 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const root = path.resolve(__dirname, "../..");
+const layoutPath = path.join(root, "artifacts/szakmester/public/css/ad-slider-trial.css");
+const marker = "/* slot-two-layout:";
+const existingStyle = fs.readFileSync(layoutPath, "utf8").split(marker)[0].trimEnd();
+fs.writeFileSync(layoutPath, existingStyle + "\n\n" + fs.readFileSync(path.join(__dirname, "slot-two-layout.css"), "utf8"));
 for (const site of ["szakmester","fachmeister","mojmajstor","werkbijons","masterbun","dobrymistrz","mastrolavoro"]) {
   const publicDir = path.join(root,"artifacts",site,"public");
   const sources = [

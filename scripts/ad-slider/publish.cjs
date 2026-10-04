@@ -200,6 +200,51 @@ async function prepareSlogans() {
   await fs.writeFile(file,raw,{mode:0o600});
   console.log(JSON.stringify({manifest:file,sha256:digest(raw),targets:manifest.files.length}));
 }
+async function prepareSlotLayout() {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), "network-ad-release-"));
+  await fs.chmod(dir, 0o700);
+  const manifest = {files: [], protected: [], blocked: []};
+  const client = await connect();
+  const layout = await fs.readFile(path.join(__dirname, "slot-two-layout.css"), "utf8");
+  try {
+    for (const [, domain] of [...sites, ["mastrolavoro", "mastrolavoro.it", "it"]]) {
+      const remoteRoot = "/" + domain + "/public_html/";
+      if (!await exists(client, remoteRoot + "index.html")) {
+        manifest.blocked.push(domain + ": existing hosting directory unavailable");
+        continue;
+      }
+      const add = async (rel, transform) => {
+        if (!await exists(client, remoteRoot + rel)) return;
+        const remote = remoteRoot + rel, backup = path.join(dir, "original", domain, rel);
+        const original = await download(client, remote, backup);
+        const bytes = Buffer.from(transform(original.toString()));
+        if (digest(bytes) === digest(original)) return;
+        const payload = path.join(dir, "payload", domain, rel);
+        await fs.mkdir(path.dirname(payload), {recursive: true, mode: 0o700});
+        await fs.writeFile(payload, bytes, {mode: 0o600});
+        manifest.files.push({remote, backup, payload, expected: digest(original), sha256: digest(bytes)});
+      };
+      await add("css/ad-slider-trial.css", text => text.split("/* slot-two-layout:")[0].trimEnd() + "\n\n" + layout);
+      const bump = text => text.replace(/ad-slider-trial\.css(?:\?v=[a-zA-Z0-9.-]+)?/g, "ad-slider-trial.css?v=slot-two-1");
+      await add("index.html", bump);
+      await add("index.php", bump);
+      if (domain === "werkbijons.eu") {
+        const walk = async (relative, depth) => {
+          if (depth > 3) return;
+          for (const entry of await client.list(remoteRoot + relative)) {
+            if (entry.isFile && entry.name === "index.html" && relative) await add(relative + "index.html", bump);
+            else if (entry.isDirectory && /^[a-z0-9-]+$/.test(entry.name) && !/^(assets|images|flags|data|css|js|php|admin)/.test(entry.name)) await walk(relative + entry.name + "/", depth + 1);
+          }
+        };
+        await walk("", 0);
+      }
+    }
+  } finally { client.close(); }
+  const file = path.join(dir, "manifest.json"), raw = Buffer.from(JSON.stringify(manifest, null, 2));
+  await fs.writeFile(file, raw, {mode: 0o600});
+  console.log(JSON.stringify({manifest: file, sha256: digest(raw), targets: manifest.files.length, blocked: manifest.blocked}));
+}
+
 async function prepareEditorCss() {
   const dir=await fs.mkdtemp(path.join(os.tmpdir(),"network-ad-release-"));
   await fs.chmod(dir,0o700);
@@ -323,6 +368,7 @@ async function publish(file,approved) {
   if (process.argv[2]==="prepare-slogans") return prepareSlogans();
   if (process.argv[2]==="prepare-sessions") return prepareSessions();
   if (process.argv[2]==="prepare-editor-css") return prepareEditorCss();
+  if (process.argv[2]==="prepare-slot-layout") return prepareSlotLayout();
   if (process.argv[2]==="prepare-admin-shell") return prepareAdminShell();
   if (process.argv[2]==="publish") return publish(process.argv[3],(process.argv[4]||"").replace(/^--approved-sha256=/,""));
   throw Error("Usage: node scripts/ad-slider/publish.cjs prepare | publish /tmp/.../manifest.json --approved-sha256=...");
