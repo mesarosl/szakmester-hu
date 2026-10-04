@@ -1,4 +1,4 @@
-/* home-package-panels: square cards with on-page, preparatory detail panels */
+/* home-package-panels: square cards with on-page modal detail windows */
 [data-package-section] *,
 [data-package-section] *::before,
 [data-package-section] *::after { border-radius: 0 !important; }
@@ -28,17 +28,24 @@
 .package-details-panel__heading:focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
 .package-details-panel[hidden] { display: none !important; }
 .package-details-panel {
-  width: 100%;
-  grid-column: 1 / -1;
-  margin-block: 1.5rem;
+   position: fixed;
+   inset: 0;
+   width: min(760px, calc(100% - 2rem));
+   max-width: none;
+   max-height: calc(100dvh - 2rem);
+   margin: auto;
   padding: clamp(1rem, 3vw, 2rem);
   border: 2px solid #f97316;
+   border-radius: 0;
   background: #fffaf2;
   color: #102047;
   box-sizing: border-box;
-  scroll-margin-top: 8rem;
+   overflow-y: auto;
   overflow-wrap: anywhere;
+   box-shadow: 0 24px 80px #0005;
 }
+.package-details-panel::backdrop { background: rgba(5, 15, 35, .72); }
+html[data-package-modal-open] { overflow: hidden !important; }
 .package-details-panel__bar { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
 .package-details-panel__heading { margin: 0; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 900; }
 .package-details-panel__close { flex-shrink: 0; }

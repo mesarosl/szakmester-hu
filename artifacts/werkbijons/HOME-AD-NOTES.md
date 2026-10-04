@@ -10,4 +10,6 @@ A magyar oldallal egyező javítás: a főoldali Klussenmarkt-tájékoztató lap
 
 ## Csomagkártyák és kinyíló részletek
 
+Tulajdonosi pontosítás: a közös részletező lenyíló panel helyett szögletes felugró ablak, sötét háttérrel, bezárással és zárolt háttérgörgetéssel. A helyi tartalom és az indulás előtti korlátok megmaradnak. A javítás az éles Loopiára is átvezetve.
+
 A közös szögletes csomagkártyák és oldalon belüli részletező panel átvezetve, holland vezérlőszövegekkel. A még nem közzétett holland csomagokhoz nem adtunk magyar neveket, árakat vagy jogosultságokat, és nem aktiváltunk új főoldali kínálatot. Az éles JS, CSS és gyorsítótár-hivatkozás HTTPS-en ellenőrizve.

@@ -19,7 +19,8 @@ for (const site of ["szakmester","fachmeister","mojmajstor","werkbijons","master
     ["scripts/ad-slider/ad-surface-admin.php","admin/ad-surface-admin.php"],
     ["scripts/ad-slider/ad-slider-editor.js","js/ad-slider-editor.js"],
     ["scripts/ad-slider/ad-slider-editor.css","css/ad-slider-editor.css"],
-  ];
+  ].filter(([source,target]) => !process.argv.includes("--packages-only") ||
+    ["js/package-panels.js", "js/network-ad-slider.js", "css/ad-slider-trial.css"].includes(target));
   for (const [source,target] of sources) {
     const from = path.join(root,source), to = path.join(publicDir,target);
     if (from === to) continue;

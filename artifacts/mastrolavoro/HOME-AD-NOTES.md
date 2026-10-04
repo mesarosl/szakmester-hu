@@ -10,4 +10,6 @@ A laphoz igazodó szélességet és egységesen szögletes kereteket biztosító
 
 ## Csomagkártyák és kinyíló részletek
 
+Tulajdonosi pontosítás: a közös részletező helyben felugró ablakra váltott, olasz vezérlőkkel. Az éles feltöltés továbbra is a tárhely elérhetetlensége miatt blokkolt; új csomagkínálatot nem aktiváltunk.
+
 A közös szögletes csomagkártyák és részletező panel helyben előkészítve, olasz vezérlőszövegekkel. Új csomagkínálatot nem aktiváltunk. Az éles feltöltést a meglévő tárhely elérhetetlensége továbbra is blokkolja.

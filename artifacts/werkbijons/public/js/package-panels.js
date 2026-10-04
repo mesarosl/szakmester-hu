@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   var sequence = 0, scheduled = false;
-  var groups = new WeakMap();
+  var groups = new WeakMap(), liveGroups = new Set(), activeModal = null;
   var labels = {
     hu: ["Csomag részletei", "Részletek bezárása", "A részletes csomagleírás előkészítés alatt áll. Az alábbiak a jelenleg feltüntetett információk."],
     de: ["Paketdetails", "Details schließen", "Die ausführliche Paketbeschreibung wird vorbereitet. Unten stehen die derzeit veröffentlichten Informationen."],
@@ -32,7 +32,13 @@
   function close(group, restoreFocus) {
     var old = group.active;
     group.active = null;
+    if (group.panel.open && typeof group.panel.close === "function") group.panel.close();
+    else group.panel.removeAttribute("open");
     group.panel.hidden = true;
+    if (activeModal === group) {
+      activeModal = null;
+      document.documentElement.removeAttribute("data-package-modal-open");
+    }
     group.items.forEach(function(item) {
       item.button.setAttribute("aria-expanded", "false");
       item.button.textContent = text()[0];
@@ -56,6 +62,7 @@
   }
   function open(group, item) {
     if (group.active === item) { close(group, false); return; }
+    if (activeModal && activeModal !== group) close(activeModal, false);
     close(group, false);
     group.active = item;
     var title = item.card.querySelector("h3, h4");
@@ -64,25 +71,27 @@
     group.closeButton.textContent = text()[1];
     group.body.replaceChildren();
     copyInformation(item.card, group.body);
-    // Open beneath the selected row/offer, never in a new tab or an external page.
-    var anchor = item.card;
-    while (anchor.parentElement && anchor.parentElement !== group.root) anchor = anchor.parentElement;
-    anchor.insertAdjacentElement("afterend", group.panel);
+    // A true on-page popup: native top layer, dark backdrop and no layout shift.
     group.panel.hidden = false;
+    activeModal = group;
+    document.documentElement.setAttribute("data-package-modal-open", "");
+    if (typeof group.panel.showModal === "function") group.panel.showModal();
+    else group.panel.setAttribute("open", "");
     item.button.setAttribute("aria-expanded", "true");
     item.button.textContent = text()[1];
     group.heading.focus({preventScroll:true});
-    if (group.panel.scrollIntoView) group.panel.scrollIntoView({block:"nearest", behavior:"auto"});
   }
   function groupFor(root) {
     var existing = groups.get(root);
     if (existing) return existing;
     var id = "package-details-" + (++sequence);
-    var panel = node("section", "package-details-panel");
+    var panel = node("dialog", "package-details-panel");
     panel.dataset.packagePanel = "";
     panel.id = id;
     panel.hidden = true;
     panel.setAttribute("aria-labelledby", id + "-heading");
+    panel.setAttribute("aria-modal", "true");
+    panel.setAttribute("aria-describedby", id + "-note");
     var heading = node("h3", "package-details-panel__heading");
     heading.id = id + "-heading";
     heading.tabIndex = -1;
@@ -91,16 +100,29 @@
     var bar = node("div", "package-details-panel__bar");
     bar.append(heading, closeButton);
     var note = node("p", "package-details-panel__note", text()[2]);
+    note.id = id + "-note";
     var body = node("div", "package-details-panel__body");
     panel.append(bar, note, body);
     var group = {root:root, panel:panel, heading:heading, closeButton:closeButton, note:note, body:body, active:null, items:[]};
     groups.set(root, group);
+    liveGroups.add(group);
+    document.body.appendChild(panel);
     root.dataset.packageSection = "";
     var container = root.closest(".container") || root.querySelector(":scope > .container");
     if (container) container.dataset.packageContainer = "";
     closeButton.addEventListener("click", function() { close(group, true); });
+    panel.addEventListener("cancel", function(event) { event.preventDefault(); close(group, true); });
+    panel.addEventListener("close", function() { if (group.active && !panel.open) close(group, true); });
+    panel.addEventListener("click", function(event) {
+      if (event.target !== panel || !panel.getBoundingClientRect) return;
+      var rect = panel.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right ||
+          event.clientY < rect.top || event.clientY > rect.bottom) close(group, true);
+    });
     panel.addEventListener("keydown", function(event) {
       if (event.key === "Escape") { event.preventDefault(); close(group, true); }
+      // The close button is the only interactive control in the read-only popup.
+      if (event.key === "Tab") { event.preventDefault(); closeButton.focus(); }
     });
     return group;
   }
@@ -137,6 +159,13 @@
   }
   function scan() {
     scheduled = false;
+    liveGroups.forEach(function(group) {
+      if (!group.root.isConnected) {
+        close(group, false);
+        group.panel.remove();
+        liveGroups.delete(group);
+      }
+    });
     if (/\/admin(?:\/|$)/.test(location.pathname)) return;
     var roots = new Set();
     document.querySelectorAll("section[aria-label='Szakmester csomagok'], [data-package-section]").forEach(function(root) { roots.add(root); });

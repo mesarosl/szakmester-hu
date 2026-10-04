@@ -10,4 +10,6 @@ A magyar oldallal egyező javítás: a főoldali működési tájékoztató laph
 
 ## Csomagkártyák és kinyíló részletek
 
+Tulajdonosi pontosítás: a részletek lenyíló panel helyett szögletes felugró ablakban jelennek meg, sötét háttérrel és zárolt háttérgörgetéssel. Gombbal, Escape-pel és háttérkattintással bezárhatók. A tartalom és a nyelvi változatok változatlanok; a javítás az éles Loopiára is átvezetve.
+
 A magyar oldallal közös szögletes csomagkártyák és oldalon belül kinyíló részletek átvezetve. A vezérlők helyi nyelvűek, a szerb latin/cirill és macedón írásmód külön kezelve. Csak meglévő információk jelennek meg, új feltétel nem készült. Az éles JS, CSS és gyorsítótár-hivatkozás HTTPS-en ellenőrizve.

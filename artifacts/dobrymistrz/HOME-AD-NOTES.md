@@ -10,4 +10,6 @@ A laphoz igazodó szélességet és egységesen szögletes kereteket biztosító
 
 ## Csomagkártyák és kinyíló részletek
 
+Tulajdonosi pontosítás: a közös részletező felugró ablakra váltott. Az éles közös kód frissítve; a bemutatóoldalon továbbra sem aktivál új csomagkínálatot.
+
 A közös szögletes csomagkártyák és részletező panel előkészítve, lengyel vezérlőszövegekkel. A bemutatóoldalon nem hoztunk létre új csomagkínálatot. Az éles JS, CSS és gyorsítótár-hivatkozás HTTPS-en ellenőrizve.

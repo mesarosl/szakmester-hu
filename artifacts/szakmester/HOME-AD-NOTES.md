@@ -13,4 +13,6 @@ A „Hogyan működik a Munkabörze?” főoldali szakasz szélessége a laphoz 
 
 ## Csomagkártyák és kinyíló részletek
 
+Tulajdonosi pontosítás: a részletek nem lenyíló panelben, hanem szögletes felugró ablakban jelennek meg az oldal fölött, elsötétített háttérrel. Gombbal, Escape-pel és a háttérre kattintva bezárhatók; a háttér görgetése nyitva zárolt. A tartalom változatlan. A felugró változat az éles Loopiára is átvezetve.
+
 A csomagkártyák szögletesek, a lap szélességéhez igazodnak. Mindhárom alapcsomag és a negyedik ajánlat kattintásra az oldalon belüli, bezárható részletező panelt kapott. A panel csak a meglévő információkat mutatja; új feltételeket nem publikáltunk, a részletes anyag tulajdonosi egyeztetésre vár. DOM-próbák, előnézeti kép és éles HTTPS-assetellenőrzés elkészült; adminadat nem módosult.

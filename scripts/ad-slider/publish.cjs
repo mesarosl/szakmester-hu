@@ -201,6 +201,7 @@ async function prepareSlogans() {
   console.log(JSON.stringify({manifest:file,sha256:digest(raw),targets:manifest.files.length}));
 }
 async function prepareSlotLayout() {
+  const packagesOnly = process.argv[2] === "prepare-package-modal";
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), "network-ad-release-"));
   await fs.chmod(dir, 0o700);
   const manifest = {files: [], protected: [], blocked: []};
@@ -224,11 +225,13 @@ async function prepareSlotLayout() {
         await fs.writeFile(payload, bytes, {mode: 0o600});
         manifest.files.push({remote, backup, payload, expected: digest(original), sha256: digest(bytes)});
       };
-      await add("css/ad-slider-trial.css", text => text.split("/* slot-two-layout:")[0].trimEnd() + "\n\n" + layout);
+      await add("css/ad-slider-trial.css", text => packagesOnly
+        ? text.split("/* home-package-panels:")[0].trimEnd() + "\n\n" + layout.split("/* home-package-panels:")[1].replace(/^/, "/* home-package-panels:")
+        : text.split("/* slot-two-layout:")[0].trimEnd() + "\n\n" + layout);
       const bump = text => text
-        .replace(/ad-slider-trial\.css(?:\?v=[a-zA-Z0-9.-]+)?/g, "ad-slider-trial.css?v=package-panels-1")
-        .replace(/network-ad-slider\.js(?:\?v=[a-zA-Z0-9.-]+)?/g, "network-ad-slider.js?v=package-panels-1")
-        .replace(/banner-studio-live\.js(?:\?v=[a-zA-Z0-9.-]+)?/g, "banner-studio-live.js?v=surface-1");
+        .replace(/ad-slider-trial\.css(?:\?v=[a-zA-Z0-9.-]+)?/g, "ad-slider-trial.css?v=package-modal-2")
+        .replace(/network-ad-slider\.js(?:\?v=[a-zA-Z0-9.-]+)?/g, "network-ad-slider.js?v=package-modal-2")
+        .replace(/banner-studio-live\.js(?:\?v=[a-zA-Z0-9.-]+)?/g, match => packagesOnly ? match : "banner-studio-live.js?v=surface-1");
       const asset = async (rel, source, transform = null) => {
         const remote = remoteRoot + rel, backup = path.join(dir, "original", domain, rel);
         const original = await exists(client, remote) ? await download(client, remote, backup) : null;
@@ -238,10 +241,10 @@ async function prepareSlotLayout() {
         await fs.mkdir(path.dirname(payload), {recursive:true, mode:0o700}); await fs.writeFile(payload, bytes, {mode:0o600});
         manifest.files.push({remote, backup:original ? backup : null, payload, expected:original ? digest(original) : null, sha256:digest(bytes)});
       };
-      await asset("php/ad-surface.php", "scripts/ad-slider/ad-surface.php");
+      if (!packagesOnly) await asset("php/ad-surface.php", "scripts/ad-slider/ad-surface.php");
       await asset("js/package-panels.js", "scripts/home-packages/package-panels.js");
       await asset("js/network-ad-slider.js", "scripts/ad-slider/network-ad-slider.js");
-      if (domain === "szakmester.hu") {
+      if (!packagesOnly && domain === "szakmester.hu") {
         await asset("js/banner-studio-live.js", null, text => {
           const anchor = "function recordForPosition(route, position) {";
           if (text.includes("window.NetworkSurfaceRecord")) return text;
@@ -249,7 +252,7 @@ async function prepareSlotLayout() {
           return text.replace(anchor, anchor + '\n    if (position === 2 && route === "/" && window.NetworkSurfaceRecord) return window.NetworkSurfaceRecord;');
         });
       }
-      if (await exists(client, remoteRoot + "admin/ad-slider-admin.php")) {
+      if (!packagesOnly && await exists(client, remoteRoot + "admin/ad-slider-admin.php")) {
         await asset("admin/ad-surface-admin.php", "scripts/ad-slider/ad-surface-admin.php");
         await asset("admin/ad-slider-admin.php", null, text => {
           if (text.includes("require __DIR__.'/ad-surface-admin.php';")) return text;
@@ -400,7 +403,7 @@ async function publish(file,approved) {
   if (process.argv[2]==="prepare-slogans") return prepareSlogans();
   if (process.argv[2]==="prepare-sessions") return prepareSessions();
   if (process.argv[2]==="prepare-editor-css") return prepareEditorCss();
-  if (process.argv[2]==="prepare-slot-layout") return prepareSlotLayout();
+  if (["prepare-slot-layout", "prepare-package-modal"].includes(process.argv[2])) return prepareSlotLayout();
   if (process.argv[2]==="prepare-admin-shell") return prepareAdminShell();
   if (process.argv[2]==="publish") return publish(process.argv[3],(process.argv[4]||"").replace(/^--approved-sha256=/,""));
   throw Error("Usage: node scripts/ad-slider/publish.cjs prepare | publish /tmp/.../manifest.json --approved-sha256=...");
