@@ -2,6 +2,19 @@
   "use strict";
   var sequence = 0, scheduled = false;
   var groups = new WeakMap(), liveGroups = new Set(), activeModal = null;
+  var ownScript = document.currentScript;
+  if (ownScript && ownScript.src) {
+    var style = document.createElement("link");
+    style.rel = "stylesheet";
+    style.href = new URL("../css/package-modern.css?v=modern-5", ownScript.src).href;
+    document.head.appendChild(style);
+    if (!window.NetworkPackageModern && !document.querySelector("script[data-package-modern-script]")) {
+      var modern = document.createElement("script");
+      modern.dataset.packageModernScript = "";
+      modern.src = new URL("package-modern.js?v=modern-5", ownScript.src).href;
+      document.head.appendChild(modern);
+    }
+  }
   var labels = {
     hu: ["Csomag részletei", "Részletek bezárása", "A részletes csomagleírás előkészítés alatt áll. Az alábbiak a jelenleg feltüntetett információk."],
     de: ["Paketdetails", "Details schließen", "Die ausführliche Paketbeschreibung wird vorbereitet. Unten stehen die derzeit veröffentlichten Informationen."],
@@ -17,11 +30,12 @@
     pl: ["Szczegóły pakietu", "Zamknij szczegóły", "Szczegółowy opis pakietu jest w przygotowaniu. Poniżej znajdują się obecnie podane informacje."],
     it: ["Dettagli del pacchetto", "Chiudi dettagli", "La descrizione dettagliata del pacchetto è in preparazione. Di seguito sono riportate le informazioni attualmente indicate."]
   };
-  function text() {
+  var generalLabels = {hu:"Részletek",de:"Details",nl:"Details",sl:"Podrobnosti",hr:"Detalji",bs:"Detalji",sr:"Detalji","sr-cyr":"Детаљи",mk:"Детали","mk-latn":"Detali",ro:"Detalii",pl:"Szczegóły",it:"Dettagli"};
+  function text(root) {
     var lang = document.documentElement.lang.toLowerCase();
-    if (/^sr.*(?:cyrl|cyr)/.test(lang) || lang === "sr") return labels["sr-cyr"];
-    if (/^mk.*latn/.test(lang)) return labels["mk-latn"];
-    return labels[lang.split("-")[0]] || labels.hu;
+    var key = /^sr.*(?:cyrl|cyr)/.test(lang) || lang === "sr" ? "sr-cyr" : /^mk.*latn/.test(lang) ? "mk-latn" : lang.split("-")[0];
+    var copy = labels[key] || labels.hu;
+    return root && root.hasAttribute("data-package-info") ? [generalLabels[key] || "Details",copy[1],root.dataset.packageNote || copy[2]] : copy;
   }
   function node(tag, className, value) {
     var element = document.createElement(tag);
@@ -41,14 +55,15 @@
     }
     group.items.forEach(function(item) {
       item.button.setAttribute("aria-expanded", "false");
-      item.button.textContent = text()[0];
+      item.button.querySelector("[data-package-label]").textContent = text(group.root)[0];
     });
     if (restoreFocus && old && old.button.isConnected) old.button.focus();
   }
   function copyInformation(card, body) {
-    Array.from(card.querySelectorAll("p, ul")).filter(function(source) {
+    Array.from(card.querySelectorAll("p, ul, [data-package-information]")).filter(function(source) {
       return !source.closest("[data-package-panel], [data-package-toggle], form") &&
-        !(source.tagName === "P" && source.closest("ul"));
+        !(source.tagName === "P" && source.closest("ul")) &&
+        !source.parentElement.closest("[data-package-information]");
     }).forEach(function(source) {
       var clone = source.cloneNode(true);
       clone.removeAttribute("id");
@@ -65,12 +80,17 @@
     if (activeModal && activeModal !== group) close(activeModal, false);
     close(group, false);
     group.active = item;
-    var title = item.card.querySelector("h3, h4");
-    group.heading.textContent = title ? title.textContent.trim() : text()[0];
-    group.note.textContent = text()[2];
-    group.closeButton.textContent = text()[1];
+    var title = item.card.querySelector("[data-package-name], h3, h4");
+    group.heading.textContent = title ? title.textContent.trim() : text(group.root)[0];
+    group.note.textContent = text(group.root)[2];
+    group.closeButton.textContent = text(group.root)[1];
+    group.closeButton.setAttribute("aria-label", text(group.root)[1]);
+    var number = item.card.querySelector(".modern-number");
+    group.marker.textContent = number ? number.textContent : String(group.items.indexOf(item) + 1).padStart(2, "0");
     group.body.replaceChildren();
     copyInformation(item.card, group.body);
+    group.description.replaceChildren();
+    if (group.body.firstElementChild && group.body.firstElementChild.tagName === "P") group.description.appendChild(group.body.firstElementChild);
     // A true on-page popup: native top layer, dark backdrop and no layout shift.
     group.panel.hidden = false;
     activeModal = group;
@@ -78,14 +98,14 @@
     if (typeof group.panel.showModal === "function") group.panel.showModal();
     else group.panel.setAttribute("open", "");
     item.button.setAttribute("aria-expanded", "true");
-    item.button.textContent = text()[1];
+    item.button.querySelector("[data-package-label]").textContent = text(group.root)[1];
     group.heading.focus({preventScroll:true});
   }
   function groupFor(root) {
     var existing = groups.get(root);
     if (existing) return existing;
     var id = "package-details-" + (++sequence);
-    var panel = node("dialog", "package-details-panel");
+    var panel = node("dialog", "package-details-panel modern-modal");
     panel.dataset.packagePanel = "";
     panel.id = id;
     panel.hidden = true;
@@ -95,15 +115,18 @@
     var heading = node("h3", "package-details-panel__heading");
     heading.id = id + "-heading";
     heading.tabIndex = -1;
-    var closeButton = node("button", "package-details-panel__close", text()[1]);
+    var closeButton = node("button", "package-details-panel__close modern-panel-close", text(root)[1]);
     closeButton.type = "button";
-    var bar = node("div", "package-details-panel__bar");
-    bar.append(heading, closeButton);
-    var note = node("p", "package-details-panel__note", text()[2]);
+    var bar = node("div", "package-details-panel__bar modern-modal-top");
+    bar.append(node("span", "", text(root)[0].toUpperCase()), closeButton);
+    var marker = node("span", "modern-modal-mark");
+    marker.setAttribute("aria-hidden", "true");
+    var note = node("p", "package-details-panel__note", text(root)[2]);
     note.id = id + "-note";
     var body = node("div", "package-details-panel__body");
-    panel.append(bar, note, body);
-    var group = {root:root, panel:panel, heading:heading, closeButton:closeButton, note:note, body:body, active:null, items:[]};
+    var description = node("div", "modern-modal-description");
+    panel.append(bar, marker, heading, description, note, body);
+    var group = {root:root, panel:panel, heading:heading, description:description, closeButton:closeButton, marker:marker, note:note, body:body, active:null, items:[]};
     groups.set(root, group);
     liveGroups.add(group);
     document.body.appendChild(panel);
@@ -127,9 +150,9 @@
     return group;
   }
   function enhance(root) {
-    var cards = Array.from(root.querySelectorAll("article, .grid > div, section[aria-labelledby='lucky-heading']"))
+    var cards = Array.from(root.querySelectorAll(root.querySelector("[data-package-grid]") ? "[data-package-grid] > *, section[aria-labelledby='lucky-heading']" : "article, .grid > div, section[aria-labelledby='lucky-heading']"))
       .filter(function(card) {
-        return card.querySelector("h3, h4") && !card.closest("[data-package-panel]") &&
+        return card.querySelector("[data-package-name], h3, h4") && !card.closest("[data-package-panel]") &&
           !card.querySelector("form") && !card.parentElement.closest("[data-package-card]");
       });
     if (!cards.length) return;
@@ -139,13 +162,16 @@
     cards.forEach(function(card) {
       if (card.hasAttribute("data-package-card")) return;
       card.dataset.packageCard = "";
-      var button = node("button", "package-details-toggle", text()[0]);
+      var button = node("button", "package-details-toggle");
+      var buttonLabel = node("span", "", text(root)[0]);
+      buttonLabel.dataset.packageLabel = "";
+      button.appendChild(buttonLabel);
       button.type = "button";
       button.dataset.packageToggle = "";
       button.setAttribute("aria-expanded", "false");
       button.setAttribute("aria-controls", group.panel.id);
-      var title = card.querySelector("h3, h4");
-      button.setAttribute("aria-label", text()[0] + ": " + title.textContent.trim());
+      var title = card.querySelector("[data-package-name], h3, h4");
+      button.setAttribute("aria-label", text(root)[0] + ": " + title.textContent.trim());
       card.appendChild(button);
       var item = {card:card, button:button};
       group.items.push(item);
@@ -156,6 +182,7 @@
         open(group, item);
       });
     });
+    if (window.NetworkPackageModern) window.NetworkPackageModern.decorate(root, cards, text(root)[2]);
   }
   function scan() {
     scheduled = false;
@@ -167,6 +194,7 @@
       }
     });
     if (/\/admin(?:\/|$)/.test(location.pathname)) return;
+    if (window.NetworkPackageModern) window.NetworkPackageModern.prepare();
     var roots = new Set();
     document.querySelectorAll("section[aria-label='Szakmester csomagok'], [data-package-section]").forEach(function(root) { roots.add(root); });
     document.querySelectorAll("h2").forEach(function(heading) {
@@ -182,5 +210,6 @@
   }).observe(document.documentElement, {childList:true, subtree:true});
   window.addEventListener("hashchange", scan);
   window.addEventListener("popstate", scan);
+  window.addEventListener("package-modern-ready", scan);
   scan();
 })();

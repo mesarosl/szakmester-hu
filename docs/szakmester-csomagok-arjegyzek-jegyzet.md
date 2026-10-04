@@ -1,6 +1,6 @@
 # Szakmester.hu – csomagok és árjegyzék: egyeztetési jegyzet
 
-**Állapot: a három fizetős csomag 12 hónapos időtartama megerősítve; a konkrét árak és a csomagonkénti jogosultságok még nincsenek jóváhagyva.** Ez a dokumentum a tulajdonos elmondott elképzeléseit rögzíti. Nem jelent éles árváltoztatást, új csomag bevezetését vagy automatikus aktiválást. Konkrét díjak még nem hangzottak el.
+**Állapot: a három fizetős csomag 12 hónapos időtartama megerősítve; a konkrét árak még nincsenek jóváhagyva.** A tulajdonos részletezte a Minimalista, Profi és Maximalista adatlapjogosultságait, a 3/6/12 kategóriás kereteket, az országos megjelenést és a Maximalista 50 webshoptermékét; a részletes leírás a `szakmester-mesterek-regisztracio-egyeztetes.md` jegyzetben található. Az országonkénti/összesített keretszámítás és a csomagváltás elszámolása még egyeztetendő. Ez a dokumentum nem jelent éles árváltoztatást, új csomag bevezetését vagy automatikus aktiválást. Konkrét díjak még nem hangzottak el.
 
 ## Csomagválasztás a regisztrációnál
 
@@ -8,13 +8,13 @@ A regisztráló négy lehetőség közül választana: három állandó főcsoma
 
 ### Pontosított jelentkezési, fizetési és aktiválási folyamat
 
-1. Az alap regisztrációs űrlap már megmutatja az elérhető csomagokat, **áraikat és az egyes csomagok tényleges lehetőségeit**. A jelentkező ezek alapján eldönti, mire van szüksége, és kiválasztja a csomagot. A tényleges árakat még egyeztetni kell; üres vagy kitalált árakat nem szabad végleges ajánlatként feltüntetni.
+1. A tulajdonos pontosított sorrendje szerint az e-mailes azonosítás, a felhasználónév/jelszó mentése és a belső vállalkozási/számlázási adatok után külön tájékoztató lépés mutatja meg az elérhető csomagokat, **áraikat és az egyes csomagok tényleges lehetőségeit**. A jelentkező ezek alapján eldönti, mire van szüksége, és kiválasztja a csomagot. A tényleges árakat még egyeztetni kell; üres vagy kitalált árakat nem szabad végleges ajánlatként feltüntetni. A részletes regisztrációs és Minimalista-mezőlista a `szakmester-mesterek-regisztracio-egyeztetes.md` jegyzetben található.
 2. A jelentkező befizeti a választott csomag díját. Az űrlap kitöltése vagy a csomag kiválasztása **önmagában nem ad aktív mesterfiókot, jogosultságot vagy nyilvános megjelenést**.
 3. A szakmester.hu csapata a **befizetés ellenőrzése és az adatok egyeztetése után** véglegesíti a regisztrációt és aktiválja a kiválasztott csomagot, legfeljebb **24 órán belül**. A 24 óra pontos kezdőpontja (befizetés beérkezése vagy sikeres adategyeztetés) még tisztázandó; ne ígérjünk automatikus, azonnali aktiválást.
 4. Aktiváláskor az admin rögzíti a **kezdődátumot**, az **időtartamot** és a belőlük számított **lejárati dátumot**. A tulajdonos legutóbbi pontosítása szerint a három állandó **fizetős csomag mindegyike 12 hónapos**. A korábban említett 6, 8 és 14 hónap nem irányadó e három csomag időtartamaként. Az ideiglenes Szerencse csomag próbaideje külön, még egyeztetendő ajánlat.
 5. A mester csak az **aktív, még le nem járt csomagjához tartozó funkciókat** használhatja. A Maximalista-szinthez kötött lehetőségek más csomagban nem nyílnak meg pusztán attól, hogy valaki jelentkezett vagy befizetést jelzett. A jogosultságot a védett, admin által aktivált fiókadatból kell ellenőrizni, lejáratkor meg kell szűnnie.
 
-Ez a tulajdonos által pontosított **tervezett működés**, nem a jelenlegi regisztrációs űrlap és árjegyzék kész, éles funkcióinak leírása. A webshop termékfeltöltéséhez szükséges konkrét csomagszint továbbra is eldöntendő; a fizetés nem helyettesíti a beküldött termékek külön adminjóváhagyását.
+Ez a tulajdonos által pontosított **tervezett működés**, nem a jelenlegi regisztrációs űrlap és árjegyzék kész, éles funkcióinak leírása. A webshop termékfeltöltéséhez szükséges csomagszint **Maximalista**, a megadott keret **50 termék**; a keret országonkénti vagy összesített értelmezése még egyeztetendő. A fizetés nem helyettesíti a beküldött termékek külön adminjóváhagyását.
 
 ### Ideiglenes Szerencse csomag
 

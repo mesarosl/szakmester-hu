@@ -10,6 +10,8 @@ for (const site of ["szakmester","fachmeister","mojmajstor","werkbijons","master
   const publicDir = path.join(root,"artifacts",site,"public");
   const sources = [
     ["scripts/home-packages/package-panels.js","js/package-panels.js"],
+    ["scripts/home-packages/package-modern.js","js/package-modern.js"],
+    ["scripts/home-packages/package-modern.css","css/package-modern.css"],
     ["scripts/ad-slider/paid-ads.js","js/paid-ads.js"],
     ["artifacts/szakmester/public/js/ad-slider-trial.js","js/ad-slider-trial.js"],
     ["artifacts/szakmester/public/css/ad-slider-trial.css","css/ad-slider-trial.css"],
@@ -21,7 +23,7 @@ for (const site of ["szakmester","fachmeister","mojmajstor","werkbijons","master
     ["scripts/ad-slider/ad-slider-editor.js","js/ad-slider-editor.js"],
     ["scripts/ad-slider/ad-slider-editor.css","css/ad-slider-editor.css"],
   ].filter(([source,target]) => !process.argv.includes("--packages-only") ||
-    ["js/package-panels.js", "js/paid-ads.js", "js/network-ad-slider.js", "css/ad-slider-trial.css"].includes(target));
+    ["js/package-panels.js", "js/package-modern.js", "css/package-modern.css", "js/paid-ads.js", "js/network-ad-slider.js", "css/ad-slider-trial.css"].includes(target));
   for (const [source,target] of sources) {
     const from = path.join(root,source), to = path.join(publicDir,target);
     if (from === to) continue;

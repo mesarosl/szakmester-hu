@@ -14,3 +14,15 @@ A csomagrész megjelenése legyen modernebb és illeszkedjen az oldalhoz; a túl
 **Why:** A tulajdonos jelezte: „nagyon egyszerű nincs benne semmi modern elem eltér az oldaltól”.
 
 **How to apply:** A megjelenés korszerűsítése közben tartsd meg a szögletes formákat, a felugró részleteket és a már megbeszélt tartalmi korlátokat.
+
+A tulajdonos jóváhagyta a sötétkék–narancssárga, nagy címes, sorszámozott és ikonos csomagkártyás megjelenést, sötét Szerencsés kártyával és finom mozgásokkal.
+
+**Why:** A bemutatott új előnézet beépítésére ezt válaszolta: „Igen, ezt használjuk”.
+
+**How to apply:** Ezt a jóváhagyott megjelenést vidd tovább; ne cseréld új vizuális irányra egyeztetés nélkül. A részletes feltételek közös átbeszélésére vonatkozó korlát változatlan.
+
+A tulajdonos az országos oldalakon is kéri a tényleges beépítést, nem csak a közös fájlok terítését.
+
+**Why:** Az országos felületek eltérő árjegyzék-szerkezete miatt a fájlok sikeres feltöltése nem igazolta a látható változást; a felhasználó külön kérte: „a többi oldalba is építsd be a változtatásokat”.
+
+**How to apply:** Az országos csomag- vagy árjegyzékrészt ellenőrizd a tényleges képernyőn. A már meglévő, árak nélküli tájékoztatókat is közös megjelenéssel kezeld, de új ajánlatot ne találj ki.

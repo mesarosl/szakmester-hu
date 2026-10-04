@@ -71,7 +71,7 @@ function permitted(remote) {
   return ["index.php","admin/index.php","php/ad-slider.php","php/ad-surface.php","admin/ad-slider-admin.php","admin/ad-surface-admin.php",
     "js/ad-slider-trial.js","js/network-ad-slider.js","js/package-panels.js","js/paid-ads.js","js/banner-studio-live.js","js/ad-slider-editor.js","css/ad-slider-trial.css","css/ad-slider-editor.css",
     "js/admin-network.js","css/admin-network.css",
-    "js/community-forms.js","css/community-forms.css","css/paid-ads-motion.css","php/community-store.php","php/community-suggestions.php",
+    "js/community-forms.js","css/community-forms.css","css/paid-ads-motion.css","js/package-modern.js","css/package-modern.css","php/community-store.php","php/community-suggestions.php",
     "admin/community-admin.php","images/community-recommend.jpg","images/community-category.jpg",
     "images/paid-launch/werk-carpenter.jpg","images/paid-launch/moj-painter.jpg","images/paid-launch/master-electrician.jpg"].includes(local)
     || /^admin\/(?:at|de|si|hr|ba|me|rs|mk)\/index\.php$/.test(local)
@@ -234,7 +234,7 @@ async function prepareSlotLayout() {
         : text.split("/* slot-two-layout:")[0].trimEnd() + "\n\n" + layout);
       const bump = text => text
         .replace(/ad-slider-trial\.css(?:\?v=[a-zA-Z0-9.-]+)?/g, "ad-slider-trial.css?v=package-modal-2")
-        .replace(/network-ad-slider\.js(?:\?v=[a-zA-Z0-9.-]+)?/g, "network-ad-slider.js?v=package-modal-2")
+        .replace(/network-ad-slider\.js(?:\?v=[a-zA-Z0-9.-]+)?/g, "network-ad-slider.js?v=package-modern-5")
         .replace(/banner-studio-live\.js(?:\?v=[a-zA-Z0-9.-]+)?/g, match => packagesOnly ? match : "banner-studio-live.js?v=surface-1");
       const asset = async (rel, source, transform = null) => {
         const remote = remoteRoot + rel, backup = path.join(dir, "original", domain, rel);
@@ -472,6 +472,44 @@ async function publish(file,approved) {
     finally { client.close(); }
   }
 }
+async function prepareModernPackages() {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(),"network-ad-release-packages-"));
+  const manifest = {files:[],protected:[],blocked:[]}, client = await connect();
+  try {
+    for (const [,domain] of [...sites,["mastrolavoro","mastrolavoro.it"]]) {
+      const prefix = "/"+domain+"/public_html/";
+      if (!await exists(client,prefix+"index.html")) { manifest.blocked.push(domain+": existing hosting directory unavailable"); continue; }
+      const add = async (rel,transform,source) => {
+        const remote=prefix+rel,backup=path.join(dir,"original",domain,rel);
+        if (!permitted(remote)) throw Error("Release target is not allowed");
+        const original=await exists(client,remote)?await download(client,remote,backup):null;
+        if (transform&&!original) throw Error("Required live baseline missing: "+remote);
+        const next=transform?Buffer.from(transform(original.toString())):await fs.readFile(path.join(root,source));
+        if(original&&digest(original)===digest(next)) return;
+        const payload=path.join(dir,"payload",domain,rel);
+        await fs.mkdir(path.dirname(payload),{recursive:true,mode:0o700});await fs.writeFile(payload,next,{mode:0o600});
+        manifest.files.push({remote,backup:original?backup:null,payload,expected:original?digest(original):null,sha256:digest(next)});
+      };
+      await add("js/package-panels.js",null,"scripts/home-packages/package-panels.js");
+      await add("js/package-modern.js",null,"scripts/home-packages/package-modern.js");
+      await add("css/package-modern.css",null,"scripts/home-packages/package-modern.css");
+      await add("js/network-ad-slider.js",text=>{
+        if(!text.includes("package-panels.js?v="))throw Error("Package bootstrap missing: "+domain);
+        return text.replace(/package-panels\.js\?v=[a-zA-Z0-9.-]+/g,"package-panels.js?v=modern-5");
+      });
+      const bump=text=>text.replace(/network-ad-slider\.js(?:\?v=[a-zA-Z0-9.-]+)?/g,"network-ad-slider.js?v=package-modern-5");
+      for(const rel of ["index.html","index.php"])if(await exists(client,prefix+rel))await add(rel,bump);
+      if(domain==="werkbijons.eu"){
+        const walk=async(relative,depth)=>{if(depth>3)return;for(const entry of await client.list(prefix+relative)){
+          if(entry.isFile&&entry.name==="index.html"&&relative)await add(relative+"index.html",bump);
+          else if(entry.isDirectory&&/^[a-z0-9-]+$/.test(entry.name)&&!/^(assets|images|flags|data|css|js|php|admin)/.test(entry.name))await walk(relative+entry.name+"/",depth+1);
+        }};await walk("",0);
+      }
+    }
+  } finally { client.close(); }
+  const file=path.join(dir,"manifest.json"),raw=Buffer.from(JSON.stringify(manifest,null,2));await fs.writeFile(file,raw,{mode:0o600});
+  console.log(JSON.stringify({manifest:file,sha256:digest(raw),targets:manifest.files.length,blocked:manifest.blocked}));
+}
 async function preparePaidMotion() {
   const spacingOnly=process.argv[2]==="prepare-paid-spacing";
   const dir=await fs.mkdtemp(path.join(os.tmpdir(),"network-ad-release-motion-"));
@@ -499,7 +537,7 @@ async function preparePaidMotion() {
         if(!text.includes('paid-ads.js?v='))throw Error("Paid ads bootstrap missing");
         return text.replace(/paid-ads\.js\?v=\d+/g,"paid-ads.js?v=5");
       });
-      const bump=text=>text.replace(/network-ad-slider\.js(?:\?v=[a-zA-Z0-9.-]+)?/g,"network-ad-slider.js?v=ad-square-4");
+      const bump=text=>text.replace(/network-ad-slider\.js(?:\?v=[a-zA-Z0-9.-]+)?/g,"network-ad-slider.js?v=package-modern-5");
       for(const rel of ["index.html","index.php"])if(await exists(client,prefix+rel))await add(rel,bump);
       if(domain==="werkbijons.eu"){
         const walk=async(relative,depth)=>{if(depth>3)return;for(const entry of await client.list(prefix+relative)){
@@ -558,7 +596,7 @@ async function prepareCommunity() {
         const include=rel==="admin/index.php"?"__DIR__ . '/community-admin.php'":"dirname(__DIR__) . '/community-admin.php'";
         return text.replace(marker,`<?php require ${include}; ?>\n\n${marker}`);
       });
-      const bump=text=>text.replace(/network-ad-slider\.js(?:\?v=[a-zA-Z0-9.-]+)?/g,"network-ad-slider.js?v=community-2");
+      const bump=text=>text.replace(/network-ad-slider\.js(?:\?v=[a-zA-Z0-9.-]+)?/g,"network-ad-slider.js?v=package-modern-5");
       for(const rel of ["index.html","index.php"])if(await exists(client,prefix+rel))await add(rel,bump);
       if(domain==="werkbijons.eu"){
         const walk=async(relative,depth)=>{if(depth>3)return;for(const entry of await client.list(prefix+relative)){
@@ -580,6 +618,7 @@ async function prepareCommunity() {
   if (process.argv[2]==="prepare-admin-shell") return prepareAdminShell();
   if (process.argv[2]==="prepare-paid-ads") return preparePaidAds();
   if (process.argv[2]==="prepare-community") return prepareCommunity();
+  if (process.argv[2]==="prepare-modern-packages") return prepareModernPackages();
   if (process.argv[2]==="prepare-paid-motion") return preparePaidMotion();
   if (process.argv[2]==="prepare-paid-spacing") return preparePaidMotion();
   if (process.argv[2]==="publish") return publish(process.argv[3],(process.argv[4]||"").replace(/^--approved-sha256=/,""));

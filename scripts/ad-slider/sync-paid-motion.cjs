@@ -13,7 +13,7 @@ for(const site of ["szakmester","fachmeister","mojmajstor","werkbijons","masterb
   }
   for(const name of ["index.html","public/index.html","public/index.php"]){
     const file=path.join(dir,name);if(!fs.existsSync(file))continue;
-    const old=fs.readFileSync(file,"utf8"),next=old.replace(/network-ad-slider\.js(?:\?v=[a-zA-Z0-9.-]+)?/g,"network-ad-slider.js?v=ad-square-4");
+    const old=fs.readFileSync(file,"utf8"),next=old.replace(/network-ad-slider\.js(?:\?v=[a-zA-Z0-9.-]+)?/g,"network-ad-slider.js?v=package-modern-5");
     if(old!==next)fs.writeFileSync(file,next);
   }
 }

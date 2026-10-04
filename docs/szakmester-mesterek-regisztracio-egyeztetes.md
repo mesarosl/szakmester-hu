@@ -1,0 +1,154 @@
+# Szakmester.hu – mesterek regisztrációja és csomagfüggő adatlapok
+
+## Állapot és hatókör
+
+A tulajdonos által elmondott regisztrációs követelmények egyeztetési leírása a Minimalista, Profi és Maximalista csomaghoz. Nem jelent éles aktiválást, új árak közzétételét vagy a regisztráció szünetének feloldását. Először a magyar mesterek folyamata készül el; az országos változatok csak a kész magyar megoldás után következnek.
+
+A belső fiók létrehozása, a csomag igénylése és a nyilvános adatlap jóváhagyása külön állapotok. A korábban megbeszélt befizetés-ellenőrzés és adminisztrátori jóváhagyás nem marad el attól, hogy az ügyfél már be tud lépni saját fiókjába.
+
+## 1. E-mailes azonosítás és belső fiók
+
+1. Elsőként az ügyfél megadja e-mail-címét.
+2. A rendszer regisztrációs linket küld erre az e-mail-címre.
+3. A levélben kapott linkkel belép a regisztrációs folyamatba, és létrehoz egy felhasználónevet és jelszót.
+4. Mentés után a rendszer beengedi a belső ügyfélfelületre, ahol következnek a vállalkozás adatai.
+
+Biztonsági megvalósítási követelmény: a levélben kapott link legyen egyszer használható és lejáró; a jelszót csak biztonságos jelszólenyomatként szabad tárolni. A link megnyitása önmagában nem aktivál fizetős csomagot vagy nyilvános hirdetést.
+
+Ez a leírás az e-mailes utat részletezi. A korábban tárgyalt Google-belépőt nem töröljük külön egyeztetés nélkül; az új e-mailes követelménnyel való kapcsolatát még pontosítani kell.
+
+## 2. Belső vállalkozási és számlázási adatok
+
+Az alábbi adatok a belső regisztráció részei, nem kerülnek automatikusan a nyilvános hirdetésbe:
+
+- Cégnév / vállalkozás neve.
+- Cím és irányítószám.
+- Telefonos elérhetőségek, Viber és WhatsApp: az elérhetőségi csoportban elegendő egy telefonszám megadása.
+- A vállalkozás adószáma.
+- A vállalkozás hivatalos, bejelentett címe.
+- A vállalkozás hivatalos telefonszáma.
+- A számlakiállításhoz szükséges vállalkozási adatok elmentése.
+
+A hivatalos telefonszám és az előző elérhetőségi csoport közötti kapcsolatot még pontosítani kell: ugyanaz a szám használható-e mindkét helyen.
+
+A teljes számlázási mezőlista további egyeztetési pontja: ország, település és teljes cím bontása, eltérő számlázási cím kezelése, valamint a számla fogadására szolgáló e-mail-cím. Ezeket nem kezeljük automatikusan már jóváhagyott új kötelező mezőként.
+
+## 3. Csomagtájékoztató és választás
+
+- A belső adatok mentése után külön tájékoztató lépés bemutatja a csomagokat és a hozzájuk tartozó lehetőségeket.
+- Az ügyfél kiválasztja a csomagot; az ezt követő nyilvános adatlap-űrlap mezői és korlátai a választott csomaghoz igazodnak.
+- A három állandó csomag 12 hónapos.
+- Másik csomag egy hónap után kérhető.
+- A rendszer nyilvántartja és megmutatja, mikor kérhet az ügyfél másik csomagot.
+- Váltáskor megmutatja a különbözetet és a 12 hónapos időszakhoz tartozó adatokat.
+- Az árak még nem jóváhagyottak; különbözetet kitalált díjakból nem számolhatunk.
+
+**Nyitott elszámolási döntés:** váltáskor az eredeti lejárat marad és csak a hátralévő idő különbözetét számítjuk, vagy új 12 hónap indul a korábbi csomag fel nem használt részének beszámításával?
+
+További pontosítandó kérdések: az egy hónap kezdőpontja és naptári hónap/nap szerinti számítása; ismételt váltás várakozási ideje; olcsóbb csomagra váltás és a jóváírás vagy visszatérítés kezelése. Ezekre még nincs jóváhagyott szabály.
+
+## 4. Minimalista csomag – nyilvános hirdetés adatai
+
+A következő mezők a belső vállalkozási adatoktól elkülönített nyilvános adatlaphoz tartoznak:
+
+### Név, cím és kapcsolattartás
+
+- A hirdetésben megjelenő vállalkozás neve.
+- Utca, házszám, kerület és irányítószám.
+- Telefon.
+- Egy választott WhatsApp- vagy Viber-szám.
+- Saját weboldal, www-cím.
+- Választott közösségi oldal: YouTube, TikTok, Instagram vagy Facebook-oldal.
+- Munkaidő.
+- Melyik e-mail-címre érkezzenek a szakmesterrel kapcsolatos üzenetek.
+
+A település mezőjét a cím teljes és helyes megadásához még pontosítani kell. Az üzenetfogadó e-mail-cím nem válik automatikusan nyilvános adattá. A publikus cím és a belső bejelentett cím nem kapcsolható össze automatikus közzététellel.
+
+### Szakmák és bemutatkozás
+
+- Legfeljebb **3 kategória** választható.
+- A kiválasztott kategóriákon belül **valamennyi alkategória kiválasztható**; nincs itt új alkategória-darabszámkorlát megadva.
+- Rövid bemutatkozás: **500 karakteres keret**.
+- Hosszú bemutatkozás: **legfeljebb 3000 karakter**.
+- A meglévő kategóriák és alkategóriák tartalma nem módosul ettől a követelménytől.
+
+### Képek és közösségi tartalom
+
+- Egy logó tölthető fel, ha van. Ha nincs logó, ez a hely üres marad, nem kap kitalált helyettesítő logót.
+- Legfeljebb **8 kép** tölthető fel.
+- A rendszer a feltöltött képeket kisebb, webre alkalmas formátumra alakítja.
+- Az elején választott közösségi felületről egy kép választható vagy egy videó belinkelhető.
+- A közösségi képek megjelenítésének módját még tisztázni kell: engedélyezett képimport, saját feltöltés vagy platform által támogatott beágyazás. Tetszőleges közösségi tartalom letöltését nem ígérjük.
+
+## 5. Reklámvideó és hozzájárulások a folyamat elején
+
+A folyamat elején a rendszer tájékoztatja az ügyfelet, és rögzíti a választásait:
+
+- A hirdetési adataiból videóhirdetés is készülhet.
+- A saját videóját letöltheti.
+- Más látogató is elmentheti a videót, hogy a következő munkához megőrizhesse a szakmester nyilvános elérhetőségeit.
+- Engedélyezi-e, hogy a rendszer az ügyfél megadott hirdetési adataiból összeállított videót a szakmester.hu közösségi felületeire is feltöltse?
+- Külön kiválasztható célok: **Facebook-oldalunk, TikTok, Instagram, YouTube**.
+- Megengedi-e a hozzászólásokat, vagy kommentek nélkül jelenjen meg a videó?
+
+A választásokat külön kell rögzíteni, nem automatikusan előre bejelölni. A videó csak közzétételre engedélyezett nyilvános adatokat tartalmazhat; belső adószám, számlázási adat és jelszó nem kerülhet bele.
+
+A tényleges feltöltés és kommentbeállítás platformonként a támogatott lehetőségekhez igazodik. Az engedély rögzítése nem egyenlő a már működő, minden platformra automatikusan publikáló kapcsolattal. A hozzászólási választás globális vagy platformonkénti kezelését még pontosítani kell.
+
+## 6. QR-kód, letöltés, nyomtatás és videó
+
+- A rendszer elkészíti a szakmester saját nyilvános adatlapjára vezető QR-kódot.
+- Megmutatja, és elmagyarázza, hogy a szakmester ezzel más felületeken is reklámozhatja magát.
+- Ajtóra, elvégzett munkára, autóreklámra és más nyomtatható felületre is használható.
+- Letölthető, nyomtatható, a fiókban megőrzött formában később is újra felhasználható.
+- A QR-kód a reklámvideó végére is bekerül, hogy a videóból is elérhető legyen a szakmester adatlapja.
+
+A korábban jóváhagyott közzétételi szabály megmarad: a használható QR-kód csak adminisztrátor által jóváhagyott, aktív nyilvános profil után jelenik meg. Nem vezethet piszkozatba vagy jóváhagyás előtti személyes adatlapra. Stabil hivatkozás kell, hogy az elkészült matrica vagy videó későbbi adatlapmódosítás után is a megfelelő szakmesterhez vezessen.
+
+## 7. Második csomag – Profi
+
+A belső regisztráció és a nyilvános adatlap a korábban leírt alapfolyamatra épül, az alábbi eltérésekkel:
+
+- A hazai megjelenés mellett **3 további országban** is hirdethet a vállalkozás.
+- A további országokban valamennyi megyét vagy csak a kiválasztott megyéket jelölheti meg megjelenési területként.
+- **Mindegyik megadott közösségi médiafelületet** használhatja, nem csak egyet.
+- **Valamennyi megadott WhatsApp- és Viber-elérhetőség** használható.
+- **Legfeljebb 6 kategória**, azokhoz tartozó valamennyi alkategória választható.
+- Másik országban való megjelenéshez az ügyfél megadja az ahhoz tartozó hirdetési címet.
+- Használhatja a regisztrációnál megadott címét, például magyar címet; nem kötelező külön külföldi kirendeltség címét kitalálni.
+- Ha van helyi kirendeltsége, annak címét és helyi telefonszámait is megadhatja; az országos hirdetés telefonszámait módosíthatja.
+- A bemutatkozásokat az adott ország nyelvén kell megadnia: német megjelenéshez németül, szerbhez szerbül, és így tovább.
+- A képek feltöltése az alapfolyamat szerinti módon történik; eltérő képszámkorlát nem hangzott el.
+- Ehhez a csomaghoz is jár a reklámvideó, ugyanazokkal a lehetőségekkel, hozzájárulási kérdésekkel és QR-kódos működéssel.
+
+Az alapfolyamatból megmarad a logó opcionális jellege, a képek webes optimalizálása és a két bemutatkozási keret. A csomaghoz külön jóváhagyott új ár vagy időtartam nem hangzott el: az állandó csomag 12 hónapos.
+
+## 8. Harmadik csomag – Maximalista
+
+A közös regisztrációs és hirdetési adatlapfolyamatra épül, az alábbi jogosultságokkal:
+
+- A vállalkozás **legfeljebb 12 kategóriát** és valamennyi hozzájuk tartozó alkategóriát választhatja.
+- **Minden közösségi médiafelület** használható.
+- **Minden országban** hirdethet: nincs a Profihoz hasonló három további országos keret.
+- Minden választott országra külön ki kell tölteni a teljes hirdetési adatlapot.
+- Minden ország számára az ott használt nyelven kell megírni a bemutatkozásokat.
+- A Profi elérhetőségi és címmegadási lehetőségei itt is érvényesek.
+- **50 webshoptermék** feltöltését használhatja.
+- Ehhez a csomaghoz is jár a videó azonos lehetőségekkel, közzétételi és kommentelési kérdésekkel, valamint a videó végén QR-kóddal.
+
+A „minden ország” csomagjogosultság, nem a még el nem indult országos oldalak automatikus élesítésének engedélye. A tényleges megjelenés az országos platform indulási és jóváhagyási szabályait is követi.
+
+A webshop termékfeltöltési jogosultsága a Maximalista csomaghoz rögzített. A korábban megbeszélt termékmoderálást, termékmezőket és rendelési feltételeket nem helyettesíti.
+
+## 9. Országos adatlapok és még pontosítandó keretek
+
+- A különböző országok címe, megjelenési területe, telefonszámai és bemutatkozásai nem írhatják felül egymást.
+- A felhasználó által megadott, helyi nyelvű bemutatkozások szükségesek; nem tölthető ki helyettük automatikusan a magyar szöveg.
+- A regisztrációs és hivatalos számlázási cím továbbra is belső adat. Más országos hirdetés címe nem változtatja meg automatikusan a vállalkozás hivatalos címét.
+- A 6, illetve 12 kategóriás keret országonkénti vagy vállalkozás egészére vonatkozó értelmezése még egyeztetendő. Ne szorozzuk automatikusan a keretet az országok számával.
+- Az **50 webshoptermék** keretének értelmezése még egyeztetendő: vállalkozásonként összesen vagy országonként? Ugyanazon termék országos/nyelvi változatainak számítása szintén pontosítandó.
+- A csomagváltás elszámolási kérdése továbbra is nyitott; az előző kérdésre nem érkezett választás.
+
+## Kapcsolódó egyeztetés
+
+A csomagok árazási és aktiválási jegyzete: `szakmester-csomagok-arjegyzek-jegyzet.md`. Az itt rögzített Profi és Maximalista eltéréseket a tulajdonos adta meg; további jogosultság, ár vagy keret nem tölthető ki találgatással. A Szerencse csomag külön feltételei változatlanul külön egyeztetést igényelnek.
