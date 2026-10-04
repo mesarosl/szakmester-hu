@@ -436,8 +436,10 @@ if ($action === 'reset-request') {
 
 if ($action === 'reset') {
     $token = $request['token'] ?? null;
-    $password = workerAccountValidatePassword($request['newPassword'] ?? null);
-    if (!is_string($token) || preg_match('/^[a-f0-9]{64}$/', $token) !== 1 || $password === null) {
+    $password = workerAccountValidatePassword($request['newPassword'] ?? $request['password'] ?? null);
+    $confirmationMatches = isset($request['newPassword'])
+        || ($request['passwordConfirm'] ?? null) === $password;
+    if (!is_string($token) || preg_match('/^[a-f0-9]{64}$/', $token) !== 1 || $password === null || !$confirmationMatches) {
         workerAccountJsonResponse(422, ['error' => 'Adjon meg érvényes jelszó-megújító hivatkozást és legalább 12 karakteres új jelszót.']);
     }
     $passwordHash = password_hash($password, PASSWORD_DEFAULT);

@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { CheckCircle2, LockKeyhole, MailCheck } from "lucide-react";
 import { useSeo } from "@/hooks/useSeo";
 import { MesterRegisztracio } from "@/pages/MesterRegisztracio";
+import { MasterOnboardingForm } from "@/components/MasterOnboardingForm";
 
 type AccountRole = "master" | "megrendelo";
 type AuthMode = "register" | "login" | "reset-request" | "reset" | "verify";
@@ -31,10 +32,10 @@ const roleCopy: Record<AccountRole, {
 }> = {
   master: {
     eyebrow: "SZAKEMBERI FIÓK",
-    title: "Hozz létre szakemberi fiókot",
-    intro: "A fiók létrehozásához add meg a nevedet és az e-mail-címedet. A regisztráció után e-mailben kell megerősítened a címedet.",
-    pause: "Az e-mail-cím megerősítése most csak a fiókhoz ad hozzáférést. A szakmai profil összeállítása és a csomagigénylés későbbi lépés lesz, jelenleg nem aktív.",
-    next: "Ellenőrzött fiókkal később, amikor elérhetővé válik, folytathatod a szakmai profil és a csomagigénylés lépéseivel.",
+    title: "Meglévő szakemberi fiók",
+    intro: "Új regisztrációhoz használd a fenti részletes űrlapot. Meglévő fiókoddal itt léphetsz be, vagy kérhetsz jelszó-megújító hivatkozást.",
+    pause: "A részletes szakmai adatlap privát piszkozatként összeállítható és menthető. A nyilvános hirdetés és a fizetős csomag aktiválása továbbra is szünetel.",
+    next: "Belépés után a fenti űrlap betölti a saját mentett piszkozatodat. A számlázási adatok nem kerülnek automatikusan a nyilvános adatlapra.",
   },
   megrendelo: {
     eyebrow: "MEGRENDELŐI FIÓK",
@@ -55,7 +56,7 @@ export function RoleAccountRegistration({ role }: { role: AccountRole }) {
     title: `${role === "master" ? "Szakemberi" : "Megrendelői"} fiók | SZAKMESTER.hu`,
     description: copy.intro,
   });
-  const [mode, setMode] = useState<AuthMode>("register");
+  const [mode, setMode] = useState<AuthMode>(role === "master" ? "login" : "register");
   const [csrf, setCsrf] = useState("");
   const [account, setAccount] = useState<Account | null>(null);
   const [message, setMessage] = useState("");
@@ -72,11 +73,11 @@ export function RoleAccountRegistration({ role }: { role: AccountRole }) {
     if (verifyToken) {
       setVerificationToken(verifyToken);
       setMode("verify");
-    } else if (passwordToken) {
+    } else if (passwordToken && role !== "master") {
       setResetToken(passwordToken);
       setMode("reset");
     }
-    if (verifyToken || passwordToken) {
+    if (verifyToken || (passwordToken && role !== "master")) {
       const cleanUrl = new URL(window.location.href);
       cleanUrl.searchParams.delete("worker_verify");
       cleanUrl.searchParams.delete("worker_reset");
@@ -140,6 +141,7 @@ export function RoleAccountRegistration({ role }: { role: AccountRole }) {
     if (typeof result.csrfToken === "string") setCsrf(result.csrfToken);
     const signedIn = result.authenticated === true && result.account?.verified === true;
     setAccount(signedIn ? result.account! : null);
+    if (role === "master") window.dispatchEvent(new Event("szakmester-account-change"));
     return signedIn;
   }
 
@@ -214,6 +216,7 @@ export function RoleAccountRegistration({ role }: { role: AccountRole }) {
     try {
       await request("logout");
       setAccount(null);
+      if (role === "master") window.dispatchEvent(new Event("szakmester-account-change"));
       setMode("login");
       setMessage("Kiléptél a fiókból.");
     } catch (reason) {
@@ -235,6 +238,7 @@ export function RoleAccountRegistration({ role }: { role: AccountRole }) {
 
   return (
     <main className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
+      {role === "master" && <section className="mb-10" aria-label="Részletes szakemberi regisztráció"><MasterOnboardingForm /></section>}
       <div className="grid gap-8 lg:grid-cols-[1fr_0.85fr]">
         <section className="rounded-3xl bg-[#0f1f4a] p-7 text-white shadow-xl sm:p-10">
           <p className="text-xs font-black tracking-[0.18em] text-orange-300">{copy.eyebrow}</p>

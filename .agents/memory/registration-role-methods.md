@@ -28,3 +28,19 @@ Először a szakmester.hu szakemberekhez tartozó regisztrációs és hirdetési
 **Why:** A tulajdonos kifejezetten ezt a sorrendet kérte.
 
 **How to apply:** Ebben a regisztrációs fejlesztésben ne alkalmazd a testvéroldalakra történő automatikus párhuzamos átvezetést. Előbb a magyar folyamat készüljön el.
+
+## Azonosítás és piszkozat a publikálási szünet alatt
+
+A szakember e-mailes fióklétrehozása és saját, privát adatlap-piszkozatának összeállítása/mentése nem azonos a nyilvános regisztráció aktiválásával. A hirdetés, a fizetős csomag, a reklámvideó és a QR-kód ettől még nem válik aktívvá.
+
+**Why:** A tulajdonos a megbeszélt regisztrációs űrlap elkészítését kérte, a publikálási szünet feloldását nem; az árak és a csomagváltás elszámolása továbbra is egyeztetésre várnak.
+
+**How to apply:** Űrlapmentést ne kezelj jóváhagyásként vagy csomagjogosultságként. A belső számlázási adatok és képek csak az adott fiók számára elérhetők, a nyilvános profil külön jóváhagyása és aktiválása megmarad.
+
+## Maximalista webshopkeret
+
+Az 50 webshoptermék vállalkozásonként összesen értendő, nem országonként 50.
+
+**Why:** A tulajdonos ezt kifejezetten megerősítette a regisztrációs csomagok egyeztetésekor.
+
+**How to apply:** Más országos adatlap vagy testvéroldal választása nem növeli a keretet. A fordított termékváltozatok számítási módját külön kell egyeztetni, nem szabad magától értetődőnek tekinteni.

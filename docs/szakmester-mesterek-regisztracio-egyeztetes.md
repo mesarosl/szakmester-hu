@@ -6,6 +6,12 @@ A tulajdonos által elmondott regisztrációs követelmények egyeztetési leír
 
 A belső fiók létrehozása, a csomag igénylése és a nyilvános adatlap jóváhagyása külön állapotok. A korábban megbeszélt befizetés-ellenőrzés és adminisztrátori jóváhagyás nem marad el attól, hogy az ügyfél már be tud lépni saját fiókjába.
 
+### Az elkészített űrlap elérhetősége
+
+A szakmester.hu `/regisztracio/mester` felületén az e-mailes fióklétrehozás, belépés, jelszó-megújítás és a hatlépéses adatlap-előkészítés elérhető. Ellenőrzött fiókban privát piszkozat menthető, a képek privát tárhelyre, webre optimalizálva kerülnek. Fiók nélkül külön jelölt, mentés nélküli űrlap-előnézet használható. Az űrlap nem aktivál csomagot, nem publikál hirdetést, nem készít automatikusan videót vagy használható QR-kódot.
+
+A még nyitott kategóriakeret-értelmezést az űrlap jelzi; az országos szerkesztőn alkalmazott 3/6/12 választási korlát nem helyettesíti az összesített vagy országonkénti üzleti szabály későbbi egyeztetését. A webshop 50 termékes, vállalkozásonként közös kerete tájékoztatóként jelenik meg; a termékfeltöltés külön webshopfolyamat.
+
 ## 1. E-mailes azonosítás és belső fiók
 
 1. Elsőként az ügyfél megadja e-mail-címét.
