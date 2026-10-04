@@ -490,16 +490,16 @@ async function preparePaidMotion() {
         await fs.mkdir(path.dirname(payload),{recursive:true,mode:0o700});await fs.writeFile(payload,next,{mode:0o600});
         manifest.files.push({remote,backup:old?backup:null,payload,expected:old?digest(old):null,sha256:digest(next)});
       };
-      await add("css/paid-ads-motion.css",null,await fs.readFile(path.join(root,"scripts/ad-slider/paid-ads-motion.css")));
+      await add("css/paid-ads-motion.css",null,Buffer.concat([await fs.readFile(path.join(root,"scripts/ad-slider/paid-ads-motion.css")),Buffer.from("\n"),await fs.readFile(path.join(root,"scripts/ad-slider/advertising-geometry.css"))]));
       for(const name of spacingOnly?[]:["werk-carpenter","moj-painter","master-electrician"]){
         await add("images/paid-launch/"+name+".jpg",null,await fs.readFile(path.join(root,"attached_assets/generated_images/launch-"+name+".jpg")));
       }
       await add("js/paid-ads.js",null,await fs.readFile(path.join(root,"scripts/ad-slider/paid-ads.js")));
       await add("js/network-ad-slider.js",text=>{
         if(!text.includes('paid-ads.js?v='))throw Error("Paid ads bootstrap missing");
-        return text.replace(/paid-ads\.js\?v=\d+/g,"paid-ads.js?v=4");
+        return text.replace(/paid-ads\.js\?v=\d+/g,"paid-ads.js?v=5");
       });
-      const bump=text=>text.replace(/network-ad-slider\.js(?:\?v=[a-zA-Z0-9.-]+)?/g,"network-ad-slider.js?v=paid-compact-3");
+      const bump=text=>text.replace(/network-ad-slider\.js(?:\?v=[a-zA-Z0-9.-]+)?/g,"network-ad-slider.js?v=ad-square-4");
       for(const rel of ["index.html","index.php"])if(await exists(client,prefix+rel))await add(rel,bump);
       if(domain==="werkbijons.eu"){
         const walk=async(relative,depth)=>{if(depth>3)return;for(const entry of await client.list(prefix+relative)){

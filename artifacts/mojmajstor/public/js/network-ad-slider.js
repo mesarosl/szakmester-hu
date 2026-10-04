@@ -14,7 +14,7 @@
   if (!document.querySelector("script[data-paid-ads]") && ownScript) {
     var paidScript = document.createElement("script");
     paidScript.dataset.paidAds = "";
-    paidScript.src = new URL("paid-ads.js?v=4", ownScript.src).href;
+    paidScript.src = new URL("paid-ads.js?v=5", ownScript.src).href;
     document.head.appendChild(paidScript);
   }
   if (!document.querySelector("script[data-package-panels]") && ownScript) {

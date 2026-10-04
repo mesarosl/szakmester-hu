@@ -384,7 +384,7 @@ $html = str_replace('</body>', '<link rel="stylesheet" href="/css/worker-search-
 $html = str_replace('</body>', '<script defer src="/js/home-hero-zoom.js"></script></body>', $html);
 if (!str_contains($html, 'ad-slider-trial.css')) $html = str_replace('</head>', '<link rel="stylesheet" href="/css/banner-studio.css?v=1"><link rel="stylesheet" href="/css/ad-slider-trial.css?v=network-2"></head>', $html);
 if (!str_contains($html, 'banner-studio-live.js')) $html = str_replace('</body>', '<script defer src="/js/banner-studio-text.js?v=1"></script><script defer src="/js/ad-slider-trial.js?v=network-2"></script><script defer src="/js/banner-studio-live.js?v=network-1"></script></body>', $html);
-if (!str_contains($html, 'network-ad-slider.js?v=paid-compact-3')) $html = str_replace('</body>', '<script defer data-site="szakmester.hu" data-api="/php/ad-slider.php" src="/js/network-ad-slider.js?v=paid-compact-3"></script></body>', $html);
+if (!str_contains($html, 'network-ad-slider.js?v=ad-square-4')) $html = str_replace('</body>', '<script defer data-site="szakmester.hu" data-api="/php/ad-slider.php" src="/js/network-ad-slider.js?v=ad-square-4"></script></body>', $html);
 $html = str_replace('</head>', '<link rel="stylesheet" href="/css/home-middle-live-v1.css"></head>', $html);
 $html = str_replace('</body>', '<script defer src="/js/home-middle-live-v1.js"></script></body>', $html);
 $html = str_replace('</body>', '<script defer src="/js/insurance-bottom-live-v1.js"></script></body>', $html);

@@ -200,3 +200,18 @@ section:has(+ .paid-advertisements) {
   .paid-advertisements .paid-advertisements__frames { display: flex; flex-direction: column; gap: .55em; padding-top: 12px; }
   .paid-advertisements .paid-advertisements__launch-mark { transition: none; }
 }
+/* advertising-geometry: owner-approved square advertising surfaces, including outer wrappers */
+:is(.banner-region, .banner-card, .managed-banner-slot, .managed-banner,
+    .country-ad-slot, .paid-advertisements, .sza-trial-slot),
+:is(.banner-region, .banner-card, .managed-banner-slot, .managed-banner,
+    .country-ad-slot, .paid-advertisements, .sza-trial-slot) *,
+:is(.banner-region, .banner-card, .managed-banner-slot, .managed-banner,
+    .country-ad-slot, .paid-advertisements, .sza-trial-slot)::before,
+:is(.banner-region, .banner-card, .managed-banner-slot, .managed-banner,
+    .country-ad-slot, .paid-advertisements, .sza-trial-slot)::after,
+:is(.banner-region, .banner-card, .managed-banner-slot, .managed-banner,
+    .country-ad-slot, .paid-advertisements, .sza-trial-slot) *::before,
+:is(.banner-region, .banner-card, .managed-banner-slot, .managed-banner,
+    .country-ad-slot, .paid-advertisements, .sza-trial-slot) *::after {
+  border-radius: 0 !important;
+}

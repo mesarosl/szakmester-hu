@@ -47,6 +47,9 @@ assert(css.includes('font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS"
 assert(css.includes('font-family: "Inter", sans-serif')&&!css.includes("900;950"));
 assert(/\.paid-advertisements::before\s*\{[^}]*content:\s*none\s*!important/.test(css),"Legacy numbered subtitle suppressed");
 assert(css.includes("margin-block: .75rem !important"),"Compact placement margins override old studio spacing");
+const geometry=fs.readFileSync(__dirname+"/advertising-geometry.css","utf8");
+for(const selector of [".banner-region",".banner-card",".managed-banner-slot",".managed-banner",".country-ad-slot",".paid-advertisements",".sza-trial-slot"])assert(geometry.includes(selector),"Square outer and inner advertising surface: "+selector);
+assert(geometry.includes("border-radius: 0 !important")&&geometry.includes("*::before")&&geometry.includes("*::after"),"Square corners cover descendants and decorative pseudo-elements, not only the paid photos");
 const ro=fixture('<aside class="country-ad-slot--footer"></aside>',"ro");
 assert(ro.document.querySelector('[data-launch-promo="0"]').textContent.includes("Țările de Jos"),"Werk must remain Dutch, even in Romanian copy");
 console.log("Passed: handwriting heading, real-brand typography, 3 unique photos, 8 named markets, rotating localized frames, stored ads preserved, prelaunch guard.");

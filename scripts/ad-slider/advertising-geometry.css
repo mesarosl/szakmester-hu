@@ -1,0 +1,15 @@
+/* advertising-geometry: owner-approved square advertising surfaces, including outer wrappers */
+:is(.banner-region, .banner-card, .managed-banner-slot, .managed-banner,
+    .country-ad-slot, .paid-advertisements, .sza-trial-slot),
+:is(.banner-region, .banner-card, .managed-banner-slot, .managed-banner,
+    .country-ad-slot, .paid-advertisements, .sza-trial-slot) *,
+:is(.banner-region, .banner-card, .managed-banner-slot, .managed-banner,
+    .country-ad-slot, .paid-advertisements, .sza-trial-slot)::before,
+:is(.banner-region, .banner-card, .managed-banner-slot, .managed-banner,
+    .country-ad-slot, .paid-advertisements, .sza-trial-slot)::after,
+:is(.banner-region, .banner-card, .managed-banner-slot, .managed-banner,
+    .country-ad-slot, .paid-advertisements, .sza-trial-slot) *::before,
+:is(.banner-region, .banner-card, .managed-banner-slot, .managed-banner,
+    .country-ad-slot, .paid-advertisements, .sza-trial-slot) *::after {
+  border-radius: 0 !important;
+}

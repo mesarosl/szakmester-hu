@@ -8,6 +8,8 @@ Két egyforma képes kártya: balra mesterajánlás (név, telefon, cégnév vag
 
 ## 3-as hely – Reklám felület
 
+Sarokjavítás: az összes reklámfelület külső kerete, belső kártyája, képe és díszítő eleme közös szögletes szabályt kapott. Nem csak a három új fotó sarkait védi. A régi 20/13 pixeles keretlekerekítés a React-forrásban is megszüntetve; felirat, térköz, tartalom és mozgás változatlan.
+
 Új kérés: a nyilvános „Hirdetési hely / 3” technikai alcím elhagyva, a reklámblokk külső térközei és a közvetlen szomszédos szekciók belső térközei csökkentve. A „Reklám felület” főcím, a három reklám és a mozgás változatlan.
 
 A pontosított képes változat Loopián aktiválva: mindhárom új JPEG, a logó-/szövegmodul, a mozgási CSS és a főoldali verziózott betöltő HTTPS-en ellenőrizve. Asztali és mobilos megjelenés ellenőrizve; mentett adminadat nem változott.

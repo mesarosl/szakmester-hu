@@ -36,3 +36,9 @@ A „Hirdetési hely 3” technikai alcím nem kell a nyilvános reklámblokkon;
 **Why:** A tulajdonos kifejezetten kérte az alcím elhagyását és a szekcióköz csökkentését.
 
 **How to apply:** Csak a számozott technikai alcímet hagyd el; a „Reklám felület” főcím és a reklámok maradjanak.
+
+A reklámfelületek minden országban éles sarkúak legyenek, ne tompítottak. Ez a külső keretre és a belső kártyákra, képekre is vonatkozik, nem csak a három új reklámfotóra.
+
+**Why:** A tulajdonos ismételten jelezte, hogy a lekerekített reklámfelület megsérti a korábban megbeszélt egységes megjelenést.
+
+**How to apply:** Módosításkor a teljes reklámkeretet vizsgáld, a szülőelemekkel együtt. Az egységes sarkokkal együtt őrizd meg a jóváhagyott képeket, logókat, feliratokat, térközt és mozgást.

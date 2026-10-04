@@ -2,6 +2,8 @@
 
 ## Mozgó testvéroldal-beharangozók
 
+Közös sarokjavítás: minden reklám külső és belső kerete, képe és díszítő eleme szögletes. A megbeszélt feliratok, térközök és mozgás változatlanok; új nyilvános szakasz nem aktiválódik.
+
 Közös térközjavítás: a 3-as reklámblokk számozott technikai alcíme nem látszik, kisebb a szekcióköz. A főcím és a reklámok változatlanok; új szakasz nem aktiválódik.
 
 A képes változat közös kódja és képei is élesek: a három új JPEG, a modul, a CSS és a főoldali betöltő a www-címen HTTPS-en ellenőrizve; továbbra is csak meglévő felület használhatja.

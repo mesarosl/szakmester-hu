@@ -2,6 +2,8 @@
 
 ## Mozgó testvéroldal-beharangozók
 
+Közös sarokjavítás helyben előkészítve: minden reklám külső és belső kerete, képe és díszítő eleme szögletes. Élesítés továbbra is a tárhely elérhetőségétől függ.
+
 Közös térközjavítás helyben előkészítve: a 3-as reklámblokk számozott technikai alcíme nem látszik, kisebb a szekcióköz. A hiányzó tárhely miatt éles feltöltés nem lehetséges.
 
 Pontosítás helyben: olasz kézírásos reklámfelületcím; három külön új mesterfotó, élő fejlécekkel egyező márkalogók és váltakozó olasz célországszövegek. Az olasz tárhely hiánya miatt éles feltöltés továbbra sem lehetséges.

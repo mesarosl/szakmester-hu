@@ -186,8 +186,8 @@ button { font: inherit; }
 /* Szakmester BannerSlot presentation, with only reviewed WerkBijOns information. */
 .banner-region { width: 100%; padding: 1.25rem max(1rem, calc((100vw - 72rem) / 2)); background: transparent; }
 .banner-region__list { display: flex; flex-direction: column; gap: 1rem; }
-.banner-region:not(.banner-region--floating) .banner-region__list { padding: clamp(12px, 2vw, 22px); border: 1px solid #d0ddda; border-radius: 20px; background: #edf2ef; }
-.banner-region:not(.banner-region--floating) .banner-card { overflow: hidden; border: 1px solid #d8e2df; border-radius: 13px; background: #fbfaf5; }
+.banner-region:not(.banner-region--floating) .banner-region__list { padding: clamp(12px, 2vw, 22px); border: 1px solid #d0ddda; border-radius: 0; background: #edf2ef; }
+.banner-region:not(.banner-region--floating) .banner-card { overflow: hidden; border: 1px solid #d8e2df; border-radius: 0; background: #fbfaf5; }
 .banner-region:not(.banner-region--floating) .banner-card__content { align-self: center; }
 .banner-card { --banner-ink: #0f1f4a; position: relative; display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; border: 0; border-radius: 0; background: transparent; color: var(--banner-ink); box-shadow: none; }
 .banner-card__image { display: block; width: 100%; max-height: 18rem; object-fit: contain; }

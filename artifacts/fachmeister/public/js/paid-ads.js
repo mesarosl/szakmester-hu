@@ -87,7 +87,7 @@
     var link = document.createElement("link");
     link.id = "network-paid-ads-motion";
     link.rel = "stylesheet";
-    link.href = new URL("../css/paid-ads-motion.css?v=3", ownScript.src).href;
+    link.href = new URL("../css/paid-ads-motion.css?v=4", ownScript.src).href;
     document.head.appendChild(link);
   }
   function logoFor(index) {
