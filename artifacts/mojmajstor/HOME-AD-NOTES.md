@@ -7,3 +7,7 @@ A kép is teljes szélességű, szöveges előtérrel, nem féloszlopos. A sajá
 ## Munkabörze-tájékoztató megjelenése
 
 A magyar oldallal egyező javítás: a főoldali működési tájékoztató laphoz igazodó szélességet és egységesen szögletes kereteket kapott, tartalomváltoztatás nélkül. A közös stílus és az új gyorsítótár-verzió éles HTTPS-kiszolgálása ellenőrizve.
+
+## Csomagkártyák és kinyíló részletek
+
+A magyar oldallal közös szögletes csomagkártyák és oldalon belül kinyíló részletek átvezetve. A vezérlők helyi nyelvűek, a szerb latin/cirill és macedón írásmód külön kezelve. Csak meglévő információk jelennek meg, új feltétel nem készült. Az éles JS, CSS és gyorsítótár-hivatkozás HTTPS-en ellenőrizve.

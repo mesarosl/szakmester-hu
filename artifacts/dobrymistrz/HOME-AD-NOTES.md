@@ -7,3 +7,7 @@ A teljes szélesség a képre is vonatkozik. A szakmester.hu védett adminjának
 ## Munkabörze-tájékoztató megjelenése
 
 A laphoz igazodó szélességet és egységesen szögletes kereteket biztosító közös javítás előkészítve. A közös stílus éles HTTPS-kiszolgálása ellenőrizve; nem aktiváltunk új tájékoztató szakaszt az indulás előtti oldalon.
+
+## Csomagkártyák és kinyíló részletek
+
+A közös szögletes csomagkártyák és részletező panel előkészítve, lengyel vezérlőszövegekkel. A bemutatóoldalon nem hoztunk létre új csomagkínálatot. Az éles JS, CSS és gyorsítótár-hivatkozás HTTPS-en ellenőrizve.

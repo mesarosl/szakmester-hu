@@ -1,6 +1,12 @@
 (function () {
   "use strict";
   var ownScript = document.currentScript;
+  if (!document.querySelector("script[data-package-panels]") && ownScript) {
+    var packageScript = document.createElement("script");
+    packageScript.dataset.packagePanels = "";
+    packageScript.src = new URL("package-panels.js?v=1", ownScript.src).href;
+    document.head.appendChild(packageScript);
+  }
   var api = ownScript && ownScript.dataset.api || "/php/ad-slider.php";
   var mounted = null, activeMarket = "", record = null, loading = false, scheduled = false;
   var pathKey = "";

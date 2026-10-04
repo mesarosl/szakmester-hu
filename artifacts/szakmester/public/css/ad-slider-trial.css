@@ -669,3 +669,56 @@
   width: 100%;
   min-width: 0;
 }
+/* home-package-panels: square cards with on-page, preparatory detail panels */
+[data-package-section] *,
+[data-package-section] *::before,
+[data-package-section] *::after { border-radius: 0 !important; }
+[data-package-container],
+[data-package-section],
+[data-package-section] > .container,
+[data-package-section] > .container > .grid {
+  width: 100% !important;
+  max-width: none !important;
+  box-sizing: border-box;
+}
+[data-package-card] { transform: none !important; cursor: pointer; min-width: 0; }
+.package-details-toggle,
+.package-details-panel__close {
+  display: block;
+  padding: .8rem 1rem;
+  border: 1px solid #f97316;
+  background: #f97316;
+  color: #102047;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+.package-details-toggle { margin-top: 1.25rem; width: 100%; }
+.package-details-toggle:focus-visible,
+.package-details-panel__close:focus-visible,
+.package-details-panel__heading:focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
+.package-details-panel[hidden] { display: none !important; }
+.package-details-panel {
+  width: 100%;
+  grid-column: 1 / -1;
+  margin-block: 1.5rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 2px solid #f97316;
+  background: #fffaf2;
+  color: #102047;
+  box-sizing: border-box;
+  scroll-margin-top: 8rem;
+  overflow-wrap: anywhere;
+}
+.package-details-panel__bar { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.package-details-panel__heading { margin: 0; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 900; }
+.package-details-panel__close { flex-shrink: 0; }
+.package-details-panel__note { margin-block: 1rem; padding: 1rem; border-left: 3px solid #f97316; background: #fff0d8; }
+.package-details-panel__body p,
+.package-details-panel__body ul { color: #334155; margin-block: 1rem; min-height: 0; }
+.package-details-panel__body ul { list-style: none; padding-left: 0; }
+.package-details-panel__body li { margin-block: .65rem; }
+@media (max-width: 600px) {
+  .package-details-panel__bar { flex-direction: column; }
+  .package-details-panel__close { width: 100%; }
+}

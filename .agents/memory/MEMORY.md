@@ -41,3 +41,5 @@
 - [Mesterek reklámvideója](master-promo-videos.md) — szoftveres előkészítés engedélyezve minden országra; a három jelenet közös egyeztetésre vár, generálás és publikálás még ne induljon.
 - [Főoldali reklámfelület](home-ad-surface.md) — a 2-es hely teljes szélességű, alacsonyabb és kompakt legyen; „Reklám felület” a „Hirdetés” stílusában.
 - [Főoldali működési tájékoztató](home-workflow-style.md) — a tartalom jóváhagyott; a laphoz igazodó szélesség és egységesen szögletes keretek a kért irány.
+- [Csomagrészletek jóváhagyása](package-details-approval.md) — előbb szögletes kártyák és oldalon belüli részletek, új tartalom csak közös átbeszélés után.
+- [Munkaterületi memóriahiány](workspace-memory-pressure.md) — kimenet nélkül elakadó Node-parancsoknál a nyelvi indexelő memóriaigényét is ellenőrizd.

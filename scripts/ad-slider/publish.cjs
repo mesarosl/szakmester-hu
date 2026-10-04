@@ -69,7 +69,7 @@ function admin(source) {
 function permitted(remote) {
   const local = remote.replace(/^\/[^/]+\/public_html\//,"");
   return ["index.php","admin/index.php","php/ad-slider.php","php/ad-surface.php","admin/ad-slider-admin.php","admin/ad-surface-admin.php",
-    "js/ad-slider-trial.js","js/network-ad-slider.js","js/banner-studio-live.js","js/ad-slider-editor.js","css/ad-slider-trial.css","css/ad-slider-editor.css",
+    "js/ad-slider-trial.js","js/network-ad-slider.js","js/package-panels.js","js/banner-studio-live.js","js/ad-slider-editor.js","css/ad-slider-trial.css","css/ad-slider-editor.css",
     "js/admin-network.js","css/admin-network.css"].includes(local)
     || /^js\/admin-i18n\/(?:hu|de|sl|hr|bs|sr-Latn|sr-Cyrl|sr-Latn-ME|mk|mk-Latn|nl|ro|pl|it)\.json$/.test(local)
     || local==="index.html" || /^[a-z0-9-]+(?:\/[a-z0-9-]+){0,2}\/index\.html$/.test(local);
@@ -205,7 +205,7 @@ async function prepareSlotLayout() {
   await fs.chmod(dir, 0o700);
   const manifest = {files: [], protected: [], blocked: []};
   const client = await connect();
-  const layout = await fs.readFile(path.join(__dirname, "slot-two-layout.css"), "utf8") + "\n" + await fs.readFile(path.join(__dirname, "workflow-layout.css"), "utf8");
+  const layout = await fs.readFile(path.join(__dirname, "slot-two-layout.css"), "utf8") + "\n" + await fs.readFile(path.join(__dirname, "workflow-layout.css"), "utf8") + "\n" + await fs.readFile(path.join(__dirname, "../home-packages/package-panels.css"), "utf8");
   try {
     for (const [, domain] of [...sites, ["mastrolavoro", "mastrolavoro.it", "it"]]) {
       const remoteRoot = "/" + domain + "/public_html/";
@@ -226,8 +226,8 @@ async function prepareSlotLayout() {
       };
       await add("css/ad-slider-trial.css", text => text.split("/* slot-two-layout:")[0].trimEnd() + "\n\n" + layout);
       const bump = text => text
-        .replace(/ad-slider-trial\.css(?:\?v=[a-zA-Z0-9.-]+)?/g, "ad-slider-trial.css?v=home-workflow-1")
-        .replace(/network-ad-slider\.js(?:\?v=[a-zA-Z0-9.-]+)?/g, "network-ad-slider.js?v=home-workflow-1")
+        .replace(/ad-slider-trial\.css(?:\?v=[a-zA-Z0-9.-]+)?/g, "ad-slider-trial.css?v=package-panels-1")
+        .replace(/network-ad-slider\.js(?:\?v=[a-zA-Z0-9.-]+)?/g, "network-ad-slider.js?v=package-panels-1")
         .replace(/banner-studio-live\.js(?:\?v=[a-zA-Z0-9.-]+)?/g, "banner-studio-live.js?v=surface-1");
       const asset = async (rel, source, transform = null) => {
         const remote = remoteRoot + rel, backup = path.join(dir, "original", domain, rel);
@@ -239,6 +239,7 @@ async function prepareSlotLayout() {
         manifest.files.push({remote, backup:original ? backup : null, payload, expected:original ? digest(original) : null, sha256:digest(bytes)});
       };
       await asset("php/ad-surface.php", "scripts/ad-slider/ad-surface.php");
+      await asset("js/package-panels.js", "scripts/home-packages/package-panels.js");
       await asset("js/network-ad-slider.js", "scripts/ad-slider/network-ad-slider.js");
       if (domain === "szakmester.hu") {
         await asset("js/banner-studio-live.js", null, text => {

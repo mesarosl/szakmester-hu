@@ -10,3 +10,7 @@
 ## Munkabörze-tájékoztató megjelenése
 
 A „Hogyan működik a Munkabörze?” főoldali szakasz szélessége a laphoz igazodik. Keretei, kártyái és gombjai egységesen szögletesek; a szöveg, képek, lapozás és tájékoztatási tartalom nem változott. A közös javítás Loopia-frissítése HTTPS-en ellenőrizve.
+
+## Csomagkártyák és kinyíló részletek
+
+A csomagkártyák szögletesek, a lap szélességéhez igazodnak. Mindhárom alapcsomag és a negyedik ajánlat kattintásra az oldalon belüli, bezárható részletező panelt kapott. A panel csak a meglévő információkat mutatja; új feltételeket nem publikáltunk, a részletes anyag tulajdonosi egyeztetésre vár. DOM-próbák, előnézeti kép és éles HTTPS-assetellenőrzés elkészült; adminadat nem módosult.

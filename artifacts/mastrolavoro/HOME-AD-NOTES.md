@@ -7,3 +7,7 @@ A teljes szélesség a képre is vonatkozik. A szakmester.hu védett adminjának
 ## Munkabörze-tájékoztató megjelenése
 
 A laphoz igazodó szélességet és egységesen szögletes kereteket biztosító közös javítás helyben előkészítve. Az éles tárhely elérhetetlensége miatt az olasz kiadás továbbra is blokkolt. Nem aktiváltunk új szakaszt az indulás előtti oldalon.
+
+## Csomagkártyák és kinyíló részletek
+
+A közös szögletes csomagkártyák és részletező panel helyben előkészítve, olasz vezérlőszövegekkel. Új csomagkínálatot nem aktiváltunk. Az éles feltöltést a meglévő tárhely elérhetetlensége továbbra is blokkolja.
