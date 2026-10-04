@@ -24,9 +24,11 @@ function TradeIcon({ id, label }: { id: string; label: string }) {
 export function AustriaMap({
   selectedRegion: externalSelectedRegion,
   onRegionSelect,
+  mapOnly = false,
 }: {
   selectedRegion?: string | null;
   onRegionSelect?: (region: string) => void;
+  mapOnly?: boolean;
 } = {}) {
   const [hovered, setHovered] = useState<string | null>(null);
   const [localSelected, setLocalSelected] = useState<string | null>(null);
@@ -112,10 +114,10 @@ export function AustriaMap({
   const currentTab = TABS.find((t) => t.id === activeTab)!;
 
   return (
-    <section className="py-16 bg-white">
+    <section className={`py-16 bg-white${mapOnly ? " fach-country-map--home" : ""}`}>
       <div className="container mx-auto px-4">
         {/* Section header */}
-        <div className="text-center mb-10">
+        {!mapOnly && <div className="text-center mb-10">
           <div className="inline-block bg-[#c8102e]/10 text-[#c8102e] text-sm font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-3">
             🇦🇹 Österreich — Bundesländer-Karte
           </div>
@@ -125,9 +127,9 @@ export function AustriaMap({
           <p className="text-gray-500 mt-2 max-w-xl mx-auto text-sm">
             Wählen Sie ein Bundesland, um die Region hervorzuheben. Profile und Inserate sind derzeit pausiert.
           </p>
-        </div>
+        </div>}
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+        <div className={`grid grid-cols-1 ${mapOnly ? "gap-4" : "lg:grid-cols-2 gap-10"} items-start`}>
           {/* LEFT: SVG Map */}
           <div>
             <div className="rounded-2xl overflow-hidden shadow-inner bg-gradient-to-br from-[#fef2f2] to-[#fff5f5] p-4 border border-red-100">
@@ -239,10 +241,8 @@ export function AustriaMap({
                     <div className="text-lg font-black">{displayState.name}</div>
                     <div className="text-red-200 text-xs">Bundesland in Österreich</div>
                   </div>
-                  <Link href={countryPath("at", "/categories")}>
-                    <button className="bg-white hover:bg-red-50 text-[#c8102e] font-bold px-4 py-2 rounded-lg text-sm whitespace-nowrap transition-colors shadow">
-                      Gewerke ansehen →
-                    </button>
+                  <Link className="rounded-lg bg-white px-4 py-2 text-sm font-bold text-[#c8102e] shadow transition-colors hover:bg-red-50" href={countryPath("at", `/masters-search?region=${encodeURIComponent(displayState.name)}`)}>
+                    Fachbetriebssuche →
                   </Link>
                 </div>
               ) : (
@@ -253,39 +253,25 @@ export function AustriaMap({
             </div>
 
             {/* Country regions */}
-            <div className="mt-4 bg-white rounded-xl overflow-hidden border shadow-sm">
-              <div className="bg-[#8b0000] text-white text-xs font-black uppercase px-4 py-2.5 tracking-widest flex items-center gap-2">
-                Alle 9 Bundesländer
-              </div>
+            <details className="mt-4 overflow-hidden rounded-xl border border-slate-200 bg-white">
+              <summary className="cursor-pointer bg-slate-50 px-4 py-3 text-sm font-bold text-[#0f1f4a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-500">
+                Alle 9 Bundesländer anzeigen
+              </summary>
               <table className="w-full">
                 <tbody>
-                  {AT_STATE_PATHS.map((state) => {
-                    return (
-                      <tr
-                        key={state.id}
-                        className={`border-b last:border-0 cursor-pointer transition-colors ${
-                          hovered === state.id || selected === state.id ? "bg-red-50" : "hover:bg-red-50/30"
-                        }`}
-                        onMouseEnter={() => setHovered(state.id)}
-                        onMouseLeave={() => setHovered(null)}
-                        onClick={() => toggleState(state.id)}
-                      >
-                        <td className="py-2.5 pl-4 font-semibold text-gray-800 text-sm">
-                          🇦🇹 {state.name}
-                        </td>
-                        <td className="px-4 py-2.5 text-right text-gray-500 text-xs whitespace-nowrap">
-                          Katalog verfügbar
-                        </td>
-                      </tr>
-                    );
-                  })}
+                  {AT_STATE_PATHS.map((state) => (
+                    <tr key={state.id} className={`border-b last:border-0 cursor-pointer transition-colors ${hovered === state.id || selected === state.id ? "bg-red-50" : "hover:bg-red-50/30"}`} onMouseEnter={() => setHovered(state.id)} onMouseLeave={() => setHovered(null)} onClick={() => toggleState(state.id)}>
+                      <td className="py-2.5 pl-4 font-semibold text-gray-800 text-sm">{state.name}</td>
+                      <td className="px-4 py-2.5 text-right text-gray-500 text-xs whitespace-nowrap">Katalog verfügbar</td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
-            </div>
+            </details>
           </div>
 
           {/* RIGHT: Category selector */}
-          <div className="flex flex-col gap-0">
+          {!mapOnly && <div className="flex flex-col gap-0">
             <h3 className="text-xl font-black text-[#0f1f4a] mb-4">Gewerke im Katalog</h3>
             <div className="grid grid-cols-3 gap-2 mb-3">
               {TABS.map((tab) => {
@@ -357,7 +343,7 @@ export function AustriaMap({
                 </button>
               </Link>
             </div>
-          </div>
+          </div>}
         </div>
       </div>
     </section>

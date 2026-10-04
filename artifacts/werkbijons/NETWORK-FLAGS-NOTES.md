@@ -1,0 +1,3 @@
+# Testvéroldalak és zászlók
+
+A masterbun.ro, dobrymistrz.pl és mastrolavoro.it bekerült a meglévő hálózati kártyák közé. Lengyel SVG pótolva; az éles hálózati képek önálló SVG-adatképeket használnak, ezért nem függnek külön képbetöltéstől. A változtatás csak megjelenítés és link: a szavazás és a regisztrációs szünet nem módosult. A meglévő holland belépőoldalak ugyanazt a kiegészítést kapják; fő bundle, PHP és adminadat nem cserélődik.

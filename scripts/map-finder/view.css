@@ -1,21 +1,119 @@
-.nmf-map-credit { display: block; max-width: 1120px; margin: 8px auto 20px; padding: 0 16px; font-size: 11px; color: #64748b; }
+.nmf-map-credit { display: block; max-width: 1504px; margin: 8px auto 20px; padding: 0 16px; font-size: 11px; color: #64748b; }
 .nmf-map-credit a { text-decoration: underline; }
 .nmf-compact-home .fach-map-category-picker { display: none !important; }
+.nmf-compact-home {
+  box-sizing: border-box;
+  width: min(calc(100% - 32px), 1504px);
+  margin-inline: auto;
+}
 .nmf-compact-home .fach-home-browse__map .grid[class~="lg:grid-cols-2"],
 .nmf-compact-home .netherlands-map__layout {
   grid-template-columns: minmax(0, 1fr);
 }
-.nmf-compact-home .netherlands-map__svg { max-height: 320px; }
+.nmf-compact-home .netherlands-map__svg,
+.nmf-compact-home .fach-home-browse__map svg,
+.nmf-compact-home.country-home-map-slot .country-home-map svg { max-height: 320px !important; }
+.nmf-region-disclosure {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin: 10px 0;
+  border: 1px solid #d6dfeb;
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #f8fafc;
+  color: #0f1f4a;
+  font: inherit;
+  font-size: .86rem;
+  font-weight: 750;
+  text-align: left;
+  cursor: pointer;
+}
+.nmf-region-disclosure::after { content: "+"; float: right; color: #1e3a8a; font-size: 1.1rem; }
+.nmf-region-disclosure[aria-expanded="true"]::after { content: "−"; }
+.nmf-region-disclosure:focus-visible { outline: 3px solid rgba(249,115,22,.42); outline-offset: 2px; }
+[data-nmf-disclosure-ready][hidden] { display: none !important; }
+.nmf-compact-home.fach-home-browse--compact,
+.nmf-compact-home.home-category-map-browser,
+.nmf-compact-home.country-home-map-slot {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 24px;
+  width: min(calc(100% - 32px),1504px);
+  max-width: 1504px;
+  margin: 36px auto 48px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.nmf-compact-home .fach-home-browse__map,
+.nmf-compact-home .home-category-map-browser__map,
+.nmf-compact-home .country-home-map-panel {
+  position: static;
+  min-width: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.nmf-compact-home .fach-home-browse__catalog,
+.nmf-compact-home .home-category-map-browser__catalog,
+.nmf-compact-home .country-home-category-browser {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.nmf-compact-home .fach-home-browse__map .py-16.bg-white {
+  padding-block: 0 !important;
+  background: transparent !important;
+}
+.nmf-compact-home .fach-home-browse__map .py-16.bg-white > .container {
+  width: 100%;
+  max-width: none;
+  padding-inline: 0;
+}
+.nmf-compact-home .fach-home-browse__map .py-16.bg-white > .container > .text-center { display: none; }
+.nmf-compact-home .fach-home-browse__map .grid[class~="lg:grid-cols-2"] > div:last-child { display: none; }
+.nmf-compact-home .home-category-map-browser__map-content > .netherlands-map { padding: 0; }
+.nmf-compact-home .home-category-map-browser__map-content .netherlands-map__container { width: 100%; max-width: none; padding: 0; }
+.nmf-compact-home .home-category-map-browser__map-content .netherlands-map__intro { display: none; }
+.nmf-compact-home .home-category-map-browser__map-content .netherlands-map__layout { grid-template-columns: minmax(0,1fr); }
+.nmf-compact-home .home-category-map-browser__map-content .netherlands-map__visual { min-height: 320px; }
+.nmf-compact-home .home-category-map-browser__map-content .netherlands-map__svg { width: min(100%,708px); max-height: 320px; }
+.nmf-compact-home .country-home-map { padding: 8px 16px 12px; }
+.nmf-compact-home .country-home-map { background: linear-gradient(135deg,#dbeafe 0%,#eff6ff 60%,#bfdbfe 100%); }
+.nmf-compact-home .country-home-map-copy { padding: 0; }
+.nmf-compact-home .country-home-map svg { max-height: 320px; }
+.nmf-compact-home .fach-home-browse__map-head h2,
+.nmf-compact-home .home-category-map-browser__map-copy h2,
+.nmf-compact-home .country-home-map-copy h2 { color: #0f1f4a; }
+.nmf-compact-home .fach-home-browse__map-head p,
+.nmf-compact-home .home-category-map-browser__map-copy p,
+.nmf-compact-home .country-home-map-copy p { color: #475569; }
+.nmf-compact-home .fach-home-browse__map-head > span,
+.nmf-compact-home .home-category-map-browser__map-copy > span,
+.nmf-compact-home .country-home-map-copy > span,
+.nmf-compact-home .country-home-map-copy > a { color: #a85221; }
+@media (max-width: 900px) {
+  .nmf-compact-home.fach-home-browse--compact,
+  .nmf-compact-home.home-category-map-browser,
+  .nmf-compact-home.country-home-map-slot { grid-template-columns: minmax(0,1fr); }
+}
 [data-unified-map-search]:not([data-unified-map-search="hu"]) {
   box-sizing: border-box;
-  max-width: 1120px;
+  width: min(calc(100% - 32px), 1504px);
+  max-width: 1504px;
   margin-inline: auto;
-  padding: 24px 16px;
+  padding: 20px 0;
 }
 @media (min-width: 1024px) {
   .nmf-compact-home {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .nmf-compact-home .netherlands-map__layout { grid-template-columns: minmax(0, 1fr); }
 }
 .nmf-compact-catalog [data-nmf-compact-hidden][hidden] { display: none !important; }
 .nmf-compact-catalog .fach-home-browse__heading > div > p,
@@ -202,6 +300,9 @@
   gap: .75rem;
   min-width: 0;
 }
+.network-map-finder .nmf-subcategory-error { color: #b91c1c; font-size: .8rem; }
+.network-map-finder .nmf-subcategory-error[hidden],
+.network-map-finder .nmf-retry[hidden] { display: none !important; }
 .network-map-finder .nmf-card {
   min-width: 0;
   border: 1px solid #e0e6ef;
@@ -229,6 +330,12 @@
   overflow-wrap: anywhere;
 }
 @media (min-width: 700px) {
-  .network-map-finder .nmf-form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: .7rem; }
+  .network-map-finder .nmf-form { grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: .7rem; }
   .network-map-finder .nmf-submit { min-width: 138px; }
+}
+@media (max-width: 699px) {
+  .nmf-compact-home .netherlands-map__svg,
+  .nmf-compact-home .fach-home-browse__map svg,
+  .nmf-compact-home.country-home-map-slot .country-home-map svg,
+  .network-map-finder .nmf-map { max-height: 320px !important; }
 }

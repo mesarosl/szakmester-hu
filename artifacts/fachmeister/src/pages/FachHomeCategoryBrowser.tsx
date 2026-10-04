@@ -14,6 +14,13 @@ export type FachHomeCategory = {
   children: { id: number; name: string; href: string; shortDescription?: string }[];
 };
 
+function masterSearchHref(baseHref: string, categoryId: number, region: string | null) {
+  const url = new URL(baseHref, "https://fachmeister.invalid");
+  url.searchParams.set("category", String(categoryId));
+  if (region) url.searchParams.set("region", region);
+  return `${url.pathname}${url.search}${url.hash}`;
+}
+
 export function FachHomeCategoryBrowser({
   country,
   countryName,
@@ -87,7 +94,7 @@ export function FachHomeCategoryBrowser({
             return <article className="fach-home-browse__card" key={item.id}>
               <div className="fach-home-browse__card-top">
                 <span className="fach-home-browse__icon"><CategoryIcon id={item.id} size={32} stroke="#13244a"/></span>
-                <Link href={item.href} className="fach-home-browse__title">{item.name}<ArrowUpRight size={14}/></Link>
+                <Link href={masterSearchHref(mastersHref, item.id, selectedRegion)} data-nmf-category={item.id} className="fach-home-browse__title">{item.name}<ArrowUpRight size={14}/></Link>
                 <small>{item.children.length} Richtungen</small>
               </div>
               {!compact && item.shortDescription && <p className="fach-home-browse__description">{item.shortDescription}</p>}

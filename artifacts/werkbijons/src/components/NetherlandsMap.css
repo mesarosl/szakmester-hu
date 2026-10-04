@@ -198,6 +198,26 @@
   min-width: 0;
 }
 
+.netherlands-map__province-panel > summary {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border: 1px solid #dbe3ed;
+  background: #f8fafc;
+  color: #0f1f4a;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  list-style: none;
+}
+.netherlands-map__province-panel > summary::-webkit-details-marker { display: none; }
+.netherlands-map__province-panel > summary::after { content: "+"; color: #1e3a8a; font-size: 18px; }
+.netherlands-map__province-panel[open] > summary::after { content: "−"; }
+.netherlands-map__province-panel > summary:focus-visible { outline: 2px solid #f97316; outline-offset: 2px; }
+.netherlands-map__province-content { padding-top: 14px; }
+
 .netherlands-map__province-panel h3 {
   margin: 0 0 8px;
   color: #0f1f4a;

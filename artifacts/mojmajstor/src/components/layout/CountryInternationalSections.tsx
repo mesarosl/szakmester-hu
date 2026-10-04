@@ -4,6 +4,9 @@ import type { CountryHomeLocale } from "@/pages/CountryHomeCopy";
 import { ExpansionVote } from "@/components/layout/ExpansionVote";
 
 const platforms = [
+  { market: "ro", name: "masterbun.ro", href: "https://www.masterbun.ro/" },
+  { market: "pl", name: "dobrymistrz.pl", href: "https://dobrymistrz.pl/" },
+  { market: "it", name: "mastrolavoro.it", href: "https://mastrolavoro.it/" },
   { market: "hu", name: "szakmester.hu", href: "https://www.szakmester.hu/" },
   { market: "at", name: "fachmeister.eu/at", href: "https://www.fachmeister.eu/at" },
   { market: "de", name: "fachmeister.eu/de", href: "https://www.fachmeister.eu/de" },
@@ -44,7 +47,7 @@ export function CountryInternationalSections({ locale }: { locale: CountryHomeLo
           <nav className="country-sister-platforms__grid" aria-label={text.eyebrow}>
             {otherPlatforms.map(platform => {
               const href = platform.market === "rs" ? `/srbija?script=${locale === "rs-cyr" ? "cyr" : "lat"}` : platform.href;
-              const content = <><img className="country-sister-platforms__flag" src={flagUrl(platform.market)} alt="" aria-hidden="true" loading="lazy"/><strong>{platform.name}</strong><small aria-hidden="true">↗</small></>;
+              const content = <><img className="country-sister-platforms__flag" src={flagUrl(platform.market)} alt="" aria-hidden="true" loading="eager"/><strong>{platform.name}</strong><small aria-hidden="true">↗</small></>;
               return ["si","hr","rs","ba","me","mk"].includes(platform.market)
                 ? <Link key={platform.market} href={href} aria-label={`${platform.name} — ${text.openLink}`}>{content}</Link>
                 : <a key={platform.market} href={href} target="_blank" rel="noopener noreferrer" aria-label={`${platform.name} — ${text.openLink}`}>{content}</a>;

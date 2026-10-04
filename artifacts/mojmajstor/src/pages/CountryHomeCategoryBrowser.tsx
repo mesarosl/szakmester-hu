@@ -26,11 +26,15 @@ export function CountryHomeCategoryBrowser({
   groups,
   categories,
   indexHref,
+  mastersHref,
+  selectedRegion,
 }: {
   locale: CountryLocale;
   groups: string[];
   categories: CategoryLinkData[];
   indexHref: string;
+  mastersHref: string;
+  selectedRegion: string | null;
 }) {
   const [activeGroup, setActiveGroup] = useState<CountryCategory["group"]>("haz");
   const [showAll, setShowAll] = useState(false);
@@ -58,12 +62,15 @@ export function CountryHomeCategoryBrowser({
       </div>
       {visible.length > 0 ? (
         <div className="country-home-category-browser__grid" id="country-home-category-grid" role="tabpanel">
-          {shown.map(({ category, href }) => {
+          {shown.map(({ category }) => {
+            const search = new URL(mastersHref, "https://mojmajstor.invalid");
+            search.searchParams.set("category", String(category.id));
+            if (selectedRegion) search.searchParams.set("region", selectedRegion);
             return (
               <article className="country-home-category-card" key={category.id} data-testid={`card-home-category-${category.id}`}>
                 <div className="country-home-category-card__top">
                   <span className="country-home-category-card__icon"><CategoryIcon id={category.id} size={32} stroke="#13244a" strokeWidth={1.6}/></span>
-                  <Link className="country-home-category-card__title" href={href}>{category.names[locale]}<ArrowUpRight size={15} aria-hidden="true"/></Link>
+                  <Link className="country-home-category-card__title" href={`${search.pathname}${search.search}${search.hash}`} data-nmf-category={category.id}>{category.names[locale]}<ArrowUpRight size={15} aria-hidden="true"/></Link>
                 </div>
               </article>
             );

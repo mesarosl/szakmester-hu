@@ -207,8 +207,8 @@ export function CountryHomeAdapter({ country }: { country: PublicCountry }) {
     </aside>
   );
   const regionMap = country === "at"
-    ? <AustriaMap selectedRegion={selectedRegion} onRegionSelect={onRegionSelect} />
-    : <GermanyMap selectedRegion={selectedRegion} onRegionSelect={onRegionSelect} />;
+    ? <AustriaMap selectedRegion={selectedRegion} onRegionSelect={onRegionSelect} mapOnly />
+    : <GermanyMap selectedRegion={selectedRegion} onRegionSelect={onRegionSelect} mapOnly />;
   const mastersHref = countryPath(country, `/masters-search${selectedRegion ? `?region=${encodeURIComponent(selectedRegion)}` : ""}`);
   const categoryMapAndBrowse = <FachHomeCategoryBrowser
     country={country}

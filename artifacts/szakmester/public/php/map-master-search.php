@@ -65,11 +65,29 @@ foreach ($rows as $row) {
     $id = $row['id'] ?? null;
     if ($title === '' || (!is_int($id) && !is_string($id))) continue;
     $safe = ['id'=>(string)$id, 'title'=>$title, 'country'=>$country, 'approved'=>true];
-    foreach (['category','categoryId','category_id','county','countyId','region','regionId','city','shortDescription'] as $key) {
+    foreach (['category','categoryId','category_id','county','countyId','region','regionId','city','shortDescription','subcategory','subcategoryId','subcategory_id'] as $key) {
         $value = $row[$key] ?? null;
         if (is_int($value)) $safe[$key] = (string)$value;
         elseif (is_string($value)) $safe[$key] = nmf_text($value, $key === 'shortDescription' ? 500 : 160);
     }
+    /* BEGIN_SUBCATEGORY_PUBLIC_PROJECTION */
+    foreach (['subcategories','subcategoryIds'] as $key) {
+        if (!isset($row[$key]) || !is_array($row[$key])) continue;
+        $safe[$key] = [];
+        foreach (array_slice($row[$key], 0, 60) as $value) {
+            if (is_int($value) || is_string($value)) {
+                $safe[$key][] = nmf_text((string)$value);
+            } elseif (is_array($value)) {
+                $child = [];
+                foreach (['id','slug','name','parentSlug'] as $field) {
+                    if (isset($value[$field]) && (is_int($value[$field]) || is_string($value[$field])))
+                        $child[$field] = nmf_text((string)$value[$field]);
+                }
+                if ($child) $safe[$key][] = $child;
+            }
+        }
+    }
+    /* END_SUBCATEGORY_PUBLIC_PROJECTION */
     $items[] = $safe;
 }
 echo json_encode(['country'=>$country, 'type'=>'masters', 'items'=>$items, 'total'=>count($items), 'submissionsPaused'=>true], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);

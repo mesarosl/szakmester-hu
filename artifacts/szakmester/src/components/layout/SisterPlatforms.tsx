@@ -1,6 +1,9 @@
 import { ExternalLink, Globe2 } from "lucide-react";
 
 const sisterSites = [
+  { flags: ["ro"], name: "masterbun.ro", country: "Románia", url: "https://www.masterbun.ro/" },
+  { flags: ["pl"], name: "dobrymistrz.pl", country: "Lengyelország", url: "https://dobrymistrz.pl/" },
+  { flags: ["it"], name: "mastrolavoro.it", country: "Olaszország", url: "https://mastrolavoro.it/" },
   { flags: ["hu"], name: "szakmester.hu", country: "Magyarország", current: true },
   { flags: ["at", "de"], name: "fachmeister.eu", country: "Ausztria · Németország", url: "https://www.fachmeister.eu" },
   { flags: ["hr"], name: "mojmajstor.eu/hr", country: "Horvátország", url: "https://www.mojmajstor.eu/hr" },
@@ -30,7 +33,7 @@ export function SisterPlatforms() {
               <>
                 <span className="flex h-6 items-center justify-center gap-1" aria-hidden="true">
                   {site.flags.map(code => (
-                    <img key={code} src={`${import.meta.env.BASE_URL}flags/${code}.svg`} alt="" width="32" height="24" loading="lazy"
+                    <img key={code} src={`${import.meta.env.BASE_URL}flags/${code}.svg`} alt="" width="32" height="24" loading="eager"
                       className="h-6 w-8 rounded-sm border border-slate-200 object-cover shadow-sm" />
                   ))}
                 </span>

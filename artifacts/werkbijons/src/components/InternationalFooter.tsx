@@ -6,6 +6,9 @@ const voteGoal = 1000;
 const publicAsset = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`;
 
 const sisterSites = [
+  { flags: ["ro"], country: "Roemenië", name: "masterbun.ro", href: "https://www.masterbun.ro/" },
+  { flags: ["pl"], country: "Polen", name: "dobrymistrz.pl", href: "https://dobrymistrz.pl/" },
+  { flags: ["it"], country: "Italië", name: "mastrolavoro.it", href: "https://mastrolavoro.it/" },
   { flags: ["hu"], country: "Hongarije", name: "szakmester.hu", href: "https://www.szakmester.hu/" },
   { flags: ["at", "de"], country: "Oostenrijk · Duitsland", name: "fachmeister.eu", href: "https://www.fachmeister.eu/" },
   { flags: ["hr"], country: "Kroatië", name: "mojmajstor.eu/hr", href: "https://www.mojmajstor.eu/hr" },
@@ -20,7 +23,7 @@ const sisterSites = [
 // offered by the shared expansion poll.
 const candidates = [
   { code: "it", name: "Italië · mastrolavoro.it" },
-  { code: "ro", name: "Roemenië" },
+  { code: "ro", name: "Roemenië · masterbun.ro" },
   { code: "al", name: "Albanië" },
   { code: "gr", name: "Griekenland" },
   { code: "be", name: "België" },
@@ -49,7 +52,7 @@ export function SisterPlatforms() {
         <p>Bekijk de landelijke vakplatforms in de omliggende landen.</p>
         <div className="international-sisters__grid">
           <div className="international-sisters__card international-sisters__card--current" aria-label="Nederland: WerkBijOns.eu, binnenkort">
-            <span aria-hidden="true" className="international-sisters__flags"><img src={publicAsset("flags/nl.svg")} alt="" loading="lazy" /></span>
+            <span aria-hidden="true" className="international-sisters__flags"><img src={publicAsset("flags/nl.svg")} alt="" loading="eager" /></span>
             <strong>Nederland</strong>
             <small>WerkBijOns.eu · binnenkort</small>
           </div>
@@ -57,7 +60,7 @@ export function SisterPlatforms() {
             <a key={site.href} href={site.href} target="_blank" rel="noopener noreferrer" className="international-sisters__card"
               aria-label={`${site.country}: ${site.name} (opent in een nieuw tabblad)`}>
               <span aria-hidden="true" className="international-sisters__flags">
-                {site.flags.map((flag) => <img key={flag} src={publicAsset(`flags/${flag}.svg`)} alt="" loading="lazy" />)}
+                {site.flags.map((flag) => <img key={flag} src={publicAsset(`flags/${flag}.svg`)} alt="" loading="eager" />)}
               </span>
               <strong>{site.country}</strong>
               <small>{site.name} ↗</small>
@@ -145,7 +148,7 @@ export function ExpansionVote() {
                 aria-label={`${name}: ${count === undefined ? "stemmen worden geladen" : `${count} van ${voteGoal} stemmen`}${voted ? ", je hebt al gestemd" : ""}`}
                 className="international-vote__card">
                 <span className="international-vote__flag" aria-hidden="true">
-                  <img src={publicAsset(`flags/${code}.svg`)} alt="" loading="lazy" />
+                  <img src={publicAsset(`flags/${code}.svg`)} alt="" loading="eager" />
                 </span>
                 <strong>{name}</strong>
                 <span><Heart size={14} fill={voted ? "currentColor" : "none"} aria-hidden="true" />

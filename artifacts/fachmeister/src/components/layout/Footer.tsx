@@ -192,6 +192,22 @@ function WerkbijonsPanel() {
   );
 }
 
+function PrelaunchPartnerPanels() {
+  return <>
+    {[
+      { code: "ro", country: "Rumänien", domain: "masterbun.ro", href: "https://www.masterbun.ro/" },
+      { code: "pl", country: "Polen", domain: "dobrymistrz.pl", href: "https://dobrymistrz.pl/" },
+      { code: "it", country: "Italien", domain: "mastrolavoro.it", href: "https://mastrolavoro.it/" },
+    ].map(site => <a key={site.code} href={site.href} target="_blank" rel="noopener noreferrer"
+      className="group flex flex-col items-center gap-5 flex-1 min-w-[220px] max-w-xs px-7 py-8 rounded-2xl border border-white/10 hover:border-orange-400/40 hover:bg-white/5 transition-all duration-300 cursor-pointer no-underline">
+      <WavingFlag code={site.code} width={180} height={110} speed={2.1} amplitude={10} />
+      <p className="text-white/80 text-base font-semibold">Partnerplattform in {site.country}</p>
+      <span className="text-lg font-black tracking-wide text-orange-400">{site.domain}</span>
+      <span className="text-xs text-white/30">Partnerplattform — demnächst</span>
+    </a>)}
+  </>;
+}
+
 /* ─── mojmajstor.eu Balkan panel ──────────────────────────────────────── */
 function BalkanPanel() {
   const [idx,     setIdx]     = useState(0);
@@ -304,6 +320,7 @@ export function Footer() {
             <SzakmesterPanel />
             <div className="w-px bg-white/10 self-stretch hidden sm:block" />
             <WerkbijonsPanel />
+            <PrelaunchPartnerPanels />
             <div className="w-px bg-white/10 self-stretch hidden sm:block" />
             <BalkanPanel />
           </div>

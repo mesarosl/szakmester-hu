@@ -12,7 +12,11 @@ const groups = catalog.groups.map((group) => ({
 }));
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
 const page = (path: string) => `${basePath}/${path}/`;
-const parentHref = (parent: Parent) => page(`categorieen/${encodeURIComponent(parent.urlSlug)}`);
+const parentSearchHref = (parent: Parent, selectedRegion: string | null) => {
+  const params = new URLSearchParams({ vakgebied: String(parent.id) });
+  if (selectedRegion) params.set("provincie", selectedRegion);
+  return `${page("vakmensen")}?${params.toString()}`;
+};
 
 export function HomeCategoryMapBrowser() {
   const [activeGroup, setActiveGroup] = useState(groups[0]?.id ?? "haz");
@@ -62,7 +66,7 @@ export function HomeCategoryMapBrowser() {
             return <article className="home-category-map-browser__card" key={parent.id} data-testid={`home-category-${parent.id}`}>
               <div className="home-category-map-browser__card-top">
                 <span><CategoryIcon id={parent.id} size={32}/></span>
-                <a className="home-category-map-browser__title" href={parentHref(parent)}>{parent.name}<ArrowUpRight size={14}/></a>
+                <a className="home-category-map-browser__title" href={parentSearchHref(parent, selectedRegion)} data-nmf-category={parent.id}>{parent.name}<ArrowUpRight size={14}/></a>
               </div>
             </article>;
           })}

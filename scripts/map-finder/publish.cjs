@@ -5,7 +5,9 @@ const sha=bytes=>crypto.createHash("sha256").update(bytes).digest("hex");
 const sites={szakmester:"szakmester.hu",fachmeister:"fachmeister.eu",mojmajstor:"mojmajstor.eu",werkbijons:"werkbijons.eu",masterbun:"masterbun.ro",dobrymistrz:"dobrymistrz.pl"};
 async function run() {
  const layoutOnly=process.argv.includes("--layout-only");
- const requested=process.argv.slice(2).filter(argument=>argument!=="--layout-only");
+ const subcategoryPublication=process.argv.includes("--subcategories");
+ const requested=process.argv.slice(2).filter(argument=>!["--layout-only","--subcategories"].includes(argument));
+ if(subcategoryPublication&&!layoutOnly)throw Error("Subcategory release must preserve live catalogue");
  if(requested.some(site=>!Object.hasOwn(sites,site)))throw Error("Invalid publication site");
  const root=path.resolve(__dirname,"../.."),backup=await fs.mkdtemp("/tmp/map-finder-release-");
  await fs.chmod(backup,0o700);
@@ -45,10 +47,19 @@ async function run() {
    }
     // Layout fixes must consume the authoritative live geography/catalogue and API, not
     // replace them with a regenerated local export or an older PHP controller.
-    const assets=layoutOnly?["js/map-finder.js"]:["data/map-finder-config.json","php/map-master-search.php","js/map-finder.js"];
+    const updateHuProjection=subcategoryPublication&&site==="szakmester";
+    const assets=layoutOnly?(updateHuProjection?["php/map-master-search.php","js/map-finder.js"]:["js/map-finder.js"]):["data/map-finder-config.json","php/map-master-search.php","js/map-finder.js"];
+    if(updateHuProjection) {
+      const candidate=await fs.readFile(path.join(base,"php/map-master-search.php"),"utf8");
+      const legacy=candidate.replace(",'subcategory','subcategoryId','subcategory_id'","")
+        .replace(/    \/\* BEGIN_SUBCATEGORY_PUBLIC_PROJECTION \*\/[\s\S]*?    \/\* END_SUBCATEGORY_PUBLIC_PROJECTION \*\/\n/,"");
+      const actual=await read(remote+"/php/map-master-search.php");
+      if(sha(actual)!==sha(Buffer.from(legacy))&&sha(actual)!==sha(Buffer.from(candidate)))
+        throw Error(site+": live projection differs from reviewed subcategory baseline");
+    }
     const protectedFiles=new Map();
     if(layoutOnly) {
-     for(const file of ["data/map-finder-config.json","php/map-master-search.php"])
+     for(const file of (updateHuProjection?["data/map-finder-config.json"]:["data/map-finder-config.json","php/map-master-search.php"]))
       protectedFiles.set(file,sha(await read(remote+"/"+file)));
      const topLevel=new Set((await client.list(remote)).map(entry=>entry.name));
      for(const file of ["index.php",".htaccess"])if(topLevel.has(file))

@@ -83,7 +83,7 @@ async function run() {
     const php=read("scripts/map-finder/master-search.php").replace("/* ALLOWED_COUNTRIES */ ['hu']",JSON.stringify(codes).replace(/"/g,"'"));
     fs.writeFileSync(path.join(base,"php/map-master-search.php"),php);
   }
-  const source=["core.js","view.js","controller.js"].map(file=>read("scripts/map-finder/"+file)).join("\n");
+  const source=await require("./subcategories.cjs")()+["core.js","view.js","controller.js"].map(file=>read("scripts/map-finder/"+file)).join("\n");
   const css=read("scripts/map-finder/view.css");
   const payload="/* Unified map search; preserves country ownership and all existing navigation. */\n"+
     "(function(){var s=document.createElement('style');s.dataset.networkMapFinder='true';s.textContent="+JSON.stringify(css)+";document.head.appendChild(s);})();\n"+source;

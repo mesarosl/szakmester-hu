@@ -37,3 +37,4 @@
 - [Országos térképes keresési egyezés](national-map-parity.md) — főoldalon magyar mintájú térkép és kompakt szakmaválasztó; leírások csak a második, Kategóriák menüpont alatt.
 - [Tippek és trükkök cetlis iránya](tips-sticky-direction.md) — hat egyszerű, nem színes, négyzethálós cetli; a színes Post-it irányt az éles megtekintés után elvetette.
 - [Vizuális előnézet átadása](visual-preview-delivery.md) — sikertelen képkártya vagy vászonkézbesítés után ellenőrzött, közvetlen képlinket adj.
+- [Zászlók képi ellenőrzése](flag-visual-verification.md) — a teljes oldalkép lazy zászlókat üresen mutathat; a kis zászlók azonnal töltődjenek.

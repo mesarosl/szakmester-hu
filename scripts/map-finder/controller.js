@@ -36,19 +36,20 @@
   }
   function cleanup() {
     if(!current) return;
-    current.abort?.abort(); current.view.destroy(); current.root.remove();
+    current.abort?.abort(); current.subcategoryAbort?.abort(); current.view.destroy(); current.root.remove();
     restoreCompactCatalog(current);current=null;
   }
   function saveSelection() {
     var params=query();
     if(current.region)params.set("region",current.region);else params.delete("region");
     if(current.category)params.set("category",current.category);else params.delete("category");
+    if(current.subcategory)params.set("subcategory",current.subcategory);else params.delete("subcategory");
     var url=new URL(location.href);
     if(url.hash) {
       url.hash=url.hash.split("?")[0]+(params.size?"?"+params:"");
       // Older national maps read the outer query, whereas their hash routers read the inner query.
       var outer=new URLSearchParams(url.search);
-      ["region","category"].forEach(function(key){if(params.has(key))outer.set(key,params.get(key));else outer.delete(key);});
+      ["region","category","subcategory"].forEach(function(key){if(params.has(key))outer.set(key,params.get(key));else outer.delete(key);});
       url.search=outer.toString();
     }
     else url.search=params.toString();
@@ -78,6 +79,58 @@
         });
     })||null;
   }
+  var subcategoryCopy = {
+    hu:["Alkategória","Előbb válasszon szakmát","Minden alkategória","Nincs alkategória","Az alkategóriák nem tölthetők be."],
+    de:["Unterkategorie","Zuerst ein Gewerk wählen","Alle Unterkategorien","Keine Unterkategorien","Unterkategorien konnten nicht geladen werden."],
+    at:["Unterkategorie","Zuerst ein Gewerk wählen","Alle Unterkategorien","Keine Unterkategorien","Unterkategorien konnten nicht geladen werden."],
+    nl:["Vakrichting","Kies eerst een vakgebied","Alle vakrichtingen","Geen vakrichtingen","Vakrichtingen konden niet worden geladen."],
+    si:["Podkategorija","Najprej izberite kategorijo","Vse podkategorije","Ni podkategorij","Podkategorij ni mogoče naložiti."],
+    hr:["Potkategorija","Prvo odaberite kategoriju","Sve potkategorije","Nema potkategorija","Potkategorije nije moguće učitati."],
+    ba:["Potkategorija","Prvo odaberite kategoriju","Sve potkategorije","Nema potkategorija","Potkategorije nije moguće učitati."],
+    me:["Potkategorija","Prvo odaberite kategoriju","Sve potkategorije","Nema potkategorija","Potkategorije nije moguće učitati."],
+    mk:["Поткатегорија","Прво изберете категорија","Сите поткатегории","Нема поткатегории","Поткатегориите не може да се вчитаат."],
+    "rs-lat":["Potkategorija","Prvo izaberite kategoriju","Sve potkategorije","Nema potkategorija","Potkategorije nije moguće učitati."],
+    "rs-cyr":["Поткатегорија","Прво изаберите категорију","Све поткатегорије","Нема поткатегорија","Поткатегорије није могуће учитати."],
+    ro:["Subcategorie","Alegeți mai întâi o categorie","Toate subcategoriile","Fără subcategorii","Subcategoriile nu au putut fi încărcate."],
+    pl:["Podkategoria","Najpierw wybierz kategorię","Wszystkie podkategorie","Brak podkategorii","Nie udało się wczytać podkategorii."]
+  };
+  async function loadSubcategories(instance, selected) {
+    instance.subcategoryAbort?.abort();
+    var category=instance.category;
+    instance.subcategories=[];
+    instance.subcategoryLoading=!!category;
+    instance.subcategoryError=false;
+    instance.view.setSubcategories([], "", !!category, false);
+    if(!category)return;
+    var abort=new AbortController();instance.subcategoryAbort=abort;
+    try {
+      var rows;
+      if(instance.config.code==="hu") {
+        var url=new URL("php/subcategories.php",instance.config.publicOrigin);
+        url.searchParams.set("parent",category);
+        var response=await requestFetch(url,{cache:"no-store",signal:abort.signal,headers:{Accept:"application/json"}});
+        if(!response.ok)throw Error("Subcategory service unavailable");
+        var data=await response.json();
+        if(!Array.isArray(data)||!data.every(function(row){return row&&row.parentSlug===category&&typeof row.slug==="string"&&typeof row.name==="string";}))
+          throw Error("Invalid subcategory catalogue");
+        rows=data.map(function(row){return {id:row.slug,parentId:category,name:row.name,aliases:[String(row.id)]};});
+      } else {
+        var catalogue=window.NetworkMapFinderSubcategories?.[instance.config.locale];
+        if(!Array.isArray(catalogue))throw Error("Missing country subcategories");
+        rows=catalogue.filter(function(row){return row.parentId===category;});
+      }
+      if(abort.signal.aborted||current!==instance||instance.category!==category)return;
+      instance.subcategories=rows;
+      instance.subcategoryLoading=false;
+      instance.subcategory=rows.some(function(row){return row.id===selected;})?selected:"";
+      instance.view.setSubcategories(rows,instance.subcategory,false,false);
+      saveSelection();
+    } catch(error) {
+      if(abort.signal.aborted||current!==instance||instance.category!==category)return;
+      instance.subcategoryLoading=false;instance.subcategoryError=true;
+      instance.view.setSubcategories([],"",false,true);
+    }
+  }
   function mapLabels(element) {
     return [element.getAttribute("aria-label"),element.querySelector?.("title")?.textContent,
       element.querySelector?.("span:not([aria-hidden])")?.textContent,element.textContent].filter(Boolean);
@@ -90,9 +143,9 @@
     return map&&host&&catalog&&host.contains(catalog)?{map:map,host:host,catalog:catalog}:null;
   }
   var catalogSelectors={
-    fachmeister:{grid:".fach-home-browse__grid",card:".fach-home-browse__card"},
-    mojmajstor:{grid:".country-home-category-browser__grid",card:".country-home-category-card"},
-    werkbijons:{grid:".home-category-map-browser__grid",card:".home-category-map-browser__card"}
+    fachmeister:{grid:".fach-home-browse__grid",card:".fach-home-browse__card",title:".fach-home-browse__title"},
+    mojmajstor:{grid:".country-home-category-browser__grid",card:".country-home-category-card",title:".country-home-category-card__title"},
+    werkbijons:{grid:".home-category-map-browser__grid",card:".home-category-map-browser__card",title:".home-category-map-browser__title"}
   };
   var compactCopy={
     de:["Alle anzeigen","Weniger anzeigen"],at:["Alle anzeigen","Weniger anzeigen"],
@@ -101,6 +154,31 @@
     mk:["Прикажи сè","Прикажи помалку"],"rs-lat":["Prikaži sve","Prikaži manje"],
     "rs-cyr":["Прикажи све","Прикажи мање"],nl:["Toon alle vakgebieden","Toon minder"]
   };
+  function categorySlug(value) {
+    try {value=decodeURIComponent(String(value||""));} catch (_) {}
+    return core.normalize(value).replace(/[^\p{L}\p{N}]/gu,"");
+  }
+  function associateHomeTradeLinks(instance,definition) {
+    var selectors=catalogSelectors[site];
+    if(!selectors||!definition?.catalog)return;
+    definition.catalog.querySelectorAll(selectors.title).forEach(function(link){
+      if(link.getAttribute("data-nmf-category"))return;
+      var categories=instance.config.categories||[],href=link.getAttribute("href")||link.href||"";
+      var path="",params=new URLSearchParams();
+      try {var parsed=new URL(href,location.href);path=parsed.pathname;params=parsed.searchParams;} catch (_) {}
+      var directId=params.get("category")||params.get("vakgebied")||"";
+      var direct=directId&&categories.filter(function(row){return String(row.id)===directId;});
+      var segments=path.split("/").filter(Boolean);
+      var tail=categorySlug(segments[segments.length-1]||"");
+      var bySlug=tail&&categories.filter(function(row){
+        return [row.id,row.name].concat(row.aliases||[]).some(function(value){return categorySlug(value)===tail;});
+      });
+      var label=categorySlug(link.textContent||"");
+      var byName=label&&categories.filter(function(row){return categorySlug(row.name)===label;});
+      var matches=direct?.length===1?direct:bySlug?.length===1?bySlug:byName?.length===1?byName:[];
+      if(matches.length===1)link.setAttribute("data-nmf-category",String(matches[0].id));
+    });
+  }
   function applyCompactCatalog(instance) {
     var definition=layoutDefinition(instance.config),selectors=catalogSelectors[site];
     if(!definition||!selectors)return;
@@ -110,10 +188,12 @@
     // their own React state or duplicate their Show-all control.
     if(catalog.hasAttribute("data-compact-native")) {
       definition.host.classList.add("nmf-compact-home");
+      associateHomeTradeLinks(instance,definition);
       return;
     }
     catalog.classList.add("nmf-compact-catalog");
     definition.host.classList.add("nmf-compact-home");
+    associateHomeTradeLinks(instance,definition);
     if(!grid)return;
     var active=catalog.querySelector('[role="tab"][aria-selected="true"]');
     var groupKey=active?.textContent?.trim()||"";
@@ -147,6 +227,49 @@
     });
     instance.compactCatalog?.querySelector("[data-nmf-show-all]")?.remove();
   }
+  function applyCompactRegionLists(instance) {
+    var definition=layoutDefinition(instance.config);
+    if(!definition)return;
+    var locale=instance.config.locale||instance.config.code;
+    var labels={
+      nl:["Toon alle provincies","Verberg provincies"],
+      de:["Alle Bundesländer anzeigen","Bundesländer verbergen"],
+      at:["Alle Bundesländer anzeigen","Bundesländer verbergen"]
+    }[locale]||["Show all regions","Hide regions"];
+    function collapse(content,insertBefore,count) {
+      if(!content||content.closest?.("details")||content.dataset.nmfDisclosureReady==="true")return;
+      var id=content.id||("nmf-region-list-"+instance.config.code+"-"+(content.dataset.nmfRegionList||"items"));
+      content.id=id;
+      content.dataset.nmfDisclosureReady="true";
+      content.hidden=true;
+      var button=document.createElement("button");
+      button.type="button";button.className="nmf-region-disclosure";
+      button.dataset.nmfRegionDisclosure="true";
+      button.setAttribute("aria-controls",id);
+      button.setAttribute("aria-expanded","false");
+      button.textContent=labels[0]+" ("+count+")";
+      button.addEventListener("click",function(){
+        var expanded=button.getAttribute("aria-expanded")!=="true";
+        button.setAttribute("aria-expanded",expanded?"true":"false");
+        content.hidden=!expanded;
+        button.textContent=labels[expanded?1:0]+" ("+count+")";
+      });
+      insertBefore.parentNode.insertBefore(button,insertBefore);
+    }
+    if(site==="werkbijons") {
+      definition.map.querySelectorAll(".netherlands-map__province-list").forEach(function(list){
+        var panel=list.closest(".netherlands-map__province-panel");
+        if(panel&&!panel.matches("details"))collapse(list,list,instance.config.map.regions.length);
+      });
+    }
+    if(site==="fachmeister") {
+      definition.map.querySelectorAll("table").forEach(function(table){
+        var heading=table.previousElementSibling;
+        if(!heading||!/Bundesländer/i.test(heading.textContent)||table.closest("details"))return;
+        collapse(table,table,instance.config.map.regions.length);
+      });
+    }
+  }
   function handleCompactClick(event) {
     if(!current?.compactCatalog)return;
     var target=event.target?.nodeType===3?event.target.parentElement:event.target;
@@ -160,6 +283,32 @@
       current.compactExpanded=false;
       requestAnimationFrame(function(){if(current)applyCompactCatalog(current);});
     }
+  }
+  function handleHomeTradeClick(event) {
+    if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+    var target=event.target?.nodeType===3?event.target.parentElement:event.target;
+    var link=target?.closest?.("a[data-nmf-category]");
+    if(!link||link.target==="_blank"||link.hasAttribute?.("download")||!current)return;
+    var categoryId=String(link.getAttribute("data-nmf-category")||"");
+    var category=current.config.categories.find(function(row){return String(row.id)===categoryId;});
+    if(!category||!current.region)return;
+    event.preventDefault();
+    event.stopPropagation();
+    current.abort?.abort();
+    current.category=category.id;
+    current.subcategory="";
+    current.view.setRegion(current.region);
+    current.view.setCategory(current.category);
+    saveSelection();
+    var instance=current;
+    loadSubcategories(instance,"").then(function(){
+      if(current===instance&&instance.category===category.id)return submit();
+    }).then(function(){
+      if(current!==instance)return;
+      var status=instance.root.querySelector(".nmf-status")||instance.root;
+      status.scrollIntoView?.({behavior:"smooth",block:"center"});
+      status.focus?.({preventScroll:true});
+    });
   }
   function findNativeMap(config) {
     if(!config.map) return null;
@@ -217,10 +366,13 @@
     return found;
   }
   async function submit() {
+    if(!current)return;
     var instance=current,config=instance.config;
     var region=config.map.regions.find(function(row){return row.id===instance.region;});
     var category=config.categories.find(function(row){return row.id===instance.category;});
-    if(!region||!category)return;
+    if(!region||!category||instance.subcategoryLoading||instance.subcategoryError)return;
+    var subcategory=instance.subcategories?.find(function(row){return row.id===instance.subcategory;});
+    if(instance.subcategory&&!subcategory)return;
     instance.abort?.abort();instance.abort=new AbortController();
     var request=++instance.request;
     instance.view.setState("loading",[]);
@@ -229,11 +381,13 @@
       var hosted=base.hostname.replace(/^www\./,"")===live.hostname.replace(/^www\./,"");
       // The preview reads the real, public Loopia approval feed, never seeded preview people.
       var url=new URL("php/map-master-search.php",hosted?base:live);url.searchParams.set("country",config.code);
+      url.searchParams.set("region",instance.region);url.searchParams.set("category",instance.category);
+      if(subcategory)url.searchParams.set("subcategory",subcategory.id);
       var response=await requestFetch(url,{cache:"no-store",headers:{Accept:"application/json"},signal:instance.abort.signal});
       if(!response.ok)throw Error("Public search unavailable");
       var rows=core.validateFeed(await response.json(),config.code);
       if(current!==instance||instance.request!==request)return;
-      var items=core.filterMasters(rows,region,category);
+      var items=core.filterMasters(rows,region,category,subcategory);
       instance.view.setState(items.length?"ready":"empty",items);
     } catch(error) {
       if(error.name!=="AbortError"&&current===instance&&instance.request===request)instance.view.setState("error",[]);
@@ -307,7 +461,7 @@
     if(!native && !(config.prelaunch && r==="/")) {cleanup();return;}
     if(current && (current.config!==config || !document.body.contains(current.root)))cleanup();
     if(current) {
-      current.native=native;bindNative(current);applyCompactCatalog(current);return;
+      current.native=native;bindNative(current);applyCompactCatalog(current);applyCompactRegionLists(current);return;
     }
     var mount=document.createElement("div");mount.dataset.unifiedMapSearch=config.code;
     if(native) {
@@ -327,18 +481,25 @@
     var params=query(),region=params.get("region")||params.get("county")||"",category=params.get("category")||"";
     var regionOption=config.map.regions.find(function(row){return [row.id,row.name].concat(row.aliases||[]).map(core.normalize).includes(core.normalize(region));});
     current={config:config,native:native,root:mount,region:regionOption?.id||"",
-      category:config.categories.some(function(row){return row.id===category;})?category:"",request:0};
+      category:config.categories.some(function(row){return row.id===category;})?category:"",
+      subcategory:params.get("subcategory")||"",subcategories:[],request:0};
     var instance=current;
     applyCompactCatalog(instance);
+    applyCompactRegionLists(instance);
+    var copy=Object.assign({},config.copy),childCopy=subcategoryCopy[config.locale]||subcategoryCopy[config.code];
+    ["subcategory","chooseParent","allSubcategories","noSubcategories","subcategoryError"].forEach(function(key,index){copy[key]=childCopy[index];});
     instance.view=window.NetworkMapFinderView.create(mount,{
-      copy:config.copy,regions:config.map.regions,categories:config.categories,selectedRegion:instance.region,
+      code:config.code,copy:copy,regions:config.map.regions,categories:config.categories,selectedRegion:instance.region,
       selectedCategory:instance.category,map:native?null:config.map,
       onRegion:function(id) {
         chooseRegion(instance,id);
       },
-      onCategory:function(id){if(current===instance){instance.category=id;invalidate();}},
+      onCategory:function(id){if(current===instance){instance.category=id;instance.subcategory="";invalidate();loadSubcategories(instance,"");}},
+      onSubcategory:function(id){if(current===instance){instance.subcategory=id;invalidate();}},
+      onSubcategoryRetry:function(){loadSubcategories(instance,instance.subcategory);},
       onSubmit:submit
     });
+    loadSubcategories(instance,instance.subcategory);
     if(!native&&config.map.source) {
       var credit=document.createElement("small"),source=document.createElement("a"),license=document.createElement("a");
       credit.className="nmf-map-credit";
@@ -358,4 +519,5 @@
   window.addEventListener("hashchange",schedule);
   window.addEventListener("popstate",schedule);
   document.addEventListener("click",handleCompactClick,true);
+  document.addEventListener("click",handleHomeTradeClick,true);
 })( );

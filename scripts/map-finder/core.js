@@ -21,17 +21,26 @@
     var aliases = [option.id, option.name].concat(option.aliases || []).map(normalize);
     return values(row, keys).some(function (value) { return aliases.indexOf(value) >= 0; });
   }
-  function filterMasters(rows, region, category) {
+  function matchesSubcategory(row, subcategory) {
+    if (!subcategory) return true;
+    var tokens=values(row, ["subcategory", "subcategoryId", "subcategory_id", "subCategory", "subcategories", "subcategoryIds"]);
+    (Array.isArray(row.subcategories)?row.subcategories:[]).forEach(function(item){
+      if(item && typeof item==="object")tokens.push.apply(tokens,values(item,["id","slug","name"]));
+    });
+    return [subcategory.id,subcategory.name].concat(subcategory.aliases||[]).map(normalize).some(function(value){return tokens.includes(value);});
+  }
+  function filterMasters(rows, region, category, subcategory) {
     if (!region || !category) return [];
     return rows.filter(function (row) {
       return matches(row, ["county", "region", "countyId", "regionId"], region) &&
-        matches(row, ["category", "categoryId", "category_id", "specialty", "categories", "categoryIds"], category);
+        matches(row, ["category", "categoryId", "category_id", "specialty", "categories", "categoryIds"], category) &&
+        matchesSubcategory(row, subcategory);
     }).map(function (row) {
       // Public projection only: never forward contact fields, hidden approval data or raw HTML to the renderer.
-      return { id: String(row.id), title: row.title, category: category.name, county: region.name,
+      return { id: String(row.id), title: row.title, category: category.name, subcategory: subcategory?.name||"", county: region.name,
         city: typeof row.city === "string" ? row.city : "",
         summary: typeof row.shortDescription === "string" ? row.shortDescription : typeof row.summary === "string" ? row.summary : "" };
     });
   }
-  global.NetworkMapFinderCore = { normalize: normalize, validateFeed: validateFeed, filterMasters: filterMasters };
+  global.NetworkMapFinderCore = { normalize: normalize, validateFeed: validateFeed, filterMasters: filterMasters, matchesSubcategory: matchesSubcategory };
 })(typeof window === "object" ? window : globalThis);

@@ -7,12 +7,17 @@
     var copy = options.copy || {};
     var selectedRegion = options.selectedRegion || "";
     var selectedCategory = options.selectedCategory || "";
+    var selectedSubcategory = options.selectedSubcategory || "";
+    var subcategories = [];
+    var subcategoryLoading = false;
+    var subcategoryFailed = false;
     var state = "idle";
     var items = [];
     var alive = true;
     var wrapper = document.createElement("section");
     wrapper.className = "network-map-finder";
     wrapper.setAttribute("aria-label", copy.title || "");
+    if (options.code !== "hu") wrapper.tabIndex = -1;
 
     function node(tag, className, text) {
       var el = document.createElement(tag);
@@ -49,11 +54,32 @@
     optionList(categorySelect, options.categories, copy.chooseCategory, selectedCategory);
     categoryLabel.appendChild(categorySelect);
 
+    var subcategoryLabel = node("label", "nmf-field");
+    subcategoryLabel.appendChild(node("span", "nmf-label", copy.subcategory));
+    var subcategorySelect = node("select", "nmf-select");
+    subcategorySelect.setAttribute("aria-label", copy.subcategory || "");
+    subcategorySelect.setAttribute("data-testid", "nmf-subcategory");
+    optionList(subcategorySelect, [], copy.chooseParent, "");
+    subcategorySelect.disabled = true;
+    subcategoryLabel.appendChild(subcategorySelect);
+    var subcategoryError = node("span", "nmf-subcategory-error", copy.subcategoryError);
+    subcategoryError.setAttribute("role", "alert");
+    subcategoryError.hidden = true;
+    var subcategoryRetry = node("button", "nmf-retry", copy.retry);
+    subcategoryRetry.type = "button";
+    subcategoryRetry.hidden = true;
+    subcategoryRetry.addEventListener("click", function () {
+      if (typeof options.onSubcategoryRetry === "function") options.onSubcategoryRetry();
+    });
+    subcategoryLabel.appendChild(subcategoryError);
+    subcategoryLabel.appendChild(subcategoryRetry);
+
     var submit = node("button", "nmf-submit", copy.show);
     submit.type = "submit";
     submit.disabled = !(selectedRegion && selectedCategory);
     form.appendChild(regionLabel);
     form.appendChild(categoryLabel);
+    form.appendChild(subcategoryLabel);
     form.appendChild(submit);
     wrapper.appendChild(form);
 
@@ -85,6 +111,7 @@
     status.setAttribute("role", "status");
     status.setAttribute("aria-live", "polite");
     status.setAttribute("aria-atomic", "true");
+    if (options.code !== "hu") status.tabIndex = -1;
     wrapper.appendChild(status);
     var results = node("div", "nmf-results");
     results.setAttribute("aria-label", copy.results || "");
@@ -94,7 +121,8 @@
     function syncSelection() {
       regionSelect.value = selectedRegion;
       categorySelect.value = selectedCategory;
-      submit.disabled = !(selectedRegion && selectedCategory) || state === "loading";
+      subcategorySelect.value = selectedSubcategory;
+      submit.disabled = !(selectedRegion && selectedCategory) || state === "loading" || subcategoryLoading || subcategoryFailed;
       mapButtons.forEach(function (entry) {
         var active = entry.region.id === selectedRegion;
         entry.path.classList.toggle("is-selected", active);
@@ -117,6 +145,7 @@
     function chooseCategory(id) {
       if (id === selectedCategory) return;
       selectedCategory = id;
+      selectedSubcategory = "";
       clearResults();
       state = "idle";
       syncSelection();
@@ -182,6 +211,13 @@
 
     regionSelect.addEventListener("change", function () { chooseRegion(regionSelect.value, true); });
     categorySelect.addEventListener("change", function () { chooseCategory(categorySelect.value); });
+    subcategorySelect.addEventListener("change", function () {
+      selectedSubcategory = subcategorySelect.value;
+      clearResults();
+      state = "idle";
+      syncSelection();
+      if (typeof options.onSubcategory === "function") options.onSubcategory(selectedSubcategory);
+    });
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       if (!selectedRegion || !selectedCategory || submit.disabled) return;
@@ -203,6 +239,29 @@
       setRegion: function (id) {
         if (!alive) return;
         chooseRegion(id || "", false);
+      },
+      setCategory: function (id) {
+        if (!alive || selectedCategory === id) return;
+        selectedCategory = id || "";
+        selectedSubcategory = "";
+        clearResults();
+        state = "idle";
+        syncSelection();
+      },
+      setSubcategories: function (list, selected, loading, error) {
+        if (!alive) return;
+        subcategoryLoading = !!loading;
+        subcategoryFailed = !!error;
+        subcategories = Array.isArray(list) ? list : [];
+        selectedSubcategory = subcategories.some(function(row){return row.id === selected;}) ? selected : "";
+        subcategorySelect.replaceChildren();
+        var caption = !selectedCategory ? copy.chooseParent : loading ? copy.loading :
+          error ? copy.subcategoryError : subcategories.length ? copy.allSubcategories : copy.noSubcategories;
+        optionList(subcategorySelect, subcategories, caption, selectedSubcategory);
+        subcategorySelect.disabled = !selectedCategory || loading || error || !subcategories.length;
+        subcategoryError.hidden = !error;
+        subcategoryRetry.hidden = !error;
+        syncSelection();
       },
       setState: setState,
       destroy: function () {

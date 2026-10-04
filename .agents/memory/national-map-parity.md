@@ -26,3 +26,15 @@ A testvéroldalak főoldali interaktív térképes keresőjének tartalma és m�
 **Why:** A tulajdonos ismételten javította a félreértést: „a kategória leírásokat ne tedd egy oldalra annak a kategória van a helye a második menü pont”, és „tartalomnak és a működésnek is teljesen ugyanaznak kell lenni”.
 
 **How to apply:** Az éles magyar felület legyen a referencia, ne egy régi forrásfájl vagy egy pusztán betöltött közös script. A főoldalon térkép és kompakt szakmaválasztó legyen a magyar csoportváltási és listabővítési működéssel, leírások nélkül. A helyi nyelv, földrajz és jóváhagyott kategóriakészlet maradjon; a teljes leírásokat a Kategóriák menüpont oldalain őrizd meg és ellenőrizd.
+
+A térképes blokk mérete, nagy monitoros kerete és kezdeti összecsukott állapota is az egyezés része. Megye/régió kiválasztása után a három főcsoportból választott szakma a megfelelő hirdetések kereséséhez vezessen.
+
+**Why:** A tulajdonos ismételten kifogásolta a nagy térképet, a széles keretet és a kezdetben kinyitott tartományokat. A szakmalista nyolc elemre korlátozása önmagában nem teljesítette az utasítását.
+
+**How to apply:** A tényleges éles magyar blokk méreteit, induló állapotát és végigkattintott keresési útját hasonlítsd össze nagy monitoron is. A pusztán működő listabővítést ne nevezd teljes megjelenési és működési egyezésnek.
+
+Az alkategória-választás minden kereső követelménye: a főoldali térképes keresőben is szerepeljen, ne csak a külön mester-, munkabörze- és munkakereső oldalon.
+
+**Why:** A tulajdonos ismételten jelezte: „hiányzik minden keresőből az alkategória rész”, és a már elkészült működés átvitelét kérte.
+
+**How to apply:** A saját ország meglévő kategóriájához tartozó alkategóriákat használd. Szülőváltás törölje a régi alkategóriát, a szűrés és az URL őrizze a választást, újratöltéskor is. A főoldali és külön szerepköri keresőket éles felületen ellenőrizd.

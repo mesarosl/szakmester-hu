@@ -115,7 +115,7 @@ export function CountryRegionSlot({ code, locale, href, selectedRegion, onRegion
       </div>
       <div className="country-home-map"><CountryRegionMap countryCode={code} selectedRegion={selectedRegion} onRegionSelect={onRegionSelect} formatRegion={formatRegion} labels={{legend:labels.legend,hover:labels.hover,selected:labels.selected,chooseRegion:labels.chooseRegion,mapUnavailable:labels.unavailable}}/></div>
     </div>
-    <CountryHomeCategoryBrowser locale={locale as CountryLocale} groups={groups} categories={categories} indexHref={categoryIndexHref}/>
+    <CountryHomeCategoryBrowser locale={locale as CountryLocale} groups={groups} categories={categories} indexHref={categoryIndexHref} mastersHref={href} selectedRegion={selectedRegion}/>
   </section>;
 }
 
