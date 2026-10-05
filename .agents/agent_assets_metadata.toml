@@ -1853,3 +1853,17 @@ mtime_ms = 1791196641370
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/6b9083bd-fc4e-4013-a9f7-8ababcbb1bfc/98a1e37b-73a6-475c-a430-ba5f6ffdf70f"
 storage_version_token = "1791196669651399"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "3uDTDuBkQFj23Y_L3T2N-"
+uri = "file://attached_assets/footer-audit/www.szakmester.hu_-mobile.jpg"
+type = "image"
+title = "Javított éles lábléc – mobilos zászlósáv"
+description = "A szakmester.hu Loopia-éles oldaláról készült ellenőrzött kép: mind a 13 ország zászlója és neve olvasható."
+logical_id = "70f8ad19-f096-43a2-87a6-65cf737a1fe0"
+content_hash = "sha256:4bc26a7766d2ff537ca6f6db806009fc6f8bd01bb40fc1d0405332c5c5faec55"
+size = 48699
+mtime_ms = 1791204273849
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/70f8ad19-f096-43a2-87a6-65cf737a1fe0/63501c4e-352d-40bc-ba79-dfaf35ffa2eb"
+storage_version_token = "1791204441481478"
+content_type = "image/jpeg"

@@ -9,6 +9,12 @@ A közös országos felület változását ne tekintsd ellenőrzöttnek pusztán
 
 **How to apply:** Több országot használó közös komponensnél legyen külön közös-könyvtár és fogyasztói ellenőrzés. Az azonos specifikusságú régi lapozó CSS-t egy másodszori stílusimport felülírhatja; az illusztrált változatot külön, összetett osztályszelektorral és szűk képernyőn is ellenőrizd.
 
+A mobilos grid-felülírás specifikussága érje el az asztali szabályét; a betöltött képek száma nem bizonyítja a szövegek olvashatóságát.
+
+**Why:** A láblécben mind a 13 zászló betöltődött és nem volt vízszintes túlcsordulás, de egy erősebb asztali szabály megtartotta a képek kétsoros elhelyezését. A zászlók ráfedtek az országnévre; ezt csak a tényleges mobilképen lehetett észrevenni.
+
+**How to apply:** A változott töréspontot nézd meg képen is. Ellenőrizd a kép és felirat egymáshoz viszonyított helyét, ne csak a kártyaszámot, képméretet és betöltési állapotot.
+
 A fejléc szüneteltetési felirata önmagában nem szünetelteti a közvetlen régi regisztrációs űrlapokat.
 
 **Why:** Országos szerepkör-tájékoztatók mellett régi közvetlen útvonalon még aktív küldési kezelő maradhatott.
