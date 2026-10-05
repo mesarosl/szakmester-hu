@@ -12,6 +12,9 @@ const files = ["RateLimiter.php", "HoneypotMiddleware.php", "fake_response.php",
   "content-protection.js", "config.php", "bootstrap.php"];
 
 async function publish() {
+  if (Object.values(require("./activation.json")).some(Boolean)) {
+    throw new Error("Refusing inactive preparation after approved activation; use the guarded release scripts");
+  }
   const config = execFileSync("php", ["-r",
     '$c=require $argv[1];echo $c["enabled"]===false&&$c["frontendEnabled"]===false?"inactive":"active";',
     path.join(__dirname, "module/config.php")], { encoding: "utf8" });

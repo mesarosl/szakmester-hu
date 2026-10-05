@@ -17,7 +17,102 @@
     <meta name="twitter:description" content="În curând, masterbun.ro va aduce mai aproape meșterii români, proiectele, oportunitățile de lucru și produsele lor." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script defer src="./js/tips-paper-theme-loader.js"></script>
-  </head>
+  <style data-site-content-protection="true">/* Inactive until the explicitly enabled script adds this class. */
+html.site-content-protected body,
+html.site-content-protected body * {
+  -webkit-user-select: none;
+  user-select: none;
+}
+/* Editable fields and deliberate exceptions keep normal copy/cut/selection. */
+html.site-content-protected input,
+html.site-content-protected textarea,
+html.site-content-protected select,
+html.site-content-protected [role="textbox"],
+html.site-content-protected [role="textbox"] *,
+html.site-content-protected [contenteditable]:not([contenteditable="false"]),
+html.site-content-protected [contenteditable]:not([contenteditable="false"]) *,
+html.site-content-protected [data-allow-copy],
+html.site-content-protected [data-allow-copy] *,
+html.site-content-protected [data-content-protection-exempt],
+html.site-content-protected [data-content-protection-exempt] * {
+  -webkit-user-select: text;
+  user-select: text;
+}
+</style>
+<script data-content-protection="true" data-enabled="true">(function () {
+  "use strict";
+  if (window.SiteContentProtection) return;
+  var started = false;
+  var observer = null;
+  var editable = 'input, textarea, select, [role="textbox"], [contenteditable]:not([contenteditable="false"]), [data-allow-copy], [data-content-protection-exempt]';
+  var excluded = /\/(?:admin[^/]*|moderator[^/]*|php|api|auth|login|logout|belepes|belépés|regisztracio|regisztráció|register|registration|account|fiok|fiók|preview|anmelden|registrieren|registrierung|konto|inloggen|registratie|autentificare|inregistrare|înregistrare|cont|logowanie|rejestracja|prijava|registracija|nalog|racun|račun|најава|регистрација)(?:[/._-]|$|[?#])/i;
+
+  function exemptRoute() {
+    var route = window.location.pathname + "/" + window.location.hash.replace(/^#/, "");
+    try { route = decodeURIComponent(route); } catch (_) { /* Invalid escapes remain literal. */ }
+    return excluded.test(route) || document.body?.hasAttribute("data-content-protection-exempt");
+  }
+  function sync() {
+    document.documentElement.classList.toggle("site-content-protected", started && !exemptRoute());
+  }
+  function exemptEvent(event) {
+    var nodes = typeof event.composedPath === "function" ? event.composedPath() : [event.target];
+    return nodes.some(function (node) { return node instanceof Element && node.closest(editable); });
+  }
+  function applies(event) {
+    sync();
+    return started && !exemptRoute() && !exemptEvent(event);
+  }
+  function keyboard(event) {
+    sync();
+    if (!started || exemptRoute()) return;
+    var key = String(event.key).toLowerCase();
+    if (key === "f12" || ((event.ctrlKey || event.metaKey) && key === "u")
+        || ((event.ctrlKey || event.metaKey) && ["c", "x"].includes(key) && !exemptEvent(event))) {
+      event.preventDefault();
+    }
+  }
+  function clipboard(event) { if (applies(event)) event.preventDefault(); }
+  function contextMenu(event) {
+    if (!applies(event)) return;
+    if (event.target instanceof Element && event.target.closest("img, picture, canvas, image")) event.preventDefault();
+  }
+  function activate(options) {
+    // No activation by simply importing this file or passing an omitted/truthy flag.
+    if (!options || options.enabled !== true) return false;
+    if (started) return true;
+    started = true;
+    document.addEventListener("keydown", keyboard, true);
+    document.addEventListener("copy", clipboard, true);
+    document.addEventListener("cut", clipboard, true);
+    document.addEventListener("selectstart", clipboard, true);
+    document.addEventListener("contextmenu", contextMenu, true);
+    window.addEventListener("hashchange", sync);
+    window.addEventListener("popstate", sync);
+    // React/Wouter navigation changes the DOM without always emitting popstate.
+    observer = new MutationObserver(sync);
+    observer.observe(document.documentElement, { childList: true, subtree: true });
+    sync();
+    return true;
+  }
+  function deactivate() {
+    started = false;
+    document.removeEventListener("keydown", keyboard, true);
+    document.removeEventListener("copy", clipboard, true);
+    document.removeEventListener("cut", clipboard, true);
+    document.removeEventListener("selectstart", clipboard, true);
+    document.removeEventListener("contextmenu", contextMenu, true);
+    window.removeEventListener("hashchange", sync);
+    window.removeEventListener("popstate", sync);
+    observer?.disconnect();
+    observer = null;
+    sync();
+  }
+  window.SiteContentProtection = Object.freeze({ activate: activate, deactivate: deactivate });
+  if (document.currentScript?.dataset.enabled === "true") activate({ enabled: true });
+})();
+</script>
+</head>
   <link rel="stylesheet" href="./css/ad-slider-trial.css" />
   <script defer src="./js/ad-slider-trial.js"></script>
   <script defer data-site="masterbun.ro" data-market="ro" data-api="https://www.szakmester.hu/php/ad-slider.php" src="./js/network-ad-slider.js?v=package-modern-5"></script>

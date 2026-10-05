@@ -69,7 +69,8 @@ for (const kind of ["input", "textarea", "select", "editable", "allow", "textbox
 assert.equal(test.event("keydown", { key: "F12", target: new TestElement("input") }), true);
 assert.equal(test.event("contextmenu", { target: new TestElement("img") }), true);
 assert.equal(test.event("contextmenu"), false, "Right click on ordinary text was blocked");
-for (const route of ["/admin", "/admin-login.php", "/php/video/preview.php", "/regisztracio", "/account", "/login.php", "/%61dmin"]) {
+for (const route of ["/admin", "/admin-login.php", "/php/video/preview.php", "/regisztracio", "/account",
+  "/account-jelentkezes.php", "/inloggen", "/registratie", "/anmelden", "/autentificare", "/logowanie", "/prijava", "/login.php", "/%61dmin"]) {
   test.window.location.pathname = "/szakmester" + route;
   test.mutate();
   assert.equal(test.classes.size, 0, "Exempt route still disabled CSS selection");

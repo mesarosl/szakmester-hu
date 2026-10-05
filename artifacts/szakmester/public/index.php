@@ -1,4 +1,8 @@
 <?php
+// SITE CONTENT PROTECTION PHP
+require_once __DIR__ . '/php/content-protection/guard.php';
+\Szakmester\Security\guardPublicDocument();
+
 // ═══════════════════════════════════════════════════════════
 //  Szakmester.hu — Dinamikus SEO meta injector v2
 //  Placeholder-alapú str_replace — Loopia PHP 7/8 kompatibilis
@@ -399,4 +403,4 @@ header('Pragma: no-cache');
 header('Expires: 0');
 header('Vary: Accept-Encoding');
 
-echo $html;
+echo \Szakmester\Security\protectHtml($html);

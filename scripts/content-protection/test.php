@@ -50,6 +50,13 @@ try {
     expectProtection((fileperms($root . '/state') & 0777) === 0700, 'Private directory permissions');
     expectProtection((fileperms($records[0]) & 0777) === 0600, 'Private file permissions');
     expectProtection(!str_contains(file_get_contents($records[0]), '192.0.2.'), 'Raw IP persisted');
+    $quota = new RateLimiter($root . '/quota', 10, 1, 60, '', 1, 3600);
+    $quota->check('192.0.2.30', 100);
+    rejectProtection(fn() => $quota->check('192.0.2.31', 100), 'Client capacity silently exceeded');
+    $old = glob($root . '/quota/*.json')[0];
+    touch($old, time() - 3700); clearstatcache();
+    expectProtection(!$quota->check('192.0.2.31', 100)['suspected'] && !file_exists($old), 'Stale counters were not safely reclaimed');
+    expectProtection(count(glob($root . '/quota/*.json')) === 1, 'Cleanup escaped capacity');
 
     $base = ['REQUEST_METHOD' => 'GET', 'REQUEST_URI' => '/', 'REMOTE_ADDR' => '192.0.2.10'];
     foreach (['/', '/kategoria', '/kategoria/index.html', '/index.php', '/public-profile.php', '/kategoria?q=1'] as $path) {
@@ -57,7 +64,8 @@ try {
     }
     foreach (['/admin', '/admin/index.html', '/szakmester/admin', '/%61dmin',
         '/admin-login.php', '/php/public-workers.php', '/api/workers', '/login', '/login.php', '/register.php',
-        '/belepes', '/regisztracio', '/account', '/preview', '/assets/app.js',
+        '/belepes', '/regisztracio', '/account', '/account-jelentkezes.php', '/inloggen', '/registratie',
+        '/anmelden', '/autentificare', '/logowanie', '/prijava', '/preview', '/assets/app.js',
         '/style.css', '/photo.webp', '/data/list.json', '/favicon.ico'] as $path) {
         expectProtection(!HoneypotMiddleware::isPublicDocument(array_replace($base, ['REQUEST_URI' => $path])), 'Excluded route counted: ' . $path);
     }

@@ -1,3 +1,14 @@
+# BEGIN SITE CONTENT PROTECTION
+RewriteEngine On
+RewriteCond %{REQUEST_URI} !^/(?:admin[^/]*|moderator[^/]*|php|api|data[^/]*|assets|images|flags|icons|js|css|uploads|auth|login|logout|belepes|regisztracio|register|registration|account|fiok|preview|anmelden|registrieren|konto|inloggen|registratie|autentificare|inregistrare|cont|logowanie|rejestracja|prijava|registracija|nalog|racun)(?:[/._-]|$) [NC]
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule \.html$ php/content-protection/document.php [L]
+RewriteCond %{REQUEST_URI} !^/(?:admin[^/]*|moderator[^/]*|php|api|data[^/]*|assets|images|flags|icons|js|css|uploads|auth|login|logout|belepes|regisztracio|register|registration|account|fiok|preview|anmelden|registrieren|konto|inloggen|registratie|autentificare|inregistrare|cont|logowanie|rejestracja|prijava|registracija|nalog|racun)(?:[/._-]|$) [NC]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_FILENAME}/index.php !-f
+RewriteCond %{REQUEST_FILENAME}/index.html -f
+RewriteRule ^ php/content-protection/document.php [L]
+# END SITE CONTENT PROTECTION
 DirectoryIndex index.php index.html
 RewriteEngine On
 RewriteCond %{REQUEST_FILENAME} -f

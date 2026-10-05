@@ -10,9 +10,12 @@ final class RateLimiter
         private readonly int $limit = 10,
         private readonly float $windowSeconds = 1.0,
         private readonly int $cooldownSeconds = 60,
-        private readonly string $documentRoot = ''
+        private readonly string $documentRoot = '',
+        private readonly int $maxClients = 5000,
+        private readonly int $retentionSeconds = 3600
     ) {
-        if ($limit < 1 || $limit > 1000 || $windowSeconds <= 0 || $cooldownSeconds < 1) {
+        if ($limit < 1 || $limit > 1000 || $windowSeconds <= 0 || $cooldownSeconds < 1
+            || $maxClients < 1 || $retentionSeconds < $cooldownSeconds) {
             throw new \InvalidArgumentException('INVALID_RATE_LIMIT');
         }
     }
@@ -60,7 +63,43 @@ final class RateLimiter
         if (strlen($packed) === 16 && substr($packed, 0, 12) === str_repeat("\0", 10) . "\xff\xff") {
             $packed = substr($packed, 12);
         }
-        $file = $this->prepareDirectory() . '/' . hash('sha256', $packed) . '.json';
+        $directory = $this->prepareDirectory();
+        // Cleanup and creation share a registry lock with ALL active counter users.
+        // A deleted counter cannot leave a waiting process writing to an orphan inode.
+        $registry = @fopen($directory . '/.registry.lock', 'c+b');
+        if ($registry === false) throw new \RuntimeException('RATE_STORE_UNAVAILABLE');
+        $registryLocked = false;
+        try {
+            if (!@chmod($directory . '/.registry.lock', 0600)) throw new \RuntimeException('RATE_STORE_PERMISSIONS');
+            for ($attempt = 0; $attempt < 40; $attempt++) {
+                if (flock($registry, LOCK_EX | LOCK_NB)) { $registryLocked = true; break; }
+                usleep(5000);
+            }
+            if (!$registryLocked) throw new \RuntimeException('RATE_STORE_BUSY');
+            return $this->checkLocked($directory, $packed, $now);
+        } finally {
+            if ($registryLocked) flock($registry, LOCK_UN);
+            fclose($registry);
+        }
+    }
+
+    private function checkLocked(string $directory, string $packed, ?float $now): array
+    {
+        $file = $directory . '/' . hash('sha256', $packed) . '.json';
+        if (!file_exists($file)) {
+            $files = glob($directory . '/*.json');
+            if ($files === false) throw new \RuntimeException('RATE_STORE_UNAVAILABLE');
+            $removed = 0;
+            foreach ($files as $candidate) {
+                if ($removed >= 64) break; // Bounded opportunistic cleanup, no scheduler.
+                if (preg_match('/^[a-f0-9]{64}\.json$/D', basename($candidate))
+                    && !is_link($candidate) && filemtime($candidate) < time() - $this->retentionSeconds) {
+                    if (!unlink($candidate)) throw new \RuntimeException('RATE_STORE_CLEANUP_FAILED');
+                    $removed++;
+                }
+            }
+            if (count($files) - $removed >= $this->maxClients) throw new \RuntimeException('RATE_STORE_CAPACITY');
+        }
         if (is_link($file)) throw new \RuntimeException('INVALID_RATE_STORE_FILE');
         $handle = @fopen($file, 'c+b');
         if ($handle === false) throw new \RuntimeException('RATE_STORE_UNAVAILABLE');

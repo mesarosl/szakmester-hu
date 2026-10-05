@@ -12,7 +12,9 @@ return new \Szakmester\Security\HoneypotMiddleware(
         $contentProtectionConfig['limit'],
         $contentProtectionConfig['windowSeconds'],
         $contentProtectionConfig['cooldownSeconds'],
-        (string)($_SERVER['DOCUMENT_ROOT'] ?? '')
+        (string)($_SERVER['DOCUMENT_ROOT'] ?? ''),
+        $contentProtectionConfig['maxClients'] ?? 5000,
+        $contentProtectionConfig['retentionSeconds'] ?? 3600
     ),
     $contentProtectionConfig['enabled'],
     $contentProtectionConfig['frontendEnabled']

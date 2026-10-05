@@ -1811,3 +1811,45 @@ mtime_ms = 1791145870868
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/570ec1e0-1c2c-4a26-9f6d-cfdf2c29dd7b/d02fa486-ca47-4e52-a0e8-ce5005058414"
 storage_version_token = "1791145953877780"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "oyus321hC0vHMB6tkGw1Y"
+uri = "file://attached_assets/regisztracio-mester.jpg"
+type = "image"
+title = "1. Mesterregisztráció"
+description = "Munkaterületi előnézet: az első lépés az e-mail-cím igazolása; a részletes adatlap később következik."
+logical_id = "ae9aa253-3dba-45e7-a870-b735d3674a50"
+content_hash = "sha256:eb415068007ff963b0478f438011e52f0f0c5ab0e53b91443bac571e21c05de3"
+size = 117564
+mtime_ms = 1791196552702
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/ae9aa253-3dba-45e7-a870-b735d3674a50/283764d0-74d1-403a-93ce-21846417ea05"
+storage_version_token = "1791196668027255"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "9TTrDJHIfcrj6649QWUBK"
+uri = "file://attached_assets/regisztracio-munkakereso.jpg"
+type = "image"
+title = "2. Munkát kereső regisztráció"
+description = "Munkaterületi előnézet, 1/4 lépés: név, nyilvános becenév és rövid bemutatkozás, adatvédelmi tájékoztatóval."
+logical_id = "d64c251b-659d-4ac5-9f3e-61cc8df05abf"
+content_hash = "sha256:9f27e23892240dfc2f02176bf6316171705072cafca59b519de106e2f7a7c608"
+size = 191733
+mtime_ms = 1791196636694
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/d64c251b-659d-4ac5-9f3e-61cc8df05abf/9bf10616-c826-4a86-8246-f244a02e667c"
+storage_version_token = "1791196668811829"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "lqHjix3p8a8nVdRWVVzK2"
+uri = "file://attached_assets/regisztracio-megrendelo.jpg"
+type = "image"
+title = "3. Megrendelői regisztráció"
+description = "Munkaterületi előnézet: név, e-mail-cím, jelszó és jelszóismétlés; a további adatok külön nyithatók meg."
+logical_id = "6b9083bd-fc4e-4013-a9f7-8ababcbb1bfc"
+content_hash = "sha256:832b1f765070fa10636bbc043a9def58a52fd1854071a682de62041d7836a5d5"
+size = 192538
+mtime_ms = 1791196641370
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/6b9083bd-fc4e-4013-a9f7-8ababcbb1bfc/98a1e37b-73a6-475c-a430-ba5f6ffdf70f"
+storage_version_token = "1791196669651399"
+content_type = "image/jpeg"

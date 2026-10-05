@@ -11,6 +11,8 @@ return [
     'limit' => 10,
     'windowSeconds' => 1.0,
     'cooldownSeconds' => 60,
+    'maxClients' => 5000,
+    'retentionSeconds' => 3600,
     // Loopia: /<domain>/private-data, outside /<domain>/public_html.
     'storageDirectory' => dirname(__DIR__, 3) . '/private-data/content-protection',
 ];

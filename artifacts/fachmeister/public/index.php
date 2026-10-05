@@ -1,4 +1,8 @@
 <?php
+// SITE CONTENT PROTECTION PHP
+require_once __DIR__ . '/php/content-protection/guard.php';
+\Szakmester\Security\guardPublicDocument();
+
 // Fachmeister.eu — Static React SPA entry point
 // Loopia Apache+PHP shared hosting compatible
 header('Content-Type: text/html; charset=UTF-8');
@@ -28,4 +32,4 @@ try {
     exit;
 }
 
-echo $html;
+echo \Szakmester\Security\protectHtml($html);

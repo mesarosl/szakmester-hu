@@ -1,0 +1,12 @@
+{
+  "verifiedOn": "2026-10-05",
+  "sites": {
+    "szakmester": { "frontend": true, "backend": true },
+    "fachmeister": { "frontend": true, "backend": true },
+    "mojmajstor": { "frontend": true, "backend": true },
+    "werkbijons": { "frontend": true, "backend": true },
+    "masterbun": { "frontend": true, "backend": false },
+    "dobrymistrz": { "frontend": true, "backend": false },
+    "mastrolavoro": { "frontend": false, "backend": false, "prepared": true }
+  }
+}

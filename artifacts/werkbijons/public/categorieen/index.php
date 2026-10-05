@@ -1,5 +1,9 @@
 <?php
 declare(strict_types=1);
+// SITE CONTENT PROTECTION PHP
+require_once dirname(__DIR__) . '/php/content-protection/guard.php';
+\Szakmester\Security\guardPublicDocument();
+
 
 function wbo_html($value)
 {
@@ -374,4 +378,4 @@ if (!is_string($html)) {
 
 header('Content-Type: text/html; charset=UTF-8');
 header('X-Robots-Tag: noindex, follow');
-echo wbo_apply_metadata($html, $title, $description, $canonicalPath);
+echo \Szakmester\Security\protectHtml(wbo_apply_metadata($html, $title, $description, $canonicalPath));

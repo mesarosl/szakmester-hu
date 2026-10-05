@@ -20,7 +20,7 @@ final class HoneypotMiddleware
         $path = strtolower(rawurldecode($path));
         $path = preg_replace('~/+~', '/', str_replace('\\', '/', $path));
         // These paths never receive fake HTML, irrespective of claimed browser headers.
-        if (preg_match('~/(?:admin[^/]*|moderator[^/]*|php|api|auth|login|logout|belepes|belépés|regisztracio|regisztráció|register|registration|account|fiok|fiók|preview)(?:[/.]|$)~u', $path)) {
+        if (preg_match('~/(?:admin[^/]*|moderator[^/]*|php|api|auth|login|logout|belepes|belépés|regisztracio|regisztráció|register|registration|account|fiok|fiók|preview|anmelden|registrieren|registrierung|konto|inloggen|registratie|autentificare|inregistrare|înregistrare|cont|logowanie|rejestracja|prijava|registracija|nalog|racun|račun|најава|регистрација)(?:[/._-]|$)~u', $path)) {
             return false;
         }
         $extension = strtolower(pathinfo($path, PATHINFO_EXTENSION));
@@ -68,7 +68,9 @@ final class HoneypotMiddleware
         if (!preg_match('~^/[a-zA-Z0-9/_-]*/$~D', $assetBase)) {
             throw new \InvalidArgumentException('INVALID_PROTECTION_ASSET_BASE');
         }
-        return '<link rel="stylesheet" href="' . $assetBase . 'content-protection.css">'
-            . '<script defer data-content-protection="true" data-enabled="true" src="' . $assetBase . 'content-protection.js"></script>';
+        return '<link rel="stylesheet" href="' . $assetBase . 'content-protection.css?v='
+            . substr(hash_file('sha256', __DIR__ . '/content-protection.css'), 0, 12) . '">'
+            . '<script defer data-content-protection="true" data-enabled="true" src="' . $assetBase . 'content-protection.js?v='
+            . substr(hash_file('sha256', __DIR__ . '/content-protection.js'), 0, 12) . '"></script>';
     }
 }
