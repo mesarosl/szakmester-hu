@@ -114,3 +114,9 @@ Treat a transfer timeout as potentially partial publication, not proof that no l
 **Why:** A guarded Loopia release can exceed the shell deadline after some entries already reference the new bundle. The approved new payload may therefore coexist with unchanged reviewed entries.
 
 **How to apply:** Check the live state before retrying. Resume only when each target matches either its reviewed original or its exact approved replacement, retain protected-file checks, and verify the complete target set afterward. Keep old assets available while entries are being promoted.
+
+Inactive PHP preparation can target a verified existing PHP environment without a public HTML homepage; missing entry files are part of the baseline, not a reason to create them.
+
+**Why:** A prelaunch domain may already host private PHP modules while its homepage and DNS are not ready. Requiring a public homepage for an unreferenced, disabled module can unnecessarily withdraw correctly verified preparations on other domains.
+
+**How to apply:** Verify the existing PHP environment, preserve both the contents and absence of entry/routing files, and install only the disabled module. Record FTPS byte verification separately from public HTTPS verification; DNS unavailability is a verification blocker, not proof of a bad upload or permission to launch the site.

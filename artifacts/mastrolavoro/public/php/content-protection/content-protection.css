@@ -1,0 +1,21 @@
+/* Inactive until the explicitly enabled script adds this class. */
+html.site-content-protected body,
+html.site-content-protected body * {
+  -webkit-user-select: none;
+  user-select: none;
+}
+/* Editable fields and deliberate exceptions keep normal copy/cut/selection. */
+html.site-content-protected input,
+html.site-content-protected textarea,
+html.site-content-protected select,
+html.site-content-protected [role="textbox"],
+html.site-content-protected [role="textbox"] *,
+html.site-content-protected [contenteditable]:not([contenteditable="false"]),
+html.site-content-protected [contenteditable]:not([contenteditable="false"]) *,
+html.site-content-protected [data-allow-copy],
+html.site-content-protected [data-allow-copy] *,
+html.site-content-protected [data-content-protection-exempt],
+html.site-content-protected [data-content-protection-exempt] * {
+  -webkit-user-select: text;
+  user-select: text;
+}
