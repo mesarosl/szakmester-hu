@@ -62,9 +62,9 @@ Alútvonalak egy dominen belül — NEM külön domainek a délszláv oldalaknak
 
 ## Központi kezdőoldalak és országos platformok — tulajdonosi pontosítás
 
-A fachmeister.eu központi kezdőoldala **nem** azonos az ausztriai `/at` és németországi `/de` országos oldalakkal. A mojmajstor.eu központi kezdőoldala **nem** azonos a horvát `/hrvatska`, szerb `/srbija` és többi országos oldallal. Az országos platformoldalaknak a szakmester.hu megfelelő oldalaihoz kell igazodniuk teljes tartalmi, dizájn- és funkcionális felépítésben; a nyelv, országadatok, kulcsszavak és SEO-meta az adott országra szabandók. Ne másold a központi kezdőoldal különleges elrendezését az országos változatokra, és ne értelmezd a német vagy délszláv központi kezdőoldalt a szakmester.hu közvetlen másolataként.
+A fachmeister.eu központi kezdőoldala **nem** azonos az ausztriai `/at` és németországi `/de` országos oldalakkal. A mojmajstor.eu központi kezdőoldala **nem** azonos a horvát `/hrvatska`, szerb `/srbija` és többi országos oldallal. A tulajdonos legújabb pontosítása szerint az oldalak tartalma, képei és funkciói legyenek ugyanazok, kivéve az osztrák és német oldalt, valamint a MojMajstor első oldalát. A többi országos változat alapja a szakmester.hu; a nyelv, országadatok, kulcsszavak és SEO-meta az adott országra szabandók. A zászlók egységes elrendezését és javítását a kivételként kezelt oldalakon is el kell végezni.
 
-**Why:** A tulajdonos külön pontosította, hogy az országválasztó/központi kezdőoldalak önállóak, míg az országos változatoknak a szakmester.hu oldalaival kell egyezniük; a korábbi „testvéroldal” szó ezt a két szintet összemosta.
+**Why:** A tulajdonos ismét jelezte, hogy a korábban kért közös tartalom, képek és funkciók átvezetése hiányos, a zászlók elrendezése pedig oldalonként eltér. Kifejezetten megnevezte az osztrák és német oldalt, valamint a MojMajstor első oldalát mint kivételeket, de a zászlójavítást ezeken is kérte.
 
 **How to apply:** Minden közös dizájn-/tartalom-/SEO-változásnál előbb határozd meg, hogy országos platformoldalról vagy központi kezdőoldalról van szó. Az országos változatok egyezőségét oldalanként és saját nyelvükön ellenőrizd; a lentebbi admin/moderátori jóváhagyási szabály továbbra is érvényes, az egyezőség nem jelent automatikus publikálást.
 

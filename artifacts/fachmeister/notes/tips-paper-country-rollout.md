@@ -1,5 +1,11 @@
 # Tipps & Tricks – közös országos megjelenés
 
+## 2026-10-05 – A főoldali cetlik éles átvezetése
+
+A német és osztrák főoldalon is látható a magyar referencia hat tájékoztató cetlije németül, fehér lapokon, felül/alul halványuló szürke kockás háttéren. A korábbi tipptájékoztató, archívumlink és három meglévő cikk megmaradt. Nem hoztunk létre új admincikkeket. A célzott élesítés a közös adminhéj tippek-előnézeti stílusát is frissítette; a jelenlegi PHP-vezérlők nem változtak. Mindkét országos főoldal tényleges hatlapos megjelenése asztali böngészőben ellenőrizve, a német változat mobilon is.
+
+## Korábbi ellenőrzés (történeti)
+
 Az engedély kizárólag a tipplisták és cikk-előnézetek megjelenésére szól. A teljes honlap és admin, a cikkek, képek, műveletek és fordítások nem kerültek lecserélésre.
 
 - A meglévő német cikkek sima fehér lapokon látszanak, a lapok körüli 16 pixeles négyzetháló felül/alul átlátszóra halványul.

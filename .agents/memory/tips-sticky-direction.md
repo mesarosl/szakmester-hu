@@ -28,3 +28,11 @@ A kezdeti szakmester.hu-s próba után a tulajdonos jóváhagyta az országos ol
 **Why:** A hatókört a felhasználó külön pontosította: „Csak a Tippek és trükkök részre”.
 
 **How to apply:** Csak a létező tipplisták és cikk-előnézetek megjelenése változzon. Az indulás előtti oldalak teljes piacterét és hiányzó cikkadminját ez a jóváhagyás nem aktiválja.
+
+## A főoldal is az országos átvezetés része
+
+A jóváhagyott hatcetlis főoldali részt is át kell vezetni a testvéroldalakra; önmagában a külön tipplista vagy az admin-előnézet formázása nem teljesíti ezt.
+
+**Why:** A tulajdonos ismét jelezte, hogy a többi weboldalon hiányzik a kockás hátterű Tippek és trükkök rész, és kérte a jóváhagyott fejlesztések tényleges éles átvezetését.
+
+**How to apply:** A főoldali szakaszt, a tipplista-oldalt és az admin-előnézetet külön ellenőrizd. A közös stílus betöltése nem bizonyít látható egyezést. A hat jóváhagyott tájékoztató kivonat lokalizálható, de ne kezeld őket új, adminból publikált cikkekként.

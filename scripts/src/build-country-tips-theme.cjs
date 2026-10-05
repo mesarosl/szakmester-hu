@@ -9,7 +9,11 @@ const SITES = {
 const hash = content => crypto.createHash("sha256").update(content).digest("hex").slice(0, 12);
 async function build() {
   const css = await fs.readFile(path.join(ROOT, "scripts/templates/tips-paper-theme.css"));
-  const js = await fs.readFile(path.join(ROOT, "scripts/templates/tips-paper-theme.js"));
+  const js = Buffer.concat([
+    await fs.readFile(path.join(ROOT, "scripts/templates/tips-paper-theme.js")),
+    Buffer.from("\n"),
+    await fs.readFile(path.join(ROOT, "scripts/templates/tips-home-notes.js")),
+  ]);
   const refs = { css: `css/tips-paper-theme-${hash(css)}.css`, js: `js/tips-paper-theme-${hash(js)}.js` };
   for (const [site, domain] of Object.entries(SITES)) {
     const publicDir = path.join(ROOT, "artifacts", site, "public");

@@ -11,8 +11,9 @@ async function read(client, root, remote) {
   await client.downloadTo(new Writable({ write(chunk, _, done) { chunks.push(Buffer.from(chunk)); done(); } }), `${root}/${remote}`);
   return Buffer.concat(chunks);
 }
-async function publish(site) {
+async function publish(site, { prepareOnly = false } = {}) {
   if (!SITES[site]) throw new Error("Unknown country.");
+  if (prepareOnly && site !== "mastrolavoro") throw new Error("Offline preparation is only allowed for the inactive Italian site.");
   const domain = SITES[site], root = `/${domain}/public_html`;
   const dir = path.join(ROOT, "artifacts", site, "public");
   const refs = JSON.parse(await fs.readFile(path.join(dir, "tips-paper-theme-manifest.json")));
@@ -28,10 +29,10 @@ async function publish(site) {
     const protectedNames = [".htaccess", "index.php"];
     const protectedFiles = [];
     for (const name of protectedNames) if (listing.some(e => e.name === name)) protectedFiles.push({ name, hash: sha(await read(client, root, name)) });
-    const targets = ["index.html"];
-    if (listing.some(e => e.name === "index.static.html")) targets.push("index.static.html");
+    const targets = prepareOnly ? [] : ["index.html"];
+    if (!prepareOnly && listing.some(e => e.name === "index.static.html")) targets.push("index.static.html");
     // The Dutch tips routes are independent static entry points, not SPA fallbacks.
-    if (site === "werkbijons" && listing.some(e => e.name === "tips" && e.isDirectory)) {
+    if (!prepareOnly && site === "werkbijons" && listing.some(e => e.name === "tips" && e.isDirectory)) {
       const tips = await client.list(`${root}/tips`);
       if (tips.some(e => e.name === "index.html")) targets.push("tips/index.html");
       for (const entry of tips.filter(e => e.isDirectory && /^[a-z0-9-]+$/.test(e.name))) {
@@ -39,7 +40,7 @@ async function publish(site) {
         if (detail.some(e => e.name === "index.html")) targets.push(`tips/${entry.name}/index.html`);
       }
     }
-    if (listing.some(e => e.name === "admin" && e.isDirectory)) {
+    if (!prepareOnly && listing.some(e => e.name === "admin" && e.isDirectory)) {
       const admins = await client.list(`${root}/admin`);
       if (admins.some(e => e.name === "index.php")) targets.push("admin/index.php");
       if (admins.some(e => e.name === "index.html")) targets.push("admin/index.html");
@@ -84,10 +85,11 @@ async function publish(site) {
         await client.rename(stage, `${root}/${remote}`);
       }
       if (sha(await read(client, root, remote)) !== sha(bytes)) throw new Error("Uploaded asset mismatch.");
+      if (prepareOnly) continue; // FTP-verified assets only; never activate an offline site's entry.
       let verified = false;
       for (const origin of [`https://www.${domain}`, `https://${domain}`]) {
         try {
-          const response = await fetch(`${origin}/${remote}`, { cache: "no-store" });
+          const response = await fetch(`${origin}/${remote}`, { cache: "no-store", signal: AbortSignal.timeout(20000) });
           if (response.ok && sha(Buffer.from(await response.arrayBuffer())) === sha(bytes)) { verified = true; break; }
         } catch { /* The existing www certificate may be unavailable; apex still needs valid TLS. */ }
       }
@@ -104,9 +106,9 @@ async function publish(site) {
       if (sha(await read(client, root, item.remote)) !== item.hash) throw new Error("Entry mismatch.");
     }
     for (const item of protectedFiles) if (sha(await read(client, root, item.name)) !== item.hash) throw new Error("Protected controller changed.");
-    await fs.writeFile(path.join(backup, "receipt.json"), JSON.stringify({ site, domain, refs, entries: payloads.map(({ remote, oldHash, hash }) => ({ remote, oldHash, hash })), protectedFiles }, null, 2), { mode: 0o600 });
-    console.log(JSON.stringify({ site, published: true, entries: targets, protectedUnchanged: protectedFiles.length, backup }));
+    await fs.writeFile(path.join(backup, "receipt.json"), JSON.stringify({ site, domain, prepareOnly, refs, entries: payloads.map(({ remote, oldHash, hash }) => ({ remote, oldHash, hash })), protectedFiles }, null, 2), { mode: 0o600 });
+    console.log(JSON.stringify({ site, published: !prepareOnly, preparedOnly: prepareOnly, entries: targets, protectedUnchanged: protectedFiles.length, backup }));
   } finally { client.close(); }
 }
-if (require.main === module) publish(process.argv[2]).catch(e => { console.error(e.message); process.exitCode = 1; });
+if (require.main === module) publish(process.argv[2], { prepareOnly: process.argv.includes("--prepare-only") }).catch(e => { console.error(e.message); process.exitCode = 1; });
 module.exports = { publish };

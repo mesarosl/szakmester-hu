@@ -1,5 +1,11 @@
 # Tips – közös országos megjelenés
 
+## 2026-10-05 – A főoldali cetlik éles átvezetése
+
+A holland főoldalon a hírek elé bekerült a magyar referencia hat rövid tájékoztató cetlije hollandul. Fehér lapok, szürke kockás háttér, átlátszó felső/alsó átmenet; nagy kijelzőn hat, telefonon két oszlop. Az élő főoldal, a külön `/tips/` belépő és a meglévő kerékcsere-cikk belépője célzottan frissült. A létező cikk, linkek és indulási korlátozások megmaradtak; a cetlik nem új admincikkek. A főoldal asztali és mobilos megjelenése, valamint az archívum kockás háttere éles böngészőben ellenőrizve.
+
+## Korábbi ellenőrzés (történeti)
+
 Csak a tippek és a hozzájuk tartozó előnézetek megjelenése tartozik a jóváhagyott hatókörbe. Az eredeti holland cikk, képek, fejléc, navigáció és egyéb tájékoztatók megmaradnak.
 
 - A `/tips/` cikkhivatkozása fehér lapon, külön, felül/alul elhalványuló négyzethálós keretben látszik. A szakasz címe a kereten kívül marad.

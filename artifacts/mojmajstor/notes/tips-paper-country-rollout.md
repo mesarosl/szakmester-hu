@@ -1,5 +1,11 @@
 # Savjeti / Saveti / Nasveti – közös országos megjelenés
 
+## 2026-10-05 – A főoldali cetlik éles átvezetése
+
+Mind a hat országos főoldal megkapta a magyar referencia hat rövid tájékoztató cetlijét, a helyi nyelven és írásmóddal. A sima fehér lapokat szürke, felül/alul halványuló négyzetháló veszi körül. A meglévő címek, tájékoztatók, cikkek és navigációs linkek megmaradtak; a regisztrációs és publikálási szünet változatlan. A közös admin-előnézeti stílus célzottan frissült. Mind a hat országos főoldal renderelt cetlijei és háttere éles böngészőben ellenőrizve.
+
+## Korábbi ellenőrzés (történeti)
+
 Az engedély kizárólag a tippek és cikk-előnézetek megjelenésére szól. Az országok saját nyelvű cikkei és írásmódja, képei, linkjei és adminműveletei megmaradnak.
 
 - Fehér, egyenes szélű lapok; körülöttük 16 pixeles szürke négyzetháló, felül/alul átlátszóra halványítva. Nincs rács a tartalmi szöveg mögött.
