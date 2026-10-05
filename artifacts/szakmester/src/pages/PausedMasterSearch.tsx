@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, useLocation } from "wouter";
+import { Link } from "wouter";
 import { ArrowLeft, ArrowRight, Clock3, MapPin, RotateCcw, Search, SlidersHorizontal } from "lucide-react";
 import { useSeo } from "@/hooks/useSeo";
 import { useCategoryGroups } from "@/lib/categories-live";
@@ -14,27 +14,46 @@ type Subcategory = { id: number; parentSlug: string; slug: string; name: string 
 type SubcategoryState = { parent: string; items: Subcategory[]; loading: boolean; error: boolean };
 
 export function PausedMasterSearch() {
-  const [, navigate] = useLocation();
   // A statikus oldal hash-útvonalat, a fejlesztői előnézet normál query stringet használ.
   const query = new URLSearchParams(window.location.hash.split("?")[1] ?? window.location.search);
-  const requestedCategory = query.get("category") ?? "";
-  const requestedSubcategory = query.get("subcategory") ?? "";
+  const [selection, setSelection] = useState(() => ({
+    category: query.get("category") ?? "",
+    subcategory: query.get("subcategory") ?? "",
+    parent: query.get("subcategoryParent") ?? "",
+  }));
+  const { category: requestedCategory, subcategory: requestedSubcategory, parent: requestedParent } = selection;
   const { groups, loading, error } = useCategoryGroups();
   const categories = useMemo(() => groups.flatMap((g) => g.items), [groups]);
   const category = categories.find((item) => item.id === requestedCategory);
   const [subcategories, setSubcategories] = useState<SubcategoryState>({ parent: "", items: [], loading: false, error: false });
   const [retrySubcategories, setRetrySubcategories] = useState(0);
-  const subcategoryItems = subcategories.parent === requestedCategory ? subcategories.items : [];
-  const subcategory = subcategoryItems.find((item) => item.slug === requestedSubcategory);
+  const subcategoryItems = subcategories.items.filter((item) => !requestedCategory || item.parentSlug === requestedCategory);
+  const subcategory = subcategoryItems.find((item) => item.slug === requestedSubcategory && (!requestedParent || item.parentSlug === requestedParent));
   const [county, setCounty] = useState("");
   const [zipCode, setZipCode] = useState("");
-  const [street, setStreet] = useState("");
+  const [subcategorySearch, setSubcategorySearch] = useState("");
+  const visibleSubcategories = subcategoryItems.filter((item) => `${item.name} ${item.parentSlug}`.toLocaleLowerCase("hu").includes(subcategorySearch.toLocaleLowerCase("hu")));
+
+  const changeSelection = (next: typeof selection) => {
+    const url = new URL(window.location.href);
+    const params = new URLSearchParams(url.hash.includes("?") ? url.hash.split("?")[1] : url.search);
+    for (const [key, value] of Object.entries(next)) {
+      const name = key === "parent" ? "subcategoryParent" : key;
+      if (value) params.set(name, value); else params.delete(name);
+    }
+    if (url.hash) {
+      url.hash = url.hash.split("?")[0] + (params.size ? `?${params}` : "");
+      url.search = params.toString();
+    } else url.search = params.toString();
+    window.history.replaceState(window.history.state, "", url);
+    setSelection(next);
+  };
 
   useEffect(() => {
-    if (!category) return;
     const controller = new AbortController();
-    setSubcategories({ parent: requestedCategory, items: [], loading: true, error: false });
-    fetch(`${import.meta.env.BASE_URL}php/subcategories.php?parent=${encodeURIComponent(requestedCategory)}`, {
+    setSubcategories((current) => ({ ...current, loading: true, error: false }));
+    const base = import.meta.env.DEV ? "https://www.szakmester.hu/" : window.location.origin + import.meta.env.BASE_URL;
+    fetch(`${base}php/subcategories.php?all=1`, {
       cache: "no-store",
       signal: controller.signal,
     })
@@ -42,19 +61,19 @@ export function PausedMasterSearch() {
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const data: unknown = await response.json();
         if (!Array.isArray(data) || !data.every((item) =>
-          item && typeof item === "object" && item.parentSlug === requestedCategory
+          item && typeof item === "object" && typeof item.parentSlug === "string"
           && typeof item.slug === "string" && typeof item.name === "string"
         )) throw new Error("Hibás alkategóriaadat");
         return data as Subcategory[];
       })
       .then((items) => {
-        if (!controller.signal.aborted) setSubcategories({ parent: requestedCategory, items, loading: false, error: false });
+        if (!controller.signal.aborted) setSubcategories({ parent: "__all__", items, loading: false, error: false });
       })
       .catch(() => {
-        if (!controller.signal.aborted) setSubcategories({ parent: requestedCategory, items: [], loading: false, error: true });
+        if (!controller.signal.aborted) setSubcategories({ parent: "__all__", items: [], loading: false, error: true });
       });
     return () => controller.abort();
-  }, [requestedCategory, category?.id, retrySubcategories]);
+  }, [retrySubcategories]);
 
   useSeo({
     title: `${category?.label ?? "Szakember"} keresés | Szakmester.hu`,
@@ -65,12 +84,12 @@ export function PausedMasterSearch() {
   const resetFilters = () => {
     setCounty("");
     setZipCode("");
-    setStreet("");
-    if (requestedCategory || requestedSubcategory) navigate(MASTER_BASE_PATH);
+    setSubcategorySearch("");
+    changeSelection({ category: "", subcategory: "", parent: "" });
   };
 
   return (
-    <main className="master-search">
+    <main className="master-search" data-independent-master-filter="true">
       <div className="master-search__hero">
         <div className="master-search__hero-inner">
           <Link href={CATEGORY_BASE_PATH} className="master-search__back" data-testid="link-back-categories">
@@ -85,7 +104,7 @@ export function PausedMasterSearch() {
                 {category ? <>{category.label}<span> szakemberek</span></> : <>A megfelelő szakember<br /><span>keresése itt kezdődik.</span></>}
               </h1>
               <p className="master-search__lead">
-                Válasszon szakmát és adja meg a helyszínt. A nyilvános mesterprofilok megjelenítése jelenleg átmenetileg szünetel.
+                 Keressen alkategóriára önállóan, vagy szűkítsen szakma és megye szerint is. A nyilvános mesterprofilok megjelenítése jelenleg átmenetileg szünetel.
               </p>
             </div>
             <div className="master-search__drawing" aria-hidden="true">
@@ -133,9 +152,10 @@ export function PausedMasterSearch() {
                   <span className="master-search__label">Szakma</span>
                   <span className="master-search__control">
                     <Search size={18} aria-hidden="true" />
-                    <select value={category?.id ?? ""} data-testid="select-category" onChange={(event) => {
-                      navigate(`${MASTER_BASE_PATH}${event.target.value ? `?category=${encodeURIComponent(event.target.value)}` : ""}`);
-                    }}>
+                     <select value={category?.id ?? ""} data-testid="select-category" onChange={(event) => {
+                       const keep = subcategory && (!event.target.value || subcategory.parentSlug === event.target.value);
+                       changeSelection({ category: event.target.value, subcategory: keep ? subcategory.slug : "", parent: keep ? subcategory.parentSlug : "" });
+                     }}>
                       <option value="">Minden szakma</option>
                       {categories.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
                     </select>
@@ -145,23 +165,28 @@ export function PausedMasterSearch() {
                   <label className="master-search__label" htmlFor="master-subcategory">Alkategória</label>
                   <span className="master-search__control">
                     <Search size={18} aria-hidden="true" />
+                     <input type="search" value={subcategorySearch} onChange={(event) => setSubcategorySearch(event.target.value)} placeholder="Alkategória keresése" aria-label="Alkategória keresése" data-testid="input-subcategory-search" />
+                   </span>
+                   <span className="master-search__control">
                     <select
                       id="master-subcategory"
-                      value={subcategory?.slug ?? ""}
-                      disabled={!category || subcategories.parent !== requestedCategory || subcategories.loading || subcategories.error || subcategoryItems.length === 0}
+                       value={subcategory ? `${subcategory.parentSlug}:${subcategory.slug}` : ""}
+                       disabled={subcategories.loading || subcategories.error || subcategoryItems.length === 0}
                       data-testid="select-subcategory"
-                      onChange={(event) => navigate(`${MASTER_BASE_PATH}?category=${encodeURIComponent(requestedCategory)}${event.target.value ? `&subcategory=${encodeURIComponent(event.target.value)}` : ""}`)}
+                       onChange={(event) => {
+                         const item = subcategoryItems.find((row) => `${row.parentSlug}:${row.slug}` === event.target.value);
+                         changeSelection({ category: requestedCategory, subcategory: item?.slug ?? "", parent: item?.parentSlug ?? "" });
+                       }}
                     >
                       <option value="">
-                        {!category ? "Előbb válasszon szakmát" :
-                          subcategories.parent !== requestedCategory || subcategories.loading ? "Alkategóriák betöltése…" :
+                         {subcategories.loading ? "Alkategóriák betöltése…" :
                           subcategories.error ? "Nem tölthető be" :
                           subcategoryItems.length === 0 ? "Nincs alkategória" : "Minden alkategória"}
                       </option>
-                      {subcategoryItems.map((item) => <option key={item.slug} value={item.slug}>{item.name}</option>)}
+                       {visibleSubcategories.map((item) => <option key={`${item.parentSlug}:${item.slug}`} value={`${item.parentSlug}:${item.slug}`}>{item.name}{!category ? ` — ${categories.find((c) => c.id === item.parentSlug)?.label ?? item.parentSlug}` : ""}</option>)}
                     </select>
                   </span>
-                  {subcategories.parent === requestedCategory && subcategories.error && category && (
+                   {subcategories.error && (
                     <div className="master-search__subcategory-error" role="alert">
                       Az alkategóriák nem tölthetők be.
                       <button type="button" onClick={() => setRetrySubcategories((n) => n + 1)}>Újrapróbálkozás</button>
@@ -182,12 +207,6 @@ export function PausedMasterSearch() {
                   <span className="master-search__label">Irányítószám</span>
                   <span className="master-search__control">
                     <input inputMode="numeric" autoComplete="postal-code" maxLength={4} pattern="[0-9]*" placeholder="Pl. 1051" value={zipCode} data-testid="input-zip-code" onChange={(event) => setZipCode(event.target.value.replace(/\D/g, "").slice(0, 4))} />
-                  </span>
-                </label>
-                <label className="master-search__field">
-                  <span className="master-search__label">Utcanév</span>
-                  <span className="master-search__control">
-                    <input autoComplete="street-address" placeholder="Pl. Fő utca" value={street} data-testid="input-street" onChange={(event) => setStreet(event.target.value)} />
                   </span>
                 </label>
               </div>

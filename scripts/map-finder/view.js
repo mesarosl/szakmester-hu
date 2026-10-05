@@ -51,6 +51,7 @@
     categoryLabel.appendChild(node("span", "nmf-label", copy.category));
     var categorySelect = node("select", "nmf-select");
     categorySelect.setAttribute("aria-label", copy.category || "");
+    categorySelect.setAttribute("data-testid", "nmf-category");
     optionList(categorySelect, options.categories, copy.chooseCategory, selectedCategory);
     categoryLabel.appendChild(categorySelect);
 
@@ -76,7 +77,7 @@
 
     var submit = node("button", "nmf-submit", copy.show);
     submit.type = "submit";
-    submit.disabled = !(selectedRegion && selectedCategory);
+    submit.disabled = !(selectedCategory || selectedSubcategory);
     form.appendChild(regionLabel);
     form.appendChild(categoryLabel);
     form.appendChild(subcategoryLabel);
@@ -122,7 +123,7 @@
       regionSelect.value = selectedRegion;
       categorySelect.value = selectedCategory;
       subcategorySelect.value = selectedSubcategory;
-      submit.disabled = !(selectedRegion && selectedCategory) || state === "loading" || subcategoryLoading || subcategoryFailed;
+      submit.disabled = !(selectedCategory || selectedSubcategory) || state === "loading" || subcategoryLoading || subcategoryFailed;
       mapButtons.forEach(function (entry) {
         var active = entry.region.id === selectedRegion;
         entry.path.classList.toggle("is-selected", active);
@@ -182,7 +183,7 @@
       }
       return card;
     }
-    function setState(nextState, nextItems) {
+    function setState(nextState, nextItems, emptyCopy) {
       if (!alive) return;
       state = nextState;
       items = Array.isArray(nextItems) ? nextItems : [];
@@ -197,7 +198,7 @@
           if (typeof options.onSubmit === "function") options.onSubmit();
         });
         results.appendChild(retry);
-      } else if (state === "empty") status.textContent = copy.empty || "";
+      } else if (state === "empty") status.textContent = emptyCopy || copy.empty || "";
       else if (state === "notLaunched") status.textContent = copy.notLaunched || "";
       else if (state === "ready") {
         var resultCopy = copy.results || "";
@@ -220,7 +221,7 @@
     });
     form.addEventListener("submit", function (event) {
       event.preventDefault();
-      if (!selectedRegion || !selectedCategory || submit.disabled) return;
+      if ((!selectedCategory && !selectedSubcategory) || submit.disabled) return;
       if (typeof options.onSubmit === "function") options.onSubmit();
     });
     mapButtons.forEach(function (entry) {
@@ -255,10 +256,10 @@
         subcategories = Array.isArray(list) ? list : [];
         selectedSubcategory = subcategories.some(function(row){return row.id === selected;}) ? selected : "";
         subcategorySelect.replaceChildren();
-        var caption = !selectedCategory ? copy.chooseParent : loading ? copy.loading :
+        var caption = loading ? copy.loading :
           error ? copy.subcategoryError : subcategories.length ? copy.allSubcategories : copy.noSubcategories;
         optionList(subcategorySelect, subcategories, caption, selectedSubcategory);
-        subcategorySelect.disabled = !selectedCategory || loading || error || !subcategories.length;
+        subcategorySelect.disabled = loading || error || !subcategories.length;
         subcategoryError.hidden = !error;
         subcategoryRetry.hidden = !error;
         syncSelection();

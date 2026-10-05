@@ -149,7 +149,7 @@ async function run() {
           before: originals.get(htaccess) || null });
         // Config is promoted LAST; all handlers safely serve the unchanged page while disabled.
         const config = base + "/php/content-protection/config.php";
-        payloads.set(config, { bytes: Buffer.from(activatedConfig(await fs.readFile(path.join(__dirname, "module/config.php"), "utf8"))),
+        payloads.set(config, { bytes: Buffer.from(activatedConfig(await fs.readFile(path.join(__dirname, "module/config.php"), "utf8"), site.site)),
           before: originals.get(config) });
         phase = "promote guarded files";
         for (const [remote, change] of payloads) {

@@ -4,6 +4,7 @@ const markets = require("./markets.cjs");
 const activation = require("./activation.json");
 const frontendOnly = require("./frontend-only.json");
 const liveStatus = require("./live-status.json");
+const publicCrawlerAccess = require("./public-crawler-access.json");
 const { routing, phpHook, activatedConfig, frontendHtml } = require("./integration.cjs");
 
 async function sync() {
@@ -15,9 +16,12 @@ async function sync() {
     for (const file of files) {
       let bytes = await fs.readFile(path.join(__dirname, "module", file));
       if (file === "config.php" && activation[site]) {
-        let config = activatedConfig(bytes.toString("utf8"));
+        let config = activatedConfig(bytes.toString("utf8"), site);
         if (frontendOnly.includes(site)) config = config.replace("'enabled' => true", "'enabled' => false");
         bytes = Buffer.from(config);
+      }
+      if (file === "config.php" && publicCrawlerAccess[site]) {
+        bytes = Buffer.from(bytes.toString("utf8").replace(/('enabled'\s*=>\s*)true\b/g, "$1false"));
       }
       await fs.writeFile(path.join(destination, file), bytes);
     }
@@ -47,7 +51,7 @@ async function sync() {
     }
     await fs.writeFile(path.join(artifact, "CONTENT_PROTECTION.md"),
       `# ${domain} — tartalommásolás elleni modul\n\n` +
-      (activation[site] ? (frontendOnly.includes(site)
+      (publicCrawlerAccess[site] ? "Állapot: **nyilvános keresőrobot-hozzáférés engedélyezve**, a PHP sebességalapú robotkorlátozás kikapcsolva. A privát jogosultságkezelés változatlan; a böngészős másolásvédelem külön funkció.\n\n" : activation[site] ? (frontendOnly.includes(site)
         ? "Állapot: **böngészős védelem**, PHP-korlátozás kikapcsolva. A Loopia statikus főoldalán a rewrite-os PHP-bekötés nem érvényesült; a tartalom és az indulás előtti állapot változatlan.\n\n"
         : "Állapot: **aktiválásra jóváhagyott**, PHP- és frontend-bekötéssel. A Loopia-ellenőrzés eredményét az aktiválási jegyzőkönyv rögzíti.\n\n")
         : "Állapot: előkészített, **inaktív**. Nincs nyilvános indulás vagy útvonal-módosítás; az olasz DNS és főoldali belépő hiányzik.\n\n") +

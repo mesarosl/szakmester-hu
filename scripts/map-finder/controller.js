@@ -25,6 +25,9 @@
     var language=document.documentElement.lang.toLowerCase(),params=query(),r=route();
     if(configs.codes.length===1) return configs.codes[0];
     if(site==="fachmeister") return /^\/at(?:\/|$)/.test(r)?"at":/^\/de(?:\/|$)/.test(r)?"de":null;
+    var routes={hrvatska:"hr",srbija:"rs",slovenija:"si",bosna:"ba","crna-gora":"me",makedonija:"mk"};
+    var routed=routes[r.split("/")[1]];
+    if(routed)return routed==="rs"?(params.get("script")==="cyr"?"rs-cyr":"rs-lat"):routed;
     var code=configs.codes.find(function(c){return language.split("-")[0]===({si:"sl",ba:"bs",me:"cnr",rs:"sr",mk:"mk",hr:"hr"}[c]||c);});
     // Montenegro and Serbia may share an HTML language; the actual map identifies the market.
     if(!code || !findNativeMap(configs.variants[code==="rs"?"rs-lat":code])) {
@@ -37,6 +40,7 @@
   function cleanup() {
     if(!current) return;
     current.abort?.abort(); current.subcategoryAbort?.abort(); current.view.destroy(); current.root.remove();
+    if(current.masterRoute)document.documentElement.removeAttribute("data-nmf-search-stable");
     restoreCompactCatalog(current);current=null;
   }
   function saveSelection() {
@@ -44,19 +48,20 @@
     if(current.region)params.set("region",current.region);else params.delete("region");
     if(current.category)params.set("category",current.category);else params.delete("category");
     if(current.subcategory)params.set("subcategory",current.subcategory);else params.delete("subcategory");
+    if(current.subcategoryParent)params.set("subcategoryParent",current.subcategoryParent);else params.delete("subcategoryParent");
     var url=new URL(location.href);
     if(url.hash) {
       url.hash=url.hash.split("?")[0]+(params.size?"?"+params:"");
       // Older national maps read the outer query, whereas their hash routers read the inner query.
       var outer=new URLSearchParams(url.search);
-      ["region","category","subcategory"].forEach(function(key){if(params.has(key))outer.set(key,params.get(key));else outer.delete(key);});
+      ["region","category","subcategory","subcategoryParent"].forEach(function(key){if(params.has(key))outer.set(key,params.get(key));else outer.delete(key);});
       url.search=outer.toString();
     }
     else url.search=params.toString();
     // Keep the existing country route and script/language parameters intact.
     history.replaceState(history.state,"",url);
   }
-  function invalidate() {
+  function invalidate(refreshNative) {
     current.abort?.abort();current.abort=null;
     current.request=(current.request||0)+1;current.view.setState("idle",[]);saveSelection();
     var instance=current;
@@ -65,7 +70,7 @@
       if(current!==instance)return;
       saveSelection();
       // Refresh URL-driven React props after its native handler, not during event capture.
-      window.dispatchEvent(new PopStateEvent("popstate",{state:history.state}));
+      if(refreshNative)window.dispatchEvent(new PopStateEvent("popstate",{state:history.state}));
     });
   }
   function regionFromLabels(config,labels) {
@@ -80,7 +85,7 @@
     })||null;
   }
   var subcategoryCopy = {
-    hu:["Alkategória","Előbb válasszon szakmát","Minden alkategória","Nincs alkategória","Az alkategóriák nem tölthetők be."],
+    hu:["Alkategória","Minden alkategória","Minden alkategória","Nincs alkategória","Az alkategóriák nem tölthetők be."],
     de:["Unterkategorie","Zuerst ein Gewerk wählen","Alle Unterkategorien","Keine Unterkategorien","Unterkategorien konnten nicht geladen werden."],
     at:["Unterkategorie","Zuerst ein Gewerk wählen","Alle Unterkategorien","Keine Unterkategorien","Unterkategorien konnten nicht geladen werden."],
     nl:["Vakrichting","Kies eerst een vakgebied","Alle vakrichtingen","Geen vakrichtingen","Vakrichtingen konden niet worden geladen."],
@@ -94,35 +99,51 @@
     ro:["Subcategorie","Alegeți mai întâi o categorie","Toate subcategoriile","Fără subcategorii","Subcategoriile nu au putut fi încărcate."],
     pl:["Podkategoria","Najpierw wybierz kategorię","Wszystkie podkategorie","Brak podkategorii","Nie udało się wczytać podkategorii."]
   };
+  var allRegionEmpty={
+    hu:"Nincs jóváhagyott nyilvános mesterprofil a kiválasztott feltételekkel.",
+    de:"Keine freigegebenen öffentlichen Profile für diese Suchkriterien.",
+    at:"Keine freigegebenen öffentlichen Profile für diese Suchkriterien.",
+    nl:"Geen goedgekeurde openbare vakmensenprofielen voor deze zoekopdracht.",
+    si:"Za te iskalne pogoje ni odobrenih javnih profilov mojstrov.",
+    hr:"Nema odobrenih javnih profila majstora za ove kriterije.",
+    ba:"Nema odobrenih javnih profila majstora za ove kriterije.",
+    me:"Nema odobrenih javnih profila majstora za ove kriterijume.",
+    mk:"Нема одобрени јавни профили на мајстори за овие критериуми.",
+    "rs-lat":"Nema odobrenih javnih profila majstora za ove kriterijume.",
+    "rs-cyr":"Нема одобрених јавних профила мајстора за ове критеријуме.",
+    ro:"Nu există profiluri publice aprobate pentru aceste criterii.",
+    pl:"Brak zatwierdzonych publicznych profili dla tych kryteriów."
+  };
   async function loadSubcategories(instance, selected) {
     instance.subcategoryAbort?.abort();
     var category=instance.category;
     instance.subcategories=[];
-    instance.subcategoryLoading=!!category;
+    instance.subcategoryLoading=true;
     instance.subcategoryError=false;
-    instance.view.setSubcategories([], "", !!category, false);
-    if(!category)return;
+    instance.view.setSubcategories([], "", true, false);
     var abort=new AbortController();instance.subcategoryAbort=abort;
     try {
       var rows;
       if(instance.config.code==="hu") {
         var url=new URL("php/subcategories.php",instance.config.publicOrigin);
-        url.searchParams.set("parent",category);
+        url.searchParams.set("all","1");
         var response=await requestFetch(url,{cache:"no-store",signal:abort.signal,headers:{Accept:"application/json"}});
         if(!response.ok)throw Error("Subcategory service unavailable");
         var data=await response.json();
-        if(!Array.isArray(data)||!data.every(function(row){return row&&row.parentSlug===category&&typeof row.slug==="string"&&typeof row.name==="string";}))
+        if(!Array.isArray(data)||!data.every(function(row){return row&&typeof row.parentSlug==="string"&&typeof row.slug==="string"&&typeof row.name==="string";}))
           throw Error("Invalid subcategory catalogue");
-        rows=data.map(function(row){return {id:row.slug,parentId:category,name:row.name,aliases:[String(row.id)]};});
+        rows=data.filter(function(row){return !category||row.parentSlug===category;}).map(function(row){var parent=instance.config.categories.find(function(p){return p.id===row.parentSlug;});return {id:category?row.slug:row.parentSlug+":"+row.slug,parentId:row.parentSlug,name:row.name+(!category&&parent?" — "+parent.name:""),aliases:[row.slug,String(row.id),row.name]};});
       } else {
         var catalogue=window.NetworkMapFinderSubcategories?.[instance.config.locale];
         if(!Array.isArray(catalogue))throw Error("Missing country subcategories");
-        rows=catalogue.filter(function(row){return row.parentId===category;});
+        rows=catalogue.filter(function(row){return !category||row.parentId===category;});
       }
       if(abort.signal.aborted||current!==instance||instance.category!==category)return;
       instance.subcategories=rows;
       instance.subcategoryLoading=false;
-      instance.subcategory=rows.some(function(row){return row.id===selected;})?selected:"";
+      var chosen=rows.find(function(row){return row.id===selected||row.parentId===instance.subcategoryParent&&(row.aliases||[]).includes(selected);});
+      instance.subcategory=chosen?.id||"";
+      instance.subcategoryParent=chosen?.parentId||"";
       instance.view.setSubcategories(rows,instance.subcategory,false,false);
       saveSelection();
     } catch(error) {
@@ -306,7 +327,6 @@
     }).then(function(){
       if(current!==instance)return;
       var status=instance.root.querySelector(".nmf-status")||instance.root;
-      status.scrollIntoView?.({behavior:"smooth",block:"center"});
       status.focus?.({preventScroll:true});
     });
   }
@@ -370,9 +390,12 @@
     var instance=current,config=instance.config;
     var region=config.map.regions.find(function(row){return row.id===instance.region;});
     var category=config.categories.find(function(row){return row.id===instance.category;});
-    if(!region||!category||instance.subcategoryLoading||instance.subcategoryError)return;
+    if((!category&&!instance.subcategory)||instance.subcategoryLoading||instance.subcategoryError)return;
     var subcategory=instance.subcategories?.find(function(row){return row.id===instance.subcategory;});
     if(instance.subcategory&&!subcategory)return;
+    var effectiveCategory=category||(subcategory&&config.categories.find(function(row){return row.id===subcategory.parentId;}));
+    if(!effectiveCategory)return;
+    if(config.prelaunch){instance.view.setState("notLaunched",[]);return;}
     instance.abort?.abort();instance.abort=new AbortController();
     var request=++instance.request;
     instance.view.setState("loading",[]);
@@ -381,14 +404,15 @@
       var hosted=base.hostname.replace(/^www\./,"")===live.hostname.replace(/^www\./,"");
       // The preview reads the real, public Loopia approval feed, never seeded preview people.
       var url=new URL("php/map-master-search.php",hosted?base:live);url.searchParams.set("country",config.code);
-      url.searchParams.set("region",instance.region);url.searchParams.set("category",instance.category);
+      if(region)url.searchParams.set("region",instance.region);
+      url.searchParams.set("category",effectiveCategory.id);
       if(subcategory)url.searchParams.set("subcategory",subcategory.id);
       var response=await requestFetch(url,{cache:"no-store",headers:{Accept:"application/json"},signal:instance.abort.signal});
       if(!response.ok)throw Error("Public search unavailable");
       var rows=core.validateFeed(await response.json(),config.code);
       if(current!==instance||instance.request!==request)return;
-      var items=core.filterMasters(rows,region,category,subcategory);
-      instance.view.setState(items.length?"ready":"empty",items);
+      var items=core.filterMasters(rows,region,effectiveCategory,subcategory);
+      instance.view.setState(items.length?"ready":"empty",items,region?null:allRegionEmpty[config.locale]||allRegionEmpty[config.code]);
     } catch(error) {
       if(error.name!=="AbortError"&&current===instance&&instance.request===request)instance.view.setState("error",[]);
     }
@@ -406,7 +430,7 @@
         // Existing maps may toggle a selected region off.
         // Some old maps OR a stale URL prop with local state in aria-pressed.
         instance.region=instance.region===id?"":id;
-        instance.view.setRegion(instance.region);invalidate();
+        instance.view.setRegion(instance.region);invalidate(true);
       }
       shape.addEventListener("click",select,true);
       function key(event){
@@ -418,7 +442,7 @@
             if(current!==instance||before!==instance.request)return;
             var id=instance.native.ids.get(shape);
             instance.region=instance.region===id?"":id;
-            instance.view.setRegion(instance.region);invalidate();
+             instance.view.setRegion(instance.region);invalidate(true);
           });
         }
       }
@@ -441,7 +465,7 @@
         shape.dispatchEvent(new MouseEvent("click",{bubbles:true}));
       }
     }
-    instance.region=id;invalidate();
+    instance.region=id;invalidate(true);
   }
   function scan() {
     scheduled=false;
@@ -455,16 +479,26 @@
     });
     if(!configs)return;
     var key=locale(),config=configs.variants[key];
+    if(config)window.NetworkMasterSearchEnhancer?.scan(config,requestFetch);
     if(!config || !config.map || !config.categories.length) {cleanup();return;}
     var native=findNativeMap(config),r=route();
+    var masterRoute=site==="mojmajstor"&&/^\/(?:majstori|szakmesterek)$/.test(r);
     // Mount only beside a real existing home map, or on a prelaunch home with no map.
-    if(!native && !(config.prelaunch && r==="/")) {cleanup();return;}
+    if(!native && !masterRoute && !(config.prelaunch && r==="/")) {cleanup();return;}
     if(current && (current.config!==config || !document.body.contains(current.root)))cleanup();
     if(current) {
       current.native=native;bindNative(current);applyCompactCatalog(current);applyCompactRegionLists(current);return;
     }
     var mount=document.createElement("div");mount.dataset.unifiedMapSearch=config.code;
-    if(native) {
+    if(masterRoute) {
+      var main=document.querySelector("main");
+      var button=[...(main?.querySelectorAll("button")||[])].find(function(item){return /^\s*Pretraži\s*$/i.test(item.textContent||"");});
+      var panel=button?.closest(".max-w-3xl");
+      if(!panel)return;
+      panel.insertAdjacentElement("afterend",mount);
+      mount.className="nmf-master-balkan";
+      document.documentElement.dataset.nmfSearchStable="true";
+    } else if(native) {
       var known=knownMapSelectors[site],home=known&&document.querySelector(known.host);
       if(home)home.insertAdjacentElement("afterend",mount);
       else {
@@ -480,9 +514,9 @@
     }
     var params=query(),region=params.get("region")||params.get("county")||"",category=params.get("category")||"";
     var regionOption=config.map.regions.find(function(row){return [row.id,row.name].concat(row.aliases||[]).map(core.normalize).includes(core.normalize(region));});
-    current={config:config,native:native,root:mount,region:regionOption?.id||"",
+    current={config:config,native:native,root:mount,masterRoute:masterRoute,region:regionOption?.id||"",
       category:config.categories.some(function(row){return row.id===category;})?category:"",
-      subcategory:params.get("subcategory")||"",subcategories:[],request:0};
+       subcategory:params.get("subcategory")||"",subcategoryParent:params.get("subcategoryParent")||"",subcategories:[],request:0};
     var instance=current;
     applyCompactCatalog(instance);
     applyCompactRegionLists(instance);
@@ -490,17 +524,17 @@
     ["subcategory","chooseParent","allSubcategories","noSubcategories","subcategoryError"].forEach(function(key,index){copy[key]=childCopy[index];});
     instance.view=window.NetworkMapFinderView.create(mount,{
       code:config.code,copy:copy,regions:config.map.regions,categories:config.categories,selectedRegion:instance.region,
-      selectedCategory:instance.category,map:native?null:config.map,
+       selectedCategory:instance.category,map:native||masterRoute?null:config.map,
       onRegion:function(id) {
         chooseRegion(instance,id);
       },
-      onCategory:function(id){if(current===instance){instance.category=id;instance.subcategory="";invalidate();loadSubcategories(instance,"");}},
-      onSubcategory:function(id){if(current===instance){instance.subcategory=id;invalidate();}},
+      onCategory:function(id){if(current===instance){instance.category=id;instance.subcategory="";instance.subcategoryParent="";invalidate();loadSubcategories(instance,"");}},
+      onSubcategory:function(id){if(current===instance){instance.subcategory=id;instance.subcategoryParent=instance.subcategories.find(function(row){return row.id===id;})?.parentId||"";invalidate();}},
       onSubcategoryRetry:function(){loadSubcategories(instance,instance.subcategory);},
       onSubmit:submit
     });
     loadSubcategories(instance,instance.subcategory);
-    if(!native&&config.map.source) {
+    if(!native&&!masterRoute&&config.map.source) {
       var credit=document.createElement("small"),source=document.createElement("a"),license=document.createElement("a");
       credit.className="nmf-map-credit";
       source.textContent="geoBoundaries";source.href=config.map.source.url;source.target="_blank";source.rel="noopener noreferrer";

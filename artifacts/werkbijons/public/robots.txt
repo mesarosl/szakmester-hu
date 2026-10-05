@@ -1,3 +1,15 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /moderator
+Disallow: /api
+Disallow: /php
+Disallow: /data
+Disallow: /private-data
+Disallow: /account
+Disallow: /auth
+Disallow: /preview
+Disallow: /*/admin
+Disallow: /*/moderator
+Disallow: /*/account
 Sitemap: https://www.werkbijons.eu/sitemap.xml

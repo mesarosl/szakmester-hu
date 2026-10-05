@@ -56,7 +56,8 @@
 .country-home-notes-section h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 800; line-height: 1.2; }
 .tips-home-description { margin: 12px 0 20px; color: #52616b; line-height: 1.6; }
 [data-country-home-notes] { margin-top: 20px; width: 100%; max-width: none !important; }
-[data-country-home-notes] > .tips-home-note {
+[data-country-home-notes] > .tips-home-note,
+[data-country-tip-notes] > .tips-home-note {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -73,7 +74,8 @@
 }
 @media (max-width: 767px) {
   [data-country-home-tips] { padding: 24px 12px; }
-  [data-country-home-notes] > .tips-home-note { min-height: 0; }
+  [data-country-home-notes] > .tips-home-note,
+  [data-country-tip-notes] > .tips-home-note { min-height: 0; }
   [data-tips-paper-grid]:not([data-tips-paper-preview]) { grid-template-columns: repeat(var(--tips-paper-columns-phone, 2), minmax(0, 1fr)); gap: 12px; padding: 24px 8px; }
   [data-tips-paper-grid]:not([data-tips-paper-preview]) > [data-tips-paper-card] { padding: 14px !important; }
   [data-tips-paper-grid]:not([data-tips-paper-preview]) > [data-tips-paper-card] h2,

@@ -36,3 +36,19 @@ A jóváhagyott hatcetlis főoldali részt is át kell vezetni a testvéroldalak
 **Why:** A tulajdonos ismét jelezte, hogy a többi weboldalon hiányzik a kockás hátterű Tippek és trükkök rész, és kérte a jóváhagyott fejlesztések tényleges éles átvezetését.
 
 **How to apply:** A főoldali szakaszt, a tipplista-oldalt és az admin-előnézetet külön ellenőrizd. A közös stílus betöltése nem bizonyít látható egyezést. A hat jóváhagyott tájékoztató kivonat lokalizálható, de ne kezeld őket új, adminból publikált cikkekként.
+
+## A külön tipplista tartalma is a főoldali kivonatból induljon
+
+A tulajdonos újabb pontosítása: „Tippek és trükkök részt töltsd ki a meglévő első oldalon található kis leírással minden oldalon”. A meglévő hat rövid főoldali tanácsot a külön országos Tippek és trükkök részekben is meg kell jeleníteni, nem csak a főoldalon.
+
+**Why:** A tulajdonos ismét hiányolta a tartalmat; a főoldalra korlátozott megjelenítés nem teljesítette a külön tipprész feltöltését.
+
+**How to apply:** A főoldali címet/kivonatot használd, helyi nyelven; a meglévő publikált cikkeket és linkeket tartsd meg. Az indulás előtti oldalon is lehet külön nyilvános információs tipplap, de ez nem teljes piactér-indítás vagy új admincikk-publikáció.
+
+## Régi és új betöltők együttélése
+
+A főoldali és tipplista-kiegészítések életciklusát külön kell kezelni, ha régi, böngészőben gyorsítótárazott betöltő is futhat.
+
+**Why:** A főoldalt elhagyva a régi betöltő eltakarítja az általa főoldalinak ismert elemeket; az új tipplista tartalmának ugyanilyen jelölése eltűnést vagy ismételt újraépítést okozhat.
+
+**How to apply:** A két felület elemei ne essenek ugyanazon régi takarítás alá. A sikeres scriptletöltés mellett a tényleges, stabilan látható tipplista-tartalmat is ellenőrizd.

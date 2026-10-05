@@ -157,10 +157,6 @@ if ($categoryIndex || $categoryParent !== null) {
     if ($categoryItem === null) {
       http_response_code(404);
       $robots = 'noindex, follow';
-    } elseif (trim((string)($categoryPage['description'] ?? '')) === ''
-      && trim((string)($categoryPage['shortDescription'] ?? '')) === '') {
-      // Amíg a tulajdonos nem ír leírást, ne indexeljünk üres, generált lapot.
-      $robots = 'noindex, follow';
     }
   }
   if ($categoryChild !== null) {
@@ -176,9 +172,6 @@ if ($categoryIndex || $categoryParent !== null) {
     }
     if (!isset($categoryItems[$categoryParent]) || $subcategoryItem === null) {
       http_response_code(404);
-      $robots = 'noindex, follow';
-    } elseif (trim((string)($subcategoryItem['description'] ?? '')) === ''
-      && trim((string)($subcategoryItem['shortDescription'] ?? '')) === '') {
       $robots = 'noindex, follow';
     }
   }

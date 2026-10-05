@@ -7,7 +7,7 @@ const rows=[{id:1,title:"Fixture A",county:"Pest",category:"Asztalos",phone:"DO_
  {id:3,title:"Fixture C",county:"Pest",category:"Kőműves"},
  {id:4,title:"Fixture D",regionId:"pest",categoryId:10}];
 assert.equal(core.filterMasters(rows,region,category).length,2);
-assert.equal(core.filterMasters(rows,null,category).length,0);
+assert.equal(core.filterMasters(rows,null,category).length,3,"category searches can span all regions");
 assert.equal(core.filterMasters(rows,region,null).length,0);
 assert.equal(core.filterMasters(rows,region,category).some(r=>"phone" in r),false);
 const child={id:"egyedi-butor",name:"Egyedi bútor",aliases:["11"]};
@@ -29,7 +29,7 @@ assert.equal(helperCss.includes("nmf-reading-section"),false,"shared layout must
 assert.match(controllerSource,/home\.insertAdjacentElement\("afterend",mount\)/,"the helper stays below the complete native map/catalog grid");
 assert.match(controllerSource,/document\.addEventListener\("click",handleHomeTradeClick,true\)/,"home trade-card clicks are intercepted in capture phase");
 assert.match(controllerSource,/current\.view\.setCategory\(current\.category\)[\s\S]*?loadSubcategories\(instance,""\)\.then[\s\S]*?current===instance&&instance\.category===category\.id/,"a selected-region trade card loads child options and only submits while that category remains current");
-assert.match(controllerSource,/status\.scrollIntoView\?\.\(\{behavior:"smooth",block:"center"\}\)/,"successful home-card searches scroll to the helper status/results");
+assert.doesNotMatch(controllerSource,/status\.scrollIntoView/,"home-card searches must not scroll the page");
 assert.match(controllerSource,/function associateHomeTradeLinks[\s\S]*?link\.setAttribute\("data-nmf-category",String\(matches\[0\]\.id\)\)/,"legacy card anchors get a category ID from reviewed config data without changing their href");
 assert.match(controllerSource,/event\.preventDefault\(\);\s*event\.stopPropagation\(\)/,"the helper intercept prevents native/Wouter navigation");
 assert.match(controllerSource,/insertBefore\.parentNode\.insertBefore\(button,insertBefore\)/,"legacy region disclosures add a toggle without moving React-owned list children");
@@ -70,6 +70,23 @@ const fixtures=[{id:1,name:"Approved fixture",status:"approved",country:"HU",cou
  assert.equal(core.validateFeed(payload,"hu").length,1);
  const foreign=JSON.parse(cp.execFileSync("php",["-r",`$_GET['country']='de'; require '${file}';`],{encoding:"utf8"}));
  assert.equal(foreign.error,"Invalid country or method");
+fs.mkdirSync(path.join(tmp,"data"));
+fs.copyFileSync(path.join(__dirname,"../../artifacts/szakmester/public/php/subcategories.php"),path.join(tmp,"php/subcategories.php"));
+fs.writeFileSync(path.join(tmp,"data/categories.json"),JSON.stringify([
+ {slug:"asztalos",isActive:true},{slug:"epito",isActive:true},{slug:"hidden",isActive:false}
+]));
+fs.writeFileSync(path.join(tmp,"admin-data/subcategories.json"),JSON.stringify([
+ {id:11,parentSlug:"asztalos",slug:"egyedi",name:"Egyedi bútor",privateNote:"DO_NOT_PROJECT"},
+ {id:12,parentSlug:"epito",slug:"egyedi",name:"Egyedi építés"},
+ {id:13,parentSlug:"hidden",slug:"rejtett",name:"Hidden"}
+]));
+const childFile=path.join(tmp,"php/subcategories.php");
+const all=JSON.parse(cp.execFileSync("php",["-r",`$_SERVER['REQUEST_METHOD']='GET'; $_GET['all']='1'; require '${childFile}';`],{encoding:"utf8"}));
+assert.equal(all.length,2,"only children of public active categories are searchable");
+assert.equal(new Set(all.map(r=>r.parentSlug+":"+r.slug)).size,2,"same child slug under two parents stays unambiguous");
+assert.equal(all.every(r=>Object.keys(r).sort().join(",")==="id,name,parentSlug,slug"),true,"owner-only fields do not leave the all-children projection");
+const parentRows=JSON.parse(cp.execFileSync("php",["-r",`$_SERVER['REQUEST_METHOD']='GET'; $_GET['parent']='asztalos'; require '${childFile}';`],{encoding:"utf8"}));
+assert.equal(parentRows.length,1,"existing parent-specific public endpoint remains available");
 } finally {fs.rmSync(tmp,{recursive:true,force:true});}
 // Exercise the production controller with lightweight DOM doubles; never write fixtures to a website.
 const events=new Map(),callbacks=[],location=new URL("https://example.nl/?script=cyr#/srbija");

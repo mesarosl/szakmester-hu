@@ -1,5 +1,7 @@
 # Tartalommásolás elleni védelem
 
+**Aktuális tulajdonosi szabály:** a nyilvános keresőrobot-bejárás engedélyezett. A `public-crawler-access.json` felülírja a PHP sebességalapú korlátozás aktiválását; a böngészős másolásvédelem külön funkció. Új kifejezett kérés nélkül ne állíts vissza robotkorlátozást, novemberben sem automatikusan. A hirdetések, munkabörzés feladatok és munkakeresői jelentkezések fogadása novembertől tervezett, de a beküldési szünetet ez a crawlerkiadás nem oldja fel.
+
 A hét országos domain közös modulja; az indulási szünetek és a meglévő tartalom megmaradnak. A forrás a `module/`, az országos példányokat és jegyzeteket a `sync.cjs` állítja elő. A két kapcsoló szándékosan különálló.
 
 ## Igazolt Loopia-állapot — 2026-10-05

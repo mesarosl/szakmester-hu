@@ -1,3 +1,15 @@
+[data-nmf-master-native] { display: none !important; }
+html[data-nmf-search-stable] { overflow-anchor: none; }
+html:has([data-independent-master-filter]) { overflow-anchor: none; }
+[data-nmf-owned] .nmf-child-query { box-sizing:border-box; width:100%; min-height:40px; padding:8px 12px; border:1px solid #cbd5e1; border-radius:6px; margin-bottom:6px; font:inherit; background:white; color:#12233e; }
+[data-nmf-owned] .nmf-master-status { min-height:2.7em; margin:6px 0; font-size:.8rem; line-height:1.35; }
+[data-nmf-owned] .nmf-submit { min-height:40px; margin-top:4px; }
+.master-search h1 { min-height:2.3em; }
+.master-search__fields > :nth-child(2) { min-height:178px; }
+.network-map-finder .nmf-status { min-height:3em; overflow-anchor:none; }
+.network-map-finder .nmf-results { overflow-anchor:none; }
+.nmf-master-balkan { box-sizing:border-box; width:min(100% - 32px, 920px); margin:18px auto 30px; background:#fff; border:1px solid #dce3eb; border-radius:16px; box-shadow:0 8px 25px #0b1f4019; }
+.nmf-master-balkan .network-map-finder { padding:22px; }
 .nmf-map-credit { display: block; max-width: 1504px; margin: 8px auto 20px; padding: 0 16px; font-size: 11px; color: #64748b; }
 .nmf-map-credit a { text-decoration: underline; }
 .nmf-compact-home .fach-map-category-picker { display: none !important; }

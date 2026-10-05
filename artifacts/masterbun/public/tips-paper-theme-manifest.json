@@ -1,5 +1,12 @@
 {
   "domain": "masterbun.ro",
-  "css": "css/tips-paper-theme-ff1bc020c56f.css",
-  "js": "js/tips-paper-theme-99c4a85cf8db.js"
+  "css": "css/tips-paper-theme-2d24e0921843.css",
+  "js": "js/tips-paper-theme-9a3cd51f5b03.js",
+  "pages": [
+    {
+      "file": "sfaturi/index.html",
+      "sha256": "36396a67a6451cc420e3b61c1c9fd47078de7822b812a461a4cc84fd34cd9322",
+      "route": "/sfaturi/"
+    }
+  ]
 }

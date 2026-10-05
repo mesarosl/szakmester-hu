@@ -52,7 +52,8 @@ async function publish(site, { prepareOnly = false } = {}) {
       const html = old.toString("utf8");
       if (!html.includes("</head>")) throw new Error(`No HTML head in ${site}/${remote}`);
       const strip = text => text.replace(/<link rel="stylesheet" href="\/css\/tips-paper-theme-[a-f0-9]{12}\.css" data-country-tips-style="true">\n/g, "")
-        .replace(/<script defer src="\/js\/tips-paper-theme-[a-f0-9]{12}\.js" data-country-tips-script="true"><\/script>\n/g, "");
+        .replace(/<script defer src="\/js\/tips-paper-theme-[a-f0-9]{12}\.js" data-country-tips-script="true"><\/script>\n/g, "")
+        .replace(/<script\b[^>]*src=["'][^"']*\/js\/tips-paper-theme-loader\.js(?:\?[^"']*)?["'][^>]*><\/script>\s*/g,"");
       const baseline = strip(html);
       const added = `<link rel="stylesheet" href="/${refs.css}" data-country-tips-style="true">\n<script defer src="/${refs.js}" data-country-tips-script="true"></script>\n`;
       let heads = 0;
@@ -98,6 +99,32 @@ async function publish(site, { prepareOnly = false } = {}) {
     // Check all reviewed entries before promoting any; controllers/credentials remain live bytes.
     for (const item of payloads) if (sha(await read(client, root, item.remote)) !== item.oldHash) throw new Error("Concurrent entry change.");
     for (const item of protectedFiles) if (sha(await read(client, root, item.name)) !== item.hash) throw new Error("Protected controller changed.");
+    const guidePages = [];
+    if (!prepareOnly) for (const page of refs.pages || []) {
+      if (!/^(?:sfaturi|porady|consigli)\/index\.html$/.test(page.file)) throw new Error("Unexpected public guide path.");
+      const bytes = await fs.readFile(path.join(dir, page.file));
+      if (sha(bytes) !== page.sha256 || !bytes.toString().includes('data-tips-short-guide-page="true"')) throw new Error("Invalid guide content.");
+      let previous = null;
+      try { previous = await read(client, root, page.file); } catch(e) { if(e.code!==550)throw e; }
+      if(previous && !previous.toString().includes('data-tips-short-guide-page="true"')) throw new Error("Existing unrelated guide: preserve and review.");
+      await client.ensureDir(`${root}/${path.posix.dirname(page.file)}`);
+      const stage = `${root}/${page.file}.stage-${crypto.randomUUID()}`;
+      await client.uploadFrom(require("node:stream").Readable.from(bytes),stage);
+      if(sha(await read(client,root,path.posix.relative(root,stage)))!==page.sha256)throw new Error("Guide stage mismatch.");
+      await client.rename(stage,`${root}/${page.file}`);
+      if(sha(await read(client,root,page.file))!==page.sha256)throw new Error("Guide promotion mismatch.");
+      guidePages.push(page.route);
+    }
+    if(guidePages.length){
+      const before = await read(client,root,"sitemap.xml");
+      let xml=before.toString();
+      for(const route of guidePages){const url=`https://www.${domain}${route}`;if(!xml.includes(`<loc>${url}</loc>`))xml=xml.replace("</urlset>",`  <url><loc>${url}</loc></url>\n</urlset>`);}
+      if(sha(await read(client,root,"sitemap.xml"))!==sha(before))throw new Error("Concurrent sitemap change.");
+      const stage=`${root}/sitemap.xml.stage-${crypto.randomUUID()}`;
+      await client.uploadFrom(require("node:stream").Readable.from(Buffer.from(xml)),stage);
+      await client.rename(stage,`${root}/sitemap.xml`);
+      for(const route of guidePages){const response=await fetch(`https://www.${domain}${route}`,{signal:AbortSignal.timeout(20000)});const html=await response.text();if(!response.ok||!html.includes('data-tips-short-guide-page="true"')||(html.match(/class="tips-home-excerpt"/g)||[]).length!==6)throw new Error("Public short guide failed verification.");}
+    }
     for (const item of payloads) {
       if (sha(await read(client, root, item.remote)) !== item.oldHash) throw new Error("Concurrent entry change.");
       const stage = `${root}/${item.remote}.stage-${crypto.randomUUID()}`;
@@ -107,7 +134,7 @@ async function publish(site, { prepareOnly = false } = {}) {
     }
     for (const item of protectedFiles) if (sha(await read(client, root, item.name)) !== item.hash) throw new Error("Protected controller changed.");
     await fs.writeFile(path.join(backup, "receipt.json"), JSON.stringify({ site, domain, prepareOnly, refs, entries: payloads.map(({ remote, oldHash, hash }) => ({ remote, oldHash, hash })), protectedFiles }, null, 2), { mode: 0o600 });
-    console.log(JSON.stringify({ site, published: !prepareOnly, preparedOnly: prepareOnly, entries: targets, protectedUnchanged: protectedFiles.length, backup }));
+    console.log(JSON.stringify({ site, published: !prepareOnly, preparedOnly: prepareOnly, entries: targets, guidePages, protectedUnchanged: protectedFiles.length, backup }));
   } finally { client.close(); }
 }
 if (require.main === module) publish(process.argv[2], { prepareOnly: process.argv.includes("--prepare-only") }).catch(e => { console.error(e.message); process.exitCode = 1; });

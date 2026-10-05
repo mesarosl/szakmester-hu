@@ -37,8 +37,9 @@ function phpHook(source, nested = false) {
   }
   return result;
 }
-function activatedConfig(source) {
-  return source.replace("'enabled' => false", "'enabled' => true")
+function activatedConfig(source, site) {
+  const allowCrawling = site && require("./public-crawler-access.json")[site];
+  return source.replace("'enabled' => false", allowCrawling ? "'enabled' => false" : "'enabled' => true")
     .replace("'frontendEnabled' => false", "'frontendEnabled' => true");
 }
 function frontendHtml(source, css, js) {

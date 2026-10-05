@@ -51,6 +51,9 @@ async function run() {
       }
       const expression = `JSON.stringify({
         url: location.href, title: document.title,
+        shortGuide: { cards: document.querySelectorAll("[data-country-tip-notes] > article").length,
+          lang: document.querySelector("[data-country-tip-notes]")?.lang },
+        tipsLinks: [...document.querySelectorAll("a")].filter(a=>/tipps|tips|savjeti|saveti|nasveti|савети|совети|porady|sfaturi/i.test(a.textContent)).map(a=>({text:a.textContent.trim().slice(0,65),href:a.getAttribute("href")})),
         headings: [...document.querySelectorAll("h1,h2")].map(n=>n.textContent.trim()).filter(Boolean),
         surfaces: [...document.querySelectorAll("[data-tips-paper-grid], [data-home-tips-trial], .country-tips-promo, .nl-article-archive")]
           .map(n=>({tag:n.tagName,cls:n.className,text:n.textContent.trim().slice(0,220),cards:n.children.length,

@@ -2,6 +2,14 @@
 (() => {
   "use strict";
   const copy = {
+    hu: ["Tippek és trükkök", "Apró, hasznos kapaszkodók a nyugodtabb felújításhoz — az első kérdéstől az utolsó papírig.", [
+      ["Tervezés", "Írja össze a feladatokat!", "A pontos feladatlista segít, hogy a mester és Ön is ugyanarra gondoljon az ajánlat készítésekor."],
+      ["Árajánlat", "Kérjen részletes ajánlatot!", "Az anyagköltség és a munkadíj külön szerepeljen. Így az ajánlatokat könnyebb összehasonlítani."],
+      ["Mesterválasztás", "Nézze meg a referenciákat!", "Kérjen példákat hasonló munkákra, és egyeztessen a szakemberrel a korábbi tapasztalatairól."],
+      ["Szervezés", "Rögzítsék a határidőket!", "Beszéljék meg a kezdést, a várható befejezést és azt is, hogyan jeleznek egymásnak változás esetén."],
+      ["Anyagválasztás", "Egyeztessen az anyagokról!", "A beszerzés előtt tisztázzák a típust, a mennyiséget és azt, ki gondoskodik az anyagokról."],
+      ["Átadás", "Őrizze meg a dokumentumokat!", "A számlát, az ajánlatot és a garanciális dokumentumokat tartsa együtt, könnyen megtalálható helyen."]
+    ]],
     de: ["Tipps & Tricks", "Praktische Hinweise für ein gut vorbereitetes Vorhaben.", [
       ["Planung", "Schreiben Sie die Aufgaben auf!", "Eine genaue Aufgabenliste hilft Ihnen und dem Fachbetrieb, bei der Angebotserstellung dasselbe Vorhaben zu verstehen."],
       ["Angebot", "Bitten Sie um ein detailliertes Angebot!", "Materialkosten und Arbeitskosten sollten getrennt aufgeführt werden. So lassen sich Angebote leichter vergleichen."],
@@ -95,24 +103,27 @@
   const assetRoot = source ? new URL("../", source).pathname.replace(/\/$/, "") : "";
   function context() {
     let route = location.hash.startsWith("#/") ? location.hash.slice(1) : location.pathname;
-    route = route.split(/[?#]/)[0].replace(/\/+$/, "") || "/";
+    try { route = decodeURI(route); } catch (_) { return null; }
+    route = route.split(/[?#]/)[0].replace(/\/index\.html$/, "").replace(/\/+$/, "") || "/";
     if (assetRoot && route.startsWith(assetRoot + "/")) route = route.slice(assetRoot.length);
     else if (route === assetRoot) route = "/";
     if (/(?:^|\/)admin(?:\/|$)/.test(route)) return null;
     const site = location.hostname + assetRoot;
-    if (/szakmester/.test(site)) return null; // Its approved six-note block is already live.
-    if (/fachmeister/.test(site)) return /^\/(?:at|de)?$/.test(route) ? { locale: "de", route } : null;
+    const list = /^\/(?:[^/]+\/)?(?:tippek-trukkok|tipps-tricks|tips|savjeti|saveti|савети|nasveti|soveti|совети|sfaturi|porady|consigli)$/.test(route);
+    if (/szakmester/.test(site)) return list ? { locale: "hu", route, list } : null; // Keep the Hungarian homepage's existing approved block.
+    if (/fachmeister/.test(site)) return list || /^\/(?:at|de)?$/.test(route) ? { locale: "de", route, list } : null;
     if (/mojmajstor/.test(site)) {
       const countries = { "/": "hr", "/hrvatska": "hr", "/srbija": "sr", "/slovenija": "sl",
         "/bosna": "bs", "/crna-gora": "sr", "/makedonija": "mk" };
-      let locale = countries[route];
+      const countryRoute = list ? "/" + route.split("/")[1] : route;
+      let locale = countries[countryRoute] || (list && route.split("/").length === 2 ? "hr" : null);
       if (!locale) return null;
-      if (route === "/srbija" && document.querySelector('[lang="sr-Cyrl"]')) locale = "sr-Cyrl";
-      if (route === "/crna-gora") locale = "bs"; // Existing Montenegrin pages use Ijekavian.
-      return { locale, route };
+      if (countryRoute === "/srbija" && (document.querySelector('[lang="sr-Cyrl"]') || /(?:script|pismo)=(?:cyr|cir|cyrl)/i.test(location.hash + location.search))) locale = "sr-Cyrl";
+      if (countryRoute === "/crna-gora") locale = "bs"; // Existing Montenegrin pages use Ijekavian.
+      return { locale, route, list };
     }
     for (const [name, locale] of [["werkbijons", "nl"], ["masterbun", "ro"], ["dobrymistrz", "pl"], ["mastrolavoro", "it"]]) {
-      if (site.includes(name)) return ["/", "/index.html"].includes(route) ? { locale, route } : null;
+      if (site.includes(name)) return list || ["/", "/index.html"].includes(route) ? { locale, route, list } : null;
     }
     return null;
   }
@@ -126,31 +137,36 @@
   function scan() {
     pending = false;
     const current = context();
-    document.querySelectorAll("[data-country-home-created]").forEach(node => {
+    document.querySelectorAll("[data-country-home-created],[data-country-tips-created]").forEach(node => {
       if (!current || node.dataset.notesRoute !== current.route || node.lang !== current.locale) node.remove();
     });
-    document.querySelectorAll("[data-country-home-notes]").forEach(node => {
+    document.querySelectorAll("[data-country-home-notes],[data-country-tip-notes]").forEach(node => {
       if (!current || node.dataset.notesRoute !== current.route || node.lang !== current.locale) node.remove();
     });
-    if (!current || document.querySelector("[data-country-home-notes]")) return;
-    const main = document.querySelector("main");
+    if (!current || document.querySelector(current.list ? "[data-country-tip-notes]" : "[data-country-home-notes]")) return;
+    const main = document.querySelector(".country-tips-page,.country-article-hub,main");
     if (!main || !main.querySelector("h1,h2")) return;
     const data = copy[current.locale];
-    const promo = main.querySelector(".country-home-tips,.country-tips-promo");
+    const promo = current.list ? null : main.querySelector(".country-home-tips,.country-tips-promo");
     const section = promo || element("section", "", "country-home-notes-section");
     section.dataset.countryHomeTips = "true";
     if (!promo) {
       section.lang = current.locale;
-      section.dataset.countryHomeCreated = "true";
+      section.dataset[current.list ? "countryTipsCreated" : "countryHomeCreated"] = "true";
       section.dataset.notesRoute = current.route;
+      if (current.list) section.dataset.tipsShortGuide = "true";
       section.append(element("h2", data[0]), element("p", data[1], "tips-home-description"));
       const news = [...main.querySelectorAll("h2")].find(node => /nieuws|neuigkeiten|vijesti|новости|știri|wiadomości|notizie/i.test(node.textContent));
       const anchor = news?.closest("section");
-      if (anchor) anchor.before(section);
+      if (current.list) {
+        const header = main.querySelector("h1")?.closest("header");
+        if (header && header !== main) header.after(section);
+        else main.prepend(section);
+      } else if (anchor) anchor.before(section);
       else main.append(section);
     }
     const grid = element("div");
-    grid.dataset.countryHomeNotes = "true";
+    grid.dataset[current.list ? "countryTipNotes" : "countryHomeNotes"] = "true";
     grid.dataset.notesRoute = current.route;
     grid.dataset.tipsPaperGrid = "true";
     grid.lang = current.locale;
@@ -163,6 +179,12 @@
       grid.append(card);
     }
     section.append(grid);
+    if (!current.list && ["ro", "pl", "it"].includes(current.locale)) {
+      const paths = { ro: "sfaturi", pl: "porady", it: "consigli" };
+      const link = element("a", data[0], "tips-home-description");
+      link.href = assetRoot + "/" + paths[current.locale] + "/" + (assetRoot ? "index.html" : "");
+      section.append(link);
+    }
   }
   function schedule() {
     if (pending) return;

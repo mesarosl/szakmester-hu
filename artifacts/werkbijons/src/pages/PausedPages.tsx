@@ -189,13 +189,13 @@ type SearchCriteria = {
   keyword: string;
   province: string;
   postcode: string;
-  street: string;
   city: string;
   order: "newest" | "oldest";
   workTypes: WorkType[];
   status: WorkerStatus | "";
   categoryId: string;
   subcategoryId: string;
+  subcategoryParentId: string;
 };
 const parents = categoryCatalog.parents.map((parent) => ({ ...parent, id: String(parent.id) }));
 const children = categoryCatalog.children.map((child) => ({ ...child, id: String(child.id), parentId: String(child.parentId) }));
@@ -219,12 +219,13 @@ function queryCriteria(): SearchCriteria {
   const requestedCategory = params.get("vakgebied") ?? "";
   const requestedSubcategory = params.get("subcategorie") ?? "";
   const categoryId = parents.some((parent) => parent.id === requestedCategory) ? requestedCategory : "";
-  const subcategoryId = children.some((child) => child.parentId === categoryId && child.id === requestedSubcategory) ? requestedSubcategory : "";
+  const parentHint = categoryId || params.get("vakrichtingParent") || "";
+  const child = children.find((item) => item.id === requestedSubcategory && (!parentHint || item.parentId === parentHint));
+  const subcategoryId = child?.id ?? "";
   return {
     keyword: (params.get("zoekterm") ?? "").slice(0, 120),
     province: provinces.includes(requestedProvince) ? requestedProvince : "",
     postcode: (params.get("postcode") ?? "").slice(0, 7).toUpperCase(),
-    street: (params.get("straat") ?? "").slice(0, 120),
     city: (params.get("plaats") ?? "").slice(0, 120),
     order: (params.get("sorteer") === "oldest" ? "oldest" : "newest") as SearchCriteria["order"],
     workTypes: requestedWorkTypes
@@ -232,6 +233,7 @@ function queryCriteria(): SearchCriteria {
     status: workerStatusOptions.some((option) => option.value === requestedStatus) ? requestedStatus as WorkerStatus : "",
     categoryId,
     subcategoryId,
+    subcategoryParentId: child?.parentId ?? "",
   };
 }
 
@@ -241,12 +243,23 @@ function SearchPage({ kind }: { kind: SearchKind }) {
   const isWorkers = kind === "werkzoekenden";
   const title = isMaster ? "Zoek een vakmens" : isJobs ? "Zoek een opdracht" : "Zoek werkzoekenden";
   const description = isMaster
-    ? "Kies je vakgebied, woonplaats of straat. Openbare profielen zijn momenteel gepauzeerd."
+    ? "Kies een vakrichting, met of zonder vakgebied, en zoek op regio. Openbare profielen zijn momenteel gepauzeerd."
     : isJobs
       ? "Kies een werkgebied en sorteervolgorde. Openbare opdrachten worden momenteel niet getoond."
       : "Zoek werkzoekenden op vakgebied, regio en gewenste werkvorm. Openbare werkzoekendenprofielen zijn momenteel gepauzeerd.";
   const [filters, setFilters] = useState<SearchCriteria>(queryCriteria);
   const [applied, setApplied] = useState(() => window.location.search ? queryCriteria() : null);
+  useEffect(() => {
+    if (!isMaster) return;
+    const url = new URL(window.location.href);
+    ["vakgebied", "subcategorie", "vakrichtingParent", "straat"].forEach((key) => url.searchParams.delete(key));
+    if (filters.categoryId) url.searchParams.set("vakgebied", filters.categoryId);
+    if (filters.subcategoryId) {
+      url.searchParams.set("subcategorie", filters.subcategoryId);
+      url.searchParams.set("vakrichtingParent", filters.subcategoryParentId);
+    }
+    window.history.replaceState(window.history.state, "", url);
+  }, [isMaster, filters.categoryId, filters.subcategoryId, filters.subcategoryParentId]);
   useEffect(() => {
     const sync = () => {
       const criteria = queryCriteria();
@@ -259,11 +272,10 @@ function SearchPage({ kind }: { kind: SearchKind }) {
 
   const selectedConditions = applied ? [
     ...(applied.categoryId ? [`Vakgebied: ${parents.find((parent) => parent.id === applied.categoryId)?.name}`] : []),
-    ...(applied.subcategoryId ? [`Vakrichting: ${children.find((child) => child.id === applied.subcategoryId)?.name}`] : []),
+    ...(applied.subcategoryId ? [`Vakrichting: ${children.find((child) => child.id === applied.subcategoryId && child.parentId === applied.subcategoryParentId)?.name}`] : []),
     ...(applied.keyword ? [`Zoekterm: ${applied.keyword}`] : []),
     ...(applied.province ? [`Provincie: ${applied.province}`] : []),
     ...(applied.postcode ? [`Postcode: ${applied.postcode}`] : []),
-    ...(isMaster && applied.street ? [`Straat: ${applied.street}`] : []),
     ...(isJobs && applied.city ? [`Plaats: ${applied.city}`] : []),
     ...(isJobs ? [`Volgorde: ${applied.order === "newest" ? "nieuwste eerst" : "oudste eerst"}`] : []),
     ...(isWorkers ? applied.workTypes.map((type) => `Werkvorm: ${workTypeOptions.find((option) => option.value === type)?.label}`) : []),
@@ -276,9 +288,11 @@ function SearchPage({ kind }: { kind: SearchKind }) {
     if (filters.keyword.trim()) next.set("zoekterm", filters.keyword.trim());
     if (filters.province) next.set("provincie", filters.province);
     if (filters.categoryId) next.set("vakgebied", filters.categoryId);
-    if (filters.subcategoryId) next.set("subcategorie", filters.subcategoryId);
+    if (filters.subcategoryId) {
+      next.set("subcategorie", filters.subcategoryId);
+      next.set("vakrichtingParent", filters.subcategoryParentId);
+    }
     if (filters.postcode.trim()) next.set("postcode", filters.postcode.trim().toUpperCase());
-    if (isMaster && filters.street.trim()) next.set("straat", filters.street.trim());
     if (isJobs) {
       if (filters.city.trim()) next.set("plaats", filters.city.trim());
       next.set("sorteer", filters.order);
@@ -288,15 +302,15 @@ function SearchPage({ kind }: { kind: SearchKind }) {
     const query = next.toString();
     const normalized = { ...filters, keyword: filters.keyword.trim(), postcode: filters.postcode.trim().toUpperCase() };
     const url = `${routeUrl(kind)}${query ? `?${query}` : ""}`;
-    window.history.pushState({}, "", url);
+    window.history.replaceState(window.history.state, "", url);
     setFilters(normalized);
     setApplied(normalized);
   }
   function reset() {
-    const empty: SearchCriteria = { keyword: "", province: "", postcode: "", street: "", city: "", order: "newest", workTypes: [], status: "", categoryId: "", subcategoryId: "" };
+    const empty: SearchCriteria = { keyword: "", province: "", postcode: "", city: "", order: "newest", workTypes: [], status: "", categoryId: "", subcategoryId: "", subcategoryParentId: "" };
     setFilters(empty);
     setApplied(null);
-    window.history.pushState({}, "", routeUrl(kind));
+    window.history.replaceState(window.history.state, "", routeUrl(kind));
   }
 
   return (
@@ -320,7 +334,7 @@ function SearchPage({ kind }: { kind: SearchKind }) {
         </div>
       </div>
       <div className="paused-page__wrap paused-search-body">
-        <form className="paused-filter" onSubmit={submit} data-testid={`form-paused-search-${kind}`}>
+        <form className="paused-filter" onSubmit={submit} data-testid={`form-paused-search-${kind}`} data-independent-master-filter={isMaster ? "true" : undefined}>
           <div className="paused-filter__head">
             <div><span className="paused-icon"><Search size={20} /></span><div><p className="paused-eyebrow">ZOEKCRITERIA</p><h2>{isMaster ? "Wie of wat zoek je?" : isJobs ? "Wat voor opdracht?" : "Welke werkzoekende past?"}</h2></div></div>
             <span className="paused-pill"><i /> Zoeken gepauzeerd</span>
@@ -330,8 +344,8 @@ function SearchPage({ kind }: { kind: SearchKind }) {
               <fieldset className="paused-category-filters" data-testid="status-category-filters-informational">
                 <legend>De vakgids is beschikbaar. Je kunt voorkeuren bewaren; er worden geen plaatsingen doorzocht.</legend>
                 <div>
-                  <label className="paused-field" htmlFor={`${kind}-category`}><span>Vakgebied</span><select id={`${kind}-category`} value={filters.categoryId} onChange={(event) => setFilters((current) => ({ ...current, categoryId: event.target.value, subcategoryId: "" }))} data-testid="select-category-filter"><option value="">Alle vakgebieden</option>{parents.map((parent) => <option key={parent.id} value={parent.id}>{parent.name}</option>)}</select></label>
-                  <label className="paused-field" htmlFor={`${kind}-subcategory`}><span>Vakrichting</span><select id={`${kind}-subcategory`} value={filters.subcategoryId} disabled={!filters.categoryId} onChange={(event) => setFilters((current) => ({ ...current, subcategoryId: event.target.value }))} data-testid="select-subcategory-filter"><option value="">Alle vakrichtingen</option>{children.filter((child) => child.parentId === filters.categoryId).map((child) => <option key={child.id} value={child.id}>{child.name}</option>)}</select></label>
+                  <label className="paused-field" htmlFor={`${kind}-category`}><span>Vakgebied</span><select id={`${kind}-category`} value={filters.categoryId} onChange={(event) => setFilters((current) => ({ ...current, categoryId: event.target.value, subcategoryId: current.subcategoryParentId === event.target.value || !event.target.value ? current.subcategoryId : "", subcategoryParentId: current.subcategoryParentId === event.target.value || !event.target.value ? current.subcategoryParentId : "" }))} data-testid="select-category-filter"><option value="">Alle vakgebieden</option>{parents.map((parent) => <option key={parent.id} value={parent.id}>{parent.name}</option>)}</select></label>
+                  <label className="paused-field" htmlFor={`${kind}-subcategory`}><span>Vakrichting</span><select id={`${kind}-subcategory`} value={filters.subcategoryId ? `${filters.subcategoryParentId}:${filters.subcategoryId}` : ""} onChange={(event) => { const chosen = children.find((child) => `${child.parentId}:${child.id}` === event.target.value && (!filters.categoryId || child.parentId === filters.categoryId)); setFilters((current) => ({ ...current, subcategoryId: chosen?.id ?? "", subcategoryParentId: chosen?.parentId ?? "" })); }} data-testid="select-subcategory-filter"><option value="">Alle vakrichtingen</option>{children.filter((child) => !filters.categoryId || child.parentId === filters.categoryId).map((child) => <option key={`${child.parentId}:${child.id}`} value={`${child.parentId}:${child.id}`}>{child.name}{!filters.categoryId ? ` — ${parents.find((parent) => parent.id === child.parentId)?.name ?? ""}` : ""}</option>)}</select></label>
                 </div>
               </fieldset>
             )}
@@ -374,11 +388,6 @@ function SearchPage({ kind }: { kind: SearchKind }) {
             {(isMaster || isWorkers) && (
               <label className="paused-field" htmlFor={`${kind}-postcode`}><span>Postcode (optioneel)</span>
                 <input id={`${kind}-postcode`} autoComplete="postal-code" maxLength={7} value={filters.postcode} onChange={(event) => setFilters((current) => ({ ...current, postcode: event.target.value.toUpperCase().slice(0, 7) }))} placeholder="Bijv. 1234 AB" data-testid={`input-postcode-${kind}`} />
-              </label>
-            )}
-            {isMaster && (
-              <label className="paused-field" htmlFor="vakmensen-street"><span>Straatnaam</span>
-                <input id="vakmensen-street" autoComplete="street-address" maxLength={120} value={filters.street} onChange={(event) => setFilters((current) => ({ ...current, street: event.target.value }))} placeholder="Optioneel" data-testid="input-street-vakmensen" />
               </label>
             )}
             {isJobs && (

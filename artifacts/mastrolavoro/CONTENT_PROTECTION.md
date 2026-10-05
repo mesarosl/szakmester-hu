@@ -1,3 +1,5 @@
+> Aktuális keresőrobot-szabály: a nyilvános PHP sebességkorlátozás kikapcsolva; robotbejárás engedélyezve. A régebbi aktiválási adatok alább történeti állapotot írnak le. Részletek: CRAWLER_ACCESS.md.
+
 # mastrolavoro.it — tartalommásolás elleni modul
 
 Állapot: előkészített, **inaktív**. Nincs nyilvános indulás vagy útvonal-módosítás; az olasz DNS és főoldali belépő hiányzik.

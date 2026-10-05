@@ -1,3 +1,5 @@
+> Aktuális keresőrobot-szabály: a nyilvános PHP sebességkorlátozás kikapcsolva; robotbejárás engedélyezve. A régebbi aktiválási adatok alább történeti állapotot írnak le. Részletek: CRAWLER_ACCESS.md.
+
 # mojmajstor.eu — tartalommásolás elleni modul
 
 Állapot: **aktiválásra jóváhagyott**, PHP- és frontend-bekötéssel. A Loopia-ellenőrzés eredményét az aktiválási jegyzőkönyv rögzíti.

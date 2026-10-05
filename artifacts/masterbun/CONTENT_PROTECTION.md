@@ -1,3 +1,5 @@
+> Aktuális keresőrobot-szabály: a nyilvános PHP sebességkorlátozás kikapcsolva; robotbejárás engedélyezve. A régebbi aktiválási adatok alább történeti állapotot írnak le. Részletek: CRAWLER_ACCESS.md.
+
 # masterbun.ro — tartalommásolás elleni modul
 
 Állapot: **böngészős védelem**, PHP-korlátozás kikapcsolva. A Loopia statikus főoldalán a rewrite-os PHP-bekötés nem érvényesült; a tartalom és az indulás előtti állapot változatlan.

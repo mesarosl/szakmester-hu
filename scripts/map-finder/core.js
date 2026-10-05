@@ -30,14 +30,14 @@
     return [subcategory.id,subcategory.name].concat(subcategory.aliases||[]).map(normalize).some(function(value){return tokens.includes(value);});
   }
   function filterMasters(rows, region, category, subcategory) {
-    if (!region || !category) return [];
+    if (!category && !subcategory) return [];
     return rows.filter(function (row) {
-      return matches(row, ["county", "region", "countyId", "regionId"], region) &&
-        matches(row, ["category", "categoryId", "category_id", "specialty", "categories", "categoryIds"], category) &&
+      return (!region || matches(row, ["county", "region", "countyId", "regionId"], region)) &&
+        (!category || matches(row, ["category", "categoryId", "category_id", "specialty", "categories", "categoryIds"], category)) &&
         matchesSubcategory(row, subcategory);
     }).map(function (row) {
       // Public projection only: never forward contact fields, hidden approval data or raw HTML to the renderer.
-      return { id: String(row.id), title: row.title, category: category.name, subcategory: subcategory?.name||"", county: region.name,
+      return { id: String(row.id), title: row.title, category: category?.name || String(row.category || ""), subcategory: subcategory?.name||"", county: region?.name || String(row.county || row.region || ""),
         city: typeof row.city === "string" ? row.city : "",
         summary: typeof row.shortDescription === "string" ? row.shortDescription : typeof row.summary === "string" ? row.summary : "" };
     });

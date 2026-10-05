@@ -1,12 +1,12 @@
 {
   "verifiedOn": "2026-10-05",
   "sites": {
-    "szakmester": { "frontend": true, "backend": true },
-    "fachmeister": { "frontend": true, "backend": true },
-    "mojmajstor": { "frontend": true, "backend": true },
-    "werkbijons": { "frontend": true, "backend": true },
-    "masterbun": { "frontend": true, "backend": false },
-    "dobrymistrz": { "frontend": true, "backend": false },
+    "szakmester": { "frontend": true, "backend": false, "publicCrawling": true },
+    "fachmeister": { "frontend": true, "backend": false, "publicCrawling": true },
+    "mojmajstor": { "frontend": true, "backend": false, "publicCrawling": true },
+    "werkbijons": { "frontend": true, "backend": false, "publicCrawling": true },
+    "masterbun": { "frontend": true, "backend": false, "publicCrawling": true },
+    "dobrymistrz": { "frontend": true, "backend": false, "publicCrawling": true },
     "mastrolavoro": { "frontend": false, "backend": false, "prepared": true }
   }
 }

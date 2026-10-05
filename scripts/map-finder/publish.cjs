@@ -6,7 +6,9 @@ const sites={szakmester:"szakmester.hu",fachmeister:"fachmeister.eu",mojmajstor:
 async function run() {
  const layoutOnly=process.argv.includes("--layout-only");
  const subcategoryPublication=process.argv.includes("--subcategories");
- const requested=process.argv.slice(2).filter(argument=>!["--layout-only","--subcategories"].includes(argument));
+  const independent=process.argv.includes("--independent-subcategories");
+  const requested=process.argv.slice(2).filter(argument=>!["--layout-only","--subcategories","--independent-subcategories"].includes(argument));
+  if(independent&&!layoutOnly)throw Error("Independent subcategory release must preserve live catalogue");
  if(subcategoryPublication&&!layoutOnly)throw Error("Subcategory release must preserve live catalogue");
  if(requested.some(site=>!Object.hasOwn(sites,site)))throw Error("Invalid publication site");
  const root=path.resolve(__dirname,"../.."),backup=await fs.mkdtemp("/tmp/map-finder-release-");
@@ -28,6 +30,10 @@ async function run() {
    const remote="/"+domain+"/public_html",base=path.join(root,"artifacts",site,"public");
    const original=await read(remote+"/index.html"),html=original.toString("utf8");
    if(!html.includes("</body>"))throw Error(site+": unrecognized entry");
+    const routeFile=site==="werkbijons"&&layoutOnly?remote+"/vakmensen/index.html":null;
+    const routeBefore=routeFile?await read(routeFile):null;
+    if(routeBefore&&(!routeBefore.toString("utf8").includes("</body>")||!/werkbijons/i.test(routeBefore.toString("utf8"))))
+      throw Error(site+": unrecognized public master route; no release");
    const publicOrigin=site==="dobrymistrz"?"https://"+domain:"https://www."+domain;
    const current=await fetch(publicOrigin+"/",{cache:"no-store"});
    if(!current.ok || current.headers.get("content-security-policy"))throw Error(site+": public entry/CSP requires review");
@@ -40,6 +46,10 @@ async function run() {
    // Keep the original primary bundle, menus, canonical routes and older additive bridges byte-for-byte.
    const inline=script.toString("utf8").replace(/<\/script/gi,"<\\/script");
    const next=Buffer.from(clean.replace("</body>",`<script data-unified-map-search="${version}" data-site="${site}" data-base="/">${inline}</script>\n</body>`));
+    const routeOld=routeBefore?.toString("utf8").match(/<script\b[^>]*data-unified-map-search="[^"]+"[^>]*>[\s\S]*?<\/script>\n?/g)||[];
+    if(routeOld.length>1)throw Error(site+": duplicate master-route helpers");
+    const routeClean=routeOld.length?routeBefore.toString("utf8").replace(routeOld[0],""):routeBefore?.toString("utf8");
+    const routeNext=routeClean?Buffer.from(routeClean.replace("</body>",`<script data-unified-map-search="${version}" data-site="${site}" data-base="/">${inline}</script>\n</body>`)):null;
    const snapshot={};
    for(const folder of ["data","php","js"]) {
     try {snapshot[folder]=new Set((await client.list(remote+"/"+folder)).map(file=>file.name));}
@@ -48,7 +58,14 @@ async function run() {
     // Layout fixes must consume the authoritative live geography/catalogue and API, not
     // replace them with a regenerated local export or an older PHP controller.
     const updateHuProjection=subcategoryPublication&&site==="szakmester";
-    const assets=layoutOnly?(updateHuProjection?["php/map-master-search.php","js/map-finder.js"]:["js/map-finder.js"]):["data/map-finder-config.json","php/map-master-search.php","js/map-finder.js"];
+     const assets=layoutOnly?(updateHuProjection?["php/map-master-search.php","js/map-finder.js"]:["js/map-finder.js"]):["data/map-finder-config.json","php/map-master-search.php","js/map-finder.js"];
+     if(independent&&site==="szakmester"){
+       const before=await fs.readFile("/tmp/master-search-review/subcategories-before.php");
+       const candidate=await fs.readFile(path.join(base,"php/subcategories.php"));
+       const actual=await read(remote+"/php/subcategories.php");
+       if(sha(actual)!==sha(before)&&sha(actual)!==sha(candidate))throw Error("Live subcategories PHP differs from reviewed baseline");
+       assets.unshift("php/subcategories.php");
+     }
     if(updateHuProjection) {
       const candidate=await fs.readFile(path.join(base,"php/map-master-search.php"),"utf8");
       const legacy=candidate.replace(",'subcategory','subcategoryId','subcategory_id'","")
@@ -97,6 +114,13 @@ async function run() {
     confirmed=(await readback.text()).includes(`data-unified-map-search="${version}"`);
    }
    if(!confirmed)throw Error(site+": HTTPS entry marker missing");
+    if(routeFile&&routeBefore&&routeNext){
+      if(sha(await read(routeFile))!==sha(routeBefore))throw Error(site+": master route changed concurrently");
+      if(sha(routeNext)!==sha(routeBefore))await upload(routeNext,routeFile);
+      const routeResponse=await fetch(publicOrigin+"/vakmensen/?search-release="+version,{cache:"no-store"});
+      if(!routeResponse.ok||!(await routeResponse.text()).includes(`data-unified-map-search="${version}"`))
+        throw Error(site+": HTTPS master route marker missing");
+    }
     for(const [file,hash] of protectedFiles)if(sha(await read(remote+"/"+file))!==hash)
       throw Error(site+": protected live data/controller changed after entry promotion");
    receipt.push({site,version,entryBefore:sha(original),entryAfter:sha(next),countries:config.codes,verified:true});

@@ -275,12 +275,13 @@ function wbo_canonical_tag($html, $canonical)
 
 function wbo_apply_metadata($html, $title, $description, $canonical)
 {
-    if (!preg_match('~<meta\b(?=[^>]*\bname\s*=\s*([\'"])robots\1)(?=[^>]*\bcontent\s*=\s*([\'"])noindex\b)[^>]*>~i', $html)) {
-        error_log('WerkBijOns category dispatcher: root entry noindex directive is missing.');
+    if (!preg_match('~<meta\b(?=[^>]*\bname\s*=\s*([\'"])robots\1)(?=[^>]*\bcontent\s*=\s*([\'"])(?:noindex|index)\b)[^>]*>~i', $html)) {
+        error_log('WerkBijOns category dispatcher: root entry robots directive is missing.');
         wbo_fail(500, 'De vakgids is tijdelijk niet beschikbaar.');
     }
 
     $html = preg_replace('~<title\b[^>]*>.*?</title>~is', '<title>' . wbo_html($title) . '</title>', $html, 1);
+    $html = wbo_meta_tag($html, 'name', 'robots', 'index, follow');
     $html = wbo_meta_tag($html, 'name', 'description', $description);
     $html = wbo_meta_tag($html, 'property', 'og:title', $title);
     $html = wbo_meta_tag($html, 'property', 'og:description', $description);
@@ -377,5 +378,5 @@ if (!is_string($html)) {
 }
 
 header('Content-Type: text/html; charset=UTF-8');
-header('X-Robots-Tag: noindex, follow');
+header('X-Robots-Tag: index, follow');
 echo \Szakmester\Security\protectHtml(wbo_apply_metadata($html, $title, $description, $canonicalPath));

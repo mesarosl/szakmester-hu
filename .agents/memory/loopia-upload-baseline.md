@@ -120,3 +120,9 @@ Inactive PHP preparation can target a verified existing PHP environment without 
 **Why:** A prelaunch domain may already host private PHP modules while its homepage and DNS are not ready. Requiring a public homepage for an unreferenced, disabled module can unnecessarily withdraw correctly verified preparations on other domains.
 
 **How to apply:** Verify the existing PHP environment, preserve both the contents and absence of entry/routing files, and install only the disabled module. Record FTPS byte verification separately from public HTTPS verification; DNS unavailability is a verification blocker, not proof of a bad upload or permission to launch the site.
+
+Audit the actual menu-linked clean URL as well as the homepage: some Loopia pages have independent HTML entries, and a hash URL may silently show the homepage instead.
+
+**Why:** A successful Dutch homepage helper release left the street field unchanged on its separate public master-search page. Testing a guessed hash URL initially missed that page entirely.
+
+**How to apply:** Follow the rendered menu href, verify that page's own HTTPS release marker, and preserve and patch its reviewed entry separately if needed. Wait for asynchronous controls and helper data before classifying a field as missing.

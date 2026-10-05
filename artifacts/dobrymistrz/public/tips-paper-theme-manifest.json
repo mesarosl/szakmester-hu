@@ -1,5 +1,12 @@
 {
   "domain": "dobrymistrz.pl",
-  "css": "css/tips-paper-theme-ff1bc020c56f.css",
-  "js": "js/tips-paper-theme-99c4a85cf8db.js"
+  "css": "css/tips-paper-theme-2d24e0921843.css",
+  "js": "js/tips-paper-theme-9a3cd51f5b03.js",
+  "pages": [
+    {
+      "file": "porady/index.html",
+      "sha256": "0091ae6aa6127fb4cc829bfde64884ad68f92f64f7492646505c8f2479b5a6d2",
+      "route": "/porady/"
+    }
+  ]
 }

@@ -6,7 +6,7 @@ if (realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) {
 }
 return [
     // Both switches require separate review before any entry-page integration.
-    'enabled' => true,
+    'enabled' => false,
     'frontendEnabled' => true,
     'limit' => 10,
     'windowSeconds' => 1.0,
