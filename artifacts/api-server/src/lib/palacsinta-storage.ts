@@ -103,6 +103,11 @@ export const palacsintaBannerStorage = {
 };
 
 export const palacsintaRecipeStorage = {
+  getById: async (id: number): Promise<PalacsintaRecipe | null> => {
+    const [row] = await db.select().from(palacsinta_recipes).where(eq(palacsinta_recipes.id, id));
+    return row ?? null;
+  },
+
   getAll: (): Promise<PalacsintaRecipe[]> =>
     db.select().from(palacsinta_recipes).orderBy(palacsinta_recipes.id),
 

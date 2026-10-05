@@ -11,6 +11,7 @@ import szakmesterAdminRouter from "./routes/szakmester-admin.js";
 import szakmesterAuthRouter from "./routes/szakmester-auth.js";
 import fachmeisterAdminAuthRouter from "./routes/fachmeister-admin-auth.js";
 import { logger } from "./lib/logger.js";
+import { PALACSINTA_UPLOADS_DIR } from "./lib/palacsinta-uploads.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -49,7 +50,7 @@ app.use(
 );
 
 app.use("/api/uploads", express.static(resolve(__dirname, "../../uploads")));
-app.use("/palacsinta-api/uploads", express.static(resolve(__dirname, "../../uploads/palacsinta")));
+app.use("/palacsinta-api/uploads", express.static(PALACSINTA_UPLOADS_DIR));
 app.use("/api", router);
 app.use("/palacsinta-api", palacsintaRouter);
 app.use("/api/szakmester", szakmesterRouter);

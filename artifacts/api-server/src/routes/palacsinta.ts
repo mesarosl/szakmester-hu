@@ -2,8 +2,10 @@ import { Router, type Request, type Response, type NextFunction } from "express"
 import multer from "multer";
 import { resolve, extname } from "path";
 import { mkdirSync, existsSync, readFileSync, writeFileSync } from "fs";
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
+import { unlink } from "node:fs/promises";
 import nodemailer from "nodemailer";
+import { PALACSINTA_UPLOADS_DIR } from "../lib/palacsinta-uploads.js";
 import {
   palacsintaStoreStorage,
   palacsintaBannerStorage,
@@ -13,12 +15,13 @@ import {
   isUniqueConstraintError,
 } from "../lib/palacsinta-storage.js";
 
-const UPLOADS_DIR = resolve(process.cwd(), "uploads/palacsinta");
+const UPLOADS_DIR = PALACSINTA_UPLOADS_DIR;
 const PAL_DATA_DIR = resolve(process.cwd(), "data");
 const PAL_MODS_FILE = resolve(PAL_DATA_DIR, "palacsinta-moderators.json");
 
 mkdirSync(resolve(UPLOADS_DIR, "palacsintazok"), { recursive: true });
 mkdirSync(resolve(UPLOADS_DIR, "banners"), { recursive: true });
+mkdirSync(resolve(UPLOADS_DIR, "recipes"), { recursive: true });
 mkdirSync(PAL_DATA_DIR, { recursive: true });
 
 // ── Moderátor tároló ──────────────────────────────────────────────────────────
@@ -81,6 +84,24 @@ const bannerUpload = multer({
 });
 
 const router = Router();
+
+const recipeImageExtensions: Record<string, string> = {
+  "image/jpeg": ".jpg", "image/png": ".png", "image/webp": ".webp", "image/gif": ".gif",
+};
+const recipeUpload = multer({
+  storage: multer.diskStorage({
+    destination: resolve(UPLOADS_DIR, "recipes"),
+    filename: (req, file, cb) => cb(null, `${req.params.id}-${randomUUID()}${recipeImageExtensions[file.mimetype]}`),
+  }),
+  limits: { fileSize: 10 * 1024 * 1024, files: 1 },
+  fileFilter: (_req, file, cb) => {
+    if (!recipeImageExtensions[file.mimetype]) {
+      cb(new Error("Csak JPG, PNG, WebP vagy GIF kép tölthető fel."));
+      return;
+    }
+    cb(null, true);
+  },
+}).single("image");
 
 function requireAuth(req: Request, res: Response, next: NextFunction): void {
   const session = req.session as PalSession;
@@ -409,6 +430,42 @@ router.delete("/admin/banners/:id", requireAuth, async (req: Request, res: Respo
 
 router.get("/admin/recipes", requireAuth, async (_req: Request, res: Response) => {
   res.json(await palacsintaRecipeStorage.getAll());
+});
+
+router.post("/admin/upload/recipe/:id", requireAuth, async (req: Request, res: Response, next: NextFunction) => {
+  const id = Number(req.params.id);
+  if (!Number.isSafeInteger(id) || id <= 0) {
+    res.status(400).json({ error: "Érvénytelen receptazonosító." });
+    return;
+  }
+  if (!await palacsintaRecipeStorage.getById(id)) {
+    res.status(404).json({ error: "A recept nem található." });
+    return;
+  }
+  recipeUpload(req, res, async (err) => {
+    if (err) {
+      res.status(400).json({ error: err instanceof multer.MulterError && err.code === "LIMIT_FILE_SIZE"
+        ? "A kép legfeljebb 10 MB lehet." : err.message });
+      return;
+    }
+    if (!req.file) {
+      res.status(400).json({ error: "Válassz egy képet." });
+      return;
+    }
+    const imageUrl = `/palacsinta-api/uploads/recipes/${req.file.filename}`;
+    try {
+      const updated = await palacsintaRecipeStorage.update(id, { image: imageUrl });
+      if (!updated) {
+        await unlink(req.file.path);
+        res.status(404).json({ error: "A recept nem található." });
+        return;
+      }
+      res.json({ url: imageUrl });
+    } catch (error) {
+      await unlink(req.file.path).catch(() => {});
+      next(error);
+    }
+  });
 });
 
 router.post("/admin/recipes", requireAuth, async (req: Request, res: Response) => {

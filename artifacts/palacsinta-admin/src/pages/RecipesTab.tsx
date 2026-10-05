@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { api, Recipe, RECIPE_CATEGORIES } from "@/lib/api";
 import { Button } from "@/components/ui/button";
@@ -26,6 +26,14 @@ export default function RecipesTab() {
   const queryClient = useQueryClient();
   const [open, setOpen] = useState(false);
   const [editingRecipe, setEditingRecipe] = useState<Recipe | null>(null);
+  const [imageFile, setImageFile] = useState<File | null>(null);
+  const [imagePreview, setImagePreview] = useState("");
+  useEffect(() => {
+    if (!imageFile) { setImagePreview(editingRecipe?.image || ""); return; }
+    const url = URL.createObjectURL(imageFile);
+    setImagePreview(url);
+    return () => URL.revokeObjectURL(url);
+  }, [imageFile, editingRecipe?.image]);
 
   // Dynamic lists states
   const [ingredients, setIngredients] = useState<string[]>([]);
@@ -36,22 +44,30 @@ export default function RecipesTab() {
     queryFn: api.getRecipes,
   });
 
-  const createMutation = useMutation({
-    mutationFn: api.createRecipe,
+  const saveMutation = useMutation({
+    mutationFn: async ({ data, file, recipe }: { data: Partial<Recipe>; file: File | null; recipe: Recipe | null }) => {
+      const saved = recipe
+        ? await api.updateRecipe(recipe.id, data)
+        : await api.createRecipe({ ...data, image: "" } as Omit<Recipe, "id">);
+      // Keep the new ID if uploading fails, so retry updates rather than creating a duplicate.
+      setEditingRecipe(saved);
+      if (file) {
+        const { url } = await api.uploadRecipeImage(saved.id, file);
+        return { ...saved, image: url };
+      }
+      return saved;
+    },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["recipes"] });
       queryClient.invalidateQueries({ queryKey: ["stats"] });
       toast({ title: "Recept mentve" });
       setOpen(false);
+      setImageFile(null);
     },
-  });
-
-  const updateMutation = useMutation({
-    mutationFn: ({ id, data }: { id: number; data: Partial<Recipe> }) => api.updateRecipe(id, data),
-    onSuccess: () => {
+    onError: (error: Error) => {
       queryClient.invalidateQueries({ queryKey: ["recipes"] });
-      toast({ title: "Recept frissítve" });
-      setOpen(false);
+      queryClient.invalidateQueries({ queryKey: ["stats"] });
+      toast({ title: "A mentés nem fejeződött be", description: `${error.message} Az űrlap nyitva maradt, újrapróbálhatod.`, variant: "destructive" });
     },
   });
 
@@ -65,6 +81,7 @@ export default function RecipesTab() {
   });
 
   const handleOpenEdit = (recipe: Recipe) => {
+    setImageFile(null);
     setEditingRecipe(recipe);
     setIngredients(recipe.ingredients || []);
     setSteps(recipe.steps || []);
@@ -72,6 +89,7 @@ export default function RecipesTab() {
   };
 
   const handleOpenNew = () => {
+    setImageFile(null);
     setEditingRecipe(null);
     setIngredients([]);
     setSteps([]);
@@ -90,18 +108,13 @@ export default function RecipesTab() {
       difficulty: fd.get("difficulty") as string,
       time: fd.get("time") as string,
       servings: Number(fd.get("servings")),
-      image: fd.get("image") as string,
       hasVideo: fd.get("hasVideo") === "on",
       keywords: (fd.get("keywords") as string).split(",").map(k => k.trim()).filter(Boolean),
       ingredients: ingredients,
       steps: steps,
     };
 
-    if (editingRecipe) {
-      updateMutation.mutate({ id: editingRecipe.id, data });
-    } else {
-      createMutation.mutate(data as Omit<Recipe, "id">);
-    }
+    saveMutation.mutate({ data, file: imageFile, recipe: editingRecipe });
   };
 
   return (
@@ -111,7 +124,7 @@ export default function RecipesTab() {
         <Button onClick={handleOpenNew}><Plus className="w-4 h-4 mr-2" /> Új Recept</Button>
       </div>
 
-      <Dialog open={open} onOpenChange={setOpen}>
+      <Dialog open={open} onOpenChange={(value) => { if (!saveMutation.isPending) setOpen(value); }}>
         <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>{editingRecipe ? "Recept Szerkesztése" : "Új Recept"}</DialogTitle>
@@ -165,8 +178,21 @@ export default function RecipesTab() {
               </div>
 
               <div className="space-y-2">
-                <Label>Kép URL *</Label>
-                <Input name="image" defaultValue={editingRecipe?.image} required />
+                <Label htmlFor="recipe-image">Receptkép *</Label>
+                <Input id="recipe-image" type="file" accept="image/jpeg,image/png,image/webp,image/gif"
+                  required={!editingRecipe?.image && !imageFile} disabled={saveMutation.isPending}
+                  onChange={(e) => {
+                    const file = e.target.files?.[0] ?? null;
+                    if (file && (!["image/jpeg", "image/png", "image/webp", "image/gif"].includes(file.type) || file.size > 10 * 1024 * 1024)) {
+                      toast({ title: "Nem megfelelő kép", description: "JPG, PNG, WebP vagy GIF kép választható, legfeljebb 10 MB méretben.", variant: "destructive" });
+                      e.target.value = "";
+                      setImageFile(null);
+                      return;
+                    }
+                    setImageFile(file);
+                  }} />
+                <p className="text-sm text-muted-foreground">JPG, PNG, WebP vagy GIF, legfeljebb 10 MB. A feltöltés mentéskor történik; új kép nélkül a meglévő megmarad.</p>
+                {imagePreview && <img src={imagePreview} alt="Receptkép előnézete" className="h-32 w-full object-contain rounded-md" />}
               </div>
               <div className="space-y-2">
                 <Label>Kulcsszavak (vesszővel elválasztva)</Label>
@@ -234,9 +260,9 @@ export default function RecipesTab() {
             </div>
 
             <div className="flex justify-end gap-2 mt-6">
-              <Button type="button" variant="outline" onClick={() => setOpen(false)}>Mégsem</Button>
-              <Button type="submit" disabled={createMutation.isPending || updateMutation.isPending}>
-                Mentés
+              <Button type="button" variant="outline" disabled={saveMutation.isPending} onClick={() => setOpen(false)}>Mégsem</Button>
+              <Button type="submit" disabled={saveMutation.isPending}>
+                {saveMutation.isPending ? "Mentés és képfeltöltés..." : "Mentés"}
               </Button>
             </div>
           </form>

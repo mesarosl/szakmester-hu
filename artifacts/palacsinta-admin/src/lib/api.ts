@@ -87,7 +87,7 @@ export const api = {
     const body: Record<string, string> = { password };
     if (role) body.role = role;
     if (username) body.username = username;
-    return req<{ ok: boolean; role?: string; name?: string; permissions?: string[] }>("/login", { method: "POST", body: JSON.stringify(body) });
+    return req<{ ok: boolean; role?: "admin" | "moderator"; name?: string; permissions?: string[] }>("/login", { method: "POST", body: JSON.stringify(body) });
   },
   logout: () => req<{ ok: boolean }>("/logout", { method: "POST" }),
   me: () => req<{ authenticated: boolean; role?: string; name?: string; permissions?: string[] }>("/me"),
@@ -128,6 +128,11 @@ export const api = {
     req<{ ok: boolean }>(`/banners/${id}`, { method: "DELETE" }),
 
   getRecipes: () => req<Recipe[]>("/recipes"),
+  uploadRecipeImage: (id: number, file: File) => {
+    const fd = new FormData();
+    fd.append("image", file);
+    return upload(`/upload/recipe/${id}`, fd);
+  },
   createRecipe: (data: Omit<Recipe, "id">) =>
     req<Recipe>("/recipes", { method: "POST", body: JSON.stringify(data) }),
   updateRecipe: (id: number, data: Partial<Recipe>) =>
