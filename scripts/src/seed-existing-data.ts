@@ -7,7 +7,7 @@ import {
   palacsinta_stores,
   palacsinta_recipes,
 } from "@workspace/db/schema";
-import { sql } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DATA = resolve(__dirname, "../../artifacts/api-server/data");
@@ -34,7 +34,11 @@ async function seedFagyiStores() {
     hours: s.hours != null ? String(s.hours) : null,
     image: s.image != null ? String(s.image) : null,
   }));
-  await db.insert(fagyi_stores).values(rows).onConflictDoNothing();
+  for (const row of rows) {
+    const existing = await db.select({ id: fagyi_stores.id }).from(fagyi_stores)
+      .where(and(eq(fagyi_stores.name, row.name), eq(fagyi_stores.address, row.address))).limit(1);
+    if (existing.length === 0) await db.insert(fagyi_stores).values(row);
+  }
   console.log("Fagyi stores done.");
 }
 
@@ -60,7 +64,11 @@ async function seedPalacsintaStores() {
     hours: s.hours != null ? String(s.hours) : null,
     image: s.image != null ? String(s.image) : null,
   }));
-  await db.insert(palacsinta_stores).values(rows).onConflictDoNothing();
+  for (const row of rows) {
+    const existing = await db.select({ id: palacsinta_stores.id }).from(palacsinta_stores)
+      .where(and(eq(palacsinta_stores.name, row.name), eq(palacsinta_stores.address, row.address))).limit(1);
+    if (existing.length === 0) await db.insert(palacsinta_stores).values(row);
+  }
   console.log("Palacsinta stores done.");
 }
 
@@ -88,6 +96,8 @@ async function seedPalacsintaRecipes() {
     .values(rows)
     .onConflictDoUpdate({
       target: palacsinta_recipes.slug,
+      // Fill incomplete records without resetting recipes edited through the admin.
+      setWhere: sql`${palacsinta_recipes.description} = ''`,
       set: {
         title: sql`EXCLUDED.title`,
         description: sql`EXCLUDED.description`,
@@ -107,10 +117,13 @@ async function seedPalacsintaRecipes() {
 }
 
 async function main() {
-  await seedFagyiStores();
-  await seedPalacsintaStores();
-  await seedPalacsintaRecipes();
-  await pool.end();
+  try {
+    await seedFagyiStores();
+    await seedPalacsintaStores();
+    await seedPalacsintaRecipes();
+  } finally {
+    await pool.end();
+  }
 }
 
 main().catch((err) => {
