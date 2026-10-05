@@ -76,8 +76,10 @@ try {
         if (!in_array($host, ['szakmester.hu', 'www.szakmester.hu'], true)) {
             masterOnboardingJson(503, ['error' => 'Regisztrációs levél csak a szakmester.hu éles oldaláról küldhető.']);
         }
+        require_once __DIR__ . '/video/autoload.php';
+        $registrationContext = \Szakmester\Video\DomainContext::request();
         $token = workerAccountNewOpaqueToken();
-        $result = workerAccountWithStore(static function (array &$state) use ($email, $ip, $token): array {
+        $result = workerAccountWithStore(static function (array &$state) use ($email, $ip, $token, $registrationContext): array {
             if (!workerAccountConsumeLimit($state, 'master-start-ip', $ip, 3, 3600)
                 || !workerAccountConsumeLimit($state, 'master-start-email', $email, 3, 3600)) {
                 return [['limited' => true], true];
@@ -93,6 +95,7 @@ try {
                 $index = count($state['accounts']);
                 $state['accounts'][] = [
                     'id' => bin2hex(random_bytes(16)), 'role' => 'master', 'verified' => false,
+                    'originDomain' => $registrationContext->domain, 'country' => $registrationContext->country,
                     'sessionVersion' => 1, 'email' => $email, 'firstName' => '', 'lastName' => '',
                     'phone' => '', 'county' => '', 'city' => '',
                     'passwordHash' => password_hash(workerAccountNewOpaqueToken(), PASSWORD_DEFAULT),
@@ -182,7 +185,22 @@ try {
             $state['savedAt'] = gmdate('c');
             return [true, true];
         });
-        masterOnboardingJson(200, ['draft' => $draft, 'message' => 'Az űrlap piszkozatát privát módon elmentettük. Nem publikáltunk hirdetést és nem aktiváltunk csomagot.']);
+        $videoRequests = [];
+        $videoWarning = null;
+        if (($draft['video']['mediaConsent'] ?? false) === true) {
+            try {
+                require_once __DIR__ . '/video/autoload.php';
+                $context = \Szakmester\Video\DomainContext::request();
+                $repository = new \Szakmester\Video\VideoRepository(workerAccountStorageDirectory() . '/video-jobs');
+                $videoRequests = (new \Szakmester\Video\VideoJobService($repository))->enqueueSavedProfiles($account['id'], $context);
+                $draft = masterOnboardingWithDraft($account['id'], static fn(&$state) => [$state['draft'], false]);
+            } catch (Throwable) {
+                $videoWarning = 'A piszkozatot elmentettük, de a privát videó feldolgozását nem sikerült elindítani.';
+                error_log('Private video queue unavailable after a successful draft save');
+            }
+        }
+        masterOnboardingJson(200, ['draft' => $draft, 'videoRequests' => $videoRequests, 'videoWarning' => $videoWarning,
+            'message' => 'Az űrlap piszkozatát privát módon elmentettük. Nem publikáltunk hirdetést és nem aktiváltunk csomagot.']);
     }
     if ($action === 'upload') {
         $file = $_FILES['file'] ?? null;

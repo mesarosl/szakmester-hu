@@ -1,5 +1,8 @@
 # fachmeister.eu — kötelező javításátvezetés
 
+## Privát országos videóelőnézet
+A közös OOP PHP-videómodul HTTP_HOST alapján német márkát és feliratokat választ. DE és AT külön tradicionális zenekulcsot kap a mentett országos adatlap alapján. Privát tulajdonosi előnézet és jóváhagyás; automatikus közösségi publikálás kikapcsolva, meglévő indulási korlátok változatlanok. Jogtiszta zenei katalógus szükséges. Részletek: `../../scripts/master-video-php/README.md`.
+
 ## Jóváhagyott háromdiás hirdetéssáv
 
 Közös admin-alap: a magyar admin sorrendje és mobilos kerete, német feliratokkal. Az országos PHP-kezelők, DE/AT-adatok és hozzáférések megmaradnak; a nyelvi réteg mentett mezőértéket nem fordíthat át. A moderátorok saját országuk adminjában dolgoznak. A magyar admin további funkcióinak bekötése még szükséges.

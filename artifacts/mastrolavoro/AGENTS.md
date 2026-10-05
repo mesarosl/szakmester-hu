@@ -1,5 +1,8 @@
 # mastrolavoro.it — jóváhagyott hirdetéssáv
 
+## Privát országos videóelőnézet
+A közös OOP PHP-videómodul HTTP_HOST alapján olasz márkát, feliratokat és tradicionális zenekulcsot választ. Az ország indulás előtti állapota és szünetelő regisztrációja változatlan. Privát tulajdonosi előnézetre előkészítve; automatikus közösségi publikálás kikapcsolva. Jogtiszta zenei katalógus szükséges. Részletek: `../../scripts/master-video-php/README.md`.
+
 Közös admin-alap: a szakmester.hu adminja, olasz feliratokkal. A keret és nyelvi fájlok elő vannak készítve; éles admin nincs kiépítve, és az FTP-tárhelymappa sem érhető el. Moderátorok: saját országos admin; az indulás előtti korlátok változatlanok.
 
 Általános szlogen: **Lavoriamo insieme!** A közelgő indulás státusza és a meglévő tájékoztató szövegek változatlanok.

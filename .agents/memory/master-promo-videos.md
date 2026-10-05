@@ -1,6 +1,6 @@
 ---
 name: Mesterek automatikus reklámvideója
-description: Jóváhagyott szoftveres előkészítés minden országra; a három jelenet tartalma és megjelenése továbbra is közös egyeztetésre vár.
+description: Privát regisztrációs videóelőnézet engedélyezett, automatikus közösségi publikálás kikapcsolva; a korábbi publikus videóterv elkülönül.
 ---
 
 A tulajdonos először megvalósíthatósági kérdésként vetette fel, majd engedélyezte a szoftver elkészítését minden országos oldalon:
@@ -9,7 +9,17 @@ A tulajdonos először megvalósíthatósági kérdésként vetette fel, majd en
 - A mester válasszon zenét.
 - A videó letölthető legyen, vagy a mester engedélyével automatikusan kerüljön a platform saját YouTube-, TikTok-, Instagram- vagy Facebook-profiljára.
 
-Az opcionális regisztrációs lehetőség előkészíthető, de a három rész tartalmát, sorrendjét, időelosztását és megjelenését nem szabad a tulajdonos helyett véglegesíteni. Az adatok/képek felhasználása és az egyes közösségi csatornák külön, előre be nem jelölt engedélyt igényelnek. A tényleges generálás és publikálás maradjon kikapcsolva a későbbi konfigurációig; a meglévő regisztrációs szünetek és az új országok indulási korlátai nem oldhatók fel emiatt.
+A korábbi, háromrészes publikus videóterv tartalmát nem szabad a tulajdonos helyett véglegesíteni. Az adatok/képek felhasználása és az egyes közösségi csatornák külön, előre be nem jelölt engedélyt igényelnek. A meglévő regisztrációs szünetek és az új országok indulási korlátai nem oldhatók fel emiatt.
+
+## Privát regisztrációs előnézet
+
+A tulajdonos később kérte a regisztrációhoz integrált, 35–45 másodperces privát videó elkészítését és szerveroldali mentését. Ezt nem szabad a korábbi generálási tiltással blokkolni. Az országos oldalak külön domainek: a domain válassza a márkát és nyelvet, ne egy feltételezett közös alkalmazás almappája.
+
+„Az automatikus közösségi média posztolás (automatika) egyelőre maradjon kikapcsolva.” A tulajdonosi jóváhagyás önmagában sem publikálási engedély.
+
+**Why:** A tulajdonos új, külön privát előnézeti kérése felülírta az általános generálási tiltást, nem a nyilvános megosztási korlátot.
+
+**How to apply:** Valódi, engedélyezett képekkel és jogtiszta zenével készülhet privát előnézet. Ne aktiválj emiatt nyilvános profilokat, fizetett csomagokat vagy szünetelő országokat.
 
 **Why:** A tulajdonos később kérte: „softwert keszitsd el hogy mar meglegyen es kesobb beallitjuk”, és az első, második és harmadik részt még közösen akarja átbeszélni. Ez felülírja a korábbi „ne csinálj semmit, csak kérdezem” fejlesztési tiltást, de nem hagyja jóvá a jeleneteket.
 

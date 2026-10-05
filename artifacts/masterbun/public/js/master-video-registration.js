@@ -6,6 +6,9 @@
   var mounts = new WeakMap();
   var mountedByMarket = new Map();
   var musicCatalog = [];
+  var musicStyleCatalog = [];
+  var configLabels = {};
+  var musicStyleIds = ["modern_pop", "acoustic", "jazz", "soul", "dynamic", "afro", "traditional"];
 
   var copy = {
     hu: {
@@ -18,6 +21,9 @@
       sections: "A videó három része",
       section: "to be agreed",
       rights: "Médiafelhasználási hozzájárulás",
+      commentConsent: "Külön hozzájárulok a videó hozzászólási beállításának használatához, ha a közzétételt külön jóváhagyom.",
+      privateNotice: "A videóelőnézet privát marad. A közösségi közzététel nem automatikus; az elkészült tartalom és a zenei elemek elérhetősége nincs ígérve.",
+      stylesLater: "A zenei hangulatlista betöltése folyamatban van",
       consent: "Rendelkezem az általam megadott anyagok szükséges jogaival, és hozzájárulok ahhoz, hogy a Szakmester ezeket a kért bemutatkozó videó előkészítéséhez, illetve — üzemeltetői jóváhagyás és konfigurálás után — közzétételéhez felhasználja.",
       platforms: "Engedély a Szakmester fiókjaihoz",
       platformsHelp: "Csak azokat jelöld be, amelyekre engedélyezed, hogy a Szakmester a saját platformfiókjain közzétegye a videót. Ez nem a te fiókjaidhoz való hozzáférés.",
@@ -37,6 +43,9 @@
       sections: "Die drei Teile des Videos",
       section: "to be agreed",
       rights: "Einwilligung zur Mediennutzung",
+      commentConsent: "Ich stimme der Verwendung der Kommentareinstellung nur zu, wenn ich die Veröffentlichung gesondert freigebe.",
+      privateNotice: "Die Videovorschau bleibt privat. Die Veröffentlichung in sozialen Netzwerken erfolgt nicht automatisch; fertige Inhalte oder Musikbestandteile werden nicht zugesichert.",
+      stylesLater: "Die Liste der Musikstile wird geladen",
       consent: "Ich bestätige, dass ich die erforderlichen Rechte an den von mir bereitgestellten Materialien habe, und willige ein, dass Szakmester sie zur Vorbereitung des angefragten Vorstellungsvideos sowie — nach Freigabe und Konfiguration durch den Betreiber — zu dessen Veröffentlichung verwendet.",
       platforms: "Freigabe für Szakmester-Konten",
       platformsHelp: "Wähle nur die Plattformen aus, auf denen Szakmester das Video über eigene Konten veröffentlichen darf. Dies gewährt keinen Zugriff auf deine Konten.",
@@ -56,6 +65,9 @@
       sections: "De drie onderdelen van de video",
       section: "to be agreed",
       rights: "Toestemming voor mediagebruik",
+      commentConsent: "Ik stem alleen in met de instelling voor reacties als ik publicatie afzonderlijk goedkeur.",
+      privateNotice: "Het videovoorbeeld blijft privé. Publicatie op sociale media gebeurt niet automatisch; afgewerkte inhoud of muziekonderdelen worden niet toegezegd.",
+      stylesLater: "De lijst met muziekstijlen wordt geladen",
       consent: "Ik bevestig dat ik de benodigde rechten heb op het materiaal dat ik aanlever en geef Szakmester toestemming om dit te gebruiken voor de voorbereiding van de aangevraagde introductievideo en — na goedkeuring en configuratie door de beheerder — voor publicatie ervan.",
       platforms: "Toestemming voor Szakmester-accounts",
       platformsHelp: "Selecteer alleen de platforms waarop Szakmester de video via eigen accounts mag plaatsen. Dit geeft geen toegang tot jouw accounts.",
@@ -75,6 +87,9 @@
       sections: "Tri dijela videa",
       section: "to be agreed",
       rights: "Privola za korištenje medijskog sadržaja",
+      commentConsent: "Zasebno pristajem na postavku komentara samo ako posebno odobrim objavu.",
+      privateNotice: "Video pregled ostaje privatan. Objavljivanje na društvenim mrežama nije automatsko; gotov sadržaj ili muzički elementi nisu obećani.",
+      stylesLater: "Učitava se popis glazbenih stilova",
       consent: "Potvrđujem da imam potrebna prava za materijale koje dostavim i pristajem da ih Szakmester upotrijebi za pripremu zatraženog videa predstavljanja te — nakon odobrenja i konfiguracije administratora — za njegovu objavu.",
       platforms: "Dopuštenje za račune platforme Szakmester",
       platformsHelp: "Odaberi samo platforme na kojima dopuštaš Szakmesteru objavu videa putem vlastitih računa. Ovo ne daje pristup tvojim računima.",
@@ -94,6 +109,9 @@
       sections: "Tri dela videa",
       section: "to be agreed",
       rights: "Saglasnost za korišćenje medijskog sadržaja",
+      commentConsent: "Posebno pristajem na podešavanje komentara samo ako zasebno odobrim objavljivanje.",
+      privateNotice: "Video-pregled ostaje privatan. Objavljivanje na društvenim mrežama nije automatsko; gotov sadržaj ili muzički elementi nisu obećani.",
+      stylesLater: "Učitava se spisak muzičkih stilova",
       consent: "Potvrđujem da imam potrebna prava za materijale koje dostavim i saglasan/saglasna sam da ih Szakmester koristi za pripremu traženog videa predstavljanja i — nakon odobrenja i konfiguracije operatera — za njegovo objavljivanje.",
       platforms: "Dozvola za naloge platforme Szakmester",
       platformsHelp: "Izaberi samo platforme na kojima dozvoljavaš Szakmesteru da objavi video preko svojih naloga. Ovo ne daje pristup tvojim nalozima.",
@@ -113,6 +131,9 @@
       sections: "Три дела видеа",
       section: "to be agreed",
       rights: "Сагласност за коришћење медијског садржаја",
+      commentConsent: "Посебно пристајем на подешавање коментара само ако одвојено одобрим објављивање.",
+      privateNotice: "Видео-преглед остаје приватан. Објављивање на друштвеним мрежама није аутоматско; готов садржај или музички елементи нису обећани.",
+      stylesLater: "Учитава се списак музичких стилова",
       consent: "Потврђујем да имам потребна права за материјале које доставим и сагласан/сагласна сам да их Szakmester користи за припрему траженог видеа представљања и — након одобрења и конфигурације оператера — за његово објављивање.",
       platforms: "Дозвола за налоге платформе Szakmester",
       platformsHelp: "Изабери само платформе на којима дозвољаваш Szakmester-у објаву видеа преко сопствених налога. Ово не даје приступ твојим налозима.",
@@ -132,6 +153,9 @@
       sections: "Tri dijela videa",
       section: "to be agreed",
       rights: "Saglasnost za korištenje medijskog sadržaja",
+      commentConsent: "Posebno pristajem na postavku komentara samo ako zasebno odobrim objavu.",
+      privateNotice: "Video pregled ostaje privatan. Objavljivanje na društvenim mrežama nije automatsko; gotov sadržaj ili muzički elementi nisu obećani.",
+      stylesLater: "Učitava se popis muzičkih stilova",
       consent: "Potvrđujem da imam potrebna prava za materijale koje dostavim i pristajem da ih Szakmester koristi za pripremu traženog videa predstavljanja te — nakon odobrenja i konfiguracije administratora — za njegovu objavu.",
       platforms: "Dozvola za račune platforme Szakmester",
       platformsHelp: "Odaberi samo platforme na kojima dopuštaš Szakmesteru objavu videa putem vlastitih računa. Ovo ne daje pristup tvojim računima.",
@@ -151,6 +175,9 @@
       sections: "Trije deli videoposnetka",
       section: "to be agreed",
       rights: "Soglasje za uporabo medijev",
+      commentConsent: "Ločeno soglašam z nastavitvijo komentarjev samo, če posebej odobrim objavo.",
+      privateNotice: "Video predogled ostane zaseben. Objavljanje na družbenih omrežjih ni samodejno; končna vsebina ali glasbeni elementi niso zagotovljeni.",
+      stylesLater: "Seznam glasbenih slogov se nalaga",
       consent: "Potrjujem, da imam potrebne pravice za gradivo, ki ga posredujem, in soglašam, da ga Szakmester uporabi za pripravo zahtevanega predstavitvenega videoposnetka ter — po odobritvi in konfiguraciji upravljavca — za njegovo objavo.",
       platforms: "Dovoljenje za račune Szakmester",
       platformsHelp: "Izberi samo platforme, na katerih dovoljuješ objavo videoposnetka prek lastnih računov Szakmester. To ne omogoča dostopa do tvojih računov.",
@@ -170,6 +197,9 @@
       sections: "Tri dijela videa",
       section: "to be agreed",
       rights: "Saglasnost za korišćenje medijskog sadržaja",
+      commentConsent: "Posebno pristajem na podešavanje komentara samo ako zasebno odobrim objavu.",
+      privateNotice: "Video pregled ostaje privatan. Objavljivanje na društvenim mrežama nije automatsko; gotov sadržaj ili muzički elementi nisu obećani.",
+      stylesLater: "Učitava se popis muzičkih stilova",
       consent: "Potvrđujem da imam potrebna prava za materijale koje dostavim i pristajem da ih Szakmester koristi za pripremu traženog videa predstavljanja te — nakon odobrenja i konfiguracije administratora — za njegovu objavu.",
       platforms: "Dozvola za naloge platforme Szakmester",
       platformsHelp: "Odaberi samo platforme na kojima dozvoljavaš Szakmesteru objavu videa putem sopstvenih naloga. Ovo ne daje pristup tvojim nalozima.",
@@ -189,6 +219,9 @@
       sections: "Трите делови на видеото",
       section: "to be agreed",
       rights: "Согласност за користење медиуми",
+      commentConsent: "Посебно се согласувам со поставката за коментари само ако одделно го одобрам објавувањето.",
+      privateNotice: "Видео-прегледот останува приватен. Објавувањето на социјалните мрежи не е автоматско; готова содржина или музички елементи не се ветени.",
+      stylesLater: "Се вчитува списокот со музички стилови",
       consent: "Потврдувам дека ги имам потребните права за материјалите што ги доставувам и се согласувам Szakmester да ги користи за подготовка на побараното видео и — по одобрение и конфигурација од операторот — за негово објавување.",
       platforms: "Дозвола за сметките на Szakmester",
       platformsHelp: "Избери ги само платформите на кои дозволуваш Szakmester да го објави видеото преку свои сметки. Ова не дава пристап до твоите сметки.",
@@ -208,6 +241,9 @@
       sections: "Cele trei părți ale videoclipului",
       section: "to be agreed",
       rights: "Consimțământ pentru utilizarea materialelor media",
+      commentConsent: "Sunt de acord separat cu setarea comentariilor doar dacă aprob distinct publicarea.",
+      privateNotice: "Previzualizarea video rămâne privată. Publicarea pe rețelele sociale nu este automată; conținutul final sau elementele muzicale nu sunt promise.",
+      stylesLater: "Se încarcă lista stilurilor muzicale",
       consent: "Confirm că dețin drepturile necesare asupra materialelor furnizate și sunt de acord ca Szakmester să le folosească pentru pregătirea videoclipului de prezentare solicitat și — după aprobarea și configurarea administratorului — pentru publicarea acestuia.",
       platforms: "Acord pentru conturile Szakmester",
       platformsHelp: "Selectează doar platformele pe care permiți publicarea videoclipului prin conturile proprii ale Szakmester. Aceasta nu oferă acces la conturile tale.",
@@ -227,6 +263,9 @@
       sections: "Trzy części filmu",
       section: "to be agreed",
       rights: "Zgoda na wykorzystanie materiałów",
+      commentConsent: "Osobno zgadzam się na ustawienie komentarzy tylko wtedy, gdy osobno zatwierdzę publikację.",
+      privateNotice: "Podgląd wideo pozostaje prywatny. Publikacja w mediach społecznościowych nie odbywa się automatycznie; gotowe materiały ani elementy muzyczne nie są obiecywane.",
+      stylesLater: "Wczytywanie listy stylów muzycznych",
       consent: "Potwierdzam, że mam wymagane prawa do przekazanych materiałów i zgadzam się, aby Szakmester wykorzystał je do przygotowania zamówionego filmu przedstawiającego oraz — po zatwierdzeniu i konfiguracji przez operatora — do jego publikacji.",
       platforms: "Zgoda na konta Szakmester",
       platformsHelp: "Zaznacz tylko te platformy, na których zezwalasz Szakmesterowi publikować film za pośrednictwem własnych kont. Nie daje to dostępu do Twoich kont.",
@@ -246,6 +285,9 @@
       sections: "Le tre parti del video",
       section: "to be agreed",
       rights: "Consenso all’uso dei contenuti multimediali",
+      commentConsent: "Acconsento separatamente all’impostazione dei commenti solo se approvo a parte la pubblicazione.",
+      privateNotice: "L’anteprima video rimane privata. La pubblicazione sui social non è automatica; non si garantiscono contenuti finali o elementi musicali.",
+      stylesLater: "Caricamento dell’elenco degli stili musicali",
       consent: "Confermo di avere i diritti necessari sui materiali forniti e acconsento che Szakmester li utilizzi per preparare il video di presentazione richiesto e — dopo l’approvazione e la configurazione del gestore — per pubblicarlo.",
       platforms: "Autorizzazione per gli account Szakmester",
       platformsHelp: "Seleziona solo le piattaforme sulle quali autorizzi Szakmester a pubblicare il video tramite i propri account. Non viene autorizzato l’accesso ai tuoi account.",
@@ -262,7 +304,10 @@
   };
 
   function defaultValue() {
-    return { schemaVersion: 1, requested: false, mediaConsent: false, musicId: null, platforms: [] };
+    return {
+      schemaVersion: 1, requested: false, mediaConsent: false, commentConsent: false,
+      musicStyle: "modern_pop", musicId: null, platforms: [], comments: ""
+    };
   }
 
   function keyFor(market) {
@@ -274,10 +319,13 @@
       schemaVersion: 1,
       requested: value.requested === true,
       mediaConsent: value.requested === true && value.mediaConsent === true,
+      commentConsent: value.requested === true && value.commentConsent === true,
+      musicStyle: musicStyleIds.indexOf(value.musicStyle) !== -1 ? value.musicStyle : "modern_pop",
       musicId: value.requested === true && isConfiguredMusicId(value.musicId) ? value.musicId : null,
       platforms: value.requested === true
         ? platforms.filter(function (platform) { return Array.isArray(value.platforms) && value.platforms.indexOf(platform) !== -1; })
-        : []
+        : [],
+      comments: value.comments === undefined ? "" : value.comments
     };
   }
 
@@ -302,11 +350,27 @@
       "sr-Cyrl": "Накнадно ћемо договорити", bs: "Dogovorit ćemo naknadno", sl: "Dogovorimo se pozneje",
       cnr: "Naknadno ćemo dogovoriti", mk: "Ќе се договориме подоцна",
       ro: "Vom stabili împreună mai târziu", pl: "Ustalimy wspólnie później", it: "Da concordare insieme in seguito" };
+    var formats = {
+      hu: "Előzetes elképzelés: körülbelül 25 másodperc, álló (9:16). A videókészítés beállításai még nincsenek véglegesítve.",
+      de: "Vorläufige Idee: etwa 25 Sekunden im Hochformat (9:16). Die Einstellungen für die Videoerstellung sind noch nicht festgelegt.",
+      nl: "Voorlopig idee: ongeveer 25 seconden, verticaal (9:16). De instellingen voor het maken van de video zijn nog niet vastgesteld.",
+      hr: "Okvirna zamisao: oko 25 sekundi, uspravno (9:16). Postavke izrade videa još nisu određene.",
+      sr: "Okvirna zamisao: oko 25 sekundi, uspravno (9:16). Podešavanja izrade videa još nisu određena.",
+      "sr-Cyrl": "Оквирна замисао: око 25 секунди, усправно (9:16). Подешавања израде видеа још нису одређена.",
+      bs: "Okvirna zamisao: oko 25 sekundi, uspravno (9:16). Postavke izrade videa još nisu određene.",
+      sl: "Okvirna zamisel: približno 25 sekund, pokončno (9:16). Nastavitve izdelave videa še niso določene.",
+      cnr: "Okvirna zamisao: oko 25 sekundi, uspravno (9:16). Podešavanja izrade videa još nisu određena.",
+      mk: "Привремена замисла: околу 25 секунди, вертикално (9:16). Поставките за изработка на видеото сè уште не се утврдени.",
+      ro: "Format orientativ: aproximativ 25 de secunde, vertical (9:16). Setările de realizare a videoclipului nu sunt încă stabilite.",
+      pl: "Wstępna koncepcja: około 25 sekund, pionowo (9:16). Ustawienia tworzenia filmu nie są jeszcze ustalone.",
+      it: "Ipotesi iniziale: circa 25 secondi, verticale (9:16). Le impostazioni di realizzazione del video non sono ancora definite."
+    };
     var text = {};
     Object.keys(original).forEach(function (key) {
       text[key] = original[key].replace(/Szakmester/g, brands[market] || brands[locale] || "Szakmester");
     });
     text.section = sections[locale] || sections.hu;
+    text.format = formats[locale] || formats.hu;
     return text;
   }
 
@@ -357,7 +421,8 @@
       detail.hidden = !value.requested;
       var status = node("p", "master-video-note", text.waiting);
       var format = node("p", "master-video-format", text.format);
-      detail.append(status, format);
+      var privateNotice = node("p", "master-video-private-notice", configLabels.privateNotice || text.privateNotice);
+      detail.append(status, format, privateNotice);
       var validationError = node("div", "master-video-error", text.invalid);
       validationError.setAttribute("data-video-error", "");
       validationError.setAttribute("role", "alert");
@@ -393,6 +458,20 @@
       rights.append(rightsLegend, rightsLabel);
       detail.append(rights);
 
+      var commentConsentLabel = node("label", "master-video-check master-video-comment-consent");
+      var commentConsent = node("input", "master-video-checkbox");
+      commentConsent.type = "checkbox";
+      commentConsent.checked = value.commentConsent;
+      commentConsent.disabled = !value.requested;
+      commentConsent.addEventListener("change", function () {
+        var next = values.get(instance.marketKey) || defaultValue();
+        next.commentConsent = commentConsent.checked;
+        values.set(instance.marketKey, cleanValue(next));
+        refreshMarket(instance.marketKey);
+      });
+      commentConsentLabel.append(commentConsent, node("span", "", text.commentConsent));
+      detail.append(commentConsentLabel);
+
       var social = node("fieldset", "master-video-fieldset master-video-platforms");
       social.disabled = !value.requested;
       var socialLegend = node("legend", "master-video-subtitle", text.platforms);
@@ -414,6 +493,42 @@
         social.append(label);
       });
       detail.append(social);
+
+      var styleField = node("div", "master-video-music-field master-video-style-field");
+      var styleLabel = node("label", "master-video-music-label", configLabels.music || text.music);
+      styleLabel.id = "master-video-style-label-" + instance.id;
+      var styleSelect = node("select", "master-video-select master-video-style-select");
+      styleSelect.setAttribute("aria-labelledby", styleLabel.id);
+      styleSelect.disabled = !value.requested || musicStyleCatalog.length === 0;
+      var styleDescription = node("p", "master-video-style-description", "");
+      styleDescription.setAttribute("aria-live", "polite");
+      styleDescription.setAttribute("aria-atomic", "true");
+      styleLabel.htmlFor = "master-video-style-select-" + instance.id;
+      styleSelect.id = styleLabel.htmlFor;
+      if (musicStyleCatalog.length === 0) {
+        var stylePlaceholder = node("option", "", text.stylesLater);
+        stylePlaceholder.value = "";
+        stylePlaceholder.selected = true;
+        styleSelect.append(stylePlaceholder);
+      } else {
+        musicStyleCatalog.forEach(function (style) {
+          var option = node("option", "", style.title);
+          option.value = style.id;
+          styleSelect.append(option);
+        });
+        styleSelect.value = musicStyleIds.indexOf(value.musicStyle) !== -1 ? value.musicStyle : "modern_pop";
+        var selectedStyle = musicStyleCatalog.find(function (style) { return style.id === styleSelect.value; });
+        styleDescription.textContent = selectedStyle ? selectedStyle.description : "";
+      }
+      styleSelect.addEventListener("change", function () {
+        var next = values.get(instance.marketKey) || defaultValue();
+        next.musicStyle = musicStyleIds.indexOf(styleSelect.value) !== -1 ? styleSelect.value : "modern_pop";
+        values.set(instance.marketKey, cleanValue(next));
+        var selectedStyle = musicStyleCatalog.find(function (style) { return style.id === styleSelect.value; });
+        styleDescription.textContent = selectedStyle ? selectedStyle.description : "";
+      });
+      styleField.append(styleLabel, styleSelect, styleDescription);
+      detail.append(styleField);
 
       var musicField = node("div", "master-video-music-field");
       var musicLabel = node("label", "master-video-music-label", text.music);
@@ -531,10 +646,48 @@
     return musicCatalog.map(function (track) { return { id: track.id, title: track.title }; });
   }
 
+  function setStyleCatalog(rows) {
+    var seen = Object.create(null);
+    var nextCatalog = [];
+    if (Array.isArray(rows)) {
+      rows.forEach(function (row) {
+        if (!row || typeof row !== "object" ||
+          typeof row.id !== "string" || musicStyleIds.indexOf(row.id) === -1 ||
+          typeof row.title !== "string" || typeof row.description !== "string") return;
+        var title = row.title.trim();
+        var description = row.description.trim();
+        if (!title || title.length > 120 || description.length > 600 || seen[row.id]) return;
+        seen[row.id] = true;
+        nextCatalog.push({ id: row.id, title: title, description: description });
+      });
+    }
+    musicStyleCatalog = nextCatalog;
+    mountedByMarket.forEach(function (instances) {
+      instances.forEach(function (instance) { instance.render(); });
+    });
+    return musicStyleCatalog.map(function (style) {
+      return { id: style.id, title: style.title, description: style.description };
+    });
+  }
+
+  function setConfigLabels(labels) {
+    if (!labels || typeof labels !== "object" || Array.isArray(labels)) return {};
+    configLabels = {
+      music: typeof labels.music === "string" ? labels.music.slice(0, 180) : "",
+      privateNotice: typeof labels.privateNotice === "string" ? labels.privateNotice.slice(0, 500) : ""
+    };
+    mountedByMarket.forEach(function (instances) {
+      instances.forEach(function (instance) { instance.render(); });
+    });
+    return Object.assign({}, configLabels);
+  }
+
   window.MasterVideoRegistration = {
     mount: mount,
     getValue: getValue,
     reset: reset,
-    setMusicCatalog: setMusicCatalog
+    setMusicCatalog: setMusicCatalog,
+    setStyleCatalog: setStyleCatalog,
+    setConfigLabels: setConfigLabels
   };
 }());

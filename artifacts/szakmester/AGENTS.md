@@ -1,5 +1,8 @@
 # szakmester.hu — kötelező javításátvezetés
 
+## Privát országos videóelőnézet
+HTTP_HOST alapján választott márka és nyelv; a mentett országos adatlap adja a célországot. A meglévő regisztrációs piszkozathoz kapcsolódó OOP PHP-modul csak privát videót készíthet, tulajdonosi megtekintéssel és jóváhagyással. Automatikus közösségi publikálás kikapcsolva; csomagot és nyilvános profilt nem aktivál. Jogtiszta zenei katalógus kell; hiányát láthatóan jelzi. Részletek: `../../scripts/master-video-php/README.md`.
+
 ## Jóváhagyott háromdiás hirdetéssáv
 
 Közös országos admin-alap: a meglévő magyar admin felépítése, helyi nyelvű feliratokkal. A `scripts/admin-parity` közös keretet és nyelvi szótárakat ad; nem helyettesíti a PHP-funkciókat és nem vonja össze az országok adatait. A moderátorok saját országuk adminjában lépnek be. A teljes funkcióegyezés és a hiányzó országadminok még külön bekötést igényelnek.

@@ -180,6 +180,22 @@ szakmester-registration-form .sm-review-block strong { color: var(--sm-ink); }
 szakmester-registration-form .sm-footnote { margin: 12px 0 0; color: var(--sm-muted); font-size: 11px; line-height: 1.6; }
 szakmester-registration-form .sm-link { color: var(--sm-blue); font-weight: 800; }
 szakmester-registration-form .sm-counter-link { display: inline-block; margin-top: 9px; font-size: 13px; }
+szakmester-registration-form .sm-video-consent {
+  margin: 17px 0 5px; padding: 15px 16px; border-left: 3px solid var(--sm-orange);
+  background: #fff1e3; color: #44351f; font-weight: 750;
+}
+szakmester-registration-form .sm-video-comment-consent { margin: 11px 0 6px; }
+szakmester-registration-form .sm-music-style { display: block; max-width: 420px; margin-top: 19px; }
+szakmester-registration-form .sm-private-video-link {
+  display: flex; align-items: center; justify-content: space-between; gap: 22px; margin-top: 19px;
+  padding: 19px; border: 1px solid #c7d2e2; background: linear-gradient(115deg, #edf2f8, #fffaf2);
+}
+szakmester-registration-form .sm-private-video-link > div { max-width: 520px; }
+szakmester-registration-form .sm-private-video-link strong { display: block; margin: 3px 0; font: 800 16px "Manrope", sans-serif; }
+szakmester-registration-form .sm-private-video-link p { margin: 0; color: var(--sm-muted); font-size: 12px; }
+szakmester-registration-form .sm-private-video-kicker {
+  color: var(--sm-orange-dark); font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+}
 
 @media (max-width: 700px) {
   szakmester-registration-form .sm-progress { gap: 5px; }
@@ -197,6 +213,8 @@ szakmester-registration-form .sm-counter-link { display: inline-block; margin-to
   szakmester-registration-form .sm-footer-actions { flex-direction: column-reverse; }
   szakmester-registration-form .sm-footer-actions .sm-btn { width: 100%; }
   szakmester-registration-form .sm-review-head { align-items: flex-start; }
+  szakmester-registration-form .sm-private-video-link { align-items: stretch; flex-direction: column; }
+  szakmester-registration-form .sm-private-video-link .sm-btn { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   szakmester-registration-form *, szakmester-registration-form *::before, szakmester-registration-form *::after {

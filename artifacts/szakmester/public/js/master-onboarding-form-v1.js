@@ -37,7 +37,7 @@
     },
     plan: "minimalista",
     listings: [blankListing("HU")],
-    video: { facebook: false, tiktok: false, instagram: false, youtube: false, comments: "" },
+    video: { facebook: false, tiktok: false, instagram: false, youtube: false, mediaConsent: false, commentConsent: false, musicStyle: "modern_pop", comments: "" },
   });
   const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
@@ -59,7 +59,7 @@
       this.state = {
         ready: false, csrfToken: "", account: null, email: "", token: "", resetToken: "", emailSent: false,
         authMode: "register",
-        step: 0, preview: false, busy: false, error: "", statusError: "", statusMessage: "",
+        step: 0, preview: false, busy: false, error: "", statusError: "", statusMessage: "", videoWarning: "",
         draft: blankDraft(), activeCountry: "HU", categories: [], categoriesState: "loading",
         subcategories: {}, media: [], localMedia: [], pendingPlan: "", showPlanConflict: false,
         publicationPaused: false,
@@ -226,7 +226,14 @@
         business: { ...fresh.business, ...(incoming.business || {}) },
         plan: PLANS[incoming.plan] ? incoming.plan : "minimalista",
         listings: [blankListing("HU")],
-        video: { ...fresh.video, ...(incoming.video || {}) },
+        video: {
+          ...fresh.video,
+          ...(incoming.video || {}),
+          mediaConsent: false,
+          commentConsent: false,
+          musicStyle: ["modern_pop", "acoustic", "jazz", "soul", "dynamic", "afro", "traditional"].includes(incoming.video?.musicStyle)
+            ? incoming.video.musicStyle : "modern_pop",
+        },
       };
       draft.business.phones = Array.isArray(draft.business.phones) && draft.business.phones.length
         ? draft.business.phones : [""];
@@ -442,6 +449,7 @@
           this.render();
           return;
         }
+        this.state.videoWarning = "";
         const epoch = this.authEpoch;
         this.state.busy = true;
         this.render();
@@ -449,6 +457,7 @@
           const result = await this.postJson("draft", { draft: this.buildDraftPayload() });
           if (epoch !== this.authEpoch) return;
           if (Array.isArray(result.media)) this.state.media = result.media;
+          this.state.videoWarning = typeof result.videoWarning === "string" ? result.videoWarning : "";
           this.state.statusMessage = "A privát adatlap-piszkozatot elmentettük. Nyilvános profil vagy csomag nem aktiválódott.";
         } catch (error) {
           if (epoch === this.authEpoch) this.state.error = `A piszkozat mentése nem sikerült. ${error instanceof Error ? error.message : "Próbálja újra később."} A kitöltött adatokat ezen a lapon megtartottuk.`;
@@ -619,7 +628,7 @@
     }
 
     buildDraftPayload() {
-      return {
+      const payload = {
         version: 1,
         business: {
           companyName: this.state.draft.business.companyName,
@@ -668,9 +677,17 @@
           tiktok: Boolean(this.state.draft.video.tiktok),
           instagram: Boolean(this.state.draft.video.instagram),
           youtube: Boolean(this.state.draft.video.youtube),
+          mediaConsent: Boolean(this.state.draft.video.mediaConsent),
+          commentConsent: Boolean(this.state.draft.video.commentConsent),
+          musicStyle: ["modern_pop", "acoustic", "jazz", "soul", "dynamic", "afro", "traditional"].includes(this.state.draft.video.musicStyle)
+            ? this.state.draft.video.musicStyle : "modern_pop",
           comments: this.state.draft.video.comments,
         },
       };
+      if (Object.prototype.hasOwnProperty.call(this.state.draft.video, "countryPreferences")) {
+        payload.video.countryPreferences = JSON.parse(JSON.stringify(this.state.draft.video.countryPreferences));
+      }
+      return payload;
     }
 
     getFieldValue(target) {
@@ -682,6 +699,12 @@
 
     setFieldValue(target, value) {
       const parts = target.dataset.model.split(".");
+      if (target.dataset.model === "video.musicStyle") {
+        const previous = this.state.draft.video.musicStyle;
+        for (const prefs of Object.values(this.state.draft.video.countryPreferences || {})) {
+          if (prefs.musicStyle === previous) prefs.musicStyle = value;
+        }
+      }
       let object = parts[0] === "listings"
         ? listingFor(this.state.draft, parts[1])
         : this.state.draft;
@@ -1029,6 +1052,7 @@
       const accountNotice = state.account
         ? `<div class="sm-notice sm-notice--blue">Megerősített fiók: <strong>${escapeHtml(state.account.email || "e-mail-cím ellenőrizve")}</strong>. Az adatlap mentése privát piszkozatot hoz létre; aktiválást vagy nyilvános megjelenést nem.</div>` : "";
       const message = state.statusMessage ? `<div class="sm-status" role="status">${escapeHtml(state.statusMessage)}</div>` : "";
+      const videoWarning = state.videoWarning ? `<div class="sm-notice" role="status">${escapeHtml(state.videoWarning)}</div>` : "";
       const error = state.error ? `<div class="sm-alert" role="alert" tabindex="-1">${escapeHtml(state.error)}
         <div class="sm-inline-actions" style="margin-top:9px"><button class="sm-btn sm-btn--quiet" type="button" data-action="preview">Űrlap megtekintése mentés nélkül</button></div></div>` : "";
       const planDialog = state.showPlanConflict ? `<section class="sm-notice sm-notice--error" role="alertdialog" aria-labelledby="sm-plan-conflict-title">
@@ -1060,7 +1084,7 @@
           <div class="sm-card-top"><p class="sm-kicker">${state.preview ? "Előnézeti mód · nincs mentés" : state.account ? "Privát vállalkozási adatlap" : "Biztonságos e-mailes azonosítás"}</p>
             <h2 tabindex="-1">${this.stepTitle()}</h2><p>${this.stepSubtitle()}</p></div>
           <form data-sm-form novalidate>
-            <div class="sm-content">${previewNotice}${accountNotice}${message}${error}${planDialog}${this.stepContent()}</div>
+            <div class="sm-content">${previewNotice}${accountNotice}${message}${videoWarning}${error}${planDialog}${this.stepContent()}</div>
             ${this.renderFooter()}
           </form>
         </section>
@@ -1165,14 +1189,27 @@
     renderVideoConsent(idPrefix) {
       const video = this.state.draft.video;
       return `<h3 class="sm-section-title">Videós tájékoztatás és hozzájárulás</h3>
-        <p class="sm-help">A megadott nyilvános adatlap-adatokból később reklámvideó készülhet. Ez a választás önmagában nem indít videókészítést vagy közzétételt. A videó letöltéséről és a látogatók mentési lehetőségéről a jóváhagyott profilnál kaphat részleteket.</p>
+        <p class="sm-help">A szakmai adatlap alapján privát videóelőnézet készíthető. A videó nem kerül automatikusan közzétételre; a közösségi felületeken történő megosztás külön döntés.</p>
+        <label class="sm-check sm-video-consent"><input type="checkbox" data-model="video.mediaConsent"${video.mediaConsent ? " checked" : ""}>
+          Hozzájárulok, hogy a megadott képeimből privát videóelőnézet készüljön a fiókomban.</label>
+        <label class="sm-check sm-video-comment-consent"><input type="checkbox" data-model="video.commentConsent"${video.commentConsent ? " checked" : ""}>
+          Külön hozzájárulok a videóhoz választott hozzászólási beállítás használatához, ha egy videó közzétételét külön jóváhagyom.</label>
         <div class="sm-check-list">
           ${["facebook", "tiktok", "instagram", "youtube"].map((platform) => `<label class="sm-check"><input type="checkbox" data-model="video.${platform}"${video[platform] ? " checked" : ""}>
             Engedélyezem, hogy a Szakmester.hu a nyilvános adatlapomból készített videót a ${platform === "facebook" ? "Facebook-oldalán" : platform[0].toUpperCase() + platform.slice(1)} felületén is közzétegye.</label>`).join("")}
         </div>
+        <label class="sm-field sm-music-style">Zenei hangulat
+          <select class="sm-control" data-model="video.musicStyle" aria-label="Alapértelmezett zenei hangulat">
+            ${[
+              ["modern_pop", "Modern pop"], ["acoustic", "Akusztikus"], ["jazz", "Jazz"],
+              ["soul", "Soul"], ["dynamic", "Dinamikus"], ["afro", "Afro"], ["traditional", "Hagyományos"],
+            ].map(([value, label]) => `<option value="${value}"${video.musicStyle === value ? " selected" : ""}>${label}</option>`).join("")}
+          </select>
+        </label>
         <label class="sm-field" style="max-width:360px;margin-top:18px">Hozzászólások a videón <span aria-hidden="true">*</span>
           <select class="sm-control" data-model="video.comments" required><option value=""${video.comments === "" ? " selected" : ""}>Válasszon…</option><option value="allow"${video.comments === "allow" ? " selected" : ""}>Hozzászólások engedélyezése</option><option value="disable"${video.comments === "disable" ? " selected" : ""}>Hozzászólások nélkül</option></select>
         </label>
+        <p class="sm-footnote">A hozzászólási beállítás önmagában nem jelent közzétételi engedélyt. A közösségi közzététel minden esetben külön döntés.</p>
         <p class="sm-footnote">${idPrefix === "intro" ? "A hozzájárulások bármikor szerkeszthetők a média lépésben. Nincs előre bejelölt platform." : ""}</p>`;
     }
 
@@ -1316,8 +1353,15 @@
           <section class="sm-review-block"><div class="sm-review-head"><h3>Média és hozzájárulások</h3><button class="sm-btn sm-btn--quiet" type="button" data-action="edit-step" data-step="4">Szerkesztés</button></div>
             <p><strong>Feltöltött logó:</strong> ${this.state.media.some((item) => item.kind === "logo") ? "1" : "nincs"} · <strong>Fényképek:</strong> ${this.state.media.filter((item) => item.kind === "photo").length}</p>
             <p><strong>Videóközzétételi platformok:</strong> ${["facebook", "tiktok", "instagram", "youtube"].filter((name) => draft.video[name]).join(", ") || "nincs engedélyezett platform"} · <strong>Kommentek:</strong> ${draft.video.comments === "disable" ? "nélkül" : "engedélyezve"}</p>
-            <p>Videó nem készül és nem kerül közzétételre ebből az űrlapból. QR-kód kizárólag jóváhagyott, aktív profilhoz tartozhat.</p></section>
+            <p><strong>Privát videóelőnézet:</strong> ${draft.video.mediaConsent ? "engedélyezve" : "nincs engedélyezve"} · <strong>Zenei hangulat:</strong> ${escapeHtml(({
+              modern_pop: "Modern pop", acoustic: "Akusztikus", jazz: "Jazz", soul: "Soul", dynamic: "Dinamikus", afro: "Afro", traditional: "Hagyományos",
+            })[draft.video.musicStyle] || "Modern pop")}</p>
+            <p><strong>Hozzászólási beállítás külön hozzájárulása:</strong> ${draft.video.commentConsent ? "megadva" : "nincs megadva"}</p>
+            <p>Videó ebből az űrlapból nem kerül automatikusan közzétételre. <strong>Megosztás kikapcsolva:</strong> minden közösségi közzététel külön döntést igényel.</p></section>
         </div>
+        ${this.state.account && this.state.account.verified && !this.state.preview
+          ? `<section class="sm-private-video-link"><div><span class="sm-private-video-kicker">Privát videóműhely</span><strong>Készítsen elő egy márkázott videóelőnézetet</strong><p>A videó a fiókjában marad, amíg Ön külön nem hagyja jóvá.</p></div><a class="sm-btn" href="${attr(`${this.base}php/video/preview.php`)}">Videóelőnézet megnyitása</a></section>`
+          : ""}
         <p class="sm-footnote">A belépési adatok nem szerepelnek a piszkozatban. Nincs helyi tárhelybe írás; a piszkozat csak a szerverre menthető bejelentkezett, megerősített fiókkal.</p>`;
     }
 

@@ -42,6 +42,15 @@ function masterOnboardingValidateDraft(mixed $input): array
     if (!is_array($clean['business']) || !is_array($clean['video']) || !is_array($clean['listings'])) {
         throw new InvalidArgumentException('Az űrlap mezői hibásak.');
     }
+    foreach (['mediaConsent', 'commentConsent'] as $consent) {
+        if (isset($clean['video'][$consent]) && !is_bool($clean['video'][$consent])) {
+            throw new InvalidArgumentException('A videóengedély jelölőnégyzet értéke hibás.');
+        }
+    }
+    if (isset($clean['video']['musicStyle']) && !in_array($clean['video']['musicStyle'],
+        ['modern_pop','acoustic','jazz','soul','dynamic','afro','traditional'], true)) {
+        throw new InvalidArgumentException('Ismeretlen zenei stílus.');
+    }
     $listings = $clean['listings'];
     $limit = $plan === 'maximalista' ? 13 : ($plan === 'profi' ? 4 : 1);
     if (count($listings) > $limit) throw new InvalidArgumentException('A csomag országkerete túllépve.');

@@ -1,0 +1,22 @@
+{
+  "_instructions": "Private operator-managed catalogue; never claim a track is licensed without evidence. Copy into /<origin-domain>/private-data/video-music/catalogue.json with corresponding audio files. No catalogue is deployed automatically.",
+  "modern_pop": {"file":"modern_pop.mp3","commercialUse":false,"previewAllowed":false,"licenseEvidence":""},
+  "acoustic": {"file":"acoustic.mp3","commercialUse":false,"previewAllowed":false,"licenseEvidence":""},
+  "jazz": {"file":"jazz.mp3","commercialUse":false,"previewAllowed":false,"licenseEvidence":""},
+  "soul": {"file":"soul.mp3","commercialUse":false,"previewAllowed":false,"licenseEvidence":""},
+  "dynamic": {"file":"dynamic.mp3","commercialUse":false,"previewAllowed":false,"licenseEvidence":""},
+  "afro": {"file":"afro.mp3","commercialUse":false,"previewAllowed":false,"licenseEvidence":""},
+  "traditional_HU": {"file":"traditional_HU.mp3","commercialUse":false,"previewAllowed":false,"licenseEvidence":""},
+  "traditional_NL": {"file":"traditional_NL.mp3","commercialUse":false,"previewAllowed":false,"licenseEvidence":""},
+  "traditional_DE": {"file":"traditional_DE.mp3","commercialUse":false,"previewAllowed":false,"licenseEvidence":""},
+  "traditional_AT": {"file":"traditional_AT.mp3","commercialUse":false,"previewAllowed":false,"licenseEvidence":""},
+  "traditional_PL": {"file":"traditional_PL.mp3","commercialUse":false,"previewAllowed":false,"licenseEvidence":""},
+  "traditional_RO": {"file":"traditional_RO.mp3","commercialUse":false,"previewAllowed":false,"licenseEvidence":""},
+  "traditional_RS": {"file":"traditional_RS.mp3","commercialUse":false,"previewAllowed":false,"licenseEvidence":""},
+  "traditional_HR": {"file":"traditional_HR.mp3","commercialUse":false,"previewAllowed":false,"licenseEvidence":""},
+  "traditional_SI": {"file":"traditional_SI.mp3","commercialUse":false,"previewAllowed":false,"licenseEvidence":""},
+  "traditional_BA": {"file":"traditional_BA.mp3","commercialUse":false,"previewAllowed":false,"licenseEvidence":""},
+  "traditional_ME": {"file":"traditional_ME.mp3","commercialUse":false,"previewAllowed":false,"licenseEvidence":""},
+  "traditional_MK": {"file":"traditional_MK.mp3","commercialUse":false,"previewAllowed":false,"licenseEvidence":""},
+  "traditional_IT": {"file":"traditional_IT.mp3","commercialUse":false,"previewAllowed":false,"licenseEvidence":""}
+}

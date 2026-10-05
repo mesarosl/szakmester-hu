@@ -1,5 +1,8 @@
 # mojmajstor.eu — kötelező javításátvezetés
 
+## Privát országos videóelőnézet
+A közös OOP PHP-videómodul a domain márkáját, majd a mentett RS/HR/SI/BA/ME/MK országos adatlap nyelvét és tradicionális zenéjét választja. Privát tulajdonosi előnézet és jóváhagyás; automatikus közösségi publikálás kikapcsolva, meglévő indulási korlátok változatlanok. Jogtiszta zenei katalógus szükséges. Részletek: `../../scripts/master-video-php/README.md`.
+
 ## Jóváhagyott háromdiás hirdetéssáv
 
 Közös admin-alap: a magyar admin sorrendje és mobilos kerete, országos nyelvű feliratokkal. A szerb URL-ben megadott latin/cirill írásmód elsőbbséget élvez a tárolt beállítással szemben. A moderátorok saját országuk adminjában dolgoznak; a szerveres országjogosultság és mentett adatok elkülönítése megmarad. A magyar admin további funkcióinak bekötése még szükséges.

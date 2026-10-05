@@ -38,7 +38,7 @@
 - [Tippek és trükkök cetlis iránya](tips-sticky-direction.md) — hat egyszerű, nem színes, négyzethálós cetli; a színes Post-it irányt az éles megtekintés után elvetette.
 - [Vizuális előnézet átadása](visual-preview-delivery.md) — sikertelen képkártya vagy vászonkézbesítés után ellenőrzött, közvetlen képlinket adj.
 - [Zászlók képi ellenőrzése](flag-visual-verification.md) — a teljes oldalkép lazy zászlókat üresen mutathat; a kis zászlók azonnal töltődjenek.
-- [Mesterek reklámvideója](master-promo-videos.md) — szoftveres előkészítés engedélyezve minden országra; a három jelenet közös egyeztetésre vár, generálás és publikálás még ne induljon.
+- [Mesterek reklámvideója](master-promo-videos.md) — privát regisztrációs videóelőnézet engedélyezett; automatikus közösségi publikálás maradjon kikapcsolva.
 - [Főoldali reklámfelületek](home-ad-surface.md) — kézírásos „Reklám felület”; három külön új mesterkép, valódi márkalogók és váltakozó országos beharangozók.
 - [Főoldali működési tájékoztató](home-workflow-style.md) — a tartalom jóváhagyott; a laphoz igazodó szélesség és egységesen szögletes keretek a kért irány.
 - [Csomagrészletek jóváhagyása](package-details-approval.md) — szögletes kártyák és felugró ablak, nem lenyíló panel; új tartalom csak közös átbeszélés után.

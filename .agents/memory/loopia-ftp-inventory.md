@@ -8,3 +8,11 @@ Do not conclude that Loopia FTP access is unavailable solely because the Replit 
 **Why:** A secret-only check incorrectly blocked a Fachmeister live update even though the deployment process could use existing environment variables. An insufficiently redacted inventory response exposed an ordinary environment variable's credential value; never log the raw response, even for an existence check.
 
 **How to apply:** Before requesting credentials for a Loopia deployment, use the environment-secrets skill to inspect the presence of both secrets and ordinary environment variable names. If access exists, assess the upload scope before deploying so PHP, admin, and mutable production files are not unintentionally overwritten.
+
+## Directory existence checks
+
+An empty Loopia FTP directory listing does not prove that the directory exists. Use CWD to verify existence before writing into an apparently empty folder.
+
+**Why:** The live server returned an empty LIST for a nonexistent directory, but CWD correctly returned 550. Treating it as an existing empty folder caused repeated failed writes.
+
+**How to apply:** Read-only FTP inventory and background processing must distinguish missing directories from empty ones; do not infer registration state or write health files from LIST alone.

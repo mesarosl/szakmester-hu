@@ -4,6 +4,11 @@
   var base = new URL("../", script.src);
   var market = script.dataset.market || "hu";
   var originalFetch = window.fetch;
+  var configuredMarket = "";
+  var countryCodes = {
+    hu:"HU", de:"DE", at:"AT", nl:"NL", ro:"RO", pl:"PL", it:"IT",
+    rs:"RS", hr:"HR", si:"SI", ba:"BA", me:"ME", mk:"MK"
+  };
   var messages = { hu: "A videó kéréséhez engedélyezd az adatok és képek felhasználását.", de: "Bitte erlaube die Nutzung deiner Profildaten und Bilder für das Video.", nl: "Geef toestemming voor het gebruik van je profielgegevens en foto's.", hr: "Dopusti korištenje podataka i fotografija za video.", sr: "Dozvoli korišćenje podataka i fotografija za video.", "sr-Cyrl": "Дозволи коришћење података и фотографија за видео.", bs: "Dozvoli korištenje podataka i fotografija za video.", sl: "Dovoli uporabo podatkov in fotografij za video.", cnr: "Dozvoli korišćenje podataka i fotografija za video.", mk: "Дозволи користење на податоците и фотографиите за видеото.", ro: "Permite utilizarea datelor și fotografiilor pentru videoclip.", pl: "Zezwól na użycie danych i zdjęć w filmie.", it: "Autorizza l'utilizzo dei dati e delle foto per il video." };
   function context() {
     var route = location.pathname + location.hash.split("?")[0];
@@ -22,6 +27,7 @@
     observer.disconnect();
     if (!masterRoute()) document.querySelectorAll('[data-master-video-registration="legacy"]').forEach(function (anchor) { anchor.remove(); });
     var ctx = context();
+    fetchPrivateVideoConfig(ctx);
     if (market === "hu") {
       var registerForm = Array.from(document.querySelectorAll("main form")).find(function (form) {
         return form.querySelector('input[name="firstName"]') && form.querySelector('input[name="passwordConfirm"]')
@@ -51,6 +57,25 @@
     observer.observe(document.documentElement, {childList:true,subtree:true});
   }
   function schedule() { if (!queued) { queued = true; requestAnimationFrame(mount); } }
+  function fetchPrivateVideoConfig(ctx) {
+    var currentMarket = String(ctx.market || "").toLowerCase();
+    var country = countryCodes[currentMarket];
+    if (!country || configuredMarket === currentMarket) return;
+    configuredMarket = currentMarket;
+    var configUrl = new URL("/php/video/preview.php", location.origin);
+    configUrl.searchParams.set("action", "config");
+    configUrl.searchParams.set("country", country);
+    originalFetch.call(window, configUrl.href, {cache:"no-store",credentials:"same-origin",headers:{Accept:"application/json"}})
+      .then(function (res) { if (!res.ok) throw new Error("Video configuration unavailable"); return res.json(); })
+      .then(function (config) {
+        if (!config || typeof config !== "object") return;
+        if (window.MasterVideoRegistration && Array.isArray(config.styles))
+          window.MasterVideoRegistration.setStyleCatalog(config.styles);
+        if (window.MasterVideoRegistration && config.labels && typeof config.labels === "object")
+          window.MasterVideoRegistration.setConfigLabels(config.labels);
+      })
+      .catch(function () { /* Preserve the localized private notice and empty styles until config is available. */ });
+  }
   // Existing PHP registration stores this normalized metadata in its private
   // pending queue. Do not intercept workers, clients, logins, or arbitrary API calls.
   window.fetch = function (input, options) {

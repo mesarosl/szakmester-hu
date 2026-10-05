@@ -1,5 +1,8 @@
 # werkbijons.eu — kötelező javításátvezetés
 
+## Privát országos videóelőnézet
+A közös OOP PHP-videómodul HTTP_HOST alapján holland márkát, feliratokat és tradicionális zenekulcsot választ. Privát tulajdonosi előnézet és jóváhagyás; automatikus közösségi publikálás kikapcsolva, meglévő indulási korlátok változatlanok. Jogtiszta zenei katalógus szükséges. Részletek: `../../scripts/master-video-php/README.md`.
+
 ## Jóváhagyott háromdiás hirdetéssáv
 
 Közös admin-alap: a szakmester.hu adminja, holland feliratokkal. A közös keret és nyelvi fájlok elő vannak készítve, de az éles holland teljes adminbelépő és funkciókezelők még nincsenek kiépítve. A moderátorok saját országuk adminjában lépjenek be; a piactéri szünet marad.

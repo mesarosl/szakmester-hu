@@ -26,7 +26,8 @@ def run():
         # Simulate the TLS termination used by Loopia; request origins are NOT overridden.
         router.write_text("<?php $_SERVER['HTTPS']='on'; $_SERVER['HTTP_HOST']='www.szakmester.hu'; "
                           f"$_SERVER['DOCUMENT_ROOT']={json.dumps(str(PUBLIC))}; "
-                          f"require {json.dumps(str(PUBLIC / 'php/master-onboarding.php'))};")
+                          "$video=parse_url($_SERVER['REQUEST_URI'],PHP_URL_PATH)==='/video'; "
+                          f"require $video?{json.dumps(str(PUBLIC / 'php/video/preview.php'))}:{json.dumps(str(PUBLIC / 'php/master-onboarding.php'))};")
         with socket.socket() as s:
             s.bind(("127.0.0.1", 0))
             port = s.getsockname()[1]
@@ -38,7 +39,7 @@ def run():
         )
         cookie = ""
 
-        def request(action, payload=None, origin="https://www.szakmester.hu", body=None, content_type=None):
+        def request(action, payload=None, origin="https://www.szakmester.hu", body=None, content_type=None, video=False):
             nonlocal cookie
             headers = {"Accept": "application/json", "Origin": origin}
             if cookie:
@@ -49,7 +50,8 @@ def run():
             if content_type:
                 headers["Content-Type"] = content_type
             conn = http.client.HTTPConnection("127.0.0.1", port, timeout=10)
-            conn.request("POST" if body is not None else "GET", f"/?action={action}", body, headers)
+            endpoint = "/video" if video else "/"
+            conn.request("POST" if body is not None else "GET", f"{endpoint}?action={action}", body, headers)
             response = conn.getresponse()
             for key, value in response.getheaders():
                 if key.lower() == "set-cookie":
@@ -65,7 +67,7 @@ def run():
             return result
 
         try:
-            for _ in range(40):
+            for _ in range(160):
                 try:
                     _, status = request("status")
                     break
@@ -140,8 +142,52 @@ def run():
             assert saved["draft"] == draft, "Rejected writes must not overwrite the saved draft"
             state = json.loads((private / "worker-accounts.json").read_text())
             row = state["accounts"][0]
+            assert row["originDomain"] == "szakmester.hu" and row["country"] == "HU"
             assert row["onboardingTokenHash"] is None and row["passwordHash"] != password
             assert "draft" not in row, "Rich drafts do not belong in the authentication store"
+            if persisted.get("imageUploadAvailable") and len(media_ids) >= 4:
+                advanced = json.loads(json.dumps(draft))
+                advanced["video"].update(mediaConsent=True, commentConsent=False, musicStyle="modern_pop")
+                advanced["listings"][0].update(displayName="Teszt Mester", zip="1000", city="Minta",
+                    street="Minta utca", houseNumber="1", phones=["+36000000000"])
+                queued = post("draft", {"draft": advanced})
+                assert len(queued["videoRequests"]) == 1, "Consent must enqueue eligible saved profile"
+                code, info = request("status", video=True)
+                assert code == 200 and info["autoPublishEnabled"] is False and info["processorOnline"] is False
+                ids = media_ids[1:]
+                video_input = {"country": "HU", "profileMediaId": ids[0], "referenceMediaIds": ids[1:4],
+                    "selectedMusicStyle": "modern_pop", "videoConsent": True, "commentConsent": False, "csrfToken": csrf}
+                assert request("generate", {**video_input, "csrfToken": "wrong"}, video=True)[0] == 403
+                assert request("generate", video_input, origin="https://wrong.example", video=True)[0] == 403
+                assert request("generate", {**video_input, "profileMediaId": "f" * 32}, video=True)[0] == 422
+                code, created = request("generate", video_input, video=True)
+                assert code == 202 and created["video"]["status"] == "queued"
+                movie_id = created["video"]["id"]
+                assert request("approve", {"id": movie_id, "csrfToken": csrf}, video=True)[0] == 503
+                record_path = private / "video-jobs" / f"{movie_id}.json"
+                record = json.loads(record_path.read_text())
+                record.update(status="ready", generatedVideoPath=f"{movie_id}.mp4")
+                record_path.write_text(json.dumps(record))
+                # HTTP transport fixture only; real H264/AAC content is independently rendered in the PHP engine test.
+                movie = b"\0\0\0\x18ftypisom" + b"private-test-bytes" * 8
+                (private / "video-jobs" / f"{movie_id}.mp4").write_bytes(movie)
+                code, approved = request("approve", {"id": movie_id, "csrfToken": csrf}, video=True)
+                assert code == 200 and approved["video"]["approvedByOwner"] and approved["autoPublishEnabled"] is False
+                conn = http.client.HTTPConnection("127.0.0.1", port, timeout=10)
+                conn.request("GET", f"/video?action=media&id={movie_id}", headers={"Cookie": cookie, "Range": "bytes=5-15"})
+                response = conn.getresponse()
+                assert response.status == 206 and response.read() == movie[5:16]
+                assert response.getheader("Cache-Control") == "no-store, private"
+                conn.close()
+                own_cookie = cookie
+                cookie = ""
+                assert request("status", video=True)[0] == 401
+                cookie = own_cookie
+                post("draft", {"draft": draft})  # explicit withdrawal hides the old video
+                _, stopped = request("status", video=True)
+                assert all(v["status"] == "canceled" and v["videoUrl"] is None for v in stopped["videos"])
+                assert request("media&id=" + movie_id, video=True)[0] == 404
+                print("PASS: real PHP video endpoints; automatic enqueue, CSRF/origin, photo ownership, ready-only approval, HTTP Range and consent revocation.")
             first_cookie = cookie
             cookie = ""
             _, anonymous = request("status")
