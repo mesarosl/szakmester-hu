@@ -1,5 +1,9 @@
 # Nemzetközi cikkmotor — felülvizsgálatra mentett, INAKTÍV kód
 
+## Aktuális tulajdonosi utasítás
+
+Az első három napon naponta 3 új tipp, utána automatikusan naponta 1 új tipp készüljön minden működő oldalra. A tulajdonos ezt az utasítást megismételte és rögzíteni kérte. Ez felváltja a korábbi, általános megállítási szándékot a napi tartalomkészítés tekintetében, de nem jelenti, hogy az időzítő már fut: a kód továbbra is inaktív. Az indulás és az automatikus nyilvános közzététel módját külön kell meghatározni.
+
 **Tulajdonosi megállítás:** a csatolt munkaleírás kéri a kód mentését, majd a futtatás leállítását a következő felülvizsgálatig. Nincs telepített cron, adatbázis-migráció, API-hívás, cikkgenerálás, éles feltöltés vagy automatikus aktiválási időpont. A jelenlegi cikkek, adminok, útvonalak, sitemapek és indulási szünetek változatlanok.
 
 ## Architektúra

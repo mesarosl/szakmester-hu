@@ -37,6 +37,7 @@
 - [Élő adminhéj ellenőrzése](live-admin-shell.md) — az izolált szerkesztőteszt nem bizonyítja a valódi mobilos szülőelrendezést vagy a PHP-munkamenet működését.
 - [Országos térképes keresési egyezés](national-map-parity.md) — főoldalon magyar mintájú térkép és kompakt szakmaválasztó; leírások csak a második, Kategóriák menüpont alatt.
 - [Tippek és trükkök cetlis iránya](tips-sticky-direction.md) — hat egyszerű, nem színes, négyzethálós cetli; a színes Post-it irányt az éles megtekintés után elvetette.
+- [Napi új tippek készítése](daily-tips-schedule.md) — első három nap napi 3 új tipp, utána automatikusan napi 1 új tipp minden működő oldalra.
 - [Vizuális előnézet átadása](visual-preview-delivery.md) — sikertelen képkártya vagy vászonkézbesítés után ellenőrzött, közvetlen képlinket adj.
 - [Zászlók képi ellenőrzése](flag-visual-verification.md) — a teljes oldalkép lazy zászlókat üresen mutathat; a kis zászlók azonnal töltődjenek.
 - [Mesterek reklámvideója](master-promo-videos.md) — privát regisztrációs videóelőnézet engedélyezett; automatikus közösségi publikálás maradjon kikapcsolva.

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="440" viewBox="0 0 800 440">
+<defs><pattern id="summer" width="140" height="70" patternUnits="userSpaceOnUse"><path d="M35 0v70M100 0v70M0 35h35m0-12 65 25m0-13h40" fill="none" stroke="#cbd5e1" stroke-width="9"/></pattern><pattern id="winter" width="140" height="70" patternUnits="userSpaceOnUse"><path d="M38 0v70M103 0v70M0 35h140" fill="none" stroke="#cbd5e1" stroke-width="8"/><path d="m1 9 9 6 9-6 9 6m-27 10 9 6 9-6 9 6m19-23 9 6 9-6 9 6 9-6 9 6m-45 9 9 6 9-6 9 6 9-6 9 6m16-23 9 6 9-6 9 6M1 44l9 6 9-6 9 6m-27 10 9 6 9-6 9 6m19-23 9 6 9-6 9 6 9-6 9 6m-45 9 9 6 9-6 9 6 9-6 9 6m16-23 9 6 9-6 9 6" fill="none" stroke="#94a3b8" stroke-width="2"/></pattern></defs>
+<rect width="800" height="440" fill="#f1f5f9"/><path d="M400 28v384" stroke="#cbd5e1" stroke-dasharray="6 7"/>
+<rect x="91" y="87" width="218" height="315" rx="42" fill="#1e293b"/><rect x="120" y="92" width="160" height="304" rx="15" fill="url(#summer)"/>
+<rect x="491" y="87" width="218" height="315" rx="42" fill="#1e293b"/><rect x="520" y="92" width="160" height="304" rx="15" fill="url(#winter)"/>
+<g stroke="#b45309" stroke-width="4" fill="none"><circle cx="200" cy="42" r="13"/><path d="M200 18v7m0 34v7m-24-24h7m34 0h7m-41-17 5 5m24 24 5 5m-34 0 5-5m24-24 5-5"/></g>
+<g stroke="#2563eb" stroke-width="4" fill="none"><path d="M600 17v50m-22-38 44 26m-44 0 44-26M600 17l-7 8m7-8 7 8m-7 42-7-8m7 8 7-8"/></g>
+</svg>

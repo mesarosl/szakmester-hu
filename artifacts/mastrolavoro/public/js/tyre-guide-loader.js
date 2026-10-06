@@ -1,0 +1,1 @@
+(()=>{const root=new URL("../",document.currentScript.src);const css=document.createElement("link");css.rel="stylesheet";css.href=new URL("css/tyre-guide-0fd9834442fe.css",root);document.head.append(css);const js=document.createElement("script");js.src=new URL("js/tyre-guide-314ba023fda6.js",root);document.body.append(js)})();

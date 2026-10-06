@@ -52,3 +52,17 @@ A főoldali és tipplista-kiegészítések életciklusát külön kell kezelni, 
 **Why:** A főoldalt elhagyva a régi betöltő eltakarítja az általa főoldalinak ismert elemeket; az új tipplista tartalmának ugyanilyen jelölése eltűnést vagy ismételt újraépítést okozhat.
 
 **How to apply:** A két felület elemei ne essenek ugyanazon régi takarítás alá. A sikeres scriptletöltés mellett a tényleges, stabilan látható tipplista-tartalmat is ellenőrizd.
+
+Az új, részletes képes tippszakaszok mobilos elrendezését az általános cetlis formázó működése után is ellenőrizd; a rövid cetlik kétoszlopos mobilos kiosztása nem megfelelő a hosszú szakmai magyarázatokhoz.
+
+**Why:** A meglévő formázó utólag jelölte cetlirácsnak a képes útmutató belső rácsát, így a saját egyoszlopos mobilos szabály ellenére két keskeny hasábot mutatott.
+
+**How to apply:** A részletes útmutató saját mobilos rácsa maradjon egyoszlopos az általános cetli-stílusokkal együtt is; ne változtasd meg emiatt az eredeti hat rövid cetli elrendezését.
+
+## Biztonsági ajánlás és országos jogszabály
+
+A gumis és más közlekedésbiztonsági tippekben a gyártói ajánlást egyértelműen különítsd el a jogi minimumtól. Magyarországi szezonális kötelezettséget vagy annak hiányát ne másold automatikusan a testvérországok tájékoztatóiba. A szemléltető ábra nem állapotvizsgálat és nem gyártói teljesítményteszt.
+
+**Why:** A meglévő gumis cikk tévesen jogi ajánlásként kezelte a november 1-jei cserét, és régi EU-címkeosztályokat közölt. Egy közös országos képes útmutatóban ez a tévedés több ország eltérő szabályait is félrevezetően egységesítené.
+
+**How to apply:** Ellenőrzött gyártói/hivatalos forrást használj; a hőmérsékleti és kopási számokat jelöld ajánlásként, az országra vonatkozó jogi állítást külön ellenőrizd. A gumijavításról szóló képes tanács ne helyettesítsen szakember általi belső vizsgálatot.
