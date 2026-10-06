@@ -1,0 +1,1094 @@
+{
+  "fingerprint": "83a28b05d2495bb264c2123af4f832a5a24090885c198a5c3ee72f16fd3cb26a",
+  "nodes": {
+    "category:intelligens-otthon-smart-home": {
+      "name": "Domotica e Smart Home",
+      "shortDescription": "Soluzioni per automatizzare luci, clima, sicurezza e scenari domestici, con integrazione tra dispositivi e controllo centralizzato.",
+      "description": "La categoria comprende l’installazione e l’integrazione di sistemi smart per gestione di luci, termoregolazione, tapparelle, videocitofoni, allarmi e monitoraggio dei consumi. L’obiettivo è rendere la casa più comoda, efficiente e semplice da controllare da app, pulsantiere o assistenti vocali.\n\nPrima di avviare il lavoro conviene definire quali ambienti automatizzare, quali dispositivi esistenti integrare e come gestire rete, alimentazione e compatibilità tra componenti. È utile concordare anche logiche di comando, priorità tra scenari, eventuali interventi sull’impianto elettrico e la posizione di centraline, sensori e attuatori.",
+      "metaTitle": "Domotica e Smart Home per casa connessa",
+      "metaDescription": "Automazione di luci, clima e sicurezza per la casa connessa. Integrazione dispositivi, controllo centralizzato e scenari personalizzati.",
+      "keywords": "domotica casa, impianto smart home, automazione domestica, controllo luci da app, termoregolazione intelligente, sistemi casa connessa",
+      "slug": "domotica-smart-home"
+    },
+    "category:hoszivattyu-telepites": {
+      "name": "Installazione pompa di calore",
+      "shortDescription": "Installazione di pompe di calore per riscaldamento, raffrescamento e acqua calda, con dimensionamento e collegamenti impiantistici.",
+      "description": "La categoria riguarda la posa e l’allacciamento di pompe di calore aria-acqua, aria-aria o soluzioni ibride per abitazioni e piccoli edifici. Il servizio può includere unità interne ed esterne, collegamenti idraulici, regolazione, integrazione con impianti esistenti e verifica del corretto funzionamento.\n\nPrima di procedere è importante concordare potenza richiesta, posizione delle unità, compatibilità con radiatori, pavimento radiante o fan coil e necessità di adeguamenti elettrici e idraulici. Vanno chiariti anche percorso delle tubazioni, gestione della condensa, accessibilità per manutenzione e configurazione finale dei controlli.",
+      "metaTitle": "Installazione pompa di calore per casa ed efficienza",
+      "metaDescription": "Installazione di pompe di calore per riscaldamento e raffrescamento, con integrazione all’impianto esistente e configurazione completa.",
+      "keywords": "installazione pompa di calore, montaggio pompa di calore casa, impianto termico a pompa di calore, posa unità esterna pompa di calore, collegamento pompa di calore",
+      "slug": "installazione-pompa-di-calore"
+    },
+    "category:napelem-es-inverter-szerviz": {
+      "name": "Assistenza impianti fotovoltaici e inverter",
+      "shortDescription": "Interventi di manutenzione, diagnosi e ripristino per pannelli fotovoltaici e inverter, con controllo di prestazioni e cablaggi.",
+      "description": "La categoria include controlli, manutenzione e interventi tecnici su impianti fotovoltaici, inverter, quadri elettrici e sistemi di monitoraggio. L’attività può riguardare ricerca guasti, verifiche di produzione, sostituzione componenti, pulizia tecnica e ripristino delle connessioni.\n\nPrima di iniziare è utile definire il sintomo riscontrato, la configurazione dell’impianto, l’accessibilità al tetto o ai dispositivi e gli eventuali interventi già eseguiti. Conviene chiarire anche quali verifiche saranno effettuate, quali parti possono essere coinvolte e come verrà gestita la comunicazione degli esiti del controllo.",
+      "metaTitle": "Assistenza fotovoltaico e inverter per impianti solari",
+      "metaDescription": "Manutenzione e diagnosi per impianti fotovoltaici e inverter. Controlli, ricerca guasti e ripristino di prestazioni e collegamenti.",
+      "keywords": "assistenza impianto fotovoltaico, manutenzione inverter solare, diagnosi pannelli fotovoltaici, ricerca guasto fotovoltaico, controllo produzione impianto solare",
+      "slug": "assistenza-fotovoltaico-inverter"
+    },
+    "category:elektromos-auto-tolto-wallbox-kiepites": {
+      "name": "Installazione wallbox per auto elettrica",
+      "shortDescription": "Installazione di stazioni di ricarica domestiche e condominiali, con collegamento elettrico, protezioni e configurazione d’uso.",
+      "description": "La categoria comprende la realizzazione di punti di ricarica per auto elettriche, con wallbox da garage, posto auto o area aziendale. Il lavoro può includere posa del dispositivo, linee dedicate, protezioni elettriche, bilanciamento del carico e configurazione delle funzioni di ricarica.\n\nPrima dell’intervento è opportuno concordare potenza disponibile, distanza dal quadro elettrico, percorso dei cavi e compatibilità con il veicolo o con eventuali sistemi di gestione energia. È utile definire anche modalità di comando, necessità di misurazione dei consumi e posizionamento dell’unità per uso pratico e sicuro.",
+      "metaTitle": "Installazione wallbox per ricarica auto elettrica",
+      "metaDescription": "Progettazione e installazione di wallbox per auto elettrica, con collegamenti dedicati, protezioni e configurazione del punto di ricarica.",
+      "keywords": "installazione wallbox, colonnina ricarica auto elettrica casa, punto ricarica veicolo elettrico, montaggio wallbox garage, ricarica domestica auto elettrica",
+      "slug": "installazione-wallbox-auto-elettrica"
+    },
+    "category:dugulaselharitas-es-kameras-csatornavizsgalat": {
+      "name": "Disotturazione e ispezione tubazioni con videocamera",
+      "shortDescription": "Servizi per liberare scarichi ostruiti e verificare le tubazioni con videocamera, individuando cause e punti critici.",
+      "description": "La categoria riguarda la rimozione di occlusioni in scarichi domestici, colonne, pozzetti e tratte fognarie, insieme alla verifica interna delle tubazioni tramite telecamera. L’ispezione aiuta a individuare incrostazioni, rotture, intrusioni di radici o errori di posa, così da orientare l’intervento più adatto.\n\nPrima del lavoro conviene chiarire il tipo di problema, il tratto interessato, i punti di accesso disponibili e se serve solo sblocco o anche diagnosi approfondita. È utile definire anche come verranno restituiti i risultati dell’ispezione e se sono necessari ulteriori interventi di pulizia o ripristino.",
+      "metaTitle": "Disotturazione e ispezione tubazioni con videocamera",
+      "metaDescription": "Interventi su scarichi ostruiti e controllo tubazioni con videocamera per individuare cause, danni e punti di intervento.",
+      "keywords": "disotturazione scarichi, ispezione tubazioni con videocamera, pulizia fognature, ricerca intasamento tubi, controllo scarico cucina bagno",
+      "slug": "disotturazione-ispezione-tubazioni-videocamera"
+    },
+    "category:utolagos-falszigeteles": {
+      "name": "Isolamento muri esistenti",
+      "shortDescription": "Interventi per limitare umidità e dispersioni termiche nei muri già costruiti, con tecniche adatte alla muratura esistente.",
+      "description": "La categoria include soluzioni di isolamento su pareti già realizzate, pensate per migliorare il comfort interno e ridurre problemi legati a umidità, muffa e ponti termici. Gli interventi possono variare in base al tipo di muratura, allo stato delle superfici e allo spazio disponibile per la lavorazione.\n\nPrima di iniziare è importante stabilire la causa del problema, il tipo di muro coinvolto e l’obiettivo principale tra contenimento dell’umidità e miglioramento termico. Vanno concordati anche preparazione del supporto, eventuali finiture finali e compatibilità con impianti, rivestimenti o arredi presenti.",
+      "metaTitle": "Isolamento muri esistenti contro umidità e dispersioni",
+      "metaDescription": "Soluzioni per isolare muri già costruiti, ridurre umidità e dispersioni termiche e migliorare il comfort degli ambienti interni.",
+      "keywords": "isolamento muri esistenti, risanamento umidità pareti, isolamento termico interno, trattamento muffa muri, coibentazione pareti già costruite",
+      "slug": "isolamento-muri-esistenti"
+    },
+    "category:betonfuras": {
+      "name": "Carotaggio nel calcestruzzo",
+      "shortDescription": "Forature precise su calcestruzzo armato e materiali compatti per passaggi tecnici, impianti e fissaggi mirati.",
+      "description": "La categoria riguarda il carotaggio e la foratura di strutture in calcestruzzo, muratura compatta e cemento armato per passaggi di tubi, canaline, ventilazione, impianti e ancoraggi. La lavorazione richiede attrezzature adatte per ottenere aperture pulite e con diametri definiti.\n\nPrima di intervenire è utile concordare diametro, profondità, numero dei fori e posizione esatta rispetto a impianti già presenti o elementi strutturali sensibili. È importante chiarire anche accessibilità dell’area, necessità di protezioni contro polvere e rumore e modalità di pulizia finale del cantiere.",
+      "metaTitle": "Carotaggio nel calcestruzzo per impianti e passaggi",
+      "metaDescription": "Forature precise su calcestruzzo armato per passaggi impianti, fissaggi e aperture tecniche, con controllo di diametro e profondità.",
+      "keywords": "carotaggio calcestruzzo, foratura cemento armato, fori per impianti, perforazione murature compatte, carotaggio professionale",
+      "slug": "carotaggio-calcestruzzo"
+    },
+    "category:ipari-alpinizmus": {
+      "name": "Lavori su fune",
+      "shortDescription": "Interventi in quota con tecniche su corda per manutenzione, pulizia e ripristini dove i mezzi tradizionali non arrivano.",
+      "description": "La categoria comprende attività eseguite in quota con tecniche su fune per facciate, coperture, grondaie, pareti vetrate, insegne e punti difficilmente accessibili. Questo approccio consente interventi mirati di manutenzione, ispezione, sigillatura e pulizia su edifici e strutture verticali.\n\nPrima di iniziare è bene definire l’area da raggiungere, il tipo di lavorazione, i vincoli di accesso e la presenza di ostacoli o elementi delicati. Conviene concordare anche gli obiettivi dell’intervento, l’ordine delle operazioni e le modalità di protezione delle superfici circostanti.",
+      "metaTitle": "Lavori su fune per manutenzione e interventi in quota",
+      "metaDescription": "Interventi su fune per facciate, coperture e punti difficili da raggiungere. Soluzioni mirate per manutenzione, pulizia e ripristini.",
+      "keywords": "lavori su fune, manutenzione facciate in quota, pulizia vetri esterni, interventi in quota edifici, accesso difficile su fune",
+      "slug": "lavori-su-fune"
+    },
+    "category:ontozorendszer-szereles-teliesites": {
+      "name": "Montaggio e messa a riposo stagionale impianto irrigazione",
+      "shortDescription": "Installazione, regolazione e svuotamento stagionale degli impianti di irrigazione per giardini, aiuole e aree verdi.",
+      "description": "La categoria include la posa, il collegamento, la regolazione e la manutenzione stagionale degli impianti di irrigazione per prati, aiuole, orti e spazi verdi. Il servizio può comprendere elettrovalvole, irrigatori, centraline, tubazioni e controlli sul corretto funzionamento dei settori.\n\nPrima del lavoro è opportuno definire zone da irrigare, fonte idrica, distribuzione dei punti acqua e necessità di protezione durante i mesi freddi. Conviene chiarire anche calendario di attivazione, regolazioni della centralina e modalità di svuotamento o chiusura dell’impianto prima della stagione fredda.",
+      "metaTitle": "Montaggio e messa a riposo impianto irrigazione",
+      "metaDescription": "Installazione, regolazione e svuotamento stagionale degli impianti di irrigazione per giardini, orti e aree verdi.",
+      "keywords": "installazione impianto irrigazione, manutenzione irrigazione giardino, svuotamento impianto irrigazione, centralina irrigazione, impianto acqua per prato",
+      "slug": "montaggio-messa-a-riposo-impianto-irrigazione"
+    },
+    "category:gyepszonyeg-es-vakondhalo": {
+      "name": "Tappeto erboso pronto e rete antitopo",
+      "shortDescription": "Posa di prato in zolla e installazione di rete protettiva contro i tunnel dei roditori, con preparazione del terreno.",
+      "description": "La categoria riguarda la fornitura e posa di tappeto erboso in rotoli e l’installazione di rete antitopo sotto il manto verde. L’intervento può includere preparazione del sottofondo, livellamento, stesura del prato e protezione delle aree soggette a gallerie sotterranee.\n\nPrima di avviare i lavori è importante concordare lo stato del terreno, la superficie da coprire, la presenza di drenaggio e il tipo di protezione desiderato. È utile definire anche tempi di posa, modalità di irrigazione iniziale e finitura dei bordi per ottenere un risultato uniforme e stabile.",
+      "metaTitle": "Tappeto erboso pronto e rete antitopo per giardino",
+      "metaDescription": "Posa di prato pronto in zolla e rete antitopo con preparazione del terreno, per un giardino uniforme e protetto.",
+      "keywords": "posa prato pronto, tappeto erboso in zolla, rete antitopo giardino, preparazione terreno prato, protezione prato da topi",
+      "slug": "tappeto-erboso-rete-antitopo"
+    },
+    "category:veszelyes-fa-kivagas": {
+      "name": "Abbattimento di alberi pericolanti",
+      "shortDescription": "Rimozione controllata di alberi instabili o danneggiati, con attenzione a sicurezza, accesso e gestione del materiale tagliato.",
+      "description": "Il servizio riguarda l’abbattimento di alberi compromessi da vento, malattie, inclinazioni pericolose o radici instabili, in contesti residenziali e aree verdi. Può includere valutazione dell’accesso, protezione di edifici e recinzioni, taglio in sezioni e rimozione del legname e dei residui verdi.\n\nPrima di iniziare, conviene concordare cosa viene incluso: eventuale smontaggio a tratti, smaltimento dei rami, pulizia finale dell’area e gestione di ostacoli come cavi, cancelli o auto. È utile definire in anticipo punto di accesso, dimensioni dell’albero e responsabilità per eventuali vincoli del sito.",
+      "metaTitle": "Abbattimento alberi pericolanti e rimozione controllata",
+      "metaDescription": "Abbattimento controllato di alberi pericolanti con rimozione rami e pulizia dell’area. Concorda accesso, taglio e smaltimento prima dell’intervento.",
+      "keywords": "abbattimento alberi pericolanti, taglio alberi pericolosi, rimozione albero instabile, abbattimento controllato giardino, smaltimento rami e tronco",
+      "slug": "abbattimento-alberi-pericolanti"
+    },
+    "category:funyiras-fukaszalas": {
+      "name": "Taglio erba e sfalcio",
+      "shortDescription": "Manutenzione periodica di prati, bordi e aree verdi con taglio dell’erba, sfalcio di vegetazione alta e rifinitura dei margini.",
+      "description": "Il servizio copre il taglio dell’erba in giardini, cortili, aree condominiali e terreni con vegetazione da mantenere ordinata. In base alla situazione può comprendere sfalcio di erba alta, rifinitura lungo recinzioni e aiuole, raccolta del materiale tagliato e prima pulizia delle superfici accessibili.\n\nPrima del lavoro è bene chiarire la superficie da trattare, l’altezza della vegetazione, se il taglio include la raccolta e se ci sono pendenze, ostacoli o zone difficili da raggiungere. Conviene anche concordare frequenza dell’intervento e livello di finitura richiesto nei bordi.",
+      "metaTitle": "Taglio erba e sfalcio per giardini e aree verdi",
+      "metaDescription": "Servizio di taglio erba e sfalcio per giardini, cortili e terreni. Definisci area, raccolta residui e rifiniture prima dell’intervento.",
+      "keywords": "taglio erba giardino, sfalcio erba alta, manutenzione prato, rifinitura bordi prato, taglio erba aree verdi",
+      "slug": "taglio-erba-sfalcio"
+    },
+    "category:sovenytelepites": {
+      "name": "Impianto di siepi",
+      "shortDescription": "Piantumazione di siepi per delimitare spazi, creare privacy e migliorare l’ordine del giardino con una posa uniforme.",
+      "description": "Il servizio comprende la messa a dimora di siepi lungo confini, vialetti o zone da schermare, con scelta della linea di impianto e preparazione della buca o della trincea. Può includere anche distribuzione del terreno, irrigazione iniziale e sistemazione dell’area di lavoro dopo la posa.\n\nPrima di procedere, è utile concordare specie, distanza tra le piante, altezza desiderata e sviluppo previsto nel tempo. Vanno chiariti anche la preparazione del terreno, l’eventuale fornitura delle piante e se il lavoro include pacciamatura, sostegni o prima annaffiatura.",
+      "metaTitle": "Impianto siepi per giardini, confini e schermature",
+      "metaDescription": "Piantumazione siepi per delimitare spazi e migliorare la privacy del giardino. Concorda specie, distanze e preparazione del terreno.",
+      "keywords": "impianto siepi giardino, piantumazione siepe, siepi per privacy, posa arbusti da siepe, sistemazione confini verdi",
+      "slug": "impianto-siepi"
+    },
+    "category:kerti-to-epites": {
+      "name": "Costruzione di laghetto da giardino",
+      "shortDescription": "Realizzazione di laghetti ornamentali o funzionali con scavo, sagomatura, rivestimento e predisposizione degli elementi tecnici.",
+      "description": "Il servizio riguarda la costruzione di laghetti da giardino, dalla definizione della forma allo scavo, fino al rivestimento e alla sistemazione dell’area circostante. A seconda del progetto può includere bordo perimetrale, preparazione del fondo, posa di componenti tecniche e riempimento iniziale.\n\nPrima di iniziare conviene concordare dimensioni, profondità, posizione, tipo di finitura e presenza di elementi come pompa, filtro o rivestimento specifico. È importante chiarire anche cosa comprende il lavoro: movimento terra, smaltimento del materiale in eccesso, ripristino del terreno e pulizia finale.",
+      "metaTitle": "Costruzione laghetto da giardino su misura",
+      "metaDescription": "Realizzazione di laghetti da giardino con scavo, rivestimento e rifiniture. Concorda dimensioni, tecnica e cosa è incluso nel lavoro.",
+      "keywords": "costruzione laghetto da giardino, realizzazione laghetto ornamentale, scavo laghetto, posa rivestimento laghetto, laghetto su misura giardino",
+      "slug": "costruzione-laghetto-giardino"
+    },
+    "category:terko-tisztitas": {
+      "name": "Pulizia di pavimentazione autobloccante",
+      "shortDescription": "Pulizia di masselli, pavé e superfici esterne con rimozione di sporco, muschio e residui accumulati tra le fughe.",
+      "description": "Il servizio è pensato per la pulizia di pavimentazioni esterne in masselli, pietra o elementi autobloccanti, spesso soggetti a muschio, terra e annerimenti. Può comprendere lavaggio mirato, trattamento delle fughe, rimozione dei depositi superficiali e ripristino dell’aspetto ordinato della superficie.\n\nPrima dell’intervento è bene definire il tipo di materiale, il livello di sporco e se si desidera anche la pulizia dei bordi o delle fughe. Conviene chiarire quali aree sono incluse, se sono presenti zone delicate o pendenze e quale finitura finale ci si aspetta dopo il lavaggio.",
+      "metaTitle": "Pulizia pavimentazione autobloccante e fughe",
+      "metaDescription": "Pulizia di pavimentazioni autobloccanti, masselli e pavé con rimozione di sporco e muschio. Concorda aree, fughe e finitura finale.",
+      "keywords": "pulizia pavimentazione autobloccante, pulizia masselli esterni, lavaggio pavé giardino, rimozione muschio fughe, pulizia terrazzi e vialetti",
+      "slug": "pulizia-pavimentazione-autobloccante"
+    },
+    "category:ereszcsatorna-tisztitas": {
+      "name": "Pulizia grondaie",
+      "shortDescription": "Pulizia di grondaie e canali di scolo per rimuovere foglie, detriti e ostruzioni che ostacolano il deflusso dell’acqua.",
+      "description": "Il servizio include la pulizia delle grondaie, dei pluviali e dei punti di raccolta dell’acqua piovana, con rimozione di foglie, fango e altri depositi. È utile per ridurre intasamenti, traboccamenti e ristagni che possono interessare tetto, facciate e zone di scarico.\n\nPrima del lavoro conviene concordare lunghezza del tratto, altezza da terra, accessibilità del tetto e se il servizio comprende anche il controllo dei pluviali. È importante chiarire la pulizia finale dell’area sottostante e l’eventuale rimozione del materiale estratto dalle canaline.",
+      "metaTitle": "Pulizia grondaie e pluviali per case e condomini",
+      "metaDescription": "Pulizia grondaie con rimozione di foglie e detriti dai canali di scolo. Concorda accesso, tratto da pulire e gestione dei residui.",
+      "keywords": "pulizia grondaie, pulizia pluviali, rimozione foglie grondaia, manutenzione canali di scolo, pulizia grondaie casa",
+      "slug": "pulizia-grondaie"
+    },
+    "category:klimatisztitas": {
+      "name": "Pulizia condizionatori",
+      "shortDescription": "Pulizia di unità interne ed esterne del climatizzatore per eliminare polvere, depositi e odori sgradevoli dai componenti accessibili.",
+      "description": "Il servizio riguarda la pulizia dei climatizzatori domestici o commerciali, con attenzione a filtri, batterie, griglie e parti accessibili dell’unità. Può includere rimozione della polvere, lavaggio delle superfici e pulizia dei punti dove tendono ad accumularsi sporco e umidità.\n\nPrima di confermare il lavoro, è utile chiarire quante unità vanno trattate, se si tratta solo dell’unità interna o anche di quella esterna e quali componenti vengono puliti. Conviene concordare anche l’accessibilità degli apparecchi e la protezione dell’area circostante durante l’intervento.",
+      "metaTitle": "Pulizia condizionatori per casa e ufficio",
+      "metaDescription": "Pulizia condizionatori con pulizia di filtri, griglie e parti accessibili. Concorda numero di unità, accesso e componenti inclusi.",
+      "keywords": "pulizia condizionatori, pulizia climatizzatori casa, pulizia unità interna condizionatore, manutenzione filtri clima, pulizia split aria condizionata",
+      "slug": "pulizia-condizionatori"
+    },
+    "category:kartevoirtas": {
+      "name": "Disinfestazione e controllo parassiti",
+      "shortDescription": "Interventi mirati per ridurre insetti e infestanti in ambienti domestici, esterni o locali con presenza di parassiti.",
+      "description": "Il servizio comprende attività di disinfestazione o controllo dei parassiti in base al tipo di infestazione e all’ambiente interessato. Può riguardare insetti striscianti o volanti, nidi, focolai localizzati e trattamenti su superfici, punti di ingresso o aree di passaggio.\n\nPrima di iniziare è importante concordare il tipo di problema, le zone da trattare, eventuali aree da proteggere e cosa include il servizio: sopralluogo, trattamento, ripetizione dell’intervento o solo applicazione iniziale. È utile definire anche preparazione degli spazi e tempi di rientro o riutilizzo degli ambienti.",
+      "metaTitle": "Disinfestazione e controllo parassiti in casa e locali",
+      "metaDescription": "Servizi di disinfestazione e controllo parassiti per abitazioni e locali. Concorda tipo di infestazione, aree da trattare e intervento.",
+      "keywords": "disinfestazione casa, controllo parassiti locali, eliminazione insetti, trattamento infestazione domestica, disinfestazione giardino e interni",
+      "slug": "disinfestazione-controllo-parassiti"
+    },
+    "category:lomtalanitas": {
+      "name": "Ritiro e sgombero ingombranti",
+      "shortDescription": "Rimozione di oggetti voluminosi, vecchi arredi e materiali accumulati con carico, trasporto e sgombero degli spazi.",
+      "description": "Il servizio riguarda il ritiro di beni ingombranti e lo sgombero di locali, cantine, solai, garage o appartamenti da liberare. Può includere carico, movimentazione, trasporto del materiale e separazione preliminare degli oggetti da rimuovere, in base a quanto concordato.\n\nPrima di affidare il lavoro conviene chiarire cosa deve essere portato via, da quali ambienti, se ci sono piani senza ascensore e se il servizio comprende anche smontaggio o spostamento interno. È utile definire eventuali oggetti esclusi e il livello di pulizia finale atteso dopo lo sgombero.",
+      "metaTitle": "Ritiro ingombranti e sgombero locali",
+      "metaDescription": "Ritiro di ingombranti e sgombero di garage, cantine e appartamenti. Concorda oggetti da rimuovere, accessi e smontaggi inclusi.",
+      "keywords": "ritiro ingombranti, sgombero cantina, svuotamento garage, rimozione vecchi mobili, sgombero appartamento",
+      "slug": "ritiro-ingombranti-sgombero"
+    },
+    "category:autocsomagolas-foliazas": {
+      "name": "Wrapping e pellicolatura auto",
+      "shortDescription": "Applicazione di pellicole decorative o protettive sulla carrozzeria per cambiare aspetto, coprire elementi o proteggere superfici.",
+      "description": "Il servizio comprende l’applicazione di pellicole su vetture per fini estetici o protettivi, con posa su parti della carrozzeria, dettagli esterni o superfici scelte. Può includere preparazione del veicolo, pulizia accurata delle aree da trattare e rifinitura dei bordi per un risultato ordinato.\n\nPrima di iniziare conviene concordare quali zone dell’auto vanno rivestite, il tipo di pellicola, il colore o la finitura e se il lavoro include la preparazione delle superfici. È importante chiarire anche eventuali elementi da smontare, tempi di lavorazione e modalità di consegna del veicolo.",
+      "metaTitle": "Wrapping e pellicolatura auto su misura",
+      "metaDescription": "Applicazione di pellicole auto per estetica e protezione della carrozzeria. Concorda zone, finitura, preparazione e smontaggi inclusi.",
+      "keywords": "wrapping auto, pellicolatura auto, car wrapping, applicazione pellicola carrozzeria, wrapping vettura su misura",
+      "slug": "wrapping-pellicolatura-auto"
+    },
+    "category:ppf-vedofolia": {
+      "name": "Pellicola protettiva PPF",
+      "shortDescription": "Protezione trasparente per la vernice contro piccoli urti, graffi e insetti, ideale per le zone più esposte dell’auto.",
+      "description": "La pellicola protettiva PPF aiuta a preservare la carrozzeria da segni quotidiani, come sassolini, micrograffi e residui stradali. È una soluzione adatta a singole parti o all’intera vettura, a seconda dell’uso dell’auto e del livello di protezione desiderato.\n\nPrima di iniziare, conviene definire quali superfici verranno protette, il tipo di finitura desiderata e come verranno gestiti i bordi e gli angoli. È utile chiarire anche la compatibilità con eventuali ritocchi di vernice già presenti e le modalità di manutenzione dopo l’applicazione.",
+      "metaTitle": "Pellicola protettiva PPF per carrozzeria auto",
+      "metaDescription": "Protezione trasparente per la vernice dell’auto contro graffi e sassolini. Scegli superfici, finitura e copertura prima dell’applicazione.",
+      "keywords": "pellicola protettiva PPF auto, protezione vernice auto, film trasparente carrozzeria, protezione paraurti auto, pellicola anti graffio auto",
+      "slug": "pellicola-protettiva-ppf"
+    },
+    "category:autouveg-sotetites": {
+      "name": "Oscuramento vetri auto",
+      "shortDescription": "Tintura dei vetri dell’auto per maggiore privacy, comfort visivo e riduzione dell’abbagliamento solare durante la guida.",
+      "description": "L’oscuramento dei vetri auto serve a migliorare comfort e riservatezza, oltre a ridurre la luminosità all’interno dell’abitacolo. Può essere richiesto su vetri laterali e lunotto, in base al risultato estetico e pratico che si vuole ottenere.\n\nPrima del lavoro è importante concordare il livello di oscuramento, quali vetri trattare e l’effetto finale desiderato. Va chiarito anche come verranno preparate le superfici, se sono presenti sensori o resistenze sul vetro e quali attenzioni servono dopo l’applicazione.",
+      "metaTitle": "Oscuramento vetri auto per privacy e comfort",
+      "metaDescription": "Oscuramento dei vetri auto per più privacy e meno abbagliamento. Definisci livello di tintura, vetri da trattare e finitura.",
+      "keywords": "oscuramento vetri auto, pellicola oscurante auto, tintura vetri macchina, vetri auto privacy, oscuramento lunotto auto",
+      "slug": "oscuramento-vetri-auto"
+    },
+    "category:jegkar-horpadasjavitas-pdr": {
+      "name": "Riparazione grandine e ammaccature PDR",
+      "shortDescription": "Rimozione di piccole ammaccature senza verniciatura, utile dopo grandine o urti leggeri sulla carrozzeria.",
+      "description": "La riparazione PDR è pensata per eliminare ammaccature leggere mantenendo, quando possibile, la vernice originale. È indicata per danni da grandine, piccoli urti o deformazioni localizzate su pannelli accessibili.\n\nPrima di procedere, conviene verificare dimensione e posizione dell’ammaccatura, lo stato della vernice e l’accessibilità della parte interessata. È utile concordare anche se il difetto può essere rimosso completamente o solo migliorato, e quali aree richiedono eventuali interventi complementari.",
+      "metaTitle": "Riparazione grandine e ammaccature PDR auto",
+      "metaDescription": "Eliminazione di piccole ammaccature da grandine o urti leggeri senza verniciatura. Verifica danno, accesso e risultato atteso.",
+      "keywords": "riparazione grandine auto, levabolli PDR, riparazione ammaccature senza verniciatura, danni da grandine carrozzeria, rimozione bolli auto",
+      "slug": "riparazione-grandine-ammaccature-pdr"
+    },
+    "category:fenyszoro-polirozas": {
+      "name": "Lucidatura fari",
+      "shortDescription": "Ripristino della trasparenza dei fari opacizzati per migliorare visibilità, estetica e resa luminosa dell’auto.",
+      "description": "La lucidatura fari aiuta a rimuovere opacità, ingiallimento e segni superficiali causati da sole e usura. Il trattamento può migliorare l’aspetto del veicolo e la diffusione della luce, soprattutto quando i fari risultano spenti o velati.\n\nPrima del lavoro è bene concordare il livello di usura, la presenza di crepe o danni profondi e il tipo di finitura desiderata. Conviene anche definire se è prevista una protezione finale e come mantenere i fari dopo la lucidatura per ridurre il ritorno dell’opacità.",
+      "metaTitle": "Lucidatura fari auto per trasparenza e visibilità",
+      "metaDescription": "Ripristino dei fari opacizzati o ingialliti per migliorare estetica e visibilità. Concorda stato, risultati attesi e protezione finale.",
+      "keywords": "lucidatura fari auto, fari opacizzati, restauro fari auto, pulizia fari ingialliti, trasparenza fari macchina",
+      "slug": "lucidatura-fari-auto"
+    },
+    "category:keramia-bevonat": {
+      "name": "Rivestimento ceramico",
+      "shortDescription": "Protezione superficiale per carrozzeria e finiture, pensata per facilitare la pulizia e valorizzare l’aspetto dell’auto.",
+      "description": "Il rivestimento ceramico crea uno strato protettivo sulla superficie esterna dell’auto, utile per migliorare brillantezza e manutenzione ordinaria. Può essere applicato dopo una corretta preparazione della vernice, in base alle condizioni del mezzo e alle aree da trattare.\n\nPrima dell’intervento è importante concordare quali superfici verranno rivestite, se è necessaria una preparazione correttiva e quale risultato estetico si desidera. È utile chiarire anche le modalità di cura successiva e le tempistiche di lavorazione per evitare aspettative non allineate.",
+      "metaTitle": "Rivestimento ceramico auto per protezione e lucido",
+      "metaDescription": "Protezione ceramica per carrozzeria e finiture auto. Definisci superfici, preparazione richiesta e risultato estetico atteso.",
+      "keywords": "rivestimento ceramico auto, protezione ceramica carrozzeria, coating ceramico macchina, trattamento nano ceramico, protezione vernice auto",
+      "slug": "rivestimento-ceramico-auto"
+    },
+    "category:autokarpit-tisztitas": {
+      "name": "Pulizia tappezzeria auto",
+      "shortDescription": "Pulizia approfondita di sedili, tessuti e rivestimenti interni per rimuovere sporco, macchie e cattivi odori.",
+      "description": "La pulizia della tappezzeria auto è utile per igienizzare sedili, moquette e altri rivestimenti interni, migliorando comfort e aspetto dell’abitacolo. Può essere adatta sia a manutenzione periodica sia a interventi mirati su macchie o odori persistenti.\n\nPrima di iniziare, conviene indicare i materiali presenti, le zone più sporche e il tipo di sporco da trattare. È utile concordare anche quali elementi interni verranno puliti, i tempi di asciugatura e se sono necessari trattamenti specifici per tessuti delicati o superfici sensibili.",
+      "metaTitle": "Pulizia tappezzeria auto per interni più igienici",
+      "metaDescription": "Pulizia professionale di sedili e rivestimenti auto per rimuovere macchie e odori. Concorda materiali, aree e tempi di asciugatura.",
+      "keywords": "pulizia tappezzeria auto, lavaggio sedili auto, pulizia interni auto tessuti, rimozione macchie sedili, igienizzazione abitacolo auto",
+      "slug": "pulizia-tappezzeria-auto"
+    },
+    "category:autokarpitozas-kormanyborozes": {
+      "name": "Rivestimento interni auto e pelle volante",
+      "shortDescription": "Lavorazioni su rivestimenti interni e volante in pelle per rinnovare l’abitacolo e migliorare presa e finitura.",
+      "description": "Il rivestimento di interni auto e la pelle del volante servono a rinnovare componenti usurati o personalizzare l’abitacolo. L’intervento può riguardare sedili, pannelli, inserti o il volante, in base allo stato dei materiali e al risultato cercato.\n\nPrima di procedere, conviene definire materiali, colori, cuciture e parti da rifare o ricoprire. È importante chiarire anche il livello di usura delle superfici esistenti, le eventuali differenze rispetto al rivestimento originale e le modalità di utilizzo quotidiano dopo il lavoro.",
+      "metaTitle": "Rivestimento interni auto e pelle volante",
+      "metaDescription": "Rifacimento rivestimenti interni e pelle volante per rinnovare l’abitacolo. Concorda materiali, colori, cuciture e parti da trattare.",
+      "keywords": "rivestimento interni auto, pelle volante auto, rifacimento sedili auto, tappezzeria volante in pelle, personalizzazione abitacolo auto",
+      "slug": "rivestimento-interni-auto-pelle-volante"
+    },
+    "category:alvazvedelem": {
+      "name": "Protezione sottoscocca",
+      "shortDescription": "Trattamento protettivo per le parti inferiori del veicolo contro umidità, sporco, sale e usura stradale.",
+      "description": "La protezione sottoscocca serve a difendere le parti inferiori dell’auto da agenti esterni, come acqua, sale e detriti. È un intervento utile per preservare la struttura e limitare il deterioramento di componenti esposti all’ambiente stradale.\n\nPrima del lavoro è bene verificare lo stato attuale del sottoscocca, la presenza di ruggine o vecchi trattamenti e le zone da coprire. Conviene anche concordare il tipo di protezione applicata, le parti escluse e gli eventuali passaggi preliminari di pulizia o preparazione.",
+      "metaTitle": "Protezione sottoscocca auto contro ruggine e sale",
+      "metaDescription": "Trattamento protettivo per il sottoscocca dell’auto contro umidità, sale e sporco. Concorda stato, copertura e preparazione.",
+      "keywords": "protezione sottoscocca auto, trattamento antiruggine auto, protezione fondo vettura, anticorrosione sottoscocca, protezione parti inferiori auto",
+      "slug": "protezione-sottoscocca-auto"
+    },
+    "category:gumiszerviz-gumihotel": {
+      "name": "Gommista e deposito pneumatici",
+      "shortDescription": "Servizi per pneumatici e conservazione stagionale delle gomme, con montaggio, controllo e deposito ordinato.",
+      "description": "Il servizio gommista e deposito pneumatici comprende attività legate a montaggio, sostituzione, controllo e conservazione delle gomme fuori stagione. È utile per chi vuole gestire il cambio stagionale e mantenere i pneumatici in ordine quando non sono montati sul veicolo.\n\nPrima di affidare il lavoro, conviene definire dimensioni e tipo dei pneumatici, il periodo di deposito e le attività richieste, come bilanciatura o verifica usura. È utile chiarire anche come verranno identificati e conservati i set, oltre alle condizioni di consegna e ritiro.",
+      "metaTitle": "Gommista e deposito pneumatici stagionali",
+      "metaDescription": "Montaggio, controllo e deposito pneumatici per cambio stagione. Concorda misura, servizi richiesti e modalità di conservazione.",
+      "keywords": "gommista deposito pneumatici, cambio gomme stagionale, deposito gomme auto, montaggio pneumatici, controllo usura pneumatici",
+      "slug": "gommista-deposito-pneumatici"
+    },
+    "category:futomu-beallitas": {
+      "name": "Assetto ruote",
+      "shortDescription": "Regolazione dell’assetto e dell’allineamento delle ruote per migliorare stabilità, guida regolare e usura uniforme.",
+      "description": "L’assetto ruote riguarda la regolazione dell’allineamento per far lavorare correttamente gli pneumatici e migliorare la tenuta di strada. È un intervento utile dopo urti, sostituzione di componenti o quando l’auto tira da un lato o consuma le gomme in modo irregolare.\n\nPrima di eseguire la regolazione, conviene descrivere i sintomi avvertiti, verificare lo stato di pneumatici e sospensioni e concordare quali parametri verranno controllati. È importante chiarire anche se sono necessari interventi preliminari per ottenere una taratura corretta.",
+      "metaTitle": "Assetto ruote auto per guida stabile e precisa",
+      "metaDescription": "Regolazione dell’assetto ruote per stabilità, consumo uniforme e guida precisa. Concorda sintomi, controlli e interventi necessari.",
+      "keywords": "assetto ruote auto, convergenza ruote, allineamento ruote macchina, regolazione sospensioni auto, controllo assetto vettura",
+      "slug": "assetto-ruote-auto"
+    },
+    "category:autoklima-toltes": {
+      "name": "Ricarica climatizzatore auto",
+      "shortDescription": "Ricarica e controllo del climatizzatore per auto, utile per ristabilire il raffrescamento e verificare eventuali perdite o cali di rendimento.",
+      "description": "Il servizio di ricarica climatizzatore auto comprende il controllo del circuito, il recupero del refrigerante residuo e il reintegro secondo le specifiche del veicolo. Può includere anche una verifica visiva di tubazioni, attacchi e prestazioni di raffreddamento, così da individuare segnali di perdita o funzionamento irregolare.\n\nPrima di iniziare, conviene concordare tipo di gas, eventuale controllo perdite, sanificazione dell’impianto e verifica finale della temperatura in uscita. È utile chiarire anche se il servizio comprende solo la ricarica o un controllo più completo del sistema di climatizzazione.",
+      "metaTitle": "Ricarica climatizzatore auto | Controllo e reintegro gas",
+      "metaDescription": "Ricarica climatizzatore auto con controllo del circuito, verifica perdite e ripristino del raffrescamento. Chiarisci gas, controlli inclusi e test finale.",
+      "keywords": "ricarica climatizzatore auto, ricarica aria condizionata auto, controllo impianto clima auto, verifica perdite climatizzatore, manutenzione climatizzatore vettura",
+      "slug": "ricarica-climatizzatore-auto"
+    },
+    "category:chiptuning": {
+      "name": "Chiptuning",
+      "shortDescription": "Rimappatura o ottimizzazione della centralina per migliorare risposta, erogazione e gestione del motore, secondo obiettivi e configurazione del veicolo.",
+      "description": "Il chiptuning riguarda la modifica dei parametri della centralina motore per ottenere una risposta più pronta, una curva di erogazione diversa o una gestione più adatta all’uso desiderato. L’intervento può essere personalizzato in base a motore, cambio e stato generale del veicolo, con attenzione alla coerenza tra prestazioni e affidabilità.\n\nPrima di procedere, è importante definire obiettivi, limiti di utilizzo, eventuale ritorno alla mappa originale e controlli preliminari su motore e componenti collegati. Conviene anche chiarire se sono inclusi backup della configurazione originale, test dopo l’intervento e assistenza in caso di necessità di regolazioni.",
+      "metaTitle": "Chiptuning auto | Rimappatura centralina motore",
+      "metaDescription": "Chiptuning auto per ottimizzare risposta ed erogazione del motore. Concorda obiettivi, backup della mappa originale e verifiche prima dell’intervento.",
+      "keywords": "chiptuning auto, rimappatura centralina motore, ottimizzazione gestione motore, tuning elettronico auto, aggiornamento mappa motore",
+      "slug": "chiptuning"
+    },
+    "category:dpf-tisztitas": {
+      "name": "Pulizia filtro DPF",
+      "shortDescription": "Pulizia del filtro antiparticolato per ripristinare il flusso dei gas di scarico e ridurre i problemi legati all’intasamento.",
+      "description": "La pulizia DPF serve a rimuovere residui e depositi che ostacolano il corretto passaggio dei gas di scarico. L’intervento può aiutare a recuperare efficienza del sistema e a limitare spie, cali di prestazione o rigenerazioni troppo frequenti, sempre in funzione delle condizioni del filtro e del veicolo.\n\nPrima del lavoro, è utile concordare se viene eseguita una pulizia esterna o un trattamento più approfondito, oltre a una diagnosi dei valori del sistema. Conviene chiarire anche la verifica finale, l’eventuale necessità di controllare sensori collegati e lo stato generale dell’impianto di scarico.",
+      "metaTitle": "Pulizia DPF auto | Filtro antiparticolato",
+      "metaDescription": "Pulizia filtro DPF auto per migliorare il flusso dei gas di scarico e ridurre l’intasamento. Concorda diagnosi, tipo di pulizia e controllo finale.",
+      "keywords": "pulizia filtro DPF auto, pulizia filtro antiparticolato, trattamento DPF intasato, manutenzione sistema scarico, diagnosi filtro particolato",
+      "slug": "pulizia-dpf-auto"
+    },
+    "category:automata-valto-olajcsere": {
+      "name": "Cambio olio cambio automatico",
+      "shortDescription": "Sostituzione dell’olio del cambio automatico per mantenere fluidità di funzionamento, pulizia interna e cambi marcia più regolari.",
+      "description": "Il cambio olio del cambio automatico comprende lo svuotamento o la sostituzione dell’olio usato con prodotto adatto alle specifiche del veicolo. In molti casi si verifica anche il livello corretto, il comportamento del cambio e, se previsto, lo stato del filtro o della coppa, per ridurre irregolarità e usura.\n\nPrima di affidare il lavoro, conviene concordare tipo di olio, metodo di sostituzione, eventuale cambio filtro e controllo finale dopo prova su strada. È utile chiarire anche se il servizio include la diagnosi di eventuali anomalie e il ripristino del livello secondo procedura del costruttore.",
+      "metaTitle": "Cambio olio cambio automatico | Manutenzione trasmissione",
+      "metaDescription": "Cambio olio del cambio automatico con prodotto corretto e controllo del livello. Concorda metodo, filtro incluso e verifica finale dopo il lavoro.",
+      "keywords": "cambio olio cambio automatico, manutenzione cambio automatico, sostituzione olio trasmissione automatica, controllo livello olio cambio, servizio cambio automatico",
+      "slug": "cambio-olio-cambio-automatico"
+    },
+    "category:automentes-laweta": {
+      "name": "Soccorso stradale e carro attrezzi",
+      "shortDescription": "Ritiro e trasporto del veicolo fermo o non marciabile con mezzo attrezzato, utile per emergenze, guasti o spostamenti programmati.",
+      "description": "Il soccorso stradale con carro attrezzi è pensato per recuperare un veicolo in panne, incidentato o non idoneo alla marcia e trasferirlo in officina, deposito o altra destinazione concordata. Il servizio può variare in base al tipo di mezzo, alla situazione di fermo e alle modalità di caricamento richieste.\n\nPrima del recupero, conviene definire luogo di ritiro, destinazione, tipo di veicolo, condizioni di accesso e necessità particolari come blocco ruote o manovre speciali. È utile chiarire anche tempi di intervento, modalità di trasporto e costi legati alla distanza o alla complessità del recupero.",
+      "metaTitle": "Soccorso stradale e carro attrezzi | Recupero veicoli",
+      "metaDescription": "Soccorso stradale con carro attrezzi per veicoli in panne o incidentati. Concorda ritiro, destinazione, tipo di mezzo e modalità di recupero.",
+      "keywords": "soccorso stradale carro attrezzi, recupero auto con laweta, trasporto veicolo in panne, traino auto non marciabile, servizio recupero veicoli",
+      "slug": "soccorso-stradale-carro-attrezzi"
+    },
+    "category:autouveg-csere": {
+      "name": "Sostituzione vetro auto",
+      "shortDescription": "Sostituzione del parabrezza o di altri vetri dell’auto, con attenzione a tenuta, visibilità e corretto montaggio del nuovo elemento.",
+      "description": "La sostituzione vetro auto riguarda il cambio di parabrezza, lunotto o cristalli laterali danneggiati, con installazione di un nuovo vetro compatibile con il veicolo. Il lavoro richiede precisione nel montaggio, nella sigillatura e nel ripristino della corretta visibilità e funzionalità dei componenti collegati.\n\nPrima di avviare l’intervento, conviene concordare quale vetro va sostituito, se il ricambio è originale o equivalente e se servono operazioni aggiuntive su sensori, telecamere o accessori integrati. È utile chiarire anche tempi di posa, eventuali verifiche finali e condizioni del veicolo prima della riconsegna.",
+      "metaTitle": "Sostituzione vetro auto | Parabrezza e cristalli",
+      "metaDescription": "Sostituzione vetro auto per parabrezza, lunotto e cristalli laterali. Concorda tipo di vetro, sensori integrati e verifiche finali del montaggio.",
+      "keywords": "sostituzione parabrezza auto, cambio vetro auto, sostituzione cristalli auto, montaggio lunotto auto, sostituzione vetro laterale vettura",
+      "slug": "sostituzione-vetro-auto"
+    },
+    "category:autokulcs-programozas": {
+      "name": "Programmazione chiavi auto",
+      "shortDescription": "Programmazione di chiavi e telecomandi per auto, utile per nuove chiavi, sostituzioni o sincronizzazione con l’elettronica del veicolo.",
+      "description": "La programmazione chiavi auto permette di associare una nuova chiave o un telecomando al sistema elettronico del veicolo. Il servizio può includere sincronizzazione dell’avviamento, apertura centralizzata e verifica del corretto riconoscimento da parte della vettura, in base al modello e al sistema installato.\n\nPrima di procedere, conviene concordare numero di chiavi da programmare, tipologia di chiave, compatibilità con il veicolo e eventuale necessità di disattivare chiavi precedenti. È utile chiarire anche se il servizio comprende solo la programmazione o anche la fornitura del telecomando o del guscio.",
+      "metaTitle": "Programmazione chiavi auto | Telecomandi e avviamento",
+      "metaDescription": "Programmazione chiavi auto e telecomandi con verifica di compatibilità e sincronizzazione. Concorda numero di chiavi, modello e controlli inclusi.",
+      "keywords": "programmazione chiavi auto, codifica chiave auto, sincronizzazione telecomando auto, duplicazione chiavi con chip, chiave auto elettronica",
+      "slug": "programmazione-chiavi-auto"
+    },
+    "category:autohifi-szereles": {
+      "name": "Installazione autoradio e hi-fi auto",
+      "shortDescription": "Montaggio di autoradio, amplificatori, altoparlanti e accessori audio per migliorare qualità del suono e integrazione in vettura.",
+      "description": "L’installazione autoradio e hi-fi auto comprende il montaggio di sorgenti audio, casse, amplificatori, subwoofer e cablaggi necessari al corretto funzionamento dell’impianto. Il lavoro può includere integrazione con i comandi al volante, adattatori e regolazioni di base per ottenere un suono più equilibrato.\n\nPrima di iniziare, conviene concordare componenti da installare, compatibilità con l’auto, eventuali modifiche ai pannelli e livello di integrazione desiderato. È utile chiarire anche se il servizio include taratura dell’impianto, gestione dei cavi e verifica finale di tutte le funzioni audio.",
+      "metaTitle": "Installazione autoradio e hi-fi auto | Montaggio audio",
+      "metaDescription": "Installazione autoradio e hi-fi auto con montaggio di casse, amplificatori e accessori. Concorda componenti, compatibilità e verifiche finali.",
+      "keywords": "installazione autoradio auto, montaggio impianto hi fi auto, installazione amplificatore auto, montaggio subwoofer auto, sistema audio vettura",
+      "slug": "installazione-autoradio-hi-fi-auto"
+    },
+    "category:motorkerekpar-szerviz": {
+      "name": "Officina moto e scooter",
+      "shortDescription": "Manutenzione e riparazione di moto e scooter, con controlli su motore, freni, trasmissione, sospensioni e parti soggette a usura.",
+      "description": "L’officina moto e scooter si occupa di interventi di manutenzione ordinaria e riparazione, dal controllo dei fluidi alla verifica di freni, trasmissione, batterie, pneumatici e componenti meccanici. Il servizio può essere adattato sia a utilizzo quotidiano sia a esigenze di controllo stagionale o preparazione al viaggio.\n\nPrima di iniziare, conviene concordare quali controlli o riparazioni servono, eventuale diagnosi iniziale e priorità degli interventi. È utile chiarire anche il tipo di ricambi da usare, i lavori compresi e la verifica finale del mezzo prima della riconsegna.",
+      "metaTitle": "Officina moto e scooter | Manutenzione e riparazione",
+      "metaDescription": "Officina moto e scooter per manutenzione, controlli e riparazioni. Concorda interventi, ricambi, diagnosi iniziale e verifica finale del mezzo.",
+      "keywords": "officina moto e scooter, manutenzione moto, riparazione scooter, controllo freni moto, servizio meccanico motocicli",
+      "slug": "officina-moto-scooter"
+    },
+    "category:teherauto-mechanika": {
+      "name": "Meccanica autocarri",
+      "shortDescription": "Riparazione e manutenzione di autocarri e veicoli pesanti, con interventi su motore, trasmissione, freni, impianto elettrico e sospensioni.",
+      "description": "La meccanica autocarri copre manutenzione e riparazioni su veicoli pesanti utilizzati per trasporto e lavoro, con attenzione a motore, cambio, freni, sospensioni, impianti ausiliari ed elettrici. Gli interventi possono riguardare sia la prevenzione dei guasti sia il ripristino di componenti usurati o malfunzionanti.\n\nPrima di affidare il mezzo, conviene concordare la natura del problema, i controlli da eseguire, i ricambi necessari e l’eventuale fermo tecnico richiesto. È utile chiarire anche se è prevista una diagnosi iniziale dettagliata, la priorità delle riparazioni e la verifica conclusiva del veicolo.",
+      "metaTitle": "Meccanica autocarri | Riparazione e manutenzione mezzi",
+      "metaDescription": "Meccanica autocarri per manutenzione e riparazioni di veicoli pesanti. Concorda diagnosi, ricambi necessari, interventi prioritari e verifica finale.",
+      "keywords": "meccanica autocarri, riparazione camion, manutenzione veicoli pesanti, officina autocarri, controllo freni camion",
+      "slug": "meccanica-autocarri"
+    },
+    "category:kamionmoso": {
+      "name": "Lavaggio camion",
+      "shortDescription": "Pulizia esterna e interna di camion, motrici e mezzi pesanti, con attenzione a cabina, cerchi e parti difficili da raggiungere.",
+      "description": "Il lavaggio camion è pensato per mezzi pesanti che richiedono una pulizia accurata e regolare, sia per l’immagine aziendale sia per la manutenzione quotidiana. Il servizio può includere carrozzeria, cabina, telaio, ruote e punti dove si accumulano sporco stradale, fango e residui di lavoro.\n\nPrima di iniziare conviene concordare dimensioni del mezzo, tipo di sporco, aree da trattare e se serve solo esterno o anche interno cabina. È utile chiarire anche accesso, tempi di fermo e modalità di intervento per evitare rallentamenti nell’uso del veicolo.",
+      "metaTitle": "Lavaggio camion professionale per mezzi pesanti",
+      "metaDescription": "Lavaggio camion per mezzi pesanti, con pulizia di cabina, carrozzeria e parti difficili. Concorda aree, accesso e tempi di intervento.",
+      "keywords": "lavaggio camion, pulizia mezzi pesanti, lavaggio motrici, pulizia cabina camion, servizio lavaggio veicoli industriali",
+      "slug": "lavaggio-camion"
+    },
+    "category:roncsauto-felvasarlas-bontas": {
+      "name": "Ritiro e demolizione auto sinistrate",
+      "shortDescription": "Gestione di auto fuori uso o sinistrate, con ritiro del veicolo e avvio alla demolizione secondo le necessità del caso.",
+      "description": "Questa categoria riguarda il ritiro di auto non più utilizzabili e il loro invio a demolizione, con attenzione alla gestione pratica del veicolo e dei componenti recuperabili. Il servizio può essere utile quando l’auto è ferma, danneggiata o non conveniente da riparare.\n\nPrima dell’intervento conviene definire stato del mezzo, presenza di documenti, accessibilità e modalità di consegna. È importante chiarire anche quali parti restano al proprietario, come avviene il ritiro e quali passaggi devono essere concordati prima della presa in carico.",
+      "metaTitle": "Ritiro e demolizione auto sinistrate",
+      "metaDescription": "Ritiro di auto fuori uso o sinistrate con demolizione del veicolo. Concorda stato del mezzo, documenti, accesso e modalità di consegna.",
+      "keywords": "ritiro auto sinistrate, demolizione auto fuori uso, vendita auto incidentata, recupero veicoli non funzionanti, ritiro auto da demolire",
+      "slug": "ritiro-demolizione-auto-sinistrate"
+    },
+    "category:szonyegbolt-es-ertekesites": {
+      "name": "Negozio di tappeti e vendita",
+      "shortDescription": "Vendita di tappeti per casa e spazi commerciali, con assortimento per misure, materiali, stile e utilizzo quotidiano.",
+      "description": "Il negozio di tappeti offre soluzioni per ambienti domestici e commerciali, con prodotti adatti a ingresso, soggiorno, camere e spazi di lavoro. La scelta può includere tappeti moderni, classici, pratici o decorativi, in base alle esigenze di arredo e manutenzione.\n\nPrima dell’acquisto conviene chiarire misure, materiale, destinazione d’uso e facilità di pulizia. È utile concordare anche il tipo di finitura, eventuale antiscivolo e le caratteristiche che contano di più per l’ambiente in cui il tappeto verrà utilizzato.",
+      "metaTitle": "Negozio di tappeti e vendita per casa e ufficio",
+      "metaDescription": "Vendita di tappeti per casa e spazi commerciali, con scelta di misure, materiali e stile. Definisci uso, finitura e manutenzione.",
+      "keywords": "negozio tappeti, vendita tappeti moderni, tappeti per casa, tappeti per ufficio, tappeti su misura",
+      "slug": "negozio-tappeti-vendita"
+    },
+    "category:haztol-hazig-szonyegmosas": {
+      "name": "Lavaggio tappeti a domicilio",
+      "shortDescription": "Ritiro, lavaggio e riconsegna di tappeti direttamente da casa a casa, per semplificare la gestione del servizio.",
+      "description": "Il lavaggio tappeti a domicilio è pensato per chi preferisce organizzare il servizio senza trasportare personalmente i tappeti. In genere comprende il ritiro, la pulizia secondo il tipo di fibra e la riconsegna, con attenzione a sporco, polvere e usura quotidiana.\n\nPrima di confermare il lavoro conviene concordare dimensioni, materiale, stato del tappeto e necessità particolari, come macchie o odori. È utile definire anche ritiro e consegna, tempi di gestione e modalità di trattamento più adatte al singolo pezzo.",
+      "metaTitle": "Lavaggio tappeti a domicilio con ritiro e consegna",
+      "metaDescription": "Servizio di lavaggio tappeti a domicilio con ritiro e riconsegna. Concorda misure, materiale, stato del tappeto e tempi di gestione.",
+      "keywords": "lavaggio tappeti a domicilio, ritiro tappeti, pulizia tappeti casa, riconsegna tappeti, lavaggio tappeti su appuntamento",
+      "slug": "lavaggio-tappeti-a-domicilio"
+    },
+    "category:karpittisztitas-vegytisztitas": {
+      "name": "Pulizia tappezzerie e lavaggio a secco",
+      "shortDescription": "Trattamento di divani, sedie, materassi e tessuti d’arredo con pulizia mirata e lavaggio a secco quando necessario.",
+      "description": "La pulizia tappezzerie e il lavaggio a secco sono adatti a superfici tessili che richiedono un intervento delicato ma efficace, come divani, poltrone, sedie, materassi e altri rivestimenti. Il servizio aiuta a rimuovere sporco superficiale, aloni e residui accumulati nel tempo.\n\nPrima dell’intervento conviene chiarire tipo di tessuto, grado di sporco, presenza di macchie e aree da trattare. È importante concordare anche se il lavoro deve essere eseguito in casa o altrove, oltre ai tempi di asciugatura e alle modalità di pulizia più adatte al materiale.",
+      "metaTitle": "Pulizia tappezzerie e lavaggio a secco tessuti",
+      "metaDescription": "Pulizia di divani, sedie, materassi e tessuti d’arredo con lavaggio a secco o trattamento mirato. Concorda tessuto, macchie e tempi.",
+      "keywords": "pulizia tappezzerie, lavaggio a secco tessuti, pulizia divani, pulizia materassi, lavaggio poltrone",
+      "slug": "pulizia-tappezzerie-lavaggio-a-secco"
+    },
+    "category:viragbolt-es-florista": {
+      "name": "Fioreria e floral designer",
+      "shortDescription": "Composizioni floreali, mazzi e decorazioni per occasioni private o aziendali, con scelta di fiori e stile del progetto.",
+      "description": "La fioreria e il floral designer si occupano di composizioni per regali, eventi, cerimonie e ambienti da valorizzare con elementi naturali. Il servizio può includere mazzi, centrotavola, allestimenti floreali e soluzioni personalizzate in base al contesto.\n\nPrima di ordinare conviene concordare occasione, colori, dimensioni, fiori preferiti e durata desiderata della composizione. È utile chiarire anche consegna, luogo di utilizzo e stile complessivo, così da ottenere un risultato coerente con l’ambiente e con l’obiettivo dell’ordine.",
+      "metaTitle": "Fioreria e floral designer per composizioni su misura",
+      "metaDescription": "Composizioni floreali, mazzi e allestimenti per case, eventi e regali. Concorda colori, stile, dimensioni e modalità di consegna.",
+      "keywords": "fioreria, composizioni floreali, floral designer, mazzi di fiori, allestimenti floreali",
+      "slug": "fioreria-floral-designer"
+    },
+    "category:szobai-novenyek": {
+      "name": "Piante da interno",
+      "shortDescription": "Selezione di piante per ambienti interni, con proposte decorative e pratiche per casa, ufficio e spazi comuni.",
+      "description": "Le piante da interno sono adatte a decorare e rendere più gradevoli ambienti domestici o lavorativi, con specie che si inseriscono bene in spazi luminosi o meno esposti. Possono essere scelte per estetica, facilità di cura o per il tipo di ambiente in cui verranno collocate.\n\nPrima dell’acquisto conviene chiarire luce disponibile, dimensioni dell’ambiente, livello di manutenzione desiderato e sensibilità a irrigazione o temperatura. È utile concordare anche vaso, posizione prevista e caratteristiche della pianta più adatte alla gestione quotidiana.",
+      "metaTitle": "Piante da interno per casa e ufficio",
+      "metaDescription": "Piante da interno per ambienti domestici e lavorativi, con scelta in base a luce, spazio e cura richiesta. Concorda posizione e vaso.",
+      "keywords": "piante da interno, piante per ufficio, piante decorative casa, piante da appartamento, vendita piante verdi",
+      "slug": "piante-da-interno"
+    },
+    "category:kerti-viragok": {
+      "name": "Fiori da giardino",
+      "shortDescription": "Fiori per esterni e aiuole, scelti per abbellire giardini, terrazzi e spazi verdi con colori e fioriture diverse.",
+      "description": "I fiori da giardino sono pensati per valorizzare aree esterne con varietà stagionali o perenni, adatte ad aiuole, bordure, vasi e terrazzi. La scelta può seguire colore, esposizione e stile del giardino, per creare un insieme ordinato e coerente.\n\nPrima dell’acquisto conviene definire esposizione al sole, tipo di terreno, dimensioni dello spazio e livello di manutenzione desiderato. È utile concordare anche periodo di fioritura, irrigazione e combinazione con altre piante, così da scegliere specie adatte al contesto reale.",
+      "metaTitle": "Fiori da giardino per aiuole, terrazzi e spazi verdi",
+      "metaDescription": "Fiori da giardino per aiuole, terrazzi e bordure, scelti in base a sole, terreno e manutenzione. Concorda fioritura e combinazioni.",
+      "keywords": "fiori da giardino, piante per aiuole, fiori per terrazzo, fioriture stagionali, vendita piante da esterno",
+      "slug": "fiori-da-giardino"
+    },
+    "category:diszcserjek-es-bokrok": {
+      "name": "Arbusti ornamentali e cespugli",
+      "shortDescription": "Arbusti decorativi per giardini, recinzioni e bordure, utili per dare volume, colore e struttura agli spazi esterni.",
+      "description": "Gli arbusti ornamentali e i cespugli vengono utilizzati per creare verde strutturato in giardini, ingressi, siepi basse e zone decorative. Possono avere funzione estetica, di divisione degli spazi o di completamento di aiuole e composizioni esterne.\n\nPrima della scelta conviene concordare altezza finale, crescita, esposizione, tipo di terreno e bisogno di manutenzione. È utile chiarire anche la posizione di impianto e l’effetto desiderato, così da selezionare piante adatte allo spazio disponibile e al risultato atteso.",
+      "metaTitle": "Arbusti ornamentali e cespugli per il giardino",
+      "metaDescription": "Arbusti ornamentali e cespugli per giardini e bordure, con scelta in base a spazio, esposizione e manutenzione. Concorda altezza finale.",
+      "keywords": "arbusti ornamentali, cespugli da giardino, piante da siepe bassa, arbusti decorativi, verde per esterni",
+      "slug": "arbusti-ornamentali-cespugli"
+    },
+    "category:tuzifa-pellet-szallitas": {
+      "name": "Trasporto di legna da ardere e pellet",
+      "shortDescription": "Consegna di legna da ardere e pellet per uso domestico o aziendale, con gestione del carico secondo quantità e destinazione.",
+      "description": "Il trasporto di legna da ardere e pellet serve a portare combustibile solido verso abitazioni, attività o depositi, con attenzione a quantità, ingombro e modalità di scarico. Il servizio può riguardare forniture sfuse o confezionate, in base alle esigenze del destinatario.\n\nPrima della consegna conviene concordare tipo di materiale, volume, indirizzo, accesso al punto di scarico e modalità di deposito. È utile definire anche come viene gestito il trasporto, dove va lasciato il carico e quali preparativi servono sul posto per ricevere la merce.",
+      "metaTitle": "Trasporto legna da ardere e pellet a domicilio",
+      "metaDescription": "Consegna di legna da ardere e pellet per casa o attività. Concorda quantità, accesso, punto di scarico e modalità di deposito.",
+      "keywords": "trasporto legna da ardere, consegna pellet, legna e pellet a domicilio, rifornimento combustibile, consegna materiale per riscaldamento",
+      "slug": "trasporto-legna-da-ardere-pellet"
+    },
+    "category:kerti-foldmunkak": {
+      "name": "Kerti földmunkák",
+      "shortDescription": "Kerti földmunkák növénytelepítéshez, tereprendezéshez, árokásáshoz és talajelőkészítéshez, a kert adottságaihoz igazítva.",
+      "description": "A kerti földmunkák során a terület előkészítése, a talaj mozgatása, szintezése, valamint kisebb ásási és tereprendezési feladatok történnek. Ide tartozhat a termőföld terítés, a régi földréteg eltávolítása, a beültetési helyek kialakítása és a vízelvezetést segítő formai munkák is. A pontos feladat attól függ, milyen kertet, burkolt részt vagy ültetési zónát kell kialakítani.\n\nMegrendelés előtt célszerű egyeztetni a munkaterület méretét, a hozzáférést, a kívánt szintmagasságokat és azt is, hogy kell-e elszállítás vagy anyagmozgatás. Hasznos előre tisztázni, milyen talajjal kell dolgozni, milyen végeredményre számít a megrendelő, és szükség van-e gépi vagy kézi munkavégzésre. Így a munka gördülékenyebben tervezhető.",
+      "metaTitle": "Kerti földmunkák tereprendezéshez és talajelőkészítéshez",
+      "metaDescription": "Kerti földmunkák növénytelepítéshez, szintezéshez és árokásáshoz. Egyeztesse a területet, a talajt, a hozzáférést és az elvárt végeredményt.",
+      "keywords": "kerti földmunka, kert tereprendezés, talajelőkészítés kertben, földmozgatás kert, árokásás kertben",
+      "slug": "kerti-foldmunkak"
+    },
+    "category:cipojavitas": {
+      "name": "Cipőjavítás",
+      "shortDescription": "Cipőjavítás talpcserehez, sarokjavításhoz, varráshoz és kisebb helyreállításhoz, a használat közbeni kopás csökkentésére.",
+      "description": "A cipőjavítás a kopott, sérült vagy elengedett lábbelik használhatóságának helyreállítását célozza. Gyakori feladat a sarok és a talp javítása, a varrás megerősítése, a ragasztott részek újrarögzítése, illetve a bélés vagy kiegészítő elemek pótlása. A javítás típusa mindig a cipő anyagától, sérülésétől és az igényelt tartósságtól függ.\n\nMunkakezdés előtt érdemes megmutatni a teljes cipőt, és egyeztetni, milyen problémákat kell javítani, illetve milyen legyen a végeredmény megjelenése. Fontos tisztázni az anyaghasználatot, a javítás terjedelmét és azt is, ha a cipő több ponton is sérült. Így elkerülhető, hogy csak részmegoldás készüljön a teljes helyreállítás helyett.",
+      "metaTitle": "Cipőjavítás sarok, talp és varrás helyreállításához",
+      "metaDescription": "Cipőjavítás kopott talpakhoz, sarokhoz és sérült varráshoz. Egyeztesse a hibát, az anyagot és a kívánt javítási megoldást.",
+      "keywords": "cipőjavítás, sarokjavítás cipőn, talpjavítás, cipő varrás javítás, cipő helyreállítás",
+      "slug": "cipojavitas"
+    },
+    "category:orajavitas": {
+      "name": "Órajavítás",
+      "shortDescription": "Órajavítás működési hibákhoz, elemcseréhez, szíjcseréhez és karbantartáshoz, a pontos működés helyreállításáért.",
+      "description": "Az órajavítás során a szerkezet, a tok, a számlap, a mutatók vagy a szíj hibáit vizsgálják és javítják. A feladat lehet elemcsere, mechanikus óra ellenőrzése, alkatrészcsere, tömítésvizsgálat vagy a pontos járás beállítása. A javítás mértéke az óra típusától és az észlelt hibától függ, ezért érdemes előzetesen felmérni az állapotot.\n\nMegrendelés előtt célszerű egyeztetni, hogy milyen tünetet tapasztal az óra, mióta fennáll a hiba, és volt-e korábbi javítás. Fontos megadni, ha az óra érzékeny darab, különleges anyagú vagy víznek kitett használatban volt. Így a javítási javaslat és a szükséges beavatkozás pontosabban meghatározható.",
+      "metaTitle": "Órajavítás elemcseréhez, szerkezethez és szíjhoz",
+      "metaDescription": "Órajavítás elemcseréhez, szíjcseréhez és szerkezeti hibákhoz. Egyeztesse az óra típusát, a hibajelenséget és a szükséges javítást.",
+      "keywords": "órajavítás, karóra javítás, elemcsere óra, óra szíjcsere, mechanikus óra javítás",
+      "slug": "orajavitas"
+    },
+    "category:gyogymasszazs": {
+      "name": "Gyógymasszázs",
+      "shortDescription": "Gyógymasszázs izomfeszülés, merevség és mozgáskorlátozottság enyhítésére, célzott és alkalmazott masszázstechnikákkal.",
+      "description": "A gyógymasszázs célzott, problématerületre fókuszáló kezelés, amely az izmok lazítását, a feszültség oldását és a mozgásérzet javítását szolgálja. Alkalmazása gyakori hát-, nyak-, váll- vagy deréktáji panaszok esetén, de az erősség és a technika mindig az aktuális állapothoz igazodik. A kezelés menete személyre szabott, ezért fontos a panaszok pontos feltárása.\n\nIdőpont előtt érdemes egyeztetni a fő panaszt, annak időtartamát, az érintett testtájat és azt is, van-e olyan érzékenység, amelyre figyelni kell. Célszerű megbeszélni a masszázs erősségét, a kezelés célját és azt, milyen területek kerüljenek fókuszba. Így a kezelés jobban illeszkedik az egyéni igényekhez és a komfortérzethez.",
+      "metaTitle": "Gyógymasszázs izomfeszülésre és hátfeszülésre",
+      "metaDescription": "Gyógymasszázs célzott izomlazításhoz és feszültségoldáshoz. Egyeztesse a panaszt, az érintett területet és a kívánt masszázserősséget.",
+      "keywords": "gyógymasszázs, hátmasszázs, nyak-váll masszázs, izomlazító masszázs, célzott masszázs",
+      "slug": "gyogymasszazs"
+    },
+    "category:fodrasz-borbely": {
+      "name": "Fodrász/borbély",
+      "shortDescription": "Fodrász- és borbélyszolgáltatás hajvágáshoz, formázáshoz, szakálligazításhoz és frizurakialakításhoz, egyéni igények szerint.",
+      "description": "A fodrász és borbély szolgáltatások a hajvágást, fazonkialakítást, formázást, hajápolást és férfi szakálligazítást foglalják magukba. A munka lehet klasszikus rövidítés, modern fazon kialakítása vagy egy meglévő stílus frissítése. A pontos eredmény nagyban függ a hajtípustól, a hosszúságtól és attól, hogy milyen megjelenést szeretne az ügyfél.\n\nIdőpont egyeztetéskor érdemes tisztázni a kívánt frizurát, a haj aktuális állapotát, a szokásos formázási igényt és azt, ha szakáll is része a szolgáltatásnak. Hasznos előre megbeszélni, mennyi változtatást szeretne az ügyfél az eredeti hosszhoz képest, illetve van-e különleges hajápolási igény. Így a vágás és a kialakítás pontosabban tervezhető.",
+      "metaTitle": "Fodrász és borbély hajvágáshoz, formázáshoz",
+      "metaDescription": "Fodrász és borbély hajvágáshoz, friss fazonhoz és szakálligazításhoz. Egyeztesse a stílust, a hosszt és az elvárt kialakítást.",
+      "keywords": "fodrász borbély, hajvágás férfiaknak, frizurakialakítás, szakálligazítás, hajformázás",
+      "slug": "fodrasz-borbely"
+    },
+    "category:manikur-mukorom": {
+      "name": "Manikűr/műköröm",
+      "shortDescription": "Manikűr és műköröm építés ápolt körmökért, tartós megjelenésért és egyéni formák kialakításáért.",
+      "description": "A manikűr és műköröm szolgáltatás a kéz és a körmök esztétikus ápolását, formázását és díszítését szolgálja. Ide tartozhat a természetes köröm rendbetétele, a bőr körüli ápolás, a körömformák kialakítása, valamint a műköröm építés, töltés vagy javítás. A választott technika a körmök állapotától és a kívánt tartósságtól függ.\n\nIdőpont előtt érdemes egyeztetni a kívánt hosszúságot, formát, színt és azt, hogy természetes hatást vagy látványosabb megoldást szeretne az ügyfél. Fontos megbeszélni a körmök aktuális állapotát, az esetleges sérüléseket és az eltávolítás vagy töltés szükségességét. Így a szolgáltatás jobban igazítható az elvárt megjelenéshez.",
+      "metaTitle": "Manikűr és műköröm építés igényes körmökhöz",
+      "metaDescription": "Manikűr és műköröm építés formázáshoz, töltéshez és díszítéshez. Egyeztesse a hosszt, a formát, a színt és a kívánt stílust.",
+      "keywords": "manikűr, műköröm építés, körömtöltés, körömformázás, gél lakk és műköröm",
+      "slug": "manikur-mukorom"
+    },
+    "category:muszempilla": {
+      "name": "Műszempilla",
+      "shortDescription": "Műszempilla-szolgáltatás természetes vagy hangsúlyos pillahatás kialakításához, személyre szabott hosszúsággal és sűrűséggel.",
+      "description": "A műszempilla szolgáltatás célja a pillasor kiemelése, sűrítésre vagy hosszabbításra alkalmas megoldásokkal. A kiválasztott technika lehet visszafogott, természetes hatású vagy hangsúlyosabb megjelenésű, az alkalomhoz és az arcvonásokhoz igazítva. A végeredményt befolyásolja a saját szempillák állapota, sűrűsége és az alkalmazott pilla típusa.\n\nMegrendelés előtt érdemes egyeztetni a kívánt hatást, a hosszúságot, a dúságot és azt, hogy mennyire legyen feltűnő a végeredmény. Fontos előre megbeszélni, ha az ügyfél érzékeny szemkörnyékkel rendelkezik, illetve ha korábban már volt ilyen szolgáltatása. Így pontosabban meghatározható a megfelelő stílus és technika.",
+      "metaTitle": "Műszempilla természetes és hangsúlyos pillahatáshoz",
+      "metaDescription": "Műszempilla szolgáltatás dúsabb vagy természetesebb pillahatásért. Egyeztesse a hosszúságot, a sűrűséget és a kívánt stílust.",
+      "keywords": "műszempilla, szempillaépítés, pillahosszabbítás, dúsított műszempilla, természetes műszempilla",
+      "slug": "muszempilla"
+    },
+    "category:sminktetovalas": {
+      "name": "Sminktetoválás",
+      "shortDescription": "Sminktetoválás tartós szemöldök-, szemhéj- vagy ajakkontúr-kiemeléshez, természetes vagy hangsúlyos eredménnyel.",
+      "description": "A sminktetoválás olyan tartós kozmetikai megoldás, amely a szemöldök, a szemhéj vagy az ajkak formájának és hangsúlyának kiemelésére szolgál. A technika segíthet a mindennapi sminkelés egyszerűsítésében, miközben az eredmény a kívánt stílushoz igazítható. A végső hatást befolyásolja a forma, a színválasztás és az, hogy mennyire legyen visszafogott vagy markáns az összhatás.\n\nMielőtt elkészül, érdemes pontosan egyeztetni a kívánt formát, színt, intenzitást és azt is, hogy melyik területre készül a tetoválás. Hasznos előre megbeszélni a meglévő sminkelési szokásokat és a természetes arányokat, hogy az eredmény illeszkedjen az archoz. Így a tervezés és a kivitelezés is pontosabban alakítható.",
+      "metaTitle": "Sminktetoválás szemöldök, szemhéj és ajak formához",
+      "metaDescription": "Sminktetoválás szemöldök, szemhéj és ajak kiemeléséhez. Egyeztesse a formát, a színt, az intenzitást és a kívánt hatást.",
+      "keywords": "sminktetoválás, szemöldöktetoválás, szemhéjtetoválás, ajaktetoválás, tartós smink",
+      "slug": "sminktetovalas"
+    },
+    "category:tetovalo-muvesz": {
+      "name": "Tetováló művész",
+      "shortDescription": "Tetováló művész egyedi minták, feliratok és fedések elkészítéséhez, a választott stílushoz és testfelülethez igazítva.",
+      "description": "A tetováló művész szolgáltatása egyedi testmódosító minták tervezését és elkészítését jelenti, a választott stílus, motívum és testfelület szerint. A munka lehet finom vonalas minta, részletes ábrázolás, felirat vagy nagyobb kompozíció is. Az eredmény szempontjából fontos a minta mérete, elhelyezése és az, hogy illeszkedjen a test formájához.\n\nMegrendelés előtt célszerű egyeztetni a mintát, a méretet, a pontos helyet és azt is, ha fedésre vagy korábbi tetoválás módosítására van szükség. Érdemes megbeszélni a stílust, a részletességet és az elképzelt látványt, hogy a tervezés ehhez igazodjon. Így a végső minta és a kivitelezés is pontosabban előkészíthető.",
+      "metaTitle": "Tetováló művész egyedi mintákhoz és feliratokhoz",
+      "metaDescription": "Tetováló művész egyedi mintákhoz, feliratokhoz és fedésekhez. Egyeztesse a stílust, a méretet, az elhelyezést és a részletességet.",
+      "keywords": "tetováló művész, egyedi tetoválás, felirat tetoválás, fedőtetoválás, testtetoválás",
+      "slug": "tetovalo-muvesz"
+    },
+    "category:cukraszat-torta": {
+      "name": "Cukrászat/torta",
+      "shortDescription": "Cukrászat és tortakészítés ünnepi, családi vagy alkalmi édességekhez, személyre szabott íz- és díszítési igényekkel.",
+      "description": "A cukrászat és tortakészítés alkalmi desszertek, ünnepi torták, sütemények és egyedi édességek elkészítését foglalja magában. A szolgáltatás lehet klasszikus krémes torta, gyümölcsös változat, tematikus díszítésű édesség vagy különleges forma szerint készített torta. A végeredményt meghatározza az ízvilág, a méret, a dekoráció és az esemény jellege.\n\nMegrendelés előtt érdemes egyeztetni az alkalmat, a kívánt ízeket, a torta méretét, a díszítést és azt is, ha valamilyen egyedi elképzelés vagy ételérzékenység szempont lehet. Hasznos előre tisztázni a formai igényeket és a kívánt látványt, hogy a készítés ehhez igazodjon. Így az elkészült torta jobban illeszkedik az eseményhez.",
+      "metaTitle": "Cukrászat és tortaalkotás ünnepekre és alkalmakra",
+      "metaDescription": "Cukrászat és tortakészítés alkalmi desszertekhez és ünnepi tortákhoz. Egyeztesse az ízeket, a méretet, a díszítést és a formát.",
+      "keywords": "cukrászat, tortakészítés, alkalmi torta, egyedi sütemény, ünnepi torta",
+      "slug": "cukraszat-torta"
+    },
+    "category:vallalkozasi-grafika-logo": {
+      "name": "Grafica aziendale e logo",
+      "shortDescription": "Progettazione di logo e immagine coordinata per comunicare in modo chiaro, coerente e riconoscibile su materiali digitali e stampati.",
+      "description": "La grafica aziendale e il logo servono a dare un volto professionale a un’attività, dai primi contatti online ai materiali commerciali. Il lavoro può includere studio del marchio, palette colori, font, linee guida d’uso e adattamenti per sito, social, biglietti da visita e presentazioni.\n\nPrima di avviare il progetto conviene concordare obiettivi, stile desiderato, utilizzi previsti e numero di proposte o revisioni. È utile definire anche i formati finali richiesti, così da ricevere file adatti sia alla stampa sia al digitale.",
+      "metaTitle": "Grafica aziendale e logo | Identità visiva professionale",
+      "metaDescription": "Grafica aziendale e logo per un’identità visiva coerente su web e stampa. Definisci obiettivi, stile e file finali prima di iniziare.",
+      "keywords": "creazione logo aziendale, grafica coordinata per impresa, immagine coordinata brand, progettazione logo professionale, design materiali aziendali",
+      "slug": "grafica-aziendale-logo"
+    },
+    "category:eskuvoszervezo": {
+      "name": "Organizzatore di matrimoni",
+      "shortDescription": "Supporto nella pianificazione del matrimonio, dal coordinamento dei fornitori alla gestione della giornata, per un evento ordinato e personalizzato.",
+      "description": "L’organizzatore di matrimoni aiuta a trasformare le idee degli sposi in un progetto concreto, coordinando tempi, fornitori e dettagli dell’evento. Può occuparsi di location, cerimonia, ricevimento, allestimenti, scaletta della giornata e comunicazione con i professionisti coinvolti.\n\nPrima di iniziare è importante concordare budget, stile dell’evento, numero di invitati, servizi inclusi e livello di presenza sul posto. Conviene chiarire anche quali compiti restano agli sposi e come vengono gestiti eventuali imprevisti o variazioni di programma.",
+      "metaTitle": "Organizzatore di matrimoni | Pianificazione evento",
+      "metaDescription": "Organizzatore di matrimoni per coordinare fornitori, tempi e dettagli della giornata. Concorda budget, stile ed effettivi servizi inclusi.",
+      "keywords": "organizzazione matrimonio, wedding planner italiano, coordinamento nozze, pianificazione ricevimento, gestione fornitori matrimonio",
+      "slug": "organizzatore-di-matrimoni"
+    },
+    "category:vofely-ceremoniamester": {
+      "name": "Brindatore e maestro di cerimonia",
+      "shortDescription": "Conduzione dell’evento, gestione dei tempi e animazione sobria per mantenere il programma fluido e coinvolgente durante la festa.",
+      "description": "Il brindatore e maestro di cerimonia segue il ritmo dell’evento, presenta i momenti principali e aiuta a tenere insieme ospiti, interventi e programma. È una figura utile soprattutto quando si desidera una conduzione ordinata, con tono adatto al contesto e attenzione ai tempi.\n\nPrima dell’evento è bene concordare stile della conduzione, livello di animazione, scaletta, richieste speciali e rapporto con altri fornitori come DJ o fotografo. Va chiarito anche come gestire discorsi, giochi, brindisi e possibili cambiamenti dell’ultimo minuto.",
+      "metaTitle": "Brindatore e maestro di cerimonia per eventi e matrimoni",
+      "metaDescription": "Brindatore e maestro di cerimonia per matrimoni ed eventi: scaletta, tempi e animazione. Concorda stile, interventi e gestione ospiti.",
+      "keywords": "maestro di cerimonia matrimonio, conduzione eventi privati, brindatore per feste, presentatore per ricevimento, animazione cerimoniale",
+      "slug": "brindatore-maestro-di-cerimonia"
+    },
+    "category:dj-hangtechnika": {
+      "name": "DJ e impianto audio",
+      "shortDescription": "Musica e supporto tecnico audio per feste, eventi e cerimonie, con attenzione alla selezione musicale e alla qualità del suono.",
+      "description": "Il servizio DJ e impianto audio copre la parte musicale e tecnica di un evento, dal sottofondo durante l’aperitivo fino ai momenti di festa. Può includere console, casse, microfoni, gestione dei volumi e preparazione di playlist coerenti con il tipo di occasione.\n\nPrima di confermare il servizio è utile definire spazio disponibile, orari, genere musicale, esigenze di microfonia e eventuali collegamenti con altri momenti dell’evento. È bene concordare anche il tipo di attrezzatura fornita e chi si occupa di montaggio, presenza sul posto e smontaggio.",
+      "metaTitle": "DJ e impianto audio per eventi, feste e cerimonie",
+      "metaDescription": "DJ e impianto audio per eventi, feste e cerimonie. Concorda generi musicali, microfoni, orari e attrezzatura necessaria.",
+      "keywords": "DJ per eventi privati, impianto audio per feste, musica matrimonio, service audio per cerimonie, DJ con microfono",
+      "slug": "dj-impianto-audio"
+    },
+    "category:fotos-videos": {
+      "name": "Fotografo e videomaker",
+      "shortDescription": "Riprese fotografiche e video per eventi, racconti personali e contenuti promozionali, con taglio naturale, curato e coerente.",
+      "description": "Il fotografo e videomaker documenta momenti importanti o realizza contenuti visivi per attività e privati, con servizi che possono andare dalla semplice copertura dell’evento a un racconto più strutturato. Il lavoro può includere riprese, selezione scatti, montaggio video e consegna dei file finali.\n\nPrima di incaricare il professionista conviene concordare durata del servizio, stile delle immagini, momenti da seguire, numero indicativo di foto o clip e modalità di consegna. È utile chiarire anche se sono previste riprese indoor o outdoor e quali riferimenti visivi devono essere rispettati.",
+      "metaTitle": "Fotografo e videomaker per eventi e contenuti visivi",
+      "metaDescription": "Fotografo e videomaker per eventi, attività e ricordi personali. Definisci stile, durata, momenti da riprendere e consegna dei file.",
+      "keywords": "fotografo per eventi privati, videomaker per cerimonie, riprese foto e video, servizio fotografico evento, produzione contenuti visivi",
+      "slug": "fotografo-videomaker"
+    },
+    "category:koltoztetes-tehertaxi": {
+      "name": "Traslochi e noleggio furgone con conducente",
+      "shortDescription": "Trasporto di mobili, scatoloni e arredi con supporto operativo per piccoli e grandi spostamenti, domestici o aziendali.",
+      "description": "Il servizio di traslochi e noleggio furgone con conducente aiuta a spostare beni, mobili e materiali in modo organizzato, sia per abitazioni sia per uffici o magazzini. Può comprendere carico, trasporto, scarico e, se richiesto, supporto nella gestione di oggetti ingombranti o delicati.\n\nPrima di fissare l’intervento è importante concordare volume da trasportare, piano di partenza e arrivo, presenza di ascensore, orari e necessità di imballaggio. Va chiarito anche cosa è incluso nel servizio e come vengono gestite eventuali soste, accessi difficili o modifiche al percorso.",
+      "metaTitle": "Traslochi e furgone con conducente per trasporti",
+      "metaDescription": "Traslochi e noleggio furgone con conducente per mobili e scatoloni. Concorda volume, accessi, orari e servizi inclusi nel trasporto.",
+      "keywords": "trasloco con furgone, trasporto mobili e scatoloni, autista per traslochi, servizio di facchinaggio e trasporto, piccolo trasloco locale",
+      "slug": "traslochi-furgone-conducente"
+    },
+    "category:futarszolgalat": {
+      "name": "Servizio corrieri",
+      "shortDescription": "Consegne rapide o programmate per documenti, pacchi e piccoli colli, con soluzione pratica per spedizioni locali e dedicate.",
+      "description": "Il servizio corrieri è adatto quando serve una consegna puntuale, diretta o su misura per documenti, pacchi o materiali di lavoro. Può essere usato per ritiri e consegne tra privati, aziende, negozi o uffici, con attenzione ai tempi e al percorso richiesto.\n\nPrima di affidare la spedizione è bene concordare peso e dimensioni del collo, indirizzi esatti, fascia oraria, eventuali istruzioni di accesso e tipo di prova di consegna richiesta. Conviene chiarire anche se il trasporto richiede gestione urgente, fragile o multipunto.",
+      "metaTitle": "Servizio corrieri per consegne rapide e dedicate",
+      "metaDescription": "Servizio corrieri per documenti, pacchi e colli dedicati. Definisci peso, indirizzi, orari e modalità di consegna prima del ritiro.",
+      "keywords": "corriere espresso locale, consegna pacchi dedicata, ritiro e consegna documenti, servizio corrieri per aziende, trasporto piccoli colli",
+      "slug": "servizio-corrieri"
+    },
+    "category:nyelvtanar": {
+      "name": "Insegnante di lingue",
+      "shortDescription": "Lezioni per migliorare grammatica, conversazione e comprensione, con percorso adatto a studio, lavoro o uso quotidiano.",
+      "description": "L’insegnante di lingue propone lezioni orientate a obiettivi concreti, come migliorare la conversazione, preparare esami, sostenere colloqui o recuperare basi grammaticali. Il percorso può essere individuale o di gruppo e adattarsi al livello dello studente.\n\nPrima di iniziare conviene concordare lingua, livello di partenza, obiettivi, frequenza delle lezioni e formato, in presenza o online. È utile definire anche se il lavoro sarà più comunicativo, grammaticale o mirato a un contesto specifico come viaggio, scuola o attività professionale.",
+      "metaTitle": "Insegnante di lingue per lezioni private e online",
+      "metaDescription": "Insegnante di lingue per conversazione, grammatica ed esami. Concorda livello, obiettivi, frequenza e formato delle lezioni.",
+      "keywords": "lezioni private di lingua, insegnante di inglese, ripetizioni di lingue, corso di conversazione, lezioni online di lingua",
+      "slug": "insegnante-di-lingue"
+    },
+    "category:konyvelo": {
+      "name": "Commercialista e contabile",
+      "shortDescription": "Supporto per contabilità, adempimenti periodici e gestione documentale, con attenzione a scadenze e ordine amministrativo.",
+      "description": "Il commercialista e contabile segue la parte amministrativa e contabile di privati, professionisti o imprese, occupandosi di registrazioni, documenti, controlli e preparazione dei dati utili alla gestione fiscale. Il servizio può variare in base alla struttura dell’attività e al volume di pratiche da gestire.\n\nPrima di affidare l’incarico è importante concordare quale documentazione viene fornita, con quale frequenza, quali attività sono incluse e come avviene la comunicazione sulle scadenze. Va chiarito anche se servono solo elaborazioni periodiche o una gestione più ampia della contabilità.",
+      "metaTitle": "Commercialista e contabile per gestione amministrativa",
+      "metaDescription": "Commercialista e contabile per contabilità, documenti e scadenze. Concorda attività incluse, frequenza di invio e modalità di gestione.",
+      "keywords": "commercialista per aziende, servizio contabile professionale, gestione contabilità, consulenza amministrativa, tenuta documenti fiscali",
+      "slug": "commercialista-contabile"
+    },
+    "category:ugyved": {
+      "name": "Avvocato",
+      "shortDescription": "Consulenza legale e assistenza nella gestione di pratiche, controversie e documenti, con supporto chiaro e orientato al caso.",
+      "description": "L’avvocato offre consulenza e assistenza su questioni legali che possono riguardare persone, famiglie, imprese o rapporti contrattuali. Il supporto può includere analisi documentale, orientamento sulle opzioni disponibili, redazione di atti e gestione di trattative o controversie.\n\nPrima di iniziare è utile concordare l’argomento da affrontare, i documenti da esaminare, l’obiettivo da perseguire e il livello di intervento richiesto. Conviene chiarire anche tempi di risposta, modalità di contatto e quali attività rientrano nell’incarico.",
+      "metaTitle": "Avvocato per consulenza legale e assistenza",
+      "metaDescription": "Avvocato per consulenza legale, documenti e controversie. Definisci caso, obiettivo, documenti disponibili e modalità dell’incarico.",
+      "keywords": "consulenza legale avvocato, assistenza per pratiche legali, revisione documenti legali, avvocato per controversie, supporto giuridico",
+      "slug": "avvocato"
+    },
+    "category:ingatlankozvetito": {
+      "name": "Intermediazione immobiliare",
+      "shortDescription": "Supporto nella compravendita e locazione di immobili, dalla promozione all’organizzazione delle visite e alla raccolta delle richieste.",
+      "description": "Il servizio di intermediazione immobiliare aiuta a gestire la vendita, l’acquisto o l’affitto di case, appartamenti e altri immobili. Può includere la presentazione dell’immobile, il contatto con gli interessati, l’organizzazione delle visite e il coordinamento delle comunicazioni tra le parti.\n\nPrima di iniziare è utile concordare obiettivi, zona di intervento, canali di promozione, modalità delle visite e gestione dei documenti informativi. È consigliabile definire anche tempi attesi, frequenza degli aggiornamenti e cosa è compreso nel servizio richiesto.",
+      "metaTitle": "Intermediazione immobiliare per vendita e affitto",
+      "metaDescription": "Servizio di intermediazione immobiliare per vendita, acquisto e affitto: promozione, visite e gestione dei contatti tra le parti.",
+      "keywords": "intermediazione immobiliare, agenzia immobiliare, vendita casa, affitto appartamento, gestione visite immobili",
+      "slug": "intermediazione-immobiliare"
+    },
+    "category:social-media-kezeles": {
+      "name": "Gestione social media",
+      "shortDescription": "Gestione dei profili social con pianificazione contenuti, pubblicazione post e monitoraggio delle interazioni del pubblico.",
+      "description": "La gestione social media comprende la cura dei profili aziendali o personali sui principali canali social, con attività come pianificazione editoriale, pubblicazione dei contenuti e risposta ai messaggi o commenti. Può includere anche l’analisi delle prestazioni delle pubblicazioni e l’aggiornamento della comunicazione in base agli obiettivi.\n\nPrima di avviare il lavoro è importante concordare tono di voce, frequenza dei post, piattaforme da usare, materiali disponibili e obiettivi da raggiungere. È utile definire anche chi approva i contenuti, quali attività sono incluse e come verranno condivisi i risultati.",
+      "metaTitle": "Gestione social media per aziende e professionisti",
+      "metaDescription": "Gestione social media con pianificazione contenuti, pubblicazione post e monitoraggio delle interazioni su profili aziendali e personali.",
+      "keywords": "gestione social media, pubblicazione contenuti social, gestione profili social, strategia social, contenuti per social network",
+      "slug": "gestione-social-media"
+    },
+    "category:kisallat-hotel": {
+      "name": "Hotel per animali domestici",
+      "shortDescription": "Accoglienza temporanea per animali domestici con cura quotidiana, alimentazione e gestione delle esigenze durante l’assenza del proprietario.",
+      "description": "L’hotel per animali domestici offre ospitalità temporanea per cani, gatti o altri piccoli animali, con attenzione alla routine quotidiana, ai pasti e al benessere generale. Il servizio può essere utile in caso di viaggi, impegni di lavoro o necessità improvvise, sempre nel rispetto delle abitudini dell’animale.\n\nPrima della prenotazione è bene concordare durata del soggiorno, alimentazione, eventuali farmaci, necessità particolari e abitudini comportamentali. È consigliabile chiarire anche cosa portare, come avverranno gli aggiornamenti durante la permanenza e quali spazi o servizi sono inclusi.",
+      "metaTitle": "Hotel per animali domestici e soggiorni temporanei",
+      "metaDescription": "Hotel per animali domestici con cura quotidiana, alimentazione e ospitalità temporanea durante assenze brevi o più lunghe.",
+      "keywords": "hotel per animali domestici, pensione per cani e gatti, soggiorno animali, assistenza temporanea animali, accoglienza cani e gatti",
+      "slug": "hotel-per-animali-domestici"
+    },
+    "category:kutyasetaltatas": {
+      "name": "Porta cani a spasso",
+      "shortDescription": "Passeggiate per cani con gestione dell’uscita, attenzione ai ritmi dell’animale e rispetto delle istruzioni del proprietario.",
+      "description": "Il servizio di porta cani a spasso è pensato per chi ha bisogno di supporto nelle uscite quotidiane del proprio cane. Comprende la passeggiata, la gestione al guinzaglio e l’attenzione alle abitudini dell’animale, con percorsi e tempi adattati alle esigenze concordate.\n\nPrima di iniziare è utile definire durata della passeggiata, frequenza, zona, comportamento dell’animale e indicazioni da seguire in caso di necessità. È importante concordare anche cosa portare, come gestire eventuali accessori e quali contatti usare per aggiornamenti o emergenze.",
+      "metaTitle": "Porta cani a spasso con uscite programmate",
+      "metaDescription": "Servizio porta cani a spasso per passeggiate sicure e regolari, con attenzione alle abitudini del cane e alle istruzioni del proprietario.",
+      "keywords": "porta cani a spasso, passeggiata cani, uscita cani quotidiana, dog walking, servizio passeggiate per cani",
+      "slug": "porta-cani-a-spasso"
+    },
+    "category:allatorvos": {
+      "name": "Veterinario",
+      "shortDescription": "Assistenza per la salute degli animali con visite, controlli e indicazioni pratiche per la gestione quotidiana.",
+      "description": "Il servizio veterinario riguarda la valutazione dello stato di salute degli animali, con visite, controlli e indicazioni utili per il benessere generale. Può includere la gestione di sintomi, controlli periodici e suggerimenti su alimentazione, comportamento e prevenzione, in base alle necessità del singolo animale.\n\nPrima dell’intervento è importante concordare il motivo della visita, eventuali segnali osservati, la storia clinica disponibile e i documenti utili. È consigliabile chiarire anche come preparare l’animale, quali esami o controlli sono richiesti e come ricevere le indicazioni successive.",
+      "metaTitle": "Veterinario per visite e controlli degli animali",
+      "metaDescription": "Veterinario per visite, controlli e consigli pratici sulla salute degli animali domestici, con attenzione alle necessità specifiche.",
+      "keywords": "veterinario animali domestici, visita veterinaria, controllo salute animale, assistenza veterinaria, consulenza per animali",
+      "slug": "veterinario"
+    },
+    "category:kutyakozmetika": {
+      "name": "Toelettatura cani",
+      "shortDescription": "Cura estetica e igienica del cane con lavaggio, asciugatura, spazzolatura e rifinitura del mantello.",
+      "description": "La toelettatura cani comprende trattamenti utili per mantenere pulizia, ordine e comfort del mantello e della pelle dell’animale. Il servizio può includere bagno, asciugatura, spazzolatura, taglio del pelo e cura generale, sempre in base alle caratteristiche del cane.\n\nPrima di prenotare è bene concordare tipo di trattamento, stato del mantello, sensibilità dell’animale e risultati desiderati. È utile definire anche durata prevista, prodotti utilizzati e eventuali indicazioni particolari da seguire durante la prestazione.",
+      "metaTitle": "Toelettatura cani per cura e igiene del mantello",
+      "metaDescription": "Toelettatura cani con lavaggio, asciugatura, spazzolatura e rifinitura del mantello, in base alle esigenze dell’animale.",
+      "keywords": "toelettatura cani, lavaggio cane, spazzolatura cane, cura del mantello, grooming per cani",
+      "slug": "toelettatura-cani"
+    },
+    "category:kutyatrening": {
+      "name": "Addestramento cani",
+      "shortDescription": "Percorsi di addestramento per migliorare comportamento, obbedienza di base e gestione quotidiana del cane.",
+      "description": "L’addestramento cani aiuta a lavorare su comportamento, comandi di base e gestione delle abitudini quotidiane dell’animale. Il servizio può essere orientato alla socializzazione, alla conduzione al guinzaglio, alla risposta ai comandi e ad altre esigenze pratiche segnalate dal proprietario.\n\nPrima di iniziare è utile concordare obiettivi, età del cane, eventuali difficoltà comportamentali e frequenza delle sessioni. È importante definire anche il metodo di lavoro, il coinvolgimento del proprietario e i risultati attesi nel tempo.",
+      "metaTitle": "Addestramento cani per obbedienza e comportamento",
+      "metaDescription": "Addestramento cani con percorsi su obbedienza, comportamento e gestione quotidiana, adattati alle esigenze del cane e del proprietario.",
+      "keywords": "addestramento cani, educazione cane, obbedienza di base cane, comportamento canino, percorso addestramento cani",
+      "slug": "addestramento-cani"
+    },
+    "category:pralnia": {
+      "name": "Lavanderia",
+      "shortDescription": "Servizi di lavaggio, asciugatura e cura dei capi e della biancheria per uso domestico o professionale.",
+      "description": "La lavanderia comprende il trattamento di capi e tessuti tramite lavaggio, asciugatura e, quando previsto, piegatura o gestione della biancheria. È un servizio utile per indumenti quotidiani, biancheria per la casa e tessuti che richiedono una cura organizzata.\n\nPrima di affidare i capi è opportuno concordare tipo di tessuto, livello di sporco, modalità di lavaggio, tempi di consegna e eventuali richieste particolari. È consigliabile chiarire anche come vengono trattati i capi delicati e cosa è incluso nel servizio.",
+      "metaTitle": "Lavanderia per capi e biancheria",
+      "metaDescription": "Servizi di lavanderia per lavaggio, asciugatura e cura di capi e biancheria, con gestione pratica dei tessuti.",
+      "keywords": "servizio lavanderia, lavaggio capi, biancheria casa, pulizia tessuti, lavanderia professionale",
+      "slug": "lavanderia"
+    },
+    "category:sirgondozas": {
+      "name": "Cura delle tombe",
+      "shortDescription": "Manutenzione e pulizia delle tombe con interventi periodici per mantenere ordine, decoro e presentazione del sepolcro.",
+      "description": "La cura delle tombe comprende attività di pulizia, riordino e manutenzione visiva del sepolcro, utili per preservarne il decoro nel tempo. Il servizio può includere rimozione di sporco e foglie, sistemazione dell’area e controllo generale dello stato esterno, in base alle esigenze concordate.\n\nPrima di richiedere l’intervento è bene definire frequenza, tipo di manutenzione, elementi da pulire e eventuali decorazioni da sistemare. È utile chiarire anche come ricevere aggiornamenti e quali aree o accessori sono inclusi nel lavoro.",
+      "metaTitle": "Cura delle tombe e manutenzione del sepolcro",
+      "metaDescription": "Servizio di cura delle tombe con pulizia, riordino e manutenzione periodica per mantenere ordine e decoro del sepolcro.",
+      "keywords": "cura delle tombe, pulizia tombe, manutenzione sepolcro, riordino area tomba, servizio cura cimiteriale",
+      "slug": "cura-delle-tombe"
+    },
+    "category:bebiszitter": {
+      "name": "Baby sitter",
+      "shortDescription": "Assistenza temporanea ai bambini con sorveglianza, supporto nelle attività quotidiane e attenzione alle indicazioni della famiglia.",
+      "description": "Il servizio di baby sitter offre supporto nella cura temporanea dei bambini, con sorveglianza, gestione della routine e aiuto nelle attività quotidiane. Può includere momenti di gioco, accompagnamento e presenza in casa, secondo le necessità concordate con la famiglia.\n\nPrima di affidare l’incarico è importante definire orari, numero di bambini, abitudini, eventuali necessità specifiche e regole da seguire. È utile chiarire anche compiti inclusi, modalità di contatto e indicazioni pratiche per la sicurezza e la gestione della giornata.",
+      "metaTitle": "Baby sitter per assistenza temporanea ai bambini",
+      "metaDescription": "Baby sitter per sorveglianza e supporto ai bambini, con gestione della routine quotidiana secondo le indicazioni della famiglia.",
+      "keywords": "baby sitter, assistenza bambini, cura temporanea bambini, supporto famiglia, sorveglianza bambini",
+      "slug": "baby-sitter"
+    },
+    "child:asztalos:butorok-meretre": {
+      "name": "Mobili su misura",
+      "shortDescription": "Arredi progettati sulle misure reali del tuo spazio, per sfruttare ogni centimetro con soluzioni coerenti e pratiche.",
+      "description": "La realizzazione di mobili su misura permette di adattare armadi, librerie, madie e altri arredi a spazi standard o irregolari, ottimizzando funzionalità e continuità estetica. È una soluzione utile quando servono dimensioni precise, finiture coordinate e dettagli pensati per l’uso quotidiano.\n\nPrima di avviare il lavoro, è importante definire misure, materiali, stile, eventuali accessori interni e modalità di montaggio. Conviene chiarire anche tempi di esecuzione, numero di elementi, finiture e punti di consegna o installazione, così da evitare variazioni in corso d’opera.",
+      "metaTitle": "Mobili su misura per casa e locali | Falegnameria",
+      "metaDescription": "Mobili su misura per sfruttare spazi reali, con misure, materiali e finiture definite prima della realizzazione e del montaggio.",
+      "keywords": "mobili su misura, arredi personalizzati, falegnameria su misura, mobili artigianali, mobili per spazi irregolari",
+      "slug": "mobili-su-misura"
+    },
+    "child:asztalos:konyhabutor": {
+      "name": "Cucina su misura",
+      "shortDescription": "Cucine progettate in base allo spazio disponibile, con moduli, finiture e organizzazione interna pensati per l’uso quotidiano.",
+      "description": "La cucina su misura consente di adattare basi, pensili, colonne e piani di lavoro alle dimensioni della stanza e alle abitudini di chi la utilizza. È adatta sia a spazi compatti sia ad ambienti più ampi, quando si cerca un risultato ordinato, funzionale e coerente con l’arredo esistente.\n\nPrima di confermare il progetto, è utile concordare misure esatte, disposizione degli elementi, materiali, colori, elettrodomestici da integrare e tipo di ferramenta. È bene definire anche punti acqua, prese e tempi di posa, così la cucina risulti realmente compatibile con l’ambiente e con l’uso previsto.",
+      "metaTitle": "Cucina su misura: progettazione e realizzazione",
+      "metaDescription": "Cucine su misura con misure precise, materiali coordinati e organizzazione interna da definire prima di progettazione e posa.",
+      "keywords": "cucina su misura, mobili cucina personalizzati, falegnameria cucina, progettazione cucina, cucina artigianale",
+      "slug": "cucina-su-misura"
+    },
+    "child:asztalos:beepitett-szekrenyek": {
+      "name": "Armadi a incasso",
+      "shortDescription": "Soluzioni integrate per sfruttare nicchie, pareti e rientranze con armadi ordinati, capienti e adattati al vano disponibile.",
+      "description": "Gli armadi a incasso sono ideali per utilizzare al meglio spazi difficili, come nicchie, sottoscala o pareti con ingombri particolari. Possono essere progettati per inserirsi in modo discreto nell’ambiente, mantenendo continuità visiva e aumentando la capacità contenitiva.\n\nPrima di eseguire il lavoro, conviene definire misure al millimetro, apertura delle ante, organizzazione interna, finiture esterne e eventuali integrazioni con battiscopa o soffitto. È utile chiarire anche il tipo di fissaggio e i dettagli di accesso al locale, così il montaggio risulti preciso e pratico.",
+      "metaTitle": "Armadi a incasso su misura per ogni spazio",
+      "metaDescription": "Armadi a incasso progettati su misura per nicchie, pareti e vani irregolari, con misure e finiture definite prima del montaggio.",
+      "keywords": "armadi a incasso, armadio su misura, armadio per nicchia, falegnameria armadi, armadi personalizzati",
+      "slug": "armadi-a-incasso"
+    },
+    "child:asztalos:gardrob": {
+      "name": "Cabina armadio",
+      "shortDescription": "Spazi guardaroba organizzati su misura per vestiti, accessori e scarpe, con distribuzione interna funzionale e ordinata.",
+      "description": "La cabina armadio permette di creare un ambiente dedicato all’ordine e alla conservazione di abiti e accessori, sfruttando al meglio una stanza, una nicchia ampia o una zona di passaggio. La progettazione su misura aiuta a definire ripiani, aste, cassetti e soluzioni angolari in base alle necessità reali.\n\nPrima di procedere, è importante concordare dimensioni disponibili, accessi, profondità dei moduli, illuminazione e finiture. Conviene chiarire anche cosa deve essere contenuto, così da organizzare gli interni in modo coerente con il numero di capi e con l’uso quotidiano dello spazio.",
+      "metaTitle": "Cabina armadio su misura e ben organizzata",
+      "metaDescription": "Cabina armadio su misura per sfruttare al meglio lo spazio disponibile, con interni, finiture e accessi da definire in anticipo.",
+      "keywords": "cabina armadio su misura, guardaroba personalizzato, armadio aperto, falegnameria cabina armadio, organizzazione guardaroba",
+      "slug": "cabina-armadio"
+    },
+    "child:asztalos:irodabutor": {
+      "name": "Mobili da ufficio",
+      "shortDescription": "Arredi funzionali per postazioni di lavoro, archivi e sale riunioni, progettati per comfort, ordine e continuità estetica.",
+      "description": "I mobili da ufficio su misura aiutano a organizzare postazioni operative, archivi, tavoli riunione e soluzioni contenitive in modo coerente con l’ambiente di lavoro. Sono utili quando servono dimensioni particolari, passaggi per cavi, moduli coordinati o una disposizione più razionale degli spazi.\n\nPrima di avviare il progetto, è opportuno definire quantità di postazioni, misure, materiali, passacavi, vani tecnici e necessità di archiviazione. Conviene chiarire anche ingombri, altezze e finiture, così l’arredo risulti pratico nell’uso quotidiano e adatto al contesto professionale.",
+      "metaTitle": "Mobili da ufficio su misura e funzionali",
+      "metaDescription": "Mobili da ufficio su misura per postazioni, archivi e sale riunioni, con misure, materiali e dettagli tecnici concordati prima.",
+      "keywords": "mobili da ufficio su misura, arredi per ufficio, scrivanie personalizzate, falegnameria ufficio, arredamento ufficio",
+      "slug": "mobili-da-ufficio"
+    },
+    "child:asztalos:nappali-es-sanyaszoba": {
+      "name": "Soggiorno e soggiorno di lettura",
+      "shortDescription": "Arredi per zona living e spazi di lettura, progettati per contenere, esporre e creare un ambiente armonioso e pratico.",
+      "description": "L’arredo per soggiorno e soggiorno di lettura comprende librerie, boiserie, mobili contenitori, pareti attrezzate e soluzioni coordinate per vivere lo spazio in modo ordinato. La progettazione su misura è utile quando si vogliono integrare tv, libri, oggetti decorativi o una zona dedicata alla lettura, mantenendo equilibrio visivo.\n\nPrima di confermare il lavoro, è bene stabilire misure, funzioni richieste, tipo di finitura, disposizione degli elementi e presenza di prese o altri vincoli murari. Conviene chiarire anche se l’obiettivo è più contenitivo o più estetico, così da orientare il progetto in modo coerente con l’uso del locale.",
+      "metaTitle": "Arredi per soggiorno e soggiorno di lettura",
+      "metaDescription": "Arredi su misura per soggiorno e soggiorno di lettura, con funzioni, misure e finiture definite prima della realizzazione.",
+      "keywords": "arredi soggiorno su misura, libreria su misura, parete attrezzata, mobili per soggiorno, soggiorno di lettura",
+      "slug": "soggiorno-e-soggiorno-di-lettura"
+    },
+    "child:asztalos:furdoszobabutor": {
+      "name": "Mobili da bagno",
+      "shortDescription": "Soluzioni compatte e resistenti per il bagno, con spazi contenitivi ben organizzati e finiture adatte all’ambiente umido.",
+      "description": "I mobili da bagno su misura aiutano a sfruttare al meglio spazi spesso ridotti, integrando lavabi, cassetti, colonne e vani contenitori in modo ordinato. La scelta di materiali e finiture è importante per ottenere un arredo coerente con l’ambiente e adatto all’uso quotidiano.\n\nPrima di iniziare, è utile concordare misure precise, posizione degli attacchi, tipologia del lavabo, apertura di ante e cassetti e livello di protezione desiderato per superfici e bordi. Conviene definire anche l’ingombro reale del locale, così il mobile risulti funzionale e proporzionato.",
+      "metaTitle": "Mobili da bagno su misura e resistenti",
+      "metaDescription": "Mobili da bagno su misura con misure precise, materiali adatti all’umidità e dettagli da definire prima di produzione e posa.",
+      "keywords": "mobili da bagno su misura, arredamento bagno personalizzato, mobile lavabo su misura, falegnameria bagno, mobili bagno compatti",
+      "slug": "mobili-da-bagno"
+    },
+    "child:asztalos:egyedi-fa-ajtok-ablakok": {
+      "name": "Porte e finestre in legno su misura",
+      "shortDescription": "Elementi in legno realizzati sulle dimensioni richieste, per interni o esterni, con finiture coordinate e dettagli personalizzati.",
+      "description": "Porte e finestre in legno su misura consentono di adattare aperture, telai e ante alle misure effettive dell’edificio o del locale. Sono utili sia per sostituzioni sia per nuove realizzazioni, quando si cerca un risultato coerente con lo stile dell’immobile e con esigenze specifiche di ingombro o finitura.\n\nPrima di procedere, conviene definire misure esatte, verso di apertura, tipologia di vetro o pannello, essenza del legno e finitura superficiale. È importante chiarire anche il contesto di posa e i dettagli costruttivi, così da evitare incompatibilità tra elemento realizzato e apertura disponibile.",
+      "metaTitle": "Porte e finestre in legno su misura",
+      "metaDescription": "Porte e finestre in legno realizzate su misura, con misure, aperture e finiture definite prima della produzione e della posa.",
+      "keywords": "porte in legno su misura, finestre in legno su misura, serramenti artigianali, falegnameria infissi, porte personalizzate",
+      "slug": "porte-e-finestre-in-legno-su-misura"
+    },
+    "child:asztalos:lepcsok-es-korlatok": {
+      "name": "Scale e parapetti",
+      "shortDescription": "Scale e protezioni realizzate su misura per collegare piani diversi con soluzioni solide, coerenti e adatte allo spazio.",
+      "description": "Scale e parapetti su misura permettono di collegare ambienti diversi ottimizzando spazio, comfort e integrazione con l’architettura interna. La lavorazione in legno o combinata con altri materiali consente di ottenere soluzioni lineari, a giorno o con elementi di protezione coordinati al contesto.\n\nPrima di avviare il lavoro, è fondamentale definire altezze, sviluppo della scala, ingombri, materiali, tipo di parapetto e punti di ancoraggio. Conviene concordare anche finiture e dettagli di posa, così il risultato sia compatibile con il passaggio disponibile e con l’uso previsto.",
+      "metaTitle": "Scale e parapetti su misura per interni",
+      "metaDescription": "Scale e parapetti su misura progettati in base a misure, ingombri e materiali, con dettagli tecnici concordati prima dei lavori.",
+      "keywords": "scale su misura, parapetti in legno, corrimano su misura, falegnameria scale, scale interne personalizzate",
+      "slug": "scale-e-parapetti"
+    },
+    "child:asztalos:parketta-es-laminalt-padlo": {
+      "name": "Parquet e pavimento laminato",
+      "shortDescription": "Pavimentazioni per interni con posa precisa, scelte di finitura coordinate e attenzione alla resa finale dell’ambiente.",
+      "description": "La posa di parquet e pavimento laminato richiede una valutazione accurata del supporto, del disegno di posa e del risultato estetico desiderato. Il parquet offre una finitura in legno più naturale, mentre il laminato può essere una soluzione pratica per ambienti diversi, sempre nel rispetto delle caratteristiche tecniche del materiale scelto.\n\nPrima di iniziare, è utile definire tipo di pavimento, formato delle doghe, direzione di posa, eventuale sottopavimento e dettagli dei giunti. Conviene chiarire anche lo stato del fondo, le misure reali dei locali e i punti critici come soglie o passaggi, così da organizzare correttamente il lavoro.",
+      "metaTitle": "Parquet e pavimento laminato: posa su misura",
+      "metaDescription": "Parquet e pavimento laminato con posa precisa, formati e direzione di installazione definiti prima di avviare il lavoro.",
+      "keywords": "posa parquet, pavimento laminato, parquet su misura, posa pavimenti interni, falegnameria pavimenti",
+      "slug": "parquet-e-pavimento-laminato"
+    },
+    "child:asztalos:terasz-eloteto": {
+      "name": "terrazza / tettoia",
+      "shortDescription": "Realizzazione e montaggio di terrazze e tettoie in legno su misura, per creare uno spazio esterno protetto e coerente con l’edificio.",
+      "description": "La costruzione di terrazze e tettoie comprende strutture esterne pensate per ampliare l’uso del cortile, dell’ingresso o dell’area relax, con attenzione a stabilità, drenaggio e integrazione estetica. Il lavoro può includere misurazioni, taglio, assemblaggio e finiture protettive, in base al tipo di supporto e all’esposizione agli agenti atmosferici.\n\nPrima di iniziare è utile concordare dimensioni, materiali, tipo di copertura, modalità di fissaggio e dettagli delle finiture. È consigliabile chiarire anche accessi al cantiere, tempi di esecuzione e chi si occupa dell’eventuale smontaggio di elementi esistenti, così da evitare modifiche durante i lavori.",
+      "metaTitle": "Terrazza e tettoia in legno su misura",
+      "metaDescription": "Realizzazione e montaggio di terrazze e tettoie in legno, con soluzioni su misura per proteggere e valorizzare gli spazi esterni.",
+      "keywords": "terrazza in legno, tettoia esterna su misura, copertura per terrazzo, montaggio tettoia, carpenteria esterna",
+      "slug": "terrazza-tettoia"
+    },
+    "child:asztalos:kerti-butor": {
+      "name": "arredi da giardino",
+      "shortDescription": "Produzione e montaggio di arredi da giardino in legno, pensati per resistere all’uso esterno e valorizzare terrazze e spazi aperti.",
+      "description": "Gli arredi da giardino comprendono tavoli, sedute, panche, elementi contenitivi e soluzioni personalizzate per esterni, realizzati con materiali adatti all’umidità e al sole. Il servizio può includere progettazione, lavorazioni su misura, trattamenti protettivi e montaggio finale, in base allo stile richiesto e allo spazio disponibile.\n\nPrima di affidare il lavoro è bene definire misure, essenza del legno, tipo di finitura e livello di protezione desiderato. Conviene anche concordare l’uso previsto, la collocazione e l’eventuale necessità di pezzi smontabili o facilmente spostabili, per ottenere un risultato pratico e coerente con l’ambiente esterno.",
+      "metaTitle": "Arredi da giardino in legno su misura",
+      "metaDescription": "Arredi da giardino in legno su misura per terrazze e spazi aperti, con soluzioni pratiche, resistenti e coordinate.",
+      "keywords": "arredi da giardino in legno, mobili per esterno su misura, tavoli e panche da giardino, carpenteria per esterni, mobili terrazzo",
+      "slug": "arredi-da-giardino"
+    },
+    "child:asztalos:butorjavitas": {
+      "name": "riparazione mobili",
+      "shortDescription": "Riparazione di mobili danneggiati o usurati, con interventi mirati per ripristinare funzionalità, stabilità e aspetto.",
+      "description": "La riparazione mobili riguarda interventi su ante, cassetti, giunzioni, piani, strutture e finiture rovinate dall’uso o dal tempo. In base al danno si può intervenire con rinforzi, sostituzione di parti, registrazioni, incollaggi, stuccature e ritocchi estetici, così da prolungare la vita del mobile senza sostituirlo completamente.\n\nPrima del lavoro è utile indicare con precisione il difetto, il materiale e il risultato atteso, oltre a concordare quali parti vanno recuperate e quali eventualmente sostituite. È importante chiarire anche se si desidera una semplice funzionalità o un ripristino estetico più accurato, per impostare correttamente l’intervento.",
+      "metaTitle": "Riparazione mobili usurati e danneggiati",
+      "metaDescription": "Riparazione mobili con interventi su strutture, ante, cassetti e finiture per ripristinare funzionalità e aspetto.",
+      "keywords": "riparazione mobili in legno, ripristino cassetti e ante, sistemazione mobili danneggiati, falegname per riparazioni, restauro funzionale mobili",
+      "slug": "riparazione-mobili"
+    },
+    "child:asztalos:butorszereles": {
+      "name": "montaggio mobili",
+      "shortDescription": "Montaggio di mobili nuovi o smontati, con assemblaggio preciso, regolazioni finali e posizionamento corretto negli spazi interni.",
+      "description": "Il montaggio mobili comprende l’assemblaggio di elementi prefabbricati o smontati, con attenzione a stabilità, allineamento, apertura di ante e scorrimento di cassetti. Il servizio è utile per arredi domestici, soluzioni per ufficio, pareti attrezzate e complementi che richiedono posa accurata e regolazioni finali.\n\nPrima di iniziare è bene concordare modello, quantità di pezzi, presenza di istruzioni o accessori e punti in cui il mobile va collocato. Conviene chiarire anche eventuali fissaggi a parete, necessità di adattamenti e spazi di lavoro disponibili, così da organizzare correttamente il montaggio.",
+      "metaTitle": "Montaggio mobili preciso e su misura",
+      "metaDescription": "Montaggio mobili per interni con assemblaggio, regolazioni e posizionamento accurato di arredi nuovi o smontati.",
+      "keywords": "montaggio mobili a domicilio, assemblaggio arredi interni, montaggio armadi e cucine, installazione mobili, falegname montaggio mobili",
+      "slug": "montaggio-mobili"
+    },
+    "child:acs:uj-tetoszerkezet": {
+      "name": "nuova struttura del tetto",
+      "shortDescription": "Realizzazione di nuove strutture di copertura per edifici esistenti o nuovi, con lavorazioni portanti e preparazione alla finitura.",
+      "description": "La nuova struttura del tetto comprende la realizzazione dell’ossatura portante che sostiene manto di copertura, isolamento e strati tecnici. Il lavoro può prevedere travi, arcarecci, tavolato e predisposizioni per gli elementi successivi, con attenzione a geometrie, carichi e corretta integrazione con il fabbricato.\n\nPrima di avviare l’intervento è fondamentale definire tipo di copertura, materiali, pendenza, punti di appoggio e modalità di collegamento con le parti esistenti. È utile concordare anche accessibilità del cantiere, tempistiche e gestione dei materiali, per organizzare il lavoro in modo ordinato e coerente con il progetto.",
+      "metaTitle": "Nuova struttura del tetto in legno",
+      "metaDescription": "Realizzazione di nuova struttura del tetto con lavorazioni portanti, predisposizione per copertura e integrazione con l’edificio.",
+      "keywords": "nuova struttura tetto in legno, carpenteria per tetti, ossatura tetto su misura, costruzione copertura, struttura portante tetto",
+      "slug": "nuova-struttura-tetto"
+    },
+    "child:acs:tetofelujitas": {
+      "name": "ristrutturazione del tetto",
+      "shortDescription": "Interventi di ristrutturazione del tetto per correggere usura, infiltrazioni e parti danneggiate, migliorando funzionalità e durata.",
+      "description": "La ristrutturazione del tetto include riparazioni o rifacimenti parziali della struttura e degli strati di copertura, quando emergono segni di degrado, movimenti o problemi di tenuta. Può comprendere sostituzione di elementi ammalorati, rinforzi, revisione dei supporti e preparazione per nuove finiture o isolamento.\n\nPrima di concordare il lavoro è importante stabilire quali parti vanno mantenute, quali sostituite e quale livello di intervento serve davvero. Conviene chiarire anche accessi, tempi, sequenza delle fasi e materiali previsti, così da allineare aspettative, budget operativo e risultato finale.",
+      "metaTitle": "Ristrutturazione del tetto e ripristino",
+      "metaDescription": "Ristrutturazione del tetto con riparazioni, rinforzi e sostituzioni mirate per migliorare tenuta e durata della copertura.",
+      "keywords": "ristrutturazione tetto, ripristino copertura, rifacimento tetto parziale, riparazione struttura tetto, manutenzione tetto",
+      "slug": "ristrutturazione-tetto"
+    },
+    "child:acs:garazs-kocsibeallok": {
+      "name": "garage / posti auto",
+      "shortDescription": "Realizzazione di garage e posti auto coperti in legno o struttura mista, per proteggere i veicoli e ordinare gli spazi esterni.",
+      "description": "Garage e posti auto coperti richiedono strutture pensate per ospitare veicoli in modo pratico, con attenzione a dimensioni, accessi, ventilazione e protezione dagli agenti atmosferici. Il servizio può includere ossatura, copertura, tamponamenti e finiture esterne, in base allo spazio disponibile e al tipo di utilizzo previsto.\n\nPrima di procedere è utile concordare misure utili, numero di veicoli, ingombri di manovra, materiali e modalità di fissaggio. È consigliabile chiarire anche eventuali elementi aggiuntivi come chiusure laterali, illuminazione o area deposito, per progettare una soluzione funzionale e ben inserita nel lotto.",
+      "metaTitle": "Garage e posti auto coperti su misura",
+      "metaDescription": "Realizzazione di garage e posti auto coperti con strutture pratiche e dimensioni studiate per proteggere i veicoli.",
+      "keywords": "garage in legno su misura, posto auto coperto, carport per auto, copertura veicoli esterni, struttura per parcheggio",
+      "slug": "garage-posti-auto"
+    },
+    "child:acs:pergolak": {
+      "name": "pergole",
+      "shortDescription": "Progettazione e costruzione di pergole per giardini, terrazze e cortili, con struttura decorativa e funzione di ombreggiamento.",
+      "description": "Le pergole sono strutture esterne che creano ombra, definiscono lo spazio e valorizzano terrazze, giardini o aree relax. Il lavoro può comprendere telaio, montanti, travi e finiture protettive, con soluzioni semplici o più articolate in base allo stile della casa e alle condizioni di esposizione.\n\nPrima dell’esecuzione è bene definire misure, materiale, tipo di copertura o schermatura e modalità di ancoraggio. Conviene anche concordare se la pergola deve restare aperta, ospitare elementi mobili o integrarsi con altri arredi esterni, così da ottenere una soluzione adatta all’uso quotidiano.",
+      "metaTitle": "Pergole per giardino e terrazza su misura",
+      "metaDescription": "Pergole su misura per giardino e terrazza, con strutture in legno o miste pensate per ombreggiare e valorizzare gli esterni.",
+      "keywords": "pergole su misura, pergola in legno, pergola per terrazzo, struttura ombreggiante esterna, pergola da giardino",
+      "slug": "pergole"
+    },
+    "child:acs:tetoter-beepites-szigeteles": {
+      "name": "mansarda: ristrutturazione e isolamento",
+      "shortDescription": "Interventi di ristrutturazione e isolamento della mansarda per rendere gli ambienti più utilizzabili, protetti e confortevoli.",
+      "description": "La ristrutturazione e l’isolamento della mansarda riguardano l’adattamento degli spazi sottotetto per un uso più funzionale, con posa o rinnovo di strati isolanti, rivestimenti e finiture interne. L’intervento può comprendere anche correzioni alla struttura esistente, preparazione delle superfici e miglioramento della protezione termica.\n\nPrima di iniziare è importante definire quale parte del sottotetto va recuperata, quali materiali isolanti si vogliono usare e come saranno organizzati gli spazi. Conviene concordare anche altezza utile, accessi, punti luce e gestione delle finiture, così da impostare un lavoro coerente con l’impiego previsto della mansarda.",
+      "metaTitle": "Mansarda: ristrutturazione e isolamento",
+      "metaDescription": "Ristrutturazione e isolamento della mansarda per recuperare il sottotetto con interventi su struttura, rivestimenti e finiture.",
+      "keywords": "ristrutturazione mansarda, isolamento sottotetto, recupero sottotetto, lavori in mansarda, coibentazione tetto interno",
+      "slug": "mansarda-ristrutturazione-isolamento"
+    },
+    "child:badogos:ereszcsatorna-szereles-tisztitas": {
+      "name": "installazione e pulizia grondaie",
+      "shortDescription": "Installazione, manutenzione e pulizia delle grondaie per favorire il corretto deflusso dell’acqua e limitare gli intasamenti.",
+      "description": "L’installazione e la pulizia delle grondaie servono a mantenere efficiente il sistema di raccolta e scarico dell’acqua piovana, prevenendo ristagni, ostruzioni e tracimazioni. Il lavoro può includere fissaggio dei profili, controllo dei collegamenti, rimozione di foglie e detriti e verifica delle pendenze lungo il percorso.\n\nPrima dell’intervento è bene concordare lunghezza, materiale, punti di scarico e accessibilità del tetto o della facciata. È utile chiarire anche se si tratta di semplice pulizia, sostituzione di tratti danneggiati o nuova posa, così da pianificare correttamente tempi e lavorazioni.",
+      "metaTitle": "Installazione e pulizia grondaie",
+      "metaDescription": "Installazione e pulizia grondaie per garantire il corretto deflusso dell’acqua piovana e la manutenzione del sistema.",
+      "keywords": "installazione grondaie, pulizia grondaie, manutenzione grondaie, riparazione pluviali, grondaie per tetti",
+      "slug": "installazione-pulizia-grondaie"
+    },
+    "child:badogos:fem-tetofedes": {
+      "name": "copertura metallica del tetto",
+      "shortDescription": "Soluzione di rivestimento per tetti con elementi metallici, adatta a nuove coperture o sostituzioni parziali, con attenzione a giunzioni e finiture.",
+      "description": "La copertura metallica del tetto riguarda posa, sostituzione e raccordo di lamiere, pannelli e accessori per proteggere l’edificio dagli agenti atmosferici. È una lavorazione tipica per tetti inclinati e dettagli di finitura, dove contano tenuta, dilatazioni e corretta evacuazione dell’acqua.\n\nPrima di iniziare è utile concordare tipologia del materiale, sviluppo delle superfici, punti di fissaggio, raccordi con gronde e scossaline, oltre a eventuali lavorazioni sui bordi e sugli attraversamenti. Conviene definire anche stato del supporto esistente e modalità di smontaggio delle parti da sostituire.",
+      "metaTitle": "Copertura metallica del tetto | Lavorazioni in lattoneria",
+      "metaDescription": "Copertura metallica del tetto per nuove pose e sostituzioni. Verifica materiali, raccordi, supporto esistente e dettagli di finitura.",
+      "keywords": "copertura metallica tetto, rivestimento tetto in lamiera, posa tetto in metallo, lattoneria per coperture, finiture tetto metallico",
+      "slug": "copertura-metallica-del-tetto"
+    },
+    "child:badogos:korcolt-badogteto": {
+      "name": "tetto in lamiera aggraffata",
+      "shortDescription": "Copertura continua in lamiera con giunzioni aggraffate, indicata per tetti dove servono tenuta, precisione esecutiva e finiture curate.",
+      "description": "Il tetto in lamiera aggraffata è una soluzione di lattoneria in cui i fogli metallici vengono uniti con bordi ripiegati per creare una copertura continua. È adatta a tetti con geometrie semplici o complesse e richiede precisione nei raccordi, nelle pendenze e nei punti di scarico dell’acqua.\n\nPrima dell’esecuzione è importante concordare materiale, spessore, finitura superficiale, stratigrafia del supporto e dettagli di connessione con colmi, gronde, abbaini e canne fumarie. Va chiarito anche se sono necessari eventuali smontaggi della copertura esistente e come verranno gestiti i bordi e le dilatazioni.",
+      "metaTitle": "Tetto in lamiera aggraffata | Coperture metalliche",
+      "metaDescription": "Tetto in lamiera aggraffata per coperture continue e raccordi precisi. Definisci materiale, supporto, finitura e dettagli tecnici.",
+      "keywords": "tetto in lamiera aggraffata, copertura aggraffata, lattoneria per tetti metallici, giunzioni aggraffate tetto, posa lamiera aggraffata",
+      "slug": "tetto-in-lamiera-aggraffata"
+    },
+    "child:badogos:beazas-javitas": {
+      "name": "riparazione infiltrazioni",
+      "shortDescription": "Intervento per individuare e correggere punti di ingresso dell’acqua su tetti e raccordi, con attenzione a sigillature e scossaline.",
+      "description": "La riparazione infiltrazioni serve a localizzare e correggere i punti da cui l’acqua penetra nella copertura o nei dettagli metallici. Può riguardare giunzioni, fissaggi, scossaline, gronde, camini, lucernari e raccordi tra materiali diversi, dove spesso si concentrano le criticità.\n\nPrima di procedere è opportuno concordare l’area da controllare, la causa probabile del problema, il tipo di intervento previsto e se servono sostituzioni di elementi usurati. È utile chiarire anche l’accessibilità del tetto, l’eventuale presenza di danni secondari e il livello di finitura richiesto dopo la riparazione.",
+      "metaTitle": "Riparazione infiltrazioni tetto | Interventi di lattoneria",
+      "metaDescription": "Riparazione infiltrazioni su tetti, scossaline e raccordi metallici. Concorda diagnosi, area d’intervento e possibili sostituzioni.",
+      "keywords": "riparazione infiltrazioni tetto, eliminazione infiltrazioni acqua, riparazione scossaline, lattoneria infiltrazioni, ricerca perdite copertura",
+      "slug": "riparazione-infiltrazioni"
+    },
+    "child:badogos:kemeny-badogozas": {
+      "name": "rivestimento in lamiera del camino",
+      "shortDescription": "Lavorazione di lattoneria attorno al camino per protezione contro acqua e vento, con raccordi, scossaline e finiture perimetrali.",
+      "description": "Il rivestimento in lamiera del camino comprende la sagomatura e posa di elementi metallici per proteggere il passaggio tra camino e copertura. Serve a migliorare la tenuta agli agenti atmosferici e a gestire correttamente le zone di contatto, dove il rischio di infiltrazioni è più alto.\n\nPrima del lavoro è bene concordare dimensioni del camino, stato della muratura o del supporto, tipo di lamiera, modalità di fissaggio e raccordo con la copertura esistente. Va definito anche se sono necessari risvolti, sigillature, rifiniture superiori e l’eventuale sostituzione di elementi già deteriorati.",
+      "metaTitle": "Rivestimento in lamiera del camino | Lattoneria tetto",
+      "metaDescription": "Rivestimento in lamiera del camino con raccordi e scossaline. Concorda misure, supporto, fissaggi e finiture perimetrali.",
+      "keywords": "rivestimento camino in lamiera, lattoneria camino tetto, scossalina camino, protezione camino dalla pioggia, finiture camino metalliche",
+      "slug": "rivestimento-in-lamiera-del-camino"
+    },
+    "child:badogos:tetoablak": {
+      "name": "lucernario da tetto",
+      "shortDescription": "Installazione o sostituzione di lucernari per portare luce naturale negli ambienti sottotetto, con raccordi impermeabili e finiture curate.",
+      "description": "Il lucernario da tetto è un elemento che consente l’ingresso di luce naturale e, in alcuni casi, anche ventilazione negli spazi sottotetto. La lavorazione include posa o sostituzione del serramento, realizzazione dei raccordi con la copertura e gestione dei dettagli per limitare il rischio di infiltrazioni.\n\nPrima di avviare l’intervento è utile concordare dimensioni, posizione sul tetto, tipo di apertura, materiale del telaio e modalità di raccordo con manto e isolamento. Va chiarito anche se servono adattamenti della struttura esistente e come saranno rifinite le parti interne ed esterne attorno al lucernario.",
+      "metaTitle": "Lucernario da tetto | Posa e sostituzione",
+      "metaDescription": "Lucernario da tetto per illuminare il sottotetto. Concorda dimensioni, posizione, apertura, raccordi e finiture interne ed esterne.",
+      "keywords": "lucernario da tetto, posa lucernario tetto, sostituzione lucernario, finestre per tetto, raccordi lucernario copertura",
+      "slug": "lucernario-da-tetto"
+    },
+    "child:badogos:parkanyok": {
+      "name": "davanzali",
+      "shortDescription": "Elementi di finitura per finestre e aperture esterne, utili a proteggere la muratura e a convogliare correttamente l’acqua piovana.",
+      "description": "I davanzali esterni sono elementi di finitura che aiutano a proteggere la parte inferiore delle aperture e a guidare il deflusso dell’acqua lontano dalla muratura. Possono essere realizzati e posati in coordinamento con facciate, serramenti e finiture metalliche del fabbricato.\n\nPrima di eseguire il lavoro è importante concordare misure, materiale, sporgenza, pendenza e collegamento con il resto della facciata. Conviene definire anche il tipo di bordo, la sigillatura dei punti critici e se occorre sostituire o adattare supporti già presenti.",
+      "metaTitle": "Davanzali esterni | Finiture e protezione muratura",
+      "metaDescription": "Davanzali per finestre e aperture esterne. Concorda misure, materiale, pendenza, sigillature e raccordi con la facciata.",
+      "keywords": "davanzali esterni, posa davanzali finestre, finiture per finestre, protezione muratura piovana, elementi di lattoneria facciata",
+      "slug": "davanzali"
+    },
+    "child:komuves:falazas": {
+      "name": "muratura",
+      "shortDescription": "Realizzazione di pareti e strutture in laterizio o blocchi, per nuove costruzioni, integrazioni e piccoli rifacimenti edili.",
+      "description": "La muratura comprende la costruzione di pareti, setti e tramezzi con mattoni, blocchi o altri elementi da costruzione. È una lavorazione fondamentale per nuovi ambienti, ampliamenti, chiusure di vani e ripristini di parti danneggiate, con attenzione a geometrie e allineamenti.\n\nPrima di iniziare è bene concordare materiali, spessori, dimensioni, collegamenti con le strutture esistenti e finitura finale della parete. Va chiarito anche se sono previste aperture, rinforzi, predisposizioni per impianti e quali superfici resteranno a vista o saranno successivamente intonacate.",
+      "metaTitle": "Muratura | Costruzione pareti e strutture",
+      "metaDescription": "Muratura per nuove pareti, chiusure e ripristini edili. Definisci materiali, spessori, aperture, collegamenti e finitura finale.",
+      "keywords": "lavori di muratura, costruzione pareti in laterizio, muratura per interni, rifacimento pareti, posa blocchi da costruzione",
+      "slug": "muratura"
+    },
+    "child:komuves:valaszfalak": {
+      "name": "tramezzi divisori",
+      "shortDescription": "Pareti interne leggere o tradizionali per separare ambienti, con attenzione a layout, spessori e predisposizioni tecniche.",
+      "description": "I tramezzi divisori servono a suddividere gli spazi interni creando nuovi ambienti, corridoi o ripostigli. Possono essere realizzati in laterizio, blocchi leggeri o altri sistemi compatibili con il contesto, in base a esigenze di spazio, peso e finitura.\n\nPrima del lavoro è opportuno concordare il tracciato delle pareti, gli spessori, la presenza di porte o passaggi e le eventuali predisposizioni per impianti. È utile chiarire anche il tipo di finitura prevista, i punti di ancoraggio e se occorre rimuovere o adattare elementi esistenti.",
+      "metaTitle": "Tramezzi divisori | Pareti interne su misura",
+      "metaDescription": "Tramezzi divisori per organizzare gli ambienti interni. Concorda tracciato, spessori, aperture, impianti e finiture.",
+      "keywords": "tramezzi divisori interni, pareti divisorie in muratura, costruzione tramezzi, divisione ambienti interni, pareti leggere interne",
+      "slug": "tramezzi-divisori"
+    },
+    "child:komuves:vakolas": {
+      "name": "intonacatura",
+      "shortDescription": "Rivestimento delle superfici murarie per uniformare, proteggere e preparare pareti e soffitti alle finiture successive.",
+      "description": "L’intonacatura consiste nell’applicazione di uno strato di malta sulle superfici murarie per regolarizzarle, proteggerle e renderle pronte per tinteggiatura o rivestimenti. È adatta a pareti interne ed esterne, sia in nuove costruzioni sia in interventi di ripristino.\n\nPrima di eseguire il lavoro è importante concordare stato del supporto, tipo di intonaco, spessori richiesti, zone da trattare e finitura superficiale desiderata. Va chiarito anche se sono necessari trattamenti preliminari, rimozione di parti incoerenti e tempi di asciugatura tra le fasi.",
+      "metaTitle": "Intonacatura pareti | Finitura e protezione superfici",
+      "metaDescription": "Intonacatura di pareti interne ed esterne per regolarizzare e proteggere i supporti. Definisci supporto, spessori e finitura.",
+      "keywords": "intonacatura pareti, rifacimento intonaco, intonaco interno ed esterno, finitura superfici murarie, preparazione pareti",
+      "slug": "intonacatura"
+    },
+    "child:komuves:falak-simitasa": {
+      "name": "rasatura pareti",
+      "shortDescription": "Intervento di finitura per rendere le superfici più lisce e uniformi, pronto per pittura o rivestimenti decorativi.",
+      "description": "La rasatura pareti è una finitura sottile applicata per uniformare piccole irregolarità, chiudere porosità e preparare i muri alla tinteggiatura o ad altri rivestimenti. È indicata su intonaci esistenti, superfici riparate o pareti che richiedono una migliore regolarità estetica.\n\nPrima di procedere conviene concordare il grado di lisciatura desiderato, lo stato del fondo, il numero di mani previste e il tipo di finitura finale. È utile chiarire anche se servono riprese localizzate, primer o trattamenti specifici prima della decorazione successiva.",
+      "metaTitle": "Rasatura pareti | Finitura liscia per interni",
+      "metaDescription": "Rasatura pareti per uniformare superfici e prepararle alla pittura. Concorda livello di lisciatura, fondo, mani e finitura.",
+      "keywords": "rasatura pareti interne, lisciatura muri, finitura pareti prima pittura, rasatura intonaco, preparazione pareti lisce",
+      "slug": "rasatura-pareti"
+    },
+    "child:komuves:betonozas": {
+      "name": "betonozás",
+      "shortDescription": "Alapok, járdák, lemezek és kisebb szerkezeti elemek betonozása, a helyszín adottságaihoz és a terheléshez igazítva.",
+      "description": "A betonozás során a felület előkészítése, zsaluzás, vasalás elhelyezése, beton bedolgozása és simítása történik a tervezett felhasználás szerint. Különösen fontos a megfelelő rétegrend, a dilatációk és a kötési idő betartása, hogy a kész felület tartós legyen és a terhelést jól viselje.\n\nMegrendelés előtt érdemes egyeztetni a beépítendő rétegek vastagságát, a beton minőségét, a felület végső kialakítását és a vízelvezetést. Jó tisztázni azt is, hogy a munka része-e a zsaluzás, a szállítás, a bedolgozás és az utókezelés, valamint milyen előkészítést kell a helyszínen elvégezni.",
+      "metaTitle": "Betonozás alapokhoz, járdákhoz és lemezekhez",
+      "metaDescription": "Betonozási munkák alapokhoz, járdákhoz és kisebb szerkezetekhez. Segítjük a rétegrend, vastagság és felületkialakítás egyeztetését.",
+      "keywords": "betonozás, beton alap készítés, járda betonozás, lemez betonozás, külső betonfelület kialakítás",
+      "slug": "betonozas"
+    },
+    "child:komuves:aljzatbeton": {
+      "name": "aljzatbeton",
+      "shortDescription": "Aljzatbeton készítés új építésnél és felújításnál, stabil, egyenletes alapot adva a további rétegekhez.",
+      "description": "Az aljzatbeton feladata, hogy egyenletes, teherbíró alapot biztosítson burkolatok, szigetelések vagy egyéb padlórétegek számára. A munka során lényeges a megfelelő szintbe hozás, a rétegvastagság és a dilatációk kialakítása, mert ezek határozzák meg a későbbi padlószerkezet minőségét.\n\nMunkakezdés előtt célszerű tisztázni a kívánt vastagságot, a felület teherbírását, a nedvességkezelést és azt, hogy szükséges-e hőszigetelő vagy választóréteg. Érdemes előre egyeztetni a burkolásig eltelt várakozási időt és azt is, hogy a felületet milyen pontossággal kell kivitelezni.",
+      "metaTitle": "Aljzatbeton készítés egyenletes, teherbíró alaphoz",
+      "metaDescription": "Aljzatbeton készítés burkolatok és padlórétegek alá. Fontos a vastagság, a szintezés és a dilatációk előzetes egyeztetése.",
+      "keywords": "aljzatbeton készítés, padló aljzatbeton, beton aljzat kiegyenlítés, új építés aljzatbeton, felújítás aljzatbeton",
+      "slug": "aljzatbeton"
+    },
+    "child:komuves:jastrych-wylewka": {
+      "name": "jastrych wylewka",
+      "shortDescription": "Padlókiegyenlítő és esztrich jellegű rétegek kialakítása a burkolatok alatti pontos, sima fogadófelülethez.",
+      "description": "A jastrych wylewka célja a padlószerkezet kiegyenlítése és a burkolatok számára megfelelő, sík fogadófelület kialakítása. A kivitelezés során figyelni kell a rétegvastagságra, a szintezésre, a hézagokra és a megfelelő száradási időre, mert ezek befolyásolják a végső burkolat minőségét.\n\nMegrendelés előtt tisztázni kell, milyen burkolat kerül rá, szükséges-e hőszigetelés vagy csövezés takarása, illetve milyen pontosságú szintre van szükség. Érdemes egyeztetni a felület előkészítését, a rétegek sorrendjét és azt is, hogy a munka része-e a peremszigetelés vagy a dilatációk kialakítása.",
+      "metaTitle": "Jastrych wylewka padlókhoz és burkolatok alá",
+      "metaDescription": "Jastrych wylewka kivitelezés sík, egyenletes padlóalaphoz. Egyeztetni érdemes a rétegvastagságot, szintezést és száradást.",
+      "keywords": "jastrych wylewka készítés, padló kiegyenlítő réteg, esztrich kivitelezés, burkolat alatti aljzat, egyenletes padlóalap",
+      "slug": "jastrych-wylewka"
+    },
+    "child:komuves:keritesepites": {
+      "name": "kerítésépítés",
+      "shortDescription": "Téglás, beton vagy vegyes kerítések építése, a telekhatárhoz és a kívánt megjelenéshez igazított kivitelben.",
+      "description": "A kerítésépítés magában foglalhatja az alapozást, oszlopok kialakítását, mezők felépítését és a kapu körüli csatlakozások megoldását. A stabilitás érdekében fontos a pontos kitűzés, a megfelelő alapmélység és a tartós csatlakozások kialakítása, különösen egyenetlen terepen vagy nagyobb terhelésnél.\n\nMunka előtt célszerű tisztázni a kerítés magasságát, anyagát, mintázatát, a kapuhelyeket és a tereprendezési feladatokat. Érdemes előre egyeztetni azt is, hogy a kivitelezés része-e az alapozás, a régi kerítés bontása, a felületkezelés és az esetleges vízelvezetés rendezése.",
+      "metaTitle": "Kerítésépítés tartós és rendezett telekhatárhoz",
+      "metaDescription": "Kerítésépítés alapozással, oszlopokkal és mezőkkel. Tisztázza előre a magasságot, anyagot, kaput és a bontási feladatokat.",
+      "keywords": "kerítésépítés, téglakerítés készítés, beton kerítés építés, telekhatár kerítés, kapu körüli kerítés",
+      "slug": "keritesepites"
+    },
+    "child:komuves:labazat-javitas": {
+      "name": "lábazat javítás",
+      "shortDescription": "Épülethomlokzati lábazatok javítása, helyreállítása és megerősítése a sérülések, nedvesség és kopás kezelése érdekében.",
+      "description": "A lábazat javítás során a sérült vakolat, a laza részek és a nedvesség okozta hibák javítása történik, szükség szerint felületkészítéssel és új rétegek kialakításával. A megfelelő javítás fontos az épület alsó zónájának védelme miatt, mert itt a fröccsenő víz, fagy és mechanikai igénybevétel fokozottan jelentkezik.\n\nMegrendelés előtt érdemes egyeztetni, hogy csak felületi javításra van szükség, vagy mélyebb hibákat is kezelni kell. Fontos előre megbeszélni az anyagkialakítást, a szín- és textúraillesztést, valamint azt, hogy a munka része-e a régi rétegek eltávolítása és a száradási idők betartása.",
+      "metaTitle": "Lábazat javítás sérült homlokzati részekhez",
+      "metaDescription": "Lábazat javítás nedvesség-, fagy- és kopáskár esetén. Tisztázza a javítás mélységét, az anyagválasztást és a felületkialakítást.",
+      "keywords": "lábazat javítás, homlokzati lábazat helyreállítás, nedvességkárosodott lábazat, külső fal lábazati javítás, épületlábazat felújítás",
+      "slug": "labazat-javitas"
+    },
+    "child:komuves:bontas": {
+      "name": "bontás",
+      "shortDescription": "Falak, burkolatok, melléképületek és egyéb szerkezetek szakszerű bontása az előkészített tervek szerint.",
+      "description": "A bontás során a kijelölt szerkezetek részleges vagy teljes eltávolítása történik, a környező részek épségének megőrzésével. A feladat lehet kézi vagy gépi, a szerkezet anyagától és elhelyezkedésétől függően, és gyakran magában foglalja a törmelék összegyűjtését is.\n\nMunkakezdés előtt fontos pontosan egyeztetni, mi kerül bontásra, mi marad meg, valamint hogy szükség van-e alátámasztásra vagy porvédelemre. Célszerű előre tisztázni a törmelékkezelést, a szelektálást, a munkaterület megközelíthetőségét és a bontás ütemezését is.",
+      "metaTitle": "Bontás falakhoz, burkolatokhoz és szerkezetekhez",
+      "metaDescription": "Bontási munkák tervezett sorrendben, részleges vagy teljes eltávolítással. Egyeztessen a törmelékkezelésről, védelemről és ütemezésről.",
+      "keywords": "bontás kivitelezés, falbontás, burkolat bontás, szerkezet bontási munkák, törmelékes bontás",
+      "slug": "bontas"
+    },
+    "child:autoszerelo:idoszakos-szerviz": {
+      "name": "Időszakos szerviz",
+      "shortDescription": "Rendszeres karbantartási átvizsgálás a jármű üzembiztosságának, állapotának és alapvető szervizigényeinek ellenőrzésére.",
+      "description": "Az időszakos szerviz során az autó alapvető műszaki állapotának ellenőrzése, a gyártói előírások szerinti karbantartási tételek áttekintése és szükség szerinti cserék elvégzése történik. Ez segít időben felismerni a kopásokat, folyadékszintek eltérését vagy egyéb eltéréseket, mielőtt nagyobb hiba alakulna ki.\n\nSzerviz előtt érdemes egyeztetni, milyen ellenőrzések és cserealkatrészek tartoznak a munkába, valamint hogy mi számít külön tételnek. Jó előre tisztázni az autó futásteljesítményét, a korábbi karbantartásokat és az esetleges észlelt hibajelenségeket is.",
+      "metaTitle": "Időszakos szerviz autók rendszeres karbantartásához",
+      "metaDescription": "Időszakos szerviz az autó műszaki állapotának rendszeres ellenőrzésére. Egyeztessen a karbantartási tételekről és a cserékről.",
+      "keywords": "időszakos autószerviz, rendszeres karbantartás autó, jármű átvizsgálás, szervizellenőrzés, autó állapotfelmérés",
+      "slug": "idoszakos-szerviz"
+    },
+    "child:autoszerelo:motor-valto-javitas": {
+      "name": "motor/váltó javítás",
+      "shortDescription": "Motor- és váltóhibák feltárása, javítása és alkatrészcseréje a jármű működőképességének helyreállításához.",
+      "description": "A motor/váltó javítás összetett diagnosztikát, szétszerelést, hibakeresést és a szükséges alkatrészek cseréjét vagy felújítását foglalhatja magában. A pontos feladat mindig a hiba jellegétől függ, legyen szó zajról, erővesztésről, kapcsolási problémáról vagy szivárgásról.\n\nMunkakezdés előtt célszerű egyeztetni a hiba tüneteit, az elvégzendő vizsgálatokat, a szükséges alkatrészek körét és azt, hogy a javítás javítható egységre vagy cserére irányul. Fontos tisztázni a megbontás mértékét, a próbaüzem szükségességét és az esetleges további hibák feltárásának menetét.",
+      "metaTitle": "Motor/váltó javítás hibakereséssel és cserékkel",
+      "metaDescription": "Motor/váltó javítás hibák feltárásához és helyreállításához. Előre tisztázza a diagnosztikát, a megbontást és a szükséges alkatrészeket.",
+      "keywords": "motor javítás, váltó javítás, motorhiba feltárás, sebességváltó szerelés, hajtáslánc javítás",
+      "slug": "motor-valto-javitas"
+    },
+    "child:autoszerelo:fek-futomu-szereles": {
+      "name": "fék/futómű szerelés",
+      "shortDescription": "Fék- és futóműelemek ellenőrzése, javítása és cseréje a biztonságos, pontos közlekedés érdekében.",
+      "description": "A fék/futómű szerelés magában foglalja a fékalkatrészek, lengőelemek, csapágyak és egyéb futóműrészek ellenőrzését, javítását vagy cseréjét. A pontos beállítások és a kopott elemek időbeni kezelése kulcsfontosságú a stabil fékezéshez, a megfelelő iránytartáshoz és a komfortos haladáshoz.\n\nMunka előtt érdemes egyeztetni, mely alkatrészek kerülnek vizsgálatra, mi a javítási cél, és szükséges-e futóműbeállítás a beavatkozás után. Fontos előre tisztázni a kopás mértékét, a csereigényes elemek körét és azt is, hogy a próbakör vagy utóellenőrzés a munkafolyamat része-e.",
+      "metaTitle": "Fék/futómű szerelés biztonságos vezetéshez",
+      "metaDescription": "Fék/futómű szerelés kopott alkatrészek javítására és cseréjére. Tisztázza a vizsgált elemeket, a beállítást és az utóellenőrzést.",
+      "keywords": "fék szerelés, futómű javítás, fékalkatrész csere, futómű ellenőrzés, autó alváz és futómű",
+      "slug": "fek-futomu-szereles"
+    },
+    "child:autoszerelo:diagnosztika-hibakod-olvasas": {
+      "name": "diagnosztika hibakód olvasás",
+      "shortDescription": "Elektronikus hibakódok kiolvasása és rendszerek vizsgálata a hiba okának pontosabb beazonosításához.",
+      "description": "A diagnosztika hibakód olvasás során a jármű elektronikus rendszereiből származó hibainformációk kiolvasása és értelmezése történik. Ez segít a hibajelenség okának szűkítésében, legyen szó motorvezérlésről, érzékelőkről vagy más fedélzeti rendszerekről.\n\nSzerviz előtt érdemes egyeztetni, hogy csak hibakód-kiolvasásra van szükség, vagy további tesztekre, élőadat-elemzésre és javítási javaslatra is. Fontos előre megadni a tapasztalt tüneteket, az esetleges visszatérő jelzéseket és azt, hogy történt-e korábbi beavatkozás vagy alkatrészcsere.",
+      "metaTitle": "Diagnosztika hibakód olvasás autóelektronikához",
+      "metaDescription": "Diagnosztika hibakód olvasás a jármű elektronikus hibáinak feltárására. Egyeztessen a további tesztekről és a tapasztalt tünetekről.",
+      "keywords": "hibakód olvasás, autó diagnosztika, elektronikus hiba feltárás, fedélzeti rendszer vizsgálat, gépjármű hibakeresés",
+      "slug": "diagnosztika-hibakod-olvasas"
+    },
+    "child:autoszerelo:muszaki-vizsgara-felkeszites": {
+      "name": "preparazione per revisione auto",
+      "shortDescription": "Preparazione dell’auto per la revisione, con controlli mirati su elementi tecnici e sicurezza, così da arrivare al test con un veicolo in ordine.",
+      "description": "La preparazione per la revisione auto comprende controlli preventivi sui componenti che incidono sull’esito del test: luci, freni, pneumatici, sospensioni, livelli, visibilità e altri elementi di sicurezza e funzionamento. Serve a individuare in anticipo eventuali anomalie e a intervenire prima della visita, riducendo il rischio di rilievi o di una seconda presentazione.\n\nPrima di affidare il lavoro, conviene concordare quali controlli saranno inclusi, se verrà effettuata solo una verifica generale o anche la sostituzione di parti usurate, e come saranno gestiti eventuali interventi aggiuntivi. È utile chiarire anche tempistiche, priorità delle riparazioni e quali segnalazioni riceverai al termine della diagnosi.",
+      "metaTitle": "Preparazione per revisione auto | controlli pre-revisione",
+      "metaDescription": "Preparazione dell’auto per la revisione: controlli su freni, luci, gomme e sicurezza. Concorda in anticipo verifiche e interventi necessari.",
+      "keywords": "preparazione revisione auto, controlli pre revisione, verifica auto per collaudo, controllo freni e luci auto, assistenza pre revisione veicolo",
+      "slug": "preparazione-per-revisione-auto"
+    }
+  }
+}

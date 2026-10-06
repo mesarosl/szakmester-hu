@@ -1,0 +1,1094 @@
+{
+  "fingerprint": "83a28b05d2495bb264c2123af4f832a5a24090885c198a5c3ee72f16fd3cb26a",
+  "nodes": {
+    "category:intelligens-otthon-smart-home": {
+      "name": "Intelligens Otthon (Smart Home)",
+      "shortDescription": "Okosotthon-rendszerek tervezése és kiépítése világítás, fűtés, árnyékolás és vezérlés integrálására, kényelmesebb mindennapi használathoz.",
+      "description": "Az intelligens otthon kategória olyan megoldásokat foglal magában, amelyekkel a világítás, a fűtés, az árnyékolás, a biztonság és az egyes készülékek összehangoltan vezérelhetők. A rendszer lehet helyi vagy hálózati alapú, és alkalmazáson, kapcsolón vagy automatizmusokon keresztül is működhet.\n\nMegrendelés előtt érdemes pontosítani, mely funkciókat szeretnék összekötni, milyen eszközök maradnak meglévőn, és szükséges-e kábelezés vagy csak utólagos vezérlés. Fontos a kompatibilitás, az internetkapcsolat igénye, az áramellátás és az, hogy a kezelést mennyire szeretnék egyszerűen használni a mindennapokban.",
+      "metaTitle": "Intelligens otthon rendszerek tervezése és kiépítése",
+      "metaDescription": "Okosotthon-rendszerek tervezése, telepítése és összehangolása világítás, fűtés, árnyékolás és vezérlés feladatokra.",
+      "keywords": "okosotthon rendszer kiépítés, intelligens otthon vezérlés, smart home telepítés, világítás automatizálás, fűtésvezérlés otthon",
+      "slug": "intelligens-otthon-smart-home"
+    },
+    "category:hoszivattyu-telepites": {
+      "name": "Hőszivattyú telepítés",
+      "shortDescription": "Hőszivattyús rendszer telepítése, bekötése és összehangolása fűtésre, hűtésre vagy használati melegvíz-előkészítésre.",
+      "description": "A hőszivattyú telepítés kategória a kültéri és beltéri egységek elhelyezését, csatlakoztatását és a fűtési rendszerhez való illesztését fedi le. Ide tartozhat a hidraulikai bekötés, a vezérlés beállítása, valamint a meglévő fűtési körrel való összehangolás is.\n\nA munka előtt célszerű egyeztetni az épület hőigényét, a rendelkezésre álló helyet, a zaj- és elhelyezési szempontokat, illetve azt, hogy radiátoros vagy padlófűtéses rendszerhez kapcsolódik-e. Fontos tisztázni a szükséges kiegészítő elemeket, a vezérlés módját és azt is, milyen meglévő rendszereket kell megtartani.",
+      "metaTitle": "Hőszivattyú telepítés és rendszerbekötés",
+      "metaDescription": "Hőszivattyú telepítés fűtéshez, hűtéshez vagy melegvízhez, a rendszerhez illesztett bekötéssel és vezérléssel.",
+      "keywords": "hőszivattyú telepítés, hőszivattyú bekötés, hőszivattyús fűtés kialakítás, hűtő-fűtő rendszer telepítés, fűtési rendszer összehangolás",
+      "slug": "hoszivattyu-telepites"
+    },
+    "category:napelem-es-inverter-szerviz": {
+      "name": "Napelem és inverter szerviz",
+      "shortDescription": "Napelem-rendszerek és inverterek karbantartása, hibakeresése, ellenőrzése és a működésükhöz szükséges beállítások elvégzése.",
+      "description": "A napelem és inverter szerviz kategória a meglévő fotovoltaikus rendszer ellenőrzését, hibakeresését és karbantartását jelenti. Ide tartozhat a hozamcsökkenés vizsgálata, a csatlakozások átnézése, az inverter állapotának ellenőrzése és a rendszer működésének visszaállítása.\n\nMunkakezdés előtt érdemes egyeztetni, milyen tünet jelentkezik, mikor észlelhető a hiba, valamint melyik elem érintett: modul, inverter, kábelezés vagy monitorozás. Fontos a rendszer típusa, a hozzáférés módja és az, hogy milyen korábbi módosítások vagy bővítések történtek.",
+      "metaTitle": "Napelem és inverter szerviz, hibakeresés",
+      "metaDescription": "Napelem és inverter szerviz meglévő rendszerekhez: ellenőrzés, hibakeresés, karbantartás és működésvizsgálat.",
+      "keywords": "napelem szerviz, inverter hibakeresés, napelemes rendszer karbantartás, fotovoltaikus rendszer ellenőrzés, inverter beállítás",
+      "slug": "napelem-es-inverter-szerviz"
+    },
+    "category:elektromos-auto-tolto-wallbox-kiepites": {
+      "name": "Elektromos autó töltő (Wallbox) kiépítés",
+      "shortDescription": "Otthoni vagy üzemi wallbox kiépítése, villamos csatlakoztatása és a töltés használatához szükséges előkészítés elvégzése.",
+      "description": "Az elektromos autó töltő, azaz wallbox kiépítés kategória a töltőpont helyének kialakítását, a megfelelő betáplálást és a vezérléshez szükséges csatlakozásokat foglalja magában. A feladat része lehet a kábelezés, a védelmi eszközök illesztése és a töltő üzembe helyezéséhez szükséges beállítások előkészítése.\n\nMielőtt a munka elkezdődik, érdemes tisztázni a jármű típusát, a kívánt töltési teljesítményt, a telepítés helyét és azt, hogy meglévő villamos hálózathoz kell-e illeszteni. Fontos megbeszélni a kábelútvonalat, a napi használati szokásokat és azt is, szükség van-e terheléskezelésre vagy hozzáféréskorlátozásra.",
+      "metaTitle": "Wallbox kiépítés elektromos autó töltéshez",
+      "metaDescription": "Elektromos autó töltő, wallbox kiépítése otthonra vagy telephelyre, megfelelő villamos csatlakozással és előkészítéssel.",
+      "keywords": "wallbox kiépítés, elektromos autó töltő telepítés, otthoni autótöltő szerelés, EV töltőpont kialakítás, villamos csatlakozás töltőhöz",
+      "slug": "elektromos-auto-tolto-wallbox-kiepites"
+    },
+    "category:dugulaselharitas-es-kameras-csatornavizsgalat": {
+      "name": "Duguláselhárítás és kamerás csatornavizsgálat",
+      "shortDescription": "Csatorna- és lefolyórendszerek eldugulásának elhárítása, valamint kamerás vizsgálat a hiba pontos helyének feltárására.",
+      "description": "A duguláselhárítás és kamerás csatornavizsgálat kategória a lefolyók, szennyvízvezetékek és csatornák átjárhatóságának helyreállítását, illetve az elzáródás okának feltárását jelenti. A kamerás vizsgálat segít megmutatni a csőszakasz állapotát, az esetleges törést, beszűkülést vagy lerakódást.\n\nA munka előtt érdemes egyeztetni, hol jelentkezik a probléma, milyen gyakran tér vissza, és volt-e korábban javítás vagy átépítés. Fontos a vezeték hozzáférhetősége, a cső anyaga, a megközelítés módja és az, hogy helyszíni feltárásra vagy célzott hibaazonosításra van-e szükség.",
+      "metaTitle": "Duguláselhárítás és kamerás csatornavizsgálat",
+      "metaDescription": "Gyors duguláselhárítás és kamerás csatornavizsgálat a csövek állapotának feltárására és a hiba helyének pontosítására.",
+      "keywords": "duguláselhárítás, kamerás csatornavizsgálat, lefolyó tisztítás, csatornahiba feltárás, szennyvízvezeték ellenőrzés",
+      "slug": "dugulaselharitas-es-kameras-csatornavizsgalat"
+    },
+    "category:utolagos-falszigeteles": {
+      "name": "Utólagos falszigetelés",
+      "shortDescription": "Utólagos falszigetelési megoldások a nedvesség elleni védelem javítására, falazatok állapotához igazítva.",
+      "description": "Az utólagos falszigetelés kategória a már álló épületek falazatának nedvességterhelés csökkentésére szolgáló megoldásokat foglalja össze. A kiválasztott eljárás a falszerkezet állapotától, a nedvesedés okától és a hozzáférhetőségtől függhet, ezért a helyszíni felmérés kiemelten fontos.\n\nMegrendelés előtt érdemes egyeztetni, hogy a nedvesedés feljebb húzódó, oldalirányú vagy talajvízhez köthető, illetve van-e vakolatleválás vagy sókivirágzás. Fontos tisztázni a falvastagságot, az érintett falszakaszokat és azt is, milyen belső bontás vagy helyreállítás kapcsolódik a munkához.",
+      "metaTitle": "Utólagos falszigetelés meglévő épületekhez",
+      "metaDescription": "Utólagos falszigetelés a falak nedvesedésének csökkentésére, helyszíni állapotfelméréshez igazított megoldásokkal.",
+      "keywords": "utólagos falszigetelés, falnedvesedés megszüntetés, vizes fal kezelése, falszigetelési megoldás, épületnedvesség elleni védelem",
+      "slug": "utolagos-falszigeteles"
+    },
+    "category:betonfuras": {
+      "name": "Betonfúrás",
+      "shortDescription": "Precíz betonfúrás furatok készítésére vezetékekhez, rögzítésekhez vagy átvezetésekhez meglévő szerkezetekben.",
+      "description": "A betonfúrás kategória a vasbeton és egyéb kemény szerkezetek pontos furatkészítését jelenti különféle áthatolásokhoz vagy rögzítésekhez. Használható például gépészeti átvezetésekhez, szerelési pontok kialakításához vagy technológiai nyílások elkészítéséhez.\n\nA munka előtt célszerű egyeztetni a furat átmérőjét, mélységét, számát és pontos helyét, valamint azt, hogy a szerkezetben lehet-e vasalás vagy rejtett vezeték. Fontos a hozzáférés, a por- és zajkörnyezet, illetve az is, szükséges-e a környező felületek védelme vagy utólagos helyreállítása.",
+      "metaTitle": "Betonfúrás pontos furatkészítéssel",
+      "metaDescription": "Betonfúrás szerelési, átvezetési és rögzítési feladatokhoz, pontos méretezéssel és helyszíni egyeztetéssel.",
+      "keywords": "betonfúrás, vasbeton fúrás, furatkészítés betonba, szerelési nyílás készítés, gépészeti átvezetés fúrás",
+      "slug": "betonfuras"
+    },
+    "category:ipari-alpinizmus": {
+      "name": "Ipari alpinizmus",
+      "shortDescription": "Nehéz helyen végezhető magasban végzett szerelési, javítási és karbantartási feladatok hozzáférés nélkül vagy korlátozottan.",
+      "description": "Az ipari alpinizmus kategória olyan magasban végzett munkákat foglal magában, amelyeknél a hagyományos állványozás vagy emelő használata nem mindig célszerű. Ide tartozhatnak homlokzati javítások, szerelési feladatok, tisztítási munkák és ellenőrzések nehezen elérhető felületeken.\n\nA munka megkezdése előtt érdemes tisztázni a pontos helyszínt, a munkamagasságot, a hozzáférési lehetőségeket és a feladat jellegét. Fontos a felület állapota, az időjárási korlátok, az esetleges környezeti akadályok és az, hogy milyen előkészítés szükséges a zavartalan munkavégzéshez.",
+      "metaTitle": "Ipari alpinizmus magasban végzett munkákhoz",
+      "metaDescription": "Ipari alpinizmus nehezen elérhető helyeken végzett szerelési, javítási és karbantartási feladatokhoz, helyszíni egyeztetéssel.",
+      "keywords": "ipari alpinizmus, magasban végzett munka, homlokzati szerelés, nehezen elérhető hely javítása, külső karbantartás",
+      "slug": "ipari-alpinizmus"
+    },
+    "category:ontozorendszer-szereles-teliesites": {
+      "name": "Öntözőrendszer szerelés/téliesítés",
+      "shortDescription": "Öntözőrendszer telepítés, javítás és szezonális téliesítés a rendszer biztonságos használatához és állagmegóvásához.",
+      "description": "Az öntözőrendszer szerelés és téliesítés kategória a kertöntöző hálózatok kiépítését, javítását, beállítását és a hideg időszak előtti előkészítését jelenti. Ide tartozhat a szórófejek elhelyezése, a csőhálózat összekötése, a zónák ellenőrzése és a víztelenítés előkészítése.\n\nMunkavégzés előtt érdemes egyeztetni a kert méretét, a növényzet igényeit, a vízvételi pontot és azt, hogy meglévő rendszerhez kell-e csatlakozni. Fontos tisztázni a zónák számát, a vezérlés módját, valamint azt is, szükséges-e szezonális karbantartás vagy csak a téliesítés elvégzése.",
+      "metaTitle": "Öntözőrendszer szerelés és téliesítés",
+      "metaDescription": "Öntözőrendszer szerelés, javítás és téliesítés kertekhez, a zónák, csövek és szórófejek ellenőrzésével.",
+      "keywords": "öntözőrendszer szerelés, öntözőrendszer téliesítés, kertöntözés kiépítés, szórófej beállítás, automata öntözőrendszer javítás",
+      "slug": "ontozorendszer-szereles-teliesites"
+    },
+    "category:gyepszonyeg-es-vakondhalo": {
+      "name": "Gyepszőnyeg és vakondháló",
+      "shortDescription": "Gyepszőnyeg fektetés és vakondháló telepítés a kert rendezett, tartós gyepfelületének kialakításához.",
+      "description": "A gyepszőnyeg és vakondháló kategória a gyorsan kialakítható gyepfelületek és a gyepet védő alátét- vagy védőháló megoldásait tartalmazza. A feladat lehet a talaj előkészítése, a gyepszőnyeg leterítése, illesztése, illetve a vakondháló fektetése a gyep alá.\n\nA munka előtt célszerű egyeztetni a terület méretét, a talaj állapotát, az öntözés lehetőségét és azt, hogy új telepítésről vagy meglévő felület javításáról van-e szó. Fontos a tereprendezés mértéke, a fényviszonyok és az is, szükséges-e további talajcsere vagy finom szintezés.",
+      "metaTitle": "Gyepszőnyeg és vakondháló kerthez",
+      "metaDescription": "Gyepszőnyeg fektetés és vakondháló telepítés kertfelületekhez, előkészítéssel, illesztéssel és tereprendezéssel.",
+      "keywords": "gyepszőnyeg fektetés, vakondháló telepítés, gyepesítés kertben, gyepalap előkészítés, kerttakarás védőhálóval",
+      "slug": "gyepszonyeg-es-vakondhalo"
+    },
+    "category:veszelyes-fa-kivagas": {
+      "name": "Veszélyes fa kivágás",
+      "shortDescription": "Veszélyesen megdőlt, beteg vagy épülethez közel álló fák szakszerű eltávolítása előkészítéssel, bontással és elszállítási egyeztetéssel.",
+      "description": "A veszélyes fa kivágás olyan feladat, ahol a fa állapota, dőlése, környezete és a hozzáférés alapján kell megtervezni a munkát. Ide tartozik az épületre, kerítésre, vezetékre vagy forgalmas területre veszélyt jelentő fák eltávolítása, részenkénti bontása és az ágak, törzs szakszerű kezelése.\n\nMunkakezdés előtt érdemes egyeztetni a fa pontos helyét, méretét, a megközelíthetőséget, az elszállítandó zöldhulladék mennyiségét és azt is, szükséges-e a környezet védelme. Fontos előre tisztázni, hogy mi tartozik a kivágásba, vállalják-e a tuskó kezelését, és hogyan történik a terület átadása a munka után.",
+      "metaTitle": "Veszélyes fa kivágás szakszerűen, előzetes egyeztetéssel",
+      "metaDescription": "Veszélyes, beteg vagy megdőlt fák kivágása tervezetten, a környezethez igazítva. Egyeztessen helyszínről, bontásról és elszállításról.",
+      "keywords": "veszélyes fa kivágás, megdőlt fa eltávolítás, épület melletti fa kivágás, fa bontása részenként, zöldhulladék elszállítás",
+      "slug": "veszelyes-fa-kivagas"
+    },
+    "category:funyiras-fukaszalas": {
+      "name": "Fűnyírás/fűkaszálás",
+      "shortDescription": "Rendszeres vagy egyszeri gyepápolás, fűnyírás és magasra nőtt fű kaszálása udvaron, telephelyen vagy kertben.",
+      "description": "A fűnyírás és fűkaszálás a terület méretétől, a növényzet magasságától és a terep tagoltságától függően más eszközt és munkaszervezést igényel. Hasznos lehet lakókertben, üres telken, telephelyen vagy elhanyagolt zöldterületen, ahol a rendezett megjelenés és az átjárhatóság a cél.\n\nMegrendelés előtt érdemes pontosítani a terület nagyságát, a fű állapotát, a nehezen hozzáférhető részeket és azt, hogy szükséges-e a levágott növényzet összegyűjtése. Jó előre tisztázni, hogy csak nyírásról van szó, vagy kaszálásról, valamint hogy a munka után milyen állapotban kell átadni a területet.",
+      "metaTitle": "Fűnyírás és fűkaszálás kertben, telken, telephelyen",
+      "metaDescription": "Fűnyírás és fűkaszálás lakó- és ipari területen, egyszeri vagy rendszeres formában. Egyeztessen területről, növényzetről és összegyűjtésről.",
+      "keywords": "fűnyírás kertben, fűkaszálás telephelyen, magas fű levágása, udvar rendbetétele, levágott fű összegyűjtése",
+      "slug": "funyiras-fukaszalas"
+    },
+    "category:sovenytelepites": {
+      "name": "Sövénytelepítés",
+      "shortDescription": "Sűrű, rendezett határvonalat adó sövény telepítése kertben, kerítés mellé vagy telekhatárra, előkészített ültetéssel.",
+      "description": "A sövénytelepítés során a megfelelő növényfajta, a talaj állapota, az ültetési távolság és az öntözés lehetősége határozza meg a végeredményt. A munka lehet teljes telepítés vagy meglévő sor kiegészítése, attól függően, hogy árnyékolás, takarás, szeparálás vagy díszítő hatás a cél.\n\nMunkakezdés előtt érdemes egyeztetni a sövény hosszát, a kívánt növénymagasságot, az ültetés helyét és azt is, szükséges-e talajelőkészítés. Fontos előre tisztázni, hogy a megrendelés tartalmazza-e az anyagmozgatást, az öntözési terv alapjait és a telepítés utáni rendezést is.",
+      "metaTitle": "Sövénytelepítés kertekbe és telekhatárokhoz",
+      "metaDescription": "Sövénytelepítés kertbe, kerítés mellé vagy telekhatárra. Egyeztessen a növényfajtáról, ültetési sorokról és a talajelőkészítésről.",
+      "keywords": "sövénytelepítés kertbe, telekhatár sövény ültetés, kerítés mellé sövény, talajelőkészítés ültetéshez, díszsövény telepítés",
+      "slug": "sovenytelepites"
+    },
+    "category:kerti-to-epites": {
+      "name": "Kerti tó építés",
+      "shortDescription": "Dísz- vagy természetközeli kerti tó kialakítása ásással, fóliázással és partvonal rendezésével, a helyszínhez igazítva.",
+      "description": "A kerti tó építésnél fontos a méret, a forma, a mélység és a vízmegtartás módja, mert ezek határozzák meg a későbbi használhatóságot és karbantarthatóságot. A munka magában foglalhatja a meder kialakítását, a szigetelést, a partok rendezését és a növényesítés előkészítését is, a kert adottságai szerint.\n\nMegrendelés előtt célszerű egyeztetni a tó pontos helyét, a kívánt méretet, az esetleges gépi munkát és azt, hogy mi tartozik bele a kivitelezésbe. Érdemes tisztázni a vízforrás, a szűrés, a szegélyek és a tereprendezés kérdését is, hogy a kész tó illeszkedjen a kert egészéhez.",
+      "metaTitle": "Kerti tó építés egyedi kerttervekhez",
+      "metaDescription": "Kerti tó építés ásással, szigeteléssel és partkialakítással. Egyeztessen a méretről, helyszínről, tereprendezésről és a kivitelezésről.",
+      "keywords": "kerti tó építés, dísztó kialakítás, tómeder ásás, tó fóliázás, kerttó partkialakítás",
+      "slug": "kerti-to-epites"
+    },
+    "category:terko-tisztitas": {
+      "name": "Térkő tisztítás",
+      "shortDescription": "Elszürkült, mohás vagy szennyezett térkövek tisztítása járdán, kocsibeállón, teraszon vagy udvari burkolaton.",
+      "description": "A térkő tisztítás célja a felület eredeti megjelenésének javítása és a szennyeződések, moha, alga vagy sárnyomok eltávolítása. A munka jellege függ a burkolat állapotától, a fugák szennyezettségétől és attól, hogy szükség van-e külön előkezelésre vagy utókezelésre.\n\nMunkamegrendelés előtt érdemes egyeztetni a burkolt felület nagyságát, a szennyeződés mértékét, a vízelvezetés lehetőségeit és azt, hogy kell-e fugatisztítás vagy utólagos rendezés. Fontos előre meghatározni, hogy mely részeket kell tisztítani, és milyen állapotban történjen az átadás a munka után.",
+      "metaTitle": "Térkő tisztítás udvarra, járdára, beállóra",
+      "metaDescription": "Térkő tisztítás szennyezett, mohás vagy elszíneződött burkolatokon. Egyeztessen felületről, fugákról és a tisztítás részleteiről.",
+      "keywords": "térkő tisztítás, mohás térkő tisztítása, udvari burkolat tisztítás, járda nagynyomású tisztítása, térkő fugatisztítás",
+      "slug": "terko-tisztitas"
+    },
+    "category:ereszcsatorna-tisztitas": {
+      "name": "Ereszcsatorna tisztítás",
+      "shortDescription": "Eltömődött ereszcsatornák tisztítása lombtól, sártól és egyéb lerakódásoktól, a vízelvezetés helyreállításához.",
+      "description": "Az ereszcsatorna tisztítás során a felhalmozódott levelek, sár és egyéb szennyeződések eltávolítása történik, hogy a csapadékvíz akadálytalanul távozhasson. Ez különösen fontos ősszel, erős lombhullás után, illetve ha a víz kifolyik, túlcsordul vagy nyomot hagy a homlokzaton.\n\nA munka előtt érdemes egyeztetni az épület magasságát, a csatornaszakaszok hosszát, a megközelíthetőséget és azt, hogy szükséges-e a lehullott szennyeződés összeszedése. Fontos tisztázni, hogy csak tisztításról van szó, vagy ellenőrzés és alapvető helyreigazítás is szükséges a biztonságos vízelvezetéshez.",
+      "metaTitle": "Ereszcsatorna tisztítás házakhoz és társasházakhoz",
+      "metaDescription": "Ereszcsatorna tisztítás lomb, sár és lerakódások eltávolításával. Egyeztessen hozzáférésről, csatornahosszról és a takarításról.",
+      "keywords": "ereszcsatorna tisztítás, csatornatisztítás házon, eldugult eresz tisztítása, csapadékvíz elvezetés, lomb eltávolítása csatornából",
+      "slug": "ereszcsatorna-tisztitas"
+    },
+    "category:klimatisztitas": {
+      "name": "Klímatisztítás",
+      "shortDescription": "Klímaberendezések belső egységének tisztítása a szennyeződések, por és lerakódások eltávolítására, jobb működéshez.",
+      "description": "A klímatisztítás során a beltéri egység szennyeződéseinek eltávolítása történik, ami segíthet a tisztább légáram és az egyenletesebb működés elérésében. A feladat típusa függ a készülék állapotától, a használat gyakoriságától és attól, mennyire hozzáférhető a berendezés.\n\nMegrendelés előtt érdemes egyeztetni a készülék típusát, darabszámát, elhelyezését és azt, hogy a tisztítás mely részekre terjedjen ki. Fontos előre tisztázni a munkavégzés körülményeit, a hozzáférést és azt is, kell-e a környezet védelmére külön figyelni a beltéri munkánál.",
+      "metaTitle": "Klímatisztítás lakásokba, irodákba, üzletekbe",
+      "metaDescription": "Klímatisztítás beltéri egységeknél por és lerakódások eltávolításával. Egyeztessen készüléktípusról, darabszámról és hozzáférésről.",
+      "keywords": "klímatisztítás lakásban, beltéri klíma tisztítás, klíma pormentesítés, légkondi tisztítás, klíma karbantartás tisztítás",
+      "slug": "klimatisztitas"
+    },
+    "category:kartevoirtas": {
+      "name": "Kártevőirtás",
+      "shortDescription": "Rovarok, rágcsálók és egyéb kártevők elleni beavatkozás lakásban, pincében, melléképületben vagy üzemi térben.",
+      "description": "A kártevőirtás célja a problémát okozó élősködők és kártevők visszaszorítása az érintett területen, a helyzethez illeszkedő módszerrel. A munka lehet egyszeri beavatkozás vagy több lépésből álló kezelés, attól függően, milyen kártevőről van szó és mekkora a fertőzöttség.\n\nMunkamegrendelés előtt érdemes pontosítani, milyen kártevő jelent meg, hol észlelhető a probléma, mekkora a terület, és milyen hozzáférési pontok vannak. Fontos előre megbeszélni, hogy a kezelés előtt szükséges-e előkészítés, illetve milyen állapotban kell átadni a helyiséget a beavatkozás után.",
+      "metaTitle": "Kártevőirtás otthonokba, pincékbe és üzemi helyekre",
+      "metaDescription": "Kártevőirtás rovarok és rágcsálók ellen lakásban, melléképületben vagy üzemi térben. Egyeztessen a problémáról és az érintett területről.",
+      "keywords": "kártevőirtás lakásban, rágcsálóirtás pincében, rovarirtás üzemi térben, kártevő elleni kezelés, fertőzött terület kezelése",
+      "slug": "kartevoirtas"
+    },
+    "category:lomtalanitas": {
+      "name": "Lomtalanítás",
+      "shortDescription": "Feleslegessé vált bútorok, háztartási tárgyak és egyéb lomok összegyűjtése, rakodása és elszállításra előkészítése.",
+      "description": "A lomtalanítás olyan feladat, ahol a feleslegessé vált tárgyak rendszerezett összegyűjtése, kiemelése és elszállításra való előkészítése a cél. Ide tartozhat lakás, pince, padlás, garázs vagy telephely rendbetétele, amikor egyszerre sok, különböző méretű és állapotú tárgy kerül kezelésre.\n\nA munka előtt érdemes egyeztetni a lomok mennyiségét, típusát, a megközelíthetőséget és azt, hogy mi marad a helyszínen. Fontos előre tisztázni, szükséges-e rakodás, milyen sorrendben történjen a kiürítés, és hogyan adható át a terület a munka végén.",
+      "metaTitle": "Lomtalanítás lakásokban, pincékben, garázsokban",
+      "metaDescription": "Lomtalanítás felesleges bútorok, tárgyak és egyéb lomok eltávolításával. Egyeztessen mennyiségről, rakodásról és a helyszínről.",
+      "keywords": "lomtalanítás lakásból, pince lomtalanítás, garázs kiürítés, bútorok elszállítása előkészítés, telephely lomtalanítás",
+      "slug": "lomtalanitas"
+    },
+    "category:autocsomagolas-foliazas": {
+      "name": "Autócsomagolás/fóliázás",
+      "shortDescription": "Autók külső felületeinek fóliázása vagy csomagolása esztétikai vagy védelmi céllal, egyedi megjelenéshez.",
+      "description": "Az autócsomagolás és fóliázás során a jármű felületeire felvitt fólia adhat új megjelenést, egységes felületet vagy részleges védelmet az eredeti fényezésnek. A munka lehet teljes vagy részleges, például karosszériaelemekre, tükrökre vagy díszítőelemekre kiterjedően, a kívánt hatás és az autó formája szerint.\n\nMegrendelés előtt érdemes egyeztetni a jármű típusát, a fóliázandó felületeket, a választott színt vagy mintát és az előkészítés részleteit. Fontos tisztázni, hogy mi tartozik a munkába, milyen felületi állapot szükséges a kezdéshez, és hogyan kell az autót átadni a kivitelezés után.",
+      "metaTitle": "Autócsomagolás és fóliázás egyedi megjelenéshez",
+      "metaDescription": "Autócsomagolás és fóliázás teljes vagy részleges kivitelben. Egyeztessen járműtípusról, felületekről, színről és előkészítésről.",
+      "keywords": "autó fóliázás, autócsomagolás teljes felületre, részleges autófóliázás, jármű dekorfólia, karosszéria fóliázás",
+      "slug": "autocsomagolas-foliazas"
+    },
+    "category:ppf-vedofolia": {
+      "name": "PPF védőfólia",
+      "shortDescription": "Átlátszó védőfólia az autó fényezésének óvására kőfelverődés, karcok és mindennapi használat nyomai ellen.",
+      "description": "A PPF védőfólia célja, hogy megóvja a karosszéria érzékeny felületeit a kisebb mechanikai sérülésektől és a külső behatásoktól. Jellemzően a gyakran terhelt zónákra kerül, például lökhárítóra, motorháztetőre, sárvédőre vagy a kilincsek környékére. A megfelelő előkészítés fontos: a felület tisztasága, állapota és az autó használati szokásai mind befolyásolják a végeredményt.\n\nMegrendelés előtt érdemes egyeztetni, mely elemekre kerül fólia, milyen felületelőkészítés szükséges, és milyen a láthatósága az adott színen vagy fényezésen. Hasznos előre tisztázni a fólia típusa, a pontos fedettség és a karbantartási teendők kérdését is, hogy az elvárt esztétikai és védelmi eredmény jól tervezhető legyen.",
+      "metaTitle": "PPF védőfólia autóra – fényezésvédelem",
+      "metaDescription": "PPF védőfólia autóra kőfelverődés és karcok ellen. Egyeztethető a fedettség, a kezelt elemek és a felület-előkészítés.",
+      "keywords": "PPF védőfólia autóra, fényezésvédő fólia, kőfelverődés elleni fólia, átlátszó autófólia, karcvédő fólia",
+      "slug": "ppf-vedofolia"
+    },
+    "category:autouveg-sotetites": {
+      "name": "Autóüveg sötétítés",
+      "shortDescription": "Az autó üvegeinek sötétítése esztétikai és komfortcélú megoldás, amely javíthatja a beltér árnyékolását és a privát érzetet.",
+      "description": "Az autóüveg sötétítés során speciális fólia kerül az üvegre, amellyel egységesebb megjelenés és jobb árnyékolás érhető el. A megoldás hasznos lehet a beltér felmelegedésének mérséklésében és a napsütés csökkentésében is, miközben az autó karaktere rendezettebbé válik. A pontos eredményt az üveg típusa, az autó kialakítása és a választott sötétítési szint határozza meg.\n\nMunka előtt célszerű egyeztetni, mely üvegek érintettek, milyen árnyalat vagy fényáteresztés legyen a cél, és mire kell figyelni a fólia használatakor. Fontos tisztázni az előkészítés menetét, a felhelyezés időigényét és a karbantartási javaslatokat is, hogy a végeredmény az autóhoz és a mindennapi használathoz is illeszkedjen.",
+      "metaTitle": "Autóüveg sötétítés – kényelmesebb és rendezettebb megjelenés",
+      "metaDescription": "Autóüveg sötétítés fóliával a jobb árnyékolásért és egységes megjelenésért. Egyeztethető a sötétítés mértéke és az érintett üvegek.",
+      "keywords": "autóüveg sötétítés, autóüveg fóliázás, árnyékoló fólia autóra, sötétített hátsó üveg, autóablak fólia",
+      "slug": "autouveg-sotetites"
+    },
+    "category:jegkar-horpadasjavitas-pdr": {
+      "name": "Jégkár/horpadásjavítás (PDR)",
+      "shortDescription": "Festés nélküli horpadásjavítás kisebb sérülésekhez, például jégkár vagy ajtónyomok esetén, a karosszéria eredeti felületének megőrzésével.",
+      "description": "A jégkár/horpadásjavítás (PDR) olyan javítási eljárás, amelynél a kisebb benyomódásokat a fényezés sérülése nélkül igyekeznek korrigálni. Gyakran alkalmazható jégverés, parkolási horpadások vagy kisebb külső behatások esetén. A módszer eredményessége nagyban függ a horpadás méretétől, helyétől és a lemez hozzáférhetőségétől, ezért minden eset egyedi felmérést igényel.\n\nMielőtt a munka elindul, érdemes pontosítani a sérülések számát, elhelyezkedését és azt, hogy a felület állapota mennyire alkalmas a javításra. Hasznos előre egyeztetni a javítási célról is: teljes esztétikai korrekció vagy a sérülések láthatóságának csökkentése a prioritás. Így a kivitelezés a várható eredményhez és az autó állapotához igazítható.",
+      "metaTitle": "Jégkár/horpadásjavítás (PDR) autóra",
+      "metaDescription": "Jégkár és kisebb horpadások javítása festés nélkül, ahol a sérülés jellege megengedi. Előre egyeztethető a hibák köre és a cél.",
+      "keywords": "jégkár javítás PDR, horpadásjavítás festés nélkül, autó horpadás javítás, parkolási horpadás eltávolítás, lemezkorrekció autóra",
+      "slug": "jegkar-horpadasjavitas-pdr"
+    },
+    "category:fenyszoro-polirozas": {
+      "name": "Fényszóró polírozás",
+      "shortDescription": "A bemattult vagy elszürkült fényszórók felületének javítása a tisztább megjelenés és a jobb fényáteresztés érdekében.",
+      "description": "A fényszóró polírozás célja a műanyag búrák felületi mattulásának, elszíneződésének vagy apró karcainak csökkentése. Idővel a fényszórók állapota romolhat az UV-hatás, az időjárás és a használat miatt, ami a megjelenésen is látszik. A polírozás előtt fontos felmérni, mennyire mély a károsodás, mert ettől függ az elérhető végeredmény és az alkalmazott munkafolyamat.\n\nMegrendelés előtt célszerű egyeztetni, hogy csak a polírozás a cél, vagy szükség van-e további felületkezelésre is. Érdemes tisztázni a fényszórók aktuális állapotát, az esetleges repedéseket és a kívánt eredményt, hogy a munka reális elvárások mentén történjen. Így jobban tervezhető a látványosabb és egységesebb megjelenés.",
+      "metaTitle": "Fényszóró polírozás – tisztább megjelenés",
+      "metaDescription": "Fényszóró polírozás bemattult, elszürkült búrákhoz. Egyeztethető a felület állapota, a javítás célja és a további kezelés.",
+      "keywords": "fényszóró polírozás, bemattult fényszóró javítás, lámpabúra polírozás, fényszóró felújítás, autólámpa polírozás",
+      "slug": "fenyszoro-polirozas"
+    },
+    "category:keramia-bevonat": {
+      "name": "Kerámia bevonat",
+      "shortDescription": "Tartósabb felületvédelem az autó fényezésére, amely könnyebb tisztíthatóságot és egységesebb fényhatást biztosíthat.",
+      "description": "A kerámia bevonat a fényezés felületére kerülő védőréteg, amely a mindennapi szennyeződésekkel és a környezeti hatásokkal szembeni ellenállást támogatja. A bevonat különösen hasznos lehet azoknak, akik hosszabb távon rendezettebb megjelenést és könnyebb tisztíthatóságot szeretnének. Az eredmény erősen függ a felület előkészítésétől, ezért a tisztítás és az esetleges hibajavítás fontos része a folyamatnak.\n\nMunka előtt érdemes egyeztetni, milyen elemek kapnak bevonatot, milyen előkészítés szükséges, és hogyan érdemes az autót a későbbiekben ápolni. Fontos a felhasználási szokások átbeszélése is, mert ez segít a megfelelő megoldás kiválasztásában és abban, hogy a bevonat a hétköznapi használathoz illeszkedjen.",
+      "metaTitle": "Kerámia bevonat autóra – felületvédelem",
+      "metaDescription": "Kerámia bevonat autóra a könnyebb tisztíthatóságért és rendezettebb fényért. Egyeztethető az előkészítés, a kezelt felületek és az ápolás.",
+      "keywords": "kerámia bevonat autóra, autó fényezés védelem, könnyen tisztítható autófelület, nano kerámia bevonat, karosszéria bevonat",
+      "slug": "keramia-bevonat"
+    },
+    "category:autokarpit-tisztitas": {
+      "name": "Autókárpit tisztítás",
+      "shortDescription": "Belső tér tisztítása ülésekre, padlóra és kárpitfelületekre, a mindennapi szennyeződések és kellemetlen nyomok eltávolítására.",
+      "description": "Az autókárpit tisztítás a beltér textil- és kárpitfelületeinek alaposabb tisztítását jelenti, különösen olyan helyeken, ahol a napi használat nyomai felhalmozódnak. Ide tartozhatnak az ülések, az ajtókárpitok, a padlószőnyegek és más belső szövetfelületek. A tisztítás módja a szennyeződés típusától és a kárpit anyagától függ, ezért az előzetes állapotfelmérés mindig hasznos.\n\nMegrendelés előtt érdemes egyeztetni, mely felületek tisztítására van szükség, vannak-e makacs foltok vagy különösen érzékeny anyagok, és milyen eredmény a cél. Fontos lehet az is, hogy a beltér mennyire erősen szennyezett, mert ez befolyásolja a szükséges munkafolyamatot és a száradási időt. Így a szolgáltatás jobban igazítható az autó állapotához.",
+      "metaTitle": "Autókárpit tisztítás – beltéri szövetfelületek",
+      "metaDescription": "Autókárpit tisztítás ülésekhez, padlóhoz és beltéri textíliákhoz. Egyeztethető a foltok típusa, az érintett felületek és a tisztítás célja.",
+      "keywords": "autókárpit tisztítás, autó beltér tisztítás, üléstisztítás autóban, kárpittisztítás autó, textiltisztítás autó",
+      "slug": "autokarpit-tisztitas"
+    },
+    "category:autokarpitozas-kormanyborozes": {
+      "name": "Autókárpitozás/kormánybőrözés",
+      "shortDescription": "Belső elemek kárpitozása és a kormány bőrözése az igényesebb megjelenés, a komfort és az elkopott részek megújítása érdekében.",
+      "description": "Az autókárpitozás/kormánybőrözés a beltéri elemek felújítását vagy esztétikai megújítását célozza. Ide tartozhat egyes kárpitfelületek újrahúzása, javítása vagy a kormánykerék újrabőrözése is. A munka során fontos a gyári jelleg, a szín, az anyaghasználat és a fogás érzetének összehangolása, mert ezek együtt határozzák meg a végeredmény karakterét.\n\nMielőtt megkezdődik a munka, érdemes egyeztetni, mely elemeket kell javítani vagy cserélni, milyen anyag és varrásmintázat legyen a cél, illetve mennyire legyen közeli az eredeti megjelenéshez. Hasznos átbeszélni a kopás mértékét és az autó belső stílusát is, hogy az elkészült felület harmonikusan illeszkedjen az utastérbe.",
+      "metaTitle": "Autókárpitozás/kormánybőrözés – beltéri megújítás",
+      "metaDescription": "Autókárpitozás és kormánybőrözés a kopott beltéri elemek megújítására. Egyeztethető az anyag, a szín és a kívánt megjelenés.",
+      "keywords": "autókárpitozás, kormánybőrözés, autó beltér felújítás, autó kormány bevonat, belső kárpit javítás",
+      "slug": "autokarpitozas-kormanyborozes"
+    },
+    "category:alvazvedelem": {
+      "name": "Alvázvédelem",
+      "shortDescription": "Az alváz és az alsó szerkezeti elemek védelme a nedvesség, a szennyeződések és a környezeti terhelés hatásai ellen.",
+      "description": "Az alvázvédelem az autó alsó részének olyan kezelése, amely segíthet csökkenteni a felületet érő külső hatásokból származó terhelést. Különösen hasznos lehet ott, ahol az útviszonyok, a nedvesség, a só vagy a felverődő szennyeződések fokozottan igénybe veszik az alsó szerkezetet. A megfelelő eredményhez fontos a felület állapota, a tisztítás mértéke és az esetleges korróziós nyomok felmérése.\n\nMunka előtt érdemes tisztázni, hogy az alváz mely részei kerülnek kezelésre, milyen előkészítés szükséges, és van-e már látható sérülés vagy korrózió. Hasznos az is, ha előre egyeztethető a hozzáférés, a száradási igény és az autó korábbi kezeléseinek állapota, mert ezek mind befolyásolják a kivitelezést és a végeredményt.",
+      "metaTitle": "Alvázvédelem autóra – alsó szerkezeti védelem",
+      "metaDescription": "Alvázvédelem az autó alsó részeinek védelmére nedvesség és szennyeződés ellen. Egyeztethető a felület, az előkészítés és a kezelés köre.",
+      "keywords": "alvázvédelem autóra, autó alváz kezelése, korrózió elleni védelem, alsó szerkezeti védelem, alvázbevonat",
+      "slug": "alvazvedelem"
+    },
+    "category:gumiszerviz-gumihotel": {
+      "name": "Gumiszerviz/Gumihotel",
+      "shortDescription": "Gumiabroncsok szezonális cseréje, javítása és tárolása egy helyen, a kényelmesebb autóhasználat és rendszerezettebb megoldás érdekében.",
+      "description": "A gumiszerviz/Gumihotel a gumiabroncsokkal kapcsolatos szezonális teendőket fogja össze: kerékcsere, abroncsok átvizsgálása, kiegyensúlyozás és tárolás is kapcsolódhat hozzá. A gumihotel kényelmes megoldás lehet azoknak, akiknek fontos, hogy a nem használt garnitúra rendezett körülmények között legyen elhelyezve. A szolgáltatás értéke nagyban függ az abroncsok állapotától és attól, milyen járműhöz használják őket.\n\nMielőtt egyeztetne, érdemes átgondolni az abroncsok méretét, a szezonális használatot, az aktuális kopást és azt, hogy csak tárolásra vagy teljes gumiszervizre van szükség. Hasznos előre tisztázni a készlet kezelésének módját, a csere menetét és a tárolási igényeket is, hogy az autó használata a szezonváltásokkor zökkenőmentesebb legyen.",
+      "metaTitle": "Gumiszerviz/Gumihotel – csere, tárolás, szezonális gondozás",
+      "metaDescription": "Gumiszerviz és gumihotel kerékcseréhez, abroncsellenőrzéshez és tároláshoz. Egyeztethető a méret, az állapot és a szolgáltatás köre.",
+      "keywords": "gumiszerviz, gumihotel, szezonális gumicsere, autógumi tárolás, kerékcsere szolgáltatás",
+      "slug": "gumiszerviz-gumihotel"
+    },
+    "category:futomu-beallitas": {
+      "name": "Futómű beállítás",
+      "shortDescription": "A futómű geometriájának ellenőrzése és beállítása a stabilabb haladás, az egyenletesebb gumikopás és a pontosabb iránytartás érdekében.",
+      "description": "A futómű beállítás során a jármű kerekének állását és egymáshoz viszonyított geometriáját ellenőrzik és igazítják. Ez fontos lehet, ha az autó elhúz, a kormányállás nem megfelelő, vagy a gumik szokatlanul kopnak. A beállítás eredményét befolyásolja a futómű aktuális állapota, a gumiabroncsok és az autó futási sajátosságai, ezért a pontos felmérés kulcsfontosságú.\n\nMunka előtt célszerű egyeztetni, milyen tünet miatt szükséges a beállítás, történtek-e korábbi javítások, és van-e olyan alkatrész, amelyet előbb ellenőrizni kell. Érdemes azt is átbeszélni, hogy a cél a gyári értékekhez közelítő beállítás vagy egy adott használati helyzethez igazított finomhangolás legyen, így a munka jobban illeszkedik az autó állapotához és használatához.",
+      "metaTitle": "Futómű beállítás – pontosabb iránytartás",
+      "metaDescription": "Futómű beállítás az egyenletesebb gumikopásért és stabilabb haladásért. Egyeztethető a tünet, az állapot és a kívánt beállítási cél.",
+      "keywords": "futómű beállítás, kerékösszetartás állítás, futómű geometria, gumikopás javítás, autó iránytartás beállítás",
+      "slug": "futomu-beallitas"
+    },
+    "category:autoklima-toltes": {
+      "name": "Autóklíma töltés",
+      "shortDescription": "Autóklíma hűtőközeg pótlása és alapellenőrzése a kellemesebb utastéri hűtés, a hatékony működés és a szivárgásgyanú felmérése érdekében.",
+      "description": "Az autóklíma töltés során a rendszer hűtőközegszintjét ellenőrzik és szükség szerint pótolják, hogy a klíma ismét megfelelően hűtsön. A folyamat része lehet az alapvető nyomásellenőrzés és a működés vizsgálata, különösen akkor, ha a hűtés gyengült vagy ingadozik. Érdemes jelezni, ha furcsa zajt, szagokat vagy egyenetlen teljesítményt tapasztalsz.\n\nMég a munka előtt tisztázd, hogy csak töltésre van szükség, vagy előtte hibakeresésre is, mert a szivárgás okát külön kell kezelni. Egyeztess a pontos autótípusról, az elvárt ellenőrzési körről és arról, milyen állapotban adják vissza a rendszert.",
+      "metaTitle": "Autóklíma töltés és rendszerellenőrzés",
+      "metaDescription": "Autóklíma töltés, nyomásellenőrzés és alapvizsgálat a jobb hűtésért. Egyeztesd a típust, a hibajelenséget és az elvégzendő ellenőrzést.",
+      "keywords": "autóklíma töltés, klíma hűtőközeg pótlás, autó klímarendszer ellenőrzés, autóklíma javítás előtt töltés, autóklíma szivárgás vizsgálat",
+      "slug": "autoklima-toltes"
+    },
+    "category:chiptuning": {
+      "name": "Chiptuning",
+      "shortDescription": "Motorvezérlés szoftveres módosítása a vezetési érzet, a gázreakció és a teljesítményjellemzők célzott finomítására.",
+      "description": "A chiptuning során a motorvezérlő programját módosítják, hogy a jármű viselkedése a kívánt használathoz jobban illeszkedjen. Ez érintheti a gázreakciót, a nyomatékleadást vagy más menetdinamikai paramétereket, ezért fontos előre pontosítani, milyen célra kérsz beavatkozást. A munka előtt mindig add meg az autó típusát, motorverzióját és azt, hogy mindennapi használatra vagy specifikus igényre keresel megoldást.\n\nEgyeztess arról is, hogy a módosítás milyen beállításokra terjed ki, és kérj tájékoztatást a visszaállítás lehetőségéről. Nem árt tisztázni, hogy a beavatkozás után milyen ellenőrzés szükséges, és milyen tünetek esetén kell újbóli vizsgálatot kérni.",
+      "metaTitle": "Chiptuning motorvezérléshez",
+      "metaDescription": "Chiptuning szoftveres motorvezérlés-módosítással a jobb gázreakcióért és menetérzetért. Tisztázd a típust, célt és a beállítások körét.",
+      "keywords": "chiptuning autóra, motorvezérlés módosítás, autó teljesítményhangolás, gázreakció finomítás, szoftveres motoroptimalizálás",
+      "slug": "chiptuning"
+    },
+    "category:dpf-tisztitas": {
+      "name": "DPF tisztítás",
+      "shortDescription": "Részecskeszűrő tisztítása a telítettség csökkentésére, a jobb átjárhatóságra és a kipufogórendszer megfelelő működésének támogatására.",
+      "description": "A DPF tisztítás célja a részecskeszűrőben lerakódott szennyeződések eltávolítása, hogy javuljon az áramlás és csökkenjen az eltömődés veszélye. A folyamat különösen hasznos lehet, ha gyengébb húzóerőt, gyakoribb regenerálást vagy figyelmeztető jelzést tapasztalsz. Mielőtt munkába foglalkoznál, érdemes tisztázni a szűrő állapotát és azt, hogy a problémát biztosan nem más kipufogó- vagy motorhiba okozza.\n\nEgyeztesd, hogy csak tisztításra van szükség, vagy előtte állapotfelmérésre és hibakód-ellenőrzésre is. Fontos az is, hogy milyen módon adják vissza a szűrőt, és milyen utóellenőrzést kérsz a beavatkozás után.",
+      "metaTitle": "DPF tisztítás részecskeszűrőhöz",
+      "metaDescription": "DPF tisztítás a részecskeszűrő átjárhatóságának javításáért. Egyeztesd a szűrő állapotát, a hibajelenséget és az ellenőrzés körét.",
+      "keywords": "DPF tisztítás autóhoz, részecskeszűrő tisztítás, eltömődött DPF kezelése, dízel részecskeszűrő karbantartás, DPF állapotfelmérés",
+      "slug": "dpf-tisztitas"
+    },
+    "category:automata-valto-olajcsere": {
+      "name": "Automata váltó olajcsere",
+      "shortDescription": "Automata váltó olajának cseréje és szükség szerinti ellenőrzése a finomabb kapcsolás, a jobb működés és a kopás mérséklése érdekében.",
+      "description": "Az automata váltó olajcsere során a váltó kenő- és működtetőközegét frissítik, ami hozzájárulhat a simább kapcsoláshoz és a stabilabb működéshez. A munka során fontos a megfelelő olajspecifikáció használata és a váltó típusának figyelembevétele, mert az automata egységek eltérő igényekkel dolgoznak. Ha rángatást, késlekedést vagy szokatlan viselkedést észlelsz, ezt mindenképp jelezd előre.\n\nMunkakezdés előtt tisztázd, hogy részleges vagy teljes olajcseréről van szó, illetve szükséges-e szűrőcsere vagy további ellenőrzés. Érdemes egyeztetni a pontos váltótípust, az alkalmazott olajfajtát és azt is, milyen állapotban veszik át és adják vissza a járművet.",
+      "metaTitle": "Automata váltó olajcsere",
+      "metaDescription": "Automata váltó olajcsere a finomabb működésért és a megfelelő kenésért. Egyeztesd a váltótípust, az olajspecifikációt és a csere körét.",
+      "keywords": "automata váltó olajcsere, váltóolaj csere automata váltóhoz, automata váltó karbantartás, automata váltó szerviz, váltóolaj ellenőrzés",
+      "slug": "automata-valto-olajcsere"
+    },
+    "category:automentes-laweta": {
+      "name": "Autómentés/laweta",
+      "shortDescription": "Meghibásodott vagy mozgásképtelen jármű szállítása lawetával, biztonságos felrakással és a megadott helyre történő eljuttatással.",
+      "description": "Az autómentés/laweta szolgáltatás mozgásképtelen, balesetet szenvedett vagy üzemképtelen járművek elszállítására szolgál. A feladat magában foglalhatja a felrakást, rögzítést és a megadott címre történő szállítást, ezért fontos előre tisztázni a jármű állapotát és azt, hol található jelenleg. Ha az autó nem indítható, blokkolt kerekei vannak vagy nehezen megközelíthető helyen áll, ezt érdemes rögtön jelezni.\n\nMég indulás előtt egyeztesd a szállítás pontos helyét, a jármű méretét és azt, hogy van-e speciális mozgatási igény. Fontos tisztázni a rakodási körülményeket és azt is, milyen információkat kérnek a helyszíni átvételhez.",
+      "metaTitle": "Autómentés/laweta járműszállítás",
+      "metaDescription": "Autómentés/laweta mozgásképtelen vagy sérült járművek szállításához. Egyeztesd a helyszínt, az autó állapotát és a rakodási körülményeket.",
+      "keywords": "autómentés laweta, járműszállítás lawetával, mozgásképtelen autó szállítása, balesetes autó elszállítás, autómentő szolgáltatás",
+      "slug": "automentes-laweta"
+    },
+    "category:autouveg-csere": {
+      "name": "Autóüveg csere",
+      "shortDescription": "Sérült szélvédő vagy oldalüveg cseréje a biztonságos kilátás, a megfelelő illeszkedés és a jármű használhatósága érdekében.",
+      "description": "Az autóüveg csere során a repedt, törött vagy más módon sérült üveget eltávolítják és az adott típushoz illeszkedő új elemmel helyettesítik. A munka során fontos a pontos méret, az üveg típusa és az autó felszereltsége, mert ezek befolyásolják az illesztést és a későbbi használatot. Ha a sérülés a szélvédőt, az oldalüveget vagy a hátsó üveget érinti, ezt előre jelezd.\n\nA munka előtt egyeztesd, hogy csak a csere szükséges-e, vagy kiegészítő ellenőrzés is, például a keret állapotára vonatkozóan. Tisztázd az üveg típusát, a beépítés menetét és azt, milyen állapotban kell átadni az autót a munkához.",
+      "metaTitle": "Autóüveg csere sérült üvegre",
+      "metaDescription": "Autóüveg csere sérült szélvédőre vagy oldalüvegre. Egyeztesd az üveg típusát, az autó felszereltségét és a beépítés körét.",
+      "keywords": "autóüveg csere, szélvédő csere autóra, oldalüveg csere, törött autóüveg javítás, autóüveg beépítés",
+      "slug": "autouveg-csere"
+    },
+    "category:autokulcs-programozas": {
+      "name": "Autókulcs programozás",
+      "shortDescription": "Autókulcsok és távirányítók programozása a kényelmes nyitás, indítás és a járműhöz való megfelelő illesztés érdekében.",
+      "description": "Az autókulcs programozás során az új vagy pótkulcsot a jármű elektronikus rendszeréhez igazítják, hogy használható legyen nyitásra és indításra. A folyamat típustól függően eltérő lehet, ezért fontos előre megadni az autó márkáját, típusát és az érintett kulcs fajtáját. Ha elveszett a kulcs, csak tartalékot szeretnél, vagy a távirányító nem működik, ezt külön jelezd.\n\nMielőtt megkezdődik a munka, egyeztesd, hogy pontosan mit kell programozni, és szükség van-e bármilyen meglévő kulcsra vagy azonosítóra. Érdemes tisztázni azt is, hogy a feladat kiterjed-e a központi zárra, a távirányítóra vagy csak az indítási funkcióra.",
+      "metaTitle": "Autókulcs programozás és kulcstanítás",
+      "metaDescription": "Autókulcs programozás új vagy pótkulcshoz, valamint távirányítóhoz. Egyeztesd a típust, a kulcs fajtáját és a programozandó funkciókat.",
+      "keywords": "autókulcs programozás, pótkulcs tanítás, autó távirányító programozás, elveszett autókulcs pótlás, kulcsillesztés autóhoz",
+      "slug": "autokulcs-programozas"
+    },
+    "category:autohifi-szereles": {
+      "name": "Autóhifi szerelés",
+      "shortDescription": "Autóhifi komponensek beszerelése és beállítása a jobb hangzás, a tisztább működés és az autóhoz illeszkedő rendszer kialakítása érdekében.",
+      "description": "Az autóhifi szerelés magában foglalhatja fejegység, hangszóró, erősítő vagy mélynyomó beépítését és alapvető bekötését. A cél, hogy a rendszer a jármű elektromos hálózatához és a kívánt hangzásigényhez illeszkedjen. Mielőtt munkába kezdenének, érdemes megadni az autó típusát, a meglévő felszereltséget és azt, milyen hangzásbeli céljaid vannak. Ha már van megvásárolt eszközöd, azt is pontosítsd.\n\nA munka előtt tisztázd, hogy csak beszerelésről van szó, vagy kábelezésre, beállításra is szükség lesz. Egyeztesd az alkatrészek listáját, a beépítés helyét és azt, hogy az autóban milyen egységekhez kell illeszteni a rendszert.",
+      "metaTitle": "Autóhifi szerelés és beépítés",
+      "metaDescription": "Autóhifi szerelés fejegységhez, hangszóróhoz, erősítőhöz és mélynyomóhoz. Egyeztesd a felszereltséget, az eszközöket és a beépítés körét.",
+      "keywords": "autóhifi szerelés, autóhifi beépítés, hangszóró beszerelés autóba, erősítő bekötés, fejegység csere autóban",
+      "slug": "autohifi-szereles"
+    },
+    "category:motorkerekpar-szerviz": {
+      "name": "Motorkerékpár szerviz",
+      "shortDescription": "Motorkerékpár karbantartás, hibakeresés és javítás a biztonságosabb működés, az egyenletes üzem és a megbízható használat érdekében.",
+      "description": "A motorkerékpár szerviz során a jármű állapotát átvizsgálják, és elvégzik a szükséges karbantartási vagy javítási feladatokat. Ide tartozhatnak az alapellenőrzések, az üzemi folyadékokkal kapcsolatos munkák vagy az észlelt hibák feltárása. Ha furcsa hangot, nehéz indítást, bizonytalan fékérzetet vagy más eltérést tapasztalsz, ezt előre jelezd, mert segíti a pontosabb munkát.\n\nMielőtt leadod a motort, tisztázd, milyen panaszaid vannak, mikor jelentkezik a hiba, és volt-e korábbi beavatkozás. Egyeztess a feladat részleteiről, a szükséges ellenőrzési körről és arról, hogy milyen állapotban kapod vissza a járművet.",
+      "metaTitle": "Motorkerékpár szerviz és karbantartás",
+      "metaDescription": "Motorkerékpár szerviz karbantartáshoz, hibakereséshez és javításhoz. Egyeztesd a hiba tüneteit, a típust és az elvégzendő munkákat.",
+      "keywords": "motorkerékpár szerviz, motor karbantartás, motorjavítás szervizben, motorkerékpár hibakeresés, kétkerekű szerviz",
+      "slug": "motorkerekpar-szerviz"
+    },
+    "category:teherauto-mechanika": {
+      "name": "Teherautó mechanika",
+      "shortDescription": "Teherautók mechanikai javítása és karbantartása a megbízható üzem, a terhelhetőség és a mindennapi használhatóság támogatására.",
+      "description": "A teherautó mechanika a futómű, fékrendszer, hajtáslánc és más mechanikai egységek ellenőrzését, javítását és karbantartását foglalhatja magában. Ezeknél a járműveknél különösen fontos a pontos hibamegadás, mert a terhelés, a használat módja és a tünetek erősen befolyásolják a szükséges munkát. Ha menet közbeni zajt, vibrációt, fékproblémát vagy teljesítményromlást észlelsz, ezt részletesen írd le.\n\nA munka előtt egyeztesd a jármű típusát, a probléma pontos helyét és azt, milyen vizsgálatot kérsz első körben. Fontos tisztázni, hogy csak javításról van szó, vagy előtte állapotfelmérésre és hibafeltárásra is szükség van.",
+      "metaTitle": "Teherautó mechanika javítás és karbantartás",
+      "metaDescription": "Teherautó mechanika futóműhöz, fékhez és hajtáslánchoz. Egyeztesd a típust, a hiba tüneteit és az elsőként elvégzendő vizsgálatot.",
+      "keywords": "teherautó mechanika, teherautó javítás, kamion szerviz mechanika, tehergépjármű hibakeresés, teherautó karbantartás",
+      "slug": "teherauto-mechanika"
+    },
+    "category:kamionmoso": {
+      "name": "Kamionmosó",
+      "shortDescription": "Teherautók és kamionok külső tisztítására szolgáló mosási kategória, ahol a jármű méretéhez és szennyezettségéhez igazított megoldások kerülnek előtérbe.",
+      "description": "A kamionmosás a nagy méretű haszongépjárművek külső tisztítására fókuszál, beleértve a fülkét, a pótkocsit, a felniket és a nehezebben hozzáférhető felületeket. A szolgáltatás célja, hogy a jármű rendezett megjelenésű legyen, és a szennyeződések rendszeres eltávolításával könnyebben ellenőrizhető maradjon az állapota.\n\nMegrendelés előtt érdemes egyeztetni a jármű pontos típusát, a mosandó részeket, az erős szennyeződések jellegét és azt, szükséges-e különös figyelem a matricákra, feliratokra vagy érzékeny felületekre. Fontos tisztázni azt is, hogy helyszíni vagy telephelyi tisztításról van-e szó, illetve milyen előkészítést várnak el a munkakezdéshez.",
+      "metaTitle": "Kamionmosó – külső tisztítás teherautókhoz",
+      "metaDescription": "Kamionok és teherautók külső tisztítása, a jármű méretéhez és szennyeződéséhez igazított mosási megoldásokkal.",
+      "keywords": "kamionmosás, teherautó külső tisztítás, kamion külső mosás, haszongépjármű mosó, pótkocsi tisztítás",
+      "slug": "kamionmoso"
+    },
+    "category:roncsauto-felvasarlas-bontas": {
+      "name": "Roncsautó felvásárlás/bontás",
+      "shortDescription": "Használaton kívüli vagy sérült járművek átvételéhez, elszállításához és bontási előkészítéséhez kapcsolódó kategória.",
+      "description": "A roncsautó felvásárlás és bontás olyan megoldás, ahol a már nem használható vagy gazdaságosan nem javítható járművek kezelésére kerül sor. Ide tartozhat az állapot felmérése, az átvétel megszervezése, az elszállítás és a bontási folyamat előkészítése a jármű jellegének megfelelően.\n\nA megbízás előtt célszerű tisztázni a jármű állapotát, a kulcsok és okmányok meglétét, az elszállítás helyszínét, valamint azt, hogy pontosan mely elemek kerülnek átvételre. Érdemes előre egyeztetni a bontandó autó típusát, az esetleges sérüléseket és a helyszíni hozzáférhetőséget is.",
+      "metaTitle": "Roncsautó felvásárlás és bontás",
+      "metaDescription": "Használaton kívüli, sérült autók átvétele, elszállítása és bontási előkészítése a jármű állapotához igazítva.",
+      "keywords": "roncsautó felvásárlás, autóbontás, sérült autó elszállítás, roncsjármű átvétel, használt autó bontás",
+      "slug": "roncsauto-felvasarlas-bontas"
+    },
+    "category:szonyegbolt-es-ertekesites": {
+      "name": "Szőnyegbolt és értékesítés",
+      "shortDescription": "Szőnyegek kínálatával, bemutatásával és értékesítésével foglalkozó kategória lakossági és üzleti vásárlóknak.",
+      "description": "A szőnyegbolt és értékesítés kategória különféle szőnyegek bemutatását és forgalmazását foglalja magában, legyen szó lakásba, irodába vagy más belső térbe szánt darabokról. A választékban eltérő méretek, minták, anyagok és használati célok jelenhetnek meg, így a vásárlás a helyiség jellegéhez igazítható.\n\nMegrendelés vagy helyszíni választás előtt érdemes egyeztetni a kívánt méretet, a használat módját, a színvilágot és a tisztíthatósági szempontokat. Hasznos előre tisztázni azt is, hogy egyedi méretre van-e szükség, illetve milyen legyen a szőnyeg illeszkedése a meglévő berendezéshez.",
+      "metaTitle": "Szőnyegbolt és szőnyegértékesítés",
+      "metaDescription": "Lakásba és irodába szánt szőnyegek kínálata, méret, anyag és használati cél szerinti választási lehetőségekkel.",
+      "keywords": "szőnyegbolt, szőnyeg értékesítés, lakásba szőnyeg választás, irodai szőnyeg, egyedi méretű szőnyeg",
+      "slug": "szonyegbolt-es-ertekesites"
+    },
+    "category:haztol-hazig-szonyegmosas": {
+      "name": "Háztól-házig szőnyegmosás",
+      "shortDescription": "A szőnyegek elszállításával, tisztításával és visszaszállításával járó kényelmi szolgáltatás otthoni vagy céges igényre.",
+      "description": "A háztól-házig szőnyegmosás során a szőnyeget az ügyféltől elszállítják, megtisztítják, majd visszajuttatják a megadott címre. Ez a megoldás kényelmes lehet nagyobb méretű, nehezen mozgatható vagy több darabból álló szőnyeg esetén is, mert csökkenti a helyszíni szervezést.\n\nA munkakezdés előtt célszerű egyeztetni a szőnyegek méretét, anyagát, szennyezettségi fokát és azt, szükséges-e különleges bánásmód érzékeny felületnél. Fontos előre megadni az elszállítás és visszaszállítás pontos címét, az átadási időpontot, valamint azt is, ha több darab vagy eltérő tisztítási igény tartozik a megrendeléshez.",
+      "metaTitle": "Háztól-házig szőnyegmosás",
+      "metaDescription": "Szőnyegek elszállítása, tisztítása és visszaszállítása kényelmes megoldással, méret és anyag szerint egyeztetve.",
+      "keywords": "háztól házig szőnyegmosás, szőnyeg elszállítás tisztítás, szőnyegtisztítás házhoz, szőnyeg visszaszállítás, otthoni szőnyegmosás",
+      "slug": "haztol-hazig-szonyegmosas"
+    },
+    "category:karpittisztitas-vegytisztitas": {
+      "name": "Kárpittisztítás/vegytisztítás",
+      "shortDescription": "Bútorok, textilfelületek és kárpitok tisztítására szolgáló kategória, ahol a felület anyaga határozza meg az eljárást.",
+      "description": "A kárpittisztítás és vegytisztítás a szövet- és kárpitozott felületek tisztítására összpontosít, például kanapék, fotelok, székek vagy egyéb textilborítású elemek esetén. A megfelelő tisztítási mód kiválasztása a szennyeződés típusától, az anyagtól és a felület érzékenységétől függ.\n\nMunkavégzés előtt érdemes megadni a bútor típusát, a kárpit anyagát, a foltok jellegét és azt, volt-e korábbi tisztítás vagy kezelés a felületen. Fontos előre egyeztetni a hozzáférést, a darabszámot és azt is, hogy a tisztítás milyen körülmények között történjen, különösen érzékeny textileknél.",
+      "metaTitle": "Kárpittisztítás és vegytisztítás",
+      "metaDescription": "Kárpitok és textilbútorok tisztítása anyaghoz és szennyeződéshez igazodva, otthoni vagy üzleti felhasználásra.",
+      "keywords": "kárpittisztítás, vegytisztítás kárpitra, kanapé tisztítás, szövetbútor tisztítás, fotel tisztítás",
+      "slug": "karpittisztitas-vegytisztitas"
+    },
+    "category:viragbolt-es-florista": {
+      "name": "Virágbolt és florista",
+      "shortDescription": "Vágott és cserepes virágok, alkalmi csokrok és virágkompozíciók készítésével és értékesítésével foglalkozó kategória.",
+      "description": "A virágbolt és florista kategória a virágkötészeti termékek készítését és értékesítését foglalja magában, a hétköznapi csokroktól az alkalmi összeállításokig. Ide tartozhatnak szezonális virágok, díszcsokrok, asztaldíszek vagy más, alkalomhoz igazított kompozíciók is.\n\nMegrendelés előtt érdemes egyeztetni az alkalmat, a kívánt színvilágot, a virágok típusát és azt, hogy csokor, koszorú vagy más összeállítás készül-e. Hasznos előre tisztázni az átadás időpontját, a méretigényt és azt is, szükség van-e külön csomagolásra vagy szállításra.",
+      "metaTitle": "Virágbolt és florista szolgáltatás",
+      "metaDescription": "Vágott és cserepes virágok, alkalmi csokrok és virágkompozíciók készítése és értékesítése különféle alkalmakra.",
+      "keywords": "virágbolt, florista, alkalmi csokor, virágkompozíció, virágkötészet",
+      "slug": "viragbolt-es-florista"
+    },
+    "category:szobai-novenyek": {
+      "name": "Szobai növények",
+      "shortDescription": "Beltéri növények választéka otthonokba és irodákba, a dekoráció és a gondozhatóság szempontjai szerint.",
+      "description": "A szobai növények kategória olyan beltéri növényeket tartalmaz, amelyek lakásokban, irodákban vagy más zárt terekben tarthatók. A választásnál fontos lehet a fényigény, az öntözési gyakoriság, a növény mérete és az, hogy mennyire illeszkedik a helyiség adottságaihoz.\n\nVásárlás előtt érdemes egyeztetni a rendelkezésre álló fényt, a helyiség hőmérsékletét, a kívánt növényméretet és a gondozási igényeket. Hasznos előre tisztázni azt is, hogy egyetlen növényről vagy több darabból álló összeállításról van-e szó, illetve szükség van-e kaspóra vagy ültetési javaslatra.",
+      "metaTitle": "Szobai növények otthonra és irodába",
+      "metaDescription": "Beltéri növények választéka lakásba és irodába, fényigény, méret és gondozhatóság szerint egyeztetve.",
+      "keywords": "szobai növények, beltéri növény, irodai növény, otthoni növényválasztás, dísznövény beltérre",
+      "slug": "szobai-novenyek"
+    },
+    "category:kerti-viragok": {
+      "name": "Kerti virágok",
+      "shortDescription": "Kertbe ültethető virágok kategóriája szezonális és tartós megoldásokkal díszkertekhez és ágyásokhoz.",
+      "description": "A kerti virágok olyan növények, amelyek ágyásokban, szegélyekben, virágládákban vagy más kültéri felületeken használhatók. A megfelelő fajta kiválasztásánál számít a napsütéses órák száma, a talaj állapota, az öntözési igény és az, hogy egynyári vagy hosszabb életciklusú növényre van szükség.\n\nMegrendelés előtt érdemes egyeztetni a kert fekvését, a talaj típusát, a kívánt színvilágot és az ültetési időpontot. Fontos előre tisztázni azt is, hogy kisebb mennyiségről vagy nagyobb összetételről van-e szó, illetve szükség van-e további növényválasztási segítségre.",
+      "metaTitle": "Kerti virágok választéka",
+      "metaDescription": "Kertbe ültethető virágok szezonális és tartós megoldásokkal, a kert adottságaihoz és a kívánt látványhoz igazítva.",
+      "keywords": "kerti virágok, virágágyás növények, egynyári virágok, kertbe ültethető virág, kültéri dísznövény",
+      "slug": "kerti-viragok"
+    },
+    "category:diszcserjek-es-bokrok": {
+      "name": "Díszcserjék és bokrok",
+      "shortDescription": "Kertekbe, udvarokba és közterekre szánt díszcserjék és bokrok választéka formáért, színért és térhatásért.",
+      "description": "A díszcserjék és bokrok kategória olyan növényeket foglal magában, amelyek szerkezetet, színt és térformát adnak a kertnek vagy udvarnak. Ezek a növények önálló elemként, sövényként vagy más növények mellett is használhatók, ezért a választásnál számít a növekedési forma és a végleges méret.\n\nVásárlás vagy rendelés előtt célszerű egyeztetni a hely adottságait, a napsütés viszonyait, a talajtípust és azt, hogy milyen magasságú, formájú növényre van szükség. Fontos előre tisztázni, hogy egyes darabokra vagy nagyobb mennyiségre van igény, illetve milyen ültetési célhoz kell igazítani a növényeket.",
+      "metaTitle": "Díszcserjék és bokrok kertbe",
+      "metaDescription": "Kertekbe és udvarokba szánt díszcserjék, bokrok és sövényalapok, méret, forma és helyigény szerint választva.",
+      "keywords": "díszcserjék, bokrok kertbe, sövénycserje, díszbokor választás, kertészeti cserjék",
+      "slug": "diszcserjek-es-bokrok"
+    },
+    "category:tuzifa-pellet-szallitas": {
+      "name": "Tüzifa/pellet szállítás",
+      "shortDescription": "Tűzifa és pellet házhoz vagy telephelyre szállításának kategóriája fűtési célú ömlesztett és csomagolt anyagokhoz.",
+      "description": "A tűzifa és pellet szállítás olyan szolgáltatás, amely fűtési célra szánt anyagok eljuttatását segíti a megadott címre. Ide tartozhat hasított fa, raklapos pellet vagy más, tüzeléshez előkészített anyag mozgatása és kiszállítása a megrendelő által megadott helyszínre.\n\nA rendelés előtt érdemes egyeztetni a mennyiséget, a csomagolás módját, a kiszállítás pontos címét és a lerakodás helyszíni feltételeit. Fontos tisztázni azt is, hogy van-e korlátozás a megközelíthetőségben, szükséges-e raklapos átadás, valamint milyen időpontban történjen a szállítás.",
+      "metaTitle": "Tűzifa és pellet szállítás",
+      "metaDescription": "Tűzifa és pellet kiszállítása otthonra vagy telephelyre, a mennyiség, csomagolás és lerakodási feltételek egyeztetésével.",
+      "keywords": "tűzifa szállítás, pellet szállítás, házhoz tűzifa, pellet kiszállítás, fűtőanyag házhoz",
+      "slug": "tuzifa-pellet-szallitas"
+    },
+    "category:kerti-foldmunkak": {
+      "name": "Kerti földmunkák",
+      "shortDescription": "Kerti tereprendezéshez, ásáshoz, földmozgatáshoz és alap-előkészítéshez kapcsolódó munkák kisebb és nagyobb udvarokban.",
+      "description": "A kerti földmunkák a kert előkészítését, szintezését, ásását, föld áthelyezését, talajcserét és kisebb tereprendezési feladatokat foglalhatnak magukban. Ilyen munka lehet ágyások kialakítása, gyepesítés előtti előkészítés, alapárok kézi vagy gépi megnyitása, illetve a termőföld rendezése. A pontos feladatot érdemes előre tisztázni, mert a gépi és kézi munka igénye, a föld elszállítása, valamint a hozzáférés a munkaidőt és a szervezést is befolyásolja.\n\nMegrendelés előtt egyezzenek meg a terület nagyságáról, a talaj állapotáról, a kitermelt anyag kezeléséről és arról is, hogy szükséges-e sitt- vagy földelszállítás. Hasznos előre tisztázni, hogy a munkaterületre be lehet-e jutni kisebb géppel, illetve vannak-e gyökerek, kövek vagy egyéb akadályok. Így a földmunka átláthatóbb, és könnyebb pontos feladatleírást adni.",
+      "metaTitle": "Kerti földmunkák, tereprendezés és ásás",
+      "metaDescription": "Kerti földmunkák, ásás, tereprendezés és földmozgatás. Előre tisztázandó a terület, az anyagkezelés és a gépi vagy kézi munka.",
+      "keywords": "kerti földmunkák, tereprendezés kertben, földmozgatás udvaron, ásási munkák kertben, kerti talajelőkészítés",
+      "slug": "kerti-foldmunkak"
+    },
+    "category:cipojavitas": {
+      "name": "Cipőjavítás",
+      "shortDescription": "Talpak, sarkak, varrások és egyéb kopások javítása, hogy a kedvenc cipő tovább használható maradjon.",
+      "description": "A cipőjavítás során a szakember a sérült, kopott vagy meglazult részek helyreállításával foglalkozik. Ide tartozhat a sarokcsere, talpragasztás, varrásjavítás, orr- és oldalsérülések kezelése, valamint a cipő formájának megőrzését segítő kisebb javítások. A munka típusa mindig a cipő anyagától és a sérülés mértékétől függ, ezért a pontos állapotfelmérés kulcsfontosságú.\n\nMielőtt leadná a cipőt, érdemes megbeszélni, mely részek javíthatók biztosan, és melyeknél inkább megelőző karbantartás javasolt. Tisztázza a kívánt javítási módot, az anyagok típusát és azt, hogy a cipő mindennapi használatra vagy alkalmi viselésre készül-e. Így könnyebb olyan megoldást választani, amely illeszkedik a cipő állapotához és a használati igényekhez.",
+      "metaTitle": "Cipőjavítás, talpcsere és sarokcsere",
+      "metaDescription": "Cipőjavítás kopott talpakhoz, sarkakhoz és varrásokhoz. Előre egyeztethető a javítás módja, az anyag és a cipő állapota.",
+      "keywords": "cipőjavítás, sarokcsere cipőn, talpjavítás, cipő varrás javítás, cipőkarbantartás",
+      "slug": "cipojavitas"
+    },
+    "category:orajavitas": {
+      "name": "Órajavítás",
+      "shortDescription": "Kvarc és mechanikus órák javítása, karbantartása, elemcsere és kisebb alkatrészcserék pontosan, óvatosan.",
+      "description": "Az órajavítás az óraszerkezet működésével, a tok és a szíj állapotával, valamint a pontosságot befolyásoló hibákkal foglalkozik. Lehet szó elemcseréről, szíj- vagy csatrögzítésről, tömítéscseréről, szerkezetellenőrzésről, illetve kisebb alkatrészek javításáról vagy cseréjéről. A feladat összetettsége nagyban függ attól, hogy kvarc vagy mechanikus szerkezetről van szó.\n\nLeadás előtt egyezzenek meg a hiba jellegéről, a kívánt javításról és arról is, ha az óra vízállósága vagy kényesebb kivitele miatt külön figyelmet igényel. Hasznos tisztázni, hogy csak alapkarbantartásra van szükség, vagy a pontos működés helyreállítása a cél. Így a javítás várható menete és a feladat terjedelme is egyértelműbb lesz.",
+      "metaTitle": "Órajavítás, elemcsere és óraszerkezet javítás",
+      "metaDescription": "Órajavítás kvarc és mechanikus órákhoz, elemcserével, szíjcserével és kisebb javításokkal. A feladatot előre érdemes tisztázni.",
+      "keywords": "óra javítás, elemcsere óra, mechanikus óra javítás, óraszíj csere, órakarbantartás",
+      "slug": "orajavitas"
+    },
+    "category:gyogymasszazs": {
+      "name": "Gyógymasszázs",
+      "shortDescription": "Célzott, ellazító és regeneráló masszázs izommerevség, feszülés és ülőmunka okozta panaszok esetén.",
+      "description": "A gyógymasszázs célja az izmok állapotának javítása, a feszültség oldása és a mozgáskomfort támogatása. A kezelés során a masszőr a problémás izomcsoportokra, merev területekre és túlterhelt szakaszokra koncentrálhat. Gyakran alkalmazzák ülőmunka, sportos igénybevétel vagy általános fáradtság esetén, amikor a test feszültségei már érezhetően zavaróvá válnak.\n\nIdőpont előtt egyezzenek meg a panaszok helyéről, az érzékeny pontokról és arról, hogy milyen intenzitású kezelés lenne megfelelő. Fontos tisztázni, ha van friss sérülés, erős fájdalom vagy egyéb olyan állapot, amely befolyásolhatja a kezelést. Így a masszázs célzottabb lehet, és a vendég is tudja, mire számíthat a kezelés során.",
+      "metaTitle": "Gyógymasszázs izomfeszülésre és feszültségre",
+      "metaDescription": "Gyógymasszázs izmok lazítására, feszültség oldására és regenerálódásra. Előre tisztázandó a panasz, az érzékenység és az intenzitás.",
+      "keywords": "gyógymasszázs, izomfeszülés oldás, hátmasszázs, regeneráló masszázs, ülőmunka miatti masszázs",
+      "slug": "gyogymasszazs"
+    },
+    "category:fodrasz-borbely": {
+      "name": "Fodrász/borbély",
+      "shortDescription": "Hajvágás, szakálligazítás, formázás és mindennapi frizurakészítés férfiaknak, nőknek és gyerekeknek.",
+      "description": "A fodrász/borbély szolgáltatás a haj és az arcszőrzet formázásához kapcsolódó alap- és stílusfeladatokat foglalja össze. Ide tartozhat a hajvágás, igazítás, hajmosás, szárítás, szakállvonal rendezése, kontúrformázás és egyszerűbb styling. A munka jellege attól függ, milyen frizurát vagy megjelenést szeretne az ügyfél, ezért a pontos elképzelés előre nagy segítség.\n\nIdőpont egyeztetésekor érdemes tisztázni a kívánt hajhosszt, a formázás módját, illetve azt is, ha szakálligazításra vagy különleges kontúrra van szükség. Hasznos előre megbeszélni, milyen legyen a végeredmény hétköznapi viseléshez vagy alkalmi megjelenéshez. Így a szolgáltatás jobban igazítható az arcvonásokhoz és a kívánt stílushoz.",
+      "metaTitle": "Fodrász és borbély szolgáltatás hajvágással",
+      "metaDescription": "Fodrász/borbély szolgáltatás hajvágáshoz, szakálligazításhoz és formázáshoz. A kívánt hossz, stílus és kontúr előre egyeztethető.",
+      "keywords": "fodrász szolgáltatás, borbély hajvágás, szakálligazítás, frizurakészítés, hajformázás",
+      "slug": "fodrasz-borbely"
+    },
+    "category:manikur-mukorom": {
+      "name": "Manikűr/műköröm",
+      "shortDescription": "Kézápolás, körömformázás, lakkozás és műköröm építés vagy töltés igény szerint, ápolt megjelenéshez.",
+      "description": "A manikűr/műköröm szolgáltatás a kéz és a körmök esztétikus ápolását, formázását és megerősítését jelenti. Ide tartozhat a körmök rövidítése, reszelése, bőrkezelés, lakkozás, gél lakk felvitele, műköröm építés vagy töltés. A munka részletei mindig az aktuális körömállapottól és a választott megjelenéstől függenek, ezért a kívánt forma és hossz előzetes egyeztetése fontos.\n\nMielőtt időpontot foglal, beszéljék meg, hogy természetes hatású vagy feltűnőbb köröm legyen-e a cél, illetve szükség van-e korábbi anyag eltávolítására. Érdemes tisztázni az érzékeny körmöket, a kért színt vagy díszítést, és azt is, hogy mindennapi használatra vagy alkalomra készül a munka. Így a végeredmény jobban illeszkedik az igényekhez.",
+      "metaTitle": "Manikűr és műköröm építés, töltés",
+      "metaDescription": "Manikűr, műköröm építés és töltés ápolt kézhez. A köröm forma, hossz és díszítés előre egyeztethető a kívánt hatás szerint.",
+      "keywords": "manikűr, műköröm építés, műköröm töltés, gél lakk, kézápolás",
+      "slug": "manikur-mukorom"
+    },
+    "category:muszempilla": {
+      "name": "Műszempilla",
+      "shortDescription": "Pillapótlás, pillasor sűrítés és természetes vagy látványos szempilla-hatás kialakítása egyéni igényekre.",
+      "description": "A műszempilla szolgáltatás a saját pillák megjelenésének sűrítésére, hosszabbítására és formázására szolgál. A munkafolyamat lehet természetes hatású, hangsúlyosabb vagy különleges ívű, attól függően, milyen összhatást szeretne az ügyfél. A felhelyezés típusa, a szálak sűrűsége és a végeredmény stílusa mind befolyásolja a munka jellegét.\n\nIdőpont előtt egyezzenek meg a kívánt pillastílusról, a sűrűségről és arról, hogy természetesebb vagy látványosabb eredmény legyen-e a cél. Fontos előre tisztázni az érzékenységet, a korábbi szempillaállapotot és azt is, ha töltésre vagy új felhelyezésre van szükség. Így a szolgáltatás pontosabban illeszthető az arcformához és a mindennapi viselethez.",
+      "metaTitle": "Műszempilla felhelyezés és pillasűrítés",
+      "metaDescription": "Műszempilla felhelyezés természetes vagy hangsúlyos hatáshoz. Előre egyeztethető a sűrűség, az ív és a kívánt stílus.",
+      "keywords": "műszempilla, pillasűrítés, szempillahosszabbítás, műszempilla felhelyezés, szempilla töltés",
+      "slug": "muszempilla"
+    },
+    "category:sminktetovalas": {
+      "name": "Sminktetoválás",
+      "shortDescription": "Tartós szemöldök-, szem- vagy ajaksmink kialakítása, finom vagy hangsúlyos megjelenéshez igazítva.",
+      "description": "A sminktetoválás a tartósabb sminkhatás kialakítását szolgálja a szemöldök, szem vagy ajkak területén. A munka lehet természetes hatású satírozás, kontúrkiemelés vagy határozottabb forma, a kívánt eredménytől függően. Mivel a technika a vonalvezetésről, színhatásról és a bőr adottságairól is szól, az előzetes konzultáció különösen fontos.\n\nA kezelés előtt érdemes megbeszélni a kívánt formai irányt, a színárnyalatot és azt is, hogy milyen erős vagy visszafogott eredményt szeretne az ügyfél. Hasznos tisztázni a korábbi tetoválást vagy meglévő sminkformát is, mert ezek befolyásolhatják a végeredményt. Így a munka a lehető legjobban igazítható az arcvonásokhoz és az elvárt stílushoz.",
+      "metaTitle": "Sminktetoválás szemöldökre, szemre és ajakra",
+      "metaDescription": "Sminktetoválás természetes vagy hangsúlyos hatáshoz szemöldökön, szemen vagy ajakon. Előre tisztázandó a forma, szín és intenzitás.",
+      "keywords": "sminktetoválás, szemöldök tetoválás, ajaktetoválás, tartós smink, szemhéj tetoválás",
+      "slug": "sminktetovalas"
+    },
+    "category:tetovalo-muvesz": {
+      "name": "Tetováló művész",
+      "shortDescription": "Egyedi minták, feliratok és testtetoválások megtervezése és elkészítése különböző stílusokban.",
+      "description": "A tetováló művész feladata az egyedi testtetoválás megtervezése és elkészítése a kiválasztott stílus szerint. Lehet szó apró mintáról, feliratról, részletes kompozícióról vagy több elemből álló motívumról. A munka része az elképzelés pontosítása, a méret és az elhelyezés meghatározása, valamint a minta vizuális kialakítása az ügyfél igényei alapján.\n\nMegrendelés előtt egyezzenek meg a minta témájáról, méretéről, elhelyezéséről és a kívánt stílusról, hogy a tetoválás illeszkedjen a testfelülethez. Fontos tisztázni, ha van korábbi tetoválás a közelben, vagy ha a minta finom vonalvezetést, árnyékolást vagy erősebb kontrasztot igényel. Így a közös tervezés átláthatóbb és pontosabb lehet.",
+      "metaTitle": "Tetováló művész egyedi minták és testtetoválás",
+      "metaDescription": "Tetováló művész egyedi mintákhoz, feliratokhoz és testtetoválásokhoz. A minta, méret, hely és stílus előre egyeztethető.",
+      "keywords": "tetováló művész, egyedi tetoválás, testtetoválás, mintatervezés tetováláshoz, feliratos tetoválás",
+      "slug": "tetovalo-muvesz"
+    },
+    "category:cukraszat-torta": {
+      "name": "Cukrászat/torta",
+      "shortDescription": "Egyedi torták, sütemények és alkalmi desszertek készítése ünnepekre, családi eseményekre és rendezvényekre.",
+      "description": "A cukrászat/torta kategória az ünnepi és hétköznapi édességek elkészítését foglalja magában, különösen a torták, szeletek és alkalmi desszertek terén. Ide tartozhat születésnapi torta, dísztorta, tematikus sütemény vagy egyszerűbb desszertasztalra való kínálat. A munka fő része az ízvilág, a méret, a díszítés és a felhasznált alapanyagok összehangolása az esemény jellegével.\n\nRendelés előtt érdemes egyeztetni az alkalom típusát, az adagok számát, a kívánt ízeket és a díszítés stílusát. Hasznos előre tisztázni, ha van egyedi minta, felirat vagy érzékeny összetevővel kapcsolatos igény. Így a torta és a desszert összhangban lehet az esemény hangulatával és a vendégkör elvárásaival.",
+      "metaTitle": "Cukrászat és tortarendelés egyedi alkalmakra",
+      "metaDescription": "Cukrászat és tortakészítés ünnepekre, születésnapokra és rendezvényekre. Előre egyeztethető az íz, méret, díszítés és a minta.",
+      "keywords": "cukrászat, tortarendelés, egyedi torta, ünnepi desszert, alkalmi sütemény",
+      "slug": "cukraszat-torta"
+    },
+    "category:vallalkozasi-grafika-logo": {
+      "name": "Vállalkozási grafika/logó",
+      "shortDescription": "Arculati és logótervek vállalkozásoknak, egységes megjelenéssel, nyomdai és online felhasználásra előkészítve.",
+      "description": "Vállalkozási grafika és logó készítése során a cél az, hogy a cég megjelenése könnyen felismerhető, egységes és a különböző felületeken is jól használható legyen. Ide tartozhat a logótervezés, arculati elemek kialakítása, névjegyhez, szórólaphoz, weboldalhoz vagy közösségi médiához illeszkedő grafika. Fontos előre egyeztetni a felhasználási célokat, a kívánt stílust, a színeket, a szöveges tartalmat és azt is, hogy milyen formátumban kell átadni a kész anyagokat.\n\nA munka megkezdése előtt érdemes pontosítani, hogy a megrendelés egy új arculatot, meglévő logó frissítését vagy csak egy-egy grafikai elem elkészítését jelenti-e. Hasznos tisztázni az átadandó fájlok körét, a módosítási köröket és a felhasználás helyeit, hogy a végeredmény valóban illeszkedjen a vállalkozás mindennapi kommunikációjához.",
+      "metaTitle": "Vállalkozási grafika és logó tervezés",
+      "metaDescription": "Logó- és arculattervezés vállalkozásoknak, nyomdai és online felhasználásra. Egyeztesse a stílust, célokat, színeket és átadási formátumokat.",
+      "keywords": "vállalkozási logó tervezés, céges arculat grafika, logó készítés vállalkozásnak, online és nyomdai grafika, arculati elemek tervezése",
+      "slug": "vallalkozasi-grafika-logo"
+    },
+    "category:eskuvoszervezo": {
+      "name": "Esküvőszervező",
+      "shortDescription": "Esküvőszervezés az ötletektől a lebonyolításig, időzítéssel, szolgáltatóegyeztetéssel és rendezett forgatókönyvvel.",
+      "description": "Az esküvőszervező feladata, hogy a nagy nap előkészítését átláthatóbbá tegye, és segítse a párokat a szolgáltatók, időpontok és programok összehangolásában. Ide tartozhat a helyszínnel kapcsolatos egyeztetés, a programterv összeállítása, a vendéglogisztika átgondolása és az egyes részfeladatok követése. A szervezés során fontos előre megbeszélni, hogy milyen eseményelemekre van szükség, mi az elsődleges stílusirány, és milyen feladatokat vesz át a szervező.\n\nA megbízás előtt érdemes tisztázni a szolgáltatási határokat, a kommunikáció módját, a határidőket és azt is, hogy a szervező csak tanácsot ad vagy a teljes folyamatot koordinálja. Hasznos, ha a pár megfogalmazza a prioritásokat, a vendégszámot és a kívánt napirendet, mert ezek alapján könnyebb összeállítani a gyakorlati menetrendet.",
+      "metaTitle": "Esküvőszervező a teljes esküvői előkészítéshez",
+      "metaDescription": "Esküvőszervezési segítség helyszínhez, programhoz és szolgáltatók egyeztetéséhez. Egyeztesse a feladatokat, határidőket és a menetrendet.",
+      "keywords": "esküvőszervezés teljes körűen, esküvői programterv, szolgáltatóegyeztetés esküvőre, esküvő szervezési segítség, nagy nap koordinálása",
+      "slug": "eskuvoszervezo"
+    },
+    "category:vofely-ceremoniamester": {
+      "name": "Vőfély/ceremóniamester",
+      "shortDescription": "Esküvői műsorvezetés, játékok, bejelentések és gördülékeny programvezetés a vendégekhez és a helyszínhez igazítva.",
+      "description": "A vőfély vagy ceremóniamester feladata, hogy az esküvői eseményeket jól követhetően vezesse, összefogja a programokat, és a vendégek számára is érthetővé tegye a menetrendet. A szerepkörbe tartozhat a köszöntés, a műsorok felkonferálása, a játékok vezetése és az időbeli átvezetések kezelése. Mielőtt a munka elkezdődik, fontos megbeszélni a stílust, a humor mértékét, a megszólításokat és azt, hogy milyen hagyományos vagy modern elemek kerüljenek a programba.\n\nÉrdemes előre tisztázni a pontos forgatókönyvet, az étkezésekhez és fotózáshoz igazított időpontokat, valamint azt is, kihez forduljon a szolgáltató kérdés esetén. A jól előkészített egyeztetés segít abban, hogy a műsorvezetés illeszkedjen a pár elképzeléséhez és a helyszín adottságaihoz.",
+      "metaTitle": "Vőfély és ceremóniamester esküvőre",
+      "metaDescription": "Esküvői vőfély vagy ceremóniamester programvezetéssel, bejelentésekkel és játékokkal. Egyeztesse a stílust, forgatókönyvet és időpontokat.",
+      "keywords": "vőfély esküvőre, ceremóniamester szolgáltatás, esküvői programvezetés, esküvői bejelentések, esküvői forgatókönyv",
+      "slug": "vofely-ceremoniamester"
+    },
+    "category:dj-hangtechnika": {
+      "name": "DJ/hangtechnika",
+      "shortDescription": "Zenei műsor és hangosítás rendezvényekre, az esemény jellegéhez, helyszínhez és technikai igényekhez igazítva.",
+      "description": "A DJ és hangtechnika kategória olyan rendezvényekhez kapcsolódik, ahol a zenei válogatás, a lejátszás és a hangosítás összehangolt kezelése fontos a jó hangulat és az érthető megszólalás miatt. Ide tartozhat a tánczene biztosítása, a beszédek aláfestése, valamint a mikrofonok és hangfalak használata is. A megbízás előtt érdemes egyeztetni a zenei stílust, a kívánt hangulatot, a rendezvény időtartamát és a helyszín technikai adottságait.\n\nHasznos előre átbeszélni, hogy milyen eszközökre van szükség, hol lesznek a csatlakozási pontok, és lesz-e külön igény beszédekhez, bemondásokhoz vagy háttérzenéhez. A pontos műsorvezetéshez a program menetrendje, a szünetek és a kiemelt időpontok is fontosak, mert ezek alapján tervezhető meg a zenei és technikai lebonyolítás.",
+      "metaTitle": "DJ és hangtechnika rendezvényekre",
+      "metaDescription": "DJ szolgáltatás és hangtechnika rendezvényre, tánchoz, beszédekhez és háttérzenéhez. Egyeztesse a zenei stílust és a technikai igényeket.",
+      "keywords": "DJ rendezvényre, hangtechnika bérlés rendezvényre, esküvői DJ és hangosítás, rendezvényhangosítás, zenei program lebonyolítás",
+      "slug": "dj-hangtechnika"
+    },
+    "category:fotos-videos": {
+      "name": "Fotós/videós",
+      "shortDescription": "Események és tartalmak képi rögzítése fotóval és videóval, előre egyeztetett helyszínnel, időzítéssel és stílussal.",
+      "description": "A fotós és videós szolgáltatás olyan helyzetekhez illik, amikor fontos a pillanatok igényes megörökítése, legyen szó rendezvényről, céges tartalomról vagy személyes alkalomról. A munka során a képi hangulat, a beállítások, a felvételek típusa és az utólagos felhasználás egyaránt lényeges. Mielőtt a felvétel elkészül, célszerű megbeszélni a kívánt stílust, a kulcsjeleneteket, a helyszíneket és azt is, hogy a kész anyag milyen célra lesz használva.\n\nFontos előre egyeztetni a felvételi időpontokat, a szereplőket, a szükséges engedélyeket a helyszínen és az átadandó tartalom formáját. Így elkerülhető, hogy hiányozzanak a fontos jelenetek, vagy a végső anyag ne illeszkedjen ahhoz, amire a megrendelő fel szeretné használni.",
+      "metaTitle": "Fotós és videós szolgáltatás eseményekre",
+      "metaDescription": "Fotó- és videófelvétel rendezvényre, céges tartalomhoz vagy személyes alkalomra. Egyeztesse a stílust, időpontot és az átadandó anyagot.",
+      "keywords": "fotós szolgáltatás rendezvényre, videós felvétel eseményre, céges fotó és videó, eseményfotózás, tartalomgyártás képben és videóban",
+      "slug": "fotos-videos"
+    },
+    "category:koltoztetes-tehertaxi": {
+      "name": "Költöztetés/tehertaxi",
+      "shortDescription": "Lakossági és kisebb áruszállítási feladatokhoz költöztetés és tehertaxi, rakodási igényekhez igazítva.",
+      "description": "A költöztetés és tehertaxi kategória olyan szállítási feladatokra vonatkozik, ahol bútorok, dobozok vagy egyéb nagyobb tárgyak mozgatása szükséges. A szolgáltatás része lehet a rakodás, a szállítás megszervezése és az útvonalhoz igazított lebonyolítás. A megbízás előtt érdemes pontosítani a szállítandó tételek mennyiségét, a kiindulási és érkezési címet, az emeleteket, valamint azt is, szükség lesz-e segítségre a pakolásnál.\n\nHasznos előre megbeszélni a hozzáférést, a parkolási lehetőségeket, a csomagolási állapotot és az időzítést, mert ezek nagyban befolyásolják a munka menetét. A pontos információk alapján könnyebb olyan megoldást választani, amely illeszkedik a szállítandó holmikhoz és a helyszínekhez.",
+      "metaTitle": "Költöztetés és tehertaxi megrendelésre",
+      "metaDescription": "Költöztetés és tehertaxi bútorokhoz, dobozokhoz és nagyobb tárgyakhoz. Egyeztesse a rakodást, címet, emeletet és az időzítést.",
+      "keywords": "költöztetés tehertaxival, bútor szállítás, rakodással együtt költöztetés, tehertaxi szolgáltatás, lakossági szállítás",
+      "slug": "koltoztetes-tehertaxi"
+    },
+    "category:futarszolgalat": {
+      "name": "Futárszolgálat",
+      "shortDescription": "Gyors kézbesítés és dokumentum- vagy csomagszállítás városon belül és azon kívül, előre egyeztetett átvétellel.",
+      "description": "A futárszolgálat olyan kézbesítési feladatokra használható, ahol fontos a gyors, célzott és követhető szállítás. Ide tartozhat dokumentumok, kisebb csomagok vagy sürgős küldemények továbbítása egyik pontról a másikra. A megbízás előtt érdemes megadni a pontos feladási és címzett adatokat, a csomag méretét, az átadási időt és azt, ha külön kezelést igényel a küldemény.\n\nA gördülékeny teljesítéshez fontos a hozzáférés, az átvételi kapcsolattartó és az esetleges időablak tisztázása. Ha előre ismert a küldemény jellege és a célpont, könnyebb olyan kézbesítési megoldást választani, amely illeszkedik az adott napi feladathoz.",
+      "metaTitle": "Futárszolgálat gyors kézbesítéshez",
+      "metaDescription": "Futárszolgálat dokumentumok és csomagok gyors kézbesítésére. Egyeztesse a feladási adatokat, címzettet, időpontot és a csomag méretét.",
+      "keywords": "futárszolgálat kézbesítés, sürgős csomagküldés, dokumentum futár, városi futárszolgálat, csomag átvétel és kézbesítés",
+      "slug": "futarszolgalat"
+    },
+    "category:nyelvtanar": {
+      "name": "Nyelvtanár",
+      "shortDescription": "Nyelvi fejlesztés egyénileg vagy kiscsoportban, beszédre, nyelvtanra, vizsgára vagy munkahelyi használatra fókuszálva.",
+      "description": "A nyelvtanár segíthet a nyelvi készségek fejlesztésében, legyen szó kezdő szintről, beszédgyakorlásról, nyelvtani ismétlésről vagy vizsgára készülésről. Az órák felépítése általában a tanuló céljaihoz igazodik, így a gyakorlás lehet kommunikációközpontú, feladatmegoldásra épülő vagy szókincsfejlesztő. A közös munka előtt fontos tisztázni a tanulási célt, a jelenlegi szintet, az órák rendszerességét és az alkalmazott tananyag jellegét.\n\nÉrdemes előre megbeszélni, hogy a hangsúly a szóbeli készségen, az íráskészségen vagy a munkához szükséges nyelvhasználaton legyen. A pontos célkitűzés segít abban, hogy az órák következetesen épüljenek egymásra, és a tanuló számára valóban hasznos gyakorlást adjanak.",
+      "metaTitle": "Nyelvtanár magánórákhoz és felkészüléshez",
+      "metaDescription": "Nyelvtanár egyéni fejlesztéshez, beszédgyakorláshoz és vizsgafelkészüléshez. Egyeztesse a szintet, célt, órarendet és tananyagot.",
+      "keywords": "nyelvtanár magánóra, idegennyelv oktatás, beszédgyakorlás nyelvből, vizsgafelkészítő nyelvóra, egyéni nyelvi fejlesztés",
+      "slug": "nyelvtanar"
+    },
+    "category:konyvelo": {
+      "name": "Könyvelő",
+      "shortDescription": "Céges és egyéni könyvelési feladatok, nyilvántartások és bevallások előkészítésével, rendszeres adminisztrációval.",
+      "description": "A könyvelő feladata a pénzügyi és számviteli nyilvántartások rendezett kezelése, valamint a kapcsolódó adminisztráció támogatása. Ide tartozhat a bizonylatok feldolgozása, a rendszeres kimutatások előkészítése és a bevallásokhoz szükséges adatok összegyűjtése. A közös munka megkezdése előtt érdemes tisztázni a vállalkozás típusát, a feladatok gyakoriságát, a szükséges dokumentumokat és azt, hogy milyen formában történik az adatátadás.\n\nHasznos előre megbeszélni, mely időszakokra vonatkozik a munka, milyen határidők vannak, és ki biztosítja a szükséges háttéranyagokat. Így a könyvelési feladatok átláthatóbban szervezhetők, és könnyebb a mindennapi ügyintézéshez illeszkedő együttműködést kialakítani.",
+      "metaTitle": "Könyvelő cégeknek és egyéni vállalkozóknak",
+      "metaDescription": "Könyvelő céges és egyéni adminisztrációhoz, nyilvántartásokhoz és bevallások előkészítéséhez. Egyeztesse a dokumentumokat és határidőket.",
+      "keywords": "könyvelő cégeknek, egyéni vállalkozás könyvelése, könyvelési adminisztráció, bevallások előkészítése, pénzügyi nyilvántartás",
+      "slug": "konyvelo"
+    },
+    "category:ugyved": {
+      "name": "Ügyvéd",
+      "shortDescription": "Jogi tanácsadás és képviselet különféle ügyekben, iratkezeléssel, szerződésekkel és egyeztetett eljárási lépésekkel.",
+      "description": "Az ügyvéd jogi kérdésekben nyújthat segítséget, legyen szó szerződésekről, vitás helyzetekről, képviseletről vagy jogi dokumentumok előkészítéséről. A feladat jellege az ügy típusától függően változhat, ezért fontos a pontos helyzetleírás, az iratok áttekintése és a célok meghatározása. A megbízás előtt érdemes összegyűjteni a kapcsolódó dokumentumokat, röviden összefoglalni az előzményeket, és tisztázni, mi a kívánt eredmény.\n\nHasznos előre egyeztetni a kommunikáció menetét, az időkeretet és azt, hogy milyen lépésekre lehet szükség az ügy kezeléséhez. A jól előkészített anyagok és a pontos információk segítik a hatékonyabb munkát és az átlátható együttműködést.",
+      "metaTitle": "Ügyvéd jogi tanácsadásra és képviseletre",
+      "metaDescription": "Ügyvéd jogi tanácsadáshoz, szerződésekhez és képviselethez. Egyeztesse az iratokat, az ügy részleteit és a szükséges lépéseket.",
+      "keywords": "ügyvéd jogi tanácsadás, szerződéses ügyek, jogi képviselet, iratellenőrzés, vitás ügyek kezelése",
+      "slug": "ugyved"
+    },
+    "category:ingatlankozvetito": {
+      "name": "Ingatlanközvetítő",
+      "shortDescription": "Lakás, ház vagy üzlethelyiség adásvételénél és bérbeadásánál segítő közvetítői szolgáltatás, az érdeklődők és az eladók összehangolásával.",
+      "description": "Az ingatlanközvetítő feladata, hogy összekapcsolja az eladókat, kiadókat és a kereső ügyfeleket, valamint segítse az ingatlan bemutatását, hirdetését és az érdeklődők szűrését. A szolgáltatás lakásokra, családi házakra, telkekre vagy üzlethelyiségekre is kiterjedhet, a megbízás tartalma szerint. Érdemes előre tisztázni a közvetítés pontos területét, a hirdetési csatornákat, a kommunikáció módját és azt, milyen feladatok tartoznak a megbízásba.\n\nMielőtt munkába kezd a közvetítő, egyeztessék a megbízás típusát, az ingatlan adatait, a megtekintések rendjét és a kapcsolatfelvétel szabályait. Fontos előre rögzíteni, hogy milyen dokumentumokra, alaprajzra vagy fotókra van szükség, illetve ki intézi az egyeztetéseket az érdeklődőkkel. Így átláthatóbb lesz az együttműködés, és könnyebb a folyamatot a felek elvárásaihoz igazítani.",
+      "metaTitle": "Ingatlanközvetítő szolgáltatás lakás, ház és üzlet esetén",
+      "metaDescription": "Ingatlanközvetítő segítség lakás, ház, telek vagy üzlethelyiség eladásához és bérbeadásához, egyeztetett megbízási feltételekkel.",
+      "keywords": "ingatlanközvetítő, lakás közvetítés, ház eladás segítés, ingatlan bérbeadás közvetítés, üzlethelyiség közvetítő",
+      "slug": "ingatlankozvetito"
+    },
+    "category:social-media-kezeles": {
+      "name": "Social Media kezelés",
+      "shortDescription": "Közösségi média oldalak tartalomkezelése, posztok ütemezése, alapvető kommunikáció és a márka online jelenlétének támogatása.",
+      "description": "A social media kezelés célja, hogy a felületek rendszeresen frissüljenek, és a márka egységesen jelenjen meg a közösségi csatornákon. Ide tartozhat a tartalomtervezés, a posztok elkészítése, az időzítés, valamint az üzenetek és hozzászólások kezelése a megbeszélt keretek között. A szolgáltatás jellemzően cégeknek, egyéni vállalkozóknak és kisebb márkáknak hasznos, amelyek rendszeres online jelenlétet szeretnének.\n\nMunkakezdés előtt érdemes pontosítani a célokat, a kezelt platformokat, a kommunikáció hangnemét és azt, ki biztosítja a szövegeket, képeket vagy videókat. Tisztázni kell az egyeztetés módját, az ellenőrzési köröket és azt is, milyen gyakran történik tartalomkészítés vagy publikálás. Így a feladatok átláthatóan szervezhetők, és könnyebb a tartalmat az üzleti célokhoz igazítani.",
+      "metaTitle": "Social Media kezelés cégeknek és márkáknak",
+      "metaDescription": "Social media kezelés tartalomtervezéssel, posztolással és alap kommunikációval, rendszeres online jelenlét támogatására.",
+      "keywords": "social media kezelés, közösségi média menedzsment, posztok kezelése, online tartalomkezelés, márkakommunikáció közösségi médiában",
+      "slug": "social-media-kezeles"
+    },
+    "category:kisallat-hotel": {
+      "name": "Kisállat hotel",
+      "shortDescription": "Kutyák és macskák ideiglenes elhelyezése felügyelettel, etetéssel és napi gondozással, a gazdi távollétének idejére.",
+      "description": "A kisállat hotel olyan szolgáltatás, ahol a háziállat ideiglenes elhelyezést és mindennapi gondozást kap a gazdi távollétében. A pontos ellátás a helyszíntől függően lehet külön kifutó, szoba, ketrecmentes tér vagy más, előre meghatározott elhelyezés. Fontos előre egyeztetni az állat szokásait, étrendjét, gyógyszereit, sétáltatási igényét és azt is, hogyan történik a napi rutin követése.\n\nMielőtt a foglalás megtörténik, tisztázzák az átadás-átvétel rendjét, a szükséges felszereléseket, a hozható tárgyakat és az állat egészségi állapotával kapcsolatos tudnivalókat. Érdemes előre átbeszélni, milyen információkat kell megadni a gazdinak, és hogyan zajlik az elérhetőség a tartózkodás alatt. Így a szállás és a gondozás is jobban illeszthető az állat megszokott napi rendjéhez.",
+      "metaTitle": "Kisállat hotel kutyáknak és macskáknak",
+      "metaDescription": "Kisállat hotel ideiglenes elhelyezéssel, etetéssel és napi gondozással kutyák és macskák számára a gazdi távollétében.",
+      "keywords": "kisállat hotel, kutyahotel, macskahotel, kisállat ideiglenes elhelyezés, állatfelügyelet utazás alatt",
+      "slug": "kisallat-hotel"
+    },
+    "category:kutyasetaltatas": {
+      "name": "Kutyasétáltatás",
+      "shortDescription": "Rendszeres vagy alkalmi kutyasétáltatás, amikor a gazdi elfoglalt, és a kutya mozgásra, figyelemre és biztonságos kíséretre szorul.",
+      "description": "A kutyasétáltatás során a megbízott személy a kutyát a megbeszélt útvonalon, időtartamban és tempóban viszi sétálni. A szolgáltatás hasznos lehet munkanapokon, utazás idején vagy olyan helyzetekben, amikor a gazdi átmenetileg nem tud elmenni a kutyával. A sétáltatás része lehet az alapvető fegyelem betartása, a pórázhasználat és az állat igényeihez igazodó mozgás.\n\nMielőtt a séták elkezdődnek, egyeztessék a kutya viselkedését, szokásait, terhelhetőségét, a kedvelt útvonalakat és az esetleges különleges kezelési tudnivalókat. Fontos előre tisztázni, ki adja a felszerelést, hogyan történik az átvétel, és milyen esetekben kell azonnal jelezni a gazdinak. Így a szolgáltatás biztonságosabban és kiszámíthatóbban szervezhető.",
+      "metaTitle": "Kutyasétáltatás megbízható napi segítségként",
+      "metaDescription": "Kutyasétáltatás rendszeres vagy alkalmi igényre, a kutya mozgásának, biztonságának és napi rutinjának támogatására.",
+      "keywords": "kutyasétáltatás, kutyasétáltató szolgáltatás, napi kutyaséta, kutya mozgás biztosítása, pórázos kutyaséta",
+      "slug": "kutyasetaltatas"
+    },
+    "category:allatorvos": {
+      "name": "Állatorvos",
+      "shortDescription": "Háziállatok vizsgálata, kezelése és alapvető egészségügyi ellátása, betegség, sérülés vagy megelőző kontroll esetén.",
+      "description": "Az állatorvos háziállatok egészségügyi vizsgálatával, panaszok kivizsgálásával és különféle kezelési feladatokkal foglalkozik. A szolgáltatás része lehet az általános állapotfelmérés, a tünetek értékelése, az alapvető ellátás és az utókövetés a megbeszélt esetekben. Hasznos lehet rutinvizsgálatnál, hirtelen jelentkező problémáknál vagy olyan helyzetben, amikor az állat állapotát szakembernek kell megítélnie.\n\nIdőpont egyeztetése előtt célszerű összeszedni a tünetek leírását, az állat korábbi előzményeit, az étkezési és viselkedési változásokat, valamint minden releváns információt. Fontos előre tisztázni, milyen vizsgálatra van szükség, mit vigyen magával a gazdi, és hogyan történik a további teendők egyeztetése. Így a vizit célzottabban szervezhető, és a kezelés menete átláthatóbb lesz.",
+      "metaTitle": "Állatorvos háziállatok vizsgálatához és kezeléséhez",
+      "metaDescription": "Állatorvos háziállatok vizsgálatához, kezeléséhez és kontrolljához, tünetek alapján egyeztetett egészségügyi ellátással.",
+      "keywords": "állatorvos, háziállat vizsgálat, kutya kezelés, macska egészségügyi ellátás, állatorvosi kontroll",
+      "slug": "allatorvos"
+    },
+    "category:kutyakozmetika": {
+      "name": "Kutyakozmetika",
+      "shortDescription": "Kutyák szőrápolása, fürdetése, nyírása és higiéniai rendbetétele, az állat fajtájához és állapotához igazítva.",
+      "description": "A kutyakozmetika feladata a kutya tisztán tartása, szőrének ápolása és az általános higiénia támogatása. A szolgáltatás magában foglalhat fürdetést, szárítást, fésülést, nyírást, karmok rendezését és az érzékeny területek körüli óvatos ápolást. A munkafolyamat a kutya szőrtípusához, méretéhez és viselkedéséhez igazítható, ezért fontos a pontos igények előzetes ismerete.\n\nMielőtt az ápolás elkezdődik, érdemes tisztázni, milyen állapotban van a szőrzet, van-e csomósodás, bőrérzékenység vagy félelem bizonyos kezelésektől. Egyeztessék a kért szolgáltatási elemeket, az elvárt formát és a kutya tűrőképességét, hogy a kezelés a lehető legkényelmesebb legyen. Így könnyebb a kozmetikai munka menetét a gazdi és az állat igényeihez igazítani.",
+      "metaTitle": "Kutyakozmetika szőrápolásra és higiéniai nyírásra",
+      "metaDescription": "Kutyakozmetika fürdetéssel, fésüléssel, nyírással és higiéniai ápolással, a kutya szőrtípusához igazítva.",
+      "keywords": "kutyakozmetika, kutyaszőr ápolás, kutyanyírás, kutyafürdetés, higiéniai kutyakozmetika",
+      "slug": "kutyakozmetika"
+    },
+    "category:kutyatrening": {
+      "name": "Kutyatréning",
+      "shortDescription": "Viselkedésformálás és alapengedelmesség fejlesztése kutyáknak, egyéni vagy csoportos gyakorlással a mindennapi együttéléshez.",
+      "description": "A kutyatréning célja, hogy a kutya jobban reagáljon az alapvető utasításokra, és könnyebben kezelhető legyen a hétköznapi helyzetekben. A foglalkozások kiterjedhetnek pórázkezelésre, behívásra, nyugodt viselkedésre, szocializációra vagy egyes problémás szokások alakítására. A tréning egyéni vagy csoportos formában is történhet, a kutya életkorához és viselkedéséhez igazítva.\n\nA kezdés előtt érdemes pontosan átbeszélni, mi a cél, milyen viselkedési nehézségek vannak, és milyen eszközök vagy módszerek használhatók. Fontos rögzíteni az alkalmak menetét, a gazdi feladatait otthon, valamint azt, hogyan követhető a fejlődés. Így a tréning nemcsak az alkalmak alatt, hanem a mindennapi gyakorlásban is követhetőbbé válik.",
+      "metaTitle": "Kutyatréning alapengedelmesség és viselkedésfejlesztés",
+      "metaDescription": "Kutyatréning alapengedelmességhez, pórázkezeléshez és viselkedésformáláshoz, a kutya napi együttélésének támogatására.",
+      "keywords": "kutyatréning, kutya alapengedelmesség, kutya viselkedésjavítás, pórázfegyelem tréning, kutyanevelési foglalkozás",
+      "slug": "kutyatrening"
+    },
+    "category:pralnia": {
+      "name": "Pralnia",
+      "shortDescription": "Textíliák mosása, tisztítása, szárítása és rendezettségének helyreállítása, személyes vagy üzleti használatra.",
+      "description": "A Pralnia szolgáltatás a különféle textíliák tisztítását és rendezett állapotba hozását jelenti, például ruházat, ágynemű vagy egyéb mosható anyagok esetén. A feladat lehet rendszeres háztartási segítség vagy nagyobb mennyiségű textília kezelése is, a megbeszélt igények szerint. Fontos előre tisztázni, mely anyagok tartoznak a megbízásba, milyen tisztítási mód szükséges, és van-e külön kezelést igénylő darab.\n\nMielőtt átadásra kerülnek a textíliák, érdemes egyeztetni a darabok típusát, az esetleges szennyeződéseket, a kívánt kezelési sorrendet és az átvétel módját. Hasznos előre megbeszélni azt is, hogy a szolgáltatás csak tisztításra, vagy kiegészítő rendezésre és csomagolásra is kiterjed-e. Így a folyamat átláthatóbb és a feladatok könnyebben szervezhetők.",
+      "metaTitle": "Pralnia textíliák tisztításához és rendezéséhez",
+      "metaDescription": "Pralnia szolgáltatás ruhák, ágyneműk és egyéb textíliák tisztítására, szárítására és rendezett visszaadására.",
+      "keywords": "Pralnia, textiltisztítás, ruhamosás, ágynemű tisztítás, mosási szolgáltatás",
+      "slug": "pralnia"
+    },
+    "category:sirgondozas": {
+      "name": "Sírgondozás",
+      "shortDescription": "Sírhelyek rendszeres rendben tartása, tisztítása, gyomtalanítása és az emlékhely ápolása, alkalmi vagy visszatérő feladatként.",
+      "description": "A sírgondozás a sírhelyek tisztán tartását, rendezését és esztétikus állapotának fenntartását jelenti. A szolgáltatás magában foglalhatja a levél- és szennyeződéseltávolítást, a gyommentesítést, az elszáradt virágok eltávolítását és az emlékhely körüli alapvető ápolást. Alkalmi rendbetételre és rendszeres gondozásra is kérhető, az emlékhely állapotától és az igényektől függően.\n\nMunkakezdés előtt érdemes pontosítani, milyen gyakran történjen a gondozás, melyik sírhely tartozik a feladathoz, és milyen teendőket kérnek minden alkalommal. Tisztázni kell azt is, van-e külön kérés virágokkal, mécsesekkel vagy díszítéssel kapcsolatban, illetve mi történjen az eltávolított növényi maradványokkal. Így a szolgáltatás méltó és kiszámítható módon szervezhető.",
+      "metaTitle": "Sírgondozás sírhelyek tisztításához és ápolásához",
+      "metaDescription": "Sírgondozás sírok tisztítására, gyomtalanítására és rendszeres rendben tartására, alkalmi vagy visszatérő megbízással.",
+      "keywords": "sírgondozás, sírhely tisztítás, sír rendezés, gyomtalanítás sírnál, emlékhely ápolás",
+      "slug": "sirgondozas"
+    },
+    "category:bebiszitter": {
+      "name": "Bébiszitter",
+      "shortDescription": "Gyermekfelügyelet otthon vagy megbeszélt helyszínen, játékos, figyelmes és biztonságos jelenléttel a család napi teendőihez.",
+      "description": "A bébiszitter feladata a gyermekek felügyelete, elfoglalása és a napi rutin támogatása a szülők távollétében. A szolgáltatás lehet alkalmi vagy rendszeres, és kiterjedhet játékra, étkezés körüli segítségre, alvás előtti rutinra vagy a gyermek mellett maradásra a megbeszélt időtartamban. A pontos feladatkör mindig a család igényeihez és a gyermek korához igazodik.\n\nMielőtt a felügyelet elkezdődik, fontos egyeztetni a napirendet, az étkezési szokásokat, az alvási rendet, az elérhetőségeket és azokat a helyzeteket, amelyekben különösen gyors visszajelzés szükséges. Érdemes előre megbeszélni, milyen feladatok tartoznak bele a szolgáltatásba, és mi az, amit a szülők külön kérnek vagy kizárnak. Így a gyermekfelügyelet biztonságosabban és kiszámíthatóbban szervezhető.",
+      "metaTitle": "Bébiszitter gyermekfelügyelet otthon és alkalmi segítséghez",
+      "metaDescription": "Bébiszitter gyermekfelügyeletre otthon vagy megbeszélt helyszínen, a család napi teendőihez igazított figyelmes segítséggel.",
+      "keywords": "bébiszitter, gyermekfelügyelet, otthoni gyerekfelügyelet, alkalmi babysitter, esti gyermekvigyázás",
+      "slug": "bebiszitter"
+    },
+    "child:asztalos:butorok-meretre": {
+      "name": "Bútorok méretre",
+      "shortDescription": "Egyedi méretre gyártott bútorok lakásba vagy irodába, a hely adottságaihoz igazítva, pontos tervezéssel és összehangolt anyagválasztással.",
+      "description": "A méretre készített bútorok olyan megoldást adnak, amely pontosan illeszkedik a rendelkezésre álló helyhez, a tárolási igényekhez és a használati szokásokhoz. Ide tartozhatnak polcrendszerek, komódok, szekrények, munkapultok vagy más egyedi elemek, különböző anyagokból és felületkezeléssel. Előnyük, hogy a szabad falfelületek és nehezen kihasználható sarkok is jól tervezhetők.",
+      "metaTitle": "Bútorok méretre - egyedi asztalos megoldások",
+      "metaDescription": "Méretre készített bútorok pontosan a hely adottságaihoz. Tervezés, anyagok, osztások és szerelési részletek egyeztetése megrendelés előtt.",
+      "keywords": "méretre készített bútorok, egyedi asztalos bútor, beépített bútor tervezés, lakásbútor egyedi méretben, irodai bútor készítés",
+      "slug": "butorok-meretre"
+    },
+    "child:asztalos:konyhabutor": {
+      "name": "konyhabútor",
+      "shortDescription": "Egyedi konyhabútor készítés a főzéshez és tároláshoz igazítva, praktikus elrendezéssel, munkafelületekkel és géphelyekkel.",
+      "description": "A konyhabútor tervezésekor a tárolási igény, a főzőzóna, a munkapult mérete és a beépíthető gépek elhelyezése a legfontosabb szempont. Az egyedi kialakítás segít kihasználni a rendelkezésre álló teret, akár kis, akár nagyobb konyháról van szó. Választható többféle front, munkalap, belső osztás és kiegészítő megoldás is, a használat ritmusához igazítva. Megrendelés előtt egyeztetni érdemes a pontos méreteket, a gépek típusát, a nyitási irányokat és a kívánt tárolási rendet.",
+      "metaTitle": "konyhabútor készítés egyedi méretre",
+      "metaDescription": "Egyedi konyhabútor a térhez és a gépekhez igazítva. A méretek, frontok, munkalap és tárolási megoldások előzetes egyeztetése fontos.",
+      "keywords": "egyedi konyhabútor, konyhabútor készítés, beépített konyhabútor, kis konyha bútor tervezés, konyhai tároló megoldások",
+      "slug": "konyhabutor"
+    },
+    "child:asztalos:beepitett-szekrenyek": {
+      "name": "beépített szekrények",
+      "shortDescription": "Helytakarékos beépített szekrények falfülkébe, előszobába vagy hálóba, pontos méretfelvétellel és praktikus belső kialakítással.",
+      "description": "A beépített szekrények segítenek a rendelkezésre álló hely maximális kihasználásában, különösen szabálytalan alaprajz vagy szűk közlekedő esetén. A kivitelezésnél fontos a pontos méretvétel, a belső polcok és akasztórudak elrendezése, valamint az ajtók nyitási módja. Készülhet tolóajtós vagy nyíló kivitelben, különböző frontokkal és belső kiegészítőkkel. Megrendelés előtt érdemes rögzíteni a beépítés helyét, a tárolandó tárgyak körét és a nyithatóság szabad helyigényét.",
+      "metaTitle": "Beépített szekrények egyedi tervezéssel",
+      "metaDescription": "Beépített szekrények pontos méretre, falfülkébe vagy előszobába. Belső osztások, ajtótípusok és tárolási igények előzetes egyeztetése.",
+      "keywords": "beépített szekrény készítés, egyedi szekrény falfülkébe, tolóajtós beépített szekrény, előszobai beépített szekrény, hálószobai tároló szekrény",
+      "slug": "beepitett-szekrenyek"
+    },
+    "child:asztalos:gardrob": {
+      "name": "gardrób",
+      "shortDescription": "Egyedi gardróbmegoldások ruhák, cipők és kiegészítők rendezett tárolására, a szoba méretéhez és használatához igazítva.",
+      "description": "A gardrób kialakításánál a tárolandó ruhák mennyisége, a szezonális elrendezés és a helyiség adottságai határozzák meg a belső felépítést. Kérhető polcos, akasztós vagy kombinált megoldás, valamint tükrös vagy tolóajtós kivitel is. Egy jól megtervezett gardrób segít áttekinthetővé tenni a mindennapi használatot, és csökkenti a kihasználatlan területeket. Megrendelés előtt egyeztetni kell a pontos méreteket, a belső osztásokat, az ajtók típusát és a tárolási szokásokat.",
+      "metaTitle": "Gardrób készítés egyedi méretre",
+      "metaDescription": "Egyedi gardrób ruhák és kiegészítők rendezett tárolására. Méretek, belső osztás, ajtótípus és tárolási igények egyeztetése szükséges.",
+      "keywords": "egyedi gardrób készítés, beépített gardrób, tolóajtós gardrób, hálószobai gardrób tervezés, ruhatároló szekrény",
+      "slug": "gardrob"
+    },
+    "child:asztalos:irodabutor": {
+      "name": "irodabútor",
+      "shortDescription": "Praktikus irodabútorok munkához, irattároláshoz és rendezett térhez, a helyiség funkcióihoz és munkafolyamataihoz igazítva.",
+      "description": "Az irodabútor tervezésekor a munkafelület mérete, az irattárolás, a kábelek elvezetése és a kényelmes használat kerül előtérbe. Egyedi megoldásként készülhet íróasztal, tároló, polcrendszer vagy teljes munkaállomás, otthoni és üzleti környezetbe is. A megfelelő elrendezés támogatja a rendezett, átlátható munkateret. Megrendelés előtt célszerű egyeztetni a szükséges funkciókat, a rendelkezésre álló helyet, az eszközök méreteit és a tárolási igényeket.",
+      "metaTitle": "Irodabútor készítés egyedi elrendezéssel",
+      "metaDescription": "Egyedi irodabútor munkaállomáshoz és tároláshoz. A méretek, funkciók, kábelkezelés és irattárolás előzetes egyeztetése ajánlott.",
+      "keywords": "egyedi irodabútor, irodai asztal készítés, munkaállomás bútor, irattároló bútor irodába, home office bútor",
+      "slug": "irodabutor"
+    },
+    "child:asztalos:nappali-es-sanyaszoba": {
+      "name": "nappali és sanyaszoba",
+      "shortDescription": "Nappali és sanyaszoba egyedi bútorozása, tárolókkal, polcokkal és használati zónákkal a hely sajátosságai szerint.",
+      "description": "A nappali és sanyaszoba bútorozása során a tér többféle funkcióját kell összehangolni: tárolás, kiemelt felületek, dekorációs elemek és mindennapi használat. Egyedi kialakítással készülhet nappali szekrénysor, TV-fal, polcrendszer vagy más tárolóelem, a hely adottságaihoz igazítva. A sanyaszoba esetén a név szerinti megnevezés megőrzésével kell számolni, és a tervezésnél ugyancsak a méretek, a használati cél és a beépítési környezet a döntő. Megrendelés előtt rögzíteni kell a pontos funkciókat, az elhelyezendő tárgyak körét és a kívánt anyagokat.",
+      "metaTitle": "nappali és sanyaszoba bútorok egyedileg",
+      "metaDescription": "Nappali és sanyaszoba egyedi bútorai tároláshoz és használathoz. Funkciók, méretek, elrendezés és anyagok előzetes egyeztetése fontos.",
+      "keywords": "nappali bútor egyedi készítés, TV-fal bútor, polcrendszer nappaliba, egyedi tároló nappaliba, sanyaszoba bútor",
+      "slug": "nappali-es-sanyaszoba"
+    },
+    "child:asztalos:furdoszobabutor": {
+      "name": "fürdőszobabútor",
+      "shortDescription": "Fürdőszobabútorok nedvességtűrő anyagokkal, mosdóhoz és tároláshoz igazított elrendezéssel, a helyhez pontosan méretezve.",
+      "description": "A fürdőszobabútor tervezésénél a pára, a víz közelsége és a korlátozott hely miatt különösen fontos az anyagválasztás és a szerelési megoldás. Készülhet mosdó alatti szekrény, felső tároló, tükrös szekrény vagy egyéb egyedi elem, a helyiség méretéhez igazítva. A használhatóságot a jó belső osztás és a könnyen tisztítható felületek is befolyásolják. Megrendelés előtt érdemes egyeztetni a mosdó méretét, a csatlakozások helyét, a nyithatóságot és a kívánt tárolókapacitást.",
+      "metaTitle": "Fürdőszobabútor készítés egyedi méretre",
+      "metaDescription": "Fürdőszobabútor a mosdóhoz és a helyhez igazítva. Anyagok, csatlakozások, méretek és tárolási igények előzetes egyeztetése ajánlott.",
+      "keywords": "fürdőszobabútor készítés, mosdó alatti szekrény, egyedi fürdőszobai tároló, tükrös fürdőszobaszekrény, nedvességtűrő bútor",
+      "slug": "furdoszobabutor"
+    },
+    "child:asztalos:egyedi-fa-ajtok-ablakok": {
+      "name": "egyedi fa ajtók/ablakok",
+      "shortDescription": "Egyedi fa ajtók és ablakok méretre készítve, a nyílászáró nyitási módjához, stílusához és beépítési méreteihez igazítva.",
+      "description": "Az egyedi fa ajtók és ablakok akkor jelentenek jó megoldást, ha eltérő méret, különleges forma vagy meglévő építészeti adottság indokolja a gyártást. A kivitel során fontos a pontos méretvétel, a nyitás iránya, az üvegezés igénye és a felületkezelés. A fa természetes megjelenése sokféle stílushoz illeszkedik, és belső terekben, valamint nyílászáróként is használható. Megrendelés előtt tisztázni kell a méreteket, a beépítési környezetet, a vasalatigényt és a kívánt megjelenést.",
+      "metaTitle": "Egyedi fa ajtók és ablakok készítése",
+      "metaDescription": "Egyedi fa ajtók és ablakok méretre, a beépítéshez és stílushoz igazítva. Méretek, nyitás, üvegezés és felületkezelés egyeztetése szükséges.",
+      "keywords": "egyedi fa ajtók, méretre készített fa ablakok, fa nyílászáró készítés, belső faajtó gyártás, egyedi ablak és ajtó",
+      "slug": "egyedi-fa-ajtok-ablakok"
+    },
+    "child:asztalos:lepcsok-es-korlatok": {
+      "name": "lépcsők és korlátok",
+      "shortDescription": "Egyedi lépcsők és korlátok lakó- vagy üzleti terekbe, a belmagassághoz, közlekedéshez és térformához igazítva.",
+      "description": "A lépcsők és korlátok kialakítása során a helyszín méretei, a közlekedési útvonal és a használat kényelme határozza meg a megoldást. Készülhet egyenes, fordulós vagy helytakarékos kivitel, hozzá illeszkedő korláttal és burkolattal. A tervezésnél fontos a pontos mérés, a fokok kiosztása, a kapaszkodó magassága és az anyagok összehangolása. Megrendelés előtt rögzíteni kell a beépítés helyét, a kívánt formát, a felületkezelést és a szerkezeti kialakítást.",
+      "metaTitle": "Lépcsők és korlátok egyedi kivitelben",
+      "metaDescription": "Egyedi lépcsők és korlátok a térhez és használathoz igazítva. Méretek, forma, fokkiosztás és anyagválasztás egyeztetése szükséges.",
+      "keywords": "egyedi lépcső készítés, fa korlát gyártás, beltéri lépcső megoldás, helytakarékos lépcső, lépcső és korlát tervezés",
+      "slug": "lepcsok-es-korlatok"
+    },
+    "child:asztalos:parketta-es-laminalt-padlo": {
+      "name": "parketta és laminált padló",
+      "shortDescription": "Parketta és laminált padló fektetése, a helyiség adottságaihoz, aljzatához és használati terheléséhez igazított kivitelezéssel.",
+      "description": "A parketta és a laminált padló kiválasztásánál a helyiség funkciója, a kopásállóság igénye és az aljzat állapota a legfontosabb szempontok. A munka része lehet az előkészítés, a burkolat fektetése, a hézagok kialakítása és a szegélyezés. Egy jól megválasztott padlóburkolat javítja a tér megjelenését és a használhatóságot is. Megrendelés előtt egyeztetni kell az aljzat egyenletességét, a burkolat típusát, a csatlakozó felületeket és a kívánt mintázatot.",
+      "metaTitle": "Parketta és laminált padló fektetés",
+      "metaDescription": "Parketta és laminált padló kivitelezés a hely és az aljzat szerint. Burkolattípus, előkészítés, szegélyezés és csatlakozások egyeztetése fontos.",
+      "keywords": "parketta fektetés, laminált padló lerakás, padlóburkolat kivitelezés, aljzat előkészítés padlóhoz, szegélyléc szerelés",
+      "slug": "parketta-es-laminalt-padlo"
+    },
+    "child:asztalos:terasz-eloteto": {
+      "name": "terasz/előtető",
+      "shortDescription": "Teraszok és előtetők faelemeinek készítése, javítása és méretre igazítása a kültéri használat igényeihez.",
+      "description": "A terasz/előtető asztalos munka során az építmény fa szerkezeti és burkolati elemei készülnek, javulnak vagy cserélődnek. Ide tartozhat a váz, a burkolat, a korlát, az árnyékoló részletek és a meglévő szerkezetek megerősítése is. A cél a tartós, esztétikus és a környezethez illeszkedő kültéri megoldás, amely jól használható a mindennapokban.\n\nMunka előtt érdemes egyeztetni a pontos méreteket, az anyagfajtát, a felületkezelést, a csatlakozási pontokat és azt is, hogy új elem készül-e vagy meglévő kerül javításra. Fontos tisztázni a helyszíni adottságokat, a vízelvezetést, az árnyékolási igényt és a befejező munkák körét, hogy a kivitelezés ütemezése és tartalma egyértelmű legyen.",
+      "metaTitle": "Terasz és előtető asztalos munka",
+      "metaDescription": "Terasz és előtető fa szerkezetek készítése, javítása és méretre igazítása. Egyeztethető anyag, méret, felületkezelés és kivitelezési tartalom.",
+      "keywords": "terasz előtető készítés, fa előtető javítás, kültéri fa szerkezet asztalos, teraszburkolat és váz, egyedi előtető asztalos munka",
+      "slug": "terasz-eloteto"
+    },
+    "child:asztalos:kerti-butor": {
+      "name": "kerti bútor",
+      "shortDescription": "Kerti bútorok készítése, javítása és összeszerelése tartós kültéri használatra, méretre és igényre igazítva.",
+      "description": "A kerti bútor asztalos szolgáltatás kültéri ülő- és tárolóbútorok készítésére, javítására és alkatrészcseréjére irányul. Ide tartozhatnak padok, asztalok, ládák, napágyak vagy más egyedi darabok, amelyeknél fontos a stabil szerkezet és a megfelelő felületkezelés. A munka célja, hogy a bútor a használati igényhez és a kert adottságaihoz is jól illeszkedjen.\n\nMegrendelés előtt érdemes tisztázni a méreteket, a választott faanyagot, a kültéri védelmet, a mozgathatóságot és azt, hogy kész termékről vagy egyedi gyártásról van-e szó. Hasznos előre megbeszélni a javítandó részeket, a szállítás módját és a végső kialakítást, hogy a bútor valóban a tervezett használatra készüljön.",
+      "metaTitle": "Kerti bútor készítés és javítás",
+      "metaDescription": "Kerti bútorok készítése, javítása és összeszerelése. Egyedi méret, faanyag, felületkezelés és kültéri használat szerint egyeztethető.",
+      "keywords": "kerti bútor készítés, fa kerti bútor javítás, egyedi kültéri bútor asztalos, kertibútor összeszerelés, kültéri fa bútor",
+      "slug": "kerti-butor"
+    },
+    "child:asztalos:butorjavitas": {
+      "name": "bútorjavítás",
+      "shortDescription": "Megkopott, sérült vagy meglazult bútorok javítása, szerkezeti helyreállítása és használhatóságának visszaállítása.",
+      "description": "A bútorjavítás során asztalos javítja a meglazult kötéseket, törött elemeket, sérült éleket, frontokat vagy egyéb szerkezeti részeket. A munka kiterjedhet régi és modern bútorokra is, legyen szó asztalról, székről, szekrényről vagy polcról. A cél a bútor stabilitásának és használhatóságának helyreállítása, lehetőleg az eredeti megjelenés megtartásával.\n\nMég a munka előtt érdemes átbeszélni a hiba jellegét, a javítás mértékét, az anyagpótlás szükségességét és azt, hogy javítás vagy részleges csere lesz-e a megfelelő megoldás. Fontos a felület állapotát, a szerkezeti problémákat és a kívánt végeredményt is pontosítani, mert ezek alapján tervezhető a munka menete.",
+      "metaTitle": "Bútorjavítás asztalos munkával",
+      "metaDescription": "Bútorjavítás asztalos munkával: meglazult, törött vagy sérült bútorok helyreállítása. Előre egyeztethető a javítás mértéke és módja.",
+      "keywords": "bútorjavítás asztalos, törött bútor helyreállítás, meglazult bútor javítás, fa bútor szerelés, régi bútor javítása",
+      "slug": "butorjavitas"
+    },
+    "child:asztalos:butorszereles": {
+      "name": "bútorszerelés",
+      "shortDescription": "Bútorok összeállítása, rögzítése, beállítása és helyszíni összeszerelése lakásba, irodába vagy más belső térbe.",
+      "description": "A bútorszerelés az elemek pontos összeállítását, rögzítését és beállítását jelenti, legyen szó új bútorokról, moduláris rendszerekről vagy helyszínen végzett összeszerelésről. Ide tartozhat szekrény, polcrendszer, komód, ágy vagy egyéb lapraszerelt bútorok összeállítása. A pontos illesztés és a stabil rögzítés itt különösen fontos a hosszú távú használathoz.\n\nMunka előtt célszerű egyeztetni a bútor típusát, az elemek számát, a helyszín hozzáférhetőségét és azt, szükséges-e falhoz rögzítés vagy utólagos finomítás. Érdemes előre tisztázni, hogy bontás, áthelyezés vagy új összeszerelés történik-e, valamint hogy a helyszíni adottságok milyen korlátokat jelentenek a munkavégzéshez.",
+      "metaTitle": "Bútorszerelés helyszínen és otthon",
+      "metaDescription": "Bútorszerelés helyszínen: lapraszerelt és egyedi bútorok összeállítása, rögzítése és beállítása. Előre egyeztethető a pontos feladat.",
+      "keywords": "bútorszerelés helyszínen, lapraszerelt bútor összeszerelés, szekrény összerakás, falra rögzített bútor szerelés, irodai bútor összeszerelés",
+      "slug": "butorszereles"
+    },
+    "child:acs:uj-tetoszerkezet": {
+      "name": "Új tetőszerkezet",
+      "shortDescription": "Új tetőszerkezet készítése, méretezése és szerelése épületre szabott, stabil fa fedélszék kialakításához.",
+      "description": "Az új tetőszerkezet ácsmunkája a tető hordozó vázának megépítését jelenti, a terheléshez és az épület adottságaihoz igazítva. Ide tartozik a szarufák, gerendák, kötőelemek és egyéb tartószerkezeti részek kialakítása, valamint a tető formájához igazított szerelés. A pontos kivitelezés alapja a biztonságos és jól illeszkedő szerkezet.\n\nMunka előtt fontos egyeztetni a tető formáját, a fedés típusát, a faanyag jellegét, a kapcsolódó bádogos és szigetelési feladatokat, valamint azt, hogy teljes cseréről vagy részleges újjáépítésről van-e szó. Hasznos rögzíteni a méreteket, a kapcsolódási pontokat és a kivitelezési sorrendet is.",
+      "metaTitle": "Új tetőszerkezet ácsmunka",
+      "metaDescription": "Új tetőszerkezet készítése és szerelése épületre szabva. Egyeztethető a tető forma, anyag, kapcsolódó munkák és kivitelezési sorrend.",
+      "keywords": "új tetőszerkezet készítés, fa fedélszék ácsmunka, tetőváz szerelés, tetőszerkezet építés, ácsmunkák tetőhöz",
+      "slug": "uj-tetoszerkezet"
+    },
+    "child:acs:tetofelujitas": {
+      "name": "tetőfelújítás",
+      "shortDescription": "Tetőfelújítás során javul a tető szerkezete, burkolata és csatlakozásai a meglévő állapothoz igazított munkával.",
+      "description": "A tetőfelújítás az elöregedett, sérült vagy gyengült tetőrészek javítását, cseréjét és megerősítését foglalja magában. Ez érintheti a fa szerkezetet, a lécezést, a fóliázást vagy más kapcsolódó elemeket is, a meglévő tető állapotától függően. A cél a tető használhatóságának és összhangjának helyreállítása, úgy, hogy a munka illeszkedjen az épület szerkezetéhez.\n\nA munka előtt célszerű pontosítani, mely részek maradnak meg és melyek kerülnek cserére, milyen fedés kapcsolódik a javításhoz, és szükséges-e kiegészítő bádogos vagy szigetelési feladat. Fontos a beázás nyomainak, szerkezeti károknak és a hozzáférésnek az áttekintése is, mert ezek határozzák meg a feladat terjedelmét.",
+      "metaTitle": "Tetőfelújítás ácsmunkával",
+      "metaDescription": "Tetőfelújítás sérült szerkezethez és tetőrészekhez. Előre egyeztethető a javítandó részek köre, a fedés és a kapcsolódó munkák.",
+      "keywords": "tetőfelújítás ácsmunka, tetőszerkezet javítás, fa tetőrészek cseréje, beázó tető helyreállítás, tetőjavítás kivitelezés",
+      "slug": "tetofelujitas"
+    },
+    "child:acs:garazs-kocsibeallok": {
+      "name": "garázs/kocsibeállók",
+      "shortDescription": "Garázsok és kocsibeállók fa szerkezetének készítése, javítása és fedett parkolóhely kialakítása egyedi méretben.",
+      "description": "A garázs/kocsibeállók ácsmunkája fedett, praktikus tároló- és parkolóvázak kialakítására irányul. Ide tartozhat az önálló kocsibeálló, a garázs fa váza, a tetőszerkezet, valamint a tartóoszlopok és kapcsolódó elemek elkészítése. A munkánál fontos a teherbírás, a méretpontosság és az, hogy a szerkezet illeszkedjen a telek és az épület adottságaihoz.\n\nMegrendelés előtt érdemes tisztázni a méretet, a tető formáját, a fedés típusát, a burkolt vagy nyitott kialakítást, illetve azt is, szükséges-e egy meglévő épülethez csatlakoztatni. Hasznos előre egyeztetni az alapozási pontokat, a vízelvezetést és a helyszíni hozzáférést, mert ezek befolyásolják a kivitelezés menetét.",
+      "metaTitle": "Garázs és kocsibeálló ácsmunkák",
+      "metaDescription": "Garázs és kocsibeálló fa szerkezet készítése, javítása és méretre igazítása. Egyeztethető a kialakítás, fedés és csatlakozás.",
+      "keywords": "garázs ácsmunka, kocsibeálló készítés, fa kocsibeálló szerkezet, fedett parkolóhely építés, egyedi garázsváz",
+      "slug": "garazs-kocsibeallok"
+    },
+    "child:acs:pergolak": {
+      "name": "pergolák",
+      "shortDescription": "Pergolák készítése és javítása kertbe, teraszhoz vagy közösségi térhez illeszkedő fa árnyékoló szerkezetként.",
+      "description": "A pergolák ácsmunkája könnyed, mégis tartós kültéri szerkezetek építését jelenti, amelyek árnyékolást, térhatárolást vagy növényfuttatási lehetőséget adnak. A munka magában foglalhatja az oszlopokat, gerendákat, lamellákat és a kapcsolódó rögzítéseket. A pergola formája és mérete a helyszínhez és a használati igényhez igazítható.\n\nMunka előtt érdemes megbeszélni a pontos méretet, a faanyag fajtáját, a felületkezelést, az árnyékolási célokat és azt, hogy önálló vagy épülethez csatlakozó szerkezetről van-e szó. Fontos a helyszíni rögzítés, a vízelvezetés és az esetleges kiegészítő elemek, például oldalfalak vagy növénytartó megoldások előzetes tisztázása is.",
+      "metaTitle": "Pergolák készítése és szerelése",
+      "metaDescription": "Pergolák készítése, javítása és helyszíni szerelése kertbe vagy teraszhoz. Egyeztethető a méret, anyag, árnyékolás és rögzítés.",
+      "keywords": "pergola készítés, fa pergola szerelés, terasz pergola ácsmunka, kerti pergola építés, egyedi pergola váz",
+      "slug": "pergolak"
+    },
+    "child:acs:tetoter-beepites-szigeteles": {
+      "name": "tetőtér beépítés/szigetelés",
+      "shortDescription": "Tetőtér beépítése és szigetelése a használható tér kialakításához, szerkezeti és hőszigetelési feladatokkal.",
+      "description": "A tetőtér beépítés/szigetelés ácsmunka a tető alatti tér hasznosítását és komfortosabbá tételét szolgálja. Ide tartozhat a vázszerkezet kialakítása, a burkolati elemek előkészítése, a hőszigetelő réteg elhelyezése és a szerkezethez kapcsolódó faelemek megmunkálása. A feladat célja, hogy a tetőtér rendezett, jól használható és a meglévő tetőhöz illeszkedő legyen.\n\nMunka előtt fontos átbeszélni, mely részek kerülnek beépítésre, milyen szigetelési megoldás készül, szükséges-e párazárás, belső burkolás vagy tetőszerkezeti javítás. Érdemes pontosítani a helyiségek kialakítását, a meglévő adottságokat és a munkák sorrendjét is, mert ezek határozzák meg a kivitelezés terjedelmét.",
+      "metaTitle": "Tetőtér beépítés és szigetelés",
+      "metaDescription": "Tetőtér beépítés és szigetelés ácsmunkával. Egyeztethető a váz, a hőszigetelés, a burkolás és a szükséges szerkezeti feladatok köre.",
+      "keywords": "tetőtér beépítés ácsmunka, tetőtér szigetelés, fa vázszerkezet tetőtérhez, beépíthető tetőtér kialakítás, tetőtér felújítás és szigetelés",
+      "slug": "tetoter-beepites-szigeteles"
+    },
+    "child:badogos:ereszcsatorna-szereles-tisztitas": {
+      "name": "Ereszcsatorna szerelés/tisztítás",
+      "shortDescription": "Ereszcsatornák szerelése, tisztítása és karbantartása a csapadék megfelelő elvezetéséhez és a hibák megelőzéséhez.",
+      "description": "Az ereszcsatorna szerelés/tisztítás bádogos munka a csapadékvíz biztonságos elvezetésére és a rendszer megfelelő működésére összpontosít. Ide tartozhat új csatornaszakaszok felszerelése, meglévők igazítása, eltömődések eltávolítása, valamint a lefolyás ellenőrzése. A rendszeres karbantartás segít csökkenteni a túlfolyás, a beázás és a homlokzati károk kockázatát.\n\nMunkakezdés előtt érdemes tisztázni a csatorna állapotát, a szükséges tisztítás vagy csere mértékét, az anyag típusa szerinti illesztést és azt is, hogy csak javítás vagy teljes átvizsgálás kell. Hasznos egyeztetni a hozzáférhetőséget, a lefolyók helyét és a problémás szakaszokat, hogy a feladat pontosan elvégezhető legyen.",
+      "metaTitle": "Ereszcsatorna szerelés és tisztítás",
+      "metaDescription": "Ereszcsatorna szerelés, tisztítás és karbantartás. Egyeztethető a csatorna állapota, az eltömődés megszüntetése és a javítási feladat.",
+      "keywords": "ereszcsatorna szerelés, ereszcsatorna tisztítás, csapadékvíz elvezetés javítás, csatorna karbantartás, bádogos ereszcsatorna munka",
+      "slug": "ereszcsatorna-szereles-tisztitas"
+    },
+    "child:badogos:fem-tetofedes": {
+      "name": "fém tetőfedés",
+      "shortDescription": "Tartós fém tetőfedési megoldás különböző tetőformákra, pontos illesztésekkel és csapadékbiztos kialakítással.",
+      "description": "A fém tetőfedés olyan megoldás, ahol a fedés anyagát, rögzítését és csomópontjait a tető hajlásszöge, szerkezete és vízelvezetése szerint kell megtervezni. Ide tartozhat a lemezfedés, a cserepeslemez és más fémes fedési rendszer, a megfelelő alátétezéssel és kiegészítő elemekkel együtt.\n\nMegrendelés előtt érdemes egyeztetni a tető rétegrendjét, a csatornákkal és bádogos csomópontokkal való illeszkedést, a szín- és felületválasztást, valamint azt is, hogy a meglévő szerkezet mennyire alkalmas az új fedés fogadására. Fontos a pontos méretfelvétel és a részletek rögzítése.",
+      "metaTitle": "Fém tetőfedés – tartós tetőfedési megoldások",
+      "metaDescription": "Fém tetőfedés tetőfelújításhoz és új építéshez. Egyeztessen anyagról, rögzítésről, csomópontokról és vízelvezetésről.",
+      "keywords": "fém tetőfedés, lemez tetőfedés, cserepeslemez fedés, tetőlemez szerelés, bádogos tetőfedés",
+      "slug": "fem-tetofedes"
+    },
+    "child:badogos:korcolt-badogteto": {
+      "name": "korcolt bádogtető",
+      "shortDescription": "Esztétikus és precíz korcolt bádogtető kivitelezés tetősíkokra, bonyolultabb csatlakozásokhoz és vízzáró részletekhez.",
+      "description": "A korcolt bádogtető egyik fő előnye a pontos illesztés és a szakszerűen kialakított korcok révén elérhető rendezett, egységes felület. Különösen jól használható olyan tetőknél, ahol a csatlakozások, áttörések és peremek nagy figyelmet igényelnek, mert ezek döntik el a tartós működést.\n\nMunka előtt tisztázni kell az anyag típusát, vastagságát, a korcolás irányát, a rögzítési módot és a kapcsolódó bádogos elemeket. Érdemes külön egyeztetni a tető hajlásszögéről, a hőmozgás kezeléséről és a meglévő szerkezet állapotáról, hogy a kivitelezés a helyszínhez igazodjon.",
+      "metaTitle": "Korcolt bádogtető kivitelezés és javítás",
+      "metaDescription": "Korcolt bádogtető tetőfedéshez és felújításhoz. Egyeztessen anyagról, korcolásról, csatlakozásokról és rögzítésről.",
+      "keywords": "korcolt bádogtető, korcolt lemezfedés, állókorcos tető, bádogtető kivitelezés, lemeztető csomópontok",
+      "slug": "korcolt-badogteto"
+    },
+    "child:badogos:beazas-javitas": {
+      "name": "beázás javítás",
+      "shortDescription": "Gyors és célzott beázás javítás tetőn, bádogos csomópontokon és vízbevezetési pontokon a károk csökkentésére.",
+      "description": "A beázás javítás során meg kell találni a bejutó víz valódi okát, mert a nedvesedés helye sokszor nem azonos a hiba forrásával. Ilyen probléma előfordulhat fedésnél, csatlakozásoknál, kémény körül, tetőablaknál, eresznél vagy sérült bádogos elemeknél.\n\nMielőtt a javítás elkezdődik, egyeztesse a beázás pontos helyét, az észlelt nyomokat, az érintett szerkezeteket és azt, hogy csak helyi javításra vagy összetettebb feltárásra van szükség. Fontos rögzíteni, hogy mely részeket kell ellenőrizni, mert így a beavatkozás célzottabb lehet.",
+      "metaTitle": "Beázás javítás tetőn és bádogos csomópontokon",
+      "metaDescription": "Beázás javítás tetőn, kéménynél, tetőablaknál és eresznél. Egyeztessen a hiba helyéről, a vizsgálat módjáról és a javításról.",
+      "keywords": "beázás javítás, tető beázás javítása, bádogos beázás, eresz beázás megszüntetés, tetőcsomópont javítás",
+      "slug": "beazas-javitas"
+    },
+    "child:badogos:kemeny-badogozas": {
+      "name": "kémény bádogozás",
+      "shortDescription": "Kémény körüli bádogos kialakítás a csatlakozások vízzáró lezárására és a tetőfelület rendezett illesztésére.",
+      "description": "A kémény bádogozás feladata, hogy a kémény és a tető találkozásánál biztonságos, pontosan illeszkedő szegélyezés készüljön. Ez a rész különösen érzékeny, mert a víz könnyen bejuthat a csatlakozásoknál, ezért a méretezés, a hajlítás és a rögzítés kiemelten fontos.\n\nKivitelezés előtt érdemes egyeztetni a kémény méretét, a tetőfedés típusát, a szükséges felhajtásokat és a kapcsolódó kiegészítő elemeket. Hasznos tisztázni azt is, hogy csak új bádogozásról van szó, vagy meglévő csatlakozást kell javítani, mert ez befolyásolja a munkamenetet.",
+      "metaTitle": "Kémény bádogozás pontos csatlakozásokkal",
+      "metaDescription": "Kémény bádogozás tetőn a vízzáró csatlakozásért. Egyeztessen méretről, fedésről, felhajtásokról és javításról.",
+      "keywords": "kémény bádogozás, kémény szegélyezés, tetőkémény lemezelés, bádogos kéménycsatlakozás, kémény körüli bádogos munka",
+      "slug": "kemeny-badogozas"
+    },
+    "child:badogos:tetoablak": {
+      "name": "tetőablak",
+      "shortDescription": "Tetőablak beépítéshez vagy környezetének javításához kapcsolódó bádogos és szegélyezési feladatok.",
+      "description": "A tetőablak körüli munka magában foglalhatja a szegélyezést, a csatlakozások kialakítását és a víz elvezetésének biztosítását. Itt különösen fontos a pontos illesztés, mert a hibásan kialakított környezet beázást, hőhidat vagy esztétikai egyenetlenséget okozhat.\n\nMielőtt munkát rendel, egyeztesse a tetőablak típusát, méretét, a tetőfedés szerkezetét és azt, hogy új beépítésről vagy meglévő elem körüli javításról van szó. Érdemes rögzíteni, hogy milyen belső és külső csatlakozások érintettek, valamint szükséges-e a környező burkolatok bontása.",
+      "metaTitle": "Tetőablak beépítés és szegélyezés",
+      "metaDescription": "Tetőablak körüli bádogos és szegélyezési munka. Egyeztessen típusról, méretről, csatlakozásokról és javítási igényről.",
+      "keywords": "tetőablak beépítés, tetőablak szegélyezés, tetőablak javítás, ablak körüli bádogos munka, tetőablak csatlakozás",
+      "slug": "tetoablak"
+    },
+    "child:badogos:parkanyok": {
+      "name": "párkányok",
+      "shortDescription": "Egyedi méretre készülő külső párkányok, amelyek segítik a víz elvezetését és a homlokzat védelmét.",
+      "description": "A párkányok bádogos kialakítása a homlokzati nyílászárók és falszakaszok vízterhelésének csökkentését szolgálja. A megfelelő lejtés, túlnyúlás és oldalsó lezárás fontos, mert ezek befolyásolják, mennyire tud a víz elfolyni a felületről anélkül, hogy a falat terhelné.\n\nMegrendelés előtt érdemes egyeztetni a pontos szélességet, a kívánt anyagot, a felület színét és azt, hogyan illeszkedjen a meglévő homlokzathoz. Fontos a helyszíni méretfelvétel, valamint annak rögzítése, hogy szükség van-e bontásra, cserére vagy új párkány kialakítására.",
+      "metaTitle": "Párkányok készítése és cseréje",
+      "metaDescription": "Bádogos párkányok készítése és cseréje homlokzatra. Egyeztessen méretről, anyagról, lejtésről és csatlakozásokról.",
+      "keywords": "bádogos párkányok, külső párkány készítés, homlokzati párkány, fém ablakpárkány, vízelvezető párkány",
+      "slug": "parkanyok"
+    },
+    "child:komuves:falazas": {
+      "name": "Falazás",
+      "shortDescription": "Teherhordó vagy kitöltő falazási munkák különböző építési helyzetekhez, pontos kötésben és méretre.",
+      "description": "A falazás során az elemeket a terv szerinti kötésben, síkban és magasságban kell elhelyezni, hogy a fal stabil és jól használható legyen. Ide tartozhat új fal építése, meglévő falazat kiegészítése vagy javítása, a nyílások és csatlakozások pontos kialakításával együtt.\n\nMunka előtt egyeztesse az anyagtípust, a fal vastagságát, a teherátadási igényeket és azt, hogy milyen felületi állapotban kell átadni a kész falat. Fontos tisztázni a csatlakozó szerkezeteket, a nyílászárók helyét és azt is, szükséges-e utólagos vakolás vagy egyéb rétegrend.",
+      "metaTitle": "Falazás építéshez és javításhoz",
+      "metaDescription": "Falazás új falakhoz, kiegészítésekhez és javításhoz. Egyeztessen anyagról, falvastagságról, csatlakozásokról és átadásról.",
+      "keywords": "falazás, falépítés, tégla falazás, falazási munkák, kőműves falazás",
+      "slug": "falazas"
+    },
+    "child:komuves:valaszfalak": {
+      "name": "válaszfalak",
+      "shortDescription": "Belső válaszfalak építése és átalakítása a helyiségek funkció szerinti tagolásához, pontos méretre.",
+      "description": "A válaszfalak feladata a belső terek elválasztása úgy, hogy a használati igényekhez igazodó méret és nyitásrend alakuljon ki. Lehet könnyű vagy hagyományos falazat, a választást az adott épület, a terhelés és a későbbi használat határozza meg.\n\nMegrendelés előtt célszerű egyeztetni a fal helyét, vastagságát, a szükséges ajtónyílásokat és azt, hogy az új fal milyen burkolati vagy gépészeti munkákkal érintkezik. Fontos tisztázni, kell-e bontani meglévő részt, illetve szükség van-e simításra, vakolásra vagy utómunkára.",
+      "metaTitle": "Válaszfalak építése és átalakítása",
+      "metaDescription": "Belső válaszfalak építése és átalakítása lakásban vagy épületben. Egyeztessen helyről, vastagságról, nyílásokról és befejezésről.",
+      "keywords": "válaszfalak építése, belső válaszfal, válaszfal bontás és építés, kőműves válaszfal, helyiségelválasztó fal",
+      "slug": "valaszfalak"
+    },
+    "child:komuves:vakolas": {
+      "name": "vakolás",
+      "shortDescription": "Falak és mennyezeti felületek vakolása egységes, sima alapfelület kialakításához beltérben és kültérben.",
+      "description": "A vakolás célja a falazat egyenetlenségeinek eltakarása, a felület védelme és a további burkolási vagy festési munkák előkészítése. A megfelelő rétegvastagság, tapadás és száradási idő kulcsfontosságú, különösen eltérő anyagú vagy javított falfelületeknél.\n\nMielőtt a munka elkezdődik, egyeztesse a felület állapotát, a vakolat típusát, a szükséges javításokat és azt, hogy milyen minőségű kész felületre van szükség. Érdemes előre tisztázni, mely részek maradnak láthatók, hol kell sarkot, élt vagy nyílás körüli csatlakozást kialakítani.",
+      "metaTitle": "Vakolás falra és mennyezetre",
+      "metaDescription": "Vakolás beltéri és kültéri felületekre, javításhoz vagy új munkához. Egyeztessen anyagról, rétegekről, felületről és előkészítésről.",
+      "keywords": "vakolás, falvakolás, beltéri vakolás, külső vakolás, kőműves vakolási munkák",
+      "slug": "vakolas"
+    },
+    "child:komuves:falak-simitasa": {
+      "name": "falak simítása",
+      "shortDescription": "Falak simítása a kisebb egyenetlenségek eltüntetésére, festés vagy további felületképzés előtt.",
+      "description": "A falak simítása a felület finomítását szolgálja, hogy a fal egyenletesebb legyen és alkalmasabb legyen festésre, tapétázásra vagy más befejező rétegre. Ez a munka különösen hasznos javított, foltos vagy enyhén egyenetlen felületeknél, ahol a végső megjelenés fontos.\n\nMegrendelés előtt érdemes egyeztetni, milyen állapotú a fal, mekkora egyenetlenségeket kell kezelni, és milyen végső felület készül rá. Fontos tisztázni, szükséges-e alapozás, részleges javítás vagy teljes felületű simítás, illetve hogy milyen előkészítésre van szükség a munka megkezdése előtt.",
+      "metaTitle": "Falak simítása festés előtti előkészítéshez",
+      "metaDescription": "Falak simítása egyenletesebb felülethez festés vagy burkolás előtt. Egyeztessen a fal állapotáról, a javításról és a kívánt felületről.",
+      "keywords": "falak simítása, falfelület simítás, festés előtti simítás, faljavítás és simítás, kőműves felületjavítás",
+      "slug": "falak-simitasa"
+    },
+    "child:komuves:betonozas": {
+      "name": "betonozás",
+      "shortDescription": "Alapok, járdák, padozatok és kisebb szerkezeti felületek betonozása pontos előkészítéssel, terítéssel és simítással.",
+      "description": "A betonozás során különféle teherbíró felületek készülnek alapozáshoz, kültéri burkolathoz, járdához vagy kisebb kerti és műszaki szerkezetekhez. A munka tartalma jellemzően az alap előkészítése, a zsaluzás, a vasalás elhelyezése, a beton bedolgozása és a felület kialakítása. Fontos a megfelelő rétegrend és a környezeti terheléshez igazított anyagválasztás.\n\nMunkakezdés előtt érdemes egyeztetni a terület méretét, a kívánt vastagságot, a felület funkcióját és azt, hogy szükséges-e dilatáció vagy megerősítés. Hasznos előre tisztázni a hozzáférést, a vízelvezetést és a felület későbbi használatának módját, mert ezek befolyásolják a kivitelezés menetét.",
+      "metaTitle": "Betonozás kőműves munkákhoz és kültéri felületekhez",
+      "metaDescription": "Betonozás alapokhoz, járdákhoz és egyéb felületekhez. Megfelelő előkészítés, bedolgozás és simítás az egyeztetett műszaki igények szerint.",
+      "keywords": "betonozás kivitelezés, kültéri betonfelület készítés, járda betonozás, alapbetonozás, kerti betonmunka",
+      "slug": "betonozas"
+    },
+    "child:komuves:aljzatbeton": {
+      "name": "aljzatbeton",
+      "shortDescription": "Teherbíró aljzatbeton készítése és javítása lakó- vagy gazdasági helyiségekhez, a rétegrendhez igazított kivitelezéssel.",
+      "description": "Az aljzatbeton a későbbi burkolatok fogadására alkalmas, egyenletes és kellően szilárd alapot ad. A munka során a meglévő fogadószerkezet állapotától függően történhet kiegyenlítés, új réteg készítése, szintre húzás vagy javítás. A megfelelő vastagság, a szintpontosság és a száradási igények betartása kulcsfontosságú a későbbi burkolási hibák megelőzéséhez.\n\nMegrendelés előtt érdemes egyeztetni a helyiség rendeltetését, a szükséges vastagságot, a szintkülönbségeket és azt, hogy kell-e szigetelő vagy elválasztó réteg. Fontos előre tisztázni, mikor kerülhet rá a következő burkolati réteg, illetve milyen felületminőségre van szükség a további munkákhoz.",
+      "metaTitle": "Aljzatbeton készítés és javítás kőműves munkával",
+      "metaDescription": "Aljzatbeton készítés és javítás egyenletes, teherbíró alaphoz. Egyeztethető vastagság, szint, rétegrend és a további burkolás feltételei.",
+      "keywords": "aljzatbeton készítés, aljzatbeton javítás, padlóalap betonozás, burkolat alatti betonréteg, szintre húzott aljzat",
+      "slug": "aljzatbeton"
+    },
+    "child:komuves:jastrych-wylewka": {
+      "name": "jastrych wylewka",
+      "shortDescription": "Padlókhoz készülő kiegyenlítő wylewka és jastrych réteg, a kívánt szint és felületminőség kialakítására.",
+      "description": "A jastrych wylewka olyan padlóréteg, amely az aljzat kiegyenlítésére, a szint pontos kialakítására és a burkolás előkészítésére szolgál. A kivitelezés során a meglévő alaphoz igazodó rétegvastagságot, síkpontosságot és felületi minőséget kell biztosítani. A munka lehet új réteg készítése vagy meglévő felület javítása, az adott helyiség terheléséhez és felhasználásához igazítva.\n\nMunkakezdés előtt érdemes rögzíteni a kívánt kész padlószintet, a szükséges vastagságot, a fogadófelület állapotát és azt, hogy milyen burkolat kerül rá. Célszerű egyeztetni a kivitelezés ütemét is, mert a további munkák időzítése a réteg száradásától és terhelhetőségétől függ.",
+      "metaTitle": "Jastrych wylewka padlókhoz és burkolat alá",
+      "metaDescription": "Jastrych wylewka padlókhoz, szintkiegyenlítéshez és burkolat alá. A rétegvastagság, felület és kivitelezési ütem előre egyeztethető.",
+      "keywords": "jastrych wylewka készítés, padlókiegyenlítő réteg, burkolat alatti wylewka, aljzat szintkiegyenlítés, padlószint kialakítás",
+      "slug": "jastrych-wylewka"
+    },
+    "child:komuves:keritesepites": {
+      "name": "kerítésépítés",
+      "shortDescription": "Kerítésépítés alapozással, oszlopokkal és mezőkkel, a telekhatárhoz és a kiválasztott anyaghoz igazított kivitelezéssel.",
+      "description": "A kerítésépítés során új telekhatároló szerkezet készülhet különböző anyagokból, például betonból, téglából, kőből vagy kombinált megoldással. A munka része lehet az alapozás, az oszlopok elhelyezése, a mezők kialakítása és a kapuk környezetének előkészítése. A tartósság szempontjából fontos a megfelelő alapmélység, a pontos kitűzés és a terhelésekhez illeszkedő szerkezet.\n\nMegbízás előtt érdemes egyeztetni a kerítés hosszát, magasságát, anyagát, nyitási irányokat és azt, hogy szükséges-e régi kerítés bontása. Fontos tisztázni a terepviszonyokat, a szintkülönbségeket és a kapu vagy lábazat kapcsolódó részleteit is, mert ezek befolyásolják a kivitelezést.",
+      "metaTitle": "Kerítésépítés telekhatároló szerkezetekhez",
+      "metaDescription": "Kerítésépítés alapozással, oszlopokkal és mezőkkel. Anyag, méret, kapukiosztás és terepviszonyok egyeztethetők a munka előtt.",
+      "keywords": "kerítésépítés kivitelezés, telekhatároló kerítés, beton kerítés alapozás, téglakerítés építés, kerítés oszlopozás",
+      "slug": "keritesepites"
+    },
+    "child:komuves:labazat-javitas": {
+      "name": "lábazat javítás",
+      "shortDescription": "Épülethomlokzati lábazat javítása, helyreállítása és megerősítése a sérült, repedt vagy málló felületeken.",
+      "description": "A lábazat javítás az épület alsó, fokozottan igénybevett részének helyreállítására szolgál. A munka során javíthatók a repedések, lepattogzások, nedvesség okozta károk és a felületi sérülések, valamint szükség esetén új vakolat- vagy burkolatréteg is készülhet. A megfelelő anyaghasználat fontos, mert a lábazatnak ellenállónak kell lennie a csapadékkal, fröccsenő vízzel és mechanikai terheléssel szemben.\n\nEgyeztetéskor célszerű megadni a sérülés mértékét, a meglévő felület típusát, a lábazat magasságát és azt, szükséges-e bontás vagy csak javítás. Hasznos tisztázni, hogy a felület csak esztétikai helyreállítást igényel-e, vagy szerkezeti problémák is látszanak, mert ez meghatározza a javítás menetét.",
+      "metaTitle": "Lábazat javítás sérült homlokzati alsó részekhez",
+      "metaDescription": "Lábazat javítás repedt, málló vagy sérült felületekre. A helyreállítás módja a meglévő anyaghoz, károsodáshoz és igényhez igazítható.",
+      "keywords": "lábazat javítás kőműves, homlokzati lábazat helyreállítás, sérült lábazat javítása, nedvesedett lábazat javítás, külső lábazat felújítás",
+      "slug": "labazat-javitas"
+    },
+    "child:komuves:bontas": {
+      "name": "bontás",
+      "shortDescription": "Kőműves bontási munkák falak, burkolatok, válaszfalak és egyéb szerkezetek részleges vagy teljes eltávolítására.",
+      "description": "A bontás során meglévő épületrészek, burkolatok, válaszfalak vagy kisebb szerkezetek eltávolítása történik a további építési vagy felújítási munkák előkészítésére. A feladat lehet részleges vagy teljes, a szerkezet típusától és a kívánt átalakítástól függően. Fontos a munkaterület előzetes felmérése, mert egyes részek bontása a környező elemek védelmét és a keletkező törmelék szakszerű kezelését igényli.\n\nA munka előtt érdemes egyeztetni, pontosan mi kerül bontásra, milyen anyagból készült, és marad-e megóvandó szerkezet a közelben. Hasznos előre tisztázni a törmelék elszállítását, a hozzáférést és azt is, hogy szükség lesz-e por- vagy zajkímélő munkaszervezésre.",
+      "metaTitle": "Bontás kőműves felújítások és átalakítások előtt",
+      "metaDescription": "Bontás falakhoz, burkolatokhoz és szerkezetekhez felújítás előtt. A bontandó elemek, a terület és a törmelékkezelés előre egyeztethető.",
+      "keywords": "bontási munkák, falbontás kőműves, burkolat bontás, válaszfal bontás, épületrész eltávolítás",
+      "slug": "bontas"
+    },
+    "child:autoszerelo:idoszakos-szerviz": {
+      "name": "Időszakos szerviz",
+      "shortDescription": "Rendszeres gépjármű-karbantartás szűrőkkel, olajcserével és ellenőrzésekkel a gyártói előírásokhoz igazítva.",
+      "description": "Az időszakos szerviz a jármű üzembiztos működésének fenntartását segíti rendszeres ellenőrzésekkel és alapvető karbantartási feladatokkal. Ilyenkor jellemzően sor kerül olajcserére, szűrőcserékre, folyadékszintek vizsgálatára, valamint a fontosabb kopó alkatrészek állapotának áttekintésére. A pontos tartalom az autó állapotától és az elvégzendő karbantartási igényektől függ.\n\nMunkamegrendelés előtt érdemes egyeztetni a futásteljesítményt, az aktuális hibajelenségeket és azt, hogy milyen tételek kerüljenek a szervizbe. Fontos előre tisztázni, mely ellenőrzéseket kérik, mert az időszakos karbantartás tartalma a jármű típusától és állapotától függően változhat.",
+      "metaTitle": "Időszakos szerviz autók rendszeres karbantartásához",
+      "metaDescription": "Időszakos szerviz olajcserével, szűrőkkel és alapellenőrzésekkel. A szükséges karbantartási tételek és a jármű állapota előre egyeztethető.",
+      "keywords": "időszakos autószerviz, rendszeres autókarbantartás, olajcsere és szűrőcsere, jármű állapotellenőrzés, autó szervizelés",
+      "slug": "idoszakos-szerviz"
+    },
+    "child:autoszerelo:motor-valto-javitas": {
+      "name": "motor/váltó javítás",
+      "shortDescription": "Motor- és váltójavítás hibafeltárással, szétszereléssel és alkatrészcsere lehetőségével a meghibásodott egységeknél.",
+      "description": "A motor/váltó javítás a jármű hajtásláncának hibáira koncentrál, amikor teljesítménycsökkenés, rendellenes zaj, rángatás vagy kapcsolási probléma jelentkezik. A munka a hiba feltárásával indul, majd a szükséges szétszerelés, alkatrészvizsgálat és javítás következhet. Az eljárás a meghibásodás jellegétől függően részjavítást vagy több elem cseréjét is magában foglalhat.\n\nBejelentkezés előtt érdemes pontosan leírni a tüneteket, a hiba jelentkezésének körülményeit és azt, történt-e korábbi javítás. Hasznos egyeztetni a beépítendő alkatrészek körét, a diagnosztika menetét és a várható munkafázisokat, mert a végső javítás tartalma az ellenőrzés eredményétől függ.",
+      "metaTitle": "Motor/váltó javítás autók hajtásláncához",
+      "metaDescription": "Motor/váltó javítás teljesítményhiba, zaj vagy kapcsolási probléma esetén. Hibaelhárítás, szétszerelés és szükséges alkatrészek egyeztethetők.",
+      "keywords": "motor javítás autó, váltó javítás, hajtáslánc hibajavítás, motorhiba feltárás, sebességváltó szerelés",
+      "slug": "motor-valto-javitas"
+    },
+    "child:autoszerelo:fek-futomu-szereles": {
+      "name": "fék/futómű szerelés",
+      "shortDescription": "Fék- és futóműjavítás, csere és beállítás a menetstabilitás, a biztonságos fékezés és a kényelmes haladás érdekében.",
+      "description": "A fék/futómű szerelés során a fékhatás, a kormányozhatóság és a futási komfort javítása vagy helyreállítása történik. A munka érintheti a fékbetéteket, tárcsákat, fékalkatrészeket, lengéscsillapítókat, gömbfejeket, szilenteket és egyéb futóműelemeket. A pontos beavatkozás mindig a hiba jellegétől, a kopás mértékétől és az ellenőrzés eredményétől függ.\n\nA szerelés előtt érdemes jelezni a tapasztalt zajokat, remegést, félrehúzást vagy rendellenes kopást, és egyeztetni, mely elemek ellenőrzésére van szükség. Fontos a hibajelenségek részletes leírása, mert ez segít meghatározni, hogy javítás, csere vagy beállítás szükséges.",
+      "metaTitle": "Fék/futómű szerelés biztonságos közlekedéshez",
+      "metaDescription": "Fék/futómű szerelés kopogás, rendellenes fékhatás vagy instabil futás esetén. Javítás, csere és beállítás előzetes egyeztetéssel.",
+      "keywords": "fék javítás autó, futómű szerelés, fékbetét csere, futómű ellenőrzés, kormányzás és futásjavítás",
+      "slug": "fek-futomu-szereles"
+    },
+    "child:autoszerelo:diagnosztika-hibakod-olvasas": {
+      "name": "diagnosztika hibakód olvasás",
+      "shortDescription": "Autódiagnosztika hibakód-olvasással, rendszerszintű ellenőrzéssel és a meghibásodások beazonosításának támogatásával.",
+      "description": "A diagnosztika hibakód olvasás a jármű elektronikus rendszereiben tárolt hibák kiolvasását és értelmezésének előkészítését segíti. A folyamat során azonosíthatók a jelzett problémák, ellenőrizhetők az eltérő rendszeradatok, és pontosabb képet kaphat a hiba lehetséges okáról. A szolgáltatás hasznos lehet figyelmeztető lámpa, gyenge működés vagy időszakosan jelentkező hiba esetén.\n\nMunkakezdés előtt érdemes elmondani, milyen jelenség jelentkezik, mikor látható a hibajelzés, és történt-e korábbi beavatkozás. Hasznos előre egyeztetni, hogy a kiolvasás mellett milyen további ellenőrzésekre van szükség, mert a hibakód önmagában nem mindig jelenti a végleges javítási megoldást.",
+      "metaTitle": "Diagnosztika hibakód olvasás autók elektronikus hibáihoz",
+      "metaDescription": "Diagnosztika hibakód olvasással a jelzett autóhibák feltárásához. A tünetek és az ellenőrzési kör előre egyeztethető.",
+      "keywords": "autó diagnosztika hibakód olvasás, hibakód kiolvasás, elektronikus autóhiba feltárás, járműdiagnosztika, fedélzeti hibajelzés ellenőrzés",
+      "slug": "diagnosztika-hibakod-olvasas"
+    },
+    "child:autoszerelo:muszaki-vizsgara-felkeszites": {
+      "name": "műszaki vizsgára felkészítés",
+      "shortDescription": "Autó műszaki vizsgára való átvizsgálása és felkészítése, a várható hibák feltárásával, javítási javaslatokkal és szükséges ellenőrzésekkel.",
+      "description": "A műszaki vizsgára felkészítés célja, hogy az autó a vizsgán a lehető legkevesebb kockázattal jelenjen meg. Ilyenkor átnézik a fékeket, futóművet, világítást, gumiabroncsokat, folyadékszinteket, szivárgásokat és azokat az elemeket is, amelyek a vizsgán problémát okozhatnak. Szükség esetén kisebb javításokat, beállításokat vagy cseréket is elvégeznek a felkészítés részeként.",
+      "metaTitle": "Műszaki vizsgára felkészítés autóknak",
+      "metaDescription": "Autó műszaki vizsgára felkészítés: átvizsgálás, hibakeresés, javítási javaslatok és a vizsgán gondot okozó tételek ellenőrzése.",
+      "keywords": "műszaki vizsgára felkészítés, autó vizsga előtti átvizsgálás, autó állapotfelmérés, vizsga előtti javítás, műszaki vizsga előkészítés",
+      "slug": "muszaki-vizsgara-felkeszites"
+    }
+  }
+}

@@ -3,7 +3,21 @@ name: Szakmester categories shared source
 description: Where category data lives, how many, and which components import from it
 ---
 
+## Natív URL-ütközések a bővítésnél
+
+Külön magyar kategóriarekordok azonos holland nevet és natív slugot kaphatnak. Ez nem engedély a rekordok összevonására: a meglévő helyi URL maradjon, ütközésnél csak az új rekord útvonala kapjon stabil ID-utótagot.
+
+**Why:** A teljes holland katalógusba illesztés olyan ütközést talált, amelyet az új kiegészítő szótár önálló egyediségvizsgálata nem mutatott ki. A tulajdonos hozzáadó változtatást és a meglévő ID-k/URL-ek megőrzését kérte.
+
+**How to apply:** A natív útvonalakat a régi és új rekordok együttesén ellenőrizd; névegyezésből ne következtess jóváhagyott kategóriaösszevonásra.
+
 ## Rule
+When the owner's category-count label differs from their literal list, use the entire literal list, without padding, substituting professions or silently correcting uncertain wording.
+
+**Why:** The owner explicitly insisted on their exact list, not a suggested replacement list. Their count label was approximate.
+
+**How to apply:** Category expansions must remain additive, and existing parent names/IDs/edited URLs must be resolved from the active authoritative catalogue, not assumed seed slugs.
+
 Do not assume the shared frontend category list, exported live categories, SEO category pages and PHP-admin edits agree. The previous one-source assumption became stale; inspect each surface before a category change and reconcile them only after approval.
 
 **Why:** The live export and frontend list have materially different category sets; the admin writes an export file that may be overwritten on deploy. Treating any one as authoritative without reconciliation risks silently losing or duplicating categories.

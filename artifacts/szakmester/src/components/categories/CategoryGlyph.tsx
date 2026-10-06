@@ -10,14 +10,15 @@ export function CategoryGlyph({
   size?: number;
   className?: string;
 }) {
-  if (icon && /^icons\/categories\/\d+\.svg$/.test(icon)) {
+  if (icon && (/^icons\/categories\/\d+\.svg$/.test(icon) ||
+      /^\/images\/category-extension\/catalogue\.svg#[a-z0-9-]+$/.test(icon))) {
     return (
       <span
         aria-hidden="true"
         className={`inline-flex shrink-0 items-center justify-center rounded-lg border border-[#bdcbdc] bg-white ${className}`}
         style={{ width: size + 16, height: size + 16 }}
       >
-        <img src={`${import.meta.env.BASE_URL}${icon}`} width={size} height={size} alt="" />
+        <img src={`${import.meta.env.BASE_URL}${icon.replace(/^\//, "")}`} width={size} height={size} alt="" />
       </span>
     );
   }

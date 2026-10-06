@@ -1,0 +1,52 @@
+[
+  {
+    "id": "ajanlas",
+    "name": "Ajánlás",
+    "body": "Tisztelt Szakember!\n\nAzt hallottuk Önről, hogy nagyon precíz mester, aki nagy gondot fordít a részletekre. Szeretnénk meghívni a {{SITE_NAME}} szakemberi közösségébe, ahol bemutathatja munkáját és elérheti az érdeklődőket.\n\nIsmerje meg az oldalt és a regisztrációt:{{SITE_URL_LINE}}\n\nÜdvözlettel,\n{{SITE_NAME}}"
+  },
+  {
+    "id": "elit-szakember",
+    "name": "Elit szakember",
+    "body": "Tisztelt Szakember!\n\nAz Ön munkáit látva úgy gondoljuk, hogy szakmai tapasztalata mások számára is értékes lehet. Mutassa be szolgáltatásait a {{SITE_NAME}} oldalán, és tegye könnyebbé, hogy az érdeklődők megismerjék az Ön munkáját.\n\nTekintse meg a lehetőségeket:{{SITE_URL_LINE}}\n\nÜdvözlettel,\n{{SITE_NAME}}"
+  },
+  {
+    "id": "ugyfel-ajanlasa",
+    "name": "Ügyfél ajánlása",
+    "body": "Tisztelt Szakember!\n\nTöbben ajánlották az Ön megbízható szolgáltatásait, ezért szeretnénk felhívni a figyelmét a {{SITE_NAME}} oldalára. Készítsen bemutatkozó profilt, hogy az érdeklődők könnyebben megtalálhassák Önt.\n\nRegisztráció és részletek:{{SITE_URL_LINE}}\n\nÜdvözlettel,\n{{SITE_NAME}}"
+  },
+  {
+    "id": "nemzetkozi-bovules",
+    "name": "Nemzetközi HU / AT / DE",
+    "body": "Tisztelt Szakember!\n\nA {{SITE_NAME}} felületén magyarországi, ausztriai és németországi megjelenési lehetőségekről is tájékozódhat. A regisztráció ingyenes; az egyes országokban elérhető láthatósági lehetőségek és feltételek az országtól, illetve a választott csomagtól függnek.\n\nRegisztráljon, és tekintse át a részleteket:{{SITE_URL_LINE}}\n\nÜdvözlettel,\n{{SITE_NAME}}"
+  },
+  {
+    "id": "terepi-vip",
+    "name": "Terepi felfedezés — VIP meghívó",
+    "body": "Tisztelt Szakember!\n\nLáttuk a munkáját / az Ön autóját a terepen, és szeretnénk személyesen meghívni a {{SITE_NAME}} szakmai közösségébe. VIP meghívónk lehetőséget ad, hogy elsőként tájékozódjon az oldalon elérhető bemutatkozási és szakmai kapcsolódási lehetőségekről.\n\nIsmerje meg a meghívót és az oldalt:{{SITE_URL_LINE}}\n\nÜdvözlettel,\n{{SITE_NAME}}"
+  },
+  {
+    "id": "alapito-tag",
+    "name": "Alapító tag köszöntése",
+    "body": "Tisztelt Szakember!\n\nLegyen alapító tagja a {{SITE_NAME}} szakmai közösségének! Hozza létre bemutatkozó profilját, ossza meg tapasztalatait, és visszajelzésével segítsen abban, hogy az oldal a szakemberek igényeihez igazodjon.\n\nKezdje el a regisztrációt:{{SITE_URL_LINE}}\n\nÜdvözöljük a közösségben!\n{{SITE_NAME}}"
+  },
+  {
+    "id": "premium-egyedi-termek",
+    "name": "Prémium egyedi termék / bolt",
+    "body": "Tisztelt Szakember!\n\nAzon szakembereknek, akik egyedi termékeket vagy bútorokat készítenek, a {{SITE_NAME}} lehetőséget ad munkáik online bemutatására. Ismerje meg az egyedi termékek és a bolt megjelenítési lehetőségeit; az aktuális feltételeket és díjakat az oldalon találja.\n\nRészletek:{{SITE_URL_LINE}}\n\nÜdvözlettel,\n{{SITE_NAME}}"
+  },
+  {
+    "id": "regionalis-munkaborze",
+    "name": "Regionális Munkabörze — Csongrád",
+    "body": "Tisztelt Szakember!\n\nA {{SITE_NAME}} regionális Munkabörzéjén beállíthatja, hogy a Csongrád-Csanád vármegyéhez kapcsolódó jövőbeli lehetőségekről értesüljön. A regisztráció és a területi beállítás segít, hogy értesítést kaphasson, ha később releváns helyi lehetőség jelenik meg; aktuális állást ez az üzenet nem ígér.\n\nIsmerje meg a Munkabörzét:{{SITE_URL_LINE}}\n\nÜdvözlettel,\n{{SITE_NAME}}"
+  },
+  {
+    "id": "video-platform",
+    "name": "Váltás modern videós platformra",
+    "body": "Tisztelt Szakember!\n\nLépjen tovább a hagyományos bemutatkozáson: a {{SITE_NAME}} modern videós felülete segíthet abban, hogy személyesebben mutassa be tapasztalatát és munkamódszerét. Tekintse meg az elérhető videós bemutatkozási lehetőségeket, és válassza ki az Önnek megfelelőt.\n\nRészletek:{{SITE_URL_LINE}}\n\nÜdvözlettel,\n{{SITE_NAME}}"
+  },
+  {
+    "id": "egyedi",
+    "name": "Egyedi üzenet — üres",
+    "body": ""
+  }
+]

@@ -32,4 +32,5 @@ try {
     exit;
 }
 
+$html = str_replace('</body>', '<script defer src="/php/category-extension/glyphs.js"></script></body>', $html);
 echo \Szakmester\Security\protectHtml($html);

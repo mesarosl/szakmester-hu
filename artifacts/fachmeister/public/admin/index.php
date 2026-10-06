@@ -170,6 +170,7 @@ function loggedIn(): bool  { return getAuthUser() !== null; }
 function canDo(string $p): bool {
     $u = getAuthUser();
     if (!$u) return false;
+    if ($p === 'field-sales' && $u['role'] === 'moderator') return true;
     if ($u['role'] === 'admin') return true;
     return in_array($p, $u['perms'], true) || in_array('all', $u['perms'], true);
 }
@@ -2002,6 +2003,7 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
     <a href="?tab=analytics" class="<?= $tab==='analytics'?'active':'' ?>">📈 Analitika</a>
     <div class="nav-sep">Kategóriák</div>
     <a href="?tab=categories" class="<?= $tab==='categories'?'active':'' ?>">📂 Kategóriák <span class="badge-cnt"><?= count($catsData) ?></span></a>
+    <?php if (canDo('field-sales')): ?><a href="?tab=field-sales" class="<?= $tab==='field-sales'?'active':'' ?>">Üzenetsablonok / Field-Sales</a><?php endif; ?>
     <a href="?tab=subcategories" class="<?= $tab==='subcategories'?'active':'' ?>">↳ Unterkategorien</a>
     <a href="?tab=category-seo" class="<?= $tab==='category-seo'?'active':'' ?>">📄 Kategória leírások <span class="badge-cnt"><?= count($catPages) ?></span></a>
     <div class="nav-sep">Adminisztráció</div>
@@ -2032,6 +2034,7 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
 // ══════════════════════════════════════════════════════════════════════════════
 // DASHBOARD
 // ══════════════════════════════════════════════════════════════════════════════
+if ($tab === 'field-sales' && canDo('field-sales')) { require __DIR__ . '/field-sales.php'; }
 if ($tab === 'dashboard'): ?>
 <div class="topbar"><h5 class="mb-0 fw-black" style="color:var(--navy)">📊 Dashboard</h5><span class="text-muted small"><?= date('Y. F j. l') ?></span></div>
 <div class="row g-3 mb-4">

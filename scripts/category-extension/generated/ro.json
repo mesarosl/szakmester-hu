@@ -1,0 +1,1094 @@
+{
+  "fingerprint": "83a28b05d2495bb264c2123af4f832a5a24090885c198a5c3ee72f16fd3cb26a",
+  "nodes": {
+    "category:intelligens-otthon-smart-home": {
+      "name": "Casă inteligentă (Smart Home)",
+      "shortDescription": "Soluții de automatizare pentru controlul iluminatului, climatizării, securității și scenariilor zilnice, adaptate locuinței și modului de folosire.",
+      "description": "Serviciul acoperă integrarea de echipamente pentru control centralizat al casei: iluminat, prize, termostate, jaluzele, senzori și elemente de securitate. Poate include aplicații mobile, automatizări pe program sau pe scenarii, astfel încât funcțiile să fie ușor de folosit în locuință, apartament ori spațiu mixt.\n\nÎnainte de lucru, stabiliți ce dispozitive se conectează, ce funcții doriți să automatizați și dacă instalația existentă permite extinderea fără intervenții mari. E util să agreați poziționarea componentelor, tipul de comandă, compatibilitatea între echipamente și modul de punere în funcțiune, astfel încât sistemul să fie coerent și simplu de administrat.",
+      "metaTitle": "Casă inteligentă: automatizări pentru locuință",
+      "metaDescription": "Automatizări pentru iluminat, climatizare și securitate în casă inteligentă, cu scenarii clare și integrare adaptată locuinței.",
+      "keywords": "automatizare casă inteligentă, sistem smart home locuință, control iluminat inteligent, termostat și senzori smart, integrare echipamente smart home",
+      "slug": "casa-inteligenta-smart-home"
+    },
+    "category:hoszivattyu-telepites": {
+      "name": "Instalare pompă de căldură",
+      "shortDescription": "Montaj și conectare pentru pompe de căldură, cu adaptare la spațiul disponibil, la sursa de încălzire și la cerințele instalației.",
+      "description": "Categoria include instalarea echipamentului, racordarea la circuitul termic, poziționarea unităților și pregătirea pentru funcționare în locuințe sau clădiri mici. Lucrările pot fi corelate cu puffer, boiler, automatizare și elemente auxiliare, în funcție de configurația aleasă.\n\nÎnainte de execuție, clarificați puterea necesară, amplasarea unității exterioare și interioare, traseele de țevi și cabluri și modul de integrare cu instalația existentă. Este important să se stabilească din start ce se păstrează, ce se înlocuiește și cum se face punerea în funcțiune, pentru a evita modificări ulterioare.",
+      "metaTitle": "Instalare pompă de căldură pentru locuințe și clădiri",
+      "metaDescription": "Montaj pompă de căldură, racordare și integrare în instalația termică, cu trasee și amplasare stabilite înainte de execuție.",
+      "keywords": "instalare pompă de căldură, montaj pompă de căldură locuință, racordare pompă de căldură, integrare în instalația termică, pompă de căldură pentru casă",
+      "slug": "instalare-pompa-de-caldura"
+    },
+    "category:napelem-es-inverter-szerviz": {
+      "name": "Service panouri solare și invertor",
+      "shortDescription": "Verificare, diagnostic și intervenții pentru panouri solare și invertoare, cu accent pe funcționare stabilă și identificarea problemelor.",
+      "description": "Serviciul vizează controlul stării echipamentelor fotovoltaice, remedierea unor defecțiuni uzuale și verificarea conexiunilor, parametrilor și componentelor asociate. Poate include panouri, invertor, cablaj, protecții și monitorizare, în funcție de sistem și de simptomul raportat.\n\nÎnainte de intervenție, stabiliți ce elemente intră în verificare, ce mesaje de eroare apar și dacă există acces facil la echipamente. Este util să agreați ce se testează, ce se poate înlocui și cum se consemnează rezultatul, pentru ca diagnosticarea să fie clară și intervenția să fie orientată corect.",
+      "metaTitle": "Service panouri solare și invertor fotovoltaic",
+      "metaDescription": "Diagnostic și service pentru panouri solare și invertor, cu verificarea conexiunilor, parametrilor și funcționării sistemului.",
+      "keywords": "service panouri solare, reparații invertor fotovoltaic, diagnostic sistem fotovoltaic, verificare panouri și invertor, mentenanță instalație solară",
+      "slug": "service-panouri-solare-si-invertor"
+    },
+    "category:elektromos-auto-tolto-wallbox-kiepites": {
+      "name": "Montaj încărcător auto electric (Wallbox)",
+      "shortDescription": "Instalare pentru stații de încărcare wallbox, cu alimentare corectă, poziționare practică și integrare în instalația electrică existentă.",
+      "description": "Categoria include montajul echipamentului de încărcare, cablarea de alimentare, protecțiile necesare și testarea funcționării în condiții normale de utilizare. Poate fi adaptată pentru garaj, curte, parcare privată sau spațiu de firmă, în funcție de puterea aleasă și de infrastructură.\n\nÎnainte de lucru, stabiliți locul de montaj, distanța față de tabloul electric, capacitatea disponibilă și modul de utilizare zilnic. Este important să se clarifice tipul de priză sau stație, traseul cablurilor și ce elemente de protecție intră în soluție, pentru a evita modificări suplimentare după instalare.",
+      "metaTitle": "Montaj wallbox pentru încărcare auto electrică",
+      "metaDescription": "Instalare wallbox pentru mașini electrice, cu alimentare, protecții și poziționare potrivite pentru utilizare zilnică.",
+      "keywords": "montaj wallbox auto electric, instalare stație încărcare mașină electrică, încărcător wallbox casă, alimentare wallbox garaj, soluții încărcare auto electrică",
+      "slug": "montaj-wallbox-incarcare-auto-electrica"
+    },
+    "category:dugulaselharitas-es-kameras-csatornavizsgalat": {
+      "name": "Desfundare țevi și inspecție video canalizare",
+      "shortDescription": "Intervenții pentru eliminarea blocajelor și verificarea conductelor cu cameră, pentru identificarea cauzei și a zonei afectate.",
+      "description": "Serviciul acoperă desfundarea conductelor și inspectarea interiorului cu cameră, utilă pentru localizarea depunerilor, ruperilor, tasărilor sau a altor probleme din canalizare. Se aplică în băi, bucătării, coloane verticale ori racorduri exterioare, în funcție de acces și de tipul instalației.\n\nÎnainte de intervenție, precizați unde apare blocajul, ce simptome există și dacă s-au folosit deja soluții improvizate. Este bine să se agreeze dacă se face doar desfundarea sau și inspecția video, ce zone sunt verificate și cum se comunică rezultatul, pentru a avea o imagine clară asupra cauzei.",
+      "metaTitle": "Desfundare țevi și inspecție video canalizare",
+      "metaDescription": "Desfundare țevi și cameră pentru canalizare, cu identificarea blocajelor, depunerilor și problemelor din instalație.",
+      "keywords": "desfundare țevi canalizare, inspecție video canalizare, cameră de canalizare, deblocare scurgere baie și bucătărie, diagnostic țevi înfundate",
+      "slug": "desfundare-tevi-inspectie-video-canalizare"
+    },
+    "category:utolagos-falszigeteles": {
+      "name": "Izolare ulterioară a pereților",
+      "shortDescription": "Intervenții pentru reducerea umezelii și a pierderilor de căldură prin pereți, cu soluții aplicate după construcția inițială.",
+      "description": "Categoria include lucrări de izolare aplicate pe pereți existenți, în scopul limitării infiltrațiilor, condensului sau pierderilor termice. Soluțiile diferă în funcție de starea zidăriei, acces, umiditate și de modul în care poate fi tratată zona afectată, la interior sau la exterior.\n\nÎnainte de executare, stabiliți cauza problemei, suprafața vizată și dacă sunt necesare intervenții complementare la tencuială, finisaj sau ventilație. E important să se clarifice metoda de lucru, zonele care rămân accesibile și ce pregătire a suportului este necesară, pentru a evita refaceri suplimentare.",
+      "metaTitle": "Izolare ulterioară a pereților pentru locuințe",
+      "metaDescription": "Soluții de izolare ulterioară a pereților pentru reducerea umezelii și a pierderilor de căldură, adaptate clădirii existente.",
+      "keywords": "izolare ulterioară pereți, hidroizolare pereți existenți, reducere umiditate pereți, izolarea pereților la interior, intervenții pentru pereți umezi",
+      "slug": "izolare-ulterioara-a-peretilor"
+    },
+    "category:betonfuras": {
+      "name": "Găurire în beton",
+      "shortDescription": "Execuție de găuri precise în beton pentru ancorări, treceri tehnice sau montaj, cu adaptare la grosime și armare.",
+      "description": "Serviciul este destinat realizării de perforări în beton pentru diverse lucrări de montaj, treceri de instalații sau fixări punctuale. Poate fi aplicat pe elemente structurale ori pe suporturi din beton, în funcție de diametru, adâncime și accesul la locul de lucru.\n\nÎnainte de intervenție, agreați poziția exactă a găurilor, numărul lor, diametrul și adâncimea necesară, precum și dacă există elemente ce trebuie evitate. Este util să se confirme tipul de suport și modul de protejare a zonei, pentru ca lucrarea să fie executată ordonat și conform cerinței.",
+      "metaTitle": "Găurire în beton pentru montaj și treceri tehnice",
+      "metaDescription": "Găurire precisă în beton pentru ancorări, treceri și montaj, cu diametru și adâncime stabilite înainte de lucru.",
+      "keywords": "găurire în beton, carotare și găurire beton, perforare beton pentru montaj, găuri precise în beton, servicii de găurire pereți beton",
+      "slug": "gaurire-in-beton"
+    },
+    "category:ipari-alpinizmus": {
+      "name": "Alpiniști industriali",
+      "shortDescription": "Lucrări la înălțime pentru fațade, acoperișuri și zone greu accesibile, executate cu tehnici de acces pe coardă.",
+      "description": "Categoria cuprinde intervenții la înălțime pentru curățare, verificare, montaj sau reparații pe fațade, acoperișuri, structuri și alte zone dificil accesibile. Metoda permite lucrul în spații unde accesul clasic este limitat și unde este nevoie de poziționare precisă lângă elementul vizat.\n\nÎnainte de începere, stabiliți exact ce zonă se lucrează, ce operațiuni se fac și care sunt condițiile de acces la clădire. E important să se agreeze durata, punctele de ancorare disponibile și protejarea suprafețelor din jur, pentru ca intervenția să fie planificată clar și ordonat.",
+      "metaTitle": "Alpiniști industriali pentru lucrări la înălțime",
+      "metaDescription": "Intervenții la înălțime pentru fațade, acoperișuri și zone greu accesibile, cu plan clar al lucrării și al accesului.",
+      "keywords": "alpinism utilitar industrial, lucrări la înălțime fațadă, intervenții pe coardă, montaj la înălțime, curățare și reparații la înălțime",
+      "slug": "alpinisti-industriali"
+    },
+    "category:ontozorendszer-szereles-teliesites": {
+      "name": "Montaj și iernizare sistem de irigații",
+      "shortDescription": "Instalare, verificare și pregătire pentru sezonul rece a sistemelor de irigații, cu ajustarea zonelor și a componentelor.",
+      "description": "Serviciul include montajul sistemului de irigații, conectarea aspersoarelor, setarea zonelor și pregătirea instalației pentru folosire sezonieră. În faza de iernizare se urmărește protejarea conductelor și a elementelor sensibile, astfel încât sistemul să fie întreținut corect între sezoane.\n\nÎnainte de lucru, clarificați dimensiunea suprafeței, numărul de zone, sursa de apă și modul de control dorit. Este important să se stabilească traseele, poziția duzelor și ce operațiuni intră la iernizare, pentru ca sistemul să fie ușor de utilizat și de conservat ulterior.",
+      "metaTitle": "Montaj și iernizare sistem de irigații",
+      "metaDescription": "Montaj sistem de irigații și pregătire pentru iarnă, cu zone, aspersoare și trasee stabilite în funcție de teren.",
+      "keywords": "montaj sistem de irigații, iernizare irigații grădină, instalare aspersoare, întreținere sistem irigații, pregătire instalație irigații sezon rece",
+      "slug": "montaj-ierniizare-sistem-irigatii"
+    },
+    "category:gyepszonyeg-es-vakondhalo": {
+      "name": "Gazon rulou și plasă anti-cârtiță",
+      "shortDescription": "Amenajare de gazon rulou și montaj plasă anti-cârtiță pentru protecția stratului vegetal și un aspect uniform al curții.",
+      "description": "Categoria acoperă pregătirea terenului, montajul gazonului rulou și instalarea plasei anti-cârtiță sub stratul vegetal, pentru protecție și stabilitate pe termen mediu. Lucrarea este potrivită pentru curți, grădini și spații verzi unde se dorește un aspect uniform și o protecție suplimentară a suprafeței.\n\nÎnainte de execuție, stabiliți starea solului, suprafața exactă, dacă este nevoie de nivelare și ce zonă se acoperă cu plasă. E util să se agreați modul de pregătire a terenului, direcția de montaj și ce lucrări de întreținere urmează după așezare, pentru un rezultat coerent.",
+      "metaTitle": "Gazon rulou și plasă anti-cârtiță pentru curte",
+      "metaDescription": "Montaj gazon rulou și plasă anti-cârtiță pentru grădină, cu pregătirea terenului și protecția stratului vegetal.",
+      "keywords": "gazon rulou și plasă anti-cârtiță, montaj gazon pentru curte, amenajare spațiu verde, protecție gazon împotriva cârtițelor, pregătire teren pentru gazon",
+      "slug": "gazon-rulou-si-plasa-anti-cartita"
+    },
+    "category:veszelyes-fa-kivagas": {
+      "name": "Toaletare și tăiere arbori periculoși",
+      "shortDescription": "Intervenții pentru copaci înclinați, uscați sau afectați, realizate controlat, cu organizarea lucrării și evacuarea resturilor rezultate.",
+      "description": "Serviciul acoperă evaluarea și îndepărtarea arborilor care prezintă risc pentru clădiri, cabluri, garduri sau trecători. Poate include tăiere pe segmente, coborârea controlată a crengilor și curățarea zonei după intervenție, în funcție de amplasament și acces.\n\nÎnainte de lucru, este bine să stabiliți exact ce arbore sau ce porțiune trebuie eliminată, cum se face protejarea zonelor din jur și cine se ocupă de transportul lemnului și al deșeurilor verzi. Clarificați accesul utilajelor, limita de lucru și modul în care se lasă terenul la final.",
+      "metaTitle": "Toaletare și tăiere arbori periculoși",
+      "metaDescription": "Intervenții controlate pentru arbori periculoși, cu tăiere pe segmente, protejarea zonei și curățarea resturilor după lucrare.",
+      "keywords": "tăiere copac periculos, îndepărtare arbori uscați, toaletare arbori înalți, tăiere controlată copaci, degajare crengi periculoase",
+      "slug": "toaletare-si-taiere-arbori-periculosi"
+    },
+    "category:funyiras-fukaszalas": {
+      "name": "Tuns gazon și cosit iarbă",
+      "shortDescription": "Întreținere pentru curți, terenuri și spații verzi, cu tundere uniformă, cosire mecanizată și strângerea vegetației tăiate.",
+      "description": "Lucrarea este potrivită pentru suprafețe rezidențiale sau terenuri care au nevoie de întreținere periodică. Poate include tunderea gazonului, cosirea ierbii înalte, finisarea marginilor și adunarea resturilor vegetale, astfel încât zona să rămână ordonată și ușor de folosit.\n\nÎnainte de începere, stabiliți suprafața exactă, frecvența dorită și dacă se colectează iarba tăiată sau rămâne pe sol. Este util să precizați accesul la spațiu, prezența obstacolelor și eventualele zone sensibile, pentru a adapta metoda de lucru.",
+      "metaTitle": "Tuns gazon și cosit iarbă pentru curți și terenuri",
+      "metaDescription": "Servicii de tundere gazon și cosit iarbă pentru curți, terenuri și spații verzi, cu finisare și strângerea resturilor vegetale.",
+      "keywords": "tuns gazon la curte, cosit iarbă înaltă, întreținere spații verzi, tundere teren verde, curățare iarbă tăiată",
+      "slug": "tuns-gazon-si-cosit-iarba"
+    },
+    "category:sovenytelepites": {
+      "name": "Plantare gard viu",
+      "shortDescription": "Montaj și plantare de gard viu pentru delimitare naturală, cu pregătirea solului și așezarea plantelor la distanță potrivită.",
+      "description": "Serviciul se adresează curților, grădinilor și spațiilor care au nevoie de delimitare verde sau de un plus de intimitate. Poate include trasarea aliniamentului, pregătirea terenului, plantarea puieților și udarea inițială, în funcție de tipul de sol și de specie.\n\nÎnainte de lucru, stabiliți înălțimea dorită, densitatea de plantare și dacă gardul viu trebuie orientat spre umbră sau soare. Clarificați cantitatea de material vegetal, sistemul de susținere dacă este necesar și cine se ocupă de întreținerea inițială după plantare.",
+      "metaTitle": "Plantare gard viu pentru grădini și curți",
+      "metaDescription": "Plantare gard viu pentru delimitare naturală și intimitate, cu pregătirea solului, alinierea plantelor și udarea inițială.",
+      "keywords": "plantare gard viu, montaj gard viu, delimitare naturală grădină, puieți gard viu, amenajare gard verde",
+      "slug": "plantare-gard-viu"
+    },
+    "category:kerti-to-epites": {
+      "name": "Construcție iaz de grădină",
+      "shortDescription": "Amenajare iaz decorativ pentru curte sau grădină, cu săpare, etanșare și organizarea bazinului în funcție de spațiu.",
+      "description": "Lucrarea acoperă realizarea unui iaz de grădină adaptat dimensiunii terenului și scopului dorit, fie decorativ, fie pentru plante acvatice. Poate include săpătura, modelarea malurilor, montajul foliei sau al bazinului și pregătirea spațiului pentru circulația apei.\n\nÎnainte de execuție, stabiliți adâncimea, forma, poziția în grădină și dacă doriți elemente suplimentare, cum ar fi pompă, filtru sau iluminat. Este important să clarificați modul de evacuare a pământului excavat și finisajele de la marginea lucrării.",
+      "metaTitle": "Construcție iaz de grădină, amenajare completă",
+      "metaDescription": "Realizare iaz de grădină cu săpare, etanșare și modelarea malurilor, adaptat spațiului și tipului de utilizare dorit.",
+      "keywords": "construcție iaz de grădină, amenajare iaz decorativ, săpare iaz curte, montaj folie iaz, iaz pentru plante acvatice",
+      "slug": "constructie-iaz-de-gradina"
+    },
+    "category:terko-tisztitas": {
+      "name": "Curățare pavaj",
+      "shortDescription": "Spălare și curățare pentru pavaje, terase și alei, cu îndepărtarea murdăriei, mușchiului și depunerilor de pe suprafață.",
+      "description": "Serviciul este potrivit pentru alei, curți pavate și terase care au nevoie de reîmprospătare și curățare temeinică. În funcție de stare, poate include spălare cu presiune, tratarea depunerilor persistente și curățarea rosturilor, astfel încât suprafața să capete un aspect îngrijit.\n\nÎnainte de începere, precizați materialul pavajului, gradul de murdărie și dacă există rosturi sensibile sau zone reparate recent. Stabiliți ce suprafețe intră în lucrare, cum se protejează elementele din jur și dacă resturile trebuie colectate după curățare.",
+      "metaTitle": "Curățare pavaj pentru curți, alei și terase",
+      "metaDescription": "Curățare pavaj cu spălare, îndepărtarea mușchiului și a depunerilor, pentru curți, alei și terase cu aspect îngrijit.",
+      "keywords": "curățare pavaj, spălare alei pavate, curățare terasă pavată, îndepărtare mușchi pavaj, curățare rosturi pavaj",
+      "slug": "curatare-pavaj"
+    },
+    "category:ereszcsatorna-tisztitas": {
+      "name": "Curățare jgheaburi",
+      "shortDescription": "Îndepărtarea frunzelor și depunerilor din jgheaburi și burlane, pentru scurgere corectă și reducerea riscului de blocaj.",
+      "description": "Curățarea jgheaburilor ajută la menținerea scurgerii apei de pe acoperiș și la prevenirea acumulărilor care pot provoca preaplin sau infiltrații. Lucrarea poate include golirea jgheaburilor, desfundarea burlanelor și îndepărtarea depunerilor din punctele greu accesibile.\n\nÎnainte de intervenție, stabiliți lungimea estimată, înălțimea clădirii și dacă sunt necesare verificări suplimentare ale scurgerii. Este util să clarificați accesul la acoperiș, colectarea resturilor și dacă se dorește și o inspecție vizuală a elementelor de prindere.",
+      "metaTitle": "Curățare jgheaburi și burlane pentru acoperiș",
+      "metaDescription": "Îndepărtarea frunzelor și depunerilor din jgheaburi și burlane, pentru scurgere corectă și reducerea riscului de blocaj.",
+      "keywords": "curățare jgheaburi, desfundare burlane, întreținere acoperiș, curățare burlan pluvial, îndepărtare frunze jgheab",
+      "slug": "curatare-jgheaburi"
+    },
+    "category:klimatisztitas": {
+      "name": "Curățare aer condiționat",
+      "shortDescription": "Întreținere pentru aparate de aer condiționat, cu curățarea unității, a filtrelor și a elementelor vizibile de praf și depuneri.",
+      "description": "Serviciul este destinat aparatelor de aer condiționat folosite în locuințe, birouri sau spații mici, unde se acumulează praf și murdărie. Poate include curățarea filtrelor, a carcasei și a zonelor accesibile, astfel încât aparatul să funcționeze mai îngrijit și să distribuie aerul în mod uniform.\n\nÎnainte de lucru, precizați tipul echipamentului, numărul de unități și dacă există acces ușor la montaj. Este bine să agreați ce componente intră în curățare, dacă zona de lucru trebuie protejată și cum se lasă spațiul după finalizare.",
+      "metaTitle": "Curățare aer condiționat pentru locuințe și birouri",
+      "metaDescription": "Curățare aer condiționat cu spălarea filtrelor și a părților accesibile, pentru întreținere igienică în locuințe și birouri.",
+      "keywords": "curățare aer condiționat, spălare filtre AC, întreținere aparat aer condiționat, curățare unitate interioară, igienizare climatizare",
+      "slug": "curatare-aer-conditionat"
+    },
+    "category:kartevoirtas": {
+      "name": "Deratizare și dezinsecție",
+      "shortDescription": "Intervenții pentru reducerea dăunătorilor din locuințe, anexe sau spații de lucru, cu aplicare țintită și organizarea zonei tratate.",
+      "description": "Serviciul acoperă combaterea dăunătorilor în spații interioare sau exterioare, în funcție de tipul problemei semnalate. Poate include tratamente localizate, verificarea zonelor de risc și recomandări privind curățenia sau blocarea punctelor de acces, pentru a limita reapariția lor.\n\nÎnainte de intervenție, stabiliți ce tip de dăunător există, ce suprafețe trebuie tratate și dacă sunt zone sensibile precum bucătăria, pivnița sau spațiile de depozitare. Clarificați ce pregătire trebuie făcută înainte și cum se utilizează spațiul după lucrare.",
+      "metaTitle": "Deratizare și dezinsecție pentru locuințe și spații",
+      "metaDescription": "Combaterea dăunătorilor în locuințe și spații de lucru, cu tratamente țintite și stabilirea zonelor ce necesită intervenție.",
+      "keywords": "deratizare locuință, dezinsecție apartament, combatere dăunători casă, tratament insecte spații, îndepărtare rozătoare",
+      "slug": "deratizare-si-dezinsectie"
+    },
+    "category:lomtalanitas": {
+      "name": "Colectare și evacuare obiecte vechi",
+      "shortDescription": "Ridicare și transport pentru mobilier uzat, obiecte voluminoase și deșeuri nefolositoare, cu organizarea încărcării și a curățării spațiului.",
+      "description": "Lucrarea este utilă la eliberarea apartamentelor, caselor, subsolurilor, podurilor sau anexelor de obiecte care nu mai sunt folosite. Poate include încărcarea, scoaterea din locuință și transportul către destinația agreată, în funcție de volum și acces.\n\nÎnainte de lucru, stabiliți ce se evacuează, ce se păstrează și dacă sunt obiecte grele sau dificil de manipulat. Este important să clarificați traseul de transport, etajul, existența liftului și modul în care se lasă spațiul după golire.",
+      "metaTitle": "Colectare și evacuare obiecte vechi",
+      "metaDescription": "Ridicare și transport pentru mobilier uzat și obiecte voluminoase, cu încărcare organizată și eliberarea spațiului.",
+      "keywords": "evacuare obiecte vechi, ridicare mobilier uzat, golire apartament, transport deșeuri voluminoase, colectare lucruri vechi",
+      "slug": "colectare-si-evacuare-obiecte-vechi"
+    },
+    "category:autocsomagolas-foliazas": {
+      "name": "Împachetare și colantare auto",
+      "shortDescription": "Protecție și personalizare pentru caroserie, cu folie aplicată pe suprafețe auto în funcție de model, zonă și scopul ales.",
+      "description": "Serviciul include aplicarea foliei pe elemente auto pentru protecție estetică sau schimbarea aspectului vehiculului. În funcție de proiect, poate acoperi parțial sau complet caroseria, oglinzile ori alte zone compatibile, cu atenție la contururi și la starea suprafețelor.\n\nÎnainte de începere, stabiliți exact ce piese se lucrează, culoarea sau tipul de folie dorit și dacă există zgârieturi sau defecte care trebuie observate înainte de aplicare. Clarificați pregătirea mașinii, demontările necesare și modul în care se predă vehiculul la final.",
+      "metaTitle": "Împachetare și colantare auto pentru caroserie",
+      "metaDescription": "Aplicare folie auto pentru protecție și aspect, pe elemente de caroserie sau pe întreaga mașină, după proiectul agreat.",
+      "keywords": "colantare auto, aplicare folie auto, împachetare caroserie, folie decorativă mașină, personalizare auto folie",
+      "slug": "impachetare-si-colantare-auto"
+    },
+    "category:ppf-vedofolia": {
+      "name": "Folie de protecție PPF",
+      "shortDescription": "Protejează zonele expuse ale caroseriei de pietriș, zgârieturi fine și urme zilnice, păstrând aspectul mașinii mai mult timp.",
+      "description": "Folia de protecție PPF se aplică pe elemente expuse precum capota, bara față, pragurile sau oglinzile, pentru a reduce urmele de utilizare cotidiană. Este o soluție utilă când vrei să păstrezi vopseaua în stare bună fără a modifica aspectul mașinii.\n\nÎnainte de lucru, acordă clarificări despre ce zone se acoperă, dacă se dorește protecție completă sau doar pe părțile vulnerabile și cum va fi pregătită suprafața. Este bine să stabilești și modul de întreținere după aplicare, pentru ca folia să rămână îngrijită în utilizarea de zi cu zi.",
+      "metaTitle": "Folie de protecție PPF pentru caroserie",
+      "metaDescription": "Folie PPF pentru zonele expuse ale mașinii, utilă împotriva pietrișului și zgârieturilor fine. Alege ce suprafețe vrei protejate.",
+      "keywords": "folie de protectie ppf, protecție caroserie auto, folie anti pietriș, protecție vopsea mașină, aplicare ppf auto",
+      "slug": "folie-de-protectie-ppf"
+    },
+    "category:autouveg-sotetites": {
+      "name": "Întunecare geamuri auto",
+      "shortDescription": "Reduce lumina puternică și oferă un aspect mai uniform geamurilor, fiind o opțiune utilă pentru confort și estetică.",
+      "description": "Întunecarea geamurilor auto presupune aplicarea unei folii pe suprafețele vitrate, cu scopul de a schimba nivelul de transparență și aspectul exterior al mașinii. Este folosită frecvent pentru confort sporit în mers și pentru un plus de intimitate.\n\nÎnainte de începerea lucrării, stabilește clar ce geamuri vor fi tratate, ce nivel de întunecare îți dorești și dacă există cerințe speciale legate de vizibilitate. Merită discutat și modul de pregătire a geamurilor, precum și felul în care vor fi îngrijite după aplicare.",
+      "metaTitle": "Întunecare geamuri auto, folie pentru geamuri",
+      "metaDescription": "Întunecare geamuri auto pentru confort și aspect uniform. Stabilește ce suprafețe se lucrează și ce nivel de transparență vrei.",
+      "keywords": "intunecare geamuri auto, folie geamuri auto, umbrire geamuri masina, folie autocolanta geam auto, servicii folie geamuri",
+      "slug": "intunecare-geamuri-auto"
+    },
+    "category:jegkar-horpadasjavitas-pdr": {
+      "name": "Reparație lovituri de grindină și îndreptare fără vopsire (PDR)",
+      "shortDescription": "Îndepărtează urmele de lovituri mici și deformări ușoare ale tablei, păstrând vopseaua originală atunci când situația permite.",
+      "description": "Reparația loviturilor de grindină și îndreptarea fără vopsire, cunoscută ca PDR, este folosită pentru deformări ușoare ale caroseriei, fără intervenție de revopsire. Metoda este potrivită mai ales când vopseaua nu este afectată și se urmărește păstrarea aspectului original.\n\nÎnainte de lucrare, este important să fie evaluate numărul și adâncimea loviturilor, zonele afectate și accesul la partea din spate a tablei. Clarifică și dacă vor exista zone unde metoda nu se poate aplica complet, pentru a ști ce rezultat este realist de așteptat.",
+      "metaTitle": "Reparație grindină și PDR pentru caroserie",
+      "metaDescription": "Reparație de lovituri de grindină și îndreptare PDR pentru caroserie. Evaluează zona afectată și limitele lucrării înainte de intervenție.",
+      "keywords": "reparatie lovituri grindina auto, indreptare fara vopsire pdr, reparatii caroserie fara vopsire, eliminare denivelari tabla auto, reparatii urme grindina masina",
+      "slug": "reparatie-lovituri-grindina-pdr"
+    },
+    "category:fenyszoro-polirozas": {
+      "name": "Polisare faruri",
+      "shortDescription": "Redă un aspect mai curat și mai uniform farurilor matuite, îmbunătățind claritatea exteriorului mașinii.",
+      "description": "Polisarea farurilor este o intervenție de reîmprospătare a suprafeței exterioare, utilă când plasticul farurilor devine opac, îngălbenit sau zgâriat fin. Lucrarea ajută la îmbunătățirea aspectului și poate reda un finisaj mai plăcut optic.\n\nÎnainte de lucru, discută dacă farurile au nevoie doar de polish sau și de o protecție suplimentară după finisare. Merită clarificat și nivelul de degradare, ce rezultat este realist și cum trebuie întreținute farurile după intervenție pentru a încetini revenirea matuirii.",
+      "metaTitle": "Polisare faruri auto pentru aspect clar",
+      "metaDescription": "Polisare faruri auto pentru faruri mate, îngălbenite sau zgâriate fin. Află ce rezultat este realist și dacă vrei protecție după lucrare.",
+      "keywords": "polisare faruri auto, restaurare faruri mate, curatare faruri ingalbenite, polish faruri masina, reconditionare faruri plastice",
+      "slug": "polisare-faruri"
+    },
+    "category:keramia-bevonat": {
+      "name": "Acoperire ceramică",
+      "shortDescription": "Protejează și înfrumusețează suprafața caroseriei cu un strat dedicat, pentru un finisaj mai ușor de întreținut.",
+      "description": "Acoperirea ceramică este o soluție aplicată pe vopsea pentru a crea un strat de protecție și un aspect mai uniform al caroseriei. Este aleasă des pentru întreținere mai simplă și pentru un finisaj mai plăcut în utilizarea de zi cu zi.\n\nÎnainte de aplicare, stabilește dacă suprafața necesită corectare, ce părți ale mașinii vor fi acoperite și cum va fi pregătită vopseaua. Este util să discuți și despre îngrijirea ulterioară, pentru ca stratul aplicat să fie păstrat corect în timp.",
+      "metaTitle": "Acoperire ceramică pentru caroserie auto",
+      "metaDescription": "Acoperire ceramică pentru protecția și aspectul caroseriei auto. Clarifică pregătirea suprafeței, zonele acoperite și întreținerea după aplicare.",
+      "keywords": "acoperire ceramica auto, protectie ceramica caroserie, coating ceramic masina, tratament ceramic vopsea, protejare luciu caroserie",
+      "slug": "acoperire-ceramica"
+    },
+    "category:autokarpit-tisztitas": {
+      "name": "Curățare tapițerie auto",
+      "shortDescription": "Curăță scaunele, bancheta și alte suprafețe textile sau similare, pentru un interior mai îngrijit și mai proaspăt.",
+      "description": "Curățarea tapițeriei auto se adresează scaunelor, banchetei, plafonului și altor zone textile sau similare din interior. Este potrivită pentru pete, murdărie acumulată și mirosuri neplăcute apărute în timp.\n\nÎnainte de intervenție, discută ce zone trebuie curățate, ce tip de material există în interior și cât de intensă este murdăria. Este bine să stabilești și timpul de uscare așteptat, plus dacă sunt necesare tratamente suplimentare pentru pete persistente sau întreținere ulterioară.",
+      "metaTitle": "Curățare tapițerie auto și interior textil",
+      "metaDescription": "Curățare tapițerie auto pentru scaune, banchetă și plafon. Stabilește materialul, zonele vizate și ce așteptări ai pentru rezultat.",
+      "keywords": "curatare tapiterie auto, curatire scaune masina, spalare interior auto textil, curatare bancheta auto, curatare plafon masina",
+      "slug": "curatare-tapiterie-auto"
+    },
+    "category:autokarpitozas-kormanyborozes": {
+      "name": "Tapițare auto și îmbrăcare volan în piele",
+      "shortDescription": "Reîmprospătează interiorul și volanul cu lucrări dedicate materialelor auto, pentru un aspect mai ordonat și mai confortabil.",
+      "description": "Tapițarea auto și îmbrăcarea volanului în piele includ refacerea sau schimbarea unor elemente din interior, cum ar fi scaunele, panourile sau volanul. Este o soluție utilă când materialele sunt uzate sau când vrei un finisaj diferit și mai plăcut la atingere.\n\nÎnainte de lucrare, clarifică ce elemente vor fi refăcute, ce material și culoare vrei și ce detalii de cusătură sau finisaj sunt dorite. Merită discutat și starea pieselor existente, pentru a ști ce poate fi păstrat și ce trebuie înlocuit ori completat.",
+      "metaTitle": "Tapițare auto și îmbrăcare volan în piele",
+      "metaDescription": "Tapițare auto și îmbrăcare volan în piele pentru interior și finisaj. Stabilește materialul, culorile și elementele care trebuie refăcute.",
+      "keywords": "tapitare auto interior, imbracare volan piele, retapitare scaune auto, restaurare interior masina, lucrari tapiterie auto",
+      "slug": "tapitare-auto-imbracare-volan-piele"
+    },
+    "category:alvazvedelem": {
+      "name": "Protecție subcaroserie",
+      "shortDescription": "Ajută la protejarea părților inferioare ale mașinii împotriva murdăriei, umezelii și uzurii produse de drum.",
+      "description": "Protecția subcaroseriei are rolul de a acoperi și proteja zonele inferioare ale mașinii expuse la murdărie, apă și impact mecanic ușor. Este utilă mai ales pentru a menține mai bine componentele de dedesubt în utilizare obișnuită.\n\nÎnainte de aplicare, discută ce suprafețe intră în lucrare, dacă este nevoie de curățare sau pregătire suplimentară și ce tip de acoperire se folosește. Este important să clarifici și ce zone rămân neacoperite, pentru a avea așteptări corecte despre nivelul de protecție.",
+      "metaTitle": "Protecție subcaroserie pentru mașină",
+      "metaDescription": "Protecție subcaroserie pentru zonele inferioare ale mașinii. Clarifică suprafețele vizate, pregătirea și tipul de acoperire dorit.",
+      "keywords": "protectie subcaroserie auto, tratament antirugina dedesubt, protectie partea inferioara masina, acoperire sasiu auto, protectie caroserie inferioara",
+      "slug": "protectie-subcaroserie"
+    },
+    "category:gumiszerviz-gumihotel": {
+      "name": "Service anvelope și hotel anvelope",
+      "shortDescription": "Include lucrări legate de anvelope și depozitarea lor sezonieră, pentru schimbări mai organizate și păstrare corectă.",
+      "description": "Service-ul de anvelope și hotelul de anvelope acoperă lucrări precum schimbarea, verificarea sau depozitarea sezonieră a roților. Este o opțiune practică atunci când vrei să păstrezi anvelopele în condiții bune între sezoane.\n\nÎnainte de lucru, stabilește dimensiunea roților, dacă este nevoie de echilibrare sau montaj și cum vor fi etichetate și păstrate anvelopele depozitate. Merită clarificat și intervalul de predare și ridicare, pentru ca organizarea să fie simplă și clară.",
+      "metaTitle": "Service anvelope și hotel anvelope sezonier",
+      "metaDescription": "Service anvelope și hotel anvelope pentru schimbare și depozitare sezonieră. Clarifică montajul, echilibrarea și modul de păstrare.",
+      "keywords": "service anvelope auto, hotel anvelope sezonier, depozitare anvelope masina, schimbare roti auto, montaj si echilibrare anvelope",
+      "slug": "service-anvelope-hotel-anvelope"
+    },
+    "category:futomu-beallitas": {
+      "name": "Reglaj geometrie roți",
+      "shortDescription": "Corectează poziția roților pentru o rulare mai stabilă și o uzură mai uniformă a pneurilor în utilizarea de zi cu zi.",
+      "description": "Reglajul geometriei roților se face pentru a aduce poziția roților în parametri corecți față de direcție și suspensie. Este util după lovirea unei borduri, după înlocuiri de piese sau când mașina nu mai merge drept.\n\nÎnainte de intervenție, discută simptomele observate, ce elemente au fost schimbate și dacă este nevoie de verificare suplimentară a trenului de rulare. Este bine să știi și ce se ajustează efectiv, pentru a înțelege rezultatul posibil și eventualele limite ale reglajului.",
+      "metaTitle": "Reglaj geometrie roți pentru mașină",
+      "metaDescription": "Reglaj geometrie roți pentru rulare stabilă și uzură uniformă a pneurilor. Clarifică simptomele, piesele schimbate și verificările necesare.",
+      "keywords": "reglaj geometrie roti, aliniere roti auto, setare directie masina, verificare geometrie suspensie, reglaj directie auto",
+      "slug": "reglaj-geometrie-roti"
+    },
+    "category:autoklima-toltes": {
+      "name": "Autóklíma töltés",
+      "shortDescription": "Autóklíma hűtőközeg-utántöltés és alapellenőrzés a komfortosabb, hatékonyabb működéshez.",
+      "description": "Az autóklíma töltés során a rendszer hűtőközeg-szintjét ellenőrzik és szükség szerint pótolják, hogy a klíma újra megfelelően hűtsön. A folyamat része lehet a nyomásmérés és az alap funkcionális vizsgálat is, amely segít feltárni, ha a gyenge teljesítmény mögött szivárgás vagy más hiba áll.\n\nMunkakezdés előtt érdemes egyeztetni a jármű típusát, a használt hűtőközeg fajtáját, valamint azt is, hogy csak töltésre vagy átvizsgálásra, esetleg javításra is szükség van. Fontos előre tisztázni, hogy a szolgáltatás tartalmaz-e vákuumozást, nyomáspróbát és a régi rendszerállapot felmérését.",
+      "metaTitle": "Autóklíma töltés és alapellenőrzés",
+      "metaDescription": "Autóklíma töltés személyautókhoz és haszongépjárművekhez, alapellenőrzéssel és a szükséges hűtőközeg pótlásával.",
+      "keywords": "autóklíma töltés, klímatöltés autóhoz, autóklíma hűtőközeg pótlás, autóklíma ellenőrzés, gépjármű klímaszerviz",
+      "slug": "autoklima-toltes"
+    },
+    "category:chiptuning": {
+      "name": "Chiptuning",
+      "shortDescription": "Motorvezérlő szoftver módosítása a jármű karakterének, gázreakciójának és teljesítmény-leadásának alakításához.",
+      "description": "A chiptuning során a motorvezérlő programját hangolják, hogy a jármű működése élénkebb, rugalmasabb vagy hatékonyabb legyen az adott igényekhez igazítva. A beavatkozás többnyire szoftveres jellegű, ezért a pontos eredmény mindig az autó típusától, állapotától és az alkalmazott beállításoktól függ.\n\nMegrendelés előtt érdemes tisztázni, milyen célra kérik a módosítást, milyen gyári vagy utólagos rendszerek vannak a járműben, és szükséges-e előzetes diagnosztika. Fontos előre egyeztetni azt is, hogy az elvégzett munka milyen állapotú fájlra, mentésre és visszaállíthatóságra épül.",
+      "metaTitle": "Chiptuning személyautókhoz és haszongépjárművekhez",
+      "metaDescription": "Chiptuning motorvezérlő szoftver módosítással, a jármű karakterének és reakcióinak személyre szabásához.",
+      "keywords": "chiptuning autóra, motorvezérlő szoftver módosítás, teljesítményoptimalizálás autóhoz, autó szoftverhangolás, vezérlőegység tuning",
+      "slug": "chiptuning"
+    },
+    "category:dpf-tisztitas": {
+      "name": "DPF tisztítás",
+      "shortDescription": "Diesel részecskeszűrő tisztítása a lerakódások csökkentésére és a kipufogórendszer áteresztőképességének javítására.",
+      "description": "A DPF tisztítás célja, hogy a részecskeszűrőben felgyűlt korom- és hamulerakódásokat eltávolítsák, ezzel segítve a motor jobb működését és a kipufogórendszer szabadabb áramlását. A folyamat lehet diagnosztikával kiegészített, amikor a szakember ellenőrzi a hibaokokat, a telítettséget és azt, hogy a szűrő még tisztítható állapotban van-e.\n\nA munka előtt célszerű egyeztetni a tüneteket, a jármű futásteljesítményét, a motor típusát és azt, hogy a tisztítás mellett szükséges-e hibakódolvasás vagy más kiegészítő ellenőrzés. Fontos előre tisztázni a módszert is, mert ez befolyásolja az időigényt és a további teendőket.",
+      "metaTitle": "DPF tisztítás korom- és hamulerakódás ellen",
+      "metaDescription": "DPF tisztítás diesel autókhoz, a részecskeszűrő lerakódásainak csökkentésére és a megfelelő kipufogóáramlás támogatására.",
+      "keywords": "DPF tisztítás, diesel részecskeszűrő tisztítás, részecskeszűrő karbantartás, kipufogórendszer tisztítás, DPF diagnosztika",
+      "slug": "dpf-tisztitas"
+    },
+    "category:automata-valto-olajcsere": {
+      "name": "Automata váltó olajcsere",
+      "shortDescription": "Automata váltóolaj cseréje a finomabb kapcsolás és a váltóegység üzemi állapotának támogatására.",
+      "description": "Az automata váltó olajcsere során a váltóban használt kenő- és működtető folyadékot frissítik, ami hozzájárulhat a pontosabb, egyenletesebb működéshez. A szolgáltatás típustól függően lehet egyszerű csere vagy rendszerszintű átöblítés is, ezért fontos tudni, milyen váltó van az autóban és milyen előírás szerint történik a folyamat.\n\nA munkakezdés előtt érdemes egyeztetni a váltó típusát, az olaj specifikációját, a szűrőcserét és azt is, hogy tartalmaz-e a szolgáltatás diagnosztikai ellenőrzést. Fontos előre tisztázni, szükséges-e próbakör vagy utólagos szintellenőrzés.",
+      "metaTitle": "Automata váltó olajcsere szakszerű egyeztetéssel",
+      "metaDescription": "Automata váltó olajcsere különböző váltótípusokhoz, a megfelelő olajspecifikáció és a kapcsolási komfort támogatására.",
+      "keywords": "automata váltó olajcsere, váltóolaj csere autóhoz, automata váltó karbantartás, váltóolaj specifikáció, automata váltó szerviz",
+      "slug": "automata-valto-olajcsere"
+    },
+    "category:automentes-laweta": {
+      "name": "Autómentés/laweta",
+      "shortDescription": "Járműszállítás és úton maradt autók elszállítása sérült, hibás vagy mozgásképtelen állapotban.",
+      "description": "Az autómentés/laweta szolgáltatás célja a mozgásképtelen vagy továbbhaladásra alkalmatlan jármű biztonságos elszállítása a megadott helyre. Ide tartozhat meghibásodott, balesetes vagy műszaki okból megállt autók szállítása, valamint olyan helyzetek kezelése is, ahol a járművet nem lehet saját erőből mozgatni.\n\nRendelés előtt egyeztetni kell a pontos felvételi és leadási helyet, a jármű típusát, állapotát, tömegét és azt, hogy gurítható-e, valamint szükséges-e speciális rögzítés. Fontos tisztázni, hogy a szolgáltatás csak szállítást tartalmaz-e, vagy rakodási, mentési feladatok is kapcsolódnak hozzá.",
+      "metaTitle": "Autómentés és laweta járműszállításhoz",
+      "metaDescription": "Autómentés és laweta szolgáltatás meghibásodott, sérült vagy mozgásképtelen járművek biztonságos elszállításához.",
+      "keywords": "autómentés laweta, járműszállítás autóhoz, mozgásképtelen autó elszállítása, balesetes autó szállítás, útszéli autómentés",
+      "slug": "automentes-laweta"
+    },
+    "category:autouveg-csere": {
+      "name": "Autóüveg csere",
+      "shortDescription": "Szélvédő vagy oldalsó autóüveg cseréje sérülés, repedés vagy törés esetén, a jármű biztonságos használatához.",
+      "description": "Az autóüveg csere során a sérült üvegelemet eltávolítják és újra cserélik, hogy a jármű láthatósága és használhatósága helyreálljon. A munka érintheti a szélvédőt, oldalüveget vagy hátsó üveget is, a konkrét feladat a sérülés típusától és az autó felépítésétől függ.\n\nA megrendelés előtt célszerű egyeztetni az autó pontos típusát, az üveg helyét, az érzékelők vagy fűtőszálak meglétét, valamint azt is, hogy szükséges-e tömítés vagy kiegészítő elemek cseréje. Fontos előre tisztázni a beépítéshez kapcsolódó előkészítést és az esetleges utólagos beállításokat.",
+      "metaTitle": "Autóüveg csere szélvédőhöz és oldalüveghez",
+      "metaDescription": "Autóüveg csere sérült szélvédő, oldalüveg vagy hátsó üveg esetén, a jármű használhatóságának helyreállításához.",
+      "keywords": "autóüveg csere, szélvédő csere autóhoz, oldalüveg csere, hátsó üveg csere autóra, autóüveg beépítés",
+      "slug": "autouveg-csere"
+    },
+    "category:autokulcs-programozas": {
+      "name": "Autókulcs programozás",
+      "shortDescription": "Új vagy pótkulcsok elektronikus betanítása a jármű indításához és központi funkcióihoz.",
+      "description": "Az autókulcs programozás során a kulcs vagy távirányító elektronikus egységét a jármű rendszeréhez illesztik, hogy az indítás és a nyitási funkciók megfelelően működjenek. A feladat típusa változhat attól függően, hogy új kulcsról, pótkulcsról vagy meglévő kulcs újraprogramozásáról van szó.\n\nMunka előtt érdemes egyeztetni az autó márkáját, típusát, évjáratát és azt, hogy van-e működő kulcs vagy teljesen elveszett a kulcskészlet. Fontos előre tisztázni, hány kulcsra van szükség, a távirányító funkciókat és azt is, hogy a programozás mellett szükség van-e mechanikus kulcs kivágásra.",
+      "metaTitle": "Autókulcs programozás pótkulcshoz és cserekulcshoz",
+      "metaDescription": "Autókulcs programozás járműtípushoz igazítva, pótkulcsok és távirányítók elektronikus betanításához.",
+      "keywords": "autókulcs programozás, pótkulcs programozás, autó távirányító betanítás, elveszett autókulcs pótlás, kulcs kódolás autóhoz",
+      "slug": "autokulcs-programozas"
+    },
+    "category:autohifi-szereles": {
+      "name": "Autóhifi szerelés",
+      "shortDescription": "Autóhifi rendszerek beépítése, cseréje és bekötése a jobb hangélmény és kényelmesebb használat érdekében.",
+      "description": "Az autóhifi szerelés magában foglalhat rádió, hangszóró, erősítő, mélyláda vagy kiegészítő multimédiás eszköz beépítést és bekötést. A munka során fontos a megfelelő kompatibilitás, a helyes kábelezés és az, hogy a rendszer illeszkedjen az autó elektromos hálózatához és belső kialakításához.\n\nMegrendelés előtt érdemes egyeztetni a meglévő fejegységet, a kívánt komponenseket, a beépítési helyeket és azt, szükséges-e kiegészítő anyag vagy átalakítás. Fontos tisztázni, hogy a szolgáltatás tartalmaz-e finombeállítást, tesztelést és az esetleges gyári funkciók megőrzését.",
+      "metaTitle": "Autóhifi szerelés és beépítés",
+      "metaDescription": "Autóhifi szerelés rádióhoz, hangszóróhoz, erősítőhöz és mélyládához, a tisztább hangzás és a megfelelő bekötés érdekében.",
+      "keywords": "autóhifi szerelés, autóhifi beépítés, hangszóró csere autóban, erősítő bekötés autóba, multimédia beszerelés",
+      "slug": "autohifi-szereles"
+    },
+    "category:motorkerekpar-szerviz": {
+      "name": "Motorkerékpár szerviz",
+      "shortDescription": "Motorkerékpárok karbantartása, diagnosztikája és javítása szezonális vagy rendszeres üzemeltetéshez.",
+      "description": "A motorkerékpár szerviz a kétkerekű járművek állapotának ellenőrzését, karbantartását és szükség szerinti javítását foglalhatja magában. Ide tartozhatnak futómű-, fék-, motor-, lánc- vagy elektromos jellegű feladatok, valamint általános átvizsgálások is, attól függően, milyen hibát vagy karbantartási igényt kell kezelni.\n\nA munka előtt érdemes egyeztetni a motor típusát, az évjáratot, a futásteljesítményt és a tapasztalt tüneteket. Fontos előre tisztázni, hogy csak karbantartásról van szó, vagy diagnosztika és konkrét javítás is szükséges, valamint milyen alkatrészek beszerzése várható.",
+      "metaTitle": "Motorkerékpár szerviz karbantartás és javítás",
+      "metaDescription": "Motorkerékpár szerviz karbantartáshoz, diagnosztikához és javításhoz, szezon előtti és mindennapi használathoz.",
+      "keywords": "motorkerékpár szerviz, motor karbantartás, motordiagnosztika, motor javítás szervizben, kétkerekű jármű szerviz",
+      "slug": "motorkerekpar-szerviz"
+    },
+    "category:teherauto-mechanika": {
+      "name": "Teherautó mechanika",
+      "shortDescription": "Teherautók mechanikai javítása és karbantartása a megbízható üzem, a terhelhetőség és a folyamatos használat érdekében.",
+      "description": "A teherautó mechanika a haszongépjárművek mechanikai rendszereinek ellenőrzését, javítását és karbantartását jelenti. Ide tartozhat a motor, a futómű, a fékrendszer, a tengelykapcsoló vagy más terhelésnek kitett szerkezeti egységek kezelése, amelyeknél fontos a jármű üzembiztonsága és a folyamatos használhatóság.\n\nMunka előtt érdemes egyeztetni a teherautó típusát, a felépítményt, a hiba jellegét és azt, hogy a javítás alkatrészcserével együtt történjen-e. Fontos előre tisztázni a diagnosztika menetét, az esetleges bontási feladatokat és azt is, hogy szükség van-e próbaüzemre vagy utólagos ellenőrzésre.",
+      "metaTitle": "Teherautó mechanika javítás és karbantartás",
+      "metaDescription": "Teherautó mechanika javítás, diagnosztika és karbantartás haszongépjárművek üzembiztos működéséhez.",
+      "keywords": "teherautó mechanika, haszongépjármű javítás, teherautó karbantartás, teherautó diagnosztika, kamion mechanikai szerviz",
+      "slug": "teherauto-mechanika"
+    },
+    "category:kamionmoso": {
+      "name": "Spălătorie pentru camioane",
+      "shortDescription": "Servicii de curățare exterioară pentru camioane, cap tractor și remorci, potrivite pentru întreținerea flotelor și a vehiculelor de transport.",
+      "description": "Categoria include spălarea exterioară a camioanelor, a ansamblurilor rutiere și a remorcilor, cu accent pe îndepărtarea murdăriei dificile de pe caroserie, jante și elemente vizibile. Poate fi utilă pentru firme de transport, șoferi independenți sau gestionari de flotă care urmăresc un aspect îngrijit și întreținere periodică.\n\nÎnainte de lucru, stabiliți dacă este necesară doar spălarea standard sau și curățarea detaliată a zonelor greu accesibile, ce suprafețe sunt incluse și dacă există cerințe speciale pentru vehicul. Este util să agreați și durata estimată, modalitatea de acces la vehicul și eventualele restricții legate de tipul de murdărie sau de starea tehnică a autovehiculului.",
+      "metaTitle": "Spălătorie camioane | Curățare exterioară vehicule",
+      "metaDescription": "Spălare exterioară pentru camioane, remorci și flote auto. Servicii utile pentru întreținerea aspectului și curățarea vehiculelor de transport.",
+      "keywords": "spălătorie camioane, spălare camion exterioară, curățare remorci, întreținere flotă auto, spălare vehicule transport",
+      "slug": "spalatorie-camioane"
+    },
+    "category:roncsauto-felvasarlas-bontas": {
+      "name": "Cumpărare și dezmembrare autoturisme scoase din uz",
+      "shortDescription": "Preluare și dezmembrare pentru autoturisme scoase din uz, utile pentru eliberarea spațiului și valorificarea componentelor recuperabile.",
+      "description": "Categoria acoperă preluarea autoturismelor scoase din uz și activitățile de dezmembrare, cu focus pe vehicule care nu mai sunt folosite și pe separarea componentelor reutilizabile. Este o soluție practică pentru proprietari care vor să elibereze curtea, garajul sau un teren ocupat de o mașină nefuncțională.\n\nÎnainte de colaborare, clarificați starea autovehiculului, dacă există acte disponibile, cum se face ridicarea și ce elemente intră în preluare sau dezmembrare. Conveniți din timp și locul de ridicare, accesul la vehicul și modul în care sunt gestionate piesele, caroseria și resturile rezultate din proces.",
+      "metaTitle": "Cumpărare și dezmembrare mașini scoase din uz",
+      "metaDescription": "Preluare și dezmembrare pentru autoturisme scoase din uz. Soluție practică pentru eliberarea spațiului și gestionarea vehiculelor nefuncționale.",
+      "keywords": "cumpărare autoturisme scoase din uz, dezmembrare auto, preluare mașini vechi, ridicare autoturisme nefuncționale, valorificare piese auto",
+      "slug": "cumparare-dezmembrare-autoturisme-scoase-din-uz"
+    },
+    "category:szonyegbolt-es-ertekesites": {
+      "name": "Magazin și vânzare de covoare",
+      "shortDescription": "Oferte de covoare pentru locuințe și spații comerciale, cu selecție orientată spre dimensiuni, modele și utilizare practică.",
+      "description": "Categoria reunește activități de magazin și vânzare de covoare, potrivite pentru amenajarea locuințelor, birourilor sau a altor spații interioare. Poate include modele diferite, de la covoare decorative la variante mai rezistente, în funcție de trafic și stilul dorit.\n\nÎnainte de alegere, stabiliți dimensiunea necesară, tipul de material, modul de întreținere și zona în care covorul va fi folosit. Este util să clarificați și tonurile, textura, compatibilitatea cu încălzirea în pardoseală sau cu alte finisaje, astfel încât produsul ales să se potrivească spațiului și utilizării de zi cu zi.",
+      "metaTitle": "Magazin covoare | Vânzare covoare pentru interior",
+      "metaDescription": "Magazin și vânzare de covoare pentru locuințe și spații comerciale. Alegere practică după dimensiune, material, model și întreținere.",
+      "keywords": "magazin covoare, vânzare covoare interior, covoare pentru locuință, covoare pentru birou, alegere covoare decorative",
+      "slug": "magazin-vanzare-covoare"
+    },
+    "category:haztol-hazig-szonyegmosas": {
+      "name": "Spălare de covoare cu preluare de la domiciliu și retur",
+      "shortDescription": "Curățare de covoare cu transport dus-întors, utilă pentru locuințe și spații care au nevoie de preluare convenabilă.",
+      "description": "Categoria descrie servicii de spălare a covoarelor cu preluare de la domiciliu și returnare după curățare, utile când transportul personal este incomod. Este o opțiune practică pentru covoare de diferite dimensiuni, mai ales când murdăria, praful sau mirosurile cer o igienizare mai atentă.\n\nÎnainte de predare, clarificați numărul de covoare, materialele, gradul de murdărie și dacă sunt necesare tratamente speciale pentru pete sau mirosuri. Stabiliți și cum se face preluarea, în cât timp se realizează returul și dacă există cerințe privind împachetarea sau accesul la locație.",
+      "metaTitle": "Spălare covoare cu preluare și retur",
+      "metaDescription": "Spălare de covoare cu preluare de la domiciliu și retur după curățare. Soluție comodă pentru locuințe și spații cu covoare voluminoase.",
+      "keywords": "spălare covoare la domiciliu, preluare și retur covoare, curățare covoare acasă, spălare covoare cu transport, igienizare covoare",
+      "slug": "spalare-covoare-cu-preluare-si-retur"
+    },
+    "category:karpittisztitas-vegytisztitas": {
+      "name": "Curățare tapițerii și curățare chimică",
+      "shortDescription": "Curățare pentru tapițerii, saltele și textile de interior, cu accent pe împrospătare și îndepărtarea murdăriei vizibile.",
+      "description": "Categoria include curățarea tapițeriilor și a textilelor prin metode adaptate materialului, cu aplicare în locuințe, birouri sau autovehicule. Poate fi utilă pentru canapele, fotolii, scaune, saltele ori alte suprafețe textile care au nevoie de igienizare și reîmprospătare.\n\nÎnainte de început, agreați tipul de material, petele existente, accesul la obiecte și ce zone trebuie tratate. Este important să stabiliți dacă se urmărește doar curățarea de suprafață sau și o intervenție mai atentă pentru mirosuri și murdărie în profunzime, precum și timpul necesar pentru uscare și folosire ulterioară.",
+      "metaTitle": "Curățare tapițerii și curățare chimică",
+      "metaDescription": "Servicii de curățare pentru tapițerii, saltele și textile de interior. Potrivite pentru împrospătare, pete vizibile și întreținere periodică.",
+      "keywords": "curățare tapițerii, curățare chimică textile, spălare canapele, curățare saltele, igienizare mobilier tapițat",
+      "slug": "curatare-tapiterii-curatare-chimica"
+    },
+    "category:viragbolt-es-florista": {
+      "name": "Florărie și florist",
+      "shortDescription": "Flori tăiate, aranjamente și buchete pentru ocazii diverse, cu opțiuni pentru cadouri, evenimente și decor interior.",
+      "description": "Categoria acoperă florării și servicii de florist, de la flori tăiate și buchete până la aranjamente pentru evenimente sau pentru decorarea spațiilor interioare. Este potrivită pentru cadouri, aniversări, ceremonii sau pentru împrospătarea ambientului de acasă și de la birou.\n\nÎnainte de comandă, stabiliți tipul florilor, culorile, dimensiunea aranjamentului și ocazia pentru care este pregătit. Conveniți și termenul de realizare, modul de prezentare și eventualele preferințe privind rezistența florilor, astfel încât rezultatul să corespundă așteptărilor.",
+      "metaTitle": "Florărie și florist | Buchete și aranjamente florale",
+      "metaDescription": "Florărie și servicii de florist pentru buchete, aranjamente și decor floral. Potrivite pentru cadouri, evenimente și spații interioare.",
+      "keywords": "florărie buchete, florist aranjamente florale, flori pentru cadou, decor floral evenimente, comandă flori tăiate",
+      "slug": "florarie-florist"
+    },
+    "category:szobai-novenyek": {
+      "name": "Plante de interior",
+      "shortDescription": "Plante potrivite pentru locuințe și birouri, alese după lumină, întreținere și aspect decorativ.",
+      "description": "Categoria include plante de interior folosite pentru decorarea și împrospătarea spațiilor de locuit sau de lucru. Pot fi alese în funcție de lumină, umiditate, ritm de creștere și nivelul de întreținere pe care îl presupun, astfel încât să se potrivească spațiului disponibil.\n\nÎnainte de achiziție, clarificați locul în care vor fi amplasate, câtă lumină primesc și cât timp puteți dedica îngrijirii. Este util să stabiliți și dimensiunea ghiveciului, necesarul de udare și eventualele cerințe pentru transport sau transplantare, pentru ca plantele să se adapteze mai ușor.",
+      "metaTitle": "Plante de interior | Plante decorative pentru casă",
+      "metaDescription": "Plante de interior pentru locuințe și birouri, alese după lumină, întreținere și efect decorativ. Potrivite pentru spații mici sau mari.",
+      "keywords": "plante de interior, plante decorative casă, plante pentru birou, îngrijire plante ghiveci, alegere plante ornamentale",
+      "slug": "plante-de-interior"
+    },
+    "category:kerti-viragok": {
+      "name": "Flori de grădină",
+      "shortDescription": "Flori pentru grădină, borduri și jardiniere, selectate pentru sezon, expunere și efect decorativ.",
+      "description": "Categoria cuprinde flori de grădină potrivite pentru plantare în curți, straturi, ronduri sau jardiniere. Ele pot fi alese după sezon, culoare, înălțime și condițiile de sol ori de expunere, astfel încât să susțină un aspect plăcut pe parcursul perioadei de vegetație.\n\nÎnainte de plantare, clarificați unde vor fi amplasate, ce tip de sol există și cât soare primesc în mod obișnuit. Stabiliți și dacă aveți nevoie de plante anuale sau perene, ce spațiu este disponibil și cum se va face udarea, pentru ca florile alese să fie potrivite locului.",
+      "metaTitle": "Flori de grădină | Plante pentru curte și jardiniere",
+      "metaDescription": "Flori de grădină pentru straturi, borduri și jardiniere. Alegere după sezon, lumină, sol și spațiul disponibil în curte sau grădină.",
+      "keywords": "flori de grădină, plante pentru curte, flori pentru jardiniere, flori perene și anuale, amenajare grădină cu flori",
+      "slug": "flori-de-gradina"
+    },
+    "category:diszcserjek-es-bokrok": {
+      "name": "Arbuști ornamentali și tufe",
+      "shortDescription": "Arbuști ornamentali pentru grădini, aliniați sau solitari, utili pentru structură, volum și accent vizual.",
+      "description": "Categoria include arbuști ornamentali și tufe folosite pentru conturarea grădinilor, delimitarea zonelor sau completarea compozițiilor peisagistice. Pot fi aleși în funcție de înălțime, formă, frunziș, flori și cerințele de întreținere, astfel încât să ofere structură și interes vizual pe termen lung.\n\nÎnainte de plantare, stabiliți ce rol vor avea în amenajare, cât spațiu au la dispoziție și ce condiții de lumină sau sol există. Este important să agreați și ritmul de creștere, distanța de plantare și modul de tundere, pentru a evita suprapunerea și pentru a păstra forma dorită în timp.",
+      "metaTitle": "Arbuști ornamentali și tufe pentru grădină",
+      "metaDescription": "Arbuști ornamentali și tufe pentru grădini, aleși după formă, înălțime și condiții de creștere. Potriviți pentru contur și decor.",
+      "keywords": "arbuști ornamentali, tufe decorative, plante pentru grădină, arbuști pentru amenajare, întreținere arbuști ornamentali",
+      "slug": "arbusti-ornamentali-tufe"
+    },
+    "category:tuzifa-pellet-szallitas": {
+      "name": "Transport lemn de foc și peleți",
+      "shortDescription": "Livrare de lemn de foc și peleți pentru încălzire, utilă pentru gospodării, spații comerciale și depozitare sezonieră.",
+      "description": "Categoria acoperă transportul lemnului de foc și al peleților, adică livrarea materialelor combustibile către locuințe, curți sau alte spații de depozitare. Este o soluție practică pentru aprovizionare înainte de sezonul rece sau pentru completarea stocurilor existente.\n\nÎnainte de comandă, clarificați cantitatea, tipul de lemn sau peleți, locul de descărcare și modul în care se face accesul vehiculului. Stabiliți și dacă este nevoie de ambalare, paletizare sau descărcare la o anumită distanță, pentru ca livrarea să fie organizată corect și fără neînțelegeri.",
+      "metaTitle": "Transport lemn de foc și peleți",
+      "metaDescription": "Livrare de lemn de foc și peleți pentru încălzire, cu stabilirea cantității, accesului și locului de descărcare înainte de transport.",
+      "keywords": "transport lemn de foc, livrare peleți, aprovizionare combustibil încălzire, lemn pentru sobă, transport materiale încălzire",
+      "slug": "transport-lemn-de-foc-si-peleti"
+    },
+    "category:kerti-foldmunkak": {
+      "name": "Kerti földmunkák",
+      "shortDescription": "Kerti tereprendezés, talajmozgatás, ásás és kisebb földmunka a kert kialakításához vagy átalakításához.",
+      "description": "A kerti földmunkák kategória a kert előkészítéséhez, szintbe hozásához és átalakításához kapcsolódó feladatokat foglalja magában. Ide tartozhat az ásás, termőföld mozgatás, kisebb tereprendezés, gödörkészítés, terepszintek korrekciója és az alapvető talajelőkészítés. Hasznos lehet új növényágyások, járdák, öntözőrendszer vagy egyéb kertépítési elemek előtt.\n\nMunkakezdés előtt érdemes egyeztetni a terület méretét, a föld típusát, a megközelíthetőséget, a gépi vagy kézi munka szükségességét, valamint a kitermelt anyag elszállítását. Fontos tisztázni, hogy pontosan mely részek maradnak meg, hol lesznek szintezési pontok, és milyen előkészítés szükséges a további kertészeti munkákhoz.",
+      "metaTitle": "Kerti földmunkák, tereprendezés és talajelőkészítés",
+      "metaDescription": "Kerti ásás, tereprendezés, földmozgatás és talajelőkészítés. Egyeztesd a területet, a hozzáférést, a munkamódszert és az elszállítást.",
+      "keywords": "kerti földmunka, tereprendezés kertben, talajelőkészítés, földmozgatás kerthez, kertásás és szintezés",
+      "slug": "kerti-foldmunkak"
+    },
+    "category:cipojavitas": {
+      "name": "Cipőjavítás",
+      "shortDescription": "Cipők talpának, sarkának, varrásának és kopott részeinek javítása a használhatóság megőrzéséhez.",
+      "description": "A cipőjavítás a mindennap használt lábbelik kopott, sérült vagy elengedett részeinek helyreállítását jelenti. Ide tartozhat a sarokcsere, talpjavítás, varrás megerősítése, ragasztás, cipzár- vagy kiegészítő javítás, valamint kisebb formai helyreállítás. Ez a szolgáltatás segíthet meghosszabbítani a kedvelt cipők élettartamát és kényelmét.\n\nMielőtt a javítás elkészül, érdemes egyeztetni a cipő anyagát, a sérülés pontos helyét, a javítás módját és azt, hogy megmarad-e az eredeti forma és komfort. Hasznos előre tisztázni, ha különleges talpanyag, színillesztés vagy esztétikai követelmény is van, hogy a munka ennek megfelelően készüljön el.",
+      "metaTitle": "Cipőjavítás talp-, sarok- és varrásjavítással",
+      "metaDescription": "Cipőjavítás kopott talpakhoz, sarkakhoz és varrásokhoz. Egyeztesd az anyagot, a sérülést, a javítás módját és az elvárt eredményt.",
+      "keywords": "cipőjavítás, sarokcsere cipőn, talpjavítás, cipő varrás javítás, kopott cipő helyreállítás",
+      "slug": "cipojavitas"
+    },
+    "category:orajavitas": {
+      "name": "Órajavítás",
+      "shortDescription": "Analóg és digitális órák hibáinak javítása, karbantartása, elemcsere és kisebb alkatrészcserék.",
+      "description": "Az órajavítás kategória az időmérők működésének helyreállítását és karbantartását fedi le. Ide tartozhat az elemcsere, szíjcsere, tok- és üvegkisebb javítása, szerkezetellenőrzés, tisztítás, valamint az óra pontos működését érintő alapvető beavatkozások. Különösen hasznos lehet, ha az óra megáll, pontatlanul jár vagy a külső elemek sérültek.\n\nMunka előtt érdemes megbeszélni az óra típusát, a hiba jellegét, az alkatrészek elérhetőségét és azt, hogy milyen állapotig kell helyreállítani az eszközt. Fontos tisztázni az esztétikai elvárásokat is, például a tok, a számlap vagy a szíj megőrzését, hogy a javítás a használati és megjelenési igényekhez igazodjon.",
+      "metaTitle": "Órajavítás, elemcsere és szerkezetkarbantartás",
+      "metaDescription": "Órajavítás megállt vagy pontatlan órákhoz, elemcserével és kisebb javításokkal. Egyeztetendő az óra típusa és a hiba.",
+      "keywords": "órajavítás, elemcsere óra, karóra javítás, óra szerkezet javítás, szíjcsere óra",
+      "slug": "orajavitas"
+    },
+    "category:gyogymasszazs": {
+      "name": "Gyógymasszázs",
+      "shortDescription": "Célzott masszázs a merev, feszülő izmok lazítására és a mozgáskomfort támogatására.",
+      "description": "A gyógymasszázs olyan célzott manuális kezelés, amely a túlterhelt, feszült vagy letapadt izmok lazítását segíti. Gyakran alkalmazzák hát-, váll-, nyak- és deréktáji panaszok esetén, illetve ülőmunka, sportterhelés vagy mozgásszegény életmód mellett. A kezelés intenzitása és technikája a problémás területhez igazítható.\n\nIdőpont előtt érdemes egyeztetni a panasz helyét, az érintett területeket, az érzékenységet és azt, hogy milyen erősségű kezelés legyen. Hasznos előre jelezni minden olyan körülményt, amely befolyásolhatja a masszázst, valamint azt is, ha a cél inkább lazítás, regenerálás vagy konkrét izomfeszülés kezelése.",
+      "metaTitle": "Gyógymasszázs izomlazításra és feszültségoldásra",
+      "metaDescription": "Gyógymasszázs hát-, nyak- és deréktáji feszülésekre. Egyeztesd a panasz helyét, az érzékenységet és a kívánt kezelési erősséget.",
+      "keywords": "gyógymasszázs, izomlazító masszázs, hátmasszázs, nyak és váll masszázs, derékfájás masszázs",
+      "slug": "gyogymasszazs"
+    },
+    "category:fodrasz-borbely": {
+      "name": "Fodrász/borbély",
+      "shortDescription": "Hajvágás, szakálligazítás, formázás és frizurakészítés férfiaknak és nőknek egyaránt.",
+      "description": "A fodrász/borbély kategória a haj és a szakáll formázásával, vágásával és rendezésével kapcsolatos szolgáltatásokat foglalja magában. Ide tartozhat a hajvágás, hajmosás, szárítás, igazítás, szakállformázás, kontúrkészítés és egyszerűbb átalakítás. A cél az ápolt megjelenés és a viselhető, napi rutinhoz illeszkedő frizura kialakítása.\n\nA munka előtt érdemes megbeszélni a kívánt hosszúságot, formát, az otthoni formázási szokásokat, valamint azt is, ha korábbi frizurához vagy szakállvonalhoz kell igazodni. Fontos tisztázni a haj állapotát, a szakáll sűrűségét és azt, hogy természetes vagy határozottabb végeredményt szeretnél.",
+      "metaTitle": "Fodrász és borbély szolgáltatások hajra és szakállra",
+      "metaDescription": "Fodrász és borbély szolgáltatások hajvágáshoz, szakálligazításhoz és formázáshoz. Egyeztesd a kívánt stílust, hosszt és vonalakat.",
+      "keywords": "fodrász szolgáltatás, borbély szakálligazítás, hajvágás férfiaknak, frizurakészítés, haj és szakáll formázás",
+      "slug": "fodrasz-borbely"
+    },
+    "category:manikur-mukorom": {
+      "name": "Manikűr/műköröm",
+      "shortDescription": "Kézápolás, körömformázás, lakkozás és műköröm készítés esztétikus, rendezett megjelenéshez.",
+      "description": "A manikűr/műköröm kategória a kéz és a körmök ápolására, formázására és díszítésére vonatkozó szolgáltatásokat tartalmazza. Ide tartozhat a körömreszelés, körömágyápolás, lakkozás, gél vagy műköröm építés, töltés, díszítés és javítás. A szolgáltatás célja az ápolt megjelenés és a tartós, esztétikus körömfelület kialakítása.\n\nMielőtt elkészül a munka, érdemes egyeztetni a körmök hosszát, formáját, az anyaghasználatot és a kívánt színt vagy díszítést. Fontos előre tisztázni a természetes köröm állapotát, az esetleges érzékenységet és azt, hogy mindennapi, visszafogott vagy látványos végeredményt szeretnél.",
+      "metaTitle": "Manikűr és műköröm készítés ápolt kezekhez",
+      "metaDescription": "Manikűr, műköröm építés, töltés és díszítés. Egyeztesd a körömformát, a hosszt, az anyagot és a kívánt megjelenést.",
+      "keywords": "manikűr, műköröm készítés, gél lakk körömre, köröm töltés, körömápolás",
+      "slug": "manikur-mukorom"
+    },
+    "category:muszempilla": {
+      "name": "Műszempilla",
+      "shortDescription": "Műszempilla felhelyezés és töltés a hangsúlyosabb tekintetért, természetes vagy látványos hatással.",
+      "description": "A műszempilla szolgáltatás a szempillasor hosszabbítását, sűrítését és formázását jelenti. Lehet természetesebb vagy hangsúlyosabb hatású, attól függően, milyen típusú pillát és technikát alkalmaznak. Gyakori a teljes szett felhelyezése és a későbbi töltés, ha a meglévő pillasor megőrzése a cél.\n\nKezelés előtt érdemes egyeztetni a kívánt hosszt, dőlést, sűrűséget és azt, hogy inkább finom vagy erősebb látványú eredmény kell. Fontos tisztázni a saját szempillák állapotát, az érzékenységet, valamint azt is, milyen legyen a mindennapi viselhetőség és az utólagos ápolás igénye.",
+      "metaTitle": "Műszempilla felhelyezés és töltés",
+      "metaDescription": "Műszempilla felhelyezés és töltés természetes vagy hangsúlyos hatáshoz. Egyeztesd a hosszt, sűrűséget és a kívánt stílust.",
+      "keywords": "műszempilla, szempillahosszabbítás, műszempilla töltés, természetes hatású szempilla, dús szempillák",
+      "slug": "muszempilla"
+    },
+    "category:sminktetovalas": {
+      "name": "Sminktetoválás",
+      "shortDescription": "Tartós sminkeljárás szemöldök, szemhéj vagy ajak hangsúlyozására, rendezett mindennapi megjelenéshez.",
+      "description": "A sminktetoválás tartós kozmetikai eljárás, amellyel a szemöldök, a szemhéj vagy az ajkak kontúrja és színe hangsúlyozható. Segíthet egységesebb, rendezettebb megjelenést adni, és csökkentheti a mindennapi sminkelés idejét. A végeredmény a választott formától, színtől és technikától függ.\n\nA munka előtt fontos egyeztetni a kívánt formát, árnyalatot, erősséget és azt, hogy természetes vagy markánsabb hatást szeretnél. Hasznos előre átbeszélni a meglévő szemöldök vagy ajak adottságait, a korábbi tetoválások meglétét, valamint azt is, hogy milyen stílus illik legjobban az arc karakteréhez.",
+      "metaTitle": "Sminktetoválás szemöldökre, szemhéjra és ajakra",
+      "metaDescription": "Sminktetoválás szemöldök, szemhéj vagy ajak hangsúlyozására. Egyeztesd a formát, a színt, a hatás erősségét és a stílust.",
+      "keywords": "sminktetoválás, szemöldök tetoválás, ajaktetoválás, szemhéjtetoválás, tartós smink",
+      "slug": "sminktetovalas"
+    },
+    "category:tetovalo-muvesz": {
+      "name": "Tetováló művész",
+      "shortDescription": "Egyedi tetoválások tervezése és elkészítése különböző stílusokban, testre szabott mintákkal.",
+      "description": "A tetováló művész kategória az egyedi testdíszítő tetoválások tervezését és elkészítését foglalja magában. Ide tartozhatnak kisebb szimbólumok, feliratok, részletgazdag minták vagy nagyobb kompozíciók, a választott stílustól függően. A tetoválás erős vizuális kifejezőeszköz, ezért a minta és az elhelyezés különösen fontos.\n\nMielőtt a munka elkezdődik, érdemes egyeztetni a minta jelentését, méretét, helyét, vonalvastagságát és stílusát. Fontos előre tisztázni, hogy milyen látványt szeretnél hosszú távon, illetve milyen részletek legyenek hangsúlyosak, hogy a terv jól illeszkedjen a testfelülethez és az elképzeléshez.",
+      "metaTitle": "Tetováló művész egyedi minták és testtetoválások",
+      "metaDescription": "Tetováló művész egyedi mintákhoz, feliratokhoz és testtetoválásokhoz. Egyeztesd a méretet, helyet, stílust és a részleteket.",
+      "keywords": "tetováló művész, egyedi tetoválás, testtetoválás, felirat tetoválás, mintatervezés tetováláshoz",
+      "slug": "tetovalo-muvesz"
+    },
+    "category:cukraszat-torta": {
+      "name": "Cukrászat/torta",
+      "shortDescription": "Egyedi torták, sütemények és alkalmi édességek készítése ünnepekre, rendezvényekre vagy ajándékba.",
+      "description": "A cukrászat/torta kategória az édességek, ünnepi torták és alkalmi sütemények elkészítésére vonatkozik. Ide tartozhatnak születésnapi torták, különleges díszítésű desszertek, krémes sütemények vagy rendezvényre készített édességek. A szolgáltatás fő célja, hogy az alkalomhoz illő, látványos és ízben is megfelelő desszert készüljön.\n\nMegrendelés előtt érdemes egyeztetni az ízvilágot, a méretet, a díszítést, az allergén összetevőket és az alkalom jellegét. Fontos tisztázni a formai elképzelést és azt is, hogy hány főre készül az édesség, hogy a torta vagy sütemény pontosan illeszkedjen az eseményhez.",
+      "metaTitle": "Cukrászat és tortakészítés egyedi alkalmakra",
+      "metaDescription": "Cukrászat, tortakészítés és alkalmi desszertek ünnepekre. Egyeztesd az ízvilágot, a méretet, a díszítést és az allergéneket.",
+      "keywords": "cukrászat, tortakészítés, egyedi torta, alkalmi sütemények, ünnepi desszert",
+      "slug": "cukraszat-torta"
+    },
+    "category:vallalkozasi-grafika-logo": {
+      "name": "Grafică de firmă / logo",
+      "shortDescription": "Servicii de identitate vizuală pentru firme, de la logo la materiale grafice, adaptate canalelor online și tiparului.",
+      "description": "Grafică de firmă și realizare logo pentru o imagine coerentă în comunicarea de zi cu zi. Categoria include conceperea identității vizuale, variante de logo, elemente grafice pentru prezentări, social media, documente și materiale tipărite, astfel încât brandul să fie ușor de recunoscut și consecvent. Se poate adapta stilul la domeniul de activitate, publicul țintă și suporturile unde va fi folosit.\n\nÎnainte de lucru, este bine să stabiliți scopul logo-ului, culorile preferate, exemplele de stil care vă plac, formatele necesare și unde va fi utilizat cel mai des. Discutați din start numărul de propuneri, corecturile incluse, livrabilele finale și dacă aveți deja un manual de brand sau elemente care trebuie păstrate.",
+      "metaTitle": "Grafică de firmă și logo pentru identitate vizuală",
+      "metaDescription": "Grafică de firmă și logo pentru prezentare coerentă, materiale online și tipar. Alegeți stilul, formatele și livrabilele înainte de începere.",
+      "keywords": "grafică firmă, realizare logo, identitate vizuală, design logo companie, materiale grafice business",
+      "slug": "grafica-firma-logo"
+    },
+    "category:eskuvoszervezo": {
+      "name": "Organizator de nuntă",
+      "shortDescription": "Coordonare completă sau parțială pentru nuntă, cu planificare, furnizori și logistică adaptate evenimentului.",
+      "description": "Organizatorul de nuntă ajută la planificarea etapelor, coordonarea furnizorilor și urmărirea detaliilor care țin evenimentul laolaltă. Categoria acoperă setarea conceptului, organizarea programului, comunicarea cu locația, colaborarea cu prestatorii și gestionarea logisiticii din ziua evenimentului, astfel încât mirii să aibă o imagine clară asupra pașilor și a responsabilităților.\n\nÎnainte de colaborare, stabiliți ce servicii sunt incluse, cum se face comunicarea, ce termene există pentru decizii și ce buget orientativ aveți pentru fiecare etapă. Este util să clarificați stilul dorit, numărul de invitați, locația, momentele importante și ce sarcini rămân în grija voastră versus ce este preluat de organizator.",
+      "metaTitle": "Organizator de nuntă pentru planificare și coordonare",
+      "metaDescription": "Organizator de nuntă pentru planificare, coordonare furnizori și logistică. Stabiliți din timp serviciile incluse, programul și prioritățile.",
+      "keywords": "organizator de nuntă, planificare nuntă, coordonare eveniment nuntă, servicii nuntă, logistică nuntă",
+      "slug": "organizator-de-nunta"
+    },
+    "category:vofely-ceremoniamester": {
+      "name": "Vornic de nuntă / ceremonier",
+      "shortDescription": "Prezentare și coordonare a momentelor din nuntă, cu anunțuri clare și ritm potrivit pentru invitați.",
+      "description": "Vornicul de nuntă sau ceremonierul susține desfășurarea evenimentului, prezintă momentele importante și menține ritmul programului. Categoria include intervenții de scenă, anunțuri pentru invitați, coordonarea momentelor cheie și adaptarea tonului la stilul nunții, de la formal la mai relaxat, astfel încât atmosfera să rămână organizată și plăcută.\n\nÎnainte de eveniment, discutați stilul de prezentare, momentele pe care le va anunța, nivelul de implicare în jocuri sau interacțiuni și modul în care colaborează cu DJ-ul, fotograful și locația. Clarificați programul exact, expresiile preferate și ce trebuie evitat, pentru ca totul să fie aliniat cu felul în care vreți să arate nunta.",
+      "metaTitle": "Vornic de nuntă și ceremonier pentru eveniment",
+      "metaDescription": "Vornic de nuntă și ceremonier pentru prezentarea momentelor, anunțuri și coordonare. Stabiliți stilul, programul și rolul exact înainte.",
+      "keywords": "vornic de nuntă, ceremonier nuntă, prezentator eveniment nuntă, coordonare moment nuntă, anunțuri nuntă",
+      "slug": "vornic-ceremonier"
+    },
+    "category:dj-hangtechnika": {
+      "name": "DJ și sonorizare",
+      "shortDescription": "Muzică, microfoane și sunet pentru evenimente, cu echipamente adaptate spațiului și numărului de participanți.",
+      "description": "DJ-ul și sonorizarea asigură muzica potrivită și acoperirea audio pentru petreceri, nunți, conferințe sau alte evenimente. Categoria include selecția muzicală, microfoane, boxe, mixaj și configurarea echipamentelor în funcție de spațiu și de momentul zilei, astfel încât invitații să audă clar și atmosfera să fie bine susținută.\n\nÎnainte de rezervare, stabiliți genurile muzicale, momentele care necesită anunțuri sau microfon, spațiul disponibil pentru montaj și dacă sunt necesare echipamente suplimentare. Este util să discutați durata serviciului, lista de melodii preferate sau interzise, precum și cine răspunde de montaj, testare și coordonarea cu ceilalți furnizori.",
+      "metaTitle": "DJ și sonorizare pentru evenimente și petreceri",
+      "metaDescription": "DJ și sonorizare pentru nuntă, petrecere sau conferință. Alegeți muzica, echipamentele și rolul fiecărui moment înainte de eveniment.",
+      "keywords": "DJ evenimente, sonorizare eveniment, muzică pentru nuntă, microfoane și boxe, servicii audio petrecere",
+      "slug": "dj-sonorizare"
+    },
+    "category:fotos-videos": {
+      "name": "Foto-video",
+      "shortDescription": "Imagini și filmare pentru evenimente sau proiecte, cu accent pe cadre clare, livrare organizată și stil coerent.",
+      "description": "Serviciile foto-video surprind evenimente, persoane, spații sau produse prin imagini statice și filmare realizată în funcție de scopul proiectului. Categoria include acoperire pentru nuntă, botez, evenimente corporate sau conținut de prezentare, cu atenție la cadre, lumină, compoziție și materialul final dorit, astfel încât rezultatul să fie util și ușor de folosit.\n\nÎnainte de colaborare, clarificați durata, locațiile, stilul dorit, ce momente sunt prioritare și în ce format aveți nevoie de livrare. Discutați numărul aproximativ de fotografii sau secvențe, termenul de predare, eventualele cadre obligatorii și dacă sunt necesare filmare, editare sau doar captare la fața locului.",
+      "metaTitle": "Foto-video pentru evenimente și proiecte vizuale",
+      "metaDescription": "Servicii foto-video pentru evenimente, prezentări și conținut vizual. Stabiliți stilul, momentele importante și formatul de livrare din timp.",
+      "keywords": "servicii foto video, fotograf evenimente, filmare evenimente, imagini pentru proiecte, foto video nuntă",
+      "slug": "foto-video"
+    },
+    "category:koltoztetes-tehertaxi": {
+      "name": "Mutări / transport marfă",
+      "shortDescription": "Transport pentru mobilier, electrocasnice și marfă, cu încărcare, deplasare și descărcare în funcție de volum.",
+      "description": "Serviciile de mutări și transport marfă ajută la deplasarea bunurilor între locuințe, sedii sau depozite, inclusiv mobilier, cutii, electrocasnice și obiecte voluminoase. Categoria acoperă încărcarea, transportul și descărcarea, iar în funcție de nevoie poate include și manipulare suplimentară, astfel încât lucrurile să ajungă în siguranță la destinație și în ordinea stabilită.\n\nÎnainte de programare, precizați volumul aproximativ, accesul la adrese, etajele, existența liftului și dacă sunt necesare persoane pentru manipulare. Stabiliți ce obiecte trebuie protejate special, intervalul dorit pentru mutare și dacă există obiecte fragile sau grele care cer echipament ori organizare separată.",
+      "metaTitle": "Mutări și transport marfă pentru locuințe și firme",
+      "metaDescription": "Mutări și transport marfă pentru mobilier, cutii și obiecte voluminoase. Precizați volumul, accesul și obiectele fragile înainte de transport.",
+      "keywords": "mutări locuință, transport marfă, cărăuși mobilier, transport obiecte voluminoase, tehertaxi",
+      "slug": "mutari-transport-marfa"
+    },
+    "category:futarszolgalat": {
+      "name": "Curierat",
+      "shortDescription": "Livrare rapidă de documente și colete, cu preluare și predare organizate după traseu și urgență.",
+      "description": "Curieratul oferă transport rapid pentru documente, colete și pachete între expeditor și destinatar. Categoria include preluare, livrare și, în unele cazuri, trasee punctuale în aceeași zi, fiind utilă pentru mesaje urgente, acte sau bunuri de mici dimensiuni care trebuie deplasate eficient dintr-un loc în altul.\n\nÎnainte de comandă, stabiliți greutatea și dimensiunea coletului, adresele exacte, intervalul de ridicare și de livrare, precum și dacă este nevoie de confirmare la predare. Este important să clarificați conținutul, modul de ambalare și orice detalii speciale care pot influența traseul sau timpul de livrare.",
+      "metaTitle": "Curierat pentru documente și colete cu livrare rapidă",
+      "metaDescription": "Curierat pentru documente și colete, cu preluare și livrare rapidă. Stabiliți adresele, dimensiunea coletului și intervalul de transport.",
+      "keywords": "servicii curierat, livrare colete, transport documente, curier rapid local, preluare și livrare",
+      "slug": "curierat"
+    },
+    "category:nyelvtanar": {
+      "name": "Profesor de limbi străine",
+      "shortDescription": "Lecții individuale sau de grup pentru învățare, conversație și pregătire, adaptate nivelului și obiectivelor.",
+      "description": "Profesorul de limbi străine oferă lecții pentru începători și avansați, cu accent pe conversație, gramatică, vocabular sau pregătire pentru examene. Categoria include sesiuni online sau față în față, exerciții adaptate nivelului și structurarea progresului în funcție de ritmul fiecărui cursant, astfel încât învățarea să fie clară și aplicată.\n\nÎnainte de începere, stabiliți limba, nivelul actual, obiectivele, frecvența lecțiilor și tipul de material folosit. Este util să discutați dacă doriți accent pe conversație, scriere, pregătire pentru interviu sau recuperarea unor lacune, precum și modul de evaluare a progresului.",
+      "metaTitle": "Profesor de limbi străine pentru lecții și conversație",
+      "metaDescription": "Profesor de limbi străine pentru lecții individuale, conversație și pregătire. Stabiliți limba, nivelul și obiectivele înainte de curs.",
+      "keywords": "profesor limbi străine, lecții de limbă, cursuri conversație, pregătire examene limbă, meditații limbi",
+      "slug": "profesor-limbi-straine"
+    },
+    "category:konyvelo": {
+      "name": "Contabil",
+      "shortDescription": "Evidență financiar-contabilă pentru firme și PFA, cu organizarea actelor, raportărilor și urmăririi documentelor.",
+      "description": "Contabilul se ocupă de evidența documentelor financiare, înregistrări contabile, rapoarte și organizarea informațiilor necesare pentru activitatea unei firme sau a unui PFA. Categoria include prelucrarea actelor, verificarea documentelor, întocmirea situațiilor periodice și sprijinul în ordonarea datelor contabile, astfel încât activitatea administrativă să fie mai clară și mai ușor de urmărit.\n\nÎnainte de colaborare, clarificați tipul de entitate, volumul de documente, frecvența raportărilor și ce servicii aveți nevoie concret. Este bine să stabiliți cine transmite actele, ce termene există, cum se comunică lipsurile sau neconcordanțele și ce documente trebuie pregătite la începutul colaborării.",
+      "metaTitle": "Contabil pentru firme și PFA, evidență și raportări",
+      "metaDescription": "Contabil pentru evidență financiar-contabilă, documente și raportări periodice. Stabiliți din timp volumul, termenele și tipul de entitate.",
+      "keywords": "contabil firmă, servicii contabilitate PFA, evidență contabilă, raportări financiare, prelucrare documente contabile",
+      "slug": "contabil"
+    },
+    "category:ugyved": {
+      "name": "Avocat",
+      "shortDescription": "Asistență juridică pentru consultanță, redactare și reprezentare, adaptată situației și documentelor existente.",
+      "description": "Avocatul oferă consultanță și asistență juridică pentru situații civile, comerciale, de muncă sau alte probleme care necesită analiză legală. Categoria include orientare asupra pașilor de urmat, redactarea unor documente, evaluarea actelor și reprezentarea intereselor clientului în funcție de speță, astfel încât opțiunile disponibile să fie înțelese mai clar.\n\nÎnainte de colaborare, pregătiți documentele relevante, descrieți cronologic situația și stabiliți ce rezultat urmăriți. Discutați din start domeniul de practică, urgența, etapele posibile, onorariul și modul de comunicare, pentru a ști exact ce include serviciul și ce informații trebuie furnizate.",
+      "metaTitle": "Avocat pentru consultanță, redactare și reprezentare",
+      "metaDescription": "Avocat pentru consultanță juridică, redactare de documente și reprezentare. Pregătiți actele și clarificați obiectivul înainte de discuție.",
+      "keywords": "consultanță avocat, servicii juridice, redactare acte juridice, reprezentare legală, avocat pentru firme și persoane",
+      "slug": "avocat"
+    },
+    "category:ingatlankozvetito": {
+      "name": "Agenție imobiliară",
+      "shortDescription": "Servicii de intermediere pentru vânzarea, cumpărarea sau închirierea proprietăților, cu sprijin în prezentare, comunicare și pași administrativi.",
+      "description": "Agenția imobiliară ajută la găsirea cumpărătorilor sau chiriașilor potriviți, la promovarea proprietății și la organizarea vizionărilor. Poate fi utilă atât pentru locuințe, cât și pentru spații comerciale, atunci când vrei o gestionare mai clară a procesului de tranzacționare.\n\nÎnainte de colaborare, stabiliți clar tipul proprietății, zona, bugetul, comisionul, durata contractului și ce servicii sunt incluse: fotografii, anunțuri, negociere, verificarea actelor și programarea vizionărilor. E important să confirmați și cine se ocupă de comunicarea cu părțile implicate și de actualizarea ofertei.",
+      "metaTitle": "Agenție imobiliară | vânzare, cumpărare și închiriere",
+      "metaDescription": "Servicii de agenție imobiliară pentru vânzare, cumpărare și închiriere, cu promovare, vizionări și sprijin în negociere.",
+      "keywords": "agenție imobiliară, intermediere imobiliară, vânzare apartament, închiriere locuință, consultanță imobiliară",
+      "slug": "agentie-imobiliara"
+    },
+    "category:social-media-kezeles": {
+      "name": "Gestionare social media",
+      "shortDescription": "Administrare de conturi sociale, cu planificarea postărilor, redactarea conținutului și urmărirea interacțiunilor cu publicul.",
+      "description": "Gestionarea social media include organizarea calendarului de conținut, publicarea materialelor și menținerea unei comunicări consecvente cu audiența. Serviciul poate acoperi pagini de brand, produse, servicii sau proiecte care au nevoie de prezență activă în mediul online.\n\nÎnainte de începere, conveniți obiectivele, tonul mesajelor, platformele vizate, frecvența postărilor și cine furnizează textele, imaginile sau aprobările. Este util să stabiliți și modul de răspuns la comentarii și mesaje, precum și ce indicatori vor fi urmăriți pentru evaluarea activității.",
+      "metaTitle": "Gestionare social media pentru branduri și afaceri",
+      "metaDescription": "Gestionare social media cu planificarea conținutului, publicare, răspunsuri și coordonare clară a mesajelor pentru brandul tău.",
+      "keywords": "gestionare social media, administrare conturi social media, conținut pentru rețele sociale, postări Facebook Instagram, marketing social media",
+      "slug": "gestionare-social-media"
+    },
+    "category:kisallat-hotel": {
+      "name": "Hotel pentru animale de companie",
+      "shortDescription": "Cazare temporară pentru animale de companie, cu supraveghere, hrană și rutină adaptată nevoilor de zi cu zi.",
+      "description": "Hotelul pentru animale de companie oferă un loc de ședere temporară atunci când pleci în vacanță, ai deplasări sau ai nevoie de îngrijire pe termen scurt pentru animal. Serviciul poate include hrănire, plimbări, supraveghere și menținerea unui program cât mai apropiat de cel obișnuit.\n\nÎnainte de rezervare, clarificați condițiile de cazare, ce lucruri trebuie aduse de acasă, cum sunt gestionate hrana și medicamentele, precum și programul zilnic. Este bine să confirmați și compatibilitatea cu alte animale, cerințele de sănătate și modul de comunicare pe durata șederii.",
+      "metaTitle": "Hotel pentru animale de companie | cazare temporară",
+      "metaDescription": "Hotel pentru animale de companie cu supraveghere, hrănire și rutină adaptată. Stabilește dinainte condițiile de cazare și îngrijire.",
+      "keywords": "hotel pentru animale de companie, cazare câini și pisici, îngrijire temporară animale, pensiune animale, supraveghere animale",
+      "slug": "hotel-pentru-animale-de-companie"
+    },
+    "category:kutyasetaltatas": {
+      "name": "Plimbare câini",
+      "shortDescription": "Serviciu de plimbare pentru câini, util când nu ai timp suficient pentru mișcare, rutină și ieșiri regulate.",
+      "description": "Plimbarea câinilor este un serviciu practic pentru animalele care au nevoie de mișcare, socializare și ieșiri regulate în timpul zilei. Poate fi utilă în perioade aglomerate, la program de lucru prelungit sau atunci când câinele are nevoie de activitate constantă.\n\nÎnainte de colaborare, stabiliți durata plimbării, zona, frecvența, modul de predare a lesei și al accesoriilor, dar și preferințele legate de traseu sau interacțiunea cu alți câini. Este important să precizați comportamentul animalului, eventualele restricții și persoana de contact în caz de nevoie.",
+      "metaTitle": "Plimbare câini | ieșiri regulate și mișcare",
+      "metaDescription": "Plimbare câini cu program clar, traseu stabilit și grijă la rutină. Potrivit pentru ieșiri regulate și mișcare zilnică.",
+      "keywords": "plimbare câini, dog walker, plimbare zilnică câini, ieșire cu câinele, servicii pentru câini",
+      "slug": "plimbare-caini"
+    },
+    "category:allatorvos": {
+      "name": "Medic veterinar",
+      "shortDescription": "Consultații și îngrijire medicală pentru animale, de la evaluări generale la recomandări pentru probleme de sănătate.",
+      "description": "Medicul veterinar oferă evaluări, consulturi și recomandări pentru menținerea sănătății animalelor de companie. Serviciile pot acoperi controale de rutină, simptome apărute brusc sau urmărirea unor afecțiuni care necesită atenție periodică.\n\nÎnainte de programare, este util să precizați vârsta animalului, simptomele observate, istoricul relevant și dacă există tratamente în curs. Stabiliți din timp ce include consultația, ce investigații pot fi necesare și cum se procedează pentru recomandări ulterioare sau monitorizare.",
+      "metaTitle": "Medic veterinar | consultații și îngrijire pentru animale",
+      "metaDescription": "Medic veterinar pentru consultații, evaluări și recomandări de sănătate. Clarifică înainte simptomele, istoricul și pașii de urmat.",
+      "keywords": "medic veterinar, consultație veterinară, îngrijire animale, cabinet veterinar, sănătate animale de companie",
+      "slug": "medic-veterinar"
+    },
+    "category:kutyakozmetika": {
+      "name": "Toaletaj câini",
+      "shortDescription": "Îngrijire estetică și igienică pentru câini, cu spălare, tundere, periere și aranjarea blănii.",
+      "description": "Toaletajul pentru câini include servicii de îngrijire a blănii și a aspectului general, potrivite pentru igienă regulată sau pentru întreținerea rasei și a tipului de blană. Poate cuprinde spălare, uscare, periere, tuns și alte operațiuni de bază, în funcție de nevoi.\n\nÎnainte de programare, stabiliți tipul de blană, starea ei, dacă sunt noduri sau sensibilități, precum și ce servicii intră exact în sesiune. Este bine să conveniți și durata, modul de manevrare a câinelui și eventualele preferințe privind produsele folosite.",
+      "metaTitle": "Toaletaj câini | spălare, tuns și îngrijire",
+      "metaDescription": "Toaletaj câini pentru spălare, tuns, periere și îngrijire igienică. Stabilește înainte serviciile incluse și particularitățile blănii.",
+      "keywords": "toaletaj câini, salon câini, tuns câini, spălat câini, îngrijire blană câini",
+      "slug": "toaletaj-caini"
+    },
+    "category:kutyatrening": {
+      "name": "Dresaj câini",
+      "shortDescription": "Antrenament pentru câini axat pe reguli de bază, comportament și comunicare mai bună între animal și stăpân.",
+      "description": "Dresajul câinilor urmărește învățarea unor comenzi de bază, corectarea obiceiurilor nedorite și dezvoltarea unei relații mai clare între câine și proprietar. Poate fi adaptat pentru pui, câini adulți sau situații în care este nevoie de mai mult control și consecvență.\n\nÎnainte de începere, discutați vârsta câinelui, comportamentele care trebuie lucrate, metoda folosită, numărul de ședințe și dacă exercițiile vor fi individuale sau de grup. Este important să stabiliți și ce obiective concrete urmăriți, pentru ca programul să fie realist și coerent.",
+      "metaTitle": "Dresaj câini | comenzi de bază și comportament",
+      "metaDescription": "Dresaj câini pentru comenzi, disciplină și comportament mai bun. Stabilește obiectivele, metoda și ritmul ședințelor înainte de lucru.",
+      "keywords": "dresaj câini, antrenament câini, educație canină, comenzi de bază câini, comportament câini",
+      "slug": "dresaj-caini"
+    },
+    "category:pralnia": {
+      "name": "Spălătorie",
+      "shortDescription": "Spălare, uscare și întreținere pentru haine și textile, utilă pentru volume mai mari sau materiale care cer atenție.",
+      "description": "Spălătoria oferă servicii pentru curățarea și întreținerea textilelor, atunci când ai nevoie de procesare rapidă sau de o îngrijire potrivită pentru articole diferite. Poate include spălare, uscare, călcare sau tratarea unor materiale în funcție de cerințe.\n\nÎnainte de predare, clarificați tipurile de textile, modul de preluare și retur, separarea pe culori sau materiale și instrucțiunile speciale de spălare. Este util să agreați și ce se întâmplă cu petele dificile, cum sunt etichetate articolele și cine răspunde pentru eventuale particularități ale materialelor.",
+      "metaTitle": "Spălătorie pentru haine și textile",
+      "metaDescription": "Spălătorie pentru haine și textile, cu spălare, uscare și călcare. Stabilește înainte materialele, instrucțiunile și preluarea.",
+      "keywords": "spălătorie haine, spălare textile, curățare rufe, spălătorie profesională, călcare și uscare",
+      "slug": "spalatorie"
+    },
+    "category:sirgondozas": {
+      "name": "Îngrijire morminte",
+      "shortDescription": "Servicii de curățare și întreținere a mormintelor, pentru un aspect ordonat și păstrarea locului îngrijit.",
+      "description": "Îngrijirea mormintelor include curățarea suprafeței, îndepărtarea depunerilor, aranjarea spațiului și întreținerea generală a locului de odihnă. Poate fi utilă periodic, înainte de zile comemorative sau ori de câte ori este nevoie de ordine și curățenie.\n\nÎnainte de prestare, stabiliți exact ce trebuie făcut: curățare simplă, întreținere, aranjare de flori sau verificarea stării generale a monumentului. Este bine să conveniți frecvența, accesul la locație și eventualele particularități ale materialelor sau ale împrejurimilor.",
+      "metaTitle": "Îngrijire morminte | curățare și întreținere",
+      "metaDescription": "Îngrijire morminte pentru curățare, ordine și întreținere periodică. Stabilește înainte ce lucrări sunt necesare și frecvența.",
+      "keywords": "îngrijire morminte, curățare mormânt, întreținere cimitir, servicii morminte, îngrijire loc de veci",
+      "slug": "ingrijire-morminte"
+    },
+    "category:bebiszitter": {
+      "name": "Bonă",
+      "shortDescription": "Supraveghere și îngrijire pentru copii în programul stabilit, cu atenție la rutină, siguranță și activități zilnice.",
+      "description": "Bona oferă sprijin la supravegherea copiilor, organizarea rutinei zilnice și desfășurarea unor activități adecvate vârstei. Serviciul poate fi util ocazional sau constant, în funcție de programul familiei și de nevoile copilului.\n\nÎnainte de colaborare, stabiliți programul, responsabilitățile, regulile casei, rutina de masă și somn, precum și ce activități sunt permise sau preferate. Este important să agreați și modul de comunicare cu părinții, situațiile de urgență și eventualele sarcini suplimentare.",
+      "metaTitle": "Bonă | supraveghere și îngrijire pentru copii",
+      "metaDescription": "Bonă pentru supraveghere și îngrijire copii, cu program clar și responsabilități agreate dinainte. Potrivit pentru rutină zilnică.",
+      "keywords": "bonă copii, îngrijire copii la domiciliu, supraveghere copii, babysitter, ajutor pentru copii",
+      "slug": "bona"
+    },
+    "child:asztalos:butorok-meretre": {
+      "name": "Mobilier la comandă",
+      "shortDescription": "Mobilier realizat pe dimensiuni exacte, adaptat spațiului, stilului și funcționalității dorite pentru locuință sau birou.",
+      "description": "Mobilierul la comandă se potrivește spațiilor atipice, colțurilor greu de folosit și cerințelor de organizare precise. Poate include corpuri de depozitare, rafturi, comode, mese sau soluții integrate pentru locuințe și spații comerciale, cu finisaje alese în funcție de uz și aspect.\n\nÎnainte de începerea lucrării, stabiliți dimensiunile, materialele, culoarea, tipul de feronerie, modul de deschidere și detaliile de montaj. Este util să clarificați și dacă sunt necesare schițe, măsurători la fața locului și eventuale adaptări la prize, țevi sau pereți inegali.",
+      "metaTitle": "Mobilier la comandă pentru casă și birou",
+      "metaDescription": "Mobilier la comandă pentru spații moderne sau atipice: soluții personalizate, materiale alese și detalii stabilite înainte de lucru.",
+      "keywords": "mobilier la comandă, mobilier personalizat, mobilier pe dimensiune, corpuri de mobilier la comandă, mobilier pentru casă și birou",
+      "slug": "mobilier-la-comanda"
+    },
+    "child:asztalos:konyhabutor": {
+      "name": "mobilier de bucătărie",
+      "shortDescription": "Mobilier pentru bucătărie, gândit pe măsură pentru depozitare eficientă, lucru comod și integrare bună a electrocasnicelor.",
+      "description": "Mobilierul de bucătărie urmărește folosirea eficientă a spațiului și organizarea clară a zonelor de gătit, depozitare și spălare. Poate include corpuri inferioare și superioare, insule, despărțitoare, fronturi și soluții pentru electrocasnice încastrate, potrivite atât pentru bucătării mici, cât și pentru spații generoase.\n\nÎnainte de realizare, conveniți înălțimile, compartimentarea, materialele rezistente la uz și umiditate, accesul la instalații și poziția exactă a aparatelor. E important să fie stabilite și detaliile privind sistemele de deschidere, blaturile, soclurile și modul de montaj.",
+      "metaTitle": "Mobilier de bucătărie la comandă și pe măsură",
+      "metaDescription": "Mobilier de bucătărie realizat pe dimensiuni exacte, cu compartimentare practică, materiale potrivite și integrare corectă a electrocasnicelor.",
+      "keywords": "mobilier de bucătărie la comandă, bucătărie pe măsură, mobilier bucătărie personalizat, corpuri bucătărie, mobilier pentru bucătărie",
+      "slug": "mobilier-de-bucatarie"
+    },
+    "child:asztalos:beepitett-szekrenyek": {
+      "name": "dulapuri încorporate",
+      "shortDescription": "Dulapuri încorporate pentru folosirea optimă a spațiului, cu organizare interioară adaptată camerei și nevoilor de depozitare.",
+      "description": "Dulapurile încorporate sunt soluții utile pentru nișe, pereți compleți sau zone în care mobilierul standard nu se potrivește bine. Pot fi concepute pentru haine, lenjerii, accesorii sau obiecte voluminoase, cu compartimentare interioară gândită pentru acces rapid și ordine.\n\nÎnainte de execuție, clarificați dimensiunile exacte, deschiderea ușilor, tipul de glisare sau balamale, materialele și finisajele. Este bine să stabiliți și dacă sunt necesare ajustări la plinte, tavan, pereți denivelați sau alte elemente existente.",
+      "metaTitle": "Dulapuri încorporate la comandă pentru orice spațiu",
+      "metaDescription": "Dulapuri încorporate la comandă, ideale pentru nișe și pereți compleți, cu compartimentare practică și măsurători corecte.",
+      "keywords": "dulapuri încorporate la comandă, dulap pe măsură, dulap încorporat pentru dormitor, dulapuri pentru nișe, mobilier încorporat",
+      "slug": "dulapuri-incorporate"
+    },
+    "child:asztalos:gardrob": {
+      "name": "dulap dressing",
+      "shortDescription": "Dulap dressing realizat pentru organizarea hainelor și accesoriilor, cu spații utile și configurare adaptată camerei.",
+      "description": "Dulapul dressing oferă spațiu bine împărțit pentru haine, încălțăminte, accesorii și cutii de depozitare. Poate fi realizat cu uși culisante sau batante, polițe, sertare, bare și compartimente separate, în funcție de cât de mult spațiu este disponibil și de modul de utilizare.\n\nÎnainte de execuție, stabiliți dimensiunile, structura interioară, tipul ușilor, materialele și finisajele. Este util să discutați și amplasarea față de pereți, prize, oglinzi sau alte piese de mobilier, pentru a evita ajustările ulterioare.",
+      "metaTitle": "Dulap dressing la comandă, organizare eficientă",
+      "metaDescription": "Dulap dressing la comandă pentru haine și accesorii, cu compartimentare clară, dimensiuni corecte și finisaje alese pentru spațiul dvs.",
+      "keywords": "dulap dressing la comandă, dressing pe măsură, dulap pentru haine, mobilier dressing, dulap cu uși culisante",
+      "slug": "dulap-dressing"
+    },
+    "child:asztalos:irodabutor": {
+      "name": "mobilier de birou",
+      "shortDescription": "Mobilier de birou funcțional, creat pentru lucru confortabil, depozitare ordonată și integrare potrivită în spațiul disponibil.",
+      "description": "Mobilierul de birou include birouri, etajere, dulapuri, mese de întâlnire și elemente de depozitare care sprijină o organizare eficientă a activității. Poate fi adaptat pentru birouri de acasă, spații administrative sau zone de lucru cu cerințe specifice de amplasare și acces.\n\nÎnainte de realizare, stabiliți dimensiunile, poziția echipamentelor, necesarul de cablare, materialele și aspectul general. Este important să clarificați și modul de montaj, compartimentarea, rezistența la utilizare și eventualele adaptări la spațiul existent.",
+      "metaTitle": "Mobilier de birou la comandă și pe măsură",
+      "metaDescription": "Mobilier de birou la comandă pentru lucru organizat, cu soluții adaptate spațiului, cablării și nevoilor de depozitare.",
+      "keywords": "mobilier de birou la comandă, mobilier birou pe măsură, birou personalizat, dulapuri de birou, mobilier pentru spații de lucru",
+      "slug": "mobilier-de-birou"
+    },
+    "child:asztalos:nappali-es-sanyaszoba": {
+      "name": "living și sanyaszoba",
+      "shortDescription": "Mobilier pentru living și sanyaszoba, realizat pentru depozitare, expunere și utilizarea eficientă a spațiului disponibil.",
+      "description": "Mobilierul pentru living și sanyaszoba poate include corpuri joase, biblioteci, etajere, vitrine, suporturi media și soluții de depozitare. Aceste piese ajută la organizarea zonei de zi, dar și a unei sanyaszoba, în funcție de rolul ei în locuință și de spațiul disponibil.\n\nÎnainte de lucru, agreați dimensiunile, funcțiile fiecărui corp, materialele, culoarea și modul de montaj. Este util să fie clarificate și zonele pentru televizor, cabluri, prize, uși sau alte elemente care pot influența amplasarea mobilierului.",
+      "metaTitle": "Mobilier pentru living și sanyaszoba la comandă",
+      "metaDescription": "Mobilier pentru living și sanyaszoba, cu soluții de depozitare și expunere adaptate spațiului, stilului și utilizării de zi cu zi.",
+      "keywords": "mobilier living la comandă, mobilier sanyaszoba, mobilier pentru zona de zi, bibliotecă la comandă, corpuri pentru living",
+      "slug": "living-si-sanyaszoba"
+    },
+    "child:asztalos:furdoszobabutor": {
+      "name": "mobilier de baie",
+      "shortDescription": "Mobilier de baie rezistent și bine compartimentat, potrivit pentru depozitare ordonată în spații expuse la umiditate.",
+      "description": "Mobilierul de baie este proiectat pentru a folosi eficient spațiile mici și pentru a rezista în condiții de umezeală și utilizare frecventă. Poate include lavoare încorporate, dulapuri suspendate, coloane, oglinzi cu spații ascunse și alte soluții de depozitare.\n\nÎnainte de execuție, stabiliți materialele, finisajele, dimensiunile, tipul de montaj și poziția exactă față de instalații. Este important să fie discutate și spațiile pentru țevi, sifon, prize și ventilare, pentru o montare corectă și practică.",
+      "metaTitle": "Mobilier de baie la comandă, rezistent și practic",
+      "metaDescription": "Mobilier de baie la comandă pentru spații mici sau mari, cu materiale potrivite pentru umiditate și configurare eficientă.",
+      "keywords": "mobilier de baie la comandă, dulap baie pe măsură, mobilier pentru baie, mobilier rezistent la umiditate, dulap suspendat baie",
+      "slug": "mobilier-de-baie"
+    },
+    "child:asztalos:egyedi-fa-ajtok-ablakok": {
+      "name": "uși și ferestre din lemn personalizate",
+      "shortDescription": "Uși și ferestre din lemn realizate personalizat, cu dimensiuni exacte, aspect natural și adaptare la deschiderea existentă.",
+      "description": "Ușile și ferestrele din lemn personalizate se potrivesc atunci când deschiderile nu sunt standard sau când se dorește o soluție cu aspect specific. Pot fi realizate pentru interior ori exterior, cu atenție la proporții, finisaje și compatibilitate cu restul construcției.\n\nÎnainte de realizare, conveniți dimensiunile exacte, sensul de deschidere, tipul de lemn, feroneria, sticla și finisajele. Este bine să clarificați și cerințele de montaj, etanșare și eventualele ajustări ale golurilor existente.",
+      "metaTitle": "Uși și ferestre din lemn personalizate",
+      "metaDescription": "Uși și ferestre din lemn realizate pe măsură, cu atenție la dimensiuni, finisaje și montajul potrivit pentru deschiderea existentă.",
+      "keywords": "uși din lemn la comandă, ferestre din lemn personalizate, tâmplărie din lemn, uși și ferestre pe măsură, tâmplărie lemn",
+      "slug": "usi-si-ferestre-din-lemn-personalizate"
+    },
+    "child:asztalos:lepcsok-es-korlatok": {
+      "name": "scări și balustrade",
+      "shortDescription": "Scări și balustrade din lemn, realizate pentru circulație sigură și integrare estetică în interior sau exterior.",
+      "description": "Scările și balustradele sunt lucrări care combină funcționalitatea cu aspectul general al spațiului. Pot fi concepute pentru locuințe, mezzanine, terase sau zone de acces, în variante drepte, curbe ori cu elemente decorative, în funcție de proiect și locul de montaj.\n\nÎnainte de execuție, stabiliți înălțimea, lungimea, unghiul de urcare, materialele, finisajele și tipul balustradei. Este necesar să fie clarificate și dimensiunile exacte, prinderile, spațiul disponibil și eventualele adaptări la pereți sau planșee.",
+      "metaTitle": "Scări și balustrade din lemn la comandă",
+      "metaDescription": "Scări și balustrade din lemn la comandă, cu măsurători corecte, forme adaptate spațiului și detalii stabilite înainte de lucru.",
+      "keywords": "scări din lemn la comandă, balustrade din lemn, scări interioare personalizate, balustradă pentru scară, scări și balustrade",
+      "slug": "scari-si-balustrade"
+    },
+    "child:asztalos:parketta-es-laminalt-padlo": {
+      "name": "parchet și pardoseală laminată",
+      "shortDescription": "Montaj pentru parchet și pardoseală laminată, cu aspect ordonat, îmbinare corectă și adaptare la încăpere.",
+      "description": "Parchetul și pardoseala laminată sunt soluții folosite frecvent pentru finisarea podelelor în locuințe sau spații comerciale. Alegerea depinde de aspectul dorit, nivelul de utilizare, compatibilitatea cu suportul existent și modul în care spațiul este folosit zi de zi.\n\nÎnainte de lucrare, agreați tipul materialului, modelul, grosimea, metoda de montaj și pregătirea suportului. Este important să fie clarificate și eventualele diferențe de nivel, necesarul de rosturi, plintele și tranzițiile către alte tipuri de pardoseală.",
+      "metaTitle": "Parchet și pardoseală laminată, montaj la comandă",
+      "metaDescription": "Parchet și pardoseală laminată montate corect, cu pregătirea suportului, alegerea materialului și detalii stabilite din timp.",
+      "keywords": "montaj parchet, pardoseală laminată, parchet la comandă, montaj pardoseală, finisare pardoseală",
+      "slug": "parchet-si-pardoseala-laminata"
+    },
+    "child:asztalos:terasz-eloteto": {
+      "name": "terasă/foișor de protecție",
+      "shortDescription": "Realizarea și montajul de terase acoperite sau foișoare de protecție pentru spații exterioare, cu accent pe funcționalitate și aspect.",
+      "description": "Serviciul acoperă proiectarea și executarea unei terase acoperite sau a unui foișor de protecție, adaptate curții, casei ori spațiului comercial. Se pot folosi lemn, elemente metalice sau combinații, în funcție de aspectul dorit și de expunerea la intemperii. Lucrarea include măsurători, stabilirea structurii și a sistemului de prindere, precum și finisarea suprafețelor.\n\nÎnainte de începere, este bine să agreați dimensiunile, materialele, tipul de acoperire, modul de evacuare a apei și detaliile de finisaj. Stabiliți clar dacă sunt incluse demontări, protecții pentru lemn, integrarea cu fațada și ce elemente de fixare sau accesorii sunt necesare pentru lucrare.",
+      "metaTitle": "Terasă/foișor de protecție | tâmplărie exterioară",
+      "metaDescription": "Terasă acoperită sau foișor de protecție realizate pe măsură, cu materiale și finisaje potrivite spațiului exterior și utilizării dorite.",
+      "keywords": "terasă acoperită din lemn, foișor de protecție curte, montaj terasă exterioară, structură acoperiș terasă, amenajare spațiu exterior",
+      "slug": "terasa-foisor-de-protectie"
+    },
+    "child:asztalos:kerti-butor": {
+      "name": "mobilier de grădină",
+      "shortDescription": "Confecționarea și adaptarea mobilierului de grădină pentru terase, curți și zone de relaxare, cu soluții practice și rezistente.",
+      "description": "Categoria include realizarea și ajustarea mobilierului de grădină pentru utilizare în exterior: mese, bănci, scaune, șezlonguri sau seturi pentru terasă. Lucrările pot viza lemn, metal ori materiale combinate, cu atenție la stabilitate, confort și întreținere. Se pot face și reparații, recondiționări sau înlocuiri de componente uzate.\n\nÎnainte de lucru, clarificați dimensiunile, stilul, finisajul, protecția pentru exterior și modul de utilizare zilnică. Este util să agreați dacă mobilierul va fi fix sau mobil, ce tratamente de protecție se aplică și dacă sunt incluse montajul, transportul sau intervențiile asupra pieselor existente.",
+      "metaTitle": "Mobilier de grădină | confecționare și recondiționare",
+      "metaDescription": "Mobilier de grădină pentru terase și curți: mese, bănci, scaune și reparații, realizate pe măsură, cu finisaje pentru exterior.",
+      "keywords": "mobilier de grădină la comandă, mese și bănci pentru terasă, recondiționare mobilier exterior, tâmplărie pentru curte, mobilier lemn exterior",
+      "slug": "mobilier-de-gradina"
+    },
+    "child:asztalos:butorjavitas": {
+      "name": "reparare mobilier",
+      "shortDescription": "Reparații pentru mobilier deteriorat sau slăbit, de la îmbinări și uși până la fronturi, sertare și elemente de susținere.",
+      "description": "Serviciul de reparare mobilier vizează remedierea pieselor afectate de uzură, lovituri, slăbirea îmbinărilor sau deformări. Pot fi refăcute structuri, balamale, sertare, muchii, suprafețe sau componente care nu mai funcționează corect. Intervenția urmărește păstrarea mobilierului util și stabil, fără înlocuirea lui completă, atunci când acest lucru este posibil.\n\nÎnainte de începere, este bine să stabiliți ce se repară concret, ce piese se înlocuiesc și ce finisaj final se dorește. Precizați dacă sunt incluse demontarea și remontarea, refacerea culorii sau a lacului, precum și eventualele limitări dacă materialul este foarte deteriorat.",
+      "metaTitle": "Reparare mobilier | reparații pentru piese și îmbinări",
+      "metaDescription": "Reparare mobilier pentru piese slăbite, sertare, balamale și suprafețe uzate, cu intervenții adaptate tipului de mobilier.",
+      "keywords": "reparare mobilier din lemn, reparații sertare și balamale, refacere mobilier deteriorat, service mobilier casnic, reparat piese de mobilier",
+      "slug": "reparare-mobilier"
+    },
+    "child:asztalos:butorszereles": {
+      "name": "asamblare mobilier",
+      "shortDescription": "Asamblarea corectă a mobilierului nou sau demontat, cu fixare, aliniere și verificarea elementelor de bază.",
+      "description": "Categoria include asamblarea mobilierului modular, a corpurilor de bucătărie, dulapurilor, rafturilor și altor piese livrate demontat. Lucrarea poate cuprinde montajul componentelor, reglajele necesare și fixările de bază pentru o utilizare sigură și corectă. Este importantă respectarea instrucțiunilor și a ordinii de montaj, astfel încât mobilierul să fie stabil și funcțional.\n\nÎnainte de lucru, agreați ce corpuri se montează, unde se poziționează și dacă sunt necesare găuriri, ancorări în perete sau ajustări la fața locului. Stabiliți clar dacă sunt incluse transportul pieselor, prelucrarea suplimentară sau intervențiile asupra unor elemente deja existente.",
+      "metaTitle": "Asamblare mobilier | montaj pentru piese modulare",
+      "metaDescription": "Asamblare mobilier pentru dulapuri, corpuri de bucătărie și rafturi, cu montaj atent, reglaje și fixare conform pieselor livrate.",
+      "keywords": "asamblare mobilier modular, montaj dulapuri și corpuri, bútorszereles la domiciliu, montaj mobilier bucătărie, asamblare rafturi și etajere",
+      "slug": "asamblare-mobilier"
+    },
+    "child:acs:uj-tetoszerkezet": {
+      "name": "structură nouă de acoperiș",
+      "shortDescription": "Execuția unei structuri noi de acoperiș, adaptată clădirii, cu elemente corect dimensionate și pregătite pentru învelitoare.",
+      "description": "Serviciul presupune realizarea unei structuri noi de acoperiș pentru construcții noi sau pentru înlocuirea completă a unei structuri vechi. Se lucrează cu lemn ori cu soluții metalice, în funcție de proiect, pantă și încărcările estimate. Sunt vizate coama, căpriorii, popii, panelele și celelalte elemente necesare susținerii învelitorii.\n\nÎnainte de începere, clarificați forma acoperișului, materialele structurii, tipul de învelitoare și detaliile de prindere. Agreați dacă sunt incluse cofrajele, tratamentele de protecție, adaptările la tâmplărie și modul în care se face racordarea la pereți sau la alte volume ale clădirii.",
+      "metaTitle": "Structură nouă de acoperiș | execuție și montaj",
+      "metaDescription": "Structură nouă de acoperiș pentru construcții noi sau înlocuiri complete, executată pe măsură, cu detalii clare de prindere și material.",
+      "keywords": "structură nouă de acoperiș, montaj șarpantă nouă, acoperiș din lemn pe măsură, schelet acoperiș casă, execuție structură acoperiș",
+      "slug": "structura-noua-de-acoperis"
+    },
+    "child:acs:tetofelujitas": {
+      "name": "reabilitare acoperiș",
+      "shortDescription": "Lucrări de reabilitare pentru acoperișuri uzate, cu intervenții asupra structurii, învelitorii și zonelor expuse infiltrațiilor.",
+      "description": "Reabilitarea acoperișului poate include înlocuirea elementelor deteriorate, refacerea învelitorii, consolidarea structurii și corectarea zonelor cu infiltrații. În funcție de starea existentă, se pot face reparații punctuale sau lucrări mai ample, pentru a reda funcționalitatea și aspectul acoperișului. Se urmărește compatibilitatea dintre materiale și soluțiile existente.\n\nÎnainte de lucrare, stabiliți ce zone se păstrează, ce elemente se înlocuiesc și ce finisaje sau accesorii sunt incluse. Este util să agreați modul de lucru la jgheaburi, coame, dolii, elemente de etanșare și orice intervenții suplimentare apărute după evaluarea inițială.",
+      "metaTitle": "Reabilitare acoperiș | reparații și înlocuiri",
+      "metaDescription": "Reabilitare acoperiș pentru zone uzate, infiltrații și elemente deteriorate, cu soluții adaptate structurii și învelitorii existente.",
+      "keywords": "reabilitare acoperiș vechi, reparații acoperiș din țiglă, înlocuire învelitoare acoperiș, consolidare acoperiș, remedieri infiltrații acoperiș",
+      "slug": "reabilitare-acoperis"
+    },
+    "child:acs:garazs-kocsibeallok": {
+      "name": "garaje și copertine auto",
+      "shortDescription": "Realizarea de garaje și copertine auto pentru protejarea vehiculelor, cu structură stabilă și adaptare la spațiul disponibil.",
+      "description": "Categoria acoperă construcția de garaje și copertine auto, de la structuri simple până la soluții mai bine integrate cu locuința sau curtea. Se pot folosi lemn, metal ori sisteme combinate, în funcție de modul de utilizare și de dimensiunile spațiului. Lucrarea urmărește atât protecția vehiculului, cât și o amplasare practică și estetică.\n\nÎnainte de execuție, agreați dimensiunile, tipul de acoperire, accesul auto și modul de fixare al structurii. Clarificați dacă sunt incluse fundațiile, închiderile laterale, sistemele de scurgere a apei și finisajele exterioare, pentru ca soluția finală să corespundă spațiului și utilizării dorite.",
+      "metaTitle": "Garaje și copertine auto | construcție pe măsură",
+      "metaDescription": "Garaje și copertine auto realizate pe măsură, cu structură stabilă, protecție pentru vehicule și adaptare la spațiul disponibil.",
+      "keywords": "garaj la comandă, copertină auto din lemn, acoperiș pentru mașină, construcție carport, garaje și adăposturi auto",
+      "slug": "garaje-si-copertine-auto"
+    },
+    "child:acs:pergolak": {
+      "name": "pergole",
+      "shortDescription": "Proiectarea și montajul de pergole pentru terase, grădini și spații de relaxare, cu structură practică și decorativă.",
+      "description": "Pergolele sunt soluții potrivite pentru umbrire parțială, delimitarea spațiului și îmbunătățirea aspectului unei curți sau terase. Pot fi realizate din lemn, metal sau materiale combinate și pot include elemente fixe ori mobile, în funcție de utilizare. Execuția se adaptează atât spațiilor rezidențiale, cât și celor comerciale.\n\nÎnainte de lucru, stabiliți dimensiunile, materialele, poziționarea și dacă pergola va avea elemente de umbrire suplimentare. Agreați și detaliile de prindere, finisajul, rezistența la exterior și eventualele racorduri cu terasa, fațada sau alte construcții existente.",
+      "metaTitle": "Pergole | construcție și montaj pentru exterior",
+      "metaDescription": "Pergole pentru terase și grădini, realizate pe măsură din lemn sau metal, cu soluții de umbrire și fixare adaptate spațiului.",
+      "keywords": "pergole pentru terasă, pergolă din lemn la comandă, montaj pergolă exterior, structură pergolă grădină, amenajare pergolă",
+      "slug": "pergole"
+    },
+    "child:acs:tetoter-beepites-szigeteles": {
+      "name": "amenajare și izolare mansardă",
+      "shortDescription": "Transformarea și izolarea mansardei pentru spațiu util, cu soluții pentru confort termic, finisaje și organizare interioară.",
+      "description": "Serviciul include amenajarea și izolarea mansardei, astfel încât spațiul de sub acoperiș să poată fi folosit eficient. Lucrarea poate cuprinde termoizolație, compartimentări, placări, pregătirea suprafețelor și alte intervenții necesare pentru funcționalitate și confort. Soluțiile se aleg în funcție de structura existentă și de modul de utilizare dorit.\n\nÎnainte de începere, clarificați nivelul de izolare, tipul finisajelor, traseele instalațiilor și dacă sunt necesare modificări ale structurii sau ale ferestrelor de mansardă. Este important să stabiliți exact ce intră în lucrare și care sunt etapele, pentru a evita neconcordanțele pe parcurs.",
+      "metaTitle": "Amenajare și izolare mansardă | spațiu util sub acoperiș",
+      "metaDescription": "Amenajare și izolare mansardă cu termoizolație, placări și compartimentări, pentru un spațiu confortabil și bine organizat.",
+      "keywords": "izolare mansardă, amenajare pod locuibil, termoizolație tetőtér, placare mansardă, compartimentare spațiu sub acoperiș",
+      "slug": "amenajare-si-izolare-mansarda"
+    },
+    "child:badogos:ereszcsatorna-szereles-tisztitas": {
+      "name": "montaj și curățare jgheaburi",
+      "shortDescription": "Montajul, întreținerea și curățarea jgheaburilor pentru scurgerea corectă a apei pluviale și protejarea fațadei.",
+      "description": "Serviciul vizează montajul și curățarea jgheaburilor, împreună cu elementele de scurgere care colectează și direcționează apa de pe acoperiș. Sunt utile atât la case, cât și la anexe sau alte construcții, pentru a preveni acumulările de apă și murdărie. Intervenția poate include fixări, aliniere, înlocuiri de tronsoane și curățare periodică.\n\nÎnainte de lucrare, stabiliți lungimile, materialele, punctele de evacuare și dacă sunt necesare reparații la suporturi sau la burlane. Clarificați dacă serviciul cuprinde doar curățarea sau și montajul, etanșările, înlocuirile de accesorii ori verificarea pantei de scurgere.",
+      "metaTitle": "Montaj și curățare jgheaburi | scurgere pluvială",
+      "metaDescription": "Montaj și curățare jgheaburi pentru evacuarea apei pluviale, cu verificarea fixărilor, alinierii și elementelor de scurgere.",
+      "keywords": "montaj jgheaburi pluviale, curățare jgheaburi și burlane, întreținere sistem de scurgere, reparare jgheaburi acoperiș, instalație apă pluvială",
+      "slug": "montaj-si-curatare-jgheaburi"
+    },
+    "child:badogos:fem-tetofedes": {
+      "name": "Acoperiș din tablă metalică",
+      "shortDescription": "Soluție pentru acoperișuri rezistente și ușor de întreținut, potrivită atât la case, cât și la anexele gospodărești.",
+      "description": "Acoperișul din tablă metalică este ales pentru greutatea redusă, montajul rapid și aspectul uniform. Se folosește pe case, anexe, garaje sau clădiri unde contează protecția eficientă și finisajul ordonat. Lucrările includ pregătirea suportului, montarea tablei, fixările și racordările la elementele de scurgere.\n\nÎnainte de execuție, este bine să fie clar tipul de tablă, grosimea, culoarea, modul de prindere și detaliile de închidere la coamă, dolii, margini și străpungeri. Se recomandă verificarea pantelor, a stratului suport și a soluțiilor de ventilare, pentru ca rezultatul să fie compatibil cu structura existentă.",
+      "metaTitle": "Acoperiș din tablă metalică | Montaj și finisare",
+      "metaDescription": "Montaj și finisare pentru acoperiș din tablă metalică, cu detalii despre suport, prinderi, racordări și elemente de scurgere.",
+      "keywords": "acoperiș din tablă metalică, montaj tablă pentru acoperiș, finisare acoperiș metalic, lucrări de tinichigerie acoperiș",
+      "slug": "acoperis-din-tabla-metalica"
+    },
+    "child:badogos:korcolt-badogteto": {
+      "name": "Acoperiș din tablă fălțuită",
+      "shortDescription": "Variantă de învelitoare metalică cu aspect curat și îmbinări continue, potrivită pentru acoperișuri moderne sau renovate.",
+      "description": "Acoperișul din tablă fălțuită este folosit când se urmărește o finisare precisă, cu linii regulate și îmbinări bine protejate. Sistemul este potrivit pentru clădiri noi sau renovări, unde geometria acoperișului și detaliile de scurgere cer atenție. Execuția include substructura, montajul panourilor și racordarea la zonele sensibile.\n\nÎnainte de lucru, stabiliți tipul tablei, modul de fălțuire, culoarea, accesoriile și soluțiile pentru muchii, dolii, coamă și perimetru. Este important să fie verificate panta acoperișului, suportul și eventualele puncte de dilatare, pentru ca sistemul să funcționeze corect în utilizarea de zi cu zi.",
+      "metaTitle": "Acoperiș din tablă fălțuită | Montaj și detalii",
+      "metaDescription": "Montaj pentru acoperiș din tablă fălțuită, cu atenție la suport, fălțuire, coamă, dolii și racordurile perimetrale.",
+      "keywords": "acoperiș din tablă fălțuită, montaj tablă fălțuită, acoperiș metalic modern, finisaje pentru acoperișuri metalice",
+      "slug": "acoperis-din-tabla-faltuita"
+    },
+    "child:badogos:beazas-javitas": {
+      "name": "Reparații infiltrații",
+      "shortDescription": "Intervenții pentru identificarea și remedierea infiltrațiilor la acoperiș, perete, îmbinări sau zonele de scurgere.",
+      "description": "Reparațiile de infiltrații urmăresc localizarea sursei și refacerea zonelor afectate înainte ca apa să deterioreze finisajele sau structura. Intervenția poate viza învelitoarea, jgheaburile, racordurile, doliile, elementele de tinichigerie sau punctele de trecere prin acoperiș. Este o lucrare utilă atât la situații punctuale, cât și la probleme apărute după ploi, topirea zăpezii sau vânt puternic.\n\nÎnainte de începerea lucrării, clarificați zona exactă a infiltrării, cauza probabilă, accesul la acoperiș și ce se repară concret. Este util să se stabilească dacă este necesară doar etanșarea sau și înlocuirea unor piese, pentru ca soluția să fie potrivită și să nu rămână puncte vulnerabile.",
+      "metaTitle": "Reparații infiltrații | Acoperiș, perete, îmbinări",
+      "metaDescription": "Reparații infiltrații la acoperiș și îmbinări, cu localizarea sursei, etanșare și refacerea zonelor afectate.",
+      "keywords": "reparații infiltrații acoperiș, remediere scurgeri apă, etanșare îmbinări acoperiș, reparații zone umede",
+      "slug": "reparatii-infiltratii"
+    },
+    "child:badogos:kemeny-badogozas": {
+      "name": "Placare coș de fum cu tablă",
+      "shortDescription": "Protecție metalică pentru coșuri de fum, cu finisaj ordonat și racordare corectă la învelitoare.",
+      "description": "Placarea coșului de fum cu tablă ajută la protejarea zidăriei împotriva apei, înghețului și uzurii din zona acoperișului. Lucrarea se aplică la coșuri existente și include măsurarea, confecționarea pieselor, montajul și etanșarea la contactul cu învelitoarea. Rezultatul urmărește o îmbinare curată și o protecție practică în zona expusă.\n\nÎnainte de execuție, stabiliți dimensiunile coșului, materialul tablei, modul de prindere și detaliile de etanșare la bază și la coronament. Este important să fie clar dacă se repară și zona de contact cu acoperișul, pentru a evita infiltrațiile în jurul coșului.",
+      "metaTitle": "Placare coș de fum cu tablă | Etanșare și protecție",
+      "metaDescription": "Placare coș de fum cu tablă, cu măsurare, montaj și etanșare la racordul cu acoperișul pentru protecție împotriva apei.",
+      "keywords": "placare coș de fum cu tablă, tinichigerie coș fum, etanșare coș pe acoperiș, protecție coș de fum",
+      "slug": "placare-cos-de-fum-cu-tabla"
+    },
+    "child:badogos:tetoablak": {
+      "name": "Fereastră de mansardă",
+      "shortDescription": "Montaj și înlocuire pentru ferestre de mansardă, cu racordare corectă la acoperiș și finisaj interior ordonat.",
+      "description": "Fereastra de mansardă aduce lumină naturală și aerisire în spațiile aflate sub acoperiș. Lucrarea poate include montajul unei ferestre noi, înlocuirea uneia existente sau refacerea racordurilor și a finisajelor din jur. Este important ca piesele de etanșare și rama să fie compatibile cu tipul de învelitoare, pentru o integrare corectă.\n\nÎnainte de lucru, confirmați dimensiunea, poziția în acoperiș, sensul de deschidere și accesoriile dorite, precum jaluzea sau plase. De asemenea, trebuie stabilite detaliile de izolare și finisare la interior, ca să obțineți un rezultat funcțional și curat.",
+      "metaTitle": "Fereastră de mansardă | Montaj și înlocuire",
+      "metaDescription": "Montaj și înlocuire fereastră de mansardă, cu etanșare la acoperiș, racorduri corecte și finisaje interioare ordonate.",
+      "keywords": "montaj fereastră de mansardă, înlocuire fereastră de acoperiș, racordare fereastră mansardă, fereastră pentru acoperiș",
+      "slug": "fereastra-de-mansarda"
+    },
+    "child:badogos:parkanyok": {
+      "name": "Glafuri și pervazuri",
+      "shortDescription": "Elemente de protecție și finisaj pentru ferestre, realizate pentru scurgerea apei și aspect exterior uniform.",
+      "description": "Glafurile și pervazurile protejează zona ferestrelor și ajută la evacuarea apei de ploaie, reducând riscul de murdărire sau deteriorare a fațadei. Pot fi executate pentru ferestre exterioare sau pentru detalii de finisaj care cer o margine dreaptă și rezistentă. Lucrarea include măsurarea, confecționarea și montajul elementului potrivit deschiderii.\n\nÎnainte de execuție, stabiliți materialul, culoarea, dimensiunea, forma muchiilor și modul de fixare, ca piesa să se potrivească cu tâmplăria și fațada. Este util să fie clarificate și rosturile, panta de scurgere și eventualele zone de contact cu termoizolația.",
+      "metaTitle": "Glafuri și pervazuri | Montaj și confecționare",
+      "metaDescription": "Glafuri și pervazuri pentru ferestre, cu măsurare, confecționare și montaj pentru scurgerea corectă a apei și finisaj curat.",
+      "keywords": "glafuri și pervazuri, montaj glaf exterior, pervazuri metalice, finisaj ferestre exterior",
+      "slug": "glafuri-si-pervazuri"
+    },
+    "child:komuves:falazas": {
+      "name": "Zidărie",
+      "shortDescription": "Lucrări de zidire pentru pereți, compartimentări și elemente constructive, executate după dimensiunile proiectate.",
+      "description": "Zidăria este baza pentru pereți exteriori, pereți interiori, extinderi sau diverse elemente constructive din locuințe și spații comerciale. Lucrarea include trasarea, ridicarea rândurilor de cărămidă sau blocuri și realizarea legăturilor necesare pentru stabilitate. Execuția corectă ține cont de aliniere, planeitate și potrivirea cu restul construcției.\n\nÎnainte de început, clarificați tipul materialului, grosimea peretelui, deschiderile pentru uși și ferestre și modul de armare sau ancorare, dacă este cazul. Este important să se stabilească și finisajele ulterioare, pentru ca zidăria să fie pregătită pentru etapele următoare.",
+      "metaTitle": "Zidărie | Pereți, compartimentări, extinderi",
+      "metaDescription": "Lucrări de zidărie pentru pereți și compartimentări, cu trasare, ridicare și aliniere potrivită proiectului și finisajelor ulterioare.",
+      "keywords": "lucrări de zidărie, ridicare pereți din cărămidă, zidărie pentru compartimentări, construire pereți",
+      "slug": "zidarie"
+    },
+    "child:komuves:valaszfalak": {
+      "name": "Compartimentări interioare",
+      "shortDescription": "Realizarea de pereți despărțitori pentru delimitarea eficientă a încăperilor, cu execuție adaptată spațiului existent.",
+      "description": "Compartimentările interioare sunt folosite pentru împărțirea unui spațiu în camere, birouri sau zone funcționale mai bine organizate. Pot fi realizate din zidărie ușoară sau materiale adaptate interiorului, în funcție de greutate, grosime și cerințele de izolare. Lucrarea urmărește o poziționare corectă și o integrare bună cu pereții existenți.\n\nÎnainte de execuție, stabiliți traseul exact al pereților, locația ușilor, grosimea dorită și ce finisaje vor urma. Este util să fie clarificate și eventualele cerințe pentru izolare fonică sau pentru trecerea instalațiilor, astfel încât compartimentarea să răspundă practic nevoilor spațiului.",
+      "metaTitle": "Compartimentări interioare | Pereți despărțitori",
+      "metaDescription": "Compartimentări interioare pentru locuințe și spații comerciale, cu trasare, execuție și adaptare la deschideri și finisaje.",
+      "keywords": "compartimentări interioare, pereți despărțitori, ziduri de separare interior, amenajare spații prin zidărie",
+      "slug": "compartimentari-interioare"
+    },
+    "child:komuves:vakolas": {
+      "name": "Tencuială",
+      "shortDescription": "Strat de finisaj pentru pereți și tavane, aplicat pentru uniformizare, protecție și pregătire înainte de decorare.",
+      "description": "Tencuiala se aplică pentru a uniformiza pereții și tavanele, pentru a proteja suportul și pentru a pregăti suprafața înainte de gletuire sau zugrăvire. Lucrarea poate fi realizată la interior sau exterior, în funcție de tipul materialului și de starea suportului. O execuție corectă ajută la obținerea unei suprafețe plane și rezistente.\n\nÎnainte de începere, stabiliți ce suprafețe se tencuiesc, ce grosime este necesară, dacă se repară și zonele degradate și ce finisaj final urmează. Este important ca suportul să fie pregătit corespunzător, pentru aderență bună și aspect uniform.",
+      "metaTitle": "Tencuială | Finisaj pentru pereți și tavane",
+      "metaDescription": "Tencuială interioară și exterioară pentru uniformizare, protecție și pregătirea pereților înainte de gletuire sau vopsire.",
+      "keywords": "tencuială pereți interiori, tencuială exterioară, finisaj pereți și tavane, reparare tencuială",
+      "slug": "tencuiala"
+    },
+    "child:komuves:falak-simitasa": {
+      "name": "Dreptuire pereți",
+      "shortDescription": "Corectarea denivelărilor și pregătirea pereților pentru finisaje fine, cu atenție la planeitate și muchii.",
+      "description": "Dreptuirea pereților se face atunci când suprafețele au abateri, denivelări sau zone care trebuie aduse la un plan mai bun înainte de finisare. Lucrarea poate include refaceri locale, nivelări pe suprafețe mai mari și corectarea muchiilor ori a colțurilor. Este utilă în special înainte de vopsire, placare sau aplicarea altor finisaje sensibile.\n\nÎnainte de lucru, precizați nivelul de planeitate dorit, zonele care se corectează, tipul suportului și finisajul final. Este bine să fie discutate și eventualele reparații ale fisurilor sau ale zonelor slăbite, pentru ca stratul final să arate uniform și să fie bine pregătit pentru etapa următoare.",
+      "metaTitle": "Dreptuire pereți | Pregătire pentru finisaje",
+      "metaDescription": "Dreptuire pereți pentru corectarea denivelărilor, refacerea muchiilor și pregătirea suprafețelor înainte de finisaje fine.",
+      "keywords": "dreptuire pereți, corectare denivelări pereți, pregătire pereți pentru finisaj, nivelare suprafețe",
+      "slug": "dreptuire-pereti"
+    },
+    "child:komuves:betonozas": {
+      "name": "betonare",
+      "shortDescription": "Lucrări de turnare și întindere a betonului pentru plăci, platforme și elemente de construcție, cu pregătirea suportului și finisare corectă.",
+      "description": "Betonarea acoperă turnarea, nivelarea și compactarea betonului pentru fundații, plăci, trotuare, alei, platforme sau alte elemente constructive. Serviciul include, de regulă, pregătirea stratului suport, montarea cofrajelor și armăturii, turnarea în etape corecte și finisarea suprafeței după cerința lucrării. Înainte de începere, este bine să stabiliți grosimea, tipul de beton, zonele de rosturi și condițiile de acces la șantier.\n\nDe asemenea, confirmați dacă sunt necesare lucrări pregătitoare suplimentare, precum curățarea terenului sau aducerea cotei finale. Pentru un rezultat potrivit, este util să agreați din start termenul de execuție, modul de protejare a suprafeței după turnare și detaliile de finisaj dorite.",
+      "metaTitle": "Betonare pentru fundații, plăci și platforme",
+      "metaDescription": "Betonare pentru fundații, plăci, trotuare și platforme, cu pregătirea suportului, turnare, nivelare și finisare conform lucrării.",
+      "keywords": "betonare fundații, turnare beton plată, betonare trotuar, betonare alee, lucrări de betonare",
+      "slug": "betonare"
+    },
+    "child:komuves:aljzatbeton": {
+      "name": "beton de bază",
+      "shortDescription": "Realizarea stratului de bază din beton pentru pardoseli, cu nivelare atentă și pregătire pentru lucrări ulterioare de finisare.",
+      "description": "Betonul de bază este stratul suport care ajută la obținerea unei pardoseli stabile, plane și potrivite pentru finisaje ulterioare. Se folosește în spații rezidențiale sau tehnice, unde este nevoie de o bază rezistentă înainte de montajul altor straturi. Lucrarea include pregătirea suportului, aducerea la nivel, turnarea betonului și finisarea astfel încât suprafața să fie uniformă.\n\nÎnainte de execuție, stabiliți grosimea stratului, cota finală, eventualele pante de scurgere și modul de armare, dacă este cazul. Este util să clarificați și ce pregătiri intră în lucrare: curățare, compactare sau corectarea denivelărilor existente.",
+      "metaTitle": "Beton de bază pentru pardoseli și suporturi",
+      "metaDescription": "Beton de bază pentru pardoseli și alte suporturi, cu nivelare, turnare și finisare pentru o bază stabilă înainte de finisaj.",
+      "keywords": "beton de bază pardoseală, strat suport beton, turnare beton de bază, nivelare aljzatbeton, lucrări beton pardoseală",
+      "slug": "beton-de-baza"
+    },
+    "child:komuves:jastrych-wylewka": {
+      "name": "jastrych wylewka",
+      "shortDescription": "Realizarea stratului de egalizare pentru pardoseli, cu turnare precisă și finisare plană pentru pregătirea finisajelor interioare.",
+      "description": "Jastrych wylewka este stratul de egalizare folosit pentru a obține o pardoseală plană înainte de montarea finisajelor. Lucrarea poate fi realizată în locuințe, spații comerciale sau tehnice și are rolul de a corecta diferențele de nivel și de a crea o suprafață potrivită pentru gresie, parchet ori alte straturi finale. Serviciul include pregătirea suportului, turnarea amestecului și nivelarea atentă.\n\nÎnainte de lucrare, este bine să agreați grosimea stratului, zonele unde sunt necesare pante, timpul de uscare estimat și dacă trebuie preluate și etape pregătitoare. Clarificați și ce tip de finisaj final va urma, pentru ca stratul să fie realizat corespunzător scopului.",
+      "metaTitle": "Jastrych wylewka pentru pardoseli plane",
+      "metaDescription": "Jastrych wylewka pentru nivelarea pardoselilor, cu turnare, egalizare și pregătire corectă înainte de montajul finisajelor.",
+      "keywords": "jastrych wylewka pardoseală, strat de egalizare, turnare șapă, nivelare pardoseală, lucrări de șapă",
+      "slug": "jastrych-wylewka"
+    },
+    "child:komuves:keritesepites": {
+      "name": "construirea gardului",
+      "shortDescription": "Execuția gardurilor pentru delimitarea proprietății, cu fundație, stâlpi și montaj adaptat terenului și cerințelor proiectului.",
+      "description": "Construirea gardului acoperă realizarea împrejmuirilor din zidărie, beton, elemente metalice sau combinații ale acestora. Lucrările pot include fundația, stâlpii, panourile sau soclul, în funcție de tipul gardului și de teren. Serviciul este util pentru delimitarea proprietății, protecție și aspect unitar al curții sau al perimetrului exterior.\n\nÎnainte de începere, stabiliți lungimea, înălțimea, materialele și modul de prindere sau finisare. Este important să agreați și pregătirea terenului, eventualele denivelări, poziția porții și modul în care se face racordarea la elementele existente.",
+      "metaTitle": "Construirea gardului pentru delimitarea proprietății",
+      "metaDescription": "Construirea gardului cu fundație, stâlpi și montaj potrivit terenului, pentru delimitarea proprietății și un aspect îngrijit.",
+      "keywords": "construirea gardului, montaj gard proprietate, gard din zidărie, gard cu fundație, împrejmuire curte",
+      "slug": "construirea-gardului"
+    },
+    "child:komuves:labazat-javitas": {
+      "name": "reparația soclului",
+      "shortDescription": "Refacerea și consolidarea zonelor de la bază afectate de degradare, pentru protecție și aspect uniform al clădirii.",
+      "description": "Reparația soclului se referă la corectarea zonelor de la baza clădirii unde apar desprinderi, fisuri, umezire sau degradări ale finisajului. Lucrarea poate include curățarea stratului afectat, refacerea tencuielii sau a zidariei locale și aplicarea unor finisaje de protecție. Intervenția ajută la menținerea aspectului și la limitarea extinderii deteriorărilor în zona de bază.\n\nÎnainte de lucrare, este bine să stabiliți exact porțiunile afectate, dacă sunt necesare reparații locale mai profunde și ce finisaj final se dorește. Clarificați și modul de pregătire a suportului, precum și compatibilitatea materialelor folosite cu stratul existent.",
+      "metaTitle": "Reparația soclului pentru clădiri și fațade",
+      "metaDescription": "Reparația soclului pentru zone afectate la baza clădirii, cu curățare, refacere locală și finisaj adaptat suportului.",
+      "keywords": "reparația soclului, refacere soclu clădire, reparații bază fațadă, tencuială soclu, consolidare soclu",
+      "slug": "reparatia-soclului"
+    },
+    "child:komuves:bontas": {
+      "name": "demolare",
+      "shortDescription": "Dărâmări controlate și îndepărtarea elementelor din zidărie sau beton, cu organizarea corectă a spațiului de lucru și evacuare.",
+      "description": "Demolarea include desființarea controlată a pereților, anexelor, pardoselilor, scărilor sau altor elemente din zidărie și beton. Lucrarea poate presupune și spargerea, sortarea și pregătirea materialelor pentru evacuare, în funcție de dimensiunea intervenției. Este importantă o organizare bună a spațiului pentru a limita riscul de deteriorare a zonelor care rămân în picioare.\n\nÎnainte de începere, stabiliți clar ce elemente se desființează, ce rămâne protejat și cum se face evacuarea molozului. Agreați și accesul la amplasament, secvența de lucru și eventualele operațiuni de curățare după finalizare.",
+      "metaTitle": "Demolare controlată pentru zidărie și beton",
+      "metaDescription": "Demolare controlată a pereților, anexelor și elementelor din beton, cu organizarea lucrării, protecția zonelor vecine și evacuare.",
+      "keywords": "demolare zidărie, desființare pereți, demolare beton, spargere construcții, evacuare moloz",
+      "slug": "demolare"
+    },
+    "child:autoszerelo:idoszakos-szerviz": {
+      "name": "Service periodic",
+      "shortDescription": "Revizii periodice pentru întreținerea mașinii, cu verificări uzuale și înlocuirea operațiunilor necesare conform stării vehiculului.",
+      "description": "Service-ul periodic cuprinde verificările și intervențiile de întreținere efectuate la intervale regulate, pentru ca mașina să funcționeze corect și previzibil. În mod obișnuit, pot fi verificate lichidele, filtrele, elementele de uzură, sistemele de frânare și starea generală a autovehiculului. Scopul este depistarea din timp a problemelor și menținerea unei funcționări stabile.\n\nÎnainte de programare, clarificați ce verificări sunt incluse, ce piese sau consumabile pot fi necesare și ce observații există din utilizarea anterioară. Este util să stabiliți și dacă doriți doar inspecție de rutină sau și remedierea punctelor constatate.",
+      "metaTitle": "Service periodic auto pentru întreținere și verificări",
+      "metaDescription": "Service periodic auto cu verificări uzuale, întreținere preventivă și evaluarea stării vehiculului înainte de apariția problemelor.",
+      "keywords": "service periodic auto, revizie mașină, întreținere autovehicul, verificare periodică auto, service de rutină",
+      "slug": "service-periodic-auto"
+    },
+    "child:autoszerelo:motor-valto-javitas": {
+      "name": "reparații motor și cutie de viteze",
+      "shortDescription": "Intervenții pentru motor și cutie de viteze, de la identificarea defectului până la remedierea componentelor afectate.",
+      "description": "Reparațiile de motor și cutie de viteze acoperă diagnosticarea și remedierea defectelor care afectează funcționarea grupului motopropulsor. Serviciul poate include verificarea zgomotelor, a pierderilor de ulei, a schimbărilor greoaie de trepte sau a altor simptome mecanice. În funcție de problemă, intervenția poate viza componente interne, etanșări sau elemente conexe care influențează funcționarea corectă.\n\nÎnainte de lucru, stabiliți simptomele observate, ce testări se vor face și care este zona probabil afectată. Este important să agreați și dacă se fac doar verificări inițiale sau și demontări, precum și ce piese vor fi luate în calcul la reparație.",
+      "metaTitle": "Reparații motor și cutie de viteze auto",
+      "metaDescription": "Reparații motor și cutie de viteze auto, cu diagnosticarea defectului, intervenții mecanice și verificarea funcționării după remediere.",
+      "keywords": "reparații motor auto, reparații cutie de viteze, service motor și transmisie, remedieri mecanice auto, diagnostic defect motor",
+      "slug": "reparatii-motor-cutie-viteze"
+    },
+    "child:autoszerelo:fek-futomu-szereles": {
+      "name": "montaj frâne și suspensie",
+      "shortDescription": "Lucrări pentru sistemul de frânare și suspensie, cu verificări, înlocuiri și reglaje necesare pentru funcționare corectă.",
+      "description": "Montajul frânelor și al suspensiei include lucrări asupra elementelor care influențează siguranța, confortul și stabilitatea mașinii. Pot fi verificate și înlocuite plăcuțe, discuri, amortizoare, bucșe, brațe sau alte componente uzate. Serviciul ajută la remedierea zgomotelor, a comportamentului instabil și a uzurii neuniforme observate în mers.\n\nÎnainte de intervenție, este bine să precizați simptomele, piesele suspecte și dacă doriți doar verificare sau și înlocuire. Agreați și ce componente se verifică în ansamblu, pentru ca lucrarea să fie adaptată problemei reale a vehiculului.",
+      "metaTitle": "Montaj frâne și suspensie pentru autoturisme",
+      "metaDescription": "Montaj frâne și suspensie pentru autoturisme, cu verificare, înlocuire piese uzate și reglaje necesare pentru mers sigur și stabil.",
+      "keywords": "montaj frâne auto, reparații suspensie, service frâne și amortizoare, înlocuire plăcuțe și discuri, verificare tren rulare",
+      "slug": "montaj-frane-suspensie"
+    },
+    "child:autoszerelo:diagnosztika-hibakod-olvasas": {
+      "name": "diagnoză și citire coduri de eroare",
+      "shortDescription": "Citirea codurilor de eroare și evaluarea sistemelor electronice ale mașinii pentru identificarea rapidă a problemelor semnalate.",
+      "description": "Diagnoza și citirea codurilor de eroare ajută la identificarea defectelor semnalate de sistemele electronice ale autovehiculului. Procedura poate evidenția erori din motor, transmisie, frâne, senzori sau alte module, oferind un punct de pornire pentru verificări suplimentare. Este utilă când apar martori în bord, funcționări neregulate sau simptome greu de localizat.\n\nÎnainte de diagnosticare, precizați simptomele, martorii aprinși și orice intervenție anterioară făcută la mașină. Clarificați dacă doriți doar citirea erorilor sau și interpretarea lor, precum și ce zone ale vehiculului trebuie verificate mai atent.",
+      "metaTitle": "Diagnoză auto și citire coduri de eroare",
+      "metaDescription": "Diagnoză auto și citire coduri de eroare pentru identificarea problemelor electronice, cu interpretare clară și verificări orientate.",
+      "keywords": "diagnoză auto, citire coduri de eroare, scanare calculator auto, verificare martori bord, testare sisteme electronice",
+      "slug": "diagnoza-citire-coduri-eroare"
+    },
+    "child:autoszerelo:muszaki-vizsgara-felkeszites": {
+      "name": "pregătire pentru inspecția tehnică",
+      "shortDescription": "Verificare și remediere a elementelor auto înainte de inspecția tehnică, pentru a reduce riscul de respingere la prezentare.",
+      "description": "Pregătirea pentru inspecția tehnică include verificarea sistemelor esențiale ale mașinii, precum frânele, luminile, direcția, suspensia, anvelopele și nivelurile de fluide. În funcție de starea vehiculului, pot fi recomandate reglaje, înlocuiri sau corecții înainte de prezentare. Scopul este ca autovehiculul să fie adus într-o stare potrivită pentru controlul tehnic, fără intervenții inutile.\n\nÎnainte de începerea lucrărilor, este bine să stabiliți ce verificări intră în pregătire, ce defecțiuni vor fi remediate și ce piese se folosesc. Cereți o listă clară a operațiunilor și confirmați dacă se verifică doar punctele necesare pentru inspecție sau și alte elemente care pot influența acceptarea vehiculului.",
+      "metaTitle": "Pregătire pentru inspecția tehnică auto",
+      "metaDescription": "Pregătire auto pentru inspecția tehnică: verificare frâne, lumini, direcție, anvelope și alte puncte importante înainte de prezentare.",
+      "keywords": "pregătire inspecție tehnică auto, verificare mașină înainte de ITP, service auto pentru inspecția tehnică, reparații pentru ITP, control tehnic auto",
+      "slug": "pregatire-pentru-inspectia-tehnica"
+    }
+  }
+}

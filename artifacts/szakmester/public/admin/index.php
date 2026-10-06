@@ -148,6 +148,7 @@ function canDo(string $p): bool {
     $u = getAuthUser();
     if (!$u) return false;
     if ($p === 'categories' || $p === 'subcategories' || $p === 'articles') return true;
+    if ($p === 'field-sales' && $u['role'] === 'moderator') return true;
     if ($u['role'] === 'admin') return true;
     // A hírek és ajánlatok minden aktív moderátor számára szerkeszthetők.
     if ($p === 'news' && $u['role'] === 'moderator') return true;
@@ -680,6 +681,7 @@ $tabPerms = [
     'categories'   => 'categories',
     'subcategories'=> 'subcategories',
     'category-seo' => 'admin_only',
+    'field-sales'  => 'field-sales',
 ];
 if (isset($tabPerms[$tab])) {
     $req = $tabPerms[$tab];
@@ -1438,7 +1440,7 @@ if ($tab === 'subcategories' && canDo('subcategories') && $_SERVER['REQUEST_METH
             $msgType = 'error';
             $msg = 'Válasszon létező szülőt, adjon meg nevet és egyedi, ékezet nélküli slugot. A mentett alkategória szülője és URL-je nem változtatható.';
         } else {
-            $entry = [
+            $entry = array_merge($old ?? [], [
                 'id' => $old['id'] ?? nextId($children),
                 'parentSlug' => $parent,
                 'slug' => $slug,
@@ -1450,7 +1452,7 @@ if ($tab === 'subcategories' && canDo('subcategories') && $_SERVER['REQUEST_METH
                 'keywords' => trim((string)($_POST['keywords'] ?? '')),
                 'sortOrder' => (int)($_POST['sortOrder'] ?? 0),
                 'isActive' => true,
-            ];
+            ]);
             if ($old) {
                 foreach ($children as &$child) { if ((int)$child['id'] === $id2) { $child = $entry; break; } }
                 unset($child);
@@ -3056,6 +3058,7 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
     <div class="nav-sep">Kategóriák</div>
     <a href="?tab=categories" class="<?= $tab==='categories'?'active':'' ?>">📂 Kategóriák <span class="badge-cnt"><?= count($catsData) ?></span></a>
     <a href="?tab=subcategories" class="<?= $tab==='subcategories'?'active':'' ?>">↳ Alkategóriák <span class="badge-cnt"><?= count(readSubcategories() ?? []) ?></span></a>
+    <?php if (canDo('field-sales')): ?><a href="?tab=field-sales" class="<?= $tab==='field-sales'?'active':'' ?>">Üzenetsablonok / Field-Sales</a><?php endif; ?>
     <?php if (isAdmin()): ?>
     <a href="?tab=category-seo" class="<?= $tab==='category-seo'?'active':'' ?>">📄 Leírások és Google-metaadatok <span class="badge-cnt"><?= count($catPages) ?></span></a>
     <?php endif; ?>
@@ -3120,6 +3123,7 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
 // ══════════════════════════════════════════════════════════════════════════════
 // DASHBOARD
 // ══════════════════════════════════════════════════════════════════════════════
+if ($tab === 'field-sales' && canDo('field-sales')) { require __DIR__ . '/field-sales.php'; }
 if ($tab === 'dashboard'): ?>
 <div class="topbar"><h5 class="mb-0 fw-black" style="color:var(--navy)">📊 Dashboard</h5><?php if (isAdmin()): ?><a class="btn btn-orange btn-sm" href="?tab=analytics">📈 Analitika megnyitása</a><?php endif; ?><span class="text-muted small"><?= date('Y. F j. l') ?></span></div>
 <div class="row g-3 mb-4">

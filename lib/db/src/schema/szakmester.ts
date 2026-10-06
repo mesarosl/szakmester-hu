@@ -1,4 +1,4 @@
-import { pgTable, text, serial, integer, timestamp, boolean, real, jsonb } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, integer, timestamp, boolean, real, jsonb, uniqueIndex } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod/v4";
 
@@ -10,8 +10,36 @@ export const szakmesterCategoriesTable = pgTable("szakmester_categories", {
   group: text("group").notNull().default("egyeb"),
   isActive: boolean("is_active").notNull().default(true),
   sortOrder: integer("sort_order").notNull().default(0),
+  shortDescription: text("short_description").notNull().default(""),
+  longDescription: text("long_description").notNull().default(""),
+  metaTitle: text("meta_title").notNull().default(""),
+  metaDescription: text("meta_description").notNull().default(""),
+  nameHu: text("name_hu").notNull().default(""),
+  namePl: text("name_pl").notNull().default(""),
+  nameDe: text("name_de").notNull().default(""),
+  localizedNames: jsonb("localized_names").notNull().default({}),
+  localizations: jsonb("localizations").notNull().default({}),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
+
+// Additive hierarchy: existing category IDs, slugs and the three groups stay intact.
+export const szakmesterSubcategoriesTable = pgTable("szakmester_subcategories", {
+  id: serial("id").primaryKey(),
+  parentId: integer("parent_id").notNull().references(() => szakmesterCategoriesTable.id),
+  slug: text("slug").notNull(),
+  name: text("name").notNull(),
+  shortDescription: text("short_description").notNull().default(""),
+  longDescription: text("long_description").notNull().default(""),
+  metaTitle: text("meta_title").notNull().default(""),
+  metaDescription: text("meta_description").notNull().default(""),
+  localizedNames: jsonb("localized_names").notNull().default({}),
+  localizations: jsonb("localizations").notNull().default({}),
+  sortOrder: integer("sort_order").notNull().default(0),
+  isActive: boolean("is_active").notNull().default(true),
+}, (table) => [uniqueIndex("szakmester_subcategory_parent_slug").on(table.parentId, table.slug)]);
+
+export const insertSubcategorySchema = createInsertSchema(szakmesterSubcategoriesTable).omit({ id: true });
+export type Subcategory = typeof szakmesterSubcategoriesTable.$inferSelect;
 
 export const insertCategorySchema = createInsertSchema(szakmesterCategoriesTable).omit({ id: true, createdAt: true });
 export type InsertCategory = z.infer<typeof insertCategorySchema>;

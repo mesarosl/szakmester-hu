@@ -1,0 +1,1094 @@
+{
+  "fingerprint": "83a28b05d2495bb264c2123af4f832a5a24090885c198a5c3ee72f16fd3cb26a",
+  "nodes": {
+    "category:intelligens-otthon-smart-home": {
+      "name": "Inteligentna kuća (Smart Home)",
+      "shortDescription": "Planiranje i ugradnja pametnog upravljanja rasvetom, grejanjem, senzorima i scenama za udobniji i efikasniji dom.",
+      "description": "Pametni dom obuhvata povezivanje uređaja za upravljanje rasvetom, grejanjem, roletnama, alarmnim senzorima i drugim funkcijama preko aplikacije ili automatizacije. Rešenje se prilagođava navikama korisnika, postojećoj instalaciji i načinu korišćenja prostora, kako bi svakodnevno upravljanje bilo jednostavnije.\n\nPre rada je važno dogovoriti koje funkcije ulaze u sistem, da li se koristi žično ili bežično rešenje, gde se postavljaju senzori i kako će se vršiti upravljanje. Dobro je precizirati kompatibilnost sa postojećim uređajima, očekivani obim radova i način kasnijeg proširenja sistema.",
+      "metaTitle": "Inteligentna kuća i pametno upravljanje domom",
+      "metaDescription": "Pametna kuća za rasvetu, grejanje, senzore i automatizaciju. Planiranje sistema, ugradnja i usklađivanje sa postojećim instalacijama.",
+      "keywords": "pametan dom, inteligentna kuća sistem, automatizacija rasvete, pametno upravljanje grejanjem, ugradnja smart home sistema",
+      "slug": "inteligentna-kuca-smart-home"
+    },
+    "category:hoszivattyu-telepites": {
+      "name": "Ugradnja toplotne pumpe",
+      "shortDescription": "Profesionalno planiranje i ugradnja toplotne pumpe uz priključenje na postojeće grejanje i pripremu za efikasan rad sistema.",
+      "description": "Ugradnja toplotne pumpe podrazumeva izbor odgovarajućeg mesta, povezivanje sa grejnim krugom i usklađivanje rada sa objektom i postojećom instalacijom. Važan je i pregled uslova za postavljanje spoljne i unutrašnje jedinice, kao i način odvođenja kondenzata i povezivanja regulacije.\n\nPre početka radova treba dogovoriti tip sistema, snagu uređaja, način povezivanja sa podnim grejanjem ili radijatorima i šta sve ulazi u montažu. Preporučljivo je precizirati i šta se radi sa starom opremom, kako izgleda puštanje u rad i ko obezbeđuje potrebne priključke.",
+      "metaTitle": "Ugradnja toplotne pumpe za dom i objekat",
+      "metaDescription": "Montaža toplotne pumpe uz povezivanje sa grejanjem, regulacijom i odvodom kondenzata. Planiranje prema prostoru i postojećoj instalaciji.",
+      "keywords": "ugradnja toplotne pumpe, montaža toplotne pumpe, povezivanje grejnog sistema, toplotna pumpa za kuću, instalacija grejanja na toplotnu pumpu",
+      "slug": "ugradnja-toplotne-pumpe"
+    },
+    "category:napelem-es-inverter-szerviz": {
+      "name": "Servis solarnih panela i invertora",
+      "shortDescription": "Održavanje, dijagnostika i servis solarnih panela i invertora radi provere rada sistema i otkrivanja uzroka smanjenih performansi.",
+      "description": "Servis solarnih panela i invertora obuhvata proveru rada sistema, vizuelni pregled instalacije, očitavanje grešaka i utvrđivanje mogućih uzroka pada proizvodnje. Radovi se prilagođavaju tipu opreme i stanju postavljene opreme na krovu ili drugoj konstrukciji.\n\nPre dogovora treba definisati koje se komponente proveravaju, da li je potreban izlazak na teren, kako se pristupa opremi i šta se očekuje od pregleda. Korisno je unapred navesti simptome kvara, starost sistema i da li su potrebni dodatni radovi na kablovima, nosačima ili zaštiti opreme.",
+      "metaTitle": "Servis solarnih panela i invertora",
+      "metaDescription": "Pregled, dijagnostika i servis solarnih panela i invertora. Provera rada sistema, kablova, grešaka i mogućih uzroka slabijeg učinka.",
+      "keywords": "servis solarnih panela, servis invertora, dijagnostika solarne elektrane, održavanje fotonaponskog sistema, provera rada invertera",
+      "slug": "servis-solarnih-panela-i-invertora"
+    },
+    "category:elektromos-auto-tolto-wallbox-kiepites": {
+      "name": "Izgradnja punjača za električni automobil (Wallbox)",
+      "shortDescription": "Planiranje i montaža wallbox punjača za kućno ili poslovno punjenje električnog vozila uz proveru instalacije i opterećenja.",
+      "description": "Izgradnja wallbox punjača obuhvata procenu električne instalacije, izbor mesta montaže i povezivanje uređaja sa napajanjem i zaštitnim elementima. Važno je uskladiti snagu punjača sa mogućnostima mreže i načinom svakodnevnog korišćenja vozila.\n\nPre rada je potrebno dogovoriti da li je potrebna dopuna instalacije, gde se postavlja uređaj, kako se vodi kabl i koje funkcije punjač treba da podržava. Dobro je unapred definisati i dužinu kabla, tip priključka, način upravljanja punjenjem i eventualne dodatne radove na tabli ili napajanju.",
+      "metaTitle": "Izgradnja wallbox punjača za električna vozila",
+      "metaDescription": "Montaža wallbox punjača za kućno punjenje električnog automobila. Provera instalacije, izbor mesta i prilagođavanje potrebnoj snazi.",
+      "keywords": "ugradnja wallbox punjača, punjač za električni automobil, kućno punjenje električnog vozila, montaža EV punjača, izgradnja auto punjača",
+      "slug": "izgradnja-wallbox-punjaca-za-elektricna-vozila"
+    },
+    "category:dugulaselharitas-es-kameras-csatornavizsgalat": {
+      "name": "Otčepljivanje i pregled kanalizacije kamerom",
+      "shortDescription": "Brzo otčepljivanje odvoda i detaljan pregled kanalizacije kamerom radi pronalaženja naslaga, oštećenja i mesta zastoja.",
+      "description": "Otčepljivanje i pregled kanalizacije kamerom koristi se kada voda sporo otiče, dolazi do povratnog toka ili postoji sumnja na začepljenje i oštećenje cevi. Kamera pomaže da se vidi stanje unutrašnjosti instalacije i da se preciznije odredi gde je problem, bez nepotrebnog otvaranja podova ili zidova.\n\nPre dolaska treba dogovoriti koji deo sistema se pregleda, da li je potrebno otčepljivanje pre snimanja i kako je omogućen pristup šahtu, odvodu ili revizionom otvoru. Korisno je navesti gde je primetan problem, koliko traje i da li su prethodno rađene neke intervencije.",
+      "metaTitle": "Otčepljivanje i pregled kanalizacije kamerom",
+      "metaDescription": "Otčepljivanje odvoda i kamerom pregled kanalizacije radi pronalaska zapušenja, naslaga i oštećenja cevi u kući ili objektu.",
+      "keywords": "otčepljivanje odvoda, pregled kanalizacije kamerom, kamera za kanalizaciju, čišćenje odvodnih cevi, dijagnostika kanalizacije",
+      "slug": "otcepljivanje-i-pregled-kanalizacije-kamerom"
+    },
+    "category:utolagos-falszigeteles": {
+      "name": "Naknadna izolacija zidova",
+      "shortDescription": "Naknadno rešavanje vlage i poboljšanje termoizolacije zidova kroz odgovarajuću sanaciju prema stanju objekta i uzroku problema.",
+      "description": "Naknadna izolacija zidova primenjuje se kada postoji vlaga, hladni zidovi ili potrebe za boljom zaštitom od gubitka toplote. Rešenje zavisi od konstrukcije, nivoa oštećenja i izvora vlage, pa se pre radova obično radi procena stanja i izbor odgovarajuće metode.\n\nPre početka treba dogovoriti koji zidovi se tretiraju, da li je potrebna prethodna sanacija, kojim redosledom se izvode radovi i šta je uključeno u završnu obradu. Važno je razjasniti i pristup prostoriji, moguće prekide korišćenja i očekivan rezultat u odnosu na postojeće stanje.",
+      "metaTitle": "Naknadna izolacija zidova i sanacija vlage",
+      "metaDescription": "Naknadna izolacija zidova radi smanjenja vlage i gubitka toplote. Planiranje metode, pripreme podloge i dogovor o obimu sanacije.",
+      "keywords": "naknadna izolacija zidova, sanacija vlage u zidu, termoizolacija postojećih zidova, rešavanje hladnih zidova, izolacija stana naknadno",
+      "slug": "naknadna-izolacija-zidova"
+    },
+    "category:betonfuras": {
+      "name": "Bušenje betona",
+      "shortDescription": "Precizno bušenje betonskih površina za prolaze instalacija, tiplovanje i pripremu montaže u stambenim i poslovnim prostorima.",
+      "description": "Bušenje betona koristi se za otvore za instalacije, montažu nosača, pričvršćivanje elemenata i pripremu prolaza kroz armiranobetonske površine. Rad zahteva odgovarajuću opremu i procenu debljine materijala, kao i pažljiv pristup zbog mogućih armatura i postojeće infrastrukture.\n\nPre početka je važno dogovoriti prečnik i dubinu otvora, tačnu poziciju bušenja i da li je potrebno usisavanje prašine ili zaštita okolnog prostora. Dobro je potvrditi i šta se dešava ako se naiđe na armaturu, kakav je pristup radnom mestu i koliko otvora je potrebno izvesti.",
+      "metaTitle": "Bušenje betona za instalacije i montažu",
+      "metaDescription": "Bušenje betona za prolaze instalacija, tiplove i nosače. Precizno određivanje prečnika, dubine i položaja otvora pre rada.",
+      "keywords": "bušenje betona, dijamantsko bušenje betona, bušenje armiranog betona, otvori za instalacije, bušenje zidova i ploča",
+      "slug": "busenje-betona"
+    },
+    "category:ipari-alpinizmus": {
+      "name": "Industrijski alpinazam",
+      "shortDescription": "Rad na visini uz pristup teško dostupnim mestima na fasadama, krovovima i konstrukcijama bez klasičnih skela kada je to primenljivo.",
+      "description": "Industrijski alpinazam koristi se za radove na teško dostupnim mestima kao što su fasade, krovni delovi, dimnjaci i konstrukcije gde je pristup ograničen. Ovakav pristup omogućava čišćenje, montažu, pregled i manje popravke na mestima do kojih je teško doći standardnim putem.\n\nPre dogovora treba definisati tačnu lokaciju radova, visinu, pristup objektu i šta tačno ulazi u posao. Važno je unapred razjasniti obim aktivnosti, uslove na terenu, moguće prepreke i da li je potrebno dodatno obezbeđenje prostora ispod radne zone.",
+      "metaTitle": "Industrijski alpinazam za teško dostupne radove",
+      "metaDescription": "Radovi na visini na fasadama, krovovima i konstrukcijama. Planiranje pristupa, obima posla i uslova za bezbedan rad na terenu.",
+      "keywords": "industrijski alpinazam, radovi na visini, čišćenje fasade na visini, montaža na teško dostupnim mestima, pristup krovnim elementima",
+      "slug": "industrijski-alpinizam"
+    },
+    "category:ontozorendszer-szereles-teliesites": {
+      "name": "Montaža i zimovanje sistema za navodnjavanje",
+      "shortDescription": "Ugradnja i priprema sistema za navodnjavanje za sezonu, uključujući podešavanje zona, provere i bezbedno pražnjenje pre zime.",
+      "description": "Montaža i zimovanje sistema za navodnjavanje obuhvata postavljanje cevi, rasprskivača, ventila i upravljačke jedinice, kao i pripremu sistema za hladniji period. Važno je da raspored zona odgovara površini travnjaka, leja ili bašte, kako bi zalivanje bilo ravnomerno i praktično za korišćenje.\n\nPre početka treba dogovoriti raspored zona, mesto upravljača, dubinu polaganja i način priključenja na vodu. Za zimovanje je korisno unapred definisati kako se sistem prazni, da li se pregledaju ventili i rasprskivači i šta se proverava pre ponovnog puštanja u rad na proleće.",
+      "metaTitle": "Montaža i zimovanje sistema za navodnjavanje",
+      "metaDescription": "Montaža sistema za navodnjavanje i priprema za zimu. Raspored zona, priključenje, provera elemenata i bezbedno pražnjenje sistema.",
+      "keywords": "montaža sistema za navodnjavanje, zimovanje zalivnog sistema, automatsko navodnjavanje bašte, ugradnja prskalica, servis navodnjavanja",
+      "slug": "montaza-i-zimovanje-sistema-za-navodnjavanje"
+    },
+    "category:gyepszonyeg-es-vakondhalo": {
+      "name": "Travni tepih i mreža protiv krtica",
+      "shortDescription": "Priprema terena i postavljanje travnog tepiha sa mrežom protiv krtica za urednu i dugotrajniju travnatu površinu.",
+      "description": "Travni tepih i mreža protiv krtica koriste se za brzo formiranje uredne zelene površine i zaštitu travnjaka od oštećenja ispod zemlje. Pre postavljanja je važna kvalitetna priprema podloge, nivelacija terena i uklanjanje nečistoća, kako bi travnjak mogao ravnomerno da se primi.\n\nPre rada treba dogovoriti da li se radi samo postavljanje ili i priprema zemlje, kao i gde se postavlja mreža i koliko je površina zahvaćena. Korisno je precizirati i način zalivanja nakon ugradnje, završnu obradu ivica i da li postoje prepreke poput instalacija ili neravnina na terenu.",
+      "metaTitle": "Travni tepih i mreža protiv krtica",
+      "metaDescription": "Postavljanje travnog tepiha i mreže protiv krtica uz pripremu podloge, nivelaciju terena i dogovor o završnoj obradi.",
+      "keywords": "postavljanje travnog tepiha, mreža protiv krtica, priprema terena za travnjak, ugradnja busena trave, travnata površina za dvorište",
+      "slug": "travni-tepih-i-mreza-protiv-krtica"
+    },
+    "category:veszelyes-fa-kivagas": {
+      "name": "Veszélyes fa kivágás",
+      "shortDescription": "Veszélyes, megdőlt vagy sérült fák szakszerű eltávolítása szűk helyen, épületek és vezetékek közelében.",
+      "description": "A veszélyes fa kivágás olyan feladat, amikor a fa állapota, dőlése vagy környezete miatt a bontás fokozott odafigyelést igényel. Ide tartozhat a részletekben végzett visszabontás, az ágak darabolása és a fa törzsének kontrollált eltávolítása úgy, hogy a környező épületek, kerítés, autó vagy növényzet minél kisebb terhelést kapjon.\n\nMegrendelés előtt érdemes egyeztetni a fa pontos helyzetét, magasságát, megközelíthetőségét, a lehulló anyag elszállítását és azt, hogy van-e akadály a munka során. Hasznos előre tisztázni, hogy a tuskó, az ágak és a zöldhulladék kezelése is a feladat része-e, illetve szükség van-e a terület utólagos rendbetételére.",
+      "metaTitle": "Veszélyes fa kivágás szakszerűen, biztonságosan",
+      "metaDescription": "Veszélyes, sérült vagy megdőlt fák eltávolítása szűk helyen is. Egyeztessen a helyszínről, elszállításról és a terület rendezéséről.",
+      "keywords": "veszélyes fa kivágás, sérült fa eltávolítás, megdőlt fa kivágás, fa kivágás szűk helyen, zöldhulladék elszállítás",
+      "slug": "veszelyes-fa-kivagas"
+    },
+    "category:funyiras-fukaszalas": {
+      "name": "Fűnyírás és fűkaszálás",
+      "shortDescription": "Rendszeres vagy egyszeri fűnyírás és fűkaszálás kertekben, telkeken, udvarokon és elhanyagolt területeken.",
+      "description": "A fűnyírás és fűkaszálás akkor hasznos, ha a gyepet rendezett állapotban szeretné tartani, vagy a magasra nőtt növényzet miatt gyors tisztításra van szükség. A munka lehet egyszeri vagy ismétlődő, és vonatkozhat kisebb udvarokra, nagyobb kertekre, telkekre, valamint nehezebben járható területekre is.\n\nMegrendelés előtt egyeztessen a terület méretéről, a fű magasságáról, a terep egyenetlenségéről és arról, hogy kell-e az összegyűjtött nyesedék elszállítása. Fontos előre tisztázni azt is, van-e kerítés, bokros rész, lejtő vagy egyéb akadály, amely befolyásolja a munkavégzést.",
+      "metaTitle": "Fűnyírás és fűkaszálás kertekben, telkeken",
+      "metaDescription": "Egyszeri vagy rendszeres fűnyírás és fűkaszálás udvarokon, kertekben és elhanyagolt területeken. Egyeztessen a terület és az elszállítás részleteiről.",
+      "keywords": "fűnyírás kertben, fűkaszálás teleken, udvar fűnyírás, magas fű vágása, zöldhulladék elszállítás",
+      "slug": "funyiras-fukaszalas"
+    },
+    "category:sovenytelepites": {
+      "name": "Sövénytelepítés",
+      "shortDescription": "Sövény telepítése kertelválasztáshoz, takaráshoz vagy díszítő zöldfelület kialakításához.",
+      "description": "A sövénytelepítés során a megfelelő növények kiválasztása, az ültetési vonal kijelölése és az ültetőgödrök előkészítése a kulcs. A munka lehet díszítő, takaró vagy térelválasztó célú, és fontos, hogy a telepítés illeszkedjen a kert fényviszonyaihoz, talajához és a későbbi gondozási igényekhez.\n\nMielőtt elkezdődik a munka, érdemes egyeztetni a sövény hosszát, magasságát, a növényfajtát, az ültetési távolságot és azt, hogy szükség van-e földmunkára vagy öntözési előkészítésre. Célszerű előre tisztázni a talaj állapotát és a terület pontos határait is.",
+      "metaTitle": "Sövénytelepítés kertekbe és telekhatárra",
+      "metaDescription": "Sövénytelepítés kertelválasztáshoz, takaráshoz és zöldfelülethez. Egyeztesse a növényfajtát, a hosszt, az ültetési távolságot és az előkészítést.",
+      "keywords": "sövénytelepítés kertben, sövény ültetés, térelválasztó sövény, telekhatár sövény, örökzöld sövény telepítés",
+      "slug": "sovenytelepites"
+    },
+    "category:kerti-to-epites": {
+      "name": "Kerti tó építés",
+      "shortDescription": "Kerti tó kialakítása díszítő, nyugodt vagy természetközeli kertfelülethez, a helyszín adottságaihoz igazítva.",
+      "description": "A kerti tó építés során a helyszín kiválasztása, a meder kialakítása és a vízzáró réteg előkészítése határozza meg a végeredményt. A munka lehet egyszerű dísztó vagy összetettebb, növényekkel, kövekkel és szűréssel kialakított kertépítési elem, amely a kert látványát és hangulatát is meghatározza.\n\nMunkakezdés előtt érdemes egyeztetni a tó méretét, mélységét, formáját, a part kialakítását és azt, hogy lesz-e növényesítés vagy vízgépészet. Fontos előre tisztázni a föld kitermelésének, a fölös anyag elszállításának és a környező terület rendezésének módját is.",
+      "metaTitle": "Kerti tó építés egyedi kertfelülethez",
+      "metaDescription": "Kerti tó építés a kert adottságaihoz igazítva, díszítő és természetközeli megoldásokkal. Egyeztessen a méretről, formáról és a földmunkáról.",
+      "keywords": "kerti tó építés, dísztó kialakítás, kerti tó meder, tópart építés kertben, földmunka tóhoz",
+      "slug": "kerti-to-epites"
+    },
+    "category:terko-tisztitas": {
+      "name": "Térkő tisztítás",
+      "shortDescription": "Térkövek tisztítása szennyeződés, moha, sár és lerakódások ellen udvarokon, járdákon és beállókon.",
+      "description": "A térkő tisztítás célja a burkolat esztétikusabb megjelenése és a felület rendszeres karbantartása. A munka érintheti a járdákat, teraszokat, gépkocsi-beállókat és udvari burkolatokat, ahol a szennyeződések, moha vagy egyéb lerakódások rontják a látványt és a használhatóságot.\n\nMegrendelés előtt érdemes egyeztetni a burkolat típusát, a szennyeződés mértékét, a fugák állapotát és azt, hogy szükséges-e a vízelvezetés vagy az utólagos felületkezelés vizsgálata. Hasznos előre tisztázni a munkaterület méretét és azt is, hogy a tisztítás után kell-e rendezni a környezetet.",
+      "metaTitle": "Térkő tisztítás udvarokra, járdákra, beállókra",
+      "metaDescription": "Térkő tisztítás moha, sár és lerakódások ellen udvarokon, járdákon és beállókon. Egyeztesse a burkolat állapotát és a munkaterületet.",
+      "keywords": "térkő tisztítás, járdaburkolat tisztítása, moha eltávolítás térkőről, udvari burkolat tisztítás, terasz térkő mosás",
+      "slug": "terko-tisztitas"
+    },
+    "category:ereszcsatorna-tisztitas": {
+      "name": "Ereszcsatorna tisztítás",
+      "shortDescription": "Ereszcsatornák és lefolyók tisztítása levél, sár és egyéb lerakódások eltávolításával.",
+      "description": "Az ereszcsatorna tisztítás a vízelvezetés karbantartásának fontos része, mert a felgyűlt szennyeződés akadályozhatja a csapadék elvezetését. A feladat jellemzően a csatorna, a lefolyó és a csatlakozó szakaszok kitisztítását jelenti, különösen lombos környezetben vagy hosszabb ideje elmaradt karbantartás esetén.\n\nMunkamegrendelés előtt egyeztesse az épület magasságát, a csatorna hozzáférhetőségét, a lerakódás mértékét és azt, hogy szükséges-e a letakarított anyag elszállítása. Érdemes előre jelezni, ha törött, elhajlott vagy nehezen elérhető szakasz is van, hogy a feladat pontosan tervezhető legyen.",
+      "metaTitle": "Ereszcsatorna tisztítás házakon és épületeken",
+      "metaDescription": "Ereszcsatorna tisztítás a vízelvezetés karbantartására, levelek és lerakódások eltávolításával. Egyeztesse a hozzáférést és a csatorna állapotát.",
+      "keywords": "ereszcsatorna tisztítás, csatornatisztítás házon, lefolyó tisztítás, lomb eltávolítás csatornából, vízelvezetés karbantartás",
+      "slug": "ereszcsatorna-tisztitas"
+    },
+    "category:klimatisztitas": {
+      "name": "Klímatisztítás",
+      "shortDescription": "Klímaberendezések tisztítása a belső egység, szűrők és szennyeződések karbantartására otthonokban és irodákban.",
+      "description": "A klímatisztítás a berendezés tisztább működését és jobb karbantartását szolgálja, különösen poros, gyakran használt vagy régóta tisztítatlan készülékeknél. A munka érintheti a szűrőket, a belső egység felületeit és a látható lerakódásokat, amelyek rontják a használat komfortját.\n\nMegrendelés előtt egyeztessen a készülék típusáról, darabszámáról, hozzáférhetőségéről és arról, hogy milyen állapotú a berendezés. Érdemes előre tisztázni, hogy a munkát milyen helyiségben végzik, szükséges-e a környezet védelme, és van-e bármi rendellenes jelenség, amit jelezni kell a munka előtt.",
+      "metaTitle": "Klímatisztítás otthonokba és irodákba",
+      "metaDescription": "Klímatisztítás a belső egység és a szűrők karbantartására. Egyeztesse a készülék típusát, hozzáférhetőségét és az elvégzendő feladatot.",
+      "keywords": "klímatisztítás otthon, klíma beltéri egység tisztítás, klímaszűrő tisztítás, légkondi karbantartás, klíma takarítás",
+      "slug": "klimatisztitas"
+    },
+    "category:kartevoirtas": {
+      "name": "Kártevőirtás",
+      "shortDescription": "Kártevők elleni irtás és kezelés lakó-, gazdasági vagy egyéb beltéri és kültéri helyszíneken.",
+      "description": "A kártevőirtás célja a különböző nem kívánt rovarok vagy más kártevők jelenlétének kezelése a környezet adottságaihoz igazítva. A feladat kiterjedhet beltéri helyiségekre, pincére, tárolóra, udvari területekre vagy más olyan pontokra, ahol a fertőzöttség vagy a jelenlét problémát okoz.\n\nMielőtt a munka elkezdődik, érdemes egyeztetni, milyen kártevőről van szó, hol jelentkezik a probléma, mekkora terület érintett, és milyen hozzáférés szükséges. Fontos előre tisztázni, hogy a helyiséget milyen állapotban kell átadni, és van-e olyan körülmény, amely befolyásolhatja a kezelés menetét.",
+      "metaTitle": "Kártevőirtás lakó- és gazdasági területeken",
+      "metaDescription": "Kártevőirtás beltéri és kültéri területeken, a probléma jellegéhez igazítva. Egyeztesse a kártevő típusát, a helyszínt és az érintett területet.",
+      "keywords": "kártevőirtás lakásban, rovarirtás udvaron, rágcsálóirtás épületben, fertőzött terület kezelése, kártevő elleni védekezés",
+      "slug": "kartevoirtas"
+    },
+    "category:lomtalanitas": {
+      "name": "Lomtalanítás",
+      "shortDescription": "Felesleges bútorok, tárgyak és vegyes lomok elszállítása lakásból, házból, pincéből vagy udvarról.",
+      "description": "A lomtalanítás során a felhalmozódott, használaton kívüli tárgyak, bútorok és vegyes hulladék elszállítása történik meg. A feladat lehet teljes lakásra, pincére, padlásra, garázsra vagy udvari területre vonatkozó, amikor gyors és szervezett ürítésre van szükség.\n\nMegrendelés előtt egyeztesse, milyen típusú lomokról van szó, mekkora mennyiségről beszélünk, van-e nehéz vagy nagy méretű tárgy, és szükséges-e a pakolás a helyszínen. Hasznos előre tisztázni a megközelítést, az emeletet, az elszállítandó tételek körét és azt is, hogy a helyiségnek milyen állapotban kell maradnia a munka után.",
+      "metaTitle": "Lomtalanítás lakásból, házból, pincéből",
+      "metaDescription": "Lomtalanítás felesleges bútorok és vegyes lomok elszállításával. Egyeztessen a mennyiségről, a helyszínről és a pakolási feladatokról.",
+      "keywords": "lomtalanítás lakásból, bútor elszállítás, pince lomtalanítás, garázs ürítés, vegyes hulladék elszállítás",
+      "slug": "lomtalanitas"
+    },
+    "category:autocsomagolas-foliazas": {
+      "name": "Autócsomagolás/fóliázás",
+      "shortDescription": "Autó külső felületének fóliázása vagy csomagolása esztétikai, védelmi vagy arculati célból.",
+      "description": "Az autócsomagolás és fóliázás során a jármű külső felületeire kerülő fólia megjelenésben vagy felhasználásban is eltérhet, ezért fontos a feladat pontos egyeztetése. A munka érintheti az egész autót vagy csak egyes elemeket, például motorháztetőt, tetőt, oldalakat vagy díszítő részeket.\n\nMunkakezdés előtt egyeztesse a jármű típusát, a lefedendő felületeket, a kívánt színt vagy mintát, valamint azt, hogy az autó milyen állapotban érkezik. Fontos előre tisztázni a felület előkészítését, a részletek pontos határait és azt is, hogy a munka milyen részfeladatokkal jár.",
+      "metaTitle": "Autócsomagolás és fóliázás egyedi megjelenéshez",
+      "metaDescription": "Autócsomagolás és fóliázás egyes elemekre vagy teljes járműre. Egyeztesse a felületeket, a kívánt megjelenést és az előkészítést.",
+      "keywords": "autó fóliázás, autócsomagolás, jármű fóliázás, autó teljes fóliázás, dekorfólia autóra",
+      "slug": "autocsomagolas-foliazas"
+    },
+    "category:ppf-vedofolia": {
+      "name": "PPF védőfólia",
+      "shortDescription": "Átlátszó védőfólia az autó fényezésének kőfelverődés, karcok és kisebb külső behatások elleni óvására.",
+      "description": "A PPF védőfólia a karosszéria érzékeny részeire kerül, ahol segít csökkenteni a kőfelverődés, az apró karcok és a mindennapi használat nyomait. Tipikusan motorháztetőn, lökhárítón, küszöbön, kilincsnél és tükörházon alkalmazzák, ahol a fényezés a leginkább ki van téve a sérüléseknek. A megfelelő előkészítés kulcsfontosságú, mert a felület tisztasága és állapota befolyásolja a végeredményt.",
+      "metaTitle": "PPF védőfólia autóra – fényezésvédelem",
+      "metaDescription": "PPF védőfólia autóra, a fényezés védelmére kőfelverődés és karcok ellen. Ismerje meg a fő felületeket és a megbeszélendő részleteket.",
+      "keywords": "PPF védőfólia autóra, fényezésvédő fólia, kőfelverődés elleni fólia, karcálló autófólia, autó fóliázás védelem",
+      "slug": "ppf-vedofolia"
+    },
+    "category:autouveg-sotetites": {
+      "name": "Autóüveg sötétítés",
+      "shortDescription": "Fóliázás az autó üvegeire a hőterhelés, a beláthatóság és a beltéri komfort javítására.",
+      "description": "Az autóüveg sötétítés során az oldal- és hátsó üvegekre kerülő fólia a napfény és a betekintés mértékét csökkenti. A választásnál érdemes előre egyeztetni a kívánt árnyalatot, a fólia típusát és azt, hogy mely üvegekre kerül a munka. Fontos a pontos illesztés, mert az ívelt felületeken és az eltérő üvegtípusokon a kivitelezés minősége sokat számít a látvány és a tartósság szempontjából.",
+      "metaTitle": "Autóüveg sötétítés fóliával – személyautóra",
+      "metaDescription": "Autóüveg sötétítés fóliával az oldal- és hátsó üvegekre. Egyeztessen az árnyalatról, az üvegek köréről és a kívánt hatásról.",
+      "keywords": "autóüveg sötétítés fóliával, autó ablakfóliázás, hátsó üveg fóliázás, autó fólia árnyalat, autóüveg hővédelem",
+      "slug": "autouveg-sotetites"
+    },
+    "category:jegkar-horpadasjavitas-pdr": {
+      "name": "Jégkár/horpadásjavítás (PDR)",
+      "shortDescription": "Festés nélküli horpadásjavítás kisebb jégkárból vagy parkolási sérülésekből származó benyomódások korrigálására.",
+      "description": "A PDR technika a karosszéria festésének bontása nélkül segíthet kisebb horpadások, például jégkár vagy enyhe behorpadás javításában. A munka akkor a leghatékonyabb, ha a sérülés helye, mélysége és a hozzáférés előre tisztázott, mert nem minden benyomódás alkalmas erre az eljárásra. Érdemes megbeszélni, mely elemek érintettek, látszik-e a fényezés sérülése, és milyen eredmény várható a konkrét esetben.",
+      "metaTitle": "Jégkár horpadásjavítás PDR technikával",
+      "metaDescription": "Jégkár és kisebb horpadások javítása PDR technikával. Egyeztessen a sérülés típusáról, hozzáféréséről és a várható javíthatóságról.",
+      "keywords": "jégkár horpadásjavítás, PDR horpadásjavítás, festés nélküli horpadásjavítás, autó horpadás eltávolítás, jégverte karosszéria javítás",
+      "slug": "jegkar-horpadasjavitas-pdr"
+    },
+    "category:fenyszoro-polirozas": {
+      "name": "Fényszóró polírozás",
+      "shortDescription": "Opálos, mattult fényszóróburák felújítása a fényerő és a külső megjelenés javítására.",
+      "description": "A fényszóró polírozás során a bemattult vagy besárgult műanyag burák felülete újra átlátszóbbá tehető. Ez javíthatja a világítás érzetét és az autó összképét is, különösen régebbi vagy sokat használt járműveknél. Mielőtt munkába kezdenek, érdemes tisztázni, mennyire mély az elszíneződés vagy az apró repedés, valamint hogy a felújítás után kérnek-e további védelmet a felületre.",
+      "metaTitle": "Fényszóró polírozás mattult lámpákhoz",
+      "metaDescription": "Fényszóró polírozás opálos, besárgult lámpaburákra. Beszélje meg a felület állapotát és a szükséges utókezelést a tartósabb eredményért.",
+      "keywords": "fényszóró polírozás, mattult lámpa felújítás, besárgult fényszóró javítás, autó lámpabura polírozás, fényszóró tisztítás",
+      "slug": "fenyszoro-polirozas"
+    },
+    "category:keramia-bevonat": {
+      "name": "Kerámia bevonat",
+      "shortDescription": "Védőréteg az autó fényezésére, amely megkönnyítheti a tisztítást és hosszabb ideig megőrizheti a felület egységesebb hatását.",
+      "description": "A kerámia bevonat a gondosan előkészített fényezésre kerül, és egyenletesebb, ellenállóbb felszíni réteget hozhat létre. Gyakran választják újabb autókra vagy frissen rendbe tett karosszériára, ha a cél a könnyebb tisztíthatóság és a szebb vizuális hatás. A megbeszélésnél fontos tisztázni a felület állapotát, az előkészítés menetét, valamint azt, hogy a bevonat mely külső elemekre kerüljön fel.",
+      "metaTitle": "Kerámia bevonat autóra – fényezésvédelem",
+      "metaDescription": "Kerámia bevonat autóra a könnyebb tisztításért és a fényezés védelméért. Egyeztessen az előkészítésről és az érintett felületekről.",
+      "keywords": "kerámia bevonat autóra, autó fényezésvédelem, tartós autóbevonat, karosszéria bevonat, könnyen tisztítható fényezés",
+      "slug": "keramia-bevonat"
+    },
+    "category:autokarpit-tisztitas": {
+      "name": "Autókárpit tisztítás",
+      "shortDescription": "Ülések, szőnyegek és belső textilek tisztítása foltok, szennyeződések és szagok csökkentésére.",
+      "description": "Az autókárpit tisztítás a belső tér textil- és szövetfelületeinek alaposabb tisztítását jelenti, beleértve az üléseket, a padlószőnyeget és más kárpitborításokat. Hasznos lehet hétköznapi szennyeződés, kiömlött ital, állati szőr vagy általános használati kosz esetén. Mielőtt elindul a munka, érdemes egyeztetni a foltok jellegéről, az anyagtípusról, a száradási időről és arról, hogy mely belső elemeket kell érinteni.",
+      "metaTitle": "Autókárpit tisztítás – belső tér felfrissítése",
+      "metaDescription": "Autókárpit tisztítás ülésekre, szőnyegekre és belső textilekre. Egyeztessen az anyagokról, a foltokról és a szükséges kezelési lépésekről.",
+      "keywords": "autókárpit tisztítás, autóülés tisztítás, beltéri kárpit tisztítás, folttisztítás autóban, autó belső takarítás",
+      "slug": "autokarpit-tisztitas"
+    },
+    "category:autokarpitozas-kormanyborozes": {
+      "name": "Autókárpitozás/kormánybőrözés",
+      "shortDescription": "Belső kárpitok javítása vagy újrabőrözése, valamint a kormány felületének kényelmesebb, esztétikusabb kialakítása.",
+      "description": "Az autókárpitozás és a kormánybőrözés a belső tér kopott, sérült vagy elöregedett részeinek helyreállítására szolgálhat. Ide tartozhat ülések, ajtókárpitok, borítások vagy a kormány újrahúzása, illetve javítása a meglévő anyag állapotától függően. A megrendelés előtt érdemes pontosan egyeztetni az anyagot, a színt, a varrást, a mintát és azt, hogy javításról vagy teljes áthúzásról van-e szó.",
+      "metaTitle": "Autókárpitozás és kormánybőrözés belső térhez",
+      "metaDescription": "Autókárpitozás és kormánybőrözés a belső tér javítására vagy megújítására. Egyeztessen anyagról, színről, varrásról és kivitelezésről.",
+      "keywords": "autókárpitozás, kormánybőrözés, autó belső újrahúzás, üléskárpit javítás, autó belső tér felújítás",
+      "slug": "autokarpitozas-kormanyborozes"
+    },
+    "category:alvazvedelem": {
+      "name": "Alvázvédelem",
+      "shortDescription": "Az autó alsó részének kezelése a sár, nedvesség és egyéb külső behatások okozta károsodás mérséklésére.",
+      "description": "Az alvázvédelem az autó alsó szerkezeti elemeire kerülő bevonat vagy kezelés, amely segíthet védeni a felületet a nedvességtől, szennyeződéstől és az útviszonyokból adódó terheléstől. Különösen hasznos lehet rendszeresen használt, idősebb vagy téli körülmények között futó járműveknél. A munka előtt érdemes egyeztetni az alváz aktuális állapotáról, a szükséges tisztításról, a kezelt felületek köréről és arról, hogy milyen előkészítés kell a bevonathoz.",
+      "metaTitle": "Alvázvédelem autóra – alsó rész kezelése",
+      "metaDescription": "Alvázvédelem autóra a nedvesség és szennyeződés okozta terhelés mérséklésére. Egyeztessen az alváz állapotáról és az előkészítésről.",
+      "keywords": "alvázvédelem autóra, autó alváz kezelése, korrózió elleni alvázvédelem, alsó rész bevonat, alváz tisztítás és védelem",
+      "slug": "alvazvedelem"
+    },
+    "category:gumiszerviz-gumihotel": {
+      "name": "Gumiszerviz/Gumihotel",
+      "shortDescription": "Gumiabroncsok cseréje, javítása, tárolása és szezonális előkészítése egy helyen, kényelmes autóhasználathoz.",
+      "description": "A gumiszerviz és gumihotel a kerékcseréhez, abroncsellenőrzéshez, szereléshez és a szezonon kívüli tároláshoz kapcsolódó feladatokat fogja össze. Hasznos megoldás lehet, ha az abroncsokat nem szeretné otthon tárolni, vagy ha rendszeres szezonváltásra van szükség. A munka vagy tárolás előtt érdemes egyeztetni a gumi méretéről, állapotáról, a felnik típusáról és arról, hogy pontosan milyen szolgáltatásra van szükség.",
+      "metaTitle": "Gumiszerviz és gumihotel – abroncsszolgáltatás",
+      "metaDescription": "Gumiszerviz és gumihotel abroncscseréhez, tároláshoz és szezonális előkészítéshez. Egyeztesse a méretet, állapotot és a szükséges feladatot.",
+      "keywords": "gumiszerviz, gumihotel, gumiabroncs csere, szezonális gumitárolás, kerékcsere és centrírozás",
+      "slug": "gumiszerviz-gumihotel"
+    },
+    "category:futomu-beallitas": {
+      "name": "Futómű beállítás",
+      "shortDescription": "A kerekek geometriájának beállítása a stabilabb iránytartás, az egyenletesebb kopás és a kényelmesebb vezetés érdekében.",
+      "description": "A futómű beállítás során a kerekek szögeit és egymáshoz viszonyított állását ellenőrzik és állítják be. Ez hasznos lehet, ha az autó húz valamelyik irányba, a gumik egyenetlenül kopnak, vagy a kormány állása nem középhelyzetű. Mielőtt sor kerül a munkára, érdemes egyeztetni, hogy van-e kopott alkatrész, történt-e korábbi javítás, és milyen tünetek miatt van szükség a beállításra.",
+      "metaTitle": "Futómű beállítás autóra – kerékgeometria",
+      "metaDescription": "Futómű beállítás a stabilabb vezetésért és az egyenletesebb gumihasználatért. Egyeztessen a tünetekről és az esetleges alkatrészállapotról.",
+      "keywords": "futómű beállítás, kerékösszetartás állítás, autó futómű ellenőrzés, kormány ferdeség javítás, gumi egyenletes kopás",
+      "slug": "futomu-beallitas"
+    },
+    "category:autoklima-toltes": {
+      "name": "Punjenje auto klime",
+      "shortDescription": "Punjenje i dopuna rashladnog sredstva za automobilsku klimu, uz proveru osnovnog rada sistema i uočavanje mogućih gubitaka pritiska.",
+      "description": "Usluga punjenja auto klime obuhvata dopunu rashladnog sredstva i kontrolu rada sistema kako bi hlađenje bilo efikasno u vožnji. Često se radi i osnovna provera pritiska, stanja priključaka i vidljivih tragova curenja, jer slab učinak klime nije uvek samo posledica manjka gasa.\n\nPre početka dogovorite tip rashladnog sredstva, stanje sistema, da li je potrebna vakumacija i da li se radi samo dopuna ili i dijagnostika mogućeg curenja. Važno je uskladiti i očekivani obim pregleda, posebno ako klima hladi neravnomerno, uključuje se sa zakašnjenjem ili pravi neuobičajene zvuke.",
+      "metaTitle": "Punjenje auto klime | Servis i dopuna rashladnog sredstva",
+      "metaDescription": "Punjenje i dopuna auto klime uz osnovnu proveru sistema, pritiska i mogućih curenja. Dogovorite tip gasa i obim pregleda pre rada.",
+      "keywords": "punjenje auto klime, dopuna rashladnog sredstva, servis auto klime, provera klime u automobilu, auto klima dijagnostika",
+      "slug": "punjenje-auto-klime"
+    },
+    "category:chiptuning": {
+      "name": "Čiptjuning",
+      "shortDescription": "Softversko podešavanje rada motora radi promene odziva, snage ili potrošnje, uz pažljivo usklađivanje sa stanjem vozila.",
+      "description": "Čiptjuning podrazumeva softverske izmene upravljanja motorom radi drugačijeg odziva na gas, elastičnosti ili karaktera rada. U zavisnosti od vozila, zahvat može biti fokusiran na svakodnevnu upotrebu, bolji međuodziv ili prilagođavanje određenim uslovima vožnje.\n\nPre rada dogovorite cilj podešavanja, početno stanje motora i da li su potrebne dodatne provere pre izmena. Važno je uskladiti očekivanja oko ponašanja vozila posle intervencije, kao i da se prethodno definiše da li se radi vraćanje fabričkih podešavanja ili prilagođena mapa.",
+      "metaTitle": "Čiptjuning za automobil | Softversko podešavanje motora",
+      "metaDescription": "Čiptjuning za bolji odziv i prilagođavanje rada motora. Pre rada dogovorite cilj podešavanja, stanje vozila i obim softverskih izmena.",
+      "keywords": "čiptjuning automobila, softversko podešavanje motora, optimizacija rada motora, remapiranje ecu, podešavanje performansi vozila",
+      "slug": "ciptjuning"
+    },
+    "category:dpf-tisztitas": {
+      "name": "Čišćenje DPF filtera",
+      "shortDescription": "Stručno čišćenje DPF filtera radi obnavljanja protoka izduvnih gasova i smanjenja problema povezanih sa zapušenjem.",
+      "description": "Čišćenje DPF filtera se radi kada dođe do zaprljanja ili zapušenja koje utiče na rad motora, potrošnju i regeneraciju sistema. Postupak je namenjen vozilima kod kojih je potrebno obnoviti prolaznost filtera i smanjiti simptome poput gubitka snage ili učestalih upozorenja na instrument tabli.\n\nPre početka dogovorite da li se radi samo čišćenje ili i provera uzroka zapušenja, kao što su gradska vožnja, nepravilan rad motora ili drugi prateći kvarovi. Dobro je unapred definisati i način čišćenja, očekivano trajanje postupka i da li je potrebna dodatna dijagnostika posle završetka.",
+      "metaTitle": "Čišćenje DPF filtera | Obnova protoka izduva",
+      "metaDescription": "Čišćenje DPF filtera za bolji protok izduvnih gasova i manje problema sa zapušavanjem. Dogovorite postupak i dodatnu dijagnostiku pre rada.",
+      "keywords": "čišćenje DPF filtera, čišćenje dizel filtera čađi, servis DPF sistema, obnova DPF filtera, dijagnostika zapušenog DPF-a",
+      "slug": "ciscenje-dpf-filtera"
+    },
+    "category:automata-valto-olajcsere": {
+      "name": "Zamena ulja u automatskom menjaču",
+      "shortDescription": "Zamena ulja u automatskom menjaču uz proveru tipa ulja i stanja sistema, radi pravilnijeg i mirnijeg rada prenosa.",
+      "description": "Zamena ulja u automatskom menjaču obuhvata ispuštanje starog ulja i sipanje odgovarajućeg ulja prema specifikaciji vozila. Ova usluga je važna za pravilan rad prenosa, jer stanje ulja utiče na prebacivanje brzina, temperaturu i ukupno ponašanje menjača.\n\nPre početka dogovorite tačnu specifikaciju ulja, da li se menja i filter, kao i da li je potreban delimični ili kompletan postupak. Dobro je unapred uskladiti i pregled mogućih tragova curenja, kao i da li postoje simptomi poput trzaja, kašnjenja pri prebacivanju ili neuobičajenog rada menjača.",
+      "metaTitle": "Zamena ulja u automatskom menjaču | Servis prenosa",
+      "metaDescription": "Zamena ulja u automatskom menjaču prema specifikaciji vozila. Pre rada dogovorite tip ulja, filter i obim servisa prenosa.",
+      "keywords": "zamena ulja u automatskom menjaču, servis automatskog menjača, ulje za automatski menjač, održavanje prenosa, zamena ATF ulja",
+      "slug": "zamena-ulja-u-automatskom-menjacu"
+    },
+    "category:automentes-laweta": {
+      "name": "Auto-šlep služba",
+      "shortDescription": "Prevoz neispravnog ili nepokretnog vozila pomoću šlep vozila, uz bezbedno utovarivanje i dogovor oko mesta preuzimanja.",
+      "description": "Auto-šlep služba, odnosno laweta, koristi se za prevoz vozila koje nije u voznom stanju, nakon kvara, nezgode ili kada je potrebno prebacivanje na drugu lokaciju. Usluga obuhvata utovar, obezbeđenje vozila tokom transporta i vožnju do dogovorenog odredišta.\n\nPre dolaska dogovorite tačnu lokaciju vozila, stanje u kome se nalazi i da li je moguće kotrljanje, upravljanje ili kočenje. Važno je unapred uskladiti odredište, pristup mestu utovara i sve posebne okolnosti koje mogu uticati na organizaciju prevoza.",
+      "metaTitle": "Auto-šlep služba | Prevoz vozila lawetom",
+      "metaDescription": "Auto-šlep služba za prevoz neispravnih i nepokretnih vozila. Dogovorite lokaciju, stanje vozila i odredište pre utovara.",
+      "keywords": "auto šlep služba, prevoz vozila lawetom, šlepovanje automobila, pomoć na putu, transport neispravnog vozila",
+      "slug": "auto-slep-sluzba"
+    },
+    "category:autouveg-csere": {
+      "name": "Zamena auto stakla",
+      "shortDescription": "Zamena oštećenog auto stakla uz uklanjanje starog i ugradnju novog stakla prema tipu vozila i oštećenja.",
+      "description": "Zamena auto stakla obuhvata skidanje oštećenog stakla i ugradnju novog odgovarajućeg stakla na vozilo. Usluga se primenjuje kod pukotina, razbijanja ili drugih oštećenja koja utiču na preglednost i bezbednost vožnje.\n\nPre početka dogovorite da li je potrebno samo menjati staklo ili i dodatne elemente poput lajsni, nosača ili lepkova. Korisno je unapred definisati vrstu stakla, postojeća oštećenja oko okvira i očekivani obim pripreme pre same ugradnje.",
+      "metaTitle": "Zamena auto stakla | Ugradnja i skidanje stakala",
+      "metaDescription": "Zamena auto stakla za vozila sa pukotinama i oštećenjima. Pre rada dogovorite vrstu stakla, dodatne elemente i obim ugradnje.",
+      "keywords": "zamena auto stakla, ugradnja vetrobranskog stakla, zamena stakla na automobilu, auto staklo servis, popravka oštećenog stakla",
+      "slug": "zamena-auto-stakla"
+    },
+    "category:autokulcs-programozas": {
+      "name": "Programiranje auto ključa",
+      "shortDescription": "Programiranje novog ili dodatnog auto ključa radi usklađivanja sa sistemom vozila i pravilnog pokretanja.",
+      "description": "Programiranje auto ključa uključuje podešavanje elektronskog dela ključa da bi vozilo moglo da ga prepozna i prihvati za otključavanje ili startovanje. Ova usluga je korisna kod izrade rezervnog ključa, zamene izgubljenog ključa ili usklađivanja novog daljinskog upravljača.\n\nPre rada dogovorite tip ključa, model vozila i da li je potreban samo ključ, daljinski deo ili kompletna obrada. Važno je unapred razjasniti broj ključeva koji treba da budu u funkciji i da li postoje dodatni koraci vezani za sinhronizaciju sa vozilom.",
+      "metaTitle": "Programiranje auto ključa | Izrada i kodiranje ključeva",
+      "metaDescription": "Programiranje auto ključa za otključavanje i startovanje vozila. Dogovorite tip ključa, model auta i obim programiranja pre rada.",
+      "keywords": "programiranje auto ključa, kodiranje auto ključa, izrada rezervnog ključa, auto ključ sa daljinskim, sinhronizacija ključa",
+      "slug": "programiranje-auto-kljuca"
+    },
+    "category:autohifi-szereles": {
+      "name": "Ugradnja auto hi-fi opreme",
+      "shortDescription": "Ugradnja i povezivanje auto audio opreme, zvučnika, pojačala i dodatnih uređaja prema vozilu i željenom zvuku.",
+      "description": "Ugradnja auto hi-fi opreme obuhvata montažu i povezivanje audio komponenti u vozilu radi boljeg zvuka i praktičnijeg korišćenja multimedije. Usluga može da uključuje radio uređaj, zvučnike, pojačalo, subwoofer, kabliranje i podešavanje osnovnih funkcija sistema.\n\nPre početka dogovorite koje komponente se ugrađuju, kako će se voditi instalacija i da li su potrebne izmene u unutrašnjosti vozila. Važno je unapred uskladiti i očekivani obim podešavanja zvuka, kompatibilnost sa postojećim uređajima i eventualne dodatne priključke.",
+      "metaTitle": "Ugradnja auto hi-fi opreme | Auto audio servis",
+      "metaDescription": "Ugradnja auto hi-fi opreme, zvučnika i pojačala prema vozilu. Dogovorite komponente, instalaciju i podešavanje pre rada.",
+      "keywords": "ugradnja auto hi-fi opreme, auto audio servis, ugradnja zvučnika u automobil, montaža pojačala, auto multimedija instalacija",
+      "slug": "ugradnja-auto-hifi-opreme"
+    },
+    "category:motorkerekpar-szerviz": {
+      "name": "Servis motocikala",
+      "shortDescription": "Održavanje i popravka motocikala radi bezbednijeg rada, pravilnog funkcionisanja i pravovremenog uočavanja kvarova.",
+      "description": "Servis motocikala obuhvata pregled, održavanje i popravke sistema koji utiču na vožnju, bezbednost i pouzdanost. U zavisnosti od potrebe, to može biti zamena potrošnih delova, pregled kočnica, ulja, lanca, pneumatika i drugih sklopova važnih za normalan rad motocikla.\n\nPre početka dogovorite simptome koje primetite, obim pregleda i da li želite samo redovan servis ili i dijagnostiku konkretnog problema. Korisno je unapred definisati i model motocikla, planirane radove i delove koji eventualno treba da se provere ili zamene.",
+      "metaTitle": "Servis motocikala | Održavanje i popravka motora",
+      "metaDescription": "Servis motocikala za redovno održavanje i popravku kvarova. Dogovorite obim pregleda, simptome i model motocikla pre rada.",
+      "keywords": "servis motocikala, održavanje motocikala, popravka motora, pregled motocikla, servis dvotočkaša",
+      "slug": "servis-motocikala"
+    },
+    "category:teherauto-mechanika": {
+      "name": "Mehanika teretnih vozila",
+      "shortDescription": "Popravka i održavanje mehaničkih sistema na teretnim vozilima, uz fokus na pouzdan rad i teretne uslove korišćenja.",
+      "description": "Mehanika teretnih vozila obuhvata održavanje i popravke važnih sklopova na kamionima i drugim vozilima za prevoz tereta. Usluga može da uključuje pregled kočnica, oslanjanja, upravljačkog sistema, motora, prenosa i drugih delova koji su izloženi većem opterećenju u radu.\n\nPre početka dogovorite tačne simptome, tip vozila i obim mehaničkog pregleda kako bi se rad usmerio na stvarni problem. Važno je unapred definisati da li je potreban samo pregled ili i konkretna popravka, kao i koje sklopove treba prioritetno proveriti zbog intenzivne upotrebe vozila.",
+      "metaTitle": "Mehanika teretnih vozila | Popravka kamiona i vozila",
+      "metaDescription": "Mehanika teretnih vozila za pregled, održavanje i popravku kamiona. Dogovorite simptome, model vozila i obim rada pre servisa.",
+      "keywords": "mehanika teretnih vozila, servis kamiona, popravka teretnih vozila, održavanje kamiona, pregled mehaničkih sistema",
+      "slug": "mehanika-teretnih-vozila"
+    },
+    "category:kamionmoso": {
+      "name": "Praonica kamiona",
+      "shortDescription": "Profesionalno pranje kamiona za spoljašnje čišćenje vozila, uklanjanje saobraćajne prljavštine i održavanje urednog izgleda.",
+      "description": "Praonica kamiona obuhvata spoljašnje pranje teretnih vozila, prikolica i radnih vozila, uz postupke prilagođene većim površinama i jačim nečistoćama. U praksi se radi o uklanjanju blata, prašine, soli i masnih naslaga, kao i o pranju kabine, točkova i podvozja kada je deo dogovorenog posla. Takva usluga je korisna za redovno održavanje voznog parka i pregledniji izgled vozila.\n\nPre početka posla dogovorite tip vozila, obim pranja, pristup lokaciji, da li se pere i podvozje, kao i da li su potrebni dodatni postupci poput odmašćivanja ili čišćenja prikolice. Važno je unapred usaglasiti i vreme izvođenja, jer veličina vozila utiče na trajanje i način rada.",
+      "metaTitle": "Praonica kamiona i teretnih vozila",
+      "metaDescription": "Spoljašnje pranje kamiona, prikolica i radnih vozila uz uklanjanje blata, prašine i naslaga, po dogovorenom obimu usluge.",
+      "keywords": "pranje kamiona, praonica teretnih vozila, spoljašnje pranje kamiona, pranje prikolice, čišćenje voznog parka",
+      "slug": "praonica-kamiona"
+    },
+    "category:roncsauto-felvasarlas-bontas": {
+      "name": "Otkup i demontaža havarisanih vozila",
+      "shortDescription": "Otkup i demontaža havarisanih ili neupotrebljivih vozila uz organizaciju preuzimanja i rastavljanja po dogovoru.",
+      "description": "Ova kategorija obuhvata otkup havarisanih, starijih ili neispravnih vozila, kao i njihovu demontažu radi izdvajanja delova i materijala. Usluga se najčešće koristi kada vozilo više nije praktično za dalju upotrebu, a potrebno je organizovati preuzimanje, transport i rastavljanje na način koji odgovara stanju vozila. Mogu se dogovarati i dodatni delovi posla, kao što su skidanje upotrebljivih komponenti ili priprema vozila za odvoz.\n\nPre nego što posao počne, dogovorite stanje vozila, da li je pokretno, gde se nalazi, kako ide preuzimanje i koji delovi ostaju uz vozilo. Dobro je unapred razjasniti i da li se traži samo otkup, samo demontaža ili kompletna usluga sa odvozom.",
+      "metaTitle": "Otkup i demontaža havarisanih vozila",
+      "metaDescription": "Otkup, preuzimanje i demontaža havarisanih ili neispravnih vozila po dogovorenom obimu, uz organizaciju odvoza.",
+      "keywords": "otkup havarisanih vozila, demontaža vozila, odvoz neispravnog auta, otkup olupina, preuzimanje vozila za rashod",
+      "slug": "otkup-i-demontaza-havarisanih-vozila"
+    },
+    "category:szonyegbolt-es-ertekesites": {
+      "name": "Prodavnica i prodaja tepiha",
+      "shortDescription": "Prodaja tepiha za različite prostorije, uz izbor dimenzija, dezena i materijala prema potrebama prostora.",
+      "description": "Prodavnica i prodaja tepiha obuhvata izbor gotovih tepiha za dnevne sobe, hodnike, radne prostorije i druge enterijere. U fokusu su dimenzija, materijal, gustina tkanja, boja i stil, kako bi se tepih uklopio u prostor i način korišćenja. Kategorija je pogodna za kupce koji traže dekorativno i praktično rešenje za podnu oblogu, kao i za one kojima je važna lakša kombinacija sa postojećim nameštajem.\n\nPre kupovine dogovorite mere prostora, namenu tepiha, očekivano opterećenje i način održavanja. Korisno je unapred razjasniti i da li je potreban tepih po meri, koje su opcije izrade ili se prodaje gotov asortiman, kao i da li se može videti uzorak boje i materijala.",
+      "metaTitle": "Prodavnica i prodaja tepiha",
+      "metaDescription": "Prodaja tepiha za dom i poslovni prostor, uz izbor dimenzija, dezena i materijala prema nameni i stilu prostora.",
+      "keywords": "prodaja tepiha, prodavnica tepiha, tepisi za stan, tepih po meri, dekorativni tepisi",
+      "slug": "prodavnica-i-prodaja-tepiha"
+    },
+    "category:haztol-hazig-szonyegmosas": {
+      "name": "Pranje tepiha od vrata do vrata",
+      "shortDescription": "Preuzimanje, pranje i vraćanje tepiha na adresu uz praktično čišćenje bez ličnog transporta.",
+      "description": "Pranje tepiha od vrata do vrata podrazumeva preuzimanje tepiha na adresi, njihovo čišćenje i vraćanje nakon obrade. Ovakav model je praktičan za veće ili teže tepihe, kao i za korisnike koji ne žele samostalno da ih transportuju. Usluga obično obuhvata osnovno uklanjanje prašine, pranje i pripremu tepiha za sušenje, u okviru dogovorenog postupka.\n\nPre početka dogovorite broj tepiha, približne dimenzije, stepen zaprljanosti, rok preuzimanja i način vraćanja. Važno je usaglasiti i da li su potrebne posebne mere za osetljive materijale, kao i gde će tepisi biti preuzeti i isporučeni.",
+      "metaTitle": "Pranje tepiha od vrata do vrata",
+      "metaDescription": "Preuzimanje, pranje i vraćanje tepiha na adresu, praktično rešenje za veće tepihe i jednostavnije održavanje.",
+      "keywords": "pranje tepiha na adresi, odvoz i povrat tepiha, pranje tepiha od vrata do vrata, čišćenje tepiha, preuzimanje tepiha",
+      "slug": "pranje-tepiha-od-vrata-do-vrata"
+    },
+    "category:karpittisztitas-vegytisztitas": {
+      "name": "Čišćenje nameštaja i hemijsko čišćenje",
+      "shortDescription": "Dubinsko čišćenje nameštaja i tkanina uz uklanjanje prljavštine, fleka i neprijatnih mirisa po dogovorenom postupku.",
+      "description": "Čišćenje nameštaja i hemijsko čišćenje obuhvata tretiranje tapaciranih površina, tkanina i osetljivih materijala odgovarajućim postupcima. U praksi se radi o čišćenju sofa, fotelja, stolica, dušeka i sličnih elemenata, uz izbor metode prema vrsti materijala i stepenu zaprljanosti. Kategorija je korisna kada je potrebno osvežiti enterijer i ukloniti tragove svakodnevne upotrebe.\n\nPre nego što rad počne, dogovorite koje površine se čiste, od kog su materijala, da li postoje fleke koje zahtevaju poseban tretman i koliko je prostor pristupačan. Korisno je unapred razjasniti i vreme sušenja, kao i da li je potrebno čišćenje na licu mesta ili preuzimanje predmeta.",
+      "metaTitle": "Čišćenje nameštaja i hemijsko čišćenje",
+      "metaDescription": "Dubinsko čišćenje nameštaja, tkanina i dušeka uz pažljiv izbor postupka prema materijalu i stepenu zaprljanosti.",
+      "keywords": "čišćenje nameštaja, hemijsko čišćenje tkanina, pranje fotelja, dubinsko čišćenje sofa, čišćenje dušeka",
+      "slug": "ciscenje-namestaja-i-hemijsko-ciscenje"
+    },
+    "category:viragbolt-es-florista": {
+      "name": "Cvećara i cvećar",
+      "shortDescription": "Prodaja cveća i cvetnih aranžmana za poklone, dekoraciju i različite prilike, prema dogovorenom izboru.",
+      "description": "Cvećara i cvećar obuhvata prodaju rezanog cveća, aranžmana i dekorativnih biljnih kompozicija za različite prilike. U ponudi mogu biti buketi, dekoracije za prostor, simbolični pokloni i sezonski cvetni izbor, uz naglasak na izgled, boje i usklađenost sa događajem. Kategorija je pogodna za svakodnevnu kupovinu i za pripremu vizuelno usklađenih aranžmana.\n\nPre narudžbine dogovorite namenu aranžmana, željene boje, veličinu, stil i eventualnu poruku ili prateći ukras. Važno je unapred usaglasiti i vreme preuzimanja ili isporuke, kao i da li je potreban svež ili dugotrajniji cvetni izbor.",
+      "metaTitle": "Cvećara i cvećar za bukete i aranžmane",
+      "metaDescription": "Prodaja cveća, buketa i cvetnih aranžmana za poklone, dekoraciju i posebne prilike, uz izbor stila i boja.",
+      "keywords": "cvećara, cvetni aranžmani, buketi cveća, porudžbina cveća, dekoracija cvećem",
+      "slug": "cvecara-i-cvecar"
+    },
+    "category:szobai-novenyek": {
+      "name": "Sobne biljke",
+      "shortDescription": "Prodaja sobnih biljaka za dom i kancelariju, uz izbor vrsta koje odgovaraju svetlu, prostoru i održavanju.",
+      "description": "Sobne biljke obuhvataju vrste namenjene gajenju u zatvorenom prostoru, za domove, kancelarije i druge enterijere. Pri izboru se obično gledaju svetlosni uslovi, veličina prostora, učestalost zalivanja i željeni vizuelni efekat. Kategorija je pogodna za kupce koji žele da prostor učine prijatnijim i zelenijim, uz praktičan izbor biljaka prema navikama održavanja.\n\nPre kupovine dogovorite gde će biljka stajati, koliko svetla ima u prostoru i koliko vremena možete da izdvojite za negu. Korisno je razjasniti i veličinu biljke, tip saksije i da li je potreban savet o osnovnom održavanju nakon preuzimanja.",
+      "metaTitle": "Sobne biljke za dom i kancelariju",
+      "metaDescription": "Prodaja sobnih biljaka za različite uslove prostora, uz izbor vrsta prema svetlu, veličini i jednostavnosti održavanja.",
+      "keywords": "sobne biljke, biljke za dom, zelene biljke za stan, biljke za kancelariju, ukrasne biljke",
+      "slug": "sobne-biljke"
+    },
+    "category:kerti-viragok": {
+      "name": "Baštensko cveće",
+      "shortDescription": "Prodaja baštenskog cveća za sadnju u dvorištu, lejama i saksijama, prema sezoni i uslovima uzgoja.",
+      "description": "Baštensko cveće obuhvata biljke namenjene spoljašnjoj sadnji u dvorištima, vrtovima, balkonima i saksijama. Izbor se obično prilagođava suncu, hladu, zemljištu i sezoni, kako bi biljke bile primerene prostoru u kojem se sade. Kategorija je pogodna za uređenje okućnice, terasa i dekorativnih površina, uz kombinovanje boja i visine biljaka.\n\nPre kupovine dogovorite gde će cveće biti posađeno, da li je prostor sunčan ili senovit i koliko je prostora dostupno za rast. Važno je unapred usaglasiti i da li su potrebne jednogodišnje ili višegodišnje vrste, kao i plan sadnje prema željenom efektu.",
+      "metaTitle": "Baštensko cveće za vrt i dvorište",
+      "metaDescription": "Prodaja baštenskog cveća za dvorište, terasu i saksije, uz izbor prema sezoni, suncu, hladu i prostoru za rast.",
+      "keywords": "baštensko cveće, cveće za dvorište, cveće za terasu, sezonsko cveće, biljke za sadnju",
+      "slug": "bastensko-cvece"
+    },
+    "category:diszcserjek-es-bokrok": {
+      "name": "Ukrasno žbunje i grmlje",
+      "shortDescription": "Prodaja ukrasnog žbunja i grmlja za formiranje zelenih površina, obruba i dekorativnih elemenata u prostoru.",
+      "description": "Ukrasno žbunje i grmlje obuhvata biljke koje se koriste za oblikovanje dvorišta, vrtova, staza i zelenih pojaseva. U izboru su važni visina rasta, gustina, oblik, boja lišća ili cveta i uslovi zemljišta. Kategorija je pogodna za kupce koji žele trajno zelenilo, dekorativne obrube ili vizuelno razgraničenje različitih delova prostora.\n\nPre kupovine dogovorite namenu biljke, širinu i visinu koju prostor može da primi, kao i da li je bolje saditi pojedinačne primerke ili formirati niz. Korisno je usaglasiti i položaj na suncu ili u hladu, kako bi izbor odgovarao uslovima rasta.",
+      "metaTitle": "Ukrasno žbunje i grmlje za dvorište",
+      "metaDescription": "Prodaja ukrasnog žbunja i grmlja za vrtove, staze i obrube, uz izbor prema prostoru, visini i uslovima sadnje.",
+      "keywords": "ukrasno žbunje, grmlje za dvorište, dekorativni grmovi, biljke za ogradu, žbunje za vrt",
+      "slug": "ukrasno-zbunje-i-grmlje"
+    },
+    "category:tuzifa-pellet-szallitas": {
+      "name": "Isporuka ogrevnog drveta i peleta",
+      "shortDescription": "Prevoz ogrevnog drveta i peleta do adrese, praktično za grejanje doma i dopunu zaliha na vreme.",
+      "description": "Isporuka ogrevnog drveta i peleta obuhvata transport goriva za grejanje do dogovorene adrese. U praksi se radi o dopremi materijala u količini koja odgovara potrebama domaćinstva ili drugog objekta, uz pažnju na bezbedan istovar i pristup lokaciji. Kategorija je korisna kada je potrebno obezbediti ogrev za sezonu ili dopuniti postojeće zalihe bez ličnog prevoza.\n\nPre prevoza dogovorite vrstu ogreva, količinu, način pakovanja, mesto istovara i pristup vozila. Važno je unapred usaglasiti i da li je potrebno spuštanje do određene tačke na placu, kao i vreme isporuke i uslove za prijem pošiljke.",
+      "metaTitle": "Isporuka ogrevnog drveta i peleta",
+      "metaDescription": "Prevoz ogrevnog drveta i peleta do vaše adrese, uz dogovor o količini, istovaru i pristupu lokaciji.",
+      "keywords": "isporuka ogrevnog drveta, prevoz peleta, dostava ogreva, transport drva za grejanje, ogrev na adresu",
+      "slug": "isporuka-ogrevnog-drveta-i-peleta"
+    },
+    "category:kerti-foldmunkak": {
+      "name": "Baštenske zemljane radove",
+      "shortDescription": "Priprema terena, kopanje i ravnanje za manje i veće baštenske projekte, uz dogovor o obimu posla i pristupu lokaciji.",
+      "description": "Baštenske zemljane radove obuhvataju kopanje, nivelisanje, uklanjanje viška zemlje, pripremu podloge za sadnju, staze, travnjak ili male spoljne konstrukcije. U ovu kategoriju spadaju i pomoćni radovi na uređenju dvorišta kada je potrebno oblikovati teren i pripremiti prostor za dalje radove. Važno je da se unapred dogovori tačna površina, dubina kopanja, odvoz zemlje, pristup mašinama i eventualne prepreke na terenu. Tako se lakše planira trajanje posla i očekivani rezultat.",
+      "metaTitle": "Baštenske zemljane radove | Priprema terena",
+      "metaDescription": "Kopanje, ravnanje i priprema terena za baštu, travnjak ili staze. Dogovorite obim radova, odvoz zemlje i pristup lokaciji.",
+      "keywords": "baštenske zemljane radove, kopanje dvorišta, ravnanje terena, priprema zemljišta za sadnju, uređenje okućnice",
+      "slug": "bastenske-zemljane-radove"
+    },
+    "category:cipojavitas": {
+      "name": "Popravka obuće",
+      "shortDescription": "Popravka obuće za svakodnevno nošenje, od zamene đonova do sitnih zahvata na koži, šavovima i pertlama.",
+      "description": "Popravka obuće obuhvata zamenu ili dopunu đona, lepljenje, šivenje, sanaciju peta, popravku rajsferšlusa, rastezanje i manje kozmetičke zahvate. Usluga je praktična kada želite da produžite vek omiljenim cipelama, čizmama ili sportskim modelima. Pre početka rada važno je dogovoriti stanje obuće, koji deo treba popravljati, da li je moguć zahvat na materijalu i da li su potrebni dodatni delovi. Korisno je precizirati i očekivani izgled nakon popravke.",
+      "metaTitle": "Popravka obuće | Servis cipela i čizama",
+      "metaDescription": "Popravka obuće, zamena đonova, lepljenje i sitne korekcije. Dogovorite stanje obuće, potrebne delove i očekivani izgled popravke.",
+      "keywords": "popravka obuće, servis cipela, zamena đona, popravka čizama, šivenje obuće",
+      "slug": "popravka-obuce"
+    },
+    "category:orajavitas": {
+      "name": "Popravka satova",
+      "shortDescription": "Servis i popravka ručnih i zidnih satova, sa fokusom na mehanizam, kućište, staklo i osnovno održavanje.",
+      "description": "Popravka satova obuhvata dijagnostiku i otklanjanje kvarova na mehaničkim i kvarcnim satovima, zamenu baterije, narukvice, stakla i sitnih delova. Mogući su i poslovi čišćenja, podešavanja i provere rada mehanizma. Pre rada je važno dogovoriti tip sata, opis kvara, koje delove treba zameniti i da li sat ima sentimentalnu ili posebnu vrednost. Dobro je unapred razjasniti i da li je potrebna pažljivija obrada kućišta ili brojčanika.",
+      "metaTitle": "Popravka satova | Servis ručnih i zidnih satova",
+      "metaDescription": "Popravka satova, zamena baterije, stakla i delova mehanizma. Prethodno dogovorite tip sata, kvar i potrebne zahvate.",
+      "keywords": "popravka satova, servis ručnih satova, zamena baterije sata, popravka zidnih satova, održavanje mehanizma sata",
+      "slug": "popravka-satova"
+    },
+    "category:gyogymasszazs": {
+      "name": "Medicinska masaža",
+      "shortDescription": "Medicinska masaža za opuštanje i ciljanu telesnu podršku, uz prilagođen pristup prema području tela i željenom intenzitetu.",
+      "description": "Medicinska masaža se koristi za opuštanje mišića, smanjenje osećaja napetosti i podršku boljoj pokretljivosti određenih delova tela. Usluga može obuhvatiti leđa, vrat, ramena, noge ili celokupno telo, u zavisnosti od potrebe. Pre početka važno je dogovoriti koje su tegobe prisutne, koje zone treba tretirati, koliki pritisak odgovara i da li postoje osetljiva mesta koja treba izbegavati. Korisno je unapred reći i šta želite da postignete tretmanom.",
+      "metaTitle": "Medicinska masaža | Ciljana masaža tela",
+      "metaDescription": "Medicinska masaža za opuštanje mišića i ciljanu podršku telu. Dogovorite zone tretmana, intenzitet i očekivani cilj.",
+      "keywords": "medicinska masaža, terapeutska masaža leđa, masaža vrata i ramena, masaža za opuštanje, masaža mišićne napetosti",
+      "slug": "medicinska-masaza"
+    },
+    "category:fodrasz-borbely": {
+      "name": "Frizer/berberin",
+      "shortDescription": "Šišanje, oblikovanje i osnovno uređivanje kose i brade za svakodnevni ili svečaniji izgled, prema dogovorenom stilu.",
+      "description": "Frizer/berberin pruža usluge šišanja, feniranja, oblikovanja, sređivanja brade i osnovnog stilizovanja kose. U ponudu mogu spadati i korekcije dužine, prelazi, šiške, završno uređivanje i jednostavno održavanje forme. Pre posla je važno dogovoriti željenu dužinu, oblik, način stilizovanja i da li se radi o klasičnom, modernom ili praktičnom rešenju. Dobro je precizirati i šta tačno želite da se zadrži, a šta promeni, kako bi rezultat bio usklađen sa očekivanjima.",
+      "metaTitle": "Frizer/berberin | Šišanje i uređivanje kose",
+      "metaDescription": "Frizer/berberin za šišanje, oblikovanje kose i brade. Dogovorite željenu dužinu, stil i detalje završne obrade.",
+      "keywords": "frizerske usluge, berberin za muškarce, šišanje kose, uređivanje brade, oblikovanje frizure",
+      "slug": "frizer-berberin"
+    },
+    "category:manikur-mukorom": {
+      "name": "Manikir i veštački nokti",
+      "shortDescription": "Uređivanje noktiju, manikir i izrada veštačkih noktiju za uredan izgled, uz izbor oblika, dužine i završne obrade.",
+      "description": "Manikir i veštački nokti obuhvataju oblikovanje prirodnih noktiju, negu zanoktica, lakiranje, nadogradnju i modelovanje veštačkih noktiju. Usluga može biti jednostavna i praktična ili dekorativna, u zavisnosti od željenog izgleda. Pre početka rada važno je dogovoriti oblik nokta, dužinu, boju, vrstu završne obrade i stanje prirodnih noktiju. Korisno je reći i da li želite prirodniji ili izraženiji efekat, kao i koliko održavanja vam odgovara.",
+      "metaTitle": "Manikir i veštački nokti | Uređivanje noktiju",
+      "metaDescription": "Manikir, oblikovanje i izrada veštačkih noktiju prema željenom izgledu. Dogovorite dužinu, oblik, boju i završnu obradu.",
+      "keywords": "manikir i veštački nokti, uređivanje noktiju, nadogradnja noktiju, oblikovanje noktiju, lakiranje i manikir",
+      "slug": "manikir-vestacki-nokti"
+    },
+    "category:muszempilla": {
+      "name": "Veštačke trepavice",
+      "shortDescription": "Postavljanje veštačkih trepavica za naglašeniji pogled, uz izbor dužine, gustine i prirodnog ili izraženog efekta.",
+      "description": "Veštačke trepavice podrazumevaju postavljanje pojedinačnih, polutrajnih ili dekorativnih trepavica radi naglašavanja očiju i oblikovanja pogleda. Usluga može biti diskretna, prirodna ili upadljivija, u zavisnosti od željenog rezultata. Pre rada je važno dogovoriti gustinu, dužinu, zakrivljenost, stil i koliko efekat treba da bude uočljiv. Dobro je unapred reći i da li imate osetljive oči, da li želite prirodniji izgled i kako zamišljate završni utisak.",
+      "metaTitle": "Veštačke trepavice | Postavljanje trepavica",
+      "metaDescription": "Postavljanje veštačkih trepavica uz izbor dužine, gustine i stila. Prethodno dogovorite željeni efekat i završni izgled.",
+      "keywords": "veštačke trepavice, postavljanje trepavica, produžavanje trepavica, guste trepavice, prirodan izgled trepavica",
+      "slug": "vestacke-trepavice"
+    },
+    "category:sminktetovalas": {
+      "name": "Trajna šminka",
+      "shortDescription": "Trajna šminka za obrve, usne ili eyeliner, uz precizan dogovor o obliku, boji i prirodnom ili izraženom efektu.",
+      "description": "Trajna šminka obuhvata pigmentisanje obrva, usana ili kapaka radi dugotrajnijeg urednog izgleda i manjeg svakodnevnog šminkanja. Usluga se prilagođava crtama lica, željenoj boji i stepenu izraženosti. Pre postupka važno je dogovoriti oblik, nijansu, intenzitet, područje koje se radi i kako treba da izgleda finalni rezultat. Korisno je da se jasno kaže da li želite diskretan ili vidljiv efekat i kakav stil najviše odgovara vašim navikama i licu.",
+      "metaTitle": "Trajna šminka | Obrve, usne i eyeliner",
+      "metaDescription": "Trajna šminka za obrve, usne i kapke. Dogovorite oblik, boju i jačinu efekta pre početka rada.",
+      "keywords": "trajna šminka, trajna šminka obrva, pigmentisanje usana, trajni eyeliner, korekcija oblika obrva",
+      "slug": "trajna-sminka"
+    },
+    "category:tetovalo-muvesz": {
+      "name": "Tattoo umetnik",
+      "shortDescription": "Izrada tetovaža po dogovorenom motivu, veličini i poziciji na telu, sa jasnim planom stila i detalja.",
+      "description": "Tattoo umetnik radi pripremu i izradu tetovaža prema crtežu, ideji ili postojećem motivu, uz prilagođavanje veličine, linija i detalja mestu na telu. Usluga može obuhvatiti sitne tetovaže, tekst, simbole ili složenije kompozicije. Pre početka je važno dogovoriti motiv, dimenzije, položaj na telu, stil i koliko detaljna tetovaža treba da bude. Takođe je korisno unapred razjasniti kako želite da izgleda konačan dizajn i da li je potrebna dodatna dorada pre rada.",
+      "metaTitle": "Tattoo umetnik | Izrada tetovaža po dogovoru",
+      "metaDescription": "Tattoo umetnik za izradu tetovaža po motivu, veličini i poziciji. Dogovorite stil, detalje i konačan dizajn pre rada.",
+      "keywords": "tattoo umetnik, izrada tetovaža, tetoviranje po motivu, mala tetovaža, tetovaža na telu",
+      "slug": "tattoo-umetnik"
+    },
+    "category:cukraszat-torta": {
+      "name": "Poslastičarstvo i torte",
+      "shortDescription": "Izrada torti i poslastica po narudžbini za proslave, uz dogovor o ukusu, izgledu, veličini i tematskoj dekoraciji.",
+      "description": "Poslastičarstvo i torte obuhvataju pripremu torti, kolača i drugih slatkiša za rođendane, slavlje i posebne prilike. Moguće su klasične, dekorisane ili tematske torte, kao i poslastice prilagođene broju gostiju i željenom ukusu. Pre narudžbine važno je dogovoriti vrstu fila, prečnik ili broj porcija, dekoraciju, natpis i stil završne obrade. Korisno je jasno navesti i datum preuzimanja, kako bi se uskladili oblik, sastav i izgled poslastice.",
+      "metaTitle": "Poslastičarstvo i torte | Torte po narudžbini",
+      "metaDescription": "Torte i poslastice po narudžbini za proslave i posebne prilike. Dogovorite ukus, veličinu, dekoraciju i datum preuzimanja.",
+      "keywords": "torte po narudžbini, poslastičarstvo za proslave, dekoracija torti, rođendanske torte, kolači po narudžbini",
+      "slug": "poslasticarstvo-torte"
+    },
+    "category:vallalkozasi-grafika-logo": {
+      "name": "Poslovna grafika i logo",
+      "shortDescription": "Izrada vizuelnog identiteta za firme, od logotipa do osnovnih grafičkih materijala za svakodnevnu upotrebu.",
+      "description": "Poslovna grafika i logo obuhvataju kreiranje vizuelnog identiteta koji jasno predstavlja firmu na tržištu. U ovu kategoriju spadaju logo, osnovni grafički elementi, priprema za štampu i varijante za digitalne kanale, kako bi izgled bio dosledan na vizit kartama, dokumentima, društvenim mrežama i drugim materijalima. Važno je unapred dogovoriti stil, boje, format isporuke i gde će se dizajn koristiti.\n\nPre početka rada korisno je uskladiti naziv brenda, poruke koje treba da prenosi i da li je potreban samo logo ili i kompletan mini vizuelni identitet. Dogovorite broj predloga, rokove za izmene, tipove datoteka i pravila korišćenja elemenata u budućim materijalima.",
+      "metaTitle": "Poslovna grafika i logo | Dizajn identiteta",
+      "metaDescription": "Izrada poslovne grafike i logotipa za firme, uz dogovor o stilu, formatima i primeni na štampi i digitalnim kanalima.",
+      "keywords": "izrada logotipa, poslovna grafika, vizuelni identitet firme, dizajn za preduzeća, grafičko oblikovanje brenda",
+      "slug": "poslovna-grafika-logo"
+    },
+    "category:eskuvoszervezo": {
+      "name": "Organizator venčanja",
+      "shortDescription": "Planiranje i koordinacija venčanja, od rasporeda i dobavljača do usklađivanja detalja na sam dan događaja.",
+      "description": "Organizator venčanja pomaže da se svi elementi događaja povežu u jednu organizovanu celinu. U ovu uslugu spadaju planiranje rasporeda, koordinacija sa lokacijom i dobavljačima, usklađivanje dekoracije, muzike, fotografije i toka programa. Dobro je unapred definisati obim podrške, broj sastanaka i koliko organizator učestvuje na samom događaju.\n\nPre angažovanja dogovorite stil proslave, okvirni plan, prioritetne zadatke i budžetske okvire koje želite da pratite. Korisno je precizirati i ko donosi konačne odluke, kao i način komunikacije tokom priprema, kako bi sve teklo jasno i bez nepotrebnih zastoja.",
+      "metaTitle": "Organizator venčanja | Planiranje i koordinacija",
+      "metaDescription": "Organizacija venčanja uz planiranje, koordinaciju dobavljača i dogovor o obimu podrške, rasporedu i stilu proslave.",
+      "keywords": "organizacija venčanja, planiranje svadbe, koordinacija venčanja, organizator događaja, priprema svadbenog dana",
+      "slug": "organizator-vencanja"
+    },
+    "category:vofely-ceremoniamester": {
+      "name": "Voditelj programa i ceremonije",
+      "shortDescription": "Vođenje svadbenog programa, najava tačaka, komunikacija sa gostima i održavanje ritma događaja tokom večeri.",
+      "description": "Voditelj programa i ceremonije brine o dinamici događaja, najavama, prelazima između delova proslave i komunikaciji sa gostima. Uloga obuhvata usklađivanje sa muzikom, fotografom, salom i mladencima kako bi program tekao bez zastoja. Pre početka je važno dogovoriti ton vođenja, raspored tačaka i situacije u kojima se očekuje aktivna komunikacija sa publikom.\n\nPre angažovanja precizirajte šta je uključeno u pripremu, koliko je potrebno usklađivanje sa ostalim učesnicima i da li postoje posebne porodične ili kulturne tradicije koje treba poštovati. Korisno je utvrditi i dužinu angažmana, način najava i nivo formalnosti.",
+      "metaTitle": "Voditelj programa i ceremonije za venčanja",
+      "metaDescription": "Vođenje programa i ceremonije uz najave, koordinaciju toka događaja i dogovor o tonu, rasporedu i običajima.",
+      "keywords": "voditelj svadbenog programa, ceremonijalni voditelj, vođenje venčanja, najava svadbenog programa, organizacija svadbenog toka",
+      "slug": "voditelj-programa-ceremonije"
+    },
+    "category:dj-hangtechnika": {
+      "name": "DJ i ozvučenje",
+      "shortDescription": "Muzika i tehnička podrška za događaje, uz izbor repertoara, miksete, razglasa i prilagođavanje prostoru.",
+      "description": "DJ i ozvučenje obuhvataju muzičko praćenje događaja i tehničko podešavanje zvuka prema prostoru i broju gostiju. U praksi to znači izbor muzike, puštanje programa, pripremu razglasa, mikrofona i osnovnih kontrola zvuka. Važno je unapred dogovoriti muzički stil, tačke kada je potreban govor ili najava i da li je potrebno ozvučiti više zona prostora.\n\nPre početka rada korisno je precizirati trajanje angažmana, listu željenih i nepoželjnih pesama, kao i potrebe za dodatnom opremom. Dogovorite i ko je zadužen za tehničke ulaze, vreme postavljanja i uslove rada na lokaciji kako bi sve bilo spremno na vreme.",
+      "metaTitle": "DJ i ozvučenje za događaje",
+      "metaDescription": "DJ usluge i ozvučenje za događaje, uz dogovor o muzici, opremi, vremenu rada i tehničkim potrebama prostora.",
+      "keywords": "DJ za događaje, ozvučenje proslave, muzička oprema za venčanje, razglas i mikrofon, muzički program za slavlje",
+      "slug": "dj-ozvucenje"
+    },
+    "category:fotos-videos": {
+      "name": "Fotograf i snimatelj",
+      "shortDescription": "Snimanje događaja, portreta i promotivnog sadržaja, uz pažnju na kadar, stil obrade i finalnu isporuku materijala.",
+      "description": "Fotograf i snimatelj obuhvataju vizuelno beleženje događaja, ljudi, prostora i sadržaja za promociju ili ličnu upotrebu. Usluga može uključiti fotografisanje, video snimanje, osnovnu obradu i pripremu materijala za digitalnu objavu ili štampu. Pre rada je važno dogovoriti stil, broj lokacija, trajanje snimanja i šta tačno treba da bude prioritet.\n\nKorisno je unapred precizirati da li su potrebni samo gotovi kadrovi ili i montaža, kao i način predaje fajlova. Dogovorite rok za isporuku, format materijala, prava korišćenja i eventualne posebne zahteve za scenografiju, osvetljenje ili diskretan rad na događaju.",
+      "metaTitle": "Fotograf i snimatelj za događaje i promociju",
+      "metaDescription": "Fotografisanje i video snimanje događaja, sa dogovorom o stilu, obimu rada, montaži i načinu predaje materijala.",
+      "keywords": "fotograf za događaje, video snimanje proslave, snimatelj za venčanja, promotivne fotografije, izrada foto i video sadržaja",
+      "slug": "fotograf-snimatelj"
+    },
+    "category:koltoztetes-tehertaxi": {
+      "name": "Selidbe i prevoz tereta",
+      "shortDescription": "Prevoz nameštaja, kutija i robe uz organizaciju utovara, transporta i istovara na novoj lokaciji.",
+      "description": "Selidbe i prevoz tereta obuhvataju premeštanje stvari između adresa, od pojedinačnih komada do većih količina robe ili nameštaja. Usluga može uključiti utovar, zaštitu stvari, transport i istovar, u zavisnosti od dogovorenog obima. Pre početka je važno znati šta se seli, koliko ima stvari, da li postoje spratovi, lift ili otežan pristup vozilu.\n\nDogovorite tačnu listu predmeta, okvirno vreme i da li je potrebna dodatna pomoć oko pakovanja ili rastavljanja nameštaja. Korisno je unapred utvrditi i mesto preuzimanja i isporuke, kao i posebne uslove za lomljive ili glomazne predmete.",
+      "metaTitle": "Selidbe i prevoz tereta | Tehnički transport",
+      "metaDescription": "Prevoz tereta i selidbe uz dogovor o utovaru, istovaru, količini stvari, pristupu objektu i vremenu realizacije.",
+      "keywords": "selidbe stanova, prevoz nameštaja, transport tereta, tehnički prevoz robe, utovar i istovar stvari",
+      "slug": "selidbe-prevoz-tereta"
+    },
+    "category:futarszolgalat": {
+      "name": "Kurirska služba",
+      "shortDescription": "Brza dostava paketa, dokumenata i manjih pošiljki na željenu adresu, uz dogovor o roku i načinu predaje.",
+      "description": "Kurirska služba je namenjena prevozu dokumenata, paketa i drugih manjih pošiljki između pošiljaoca i primaoca. Usluga se koristi kada je važno da dostava bude organizovana i praćena tokom preuzimanja i predaje. Pre slanja je važno dogovoriti veličinu pošiljke, adresu, kontakt osobu i da li je potrebna direktna ili višeadresna dostava.\n\nPre početka rada korisno je precizirati kako se pošiljka preuzima, gde se predaje i da li ima posebnih zahteva za lomljivu ili osetljivu sadržinu. Dogovorite i vreme izvršenja, način potvrde isporuke i eventualne dodatne instrukcije za ulaz ili prijem.",
+      "metaTitle": "Kurirska služba za pakete i dokumente",
+      "metaDescription": "Kurirska služba za brzu dostavu paketa i dokumenata, uz dogovor o adresi, roku, preuzimanju i potvrdi isporuke.",
+      "keywords": "kurirska služba, dostava paketa, prevoz dokumenata, brza dostava pošiljki, lokalna kurirska dostava",
+      "slug": "kurirska-sluzba"
+    },
+    "category:nyelvtanar": {
+      "name": "Profesor jezika",
+      "shortDescription": "Individualna ili grupna nastava jezika, uz rad na gramatici, konverzaciji, pisanju i pripremi za ispite.",
+      "description": "Profesor jezika pomaže polaznicima da unaprede znanje kroz strukturisanu nastavu prilagođenu nivou i cilju učenja. Usluga može obuhvatiti razgovor, gramatiku, vokabular, pisanje, pripremu za školu, posao ili putovanje. Pre početka je važno dogovoriti trenutni nivo, željeni tempo rada i oblasti na kojima treba najviše raditi.\n\nKorisno je uskladiti da li je potrebna individualna ili grupna nastava, gde se časovi održavaju i koji materijali se koriste. Dogovorite trajanje časova, broj susreta, način praćenja napretka i da li je fokus na praktičnoj komunikaciji ili formalnijem učenju.",
+      "metaTitle": "Profesor jezika | Nastava i privatni časovi",
+      "metaDescription": "Nastava jezika uz individualni pristup, konverzaciju, gramatiku i dogovor o ciljevima, tempu i formi rada.",
+      "keywords": "časovi jezika, privatni profesor jezika, učenje stranog jezika, konverzacijski časovi, priprema za ispit iz jezika",
+      "slug": "profesor-jezika"
+    },
+    "category:konyvelo": {
+      "name": "Knjigovođa",
+      "shortDescription": "Vođenje poslovnih evidencija, obračuni i administrativna podrška za firme i preduzetnike u redovnom poslovanju.",
+      "description": "Knjigovođa pruža podršku u vođenju poslovnih evidencija, obradi dokumentacije i praćenju finansijskih obaveza. Usluga može obuhvatiti unos računa, obračune, izveštavanje i organizaciju poslovne dokumentacije prema dogovorenom obimu. Pre početka saradnje važno je znati vrstu poslovanja, količinu dokumentacije i koje mesečne ili periodične poslove treba obuhvatiti.\n\nDogovorite način predaje papira ili fajlova, rokove za dostavu i koliko često se razmenjuju informacije. Korisno je uskladiti i da li je potrebna samo osnovna obrada ili i šira administrativna podrška, kako bi saradnja bila jasna i uredna.",
+      "metaTitle": "Knjigovođa za firme i preduzetnike",
+      "metaDescription": "Knjigovodstvene usluge za poslovne subjekte, uz dogovor o obimu dokumentacije, rokovima i načinu saradnje.",
+      "keywords": "knjigovodstvene usluge, vođenje poslovnih knjiga, knjigovođa za preduzetnike, obračun i evidencija, administracija poslovanja",
+      "slug": "knjigovodja"
+    },
+    "category:ugyved": {
+      "name": "Advokat",
+      "shortDescription": "Pravna pomoć za ugovore, sporove i savetovanje, uz analizu slučaja i izbor odgovarajućih sledećih koraka.",
+      "description": "Advokat pruža pravnu podršku u savetovanju, pripremi dokumenata i zastupanju u različitim pravnim situacijama. Usluge mogu obuhvatiti ugovore, imovinske odnose, sporove, opomene i druge oblike pravne pomoći, u zavisnosti od slučaja. Pre angažovanja važno je jasno opisati problem, dostupnu dokumentaciju i cilj koji želite da postignete.\n\nDogovorite obim rada, način komunikacije i koje informacije treba pripremiti pre prvog sastanka. Korisno je precizirati da li je potreban samo savet, izrada akta ili dalji pravni koraci, kako bi očekivanja i postupak bili usklađeni od početka.",
+      "metaTitle": "Advokat | Pravna pomoć i savetovanje",
+      "metaDescription": "Pravna pomoć, savetovanje i priprema dokumenata uz dogovor o obimu posla, dokumentaciji i cilju slučaja.",
+      "keywords": "pravna pomoć, advokatsko savetovanje, izrada ugovora, pravni sporovi, zastupanje i pravni saveti",
+      "slug": "advokat"
+    },
+    "category:ingatlankozvetito": {
+      "name": "Posredovanje u prometu nekretnina",
+      "shortDescription": "Pomoć pri prodaji, kupovini i zakupu nekretnina uz organizaciju oglasa, obilazaka i pregovora između strana.",
+      "description": "Posredovanje u prometu nekretnina obuhvata predstavljanje stana, kuće, lokala ili zemljišta potencijalnim kupcima i zakupcima. U praksi uključuje pripremu oglasa, organizaciju obilazaka, prikupljanje informacija i koordinaciju komunikacije između strana kako bi se proces odvijao pregledno i bez nepotrebnih zastoja.\n\nPre početka rada važno je dogovoriti vrstu nekretnine, cilj transakcije, način oglašavanja, obim komunikacije i koji dokumenti ili podaci će biti dostupni za prezentaciju. Takođe se unapred uskladite oko termina obilazaka, načina filtriranja zainteresovanih lica i toga šta je uključeno u saradnju tokom celog procesa.",
+      "metaTitle": "Posredovanje u prometu nekretnina | Srbija",
+      "metaDescription": "Posredovanje pri prodaji, kupovini i zakupu nekretnina. Organizacija oglasa, obilazaka i komunikacije između strana.",
+      "keywords": "posredovanje u prometu nekretnina, prodaja stana preko posrednika, kupovina kuće uz agenciju, zakup poslovnog prostora, oglasi za nekretnine",
+      "slug": "posredovanje-u-prometu-nekretnina"
+    },
+    "category:social-media-kezeles": {
+      "name": "Vođenje društvenih mreža",
+      "shortDescription": "Upravljanje objavama, komunikacijom i osnovnim sadržajem na društvenim mrežama za brendove, usluge i male biznise.",
+      "description": "Vođenje društvenih mreža podrazumeva planiranje i objavljivanje sadržaja, odgovaranje na poruke i komentare, kao i usklađivanje komunikacije sa ciljevima naloga. U zavisnosti od potreba, može obuhvatiti pripremu vizuala, tekstova objava i osnovno praćenje učinka sadržaja na mrežama.\n\nPre početka rada dogovorite koje platforme ulaze u posao, ko odobrava sadržaj, koliko često se objavljuje i kakav ton komunikacije želite. Važno je precizirati i da li se očekuje samo operativno vođenje profila ili i predlaganje teme, priprema kalendara objava i podrška u kriznoj komunikaciji.",
+      "metaTitle": "Vođenje društvenih mreža za biznise | Srbija",
+      "metaDescription": "Planiranje objava, komunikacija i sadržaj za društvene mreže. Praktično vođenje profila za firme, brendove i usluge.",
+      "keywords": "vođenje društvenih mreža, upravljanje Instagram profilom, objave za Facebook stranicu, sadržaj za društvene mreže, social media za biznis",
+      "slug": "vodjenje-drustvenih-mreza"
+    },
+    "category:kisallat-hotel": {
+      "name": "Hotel za kućne ljubimce",
+      "shortDescription": "Privremeni smeštaj za pse, mačke i druge ljubimce uz svakodnevnu brigu, hranjenje i nadzor tokom odsustva vlasnika.",
+      "description": "Hotel za kućne ljubimce pruža organizovan smeštaj i dnevnu brigu o ljubimcima kada vlasnik putuje ili nema uslove da ih zbrine kod kuće. Uobičajeno obuhvata hranjenje, šetnje za pse, održavanje higijene i praćenje navika životinje u poznatom ritmu koliko je to moguće.\n\nPre predaje ljubimca dogovorite trajanje boravka, način ishrane, lekove ako ih koristi, navike i kontakt za hitne situacije. Važno je uskladiti da li je potrebna sopstvena hrana, šta treba poneti od opreme i kakav je plan boravka za različite vrste životinja.",
+      "metaTitle": "Hotel za kućne ljubimce | Srbija",
+      "metaDescription": "Privremeni smeštaj i svakodnevna briga za pse, mačke i druge ljubimce. Dogovorite ishranu, trajanje boravka i navike životinje.",
+      "keywords": "hotel za kućne ljubimce, smeštaj za pse i mačke, čuvanje ljubimaca tokom odmora, privremeni boravak ljubimca, briga o ljubimcima",
+      "slug": "hotel-za-kucne-ljubimce"
+    },
+    "category:kutyasetaltatas": {
+      "name": "Šetanje pasa",
+      "shortDescription": "Redovne ili povremene šetnje pasa uz sigurnu rutinu, fizičku aktivnost i prilagođavanje temperamentu i navikama psa.",
+      "description": "Šetanje pasa obuhvata izlazak sa psom u dogovoreno vreme, kontrolisano kretanje i prilagođavanje dužine šetnje uzrastu, kondiciji i navikama životinje. U praksi je važno da pas dobije dovoljno aktivnosti, ali i da se poštuje njegov ritam, ponašanje prema drugim psima i pravila bezbednog izvođenja.\n\nPre početka dogovorite trajanje šetnje, lokacije, ponašanje psa na povocu, da li je potreban povodac ili oprema vlasnika i šta raditi u nepredviđenim situacijama. Korisno je uskladiti i da li pas ima posebne navike, zdravstvena ograničenja ili strahove na koje treba obratiti pažnju.",
+      "metaTitle": "Šetanje pasa | Sigurna svakodnevna rutina",
+      "metaDescription": "Šetanje pasa uz sigurnu rutinu, fizičku aktivnost i poštovanje navika ljubimca. Dogovorite trajanje, lokaciju i posebne potrebe psa.",
+      "keywords": "šetanje pasa, šetač pasa, dnevna šetnja psa, čuvanje psa u šetnji, šetnja ljubimca",
+      "slug": "setanje-pasa"
+    },
+    "category:allatorvos": {
+      "name": "Veterinar",
+      "shortDescription": "Pregled, savetovanje i osnovna zdravstvena briga za kućne ljubimce uz praćenje simptoma i dalji plan postupanja.",
+      "description": "Veterinarska usluga obuhvata pregled životinje, procenu simptoma, savetovanje o daljim koracima i, po potrebi, tretman u skladu sa stanjem ljubimca. Korisna je kod preventivnih pregleda, promena u ponašanju, problema sa ishranom, kožom, pokretljivošću ili drugim znakovima koji traže stručnu procenu.\n\nPre dolaska dogovorite razlog pregleda, trajanje, da li je potrebno doneti raniju dokumentaciju i koje simptome treba posebno naglasiti. Dobro je unapred uskladiti i način komunikacije o nalazima, plan daljeg praćenja i sve pripremne korake pre pregleda.",
+      "metaTitle": "Veterinar za kućne ljubimce | Srbija",
+      "metaDescription": "Veterinarski pregled i savetovanje za kućne ljubimce. Procena simptoma, dalji plan postupanja i praktična zdravstvena briga.",
+      "keywords": "veterinar za kućne ljubimce, pregled psa kod veterinara, pregled mačke kod veterinara, zdravstvena briga za ljubimce, veterinarsko savetovanje",
+      "slug": "veterinar"
+    },
+    "category:kutyakozmetika": {
+      "name": "Pseći salon",
+      "shortDescription": "Negovanje izgleda i higijene psa kroz kupanje, češljanje, skraćivanje dlake i osnovnu kozmetičku negu.",
+      "description": "Pseći salon pruža usluge održavanja higijene i urednog izgleda psa, uključujući kupanje, raščešljavanje, šišanje dlake i sređivanje šapa ili drugih delova po potrebi. Usluga se prilagođava tipu dlake, veličini psa i stepenu zapetljanosti, kako bi nega bila što udobnija za životinju.\n\nPre termina dogovorite stanje dlake, željeni stil, da li pas podnosi kupanje i sušenje, kao i posebne napomene o koži, strahu ili osetljivosti. Takođe je važno unapred uskladiti šta je uključeno u negu i da li vlasnik donosi posebnu opremu ili preparate.",
+      "metaTitle": "Pseći salon i nega pasa | Srbija",
+      "metaDescription": "Kupanje, šišanje i higijenska nega u psećem salonu. Usluga prilagođena tipu dlake, ponašanju psa i dogovorenom tretmanu.",
+      "keywords": "pseći salon, šišanje pasa, kupanje pasa, nega dlake psa, higijenski tretman za pse",
+      "slug": "pseci-salon"
+    },
+    "category:kutyatrening": {
+      "name": "Obuka pasa",
+      "shortDescription": "Trening poslušnosti i ponašanja pasa uz rad na navikama, komunikaciji i svakodnevnom funkcionisanju sa vlasnikom.",
+      "description": "Obuka pasa obuhvata rad na osnovnim komandama, ponašanju u kući i napolju, navikama u šetnji i boljoj komunikaciji između psa i vlasnika. U zavisnosti od potreba, trening može biti usmeren na poslušnost, socijalizaciju, samokontrolu ili korigovanje neželjenih navika.\n\nPre početka dogovorite ciljeve, učestalost rada, trajanje sesija i koje ponašanje je prioritet. Važno je uskladiti i da li će vlasnik učestvovati u treningu, koje metode se koriste i šta treba raditi između termina kako bi se napredak pratio dosledno.",
+      "metaTitle": "Obuka pasa i trening poslušnosti | Srbija",
+      "metaDescription": "Obuka pasa za poslušnost, navike i bolju komunikaciju. Dogovorite ciljeve, učestalost rada i praktičan plan treninga.",
+      "keywords": "obuka pasa, trening poslušnosti pasa, dresura pasa, socijalizacija psa, rad sa ponašanjem psa",
+      "slug": "obuka-pasa"
+    },
+    "category:pralnia": {
+      "name": "Vešernica",
+      "shortDescription": "Pranje, sušenje i održavanje tekstila i odeće uz uredno rukovanje vešom za domaćinstva, firme i objekte.",
+      "description": "Vešernica obuhvata pranje, sušenje, peglanje i pripremu tekstila za dalje korišćenje, u zavisnosti od vrste veša i traženog obima usluge. Može biti namenjena svakodnevnoj odeći, posteljini, peškirima, radnoj garderobi ili većim količinama tekstila koje je praktično obraditi organizovano.\n\nPre početka dogovorite vrstu veša, način preuzimanja i vraćanja, da li su potrebne posebne temperature ili odvojeno tretiranje, kao i rokove obrade. Korisno je precizirati i šta se smatra osetljivim materijalom, kako se označavaju pojedine pošiljke i da li je potrebno posebno pakovanje.",
+      "metaTitle": "Vešernica i pranje tekstila | Srbija",
+      "metaDescription": "Pranje, sušenje i peglanje odeće i tekstila u vešernici. Praktična obrada veša za domaćinstva, firme i objekte.",
+      "keywords": "vešernica, pranje veša, pranje posteljine, peglanje tekstila, pranje radne odeće",
+      "slug": "vesernica"
+    },
+    "category:sirgondozas": {
+      "name": "Održavanje grobova",
+      "shortDescription": "Uređenje i redovno održavanje grobnog mesta, čišćenje, uklanjanje lišća i očuvanje urednog izgleda tokom godine.",
+      "description": "Održavanje grobova obuhvata čišćenje grobnog mesta, uklanjanje nečistoće, lišća i korova, kao i povremeno uređenje radi urednog i dostojanstvenog izgleda. Po potrebi može uključivati i zalivanje biljaka, zamenu cveća ili jednostavno sezonsko sređivanje prostora oko spomenika.\n\nPre dogovora navedite lokaciju, učestalost dolaska, šta tačno treba uraditi i da li postoje posebni materijali ili ukrasi koje treba sačuvati. Važno je uskladiti obim posla, fotografisanje nakon izvršenja i sve dodatne želje vezane za izgled grobnog mesta.",
+      "metaTitle": "Održavanje grobova i uređenje grobnog mesta",
+      "metaDescription": "Čišćenje, uređenje i redovno održavanje grobnog mesta. Dogovorite učestalost, obim posla i sezonsko sređivanje.",
+      "keywords": "održavanje grobova, uređenje grobnog mesta, čišćenje groba, sezonsko održavanje groba, sređivanje grobnog mesta",
+      "slug": "odrzavanje-grobova"
+    },
+    "category:bebiszitter": {
+      "name": "Čuvanje dece",
+      "shortDescription": "Briga o deci u dogovoreno vreme uz nadzor, igranje, obroke i dnevnu rutinu prilagođenu uzrastu deteta.",
+      "description": "Čuvanje dece obuhvata nadzor nad detetom, organizaciju igre, pomoć oko obroka i održavanje dnevne rutine dok su roditelji odsutni ili zauzeti. Usluga se prilagođava uzrastu deteta, navikama porodice i konkretnim obavezama koje treba preuzeti u toku dana ili večeri.\n\nPre početka dogovorite uzrast, trajanje čuvanja, raspored aktivnosti, način komunikacije sa roditeljima i šta dete sme ili ne sme da radi. Korisno je uskladiti i informacije o alergijama, rutini spavanja, omiljenim aktivnostima i postupcima u hitnim situacijama.",
+      "metaTitle": "Čuvanje dece i bebisiterka | Srbija",
+      "metaDescription": "Čuvanje dece uz nadzor, obroke i dnevnu rutinu prilagođenu uzrastu. Dogovorite obaveze, trajanje i posebne potrebe deteta.",
+      "keywords": "čuvanje dece, bebisiterka, nadzor nad decom, pomoć oko dece, čuvanje deteta po dogovoru",
+      "slug": "cuvanje-dece"
+    },
+    "child:asztalos:butorok-meretre": {
+      "name": "Nameštaj po meri",
+      "shortDescription": "Izrada nameštaja po meri za tačno dimenzionisan prostor, sa izborom materijala, rasporeda i završne obrade prema potrebama enterijera.",
+      "description": "Nameštaj po meri obuhvata projektovanje i izradu elemenata koji se uklapaju u konkretne dimenzije prostora i način korišćenja. U ovu uslugu spadaju ormari, komode, police, radni i drugi funkcionalni elementi izrađeni prema meri, sa pažnjom na raspored, ergonomiju i stil enterijera.\n\nPre početka rada dogovorite tačne mere, materijale, boje, tip okova, unutrašnju organizaciju i način ugradnje. Važno je uskladiti i rok izrade, detalje završne obrade i šta je uključeno u montažu kako bi rezultat odgovarao prostoru i očekivanoj praktičnosti.",
+      "metaTitle": "Nameštaj po meri za vaš prostor",
+      "metaDescription": "Izrada nameštaja po meri za stanove i poslovne prostore. Dogovorite mere, materijale, raspored, završnu obradu i montažu.",
+      "keywords": "nameštaj po meri, izrada nameštaja po meri, stolarski nameštaj po meri, unutrašnje uređenje nameštajem, prilagođen nameštaj",
+      "slug": "namestaj-po-meri"
+    },
+    "child:asztalos:konyhabutor": {
+      "name": "Kuhinjski nameštaj",
+      "shortDescription": "Izrada kuhinjskog nameštaja po meri, prilagođenog prostoru, navikama korišćenja i rasporedu uređaja, fioka, ormarića i radnih površina.",
+      "description": "Kuhinjski nameštaj obuhvata izradu donjih i gornjih elemenata, radnih ploča, frontova i unutrašnjih organizacija prema rasporedu kuhinje. Važno je da rešenje prati dimenzije prostora, poziciju instalacija i planiranih uređaja, kako bi korišćenje bilo praktično i pregledno.\n\nPre izrade dogovorite mere, raspored elemenata, materijale, boje, tip otvaranja, visinu radne ploče i položaj sudopere, ploče i uređaja. Korisno je precizirati i detalje montaže, ivica, ručkica i zaštite površina koje su najviše izložene vlazi i habanju.",
+      "metaTitle": "Kuhinjski nameštaj po meri",
+      "metaDescription": "Izrada kuhinjskog nameštaja po meri uz precizne mere, raspored elemenata, izbor materijala i praktično uklapanje uređaja.",
+      "keywords": "kuhinjski nameštaj po meri, izrada kuhinje po meri, stolarska kuhinja, kuhinjski elementi, kuhinjski ormarići",
+      "slug": "kuhinjski-namestaj"
+    },
+    "child:asztalos:beepitett-szekrenyek": {
+      "name": "Ugradni ormari",
+      "shortDescription": "Ugradni ormari po meri za maksimalno iskorišćenje zida, niše ili hodnika, sa unutrašnjim rasporedom prilagođenim odlaganju.",
+      "description": "Ugradni ormari su praktično rešenje za optimizaciju prostora u spavaćim sobama, hodnicima, predsoblju ili nišama. Izrada po meri omogućava da se ormar prilagodi visini plafona, kosinama, instalacijama i potrebnoj unutrašnjoj organizaciji za odeću, obuću i druge stvari.\n\nPre rada dogovorite tačne mere, dubinu, raspored polica, šipki i fioka, vrstu vrata i način otvaranja. Dobro je uskladiti i boju frontova, materijal, ivice i detalje montaže kako bi ormar bio funkcionalan i vizuelno skladan sa prostorom.",
+      "metaTitle": "Ugradni ormari po meri",
+      "metaDescription": "Ugradni ormari po meri za hodnik, sobu ili nišu. Dogovorite mere, raspored polica, vrata, boje i način montaže.",
+      "keywords": "ugradni ormari po meri, ormar po meri, ormar za hodnik, ugradni plakari, stolarska izrada ormara",
+      "slug": "ugradni-ormari"
+    },
+    "child:asztalos:gardrob": {
+      "name": "Gardrob",
+      "shortDescription": "Gardrob rešenja po meri za organizaciju odeće, obuće i dodataka, sa praktičnim rasporedom polica, šipki, fioka i vrata.",
+      "description": "Gardrob obuhvata izradu prostora za odlaganje odeće i aksesoara, bilo kao samostalni element ili kao deo veće stolarske celine. Može biti otvoren ili zatvoren, sa policama, šipkama, fiokama i pregradama koje prate navike korišćenja i veličinu prostora.\n\nPre početka dogovorite dimenzije, unutrašnji raspored, tip vrata, materijale i boje, kao i da li su potrebni ogledala, osvetljenje ili dodatni segmenti za obuću i sezonsku garderobu. Važno je precizno uskladiti sve detalje kako bi rešenje bilo pregledno i lako za svakodnevno korišćenje.",
+      "metaTitle": "Gardrob po meri za dom",
+      "metaDescription": "Gardrob po meri sa policama, šipkama i fiokama. Dogovorite mere, raspored, materijale, vrata i unutrašnju organizaciju.",
+      "keywords": "gardrob po meri, garderober po meri, garderobni ormari, organizacija odeće po meri, stolarski gardrob",
+      "slug": "gardrob-po-meri"
+    },
+    "child:asztalos:irodabutor": {
+      "name": "Kancelarijski nameštaj",
+      "shortDescription": "Kancelarijski nameštaj po meri za radni prostor, sa fokusom na funkcionalnost, raspored opreme, odlaganje i uredan izgled.",
+      "description": "Kancelarijski nameštaj uključuje radne stolove, ormare, police, pultove i druge elemente potrebne za organizovan i efikasan radni prostor. Izrada po meri pomaže da se rešenje uklopi u dimenzije kancelarije, potrebe timskog rada i način korišćenja opreme i dokumentacije.\n\nPre dogovora precizirajte mere, broj radnih mesta, raspored kablova i uređaja, vrstu materijala i način odlaganja dokumentacije. Dobro je uskladiti i visinu radnih površina, boje, tipove fioka i detalje montaže kako bi prostor bio praktičan i pregledan.",
+      "metaTitle": "Kancelarijski nameštaj po meri",
+      "metaDescription": "Izrada kancelarijskog nameštaja po meri za radne prostore, sa dogovorom o merama, rasporedu, materijalima i odlaganju.",
+      "keywords": "kancelarijski nameštaj po meri, radni sto po meri, kancelarijski ormari, opremanje kancelarije, stolarski kancelarijski elementi",
+      "slug": "kancelarijski-namestaj"
+    },
+    "child:asztalos:nappali-es-sanyaszoba": {
+      "name": "Dnevna soba i sanyaszoba",
+      "shortDescription": "Stolarski elementi za dnevnu sobu i sanyaszoba, prilagođeni prostoru, odlaganju i vizuelnom skladu enterijera.",
+      "description": "Ova kategorija obuhvata izradu nameštaja i elemenata za dnevnu sobu i sanyaszoba, prema meri i nameni prostora. To mogu biti TV elementi, police, vitrine, komode i drugi sastavi koji treba da spoje praktično odlaganje sa urednim izgledom u svakodnevnom korišćenju.\n\nPre rada dogovorite mere, raspored elemenata, materijale, boje, način otvaranja i koliko prostora treba ostaviti za tehniku ili dekoraciju. Važno je unapred utvrditi i detalje montaže, završne obrade i odnos prema postojećem nameštaju kako bi celina bila funkcionalna i usklađena.",
+      "metaTitle": "Dnevna soba i sanyaszoba po meri",
+      "metaDescription": "Stolarski elementi za dnevnu sobu i sanyaszoba po meri. Dogovorite mere, raspored, materijale i završni izgled.",
+      "keywords": "nameštaj za dnevnu sobu po meri, elementi za dnevnu sobu, police po meri, TV elementi po meri, sanyaszoba nameštaj",
+      "slug": "dnevna-soba-i-sanyaszoba"
+    },
+    "child:asztalos:furdoszobabutor": {
+      "name": "Kupatilski nameštaj",
+      "shortDescription": "Kupatilski nameštaj po meri za funkcionalno odlaganje u vlažnom prostoru, uz izbor materijala i dimenzija prilagođenih kupatilu.",
+      "description": "Kupatilski nameštaj obuhvata ormariće, podumivaonike, police i druge elemente koji pomažu da kupatilo bude uredno i praktično. Zbog vlage i ograničenog prostora važno je da rešenje bude pažljivo dimenzionisano i usklađeno sa rasporedom sanitarija i instalacija.\n\nPre izrade dogovorite mere, vrstu materijala, završnu obradu, način otvaranja i odnos prema umivaoniku, ogledalu i zidnim instalacijama. Korisno je precizirati i šta se montira, kako se štiti od vlage i koji su detalji odlaganja kako bi nameštaj bio dugoročno funkcionalan u kupatilu.",
+      "metaTitle": "Kupatilski nameštaj po meri",
+      "metaDescription": "Kupatilski nameštaj po meri za odlaganje i uredan prostor. Dogovorite mere, materijale, završnu obradu i montažu.",
+      "keywords": "kupatilski nameštaj po meri, ormarić za kupatilo, podumivaonik po meri, nameštaj za vlažne prostore, stolarsko kupatilo",
+      "slug": "kupatilski-namestaj"
+    },
+    "child:asztalos:egyedi-fa-ajtok-ablakok": {
+      "name": "Jedinstvena drvena vrata i prozori",
+      "shortDescription": "Izrada jedinstvenih drvenih vrata i prozora po meri, uz prilagođavanje dimenzijama, stilu objekta i načinu upotrebe.",
+      "description": "Jedinstvena drvena vrata i prozori obuhvataju izradu elemenata koji se prilagođavaju tačnim dimenzijama otvora i estetskim zahtevima objekta. Ova vrsta rada može uključiti unutrašnja ili spoljašnja vrata, kao i prozorske elemente sa pažnjom na oblik, završnu obradu i uklapanje u postojeći enterijer ili fasadu.\n\nPre početka dogovorite mere, vrstu drveta, završnu obradu, okove, način otvaranja i detalje ugradnje. Važno je jasno definisati i staklene delove, pragove, lajsne i sve elemente koji utiču na funkcionalnost i izgled gotovog rešenja.",
+      "metaTitle": "Drvena vrata i prozori po meri",
+      "metaDescription": "Izrada jedinstvenih drvenih vrata i prozora po meri. Dogovorite mere, materijal, završnu obradu, okove i montažu.",
+      "keywords": "drvena vrata po meri, drveni prozori po meri, izrada vrata i prozora, stolarska vrata, prozori od drveta",
+      "slug": "drvena-vrata-i-prozori-po-meri"
+    },
+    "child:asztalos:lepcsok-es-korlatok": {
+      "name": "Stepeništa i ograde",
+      "shortDescription": "Izrada stepeništa i ograda po meri za sigurno i estetski usklađeno povezivanje nivoa u domu ili objektu.",
+      "description": "Stepeništa i ograde obuhvataju drvene ili kombinovane elemente koji povezuju spratove i obezbeđuju sigurnije korišćenje prostora. Rešenja se izrađuju prema tačnim merama, nagibu, rasporedu prostora i stilu enterijera, uz pažnju na udobnost kretanja i vizuelnu celinu.\n\nPre izrade dogovorite visinu i širinu gazišta, oblik konstrukcije, vrstu ograde, materijale i završnu obradu. Korisno je uskladiti i montažu, vezu sa postojećom podlogom i sve detalje koji utiču na stabilnost, izgled i svakodnevnu upotrebu.",
+      "metaTitle": "Stepeništa i ograde po meri",
+      "metaDescription": "Izrada stepeništa i ograda po meri za dom i objekte. Dogovorite mere, konstrukciju, materijale i završnu obradu.",
+      "keywords": "stepeništa po meri, drvene ograde po meri, izrada stepenica, unutrašnje stepenište, stolarske ograde",
+      "slug": "stepenista-i-ograde"
+    },
+    "child:asztalos:parketta-es-laminalt-padlo": {
+      "name": "Parket i laminatni pod",
+      "shortDescription": "Ugradnja parketa i laminatnog poda za uredan, trajan i vizuelno usklađen završni sloj podne površine u prostoru.",
+      "description": "Parket i laminatni pod obuhvataju pripremu i postavljanje podne obloge koja treba da odgovara nameni prostorije, intenzitetu korišćenja i izgledu enterijera. Važno je da podloga bude pravilno pripremljena, a izbor materijala i načina polaganja usklađen sa prostorom i planiranim završnim izgledom.\n\nPre rada dogovorite stanje podloge, tip materijala, dezen, smer postavljanja, lajsne i prelaze između prostorija. Korisno je unapred definisati i način završne obrade, visine spojeva i sve detalje koji utiču na uredan rezultat i lakše održavanje.",
+      "metaTitle": "Parket i laminatni pod po meri",
+      "metaDescription": "Ugradnja parketa i laminatnog poda uz pripremu podloge, izbor materijala, dogovor o dezeni, lajsnama i prelazima.",
+      "keywords": "ugradnja parketa, laminatni podovi, postavljanje podova, parket i laminat, završna obrada poda",
+      "slug": "parket-i-laminatni-pod"
+    },
+    "child:asztalos:terasz-eloteto": {
+      "name": "terasz/előtető",
+      "shortDescription": "Teraszok és előtetők egyedi készítése, javítása és beállítása a használat, az árnyékolás és az időjárás elleni védelem szerint.",
+      "description": "Teraszok és előtetők esetén az asztalosmunka a szerkezet kialakítását, a burkolatok és fedések illesztését, valamint a pontos méretre szabást foglalja magában. Ide tartozik a fa elemek megmunkálása, a stabil rögzítés, illetve a meglévő megoldások javítása vagy kiegészítése.\n\nMunkakezdés előtt érdemes egyeztetni a méreteket, a felhasznált anyagokat, a fedés típusát, az árnyékolási igényt és azt is, hogy új kivitelről vagy felújításról van-e szó. Fontos tisztázni a csatlakozási pontokat, a lejtést, a vízelvezetést és a pontos határidőket.",
+      "metaTitle": "Terasz és előtető asztalosmunka",
+      "metaDescription": "Egyedi teraszok és előtetők készítése, javítása, méretre szabott fa megoldásokkal és pontos egyeztetéssel a kivitelezés előtt.",
+      "keywords": "terasz előtető készítés, fa előtető javítás, egyedi terasz kialakítás, asztalos terasz munka, kültéri fa szerkezet",
+      "slug": "terasz-eloteto"
+    },
+    "child:asztalos:kerti-butor": {
+      "name": "kerti bútor",
+      "shortDescription": "Kerti bútorok készítése, javítása és összehangolása kültéri használatra, a méret, kényelem és tartósság igényei szerint.",
+      "description": "A kerti bútor asztalosmunka során asztalok, padok, székek és egyéb kültéri fa elemek készítése vagy javítása történik. A feladat része lehet a sérült szerkezetek helyreállítása, az illesztések megerősítése és a használathoz igazított méretezés.\n\nA munka előtt érdemes tisztázni, hogy új bútor készül-e vagy meglévő javítása szükséges, továbbá az anyagválasztást, a felületkezelést és a kívánt kialakítást. Fontos előre egyeztetni a darabszámot, a helyszíni méreteket és azt, hogy beltéri vagy kültéri igénybevételre készül a bútor.",
+      "metaTitle": "Kerti bútor készítés és javítás",
+      "metaDescription": "Kerti bútorok egyedi készítése és javítása, méretre szabott kültéri fa megoldásokkal, használati igényekhez igazítva.",
+      "keywords": "kerti bútor készítés, fa kerti bútor javítás, egyedi kültéri bútor, asztalos kerti bútor, teraszra bútor",
+      "slug": "kerti-butor"
+    },
+    "child:asztalos:butorjavitas": {
+      "name": "bútorjavítás",
+      "shortDescription": "Használatban sérült vagy meglazult bútorok javítása, stabilizálása és pontos illesztése a mindennapi használathoz.",
+      "description": "A bútorjavítás során a meglazult kötések, sérült elemek, ajtók, frontok, polcok vagy fiókok hibái kerülnek javításra. Ilyenkor az asztalos felméri a szerkezet állapotát, majd a szükséges részeket megerősíti, cseréli vagy pontosan utánállítja.\n\nMunkakezdés előtt célszerű egyeztetni, hogy mely részek sérültek, milyen anyagból készült a bútor, és elvárás-e az eredeti megjelenés megtartása. Fontos tisztázni, hogy javításról, részleges felújításról vagy alkatrészcseréről van-e szó, valamint a helyszíni vagy műhelyben végzett munka lehetőségét.",
+      "metaTitle": "Bútorjavítás asztalos munkával",
+      "metaDescription": "Sérült, meglazult vagy rosszul működő bútorok javítása, megerősítése és pontos beállítása a használhatóság megőrzéséhez.",
+      "keywords": "bútorjavítás asztalos, fa bútor javítás, meglazult bútor szerelés, fiók ajtó beállítás, bútor helyreállítás",
+      "slug": "butorjavitas"
+    },
+    "child:asztalos:butorszereles": {
+      "name": "bútorszerelés",
+      "shortDescription": "Új és bontott bútorok összeszerelése, beállítása és összehangolása pontos illesztéssel a használatba vételhez.",
+      "description": "A bútorszerelés során a lapraszerelt vagy elemekből összeállítandó bútorok pontos összeszerelése történik, beleértve az ajtók, fiókok, pántok és vasalatok beállítását is. A cél, hogy a bútor stabilan álljon, jól működjön és a térhez igazodjon.\n\nA munka előtt érdemes tisztázni a bútor típusát, az elemek teljességét, a helyszín adottságait és azt, hogy szükséges-e falhoz rögzítés vagy utólagos igazítás. Fontos előre egyeztetni a darabszámot, az összeállítás helyét és minden speciális kérdést, például sarokmegoldásokat vagy egyedi beépítést.",
+      "metaTitle": "Bútorszerelés pontos összeszereléssel",
+      "metaDescription": "Lapraszerelt és elemes bútorok összeszerelése, beállítása és rögzítése, a helyszínhez és használathoz igazítva.",
+      "keywords": "bútorszerelés, lapraszerelt bútor összeszerelés, bútor beállítás, vasalat szerelés, helyszíni bútor összerakás",
+      "slug": "butorszereles"
+    },
+    "child:acs:uj-tetoszerkezet": {
+      "name": "új tetőszerkezet",
+      "shortDescription": "Új tetőszerkezet készítése a terhelés, a fedés és az épület adottságai szerint, pontos szerkezeti kialakítással.",
+      "description": "Az új tetőszerkezet kivitelezése a fa vagy egyéb szerkezeti elemek összeállítását, a méretre készítést és a fedés fogadására alkalmas váz létrehozását jelenti. Ide tartozik a tető geometriájának, hajlásszögének és tartóelemeinek kialakítása, valamint a pontos illesztések elkészítése.\n\nA munka előtt fontos egyeztetni a tető formáját, a fedőanyagot, a nyílások helyét, valamint azt is, hogy új építéshez vagy teljes cseréhez készül-e a szerkezet. Érdemes előre tisztázni a csatlakozási pontokat, a szükséges bontási feladatokat és a kivitelezés sorrendjét.",
+      "metaTitle": "Új tetőszerkezet kivitelezése",
+      "metaDescription": "Új tetőszerkezet készítése méretre szabott kivitelezéssel, az épület adottságaihoz, tetőformához és fedéshez igazítva.",
+      "keywords": "új tetőszerkezet készítés, ácsszerkezet építés, tetőváz kivitelezés, fa tetőszerkezet, tetőfedés alá szerkezet",
+      "slug": "uj-tetoszerkezet"
+    },
+    "child:acs:tetofelujitas": {
+      "name": "tetőfelújítás",
+      "shortDescription": "Tetőfelújítás során a meglévő szerkezet, fedés és kapcsolódó elemek javítása, cseréje és megerősítése történik.",
+      "description": "A tetőfelújítás a meglévő tető állapotának helyreállítását, részleges cseréjét vagy megerősítését foglalja magában. A munka érintheti a szerkezet hibáit, a fedőanyag sérüléseit, a szigetelést és a csatlakozó bádogos elemeket is.\n\nIndulás előtt érdemes egyeztetni, hogy mely részek maradnak meg, mi kerül cserére, és szükséges-e bontás vagy csak javítás. Fontos tisztázni a tető jelenlegi állapotát, a kívánt végeredményt, az anyagokat, valamint azt, hogy van-e külön igény a hőszigetelésre vagy a beázás megszüntetésére.",
+      "metaTitle": "Tetőfelújítás ácsmunkával",
+      "metaDescription": "Tetőfelújítás szerkezeti javítással, részleges cserével és megerősítéssel, a meglévő tető állapotához igazítva.",
+      "keywords": "tetőfelújítás, tetőszerkezet javítás, régi tető cseréje, ács tető javítás, tető megerősítés",
+      "slug": "tetofelujitas"
+    },
+    "child:acs:garazs-kocsibeallok": {
+      "name": "garázs/kocsibeállók",
+      "shortDescription": "Garázsok és kocsibeállók fa szerkezeteinek készítése, javítása és beállítása a tárolási és védelmi igényekhez.",
+      "description": "A garázsok és kocsibeállók ácsmunkája a tartószerkezet megépítését, a fedés fogadását és a használathoz igazított kialakítást jelenti. Ide tartozhat az önálló kocsibeálló, a falhoz kapcsolódó szerkezet vagy a meglévő elem javítása és megerősítése.\n\nMunkakezdés előtt célszerű egyeztetni a méreteket, a fedőanyagot, a bejárási irányt, valamint azt is, hogy új építés vagy meglévő szerkezet átalakítása a feladat. Fontos tisztázni az alátámasztás pontjait, a vízelvezetést és a környező térhez való illeszkedést.",
+      "metaTitle": "Garázs és kocsibeálló ácsmunka",
+      "metaDescription": "Garázsok és kocsibeállók fa szerkezetének készítése és javítása, méretre szabva a használati és helyszíni igényekhez.",
+      "keywords": "kocsibeálló készítés, garázs szerkezet építés, fa kocsibeálló, ács garázs munka, fedett beálló kivitelezés",
+      "slug": "garazs-kocsibeallok"
+    },
+    "child:acs:pergolak": {
+      "name": "pergolák",
+      "shortDescription": "Pergolák tervezése és kivitelezése árnyékolásra, tértagolásra és kertkapcsolat kialakítására egyedi fa szerkezetekkel.",
+      "description": "A pergolák készítése során nyitott vagy részben fedett fa szerkezet épül, amely árnyékolást, térhatárolást vagy kertkapcsolati megoldást ad. A kivitelezés része a tartós váz, a pontos illesztések és az adott helyhez igazított kialakítás.\n\nA munka előtt érdemes egyeztetni a pergola méretét, formáját, fedését és azt is, hogy díszítő vagy inkább praktikus funkciót tölt-e be. Fontos tisztázni az oszlopok helyét, a rögzítést, a felületkezelést és azt, hogy önálló elem vagy meglévő épülethez kapcsolódó szerkezet készül-e.",
+      "metaTitle": "Pergola készítés ács munkával",
+      "metaDescription": "Egyedi pergolák készítése és szerelése, árnyékoló vagy díszítő fa szerkezetekkel, a kert és terasz adottságaihoz igazítva.",
+      "keywords": "pergola készítés, fa pergola kivitelezés, kerti pergola, terasz pergola, egyedi árnyékoló szerkezet",
+      "slug": "pergolak"
+    },
+    "child:acs:tetoter-beepites-szigeteles": {
+      "name": "tetőtér beépítés/szigetelés",
+      "shortDescription": "Tetőtér beépítése és szigetelése a használható tér növelésére, hőérzet és szerkezeti kialakítás szerint.",
+      "description": "A tetőtér beépítés és szigetelés során a meglévő tetőszerkezethez igazított belső tér kialakítása, a hőszigetelő rétegek elhelyezése és a használatra alkalmassá tétel történik. A feladat része lehet a burkolható felületek kialakítása, a ferde síkok kezelése és a szerkezeti elemek körbejárása.\n\nMunkakezdés előtt fontos egyeztetni a tervezett funkciót, a szigetelési igényt, a bevilágítást, valamint azt, hogy teljes beépítésről vagy csak utólagos szigetelésről van-e szó. Érdemes előre tisztázni a bontási feladatokat, a rétegrendet és a csatlakozó szerkezetek állapotát.",
+      "metaTitle": "Tetőtér beépítés és szigetelés",
+      "metaDescription": "Tetőtér beépítés és szigetelés a használható tér növelésére, a belső kialakítás, hőszigetelés és részletek egyeztetésével.",
+      "keywords": "tetőtér beépítés, tetőtér szigetelés, ferde tető szigetelés, beépíthető tetőtér, ács tetőtér munka",
+      "slug": "tetoter-beepites-szigeteles"
+    },
+    "child:badogos:ereszcsatorna-szereles-tisztitas": {
+      "name": "ereszcsatorna szerelés/tisztítás",
+      "shortDescription": "Ereszcsatornák szerelése, tisztítása és javítása a megfelelő vízelvezetés, tiszta lefutás és működő tetőszél érdekében.",
+      "description": "Az ereszcsatorna szerelés és tisztítás feladata a csapadék biztonságos elvezetése, a dugulások megszüntetése és a csatornarendszer állapotának helyreállítása. A munka része lehet a meglazult elemek rögzítése, a hibás szakaszok javítása és az átfolyás ellenőrzése.\n\nA munka előtt érdemes egyeztetni a csatorna anyagát, hosszát, hozzáférhetőségét és azt, hogy tisztításra, javításra vagy teljes cserére van-e szükség. Fontos tisztázni a vízelvezetési problémák helyét, az érintett szakaszokat és az esetleges csatlakozó elemek állapotát.",
+      "metaTitle": "Ereszcsatorna szerelés és tisztítás",
+      "metaDescription": "Ereszcsatornák szerelése, tisztítása és javítása a hatékony vízelvezetéshez, a hibás vagy eltömődött szakaszok kezelése mellett.",
+      "keywords": "ereszcsatorna szerelés, ereszcsatorna tisztítás, csatornajavítás, bádogos csatorna munka, tetőcsatorna karbantartás",
+      "slug": "ereszcsatorna-szereles-tisztitas"
+    },
+    "child:badogos:fem-tetofedes": {
+      "name": "fém krovna obloga",
+      "shortDescription": "Funkcionalna metalna krovna obloga za nove i postojeće krovove, uz uredno opšivanje detalja i prilagođavanje konstrukciji.",
+      "description": "Funkcionalna metalna krovna obloga namenjena je objektima gde je važna laka, trajna i vizuelno uredna zaštita krova. U ovu kategoriju spada ugradnja limenih i drugih metalnih pokrivača, kao i obrada spojeva, ivica i prelaza sa ostalim krovnim elementima. Posebno je praktična kod sanacija starijih krovova i kod objekata sa složenom geometrijom.\n\nPre početka posla treba usaglasiti tip materijala, debljinu lima, način pričvršćivanja i detalje oko opšivanja dimnjaka, ivica i odvodnje. Važno je dogovoriti da li se radi samo novi pokrivač ili i priprema podloge, kako bi izvedba bila usklađena sa stanjem krova i ostalim limarskim radovima.",
+      "metaTitle": "Funkcionalna metalna krovna obloga | Limarski radovi",
+      "metaDescription": "Metalna krovna obloga za nove i sanirane krovove, uz obradu spojeva, ivica i detalja. Dogovorite materijal, pričvršćivanje i opšivanje.",
+      "keywords": "metalna krovna obloga, limeni krov, opšivanje krova, sanacija metalnog krova, limarski radovi na krovu",
+      "slug": "fem-krovna-obloga"
+    },
+    "child:badogos:korcolt-badogteto": {
+      "name": "korcolt limeni krov",
+      "shortDescription": "Korcolt limeni krov za zahtevne krovne površine, sa čistim spojevima i preciznom obradom detalja.",
+      "description": "Korcolt limeni krov je rešanje za krovove kod kojih su važni precizni spojevi, uredna završna obrada i dobra prilagodljivost različitim oblicima površine. Ova vrsta pokrivača koristi se na novogradnji i pri zameni starog krova, naročito kada su potrebni ravni i ritmični segmenti sa kontrolisanim preklopima.\n\nPre početka treba dogovoriti vrstu lima, sistem spajanja, pad krova i obradu kritičnih tačaka kao što su slivnici, grebeni i prodori. Korisno je uskladiti i da li se radi potpuna zamena ili samo delimična adaptacija, kako bi se posao izveo u skladu sa stanjem podloge i postojećim limarskim elementima.",
+      "metaTitle": "Korcolt limeni krov | Precizni limarski radovi",
+      "metaDescription": "Korcolt limeni krov za nove i obnovljene krovove. Dogovorite materijal, spojnice, pad krova i obradu prodora pre izvođenja.",
+      "keywords": "korcolt limeni krov, limeni pokrivač sa falcom, krovni limar, obnova limenog krova, obrada krovnih spojeva",
+      "slug": "korcolt-limeni-krov"
+    },
+    "child:badogos:beazas-javitas": {
+      "name": "sanacija prokišnjavanja krova",
+      "shortDescription": "Sanacija prokišnjavanja krova kroz pronalaženje uzroka, zatvaranje kritičnih mesta i obradu limarskih detalja.",
+      "description": "Sanacija prokišnjavanja krova obuhvata pronalaženje mesta prodora vode i popravku detalja koji uzrokuju vlaženje, curenje ili oštećenje unutrašnjih slojeva. U praksi to često podrazumeva rad na spojevima, opšivkama, olucima, preklopima i prolazima kroz krov, uz proveru da li je problem lokalni ili širi.\n\nPre nego što posao počne, treba precizno utvrditi gde se voda pojavljuje, pod kojim uslovima i da li su potrebni manji popravci ili šira intervencija. Dobro je dogovoriti obim pregleda, pristup krovu i način sanacije pojedinih detalja, kako bi se izbeglo vraćanje problema nakon radova.",
+      "metaTitle": "Sanacija prokišnjavanja krova | Popravka limarskih detalja",
+      "metaDescription": "Sanacija prokišnjavanja krova uz pronalaženje uzroka i popravku kritičnih mesta. Dogovorite obim pregleda, pristup i način sanacije.",
+      "keywords": "sanacija prokišnjavanja krova, popravka curenja krova, limarska sanacija krova, otkrivanje prodora vode, popravka krovnih spojeva",
+      "slug": "sanacija-prokisnjavanja-krova"
+    },
+    "child:badogos:kemeny-badogozas": {
+      "name": "oblaganje dimnjaka limom",
+      "shortDescription": "Oblaganje dimnjaka limom radi zaštite od vlage, urednog spoja sa krovom i dugotrajnije završne obrade.",
+      "description": "Oblaganje dimnjaka limom podrazumeva zaštitnu i završnu obradu oko dimnjačkog tela kako bi se smanjio ulazak vode na spoju sa krovom. Posao obuhvata izradu opšivke, bočnih i gornjih završetaka, kao i prilagođavanje obloge prema nagibu krova i položaju dimnjaka.\n\nPre izvođenja treba dogovoriti tačne dimenzije, vrstu lima, način pričvršćivanja i detalj spoja sa postojećim pokrivačem. Važno je utvrditi da li je potreban i prethodni popravak podloge ili okolne krovne zone, kako bi završni spoj bio funkcionalan i uredno izveden.",
+      "metaTitle": "Oblaganje dimnjaka limom | Krovna limarija",
+      "metaDescription": "Oblaganje dimnjaka limom za zaštitu spoja sa krovom i uredan završetak. Dogovorite mere, materijal i način pričvršćivanja.",
+      "keywords": "oblaganje dimnjaka limom, limarska opšivka dimnjaka, zaštita spoja dimnjaka i krova, krovna limarija, opšivanje dimnjaka",
+      "slug": "oblaganje-dimnjaka-limom"
+    },
+    "child:badogos:tetoablak": {
+      "name": "krovni prozor",
+      "shortDescription": "Ugradnja i zamena krovnog prozora za više svetla, bolju ventilaciju i uredno uklapanje u krovnu konstrukciju.",
+      "description": "Krovni prozor je praktično rešenje za osvetljenje i provetravanje potkrovlja ili prostora pod krovom, uz precizno uklapanje u postojeći krovni sklop. U ovu kategoriju spada ugradnja novih prozora, zamena postojećih i obrada spojeva sa krovnim pokrivačem i limarskim elementima oko otvora.\n\nPre početka rada treba dogovoriti dimenziju, položaj, tip otvaranja i način opšivanja oko otvora. Važno je proveriti stanje konstrukcije i krovne obloge na mestu ugradnje, kao i da li je potrebna dodatna prilagodba unutrašnje završne obrade nakon montaže.",
+      "metaTitle": "Krovni prozor | Ugradnja i zamena na krovu",
+      "metaDescription": "Krovni prozor za osvetljenje i ventilaciju potkrovlja. Dogovorite dimenziju, položaj, tip otvaranja i opšivanje pre ugradnje.",
+      "keywords": "krovni prozor, ugradnja krovnog prozora, zamena krovnog prozora, opšivanje krovnog prozora, prozor na kosom krovu",
+      "slug": "krovni-prozor"
+    },
+    "child:badogos:parkanyok": {
+      "name": "parapetne daske",
+      "shortDescription": "Parapetne daske za zaštitu i završnu obradu prozorskih otvora, uz uredan spoj sa fasadom i limom.",
+      "description": "Parapetne daske služe kao završni i zaštitni element ispod prozora, gde pomažu u odvođenju vode i urednom oblikovanju otvora. U limarskom smislu, ova kategorija obuhvata izradu, montažu ili zamenu završnih elemenata koji moraju biti precizno uklopljeni uz fasadu, stolariju i okolnu oblogu.\n\nPre rada treba usaglasiti mere, materijal, nagib i način završetka bočnih strana. Bitno je dogovoriti i da li je potreban dodatni rad na podlozi ili samo zamena završnog elementa, kako bi se obezbedio funkcionalan i čist završetak oko prozora.",
+      "metaTitle": "Parapetne daske | Završna obrada ispod prozora",
+      "metaDescription": "Parapetne daske za uredan i zaštitni završetak ispod prozora. Dogovorite mere, materijal, nagib i spoj sa fasadom.",
+      "keywords": "parapetne daske, završetak ispod prozora, limarski elementi oko prozora, zaštita prozorskog otvora, obrada prozorskog praga",
+      "slug": "parapetne-daske"
+    },
+    "child:komuves:falazas": {
+      "name": "zidanje",
+      "shortDescription": "Zidanje nosivih i nenosivih zidova uz precizno postavljanje elemenata i pripremu za dalje završne radove.",
+      "description": "Zidanje obuhvata izvođenje zidova od odgovarajućeg građevinskog materijala, uz pažljivo nivelisanje, vezivanje i formiranje otvora prema projektu ili dogovorenoj meri. U ovu kategoriju spadaju novi zidovi, dogradnje i delovi konstrukcije koji treba da budu ravni, stabilni i spremni za narednu fazu radova.\n\nPre početka treba dogovoriti tip materijala, debljinu zida, visinu, položaj otvora i način veze sa postojećim zidovima. Važno je uskladiti i da li se izvodi samo grubi zidarski deo ili i prateća priprema za malterisanje, izolaciju i završnu obradu.",
+      "metaTitle": "Zidanje | Grubi zidarski radovi",
+      "metaDescription": "Zidanje nosivih i nenosivih zidova za nove objekte i adaptacije. Dogovorite materijal, debljinu, otvore i vezu sa postojećom konstrukcijom.",
+      "keywords": "zidanje zidova, grubi zidarski radovi, izgradnja pregradnih zidova, dogradnja zida, zidarski radovi",
+      "slug": "zidanje"
+    },
+    "child:komuves:valaszfalak": {
+      "name": "pregradni zidovi",
+      "shortDescription": "Pregradni zidovi za podelu prostora, bolju organizaciju rasporeda i uredno uklapanje u postojeći enterijer.",
+      "description": "Pregradni zidovi služe za funkcionalnu podelu prostora bez potrebe za masivnim konstruktivnim zahvatima. Ova kategorija obuhvata izvođenje unutrašnjih zidova i pregrada od odgovarajućeg materijala, uz prilagođavanje instalacijama, otvorima i završnim obradama prostora.\n\nPre rada je važno dogovoriti lokaciju pregrade, debljinu, eventualne otvore za vrata i način spajanja sa podom, plafonom i bočnim zidovima. Dobro je unapred utvrditi da li je potrebna samo montaža pregrade ili i dodatna priprema za malterisanje, gletovanje i finalnu obradu.",
+      "metaTitle": "Pregradni zidovi | Unutrašnje zidarske pregrade",
+      "metaDescription": "Pregradni zidovi za podelu prostora i funkcionalniji raspored. Dogovorite položaj, debljinu, otvore i način spajanja pre izvođenja.",
+      "keywords": "pregradni zidovi, unutrašnje pregrade, zidanje pregradnih zidova, podela prostora zidom, zidarski radovi u enterijeru",
+      "slug": "pregradni-zidovi"
+    },
+    "child:komuves:vakolas": {
+      "name": "malterisanje",
+      "shortDescription": "Malterisanje zidova i plafona za ravnu, zaštićenu podlogu spremnu za bojenje ili druge završne radove.",
+      "description": "Malterisanje je završni zidarski postupak kojim se dobija ravna, ujednačena i zaštićena podloga na zidovima ili plafonima. U ovu kategoriju spada nanošenje unutrašnjeg ili spoljašnjeg maltera, izravnavanje neravnina i priprema površine za dalju obradu kao što su gletovanje, farbanje ili oblaganje.\n\nPre početka treba dogovoriti tip maltera, debljinu sloja, obim pripreme podloge i da li su potrebne popravke pukotina ili uklanjanje starog, lošeg sloja. Važno je utvrditi i uslove sušenja i redosled daljih završnih radova, kako bi završna površina bila odgovarajuće pripremljena.",
+      "metaTitle": "Malterisanje | Ravne zidne i plafonske površine",
+      "metaDescription": "Malterisanje zidova i plafona za ravnu i zaštićenu podlogu. Dogovorite tip maltera, debljinu sloja i pripremu pre rada.",
+      "keywords": "malterisanje zidova, malterisanje plafona, unutrašnje malterisanje, spoljašnje malterisanje, priprema zidne podloge",
+      "slug": "malterisanje"
+    },
+    "child:komuves:falak-simitasa": {
+      "name": "izravnavanje zidova",
+      "shortDescription": "Izravnavanje zidova radi uklanjanja neravnina i stvaranja kvalitetne podloge za završno uređenje prostora.",
+      "description": "Izravnavanje zidova obuhvata dovođenje površine u ravniji i ujednačeniji izgled pre završnih radova. Ova usluga je korisna kada postoje talasi, tragovi prethodnih radova, lokalna oštećenja ili razlike u ravni koje treba smanjiti pre bojenja, tapetiranja ili drugih obloga.\n\nPre početka treba dogovoriti stanje podloge, nivo ravnosti koji se želi postići i da li su potrebni lokalni popravci ili detaljnije nivelisanje cele površine. Važno je uskladiti i da li je nakon toga potrebna dodatna obrada, kako bi završni sloj dobro legao i izgledao ujednačeno.",
+      "metaTitle": "Izravnavanje zidova | Priprema za završnu obradu",
+      "metaDescription": "Izravnavanje zidova za uklanjanje neravnina i pripremu podloge. Dogovorite stanje zida, opseg rada i naknadnu završnu obradu.",
+      "keywords": "izravnavanje zidova, ravnanje zidnih površina, priprema zidova za bojenje, sanacija neravnina na zidu, zidarsko poravnanje",
+      "slug": "izravnavanje-zidova"
+    },
+    "child:komuves:betonozas": {
+      "name": "betonozás",
+      "shortDescription": "Alapok, járdák, táblák és egyéb betonfelületek elkészítése pontos előkészítéssel, megfelelő keveréssel és simítással.",
+      "description": "A betonozás során különböző felületek és szerkezeti elemek készülnek betonból, legyen szó alapokról, járdákról, teraszokról vagy kisebb külső-belső felületekről. Fontos a fogadófelület előkészítése, a rétegrend egyeztetése, a vasalás vagy dilatáció szükség szerinti kialakítása, valamint a megfelelő bedolgozási és utókezelési mód megválasztása.\n\nMunkakezdés előtt érdemes pontosan tisztázni a méreteket, a beton igénybevételét, a felület végső használatát és a csatlakozó szerkezeteket. Hasznos előre rögzíteni, hogy szükséges-e zsaluzás, szintezés, felületkiegyenlítés vagy későbbi burkolhatóság.",
+      "metaTitle": "Betonozás – alapok, járdák, teraszok készítése",
+      "metaDescription": "Betonozási munkák alapokhoz, járdákhoz és teraszokhoz. Egyeztethető a méret, a rétegrend, a vasalás, a zsaluzás és a végső felület.",
+      "keywords": "betonozás, alap betonozás, járda betonozás, terasz betonozás, kültéri betonfelület készítés",
+      "slug": "betonozas"
+    },
+    "child:komuves:aljzatbeton": {
+      "name": "aljzatbeton",
+      "shortDescription": "Teherbíró, szintezett aljzatbeton készítése padlókhoz, burkolatok alá és belső terek kiegyenlítéséhez.",
+      "description": "Az aljzatbeton a padlószerkezet alaprétege, amely biztosítja a burkolatok fogadását, a sík felületet és a szükséges teherelosztást. A munka során fontos a fogadó réteg állapota, a vastagság, a szintezés, a repedések kockázatának csökkentése és a megfelelő kötési idő figyelembevétele. Gyakori igény a hőszigetelésre vagy egyéb rétegekre történő ráépítés is.\n\nMielőtt a munka elkezdődik, egyeztetni kell az aljzat magasságát, a terhelést, a burkolat típusát és azt, hogy szükséges-e hálóerősítés vagy dilatáció. Érdemes előre tisztázni a felület végső minőségét is: csak alapréteg készül, vagy később közvetlenül burkolható felületet kérnek.",
+      "metaTitle": "Aljzatbeton készítés padlókhoz és burkolatok alá",
+      "metaDescription": "Aljzatbeton készítés lakossági és kisebb ipari helyekre. Egyeztethető a vastagság, szintezés, terhelés és a burkolhatóság.",
+      "keywords": "aljzatbeton készítés, padló aljzatbeton, burkolat alatti beton, szintezett aljzat, beltéri aljzatréteg",
+      "slug": "aljzatbeton"
+    },
+    "child:komuves:jastrych-wylewka": {
+      "name": "jastrych wylewka",
+      "shortDescription": "Padlókhoz készített simító és kiegyenlítő réteg, amely a burkolás vagy további padlórétegek alapját adja.",
+      "description": "A jastrych wylewka olyan padlóréteg, amely a felület kiegyenlítését, szintre hozását és a burkolatok fogadását szolgálja. Készülhet különböző helyiségekbe, ahol fontos a megfelelő síkpontosság, a rétegvastagság és az aljzat állapotához igazított kivitelezés. A munka része lehet a felület előkészítése, a jelölés, a terítési szint beállítása és a kötés alatti védelem.\n\nA munka előtt célszerű rögzíteni a kívánt végszintet, a burkolat típusát, valamint azt, hogy szükséges-e hang-, hő- vagy nedvességszigetelő réteg. Érdemes tisztázni azt is, milyen gyors használat várható a felülettől, és kell-e később további simítás vagy csiszolás.",
+      "metaTitle": "Jastrych wylewka – padlók kiegyenlítése",
+      "metaDescription": "Jastrych wylewka padlókhoz, burkolatok alá és szintkiegyenlítéshez. Egyeztethető a vastagság, a végszint és a fogadó réteg.",
+      "keywords": "jastrych wylewka, padlókiegyenlítés, burkolat alatti aljzat, simító réteg, beltéri padlószintezés",
+      "slug": "jastrych-wylewka"
+    },
+    "child:komuves:keritesepites": {
+      "name": "kerítésépítés",
+      "shortDescription": "Tartós kerítések építése alapozással, oszlopozással és a kiválasztott kitöltő elemek pontos beépítésével.",
+      "description": "A kerítésépítés során az alapozás, az oszlopok beállítása és a kerítőelemek rögzítése egyaránt meghatározza a kész szerkezet stabilitását. Készülhet teljesen új kerítés, illetve meglévő szakaszok pótlása vagy átalakítása is. Fontos a terepviszonyok felmérése, a szintkülönbségek kezelése, valamint az anyagokhoz igazított kivitelezési mód.\n\nA munka előtt érdemes pontosan egyeztetni a kerítés hosszát, magasságát, az anyagválasztást, a kapu vagy kiskapu helyét és a lábazat kialakítását. Hasznos előre rögzíteni, hogy milyen legyen a végső megjelenés, és szükséges-e régi kerítés bontása vagy új alap készítése.",
+      "metaTitle": "Kerítésépítés alapozással és oszlopozással",
+      "metaDescription": "Kerítésépítés új szakaszokhoz és cseréhez. Egyeztethető a hossz, magasság, alapozás, oszlopozás, kapunyílás és lábazat.",
+      "keywords": "kerítésépítés, beton kerítés alap, oszlopos kerítés, kiskapu beépítés, lábazatos kerítés",
+      "slug": "keritesepites"
+    },
+    "child:komuves:labazat-javitas": {
+      "name": "lábazat javítás",
+      "shortDescription": "Repedt, málló vagy sérült lábazatok javítása a felület megerősítésével, helyreállítással és esztétikus befejezéssel.",
+      "description": "A lábazat javítás célja a homlokzati vagy kerítéslábazati sérülések helyreállítása, legyen szó repedésekről, mállásról, leválásról vagy víz által okozott károkról. A munkafolyamat része lehet a laza részek eltávolítása, az alapfelület tisztítása, a hibás szakaszok pótlása és a végső felület kialakítása. A tartósság szempontjából fontos a nedvesség okának felmérése is.\n\nMunkakezdés előtt célszerű tisztázni, hogy csak részleges javításra van szükség, vagy nagyobb szakasz helyreállítása indokolt. Érdemes előre egyeztetni a felület textúráját, színét, valamint azt is, hogy szükséges-e vakolatpótlás, éljavítás vagy víz elleni kiegészítő védelem.",
+      "metaTitle": "Lábazat javítás repedésekre és sérülésekre",
+      "metaDescription": "Lábazat javítás repedések, mállás és sérülések esetén. Egyeztethető a javítás mélysége, a felületképzés és a pótlás módja.",
+      "keywords": "lábazat javítás, repedt lábazat helyreállítás, homlokzati lábazat javítás, vakolatpótlás, sérült alapfelület",
+      "slug": "labazat-javitas"
+    },
+    "child:komuves:bontas": {
+      "name": "bontás",
+      "shortDescription": "Falak, burkolatok, melléképületek és egyéb szerkezetek szakszerű bontása a törmelék rendezett kezelésével.",
+      "description": "A bontás különböző épületrészek vagy szerkezetek részleges vagy teljes eltávolítását jelenti, például falak, burkolatok, lépcsők, melléképületek vagy egyéb épített elemek esetén. A munkánál fontos a szerkezetek állapotának felmérése, a veszélyes csatlakozások azonosítása, a törmelék kezelése és a környezet védelme. Egyes esetekben szelektív, máskor teljes bontásra van szükség.\n\nA munka előtt érdemes pontosan meghatározni, mi marad érintetlen, milyen mélységig történik a bontás, és kell-e elszállítás vagy takarítás. Hasznos előre megbeszélni a hozzáférést, a zajjal és porral járó részeket, valamint azt is, ha a bontást későbbi újjáépítés előzi meg.",
+      "metaTitle": "Bontás falakhoz, burkolatokhoz és szerkezetekhez",
+      "metaDescription": "Bontási munkák falak, burkolatok és egyéb szerkezetek eltávolításához. Egyeztethető a bontás mértéke, a törmelék és a hozzáférés.",
+      "keywords": "bontás, falbontás, burkolat bontás, épületbontás, törmelékes bontási munka",
+      "slug": "bontas"
+    },
+    "child:autoszerelo:idoszakos-szerviz": {
+      "name": "időszakos szerviz",
+      "shortDescription": "Rendszeres autókarbantartás olajcserével, szűrőcserével és az alapvető működési pontok ellenőrzésével.",
+      "description": "Az időszakos szerviz célja az autó üzembiztos állapotának fenntartása az előírt vagy használat szerinti karbantartási pontok elvégzésével. Ez jellemzően olaj- és szűrőcserét, folyadékszintek ellenőrzését, fék- és futóművizsgálatot, valamint vizuális átvizsgálást foglal magában. A rendszeres szerviz segít időben észrevenni az elhasználódást vagy a kezdődő hibákat.\n\nMunkakezdés előtt célszerű egyeztetni az autó futásteljesítményét, típusát, korábbi karbantartásait és azokat a pontokat, amelyeket külön szeretnének ellenőrizni. Fontos tisztázni, hogy csak alap szervizről van szó, vagy kiegészítő vizsgálatokat is kérnek.",
+      "metaTitle": "Időszakos szerviz autókhoz és alapkarbantartáshoz",
+      "metaDescription": "Időszakos autószerviz olajcserével, szűrőcserével és átvizsgálással. Egyeztethető a karbantartási pontok köre és az ellenőrzés.",
+      "keywords": "időszakos szerviz, autó alapkarbantartás, olajcsere és szűrőcsere, autó átvizsgálás, rendszeres autószerviz",
+      "slug": "idoszakos-szerviz"
+    },
+    "child:autoszerelo:motor-valto-javitas": {
+      "name": "motor/váltó javítás",
+      "shortDescription": "Motor- és váltóhibák feltárása, javítása vagy szükség szerinti alkatrészcseréje a működés helyreállításához.",
+      "description": "A motor/váltó javítás a jármű hajtásláncának egyik legösszetettebb szervizmunkája, amely a hibák pontos beazonosításával kezdődik. Ide tartozhat rendellenes zaj, teljesítménycsökkenés, kapcsolási probléma, olajszivárgás vagy egyéb működési hiba javítása. A munka során fontos a hiba okának feltárása, a szükséges megbontás mértéke és a cserélendő alkatrészek pontos meghatározása.\n\nA javítás előtt érdemes egyeztetni a tapasztalt tüneteket, a korábbi beavatkozásokat, a használati körülményeket és azt, hogy részleges javítás vagy nagyobb megbontás várható-e. Hasznos előre rögzíteni, hogy milyen ellenőrzés történjen a javítás után, és milyen elemeket érinthet a munka.",
+      "metaTitle": "Motor és váltó javítás hibafeltárással",
+      "metaDescription": "Motor- és váltójavítás autókhoz, hibafeltárással és alkatrészcserével. Egyeztethető a tünet, a megbontás mértéke és a szükséges javítás.",
+      "keywords": "motor javítás, váltó javítás, hajtáslánc javítás, autó motorhiba, sebességváltó szerviz",
+      "slug": "motor-valto-javitas"
+    },
+    "child:autoszerelo:fek-futomu-szereles": {
+      "name": "fék/futómű szerelés",
+      "shortDescription": "Fékek és futómű elemek javítása, cseréje és beállítása a biztonságos, stabil közlekedéshez.",
+      "description": "A fék/futómű szerelés során a fékrendszer és a futómű kopó, elhasználódó vagy hibás elemeit javítják vagy cserélik. Ide tartozhat a fékbetét, féktárcsa, lengőkar, gömbfej, csapágy vagy egyéb alkatrész ellenőrzése és szerelése. A beavatkozás célja a fékhatás, az egyenesfutás és a futáskomfort helyreállítása, valamint a rendellenes zajok vagy kopások megszüntetése.\n\nMielőtt a munka elkezdődik, érdemes pontosan átbeszélni a jelentkező tüneteket, a kopás mértékét és azt, hogy javítás vagy alkatrészcsere szükséges-e. Hasznos előre tisztázni a beállítási igényt, az ellenőrzendő kerekeket és azt is, ha a szerelés után próbakör vagy utóellenőrzés kell.",
+      "metaTitle": "Fék és futómű szerelés személyautókhoz",
+      "metaDescription": "Fék- és futómű szerelés javításhoz, cseréhez és beállításhoz. Egyeztethető a hibajelenség, a kopás és az ellenőrizendő elemek köre.",
+      "keywords": "fék futómű szerelés, fékrendszer javítás, futómű javítás, fékbetét csere, autó futómű ellenőrzés",
+      "slug": "fek-futomu-szereles"
+    },
+    "child:autoszerelo:diagnosztika-hibakod-olvasas": {
+      "name": "diagnosztika hibakód olvasás",
+      "shortDescription": "Elektronikus hibák kiolvasása és értelmezése a műszerfali jelzések, szenzorok és vezérlőegységek ellenőrzéséhez.",
+      "description": "A diagnosztika hibakód olvasás a jármű elektronikus rendszereinek vizsgálatára szolgál, amikor hibajelzés, rendellenes működés vagy bizonytalan tünet jelentkezik. A kiolvasás segít azonosítani, mely vezérlőegység vagy érzékelő jelez eltérést, és irányt ad a további javításnak. Fontos azonban, hogy a hibakód önmagában nem mindig jelenti a végleges megoldást, ezért gyakran további ellenőrzésre is szükség van.\n\nA diagnosztika előtt célszerű pontosan leírni a jelentkező tüneteket, a hiba megjelenésének idejét és azt, hogy korábban történt-e javítás vagy akkucsere. Érdemes egyeztetni, hogy csak hibakód olvasásra van szükség, vagy élőadat-elemzés és további vizsgálat is kell.",
+      "metaTitle": "Diagnosztika és hibakód olvasás autókhoz",
+      "metaDescription": "Hibakód olvasás és autódiagnosztika elektronikus hibák feltárásához. Egyeztethető a tünet, a kiolvasás és a további vizsgálat.",
+      "keywords": "hibakód olvasás, autódiagnosztika, elektronikus hiba feltárás, vezérlőegység vizsgálat, műszerfali hibajelzés",
+      "slug": "diagnosztika-hibakod-olvasas"
+    },
+    "child:autoszerelo:muszaki-vizsgara-felkeszites": {
+      "name": "Priprema vozila za tehnički pregled",
+      "shortDescription": "Detaljna priprema automobila za tehnički pregled uz proveru ključnih sistema pre izlaska na proveru.",
+      "description": "Priprema vozila za tehnički pregled obuhvata pregled sistema koji najčešće utiču na prolaznost: kočnica, svetala, pneumatičkog stanja, ovjesa, upravljanja, izduvnog sistema i opšte ispravnosti vozila. Po potrebi se rade zamene potrošnih delova, podešavanja i osnovna dijagnostika kako bi se otklonili nedostaci pre odlaska na pregled.\n\nPre rada je korisno dogovoriti šta se tačno proverava, da li se radi samo kontrola ili i sanacija uočenih kvarova, kao i rok završetka i obim intervencija. Preporučljivo je unapred navesti simptome, poslednje servisiranje i da li vozilo ima konkretne greške koje treba obuhvatiti.",
+      "metaTitle": "Priprema vozila za tehnički pregled",
+      "metaDescription": "Pregled i priprema automobila za tehnički pregled: kočnice, svetla, gume, ovjes i osnovne provere pre odlaska na kontrolu.",
+      "keywords": "priprema vozila za tehnički pregled, pregled auta pre tehničkog, servis pred registraciju, kontrola kočnica i svetala, auto servis za tehnički pregled",
+      "slug": "priprema-vozila-za-tehnicki-pregled"
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "szakmester": {
+    "locales": [
+      "hu"
+    ],
+    "adminInstalled": true
+  },
+  "fachmeister": {
+    "locales": [
+      "de",
+      "at"
+    ],
+    "adminInstalled": true
+  },
+  "mojmajstor": {
+    "locales": [
+      "si",
+      "hr",
+      "ba",
+      "rsLat",
+      "rsCyr",
+      "me",
+      "mk"
+    ],
+    "adminInstalled": true
+  },
+  "werkbijons": {
+    "locales": [
+      "nl"
+    ],
+    "adminInstalled": false
+  },
+  "dobrymistrz": {
+    "locales": [
+      "pl"
+    ],
+    "adminInstalled": false
+  },
+  "masterbun": {
+    "locales": [
+      "ro"
+    ],
+    "adminInstalled": false
+  },
+  "mastrolavoro": {
+    "locales": [
+      "it"
+    ],
+    "adminInstalled": false
+  }
+}

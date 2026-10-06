@@ -44,3 +44,9 @@ A főoldal keskeny térképoszlopába ágyazott komponens töréspontja a rendel
 **Why:** Egy kétoszlopos régi térkép/kategóriaválasztó széles képernyőn is két részre osztotta a keskeny befoglaló oszlopot; a lenyitható listára váltás önmagában nem javította a feliratok és a kiválasztott régió gombjának átfedését.
 
 **How to apply:** Beágyazott nézetben konténerméret vagy célzott egyszlopos elrendezés alapján dönts. A kiválasztott régiót és a teljesen kinyitott kategóriaválasztót együtt ellenőrizd, ne csak az összecsukott kezdőállapotot.
+
+Az országos SEO-válasz és a böngészőben látható szakmakatalógus külön ellenőrzés: a megfelelő HTTP-státusz és helyi nyelvű meta-title még nem igazolja az új szakma látható részletezőjét.
+
+**Why:** A hozzáadott nyelvi szótár már helyes metaszöveget adott, miközben a korábbi országos kliens a saját, rögzített katalógusából továbbra is az általános kategórialapot rajzolta.
+
+**How to apply:** Új szakmánál ellenőrizd a tényleges névvel és teljes leírással megjelenő tartalmat is; a korábbi kliens felületeit ne töröld egy szótárbővítés kedvéért.

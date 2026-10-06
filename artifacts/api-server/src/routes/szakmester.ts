@@ -1,5 +1,5 @@
 import { Router, type Request, type Response } from "express";
-import { db } from "@workspace/db";
+import { db, szakmesterSubcategoriesTable } from "@workspace/db";
 import {
   szakmesterMastersTable,
   szakmesterCategoriesTable,
@@ -121,8 +121,36 @@ router.get("/categories", async (_req, res) => {
     .select()
     .from(szakmesterCategoriesTable)
     .where(eq(szakmesterCategoriesTable.isActive, true))
-    .orderBy(szakmesterCategoriesTable.name);
+    .orderBy(szakmesterCategoriesTable.sortOrder, szakmesterCategoriesTable.id);
   res.json(categories);
+});
+
+router.get("/subcategories", async (req, res) => {
+  const parent = typeof req.query.parent === "string" ? req.query.parent : "";
+  const slug = typeof req.query.slug === "string" ? req.query.slug : "";
+  if ((parent && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(parent)) ||
+      (slug && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))) {
+    res.status(400).json({ error: "Invalid category slug" }); return;
+  }
+  const conditions = [eq(szakmesterCategoriesTable.isActive, true), eq(szakmesterSubcategoriesTable.isActive, true)];
+  if (parent) conditions.push(eq(szakmesterCategoriesTable.slug, parent));
+  if (slug) conditions.push(eq(szakmesterSubcategoriesTable.slug, slug));
+  const children = await db.select({
+    id: szakmesterSubcategoriesTable.id, parentSlug: szakmesterCategoriesTable.slug,
+    parentName: szakmesterCategoriesTable.name, slug: szakmesterSubcategoriesTable.slug,
+    name: szakmesterSubcategoriesTable.name, description: szakmesterSubcategoriesTable.longDescription,
+    shortDescription: szakmesterSubcategoriesTable.shortDescription,
+    metaTitle: szakmesterSubcategoriesTable.metaTitle, metaDescription: szakmesterSubcategoriesTable.metaDescription,
+    localizations: szakmesterSubcategoriesTable.localizations,
+    sortOrder: szakmesterSubcategoriesTable.sortOrder,
+  }).from(szakmesterSubcategoriesTable).innerJoin(szakmesterCategoriesTable,
+    eq(szakmesterSubcategoriesTable.parentId, szakmesterCategoriesTable.id))
+    .where(and(...conditions)).orderBy(szakmesterSubcategoriesTable.sortOrder, szakmesterSubcategoriesTable.id);
+  if (slug) {
+    if (!children[0]) { res.status(404).json({ error: "Subcategory not found" }); return; }
+    res.json(children[0]); return;
+  }
+  res.json(children);
 });
 
 router.get("/jobs", async (req, res) => {

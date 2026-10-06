@@ -1,0 +1,36 @@
+{
+  "groups": {
+    "haz": ["Intelligens Otthon (Smart Home)", "Hőszivattyú telepítés", "Napelem és inverter szerviz", "Elektromos autó töltő (Wallbox) kiépítés", "Duguláselhárítás és kamerás csatornavizsgálat", "Utólagos falszigetelés", "Betonfúrás", "Ipari alpinizmus", "Öntözőrendszer szerelés/téliesítés", "Gyepszőnyeg és vakondháló", "Veszélyes fa kivágás", "Fűnyírás/fűkaszálás", "Sövénytelepítés", "Kerti tó építés", "Térkő tisztítás", "Ereszcsatorna tisztítás", "Klímatisztítás", "Kártevőirtás", "Lomtalanítás"],
+    "auto": ["Autócsomagolás/fóliázás", "PPF védőfólia", "Autóüveg sötétítés", "Jégkár/horpadásjavítás (PDR)", "Fényszóró polírozás", "Kerámia bevonat", "Autókárpit tisztítás", "Autókárpitozás/kormánybőrözés", "Alvázvédelem", "Gumiszerviz/Gumihotel", "Futómű beállítás", "Autóklíma töltés", "Chiptuning", "DPF tisztítás", "Automata váltó olajcsere", "Autómentés/laweta", "Autóüveg csere", "Autókulcs programozás", "Autóhifi szerelés", "Motorkerékpár szerviz", "Teherautó mechanika", "Kamionmosó", "Roncsautó felvásárlás/bontás"],
+    "egyeb": ["Szőnyegbolt és értékesítés", "Háztól-házig szőnyegmosás", "Kárpittisztítás/vegytisztítás", "Virágbolt és florista", "Szobai növények", "Kerti virágok", "Díszcserjék és bokrok", "Tüzifa/pellet szállítás", "Kerti földmunkák", "Cipőjavítás", "Órajavítás", "Gyógymasszázs", "Fodrász/borbély", "Manikűr/műköröm", "Műszempilla", "Sminktetoválás", "Tetováló művész", "Cukrászat/torta", "Vállalkozási grafika/logó", "Esküvőszervező", "Vőfély/ceremóniamester", "DJ/hangtechnika", "Fotós/videós", "Költöztetés/tehertaxi", "Futárszolgálat", "Nyelvtanár", "Könyvelő", "Ügyvéd", "Ingatlanközvetítő", "Social Media kezelés", "Kisállat hotel", "Kutyasétáltatás", "Állatorvos", "Kutyakozmetika", "Kutyatréning", "Pralnia", "Sírgondozás", "Bébiszitter"]
+  },
+  "children": {
+    "asztalos": ["Bútorok méretre", "konyhabútor", "beépített szekrények", "gardrób", "irodabútor", "nappali és sanyaszoba", "fürdőszobabútor", "egyedi fa ajtók/ablakok", "lépcsők és korlátok", "parketta és laminált padló", "terasz/előtető", "kerti bútor", "bútorjavítás", "bútorszerelés"],
+    "acs": ["Új tetőszerkezet", "tetőfelújítás", "garázs/kocsibeállók", "pergolák", "tetőtér beépítés/szigetelés"],
+    "badogos": ["Ereszcsatorna szerelés/tisztítás", "fém tetőfedés", "korcolt bádogtető", "beázás javítás", "kémény bádogozás", "tetőablak", "párkányok"],
+    "komuves": ["Falazás", "válaszfalak", "vakolás", "falak simítása", "betonozás", "aljzatbeton", "jastrych wylewka", "kerítésépítés", "lábazat javítás", "bontás"],
+    "autoszerelo": ["Időszakos szerviz", "motor/váltó javítás", "fék/futómű szerelés", "diagnosztika hibakód olvasás", "műszaki vizsgára felkészítés"]
+  },
+  "existingAliases": {
+    "autocsomagolas-foliazas": ["autofoliazo"],
+    "viragbolt-es-florista": ["viragkoto-es-viraguzlet"],
+    "tuzifa-pellet-szallitas": ["tuzifa-szallitas"],
+    "fodrasz-borbely": ["fodrasz-hajvagas-barber-shop", "fodrasz", "fodraszat"],
+    "kutyakozmetika": ["kutyakozmetikus"],
+    "fotos-videos": ["fotos-es-videos"],
+    "allatorvos": ["allatorvos"],
+    "sirgondozas": ["sirgondozas"],
+    "kartevoirtas": ["ragcsalo-es-rovarirtas"],
+    "cipojavitas": ["cipesz"],
+    "orajavitas": ["oras"],
+    "pralnia": ["vegytisztitas-es-mosoda"],
+    "muszempilla": ["muszempilla-epito"],
+    "sminktetovalas": ["sminktetovalo"],
+    "koltoztetes-tehertaxi": ["koltoztetes"],
+    "konyvelo": ["konyvelo-es-adotanacsado"],
+    "motorkerekpar-szerviz": ["motorkerekpar-es-robogoszerelo"],
+    "teherauto-mechanika": ["kamion-es-potkocsiszerelo"],
+    "autoklima-toltes": ["autoklima-szerelo"],
+    "lomtalanitas": ["lomtalanitas-szem-t-elsz-llit-sittsz-ll-t-s"]
+  }
+}

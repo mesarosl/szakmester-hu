@@ -1,0 +1,1094 @@
+{
+  "fingerprint": "83a28b05d2495bb264c2123af4f832a5a24090885c198a5c3ee72f16fd3cb26a",
+  "nodes": {
+    "category:intelligens-otthon-smart-home": {
+      "name": "Slimme woning (Smart Home)",
+      "shortDescription": "Automatiseer verlichting, verwarming, beveiliging en bediening in huis met slimme koppelingen die comfortabel gebruik en overzicht ondersteunen.",
+      "description": "Slimme woning-oplossingen verbinden apparaten, sensoren en bediening in één gebruiksvriendelijk systeem. Denk aan verlichting, thermostaat, zonwering, beveiliging, energiebeheer en spraak- of appbediening, afgestemd op de indeling en het dagelijkse gebruik van de woning.\n\nSpreek vooraf af welke functies moeten samenwerken, welke merken of protocollen gewenst zijn, waar de bediening komt en hoe de installatie wordt gevoed en gekoppeld. Leg ook vast welke ruimtes worden meegenomen, welke bestaande bekabeling aanwezig is en hoe de configuratie, overdracht en eventuele uitbreidingen worden ingericht.",
+      "metaTitle": "Slimme woning laten installeren | Smart Home",
+      "metaDescription": "Slimme woning-oplossingen voor verlichting, klimaat, beveiliging en bediening. Kies vooraf functies, koppelingen en gewenste bediening per ruimte.",
+      "keywords": "slimme woning installatie, smart home bediening, domotica systeem laten plaatsen, verlichting automatiseren in huis, slimme thermostaat koppelen",
+      "slug": "slimme-woning-smart-home"
+    },
+    "category:hoszivattyu-telepites": {
+      "name": "Warmtepomp installatie",
+      "shortDescription": "Installatie van lucht-water- of andere warmtepompsystemen voor efficiënte verwarming en warm tapwater in woningen of bedrijfsruimtes.",
+      "description": "Warmtepomp installatie omvat het plaatsen en aansluiten van het toestel, leidingwerk, regeling en eventuele binnen- en buitendelen. De uitvoering hangt af van de warmtebehoefte, bestaande installatie en beschikbare ruimte voor opstelling en onderhoud.\n\nBespreek vooraf het type warmtepomp, het gewenste vermogen, de plaats van binnen- en buitendeel, aansluiting op het afgiftesysteem en eventuele aanpassingen aan elektra of leidingwerk. Leg ook vast wat inbegrepen is in inregeling, testen en oplevering, zodat duidelijk is hoe het systeem wordt afgestemd op de woning.",
+      "metaTitle": "Warmtepomp installatie voor woning en bedrijf",
+      "metaDescription": "Warmtepomp installatie voor efficiënte verwarming en warm water. Stem type, vermogen, plaatsing en aansluiting vooraf goed af.",
+      "keywords": "warmtepomp installatie woning, lucht water warmtepomp plaatsen, warmtepomp aansluiten, warmtepomp laten installeren, verwarming verduurzamen",
+      "slug": "warmtepomp-installatie"
+    },
+    "category:napelem-es-inverter-szerviz": {
+      "name": "Zonnepanelen en omvormer service",
+      "shortDescription": "Onderhoud, controle en reparatie van zonnepanelen en omvormers voor een betrouwbare energieopwekking en goede systeemwerking.",
+      "description": "Zonnepanelen en omvormer service richt zich op inspectie, foutdiagnose, reiniging, bekabeling en het herstellen van prestaties van het systeem. Daarbij wordt gekeken naar panelen, aansluitingen, omvormer en monitoring, zodat afwijkingen tijdig worden opgespoord.\n\nSpreek vooraf af welke onderdelen worden gecontroleerd, hoe meldingen of storingen worden uitgelezen en of reparatie, vervanging of alleen onderhoud nodig is. Leg vast wat de scope is rond daktoegang, testwerk en rapportage, zodat duidelijk is welke werkzaamheden onderdeel zijn van de servicebeurt.",
+      "metaTitle": "Zonnepanelen en omvormer service",
+      "metaDescription": "Service voor zonnepanelen en omvormers: inspectie, foutdiagnose, onderhoud en herstel. Bespreek vooraf de scope en gewenste controles.",
+      "keywords": "zonnepanelen service, omvormer onderhoud, zonnepanelen storing oplossen, zonnepaneel inspectie, omvormer laten nakijken",
+      "slug": "zonnepanelen-en-omvormer-service"
+    },
+    "category:elektromos-auto-tolto-wallbox-kiepites": {
+      "name": "Laadpaal voor elektrische auto installeren",
+      "shortDescription": "Veilige plaatsing van een wallbox of laadpunt thuis of op locatie, inclusief aansluiting, afstemming en praktische indeling.",
+      "description": "Een laadpaal voor elektrische auto installeren betekent de wallbox plaatsen, aansluiten en afstemmen op de beschikbare netaansluiting en het gebruiksprofiel. Ook de route van bekabeling, positie van de laadplek en eventuele koppeling met energiemanagement spelen mee.\n\nBespreek vooraf het gewenste laadvermogen, de locatie van het laadpunt, kabeltrajecten, beveiliging en eventuele uitbreiding van de elektrische installatie. Leg vast of de installatie enkel bedoeld is voor laden of ook voor slim laden, en welke voorbereidende werkzaamheden nodig zijn voor een nette oplevering.",
+      "metaTitle": "Laadpaal voor elektrische auto installeren",
+      "metaDescription": "Laat een wallbox of laadpunt installeren voor thuis of bedrijf. Stem laadvermogen, plek, kabeltraject en aansluiting vooraf af.",
+      "keywords": "laadpaal installeren thuis, wallbox laten plaatsen, elektrische auto opladen thuis, laadpunt installatie, ev charger aansluiten",
+      "slug": "laadpaal-elektrische-auto-installeren"
+    },
+    "category:dugulaselharitas-es-kameras-csatornavizsgalat": {
+      "name": "Ontstopping en camera-inspectie van riolering",
+      "shortDescription": "Verhelpen van verstoppingen en inspecteren van leidingen met camera om de oorzaak, ligging en toestand van het riool vast te stellen.",
+      "description": "Ontstopping en camera-inspectie van riolering helpen om een blokkade op te lossen en tegelijk de staat van de leiding in beeld te brengen. Met een camera kan worden gekeken naar breuken, wortelgroei, verzakkingen of ophoping, zodat de aanpak beter wordt gekozen.\n\nSpreek vooraf af om welke afvoer of leiding het gaat, welke methode voor ontstopping wordt gebruikt en of een rapport of beeldmateriaal gewenst is. Leg ook vast wat wordt meegenomen in de inspectie, hoe de toegang tot putten of afvoerpunten wordt geregeld en of vervolgwerk nodig kan zijn.",
+      "metaTitle": "Ontstopping en camera-inspectie van riolering",
+      "metaDescription": "Last van een verstopping? Ontstopping en camera-inspectie van riolering helpen oorzaak en toestand van de leiding snel in beeld te brengen.",
+      "keywords": "riolering ontstoppen, camera inspectie riool, afvoer verstopt oplossen, rioolonderzoek met camera, ontstoppingsdienst leiding",
+      "slug": "ontstopping-en-camera-inspectie-van-riolering"
+    },
+    "category:utolagos-falszigeteles": {
+      "name": "Nageïsoleerde gevelisolatie",
+      "shortDescription": "Verbeter de isolatie van bestaande muren met een aanpak die warmteverlies beperkt en aansluit op de huidige constructie.",
+      "description": "Nageïsoleerde gevelisolatie wordt toegepast wanneer muren achteraf beter geïsoleerd moeten worden zonder de hele constructie opnieuw op te bouwen. Afhankelijk van de situatie kan dit via de spouw, aan de binnenzijde of aan de buitenzijde gebeuren, met aandacht voor vocht, aansluitingen en afwerking.\n\nBespreek vooraf welke gevels worden behandeld, welke isolatiemethode past, hoe details rond ramen, hoeken en aansluitingen worden opgelost en welke afwerking gewenst is. Leg ook vast hoe bestaande schade of vochtproblemen worden beoordeeld, zodat duidelijk is wat eerst moet worden aangepakt.",
+      "metaTitle": "Nageïsoleerde gevelisolatie voor bestaande woningen",
+      "metaDescription": "Nageïsoleerde gevelisolatie voor bestaande muren. Kies vooraf de methode, behandelde gevels, aansluitdetails en gewenste afwerking.",
+      "keywords": "gevel achteraf isoleren, na-isolatie woning, spouwmuur isoleren, binnenmuur isolatie, gevelisolatie bestaande bouw",
+      "slug": "nageisoleerde-gevelisolatie"
+    },
+    "category:betonfuras": {
+      "name": "Betonboren",
+      "shortDescription": "Nauwkeurig boren in beton voor doorvoeren, bevestigingen en installatiewerk met passende diameter, diepte en positionering.",
+      "description": "Betonboren is geschikt voor openingen in betonvloeren, wanden of plafonds voor leidingen, kabels, ventilatie of bevestigingen. De uitvoering vraagt om juiste boorpunten, stofbeperking en afstemming op de constructie en aanwezige wapening.\n\nSpreek vooraf af welke diameter en diepte nodig zijn, waar de doorvoer precies komt en of er een bouwkundig plan of tekenwerk beschikbaar is. Leg ook vast hoe stofafzuiging, bereikbaarheid en afwerking van het boorgat worden geregeld, zodat het werk aansluit op de verdere afbouw.",
+      "metaTitle": "Betonboren voor doorvoeren en bevestigingen",
+      "metaDescription": "Betonboren voor leidingen, kabels en bevestigingen. Bepaal vooraf diameter, diepte, boorpunten en de gewenste afwerking.",
+      "keywords": "beton boren, kernboren betonwand, doorvoer boren beton, gat boren in beton, betonboring voor installatie",
+      "slug": "betonboren"
+    },
+    "category:ipari-alpinizmus": {
+      "name": "Industrieel touwtoegangswerk",
+      "shortDescription": "Werk op hoogte met touwtechniek voor onderhoud, reiniging, inspectie en montage op moeilijk bereikbare plaatsen.",
+      "description": "Industrieel touwtoegangswerk wordt ingezet voor werkzaamheden op plekken waar steigers of hoogwerkers minder praktisch zijn. Denk aan gevelonderhoud, inspectie, montage, reiniging en kleine herstelwerkzaamheden op hoogte, met nadruk op bereikbaarheid en planning.\n\nSpreek vooraf af welke zones worden bereikt, welke werkzaamheden per gevel of hoogte uitgevoerd moeten worden en hoe de toegang, afzetting en werkvolgorde verlopen. Leg ook vast welke ondergrond, weersomstandigheden en eventuele hinder voor de omgeving meewegen in de uitvoering en oplevering.",
+      "metaTitle": "Industrieel touwtoegangswerk voor hoogtewerk",
+      "metaDescription": "Industrieel touwtoegangswerk voor inspectie, reiniging en montage op hoogte. Bespreek vooraf bereik, zones en werkvolgorde.",
+      "keywords": "industrieel touwtoegangswerk, werk op hoogte, gevelonderhoud op hoogte, touwtechniek inspectie, moeilijk bereikbare plaatsen",
+      "slug": "industrieel-touwtoegangswerk"
+    },
+    "category:ontozorendszer-szereles-teliesites": {
+      "name": "Irrigatiesysteem montage en winterklaar maken",
+      "shortDescription": "Plaatsing, controle en seizoensvoorbereiding van sproei- en irrigatiesystemen voor tuinen, borders en grasoppervlakken.",
+      "description": "Irrigatiesysteem montage en winterklaar maken omvat het aanleggen van leidingen, sproeiers, besturing en afsluitingen, plus het leegmaken en beschermen van het systeem voor de koude periode. Zo blijft de installatie afgestemd op tuinindeling en waterverbruik.\n\nSpreek vooraf af welke zones worden beregend, waar de controller en afsluitpunten komen en hoe het systeem vóór de winter wordt afgekoppeld of leeggeblazen. Leg ook vast of er een schema voor onderhoud, controle van sproeibeeld en eventuele uitbreiding van extra groepen gewenst is.",
+      "metaTitle": "Irrigatiesysteem montage en winterklaar maken",
+      "metaDescription": "Irrigatiesysteem plaatsen en seizoensmatig winterklaar maken. Bepaal vooraf zones, besturing, afsluitpunten en onderhoudsafspraken.",
+      "keywords": "irrigatiesysteem aanleggen, beregening tuin installeren, sproeisysteem winterklaar maken, tuinbewatering montage, irrigatie onderhoud",
+      "slug": "irrigatiesysteem-montage-en-winterklaar-maken"
+    },
+    "category:gyepszonyeg-es-vakondhalo": {
+      "name": "Graszoden en mollengaas",
+      "shortDescription": "Aanleg van direct groen gazon met graszoden, gecombineerd met mollengaas voor extra bescherming van de ondergrond.",
+      "description": "Graszoden en mollengaas worden vaak gecombineerd wanneer snel een strak gazon gewenst is en ondergrondschade door mollen beperkt moet worden. De aanleg vraagt om goede bodemvoorbereiding, vlakke ondergrond en een passende opbouw van zand, grond en bescherming.\n\nBespreek vooraf de gewenste oppervlakte, de staat van de bodem, de randen en de afwatering, plus waar mollengaas precies wordt toegepast. Leg ook vast hoe de onderlaag wordt voorbereid en welke nabehandeling nodig is voor inwatering, eerste maaibeurt en aansluitend onderhoud.",
+      "metaTitle": "Graszoden en mollengaas voor een strak gazon",
+      "metaDescription": "Graszoden en mollengaas voor direct groen resultaat en extra bodembescherming. Stem vooraf bodem, oppervlakte en afwerking af.",
+      "keywords": "graszoden laten leggen, mollengaas plaatsen, gazon aanleggen, direct groen gras, tuinbodem beschermen",
+      "slug": "graszoden-en-mollengaas"
+    },
+    "category:veszelyes-fa-kivagas": {
+      "name": "Veszélyes fa kivágás",
+      "shortDescription": "Szakaszos, körültekintő favágás nehezen hozzáférhető vagy sérült fák esetén, a környezet védelmével és az anyag biztonságos eltávolításával.",
+      "description": "A veszélyes fa kivágás olyan munka, amikor a fa dőlése, állapota vagy elhelyezkedése miatt fokozott óvatosságra van szükség. Ide tartozhatnak a vihar által megdőlt, korhadt, épület közelében álló vagy kerítés fölé benőtt fák, ahol a bontás lépésről lépésre történik. A munkát mindig a helyszín adottságaihoz kell igazítani, különös figyelemmel a környező építményekre, vezetékekre és a lehulló ágak útjára.\n\nMielőtt megrendeli a munkát, érdemes egyeztetni a fa pontos helyzetét, magasságát, megközelíthetőségét, valamint azt, hogy szükség van-e az ágak, tuskó vagy zöldhulladék elszállítására is. Hasznos előre tisztázni a munkaterület lezárását, a kívánt vágási határt és azt, hogy a helyszínen milyen külön védelmi vagy előkészítő lépésekre lesz szükség.",
+      "metaTitle": "Veszélyes fa kivágás – biztonságos helyszíni bontás",
+      "metaDescription": "Veszélyes, sérült vagy nehezen hozzáférhető fa szakszerű kivágása. Egyeztessen a helyszínről, az elszállításról és a munkaterület előkészítéséről.",
+      "keywords": "veszélyes fa kivágás, nehezen hozzáférhető fa eltávolítás, sérült fa kivágása, helyszíni favágás, fa eltávolítás kertben",
+      "slug": "veszelyes-fa-kivagas"
+    },
+    "category:funyiras-fukaszalas": {
+      "name": "Fűnyírás és fűkaszálás",
+      "shortDescription": "Rendszeres vagy egyszeri fűnyírás, valamint magasabb, elvadult gyep és terület fűkaszálása kertekben, telkeken és udvarokon.",
+      "description": "A fűnyírás és fűkaszálás azoknak a területeknek a karbantartását jelenti, ahol a fű magassága, sűrűsége vagy a terep adottságai miatt eltérő technika szükséges. Alkalmas kisebb kertekre, nagyobb füves részekre, elhanyagolt telkekre és olyan szakaszokra is, ahol szegélyek, bokrok vagy egyenetlen talaj nehezítik a munkát. A cél az egységes, rendezett felület és a gyors kezelhetőség.\n\nMegrendelés előtt érdemes átbeszélni a terület méretét, a fű állapotát, a hozzáférést és azt, hogy kell-e a lenyírt növényi anyag összegyűjtése vagy elszállítása. Fontos lehet az is, hogy a szegélyek, lejtők, árokpartok vagy akadályok külön figyelmet igényelnek-e, illetve milyen időpontban célszerű elvégezni a munkát.",
+      "metaTitle": "Fűnyírás és fűkaszálás kertbe, telekre",
+      "metaDescription": "Rendszeres fűnyírás és fűkaszálás kertekben, telkeken és udvarokon. Egyeztessen a terület méretéről, hozzáféréséről és a zöldhulladékról.",
+      "keywords": "fűnyírás kertben, fűkaszálás telekre, elvadult fű vágás, gyepkarbantartás, zöldterület nyírás",
+      "slug": "funyiras-fukaszalas"
+    },
+    "category:sovenytelepites": {
+      "name": "Sövénytelepítés",
+      "shortDescription": "Sövény telepítése kertek, kerítések és telekhatárok mentén, rendezett zöld felület és természetes takarás kialakításához.",
+      "description": "A sövénytelepítés olyan kerti munka, amelynél a növények sorba ültetésével természetes határ, takarás vagy díszítő zöld felület jön létre. A feladat része lehet a talaj előkészítése, a sorok kijelölése és a növények megfelelő távolságának kialakítása. Különösen fontos a helyszín fényviszonya, talajminősége és az, hogy a sövény milyen magasságot és sűrűséget érjen el idővel.\n\nMielőtt megrendeli a telepítést, tisztázza a kívánt sövénytípust, a beültetendő szakasz hosszát, valamint azt, hogy szükséges-e talajjavítás, öntözési terv vagy az ültetőgödör előkészítése. Érdemes egyeztetni arról is, hogy a munkához tartozik-e a növényi hulladék kezelése és a terület helyreállítása.",
+      "metaTitle": "Sövénytelepítés kertekbe és telekhatárokra",
+      "metaDescription": "Sövénytelepítés rendezett kerthez, kerítés mellé vagy telekhatárra. Egyeztesse a növénytípust, a hosszúságot és az előkészítési igényeket.",
+      "keywords": "sövénytelepítés kertbe, telekhatár sövény ültetés, kerítés mellé sövény, zöld takarás telepítés, kerti sövény kialakítás",
+      "slug": "sovenytelepites"
+    },
+    "category:kerti-to-epites": {
+      "name": "Kerti tó építés",
+      "shortDescription": "Egyedi kerti tó kialakítása a helyszín adottságaihoz igazítva, esztétikus vízfelülettel és a környezet rendezett összképével.",
+      "description": "A kerti tó építés a kert karakterét meghatározó, egyedi vízi elem létrehozását jelenti. A munka magában foglalhatja az alapforma kialakítását, a meder előkészítését, a szigetelési rétegek elhelyezését és a partok rendezését. A siker kulcsa a tervezés: fontos a helyszín mérete, lejtése, napos vagy árnyékos fekvése, valamint az, hogy a tó dísztóként, növényes felületként vagy egyszerű vízjátékkal együtt működjön.\n\nA megrendelés előtt tisztázza a tó méretét, mélységét, a kívánt anyaghasználatot és azt, hogy szükséges-e szűrés, szivattyú vagy növénytelepítés. Érdemes egyeztetni a környező talaj viselkedéséről, a vízszintezésről és arról is, hogy a földmunka vagy a kivett anyag elszállítása része-e a munkának.",
+      "metaTitle": "Kerti tó építés egyedi kerttervhez",
+      "metaDescription": "Kerti tó építés a telek adottságaihoz igazítva: meder, szigetelés, partalakítás. Egyeztesse a méretet, a felszerelést és a földmunkát.",
+      "keywords": "kerti tó építés, dísztó kialakítás, tómeder építés, kerttó szigetelés, kerti vízfelület",
+      "slug": "kerti-to-epites"
+    },
+    "category:terko-tisztitas": {
+      "name": "Térkő tisztítás",
+      "shortDescription": "A burkolt felületek tisztítása a szennyeződések, moha és lerakódások eltávolításával, rendezettebb és ápoltabb külső megjelenésért.",
+      "description": "A térkő tisztítás a kerti és udvari burkolatok felületének megújítására szolgál. A munka során a felületre rakódott por, sár, algásodás, moha és egyéb szennyeződés eltávolítása történhet, hogy a burkolat eredetibb képe visszatérjen. Külön figyelmet igényelnek a hézagok, a szélek és azok a részek, ahol a víz megáll, mert ezeknél gyorsabban képződhet lerakódás.\n\nA munka előtt egyeztesse a burkolat típusát, a szennyeződés mértékét és azt, hogy szükséges-e a fugák utólagos rendezése vagy a felszín újrahomokozása. Fontos lehet előre tisztázni, hogy a tisztítás érint-e érzékeny felületeket, növényeket vagy homlokzati elemeket, és kell-e a terület előzetes előkészítése.",
+      "metaTitle": "Térkő tisztítás udvarra, járdára, kerti burkolatra",
+      "metaDescription": "Térkő tisztítás moha, sár és lerakódás ellen udvaron vagy járdán. Egyeztesse a burkolattípust, a fugák kezelését és az előkészítést.",
+      "keywords": "térkő tisztítás, burkolattisztítás kertben, térkő moha eltávolítás, udvari burkolat tisztítás, kerti járda tisztítása",
+      "slug": "terko-tisztitas"
+    },
+    "category:ereszcsatorna-tisztitas": {
+      "name": "Ereszcsatorna tisztítás",
+      "shortDescription": "Az ereszcsatornák tisztítása levéltől, szennyeződéstől és lerakódástól, hogy a víz akadálytalanul el tudjon folyni.",
+      "description": "Az ereszcsatorna tisztítás az épület vízelvezető rendszerének karbantartása, amely segít megelőzni az eldugulást és a túlfolyást. A munkafolyamat során a csatornában felgyűlt levél, sár, ágdarab és egyéb lerakódás eltávolítása történik, szükség szerint a lefolyók és könyökök ellenőrzésével együtt. Különösen fontos ez ősszel, nagyobb szeles időszakok után vagy olyan helyszíneken, ahol sok a közeli fa.\n\nMielőtt megrendeli a tisztítást, egyeztesse az eresz hosszát, a hozzáférést, a magasságot és azt, hogy van-e szükség további ellenőrzésre a lefolyórészeknél. Hasznos előre tisztázni azt is, hogy a munkához kell-e létra, emelő vagy más helyszíni előkészítés, és hová kerül a kitakarított hulladék.",
+      "metaTitle": "Ereszcsatorna tisztítás gyors vízelvezetéshez",
+      "metaDescription": "Ereszcsatorna tisztítás levél, sár és lerakódás ellen. Egyeztessen a hozzáférésről, a csatorna hosszáról és a lefolyók ellenőrzéséről.",
+      "keywords": "ereszcsatorna tisztítás, csatornatisztítás ház körül, tetőcsatorna tisztítás, vízelvezető csatorna karbantartás, lefolyó tisztítás",
+      "slug": "ereszcsatorna-tisztitas"
+    },
+    "category:klimatisztitas": {
+      "name": "Klímatisztítás",
+      "shortDescription": "Klímaberendezések tisztítása a por, szennyeződés és lerakódások eltávolításával, a tisztább beltéri levegő és a rendezett működés érdekében.",
+      "description": "A klímatisztítás a beltéri egység olyan karbantartása, amely során a szennyeződések, por és lerakódások eltávolítása történik a burkolt és hozzáférhető felületekről. A munka jellemzően a szűrők, lamellák és a látható belső részek tisztítására terjed ki, hogy a készülék környezete rendezettebb legyen. Fontos a rendszeres állapotellenőrzéshez igazított, óvatos kezelés, különösen lakóterekben és munkahelyeken.\n\nMegrendelés előtt érdemes egyeztetni a készülék típusát, darabszámát, hozzáférhetőségét és azt, hogy milyen mértékű tisztításra van szükség. Fontos lehet előre tisztázni, hogy a munkaterülethez kell-e bútorok mozgatása, cseppvédelem vagy a tisztítás utáni helyreállítás, és hogy a kültéri egység is érintett-e.",
+      "metaTitle": "Klímatisztítás lakásba, irodába, üzletbe",
+      "metaDescription": "Klímatisztítás beltéri egységekhez, por és lerakódás eltávolításával. Egyeztessen a készülék típusáról, darabszámáról és a hozzáférésről.",
+      "keywords": "klímatisztítás, klíma beltéri egység tisztítás, légkondicionáló tisztítás, klíma karbantartás tisztítás, split klíma tisztítás",
+      "slug": "klimatisztitas"
+    },
+    "category:kartevoirtas": {
+      "name": "Kártevőirtás",
+      "shortDescription": "Kártevők elleni beavatkozás lakó-, üzemi vagy tárolóterekben, a fertőzöttség mérséklésére és a terület rendezésére.",
+      "description": "A kártevőirtás olyan szolgáltatás, amelynek célja a nem kívánt rovarok vagy egyéb kártevők jelenlétének csökkentése az érintett területen. A munka lehet megelőző vagy már kialakult probléma kezelése, lakóépületben, melléképületben, pincében, tárolóban vagy más, érintett helyiségben. A megfelelő megoldás mindig a helyszíni helyzethez igazodik, ezért fontos a fertőzés mértékének és az érintett helyek pontos felmérése.\n\nMielőtt megrendeli a munkát, egyeztessen arról, hol és milyen mértékben észlelhető a probléma, milyen helyiségek érintettek, és szükség van-e a terület előkészítésére vagy kiürítésére. Hasznos lehet azt is tisztázni, hogy a kezelés után milyen utólagos takarítás vagy ellenőrzés várható, illetve mely felületeket kell külön védeni.",
+      "metaTitle": "Kártevőirtás lakásba, házba, tárolóba",
+      "metaDescription": "Kártevőirtás lakó- és tárolóterekben, a helyszínhez igazítva. Egyeztesse az érintett területeket, a fertőzöttség mértékét és az előkészítést.",
+      "keywords": "kártevőirtás lakásban, rovarirtás házban, kártevő kezelés tárolóban, fertőtlenítő kártevőirtás, helyszíni kártevőirtás",
+      "slug": "kartevoirtas"
+    },
+    "category:lomtalanitas": {
+      "name": "Lomtalanítás",
+      "shortDescription": "Felesleges bútorok, háztartási tárgyak és nagyobb lomok összegyűjtése és elszállítása rendezett ürítéshez és átláthatóbb térhez.",
+      "description": "A lomtalanítás során a felhalmozódott, már nem használt tárgyak, bútorok és egyéb nagyobb mennyiségű holmik eltávolítása történik az ingatlanból vagy annak egy részéből. A szolgáltatás hasznos lehet költözés, felújítás, hagyatékrendezés vagy egyszerű térfelszabadítás esetén. A munka lényege a gyors, szervezett ürítés és az, hogy a helyiség átláthatóbb, használhatóbb legyen.\n\nMegrendelés előtt érdemes átbeszélni, milyen típusú tárgyak kerülnek elszállításra, milyen mennyiségben, és szükséges-e a nehezebb darabok mozgatása az emeletből vagy a pincéből. Fontos előre tisztázni azt is, hogy a lomok szétválogatása, zsákolása vagy az utólagos takarítás része-e a feladatnak.",
+      "metaTitle": "Lomtalanítás lakásból, házból, pincéből",
+      "metaDescription": "Lomtalanítás felesleges bútorok és nagyobb tárgyak elszállításával. Egyeztesse a mennyiséget, a hozzáférést és a mozgatandó darabokat.",
+      "keywords": "lomtalanítás lakásból, bútor elszállítás, pince lomtalanítás, háztartási lom elszállítás, ingatlan ürítés",
+      "slug": "lomtalanitas"
+    },
+    "category:autocsomagolas-foliazas": {
+      "name": "Autócsomagolás/fóliázás",
+      "shortDescription": "Járművek fóliázása vagy csomagolása esztétikai, védelmi vagy megjelenési célból, a felülethez igazított kivitelezéssel.",
+      "description": "Az autócsomagolás és fóliázás a jármű külső felületének burkolását jelenti dekorációs, védelmi vagy megkülönböztető célból. A munka során fontos a karosszéria állapota, a felület tisztasága és az, hogy a fólia mely részeket fedje le teljesen vagy részlegesen. Ez a megoldás személyautóknál, kereskedelmi járműveknél vagy flották esetén is szóba jöhet, ha egységes megjelenésre van szükség.\n\nA megrendelés előtt érdemes egyeztetni a jármű típusát, a fóliázandó felületeket, a szín- vagy grafikai igényeket és azt, hogy a csomagolás teljes vagy részleges legyen. Fontos tisztázni a felület előkészítését, a beépített elemeket és az esetleges szétszerelési igényeket is, hogy a kivitelezés a járműhöz igazodjon.",
+      "metaTitle": "Autócsomagolás és fóliázás egyedi járművekhez",
+      "metaDescription": "Autócsomagolás és fóliázás személyautóra vagy flottára. Egyeztesse a lefedendő felületeket, a dizájnt és a felület előkészítését.",
+      "keywords": "autófóliázás, autócsomagolás, járműfóliázás, részleges fóliázás autóra, flottafóliázás",
+      "slug": "autocsomagolas-foliazas"
+    },
+    "category:ppf-vedofolia": {
+      "name": "PPF védőfólia",
+      "shortDescription": "Átlátszó karosszériavédelmi fólia, amely segít óvni a fényezést kőfelverődés, apró karcok és mindennapi használati nyomok ellen.",
+      "description": "A PPF védőfólia olyan átlátszó bevonat, amely a fényezett felületek felületvédelmére szolgál, különösen a gyakran igénybe vett zónákon. Jellemzően a lökhárítón, motorháztetőn, sárvédőn, kilincsek körül vagy más sérülékeny részeken alkalmazzák, ahol a kavicsfelverődés és a kisebb karcok gyorsabban megjelennek.\n\nMegrendelés előtt érdemes egyeztetni, mely elemekre kerüljön fólia, milyen legyen a lefedettség, és szükséges-e teljes vagy részleges védelem. Fontos a felület állapota, az előkészítés menete, valamint az, hogy a szélek, illesztések és a karbantartási teendők hogyan alakulnak a használat során.",
+      "metaTitle": "PPF védőfólia autófényezéshez és karosszériához",
+      "metaDescription": "Átlátszó PPF védőfólia a fényezés védelmére kőfelverődés és karcok ellen. Egyeztesse a lefedett elemeket és a kivitelezést.",
+      "keywords": "ppf védőfólia, autó fényezésvédő fólia, karosszéria fóliázás, kőfelverődés elleni védelem, autó fólia védelem",
+      "slug": "ppf-vedofolia"
+    },
+    "category:autouveg-sotetites": {
+      "name": "Autóüveg sötétítés",
+      "shortDescription": "Fóliázási megoldás az oldalsó és hátsó üvegekre, amely javíthatja a komfortérzetet, a belátás csökkentését és az utastér védelmét.",
+      "description": "Az autóüveg sötétítés során speciális fólia kerül az üvegekre, hogy csökkentse a közvetlen benapozást és a belátást. A szolgáltatás személyautóknál, haszonjárműveknél és egyes speciális üvegfelületeknél is szóba jöhet, a kívánt árnyalat és fedettség szerint.\n\nMunkakezdés előtt egyeztetni kell, mely üvegek érintettek, milyen sötétítési szintre van szükség, és hogyan történik az előkészítés. Érdemes tisztázni a fólia típusát, az esetleges rétegek számát, valamint azt is, hogy az autó használata után milyen tisztítási és száradási útmutatásokat kell követni.",
+      "metaTitle": "Autóüveg sötétítés fóliázással, személyre szabva",
+      "metaDescription": "Autóüveg sötétítés a komfortosabb utastérért és a nagyobb belátáscsökkentésért. Egyeztesse az üvegeket, árnyalatot és fóliatípust.",
+      "keywords": "autóüveg sötétítés, autóüveg fóliázás, ablakfólia autóra, hátsó üveg sötétítés, oldalsó üveg fólia",
+      "slug": "autouveg-sotetites"
+    },
+    "category:jegkar-horpadasjavitas-pdr": {
+      "name": "Jégkár- és horpadásjavítás (PDR)",
+      "shortDescription": "Festékroncsolás nélküli horpadásjavítás kisebb jégkárok és parkolási sérülések esetén, ha a lemez állapota ezt lehetővé teszi.",
+      "description": "A PDR eljárás célja a kisebb horpadások és jégkárok javítása a fényezés megbontása nélkül. Ezt gyakran használják parkolási benyomódásoknál, ajtónyomoknál vagy jégeső okozta apró sérüléseknél, amikor a karosszéria formája visszaállítható.\n\nA munka előtt célszerű pontosan átbeszélni a sérülések számát, elhelyezkedését és mélységét, mert ezek befolyásolják a javítás módját. Fontos tisztázni, mely elemekhez férhető hozzá a javítás során, szükség van-e bontásra, és milyen végső felületre lehet számítani a karosszéria állapota alapján.",
+      "metaTitle": "Jégkár- és horpadásjavítás PDR technológiával",
+      "metaDescription": "Festékroncsolás nélküli horpadásjavítás jégkár és kisebb benyomódások esetén. Egyeztesse a sérüléseket, hozzáférést és javítási módot.",
+      "keywords": "jégkár javítás pdr, horpadásjavítás fényezés nélkül, benyomódás javítás autón, parkolási horpadás javítás, karosszéria pdr",
+      "slug": "jegkar-horpadasjavitas-pdr"
+    },
+    "category:fenyszoro-polirozas": {
+      "name": "Fényszóró polírozás",
+      "shortDescription": "Elszürkült vagy bemattult fényszórók felújítása, amely javíthatja a látványt és a fényáteresztést a mindennapi közlekedésben.",
+      "description": "A fényszóró polírozás a bemattult, sárgult vagy karcos lámpaburák felületének megújítását szolgálja. Ez a kezelés segíthet helyreállítani a tisztább megjelenést és az egyenletesebb fényáteresztést, különösen idősebb járműveknél.\n\nMunka előtt egyeztetni kell, mennyire sérült a burák felülete, szükséges-e utókezelés vagy védőréteg, és milyen eredmény várható az adott állapotnál. Fontos tisztázni azt is, hogy egy vagy mindkét fényszóró érintett-e, illetve hogy a polírozás mellett szükség van-e további felületvédelemre.",
+      "metaTitle": "Fényszóró polírozás bemattult lámpaburákhoz",
+      "metaDescription": "Fényszóró polírozás sárgult, karcos vagy bemattult lámpákhoz. Egyeztesse az állapotot, az utókezelést és a várható felújítási eredményt.",
+      "keywords": "fényszóró polírozás, lámpabura felújítás, bemattult fényszóró javítás, autólámpa polírozás, sárgult fényszóró helyreállítás",
+      "slug": "fenyszoro-polirozas"
+    },
+    "category:keramia-bevonat": {
+      "name": "Kerámia bevonat",
+      "shortDescription": "Felületvédelmi bevonat autófényezésre, amely javíthatja a vízlepergetést és megkönnyítheti a rendszeres tisztítást.",
+      "description": "A kerámia bevonat a külső karosszériafelületek védelmét és esztétikusabb ápolhatóságát szolgálja. A kezelés a felület előkészítésével kezdődik, majd egy vékony védőréteg kerül a fényezésre, amely segíthet a szennyeződések tapadásának csökkentésében.\n\nMegrendelés előtt érdemes átbeszélni, milyen felületekre kerül a bevonat, szükséges-e előzetes polírozás, és milyen előkészítési állapotban kell átadni az autót. Fontos tisztázni a kezelendő elemeket, a karbantartási szokásokat, valamint azt, hogy a bevonat mely részekre terjed ki a kívánt védelem szerint.",
+      "metaTitle": "Kerámia bevonat autófényezésre és karosszériára",
+      "metaDescription": "Kerámia bevonat az autó külső felületeire a könnyebb tisztításért és a vízlepergetésért. Egyeztesse az előkészítést és a fedett részeket.",
+      "keywords": "kerámia bevonat, autó kerámiázás, fényezés védelem bevonattal, vízlepergető autóbevonat, karosszéria bevonat",
+      "slug": "keramia-bevonat"
+    },
+    "category:autokarpit-tisztitas": {
+      "name": "Autókárpit tisztítás",
+      "shortDescription": "Ülések, szőnyegek és belső textilfelületek tisztítása, amely segíthet eltávolítani a hétköznapi szennyeződéseket és foltokat.",
+      "description": "Az autókárpit tisztítás a beltér textil- és kárpitfelületeinek alapos tisztítására irányul. Ide tartozhatnak az ülések, ajtóbetétek, szőnyegek és más, használat során szennyeződő felületek, ahol por, foltok vagy kellemetlen szennyeződések jelennek meg.\n\nA munka előtt egyeztesse, mely belső elemek tisztítása szükséges, milyen mértékű szennyeződésről van szó, és szükséges-e extra foltkezelés vagy szárítási idő. Fontos tisztázni az anyagtípust, az érzékeny részeket és azt is, hogy mely felületek tartoznak a tisztítási körbe.",
+      "metaTitle": "Autókárpit tisztítás ülésekhez és beltérhez",
+      "metaDescription": "Autókárpit tisztítás textil ülésekhez, szőnyegekhez és beltéri felületekhez. Egyeztesse a kezelt részeket és a foltkezelés igényét.",
+      "keywords": "autókárpit tisztítás, autó beltér tisztítás, ülés tisztítás autóban, szőnyegtisztítás autó, kárpittisztítás személyautó",
+      "slug": "autokarpit-tisztitas"
+    },
+    "category:autokarpitozas-kormanyborozes": {
+      "name": "Autókárpitozás és kormánybőrözés",
+      "shortDescription": "Belső kárpitok javítása, újrahúzása vagy esztétikai felújítása, beleértve a kopott kormány bőrözését is.",
+      "description": "Az autókárpitozás és kormánybőrözés a jármű beltéri felületeinek felújítására szolgál, ha az anyag elhasználódott, sérült vagy esztétikailag megújításra szorul. Ide tartozhatnak ülések, panelek, díszbetétek és a kopott kormányfelület borításai is.\n\nMunkakezdés előtt egyeztetni kell a javítandó elemeket, az anyagválasztást, a szín- és varrási megoldásokat, valamint azt, hogy részleges javítás vagy teljes felújítás szükséges. Fontos tisztázni a meglévő állapotot és a kívánt végeredményt, hogy a beltér megjelenése és használhatósága megfelelő legyen.",
+      "metaTitle": "Autókárpitozás és kormánybőrözés beltéri felújításhoz",
+      "metaDescription": "Autókárpitozás és kormánybőrözés kopott, sérült beltéri elemekhez. Egyeztesse az anyagot, a varrást és a javítandó részeket.",
+      "keywords": "autókárpitozás, kormánybőrözés, autó belső felújítás, ülés újrahúzás, belső kárpit javítás",
+      "slug": "autokarpitozas-kormanyborozes"
+    },
+    "category:alvazvedelem": {
+      "name": "Alvázvédelem",
+      "shortDescription": "Az autó alvázának védelme a nedvesség, szennyeződés és úthasználatból eredő károsodások hatásainak mérséklésére.",
+      "description": "Az alvázvédelem a jármű alsó szerkezeti részeinek felületkezelését jelenti, amely segíthet óvni az alvázat a nedvesség, sár, kavics és egyéb használati terhelések ellen. Ez különösen hasznos lehet olyan autóknál, amelyek sokat futnak változatos útviszonyok között.\n\nA munka előtt érdemes egyeztetni az alváz állapotát, az előkészítés módját és azt, hogy mely részek kerülnek kezelésre. Fontos tisztázni, szükséges-e tisztítás vagy előzetes rozsdakezelés, illetve hogy a védelem milyen területekre terjed ki a szerkezeten belül és kívül.",
+      "metaTitle": "Alvázvédelem autókhoz, felületkezeléssel",
+      "metaDescription": "Alvázvédelem az autó alsó részeinek felületkezelésére. Egyeztesse az állapotot, az előkészítést és a kezelendő alvázrészeket.",
+      "keywords": "alvázvédelem, autó alvázkezelés, alváz rozsda elleni védelem, alsó rész védelem autóra, alvázfelület kezelés",
+      "slug": "alvazvedelem"
+    },
+    "category:gumiszerviz-gumihotel": {
+      "name": "Gumiszerviz és gumihotel",
+      "shortDescription": "Kerék- és gumiszolgáltatás szezonális cseréhez, tároláshoz és alapellenőrzéshez, hogy az abroncsok rendezetten várják a következő szezont.",
+      "description": "A gumiszerviz és gumihotel olyan szolgáltatáskör, amely a gumik szezonális cseréjét, ellenőrzését és tárolását foglalhatja magában. Hasznos lehet azoknak, akik szeretnék az abroncsokat megfelelően elhelyezve, rendszerezve és a következő használatra előkészítve tartani.\n\nMegrendelés előtt tisztázza, hogy csak csere, tárolás vagy mindkettő szükséges, továbbá milyen állapotban adják át a kerekeket. Fontos egyeztetni a méreteket, a felni jelenlétét, az esetleges jelölést és azt is, milyen átadás-átvételi feltételekkel történik a tárolás.",
+      "metaTitle": "Gumiszerviz és gumihotel szezonális abroncsváltáshoz",
+      "metaDescription": "Gumiszerviz és gumihotel gumiabroncsok cseréjéhez, tárolásához és ellenőrzéséhez. Egyeztesse a méretet, a tárolást és az átadást.",
+      "keywords": "gumiszerviz, gumihotel, szezonális gumicsere, abroncs tárolás, kerékcsere szolgáltatás",
+      "slug": "gumiszerviz-gumihotel"
+    },
+    "category:futomu-beallitas": {
+      "name": "Futómű beállítás",
+      "shortDescription": "A kerekek és a futómű geometriájának ellenőrzése és beállítása, amely segíthet az egyenesfutás és az egyenletes kopás javításában.",
+      "description": "A futómű beállítás során a kerekek szögállását és a futómű geometriáját ellenőrzik, majd szükség szerint korrigálják. Ez befolyásolhatja az autó stabilitását, kormányérzetét és az abroncsok kopási mintázatát, ezért hasznos lehet szezonváltás, szerelés vagy rendellenes viselkedés után.\n\nMunkakezdés előtt érdemes egyeztetni, milyen tünet miatt szükséges a beállítás, történt-e korábbi javítás, és kell-e kiegészítő ellenőrzés. Fontos tisztázni, hogy csak első tengelyről vagy teljes geometriai beállításról van szó, valamint hogy a jármű milyen állapotban érkezik a méréshez.",
+      "metaTitle": "Futómű beállítás egyenesfutáshoz és pontos kezeléshez",
+      "metaDescription": "Futómű beállítás a kerekek geometriájának ellenőrzésére és korrigálására. Egyeztesse a tengelyeket, a tüneteket és a mérési igényt.",
+      "keywords": "futómű beállítás, kerékgeometria állítás, futómű ellenőrzés, első futómű beállítás, autó kormányszög állítás",
+      "slug": "futomu-beallitas"
+    },
+    "category:autoklima-toltes": {
+      "name": "Airco vullen",
+      "shortDescription": "Bijvullen en controleren van aircogas voor een goed werkende autoklimaatinstallatie en een comfortabel interieur.",
+      "description": "Airco vullen houdt in dat het koudemiddelniveau van de auto wordt gecontroleerd en zo nodig aangevuld. Vaak wordt tegelijk gekeken naar de werking van de compressor, drukwaarden en de algemene conditie van het systeem, zodat de airco weer efficiënt kan koelen en ontvochtigen.\n\nLeg vooraf vast welk koudemiddel wordt gebruikt, of er eerst een diagnose of lektest nodig is en of filters of andere slijtageonderdelen apart worden bekeken. Spreek ook af wat er precies is inbegrepen in de controle, zodat je weet welke werkzaamheden binnen de opdracht vallen.",
+      "metaTitle": "Airco vullen voor auto | Koel comfort behouden",
+      "metaDescription": "Laat het koudemiddel van de autoairco controleren en bijvullen. Handig voor koeling, ontvochtiging en een comfortabel interieur.",
+      "keywords": "auto airco vullen, koudemiddel bijvullen auto, airco controle auto, autoklimaat bijvullen, airco service auto",
+      "slug": "airco-vullen"
+    },
+    "category:chiptuning": {
+      "name": "Chiptuning",
+      "shortDescription": "Softwarematige aanpassing van de motorelectronica voor andere rijbeleving, respons en afstemming op gebruik.",
+      "description": "Chiptuning is het aanpassen van de software in de motorregeling om de afstelling van de auto te wijzigen. Daarbij kunnen gaspedaalrespons, trekkracht en rijgedrag anders aanvoelen, afhankelijk van het voertuig en de gekozen afstemming.\n\nSpreek vooraf af welke aanpassingen worden gedaan, of de originele software bewaard blijft en hoe de auto na de wijziging wordt getest. Laat ook vastleggen wat de opdracht precies omvat, zodat duidelijk is welke instellingen worden aangepast en welke onderdelen buiten de werkzaamheden vallen.",
+      "metaTitle": "Chiptuning voor auto | Software afstellen",
+      "metaDescription": "Laat de motorsoftware van je auto afstemmen op ander rijgedrag en respons. Bespreek vooraf de gewenste aanpassingen en testmomenten.",
+      "keywords": "chiptuning auto, motorsoftware aanpassen, performance tuning auto, ecu afstellen, software optimalisatie auto",
+      "slug": "chiptuning"
+    },
+    "category:dpf-tisztitas": {
+      "name": "DPF-reiniging",
+      "shortDescription": "Reiniging van het roetfilter voor betere doorstroming en minder storingsgevoelige uitlaatgasafhandeling.",
+      "description": "DPF-reiniging is bedoeld om een vervuild roetfilter te herstellen zonder direct tot vervanging over te gaan. Afhankelijk van de situatie kan het filter worden gedemonteerd of ter plaatse worden behandeld, met aandacht voor drukverschil, regeneratie en eventuele foutcodes.\n\nBespreek vooraf hoe de vervuiling wordt vastgesteld, of in- en uitbouw nodig is en welke controles na de reiniging worden gedaan. Leg ook vast wat precies inbegrepen is, zodat je weet of de diagnose, reiniging en nacontrole samen worden uitgevoerd.",
+      "metaTitle": "DPF-reiniging auto | Roetfilter laten reinigen",
+      "metaDescription": "Laat het roetfilter van je auto reinigen bij vervuiling of verminderde doorstroming. Bespreek vooraf diagnose, aanpak en nacontrole.",
+      "keywords": "dpf reiniging auto, roetfilter reinigen, dpf schoonmaken, uitlaat filter reinigen, dpf service auto",
+      "slug": "dpf-reiniging"
+    },
+    "category:automata-valto-olajcsere": {
+      "name": "Automaatbak olie verversen",
+      "shortDescription": "Verversing van de olie in de automatische transmissie voor soepele schakeling en betere smering.",
+      "description": "Automaatbak olie verversen betreft het vervangen of verversen van de transmissieolie in een automatische versnellingsbak. Daarbij kan ook worden gekeken naar filter, carterpakking en eventuele vervuiling in de bak, zodat de transmissie goed blijft functioneren.\n\nSpreek vooraf af welk type olie wordt gebruikt, of het om gedeeltelijke of volledige verversing gaat en of onderdelen zoals filter of pakking apart worden meegenomen. Laat ook vastleggen welke controles na afloop worden gedaan, zodat duidelijk is wat binnen de service valt.",
+      "metaTitle": "Automaatbak olie verversen | Transmissie onderhoud",
+      "metaDescription": "Laat de olie van je automatische versnellingsbak tijdig verversen. Bespreek vooraf olie-type, aanpak en eventuele extra controle.",
+      "keywords": "automaatbak olie verversen, transmissieolie verversen auto, automaat onderhoud, olie automatische versnellingsbak, automaat service",
+      "slug": "automaatbak-olie-verversen"
+    },
+    "category:automentes-laweta": {
+      "name": "Autopechvervoer/laweta",
+      "shortDescription": "Veilig vervoeren of bergen van een voertuig bij pech, stilstand of ongeschikte rijconditie.",
+      "description": "Autopechvervoer met laweta wordt ingezet om een auto te verplaatsen wanneer verder rijden niet mogelijk of niet wenselijk is. Dat kan gaan om transport naar een garage, thuisadres of andere locatie, afhankelijk van de situatie en het type voertuig.\n\nStem vooraf af waar het voertuig wordt opgehaald en afgeleverd, welke toestand het voertuig heeft en of extra hulpmiddelen nodig zijn voor laden of lossen. Leg ook vast wat er precies wordt vervoerd en welke handelingen bij de opdracht horen, zodat er geen misverstand ontstaat over de uitvoering.",
+      "metaTitle": "Autopechvervoer/laweta | Voertuig veilig laten vervoeren",
+      "metaDescription": "Laat een auto bij pech of stilstand veilig vervoeren met laweta. Bespreek vooraf ophaaladres, afleverlocatie en de situatie van het voertuig.",
+      "keywords": "autopechvervoer laweta, auto laten vervoeren, voertuig bergen, sleepdienst auto, transport bij pech",
+      "slug": "autopechvervoer-laweta"
+    },
+    "category:autouveg-csere": {
+      "name": "Autoruit vervangen",
+      "shortDescription": "Vervanging van een beschadigde autoruit met passende montage en controle van afdichting en zicht.",
+      "description": "Autoruit vervangen betekent dat een gebarsten of beschadigde ruit wordt uitgebouwd en door een passende nieuwe ruit wordt vervangen. Daarbij is aandacht nodig voor de juiste passing, afdichting en eventuele onderdelen zoals lijmrand, sensoren of sierlijsten.\n\nSpreek vooraf af welke ruit wordt vervangen, of aanvullende onderdelen nodig zijn en hoe de montage wordt gecontroleerd na plaatsing. Leg ook vast wat precies in de opdracht zit, zodat duidelijk is of demontage, montage en afwerking allemaal worden meegenomen.",
+      "metaTitle": "Autoruit vervangen | Ruitmontage en afwerking",
+      "metaDescription": "Laat een beschadigde autoruit vervangen en correct monteren. Bespreek vooraf type ruit, eventuele extra onderdelen en de afwerking.",
+      "keywords": "autoruit vervangen, autoruit montage, voorruit vervangen auto, autoglas vervangen, ruit reparatie auto",
+      "slug": "autoruit-vervangen"
+    },
+    "category:autokulcs-programozas": {
+      "name": "Autosleutel programmeren",
+      "shortDescription": "Het inleren of programmeren van een autosleutel voor passende toegang en startfunctie van het voertuig.",
+      "description": "Autosleutel programmeren houdt in dat een sleutel of afstandsbediening wordt gekoppeld aan het voertuig. Dit kan nodig zijn bij een extra sleutel, een vervangende sleutel of wanneer een bestaande sleutel opnieuw moet worden ingeleerd.\n\nSpreek vooraf af om welk type sleutel het gaat, welke functies moeten werken en of alleen programmeren of ook slijpen nodig is. Leg ook vast welke controles worden gedaan na het programmeren, zodat duidelijk is wat binnen de opdracht valt.",
+      "metaTitle": "Autosleutel programmeren | Sleutel inleren voor je auto",
+      "metaDescription": "Laat een autosleutel programmeren of inleren voor toegang en startfunctie. Bespreek vooraf het type sleutel en de gewenste functies.",
+      "keywords": "autosleutel programmeren, autosleutel inleren, sleutel coderen auto, autosleutel bijmaken, sleutel service auto",
+      "slug": "autosleutel-programmeren"
+    },
+    "category:autohifi-szereles": {
+      "name": "Autohifi montage",
+      "shortDescription": "Inbouw en aansluiting van audiosystemen, speakers en accessoires voor beter geluid in de auto.",
+      "description": "Autohifi montage omvat het plaatsen en aansluiten van audio-onderdelen zoals radio, speakers, versterker of subwoofer. Daarbij is aandacht nodig voor bekabeling, pasvorm, voeding en afstelling, zodat het systeem netjes en functioneel wordt ingebouwd.\n\nBespreek vooraf welke componenten worden gemonteerd, of bestaande onderdelen worden hergebruikt en hoe de bekabeling wordt weggewerkt. Laat ook vastleggen of afregeling en functietest onderdeel zijn van de opdracht, zodat helder is wat je kunt verwachten.",
+      "metaTitle": "Autohifi montage | Audio-inbouw voor de auto",
+      "metaDescription": "Laat speakers, radio of versterker vakkundig inbouwen. Stem vooraf af welke onderdelen worden geplaatst en hoe de installatie wordt getest.",
+      "keywords": "autohifi montage, auto speakers inbouwen, autoradio installeren, versterker auto inbouwen, subwoofer montage auto",
+      "slug": "autohifi-montage"
+    },
+    "category:motorkerekpar-szerviz": {
+      "name": "Motorfietsservice",
+      "shortDescription": "Onderhoud en controle van motorfietsen voor veilig rijgedrag, betrouwbare werking en tijdige slijtagebewaking.",
+      "description": "Motorfietsservice bestaat uit onderhouds- en controlewerkzaamheden aan de motor, zoals vloeistoffen, remmen, aandrijving, banden en algemene technische staat. Afhankelijk van de motor en de klacht kan de service gericht zijn op preventief onderhoud of op het oplossen van een specifiek probleem.\n\nSpreek vooraf af welke punten worden gecontroleerd, welke onderdelen eventueel vervangen moeten worden en of een proefrit of extra diagnose nodig is. Laat ook vastleggen wat precies binnen het onderhoud valt, zodat duidelijk is welke werkzaamheden zijn inbegrepen.",
+      "metaTitle": "Motorfietsservice | Onderhoud en controle voor motoren",
+      "metaDescription": "Laat je motorfiets onderhouden en technisch controleren. Bespreek vooraf welke punten worden nagekeken en welke werkzaamheden nodig zijn.",
+      "keywords": "motorfietsservice, motor onderhoud, motor technische controle, motor reparatie, onderhoud motorfiets",
+      "slug": "motorfietsservice"
+    },
+    "category:teherauto-mechanika": {
+      "name": "Vrachtwagenmechaniek",
+      "shortDescription": "Mechanische service en reparatie voor vrachtwagens, gericht op betrouwbaarheid, veiligheid en inzetbaarheid.",
+      "description": "Vrachtwagenmechaniek omvat onderhoud, diagnose en reparaties aan mechanische systemen van vrachtwagens. Denk aan motor, remmen, ophanging, aandrijving en andere onderdelen die van invloed zijn op veilig en betrouwbaar gebruik in dagelijks transport.\n\nBespreek vooraf welk voertuig het betreft, welke klacht of onderhoudsvraag speelt en welke onderdelen mogelijk aandacht vragen. Leg ook vast hoe de diagnose wordt uitgevoerd en wat precies in de opdracht zit, zodat duidelijk is welke werkzaamheden worden meegenomen.",
+      "metaTitle": "Vrachtwagenmechaniek | Onderhoud en reparatie",
+      "metaDescription": "Laat vrachtwagens technisch onderhouden en repareren. Bespreek vooraf de klacht, diagnose en welke mechanische werkzaamheden nodig zijn.",
+      "keywords": "vrachtwagenmechaniek, vrachtwagen onderhoud, truck reparatie, mechanische service vrachtwagen, bedrijfswagen techniek",
+      "slug": "vrachtwagenmechaniek"
+    },
+    "category:kamionmoso": {
+      "name": "Vrachtwagenwasstraat",
+      "shortDescription": "Professionele wasservice voor vrachtwagens, trekkers en trailers, met aandacht voor cabine, opbouw en wielkasten volgens de gewenste reinigingsaanpak.",
+      "description": "Een vrachtwagenwasstraat richt zich op het reinigen van trucks, trekkers, trailers en andere bedrijfswagens, zowel buitenzijde als relevante details zoals velgen, chassis en wielkasten. Afhankelijk van de locatie kan het gaan om een vaste wasstraat of een mobiele reinigingsservice voor wagenparken. De aanpak wordt afgestemd op de vervuiling, het voertuigtype en de gewenste frequentie van onderhoud.\n\nBespreek vooraf welke voertuigtypes worden meegenomen, welke delen wel of niet gereinigd moeten worden en of er extra aandacht nodig is voor reclamebelettering, kwetsbare onderdelen of hardnekkig vuil. Leg ook vast hoe de planning, toegang tot het voertuig en de gewenste droog- of afwerkservice worden geregeld.",
+      "metaTitle": "Vrachtwagenwasstraat voor trucks, trekkers en trailers",
+      "metaDescription": "Reiniging van vrachtwagens, trekkers en trailers. Stem vooraf voertuigtype, reinigingsniveau, bereikbaarheid en afwerking af.",
+      "keywords": "vrachtwagen laten wassen, truck wasstraat, reiniging van trailers, bedrijfswagen schoonmaken, vrachtwagenreiniging",
+      "slug": "vrachtwagenwasstraat"
+    },
+    "category:roncsauto-felvasarlas-bontas": {
+      "name": "Autowrak opkoop en demontage",
+      "shortDescription": "Opkoop en demontage van beschadigde of afgeschreven auto’s, inclusief afhandeling van onderdelen, transport en praktische overdracht.",
+      "description": "Deze categorie omvat de opkoop van autowrakken en de demontage van voertuigen voor onderdelen, recycling of verdere verwerking. Het kan gaan om auto’s die niet meer rijden, zwaar beschadigd zijn of economisch niet meer rendabel zijn om te herstellen. Vaak speelt transport een rol, bijvoorbeeld ophalen op locatie of afvoer naar een verwerkingspunt.\n\nMaak vooraf duidelijk om welk voertuig het gaat, welke documenten of voertuiggegevens beschikbaar zijn en of onderdelen apart behouden moeten blijven. Spreek ook af hoe de afhandeling van het wrak, het ophalen, de demontage en de overdracht praktisch worden uitgevoerd.",
+      "metaTitle": "Autowrak opkoop en demontage",
+      "metaDescription": "Opkoop en demontage van autowrakken. Bespreek voertuigstaat, onderdelen, transport en overdracht vooraf helder.",
+      "keywords": "autowrak opkopen, auto slopen, demontage van auto, sloopauto laten ophalen, onderdelen auto demonteren",
+      "slug": "autowrak-opkoop-en-demontage"
+    },
+    "category:szonyegbolt-es-ertekesites": {
+      "name": "Tapijtwinkel en verkoop",
+      "shortDescription": "Verkoop van tapijten, karpetten en vloerkleden met keuzehulp voor materiaal, maat, stijl en toepassing in huis of kantoor.",
+      "description": "Een tapijtwinkel biedt tapijten en vloertextiel in uiteenlopende materialen, kleuren, structuren en afmetingen. De focus ligt vaak op advies over gebruik, onderhoud en de juiste afwerking voor woonkamers, gangen, slaapkamers of projectruimtes. Ook maatwerk of passend snijwerk kan onderdeel zijn van de service.\n\nLeg vooraf vast welk type tapijt u zoekt, welke afmetingen nodig zijn en of u hulp wilt bij inmeten, leggen of afwerken. Bespreek ook de gewenste slijtvastheid, onderhoudsvereisten en de toepassing per ruimte zodat het aanbod goed aansluit op het gebruik.",
+      "metaTitle": "Tapijtwinkel en verkoop voor woning of project",
+      "metaDescription": "Tapijten, karpetten en vloerkleden in diverse stijlen. Bepaal vooraf maat, materiaal, toepassing en gewenste afwerking.",
+      "keywords": "tapijtwinkel, vloerkleed kopen, karpet op maat, tapijt voor woonkamer, vloertextiel verkoop",
+      "slug": "tapijtwinkel-en-verkoop"
+    },
+    "category:haztol-hazig-szonyegmosas": {
+      "name": "Aan huis tapijtreiniging",
+      "shortDescription": "Tapijtreiniging op locatie of met ophaalservice, geschikt voor vaste vloerkleden en losse tapijten met praktische afstemming.",
+      "description": "Aan huis tapijtreiniging is bedoeld voor het reinigen van tapijten en vloerkleden zonder dat u alles zelf hoeft te vervoeren. Afhankelijk van de aanpak gebeurt het reinigen ter plaatse of wordt het tapijt opgehaald en later teruggebracht. Dit is handig bij grote, zware of kwetsbare tapijten en bij situaties waarin planning en transport belangrijk zijn.\n\nSpreek vooraf af om welk type tapijt het gaat, welke vlekken of vervuiling aanwezig zijn en of het tapijt los ligt of vast is geplaatst. Bespreek daarnaast de ophaal- en terugbezorging, droogtijd en eventuele bijzonderheden zoals gevoelige vezels of een speciale ondergrond.",
+      "metaTitle": "Aan huis tapijtreiniging en ophaalservice",
+      "metaDescription": "Tapijtreiniging op locatie of met ophalen en terugbrengen. Stem type tapijt, vervuiling, planning en droogtijd vooraf af.",
+      "keywords": "tapijt laten reinigen aan huis, tapijt ophalen en reinigen, vloerkleed reinigen op locatie, tapijtreiniging met ophaalservice",
+      "slug": "aan-huis-tapijtreiniging"
+    },
+    "category:karpittisztitas-vegytisztitas": {
+      "name": "Bekleding- en stomerijreiniging",
+      "shortDescription": "Reiniging van meubelbekleding, stoffen oppervlakken en delicate textielen met afgestemde methode voor materiaal en vervuiling.",
+      "description": "Deze categorie omvat het reinigen van bekleding en textiel met methoden zoals diepe reiniging, vlekbehandeling of stomerijreiniging, afhankelijk van het materiaal. Denk aan banken, stoelen, bureaustoelen, matrassen en andere stoffen oppervlakken. Het doel is het verwijderen van vuil, geurtjes en gebruikssporen met een aanpak die past bij de vezel en de afwerking.\n\nBespreek vooraf welk materiaal het is, welke vlekken of klachten er zijn en of er speciale gevoeligheden spelen, zoals krimp of kleurverlies. Leg ook vast welke onderdelen worden behandeld, hoe lang het drogen duurt en of de reiniging op locatie of elders plaatsvindt.",
+      "metaTitle": "Bekleding- en stomerijreiniging voor textiel",
+      "metaDescription": "Reiniging van banken, stoelen, matrassen en textiel. Bespreek materiaal, vlekken, methode en droogtijd vooraf.",
+      "keywords": "bank laten reinigen, bekleding reinigen, stomerijreiniging textiel, matras reinigen, stoffen meubels schoonmaken",
+      "slug": "bekleding-en-stomerijreiniging"
+    },
+    "category:viragbolt-es-florista": {
+      "name": "Bloemenwinkel en florist",
+      "shortDescription": "Verse bloemen, boeketten en bloemwerk voor dagelijks gebruik, gelegenheden en maatwerk, met keuze in stijl en samenstelling.",
+      "description": "Een bloemenwinkel en florist verzorgt boeketten, bloemstukken, losse bloemen en seizoensgebonden bloemwerk voor particuliere en zakelijke toepassingen. De service kan variëren van eenvoudig dagelijks assortiment tot maatwerk voor een feest, herdenking of decoratie. Ook kleurgebruik, stijl en presentatie spelen vaak een belangrijke rol.\n\nBespreek vooraf de gelegenheid, gewenste kleuren, formaat en eventuele levering of afhaling. Geef ook aan of u een klassiek, modern of juist natuurlijk bloemstuk wilt, zodat de samenstelling en afwerking goed aansluiten op het doel.",
+      "metaTitle": "Bloemenwinkel en florist voor boeketten en bloemwerk",
+      "metaDescription": "Boeketten, bloemstukken en maatwerk bloemwerk voor elke gelegenheid. Kies vooraf stijl, kleur, formaat en levering.",
+      "keywords": "bloemenwinkel, boeket bestellen, florist bloemwerk, bloemstuk op maat, verse bloemen kopen",
+      "slug": "bloemenwinkel-en-florist"
+    },
+    "category:szobai-novenyek": {
+      "name": "Kamerplanten",
+      "shortDescription": "Kamerplanten voor woon- en werkruimtes, met variatie in formaat, lichtbehoefte en onderhoudsniveau voor elk interieur.",
+      "description": "Kamerplanten brengen groen in huis, kantoor of andere binnenruimtes en zijn verkrijgbaar in allerlei soorten, maten en groeivormen. De keuze hangt vaak af van lichtinval, temperatuur, waterbehoefte en de beschikbare plek. Sommige planten zijn decoratief en compact, andere zijn juist geschikt als blikvanger.\n\nLeg vooraf vast welke ruimte de plant krijgt, hoeveel licht er is en hoeveel onderhoud u zelf wilt doen. Bespreek ook de gewenste potmaat, of u direct een passende pot zoekt en of advies over verzorging, verpotten of combinatie met andere planten gewenst is.",
+      "metaTitle": "Kamerplanten voor huis, kantoor en interieur",
+      "metaDescription": "Kamerplanten in diverse soorten en maten voor binnen. Kies op licht, onderhoud, potmaat en gewenste uitstraling.",
+      "keywords": "kamerplanten kopen, planten voor binnen, kantoorplanten, onderhoudsvriendelijke kamerplant, interieurplanten",
+      "slug": "kamerplanten"
+    },
+    "category:kerti-viragok": {
+      "name": "Tuinbloemen",
+      "shortDescription": "Tuinbloemen voor borders, perken en potten, afgestemd op seizoen, standplaats en gewenste kleurwerking in de tuin.",
+      "description": "Tuinbloemen worden gebruikt om borders, perken, bakken en terrassen kleur en structuur te geven. De keuze hangt af van zon of schaduw, bodemomstandigheden, bloeiperiode en onderhoudsbehoefte. Er zijn soorten voor een lange bloei, een uitgesproken seizoenseffect of juist een natuurlijke uitstraling.\n\nBepaal vooraf waar de planten komen te staan, welke bloeiperiode u zoekt en hoeveel verzorging haalbaar is. Bespreek ook de combinatie met andere beplanting, de gewenste hoogte en kleur en of u advies wilt over aanplant en verzorging.",
+      "metaTitle": "Tuinbloemen voor borders, potten en perken",
+      "metaDescription": "Tuinbloemen voor zon, schaduw en seizoen. Stem standplaats, bloei, hoogte en onderhoud vooraf af voor het beste resultaat.",
+      "keywords": "tuinbloemen kopen, bloemen voor border, bloeiende tuinplanten, seizoensbloemen tuin, tuinbeplanting",
+      "slug": "tuinbloemen"
+    },
+    "category:diszcserjek-es-bokrok": {
+      "name": "Sierstruiken en heesters",
+      "shortDescription": "Sierstruiken en heesters voor tuinen en erfafscheidingen, met keuze op vorm, bloei, groei en onderhoud.",
+      "description": "Sierstruiken en heesters zorgen voor structuur, volume en seizoenssfeer in de tuin. Ze kunnen dienen als solitair, als onderdeel van een border of als groene afbakening. De juiste keuze hangt af van standplaats, bodem, gewenste hoogte en de mate van snoei en onderhoud die u wilt uitvoeren.\n\nSpreek vooraf af welke functie de beplanting moet hebben, hoe groot de struiken mogen worden en of bloei, bladkleur of privacy belangrijker is. Bespreek ook de gewenste plantafstand, onderhoudsbehoefte en combinaties met andere tuinplanten.",
+      "metaTitle": "Sierstruiken en heesters voor tuin en erf",
+      "metaDescription": "Sierstruiken en heesters voor structuur, privacy en bloei. Kies vooraf hoogte, standplaats, onderhoud en functie.",
+      "keywords": "sierstruiken kopen, heesters voor tuin, bloeiende struiken, groenblijvende heester, tuinstruiken",
+      "slug": "sierstruiken-en-heesters"
+    },
+    "category:tuzifa-pellet-szallitas": {
+      "name": "Hout- en pelletbezorging",
+      "shortDescription": "Levering van haardhout en pellets voor verwarming, met afstemming op hoeveelheid, verpakking, lossing en bereikbaarheid.",
+      "description": "Hout- en pelletbezorging richt zich op het leveren van brandstof voor kachels, haarden en pelletinstallaties. Het kan gaan om gestapeld haardhout, zakgoed of bulkverpakking van pellets, afhankelijk van de gewenste toepassing. Ook de manier van bezorgen en het lossen op locatie zijn vaak belangrijk voor een soepele levering.\n\nBespreek vooraf de benodigde hoeveelheid, de soort brandstof, de verpakking en waar de levering moet worden geplaatst. Leg daarnaast vast hoe de toegang voor het voertuig is, of er hulp bij lossen nodig is en wanneer de bestelling het beste kan worden bezorgd.",
+      "metaTitle": "Hout- en pelletbezorging voor haard en kachel",
+      "metaDescription": "Levering van haardhout en pellets aan huis of bedrijf. Stem hoeveelheid, verpakking, lossing en plaatsing vooraf af.",
+      "keywords": "haardhout bezorgen, pellets leveren, hout voor kachel, pelletbezorging, brandhout aan huis",
+      "slug": "hout-en-pelletbezorging"
+    },
+    "category:kerti-foldmunkak": {
+      "name": "Kerti földmunkák",
+      "shortDescription": "Kerti tereprendezés, ásás, földmozgatás és alapozó előkészítés kisebb-nagyobb kültéri munkákhoz, a kert adottságaihoz igazítva.",
+      "description": "Kerti földmunkák során a kertben szükséges ásási, egyengetési, földkiemelési és feltöltési feladatok készülnek el. Ide tartozhat a tereprendezés, árokásás, szintezés, földszállítás előkészítése és az alapvető munkaterület-rendezés is, például új ágyások, járdák vagy kisebb kerti elemek helyének kialakítása.\n\nMegrendelés előtt érdemes egyeztetni a pontos területnagyságot, a talaj állapotát, a hozzáférést és azt, hogy szükség van-e gépi vagy kézi munkára. Fontos előre tisztázni a kitermelt föld elszállítását, a munkavégzés sorrendjét és azt is, hogy milyen kész állapotig kell eljutnia a területnek.",
+      "metaTitle": "Kerti földmunkák rendezett kerthez és előkészítéshez",
+      "metaDescription": "Kerti földmunkák tereprendezéshez, ásáshoz és földmozgatáshoz. Egyeztesse a területet, a talajviszonyokat és az elszállítás igényét.",
+      "keywords": "kerti földmunkák, tereprendezés kertben, ásási munkák, földmozgatás kerthez, kerti alap előkészítés",
+      "slug": "kerti-foldmunkak"
+    },
+    "category:cipojavitas": {
+      "name": "Cipőjavítás",
+      "shortDescription": "Talp- és sarokjavítás, varrás, ragasztás és kisebb helyreállítások cipőkön, a mindennapi hordhatóság megőrzéséhez.",
+      "description": "A cipőjavítás a mindennap használt lábbelik javítását és megerősítését foglalja magában. Gyakori munka a talpcsere, sarokcsere, varrás, ragasztás, bélésjavítás vagy a kopott részek részleges helyreállítása, hogy a cipő tovább használható maradjon.\n\nMielőtt leadja a cipőt, egyeztesse, hogy pontosan mely részek javítása szükséges, milyen anyagból készült a lábbeli, és mennyire sürgős a munka. Érdemes rákérdezni arra is, hogy a javítás után mely részek maradnak meg az eredeti állapotukból, és milyen állapotban adható vissza a cipő.",
+      "metaTitle": "Cipőjavítás talp, sarok és varrás javításához",
+      "metaDescription": "Cipőjavítás talp-, sarok- és varrásproblémákra. Adja meg a hibát, az anyagot és a kívánt javítási terjedelmet a pontos egyeztetéshez.",
+      "keywords": "cipőjavítás, talpjavítás cipőn, sarokcsere, cipő varrás javítás, lábbeli helyreállítás",
+      "slug": "cipojavitas"
+    },
+    "category:orajavitas": {
+      "name": "Órajavítás",
+      "shortDescription": "Mechanikus és кварc órák javítása, szíjcsere, elemcsere és kisebb beállítások a pontos működés helyreállítására.",
+      "description": "Az órajavítás a karórák és egyéb órák működésének helyreállítására szolgál. Ide tartozhat az elemcsere, szíjcsere, korona javítás, tok- vagy üveghiba kezelése, valamint az időmérés pontosságát érintő kisebb beállítások és karbantartási feladatok.\n\nA munka előtt érdemes pontosan jelezni a hiba jellegét, az óra típusát és azt, hogy csak külső javításra vagy működési problémára keres megoldást. Fontos előre tisztázni az alkatrészek cseréjének szükségességét, az óra állapotát és azt is, ha különös figyelmet igényel a tok, az üveg vagy a szíj.",
+      "metaTitle": "Órajavítás elem, szíj és működési hiba esetén",
+      "metaDescription": "Órajavítás karórákhoz és egyéb órákhoz: elemcsere, szíjcsere, kisebb szerelés. Egyeztesse a típusát és a hibát a munka előtt.",
+      "keywords": "órajavítás, karóra javítás, elemcsere óra, óraszíj csere, kisebb óraszerelés",
+      "slug": "orajavitas"
+    },
+    "category:gyogymasszazs": {
+      "name": "Gyógymasszázs",
+      "shortDescription": "Célzott masszázskezelés izomfeszültségre, merevségre és terhelés utáni panaszokra, személyre szabott kezelésben.",
+      "description": "A gyógymasszázs célja az izmok lazítása, a mozgásérzet javítása és a terhelésből adódó feszültségek enyhítése. Gyakran alkalmazzák nyak-, váll-, hát- vagy deréktáji merevség esetén, illetve akkor, ha a mindennapi ülőmunka vagy fizikai igénybevétel miatt az izmok feszesek.\n\nIdőpont előtt beszéljék át, mely testrészeket érinti a kezelés, milyen panaszok vannak, és volt-e korábbi sérülés vagy érzékeny terület. Fontos tisztázni a kezelés célját, az alkalmazott nyomás erősségét és azt is, hogy a masszázs előtt vagy után milyen egyéb teendők javasoltak.",
+      "metaTitle": "Gyógymasszázs feszültség, merevség és terhelés ellen",
+      "metaDescription": "Gyógymasszázs izomfeszültségre és merevségre. Egyeztesse a panasz helyét, a kezelés célját és az érzékeny területeket előre.",
+      "keywords": "gyógymasszázs, izomfeszültség oldás, hátmasszázs, deréktáji masszázs, célzott masszázskezelés",
+      "slug": "gyogymasszazs"
+    },
+    "category:fodrasz-borbely": {
+      "name": "Fodrász/borbély",
+      "shortDescription": "Hajvágás, szakálligazítás, formázás és frizurakialakítás nőknek és férfiaknak, az arc- és hajtípushoz igazítva.",
+      "description": "A fodrász és borbély szolgáltatás a haj vágását, formázását, igazítását és a megjelenés rendezését foglalja magában. A munka lehet egyszerű hajvágás, átmenetes fazon, szakálligazítás, hajmosás utáni formázás vagy alkalmi frizurakialakítás, a kívánt stílus szerint.\n\nMielőtt időpontot egyeztet, mondja el a haj hosszát, a kívánt fazont és azt, hogy csak igazításra vagy nagyobb változtatásra van szükség. Hasznos előre tisztázni, milyen legyen a végeredmény, mennyi időt szánjanak rá, és vannak-e különleges igények a szakáll, a választék vagy a formázás terén.",
+      "metaTitle": "Fodrász és borbély hajvágáshoz, igazításhoz",
+      "metaDescription": "Fodrász/borbély hajvágáshoz, szakálligazításhoz és formázáshoz. Egyeztesse a kívánt fazont, a hajhosszt és az alkalom jellegét.",
+      "keywords": "fodrász borbély, hajvágás és igazítás, szakálligazítás, frizurakészítés, férfi hajvágás",
+      "slug": "fodrasz-borbely"
+    },
+    "category:manikur-mukorom": {
+      "name": "Manikűr/műköröm",
+      "shortDescription": "Kézápolás, körömformázás, géllakk és műköröm építés a rendezett, tartós megjelenésért, személyre szabott stílusban.",
+      "description": "A manikűr és műköröm szolgáltatás a körmök ápolását, formázását és esztétikai kialakítását jelenti. Ide tartozhat a körömreszelés, bőrkezelés, lakkozás, géllakk, megerősítés vagy műköröm építés, valamint az esetleges régi anyag eltávolítása és az új forma elkészítése.\n\nIdőpont előtt érdemes egyeztetni a kívánt körömhosszt, formát, színt és azt, hogy természetes hatású vagy feltűnőbb végeredményt szeretne. Fontos megbeszélni a saját köröm állapotát, az esetleges allergiás érzékenységet és azt is, hogy töltésre, javításra vagy teljes újraépítésre van szükség.",
+      "metaTitle": "Manikűr és műköröm ápolt, tartós körmökért",
+      "metaDescription": "Manikűr és műköröm géllakkhoz, építéshez és kézápoláshoz. Egyeztesse a formát, a hosszúságot és a kívánt színt előre.",
+      "keywords": "manikűr műköröm, géllakk készítés, körömépítés, kézápolás, körömforma választás",
+      "slug": "manikur-mukorom"
+    },
+    "category:muszempilla": {
+      "name": "Műszempilla",
+      "shortDescription": "Pillaépítés, pilla-sűrítés és töltés a hangsúlyosabb tekintetért, a választott hosszhoz és ívhez igazítva.",
+      "description": "A műszempilla szolgáltatás a természetes pillák hangsúlyozását és sűrítését célozza. Lehet klasszikus szálankénti építés, dúsabb hatású töltés vagy meglévő pillasor javítása, a kívánt hossz, ív és teltség alapján.\n\nMielőtt időpontot foglal, érdemes egyeztetni, milyen intenzív hatást szeretne, van-e korábbi pillaépítés, és érzékeny-e a szemkörnyék. Fontos előre tisztázni a kívánt szettet, a karbantartási igényt és azt is, hogy a természetes pillák állapota mennyire befolyásolja a végeredményt.",
+      "metaTitle": "Műszempilla építés és töltés hangsúlyos tekintethez",
+      "metaDescription": "Műszempilla építés, sűrítés és töltés a választott hatás szerint. Egyeztesse a hosszúságot, az ívet és az érzékenységet előre.",
+      "keywords": "műszempilla építés, pillasűrítés, műszempilla töltés, szempilla hosszabbítás, szemkörnyéki szépségápolás",
+      "slug": "muszempilla"
+    },
+    "category:sminktetovalas": {
+      "name": "Sminktetoválás",
+      "shortDescription": "Tartós szemöldök-, szemhéj- vagy ajaksmink kialakítása természetes vagy hangsúlyosabb megjelenéshez, egyénre szabva.",
+      "description": "A sminktetoválás tartósabb kozmetikai megoldás a szemöldök, a szemhéj vagy az ajkak kiemelésére. A technika célja lehet a forma korrigálása, a kontúrok finom hangsúlyozása vagy az összkép rendezettebbé tétele a napi sminkelés egyszerűsítésére.\n\nA munka előtt egyeztessék a kívánt színt, formát és intenzitást, valamint azt is, hogy természetes vagy erőteljesebb eredményt szeretne. Fontos előre beszélni az előrajzolásról, az utóápolási teendőkről és arról, hogy mely területet érinti a tetoválás, hogy az eredmény illeszkedjen az arcvonásokhoz.",
+      "metaTitle": "Sminktetoválás szemöldökre, szemhéjra és ajkakra",
+      "metaDescription": "Sminktetoválás természetes vagy hangsúlyosabb megjelenéshez. Egyeztesse a színt, a formát, az érintett területet és a kívánt hatást.",
+      "keywords": "sminktetoválás, szemöldök tetoválás, ajaktetoválás, szemhéjkontúr, tartós smink",
+      "slug": "sminktetovalas"
+    },
+    "category:tetovalo-muvesz": {
+      "name": "Tetováló művész",
+      "shortDescription": "Egyedi tetoválások tervezése és elkészítése különböző stílusokban, a motívumhoz, mérethez és testfelülethez igazítva.",
+      "description": "A tetováló művész szolgáltatása egyedi testdíszítésre és motívumok bőrre vitelére irányul. Ide tartozik az egyedi minta megalkotása, a vonalvezetés, az árnyékolás és a színezés, valamint a meglévő tetoválások kiegészítése vagy módosítása is.\n\nMielőtt időpontot kér, érdemes pontosítani a motívumot, a méretet, az elhelyezést és a kívánt stílust. Fontos előre egyeztetni a minta részleteit, az előrajzolást, az ülés hosszát és azt is, milyen állapotban legyen a felület a munka megkezdésekor.",
+      "metaTitle": "Tetováló művész egyedi mintákhoz és tetoválásokhoz",
+      "metaDescription": "Tetováló művész egyedi mintákhoz, kisebb és nagyobb tetoválásokhoz. Egyeztesse a motívumot, a méretet és az elhelyezést előre.",
+      "keywords": "tetováló művész, egyedi tetoválás készítés, testtetoválás, tetoválás tervezés, fekete-fehér tetoválás",
+      "slug": "tetovalo-muvesz"
+    },
+    "category:cukraszat-torta": {
+      "name": "Cukrászat/torta",
+      "shortDescription": "Egyedi torták, sütemények és desszertek készítése ünnepekre, ízléshez és alkalomhoz igazított kialakítással.",
+      "description": "A cukrászat és tortakészítés alkalmi és mindennapi desszertek elkészítését jelenti, beleértve az ünnepi tortákat, szeletes süteményeket, krémes desszerteket és díszített édességeket. A szolgáltatás lehet egyszerű otthoni megrendelésre vagy különleges alkalomra készülő, egyedi megjelenésű finomság is.\n\nMegrendelés előtt érdemes egyeztetni az ízesítést, a méretet, a díszítést és azt, hány főre készüljön az édesség. Fontos előre tisztázni az allergénekre vonatkozó igényeket, a kívánt formai részleteket és azt is, hogy a torta vagy desszert milyen alkalomra készül.",
+      "metaTitle": "Cukrászat és torta egyedi ünnepi édességekhez",
+      "metaDescription": "Cukrászat és torta alkalmi desszertekhez, ünnepi süteményekhez. Egyeztesse az ízt, a méretet, a díszítést és az alkalmat előre.",
+      "keywords": "cukrászat torta, egyedi tortakészítés, ünnepi sütemény, desszert rendelés, alkalmi édességek",
+      "slug": "cukraszat-torta"
+    },
+    "category:vallalkozasi-grafika-logo": {
+      "name": "Bedrijfsgrafiek en logo",
+      "shortDescription": "Visuele huisstijl voor bedrijven, van logo tot drukklare grafische middelen voor online en offline gebruik.",
+      "description": "Bedrijfsgrafiek en logo omvat het ontwerpen van een herkenbare visuele identiteit voor je onderneming. Denk aan logo-ontwerp, kleurgebruik, typografie en consistente toepassingen voor visitekaartjes, social media, website en drukwerk. Een goede uitwerking helpt je merk professioneel en herkenbaar te maken in verschillende kanalen.\n\nSpreek vooraf af welke bestanden je ontvangt, hoeveel ontwerpvoorstellen worden geleverd en voor welke toepassingen het ontwerp geschikt moet zijn. Leg ook vast welke stijl, deadlines, correctierondes en bronbestanden gewenst zijn, zodat het resultaat aansluit op je merk en praktische gebruik.",
+      "metaTitle": "Bedrijfsgrafiek en logo laten ontwerpen",
+      "metaDescription": "Logo en bedrijfsgrafiek voor een consistente huisstijl. Ideaal voor website, social media en drukwerk. Bespreek stijl, formaten en opleverbestanden vooraf.",
+      "keywords": "logo laten ontwerpen, bedrijfsidentiteit ontwerp, huisstijl grafisch ontwerp, grafische middelen voor bedrijf, logo en branding",
+      "slug": "bedrijfsgrafiek-en-logo"
+    },
+    "category:eskuvoszervezo": {
+      "name": "Trouwplanner",
+      "shortDescription": "Ondersteuning bij het plannen en coördineren van een huwelijk, van draaiboek tot afstemming met leveranciers.",
+      "description": "Een trouwplanner helpt bij de organisatie van de bruiloft, van de eerste planning tot de uitvoering op de dag zelf. Denk aan tijdschema’s, leverancierscontact, locatie-afstemming, gastenlogistiek en het bewaken van details. Zo houd je overzicht en kun je keuzes gestructureerd maken zonder belangrijke punten te missen.\n\nBespreek vooraf welke taken worden overgenomen, hoe de communicatie verloopt en op welke momenten afstemming nodig is. Leg ook vast welke onderdelen je zelf wilt doen, welke deadline gelden en hoe eventuele wijzigingen worden verwerkt, zodat de planning haalbaar en duidelijk blijft.",
+      "metaTitle": "Trouwplanner voor bruiloftsorganisatie",
+      "metaDescription": "Professionele ondersteuning bij de organisatie van je bruiloft. Van planning en leveranciersafstemming tot draaiboek en dagcoördinatie.",
+      "keywords": "trouwplanner inhuren, bruiloft organiseren, wedding planning Nederland, huwelijksplanning ondersteuning, draaiboek trouwdag",
+      "slug": "trouwplanner"
+    },
+    "category:vofely-ceremoniamester": {
+      "name": "Bruiloftspreker en ceremoniemeester",
+      "shortDescription": "Begeleiding van de huwelijksdag met aankondigingen, sfeer en praktische coördinatie voor een soepel verloop.",
+      "description": "Een bruiloftspreker of ceremoniemeester bewaakt het ritme van de dag en zorgt voor duidelijke begeleiding van het programma. Dat kan gaan om welkomstwoorden, aankondigingen, het aansturen van momenten en het afstemmen met betrokkenen. De rol helpt om gasten en leveranciers op elkaar af te stemmen zonder dat het verloop onrustig wordt.\n\nSpreek vooraf af welke toon gewenst is, welke onderdelen worden gepresenteerd en hoe veel ruimte er is voor improvisatie. Leg ook vast wat er van de ceremoniemeester wordt verwacht, wie contactpersoon is op de dag zelf en hoe de timing van het programma wordt bewaakt.",
+      "metaTitle": "Bruiloftspreker en ceremoniemeester",
+      "metaDescription": "Ceremoniemeester of bruiloftspreker voor een goed verloop van de trouwdag. Met duidelijke afspraken over programma, toon en coördinatie.",
+      "keywords": "ceremoniemeester bruiloft, bruiloftspreker inhuren, dagcoördinatie huwelijk, trouwdag presentatie, huwelijksdag begeleiding",
+      "slug": "bruiloftspreker-ceremoniemeester"
+    },
+    "category:dj-hangtechnika": {
+      "name": "DJ en geluidsinstallatie",
+      "shortDescription": "Muzikale begeleiding en geluidstechniek voor feesten, met passende set-up voor locatie, publiek en programma.",
+      "description": "DJ en geluidsinstallatie omvat het verzorgen van muziek en techniek voor een feest, evenement of presentatie. Daaronder vallen het draaien van muziek, het aansluiten van apparatuur, microfoons en luidsprekers, en het afstemmen van volume en sfeer op de ruimte. Een goede voorbereiding voorkomt technische verrassingen en zorgt dat het programma soepel loopt.\n\nMaak vooraf afspraken over speelduur, muziekstijl, benodigde aansluitingen en de indeling van de locatie. Bespreek ook wie verantwoordelijk is voor opbouw, afbouw en eventuele back-up bij storingen, zodat de uitvoering aansluit op je wensen en de technische situatie.",
+      "metaTitle": "DJ en geluidsinstallatie voor events",
+      "metaDescription": "DJ en geluidsinstallatie voor feesten en evenementen. Bespreek muziekstijl, apparatuur, opbouw en praktische afstemming vooraf.",
+      "keywords": "dj huren voor feest, geluidsinstallatie evenement, muziek op locatie, feest dj en techniek, professionele geluidsverzorging",
+      "slug": "dj-en-geluidsinstallatie"
+    },
+    "category:fotos-videos": {
+      "name": "Fotograaf en videograaf",
+      "shortDescription": "Professionele beeldregistratie voor evenementen, portretten en bedrijfscontent, afgestemd op doel en stijl.",
+      "description": "Een fotograaf of videograaf legt momenten, personen en sfeer vast voor persoonlijk of zakelijk gebruik. Dit kan variëren van evenementen en portretten tot promotievideo’s en social media content. De juiste aanpak hangt af van het doel, de locatie en het gewenste eindresultaat, zoals losse beelden, een montage of een complete reportage.\n\nSpreek vooraf af welke beelden nodig zijn, hoe de stijl eruit moet zien en in welk formaat je de bestanden ontvangt. Leg ook vast hoe lang er wordt opgenomen of gefotografeerd, welke bewerking wordt gedaan en wanneer de oplevering plaatsvindt, zodat verwachtingen vooraf helder zijn.",
+      "metaTitle": "Fotograaf en videograaf voor elke opdracht",
+      "metaDescription": "Fotografie en video voor events, portretten en bedrijfscontent. Bespreek stijl, shotlist, bewerking en oplevering vooraf.",
+      "keywords": "fotograaf inhuren, videograaf opdracht, event fotografie, zakelijke video laten maken, beeldreportage Nederland",
+      "slug": "fotograaf-en-videograaf"
+    },
+    "category:koltoztetes-tehertaxi": {
+      "name": "Verhuizing en transport",
+      "shortDescription": "Hulp bij het verplaatsen van meubels, dozen en goederen met passend vervoer en praktische planning.",
+      "description": "Verhuizing en transport omvat het verplaatsen van spullen van de ene locatie naar de andere, bijvoorbeeld bij een particuliere verhuizing, kantoorverplaatsing of meubeltransport. Daarbij kunnen inpakken, tillen, laden en lossen onderdeel zijn van de opdracht. Goede afstemming helpt om schade, vertraging en onduidelijkheid tijdens de verhuisdag te voorkomen.\n\nBespreek vooraf de omvang van de inboedel, de gewenste transportmiddelen en eventuele bijzonderheden zoals trappen, smalle doorgangen of zware objecten. Leg ook vast welke werkzaamheden wel of niet worden uitgevoerd, op welk tijdstip er wordt begonnen en hoe de route en planning zijn geregeld.",
+      "metaTitle": "Verhuizing en transport met verhuiswagen",
+      "metaDescription": "Verhuizing en transport voor woningen, kantoren en meubels. Bespreek inboedel, routes, tillen en planning vooraf voor een soepele uitvoering.",
+      "keywords": "verhuizing regelen, meubeltransport, verhuiswagen met hulp, transport van inboedel, particuliere verhuizing",
+      "slug": "verhuizing-en-transport"
+    },
+    "category:futarszolgalat": {
+      "name": "Koeriersdienst",
+      "shortDescription": "Snel transport van documenten, pakketten en spoedzendingen binnen een afgesproken tijdsvenster.",
+      "description": "Een koeriersdienst verzorgt het ophalen en bezorgen van documenten, pakketten of andere zendingen op korte of vaste afstanden. Dit is geschikt voor spoedleveringen, zakelijke bezorging of zendingen die extra aandacht vragen. De service draait om snelheid, zorgvuldige behandeling en duidelijke route-afspraken.\n\nLeg vooraf vast wat er wordt vervoerd, waar het opgehaald en afgeleverd moet worden en welk tijdsvenster nodig is. Bespreek ook verpakking, contactmomenten en eventuele bijzonderheden bij ontvangst, zodat de levering efficiënt en zonder misverstanden verloopt.",
+      "metaTitle": "Koeriersdienst voor snelle zendingen",
+      "metaDescription": "Koeriersdienst voor documenten, pakketten en spoedleveringen. Maak afspraken over ophaallocatie, aflevermoment en bijzonderheden vooraf.",
+      "keywords": "koeriersdienst Nederland, spoedzending laten bezorgen, pakket ophalen en afleveren, zakelijke koerier, express levering",
+      "slug": "koeriersdienst"
+    },
+    "category:nyelvtanar": {
+      "name": "Taaldocent",
+      "shortDescription": "Begeleiding bij het leren van een taal, met lessen op niveau, doel en leersnelheid afgestemd.",
+      "description": "Een taaldocent helpt bij het ontwikkelen van spreek-, lees-, schrijf- en luistervaardigheden in een gekozen taal. Dat kan gaan om bijles, conversatietraining, examenvoorbereiding of zakelijk taalgebruik. De lessen worden meestal afgestemd op het huidige niveau, het leerdoel en de gewenste frequentie.\n\nSpreek vooraf af welk niveau wordt nagestreefd, welke lesvorm past en welke leerstof of materialen worden gebruikt. Leg ook vast hoe de voortgang wordt gemeten, hoe huiswerk of voorbereiding werkt en op welke momenten evaluatie plaatsvindt, zodat de lessen doelgericht blijven.",
+      "metaTitle": "Taaldocent voor privéles en training",
+      "metaDescription": "Taaldocent voor privéles, conversatie en examenvoorbereiding. Bespreek niveau, leerdoelen, lesvorm en voortgang vooraf.",
+      "keywords": "taaldocent inhuren, privé taalles, taaltraining volwassenen, conversatieles taal, examenvoorbereiding taal",
+      "slug": "taaldocent"
+    },
+    "category:konyvelo": {
+      "name": "Boekhouder",
+      "shortDescription": "Hulp bij administratie, boekingen en rapportages voor zzp’ers, mkb en andere ondernemingen.",
+      "description": "Een boekhouder ondersteunt bij financiële administratie, facturatie, btw-aangiften en rapportages. Voor ondernemers helpt dit om overzicht te houden in inkomsten, uitgaven en lopende verplichtingen. Afhankelijk van de opdracht kan het gaan om periodieke verwerking of om ondersteuning bij een specifieke administratieve achterstand.\n\nBespreek vooraf welke administratie wordt aangeleverd, hoe vaak verwerking plaatsvindt en welke rapportages je nodig hebt. Leg ook vast welke werkzaamheden wel en niet zijn inbegrepen, welke gegevens tijdig moeten worden aangeleverd en hoe contact over vragen of correcties verloopt.",
+      "metaTitle": "Boekhouder voor administratie en rapportage",
+      "metaDescription": "Boekhouder voor administratie, btw en rapportages. Ideaal voor zzp en mkb. Maak afspraken over taken, aanlevering en frequentie vooraf.",
+      "keywords": "boekhouder voor zzp, administratie uitbesteden, btw aangifte ondersteuning, financiële boekhouding mkb, salaris en factuuradministratie",
+      "slug": "boekhouder"
+    },
+    "category:ugyved": {
+      "name": "Advocaat",
+      "shortDescription": "Juridische ondersteuning bij advies, correspondentie en geschillen, afgestemd op de situatie en het rechtsgebied.",
+      "description": "Een advocaat biedt juridische begeleiding bij vragen, contracten, conflicten en procedures. Afhankelijk van de zaak kan dit bestaan uit advies, het opstellen van documenten, onderhandelingen of ondersteuning bij een geschil. Het is belangrijk om het onderwerp duidelijk af te bakenen, zodat de aanpak aansluit op de juridische situatie.\n\nSpreek vooraf af wat het doel van de opdracht is, welke documenten beschikbaar zijn en welke stappen worden verwacht. Leg ook vast hoe de communicatie verloopt, welke termijn van toepassing zijn en welke onderdelen wel of niet onder de opdracht vallen, zodat de samenwerking overzichtelijk blijft.",
+      "metaTitle": "Advocaat voor juridisch advies en bijstand",
+      "metaDescription": "Advocaat voor juridisch advies, contracten en geschillen. Bespreek vooraf het dossier, het doel, de documenten en de vervolgstappen.",
+      "keywords": "juridisch advies advocaat, advocaat voor geschil, contract laten beoordelen, rechtsbijstand particuliere zaak, juridische bijstand onderneming",
+      "slug": "advocaat"
+    },
+    "category:ingatlankozvetito": {
+      "name": "Makelaar",
+      "shortDescription": "Bemiddeling bij aan- en verhuur van woningen en bedrijfspanden, met begeleiding in bezichtiging, onderhandeling en afhandeling.",
+      "description": "Een makelaar ondersteunt bij de verkoop, aankoop, verhuur of aanhuur van vastgoed en helpt de markt, vraagprijs en presentatie op elkaar af te stemmen. De dienstverlening kan ook bezichtigingen, communicatie met geïnteresseerden en begeleiding bij onderhandelingen omvatten.\n\nSpreek vooraf af welke opdracht precies geldt, welke marketingkanalen worden ingezet, hoe de communicatie verloopt en welke documenten nodig zijn. Leg ook vast wat inbegrepen is in de begeleiding, hoe bezichtigingen worden gepland en welke taken u zelf uitvoert.",
+      "metaTitle": "Makelaar voor verkoop, aankoop en verhuur",
+      "metaDescription": "Vind een makelaar voor verkoop, aankoop of verhuur van vastgoed, met begeleiding bij bezichtigingen, onderhandeling en administratieve afstemming.",
+      "keywords": "makelaar inschakelen, woning verkopen begeleiding, huis kopen met makelaar, verhuur van vastgoed, vastgoedbemiddeling",
+      "slug": "makelaar"
+    },
+    "category:social-media-kezeles": {
+      "name": "Social media beheer",
+      "shortDescription": "Strategisch beheer van sociale media, van contentplanning en publicatie tot interactie, analyse en bijsturen van campagnes.",
+      "description": "Social media beheer helpt bedrijven en zelfstandigen om zichtbaar en herkenbaar te communiceren via platforms zoals Instagram, Facebook, LinkedIn en TikTok. Het werk kan bestaan uit contentcreatie, planning, communitybeheer en het monitoren van resultaten.\n\nBespreek vooraf de doelgroepen, toon van communicatie, gewenste platforms en de frequentie van berichten. Leg vast wie materialen aanlevert, hoe snel reacties worden opgevolgd en welke rapportage of evaluatie u verwacht.",
+      "metaTitle": "Social media beheer voor bedrijven en merken",
+      "metaDescription": "Laat social media beheren met contentplanning, posting, communitybeheer en analyse, afgestemd op uw doelgroep en communicatiedoelen.",
+      "keywords": "social media beheer uitbesteden, contentplanning social media, beheer instagram en facebook, online community management, social media marketing ondersteuning",
+      "slug": "social-media-beheer"
+    },
+    "category:kisallat-hotel": {
+      "name": "Dierenhotel",
+      "shortDescription": "Tijdelijke opvang voor huisdieren met verzorging, voeding, rust en aandacht tijdens afwezigheid van de eigenaar.",
+      "description": "Een dierenhotel biedt tijdelijke logeeropvang voor honden, katten of andere huisdieren, met aandacht voor verzorging, voeding en dagelijkse routines. De opvang kan variëren van individuele verblijven tot gedeelde ruimtes, afhankelijk van het dier en de locatie.\n\nSpreek vooraf af wat het dier nodig heeft, welke voeding, medicatie of gewoonten belangrijk zijn en hoe de opvangdag eruitziet. Controleer ook hoe het inchecken verloopt, welke spullen u meebrengt en hoe contact tijdens het verblijf wordt geregeld.",
+      "metaTitle": "Dierenhotel voor tijdelijke opvang van huisdieren",
+      "metaDescription": "Zoek een dierenhotel voor tijdelijke opvang van uw huisdier, met aandacht voor verzorging, voeding, rust en duidelijke afspraken.",
+      "keywords": "dierenhotel voor hond, kattenopvang tijdelijk, huisdieropvang tijdens vakantie, logeeradres huisdier, tijdelijke opvang dieren",
+      "slug": "dierenhotel"
+    },
+    "category:kutyasetaltatas": {
+      "name": "Hondenuitlaatservice",
+      "shortDescription": "Professionele uitlaatservice voor honden, met vaste wandelroutes, individuele aandacht en veilige omgang tijdens de wandeling.",
+      "description": "Een hondenuitlaatservice neemt het uitlaten van uw hond tijdelijk of regelmatig over en kan helpen bij drukke werkdagen of afwezigheid. De service kan bestaan uit een korte wandeling, een langere uitlaatbeurt of een vaste routine op afgesproken tijden.\n\nStem vooraf af hoe uw hond aangelijnd wordt, wat het gedrag van de hond is en of er bijzonderheden zijn zoals voeding, medicatie of reactie op andere honden. Bespreek ook de duur van de wandeling, de ophaal- en terugbrengafspraken en de wijze van contact.",
+      "metaTitle": "Hondenuitlaatservice met vaste en veilige wandelingen",
+      "metaDescription": "Kies een hondenuitlaatservice voor regelmatige of tijdelijke wandelingen, met duidelijke afspraken over duur, routine en omgang met uw hond.",
+      "keywords": "hondenuitlaatservice, hond uitlaten aan huis, wandelservice voor honden, dagelijkse hondenwandeling, uitlaatservice voor puppy",
+      "slug": "hondenuitlaatservice"
+    },
+    "category:allatorvos": {
+      "name": "Dierenarts",
+      "shortDescription": "Medische zorg voor huisdieren, van controle en diagnose tot behandeling, preventie en begeleiding bij gezondheidsklachten.",
+      "description": "Een dierenarts behandelt gezondheidsproblemen bij huisdieren en kan helpen bij controles, vaccinaties, onderzoeken en behandelingen. De praktijk kan ook advies geven over voeding, verzorging en het signaleren van klachten die extra aandacht vragen.\n\nBespreek vooraf de symptomen, eventuele medicatie, de medische voorgeschiedenis en wat u van het consult wilt weten. Vraag ook hoe de afspraak verloopt, welke documenten handig zijn en welke vervolgstappen nodig kunnen zijn na onderzoek of behandeling.",
+      "metaTitle": "Dierenarts voor onderzoek, behandeling en controle",
+      "metaDescription": "Zoek een dierenarts voor medische zorg, controles, vaccinaties en behandeling van huisdieren, met duidelijke afstemming van klachten en vervolg.",
+      "keywords": "dierenarts voor huisdieren, veterinaire controle, vaccinatie hond kat, behandeling dier, gezondheidscheck huisdier",
+      "slug": "dierenarts"
+    },
+    "category:kutyakozmetika": {
+      "name": "Hondentrimsalon",
+      "shortDescription": "Verzorging van de vacht, nagels en hygiëne van honden, afgestemd op ras, vachttype en verzorgingsbehoefte.",
+      "description": "Een hondentrimsalon verzorgt de vacht, oren, nagels en algemene hygiëne van honden. De behandeling kan bestaan uit wassen, drogen, ontklitten, knippen of scheren, afhankelijk van de vacht en de wensen van de eigenaar.\n\nSpreek vooraf af wat uw hond nodig heeft, hoe gevoelig de huid of vacht is en welke behandeling gewenst is. Bespreek ook de duur van de afspraak, het gewenste model, eventuele angst of onrust en hoe u de hond het beste voorbereidt.",
+      "metaTitle": "Hondentrimsalon voor vacht- en hygiënische verzorging",
+      "metaDescription": "Laat uw hond verzorgen in een hondentrimsalon voor wassen, knippen, ontklitten en hygiëne, met behandeling afgestemd op vachttype.",
+      "keywords": "hondentrimsalon, vachtverzorging hond, hond wassen en knippen, trimsalon voor kleine honden, hygiënische verzorging hond",
+      "slug": "hondentrimsalon"
+    },
+    "category:kutyatrening": {
+      "name": "Hondentraining",
+      "shortDescription": "Begeleiding bij opvoeding, gehoorzaamheid en gewenst gedrag van honden, individueel of in groepsvorm.",
+      "description": "Hondentraining richt zich op gehoorzaamheid, socialisatie en het aanleren van gewenst gedrag in dagelijkse situaties. De training kan helpen bij basiscommando’s, wandelen aan de lijn, omgaan met prikkels of het versterken van de samenwerking tussen hond en eigenaar.\n\nBespreek vooraf het gedrag van de hond, uw trainingsdoelen en de methode die wordt gebruikt. Leg vast hoe vaak er sessies zijn, wat u thuis moet oefenen en welke situatie of gedragsproblemen extra aandacht vragen.",
+      "metaTitle": "Hondentraining voor opvoeding en gehoorzaamheid",
+      "metaDescription": "Kies hondentraining voor opvoeding, gehoorzaamheid en gedragsbegeleiding, met duidelijke doelen en praktische oefeningen voor thuis.",
+      "keywords": "hondentraining gehoorzaamheid, puppy opvoeden training, gedragstraining hond, hond leren wandelen, privé hondentraining",
+      "slug": "hondentraining"
+    },
+    "category:pralnia": {
+      "name": "Wasserette",
+      "shortDescription": "Wassen, drogen en verwerken van kleding, linnengoed en textiel voor particulier of zakelijk gebruik.",
+      "description": "Een wasserette verzorgt het reinigen van textiel zoals kleding, beddengoed, handdoeken en ander wasgoed. Afhankelijk van de service kan dit gaan om regulier wassen, drogen, strijken of het behandelen van specifieke textielsoorten.\n\nSpreek vooraf af welke textielstukken worden verwerkt, hoe kwetsbare materialen behandeld worden en wat er nodig is voor sortering of labelen. Bespreek ook de ophaal- en afleverafspraken, de gewenste afwerking en eventuele speciale aandacht voor vlekken of hygiëne.",
+      "metaTitle": "Wasserette voor wasgoed, textiel en linnengoed",
+      "metaDescription": "Laat kleding en linnengoed verzorgen in een wasserette voor wassen, drogen en afwerking, met duidelijke afspraken over textiel en levering.",
+      "keywords": "wasserette voor kleding, wasgoed laten reinigen, textiel reinigen service, linnengoed wassen, strijkservice en wasservice",
+      "slug": "wasserette"
+    },
+    "category:sirgondozas": {
+      "name": "Grafverzorging",
+      "shortDescription": "Onderhoud en verzorging van graven, met schoonmaak, beplanting en nette presentatie van de rustplaats.",
+      "description": "Grafverzorging omvat het schoonmaken, onderhouden en verzorgen van een graf of herdenkingsplek. Dit kan bestaan uit verwijderen van vuil, het netjes houden van de omgeving, het plaatsen van bloemen of kleine decoratieve elementen.\n\nBespreek vooraf welke werkzaamheden gewenst zijn, hoe vaak onderhoud plaatsvindt en of er aandacht moet zijn voor specifieke materialen of beplanting. Leg ook vast wat u wilt terugzien na de verzorging en hoe updates of foto’s eventueel worden gedeeld.",
+      "metaTitle": "Grafverzorging voor onderhoud en nette herdenkingsplekken",
+      "metaDescription": "Zoek grafverzorging voor schoonmaak, onderhoud en beplanting van graven, met duidelijke afspraken over verzorging en terugkoppeling.",
+      "keywords": "grafverzorging onderhoud, graf schoonmaken, verzorging van grafsteen, herdenkingsplek onderhouden, bloemen bij graf plaatsen",
+      "slug": "grafverzorging"
+    },
+    "category:bebiszitter": {
+      "name": "Oppas voor kinderen",
+      "shortDescription": "Persoonlijke kinderopvang aan huis of op locatie, met aandacht voor veiligheid, ritme en dagelijkse verzorging.",
+      "description": "Oppas voor kinderen biedt tijdelijke ondersteuning bij de zorg voor baby’s en kinderen, bijvoorbeeld in de avond, na school of tijdens afwezigheid van ouders. De oppas kan helpen met toezicht, spelen, eten, naar bed brengen en het volgen van een vaste routine.\n\nSpreek vooraf af wat de leeftijden zijn, welke routines belangrijk zijn en welke regels in huis gelden. Bespreek ook bereikbaarheid, noodcontacten, allergieën, bedtijden en wat u van de oppas verwacht tijdens de opvang.",
+      "metaTitle": "Oppas voor kinderen aan huis of op locatie",
+      "metaDescription": "Vind een oppas voor kinderen met aandacht voor veiligheid, routine en verzorging, afgestemd op uw gezin en gewenste opvangmomenten.",
+      "keywords": "oppas voor kinderen, kinderoppas aan huis, babysitter voor avond, tijdelijke kinderopvang, oppas voor baby en peuter",
+      "slug": "oppas-voor-kinderen"
+    },
+    "child:asztalos:butorok-meretre": {
+      "name": "Maatwerkmeubels",
+      "shortDescription": "Op maat gemaakte meubels voor precies passende oplossingen in huis of op kantoor, afgestemd op ruimte, gebruik en gewenste afwerking.",
+      "description": "Maatwerkmeubels worden ontworpen en gemaakt voor een exacte pasvorm in uw ruimte. Denk aan kasten, dressoirs, werkbladen of losse meubelstukken die aansluiten op afmetingen, indeling en stijl. Zo benut u de beschikbare ruimte efficiënt en krijgt u een oplossing die beter past dan standaardmeubilair.\n\nVooraf is het verstandig om afmetingen, materiaalkeuze, afwerking, indeling en eventuele inbouwdetails af te stemmen. Bespreek ook hoe het meubel gebruikt wordt, waar aansluitingen of uitsparingen nodig zijn en welke montage op locatie wordt verwacht. Zo voorkomt u misverstanden over vorm, functionaliteit en het eindresultaat.",
+      "metaTitle": "Maatwerkmeubels voor huis en kantoor | Houtbewerking",
+      "metaDescription": "Maatwerkmeubels op exacte afmeting voor woning of kantoor. Stem afmetingen, materiaal, indeling en afwerking vooraf goed af.",
+      "keywords": "maatwerkmeubels, meubels op maat, houten meubels op maat, interieurmeubels op maat, maatwerk voor woning en kantoor",
+      "slug": "maatwerkmeubels"
+    },
+    "child:asztalos:konyhabutor": {
+      "name": "Keukenmeubilair",
+      "shortDescription": "Functionele keukenmeubels op maat, met aandacht voor indeling, werkcomfort, opbergruimte en een afwerking die bij uw interieur past.",
+      "description": "Keukenmeubilair omvat kasten, fronten, werkbladen en andere onderdelen die samen een praktische keuken vormen. Op maat gemaakt keukenmeubilair helpt om de ruimte optimaal te benutten, zeker bij afwijkende maten, hoeken of specifieke wensen voor opbergruimte en werkzones.\n\nSpreek vooraf de maatvoering, materiaalsoorten, afwerking, greepjes, indeling en inpassing van apparatuur af. Ook de positie van leidingen, ventilatie en aansluitingen is belangrijk om verrassingen tijdens de montage te voorkomen. Zo ontstaat een keukenoplossing die praktisch werkt en visueel aansluit op de rest van de woning.",
+      "metaTitle": "Keukenmeubilair op maat voor elke ruimte",
+      "metaDescription": "Keukenmeubilair op maat met slimme indeling en passende afwerking. Bespreek maten, materialen, apparatuur en montage vooraf.",
+      "keywords": "keukenmeubilair op maat, keuken op maat, keukenkasten op maat, maatwerk keukenfronten, keukeninrichting hout",
+      "slug": "keukenmeubilair"
+    },
+    "child:asztalos:beepitett-szekrenyek": {
+      "name": "Ingebouwde kasten",
+      "shortDescription": "Ingebouwde kasten die ruimte onder schuine wanden, nissen en lastige hoeken efficiënt benutten met een rustige, strakke uitstraling.",
+      "description": "Ingebouwde kasten worden volledig afgestemd op de beschikbare ruimte en kunnen naadloos aansluiten op wanden, plafonds en bestaande elementen. Ze zijn geschikt voor slaapkamers, gangen, woonkamers en bergingen waar elke centimeter telt en een nette afwerking belangrijk is.\n\nLeg vooraf vast welke spullen erin opgeborgen worden, hoe de kast wordt ingedeeld en welke deuren of fronten u wenst. Bespreek ook materiaal, kleur, ventilatie en eventuele inbouw van verlichting of accessoires. Zo kan de kast functioneel worden ingericht en tegelijk goed passen bij de ruimte.",
+      "metaTitle": "Ingebouwde kasten op maat voor slimme opbergruimte",
+      "metaDescription": "Ingebouwde kasten op maat voor nissen, schuine wanden en lastige hoeken. Stem indeling, deuren, materialen en afwerking vooraf af.",
+      "keywords": "ingebouwde kasten op maat, inbouwkast laten maken, kast op maat voor nis, maatwerk opbergkast, kast onder schuine wand",
+      "slug": "ingebouwde-kasten"
+    },
+    "child:asztalos:gardrob": {
+      "name": "Garderobekasten",
+      "shortDescription": "Garderobekasten op maat voor kleding, schoenen en accessoires, met een indeling die overzicht en dagelijks gebruik vergemakkelijkt.",
+      "description": "Garderobekasten bieden een praktische oplossing voor het opbergen van kleding en persoonlijke spullen, zowel in slaapkamers als in gangen of kleedruimtes. Op maat gemaakt kunt u de kast afstemmen op beschikbare ruimte, gewenste indeling en de hoeveelheid hang- en leggedeelte die u nodig heeft.\n\nBespreek vooraf de afmetingen, deurtype, binnenindeling, materialen en afwerking. Ook details zoals spiegelpanelen, verlichting, ladeblokken en ventilatie kunnen relevant zijn. Door dit vooraf vast te leggen, sluit de garderobekast beter aan op uw gebruik en op de stijl van de ruimte.",
+      "metaTitle": "Garderobekasten op maat voor optimale opbergruimte",
+      "metaDescription": "Garderobekasten op maat met slimme indeling voor kleding en accessoires. Bespreek maten, deuren, materialen en extra opties vooraf.",
+      "keywords": "garderobekast op maat, kledingkast op maat, garderobe inrichting, kast voor slaapkamer op maat, maatwerk kledingopslag",
+      "slug": "garderobekasten"
+    },
+    "child:asztalos:irodabutor": {
+      "name": "Kantoormeubilair",
+      "shortDescription": "Kantoormeubilair op maat voor een praktische werkplek, afgestemd op gebruik, ruimte, kabelbeheer en een professionele uitstraling.",
+      "description": "Kantoormeubilair omvat bureaus, kasten, balies en andere elementen die een efficiënte werkruimte ondersteunen. Maatwerk is handig wanneer u specifieke afmetingen nodig heeft, apparatuur wilt integreren of een uniforme uitstraling zoekt voor een kantoor, thuiswerkplek of ontvangstruimte.\n\nVooraf zijn maatvoering, opbergbehoefte, werkhoogte, materiaalkeuze en kabeldoorvoer belangrijke aandachtspunten. Bespreek ook welke apparaten, accessoires of documentopslag verwerkt moeten worden. Zo ontstaat een werkplek die praktisch bruikbaar is en past bij de dagelijkse werkzaamheden en de beschikbare ruimte.",
+      "metaTitle": "Kantoormeubilair op maat voor werkplekken en kantoor",
+      "metaDescription": "Kantoormeubilair op maat voor bureaus, kasten en werkplekken. Stem afmetingen, indeling, kabelbeheer en afwerking vooraf af.",
+      "keywords": "kantoormeubilair op maat, kantoorinrichting hout, bureau op maat, werkplek op maat, maatwerk kantoor meubels",
+      "slug": "kantoormeubilair"
+    },
+    "child:asztalos:nappali-es-sanyaszoba": {
+      "name": "nappali és sanyaszoba",
+      "shortDescription": "Maatwerk voor woonkamer en sanyaszoba, met praktische meubels en een passende inrichting voor opbergen, presenteren en dagelijks gebruik.",
+      "description": "Voor de woonkamer en sanyaszoba kan maatwerk zorgen voor meubels die precies passen bij de ruimte en de gewenste functie. Denk aan wandmeubels, tv-meubels, open kasten, planken of andere houten elementen die de indeling van de kamer versterken en extra opbergruimte bieden.\n\nSpreek vooraf af welke afmetingen nodig zijn, welke functies het meubel moet combineren en welke materialen en afwerking gewenst zijn. Ook kabeldoorvoer, verlichting, open of gesloten vakken en montage op locatie zijn belangrijke punten om vast te leggen. Zo sluit het resultaat beter aan op gebruik en interieur.",
+      "metaTitle": "nappali és sanyaszoba maatwerk voor woonkamer en meer",
+      "metaDescription": "Maatwerk voor woonkamer en sanyaszoba, van wandmeubels tot opbergruimte. Bespreek afmetingen, functie, materiaal en afwerking vooraf.",
+      "keywords": "woonkamer meubel op maat, wandmeubel op maat, tv meubel hout op maat, maatwerk woonkamer inrichting, sanyaszoba meubels op maat",
+      "slug": "nappali-es-sanyaszoba"
+    },
+    "child:asztalos:furdoszobabutor": {
+      "name": "Badkamermeubilair",
+      "shortDescription": "Badkamermeubilair op maat voor een praktische indeling, afgestemd op vochtige omstandigheden, opbergruimte en uw gewenste stijl.",
+      "description": "Badkamermeubilair wordt vaak gemaakt voor beperkte ruimtes waarin functionaliteit en vochtbestendigheid belangrijk zijn. Denk aan wastafelmeubels, kolomkasten en opbergoplossingen die passen bij de afmetingen van de badkamer en de aanwezige aansluitingen.\n\nBespreek vooraf de maatvoering, materiaalkeuze, afwerking, uitsparingen voor leidingen en eventuele extra opties zoals lades of spiegelkasten. Ook ventilatie en een afwerking die past bij intensief gebruik zijn relevant. Zo voorkomt u dat het meubel niet goed aansluit op de ruimte of op de praktische eisen van de badkamer.",
+      "metaTitle": "Badkamermeubilair op maat voor compacte ruimtes",
+      "metaDescription": "Badkamermeubilair op maat voor wastafels, kasten en opbergruimte. Leg maten, uitsparingen, materialen en afwerking vooraf vast.",
+      "keywords": "badkamermeubilair op maat, wastafelmeubel op maat, badkamerkast op maat, houten badmeubel, maatwerk badkamer inrichting",
+      "slug": "badkamermeubilair"
+    },
+    "child:asztalos:egyedi-fa-ajtok-ablakok": {
+      "name": "Maatwerk houten deuren en ramen",
+      "shortDescription": "Houten deuren en ramen op maat voor een passende uitstraling, exacte maatvoering en aansluiting op bestaande of nieuwe kozijnen.",
+      "description": "Maatwerk houten deuren en ramen worden gemaakt voor situaties waarin standaardmaten niet volstaan of waarin u een specifieke uitstraling zoekt. Ze kunnen worden afgestemd op renovatie, nieuwbouw of vervanging, met aandacht voor verhoudingen, profielkeuze en afwerking.\n\nStem vooraf de exacte afmetingen, draairichting, glastype, houtsoort en afwerking af. Ook details zoals beslag, ventilatie en montage moeten duidelijk zijn voordat het werk start. Zo voorkomt u afwijkingen in pasvorm of uitstraling en sluit het resultaat beter aan op de rest van het gebouw.",
+      "metaTitle": "Maatwerk houten deuren en ramen voor renovatie en nieuwbouw",
+      "metaDescription": "Houten deuren en ramen op maat voor een nette pasvorm en passende stijl. Bespreek maatvoering, materiaal, glas en beslag vooraf.",
+      "keywords": "houten deuren op maat, houten ramen op maat, maatwerk kozijnen en ramen, deur laten maken op maat, renovatie houten ramen",
+      "slug": "maatwerk-houten-deuren-en-ramen"
+    },
+    "child:asztalos:lepcsok-es-korlatok": {
+      "name": "Trappen en leuningen",
+      "shortDescription": "Trappen en leuningen op maat voor veilige toegang, een logische looplijn en een afwerking die past bij uw interieur.",
+      "description": "Trappen en leuningen kunnen volledig op maat worden gemaakt voor woningen, verdiepingsverbindingen of renovatieprojecten. Daarbij draait het niet alleen om uitstraling, maar ook om de juiste maatvoering, loopcomfort en een stabiele plaatsing in de beschikbare ruimte.\n\nVooraf zijn hoogte, breedte, trapvorm, materiaal, afwerking en bevestigingswijze belangrijke afspraken. Bespreek ook of de leuning bij de trap hoort, welke stijl u wilt en hoe de inpassing in bestaande bouw gebeurt. Zo ontstaat een oplossing die praktisch bruikbaar is en goed aansluit op de omgeving.",
+      "metaTitle": "Trappen en leuningen op maat voor woning en renovatie",
+      "metaDescription": "Trappen en leuningen op maat met aandacht voor pasvorm, stijl en gebruik. Leg maatvoering, materiaal en montage vooraf vast.",
+      "keywords": "trap op maat, leuning op maat, houten trap laten maken, maatwerk traprenovatie, trap en leuning hout",
+      "slug": "trappen-en-leuningen"
+    },
+    "child:asztalos:parketta-es-laminalt-padlo": {
+      "name": "Parket en laminaatvloer",
+      "shortDescription": "Parket- en laminaatvloeren met een nette afwerking, passend bij de ruimte, het gebruik en de gewenste uitstraling van uw interieur.",
+      "description": "Parket en laminaatvloeren vormen een belangrijke basis voor de uitstraling en het gebruiksgemak van een ruimte. Afhankelijk van de ondergrond, de gewenste sfeer en het gebruik kan gekozen worden voor een vloeroplossing die past bij woning, kantoor of projectruimte.\n\nBespreek vooraf de staat van de ondervloer, het legpatroon, de gekozen vloer, plinten en afwerking van randen en overgangen. Ook de gewenste onderhoudsbelasting en eventuele aandachtspunten rond opbouwhoogte zijn relevant. Zo voorkomt u dat de vloer niet goed aansluit op de ruimte of de bestaande ondergrond.",
+      "metaTitle": "Parket en laminaatvloer met nette afwerking",
+      "metaDescription": "Parket en laminaatvloer voor woning of kantoor, met aandacht voor ondergrond, legpatroon, plinten en afwerking vooraf.",
+      "keywords": "parket leggen, laminaatvloer leggen, houten vloer op maat, vloerafwerking interieur, parket en laminaat",
+      "slug": "parket-en-laminaatvloer"
+    },
+    "child:asztalos:terasz-eloteto": {
+      "name": "terras / afdak",
+      "shortDescription": "Houten terras- en afdakoplossingen voor extra beschutting, comfort en een verzorgde aansluiting op woning of tuin.",
+      "description": "Terras- en afdakwerk binnen het timmerwerk omvat maatwerk voor buitenruimtes, zoals een overkapping, luifel of beschut zitgedeelte. Daarbij wordt gekeken naar de gewenste afmetingen, de aansluiting op gevel of bestaande constructie en de materiaalkeuze die past bij gebruik en uitstraling.\n\nSpreek vooraf af welke afwerking nodig is, hoe waterafvoer en bevestiging worden opgelost en of bestaande ondergronden geschikt zijn. Ook is het verstandig om details over onderhoud, toegankelijkheid en eventuele extra opties zoals wanden of verlichting vast te leggen.",
+      "metaTitle": "Terras / afdak op maat voor tuin en woning",
+      "metaDescription": "Maatwerk voor terras en afdak: beschutting, afwerking en aansluiting op gevel of tuin. Bespreek afmetingen, materialen en bevestiging vooraf.",
+      "keywords": "terras overkapping timmerwerk, afdak op maat, houten terrasconstructie, tuinoverkapping laten maken, maatwerk buitenconstructie",
+      "slug": "terras-afdak"
+    },
+    "child:asztalos:kerti-butor": {
+      "name": "tuinmeubilair",
+      "shortDescription": "Houten tuinmeubilair op maat of herstelling van bestaande buitenmeubels voor praktisch gebruik en een nette uitstraling.",
+      "description": "Tuinmeubilair in het timmerwerk gaat over maken, aanpassen of herstellen van stoelen, tafels, banken en andere houten buitenmeubels. De aanpak hangt af van het materiaal, de gewenste vorm en de mate van slijtage door weer en gebruik. Vaak wordt ook gekeken naar stabiliteit en comfort.\n\nMaak vooraf duidelijke afspraken over de gewenste afmetingen, houtsoort, afwerking en eventuele bescherming tegen vocht en zon. Bespreek ook of onderdelen worden vervangen of alleen hersteld, zodat het resultaat aansluit op de bestaande tuinopstelling.",
+      "metaTitle": "Tuinmeubilair op maat en herstel",
+      "metaDescription": "Maatwerk en herstelling van houten tuinmeubilair. Bespreek afmetingen, houtsoort, afwerking en bescherming tegen weer en gebruik.",
+      "keywords": "houten tuinmeubilair op maat, tuinmeubel herstellen, tuintafel laten maken, houten tuinbank maatwerk, buitenmeubels timmerwerk",
+      "slug": "tuinmeubilair"
+    },
+    "child:asztalos:butorjavitas": {
+      "name": "meubelreparatie",
+      "shortDescription": "Herstel van losse, beschadigde of versleten meubels, met aandacht voor stevigheid, gebruiksgemak en afwerking.",
+      "description": "Meubelreparatie richt zich op het herstellen van houten meubels, zoals kasten, tafels, stoelen of andere interieurstukken. Denk aan verlijmen, verstevigen, vervangen van onderdelen of het herstellen van oppervlakken en scharnieren. De juiste aanpak hangt af van de schade en de constructie van het meubel.\n\nLeg vooraf vast welke beschadigingen worden aangepakt, welke onderdelen eventueel vervangen worden en hoe de afwerking eruit moet zien. Bespreek ook of de kleur en stijl behouden moeten blijven, zodat het gerepareerde meubel goed aansluit op de rest van het interieur.",
+      "metaTitle": "Meubelreparatie voor houten meubels",
+      "metaDescription": "Herstel van houten meubels, van losse verbindingen tot beschadigde onderdelen. Bespreek schade, vervanging en gewenste afwerking vooraf.",
+      "keywords": "meubelreparatie houten meubels, tafel repareren, stoel herstellen, kast laten repareren, houten meubel opknappen",
+      "slug": "meubelreparatie"
+    },
+    "child:asztalos:butorszereles": {
+      "name": "meubelmontage",
+      "shortDescription": "Vakkundige montage van nieuwe meubels, kasten en interieurdelen voor een nette plaatsing en goede werking.",
+      "description": "Meubelmontage omvat het in elkaar zetten en plaatsen van losse meubels of interieurelementen, zoals kasten, werkbladen en opbergsystemen. Daarbij is nauwkeurigheid belangrijk, zodat onderdelen goed passen, deuren en laden soepel werken en het geheel stabiel staat. Ook kleine aanpassingen op locatie kunnen nodig zijn.\n\nSpreek vooraf af welke meubels gemonteerd worden, waar ze geplaatst moeten worden en of extra bevestiging aan wand of vloer gewenst is. Bespreek daarnaast eventuele maatverschillen, bereikbaarheid van de ruimte en afwerking van randen of aansluitingen.",
+      "metaTitle": "Meubelmontage voor woning en kantoor",
+      "metaDescription": "Montage van meubels, kasten en interieurdelen met oog voor pasvorm en stabiliteit. Bespreek plaatsing, bevestiging en afwerking vooraf.",
+      "keywords": "meubelmontage laten doen, kast monteren, meubels in elkaar zetten, interieurbouw montage, kasten plaatsen",
+      "slug": "meubelmontage"
+    },
+    "child:acs:uj-tetoszerkezet": {
+      "name": "nieuw dakframe",
+      "shortDescription": "Constructie van een nieuw dakframe voor nieuwbouw, vervanging of uitbreiding van een bestaand dak.",
+      "description": "Een nieuw dakframe vormt de dragende houten constructie van een dak en is bepalend voor de vorm, stevigheid en verdere opbouw. Dit werk komt voor bij nieuwbouw, verbouw of volledige vervanging van een oude dakconstructie. Belangrijk zijn de juiste maatvoering, draagkracht en aansluiting op muren, isolatie en dakbedekking.\n\nSpreek vooraf af hoe de constructie wordt opgebouwd, welke houtmaten en verbindingen gebruikt worden en hoe de aansluiting met andere dakdelen gebeurt. Bespreek ook de gewenste afwerking, eventuele sparingen en de planning van de uitvoering.",
+      "metaTitle": "Nieuw dakframe voor bouw en verbouw",
+      "metaDescription": "Constructie van een nieuw dakframe bij nieuwbouw of vervanging. Bespreek maatvoering, draagkracht, houtkeuze en aansluitingen vooraf.",
+      "keywords": "nieuw dakframe maken, houten dakconstructie, dakframe vervangen, dakconstructie op maat, dakframe voor verbouw",
+      "slug": "nieuw-dakframe"
+    },
+    "child:acs:tetofelujitas": {
+      "name": "dakrenovatie",
+      "shortDescription": "Renovatie van bestaande daken met herstel, vernieuwing en verbetering van de constructie en afwerking.",
+      "description": "Dakrenovatie omvat het herstellen of vernieuwen van onderdelen van een bestaand dak, zoals houten delen, dakbeschot of aansluitingen. Afhankelijk van de staat van het dak kan de ingreep beperkt blijven of juist een grotere vernieuwing vragen. Daarbij wordt gekeken naar constructieve veiligheid, waterdichtheid en de aansluiting op andere bouwdelen.\n\nMaak vooraf afspraken over welke delen worden vernieuwd, welke bestaande onderdelen behouden blijven en hoe de afwerking eruit moet zien. Bespreek ook de bereikbaarheid van het dak, de werkwijze rond eventuele oude materialen en de gewenste planning van de werkzaamheden.",
+      "metaTitle": "Dakrenovatie voor bestaande daken",
+      "metaDescription": "Herstel en vernieuwing van bestaande daken, met aandacht voor constructie en afwerking. Bespreek scope, behoud en aansluiting vooraf.",
+      "keywords": "dakrenovatie laten uitvoeren, bestaand dak herstellen, houten dak vernieuwen, dakconstructie opknappen, dakherstel timmerwerk",
+      "slug": "dakrenovatie"
+    },
+    "child:acs:garazs-kocsibeallok": {
+      "name": "garage / carports",
+      "shortDescription": "Constructie van garages en carports voor beschutting, opslag en een praktische, goed passende buitenoplossing.",
+      "description": "Garages en carports binnen het timmerwerk zijn maatwerkconstructies voor het droog stallen van voertuigen of het creëren van extra bergruimte. De uitvoering kan variëren van een open carport tot een gesloten garage, afhankelijk van functie, beschikbare ruimte en gewenste uitstraling. Belangrijk zijn draagkracht, aansluiting op de omgeving en praktische inritruimte.\n\nSpreek vooraf af welke afmetingen nodig zijn, welke materialen worden gebruikt en of er extra elementen komen zoals deuren, wanden of berging. Bespreek ook de afwerking, waterafvoer en hoe de constructie moet aansluiten op erf of woning.",
+      "metaTitle": "Garage en carport op maat",
+      "metaDescription": "Maatwerk voor garage of carport, van open beschutting tot gesloten opslagruimte. Bespreek afmetingen, materialen en afwerking vooraf.",
+      "keywords": "garage op maat bouwen, carport laten plaatsen, houten carport constructie, garage timmerwerk, voertuigoverkapping",
+      "slug": "garage-carports"
+    },
+    "child:acs:pergolak": {
+      "name": "pergola's",
+      "shortDescription": "Houten pergola’s voor tuin, terras of doorgang, met maatwerk in vorm, hoogte en uitstraling.",
+      "description": "Pergola’s zijn open constructies die structuur en sfeer geven aan tuin of terras. Ze kunnen dienen als decoratief element, als basis voor klimplanten of als lichte afscheiding in de buitenruimte. De uitvoering wordt afgestemd op de beschikbare plek, gewenste hoogte en mate van beschutting.\n\nBespreek vooraf welke afmetingen nodig zijn, hoe de pergola wordt verankerd en welke houtafwerking gewenst is. Ook is het verstandig om afspraken te maken over extra elementen zoals latten, schaduwdoek of aansluiting op bestaande verharding.",
+      "metaTitle": "Pergola's op maat voor tuin en terras",
+      "metaDescription": "Houten pergola’s op maat voor tuin of terras. Bespreek afmetingen, verankering, afwerking en eventuele extra elementen vooraf.",
+      "keywords": "pergola op maat, houten pergola laten maken, tuinpergola timmerwerk, pergola voor terras, buitenconstructie hout",
+      "slug": "pergolas"
+    },
+    "child:acs:tetoter-beepites-szigeteles": {
+      "name": "zolderinrichting / isolatie",
+      "shortDescription": "Inrichting en isolatie van de zolder voor meer comfort, bruikbare ruimte en een betere dakafwerking.",
+      "description": "Zolderinrichting en isolatie gaat over het geschikt maken van de ruimte onder het dak voor dagelijks gebruik of extra opslag. Daarbij kunnen scheidingswanden, betimmering, vloeropbouw en isolatielagen worden aangebracht. De werkzaamheden hangen af van de bestaande dakconstructie en de gewenste functie van de zolder.\n\nSpreek vooraf af hoe de ruimte gebruikt gaat worden, welke delen worden geïsoleerd en welke afwerking gewenst is. Bespreek ook de bereikbaarheid, eventuele aansluitingen op licht of ventilatie en hoe de werkzaamheden worden afgestemd op bestaande constructiedelen.",
+      "metaTitle": "Zolderinrichting en isolatie op maat",
+      "metaDescription": "Maak van de zolder een bruikbare ruimte met inrichting en isolatie. Bespreek gebruik, afwerking, bereikbaarheid en constructie vooraf.",
+      "keywords": "zolder isoleren en inrichten, zolderruimte afwerken, dakisolatie zolder, zolder betimmeren, zolderverbouwing timmerwerk",
+      "slug": "zolderinrichting-isolatie"
+    },
+    "child:badogos:ereszcsatorna-szereles-tisztitas": {
+      "name": "dakgoot montage/reiniging",
+      "shortDescription": "Plaatsing en reiniging van dakgoten voor goede waterafvoer, minder verstopping en behoud van de dakrand.",
+      "description": "Dakgoot montage en reiniging omvat het plaatsen, vervangen of schoonmaken van goten en aanverwante onderdelen. Een goed werkende goot voert regenwater af en helpt schade aan gevel, dakrand en bestrating beperken. Bij onderhoud wordt gekeken naar vuilophoping, bevestiging, lekkage en de staat van verbindingen.\n\nSpreek vooraf af of het gaat om reinigen, herstellen of volledig vervangen, en welke delen precies worden meegenomen. Bespreek ook de toegang tot het dak, de gewenste afvoeroplossing en eventuele extra werkzaamheden aan beugels, uitlopen of aansluitingen.",
+      "metaTitle": "Dakgoot montage en reiniging",
+      "metaDescription": "Plaatsing en reiniging van dakgoten voor goede afvoer en minder verstopping. Bespreek onderhoud, herstel of vervanging vooraf.",
+      "keywords": "dakgoot reinigen, dakgoot laten monteren, goot vervangen, dakgoot onderhoud, regenwaterafvoer dak",
+      "slug": "dakgoot-montage-reiniging"
+    },
+    "child:badogos:fem-tetofedes": {
+      "name": "metalen dakbedekking",
+      "shortDescription": "Duurzame metalen dakbedekking voor renovatie of nieuwbouw, met aandacht voor maatwerk, afwatering en aansluitingen op de bestaande dakconstructie.",
+      "description": "Metalen dakbedekking wordt toegepast bij renovatie en nieuwbouw van hellende daken, waar een lichte en onderhoudsarme afwerking gewenst is. De uitvoering omvat onder meer platen, banen, bevestiging, waterafvoer en nette aansluitingen op nokken, randen en doorvoeren. Ook de onderconstructie en ventilatie spelen een belangrijke rol voor een duurzaam resultaat.\n\nSpreek vooraf af welk metaal wordt gebruikt, hoe de dakopbouw wordt aangesloten op isolatie en bestaande details, en welke afwerking rond goten, opstanden en dakdoorvoeren nodig is. Leg vast welke delen worden vervangen of hersteld en hoe de planning wordt afgestemd op de weersomstandigheden.",
+      "metaTitle": "Metalen dakbedekking voor renovatie en nieuwbouw",
+      "metaDescription": "Metalen dakbedekking voor hellende daken: maatwerk, aansluitingen en afwatering. Bespreek materiaalkeuze, dakopbouw en afwerking vooraf.",
+      "keywords": "metalen dakbedekking, metalen dak laten plaatsen, dakrenovatie met metaal, dakplaten en aansluitingen, afwerking hellend dak",
+      "slug": "metalen-dakbedekking"
+    },
+    "child:badogos:korcolt-badogteto": {
+      "name": "staande naad zinken dak",
+      "shortDescription": "Staande naad zinken dak voor een strakke en waterdichte afwerking, geschikt voor dakvlakken, details en moderne of klassieke gebouwen.",
+      "description": "Een staande naad zinken dak wordt gebruikt voor daken waarbij een vlakke, sobere uitstraling gewenst is en water zorgvuldig moet worden afgevoerd. De techniek bestaat uit banen met opstaande naden en nauwkeurige detaillering rond randen, dakkapellen, aansluitingen en dakdoorvoeren. Vooral maatvoering en voorbereiding van de ondergrond zijn hierbij bepalend.\n\nBespreek vooraf de opbouw van het dak, de aansluiting op goten en randen, en welke details extra aandacht vragen, zoals hoeken, kilgoten en doorvoeren. Leg vast waar oud dakwerk wordt verwijderd of behouden blijft en hoe de afwerking aansluit op de bestaande constructie.",
+      "metaTitle": "Staande naad zinken dak voor strakke dakafwerking",
+      "metaDescription": "Staande naad zinken dak voor duurzame dakbedekking met strakke lijnen. Bespreek opbouw, aansluitingen en details rond randen en doorvoeren.",
+      "keywords": "staande naad zinken dak, zinken dakbedekking, dak met staande naad, zinkwerk dak, dakrenovatie zink",
+      "slug": "staande-naad-zinken-dak"
+    },
+    "child:badogos:beazas-javitas": {
+      "name": "lekreparatie",
+      "shortDescription": "Lekreparatie voor daken en gevels, gericht op het opsporen van de oorzaak en het herstellen van kwetsbare aansluitingen of beschadigde delen.",
+      "description": "Lekreparatie richt zich op het opsporen en herstellen van plekken waar vocht binnendringt, bijvoorbeeld bij dakranden, naden, aansluitingen of beschadigde onderdelen. Vaak gaat het om plaatselijke schade, verouderde kitnaden, losse platen of problemen rond doorvoeren en afwerkingen. Een goede diagnose is belangrijk om niet alleen het zichtbare gevolg maar ook de oorzaak aan te pakken.\n\nSpreek vooraf af waar de lekkage vermoed wordt, welke delen worden geïnspecteerd en of er alleen een tijdelijke oplossing of een definitieve reparatie nodig is. Leg vast welke materialen worden gebruikt en hoe de aansluiting op bestaande bouwdelen wordt hersteld.",
+      "metaTitle": "Lekreparatie voor dak en gevel",
+      "metaDescription": "Lekreparatie voor daken en gevels: oorzaak opsporen, aansluitingen herstellen en beschadigde delen aanpakken. Bespreek aanpak en scope vooraf.",
+      "keywords": "lekreparatie dak, lekkage opsporen en herstellen, reparatie van daklekkage, herstel van aansluitingen, vochtprobleem aan dak",
+      "slug": "lekreparatie"
+    },
+    "child:badogos:kemeny-badogozas": {
+      "name": "schoorsteenbekleding in plaatwerk",
+      "shortDescription": "Schoorsteenbekleding in plaatwerk voor bescherming tegen neerslag, met nette aansluiting op het dak en de schoorsteenvoet.",
+      "description": "Schoorsteenbekleding in plaatwerk beschermt het metselwerk en de aansluitingen rond de schoorsteen tegen inwateren en slijtage door weer en wind. De uitvoering vraagt nauwkeurige inpassing rond de schoorsteen, dakpannen of dakbedekking, en een goede aansluiting op de voet, zijkanten en bovenrand. Ook het bestaande voeg- en metselwerk kan hierbij van invloed zijn.\n\nBespreek vooraf welk deel van de schoorsteen wordt bekleed, hoe de aansluiting op het dak wordt gemaakt en of er extra herstel nodig is aan de ondergrond. Leg vast welke afwerking gewenst is en hoe details rond hoeken en naden worden uitgevoerd.",
+      "metaTitle": "Schoorsteenbekleding in plaatwerk voor dakbescherming",
+      "metaDescription": "Schoorsteenbekleding in plaatwerk beschermt de schoorsteen en aansluitingen. Bespreek afwerking, inpassing en herstel van de ondergrond vooraf.",
+      "keywords": "schoorsteenbekleding plaatwerk, schoorsteen ommanteling, plaatwerk rond schoorsteen, dak aansluiting schoorsteen, schoorsteen beschermen tegen regen",
+      "slug": "schoorsteenbekleding-plaatwerk"
+    },
+    "child:badogos:tetoablak": {
+      "name": "dakraam",
+      "shortDescription": "Dakraam voor extra daglicht en ventilatie, met zorgvuldige inpassing in het dak en een waterdichte aansluiting op de dakbedekking.",
+      "description": "Een dakraam zorgt voor meer licht en ventilatie op zolder of onder het dak. De plaatsing vraagt een nauwkeurige uitsparing in de dakconstructie en een waterdichte aansluiting op de bestaande bedekking. Afhankelijk van het type dak en de afwerking kan ook isolatie, binnenafwerking en afvoer van regenwater een rol spelen.\n\nSpreek vooraf af waar het dakraam komt, welk formaat nodig is en hoe de aansluiting op isolatie, aftimmering en dakbedekking wordt gemaakt. Leg vast of oud dakwerk moet worden aangepast en welke afwerking aan binnen- en buitenzijde gewenst is.",
+      "metaTitle": "Dakraam plaatsen met waterdichte dak­aansluiting",
+      "metaDescription": "Dakraam voor extra licht en ventilatie, met zorgvuldige inpassing en aansluiting op de dakbedekking. Bespreek locatie en afwerking vooraf.",
+      "keywords": "dakraam plaatsen, dakraam in hellend dak, dakraam met waterdichte aansluiting, zolder meer daglicht, inpassing dakraam",
+      "slug": "dakraam"
+    },
+    "child:badogos:parkanyok": {
+      "name": "vensterbanken buiten",
+      "shortDescription": "Vensterbanken buiten voor bescherming van de gevel en een nette waterafvoer, afgestemd op maat, materiaal en aansluiting op het kozijn.",
+      "description": "Vensterbanken buiten beschermen de gevel tegen inwateren en geven het kozijn een nette afwerking. De juiste maat, helling en overstek zijn belangrijk om regenwater goed af te voeren. Afhankelijk van het materiaal en de gevelopbouw is een zorgvuldige aansluiting op het kozijn, metselwerk en eventuele gevelbekleding nodig.\n\nSpreek vooraf af welk materiaal wordt toegepast, hoe ver de vensterbank uitsteekt en welke kleur of afwerking gewenst is. Leg vast hoe de aansluiting op het raam, de gevel en eventuele bestaande details wordt verzorgd.",
+      "metaTitle": "Vensterbanken buiten op maat voor gevel en kozijn",
+      "metaDescription": "Vensterbanken buiten beschermen de gevel en voeren regenwater af. Bespreek materiaal, maatvoering, overstek en aansluiting op kozijn vooraf.",
+      "keywords": "vensterbanken buiten, buitenvensterbank op maat, gevelafwerking vensterbank, waterafvoer raamgevel, vensterbank kozijn aansluiting",
+      "slug": "vensterbanken-buiten"
+    },
+    "child:komuves:falazas": {
+      "name": "metselwerk",
+      "shortDescription": "Metselwerk voor nieuwe wanden, uitbreidingen en herstel, met aandacht voor maatvoering, verband en aansluiting op bestaande constructies.",
+      "description": "Metselwerk wordt toegepast voor binnen- en buitenmuren, aanbouwen, tuinmuren en herstel van bestaande constructies. De uitvoering vraagt om een goede keuze van stenen, mortel, verband en maatvoering, zodat de wand stabiel en passend aansluit op de omgeving. Ook de ondergrond, dilataties en eventuele isolatie of verankering kunnen belangrijk zijn.\n\nSpreek vooraf af welk deel nieuw wordt opgetrokken of hersteld, welke stenen en voegafwerking worden gebruikt en hoe aansluitingen op vloer, gevel of bestaande muur verlopen. Leg vast welke sparingen, hoeken en overgangsdetails moeten worden meegenomen.",
+      "metaTitle": "Metselwerk voor binnen- en buitenmuren",
+      "metaDescription": "Metselwerk voor nieuwbouw, aanbouw en herstel. Bespreek stenen, verband, voegafwerking en aansluitingen op bestaande muren vooraf.",
+      "keywords": "metselwerk laten uitvoeren, muur metselen, metselwerk voor aanbouw, herstel van metselwerk, buitenmuur metselen",
+      "slug": "metselwerk"
+    },
+    "child:komuves:valaszfalak": {
+      "name": "scheidingswanden",
+      "shortDescription": "Scheidingswanden voor het verdelen van ruimtes, met aandacht voor draagkracht, isolatie, maatvoering en nette aansluitingen.",
+      "description": "Scheidingswanden maken het mogelijk om ruimtes praktisch te verdelen in woningen, kantoren of andere gebouwen. Afhankelijk van de situatie kunnen ze worden uitgevoerd in metselwerk of als lichte wand, met aandacht voor stabiliteit, geluid, brandwering en afwerking. De aansluiting op vloer, plafond en bestaande wanden is daarbij belangrijk voor een strak en bruikbaar resultaat.\n\nBespreek vooraf de gewenste indeling, wanddikte, materiaalkeuze en de manier waarop de wand wordt aangesloten op bestaande bouwdelen. Leg vast waar deuren, sparingen of leidingen moeten komen en welke afwerking aan beide zijden nodig is.",
+      "metaTitle": "Scheidingswanden voor woning en bedrijf",
+      "metaDescription": "Scheidingswanden voor het verdelen van ruimtes met nette afwerking. Bespreek indeling, materiaal, dikte en aansluitingen vooraf.",
+      "keywords": "scheidingswand plaatsen, binnenwand verdelen, wand voor ruimte-indeling, scheidingswand op maat, nieuwe binnenwand",
+      "slug": "scheidingswanden"
+    },
+    "child:komuves:vakolas": {
+      "name": "stucwerk",
+      "shortDescription": "Stucwerk voor een egale wand- of plafondafwerking, geschikt voor renovatie en nieuwbouw met aandacht voor ondergrond en eindresultaat.",
+      "description": "Stucwerk wordt gebruikt om wanden en plafonds vlak, strak of juist decoratief af te werken. De kwaliteit hangt sterk af van de ondergrond, voorbereiding en het gekozen systeem voor binnen of buiten. Ook scheuren, oude lagen, vochtplekken en aansluitingen op kozijnen of hoeken vragen aandacht voordat de afwerking wordt aangebracht.\n\nSpreek vooraf af welke ruimtes worden behandeld, welke ondergrond aanwezig is en welk resultaat gewenst is. Leg vast of er eerst herstelwerk nodig is, hoe strak de afwerking moet worden en of er schilderklaar, glad of juist met structuur wordt gewerkt.",
+      "metaTitle": "Stucwerk voor wanden en plafonds",
+      "metaDescription": "Stucwerk voor een strakke wand- of plafondafwerking. Bespreek ondergrond, herstel, gewenste gladheid en voorbereiding vooraf.",
+      "keywords": "stucwerk wanden en plafonds, binnenstucwerk laten aanbrengen, wand glad laten maken, plafond stucen, stucwerk renovatie",
+      "slug": "stucwerk"
+    },
+    "child:komuves:falak-simitasa": {
+      "name": "wandegalisatie",
+      "shortDescription": "Wandegalisatie voor het glad maken van oneffen muren, zodat verdere afwerking zoals schilderen, behangen of stucen beter aansluit.",
+      "description": "Wandegalisatie is geschikt voor muren met kleine oneffenheden, oude reparaties of een ongelijk oppervlak dat strakker moet worden afgewerkt. Het doel is een egale basis te maken voor schilderwerk, behang of een dunne afwerklaag. De staat van de ondergrond, eventuele scheuren en losse delen bepalen welke voorbereiding nodig is.\n\nBespreek vooraf hoe oneffen de wand is, welke delen eerst moeten worden hersteld en welke eindafwerking erop komt. Leg vast of het om één wand, meerdere ruimtes of een volledige renovatie gaat en hoe strak het oppervlak moet worden opgeleverd.",
+      "metaTitle": "Wandegalisatie voor strakke muren",
+      "metaDescription": "Wandegalisatie maakt muren egaal voor schilderen, behangen of stucen. Bespreek ondergrond, herstel en gewenste afwerking vooraf.",
+      "keywords": "wandegalisatie, muur egaal maken, wanden glad laten afwerken, voorbereiding op schilderwerk, muur herstellen voor afwerking",
+      "slug": "wandegalisatie"
+    },
+    "child:komuves:betonozas": {
+      "name": "betonstorten",
+      "shortDescription": "Betonstorten voor funderingen, vloeren, paden en andere draagconstructies, afgestemd op de gewenste sterkte, afwerking en gebruiksbelasting.",
+      "description": "Betonstorten omvat het voorbereiden, storten en afwerken van beton voor uiteenlopende bouwtoepassingen, zoals funderingen, vloerplaten, erfverharding en looppaden. Belangrijk zijn een goede ondergrond, juiste bekisting, wapening en een passende betonmix voor de beoogde belasting en omgevingsomstandigheden. Ook nabehandeling en uitharding spelen een grote rol voor de kwaliteit van het resultaat.\n\nBespreek vooraf de locatie, de gewenste dikte, eventuele wapening, afwerking, bereikbaarheid van de werf en de planning van de stort. Leg ook vast wie verantwoordelijk is voor de voorbereiding van de ondergrond, eventuele uitsparingen en de gewenste tolerantie voor vlakheid en niveau.",
+      "metaTitle": "Betonstorten voor funderingen, vloeren en paden",
+      "metaDescription": "Betonstorten voor funderingen, vloeren en paden. Bespreek ondergrond, wapening, dikte, afwerking, bereikbaarheid en planning vooraf.",
+      "keywords": "betonstorten fundering, betonvloer laten storten, betonwerk buiten, beton storten voor tuinpad, gewapend beton laten aanbrengen",
+      "slug": "betonstorten"
+    },
+    "child:komuves:aljzatbeton": {
+      "name": "ondervloerbeton",
+      "shortDescription": "Ondervloerbeton voor stabiele vloeren en een vlakke basis onder afwerkingen in woningen, garages en utiliteitsruimtes.",
+      "description": "Ondervloerbeton vormt de dragende en egaliserende laag waarop een verdere vloeropbouw kan worden aangebracht. Het wordt gebruikt om een stabiele, vlakke basis te creëren in ruimtes zoals woningen, garages en werkplaatsen. Een goede uitvoering vraagt aandacht voor ondergrondvoorbereiding, dikte, drukvastheid, isolatie-opbouw en eventuele scheidingslagen of wapening.\n\nSpreek vooraf af welke vloeropbouw gewenst is, welke belasting de vloer moet dragen, hoe vlak de afwerking moet zijn en of leidingen of vloerverwarming moeten worden meegenomen. Maak ook duidelijke afspraken over de aansluiting op bestaande vloeren, droogtijd en de afwerking aan randen en doorvoeren.",
+      "metaTitle": "Ondervloerbeton voor een vlakke en stabiele vloer",
+      "metaDescription": "Ondervloerbeton voor woningen, garages en werkruimtes. Maak vooraf afspraken over vloeropbouw, belasting, vlakheid en aansluitingen.",
+      "keywords": "ondervloerbeton laten aanbrengen, beton onder vloer, vlakke basisvloer, vloeropbouw met beton, betonvloer voor garage",
+      "slug": "ondervloerbeton"
+    },
+    "child:komuves:jastrych-wylewka": {
+      "name": "jastrych wylewka",
+      "shortDescription": "Jastrych wylewka voor een egale dekvloer bovenop de draagvloer, geschikt voor renovatie en nieuwe vloeropbouw.",
+      "description": "Jastrych wylewka is een dekvloer die een vlakke, egale laag vormt bovenop de draagvloer en voorbereiding biedt voor de eindafwerking. Deze toepassing wordt gebruikt om hoogteverschillen op te vangen, installaties weg te werken en een stabiele basis te maken voor tegels, laminaat of andere vloerafwerkingen. De keuze van samenstelling en dikte hangt af van de ondergrond en de gewenste vloeropbouw.\n\nBespreek vooraf de gewenste eindhoogte, de minimale en maximale dikte, droogtijd, eventuele scheidingslagen en de aansluiting op deuren, drempels en andere ruimtes. Leg ook vast hoe de ondergrond wordt voorbereid en of er rekening moet worden gehouden met vloerverwarming of extra belasting.",
+      "metaTitle": "Jastrych wylewka voor egale dekvloeren",
+      "metaDescription": "Jastrych wylewka voor een vlakke dekvloer in renovatie en nieuwbouw. Bespreek dikte, eindhoogte, droogtijd en vloeropbouw vooraf.",
+      "keywords": "dekvloer laten leggen, jastrych wylewka, egalisatie vloer, vloeropbouw dekvloer, cementdekvloer binnen",
+      "slug": "jastrych-wylewka"
+    },
+    "child:komuves:keritesepites": {
+      "name": "omheiningsbouw",
+      "shortDescription": "Omheiningsbouw voor erfafscheiding, privacy en terreinbegrenzing met passende materialen, maatvoering en plaatsing.",
+      "description": "Omheiningsbouw omvat het plaatsen van erfafscheidingen in uiteenlopende uitvoeringen, zoals metselwerk, beton, hout of combinaties daarvan. De juiste keuze hangt af van gewenste privacy, uitstraling, onderhoud en de omstandigheden van het terrein. Een stabiele fundering, correcte uitlijning en degelijke verankering zijn belangrijk voor een duurzaam resultaat.\n\nBespreek vooraf de lengte, hoogte, materiaalkeuze, poortopeningen, grenslijnen en de manier van funderen of verankeren. Leg ook vast hoe de overgang naar bestaande afscheidingen wordt gemaakt en wie zorgt voor eventuele voorbereiding van de ondergrond en afvoer van vrijkomende materialen.",
+      "metaTitle": "Omheiningsbouw voor erfafscheiding en privacy",
+      "metaDescription": "Omheiningsbouw voor een stevige erfafscheiding. Bespreek hoogte, materiaal, fundering, poorten en aansluiting op bestaande delen.",
+      "keywords": "omheining plaatsen, erfafscheiding laten bouwen, tuinomheining met fundering, schutting en muur combinaties, terreinafscheiding metselwerk",
+      "slug": "omheiningsbouw"
+    },
+    "child:komuves:labazat-javitas": {
+      "name": "plintreparatie",
+      "shortDescription": "Plintreparatie voor beschadigde voetstukken, scheuren en losliggende delen aan gevels, muren en buitenranden.",
+      "description": "Plintreparatie richt zich op het herstellen van beschadigingen aan de plint of voetzone van een gebouw, waar slijtage, vocht en vorst vaak hun sporen achterlaten. Denk aan scheuren, afbrokkelende voegen, losse stenen of beschadigd pleisterwerk. Een goede aanpak begint met het vaststellen van de oorzaak, zodat niet alleen het zichtbare probleem maar ook de onderliggende schade wordt aangepakt.\n\nSpreek vooraf af welke delen worden hersteld, welke materialen en afwerkingen worden gebruikt en of oud los materiaal eerst verwijderd moet worden. Leg ook vast hoe de aansluiting met gevel, bestrating of waterkering wordt behandeld en welke delen eventueel extra bescherming of nabehandeling nodig hebben.",
+      "metaTitle": "Plintreparatie voor gevels, muren en voetzones",
+      "metaDescription": "Plintreparatie voor scheuren, losse voegen en beschadigde voetzones. Bespreek oorzaak, herstelmethode, materialen en aansluitingen vooraf.",
+      "keywords": "plintreparatie gevel, voetzone herstel, scheuren in plint herstellen, metselwerk aan de basis repareren, buitenmuur voet reparatie",
+      "slug": "plintreparatie"
+    },
+    "child:komuves:bontas": {
+      "name": "sloopwerk",
+      "shortDescription": "Sloopwerk voor het gecontroleerd verwijderen van muren, vloeren, constructies en losse onderdelen in renovatie of herontwikkeling.",
+      "description": "Sloopwerk omvat het gecontroleerd afbreken of verwijderen van bouwdelen, zoals wanden, vloeren, tegelwerk, aanbouwen en andere constructieve of niet-constructieve elementen. De aanpak verschilt per materiaal, bereikbaarheid en gewenste mate van behoud van omliggende delen. Veilig werken, stofbeperking en een logische volgorde zijn belangrijk om schade en vertraging te beperken.\n\nSpreek vooraf duidelijk af wat wel en niet wordt verwijderd, hoe afval en puin worden afgevoerd en of er delen moeten worden beschermd of behouden. Leg ook vast welke voorbereidingen nodig zijn, zoals het afsluiten van aansluitingen, het vrijmaken van de ruimte en het scheiden van materialen waar nodig.",
+      "metaTitle": "Sloopwerk voor renovatie en verwijdering van bouwdelen",
+      "metaDescription": "Sloopwerk voor muren, vloeren en constructies. Bespreek vooraf scope, bescherming van omliggende delen, afvoer en werkvolgorde.",
+      "keywords": "sloopwerk binnen, muur laten slopen, vloer verwijderen, gecontroleerde demontage bouwdelen, renovatiesloop",
+      "slug": "sloopwerk"
+    },
+    "child:autoszerelo:idoszakos-szerviz": {
+      "name": "periodiek onderhoud",
+      "shortDescription": "Periodiek onderhoud voor auto’s om slijtage tijdig te controleren, vloeistoffen na te kijken en onderdelen preventief te beoordelen.",
+      "description": "Periodiek onderhoud helpt om de technische staat van een auto op peil te houden door vaste controles en vervangingen op basis van gebruik en onderhoudsschema. Denk aan controle van vloeistoffen, filters, remmen, banden, verlichting en algemene slijtage. De exacte werkzaamheden hangen af van het voertuig, de kilometerstand en eerdere onderhoudshistorie.\n\nSpreek vooraf af welke controlepunten zijn inbegrepen, welke onderdelen eventueel vervangen mogen worden na overleg en hoe wordt omgegaan met extra bevindingen. Leg ook vast wat de onderhoudsbeurt omvat, zodat duidelijk is welke taken worden uitgevoerd en welke aanvullende werkzaamheden apart worden besproken.",
+      "metaTitle": "Periodiek onderhoud voor auto's en controles",
+      "metaDescription": "Periodiek onderhoud voor auto’s met controle van vloeistoffen, remmen, banden en slijtage. Bespreek scope en extra bevindingen vooraf.",
+      "keywords": "auto periodiek onderhoud, kleine onderhoudsbeurt auto, onderhoudscontrole voertuig, auto laten nakijken, preventief auto onderhoud",
+      "slug": "periodiek-onderhoud"
+    },
+    "child:autoszerelo:motor-valto-javitas": {
+      "name": "motor- en transmissiereparatie",
+      "shortDescription": "Motor- en transmissiereparatie voor aandrijflijnproblemen, schakelklachten, vermogensverlies en mechanische slijtage.",
+      "description": "Motor- en transmissiereparatie richt zich op technische problemen in de aandrijflijn van een voertuig, zoals olielekkage, onregelmatig lopen, schakelen dat zwaar gaat of geluiden uit de versnellingsbak. De diagnose is belangrijk om vast te stellen of onderdelen gerepareerd, gereviseerd of vervangen moeten worden. Een zorgvuldige aanpak voorkomt dat symptomen worden behandeld zonder de oorzaak op te lossen.\n\nBespreek vooraf de klachten, de gewenste diagnosemethode, welke onderdelen worden meegenomen in de inspectie en wat gebeurt bij aanvullende schade. Leg ook vast of de werkzaamheden zich richten op de motor, de koppeling, de versnellingsbak of gerelateerde componenten, zodat de scope duidelijk is.",
+      "metaTitle": "Motor- en transmissiereparatie voor aandrijflijnproblemen",
+      "metaDescription": "Motor- en transmissiereparatie voor olielekkage, schakelen en vermogensverlies. Bespreek diagnose, scope en eventuele vervolgwerkzaamheden.",
+      "keywords": "motor reparatie auto, versnellingsbak reparatie, aandrijflijn problemen, koppeling en bak herstel, auto motor revisie",
+      "slug": "motor-en-transmissiereparatie"
+    },
+    "child:autoszerelo:fek-futomu-szereles": {
+      "name": "rem- en onderstelreparatie",
+      "shortDescription": "Rem- en onderstelreparatie voor veilig rijgedrag, stabiele wegligging en herstel van slijtage aan ophanging en remdelen.",
+      "description": "Rem- en onderstelreparatie omvat het controleren en herstellen van onderdelen die invloed hebben op remprestaties, stuurgedrag en rijstabiliteit. Denk aan remblokken, schijven, leidingen, schokdempers, draagarmen, rubbers en andere slijtagegevoelige componenten. Een goede diagnose is nodig om te bepalen welke onderdelen vervangen of afgesteld moeten worden.\n\nSpreek vooraf af welke klachten zijn gemeld, welke assen of wielposities worden gecontroleerd en of ook uitlijning of aanvullende afstelling nodig is. Leg vast welke onderdelen worden meegenomen in de reparatie en bespreek eventuele extra bevindingen voordat verder werk wordt uitgevoerd.",
+      "metaTitle": "Rem- en onderstelreparatie voor veilig rijgedrag",
+      "metaDescription": "Rem- en onderstelreparatie voor remmen, schokdempers en ophanging. Bespreek vooraf diagnose, onderdelen en mogelijke aanvullende afstelling.",
+      "keywords": "remmen laten repareren, onderstel reparatie auto, ophanging controleren, schokdemper vervangen, auto stuur- en remproblemen",
+      "slug": "rem-en-onderstelreparatie"
+    },
+    "child:autoszerelo:diagnosztika-hibakod-olvasas": {
+      "name": "diagnose en foutcodelezen",
+      "shortDescription": "Diagnose en foutcodelezen voor het opsporen van storingen, waarschuwingslampjes en elektronische afwijkingen in voertuigen.",
+      "description": "Diagnose en foutcodelezen helpt bij het vaststellen van storingen in de elektronica en besturingssystemen van een voertuig. Met uitlezing van foutcodes en aanvullende controle kan worden bepaald waar een probleem zich bevindt, bijvoorbeeld bij motorbeheer, sensoren, emissies of comfortsystemen. Alleen codes lezen is vaak niet genoeg; een gerichte interpretatie en controle van de signalen zijn belangrijk.\n\nSpreek vooraf af welke klacht of melding onderzocht moet worden, welke systemen worden uitgelezen en of een vervolgstap nodig is na de eerste diagnose. Leg ook vast dat foutcodelezen een diagnose ondersteunt, maar dat de oorzaak soms extra inspectie of metingen vraagt.",
+      "metaTitle": "Diagnose en foutcodelezen voor auto storingen",
+      "metaDescription": "Diagnose en foutcodelezen voor waarschuwingslampjes en storingen. Bespreek vooraf welke systemen worden uitgelezen en wat het vervolg is.",
+      "keywords": "auto diagnose, foutcodes uitlezen auto, storingsdiagnose voertuig, motorlampje uitlezen, elektronische auto diagnose",
+      "slug": "diagnose-en-foutcodelezen"
+    },
+    "child:autoszerelo:muszaki-vizsgara-felkeszites": {
+      "name": "APK-voorbereiding",
+      "shortDescription": "Voorbereiding van de auto op de technische keuring, met aandacht voor zichtbare gebreken, veiligheid en punten die eerst hersteld moeten worden.",
+      "description": "APK-voorbereiding helpt om uw auto vooraf te laten controleren op veelvoorkomende afkeurpunten, zoals verlichting, remmen, banden, vloeistoffen en zichtbare slijtage. Zo verkleint u de kans op verrassingen tijdens de keuring en weet u beter welke onderdelen eerst aandacht nodig hebben.\n\nBespreek vooraf welke onderdelen worden nagekeken, of er ook een proefrit of diagnose wordt gedaan en welke reparaties eventueel apart worden uitgevoerd. Leg vast of u alleen een inspectie wilt of ook direct herstel van gevonden gebreken, zodat de planning en werkzaamheden duidelijk zijn.",
+      "metaTitle": "APK-voorbereiding voor uw auto | controle en herstel",
+      "metaDescription": "Laat uw auto vooraf controleren op veelvoorkomende afkeurpunten voor de APK, zodat u weet welke aandachtspunten eerst hersteld moeten worden.",
+      "keywords": "APK voorbereiding auto, auto controleren voor keuring, technische keuring auto voorbereiding, afkeurpunten auto laten checken, auto inspectie vooraf",
+      "slug": "apk-voorbereiding"
+    }
+  }
+}

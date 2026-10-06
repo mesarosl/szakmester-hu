@@ -421,6 +421,8 @@ function country_category_seo_render(string $html): ?string
     if (!is_array($manifest) || !isset($manifest['routes']) || !is_array($manifest['routes'])) {
         throw new RuntimeException('The country category SEO publication manifest is invalid.');
     }
+    require_once __DIR__ . '/category-extension/route.php';
+    $manifest['routes'] += category_extension_routes();
     $route = $manifest['routes'][$routePath] ?? null;
     if (!is_array($route)) {
         return $html;

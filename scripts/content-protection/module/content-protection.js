@@ -41,6 +41,20 @@
     if (!options || options.enabled !== true) return false;
     if (started) return true;
     started = true;
+    // An inaccessible, nofollow bait URL. Following it never bans the visitor's other pages.
+    var source = typeof document.querySelector === 'function'
+      ? document.querySelector('script[data-content-protection], script[src*="/content-protection/content-protection.js"]') : null;
+    if (source && source.src && !document.getElementById('content-protection-trap')) {
+      var bait = document.createElement('a');
+      bait.id = 'content-protection-trap';
+      bait.href = new URL('trap.php', source.src).href;
+      bait.hidden = true;
+      bait.tabIndex = -1;
+      bait.setAttribute('aria-hidden', 'true');
+      bait.rel = 'nofollow';
+      bait.textContent = 'archive';
+      document.body.appendChild(bait);
+    }
     document.addEventListener("keydown", keyboard, true);
     document.addEventListener("copy", clipboard, true);
     document.addEventListener("cut", clipboard, true);

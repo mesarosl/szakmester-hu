@@ -1,0 +1,1094 @@
+{
+  "fingerprint": "83a28b05d2495bb264c2123af4f832a5a24090885c198a5c3ee72f16fd3cb26a",
+  "nodes": {
+    "category:intelligens-otthon-smart-home": {
+      "name": "Smart-Home-Systeme",
+      "shortDescription": "Planung und Umsetzung von vernetzter Haustechnik für Licht, Heizung, Beschattung und Sicherheit im Alltag.",
+      "description": "Smart-Home-Lösungen verbinden verschiedene Funktionen im Haus oder in der Wohnung zu einer zentral steuerbaren Technik. Dazu zählen etwa Licht, Heizung, Rollläden, Zutritt oder Sensorik, die per App, Bedienpanel oder automatisiert gesteuert werden kann. Sinnvoll ist eine Lösung, die zu Gebäude, Nutzung und bestehender Technik passt und sich später erweitern lässt.\n\nVor Beginn sollten Umfang, gewünschte Funktionen, vorhandene Leitungen, Schnittstellen zu anderen Systemen und die Bedienung im Alltag geklärt werden. Ebenso wichtig sind die spätere Erweiterbarkeit, Datensicherheit und eine saubere Abstimmung mit Elektroinstallation und Netzwerk, damit die Anlage praktikabel und übersichtlich bleibt.",
+      "metaTitle": "Smart-Home-Systeme für Haus und Wohnung",
+      "metaDescription": "Vernetzte Steuerung für Licht, Heizung, Beschattung und Sicherheit. Passende Smart-Home-Lösung für Neubau, Sanierung oder Nachrüstung.",
+      "keywords": "Smart Home Haus, Hausautomation Österreich, vernetzte Gebäudetechnik, intelligente Steuerung Wohnung, Smart-Home Nachrüstung",
+      "slug": "smart-home-systeme"
+    },
+    "category:hoszivattyu-telepites": {
+      "name": "Wärmepumpenmontage",
+      "shortDescription": "Fachgerechte Montage und Einbindung von Wärmepumpen für Heizung, Warmwasser und effiziente Gebäudenutzung.",
+      "description": "Die Montage einer Wärmepumpe umfasst die passende Aufstellung, den Anschluss an Heizsystem und Warmwasserbereitung sowie die saubere Integration in die bestehende Haustechnik. Je nach Gebäude kommen unterschiedliche Systeme und Aufstellorte in Frage, etwa innen oder außen, mit zusätzlicher Speicher- oder Regelungstechnik. Entscheidend ist eine Lösung, die zum Wärmebedarf und zur vorhandenen Verteilung passt.\n\nVor der Ausführung sollten Aufstellort, Gerätegröße, Leitungswege, Einbindung in das Heizsystem und die Regelung abgestimmt werden. Klären Sie auch, welche Komponenten übernommen oder ergänzt werden, damit die Anlage im Alltag verständlich bedienbar und technisch sinnvoll aufgebaut ist.",
+      "metaTitle": "Wärmepumpenmontage für effiziente Heizsysteme",
+      "metaDescription": "Montage und Integration von Wärmepumpen für Heizung und Warmwasser. Passende Ausführung für Neubau, Sanierung oder Austausch.",
+      "keywords": "Wärmepumpe montieren, Wärmepumpeninstallation, Heizung mit Wärmepumpe, Wärmepumpe für Haus, Wärmepumpe einbauen lassen",
+      "slug": "waermepumpenmontage"
+    },
+    "category:napelem-es-inverter-szerviz": {
+      "name": "Photovoltaik- und Wechselrichterservice",
+      "shortDescription": "Wartung, Fehlersuche und Service für Solarmodule, Wechselrichter und die dazugehörige Anlagensteuerung.",
+      "description": "Ein Service für Photovoltaik und Wechselrichter unterstützt bei Störungen, Leistungsabfall, Fehlermeldungen und der allgemeinen Funktionsprüfung der Anlage. Dabei werden Module, Wechselrichter, Verkabelung und Überwachungssysteme kontrolliert, damit die Einspeisung und Eigenversorgung zuverlässig bleiben. Je nach Anlage kann auch die Abstimmung mit Speicher, Monitoring oder Schutztechnik dazugehören.\n\nVor dem Einsatz sollten die betroffenen Komponenten, die gemeldeten Symptome, Zugänglichkeit und der gewünschte Leistungsumfang besprochen werden. Klären Sie außerdem, ob nur die Fehlersuche, die Instandsetzung oder eine laufende Wartung gewünscht ist, damit das Vorgehen klar und zielgerichtet bleibt.",
+      "metaTitle": "Photovoltaik- und Wechselrichterservice",
+      "metaDescription": "Service für PV-Anlagen, Wechselrichter und Monitoring bei Störungen oder Leistungsproblemen. Für Wartung, Fehlersuche und technische Prüfung.",
+      "keywords": "Photovoltaik Service, Wechselrichter Wartung, Solaranlage Fehlersuche, PV Anlage Service, Inverter Reparatur Service",
+      "slug": "photovoltaik-wechselrichterservice"
+    },
+    "category:elektromos-auto-tolto-wallbox-kiepites": {
+      "name": "Wallbox-Installation",
+      "shortDescription": "Planung und Installation von Ladepunkten für Elektroautos in Garage, Carport oder auf dem Stellplatz.",
+      "description": "Eine Wallbox-Installation umfasst die Auswahl des passenden Ladepunkts, die elektrische Anbindung und die Abstimmung mit der vorhandenen Hausinstallation. Dabei spielen Leitungslänge, Absicherung, Ladeleistung und der geplante Montageort eine wichtige Rolle. Je nach Nutzung kann eine einfache Ladebox oder eine Lösung mit Zugangskontrolle und Lastmanagement sinnvoll sein.\n\nVor Beginn sollten Ladebedarf, Anschlussmöglichkeiten, Montageort und gewünschte Zusatzfunktionen geklärt werden. Auch die spätere Bedienung im Alltag, mögliche Erweiterungen und die Abstimmung mit der vorhandenen Elektroverteilung sollten besprochen werden, damit die Ladeeinrichtung praktisch und übersichtlich ausgeführt wird.",
+      "metaTitle": "Wallbox-Installation für Elektroautos",
+      "metaDescription": "Installation von Wallboxen für Haus, Garage oder Stellplatz. Passende Ladeleistung, sichere Anbindung und klare Abstimmung vor der Ausführung.",
+      "keywords": "Wallbox Installation, E Auto Ladepunkt, Ladestation fürs Haus, Wallbox montieren lassen, Elektroauto Laden Zuhause",
+      "slug": "wallbox-installation"
+    },
+    "category:dugulaselharitas-es-kameras-csatornavizsgalat": {
+      "name": "Rohrreinigung und Kanalinspektion per Kamera",
+      "shortDescription": "Beseitigung von Verstopfungen und gezielte Inspektion von Abwasserleitungen mit Kameratechnik.",
+      "description": "Rohrreinigung und Kamerainspektion helfen bei verstopften Abflüssen, langsamem Ablauf, Rückstau oder ungeklärten Schäden in Leitungen. Mit geeigneten Reinigungsverfahren werden Ablagerungen gelöst, während die Kamera den Zustand der Rohre sichtbar macht. So lassen sich Probleme gezielter eingrenzen und weitere Schritte besser planen.\n\nVor dem Einsatz sollten betroffene Leitungen, Art der Verstopfung und der Zugang zu den Anschlüssen besprochen werden. Klären Sie außerdem, ob nur die akute Beseitigung oder zusätzlich eine Dokumentation des Leitungszustands gewünscht ist, damit die Arbeit passend vorbereitet werden kann.",
+      "metaTitle": "Rohrreinigung und Kanalinspektion per Kamera",
+      "metaDescription": "Verstopfungen beseitigen und Abwasserleitungen mit Kamera prüfen. Für Abflussprobleme, Rückstau und gezielte Zustandsanalyse.",
+      "keywords": "Rohrreinigung Österreich, Kanalinspektion Kamera, Verstopfung beseitigen, Abflussreinigung Haus, Kamerabefahrung Abwasserleitung",
+      "slug": "rohrreinigung-kanalinspektion-kamera"
+    },
+    "category:utolagos-falszigeteles": {
+      "name": "Nachträgliche Wandabdichtung",
+      "shortDescription": "Abdichtung bestehender Wände gegen Feuchtigkeit zur Verbesserung von Bausubstanz und Wohnkomfort.",
+      "description": "Die nachträgliche Wandabdichtung dient dazu, Feuchtigkeitseintritt in bestehenden Gebäuden zu vermindern und die betroffenen Wandbereiche dauerhaft zu schützen. Je nach Situation kommen unterschiedliche Verfahren in Frage, etwa im Sockel-, Keller- oder Innenbereich. Wichtig ist, die Ursache der Feuchte richtig einzuordnen, damit die Maßnahme zum Schadensbild passt.\n\nVor Beginn sollten betroffene Wandflächen, Feuchteursache, Zugänglichkeit und der gewünschte Umfang der Abdichtung geklärt werden. Ebenso sinnvoll ist die Abstimmung, welche Vorarbeiten, Trocknungsschritte oder Begleitmaßnahmen notwendig sind, damit die Ausführung technisch nachvollziehbar geplant werden kann.",
+      "metaTitle": "Nachträgliche Wandabdichtung bei Feuchtigkeit",
+      "metaDescription": "Abdichtung bestehender Wände gegen Feuchtigkeit und Nässe. Sinnvolle Lösung für Keller, Sockel und betroffene Innenbereiche.",
+      "keywords": "nachträgliche Wandabdichtung, Feuchtigkeit im Mauerwerk, Kellerabdichtung innen, Wand gegen Nässe abdichten, Bauwerksabdichtung Bestand",
+      "slug": "nachtraegliche-wandabdichtung"
+    },
+    "category:betonfuras": {
+      "name": "Betonbohren",
+      "shortDescription": "Präzise Bohrungen in Beton für Durchbrüche, Befestigungen und Installationen im Bau- und Innenausbau.",
+      "description": "Betonbohren wird benötigt, wenn Öffnungen oder Befestigungspunkte in harte Bauteile gesetzt werden müssen. Dabei kommt es auf exakte Positionierung, passende Bohrtechnik und sauberes Arbeiten an, damit Leitungen, Dübel oder Durchführungen korrekt platziert werden. Je nach Bauteil können unterschiedliche Durchmesser und Bohrtiefen erforderlich sein.\n\nVor dem Start sollten Bohrpunkte, gewünschte Maße, mögliche Bewehrung und der spätere Verwendungszweck abgestimmt werden. Klären Sie auch, ob Staubschutz, Wasserführung oder besondere Zugänglichkeiten zu berücksichtigen sind, damit die Arbeit passend vorbereitet und möglichst sauber ausgeführt wird.",
+      "metaTitle": "Betonbohren für präzise Öffnungen und Befestigungen",
+      "metaDescription": "Präzise Bohrungen in Beton für Installationen, Befestigungen und Durchbrüche. Passende Ausführung nach Maß und Einsatzbereich.",
+      "keywords": "Betonbohren Österreich, Kernbohrung Beton, Betonloch bohren, Durchbruch im Beton, Beton bohren lassen",
+      "slug": "betonbohren"
+    },
+    "category:ipari-alpinizmus": {
+      "name": "Industrieklettern",
+      "shortDescription": "Arbeiten an schwer zugänglichen Stellen an Fassaden, Dächern und technischen Anlagen mit Seilzugang.",
+      "description": "Industrieklettern ermöglicht Arbeiten an Stellen, die mit herkömmlichem Gerüst oder Hebebühne schwer erreichbar sind. Typische Aufgaben sind Reinigungs-, Wartungs- und Montagearbeiten an Fassaden, Dächern, Silos oder technischen Anlagen. Der Vorteil liegt oft in der flexiblen Zugänglichkeit und der gezielten Arbeit an einzelnen Punkten.\n\nVorab sollten Einsatzort, Zugänglichkeit, Arbeitsumfang und die benötigten Werkzeuge besprochen werden. Wichtig ist auch, welche Bereiche bearbeitet werden sollen und ob Anlieferung, Sicherung oder zusätzliche Vorbereitungen am Objekt notwendig sind, damit der Einsatz planbar bleibt.",
+      "metaTitle": "Industrieklettern für schwer zugängliche Bereiche",
+      "metaDescription": "Arbeiten an Fassaden, Dächern und Anlagen mit Seilzugang. Geeignet für Wartung, Montage und Reinigung an schwer erreichbaren Stellen.",
+      "keywords": "Industrieklettern Österreich, Seilzugang Arbeiten, Fassadenarbeiten ohne Gerüst, Höhenarbeiten am Gebäude, schwer zugängliche Montage",
+      "slug": "industrieklettern"
+    },
+    "category:ontozorendszer-szereles-teliesites": {
+      "name": "Bewässerungsanlagen Montage und Winterservice",
+      "shortDescription": "Installation, Inbetriebnahme und saisonale Vorbereitung von Gartenbewässerungen für zuverlässige Nutzung.",
+      "description": "Die Montage und der Winterservice von Bewässerungsanlagen sorgen dafür, dass Gartenflächen, Beete und Grünanlagen gezielt versorgt werden können. Dazu gehören die Verlegung von Leitungen, der Anschluss von Regnern oder Tropfsystemen sowie die Vorbereitung auf die jeweilige Saison. Vor dem Winter ist es wichtig, die Anlage fachgerecht außer Betrieb zu nehmen und empfindliche Teile zu schützen.\n\nVor der Ausführung sollten Flächen, Wasseranschluss, Zonenaufteilung und Steuerung abgestimmt werden. Klären Sie außerdem, ob eine Neuinstallation, Erweiterung, Wartung oder saisonale Stilllegung gewünscht ist, damit die Anlage passend ausgelegt und betreut werden kann.",
+      "metaTitle": "Bewässerungsanlagen Montage und Winterservice",
+      "metaDescription": "Montage, Wartung und Wintervorbereitung von Bewässerungsanlagen für Garten und Grünflächen. Praktische Lösung für Saisonbetrieb.",
+      "keywords": "Bewässerungsanlage montieren, Gartenbewässerung Service, Bewässerung winterfest machen, Sprinkleranlage installieren, Bewässerungssystem Wartung",
+      "slug": "bewaesserungsanlagen-montage-winterservice"
+    },
+    "category:gyepszonyeg-es-vakondhalo": {
+      "name": "Rollrasen und Wühlmausgitter",
+      "shortDescription": "Anlage von Rollrasen mit Schutz durch Wühlmausgitter für belastbare und gepflegte Rasenflächen.",
+      "description": "Rollrasen und Wühlmausgitter werden häufig kombiniert, wenn eine rasch nutzbare und besser geschützte Rasenfläche entstehen soll. Der Untergrund wird dafür vorbereitet, ausgeglichen und für die Verlegung des Rasens passend aufgebaut. Das Wühlmausgitter dient als zusätzliche Schutzschicht im Bodenaufbau und kann den Rasenbereich langfristig unterstützen.\n\nVor dem Beginn sollten Fläche, Untergrundzustand, gewünschte Nutzung und der Aufbau der Bodenschichten geklärt werden. Wichtig ist auch, ob zusätzliche Vorarbeiten wie Planierung, Bodenaustausch oder Randabschlüsse nötig sind, damit die Rasenfläche sauber und dauerhaft nutzbar angelegt werden kann.",
+      "metaTitle": "Rollrasen und Wühlmausgitter für Gartenflächen",
+      "metaDescription": "Rollrasen verlegen und mit Wühlmausgitter schützen. Für belastbare, gepflegte Rasenflächen im Garten oder bei Sanierungen.",
+      "keywords": "Rollrasen verlegen, Wühlmausgitter Garten, Rasenfläche anlegen, Rasenschutz gegen Wühlmäuse, Gartenrasen Aufbau",
+      "slug": "rollrasen-wuehlmausgitter"
+    },
+    "category:veszelyes-fa-kivagas": {
+      "name": "Gefährliche Baumfällung",
+      "shortDescription": "Sichere Fällung von instabilen, schiefen oder beschädigten Bäumen in engen Gärten, Höfen und schwer zugänglichen Bereichen.",
+      "description": "Gefährliche Baumfällung umfasst das kontrollierte Entfernen von Bäumen, die durch Sturm, Fäulnis, Schräglage oder beengte Platzverhältnisse ein Risiko darstellen. Dazu gehören oft das abschnittsweise Abtragen, das Sichern von Ästen und das fachgerechte Abtransportieren des Schnittguts. Besonders wichtig ist eine saubere Planung, wenn Gebäude, Zäune, Leitungen oder Nachbargrundstücke in der Nähe liegen.\n\nVor Beginn sollten Sie den Zugang, die Reichweite der Arbeiten, den Umgang mit Stamm und Wurzeln sowie die Entsorgung des Materials abstimmen. Klären Sie auch, ob zusätzliche Leistungen wie Rodung, Holzzerkleinerung oder das Freiräumen der Arbeitsfläche benötigt werden.",
+      "metaTitle": "Gefährliche Baumfällung im Garten",
+      "metaDescription": "Kontrollierte Fällung von riskanten Bäumen mit Planung, Absicherung und Abtransport der Schnittreste für Gärten und enge Bereiche.",
+      "keywords": "gefährliche Baumfällung, Baumfällung im Garten, Baumabtragung in Abschnitten, schwierige Baumarbeiten, Baum entfernen lassen",
+      "slug": "gefahrliche-baumfallung"
+    },
+    "category:funyiras-fukaszalas": {
+      "name": "Rasenmähen und Mäharbeiten",
+      "shortDescription": "Regelmäßiges Mähen, Ausputzen und großflächiges Mulchen für Gärten, Grünstreifen, Wiesen und verwilderte Grundstücksbereiche.",
+      "description": "Rasenmähen und Mäharbeiten decken das saubere Kürzen von Rasenflächen, Wiesenrändern und verwilderten Grünflächen ab. Je nach Fläche kommen Rasenmäher, Freischneider oder andere Schneidgeräte zum Einsatz. Das ist praktisch für private Gärten, größere Grundstücke oder Flächen, die nach längerer Zeit wieder gepflegt werden sollen.\n\nVorab sollten Sie die Flächengröße, den gewünschten Schnitt, die Häufigkeit und den Umgang mit Schnittgut besprechen. Klären Sie auch, ob Kantenpflege, das Abräumen des Schnittmaterials oder die Bearbeitung von schwer erreichbaren Bereichen enthalten sein soll.",
+      "metaTitle": "Rasenmähen und Mäharbeiten für Grünflächen",
+      "metaDescription": "Sauberes Rasenmähen, Freischneiden und Pflege von Garten-, Wiesen- und Randflächen nach abgestimmtem Umfang.",
+      "keywords": "Rasenmähen im Garten, Mäharbeiten für Wiesen, Freischneiden von Grünflächen, Rasenschnitt im Außenbereich, Flächenpflege mit Mäher",
+      "slug": "rasenmaehen-maeharbeiten"
+    },
+    "category:sovenytelepites": {
+      "name": "Heckenpflanzung",
+      "shortDescription": "Pflanzung von Hecken als Sichtschutz, Grundstücksbegrenzung oder grüne Struktur mit passender Vorbereitung und Ausrichtung.",
+      "description": "Heckenpflanzung schafft natürliche Abgrenzungen, Sichtschutz und Struktur im Garten. Dazu gehören das Ausheben der Pflanzlinie, das Einsetzen der Pflanzen, das Angießen und bei Bedarf das Anbringen von Stützen oder einer lockeren Pflanzhilfe. Je nach gewünschtem Ergebnis kann eine dichte, niedrige oder höhere Hecke geplant werden.\n\nWichtig ist, vorab Pflanzenart, Abstand, Pflanzhöhe und Vorbereitung des Bodens zu vereinbaren. Klären Sie außerdem, ob Erde, Dünger, Mulch oder spätere Nacharbeiten wie das Nachpflanzen einzelner Exemplare mitgedacht werden sollen.",
+      "metaTitle": "Heckenpflanzung für Garten und Sichtschutz",
+      "metaDescription": "Fachgerechte Heckenpflanzung für Grundstücksgrenzen, Sichtschutz und Gartenstruktur mit abgestimmter Vorbereitung.",
+      "keywords": "Heckenpflanzung im Garten, Sichtschutzhecke pflanzen, Grundstücksbegrenzung mit Hecke, Hecke setzen lassen, Gartenhecke anlegen",
+      "slug": "heckenpflanzung"
+    },
+    "category:kerti-to-epites": {
+      "name": "Teichbau im Garten",
+      "shortDescription": "Planung und Bau von Gartenteichen mit Formgebung, Abdichtung, Ufergestaltung und passender Integration in den Außenbereich.",
+      "description": "Teichbau im Garten umfasst das Anlegen von Zierteichen oder naturnahen Wasserflächen inklusive Aushub, Formgebung, Abdichtung und Gestaltung der Ränder. Je nach Projekt können auch Einfassungen, Technikbereiche oder Pflanzzonen vorgesehen werden. Der Teich sollte sich harmonisch in den Garten einfügen und zugleich praktikabel zu pflegen sein.\n\nVor Beginn sollten Sie Größe, Tiefe, Lage, gewünschte Optik und den Umgang mit Technik, Erdmaterial und Einfassungen abstimmen. Klären Sie außerdem, welche Vorarbeiten am Gelände nötig sind und ob Bepflanzung, Steine oder weitere Gestaltungselemente Teil des Auftrags sind.",
+      "metaTitle": "Teichbau im Garten mit Planung und Gestaltung",
+      "metaDescription": "Gartenteich anlegen lassen: Aushub, Abdichtung, Ufergestaltung und Einbindung in den Außenbereich nach vereinbartem Umfang.",
+      "keywords": "Teichbau im Garten, Gartenteich anlegen, Zierteich bauen, Teich abdichten lassen, Wasserfläche im Garten",
+      "slug": "teichbau-im-garten"
+    },
+    "category:terko-tisztitas": {
+      "name": "Pflastersteinreinigung",
+      "shortDescription": "Gründliche Reinigung von Pflasterflächen, Wegen und Einfahrten zur Entfernung von Schmutz, Algen, Moos und Ablagerungen.",
+      "description": "Pflastersteinreinigung bringt Wege, Terrassen und Einfahrten wieder in einen gepflegten Zustand. Je nach Verschmutzung kommen Reinigung mit Wasser, Bürsten oder geeigneten Reinigungsverfahren zum Einsatz. Typisch sind Beläge durch Moos, Algen, Erde oder dunkle Ablagerungen, die das Erscheinungsbild und die Nutzung beeinträchtigen können.\n\nVorab sollten Sie die Fläche, den Verschmutzungsgrad und den gewünschten Umfang besprechen. Klären Sie auch, ob Fugenreinigung, Nachsandung, Randbereiche oder das Reinigen empfindlicher Oberflächen enthalten sein sollen.",
+      "metaTitle": "Pflastersteinreinigung für Wege und Einfahrten",
+      "metaDescription": "Reinigung von Pflasterflächen, Terrassen und Einfahrten gegen Schmutz, Moos und Algen nach abgestimmtem Leistungsumfang.",
+      "keywords": "Pflastersteinreinigung, Pflaster reinigen lassen, Reinigung von Einfahrten, Terrassenreinigung außen, Moos von Pflaster entfernen",
+      "slug": "pflastersteinreinigung"
+    },
+    "category:ereszcsatorna-tisztitas": {
+      "name": "Dachrinnenreinigung",
+      "shortDescription": "Reinigung von Dachrinnen und Fallrohren zur Entfernung von Laub, Schmutz und Ablagerungen für freien Wasserablauf.",
+      "description": "Dachrinnenreinigung hilft dabei, den Wasserablauf an Haus, Garage oder Nebengebäuden freizuhalten. Entfernt werden typischerweise Laub, Zweige, Schlamm und andere Ablagerungen, die zu Verstopfungen führen können. Je nach Gebäude kann auch die Prüfung der Fallrohre und schwer zugänglicher Bereiche sinnvoll sein.\n\nVor dem Termin sollten Sie Gebäudezugang, Länge der Dachrinne, Erreichbarkeit und den Umgang mit dem entfernten Material abstimmen. Klären Sie außerdem, ob nur die Reinigung oder auch die Sichtkontrolle angrenzender Bauteile gewünscht ist.",
+      "metaTitle": "Dachrinnenreinigung für Haus und Nebengebäude",
+      "metaDescription": "Saubere Dachrinnen und freie Fallrohre durch gründliche Entfernung von Laub, Schmutz und Ablagerungen am Gebäude.",
+      "keywords": "Dachrinnenreinigung, Dachrinne reinigen lassen, Fallrohre säubern, Laub aus Dachrinne entfernen, Regenrinne reinigen",
+      "slug": "dachrinnenreinigung"
+    },
+    "category:klimatisztitas": {
+      "name": "Klimaanlagenreinigung",
+      "shortDescription": "Reinigung von Klimageräten und Innenteilen zur Entfernung von Staub, Gerüchen und Verschmutzungen im laufenden System.",
+      "description": "Klimaanlagenreinigung umfasst die sorgfältige Reinigung von sichtbaren und zugänglichen Bauteilen von Splitgeräten oder ähnlichen Anlagen. Dadurch lassen sich Staub, Beläge und unangenehme Gerüche reduzieren. Besonders wichtig ist die Reinigung an Filtern, Luftauslässen und Bereichen, in denen sich Schmutz ansammelt.\n\nVorab sollten Sie Gerätetyp, Anzahl der Einheiten und den gewünschten Reinigungsumfang besprechen. Klären Sie auch, ob nur die Innenraumpflege oder zusätzlich die Reinigung von Abdeckungen, Filtern und Kondensatbereichen vorgesehen ist.",
+      "metaTitle": "Klimaanlagenreinigung für saubere Luft",
+      "metaDescription": "Reinigung von Klimageräten, Filtern und zugänglichen Bauteilen zur Reduktion von Staub, Gerüchen und Ablagerungen.",
+      "keywords": "Klimaanlagenreinigung, Klimagerät reinigen lassen, Splitgerät reinigen, Filterreinigung Klimaanlage, Klimatisierung pflegen",
+      "slug": "klimaanlagenreinigung"
+    },
+    "category:kartevoirtas": {
+      "name": "Schädlingsbekämpfung",
+      "shortDescription": "Bekämpfung von Insekten, Nagern und anderen Schädlingen in Wohnräumen, Kellern, Nebenräumen oder Außenbereichen.",
+      "description": "Schädlingsbekämpfung dient dazu, einen Befall gezielt einzudämmen und betroffene Bereiche zu sichern. Je nach Situation betrifft das Insekten, Nagetiere oder andere unerwünschte Tiere in Haus, Keller, Dachraum oder im Außenbereich. Der passende Ablauf hängt vom Befallsort, der Ausbreitung und den örtlichen Gegebenheiten ab.\n\nVor Beginn sollten Sie Art des Problems, betroffene Räume, Zugänglichkeit und den gewünschten Umfang der Maßnahmen besprechen. Klären Sie auch, welche Vorbereitungen im Objekt nötig sind und wie mit Nachkontrollen, Reinigung oder dem Entfernen von Befallsursachen umgegangen werden soll.",
+      "metaTitle": "Schädlingsbekämpfung für Haus und Betrieb",
+      "metaDescription": "Gezielte Schädlingsbekämpfung bei Insekten, Nagern und anderen Befällen in Wohnräumen, Kellern und Außenbereichen.",
+      "keywords": "Schädlingsbekämpfung, Schädlinge im Haus bekämpfen, Nagerbekämpfung, Insekten entfernen lassen, Befall im Keller",
+      "slug": "schadlingsbekampfung"
+    },
+    "category:lomtalanitas": {
+      "name": "Entrümpelung",
+      "shortDescription": "Räumen von Wohnungen, Kellern, Dachböden, Garagen und Nebenräumen mit Abtransport von sperrigen Gegenständen und Altmaterial.",
+      "description": "Entrümpelung umfasst das Räumen und Abtransportieren von nicht mehr benötigten Gegenständen aus Wohn- und Nebenbereichen. Typisch sind Keller, Dachboden, Garage, Abstellräume oder einzelne Zimmer. Dabei geht es um Möbel, Hausrat, sperrige Stücke und sonstige Gegenstände, die sortiert und entfernt werden sollen.\n\nVorab sollten Sie festlegen, welche Räume geräumt werden, was mit brauchbaren Dingen passiert und wie der Abtransport organisiert wird. Klären Sie außerdem, ob Demontage, Sortierung oder das Besenrein-Hinterlassen der Flächen gewünscht ist.",
+      "metaTitle": "Entrümpelung von Wohnung, Keller und Garage",
+      "metaDescription": "Räumung und Abtransport von Möbeln, Hausrat und Sperrgut aus Wohnung, Keller, Dachboden oder Garage nach Absprache.",
+      "keywords": "Entrümpelung, Keller ausräumen lassen, Dachboden räumen, Garagenentrümpelung, Sperrmüll abtransportieren",
+      "slug": "entrumpelung"
+    },
+    "category:autocsomagolas-foliazas": {
+      "name": "Autoverpackung und Fahrzeugfolierung",
+      "shortDescription": "Schutz- und Designfolierung für Fahrzeuge mit passender Vorbereitung von Lackflächen und sauberer Verarbeitung an Kanten.",
+      "description": "Autoverpackung und Fahrzeugfolierung umfasst das Bekleben oder Voll- beziehungsweise Teilfolieren von Fahrzeugoberflächen. Das kann dem Schutz, der optischen Gestaltung oder einer Kombination aus beidem dienen. Wichtig sind saubere Vorarbeiten, glatte Untergründe und präzise Arbeit an Kanten, Rundungen und Anbauteilen.\n\nVor dem Start sollten Sie Fahrzeugtyp, gewünschte Flächen, Folienart und das genaue Ziel der Arbeit abstimmen. Klären Sie auch, ob Demontage von Teilen, Reinigung vorab oder besondere Bereiche wie Spiegel, Stoßstangen oder Dach mit einbezogen werden sollen.",
+      "metaTitle": "Autoverpackung und Fahrzeugfolierung",
+      "metaDescription": "Folierung für Fahrzeuge zur optischen Gestaltung oder zum Schutz mit abgestimmten Flächen, Vorbereitung und sauberer Verarbeitung.",
+      "keywords": "Fahrzeugfolierung, Auto folieren lassen, Teilfolierung Auto, Fahrzeug verpacken, Schutzfolie für Auto",
+      "slug": "autoverpackung-fahrzeugfolierung"
+    },
+    "category:ppf-vedofolia": {
+      "name": "PPF-Schutzfolie",
+      "shortDescription": "Transparente Schutzfolie für lackierte Fahrzeugflächen gegen Steinschlag, Kratzer und Alltagsspuren – passend für stark beanspruchte Bereiche.",
+      "description": "PPF-Schutzfolie schützt empfindliche Lackflächen an Front, Kanten und häufig berührten Bereichen vor Steinschlag, leichten Kratzern und Schmutz. Die Folie kann matt oder glänzend wirken, je nach Ausführung, und unterstützt den Werterhalt des Fahrzeugs im Alltag. Für saubere Ergebnisse zählt eine exakte Anpassung an die Karosserieteile sowie eine fachgerechte Vorbereitung der Oberfläche.\n\nVorab sollte geklärt werden, welche Fahrzeugbereiche foliert werden, welche Optik gewünscht ist und wie stark die Flächen belastet werden. Wichtig sind außerdem Pflegehinweise, die gewünschte Kantenführung und ob bestehende Lackschäden vorab behoben werden sollen.",
+      "metaTitle": "PPF-Schutzfolie für Autos | Lackschutz im Alltag",
+      "metaDescription": "Transparente PPF-Schutzfolie für Lackschutz an Front, Kanten und stark beanspruchten Bereichen. Für Alltag, Optik und Werterhalt.",
+      "keywords": "PPF Schutzfolie, Lackschutzfolie Auto, Steinschlagschutz Folie, Frontschutzfolie, Fahrzeugfolierung",
+      "slug": "ppf-schutzfolie"
+    },
+    "category:autouveg-sotetites": {
+      "name": "Autoglas-Tönung",
+      "shortDescription": "Tönungsfolien für Fahrzeugglas zur optischen Veredelung, mehr Privatsphäre und reduziertem Blenden durch Sonnenlicht.",
+      "description": "Autoglas-Tönung verändert die Optik des Fahrzeugs und kann den Innenraum vor starker Sonneneinstrahlung und Blicken von außen abschirmen. Je nach Fahrzeug und Folienart wird auf Heck- und Seitenscheiben gearbeitet, wobei eine saubere Verarbeitung ohne Blasen und Kanten wichtig ist. Das Ergebnis soll harmonisch wirken und zum Fahrzeug passen.\n\nVor Beginn sollten Tönungsgrad, gewünschte Glasbereiche und die spätere Nutzung des Fahrzeugs abgestimmt werden. Sinnvoll ist auch die Klärung, ob vorhandene Folien entfernt werden müssen und welche Pflege nach dem Einbau vorgesehen ist.",
+      "metaTitle": "Autoglas-Tönung für Pkw und Transporter",
+      "metaDescription": "Tönungsfolien für Seitenscheiben und Heckscheibe: mehr Privatsphäre, Sonnenschutz und eine saubere optische Aufwertung.",
+      "keywords": "Autoglas Tönung, Scheibentönung Auto, Tönungsfolie Pkw, Heckscheibe tönen, Seitenscheiben Folie",
+      "slug": "autoglas-toenung"
+    },
+    "category:jegkar-horpadasjavitas-pdr": {
+      "name": "Dellenentfernung nach Hagelschaden (PDR)",
+      "shortDescription": "Schonende Ausbeultechnik für kleinere Dellen und Hagelschäden, oft ohne Lackieren und mit möglichst originaler Oberflächenoptik.",
+      "description": "Die PDR-Dellenentfernung eignet sich für kleinere Beulen, Parkdellen und viele Hagelschäden, bei denen der Lack intakt geblieben ist. Mit gezielten Techniken wird das Blech von innen oder außen in Form gebracht, um die sichtbaren Schäden zu minimieren. Ziel ist eine möglichst unauffällige Reparatur mit Erhalt der vorhandenen Lackoberfläche.\n\nVor dem Start sollten Art und Anzahl der Dellen, die Zugänglichkeit der betroffenen Bereiche und der Zustand des Lacks besprochen werden. Wichtig ist auch zu klären, ob zusätzliche Arbeiten nötig sind, wenn Kanten, Verstärkungen oder vorherige Reparaturen betroffen sind.",
+      "metaTitle": "PDR-Dellenentfernung bei Hagel- und Parkschäden",
+      "metaDescription": "Schonende PDR-Reparatur für Dellen und Hagelschäden am Auto, oft ohne Lackieren und mit Erhalt der bestehenden Lackoberfläche.",
+      "keywords": "PDR Dellenentfernung, Hagelschaden Reparatur, Beulendoktor Auto, Ausbeulen ohne Lackieren, Parkdelle entfernen",
+      "slug": "pdr-dellenentfernung"
+    },
+    "category:fenyszoro-polirozas": {
+      "name": "Scheinwerferpolitur",
+      "shortDescription": "Aufbereitung vergilbter oder matter Scheinwerfer für bessere Optik und klarere Lichtwirkung im Fahrbetrieb.",
+      "description": "Bei der Scheinwerferpolitur werden matte, vergilbte oder leicht verkratzte Streuscheiben optisch aufgearbeitet. Dadurch wirkt die Front des Fahrzeugs gepflegter und die Lichtausbeute kann sich im Alltag verbessern, sofern die Scheinwerferoberfläche dafür geeignet ist. Entscheidend sind eine saubere Vorreinigung, kontrolliertes Schleifen und eine gleichmäßige Endbearbeitung.\n\nVorab sollte geprüft werden, wie stark die Oberfläche beschädigt ist und ob eine Politur ausreicht oder weitere Arbeitsschritte nötig sind. Klären Sie außerdem, welche Versiegelung nach der Aufbereitung vorgesehen ist und wie die Scheinwerfer anschließend gepflegt werden sollen.",
+      "metaTitle": "Scheinwerferpolitur für klare und gepflegte Fronten",
+      "metaDescription": "Scheinwerferpolitur gegen matte und vergilbte Streuscheiben – für bessere Optik und eine saubere Aufbereitung der Fahrzeugfront.",
+      "keywords": "Scheinwerferpolitur, Scheinwerfer aufbereiten, matte Scheinwerfer, vergilbte Scheinwerfer, Scheinwerfer renovieren",
+      "slug": "scheinwerferpolitur"
+    },
+    "category:keramia-bevonat": {
+      "name": "Keramikbeschichtung",
+      "shortDescription": "Schützende Beschichtung für Lackflächen mit glatterer Oberfläche, leichterer Pflege und hochwertiger optischer Wirkung.",
+      "description": "Eine Keramikbeschichtung wird auf vorbereiteten Lack aufgetragen, um die Oberfläche widerstandsfähiger und pflegeleichter wirken zu lassen. Sie kann den Glanz vertiefen und erleichtert oft das Ablaufen von Wasser und Schmutz. Wichtig ist eine sorgfältige Lackvorbereitung, da das Ergebnis stark von der Untergrundqualität abhängt.\n\nVorher sollte geklärt werden, welche Flächen beschichtet werden, wie intensiv die Vorarbeit ausfällt und welche Pflege nach dem Auftrag sinnvoll ist. Ebenso wichtig sind die gewünschte Standzeit im Alltag und die Abstimmung, ob vorhandene Lackfehler vor der Beschichtung korrigiert werden sollen.",
+      "metaTitle": "Keramikbeschichtung für Lackschutz und Glanz",
+      "metaDescription": "Keramikbeschichtung für Fahrzeuglack: glattere Oberfläche, gepflegte Optik und einfachere Reinigung nach sorgfältiger Vorbereitung.",
+      "keywords": "Keramikbeschichtung Auto, Lackversiegelung Keramik, Keramikversiegelung Fahrzeug, Autolack Schutzbeschichtung, Lackpflege Beschichtung",
+      "slug": "keramikbeschichtung"
+    },
+    "category:autokarpit-tisztitas": {
+      "name": "Polster- und Innenraumreinigung",
+      "shortDescription": "Gründliche Reinigung von Sitzen, Teppichen und Innenraumflächen für frischen Eindruck und gepflegtes Fahrzeuginnere.",
+      "description": "Die Polster- und Innenraumreinigung entfernt Schmutz, Flecken und Gerüche aus Sitzen, Teppichen, Matten und weiteren Innenflächen. Je nach Material kommen passende Reinigungsverfahren für Stoff, Leder oder Mischflächen zum Einsatz. Ziel ist ein sauberer, gepflegter Innenraum ohne unnötige Belastung der Oberflächen.\n\nVor der Reinigung sollte besprochen werden, welche Bereiche behandelt werden, wie stark die Verschmutzung ist und welche Flecken besonders wichtig sind. Klären Sie auch, ob empfindliche Materialien vorhanden sind und ob nach der Reinigung Trocknungszeit oder besondere Pflege nötig ist.",
+      "metaTitle": "Polster- und Innenraumreinigung fürs Auto",
+      "metaDescription": "Professionelle Reinigung von Autositzen, Teppichen und Innenraumflächen für frischen Eindruck, gepflegtes Material und saubere Details.",
+      "keywords": "Polsterreinigung Auto, Innenraumreinigung Fahrzeug, Autositze reinigen, Teppichreinigung Auto, Auto Innenpflege",
+      "slug": "polster-und-innenraumreinigung"
+    },
+    "category:autokarpitozas-kormanyborozes": {
+      "name": "Autopolsterung und Lenkradbezug",
+      "shortDescription": "Erneuerung und individuelle Gestaltung von Fahrzeuginnenräumen, Sitzen und Lenkradbezügen nach gewünschter Materialauswahl.",
+      "description": "Autopolsterung und Lenkradbezug dienen der Aufwertung, Reparatur oder individuellen Anpassung von Innenraumteilen. Dazu zählen Sitzflächen, Seitenwangen, Türbereiche oder ein neu bezogenes Lenkrad mit passendem Material und Haptik. Entscheidend sind exakte Maßarbeit, saubere Nähte und eine Ausführung, die zur Nutzung im Fahrzeug passt.\n\nVor Beginn sollten Material, Farbe, Nähbild und die zu bearbeitenden Teile genau abgestimmt werden. Wichtig ist außerdem zu klären, ob vorhandene Bezüge erneuert oder repariert werden und wie das gewünschte Ergebnis im Alltag beansprucht wird.",
+      "metaTitle": "Autopolsterung und Lenkradbezug nach Maß",
+      "metaDescription": "Polsterarbeiten und Lenkradbezug für Pkw: passende Materialien, saubere Verarbeitung und individuelle Gestaltung des Innenraums.",
+      "keywords": "Autopolsterung, Lenkrad beziehen, Sitzbezug Auto, Innenraum Polsterarbeiten, Lederlenkrad Bezug",
+      "slug": "autopolsterung-lenkradbezug"
+    },
+    "category:alvazvedelem": {
+      "name": "Unterbodenschutz",
+      "shortDescription": "Schutzbehandlung für den Fahrzeugunterboden gegen Feuchtigkeit, Schmutz und alltägliche Belastungen im Straßenbetrieb.",
+      "description": "Unterbodenschutz soll den Fahrzeugboden und exponierte Bereiche vor Feuchtigkeit, Schmutz und mechanischer Beanspruchung schützen. Je nach Zustand des Fahrzeugs wird gereinigt, vorbereitet und anschließend eine geeignete Schutzschicht aufgetragen. Eine sorgfältige Ausführung ist wichtig, damit kritische Stellen abgedeckt werden und keine bestehenden Schäden übersehen werden.\n\nVorab sollte besprochen werden, welche Bereiche behandelt werden, ob Roststellen vorhanden sind und welche Vorarbeiten nötig sind. Klären Sie auch, welche Schutzwirkung gewünscht ist und wie der Unterboden nach der Behandlung weiter gepflegt werden soll.",
+      "metaTitle": "Unterbodenschutz für Fahrzeugboden und Karosserie",
+      "metaDescription": "Unterbodenschutz für Autos gegen Feuchtigkeit und Schmutz. Sorgfältige Vorbereitung und passende Behandlung für den Fahrzeugunterboden.",
+      "keywords": "Unterbodenschutz Auto, Fahrzeugboden schützen, Rostschutz Unterboden, Unterbodenbehandlung, Karosserieschutz",
+      "slug": "unterbodenschutz"
+    },
+    "category:gumiszerviz-gumihotel": {
+      "name": "Reifendienst und Reifeneinlagerung",
+      "shortDescription": "Wechsel, Kontrolle und sachgerechte Einlagerung von Reifen für Saisonbetrieb, bessere Organisation und gepflegten Zustand.",
+      "description": "Reifendienst und Reifeneinlagerung umfassen den saisonalen Reifenwechsel, die Prüfung des Zustands sowie die geordnete Lagerung der Räder. So bleiben Reifen außerhalb der Nutzung sauber, geschützt und leichter auffindbar für den nächsten Wechsel. Je nach Bedarf werden auch Auswuchten und Sichtkontrollen mitgedacht, damit das Fahrzeug ruhig läuft und die Reifen gleichmäßig genutzt werden.\n\nVorab sollten Reifengröße, Felgenart und der gewünschte Leistungsumfang abgestimmt werden. Wichtig ist auch zu klären, ob nur eingelagert wird oder ob vorab weitere Arbeiten wie Montage, Kontrolle oder Auswuchten erfolgen sollen.",
+      "metaTitle": "Reifendienst und Reifeneinlagerung für Pkw",
+      "metaDescription": "Reifendienst mit saisonalem Wechsel und Einlagerung: geordnete Lagerung, Zustandskontrolle und passende Betreuung Ihrer Räder.",
+      "keywords": "Reifendienst Auto, Reifeneinlagerung, Reifen wechseln, Räder einlagern, saisonaler Reifenservice",
+      "slug": "reifendienst-reifeneinlagerung"
+    },
+    "category:futomu-beallitas": {
+      "name": "Fahrwerksvermessung",
+      "shortDescription": "Präzise Einstellung von Spur und Fahrwerk für ruhigeres Fahrverhalten, gleichmäßigen Reifenverschleiß und bessere Spurtreue.",
+      "description": "Die Fahrwerksvermessung dient dazu, die Achsgeometrie des Fahrzeugs zu prüfen und korrekt einzustellen. Das kann sich positiv auf Geradeauslauf, Lenkgefühl und Reifenabnutzung auswirken. Besonders nach Bordsteinkontakt, Fahrwerksarbeiten oder bei ungleichmäßigem Reifenverschleiß ist eine genaue Kontrolle sinnvoll.\n\nVor der Einstellung sollten die aktuellen Symptome, verwendete Reifengrößen und eventuelle Vorarbeiten am Fahrwerk besprochen werden. Wichtig ist auch zu klären, ob zusätzliche Bauteile Spiel haben oder ob weitere Reparaturen nötig sind, bevor die Vermessung durchgeführt wird.",
+      "metaTitle": "Fahrwerksvermessung für Spur und Fahrverhalten",
+      "metaDescription": "Fahrwerksvermessung und Spureinstellung für bessere Spurtreue, ruhigeres Fahrverhalten und gleichmäßigen Reifenverschleiß.",
+      "keywords": "Fahrwerksvermessung, Spureinstellung Auto, Achsvermessung, Fahrwerk einstellen, Spur prüfen",
+      "slug": "fahrwerksvermessung"
+    },
+    "category:autoklima-toltes": {
+      "name": "Autoklimaanlagen-Befüllung",
+      "shortDescription": "Wartung und Befüllung der Fahrzeugklimaanlage für stabile Kühlleistung, saubere Luft und zuverlässigen Betrieb im Alltag.",
+      "description": "Bei der Klimaanlagen-Befüllung wird das Kältemittel der Fahrzeugklima geprüft und bei Bedarf ergänzt, damit die Anlage wieder gleichmäßig kühlt. Sinnvoll ist das auch dann, wenn die Kühlleistung nachlässt oder die Anlage länger nicht gewartet wurde. Je nach Fahrzeug kann zusätzlich eine Kontrolle auf sichtbare Leckagen und ein Funktionscheck der Bedienelemente dazugehören.\n\nVor dem Auftrag sollten Sie klären, welches Kältemittel verwendet wird, ob eine Dichtheitsprüfung vorgesehen ist und ob weitere Arbeiten wie ein Filterwechsel sinnvoll sind. Wichtig ist auch, ob nur befüllt oder zuerst eine vorhandene Restmenge abgesaugt und geprüft wird. So lässt sich der Leistungsumfang klar abgrenzen.",
+      "metaTitle": "Autoklimaanlagen-Befüllung in Österreich",
+      "metaDescription": "Befüllung und Prüfung der Fahrzeugklimaanlage für zuverlässige Kühlung. Wichtige Punkte zu Kältemittel, Kontrolle und Leistungsumfang.",
+      "keywords": "Autoklimaanlage befüllen, Klimaservice Auto, Kältemittel nachfüllen, Auto Klimaanlage prüfen, Fahrzeugklima Wartung",
+      "slug": "autoklimaanlagen-befuellung"
+    },
+    "category:chiptuning": {
+      "name": "Chiptuning",
+      "shortDescription": "Motorsoftware-Anpassung zur gezielten Veränderung von Leistung, Ansprechverhalten und Fahrcharakter je nach Fahrzeug und Einsatz.",
+      "description": "Chiptuning umfasst die Anpassung von Steuerungsdaten im Motorsteuergerät, um das Fahrzeugverhalten gezielt zu verändern. Je nach Ausgangslage kann das Ansprechverhalten direkter werden oder die Leistungsentfaltung anders abgestimmt werden. Der genaue Umfang hängt stark vom Fahrzeug, der vorhandenen Technik und dem gewünschten Einsatzzweck ab.\n\nVorab sollten Sie genau festlegen, welche Zielwerte gewünscht sind und ob neben der Software auch technische Voraussetzungen geprüft werden. Klären Sie außerdem, welche Systeme berücksichtigt werden, wie die Rückrüstbarkeit aussieht und ob eine Abstimmung auf vorhandene Komponenten erfolgen soll. So bleibt der Leistungsumfang nachvollziehbar.",
+      "metaTitle": "Chiptuning für Auto und Motorsoftware",
+      "metaDescription": "Individuelle Anpassung der Motorsoftware für verändertes Ansprechverhalten und Leistung. Vorab Zielwerte, Technik und Umfang klären.",
+      "keywords": "Chiptuning Auto, Motorsoftware anpassen, Steuergerät Optimierung, Leistungssteigerung Fahrzeug, ECU Tuning",
+      "slug": "chiptuning"
+    },
+    "category:dpf-tisztitas": {
+      "name": "DPF-Reinigung",
+      "shortDescription": "Reinigung des Dieselpartikelfilters zur Verbesserung des Abgasflusses und zur Behebung von Verschmutzungen im Filtersystem.",
+      "description": "Bei der DPF-Reinigung wird der Dieselpartikelfilter von Ruß- und Ascheablagerungen befreit, um den Abgasdurchsatz wieder zu verbessern. Das kann helfen, wenn Warnmeldungen auftreten, der Motor unruhiger läuft oder der Filter stark belastet ist. Je nach Zustand kommen unterschiedliche Reinigungsverfahren in Betracht, die sich nach Fahrzeug und Verschmutzungsgrad richten.\n\nVor Beginn sollte festgelegt werden, wie der Zustand geprüft wird und ob eine Reinigung ausreicht oder weitere Arbeiten nötig sind. Wichtig ist auch zu klären, welche Sensoren oder angrenzenden Bauteile mitkontrolliert werden und wie das Ergebnis dokumentiert wird. So ist der Leistungsumfang transparent.",
+      "metaTitle": "DPF-Reinigung für Dieselpartikelfilter",
+      "metaDescription": "Reinigung des Dieselpartikelfilters bei Verschmutzung oder Warnmeldungen. Zustand, Verfahren und angrenzende Prüfungen vorab klären.",
+      "keywords": "DPF Reinigung Auto, Dieselpartikelfilter reinigen, Partikelfilter Service, DPF Wartung, Abgasanlage reinigen",
+      "slug": "dpf-reinigung"
+    },
+    "category:automata-valto-olajcsere": {
+      "name": "Automatikgetriebe-Ölwechsel",
+      "shortDescription": "Ölwechsel für Automatikgetriebe zur Pflege der Schaltqualität und zur Unterstützung eines gleichmäßigen Fahrverhaltens.",
+      "description": "Der Automatikgetriebe-Ölwechsel dient dazu, altes oder belastetes Getriebeöl zu ersetzen und die Funktion des Getriebes zu unterstützen. Bei vielen Fahrzeugen kann ein frisches Öl die Schaltvorgänge gleichmäßiger wirken lassen und das System im Alltag entlasten. Je nach Getriebetyp unterscheidet sich der Ablauf deutlich, deshalb ist die Fahrzeugzuordnung besonders wichtig.\n\nVor dem Termin sollten Sie festlegen, welches Getriebe verbaut ist, ob Filter, Dichtung oder weitere Verschleißteile berücksichtigt werden und ob eine Spülung gewünscht ist. Klären Sie auch, nach welcher Methode gearbeitet wird und welche Mengen beziehungsweise Spezifikationen verwendet werden. So lassen sich Missverständnisse vermeiden.",
+      "metaTitle": "Automatikgetriebe-Ölwechsel fachgerecht planen",
+      "metaDescription": "Ölwechsel für Automatikgetriebe zur Pflege von Schaltverhalten und Laufkultur. Fahrzeugtyp, Methode und zusätzliche Teile vorab klären.",
+      "keywords": "Automatikgetriebe Ölwechsel, Getriebeöl wechseln Auto, Automatikservice, ATF Wechsel, Getriebepflege Fahrzeug",
+      "slug": "automatikgetriebe-oelwechsel"
+    },
+    "category:automentes-laweta": {
+      "name": "Autorettung und Fahrzeugtransporter",
+      "shortDescription": "Transport und Bergung von Fahrzeugen bei Panne, Unfall oder Nichtfahrbereitschaft mit passender Sicherung für den Weg zur Werkstatt.",
+      "description": "Autorettung und Fahrzeugtransporter kommen zum Einsatz, wenn ein Auto nicht mehr selbst fahren kann oder sicher bewegt werden muss. Das umfasst typischerweise die Aufnahme, Sicherung und den Transport des Fahrzeugs zu einem gewünschten Ziel. Je nach Situation ist wichtig, ob es sich um eine Panne, einen Unfall oder um einen geplanten Transport handelt.\n\nVorab sollten Sie den Abholort, das Ziel, die Fahrzeugdaten und die Art der Ladungssicherung abstimmen. Klären Sie auch, ob besondere Bedingungen vorliegen, etwa blockierte Räder, tiefe Bodenfreiheit oder eingeschränkter Zugang. So kann die Durchführung passend vorbereitet werden.",
+      "metaTitle": "Autorettung und Fahrzeugtransporter",
+      "metaDescription": "Transport und Bergung nicht fahrbereiter Fahrzeuge bei Panne oder Unfall. Abholort, Ziel, Fahrzeugzustand und Sicherung vorab abstimmen.",
+      "keywords": "Autorettung, Fahrzeugtransporter, Auto abschleppen, Pannenhilfe Fahrzeugtransport, Unfallauto transportieren",
+      "slug": "autorrettung-fahrzeugtransporter"
+    },
+    "category:autouveg-csere": {
+      "name": "Autoglaswechsel",
+      "shortDescription": "Austausch beschädigter Fahrzeugscheiben mit passender Abdichtung und fachgerechter Anpassung an das jeweilige Glas und Modell.",
+      "description": "Beim Autoglaswechsel wird eine beschädigte oder gesprungene Scheibe ersetzt, damit Sicht und Fahrzeugfunktion wieder hergestellt werden können. Je nach Scheibe betrifft das die Windschutzscheibe, Seiten- oder Heckscheibe. Wichtig ist die exakte Passform, da viele Fahrzeuge zusätzliche Sensoren, Heizfunktionen oder Halterungen im Glasbereich haben.\n\nVor dem Auftrag sollten Sie klären, welche Scheibe ersetzt wird, ob Zubehör wie Sensoren oder Abdeckungen betroffen ist und wie lange das Fahrzeug danach nicht genutzt werden kann. Fragen Sie auch, ob Dichtmaterial, Kalibrierung oder weitere Arbeitsschritte enthalten sind. So ist der Leistungsumfang klar beschrieben.",
+      "metaTitle": "Autoglaswechsel für Windschutz- und Seitenscheiben",
+      "metaDescription": "Austausch beschädigter Fahrzeugscheiben mit passender Abdichtung und Vorbereitung. Scheibentyp, Zubehör und Zusatzarbeiten vorab klären.",
+      "keywords": "Autoglaswechsel, Windschutzscheibe tauschen, Autoscheibe ersetzen, Seitenscheibe wechseln, Fahrzeugglas Service",
+      "slug": "autoglaswechsel"
+    },
+    "category:autokulcs-programozas": {
+      "name": "Autoschlüssel-Programmierung",
+      "shortDescription": "Programmierung von Fahrzeugschlüsseln und Fernbedienungen für passende Funktion mit dem jeweiligen Fahrzeugsystem.",
+      "description": "Die Autoschlüssel-Programmierung dient dazu, neue oder ersetzte Schlüssel an das Fahrzeugsystem anzulernen. Das ist relevant, wenn ein Schlüssel verloren ging, ein Ersatzschlüssel benötigt wird oder die Funkfunktion nicht mehr korrekt reagiert. Je nach Fahrzeug können Transponder, Funkfernbedienung und Startfreigabe unterschiedliche Schritte erfordern.\n\nVor dem Termin sollten Sie festlegen, wie viele Schlüssel benötigt werden, ob ein vorhandener Schlüssel mitprogrammiert werden soll und welche Fahrzeugdaten notwendig sind. Klären Sie außerdem, ob nur die Programmierung oder auch die Anpassung von Fernbedienung und Notöffnung enthalten ist. So bleibt der Auftrag eindeutig.",
+      "metaTitle": "Autoschlüssel-Programmierung für viele Fahrzeugtypen",
+      "metaDescription": "Programmierung von Fahrzeugschlüsseln und Fernbedienungen bei Ersatz oder Verlust. Anzahl, Fahrzeugdaten und Funktionsumfang vorab klären.",
+      "keywords": "Autoschlüssel programmieren, Fahrzeugschlüssel anlernen, Ersatzschlüssel Auto, Fernbedienung programmieren, Transponder Schlüssel",
+      "slug": "autoschluessel-programmierung"
+    },
+    "category:autohifi-szereles": {
+      "name": "Autohifi-Montage",
+      "shortDescription": "Einbau und Anschluss von Audio-Komponenten im Fahrzeug für saubere Integration, passenden Klang und funktionierende Bedienung.",
+      "description": "Die Autohifi-Montage umfasst den Einbau von Radios, Lautsprechern, Verstärkern oder weiteren Audiokomponenten ins Fahrzeug. Dabei geht es nicht nur um die Befestigung, sondern auch um korrekten Anschluss, saubere Kabelführung und die Anpassung an vorhandene Systeme. Je nach Fahrzeug können Lenkradbedienung, Displayfunktionen oder zusätzliche Adapter eine Rolle spielen.\n\nVor dem Auftrag sollten Sie festlegen, welche Komponenten eingebaut werden sollen und ob bereits vorhandene Fahrzeugfunktionen erhalten bleiben müssen. Klären Sie außerdem, ob Zubehör, Adapter oder Leitungen mit vorgesehen sind und wie der Einbauort abgestimmt wird. So ist der Arbeitsumfang klar.",
+      "metaTitle": "Autohifi-Montage für Radio, Lautsprecher und Sound",
+      "metaDescription": "Einbau und Anschluss von Autohifi-Komponenten im Fahrzeug. Kompatibilität, Zubehör und gewünschte Funktionen vorab gemeinsam festlegen.",
+      "keywords": "Autohifi Einbau, Autoradio montieren, Lautsprecher einbauen Auto, Car Audio Installation, Verstärker anschließen",
+      "slug": "autohifi-montage"
+    },
+    "category:motorkerekpar-szerviz": {
+      "name": "Motorradservice",
+      "shortDescription": "Wartung und Reparatur von Motorrädern für sichere Funktion, zuverlässigen Betrieb und passende Pflege je nach Modell.",
+      "description": "Der Motorradservice umfasst typische Wartungs- und Reparaturarbeiten rund ums Zweirad, etwa an Motor, Bremsen, Antrieb, Fahrwerk oder Elektrik. Ziel ist es, den technischen Zustand zu erhalten und auffällige Probleme rechtzeitig zu bearbeiten. Je nach Modell unterscheiden sich Aufbau und Wartungsbedarf deutlich, deshalb ist die genaue Fahrzeugangabe wichtig.\n\nVor dem Auftrag sollten Sie festlegen, welche Arbeiten gewünscht sind und ob eine Sichtprüfung, ein bestimmter Serviceumfang oder einzelne Reparaturen im Vordergrund stehen. Klären Sie auch, ob Verschleißteile eingeplant werden und welche Bereiche geprüft werden sollen. So lässt sich der Service passend vorbereiten.",
+      "metaTitle": "Motorradservice für Wartung und Reparatur",
+      "metaDescription": "Service, Wartung und Reparatur für Motorräder je nach Modell und Zustand. Gewünschte Arbeiten, Prüfumfang und Verschleißteile vorab klären.",
+      "keywords": "Motorradservice, Motorrad Wartung, Motorrad Reparatur, Zweirad Service, Motorrad Inspektion",
+      "slug": "motorradservice"
+    },
+    "category:teherauto-mechanika": {
+      "name": "Lkw-Mechanik",
+      "shortDescription": "Mechanische Arbeiten an Lastkraftwagen für Antrieb, Fahrwerk und Funktion im gewerblichen oder privaten Fahrzeugeinsatz.",
+      "description": "Lkw-Mechanik umfasst mechanische Reparatur- und Wartungsarbeiten an Nutzfahrzeugen, etwa an Motor, Bremsen, Kupplung, Lenkung, Fahrwerk oder Antrieb. Wegen der Belastung im Alltag ist eine genaue Diagnose besonders wichtig, damit die passende Maßnahme gewählt werden kann. Je nach Fahrzeugtyp und Aufbau unterscheiden sich die Arbeitsschritte deutlich.\n\nVor dem Auftrag sollten Sie festlegen, welches Problem vorliegt, welche Bauteile betroffen sein könnten und ob eine Sichtprüfung oder gezielte Instandsetzung gewünscht ist. Klären Sie außerdem, ob Ersatzteile bereits vorhanden sind oder mit organisiert werden sollen. So bleibt der Leistungsumfang sauber definiert.",
+      "metaTitle": "Lkw-Mechanik für Reparatur und Wartung",
+      "metaDescription": "Mechanische Arbeiten an Lastkraftwagen für Antrieb, Fahrwerk und Bremsen. Fehlerbild, betroffene Bauteile und Prüfumfang vorab klären.",
+      "keywords": "Lkw Mechanik, Nutzfahrzeug Reparatur, Lkw Wartung, Truck Service, Lastwagen Instandsetzung",
+      "slug": "lkw-mechanik"
+    },
+    "category:kamionmoso": {
+      "name": "Lkw-Waschanlage",
+      "shortDescription": "Professionelle Reinigung von Lastkraftwagen und Nutzfahrzeugen außen, für Fuhrparks, Speditionen und einzelne Fahrzeuge mit planbarer Abwicklung.",
+      "description": "Eine Lkw-Waschanlage reinigt Nutzfahrzeuge, Sattelzüge, Auflieger und weitere große Fahrzeuge außen gründlich und auf die Abmessungen abgestimmt. Je nach Anlage umfasst das Angebot Vorwäsche, Bürstenwäsche, Hochdruckreinigung und die gezielte Reinigung von Aufbauten, Felgen oder schwer zugänglichen Bereichen.\n\nVor dem Auftrag sollten Fahrzeugtyp, Maße, Verschmutzungsgrad und gewünschter Reinigungsumfang geklärt werden. Sinnvoll ist auch die Abstimmung, ob Anbauten, empfindliche Folierungen oder spezielle Oberflächen berücksichtigt werden müssen, damit die Reinigung zum Fahrzeug und zum Einsatzalltag passt.",
+      "metaTitle": "Lkw-Waschanlage für Nutzfahrzeuge und Fuhrparks",
+      "metaDescription": "Reinigung für Lkw, Sattelzüge und Nutzfahrzeuge: passende Außenwäsche, abgestimmte Verfahren und klare Absprachen zum gewünschten Reinigungsumfang.",
+      "keywords": "Lkw-Waschanlage, Nutzfahrzeugwäsche, Lastwagen reinigen, Fuhrpark Reinigung, Sattelzug waschen",
+      "slug": "lkw-waschanlage"
+    },
+    "category:roncsauto-felvasarlas-bontas": {
+      "name": "Autoverwertung und Schrottauto-Ankauf",
+      "shortDescription": "Ankauf und Verwertung von nicht mehr genutzten Fahrzeugen mit strukturierter Abwicklung für Abholung, Demontage und Verwertung.",
+      "description": "Autoverwertung und Schrottauto-Ankauf richten sich an Fahrzeuge, die nicht mehr sinnvoll verwendet werden können oder verwertet werden sollen. Dazu gehören oft die Abholung, die fachgerechte Demontage von Bauteilen und die Trennung verwertbarer Materialien wie Metall, Kunststoffe und andere Komponenten.\n\nVorher sollten Zustand, Fahrbereitschaft, Abstellort und gewünschter Leistungsumfang besprochen werden. Wichtig ist auch die Klärung, ob einzelne Teile ausgebaut bleiben sollen und welche Unterlagen oder Übergabedaten für eine saubere und nachvollziehbare Fahrzeugübergabe benötigt werden.",
+      "metaTitle": "Autoverwertung und Schrottauto-Ankauf",
+      "metaDescription": "Für nicht mehr genutzte Fahrzeuge: Ankauf, Abholung und Verwertung mit klaren Absprachen zu Zustand, Demontage und Übergabe.",
+      "keywords": "Schrottauto Ankauf, Autoverwertung, Fahrzeugverwertung, Auto verschrotten, Unfallwagen Ankauf",
+      "slug": "autoverwertung-schrottauto-ankauf"
+    },
+    "category:szonyegbolt-es-ertekesites": {
+      "name": "Teppichgeschäft und Verkauf",
+      "shortDescription": "Verkauf von Teppichen für Wohnräume, Flure und Gewerbeflächen mit Beratung zu Format, Material und Einsatzbereich.",
+      "description": "Ein Teppichgeschäft und Verkauf umfasst Teppiche in verschiedenen Größen, Mustern und Materialien für private und gewerbliche Räume. Je nach Sortiment finden sich klassische Wohnteppiche, Läufer, Orientteppiche, moderne Designs oder robuste Lösungen für stärker genutzte Bereiche.\n\nVor dem Kauf sollten Einsatzort, gewünschte Maße, Farbwirkung und Pflegeaufwand abgestimmt werden. Auch der Untergrund, die Nutzungshäufigkeit und der bevorzugte Stil sind wichtige Punkte, damit der Teppich zum Raum, zur Einrichtung und zum Alltag passt.",
+      "metaTitle": "Teppichgeschäft mit Beratung und Verkauf",
+      "metaDescription": "Teppiche für Wohn- und Geschäftsräume: passende Größen, Materialien und Designs, abgestimmt auf Raum, Nutzung und Stil.",
+      "keywords": "Teppichgeschäft, Teppiche kaufen, Wohnteppiche, Teppich Beratung, Läufer und Orientteppiche",
+      "slug": "teppichgeschaeft-verkauf"
+    },
+    "category:haztol-hazig-szonyegmosas": {
+      "name": "Abhol- und Lieferservice für Teppichreinigung",
+      "shortDescription": "Bequeme Teppichreinigung mit Abholung und Rücklieferung für Haushalte, wenn Transport und Terminplanung abgestimmt werden sollen.",
+      "description": "Der Abhol- und Lieferservice für Teppichreinigung erleichtert die Reinigung größerer oder schwer transportierbarer Teppiche. Die Teppiche werden abgeholt, gereinigt und danach wieder zurückgebracht, sodass Aufwand und Transport für den Haushalt reduziert werden.\n\nVorab sollten Teppichart, Größe, Verschmutzungsgrad und gewünschter Leistungsumfang besprochen werden. Sinnvoll ist auch die Klärung von Abholort, Rücklieferung und eventuellen Besonderheiten wie empfindlichen Fasern, Fransen oder Flecken, damit die Reinigung passend eingeplant werden kann.",
+      "metaTitle": "Abholservice für Teppichreinigung",
+      "metaDescription": "Teppichreinigung mit Abholung und Rücklieferung: praktisch für Haushalte, mit abgestimmtem Umfang, Teppichart und Termin.",
+      "keywords": "Teppichreinigung mit Abholung, Abholservice Teppich, Teppich waschen lassen, Teppich Rücklieferung, mobile Teppichreinigung",
+      "slug": "abholservice-teppichreinigung"
+    },
+    "category:karpittisztitas-vegytisztitas": {
+      "name": "Polsterreinigung und chemische Reinigung",
+      "shortDescription": "Reinigung von Polstern, Möbelbezügen und empfindlichen Textilien mit passenden Verfahren für Material und Verschmutzung.",
+      "description": "Polsterreinigung und chemische Reinigung umfassen die schonende Reinigung von Sofas, Sesseln, Stühlen, Vorhängen, Bezugsstoffen und anderen empfindlichen Textilien. Je nach Material kommen abgestimmte Verfahren zum Einsatz, um Schmutz, Flecken und Gerüche zu behandeln, ohne den Stoff unnötig zu belasten.\n\nVor dem Auftrag sollten Material, Verschmutzungsart, Nutzungszustand und die gewünschte Reinigungsmethode geklärt werden. Wichtig sind auch Hinweise zu empfindlichen Oberflächen, abnehmbaren Bezügen und eventuellen Vorbehandlungen, damit die Reinigung zum jeweiligen Textil passt.",
+      "metaTitle": "Polsterreinigung und chemische Reinigung",
+      "metaDescription": "Schonende Reinigung für Polster und empfindliche Textilien, abgestimmt auf Material, Flecken und gewünschte Reinigungsmethode.",
+      "keywords": "Polsterreinigung, chemische Reinigung Textilien, Sofa reinigen, Möbelleder Reinigung, Teppich und Polsterpflege",
+      "slug": "polsterreinigung-chemische-reinigung"
+    },
+    "category:viragbolt-es-florista": {
+      "name": "Blumenladen und Floristik",
+      "shortDescription": "Blumen, Sträuße und florale Gestaltung für Anlässe, Räume und Geschenke mit abgestimmtem Stil und Farbkonzept.",
+      "description": "Ein Blumenladen und Floristik bietet Schnittblumen, Sträuße, Gestecke und florale Arrangements für Alltag, Geschenk, Dekoration und besondere Anlässe. Je nach Bedarf entstehen schlichte Blumensträuße, individuelle Blumenkompositionen oder saisonale Arbeiten für Räume und Feiern.\n\nVor der Bestellung sollten Anlass, Farbwunsch, Stil, Größe und gewünschte Übergabe geklärt werden. Hilfreich ist auch die Abstimmung zu Blumenarten, Haltbarkeit und eventuellen Besonderheiten wie Transport oder Dekoration vor Ort, damit das florale Ergebnis zum Anlass passt.",
+      "metaTitle": "Blumenladen und Floristik für jeden Anlass",
+      "metaDescription": "Sträuße, Gestecke und florale Dekoration aus dem Blumenladen, abgestimmt auf Anlass, Farben, Stil und gewünschte Größe.",
+      "keywords": "Blumenladen, Floristik, Blumenstrauß bestellen, Blumengesteck, florale Dekoration",
+      "slug": "blumenladen-floristik"
+    },
+    "category:szobai-novenyek": {
+      "name": "Zimmerpflanzen",
+      "shortDescription": "Zimmerpflanzen für Wohnräume, Büros und Eingangsbereiche mit Auswahl nach Licht, Pflegeaufwand und Raumwirkung.",
+      "description": "Zimmerpflanzen bringen Grün in Innenräume und eignen sich für Wohnungen, Büros, Empfangsbereiche oder private Räume. Das Angebot reicht von pflegeleichten Arten bis zu dekorativen Pflanzen mit besonderer Blattstruktur oder Wuchsform, passend zu unterschiedlichen Lichtverhältnissen.\n\nVor dem Kauf sollten Standort, Licht, Temperatur und gewünschter Pflegeaufwand besprochen werden. Auch Größe, Topfwahl und die Frage, ob die Pflanze eher dekorativ oder robust sein soll, helfen dabei, die passende Zimmerpflanze für den vorgesehenen Raum auszuwählen.",
+      "metaTitle": "Zimmerpflanzen für Wohnraum und Büro",
+      "metaDescription": "Zimmerpflanzen passend zu Licht, Pflegeaufwand und Raumwirkung auswählen – für Wohnräume, Büros und Eingangsbereiche.",
+      "keywords": "Zimmerpflanzen, Pflanzen für innen, pflegeleichte Zimmerpflanzen, Büropflanzen, dekorative Grünpflanzen",
+      "slug": "zimmerpflanzen"
+    },
+    "category:kerti-viragok": {
+      "name": "Gartenblumen",
+      "shortDescription": "Blühpflanzen für Beete, Rabatten und Balkonnähe mit Auswahl nach Jahreszeit, Standort und gewünschter Farbstimmung.",
+      "description": "Gartenblumen eignen sich für Beete, Rabatten, Vorgärten und andere Außenbereiche, in denen Farbe und saisonale Wirkung gefragt sind. Je nach Pflanzentyp kommen einjährige, mehrjährige oder besonders standortgeeignete Blumen für sonnige oder halbschattige Plätze in Frage.\n\nVor dem Kauf sollten Standort, Bodenverhältnisse, gewünschte Blütezeit und Pflegeaufwand besprochen werden. Sinnvoll ist auch die Abstimmung von Farbe, Wuchshöhe und Kombination mit anderen Pflanzen, damit die Gartenblumen zum vorhandenen Außenbereich passen.",
+      "metaTitle": "Gartenblumen für Beet und Außenbereich",
+      "metaDescription": "Blühpflanzen für Garten, Beete und Vorgärten: passend zu Standort, Jahreszeit, Farbe und gewünschtem Pflegeaufwand.",
+      "keywords": "Gartenblumen, Blühpflanzen für Garten, Beetpflanzen, Blumen für Außenbereich, saisonale Gartenpflanzen",
+      "slug": "gartenblumen"
+    },
+    "category:diszcserjek-es-bokrok": {
+      "name": "Ziersträucher und Sträucher",
+      "shortDescription": "Sträucher für Garten, Hecke und Gestaltung mit Auswahl nach Wuchs, Blüte, Standort und Pflegebedarf.",
+      "description": "Ziersträucher und Sträucher dienen der Gartengestaltung, als Strukturpflanzen oder als Teil von Hecken und Sichtschutzbereichen. Je nach Art bieten sie Blüten, Blätter, Früchte oder dichten Wuchs und können unterschiedliche Funktionen im Außenbereich erfüllen.\n\nVor der Auswahl sollten Standort, Platzbedarf, gewünschte Höhe und Pflegeaufwand geklärt werden. Auch Boden, Lichtverhältnisse und die Frage, ob der Strauch als Solitär, in Gruppen oder als Heckenpflanze eingesetzt wird, sind wichtig für die passende Entscheidung.",
+      "metaTitle": "Ziersträucher und Sträucher für den Garten",
+      "metaDescription": "Sträucher für Gestaltung, Hecke und Sichtschutz: Auswahl nach Standort, Wuchs, Blüte und Pflegebedarf.",
+      "keywords": "Ziersträucher, Sträucher für Garten, Heckenpflanzen, Gartensträucher, Sichtschutz Sträucher",
+      "slug": "zierstraeucher-straeucher"
+    },
+    "category:tuzifa-pellet-szallitas": {
+      "name": "Brennholz- und Pellettransport",
+      "shortDescription": "Transport von Brennholz und Pellets für Haushalte und Betriebe mit abgestimmter Lieferung nach Menge und Abladeort.",
+      "description": "Brennholz- und Pellettransport umfasst die Lieferung von Heizmaterial an Haushalte, Gewerbe oder Lagerorte. Je nach Auftrag geht es um lose Ware, gestapelte Holzscheite oder Sackware, die passend zur gewünschten Menge und zum Abladeort transportiert wird.\n\nVorab sollten Materialart, Menge, Zufahrt, Ablademöglichkeit und gewünschter Lieferzeitpunkt besprochen werden. Wichtig ist auch die Klärung, ob das Heizmaterial trocken gelagert werden kann und wie die Übergabe am Zielort organisiert werden soll, damit die Lieferung reibungslos passt.",
+      "metaTitle": "Brennholz- und Pellettransport",
+      "metaDescription": "Lieferung von Brennholz und Pellets für Haushalt und Betrieb, abgestimmt auf Menge, Zufahrt und Abladeort.",
+      "keywords": "Brennholz Lieferung, Pellettransport, Holzscheite liefern lassen, Heizmaterial Transport, Pellets anliefern",
+      "slug": "brennholz-pellettransport"
+    },
+    "category:kerti-foldmunkak": {
+      "name": "Garten-Erdarbeiten",
+      "shortDescription": "Erdarbeiten im Garten für Gruben, Nivellierung, Aushub und Vorbereitung von Beeten oder Flächen rund ums Haus.",
+      "description": "Garten-Erdarbeiten umfassen das Ausheben, Planieren und Modellieren von Erde im Außenbereich. Dazu gehören etwa Fundamentvorbereitung für kleinere Bauvorhaben, das Anlegen von Beeten, das Abtragen von Boden, das Ausgleichen von Unebenheiten oder die Vorbereitung für Wege, Rasen und Entwässerung. Auch der Abtransport von Aushub oder das Verteilen von Mutterboden kann Teil der Leistung sein.\n\nVor dem Start sollten Umfang, gewünschte Tiefe, Bodenbeschaffenheit, Zugänglichkeit und der Umgang mit Aushub klar abgestimmt werden. Wichtig ist auch, ob Maschinen eingesetzt werden, wie die Fläche nachher aussehen soll und welche Anschlussarbeiten gewünscht sind. So lässt sich die Arbeit passend planen.",
+      "metaTitle": "Garten-Erdarbeiten: Aushub, Planierung, Vorbereitung",
+      "metaDescription": "Garten-Erdarbeiten für Aushub, Planierung und Flächenvorbereitung rund ums Haus. Vorab Tiefe, Boden, Zugang und Aushub klären.",
+      "keywords": "Garten-Erdarbeiten, Aushub im Garten, Planierarbeiten außen, Boden abtragen, Flächenvorbereitung Garten",
+      "slug": "garten-erdarbeiten"
+    },
+    "category:cipojavitas": {
+      "name": "Schuhreparatur",
+      "shortDescription": "Reparatur und Pflege von Schuhen, zum Beispiel Sohlen, Absätze, Nähte, Reißverschlüsse und kleinere Materialschäden.",
+      "description": "Schuhreparatur umfasst die Instandsetzung von Alltags-, Business- und Spezialschuhen. Häufig geht es um abgenutzte Sohlen und Absätze, gelöste Nähte, beschädigte Kappen, defekte Reißverschlüsse oder das Ersetzen von Kleinteilen. Auch Pflegearbeiten, Dehnen oder das Erneuern von Fersenfutter können dazugehören.\n\nVorab sollte besprochen werden, welche Schäden repariert werden sollen, welche Materialien verwendet werden und ob sich eine Reparatur wirtschaftlich lohnt. Sinnvoll ist auch zu klären, wie stark der Schuh bereits abgenutzt ist und welches Ergebnis gewünscht wird. So lassen sich Aufwand und Umfang realistisch einschätzen.",
+      "metaTitle": "Schuhreparatur für Sohlen, Absätze und Nähte",
+      "metaDescription": "Schuhreparatur für Sohlen, Absätze, Nähte und kleine Schäden. Vorab Material, Schadenbild und gewünschtes Ergebnis abstimmen.",
+      "keywords": "Schuhreparatur, Sohlen reparieren, Absätze erneuern, Schuhservice, Nähte an Schuhen",
+      "slug": "schuhreparatur"
+    },
+    "category:orajavitas": {
+      "name": "Uhrenreparatur",
+      "shortDescription": "Fachgerechte Arbeiten an Armband- und Taschenuhren, etwa Batterie, Band, Glas, Gehäuse oder Mechanik.",
+      "description": "Uhrenreparatur deckt verschiedene Arbeiten an mechanischen und batteriebetriebenen Uhren ab. Dazu zählen etwa der Austausch von Batterien, das Kürzen oder Ersetzen von Armbändern, das Schließen von Gehäusen, der Wechsel von Gläsern oder kleinere Eingriffe an der Mechanik. Auch Reinigung und Wartung können je nach Uhrentyp relevant sein.\n\nVor dem Auftrag sollten Uhrentyp, Schadenbild, gewünschter Leistungsumfang und mögliche Ersatzteile besprochen werden. Wichtig ist auch, ob es sich um eine einfache Reparatur oder um eine aufwendigere Arbeit handelt. So lässt sich klar vereinbaren, was gemacht werden soll und in welchem Zustand die Uhr zurückgegeben werden soll.",
+      "metaTitle": "Uhrenreparatur für Armband- und Taschenuhren",
+      "metaDescription": "Uhrenreparatur für Batterie, Band, Glas und kleinere Mechanikarbeiten. Uhrentyp und gewünschte Leistung vorab klar abstimmen.",
+      "keywords": "Uhrenreparatur, Armbanduhr reparieren, Uhrenservice, Uhrglas tauschen, Uhrband kürzen",
+      "slug": "uhrenreparatur"
+    },
+    "category:gyogymasszazs": {
+      "name": "Heilmassage",
+      "shortDescription": "Massage zur gezielten Lockerung von Muskulatur und zur Unterstützung bei Verspannungen, nach Absprache im jeweiligen Rahmen.",
+      "description": "Heilmassage umfasst manuelle Massageanwendungen zur Behandlung von Muskelverspannungen und zur Unterstützung der Beweglichkeit. Je nach Bedarf werden Rücken, Nacken, Schultern oder andere belastete Bereiche bearbeitet. Ziel ist meist die Lockerung von verhärteter Muskulatur und eine angenehme Entlastung im Alltag.\n\nVorab sollten Anwendungsziel, betroffene Körperbereiche, gewünschte Intensität und mögliche Beschwerden besprochen werden. Wichtig ist auch zu klären, wie lange die Behandlung dauern soll und ob bestimmte Bereiche ausgespart werden müssen. So kann die Anwendung passend auf die individuelle Situation abgestimmt werden.",
+      "metaTitle": "Heilmassage bei Verspannungen und Muskelbeschwerden",
+      "metaDescription": "Heilmassage zur Lockerung von Muskulatur und bei Verspannungen. Vorab Ziel, Körperbereiche, Intensität und Dauer besprechen.",
+      "keywords": "Heilmassage, Massage gegen Verspannungen, Rückenmassage, Muskelentspannung, Massagebehandlung",
+      "slug": "heilmassage"
+    },
+    "category:fodrasz-borbely": {
+      "name": "Friseur/Barbier",
+      "shortDescription": "Haarschnitte, Bartpflege und Styling für Damen, Herren oder Kinder, passend zu Wunsch und Haarstruktur.",
+      "description": "Friseur- und Barbierleistungen umfassen Haarschnitte, Konturarbeiten, Föhnen, Styling, Bartformen und Pflegeleistungen. Je nach Bedarf können klassische, moderne oder pflegeleichte Looks umgesetzt werden. Auch das Kürzen, Ausdünnen oder Formen von Haaren und Bart gehört häufig dazu.\n\nVor Beginn sollten Schnittwunsch, Haarlänge, Bartform, Pflegeaufwand und Terminablauf abgestimmt werden. Sinnvoll ist auch zu klären, ob nur ein Basisschnitt oder eine umfassendere Behandlung gewünscht ist. So entsteht ein Ergebnis, das zum Alltag und zum persönlichen Stil passt.",
+      "metaTitle": "Friseur/Barbier für Haarschnitt, Bart und Styling",
+      "metaDescription": "Friseur- und Barbierleistungen für Haarschnitt, Bartpflege und Styling. Vorab Schnittwunsch, Länge und Pflegeaufwand besprechen.",
+      "keywords": "Friseur und Barbier, Haarschnitt Herren, Bartpflege, Damenhaarschnitt, Haarstyling",
+      "slug": "friseur-barbier"
+    },
+    "category:manikur-mukorom": {
+      "name": "Maniküre/Nageldesign",
+      "shortDescription": "Pflege und Gestaltung von Nägeln mit Maniküre, Gel, Kunstnägeln oder dekorativen Nagelarbeiten.",
+      "description": "Maniküre und Nageldesign umfassen die Pflege von Fingernägeln sowie dekorative und verstärkende Nagelarbeiten. Dazu gehören das Formen der Nägel, das Pflegen der Nagelhaut, Lackieren, Modellieren mit Gel oder anderen Materialien sowie das Gestalten mit Farbe und Dekor. Je nach Wunsch kann der Fokus auf gepflegten Naturnägeln oder auf auffälliger Gestaltung liegen.\n\nVorab sollten Form, Länge, Farbe, Material und Pflegeaufwand vereinbart werden. Auch der Zustand der Naturnägel und mögliche Empfindlichkeiten sind wichtig für die Planung. So lässt sich die Behandlung passend zum gewünschten Look und zur Alltagstauglichkeit abstimmen.",
+      "metaTitle": "Maniküre und Nageldesign für gepflegte Hände",
+      "metaDescription": "Maniküre und Nageldesign für gepflegte Nägel, Gel- oder Kunstnagelarbeiten. Vorab Form, Farbe, Material und Pflegeaufwand klären.",
+      "keywords": "Maniküre, Nageldesign, Gelnägel, Nagelpflege, Kunstnägel",
+      "slug": "manikuere-nageldesign"
+    },
+    "category:muszempilla": {
+      "name": "Wimpernverlängerung",
+      "shortDescription": "Gestaltung und Verdichtung der Wimpern für einen betonten Augenaufschlag mit verschiedenen Techniken und Längen.",
+      "description": "Wimpernverlängerung umfasst das Anbringen von künstlichen oder verstärkenden Wimpern, um Länge, Dichte oder Schwung zu verändern. Je nach Technik kann ein natürlicher oder intensiver Look entstehen. Auch Auffüllen und Anpassungen an die Augenform gehören oft zum Angebot.\n\nVor dem Termin sollten gewünschter Effekt, Länge, Dichte, Material und Pflegeaufwand besprochen werden. Wichtig ist außerdem zu klären, wie empfindlich die Augen sind und wie die Wimpern im Alltag getragen werden sollen. So kann die Behandlung passend und möglichst unkompliziert geplant werden.",
+      "metaTitle": "Wimpernverlängerung für mehr Länge und Dichte",
+      "metaDescription": "Wimpernverlängerung für natürliche bis intensive Looks. Vorab Effekt, Länge, Dichte, Material und Pflegeaufwand besprechen.",
+      "keywords": "Wimpernverlängerung, künstliche Wimpern, Wimpernverdichtung, Augenaufschlag, Wimpernservice",
+      "slug": "wimpernverlaengerung"
+    },
+    "category:sminktetovalas": {
+      "name": "Permanent Make-up",
+      "shortDescription": "Dauerhafte kosmetische Pigmentierung für Augenbrauen, Lidstrich oder Lippen in abgestimmter Form und Farbe.",
+      "description": "Permanent Make-up bezeichnet kosmetische Pigmentierungen an Augenbrauen, Lidstrich oder Lippen. Ziel ist ein dauerhaft betonter Look, der die tägliche Schminkroutine vereinfachen kann. Je nach Technik wirken die Ergebnisse natürlich oder stärker definiert. Auch Korrekturen oder Auffrischungen können zum Thema gehören.\n\nVorab sollten Form, Farbton, gewünschte Intensität und der Behandlungsbereich genau abgestimmt werden. Wichtig ist außerdem zu besprechen, wie der Look im Alltag wirken soll und welche Nachpflege vorgesehen ist. So lässt sich das Ergebnis besser auf Gesichtszüge und persönliche Wünsche abstimmen.",
+      "metaTitle": "Permanent Make-up für Brauen, Augen und Lippen",
+      "metaDescription": "Permanent Make-up für Augenbrauen, Lidstrich und Lippen. Vorab Form, Farbton, Intensität und gewünschten Look abstimmen.",
+      "keywords": "Permanent Make-up, Augenbrauen pigmentieren, Lippenpigmentierung, Lidstrich, kosmetische Pigmentierung",
+      "slug": "permanent-make-up"
+    },
+    "category:tetovalo-muvesz": {
+      "name": "Tätowierer",
+      "shortDescription": "Individuelle Tätowierungen mit Beratung zu Motiv, Stil, Platzierung und Umsetzung auf der Haut.",
+      "description": "Ein Tätowierer setzt dauerhafte Hautbilder nach Vorlage oder individueller Gestaltung um. Dazu gehören Beratung, Motivplanung, Linienarbeit, Schattierung und Farbarbeiten. Je nach Stil reicht das Spektrum von kleinen Motiven bis zu großflächigen Projekten. Auch Nachstechen oder Erweiterungen bestehender Tattoos können relevant sein.\n\nVor dem Termin sollten Motiv, Größe, Körperstelle, Stilrichtung und die gewünschte Detailtiefe besprochen werden. Wichtig ist außerdem, wie das Tattoo später wirken soll und ob es auf bestehende Motive abgestimmt werden muss. So lässt sich das Projekt sauber planen und passend umsetzen.",
+      "metaTitle": "Tätowierer für individuelle Tattoos und Motive",
+      "metaDescription": "Tätowierer für individuelle Tattoos, Beratung, Linien, Schatten und Farbe. Vorab Motiv, Größe, Stelle und Stil genau abstimmen.",
+      "keywords": "Tätowierer, Tattoo stechen lassen, individuelles Tattoo, Motivtattoo, Tattoo-Beratung",
+      "slug": "taetowierer"
+    },
+    "category:cukraszat-torta": {
+      "name": "Patisserie/Torten",
+      "shortDescription": "Torten und feine Backwaren für Feiern, Anlässe oder Genuss, auf Wunsch mit individueller Gestaltung.",
+      "description": "Patisserie- und Tortendienstleistungen umfassen die Herstellung von Torten, Schnitten, Kuchen und feinen Backwaren. Häufig geht es um Anlasstorten für Geburtstage, Feiern oder Familienfeste, aber auch um klassische Konditoreiwaren. Je nach Wunsch sind Füllungen, Dekore, Themenoptik und Portionsgrößen unterschiedlich gestaltbar.\n\nVorab sollten Anlass, gewünschte Größe, Geschmack, Design und eventuelle Besonderheiten abgestimmt werden. Wichtig ist auch zu klären, ob eine einfache Torte oder eine aufwendigere Ausführung gewünscht wird. So lässt sich die Bestellung passend zum Anlass planen.",
+      "metaTitle": "Patisserie und Torten für Feiern und Anlässe",
+      "metaDescription": "Torten und feine Backwaren für Feiern, Geburtstage und Anlässe. Vorab Größe, Geschmack, Design und Besonderheiten abstimmen.",
+      "keywords": "Torten bestellen, Patisserie, Geburtstagstorte, Konditoreiwaren, Feierkuchen",
+      "slug": "patisserie-torten"
+    },
+    "category:vallalkozasi-grafika-logo": {
+      "name": "Unternehmensgrafik/Logo",
+      "shortDescription": "Professionelle Gestaltung von Unternehmensgrafik und Logo für einen klaren Markenauftritt, passend für Druck, Web und Werbemittel.",
+      "description": "Unternehmensgrafik und Logodesign schaffen einen einheitlichen ersten Eindruck über alle Kanäle hinweg. Dazu gehören die Entwicklung von Zeichen, Wortmarken, Farbwelten und einfachen Gestaltungsregeln für Visitenkarten, Webseiten, Social Media und Drucksorten. So entsteht ein Auftritt, der wiedererkennbar und im Alltag gut anwendbar ist.\n\nVor Beginn sollte klar sein, wofür das Logo eingesetzt wird, welche Stilrichtung gewünscht ist und welche Dateiformate benötigt werden. Sinnvoll ist auch eine Abstimmung zu Nutzungsrechten, Änderungsumfang und den konkreten Einsatzbereichen, damit die Gestaltung zur Marke und zum geplanten Medienmix passt.",
+      "metaTitle": "Unternehmensgrafik und Logo gestalten lassen",
+      "metaDescription": "Logo und Unternehmensgrafik für einen konsistenten Markenauftritt auf Drucksorten, Website und Social Media professionell planen lassen.",
+      "keywords": "Logo erstellen lassen, Unternehmensgrafik gestalten, Markenauftritt designen, Visitenkarten und Logo, Grafikdesign für Unternehmen",
+      "slug": "unternehmensgrafik-logo"
+    },
+    "category:eskuvoszervezo": {
+      "name": "Hochzeitsplaner",
+      "shortDescription": "Planung und Koordination Ihrer Hochzeit mit Blick auf Ablauf, Dienstleister und Details, damit am Tag selbst alles zusammenpasst.",
+      "description": "Ein Hochzeitsplaner unterstützt bei der gesamten Organisation oder bei einzelnen Teilen der Feier, etwa bei Ablauf, Zeitplanung, Location-Abstimmung, Dekoration und Koordination der beteiligten Dienstleister. Dadurch bleibt mehr Übersicht über Aufgaben, Fristen und praktische Entscheidungen rund um den großen Tag.\n\nVorab sollte geklärt werden, wie viel Unterstützung gewünscht ist, welche Leistungen dazugehören und wer die Abstimmung mit Location, Catering, Musik und Fotografie übernimmt. Wichtig sind außerdem der geplante Ablauf, die Gästezahl und die Prioritäten für Stil und Budget, damit die Planung gezielt erfolgen kann.",
+      "metaTitle": "Hochzeitsplaner für die gesamte Hochzeitsorganisation",
+      "metaDescription": "Hochzeitsplanung mit Ablaufkoordination, Dienstleisterabstimmung und Organisation einzelner Programmpunkte für einen strukturierten Festtag.",
+      "keywords": "Hochzeitsplanung organisieren, Hochzeitsplaner beauftragen, Ablauf Hochzeit koordinieren, Dienstleister für Hochzeit, Organisation Hochzeitsfeier",
+      "slug": "hochzeitsplaner"
+    },
+    "category:vofely-ceremoniamester": {
+      "name": "Hochzeitsmoderator/Zeremonienmeister",
+      "shortDescription": "Moderation und Ablaufbegleitung für Hochzeiten, damit Programmpunkte, Ansagen und Übergänge verständlich und stimmig verbunden sind.",
+      "description": "Ein Hochzeitsmoderator oder Zeremonienmeister begleitet den Festablauf, kündigt Programmpunkte an und sorgt für einen geordneten Übergang zwischen Empfang, Essen, Reden und Unterhaltung. Die Rolle ist besonders hilfreich, wenn viele Gäste, mehrere Programmpunkte oder unterschiedliche Beteiligte koordiniert werden müssen.\n\nVor dem Fest sollte besprochen werden, welche Aufgaben übernommen werden, wie locker oder formell die Moderation sein soll und welche Begrüßungen oder Ansagen vorgesehen sind. Wichtig sind auch der genaue Zeitplan, die Übergabe mit anderen Dienstleistern und die Abstimmung zu Musik, Reden und Überraschungen.",
+      "metaTitle": "Hochzeitsmoderator und Zeremonienmeister buchen",
+      "metaDescription": "Moderation für Hochzeiten mit klaren Ansagen, Ablaufkoordination und stimmigen Übergängen zwischen den Programmpunkten des Festes.",
+      "keywords": "Zeremonienmeister Hochzeit, Hochzeitsmoderator buchen, Ablaufmoderation Hochzeit, Ansagen bei Hochzeit, Moderation Hochzeitsfeier",
+      "slug": "hochzeitsmoderator-zeremonienmeister"
+    },
+    "category:dj-hangtechnika": {
+      "name": "DJ/Tontechnik",
+      "shortDescription": "Musik, Beschallung und technische Begleitung für Feiern und Veranstaltungen, abgestimmt auf Raum, Gästezahl und gewünschte Stimmung.",
+      "description": "DJ und Tontechnik sorgen für passende Musik und einen klaren Klang bei Veranstaltungen jeder Größe. Je nach Anlass gehören dazu Musikauswahl, Mikrofontechnik, Lautsprecher, Mischpult und die Abstimmung mit dem Raum, damit Reden, Programmpunkte und Tanz reibungslos unterstützt werden.\n\nVorab sollte festgelegt werden, welche Musikrichtungen gewünscht sind, ob Moderation oder Mikrofone benötigt werden und wie groß der Veranstaltungsraum ist. Wichtig sind auch Aufbauort, Stromversorgung, gewünschte Lautstärke und die Abstimmung zu Beginn, Pausen und besonderen Titeln, damit die Technik und die Stimmung zusammenpassen.",
+      "metaTitle": "DJ und Tontechnik für Veranstaltungen",
+      "metaDescription": "DJ-Service mit Tontechnik für Feiern, Firmenveranstaltungen und private Anlässe mit passender Musik, Klang und technischer Begleitung.",
+      "keywords": "DJ für Veranstaltung, Tontechnik mieten, Musik für Feier, Beschallung für Event, DJ und Soundtechnik",
+      "slug": "dj-tontechnik"
+    },
+    "category:fotos-videos": {
+      "name": "Fotograf/Videograf",
+      "shortDescription": "Foto- und Videoaufnahmen für private und geschäftliche Anlässe, mit Fokus auf wichtige Momente, klare Bildsprache und saubere Übergaben.",
+      "description": "Fotografie und Videografie halten Ereignisse, Personen, Produkte oder Räume professionell fest. Je nach Auftrag geht es um Eventdokumentation, Porträts, Imagefilme, Produktaufnahmen oder begleitende Clips für Web und Social Media. Wichtig ist eine klare Abstimmung darüber, welche Motive, Szenen und Formate benötigt werden.\n\nVor Beginn sollten Anlass, Ort, gewünschter Stil und Nutzungszweck feststehen. Sinnvoll ist außerdem die Klärung von Zeitrahmen, Anzahl der bearbeiteten Bilder oder Videolängen, Lieferformaten und dem Ablauf vor Ort, damit Aufnahmen und spätere Verwendung gut zusammenpassen.",
+      "metaTitle": "Fotograf und Videograf für Aufnahmen aller Art",
+      "metaDescription": "Professionelle Foto- und Videoaufnahmen für Events, Unternehmen und private Anlässe mit klar abgestimmtem Stil, Motiven und Lieferformaten.",
+      "keywords": "Fotograf für Event, Videograf beauftragen, Produktfotos und Video, Imagefilm erstellen, Fotoaufnahmen für Unternehmen",
+      "slug": "fotograf-videograf"
+    },
+    "category:koltoztetes-tehertaxi": {
+      "name": "Umzug/Transporter-Service",
+      "shortDescription": "Unterstützung beim Transport von Möbeln, Kisten und sperrigen Gegenständen bei Umzug, Teilumzug oder größeren Lieferungen.",
+      "description": "Ein Umzug- oder Transporter-Service hilft beim sicheren Transport von Haushalts- und Einrichtungsgegenständen, etwa bei Wohnungswechseln, Entrümpelungen oder größeren Einkäufen. Je nach Bedarf umfasst das Angebot Fahrten, Tragen, Be- und Entladen oder die Bereitstellung eines passenden Fahrzeugs für sperrige Güter.\n\nVor dem Termin sollte geklärt werden, was transportiert wird, wie viele Helfer benötigt werden und ob Tragewege, Stockwerke oder Zufahrten besondere Anforderungen stellen. Wichtig sind auch Start- und Zieladresse, Zeitpunkt, Ladevolumen und mögliche Zusatzleistungen, damit der Transport planbar und reibungslos abläuft.",
+      "metaTitle": "Umzug und Transporter-Service buchen",
+      "metaDescription": "Transportservice für Umzüge, Möbel und sperrige Güter mit passender Planung von Ladevolumen, Trageweg und Zieladresse.",
+      "keywords": "Umzug Transporter-Service, Möbel transportieren lassen, Umzugshelfer und Transport, sperrige Güter transportieren, Tehertaxi für Umzug",
+      "slug": "umzug-transporter-service"
+    },
+    "category:futarszolgalat": {
+      "name": "Kurierdienst",
+      "shortDescription": "Zustellung und Abholung von Dokumenten, Paketen und eiligen Sendungen mit direktem Transport von A nach B.",
+      "description": "Ein Kurierdienst übernimmt die schnelle und direkte Beförderung von Sendungen, wenn eine reguläre Paketlösung nicht ausreicht oder eine persönliche Übergabe gewünscht ist. Das eignet sich für Dokumente, kleine Waren, Ersatzteile oder zeitkritische Lieferungen innerhalb einer Stadt oder darüber hinaus.\n\nVor der Beauftragung sollte klar sein, was abgeholt und zugestellt werden soll, wie dringend die Sendung ist und ob besondere Übergabezeiten eingehalten werden müssen. Wichtig sind außerdem Abhol- und Zieladresse, Verpackung, Kontaktdaten und eventuelle Hinweise zum Inhalt, damit der Transport passend organisiert werden kann.",
+      "metaTitle": "Kurierdienst für schnelle Zustellungen",
+      "metaDescription": "Kurierdienst für Dokumente, Pakete und eilige Sendungen mit direkter Abholung und Zustellung nach vereinbartem Ablauf.",
+      "keywords": "Kurierdienst beauftragen, Expresszustellung, Dokumente schnell versenden, Paketkurier, Abholung und Zustellung",
+      "slug": "kurierdienst"
+    },
+    "category:nyelvtanar": {
+      "name": "Sprachlehrer",
+      "shortDescription": "Sprachunterricht für Schule, Beruf oder Alltag mit individueller Förderung bei Grammatik, Wortschatz, Aussprache und Gesprächspraxis.",
+      "description": "Ein Sprachlehrer unterstützt beim Erlernen oder Vertiefen einer Sprache, etwa für Schule, Beruf, Reisen oder persönliche Ziele. Der Unterricht kann auf Grammatik, Aussprache, Leseverständnis, Schreiben oder freie Konversation ausgerichtet sein und wird meist an das vorhandene Niveau angepasst.\n\nVor dem Start sollte feststehen, welche Sprache, welches Lernziel und welches Niveau im Mittelpunkt stehen. Sinnvoll ist auch die Klärung von Unterrichtsform, Terminen, Materialeinsatz und Schwerpunktbereichen, damit der Unterricht methodisch zu den eigenen Anforderungen passt.",
+      "metaTitle": "Sprachlehrer für individuellen Sprachunterricht",
+      "metaDescription": "Sprachunterricht für Alltag, Schule und Beruf mit Fokus auf Grammatik, Wortschatz, Aussprache und verständliche Gesprächspraxis.",
+      "keywords": "Sprachlehrer finden, Sprachunterricht individuell, Nachhilfe für Sprache, Konversationsunterricht, Fremdsprache lernen",
+      "slug": "sprachlehrer"
+    },
+    "category:konyvelo": {
+      "name": "Buchhalter",
+      "shortDescription": "Unterstützung bei laufender Buchhaltung, Belegen und Auswertungen für Selbstständige, kleine Unternehmen und Betriebe.",
+      "description": "Ein Buchhalter unterstützt bei der strukturierten Erfassung und Aufbereitung von Geschäftsvorgängen, damit Einnahmen, Ausgaben und Belege übersichtlich bleiben. Je nach Bedarf geht es um laufende Buchhaltung, Vorbereitung von Unterlagen, Auswertungen oder die geordnete Ablage für interne und externe Anforderungen.\n\nVor der Zusammenarbeit sollte klar sein, welche Aufgaben übernommen werden, welche Unterlagen regelmäßig bereitgestellt werden und welche Fristen zu beachten sind. Wichtig sind außerdem die genauen Tätigkeiten, der gewünschte Umfang und die Schnittstelle zu Steuerberatung oder interner Verwaltung, damit die Zusammenarbeit effizient funktioniert.",
+      "metaTitle": "Buchhalter für laufende Buchhaltung",
+      "metaDescription": "Buchhalterische Unterstützung für Selbstständige und Unternehmen bei Belegen, Auswertungen und geordneten Unterlagen im Alltag.",
+      "keywords": "Buchhalter für Unternehmen, laufende Buchhaltung, Belege ordnen lassen, Buchhaltung für Selbstständige, betriebliche Auswertungen",
+      "slug": "buchhalter"
+    },
+    "category:ugyved": {
+      "name": "Rechtsanwalt",
+      "shortDescription": "Juristische Beratung und Vertretung bei rechtlichen Fragen, Verträgen und Streitfällen mit klarer Einschätzung der nächsten Schritte.",
+      "description": "Ein Rechtsanwalt unterstützt bei rechtlichen Fragen, der Prüfung von Verträgen, der Durchsetzung oder Abwehr von Ansprüchen und der Vertretung in unterschiedlichen Verfahren. Je nach Anliegen geht es um private, geschäftliche oder organisatorische Themen, bei denen eine fachliche Einordnung und ein strukturierter Umgang mit Unterlagen wichtig sind.\n\nVor dem Termin sollte möglichst klar sein, worum es geht, welche Dokumente vorliegen und welches Ziel erreicht werden soll. Sinnvoll ist auch die Abstimmung zu Umfang der Beratung, weiterer Vertretung und dem gewünschten Vorgehen, damit die nächsten Schritte von Anfang an nachvollziehbar sind.",
+      "metaTitle": "Rechtsanwalt für Beratung und Vertretung",
+      "metaDescription": "Juristische Beratung bei Verträgen, Ansprüchen und Streitfällen sowie Unterstützung bei der Klärung der nächsten rechtlichen Schritte.",
+      "keywords": "Rechtsanwalt Beratung, Anwalt für Verträge, rechtliche Vertretung, juristische Hilfe, Anwalt bei Streitfall",
+      "slug": "rechtsanwalt"
+    },
+    "category:ingatlankozvetito": {
+      "name": "Immobilienmakler",
+      "shortDescription": "Professionelle Vermittlung von Wohnungen, Häusern und Gewerbeobjekten mit Begleitung bei Besichtigungen, Kommunikation und Verkaufsablauf.",
+      "description": "Ein Immobilienmakler unterstützt bei der Vermarktung, Suche und Vermittlung von Wohn- und Gewerbeimmobilien. Dazu gehören Exposé, Interessentenkoordination, Besichtigungen, Rückfragen und die Begleitung bis zum Vertragsabschluss. Auch bei der Einschätzung des Marktumfelds und bei der strukturierten Abwicklung kann diese Leistung hilfreich sein.\n\nVor dem Start sollte klar sein, welches Objekt betroffen ist, welche Zielgruppe angesprochen wird und welche Aufgaben übernommen werden. Wichtig sind außerdem die Abstimmung zu Vermarktungsumfang, Kommunikationswegen, Unterlagen und dem gewünschten Ablauf bei Terminen und Rückmeldungen.",
+      "metaTitle": "Immobilienmakler für Verkauf, Vermietung und Vermittlung",
+      "metaDescription": "Immobilienmakler für Wohnung, Haus und Gewerbeobjekte: Vermittlung, Besichtigungen, Kommunikation und strukturierte Begleitung.",
+      "keywords": "Immobilienmakler, Wohnung verkaufen lassen, Haus vermieten, Gewerbeimmobilie vermitteln, Exposé erstellen, Besichtigungen organisieren",
+      "slug": "immobilienmakler"
+    },
+    "category:social-media-kezeles": {
+      "name": "Social Media Betreuung",
+      "shortDescription": "Laufende Betreuung von Social-Media-Kanälen mit Planung, Erstellung und Veröffentlichung passender Inhalte für Unternehmen und Projekte.",
+      "description": "Social Media Betreuung umfasst die laufende Pflege von Kanälen, Content-Planung, Texterstellung, Bildauswahl und das Abstimmen von Beiträgen auf Zielgruppe und Plattform. Je nach Bedarf gehören auch Redaktionsplan, Community-Kommunikation und die Auswertung der veröffentlichten Inhalte dazu. So bleibt der Auftritt konsistent und gut organisiert.\n\nVor Beginn sollte geklärt werden, welche Kanäle betreut werden, wer Inhalte freigibt und wie oft Beiträge erscheinen sollen. Wichtig sind außerdem Tonalität, Themen, Bildmaterial, Reaktionszeiten und die Frage, ob nur Posting oder auch laufende Interaktion gewünscht ist.",
+      "metaTitle": "Social Media Betreuung für Unternehmen und Selbständige",
+      "metaDescription": "Social Media Betreuung mit Planung, Content-Erstellung und Kanalpflege für einen klaren, laufenden Auftritt auf den wichtigsten Plattformen.",
+      "keywords": "Social Media Betreuung, Instagram Betreuung, Facebook Inhalte planen, Social Media Beiträge erstellen, Kanalmanagement für Unternehmen",
+      "slug": "social-media-betreuung"
+    },
+    "category:kisallat-hotel": {
+      "name": "Kleintierhotel",
+      "shortDescription": "Betreuung für Haustiere in vorübergehender Abwesenheit mit Fütterung, Ruheplätzen und strukturierter Versorgung nach Vereinbarung.",
+      "description": "Ein Kleintierhotel bietet die vorübergehende Unterbringung und Betreuung von Haustieren, wenn Halterinnen und Halter nicht zu Hause sind. Im Mittelpunkt stehen Fütterung, Sauberkeit, Betreuung im Alltag und ein möglichst passender Ablauf für das Tier. Je nach Angebot kann die Unterbringung einzeln oder in Gruppen organisiert sein.\n\nVor der Buchung sollte abgeklärt werden, welches Tier aufgenommen wird, welche Fütterung und Gewohnheiten bestehen und wie lange die Betreuung dauert. Sinnvoll ist auch die Abstimmung zu Medikamenten, Impfunterlagen, Sicherheitsanforderungen und zu den Zeiten für Abgabe und Abholung.",
+      "metaTitle": "Kleintierhotel für sichere Tierbetreuung",
+      "metaDescription": "Kleintierhotel für die vorübergehende Betreuung von Haustieren mit Fütterung, Ruhe und klaren Absprachen vor der Unterbringung.",
+      "keywords": "Kleintierhotel, Haustierbetreuung, Tierunterbringung, Hund und Katze betreuen lassen, Tierhotel für Urlaub",
+      "slug": "kleintierhotel"
+    },
+    "category:kutyasetaltatas": {
+      "name": "Gassi-Service",
+      "shortDescription": "Zuverlässige Spaziergänge für Hunde mit individueller Dauer, sicherer Führung und Rücksicht auf Tempo, Alter und Bedarf.",
+      "description": "Ein Gassi-Service übernimmt Spaziergänge mit Hunden, wenn im Alltag Zeit fehlt oder Unterstützung gebraucht wird. Dabei stehen Bewegung, Beschäftigung und ein ruhiger, verlässlicher Ablauf im Vordergrund. Je nach Hund können kurze Runden, längere Spaziergänge oder feste Zeiten vereinbart werden.\n\nVorab sollte festgelegt werden, wie der Hund geführt wird, welche Route passt und ob Leinenpflicht, Verträglichkeit mit anderen Hunden oder besondere Gewohnheiten zu beachten sind. Wichtig sind außerdem Schlüsselübergabe, Erreichbarkeit, Fütterung nach dem Spaziergang und Hinweise zu Verhalten oder gesundheitlichen Besonderheiten.",
+      "metaTitle": "Gassi-Service für Hunde mit verlässlichen Spaziergängen",
+      "metaDescription": "Gassi-Service für Hunde: Spaziergänge nach Vereinbarung, sichere Führung und Rücksicht auf individuelle Bedürfnisse im Alltag.",
+      "keywords": "Gassi-Service, Hundespaziergang, Hund ausführen lassen, Hundebetreuung beim Spaziergang, Gassi gehen für Berufstätige",
+      "slug": "gassi-service"
+    },
+    "category:allatorvos": {
+      "name": "Tierarzt",
+      "shortDescription": "Medizinische Versorgung für Haustiere mit Untersuchung, Beratung und Behandlung je nach Beschwerde, Routinebedarf oder Kontrolle.",
+      "description": "Ein Tierarzt unterstützt bei akuten Beschwerden, Vorsorge, Untersuchungen und medizinischer Behandlung von Haustieren. Dazu gehören je nach Situation die Beurteilung des Gesundheitszustands, Beratung zu Symptomen, Impfungen, Kontrolltermine und weitere therapeutische Maßnahmen. Auch bei Verhaltensauffälligkeiten mit möglichem Gesundheitsbezug kann eine Abklärung sinnvoll sein.\n\nVor dem Termin sollte geklärt werden, welche Symptome vorliegen, wie lange sie bestehen und welche Vorbehandlungen es gab. Wichtig sind außerdem Informationen zu Fütterung, Medikamenten, Vorerkrankungen und zur Frage, ob weitere Untersuchungen oder ein Folgetermin eingeplant werden sollen.",
+      "metaTitle": "Tierarzt für Untersuchung, Behandlung und Vorsorge",
+      "metaDescription": "Tierarzt für Haustiere: Untersuchung, Behandlung, Vorsorge und Beratung bei Beschwerden oder zur regelmäßigen Kontrolle.",
+      "keywords": "Tierarzt, Tierarztpraxis, Haustier untersuchen lassen, Vorsorge für Hund und Katze, Behandlung von Tieren",
+      "slug": "tierarzt"
+    },
+    "category:kutyakozmetika": {
+      "name": "Hundefriseur",
+      "shortDescription": "Pflege und Styling für Hunde mit Bürsten, Waschen, Schneiden und Fellpflege passend zu Rasse, Felltyp und Bedarf.",
+      "description": "Ein Hundefriseur kümmert sich um die Fellpflege, das Schneiden und das saubere Erscheinungsbild des Hundes. Je nach Tier gehören Baden, Bürsten, Entfilzen, Kürzen des Fells und Pflege empfindlicher Bereiche dazu. Der Service kann helfen, das Fell ordentlich zu halten und die Pflege im Alltag zu erleichtern.\n\nVor dem Termin sollte geklärt werden, wie der Hund gepflegt werden soll, welche Bereiche geschnitten werden und wie der Hund auf Pflege reagiert. Wichtig sind außerdem Fellzustand, besondere Empfindlichkeiten, gewünschte Schnittform und Hinweise dazu, ob der Hund scheren, trimmen oder nur pflegen lassen soll.",
+      "metaTitle": "Hundefriseur für Fellpflege, Waschen und Schnitt",
+      "metaDescription": "Hundefriseur für professionelle Fellpflege: Waschen, Bürsten, Schneiden und Pflege nach Felltyp und individuellem Bedarf.",
+      "keywords": "Hundefriseur, Hund pflegen lassen, Fell schneiden, Hund waschen und trimmen, Hundefellpflege",
+      "slug": "hundefriseur"
+    },
+    "category:kutyatrening": {
+      "name": "Hundetraining",
+      "shortDescription": "Training für Alltag, Verhalten und Gehorsam mit klaren Übungen, verständlicher Anleitung und individueller Zielsetzung.",
+      "description": "Hundetraining unterstützt dabei, gewünschtes Verhalten aufzubauen oder bestehende Probleme besser zu steuern. Typische Inhalte sind Grundkommandos, Leinenführung, Rückruf, Ruhetraining und alltagstaugliche Übungen. Je nach Hund und Ziel kann das Training einzeln oder in kleinen Gruppen stattfinden.\n\nVor Beginn sollte geklärt werden, welches Verhalten verbessert werden soll, wie der Hund reagiert und welche Methode eingesetzt wird. Wichtig sind außerdem Trainingsziel, Häufigkeit, Übungsaufbau zu Hause und die Abstimmung zu Auslösern, Belohnungen und Grenzen im Alltag.",
+      "metaTitle": "Hundetraining für Alltag, Erziehung und Verhalten",
+      "metaDescription": "Hundetraining für Grundgehorsam, Leinenführung und Verhalten im Alltag mit klaren Übungen und abgestimmten Trainingszielen.",
+      "keywords": "Hundetraining, Hundeerziehung, Grundgehorsam trainieren, Leinenführigkeit üben, Hundeverhalten verbessern",
+      "slug": "hundetraining"
+    },
+    "category:pralnia": {
+      "name": "Wäscherei",
+      "shortDescription": "Reinigung und Pflege von Textilien mit Waschen, Trocknen, Glätten und sortierter Bearbeitung nach Material und Bedarf.",
+      "description": "Eine Wäscherei übernimmt das Waschen und Aufbereiten von Kleidung, Heimtextilien und weiteren waschbaren Textilien. Je nach Auftrag können Sortierung, Fleckenbehandlung, Trocknung, Bügeln und das ordentliche Zusammenlegen dazugehören. Der Service eignet sich für regelmäßige Wäsche oder größere Mengen mit hohem Pflegeaufwand.\n\nVorab sollte geklärt werden, welche Textilien abgegeben werden, welche Pflegehinweise zu beachten sind und ob besondere Materialien enthalten sind. Wichtig sind außerdem die gewünschte Bearbeitungsart, Abhol- oder Rückgabezeiten sowie Hinweise zu empfindlichen Stoffen oder einzelnen Behandlungswünschen.",
+      "metaTitle": "Wäscherei für Reinigung und Pflege von Textilien",
+      "metaDescription": "Wäscherei für Kleidung und Heimtextilien mit Waschen, Trocknen, Glätten und abgestimmter Pflege nach Material.",
+      "keywords": "Wäscherei, Wäsche reinigen lassen, Textilien waschen, Kleidung pflegen lassen, Wäschereiservice",
+      "slug": "waescherei"
+    },
+    "category:sirgondozas": {
+      "name": "Grabpflege",
+      "shortDescription": "Sorgfältige Pflege von Gräbern mit Reinigung, Bepflanzung und saisonaler Betreuung nach vereinbartem Umfang.",
+      "description": "Grabpflege umfasst die laufende oder gelegentliche Betreuung von Grabstätten, damit diese ordentlich und gepflegt bleiben. Dazu gehören je nach Vereinbarung Reinigung, Entfernen von Unkraut, Gießen, Bepflanzung und das Anpassen an die jeweilige Jahreszeit. Auch die ansprechende Gestaltung und das regelmäßige Nachsehen können Teil der Leistung sein.\n\nVor Beginn sollte klar sein, welche Grabstätte betreut wird, welche Arbeiten regelmäßig anfallen und wie oft die Pflege erfolgen soll. Wichtig sind außerdem die Abstimmung zu Pflanzenwünschen, Materialeinsatz, Zugang zum Grab und zur Frage, ob nur Reinigung oder auch Bepflanzung und Wechselpflege gewünscht sind.",
+      "metaTitle": "Grabpflege für Reinigung, Bepflanzung und Betreuung",
+      "metaDescription": "Grabpflege für ordentliche Grabstätten mit Reinigung, Bepflanzung und regelmäßiger Betreuung nach vereinbartem Umfang.",
+      "keywords": "Grabpflege, Grab reinigen lassen, Grabbepflanzung, Friedhofspflege, Grabstätte betreuen",
+      "slug": "grabpflege"
+    },
+    "category:bebiszitter": {
+      "name": "Babysitter",
+      "shortDescription": "Betreuung von Kindern im privaten Umfeld mit verlässlicher Aufsicht, altersgerechter Beschäftigung und klaren Absprachen.",
+      "description": "Ein Babysitter unterstützt Familien bei der zeitweisen Betreuung von Kindern zu Hause oder im gewohnten Umfeld. Dazu gehören Aufsicht, altersgerechte Beschäftigung, Begleitung im Alltag und je nach Vereinbarung auch kleine Routinetätigkeiten. Wichtig ist ein ruhiger, verlässlicher Ablauf, der sich am Alter und Bedarf des Kindes orientiert.\n\nVor dem Einsatz sollte geklärt werden, welche Aufgaben übernommen werden, wie lange die Betreuung dauert und welche Gewohnheiten das Kind hat. Sinnvoll sind außerdem Absprachen zu Essen, Schlafenszeiten, Notfallkontakten, Regeln im Haushalt und dazu, was bei Abwesenheit der Eltern wichtig ist.",
+      "metaTitle": "Babysitter für Kinderbetreuung im Alltag",
+      "metaDescription": "Babysitter für verlässliche Kinderbetreuung zu Hause mit klaren Absprachen zu Aufgaben, Zeiten und Bedürfnissen des Kindes.",
+      "keywords": "Babysitter, Kinderbetreuung zu Hause, Kinder aufpassen lassen, Betreuung für Kleinkinder, stundenweise Kinderbetreuung",
+      "slug": "babysitter"
+    },
+    "child:asztalos:butorok-meretre": {
+      "name": "Möbel nach Maß",
+      "shortDescription": "Passgenaue Tischlerlösungen für Möbel, die sich an Raum, Nutzung und Stil exakt anpassen.",
+      "description": "Maßgefertigte Möbel nutzen den vorhandenen Platz sinnvoll und lassen sich an Stauraum, Funktion und Gestaltung anpassen. Typisch sind Einzelstücke für Wohnräume, Nischen, Dachschrägen oder besondere Grundrisse, bei denen Standardmöbel nicht optimal passen.\n\nVor Beginn sollten Maße, Material, Oberflächen, Beschläge, Einteilung und Montageumfang klar abgestimmt werden. Sinnvoll ist auch die Klärung von Nutzung, Pflegeaufwand und gewünschter Optik, damit das Möbel später im Alltag praktisch und stimmig ist.",
+      "metaTitle": "Möbel nach Maß für passgenaue Einrichtung",
+      "metaDescription": "Maßgefertigte Möbel für Wohnräume, Nischen und Sondermaße. Nutzen, Materialien, Aufbau und Montage vorab klar abstimmen.",
+      "keywords": "Möbel nach Maß, Maßmöbel Tischler, individuelle Möbelanfertigung, Einbaumöbel nach Maß, Tischlerarbeiten Möbel",
+      "slug": "moebel-nach-mass"
+    },
+    "child:asztalos:konyhabutor": {
+      "name": "Küchenmöbel",
+      "shortDescription": "Funktionale Küchenlösungen mit sinnvoller Aufteilung, robusten Materialien und sauberer Anpassung an den Raum.",
+      "description": "Küchenmöbel umfassen Unterschränke, Oberschränke, Arbeitsflächen, Hochschränke und passende Stauraumlösungen für den täglichen Gebrauch. Entscheidend sind eine gute Raumausnutzung, langlebige Oberflächen und eine Einteilung, die zu Kochgewohnheiten und vorhandenen Geräten passt.\n\nVor der Ausführung sollten Maße, Geräteeinbau, Anschlüsse, Materialwahl, Griffbild und Pflegeanforderungen festgelegt werden. Auch die gewünschte Arbeitsrauhöhe, Stauraumplanung und der Montageablauf sollten abgestimmt sein, damit Küche und Nutzung im Alltag zusammenpassen.",
+      "metaTitle": "Küchenmöbel nach Maß und für jeden Raum",
+      "metaDescription": "Küchenmöbel passend zu Raum, Geräten und Nutzung planen. Maße, Materialien, Stauraum und Montage im Vorfeld sauber abstimmen.",
+      "keywords": "Küchenmöbel nach Maß, Tischler Küche, Küchenschränke individuell, Küchenplanung Holz, maßgefertigte Küchenmöbel",
+      "slug": "kuechenmoebel"
+    },
+    "child:asztalos:beepitett-szekrenyek": {
+      "name": "Einbauschränke",
+      "shortDescription": "Platzsparende Schranklösungen für Nischen, Dachschrägen und Räume mit besonderen Maßen.",
+      "description": "Einbauschränke werden exakt an Wand, Decke, Nische oder Schräge angepasst und schaffen dadurch viel Stauraum ohne unnötige Zwischenräume. Sie eignen sich für Vorzimmer, Schlafzimmer, Abstellräume oder schwierige Grundrisse, in denen Standardmöbel nicht ausreichen.\n\nVor Auftrag sollten Innenaufteilung, Türsystem, Material, Lüftung, Sockel und Anschluss an bestehende Bauteile geklärt werden. Wichtig ist auch die Abstimmung von Ausmaß, Zugang beim Einbau und gewünschter Nutzung, damit der Schrank funktional und optisch ruhig wirkt.",
+      "metaTitle": "Einbauschränke nach Maß für mehr Stauraum",
+      "metaDescription": "Einbauschränke passend zu Nischen, Schräge und Raummaß planen. Aufteilung, Türen, Material und Einbau vorher festlegen.",
+      "keywords": "Einbauschrank nach Maß, Schrank für Nische, Schrank unter Dachschräge, maßgefertigte Einbauschränke, Tischler Schranklösung",
+      "slug": "einbauschraenke"
+    },
+    "child:asztalos:gardrob": {
+      "name": "Garderobe",
+      "shortDescription": "Praktische Garderobenlösungen für Eingangsbereiche mit Stauraum für Kleidung, Schuhe und Alltagsgegenstände.",
+      "description": "Eine Garderobe ordnet den Eingangsbereich und verbindet Haken, Ablagen, Sitzmöglichkeiten und Schrankelemente zu einer funktionalen Einheit. Je nach Raum kann sie offen, geschlossen oder kombiniert ausgeführt werden und so für mehr Übersicht im Alltag sorgen.\n\nVor der Umsetzung sollten Platzbedarf, gewünschte Elemente, Material, Reinigung und Befestigung besprochen werden. Wichtig ist auch, wie viel Stauraum für Jacken, Schuhe und Taschen benötigt wird und ob die Garderobe eher kompakt oder raumprägend wirken soll.",
+      "metaTitle": "Garderobe nach Maß für den Eingangsbereich",
+      "metaDescription": "Individuelle Garderoben für Vorraum und Flur. Aufteilung, Stauraum, Material und Aufbau passend zum vorhandenen Platz planen.",
+      "keywords": "Garderobe nach Maß, Vorraummöbel Tischler, Garderobenmöbel individuell, Flurmöbel Holz, maßgefertigte Garderobe",
+      "slug": "garderobe"
+    },
+    "child:asztalos:irodabutor": {
+      "name": "Büromöbel",
+      "shortDescription": "Arbeitsplatzlösungen für Büro, Homeoffice und Besprechungsräume mit sinnvoller Funktion und passender Gestaltung.",
+      "description": "Büromöbel unterstützen konzentriertes Arbeiten und können auf Bildschirmarbeitsplätze, Akten, Technik und Raumaufteilung abgestimmt werden. Dazu zählen Schreibtische, Regale, Schränke, Sideboards und Einbauten für individuelle Arbeitsumgebungen.\n\nVor der Herstellung sollten Nutzung, Ergonomie, Kabelführung, Stauraum, Material und Oberflächen besprochen werden. Ebenfalls wichtig sind Maße für Technik und Wege im Raum, damit Arbeitsplatz und Abläufe im Alltag gut funktionieren.",
+      "metaTitle": "Büromöbel nach Maß für Büro und Homeoffice",
+      "metaDescription": "Büromöbel passend zu Raum, Technik und Arbeitsweise. Schreibtisch, Stauraum und Gestaltung vor der Ausführung abstimmen.",
+      "keywords": "Büromöbel nach Maß, Homeoffice Möbel Tischler, individuelle Büroeinrichtung, Schreibtisch nach Maß, Maßmöbel Büro",
+      "slug": "bueroermoebel"
+    },
+    "child:asztalos:nappali-es-sanyaszoba": {
+      "name": "Wohnzimmer und sanyaszoba",
+      "shortDescription": "Individuelle Holzlösungen für Wohnbereiche mit Stauraum, Technikplatz und abgestimmter Raumwirkung.",
+      "description": "Für Wohnzimmer und sanyaszoba werden Möbel und Einbauten geplant, die Stauraum, Präsentationsflächen und Platz für Medien oder Alltagsgegenstände sinnvoll verbinden. Je nach Raum können Lowboards, Regale, Wandverbauten oder einzelne Einrichtungselemente gefertigt werden.\n\nVor dem Auftrag sollten Maße, gewünschte Aufteilung, Material, Kabelwege und die optische Wirkung abgestimmt werden. Auch die Nutzung des Raums und die gewünschte Kombination aus offenen und geschlossenen Elementen sollten geklärt sein, damit das Ergebnis praktisch und harmonisch bleibt.",
+      "metaTitle": "Wohnzimmer und sanyaszoba Möbel nach Maß",
+      "metaDescription": "Möbel für Wohnzimmer und sanyaszoba passend zum Raum planen. Aufteilung, Stauraum, Technik und Oberflächen vorher festlegen.",
+      "keywords": "Wohnzimmermöbel nach Maß, Wohnzimmer Tischler, Medienmöbel individuell, Wohnzimmereinrichtung Holz, sanyaszoba Möbel",
+      "slug": "wohnzimmer-und-sanyaszoba"
+    },
+    "child:asztalos:furdoszobabutor": {
+      "name": "Badezimmermöbel",
+      "shortDescription": "Feuchtraumgeeignete Möbel für Waschtisch, Stauraum und Ordnung im Bad mit passender Planung.",
+      "description": "Badezimmermöbel müssen den vorhandenen Platz gut nutzen und zugleich mit Feuchtigkeit, täglicher Nutzung und Reinigungsanforderungen klarkommen. Typisch sind Waschtischunterschränke, Hochschränke, Spiegelschränke und maßgefertigte Stauraumlösungen für kleine oder verwinkelte Bäder.\n\nVorab sollten Maße, Anschlüsse, Material, Kanten, Oberflächen und Lüftung berücksichtigt werden. Wichtig ist außerdem die Abstimmung von Stauraumbedarf, Waschplatz und Montage, damit die Möbel funktional sind und sich gut in das Bad einfügen.",
+      "metaTitle": "Badezimmermöbel nach Maß für Bad und Waschtisch",
+      "metaDescription": "Badezimmermöbel passend zu Feuchtigkeit, Anschlüssen und Raummaß planen. Material, Stauraum und Einbau vorab abstimmen.",
+      "keywords": "Badezimmermöbel nach Maß, Badmöbel Tischler, Waschtischunterschrank individuell, Feuchtraummöbel Holz, maßgefertigte Badmöbel",
+      "slug": "badezimmermoebel"
+    },
+    "child:asztalos:egyedi-fa-ajtok-ablakok": {
+      "name": "Individuelle Holzfenster und Holztüren",
+      "shortDescription": "Maßgefertigte Holzfenster und Holztüren für passende Optik, Größe und Einbindung ins Gebäude.",
+      "description": "Individuelle Holzfenster und Holztüren werden an bauliche Gegebenheiten, gewünschte Gestaltung und vorhandene Öffnungen angepasst. Sie eignen sich für Neubau, Sanierung oder den Austausch einzelner Elemente, wenn Maß, Form oder Erscheinung besonders wichtig sind.\n\nVor der Ausführung sollten Abmessungen, Öffnungsart, Glasaufbau, Beschläge, Oberfläche und Montageanschluss besprochen werden. Auch die gewünschte Wirkung im Innen- und Außenbereich sowie die Abstimmung mit vorhandenen Bauteilen sollten klar definiert sein.",
+      "metaTitle": "Holzfenster und Holztüren nach Maß",
+      "metaDescription": "Individuelle Holzfenster und Holztüren passend zum Baukörper planen. Maße, Ausführung, Oberfläche und Einbau vorab abstimmen.",
+      "keywords": "Holztüren nach Maß, Holzfenster individuell, Tischler Fenster Tür, Maßanfertigung Holzfenster, maßgefertigte Holztüren",
+      "slug": "holzfenster-und-holztueren"
+    },
+    "child:asztalos:lepcsok-es-korlatok": {
+      "name": "Treppen und Geländer",
+      "shortDescription": "Passgenaue Treppen- und Geländerlösungen für sichere Nutzung und stimmige Integration in den Raum.",
+      "description": "Treppen und Geländer verbinden Funktion, Sicherheit und Gestaltung und werden an die bauliche Situation sowie an die Nutzung des Objekts angepasst. Je nach Projekt kommen gerade, gewendelte oder platzsparende Lösungen sowie passende Geländerformen in Holz oder kombiniertem Aufbau infrage.\n\nVorab sollten Maße, Steigung, Verlauf, Material, Oberflächen und Befestigung geklärt werden. Wichtig ist außerdem die Abstimmung mit dem vorhandenen Bodenaufbau, den Anschlüssen und dem gewünschten Erscheinungsbild, damit die Ausführung sauber in den Raum passt.",
+      "metaTitle": "Treppen und Geländer nach Maß aus Holz",
+      "metaDescription": "Treppen und Geländer passend zu Raum, Nutzung und Gestaltung planen. Maße, Material und Befestigung vor der Ausführung abstimmen.",
+      "keywords": "Treppen nach Maß, Holzgeländer Tischler, Geländer individuell, Treppenbau Holz, maßgefertigte Treppe",
+      "slug": "treppen-und-gelaender"
+    },
+    "child:asztalos:parketta-es-laminalt-padlo": {
+      "name": "Parkett und Laminatboden",
+      "shortDescription": "Professionelle Bodenlösungen für Räume mit passender Optik, Nutzung und sauberem Übergang.",
+      "description": "Parkett und Laminatboden prägen den Raum optisch und müssen zur Nutzung, Beanspruchung und vorhandenen Unterkonstruktion passen. Je nach Anspruch kommen unterschiedliche Holzarten, Dekore, Verlegearten und Abschlussprofile infrage, die mit dem restlichen Innenausbau abgestimmt werden.\n\nVor der Verlegung sollten Untergrund, Aufbauhöhe, Material, Sockelleisten und Übergänge zu anderen Belägen besprochen werden. Wichtig ist auch, wie der Boden genutzt und gepflegt werden soll, damit Optik, Strapazierfähigkeit und Montage zusammenpassen.",
+      "metaTitle": "Parkett und Laminatboden fachgerecht planen",
+      "metaDescription": "Parkett und Laminatboden passend zu Raum und Nutzung auswählen. Untergrund, Aufbauhöhe und Übergänge vorab abstimmen.",
+      "keywords": "Parkett verlegen, Laminatboden verlegen, Holzfußboden Tischler, Bodenbelag nach Maß, Innenausbau Boden",
+      "slug": "parkett-und-laminatboden"
+    },
+    "child:asztalos:terasz-eloteto": {
+      "name": "Terrasse / Vordach",
+      "shortDescription": "Planung und Umsetzung von Terrassen- und Vordachlösungen für mehr Wetterschutz, Komfort und saubere Übergänge zwischen Haus und Außenbereich.",
+      "description": "Leistungen rund um Terrasse und Vordach umfassen die Anpassung an Haus, Fassade und vorhandene Außenflächen. Dazu gehören tragfähige Konstruktionen, passende Holzarten, saubere Anschlüsse und eine stimmige Optik. Je nach Bedarf werden neue Elemente montiert oder bestehende Bereiche erneuert und an die Nutzung im Alltag angepasst.\n\nVor Beginn sollten Ausführung, Material, Maße, Befestigungspunkte und Entwässerung klar besprochen werden. Wichtig sind auch die gewünschte Oberflächenbehandlung, der Übergang zu Türen und Wegen sowie der Schutz vor Witterung. So lässt sich die Ausführung passend zum Objekt und zur geplanten Nutzung abstimmen.",
+      "metaTitle": "Terrasse und Vordach im Holzbau",
+      "metaDescription": "Holzbau für Terrasse und Vordach: passende Konstruktion, saubere Anschlüsse und wetterfeste Ausführung für Haus und Garten.",
+      "keywords": "Terrasse aus Holz, Vordach montieren, Holzüberdachung außen, Terrassenkonstruktion, Außenbereich Holzbau",
+      "slug": "terrasse-vordach"
+    },
+    "child:asztalos:kerti-butor": {
+      "name": "Gartenmöbel",
+      "shortDescription": "Holzarbeiten für Gartenmöbel, von der Anpassung einzelner Stücke bis zur Erneuerung von Verbindungen, Flächen und wetterbelasteten Bauteilen.",
+      "description": "Bei Gartenmöbeln stehen Stabilität, Funktion und Witterungsschutz im Mittelpunkt. Je nach Zustand können lose Verbindungen, beschädigte Bretter, Sitzflächen oder Lehnen ausgebessert werden. Auch Anpassungen an Maße, Nutzung und Gestaltung sind möglich, wenn Möbel für Terrasse, Balkon oder Garten weiterverwendet werden sollen.\n\nVorab sollte besprochen werden, welche Teile erhalten bleiben und welche erneuert werden müssen. Klären Sie Material, Oberflächenbehandlung, gewünschte Belastbarkeit und den Einsatzort im Freien. Sinnvoll ist auch die Abstimmung, ob Reparatur, Teilersatz oder eine komplette Neuherstellung besser zum Objekt passt.",
+      "metaTitle": "Gartenmöbel aus Holz reparieren und anpassen",
+      "metaDescription": "Reparatur und Anpassung von Gartenmöbeln aus Holz mit Blick auf Stabilität, Nutzung, Maße und passenden Wetterschutz.",
+      "keywords": "Gartenmöbel aus Holz, Holz-Gartenmöbel reparieren, Möbel für draußen, Sitzbank Holz reparieren, Terrassenmöbel Holz",
+      "slug": "gartenmoebel"
+    },
+    "child:asztalos:butorjavitas": {
+      "name": "Möbelreparatur",
+      "shortDescription": "Reparatur von Möbeln aus Holz und Holzwerkstoffen, damit wackelige, beschädigte oder abgenutzte Stücke wieder funktional nutzbar werden.",
+      "description": "Möbelreparatur umfasst das Nachziehen und Erneuern von Verbindungen, das Ausbessern von Oberflächen sowie den Tausch beschädigter Teile. Je nach Möbelstück geht es um Scharniere, Kanten, Türen, Schubladen oder tragende Elemente. Ziel ist eine saubere Wiederherstellung von Funktion und Erscheinungsbild, ohne unnötige Eingriffe.\n\nVor dem Start sollten Schadensbild, gewünschter Umfang und die spätere Nutzung festgelegt werden. Klären Sie, welche Teile erhalten bleiben, welche Materialien eingesetzt werden und wie die Oberfläche behandelt werden soll. Wichtig ist auch, ob eine rein funktionale Reparatur oder eine optisch angepasste Ausführung gewünscht ist.",
+      "metaTitle": "Möbelreparatur für Holz und Holzwerkstoffe",
+      "metaDescription": "Fachgerechte Möbelreparatur für beschädigte oder wackelige Möbel mit abgestimmter Ausführung, Materialwahl und Oberflächenbehandlung.",
+      "keywords": "Möbelreparatur Holz, Holzmöbel reparieren, Möbel ausbessern, Schublade reparieren, Scharnier und Kanten instand setzen",
+      "slug": "moebelreparatur"
+    },
+    "child:asztalos:butorszereles": {
+      "name": "Möbelmontage",
+      "shortDescription": "Montage von Möbeln für Wohnung, Büro oder Nebenräume mit sauberem Aufbau, passender Ausrichtung und funktionsfähigen Verbindungen.",
+      "description": "Bei der Möbelmontage geht es um den fachgerechten Aufbau von Schränken, Regalen, Kommoden und ähnlichen Elementen. Dazu zählen das Zusammensetzen der Bauteile, das Ausrichten, das Befestigen und das Anpassen an den vorgesehenen Standort. Sauber montierte Möbel funktionieren besser, stehen stabil und lassen sich im Alltag leichter nutzen.\n\nVorab sollten Möbeltyp, Lieferzustand, Montageort und der gewünschte Funktionsumfang besprochen werden. Klären Sie auch, ob Wandbefestigungen, Zuschnitte oder Anpassungen an Nischen nötig sind. So lässt sich der Arbeitsaufwand passend einschätzen und die Montage auf die räumlichen Gegebenheiten abstimmen.",
+      "metaTitle": "Möbelmontage für Wohnung, Büro und Nebenräume",
+      "metaDescription": "Möbelmontage mit sauberem Aufbau, Ausrichtung und passender Anpassung an Raum, Nische und Nutzung im Alltag.",
+      "keywords": "Möbelmontage, Möbel aufbauen lassen, Schrankmontage, Regalmontage, Möbel zusammenbauen",
+      "slug": "moebelmontage"
+    },
+    "child:acs:uj-tetoszerkezet": {
+      "name": "Neue Dachkonstruktion",
+      "shortDescription": "Ausführung neuer Dachkonstruktionen für Umbau, Neubau oder Ersatzlösungen mit passender Tragstruktur und sauberer Abstimmung auf das Gebäude.",
+      "description": "Eine neue Dachkonstruktion bildet die tragende Grundlage für den weiteren Dachaufbau. Dabei werden Form, Lastabtragung, Anschlüsse und die Abstimmung mit bestehenden Bauteilen berücksichtigt. Je nach Objekt geht es um Neubau, Ersatz einer geschädigten Konstruktion oder die Anpassung an einen Umbau mit veränderten Anforderungen.\n\nVor Beginn sollten Dachform, Materialien, Dämmaufbau, Anschlussdetails und die Einbindung von Öffnungen besprochen werden. Wichtig sind außerdem die gewünschte Ausführung der Tragstruktur, der spätere Dachaufbau und die Abstimmung mit vorhandenen Wänden oder Auflagern. So entsteht eine Planung, die zum Gebäude und zur Nutzung passt.",
+      "metaTitle": "Neue Dachkonstruktion für Neubau und Sanierung",
+      "metaDescription": "Neue Dachkonstruktion mit passender Tragstruktur, abgestimmten Anschlüssen und sauberer Vorbereitung für den weiteren Dachaufbau.",
+      "keywords": "neue Dachkonstruktion, Dachstuhl neu bauen, Dachtragwerk, Holzdachkonstruktion, Dachaufbau planen",
+      "slug": "neue-dachkonstruktion"
+    },
+    "child:acs:tetofelujitas": {
+      "name": "Dachsanierung",
+      "shortDescription": "Sanierung von Dächern zur Wiederherstellung von Schutz, Funktion und Optik bei schadhaften oder gealterten Dachflächen.",
+      "description": "Bei einer Dachsanierung werden beschädigte oder gealterte Bauteile überprüft, ausgebessert oder erneuert. Dazu können Unterkonstruktion, Eindeckung, Anschlüsse und begleitende Holzbauteile gehören. Ziel ist es, das Dach technisch zu verbessern und an die vorhandene Bausituation anzupassen, ohne unnötige Eingriffe vorzunehmen.\n\nVor der Ausführung sollten Schadensumfang, Materialwahl, Anschlussbereiche und der gewünschte Leistungsumfang klar festgelegt werden. Besprechen Sie, welche Teile erhalten bleiben und welche erneuert werden müssen. Auch der Zustand von Dämmung, Entwässerung und Übergängen sollte vorab geprüft und eingeplant werden.",
+      "metaTitle": "Dachsanierung für Schutz und Werterhalt",
+      "metaDescription": "Dachsanierung mit Prüfung von Konstruktion, Anschlüssen und Eindeckung für eine passende und saubere Erneuerung.",
+      "keywords": "Dachsanierung, Dach renovieren, Dach instand setzen, Dachbereich erneuern, Sanierung Dachaufbau",
+      "slug": "dachsanierung"
+    },
+    "child:acs:garazs-kocsibeallok": {
+      "name": "Garagen und Carports",
+      "shortDescription": "Holzkonstruktionen für Garagen und Carports mit funktionaler Ausführung, passender Statik und abgestimmter Einbindung in das Grundstück.",
+      "description": "Garagen und Carports aus Holz schützen Fahrzeuge und ergänzen das Grundstück um nutzbare Abstellflächen. Je nach Bedarf geht es um Neubau, Erweiterung oder Anpassung bestehender Konstruktionen. Wichtig sind Tragfähigkeit, Witterungsschutz, Zufahrt und eine Ausführung, die sich harmonisch in Haus und Außenbereich einfügt.\n\nVor dem Projekt sollten Größe, Konstruktion, Dachform, Material und die Einbindung von Toren oder Stützen festgelegt werden. Klären Sie auch, wie viel Platz für Rangieren, Abstellen und Bewegungsflächen benötigt wird. So lässt sich die Ausführung an Nutzung, Grundstück und vorhandene Bauteile anpassen.",
+      "metaTitle": "Garagen und Carports aus Holz planen",
+      "metaDescription": "Holzkonstruktionen für Garagen und Carports mit passender Größe, Dachform und abgestimmter Ausführung für Ihr Grundstück.",
+      "keywords": "Garage aus Holz, Carport bauen, Holzcarport, Garagenkonstruktion, Fahrzeugunterstand Holz",
+      "slug": "garagen-carports"
+    },
+    "child:acs:pergolak": {
+      "name": "Pergolen",
+      "shortDescription": "Pergolen aus Holz als strukturierte Lösung für Garten, Terrasse oder Wegbereiche mit klarer Form und passender Nutzung im Außenraum.",
+      "description": "Pergolen schaffen gegliederte Außenbereiche und können als Blickfang, Schattenspender oder Rankhilfe dienen. Je nach Wunsch werden freistehende oder angebundene Konstruktionen umgesetzt, die sich in Garten, Terrasse oder Eingangsbereich einfügen. Entscheidend sind stabile Pfosten, saubere Verbindungen und eine Form, die zum Gebäude passt.\n\nVor der Ausführung sollten Maße, Material, Aufbauhöhe und der geplante Einsatz geklärt werden. Besprechen Sie auch, ob die Pergola rein gestalterisch genutzt wird oder zusätzliche Funktionen erfüllen soll. So lässt sich die Konstruktion passend zu Fläche, Belastung und gewünschter Wirkung planen.",
+      "metaTitle": "Pergolen aus Holz für Garten und Terrasse",
+      "metaDescription": "Pergolen aus Holz mit passender Form, stabiler Konstruktion und abgestimmter Nutzung für Garten, Terrasse oder Eingang.",
+      "keywords": "Pergola aus Holz, Gartenpergola, Pergola Terrasse, Holzpergola planen, Rankhilfe Holz",
+      "slug": "pergolen"
+    },
+    "child:acs:tetoter-beepites-szigeteles": {
+      "name": "Dachbodenausbau und Dämmung",
+      "shortDescription": "Ausbau und Dämmung von Dachräumen für mehr nutzbare Fläche, verbesserten Komfort und eine abgestimmte technische Lösung im Bestand.",
+      "description": "Der Dachbodenausbau und die Dämmung verbinden zusätzliche Nutzfläche mit verbessertem Raumklima. Dabei werden Konstruktion, Dämmung, Bekleidungen und Anschlüsse aufeinander abgestimmt. Je nach Objekt kann es um den Ausbau zu Wohn- oder Nebenflächen gehen oder um die Verbesserung der energetischen Qualität im Bestand.\n\nVor Beginn sollten Nutzung, Aufbau, Material, Belichtung und Anschlüsse festgelegt werden. Wichtig ist auch die Abstimmung von Dämmstärke, Luftdichtheit, Leitungsführung und vorhandener Tragstruktur. Klären Sie, welche Flächen ausgebaut werden sollen und welche Bereiche nur gedämmt oder erneuert werden.",
+      "metaTitle": "Dachbodenausbau und Dämmung im Bestand",
+      "metaDescription": "Dachbodenausbau und Dämmung für mehr nutzbare Fläche, besseren Komfort und eine passende technische Ausführung im Dachraum.",
+      "keywords": "Dachbodenausbau, Dachraum dämmen, Dachgeschoss ausbauen, Wärmedämmung Dachboden, Dachraum modernisieren",
+      "slug": "dachbodenausbau-daemmung"
+    },
+    "child:badogos:ereszcsatorna-szereles-tisztitas": {
+      "name": "Regenrinnenmontage und Reinigung",
+      "shortDescription": "Montage und Reinigung von Regenrinnen und zugehörigen Abläufen zum Schutz von Fassade, Dachrand und Entwässerung.",
+      "description": "Regenrinnen und Abläufe müssen zuverlässig funktionieren, damit Wasser kontrolliert vom Dach abgeführt wird. Dazu gehören Montage, Reinigung und die Überprüfung von Verbindungen, Gefälle und Befestigung. Verstopfungen, Undichtheiten oder falsche Neigungen können zu Schäden an Fassade, Dachrand und angrenzenden Bauteilen führen.\n\nVorab sollten Länge, Material, Zugänglichkeit und der Zustand der vorhandenen Anlage besprochen werden. Klären Sie, ob Reinigung, Teilersatz oder eine komplette Neuinstallation nötig ist. Auch Fallrohre, Anschlüsse und die Ableitung des Wassers sollten vor der Ausführung abgestimmt werden.",
+      "metaTitle": "Regenrinnenmontage und Reinigung vom Spengler",
+      "metaDescription": "Montage und Reinigung von Regenrinnen mit Kontrolle von Gefälle, Anschlüssen und Ablauf für eine funktionierende Entwässerung.",
+      "keywords": "Regenrinne montieren, Regenrinne reinigen, Dachentwässerung, Fallrohr und Rinne, Rinnenservice",
+      "slug": "regenrinnenmontage-reinigung"
+    },
+    "child:badogos:fem-tetofedes": {
+      "name": "Metall-Dacheindeckung",
+      "shortDescription": "Robuste Dacheindeckung aus Metall für Neubau, Sanierung und Teilflächen. Geeignet für langlebige, wetterfeste Lösungen mit sauberer Ausführung.",
+      "description": "Metall-Dacheindeckungen kommen bei Neubauten, Sanierungen und bei der Erneuerung einzelner Dachflächen zum Einsatz. Je nach Objekt werden Bleche, Paneele oder profilierte Elemente verarbeitet, damit das Dach zuverlässig gegen Regen, Schnee und Wind geschützt ist. Wichtig sind ein passendes Unterdach, saubere Anschlüsse und eine fachgerechte Entwässerung.\n\nVor Beginn sollten Dachform, Material, Farbton, Anschlussdetails und der Umfang der Unterkonstruktion abgestimmt werden. Ebenso sinnvoll ist die Klärung, ob alte Eindeckungen entfernt werden müssen und welche Bereiche wie Kamine, Dachfenster oder Traufen mitgeplant werden. So lässt sich die Ausführung passend zum Gebäude und zur Nutzung festlegen.",
+      "metaTitle": "Metall-Dacheindeckung für Neubau und Sanierung",
+      "metaDescription": "Metall-Dacheindeckung für Dächer mit langlebigem Wetterschutz, sauberer Verarbeitung und passenden Anschlüssen an Details.",
+      "keywords": "Metall-Dacheindeckung, Blechdach sanieren, Dachbleche verlegen, Dacheindeckung aus Metall, Dachsanierung mit Blech",
+      "slug": "metall-dacheindeckung"
+    },
+    "child:badogos:korcolt-badogteto": {
+      "name": "Stehfalz-Blechdach",
+      "shortDescription": "Klassisches Blechdach mit gefalzten Verbindungen für Dachflächen, Gauben und Anschlüsse. Praktisch für präzise, wetterfeste Ausführung.",
+      "description": "Ein Stehfalz-Blechdach eignet sich für Dächer, bei denen eine technisch saubere und optisch ruhige Metalllösung gefragt ist. Die gefalzten Verbindungen helfen dabei, die Dachfläche dauerhaft dicht und belastbar auszuführen. Solche Arbeiten betreffen oft Neubauten, Sanierungen oder Teilbereiche wie Gauben und Anbauten.\n\nVor dem Start sollten Blechstärke, Oberflächenart, Falzrichtung, Unterkonstruktion und die Ausführung der Anschlüsse geklärt werden. Ebenso wichtig ist die Abstimmung rund um Dachneigung, Entwässerung und Übergänge zu Kamin, Wand oder Dachfenster, damit das Ergebnis funktional und passend zum Gebäude ist.",
+      "metaTitle": "Stehfalz-Blechdach für langlebige Dachflächen",
+      "metaDescription": "Stehfalz-Blechdach für Neubau und Sanierung mit präzisen Falzen, sauberer Optik und passenden Dachanschlüssen.",
+      "keywords": "Stehfalz-Blechdach, Falzdach aus Blech, Metallbedachung, Dachanschlüsse aus Blech, Blechdach Sanierung",
+      "slug": "stehfalz-blechdach"
+    },
+    "child:badogos:beazas-javitas": {
+      "name": "Feuchtigkeitsschaden reparieren",
+      "shortDescription": "Abdichtungs- und Reparaturarbeiten bei eindringendem Wasser an Dach, Anschluss oder Fassade. Für gezielte Beseitigung von Undichtigkeiten.",
+      "description": "Feuchtigkeitsschäden entstehen oft an Übergängen, Anschlüssen oder beschädigten Dach- und Blechbauteilen. Die Arbeiten zielen darauf ab, die Ursache einzugrenzen und die betroffenen Stellen so zu reparieren, dass Wasser nicht weiter eindringen kann. Je nach Befund betrifft das kleine Abdichtungen, Austausch einzelner Teile oder die Überarbeitung von Anschlüssen.\n\nVorab sollten Schadensbild, vermutete Ursache und die betroffenen Bauteile gemeinsam geprüft werden. Wichtig ist zu klären, ob nur ein lokaler Bereich betroffen ist oder ob angrenzende Flächen mit bearbeitet werden müssen. Auch der Umfang der Vorarbeiten und die gewünschte Dauerlösung sollten besprochen werden.",
+      "metaTitle": "Feuchtigkeitsschaden reparieren an Dach und Anschluss",
+      "metaDescription": "Feuchtigkeitsschaden reparieren bei undichten Dachstellen, Anschlüssen und Blechdetails mit gezielter Abdichtung und Reparatur.",
+      "keywords": "Feuchtigkeitsschaden reparieren, undichtes Dach beheben, Dach undicht reparieren, Abdichtung bei Wasserschaden, Anschluss abdichten",
+      "slug": "feuchtigkeitsschaden-reparieren"
+    },
+    "child:badogos:kemeny-badogozas": {
+      "name": "Kaminverblechung",
+      "shortDescription": "Blecharbeiten rund um den Kamin für zuverlässige Übergänge zwischen Dach und Mauerwerk. Sinnvoll bei Schutz vor Nässe und Wind.",
+      "description": "Bei der Kaminverblechung werden die Übergänge zwischen Kamin und Dachfläche mit passendem Blech ausgeführt. Ziel ist ein sauberer Anschluss, der Niederschlag von kritischen Stellen fernhält und die Dachkonstruktion schützt. Solche Arbeiten sind besonders wichtig, wenn vorhandene Anschlüsse gealtert, beschädigt oder ungenau ausgeführt sind.\n\nVor der Ausführung sollten Form des Kamins, Dachaufbau, Material der Verblechung und die Details der Anschlussfugen festgelegt werden. Auch die Abstimmung mit vorhandenen Dachziegeln oder Metallflächen ist wichtig, damit die Verbindung dicht und optisch stimmig wird. Klären Sie außerdem, welche angrenzenden Bauteile mit erneuert werden müssen.",
+      "metaTitle": "Kaminverblechung für dichte Dachanschlüsse",
+      "metaDescription": "Kaminverblechung für saubere, dichte Anschlüsse zwischen Dach und Kamin bei Sanierung, Reparatur oder Neubau.",
+      "keywords": "Kaminverblechung, Kaminanschluss Blech, Dachanschluss am Kamin, Blech rund um den Kamin, Kaminabdichtung Dach",
+      "slug": "kaminverblechung"
+    },
+    "child:badogos:tetoablak": {
+      "name": "Dachfenster",
+      "shortDescription": "Einbau und Anschluss von Dachfenstern für mehr Licht, Lüftung und bessere Raumnutzung. Wichtig sind saubere Integration und Abdichtung.",
+      "description": "Dachfenster werden eingesetzt, um Dachräume mit Tageslicht und Lüftungsmöglichkeiten zu verbessern. Die Arbeiten umfassen den fachgerechten Einbau, die Einbindung in den Dachaufbau und die Abdichtung der Anschlüsse. Je nach Situation geht es um neue Öffnungen, den Austausch bestehender Fenster oder die Anpassung an eine Sanierung.\n\nVorher sollten Fenstergröße, Öffnungsart, Position im Dach und die Lösung für Innen- und Außenanschlüsse abgestimmt werden. Ebenso wichtig sind die Zusammenarbeit mit der Dachdeckung und die Frage, welche Verkleidungen oder Verblechungen benötigt werden. So lassen sich Ausführung und Funktion im Vorfeld klar festlegen.",
+      "metaTitle": "Dachfenster einbauen und anschließen",
+      "metaDescription": "Dachfenster einbauen mit sauberer Abdichtung, passender Einbindung ins Dach und abgestimmten Anschlüssen für Sanierung oder Neubau.",
+      "keywords": "Dachfenster einbauen, Dachfenster Anschluss, Fenster im Dach, Dachausbau mit Fenster, Dachfenster Sanierung",
+      "slug": "dachfenster"
+    },
+    "child:badogos:parkanyok": {
+      "name": "Fensterbänke",
+      "shortDescription": "Außen- und Anschlussbleche für Fensteröffnungen mit Schutz vor Regenwasser. Praktisch für saubere Entwässerung und Übergänge.",
+      "description": "Fensterbänke aus Blech schützen Mauerwerk und Fassadenbereiche vor eindringendem Wasser. Sie werden so ausgeführt, dass Niederschlag sicher abgeleitet wird und die Anschlüsse zur Laibung und Fassade sauber bleiben. Je nach Objekt kommen neue Fensterbänke, der Austausch beschädigter Teile oder die Anpassung an Sanierungen infrage.\n\nVor der Ausführung sollten Breite, Gefälle, Material, Kantenführung und die Anschlussdetails festgelegt werden. Wichtig ist auch, wie die Fensterbank mit Putz, Dämmung oder anderen Fassadenbauteilen zusammenarbeitet. So lassen sich spätere Feuchtigkeit und unsaubere Übergänge vermeiden.",
+      "metaTitle": "Fensterbänke aus Blech für Fassade und Fenster",
+      "metaDescription": "Fensterbänke aus Blech für sichere Wasserableitung, saubere Anschlüsse und Schutz von Fassade und Mauerwerk.",
+      "keywords": "Fensterbänke aus Blech, Außenfensterbank, Fensteranschluss Blech, Blechfensterbank, Fassadenanschluss Fenster",
+      "slug": "fensterbaenke"
+    },
+    "child:komuves:falazas": {
+      "name": "Mauerarbeiten",
+      "shortDescription": "Errichtung und Ergänzung von gemauerten Wänden, Bauteilen und Öffnungen. Für tragende oder nichttragende Bauaufgaben im Innen- und Außenbereich.",
+      "description": "Mauerarbeiten umfassen das Herstellen, Ergänzen oder Ausbessern von gemauerten Bauteilen. Dazu zählen neue Wände, Ausmauerungen, kleine Umbauten und das Schließen oder Anpassen von Öffnungen. Die Ausführung richtet sich nach Aufbau, Material und dem jeweiligen Einsatzbereich im Gebäude.\n\nVorab sollten Material, Wandstärke, Anschluss an bestehende Bauteile und der genaue Leistungsumfang abgestimmt werden. Auch ist wichtig zu klären, ob Vorarbeiten wie Rückbau, Untergrundvorbereitung oder Nacharbeiten an Putz und Anschlüssen dazugehören. So entsteht eine klare Grundlage für die Ausführung.",
+      "metaTitle": "Mauerarbeiten für Innen- und Außenbereich",
+      "metaDescription": "Mauerarbeiten für neue Wände, Ergänzungen und Ausbesserungen mit abgestimmten Materialien und klaren Anschlüssen.",
+      "keywords": "Mauerarbeiten, gemauerte Wände herstellen, Mauerwerk ergänzen, Wand aufmauern, Maurerarbeiten innen außen",
+      "slug": "mauerarbeiten"
+    },
+    "child:komuves:valaszfalak": {
+      "name": "Trennwände",
+      "shortDescription": "Nichttragende Innenwände zum Gliedern von Räumen, für Umbauten oder neue Grundrisse. Zweckmäßig für klare Raumaufteilungen.",
+      "description": "Trennwände dienen dazu, Innenräume neu aufzuteilen, Funktionsbereiche zu schaffen oder bestehende Grundrisse anzupassen. Je nach Bauweise können sie gemauert oder in anderer massiver Ausführung hergestellt werden. Sie beeinflussen Raumakustik, Nutzbarkeit und die spätere Oberflächenbearbeitung.\n\nVor dem Beginn sollten Wandverlauf, Stärke, Material, Türöffnungen und Anschlüsse an Boden, Decke und Seitenwände geklärt werden. Ebenso wichtig ist die Abstimmung mit Elektro-, Sanitär- oder Heizungsleitungen, falls diese betroffen sind. So lässt sich die Trennwand passend zum Umbau planen.",
+      "metaTitle": "Trennwände für Umbau und Raumaufteilung",
+      "metaDescription": "Trennwände für neue Raumaufteilungen, Umbauten und Innenausbau mit abgestimmten Anschlüssen und klarer Planung.",
+      "keywords": "Trennwände mauern, Innenwände teilen, Raumaufteilung mit Trennwand, nichttragende Wand, Umbau Innenwand",
+      "slug": "trennwaende"
+    },
+    "child:komuves:vakolas": {
+      "name": "Verputzen",
+      "shortDescription": "Putzarbeiten für glatte, belastbare Wand- und Deckenflächen im Innen- oder Außenbereich. Geeignet für Neubau und Sanierung.",
+      "description": "Verputzen schafft ebene, schützende und weiter bearbeitbare Oberflächen auf Wänden oder Decken. Je nach Untergrund und Einsatzbereich kommen Innen- oder Außenputze zum Einsatz. Die Arbeit ist eine wichtige Grundlage für spätere Anstriche, Beläge oder weitere Oberflächenaufbauten.\n\nVorher sollten Untergrund, gewünschte Oberflächenqualität, Schichtaufbau und eventuelle Vorarbeiten besprochen werden. Auch wichtig ist die Frage, ob Risse, Unebenheiten oder alte Beschichtungen mitbearbeitet werden müssen. So lässt sich der Putzaufbau passend zur späteren Nutzung festlegen.",
+      "metaTitle": "Verputzen für Wände und Decken",
+      "metaDescription": "Verputzen von Wand- und Deckenflächen für Neubau und Sanierung mit passendem Putzaufbau und sauberem Untergrund.",
+      "keywords": "Verputzen von Wänden, Innenputz, Außenputz, Putzarbeiten Sanierung, glatte Wandflächen",
+      "slug": "verputzen"
+    },
+    "child:komuves:falak-simitasa": {
+      "name": "Wandglättung",
+      "shortDescription": "Glätten von unebenen Wandflächen für anschließende Beschichtung, Anstrich oder Feinputz. Sinnvoll vor hochwertigen Oberflächen.",
+      "description": "Wandglättung dient dazu, Unebenheiten, Übergänge und kleine Fehlstellen auf Wandflächen zu reduzieren. Sie wird häufig eingesetzt, wenn Flächen für Anstrich, Tapete oder andere sichtbare Oberflächen vorbereitet werden sollen. Je nach Zustand des Untergrunds kann das Spachteln, Schleifen oder ein mehrstufiger Aufbau nötig sein.\n\nVor Beginn sollten Untergrundzustand, gewünschte Glätte, spätere Oberflächenart und eventuelle Schadstellen abgestimmt werden. Klären Sie auch, ob Grundierung, Ausbesserungen oder weitere Vorarbeiten enthalten sind. So lässt sich die Oberfläche passend zum geplanten Endergebnis vorbereiten.",
+      "metaTitle": "Wandglättung für saubere Oberflächen",
+      "metaDescription": "Wandglättung für unebene Flächen vor Anstrich, Tapete oder Feinputz mit abgestimmter Vorbereitung und sauberem Ergebnis.",
+      "keywords": "Wandglättung, Wände spachteln, glatte Wandoberfläche, Untergrund für Anstrich, Wand vorbereiten",
+      "slug": "wandglaettung"
+    },
+    "child:komuves:betonozas": {
+      "name": "Betonieren",
+      "shortDescription": "Betonarbeiten für Fundament, Bodenplatten, Außenflächen und kleinere Flächen mit sauberer Vorbereitung, fachgerechtem Einbau und passender Nachbehandlung.",
+      "description": "Betonieren umfasst das Herstellen tragfähiger Betonflächen für Fundamente, Platten, Stufen, Einfahrten oder kleinere Ausbesserungen. Entscheidend sind ein passender Untergrund, die richtige Mischung, Verdichtung und eine saubere Nachbehandlung, damit die Fläche gleichmäßig erhärtet und belastbar wird.\n\nVor Arbeitsbeginn sollten Umfang, Flächengröße, gewünschte Stärke, Oberflächenfinish und der Umgang mit Schalung, Bewehrung und Entwässerung geklärt werden. Ebenso wichtig ist, wer die Vorbereitung des Untergrunds übernimmt und welche Anschlüsse oder Randbereiche sauber mitgeplant werden müssen.",
+      "metaTitle": "Betonieren für Fundament, Boden und Außenflächen",
+      "metaDescription": "Betonarbeiten für Fundamente, Bodenplatten und Außenflächen. Saubere Vorbereitung, fachgerechter Einbau und klare Abstimmung von Stärke und Oberfläche.",
+      "keywords": "Betonieren, Betonarbeiten, Bodenplatte betonieren, Fundament betonieren, Außenfläche aus Beton, Betonsanierung",
+      "slug": "betonieren"
+    },
+    "child:komuves:aljzatbeton": {
+      "name": "Unterbeton",
+      "shortDescription": "Unterbeton für tragfähige Aufbauten, saubere Höhen und eine stabile Basis unter Estrich, Belag oder weiteren Bauteilen.",
+      "description": "Unterbeton bildet eine stabile und ebene Grundlage für weitere Schichten wie Abdichtung, Dämmung, Estrich oder Beläge. Je nach Einsatzbereich geht es um die passende Höhe, ausreichende Tragfähigkeit und eine gleichmäßige Oberfläche, damit der gesamte Bodenaufbau sicher funktioniert.\n\nVorab sollten Schichtaufbau, gewünschte Stärke, Anschluss an Türen oder angrenzende Bauteile sowie eventuelle Anforderungen an Feuchte- und Wärmeschutz besprochen werden. Ebenso wichtig ist, wie der Untergrund vorbereitet wird und ob Bewehrung, Trennlagen oder Gefälle vorgesehen sind.",
+      "metaTitle": "Unterbeton für stabile Bodenaufbauten",
+      "metaDescription": "Unterbeton als stabile Basis für Bodenaufbauten, Estrich und Beläge. Wichtige Punkte sind Stärke, Höhen, Untergrund und Anschlussdetails.",
+      "keywords": "Unterbeton, Betonunterlage, Bodenaufbau, Unterbeton für Estrich, tragfähige Betonschicht, Rohboden vorbereiten",
+      "slug": "unterbeton"
+    },
+    "child:komuves:jastrych-wylewka": {
+      "name": "jastrych wylewka",
+      "shortDescription": "Estricharbeiten für ebenen Bodenaufbau in Wohn- und Gewerberäumen, passend zu Dämmung, Belag und gewünschter Belastung.",
+      "description": "jastrych wylewka bezeichnet den Bodenestrich als ausgleichende und tragende Schicht im Innenbereich. Je nach Nutzung kommen verschiedene Aufbauarten und Materialstärken infrage, damit der Boden eben, belastbar und für den geplanten Belag geeignet ist.\n\nVor dem Start sollten Aufbauhöhe, gewünschte Trocknungszeit, eventuelle Fußbodenheizung, Randdämmstreifen und die spätere Oberflächenanforderung geklärt werden. Auch wichtig ist die Abstimmung mit Dämmung, Abdichtung und angrenzenden Raumhöhen, damit keine Anpassungen erst nach dem Einbau nötig werden.",
+      "metaTitle": "jastrych wylewka für ebenen Bodenaufbau",
+      "metaDescription": "jastrych wylewka für Innenräume und Bodenaufbauten. Wichtig sind Aufbauhöhe, Trocknung, Untergrund, Dämmung und Anschlussdetails.",
+      "keywords": "jastrych wylewka, Estricharbeiten, Bodenestrich, Innenboden ausgleichen, Estrich für Fußbodenheizung, Bodenaufbau",
+      "slug": "jastrych-wylewka"
+    },
+    "child:komuves:keritesepites": {
+      "name": "Zaunbau",
+      "shortDescription": "Zaunbau für Grundstücksgrenzen, Sichtschutz und Sicherheit mit passender Ausführung, stabilen Pfosten und sauberem Verlauf.",
+      "description": "Zaunbau umfasst das Errichten von Abgrenzungen für Privat- oder Gewerbeflächen, etwa als Sichtschutz, Grundstücksgrenze oder Sicherheitslösung. Dabei spielen Fundamentierung, Pfostenabstände, Materialwahl und eine gerade Linienführung eine wichtige Rolle für Stabilität und Optik.\n\nVorab sollten Zaunlänge, Höhe, Material, Torlösungen und der genaue Verlauf entlang der Grenze besprochen werden. Klären Sie auch, wer die Markierung des Verlaufs übernimmt und ob Bodenverhältnisse, Gefälle oder bestehende Bauteile besondere Anpassungen erfordern.",
+      "metaTitle": "Zaunbau für Grundstück, Sichtschutz und Sicherheit",
+      "metaDescription": "Zaunbau für stabile Grundstücksgrenzen und Sichtschutz. Vorab klären: Material, Höhe, Verlauf, Tor und Fundamentierung der Pfosten.",
+      "keywords": "Zaunbau, Gartenzaun montieren, Grundstück einzäunen, Sichtschutzzaun, Metallzaun errichten, Zaunpfosten setzen",
+      "slug": "zaunbau"
+    },
+    "child:komuves:labazat-javitas": {
+      "name": "Sockelsanierung",
+      "shortDescription": "Reparatur und Sanierung des Gebäudesockels bei Abplatzungen, Rissen oder Feuchteproblemen mit passenden Schutz- und Ausbesserungsarbeiten.",
+      "description": "Sockelsanierung behandelt Schäden im unteren Fassaden- und Wandbereich, wo Feuchtigkeit, Spritzwasser oder mechanische Belastung auftreten können. Dazu gehören Ausbesserungen von Putz, Mauerwerk oder Beschichtungen sowie Maßnahmen zur Wiederherstellung eines sauberen und schützenden Sockelbereichs.\n\nVor Beginn sollten Schadenbild, Ursache, gewünschter Sanierungsumfang und die Abstimmung mit Abdichtung, Putzaufbau oder Anstrich geklärt werden. Wichtig ist auch, ob vorbereitende Arbeiten wie Freilegen, Reinigen oder Trocknen notwendig sind und wie Übergänge zu angrenzenden Flächen ausgeführt werden sollen.",
+      "metaTitle": "Sockelsanierung bei Rissen und Feuchteschäden",
+      "metaDescription": "Sockelsanierung für beschädigte Gebäudesockel, Putz und Mauerwerk. Wichtig sind Ursache, Sanierungsumfang, Abdichtung und Anschlussdetails.",
+      "keywords": "Sockelsanierung, Sockel reparieren, Gebäudesockel sanieren, Feuchteschäden Sockel, Putz am Sockel erneuern, Fassadensockel",
+      "slug": "sockelsanierung"
+    },
+    "child:komuves:bontas": {
+      "name": "Abbrucharbeiten",
+      "shortDescription": "Abbrucharbeiten für Wände, Böden, Anbauten oder Teilbereiche mit sauberer Planung, kontrolliertem Rückbau und geordnetem Materialabtransport.",
+      "description": "Abbrucharbeiten umfassen den teilweisen oder vollständigen Rückbau von Bauteilen wie Mauern, Böden, Verkleidungen oder kleinen Nebenbauten. Wichtig sind eine sichere Vorgehensweise, die Trennung von tragenden und nicht tragenden Bereichen sowie ein sinnvoller Umgang mit anfallendem Material.\n\nVorab sollten Umfang, Zugänglichkeit, Schutz angrenzender Bereiche und die Entsorgung des Abbruchmaterials besprochen werden. Klären Sie außerdem, welche Leitungen, Anschlüsse oder empfindlichen Bauteile vorher gesichert oder freigelegt werden müssen und ob nach dem Rückbau weitere Rohbauarbeiten geplant sind.",
+      "metaTitle": "Abbrucharbeiten für Teilrückbau und Demontage",
+      "metaDescription": "Abbrucharbeiten für Wände, Böden und Anbauten. Vorher klären: Umfang, Schutz angrenzender Bereiche, Materialabtransport und Folgearbeiten.",
+      "keywords": "Abbrucharbeiten, Rückbau, Teilabbruch, Wand abbrechen, Demontagearbeiten, Bauschutt abtransportieren",
+      "slug": "abbrucharbeiten"
+    },
+    "child:autoszerelo:idoszakos-szerviz": {
+      "name": "Periodischer Service",
+      "shortDescription": "Regelmäßiger Fahrzeugservice für Kontrolle, Wartung und Austausch wichtiger Verschleißteile nach Herstellerangaben und Nutzung.",
+      "description": "Der periodische Service umfasst wiederkehrende Wartungsarbeiten, damit Fahrzeug und Verschleißteile im Blick bleiben. Dazu zählen je nach Umfang Öl- und Filterwechsel, Sichtkontrollen, Flüssigkeitsprüfung und die Überprüfung wichtiger Systeme, um Probleme früh zu erkennen.\n\nVor dem Termin sollten Wartungsumfang, Fahrzeugdaten, letzte Servicearbeiten und auffällige Geräusche oder Meldungen besprochen werden. Klären Sie auch, welche Teile tatsächlich geprüft oder ersetzt werden sollen und welche Arbeiten dokumentiert werden müssen, damit der nächste Service nachvollziehbar bleibt.",
+      "metaTitle": "Periodischer Service für regelmäßige Fahrzeugwartung",
+      "metaDescription": "Periodischer Service für Kontrolle, Wartung und Verschleißteile am Fahrzeug. Vorab klären: Umfang, Fahrzeugdaten und auffällige Symptome.",
+      "keywords": "periodischer Service, Fahrzeugwartung, Auto Service, Inspektion Fahrzeug, Ölwechsel und Kontrolle, Wartungsarbeiten Auto",
+      "slug": "periodischer-service"
+    },
+    "child:autoszerelo:motor-valto-javitas": {
+      "name": "Motor- und Getriebereparatur",
+      "shortDescription": "Reparatur von Motor und Getriebe bei Leistungsverlust, Schaltproblemen, Geräuschen oder Undichtigkeiten mit gezielter Fehlersuche.",
+      "description": "Motor- und Getriebereparatur umfasst die Instandsetzung zentraler Antriebskomponenten bei technischen Defekten oder Verschleiß. Je nach Befund geht es um mechanische Schäden, Dichtungen, Lager, Steuerung oder Probleme beim Schalten und Antrieb, die sauber diagnostiziert werden müssen.\n\nVor Beginn sollten Symptom, Fehlerbild, betroffene Fahrzustände und der gewünschte Reparaturumfang genau besprochen werden. Wichtig ist auch die Klärung, ob nur einzelne Komponenten bearbeitet werden oder ob eine weitergehende Zerlegung nötig ist und welche Zusatzarbeiten am Fahrzeug anfallen können.",
+      "metaTitle": "Motor- und Getriebereparatur für Antriebsprobleme",
+      "metaDescription": "Motor- und Getriebereparatur bei Leistungsverlust, Schaltproblemen und Geräuschen. Wichtige Abstimmung: Fehlerbild, Umfang und Zusatzarbeiten.",
+      "keywords": "Motor reparieren, Getriebe reparieren, Motor und Getriebe, Antriebsreparatur, Schaltprobleme Auto, Undichtigkeit Motor",
+      "slug": "motor-und-getriebereparatur"
+    },
+    "child:autoszerelo:fek-futomu-szereles": {
+      "name": "Brems- und Fahrwerksreparatur",
+      "shortDescription": "Reparatur von Bremsen und Fahrwerk für sicheres Bremsverhalten, ruhiges Fahrverhalten und kontrollierte Spurführung.",
+      "description": "Brems- und Fahrwerksreparatur umfasst Arbeiten an Bremsanlage, Stoßdämpfern, Federn, Achsteilen und Lenkungskomponenten. Ziel ist ein sicheres, stabiles Fahrverhalten und eine zuverlässige Verzögerung bei unterschiedlichen Fahrsituationen.\n\nVor der Arbeit sollten Geräusche, Vibrationen, Bremswirkung und Fahrverhalten beschrieben werden. Klären Sie, welche Bauteile geprüft oder ersetzt werden sollen, ob Achsvermessung nötig ist und ob zusätzliche Verschleißteile im gleichen Zuge mitbearbeitet werden müssen.",
+      "metaTitle": "Brems- und Fahrwerksreparatur für sicheres Fahren",
+      "metaDescription": "Brems- und Fahrwerksreparatur für Bremsen, Dämpfer und Achsteile. Vorab klären: Symptome, zu prüfende Teile und nötige Zusatzarbeiten.",
+      "keywords": "Bremsen reparieren, Fahrwerk reparieren, Stoßdämpfer wechseln, Achsteile prüfen, Lenkung Auto, Bremsanlage Service",
+      "slug": "brems-und-fahrwerksreparatur"
+    },
+    "child:autoszerelo:diagnosztika-hibakod-olvasas": {
+      "name": "Diagnose und Fehlercodeauslesen",
+      "shortDescription": "Elektronische Fahrzeugdiagnose mit Fehlercodeauslesen zur gezielten Eingrenzung von Warnmeldungen, Störungen und Systemfehlern.",
+      "description": "Diagnose und Fehlercodeauslesen helfen dabei, elektronische und sensorische Störungen im Fahrzeug gezielt einzugrenzen. Dabei werden gespeicherte Fehlermeldungen ausgelesen und mit den beobachteten Symptomen abgeglichen, um die nächste Reparatur sinnvoll vorzubereiten.\n\nVor dem Termin sollten Warnlampen, Meldungen, Fahrverhalten und bisherige Reparaturversuche genannt werden. Wichtig ist zu klären, ob nur Codes gelesen oder auch Live-Daten, Bauteiltests und eine weiterführende Fehlersuche gewünscht sind, damit der Umfang der Diagnose klar bleibt.",
+      "metaTitle": "Diagnose und Fehlercodeauslesen fürs Auto",
+      "metaDescription": "Diagnose und Fehlercodeauslesen für Fahrzeugfehler, Warnlampen und Störungen. Vorab klären: Symptome, gewünschte Tiefe und Folgearbeiten.",
+      "keywords": "Fehlercode auslesen, Fahrzeugdiagnose, Auto Diagnose, Motorkontrolleuchte, elektronische Fehlersuche, OBD Diagnose",
+      "slug": "diagnose-und-fehlercodeauslesen"
+    },
+    "child:autoszerelo:muszaki-vizsgara-felkeszites": {
+      "name": "Fahrzeugvorbereitung für die Pickerl-Überprüfung",
+      "shortDescription": "Vorbereitung von Pkw und Nutzfahrzeugen auf die technische Überprüfung, mit Blick auf Sicherheit, Funktion und sichtbare Mängel.",
+      "description": "Die Fahrzeugvorbereitung für die technische Überprüfung umfasst eine sorgfältige Kontrolle der wichtigsten sicherheitsrelevanten Punkte am Auto. Dazu zählen Beleuchtung, Bremsen, Reifen, Flüssigkeiten, Scheiben, Lenkung, Fahrwerk und sichtbare Lecks oder Beschädigungen. Ziel ist es, mögliche Beanstandungen vorab zu erkennen und das Fahrzeug so weit wie sinnvoll auf die Prüfung vorzubereiten.\n\nVor der Beauftragung sollte klar sein, welche Kontrollen durchgeführt werden, ob nur eine Sichtprüfung oder auch Reparaturen gewünscht sind und welche Teile bei Bedarf ersetzt werden dürfen. Sinnvoll ist auch eine Abstimmung, ob ein Prüfbericht mit den festgestellten Mängeln erstellt werden soll und ob nach der Vorbereitung eine erneute Kontrolle vorgesehen ist.",
+      "metaTitle": "Fahrzeugvorbereitung für die Pickerl-Überprüfung",
+      "metaDescription": "Vorbereitung von Pkw und Nutzfahrzeugen auf die technische Überprüfung: Kontrolle von Licht, Bremsen, Reifen, Fahrwerk und sichtbaren Mängeln.",
+      "keywords": "fahrzeugvorbereitung technische überprüfung, auto für pickerl vorbereiten, vorabcheck auto überprüfung, kfz vorprüfung, bremsen licht reifen kontrollieren",
+      "slug": "fahrzeugvorbereitung-fur-die-pickerl-uberprufung"
+    }
+  }
+}

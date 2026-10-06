@@ -1,3 +1,13 @@
+import categoryCatalogue from './data/category-catalog.nl.json';
+if (categoryCatalogue.parents.length >= 195) {
+  document.documentElement.dataset.approvedFullNlCatalogue = "true";
+}
+
+const categoryCatalogueBootstrap = document.createElement("script");
+categoryCatalogueBootstrap.src = `${import.meta.env.BASE_URL}php/category-extension/catalogue.js?v=country-list-20261006`;
+categoryCatalogueBootstrap.dataset.approvedCategoryList = "true";
+document.head.appendChild(categoryCatalogueBootstrap);
+
 const masterVideoBootstrap = document.createElement("script");
 masterVideoBootstrap.src = `${import.meta.env.BASE_URL}js/master-video-bootstrap.js`;
 masterVideoBootstrap.dataset.market = "nl";
