@@ -46,3 +46,4 @@
 - [Közösségi ajánlások](community-recommendations.md) — név, telefon vagy cégnév is elég; két egyforma, embereket ábrázoló kártya, külön hiányzó kategória/alkategória javaslat.
 - [Tartalomvédelem biztonsági határai](content-protection-safety.md) — a gyors lekérés nem bizonyít botot; a kamu válasz 429-es, ideiglenes, no-store/noindex maradjon.
 - [Nyilvános robotbejárás](public-crawling-before-launch.md) — a robotokat indulás előtt se tiltsd; novemberi jelentkezésfogadási tájékoztató, privát védelem és beküldési szünet megmarad.
+- [Palacsinta live target](palacsinta-live-target.md) — a palacsintaklub.hu WordPress nem igazolt célpontja a palacsinta.com React-admin frissítéseinek.

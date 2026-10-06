@@ -13,12 +13,10 @@ import { useToast } from "@/hooks/use-toast";
 import { Plus, Edit, Trash, X } from "lucide-react";
 
 function slugify(text: string) {
-  return text.toString().toLowerCase()
-    .replace(/\s+/g, '-')           
-    .replace(/[^\w\-]+/g, '')       
-    .replace(/\-\-+/g, '-')         
-    .replace(/^-+/, '')             
-    .replace(/-+$/, '');            
+  return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
 }
 
 export default function RecipesTab() {
@@ -26,6 +24,9 @@ export default function RecipesTab() {
   const queryClient = useQueryClient();
   const [open, setOpen] = useState(false);
   const [editingRecipe, setEditingRecipe] = useState<Recipe | null>(null);
+  const [title, setTitle] = useState("");
+  const [slug, setSlug] = useState("");
+  const [slugManuallyEdited, setSlugManuallyEdited] = useState(false);
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState("");
   useEffect(() => {
@@ -83,6 +84,9 @@ export default function RecipesTab() {
   const handleOpenEdit = (recipe: Recipe) => {
     setImageFile(null);
     setEditingRecipe(recipe);
+    setTitle(recipe.title);
+    setSlug(recipe.slug);
+    setSlugManuallyEdited(true);
     setIngredients(recipe.ingredients || []);
     setSteps(recipe.steps || []);
     setOpen(true);
@@ -91,6 +95,9 @@ export default function RecipesTab() {
   const handleOpenNew = () => {
     setImageFile(null);
     setEditingRecipe(null);
+    setTitle("");
+    setSlug("");
+    setSlugManuallyEdited(false);
     setIngredients([]);
     setSteps([]);
     setOpen(true);
@@ -132,17 +139,23 @@ export default function RecipesTab() {
           <form onSubmit={handleSave} className="space-y-6">
             <div className="grid md:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label>Cím *</Label>
-                <Input name="title" defaultValue={editingRecipe?.title} required onChange={(e) => {
-                  if (!editingRecipe) {
-                    const slugInput = document.querySelector('input[name="slug"]') as HTMLInputElement;
-                    if (slugInput) slugInput.value = slugify(e.target.value);
-                  }
+                <Label htmlFor="recipe-title">Cím *</Label>
+                <Input id="recipe-title" name="title" value={title} required onChange={(e) => {
+                  setTitle(e.target.value);
+                  if (!editingRecipe && !slugManuallyEdited) setSlug(slugify(e.target.value));
                 }} />
               </div>
               <div className="space-y-2">
-                <Label>Slug *</Label>
-                <Input name="slug" defaultValue={editingRecipe?.slug} required />
+                <Label htmlFor="recipe-slug">Slug *</Label>
+                <Input id="recipe-slug" name="slug" value={slug} required
+                  aria-describedby="recipe-slug-help"
+                  onChange={(e) => {
+                    setSlug(e.target.value);
+                    setSlugManuallyEdited(true);
+                  }} />
+                <p id="recipe-slug-help" className="text-sm text-muted-foreground">
+                  Új receptnél a címből automatikusan készül. Kézzel átírható; utána a cím módosítása nem írja felül. Meglévő receptnél megmarad.
+                </p>
               </div>
               
               <div className="space-y-2">
