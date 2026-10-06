@@ -13,6 +13,11 @@ const COUNTRIES = [
   { code: "be", flag: "🇧🇪", names: { si: "Belgija", hr: "Belgija", ba: "Belgija", me: "Belgija", mk: "Белгија", "rs-lat": "Belgija", "rs-cyr": "Белгија" } },
   { code: "no", flag: "🇳🇴", names: { si: "Norveška", hr: "Norveška", ba: "Norveška", me: "Norveška", mk: "Норвешка", "rs-lat": "Norveška", "rs-cyr": "Норвешка" } },
   { code: "sk", flag: "🇸🇰", names: { si: "Slovaška", hr: "Slovačka", ba: "Slovačka", me: "Slovačka", mk: "Словачка", "rs-lat": "Slovačka", "rs-cyr": "Словачка" } },
+  { code: "es", flag: "🇪🇸", names: { si: "Španija", hr: "Španjolska", ba: "Španija", me: "Španija", mk: "Шпанија", "rs-lat": "Španija", "rs-cyr": "Шпанија" } },
+  { code: "pt", flag: "🇵🇹", names: { si: "Portugalska", hr: "Portugal", ba: "Portugal", me: "Portugal", mk: "Португалија", "rs-lat": "Portugal", "rs-cyr": "Португалија" } },
+  { code: "dk", flag: "🇩🇰", names: { si: "Danska", hr: "Danska", ba: "Danska", me: "Danska", mk: "Данска", "rs-lat": "Danska", "rs-cyr": "Данска" } },
+  { code: "bg", flag: "🇧🇬", names: { si: "Bolgarija", hr: "Bugarska", ba: "Bugarska", me: "Bugarska", mk: "Бугарија", "rs-lat": "Bugarska", "rs-cyr": "Бугарска" } },
+  { code: "tr", flag: "🇹🇷", names: { si: "Turčija", hr: "Turska", ba: "Turska", me: "Turska", mk: "Турција", "rs-lat": "Turska", "rs-cyr": "Турска" } },
 ] as const;
 
 const TEXT: Record<CountryHomeLocale, {

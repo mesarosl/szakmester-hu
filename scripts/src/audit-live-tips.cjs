@@ -53,6 +53,15 @@ async function run() {
         url: location.href, title: document.title,
         shortGuide: { cards: document.querySelectorAll("[data-country-tip-notes] > article").length,
           lang: document.querySelector("[data-country-tip-notes]")?.lang },
+        pollButtons: [...document.querySelectorAll("button")].flatMap(b=>{
+          const image=b.querySelector("img");
+          const code=image?.dataset.partnerFlag || image?.src.match(/\\/([a-z]{2})\\.svg(?:[?#]|$)/)?.[1];
+          return ["es","pt","dk","bg","gr","tr"].includes(code)?[{
+            code,disabled:b.disabled,label:b.getAttribute("aria-label")||b.textContent.trim(),
+            loaded:image.complete&&image.naturalWidth>0,loading:image.loading,
+            imageSrc:image.src.startsWith("data:")?"embedded-svg":image.src
+          }]:[];
+        }),
         tipsLinks: [...document.querySelectorAll("a")].filter(a=>/tipps|tips|savjeti|saveti|nasveti|савети|совети|porady|sfaturi/i.test(a.textContent)).map(a=>({text:a.textContent.trim().slice(0,65),href:a.getAttribute("href")})),
         headings: [...document.querySelectorAll("h1,h2")].map(n=>n.textContent.trim()).filter(Boolean),
         surfaces: [...document.querySelectorAll("[data-tips-paper-grid], [data-home-tips-trial], .country-tips-promo, .nl-article-archive")]
@@ -70,7 +79,9 @@ async function run() {
       const targetUrl = new URL(url);
       const pageKey = (targetUrl.hash || targetUrl.pathname).replace(/[^a-z0-9]/gi, "_") || "home";
       if (flags.has("--screenshots")) {
-        await call("Runtime.evaluate", { expression: `document.querySelector("[data-country-home-notes]")?.closest("section")?.scrollIntoView({block:"start"})` });
+        await call("Runtime.evaluate", { expression: flags.has("--poll")
+          ? `(()=>{const image=[...document.querySelectorAll("button img")].find(i=>i.dataset.partnerFlag==="es"||/\\/es\\.svg/.test(i.src));image?.closest("button")?.scrollIntoView({block:"center"})})()`
+          : `document.querySelector("[data-country-home-notes]")?.closest("section")?.scrollIntoView({block:"start"})` });
         await pause(500);
         const image = await call("Page.captureScreenshot", { format: "jpeg", quality: 85 });
         await fs.mkdir("attached_assets/tips-live", { recursive: true });

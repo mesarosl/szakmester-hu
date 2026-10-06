@@ -12,6 +12,11 @@ const COUNTRIES = [
   { code: "be", flag: "🇧🇪", name: "Belgien" },
   { code: "no", flag: "🇳🇴", name: "Norwegen" },
   { code: "sk", flag: "🇸🇰", name: "Slowakei" },
+  { code: "es", flag: "🇪🇸", name: "Spanien" },
+  { code: "pt", flag: "🇵🇹", name: "Portugal" },
+  { code: "dk", flag: "🇩🇰", name: "Dänemark" },
+  { code: "bg", flag: "🇧🇬", name: "Bulgarien" },
+  { code: "tr", flag: "🇹🇷", name: "Türkei" },
 ] as const;
 
 type PollData = {

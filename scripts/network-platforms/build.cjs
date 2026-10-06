@@ -1,7 +1,7 @@
 const fs = require("node:fs"), path = require("node:path");
 const root = path.resolve(__dirname, "../..");
 const flags = {};
-for (const code of ["hu","at","de","nl","hr","rs","si","ba","me","mk","ro","pl","it","al","gr","be","no","sk"]) {
+for (const code of ["hu","at","de","nl","hr","rs","si","ba","me","mk","ro","pl","it","al","gr","be","no","sk","es","pt","dk","bg","tr"]) {
   const svg = fs.readFileSync(path.join(root, `artifacts/werkbijons/public/flags/${code}.svg`), "utf8");
   if (!svg.includes("<svg") || !svg.includes('xmlns="http://www.w3.org/2000/svg"')) throw Error("Invalid flag: " + code);
   flags[code] = "data:image/svg+xml;base64," + Buffer.from(svg).toString("base64");

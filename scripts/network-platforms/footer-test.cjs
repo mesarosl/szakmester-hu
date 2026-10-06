@@ -17,15 +17,16 @@ function fixture(domain, hash = "", lang = "hu", script = "") {
   const legal = new Element("a", "Original legal link");
   legal.href = "/privacy"; footer.append(legal); native.append(note); body.append(native, footer);
   const vote = new Element("span", "🇮🇹"), count = new Element("span", "13 / 1000");
+  const nativeFlag = new Element("img"); nativeFlag.src = "/flags/es.svg"; nativeFlag.loading = "lazy";
   const listeners = {}, location = { hostname: domain, pathname: "/", hash, href: `https://${domain}/` + hash + script };
   const document = {
     body, documentElement: { lang }, currentScript: { src: `https://${domain}/js/network-partner-flags.js` },
     createElement: t => new Element(t), createTextNode: text => new Element("#text", text),
     querySelector: s => s === "[data-network-footer-section]" ? body.children.find(n => n.dataset.networkFooterSection) || null : null,
-    querySelectorAll: s => s === "footer" ? [footer] : s === "button span" ? [vote, count] :
+    querySelectorAll: s => s === "footer" ? [footer] : s === "button img" ? [nativeFlag] : s === "button span" ? [vote, count] :
       s.startsWith(".international-sisters") ? [native] : []
   };
-  const flags = Object.fromEntries(["hu","at","de","nl","hr","rs","si","ba","me","mk","ro","pl","it","al","gr","be","no","sk"].map(c => [c, "data:image/svg+xml;base64," + c]));
+  const flags = Object.fromEntries(["hu","at","de","nl","hr","rs","si","ba","me","mk","ro","pl","it","al","gr","be","no","sk","es","pt","dk","bg","tr"].map(c => [c, "data:image/svg+xml;base64," + c]));
   vm.runInNewContext(fs.readFileSync(__dirname + "/footer-layout.js", "utf8"), {
     window: { NetworkPartnerFlags: flags }, document, location, URL, requestAnimationFrame: f => f(),
     addEventListener: (name, f) => { listeners[name] = f; }, MutationObserver: class { observe() {} }
@@ -41,6 +42,9 @@ function fixture(domain, hash = "", lang = "hu", script = "") {
   assert.equal(section().querySelectorAll("p").at(-1).textContent, note.textContent, "original notes stay visible");
   assert.equal(vote.children[0].dataset.partnerFlag, "it", "vote flags are real images on the original control");
   assert.equal(count.textContent, "13 / 1000", "counts are untouched");
+  assert.equal(nativeFlag.loading, "eager", "native voting images load immediately");
+  assert.equal(nativeFlag.src, flags.es, "native voting image uses the embedded SVG");
+  assert.equal(nativeFlag.dataset.partnerFlag, "es");
   listeners.hashchange(); listeners.popstate();
   assert.equal(body.children.filter(n => n.dataset.networkFooterSection).length, 1, "scans cannot duplicate the footer");
   assert.equal(vote.children.length, 1, "vote flag replacement is idempotent");

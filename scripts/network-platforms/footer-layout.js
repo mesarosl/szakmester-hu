@@ -114,6 +114,13 @@
   function fixVoteFlags() {
     // Only replace a flag-only text span inside an existing button. Its handler,
     // name, count, storage and request stay on the original React control.
+    document.querySelectorAll("button img").forEach(img => {
+      const code = img.dataset.partnerFlag || img.src.match(/\/([a-z]{2})\.svg(?:[?#]|$)/)?.[1];
+      if (!flags[code]) return;
+      if (img.src !== flags[code]) img.src = flags[code];
+      img.loading = "eager";
+      img.dataset.partnerFlag = code;
+    });
     document.querySelectorAll("button span").forEach(span => {
       if (span.dataset.networkFooterVoteFlag) return;
       const text = span.textContent.trim();

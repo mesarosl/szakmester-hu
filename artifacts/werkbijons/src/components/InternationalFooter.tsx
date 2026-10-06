@@ -19,7 +19,7 @@ const sisterSites = [
   { flags: ["mk"], country: "Noord-Macedonië", name: "mojmajstor.eu/mk", href: "https://www.mojmajstor.eu/mk" },
 ];
 
-// Nederland is already served by WerkBijOns; these are the seven other countries
+// Nederland is already served by WerkBijOns; these are the expansion candidates
 // offered by the shared expansion poll.
 const candidates = [
   { code: "it", name: "Italië · mastrolavoro.it" },
@@ -29,6 +29,11 @@ const candidates = [
   { code: "be", name: "België" },
   { code: "no", name: "Noorwegen" },
   { code: "sk", name: "Slowakije" },
+  { code: "es", name: "Spanje" },
+  { code: "pt", name: "Portugal" },
+  { code: "dk", name: "Denemarken" },
+  { code: "bg", name: "Bulgarije" },
+  { code: "tr", name: "Turkije" },
 ] as const;
 
 type VoteSnapshot = { counts: Record<string, number>; voted: Record<string, boolean> };

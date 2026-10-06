@@ -1,0 +1,32 @@
+CRITICAL EXPANSION: INTERNATIONAL AUTOMATED CONTENT MACHINE WITH AGGRESSIVE SEO SCHEDULE
+Do not just translate pages. You must build a highly localized, auto-scheduling Content Engine that functions dynamically across ALL target countries and languages simultaneously.
+
+1. GEOGRAPHIC & LANGUAGE SCOPE:
+The system must dynamically detect the host via \$_SERVER['HTTP_HOST'] and serve unique, contextually rich, localized "Tips & Tricks" articles for the following regions:
+- Hungary (HU) -> Hungarian
+- Austria / Germany (AT / DE via fachmeister.eu) -> German
+- Netherlands (NL via werkbijons.eu) -> Dutch
+- Slovenia (SI) -> Slovenian
+- Croatia (HR via mojmajstor.eu / svjezeee.com) -> Croatian
+- Serbia (RS via sveze.rs) -> Serbian
+- Bosnia & Herzegovina (BA) -> Bosnian
+- Montenegro (ME) -> Montenegrin
+- North Macedonia (MK) -> Macedonian
+
+2. AGGRESSIVE CONTENT SCHEDULING LOGIC (Cron Job & DB Driven):
+Implement a publication scheduler queue in the database (`seo_articles_queue`) with the following strict timeline constraints per domain:
+- THE FIRST 3 DAYS: Automatically generate and publish exactly THREE (3) high-quality, unique SEO articles per day.
+- AFTER DAY 3: Automatically generate and publish exactly ONE (1) new high-quality SEO article every single day.
+- Create a localized automated background script (Cron job endpoint) that checks this queue and activates the posts precisely on time.
+
+3. HIGH-ENGAGEMENT ARTICLE STRUCTURE & VISUAL INTEGRATION:
+- Human-Like Depth: The articles cannot look like generic machine translations. They must be engaging, professional, and feel native to each specific country's local trading culture.
+- Dense Keyword Packaging: Incorporate local high-volume long-tail keywords based on our master dictionary (e.g., specific tools, regional materials, local permit requirements).
+- Visual Media Integration: Dynamically embed high-quality context-relevant image placeholders or integration hooks (e.g., Unsplash API keywords based on the trade category, like "carpentry", "roofing", "electrician") into the body of each article. Every tip and trick must feature at least 1-2 visually appealing images with alt-tags optimized for Google Images.
+
+4. AUTOMATIC CROSS-LINKING & SITEMAP SYNC:
+The moment an article goes live on a specific domain (e.g., mojmajstor.eu):
+- It must immediately update that domain's dynamic `sitemap.xml`.
+- It must inject cross-links leading straight to that specific region's active "Munka Börze" (Job Board) and the "Mesterkereső" (Directory) to immediately channel search engine traffic into real user sign-ups.
+
+Integrate this aggressive, localized scheduler and image-injected layout into the core TipsTricksService.php architecture now. Save the code and halt further execution until I review tomorrow.

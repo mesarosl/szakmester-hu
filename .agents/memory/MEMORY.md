@@ -16,6 +16,7 @@
 - [Testvéroldalak favicon-elvárása](sister-site-favicons.md) — a forgó ikon mindig az adott oldal nevének betűit mutassa; soha ne jelenjen meg helyette narancssárga négyzet.
 - [Desktop navigation detection](desktop-navigation-detection.md) — a live desktop screenshot may report no fine pointer; pointer-only CSS can hide the full menu.
 - [Shared expansion poll counts](cross-market-vote-counts.md) — static fetch mocks can hide real PHP vote endpoints; only server-backed tallies aggregate visitors.
+- [További bővítési célországok](expansion-market-plan.md) — a tulajdonos 2026-os tervében spanyol, portugál, dán, bolgár, görög és török szavazási jelölt is szerepel.
 - [Loopia upload baseline](loopia-upload-baseline.md) — compare live files before targeted FTPS releases; test query-aware static hash redirects on the live site.
 - [Éles vizuális referencia](live-visual-reference.md) — azonos megjelenés előtt a renderelt éles DOM legyen a közös referencia; a betöltött overlay még nem bizonyítja, hogy aktív.
 - [Közös országos UI ellenőrzése](shared-ui-verification.md) — újraépített deklarációk, valódi lapozóállapot és közvetlen régi regisztrációs útvonalak is kellenek.

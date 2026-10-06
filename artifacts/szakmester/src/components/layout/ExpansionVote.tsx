@@ -9,6 +9,11 @@ const COUNTRIES = [
   { code: "be", flag: "🇧🇪", name: "Belgium" },
   { code: "no", flag: "🇳🇴", name: "Norvégia" },
   { code: "sk", flag: "🇸🇰", name: "Szlovákia" },
+  { code: "es", flag: "🇪🇸", name: "Spanyolország" },
+  { code: "pt", flag: "🇵🇹", name: "Portugália" },
+  { code: "dk", flag: "🇩🇰", name: "Dánia" },
+  { code: "bg", flag: "🇧🇬", name: "Bulgária" },
+  { code: "tr", flag: "🇹🇷", name: "Törökország" },
 ] as const;
 
 const GOAL = 1000;
