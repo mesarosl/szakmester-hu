@@ -9,6 +9,12 @@ A közös országos felület változását ne tekintsd ellenőrzöttnek pusztán
 
 **How to apply:** Több országot használó közös komponensnél legyen külön közös-könyvtár és fogyasztói ellenőrzés. Az azonos specifikusságú régi lapozó CSS-t egy másodszori stílusimport felülírhatja; az illusztrált változatot külön, összetett osztályszelektorral és szűk képernyőn is ellenőrizd.
 
+Régi flex-alapos osztály megtartásával gridre váltott főoldali blokk örökölheti a korábbi keresztirányú igazítást; a sikeres képbetöltés mellett a képpanel és a választók magassága nulla lehet.
+
+**Why:** A román portál új képes blokkján a build és a hálózati ellenőrzés sikeres volt, de a régi középre igazítás miatt asztalon csak a cím maradt látható. A mobilos javítás önmagában nem oldotta meg az asztali összeomlást.
+
+**How to apply:** Elrendezési modell váltásakor az igazítást is határozd meg kifejezetten; abszolút pozicionált képtartalomnál a konténer tényleges szélességét és magasságát ellenőrizd mindkét nézetben. A helyi javítás képe nem helyettesíti a feltöltés utáni éles ellenőrzést.
+
 A régi és az újabb React-felület ugyanazon éles útvonalon eltérő adatforrást használhat. A külön overlay betöltése nem bizonyítja, hogy a látható szűrőt az vezérli.
 
 **Why:** A munkakeresői űrlap már az önálló szakmalistát mutatta, miközben a kereső meglévő React-panelje miatt az overlay nem aktiválódott, és a kereső még a mesterkatalógust használta.

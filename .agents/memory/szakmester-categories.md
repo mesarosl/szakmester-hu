@@ -11,6 +11,16 @@ Külön magyar kategóriarekordok azonos holland nevet és natív slugot kaphatn
 
 **How to apply:** A natív útvonalakat a régi és új rekordok együttesén ellenőrizd; névegyezésből ne következtess jóváhagyott kategóriaösszevonásra.
 
+## A főadmin kategóriakezelőjének elkülönítése
+
+A tulajdonos két külön főadminfület kér: „Mester Kategóriák” és „Munkás Kategóriák”. A meglévő alaplogika nem írható újra; a kezelő hozzáadott réteg legyen, kizárólag `admin` szerepkörnek. A kategóriák szerkesztése nem törölhet korábbi profiladatokat vagy azonosítási tokeneket.
+Korábban a tulajdonos a „Meglévő JSON/PHP tárolás (ajánlott)” megoldást választotta. A globális kategóriacsomaghoz ezt azóta felülírta a kizárólag központi szakmester.hu SQL-tárolást előíró irány; lásd central-category-architecture.md. A főadmin-kezelő jogosultsága a korábban engedélyezett hagyományos kategóriafülek hozzáférését nem szűkíti.
+
+**Why:** A tulajdonos ezt kifejezetten előírta az új kategóriakezelő követelményeiben, a szakmalisták összekeverése és az alapstruktúra felülírása ellen.
+A korábbi adattárolási választást az új központi SQL-irányig kellett követni; az új irány nem engedélyez külön országos adatbázisokat.
+
+**How to apply:** A két szakmalistát külön szerkeszd; név-, csoport-, sorrend-, szülő-, URL- és SEO-módosításkor az érintett nyilvános felületek és régi hivatkozások következményeit is kezeld. A „120-as lista” megnevezés önmagában nem ad jóváhagyott 120 szakmanevet.
+
 ## Európai munkakeresői szakmalista hatóköre
 
 Az európai szakma-, szezonális és digitális munkakörlista bővítését a tulajdonos kizárólag a munkakeresők szakmalistájába kérte. A mesterek kategóriakatalógusa nem bővül ettől.

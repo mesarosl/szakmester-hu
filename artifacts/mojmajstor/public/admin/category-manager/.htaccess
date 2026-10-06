@@ -1,0 +1,3 @@
+<FilesMatch "\.(lock|json)$">
+  Require all denied
+</FilesMatch>

@@ -1,6 +1,6 @@
 kind = "web"
 previewPath = "/dobrymistrz/"
-title = "dobrymistrz.pl — Wkrótce"
+title = "dobrymistrz.pl"
 description = "Lengyel indulás előtti bemutatóoldal, a Masterbun.ro bemutatójának megfelelő tartalommal és teljes, változatlan szakmakategória-hierarchiával. Nem a teljes piactér."
 version = "1.0.0"
 id = "artifacts/dobrymistrz"

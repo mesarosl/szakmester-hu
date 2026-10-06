@@ -7,7 +7,7 @@
     "hello": "tsx ./src/hello.ts",
     "seed:fagyi-recipes": "tsx ./src/seed-fagyi-recipes.ts",
     "seed:existing-data": "tsx ./src/seed-existing-data.ts",
-    "seed:szakmester-categories": "tsx ./src/seed-szakmester-categories.ts",
+    "seed:szakmester-categories": "php category-extension/run-central-seed.php --apply szakmester.hu",
     "dump:data": "tsx ./src/dump-szakmester-data.ts",
     "generate:nl-category-catalog": "tsx ./src/generate-dutch-category-catalog.ts",
     "test:worker-export": "tsx --test ./src/public-worker-export.test.ts",

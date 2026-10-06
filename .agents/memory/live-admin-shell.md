@@ -20,3 +20,9 @@ Az egységes országos adminfelület nem jelentheti az országos PHP-kezelők va
 **Why:** Az élő országos adminok eltérnek a helyi forrásoktól és egymástól; egyes országos kezelők külön, erősebb jogosultsági, kategória- és jóváhagyási őrökkel dolgoznak.
 
 **How to apply:** Az aktuális élő kezelőkre célzottan építsd rá a közös UI-t. A hiányzó műveleteket országonkénti tárolással és tényleges nyilvános felhasználással kösd be; ne kínálj működés nélküli menüpontot, és ne nevezd teljes egységesítésnek a keret elkészültét.
+
+Az interceptált szerkesztő API sikeres válasza és az akadálymentesítési pillanatkép találatszáma önmagában nem bizonyít működő böngészős szerkesztést. Eltérő képernyőkép vagy elakadó DOM-ellenőrzés mellett a CRUD-teszt nem tekinthető teljesítettnek.
+
+**Why:** A tesztböngésző külön adatmásolatot használó ellenőrzésén az elérhető API és a látszólag betöltött akadálymentesítési állapot ellenére a képernyőkép és a DOM-ellenőrzés nem volt összhangban. A valódi okot nem sikerült igazolni.
+
+**How to apply:** A hitelesítést és a tiltott kérések elutasítását valós éles lekérésekkel ellenőrizd; a szerkesztési próbákat külön adatmásolaton végezd. Bizonytalan böngészőállapotból ne írj éles adatot, és külön jelezd, ha csak a backend ellenőrzése sikerült.

@@ -1,8 +1,9 @@
 <?php
 declare(strict_types=1);
+if (is_file(__DIR__ . '/category-manager-worker-reference.php')) require_once __DIR__ . '/category-manager-worker-reference.php';
 /** The worker catalogue is independent of the master catalogue. No data writes here. */
 function workerProfessionRows(): array {
-    $rows = json_decode((string)@file_get_contents(dirname(__DIR__) . '/data/worker-professions.json'), true);
+    $rows = json_decode((string)@file_get_contents(function_exists('categoryManagerWorkerFile') ? categoryManagerWorkerFile('worker-professions.json') : dirname(__DIR__) . '/data/worker-professions.json'), true);
     if (!is_array($rows) || !array_is_list($rows) || !$rows) {
         throw new RuntimeException('A munkakeresői szakmalista jelenleg nem érhető el.');
     }
@@ -15,13 +16,14 @@ function workerProfessionRows(): array {
         }
         $seen[$row['slug']] = true;
     }
-    return $rows;
+    return function_exists('categoryManagerWorkerRows') ? categoryManagerWorkerRows($rows) : $rows;
 }
 function workerProfessionChildren(?string $parent = null): array {
-    $rows = json_decode((string)@file_get_contents(dirname(__DIR__) . '/data/worker-profession-specialties.json'), true);
+    $rows = json_decode((string)@file_get_contents(function_exists('categoryManagerWorkerFile') ? categoryManagerWorkerFile('worker-profession-specialties.json') : dirname(__DIR__) . '/data/worker-profession-specialties.json'), true);
     if (!is_array($rows) || !array_is_list($rows)) {
         throw new RuntimeException('A munkakeresői alirányok jelenleg nem érhetők el.');
     }
+    if (function_exists('categoryManagerWorkerRows')) { $rows=categoryManagerWorkerRows($rows,true); $parent=categoryManagerWorkerParent($parent); }
     return $parent === null ? $rows : array_values(array_filter($rows,
         static fn($row) => is_array($row) && ($row['parentSlug'] ?? null) === $parent));
 }
@@ -37,6 +39,7 @@ function workerProfessionLabel(string $slug): string {
     return $slug;
 }
 function validatedWorkerSpecialties(array $input): array {
+    if (function_exists('categoryManagerWorkerInput')) $input=categoryManagerWorkerInput($input);
     $active = workerProfessionActiveNames();
     $parents = $input['categorySlugs'] ?? [$input['categorySlug'] ?? null];
     if (!is_array($parents) || !array_is_list($parents) || !$parents || count($parents) > 20
@@ -52,7 +55,7 @@ function validatedWorkerSpecialties(array $input): array {
     }
     $available = [];
     foreach (workerProfessionChildren() as $child) {
-        if (is_array($child) && isset($active[$child['parentSlug'] ?? ''])
+        if (is_array($child) && ($child['isActive'] ?? true) && isset($active[$child['parentSlug'] ?? ''])
             && is_string($child['slug'] ?? null)) {
             $available[$child['parentSlug'] . '/' . $child['slug']] = $child;
         }

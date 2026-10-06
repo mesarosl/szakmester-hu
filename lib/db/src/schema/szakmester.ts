@@ -19,8 +19,9 @@ export const szakmesterCategoriesTable = pgTable("szakmester_categories", {
   nameDe: text("name_de").notNull().default(""),
   localizedNames: jsonb("localized_names").notNull().default({}),
   localizations: jsonb("localizations").notNull().default({}),
+  expansionKey: text("expansion_key"),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
-});
+}, (table) => [uniqueIndex("szakmester_categories_expansion_key_unique").on(table.expansionKey)]);
 
 // Additive hierarchy: existing category IDs, slugs and the three groups stay intact.
 export const szakmesterSubcategoriesTable = pgTable("szakmester_subcategories", {
@@ -34,9 +35,13 @@ export const szakmesterSubcategoriesTable = pgTable("szakmester_subcategories", 
   metaDescription: text("meta_description").notNull().default(""),
   localizedNames: jsonb("localized_names").notNull().default({}),
   localizations: jsonb("localizations").notNull().default({}),
+  expansionKey: text("expansion_key"),
   sortOrder: integer("sort_order").notNull().default(0),
   isActive: boolean("is_active").notNull().default(true),
-}, (table) => [uniqueIndex("szakmester_subcategory_parent_slug").on(table.parentId, table.slug)]);
+}, (table) => [
+  uniqueIndex("szakmester_subcategory_parent_slug").on(table.parentId, table.slug),
+  uniqueIndex("szakmester_subcategories_expansion_key_unique").on(table.expansionKey),
+]);
 
 export const insertSubcategorySchema = createInsertSchema(szakmesterSubcategoriesTable).omit({ id: true });
 export type Subcategory = typeof szakmesterSubcategoriesTable.$inferSelect;

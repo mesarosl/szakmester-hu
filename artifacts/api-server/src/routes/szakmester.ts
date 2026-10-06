@@ -13,6 +13,7 @@ import {
   szakmesterCategoryPagesTable,
 } from "@workspace/db";
 import { eq, desc, ilike, or, and, sql } from "drizzle-orm";
+import centralCategoriesRouter from "./central-categories.js";
 import {
   ListMastersQueryParams,
   GetMasterParams,
@@ -26,6 +27,7 @@ import {
 } from "@workspace/api-zod";
 
 const router = Router();
+router.use(centralCategoriesRouter);
 
 router.get("/masters", async (req, res) => {
   const parsed = ListMastersQueryParams.safeParse(req.query);

@@ -1,6 +1,6 @@
 kind = "web"
 previewPath = "/masterbun/"
-title = "masterbun.ro — În curând"
+title = "masterbun.ro"
 description = "Román nyelvű, indulás előtti tájékoztató kezdőoldal a Szakmester.hu változatlan kategóriáinak és alkategóriáinak román bemutatásával. Nem a teljes platform."
 version = "1.0.0"
 id = "artifacts/masterbun"

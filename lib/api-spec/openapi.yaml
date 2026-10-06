@@ -259,6 +259,41 @@ paths:
               schema:
                 type: array
                 items: { $ref: "#/components/schemas/Category" }
+  /szakmester/category-repository:
+    get:
+      operationId: getCentralCategoryRepository
+      tags: [szakmester-misc]
+      summary: Read translated categories from the single central Szakmester database
+      parameters:
+        - name: domain
+          in: query
+          schema:
+            type: string
+            enum: [szakmester.hu, fachmeister.eu, dobrymistrz.pl, masterbun.ro, werkbijons.eu, mastrolavoro.it, mojmajstor.eu, mesterek-szakemberek.hu]
+        - name: locale
+          in: query
+          schema:
+            type: string
+            enum: [hu, de, at, pl, ro, nl, it, hr, si, ba, me, mk, rsLat, rsCyr, rs-lat, rs-cyr]
+      responses:
+        "200":
+          description: Central records with stable core URLs and host-selected translations
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [core, locale, categories, subcategories]
+                properties:
+                  core: { type: string, enum: [szakmester.hu] }
+                  locale: { type: string }
+                  categories:
+                    type: array
+                    items: { $ref: "#/components/schemas/CentralCategory" }
+                  subcategories:
+                    type: array
+                    items: { $ref: "#/components/schemas/CentralCategory" }
+        "400":
+          description: Unknown domain or locale outside the selected host
   /szakmester/jobs:
     get:
       operationId: listJobs
@@ -439,6 +474,24 @@ paths:
 
 components:
   schemas:
+    CentralCategory:
+      type: object
+      required: [id, name, slug, localizedSlug, corePath, shortDescription, longDescription, metaTitle, metaDescription, sortOrder]
+      properties:
+        id: { type: integer }
+        parentId: { type: ["integer", "null"] }
+        parentSlug: { type: ["string", "null"] }
+        slug: { type: string }
+        localizedSlug: { type: string }
+        name: { type: string }
+        shortDescription: { type: string }
+        longDescription: { type: string }
+        metaTitle: { type: string }
+        metaDescription: { type: string }
+        sortOrder: { type: integer }
+        group: { type: ["string", "null"] }
+        icon: { type: ["string", "null"] }
+        corePath: { type: string }
     Master:
       type: object
       properties:

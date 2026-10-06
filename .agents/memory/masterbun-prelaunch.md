@@ -1,7 +1,15 @@
 ---
-name: Masterbun és Dobrymistrz indulás előtti korlát
-description: A román, lengyel és olasz domainekre kért ideiglenes tájékoztatók célja és a teljes platform publikálásának tiltása.
+name: Lengyel és román publikálási engedély, olasz indulási korlát
+description: PL/RO teljes nyilvános magyar mintájú oldal engedélyezett; az olasz bemutató korlátja és a beküldési szünet megmarad.
 ---
+
+## Aktuális engedély
+
+A tulajdonos a lengyel és román oldalon a szerveren lévő szakmester.hu teljes nyilvános oldalának helyi nyelvű másolatát kéri: „folytasd az osszes meglevo oldal javitasaval a lengyel aroman oldal hivatalos masolasaval a szakmester.hu oldal szerveren levo lap teljes felhelyezesevel csak helyi nyelvek szerint”.
+
+**Why:** Ez az új kérés felülírja a lengyel és román teljes nyilvános oldal korábbi publikálási tiltását.
+
+**How to apply:** A tényleges éles magyar megjelenés és működés legyen a referencia, ne újratervezett közelítés. A korábbi tájékoztató maradjon elérhető. A magyar oldalon is szünetelő regisztráció, beküldés és vásárlás ne induljon el ettől automatikusan. Az olasz oldal korábbi bemutató-korlátját ez nem oldja fel. Az alábbi PL/RO bemutató-only szabályok korábbi, ezzel felülírt kérések.
 
 A masterbun.ro-ra egyelőre csak román nyelvű „hamarosan indulunk” bemutatkozó oldal kerülhet. Az elkészült teljes weboldalt még nem szabad publikálni. A bemutató a legjobb román mesterek bemutatását, a munkák feladását és elvégzését, a romániai és európai munkakeresést, a mesterek hirdetéseit és a hirdetők termékeit árusító webshopot ismertesse tervezett szolgáltatásként.
 

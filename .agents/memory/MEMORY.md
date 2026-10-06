@@ -32,7 +32,7 @@
 - [Offline lokalizációk](offline-localization.md) — reasoning-tokenkeret és biztonságos checkpoint: külön tartalomtípusok azonosítói átfedhetnek.
 - [Országos írásmód egységessége](country-script-consistency.md) — az URL-ben választott szerb írásmód a teljes felületre vonatkozzon, ne csak a törzsre és a SEO-ra.
 - [Footer tartalmának megőrzése](footer-content-preservation.md) — a működő link és cím mellett az oldalszakaszokat is ellenőrizd; a szünet ne helyettesítse a tájékoztatót.
-- [Új országok indulás előtt](masterbun-prelaunch.md) — román/lengyel/olasz tájékoztató a Loopián; a teljes platform még nem publikálható, a meglévő kategóriák maradjanak.
+- [PL/RO teljes nyilvános másolat](masterbun-prelaunch.md) — a magyar mintájú lengyel/román publikáció engedélyezett; olasz bemutató-korlát és beküldési szünet megmarad.
 - [Megvett olasz domain](italian-domain.md) — a tulajdonos az olasz testvéroldalhoz a mastrolavoro.it domaint vette meg.
 - [Élő adminhéj ellenőrzése](live-admin-shell.md) — az izolált szerkesztőteszt nem bizonyítja a valódi mobilos szülőelrendezést vagy a PHP-munkamenet működését.
 - [Országos térképes keresési egyezés](national-map-parity.md) — főoldalon magyar mintájú térkép és kompakt szakmaválasztó; leírások csak a második, Kategóriák menüpont alatt.
@@ -50,3 +50,5 @@
 - [Nyilvános robotbejárás](public-crawling-before-launch.md) — a robotokat indulás előtt se tiltsd; novemberi jelentkezésfogadási tájékoztató, privát védelem és beküldési szünet megmarad.
 - [Palacsinta live target](palacsinta-live-target.md) — a palacsintaklub.hu WordPress nem igazolt célpontja a palacsinta.com React-admin frissítéseinek.
 - [Szerb cikkek két írásmóddal](dual-script-article-generation.md) — hosszú latin és cirill szöveg külön lépésben készüljön; ugyanaz a teljes cikk, egy napi cikkhely.
+- [Central category authority](central-category-architecture.md) — central Szakmester SQL only; satellites read translations, marketing nodes stay static.
+- [Nemzetközi szakmanevek](native-label-validation.md) — a fordítás azonos nevű is lehet; a névegyezés ne rejtsen el kész helyi kategóriákat.
