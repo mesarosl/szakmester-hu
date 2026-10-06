@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
-import { useCategoryGroups } from "@/lib/categories-live";
+import { useWorkerProfessionGroups as useCategoryGroups } from "@/lib/worker-professions-live";
 import { ShareButtons } from "@/components/shared/ShareButtons";
 
 const HUNGARIAN_COUNTIES = [

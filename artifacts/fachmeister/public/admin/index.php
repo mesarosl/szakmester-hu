@@ -169,8 +169,8 @@ function isAdmin(): bool   { $u = getAuthUser(); return $u && $u['role'] === 'ad
 function loggedIn(): bool  { return getAuthUser() !== null; }
 function canDo(string $p): bool {
     $u = getAuthUser();
+    if ($p === 'field-sales' && ($u = getAuthUser()) && in_array($u['role'], ['admin','moderator'], true)) return true;
     if (!$u) return false;
-    if ($p === 'field-sales' && $u['role'] === 'moderator') return true;
     if ($u['role'] === 'admin') return true;
     return in_array($p, $u['perms'], true) || in_array('all', $u['perms'], true);
 }
@@ -1959,8 +1959,8 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
   .approve-modal.show{display:flex}
   .approve-box{background:#fff;border-radius:1rem;padding:1.8rem;max-width:440px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3)}
 </style>
-<link rel="stylesheet" href="/css/admin-network.css?v=1">
-<script defer data-country="<?= defined('COUNTRY') ? htmlspecialchars((string)COUNTRY, ENT_QUOTES, 'UTF-8') : 'de' ?>" src="/js/admin-network.js?v=2"></script>
+<link rel="stylesheet" href="/css/admin-network.css?v=1"><link rel="stylesheet" href="/css/tips-paper-theme-2d24e0921843.css" data-country-tips-style="true">
+<script defer src="/js/tips-paper-theme-9a3cd51f5b03.js" data-country-tips-script="true"></script>
 </head>
 <body>
 
@@ -2773,6 +2773,7 @@ elseif ($tab === 'jobs'):
 // TIPPEK & TRÜKKÖK
 // ══════════════════════════════════════════════════════════════════════════════
 elseif ($tab === 'articles'):
+require __DIR__ . '/daily-tips-admin.php';
   $editA = ($action==='edit'||$action==='add') ? ($id ? current(array_filter($articles, fn($a) => $a['id']===$id)) ?: null : null) : null;
 ?>
 <div class="topbar">
@@ -2833,6 +2834,7 @@ elseif ($tab === 'articles'):
 // BANNEREK
 // ══════════════════════════════════════════════════════════════════════════════
 elseif ($tab === 'banners'):
+  require __DIR__ . '/ad-slider-admin.php';
   $editB = ($action==='edit'||$action==='add') ? ($id ? current(array_filter($banners, fn($b) => $b['id']===$id)) ?: null : null) : null;
 ?>
 <div class="topbar">
@@ -4496,7 +4498,7 @@ document.addEventListener('click', function(e) {
 });
 </script>
 
-</body>
+<script defer data-country="<?= defined('COUNTRY') ? htmlspecialchars((string)COUNTRY, ENT_QUOTES, 'UTF-8') : 'de' ?>" src="/js/admin-network.js?v=2"></script></body>
 </html>
 <?php
 
@@ -4523,8 +4525,8 @@ function showLogin(?string $err): void { ?>
   .role-pill{display:block;padding:.5rem;border:2px solid #e2e8f0;border-radius:.6rem;font-weight:700;font-size:.85rem;transition:.15s}
   .role-pills input:checked + .role-pill{border-color:#f97316;background:#fff7ed;color:#f97316}
 </style>
-<link rel="stylesheet" href="/css/admin-network.css?v=1">
-<script defer data-country="<?= defined('COUNTRY') ? htmlspecialchars((string)COUNTRY, ENT_QUOTES, 'UTF-8') : 'de' ?>" src="/js/admin-network.js?v=2"></script>
+<link rel="stylesheet" href="/css/admin-network.css?v=1"><link rel="stylesheet" href="/css/tips-paper-theme-2d24e0921843.css" data-country-tips-style="true">
+<script defer src="/js/tips-paper-theme-9a3cd51f5b03.js" data-country-tips-script="true"></script>
 </head>
 <body>
 <div class="card p-5">
@@ -4565,5 +4567,5 @@ document.querySelectorAll('input[name="login_role"]').forEach(r => {
   });
 });
 </script>
-</body></html>
+<script defer data-country="<?= defined('COUNTRY') ? htmlspecialchars((string)COUNTRY, ENT_QUOTES, 'UTF-8') : 'de' ?>" src="/js/admin-network.js?v=2"></script></body></html>
 <?php }

@@ -3,6 +3,12 @@ name: Tippek és trükkök cetlis iránya
 description: A tulajdonos által kért cetlis főoldali tippszakasz és annak képernyőfüggő elrendezése.
 ---
 
+A tippek kattintáskor felugró ablakban nyíljanak meg, ne szétnyíló kártyában. Ez a régi és a napi új tippekre egyaránt vonatkozik. Magyar autóabroncsos tippekben az önmagában álló „gumi” helyett „gumiabroncs” vagy „autóabroncs” szerepeljen.
+
+**Why:** A tulajdonos megismételte: „ezt a kezdetektől másképp beszéltük meg”; az önmagában álló „gumi” félreérthető magyarul.
+
+**How to apply:** Bezárható, Escape-pel is kezelhető modált használj minden tipprészletezőnél, az összes testvéroldalon. A magyar szóhasználatot a megjelenített régi és új tartalomban is ellenőrizd; a mesterek szakmaneveit ettől ne nevezd át.
+
 A főoldali Tippek és trükkök hat cetlijét nagy kijelzőn egymás mellett, telefonon több sorban kéri, a tippek szövege a lapokban legyen.
 
 Az éles szerveres megtekintés után a felhasználó elvetette a korábban jóváhagyott színes, görbülő Post-it irányt: túl színesnek és nem üzletiesnek találta. A jelenlegi kérése: „egyszerű négyzethálós, nem színes cetlik”. Ne térj vissza automatikusan a korábbi színes papírhatáshoz.

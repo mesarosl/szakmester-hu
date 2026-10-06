@@ -5,6 +5,14 @@ description: Melyik .htaccess direktívák okoznak 500-t Loopia shared hosting-o
 
 # Loopia .htaccess korlátok
 
+## Örökölt privát tiltás és ellenőrzés
+
+A magyar és német tárhely meglévő, Deny alapú admin-adatvédelme a privát fájlok közvetlen lekérésére HTTP 500-at ad, nem 403-at. Ezt az új almappa tiltásának cseréje sem oldja meg: a meglévő privát cikkállomány ugyanúgy 500-at adott. A szerveroldali fájlkezelés ettől még működik.
+
+**Why:** A privát lekérés elutasításának túl szűk státuszkód-ellenőrzése többször megállította az egyébként működő, aláírt API-t.
+
+**How to apply:** Ezeken a konkrét tárhelyeken külön bizonyítsd a privát fájl elérhetetlenségét és az aláírt API működését. Ne tekints általában minden 500-at helyes jogosultsági védelemnek; ne lazítsd a meglévő tiltást csak a státuszkód kedvéért.
+
 ## Szabály
 Loopia shared hosting-on csak az alapvető `RewriteEngine` + `RewriteRule` direktívák engedélyezettek `.htaccess`-ben. Az összetettebb direktívák 500-t okoznak.
 

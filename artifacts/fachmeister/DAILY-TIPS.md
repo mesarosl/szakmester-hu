@@ -1,0 +1,7 @@
+# fachmeister.eu – napi új tippek
+
+2026-10-06-tól az első három napon napi 3, utána napi 1 új tipp minden működő országos részre külön. Automatikus publikálás jóváhagyott; az utólagos javítás a magyar főadmin Tippek & Trükkök oldalán országválasztással, a német/balkáni adminokban a saját ország cikkfülén érhető el. A román/lengyel/holland oldalon nem aktivál új teljes piacteret vagy regisztrációt.
+
+Külön, védett napi tipptár, atomikus mentés, verzióütközés-védelem, idempotens dátum/slot és országra kötött jogosultság; a régi cikkek/piszkozatok érintetlenek. Minden kép optimalizált WebP, legfeljebb 1200×800 és 200 KiB; az adminos képcsere is újratömörít.
+
+Az időzítés csak a Replit háttérfeladat közzététele után folyamatos; az FTP-kiadás önmagában nem cron. Olaszország a DNS-hiba miatt nincs a működő országok között.

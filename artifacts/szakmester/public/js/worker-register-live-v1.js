@@ -46,7 +46,7 @@
     subcategoryController = new AbortController();
     const signal = subcategoryController.signal;
     try {
-      const response = await fetch(`/php/subcategories.php?parent=${encodeURIComponent(category.value)}`, { cache: "no-store", signal });
+      const response = await fetch(`/php/worker-profession-specialties.php?parent=${encodeURIComponent(category.value)}`, { cache: "no-store", signal });
       if (!response.ok) throw new Error("Az alkategóriák nem tölthetők be. Válasszon újra szakmát.");
       const rows = await response.json();
       if (!Array.isArray(rows) || !rows.every((item) => item && item.parentSlug === category.value && typeof item.slug === "string" && typeof item.name === "string")) throw new Error("Hibás alkategóriaadat.");
@@ -65,7 +65,7 @@
   async function loadLists() {
     try {
       const [categoryResponse, countryResponse] = await Promise.all([
-        fetch("/data/categories.json", { cache: "no-store" }),
+        fetch("/php/worker-professions.php", { cache: "no-store" }),
         fetch("/data/work-countries.json", { cache: "no-store" }),
       ]);
       if (!categoryResponse.ok || !countryResponse.ok) throw new Error("A szakmák vagy országok listája nem tölthető be. Frissítse az oldalt.");
@@ -82,6 +82,7 @@
           optgroup.append(new Option(row.name, row.slug));
         }
         if (optgroup.children.length) category.append(optgroup);
+          if (form.elements.experienceCategory) form.elements.experienceCategory.append(optgroup.cloneNode(true));
       }
       category.disabled = false;
       countryList.replaceChildren();
@@ -114,6 +115,7 @@
       county: form.elements.county.value,
       city: form.elements.city.value.trim(),
       categorySlugs: [category.value],
+      experienceCategorySlugs: form.elements.experienceCategory?.value ? [form.elements.experienceCategory.value] : [],
       subcategories: subcategory.value ? [{ parentSlug: category.value, slug: subcategory.value }] : [],
       workTypes,
       workerStatus: form.elements.workerStatus.value,

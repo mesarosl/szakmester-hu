@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
 import { ArrowLeft, ArrowRight, BriefcaseBusiness, Clock3, MapPin, RotateCcw, Search, SlidersHorizontal, UsersRound } from "lucide-react";
 import { useSeo } from "@/hooks/useSeo";
-import { useCategoryGroups, resolveCategoryLabel } from "@/lib/categories-live";
+import { resolveCategoryLabel } from "@/lib/categories-live";
+import { useWorkerProfessionGroups as useCategoryGroups } from "@/lib/worker-professions-live";
 import { CATEGORY_BASE_PATH } from "@/lib/category-paths";
 import { HU_SETTLEMENTS } from "@/lib/hu-settlements";
 import { WorkerSeekerPresentation } from "@/components/WorkerSeekerPresentation";
@@ -121,6 +122,25 @@ export function PausedWorkerSearch() {
   const [total, setTotal] = useState(0);
   const [resultsLoading, setResultsLoading] = useState(true);
   const [resultsError, setResultsError] = useState<string | null>(null);
+  const [linkedProfession] = useState(() => readQuery().get("profession"));
+  useEffect(() => {
+    if (!linkedProfession) return;
+    let active = true;
+    type LinkRow = { slug: string; parentSlug?: string; urlSlugs?: Record<string, string> };
+    Promise.all(["data/worker-professions.json", "data/worker-profession-specialties.json"].map(async path => {
+      const response = await fetch(`${import.meta.env.BASE_URL}${path}`, { cache: "no-store" });
+      if (!response.ok) throw new Error("A szakmai hivatkozás nem tölthető be.");
+      const rows: unknown = await response.json();
+      if (!Array.isArray(rows)) throw new Error("Hibás szakmai hivatkozás.");
+      return rows as LinkRow[];
+    })).then(([rows, children]) => {
+      const matches = (row: LinkRow) => row.slug === linkedProfession || Object.values(row.urlSlugs || {}).includes(linkedProfession);
+      const parent = rows.find(matches), child = parent ? undefined : children.find(matches);
+      const category = parent?.slug || child?.parentSlug;
+      if (active && category) setFilters(current => ({ ...current, category, subcategory: child?.slug || "" }));
+    }).catch(() => { if (active) setResultsError("A szakmai hivatkozás nem tölthető be."); });
+    return () => { active = false; };
+  }, [linkedProfession]);
   const categories = useMemo(() => groups.flatMap((group) => group.items), [groups]);
   const countryNames = useMemo(() => new Map(countries.map((country) => [country.code, country.name])), [countries]);
   const selectedCategory = categories.find((category) => category.id === filters.category);
@@ -178,7 +198,7 @@ export function PausedWorkerSearch() {
     }
     setSubcategoryLoading(true);
     setSubcategoryError(false);
-    fetch(`${import.meta.env.BASE_URL}php/subcategories.php?parent=${encodeURIComponent(filters.category)}`, {
+    fetch(`${import.meta.env.BASE_URL}php/worker-profession-specialties.php?parent=${encodeURIComponent(filters.category)}`, {
       cache: "no-store",
       signal: controller.signal,
     })

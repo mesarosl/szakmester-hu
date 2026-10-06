@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { CategoryIcon } from "@/lib/categoryIcons";
-import { CATEGORY_GROUPS, MUNKAKERESO_SPECIALTIES as SPECIALTIES_LIST } from "@/lib/categories";
+import { CATEGORY_GROUPS, MUNKAKERESO_SPECIALTIES as SPECIALTIES_LIST } from "@/lib/worker-professions";
 import { ShareButtons } from "@/components/shared/ShareButtons";
 import { ALL_BUNDESLAENDER } from "@/lib/de-at-settlements";
 import { HungarianCrossmarketWorkers } from "@/components/HungarianCrossmarketWorkers";

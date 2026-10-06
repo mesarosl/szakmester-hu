@@ -1,0 +1,18 @@
+{
+  "startDate": "2026-10-06",
+  "initialDays": 3,
+  "initialTipsPerDay": 3,
+  "ongoingTipsPerDay": 1,
+  "scope": "each-functioning-country-site",
+  "automaticPublicationApproved": true,
+  "adminEditingRequired": true,
+  "images": {
+    "optimizeBeforePublication": true,
+    "format": "webp",
+    "maxWidth": 1200,
+    "maxHeight": 800,
+    "maxBytes": 204800,
+    "stripMetadata": true,
+    "doNotEnlarge": true
+  }
+}

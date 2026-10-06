@@ -1867,3 +1867,17 @@ mtime_ms = 1791204273849
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/70f8ad19-f096-43a2-87a6-65cf737a1fe0/63501c4e-352d-40bc-ba79-dfaf35ffa2eb"
 storage_version_token = "1791204441481478"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "dBUqYGnAb-3avmXwtEszr"
+uri = "file://docs/munkakeresoi-szakmalista-jovahagyas.html"
+type = "html"
+title = "Munkakeresői szakmalista – 73 munkakör jóváhagyásra"
+description = "A teljes magyar szakmalista és besorolás, az alirányok, a két elírás javasolt javítása és a meglévő adatok megőrzésének feltételei. Csak a munkakeresők felületeit érinti; még nincs beépítve."
+logical_id = "c9cc2d81-4050-4dce-8a40-f526344f626b"
+content_hash = "sha256:9bbeecda423b61d74fc673e37a9664a9d9eb997e90b845e7a463d3dc75a668af"
+size = 10850
+mtime_ms = 1791287512953
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/c9cc2d81-4050-4dce-8a40-f526344f626b/52d4669d-3d87-437a-b3c2-1d92ece085dd"
+storage_version_token = "1791287541513246"
+content_type = "text/html"

@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { Link } from "wouter";
 import { useSeo } from "@/hooks/useSeo";
 import { Check, ChevronRight, ChevronLeft, Shield, Eye, EyeOff, Briefcase, MapPin, Mail, Lock, Phone, ChevronDown } from "lucide-react";
-import { MUNKAS_CATEGORIES as CATEGORIES } from "@/lib/categories";
+import { MUNKAS_CATEGORIES as CATEGORIES } from "@/lib/worker-professions";
 import { CategoryIcon } from "@/lib/categoryIcons";
 import { searchSettlements } from "@/lib/de-at-settlements";
 

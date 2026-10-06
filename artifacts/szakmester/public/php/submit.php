@@ -311,7 +311,7 @@ function nl() { return "\n"; }
 
 // The same Loopia catalogue used by the public selectors and the PHP admin.
 if (in_array($type, ['job', 'register-master', 'register-worker'], true)) {
-    $catalogue = json_decode((string)@file_get_contents(__DIR__ . '/../data/categories.json'), true);
+    $catalogue = json_decode((string)@file_get_contents(__DIR__ . '/../data/' . ($type === 'register-worker' ? 'worker-professions.json' : 'categories.json')), true);
     if (!is_array($catalogue) || !$catalogue) {
         http_response_code(503);
         echo json_encode(['error' => 'A kategóriák jelenleg nem érhetők el. Próbálja újra később.'], JSON_UNESCAPED_UNICODE);
@@ -357,7 +357,9 @@ if (in_array($type, ['job', 'register-master', 'register-worker'], true)) {
                 ]);
                 $data['subcategories'] = $specialties['subcategories'];
             } elseif ($type === 'register-worker') {
-                $specialties = validatedMasterSpecialties([
+                require_once __DIR__ . '/worker-professions-core.php';
+                $data['experienceCategorySlugs'] = validatedWorkerExperience($data['experienceCategorySlugs'] ?? []);
+                $specialties = validatedWorkerSpecialties([
                     'categorySlugs' => $data['categorySlugs'],
                     'subcategories' => $data['subcategories'] ?? [],
                 ]);
@@ -385,6 +387,7 @@ if (in_array($type, ['job', 'register-master', 'register-worker'], true)) {
 
 if ($type === 'register-worker') {
     $fullName = trim($data['firstName'] . ' ' . $data['lastName']);
+    $workerExperienceCategorySlugs = $data['experienceCategorySlugs'] ?? [];
     $photoId = $data['photoId'] ?? null;
     $iconId = $data['iconId'] ?? null;
     $data = [

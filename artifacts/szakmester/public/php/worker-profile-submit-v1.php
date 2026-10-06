@@ -431,7 +431,7 @@ function workerProfileSubmitV1AllowSubmission(?string $ip = null, ?string $admin
 
 function workerProfileSubmitV1CategoryData(array &$data): array
 {
-    $cataloguePath = __DIR__ . '/../data/categories.json';
+    $cataloguePath = __DIR__ . '/../data/worker-professions.json';
     $catalogue = json_decode((string)@file_get_contents($cataloguePath), true);
     if (!is_array($catalogue) || !$catalogue) {
         throw new RuntimeException('A kategóriák jelenleg nem érhetők el. Próbálja újra később.');
@@ -454,8 +454,8 @@ function workerProfileSubmitV1CategoryData(array &$data): array
             }
         }
     }
-    require_once __DIR__ . '/master-specialties.php';
-    $specialties = validatedMasterSpecialties([
+    require_once __DIR__ . '/worker-professions-core.php';
+    $specialties = validatedWorkerSpecialties([
         'categorySlugs' => $data['categorySlugs'],
         'subcategories' => $data['subcategories'],
     ]);

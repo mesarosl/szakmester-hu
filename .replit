@@ -1,8 +1,13 @@
 modules = ["nodejs-24", "python-3.11", "php-8.4", "postgresql-16"]
 
 [deployment]
-router = "application"
-deploymentTarget = "autoscale"
+deploymentTarget = "scheduled"
+build = ["pnpm", "--filter", "@workspace/scripts...", "install", "--frozen-lockfile", "--prod=false"]
+run = ["node", "scripts/daily-tips/run.cjs"]
+
+[[deployment.schedule]]
+cronExpression = "15 9 * * *"
+timezone = "Europe/Vienna"
 
 [deployment.postBuild]
 args = ["pnpm", "store", "prune"]
@@ -42,6 +47,10 @@ externalPort = 3001
 [[ports]]
 localPort = 20131
 externalPort = 4200
+
+[[ports]]
+localPort = 21092
+externalPort = 8000
 
 [[ports]]
 localPort = 22750

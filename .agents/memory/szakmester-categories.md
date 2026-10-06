@@ -11,7 +11,16 @@ Külön magyar kategóriarekordok azonos holland nevet és natív slugot kaphatn
 
 **How to apply:** A natív útvonalakat a régi és új rekordok együttesén ellenőrizd; névegyezésből ne következtess jóváhagyott kategóriaösszevonásra.
 
+## Európai munkakeresői szakmalista hatóköre
+
+Az európai szakma-, szezonális és digitális munkakörlista bővítését a tulajdonos kizárólag a munkakeresők szakmalistájába kérte. A mesterek kategóriakatalógusa nem bővül ettől.
+
+**Why:** A tulajdonos a külön rákérdezésre a „Csak a munkakeresők szakmalistájában” választ jelölte meg.
+
+**How to apply:** A munkakeresői listát válaszd el a mesterkatalógustól, és őrizd meg a régi választások kompatibilitását. A tulajdonos a részletes 73-as jegyzéket is jóváhagyta: Ház 21, Autó 18, Egyéb 34; ez a céljegyzék, nem 73 kötelezően új rekord. A két jóváhagyott javítás „Targoncavezető” és „Gyári szalagmunkás”. Full-stack/Frontend/Backend programozói, hideg-/melegburkolás burkolói alirány. A perjeles párok együtt maradnak; autólakatos és karosszérialakatos nem vonható össze automatikusan. E jegyzék megvalósításához nem kell újabb listajóváhagyás; további szakmákhoz igen.
+
 ## Rule
+
 When the owner's category-count label differs from their literal list, use the entire literal list, without padding, substituting professions or silently correcting uncertain wording.
 
 **Why:** The owner explicitly insisted on their exact list, not a suggested replacement list. Their count label was approximate.

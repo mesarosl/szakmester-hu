@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { Link } from "wouter";
 import { useSeo } from "@/hooks/useSeo";
 import { Check, ChevronRight, ChevronLeft, Shield, Eye, EyeOff, Briefcase, MapPin, Mail, Phone, ChevronDown } from "lucide-react";
-import { useCategoryGroups } from "@/lib/categories-live";
+import { useWorkerProfessionGroups as useCategoryGroups } from "@/lib/worker-professions-live";
 import { CategoryGlyph } from "@/components/categories/CategoryGlyph";
 import { searchSettlements } from "@/lib/hu-settlements";
 
@@ -347,7 +347,7 @@ export function MunkakersoRegisztracio() {
     const selected = form.categories;
     setSubcategoryError(null);
     Promise.all(selected.map(async (parent) => {
-      const response = await fetch(`${import.meta.env.BASE_URL}php/subcategories.php?parent=${encodeURIComponent(parent)}`, { cache: "no-store" });
+      const response = await fetch(`${import.meta.env.BASE_URL}php/worker-profession-specialties.php?parent=${encodeURIComponent(parent)}`, { cache: "no-store" });
       if (!response.ok) throw new Error("Az alkategóriák nem érhetők el.");
       const rows = await response.json();
       if (!Array.isArray(rows)) throw new Error("Hibás alkategória-adatok.");

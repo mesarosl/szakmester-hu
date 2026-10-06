@@ -69,7 +69,7 @@
     subRequest = new AbortController();
     const signal = subRequest.signal;
     try {
-      const response = await fetch(`/php/subcategories.php?parent=${encodeURIComponent(category)}`, { cache: "no-store", signal });
+      const response = await fetch(`/php/worker-profession-specialties.php?parent=${encodeURIComponent(category)}`, { cache: "no-store", signal });
       if (!response.ok) throw new Error("Az alkategóriák nem tölthetők be.");
       const rows = await response.json();
       if (!Array.isArray(rows) || !rows.every((row) => row && row.parentSlug === category && typeof row.slug === "string" && typeof row.name === "string")) throw new Error("Hibás alkategóriaadat.");
@@ -92,7 +92,7 @@
     options(countrySelect, "Országok betöltése…", []);
     try {
       const [catsResponse, countriesResponse] = await Promise.all([
-        fetch("/data/categories.json", { cache: "no-store" }),
+        fetch("/php/worker-professions.php", { cache: "no-store" }),
         fetch("/data/work-countries.json", { cache: "no-store" }),
       ]);
       if (!catsResponse.ok || !countriesResponse.ok) throw new Error("A kategóriák vagy országok nem tölthetők be.");
@@ -116,9 +116,20 @@
       categorySelect.disabled = false;
       options(countrySelect, "Bármely ország", countries.map((row) => [row.code, row.name]));
       const saved = params();
-      categorySelect.value = categoryNames.has(saved.get("category")) ? saved.get("category") : "";
+      const professionSlug = saved.get("profession");
+      let linked = professionSlug ? active.find(row => row.slug === professionSlug || Object.values(row.urlSlugs || {}).includes(professionSlug)) : null;
+      let linkedSpecialty = "";
+      if (professionSlug && !linked) {
+        const response = await fetch("/data/worker-profession-specialties.json", { cache: "no-store" });
+        if (!response.ok) throw new Error("A szakmai alirányok nem tölthetők be.");
+        const choices = await response.json();
+        if (!Array.isArray(choices)) throw new Error("Hibás szakmai aliránylista.");
+        const child = choices.find(row => row.slug === professionSlug || Object.values(row.urlSlugs || {}).includes(professionSlug));
+        if (child) { linked = active.find(row => row.slug === child.parentSlug); linkedSpecialty = child.slug; }
+      }
+      categorySelect.value = linked?.slug || (categoryNames.has(saved.get("category")) ? saved.get("category") : "");
       countrySelect.value = countryNames.has(saved.get("country")) ? saved.get("country") : "";
-      await loadSubcategories(categorySelect.value, saved.get("subcategory") || "");
+      await loadSubcategories(categorySelect.value, saved.get("subcategory") || linkedSpecialty || "");
       summary();
     } catch (e) {
       if (panel !== host || !panel.isConnected) return;

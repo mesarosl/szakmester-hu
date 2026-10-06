@@ -2,7 +2,11 @@
 
 ## Aktuális tulajdonosi utasítás
 
-Az első három napon naponta 3 új tipp, utána automatikusan naponta 1 új tipp készüljön minden működő oldalra. A tulajdonos ezt az utasítást megismételte és rögzíteni kérte. Ez felváltja a korábbi, általános megállítási szándékot a napi tartalomkészítés tekintetében, de nem jelenti, hogy az időzítő már fut: a kód továbbra is inaktív. Az indulás és az automatikus nyilvános közzététel módját külön kell meghatározni.
+Az első három napon naponta 3 új tipp, utána automatikusan naponta 1 új tipp készüljön minden működő országos oldalra. A jóváhagyott kezdőnap 2026-10-06: október 6–8. napi 3, október 9-től napi 1. A tulajdonos jóváhagyta az automatikus nyilvános megjelenést, és előírta az adminból történő utólagos javítás lehetőségét. Ez felváltja a korábbi általános megállítási szándékot a napi tartalomkészítés tekintetében, de nem jelenti, hogy az időzítő már fut: a régi motor továbbra is inaktív, és még nincs működő szolgáltató/adattárolási/admin-bekötés vagy telepített napi háttérfeladat.
+
+A jóváhagyott szabályok géppel olvashatóan az `owner-policy.json` fájlban szerepelnek. A külön `optimize-image.cjs` segéd minden elfogadott képet WebP-re alakít, legfeljebb 1200×800-as befoglaló méretre, legfeljebb 200 KiB-ra, felbontásnövelés nélkül; eltávolítja az eredeti metaadatokat. Nem publikál túl nagy vagy túlságosan lerontott képet. Ez a segéd még nem része az éles adminfeltöltésnek vagy a napi generálásnak.
+
+Az alábbi régi domainenkénti, országok között váltakozó keret nem teljesíti az új, minden országos oldalra külön vonatkozó utasítást. Bekötés előtt ezt is módosítani kell; a régi konfigurációt nem szabad pusztán `enabled=true` kapcsolással aktiválni.
 
 **Tulajdonosi megállítás:** a csatolt munkaleírás kéri a kód mentését, majd a futtatás leállítását a következő felülvizsgálatig. Nincs telepített cron, adatbázis-migráció, API-hívás, cikkgenerálás, éles feltöltés vagy automatikus aktiválási időpont. A jelenlegi cikkek, adminok, útvonalak, sitemapek és indulási szünetek változatlanok.
 

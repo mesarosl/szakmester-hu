@@ -546,7 +546,7 @@
   const registrationCountySelect = registerForm.elements.county;
   for (const county of counties) registrationCountySelect.add(new Option(county, county));
   async function loadSubcategories(parent) {
-    const response = await fetch(`/php/subcategories.php?parent=${encodeURIComponent(parent)}`, {
+    const response = await fetch(`/php/worker-profession-specialties.php?parent=${encodeURIComponent(parent)}`, {
       method: "GET",
       credentials: "same-origin",
       cache: "no-store",
@@ -668,7 +668,7 @@
     submitButton.disabled = true;
     try {
       const [categoryResponse, countryResponse] = await Promise.all([
-        fetch("/data/categories.json", { cache: "no-store" }),
+        fetch("/php/worker-professions.php", { cache: "no-store" }),
         fetch("/data/work-countries.json", { cache: "no-store" }),
       ]);
       if (!categoryResponse.ok || !countryResponse.ok) {

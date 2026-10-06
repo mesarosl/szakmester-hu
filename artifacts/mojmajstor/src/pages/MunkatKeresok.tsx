@@ -8,7 +8,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { CategoryIcon } from "@/lib/categoryIcons";
-import { CATEGORY_GROUPS, MUNKAKERESO_SPECIALTIES as SPECIALTIES_LIST } from "@/lib/categories";
+import { CATEGORY_GROUPS, MUNKAKERESO_SPECIALTIES as SPECIALTIES_LIST } from "@/lib/worker-professions";
 import { ShareButtons } from "@/components/shared/ShareButtons";
 import { getMojMajstorCountry, WORK_SUBMISSION_COPY } from "@/lib/country";
 

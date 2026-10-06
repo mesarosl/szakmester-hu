@@ -9,6 +9,18 @@ A közös országos felület változását ne tekintsd ellenőrzöttnek pusztán
 
 **How to apply:** Több országot használó közös komponensnél legyen külön közös-könyvtár és fogyasztói ellenőrzés. Az azonos specifikusságú régi lapozó CSS-t egy másodszori stílusimport felülírhatja; az illusztrált változatot külön, összetett osztályszelektorral és szűk képernyőn is ellenőrizd.
 
+A régi és az újabb React-felület ugyanazon éles útvonalon eltérő adatforrást használhat. A külön overlay betöltése nem bizonyítja, hogy a látható szűrőt az vezérli.
+
+**Why:** A munkakeresői űrlap már az önálló szakmalistát mutatta, miközben a kereső meglévő React-panelje miatt az overlay nem aktiválódott, és a kereső még a mesterkatalógust használta.
+
+**How to apply:** A látható választót és a tényleges hálózati adatforrását ellenőrizd. Közös listák szétválasztásakor a komponensen kívüli származtatott listákat is válaszd szét; a mesterek állandói maradjanak változatlanok.
+
+A főoldali mesterkereső külön kategóriapillanatképe eltérhet a nyilvános/admin által kezelt szakmalistától: a kategóriaoldal működése önmagában nem igazolja a főoldali választó teljességét.
+
+**Why:** A magyar és holland főoldali választó 139 kategóriát kínált, miközben a hozzájuk tartozó, már meglévő országos jegyzék 195 elemet tartalmazott. A magyar exportot a holland országos nevek helyére másolni hibás javítás lett volna.
+
+**How to apply:** Minden ország főoldali választóját külön hasonlítsd össze annak hiteles, helyi nyelvű katalógusával; őrizd meg a meglévő azonosítókat és nevet, és a még nem jóváhagyott országos listát ne bővítsd más ország adataival.
+
 A mobilos grid-felülírás specifikussága érje el az asztali szabályét; a betöltött képek száma nem bizonyítja a szövegek olvashatóságát.
 
 **Why:** A láblécben mind a 13 zászló betöltődött és nem volt vízszintes túlcsordulás, de egy erősebb asztali szabály megtartotta a képek kétsoros elhelyezését. A zászlók ráfedtek az országnévre; ezt csak a tényleges mobilképen lehetett észrevenni.
