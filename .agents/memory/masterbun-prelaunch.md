@@ -17,6 +17,12 @@ A teljes lengyel és román másolatot szekciónként és az alrészek tartalmá
 
 **How to apply:** A fordítás előtt legyen tételes magyar tartalmi referencia: szekció, sorrend, alrészek, hivatkozások, vezérlők és felugró tartalom. A megfelelést külön kell bizonyítani a lengyel és román éles felületen; a sikeres build, betöltődés vagy kategóriaszám nem helyettesíti ezt. A meglévő lengyel vagy román többlettartalom törléséhez továbbra is kifejezett jóváhagyás kell.
 
+A román másolat ellenőrzése sorrendben haladjon: először a teljes főoldal, csak annak igazolt egyezése után a második menüpont, majd a többi menüpont és oldal.
+
+**Why:** A tulajdonos megismételte, hogy a szerveren lévő magyar oldal teljes, nem rövidített román megfelelőjét kéri, és előbb a főoldal teljes elkészítését és ellenőrzését várja.
+
+**How to apply:** A főoldali képek, reklámok, térkép, szakmalista, tippek, magyarázatok és felugró tartalom is a megfelelési feltétel része. Hiányzó blokk mellett ne lépj tovább belső oldalakra, és ne állítsd, hogy kész a másolat.
+
 A masterbun.ro-ra egyelőre csak román nyelvű „hamarosan indulunk” bemutatkozó oldal kerülhet. Az elkészült teljes weboldalt még nem szabad publikálni. A bemutató a legjobb román mesterek bemutatását, a munkák feladását és elvégzését, a romániai és európai munkakeresést, a mesterek hirdetéseit és a hirdetők termékeit árusító webshopot ismertesse tervezett szolgáltatásként.
 
 **Why:** A tulajdonos kifejezetten különválasztotta az újonnan megvett román domain ideiglenes bemutatását az elkészült teljes oldal élesítésétől.

@@ -1,0 +1,182 @@
+{
+  "source": "https://www.szakmester.hu/",
+  "capturedAt": "2026-10-07T01:20:37.438Z",
+  "files": [
+    {
+      "path": "index.html",
+      "sha256": "7a0622634a83a610141ab5ec64e09eedb9a9d4173f6ca0e2bb84a1b0beaacce4",
+      "bytes": 477018
+    },
+    {
+      "path": "assets/index.static-CN2k2_hd-italian-name-6491af1cefee-expansion-43e86689ac65.js",
+      "sha256": "918fd053a0a658cfc50119bde58b7c3b3096a02529ba4d4b98d549b2d59d4b17",
+      "bytes": 2124128
+    },
+    {
+      "path": "assets/index-DZWKaadK.css",
+      "sha256": "9866c5a2926e09ad2c072a37402d9510ff97bdb9324eec9e7a0937047dde5806",
+      "bytes": 347984
+    },
+    {
+      "path": "css/banner-studio.css",
+      "sha256": "7e3b41f7591b37ceb5b807f9367a333962d8dc17ca6125ae025161ea40bd56bf",
+      "bytes": 22729
+    },
+    {
+      "path": "css/ad-slider-trial.css",
+      "sha256": "f5b4feda52c53986cc7718a3eb7e6f8b228a5a471ec9e989708f42366008a692",
+      "bytes": 21057
+    },
+    {
+      "path": "css/home-tips-trial-7b6a64d3fc87.css",
+      "sha256": "7b6a64d3fc8749a6c507fca369a670e3c83597266931438a9f1e0c3940807573",
+      "bytes": 12628
+    },
+    {
+      "path": "css/tips-paper-theme-2d24e0921843.css",
+      "sha256": "2d24e0921843c458dd7e04513bf84e0eb4ef3208d5bbc8b0e2a26daaf3e76a99",
+      "bytes": 3792
+    },
+    {
+      "path": "js/tips-paper-theme-9a3cd51f5b03.js",
+      "sha256": "9a3cd51f5b03a9c4dcfc2955c7e2f98e6bcd04a5400d10d196bbd797f1fb86e6",
+      "bytes": 24519
+    },
+    {
+      "path": "css/tyre-guide-0fd9834442fe.css",
+      "sha256": "0fd9834442fe55fe915df79ca71add0b73398edc6bc8b995e623388512a269d6",
+      "bytes": 2313
+    },
+    {
+      "path": "js/tyre-guide-a97575d8edae.js",
+      "sha256": "a97575d8edaed805cbcaa629a18868cf6b73207c2bd6bc0f0e1042d6639a1459",
+      "bytes": 31657
+    },
+    {
+      "path": "css/daily-tips-d03d50edbb8a.css",
+      "sha256": "d03d50edbb8ab16be7de3aeb0adb357677f4f5f811fcec84984756fd5f0e0e51",
+      "bytes": 2241
+    },
+    {
+      "path": "js/daily-tips-6f9935da2e15.js",
+      "sha256": "6f9935da2e15dedaff7586e9edde1b0b83309eb55c215c7be054d054659a63ea",
+      "bytes": 13699
+    },
+    {
+      "path": "css/home-middle-live-v1.css",
+      "sha256": "c6219d2a4a0caf30d134270e086170cf83f3b79c064ba59a50d83abeec00be94",
+      "bytes": 4865
+    },
+    {
+      "path": "php/content-protection/content-protection.css",
+      "sha256": "96607099a62812725286358d6eaf2f7ef6d602f720f28a7968ded432710a3788",
+      "bytes": 907
+    },
+    {
+      "path": "php/content-protection/content-protection.js",
+      "sha256": "4b9f7c45a9c3ba5318f1b8fa2f9f6b84064c4d724de7925c0b535fd93b49fd61",
+      "bytes": 4386
+    },
+    {
+      "path": "js/munkaborze-presentation-live-v1.js",
+      "sha256": "4ea887889b4da1156a147c5e6a4013709f3e5a726d61304e7cdef986f2477e22",
+      "bytes": 10586
+    },
+    {
+      "path": "js/master-registration-presentation-live-v2.js",
+      "sha256": "6752cd6b1fe5d99532aa45fe7d78c84aff1480497b7c8c0e549671d74859f28a",
+      "bytes": 18778
+    },
+    {
+      "path": "js/information-hub-live-v1.js",
+      "sha256": "039520750a59771126f08d749158dd919d08cfb14e88efcc2c50b45ce88ee42d",
+      "bytes": 42362
+    },
+    {
+      "path": "js/banner-studio-text.js",
+      "sha256": "b3b3d6906564dce98b61cc9e720a8cfca73d53aaa6cff676fd1f63caaed7c618",
+      "bytes": 2541
+    },
+    {
+      "path": "js/ad-slider-trial.js",
+      "sha256": "23501e9d0633161a62ce90082223548d52986aa4405fc59272283d6bec367b5c",
+      "bytes": 21903
+    },
+    {
+      "path": "js/banner-studio-live.js",
+      "sha256": "e5b32e074ed1e827743bd357ce1a23dfb20a15aadacfecc08bb55477851e9af6",
+      "bytes": 23223
+    },
+    {
+      "path": "js/network-ad-slider.js",
+      "sha256": "53e3843ab2d815ac04798ec2b8f9c9f4853118527335f1e6cd76bb83d4274c62",
+      "bytes": 14685
+    },
+    {
+      "path": "js/home-tips-trial-1c4716195f80.js",
+      "sha256": "1c4716195f802ec7c6cbb93b63b99a6756e6f5b8eed62d078121cd8c805fb786",
+      "bytes": 28848
+    },
+    {
+      "path": "js/master-video-bootstrap-2af0315f59ec073e.js",
+      "sha256": "2af0315f59ec073e73f237294ce8d37c94d3c12fbc9d3056d63a500840747207",
+      "bytes": 8489
+    },
+    {
+      "path": "js/master-onboarding-bootstrap-1771b8704e35723e.js",
+      "sha256": "1771b8704e35723e4a31d34befacc2ea4587fe3fabad4df8f9d52f0dd0bc017e",
+      "bytes": 1985
+    },
+    {
+      "path": "js/network-partner-flags-834ad9f355d4051f.js",
+      "sha256": "834ad9f355d4051f04c77bcddaf62a48775837dbdd3399aeec0effe96476b2f8",
+      "bytes": 542535
+    },
+    {
+      "path": "js/master-subcategory-live-v1.js",
+      "sha256": "ff94efac561d6a61aa6a2cd85ef007b06f679c3eac45b514874b14cc68700a55",
+      "bytes": 8261
+    },
+    {
+      "path": "css/job-search-live-v1.css",
+      "sha256": "9c389bce02e0baf5e9233f4c190e414f681dbf0674914335719ebbd3bc9ffdaf",
+      "bytes": 5122
+    },
+    {
+      "path": "js/job-search-live-v1.js",
+      "sha256": "7fe583efc0bca26289ca6468d0707ed64d1bd9883547ab250e945abec22df44b",
+      "bytes": 10998
+    },
+    {
+      "path": "css/worker-search-live-v1.css",
+      "sha256": "f93c9c9b9d68921a0f1209a392adf8afe0e0fff463562323c6cb51c738c6d7d2",
+      "bytes": 1102
+    },
+    {
+      "path": "js/worker-search-live-v1.js",
+      "sha256": "e5c7d987e38eca587b443be095bb2d204fc050e14b660bef0b7ba13fec81fac2",
+      "bytes": 16373
+    },
+    {
+      "path": "js/home-hero-zoom.js",
+      "sha256": "9052d54861b8d0dce7a3b3f7508b3df8c0a7333b62b7dd0b358aeb4e83f90958",
+      "bytes": 4281
+    },
+    {
+      "path": "js/home-middle-live-v1.js",
+      "sha256": "f782ec883b941a26386e7b302cdf9f2d0fd78db5e688dcd0b3c9e8ee1c00fd07",
+      "bytes": 4898
+    },
+    {
+      "path": "js/insurance-bottom-live-v1.js",
+      "sha256": "2e53b537ae0d83edcb8bbf434bcffa12a5cc33150b1f76b75e2a58df0dde60b4",
+      "bytes": 825
+    },
+    {
+      "path": "php/category-extension/glyphs.js",
+      "sha256": "5e34a4d0a208c68874ff6bd87adc3b4bb257d6726f902fda6ecdaa02a38ff423",
+      "bytes": 1225
+    }
+  ],
+  "scope": "Read-only public HTML and linked JS/CSS; no PHP source, private data or admin records"
+}

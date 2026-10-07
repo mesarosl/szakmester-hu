@@ -1,10 +1,15 @@
 import path from 'path';
+import { createRequire } from "node:module";
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vite';
 import { communityPreviewBridge } from "../../scripts/home-community/preview-bridge.mjs";
+const mirrorLocalizer = createRequire(import.meta.url)(
+  path.resolve(import.meta.dirname, "../../scripts/src/romania-mirror-localizer.cjs")
+);
 
 import runtimeErrorOverlay from '@replit/vite-plugin-runtime-error-modal';
+import { romanianCategoryPreview } from "../../scripts/src/romanian-category-preview.mjs";
 
 const rawPort = process.env.PORT;
 
@@ -31,6 +36,8 @@ if (!basePath) {
 export default defineConfig({
   base: basePath,
   plugins: [
+    mirrorLocalizer.mirrorTranslationPlugin(),
+    romanianCategoryPreview(),
     communityPreviewBridge(),
     react(),
     tailwindcss(),

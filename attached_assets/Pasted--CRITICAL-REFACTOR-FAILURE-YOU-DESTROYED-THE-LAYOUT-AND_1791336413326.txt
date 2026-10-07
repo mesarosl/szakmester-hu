@@ -1,0 +1,19 @@
+🚨 CRITICAL REFACTOR FAILURE: YOU DESTROYED THE LAYOUT AND ORDER — FIX IT IMMEDIATELY!
+The code you generated for 'mesterbun.ro' is completely broken and core features are inverted. The search map works backward, sections are in the wrong hierarchy, layout blocks are flipped, the category order is completely ruined, and multiple pages are completely empty compared to 'szakmester.hu'. This is unacceptable. STOP inventing new logic.
+
+YOUR EXACT EMERGENCY ACTION WORK ORDER:
+
+1. ABSOLUTE FILE-LEVEL CLONING (ZERO DEVIATION):
+- Treat 'szakmester.hu' as the absolute, holy, unchangeable blueprint.
+- Wipe out your custom inverted code scripts on 'mesterbun.ro'.
+- You must do a literal line-by-line, byte-by-line file copy of the backend controllers, routing tables, frontend layout components, JavaScript functions, CSS asset loads, and the exact database category hierarchy from the Hungarian production environment.
+
+2. FIXING THE INVERTED FUNCTIONALITY (Map, Search, & Categories):
+- The category sorting order, the exact placement of layout blocks, and the map-search logic must be identical. If a section is at the top of 'szakmester.hu', it MUST be at the top of 'mesterbun.ro'. 
+- Retain the exact same sequence for all nested trade nodes (Ház, Autó, Egyéb). If any subcategory is empty, it means you forgot to sync the migration seeders. Re-run the central SQL sync loop.
+
+3. PURE LOCALIZATION INJECTION AND TEXT SWAPPING ONLY:
+- The structure must remain 100% stable. The only permitted action is to look up text strings from the central language configuration arrays and swap out the Hungarian labels for their exact professional Romanian equivalents.
+- Ensure the structural elements of the private Admin Field-Sales app, the 24-hour Munka Börze database delay parameters, and the Premium Webshop functions are retained perfectly inside the Romanian paths without omitting a single component.
+
+Re-verify the file stack tree layout right now. Ensure 'mesterbun.ro' matches 'szakmester.hu' exactly in behavior, file hierarchy, element sequence, and functionality. Perform this deep infrastructure synchronization immediately!

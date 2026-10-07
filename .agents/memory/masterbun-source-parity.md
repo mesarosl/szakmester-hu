@@ -1,0 +1,36 @@
+---
+name: Masterbun eredeti forrás és nyelvi illesztés
+description: A román másolatnál eredeti kódot kell megőrizni; a leírások azonosítói nem a kategóriák azonosítói.
+---
+
+## Eredeti kód, nem újratervezés
+
+A masterbun.ro a tényleges szerveren működő szakmester.hu román megfelelője legyen. „STOP inventing new logic”; „PURE LOCALIZATION INJECTION AND TEXT SWAPPING ONLY”. Ne váltsd ki az eredeti komponenseket egyszerűsített saját oldalakon, és ne módosítsd a szakaszok sorrendjét.
+
+**Why:** A felhasználó kifejezetten kifogásolta az eredeti működés és elrendezés helyetti saját megoldásokat.
+
+**How to apply:** Az éles magyar fájl és működés az összehasonlítás alapja. A nyelvi szövegek és román földrajzi adatok illeszthetők; a működési logika, hierarchia és védett országos adatok nem cserélhetők le.
+
+## Leírás és kategória nem ugyanaz az entitás
+
+A szakmaleírás rekordazonosítója és a központi kategóriaazonosító külön azonosítótér. A forrásleírást az eredeti kategóriaútvonal alapján illeszd a nyelvi katalógushoz, ne a két rekord számazonossága alapján.
+
+**Why:** Az azonos számmal történő összerendelés más szakmához kötött fordítást, illetve az újabb leírásoknál hiányzó találatot adott.
+
+**How to apply:** Fordítás és megjelenítés előtt ellenőrizd az összerendelést minden aktív forrásútvonalon. A kategória- és alkategóriaazonosítók, szülőkapcsolatok és eredeti sorrend maradjanak változatlanok.
+
+## A nyelvi fájlnév nem nyelvi bizonyíték
+
+A román kategórianév vagy „ro” fájlnév nem bizonyítja, hogy a rövid és részletes leírás is román.
+
+**Why:** A korábbi román katalógusban román nevek mellett magyar leírások maradtak.
+
+**How to apply:** Külön ellenőrizd a címkéket, a rövid és részletes szöveget, valamint a SEO-mezőket; ne állíts teljes lokalizációt csak a címkék alapján.
+
+## Relatív hivatkozások és eredeti mappák
+
+Az átvett éles JavaScript és CSS maradjon az eredeti mappamélységben. A path-alapú fejlesztői előnézet igazítása csak fejlesztői kiszolgáláskor történjen, ne módosítsa a kiadott működési kódot.
+
+**Why:** A külön mirror-mappába helyezés az eredeti relatív API-hivatkozásokat egy nem létező API-mappára irányította; a hibát nem új kiszolgáló vagy módosított reklámlogika oldja meg.
+
+**How to apply:** Előbb a ténylegesen feloldott script-, API- és assetcímet vizsgáld meg. Tartsd meg a forrás mappaszerkezetét és a relatív hivatkozásokat a produkciós csomagban.

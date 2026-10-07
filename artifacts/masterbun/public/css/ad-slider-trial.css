@@ -669,6 +669,7 @@
   width: 100%;
   min-width: 0;
 }
+
 /* home-package-panels: square cards with on-page modal detail windows */
 [data-package-section] *,
 [data-package-section] *::before,
@@ -729,6 +730,7 @@ html[data-package-modal-open] { overflow: hidden !important; }
   .package-details-panel__bar { flex-direction: column; }
   .package-details-panel__close { width: 100%; }
 }
+
 /* home-paid-ads: three separate advertisers in position 3 */
 .paid-advertisements { width:100%; max-width:none; box-sizing:border-box; padding:1.25rem 0; }
 .paid-advertisements__title { margin:0 0 1rem; text-align:center; color:#f97316; font-size:clamp(1.5rem,3vw,2rem); font-weight:800; }

@@ -73,7 +73,7 @@
     if (Array.isArray(record.slides) && record.slides.length === 3) return makeManagedSlide(index, record);
     var slide = element("section", "sza-trial__slide");
     slide.dataset.slide = String(index);
-    slide.setAttribute("aria-label", "Hirdetés " + (index + 1) + " / 3");
+    slide.setAttribute("aria-label", "Anunț " + (index + 1) + "  / 3");
 
     if (index === 0) {
       var imageHref = safeUrl(record.imageUrl, false);
@@ -85,44 +85,44 @@
           creative.target = "_blank";
           creative.rel = "noopener noreferrer";
         }
-        creative.setAttribute("aria-label", text(record.title) || "Hirdetés megnyitása");
+        creative.setAttribute("aria-label", text(record.title) || "Deschidere reclamă");
       }
 
       if (imageHref) {
         var image = element("img", "sza-trial__image");
         image.src = imageHref;
-        image.alt = text(record.altText) || text(record.title) || "Szakmester.hu hirdetési kép";
+        image.alt = text(record.altText) || text(record.title) || "Imagine publicitară MasterBun.ro";
         image.loading = "lazy";
         image.decoding = "async";
         creative.appendChild(image);
       } else {
-        var fallback = element("div", "sza-trial__fallback", "Szakmester.hu");
+        var fallback = element("div", "sza-trial__fallback", "MasterBun.ro");
         creative.appendChild(fallback);
       }
       creative.appendChild(element("span", "sza-trial__scrim"));
       var copy = element("span", "sza-trial__copy");
-      copy.appendChild(element("span", "sza-trial__eyebrow", "Szakmester.hu"));
-      copy.appendChild(element("span", "sza-trial__title", text(record.title) || text(record.name) || "Szakmester.hu"));
+      copy.appendChild(element("span", "sza-trial__eyebrow", "MasterBun.ro"));
+      copy.appendChild(element("span", "sza-trial__title", text(record.title) || text(record.name) || "MasterBun.ro"));
       var body = text(record.body);
       if (body) {
         var bodyNode = element("span", "sza-trial__body", body);
         if (window.SzakmesterBannerText) window.SzakmesterBannerText.render(bodyNode, body);
         copy.appendChild(bodyNode);
       }
-      if (destination) copy.appendChild(element("span", "sza-trial__tap", "Részletek"));
+      if (destination) copy.appendChild(element("span", "sza-trial__tap", "Detalii"));
       creative.appendChild(copy);
       slide.appendChild(creative);
       slide.appendChild(element(
         "p",
         "sza-trial__caption",
-        "Szakmester.hu saját tájékoztatója – a szakmakategóriákat kereső látogatóknak."
+        "Informația proprie a MasterBun.ro – pentru vizitatorii care caută categoriile profesionale."
       ));
       return slide;
     }
 
     if (index === 1) {
       var videoCreative = element("div", "sza-trial__creative");
-      videoCreative.setAttribute("aria-label", "Unger Consumer ablakmosási útmutató videó");
+      videoCreative.setAttribute("aria-label", "Videoclip ghid de spălare a ferestrelor Unger Consumer");
       var video = element("div", "sza-trial__video");
       video.dataset.durationSeconds = "15";
       var poster = element("img", "sza-trial__video-poster");
@@ -140,9 +140,9 @@
       video.appendChild(scrim);
       var play = element("button", "sza-trial__play");
       play.type = "button";
-      play.setAttribute("aria-label", "Videó lejátszása: Ungers Clean Windows Like a Pro");
+      play.setAttribute("aria-label", "Redare video: Ungers Clean Windows Like a Pro");
       play.appendChild(element("span", "sza-trial__play-mark", "▶"));
-      play.appendChild(element("span", "", "Videó lejátszása"));
+      play.appendChild(element("span", "", "Redare video"));
       play.addEventListener("click", function () {
         if (video.isConnected) startVideo(slide, false);
       });
@@ -150,24 +150,24 @@
       videoCreative.appendChild(video);
 
       var videoOverlay = element("div", "sza-trial__copy");
-      videoOverlay.appendChild(element("span", "sza-trial__eyebrow", "Oktatóvideó · bemutató"));
-      videoOverlay.appendChild(element("span", "sza-trial__title", "Tiszta ablak, " + "profi mozdulat."));
+      videoOverlay.appendChild(element("span", "sza-trial__eyebrow", "Video instructiv · prezentare"));
+      videoOverlay.appendChild(element("span", "sza-trial__title", "Tiszta ablak,  " + "profi mozdulat."));
       videoOverlay.appendChild(element("span", "sza-trial__body", "Unger Consumer · Window Cleaning"));
       videoCreative.appendChild(videoOverlay);
 
       var videoLinks = element("div", "sza-trial__video-links");
-      var external = element("a", "sza-trial__external", "Megnyitás a YouTube-on");
+      var external = element("a", "sza-trial__external", "Deschidere pe YouTube");
       external.href = youtubeHref;
       external.target = "_blank";
       external.rel = "noopener noreferrer";
-      external.setAttribute("aria-label", "Unger Consumer videó megnyitása a YouTube-on, új lapon");
+      external.setAttribute("aria-label", "Deschide videoclipul Unger Consumer pe YouTube, într-o filă nouă");
       videoLinks.appendChild(external);
       videoCreative.appendChild(videoLinks);
       slide.appendChild(videoCreative);
       slide.appendChild(element(
         "p",
         "sza-trial__caption",
-        "Bemutató videó: Unger Consumer – ablakmosási útmutató az érdeklődőknek."
+        "Videoclip de prezentare: Unger Consumer – ghid de spălare a ferestrelor pentru cei interesați."
       ));
       return slide;
     }
@@ -175,7 +175,7 @@
     var demoCreative = element("div", "sza-trial__creative");
     var demoImage = element("img", "sza-trial__image");
     demoImage.src = safeUrl("images/hero-carpenter.jpg", false);
-    demoImage.alt = "Asztalos szakember dolgozik a műhelyben";
+    demoImage.alt = "Meșter tâmplar lucrează în atelier";
     demoImage.loading = "lazy";
     demoImage.decoding = "async";
     demoImage.addEventListener("error", function () {
@@ -184,19 +184,19 @@
     }, { once: true });
     demoCreative.appendChild(demoImage);
     var demo = element("div", "sza-trial__demo-card");
-    demo.appendChild(element("span", "sza-trial__demo-mark", "Bemutató hirdetés – Szakmester.hu"));
+    demo.appendChild(element("span", "sza-trial__demo-mark", "Reclamă demonstrativă – MasterBun.ro"));
     var demoTitle = element("h2", "sza-trial__demo-title");
-    demoTitle.appendChild(document.createTextNode("Találja meg "));
-    demoTitle.appendChild(element("span", "", "a megfelelő"));
-    demoTitle.appendChild(document.createTextNode(" szakembert."));
+    demoTitle.appendChild(document.createTextNode("Găsiți "));
+    demoTitle.appendChild(element("span", "", "potrivit"));
+    demoTitle.appendChild(document.createTextNode("  szakembert."));
     demo.appendChild(demoTitle);
-    demo.appendChild(element("p", "sza-trial__demo-line", "Jó munka a jó szakemberrel kezdődik."));
+    demo.appendChild(element("p", "sza-trial__demo-line", "O muncă bună începe cu specialistul potrivit."));
     demoCreative.appendChild(demo);
     slide.appendChild(demoCreative);
     slide.appendChild(element(
       "p",
       "sza-trial__caption",
-      "Bemutató hirdetés: Szakmester.hu – szakembereket kereső megrendelőknek."
+      "Reclamă demonstrativă: MasterBun.ro – pentru clienții care caută specialiști."
     ));
     return slide;
   }
@@ -205,7 +205,7 @@
     var data = record.slides[index];
     var t = record.i18n || {};
     var slide = element("section", "sza-trial__slide");
-    slide.setAttribute("aria-label", (t.ad || "Hirdetés") + " " + (index + 1) + " / 3");
+    slide.setAttribute("aria-label", (t.ad || "Anunț") + "   " + (index + 1) + "  / 3");
     slide.dataset.slide = String(index);
     var destination = safeUrl(data.linkUrl, true);
     var isVideo = data.kind === "video";
@@ -231,13 +231,13 @@
       if (id) poster.src = "https://img.youtube.com/vi/" + id + "/hqdefault.jpg";
       poster.alt = text(data.altText);
       video.appendChild(poster);
-      var play = element("button", "sza-trial__play", t.play || "Videó lejátszása");
+      var play = element("button", "sza-trial__play", t.play || "Redare video");
       play.type = "button";
       play.addEventListener("click", function () { if (video.isConnected) startVideo(slide, false); });
       video.appendChild(play);
       creative.appendChild(video);
       var links = element("div", "sza-trial__video-links");
-      var external = element(id ? "a" : "span", "sza-trial__external", t.youtube || "Megnyitás a YouTube-on");
+      var external = element(id ? "a" : "span", "sza-trial__external", t.youtube || "Deschidere pe YouTube");
       if (id) external.href = "https://www.youtube.com/watch?v=" + id;
       external.target = "_blank"; external.rel = "noopener noreferrer";
       links.appendChild(external); creative.appendChild(links);
@@ -258,7 +258,7 @@
       else body.textContent = text(data.body);
       copy.appendChild(body);
     }
-    if (!isVideo && destination) copy.appendChild(element("span", "sza-trial__tap", t.details || "Részletek"));
+    if (!isVideo && destination) copy.appendChild(element("span", "sza-trial__tap", t.details || "Detalii"));
     creative.appendChild(copy);
     slide.appendChild(creative);
     slide.appendChild(element("p", "sza-trial__caption", text(data.caption)));
@@ -270,18 +270,18 @@
     var t = record.i18n || {};
     var duration = durationMilliseconds(record, 0);
     function translate(key, fallback) { return t[key] || fallback; }
-    function statusLine(key, fallback, seconds) { return (current + 1) + " / 3 · " + translate(key, fallback).replace("{seconds}", String(seconds)); }
+    function statusLine(key, fallback, seconds) { return (current + 1) + "  / 3 ·  " + translate(key, fallback).replace("{seconds}", String(seconds)); }
 
     var root = element("aside", "managed-banner-slot sza-trial-slot");
     root.id = "hirdetes-1";
     root.dataset.bannerStudioLive = "true";
     root.dataset.slotNumber = "1";
     root.dataset.testid = "ad-slider-trial";
-    root.setAttribute("aria-label", translate("label", "Hirdetés") + " 1");
+    root.setAttribute("aria-label", translate("label", "Anunț") + "  1");
 
     var banner = element("div", "managed-banner sza-trial");
-    var label = element("div", "sza-trial__label", translate("label", "Hirdetés"));
-    label.setAttribute("aria-label", translate("label", "Hirdetés"));
+    var label = element("div", "sza-trial__label", translate("label", "Anunț"));
+    label.setAttribute("aria-label", translate("label", "Anunț"));
     banner.appendChild(label);
 
     var frame = element("div", "sza-trial__frame");
@@ -298,37 +298,37 @@
     banner.appendChild(frame);
 
     var controls = element("div", "sza-trial__controls");
-    controls.setAttribute("aria-label", translate("series", "Hirdetések vezérlése"));
+    controls.setAttribute("aria-label", translate("series", "Controlul reclamelor"));
     var nav = element("div", "sza-trial__nav");
     var previous = element("button", "sza-trial__button", "‹");
     previous.type = "button";
-    previous.setAttribute("aria-label", translate("previous", "Előző hirdetés"));
+    previous.setAttribute("aria-label", translate("previous", "Reclama anterioară"));
     var next = element("button", "sza-trial__button", "›");
     next.type = "button";
-    next.setAttribute("aria-label", translate("next", "Következő hirdetés"));
+    next.setAttribute("aria-label", translate("next", "Reclama următoare"));
     nav.append(previous, next);
 
     var dots = element("div", "sza-trial__dots");
     dots.setAttribute("role", "group");
-    dots.setAttribute("aria-label", translate("series", "Válasszon hirdetést"));
+    dots.setAttribute("aria-label", translate("series", "Alegeți o reclamă"));
     var dotButtons = slides.map(function (_slide, index) {
       var dot = element("button", "sza-trial__dot", String(index + 1));
       dot.type = "button";
-      dot.setAttribute("aria-label", (index + 1) + ". " + translate("ad", "hirdetés"));
+      dot.setAttribute("aria-label", (index + 1) + ".  " + translate("ad", "anunț"));
       dot.setAttribute("aria-pressed", index === 0 ? "true" : "false");
       dot.addEventListener("click", function () { show(index, true); });
       dots.appendChild(dot);
       return dot;
     });
-    var pause = element("button", "sza-trial__button sza-trial__button--pause", translate("pause", "Szünet"));
+    var pause = element("button", "sza-trial__button sza-trial__button--pause", translate("pause", "Pauză"));
     pause.type = "button";
-    pause.setAttribute("aria-label", translate("pause", "Automatikus váltás szüneteltetése"));
+    pause.setAttribute("aria-label", translate("pause", "Suspendarea schimbării automate"));
     controls.append(nav, dots, pause);
     banner.appendChild(controls);
 
     var status = element("div", "sza-trial__status");
-    var statusText = element("span", "", "1 / 3 · " + translate("nextIn", "automatikus váltás {seconds} mp múlva").replace("{seconds}", String(duration / 1000)));
-    var prototype = element("span", "sza-trial__prototype", record.prototype === false ? translate("series", "3 hirdetés") : "Próba megjelenés");
+    var statusText = element("span", "", "1 / 3 ·  " + translate("nextIn", "schimbare automată în {seconds} sec").replace("{seconds}", String(duration / 1000)));
+    var prototype = element("span", "sza-trial__prototype", record.prototype === false ? translate("series", "3 reclame") : "Afișare de probă");
     status.append(statusText, prototype);
     banner.appendChild(status);
     var progress = element("div", "sza-trial__progress");
@@ -361,8 +361,8 @@
       var scrim = element("span", "sza-trial__scrim");
       var play = element("button", "sza-trial__play");
       play.type = "button";
-      play.setAttribute("aria-label", translate("play", "Videó lejátszása"));
-      play.append(element("span", "sza-trial__play-mark", "▶"), element("span", "", translate("play", "Videó lejátszása")));
+      play.setAttribute("aria-label", translate("play", "Redare video"));
+      play.append(element("span", "sza-trial__play-mark", "▶"), element("span", "", translate("play", "Redare video")));
       play.addEventListener("click", function () {
         if (video.isConnected) startVideo(slide, false);
       });
@@ -382,7 +382,7 @@
         dotButtons[slideIndex].setAttribute("aria-pressed", active ? "true" : "false");
       });
       startVideo(slides[current], true);
-      statusText.textContent = paused ? statusLine("paused", "automatikus váltás szüneteltetve") : statusLine("nextIn", "automatikus váltás {seconds} mp múlva", duration / 1000);
+      statusText.textContent = paused ? statusLine("paused", "schimbare automată suspendată") : statusLine("nextIn", "schimbare automată în {seconds} sec", duration / 1000);
       if (manual) resetTimer();
       else {
         remaining = duration;
@@ -396,14 +396,14 @@
       progressBar.style.transform = "scaleX(" + Math.max(0, Math.min(1, fraction)) + ")";
       if (!paused && Date.now() >= deadline) show(current + 1, false);
       if (!paused) {
-        statusText.textContent = statusLine("nextIn", "automatikus váltás {seconds} mp múlva", Math.max(0, Math.ceil((deadline - Date.now()) / 1000)));
+        statusText.textContent = statusLine("nextIn", "schimbare automată în {seconds} sec", Math.max(0, Math.ceil((deadline - Date.now()) / 1000)));
       }
     }
 
     function resetTimer() {
       remaining = duration;
       deadline = Date.now() + duration;
-      if (!paused) statusText.textContent = statusLine("nextIn", "automatikus váltás {seconds} mp múlva", duration / 1000);
+      if (!paused) statusText.textContent = statusLine("nextIn", "schimbare automată în {seconds} sec", duration / 1000);
       progressBar.style.transform = "scaleX(1)";
     }
 
@@ -413,15 +413,15 @@
       if (paused) {
         paused = false;
         deadline = Date.now() + remaining;
-        pause.textContent = translate("pause", "Szünet");
-        pause.setAttribute("aria-label", translate("pause", "Automatikus váltás szüneteltetése"));
+        pause.textContent = translate("pause", "Pauză");
+        pause.setAttribute("aria-label", translate("pause", "Suspendarea schimbării automate"));
       } else {
         remaining = Math.max(0, deadline - Date.now());
         paused = true;
         pause.textContent = translate("resume", "Folytat");
-        pause.setAttribute("aria-label", translate("resume", "Automatikus váltás folytatása"));
+        pause.setAttribute("aria-label", translate("resume", "Continuați comutarea automată"));
       }
-      statusText.textContent = paused ? statusLine("paused", "automatikus váltás szüneteltetve") : statusLine("resumed", "automatikus váltás folytatva");
+      statusText.textContent = paused ? statusLine("paused", "schimbare automată suspendată") : statusLine("resumed", "comutare automată continuată");
       updateProgress();
     });
 

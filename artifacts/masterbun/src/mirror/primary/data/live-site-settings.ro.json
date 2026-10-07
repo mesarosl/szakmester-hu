@@ -1,0 +1,52 @@
+{
+  "phone": "+36 30 654 7123",
+  "phone_href": "tel:+36306547123",
+  "email": "info@szakmester.hu",
+  "insurance_email": "",
+  "address": "1111 Budapest, strada Szakmester 1.",
+  "sliders": [
+    {
+      "image": "hero-1.png",
+      "title": "Căutătorul de specialiști din România",
+      "subtitle": "De la electrician la zidar – toate meseriile într-un singur loc!",
+      "badge": "74+ categorii de meserii",
+      "cta": "Caut un specialist",
+      "ctaLink": "/szakmesterek",
+      "ctaSecondary": "Public un anunț",
+      "ctaSecondaryLink": "/hirdetes-feladasa"
+    },
+    {
+      "image": "hero-2.png",
+      "title": "Publică o lucrare – primește oferte!",
+      "subtitle": "Cu ajutorul Munkabörze, specialiștii găsesc proiectul dvs.",
+      "badge": "Înregistrare gratuită",
+      "cta": "Ofer de lucru",
+      "ctaLink": "/munkaborze",
+      "ctaSecondary": "Văd anunțurile",
+      "ctaSecondaryLink": "/munkaborze"
+    },
+    {
+      "image": "hero-3.png",
+      "title": "Fiți și dvs. vizibil ca meseriaș!",
+      "subtitle": "Înregistrați-vă ca meșter și ajungeți la potențialii clienți.",
+      "badge": "Afișare premium",
+      "cta": "Mă înregistrez ca meseriaș",
+      "ctaLink": "/hirdetes-feladasa",
+      "ctaSecondary": "Află mai multe",
+      "ctaSecondaryLink": "/kontakt"
+    }
+  ],
+  "info_messages": [
+    "🔨 Categorii de meserii și harta României, într-un singur loc.",
+    "💡 Sfaturi și trucuri pentru renovarea casei – vedeți articolele noastre!",
+    "📋 Anunțurile publice și înregistrările sunt suspendate temporar.",
+    "În noiembrie începe colectarea de date a site-ului Szakmester și contactarea meșterilor! pe toți meșterii, bunii specialiști îi așteptăm cu drag !"
+  ],
+  "slogan": "Aici este nevoie de un meșter!",
+  "header_registration_visible": true,
+  "header_registration_label": "Înregistrare",
+  "facebook": "",
+  "instagram": "",
+  "tiktok": "https://tiktok.com/@szakmester",
+  "youtube": ""
+}

@@ -52,3 +52,4 @@
 - [Szerb cikkek két írásmóddal](dual-script-article-generation.md) — hosszú latin és cirill szöveg külön lépésben készüljön; ugyanaz a teljes cikk, egy napi cikkhely.
 - [Central category authority](central-category-architecture.md) — central Szakmester SQL only; satellites read translations, marketing nodes stay static.
 - [Nemzetközi szakmanevek](native-label-validation.md) — a fordítás azonos nevű is lehet; a névegyezés ne rejtsen el kész helyi kategóriákat.
+- [Masterbun eredeti forrás](masterbun-source-parity.md) — eredeti kód és sorrend; a leírásazonosító nem kategóriaazonosító, a román név nem bizonyít román törzsszöveget.

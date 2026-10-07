@@ -1,0 +1,14 @@
+/* Uses the job-live layout that is already loaded on every page by index.php. */
+.worker-live .job-live__fields label:nth-child(7) { grid-column: span 3; }
+.worker-live__availability h2 { font-size: 20px; }
+.worker-live__results { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; margin-top: 18px; }
+.worker-live__card { padding: 23px 25px; border: 1px solid #dfe4eb; border-radius: 12px; background: #fff; box-shadow: 0 8px 24px #10214a0a; }
+.worker-live__card h3 { margin: 0 0 8px; color: #152750; font-size: 20px; font-weight: 800; }
+.worker-live__card p { margin: 9px 0 0; color: #4c5b70; font-size: 13px; line-height: 1.65; overflow-wrap: anywhere; }
+.worker-live__card .worker-live__facts { color: #25517b; font-size: 12px; font-weight: 750; }
+.worker-live [data-worker-summary-empty] { margin: 7px 0 0; color: #78849b; font-size: 12px; }
+.worker-live [data-worker-summary-empty][hidden] { display: none; }
+@media (max-width: 760px) {
+  .worker-live .job-live__fields label:nth-child(7) { grid-column: span 1; }
+  .worker-live__results { grid-template-columns: 1fr; }
+}

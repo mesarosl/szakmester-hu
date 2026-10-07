@@ -1,0 +1,57 @@
+{
+  "source": "https://www.szakmester.hu",
+  "target": "https://www.masterbun.ro",
+  "mode": "Partial live repair: original category/subcategory and banner read controllers restored; full application/admin not released",
+  "missingControllers": [
+    "admin/index.php",
+    "admin/master-ads-panel.php",
+    "admin/field-sales.php",
+    "admin/worker-professions-admin.php",
+    "admin/category-manager/CategoryUpdateController.php",
+    "admin/category-manager/CategoryStore.php",
+    "admin/category-manager/view.php",
+    "admin/category-manager/reference.php",
+    "admin/categories-manager.php",
+    "php/submit.php",
+    "php/reminder.php",
+    "php/approved-data.php",
+    "php/pricing.php",
+    "php/master-overrides.php",
+    "php/country-vote.php",
+    "php/recommend-master.php",
+    "php/news.php",
+    "php/master-specialties.php",
+    "php/articles.php",
+    "php/master-ads-eligibility.php",
+    "php/master-ads.php",
+    "php/public-workers.php",
+    "php/worker-approval-security.php",
+    "php/worker-account-core.php",
+    "php/master-account-service.php",
+    "php/master-onboarding-core.php",
+    "php/master-onboarding.php",
+    "php/category-manager-worker-reference.php",
+    "php/category-manager-public.php",
+    "api/content.php"
+  ],
+  "stagedImmutableFiles": 179,
+  "excluded": "authentication configuration, private records, uploads, old releases, test and tracking endpoints",
+  "auditMode": "read-only original inventory",
+  "restoredOriginalCode": [
+    "php/category-pages.php",
+    "php/subcategories.php",
+    "php/article-media.php",
+    "api/banners.php"
+  ],
+  "nativeSourceProse": {
+    "parents": 195,
+    "children": 179,
+    "mode": "locale fields only; source slugs, taxonomy IDs, grouping and order unchanged"
+  },
+  "adminActivation": {
+    "sourceEntryInstalled": false,
+    "protectedCountryCredentialConfigPresent": false,
+    "huCredentialsCopied": false
+  },
+  "frontendRelease": "Not published: complete-source parity and protected admin wiring not yet finished"
+}

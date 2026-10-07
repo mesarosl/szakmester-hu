@@ -2,9 +2,9 @@
 (()=>{
  "use strict";
  if(window.__dailyTipsDialogInstalled)return;window.__dailyTipsDialogInstalled=true;
- const markets=[{"country":"hu","site":"szakmester","domain":"szakmester.hu","language":"hu-HU","timezone":"Europe/Budapest","route":"tippek-trukkok","name":"Magyarország"},{"country":"at","site":"fachmeister","domain":"fachmeister.eu","language":"de-AT","timezone":"Europe/Vienna","route":"at/tipps-tricks","name":"Österreich"},{"country":"de","site":"fachmeister","domain":"fachmeister.eu","language":"de-DE","timezone":"Europe/Berlin","route":"de/tipps-tricks","name":"Deutschland"},{"country":"hr","site":"mojmajstor","domain":"mojmajstor.eu","language":"hr-HR","timezone":"Europe/Zagreb","route":"hrvatska/savjeti","name":"Hrvatska"},{"country":"si","site":"mojmajstor","domain":"mojmajstor.eu","language":"sl-SI","timezone":"Europe/Ljubljana","route":"slovenija/nasveti","name":"Slovenija"},{"country":"rs","site":"mojmajstor","domain":"mojmajstor.eu","language":"sr-Latn-RS","timezone":"Europe/Belgrade","route":"srbija/saveti","name":"Srbija"},{"country":"ba","site":"mojmajstor","domain":"mojmajstor.eu","language":"bs-BA","timezone":"Europe/Sarajevo","route":"bosna/savjeti","name":"Bosna i Hercegovina"},{"country":"me","site":"mojmajstor","domain":"mojmajstor.eu","language":"sr-Latn-ME","timezone":"Europe/Podgorica","route":"crna-gora/savjeti","name":"Crna Gora"},{"country":"mk","site":"mojmajstor","domain":"mojmajstor.eu","language":"mk-MK","timezone":"Europe/Skopje","route":"makedonija/совети","name":"Северна Македонија"},{"country":"nl","site":"werkbijons","domain":"werkbijons.eu","language":"nl-NL","timezone":"Europe/Amsterdam","route":"tips/","name":"Nederland"},{"country":"ro","site":"masterbun","domain":"masterbun.ro","language":"ro-RO","timezone":"Europe/Bucharest","route":"sfaturi/","name":"România"},{"country":"pl","site":"dobrymistrz","domain":"dobrymistrz.pl","language":"pl-PL","timezone":"Europe/Warsaw","route":"porady/","name":"Polska"}], labels={
- "hu":["Napi új tippek","Cím","Rövid leírás","Szöveg","Képleírás","Megjelent","Mentés","Szerkesztés","Még nincs új napi tipp.","A mentés sikerült.","Az új tippek most nem érhetők el.","Források","Új kép","AI-val készített szemléltető kép"],
- "de":["Neue tägliche Tipps","Titel","Kurzbeschreibung","Text","Bildbeschreibung","Veröffentlicht","Speichern","Bearbeiten","Noch keine neuen täglichen Tipps.","Gespeichert.","Die neuen Tipps sind derzeit nicht verfügbar.","Quellen","Neues Bild","KI-generierte Illustration"],
+ const markets=[{"country":"hu","site":"meșter","domain":"szakmester.hu","language":"ro-RO","timezone":"Europe/Budapest","route":"tippek-trukkok","nume":"România"},{"country":"at","site":"fachmeister","domain":"fachmeister.eu","language":"de-AT","timezone":"Europe/Vienna","route":"at/tipps-tricks","nume":"Austria"},{"country":"de","site":"fachmeister","domain":"fachmeister.eu","language":"de-DE","timezone":"Europe/Berlin","route":"de/tipps-tricks","nume":"Deutschland"},{"country":"hr","site":"mojmajstor","domain":"mojmajstor.eu","language":"hr-HR","timezone":"Europe/Zagreb","route":"hrvatska/savjeti","nume":"Hrvatska"},{"country":"si","site":"mojmajstor","domain":"mojmajstor.eu","language":"sl-SI","timezone":"Europe/Ljubljana","route":"slovenija/nasveti","nume":"Slovenija"},{"country":"rs","site":"mojmajstor","domain":"mojmajstor.eu","language":"sr-Latn-RS","timezone":"Europe/Belgrade","route":"srbija/saveti","nume":"Srbija"},{"country":"ba","site":"mojmajstor","domain":"mojmajstor.eu","language":"bs-BA","timezone":"Europe/Sarajevo","route":"bosna/savjeti","nume":"Bosna i Hercegovina"},{"country":"me","site":"mojmajstor","domain":"mojmajstor.eu","language":"sr-Latn-ME","timezone":"Europe/Podgorica","route":"crna-gora/savjeti","nume":"Crna Gora"},{"country":"mk","site":"mojmajstor","domain":"mojmajstor.eu","language":"mk-MK","timezone":"Europe/Skopje","route":"makedonija/совети","nume":"Северна Македонија"},{"country":"nl","site":"werkbijons","domain":"werkbijons.eu","language":"nl-NL","timezone":"Europe/Amsterdam","route":"tips/","nume":"Nederland"},{"country":"ro","site":"masterbun","domain":"masterbun.ro","language":"ro-RO","timezone":"Europe/Bucharest","route":"sfaturi/","nume":"România"},{"country":"pl","site":"dobrymistrz","domain":"dobrymistrz.pl","language":"pl-PL","timezone":"Europe/Warsaw","route":"porady/","nume":"Polska"}], labels={
+ "hu":["Sfaturi noi zilnice","Titlu","Descriere scurtă","Text","Descriere imagine","Megjelent","Salvare","Editare","Încă nu există niciun sfat nou zilnic.","Salvarea a reușit.","Noile sfaturi nu sunt disponibile momentan.","Surse","Imagine nouă","Imagine ilustrativă realizată cu AI"],
+ "de":["Neue tägliche Tipps","Titel","Kurzbeschreibung","Text","Bildbeschreibung","Publicat","Speichern","Bearbeiten","Noch keine neuen täglichen Tipps.","Gespeichert.","Noile sfaturi nu sunt disponibile în prezent.","Quellen","Neues Bild","KI-generierte Illustration"],
  "hr":["Novi dnevni savjeti","Naslov","Kratki opis","Tekst","Opis slike","Objavljeno","Spremi","Uredi","Još nema novih dnevnih savjeta.","Spremljeno.","Novi savjeti trenutačno nisu dostupni.","Izvori","Nova slika","Ilustracija izrađena umjetnom inteligencijom"],
  "bs":["Novi dnevni savjeti","Naslov","Kratki opis","Tekst","Opis slike","Objavljeno","Sačuvaj","Uredi","Još nema novih dnevnih savjeta.","Sačuvano.","Novi savjeti trenutno nisu dostupni.","Izvori","Nova slika","Ilustracija izrađena umjetnom inteligencijom"],
  "sr":["Novi dnevni saveti","Naslov","Kratak opis","Tekst","Opis slike","Objavljeno","Sačuvaj","Uredi","Još nema novih dnevnih saveta.","Sačuvano.","Novi saveti trenutno nisu dostupni.","Izvori","Nova slika","Ilustracija izrađena veštačkom inteligencijom"],
@@ -13,7 +13,7 @@
  "mk":["Нови дневни совети","Наслов","Краток опис","Текст","Опис на сликата","Објавено","Зачувај","Уреди","Сè уште нема нови дневни совети.","Зачувано.","Новите совети моментално не се достапни.","Извори","Нова слика","Илустрација создадена со вештачка интелигенција"],
  "nl":["Nieuwe dagelijkse tips","Titel","Korte beschrijving","Tekst","Afbeeldingsbeschrijving","Gepubliceerd","Opslaan","Bewerken","Er zijn nog geen nieuwe dagelijkse tips.","Opgeslagen.","De nieuwe tips zijn momenteel niet beschikbaar.","Bronnen","Nieuwe afbeelding","Met AI gemaakte illustratie"],
  "ro":["Sfaturi noi zilnice","Titlu","Descriere scurtă","Text","Descrierea imaginii","Publicat","Salvează","Editează","Nu există încă sfaturi zilnice noi.","Salvat.","Sfaturile noi nu sunt disponibile momentan.","Surse","Imagine nouă","Ilustrație creată cu inteligență artificială"],
- "pl":["Nowe codzienne porady","Tytuł","Krótki opis","Treść","Opis obrazu","Opublikowano","Zapisz","Edytuj","Nie ma jeszcze nowych codziennych porad.","Zapisano.","Nowe porady są obecnie niedostępne.","Źródła","Nowy obraz","Ilustracja wygenerowana przez AI"]
+ "pl":["Nowe codzienne porady","Tytuł","Descriere scurtă","Treść","Opis obrazu","Opublikowano","Zapisz","Edytuj","Nie ma jeszcze nowych codziennych porad.","Zapisano.","Nowe porady są obecnie niedostępne.","Surse","Nowy obraz","Ilustracja wygenerowana przez AI"]
 }
 ;
  const root=new URL("../",document.currentScript.src),base=root.pathname.replace(/\/$/,"");
@@ -23,7 +23,7 @@
  function closeTip(){if(!openDialog)return;const d=openDialog;openDialog=null;d.close();d.remove();}
  function showTip(article,content,locale){
    closeTip();
-   const dialog=el("dialog","","daily-tip-dialog"),close=el("button",({hu:"Bezárás",de:"Schließen",hr:"Zatvori",sr:"Zatvori","sr-Cyrl":"Затвори",bs:"Zatvori",sl:"Zapri",mk:"Затвори",nl:"Sluiten",ro:"Închide",pl:"Zamknij"})[locale]||"Bezárás","daily-tip-close");
+   const dialog=el("dialog","","daily-tip-dialog"),close=el("button",({hu:"Închidere",de:"Schließen",hr:"Zatvori",sr:"Zatvori","sr-Cyrl":"Затвори",bs:"Zatvori",sl:"Zapri",mk:"Затвори",nl:"Sluiten",ro:"Închide",pl:"Zamknij"})[locale]||"Închidere","daily-tip-close");
    close.type="button";close.addEventListener("click",closeTip);
    const title=el("h2",article.title);title.id="daily-tip-dialog-title";
    dialog.setAttribute("aria-labelledby",title.id);
@@ -36,7 +36,7 @@
    document.querySelectorAll("[data-tyre-guide] article,[data-country-tip-notes] article").forEach(card=>{
      if(card.dataset.tipDialogTrigger)return;
      card.dataset.tipDialogTrigger="true";card.tabIndex=0;card.setAttribute("role","button");card.setAttribute("aria-haspopup","dialog");
-     card.addEventListener("keydown",event=>{if(event.target===card&&(event.key==="Enter"||event.key===" ")){event.preventDefault();card.click();}});
+     card.addEventListener("keydown",event=>{if(event.target===card&&(event.key==="Enter"||event.key==="   ")){event.preventDefault();card.click();}});
    });
  }
  document.addEventListener("click",event=>{
@@ -97,7 +97,7 @@
        const date=el("time",new Intl.DateTimeFormat(c.language,{dateStyle:"medium"}).format(new Date(a.date+"T12:00:00Z")));date.dateTime=a.date;
        summary.append(img,date,el("h3",a.title),el("p",a.excerpt));
        const content=el("div","","daily-tips-body");
-       a.body.split(/\n\s*\n/).forEach(p=>{p=p.trim();if(!p)return;content.append(el(p.startsWith("## ")?"h4":"p",p.replace(/^## /,"")));});
+       a.body.split(/\n\s*\n/).forEach(p=>{p=p.trim();if(!p)return;content.append(el(p.startsWith("##  ")?"h4":"p",p.replace(/^## /,"")));});
        content.append(el("small",l[13]));
        const sources=el("div","","daily-tips-sources");sources.append(el("strong",l[11]));
        a.sources.forEach(url=>{if(!/^https:\/\//.test(url))return;const link=el("a",new URL(url).hostname);link.href=url;link.target="_blank";link.rel="noopener noreferrer";sources.append(link);});

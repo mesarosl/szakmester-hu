@@ -1,0 +1,48 @@
+{
+  "plans": [
+    {
+      "name": "Minimalist",
+      "slug": "minimalist",
+      "description": "O posibilitate simplă de prezentare profesională.",
+      "features": [
+        "Prezentare profesională",
+        "Introducerea datelor de contact"
+      ],
+      "metaTitle": "Pachet Minimalist | MasterBun.ro",
+      "metaDescription": "O posibilitate minimalistă de prezentare profesională pe MasterBun.ro."
+    },
+    {
+      "name": "Profi",
+      "slug": "profi",
+      "description": "O posibilitate de profil profesional mai detaliat.",
+      "features": [
+        "Prezentare mai detaliată",
+        "Posibilitatea de a prezenta fotografii de referință"
+      ],
+      "metaTitle": "Pachet Profi | MasterBun.ro",
+      "metaDescription": "O posibilitate de profil profesional Profi pe MasterBun.ro."
+    },
+    {
+      "name": "Maximalist",
+      "slug": "maximalist",
+      "description": "Posibilități extinse de prezentare.",
+      "features": [
+        "Prezentare profesională extinsă",
+        "Posibilitatea de a prezenta materiale suplimentare de referință"
+      ],
+      "metaTitle": "Pachet Maximalist | MasterBun.ro",
+      "metaDescription": "Posibilități de prezentare profesională Maximalist pe MasterBun.ro."
+    }
+  ],
+  "lucky": {
+    "name": "Pachet norocos",
+    "slug": "szerencses-csomag",
+    "description": "Pentru primii 600 de meșteri, 6 luni de înregistrare gratuită. Profilurile norocoase pot primi o perioadă suplimentară cadou.",
+    "features": [
+      "Pentru primii 600 de meșteri, 6 luni de înregistrare gratuită",
+      "Pentru profilurile norocoase, cadou 2, 3, 4 sau chiar 6 luni"
+    ],
+    "metaTitle": "Pachetul Norocos | MasterBun.ro",
+    "metaDescription": "Pentru primii 600 de meșteri, 6 luni de înregistrare gratuită, luni cadou pentru profilurile norocoase."
+  }
+}

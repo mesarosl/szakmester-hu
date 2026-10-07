@@ -11,12 +11,14 @@
     communityScript.src = new URL("community-forms.js?v=2", ownScript.src).href;
     document.head.appendChild(communityScript);
   }
+
   if (!document.querySelector("script[data-paid-ads]") && ownScript) {
     var paidScript = document.createElement("script");
     paidScript.dataset.paidAds = "";
     paidScript.src = new URL("paid-ads.js?v=5", ownScript.src).href;
     document.head.appendChild(paidScript);
   }
+
   if (!document.querySelector("script[data-package-panels]") && ownScript) {
     var packageScript = document.createElement("script");
     packageScript.dataset.packagePanels = "";
@@ -62,7 +64,7 @@
     shell.className = "managed-banner-slot";
     shell.dataset.slotNumber = "2";
     shell.dataset.networkSurface = "true";
-    var labels = {hu:"Reklám felület",de:"Werbefläche",at:"Werbefläche",si:"Oglaševalski prostor",hr:"Reklamni prostor",ba:"Reklamni prostor",me:"Reklamni prostor",rs:"Reklamni prostor","rs-cyr":"Рекламни простор",mk:"Рекламен простор",nl:"Advertentieruimte",ro:"Spațiu publicitar",pl:"Powierzchnia reklamowa",it:"Spazio pubblicitario"};
+    var labels = {hu:"Spațiu publicitar",de:"Werbefläche",at:"Werbefläche",si:"Oglaševalski prostor",hr:"Reklamni prostor",ba:"Reklamni prostor",me:"Reklamni prostor",rs:"Reklamni prostor","rs-cyr":"Рекламни простор",mk:"Рекламен простор",nl:"Advertentieruimte",ro:"Spațiu publicitar",pl:"Powierzchnia reklamowa",it:"Spazio pubblicitario"};
     shell.setAttribute("aria-label", labels[activeMarket]);
     var banner = document.createElement("div");
     banner.className = "managed-banner managed-banner--editorial";
@@ -90,7 +92,7 @@
     surfaceMounted = shell;
   }
   var slogans = {
-    hu:"Dolgozzunk együtt!",de:"Arbeiten wir zusammen!",at:"Arbeiten wir zusammen!",
+    hu:"Hai să lucrăm împreună!",de:"Arbeiten wir zusammen!",at:"Arbeiten wir zusammen!",
     si:"Delajmo skupaj!",hr:"Radimo zajedno!",ba:"Radimo zajedno!",me:"Radimo zajedno!",
     rs:"Radimo zajedno!","rs-cyr":"Радимо заједно!",mk:"Да работиме заедно!",
     nl:"Laten we samenwerken!",ro:"Să lucrăm împreună!",pl:"Pracujmy razem!",it:"Lavoriamo insieme!"
@@ -122,14 +124,14 @@
     if (code !== "hu" || document.querySelector("[data-finder-slogan]")) return;
     var label = Array.from(document.querySelectorAll("main span,main div,main p,main h1,main h2,main h3")).find(function(node) {
       if (node.closest("header,nav,footer")) return false;
-      return node.textContent.replace(/[✦✧]/g,"").replace(/\s+/g," ").trim().toLowerCase() === "szakmester kereső";
+      return node.textContent.replace(/[✦✧]/g,"").replace(/\s+/g,"   ").trim().toLowerCase() === "căutare de meșter MasterBun.ro";
     });
     var route = location.hash.indexOf("#/") === 0 ? location.hash.slice(1).split("?")[0] : location.pathname;
     if (!label && /\/(?:szakmesterek(?:_[^/]*)?|szakmester-kereso)\/?$/.test(route)) label = document.querySelector("main h1");
     if (!label) return;
     var oldSlogan = document.createElement("p");
     oldSlogan.dataset.finderSlogan = "true";
-    oldSlogan.textContent = "Ide egy szakmester kell!";
+    oldSlogan.textContent = "Aici este nevoie de un meșter!";
     Object.assign(oldSlogan.style,{fontFamily:"'Dancing Script', cursive",fontSize:"1.3rem",lineHeight:"1.3",margin:"0.4rem 0",fontWeight:"500",textTransform:"none",letterSpacing:"normal",color:"inherit"});
     var parent = label.tagName === "DIV" ? label : label.parentElement;
     if (/^H[1-6]$/.test(label.tagName)) label.insertAdjacentElement("afterend",oldSlogan);
@@ -189,7 +191,7 @@
     loading = true;
     try {
       var response = await fetch(api + (api.indexOf("?") === -1 ? "?" : "&") + "market=" + encodeURIComponent(next), {cache:"no-store"});
-      if (!response.ok) throw Error("Advertisement configuration HTTP " + response.status);
+      if (!response.ok) throw Error("Advertisement configuration HTTP  " + response.status);
       var data = await response.json();
       if (!data.record || !Array.isArray(data.record.slides) || data.record.slides.length !== 3) throw Error("Invalid advertisement configuration");
       if (market() !== next) return;
@@ -197,7 +199,7 @@
       var changed = !record || record._key !== key;
       activeMarket = next;
       var surfaceResponse = await fetch(api.replace("ad-slider.php", "ad-surface.php") + (api.indexOf("?") === -1 ? "?" : "&") + "market=" + encodeURIComponent(next), {cache:"no-store"});
-      if (!surfaceResponse.ok) throw Error("Advertising surface HTTP " + surfaceResponse.status);
+      if (!surfaceResponse.ok) throw Error("Advertising surface HTTP  " + surfaceResponse.status);
       var surfaceData = await surfaceResponse.json();
       if (market() !== next) return;
       var nextSurfaceKey = JSON.stringify(surfaceData.record);

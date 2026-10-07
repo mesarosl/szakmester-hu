@@ -30,7 +30,7 @@
     pl: ["Szczegóły pakietu", "Zamknij szczegóły", "Szczegółowy opis pakietu jest w przygotowaniu. Poniżej znajdują się obecnie podane informacje."],
     it: ["Dettagli del pacchetto", "Chiudi dettagli", "La descrizione dettagliata del pacchetto è in preparazione. Di seguito sono riportate le informazioni attualmente indicate."]
   };
-  var generalLabels = {hu:"Részletek",de:"Details",nl:"Details",sl:"Podrobnosti",hr:"Detalji",bs:"Detalji",sr:"Detalji","sr-cyr":"Детаљи",mk:"Детали","mk-latn":"Detali",ro:"Detalii",pl:"Szczegóły",it:"Dettagli"};
+  var generalLabels = {hu:"Detalii",de:"Details",nl:"Details",sl:"Podrobnosti",hr:"Detalji",bs:"Detalji",sr:"Detalji","sr-cyr":"Детаљи",mk:"Детали","mk-latn":"Detali",ro:"Detalii",pl:"Szczegóły",it:"Dettagli"};
   function text(root) {
     var lang = document.documentElement.lang.toLowerCase();
     var key = /^sr.*(?:cyrl|cyr)/.test(lang) || lang === "sr" ? "sr-cyr" : /^mk.*latn/.test(lang) ? "mk-latn" : lang.split("-")[0];
@@ -171,7 +171,7 @@
       button.setAttribute("aria-expanded", "false");
       button.setAttribute("aria-controls", group.panel.id);
       var title = card.querySelector("[data-package-name], h3, h4");
-      button.setAttribute("aria-label", text(root)[0] + ": " + title.textContent.trim());
+      button.setAttribute("aria-label", text(root)[0] + ":  " + title.textContent.trim());
       card.appendChild(button);
       var item = {card:card, button:button};
       group.items.push(item);
@@ -196,7 +196,7 @@
     if (/\/admin(?:\/|$)/.test(location.pathname)) return;
     if (window.NetworkPackageModern) window.NetworkPackageModern.prepare();
     var roots = new Set();
-    document.querySelectorAll("section[aria-label='Szakmester csomagok'], [data-package-section]").forEach(function(root) { roots.add(root); });
+    document.querySelectorAll("section[aria-label='Pachete MasterBun'], [data-package-section]").forEach(function(root) { roots.add(root); });
     document.querySelectorAll("h2").forEach(function(heading) {
       if (!/csomag|paket|pakket|pachet|pacchett|пакет/i.test(heading.textContent)) return;
       var section = heading.closest("section");

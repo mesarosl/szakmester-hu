@@ -114,28 +114,28 @@
 (() => {
   "use strict";
   const copy = {
-    hu: ["Tippek és trükkök", "Apró, hasznos kapaszkodók a nyugodtabb felújításhoz — az első kérdéstől az utolsó papírig.", [
-      ["Tervezés", "Írja össze a feladatokat!", "A pontos feladatlista segít, hogy a mester és Ön is ugyanarra gondoljon az ajánlat készítésekor."],
-      ["Árajánlat", "Kérjen részletes ajánlatot!", "Az anyagköltség és a munkadíj külön szerepeljen. Így az ajánlatokat könnyebb összehasonlítani."],
-      ["Mesterválasztás", "Nézze meg a referenciákat!", "Kérjen példákat hasonló munkákra, és egyeztessen a szakemberrel a korábbi tapasztalatairól."],
-      ["Szervezés", "Rögzítsék a határidőket!", "Beszéljék meg a kezdést, a várható befejezést és azt is, hogyan jeleznek egymásnak változás esetén."],
-      ["Anyagválasztás", "Egyeztessen az anyagokról!", "A beszerzés előtt tisztázzák a típust, a mennyiséget és azt, ki gondoskodik az anyagokról."],
-      ["Átadás", "Őrizze meg a dokumentumokat!", "A számlát, az ajánlatot és a garanciális dokumentumokat tartsa együtt, könnyen megtalálható helyen."]
+    hu: ["Sfaturi și trucuri", "Mici, utile puncte de sprijin pentru o renovare mai liniștită — de la prima întrebare până la ultimul act.", [
+      ["Planificare", "Notați sarcinile!", "Lista exactă a sarcinilor ajută ca meșterul și dumneavoastră să aveți în vedere același lucru atunci când se întocmește oferta."],
+      ["Ofertă de preț", "Solicitați o ofertă detaliată!", "Costul materialelor și manopera ar trebui să apară separat. Astfel, ofertele sunt mai ușor de comparat."],
+      ["Alegerea meșterului", "Consultați referințele!", "Solicitați exemple de lucrări similare și discutați cu specialistul despre experiența sa anterioară."],
+      ["Organizare", "Să fie fixate termenele-limită!", "Discutați despre începere, finalizarea estimată și, de asemenea, despre modul în care se semnalează unul altuia în caz de modificare."],
+      ["Alegerea materialelor", "Stabiliți împreună materialele!", "Înainte de achiziție, clarificați tipul, cantitatea și cine se ocupă de materiale."],
+      ["Predare", "Păstrați documentele!", "Păstrați împreună factura, oferta și documentele de garanție, într-un loc ușor de găsit."]
     ]],
-    de: ["Tipps & Tricks", "Praktische Hinweise für ein gut vorbereitetes Vorhaben.", [
+    de: ["Tipps & Tricks", "Indicații practice pentru un proiect bine pregătit.", [
       ["Planung", "Schreiben Sie die Aufgaben auf!", "Eine genaue Aufgabenliste hilft Ihnen und dem Fachbetrieb, bei der Angebotserstellung dasselbe Vorhaben zu verstehen."],
-      ["Angebot", "Bitten Sie um ein detailliertes Angebot!", "Materialkosten und Arbeitskosten sollten getrennt aufgeführt werden. So lassen sich Angebote leichter vergleichen."],
-      ["Betriebsauswahl", "Prüfen Sie die Referenzen!", "Fragen Sie nach vergleichbaren Arbeiten und besprechen Sie die bisherigen Erfahrungen des Fachbetriebs."],
+      ["Angebot", "Bitten Sie um ein detailliertes Angebot!", "Costurile materialelor și costurile de manoperă ar trebui prezentate separat. Astfel, ofertele pot fi comparate mai ușor."],
+      ["Betriebsauswahl", "Verificați referințele!", "Fragen Sie nach vergleichbaren Arbeiten und besprechen Sie die bisherigen Erfahrungen des Fachbetriebs."],
       ["Organisation", "Vereinbaren Sie die Termine!", "Klären Sie Beginn, voraussichtlichen Abschluss und die gegenseitige Information bei Änderungen."],
-      ["Material", "Stimmen Sie die Materialien ab!", "Klären Sie vor dem Einkauf die benötigten Mengen und Qualitäten sowie die Zuständigkeit für die Beschaffung."],
-      ["Übergabe", "Bewahren Sie die Unterlagen auf!", "Halten Sie Rechnung, Angebot und Garantieunterlagen zusammen an einem leicht auffindbaren Ort."]
+      ["Material", "Stimmen Sie die Materialien ab!", "Stabiliți înainte de achiziție cantitățile și calitățile necesare, precum și cine este responsabil de procurare."],
+      ["Predare", "Bewahren Sie die Unterlagen auf!", "Halten Sie Rechnung, Angebot und Garantieunterlagen zusammen an einem leicht auffindbaren Ort."]
     ]],
     nl: ["Tips & trucs", "Praktische tips om je werkzaamheden goed voor te bereiden.", [
       ["Planning", "Schrijf de werkzaamheden op!", "Een duidelijke takenlijst helpt jou en de vakmens om bij het maken van een offerte hetzelfde voor ogen te hebben."],
       ["Offerte", "Vraag een gespecificeerde offerte!", "Laat materiaal- en arbeidskosten apart vermelden. Zo kun je offertes gemakkelijker vergelijken."],
       ["Vakmens kiezen", "Bekijk eerdere werkzaamheden!", "Vraag naar vergelijkbare projecten en bespreek de eerdere ervaring van de vakmens."],
       ["Organisatie", "Leg de planning vast!", "Spreek de start, de verwachte afronding en de communicatie bij wijzigingen af."],
-      ["Materialen", "Overleg over de materialen!", "Bespreek vóór de aankoop hoeveelheden, kwaliteit en wie de materialen aanschaft."],
+      ["Materialen", "Overleg over de materialen!", "Discutați înainte de cumpărare cantitățile, calitatea și cine cumpără materialele."],
       ["Oplevering", "Bewaar de documenten!", "Bewaar factuur, offerte en garantiedocumenten bij elkaar op een gemakkelijk terug te vinden plek."]
     ]],
     hr: ["Savjeti i trikovi", "Praktični savjeti za mirniju pripremu radova.", [
@@ -194,13 +194,13 @@
       ["Materiale", "Discutați despre materiale!", "Înainte de cumpărare, stabiliți cantitățile, calitatea și cine se ocupă de achiziție."],
       ["Predare", "Păstrați documentele!", "Păstrați factura, oferta și documentele de garanție împreună, într-un loc ușor de găsit."]
     ]],
-    pl: ["Porady i wskazówki", "Praktyczne wskazówki, które ułatwiają przygotowanie prac.", [
+    pl: ["Sfaturi și indicații", "Indicații practice care ușurează pregătirea lucrărilor.", [
       ["Planowanie", "Spisz wszystkie zadania!", "Dokładna lista zadań pomaga Tobie i fachowcowi uzgodnić ten sam zakres prac przy przygotowaniu wyceny."],
-      ["Wycena", "Poproś o szczegółową wycenę!", "Koszty materiałów i robocizny powinny być podane osobno. Dzięki temu łatwiej porównać oferty."],
-      ["Wybór fachowca", "Sprawdź wcześniejsze realizacje!", "Poproś o przykłady podobnych prac i porozmawiaj o dotychczasowym doświadczeniu fachowca."],
-      ["Organizacja", "Ustal terminy!", "Uzgodnij początek, przewidywane zakończenie i sposób informowania o zmianach."],
-      ["Materiały", "Uzgodnij wybór materiałów!", "Przed zakupem ustal ilości, jakość i kto odpowiada za zakup materiałów."],
-      ["Odbiór", "Zachowaj dokumenty!", "Przechowuj fakturę, ofertę i dokumenty gwarancyjne razem, w łatwo dostępnym miejscu."]
+      ["Wycena", "Cereți o ofertă detaliată!", "Costurile materialelor și ale manoperei ar trebui menționate separat. Astfel, ofertele pot fi comparate mai ușor."],
+      ["Alegerea specialistului", "Sprawdź wcześniejsze realizacje!", "Poproś o przykłady podobnych prac i porozmawiaj o dotychczasowym doświadczeniu fachowca."],
+      ["Organizacja", "Ustal terminy!", "Stabiliți începutul, sfârșitul preconizat și modul de informare despre modificări."],
+      ["Materiały", "Stabiliți alegerea materialelor!", "Înainte de cumpărare, stabiliți cantitățile, calitatea și cine răspunde de achiziția materialelor."],
+      ["Recepție", "Zachowaj dokumenty!", "Przechowuj fakturę, ofertę i dokumenty gwarancyjne razem, w łatwo dostępnym miejscu."]
     ]],
     it: ["Consigli e suggerimenti", "Consigli pratici per preparare i lavori con tranquillità.", [
       ["Pianificazione", "Elencate tutti i lavori!", "Un elenco preciso aiuta voi e l'artigiano a condividere lo stesso progetto quando viene preparato il preventivo."],

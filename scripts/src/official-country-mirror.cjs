@@ -24,11 +24,12 @@ async function connect() {
     secure:true,secureOptions:{rejectUnauthorized:true} });
   return client;
 }
-async function capture() {
+async function capture(onlySite) {
   const client = await connect();
   try {
     const records = {};
     for (const [site,[domain,language]] of Object.entries(sites)) {
+      if (onlySite && site !== onlySite) continue;
       const root = `/${domain}/public_html`;
       const listing = await client.list(root);
       const files = {};
@@ -54,9 +55,12 @@ async function capture() {
   } finally { client.close(); }
 }
 function allowed(remote,site) {
+  if (site==="masterbun" && /^icons\/categories\/\d+\.svg$/.test(remote)) return true;
   if (site==="werkbijons" && remote==="data/category-catalog.nl.json") return true;
+  if (site==="masterbun" && ["php/insurance-mirror.php","mirror/insurance-public-config.json"].includes(remote)) return true;
   if (/(?:^|\/)(?:php|admin|data|admin-data|_private|uploads|banners|paid-uploads)(?:\/|$)/i.test(remote)) return false;
   return remote==="index.html" ||
+    (site==="masterbun" && /^(?:mirror\/)?(?:js|css)\/[a-zA-Z0-9_./@+-]+\.(?:js|css)$/.test(remote)) ||
     /^[a-z0-9-]+(?:\/[a-z0-9-]+)*\/index\.html$/.test(remote) ||
     /^(?:assets|images|fonts|flags)\/[a-zA-Z0-9_./@+-]+\.(?:js|mjs|css|png|jpe?g|webp|svg|gif|avif|ico|woff2?|ttf|otf)$/i.test(remote) ||
     /^(?:favicon(?:-\d+)?\.(?:svg|png|ico)|apple-touch-icon\.png|opengraph\.jpg|site\.webmanifest)$/.test(remote);
@@ -72,13 +76,19 @@ async function publish(site, approvedHash, homeOnly=false) {
     for (const entry of await fs.readdir(dir,{withFileTypes:true})) {
       const remote=prefix+entry.name, local=path.join(dir,entry.name);
       if (entry.isDirectory()) {
-        if (!["php","admin","data","_private","uploads","js","css"].includes(entry.name) || (site==="werkbijons" && remote==="data")) await walk(local,remote+"/");
+        const blocked=["php","admin","data","_private","uploads"].includes(entry.name);
+        const rootLegacyEffects=site!=="masterbun" && prefix==="" && ["js","css"].includes(entry.name);
+        const specificPublicException=(site==="werkbijons" && remote==="data") ||
+          (site==="masterbun" && remote==="php");
+        if ((!blocked && !rootLegacyEffects) || specificPublicException) await walk(local,remote+"/");
       } else if (entry.isFile() && allowed(remote,site)) inventory.push({remote,local});
     }
   }
   await walk(dist);
   if(homeOnly || site==="werkbijons") {
-    const reviewed=inventory.filter(file=>file.remote==="index.html"||file.remote==="data/category-catalog.nl.json"||file.remote.startsWith("assets/"));
+    const reviewed=inventory.filter(file=>file.remote==="index.html"||file.remote==="data/category-catalog.nl.json"||file.remote.startsWith("assets/")||
+      (site==="masterbun" && (/^(?:(?:mirror\/)?(?:js|css)|images|icons\/categories|fonts|flags)\//.test(file.remote)||
+        ["php/insurance-mirror.php","mirror/insurance-public-config.json"].includes(file.remote))));
     inventory.splice(0,inventory.length,...reviewed);
   }
   if (inventory.some(file=>/(?:^|\/)(?:banners|uploads|_private|paid-uploads)(?:\/|$)/i.test(file.remote))) throw Error("Mutable image directories must not enter a public mirror release");
@@ -126,6 +136,6 @@ async function publish(site, approvedHash, homeOnly=false) {
 module.exports={capture,publish,allowed,sites,connect,download};
 if (require.main===module) {
   const [command,site,hash]=process.argv.slice(2);
-  (command==="capture" ? capture() : command==="publish" ? publish(site,hash) : command==="publish-home-assets" ? publish(site,hash,true) : Promise.reject(Error("Use capture or publish SITE REVIEWED_SHA256")))
+  (command==="capture" ? capture(site) : command==="publish" ? publish(site,hash) : command==="publish-home-assets" ? publish(site,hash,true) : Promise.reject(Error("Use capture or publish SITE REVIEWED_SHA256")))
     .catch(error=>{console.error("Public mirror operation failed: "+error.message);process.exitCode=1;});
 }
