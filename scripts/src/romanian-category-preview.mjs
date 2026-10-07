@@ -23,7 +23,7 @@ export function romanianCategoryPreview() {
           }).catch(()=>next());
           return;
         }
-        if(req.method!=="GET" || !["/data/categories.json","/php/category-pages.php","/php/subcategories.php","/api/banners.php"].includes(pathname)) return next();
+        if(req.method!=="GET" || !["/data/categories.json","/php/category-pages.php","/php/subcategories.php","/api/banners.php","/api/content.php","/php/pricing.php"].includes(pathname)) return next();
         const upstream=request({hostname:"www.masterbun.ro",path:pathname+url.search,method:"GET",timeout:15000,
           headers:{"Accept":"application/json"}}, response => {
           res.statusCode=response.statusCode||502;

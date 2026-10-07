@@ -34,3 +34,11 @@ Az átvett éles JavaScript és CSS maradjon az eredeti mappamélységben. A pat
 **Why:** A külön mirror-mappába helyezés az eredeti relatív API-hivatkozásokat egy nem létező API-mappára irányította; a hibát nem új kiszolgáló vagy módosított reklámlogika oldja meg.
 
 **How to apply:** Előbb a ténylegesen feloldott script-, API- és assetcímet vizsgáld meg. Tartsd meg a forrás mappaszerkezetét és a relatív hivatkozásokat a produkciós csomagban.
+
+## Az éles forrás nem feltétlenül hibamentes
+
+Az eredeti PHP-forrást is ellenőrizni kell másolás előtt. A hibás vagy elavult hitelesítést tartalmazó örökölt végpontot ne publikáld pusztán az azonosság kedvéért, és ne javítsd át csendben más üzleti működésre.
+
+**Why:** Az éles magyar forrásban volt szintaktikailag hibás, régi beégetett kulcsos emlékeztető-végpont. A szó szerinti másolat önmagában nem bizonyít működő vagy biztonságos funkciót.
+
+**How to apply:** A forrásoldali hibát különítsd el a fordítási hibától. Jelöld a kimaradt részt és a teljes másolat állapotát őszintén; a működési eltérést igénylő javítást egyeztesd.

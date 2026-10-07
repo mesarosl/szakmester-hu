@@ -33,3 +33,11 @@ The immutable reference is `reference/hu-live/index.html` plus its linked JS/CSS
 4. Translation is supplied by the build-time TSX/JS transform. Do not apply DOM text replacement after render; machine route IDs, `data-*` markers and source selectors must remain unchanged.
 
 No forms, votes, registrations, purchases, or mutations were submitted during verification. The copied public insurance form has a separate RO-only handler; paused listing, registration and purchase handlers were not enabled. The shared country-vote API supplies the existing public poll; no votes were cast.
+
+## Original admin restoration — 2026-10-07
+
+The original live primary admin and 39 missing dependencies/resources were installed on masterbun.ro, without replacing existing country controllers or the public frontend entry. The country uses its own protected credential configuration; no Hungarian credentials, accounts, moderators or private records were copied. Existing Romanian protected subcategory data was checked unchanged by readback.
+
+The original admin, Field-Sales and master-ad PHP control flow was compared independently of string/inline-HTML localization. Ten Romanian Field-Sales templates preserve source identifiers, order and interpolation variables. The live Romanian login was verified with the runtime secret, followed by authenticated dashboard, Field-Sales, master-ad, pricing and category page requests. Anonymous and invalid-cookie requests cannot access Field-Sales; direct partial access is rejected. Login branding and document language were checked after the visual correction.
+
+This is not full-source parity certification. Existing country-specific controllers still need comparison, the complete public frontend has not been released, and the original legacy reminder endpoint has a source-side parse error and was withheld. No reminder schedule was activated.
