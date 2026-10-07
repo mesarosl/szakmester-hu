@@ -37,7 +37,8 @@ import { MunkakersoRegisztracio } from "@/mirror/primary/pages/MunkakersoRegiszt
 import { MegrendeloRegisztracio } from "@/mirror/primary/pages/MegrendeloRegisztracio";
 import { Belepés } from "@/mirror/primary/pages/Belepés";
 import { PausedPublicRouter } from "@/mirror/primary/PausedPublicRouter";
-import { CATEGORY_BASE_PATH, categoryPath } from "@/mirror/primary/lib/category-paths";
+import { AdvertisingPaused } from "@/mirror/primary/pages/PublicContentPaused";
+import { CATEGORY_BASE_PATH, categoryPath, sourceCategoryPath } from "@/mirror/primary/lib/category-paths";
 import { MASTER_BASE_PATH, masterPath } from "@/mirror/primary/lib/master-paths";
 import { JOB_BASE_PATH, jobPath } from "@/mirror/primary/lib/job-paths";
 
@@ -71,15 +72,60 @@ const nativePathAliases: Record<string, string> = {
   "/anunturi-meseriasi": "/mesterek-hirdetesei",
   "/anunturi-de-la-mesteri": "/mesterek-hirdetesei",
   "/adauga-anunt": "/hirdetes-feladasa",
+  "/publicitate": "/reklamanyagok",
   "/autentificare": "/belepés",
   "/inregistrare/meserias": "/regisztracio/mester",
   "/inregistrare/lucrator": "/regisztracio/munkas",
   "/inregistrare/client": "/regisztracio/megrendelo",
 };
 
+const preferredNativePaths: Record<string, string> = {
+  "/munkat-keresok": "/persoane-in-cautarea-unui-loc-de-munca",
+  "/tippek-trukkok": "/sfaturi",
+  "/hirdetes-feladasa": "/adauga-anunt",
+  "/mesterek-hirdetesei": "/anunturi-de-la-mesteri",
+};
+
+function splitPathAndSuffix(path: string): [string, string] {
+  const index = path.search(/[?#]/);
+  return index < 0 ? [path, ""] : [path.slice(0, index), path.slice(index)];
+}
+
+function nativeHrefPath(href: string): string | null {
+  const [path, suffix] = splitPathAndSuffix(href);
+  const normalized = path.replace(/\/+$/, "") || "/";
+
+  if (normalized === "/" || normalized === CATEGORY_BASE_PATH) return `${normalized}${suffix}`;
+  const alreadyNative = Object.keys(nativePathAliases)
+    .sort((a, b) => b.length - a.length)
+    .find((alias) => normalized === alias || normalized.startsWith(`${alias}/`));
+  if (alreadyNative) return `${normalized}${suffix}`;
+
+  const categoryPathMatch = normalized.startsWith(`${CATEGORY_BASE_PATH}/`)
+    ? categoryPath(normalized.slice(CATEGORY_BASE_PATH.length + 1).split("/")[0],
+      normalized.slice(CATEGORY_BASE_PATH.length + 1).split("/")[1])
+    : null;
+  if (categoryPathMatch) return `${categoryPathMatch}${suffix}`;
+
+  for (const [route, nativePath] of Object.entries(preferredNativePaths)) {
+    if (normalized === route || normalized.startsWith(`${route}/`)) {
+      return `${nativePath}${normalized.slice(route.length)}${suffix}`;
+    }
+  }
+
+  const aliases = Object.entries(nativePathAliases).sort((a, b) => b[1].length - a[1].length);
+  for (const [nativePath, route] of aliases) {
+    if (normalized === route || normalized.startsWith(`${route}/`)) {
+      return `${nativePath}${normalized.slice(route.length)}${suffix}`;
+    }
+  }
+  return null;
+}
+
 function resolveNativePath(path: string) {
   const normalized = path.replace(/\/+$/, "") || "/";
   if (nativePathAliases[normalized]) return nativePathAliases[normalized];
+  if (normalized.startsWith(`${CATEGORY_BASE_PATH}/`)) return sourceCategoryPath(normalized);
   if (normalized.startsWith("/sfaturi/")) return `/tippek-trukkok/${normalized.slice("/sfaturi/".length)}`;
   if (normalized.startsWith("/inregistrare/")) {
     const role = normalized.slice("/inregistrare/".length);
@@ -95,7 +141,10 @@ function useHashPathLocation() {
   const [hashLocation, hashNavigate] = useHashLocation();
   const cleanPath = isCleanPath(pathname);
   const navigate: typeof hashNavigate = (to, options) => {
-    if (isCleanPath(to)) {
+    const publicPath = nativeHrefPath(to);
+    if (publicPath) {
+      window.location.assign(base + publicPath);
+    } else if (isCleanPath(to)) {
       window.location.assign(base + to);
     } else if (cleanPath) {
       window.location.assign(base + "/#" + to);
@@ -106,14 +155,14 @@ function useHashPathLocation() {
   const nativePath = decodeURI(pathname);
   const resolvedNativePath = resolveNativePath(nativePath);
   const location = cleanPath
-    ? decodeURI(pathname)
+    ? resolvedNativePath ?? decodeURI(pathname)
     : !window.location.hash && resolvedNativePath
       ? resolvedNativePath
-      : resolveNativePath(hashLocation.split("?")[0]) ?? hashLocation.split("?")[0];
+      : resolveNativePath(hashLocation.split("?")[0]) ?? (window.location.hash ? hashLocation.split("?")[0] : nativePath);
   return [location, navigate] as ReturnType<typeof useHashLocation>;
 }
 useHashPathLocation.hrefs = (href: string) =>
-  import.meta.env.BASE_URL.replace(/\/$/, "") + (isCleanPath(href) ? href : "/#" + href);
+  import.meta.env.BASE_URL.replace(/\/$/, "") + (nativeHrefPath(href) ?? (isCleanPath(href) ? href : "/#" + href));
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -144,7 +193,7 @@ function Router() {
         <Route path="/hirdetes-feladasa"><HirdetesFeladasa /></Route>
         <Route path="/mesterek-hirdetesei" component={MesterekHirdetesei} />
         <Route path="/webshop" component={Webshop} />
-        <Route path="/reklamanyagok"><Redirect to="/kontakt" /></Route>
+        <Route path="/reklamanyagok" component={AdvertisingPaused} />
         <Route path="/munkat-keresok" component={MunkatKeresok} />
         <Route path="/aszf" component={Aszf} />
         <Route path="/adatvedelem" component={Adatvedelem} />

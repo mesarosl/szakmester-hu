@@ -11,18 +11,18 @@ const STEPS = [
     accent: "#f97316",
     bg: "from-orange-500/10 to-amber-500/5",
     border: "border-orange-500/30",
-    label: "MEGRENDELŐ",
-    title: "Ingyenes hirdetés feladása egyszerű regisztráció után",
-    desc: "Adja fel a munkát percek alatt — ingyenesen. Egy rövid regisztráció után azonnal megjelenik a hirdetése, és a szakemberek ajánlatokat küldenek Önnek.",
+    label: "CLIENT",
+    title: "Publicați gratuit un anunț după o înregistrare simplă",
+    desc: "Publicați lucrarea în câteva minute, gratuit. După o înregistrare scurtă, anunțul dvs. ar urma să fie publicat, iar meseriașii v-ar trimite oferte.",
     photoUrl: "https://images.unsplash.com/photo-1609234656388-0ff363383899?auto=format&fit=crop&w=700&q=85",
-    photoCaption: "Ingyenes hirdetés feladás — percek alatt",
+    photoCaption: "Publicarea gratuită a unui anunț — în câteva minute",
     overlay: (
       <div className="absolute bottom-4 left-4 right-4 flex flex-col gap-2">
         <div className="bg-black/70 backdrop-blur-md border border-white/20 rounded-xl p-3 flex items-center gap-2">
           <div className="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center text-xs font-bold text-white">?</div>
           <div>
-            <p className="text-orange-300 text-[11px] font-black">Anonim megrendelő</p>
-            <p className="text-white/70 text-[10px] italic">„Kidőlt a kerítés, Budapest XIV."</p>
+            <p className="text-orange-300 text-[11px] font-black">Client anonim</p>
+            <p className="text-white/70 text-[10px] italic">„Gardul s-a prăbușit, București."</p>
           </div>
           <div className="ml-auto flex gap-1.5">
             <span className="text-[9px] bg-[#7360f2] text-white px-1.5 py-0.5 rounded-full font-bold">Viber</span>
@@ -30,7 +30,7 @@ const STEPS = [
           </div>
         </div>
         <div className="flex items-center gap-1.5 text-green-400 text-[11px] font-bold bg-black/50 rounded-lg px-3 py-1.5 backdrop-blur-sm">
-          <Lock className="w-3 h-3" /> Személyes adat nem kerül nyilvánosságra
+          <Lock className="w-3 h-3" /> Datele personale nu sunt făcute publice
         </div>
       </div>
     ),
@@ -41,18 +41,18 @@ const STEPS = [
     accent: "#38bdf8",
     bg: "from-sky-500/10 to-blue-500/5",
     border: "border-sky-500/30",
-    label: "RENDSZER",
-    title: "A rendszer megkeresi a közelben lévő mestereket",
-    desc: "A 60 km-es körzeten belül regisztrált, ellenőrzött szakemberek azonnal értesítést kapnak a munkáról. Gyors, biztonságos, átlátható.",
+    label: "SISTEM",
+    title: "Sistemul găsește meseriașii din apropiere",
+    desc: "Meseriașii înregistrați și verificați, aflați pe o rază de 60 km, ar primi imediat o notificare despre lucrare. Rapid, sigur și transparent.",
     photoUrl: "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=700&q=85",
-    photoCaption: "Szakember csapat — azonnal értesítve",
+    photoCaption: "Echipă de meseriași — notificată imediat",
     overlay: (
       <div className="absolute bottom-4 left-4 right-4 flex flex-col gap-2">
         <div className="bg-black/70 backdrop-blur-md border border-sky-400/30 rounded-xl p-3">
-          <p className="text-sky-300 text-[10px] font-black mb-1.5">Értesítések a megfelelő szakembereknek</p>
+          <p className="text-sky-300 text-[10px] font-black mb-1.5">Notificări pentru meseriașii potriviți</p>
           <div className="flex items-center gap-2 text-white/80 text-[10px]">
             <div className="w-1.5 h-1.5 rounded-full bg-sky-400" />
-            A szakemberek értesítést kapnak a munkáról
+            Meseriașii primesc o notificare despre lucrare
             <Bell className="ml-auto h-3.5 w-3.5 text-sky-300" aria-hidden="true" />
           </div>
         </div>
@@ -65,19 +65,19 @@ const STEPS = [
     accent: "#4ade80",
     bg: "from-green-500/10 to-emerald-500/5",
     border: "border-green-500/30",
-    label: "MESTER",
-    title: "A helyi mester ajánlatot tesz és elvégzi a munkát",
-    desc: "A regisztrált mester csak a nevét és szakmáját teszi nyilvánossá. A kapcsolatfelvétel a rendszeren belül, biztonságosan zajlik.",
+    label: "MESERIAȘ",
+    title: "Meseriașul local face o ofertă și execută lucrarea",
+    desc: "Meseriașul înregistrat își face publice doar numele și meseria. Contactul are loc în siguranță, în cadrul sistemului.",
     photoUrl: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=700&q=85",
-    photoCaption: "Helyi mester — megbízható munka",
+    photoCaption: "Meseriaș local — lucrare de încredere",
     overlay: (
       <div className="absolute bottom-4 left-4 right-4 flex flex-col gap-2">
         <div className="bg-black/70 backdrop-blur-md border border-green-400/30 rounded-xl p-3">
           <div className="flex items-center gap-2 mb-2">
             <UserCheck className="w-4 h-4 text-green-400" />
-            <span className="text-green-300 text-[11px] font-black">Szakember ajánlatot küld</span>
+            <span className="text-green-300 text-[11px] font-black">Meseriașul trimite o ofertă</span>
           </div>
-          <p className="text-white/80 text-[10px]">A kapcsolatfelvétel biztonságosan, a rendszeren belül zajlik.</p>
+          <p className="text-white/80 text-[10px]">Contactul se desfășoară în siguranță, în cadrul sistemului.</p>
         </div>
       </div>
     ),
@@ -89,23 +89,23 @@ const REGISTRATION_CARDS = [
   {
     icon: <Eye className="w-5 h-5" />,
     color: "#f97316",
-    title: "Nyilvánosság",
-    desc: "Csak a neved (vagy beceneved) és a választott 1-2 szakmád látható mindenki számára.",
-    items: ["Keresztnév vagy becenév", "1-2 szakma kategória"],
+    title: "Vizibilitate publică",
+    desc: "Doar numele (sau pseudonimul) și 1–2 meserii alese de dvs. sunt vizibile publicului.",
+    items: ["Prenume sau pseudonim", "1–2 categorii de meserii"],
   },
   {
     icon: <Lock className="w-5 h-5" />,
     color: "#38bdf8",
-    title: "Titkos marad",
-    desc: "Telefonszámod, email-ed, pontos lakcímed senki sem látja — csak te döntöd el.",
-    items: ["Telefonszám", "Email cím", "Pontos cím"],
+    title: "Rămân private",
+    desc: "Numărul de telefon, e-mailul și adresa exactă nu sunt vizibile; dvs. decideți ce date de contact partajați.",
+    items: ["Număr de telefon", "Adresă de e-mail", "Adresa exactă"],
   },
   {
     icon: <UserCheck className="w-5 h-5" />,
     color: "#4ade80",
-    title: "Mit kapsz",
-    desc: "Regisztrálva megjelensz a Mesterkereső-ben ÉS feladhatsz hirdetést a Munkabörze-n.",
-    items: ["Megjelenés a keresőben", "Munkabörze hozzáférés"],
+    title: "Ce primiți",
+    desc: "După înregistrare, ați apărea în căutarea de meseriași și ați putea publica un anunț în bursa de lucru.",
+    items: ["Apariție în căutare", "Acces la bursa de lucru"],
   },
 ];
 
@@ -137,16 +137,16 @@ function TimelineStep({ step, index, visible, paused = false }: {
           </div>
           <h3 className="text-white font-black text-xl md:text-2xl leading-snug mb-3">
             {paused ? [
-              "Megrendelőként így adhat majd fel feladatot",
-              "A rendszer a megfelelő szakmához kapcsolja a feladatot",
-              "A mester ajánlatot tesz és elvégzi a munkát",
+              "Ca client, veți putea publica o lucrare astfel",
+              "Sistemul va asocia lucrarea cu meseria potrivită",
+              "Meseriașul va face o ofertă și va executa lucrarea",
             ][index] : step.title}
           </h3>
           <p className="text-slate-400 text-sm leading-relaxed">
             {paused ? [
-              "A nyilvános feladatbeküldés jelenleg szünetel. A folyamatot itt tájékoztatásként mutatjuk be.",
-              "A szakmakategóriák továbbra is böngészhetők; új értesítések és hirdetések most nem indulnak.",
-              "Az ajánlatkérés és a nyilvános mesterprofilok megjelenítése egyelőre szünetel.",
+              "Trimiterea publică a lucrărilor este suspendată momentan. Procesul este prezentat aici doar cu titlu informativ.",
+              "Categoriile de meserii pot fi explorate în continuare; momentan nu sunt trimise notificări și nu sunt publicate anunțuri noi.",
+              "Solicitarea de oferte și afișarea profilurilor publice de meseriași sunt suspendate momentan.",
             ][index] : step.desc}
           </p>
         </div>
@@ -184,7 +184,7 @@ function TimelineStep({ step, index, visible, paused = false }: {
             className="absolute top-4 left-4 text-[11px] font-black px-3 py-1 rounded-full"
             style={{ background: `${step.accent}dd`, color: "#0f1f4a" }}
           >
-            {paused ? "A működés bemutatása" : step.photoCaption}
+            {paused ? "Prezentarea funcționării" : step.photoCaption}
           </div>
           {/* Overlay content */}
           {!paused && step.overlay}
@@ -224,8 +224,8 @@ export function HowItWorks({ paused = false }: { paused?: boolean }) {
       <div style={{ background: "linear-gradient(160deg,#0d1b3e 0%,#0f1f4a 100%)" }} className="py-8">
         <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-4">
           {[
-            { icon: House, text: "Van egy elvégzendő feladat a házon?", sub: paused ? "Ismerje meg az elérhető szakmákat" : "Keressen egy jó szakembert!", cta: paused ? "Szakmák" : "Szakembert keresek", href: paused ? "/szakember-kategoria-mester-kategoriak-mestersegek-leirasai" : "/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester", accent: "#f97316" },
-            { icon: MapPinned, text: "Nekiütközött a szomszéd kerítésének?", sub: paused ? "Tekintse meg a szakmakategóriákat" : "Keressen azonnal kettőt!", cta: paused ? "Kategóriák" : "Hirdetést feladok", href: paused ? "/szakember-kategoria-mester-kategoriak-mestersegek-leirasai" : "/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok", accent: "#fbbf24" },
+            { icon: House, text: "Aveți o lucrare de făcut acasă?", sub: paused ? "Descoperiți meseriile disponibile" : "Găsiți un meseriaș potrivit.", cta: paused ? "Meserii" : "Caut un meseriaș", href: paused ? "/szakember-kategoria-mester-kategoriak-mestersegek-leirasai" : "/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester", accent: "#f97316" },
+            { icon: MapPinned, text: "S-a prăbușit gardul vecinului?", sub: paused ? "Consultați categoriile de meserii" : "Găsiți ajutor imediat.", cta: paused ? "Categorii" : "Public un anunț", href: paused ? "/szakember-kategoria-mester-kategoriak-mestersegek-leirasai" : "/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok", accent: "#fbbf24" },
           ].map((item) => (
             <div key={item.text} className="flex items-center gap-4 rounded-2xl p-5 border"
               style={{ background: `${item.accent}12`, borderColor: `${item.accent}30` }}>
@@ -259,13 +259,13 @@ export function HowItWorks({ paused = false }: { paused?: boolean }) {
           <div className="text-center mb-12">
             <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 mb-3">
               <Hammer className="w-4 h-4 text-[#f97316]" />
-              <span className="text-[#f97316] text-xs font-black uppercase tracking-widest">Hogy működik?</span>
+              <span className="text-[#f97316] text-xs font-black uppercase tracking-widest">Cum funcționează?</span>
             </div>
              <h2 className="text-3xl md:text-4xl font-black text-white">
-                {paused ? "Hogyan működik a Munkabörze?" : "3 lépés — megrendelőtől a mesterig"}
+                 {paused ? "Cum funcționează bursa de lucru?" : "3 pași — de la client la meseriaș"}
              </h2>
             <p className="text-slate-400 mt-2 text-sm max-w-lg mx-auto">
-               {paused ? "Így működik a szolgáltatás, amikor a hirdetések újra elérhetők" : "Egyszerű, anonim, gyors — a személyes adatok mindig biztonságban"}
+                {paused ? "Așa va funcționa serviciul când anunțurile vor fi din nou disponibile" : "Simplu, anonim și rapid — datele personale sunt mereu în siguranță"}
             </p>
           </div>
 
@@ -289,8 +289,8 @@ export function HowItWorks({ paused = false }: { paused?: boolean }) {
       >
         <div className="container mx-auto px-4">
           <div className="text-center mb-8">
-            <h3 className="text-2xl font-black text-white">Mit lát rólad nyilvánosan a rendszer?</h3>
-             <p className="text-slate-500 text-sm mt-1">{paused ? "Tájékoztató a tervezett profilmegjelenítésről; regisztráció jelenleg nincs" : "Regisztrálj — és te döntöd el, mi kerül ki a lapra"}</p>
+            <h3 className="text-2xl font-black text-white">Ce informații despre dvs. devin publice?</h3>
+             <p className="text-slate-500 text-sm mt-1">{paused ? "Informații despre afișarea planificată a profilului; înregistrările sunt suspendate momentan" : "Înregistrați-vă și decideți ce informații devin publice"}</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-4xl mx-auto">
             {REGISTRATION_CARDS.map((card, i) => (
@@ -306,7 +306,7 @@ export function HowItWorks({ paused = false }: { paused?: boolean }) {
                   {card.icon}
                 </div>
                 <h4 className="text-white font-black mb-1">{card.title}</h4>
-                 <p className="text-slate-400 text-xs leading-relaxed mb-3">{paused && card.title === "Mit kapsz" ? "A szakemberkereső és a munkabörze működése jelenleg szünetel." : card.desc}</p>
+                  <p className="text-slate-400 text-xs leading-relaxed mb-3">{paused && card.title === "Ce primiți" ? "Căutarea de meseriași și bursa de lucru sunt suspendate momentan." : card.desc}</p>
                 <ul className="space-y-1.5">
                   {card.items.map((item) => (
                     <li key={item} className="text-xs font-semibold" style={{ color: card.color }}>{item}</li>
@@ -319,11 +319,11 @@ export function HowItWorks({ paused = false }: { paused?: boolean }) {
              <Link href={paused ? "/szakember-kategoria-mester-kategoriak-mestersegek-leirasai" : "/belepés"}>
               <button className="inline-flex items-center gap-2 bg-[#f97316] hover:bg-[#ea6c0a] text-[#0f1f4a] font-black px-8 py-3.5 rounded-xl shadow-lg shadow-orange-900/30 transition-all hover:scale-105">
                 <UserCheck className="w-4 h-4" />
-                 {paused ? "Kategóriák megtekintése" : "Regisztrálok ingyen — csak nevet adok meg"}
+                  {paused ? "Vizualizați categoriile" : "Înregistrați-vă gratuit — este suficient doar numele"}
                 <ChevronRight className="w-4 h-4" />
               </button>
             </Link>
-             <p className="text-slate-400 text-xs mt-2">{paused ? "A nyilvános regisztráció és a hirdetések szünetelnek." : "Ingyenes belépés · Nincs rejtett díj · Bármikor törölhető"}</p>
+             <p className="text-slate-400 text-xs mt-2">{paused ? "Înregistrările publice și anunțurile sunt suspendate." : "Acces gratuit · Fără taxe ascunse · Poate fi șters oricând"}</p>
           </div>
         </div>
       </section>

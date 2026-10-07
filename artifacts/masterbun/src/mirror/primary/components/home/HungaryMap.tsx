@@ -56,13 +56,13 @@ export function RomaniaMap({ paused = false }: { paused?: boolean }) {
         {/* ── Section header ── */}
         <div className="text-center mb-8">
           <div className="inline-block bg-[#f97316]/10 text-[#f97316] text-sm font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-3">
-            Interaktív térkép
+            Hartă interactivă
           </div>
           <h2 className="text-3xl md:text-4xl font-black text-[#0f1f4a]">
-            {paused ? "Szakmák Magyarországon" : "Keressen szakembert a közelében!"}
+            {paused ? "Meserii în România" : "Găsiți un meseriaș în apropiere!"}
           </h2>
           <p className="text-gray-500 mt-2 max-w-xl mx-auto text-sm">
-            {paused ? "Böngéssze a megyéket és a szakmakategóriákat. A nyilvános hirdetések jelenleg szünetelnek." : "Kattintson egy megyére — azonnal látja a helyi mestereket"}
+            {paused ? "Explorați județele și categoriile de meserii. Anunțurile publice sunt suspendate momentan." : "Selectați un județ pentru a vedea meseriașii din zonă."}
           </p>
         </div>
 
@@ -160,22 +160,22 @@ export function RomaniaMap({ paused = false }: { paused?: boolean }) {
                 <div className="flex items-center justify-between gap-3">
                   <div>
                     <div className="text-lg font-black">{displayCounty.name}</div>
-                    <div className="text-blue-200 text-xs">megye</div>
+                    <div className="text-blue-200 text-xs">județ</div>
                   </div>
                    {!paused && <div className="text-center">
                     <div className="text-3xl font-black text-[#fbbf24]">{displayCounty.masters}</div>
-                    <div className="text-blue-200 text-xs">szakmester</div>
+                    <div className="text-blue-200 text-xs">meseriași</div>
                    </div>}
-                   {paused && <span className="text-blue-200 text-xs">A hirdetések jelenleg szünetelnek.</span>}
+                   {paused && <span className="text-blue-200 text-xs">Anunțurile sunt suspendate momentan.</span>}
                    <Link href={paused ? "/szakember-kategoria-mester-kategoriak-mestersegek-leirasai" : `/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester?county=${displayCounty.id}`}>
                     <button className="bg-[#f97316] hover:bg-[#ea6c0a] text-white font-bold px-4 py-2 rounded-lg text-sm whitespace-nowrap transition-colors shadow">
-                       {paused ? "Kategóriák →" : "Megnézem →"}
+                       {paused ? "Categorii →" : "Vizualizează →"}
                     </button>
                   </Link>
                 </div>
               ) : (
                 <p className="text-blue-200 text-sm text-center py-1.5">
-                   🗺️ Kattintson egy megyére a térkép böngészéséhez!
+                  Selectați un județ pe hartă pentru a explora.
                 </p>
               )}
             </div>
@@ -225,8 +225,8 @@ export function RomaniaMap({ paused = false }: { paused?: boolean }) {
 
           {/* RIGHT: összecsukható kategóriák, változatlan admin-sorrendben */}
           <div className="flex flex-col gap-0">
-            <h3 className="text-xl font-black text-[#0f1f4a] mb-2">Keresés szakma szerint</h3>
-            <p className="mb-4 text-sm text-slate-500">Az első szakmák már láthatók. Válasszon főcsoportot, vagy nyissa meg a teljes listát.</p>
+            <h3 className="text-xl font-black text-[#0f1f4a] mb-2">Căutare după meserie</h3>
+            <p className="mb-4 text-sm text-slate-500">Explorați meseriile afișate. Alegeți un grup sau deschideți lista completă.</p>
 
             {/* Tab gombsor */}
             {(() => {
@@ -311,7 +311,7 @@ export function RomaniaMap({ paused = false }: { paused?: boolean }) {
                             }`}
                         >
                           <tab.Icon className="w-4 h-4 shrink-0" strokeWidth={2} aria-hidden="true" />
-                          <span className="text-xs font-black leading-tight">{tab.short}<span className="block text-[10px] opacity-75">{tab.count} szakma</span></span>
+                          <span className="text-xs font-black leading-tight">{tab.short}<span className="block text-[10px] opacity-75">{tab.count} meserii</span></span>
                           <ChevronDown className={`h-4 w-4 shrink-0 transition-transform ${isActive ? "rotate-180" : ""}`} aria-hidden="true" />
                         </button>
                       );
@@ -353,7 +353,7 @@ export function RomaniaMap({ paused = false }: { paused?: boolean }) {
                           onClick={() => setShowAllTrades((value) => !value)}
                           className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg border border-blue-100 bg-blue-50 px-3 py-2.5 text-sm font-bold text-[#1e3a8a] transition-colors hover:bg-blue-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500"
                         >
-                          {showAllTrades ? "Csak az első 8 szakma" : `Mind a ${current.count} szakma megjelenítése`}
+                          {showAllTrades ? "Doar primele 8 meserii" : `Afișați toate cele ${current.count} meserii`}
                           <ChevronDown className={`h-4 w-4 transition-transform ${showAllTrades ? "rotate-180" : ""}`} aria-hidden="true" />
                         </button>
                       )}

@@ -1,5 +1,5 @@
 import { Redirect, Route, Switch } from "wouter";
-import { PausedSiteLayout, PublicContentPaused, RegistrationPaused } from "@/mirror/primary/pages/PublicContentPaused";
+import { AdvertisingPaused, PausedSiteLayout, PublicContentPaused, RegistrationPaused } from "@/mirror/primary/pages/PublicContentPaused";
 import { InformationalHome } from "@/mirror/primary/pages/InformationalHome";
 import { MesterségekLeirasa } from "@/mirror/primary/pages/MesterségekLeirasa";
 import { KategoriaLeiras } from "@/mirror/primary/pages/KategoriaLeiras";
@@ -49,7 +49,8 @@ export function PausedPublicRouter() {
         <Route path="/mesterek-hirdetesei" component={MesterekHirdetesei} />
          <Route path="/hirdetes-feladasa"><HirdetesFeladasa paused /></Route>
         <Route path="/webshop" component={Webshop} />
-        <Route path="/reklamanyagok"><Redirect to="/kontakt" /></Route>
+        <Route path="/reklamanyagok" component={AdvertisingPaused} />
+        <Route path="/publicitate" component={AdvertisingPaused} />
         <Route path="/regisztracio/mester"><RoleAccountRegistration role="master" /></Route>
         <Route path="/regisztracio/munkas" component={MunkakersoRegisztracio} />
         <Route path="/regisztracio/megrendelo"><RoleAccountRegistration role="megrendelo" /></Route>

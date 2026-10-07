@@ -98,7 +98,10 @@ async function publish(site, approvedHash, homeOnly=false) {
     for (const [name,baseline] of Object.entries(record.files)) {
       if (sha(await download(client,`${record.root}/${name}`))!==baseline.sha256) throw Error("Live entry/controller changed since read-only capture");
     }
-    const pending=inventory.filter(item=>item.remote!=="index.html");
+    // Native pages must never activate before their referenced bundles and
+    // presentation dependencies are available. The root entry activates last.
+    const pending=inventory.filter(item=>item.remote!=="index.html").sort((a,b)=>
+      Number(a.remote.endsWith("/index.html"))-Number(b.remote.endsWith("/index.html")));
     const progressFile=path.resolve(__dirname,`../../.local/country-mirror-progress/${site}-${approvedHash}.jsonl`);
     await fs.mkdir(path.dirname(progressFile),{recursive:true});
     const completed=new Set();

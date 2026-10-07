@@ -2,18 +2,18 @@ import { useEffect, useState } from "react";
 import { Heart } from "lucide-react";
 
 const COUNTRIES = [
-  { code: "it", flag: "🇮🇹", name: "Olaszország · mastrolavoro.it" },
+  { code: "it", flag: "🇮🇹", name: "Italia · mastrolavoro.it" },
   { code: "ro", flag: "🇷🇴", name: "Románia" },
-  { code: "al", flag: "🇦🇱", name: "Albánia" },
-  { code: "gr", flag: "🇬🇷", name: "Görögország" },
+  { code: "al", flag: "🇦🇱", name: "Albania" },
+  { code: "gr", flag: "🇬🇷", name: "Grecia" },
   { code: "be", flag: "🇧🇪", name: "Belgium" },
-  { code: "no", flag: "🇳🇴", name: "Norvégia" },
-  { code: "sk", flag: "🇸🇰", name: "Szlovákia" },
-  { code: "es", flag: "🇪🇸", name: "Spanyolország" },
-  { code: "pt", flag: "🇵🇹", name: "Portugália" },
-  { code: "dk", flag: "🇩🇰", name: "Dánia" },
-  { code: "bg", flag: "🇧🇬", name: "Bulgária" },
-  { code: "tr", flag: "🇹🇷", name: "Törökország" },
+  { code: "no", flag: "🇳🇴", name: "Norvegia" },
+  { code: "sk", flag: "🇸🇰", name: "Slovacia" },
+  { code: "es", flag: "🇪🇸", name: "Spania" },
+  { code: "pt", flag: "🇵🇹", name: "Portugalia" },
+  { code: "dk", flag: "🇩🇰", name: "Danemarca" },
+  { code: "bg", flag: "🇧🇬", name: "Bulgaria" },
+  { code: "tr", flag: "🇹🇷", name: "Turcia" },
 ] as const;
 
 const GOAL = 1000;
@@ -81,9 +81,9 @@ export function ExpansionVote() {
       <div className="container mx-auto px-4">
         <div className="mb-5 text-center md:mb-6">
           <h2 id="vote-heading" className="text-lg font-black text-white md:text-xl">
-            Melyik országban látnád még szívesen az oldalt?
+            În ce țară ați dori să vedeți site-ul?
           </h2>
-          <p className="mt-1 text-xs text-white/60">Szavazz egy kattintással · cél: 1000 szavazat országonként</p>
+          <p className="mt-1 text-xs text-white/60">Votați cu un singur clic · obiectiv: 1.000 de voturi pentru fiecare țară</p>
         </div>
         <div className="mx-auto flex max-w-6xl snap-x snap-mandatory gap-2 overflow-x-auto pb-2 lg:grid lg:grid-cols-7 lg:overflow-visible lg:pb-0">
           {COUNTRIES.map(country => {
@@ -95,7 +95,7 @@ export function ExpansionVote() {
                 type="button"
                 onClick={() => void handleVote(country.code)}
                 disabled={status !== "ready" || !!pending || isVoted}
-                aria-label={`${country.name}: ${count} szavazat az ${GOAL}-ből${isVoted ? ", már szavaztál" : ", szavazás"}`}
+                aria-label={`${country.name}: ${count} voturi din ${GOAL}${isVoted ? ", ați votat deja" : ", votați"}`}
                 aria-pressed={isVoted}
                 className="group relative flex min-h-16 min-w-[145px] shrink-0 snap-start flex-col items-center justify-center gap-1 overflow-hidden rounded-xl border border-white/15 bg-white/5 px-2 py-2 text-white transition-colors hover:border-orange-400 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-400 disabled:cursor-default disabled:opacity-65 lg:min-w-0"
               >
@@ -114,8 +114,8 @@ export function ExpansionVote() {
             );
           })}
         </div>
-        <p className="mt-1 text-center text-[11px] text-white/50 lg:hidden">Húzd oldalra a többi országért</p>
-        {status === "error" && <p role="status" className="mt-3 text-center text-xs text-orange-200">A szavazatok most nem érhetők el.</p>}
+        <p className="mt-1 text-center text-[11px] text-white/50 lg:hidden">Glisați pentru a vedea celelalte țări</p>
+        {status === "error" && <p role="status" className="mt-3 text-center text-xs text-orange-200">Voturile nu sunt disponibile momentan.</p>}
         {voteError && <p role="alert" className="mt-3 text-center text-xs text-orange-200">{voteError}</p>}
       </div>
     </section>

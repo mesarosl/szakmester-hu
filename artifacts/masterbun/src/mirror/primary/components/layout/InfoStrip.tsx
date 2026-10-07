@@ -44,7 +44,7 @@ export function InfoStrip() {
             <button
               key={i}
               type="button"
-              aria-label={`${i + 1}. infósáv üzenet`}
+              aria-label={`Mesajul ${i + 1} din bara informativă`}
               onClick={() => { setCurrentIndex(i); setFade(true); }}
               className={`w-1.5 h-1.5 rounded-full transition-all ${i === currentIndex % messages.length ? "bg-white" : "bg-white/40"}`}
             />

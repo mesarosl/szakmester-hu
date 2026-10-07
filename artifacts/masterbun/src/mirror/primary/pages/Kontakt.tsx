@@ -1,4 +1,4 @@
-import { MapPin, Phone, Mail, Clock } from "lucide-react";
+import { MapPin, Phone, Mail } from "lucide-react";
 import { useSeo } from "@/mirror/primary/hooks/useSeo";
 import { Button } from "@/mirror/primary/components/ui/button";
 import { Input } from "@/mirror/primary/components/ui/input";
@@ -14,18 +14,18 @@ import { BannerSlot } from "@/mirror/primary/components/ads/BannerSlot";
 import { useSiteConfig } from "@/mirror/primary/hooks/useSiteConfig";
 
 const contactSchema = z.object({
-  name: z.string().min(2, "Név kötelező"),
-  email: z.string().email("Érvénytelen email cím"),
-  message: z.string().min(10, "Üzenet túl rövid")
+  name: z.string().min(2, "Numele este obligatoriu."),
+  email: z.string().email("Introduceți o adresă de e-mail validă."),
+  message: z.string().min(10, "Mesajul trebuie să aibă cel puțin 10 caractere.")
 });
 
 export function Kontakt({ paused = false }: { paused?: boolean } = {}) {
   const siteConfig = useSiteConfig();
   useSeo({
-    title: "Kapcsolat – Írjon nekünk",
-    description: "Vegye fel velünk a kapcsolatot! Szakmester.hu – Magyarország szakember keresője. Telefon: +36 30 654 7123. Válaszidő: 24 órán belül.",
-    keywords: "szakmester kontakt, kapcsolatfelvétel, szakmester telefon, ügyfélszolgálat",
-    canonical: "/kontakt",
+    title: "Contact – MasterBun.ro",
+    description: "Informații despre contactarea echipei MasterBun.ro.",
+    keywords: "contact, MasterBun.ro",
+    canonical: "/contact",
   });
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: "center", dragFree: true });
   
@@ -46,10 +46,10 @@ export function Kontakt({ paused = false }: { paused?: boolean } = {}) {
 
   const onSubmit = (values: z.infer<typeof contactSchema>) => {
     if (paused) {
-      toast.info("Az üzenetküldés átmenetileg szünetel.");
+      toast.info("Trimiterea mesajelor este suspendată temporar.");
       return;
     }
-    toast.success("Üzenet sikeresen elküldve! Munkatársunk hamarosan felveszi Önnel a kapcsolatot.");
+    toast.success("Mesajul a fost trimis.");
     form.reset();
   };
 
@@ -62,15 +62,15 @@ export function Kontakt({ paused = false }: { paused?: boolean } = {}) {
             <div key={i} className="flex-[0_0_100%] min-w-0 relative h-full">
               <img 
                 src={`${import.meta.env.BASE_URL}images/contact-${i}.png`} 
-                alt={`Kapcsolat ${i}`} 
+                alt={`Imagine de contact ${i}`}
                 className="w-full h-full object-cover brightness-[0.6] transition-transform duration-10000 hover:scale-110"
               />
             </div>
           ))}
         </div>
         <div className="absolute inset-0 flex flex-col items-center justify-center text-white z-10 pointer-events-none">
-          <h1 className="text-4xl md:text-6xl font-extrabold mb-4 drop-shadow-lg text-center">Kapcsolat</h1>
-          <p className="text-xl max-w-xl text-center drop-shadow-md">Kérdése van? Segítünk! Lépjen velünk kapcsolatba az alábbi elérhetőségeken.</p>
+          <h1 className="text-4xl md:text-6xl font-extrabold mb-4 drop-shadow-lg text-center">Contact</h1>
+          <p className="text-xl max-w-xl text-center drop-shadow-md">Informații despre contact și disponibilitatea serviciilor.</p>
         </div>
       </div>
 
@@ -80,36 +80,37 @@ export function Kontakt({ paused = false }: { paused?: boolean } = {}) {
           {/* Contact Info */}
           <div className="flex flex-col gap-8">
             <div>
-              <h2 className="text-3xl font-bold text-primary mb-6">Elérhetőségeink</h2>
+                <h2 className="text-3xl font-bold text-primary mb-6">Date de contact</h2>
               <div className="space-y-6">
-                <div className="flex items-start gap-4">
+                {siteConfig.address && <div className="flex items-start gap-4">
                   <div className="bg-blue-50 p-3 rounded-full text-primary shrink-0"><MapPin className="w-6 h-6"/></div>
                   <div>
-                    <h3 className="font-bold text-lg">Központ</h3>
-                    <p className="text-muted-foreground">{/^(1111 Budapest, (Példa|Szakmester) utca 1\.?)$/i.test(siteConfig.address.trim())
-                      ? "A központ pontos címe nincs megadva."
-                      : siteConfig.address}</p>
+                    <h3 className="font-bold text-lg">Adresă</h3>
+                    <p className="text-muted-foreground">{siteConfig.address}</p>
                   </div>
-                </div>
-                <div className="flex items-start gap-4">
+                </div>}
+                {siteConfig.phone && <div className="flex items-start gap-4">
                   <div className="bg-blue-50 p-3 rounded-full text-primary shrink-0"><Phone className="w-6 h-6"/></div>
                   <div>
                     <h3 className="font-bold text-lg">Telefon</h3>
-                    <p className="text-muted-foreground"><a href={siteConfig.phoneHref}>{siteConfig.phone}</a><br/>H-P: 08:00 - 18:00</p>
+                    <p className="text-muted-foreground"><a href={siteConfig.phoneHref}>{siteConfig.phone}</a></p>
                   </div>
-                </div>
-                <div className="flex items-start gap-4">
+                </div>}
+                {siteConfig.email && <div className="flex items-start gap-4">
                   <div className="bg-blue-50 p-3 rounded-full text-primary shrink-0"><Mail className="w-6 h-6"/></div>
                   <div>
                     <h3 className="font-bold text-lg">Email</h3>
-                    <p className="text-muted-foreground"><a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a><br/><a href="mailto:support@szakmester.hu">support@szakmester.hu</a></p>
+                    <p className="text-muted-foreground"><a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></p>
                   </div>
-                </div>
+                </div>}
+                {!siteConfig.address && !siteConfig.phone && !siteConfig.email && (
+                  <p className="text-muted-foreground">Nu sunt publicate date directe de contact.</p>
+                )}
               </div>
             </div>
 
             <div>
-              <h3 className="text-xl font-bold mb-4">Kövess minket</h3>
+              <h3 className="text-xl font-bold mb-4">Urmărește-ne</h3>
               <div className="flex items-center gap-4">
                 {[
                   { label: "Facebook", href: siteConfig.facebook, Icon: SiFacebook },
@@ -118,33 +119,33 @@ export function Kontakt({ paused = false }: { paused?: boolean } = {}) {
                   { label: "TikTok", href: siteConfig.tiktok, Icon: SiTiktok },
                 ].map(({ label, href, Icon }) => href
                   ? <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="bg-muted p-3 rounded-full hover:bg-primary hover:text-white transition-colors"><Icon className="w-6 h-6"/></a>
-                  : <button key={label} type="button" disabled aria-label={`${label} – nincs beállított hivatkozás`} className="bg-muted p-3 rounded-full opacity-50"><Icon className="w-6 h-6"/></button>)}
+                  : <button key={label} type="button" disabled aria-label={`${label} – link indisponibil`} className="bg-muted p-3 rounded-full opacity-50"><Icon className="w-6 h-6"/></button>)}
               </div>
             </div>
           </div>
 
           {/* Contact Form */}
           <div className="bg-card border shadow-xl rounded-2xl p-8">
-             <h2 className="text-2xl font-bold text-primary mb-6">Írjon nekünk üzenetet</h2>
+             <h2 className="text-2xl font-bold text-primary mb-6">Trimiteți un mesaj</h2>
               {paused && (
                 <div className="space-y-5">
-                  <p className="text-slate-600">A nyilvános űrlapok átmenetileg szünetelnek. Kérdését közvetlenül e-mailben is elküldheti.</p>
-                  <a href={`mailto:${siteConfig.email}`} className="inline-flex rounded-xl bg-[#1e3a8a] px-6 py-3 font-bold text-white hover:bg-[#0f1f4a]">E-mail küldése</a>
+                  <p className="text-slate-600">Formularul public nu este disponibil momentan.</p>
+                  {siteConfig.email && <a href={`mailto:${siteConfig.email}`} className="inline-flex rounded-xl bg-[#1e3a8a] px-6 py-3 font-bold text-white hover:bg-[#0f1f4a]">Trimiteți un e-mail</a>}
                 </div>
               )}
               <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
                   <fieldset disabled={paused} className="space-y-6">
                   <FormField control={form.control} name="name" render={({field}) => (
-                    <FormItem><FormLabel>Teljes Név</FormLabel><FormControl><Input {...field} className="h-12 bg-muted/50"/></FormControl><FormMessage/></FormItem>
+                    <FormItem><FormLabel>Nume complet</FormLabel><FormControl><Input {...field} className="h-12 bg-muted/50"/></FormControl><FormMessage/></FormItem>
                   )} />
                   <FormField control={form.control} name="email" render={({field}) => (
-                    <FormItem><FormLabel>Email Cím</FormLabel><FormControl><Input type="email" {...field} className="h-12 bg-muted/50"/></FormControl><FormMessage/></FormItem>
+                    <FormItem><FormLabel>Adresă de e-mail</FormLabel><FormControl><Input type="email" {...field} className="h-12 bg-muted/50"/></FormControl><FormMessage/></FormItem>
                   )} />
                   <FormField control={form.control} name="message" render={({field}) => (
-                    <FormItem><FormLabel>Üzenet</FormLabel><FormControl><textarea {...field} className="flex w-full rounded-md border border-input bg-muted/50 px-3 py-2 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 min-h-[150px]"/></FormControl><FormMessage/></FormItem>
+                    <FormItem><FormLabel>Mesaj</FormLabel><FormControl><textarea {...field} className="flex w-full rounded-md border border-input bg-muted/50 px-3 py-2 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 min-h-[150px]"/></FormControl><FormMessage/></FormItem>
                   )} />
-                  <Button type="submit" size="lg" className="w-full h-14 text-lg font-bold">Üzenet küldése</Button>
+                  <Button type="submit" size="lg" className="w-full h-14 text-lg font-bold">Trimiteți mesajul</Button>
                   </fieldset>
                 </form>
               </Form>

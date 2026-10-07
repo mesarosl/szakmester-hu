@@ -12,7 +12,7 @@
     "300x250": "sidebar", "300x600": "sidebar", "320x50": "mobile",
     "320x100": "mobile", "336x280": "interstitial"
   };
-  const ownedSelector = ".managed-banner-slot[data-banner-studio-live]";
+  const ownedSelector = ".managed-banner-slot[data-banner-studio-live]:not([data-network-ad-slider])";
   let banners = null;
   let activeRoute = "";
   let pending = false;

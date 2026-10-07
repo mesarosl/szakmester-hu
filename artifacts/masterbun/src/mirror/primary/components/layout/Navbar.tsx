@@ -9,20 +9,22 @@ import { MASTER_BASE_PATH } from "@/mirror/primary/lib/master-paths";
 import { JOB_BASE_PATH } from "@/mirror/primary/lib/job-paths";
 
 const NAV_ITEMS = [
-  { label: "Főoldal", path: "/" },
-  { label: "Szakmester kereső", path: MASTER_BASE_PATH },
-  { label: "Munkabörze", path: JOB_BASE_PATH },
-  { label: "Munkát keresők", path: "/munkat-keresok" },
-  { label: "Tippek és trükkök", path: "/tippek-trukkok" },
-  { label: "Kontakt", path: "/kontakt" },
-  { label: "Mesterek hirdetései", path: "/mesterek-hirdetesei" },
-  { label: "Webshop", path: "/webshop" },
+  { label: "Pagina principală", path: "/" },
+  { label: "Caută un meseriaș", path: MASTER_BASE_PATH },
+  { label: "Bursa de lucru", path: JOB_BASE_PATH },
+  { label: "Persoane în căutarea unui loc de muncă", path: "/munkat-keresok" },
+  { label: "Sfaturi și trucuri", path: "/tippek-trukkok" },
+  { label: "Adaugă un anunț", path: "/adauga-anunt" },
+  { label: "Publicitate", path: "/publicitate" },
+  { label: "Contact", path: "/kontakt" },
+  { label: "Anunțuri de la meseriași", path: "/mesterek-hirdetesei" },
+  { label: "Magazin", path: "/webshop" },
 ];
 
 const REG_OPTIONS = [
-  { href: "/regisztracio/mester", icon: Hammer, label: "Szakember vagyok", sub: "Hirdetem a szolgáltatásaimat", color: "text-[#f97316]" },
-  { href: "/regisztracio/munkas", icon: Search, label: "Munkát keresek", sub: "Elhelyezkedem vagy állást váltok", color: "text-[#1e3a8a]" },
-  { href: "/regisztracio/megrendelo", icon: ClipboardList, label: "Munkát adok fel", sub: "Hirdetést teszek a munkabörze oldalra", color: "text-[#0f1f4a]" },
+  { href: "/regisztracio/mester", icon: Hammer, label: "Sunt meseriaș", sub: "Îmi prezint serviciile", color: "text-[#f97316]" },
+  { href: "/regisztracio/munkas", icon: Search, label: "Caut de lucru", sub: "Îmi caut un loc de muncă sau vreau o schimbare", color: "text-[#1e3a8a]" },
+  { href: "/regisztracio/megrendelo", icon: ClipboardList, label: "Public o lucrare", sub: "Public un anunț în bursa de lucru", color: "text-[#0f1f4a]" },
 ];
 
 export function Navbar() {
@@ -52,11 +54,11 @@ export function Navbar() {
           {/* LEFT: Logo */}
           <Link href="/" className="shrink-0">
             <span className="text-3xl md:text-4xl font-black tracking-tight leading-none select-none">
-              <span className="text-[#f97316]">SZAK</span>
-              <span className="text-white">MESTER</span>
+              <span className="text-[#f97316]">MASTER</span>
+              <span className="text-white">BUN</span>
             </span>
             <span className="block text-[10px] text-white/50 font-medium tracking-widest uppercase -mt-1 ml-0.5 hidden md:block">
-              .hu
+              .ro
             </span>
           </Link>
 
@@ -66,7 +68,7 @@ export function Navbar() {
               className="text-2xl xl:text-3xl text-[#fbbf24] select-none"
               style={{ fontFamily: "'Dancing Script', cursive" }}
             >
-              Dolgozzunk együtt!
+              {siteConfig.slogan}
             </span>
           </div>
 
@@ -125,24 +127,24 @@ export function Navbar() {
               <Link href="/belepés">
                 <Button
                   size="sm"
-                  aria-label="Belépés"
+                  aria-label="Autentificare"
                   variant="outline"
                   className="min-h-11 border-white/30 text-white hover:bg-white/10 hover:text-white bg-transparent font-semibold px-3 flex items-center gap-1.5"
                 >
                   <User className="w-3.5 h-3.5" />
-                  <span className="hidden sm:inline">Belépés</span>
+                  <span className="hidden sm:inline">Autentificare</span>
                 </Button>
               </Link>
-              {/* Regisztráció dropdown */}
+              {/* Meniu de înregistrare */}
               <div className="relative" ref={regRef}>
                 <Button
                   size="sm"
-                  aria-label="Regisztráció"
+                  aria-label={siteConfig.registrationLabel}
                   aria-expanded={regOpen}
                   onClick={() => setRegOpen(!regOpen)}
                   className="min-h-11 bg-[#f97316] hover:bg-[#ea6c0a] text-white font-bold px-4 flex items-center gap-1.5 shadow-lg shadow-orange-500/20"
                 >
-                  <span className="hidden sm:inline">Regisztráció</span>
+                  <span className="hidden sm:inline">{siteConfig.registrationLabel}</span>
                   <span className="sm:hidden">+</span>
                   <ChevronDown className={`w-3 h-3 transition-transform ${regOpen ? "rotate-180" : ""}`} />
                 </Button>
@@ -174,7 +176,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setMobileOpen(!mobileOpen)}
-              aria-label={mobileOpen ? "Menü bezárása" : "Menü megnyitása"}
+              aria-label={mobileOpen ? "Închide meniul" : "Deschide meniul"}
               aria-controls="main-mobile-navigation"
               aria-expanded={mobileOpen}
               className="site-mobile-navigation-toggle min-h-11 min-w-11 flex items-center justify-center p-2 text-white hover:bg-white/10 rounded transition-colors"
@@ -186,7 +188,7 @@ export function Navbar() {
       </div>
 
       {/* Navigation Bar */}
-      <nav aria-label="Fő navigáció" className="site-desktop-navigation bg-[#1e3a8a] text-white">
+      <nav aria-label="Navigație principală" className="site-desktop-navigation bg-[#1e3a8a] text-white">
         <div className="container mx-auto px-4">
           <ul className="flex flex-wrap items-center justify-center">
             {NAV_ITEMS.map((item) => {
@@ -216,7 +218,7 @@ export function Navbar() {
               className="text-xl text-[#fbbf24] text-center mb-4 pb-4 border-b border-white/10"
               style={{ fontFamily: "'Dancing Script', cursive" }}
             >
-              Dolgozzunk együtt!
+              {siteConfig.slogan}
             </div>
             <div className="flex justify-center gap-3 mb-4 text-white/70">
               {siteConfig.facebook && <a href={siteConfig.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="min-h-11 min-w-11 flex items-center justify-center hover:text-white"><SiFacebook className="w-5 h-5" /></a>}

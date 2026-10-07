@@ -1,9 +1,9 @@
 {
-  "phone": "+43 650 963 6300",
-  "phone_href": "tel:+436509636300",
-  "email": "info@szakmester.hu",
+  "phone": "",
+  "phone_href": "",
+  "email": "",
   "insurance_email": "",
-  "address": "1111 Budapest, strada Szakmester 1.",
+  "address": "",
   "sliders": [
     {
       "image": "hero-1.png",
@@ -40,7 +40,7 @@
     "🔨 Categorii de meserii și harta României, într-un singur loc.",
     "💡 Sfaturi și trucuri pentru renovarea casei – vedeți articolele noastre!",
     "📋 Anunțurile publice și înregistrările sunt suspendate temporar.",
-    "În noiembrie începe colectarea de date a site-ului Szakmester și contactarea meșterilor! pe toți meșterii, bunii specialiști îi așteptăm cu drag !"
+    "În noiembrie începe colectarea de date pentru Masterbun și contactarea meseriașilor. Îi așteptăm cu drag pe toți meseriașii și specialiștii."
   ],
   "slogan": "Aici este nevoie de un meșter!",
   "header_registration_visible": true,

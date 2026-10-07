@@ -53,3 +53,4 @@
 - [Central category authority](central-category-architecture.md) — central Szakmester SQL only; satellites read translations, marketing nodes stay static.
 - [Nemzetközi szakmanevek](native-label-validation.md) — a fordítás azonos nevű is lehet; a névegyezés ne rejtsen el kész helyi kategóriákat.
 - [Masterbun eredeti forrás](masterbun-source-parity.md) — eredeti kód és sorrend; a leírásazonosító nem kategóriaazonosító, a román név nem bizonyít román törzsszöveget.
+- [Munkakeresői útmutató](job-seeker-resource-rules.md) — 10 CV és 5 levélminta; helyi mentés, tudatos megosztás és normál kitöltéskor fix márkajelzés.

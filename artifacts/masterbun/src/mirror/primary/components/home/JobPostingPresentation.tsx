@@ -3,25 +3,25 @@ import steps from "../../assets/information-hub/job-steps.svg";
 import privacy from "../../assets/information-hub/job-privacy.svg";
 
 const slides: GuideSlide[] = [
-  { title: "Munka feladása – hogyan működne?", image: steps, imageAlt: "Három lépésből álló folyamat ábrája",
-    takeaways: ["A munka meghirdetése 0 Ft, az ajánlatkérés 0 Ft a megrendelőnek; a munka díja külön megállapodás.", "Jelenleg a regisztráció és a nyilvános feladatfeladás szünetel."],
-    details: ["Ez az útmutató a tervezett működést ismerteti. Most nem adható fel nyilvános munkafeladat, nem érkeznek ajánlatok és nem történik fizetés a felületen. A 0 Ft a hirdetésre és az ajánlatkérésre, nem az elvégzett munkára vonatkozik."] },
-  { title: "1. Meghirdeted a munkát – 0 Ft", image: steps, imageAlt: "Feladat rögzítésének illusztrációja",
-    takeaways: ["A tervek szerint regisztráció után szakmát választasz és megadod a települést.", "Az utca és házszám nem kerül nyilvánosságra."],
-    details: ["Választott nevet és telefonos vagy e-mailes kapcsolattartást adhatsz meg; csak az általad engedélyezett elérhetőséget osztod meg.", "A feladat feladása és az ajánlatkérés ingyenes; a munka díjáról később a mesterrel egyeztek meg. Jelenleg a feladás szünetel."] },
-  { title: "2. Először a helyi mesterekhez jutna el", image: steps, imageAlt: "Helyi mester elérését mutató folyamatábra",
-    takeaways: ["A rendszer szakma és feladat alapján 60 km-en belüli mestereket keresne.", "Ők adatlapjukon és e-mailben kapnának értesítést és feladatlinket."],
-    details: ["Elsőként az érintett mesterek jelentkezhetnének és tehetnének ajánlatot.", "A feladó csak az általa engedélyezett elérhetőséget osztja meg velük. Az értesítési folyamat jelenleg nem működik nyilvános munkafeladatokhoz."] },
-  { title: "3. Az ajánlatok közül te döntesz", image: steps, imageAlt: "Döntést mutató folyamatábra",
-    takeaways: ["Átnézheted a jelentkezéseket; nem kötelező elfogadni nem megfelelő ajánlatot.", "A részleteket és a munka díját a választott mesterrel egyezteted."],
-    details: ["A mesterek a leírt munkára jelentkeznének. Csak azt az ajánlatot fogadnád el, amelyik megfelel az elvárásaidnak.", "Jelenleg nincs aktív ajánlatkérés vagy ajánlatfogadás a nyilvános Munkabörzében."] },
-  { title: "Ha nincs megfelelő ajánlat", image: steps, imageAlt: "Szélesebb elérés felé vezető út",
-    takeaways: ["24 óra után kézzel kérhetnéd a szélesebb megjelenést, de csak megfelelő ajánlat hiányában.", "48 óra után csak akkor lenne automatikus a szélesebb elérés, ha továbbra sincs megfelelő ajánlat."],
-    details: ["Elfogadott megfelelő ajánlat után a feladat nem nyílna meg szélesebb körnek.", "Szélesebb megjelenés esetén más érdeklődők is jelentkezhetnének. A pontos cím és a nem engedélyezett elérhetőség ekkor sem kerül nyilvánosságra.", "Ez a szabály a tervezett működés része; jelenleg minden Munkabörze-funkció szünetel."] },
-  { title: "Adataid a te kezedben", image: privacy, imageAlt: "Címet és kapcsolatot védő pajzs illusztrációja",
-    takeaways: ["A feladat lényege és a település látszana, nem a pontos cím.", "Csak az engedélyezett telefonszám vagy e-mail kerülhetne a kapcsolattartáshoz."],
-    details: ["Használhatsz választott nevet és megadhatod, hogy telefonon vagy e-mailben keressenek.", "A regisztráció és nyilvános feladatfeladás jelenleg szünetel; ez kizárólag a tervezett működés bemutatása."] },
+  { title: "Publicarea unei lucrări – cum ar funcționa?", image: steps, imageAlt: "Diagramă a procesului în trei pași",
+    takeaways: ["Publicarea lucrării și solicitarea de oferte ar fi gratuite pentru client; prețul lucrării se stabilește separat.", "Înregistrarea și publicarea publică a lucrărilor sunt suspendate momentan."],
+    details: ["Acest ghid descrie funcționarea planificată. Momentan nu pot fi publicate lucrări, nu se primesc oferte și nu se efectuează plăți pe platformă. Costul zero se referă la publicarea anunțului și solicitarea ofertelor, nu la lucrarea executată."] },
+  { title: "1. Publicați lucrarea – gratuit", image: steps, imageAlt: "Imagine ilustrativă a înregistrării unei lucrări",
+    takeaways: ["Conform planului, după înregistrare ați selecta o meserie și ați indica localitatea.", "Strada și numărul nu ar fi făcute publice."],
+    details: ["Ați putea folosi un nume ales și date de contact prin telefon sau e-mail; ați partaja doar datele de contact pe care le autorizați.", "Publicarea lucrării și solicitarea ofertelor ar fi gratuite; prețul lucrării ar fi convenit ulterior cu meseriașul. Publicarea este suspendată momentan."] },
+  { title: "2. Mai întâi ar ajunge la meseriașii locali", image: steps, imageAlt: "Diagramă de proces care ilustrează contactarea meseriașilor locali",
+    takeaways: ["Sistemul ar căuta meseriași pe o rază de 60 km, în funcție de meserie și de lucrare.", "Aceștia ar primi o notificare și un link către lucrare în profil și prin e-mail."],
+    details: ["Mai întâi, meseriașii vizați ar putea răspunde și trimite oferte.", "Persoana care publică lucrarea ar partaja doar datele de contact autorizate. Sistemul de notificare nu este momentan activ pentru lucrări publice."] },
+  { title: "3. Dvs. alegeți dintre oferte", image: steps, imageAlt: "Diagramă ilustrativă a procesului de selecție",
+    takeaways: ["Puteți analiza candidaturile; nu sunteți obligat să acceptați o ofertă nepotrivită.", "Stabiliți detaliile și prețul lucrării cu meseriașul ales."],
+    details: ["Meseriașii ar putea răspunde la descrierea lucrării. Ați accepta doar oferta care corespunde cerințelor dvs.", "Momentan nu sunt active solicitările sau acceptarea ofertelor în bursa publică de lucru."] },
+  { title: "Dacă nu există o ofertă potrivită", image: steps, imageAlt: "Ilustrarea extinderii posibilității de a găsi un meseriaș",
+    takeaways: ["După 24 de ore, ați putea solicita manual o vizibilitate mai largă, dar numai dacă nu ați primit o ofertă potrivită.", "După 48 de ore, vizibilitatea s-ar extinde automat doar dacă nu există încă o ofertă potrivită."],
+    details: ["După acceptarea unei oferte potrivite, lucrarea nu ar fi afișată unui public mai larg.", "Dacă afișarea s-ar extinde, ar putea răspunde și alți meseriași. Adresa exactă și datele de contact neautorizate nu ar deveni publice nici atunci.", "Această regulă face parte din funcționarea planificată; momentan toate funcțiile bursei de lucru sunt suspendate."] },
+  { title: "Datele dvs. rămân sub controlul dvs.", image: privacy, imageAlt: "Ilustrație cu un scut care protejează adresa și datele de contact",
+    takeaways: ["Ar fi vizibile descrierea lucrării și localitatea, nu adresa exactă.", "Pentru contact ar putea fi folosit doar numărul de telefon sau e-mailul autorizat."],
+    details: ["Ați putea folosi un nume ales și indica dacă doriți să fiți contactat prin telefon sau e-mail.", "Înregistrarea și publicarea publică a lucrărilor sunt suspendate momentan; aceasta este doar o prezentare a funcționării planificate."] },
 ];
 export function JobPostingPresentation() {
-  return <InformationGuide slides={slides} audience="Munkabörze" label="A Munkabörze működése – lapozható tájékoztató" marker="data-munkaborze-presentation" testId="job-guide" freeHighlights={["Munka meghirdetése: 0 Ft", "Ajánlatkérés: 0 Ft"]} />;
+  return <InformationGuide slides={slides} audience="Bursa de lucru" label="Cum funcționează bursa de lucru – ghid interactiv" marker="data-munkaborze-presentation" testId="job-guide" freeHighlights={["Publicarea unei lucrări: 0 lei", "Solicitarea ofertelor: 0 lei"]} />;
 }

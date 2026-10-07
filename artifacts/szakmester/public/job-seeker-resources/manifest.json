@@ -1,0 +1,112 @@
+{
+  "brand": "Dolgozzunk együtt! www.szakmester.hu",
+  "cv": [
+    {
+      "id": "oneletrajz-01",
+      "title": "Villanyszerelő – szakmai tapasztalattal",
+      "subtitle": "Villanyszerelő",
+      "pdf": "job-seeker-resources/oneletrajz-01.pdf",
+      "preview": "job-seeker-resources/oneletrajz-01.png"
+    },
+    {
+      "id": "oneletrajz-02",
+      "title": "Kőműves – gyakorlati munkák",
+      "subtitle": "Kőműves",
+      "pdf": "job-seeker-resources/oneletrajz-02.pdf",
+      "preview": "job-seeker-resources/oneletrajz-02.png"
+    },
+    {
+      "id": "oneletrajz-03",
+      "title": "Asztalos – műhely és helyszín",
+      "subtitle": "Asztalos",
+      "pdf": "job-seeker-resources/oneletrajz-03.pdf",
+      "preview": "job-seeker-resources/oneletrajz-03.png"
+    },
+    {
+      "id": "oneletrajz-04",
+      "title": "Festő-mázoló – felújítási projektek",
+      "subtitle": "Festő-mázoló",
+      "pdf": "job-seeker-resources/oneletrajz-04.pdf",
+      "preview": "job-seeker-resources/oneletrajz-04.png"
+    },
+    {
+      "id": "oneletrajz-05",
+      "title": "Vízvezeték-szerelő – hibakeresés",
+      "subtitle": "Vízvezeték-szerelő",
+      "pdf": "job-seeker-resources/oneletrajz-05.pdf",
+      "preview": "job-seeker-resources/oneletrajz-05.png"
+    },
+    {
+      "id": "oneletrajz-06",
+      "title": "Raktáros – logisztikai tapasztalat",
+      "subtitle": "Raktáros",
+      "pdf": "job-seeker-resources/oneletrajz-06.pdf",
+      "preview": "job-seeker-resources/oneletrajz-06.png"
+    },
+    {
+      "id": "oneletrajz-07",
+      "title": "Ügyfélszolgálat – kommunikáció",
+      "subtitle": "Ügyfélszolgálati munkatárs",
+      "pdf": "job-seeker-resources/oneletrajz-07.pdf",
+      "preview": "job-seeker-resources/oneletrajz-07.png"
+    },
+    {
+      "id": "oneletrajz-08",
+      "title": "Pályakezdő – gyakorlat és készségek",
+      "subtitle": "Pályakezdő műszaki munkatárs",
+      "pdf": "job-seeker-resources/oneletrajz-08.pdf",
+      "preview": "job-seeker-resources/oneletrajz-08.png"
+    },
+    {
+      "id": "oneletrajz-09",
+      "title": "Pályaváltó – átvihető tapasztalat",
+      "subtitle": "Adminisztratív munkatárs",
+      "pdf": "job-seeker-resources/oneletrajz-09.pdf",
+      "preview": "job-seeker-resources/oneletrajz-09.png"
+    },
+    {
+      "id": "oneletrajz-10",
+      "title": "Karbantartó – sokoldalú feladatok",
+      "subtitle": "Karbantartó munkatárs",
+      "pdf": "job-seeker-resources/oneletrajz-10.pdf",
+      "preview": "job-seeker-resources/oneletrajz-10.png"
+    }
+  ],
+  "letters": [
+    {
+      "id": "motivacios-level-01",
+      "title": "Tapasztalt szakember jelentkezése",
+      "subtitle": "Kitöltött, személyre szabható levélminta",
+      "pdf": "job-seeker-resources/motivacios-level-01.pdf",
+      "preview": "job-seeker-resources/motivacios-level-01.png"
+    },
+    {
+      "id": "motivacios-level-02",
+      "title": "Pályakezdő motivációs levél",
+      "subtitle": "Kitöltött, személyre szabható levélminta",
+      "pdf": "job-seeker-resources/motivacios-level-02.pdf",
+      "preview": "job-seeker-resources/motivacios-level-02.png"
+    },
+    {
+      "id": "motivacios-level-03",
+      "title": "Pályaváltás világos indoklással",
+      "subtitle": "Kitöltött, személyre szabható levélminta",
+      "pdf": "job-seeker-resources/motivacios-level-03.pdf",
+      "preview": "job-seeker-resources/motivacios-level-03.png"
+    },
+    {
+      "id": "motivacios-level-04",
+      "title": "Részmunkaidős állás megpályázása",
+      "subtitle": "Kitöltött, személyre szabható levélminta",
+      "pdf": "job-seeker-resources/motivacios-level-04.pdf",
+      "preview": "job-seeker-resources/motivacios-level-04.png"
+    },
+    {
+      "id": "motivacios-level-05",
+      "title": "Rövid jelentkezés online hirdetésre",
+      "subtitle": "Kitöltött, személyre szabható levélminta",
+      "pdf": "job-seeker-resources/motivacios-level-05.pdf",
+      "preview": "job-seeker-resources/motivacios-level-05.png"
+    }
+  ]
+}

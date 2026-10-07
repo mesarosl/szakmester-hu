@@ -1,0 +1,12 @@
+{
+  "releasedAt": "2026-10-07T14:26:56.317Z",
+  "assets": 33,
+  "entries": [
+    {
+      "name": "index.html",
+      "before": "e6943b793c77f949050c777d874b43baa52e61f342acbda59f9375837584b846",
+      "after": "f437fdd83d273d336c42938a12259ea7f25fc88a4e367d80c5cb5280b3a7e3bc"
+    }
+  ],
+  "privateDataModified": false
+}

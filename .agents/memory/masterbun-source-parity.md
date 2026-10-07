@@ -56,3 +56,19 @@ Az eredeti PHP-forrást is ellenőrizni kell másolás előtt. A hibás vagy ela
 **Why:** Az éles magyar forrásban volt szintaktikailag hibás, régi beégetett kulcsos emlékeztető-végpont. A szó szerinti másolat önmagában nem bizonyít működő vagy biztonságos funkciót.
 
 **How to apply:** A forrásoldali hibát különítsd el a fordítási hibától. Jelöld a kimaradt részt és a teljes másolat állapotát őszintén; a működési eltérést igénylő javítást egyeztesd.
+
+## Az éles HTML beágyazott működése is a referencia része
+
+Ne csak a React-komponenseket és a külső JS/CSS-hivatkozásokat másold. Az éles magyar HTML-ben beágyazott, közös országos vezérlők is hozzáadnak nyilvános oldalszakaszokat.
+
+**Why:** Az eredeti komponenseket használó román előnézetből is hiányzott a külön térképes kereső, mert annak közös vezérlője közvetlenül az éles HTML-be volt beágyazva.
+
+**How to apply:** A nyilvános inline vezérlőket, indító attribútumaikat és országos konfigurációjukat is vizsgáld; ne másolj követőkódot, privát adatot vagy magyar országbeállítást pusztán a teljesség kedvéért.
+
+## A főoldali kiadás nem frissíti automatikusan az aloldalakat
+
+A román tiszta útvonalak önálló statikus belépői is ugyanahhoz az ellenőrzött frontendhez tartozzanak. A főoldal sikeres frissítése önmagában nem jelent egységes országos kiadást.
+
+**Why:** Az éles román főoldal és a belső útvonalak eltérő régi felületeket töltöttek be, miközben az előnézet már az eredeti forrásmásolatot használta.
+
+**How to apply:** Kiadás előtt és után közvetlen aloldali belépéssel is ellenőrizd a verzióegyezést, valamint az új és örökölt román címek elérhetőségét. A napi cikkeket és az admin által kezelt adatokat ne írd felül.

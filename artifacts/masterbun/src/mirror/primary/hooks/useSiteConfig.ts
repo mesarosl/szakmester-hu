@@ -34,54 +34,54 @@ export interface SiteConfig {
 }
 
 const DEFAULT_CONFIG: SiteConfig = {
-  phone: "+43 650 963 6300",
-  phoneHref: "tel:+436509636300",
-  email: "info@szakmester.hu",
-  insuranceEmail: "info@szakmester.hu",
-  address: "1111 Budapest, Szakmester utca 1.",
+  phone: "",
+  phoneHref: "",
+  email: "",
+  insuranceEmail: "",
+  address: "",
   facebook: "",
   instagram: "",
   tiktok: "",
   youtube: "",
   registrationVisible: true,
   registrationLabel: "Regisztráció",
-  slogan: "Dolgozzunk együtt!",
+  slogan: "Să lucrăm împreună!",
   infoMessages: [
-    "🔨 Szakmakategóriák és a Magyarország-térkép egy helyen.",
-    "💡 Tippek és trükkök otthoni felújításhoz – nézze meg cikkeinket!",
-    "📋 A nyilvános hirdetések és regisztrációk átmenetileg szünetelnek.",
+    "Categorii de meserii și harta României, într-un singur loc.",
+    "Sfaturi și trucuri pentru renovarea locuinței – consultați articolele noastre.",
+    "Anunțurile publice și înregistrările sunt suspendate temporar.",
   ],
-  insuranceTitle: "Védett szakember = sikeres vállalkozás",
-  insuranceDescription: "Felelősségbiztosítás nélkül minden munkánál kockázatot vállal. Kérjen tájékoztatást az elérhető biztosítási lehetőségekről.",
+  insuranceTitle: "Meseriaș protejat = afacere de succes",
+  insuranceDescription: "Fără asigurare de răspundere civilă, vă asumați un risc la fiecare lucrare. Solicitați informații despre opțiunile de asigurare disponibile.",
   sliders: [
     {
       image: "hero-1.png",
-      title: "Magyarország szakember keresője",
-      subtitle: "Villanyszerelőtől a kőművestig – minden szakma egy helyen, 24 órán belül!",
-      badge: "Szakmakategóriák",
-      cta: "Szakembert keresek",
+      title: "Căutare de meseriași în România",
+      subtitle: "De la electricieni la zidari – toate meseriile într-un singur loc.",
+      badge: "Categorii de meserii",
+      cta: "Caut un meseriaș",
       ctaLink: "/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester",
-      ctaSecondary: "Hirdetést feladok",
+      ctaSecondary: "Public un anunț",
       ctaSecondaryLink: "/hirdetes-feladasa",
     },
     {
       image: "hero-2.png",
-      title: "Adj fel munkát – kapj ajánlatokat!",
-      subtitle: "A Munkabörze segítségével a szakemberek megtalálják az Ön projektjét.",
-      badge: "Ingyenes regisztráció",
-      cta: "Munkát adok fel",
+      title: "Publicați o lucrare – primiți oferte!",
+      subtitle: "Cu ajutorul bursei de lucru, meseriașii vă pot găsi proiectul.",
+      badge: "Înregistrare gratuită",
+      cta: "Public o lucrare",
       ctaLink: "/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok",
-      ctaSecondary: "Megnézem a hirdetéseket",
+      ctaSecondary: "Văd anunțurile",
       ctaSecondaryLink: "/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok",
     },
     {
       image: "hero-3.png",
-      title: "Legyen Ön is látható szakmesterként!",
-      subtitle: "Regisztráljon mesternek és érje el a potenciális megbízókat Magyarország-szerte.",
-      badge: "Prémium megjelenés",
-      cta: "Regisztrálok mesternek",
+      title: "Fiți vizibil ca meseriaș!",
+      subtitle: "Înregistrați-vă ca meseriaș și ajungeți la potențialii clienți din România.",
+      badge: "Prezentare premium",
+      cta: "Mă înregistrez ca meseriaș",
       ctaLink: "/hirdetes-feladasa",
-      ctaSecondary: "Tudj meg többet",
+      ctaSecondary: "Aflați mai multe",
       ctaSecondaryLink: "/kontakt",
     },
   ],
@@ -89,7 +89,7 @@ const DEFAULT_CONFIG: SiteConfig = {
 
 function buildPhoneHref(phone: string): string {
   const digits = phone.replace(/\D/g, "");
-  return digits ? `tel:+${digits}` : "tel:+36306547123";
+  return digits ? `tel:+${digits}` : "";
 }
 
 let _cache: SiteConfig | null = null;

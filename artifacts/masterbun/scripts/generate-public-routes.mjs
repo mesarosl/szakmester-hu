@@ -9,7 +9,7 @@ const slug = (value) => value.toLocaleLowerCase("ro-RO").normalize("NFD")
 const hasRomanianLabel = (item) => item.name.trim().length > 0 && !/[őű]/i.test(item.name);
 const routes = [
   "/", "/mesteri", "/bursa-de-lucrari", "/caut-loc-de-munca", "/categorii", "/sfaturi",
-  "/adauga-anunt", "/anunturi-meseriasi", "/publicitate", "/magazin", "/contact", "/despre-noi",
+  "/adauga-anunt", "/anunturi-meseriasi", "/anunturi-de-la-mesteri", "/publicitate", "/magazin", "/contact", "/despre-noi",
   "/pachete", "/termeni-si-conditii", "/confidentialitate", "/cookie-uri", "/informatii-legale",
   "/reguli-publicare", "/autentificare", "/inregistrare", "/inregistrare/meserias",
   "/inregistrare/client", "/inregistrare/lucrator",

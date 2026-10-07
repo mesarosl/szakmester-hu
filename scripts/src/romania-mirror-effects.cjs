@@ -34,6 +34,11 @@ async function run(){
         const result=translate(code,file);
         code=result.code;textCount+=result.translated;
         for(const [source,target] of Object.entries(routeAliases))code=code.split(source).join(target);
+        if(entry.name==="banner-studio-live.js"){
+          // Preserve the separate network renderer's ownership of its nodes.
+          code=code.replace('".managed-banner-slot[data-banner-studio-live]"',
+            '".managed-banner-slot[data-banner-studio-live]:not([data-network-ad-slider])"');
+        }
       }
       await fs.writeFile(path.join(destination,directory,entry.name),code);
       count++;
