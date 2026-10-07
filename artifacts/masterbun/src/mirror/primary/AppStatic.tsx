@@ -109,7 +109,7 @@ function useHashPathLocation() {
     ? decodeURI(pathname)
     : !window.location.hash && resolvedNativePath
       ? resolvedNativePath
-      : hashLocation.split("?")[0];
+      : resolveNativePath(hashLocation.split("?")[0]) ?? hashLocation.split("?")[0];
   return [location, navigate] as ReturnType<typeof useHashLocation>;
 }
 useHashPathLocation.hrefs = (href: string) =>

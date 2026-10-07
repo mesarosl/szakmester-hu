@@ -52,6 +52,9 @@ function errorText(error: unknown) {
 
 export function RoleAccountRegistration({ role }: { role: AccountRole }) {
   const copy = roleCopy[role];
+  const accountEndpoint = import.meta.env.DEV
+    ? `${import.meta.env.BASE_URL}php/worker-account.php`
+    : "/php/worker-account.php";
   useSeo({
     title: `${role === "master" ? "Szakemberi" : "Megrendelői"} fiók | SZAKMESTER.hu`,
     description: copy.intro,
@@ -85,7 +88,7 @@ export function RoleAccountRegistration({ role }: { role: AccountRole }) {
     }
 
     let cancelled = false;
-    fetch(`/php/worker-account.php?action=status&role=${encodeURIComponent(role)}`, {
+    fetch(`${accountEndpoint}?action=status&role=${encodeURIComponent(role)}`, {
       method: "GET",
       credentials: "same-origin",
       cache: "no-store",
@@ -115,7 +118,7 @@ export function RoleAccountRegistration({ role }: { role: AccountRole }) {
 
   async function request(action: string, payload: Record<string, string> = {}) {
     if (!csrf) throw new Error("A biztonsági token nem érhető el. Frissítsd az oldalt, majd próbáld újra.");
-    const response = await fetch(`/php/worker-account.php?action=${encodeURIComponent(action)}&role=${encodeURIComponent(role)}`, {
+    const response = await fetch(`${accountEndpoint}?action=${encodeURIComponent(action)}&role=${encodeURIComponent(role)}`, {
       method: "POST",
       credentials: "same-origin",
       cache: "no-store",
@@ -130,7 +133,7 @@ export function RoleAccountRegistration({ role }: { role: AccountRole }) {
   }
 
   async function refreshStatus() {
-    const response = await fetch(`/php/worker-account.php?action=status&role=${encodeURIComponent(role)}`, {
+    const response = await fetch(`${accountEndpoint}?action=status&role=${encodeURIComponent(role)}`, {
       method: "GET",
       credentials: "same-origin",
       cache: "no-store",

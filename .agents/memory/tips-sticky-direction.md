@@ -59,6 +59,12 @@ A főoldali és tipplista-kiegészítések életciklusát külön kell kezelni, 
 
 **How to apply:** A két felület elemei ne essenek ugyanazon régi takarítás alá. A sikeres scriptletöltés mellett a tényleges, stabilan látható tipplista-tartalmat is ellenőrizd.
 
+Két külön megfigyelővel működő kiegészítés ne követelje ugyanazt a közvetlen szomszédos DOM-pozíciót.
+
+**Why:** A napi lista előrehozásakor a képes útmutató és a napi lista egyaránt közvetlenül a hatcetlis rész után próbált elhelyezkedni; a két igazító egymás mozgatását újra kiválthatja.
+
+**How to apply:** Áthelyezés előtt ellenőrizd a többi kiegészítés elhelyezési szabályát is. A tartalomkészítési javítást ne tedd függővé egy külön elrendezés-átalakítástól.
+
 Az új, részletes képes tippszakaszok mobilos elrendezését az általános cetlis formázó működése után is ellenőrizd; a rövid cetlik kétoszlopos mobilos kiosztása nem megfelelő a hosszú szakmai magyarázatokhoz.
 
 **Why:** A meglévő formázó utólag jelölte cetlirácsnak a képes útmutató belső rácsát, így a saját egyoszlopos mobilos szabály ellenére két keskeny hasábot mutatott.

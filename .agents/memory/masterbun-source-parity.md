@@ -27,6 +27,20 @@ A román kategórianév vagy „ro” fájlnév nem bizonyítja, hogy a rövid �
 
 **How to apply:** Külön ellenőrizd a címkéket, a rövid és részletes szöveget, valamint a SEO-mezőket; ne állíts teljes lokalizációt csak a címkék alapján.
 
+A román szótárba felvett kulcs sem bizonyít fordítást: magyar márkafelirat maradhat változatlan értékként. A nagy HTML-literálokban tárolt szövegrészeket is külön ellenőrizd.
+
+**Why:** A tulajdonos a tippekben és a Top 6 címében magyar szöveget látott a korábbi lokalizációs ellenőrzések ellenére.
+
+**How to apply:** A ténylegesen renderelt szöveget vizsgáld; a fordítások darabszáma nem elég. A szakmanevek indokolt nyelvi egyezését ne keverd össze a lefordítatlan magyar márkanévvel.
+
+## A szövegcsere a működési azonosítókat is veszélyeztetheti
+
+A csomagkódokat, műveletneveket és gépi mezőértékeket védd a fordítástól akkor is, ha emberi szónak látszanak. A változatlan vezérlési szerkezet önmagában nem bizonyít változatlan működést.
+
+**Why:** Egy csomagazonosító fordítása szintaktikailag helyes kódot eredményezett, de megszakította a csomagadatok keresését.
+
+**How to apply:** A megjelenő csomagnév külön fordítható; a tárolt kód maradjon eredeti. A forrásszerkezeti összehasonlítás mellett az eredeti azonosítókkal is ellenőrizd a képernyők renderelését.
+
 ## Relatív hivatkozások és eredeti mappák
 
 Az átvett éles JavaScript és CSS maradjon az eredeti mappamélységben. A path-alapú fejlesztői előnézet igazítása csak fejlesztői kiszolgáláskor történjen, ne módosítsa a kiadott működési kódot.

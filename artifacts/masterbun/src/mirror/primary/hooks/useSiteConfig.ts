@@ -34,8 +34,8 @@ export interface SiteConfig {
 }
 
 const DEFAULT_CONFIG: SiteConfig = {
-  phone: "+36 30 654 7123",
-  phoneHref: "tel:+36306547123",
+  phone: "+43 650 963 6300",
+  phoneHref: "tel:+436509636300",
   email: "info@szakmester.hu",
   insuranceEmail: "info@szakmester.hu",
   address: "1111 Budapest, Szakmester utca 1.",

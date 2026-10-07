@@ -21,8 +21,8 @@ const fixed={
   "/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester?search=":"/mesteri?search=",
   "/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester?county=":"/mesteri?county="
 };
-function translate(source,file,strict=false) {
-  const dictionary={...JSON.parse(fs.readFileSync(locale,"utf8")),...fixed};
+function translate(source,file,strict=false,overrides={}) {
+  const dictionary={...JSON.parse(fs.readFileSync(locale,"utf8")),...fixed,...overrides};
   const tree=ts.createSourceFile(file,source,ts.ScriptTarget.Latest,true,
     /\.tsx(?:$|\?)/.test(file)?ts.ScriptKind.TSX:/\.ts(?:$|\?)/.test(file)?ts.ScriptKind.TS:ts.ScriptKind.JS);
   const changes=[],missing=new Set();
@@ -36,7 +36,7 @@ function translate(source,file,strict=false) {
           const value=dictionary[textKey(label)];
           return value?`aria-label=${quote}${value}${quote}`:all;
         }) : undefined);
-      if (!translated && node.text.includes("<")) {
+      if ((!translated || translated === node.text) && node.text.includes("<")) {
         translated=node.text.replace(/(>)([^<>]+)(?=<)/g,(all,start,part)=>{
           const value=dictionary[textKey(part)];
           return value?start+part.match(/^\s*/)[0]+value+part.match(/\s*$/)[0]:all;

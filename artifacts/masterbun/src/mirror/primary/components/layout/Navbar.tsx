@@ -237,11 +237,11 @@ export function Navbar() {
               ))}
             </nav>
             <a
-              href="tel:+36306547123"
+              href={siteConfig.phoneHref}
               className="mt-4 flex min-h-11 items-center justify-center gap-2 text-white font-semibold py-3 border border-white/20 rounded"
             >
               <Phone className="w-4 h-4 text-[#f97316]" />
-              0630 654 7123
+              {siteConfig.phone}
             </a>
           </div>
         </div>

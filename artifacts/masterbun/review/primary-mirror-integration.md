@@ -41,3 +41,19 @@ The original live primary admin and 39 missing dependencies/resources were insta
 The original admin, Field-Sales and master-ad PHP control flow was compared independently of string/inline-HTML localization. Ten Romanian Field-Sales templates preserve source identifiers, order and interpolation variables. The live Romanian login was verified with the runtime secret, followed by authenticated dashboard, Field-Sales, master-ad, pricing and category page requests. Anonymous and invalid-cookie requests cannot access Field-Sales; direct partial access is rejected. Login branding and document language were checked after the visual correction.
 
 This is not full-source parity certification. Existing country-specific controllers still need comparison, the complete public frontend has not been released, and the original legacy reminder endpoint has a source-side parse error and was withheld. No reminder schedule was activated.
+
+## Tips and top-six localization
+
+The source-mirror preview now renders the six original tips cards, including their embedded HTML labels and reading times, in Romanian. The top-six heading and its presentation-script match both use “Top 6 meșteri”. Only locale literals changed; original markup, card count, selectors and ranking logic remain.
+
+Both corrected presentation files were stored under the original `/js/` paths on masterbun.ro and verified by FTPS readback. The current live entry does not reference those source-mirror effects and was deliberately not replaced by an unfinished full frontend. Thus this is a verified preview correction and staged live effect update, not a claim that the complete source-mirror homepage is now active publicly.
+
+## Romanian master registration preview
+
+The original public HU registration form and stylesheet were captured from the current live hashed resources, localized, and made available at the exact asset URLs expected by the source component. Romanian home-country and county data are injected, while original plan identifiers, category limits and method structure stay unchanged.
+
+Clean Romanian registration routes and their hash equivalents use the same alias resolution. Development-only middleware explicitly rejects all requests to the account and onboarding endpoints without forwarding cookies, requests, email sends, media uploads or draft saves. The original no-save preview mode remains available; a visible development notice explains this restriction.
+
+This preview repair does not publish the new frontend, install account handlers, change the live Romanian registration pause or authorize real signup.
+
+The masterbun.ro contact number has subsequently been changed to the Austrian/German +43 650 963 6300 in the Romanian frontend fallback and the live public site-settings data. The local preview header and call link were checked; the live JSON was checked over HTTPS after a single-file FTPS upload. The current live coming-soon frontend does not show a phone field, and no frontend or private/admin data was replaced. Treat the new live data/site-settings.json as mutable production data: do not replace it wholesale from a later static export.

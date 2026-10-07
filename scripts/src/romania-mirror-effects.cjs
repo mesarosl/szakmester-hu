@@ -59,6 +59,9 @@ async function run(){
   const visibleKeys=["phone","phone_href","email","insurance_email","address","sliders","info_messages","slogan",
     "header_registration_visible","header_registration_label","facebook","instagram","tiktok","youtube"];
   const settings=Object.fromEntries(visibleKeys.filter(key=>key in sourceSettings).map(key=>[key,localize(sourceSettings[key])]));
+  // Romanian contact number is owner-approved; a fresh HU reference must not restore the old one.
+  settings.phone="+43 650 963 6300";
+  settings.phone_href="tel:+436509636300";
   await fs.writeFile(path.resolve(__dirname,"../../artifacts/masterbun/src/mirror/primary/data/live-site-settings.ro.json"),JSON.stringify(settings,null,2)+"\n");
   await fs.writeFile(path.join(destination,"mirror","insurance-public-config.json"),JSON.stringify({
     insurance_email:settings.insurance_email??settings.email

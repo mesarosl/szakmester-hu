@@ -12,11 +12,23 @@ export function romanianCategoryPreview() {
         const url = new URL(req.url || "/", "http://preview");
         const base=server.config.base.replace(/\/$/,"");
         const pathname=base&&url.pathname.startsWith(base+"/")?url.pathname.slice(base.length):url.pathname;
+        // The registration preview never forwards accounts, email requests,
+        // uploads or draft writes. This is an explicit denial, not a fake login.
+        if(["/php/master-onboarding.php","/php/worker-account.php"].includes(pathname)) {
+          res.statusCode=503;
+          res.setHeader("Content-Type","application/json; charset=utf-8");
+          res.setHeader("Cache-Control","no-store");
+          res.end(JSON.stringify({error:"Doar previzualizare: înregistrarea, autentificarea și salvarea datelor sunt suspendate."}));
+          return;
+        }
         // Path normalization is preview-only. Production effects keep the
         // captured original control flow and original /js directory depth.
         if(req.method==="GET" && /^\/js\/[\w.-]+\.js$/.test(pathname) && base) {
           readFile(join(server.config.publicDir,pathname.slice(1)),"utf8").then(source=>{
-            const code=source.replace(/\b(?:window\.)?location\.pathname\b/g,"__previewPath()");
+            let code=source.replace(/\b(?:window\.)?location\.pathname\b/g,"__previewPath()");
+            if(pathname==="/js/master-onboarding-form-v1.js") {
+              code=code.replace(/\bhref=(\\?["'])\/(?!\/)/g,`href=$1${base}/`);
+            }
             res.setHeader("Content-Type","application/javascript");
             res.setHeader("Cache-Control","no-store");
             res.end(`(function(){const base=${JSON.stringify(base)};function __previewPath(){const path=window.location.pathname;return path.startsWith(base+"/")?path.slice(base.length):path;}\n${code}\n})();`);

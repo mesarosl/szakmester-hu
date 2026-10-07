@@ -90,7 +90,7 @@
     if (stats && stats.dataset.middleSection !== "stats") stats.dataset.middleSection = "stats";
     tagSection(root, "Locuri de muncă noi", "jobs");
     tagSection(root, "Cui i se adresează MasterBun.ro?", "audiences");
-    tagSection(root, "Top 6 Szakmester", "masters");
+    tagSection(root, "Top 6 meșteri", "masters");
     tagSection(root, "Categorii de meserii", "categories");
     // The other sections, banners and navigation stay in their original order.
   }

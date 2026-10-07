@@ -22,6 +22,10 @@ export function MasterOnboardingForm() {
     }
   }, [base]);
   return <>
+    {import.meta.env.DEV && <p role="note" className="mb-4 border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950">
+      Doar previzualizare. Puteți explora formularul prin butonul de previzualizare;
+      nu se trimit e-mailuri, nu se creează conturi și nu se salvează date.
+    </p>}
     {error && <p role="alert">{error}</p>}
     {createElement("szakmester-registration-form", { base })}
   </>;

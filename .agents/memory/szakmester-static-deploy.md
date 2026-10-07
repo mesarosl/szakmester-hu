@@ -26,3 +26,9 @@ Verify the actual deploy output and every known static entry point, not only the
 **Why:** A menu journey can use an already-loaded new app while a fresh deep-link request still serves a separate entry page with old assets and obsolete status metadata. Post-build processing can also replace public server-routing files copied by Vite.
 
 **How to apply:** Check generated routing bytes and asset references before preparing a release. Include existing deep entry pages in guarded updates, preserve unrelated content, and verify direct requests and reloads in a fresh document.
+
+Do not add an arbitrary URL fragment merely to scroll a live visual audit to a section. Treat fragments as navigation state until proved otherwise.
+
+**Why:** During a tips audit, the canonical live page rendered normally, while the same path with a section fragment rendered narrow, malformed panels. Comparing those different navigation states led to unnecessary placement changes.
+
+**How to apply:** Use the canonical URL for layout checks. To inspect below-fold content, use a full-page capture or an actual browser scroll rather than inventing an anchor on the hash-routed site.
