@@ -11,6 +11,12 @@ A tulajdonos a lengyel és román oldalon a szerveren lévő szakmester.hu telje
 
 **How to apply:** A tényleges éles magyar megjelenés és működés legyen a referencia, ne újratervezett közelítés. A korábbi tájékoztató maradjon elérhető. A magyar oldalon is szünetelő regisztráció, beküldés és vásárlás ne induljon el ettől automatikusan. Az olasz oldal korábbi bemutató-korlátját ez nem oldja fel. Az alábbi PL/RO bemutató-only szabályok korábbi, ezzel felülírt kérések.
 
+A teljes lengyel és román másolatot szekciónként és az alrészek tartalmával együtt kell ellenőrizni. Az eredeti tájékoztató helyett írt általános szöveg, egy menülink vagy egy betöltött modul nem teljesítés. Egyik országban sem engedélyezett a teljes másolat helyett rövidített, átrendezett önálló változatot készíteni.
+
+**Why:** A tulajdonos külön jelezte, hogy a román oldalból sok rész kimaradt, és soronkénti, szekciónkénti összehasonlítást kért. A szüneteltetett szolgáltatás nem indok a nyilvános ismertető rövidítésére.
+
+**How to apply:** A fordítás előtt legyen tételes magyar tartalmi referencia: szekció, sorrend, alrészek, hivatkozások, vezérlők és felugró tartalom. A megfelelést külön kell bizonyítani a lengyel és román éles felületen; a sikeres build, betöltődés vagy kategóriaszám nem helyettesíti ezt. A meglévő lengyel vagy román többlettartalom törléséhez továbbra is kifejezett jóváhagyás kell.
+
 A masterbun.ro-ra egyelőre csak román nyelvű „hamarosan indulunk” bemutatkozó oldal kerülhet. Az elkészült teljes weboldalt még nem szabad publikálni. A bemutató a legjobb román mesterek bemutatását, a munkák feladását és elvégzését, a romániai és európai munkakeresést, a mesterek hirdetéseit és a hirdetők termékeit árusító webshopot ismertesse tervezett szolgáltatásként.
 
 **Why:** A tulajdonos kifejezetten különválasztotta az újonnan megvett román domain ideiglenes bemutatását az elkészült teljes oldal élesítésétől.
