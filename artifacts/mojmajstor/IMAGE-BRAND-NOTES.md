@@ -23,3 +23,7 @@ The HU quiz now places logic first among all existing subjects and exposes a sep
 ## Final specification details
 
 Primary hero/banner CTA text is white on orange, orange form/CV/quiz headers win over the global blue header rule, wordmark parts use explicit white/900 and orange/700 classes, and demo portrait frames are rounded. Existing simulated/illustration disclosures are preserved. Shared assets have FTPS readback verification; Italian public serving and unverified Turkish/Spanish hosting remain separate limitations. Receipt: .local/releases/brand-spec-final/evidence.json.
+
+## Current common quiz selector
+
+The HU selector registry is fetched without browser-cache reuse, and preview/live asset versions are aligned. The direct ?teszt=logic link opens the existing common grid and selects logic without starting a timed attempt. Shared helper handles this only when the real logic card exists; no foreign test module was fabricated.

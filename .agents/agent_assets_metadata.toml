@@ -1895,3 +1895,17 @@ mtime_ms = 1791424869357
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/539ad0f0-46a5-492d-8ee1-24ed9cafc181/75cc8f47-9c34-44a6-9a90-a654c9103664"
 storage_version_token = "1791425484391206"
 content_type = "application/pdf"
+
+[[outputs]]
+id = "iEKJWOYCQ_16MjKt6YbuI"
+uri = "file://screenshots/logikai-teszt-kozos-lista.jpg"
+type = "image"
+title = "Logikai teszt a közös tesztválasztóban"
+description = "Ellenőrzött előnézet: a Logikai teszt, Fizika és nyelvi tesztek ugyanabban a listában."
+logical_id = "927225ef-ed05-472a-969c-509207f865e9"
+content_hash = "sha256:37653408ed3f834b2ee84e6eafa56ce38067bf99fb82031af8c137582955bc1f"
+size = 204030
+mtime_ms = 1791455157185
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/927225ef-ed05-472a-969c-509207f865e9/4b79538b-c9f9-459b-a688-ddf24beb0478"
+storage_version_token = "1791455198441451"
+content_type = "image/jpeg"

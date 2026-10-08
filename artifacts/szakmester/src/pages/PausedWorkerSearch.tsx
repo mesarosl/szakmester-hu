@@ -77,6 +77,10 @@ function searchFromUrl(): SearchState {
 
 function writeSearchToUrl(search: SearchState) {
   const query = new URLSearchParams();
+  // Keep the explicit quiz entry while worker-search filters synchronize the preview URL.
+  if (new URLSearchParams(window.location.search).get("teszt") === "logic") {
+    query.set("teszt", "logic");
+  }
   for (const key of ["category", "subcategory", "county", "country", "workerStatus", "search"] as const) {
     const value = search[key];
     if (value) query.set(key, value);

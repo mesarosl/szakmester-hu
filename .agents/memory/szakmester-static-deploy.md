@@ -32,3 +32,9 @@ Do not add an arbitrary URL fragment merely to scroll a live visual audit to a s
 **Why:** During a tips audit, the canonical live page rendered normally, while the same path with a section fragment rendered narrow, malformed panels. Comparing those different navigation states led to unnecessary placement changes.
 
 **How to apply:** Use the canonical URL for layout checks. To inspect below-fold content, use a full-page capture or an actual browser scroll rather than inventing an anchor on the hash-routed site.
+
+Validate intentional query-based feature links in both the path-routed preview and hash-routed live site.
+
+**Why:** A direct quiz link worked live but failed in preview because worker-filter URL synchronization discarded its entry parameter after hydration. A successful live check did not prove preview parity.
+
+**How to apply:** Preserve explicitly supported feature-entry parameters when rebuilding filter URLs, and check the final hydrated URL and visible target rather than just the requested URL. Do not preserve arbitrary unknown parameters indiscriminately.

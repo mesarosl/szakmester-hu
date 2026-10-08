@@ -7,7 +7,7 @@ description: Jóváhagyott teszthossz, keverés, megszakítás, eredmény és a 
 
 A tulajdonos külön logikai tesztet kért, és azt, hogy a 999 kérdéses témaköri készletekben ne csak alapfeladatok, hanem haladó és nehezebb kérdések is legyenek.
 
-**Why:** Többször jelezte, hogy a logikai tesztet nem találja; a hosszú oldal mélyén meglévő kártya önmagában nem elég jól felfedezhető. Az alapfeladatokat sem tartja önmagukban elegendőnek.
+**Why:** Többször jelezte, hogy a logikai tesztet nem találja. Külön tisztázta: nem második logikai tesztet kér, hanem a fizika és nyelvek közös választójában akarja látni. Az alapfeladatokat sem tartja önmagukban elegendőnek.
 
 **How to apply:** A logikai témakört és a nehézségi változatosságot tartsd meg; a felső tesztbelépőből is legyen egyértelműen megtalálható, ne csak a hosszú témalistában. A kérdésváltozatot ne nevezd külön tananyagtémának, a szerkesztői nehézségi címke ne jelentsen hitelesített vizsgaszintet.
 
@@ -22,6 +22,12 @@ A tulajdonos csak 35 kérdéses tesztet kér, kérdésenként 18 másodperccel; 
 **Why:** A felhasználó a teszthosszt és az időt kifejezetten pontosította.
 
 **How to apply:** Ne vezess vissza más teszthosszakat vagy szabadon szüneteltethető időzítést új jóváhagyás nélkül. A készlet paraméteres kérdésváltozatokat is használhat; ezt ne állítsd 999 különböző tananyagtémának vagy szakmailag hitelesített vizsgának.
+
+Felületminta rövid demonstrációs kérdéssora nem írja felül a jóváhagyott valódi tesztmotort.
+
+**Why:** A tulajdonos a kitöltőfelület lecseréléséhez három mintakérdést tartalmazó, befejezetlen HTML/JS-mintát adott. A cél az új kitöltőelrendezés volt, nem a 999-es készletek három kérdésre cserélése vagy egy második logikai teszt.
+
+**How to apply:** A minta elrendezését a működő motorra alkalmazd; teszthosszt, időzítési szabályt és fiókhoz kötött mentést csak kifejezett funkcionális módosítás alapján cserélj le. Az aktív kitöltő nézete és a közös témaválasztó külön felület.
 
 Ha a kitöltő kifut az időből vagy elhagyja a felületet, ne kapjon pontszámot, százalékos eredményt vagy gratulációt. Csak sikertelenséget jelző, újrapróbálásra ösztönző üzenet maradjon. Hibás választáskor a kérdésrész egy másodpercre piros legyen, és mutassa a helyes választ.
 

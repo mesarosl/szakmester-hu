@@ -5,6 +5,7 @@
 
   var script = document.currentScript;
   var assetRoot;
+  var logicLinkHandled = false;
   try {
     assetRoot = new URL('../job-seeker-resources/portraits/', script && script.src ? script.src : window.location.href);
   } catch (error) {
@@ -200,6 +201,23 @@
     addBrandSplit();
     addShowcases();
     addLogicShortcuts();
+    openRequestedLogic();
+  }
+  function openRequestedLogic() {
+    if (new URLSearchParams(window.location.search).get('teszt') !== 'logic') {
+      logicLinkHandled = false;
+      return;
+    }
+    if (logicLinkHandled) return;
+    var card = document.getElementById('jst-quiz-topic-logic');
+    var grid = card && card.closest('.jst-quiz-categories');
+    var choice = card && card.querySelector('.jst-quiz-category');
+    if (!grid || !choice) return;
+    logicLinkHandled = true;
+    // Open the real common selector, not a separate test or an automatically started attempt.
+    choice.click();
+    grid.scrollIntoView({ block: 'start' });
+    choice.focus({ preventScroll: true });
   }
   function addLogicShortcuts() {
     var card = document.getElementById('jst-quiz-topic-logic');

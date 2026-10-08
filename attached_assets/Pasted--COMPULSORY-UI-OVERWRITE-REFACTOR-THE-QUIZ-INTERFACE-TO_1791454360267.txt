@@ -1,0 +1,143 @@
+🚨 COMPULSORY UI OVERWRITE: REFACTOR THE QUIZ INTERFACE TO MATCH THIS EXACT SPECIFICATION
+The test engine interface you generated is completely unacceptable. You must immediately refactor and overwrite the frontend view inside `munkakeresok/test-engine.php` (or your active jobseeker test controller) to replicate this exact custom, high-end digital exam layout. 
+
+STRICT DESIGN RULES TO EMBED (NO DEVIATIONS ALLOWED):
+1. THE BACKGROUND & PALETTE: The canvas must be a deep corporate blue. All interactive elements, countdown indicators, and buttons must lead with crisp white text and vivid orange accenting.
+2. AUTOMATED DYNAMIC TIMER GAUGE: Place a real-time horizontal countdown progress bar directly above the question card. This bar must be styled in vivid orange (`bg-orange-500`) and dynamically shrink from 100% width to 0% over exactly 18 seconds.
+3. THE MATHEMATICAL IMAGE CONTAINER: Embed a dedicated, clean visual frame wrapper above the question text to hold the mathematical graphics, geometric shapes, or technical illustrations.
+
+You must inject this exact layout blueprint code into the target frontend template now:
+
+```html
+<div class="bg-blue-950 text-slate-100 font-sans min-h-screen flex flex-col">
+    <!-- 🌟 PREMIUM SZAKMESTER HEADER -->
+    <div class="bg-blue-900/90 backdrop-blur p-5 border-b border-blue-800 text-center sticky top-0 z-50 shadow-lg">
+        <h1 class="text-2xl font-black tracking-wider text-white">
+            SZAK<span class="text-orange-500">MESTER</span>
+            <span class="text-xs font-light text-slate-300 uppercase tracking-widest block md:inline md:ml-4">Matematikai & Logikai Előszűrés</span>
+        </h1>
+        <p class="text-[10px] text-blue-300 mt-1 font-mono tracking-tight">Hitelesített Vizsgaszerver: <?php echo $_SERVER['HTTP_HOST']; ?></p>
+    </div>
+
+    <!-- MAIN TESTING CHAMBER -->
+    <div class="max-w-2xl mx-auto p-4 w-full flex-grow flex flex-col justify-center" id="exam-zone">
+        <!-- COUNTDOWN TIMER DISPLAY -->
+        <div class="mb-3 flex justify-between items-end text-xs font-bold uppercase tracking-wider text-slate-400">
+            <div class="flex items-center space-x-2">
+                <span class="w-2 h-2 rounded-full bg-orange-500 animate-ping"></span>
+                <span class="text-slate-300" id="question-tracker">Kérdés: 1 / 3</span>
+            </div>
+            <div class="text-right">
+                <span class="text-slate-400 font-medium">Időkeret:</span>
+                <span class="text-orange-500 font-black text-sm ml-1" id="seconds-counter">18 mp</span>
+            </div>
+        </div>
+        
+        <!-- PROGRESS BAR -->
+        <div class="w-full bg-slate-900 h-2.5 rounded-full overflow-hidden mb-6 border border-blue-900 shadow-inner">
+            <div id="orange-time-bar" class="bg-orange-500 h-full w-full" style="transition: width 1s linear;"></div>
+        </div>
+
+        <!-- MATHEMATICAL ASSESSMENT CARD -->
+        <div class="bg-blue-900/30 border border-blue-800/80 p-6 md:p-8 rounded-3xl shadow-2xl backdrop-blur-md relative overflow-hidden">
+            <!-- DYNAMIC MATHEMATICAL IMAGE CONTEXT WRAPPER -->
+            <div class="w-full mb-6 rounded-2xl overflow-hidden border border-blue-800 bg-slate-900/60 flex items-center justify-center min-h-[180px] relative">
+                <div class="absolute top-3 left-3 bg-slate-950/80 text-[10px] font-black text-orange-400 px-2.5 py-1 rounded-md uppercase tracking-wider border border-slate-800">Geometriai Ábra / Kontextus</div>
+                <img id="math-visual-src" class="max-h-[220px] object-contain p-2 filter drop-shadow-xl" src="" alt="Matematikai feladvány ábrája">
+            </div>
+
+            <!-- QUESTION HEADER -->
+            <div class="mb-6">
+                <span class="text-xs font-bold text-orange-400 uppercase tracking-widest block mb-1">Feladatleírás</span>
+                <h2 id="math-question-title" class="text-lg md:text-xl font-black text-white leading-relaxed">Betöltés...</h2>
+            </div>
+
+            <!-- OPTIONS GRID CONTAINER -->
+            <div class="grid md:grid-cols-2 gap-3.5" id="math-options-grid"></div>
+            
+            <!-- EXAM SAFETY CONTROL FOOTER -->
+            <div class="mt-6 pt-4 border-t border-blue-900/50 flex items-center justify-between text-[10px] text-slate-400 font-medium">
+                <span>🔒 Biztonságos vizsgakörnyezet</span>
+                <span class="text-red-400">⚠️ Az oldal elhagyása azonnali kizárást von maga után!</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- POST-ASSESSMENT SCOREBOARD DASHBOARD -->
+    <div class="max-w-md mx-auto p-4 w-full flex-grow flex-col justify-center hidden" id="score-zone">
+        <div class="bg-blue-900/30 border border-blue-800 p-8 rounded-3xl shadow-2xl text-center space-y-6 backdrop-blur-md">
+            <div class="w-16 h-16 bg-orange-500/10 border border-orange-500/30 rounded-2xl flex items-center justify-center mx-auto text-orange-500 text-3xl font-bold">★</div>
+            <h2 class="text-2xl font-black text-white tracking-tight">A felmérés befejeződött!</h2>
+            
+            <div class="py-2">
+                <div class="text-7xl font-black text-orange-500 tracking-tighter" id="math-final-pct">0%</div>
+                <p class="text-xs text-slate-300 font-bold uppercase tracking-widest mt-3">Hitelesített Jelvény Index</p>
+            </div>
+
+            <div class="bg-slate-900/60 p-4 rounded-2xl border border-blue-900 text-left space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <label for="public-badge" class="font-black text-sm text-slate-200 cursor-pointer">Megjelenítés a Szakmester profilon</label>
+                    <input type="checkbox" id="public-badge" class="w-5 h-5 accent-orange-500 cursor-pointer rounded-md">
+                </div>
+                <p class="text-xs text-slate-400 leading-relaxed">Kapcsolja be ezt a funkciót, hogy a leendő munkaadói és megrendelői azonnal láthassák a kiemelkedő logikai és matematikai teszteredményét a Szakmester.hu adatlapján!</p>
+            </div>
+
+            <button onclick="window.location.reload()" class="w-full bg-orange-500 hover:bg-orange-600 active:scale-95 text-white font-black py-4 rounded-xl text-xs uppercase tracking-widest shadow-lg shadow-orange-500/20 transition-all border-b-2 border-orange-700">
+                Eredmény Mentése és Bezárás
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const mathQuiz = [
+        {
+            q: "Határozza meg a képen látható derékszögű háromszög átfogójának (c) pontos hosszát, ha a két befogó a = 6 cm és b = 8 cm!",
+            img: "https://unsplash.com",
+            a: "10 cm", b: "14 cm", c: "12 cm", d: "9.5 cm", right: "a"
+        },
+        {
+            q: "A mellékelt koordináta-rendszerben ábrázolt lineáris függvény egyenlete y = 2x + 3. Hol metszi ez a grafikon az Y tengelyt?",
+            img: "https://unsplash.com",
+            a: "A (0, 3) pontban", b: "A (3, 0) pontban", c: "A (0, 2) pontban", d: "Az origóban (0, 0)", right: "a"
+        },
+        {
+            q: "Egy kör alapú építési oszlop átmérője pontosan 40 cm. Mennyi a keresztmetszetének a területe? (Számoljon π = 3,14 értékkel!)",
+            img: "https://unsplash.com",
+            a: "1256 cm²", b: "5024 cm²", c: "628 cm²", d: "2512 cm²", right: "a"
+        }
+    ];
+
+    let currentIndex = 0; let correctAnswers = 0; let timeRemaining = 18; let countdownLoop = null;
+
+    function displayMathQuestion() {
+        if (currentIndex >= mathQuiz.length) { renderFinalScore(); return; }
+        document.getElementById('question-tracker').innerText = `Kérdés: ${currentIndex + 1} / ${mathQuiz.length}`;
+        const currentObj = mathQuiz[currentIndex];
+        document.getElementById('math-visual-src').src = currentObj.img;
+        document.getElementById('math-question-title').innerText = currentObj.q;
+        const grid = document.getElementById('math-options-grid'); grid.innerHTML = '';
+        const selectionMapping = [{ id: 'a', text: currentObj.a }, { id: 'b', text: currentObj.b }, { id: 'c', text: currentObj.c }, { id: 'd', text: currentObj.d }];
+        selectionMapping.forEach(item => {
+            const button = document.createElement('button');
+            button.className = "w-full text-left p-4 rounded-2xl bg-blue-950/50 hover:bg-orange-500 hover:text-white border border-blue-900/60 font-bold transition-all flex items-center group active:scale-[0.97]";
+            button.innerHTML = `<span class="w-7 h-7 bg-slate-900 border border-blue-800 group-hover:bg-orange-600 group-hover:border-orange-400 rounded-xl flex items-center justify-center mr-3 text-xs font-black text-orange-400 group-hover:text-white uppercase">${item.id}</span><span class="text-sm font-semibold tracking-wide text-slate-200 group-hover:text-white">${item.text}</span>`;
+            button.onclick = () => validateSelection(item.id); grid.appendChild(button);
+        });
+        startExamTimer();
+    }
+
+    function validateSelection(selectedId) {
+        clearInterval(countdownLoop);
+        if (selectedId === mathQuiz[currentIndex].right) correctAnswers++;
+        currentIndex++; displayMathQuestion();
+    }
+
+    function startExamTimer() {
+        clearInterval(countdownLoop); timeRemaining = 18;
+        const progressGauge = document.getElementById('orange-time-bar');
+        const numericDisplay = document.getElementById('seconds-counter');
+        progressGauge.style.width = '100%'; numericDisplay.innerText = "18 mp";
+        countdownLoop = setInterval(() => {
+            timeRemaining--; numericDisplay.innerText = `${timeRemaining} mp`;
+            progressGauge.style.width = `${(timeRemaining / 18) * 100}%`;

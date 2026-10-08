@@ -80,8 +80,9 @@
   }
 
   function fetchManifest(force) {
-    var url = new URL('job-seeker-tests/manifest.json?v=levels-2', baseUrl).href;
-    return fetch(url, { credentials: 'same-origin', cache: force ? 'reload' : 'default' })
+    // The selector must reflect the current registry, never a cached older topic list.
+    var url = new URL('job-seeker-tests/manifest.json?v=logic-list-20261008', baseUrl).href;
+    return fetch(url, { credentials: 'same-origin', cache: 'no-store' })
       .then(function (response) {
         if (!response.ok) throw new Error('A tesztkategóriák most nem érhetők el. Ellenőrizd a kapcsolatot, majd próbáld újra.');
         return response.json();
@@ -448,6 +449,14 @@
     panel.setAttribute('aria-labelledby', 'jst-quiz-dialog-title');
     panel.setAttribute('tabindex', '-1');
     var header = el('header', 'jst-quiz-dialog-head');
+    var brand = el('div', 'jst-quiz-dialog-brand');
+    var wordmark = el('span', 'jst-quiz-brand-word');
+    wordmark.appendChild(el('span', 'jst-quiz-brand-first', 'SZAK'));
+    wordmark.appendChild(el('span', 'jst-quiz-brand-second', 'MESTER'));
+    brand.appendChild(wordmark);
+    brand.appendChild(el('span', 'jst-quiz-brand-caption', 'Online gyakorlóteszt'));
+    brand.appendChild(el('span', 'jst-quiz-brand-host', window.location.hostname));
+    header.appendChild(brand);
     var titleWrap = document.createElement('div');
     titleWrap.appendChild(el('p', 'jst-quiz-dialog-kicker', 'Szakmester.hu · gyakorlókör'));
     var heading = el('h2', '', title);
@@ -556,7 +565,10 @@
       timer.setAttribute('data-urgent', remaining <= 5000 ? 'true' : 'false');
       timer.setAttribute('aria-label', 'Hátralévő idő: ' + Math.ceil(remaining / 1000) + ' másodperc');
       var gauge = dialog.body.querySelector('[data-quiz-time-gauge]');
-      if (gauge && gauge.getAttribute('data-started') !== 'true') {
+      if (gauge && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        gauge.style.transition = 'none';
+        gauge.style.transform = 'scaleX(' + Math.min(1, remaining / 18000) + ')';
+      } else if (gauge && gauge.getAttribute('data-started') !== 'true') {
         gauge.setAttribute('data-started', 'true');
         gauge.style.transform = 'scaleX(' + Math.min(1, remaining / 18000) + ')';
         // One layout read per question, never inside the one-second ticker.
@@ -647,24 +659,19 @@
     timeFill.setAttribute('data-quiz-time-gauge', '');
     timeGauge.appendChild(timeFill);
     pane.appendChild(timeGauge);
-    var progress = el('div', 'jst-quiz-progress');
-    progress.setAttribute('role', 'progressbar');
-    progress.setAttribute('aria-label', 'A teszt előrehaladása');
-    progress.setAttribute('aria-valuemin', '0');
-    progress.setAttribute('aria-valuemax', String(snapshot.count));
-    progress.setAttribute('data-quiz-progress', '');
-    var bar = el('span', '');
-    bar.setAttribute('data-quiz-progress-bar', '');
-    progress.appendChild(bar);
-    pane.appendChild(progress);
+
+    var card = el('section', 'jst-quiz-question-card');
+    card.setAttribute('aria-labelledby', 'jst-quiz-question-prompt');
+    var visual = createQuestionVisual(snapshot.question || {}, activeSession.bank);
+    card.appendChild(visual);
     var question = snapshot.question || {};
     var meta = el('div', 'jst-quiz-question-meta');
     meta.appendChild(el('span', '', 'Gondold végig, aztán válassz'));
-    meta.appendChild(el('span', '', '18 mp'));
-    pane.appendChild(meta);
+    meta.appendChild(el('span', '', 'Gyakorlófeladat'));
+    card.appendChild(meta);
     var prompt = el('h3', 'jst-quiz-question', question.prompt || '');
     prompt.id = 'jst-quiz-question-prompt';
-    pane.appendChild(prompt);
+    card.appendChild(prompt);
     var options = el('div', 'jst-quiz-options');
     options.setAttribute('role', 'group');
     options.setAttribute('aria-labelledby', prompt.id);
@@ -673,20 +680,20 @@
       button.type = 'button';
       button.appendChild(el('span', 'jst-quiz-option-letter', String.fromCharCode(65 + index)));
       button.appendChild(el('span', '', option));
-      button.appendChild(el('span', ''));
+      button.appendChild(el('span', 'jst-quiz-option-indicator'));
       button.addEventListener('click', function () {
         if (!activeSession || activeSession.terminal) return;
         activeSession.engine.answer(option);
       });
       options.appendChild(button);
     });
-    pane.appendChild(options);
+    card.appendChild(options);
     var feedback = el('div', 'jst-quiz-feedback');
     feedback.hidden = true;
     feedback.setAttribute('data-quiz-feedback', '');
     feedback.setAttribute('role', 'status');
     feedback.setAttribute('aria-live', 'polite');
-    pane.appendChild(feedback);
+    card.appendChild(feedback);
     var actions = el('div', 'jst-quiz-dialog-actions');
     actions.appendChild(el('p', 'jst-quiz-dialog-note', 'A válasz és a magyarázat csak a választásod után jelenik meg.'));
     var next = el('button', 'jst-quiz-button jst-quiz-button-secondary', 'Következő kérdés');
@@ -698,9 +705,98 @@
       activeSession.engine.next();
     });
     actions.appendChild(next);
-    pane.appendChild(actions);
+    card.appendChild(actions);
+    var safety = el('div', 'jst-quiz-safety-footer');
+    safety.appendChild(el('span', '', 'Online gyakorlóteszt'));
+    safety.appendChild(el('span', '', 'Az oldal elhagyása megszakítja a tesztet.'));
+    card.appendChild(safety);
+    pane.appendChild(card);
+
+    var progress = el('div', 'jst-quiz-progress');
+    progress.setAttribute('role', 'progressbar');
+    progress.setAttribute('aria-label', 'A teszt előrehaladása');
+    progress.setAttribute('aria-valuemin', '0');
+    progress.setAttribute('aria-valuemax', String(snapshot.count));
+    progress.setAttribute('data-quiz-progress', '');
+    var bar = el('span', '');
+    bar.setAttribute('data-quiz-progress-bar', '');
+    progress.appendChild(bar);
+    pane.appendChild(progress);
     syncQuestionFeedback(pane, snapshot);
     return pane;
+  }
+
+  function createQuestionVisual(question, bank) {
+    var frame = el('figure', 'jst-quiz-visual-frame');
+    var title = String((bank && bank.title) || 'Gyakorlófeladat');
+    var prompt = String((question && question.prompt) || '').toLocaleLowerCase('hu-HU');
+    var kind = /háromszög|átfogó|befogó|derékszög/.test(prompt) ? 'triangle' :
+      /téglalap|négyzet.*(?:oldal|terület|kerület)/.test(prompt) ? 'rectangle' :
+      /kör(?!nyezet|ül)|sugár|átmérő/.test(prompt) ? 'circle' :
+      /koordináta|függvény|grafikon|tengely|egyenlet/.test(prompt) ? 'graph' :
+      /áram|feszültség|ellenállás|kapcsolás/.test(prompt) ? 'circuit' :
+      /molekula|atom|kémiai|vegyület/.test(prompt) ? 'molecule' : 'context';
+    var caption = kind === 'triangle' ? 'Szemléltető geometriai ábra' :
+      kind === 'rectangle' ? 'Sematikus téglalapábra' :
+      kind === 'circle' ? 'Sematikus körábra' :
+      kind === 'graph' ? 'Sematikus koordináta-ábra' :
+      kind === 'circuit' ? 'Sematikus műszaki ábra' :
+      kind === 'molecule' ? 'Sematikus kémiai ábra' : title + ' · témaköri illusztráció';
+    frame.appendChild(el('span', 'jst-quiz-visual-label', caption));
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 640 210');
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', caption + '. Nem méretarányos, nem tartalmazza a megoldást.');
+    svg.setAttribute('focusable', 'false');
+    function shape(name, attrs) {
+      var node = document.createElementNS('http://www.w3.org/2000/svg', name);
+      Object.keys(attrs).forEach(function (key) { node.setAttribute(key, String(attrs[key])); });
+      svg.appendChild(node);
+      return node;
+    }
+    var gridPath = '';
+    for (var x = 24; x < 640; x += 32) gridPath += 'M' + x + ' 0V210 ';
+    for (var y = 18; y < 210; y += 32) gridPath += 'M0 ' + y + 'H640 ';
+    shape('path', { d:gridPath, class:'jst-visual-grid' });
+    if (kind === 'triangle') {
+      var rightTriangle = /átfogó|befogó|derékszög/.test(prompt);
+      shape('path', { d:rightTriangle ? 'M240 42V166H429Z' : 'M211 166L322 42L429 166Z', class:'jst-visual-line' });
+      if (rightTriangle) shape('path', { d:'M240 150h16v16', class:'jst-visual-accent' });
+      shape('circle', { cx:rightTriangle ? 240 : 322, cy:42, r:4, class:'jst-visual-point' });
+    } else if (kind === 'rectangle') {
+      shape('rect', { x:210, y:55, width:220, height:110, class:'jst-visual-line' });
+      shape('path', { d:'M210 149h16v16', class:'jst-visual-accent' });
+    } else if (kind === 'circle') {
+      shape('circle', { cx:320, cy:105, r:68, class:'jst-visual-line' });
+      shape('path', { d:'M252 105H388M320 105L368 57', class:'jst-visual-accent' });
+      shape('circle', { cx:320, cy:105, r:4, class:'jst-visual-point' });
+    } else if (kind === 'graph') {
+      shape('path', { d:'M126 166H523M320 26V184', class:'jst-visual-axis' });
+      shape('path', { d:'M184 158L449 52', class:'jst-visual-line' });
+      shape('circle', { cx:320, cy:104, r:5, class:'jst-visual-point' });
+    } else if (kind === 'circuit') {
+      shape('path', { d:'M187 105H253M387 105H453M187 105V56H453V105M187 105V154H453V105', class:'jst-visual-line' });
+      shape('path', { d:'M253 105h20m10-18v36m12-36v36m12-18h80', class:'jst-visual-accent' });
+    } else if (kind === 'molecule') {
+      [[242,105],[320,59],[398,105],[320,151],[281,128],[359,82]].forEach(function (point) {
+        shape('circle', { cx:point[0], cy:point[1], r:point[0] === 320 && (point[1] === 59 || point[1] === 151) ? 12 : 16, class:'jst-visual-point' });
+      });
+      shape('path', { d:'M242 105L320 59L398 105L320 151Z M281 128L359 82', class:'jst-visual-line' });
+    } else {
+      shape('path', { d:'M176 149H464M208 149V92H265V149M286 149V61H343V149M364 149V108H421V149', class:'jst-visual-line' });
+      shape('path', { d:'M176 75H464', class:'jst-visual-accent' });
+      shape('circle', { cx:464, cy:75, r:5, class:'jst-visual-point' });
+      var contextText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      contextText.setAttribute('x', '320');
+      contextText.setAttribute('y', '42');
+      contextText.setAttribute('text-anchor', 'middle');
+      contextText.setAttribute('class', 'jst-visual-context');
+      contextText.textContent = title;
+      svg.appendChild(contextText);
+    }
+    frame.appendChild(svg);
+    frame.appendChild(el('figcaption', 'jst-quiz-visual-caption', 'Szemléltető grafika — nem méretarányos, nem árulja el a választ.'));
+    return frame;
   }
 
   function syncQuestionFeedback(container, snapshot) {
@@ -761,9 +857,9 @@
     setSessionFlag(false);
     dialog.body.replaceChildren();
     var card = el('section', 'jst-quiz-complete');
-    card.appendChild(el('p', 'jst-quiz-complete-label', 'A teljes kör véget ért'));
+    card.appendChild(el('h3', 'jst-quiz-complete-label', 'A felmérés befejeződött!'));
     card.appendChild(el('p', 'jst-quiz-score', String(snapshot.correct || 0) + ' / ' + String(snapshot.count || 35)));
-    card.appendChild(el('p', 'jst-quiz-complete-copy', 'A helyes válaszok aránya: ' + Number(snapshot.percent).toLocaleString('hu-HU', { maximumFractionDigits: 2 }) + '%.'));
+    card.appendChild(el('p', 'jst-quiz-score-percent', Number(snapshot.percent).toLocaleString('hu-HU', { maximumFractionDigits: 2 }) + '%'));
     card.appendChild(el('p', 'jst-quiz-complete-copy', 'Ez egy befejezett gyakorlókör eredménye. Nem tanúsítvány, nem munkáltatói visszajelzés és nem pszichológiai alkalmassági mérés.'));
     var actions = el('div', 'jst-quiz-dialog-actions');
     var close = el('button', 'jst-quiz-button', 'Bezárás');
@@ -771,26 +867,49 @@
     close.addEventListener('click', closeDialog);
     actions.appendChild(close);
     if (snapshot.serverSaved && snapshot.result) {
-      var publish = el('button', 'jst-quiz-button jst-quiz-button-secondary', 'Megjelenítem a profilomon');
-      publish.type = 'button';
-      var publication = el('p', 'jst-quiz-complete-copy', 'Az eredmény a saját fiókodban privát. Csak külön választás után, jóváhagyott munkakeresői adatlapon jelenhet meg. Ez a gomb nem aktivál hirdetést.');
+      close.textContent = 'Mentett eredmény bezárása';
+      var isPublic = snapshot.result.visible === true || snapshot.result.isPublic === true ||
+        snapshot.result.visibility === 'public';
+      var publicationLabel = el('label', 'jst-quiz-publication-control');
+      var publish = document.createElement('input');
+      publish.type = 'checkbox';
+      publish.checked = isPublic;
+      publish.setAttribute('aria-describedby', 'jst-quiz-publication-status');
+      publicationLabel.appendChild(publish);
+      var publicationCopy = el('span', '', 'Eredmény megjelenítése a profilomon');
+      publicationLabel.appendChild(publicationCopy);
+      var publication = el('p', 'jst-quiz-complete-copy jst-quiz-publication-status',
+        isPublic
+          ? 'Ez az eredmény a szerver szerint nyilvános. A jelölés kikapcsolásával kérheted az elrejtését.'
+          : 'Az eredmény a fiókodban privát. Csak külön választásra jelenik meg a munkakeresői profilodon.');
+      publication.id = 'jst-quiz-publication-status';
       publication.setAttribute('role', 'status');
-      publish.addEventListener('click', function () {
+      publish.addEventListener('change', function () {
+        var desiredVisibility = publish.checked;
         publish.disabled = true;
-        window.SzakmesterQuizAccount.publish(snapshot.result.id, true).then(function () {
-          publication.textContent = 'A megjelenést kiválasztottad. Jóváhagyott, nyilvános munkakeresői profilodon ez az eredmény látható; a saját eredményeid között bármikor elrejtheted.';
-          publish.textContent = 'Megjelenés kiválasztva';
-        }).catch(function(error){publication.textContent=error.message;publish.disabled=false;});
+        publication.textContent = desiredVisibility
+          ? 'A profil-megjelenítés mentése folyamatban…'
+          : 'Az elrejtési kérés mentése folyamatban…';
+        window.SzakmesterQuizAccount.publish(snapshot.result.id, desiredVisibility).then(function () {
+          publication.textContent = desiredVisibility
+            ? 'A közzétételi beállítás mentve. Az eredmény a jóváhagyott, nyilvános profilodon jelenhet meg; később a saját eredményeidnél elrejtheted.'
+            : 'A szerver megerősítette az elrejtést. Az eredmény privát marad a fiókodban.';
+        }).catch(function (error) {
+          publish.checked = !desiredVisibility;
+          publication.textContent = (error && error.message ? error.message : 'A láthatósági beállítást nem sikerült menteni.') +
+            ' A módosítás nem lépett életbe; próbáld újra.';
+        }).finally(function () { publish.disabled = false; });
       });
-      actions.appendChild(publish);
+      card.appendChild(publicationLabel);
       card.appendChild(publication);
       var resultsLink = el('a', 'jst-quiz-complete-copy', 'Saját eredmények kezelése és elrejtése');
       resultsLink.href = window.SzakmesterQuizAccount.resultsUrl;
       resultsLink.target = '_blank';
       resultsLink.rel = 'noopener';
       card.appendChild(resultsLink);
+    } else {
+      card.appendChild(el('p', 'jst-quiz-complete-copy', 'Ez a névtelen gyakorlókör nincs a fiókodhoz mentve, és nem tehető közzé. Profilon megjelenő eredményhez belépés után, a „Fiókhoz mentett tesztet kérek” választással indíts új kört.'));
     }
-    if (!snapshot.serverSaved) card.appendChild(el('p', 'jst-quiz-complete-copy', 'Ez a névtelen gyakorlókör nincs a fiókodhoz mentve, és nem tehető közzé. Profilon megjelenő eredményhez belépés után, a „Fiókhoz mentett tesztet kérek” választással indíts új kört.'));
     card.appendChild(actions);
     dialog.body.appendChild(card);
     dialog.closeButton.setAttribute('aria-label', 'Eredményablak bezárása');
