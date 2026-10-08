@@ -285,12 +285,12 @@ export function HeroSlider({ paused = false }: { paused?: boolean }) {
             src={current.mediaUrl}
             poster={current.tileImage}
             style={{ "--media-zoom": String(current.mediaZoom / 100) } as CSSProperties}
-            autoPlay={!reducedMotion}
+            autoPlay={false}
             muted
             playsInline
             loop
-            controls={reducedMotion}
-            preload="metadata"
+            controls
+            preload="none"
             onError={() => setVideoFailed(true)}
           />
         )}

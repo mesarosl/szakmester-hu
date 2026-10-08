@@ -1,0 +1,33 @@
+{
+  "domain": "werkbijons.eu",
+  "publishedFiles": [
+    "php/profile-read-guard.php",
+    "js/profile-busy-notice-v1.js",
+    "php/map-master-search.php",
+    "index.html",
+    "advertenties/index.html",
+    "categorieen/index.html",
+    "contact/index.html",
+    "cookiebeleid/index.html",
+    "impressum/index.html",
+    "inloggen/index.html",
+    "klussenmarkt/index.html",
+    "over-ons/index.html",
+    "privacy/index.html",
+    "registratie/index.html",
+    "tarieven/index.html",
+    "tips/index.html",
+    "vakmensen/index.html",
+    "voorwaarden/index.html",
+    "webshop/index.html",
+    "werkzoekenden/index.html"
+  ],
+  "missingControllers": [
+    "country-public-listings.php"
+  ],
+  "protectedFilesUnchanged": true,
+  "privateDataUploaded": false,
+  "businessRulesChanged": false,
+  "capacityGuarantee": false,
+  "note": "Limits and fresh, writer-locked public projection caches; hosting capacity is not load-certified."
+}

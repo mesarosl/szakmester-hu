@@ -1,0 +1,14 @@
+{
+  "site": "szakmester",
+  "files": [
+    "admin/category-manager/CategoryStore.php",
+    "admin/category-manager/CategoryUpdateController.php",
+    "assets/index.static-CN2k2_hd-italian-name-6491af1cefee-expansion-43e86689ac65.perf-8ca44e6f682c.js",
+    "js/job-seeker-tests-ui-v1.js",
+    "css/job-seeker-tests-v1.css",
+    "index.html"
+  ],
+  "videoBundles": 1,
+  "protectedUnchanged": true,
+  "privateDataWrites": false
+}

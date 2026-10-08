@@ -1,0 +1,16 @@
+{
+  "domain": "fachmeister.eu",
+  "publishedFiles": [
+    "php/profile-read-guard.php",
+    "js/profile-busy-notice-v1.js",
+    "php/map-master-search.php",
+    "php/country-public-listings.php",
+    "index.html"
+  ],
+  "missingControllers": [],
+  "protectedFilesUnchanged": true,
+  "privateDataUploaded": false,
+  "businessRulesChanged": false,
+  "capacityGuarantee": false,
+  "note": "Limits and fresh, writer-locked public projection caches; hosting capacity is not load-certified."
+}

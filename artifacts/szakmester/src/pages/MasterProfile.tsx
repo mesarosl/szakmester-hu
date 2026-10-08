@@ -20,7 +20,7 @@ export function MasterProfile() {
   const id = parseInt(params.id || "0", 10);
   const { groups } = useCategoryGroups();
 
-  const { data: master, isLoading } = useGetMaster(id, { query: { enabled: !!id, queryKey: getGetMasterQueryKey(id) } });
+  const { data: master, isLoading, error, refetch } = useGetMaster(id, { query: { enabled: !!id, queryKey: getGetMasterQueryKey(id), retry: false } });
   const specialties = master ? getMasterSpecialties(master, groups) : { parents: [], children: [] };
   const categoryLabel = master ? specialties.parents[0]?.label ?? resolveCategoryLabel(master.category, groups) : "";
   const recordView = useRecordMasterView();
@@ -74,6 +74,13 @@ export function MasterProfile() {
     } : undefined,
   });
 
+  if (error && !master && (!("status" in error) || error.status !== 404)) {
+    return <div className="container mx-auto px-4 py-12 text-center" role="alert">
+      <p className="text-xl font-bold">A rendszer jelenleg foglalt.</p>
+      <p className="mt-2">A profil most nem tölthető be. Kérjük, próbálja újra rövidesen.</p>
+      <button className="mt-4 underline" onClick={() => void refetch()}>Újrapróbálás</button>
+    </div>;
+  }
   if (isLoading) {
     return <div className="container mx-auto px-4 py-12 flex justify-center"><div className="animate-pulse h-96 w-full max-w-4xl bg-muted rounded-xl" /></div>;
   }

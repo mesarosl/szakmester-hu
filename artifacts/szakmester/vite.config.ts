@@ -1,5 +1,6 @@
 import { defineConfig } from "vite";
 import { communityPreviewBridge } from "../../scripts/home-community/preview-bridge.mjs";
+import { workerQuizPreviewBridge } from "../../scripts/src/job-seeker-tests/preview-bridge.mjs";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import path from "path";
@@ -31,6 +32,7 @@ const previewPrefix = basePath === "/" ? "" : basePath.replace(/\/$/, "");
 export default defineConfig({
   base: basePath,
   plugins: [
+    workerQuizPreviewBridge(),
     communityPreviewBridge(),
     react(),
     tailwindcss(),

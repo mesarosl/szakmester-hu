@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/worker-account-core.php';
+require_once __DIR__ . '/image-upload-context.php';
 
 const MASTER_ONBOARDING_COUNTRIES = ['HU', 'AT', 'DE', 'SI', 'HR', 'RS', 'BA', 'ME', 'MK', 'NL', 'RO', 'PL', 'IT'];
 
@@ -121,6 +122,7 @@ function masterOnboardingWithDraft(string $ownerId, callable $callback): mixed
         }
         [$result, $changed] = $callback($state, $directory);
         if ($changed) {
+            imageUploadNameMasterMedia($state, $directory);
             $json = json_encode($state, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
             $temporary = $directory . '/.draft-' . bin2hex(random_bytes(8));
             if (file_put_contents($temporary, $json, LOCK_EX) !== strlen($json)) {

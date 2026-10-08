@@ -40,7 +40,9 @@ function workerAccountSendVerification(string $email, string $firstName, string 
     if ($base === null) {
         return false;
     }
-    $url = $base . '/regisztracio/' . workerAccountRolePath($role) . '?worker_verify=' . rawurlencode($token);
+    $url = $role === 'worker'
+        ? $base . '/teszteredmenyek.php?worker_verify=' . rawurlencode($token)
+        : $base . '/regisztracio/' . workerAccountRolePath($role) . '?worker_verify=' . rawurlencode($token);
     $roleName = $role === 'master' ? 'mesteri' : ($role === 'megrendelo' ? 'megrendelői' : 'munkakeresői');
     $body = "Kedves {$firstName}!\n\n"
         . "A {$roleName} fiók létrehozásához erősítse meg az e-mail-címét az alábbi oldalon:\n"
@@ -56,7 +58,9 @@ function workerAccountSendReset(string $email, string $firstName, string $token,
     if ($base === null) {
         return false;
     }
-    $url = $base . '/regisztracio/' . workerAccountRolePath($role) . '?worker_reset=' . rawurlencode($token);
+    $url = $role === 'worker'
+        ? $base . '/teszteredmenyek.php?worker_reset=' . rawurlencode($token)
+        : $base . '/regisztracio/' . workerAccountRolePath($role) . '?worker_reset=' . rawurlencode($token);
     $roleName = $role === 'master' ? 'mesteri' : ($role === 'megrendelo' ? 'megrendelői' : 'munkakeresői');
     $body = "Kedves {$firstName}!\n\n"
         . "A {$roleName} fiók jelszavának megújításához nyissa meg az alábbi oldalt:\n"

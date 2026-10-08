@@ -1,6 +1,10 @@
 import app from "./app";
 import { logger } from "./lib/logger";
 import { startPrivateVideoWorker } from "./lib/private-video-worker";
+import { pool } from "@workspace/db";
+
+// Idle-client errors must not become unhandled EventEmitter crashes.
+pool.on("error", () => logger.error("An idle database client failed; the pool will replace it."));
 
 const rawPort = process.env["PORT"];
 
@@ -16,7 +20,7 @@ if (Number.isNaN(port) || port <= 0) {
   throw new Error(`Invalid PORT value: "${rawPort}"`);
 }
 
-app.listen(port, (err) => {
+const server = app.listen(port, (err) => {
   if (err) {
     logger.error({ err }, "Error listening on port");
     process.exit(1);
@@ -25,3 +29,17 @@ app.listen(port, (err) => {
   logger.info({ port }, "Server listening");
   startPrivateVideoWorker();
 });
+
+let shuttingDown = false;
+function shutdown() {
+  if (shuttingDown) return;
+  shuttingDown = true;
+  const deadline = setTimeout(() => process.exit(1), 8000);
+  deadline.unref();
+  server.close(() => {
+    void pool.end().then(() => { clearTimeout(deadline); process.exit(0); })
+      .catch(() => process.exit(1));
+  });
+}
+process.once("SIGTERM", shutdown);
+process.once("SIGINT", shutdown);

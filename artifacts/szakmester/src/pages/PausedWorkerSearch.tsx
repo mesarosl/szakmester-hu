@@ -26,6 +26,8 @@ const workerStatuses = [
 type WorkType = typeof workTypes[number]["id"];
 type WorkerStatus = typeof workerStatuses[number]["id"];
 type Country = { code: string; name: string };
+import { WorkerQuizResults, type WorkerQuizResult } from "@/components/WorkerQuizResults";
+
 type PublicWorker = {
   id: string | number;
   displayName: string;
@@ -38,6 +40,7 @@ type PublicWorker = {
   workCounties: string[];
   bio?: string;
   experienceDescription?: string;
+  quizResults?: WorkerQuizResult[];
 };
 type SearchState = {
   category: string;
@@ -450,6 +453,7 @@ export function PausedWorkerSearch() {
                     {worker.subcategories.length > 0 && <p className="worker-search__card-copy">{worker.subcategories.map((item) => typeof item === "string" ? item : item.name || item.slug).join(" · ")}</p>}
                     {worker.bio && <p className="worker-search__card-copy">{worker.bio}</p>}
                     {worker.experienceDescription && <p className="worker-search__card-copy">{worker.experienceDescription}</p>}
+                    <WorkerQuizResults results={worker.quizResults} />
                     <div className="worker-search__card-tags">
                       {worker.workTypes.map((type) => <span key={type}>{workTypes.find((item) => item.id === type)?.label || type}</span>)}
                       {workerStatuses.find((item) => item.id === worker.workerStatus)?.label && <span>{workerStatuses.find((item) => item.id === worker.workerStatus)?.label}</span>}

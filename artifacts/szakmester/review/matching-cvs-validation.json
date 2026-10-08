@@ -1,0 +1,66 @@
+{
+  "passed": true,
+  "cvs": [
+    {
+      "id": "oneletrajz-01",
+      "editableFields": 39,
+      "sameFormatSet": true,
+      "visualDifferenceMean": 1.1579
+    },
+    {
+      "id": "oneletrajz-02",
+      "editableFields": 38,
+      "sameFormatSet": true,
+      "visualDifferenceMean": 0.5363
+    },
+    {
+      "id": "oneletrajz-03",
+      "editableFields": 36,
+      "sameFormatSet": true,
+      "visualDifferenceMean": 0.8832
+    },
+    {
+      "id": "oneletrajz-04",
+      "editableFields": 37,
+      "sameFormatSet": true,
+      "visualDifferenceMean": 0.8931
+    },
+    {
+      "id": "oneletrajz-05",
+      "editableFields": 38,
+      "sameFormatSet": true,
+      "visualDifferenceMean": 0.5796
+    },
+    {
+      "id": "oneletrajz-06",
+      "editableFields": 33,
+      "sameFormatSet": true,
+      "visualDifferenceMean": 0.9369
+    },
+    {
+      "id": "oneletrajz-07",
+      "editableFields": 39,
+      "sameFormatSet": true,
+      "visualDifferenceMean": 0.5818
+    },
+    {
+      "id": "oneletrajz-08",
+      "editableFields": 35,
+      "sameFormatSet": true,
+      "visualDifferenceMean": 0.9431
+    },
+    {
+      "id": "oneletrajz-09",
+      "editableFields": 36,
+      "sameFormatSet": true,
+      "visualDifferenceMean": 0.987
+    },
+    {
+      "id": "oneletrajz-10",
+      "editableFields": 39,
+      "sameFormatSet": true,
+      "visualDifferenceMean": 0.6579
+    }
+  ],
+  "allFiveLetterPdfsEditable": true
+}

@@ -1,0 +1,81 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__ . '/../../../artifacts/szakmester/public/php/worker-quiz-core.php';
+define('PUBLIC_WORKERS_TEST_MODE', true);
+require_once __DIR__ . '/../../../artifacts/szakmester/public/php/public-workers.php';
+$checks = 0;
+function check(bool $yes, string $label): void { global $checks; if (!$yes) throw new RuntimeException($label); $checks++; }
+function fresh(): array {return ['version'=>1,'attempts'=>[],'starts'=>[]];}
+$category = array_key_first(workerQuizCategories());
+$state = fresh();
+[$status,$s]=workerQuizTransition($state,'start',['category'=>$category],1000);
+$id=$s['attemptId'];
+check($status===200 && count($state['attempts'][$id]['questions'])===35,'35 random questions');
+check(!isset($s['question']['answer']) && $s['correct']===null,'no answer or partial score leaked');
+check(count(array_unique(array_column($state['attempts'][$id]['questions'],'id')))===35,'unique questions');
+$qid=$s['question']['id'];
+[$status]=workerQuizTransition($state,'answer',['attemptId'=>$id,'questionId'=>'forged','optionIndex'=>0],1001);
+check($status===409 && $state['attempts'][$id]['answered']===0,'stale/forged question rejected');
+[$status,$s]=workerQuizTransition($state,'answer',['attemptId'=>$id,'questionId'=>$qid,'optionIndex'=>0],1018);
+check($s['status']==='invalid' && $s['percent']===null,'18 second server timeout');
+$state=fresh();$now=2000;
+[$status,$s]=workerQuizTransition($state,'start',['category'=>$category],$now);
+$id=$s['attemptId'];
+for($i=0;$i<35;$i++) {
+    $q=$state['attempts'][$id]['questions'][$i];
+    $option=array_search($q['answer'],$q['options'],true);
+    if($i===0)$option=($option+1)%4;
+    $now+=0.1;
+    [$status,$s]=workerQuizTransition($state,'answer',['attemptId'=>$id,'questionId'=>$q['id'],'optionIndex'=>$option],$now);
+    check($s['status']==='feedback' && $s['percent']===null,'only full result evaluated');
+    $answered=$state['attempts'][$id]['answered'];
+    workerQuizTransition($state,'answer',['attemptId'=>$id,'questionId'=>$q['id'],'optionIndex'=>$option],$now);
+    check($answered===$state['attempts'][$id]['answered'],'duplicate answer idempotent');
+    [$status,$early]=workerQuizTransition($state,'next',['attemptId'=>$id],$now+0.5);
+    check($early['status']==='feedback','one second feedback mandatory');
+    $now+=1.1;
+    [$status,$s]=workerQuizTransition($state,$i===34?'finish':'next',['attemptId'=>$id],$now);
+}
+check($s['status']==='finished' && $s['correct']===34 && $s['percent']===97.14,'server computes 34/35, 97.14%');
+check($s['result']['visible']===false && $state['attempts'][$id]['questions']===[],'private by default; questions discarded');
+[$status,$visible]=workerQuizTransition($state,'visibility',['attemptId'=>$id,'visible'=>true],$now+1);
+check($visible['result']['visible']===true,'explicit publication');
+workerQuizTransition($state,'visibility',['attemptId'=>$id,'visible'=>false],$now+2);
+check($state['attempts'][$id]['visible']===false,'can hide');
+[$status]=workerQuizTransition($state,'visibility',['attemptId'=>str_repeat('a',32),'visible'=>true],$now);
+check($status===404,'foreign result cannot be selected');
+$partial=fresh();[$status,$p]=workerQuizTransition($partial,'start',['category'=>$category],3000);
+workerQuizTransition($partial,'invalidate',['attemptId'=>$p['attemptId']],3001);
+check(workerQuizResult($partial['attempts'][$p['attemptId']])===null,'interrupted tests have no result');
+$restart=fresh();[$status,$r]=workerQuizTransition($restart,'start',['category'=>$category],4000);
+workerQuizTransition($restart,'start',['category'=>$category],4001);
+check($restart['attempts'][$r['attemptId']]['status']==='invalid','new tab/start cancels old attempt');
+$final=fresh();[$status,$f]=workerQuizTransition($final,'start',['category'=>$category],5000);
+$fid=$f['attemptId'];$final['attempts'][$fid]['answered']=34;$final['attempts'][$fid]['index']=34;
+$q=$final['attempts'][$fid]['questions'][34];
+workerQuizTransition($final,'answer',['attemptId'=>$fid,'questionId'=>$q['id'],'optionIndex'=>0],5017.99);
+[$status,$f]=workerQuizTransition($final,'finish',['attemptId'=>$fid],5019.1);
+check($f['status']==='finished','last answered question feedback allowed across deadline');
+workerQuizTransition($final,'invalidate',['attemptId'=>$fid],5019.2);
+check(workerQuizResult($final['attempts'][$fid])===null,'abort during final in-flight response cannot leave a score');
+$root=sys_get_temp_dir().'/quiz-unit-'.bin2hex(random_bytes(6));
+mkdir($root,0700);mkdir($root.'/public',0700);mkdir($root.'/private',0700);
+$_SERVER['DOCUMENT_ROOT']=$root.'/public';putenv('WORKER_ACCOUNT_PRIVATE_DATA_DIR='.$root.'/private');
+$owner='fixture-owner';
+workerQuizStore($owner,static function(array &$s) use($state):array{$s=$state;return [true,true];});
+check(workerQuizPublicResults($owner)===[],'hidden result omitted publicly');
+workerQuizStore($owner,static function(array &$s) use($id):array{$s['attempts'][$id]['visible']=true;return [true,true];});
+$worker=['isApproved'=>true,'publicSearchConsent'=>true,'publicProfileVersion'=>2,'displayName'=>'Tesztelő',
+    'categorySlugs'=>['villanyszerelo'],'workTypes'=>['full'],'workCountries'=>['HU'],'workCounties'=>['Budapest'],
+    'workerStatus'=>'other','bio'=>'Tesztprofil','workerAccountId'=>$owner];
+$public=projectPublicWorker($worker,['HU'=>true]);
+check(count($public['quizResults']??[])===1 && !isset($public['quizResults'][0]['id']),'owned profile joins without private ID');
+check(!str_contains(json_encode($public),'fixture-owner'),'owner account ID not leaked');
+$worker['isApproved']=false;check(projectPublicWorker($worker,['HU'=>true])===null,'unapproved profile cannot publish');
+$worker['isApproved']=true;$worker['publicSearchConsent']=false;
+check(projectPublicWorker($worker,['HU'=>true])===null,'profile consent remains mandatory');
+check(workerQuizPublicResults('other-owner')===[],'another account never sees results');
+file_put_contents(workerQuizPath($owner),'{broken');
+check(workerQuizPublicResults($owner)===null,'corruption fails closed');
+foreach(glob($root.'/private/*')as$file)unlink($file);rmdir($root.'/private');rmdir($root.'/public');rmdir($root);
+echo "PASS: $checks server quiz/privacy assertions\n";

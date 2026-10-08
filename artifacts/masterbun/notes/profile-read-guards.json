@@ -1,0 +1,36 @@
+{
+  "domain": "masterbun.ro",
+  "publishedFiles": [
+    "php/profile-read-guard.php",
+    "js/profile-busy-notice-v1.js",
+    "php/map-master-search.php",
+    "index.html",
+    "sfaturi/index.html",
+    "adauga-anunt/index.html",
+    "anunturi-meseriasi/index.html",
+    "autentificare/index.html",
+    "bursa-de-lucrari/index.html",
+    "categorii/index.html",
+    "caut-loc-de-munca/index.html",
+    "confidentialitate/index.html",
+    "contact/index.html",
+    "cookie-uri/index.html",
+    "despre-noi/index.html",
+    "inregistrare/index.html",
+    "informatii-legale/index.html",
+    "magazin/index.html",
+    "mesteri/index.html",
+    "pachete/index.html",
+    "publicitate/index.html",
+    "reguli-publicare/index.html",
+    "termeni-si-conditii/index.html"
+  ],
+  "missingControllers": [
+    "country-public-listings.php"
+  ],
+  "protectedFilesUnchanged": true,
+  "privateDataUploaded": false,
+  "businessRulesChanged": false,
+  "capacityGuarantee": false,
+  "note": "Limits and fresh, writer-locked public projection caches; hosting capacity is not load-certified."
+}

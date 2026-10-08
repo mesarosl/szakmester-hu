@@ -1,0 +1,519 @@
+{
+  "site": "https://www.szakmester.hu/",
+  "passed": true,
+  "checkedPublicFiles": 73,
+  "entryCacheBusting": true,
+  "files": [
+    {
+      "name": "js/job-seeker-toolkit-v1.js",
+      "status": 200,
+      "bytes": 40158,
+      "contentType": "text/javascript",
+      "sha256Matches": true
+    },
+    {
+      "name": "css/job-seeker-toolkit-v1.css",
+      "status": 200,
+      "bytes": 19742,
+      "contentType": "text/css",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/manifest.json",
+      "status": 200,
+      "bytes": 10653,
+      "contentType": "application/json",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-01-profi-matching.pdf",
+      "status": 200,
+      "bytes": 544369,
+      "contentType": "application/pdf",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-01-profi-matching.png",
+      "status": 200,
+      "bytes": 182573,
+      "contentType": "image/png",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-01-profi-matching.docx",
+      "status": 200,
+      "bytes": 40601,
+      "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-01-profi-matching.doc",
+      "status": 200,
+      "bytes": 47616,
+      "contentType": "application/msword",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-01-profi-matching.rtf",
+      "status": 200,
+      "bytes": 79393,
+      "contentType": "application/rtf",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-01.pdf",
+      "status": 200,
+      "bytes": 824873,
+      "contentType": "application/pdf",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-02-profi-matching.pdf",
+      "status": 200,
+      "bytes": 541661,
+      "contentType": "application/pdf",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-02-profi-matching.png",
+      "status": 200,
+      "bytes": 189551,
+      "contentType": "image/png",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-02-profi-matching.docx",
+      "status": 200,
+      "bytes": 38934,
+      "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-02-profi-matching.doc",
+      "status": 200,
+      "bytes": 45056,
+      "contentType": "application/msword",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-02-profi-matching.rtf",
+      "status": 200,
+      "bytes": 76413,
+      "contentType": "application/rtf",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-02.pdf",
+      "status": 200,
+      "bytes": 824556,
+      "contentType": "application/pdf",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-03-profi-matching.pdf",
+      "status": 200,
+      "bytes": 538787,
+      "contentType": "application/pdf",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-03-profi-matching.png",
+      "status": 200,
+      "bytes": 174884,
+      "contentType": "image/png",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-03-profi-matching.docx",
+      "status": 200,
+      "bytes": 35612,
+      "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-03-profi-matching.doc",
+      "status": 200,
+      "bytes": 42496,
+      "contentType": "application/msword",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-03-profi-matching.rtf",
+      "status": 200,
+      "bytes": 69547,
+      "contentType": "application/rtf",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-03.pdf",
+      "status": 200,
+      "bytes": 824680,
+      "contentType": "application/pdf",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-04-profi-matching.pdf",
+      "status": 200,
+      "bytes": 540601,
+      "contentType": "application/pdf",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-04-profi-matching.png",
+      "status": 200,
+      "bytes": 171577,
+      "contentType": "image/png",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-04-profi-matching.docx",
+      "status": 200,
+      "bytes": 38007,
+      "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-04-profi-matching.doc",
+      "status": 200,
+      "bytes": 45056,
+      "contentType": "application/msword",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-04-profi-matching.rtf",
+      "status": 200,
+      "bytes": 74451,
+      "contentType": "application/rtf",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-04.pdf",
+      "status": 200,
+      "bytes": 824227,
+      "contentType": "application/pdf",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-05-profi-matching.pdf",
+      "status": 200,
+      "bytes": 542790,
+      "contentType": "application/pdf",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-05-profi-matching.png",
+      "status": 200,
+      "bytes": 194117,
+      "contentType": "image/png",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-05-profi-matching.docx",
+      "status": 200,
+      "bytes": 38993,
+      "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-05-profi-matching.doc",
+      "status": 200,
+      "bytes": 45056,
+      "contentType": "application/msword",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-05-profi-matching.rtf",
+      "status": 200,
+      "bytes": 76509,
+      "contentType": "application/rtf",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-05.pdf",
+      "status": 200,
+      "bytes": 824417,
+      "contentType": "application/pdf",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-06-profi-matching.pdf",
+      "status": 200,
+      "bytes": 536431,
+      "contentType": "application/pdf",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-06-profi-matching.png",
+      "status": 200,
+      "bytes": 172532,
+      "contentType": "image/png",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-06-profi-matching.docx",
+      "status": 200,
+      "bytes": 38636,
+      "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-06-profi-matching.doc",
+      "status": 200,
+      "bytes": 45568,
+      "contentType": "application/msword",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-06-profi-matching.rtf",
+      "status": 200,
+      "bytes": 75134,
+      "contentType": "application/rtf",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-06.pdf",
+      "status": 200,
+      "bytes": 824476,
+      "contentType": "application/pdf",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-07-profi-matching.pdf",
+      "status": 200,
+      "bytes": 544535,
+      "contentType": "application/pdf",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-07-profi-matching.png",
+      "status": 200,
+      "bytes": 201705,
+      "contentType": "image/png",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-07-profi-matching.docx",
+      "status": 200,
+      "bytes": 40791,
+      "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-07-profi-matching.doc",
+      "status": 200,
+      "bytes": 47104,
+      "contentType": "application/msword",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-07-profi-matching.rtf",
+      "status": 200,
+      "bytes": 80276,
+      "contentType": "application/rtf",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-07.pdf",
+      "status": 200,
+      "bytes": 824575,
+      "contentType": "application/pdf",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-08-profi-matching.pdf",
+      "status": 200,
+      "bytes": 540424,
+      "contentType": "application/pdf",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-08-profi-matching.png",
+      "status": 200,
+      "bytes": 187662,
+      "contentType": "image/png",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-08-profi-matching.docx",
+      "status": 200,
+      "bytes": 39316,
+      "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-08-profi-matching.doc",
+      "status": 200,
+      "bytes": 46592,
+      "contentType": "application/msword",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-08-profi-matching.rtf",
+      "status": 200,
+      "bytes": 76854,
+      "contentType": "application/rtf",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-08.pdf",
+      "status": 200,
+      "bytes": 824474,
+      "contentType": "application/pdf",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-09-profi-matching.pdf",
+      "status": 200,
+      "bytes": 541347,
+      "contentType": "application/pdf",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-09-profi-matching.png",
+      "status": 200,
+      "bytes": 185722,
+      "contentType": "image/png",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-09-profi-matching.docx",
+      "status": 200,
+      "bytes": 40450,
+      "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-09-profi-matching.doc",
+      "status": 200,
+      "bytes": 48128,
+      "contentType": "application/msword",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-09-profi-matching.rtf",
+      "status": 200,
+      "bytes": 79155,
+      "contentType": "application/rtf",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-09.pdf",
+      "status": 200,
+      "bytes": 824721,
+      "contentType": "application/pdf",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-10-profi-matching.pdf",
+      "status": 200,
+      "bytes": 543922,
+      "contentType": "application/pdf",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-10-profi-matching.png",
+      "status": 200,
+      "bytes": 202445,
+      "contentType": "image/png",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-10-profi-matching.docx",
+      "status": 200,
+      "bytes": 39110,
+      "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-10-profi-matching.doc",
+      "status": 200,
+      "bytes": 46080,
+      "contentType": "application/msword",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-10-profi-matching.rtf",
+      "status": 200,
+      "bytes": 76953,
+      "contentType": "application/rtf",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-10.pdf",
+      "status": 200,
+      "bytes": 824660,
+      "contentType": "application/pdf",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/motivacios-level-01.pdf",
+      "status": 200,
+      "bytes": 822945,
+      "contentType": "application/pdf",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/motivacios-level-01.png",
+      "status": 200,
+      "bytes": 118248,
+      "contentType": "image/png",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/motivacios-level-02.pdf",
+      "status": 200,
+      "bytes": 823135,
+      "contentType": "application/pdf",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/motivacios-level-02.png",
+      "status": 200,
+      "bytes": 120187,
+      "contentType": "image/png",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/motivacios-level-03.pdf",
+      "status": 200,
+      "bytes": 823141,
+      "contentType": "application/pdf",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/motivacios-level-03.png",
+      "status": 200,
+      "bytes": 119684,
+      "contentType": "image/png",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/motivacios-level-04.pdf",
+      "status": 200,
+      "bytes": 822940,
+      "contentType": "application/pdf",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/motivacios-level-04.png",
+      "status": 200,
+      "bytes": 112906,
+      "contentType": "image/png",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/motivacios-level-05.pdf",
+      "status": 200,
+      "bytes": 822660,
+      "contentType": "application/pdf",
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/motivacios-level-05.png",
+      "status": 200,
+      "bytes": 107004,
+      "contentType": "image/png",
+      "sha256Matches": true
+    }
+  ]
+}

@@ -18,7 +18,9 @@ const _originalFetch = window.fetch.bind(window);
 async function _loadJson(file: string): Promise<JsonRecord[]> {
   if (_cache[file]) return _cache[file];
   const res = await _originalFetch(file);
+  if (file === "/data/masters.json" && !res.ok) throw new Error("A rendszer jelenleg foglalt.");
   const data = (await res.json()) as JsonRecord[];
+  if (file === "/data/masters.json" && !Array.isArray(data)) throw new Error("A rendszer jelenleg foglalt.");
   _cache[file] = Array.isArray(data) ? data : [data];
   return _cache[file];
 }

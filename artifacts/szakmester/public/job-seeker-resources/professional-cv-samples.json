@@ -1,0 +1,425 @@
+{
+  "fictional": true,
+  "samples": [
+    {
+      "title": "Villanyszerelő – szakmai tapasztalattal",
+      "name": "Kovács Dániel",
+      "city": "Győr",
+      "role": "Villanyszerelő",
+      "color": "#16345b",
+      "style": 0,
+      "summary": "Öt év lakossági villanyszerelési tapasztalattal rendelkező szakember. Fontos számomra az átlátható munkavégzés, a pontos dokumentálás és a biztonsági előírások betartása.",
+      "experience": "2021–2026 | Minta Villamos Kft. (kitalált)\nVillanyszerelő\nLakások vezetékezése, szerelvénycsere és hibakeresés. A munkafolyamatok egyeztetése a munkavezetővel, munkaterület rendezett átadása.\n\n2019–2021 | Példa Szerelőműhely (kitalált)\nSzakmai gyakorlat, tapasztalt szerelő mellett.",
+      "education": "2016–2019 | Példa Szakképző Iskola (kitalált)\nVillanyszerelő szakképesítés.\n2024 | Munkavédelmi továbbképzés (minta).",
+      "skills": "Vezetékezés és szerelvényezés\nMűszaki rajz olvasása\nHibakeresés, mérőeszközök használata\nPontos dokumentálás",
+      "languages": "Magyar: anyanyelvi szint\nAngol: A2, alapvető szakmai kifejezések",
+      "extras": "B kategóriás jogosítvány.\nTeljes munkaidő; kezdés: egyeztetéssel.",
+      "jobs": [
+        {
+          "employer": "Minta Villamos Kft. (fiktív)",
+          "location": "Győr, Magyarország",
+          "role": "Villanyszerelő",
+          "start": "2021. március",
+          "end": "Jelenleg",
+          "tasks": [
+            "Lakások vezetékezését és szerelvényezését végeztem műszaki terv és munkavezetői egyeztetés alapján.",
+            "Hibakeresési méréseket végeztem, a megállapításokat és az elvégzett javításokat dokumentáltam."
+          ],
+          "achievement": "A rám bízott munkarészt ellenőrzött, rendezett állapotban adtam át."
+        },
+        {
+          "employer": "Példa Szerelőműhely (fiktív)",
+          "location": "Győr, Magyarország",
+          "role": "Villanyszerelő-gyakornok",
+          "start": "2019. szeptember",
+          "end": "2021. február",
+          "tasks": [
+            "Tapasztalt szerelő mellett készítettem elő az anyagokat és a munkaterületet.",
+            "Vezetékjelölést, egyszerű szerelési részfeladatokat és szerszámellenőrzést végeztem felügyelettel."
+          ],
+          "achievement": "Gyakorlatot szereztem a biztonságos munkasorrendben és a tervolvasásban."
+        }
+      ],
+      "designLabel": "Színes szakmai portré",
+      "photoNotice": "AI-illusztráció: nem valódi jelentkező fényképe."
+    },
+    {
+      "title": "Kőműves – gyakorlati munkák",
+      "name": "Nagy Balázs",
+      "city": "Székesfehérvár",
+      "role": "Kőműves",
+      "color": "#9b542e",
+      "style": 1,
+      "summary": "Nyolc év építkezési és felújítási tapasztalat. Megbízható csapatmunkára, pontos méretellenőrzésre és a vállalt feladatok következetes teljesítésére törekszem.",
+      "experience": "2020–2026 | Minta Építő Kft. (kitalált)\nKőműves\nFalazás, vakolás, kisebb szerkezetjavítások. Napi feladatok egyeztetése az építésvezetővel, anyagszükséglet jelzése.\n\n2018–2020 | Példa Felújítás Bt. (kitalált)\nKőművessegéd, később önálló részfeladatok.",
+      "education": "2015–2018 | Példa Építőipari Iskola (kitalált)\nKőműves szakképesítés.",
+      "skills": "Falazás és vakolás\nMéretek és szintek ellenőrzése\nMűszaki rajz értelmezése\nBiztonságos, rendezett munkavégzés",
+      "languages": "Magyar: anyanyelvi szint\nNémet: A1, kezdő szint",
+      "extras": "Teljes munkaidőt keresek.\nHelyszín és utazás: egyeztetés alapján.",
+      "jobs": [
+        {
+          "employer": "Minta Építő Kft. (fiktív)",
+          "location": "Székesfehérvár, Magyarország",
+          "role": "Kőműves",
+          "start": "2020. június",
+          "end": "Jelenleg",
+          "tasks": [
+            "Falazást, vakolást és kisebb szerkezetjavításokat végeztem az építésvezető irányítása alapján.",
+            "Ellenőriztem a méreteket és szinteket; jeleztem az anyagigényt és a kivitelezési eltéréseket."
+          ],
+          "achievement": "A saját munkaszakaszom napi előrehaladását követhetően átadtam a munkavezetőnek."
+        },
+        {
+          "employer": "Példa Felújítás Bt. (fiktív)",
+          "location": "Székesfehérvár, Magyarország",
+          "role": "Kőművessegéd",
+          "start": "2018. július",
+          "end": "2020. május",
+          "tasks": [
+            "Előkészítettem a falazási és vakolási munkákhoz szükséges anyagokat.",
+            "Részt vettem bontási előkészítésben, felületjavításban és a munkaterület rendben tartásában."
+          ],
+          "achievement": "Fokozatosan önálló, ellenőrzött részfeladatokat kaptam."
+        }
+      ],
+      "designLabel": "Európai idővonal",
+      "photoNotice": "AI-illusztráció: nem valódi jelentkező fényképe."
+    },
+    {
+      "title": "Asztalos – műhely és helyszín",
+      "name": "Szabó Márton",
+      "city": "Szeged",
+      "role": "Asztalos",
+      "color": "#3b6158",
+      "style": 0,
+      "summary": "Egyedi bútorok gyártásában és helyszíni szerelésében gyakorlott asztalos. A pontos illesztésekre, az anyagok gondos kezelésére és a megrendelőkkel való udvarias egyeztetésre figyelek.",
+      "experience": "2022–2026 | Minta Bútorműhely Kft. (kitalált)\nAsztalos\nSzekrények és polcrendszerek gyártása rajz alapján. Helyszíni beszerelés, felület-előkészítés, méretfelvétel.\n\n2019–2022 | Példa Faipari Műhely (kitalált)\nGyakornok, majd műhelymunkatárs.",
+      "education": "2016–2019 | Példa Faipari Iskola (kitalált)\nAsztalos szakképesítés.",
+      "skills": "Bútorrajzok olvasása\nPontos szabás és szerelés\nKézi és műhelygépek biztonságos használata\nAnyagismeret, felület-előkészítés",
+      "languages": "Magyar: anyanyelvi szint\nAngol: B1, önálló nyelvhasználat",
+      "extras": "B kategóriás jogosítvány.\nKezdés: 30 napos egyeztetéssel.",
+      "jobs": [
+        {
+          "employer": "Minta Bútorműhely Kft. (fiktív)",
+          "location": "Szeged, Magyarország",
+          "role": "Asztalos",
+          "start": "2022. február",
+          "end": "Jelenleg",
+          "tasks": [
+            "Szekrényeket és polcrendszereket készítettem bútorrajz és méretfelvétel alapján.",
+            "Elvégeztem a szerelési előkészítést, a helyszíni beépítést és az illesztések ellenőrzését."
+          ],
+          "achievement": "A beépítési és méretellenőrzési adatokat átadható munkalapon rögzítettem."
+        },
+        {
+          "employer": "Példa Faipari Műhely (fiktív)",
+          "location": "Szeged, Magyarország",
+          "role": "Műhelymunkatárs",
+          "start": "2019. szeptember",
+          "end": "2022. január",
+          "tasks": [
+            "Anyag-előkészítést, csiszolást és felület-előkészítést végeztem.",
+            "A műhelygépeket a betanulási és munkavédelmi szabályok szerint használtam."
+          ],
+          "achievement": "Gyakorlatot szereztem a pontos szabásban és a minőségi illesztésben."
+        }
+      ],
+      "designLabel": "Színes szakmai portré",
+      "photoNotice": "AI-illusztráció: nem valódi jelentkező fényképe."
+    },
+    {
+      "title": "Festő-mázoló – felújítási projektek",
+      "name": "Tóth Levente",
+      "city": "Pécs",
+      "role": "Festő-mázoló",
+      "color": "#67467d",
+      "style": 2,
+      "summary": "Négy év belső felújítási tapasztalattal rendelkezem. A gondos előkészítést, a tiszta munkaterületet és az egyenletes felületképzést tartom a jó munka alapjának.",
+      "experience": "2022–2026 | Minta Színek Kft. (kitalált)\nFestő-mázoló\nGlettelés, csiszolás, alapozás és festés. Ajtók, bútorok szakszerű takarása; anyagszükséglet és napi haladás jelzése.",
+      "education": "2019–2022 | Példa Szakiskola (kitalált)\nFestő, mázoló, tapétázó szakképesítés.",
+      "skills": "Felület-előkészítés és glettelés\nBelső falfestés, egyszerű tapétázás\nAnyagok előírásszerű használata\nTiszta munkaterület, együttműködés",
+      "languages": "Magyar: anyanyelvi szint\nAngol: A1, kezdő szint",
+      "extras": "Teljes munkaidő vagy projektmunka.\nMunkaterület: Pécs és környéke.",
+      "jobs": [
+        {
+          "employer": "Minta Színek Kft. (fiktív)",
+          "location": "Pécs, Magyarország",
+          "role": "Festő-mázoló",
+          "start": "2022. szeptember",
+          "end": "Jelenleg",
+          "tasks": [
+            "Glettelést, csiszolást, alapozást és belső falfestést végeztem felújítási helyszíneken.",
+            "Takarási tervet készítettem, ellenőriztem a felületeket és jeleztem az anyagszükségletet."
+          ],
+          "achievement": "A kész felületeket és a tiszta munkaterületet egyeztetett ellenőrzés után adtam át."
+        },
+        {
+          "employer": "Példa Felületképző Műhely (fiktív)",
+          "location": "Pécs, Magyarország",
+          "role": "Festő szakmai gyakornok",
+          "start": "2021. június",
+          "end": "2022. augusztus",
+          "tasks": [
+            "Festés előtti felület-előkészítést és takarást végeztem szakmai felügyelettel.",
+            "Megismertem az alapozók és festékek gyártói előírásait és a száradási idők jelentőségét."
+          ],
+          "achievement": "Az önálló munkavégzéshez szükséges alapeljárásokat begyakoroltam."
+        }
+      ],
+      "designLabel": "Modern fényképes",
+      "photoNotice": "AI-illusztráció: nem valódi jelentkező fényképe."
+    },
+    {
+      "title": "Vízvezeték-szerelő – hibakeresés",
+      "name": "Farkas Ádám",
+      "city": "Debrecen",
+      "role": "Vízvezeték-szerelő",
+      "color": "#216887",
+      "style": 1,
+      "summary": "Hat éve foglalkozom lakossági vízhálózatok szerelésével és karbantartásával. Átgondolt hibakeresésre, pontos egyeztetésre és a javítás utáni ellenőrzésre törekszem.",
+      "experience": "2020–2026 | Minta Víztechnika Kft. (kitalált)\nVízvezeték-szerelő\nCsővezetékek szerelése, szerelvénycsere, szivárgások vizsgálata. Munka előtti állapotfelmérés és javítás utáni ellenőrzés.",
+      "education": "2017–2020 | Példa Gépészeti Iskola (kitalált)\nVíz- és csatornarendszer-szerelő képzés.",
+      "skills": "Csővezetékek szerelése\nSzerelvények cseréje\nHibakeresés és ellenőrzés\nUdvarias ügyfélkommunikáció",
+      "languages": "Magyar: anyanyelvi szint\nAngol: A2, alapfok",
+      "extras": "B kategóriás jogosítvány.\nHétköznapi munkavégzés; ügyelet egyeztetéssel.",
+      "jobs": [
+        {
+          "employer": "Minta Víztechnika Kft. (fiktív)",
+          "location": "Debrecen, Magyarország",
+          "role": "Vízvezeték-szerelő",
+          "start": "2020. szeptember",
+          "end": "Jelenleg",
+          "tasks": [
+            "Csővezetékeket és szerelvényeket szereltem, szivárgásokat vizsgáltam és javítottam.",
+            "A javítás előtt állapotfelmérést, utána működési ellenőrzést végeztem és munkalapot vezettem."
+          ],
+          "achievement": "Az ügyfélnek közérthetően elmondtam az elvégzett javítást és a következő teendőket."
+        },
+        {
+          "employer": "Példa Gépészeti Műhely (fiktív)",
+          "location": "Debrecen, Magyarország",
+          "role": "Szerelő szakmai gyakornok",
+          "start": "2019. június",
+          "end": "2020. augusztus",
+          "tasks": [
+            "Előkészítettem a csöveket, idomokat és a szerelési anyagokat.",
+            "Felügyelettel részt vettem szerelvénycserékben és a kész munkák ellenőrzésében."
+          ],
+          "achievement": "Gyakorlatot szereztem a pontos anyagazonosításban és a szerelési sorrendben."
+        }
+      ],
+      "designLabel": "Európai idővonal",
+      "photoNotice": "AI-illusztráció: nem valódi jelentkező fényképe."
+    },
+    {
+      "title": "Raktáros – logisztikai tapasztalat",
+      "name": "Varga Bence",
+      "city": "Kecskemét",
+      "role": "Raktáros",
+      "color": "#b4731c",
+      "style": 0,
+      "summary": "Raktári áruátvételben, összekészítésben és leltározásban szerzett gyakorlat. Szeretem a követhető munkafolyamatokat és pontosan vezetem az általam kezelt árumozgásokat.",
+      "experience": "2023–2026 | Minta Logisztika Kft. (kitalált)\nRaktáros\nÁruátvétel, tételes ellenőrzés, komissiózás. Sérült csomagok jelzése, leltározás és a tárolóhelyek rendben tartása.\n\n2021–2023 | Példa Üzlet (kitalált)\nÁrufeltöltő.",
+      "education": "2017–2021 | Példa Technikum (kitalált)\nÉrettségi; logisztikai alapismeretek.",
+      "skills": "Áruátvétel és komissiózás\nLeltározás, vonalkódolvasó használata\nAlapvető táblázatkezelés\nPontos adminisztráció",
+      "languages": "Magyar: anyanyelvi szint\nAngol: A2, alapfok",
+      "extras": "Műszakrend: előzetes egyeztetéssel.\nTargoncavezetői engedélyem nincs.",
+      "jobs": [
+        {
+          "employer": "Minta Logisztika Kft. (fiktív)",
+          "location": "Kecskemét, Magyarország",
+          "role": "Raktáros",
+          "start": "2023. január",
+          "end": "Jelenleg",
+          "tasks": [
+            "Áruátvételt, tételes ellenőrzést és komissiózást végeztem vonalkódolvasóval.",
+            "Rögzítettem az árumozgásokat, jeleztem a sérült csomagokat és részt vettem a leltározásban."
+          ],
+          "achievement": "A napi átadásoknál követhetően rögzítettem az eltéréseket és a függő tételeket."
+        },
+        {
+          "employer": "Példa Üzlet (fiktív)",
+          "location": "Kecskemét, Magyarország",
+          "role": "Árufeltöltő",
+          "start": "2021. március",
+          "end": "2022. december",
+          "tasks": [
+            "Átvétel után elhelyeztem az árut, ellenőriztem a címkéket és a polcrendet.",
+            "Figyeltem a lejárati időket és jeleztem a készlethiányt az üzletvezetőnek."
+          ],
+          "achievement": "Gyakorlatot szereztem a pontos készletellenőrzésben és a csapatmunkában."
+        }
+      ],
+      "designLabel": "Színes szakmai portré",
+      "photoNotice": "AI-illusztráció: nem valódi jelentkező fényképe."
+    },
+    {
+      "title": "Ügyfélszolgálat – kommunikáció",
+      "name": "Kiss Eszter",
+      "city": "Budapest",
+      "role": "Ügyfélszolgálati munkatárs",
+      "color": "#994955",
+      "style": 1,
+      "summary": "Telefonos és írásos ügyfélszolgálati tapasztalattal rendelkező munkatárs. Nyugodt kommunikációval, pontos kérdésekkel és világos visszajelzésekkel segítem az ügyfeleket.",
+      "experience": "2022–2026 | Minta Szolgáltató Kft. (kitalált)\nÜgyfélszolgálati munkatárs\nBeérkező kérdések kezelése, ügymenet rögzítése. Nehezebb esetek továbbítása a megfelelő kollégának, ügyfelek tájékoztatása a következő lépésről.",
+      "education": "2018–2022 | Példa Gimnázium (kitalált)\nÉrettségi.\n2023 | Ügyfélkommunikációs belső képzés (minta).",
+      "skills": "Írásos és telefonos kapcsolattartás\nÜgyfélkezelő rendszer használata\nPontos adatkezelés\nWord és Excel alapismeretek",
+      "languages": "Magyar: anyanyelvi szint\nAngol: B2, önálló nyelvhasználat",
+      "extras": "Teljes munkaidő.\nIrodai vagy hibrid munkavégzés.",
+      "jobs": [
+        {
+          "employer": "Minta Szolgáltató Kft. (fiktív)",
+          "location": "Budapest, Magyarország",
+          "role": "Ügyfélszolgálati munkatárs",
+          "start": "2022. április",
+          "end": "Jelenleg",
+          "tasks": [
+            "Telefonos és írásos ügyfélmegkereséseket kezeltem, az ügyintézés lépéseit a rendszerben rögzítettem.",
+            "A saját hatáskörömön túli ügyeket a megfelelő kollégának továbbítottam, az ügyfelet tájékoztattam."
+          ],
+          "achievement": "A következő teendőket és határidőket egyértelműen dokumentáltam."
+        },
+        {
+          "employer": "Példa Ügyfélpont (fiktív)",
+          "location": "Budapest, Magyarország",
+          "role": "Ügyfélkapcsolati asszisztens",
+          "start": "2020. január",
+          "end": "2022. március",
+          "tasks": [
+            "Időpontokat egyeztettem és előkészítettem az ügyintézéshez szükséges dokumentumokat.",
+            "Tájékoztatást adtam az alapfolyamatokról és pontosan rögzítettem a megkereséseket."
+          ],
+          "achievement": "Gyakorlatot szereztem az udvarias, türelmes kapcsolattartásban."
+        }
+      ],
+      "designLabel": "Európai idővonal",
+      "photoNotice": "AI-illusztráció: nem valódi jelentkező fényképe."
+    },
+    {
+      "title": "Pályakezdő – gyakorlat és készségek",
+      "name": "Horváth Lilla",
+      "city": "Veszprém",
+      "role": "Pályakezdő műszaki munkatárs",
+      "color": "#465f99",
+      "style": 2,
+      "summary": "Frissen végzett műszaki technikus vagyok. Iskolai projektekben és szakmai gyakorlaton dolgoztam csapatban; szeretném megszerzett alapismereteimet valódi munkafolyamatokban továbbfejleszteni.",
+      "experience": "2026 | Minta Műszaki Kft. (kitalált)\nNyolchetes szakmai gyakorlat\nAlkatrészek nyilvántartása, egyszerű mérési feladatok felügyelet mellett.\n\n2025–2026 | Iskolai projekt (minta)\nMűszaki dokumentáció és csapatmunka.",
+      "education": "2021–2026 | Példa Műszaki Technikum (kitalált)\nMűszaki technikus; érettségi.",
+      "skills": "Műszaki rajz alapjai\nMérőeszközök alapszintű használata\nDokumentáció és táblázatkezelés\nTanulási készség, együttműködés",
+      "languages": "Magyar: anyanyelvi szint\nAngol: B1, önálló alapszint",
+      "extras": "Pályakezdő állást keresek.\nKezdés: egyeztetés után azonnal.",
+      "jobs": [
+        {
+          "employer": "Minta Műszaki Kft. (fiktív)",
+          "location": "Veszprém, Magyarország",
+          "role": "Műszaki szakmai gyakornok",
+          "start": "2026. június",
+          "end": "2026. augusztus",
+          "tasks": [
+            "Nyolchetes gyakorlaton alkatrészek nyilvántartásában és mérési feladatokban vettem részt felügyelettel.",
+            "Ellenőriztem a dokumentumok teljességét, a bizonytalan eredményeket a mentoromnak jeleztem."
+          ],
+          "achievement": "A gyakorlat végén rendezett mérési és nyilvántartási összefoglalót adtam át."
+        },
+        {
+          "employer": "Példa Technikum – iskolai projekt (fiktív)",
+          "location": "Veszprém, Magyarország",
+          "role": "Műszaki projektcsapat tagja",
+          "start": "2025. szeptember",
+          "end": "2026. május",
+          "tasks": [
+            "Műszaki dokumentációt és feladatnyilvántartást készítettem csapatban.",
+            "A csoporttal ellenőriztük a mérések és a rajzi követelmények összhangját."
+          ],
+          "achievement": "Megtanultam a feladatok és a dokumentáció következetes átadását."
+        }
+      ],
+      "designLabel": "Modern fényképes",
+      "photoNotice": "AI-illusztráció: nem valódi jelentkező fényképe."
+    },
+    {
+      "title": "Pályaváltó – átvihető tapasztalat",
+      "name": "Molnár Anna",
+      "city": "Szombathely",
+      "role": "Adminisztratív munkatárs",
+      "color": "#507464",
+      "style": 0,
+      "summary": "Kereskedelmi tapasztalataimat adminisztratív munkakörben szeretném hasznosítani. Pontos nyilvántartásokat vezetek, udvariasan kommunikálok, és önállóan tanulom az új irodai rendszereket.",
+      "experience": "2019–2026 | Minta Kereskedés Kft. (kitalált)\nEladó, adminisztratív részfeladatokkal\nRendelések rögzítése, készletellenőrzés, ügyfélkapcsolat.\n\n2026 | Saját gyakorlóprojekt (minta)\nTáblázatos nyilvántartás és dokumentumszerkesztés.",
+      "education": "2026 | Példa Felnőttképző (kitalált)\nIrodai informatikai alapképzés.\n2015–2019 | Példa Gimnázium (kitalált)\nÉrettségi.",
+      "skills": "Pontos adatbevitel\nWord és Excel alapfunkciók\nRendelések követése\nUdvarias kapcsolattartás",
+      "languages": "Magyar: anyanyelvi szint\nAngol: A2, alapfok",
+      "extras": "Részmunkaidő vagy teljes munkaidő.\nKezdés: 30 napos egyeztetéssel.",
+      "jobs": [
+        {
+          "employer": "Saját gyakorlóprojekt (nem munkaviszony)",
+          "location": "Szombathely, Magyarország",
+          "role": "Irodai informatikai gyakorlat",
+          "start": "2026. szeptember",
+          "end": "Jelenleg",
+          "tasks": [
+            "Minta rendelésnyilvántartást és dokumentumsablonokat készítettem a képzésen tanultak alapján.",
+            "Ellenőriztem a táblázatok adatbeviteli és összesítési lépéseit."
+          ],
+          "achievement": "A gyakorlóanyaggal bemutathatom a megszerzett alapismereteimet."
+        },
+        {
+          "employer": "Minta Kereskedés Kft. (fiktív)",
+          "location": "Szombathely, Magyarország",
+          "role": "Eladó, adminisztratív részfeladatokkal",
+          "start": "2019. február",
+          "end": "2026. augusztus",
+          "tasks": [
+            "Rendeléseket rögzítettem, készletet ellenőriztem és egyeztettem a vevőkkel.",
+            "Követtem a nyitott ügyeket és átadtam a függő feladatokat a kollégáknak."
+          ],
+          "achievement": "A pontos nyilvántartásban és a határidők követésében szerzett gyakorlatomat irodai munkában hasznosítanám."
+        }
+      ],
+      "designLabel": "Színes szakmai portré",
+      "photoNotice": "AI-illusztráció: nem valódi jelentkező fényképe."
+    },
+    {
+      "title": "Karbantartó – sokoldalú feladatok",
+      "name": "Balogh Péter",
+      "city": "Miskolc",
+      "role": "Karbantartó munkatárs",
+      "color": "#3e4b5b",
+      "style": 1,
+      "summary": "Hét év épületüzemeltetési tapasztalat. A kisebb javításokat önállóan végzem, a jogosultságot igénylő feladatokat pedig szakszerűen jelzem és megfelelő szakembernek adom át.",
+      "experience": "2019–2026 | Minta Üzemeltetés Kft. (kitalált)\nKarbantartó\nÁllapotellenőrzések, kisebb javítások, hibajegyek vezetése. Szakvállalkozók munkájának egyeztetése és eszközök nyilvántartása.",
+      "education": "2016–2019 | Példa Szakiskola (kitalált)\nGépészeti alapképzés.\n2024 | Munkavédelmi továbbképzés (minta).",
+      "skills": "Állapotellenőrzés, hibajegyek kezelése\nKéziszerszámok biztonságos használata\nMunkafolyamatok szervezése\nJogosultsági határok betartása",
+      "languages": "Magyar: anyanyelvi szint\nAngol: A1, kezdő szint",
+      "extras": "B kategóriás jogosítvány.\nTeljes munkaidő; ügyelet egyeztetéssel.",
+      "jobs": [
+        {
+          "employer": "Minta Üzemeltetés Kft. (fiktív)",
+          "location": "Miskolc, Magyarország",
+          "role": "Karbantartó munkatárs",
+          "start": "2019. szeptember",
+          "end": "Jelenleg",
+          "tasks": [
+            "Épületállapot-ellenőrzéseket, kisebb javításokat és eszköznyilvántartást végeztem.",
+            "Hibajegyeket vezettem, szakvállalkozókkal egyeztettem és jeleztem a jogosultságot igénylő feladatokat."
+          ],
+          "achievement": "A karbantartási teendőket és az elvégzett beavatkozásokat követhetően átadtam."
+        },
+        {
+          "employer": "Példa Épületfenntartó Műhely (fiktív)",
+          "location": "Miskolc, Magyarország",
+          "role": "Karbantartó-segéd",
+          "start": "2018. június",
+          "end": "2019. augusztus",
+          "tasks": [
+            "Szerszámokat és anyagokat készítettem elő, részt vettem alapvető állapotellenőrzésekben.",
+            "Felügyelettel kisebb szerelési és javítási részfeladatokat végeztem."
+          ],
+          "achievement": "Megtanultam felismerni a saját feladatom és a szakembert igénylő munka határát."
+        }
+      ],
+      "designLabel": "Európai idővonal",
+      "photoNotice": "AI-illusztráció: nem valódi jelentkező fényképe."
+    }
+  ]
+}

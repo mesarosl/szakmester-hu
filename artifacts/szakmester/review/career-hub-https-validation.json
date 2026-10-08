@@ -1,0 +1,167 @@
+{
+  "passed": true,
+  "categories": 20,
+  "questions": 19980,
+  "checks": [
+    {
+      "name": "job-seeker-tests/arithmetic-levels-v2.json",
+      "status": 200,
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-tests/math-levels-v2.json",
+      "status": 200,
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-tests/percent-levels-v2.json",
+      "status": 200,
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-tests/physics-levels-v2.json",
+      "status": 200,
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-tests/chemistry-levels-v2.json",
+      "status": 200,
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-tests/practice-levels-v2.json",
+      "status": 200,
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-tests/behavior-levels-v2.json",
+      "status": 200,
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-tests/music-levels-v2.json",
+      "status": 200,
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-tests/science-levels-v2.json",
+      "status": 200,
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-tests/logic-levels-v2.json",
+      "status": 200,
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-tests/mixed-levels-v2.json",
+      "status": 200,
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-tests/english-levels-v2.json",
+      "status": 200,
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-tests/german-levels-v2.json",
+      "status": 200,
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-tests/italian-levels-v2.json",
+      "status": 200,
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-tests/romanian-levels-v2.json",
+      "status": 200,
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-tests/hungarian-levels-v2.json",
+      "status": 200,
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-tests/dutch-levels-v2.json",
+      "status": 200,
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-tests/french-levels-v2.json",
+      "status": 200,
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-tests/spanish-levels-v2.json",
+      "status": 200,
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-tests/portuguese-levels-v2.json",
+      "status": 200,
+      "sha256Matches": true
+    },
+    {
+      "name": "php/worker-quiz-core.php",
+      "executionHttpStatus": 200,
+      "ftpSourceVerified": true
+    },
+    {
+      "name": "job-seeker-tests/manifest.json",
+      "status": 200,
+      "sha256Matches": true
+    },
+    {
+      "name": "js/job-seeker-toolkit-v1.js",
+      "status": 200,
+      "sha256Matches": true
+    },
+    {
+      "name": "css/job-seeker-toolkit-v1.css",
+      "status": 200,
+      "sha256Matches": true
+    },
+    {
+      "name": "js/job-seeker-tests-ui-v1.js",
+      "status": 200,
+      "sha256Matches": true
+    },
+    {
+      "name": "css/job-seeker-tests-v1.css",
+      "status": 200,
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/career-cv-professional.jpg",
+      "status": 200,
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/career-assessment-focus.jpg",
+      "status": 200,
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/portraits/oneletrajz-01.jpg",
+      "status": 200,
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/portraits/oneletrajz-03.jpg",
+      "status": 200,
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/portraits/oneletrajz-07.jpg",
+      "status": 200,
+      "sha256Matches": true
+    },
+    {
+      "name": "job-seeker-resources/portraits/oneletrajz-08.jpg",
+      "status": 200,
+      "sha256Matches": true
+    }
+  ]
+}

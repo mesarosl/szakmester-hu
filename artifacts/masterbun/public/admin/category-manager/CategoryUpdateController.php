@@ -5,7 +5,7 @@ require_once __DIR__ . '/CategoryStore.php';
 final class CategoryUpdateController {
     private CategoryStore $store;
     private const HOSTS = [
-        'szakmester.hu' => ['hu'], 'fachmeister.eu' => ['de', 'at'],
+        'masterbun.ro' => ['hu'], 'fachmeister.eu' => ['de', 'at'],
         'mojmajstor.eu' => ['hr', 'si', 'ba', 'me', 'mk', 'rs-lat', 'rs-cyr'],
         'werkbijons.eu' => ['nl'], 'masterbun.ro' => ['ro'],
         'dobrymistrz.pl' => ['pl'], 'mastrolavoro.it' => ['it'],
@@ -81,33 +81,39 @@ final class CategoryUpdateController {
                 if ((string)($candidate['id'] ?? '') === (string)($row['id'] ?? '')
                     || (string)($candidate['id'] ?? '') === ($row['slug'] ?? '')
                     || in_array($row['slug'] ?? '', $candidate['aliases'] ?? [], true)) {
-                    return (string)$candidate['name'];
+                    return (string)$candidate['nume'];
                 }
             }
         }
-        return (string)($row['name'] ?? '');
+        return (string)($row['nume'] ?? '');
     }
 
     private function snapshotFrom(string $catalogue, string $locale, array $files): array {
         [$categories, $children, $pages] = $this->paths($catalogue);
+        $pageMap = [];
+        foreach ($files[$pages] as $page) {
+            $key = ($page['parentSlug'] ?? '') . '/' . ($page['slug'] ?? '');
+            if (!isset($pageMap[$key])) $pageMap[$key] = $page;
+        }
+        $parentMap = [];
+        foreach ($files[$categories] as $parent) {
+            if (!isset($parentMap[$parent['slug'] ?? ''])) $parentMap[$parent['slug'] ?? ''] = $parent;
+        }
         $nodes = [];
         foreach ([$categories => 'category', $children => 'subcategory'] as $file => $kind) {
             foreach ($files[$file] as $row) {
                 $page = $row;
-                foreach ($files[$pages] as $p) {
-                    if (($p['slug'] ?? '') === ($row['slug'] ?? '') && ($p['parentSlug'] ?? '') === ($row['parentSlug'] ?? '')) {
-                        $page = array_merge($row, $p, $p['translations'][$locale] ?? []); break;
-                    }
-                }
-                $parent = current(array_filter($files[$categories], static fn($c) => ($c['slug'] ?? '') === ($row['parentSlug'] ?? ''))) ?: [];
+                $p = $pageMap[($row['parentSlug'] ?? '') . '/' . ($row['slug'] ?? '')] ?? null;
+                if ($p !== null) $page = array_merge($row, $p, $p['translations'][$locale] ?? []);
+                $parent = $parentMap[$row['parentSlug'] ?? ''] ?? [];
                 $nodes[] = [
                     'key' => $this->key($row, $kind), 'kind' => $kind, 'id' => $row['id'] ?? null,
-                    'name' => $this->nativeName($row, $locale), 'slug' => $row['slug'],
+                    'nume' => $this->nativeName($row, $locale), 'slug' => $row['slug'],
                     'group' => $row['group'] ?? $parent['group'] ?? 'egyeb', 'parentSlug' => $row['parentSlug'] ?? '',
                     'sortOrder' => (int)($row['sortOrder'] ?? 0), 'isActive' => (bool)($row['isActive'] ?? true),
                     'metaTitle' => (string)($page['metaTitle'] ?? ''), 'metaDescription' => (string)($page['metaDescription'] ?? ''),
                     'shortDescription' => (string)($page['shortDescription'] ?? ''),
-                    'longDescription' => (string)($page['longDescription'] ?? $page['description'] ?? ''),
+                    'longDescription' => (string)($page['longDescription'] ?? $page['descriere'] ?? ''),
                     'managed' => (bool)($row['cmManaged'] ?? false),
                     'servicesOffered' => (string)($page['servicesOffered'] ?? ''),
                     'avgPrice' => (string)($page['avgPrice'] ?? ''),
@@ -121,19 +127,24 @@ final class CategoryUpdateController {
 
     public function snapshot(string $catalogue, string $locale): array {
         $this->locale($locale);
-        return $this->store->lock(fn() => $this->snapshotFrom($catalogue, $locale, $this->load($catalogue)));
+        $dependencies = array_unique([...$this->paths($catalogue),
+            $this->admin.'/category-manager-aliases.json', 'data/map-finder-config.json',
+            'data/worker-professions.json', 'data/worker-profession-specialties.json',
+            'admin/category-manager/CategoryUpdateController.php', 'admin/category-manager/CategoryStore.php']);
+        return $this->store->cached($catalogue.':'.$locale.':'.$this->scope, $dependencies,
+            fn() => $this->snapshotFrom($catalogue, $locale, $this->load($catalogue)));
     }
 
     private function fields(array $fields): array {
         $result = [];
-        foreach (['name'=>180,'slug'=>160,'group'=>12,'parentSlug'=>160,'metaTitle'=>180,'metaDescription'=>350,'shortDescription'=>3000,'longDescription'=>50000] as $key => $limit) {
+        foreach (['nume'=>180,'slug'=>160,'group'=>12,'parentSlug'=>160,'metaTitle'=>180,'metaDescription'=>350,'shortDescription'=>3000,'longDescription'=>50000] as $key => $limit) {
             if (!array_key_exists($key, $fields) || !is_string($fields[$key])) throw new InvalidArgumentException('Hiányzó vagy hibás mező: ' . $key);
             $value = trim($fields[$key]);
             if (strlen($value) > $limit * 4 || preg_match('/[\x00-\x08\x0B\x0C\x0E-\x1F]/', $value)) throw new InvalidArgumentException('Túl hosszú vagy hibás szöveg: ' . $key);
             $result[$key] = $value;
         }
         $result['slug'] = self::slug($result['slug']);
-        if ($result['name'] === '' || $result['slug'] === '') throw new InvalidArgumentException('A név és az URL-azonosító nem lehet üres.');
+        if ($result['nume'] === '' || $result['slug'] === '') throw new InvalidArgumentException('A név és az URL-azonosító nem lehet üres.');
         if (!in_array($result['group'], ['haz','auto','egyeb'], true)) throw new InvalidArgumentException('Csak Ház, Autó és Egyéb főcsoport használható.');
         $order = filter_var($fields['sortOrder'] ?? null, FILTER_VALIDATE_INT);
         if ($order === false || $order < 0 || $order > 1000000) throw new InvalidArgumentException('A sorrend 0 és 1000000 közötti egész szám legyen.');
@@ -199,8 +210,8 @@ final class CategoryUpdateController {
                     foreach ($files[$file] as $i => $other) {
                         if ($i === $index) continue;
                         if ($other['slug'] === $fields['slug'] && ($kind === 'category' || ($other['parentSlug'] ?? '') === $parent)) throw new InvalidArgumentException('Ez az URL-azonosító már foglalt.');
-                        if (self::folded($this->nativeName($other, $locale)) === self::folded($fields['name'])
-                            && (!$old || self::folded($this->nativeName($old,$locale)) !== self::folded($fields['name']))) throw new InvalidArgumentException('Már létezik ugyanilyen nevű tétel ezen a fülön.');
+                        if (self::folded($this->nativeName($other, $locale)) === self::folded($fields['nume'])
+                            && (!$old || self::folded($this->nativeName($old,$locale)) !== self::folded($fields['nume']))) throw new InvalidArgumentException('Már létezik ugyanilyen nevű tétel ezen a fülön.');
                     }
                     foreach ($files[$this->admin . '/category-manager-aliases.json'] as $alias) {
                         if (($alias['catalogue'] ?? '') === $catalogue && ($alias['kind'] ?? '') === $kind
@@ -209,15 +220,15 @@ final class CategoryUpdateController {
                         }
                     }
                     $id = $old['id'] ?? (max(array_merge([0], array_map(static fn($r) => is_numeric($r['id'] ?? null) ? (int)$r['id'] : 0, $files[$file]))) + 1);
-                    $row = array_merge($old, array_intersect_key($fields, array_flip(['name','slug','group','parentSlug','sortOrder','isActive'])));
+                    $row = array_merge($old, array_intersect_key($fields, array_flip(['nume','slug','group','parentSlug','sortOrder','isActive'])));
                     $language = ['at'=>'de','si'=>'sl','ba'=>'bs','rs-lat'=>'sr-Latn','rs-cyr'=>'sr-Cyrl'][$locale] ?? $locale;
                     $oldView = current(array_filter($before['nodes'],static fn($n)=>$n['key']===$key)) ?: [];
                     $seoTouched=false;
                     foreach (['metaTitle','metaDescription','shortDescription','longDescription'] as $seoField) if ($fields[$seoField] !== ($oldView[$seoField] ?? '')) $seoTouched=true;
                     $row['id'] = $id; $row['cmManaged'] = (bool)($old['cmManaged'] ?? false) || !$old || $seoTouched;
-                    $row['names'][$locale] = $fields['name']; $row['names'][$language] = $fields['name'];
+                    $row['names'][$locale] = $fields['nume']; $row['names'][$language] = $fields['nume'];
                     if ($catalogue === 'worker' && $kind === 'category' && !$old) $row['professionCode']='admin-' . ($this->scope ?: $this->locales[0]) . '-' . $id;
-                    $row['name_' . strtolower(str_replace('-', '_', $language))] = $fields['name'];
+                    $row['name_' . strtolower(str_replace('-', '_', $language))] = $fields['nume'];
                     $row['referenceSlug'] = $old['referenceSlug'] ?? $old['slug'] ?? $fields['slug'];
                     if ($old && ($old['slug'] !== $row['slug'] || ($old['parentSlug'] ?? '') !== $parent)) {
                         $row['legacySlugs'] = array_values(array_unique(array_merge($old['legacySlugs'] ?? [], [$old['slug']])));
@@ -247,15 +258,15 @@ final class CategoryUpdateController {
                     $seo = array_intersect_key($fields, array_flip(['metaTitle','metaDescription','shortDescription','longDescription']));
                     if ($locale !== $this->locales[0] && !isset($page['translations'][$this->locales[0]])) {
                         $defaultSeo=[];
-                        foreach (array_keys($seo) as $seoField) $defaultSeo[$seoField]=(string)($page[$seoField] ?? ($seoField==='longDescription' ? ($page['description'] ?? '') : ''));
+                        foreach (array_keys($seo) as $seoField) $defaultSeo[$seoField]=(string)($page[$seoField] ?? ($seoField==='longDescription' ? ($page['descriere'] ?? '') : ''));
                         $page['translations'][$this->locales[0]]=$defaultSeo;
                     }
-                    $page = array_merge($page, $seo, ['slug'=>$row['slug'],'parentSlug'=>$parent,'name'=>$row['name'],'description'=>$fields['longDescription'],'updatedAt'=>gmdate('c')]);
+                    $page = array_merge($page, $seo, ['slug'=>$row['slug'],'parentSlug'=>$parent,'nume'=>$row['nume'],'descriere'=>$fields['longDescription'],'updatedAt'=>gmdate('c')]);
                     $page['translations'][$locale] = $seo;
                     if ($pageIndex === null) $files[$pages][] = $page; else $files[$pages][$pageIndex] = $page;
                     if ($kind === 'subcategory') {
                         $target = $index ?? array_key_last($files[$file]);
-                        $files[$file][$target] = array_merge($files[$file][$target], $seo, ['description'=>$fields['longDescription']]);
+                        $files[$file][$target] = array_merge($files[$file][$target], $seo, ['descriere'=>$fields['longDescription']]);
                     }
                 }
             } else throw new InvalidArgumentException('Ismeretlen mentési művelet.');
@@ -297,7 +308,7 @@ final class CategoryUpdateController {
                 $original = $row['referenceSlug'] ?? $row['slug'];
                 $prior = current(array_filter($variant['categories'] ?? [], static fn($c) =>
                     (string)$c['id'] === (string)$row['id'] || $c['id'] === $original || in_array($original, $c['aliases'] ?? [], true))) ?: [];
-                $choices[] = ['id'=>(string)($prior['id'] ?? $row['id']), 'name'=>$this->nativeName($row, $locale),
+                $choices[] = ['id'=>(string)($prior['id'] ?? $row['id']), 'nume'=>$this->nativeName($row, $locale),
                     'aliases'=>array_values(array_unique(array_merge($prior['aliases'] ?? [], [(string)$row['id'], $row['slug'], $original], $row['legacySlugs'] ?? [])))];
             }
             $config['variants'][$locale]['categories'] = $choices;

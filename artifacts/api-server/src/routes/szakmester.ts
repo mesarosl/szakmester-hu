@@ -26,7 +26,20 @@ import {
   ListJobSeekersResponse,
 } from "@workspace/api-zod";
 
+import { getTableColumns, placeholder } from "drizzle-orm";
+import { profileRead, profileBusyResponse } from "../lib/profile-read-budget";
+
 const router = Router();
+let viewRequestSequence = 0;
+// Existing response fields remain intact. Explicit projections avoid SELECT *.
+const masterViewColumns = getTableColumns(szakmesterMastersTable);
+const masterProfileColumns = getTableColumns(szakmesterMasterProfilesTable);
+const masterById = db.select(masterViewColumns).from(szakmesterMastersTable)
+  .where(eq(szakmesterMastersTable.id, placeholder("id"))).prepare("public-master-by-id-v1");
+const masterProfileByUser = db.select(masterProfileColumns).from(szakmesterMasterProfilesTable)
+  .where(eq(szakmesterMasterProfilesTable.userId, placeholder("id"))).prepare("public-master-profile-v1");
+const topMasters = db.select(masterViewColumns).from(szakmesterMastersTable)
+  .orderBy(desc(szakmesterMastersTable.views)).limit(6).prepare("public-master-top-v1");
 router.use(centralCategoriesRouter);
 
 router.get("/masters", async (req, res) => {
@@ -37,7 +50,7 @@ router.get("/masters", async (req, res) => {
   }
   const { category, city, county, search } = parsed.data;
 
-  const filters = [];
+  const filters: ReturnType<typeof ilike>[] = [];
   if (category) filters.push(ilike(szakmesterMastersTable.category, `%${category}%`));
   if (city) filters.push(ilike(szakmesterMastersTable.city, `%${city}%`));
   if (county) filters.push(ilike(szakmesterMastersTable.county, `%${county}%`));
@@ -51,22 +64,24 @@ router.get("/masters", async (req, res) => {
     );
   }
 
-  const masters = await db
-    .select()
+  try {
+  const masters = await profileRead("masters:"+JSON.stringify(parsed.data),async()=>await db
+    .select(masterViewColumns)
     .from(szakmesterMastersTable)
     .where(filters.length > 0 ? and(...filters) : undefined)
-    .orderBy(desc(szakmesterMastersTable.views));
+    .orderBy(desc(szakmesterMastersTable.views))
+    .prepare("public-master-search-v1-"+[category,city,county,search].map(x=>x?"1":"0").join(""))
+    .execute());
 
   res.json(masters);
+  } catch { profileBusyResponse(res); }
 });
 
 router.get("/masters/top", async (req, res) => {
-  const masters = await db
-    .select()
-    .from(szakmesterMastersTable)
-    .orderBy(desc(szakmesterMastersTable.views))
-    .limit(6);
+  try {
+  const masters = await profileRead("masters:top",async()=>await topMasters.execute());
   res.json(masters);
+  } catch { profileBusyResponse(res); }
 });
 
 router.get("/masters/:id", async (req, res) => {
@@ -75,15 +90,14 @@ router.get("/masters/:id", async (req, res) => {
     res.status(400).json({ error: "Invalid id" });
     return;
   }
-  const [master] = await db
-    .select()
-    .from(szakmesterMastersTable)
-    .where(eq(szakmesterMastersTable.id, parsed.data.id));
+  try {
+  const [master] = await profileRead("master:"+parsed.data.id,async()=>await masterById.execute({id:parsed.data.id}));
   if (!master) {
     res.status(404).json({ error: "Not found" });
     return;
   }
   res.json(master);
+  } catch { profileBusyResponse(res); }
 });
 
 router.post("/masters/:id/view", async (req, res) => {
@@ -93,13 +107,15 @@ router.post("/masters/:id/view", async (req, res) => {
     return;
   }
   const today = new Date().toISOString().slice(0, 10);
+  try {
+  const updated = await profileRead("view-write:"+ ++viewRequestSequence,async()=>{
   const [current] = await db
     .select({ dailyViews: szakmesterMastersTable.dailyViews, dailyViewsDate: szakmesterMastersTable.dailyViewsDate })
     .from(szakmesterMastersTable)
-    .where(eq(szakmesterMastersTable.id, parsed.data.id));
+    .where(eq(szakmesterMastersTable.id, parsed.data.id))
+    .prepare("public-master-view-read-v1").execute();
   if (!current) {
-    res.status(404).json({ error: "Not found" });
-    return;
+    return null;
   }
   const isNewDay = current.dailyViewsDate !== today;
   const [updated] = await db
@@ -110,12 +126,16 @@ router.post("/masters/:id/view", async (req, res) => {
       dailyViewsDate: today,
     })
     .where(eq(szakmesterMastersTable.id, parsed.data.id))
-    .returning({ views: szakmesterMastersTable.views, dailyViews: szakmesterMastersTable.dailyViews });
+    .returning({ views: szakmesterMastersTable.views, dailyViews: szakmesterMastersTable.dailyViews })
+    .prepare("public-master-view-update-v1-"+(isNewDay?"new":"same")).execute();
+  return updated ?? null;
+  });
   if (!updated) {
     res.status(404).json({ error: "Not found" });
     return;
   }
   res.json({ views: updated.views, dailyViews: updated.dailyViews });
+  } catch { profileBusyResponse(res); }
 });
 
 router.get("/categories", async (_req, res) => {
@@ -365,15 +385,14 @@ router.get("/masters/:id/profile", async (req, res) => {
     res.status(400).json({ error: "Érvénytelen azonosító" });
     return;
   }
-  const [profile] = await db
-    .select()
-    .from(szakmesterMasterProfilesTable)
-    .where(eq(szakmesterMasterProfilesTable.userId, userId));
+  try {
+  const [profile] = await profileRead("master-profile:"+userId,async()=>await masterProfileByUser.execute({id:userId}));
   if (!profile) {
     res.status(404).json({ error: "Profil nem található" });
     return;
   }
   res.json(profile);
+  } catch { profileBusyResponse(res); }
 });
 
 // PUT /api/szakmester/masters/:id/profile — bővített profil frissítése (bejelentkezett user)

@@ -27,7 +27,7 @@
     country, displayName: "", street: "", houseNumber: "", district: "", zip: "", city: "", address: "",
     phones: [""], whatsapp: "", viber: "", website: "", socials: { facebook: "", instagram: "", tiktok: "", youtube: "" },
     workingHours: "", messageEmail: "", shortBio: "", longBio: "", categorySlugs: [], subcategories: [],
-    regionMode: "all", regions: [], mediaIds: [],
+    regionMode: "all", regions: [], province: "", mediaIds: [],
   });
   const blankDraft = () => ({
     version: 1,
@@ -653,6 +653,7 @@
           district: listing.district,
           zip: listing.zip,
           city: listing.city,
+          province: listing.province || listing.regions[0] || "",
           address: listing.address,
           phones: [...listing.phones],
           whatsapp: listing.whatsapp,
@@ -826,6 +827,13 @@
           data.append("csrfToken", this.state.csrfToken);
           data.append("file", file);
           data.append("kind", kind);
+          data.append("imageMetadata", JSON.stringify({
+            countryCode: this.listing.country,
+            province: this.listing.province || this.listing.regions[0] || "",
+            city: this.listing.city,
+            category: this.listing.categorySlugs[0] || "",
+            businessName: this.state.draft.business.companyName || this.listing.displayName,
+          }));
           const result = await this.request("upload", {
             method: "POST",
             headers: { Accept: "application/json", "X-CSRF-Token": this.state.csrfToken },
@@ -1265,6 +1273,7 @@
           ${this.field(code === "HU" ? "Kerület (ha releváns)" : "Helyi városrész / körzet (ha van)", `${prefix}.district`, listing.district)}
           ${this.field("Irányítószám", `${prefix}.zip`, listing.zip, { required: true, autocomplete: "postal-code" })}
           ${this.field("Település", `${prefix}.city`, listing.city, { required: true, autocomplete: "address-level2" })}
+          ${this.field("Telephely megye / tartomány (képfájlnévhez)", `${prefix}.province`, listing.province || "", { autocomplete: "address-level1" })}
           ${this.field("Címkiegészítés (opcionális)", `${prefix}.address`, listing.address, { wide: true, help: "Például épület, emelet vagy egyéb címrészlet." })}
           ${this.phoneFields(listing, "listing", code)}
           ${this.field("WhatsApp-szám", `${prefix}.whatsapp`, listing.whatsapp, { type: "tel" })}

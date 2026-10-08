@@ -1,0 +1,82 @@
+🚨 CRITICAL FRONTEND REWRITE: INJECT PREMIUM VISUAL ASSESSMENT & CV HUBS WITH HUMAN FACES
+The current text-only layout for the test and CV download section on 'szakmester.hu' is unacceptable and boring. Do not touch the backend database processing loops. You must completely overwrite the frontend container layout with this highly modern, high-conversion visual block using high-quality images of human faces (a thinking woman, a confident man, etc.) perfectly matched with our corporate orange-and-white accents on a deep blue background layout.
+
+STRICT UI REQUIREMENTS TO EMBED IN THE VIEW ENGINE:
+
+1. THE PREMIUM CV DOWNLOAD BLOCK (With a Confident, Professional Face):
+- Left Column: Embed a striking image of a modern professional holding a folder or a smart device, looking directly at the camera, representing success.
+- Visual Badge: A high-visibility orange button (`bg-orange-500 hover:bg-orange-600 text-white font-black py-4 px-6 rounded-xl`) with the text: "ÖNÉLETRAJZ SABLONOK LETÖLTÉSE (WORD / MAC)".
+- Copy: Clearly state that the CV templates are cross-platform compatible and won't break format layout.
+
+2. THE INTERACTIVE SKILL ASSESSMENT ENGINE BLOCK (With a Thinking Person's Face):
+- Right Column: Embed a beautiful, context-relevant image of a thinking woman or a smart man analyzing a screen, representing focus and high-level knowledge.
+- Visual Interface: Above the card, include a vibrant orange horizontal progress bar mimicking the live 18-second countdown limit.
+- Action Call: "INDÍTSA EL A 18 MÁSODPERCES CSALÁSBIZTOS TESZTET".
+
+Replace your static placeholder sections with this exact HTML/CSS design structure immediately:
+
+```html
+<!-- START OF THE PREMIUM VISUAL ASSESSMENT AND CV CORE MODULE -->
+<div class="bg-slate-950 py-12 px-4 border-t border-blue-900">
+    <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-8">
+        
+        <!-- CARD 1: THE SMART CV DOWNLOAD CENTER -->
+        <div class="bg-blue-900/40 border border-blue-800 rounded-3xl p-6 flex flex-col justify-between overflow-hidden shadow-2xl relative group">
+            <!-- Background Accent Design Elements -->
+            <div class="absolute -right-10 -bottom-10 w-44 h-44 bg-orange-500/10 rounded-full filter blur-xl transition-all group-hover:bg-orange-500/20"></div>
+            
+            <div class="flex flex-col md:flex-row items-center gap-6 mb-6">
+                <!-- 👩‍💼 SUCCESSFUL / CONFIDENT PROFESSIONAL WOMAN AVATAR -->
+                <img class="w-28 h-28 rounded-2xl object-cover shadow-md border-2 border-white/20" src="https://unsplash.com" alt="Sikeres álláskereső és munkavállaló nő">
+                <div>
+                    <span class="bg-orange-500/20 text-orange-400 text-[10px] font-black px-2.5 py-1 rounded-md uppercase tracking-widest">Szakmester Karrier</span>
+                    <h3 class="text-xl font-black text-white mt-1">Prémium Önéletrajz Letöltés</h3>
+                    <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                        Töltsön le 10 olyan profi Word (.docx) sablont, amely sem PC-n, sem MacBookon nem esik szét. Szerkessze otthon, és vigye sikerre a pályafutását!
+                    </p>
+                </div>
+            </div>
+            
+            <div class="pt-2">
+                <button class="w-full bg-orange-500 hover:bg-orange-600 active:scale-95 text-white font-black py-4 px-6 rounded-xl text-sm uppercase tracking-wider shadow-lg shadow-orange-500/20 transition-all">
+                    📁 Önéletrajz Sablonok Letöltése
+                </button>
+                <p class="text-[10px] text-slate-400 text-center mt-2 italic">Figyelem: A kész önéletrajzát ne töltse fel ide, őrizze meg az anonimitását!</p>
+            </div>
+        </div>
+
+        <!-- CARD 2: THE 18-SECOND ANTI-CHEAT ASSESSMENT CENTER -->
+        <div class="bg-blue-900/40 border border-blue-800 rounded-3xl p-6 flex flex-col justify-between overflow-hidden shadow-2xl relative group">
+            <div class="absolute -right-10 -bottom-10 w-44 h-44 bg-orange-500/10 rounded-full filter blur-xl transition-all group-hover:bg-orange-500/20"></div>
+            
+            <!-- Dynamic Countdown Simulator Bar -->
+            <div class="w-full bg-blue-950 h-1.5 rounded-full overflow-hidden mb-4 border border-blue-900">
+                <div class="bg-orange-500 h-full w-3/4 animate-pulse"></div>
+            </div>
+
+            <div class="flex flex-col md:flex-row items-center gap-6 mb-6">
+                <!-- 🧠 THINKING / SMART MAN AVATAR WHO KNOWS THE ANSWERS -->
+                <img class="w-28 h-28 rounded-2xl object-cover shadow-md border-2 border-white/20" src="https://unsplash.com" alt="Gondolkodó és intelligens szakember férfi">
+                <div>
+                    <span class="bg-emerald-500/20 text-emerald-400 text-[10px] font-black px-2.5 py-1 rounded-md uppercase tracking-widest">Hitelesített Jelvény</span>
+                    <h3 class="text-xl font-black text-white mt-1">Interaktív Tudásfelmérő</h3>
+                    <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                        Mérje fel a tudását valós időben! Minden kérdésre pontosan 18 másodperce van. Az elhagyás tiltott, a százalékos eredményt pedig büszkén kiteheti az adatlapjára.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="pt-2">
+                <button class="w-full bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-black py-4 px-6 rounded-xl text-sm uppercase tracking-wider shadow-lg transition-all border border-blue-500">
+                    🔥 18 Másodperces Teszt Indítása
+                </button>
+                <p class="text-[10px] text-slate-400 text-center mt-2 italic">Bizonyítsa be a munkaadóknak, mekkora szakmester Ön!</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+<!-- END OF THE MODULE -->
+```
+
+Inject this layout block into the global core view stack dynamically based on the active host variables immediately.

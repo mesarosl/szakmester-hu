@@ -1,0 +1,36 @@
+{
+  "domain": "dobrymistrz.pl",
+  "publishedFiles": [
+    "php/profile-read-guard.php",
+    "js/profile-busy-notice-v1.js",
+    "index.html",
+    "porady/index.html",
+    "cennik/index.html",
+    "fachowcy/index.html",
+    "dodaj-ogloszenie/index.html",
+    "gielda-zlecen/index.html",
+    "informacje-prawne/index.html",
+    "kategorie/index.html",
+    "kontakt/index.html",
+    "logowanie/index.html",
+    "o-nas/index.html",
+    "ogloszenia-fachowcow/index.html",
+    "pliki-cookie/index.html",
+    "polityka-prywatnosci/index.html",
+    "regulamin/index.html",
+    "rejestracja/index.html",
+    "reklama/index.html",
+    "sklep/index.html",
+    "szukam-pracy/index.html",
+    "zasady-publikacji/index.html"
+  ],
+  "missingControllers": [
+    "map-master-search.php",
+    "country-public-listings.php"
+  ],
+  "protectedFilesUnchanged": true,
+  "privateDataUploaded": false,
+  "businessRulesChanged": false,
+  "capacityGuarantee": false,
+  "note": "Limits and fresh, writer-locked public projection caches; hosting capacity is not load-certified."
+}

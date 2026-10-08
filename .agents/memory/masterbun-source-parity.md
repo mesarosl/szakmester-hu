@@ -11,6 +11,14 @@ A masterbun.ro a tényleges szerveren működő szakmester.hu román megfelelőj
 
 **How to apply:** Az éles magyar fájl és működés az összehasonlítás alapja. A nyelvi szövegek és román földrajzi adatok illeszthetők; a működési logika, hierarchia és védett országos adatok nem cserélhetők le.
 
+## Az éles PHP-szerződés megőrzése
+
+A közös munkaterületi PHP-sablon nem bizonyítja, hogy minden ország éles PHP-kódja azonos. Teljesítményjavításkor az éles változat már használt mezőneveit és útvonalait meg kell őrizni; csak az ellenőrzött érintett algoritmus változzon.
+
+**Why:** A román éles vezérlő lokalizált API-mezőket és útvonalakat tartalmazott, miközben a helyi másolat még a közös sablon volt. A teljes sablon feltöltése megváltoztatta volna a működő felület adatcsere-szerződését.
+
+**How to apply:** Feltöltés előtt hasonlítsd össze a tényleges éles PHP-t; országos eltérésnél célzott módosítást készíts, és az éles olvasás után ellenőrizd a válasz tartalmának változatlanságát. Ne normalizáld vissza az országos API-t egy teljesítményjavítás részeként.
+
 ## Leírás és kategória nem ugyanaz az entitás
 
 A szakmaleírás rekordazonosítója és a központi kategóriaazonosító külön azonosítótér. A forrásleírást az eredeti kategóriaútvonal alapján illeszd a nyelvi katalógushoz, ne a két rekord számazonossága alapján.

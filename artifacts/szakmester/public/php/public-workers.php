@@ -11,6 +11,7 @@ header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: no-referrer');
 require_once __DIR__ . '/worker-profile-text-core.php';
+require_once __DIR__ . '/worker-quiz-core.php';
 
 $publicWorkerOrigin = (string)($_SERVER['HTTP_ORIGIN'] ?? '');
 $publicWorkerAllowedOrigins = ['https://fachmeister.eu', 'https://www.fachmeister.eu'];
@@ -81,7 +82,7 @@ function publicWorkerCanPublish(array $worker): bool {
         && in_array($worker['publicProfileVersion'] ?? null, [2, 3], true);
 }
 
-function projectPublicWorker(array $worker, ?array $allowedCountries = null, string $market = 'HU'): ?array {
+function projectPublicWorker(array $worker, ?array $allowedCountries = null, string $market = 'HU', bool $includeResults = true): ?array {
     if (!publicWorkerCanPublish($worker)) return null;
     if (!in_array($market, ['HU', 'AT', 'DE'], true)) return null;
     $allowedCountries = $allowedCountries ?? publicWorkerAllowedCountries();
@@ -201,7 +202,7 @@ function projectPublicWorker(array $worker, ?array $allowedCountries = null, str
             $public['iconId'] = $iconId;
         }
         if (is_int($worker['id'] ?? null) && $worker['id'] > 0) $public['id'] = $worker['id'];
-        return $public;
+        return $includeResults ? workerQuizAttachPublicResults($public, $worker, $market) : $public;
     }
     if ($market !== 'HU') return null;
     $publicCounty = in_array('HU', $countries, true) ? ($workCounties[0] ?? '') : '';
@@ -218,7 +219,7 @@ function projectPublicWorker(array $worker, ?array $allowedCountries = null, str
         'experienceDescription' => publicWorkerSafeText($worker['experienceDescription'] ?? '', 3000),
     ];
     if (is_int($worker['id'] ?? null) && $worker['id'] > 0) $public['id'] = $worker['id'];
-    return $public;
+    return $includeResults ? workerQuizAttachPublicResults($public, $worker, $market) : $public;
 }
 
 function parsePublicWorkerWorkTypes($value): ?array {
@@ -253,7 +254,7 @@ function filterPublicWorkers(array $rows, array $filters, ?array $allowedCountri
     $items = [];
     foreach ($rows as $worker) {
         if (!is_array($worker)) continue;
-        $public = projectPublicWorker($worker, $allowedCountries, $market);
+        $public = projectPublicWorker($worker, $allowedCountries, $market, false);
         if ($public === null) continue;
         if (($filters['category'] ?? '') !== ''
             && !in_array($filters['category'], $public['categorySlugs'], true)) continue;
@@ -286,15 +287,16 @@ function filterPublicWorkers(array $rows, array $filters, ?array $allowedCountri
             foreach ($public['subcategories'] as $subcategory) $haystack .= ' ' . $subcategory['name'];
             if (mb_stripos($haystack, $search, 0, 'UTF-8') === false) continue;
         }
-        $items[] = $public;
+        $items[] = ['public'=>$public,'worker'=>$worker];
     }
     usort($items, static fn($left, $right) =>
-        strcasecmp($left['displayName'], $right['displayName'])
+        strcasecmp($left['public']['displayName'], $right['public']['displayName'])
     );
     $total = count($items);
     $limit = (int)($filters['limit'] ?? 50);
     $limit = max(1, min(50, $limit));
-    return ['items' => array_slice($items, 0, $limit), 'total' => $total];
+    $selected=array_map(static fn($item)=>workerQuizAttachPublicResults($item['public'],$item['worker'],$market),array_slice($items,0,$limit));
+    return ['items' => $selected, 'total' => $total];
 }
 
 function runPublicWorkerSearch(): void {
@@ -377,15 +379,15 @@ function runPublicWorkerSearch(): void {
         return;
     }
     $handle = @fopen($path, 'rb');
-    if (!$handle || !flock($handle, LOCK_SH)) {
+    if (!$handle || !flock($handle, LOCK_SH | LOCK_NB)) {
         if ($handle) fclose($handle);
-        http_response_code(503);
-        echo json_encode(['error' => 'A munkakeresői profilok jelenleg nem érhetők el.'], JSON_UNESCAPED_UNICODE);
-        return;
+        throw new RuntimeException('PROFILE_READ_BUSY');
     }
-    $contents = stream_get_contents($handle, 5 * 1024 * 1024 + 1);
-    flock($handle, LOCK_UN);
-    fclose($handle);
+    try {
+        $size=fstat($handle)['size']??0;
+        ProfileReadGuard::budget((int)$size);
+        $contents = stream_get_contents($handle, 5 * 1024 * 1024 + 1);
+    } finally { flock($handle, LOCK_UN); fclose($handle); }
     if (!is_string($contents) || strlen($contents) > 5 * 1024 * 1024) {
         http_response_code(503);
         echo json_encode(['error' => 'A munkakeresői profilok jelenleg nem érhetők el.'], JSON_UNESCAPED_UNICODE);
@@ -400,4 +402,20 @@ function runPublicWorkerSearch(): void {
     echo json_encode(filterPublicWorkers($rows, $filters, $countries, $market), JSON_UNESCAPED_UNICODE);
 }
 
-if (!defined('PUBLIC_WORKERS_TEST_MODE')) runPublicWorkerSearch();
+if (!defined('PUBLIC_WORKERS_TEST_MODE')) {
+    $slot=null;
+    ob_start();
+    try {
+        $directory=workerAccountStorageDirectory();
+        if ($directory!==null) $slot=ProfileReadGuard::admit($directory);
+        runPublicWorkerSearch();
+    } catch (Throwable $e) {
+        ob_clean(); http_response_code(429); header('Retry-After: 2');
+        $market=is_string($_GET['market']??null)?$_GET['market']:'HU';
+        echo json_encode(ProfileReadGuard::busy($market),JSON_UNESCAPED_UNICODE);
+        error_log('Public profile read temporarily unavailable.');
+    } finally {
+        if (is_resource($slot)) { flock($slot,LOCK_UN); fclose($slot); }
+        ob_end_flush();
+    }
+}

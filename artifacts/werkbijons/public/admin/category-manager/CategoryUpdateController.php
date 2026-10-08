@@ -90,16 +90,22 @@ final class CategoryUpdateController {
 
     private function snapshotFrom(string $catalogue, string $locale, array $files): array {
         [$categories, $children, $pages] = $this->paths($catalogue);
+        $pageMap = [];
+        foreach ($files[$pages] as $page) {
+            $key = ($page['parentSlug'] ?? '') . '/' . ($page['slug'] ?? '');
+            if (!isset($pageMap[$key])) $pageMap[$key] = $page;
+        }
+        $parentMap = [];
+        foreach ($files[$categories] as $parent) {
+            if (!isset($parentMap[$parent['slug'] ?? ''])) $parentMap[$parent['slug'] ?? ''] = $parent;
+        }
         $nodes = [];
         foreach ([$categories => 'category', $children => 'subcategory'] as $file => $kind) {
             foreach ($files[$file] as $row) {
                 $page = $row;
-                foreach ($files[$pages] as $p) {
-                    if (($p['slug'] ?? '') === ($row['slug'] ?? '') && ($p['parentSlug'] ?? '') === ($row['parentSlug'] ?? '')) {
-                        $page = array_merge($row, $p, $p['translations'][$locale] ?? []); break;
-                    }
-                }
-                $parent = current(array_filter($files[$categories], static fn($c) => ($c['slug'] ?? '') === ($row['parentSlug'] ?? ''))) ?: [];
+                $p = $pageMap[($row['parentSlug'] ?? '') . '/' . ($row['slug'] ?? '')] ?? null;
+                if ($p !== null) $page = array_merge($row, $p, $p['translations'][$locale] ?? []);
+                $parent = $parentMap[$row['parentSlug'] ?? ''] ?? [];
                 $nodes[] = [
                     'key' => $this->key($row, $kind), 'kind' => $kind, 'id' => $row['id'] ?? null,
                     'name' => $this->nativeName($row, $locale), 'slug' => $row['slug'],
@@ -121,7 +127,12 @@ final class CategoryUpdateController {
 
     public function snapshot(string $catalogue, string $locale): array {
         $this->locale($locale);
-        return $this->store->lock(fn() => $this->snapshotFrom($catalogue, $locale, $this->load($catalogue)));
+        $dependencies = array_unique([...$this->paths($catalogue),
+            $this->admin.'/category-manager-aliases.json', 'data/map-finder-config.json',
+            'data/worker-professions.json', 'data/worker-profession-specialties.json',
+            'admin/category-manager/CategoryUpdateController.php', 'admin/category-manager/CategoryStore.php']);
+        return $this->store->cached($catalogue.':'.$locale.':'.$this->scope, $dependencies,
+            fn() => $this->snapshotFrom($catalogue, $locale, $this->load($catalogue)));
     }
 
     private function fields(array $fields): array {

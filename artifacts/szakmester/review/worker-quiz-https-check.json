@@ -1,0 +1,41 @@
+{
+  "site": "szakmester.hu",
+  "at": "2026-10-08T01:45:21.638Z",
+  "assets": [
+    {
+      "name": "js/worker-quiz-results-v1.js",
+      "status": 200,
+      "sha256": "919ad217cf3a2a37d3c8cc1c3a7eaea3dd6f961b35d2c82791579edc853e13e6"
+    },
+    {
+      "name": "css/worker-quiz-results-v1.css",
+      "status": 200,
+      "sha256": "7753e1748abd8094de43713c91d6d8649b88bde0d3e894f87b4aed1cd83609a5"
+    },
+    {
+      "name": "js/job-seeker-quiz-account-v1.js",
+      "status": 200,
+      "sha256": "c991c0221ad2c17d6d9badbdb2bd31d36df7c29459b9569b3f3584bf7c4a6982"
+    },
+    {
+      "name": "js/job-seeker-tests-ui-v1.js",
+      "status": 200,
+      "sha256": "2463ba6c8a8259addbfcee8ea1c6672e424082ffbed2d6772bea8ba7ec5d491d"
+    },
+    {
+      "name": "css/job-seeker-tests-v1.css",
+      "status": 200,
+      "sha256": "e929fbbb765985d73dec7e9689607e16226ac5d75147b5c2dc8478ca282255f1"
+    },
+    {
+      "name": "js/worker-search-live-v1.js",
+      "status": 200,
+      "sha256": "1dde872291b246341a2c806a1a11f99063b925d634aa8500857ac0165f049283"
+    }
+  ],
+  "phpStatusPassed": true,
+  "privateListProtected": true,
+  "liveEntryActivated": true,
+  "uiPatchCheckedAt": "2026-10-08T01:50:09.010Z",
+  "dateAndRoutesVerified": true
+}

@@ -52,8 +52,8 @@ export function Navbar() {
           {/* LEFT: Logo */}
           <Link href="/" className="shrink-0">
             <span className="text-3xl md:text-4xl font-black tracking-tight leading-none select-none">
-              <span className="text-[#f97316]">SZAK</span>
-              <span className="text-white">MESTER</span>
+              <span className="text-white">Szak</span>
+              <span className="text-[#f97316]">Mester</span>
             </span>
             <span className="block text-[10px] text-white/50 font-medium tracking-widest uppercase -mt-1 ml-0.5 hidden md:block">
               .hu

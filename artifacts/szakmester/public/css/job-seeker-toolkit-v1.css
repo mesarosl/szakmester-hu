@@ -19,6 +19,87 @@
   outline: 3px solid var(--jst-orange);
   outline-offset: 3px;
 }
+.jst-career-hub {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(30px, 5vw, 56px) 0 18px;
+  border-bottom: 1px solid #2f4a72;
+  background:
+    radial-gradient(ellipse at 78% 0%, #294574 0, transparent 37%),
+    linear-gradient(125deg, #0d2049 0%, #122a55 55%, #14274b 100%);
+  color: #f8f8f5;
+}
+.jst-career-hub::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(32%, 420px);
+  height: 4px;
+  background: var(--jst-orange);
+  content: "";
+}
+.jst-career-hub-inner { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.jst-hub-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 260px;
+  flex-direction: column;
+  padding: clamp(18px, 2.4vw, 25px);
+  border: 1px solid #40577a;
+  background: linear-gradient(145deg, #203c68e8, #152e57f5);
+  box-shadow: 0 16px 38px #07163238;
+  transition: transform .22s ease, border-color .22s ease;
+}
+.jst-hub-card:hover { transform: translateY(-3px); border-color: #8295b0; }
+.jst-hub-card-main { display: grid; flex: 1; grid-template-columns: minmax(120px, .7fr) minmax(0, 1fr); align-items: center; gap: clamp(15px, 2vw, 24px); }
+.jst-hub-photo {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: 190px;
+  overflow: hidden;
+  place-items: center;
+  border: 1px solid #ffffff50;
+  background: linear-gradient(145deg, #607a9e, #d38b58);
+  box-shadow: 0 11px 24px #07163242;
+}
+.jst-hub-photo::after { position: absolute; inset: 50% 0 0; background: linear-gradient(transparent, #10244866); content: ""; pointer-events: none; }
+.jst-hub-photo img { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 32%; }
+.jst-hub-photo-fallback { color: #fff6ed; font: 800 clamp(26px, 3vw, 42px)/1 'Bricolage Grotesque', sans-serif; letter-spacing: -.05em; text-shadow: 0 3px 16px #102448aa; }
+.jst-hub-photo-missing { background: radial-gradient(circle at 56% 35%, #db9a65, transparent 27%), linear-gradient(145deg, #37577d, #172a4c); }
+.jst-hub-copy { min-width: 0; }
+.jst-hub-kicker { margin: 0 0 9px; color: #ffc08e; font-size: 9px; font-weight: 800; letter-spacing: .16em; }
+.jst-hub-copy h3 { margin: 0; color: #fff; font: 800 clamp(20px, 2vw, 26px)/1.08 'Bricolage Grotesque', sans-serif; letter-spacing: -.04em; }
+.jst-hub-description { margin: 11px 0 0; color: #e0e8f3; font-size: 11px; line-height: 1.65; }
+.jst-hub-timer-label { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 7px; }
+.jst-hub-timer-label span:first-child { color: #fff; font-size: 10px; font-weight: 800; letter-spacing: .07em; }
+.jst-hub-timer-label span:last-child { color: #c6d4e5; font-size: 9px; text-align: right; }
+.jst-hub-progress { height: 7px; overflow: hidden; margin-bottom: 19px; border: 1px solid #40577a; background: #0c1e40; }
+.jst-hub-progress-fill { display: block; width: 68%; height: 100%; background: var(--jst-orange); }
+.jst-hub-cta {
+  display: flex;
+  width: 100%;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 19px;
+  padding: 12px 15px;
+  border: 1px solid #f39851;
+  background: var(--jst-orange);
+  color: #251a13;
+  text-align: center;
+  cursor: pointer;
+  font: 800 10px/1.4 'DM Sans', sans-serif;
+  letter-spacing: .075em;
+  transition: transform .18s ease, background-color .18s ease;
+}
+.jst-hub-cta:hover { transform: translateY(-2px); background: #ff9b4b; }
+.jst-hub-caption { margin: 9px 0 0; color: #bdcbe0; font-size: 9px; line-height: 1.45; text-align: center; }
+.jst-hub-navigation-status { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; color: #f4dfce; font-size: 10px; line-height: 1.5; text-align: center; }
+.jst-hub-navigation-status[hidden] { display: none; }
+.jst-hub-retry { min-height: 30px; padding: 5px 10px; border: 1px solid #e0a477; background: #fff5ec; color: #713c1e; cursor: pointer; font: 700 10px 'DM Sans', sans-serif; }
+.jst-career-hub-caption { max-width: 1120px; margin: 15px auto 0; padding-inline: 20px; color: #acbdd4; font-size: 9px; line-height: 1.5; text-align: right; }
 .jst-wrap { width: min(100% - 40px, 1120px); margin-inline: auto; }
 .jst-hero {
   position: relative;
@@ -319,6 +400,43 @@
   font-size: 12px;
   font-weight: 800;
 }
+.jst-download-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 4px 0 16px;
+}
+.jst-download-options .jst-download { margin: 0; }
+.jst-download-option {
+  display: flex;
+  min-height: 39px;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 10px;
+  border: 1px solid #d8dcd9;
+  background: #fffefa;
+  color: var(--jst-navy);
+  text-align: center;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.35;
+  transition: transform .18s ease, border-color .18s ease, background-color .18s ease;
+}
+.jst-download-option:hover { transform: translateY(-1px); border-color: #b77950; background: #fff8f0; }
+.jst-download-primary { grid-column: 1 / -1; width: 100%; }
+.jst-download-pdf { border-color: #ddc8b6; background: #f8f0e8; }
+.jst-design-label {
+  display: inline-flex;
+  margin: 0 0 12px !important;
+  padding: 6px 9px;
+  border-left: 2px solid var(--jst-orange);
+  background: #fff2e5;
+  color: #7c421f !important;
+  font-size: 10px !important;
+  font-weight: 800;
+  line-height: 1.4 !important;
+}
 .jst-modal-block { margin-top: 14px; padding: 14px 15px; border: 1px solid #e1e3e0; background: #fffefa; }
 .jst-modal-block h4 { margin: 0 0 7px; color: var(--jst-navy); font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; }
 .jst-modal-block p, .jst-modal-block li { color: #566379; font-size: 11px; line-height: 1.65; }
@@ -340,6 +458,15 @@
 }
 @media (max-width: 680px) {
   .jst-wrap { width: min(100% - 30px, 1120px); }
+  .jst-career-hub { padding-top: 26px; }
+  .jst-career-hub-inner { grid-template-columns: 1fr; gap: 13px; }
+  .jst-hub-card { min-height: 0; padding: 18px; }
+  .jst-hub-card-main { grid-template-columns: minmax(105px, .65fr) minmax(0, 1fr); gap: 15px; }
+  .jst-hub-photo { min-height: 170px; }
+  .jst-hub-copy h3 { font-size: 22px; }
+  .jst-hub-description { font-size: 11px; }
+  .jst-hub-cta { min-height: 46px; font-size: 10px; }
+  .jst-career-hub-caption { margin-top: 12px; padding-inline: 15px; text-align: left; }
   .jst-section-head { align-items: flex-start; flex-direction: column; gap: 8px; }
   .jst-doc-grid, .jst-skeleton-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .jst-guide-grid { grid-template-columns: 1fr; }
@@ -352,6 +479,8 @@
   .jst-modal-document { grid-template-columns: 1fr; gap: 17px; }
   .jst-large-preview { max-height: 42dvh; }
   .jst-preview-missing { min-height: 180px; }
+  .jst-download-options { grid-template-columns: 1fr; }
+  .jst-download-primary { grid-column: auto; }
 }
 @media (max-width: 370px) {
   .jst-doc-grid, .jst-skeleton-grid { grid-template-columns: 1fr; }

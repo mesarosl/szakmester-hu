@@ -1,5 +1,10 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/profile-read-guard.php';
+header('Content-Type: application/json; charset=utf-8');
+header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+header('Access-Control-Allow-Origin: *');
+function nmf_run_master_search():void {
 /* Read-only public master projection. No authentication, approval or owner data is modified. */
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
@@ -34,8 +39,7 @@ if (count($allowed) > 1) {
 $file = __DIR__.'/../admin-data/approved-masters.json';
 $rows = [];
 if (is_file($file)) {
-    $raw = file_get_contents($file);
-    $decoded = is_string($raw) ? json_decode($raw, true) : null;
+    $decoded = ProfileReadGuard::json($file,16*1024*1024);
     if (!is_array($decoded) || !array_is_list($decoded)) {
         http_response_code(503);
         echo json_encode(['error'=>'Invalid approved master store']);
@@ -91,3 +95,20 @@ foreach ($rows as $row) {
     $items[] = $safe;
 }
 echo json_encode(['country'=>$country, 'type'=>'masters', 'items'=>$items, 'total'=>count($items), 'submissionsPaused'=>true], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+}
+
+$slot=null;
+ob_start();
+try {
+    $directory=__DIR__.'/../admin-data';
+    if (($_SERVER['REQUEST_METHOD']??'GET')!=='OPTIONS' && is_dir($directory)) $slot=ProfileReadGuard::admit($directory);
+    nmf_run_master_search();
+} catch (Throwable $e) {
+    ob_clean(); http_response_code(429); header('Retry-After: 2');
+    $country=is_string($_GET['country']??null)?strtoupper($_GET['country']):'HU';
+    echo json_encode(ProfileReadGuard::busy($country),JSON_UNESCAPED_UNICODE);
+    error_log('Public master read temporarily unavailable.');
+} finally {
+    if (is_resource($slot)) { flock($slot,LOCK_UN); fclose($slot); }
+    ob_end_flush();
+}

@@ -1,0 +1,146 @@
+{
+  "checkedAt": "2026-10-08T01:02:06.898Z",
+  "canonicalUrl": "https://www.szakmester.hu/#/munkat-keresok",
+  "verifiedAssets": [
+    {
+      "file": "js/job-seeker-tests-engine-v1.js",
+      "status": 200,
+      "sha256": "070389baa9a95df7330567ae45b42b48ac3b86bc1f71d36e06f0c4a1e3fc56c0",
+      "contentType": "text/javascript"
+    },
+    {
+      "file": "css/job-seeker-tests-v1.css",
+      "status": 200,
+      "sha256": "006d70f7c777000f7d0bad43ba5126ff470ba6880aa6492501a1f24a82c03d39",
+      "contentType": "text/css"
+    },
+    {
+      "file": "js/job-seeker-tests-ui-v1.js",
+      "status": 200,
+      "sha256": "2ceff14bf0d84263e466fffe2de5b6386e41dd539dca563fa66006f9c109e35a",
+      "contentType": "text/javascript"
+    },
+    {
+      "file": "job-seeker-tests/manifest.json",
+      "status": 200,
+      "sha256": "ed6f623ed4ad1e8f737141b56d36645c1b3d1099dbde8add625a789da098565a",
+      "contentType": "application/json"
+    },
+    {
+      "file": "job-seeker-tests/math.json",
+      "status": 200,
+      "sha256": "025f255d7ba213cade10bccbd18c5fd7bf6401fe2804d27873e92ecd988df15e",
+      "contentType": "application/json"
+    },
+    {
+      "file": "job-seeker-tests/arithmetic.json",
+      "status": 200,
+      "sha256": "d078888bacf8359030be880ea105047009911123c922bd58477dbce4b941e54d",
+      "contentType": "application/json"
+    },
+    {
+      "file": "job-seeker-tests/physics.json",
+      "status": 200,
+      "sha256": "a56f7294dde475e6f92d5fd9782c47c25f3ecbbdf1adc7a2b09f519decfffdd3",
+      "contentType": "application/json"
+    },
+    {
+      "file": "job-seeker-tests/percent.json",
+      "status": 200,
+      "sha256": "4c439e1f349400feb59cfafbfd5fbd9c690e8fd26eff0b06bb71550601a9bb42",
+      "contentType": "application/json"
+    },
+    {
+      "file": "job-seeker-tests/chemistry.json",
+      "status": 200,
+      "sha256": "ed48a4abe0292cc0660200146dc9d8d974d7b6edf8c61e2056609f4bd6e23301",
+      "contentType": "application/json"
+    },
+    {
+      "file": "job-seeker-tests/music.json",
+      "status": 200,
+      "sha256": "e9c78239f58ce2bc3103b18d676bdc64eb4edee7caa27c749378ea519460da3e",
+      "contentType": "application/json"
+    },
+    {
+      "file": "job-seeker-tests/behavior.json",
+      "status": 200,
+      "sha256": "a3f3e9c7d68ddcf57d27e6f021b7fae8eca178c67ffa138a3e844c2ef48ddffe",
+      "contentType": "application/json"
+    },
+    {
+      "file": "job-seeker-tests/practice.json",
+      "status": 200,
+      "sha256": "7035bb007f0e6cce22689ef66df917779aab28fdf56e01b433900b9bbf4af1a2",
+      "contentType": "application/json"
+    },
+    {
+      "file": "job-seeker-tests/english.json",
+      "status": 200,
+      "sha256": "1d64f881d2548207d9f464f222ef0d108acfa2a3fd7aa0f133fbfb8e45f6801e",
+      "contentType": "application/json"
+    },
+    {
+      "file": "job-seeker-tests/science.json",
+      "status": 200,
+      "sha256": "6a480f8d6b90e6ebc1feedcd4b897c41702b88c042c7a52f0c81fb3b54539431",
+      "contentType": "application/json"
+    },
+    {
+      "file": "job-seeker-tests/mixed.json",
+      "status": 200,
+      "sha256": "87f8a67b1c3bef5732124d068327f9afc0deeee1b32b861c6baf86654097ed8f",
+      "contentType": "application/json"
+    },
+    {
+      "file": "job-seeker-tests/italian.json",
+      "status": 200,
+      "sha256": "290e60129a10707888c968111c9c194ca531870c2812a30cc9debc3e2a7489d4",
+      "contentType": "application/json"
+    },
+    {
+      "file": "job-seeker-tests/romanian.json",
+      "status": 200,
+      "sha256": "d97c6d75c370cfddacc3b22ee0779ed4c31a74659502837d008d6c1def5cd51d",
+      "contentType": "application/json"
+    },
+    {
+      "file": "job-seeker-tests/german.json",
+      "status": 200,
+      "sha256": "dbb1b6ab7ef48117d8af64427d72a5dd0331d908e8ab13368370c0a6475f9c02",
+      "contentType": "application/json"
+    },
+    {
+      "file": "job-seeker-tests/french.json",
+      "status": 200,
+      "sha256": "233f8990658a36088d2985d2ab0b3897a79878eee766d5fc11e18544eda3230d",
+      "contentType": "application/json"
+    },
+    {
+      "file": "job-seeker-tests/dutch.json",
+      "status": 200,
+      "sha256": "2d9d6385a1b3ed8b463622119f8c2e92c729fa92c0abc20d4d59f5458cce2d83",
+      "contentType": "application/json"
+    },
+    {
+      "file": "job-seeker-tests/hungarian.json",
+      "status": 200,
+      "sha256": "1f121bb6ba8e886553590fe4fc1c975f4ed5b49a4f7f9f68adf4f0bd6abf8e00",
+      "contentType": "application/json"
+    },
+    {
+      "file": "job-seeker-tests/spanish.json",
+      "status": 200,
+      "sha256": "0a448f734550b388bcc670f66af07398e617a5aa78fbbf90688479570266e5f9",
+      "contentType": "application/json"
+    },
+    {
+      "file": "job-seeker-tests/portuguese.json",
+      "status": 200,
+      "sha256": "5022d353d4397af977ef3bcefe7affdb6b61ebbea0226ab157e3504a6a37f598",
+      "contentType": "application/json"
+    }
+  ],
+  "entryStatus": 200,
+  "existingHtmlPreserved": true
+}

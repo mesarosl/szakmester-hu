@@ -1,0 +1,104 @@
+{
+  "site": "szakmester.hu",
+  "at": "2026-10-08T01:44:48.101Z",
+  "files": [
+    {
+      "name": "php/worker-quiz-core.php",
+      "sha256": "8d6dc37241cff52e8b0a77c4b1db27156fbc302a31c6315fade78a659ee8af21",
+      "bytes": 11985
+    },
+    {
+      "name": "php/worker-quiz.php",
+      "sha256": "a5226c53009f6d536084a9f0d9737365feb35b186f583f4113d64fb65ba3b84f",
+      "bytes": 3218
+    },
+    {
+      "name": "php/worker-account.php",
+      "sha256": "764847aad99db3fab72808a89104621e66fc6cf30d3060aa6bb0ab303d89f505",
+      "bytes": 23296
+    },
+    {
+      "name": "teszteredmenyek.php",
+      "sha256": "ca2b31681c54d0c18774f2add897798c8c251e4290ad99f27c7f3626b24fe4bc",
+      "bytes": 10570
+    },
+    {
+      "name": "js/worker-quiz-results-v1.js",
+      "sha256": "919ad217cf3a2a37d3c8cc1c3a7eaea3dd6f961b35d2c82791579edc853e13e6",
+      "bytes": 18073
+    },
+    {
+      "name": "css/worker-quiz-results-v1.css",
+      "sha256": "7753e1748abd8094de43713c91d6d8649b88bde0d3e894f87b4aed1cd83609a5",
+      "bytes": 12574
+    },
+    {
+      "name": "js/job-seeker-quiz-account-v1.js",
+      "sha256": "c991c0221ad2c17d6d9badbdb2bd31d36df7c29459b9569b3f3584bf7c4a6982",
+      "bytes": 4969
+    },
+    {
+      "name": "js/job-seeker-tests-ui-v1.js",
+      "sha256": "2463ba6c8a8259addbfcee8ea1c6672e424082ffbed2d6772bea8ba7ec5d491d",
+      "bytes": 37803
+    },
+    {
+      "name": "css/job-seeker-tests-v1.css",
+      "sha256": "e929fbbb765985d73dec7e9689607e16226ac5d75147b5c2dc8478ca282255f1",
+      "bytes": 13811
+    },
+    {
+      "name": "js/worker-search-live-v1.js",
+      "sha256": "1dde872291b246341a2c806a1a11f99063b925d634aa8500857ac0165f049283",
+      "bytes": 17683
+    },
+    {
+      "name": "php/public-workers.php",
+      "sha256": "796ecbb13042a37e2cc4b06fa5cbf82b161a5c096090addf60d558cce0456b32",
+      "bytes": 13778
+    },
+    {
+      "name": "index.html",
+      "sha256": "d02281d300608363c9e095c9a2d19b89f01921978ebda2abb7ba2e649987d8ac",
+      "bytes": 475533
+    },
+    {
+      "name": "index.php",
+      "sha256": "c8bb0a785c8a4802f4e95faf6fb0b3628c84098207ab9a9e120c7527aa525bdd",
+      "bytes": 23136
+    }
+  ],
+  "entries": [
+    {
+      "name": "index.html",
+      "before": "457915763a678b73d88ed5b760f44722486c22f9875f10d3c5bb70185c7770d9",
+      "after": "d02281d300608363c9e095c9a2d19b89f01921978ebda2abb7ba2e649987d8ac"
+    },
+    {
+      "name": "index.php",
+      "before": "7aa17c6f63be6085f886b0a48c0d07b80fd9108182adf50bd50b8b10430e5314",
+      "after": "c8bb0a785c8a4802f4e95faf6fb0b3628c84098207ab9a9e120c7527aa525bdd"
+    }
+  ],
+  "protectedFilesUnchanged": [
+    ".htaccess",
+    "php/worker-account-core.php",
+    "php/worker-profile-submit-v1.php",
+    "admin-data/approved-workers.json",
+    "admin-data/pending-munkas.json",
+    "js/job-seeker-tests-engine-v1.js",
+    "job-seeker-tests/manifest.json"
+  ],
+  "privateDataUploaded": false,
+  "profilePublicationPauseUnchanged": true,
+  "uiPatch": {
+    "at": "2026-10-08T01:50:08.169Z",
+    "changes": [
+      {
+        "name": "js/worker-quiz-results-v1.js",
+        "before": "1c120ee6e6dbace6104ae201df4d8b99b8606458ac803507dccdb62ad95a71db",
+        "after": "919ad217cf3a2a37d3c8cc1c3a7eaea3dd6f961b35d2c82791579edc853e13e6"
+      }
+    ]
+  }
+}

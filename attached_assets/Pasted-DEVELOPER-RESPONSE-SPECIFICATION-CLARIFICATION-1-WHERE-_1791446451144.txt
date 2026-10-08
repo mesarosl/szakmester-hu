@@ -1,0 +1,16 @@
+DEVELOPER RESPONSE & SPECIFICATION CLARIFICATION
+
+1. WHERE TO CREATE / FIND THE IMAGEOPTIMIZER.PHP CLASS:
+- Since this is a new centralized service layer, you must CREATE a new file named `ImageOptimizer.php` inside the following directory path: `services/ImageOptimizer.php` (or under your existing core app utilities folder, e.g., `app/Services/ImageOptimizer.php`).
+- Once created, wire this class into your central upload controllers (for Master profile pictures, Jobseeker work references, and Job Board post images) so that it intercepts all inbound files on upload, handles the WebP 80% compression, and outputs the dynamic, sanitized multi-country filenames.
+
+2. STYLING & LOOK SPECIFICATION ("THE VISION"):
+To ensure the portal matches the established corporate identity across all domains (szakmester.hu, beraber.eu, manitaspro.eu), enforce the following strict visual constraints on the frontend templates:
+- Background Base: Solid corporate deep blue canvas background.
+- Brand Typography Splitting: Programmatically split the brand name into a high-contrast format:
+  * First Part (e.g., "Szak" / "Bera" / "Manitas"): Enforce bold white typography (`<span class="font-black text-white">`).
+  * Second Part (e.g., "Mester" / "Ber" / "Pro"): Enforce bold high-visibility orange typography (`<span class="font-bold text-orange-500">`).
+- Action Elements: All primary conversion buttons, form headers, and the real-time horizontal 18-second countdown progress bar for the cheat-proof testing module must utilize vibrant orange theme components (`bg-orange-500`, `hover:bg-orange-600`, `text-white`).
+- Emotional Social Proof: The testing/CV dashboards must feature prominent, high-quality circular or rounded human face avatar grids (e.g., images of focused, thinking professionals, young developers, and smiling experienced tradesmen) accompanied by simulated recent success badges to drive immediate user registration.
+
+Please write the unified dynamic ImageOptimizer.php class into the services path and commit the visual orange-and-blue frontend refactoring now.

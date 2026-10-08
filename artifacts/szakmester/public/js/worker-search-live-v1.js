@@ -161,6 +161,29 @@
       description.textContent = worker.bio.slice(0, 1500);
       article.append(description);
     }
+    if (Array.isArray(worker.quizResults) && worker.quizResults.length) {
+      const results = document.createElement("section");
+      results.className = "worker-live__quiz-results";
+      const heading = document.createElement("h4");
+      heading.textContent = "Önkéntesen megosztott gyakorlótesztek";
+      results.append(heading);
+      worker.quizResults.forEach((result) => {
+        if (typeof result.title !== "string" || !Number.isInteger(result.correct)
+          || result.correct < 0 || result.correct > 35 || result.count !== 35
+          || typeof result.completedAt !== "string") return;
+        const row = document.createElement("p");
+        const percent = Math.round(result.correct / 35 * 10000) / 100;
+        const date = new Date(result.completedAt);
+        if (!Number.isFinite(date.getTime())) return;
+        row.textContent = result.title + " – " + percent.toLocaleString("hu-HU", { maximumFractionDigits: 2 })
+          + "% · " + result.correct + "/35 · " + date.toLocaleDateString("hu-HU");
+        results.append(row);
+      });
+      const note = document.createElement("small");
+      note.textContent = "Online gyakorlóteszt eredménye; nem hitelesített vizsga vagy alkalmassági bizonyítvány.";
+      results.append(note);
+      article.append(results);
+    }
     return article;
   }
 

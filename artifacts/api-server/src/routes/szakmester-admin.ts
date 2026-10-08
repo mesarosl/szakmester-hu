@@ -18,6 +18,9 @@ import { eq, desc, sql, and, isNull } from "drizzle-orm";
 import multer from "multer";
 import { resolve, extname } from "path";
 import { mkdirSync } from "fs";
+import { unlink, rm } from "node:fs/promises";
+import { randomUUID } from "node:crypto";
+import { imageMetadata, optimizeUploadedImage } from "../lib/image-optimizer";
 
 const UPLOADS_DIR = resolve(process.cwd(), "uploads");
 mkdirSync(resolve(UPLOADS_DIR, "szakmester"), { recursive: true });
@@ -233,14 +236,27 @@ router.post("/masters/:id/upload-image", masterUpload.single("image"), async (re
   const id = Number(req.params.id);
   const file = req.file;
   if (!file) { res.status(400).json({ error: "Nincs feltöltött fájl" }); return; }
-  const imageUrl = `/api/uploads/szakmester/masters/${file.filename}`;
-  const [master] = await db
-    .update(szakmesterMastersTable)
-    .set({ image: imageUrl })
-    .where(eq(szakmesterMastersTable.id, id))
-    .returning();
-  if (!master) { res.status(404).json({ error: "Nem található" }); return; }
-  res.json({ url: imageUrl, master });
+  let filename: string;
+  const imageGroup = randomUUID().replaceAll("-","");
+  const directory = resolve(UPLOADS_DIR,"szakmester","masters",String(id),imageGroup);
+  try {
+    if (!Number.isSafeInteger(id) || id<1) throw new Error("IMAGE_ENTITY");
+    const [source] = await db.select().from(szakmesterMastersTable).where(eq(szakmesterMastersTable.id,id)).limit(1);
+    if (!source) throw new Error("IMAGE_ENTITY");
+    filename = await optimizeUploadedImage(file.path,directory,"master",await imageMetadata(source));
+    const imageUrl = `/api/uploads/szakmester/masters/${id}/${imageGroup}/${filename}`;
+    const [master] = await db.update(szakmesterMastersTable).set({image:imageUrl})
+      .where(eq(szakmesterMastersTable.id,id)).returning();
+    if (!master) throw new Error("IMAGE_ENTITY");
+    res.json({url:imageUrl,master});
+  } catch (error) {
+    await unlink(file.path).catch(()=>{});
+    await rm(directory,{recursive:true,force:true}).catch(()=>{});
+    const busy = error instanceof Error && error.message === "IMAGE_BUSY";
+    const missing = error instanceof Error && error.message === "IMAGE_ENTITY";
+    res.status(missing?404:busy?429:422).json({error:busy?"A képfeldolgozó jelenleg foglalt. Próbálja újra rövidesen.":"A kép vagy a kiválasztott hely/szakma adatai nem dolgozhatók fel. A korábbi képet nem módosítottuk."});
+    return;
+  }
 });
 
 // ─── HIRDETÉSEK (jobs) ───────────────────────────────────────────────────────
@@ -287,16 +303,37 @@ router.post("/jobs/:id/upload-images", jobUpload.array("images", 3), async (req,
   const id = Number(req.params.id);
   const files = req.files as Express.Multer.File[] | undefined;
   if (!files || files.length === 0) { res.status(400).json({ error: "Nincs feltöltött fájl" }); return; }
-  const [existing] = await db.select({ images: szakmesterJobsTable.images }).from(szakmesterJobsTable).where(eq(szakmesterJobsTable.id, id));
-  if (!existing) { res.status(404).json({ error: "Nem található" }); return; }
-  const newUrls = files.map(f => `/api/uploads/szakmester/jobs/${f.filename}`);
-  const merged = [...(existing.images ?? []), ...newUrls].slice(0, 3);
-  const [job] = await db
-    .update(szakmesterJobsTable)
-    .set({ images: merged })
-    .where(eq(szakmesterJobsTable.id, id))
-    .returning();
-  res.json({ urls: newUrls, job });
+  const newUrls: string[] = [];
+  const group = randomUUID().replaceAll("-","");
+  const directory = resolve(UPLOADS_DIR,"szakmester","jobs",String(id),group);
+  try {
+    if (!Number.isSafeInteger(id) || id<1) throw new Error("IMAGE_ENTITY");
+    const [existing] = await db.select().from(szakmesterJobsTable).where(eq(szakmesterJobsTable.id,id));
+    if (!existing) throw new Error("IMAGE_ENTITY");
+    if ((existing.images?.length??0)+files.length>3) throw new Error("IMAGE_CAPACITY");
+    const metadata = await imageMetadata(existing);
+    for (const file of files) {
+      const filename = await optimizeUploadedImage(file.path,directory,"employer",metadata);
+      newUrls.push(`/api/uploads/szakmester/jobs/${id}/${group}/${filename}`);
+    }
+    const job = await db.transaction(async(tx)=>{
+      const [latest] = await tx.select().from(szakmesterJobsTable).where(eq(szakmesterJobsTable.id,id)).for("update");
+      if (!latest) throw new Error("IMAGE_ENTITY");
+      if ((latest.images?.length??0)+newUrls.length>3) throw new Error("IMAGE_CAPACITY");
+      const [updated]=await tx.update(szakmesterJobsTable).set({images:[...(latest.images??[]),...newUrls]})
+        .where(eq(szakmesterJobsTable.id,id)).returning();
+      return updated;
+    });
+    res.json({urls:newUrls,job});
+  } catch (error) {
+    await Promise.all(files.map(f=>unlink(f.path).catch(()=>{})));
+    await rm(directory,{recursive:true,force:true}).catch(()=>{});
+    const busy = error instanceof Error && error.message === "IMAGE_BUSY";
+    const capacity = error instanceof Error && error.message==="IMAGE_CAPACITY";
+    const missing = error instanceof Error && error.message==="IMAGE_ENTITY";
+    res.status(missing?404:capacity?409:busy?429:422).json({error:capacity?"Legfeljebb 3 képet tárolhat a hirdetés. Előbb távolítson el egy korábbi képet.":busy?"A képfeldolgozó jelenleg foglalt. Próbálja újra rövidesen.":"A kép vagy a hely/szakma adatai nem dolgozhatók fel. A korábbi képek változatlanok."});
+    return;
+  }
 });
 
 router.put("/jobs/:id", async (req, res) => {

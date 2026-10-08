@@ -1881,3 +1881,17 @@ mtime_ms = 1791287512953
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/c9cc2d81-4050-4dce-8a40-f526344f626b/52d4669d-3d87-437a-b3c2-1d92ece085dd"
 storage_version_token = "1791287541513246"
 content_type = "text/html"
+
+[[outputs]]
+id = "934LBco2iGMtbQkSiqzX-"
+uri = "file://artifacts/szakmester/public/job-seeker-resources/oneletrajz-01-profi.pdf"
+type = "pdf"
+title = "Új fényképes önéletrajzminta – előnézet"
+description = "Kitalált, színes villanyszerelő-minta részletes munkatapasztalattal. Az oldalon Word DOCX, DOC és Macen használható változat is letölthető."
+logical_id = "539ad0f0-46a5-492d-8ee1-24ed9cafc181"
+content_hash = "sha256:88066b8d114b17814a949218fd62a846f9eb234c9421455bec915a36dd2fe982"
+size = 66142
+mtime_ms = 1791424869357
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/539ad0f0-46a5-492d-8ee1-24ed9cafc181/75cc8f47-9c34-44a6-9a90-a654c9103664"
+storage_version_token = "1791425484391206"
+content_type = "application/pdf"

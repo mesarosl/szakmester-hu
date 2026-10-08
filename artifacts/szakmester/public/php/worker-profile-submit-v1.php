@@ -615,6 +615,12 @@ function workerProfileSubmitV1Run(): void
         workerProfileSubmitV1Respond(500, ['error' => 'A regisztráció mentése sikertelen. Próbálja újra később.']);
     }
 
+    // Naming is non-destructive and must never undo a successfully saved profile.
+    try {
+        require_once __DIR__.'/worker-photo-core.php';
+        workerPhotoNameOwned((string)$workerRecord['workerAccountId'], $workerRecord);
+    }
+    catch (Throwable) { error_log('Private image naming remains pending.'); }
     workerProfileSubmitV1Respond(200, ['ok' => true]);
 }
 

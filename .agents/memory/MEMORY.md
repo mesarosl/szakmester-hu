@@ -54,3 +54,9 @@
 - [Nemzetközi szakmanevek](native-label-validation.md) — a fordítás azonos nevű is lehet; a névegyezés ne rejtsen el kész helyi kategóriákat.
 - [Masterbun eredeti forrás](masterbun-source-parity.md) — eredeti kód és sorrend; a leírásazonosító nem kategóriaazonosító, a román név nem bizonyít román törzsszöveget.
 - [Munkakeresői útmutató](job-seeker-resource-rules.md) — 10 CV és 5 levélminta; helyi mentés, tudatos megosztás és normál kitöltéskor fix márkajelzés.
+- [Munkakeresői tesztek](job-seeker-tests-rules.md) — csak 35 kérdés, 18 mp/kérdés; megszakításkor nincs pontszám, minden indítás újrakevert.
+- [Önkéntes teszteredmények](job-seeker-results.md) — privát alapállapot, eredményenkénti közzététel/elrejtés; csak fiókhoz kötött teljes kör, nem alkalmassági igazolás.
+- [Marketingvideók betöltése](media-loading-policy.md) — a preload none-t az autoplay felülbírálhatja; a szándékos lejátszás lehetőségét meg kell hagyni.
+- [Jóváhagyásbiztos profilcache](profile-cache-privacy.md) — csak nyilvános vetület; írózár és aktuális adatverzió nélkül ne szolgálj ki korábbi profilt vagy eredményt.
+- [Dinamikus képfájlnevek](dynamic-image-filenames.md) — a kért három névminta az aktív ország és a kiválasztott hely, szakma és felhasználó metaadataiból készüljön.
+- [Marketing demo portraits](marketing-demo-portraits.md) — simulated success badges and professional-face grids stay explicitly labeled as examples, never real member activity.

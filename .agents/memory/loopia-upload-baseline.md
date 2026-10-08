@@ -126,3 +126,11 @@ Audit the actual menu-linked clean URL as well as the homepage: some Loopia page
 **Why:** A successful Dutch homepage helper release left the street field unchanged on its separate public master-search page. Testing a guessed hash URL initially missed that page entirely.
 
 **How to apply:** Follow the rendered menu href, verify that page's own HTTPS release marker, and preserve and patch its reviewed entry separately if needed. Wait for asynchronous controls and helper data before classifying a field as missing.
+
+## FTP presence is not public serving
+
+Do not treat a writable domain-named FTP directory as proof that a domain serves it. Verify public asset URLs before claiming a live release.
+
+**Why:** A targeted release verified all FTP hashes while the Italian public asset URLs still returned 404.
+
+**How to apply:** Preserve coming-soon/registration pauses, report unverified targets separately, and establish the actual hosting/document-root mapping before activating or moving a site.

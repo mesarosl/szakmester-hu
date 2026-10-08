@@ -1,0 +1,106 @@
+{
+  "passed": true,
+  "samples": [
+    {
+      "id": "oneletrajz-01",
+      "pages": 1,
+      "editableFormats": [
+        "docx",
+        "doc",
+        "rtf"
+      ],
+      "photoEmbedded": true
+    },
+    {
+      "id": "oneletrajz-02",
+      "pages": 1,
+      "editableFormats": [
+        "docx",
+        "doc",
+        "rtf"
+      ],
+      "photoEmbedded": true
+    },
+    {
+      "id": "oneletrajz-03",
+      "pages": 1,
+      "editableFormats": [
+        "docx",
+        "doc",
+        "rtf"
+      ],
+      "photoEmbedded": true
+    },
+    {
+      "id": "oneletrajz-04",
+      "pages": 2,
+      "editableFormats": [
+        "docx",
+        "doc",
+        "rtf"
+      ],
+      "photoEmbedded": true
+    },
+    {
+      "id": "oneletrajz-05",
+      "pages": 1,
+      "editableFormats": [
+        "docx",
+        "doc",
+        "rtf"
+      ],
+      "photoEmbedded": true
+    },
+    {
+      "id": "oneletrajz-06",
+      "pages": 1,
+      "editableFormats": [
+        "docx",
+        "doc",
+        "rtf"
+      ],
+      "photoEmbedded": true
+    },
+    {
+      "id": "oneletrajz-07",
+      "pages": 1,
+      "editableFormats": [
+        "docx",
+        "doc",
+        "rtf"
+      ],
+      "photoEmbedded": true
+    },
+    {
+      "id": "oneletrajz-08",
+      "pages": 1,
+      "editableFormats": [
+        "docx",
+        "doc",
+        "rtf"
+      ],
+      "photoEmbedded": true
+    },
+    {
+      "id": "oneletrajz-09",
+      "pages": 1,
+      "editableFormats": [
+        "docx",
+        "doc",
+        "rtf"
+      ],
+      "photoEmbedded": true
+    },
+    {
+      "id": "oneletrajz-10",
+      "pages": 1,
+      "editableFormats": [
+        "docx",
+        "doc",
+        "rtf"
+      ],
+      "photoEmbedded": true
+    }
+  ],
+  "legacyAndLettersPreserved": true
+}

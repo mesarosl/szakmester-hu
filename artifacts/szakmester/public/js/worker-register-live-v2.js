@@ -201,6 +201,7 @@
 
   function showAuthenticated(result) {
     identity = result.account && typeof result.account === "object" ? result.account : null;
+    queueMicrotask(() => { loadReferences().catch(() => {}); });
     if (!identity || identity.verified !== true || typeof identity.email !== "string" || !identity.email.trim()) {
       throw new Error("A fiók személyes adatai nem olvashatók be. Jelentkezz be újra.");
     }
@@ -226,6 +227,7 @@
 
   function showSignedOut() {
     identity = null;
+    queueMicrotask(() => { referenceGallery.replaceChildren(); referenceOwner = ""; });
     session.hidden = true;
     profileForm.hidden = true;
     authActions.hidden = false;
@@ -458,7 +460,7 @@
 
   buildIcons();
 
-  async function uploadPhoto(file) {
+  async function uploadPhoto(file, reference = false) {
     if (!identity || !csrf) throw new Error("A fénykép feltöltéséhez előbb jelentkezz be.");
     if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
       throw new Error("Csak JPG, PNG vagy WebP kép fogadható el.");
@@ -468,7 +470,15 @@
     }
     const body = new FormData();
     body.append("photo", file, file.name);
-    const response = await fetch("/php/worker-photo.php", {
+    body.append("imageMetadata", JSON.stringify({
+      countryCode: selectedCountryCodes()[0],
+      province: profileForm.elements.county.value,
+      city: profileForm.elements.city.value.trim(),
+      category: checkedValues("categorySlugs")[0] || "",
+      user_name: profileForm.elements.displayName.value.trim(),
+      visibilityMode: profileForm.querySelector('input[name="visibilityMode"]:checked')?.value,
+    }));
+    const response = await fetch("/php/worker-photo.php" + (reference ? "?kind=reference" : ""), {
       method: "POST",
       credentials: "same-origin",
       headers: { "X-CSRF-Token": csrf },
@@ -481,6 +491,62 @@
     }
     return result.photoId;
   }
+
+  // Optional private work references use the same authenticated optimizer and opaque IDs.
+  const referencePanel = document.createElement("section");
+  referencePanel.className = "worker-private-references";
+  referencePanel.innerHTML = '<h3>Referenciaképek — privát tárhely</h3><p>A képek nem kerülnek automatikusan a nyilvános adatlapra. JPG, PNG vagy WebP; képenként legfeljebb 2 MB.</p><input type="file" accept="image/jpeg,image/png,image/webp" multiple aria-label="Privát referenciaképek feltöltése"><div class="worker-reference-gallery"></div><p class="worker-reference-message" role="status"></p>';
+  profileForm.appendChild(referencePanel);
+  const referenceGallery = referencePanel.querySelector(".worker-reference-gallery");
+  const referenceMessage = referencePanel.querySelector(".worker-reference-message");
+  let referenceOwner = "";
+  async function loadReferences() {
+    const owner = identity?.id || "";
+    if (owner !== referenceOwner) { referenceGallery.replaceChildren(); referenceOwner = owner; }
+    if (!owner) return;
+    const response = await fetch("/php/worker-photo.php?references=1", { cache:"no-store" });
+    const result = await readJson(response);
+    if ((identity?.id || "") !== owner) return;
+    referenceGallery.replaceChildren();
+    for (const row of result.items || []) {
+      const image = document.createElement("img");
+      image.src = row.url;
+      image.alt = "Saját privát referenciakép";
+      image.width = 100; image.height = 100;
+      image.style.cssText = "object-fit:cover;border-radius:8px;margin:8px";
+      const item = document.createElement("div");
+      item.appendChild(image);
+      const remove = document.createElement("button");
+      remove.type = "button"; remove.textContent = "Törlés";
+      remove.addEventListener("click",async()=>{
+        if(!confirm("A privát referenciakép törlése nem állítható vissza. Törlöd?"))return;
+        remove.disabled=true;
+        try{
+          const body=new FormData();body.append("photoId",row.photoId);
+          await readJson(await fetch("/php/worker-photo.php?action=remove-reference",{
+            method:"POST",headers:{"X-CSRF-Token":csrf},body,
+          }));
+          await loadReferences();
+        }catch(error){referenceMessage.textContent=error.message;remove.disabled=false;}
+      });
+      item.appendChild(remove);referenceGallery.appendChild(item);
+    }
+  }
+  referencePanel.querySelector("input").addEventListener("change", async (event) => {
+    const input = event.target;
+    const owner = identity?.id;
+    input.disabled = true;
+    try {
+      for (const file of input.files || []) {
+        if (!owner || identity?.id !== owner) throw new Error("A fiók megváltozott. Indítsd újra a feltöltést.");
+        await uploadPhoto(file, true);
+      }
+      referenceMessage.textContent = "A referenciaképeket privát módon elmentettük.";
+      await loadReferences();
+    } catch (error) { referenceMessage.textContent = error.message || "A feltöltés nem sikerült."; }
+    finally { input.value = ""; input.disabled = false; }
+  });
+  referencePanel.addEventListener("pointerenter", () => { loadReferences().catch(() => {}); }, {once:true});
 
   photoInput.addEventListener("change", async () => {
     const file = photoInput.files?.[0];

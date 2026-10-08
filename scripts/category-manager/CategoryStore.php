@@ -21,10 +21,63 @@ final class CategoryStore {
     }
 
     public function path(string $relative): string {
-        if (str_contains($relative, '..') || !preg_match('~^(?:data|admin-data)(?:-[a-z]{2})?/(?:categories|subcategories|category-pages|worker-professions|worker-profession-specialties|worker-category-pages|category-manager-aliases|category-manager-journal|category-manager-history|map-finder-config)\.json$|^sitemap(?:-category-manager(?:-[a-z]{2})?)?\.xml$~D', $relative)) {
+        $cache = preg_match('~^'.preg_quote($this->admin, '~').'/category-cache-[a-f0-9]{64}\.json$~D', $relative);
+        if (str_contains($relative, '..') || (!$cache && !preg_match('~^(?:data|admin-data)(?:-[a-z]{2})?/(?:categories|subcategories|category-pages|worker-professions|worker-profession-specialties|worker-category-pages|category-manager-aliases|category-manager-journal|category-manager-history|map-finder-config)\.json$|^sitemap(?:-category-manager(?:-[a-z]{2})?)?\.xml$~D', $relative))) {
             throw new RuntimeException('Nem engedélyezett kategóriaállomány.');
         }
         return $this->root . '/' . $relative;
+    }
+
+    /** Shared-lock warm reads; one exclusive rebuild per source revision, not per visitor. */
+    public function cached(string $key, array $dependencies, callable $build): array {
+        $relative = $this->admin . '/category-cache-' . hash('sha256', $key) . '.json';
+        $fingerprint = function () use ($dependencies): string {
+            $states = [];
+            foreach ($dependencies as $relative) {
+                $path = $this->root . '/' . $relative;
+                clearstatcache(true, $path);
+                $stat = @stat($path);
+                $states[$relative] = $stat ? [$stat['ino'], $stat['size'], $stat['mtime'], $stat['ctime']] : null;
+            }
+            return hash('sha256', json_encode($states, JSON_THROW_ON_ERROR));
+        };
+        $lookup = function (string $revision) use ($relative): ?array {
+            $bytes = @file_get_contents($this->path($relative));
+            if ($bytes === false) return null;
+            $record = json_decode($bytes, true);
+            if (!is_array($record) || !is_array($record['value'] ?? null)) {
+                error_log('Category cache invalid; rebuilding.');
+                return null;
+            }
+            return ($record['revision'] ?? null) === $revision ? $record['value'] : null;
+        };
+        $shared = $this->root . '/admin/category-manager';
+        $lock = fopen((is_dir($shared) ? $shared : $this->root . '/' . $this->admin) . '/category-manager.lock', 'c');
+        if (!$lock || !flock($lock, LOCK_SH)) throw new RuntimeException('A kategóriakezelő foglalt.');
+        try {
+            // Recovery must happen exclusively before returning even an older warm record.
+            $pending = glob($this->root . '/admin-data*/category-manager-journal.json') ?: [];
+            $hit = $pending ? null : $lookup($fingerprint());
+        } finally {
+            flock($lock, LOCK_UN);
+            fclose($lock);
+        }
+        if ($hit !== null) {
+            if (PHP_SAPI !== 'cli') header('X-Category-Cache: HIT');
+            return $hit;
+        }
+        return $this->lock(function () use ($lookup, $fingerprint, $relative, $build): array {
+            $revision = $fingerprint();
+            $hit = $lookup($revision);
+            if ($hit !== null) {
+                if (PHP_SAPI !== 'cli') header('X-Category-Cache: HIT');
+                return $hit;
+            }
+            $value = $build();
+            $this->atomic($relative, json_encode(['revision'=>$revision, 'value'=>$value], JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR));
+            if (PHP_SAPI !== 'cli') header('X-Category-Cache: MISS');
+            return $value;
+        });
     }
 
     public function lock(callable $operation): mixed {

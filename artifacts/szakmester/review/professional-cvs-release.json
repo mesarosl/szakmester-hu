@@ -1,0 +1,282 @@
+{
+  "at": "2026-10-08T02:31:29.597Z",
+  "site": "szakmester.hu",
+  "released": [
+    {
+      "name": "job-seeker-resources/oneletrajz-01-profi-matching.pdf",
+      "sha256": "141e73789ee192896aabf58fcac8621a8ae534030c0c577ac876f3d027717e3d",
+      "bytes": 544369
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-01-profi-matching.png",
+      "sha256": "230e52d1bef28586226c0fae1074e2733efc5af416dcbc9720c5b54f25d4ce1f",
+      "bytes": 182573
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-01-profi-matching.docx",
+      "sha256": "e9dd7a64deeb598621079674eab583052cff14142756478b71be0688d37dfbdc",
+      "bytes": 40601
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-01-profi-matching.doc",
+      "sha256": "8a74edb0d04f47d64b966e7ae9a2a989b4d57e3a8569b31fd0013745abe6d694",
+      "bytes": 47616
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-01-profi-matching.rtf",
+      "sha256": "80c2f832f8ddbc46b7910bf5f2c192fb95d7d61743a17aa6beed3b65be4c5c7d",
+      "bytes": 79393
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-02-profi-matching.pdf",
+      "sha256": "89937ee8aafe3f2806fe69be3804ecaacfd305fd9752960bc0b691be7561cf2d",
+      "bytes": 541661
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-02-profi-matching.png",
+      "sha256": "9cd4c944adae44eb4c09e3e3b54fc87ab2e6e875fb9d7400fd3f43c0d950cd01",
+      "bytes": 189551
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-02-profi-matching.docx",
+      "sha256": "f9164e8c52bea98d1b196410f9015e8439888681706988699c1b467391ca619f",
+      "bytes": 38934
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-02-profi-matching.doc",
+      "sha256": "1f4308fe1ed9df9f010f4731072e4477f21dbaf3df0c8c2261956cee56b3d556",
+      "bytes": 45056
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-02-profi-matching.rtf",
+      "sha256": "0a08d3dac3572a46a3a6c1b10fc4a9b77cbaae4be5290d4add77fc5d80ba3ce5",
+      "bytes": 76413
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-03-profi-matching.pdf",
+      "sha256": "c3114d420c11dbd315fa88659895370f7b440719aa6b661f4ba5f984af3afac8",
+      "bytes": 538787
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-03-profi-matching.png",
+      "sha256": "6be02d216364525499a3a6d89cacf31958bd1cb9894fd35c0bef8dbe0f37e311",
+      "bytes": 174884
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-03-profi-matching.docx",
+      "sha256": "7cc481c226f26acb0ae2902879a967b483d7ca0333cdae506489ae30cce6073a",
+      "bytes": 35612
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-03-profi-matching.doc",
+      "sha256": "58e7446ea2f2e64bcbb8d02aff9b0f7679036a8869102fa3812c9bb6559901f5",
+      "bytes": 42496
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-03-profi-matching.rtf",
+      "sha256": "29de7ab35f6acd109a0c52184316455a04bb8c03ee54cda48a55de58a68cf545",
+      "bytes": 69547
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-04-profi-matching.pdf",
+      "sha256": "04dc8de1c3be8333e6213d96ee9d37924ebe8b5ca53867ea3a11e57c979a0419",
+      "bytes": 540601
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-04-profi-matching.png",
+      "sha256": "3270d96aa37239cd30bf4021bcc100c302786bdf21188c580d29bd9957eb6c5a",
+      "bytes": 171577
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-04-profi-matching.docx",
+      "sha256": "834963bfd3b29aeb6e824edc5122fab49d5fa046d35225e53cc6b601dcbf9834",
+      "bytes": 38007
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-04-profi-matching.doc",
+      "sha256": "e870a6cb875e7ee0f294cd3e93c0335179d65528cbd61f6669dfeeca841d07b9",
+      "bytes": 45056
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-04-profi-matching.rtf",
+      "sha256": "611a4b483ec3034acf3ed139c0480ceee815086b19ae39bbafa8992a3c248a64",
+      "bytes": 74451
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-05-profi-matching.pdf",
+      "sha256": "418e3e44747c85a8529d1e370a3b00fb1eb728088f5004a0b4e7d3745a4841c9",
+      "bytes": 542790
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-05-profi-matching.png",
+      "sha256": "952aad4fc5353778e74d8de5ccb7156535f512eef0bf0b4fa8b7360773034819",
+      "bytes": 194117
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-05-profi-matching.docx",
+      "sha256": "0cfc8fee122c103422ff5e883b5ba64f5328cf117123d06491bc4ee2562806f0",
+      "bytes": 38993
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-05-profi-matching.doc",
+      "sha256": "168a6ef8e48d6404656151f29da0eb193bbf422f4ef679c01b217f487f1cec57",
+      "bytes": 45056
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-05-profi-matching.rtf",
+      "sha256": "412aea8908e8174e5ff3d40825e1839d4a33774fafffbd0c68521322204720cf",
+      "bytes": 76509
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-06-profi-matching.pdf",
+      "sha256": "a575cfed42a55db606311edcd5eeb8f535a24366a3579e06e5dca20dc6ade917",
+      "bytes": 536431
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-06-profi-matching.png",
+      "sha256": "3668b0859f9c8a309d311c77be4e03b20b3d0f09df18f1c9fcac6a49e0e8e227",
+      "bytes": 172532
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-06-profi-matching.docx",
+      "sha256": "36eeafe4a00f1ae817fcd89a8e7c23ae26de33bcc55d66544f4a58e4fe6b47bd",
+      "bytes": 38636
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-06-profi-matching.doc",
+      "sha256": "1c14496e0d4942afbebe7562a5c206b06ec766c6b25a0ebf28e384c2a210e01e",
+      "bytes": 45568
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-06-profi-matching.rtf",
+      "sha256": "eb9ab9623362ccd9c3ef9edff65bb62cb62aefe057a2967baaf78e8d0adfe205",
+      "bytes": 75134
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-07-profi-matching.pdf",
+      "sha256": "b2eb68984ff755f7197b1b25b47f87b9d5b16e537f0092ae7dd7c9fba75af8fb",
+      "bytes": 544535
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-07-profi-matching.png",
+      "sha256": "9ed715f9f78f36b9252232e0735daed6e6f4910445012aa49153df96913fcb7a",
+      "bytes": 201705
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-07-profi-matching.docx",
+      "sha256": "8cbd326fe59df97617cfa9907882fd91df023b5d97647ecd565b909ad4eed100",
+      "bytes": 40791
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-07-profi-matching.doc",
+      "sha256": "19941c37633a0f21e3c90f31bfdf35a68e13f120c920c7c8423fd62ad742a25b",
+      "bytes": 47104
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-07-profi-matching.rtf",
+      "sha256": "377d383d7c1155a36752672834dc62604dbc1a78a9b871e7d43b170ba4a8b577",
+      "bytes": 80276
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-08-profi-matching.pdf",
+      "sha256": "6c59a67df670c335a08e9f5017ea7f78871c035c3d5dcd7d8b76a8066f8aec7c",
+      "bytes": 540424
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-08-profi-matching.png",
+      "sha256": "40b7a12b0bc7fe155814790153931cfa0719d70343e6146a7f5df1fbf1f7b442",
+      "bytes": 187662
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-08-profi-matching.docx",
+      "sha256": "b65551b50c92611329b8186fdcbac2451e217e8b81c081fba67f595d6f6531fc",
+      "bytes": 39316
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-08-profi-matching.doc",
+      "sha256": "6da5263c9f15114916a4ffef33a963c5ba784402145ff5d606d15a7a92d24845",
+      "bytes": 46592
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-08-profi-matching.rtf",
+      "sha256": "2398483b378ab143faeec05ba845eb55ec0221097af032aa643b85ebf5b89b67",
+      "bytes": 76854
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-09-profi-matching.pdf",
+      "sha256": "146071fd72bbf9b0052ad99999193fe052111892477504ef0dc053db611d85df",
+      "bytes": 541347
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-09-profi-matching.png",
+      "sha256": "5b0f67e84630023a3bb668b28d0b0bca24a3f5be8ec7248a0fbbd0e6a4c2f2b1",
+      "bytes": 185722
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-09-profi-matching.docx",
+      "sha256": "a16282c5fc60e7729451b20c20474c81021739c1e2f8b5793d633d3f346b8db7",
+      "bytes": 40450
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-09-profi-matching.doc",
+      "sha256": "f524a0721b346492ca8fbcca303aa75404cb482a2d30f4c2b33172e613a8a979",
+      "bytes": 48128
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-09-profi-matching.rtf",
+      "sha256": "0365cc084a667d927f57cf43e33be4268dc333b5c1d15d69502fee4847eed101",
+      "bytes": 79155
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-10-profi-matching.pdf",
+      "sha256": "d29c838ca59cb60a26fc39573bfb53318766e2cc164a9f071643031153315008",
+      "bytes": 543922
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-10-profi-matching.png",
+      "sha256": "2473631e6035753f87b29bc690ca5fe85a7623ab20c9d017904ac6d013c8af7e",
+      "bytes": 202445
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-10-profi-matching.docx",
+      "sha256": "41534dc8677387ba5b07eb8d2e2d047695abdf7e79f01e5f33fb98bea067a1b8",
+      "bytes": 39110
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-10-profi-matching.doc",
+      "sha256": "bf99070f6e29bf4b31785353355ec60e2277fb1440687de58707f339a5cdf2c8",
+      "bytes": 46080
+    },
+    {
+      "name": "job-seeker-resources/oneletrajz-10-profi-matching.rtf",
+      "sha256": "3966a69feed8f364c21c4b9408e19665dfa407aaab00a1bd617079398041f3b4",
+      "bytes": 76953
+    },
+    {
+      "name": "job-seeker-resources/manifest.json",
+      "sha256": "d42048d69ce92ca9ed9683919e4609f3807bf05e42e81c6e2767add00e96636b",
+      "bytes": 10653
+    },
+    {
+      "name": "js/job-seeker-toolkit-v1.js",
+      "sha256": "9bbcd24e775be606bc679005a63b2898e52846329a4618599ae3dc2c019b1cd6",
+      "bytes": 33700
+    },
+    {
+      "name": "index.html",
+      "sha256": "0fb02d3dfbb2c2b4476fad8908eca33ecc230acd13936692dc58be67f623ba0a",
+      "bytes": 475567
+    }
+  ],
+  "protectedFilesUnchanged": [
+    "index.php",
+    ".htaccess",
+    "php/worker-account-core.php",
+    "php/worker-quiz-core.php",
+    "php/public-workers.php",
+    "admin-data/approved-workers.json",
+    "admin-data/pending-munkas.json"
+  ],
+  "legacyPdfsAndLettersPreserved": true,
+  "privateDataUploaded": false
+}

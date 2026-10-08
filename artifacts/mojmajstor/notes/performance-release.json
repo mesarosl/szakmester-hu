@@ -1,0 +1,10 @@
+{
+  "site": "mojmajstor",
+  "files": [
+    "admin/category-manager/CategoryStore.php",
+    "admin/category-manager/CategoryUpdateController.php"
+  ],
+  "videoBundles": 0,
+  "protectedUnchanged": true,
+  "privateDataWrites": false
+}

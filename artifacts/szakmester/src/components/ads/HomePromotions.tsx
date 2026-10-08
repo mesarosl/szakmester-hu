@@ -62,7 +62,7 @@ export function HomePromotions() {
                   <span className="promotions-pill">{label}</span>
                   {media && <div className="mt-4">
                     {item.mediaType === "video"
-                      ? <video src={media} controls playsInline preload="metadata" aria-label={`Videó: ${item.title}`} />
+                      ? <video src={media} controls playsInline preload="none" aria-label={`Videó: ${item.title}`} />
                       : <img src={media} alt={item.title} loading="lazy" />}
                   </div>}
                   <h3>{item.title}</h3>
@@ -86,7 +86,7 @@ export function HomePromotions() {
                 {promotion.metaDescription && <meta itemProp="description" content={promotion.metaDescription} />}
                 {promotion.metaKeywords && <meta itemProp="keywords" content={promotion.metaKeywords} />}
                 {promotion.mediaType === "video"
-                  ? <video src={media} controls playsInline preload="metadata" aria-label={promotion.title} />
+                  ? <video src={media} controls playsInline preload="none" aria-label={promotion.title} />
                   : <img src={media} alt={promotion.altText || promotion.title} loading="lazy" itemProp="image" />}
                 <h3>{promotion.title}</h3>
                 <p>{promotion.body}</p>

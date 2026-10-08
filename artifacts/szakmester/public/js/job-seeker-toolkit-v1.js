@@ -91,7 +91,7 @@
   function fetchManifest(force) {
     if (cachedManifest && !force) return Promise.resolve(cachedManifest);
     if (loadingPromise && !force) return loadingPromise;
-    var manifestUrl = new URL('job-seeker-resources/manifest.json', baseUrl).href;
+    var manifestUrl = new URL('job-seeker-resources/manifest.json?v=matching-cvs-3', baseUrl).href;
     loadingPromise = fetch(manifestUrl, { credentials: 'same-origin', cache: force ? 'reload' : 'default' })
       .then(function (response) {
         if (!response.ok) throw new Error('A fájlok listája most nem érhető el. Ellenőrizd a kapcsolatot, majd próbáld újra.');
@@ -104,12 +104,21 @@
         }
         var allItems = manifest.cv.concat(manifest.letters);
         if (!allItems.every(function (item) {
-          return item && typeof item === 'object' &&
+          var valid = item && typeof item === 'object' &&
             typeof item.id === 'string' &&
             typeof item.title === 'string' &&
             typeof item.pdf === 'string' &&
             typeof item.preview === 'string' &&
             (item.subtitle === undefined || typeof item.subtitle === 'string');
+          if (!valid) return false;
+          if (item.docx || item.doc || item.rtf) {
+            if (item.formatSet !== 'matching' || item.pdfEditable !== true) return false;
+            var stem = item.preview.replace(/\.png$/, '');
+            return ['pdf', 'docx', 'doc', 'rtf'].every(function (format) {
+              return item[format] === stem + '.' + format && assetUrl(item[format]);
+            });
+          }
+          return true;
         })) {
           throw new Error('Egy dokumentumminta adatai hiányosak. Próbáld újra később.');
         }
@@ -187,8 +196,10 @@
   function renderDocumentSets(target, manifest) {
     target.replaceChildren();
     var cvSection = el('section', 'jst-section');
+    cvSection.id = 'jst-cv-gallery';
+    cvSection.tabIndex = -1;
     cvSection.setAttribute('aria-labelledby', 'jst-cv-heading');
-    var cvHeading = sectionHeading('10 szerkeszthető PDF-minta', 'Önéletrajz, ami rólad szól', 'Válassz egy letisztult kiindulópontot. A mintákban szereplő összes kitalált adatot cseréld le a saját, valós adataidra.', '10 minta');
+    var cvHeading = sectionHeading('10 szerkeszthető CV-minta', 'Önéletrajz, ami rólad szól', 'Válassz egy kiindulópontot. A színes minták Wordben és Pagesben is szerkeszthetők; a kitölthető PDF-ek továbbra is elérhetők.', '10 minta');
     cvHeading.querySelector('h3').id = 'jst-cv-heading';
     cvSection.appendChild(cvHeading);
     var cvGrid = el('div', 'jst-doc-grid');
@@ -319,20 +330,67 @@
       else copy.appendChild(el('p', '', kind === 'cv'
         ? 'Töltsd le a PDF-et, majd helyben, a saját eszközödön töltsd ki.'
         : 'Válaszd a helyzetedhez illő mintát, és személyre szabás után helyben mentsd el.'));
-      var pdfUrl = assetUrl(item.pdf);
-      if (pdfUrl) {
-        var download = el('a', 'jst-download', 'PDF letöltése');
-        download.href = pdfUrl;
-        download.setAttribute('download', '');
-        download.setAttribute('rel', 'noopener');
-        download.setAttribute('target', '_blank');
-        copy.appendChild(download);
+      if (kind === 'cv' && item.designLabel) {
+        copy.appendChild(el('p', 'jst-design-label', item.designLabel + ' · szerkeszthető Word/Pages sablon'));
+      }
+      var formats = el('div', 'jst-download-options');
+      function addDownload(field, label, className) {
+        var url = assetUrl(item[field]);
+        if (!url) return false;
+        var link = el('a', className || 'jst-download-option', label);
+        link.href = url;
+        link.setAttribute('data-template-id', item.id);
+        link.setAttribute('data-template-format', field);
+        link.setAttribute('download', '');
+        link.setAttribute('rel', 'noopener');
+        link.setAttribute('target', '_blank');
+        formats.appendChild(link);
+        return true;
+      }
+      var hasNewCv = kind === 'cv' && (item.docx || item.doc || item.rtf);
+      if (hasNewCv) {
+        addDownload('docx', 'Word / Mac · DOCX', 'jst-download jst-download-primary');
+        addDownload('doc', 'Régebbi Word · DOC', 'jst-download-option');
+        addDownload('rtf', 'Mac / TextEdit · RTF', 'jst-download-option');
+        addDownload('pdf', item.pdfEditable ? 'Ugyanez a minta · kitölthető PDF' : 'Színes nyomtatási PDF', 'jst-download-option jst-download-pdf');
       } else {
-        var missing = el('p', 'jst-state-error', 'Ehhez a mintához nem érhető el letöltési hivatkozás.');
-        copy.appendChild(missing);
+        addDownload('pdf', 'PDF letöltése', 'jst-download jst-download-primary');
+      }
+      if (formats.childNodes.length) copy.appendChild(formats);
+      else copy.appendChild(el('p', 'jst-state-error', 'Ehhez a mintához nem érhető el letöltési hivatkozás.'));
+      if (hasNewCv) {
+        copy.appendChild(el('p', 'jst-design-label', 'Minden fenti formátum az itt látható önéletrajzhoz tartozik.'));
+        if (item.legacyPdf && item.legacyPreview) {
+          var older = el('button', 'jst-download-option', 'Korábbi PDF-minta · saját előnézet megnyitása');
+          older.type = 'button';
+          older.addEventListener('click', function () {
+            openDocumentModal({
+              id: item.id + '-legacy',
+              title: item.title + ' – korábbi PDF-változat',
+              subtitle: 'Ez a korábbi elrendezés. Az itt látható PDF-minta tölthető le és tölthető ki.',
+              pdf: item.legacyPdf,
+              preview: item.legacyPreview
+            }, kind);
+          });
+          copy.appendChild(older);
+        }
       }
 
-      addListBlock(copy, 'Kitöltés és offline mentés', [
+      if (kind === 'cv' && hasNewCv) {
+        addListBlock(copy, 'Word és Mac · saját gépen szerkeszd', [
+          'DOCX-ben a nevet, elérhetőségeket, fényképet és az összes szöveget közvetlenül szerkesztheted. A portré opcionális: Wordben kattints a képre, majd Kép módosítása vagy törlés; Pagesben jelöld ki és töröld vagy cseréld le.',
+          'A munkatapasztalat minden blokkja külön tartalmazza a Kezdés, Befejezés, Munkahely, Helyszín, Munkakör és Feladatok és eredmények mezőket. További álláshoz másold le a teljes munkatapasztalat-blokkot.',
+          'Mac / Pages: nyisd meg a letöltött Word-fájlt Pagesben. Mentsd a Mac helyi mappájába a Fájl > Mentés menüvel; ha saját Pages-dokumentumot szeretnél, a Maceden ments .pages formátumban. PDF-hez válaszd a Fájl > Exportálás > PDF, szerkeszthető Wordhöz a Fájl > Exportálás > Word lehetőséget.',
+          'Windows / Word: nyisd meg a DOCX-et, cseréld le a mintaadatokat, majd Fájl > Mentés másként segítségével ments új példányt a saját gépedre. A DOCX Wordben és Apple Pagesben is szerkeszthető; az RTF széles körben megnyitható alternatíva.',
+          item.pdfEditable ? 'A PDF is ugyanezt a kiválasztott mintát tartalmazza, kitölthető szövegmezőkkel. Adobe Acrobat Readerben, Edge-ben vagy Macen Előnézetben töltsd ki, majd ments helyi másolatot. A mezők helye és mérete rögzített: hosszabb szövegnél ellenőrizd a mentett és nyomtatott változatot. A fénykép cseréjéhez és új munkatapasztalat-blokkok hozzáadásához a Word/Pages változatot használd.' : 'A színes PDF nyomtatásra készült; szövegszerkesztésre a Word/Pages fájlt használd.',
+          'A portré személyes döntés, nem feltétel. Ha használsz képet, válassz friss, professzionális fotót; ha nem szeretnél fényképet, töröld az opcionális képet.'
+        ]);
+        addListBlock(copy, 'Minta, nem hivatalos EU-sablon', [
+          'A tartalom kitalált példa, nem Europass-minősítés és nem EU-tanúsítvány. A tagolt, fordított időrendet és lényegre törő, releváns eredményeket bemutató szerkezetet az európai szakmai önéletrajzok bevett útmutatásai ihlették.',
+          'Tartsd önéletrajzodat általában egy-két A4-es oldalon. Minden mintanevet, munkahelyet, dátumot, elérhetőséget, portrét és állítást cseréld valós, rád illő információra.',
+          'A „Dolgozzunk együtt! www.szakmester.hu” lábléc normál, szerkeszthető dokumentumszöveg — nem kitöltőmező és nem ígérjük, hogy eltávolíthatatlan.'
+        ]);
+      } else addListBlock(copy, 'Kitöltés és offline mentés', [
         'Saját adataid megadása után töröld a kitölthető mintajelölést és a mintaadatokra utaló lábjegyzeteket is: kattints a szövegmezőbe, jelöld ki a szöveget és töröld. A „Dolgozzunk együtt! www.szakmester.hu” márkajelzés viszont a lap állandó része, nem kitöltőmező.',
         'Windows: a letöltött fájlt Microsoft Edge-ben vagy Adobe Acrobat Readerben nyisd meg. Töltsd ki, majd Ctrl+S segítségével ments új példányt az Ez a gép helyi Letöltések mappájába, ne OneDrive-ba vagy Adobe-felhőbe. Nyomtatáshoz a Microsoft Print to PDF használható.',
         'MacBook vagy Mac: az Előnézet (Preview) alkalmazásban töltsd ki, majd Cmd+S segítségével ments másolatot a gép helyi Letöltések mappájába, ne iCloud Drive-ba. A Fájl > Nyomtatás > PDF menüvel készíthetsz végleges PDF-másolatot.',
@@ -342,14 +400,14 @@
       ]);
       addListBlock(copy, 'A mintát személyre kell szabni', [
         'Minden kitalált nevet, elérhetőséget, dátumot, munkahelyet, készséget és példát cserélj le a saját, valós adataidra, vagy töröld, ha nem rád vonatkozik.',
-        'A PDF kitölthető mezői helyben szerkeszthetők. A márka és a rögzített oldalelrendezés nem kitölthető mező; összetettebb PDF-szerkesztés módosíthatja a megjelenést, ezért ezt ne tekintsd abszolút védelemnek.',
-        'A fájl nem tartalmaz makrót, JavaScriptet vagy jelszavas védelmet. Használj naprakész, megbízható PDF-olvasót.'
+        hasNewCv ? 'A Word/Pages fájl szövege és képe szerkeszthető. A kiválasztott minta PDF-jének szövegmezői is helyben kitölthetők; a PDF fényképe és oldaltördelése rögzített.' : 'A PDF kitölthető mezői helyben szerkeszthetők. A márka és a rögzített oldalelrendezés nem kitölthető mező; összetettebb PDF-szerkesztés módosíthatja a megjelenést.',
+        'A fájl nem tartalmaz makrót, JavaScriptet vagy jelszavas védelmet. Használj naprakész, megbízható dokumentumszerkesztőt.'
       ]);
       addListBlock(copy, 'Adatvédelem — maradjon nálad', [
         'A kitöltött önéletrajzot ne töltsd fel erre az oldalra, és ne küldd be véletlenszerű weboldalakra vagy felhőszolgáltatásba.',
         'Csak akkor oszd meg, ha tudatosan jelentkezel, és ellenőrizted, hogy megbízható munkáltató kéri. A kérés önmagában nem jelenti, hogy minden adatot át kell adnod.',
         'Ne szerepeljen benne bankszámla- vagy kártyaadat, PIN, CVV, jelszó, személyazonosító szám, TAJ- vagy adóazonosító jel, okmánymásolat vagy okmányszám, teljes lakcím, érzékeny egészségügyi, vallási vagy családi adat.',
-        'Születési dátumot és fényképet alapértelmezés szerint ne adj meg. Banki adatot kizárólag később, ellenőrzött és biztonságos HR-folyamatban adj meg, ha valóban szükséges.'
+        'Születési dátumot alapértelmezés szerint ne adj meg. A fénykép opcionális, személyes döntés — nem kötelező elem. Banki adatot kizárólag később, ellenőrzött és biztonságos HR-folyamatban adj meg, ha valóban szükséges.'
       ], true);
       layout.appendChild(copy);
       content.appendChild(layout);
@@ -419,6 +477,138 @@
     var root = el('section', 'js-toolkit');
     root.id = ROOT_ID;
     root.setAttribute('aria-label', 'Munkakeresői önéletrajz- és jelentkezési útmutató');
+    var hub = el('section', 'jst-career-hub');
+    hub.setAttribute('aria-label', 'Önéletrajz-sablonok és készségfelmérő');
+    var hubInner = el('div', 'jst-wrap jst-career-hub-inner');
+    function createHubCard(kind, title, description, imagePath, imageAlt, buttonLabel, targetId, bar) {
+      var card = el('article', 'jst-hub-card jst-hub-card-' + kind);
+      if (bar) {
+        var timerLabel = el('div', 'jst-hub-timer-label');
+        timerLabel.appendChild(el('span', '', '18 mp / kérdés'));
+        timerLabel.appendChild(el('span', '', 'A számláló a teszt indításakor indul'));
+        card.appendChild(timerLabel);
+        var meter = el('div', 'jst-hub-progress');
+        meter.setAttribute('role', 'img');
+        meter.setAttribute('aria-label', 'Illusztrációs idősáv: 18 másodperc kérdésenként. A számláló a teszt indításakor indul.');
+        var fill = el('span', 'jst-hub-progress-fill');
+        meter.appendChild(fill);
+        card.appendChild(meter);
+      }
+      var cardMain = el('div', 'jst-hub-card-main');
+      var figure = el('div', 'jst-hub-photo');
+      figure.setAttribute('aria-label', 'Fiktív illusztráció');
+      var fallback = el('span', 'jst-hub-photo-fallback', kind === 'cv' ? 'CV' : '18');
+      fallback.setAttribute('aria-hidden', 'true');
+      figure.appendChild(fallback);
+      var imageUrl = assetUrl(imagePath);
+      if (imageUrl) {
+        var photo = document.createElement('img');
+        photo.src = imageUrl;
+        photo.alt = imageAlt;
+        photo.loading = 'lazy';
+        photo.decoding = 'async';
+        photo.addEventListener('load', function () { fallback.hidden = true; }, { once: true });
+        photo.addEventListener('error', function () {
+          photo.remove();
+          fallback.hidden = false;
+          figure.classList.add('jst-hub-photo-missing');
+        }, { once: true });
+        figure.appendChild(photo);
+      } else {
+        figure.classList.add('jst-hub-photo-missing');
+      }
+      cardMain.appendChild(figure);
+      var copy = el('div', 'jst-hub-copy');
+      copy.appendChild(el('p', 'jst-hub-kicker', kind === 'cv' ? 'SZAKMESTER KARRIER' : 'TUDÁS ÉS GYAKORLÁS'));
+      copy.appendChild(el('h3', '', title));
+      copy.appendChild(el('p', 'jst-hub-description', description));
+      cardMain.appendChild(copy);
+      card.appendChild(cardMain);
+      var action = el('button', 'jst-hub-cta', buttonLabel);
+      action.type = 'button';
+      action.setAttribute('aria-controls', targetId);
+      var status = el('div', 'jst-hub-navigation-status');
+      status.hidden = true;
+      status.setAttribute('role', 'status');
+      status.setAttribute('aria-live', 'polite');
+      var pollTimer = 0;
+      var attempts = 0;
+      function locateTarget() {
+        window.clearTimeout(pollTimer);
+        attempts = 0;
+        status.hidden = false;
+        status.replaceChildren(el('span', '', 'A megfelelő rész betöltése…'));
+        function seek() {
+          var target = document.getElementById(targetId);
+          if (target) {
+            window.clearTimeout(pollTimer);
+            status.replaceChildren(el('span', '', 'A megfelelő rész megnyitása…'));
+            window.setTimeout(function () {
+              if (!document.contains(target)) {
+                locateTarget();
+                return;
+              }
+              var focusTarget = targetId === 'jst-quiz-v1'
+                ? target.querySelector('h1, h2, h3, [tabindex]')
+                : target;
+              if (!focusTarget) focusTarget = target;
+              if (!focusTarget.hasAttribute('tabindex') && !/^(A|BUTTON|INPUT|SELECT|TEXTAREA)$/.test(focusTarget.tagName)) {
+                focusTarget.setAttribute('tabindex', '-1');
+              }
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              focusTarget.focus({ preventScroll: true });
+              window.setTimeout(function () { status.hidden = true; }, 1200);
+            }, 80);
+            return;
+          }
+          attempts += 1;
+          if (attempts < 16) {
+            pollTimer = window.setTimeout(seek, 350);
+            return;
+          }
+          status.replaceChildren(
+            el('span', '', kind === 'cv'
+              ? 'A sablonlista még nem érhető el. Próbáld újra néhány pillanat múlva.'
+              : 'A gyakorlóteszt még nem érhető el. Próbáld újra néhány pillanat múlva.')
+          );
+          var retry = el('button', 'jst-hub-retry', 'Újrapróbálás');
+          retry.type = 'button';
+          retry.addEventListener('click', locateTarget);
+          status.appendChild(retry);
+        }
+        seek();
+      }
+      action.addEventListener('click', locateTarget);
+      card.appendChild(action);
+      card.appendChild(status);
+      var caption = el('p', 'jst-hub-caption', 'Fiktív illusztrációk — nem regisztrált munkakeresői profilok.');
+      card.appendChild(caption);
+      return card;
+    }
+    hubInner.appendChild(createHubCard(
+      'cv',
+      'Önéletrajz, a saját történetedhez',
+      'Válassz a 10 önéletrajz- és 5 motivációslevél-minta közül. DOCX, DOC és RTF formátumokkal Wordhöz, Pageshez és TextEdithez; a kiválasztott mintának megfelelő, kitölthető PDF is elérhető. A megjelenés, a betűkészlet és az oldaltörések programonként eltérhetnek; a PDF rögzített elrendezésű.',
+      'job-seeker-resources/career-cv-professional.jpg',
+      'Fiktív illusztráció egy önéletrajzán dolgozó szakemberről',
+      'ÖNÉLETRAJZ SABLONOK LETÖLTÉSE (WORD / MAC)',
+      'jst-cv-gallery',
+      false
+    ));
+    hubInner.appendChild(createHubCard(
+      'assessment',
+      'Tudd meg, mi megy biztosan',
+      'Válassz egy témakört a gyakorlótesztben. Kérdésenként 18 másodperc áll rendelkezésre; a visszaszámlálás csak a teszt tényleges indításakor kezdődik.',
+      'job-seeker-resources/career-assessment-focus.jpg',
+      'Fiktív illusztráció egy feladatára figyelő szakemberről',
+      'INDÍTSA EL A 18 MÁSODPERCES GYAKORLÓTESZTET',
+      'jst-quiz-v1',
+      true
+    ));
+    hub.appendChild(hubInner);
+    var hubCaption = el('p', 'jst-career-hub-caption', 'A gyakorlóteszt önkéntes, nem minősített vizsga vagy munkáltatói eredmény.');
+    hub.appendChild(hubCaption);
+    root.appendChild(hub);
     var hero = el('header', 'jst-hero');
     var heroInner = el('div', 'jst-wrap jst-hero-inner');
     heroInner.appendChild(el('p', 'jst-kicker', 'Szakmester.hu · Munkakeresőknek'));

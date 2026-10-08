@@ -1,4 +1,4 @@
-import { pgTable, text, serial, integer, timestamp, boolean, real, jsonb, uniqueIndex } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, integer, timestamp, boolean, real, jsonb, uniqueIndex, index } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod/v4";
 
@@ -21,7 +21,15 @@ export const szakmesterCategoriesTable = pgTable("szakmester_categories", {
   localizations: jsonb("localizations").notNull().default({}),
   expansionKey: text("expansion_key"),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
-}, (table) => [uniqueIndex("szakmester_categories_expansion_key_unique").on(table.expansionKey)]);
+}, (table) => [
+  uniqueIndex("szakmester_categories_expansion_key_unique").on(table.expansionKey),
+  index("szakmester_categories_name_idx").on(table.name),
+  index("szakmester_categories_name_hu_idx").on(table.nameHu),
+  index("szakmester_categories_name_pl_idx").on(table.namePl),
+  index("szakmester_categories_name_de_idx").on(table.nameDe),
+  index("szakmester_categories_localized_names_gin").using("gin", table.localizedNames),
+  index("szakmester_categories_active_sort_idx").on(table.isActive, table.sortOrder, table.id),
+]);
 
 // Additive hierarchy: existing category IDs, slugs and the three groups stay intact.
 export const szakmesterSubcategoriesTable = pgTable("szakmester_subcategories", {
@@ -41,6 +49,10 @@ export const szakmesterSubcategoriesTable = pgTable("szakmester_subcategories", 
 }, (table) => [
   uniqueIndex("szakmester_subcategory_parent_slug").on(table.parentId, table.slug),
   uniqueIndex("szakmester_subcategories_expansion_key_unique").on(table.expansionKey),
+  index("szakmester_subcategories_slug_idx").on(table.slug),
+  index("szakmester_subcategories_name_idx").on(table.name),
+  index("szakmester_subcategories_localized_names_gin").using("gin", table.localizedNames),
+  index("szakmester_subcategories_active_sort_idx").on(table.isActive, table.sortOrder, table.id),
 ]);
 
 export const insertSubcategorySchema = createInsertSchema(szakmesterSubcategoriesTable).omit({ id: true });

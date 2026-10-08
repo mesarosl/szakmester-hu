@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__ . '/master-onboarding-core.php';
+require_once __DIR__ . '/image-upload-context.php';
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store, private');
@@ -18,6 +19,8 @@ function masterOnboardingMediaList(array $media): array
 {
     return array_map(static fn(array $item): array => [
         'id' => $item['id'], 'kind' => $item['kind'],
+        'filename' => basename($item['file']),
+        'filenamePending' => ($item['namingPending'] ?? false) || !str_contains($item['file'], '/'),
         'url' => '/php/master-onboarding.php?action=media&id=' . rawurlencode($item['id']),
     ], array_values($media));
 }
@@ -46,7 +49,7 @@ try {
         });
         if (!$found || !is_file($found)) masterOnboardingJson(404, ['error' => 'A kép nem található.']);
         header('Content-Type: image/webp');
-        header('Content-Disposition: inline; filename="hirdetesi-kep.webp"');
+        header('Content-Disposition: inline; filename="' . basename($found) . '"');
         readfile($found);
         exit;
     }
@@ -209,39 +212,37 @@ try {
             || ($file['size'] ?? 0) > 8 * 1024 * 1024 || !is_uploaded_file($file['tmp_name'] ?? '')) {
             masterOnboardingJson(422, ['error' => 'Legfeljebb 8 MB-os JPEG-, PNG- vagy WebP-képet töltsön fel.']);
         }
-        if (!function_exists('imagewebp')) throw new RuntimeException('A szerver képtömörítése nem érhető el. A képet nem mentettük.');
         $dimensions = @getimagesize($file['tmp_name']);
-        if (!$dimensions || !in_array($dimensions['mime'] ?? '', ['image/jpeg', 'image/png', 'image/webp'], true)
-            || $dimensions[0] * $dimensions[1] > 24000000) {
-            masterOnboardingJson(422, ['error' => 'Nem támogatott kép vagy túl nagy képfelbontás (legfeljebb 24 megapixel).']);
+        if (!$dimensions || !in_array($dimensions['mime'] ?? '', ['image/jpeg','image/png','image/webp'],true)) {
+            throw new InvalidArgumentException('JPEG-, PNG- vagy WebP-képet töltsön fel.');
         }
-        $image = @imagecreatefromstring(file_get_contents($file['tmp_name']));
-        if (!$image) masterOnboardingJson(422, ['error' => 'A kép nem olvasható.']);
-        $scale = min(1, 1600 / max($dimensions[0], $dimensions[1]));
-        $canvas = imagecreatetruecolor(max(1, (int)round($dimensions[0] * $scale)), max(1, (int)round($dimensions[1] * $scale)));
-        imagealphablending($canvas, false);
-        imagesavealpha($canvas, true);
-        imagecopyresampled($canvas, $image, 0, 0, 0, 0, imagesx($canvas), imagesy($canvas), $dimensions[0], $dimensions[1]);
-        imagedestroy($image);
-        try {
-            $media = masterOnboardingWithDraft($account['id'], static function (array &$state, string $directory) use ($kind, $canvas): array {
+        $webp = ImageOptimizer::encode($file['tmp_name']);
+        $metadata = json_decode((string)($request['imageMetadata'] ?? '{}'), true);
+        if (!is_array($metadata)) throw new InvalidArgumentException('Invalid image metadata.');
+        $context = imageUploadContext($metadata, 'master');
+        $media = masterOnboardingWithDraft($account['id'], static function (array &$state, string $directory) use ($kind, $webp, $context): array {
                 $count = count(array_filter($state['media'], static fn(array $row): bool => $row['kind'] === $kind));
                 if ($count >= ($kind === 'logo' ? 1 : 8)) throw new InvalidArgumentException('A képkeret megtelt. Előbb távolítson el egy korábbi képet.');
                 $id = bin2hex(random_bytes(16));
                 $filename = $id . '.webp';
-                if (!imagewebp($canvas, $directory . '/' . $filename, 82)) throw new RuntimeException('A kép mentése nem sikerült.');
+                if ($context !== null) {
+                    if (!mkdir($directory . '/' . $id, 0700)) throw new RuntimeException('A privát képmappa nem hozható létre.');
+                    $filename = $id . '/' . ImageOptimizer::filename('master', $context);
+                }
+                if (file_put_contents($directory . '/' . $filename, $webp) !== strlen($webp)) throw new RuntimeException('A kép mentése nem sikerült.');
                 chmod($directory . '/' . $filename, 0600);
                 $state['media'][] = ['id' => $id, 'kind' => $kind, 'file' => $filename];
                 return [$state['media'], true];
             });
-        } finally { imagedestroy($canvas); }
         masterOnboardingJson(200, ['media' => masterOnboardingMediaList($media)]);
     }
     if ($action === 'remove') {
         $id = is_string($request['id'] ?? null) ? $request['id'] : '';
-        $media = masterOnboardingWithDraft($account['id'], static function (array &$state, string $directory) use ($id): array {
+        $removedFile = null;
+        $media = masterOnboardingWithDraft($account['id'], static function (array &$state, string $directory) use ($id, &$removedFile): array {
             foreach ($state['media'] as $index => $row) {
                 if ($row['id'] === $id) {
+                    $removedFile = $row['file'];
                     // Delete membership atomically first; orphaned private bytes are harmless.
                     unset($state['media'][$index]);
                     $state['media'] = array_values($state['media']);
@@ -251,7 +252,10 @@ try {
             throw new InvalidArgumentException('A kép nem tartozik ehhez a fiókhoz.');
         });
         $directory = masterOnboardingDirectory($account['id']);
-        if (preg_match('/^[a-f0-9]{32}$/D', $id) === 1) @unlink($directory . '/' . $id . '.webp');
+        if (preg_match('/^[a-f0-9]{32}$/D', $id) === 1 && is_string($removedFile)) {
+            @unlink($directory . '/' . $removedFile);
+            @rmdir($directory . '/' . $id);
+        }
         masterOnboardingJson(200, ['media' => masterOnboardingMediaList($media)]);
     }
     masterOnboardingJson(404, ['error' => 'Ismeretlen űrlapművelet.']);
