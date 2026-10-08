@@ -12,7 +12,7 @@
     "300x250": "sidebar", "300x600": "sidebar", "320x50": "mobile",
     "320x100": "mobile", "336x280": "interstitial"
   };
-  const ownedSelector = ".managed-banner-slot[data-banner-studio-live]:not([data-network-ad-slider])";
+  const ownedSelector = ".managed-banner-slot[data-banner-studio-live]";
   let banners = null;
   let activeRoute = "";
   let pending = false;
@@ -96,6 +96,7 @@
 
   function recordForPosition(route, position) {
     if (position === 2 && route === "/" && window.NetworkSurfaceRecord) return window.NetworkSurfaceRecord;
+    if (position === 1 && window.NetworkAdRecord) return window.NetworkAdRecord.active ? window.NetworkAdRecord : null;
     if (!Array.isArray(banners)) return null;
     const studio = matchingRecord(banners, "studio", position, route);
     if (studio) return studio;
@@ -124,12 +125,12 @@
     shell.className = "managed-banner-slot";
     shell.dataset.slotNumber = String(position);
     shell.dataset.bannerStudioLive = "true";
-    shell.setAttribute("aria-label", "Loc de publicitate " + position);
+    shell.setAttribute("aria-label", "Hirdetési hely " + position);
     shell.setAttribute("itemscope", "");
     shell.setAttribute("itemtype", "https://schema.org/Advertisement");
 
     const banner = document.createElement("div");
-    banner.className = "managed-banner managed-banner--" + design + "  managed-banner--" + placement;
+    banner.className = "managed-banner managed-banner--" + design + " managed-banner--" + placement;
     banner.dataset.align = align;
     banner.dataset.extraAlign = alignments.has(record.studioExtraAlign) ? record.studioExtraAlign : "left";
     if (Number.isInteger(width) && width >= 280 && width <= 1600) banner.style.setProperty("--sb-width", width + "px");
@@ -143,7 +144,7 @@
       if (youtubeId) {
         const frame = document.createElement("iframe");
         frame.src = "https://www.youtube-nocookie.com/embed/" + youtubeId;
-        frame.title = usableText(record.title) || "Video publicitar";
+        frame.title = usableText(record.title) || "Hirdetési videó";
         frame.loading = "lazy";
         frame.referrerPolicy = "strict-origin-when-cross-origin";
         frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
@@ -152,7 +153,7 @@
       } else {
         const image = document.createElement("img");
         image.src = imageUrl;
-        image.alt = usableText(record.altText) || usableText(record.title) || usableText(record.name) || "Imaginea anunțului";
+        image.alt = usableText(record.altText) || usableText(record.title) || usableText(record.name) || "Hirdetés képe";
         image.loading = "lazy";
         image.setAttribute("itemprop", "image");
         media.appendChild(image);
@@ -162,8 +163,8 @@
 
     const copy = document.createElement("div");
     copy.className = "managed-banner__copy";
-    const eyebrow = addTextElement(copy, "span", "managed-banner__eyebrow", usableText(record.name) || "Anunț");
-    eyebrow.setAttribute("aria-label", "Anunț");
+    const eyebrow = addTextElement(copy, "span", "managed-banner__eyebrow", usableText(record.name) || "Hirdetés");
+    eyebrow.setAttribute("aria-label", "Hirdetés");
     addTextElement(copy, "h2", "managed-banner__title", usableText(record.title));
     const body = addTextElement(copy, "div", "managed-banner__body", "");
     if (window.SzakmesterBannerText) window.SzakmesterBannerText.render(body, usableText(record.body));
@@ -172,7 +173,7 @@
 
     const destination = validBannerUrl(record.linkUrl, false)
       || (typeof record.contactEmail === "string" ? validBannerUrl("mailto:" + record.contactEmail, false) : null);
-    const ctaText = usableText(record.studioCta) || (destination ? "Vezi detalii" : "");
+    const ctaText = usableText(record.studioCta) || (destination ? "Részletek megtekintése" : "");
     if (destination && ctaText) {
       const cta = addTextElement(copy, "a", "managed-banner__cta", ctaText);
       cta.href = destination;
@@ -182,9 +183,9 @@
       }
     }
     [
-      ["nume", usableText(record.metaTitle) || usableText(record.title) || usableText(record.name)],
+      ["name", usableText(record.metaTitle) || usableText(record.title) || usableText(record.name)],
       ["headline", usableText(record.metaTitle) || usableText(record.title)],
-      ["descriere", usableText(record.metaDescription)],
+      ["description", usableText(record.metaDescription)],
       ["keywords", usableText(record.metaKeywords)]
     ].forEach(([property, content]) => {
       if (!content) return;
@@ -215,9 +216,9 @@
           return expected && expected === mediaUrl && usableText(row.title) === usableText(heading.textContent);
         }) : null;
       const fields = record ? [
-        ["nume", usableText(record.metaTitle) || usableText(record.title)],
+        ["name", usableText(record.metaTitle) || usableText(record.title)],
         ["headline", usableText(record.metaTitle) || usableText(record.title)],
-        ["descriere", usableText(record.metaDescription)],
+        ["description", usableText(record.metaDescription)],
         ["keywords", usableText(record.metaKeywords)]
       ].filter(([, value]) => value) : [];
       const key = record ? JSON.stringify([record.id, fields]) : "";
@@ -320,6 +321,13 @@
   }
 
   function placeOtherSlot(root, slot, position) {
+    const route = location.hash.indexOf("#/") === 0 ? location.hash.slice(1) : location.pathname;
+    const careerTarget = /\/munkat-keresok\/?(?:[?#]|$)/.test(route)
+      ? document.querySelector("[data-jst-contact-banner]") : null;
+    if (careerTarget) {
+      if (slot.parentNode !== careerTarget) careerTarget.appendChild(slot);
+      return true;
+    }
     const children = directContentChildren(root);
     if (!children.length) return false;
     if (position === 1) {
@@ -359,7 +367,7 @@
       return;
     }
     const regions = document.querySelectorAll(
-      ".banner-region--top, .banner-region--middle, .banner-region--bottom,  " +
+      ".banner-region--top, .banner-region--middle, .banner-region--bottom, " +
       '[data-testid="region-banners-top"], [data-testid="region-banners-middle"], [data-testid="region-banners-bottom"]'
     );
     regions.forEach((region) => {
@@ -390,7 +398,7 @@
       text.dataset.bannerStudioErrorText = "true";
       const retry = document.createElement("button");
       retry.type = "button";
-      retry.textContent = "Încearcă din nou";
+      retry.textContent = "Újrapróbálás";
       retry.style.cssText = "margin-left:10px;border:0;background:#f97316;color:#14223c;padding:5px 8px;font-weight:700;cursor:pointer";
       retry.addEventListener("click", () => { void fetchBanners(); });
       errorPanel.append(text, retry);
@@ -408,15 +416,15 @@
     pending = true;
     try {
       const response = await fetch(endpoint, { cache: "no-store", credentials: "same-origin" });
-      if (!response.ok) throw new Error("HTTP  " + response.status);
+      if (!response.ok) throw new Error("HTTP " + response.status);
       const result = await response.json();
-      if (!Array.isArray(result)) throw new Error("Listă de publicitate nevalidă");
+      if (!Array.isArray(result)) throw new Error("Érvénytelen hirdetési lista");
       banners = result.filter(validRecord);
       clearError();
       schedule();
     } catch (error) {
       const reason = error instanceof Error ? error.message : "ismeretlen hiba";
-      showError("Reclamele nu pot fi încărcate acum (" + reason + "). Reclamele existente rămân neschimbate.");
+      showError("A hirdetések most nem tölthetők be (" + reason + "). A meglévő hirdetések változatlanok maradnak.");
     } finally {
       pending = false;
     }
@@ -458,12 +466,12 @@
         record.id, record.name, record.title, record.body, record.imageUrl, record.altText,
         record.studioExtra, record.studioCta, record.studioYoutubeId, record.studioDesign, record.studioExtraAlign,
         record.studioAlign, record.studioWidth, record.studioHeight, record.placement,
-        record.linkUrl, record.contactEmail, record.metaTitle, record.metaDescription, record.metaKeywords
+        record.linkUrl, record.contactEmail, record.metaTitle, record.metaDescription, record.metaKeywords, record._key
       ]);
       let slot = existing;
       if (!slot || slot.dataset.bannerRecordKey !== key) {
         if (slot) slot.remove();
-        slot = home && position === 1 && window.SzakmesterAdTrial
+        slot = position === 1 && window.SzakmesterAdTrial
           ? window.SzakmesterAdTrial.build(record, position)
           : buildBanner(record, position);
         slot.dataset.bannerRecordKey = key;
@@ -481,7 +489,6 @@
     scheduled = true;
     window.setTimeout(scan, 140);
   }
-
   window.addEventListener("paid-ads-ready", schedule);
 
   function onNavigation() {
@@ -506,6 +513,7 @@
     window.addEventListener("popstate", onNavigation);
     window.addEventListener("focus", () => { void fetchBanners(); });
     window.addEventListener("pageshow", onNavigation);
+    window.addEventListener("network-ad-update", schedule);
     window.setInterval(() => { void fetchBanners(); }, 30000);
     void fetchBanners();
     schedule();

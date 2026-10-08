@@ -225,7 +225,7 @@
     var title = card.querySelector('strong');
     var launch = card.querySelector('.jst-quiz-card-launch');
     if (!title || !launch) return;
-    var hosts = document.querySelectorAll('.jst-career-hub, #jst-quiz-v1 .jst-quiz-hero-copy');
+    var hosts = document.querySelectorAll('.jst-career-hub:not(.jst-career-slider), #jst-quiz-v1 .jst-quiz-hero-copy');
     Array.prototype.forEach.call(hosts, function (host) {
       if (host.querySelector('[data-logic-shortcut]')) return;
       var wrap = document.createElement('div');

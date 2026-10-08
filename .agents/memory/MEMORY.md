@@ -60,3 +60,4 @@
 - [Jóváhagyásbiztos profilcache](profile-cache-privacy.md) — csak nyilvános vetület; írózár és aktuális adatverzió nélkül ne szolgálj ki korábbi profilt vagy eredményt.
 - [Dinamikus képfájlnevek](dynamic-image-filenames.md) — a kért három névminta az aktív ország és a kiválasztott hely, szakma és felhasználó metaadataiból készüljön.
 - [Marketing demo portraits](marketing-demo-portraits.md) — simulated success badges and professional-face grids stay explicitly labeled as examples, never real member activity.
+- [React DOM elrendezési réteg](react-dom-layout-overlays.md) — legacy-bundle mellett a React-elemek szülőjét őrizd meg; az aszinkron frissítés különben teljes lapot törhet.

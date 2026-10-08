@@ -321,6 +321,13 @@
   }
 
   function placeOtherSlot(root, slot, position) {
+    const route = location.hash.indexOf("#/") === 0 ? location.hash.slice(1) : location.pathname;
+    const careerTarget = /\/munkat-keresok\/?(?:[?#]|$)/.test(route)
+      ? document.querySelector("[data-jst-contact-banner]") : null;
+    if (careerTarget) {
+      if (slot.parentNode !== careerTarget) careerTarget.appendChild(slot);
+      return true;
+    }
     const children = directContentChildren(root);
     if (!children.length) return false;
     if (position === 1) {

@@ -12,6 +12,7 @@
   if (!baseUrl.pathname.endsWith('/')) baseUrl.pathname += '/';
 
   var ROOT_ID = 'jst-job-seeker-toolkit-v1';
+  var careerSlider = null;
   var MODAL_ID = 'jst-job-seeker-modal-v1';
   var cachedManifest = null;
   var loadingPromise = null;
@@ -473,141 +474,175 @@
     parent.appendChild(section);
   }
 
+  function makeCareerSlider() {
+    var hub = el('section', 'jst-career-hub jst-career-slider');
+    hub.id = 'jst-career-slider-v1';
+    hub.setAttribute('aria-label', 'Munkakeresői lehetőségek és segítség');
+    var inner = el('div', 'jst-career-slider-inner');
+    var tabs = el('div', 'jst-career-tabs');
+    tabs.setAttribute('role', 'tablist');
+    tabs.setAttribute('aria-label', 'Válasszon munkakeresői témát');
+    tabs.setAttribute('aria-orientation', 'horizontal');
+    var stage = el('div', 'jst-career-stage');
+    var live = el('p', 'jst-career-live');
+    live.setAttribute('role', 'status');
+    live.setAttribute('aria-live', 'polite');
+    live.hidden = true;
+    var slides = [
+      {
+        title: '1. Toborzás & 0 Ft Ad',
+        headline: 'Szakember és Munkakereső Adatbázis – Biztonságos Hirdetésfeladás 0 Ft-ért',
+        cta: 'HIRDETÉS FELADÁSA 0 FT-ÉRT',
+        target: 'registration',
+        image: 'job-seeker-resources/career-slide-1.jpg',
+        alt: 'Mosolygó munkavállaló telefonnal — illusztratív fénykép, nem valós tag.',
+        paragraph: 'Itt a legjobb helyen jár, ha stabil megélhetést, megbízható szakmunkát vagy hosszú távú vállalkozói megbízást keres! Ez a felület a Munkakeresők és a Munkakereső Keresés hivatalos központja. Rendszerünkben a cégek, generálkivitelezők és lakossági megrendelők közvetlenül toborozhatnak szakembereket, vagy megtalálhatják azt a precíz személyt, akire már régóta vártak a ház körüli feladatokhoz vagy ipari projektekhez. A munkakeresők a regisztráció után teljesen ingyenesen, 0 Ft-os fix áron, rejtett költségek nélkül készíthetik el hirdetésüket. Ha jelenlegi munkahelye mellett diszkréten keres új lehetőségeket, személyes adatai nyilvánosságát saját döntése és az elérhető profilbeállítások szerint szabályozhatja.'
+      },
+      {
+        title: '2. Álláskeresők',
+        headline: 'Jóváhagyott Álláskeresői Profilok és Szakmunkások Közvetlen Elérése Magyarországon',
+        cta: 'BÖNGÉSZÉS A KATEGÓRIÁKBAN',
+        target: 'search',
+        image: 'job-seeker-resources/career-slide-2.jpg',
+        alt: 'Női szakember védősisakban — illusztratív fénykép, nem valós tag.',
+        paragraph: 'Ezen a felületen kényelmesen és átláthatóan böngészhet az aktív, jóváhagyott álláskeresői profilok és szabadúszó szakemberek között, akik Magyarország területén vagy külföldi kiküldetésben szeretnének dolgozni. A kereső szakmai kategóriákkal segít: az építőipari ács, kőműves és asztalos mesterektől kezdve a logisztikai sofőrökön és mezőgazdasági idénymunkásokon át egészen az informatikai szakemberekig több terület kínál lehetőséget. Nincs közvetítői díj, nincs ügynökségi jutalék! A kiválasztott embereket Ön mint munkaadó közvetlenül elérheti telefonon, e-mailben, vagy bármely olyan elérhetőségen, amit a feladó nyilvánossá tesz az azonnali megegyezés és a gyors munkakezdés érdekében!'
+      },
+      {
+        title: '3. CV Segítség',
+        headline: 'Karrier Tanácsadás Pályakezdőknek – Letölthető Word és MacBook Kompatibilis Önéletrajzok',
+        cta: 'PRÉMIUM CV MINTÁK LETÖLTÉSE',
+        target: 'jst-cv-gallery',
+        image: 'job-seeker-resources/career-slide-3.jpg',
+        alt: 'Magabiztos üzletasszony dossziéval — illusztratív fénykép, nem valós tag.',
+        paragraph: 'Maximális szakmai segítséget nyújtunk a pályakezdőknek és az újrakezdőknek a sikeres elhelyezkedéshez! Lépésről lépésre megmutatjuk, hogyan kell egy modern, figyelemfelkeltő önéletrajzot vagy motivációs levelet megírni. Megmutatjuk, hogyan kell magabiztosan bemutatnia magát egy telefonos egyeztetés során, mire figyeljen a személyes állásinterjún, és mire érdemes figyelnie, ha egy megrendelő cég felkeresi Önt. A felületről teljesen ingyenesen tölthet le 10 professzionális, előre formázott önéletrajzmintát és 5 motivációslevél-mintát Microsoft Word és Apple Pages használatához; a tördelés programonként eltérhet, a PDF rögzített elrendezést ad. Önnek a saját, valós adataival kell kitöltenie a mintát, majd tudatosan eldöntheti, kinek küldi el, ha egy cég megkeresi, vagy ha Ön talál egy új munkaerőt kereső vállalkozást!'
+      },
+      {
+        title: '4. 18 mp Teszt',
+        headline: '18 Másodperces Gyakorlótesztek – Önkéntesen Megjeleníthető Eredmény a Profilján',
+        cta: '18 MÁSODPERCES TESZT INDÍTÁSA',
+        target: 'quiz',
+        image: 'job-seeker-resources/career-slide-4.jpg',
+        alt: 'Laptopon jegyzetelő, koncentráló munkavállaló — illusztratív fénykép, nem valós vizsgaeredmény.',
+        paragraph: 'Készítettünk Önnek egy interaktív tesztrendszert, amellyel elősegítheti a felkészülését, vagy egyszerűen csak gyakorlás és önfejlesztés céljából, több témakörben tesztelheti a tudását. Ha felkészült, válasszon ki egy tesztet; fiókhoz mentett eredményhez jelentkezzen be, és a feltételek elfogadása után indítsa el a gyakorlókört! Minden kérdésre pontosan 18 másodperce van, és az oldal elhagyása megszakítja a kört; másik eszköz vagy AI használatának teljes kizárását ez nem garantálja. A teljes kitöltés után a fiókhoz mentett eredmény privát marad, és külön döntéssel, százalékos formában megjeleníthető a jóváhagyott nyilvános profilján. Az eredmény nem hitelesített vizsga, munkáltatói alkalmassági igazolás vagy önálló munkavégzés bizonyítéka. A gyakorlás lehetőséget ad arra, hogy megismerje erősségeit és a fejleszthető területeket. Dolgozzunk össze!'
+      }
+    ];
+    function findDestination(kind) {
+      if (kind === 'registration') return document.querySelector('#worker-registration, [data-worker-registration], .worker-search__hero, .worker-search__availability, .worker-live__availability, a[href*="munkakereso-jelentkezes"]');
+      if (kind === 'search') return document.querySelector('.worker-search__panel, .worker-live .job-live__panel, [data-worker-search]');
+      if (kind === 'quiz') return document.querySelector('#jst-quiz-v1 .jst-quiz-categories, #jst-quiz-v1, .jst-quiz-categories');
+      return document.getElementById(kind);
+    }
+    function navigate(kind, cardStatus) {
+      var tries = 0;
+      cardStatus.hidden = false;
+      cardStatus.textContent = 'A kiválasztott rész megnyitása…';
+      function seek() {
+        var target = findDestination(kind);
+        if (target && document.contains(target)) {
+          var focusTarget = target.matches('a[href]') ? target : target.querySelector('h1, h2, h3, [tabindex]') || target;
+          if (!focusTarget.hasAttribute('tabindex') && !/^(A|BUTTON|INPUT|SELECT|TEXTAREA)$/.test(focusTarget.tagName)) focusTarget.setAttribute('tabindex', '-1');
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          focusTarget.focus({ preventScroll: true });
+          window.setTimeout(function () { cardStatus.hidden = true; }, 1200);
+          return;
+        }
+        tries += 1;
+        if (tries < 16) {
+          window.setTimeout(seek, 350);
+        } else {
+          cardStatus.textContent = 'Ez a rész most nem érhető el. Próbálja újra később.';
+          var retry = el('button', 'jst-hub-retry', 'Újrapróbálás');
+          retry.type = 'button';
+          retry.addEventListener('click', function () { navigate(kind, cardStatus); });
+          cardStatus.appendChild(retry);
+        }
+      }
+      seek();
+    }
+    slides.forEach(function (slide, index) {
+      var tab = el('button', 'jst-career-tab', '');
+      tab.type = 'button';
+      tab.id = 'jst-career-tab-' + (index + 1);
+      tab.setAttribute('role', 'tab');
+      tab.setAttribute('aria-controls', 'jst-career-panel-' + (index + 1));
+      tab.setAttribute('aria-selected', index === 0 ? 'true' : 'false');
+      tab.tabIndex = index === 0 ? 0 : -1;
+      var icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      icon.setAttribute('viewBox', '0 0 40 40');
+      icon.setAttribute('aria-hidden', 'true');
+      icon.setAttribute('focusable', 'false');
+      var svgTitle = document.createElementNS('http://www.w3.org/2000/svg', 'title');
+      svgTitle.textContent = slide.title;
+      icon.appendChild(svgTitle);
+      var number = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      number.setAttribute('x', '20');
+      number.setAttribute('y', '27');
+      number.setAttribute('text-anchor', 'middle');
+      number.textContent = String(index + 1);
+      icon.appendChild(number);
+      tab.appendChild(icon);
+      tab.appendChild(el('span', '', slide.title));
+      tab.addEventListener('click', function () { selectSlide(index, true); });
+      tab.addEventListener('keydown', function (event) {
+        var next = index;
+        if (event.key === 'ArrowRight') next = (index + 1) % slides.length;
+        else if (event.key === 'ArrowLeft') next = (index + slides.length - 1) % slides.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = slides.length - 1;
+        else return;
+        event.preventDefault();
+        selectSlide(next, true);
+        tabs.children[next].focus();
+      });
+      tabs.appendChild(tab);
+
+      var panel = el('article', 'jst-career-panel');
+      panel.id = 'jst-career-panel-' + (index + 1);
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', tab.id);
+      panel.tabIndex = 0;
+      panel.hidden = index !== 0;
+      var imageWrap = el('figure', 'jst-career-photo');
+      var image = document.createElement('img');
+      image.src = assetUrl(slide.image);
+      image.alt = slide.alt;
+      image.loading = index === 0 ? 'eager' : 'lazy';
+      image.decoding = 'async';
+      imageWrap.appendChild(image);
+      imageWrap.appendChild(el('figcaption', '', 'Illusztratív fénykép — nem valós tag vagy vizsgaeredmény.'));
+      panel.appendChild(imageWrap);
+      var copy = el('div', 'jst-career-copy');
+      copy.appendChild(el('p', 'jst-career-eyebrow', 'SZAKMESTER.HU · MUNKAKERESŐKNEK'));
+      copy.appendChild(el('h2', '', slide.headline));
+      copy.appendChild(el('p', 'jst-career-paragraph', slide.paragraph));
+      var action = el('button', 'jst-career-cta', slide.cta);
+      action.type = 'button';
+      action.addEventListener('click', function () { navigate(slide.target, live); });
+      copy.appendChild(action);
+      panel.appendChild(copy);
+      stage.appendChild(panel);
+    });
+    function selectSlide(index, announce) {
+      Array.prototype.forEach.call(tabs.children, function (tab, tabIndex) {
+        var selected = tabIndex === index;
+        tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+        tab.tabIndex = selected ? 0 : -1;
+        stage.children[tabIndex].hidden = !selected;
+      });
+      if (announce) live.textContent = slides[index].title;
+    }
+    inner.appendChild(tabs);
+    inner.appendChild(stage);
+    inner.appendChild(live);
+    hub.appendChild(inner);
+    return hub;
+  }
+
   function makeToolkit() {
     var root = el('section', 'js-toolkit');
     root.id = ROOT_ID;
     root.setAttribute('aria-label', 'Munkakeresői önéletrajz- és jelentkezési útmutató');
-    var hub = el('section', 'jst-career-hub');
-    hub.setAttribute('aria-label', 'Önéletrajz-sablonok és készségfelmérő');
-    var hubInner = el('div', 'jst-wrap jst-career-hub-inner');
-    function createHubCard(kind, title, description, imagePath, imageAlt, buttonLabel, targetId, bar) {
-      var card = el('article', 'jst-hub-card jst-hub-card-' + kind);
-      if (bar) {
-        var timerLabel = el('div', 'jst-hub-timer-label');
-        timerLabel.appendChild(el('span', '', '18 mp / kérdés'));
-        timerLabel.appendChild(el('span', '', 'A számláló a teszt indításakor indul'));
-        card.appendChild(timerLabel);
-        var meter = el('div', 'jst-hub-progress');
-        meter.setAttribute('role', 'img');
-        meter.setAttribute('aria-label', 'Illusztrációs idősáv: 18 másodperc kérdésenként. A számláló a teszt indításakor indul.');
-        var fill = el('span', 'jst-hub-progress-fill');
-        meter.appendChild(fill);
-        card.appendChild(meter);
-      }
-      var cardMain = el('div', 'jst-hub-card-main');
-      var figure = el('div', 'jst-hub-photo');
-      figure.setAttribute('aria-label', 'Fiktív illusztráció');
-      var fallback = el('span', 'jst-hub-photo-fallback', kind === 'cv' ? 'CV' : '18');
-      fallback.setAttribute('aria-hidden', 'true');
-      figure.appendChild(fallback);
-      var imageUrl = assetUrl(imagePath);
-      if (imageUrl) {
-        var photo = document.createElement('img');
-        photo.src = imageUrl;
-        photo.alt = imageAlt;
-        photo.loading = 'lazy';
-        photo.decoding = 'async';
-        photo.addEventListener('load', function () { fallback.hidden = true; }, { once: true });
-        photo.addEventListener('error', function () {
-          photo.remove();
-          fallback.hidden = false;
-          figure.classList.add('jst-hub-photo-missing');
-        }, { once: true });
-        figure.appendChild(photo);
-      } else {
-        figure.classList.add('jst-hub-photo-missing');
-      }
-      cardMain.appendChild(figure);
-      var copy = el('div', 'jst-hub-copy');
-      copy.appendChild(el('p', 'jst-hub-kicker', kind === 'cv' ? 'SZAKMESTER KARRIER' : 'TUDÁS ÉS GYAKORLÁS'));
-      copy.appendChild(el('h3', '', title));
-      copy.appendChild(el('p', 'jst-hub-description', description));
-      cardMain.appendChild(copy);
-      card.appendChild(cardMain);
-      var action = el('button', 'jst-hub-cta', buttonLabel);
-      action.type = 'button';
-      action.setAttribute('aria-controls', targetId);
-      var status = el('div', 'jst-hub-navigation-status');
-      status.hidden = true;
-      status.setAttribute('role', 'status');
-      status.setAttribute('aria-live', 'polite');
-      var pollTimer = 0;
-      var attempts = 0;
-      function locateTarget() {
-        window.clearTimeout(pollTimer);
-        attempts = 0;
-        status.hidden = false;
-        status.replaceChildren(el('span', '', 'A megfelelő rész betöltése…'));
-        function seek() {
-          var target = document.getElementById(targetId);
-          if (target) {
-            window.clearTimeout(pollTimer);
-            status.replaceChildren(el('span', '', 'A megfelelő rész megnyitása…'));
-            window.setTimeout(function () {
-              if (!document.contains(target)) {
-                locateTarget();
-                return;
-              }
-              var focusTarget = targetId === 'jst-quiz-v1'
-                ? target.querySelector('h1, h2, h3, [tabindex]')
-                : target;
-              if (!focusTarget) focusTarget = target;
-              if (!focusTarget.hasAttribute('tabindex') && !/^(A|BUTTON|INPUT|SELECT|TEXTAREA)$/.test(focusTarget.tagName)) {
-                focusTarget.setAttribute('tabindex', '-1');
-              }
-              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-              focusTarget.focus({ preventScroll: true });
-              window.setTimeout(function () { status.hidden = true; }, 1200);
-            }, 80);
-            return;
-          }
-          attempts += 1;
-          if (attempts < 16) {
-            pollTimer = window.setTimeout(seek, 350);
-            return;
-          }
-          status.replaceChildren(
-            el('span', '', kind === 'cv'
-              ? 'A sablonlista még nem érhető el. Próbáld újra néhány pillanat múlva.'
-              : 'A gyakorlóteszt még nem érhető el. Próbáld újra néhány pillanat múlva.')
-          );
-          var retry = el('button', 'jst-hub-retry', 'Újrapróbálás');
-          retry.type = 'button';
-          retry.addEventListener('click', locateTarget);
-          status.appendChild(retry);
-        }
-        seek();
-      }
-      action.addEventListener('click', locateTarget);
-      card.appendChild(action);
-      card.appendChild(status);
-      var caption = el('p', 'jst-hub-caption', 'Fiktív illusztrációk — nem regisztrált munkakeresői profilok.');
-      card.appendChild(caption);
-      return card;
-    }
-    hubInner.appendChild(createHubCard(
-      'cv',
-      'Önéletrajz, a saját történetedhez',
-      'Válassz a 10 önéletrajz- és 5 motivációslevél-minta közül. DOCX, DOC és RTF formátumokkal Wordhöz, Pageshez és TextEdithez; a kiválasztott mintának megfelelő, kitölthető PDF is elérhető. A megjelenés, a betűkészlet és az oldaltörések programonként eltérhetnek; a PDF rögzített elrendezésű.',
-      'job-seeker-resources/career-cv-professional.jpg',
-      'Fiktív illusztráció egy önéletrajzán dolgozó szakemberről',
-      'ÖNÉLETRAJZ SABLONOK LETÖLTÉSE (WORD / MAC)',
-      'jst-cv-gallery',
-      false
-    ));
-    hubInner.appendChild(createHubCard(
-      'assessment',
-      'Tudd meg, mi megy biztosan',
-      'Válassz egy témakört a gyakorlótesztben. Kérdésenként 18 másodperc áll rendelkezésre; a visszaszámlálás csak a teszt tényleges indításakor kezdődik.',
-      'job-seeker-resources/career-assessment-focus.jpg',
-      'Fiktív illusztráció egy feladatára figyelő szakemberről',
-      'INDÍTSA EL A 18 MÁSODPERCES GYAKORLÓTESZTET',
-      'jst-quiz-v1',
-      true
-    ));
-    hub.appendChild(hubInner);
-    var hubCaption = el('p', 'jst-career-hub-caption', 'A gyakorlóteszt önkéntes, nem minősített vizsga vagy munkáltatói eredmény.');
-    hub.appendChild(hubCaption);
+    var hub = careerSlider || (careerSlider = makeCareerSlider());
     root.appendChild(hub);
     var hero = el('header', 'jst-hero');
     var heroInner = el('div', 'jst-wrap jst-hero-inner');
@@ -645,6 +680,32 @@
     return document.querySelector('footer, [data-site-footer], .site-footer, #site-footer, #footer');
   }
 
+  function findWorkerMain() {
+    var workerMain = document.querySelector('main.worker-search');
+    if (workerMain) return workerMain;
+    var mains = document.querySelectorAll('main');
+    for (var i = 0; i < mains.length; i += 1) {
+      if (mains[i].matches('.worker-search') || mains[i].querySelector('.worker-live, .worker-search__panel')) return mains[i];
+    }
+    return null;
+  }
+
+  function placeCareerSlider() {
+    var root = document.getElementById(ROOT_ID);
+    var hub = careerSlider || (root && root.querySelector('.jst-career-slider')) ||
+      document.querySelector('.jst-career-slider[data-jst-relocated]');
+    var main = findWorkerMain();
+    if (!hub || !main) return;
+    main.classList.add('jst-hierarchy-active');
+    hub.setAttribute('data-jst-relocated', 'true');
+    if (main.firstElementChild !== hub) main.insertBefore(hub, main.firstElementChild);
+    var searchBody = main.querySelector(':scope > .worker-search__body');
+    if (searchBody && hub.nextElementSibling !== searchBody) {
+      // The search retains its React parent; only sibling order changes.
+      main.insertBefore(searchBody, hub.nextSibling);
+    }
+  }
+
   function showError(container, error) {
     container.replaceChildren();
     var state = el('div', 'jst-state jst-state-error');
@@ -673,11 +734,7 @@
     }
     var existing = document.getElementById(ROOT_ID);
     if (existing) {
-      var currentFooter = findFooter();
-      if (currentFooter && currentFooter.parentNode &&
-          (existing.parentNode !== currentFooter.parentNode || existing.nextElementSibling !== currentFooter)) {
-        currentFooter.parentNode.insertBefore(existing, currentFooter);
-      }
+      placeCareerSlider();
       mountedRoute = true;
       return;
     }
@@ -685,6 +742,7 @@
     if (!footer || !footer.parentNode) return;
     var root = makeToolkit();
     footer.parentNode.insertBefore(root, footer);
+    placeCareerSlider();
     mountedRoute = true;
     var area = root.querySelector('[data-jst-document-area]');
     fetchManifest(false).then(function (manifest) {
@@ -697,6 +755,12 @@
 
   function unmount() {
     var root = document.getElementById(ROOT_ID);
+    var main = findWorkerMain();
+    var relocated = document.querySelector('.jst-career-slider[data-jst-relocated]');
+    if (relocated) relocated.remove();
+    if (careerSlider) careerSlider.remove();
+    careerSlider = null;
+    if (main) main.classList.remove('jst-hierarchy-active');
     if (root) root.remove();
     var modal = document.getElementById(MODAL_ID);
     if (modal) closeModal();
@@ -720,7 +784,18 @@
     scheduleRouteCheck();
   }
   if (window.MutationObserver && document.documentElement) {
-    var observer = new MutationObserver(function () {
+    var observer = new MutationObserver(function (changes) {
+      var relevant = changes.some(function (change) {
+        if (change.target.nodeType === 1 && change.target.closest && change.target.closest('#' + ROOT_ID)) return false;
+        var changedNodes = Array.prototype.slice.call(change.addedNodes).concat(Array.prototype.slice.call(change.removedNodes));
+        if (changedNodes.length && changedNodes.every(function (node) {
+          return node.nodeType === 1 && (node.id === ROOT_ID ||
+            (node.matches && node.matches('.jst-career-slider[data-jst-relocated]')) ||
+            (node.closest && node.closest('#' + ROOT_ID)));
+        })) return false;
+        return true;
+      });
+      if (!relevant) return;
       if (observerTimer) return;
       scheduleRouteCheck();
     });
