@@ -4,7 +4,9 @@ const {Readable,Writable}=require('node:stream');
 const ftp=require('../node_modules/basic-ftp');
 const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
 const root='/szakmester.hu/public_html/';
-const files=['php/sos-core.php','php/sos-view.php','css/sos.css','js/sos.js','php/sos.php','sos-mentoszolgalat.php'];
+const files=['php/sos-core.php','php/sos-view.php','css/sos.css','js/sos.js','php/sos.php','sos-mentoszolgalat.php',
+  'assets/images/sos-telefon-vizkar.webp','assets/images/sos-telefon-vizkar-small.webp',
+  'assets/fonts/sos-inter-latin.woff2','assets/fonts/sos-inter-latin-ext.woff2'];
 const protectedFiles=['.htaccess','php/admin.php','php/admin-controller.php','php/worker-account-core.php','php/master-account-service.php',
   'data/categories.json','data/masters.json','data/workers.json','admin-data/approved-masters.json'];
 const release='.local/releases/sos-'+Date.now();
@@ -31,6 +33,7 @@ async function optional(c,p){try{return await read(c,p);}catch(e){if(e.code===55
       if((fresh?hash(fresh):null)!==(before?hash(before):null))throw Error('Live target changed before upload: '+p);
       const stage=p.replace(/(\.[^./]+)$/,'.sos-stage$1');
       try{
+        await c.ensureDir(path.posix.dirname(root+p));
         await c.uploadFrom(Readable.from(next),root+stage);
         if(hash(await read(c,stage))!==hash(next))throw Error('Stage verification failed: '+p);
         const latest=await optional(c,p);

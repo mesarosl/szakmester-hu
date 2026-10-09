@@ -8,3 +8,13 @@ A tulajdonos az SOS-oldalon „mind ketto” működést kérte: kézi Viber/Wha
 **Why:** A csatolt példakód csak alkalmazásokat nyitott meg, miközben automatikus körzeti értesítést és garantált azonnali telefoncsörgést ígért. A tulajdonos a két eltérő megoldás ismertetése után mindkettőt választotta.
 
 **How to apply:** A kézi megosztásnál a látogató választ címzettet és küld. A körzeti értesítés csak tényleges távolságszámítással, jelenleg jóváhagyott mesterek kifejezett és időben véges készenlétével működhet. SMS-t, automatikus telefonhívást, háttérértesítést vagy garantált kiérkezést csak igazoltan bekötött szolgáltatás esetén ígérj; privát fiókértesítést ne nevezz telefonhívásnak.
+
+Egy országos SOS-cím 200-as válasza nem bizonyít működő helyi SOS-t.
+
+**Why:** Az országos megjelenés ellenőrzésekor két testvérdomain a SOS-címre
+a normál főoldalt szolgálta ki, míg más országok 404-et adtak. Az országos
+UI-javítás nem engedély egy hiányzó SOS-szolgáltatás aktiválására.
+
+**How to apply:** A válasz tényleges SOS-felületét és országos API-környezetét
+ellenőrizd, ne csak a HTTP-státuszt. A szemléltető telefonos kép ne jelentsen
+automatikus hívást vagy garantált kiérkezést.
