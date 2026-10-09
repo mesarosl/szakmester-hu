@@ -1,0 +1,149 @@
+{
+    "version": 7,
+    "fontSha256": "6342d3ea6dc088b43867f615e807d898adf100c93edb978b8e52c5eb71a264da",
+    "scriptFontSha256": "0bdb6b660482d31531b3945849fba5916b3ef8695da7024a9e6b9ee3c4157988",
+    "catalog": [
+        {
+            "file": "werkbijons_dark.png",
+            "brand": "WERBIJON",
+            "brandParts": [
+                "WER",
+                "BIJON"
+            ],
+            "domain": ".EU",
+            "host": "werkbijons.eu",
+            "route": "",
+            "language": "nl",
+            "sloganText": "LATEN WE SAMENWERKEN!",
+            "symbol": "\u00ae",
+            "pack": "dark",
+            "variant": "dark",
+            "slogan": false,
+            "width": 4200,
+            "height": 1200,
+            "dpi": 300,
+            "colors": [
+                "#FFFFFF",
+                "#F97316"
+            ],
+            "fabricColors": []
+        },
+        {
+            "file": "werkbijons_light.png",
+            "brand": "WERBIJON",
+            "brandParts": [
+                "WER",
+                "BIJON"
+            ],
+            "domain": ".EU",
+            "host": "werkbijons.eu",
+            "route": "",
+            "language": "nl",
+            "sloganText": "LATEN WE SAMENWERKEN!",
+            "symbol": "\u00ae",
+            "pack": "light",
+            "variant": "light",
+            "slogan": false,
+            "width": 4200,
+            "height": 1200,
+            "dpi": 300,
+            "colors": [
+                "#F97316",
+                "#1E3A8A"
+            ],
+            "fabricColors": []
+        },
+        {
+            "file": "werkbijons_slogan_dark.png",
+            "brand": "WERBIJON",
+            "brandParts": [
+                "WER",
+                "BIJON"
+            ],
+            "domain": ".EU",
+            "host": "werkbijons.eu",
+            "route": "",
+            "language": "nl",
+            "sloganText": "LATEN WE SAMENWERKEN!",
+            "symbol": "\u00ae",
+            "pack": "slogan",
+            "variant": "dark",
+            "slogan": true,
+            "width": 4200,
+            "height": 1560,
+            "dpi": 300,
+            "colors": [
+                "#FFFFFF",
+                "#F97316"
+            ],
+            "fabricColors": [
+                "GREEN",
+                "BLUE",
+                "GREY",
+                "BLACK"
+            ]
+        },
+        {
+            "file": "werkbijons_slogan_light.png",
+            "brand": "WERBIJON",
+            "brandParts": [
+                "WER",
+                "BIJON"
+            ],
+            "domain": ".EU",
+            "host": "werkbijons.eu",
+            "route": "",
+            "language": "nl",
+            "sloganText": "LATEN WE SAMENWERKEN!",
+            "symbol": "\u00ae",
+            "pack": "slogan",
+            "variant": "light",
+            "slogan": true,
+            "width": 4200,
+            "height": 1560,
+            "dpi": 300,
+            "colors": [
+                "#F97316",
+                "#1E3A8A"
+            ],
+            "fabricColors": [
+                "WHITE",
+                "YELLOW"
+            ]
+        },
+        {
+            "file": "werkbijons_on_orange_fabric.png",
+            "brand": "WERBIJON",
+            "brandParts": [
+                "WER",
+                "BIJON"
+            ],
+            "domain": ".EU",
+            "host": "werkbijons.eu",
+            "route": "",
+            "language": "nl",
+            "sloganText": "LATEN WE SAMENWERKEN!",
+            "symbol": "\u00ae",
+            "pack": "orange",
+            "variant": "orange",
+            "slogan": true,
+            "width": 4200,
+            "height": 1560,
+            "dpi": 300,
+            "colors": [
+                "#000000",
+                "#FFFFFF"
+            ],
+            "fabricColors": [
+                "ORANGE"
+            ]
+        }
+    ],
+    "files": {
+        "werkbijons_dark.png": "d92a5f3af62d6e99451b8c725726cfb112cf0b1f06c12f5ff67335fdb4a56d7b",
+        "werkbijons_light.png": "9f68d2e759e1d9bba7402524d2d89b39c9c268d1e23bf7c581b80700a903b153",
+        "werkbijons_slogan_dark.png": "804829272988cca83435d673b8ed39580aced2762841f35f4ee9086d20664ae2",
+        "werkbijons_slogan_light.png": "b6ccf8128cb141dfaa36f683b96ee69b43c4485d856f85d67d228353e37e4e4f",
+        "werkbijons_on_orange_fabric.png": "d4f71d17fd240d8e420c838cec76c71c912b01579b2a2a35c66f852527cbac80"
+    }
+}

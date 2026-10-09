@@ -12,53 +12,82 @@ require_once is_file(__DIR__ . '/SloganEngine.php')
 
 final class LogoFactory
 {
-    public const VERSION = 4;
+    public const VERSION = 7;
     public const WIDTH = 4200;
     public const DPI = 300;
-    private const BRANDS = [
-        'szakmester' => ['SZAK', 'MESTER', '.HU', 'hu', 'szakmester.hu'],
-        'mojmajstor' => ['MOJ', 'MAJSTOR', '.EU', 'sr-Latn', 'mojmajstor.eu'],
-        'fachmeister' => ['FACH', 'MEISTER', '.EU', 'de', 'fachmeister.eu'],
-        'werkbijons' => ['WERK', 'BIJONS', '.EU', 'nl', 'werkbijons.eu'],
-        'masterbun' => ['MASTER', 'BUN', '.RO', 'ro', 'masterbun.ro'],
-        'dobrymistrz' => ['DOBRY', 'MISTRZ', '.PL', 'pl', 'dobrymistrz.pl'],
-        'mastrolavoro' => ['MASTRO', 'LAVORO', '.IT', 'it', 'mastrolavoro.it'],
-        'beraber' => ['BERA', 'BER', '', 'tr', 'beraber.eu'],
-        'manitaspro' => ['MANITAS', 'PRO', '', 'es', 'manitaspro.eu'],
+    public const FABRICS = [
+        'WHITE' => ['label' => 'Fehér', 'background' => '#FFFFFF', 'variant' => 'light'],
+        'GREEN' => ['label' => 'Zöld', 'background' => '#166534', 'variant' => 'dark'],
+        'BLUE' => ['label' => 'Kék', 'background' => '#1E3A8A', 'variant' => 'dark'],
+        'GREY' => ['label' => 'Szürke', 'background' => '#808080', 'variant' => 'dark'],
+        'BLACK' => ['label' => 'Fekete', 'background' => '#000000', 'variant' => 'dark'],
+        'YELLOW' => ['label' => 'Sárga', 'background' => '#FACC15', 'variant' => 'light'],
+        'ORANGE' => ['label' => 'Narancssárga', 'background' => '#F97316', 'variant' => 'orange'],
+    ];
+    private const CONTEXTS = [
+        'szakmester' => ['szakmester.hu', ''],
+        'mojmajstor' => ['mojmajstor.eu', ''],
+        'fachmeister' => ['fachmeister.eu', ''],
+        // Existing filenames/URLs remain stable; visible wordmark is WERBIJON.
+        'werkbijons' => ['werkbijons.eu', ''],
+        'masterbun' => ['masterbun.ro', ''],
+        'dobrymistrz' => ['dobrymistrz.pl', ''],
+        'mastrolavoro' => ['mastrolavoro.it', ''],
+        'beraber' => ['beraber.eu', ''],
+        'manitaspro' => ['manitaspro.eu', ''],
+        'mojmajstor_hr' => ['mojmajstor.hr', ''],
+        'mojmajstor_rs' => ['mojmajstor.rs', ''],
+        'fachmeister_at' => ['fachmeister.eu', '/at'],
     ];
     private string $directory;
     private string $font;
     private string $scriptFont;
+    private ?array $context;
 
-    public function __construct(?string $directory = null, ?string $font = null)
+    public function __construct(?string $directory = null, ?string $font = null, ?string $host = null, string $route = '')
     {
         $this->directory = $directory ?? dirname(__DIR__) . '/assets/logos';
         $this->font = $font ?? __DIR__ . '/fonts/Inter-Black.ttf';
         $this->scriptFont = __DIR__ . '/fonts/Caveat.ttf';
+        $this->context = $host !== null ? SloganEngine::forHost($host, $route)
+            : (PHP_SAPI === 'cli' ? null : SloganEngine::active());
     }
 
-    public static function catalog(): array
+    public static function catalog(?string $host = null, string $route = ''): array
     {
         $rows = [];
-        foreach (self::BRANDS as $id => $words) {
-            $localized = SloganEngine::forHost($words[4]);
+        $active = $host !== null ? SloganEngine::forHost($host, $route) : null;
+        foreach (self::CONTEXTS as $id => [$destination, $destinationRoute]) {
+            $localized = SloganEngine::forHost($destination, $destinationRoute);
+            if ($active && ($active['brand'] !== $localized['brand']
+                || $active['language'] !== $localized['language'])) continue;
+            if ($active && $active['language'] === 'sr-Latn'
+                && $destination !== ($active['host'] === 'mojmajstor.eu' ? 'mojmajstor.eu' : 'mojmajstor.rs')) continue;
+            SloganEngine::assertUppercase($localized['brand']);
+            SloganEngine::assertUppercase($localized['slogan']);
             foreach ([false, true] as $slogan) {
-                foreach (['dark', 'light'] as $variant) {
+                foreach ($slogan ? ['dark', 'light', 'orange'] : ['dark', 'light'] as $variant) {
                     $rows[] = [
-                        'file' => $id . ($slogan ? '_slogan' : '') . '_' . $variant . '.png',
-                        'brand' => $words[0] . $words[1],
-                        'domain' => $words[2],
+                        'file' => $variant === 'orange' ? $id . '_on_orange_fabric.png'
+                            : $id . ($slogan ? '_slogan' : '') . '_' . $variant . '.png',
+                        'brand' => $localized['brand'],
+                        'brandParts' => $localized['brandParts'],
+                        'domain' => ($active ?? $localized)['domainLabel'],
+                        'host' => $active['host'] ?? $destination,
+                        'route' => $destinationRoute,
                         'language' => $localized['language'],
                         'sloganText' => $localized['slogan'],
                         'symbol' => '®',
-                        'pack' => $slogan ? 'slogan' : $variant,
+                        'pack' => $variant === 'orange' ? 'orange' : ($slogan ? 'slogan' : $variant),
                         'variant' => $variant,
                         'slogan' => $slogan,
                         'width' => self::WIDTH,
                         'height' => $slogan ? 1560 : 1200,
                         'dpi' => self::DPI,
-                        'colors' => $variant === 'dark'
-                            ? ['#FFFFFF', '#F97316'] : ['#F97316', '#1E3A8A'],
+                        'colors' => $variant === 'orange' ? ['#000000', '#FFFFFF'] : ($variant === 'dark'
+                            ? ['#FFFFFF', '#F97316'] : ['#F97316', '#1E3A8A']),
+                        'fabricColors' => $slogan ? array_keys(array_filter(self::FABRICS,
+                            static fn($fabric) => $fabric['variant'] === $variant)) : [],
                     ];
                 }
             }
@@ -66,13 +95,38 @@ final class LogoFactory
         return $rows;
     }
 
+    private function selectedCatalog(): array
+    {
+        // Preserve the full existing central HU library; other nodes use their
+        // own native host context, never the Hungarian admin's slogan.
+        return !$this->context || $this->context['brand'] === 'SZAKMESTER'
+            ? self::catalog() : self::catalog($this->context['host'],
+                $this->context['language'] === 'de-AT' ? '/at' : '');
+    }
+
+    private function central(): bool
+    {
+        return !$this->context || $this->context['brand'] === 'SZAKMESTER';
+    }
+
     public function assets(string $baseUrl = '../assets/logos/'): array
     {
         $rows = [];
-        foreach (self::catalog() as $row) {
+        $manifestPath = $this->directory . '/manifest.json';
+        $manifest = !is_link($manifestPath) && is_file($manifestPath)
+            ? json_decode((string)file_get_contents($manifestPath), true) : null;
+        $verifiedRows = [];
+        if (is_array($manifest) && ($manifest['version'] ?? null) === self::VERSION) {
+            foreach ($manifest['catalog'] ?? [] as $candidate) {
+                if (is_array($candidate) && isset($candidate['file'])) $verifiedRows[$candidate['file']] = $candidate;
+            }
+        }
+        foreach ($this->selectedCatalog() as $row) {
             $file = $this->directory . '/' . $row['file'];
             $size = !is_link($file) && is_file($file) ? @getimagesize($file) : false;
-            $row['exists'] = $size && $size[0] === $row['width']
+            $validMetadata = ($verifiedRows[$row['file']] ?? null) === $row;
+            $validHash = $size && ($manifest['files'][$row['file']] ?? null) === hash_file('sha256', $file);
+            $row['exists'] = $validMetadata && $validHash && $size && $size[0] === $row['width']
                 && $size[1] === $row['height'] && $size[2] === IMAGETYPE_PNG;
             $row['bytes'] = $row['exists'] ? filesize($file) : 0;
             $row['url'] = rtrim($baseUrl, '/') . '/' . $row['file']
@@ -91,13 +145,13 @@ final class LogoFactory
             || ($manifest['fontSha256'] ?? '') !== hash_file('sha256', $this->font)
             || !is_file($this->scriptFont)
             || ($manifest['scriptFontSha256'] ?? '') !== hash_file('sha256', $this->scriptFont)) return false;
-        foreach (self::catalog() as $row) {
+        foreach ($this->selectedCatalog() as $row) {
             $path = $this->directory . '/' . $row['file'];
             if (!is_file($path) || is_link($path)
                 || ($manifest['files'][$row['file']] ?? '') !== hash_file('sha256', $path)) return false;
         }
-        if (($manifest['catalog'] ?? null) !== self::catalog()) return false;
-        foreach (['szakmester_footer_approved.png', 'approved-footer.json'] as $alias) {
+        if (($manifest['catalog'] ?? null) !== $this->selectedCatalog()) return false;
+        foreach ($this->central() ? ['szakmester_footer_approved.png', 'approved-footer.json'] : [] as $alias) {
             $path = $this->directory . '/' . $alias;
             if (!is_file($path) || is_link($path)
                 || ($manifest['files'][$alias] ?? '') !== hash_file('sha256', $path)) return false;
@@ -130,8 +184,8 @@ final class LogoFactory
             $size = 500;
             while ($size > 80) {
                 $fits = true;
-                foreach (self::BRANDS as $words) {
-                    $box = $this->bounds($words[0] . $words[1], $size);
+                foreach (self::catalog() as $row) {
+                    $box = $this->bounds($row['brand'], $size);
                     if ($box['width'] > self::WIDTH - 480 || $box['height'] > 720) $fits = false;
                 }
                 if ($fits) break;
@@ -139,7 +193,7 @@ final class LogoFactory
             }
             $staged = [];
             try {
-                foreach (self::catalog() as $row) {
+                foreach ($this->selectedCatalog() as $row) {
                     $target = $this->directory . '/' . $row['file'];
                     if (is_link($target)) throw new RuntimeException('Hibás logófájl.');
                     $tmp = tempnam($this->directory, '.logo-');
@@ -147,6 +201,7 @@ final class LogoFactory
                     $staged[$target] = $tmp;
                     $this->render($row, $size, $tmp);
                 }
+                if ($this->central()) {
                 // Keep the existing original-logo download, but never leave its old ™ bitmap.
                 $approved = tempnam($this->directory, '.approved-');
                 if (!$approved || !copy($staged[$this->directory . '/szakmester_dark.png'], $approved)) {
@@ -163,6 +218,7 @@ final class LogoFactory
                     'typography' => ['family' => 'Inter', 'firstWeight' => 900, 'secondWeight' => 900],
                 ], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR));
                 $staged[$this->directory . '/approved-footer.json'] = $approvedMeta;
+                }
                 $hashes = [];
                 foreach ($staged as $target => $tmp) {
                     if (!rename($tmp, $target)) throw new RuntimeException('A logó nem menthető.');
@@ -173,7 +229,7 @@ final class LogoFactory
                     'version' => self::VERSION,
                     'fontSha256' => hash_file('sha256', $this->font),
                     'scriptFontSha256' => hash_file('sha256', $this->scriptFont),
-                    'catalog' => self::catalog(),
+                    'catalog' => $this->selectedCatalog(),
                     'files' => $hashes,
                 ], JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR);
                 $meta = tempnam($this->directory, '.manifest-');
@@ -211,8 +267,7 @@ final class LogoFactory
 
     private function render(array $row, int $fontSize, string $file): void
     {
-        $id = strstr($row['file'], '_', true);
-        $words = self::BRANDS[$id];
+        $words = $row['brandParts'];
         $image = imagecreatetruecolor($row['width'], $row['height']);
         if (!$image) throw new RuntimeException('A kép nem hozható létre.');
         try {
@@ -232,7 +287,8 @@ final class LogoFactory
             }
             $domainSize = (int)round($fontSize * .25);
             $domain = $this->bounds($row['domain'], $domainSize);
-            $blockHeight = $whole['height'] + ($row['slogan'] ? $slogan['height'] - 10 : 0)
+            $sloganOffset = $row['variant'] === 'orange' ? 24 : -10;
+            $blockHeight = $whole['height'] + ($row['slogan'] ? $slogan['height'] + $sloganOffset : 0)
                 + ($row['domain'] ? $domain['height'] + 35 : 0);
             $x = (int)round(($row['width']-$whole['width'])/2);
             $top = (int)round(($row['height']-$blockHeight)/2);
@@ -251,20 +307,22 @@ final class LogoFactory
             if ($row['domain']) {
                 imagettftext($image, $domainSize, 0, $x - $domain['left'],
                     $top + $blockHeight - $domain['height'] - $domain['top'],
-                    $this->color($image, $row['variant'] === 'dark' ? '#D9E3F1' : '#1E3A8A'),
+                    $this->color($image, $row['variant'] === 'orange' ? '#000000'
+                        : ($row['variant'] === 'dark' ? '#D9E3F1' : '#1E3A8A')),
                     $this->font, $row['domain']);
             }
             if ($row['slogan']) {
                 $sx = (int)round(($row['width']-$slogan['width'])/2)-$slogan['left'];
                 // The handwriting overlaps only the lower edge, not the letter bodies.
-                $sy = $top+$whole['height']-10-$slogan['top'];
+                $sy = $top+$whole['height']+$sloganOffset-$slogan['top'];
                 $outline = $this->color($image, $row['variant'] === 'dark' ? '#102448' : '#FFFFFF');
-                foreach ([[-2,0],[2,0],[0,-2],[0,2]] as $offset) {
+                foreach ($row['variant'] === 'orange' ? [] : [[-2,0],[2,0],[0,-2],[0,2]] as $offset) {
                     imagettftext($image, $sloganSize, 0, $sx+$offset[0], $sy+$offset[1],
                         $outline, $this->scriptFont, $row['sloganText']);
                 }
                 if (imagettftext($image, $sloganSize, 0, $sx, $sy,
-                    $this->color($image, $row['variant'] === 'dark' ? '#FACC15' : '#B8860B'),
+                    $this->color($image, $row['variant'] === 'orange' ? '#000000'
+                        : ($row['variant'] === 'dark' ? '#FACC15' : '#B8860B')),
                     $this->scriptFont, $row['sloganText']) === false) {
                     throw new RuntimeException('A szlogen nem rajzolható ki.');
                 }
@@ -280,7 +338,11 @@ final class LogoFactory
 if (PHP_SAPI === 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) {
     try {
         $paths = array_values(array_filter(array_slice($argv, 1), static fn($arg) => !str_starts_with($arg, '--')));
-        $factory = new LogoFactory($paths[0] ?? null, $paths[1] ?? null);
+        $hostOption = array_values(array_filter($argv, static fn($arg) => str_starts_with($arg, '--host=')));
+        $routeOption = array_values(array_filter($argv, static fn($arg) => str_starts_with($arg, '--route=')));
+        $factory = new LogoFactory($paths[0] ?? null, $paths[1] ?? null,
+            isset($hostOption[0]) ? substr($hostOption[0], 7) : null,
+            isset($routeOption[0]) ? substr($routeOption[0], 8) : '');
         $rows = $factory->generateAll(in_array('--force', $argv, true));
         echo count($rows) . " transparent PNG logos verified/generated; 4200px, 300dpi.\n";
     } catch (Throwable $e) {

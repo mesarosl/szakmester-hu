@@ -10,7 +10,9 @@
     'Dolgozzunk össze!', 'Dolgozzunk együtt!', 'Da radimo zajedno',
     'Radimo zajedno!', 'Arbeiten wir zusammen!', 'Laten we samenwerken.',
     'Laten we samenwerken!', 'Să lucrăm împreună!', 'Pracujmy razem!',
-    'Lavoriamo insieme!', 'Birlikte çalışalım!', '¡Trabajemos juntos!'
+    'Lavoriamo insieme!', 'Birlikte çalışalım!', '¡Trabajemos juntos!',
+    'Da, radimo zajedno!', 'Da, radimo skupa!', 'Hai să lucrăm împreună!',
+    'Pracujme razem!', 'Pracujmę razem!', 'Beraber çalışalım!', "Packen wir's gemeinsam an!"
   ];
   function normalized(text) { return text.normalize('NFC').replace(/\s+/g, ' ').trim().toLowerCase(); }
   oldTokens = oldTokens.map(normalized);
@@ -20,6 +22,21 @@
   }
   function patch() {
     if (!current || !document.body) return;
+    document.querySelectorAll('header [data-platform-wordmark],nav [data-platform-wordmark],footer [data-platform-wordmark],[data-transparent-logo] [data-platform-wordmark]').forEach(function (logo) {
+      var first = logo.querySelector('[data-brand-part="first"]');
+      var second = logo.querySelector('[data-brand-part="second"]');
+      if (!first || !second || !current.brandParts) return;
+      var original = (first.textContent + second.textContent).toUpperCase();
+      if (original !== current.brand && (current.brandAliases || []).indexOf(original) === -1) return;
+      [[first, current.brandParts[0]], [second, current.brandParts[1]]].forEach(function (item) {
+        var node = item[0];
+        if (!node.children.length && node.firstChild && node.firstChild.nodeType === 3
+            && node.firstChild.nodeValue !== item[1]) node.firstChild.nodeValue = item[1];
+      });
+      var suffix = logo.querySelector('[data-brand-domain]');
+      if (suffix && !suffix.children.length && suffix.firstChild && suffix.firstChild.nodeType === 3
+          && suffix.firstChild.nodeValue !== current.domainLabel) suffix.firstChild.nodeValue = current.domainLabel;
+    });
     document.querySelectorAll('[data-site-slogan],[data-platform-slogan],[data-logo-slogan],header .country-slogan,header .header-slogan,header .mobile-slogan,footer .footer-slogan,header [style*="Dancing Script"],.transparent-logo .slogan,[data-transparent-logo] [data-slogan]').forEach(function (node) {
       // Preserve owned element identities, descendants and event handlers.
       var textNodes = Array.prototype.filter.call(node.childNodes, function (n) { return n.nodeType === 3 && n.textContent.trim(); });
@@ -63,7 +80,11 @@
         var token = config.domains[config.aliases[domain] || domain];
         if (!token) throw Error('Unknown preview artifact');
         if (config.austrian_parent_hosts.indexOf(domain) !== -1 && config.austrian_routes.indexOf(route().split('/').filter(Boolean)[0]) !== -1) token = config.austrian;
-        value = { host: domain, language: token[0], slogan: token[1], version: config.version };
+        var parts = config.brands[config.aliases[domain] || domain];
+        var brand = parts[0] + parts[1];
+        value = { host: domain, language: token[0], slogan: token[1], brand: brand,
+          brandParts: parts.slice(0, 2), domainLabel: domain === 'mojmajstor.eu' ? '.EU' : parts[2],
+          brandAliases: config.brand_aliases[brand] || [], symbol: '®', version: config.version };
       } else {
         var url = new URL('php/platform-slogan.php', root);
         url.searchParams.set('route', route());
@@ -72,7 +93,8 @@
         value = await response.json();
       }
       if (request !== revision) return;
-      if (!value || typeof value.slogan !== 'string' || !value.slogan || typeof value.language !== 'string') throw Error('Invalid slogan token');
+      if (!value || typeof value.slogan !== 'string' || !value.slogan || typeof value.language !== 'string'
+          || /\p{Ll}/u.test(value.slogan) || typeof value.brand !== 'string' || /\p{Ll}/u.test(value.brand)) throw Error('Invalid uppercase branding token');
       current = value;
       window.PlatformSlogan = value;
       document.documentElement.setAttribute('data-slogan-status', 'ready');

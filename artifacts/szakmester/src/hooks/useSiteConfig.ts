@@ -44,7 +44,7 @@ const DEFAULT_CONFIG: SiteConfig = {
   youtube: "",
   registrationVisible: true,
   registrationLabel: "Regisztráció",
-  slogan: "Dolgozzunk össze!",
+  slogan: "DOLGOZZUNK EGYÜTT!",
   infoMessages: [
     "🔨 Szakmakategóriák és a Magyarország-térkép egy helyen.",
     "💡 Tippek és trükkök otthoni felújításhoz – nézze meg cikkeinket!",

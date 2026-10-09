@@ -3,6 +3,19 @@ name: Nyomdai logók és országindítás
 description: A SzakMester, BeraBer és ManitasPro nyomdai változatainak jóváhagyási határa
 ---
 
+## Hét hivatalos ruhaszín
+
+Pontosan WHITE, GREEN, BLUE, GREY, BLACK, YELLOW, ORANGE. Fekete, kék, zöld és
+szürke ruhához fehér–narancs szlogenes változat; fehér és sárga ruhához
+narancs–kék szlogenes változat; narancssárga ruhához fekete első szófél,
+fehér második szófél és alatta fekete nagybetűs szlogen. Minden aktív országos
+sablon saját natív márkát/szlogent használjon. A meglévő letöltések maradjanak meg.
+
+**Why:** A tulajdonos ezt kifejezetten kötelező ruhakollekció-bővítésként kérte.
+
+**How to apply:** Új ruhaszín vagy eltérő színpár csak új kifejezett kérés alapján;
+a táblában mind a hét színhez egyértelműen a hozzá tartozó fájl legyen letölthető.
+
 A SzakMester, BeraBer és ManitasPro nyomdai logóinak elkészítése és központi
 adminból való letölthetősége nem engedély új országos oldal aktiválására,
 domain hozzárendelésére vagy a nyilvános fejléclogók lecserélésére.

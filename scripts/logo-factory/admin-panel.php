@@ -19,17 +19,30 @@ $logoPanelEscape = static function ($value): string {
 };
 
 $logoPanelBrands = array_values(array_unique(array_column(LogoFactory::catalog(), 'brand')));
+$logoPanelContext = SloganEngine::active();
+$logoPanelShowOriginal = $logoPanelContext['brand'] === 'SZAKMESTER';
+$logoPanelAssetPrefix = $logoAssetBaseUrl ?? '../assets/logos/';
+$logoPanelPublicRelative = $logoPublicRelative ?? '../';
 $logoPanelGroups = [
     'dark' => ['title' => 'Sötét ruhákra', 'description' => 'Világos és narancs elemekkel, sötét textilre.'],
     'light' => ['title' => 'Világos ruhákra', 'description' => 'Sötét és narancs elemekkel, világos textilre.'],
     'slogan' => ['title' => 'Szlogenes változatok', 'description' => 'A márkajelzés és a szlogen egy kompozícióban.'],
+    'orange' => ['title' => 'Narancssárga ruhákhoz', 'description' => 'Fekete–fehér márkajelzés, fekete nagybetűs szlogennel.'],
 ];
 $logoPanelRows = [];
 
 $approvedFooterLogo = null;
 $approvedFooterPath = dirname(__DIR__) . '/assets/logos/szakmester_footer_approved.png';
 $approvedFooterManifestPath = dirname(__DIR__) . '/assets/logos/approved-footer.json';
-if (is_file($approvedFooterPath) && !is_link($approvedFooterPath)
+$logoVerifiedOriginal = false;
+foreach ($logoAssets ?? [] as $verifiedAsset) {
+    if (($verifiedAsset['file'] ?? '') === 'szakmester_dark.png' && !empty($verifiedAsset['exists'])) {
+        $nativeOriginalPath = dirname(__DIR__) . '/assets/logos/szakmester_dark.png';
+        $logoVerifiedOriginal = is_file($nativeOriginalPath) && is_file($approvedFooterPath)
+            && hash_file('sha256', $nativeOriginalPath) === hash_file('sha256', $approvedFooterPath);
+    }
+}
+if ($logoVerifiedOriginal && is_file($approvedFooterPath) && !is_link($approvedFooterPath)
     && is_file($approvedFooterManifestPath) && !is_link($approvedFooterManifestPath)
     && filesize($approvedFooterManifestPath) <= 16000) {
     $approvedFooterManifest = json_decode((string) file_get_contents($approvedFooterManifestPath), true);
@@ -44,7 +57,7 @@ if (is_file($approvedFooterPath) && !is_link($approvedFooterPath)
         && ($approvedFooterManifest['height'] ?? null) === $approvedFooterSize[1]
         && ($approvedFooterManifest['sha256'] ?? '') === $approvedFooterHash) {
         $approvedFooterLogo = [
-            'url' => '../assets/logos/szakmester_footer_approved.png?v=' . substr($approvedFooterHash, 0, 12),
+            'url' => $logoPanelAssetPrefix . 'szakmester_footer_approved.png?v=' . substr($approvedFooterHash, 0, 12),
             'width' => $approvedFooterSize[0], 'height' => $approvedFooterSize[1],
             'bytes' => filesize($approvedFooterPath),
         ];
@@ -65,15 +78,15 @@ if (isset($logoAssets) && is_array($logoAssets)) {
             !preg_match('/\A[a-zA-Z0-9][a-zA-Z0-9._-]*\.png\z/D', $file)
             || !in_array($brand, $logoPanelBrands, true)
             || !array_key_exists($pack, $logoPanelGroups)
-            || !in_array($variant, ['dark', 'light'], true)
+            || !in_array($variant, ['dark', 'light', 'orange'], true)
         ) {
             continue;
         }
 
         $url = (string) ($asset['url'] ?? '');
-        $expectedUrlPrefix = '../assets/logos/' . $file . '?v=';
+        $expectedUrlPrefix = $logoPanelAssetPrefix . $file . '?v=';
         $safeUrl = str_starts_with($url, $expectedUrlPrefix)
-            && preg_match('/\A\.\.\/assets\/logos\/' . preg_quote($file, '/') . '\?v=[a-zA-Z0-9._-]+\z/D', $url)
+            && preg_match('/\A(?:\.\.\/){1,2}assets\/logos\/' . preg_quote($file, '/') . '\?v=[a-zA-Z0-9._-]+\z/D', $url)
             ? $url
             : '';
         $exists = !empty($asset['exists']) && $safeUrl !== '';
@@ -90,6 +103,8 @@ if (isset($logoAssets) && is_array($logoAssets)) {
             'slogan' => $slogan,
             'sloganText' => (string) ($asset['sloganText'] ?? ''),
             'language' => (string) ($asset['language'] ?? ''),
+            'host' => (string) ($asset['host'] ?? ''),
+            'route' => (string) ($asset['route'] ?? ''),
             'width' => $width !== false && $width > 0 ? $width : 4200,
             'height' => $height !== false && $height > 0 ? $height : 0,
             'bytes' => $bytes !== false && $bytes >= 0 ? $bytes : 0,
@@ -110,14 +125,22 @@ $logoPanelFormatBytes = static function (int $bytes): string {
 };
 
 $logoPanelVariantLabel = static function (string $variant): string {
-    return $variant === 'dark' ? 'Sötét változat' : 'Világos változat';
+    return $variant === 'orange' ? 'Narancssárga ruhákhoz' : ($variant === 'dark' ? 'Sötét változat' : 'Világos változat');
 };
+$logoFabricAssets = [];
+foreach ($logoAssets ?? [] as $asset) {
+    if (!empty($asset['slogan']) && ($asset['brand'] ?? '') === $logoPanelContext['brand']
+        && ($asset['host'] ?? '') === $logoPanelContext['host']
+        && ($asset['language'] ?? '') === $logoPanelContext['language']) {
+        $logoFabricAssets[$asset['variant']] = $asset;
+    }
+}
 ?>
-<link rel="stylesheet" href="../css/logo-media-panel.css?v=logo-2">
+<link rel="stylesheet" href="<?= $logoPanelEscape($logoPanelPublicRelative) ?>css/logo-media-panel.css?v=fabric-7">
 <section class="logo-media-panel" aria-labelledby="logo-media-title">
   <header class="logo-media-panel__header">
     <div class="logo-media-panel__intro">
-      <span class="logo-media-panel__eyebrow">SZAKMESTER.HU · HIVATALOS ESZKÖZTÁR</span>
+      <span class="logo-media-panel__eyebrow"><?= $logoPanelEscape($logoPanelContext['brand']) ?>® · HIVATALOS ESZKÖZTÁR</span>
       <h1 id="logo-media-title">📁 Hivatalos Arculati Logók és Nyomdai Fájlok</h1>
       <p>Válaszd ki a ruhaszínhez illő, átlátszó hátterű PNG-fájlt, majd töltsd le közvetlenül.</p>
     </div>
@@ -135,6 +158,37 @@ $logoPanelVariantLabel = static function (string $variant): string {
   </div>
 
   <div class="logo-media-panel__groups">
+    <section class="logo-media-panel__group" aria-labelledby="logo-fabric-title" data-fabric-selector-board>
+      <div class="logo-media-panel__group-heading">
+        <div><h2 id="logo-fabric-title">Válassz ruhaszínt — 7 hivatalos szín</h2>
+        <p>Fekete, kék, zöld, szürke: fehér–narancs. Fehér, sárga: narancs–kék. Narancssárga: fekete–fehér, fekete szlogennel.</p></div>
+      </div>
+      <div class="logo-media-panel__fabric-grid">
+        <?php foreach (LogoFactory::FABRICS as $fabricKey => $fabric): ?>
+          <?php $fabricAsset = $logoFabricAssets[$fabric['variant']] ?? null; ?>
+          <article class="logo-media-panel__card" data-fabric-color="<?= $logoPanelEscape($fabricKey) ?>" data-fabric-pack="<?= $logoPanelEscape($fabric['variant']) ?>">
+            <div class="logo-media-panel__card-top"><div>
+              <h3><?= $logoPanelEscape($fabric['label']) ?> ruhákhoz · <?= $logoPanelEscape($fabricKey) ?></h3>
+              <p><?= $logoPanelEscape($logoPanelContext['brand']) ?>® · <?= $logoPanelEscape($logoPanelContext['host']) ?></p>
+              <p><?= $logoPanelEscape($logoPanelVariantLabel($fabric['variant'])) ?></p>
+              <p lang="<?= $logoPanelEscape($logoPanelContext['language']) ?>"><?= $logoPanelEscape($logoPanelContext['slogan']) ?></p>
+            </div></div>
+            <div class="logo-media-panel__fabric-preview" style="background-color:<?= $logoPanelEscape($fabric['background']) ?>">
+              <?php if (!empty($fabricAsset['exists'])): ?>
+                <img src="<?= $logoPanelEscape($fabricAsset['url']) ?>" alt="<?= $logoPanelEscape($fabric['label']) ?> ruhaszínen bemutatott átlátszó logó">
+              <?php else: ?><span>Az ellenőrzött fájl jelenleg nem érhető el.</span><?php endif; ?>
+            </div>
+            <?php if (!empty($fabricAsset['exists'])): ?>
+              <a class="logo-media-panel__download" href="<?= $logoPanelEscape($fabricAsset['url']) ?>" download="<?= $logoPanelEscape($fabricAsset['file']) ?>">
+                <?= $logoPanelEscape($fabric['label']) ?> ruhához · PNG letöltése
+              </a>
+              <p class="logo-media-panel__fabric-file"><?= $logoPanelEscape($fabricAsset['file']) ?> · átlátszó PNG · 300 dpi</p>
+            <?php else: ?><span class="logo-media-panel__download logo-media-panel__download--disabled" aria-disabled="true">Letöltés nem elérhető</span><?php endif; ?>
+          </article>
+        <?php endforeach; ?>
+      </div>
+    </section>
+    <?php if ($logoPanelShowOriginal): ?>
     <section class="logo-media-panel__group" aria-labelledby="logo-approved-footer-title">
       <div class="logo-media-panel__group-heading">
         <div>
@@ -176,6 +230,7 @@ $logoPanelVariantLabel = static function (string $variant): string {
         </div>
       <?php endif; ?>
     </section>
+    <?php endif; ?>
     <?php foreach ($logoPanelGroups as $packKey => $group): ?>
       <?php $assetsInGroup = $logoPanelRows[$packKey] ?? []; ?>
       <section class="logo-media-panel__group" aria-labelledby="logo-group-<?= $logoPanelEscape($packKey) ?>">
@@ -193,13 +248,15 @@ $logoPanelVariantLabel = static function (string $variant): string {
             <?php foreach ($assetsInGroup as $asset): ?>
               <?php
                 $accessibleName = $asset['brand'] . ' – ' . $logoPanelVariantLabel($asset['variant']) . ($asset['slogan'] ? ', szlogenes' : '');
-                $previewBackground = $asset['variant'] === 'dark' ? 'dark' : 'light';
+                $previewBackground = $asset['variant'];
               ?>
               <article class="logo-media-panel__card" data-testid="logo-card-<?= $logoPanelEscape(pathinfo($asset['file'], PATHINFO_FILENAME)) ?>">
                 <div class="logo-media-panel__card-top">
                   <div>
-                    <h3><?= $logoPanelEscape($asset['brand']) ?></h3>
+                    <h3><?= $logoPanelEscape($asset['brand']) ?>®</h3>
+                    <p><?= $logoPanelEscape($asset['host'] . $asset['route']) ?></p>
                     <p><?= $logoPanelEscape($logoPanelVariantLabel($asset['variant'])) ?><?= $asset['slogan'] ? ' · Szlogennel' : '' ?></p>
+                    <?php if ($asset['variant'] === 'orange'): ?><p>Narancssárga ruhákhoz · ORANGE</p><?php endif; ?>
                     <?php if ($asset['slogan']): ?><p lang="<?= $logoPanelEscape($asset['language']) ?>"><?= $logoPanelEscape($asset['sloganText']) ?></p><?php endif; ?>
                   </div>
                   <span class="logo-media-panel__format">PNG</span>

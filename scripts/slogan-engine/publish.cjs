@@ -82,8 +82,8 @@ const protectedFiles=['.htaccess','php/admin-controller.php','php/worker-account
         const before=await download(client,root+file);
         let text=before.toString();
         if(!text.includes('</head>'))continue;
-        text=text.replace(/(platform-shell-v1\.js|network-ad-slider\.js)(?:\?[^"'<> ]*)?/g,'$1?v=host-localization-1');
-        if(!text.includes('js/platform-slogan.js'))text=text.replace('</head>','<script defer src="/js/platform-slogan.js?v=host-localization-1" data-platform-slogan-engine></script>\n</head>');
+        text=text.replace(/(platform-shell-v1\.js|network-ad-slider\.js|platform-slogan\.js)(?:\?[^"'<> ]*)?/g,'$1?v=uppercase-branding-2');
+        if(!text.includes('js/platform-slogan.js'))text=text.replace('</head>','<script defer src="/js/platform-slogan.js?v=uppercase-branding-2" data-platform-slogan-engine></script>\n</head>');
         if(!before.equals(Buffer.from(text)))await publish(root,file,Buffer.from(text),before);
       }
       for(const [file,expected]of protectedHashes){

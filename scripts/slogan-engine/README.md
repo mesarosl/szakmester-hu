@@ -11,7 +11,7 @@ Production PHP resolves the active `$_SERVER['HTTP_HOST']` only after stripping
 hosts fail explicitly; forwarded-host headers and browser language never select
 a country. An Austrian subdomain or the dedicated `/at`, `/austria`,
 `/oesterreich` route under a configured German/Austrian shared host selects
-`Packen wir's gemeinsam an!`; normal German routes retain the German token.
+`PACKEN WIR'S GEMEINSAM AN!`; normal German routes retain the German token.
 The route parameter only controls presentation, never country permissions.
 
 The public JSON endpoint is `php/platform-slogan.php`. A no-store response
@@ -28,6 +28,13 @@ requests do not render it. This does not send or persist invitations.
 The central multi-country print catalog resolves each image's **destination
 domain**, not the Hungarian admin host. Otherwise every international image
 would receive the Hungarian admin's token. Both consumers read the same config.
+
+All brand names and slogan values are now exact uppercase Unicode tokens.
+The latest mandate intentionally changes HU wording to DOLGOZZUNK EGYÜTT!,
+Polish spelling to PRACUJMĘ RAZEM!, and the visible Dutch wordmark to WERBIJON.
+Existing Dutch URLs and compatibility filenames are not renamed. Brand parts
+and suffixes come from the same authority as slogans; `\p{Ll}` validation rejects
+mixed-case tokens, including non-ASCII lowercase letters.
 
 Commands:
 

@@ -142,8 +142,16 @@ function getAuthUser(): ?array {
 }
 
 function isAdmin(): bool   { $u = getAuthUser(); return $u && $u['role'] === 'admin'; }
+require_once dirname(rtrim(DATA_DIR, '/')) . '/admin/category-manager/reference.php';
+if (($_GET['tab'] ?? '') === 'category-manager' && isset($_GET['cm_api']) && !isAdmin()) {
+    http_response_code(403); header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store'); echo json_encode(['ok'=>false,'error'=>'Csak a főadmin kezelheti a kategóriákat.']); exit;
+}
+
 function loggedIn(): bool  { return getAuthUser() !== null; }
 function canDo(string $p): bool {
+    // LOGO_FACTORY_ADMIN_V1: both existing authenticated management roles.
+    if ($p === 'brand-logos') { $logoRole = getAuthUser(); return $logoRole && in_array($logoRole['role'], ['admin','moderator'], true); }
     $u = getAuthUser();
     if ($p === 'field-sales' && ($u = getAuthUser()) && in_array($u['role'], ['admin','moderator'], true)) return true;
     if (!$u) return false;
@@ -343,6 +351,7 @@ function activeCategorySlug(string $value): ?string {
 require_once __DIR__ . '/worker-professions-admin.php';
 
 function categoryLabel(string $value): string {
+    $value = categoryManagerCanonical($value);
     static $labels = null;
     if ($labels === null) {
         $labels = [];
@@ -660,7 +669,13 @@ $msg    = '';
 $msgType = 'success';
 
 // Jogosultság-ellenőrzés
+
+if ($tab === 'category-manager') {
+    require dirname(rtrim(DATA_DIR, '/')) . '/admin/category-manager/bootstrap.php';
+}
 $tabPerms = [
+    'brand-logos' => 'brand-logos',
+    'category-manager' => 'admin_only',
     'pricing'      => 'admin_only',
     'info-strip'   => 'admin_only',
     'news'         => 'news',
@@ -2932,7 +2947,7 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
 <link rel="stylesheet" href="/css/admin-network.css?v=1"><link rel="stylesheet" href="/css/tips-paper-theme-2d24e0921843.css" data-country-tips-style="true">
 <script defer src="/js/tips-paper-theme-9a3cd51f5b03.js" data-country-tips-script="true"></script>
 </head>
-<body>
+<body <?= $tab === 'brand-logos' ? 'data-logo-media-page="true"' : '' ?>>
 
 <!-- ── SIDEBAR ── -->
 <div class="sidebar">
@@ -2946,7 +2961,8 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
     <a href="?tab=analytics" class="<?= $tab==='analytics'?'active':'' ?>">📈 Analitika</a>
     <?php endif; ?>
     <div class="nav-sep">Kategóriák</div>
-    <a href="?tab=categories" class="<?= $tab==='categories'?'active':'' ?>">📂 Kategóriák <span class="badge-cnt"><?= count($catsData) ?></span></a>
+    <?php if (isAdmin()): ?><a href="?tab=category-manager">Kategóriakezelő – mesterek és munkások</a><?php endif; ?>
+<a href="?tab=categories" class="<?= $tab==='categories'?'active':'' ?>">📂 Kategóriák <span class="badge-cnt"><?= count($catsData) ?></span></a>
     <?php if (canDo('field-sales')): ?><a href="?tab=field-sales" class="<?= $tab==='field-sales'?'active':'' ?>">Üzenetsablonok / Field-Sales</a><?php endif; ?>
     <a href="?tab=subcategories" class="<?= $tab==='subcategories'?'active':'' ?>">↳ Alkategóriák <span class="badge-cnt"><?= count(readSubcategories() ?? []) ?></span></a>
     <?php if (isAdmin()): ?>
@@ -2991,6 +3007,7 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
     <a href="?tab=content" class="<?= $tab==='content'?'active':'' ?>">✏️ Oldaltartalom</a>
     <a href="?tab=settings#header-social" class="<?= $tab==='settings'?'active':'' ?>">📱 Fejléc és közösségi linkek</a>
     <?php endif; ?>
+    <a data-logo-media-nav="true" href="?tab=brand-logos" class="<?= $tab==='brand-logos'?'active':'' ?>">Arculati logók és nyomdai fájlok</a>
     <div class="nav-sep">Oldal</div>
     <a href="<?= SITE_URL ?>" target="_blank">🌐 Oldal megnyitása</a>
   </nav>
@@ -3013,6 +3030,7 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
 // ══════════════════════════════════════════════════════════════════════════════
 // DASHBOARD
 // ══════════════════════════════════════════════════════════════════════════════
+if ($tab === 'brand-logos' && canDo('brand-logos')) { require __DIR__ . '/logo-media-admin.php'; }
 if ($tab === 'field-sales' && canDo('field-sales')) { require __DIR__ . '/field-sales.php'; }
 if ($tab === 'dashboard'): ?>
 <div class="topbar"><h5 class="mb-0 fw-black" style="color:var(--navy)">📊 Dashboard</h5><?php if (isAdmin()): ?><a class="btn btn-orange btn-sm" href="?tab=analytics">📈 Analitika megnyitása</a><?php endif; ?><span class="text-muted small"><?= date('Y. F j. l') ?></span></div>
@@ -5240,6 +5258,9 @@ $browserTotal = array_sum(array_column($byBrowser, 'views'));
 <?php endif; // empty $events
 
 // ── KATEGÓRIÁK ───────────────────────────────────────────────────────────────
+
+elseif ($tab === 'category-manager' && isAdmin()):
+    require dirname(rtrim(DATA_DIR, '/')) . '/admin/category-manager/view.php';
 elseif ($tab === 'categories' && canDo('categories')):
 $cats = readJson(CATEGORIES_DATA_FILE);
 $editCat = $action === 'edit' && $id ? (current(array_filter($cats, fn($c) => $c['id'] === $id)) ?: null) : null;

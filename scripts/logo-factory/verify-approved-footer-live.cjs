@@ -46,7 +46,7 @@ let verificationStage = 'sign-in';
       }
     }));
   }
-  if (!process.argv.includes('--browser-only')) console.log('PASS: signed-in live admin offers all 36 uppercase country variants, localized slogans and exact downloadable PNGs.');
+   if (!process.argv.includes('--browser-only')) console.log('PASS: signed-in live admin offers all '+catalog.length+' uppercase country variants, localized slogans and exact downloadable PNGs.');
   verificationStage = 'original download HTTP';
   const button = document.querySelector('[data-testid="approved-footer-logo-download"]');
   if (!response.ok || !button || button.getAttribute('download') !== 'szakmester-original-registered.png') {

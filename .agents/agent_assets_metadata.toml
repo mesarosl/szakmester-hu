@@ -1979,3 +1979,17 @@ mtime_ms = 1791543645056
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/46abed8f-8b18-4086-887e-6740fcdc36c0/70c6a0a9-68ac-4f30-b63e-d91010a43689"
 storage_version_token = "1791543823154403"
 content_type = "image/png"
+
+[[outputs]]
+id = "Yw44VIVVLnwDIuzHFNiMG"
+uri = "file://artifacts/szakmester/public/assets/logos/szakmester_on_orange_fabric.png"
+type = "image"
+title = "SZAKMESTER — orange fabric PNG"
+description = "Transparent 4200px, 300-dpi artwork: black SZAK, white MESTER, and black DOLGOZZUNK EGYÜTT! underneath."
+logical_id = "3af87d3c-a7a8-491f-b141-f8ea8b01ef74"
+content_hash = "sha256:310574db749122e72aa3a4e480fc22a62a537a5a787f674597c1f9c5eab405e8"
+size = 91443
+mtime_ms = 1791588452347
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/3af87d3c-a7a8-491f-b141-f8ea8b01ef74/39c94361-46b8-4d13-b177-d3d609e58801"
+storage_version_token = "1791588855145791"
+content_type = "image/png"

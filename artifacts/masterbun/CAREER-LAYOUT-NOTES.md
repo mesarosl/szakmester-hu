@@ -1,5 +1,9 @@
 # Karrierfelület elrendezése
 
+Hét hivatalos ruhaszínkártya az admin/moderátor közös tábláján: WHITE/GREEN/BLUE/GREY/BLACK/YELLOW/ORANGE. Sötét színek: white-orange szlogenes pack; white/yellow: orange-blue pack; orange: új black-white pack fekete natív nagybetűs szlogennel. Minden meglévő letöltés megmarad.
+
+A legújabb kötelező mátrix: MASTERBUN® — HAI SĂ LUCRĂM ÎMPREUNĂ!, teljesen nagybetűsen. A masterbun.ro meglévő domain megmarad a kért mesterbun.ro explicit aliasaként. Az országos admin/moderátor saját hostja négy hash-ellenőrzött PNG-változatát kapja.
+
 A közös HTTP_HOST-alapú szlogenmotor pontos román tokenje „Hai să lucrăm împreună!”. A kért mesterbun.ro és frisspiac.ro mellett a meglévő masterbun.ro név kifejezett alias marad. Fejléc, lábléc, logószöveg és privát meghívó ugyanebből a konfigurációból olvas; nincs domain- vagy márkanévcsere.
 
 A központi admin letölthető MASTERBUN logói nagybetűs Inter 900 szójeleket és kis ® jelet használnak. Szlogen nélküli és aranysárga kézírásos „Hai să lucrăm împreună!” változat készül, világos/sötét textilhez. Nem magyar szlogen; a nyilvános országoldal szolgáltatásai és jogosultságai változatlanok.

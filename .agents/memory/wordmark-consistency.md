@@ -17,7 +17,7 @@ A tulajdonos kifogásolta a kisbetűs adminlogókat: nagybetűs, nyomtatott már
 
 **How to apply:** Az admin letölthető állományait külön ellenőrizd. A weboldali CSS-javítás nem javítja a már legenerált PNG-ket. A korábbi, eltérő vastagságú nagybetűs export elutasítását ne értelmezd kisbetűs változatra adott engedélyként.
 
-A MOJMAJSTOR nem maradhat ki a központi logótárból. A tulajdonos legutóbbi pontos domain-tokenje szerint a szerb szlogen „Da, radimo zajedno!”, a horvát „Da, radimo skupa!”.
+A MOJMAJSTOR nem maradhat ki a központi logótárból. Minden logó és szlogen teljesen nagybetűs legyen, a legfrissebb kötelező mátrix pontos szövegével; a korábbi idézetek nem autoritatívak.
 
 **Why:** A tulajdonos külön jelezte a hiányzó MOJMAJSTOR logót, majd kötelező, pontos domainenkénti szlogentáblát adott.
 

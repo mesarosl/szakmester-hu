@@ -11,6 +11,6 @@ $invitationEscape = static fn(string $value): string =>
     htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 ?>
 <footer class="field-sales-footer mt-4 text-center" data-field-sales-footer>
-  <strong><?= $invitationEscape((string)($fieldSalesSiteName ?? '')) ?></strong>
+  <strong><?= $invitationEscape($invitationSlogan['brand']) ?>®</strong>
   <p data-platform-slogan lang="<?= $invitationEscape($invitationSlogan['language']) ?>"><?= $invitationEscape($invitationSlogan['slogan']) ?></p>
 </footer>

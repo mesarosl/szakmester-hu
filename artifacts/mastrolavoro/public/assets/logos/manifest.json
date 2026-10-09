@@ -1,0 +1,149 @@
+{
+    "version": 7,
+    "fontSha256": "6342d3ea6dc088b43867f615e807d898adf100c93edb978b8e52c5eb71a264da",
+    "scriptFontSha256": "0bdb6b660482d31531b3945849fba5916b3ef8695da7024a9e6b9ee3c4157988",
+    "catalog": [
+        {
+            "file": "mastrolavoro_dark.png",
+            "brand": "MASTROLAVORO",
+            "brandParts": [
+                "MASTRO",
+                "LAVORO"
+            ],
+            "domain": ".IT",
+            "host": "mastrolavoro.it",
+            "route": "",
+            "language": "it",
+            "sloganText": "LAVORIAMO INSIEME!",
+            "symbol": "\u00ae",
+            "pack": "dark",
+            "variant": "dark",
+            "slogan": false,
+            "width": 4200,
+            "height": 1200,
+            "dpi": 300,
+            "colors": [
+                "#FFFFFF",
+                "#F97316"
+            ],
+            "fabricColors": []
+        },
+        {
+            "file": "mastrolavoro_light.png",
+            "brand": "MASTROLAVORO",
+            "brandParts": [
+                "MASTRO",
+                "LAVORO"
+            ],
+            "domain": ".IT",
+            "host": "mastrolavoro.it",
+            "route": "",
+            "language": "it",
+            "sloganText": "LAVORIAMO INSIEME!",
+            "symbol": "\u00ae",
+            "pack": "light",
+            "variant": "light",
+            "slogan": false,
+            "width": 4200,
+            "height": 1200,
+            "dpi": 300,
+            "colors": [
+                "#F97316",
+                "#1E3A8A"
+            ],
+            "fabricColors": []
+        },
+        {
+            "file": "mastrolavoro_slogan_dark.png",
+            "brand": "MASTROLAVORO",
+            "brandParts": [
+                "MASTRO",
+                "LAVORO"
+            ],
+            "domain": ".IT",
+            "host": "mastrolavoro.it",
+            "route": "",
+            "language": "it",
+            "sloganText": "LAVORIAMO INSIEME!",
+            "symbol": "\u00ae",
+            "pack": "slogan",
+            "variant": "dark",
+            "slogan": true,
+            "width": 4200,
+            "height": 1560,
+            "dpi": 300,
+            "colors": [
+                "#FFFFFF",
+                "#F97316"
+            ],
+            "fabricColors": [
+                "GREEN",
+                "BLUE",
+                "GREY",
+                "BLACK"
+            ]
+        },
+        {
+            "file": "mastrolavoro_slogan_light.png",
+            "brand": "MASTROLAVORO",
+            "brandParts": [
+                "MASTRO",
+                "LAVORO"
+            ],
+            "domain": ".IT",
+            "host": "mastrolavoro.it",
+            "route": "",
+            "language": "it",
+            "sloganText": "LAVORIAMO INSIEME!",
+            "symbol": "\u00ae",
+            "pack": "slogan",
+            "variant": "light",
+            "slogan": true,
+            "width": 4200,
+            "height": 1560,
+            "dpi": 300,
+            "colors": [
+                "#F97316",
+                "#1E3A8A"
+            ],
+            "fabricColors": [
+                "WHITE",
+                "YELLOW"
+            ]
+        },
+        {
+            "file": "mastrolavoro_on_orange_fabric.png",
+            "brand": "MASTROLAVORO",
+            "brandParts": [
+                "MASTRO",
+                "LAVORO"
+            ],
+            "domain": ".IT",
+            "host": "mastrolavoro.it",
+            "route": "",
+            "language": "it",
+            "sloganText": "LAVORIAMO INSIEME!",
+            "symbol": "\u00ae",
+            "pack": "orange",
+            "variant": "orange",
+            "slogan": true,
+            "width": 4200,
+            "height": 1560,
+            "dpi": 300,
+            "colors": [
+                "#000000",
+                "#FFFFFF"
+            ],
+            "fabricColors": [
+                "ORANGE"
+            ]
+        }
+    ],
+    "files": {
+        "mastrolavoro_dark.png": "805ca0a57b6ebfa65b8fc3e309aff8771e6bf607bf4c96784a5b68d5f302f52f",
+        "mastrolavoro_light.png": "37a66819d7208ee540e35658f03725036408c6284049be6b7cbc22e7da6cb1f6",
+        "mastrolavoro_slogan_dark.png": "754eda5f2cb41dd3e82a9704cef32d0364f5d0901e09e8d90ff6e9ffeb22d7d7",
+        "mastrolavoro_slogan_light.png": "ea877e9a08de7011fdaf8230a6314d8cf210a021dc603ecb11076754b3327673",
+        "mastrolavoro_on_orange_fabric.png": "993cc2759dd36118499a818496bd647e08b30d2fc1c291b06a2202495637100a"
+    }
+}

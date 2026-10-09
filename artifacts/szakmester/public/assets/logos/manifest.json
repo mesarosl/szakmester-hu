@@ -1,14 +1,20 @@
 {
-    "version": 4,
+    "version": 7,
     "fontSha256": "6342d3ea6dc088b43867f615e807d898adf100c93edb978b8e52c5eb71a264da",
     "scriptFontSha256": "0bdb6b660482d31531b3945849fba5916b3ef8695da7024a9e6b9ee3c4157988",
     "catalog": [
         {
             "file": "szakmester_dark.png",
             "brand": "SZAKMESTER",
+            "brandParts": [
+                "SZAK",
+                "MESTER"
+            ],
             "domain": ".HU",
+            "host": "szakmester.hu",
+            "route": "",
             "language": "hu",
-            "sloganText": "Dolgozzunk \u00f6ssze!",
+            "sloganText": "DOLGOZZUNK EGY\u00dcTT!",
             "symbol": "\u00ae",
             "pack": "dark",
             "variant": "dark",
@@ -19,14 +25,21 @@
             "colors": [
                 "#FFFFFF",
                 "#F97316"
-            ]
+            ],
+            "fabricColors": []
         },
         {
             "file": "szakmester_light.png",
             "brand": "SZAKMESTER",
+            "brandParts": [
+                "SZAK",
+                "MESTER"
+            ],
             "domain": ".HU",
+            "host": "szakmester.hu",
+            "route": "",
             "language": "hu",
-            "sloganText": "Dolgozzunk \u00f6ssze!",
+            "sloganText": "DOLGOZZUNK EGY\u00dcTT!",
             "symbol": "\u00ae",
             "pack": "light",
             "variant": "light",
@@ -37,14 +50,21 @@
             "colors": [
                 "#F97316",
                 "#1E3A8A"
-            ]
+            ],
+            "fabricColors": []
         },
         {
             "file": "szakmester_slogan_dark.png",
             "brand": "SZAKMESTER",
+            "brandParts": [
+                "SZAK",
+                "MESTER"
+            ],
             "domain": ".HU",
+            "host": "szakmester.hu",
+            "route": "",
             "language": "hu",
-            "sloganText": "Dolgozzunk \u00f6ssze!",
+            "sloganText": "DOLGOZZUNK EGY\u00dcTT!",
             "symbol": "\u00ae",
             "pack": "slogan",
             "variant": "dark",
@@ -55,14 +75,26 @@
             "colors": [
                 "#FFFFFF",
                 "#F97316"
+            ],
+            "fabricColors": [
+                "GREEN",
+                "BLUE",
+                "GREY",
+                "BLACK"
             ]
         },
         {
             "file": "szakmester_slogan_light.png",
             "brand": "SZAKMESTER",
+            "brandParts": [
+                "SZAK",
+                "MESTER"
+            ],
             "domain": ".HU",
+            "host": "szakmester.hu",
+            "route": "",
             "language": "hu",
-            "sloganText": "Dolgozzunk \u00f6ssze!",
+            "sloganText": "DOLGOZZUNK EGY\u00dcTT!",
             "symbol": "\u00ae",
             "pack": "slogan",
             "variant": "light",
@@ -73,14 +105,51 @@
             "colors": [
                 "#F97316",
                 "#1E3A8A"
+            ],
+            "fabricColors": [
+                "WHITE",
+                "YELLOW"
+            ]
+        },
+        {
+            "file": "szakmester_on_orange_fabric.png",
+            "brand": "SZAKMESTER",
+            "brandParts": [
+                "SZAK",
+                "MESTER"
+            ],
+            "domain": ".HU",
+            "host": "szakmester.hu",
+            "route": "",
+            "language": "hu",
+            "sloganText": "DOLGOZZUNK EGY\u00dcTT!",
+            "symbol": "\u00ae",
+            "pack": "orange",
+            "variant": "orange",
+            "slogan": true,
+            "width": 4200,
+            "height": 1560,
+            "dpi": 300,
+            "colors": [
+                "#000000",
+                "#FFFFFF"
+            ],
+            "fabricColors": [
+                "ORANGE"
             ]
         },
         {
             "file": "mojmajstor_dark.png",
             "brand": "MOJMAJSTOR",
+            "brandParts": [
+                "MOJ",
+                "MAJSTOR"
+            ],
             "domain": ".EU",
+            "host": "mojmajstor.eu",
+            "route": "",
             "language": "sr-Latn",
-            "sloganText": "Da, radimo zajedno!",
+            "sloganText": "DA, RADIMO ZAJEDNO!",
             "symbol": "\u00ae",
             "pack": "dark",
             "variant": "dark",
@@ -91,14 +160,21 @@
             "colors": [
                 "#FFFFFF",
                 "#F97316"
-            ]
+            ],
+            "fabricColors": []
         },
         {
             "file": "mojmajstor_light.png",
             "brand": "MOJMAJSTOR",
+            "brandParts": [
+                "MOJ",
+                "MAJSTOR"
+            ],
             "domain": ".EU",
+            "host": "mojmajstor.eu",
+            "route": "",
             "language": "sr-Latn",
-            "sloganText": "Da, radimo zajedno!",
+            "sloganText": "DA, RADIMO ZAJEDNO!",
             "symbol": "\u00ae",
             "pack": "light",
             "variant": "light",
@@ -109,14 +185,21 @@
             "colors": [
                 "#F97316",
                 "#1E3A8A"
-            ]
+            ],
+            "fabricColors": []
         },
         {
             "file": "mojmajstor_slogan_dark.png",
             "brand": "MOJMAJSTOR",
+            "brandParts": [
+                "MOJ",
+                "MAJSTOR"
+            ],
             "domain": ".EU",
+            "host": "mojmajstor.eu",
+            "route": "",
             "language": "sr-Latn",
-            "sloganText": "Da, radimo zajedno!",
+            "sloganText": "DA, RADIMO ZAJEDNO!",
             "symbol": "\u00ae",
             "pack": "slogan",
             "variant": "dark",
@@ -127,14 +210,26 @@
             "colors": [
                 "#FFFFFF",
                 "#F97316"
+            ],
+            "fabricColors": [
+                "GREEN",
+                "BLUE",
+                "GREY",
+                "BLACK"
             ]
         },
         {
             "file": "mojmajstor_slogan_light.png",
             "brand": "MOJMAJSTOR",
+            "brandParts": [
+                "MOJ",
+                "MAJSTOR"
+            ],
             "domain": ".EU",
+            "host": "mojmajstor.eu",
+            "route": "",
             "language": "sr-Latn",
-            "sloganText": "Da, radimo zajedno!",
+            "sloganText": "DA, RADIMO ZAJEDNO!",
             "symbol": "\u00ae",
             "pack": "slogan",
             "variant": "light",
@@ -145,14 +240,51 @@
             "colors": [
                 "#F97316",
                 "#1E3A8A"
+            ],
+            "fabricColors": [
+                "WHITE",
+                "YELLOW"
+            ]
+        },
+        {
+            "file": "mojmajstor_on_orange_fabric.png",
+            "brand": "MOJMAJSTOR",
+            "brandParts": [
+                "MOJ",
+                "MAJSTOR"
+            ],
+            "domain": ".EU",
+            "host": "mojmajstor.eu",
+            "route": "",
+            "language": "sr-Latn",
+            "sloganText": "DA, RADIMO ZAJEDNO!",
+            "symbol": "\u00ae",
+            "pack": "orange",
+            "variant": "orange",
+            "slogan": true,
+            "width": 4200,
+            "height": 1560,
+            "dpi": 300,
+            "colors": [
+                "#000000",
+                "#FFFFFF"
+            ],
+            "fabricColors": [
+                "ORANGE"
             ]
         },
         {
             "file": "fachmeister_dark.png",
             "brand": "FACHMEISTER",
+            "brandParts": [
+                "FACH",
+                "MEISTER"
+            ],
             "domain": ".EU",
+            "host": "fachmeister.eu",
+            "route": "",
             "language": "de",
-            "sloganText": "Arbeiten wir zusammen!",
+            "sloganText": "ARBEITEN WIR ZUSAMMEN!",
             "symbol": "\u00ae",
             "pack": "dark",
             "variant": "dark",
@@ -163,14 +295,21 @@
             "colors": [
                 "#FFFFFF",
                 "#F97316"
-            ]
+            ],
+            "fabricColors": []
         },
         {
             "file": "fachmeister_light.png",
             "brand": "FACHMEISTER",
+            "brandParts": [
+                "FACH",
+                "MEISTER"
+            ],
             "domain": ".EU",
+            "host": "fachmeister.eu",
+            "route": "",
             "language": "de",
-            "sloganText": "Arbeiten wir zusammen!",
+            "sloganText": "ARBEITEN WIR ZUSAMMEN!",
             "symbol": "\u00ae",
             "pack": "light",
             "variant": "light",
@@ -181,14 +320,21 @@
             "colors": [
                 "#F97316",
                 "#1E3A8A"
-            ]
+            ],
+            "fabricColors": []
         },
         {
             "file": "fachmeister_slogan_dark.png",
             "brand": "FACHMEISTER",
+            "brandParts": [
+                "FACH",
+                "MEISTER"
+            ],
             "domain": ".EU",
+            "host": "fachmeister.eu",
+            "route": "",
             "language": "de",
-            "sloganText": "Arbeiten wir zusammen!",
+            "sloganText": "ARBEITEN WIR ZUSAMMEN!",
             "symbol": "\u00ae",
             "pack": "slogan",
             "variant": "dark",
@@ -199,14 +345,26 @@
             "colors": [
                 "#FFFFFF",
                 "#F97316"
+            ],
+            "fabricColors": [
+                "GREEN",
+                "BLUE",
+                "GREY",
+                "BLACK"
             ]
         },
         {
             "file": "fachmeister_slogan_light.png",
             "brand": "FACHMEISTER",
+            "brandParts": [
+                "FACH",
+                "MEISTER"
+            ],
             "domain": ".EU",
+            "host": "fachmeister.eu",
+            "route": "",
             "language": "de",
-            "sloganText": "Arbeiten wir zusammen!",
+            "sloganText": "ARBEITEN WIR ZUSAMMEN!",
             "symbol": "\u00ae",
             "pack": "slogan",
             "variant": "light",
@@ -217,14 +375,51 @@
             "colors": [
                 "#F97316",
                 "#1E3A8A"
+            ],
+            "fabricColors": [
+                "WHITE",
+                "YELLOW"
+            ]
+        },
+        {
+            "file": "fachmeister_on_orange_fabric.png",
+            "brand": "FACHMEISTER",
+            "brandParts": [
+                "FACH",
+                "MEISTER"
+            ],
+            "domain": ".EU",
+            "host": "fachmeister.eu",
+            "route": "",
+            "language": "de",
+            "sloganText": "ARBEITEN WIR ZUSAMMEN!",
+            "symbol": "\u00ae",
+            "pack": "orange",
+            "variant": "orange",
+            "slogan": true,
+            "width": 4200,
+            "height": 1560,
+            "dpi": 300,
+            "colors": [
+                "#000000",
+                "#FFFFFF"
+            ],
+            "fabricColors": [
+                "ORANGE"
             ]
         },
         {
             "file": "werkbijons_dark.png",
-            "brand": "WERKBIJONS",
+            "brand": "WERBIJON",
+            "brandParts": [
+                "WER",
+                "BIJON"
+            ],
             "domain": ".EU",
+            "host": "werkbijons.eu",
+            "route": "",
             "language": "nl",
-            "sloganText": "Laten we samenwerken!",
+            "sloganText": "LATEN WE SAMENWERKEN!",
             "symbol": "\u00ae",
             "pack": "dark",
             "variant": "dark",
@@ -235,14 +430,21 @@
             "colors": [
                 "#FFFFFF",
                 "#F97316"
-            ]
+            ],
+            "fabricColors": []
         },
         {
             "file": "werkbijons_light.png",
-            "brand": "WERKBIJONS",
+            "brand": "WERBIJON",
+            "brandParts": [
+                "WER",
+                "BIJON"
+            ],
             "domain": ".EU",
+            "host": "werkbijons.eu",
+            "route": "",
             "language": "nl",
-            "sloganText": "Laten we samenwerken!",
+            "sloganText": "LATEN WE SAMENWERKEN!",
             "symbol": "\u00ae",
             "pack": "light",
             "variant": "light",
@@ -253,14 +455,21 @@
             "colors": [
                 "#F97316",
                 "#1E3A8A"
-            ]
+            ],
+            "fabricColors": []
         },
         {
             "file": "werkbijons_slogan_dark.png",
-            "brand": "WERKBIJONS",
+            "brand": "WERBIJON",
+            "brandParts": [
+                "WER",
+                "BIJON"
+            ],
             "domain": ".EU",
+            "host": "werkbijons.eu",
+            "route": "",
             "language": "nl",
-            "sloganText": "Laten we samenwerken!",
+            "sloganText": "LATEN WE SAMENWERKEN!",
             "symbol": "\u00ae",
             "pack": "slogan",
             "variant": "dark",
@@ -271,14 +480,26 @@
             "colors": [
                 "#FFFFFF",
                 "#F97316"
+            ],
+            "fabricColors": [
+                "GREEN",
+                "BLUE",
+                "GREY",
+                "BLACK"
             ]
         },
         {
             "file": "werkbijons_slogan_light.png",
-            "brand": "WERKBIJONS",
+            "brand": "WERBIJON",
+            "brandParts": [
+                "WER",
+                "BIJON"
+            ],
             "domain": ".EU",
+            "host": "werkbijons.eu",
+            "route": "",
             "language": "nl",
-            "sloganText": "Laten we samenwerken!",
+            "sloganText": "LATEN WE SAMENWERKEN!",
             "symbol": "\u00ae",
             "pack": "slogan",
             "variant": "light",
@@ -289,14 +510,51 @@
             "colors": [
                 "#F97316",
                 "#1E3A8A"
+            ],
+            "fabricColors": [
+                "WHITE",
+                "YELLOW"
+            ]
+        },
+        {
+            "file": "werkbijons_on_orange_fabric.png",
+            "brand": "WERBIJON",
+            "brandParts": [
+                "WER",
+                "BIJON"
+            ],
+            "domain": ".EU",
+            "host": "werkbijons.eu",
+            "route": "",
+            "language": "nl",
+            "sloganText": "LATEN WE SAMENWERKEN!",
+            "symbol": "\u00ae",
+            "pack": "orange",
+            "variant": "orange",
+            "slogan": true,
+            "width": 4200,
+            "height": 1560,
+            "dpi": 300,
+            "colors": [
+                "#000000",
+                "#FFFFFF"
+            ],
+            "fabricColors": [
+                "ORANGE"
             ]
         },
         {
             "file": "masterbun_dark.png",
             "brand": "MASTERBUN",
+            "brandParts": [
+                "MASTER",
+                "BUN"
+            ],
             "domain": ".RO",
+            "host": "masterbun.ro",
+            "route": "",
             "language": "ro",
-            "sloganText": "Hai s\u0103 lucr\u0103m \u00eempreun\u0103!",
+            "sloganText": "HAI S\u0102 LUCR\u0102M \u00ceMPREUN\u0102!",
             "symbol": "\u00ae",
             "pack": "dark",
             "variant": "dark",
@@ -307,14 +565,21 @@
             "colors": [
                 "#FFFFFF",
                 "#F97316"
-            ]
+            ],
+            "fabricColors": []
         },
         {
             "file": "masterbun_light.png",
             "brand": "MASTERBUN",
+            "brandParts": [
+                "MASTER",
+                "BUN"
+            ],
             "domain": ".RO",
+            "host": "masterbun.ro",
+            "route": "",
             "language": "ro",
-            "sloganText": "Hai s\u0103 lucr\u0103m \u00eempreun\u0103!",
+            "sloganText": "HAI S\u0102 LUCR\u0102M \u00ceMPREUN\u0102!",
             "symbol": "\u00ae",
             "pack": "light",
             "variant": "light",
@@ -325,14 +590,21 @@
             "colors": [
                 "#F97316",
                 "#1E3A8A"
-            ]
+            ],
+            "fabricColors": []
         },
         {
             "file": "masterbun_slogan_dark.png",
             "brand": "MASTERBUN",
+            "brandParts": [
+                "MASTER",
+                "BUN"
+            ],
             "domain": ".RO",
+            "host": "masterbun.ro",
+            "route": "",
             "language": "ro",
-            "sloganText": "Hai s\u0103 lucr\u0103m \u00eempreun\u0103!",
+            "sloganText": "HAI S\u0102 LUCR\u0102M \u00ceMPREUN\u0102!",
             "symbol": "\u00ae",
             "pack": "slogan",
             "variant": "dark",
@@ -343,14 +615,26 @@
             "colors": [
                 "#FFFFFF",
                 "#F97316"
+            ],
+            "fabricColors": [
+                "GREEN",
+                "BLUE",
+                "GREY",
+                "BLACK"
             ]
         },
         {
             "file": "masterbun_slogan_light.png",
             "brand": "MASTERBUN",
+            "brandParts": [
+                "MASTER",
+                "BUN"
+            ],
             "domain": ".RO",
+            "host": "masterbun.ro",
+            "route": "",
             "language": "ro",
-            "sloganText": "Hai s\u0103 lucr\u0103m \u00eempreun\u0103!",
+            "sloganText": "HAI S\u0102 LUCR\u0102M \u00ceMPREUN\u0102!",
             "symbol": "\u00ae",
             "pack": "slogan",
             "variant": "light",
@@ -361,14 +645,51 @@
             "colors": [
                 "#F97316",
                 "#1E3A8A"
+            ],
+            "fabricColors": [
+                "WHITE",
+                "YELLOW"
+            ]
+        },
+        {
+            "file": "masterbun_on_orange_fabric.png",
+            "brand": "MASTERBUN",
+            "brandParts": [
+                "MASTER",
+                "BUN"
+            ],
+            "domain": ".RO",
+            "host": "masterbun.ro",
+            "route": "",
+            "language": "ro",
+            "sloganText": "HAI S\u0102 LUCR\u0102M \u00ceMPREUN\u0102!",
+            "symbol": "\u00ae",
+            "pack": "orange",
+            "variant": "orange",
+            "slogan": true,
+            "width": 4200,
+            "height": 1560,
+            "dpi": 300,
+            "colors": [
+                "#000000",
+                "#FFFFFF"
+            ],
+            "fabricColors": [
+                "ORANGE"
             ]
         },
         {
             "file": "dobrymistrz_dark.png",
             "brand": "DOBRYMISTRZ",
+            "brandParts": [
+                "DOBRY",
+                "MISTRZ"
+            ],
             "domain": ".PL",
+            "host": "dobrymistrz.pl",
+            "route": "",
             "language": "pl",
-            "sloganText": "Pracujme razem!",
+            "sloganText": "PRACUJM\u0118 RAZEM!",
             "symbol": "\u00ae",
             "pack": "dark",
             "variant": "dark",
@@ -379,14 +700,21 @@
             "colors": [
                 "#FFFFFF",
                 "#F97316"
-            ]
+            ],
+            "fabricColors": []
         },
         {
             "file": "dobrymistrz_light.png",
             "brand": "DOBRYMISTRZ",
+            "brandParts": [
+                "DOBRY",
+                "MISTRZ"
+            ],
             "domain": ".PL",
+            "host": "dobrymistrz.pl",
+            "route": "",
             "language": "pl",
-            "sloganText": "Pracujme razem!",
+            "sloganText": "PRACUJM\u0118 RAZEM!",
             "symbol": "\u00ae",
             "pack": "light",
             "variant": "light",
@@ -397,14 +725,21 @@
             "colors": [
                 "#F97316",
                 "#1E3A8A"
-            ]
+            ],
+            "fabricColors": []
         },
         {
             "file": "dobrymistrz_slogan_dark.png",
             "brand": "DOBRYMISTRZ",
+            "brandParts": [
+                "DOBRY",
+                "MISTRZ"
+            ],
             "domain": ".PL",
+            "host": "dobrymistrz.pl",
+            "route": "",
             "language": "pl",
-            "sloganText": "Pracujme razem!",
+            "sloganText": "PRACUJM\u0118 RAZEM!",
             "symbol": "\u00ae",
             "pack": "slogan",
             "variant": "dark",
@@ -415,14 +750,26 @@
             "colors": [
                 "#FFFFFF",
                 "#F97316"
+            ],
+            "fabricColors": [
+                "GREEN",
+                "BLUE",
+                "GREY",
+                "BLACK"
             ]
         },
         {
             "file": "dobrymistrz_slogan_light.png",
             "brand": "DOBRYMISTRZ",
+            "brandParts": [
+                "DOBRY",
+                "MISTRZ"
+            ],
             "domain": ".PL",
+            "host": "dobrymistrz.pl",
+            "route": "",
             "language": "pl",
-            "sloganText": "Pracujme razem!",
+            "sloganText": "PRACUJM\u0118 RAZEM!",
             "symbol": "\u00ae",
             "pack": "slogan",
             "variant": "light",
@@ -433,14 +780,51 @@
             "colors": [
                 "#F97316",
                 "#1E3A8A"
+            ],
+            "fabricColors": [
+                "WHITE",
+                "YELLOW"
+            ]
+        },
+        {
+            "file": "dobrymistrz_on_orange_fabric.png",
+            "brand": "DOBRYMISTRZ",
+            "brandParts": [
+                "DOBRY",
+                "MISTRZ"
+            ],
+            "domain": ".PL",
+            "host": "dobrymistrz.pl",
+            "route": "",
+            "language": "pl",
+            "sloganText": "PRACUJM\u0118 RAZEM!",
+            "symbol": "\u00ae",
+            "pack": "orange",
+            "variant": "orange",
+            "slogan": true,
+            "width": 4200,
+            "height": 1560,
+            "dpi": 300,
+            "colors": [
+                "#000000",
+                "#FFFFFF"
+            ],
+            "fabricColors": [
+                "ORANGE"
             ]
         },
         {
             "file": "mastrolavoro_dark.png",
             "brand": "MASTROLAVORO",
+            "brandParts": [
+                "MASTRO",
+                "LAVORO"
+            ],
             "domain": ".IT",
+            "host": "mastrolavoro.it",
+            "route": "",
             "language": "it",
-            "sloganText": "Lavoriamo insieme!",
+            "sloganText": "LAVORIAMO INSIEME!",
             "symbol": "\u00ae",
             "pack": "dark",
             "variant": "dark",
@@ -451,14 +835,21 @@
             "colors": [
                 "#FFFFFF",
                 "#F97316"
-            ]
+            ],
+            "fabricColors": []
         },
         {
             "file": "mastrolavoro_light.png",
             "brand": "MASTROLAVORO",
+            "brandParts": [
+                "MASTRO",
+                "LAVORO"
+            ],
             "domain": ".IT",
+            "host": "mastrolavoro.it",
+            "route": "",
             "language": "it",
-            "sloganText": "Lavoriamo insieme!",
+            "sloganText": "LAVORIAMO INSIEME!",
             "symbol": "\u00ae",
             "pack": "light",
             "variant": "light",
@@ -469,14 +860,21 @@
             "colors": [
                 "#F97316",
                 "#1E3A8A"
-            ]
+            ],
+            "fabricColors": []
         },
         {
             "file": "mastrolavoro_slogan_dark.png",
             "brand": "MASTROLAVORO",
+            "brandParts": [
+                "MASTRO",
+                "LAVORO"
+            ],
             "domain": ".IT",
+            "host": "mastrolavoro.it",
+            "route": "",
             "language": "it",
-            "sloganText": "Lavoriamo insieme!",
+            "sloganText": "LAVORIAMO INSIEME!",
             "symbol": "\u00ae",
             "pack": "slogan",
             "variant": "dark",
@@ -487,14 +885,26 @@
             "colors": [
                 "#FFFFFF",
                 "#F97316"
+            ],
+            "fabricColors": [
+                "GREEN",
+                "BLUE",
+                "GREY",
+                "BLACK"
             ]
         },
         {
             "file": "mastrolavoro_slogan_light.png",
             "brand": "MASTROLAVORO",
+            "brandParts": [
+                "MASTRO",
+                "LAVORO"
+            ],
             "domain": ".IT",
+            "host": "mastrolavoro.it",
+            "route": "",
             "language": "it",
-            "sloganText": "Lavoriamo insieme!",
+            "sloganText": "LAVORIAMO INSIEME!",
             "symbol": "\u00ae",
             "pack": "slogan",
             "variant": "light",
@@ -505,14 +915,51 @@
             "colors": [
                 "#F97316",
                 "#1E3A8A"
+            ],
+            "fabricColors": [
+                "WHITE",
+                "YELLOW"
+            ]
+        },
+        {
+            "file": "mastrolavoro_on_orange_fabric.png",
+            "brand": "MASTROLAVORO",
+            "brandParts": [
+                "MASTRO",
+                "LAVORO"
+            ],
+            "domain": ".IT",
+            "host": "mastrolavoro.it",
+            "route": "",
+            "language": "it",
+            "sloganText": "LAVORIAMO INSIEME!",
+            "symbol": "\u00ae",
+            "pack": "orange",
+            "variant": "orange",
+            "slogan": true,
+            "width": 4200,
+            "height": 1560,
+            "dpi": 300,
+            "colors": [
+                "#000000",
+                "#FFFFFF"
+            ],
+            "fabricColors": [
+                "ORANGE"
             ]
         },
         {
             "file": "beraber_dark.png",
             "brand": "BERABER",
-            "domain": "",
+            "brandParts": [
+                "BERA",
+                "BER"
+            ],
+            "domain": ".EU",
+            "host": "beraber.eu",
+            "route": "",
             "language": "tr",
-            "sloganText": "Beraber \u00e7al\u0131\u015fal\u0131m!",
+            "sloganText": "BERABER \u00c7ALI\u015eALIM!",
             "symbol": "\u00ae",
             "pack": "dark",
             "variant": "dark",
@@ -523,14 +970,21 @@
             "colors": [
                 "#FFFFFF",
                 "#F97316"
-            ]
+            ],
+            "fabricColors": []
         },
         {
             "file": "beraber_light.png",
             "brand": "BERABER",
-            "domain": "",
+            "brandParts": [
+                "BERA",
+                "BER"
+            ],
+            "domain": ".EU",
+            "host": "beraber.eu",
+            "route": "",
             "language": "tr",
-            "sloganText": "Beraber \u00e7al\u0131\u015fal\u0131m!",
+            "sloganText": "BERABER \u00c7ALI\u015eALIM!",
             "symbol": "\u00ae",
             "pack": "light",
             "variant": "light",
@@ -541,14 +995,21 @@
             "colors": [
                 "#F97316",
                 "#1E3A8A"
-            ]
+            ],
+            "fabricColors": []
         },
         {
             "file": "beraber_slogan_dark.png",
             "brand": "BERABER",
-            "domain": "",
+            "brandParts": [
+                "BERA",
+                "BER"
+            ],
+            "domain": ".EU",
+            "host": "beraber.eu",
+            "route": "",
             "language": "tr",
-            "sloganText": "Beraber \u00e7al\u0131\u015fal\u0131m!",
+            "sloganText": "BERABER \u00c7ALI\u015eALIM!",
             "symbol": "\u00ae",
             "pack": "slogan",
             "variant": "dark",
@@ -559,14 +1020,26 @@
             "colors": [
                 "#FFFFFF",
                 "#F97316"
+            ],
+            "fabricColors": [
+                "GREEN",
+                "BLUE",
+                "GREY",
+                "BLACK"
             ]
         },
         {
             "file": "beraber_slogan_light.png",
             "brand": "BERABER",
-            "domain": "",
+            "brandParts": [
+                "BERA",
+                "BER"
+            ],
+            "domain": ".EU",
+            "host": "beraber.eu",
+            "route": "",
             "language": "tr",
-            "sloganText": "Beraber \u00e7al\u0131\u015fal\u0131m!",
+            "sloganText": "BERABER \u00c7ALI\u015eALIM!",
             "symbol": "\u00ae",
             "pack": "slogan",
             "variant": "light",
@@ -577,14 +1050,51 @@
             "colors": [
                 "#F97316",
                 "#1E3A8A"
+            ],
+            "fabricColors": [
+                "WHITE",
+                "YELLOW"
+            ]
+        },
+        {
+            "file": "beraber_on_orange_fabric.png",
+            "brand": "BERABER",
+            "brandParts": [
+                "BERA",
+                "BER"
+            ],
+            "domain": ".EU",
+            "host": "beraber.eu",
+            "route": "",
+            "language": "tr",
+            "sloganText": "BERABER \u00c7ALI\u015eALIM!",
+            "symbol": "\u00ae",
+            "pack": "orange",
+            "variant": "orange",
+            "slogan": true,
+            "width": 4200,
+            "height": 1560,
+            "dpi": 300,
+            "colors": [
+                "#000000",
+                "#FFFFFF"
+            ],
+            "fabricColors": [
+                "ORANGE"
             ]
         },
         {
             "file": "manitaspro_dark.png",
             "brand": "MANITASPRO",
-            "domain": "",
+            "brandParts": [
+                "MANITAS",
+                "PRO"
+            ],
+            "domain": ".EU",
+            "host": "manitaspro.eu",
+            "route": "",
             "language": "es",
-            "sloganText": "\u00a1Trabajemos juntos!",
+            "sloganText": "\u00a1TRABAJEMOS JUNTOS!",
             "symbol": "\u00ae",
             "pack": "dark",
             "variant": "dark",
@@ -595,14 +1105,21 @@
             "colors": [
                 "#FFFFFF",
                 "#F97316"
-            ]
+            ],
+            "fabricColors": []
         },
         {
             "file": "manitaspro_light.png",
             "brand": "MANITASPRO",
-            "domain": "",
+            "brandParts": [
+                "MANITAS",
+                "PRO"
+            ],
+            "domain": ".EU",
+            "host": "manitaspro.eu",
+            "route": "",
             "language": "es",
-            "sloganText": "\u00a1Trabajemos juntos!",
+            "sloganText": "\u00a1TRABAJEMOS JUNTOS!",
             "symbol": "\u00ae",
             "pack": "light",
             "variant": "light",
@@ -613,14 +1130,21 @@
             "colors": [
                 "#F97316",
                 "#1E3A8A"
-            ]
+            ],
+            "fabricColors": []
         },
         {
             "file": "manitaspro_slogan_dark.png",
             "brand": "MANITASPRO",
-            "domain": "",
+            "brandParts": [
+                "MANITAS",
+                "PRO"
+            ],
+            "domain": ".EU",
+            "host": "manitaspro.eu",
+            "route": "",
             "language": "es",
-            "sloganText": "\u00a1Trabajemos juntos!",
+            "sloganText": "\u00a1TRABAJEMOS JUNTOS!",
             "symbol": "\u00ae",
             "pack": "slogan",
             "variant": "dark",
@@ -631,14 +1155,26 @@
             "colors": [
                 "#FFFFFF",
                 "#F97316"
+            ],
+            "fabricColors": [
+                "GREEN",
+                "BLUE",
+                "GREY",
+                "BLACK"
             ]
         },
         {
             "file": "manitaspro_slogan_light.png",
             "brand": "MANITASPRO",
-            "domain": "",
+            "brandParts": [
+                "MANITAS",
+                "PRO"
+            ],
+            "domain": ".EU",
+            "host": "manitaspro.eu",
+            "route": "",
             "language": "es",
-            "sloganText": "\u00a1Trabajemos juntos!",
+            "sloganText": "\u00a1TRABAJEMOS JUNTOS!",
             "symbol": "\u00ae",
             "pack": "slogan",
             "variant": "light",
@@ -649,46 +1185,506 @@
             "colors": [
                 "#F97316",
                 "#1E3A8A"
+            ],
+            "fabricColors": [
+                "WHITE",
+                "YELLOW"
+            ]
+        },
+        {
+            "file": "manitaspro_on_orange_fabric.png",
+            "brand": "MANITASPRO",
+            "brandParts": [
+                "MANITAS",
+                "PRO"
+            ],
+            "domain": ".EU",
+            "host": "manitaspro.eu",
+            "route": "",
+            "language": "es",
+            "sloganText": "\u00a1TRABAJEMOS JUNTOS!",
+            "symbol": "\u00ae",
+            "pack": "orange",
+            "variant": "orange",
+            "slogan": true,
+            "width": 4200,
+            "height": 1560,
+            "dpi": 300,
+            "colors": [
+                "#000000",
+                "#FFFFFF"
+            ],
+            "fabricColors": [
+                "ORANGE"
+            ]
+        },
+        {
+            "file": "mojmajstor_hr_dark.png",
+            "brand": "MOJMAJSTOR",
+            "brandParts": [
+                "MOJ",
+                "MAJSTOR"
+            ],
+            "domain": ".HR",
+            "host": "mojmajstor.hr",
+            "route": "",
+            "language": "hr",
+            "sloganText": "DA, RADIMO SKUPA!",
+            "symbol": "\u00ae",
+            "pack": "dark",
+            "variant": "dark",
+            "slogan": false,
+            "width": 4200,
+            "height": 1200,
+            "dpi": 300,
+            "colors": [
+                "#FFFFFF",
+                "#F97316"
+            ],
+            "fabricColors": []
+        },
+        {
+            "file": "mojmajstor_hr_light.png",
+            "brand": "MOJMAJSTOR",
+            "brandParts": [
+                "MOJ",
+                "MAJSTOR"
+            ],
+            "domain": ".HR",
+            "host": "mojmajstor.hr",
+            "route": "",
+            "language": "hr",
+            "sloganText": "DA, RADIMO SKUPA!",
+            "symbol": "\u00ae",
+            "pack": "light",
+            "variant": "light",
+            "slogan": false,
+            "width": 4200,
+            "height": 1200,
+            "dpi": 300,
+            "colors": [
+                "#F97316",
+                "#1E3A8A"
+            ],
+            "fabricColors": []
+        },
+        {
+            "file": "mojmajstor_hr_slogan_dark.png",
+            "brand": "MOJMAJSTOR",
+            "brandParts": [
+                "MOJ",
+                "MAJSTOR"
+            ],
+            "domain": ".HR",
+            "host": "mojmajstor.hr",
+            "route": "",
+            "language": "hr",
+            "sloganText": "DA, RADIMO SKUPA!",
+            "symbol": "\u00ae",
+            "pack": "slogan",
+            "variant": "dark",
+            "slogan": true,
+            "width": 4200,
+            "height": 1560,
+            "dpi": 300,
+            "colors": [
+                "#FFFFFF",
+                "#F97316"
+            ],
+            "fabricColors": [
+                "GREEN",
+                "BLUE",
+                "GREY",
+                "BLACK"
+            ]
+        },
+        {
+            "file": "mojmajstor_hr_slogan_light.png",
+            "brand": "MOJMAJSTOR",
+            "brandParts": [
+                "MOJ",
+                "MAJSTOR"
+            ],
+            "domain": ".HR",
+            "host": "mojmajstor.hr",
+            "route": "",
+            "language": "hr",
+            "sloganText": "DA, RADIMO SKUPA!",
+            "symbol": "\u00ae",
+            "pack": "slogan",
+            "variant": "light",
+            "slogan": true,
+            "width": 4200,
+            "height": 1560,
+            "dpi": 300,
+            "colors": [
+                "#F97316",
+                "#1E3A8A"
+            ],
+            "fabricColors": [
+                "WHITE",
+                "YELLOW"
+            ]
+        },
+        {
+            "file": "mojmajstor_hr_on_orange_fabric.png",
+            "brand": "MOJMAJSTOR",
+            "brandParts": [
+                "MOJ",
+                "MAJSTOR"
+            ],
+            "domain": ".HR",
+            "host": "mojmajstor.hr",
+            "route": "",
+            "language": "hr",
+            "sloganText": "DA, RADIMO SKUPA!",
+            "symbol": "\u00ae",
+            "pack": "orange",
+            "variant": "orange",
+            "slogan": true,
+            "width": 4200,
+            "height": 1560,
+            "dpi": 300,
+            "colors": [
+                "#000000",
+                "#FFFFFF"
+            ],
+            "fabricColors": [
+                "ORANGE"
+            ]
+        },
+        {
+            "file": "mojmajstor_rs_dark.png",
+            "brand": "MOJMAJSTOR",
+            "brandParts": [
+                "MOJ",
+                "MAJSTOR"
+            ],
+            "domain": ".RS",
+            "host": "mojmajstor.rs",
+            "route": "",
+            "language": "sr-Latn",
+            "sloganText": "DA, RADIMO ZAJEDNO!",
+            "symbol": "\u00ae",
+            "pack": "dark",
+            "variant": "dark",
+            "slogan": false,
+            "width": 4200,
+            "height": 1200,
+            "dpi": 300,
+            "colors": [
+                "#FFFFFF",
+                "#F97316"
+            ],
+            "fabricColors": []
+        },
+        {
+            "file": "mojmajstor_rs_light.png",
+            "brand": "MOJMAJSTOR",
+            "brandParts": [
+                "MOJ",
+                "MAJSTOR"
+            ],
+            "domain": ".RS",
+            "host": "mojmajstor.rs",
+            "route": "",
+            "language": "sr-Latn",
+            "sloganText": "DA, RADIMO ZAJEDNO!",
+            "symbol": "\u00ae",
+            "pack": "light",
+            "variant": "light",
+            "slogan": false,
+            "width": 4200,
+            "height": 1200,
+            "dpi": 300,
+            "colors": [
+                "#F97316",
+                "#1E3A8A"
+            ],
+            "fabricColors": []
+        },
+        {
+            "file": "mojmajstor_rs_slogan_dark.png",
+            "brand": "MOJMAJSTOR",
+            "brandParts": [
+                "MOJ",
+                "MAJSTOR"
+            ],
+            "domain": ".RS",
+            "host": "mojmajstor.rs",
+            "route": "",
+            "language": "sr-Latn",
+            "sloganText": "DA, RADIMO ZAJEDNO!",
+            "symbol": "\u00ae",
+            "pack": "slogan",
+            "variant": "dark",
+            "slogan": true,
+            "width": 4200,
+            "height": 1560,
+            "dpi": 300,
+            "colors": [
+                "#FFFFFF",
+                "#F97316"
+            ],
+            "fabricColors": [
+                "GREEN",
+                "BLUE",
+                "GREY",
+                "BLACK"
+            ]
+        },
+        {
+            "file": "mojmajstor_rs_slogan_light.png",
+            "brand": "MOJMAJSTOR",
+            "brandParts": [
+                "MOJ",
+                "MAJSTOR"
+            ],
+            "domain": ".RS",
+            "host": "mojmajstor.rs",
+            "route": "",
+            "language": "sr-Latn",
+            "sloganText": "DA, RADIMO ZAJEDNO!",
+            "symbol": "\u00ae",
+            "pack": "slogan",
+            "variant": "light",
+            "slogan": true,
+            "width": 4200,
+            "height": 1560,
+            "dpi": 300,
+            "colors": [
+                "#F97316",
+                "#1E3A8A"
+            ],
+            "fabricColors": [
+                "WHITE",
+                "YELLOW"
+            ]
+        },
+        {
+            "file": "mojmajstor_rs_on_orange_fabric.png",
+            "brand": "MOJMAJSTOR",
+            "brandParts": [
+                "MOJ",
+                "MAJSTOR"
+            ],
+            "domain": ".RS",
+            "host": "mojmajstor.rs",
+            "route": "",
+            "language": "sr-Latn",
+            "sloganText": "DA, RADIMO ZAJEDNO!",
+            "symbol": "\u00ae",
+            "pack": "orange",
+            "variant": "orange",
+            "slogan": true,
+            "width": 4200,
+            "height": 1560,
+            "dpi": 300,
+            "colors": [
+                "#000000",
+                "#FFFFFF"
+            ],
+            "fabricColors": [
+                "ORANGE"
+            ]
+        },
+        {
+            "file": "fachmeister_at_dark.png",
+            "brand": "FACHMEISTER",
+            "brandParts": [
+                "FACH",
+                "MEISTER"
+            ],
+            "domain": ".EU",
+            "host": "fachmeister.eu",
+            "route": "\/at",
+            "language": "de-AT",
+            "sloganText": "PACKEN WIR'S GEMEINSAM AN!",
+            "symbol": "\u00ae",
+            "pack": "dark",
+            "variant": "dark",
+            "slogan": false,
+            "width": 4200,
+            "height": 1200,
+            "dpi": 300,
+            "colors": [
+                "#FFFFFF",
+                "#F97316"
+            ],
+            "fabricColors": []
+        },
+        {
+            "file": "fachmeister_at_light.png",
+            "brand": "FACHMEISTER",
+            "brandParts": [
+                "FACH",
+                "MEISTER"
+            ],
+            "domain": ".EU",
+            "host": "fachmeister.eu",
+            "route": "\/at",
+            "language": "de-AT",
+            "sloganText": "PACKEN WIR'S GEMEINSAM AN!",
+            "symbol": "\u00ae",
+            "pack": "light",
+            "variant": "light",
+            "slogan": false,
+            "width": 4200,
+            "height": 1200,
+            "dpi": 300,
+            "colors": [
+                "#F97316",
+                "#1E3A8A"
+            ],
+            "fabricColors": []
+        },
+        {
+            "file": "fachmeister_at_slogan_dark.png",
+            "brand": "FACHMEISTER",
+            "brandParts": [
+                "FACH",
+                "MEISTER"
+            ],
+            "domain": ".EU",
+            "host": "fachmeister.eu",
+            "route": "\/at",
+            "language": "de-AT",
+            "sloganText": "PACKEN WIR'S GEMEINSAM AN!",
+            "symbol": "\u00ae",
+            "pack": "slogan",
+            "variant": "dark",
+            "slogan": true,
+            "width": 4200,
+            "height": 1560,
+            "dpi": 300,
+            "colors": [
+                "#FFFFFF",
+                "#F97316"
+            ],
+            "fabricColors": [
+                "GREEN",
+                "BLUE",
+                "GREY",
+                "BLACK"
+            ]
+        },
+        {
+            "file": "fachmeister_at_slogan_light.png",
+            "brand": "FACHMEISTER",
+            "brandParts": [
+                "FACH",
+                "MEISTER"
+            ],
+            "domain": ".EU",
+            "host": "fachmeister.eu",
+            "route": "\/at",
+            "language": "de-AT",
+            "sloganText": "PACKEN WIR'S GEMEINSAM AN!",
+            "symbol": "\u00ae",
+            "pack": "slogan",
+            "variant": "light",
+            "slogan": true,
+            "width": 4200,
+            "height": 1560,
+            "dpi": 300,
+            "colors": [
+                "#F97316",
+                "#1E3A8A"
+            ],
+            "fabricColors": [
+                "WHITE",
+                "YELLOW"
+            ]
+        },
+        {
+            "file": "fachmeister_at_on_orange_fabric.png",
+            "brand": "FACHMEISTER",
+            "brandParts": [
+                "FACH",
+                "MEISTER"
+            ],
+            "domain": ".EU",
+            "host": "fachmeister.eu",
+            "route": "\/at",
+            "language": "de-AT",
+            "sloganText": "PACKEN WIR'S GEMEINSAM AN!",
+            "symbol": "\u00ae",
+            "pack": "orange",
+            "variant": "orange",
+            "slogan": true,
+            "width": 4200,
+            "height": 1560,
+            "dpi": 300,
+            "colors": [
+                "#000000",
+                "#FFFFFF"
+            ],
+            "fabricColors": [
+                "ORANGE"
             ]
         }
     ],
     "files": {
         "szakmester_dark.png": "1f8e17b4cdb00b72c21528ee333f84edb478aa41234fd2d284b865e748648c9d",
         "szakmester_light.png": "d2334fed9b4d7ad166bd7ff3fb13880dd088e7e2d3be51043d675294b2b035d4",
-        "szakmester_slogan_dark.png": "9539f398cf6f984d32a0386739c537795ea268f3219b2b6b5637cecd14d5ccd2",
-        "szakmester_slogan_light.png": "5568d37b679f596762451956a75f1f5288a5fdf444073ef313e5781b340f472f",
+        "szakmester_slogan_dark.png": "bd0a3b1ecccf9ddc7da6625dccf006434b44c249ff0a19ad0e7a90e965094eb8",
+        "szakmester_slogan_light.png": "2463b6fb9872d69722f0737f81d690d139f638809e177a7abb772868ebc6a562",
+        "szakmester_on_orange_fabric.png": "310574db749122e72aa3a4e480fc22a62a537a5a787f674597c1f9c5eab405e8",
         "mojmajstor_dark.png": "ccc159e16afda1d736374423619d82a70156dfe459fa1fcc937c6a0021275548",
         "mojmajstor_light.png": "3ebaeebb982f22c5eb6344a584ed759cab0b1018474759722afae644746a3881",
-        "mojmajstor_slogan_dark.png": "799039b64ca65fc3d3af833117e55fb68d40d7ff8ccee3bad3c896b6ecbaac0d",
-        "mojmajstor_slogan_light.png": "38c48b3c9b86a3cf9947cd837d79d8801fd16b9a9c47ed91e7a2558af06ba1b3",
+        "mojmajstor_slogan_dark.png": "d0a72cf48be7aca5e7449287e16bff13a641409ba84c94007a60df677cd6507b",
+        "mojmajstor_slogan_light.png": "b0eb5d6b38beee24e2192f7dfd72170017229ae39fa9f289063941e97c8f4d18",
+        "mojmajstor_on_orange_fabric.png": "578d1882e10c3423895e2bfa1268e73d694dbaa89e650d215f0a63e25275d3d7",
         "fachmeister_dark.png": "07063a2c98023725568238c315c9b413a3c8fad180b6b245c18d006d2aa1a1c9",
         "fachmeister_light.png": "ab7df8c8cc07ddd7e63a0a2d2c34cdebae3a4d1e1002de4b9cf2c1313159bb2b",
-        "fachmeister_slogan_dark.png": "eaa025f76bf93d0ea953b3bae9b9be32166ea7c154de38a3285b7704252851f2",
-        "fachmeister_slogan_light.png": "c7ed004a9407860cbe97512859927ddb65f1aaf27c64f5788fef0d43eac250e2",
-        "werkbijons_dark.png": "ef0a02293f176a6e778237fff0f024ca735b7ff8ede21dee2a23beb8a23397a0",
-        "werkbijons_light.png": "28ec49d2f52082c9afdd21a464b380fa543577bd4924b2230d620e751fa0228f",
-        "werkbijons_slogan_dark.png": "3441a3ab0cb9b58956c46140a6ae97522dd20694656890c2c6f9a28a3a868878",
-        "werkbijons_slogan_light.png": "29e93d3fbb53445967bcb02d6371219bcf23d919ab5c283c50d9b5ad594d0a42",
+        "fachmeister_slogan_dark.png": "122ac23eae6a23848e117c3d0f093cd1282c86448ed97933ae812261022a091e",
+        "fachmeister_slogan_light.png": "dd3bb918b8c8c387e0a220012db416cef6cf873e8608fdc0b3bc5e1d344c05c3",
+        "fachmeister_on_orange_fabric.png": "16e4d0d1e53413f46626808a7b192fa7d60caa4b2cab6d9b0b7ba8ff4e065d4b",
+        "werkbijons_dark.png": "d92a5f3af62d6e99451b8c725726cfb112cf0b1f06c12f5ff67335fdb4a56d7b",
+        "werkbijons_light.png": "9f68d2e759e1d9bba7402524d2d89b39c9c268d1e23bf7c581b80700a903b153",
+        "werkbijons_slogan_dark.png": "804829272988cca83435d673b8ed39580aced2762841f35f4ee9086d20664ae2",
+        "werkbijons_slogan_light.png": "b6ccf8128cb141dfaa36f683b96ee69b43c4485d856f85d67d228353e37e4e4f",
+        "werkbijons_on_orange_fabric.png": "d4f71d17fd240d8e420c838cec76c71c912b01579b2a2a35c66f852527cbac80",
         "masterbun_dark.png": "4be0a7404d5cce251461e4a13a9dc9c2379bfe747a0aa0a4778b62f5fc4dec60",
         "masterbun_light.png": "adc7f45003ab10d8b81496bfc0591e60be5807481a9543cfe8382ffe2616a9c1",
-        "masterbun_slogan_dark.png": "cbe525baadf50477413dafc34a7eddf12f9aad1680dc906c6b263ccac8e54a4e",
-        "masterbun_slogan_light.png": "0791be61723ecbcfe9f5d8d6c9244195becf9f9d847da1ac6ab4df201b641a3d",
+        "masterbun_slogan_dark.png": "5d49e1ed84b5ccafb5d386d98bf5d0a4d2bc0503a940a715bbba25708e6cd600",
+        "masterbun_slogan_light.png": "6888020eee3f7e2225874b1327f3a846ecae1e54a648b82e03526f07e19e027b",
+        "masterbun_on_orange_fabric.png": "fb0f3b35108f1844e7d8be32a4dd1b5bca49702239d41326d325ee1071c1c1ed",
         "dobrymistrz_dark.png": "96085fb466b9fdc728db96d1f671177b9ae036bd1fe83de577fc5d5b8d4ca7e7",
         "dobrymistrz_light.png": "cd0207a4a4bbb2e1f7e0436ca5fdd80e4d8009f9c3b4e45c3016692be4cf01ca",
-        "dobrymistrz_slogan_dark.png": "3cce591ffe0be883a96aedd1977062d28812dfc3ed2065bbc63f138fb495e68d",
-        "dobrymistrz_slogan_light.png": "ca71b88f95ecb5cadc4220601e97c4e35e8229d80572bf6b2910b23409087938",
+        "dobrymistrz_slogan_dark.png": "b38aac516eeb3e8aca662e2a14e40144f18a011b23647047f64930a4c7831af8",
+        "dobrymistrz_slogan_light.png": "97f5aaa4e358966631f4f6f6912a4c83f186ff6e23110920d0410c3e443f8cf4",
+        "dobrymistrz_on_orange_fabric.png": "b52aca3b5f0bb69d89b2d6f6569bd9cfc7c98946c34bf14c125bf692bbad52ee",
         "mastrolavoro_dark.png": "805ca0a57b6ebfa65b8fc3e309aff8771e6bf607bf4c96784a5b68d5f302f52f",
         "mastrolavoro_light.png": "37a66819d7208ee540e35658f03725036408c6284049be6b7cbc22e7da6cb1f6",
-        "mastrolavoro_slogan_dark.png": "ab10835e62cab1feac439f541688baf9b38c7a3a139776e13dd6e336266657cf",
-        "mastrolavoro_slogan_light.png": "e77068d675136ad71aaf24ce30de29781caaa14bdddf2c2f62a7c252970a1057",
-        "beraber_dark.png": "7fa4f2cb30b55fb7bd294dae576c94a389063670bb7ee2e73d2bc812ee419314",
-        "beraber_light.png": "7230edc598044acb229ebf58220a01a7067c5aa1b352407a9a82fb74706137e0",
-        "beraber_slogan_dark.png": "f0fbe8293774c931559489c4eccb8dd211b5e14e34685895d1c44496a84dc2ab",
-        "beraber_slogan_light.png": "ae7717493929e63c154c2b7f388b6c119072a902afc3a608ff187faf75042392",
-        "manitaspro_dark.png": "f62c0ba779e617f8665017e3649fc8ce1df3135e30c5af880a1b655d31338cbc",
-        "manitaspro_light.png": "9d6a10a12e2e3c4643a261c2eda43657a14a5305f9f29d897001119523285def",
-        "manitaspro_slogan_dark.png": "61c06884e99e04e1402c3a3db8b04ffc5ebd587978acbbbfcf4ac8a06422ae00",
-        "manitaspro_slogan_light.png": "b2ab4efbe4972859edf1d5b5b92022dcfd6f3cd93056ca43d4d9b51806468cd3",
+        "mastrolavoro_slogan_dark.png": "754eda5f2cb41dd3e82a9704cef32d0364f5d0901e09e8d90ff6e9ffeb22d7d7",
+        "mastrolavoro_slogan_light.png": "ea877e9a08de7011fdaf8230a6314d8cf210a021dc603ecb11076754b3327673",
+        "mastrolavoro_on_orange_fabric.png": "993cc2759dd36118499a818496bd647e08b30d2fc1c291b06a2202495637100a",
+        "beraber_dark.png": "2f015f4f399691b68c3a8f95a63ace56156f586a08450be29fa09417252fba5b",
+        "beraber_light.png": "63bf263c22ed3a2187382a21180142cb82fbd8d9e0e76a86dffde76cf0fdcf0a",
+        "beraber_slogan_dark.png": "fca30c48c200ad369fdc5e8d54fc58c924ba4106c8b47678b413f80d28197ead",
+        "beraber_slogan_light.png": "97372a4702b7b31db14a1fc38b6563ce487770af91ec4d35ae28bc17d18f8372",
+        "beraber_on_orange_fabric.png": "0bb0c67c901e0cdfaf8edcffc1ea9416947609e7d5d854c847c0648cab6741e8",
+        "manitaspro_dark.png": "11d9c100205f7a0b215842230084533c80270acb47f7de5850d7c49a368b00b7",
+        "manitaspro_light.png": "4858ffc0bacc133c7829a3e34874fe9582ffdf98d01733cc6214d4dc0db9c825",
+        "manitaspro_slogan_dark.png": "df8811fd2981b5747a1106aa4f6a4dcda0e0a40212574981df25d0a80c09c0f8",
+        "manitaspro_slogan_light.png": "1b512d179a6a82a93a855eb2c3930185fb489f89bc0ba30908460ae4760208f0",
+        "manitaspro_on_orange_fabric.png": "f56721836e332d663f2e4cdd2704318fbeb2be3d9dcbc752f48e35565bfbe638",
+        "mojmajstor_hr_dark.png": "daec5d1c1896d96055702def4a9fb58c3d69cc224bc56f800d93b8d4727f5159",
+        "mojmajstor_hr_light.png": "c384bcc264a94630691f86f60772682ac646f8709133f0366d8b2bbccae6677f",
+        "mojmajstor_hr_slogan_dark.png": "32c26a1bb0a845621fb2bef33b49c1a4fc15ee513e32ed1ff14f732fdefe88f5",
+        "mojmajstor_hr_slogan_light.png": "bd2fed0a4d00ce7368c2fdc04c8fdbbda85ccc6c6e8c8306e0695b434bd0d57e",
+        "mojmajstor_hr_on_orange_fabric.png": "06164d8cca14c6a9778d3145b2cb4b11f8fa009f5781cd744f2d806e1566cd1c",
+        "mojmajstor_rs_dark.png": "96b04d6b9146afd13d9ed71978cc0f11f529eaeacdd5a886f02548d8fca9f008",
+        "mojmajstor_rs_light.png": "0743a51ef9e9937b74a42cced092719edc9739e6b20d1ea7523ae8f57705db16",
+        "mojmajstor_rs_slogan_dark.png": "ac06ebad53414e4f9a5e72e4a87b4c72c23d31a40c3d4fb2e5bdb2b9e918a306",
+        "mojmajstor_rs_slogan_light.png": "d3d626e8ae032d10b0f50700330ea4c56a97f965c23f7a2908b5acddcd0ccd50",
+        "mojmajstor_rs_on_orange_fabric.png": "c935197d2e41e02130a548de075e3c2121291dff4350c9af8703b7e5101ffbf7",
+        "fachmeister_at_dark.png": "07063a2c98023725568238c315c9b413a3c8fad180b6b245c18d006d2aa1a1c9",
+        "fachmeister_at_light.png": "ab7df8c8cc07ddd7e63a0a2d2c34cdebae3a4d1e1002de4b9cf2c1313159bb2b",
+        "fachmeister_at_slogan_dark.png": "fb77627a1e52c36a605869539c37f75b6ba724a9c508b6755505b067f61a8486",
+        "fachmeister_at_slogan_light.png": "c68b1092a6cb4334fa75e5b82e0f61971aaa4fb40f0959b50eba8db1f164ba1b",
+        "fachmeister_at_on_orange_fabric.png": "db4abb43a21fb7a3e5415d8a314deb9dc8307f8bf148b672a5eb4d4405629ff7",
         "szakmester_footer_approved.png": "1f8e17b4cdb00b72c21528ee333f84edb478aa41234fd2d284b865e748648c9d",
         "approved-footer.json": "3f8dd9860be2c85e0670be68cf44886be2e8471c7a3c55d72d283a9add091b1a"
     }

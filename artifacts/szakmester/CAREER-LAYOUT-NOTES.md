@@ -1,5 +1,9 @@
 # Karrierfelület elrendezése
 
+Ruhaszín-bővítés: pontosan WHITE, GREEN, BLUE, GREY, BLACK, YELLOW, ORANGE választó. A fekete/kék/zöld/szürke a szlogenes dark, a fehér/sárga a szlogenes light képet tölti le. A `szakmester_on_orange_fabric.png` fekete SZAK, fehér MESTER és alatta fekete DOLGOZZUNK EGYÜTT! feliratot ad narancssárga ruhához. A meglévő letöltések és moderátori útvonal megmaradnak.
+
+A legújabb kötelező arculati mátrix felülírja a korábbi szlogenírásmódokat: SZAKMESTER® — DOLGOZZUNK EGYÜTT!. Minden szlogen nagybetűs; a központi tár 48 átlátszó PNG-t tartalmaz, külön .RS/.EU, horvát és osztrák kontextussal. Csak aktuális metaadat és SHA256-egyezés enged letöltést.
+
 A nyilvános fejléc/lábléc, logószöveg és privát meghívó-lábléc közös, HTTP_HOST-alapú szlogenmotort használ. A tulajdonos pontos domain-tokenjei az irányadók; az osztrák felülbírálás „Packen wir's gemeinsam an!”. Az öt jövőbeli nyelv csak előkészített adat, nem országaktiválás.
 
 A központi admin letölthető logókészlete is egységes: mind a hét országos márka, valamint a megtartott BERABER/MANITASPRO nagybetűs Inter 900, kis ® jel, szlogen nélküli és helyi nyelvű aranysárga kézírásos változat, világos/sötét textilhez. A magyar szlogen „Dolgozzunk össze!”; a logó szövege nem kézírásos.

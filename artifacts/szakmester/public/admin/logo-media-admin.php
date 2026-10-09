@@ -6,14 +6,19 @@ if (!$logoUser || !in_array($logoUser['role'] ?? null, ['admin', 'moderator'], t
     exit('A logótár csak főadminnak és aktív moderátornak érhető el.');
 }
 require_once dirname(__DIR__) . '/services/LogoFactory.php';
-$logoFactory = new LogoFactory();
+$logoActiveContext = SloganEngine::active();
+$logoFactory = new LogoFactory(null, null, $logoActiveContext['host'],
+    (string)($_SERVER['REQUEST_URI'] ?? ''));
 $logoGenerationError = '';
 try {
     $logoFactory->generateAll();
 } catch (Throwable $e) {
     $logoGenerationError = 'A logók automatikus ellenőrzése/generálása nem sikerült. A hiányzó fájl nem tölthető le; kérje a rendszergazda ellenőrzését.';
 }
-$logoAssets = $logoFactory->assets();
+$logoAdminPath = (string)(parse_url((string)($_SERVER['REQUEST_URI'] ?? '/admin/index.php'), PHP_URL_PATH) ?? '');
+$logoPublicRelative = preg_match('~/admin/(?!index\.php(?:/|$))[^/]+(?:/|$)~', $logoAdminPath) ? '../../' : '../';
+$logoAssetBaseUrl = $logoPublicRelative . 'assets/logos/';
+$logoAssets = $logoFactory->assets($logoAssetBaseUrl);
 ?>
 <div data-logo-factory-gd="<?= extension_loaded('gd') ? 'yes' : 'no' ?>" data-logo-factory-freetype="<?= function_exists('imagettftext') ? 'yes' : 'no' ?>">
 <?php if ($logoGenerationError): ?>

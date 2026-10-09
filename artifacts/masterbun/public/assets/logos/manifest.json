@@ -1,0 +1,149 @@
+{
+    "version": 7,
+    "fontSha256": "6342d3ea6dc088b43867f615e807d898adf100c93edb978b8e52c5eb71a264da",
+    "scriptFontSha256": "0bdb6b660482d31531b3945849fba5916b3ef8695da7024a9e6b9ee3c4157988",
+    "catalog": [
+        {
+            "file": "masterbun_dark.png",
+            "brand": "MASTERBUN",
+            "brandParts": [
+                "MASTER",
+                "BUN"
+            ],
+            "domain": ".RO",
+            "host": "masterbun.ro",
+            "route": "",
+            "language": "ro",
+            "sloganText": "HAI S\u0102 LUCR\u0102M \u00ceMPREUN\u0102!",
+            "symbol": "\u00ae",
+            "pack": "dark",
+            "variant": "dark",
+            "slogan": false,
+            "width": 4200,
+            "height": 1200,
+            "dpi": 300,
+            "colors": [
+                "#FFFFFF",
+                "#F97316"
+            ],
+            "fabricColors": []
+        },
+        {
+            "file": "masterbun_light.png",
+            "brand": "MASTERBUN",
+            "brandParts": [
+                "MASTER",
+                "BUN"
+            ],
+            "domain": ".RO",
+            "host": "masterbun.ro",
+            "route": "",
+            "language": "ro",
+            "sloganText": "HAI S\u0102 LUCR\u0102M \u00ceMPREUN\u0102!",
+            "symbol": "\u00ae",
+            "pack": "light",
+            "variant": "light",
+            "slogan": false,
+            "width": 4200,
+            "height": 1200,
+            "dpi": 300,
+            "colors": [
+                "#F97316",
+                "#1E3A8A"
+            ],
+            "fabricColors": []
+        },
+        {
+            "file": "masterbun_slogan_dark.png",
+            "brand": "MASTERBUN",
+            "brandParts": [
+                "MASTER",
+                "BUN"
+            ],
+            "domain": ".RO",
+            "host": "masterbun.ro",
+            "route": "",
+            "language": "ro",
+            "sloganText": "HAI S\u0102 LUCR\u0102M \u00ceMPREUN\u0102!",
+            "symbol": "\u00ae",
+            "pack": "slogan",
+            "variant": "dark",
+            "slogan": true,
+            "width": 4200,
+            "height": 1560,
+            "dpi": 300,
+            "colors": [
+                "#FFFFFF",
+                "#F97316"
+            ],
+            "fabricColors": [
+                "GREEN",
+                "BLUE",
+                "GREY",
+                "BLACK"
+            ]
+        },
+        {
+            "file": "masterbun_slogan_light.png",
+            "brand": "MASTERBUN",
+            "brandParts": [
+                "MASTER",
+                "BUN"
+            ],
+            "domain": ".RO",
+            "host": "masterbun.ro",
+            "route": "",
+            "language": "ro",
+            "sloganText": "HAI S\u0102 LUCR\u0102M \u00ceMPREUN\u0102!",
+            "symbol": "\u00ae",
+            "pack": "slogan",
+            "variant": "light",
+            "slogan": true,
+            "width": 4200,
+            "height": 1560,
+            "dpi": 300,
+            "colors": [
+                "#F97316",
+                "#1E3A8A"
+            ],
+            "fabricColors": [
+                "WHITE",
+                "YELLOW"
+            ]
+        },
+        {
+            "file": "masterbun_on_orange_fabric.png",
+            "brand": "MASTERBUN",
+            "brandParts": [
+                "MASTER",
+                "BUN"
+            ],
+            "domain": ".RO",
+            "host": "masterbun.ro",
+            "route": "",
+            "language": "ro",
+            "sloganText": "HAI S\u0102 LUCR\u0102M \u00ceMPREUN\u0102!",
+            "symbol": "\u00ae",
+            "pack": "orange",
+            "variant": "orange",
+            "slogan": true,
+            "width": 4200,
+            "height": 1560,
+            "dpi": 300,
+            "colors": [
+                "#000000",
+                "#FFFFFF"
+            ],
+            "fabricColors": [
+                "ORANGE"
+            ]
+        }
+    ],
+    "files": {
+        "masterbun_dark.png": "4be0a7404d5cce251461e4a13a9dc9c2379bfe747a0aa0a4778b62f5fc4dec60",
+        "masterbun_light.png": "adc7f45003ab10d8b81496bfc0591e60be5807481a9543cfe8382ffe2616a9c1",
+        "masterbun_slogan_dark.png": "5d49e1ed84b5ccafb5d386d98bf5d0a4d2bc0503a940a715bbba25708e6cd600",
+        "masterbun_slogan_light.png": "6888020eee3f7e2225874b1327f3a846ecae1e54a648b82e03526f07e19e027b",
+        "masterbun_on_orange_fabric.png": "fb0f3b35108f1844e7d8be32a4dd1b5bca49702239d41326d325ee1071c1c1ed"
+    }
+}

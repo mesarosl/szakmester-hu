@@ -1,0 +1,61 @@
+🚨 COMPULSORY GLOBAL AUDIT MANDATE: ENFORCE STRICT UPPERCASE NATIVE SLOGANS ACROSS ALL HOST DOMAINS
+The system must not skip or fallback to Hungarian on international nodes. You must perform a line-by-line code review of `services/LogoFactory.php` and enforce a strict uppercase native slogan matrix layout for every single dynamic host domain (\$_SERVER['HTTP_HOST']). Lowercase or mixed-case text is strictly prohibited.
+
+MANDATORY UPPERCASE NATIVE SLOGAN MATRIX TO ENFORCE AND GENERATE FOR THE SLOGAN PACK:
+
+1. 🇭🇺 HUNGARIAN SITES ('szakmester.hu', 'mesterek-szakemberek.hu'):
+   - Header & Asset Text: "SZAKMESTER" (with TM or R mark)
+   - Slogan Line: "DOLGOZZUNK EGYÜTT!"
+
+2. 🇷🇸 SERBIA ('mojmajstor.rs'):
+   - Header & Asset Text: "MOJMAJSTOR" (with TM or R mark)
+   - Slogan Line: "DA, RADIMO ZAJEDNO!"
+
+3. 🇭🇷 CROATIA ('mojmajstor.hr'):
+   - Header & Asset Text: "MOJMAJSTOR" (with TM or R mark)
+   - Slogan Line: "DA, RADIMO SKUPA!"
+
+4. 🇹🇷 TURKEY / EUROPE GATEWAY ('beraber.eu'):
+   - Header & Asset Text: "BERABER" (with TM or R mark)
+   - Slogan Line: "BERABER ÇALIŞALIM!"
+
+5. 🇪🇸 SPAIN ('manitaspro.eu'):
+   - Header & Asset Text: "MANITASPRO" (with TM or R mark)
+   - Slogan Line: "¡TRABAJEMOS JUNTOS!"
+
+6. 🇷🇴 ROMANIA ('mesterbun.ro', 'frisspiac.ro'):
+   - Header & Asset Text: "MASTERBUN" (with TM or R mark)
+   - Slogan Line: "HAI SĂ LUCRĂM ÎMPREUNĂ!"
+
+7. 🇵🇱 POLAND ('dobrymistrz.pl'):
+   - Header & Asset Text: "DOBRYMISTRZ" (with TM or R mark)
+   - Slogan Line: "PRACUJMĘ RAZEM!"
+
+8. 🇮🇹 ITALY ('mastrolavoro.it'):
+   - Header & Asset Text: "MASTROLAVORO" (with TM or R mark)
+   - Slogan Line: "LAVORIAMO INSIEME!"
+
+9. 🇳🇱 NETHERLANDS ('werbijon.eu', 'werkbijons.eu'):
+   - Header & Asset Text: "WERBIJON" (with TM or R mark)
+   - Slogan Line: "LATEN WE SAMENWERKEN!"
+
+10. 🇩🇪 GERMANY ('fachmeister.eu', 'frischmarkt.eu'):
+    - Header & Asset Text: "FACHMEISTER" (with TM or R mark)
+    - Slogan Line: "ARBEITEN WIR ZUSAMMEN!"
+
+11. 🇦🇹 AUSTRIA SUBDOMAIN ROUTING OVERRIDE:
+    - Header & Asset Text: "FACHMEISTER" (with TM or R mark)
+    - Slogan Line strictly formatted to native Austrian: "PACKEN WIR'S GEMEINSAM AN!"
+
+FUTURE-PROOF EXPANSION PRE-SEEDERS (Inject uppercase parameters for next phase):
+- 'mk' (Macedonian) => "ДА РАБОТИМЕ ЗАЕДНО!"
+- 'bg' (Bulgarian) => "ДА РАБОТИМЕ ЗАЕДНО!"
+- 'al' (Albanian) => "LE TË PUNOJMË SË BASHKU!"
+- 'pt' (Portuguese) => "VAMOS TRABALHAR JUNTOS!"
+- 'gr' (Greek) => "ΑΣ ΕΡΓΑΣΤΟΥΜΕ ΜΑΖΙ!"
+
+ADMIN & MODERATOR ACTION LOGIC:
+- Re-run the image processing seeder script to output these 100% full uppercase transzparens .png files into `assets/logos/`.
+- Ensure the media download tables inside `admin/index.php` and `moderator/index.php` match this context setup seamlessly so that the correct localized, uppercase slogan variations are served dynamically per domain node context.
+
+Perform this global layout and asset compliance audit immediately. Do not skip any international folder paths.

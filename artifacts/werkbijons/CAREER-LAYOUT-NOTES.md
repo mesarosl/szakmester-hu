@@ -1,5 +1,9 @@
 # Karrierfelület elrendezése
 
+Hét hivatalos ruhaszínkártya a meglévő logótári modulban: WHITE/GREEN/BLUE/GREY/BLACK/YELLOW/ORANGE. Sötét színek: white-orange szlogenes pack; white/yellow: orange-blue pack; orange: új black-white pack fekete natív nagybetűs szlogennel. Minden meglévő letöltés megmarad; új admin nem aktiválódik.
+
+A legújabb kötelező mátrix: WERBIJON® — LATEN WE SAMENWERKEN!, teljesen nagybetűsen. Ez kifejezetten a látható szójel változása; a meglévő werkbijons.eu URL és kompatibilis képfájlnevek megmaradnak. A korábbi WERKBIJONS idézeteket ez felülírja.
+
 A közös HTTP_HOST-alapú szlogenmotor pontos holland tokenje „Laten we samenwerken!”; a werbijon.eu kért névváltozat is ugyanazt kapja. Fejléc, lábléc, logószöveg és privát meghívó ugyanebből a konfigurációból olvas. Nem böngészőnyelv és nem magyar fallback választja a feliratot.
 
 A központi admin letölthető WERKBIJONS logói nagybetűs Inter 900 szójeleket és kis ® jelet használnak. Szlogen nélküli és aranysárga kézírásos „Laten we samenwerken!” változat készül, világos/sötét textilhez. Nem magyar szlogen; a nyilvános országoldal szolgáltatásai és jogosultságai változatlanok.

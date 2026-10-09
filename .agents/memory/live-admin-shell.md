@@ -3,6 +3,17 @@ name: Élő adminhéj ellenőrzése
 description: Miért kell a közös szerkesztők valódi adminhéját és cookie/munkamenet-életciklusát külön ellenőrizni
 ---
 
+Az országos admin belépője átirányíthat egy `/admin/<ország>/` wrapperre.
+A saját fület az átirányításkor meg kell őrizni; az eszközök és CSS relatív
+útját a valódi wrapper mélységéhez kell igazítani.
+
+**Why:** A gyökér-adminra küldött POST nem jutott el a német/szerb
+hitelesítéshez; a gyökérben működő `../assets` a wrapperből hibás helyre mutatott.
+
+**How to apply:** Előbb ellenőrizd a tényleges belépő átirányítását, majd a
+wrapper URL-jében oldd fel és kérd le a natív letöltéseket. Ne állíts sikeres
+éles belépést egy puszta 302 válaszból.
+
 A közös szerkesztő funkcionális tesztje használhat izolált PHP-harness-t, de a mobilnézetet a tényleges, bejelentkezés mögötti országos adminhéjban is ellenőrizni kell. A szülő fix oldalsó navigációjától függetlenül a kreatív a rendelkezésre álló konténerszélességhez igazodjon, ne csak a viewporthoz.
 
 **Why:** az izolált szerkesztő működött, miközben az éles admin szülőelrendezése mobilon majdnem teljesen összenyomta. A videószövegnek emellett a Grid alapértelmezett minimális tartalomszélessége is okozhat levágást.

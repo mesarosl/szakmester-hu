@@ -1,5 +1,9 @@
 # Karrierfelület elrendezése
 
+Hét hivatalos ruhaszínkártya az admin/moderátor közös tábláján: WHITE/GREEN/BLUE/GREY/BLACK/YELLOW/ORANGE. Sötét színek: white-orange szlogenes pack; white/yellow: orange-blue pack; orange: új black-white pack fekete natív nagybetűs szlogennel. Minden meglévő letöltés megmarad.
+
+A legújabb kötelező mátrix: MOJMAJSTOR® — DA, RADIMO ZAJEDNO! (.RS és meglévő .EU külön képcsomag); horvátul DA, RADIMO SKUPA! (.HR). A szövegek teljesen nagybetűsek. Az országos admin/moderátor saját HTTP_HOST-kontextusú, hash-ellenőrzött képeket kap; nincs magyar fallback.
+
 A közös HTTP_HOST-alapú szlogenmotor a tulajdonos pontos tokenjeit használja: mojmajstor.rs „Da, radimo zajedno!”, mojmajstor.hr „Da, radimo skupa!”. A meglévő mojmajstor.eu a szerb token kifejezett aliasa. Fejléc, lábléc, logószöveg és privát meghívó ugyanebből a konfigurációból olvas; az új domain nem aktiválódik automatikusan.
 
 A központi adminban letölthető MOJMAJSTOR logó nem maradhat ki: nagybetűs Inter 900, kis ®, szlogen nélküli és aranysárga kézírásos „Da, radimo zajedno!” változat, világos/sötét textilhez. Nem magyar felirat; országindítás, hitelesítés és tartalom nem változik.

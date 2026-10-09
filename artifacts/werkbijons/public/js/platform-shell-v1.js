@@ -6,7 +6,7 @@
   var script = document.currentScript;
   if (!document.querySelector('script[data-platform-slogan-engine]')) {
     var sloganEngine = document.createElement('script');
-    sloganEngine.src = new URL('platform-slogan.js?v=host-localization-1', script.src).href;
+    sloganEngine.src = new URL('platform-slogan.js?v=uppercase-branding-2', script.src).href;
     sloganEngine.setAttribute('data-platform-slogan-engine', '');
     sloganEngine.defer = true;
     document.head.appendChild(sloganEngine);
@@ -18,7 +18,7 @@
     link.setAttribute('data-platform-shell-style', '');
     document.head.appendChild(link);
   }
-  var pattern = /^(Szak)(Mester)(\.hu)?$|^(Fach)(Meister)(\.eu)?$|^(Moj)(Majstor)(\.eu)?$|^(Master)(Bun)(\.ro)?$|^(Dobry)(Mistrz)(\.pl)?$|^(Werk)(BijOns)(\.eu)?$|^(Mastro)(Lavoro)(\.it)?$/i;
+  var pattern = /^(Szak)(Mester)(\.hu)?$|^(Fach)(Meister)(\.eu)?$|^(Moj)(Majstor)(\.(?:eu|rs|hr))?$|^(Master)(Bun)(\.ro)?$|^(Dobry)(Mistrz)(\.pl)?$|^(Werk)(BijOns)(\.eu)?$|^(Wer)(Bijon)(\.eu)?$|^(Mastro)(Lavoro)(\.it)?$/i;
   function owned(node) {
     return Object.keys(node).some(function (k) { return /^__react(?:Fiber|Props)\$/.test(k); });
   }

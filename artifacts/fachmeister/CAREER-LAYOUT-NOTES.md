@@ -1,5 +1,9 @@
 # Karrierfelület elrendezése
 
+Hét hivatalos ruhaszínkártya az admin/moderátor közös tábláján: WHITE/GREEN/BLUE/GREY/BLACK/YELLOW/ORANGE. Sötét színek: white-orange szlogenes pack; white/yellow: orange-blue pack; orange: új black-white pack fekete natív nagybetűs szlogennel. Minden meglévő letöltés megmarad.
+
+A legújabb kötelező mátrix: FACHMEISTER® — ARBEITEN WIR ZUSAMMEN!; osztrák kontextusban PACKEN WIR'S GEMEINSAM AN!. Az országos admin/moderátor saját hostja négy igazolt PNG-változatát kapja, ugyanazzal a meglévő belépéssel. Régi, azonos méretű kép nem letöltési tartalék.
+
 A közös HTTP_HOST-alapú szlogenmotor minden szlogenfelületre vonatkozik. A német token „Arbeiten wir zusammen!”, kifejezett osztrák aldomain/útvonal esetén „Packen wir's gemeinsam an!”. Az osztrák szabály nem jogosultság-, DNS- vagy országaktiválás.
 
 A központi admin letölthető FACHMEISTER logói nagybetűs Inter 900 szójeleket és kis ® jelet használnak. Szlogen nélküli és aranysárga kézírásos „Arbeiten wir zusammen!” változat készül, világos/sötét textilhez. Nem magyar szlogen; a nyilvános országoldal szolgáltatásai és jogosultságai változatlanok.
