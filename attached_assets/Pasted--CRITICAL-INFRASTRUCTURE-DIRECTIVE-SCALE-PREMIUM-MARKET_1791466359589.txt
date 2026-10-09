@@ -1,0 +1,31 @@
+🚨 CRITICAL INFRASTRUCTURE DIRECTIVE: SCALE PREMIUM MARKETPLACE, SEED 400 TRADES CATALOG, AND BUILD MAIN ADMIN MODERATION PANEL
+Do not modify the jobseeker slider. You must APPEND a massive functional update to the Premium Shop (`premium-shop/index.php`) and build the operational Backend Admin Panel (`admin/shop-moderator.php`) on the central system (szakmester.hu).
+
+1. LEGAL DISCLAIMER GATE & TRUST BUILDING (Felelelősségkizárás):
+- Over the product grid, display a prominent, non-intrusive legal trust alert banner in high-contrast text:
+  "VÁSÁRLÓI TÁJÉKOZTATÓ: A szakmester.hu piacterén kizárólag valódi, ellenőrzött mesterektől és helyi szaküzletektől származó prémium termékeket, kézműves tárgyakat és építőanyagokat talál. Felhívjuk figyelmét, hogy a szállításért, fizetésért és az árukra vonatkozó teljes körű garanciáért szigorúan és közvetlenül a hirdető cég vagy mesterember felel. A szakmester.hu üzemeltetőjeként nekünk semmilyen közvetítői közünk és felelősségünk nincs a termékek adásvételéhez, jutalékot nem vonunk le. A gombra kattintással és a vásárlással Ön ezt a feltételt automatikusan elfogadja!"
+
+2. PRECISE PRICING, RATING STARS & VISUAL CARDS:
+- Update the item cards to show razor-sharp, exact pricing layout using the currency rules dictated by \$_SERVER['HTTP_HOST'] (e.g., Ft, EUR, PLN, RON).
+- Every card must display a 5-star rating visualization wrapper (`★ ★ ★ ★ ★`) calculating real-time customer reviews of that specific master or shop to trigger instant confidence.
+
+3. MASSIVE SEEDER EXPANSION - INJECT 400 INDUSTRIAL & HANDCRAFTED PRODUCT CLUSTERS:
+Expand the `shop_product_groups` database seeder migration file to include the full spectrum of the requested 400+ targeted product directories. You must categorize them under these exact core parent trunks:
+- 🪚 BÚTOROK & ASZTALOSÁRU: Székek, ebédlőasztalok, rönkasztalok, egyedi ágyak, gardróbszekrények, beépített konyhák.
+- 🛠️ SZERSZÁMOK & ESZKÖZÖK: Kalapácsok, fúrók, bádogos vágószerszámok, vésők, mérőeszközök.
+- 🏠 ÁRNYÉKOLÁSTECHNIKA: Rollók, sötétítők, zsaluziák, redőnyök, szúnyoghálók.
+- 💐 FLÓRA & KERTÉPÍTÉS: Virágcsokrok, vágott virágok, kerti fenyők, díszfák, gyepszőnyegek, gyümölcscserjék.
+- 🎨 KÉZMŰVES TERMÉKEK: Egyedi fafaragások, kovácsoltvas díszek, kézzel készített kerámiák.
+
+4. ULTRA-FAST AJAX FILTERS & SEARCH MODULE:
+- Implement a streamlined, lightweight side-panel filter logic that processes inputs via fast PDO queries without page reloading. Users must be able to instant-filter items by: Group type, precise price range boundary, and regional city selection.
+
+5. MAIN ADMIN MODERATION CONTROL HUB (`admin/shop-moderator.php`):
+Create a secure dashboard strictly locked to users where role='admin'. This panel must implement these data tools:
+- Product Search & Audit: Quick search box to query products by title, master name, or group code.
+- Moderation Status Toggles: Simple button actions to switch status fields via PDO prepared queries:
+  * [ACCEPT / ELFOGADÁS]: Instantly élesíti/publishes the item to the live shop front.
+  * [REJECT / ELUTASÍTÁS]: Sends the product back to draft mode and prompts the master to fix images/text.
+  * [BAN / TILTÁS]: Instantly blacklists the product ID and hides it globally if it violates trading rules.
+
+Proceed with the database table structural expansion and view component deployment immediately.

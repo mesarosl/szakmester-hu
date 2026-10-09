@@ -9,8 +9,20 @@ A tulajdonos kérése: „a kereső felületén egyelőre ne tiltsd le a robotok
 
 **How to apply:** Ne állíts vissza sebességalapú nyilvános robottiltást új kifejezett kérés nélkül, és ne kapcsolj vissza automatikusan novemberben. A robots/indexelési beállítások mellett a tényleges HTML- és PHP-válaszokat is ellenőrizd. Az admin, privát adat, hibás/nem publikált profil és a hitelesítés védelme megmarad; a robots.txt nem jogosultságkezelés.
 
-A közölt üzleti terv: 2026 novemberétől fogadják az új hirdetéseket, a munkabörzés feladatokat és a munkakeresők jelentkezését. Addig az oldalon legyen erről tájékoztató.
+A novemberi indulásról és az addigi regisztrációs szünetről kizárólag az infócsíkban legyen tájékoztató: „Novemberben kezdünk. Addig a regisztráció szünetel; egy kis türelmet kérünk.” A többi nyilvános oldalszöveg odaillő marketinges bemutató legyen, ne ismételje a szüneteltetést.
 
-**Why:** A tulajdonos ezt közölte; konkrét novemberi napot nem adott meg.
+**Why:** A tulajdonos pontosította, hogy az egész nyilvános oldal legyen böngészhető és keresők által beolvasható, és csak az infócsík közölje a novemberi indulást. Konkrét novemberi napot nem adott meg.
 
-**How to apply:** A novemberi tájékoztató ne oldja fel önmagában a beküldési/regisztrációs szünetet. Keresőbejárás engedélyezése nem jelent teljes platformindítást, garantált indexelést vagy a kereső által választott sitelinkek kézi bekapcsolását.
+**How to apply:** Minden regisztrációs belépési pont kódot kérjen; nincs érvényes kód, ezért a regisztráció nem folytatható. Ezt szerveroldalon is tartsd zárva, fiók- vagy e-mail-létrehozás előtt. Ne nyiss automatikusan novemberben. A keresőbejárás nem garantál indexelést vagy sitelinkeket; meglévő fiókok és privát adatok védelme megmarad.
+
+Regisztrációs zároláskor a régi közvetlen PHP-jelentkezéseket és admin-jóváhagyási beküldési sorokat is vizsgáld, ne csak a jelenlegi fiók API-t és menülinkeket.
+
+**Why:** A korábbi munkakeresői hivatkozás egy külön, régi jelentkezési űrlapra irányított; az admin-jóváhagyás nem helyettesíti a kódellenőrzést.
+
+**How to apply:** A közvetlen URL, az átirányítás és az adatbeküldő végpont külön is legyen zárt. A már meglévő fiókok bejelentkezését és hitelesített privát piszkozatkezelését őrizd meg.
+
+Keresőrobotok támogatására ne tegyél külön látható kategória- vagy linksávot a fejléc fölé. A meglévő főmenü és kategóriarendszer elegendő; a SEO-metaadat nem jogosít fel új menü hozzáadására.
+
+**Why:** A tulajdonos a legfelső plusz kategóriasávot feleslegesnek és nem kért változtatásnak nevezte, és kérte az eltávolítását.
+
+**How to apply:** A meglévő navigációt őrizd meg; a robotbejárási segéd csak metaadatot, sitemapet és a meglevő linkek helyes útvonalát kezelje. Új build vagy SEO-frissítés ne hozza vissza a külön sávot.

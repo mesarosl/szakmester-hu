@@ -32,6 +32,26 @@ test("tips open accessible dialogs instead of expanding cards",async()=>{
  assert(source.includes('aria-haspopup'));
  assert(source.includes('content.cloneNode(true)'));
 });
+test("daily archive is mounted in page content, not next to a footer-mounted guide",async()=>{
+ const source=await fs.readFile(__dirname+"/client.js","utf8");
+ assert(source.includes('heading?.closest("main")'));
+ assert(source.includes('heading?.closest(".country-home-notes-section")'));
+ assert(source.includes('querySelectorAll("h1,h2")'));
+ assert(source.includes('style.flexDirection==="row"'));
+ assert(source.includes('removeAttribute("data-daily-tips-page-layout")'));
+ assert(source.includes("mountArchive(section)"));
+ assert(!source.includes("anchor.after(section)"));
+ assert(!source.includes("main.after(n)"));
+});
+test("rejected generated images are regenerated, never accepted as a fallback",async()=>{
+ const {batchProcess}=require("./batch.cjs");let attempts=0;
+ const images=await batchProcess([1],async()=>{
+   attempts++;if(attempts===1)throw new Error("IMAGE_REVIEW_FAILED");return "approved-image";
+ },{retries:1,retryable:e=>e.message==="IMAGE_REVIEW_FAILED"});
+ assert.equal(attempts,2);assert.deepEqual(images,["approved-image"]);
+ await assert.rejects(batchProcess([1],async()=>{throw new Error("IMAGE_REVIEW_FAILED");},
+   {retries:0,retryable:()=>true}),/IMAGE_REVIEW_FAILED/);
+});
 test("Hungarian illustrated tyre headings say gumiabroncs",async()=>{
  const copy=JSON.parse(await fs.readFile(__dirname+"/../templates/tyre-guide/copy.json","utf8")).hu;
  assert.match(copy.title,/Gumiabroncsok/);

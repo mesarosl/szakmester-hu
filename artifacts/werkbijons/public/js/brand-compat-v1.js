@@ -16,9 +16,9 @@
     hu: {
       kicker: 'ILLUSZTRÁCIÓS PROFILOK · DEMÓ PÉLDÁK',
       title: 'Jó profil, átgondolt felkészülés',
-      intro: 'Portré- és jelvényillusztrációk a CV- és gyakorlóteszt-felület bemutatásához.',
+      intro: 'Portré- és jelvényillusztrációk az önéletrajz- és gyakorlóteszt-felület bemutatásához.',
       note: 'Minden arc és jelvény bemutató illusztráció. Nem valós profil, regisztrált felhasználó, eredmény, pontszám vagy visszajelzés.',
-      badges: ['CV elkészült · demó', 'Teszt kész · demó', 'Új állás · példa', 'Jelentkezés · demó', 'Profil frissítve · demó'],
+      badges: ['Önéletrajz elkészült · demó', 'Teszt kész · demó', 'Új állás · példa', 'Jelentkezés · demó', 'Profil frissítve · demó'],
       captions: ['Önéletrajz példa', 'Készség bemutatása', 'Gyakorlás bemutatása', 'Tapasztalat példa', 'Profil példa']
     },
     de: {

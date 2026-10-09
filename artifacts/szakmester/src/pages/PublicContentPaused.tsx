@@ -142,6 +142,7 @@ export function PausedSiteLayout({ children }: { children: ReactNode }) {
               {navigation.map(item => (
                   <Link key={item.href} href={item.href} aria-current={location === item.href ? "page" : undefined} className="shrink-0 px-2 py-2.5 hover:bg-white/10 hover:text-[#fbbf24] focus-visible:outline-2 focus-visible:outline-[#fbbf24]">{item.label}</Link>
               ))}
+              <a data-master-suite="sos-link" className="master-suite-sos-link shrink-0 px-3 py-2.5" href={`${import.meta.env.BASE_URL}sos-mentoszolgalat.php`}>SOS 0–24</a>
           </div>
         </nav>
         <nav

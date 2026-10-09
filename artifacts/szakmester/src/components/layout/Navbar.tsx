@@ -204,6 +204,15 @@ export function Navbar() {
                 </li>
               );
             })}
+            <li>
+              <a
+                data-master-suite="sos-link"
+                href={`${import.meta.env.BASE_URL}sos-mentoszolgalat.php`}
+                className="master-suite-sos-link flex min-h-11 items-center rounded-lg border border-[#f97316]/40 bg-[#f97316]/10 px-3 py-3 text-xs font-extrabold text-[#fbbf24] whitespace-nowrap xl:text-sm"
+              >
+                SOS 0–24
+              </a>
+            </li>
           </ul>
         </div>
       </nav>
@@ -235,6 +244,14 @@ export function Navbar() {
                   {item.label}
                 </Link>
               ))}
+              <a
+                data-master-suite="sos-link"
+                href={`${import.meta.env.BASE_URL}sos-mentoszolgalat.php`}
+                onClick={() => setMobileOpen(false)}
+                className="master-suite-sos-link flex min-h-11 items-center rounded-lg border border-[#f97316]/40 bg-[#f97316]/10 px-4 py-3 font-extrabold text-[#fbbf24]"
+              >
+                SOS 0–24
+              </a>
             </nav>
             <a
               href="tel:+36306547123"

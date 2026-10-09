@@ -155,7 +155,7 @@
     } else {
       thumb.appendChild(el('span', 'jst-thumb-placeholder'));
     }
-    thumb.appendChild(el('span', 'jst-thumb-type', kind === 'cv' ? 'CV' : 'LEVÉL'));
+    thumb.appendChild(el('span', 'jst-thumb-type', kind === 'cv' ? 'ÖNÉLETRAJZ' : 'LEVÉL'));
     open.appendChild(thumb);
     open.appendChild(el('span', 'jst-doc-title', item.title || (kind === 'cv' ? 'Önéletrajz-minta ' + (index + 1) : 'Motivációslevél-minta ' + (index + 1))));
     if (item.subtitle) open.appendChild(el('span', 'jst-doc-subtitle', item.subtitle));
@@ -200,7 +200,7 @@
     cvSection.id = 'jst-cv-gallery';
     cvSection.tabIndex = -1;
     cvSection.setAttribute('aria-labelledby', 'jst-cv-heading');
-    var cvHeading = sectionHeading('10 szerkeszthető CV-minta', 'Önéletrajz, ami rólad szól', 'Válassz egy kiindulópontot. A színes minták Wordben és Pagesben is szerkeszthetők; a kitölthető PDF-ek továbbra is elérhetők.', '10 minta');
+    var cvHeading = sectionHeading('10 szerkeszthető önéletrajzminta', 'Önéletrajz, ami rólad szól', 'Válassz egy kiindulópontot. A színes minták Wordben és Pagesben is szerkeszthetők; a kitölthető PDF-ek továbbra is elérhetők.', '10 minta');
     cvHeading.querySelector('h3').id = 'jst-cv-heading';
     cvSection.appendChild(cvHeading);
     var cvGrid = el('div', 'jst-doc-grid');
@@ -490,7 +490,7 @@
     live.hidden = true;
     var slides = [
       {
-        title: '1. Toborzás & 0 Ft Ad',
+        title: '1. Toborzás és ingyenes hirdetés',
         headline: 'Szakember és Munkakereső Adatbázis – Biztonságos Hirdetésfeladás 0 Ft-ért',
         cta: 'HIRDETÉS FELADÁSA 0 FT-ÉRT',
         target: 'registration',
@@ -503,23 +503,24 @@
         headline: 'Jóváhagyott Álláskeresői Profilok és Szakmunkások Közvetlen Elérése Magyarországon',
         cta: 'BÖNGÉSZÉS A KATEGÓRIÁKBAN',
         target: 'search',
-        image: 'job-seeker-resources/career-slide-2.jpg',
-        alt: 'Női szakember védősisakban — illusztratív fénykép, nem valós tag.',
+        image: 'job-seeker-resources/career-jobseekers-group-20261008.jpg',
+        alt: 'Férfi munkás, tanuló lány, ápolónő és idősebb ember közös képen — MI-val készített illusztráció, nem valós tagok.',
+        caption: 'MI-val készített illusztráció — nem valós tagok.',
         paragraph: 'Ezen a felületen kényelmesen és átláthatóan böngészhet az aktív, jóváhagyott álláskeresői profilok és szabadúszó szakemberek között, akik Magyarország területén vagy külföldi kiküldetésben szeretnének dolgozni. A kereső szakmai kategóriákkal segít: az építőipari ács, kőműves és asztalos mesterektől kezdve a logisztikai sofőrökön és mezőgazdasági idénymunkásokon át egészen az informatikai szakemberekig több terület kínál lehetőséget. Nincs közvetítői díj, nincs ügynökségi jutalék! A kiválasztott embereket Ön mint munkaadó közvetlenül elérheti telefonon, e-mailben, vagy bármely olyan elérhetőségen, amit a feladó nyilvánossá tesz az azonnali megegyezés és a gyors munkakezdés érdekében!'
       },
       {
-        title: '3. CV Segítség',
+        title: '3. Önéletrajz segítség',
         headline: 'Karrier Tanácsadás Pályakezdőknek – Letölthető Word és MacBook Kompatibilis Önéletrajzok',
-        cta: 'PRÉMIUM CV MINTÁK LETÖLTÉSE',
+        cta: 'PRÉMIUM ÖNÉLETRAJZMINTÁK LETÖLTÉSE',
         target: 'jst-cv-gallery',
         image: 'job-seeker-resources/career-slide-3.jpg',
         alt: 'Magabiztos üzletasszony dossziéval — illusztratív fénykép, nem valós tag.',
         paragraph: 'Maximális szakmai segítséget nyújtunk a pályakezdőknek és az újrakezdőknek a sikeres elhelyezkedéshez! Lépésről lépésre megmutatjuk, hogyan kell egy modern, figyelemfelkeltő önéletrajzot vagy motivációs levelet megírni. Megmutatjuk, hogyan kell magabiztosan bemutatnia magát egy telefonos egyeztetés során, mire figyeljen a személyes állásinterjún, és mire érdemes figyelnie, ha egy megrendelő cég felkeresi Önt. A felületről teljesen ingyenesen tölthet le 10 professzionális, előre formázott önéletrajzmintát és 5 motivációslevél-mintát Microsoft Word és Apple Pages használatához; a tördelés programonként eltérhet, a PDF rögzített elrendezést ad. Önnek a saját, valós adataival kell kitöltenie a mintát, majd tudatosan eldöntheti, kinek küldi el, ha egy cég megkeresi, vagy ha Ön talál egy új munkaerőt kereső vállalkozást!'
       },
       {
-        title: '4. 18 mp Teszt',
-        headline: '18 Másodperces Gyakorlótesztek – Önkéntesen Megjeleníthető Eredmény a Profilján',
-        cta: '18 MÁSODPERCES TESZT INDÍTÁSA',
+        title: 'Gyakorló tesztek',
+        headline: 'Gyakorló tesztek',
+        cta: 'GYAKORLÓ TESZTEK MEGTEKINTÉSE',
         target: 'quiz',
         image: 'job-seeker-resources/career-slide-4.jpg',
         alt: 'Laptopon jegyzetelő, koncentráló munkavállaló — illusztratív fénykép, nem valós vizsgaeredmény.',
@@ -606,10 +607,31 @@
       var image = document.createElement('img');
       image.src = assetUrl(slide.image);
       image.alt = slide.alt;
+      if (index === 3) image.style.objectPosition = 'right center';
       image.loading = index === 0 ? 'eager' : 'lazy';
       image.decoding = 'async';
       imageWrap.appendChild(image);
-      imageWrap.appendChild(el('figcaption', '', 'Illusztratív fénykép — nem valós tag vagy vizsgaeredmény.'));
+      var brand = el('figcaption', 'jst-career-photo-brand');
+      brand.setAttribute('role', 'img');
+      brand.setAttribute('aria-label', 'Szakmester.hu logó');
+      var sourceBrand = document.querySelector('header [data-brand-part="first"]');
+      var sourceLogo = sourceBrand && sourceBrand.closest('a');
+      if (sourceLogo) {
+        Array.prototype.forEach.call(sourceLogo.childNodes, function (child) { brand.appendChild(child.cloneNode(true)); });
+      } else {
+        var first = el('span', '', 'SZAK');
+        first.setAttribute('data-brand-part', 'first');
+        var second = el('span', '', 'MESTER');
+        second.setAttribute('data-brand-part', 'second');
+        brand.appendChild(first);
+        brand.appendChild(second);
+      }
+      if (!brand.querySelector('[data-brand-domain]')) {
+        var domain = el('span', '', '.HU');
+        domain.setAttribute('data-brand-domain', '');
+        brand.appendChild(domain);
+      }
+      imageWrap.appendChild(brand);
       panel.appendChild(imageWrap);
       var copy = el('div', 'jst-career-copy');
       copy.appendChild(el('p', 'jst-career-eyebrow', 'SZAKMESTER.HU · MUNKAKERESŐKNEK'));

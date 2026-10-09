@@ -1,0 +1,18 @@
+{
+    "version": 1,
+    "fontSha256": "5c1247acef7f2b8522a31742c76d6adcb5569bacc0be7ceaa4dc39dd252ce895",
+    "files": {
+        "szakmester_dark.png": "379882d0fb8d64cc18cbfffa30597456c0669a5dc74906efb44d0ce696a3f29e",
+        "szakmester_light.png": "4aa2bf465aec2dad99f398ad1fb852bb1fa1385a929ce739f27c8fbe66cafd5f",
+        "szakmester_slogan_dark.png": "b9c1039f056e65f3a2e076c86eac2a4d607cd13f7d7628d3a69f21d167e3200a",
+        "szakmester_slogan_light.png": "ba767811c71590657abca405d4d6aad7c6dec7de1ce5eda8ecf4439724f41ce4",
+        "beraber_dark.png": "5319803822419421d545b7e5a7787453dc544039f294289e63300eec0ec06401",
+        "beraber_light.png": "71f17f293518042cd9e0a97f6981122d4538d02b21226d861fa4246e115bacc5",
+        "beraber_slogan_dark.png": "09dc1db13e5a7ac3106e91fbfaa7e67884997c42d84f48e53394d7d1c61940f1",
+        "beraber_slogan_light.png": "29833ddb245996cb3f379833cf397194e5181577c4c29dc5a86217488c3b0d47",
+        "manitaspro_dark.png": "c7f493ee556e8cc066df9892528a6c976b2e210fd8993011824b92f36fc7f0d2",
+        "manitaspro_light.png": "75a891c1c43e58d3b047641ec22e789251aa1d0e1d70a755b832d349c7d563a7",
+        "manitaspro_slogan_dark.png": "b9afc700610b8c260011bab3bd0725f2443fd5a8732dfee3c1ed0f8b2737b147",
+        "manitaspro_slogan_light.png": "1364c49aea614f9f663a7156255d21222a703e9e289e0f75d2ef6665718df9f7"
+    }
+}

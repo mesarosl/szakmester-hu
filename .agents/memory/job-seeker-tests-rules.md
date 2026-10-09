@@ -3,7 +3,19 @@ name: Munkakeresői időzített tesztek
 description: Jóváhagyott teszthossz, keverés, megszakítás, eredmény és a csalásvédelem határai.
 ---
 
+A tesztrész magyar neve kizárólag „Gyakorló tesztek”, nem „18 másodperces tesztek” vagy „Tesztek és tudásfelmérések”.
+
+**Why:** A tulajdonos pontosította: „ennek a résznek gyakorló tesztek csak a neve”.
+
+**How to apply:** A menü a rész célját nevezze meg; a kérdésenkénti időkorlát a magyarázatban szerepeljen. Az elnevezés nem változtatja a tesztek privát, önkéntes és gyakorló jellegét.
+
 ## Jóváhagyott bővítés és vizuális irány
+
+A teszt előtti beleegyezések teljes szövege telefonon és tableten is maradjon olvasható. Hosszú feltételt ne szoríts a fiókmentés vagy az indítógomb mellé keskeny oszlopba.
+
+**Why:** A tulajdonos szerint a kipipálandó rész szétesett a kis képernyőn, és senki nem tudta elolvasni; kifejezetten táblázatot kért.
+
+**How to apply:** A pipa és a szöveg külön oszlopban, a feltételek külön sorban legyenek; a teljes címke legyen kattintható. A tördelési javítás nem változtathatja a beleegyezés és a privát fiókmentés feltételeit.
 
 A tulajdonos külön logikai tesztet kért, és azt, hogy a 999 kérdéses témaköri készletekben ne csak alapfeladatok, hanem haladó és nehezebb kérdések is legyenek.
 

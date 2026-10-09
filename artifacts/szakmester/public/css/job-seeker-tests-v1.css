@@ -180,7 +180,17 @@
 .jst-quiz-preparation { margin-top: 43px; padding: clamp(20px, 3vw, 30px); border: 1px solid #d8e2eb; background: #fff; }
 .jst-quiz .jst-quiz-preparation-heading { margin: 0; color: var(--jq-navy); font: 800 23px/1.2 'Bricolage Grotesque', sans-serif; letter-spacing: -.035em; }
 .jst-quiz-content > .jst-quiz-dialog-disclaimer { margin: 18px 0 0; color: #536780; font-size: 11px; line-height: 1.7; }
-.jst-quiz-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: center; margin-top: 20px; padding-top: 18px; border-top: 1px solid #dce5ed; }
+.jst-quiz-controls { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; margin-top: 20px; padding-top: 18px; border-top: 1px solid #dce5ed; min-width: 0; }
+.jst-quiz-consent-table { width: 100%; table-layout: fixed; border-collapse: collapse; background: #fff; color: #425a73; font-size: 14px; line-height: 1.65; }
+.jst-quiz-consent-table td { padding: 14px; border: 1px solid #cbd8e5; vertical-align: top; }
+.jst-quiz-consent-table .jst-quiz-consent-check { width: 48px; padding: 14px 10px; text-align: center; }
+.jst-quiz-consent-check input[type="checkbox"] { display: inline-block; width: 20px; height: 20px; min-width: 20px; max-width: 20px; padding: 0; margin: 3px 0 0; accent-color: var(--jq-orange); }
+.jst-quiz-consent-copy, .jst-quiz-consent-text { min-width: 0; overflow-wrap: anywhere; word-break: normal; }
+.jst-quiz-consent-copy { display: block; cursor: pointer; font-size: 14px; line-height: 1.65; }
+.jst-quiz-consent-table .jst-quiz-account { padding: 0; border: 0; font-size: 14px; background: transparent; }
+.jst-quiz-consent-table .jst-quiz-account label { display: block; cursor: pointer; }
+.jst-quiz-controls > .jst-quiz-button { justify-self: start; max-width: 100%; min-width: 0; white-space: nowrap; }
+.jst-quiz-controls > .jst-quiz-button span { flex-shrink: 0; word-break: normal; }
 .jst-quiz-ack { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 10px; align-items: start; color: #425a73; font-size: 11px; line-height: 1.65; cursor: pointer; }
 .jst-quiz-ack input { width: 17px; height: 17px; margin: 2px 0 0; accent-color: var(--jq-orange); }
 .jst-quiz-button {

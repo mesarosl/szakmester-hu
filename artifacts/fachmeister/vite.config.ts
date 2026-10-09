@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig, type Plugin } from 'vite';
 import { communityPreviewBridge } from "../../scripts/home-community/preview-bridge.mjs";
+import { publicLaunchPreviewBridge } from "../../scripts/public-launch/preview-bridge.mjs";
 
 import runtimeErrorOverlay from '@replit/vite-plugin-runtime-error-modal';
 
@@ -91,6 +92,7 @@ const privateFileGuard: Plugin = {
 export default defineConfig({
   base: basePath,
   plugins: [
+    publicLaunchPreviewBridge(),
     communityPreviewBridge(),
     react(),
     tailwindcss(),

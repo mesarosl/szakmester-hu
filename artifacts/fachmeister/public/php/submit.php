@@ -1,5 +1,7 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__ . '/registration-access-gate.php';
+
 require_once __DIR__ . '/master-video-preferences.php';
 
 const FM_MAX_BODY_BYTES = 24576;

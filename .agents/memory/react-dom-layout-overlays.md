@@ -8,3 +8,15 @@ Utólagos publikus JavaScript ne helyezzen át React által kezelt DOM-elemet m�
 **Why:** A munkakeresői oldal hirdetési/lábléc-csomópontjainak áthelyezése után egy későbbi, aszinkron React-frissítés idegen szülőben kereste a beszúrási referenciaelemét. Az insertBefore hiba az egész előnézeti oldalt eltüntette, miközben a JS szintaktikailag helyes volt.
 
 **How to apply:** Az éles legacy-bundle-re épülő elrendezési javításoknál őrizd meg az eredeti DOM-tulajdonost és a későbbi frissítések lehetőségét. Link/szöveg alapú tartalom alsó megjelenése csak szinkronizált tükrözéssel és helyreállítással elfogadható; gombokat, űrlapokat, lejátszókat vagy állapotot ne másolj funkcionális pótlékként.
+
+Az elrendezési tükrözés vegye figyelembe más megjelenítési rétegek helyettesített eredetijeit, és a teljes oldalsorrendet ellenőrizd a késleltetett segédanyag-betöltés után.
+
+**Why:** A már helyettesített országlista tükrözése két látható listát hozott létre; csak a lábléc sorrendjének beállítása pedig a szavazást a hosszú segédanyagtár elé hagyta. Az első képernyő és a lábléc önálló vizsgálata ezt nem mutatta ki.
+
+**How to apply:** A forrás elemek helyettesítési jelöléseit őrizd meg, ne tedd ismét láthatóvá őket egy általános tükörstílussal. A köztes oldalszakaszok tényleges helyét is mérd meg, ne csak a fejléc és a copyright pozícióját.
+
+Az infócsík a főmenü alatt maradjon, ne kerüljön a lábléc reklámzónájába.
+
+**Why:** A tulajdonos külön kifogásolta a láblécben lévő infócsíkot, és jóváhagyta az eredeti helyének visszaállítását.
+
+**How to apply:** Az általános tájékoztatót ne kezeld hirdetésként pusztán a színe vagy a tartalomhoz közeli elhelyezése alapján. Tartalmát és admin-kezelését őrizd meg.

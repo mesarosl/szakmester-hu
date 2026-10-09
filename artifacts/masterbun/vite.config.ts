@@ -4,6 +4,7 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vite';
 import { communityPreviewBridge } from "../../scripts/home-community/preview-bridge.mjs";
+import { publicLaunchPreviewBridge } from "../../scripts/public-launch/preview-bridge.mjs";
 const mirrorLocalizer = createRequire(import.meta.url)(
   path.resolve(import.meta.dirname, "../../scripts/src/romania-mirror-localizer.cjs")
 );
@@ -36,6 +37,7 @@ if (!basePath) {
 export default defineConfig({
   base: basePath,
   plugins: [
+    publicLaunchPreviewBridge(),
     mirrorLocalizer.mirrorTranslationPlugin(),
     romanianCategoryPreview(),
     communityPreviewBridge(),

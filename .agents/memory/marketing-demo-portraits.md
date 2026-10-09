@@ -8,3 +8,9 @@ Professional portraits and simulated success badges must be clearly labeled as d
 **Why:** The owner requested simulated marketing success badges; existing fake-profile auditing must remain consistent with that request.
 
 **How to apply:** Keep the visible example/illustration label with every grid, including localized versions and future redesigns.
+
+The career slider photographs carry the page's header logo, not explanatory text overlays. Preserve accurate accessible image descriptions, including the synthetic origin of the group image.
+
+**Why:** The owner rejected unsolicited writing on these photographs and specifically requested the Szakmester.hu logo instead. This instruction concerns the career photos, not the simulated member-activity grids and badges above.
+
+**How to apply:** Reuse the existing page wordmark rather than creating a new visual identity; do not restore explanatory photo overlays during later image replacements.

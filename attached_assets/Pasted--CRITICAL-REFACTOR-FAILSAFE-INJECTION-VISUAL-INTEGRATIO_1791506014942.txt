@@ -1,0 +1,21 @@
+🚨 CRITICAL REFACTOR & FAILSAFE INJECTION: VISUAL INTEGRATION OF SOS, BRIGADES, AND RENTALS WITH FOOTER & MENU LOCKS
+The core database tables are ready, but you must now perform the complete visual and functional integration across the entire frontend structure of szakmester.hu. Do not skip any files. Follow this strict execution work order to ensure the AI does not omit any modules.
+
+TASK 1: GLOBAL HEADER NAVIGATION MENU UPDATE (`includes/header.php`)
+- Add a new, highly visible navigation menu item titled "🚨 SOS 0-24" directly into the main desktop navbar and mobile responsive slide-out menu.
+- Styling: Wrap it in a custom class featuring our official colors: background must blink softly using an orange pulse or highlight border (`border border-orange-500/40 text-orange-500 font-black px-3 py-1 bg-orange-500/10 rounded-lg`).
+- Target: This menu item must route users straight to our newly created `sos-mentoszolgalat.php` emergency response control center view.
+
+TASK 2: MASTER DASHBOARD MENU EXPANSION (`master/dashboard.php`)
+You must update the private control panel for logged-in verified masters to display the 3 newly invented Phase 2 tabs:
+- NEW TAB A - "🚨 SOS Szolgálat Beállítások": Contains an internal toggle switch linked via PDO query to update `is_sos_available` to 1 or 0. Add a localized explanation layout: "Kapcsolja be ezt a gombot, ha vállal azonnali, 0-24 órás sürgősségi kiszállást a 60 kilométeres körzetében! Csőtörés, zárlat, zárnyitás vagy autómentés esetén a rendszerünk azonnal riasztani fogja Önt Viberen vagy WhatsAppon keresztül!"
+- NEW TAB B - "🤝 Mestercsapat / Brigád Alapítása": Renders the fully functional `master_brigades` builder suite. Masters can title their brigade and send automated internal connection invites to other tradesmen to enforce our "Dolgozzunk össze!" framework.
+- NEW TAB C - "🚜 Gép- és Eszközbérlet Kezelés": Upgrades the product upload form by adding a new dropdown selector for `trade_type` -> Option 1: "Eladó Termék (Sale)", Option 2: "Bérelhető Gép/Szerszám (Rental)".
+
+TASK 3: GLOBAL FOOTER EXPANSION & EXPLANATION LAYER (`includes/footer.php`)
+You must inject an explicit structural description matrix right into the central footer layer above the copyright notice so it appears across all subpages.
+- Create a 2-column clean row block styled on our blue background blueprint layout with crisp white typography and orange accents:
+  * Column 1 — "Mit jelent az SOS 0-24 Mentőszolgálat?": A bold multi-line paragraph explaining: "A Szakmester SOS egy azonnali szakipari mentőszolgálat krízishelyzetekre. Ha baj van (csőtörés, zárlat, bezárt ajtó), Ön megnyomja a gombot, a rendszerünk pedig a 60 kilométeres körzetben azonnal riasztja az állandó szolgálatban álló mestereket, és másodpercek alatt csörög a telefon a gyors segítségért. Dolgozzunk össze a bajban is!"
+  * Column 2 — "Jutalommentes Gépbérlet & Brigádok": A bold paragraph explaining: "A Maximalista szakmesterek platformunkon keresztül saját Mestercsapatokat és Brigádokat alapíthatnak a nagyobb munkák elvégzésére, valamint bérbe adhatják nehézgépeiket és prémium szerszámaikat egymásnak vagy a lakosságnak fix napi árakon, teljes körű közvetítői jutalékmentességgel."
+
+Perform this visual file layout update patch immediately. Verify that all anchors route accurately and do not leave any open placeholder blocks.

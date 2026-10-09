@@ -21,7 +21,7 @@
  }
  function decorateTipCards(){
    document.querySelectorAll("[data-tyre-guide] article,[data-country-tip-notes] article").forEach(card=>{
-     if(card.dataset.tipDialogTrigger)return;
+     if(card.dataset.tipDialogTrigger||card.closest("[data-daily-tips]"))return;
      card.dataset.tipDialogTrigger="true";card.tabIndex=0;card.setAttribute("role","button");card.setAttribute("aria-haspopup","dialog");
      card.addEventListener("keydown",event=>{if(event.target===card&&(event.key==="Enter"||event.key===" ")){event.preventDefault();card.click();}});
    });
@@ -53,13 +53,30 @@
    return {...market,locale:cyrl?"sr-Cyrl":({at:"de",de:"de",si:"sl",rs:"sr",me:"bs"}[market.country]||market.country),cyrl};
  }
  function el(tag,text,cls){const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;}
+ function mountArchive(section){
+   // Legacy pages put the real Tips title in H2 inside a row-flex empty-state main.
+   // Fix that container's flow without moving any React-owned children.
+   const heading=[...document.querySelectorAll("h1,h2")].find(n=>
+     !n.closest("[data-daily-tips]")&&/tippek|tipps|savjeti|nasveti|saveti|савети|совети|tips|sfaturi|porady/i.test(n.textContent));
+   const main=heading?.closest("main")||document.querySelector("main");
+   const container=heading?.closest(".country-home-notes-section")||main||heading?.parentElement;
+   if(main){
+     const style=getComputedStyle(main);
+     if(style.display==="flex"&&style.flexDirection==="row")main.setAttribute("data-daily-tips-page-layout","true");
+   }
+   if(container&&!section.contains(container)&&section.parentElement!==container)container.append(section);
+ }
  async function scan(force=false){
    pending=false;decorateTipCards();const c=context(),key=c?c.country+":"+c.locale:"";
    if(openDialog&&dialogRoute!==currentRoute())closeTip();
    let section=document.querySelector("[data-daily-tips]");
-   if(!key){section?.remove();currentKey="";controller?.abort();return;}
+   if(!key){
+     section?.remove();currentKey="";controller?.abort();
+     document.querySelectorAll("[data-daily-tips-page-layout]").forEach(n=>n.removeAttribute("data-daily-tips-page-layout"));
+     return;
+   }
    if(loadingKey===key&&!force)return;
-   if(section&&currentKey===key&&!force)return;
+   if(section&&currentKey===key&&!force){mountArchive(section);return;}
    controller?.abort();controller=new AbortController();const signal=controller.signal,run=++attempt;
    if(currentKey!==key)section?.remove();
    currentKey=key;loadingKey=key;
@@ -93,16 +110,12 @@
      });
      if(!data.articles.length)section.append(el("p",l[8]));else section.append(cards);
      const old=document.querySelector("[data-daily-tips]");if(old)old.replaceWith(section);
-     else{
-       const anchor=document.querySelector("[data-tyre-guide]")||document.querySelector("[data-country-tip-notes]")?.closest("section");
-       if(anchor)anchor.after(section);else document.querySelector("main")?.append(section);
-     }
+     mountArchive(section);
      if(!previous&&location.hash==="#daily-tips")section.scrollIntoView({block:"start"});
    }catch(e){
      if(e.name==="AbortError"||run!==attempt)return;
      if(document.querySelector("[data-daily-tips]"))return;
-     const main=document.querySelector("[data-country-tip-notes]")?.closest("section")||document.querySelector("main");
-     if(main){const n=el("section",l[10],"daily-tips");n.dataset.dailyTips=key;main.after(n);}
+     const n=el("section",l[10],"daily-tips");n.dataset.dailyTips=key;mountArchive(n);
    }finally{if(run===attempt)loadingKey="";}
  }
  function queue(){if(pending)return;pending=true;requestAnimationFrame(()=>scan());}

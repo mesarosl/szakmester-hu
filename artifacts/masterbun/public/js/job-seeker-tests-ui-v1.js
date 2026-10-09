@@ -111,10 +111,11 @@
     root.setAttribute('aria-labelledby', 'jst-quiz-heading');
     var head = el('header', 'jst-quiz-head');
     var copy = el('div', 'jst-quiz-hero-copy');
-    copy.appendChild(el('p', 'jst-quiz-eyebrow', 'SZAKMESTER.HU  /  GYAKORLÓTESZTEK'));
-    var heading = el('h2', 'jst-quiz-hero-title', 'Mutasd meg, miben vagy erős.');
+    copy.appendChild(el('p', 'jst-quiz-eyebrow', 'SZAKMESTER.HU  /  GYAKORLÓ TESZTEK'));
+    var heading = el('h2', 'jst-quiz-hero-title', 'Gyakorló tesztek');
     heading.id = 'jst-quiz-heading';
     copy.appendChild(heading);
+    copy.appendChild(el('p', 'jst-quiz-intro', 'Mutasd meg, miben vagy erős.'));
     copy.appendChild(el('p', 'jst-quiz-intro', '20 témakör, alap-, haladó és nehéz kérdésekkel. Körönként 35 kérdés, kérdésenként 18 másodperc. Gyakorolj önállóan — ez nem minősített vizsga.'));
     var metrics = el('div', 'jst-quiz-hero-metrics');
     [['20', 'témakör'], ['35', 'kérdés / kör'], ['18 mp', 'kérdésenként']].forEach(function (item) {
@@ -262,9 +263,9 @@
       meta.appendChild(el('span', '', '18 mp / kérdés'));
       meta.appendChild(el('span', '', 'Alap · Haladó · Nehéz'));
       article.appendChild(meta);
-      var launch = el('button', 'jst-quiz-card-launch', 'Teszt indítása azonnal');
+      var launch = el('button', 'jst-quiz-card-launch', 'Ezt a tesztet választom');
       launch.type = 'button';
-      launch.setAttribute('aria-label', 'Teszt indítása azonnal: ' + category.title);
+      launch.setAttribute('aria-label', 'Ezt a tesztet választom: ' + category.title);
       launch.addEventListener('click', function () { selectCategory(category, true); });
       article.appendChild(launch);
       grid.appendChild(article);
@@ -294,20 +295,45 @@
     });
     preparation.appendChild(rules);
     var controls = el('div', 'jst-quiz-controls');
-    var ackLabel = el('label', 'jst-quiz-ack');
+    var consentTable = el('table', 'jst-quiz-consent-table');
+    consentTable.setAttribute('role', 'presentation');
+    var consentBody = el('tbody');
+    consentTable.appendChild(consentBody);
+    controls.appendChild(consentTable);
+    function addConsentRow(input, copy) {
+      var row = el('tr');
+      var checkCell = el('td', 'jst-quiz-consent-check');
+      var copyCell = el('td', 'jst-quiz-consent-text');
+      checkCell.appendChild(input);
+      copyCell.appendChild(copy);
+      row.appendChild(checkCell);
+      row.appendChild(copyCell);
+      consentBody.appendChild(row);
+    }
+    var ackLabel = el('label', 'jst-quiz-consent-copy');
+    ackLabel.htmlFor = 'jst-quiz-acknowledgement';
     ack = document.createElement('input');
+    ack.id = 'jst-quiz-acknowledgement';
     ack.type = 'checkbox';
     ack.checked = false;
     var ackCopy = el('span', '', 'Elolvastam: 35 véletlenszerű kérdésre válaszolok, kérdésenként 18 másodperc alatt. Tudomásul veszem a megszakítási szabályt és azt, hogy ez nem minősített vizsga vagy alkalmassági felmérés.');
-    ackLabel.appendChild(ack);
     ackLabel.appendChild(ackCopy);
-    controls.appendChild(ackLabel);
-    if (window.SzakmesterQuizAccount) controls.appendChild(window.SzakmesterQuizAccount.accountBox());
+    addConsentRow(ack, ackLabel);
+    if (window.SzakmesterQuizAccount) {
+      var account = window.SzakmesterQuizAccount.accountBox();
+      var accountInput = account.querySelector('input[type="checkbox"]');
+      var accountLabel = account.querySelector('label');
+      if (accountInput && accountLabel) {
+        accountInput.id = 'jst-quiz-save-to-account';
+        accountLabel.htmlFor = accountInput.id;
+        addConsentRow(accountInput, account);
+      } else controls.appendChild(account);
+    }
     startButton = el('button', 'jst-quiz-button');
     startButton.type = 'button';
     startButton.disabled = true;
     startButton.setAttribute('aria-disabled', 'true');
-    startButton.appendChild(el('span', '', 'Teszt indítása'));
+    startButton.appendChild(el('span', '', 'Elkezdem a tesztet'));
     startButton.appendChild(el('span', 'jst-quiz-button-arrow', '→'));
     ack.addEventListener('change', function () {
       startButton.disabled = bankLoading || !ack.checked || !selectedCategory;

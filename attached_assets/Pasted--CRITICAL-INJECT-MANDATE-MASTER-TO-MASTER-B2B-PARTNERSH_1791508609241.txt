@@ -1,0 +1,28 @@
+🚨 CRITICAL INJECT MANDATE: MASTER-TO-MASTER B2B PARTNERSHIP SYSTEM WITH JOINT LOGO DISPLAY
+Do not touch the jobseeker slider or the verified premium marketplace. You must APPEND a highly sophisticated B2B Partnership Module across the Master Dashboard (`master/dashboard.php`), the core database tables, and the public advertisement view layouts on the central domain (szakmester.hu).
+
+TECHNICAL ARCHITECTURE SPECIFICATIONS:
+
+1. PARTNERSHIP SYSTEM DATABASE SCHEMA:
+Create a new transactional relational database table named `master_partnerships`:
+- `id` (INT, Primary Key)
+- `inviter_id` (INT, Foreign Key linking to the master who initiated the invite)
+- `invitee_id` (INT, Foreign Key, NULL allowed initially if invited via raw text credentials)
+- `invite_contact` (VARCHAR 255 - Stores the entered Email, Phone number, or Viber handle used for lookup)
+- `status` (ENUM('pending', 'accepted', 'declined') DEFAULT 'pending')
+- `created_at` (TIMESTAMP)
+
+2. MASTER DASHBOARD INVITE INTERFACE (Mester Admin Panel Update):
+Inside the verified Master Dashboard, create a dedicated view section titled "🤝 Üzleti Partnerség & Összedolgozás (Partnership)":
+- Bulk Invite Box: Allow the master to input an Email, a Phone number, or a Viber handle (just typing ONE credential is sufficient) to shoot a partnership invite.
+- Incoming & Outgoing Requests Manager:
+  * Display a pending list tracking: "Ki hívta meg Önt?" (Who invited you).
+  * Implement an interactive checkbox trigger [✔ MEGENGEDEM / ACCEPT] and an [X ELUTASÍTOM / DECLINE] action button that executes secure PDO prepared queries.
+  * Partnership Dissolution: Provide a prominent "Partnership Törlése / Megszüntetése" button that instantly deletes the relationship row from the database if either side revokes the tie.
+
+3. DYNAMIC JOINT LOGO DISPLAY LAYER ON LIVE ADS:
+- In the public advertisement details view layer (`hirdetes.php` or profile card layout): Before the ad expiration date hits, check the active `master_partnerships` status where condition is 'accepted'.
+- If a verified partnership link exists between Master A and Master B, the template layout MUST dynamically load and render BOTH companies' names and their transparent portfolio logos side-by-side on the live ad details container.
+- If Master A has not checked the checkbox or if either side deletes the partnership, instantly drop the cross-referenced logo display from both active ads globally.
+
+Execute this database migration and dashboard template adjustment patch on the host structure immediately. Do not alter any core session properties.

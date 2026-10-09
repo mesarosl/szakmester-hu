@@ -47,7 +47,7 @@
 - [Munkaterületi memóriahiány](workspace-memory-pressure.md) — kimenet nélkül elakadó Node-parancsoknál a nyelvi indexelő memóriaigényét is ellenőrizd.
 - [Közösségi ajánlások](community-recommendations.md) — név, telefon vagy cégnév is elég; két egyforma, embereket ábrázoló kártya, külön hiányzó kategória/alkategória javaslat.
 - [Tartalomvédelem biztonsági határai](content-protection-safety.md) — a gyors lekérés nem bizonyít botot; a kamu válasz 429-es, ideiglenes, no-store/noindex maradjon.
-- [Nyilvános robotbejárás](public-crawling-before-launch.md) — a robotokat indulás előtt se tiltsd; novemberi jelentkezésfogadási tájékoztató, privát védelem és beküldési szünet megmarad.
+- [Nyilvános robotbejárás](public-crawling-before-launch.md) — böngészhető nyilvános tartalom; novemberi tájékoztató csak INFO-ban; kód nélküli regisztráció szerveroldalon is megáll.
 - [Palacsinta live target](palacsinta-live-target.md) — a palacsintaklub.hu WordPress nem igazolt célpontja a palacsinta.com React-admin frissítéseinek.
 - [Szerb cikkek két írásmóddal](dual-script-article-generation.md) — hosszú latin és cirill szöveg külön lépésben készüljön; ugyanaz a teljes cikk, egy napi cikkhely.
 - [Central category authority](central-category-architecture.md) — central Szakmester SQL only; satellites read translations, marketing nodes stay static.
@@ -61,3 +61,8 @@
 - [Dinamikus képfájlnevek](dynamic-image-filenames.md) — a kért három névminta az aktív ország és a kiválasztott hely, szakma és felhasználó metaadataiból készüljön.
 - [Marketing demo portraits](marketing-demo-portraits.md) — simulated success badges and professional-face grids stay explicitly labeled as examples, never real member activity.
 - [React DOM elrendezési réteg](react-dom-layout-overlays.md) — legacy-bundle mellett a React-elemek szülőjét őrizd meg; az aszinkron frissítés különben teljes lapot törhet.
+- [Prémium piactér katalógusa](premium-shop-catalog-approval.md) — az 5 főcsoport, 49 köztes csoport és 425 termékcsoport jóváhagyott; a jóváhagyás nem élesítés.
+- [SOS működési irány](sos-service-scope.md) — kézi megosztás és valódi 60 km-es riasztás együtt; privát fiókértesítés nem telefonhívás vagy garantált kiérkezés.
+- [Loopia tárolási képességek](loopia-storage-capabilities.md) — a fejlesztői SQLite-driver élesen hiányozhat; ne válts automatikusan tárolóformátumot.
+- [Űrlapfrissítési határok](form-refresh-boundaries.md) — fókuszváltás ne törölje a bevitelt; fiók- vagy jogosultságváltás viszont ürítse a régi felületet.
+- [Nyomdai logók jóváhagyási határa](print-logo-scope.md) — a központi logótár nem engedély országindításra, domain-hozzárendelésre vagy nyilvános fejléclogócserére.

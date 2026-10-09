@@ -6,8 +6,10 @@ const { Writable, Readable } = require("node:stream");
 const ftp = require("../node_modules/basic-ftp");
 const domains = ["szakmester.hu", "fachmeister.eu", "mojmajstor.eu", "masterbun.ro", "dobrymistrz.pl", "werkbijons.eu", "mastrolavoro.it"];
 const releaseDir = ".local/releases/career-layout";
-const version = "career-hierarchy-final-20261008";
+const version = "career-info-header-20261008";
 const files = [
+  "css/job-seeker-tests-v1.css", "js/job-seeker-tests-ui-v1.js",
+  "job-seeker-resources/career-jobseekers-group-20261008.jpg",
   "js/job-seeker-toolkit-v1.js", "css/job-seeker-toolkit-v1.css",
   "js/job-seeker-layout-v1.js", "css/job-seeker-layout-v1.css",
   "js/banner-studio-live.js",
@@ -26,7 +28,7 @@ async function exists(client, remote) {
 }
 function patchEntry(bytes, activate) {
   let html = bytes.toString();
-  html = html.replace(/((?:js\/job-seeker-toolkit-v1\.js|css\/job-seeker-toolkit-v1\.css|js\/job-seeker-layout-v1\.js|css\/job-seeker-layout-v1\.css|js\/banner-studio-live\.js|js\/brand-compat-v1\.js))(?:\?[^"'<> ]*)?/g, `$1?v=${version}`);
+  html = html.replace(/((?:js\/job-seeker-tests-ui-v1\.js|css\/job-seeker-tests-v1\.css|js\/job-seeker-toolkit-v1\.js|css\/job-seeker-toolkit-v1\.css|js\/job-seeker-layout-v1\.js|css\/job-seeker-layout-v1\.css|js\/banner-studio-live\.js|js\/brand-compat-v1\.js))(?:\?[^"'<> ]*)?/g, `$1?v=${version}`);
   if (activate && html.includes('js/job-seeker-toolkit-v1.js') && !html.includes('js/job-seeker-layout-v1.js')) {
     const match = html.match(/<script\b[^>]*src=["']([^"']*?)js\/job-seeker-toolkit-v1\.js[^"']*["'][^>]*><\/script>/);
     if (!match) throw Error("No reviewed toolkit loader to attach layout");
@@ -40,6 +42,10 @@ async function run() {
   const client = new ftp.Client(60000);
   const capture = process.argv.includes("--capture");
   const delta = process.argv.includes("--delta");
+  const layoutOnly = process.argv.includes("--layout-only");
+  const peopleImage = process.argv.includes("--people-image");
+  const quizConsent = process.argv.includes("--quiz-consent");
+  const quizNames = process.argv.includes("--quiz-names");
   const previous = await fs.readFile(path.join(releaseDir, "evidence.json"), "utf8").then(JSON.parse, () => []);
   const evidence = [];
   try {
@@ -50,7 +56,11 @@ async function run() {
       const root = `/${domain}/public_html`;
       const entries = (await client.list(root)).filter(f => ["index.html", "index.php"].includes(f.name)).map(f => f.name);
       if (domain === "szakmester.hu" && !entries.length) throw Error("Primary entry missing");
-      const selected = delta ? files.filter(name => ["js/job-seeker-toolkit-v1.js", "css/job-seeker-layout-v1.css", "js/brand-compat-v1.js"].includes(name)) : files;
+      const selected = quizNames ? files.filter(name => ["js/job-seeker-toolkit-v1.js", "js/job-seeker-tests-ui-v1.js"].includes(name))
+        : quizConsent ? files.filter(name => ["css/job-seeker-tests-v1.css", "js/job-seeker-tests-ui-v1.js"].includes(name))
+        : peopleImage ? files.filter(name => ["job-seeker-resources/career-jobseekers-group-20261008.jpg", "js/job-seeker-toolkit-v1.js"].includes(name))
+        : layoutOnly ? files.filter(name => ["js/job-seeker-layout-v1.js", "css/job-seeker-layout-v1.css"].includes(name))
+        : delta ? files.filter(name => ["js/job-seeker-toolkit-v1.js", "css/job-seeker-layout-v1.css", "js/brand-compat-v1.js"].includes(name)) : files;
       const candidates = [...selected, ...entries];
       for (const name of candidates) {
         const remote = `${root}/${name}`;
@@ -80,7 +90,10 @@ async function run() {
           : name === "js/brand-compat-v1.js" && current
             ? Buffer.from(current.toString().replace(
                 "'.jst-career-hub, #jst-quiz-v1 .jst-quiz-hero-copy'",
-                "'.jst-career-hub:not(.jst-career-slider), #jst-quiz-v1 .jst-quiz-hero-copy'"))
+                "'.jst-career-hub:not(.jst-career-slider), #jst-quiz-v1 .jst-quiz-hero-copy'")
+              .replace("Portré- és jelvényillusztrációk a CV- és gyakorlóteszt-felület bemutatásához.",
+                "Portré- és jelvényillusztrációk az önéletrajz- és gyakorlóteszt-felület bemutatásához.")
+              .replace("'CV elkészült · demó'", "'Önéletrajz elkészült · demó'"))
           : await fs.readFile(path.join("artifacts/szakmester/public", name));
         if (!current || sha(current) !== sha(after)) {
           await client.ensureDir(path.posix.dirname(remote));

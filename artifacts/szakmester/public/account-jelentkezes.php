@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/php/registration-page-gate.php';
+
 header('Content-Type: text/html; charset=UTF-8');
 header('Cache-Control: no-store, private');
 header('Pragma: no-cache');
@@ -36,6 +38,8 @@ $next = $isMaster
   <?php if ($role !== ''): ?>
   <script defer src="/js/account-register-live-v1.js"></script>
   <?php endif; ?>
+<link rel="stylesheet" href="/css/public-launch-v1.css?v=public-code-gate-final-20261008">
+<script defer src="/js/public-launch-v1.js?v=public-code-gate-final-20261008"></script>
 </head>
 <body>
   <header class="account-header">

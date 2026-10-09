@@ -1,0 +1,60 @@
+import {spawn} from 'node:child_process';
+import fs from 'node:fs/promises';
+import net from 'node:net';
+import http from 'node:http';
+import path from 'node:path';
+import os from 'node:os';
+
+export function sosPreviewBridge() {
+  return {
+    name:'sos-php-preview',
+    async configureServer(server) {
+      const root=await fs.mkdtemp(path.join(os.tmpdir(),'szakmester-sos-'));
+      await fs.mkdir(path.join(root,'worker-account-data'),{mode:0o700});
+      // Explicit dummy accounts, isolated from all real registrations.
+       const accounts=['a','b','c','d'].map(c=>({id:c.repeat(32),role:'master',verified:true,
+        sessionVersion:1,email:`sos-${c}@example.invalid`,firstName:'SOS teszt',lastName:c,
+        passwordHash:'',country:'HU'}));
+      await fs.writeFile(path.join(root,'worker-account-data/worker-accounts.json'),
+        JSON.stringify({version:1,accounts,rateLimits:[]}),{mode:0o600});
+      await fs.writeFile(path.join(root,'profiles.json'),
+         JSON.stringify(['a','c','d'].map(c=>({accountId:c.repeat(32),approved:true,isActive:true,country:'HU'}))),{mode:0o600});
+       await fs.writeFile(path.join(root,'packages.json'),JSON.stringify(['a','d'].map(c=>({
+         email:`sos-${c}@example.invalid`,tier:'maximalista',active:true,startsAt:'2020-01-01',endsAt:'2099-12-31',
+       }))),{mode:0o600});
+      const port=await new Promise(resolve=>{
+        const s=net.createServer();s.listen(0,'127.0.0.1',()=>{
+          const p=s.address().port;s.close(()=>resolve(p));
+        });
+      });
+      const base=(process.env.BASE_PATH||'/').replace(/\/$/,'');
+      const child=spawn('php',['-S',`127.0.0.1:${port}`,path.resolve('..','..','scripts/sos/dev-router.php')],{
+        env:{...process.env,SOS_PREVIEW_ROOT:root,SOS_PREVIEW_BASE:base||'.',
+          WORKER_ACCOUNT_PRIVATE_DATA_DIR:path.join(root,'worker-account-data')},
+        stdio:['ignore','ignore','ignore'],
+      });
+      child.on('error',()=>server.config.logger.error('SOS PHP preview could not start.'));
+      server.httpServer?.once('close',()=>child.kill());
+      process.once('exit',()=>child.kill());
+      server.middlewares.use((req,res,next)=>{
+        const target=(req.url||'').slice(base.length);
+         if (!/^\/(?:sos-mentoszolgalat\.php|php\/(?:sos(?:-fixture)?|master-suite)\.php|master\/dashboard\.php|premium-shop\/index\.php|admin\/logo-media-preview\.php)(?:\?|$)/.test(target)) return next();
+        // Preserve origin validation at the public proxy boundary.
+        if (req.method==='POST' && req.headers.origin) {
+          const originHost=new URL(req.headers.origin).hostname;
+          const allowed=[req.headers.host?.split(':')[0],process.env.REPLIT_DEV_DOMAIN,
+            ...String(req.headers['x-forwarded-host']||'').split(',').map(s=>s.trim().split(':')[0])];
+          if (!allowed.includes(originHost)) {res.statusCode=403;res.end('Cross-origin request refused');return;}
+        }
+        const headers={...req.headers};
+        delete headers.host;
+        const upstream=http.request({host:'127.0.0.1',port,path:target,method:req.method,headers},response=>{
+          res.writeHead(response.statusCode||500,response.headers);
+          response.pipe(res);
+        });
+        upstream.on('error',()=>{if(!res.headersSent)res.statusCode=503;res.end('SOS preview unavailable');});
+        req.pipe(upstream);
+      });
+    },
+  };
+}

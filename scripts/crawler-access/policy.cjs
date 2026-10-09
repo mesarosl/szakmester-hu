@@ -1,13 +1,13 @@
 const markets = require("../content-protection/markets.cjs");
 const crawl = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
 const text = {
-  szakmester: "Novembertől fogadjuk az új hirdetéseket, a munkabörzés feladatokat és a munkakeresők jelentkezését. Addig az oldal tartalma és tájékoztatói szabadon böngészhetők.",
-  fachmeister: "Ab November nehmen wir neue Anzeigen, Aufträge für die Auftragsbörse und Anmeldungen von Arbeitssuchenden entgegen. Bis dahin sind die Inhalte und Informationen frei zugänglich.",
-  mojmajstor: "Od studenoga primamo nove oglase, zadatke za burzu rada i prijave tražitelja posla. Do tada su sadržaji i informacije slobodno dostupni.",
-  werkbijons: "Vanaf november ontvangen we nieuwe advertenties, opdrachten voor de klussenmarkt en aanmeldingen van werkzoekenden. Tot die tijd zijn de inhoud en informatie vrij toegankelijk.",
-  masterbun: "Din noiembrie vom primi anunțuri noi, lucrări pentru bursa de lucrări și înscrieri ale persoanelor în căutarea unui loc de muncă. Până atunci, conținutul și informațiile sunt accesibile.",
-  dobrymistrz: "Od listopada przyjmujemy nowe ogłoszenia, zlecenia na giełdę prac i zgłoszenia osób poszukujących pracy. Do tego czasu treści i informacje są ogólnodostępne.",
-  mastrolavoro: "Da novembre accoglieremo nuovi annunci, incarichi per la bacheca lavori e candidature di persone in cerca di lavoro. Nel frattempo, contenuti e informazioni sono liberamente consultabili."
+  szakmester: "Szakmák, helyi szakemberek, munkabörze és díjmentes munkakeresői lehetőségek.",
+  fachmeister: "Berufe, lokale Fachbetriebe, Aufträge und kostenlose Möglichkeiten für Arbeitssuchende.",
+  mojmajstor: "Zanimanja, lokalni majstori, poslovi i besplatne mogućnosti za tražitelje posla.",
+  werkbijons: "Beroepen, lokale vakmensen, opdrachten en gratis mogelijkheden voor werkzoekenden.",
+  masterbun: "Meserii, meseriași locali, lucrări și oportunități gratuite pentru persoanele în căutarea unui loc de muncă.",
+  dobrymistrz: "Zawody, lokalni fachowcy, zlecenia i bezpłatne możliwości dla osób szukających pracy.",
+  mastrolavoro: "Mestieri, professionisti locali, incarichi e opportunità gratuite per chi cerca lavoro."
 };
 const names = {szakmester:"Szakmester.hu",fachmeister:"Fachmeister.eu",mojmajstor:"MojMajstor.eu",werkbijons:"WerkBijOns.eu",masterbun:"masterbun.ro",dobrymistrz:"dobrymistrz.pl",mastrolavoro:"mastrolavoro.it"};
 const privatePath = /\/(?:admin[^/]*|moderator[^/]*|php|api|data[^/]*|private[^/]*|account|fiok|fiók|konto|nalog|racun|preview|auth)(?:[/._-]|$)/i;
@@ -48,12 +48,12 @@ function html(source, site, links = [], canonicalPath = "/") {
   if(!/<meta\b[^>]*name=["']description["']/i.test(result))
     result=result.replace(/<\/head>/i,'<meta name="description" content="'+escape(text[site])+'">\n</head>');
   const unique = [...new Map(links.filter(l=>l.url&&l.label).map(l=>[l.url,l])).values()];
-  const nav = unique.length?'<nav aria-label="'+escape(names[site])+'" style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin-top:6px;font-size:12px">'+
-    unique.map(l=>'<a href="'+escape(l.url)+'" style="color:inherit;text-decoration:underline">'+escape(l.label)+'</a>').join("")+"</nav>":"";
-  const notice='<aside data-public-launch-notice="true" style="box-sizing:border-box;padding:12px 18px;background:#fff8e9;color:#263247;border-bottom:1px solid #ddcda8;font:14px/1.5 system-ui,sans-serif;text-align:center"><p style="margin:0">'+escape(text[site])+"</p>"+nav+"</aside>\n";
-  result=result.replace(/<body\b[^>]*>/i,match=>match+"\n"+notice);
+  // Keep crawl links in structured metadata, never in a second visible menu.
+  result=result.replace(/<nav\b[^>]*data-public-crawl-navigation="true"[^>]*>[\s\S]*?<\/nav>\s*/gi,"");
   const schema={"@context":"https://schema.org","@type":"WebSite",name:names[site],url:origin,
     ...(unique.length?{hasPart:unique.map(l=>({"@type":"WebPage",name:l.label,url:l.url}))}:{})};
+  const locale = {szakmester:"hu",fachmeister:"de",mojmajstor:"hr",werkbijons:"nl",masterbun:"ro",dobrymistrz:"pl",mastrolavoro:"it"}[site];
+  result = require("../public-launch/transform.cjs").html(result, locale);
   result=result.replace(/<\/head>/i,'<meta name="robots" content="'+crawl+'">\n<script type="application/ld+json" data-public-navigation-schema="true">'+
     JSON.stringify(schema).replace(/</g,"\\u003c")+"</script>\n</head>");
   return result;

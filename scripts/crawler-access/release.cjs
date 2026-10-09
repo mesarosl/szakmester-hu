@@ -93,7 +93,7 @@ async function run(){
        const body=await response.text();
        if(!response.ok)throw Error("HTTP "+response.status+" for "+route);
        if(/noindex/i.test(response.headers.get("x-robots-tag")||""))throw Error("Blocking HTTP robots header: "+route);
-       if(route==="/"&&(!body.includes('data-public-launch-notice="true"')||!body.includes('name="robots" content="index, follow')))throw Error("Public crawl marker missing");
+       if(route==="/"&&(!body.includes('js/public-launch-v1.js')||!body.includes('name="robots" content="index, follow')))throw Error("Public crawl marker missing");
        if(route==="/robots.txt"&&!body.includes("Allow: /"))throw Error("Robots policy missing");
        if(route==="/sitemap.xml"&&(!body.includes("<urlset")||/<loc>[^<]*#/.test(body)))throw Error("Noncanonical sitemap");
      }

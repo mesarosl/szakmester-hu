@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/registration-access-gate.php';
+
 /**
  * szakmester.hu — Loopia PHP form handler
  * Minden form beküldést emailben továbbít az adminnak.

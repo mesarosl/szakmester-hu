@@ -20,3 +20,11 @@ A tulajdonos a Replit időzített háttérfeladatát választotta. A napi kvóta
 **Why:** A napi új tartalom ténylegesen, látogatástól függetlenül fusson; több ország közös domain alatt működik, az indulás előtti korlátok viszont megmaradnak.
 
 **How to apply:** A működő országos felületeket külön számold, őrizd meg a régi cikkeket és adminjavításokat. A Loopia-kód feltöltése és az első kézi futás nem aktiválja a Replit időzítőt; a Publish lépés szükséges.
+
+## Ismételt hiányjelzés és láthatóság
+
+A tulajdonos az új hírek/cikkek hiányát ismét kifogásolta: „amit 5x lebeszeltünk”. A napi tartalom csak akkor tekinthető teljesítettnek, ha az aznapi országonkénti kvóta az éles tárban megvan, és a cikkek a Tippek és trükkök olvasható tartalmi részében megjelennek.
+
+**Why:** A korábbi napok publikált cikkei nem pótolják az aznapi hiányt; egy működő adatvégpont sem elég, ha a cikkek a régi elrendezés keskeny oszlopába kerülnek.
+
+**How to apply:** Ellenőrizd a dátumokat és a renderelt elhelyezést is. A régi üresállapot main sorirányú flex lehet, a valódi tippek címe pedig H2: ne feltételezz normál, blokkos tartalmi main elemet. Ne állíts folyamatos automatikus működést pusztán az időzítés beállításából: a közzétett háttérfeladat és az igazolt futás szükséges.

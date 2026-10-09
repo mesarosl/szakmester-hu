@@ -106,7 +106,8 @@ async function run(){
     await batchProcess([...cache.values()],async item=>{
       item.source=await checkedSource(item.topic.source);
       item.image=await generateImage(client,item.topic,recovering?await fs.readFile("/tmp/daily-tip-ui-image.webp"):undefined);
-    },{concurrency:2,retries:3});
+    },{concurrency:2,retries:2,retryable:error=>
+      error.message==="IMAGE_REVIEW_FAILED"||[408,409,429,500,502,503,504].includes(error.status)});
     // FTP is sequential; all image bytes are checked before any article becomes public.
     for(const task of tasks){
       const image=cache.get(task.topicIndex).image,key=task.market.domain+"/"+image.file;

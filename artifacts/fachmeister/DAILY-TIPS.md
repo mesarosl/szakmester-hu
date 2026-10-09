@@ -5,3 +5,5 @@
 Külön, védett napi tipptár, atomikus mentés, verzióütközés-védelem, idempotens dátum/slot és országra kötött jogosultság; a régi cikkek/piszkozatok érintetlenek. Minden kép optimalizált WebP, legfeljebb 1200×800 és 200 KiB; az adminos képcsere is újratömörít.
 
 Az időzítés csak a Replit háttérfeladat közzététele után folyamatos; az FTP-kiadás önmagában nem cron. Olaszország a DNS-hiba miatt nincs a működő országok között.
+
+2026-10-08: országonként az aznapi 3 új cikk éles publikációja és optimalizált képei ellenőrizve. A magyar oldallal közös elrendezési javítás átvezetve: a napi cikkek nem szorulnak a régi sorirányú flex-elrendezés keskeny oszlopaiba. Meglévő tartalom és adminjavítás nem került felülírásra.

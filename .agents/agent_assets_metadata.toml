@@ -1909,3 +1909,45 @@ mtime_ms = 1791455157185
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/927225ef-ed05-472a-969c-509207f865e9/4b79538b-c9f9-459b-a688-ddf24beb0478"
 storage_version_token = "1791455198441451"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "Zuv8blTc9NkhJ6oaRCXna"
+uri = "file://attached_assets/generated_images/allaskeresok-negy-ember-20261008.jpg"
+type = "image"
+title = "Az Álláskeresők új közös képe"
+description = "Férfi munkás, tanuló lány, ápolónő és idősebb ember egy képen. MI-val készített illusztráció, az éles oldalra beépítve."
+logical_id = "4ce2325e-fe02-40cd-ac28-30d62ddf40a1"
+content_hash = "sha256:358a2eeb88f0eec3d99297b38dbfd1189372d3505d10b9b9c27f84dfc5d3c57f"
+size = 144355
+mtime_ms = 1791464464635
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/4ce2325e-fe02-40cd-ac28-30d62ddf40a1/5b472bcc-2ba8-42a7-9167-eef2f275ad00"
+storage_version_token = "1791464722007893"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "NFWx1I1mWrxat4H_lXMi-"
+uri = "file://exports/premium-shop-425-termekcsoport-jovahagyasra.html"
+type = "html"
+title = "Prémium piactér – 425 termékcsoport jóváhagyásra"
+description = "Teljes, kereshető magyar katalógusjavaslat: 5 főcsoport, 49 köztes csoport és 425 termékcsoport. Internet nélkül használható és nyomtatható. Még nincs beépítve az éles rendszerbe."
+logical_id = "0b617eda-f617-4323-ab38-06d84f7d8c6d"
+content_hash = "sha256:912e2cc7d2811cceb0c466ba55f1feee6a068d508567f2f6dbc88812a42b6b18"
+size = 99394
+mtime_ms = 1791504968481
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/0b617eda-f617-4323-ab38-06d84f7d8c6d/92388487-443d-447f-8efa-81682c6459d8"
+storage_version_token = "1791505021771324"
+content_type = "text/html"
+
+[[outputs]]
+id = "XcnXIKZzkneXIMeyU7xe3"
+uri = "file://exports/premium-shop-425-termekcsoport-jovahagyva.html"
+type = "html"
+title = "Prémium piactér – jóváhagyott 425 termékcsoport"
+description = "A jóváhagyott katalógusterv: 5 főcsoport, 49 köztes csoport és 425 termékcsoport. Kereshető és nyomtatható dokumentum; még nincs beépítve az éles rendszerbe."
+logical_id = "b5944b2c-5139-4ad6-b4b2-d1583571cc6c"
+content_hash = "sha256:70d9f1f650e0f07c8df4af91f4fe7aa8c7fd58a67758aa136b49b18c189197c5"
+size = 100035
+mtime_ms = 1791505293555
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/b5944b2c-5139-4ad6-b4b2-d1583571cc6c/c1374556-a4c4-464f-bb6b-2f9c9194f76e"
+storage_version_token = "1791505313283178"
+content_type = "text/html"

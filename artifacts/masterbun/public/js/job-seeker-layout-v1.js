@@ -5,6 +5,7 @@
   var zone = null;
   var pending = false;
   var activeFooter = null;
+  var flow = [];
   function isActive() {
     var route = location.hash.indexOf('#/') === 0 ? location.hash.slice(1) : location.pathname;
     return /\/munkat-keresok\/?(?:[?#]|$)/.test(route);
@@ -18,6 +19,11 @@
   function move(item, target) {
     if (!item || !target || target.contains(item)) return;
     var record = moved.find(function (entry) { return entry.item === item; });
+    if (item.hasAttribute('data-network-footer-native')) {
+      if (record && record.clone) { record.clone.remove(); record.clone = null; }
+      item.removeAttribute('data-jst-clone-source');
+      return;
+    }
     var reactOwned = Object.keys(item).some(function (key) { return /^__react(?:Fiber|Props)\$/.test(key); });
     if (reactOwned) {
       if (!record) {
@@ -54,6 +60,8 @@
     target.appendChild(item);
   }
   function cleanup() {
+    flow.forEach(function (record) { record.item.style.order = record.order; });
+    flow = [];
     moved.forEach(function (record) {
       if (record.marker && record.marker.isConnected) record.marker.parentNode.replaceChild(record.item, record.marker);
       if (record.clone) record.clone.remove();
@@ -126,14 +134,12 @@
     if (!footer) return;
     if (zone && (!zone.isConnected || activeFooter !== footer)) cleanup();
     if (!zone) makeZone(footer);
+    arrangeFlow(footer);
     var promotion = zone.querySelector('[data-jst-promotion-banner]');
     var contact = zone.querySelector('[data-jst-contact-banner]');
     var workerMain = document.querySelector('main.worker-search');
     var hero = workerMain && workerMain.querySelector('.worker-search__hero');
     if (hero && !hero.id) hero.id = 'worker-registration';
-    var wrapper = workerMain && workerMain.parentElement;
-    var strip = wrapper && wrapper.previousElementSibling;
-    if (strip && strip.tagName === 'DIV' && strip.classList.contains('bg-[#f97316]')) move(strip, promotion);
     var selectors = [
       '[data-network-ad-slider]', '.managed-banner-slot[data-banner-studio-live]',
       '[data-network-footer-section]', '.international-sisters', '.country-sister-platforms',
@@ -156,6 +162,25 @@
     pending = true;
     setTimeout(arrange, 100);
   }
+  function arrangeFlow(footer) {
+    var parent = footer.parentElement;
+    function sibling(item) {
+      while (item && item.parentElement !== parent) item = item.parentElement;
+      return item;
+    }
+    function order(item, value) {
+      if (!item || item === footer) return;
+      if (!flow.some(function (record) { return record.item === item; }))
+        flow.push({ item: item, order: item.style.order });
+      if (item.style.order !== value) item.style.order = value;
+    }
+    var main = sibling(document.querySelector('main.worker-search'));
+    var toolkit = sibling(document.querySelector('section.js-toolkit'));
+    var vote = sibling(document.querySelector('section[aria-labelledby="vote-heading"]'));
+    order(main, '0');
+    if (toolkit !== main) order(toolkit, '100');
+    if (vote !== main) order(vote, '980');
+  }
   window.addEventListener('hashchange', schedule);
   window.addEventListener('popstate', schedule);
   window.addEventListener('network-ad-update', schedule);
@@ -175,6 +200,6 @@
     if (relevant) schedule();
   }).observe(document.documentElement, {
     childList: true, subtree: true, characterData: true,
-    attributes: true, attributeFilter: ['href', 'src', 'hidden']
+    attributes: true, attributeFilter: ['href', 'src', 'hidden', 'data-network-footer-native']
   });
 }());

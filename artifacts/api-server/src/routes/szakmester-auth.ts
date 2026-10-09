@@ -10,6 +10,21 @@ import { createHash, randomBytes } from "crypto";
 
 const router = Router();
 
+// No registration codes have been issued. Guard before validation, stores or mail.
+// Keep existing login, logout and account reads available.
+router.use((req, res, next) => {
+  if (/^\/(?:register-(?:master|worker|megrendelo)|verify-email)\/?$/i.test(req.path)) {
+    res.setHeader("Cache-Control", "no-store, private");
+    res.status(403).json({
+      ok: false,
+      code: "REGISTRATION_CODE_INVALID",
+      error: "A regisztrációhoz érvényes regisztrációs kód szükséges.",
+    });
+    return;
+  }
+  next();
+});
+
 function hashPassword(password: string, salt: string): string {
   return createHash("sha256").update(salt + password).digest("hex");
 }

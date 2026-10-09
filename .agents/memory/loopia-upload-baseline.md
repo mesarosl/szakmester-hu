@@ -134,3 +134,11 @@ Do not treat a writable domain-named FTP directory as proof that a domain serves
 **Why:** A targeted release verified all FTP hashes while the Italian public asset URLs still returned 404.
 
 **How to apply:** Preserve coming-soon/registration pauses, report unverified targets separately, and establish the actual hosting/document-root mapping before activating or moving a site.
+
+## Stable work queues for resumable releases
+
+Use a fixed, explicitly sorted path list for parallel or resumable releases. Do not assume synchronous and asynchronous recursive directory enumeration return files in the same order.
+
+**Why:** Identical captured files were enumerated differently by the two Node APIs; deriving a continuation index from the other order incorrectly skipped the remaining work.
+
+**How to apply:** Identify completed work by path and hash, not by an index from another enumeration. Share one ordered manifest between the original job and any shard or resumption; validate its ordering before starting workers.

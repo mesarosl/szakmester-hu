@@ -1,0 +1,82 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__.'/worker-account-core.php';
+require_once __DIR__.'/sos-core.php';
+
+function suiteMaximalista(array $account): bool {
+    $file=__DIR__.'/../admin-data/master-packages.json';
+    if (PHP_SAPI==='cli-server' && defined('SUITE_PREVIEW_PACKAGES')) $file=SUITE_PREVIEW_PACKAGES;
+    if (!is_file($file) || is_link($file)) return false;
+    $rows=json_decode((string)file_get_contents($file),true);
+    if (!is_array($rows) || !array_is_list($rows)) throw new RuntimeException('A csomagadatok nem olvashatók.');
+    foreach ($rows as $p) {
+        if (!is_array($p) || !is_string($p['email'] ?? null) || strcasecmp($p['email'],(string)($account['email'] ?? ''))!==0) continue;
+        $start=$p['startsAt'] ?? ''; $end=$p['endsAt'] ?? '';
+        return ($p['tier'] ?? '')==='maximalista' && !in_array($p['active'] ?? true,[false,0,'0','false','inactive','no'],true)
+            && is_string($start) && is_string($end) && preg_match('/^\d{4}-\d{2}-\d{2}$/D',$start)
+            && preg_match('/^\d{4}-\d{2}-\d{2}$/D',$end) && $start<=gmdate('Y-m-d') && $end>=gmdate('Y-m-d');
+    }
+    return false;
+}
+function suiteWithStore(callable $callback,bool $write=false): mixed {
+    $root=workerAccountStorageDirectory();
+    if (!$root) throw new RuntimeException('A privát tároló nem elérhető.');
+    $dir=workerAccountResolvePrivateDirectory(dirname($root).'/master-suite-data');
+    if (!$dir) throw new RuntimeException('A privát tároló nem biztonságos.');
+    $file=$dir.'/suite.json';$lockFile=$dir.'/suite.lock';
+    if (is_link($file) || is_link($lockFile)) throw new RuntimeException('Hibás privát tároló.');
+    $lock=fopen($lockFile,'c+b');
+    if (!$lock || !flock($lock,$write?LOCK_EX:LOCK_SH)) throw new RuntimeException('A tároló foglalt.');
+    chmod($lockFile,0600);
+    try {
+        $state=['version'=>1,'brigades'=>[],'invitations'=>[],'products'=>[]];
+        if (is_file($file)) {
+            $raw=file_get_contents($file);
+            if (!is_string($raw) || strlen($raw)>20000000) throw new RuntimeException('A tároló nem olvasható.');
+            $state=json_decode($raw,true,512,JSON_THROW_ON_ERROR);
+            if (!is_array($state) || ($state['version'] ?? null)!==1) throw new RuntimeException('Hibás tárolóverzió.');
+            foreach (['brigades','invitations','products'] as $key) if (!is_array($state[$key] ?? null)) throw new RuntimeException('Sérült privát adat.');
+        }
+        $result=$callback($state);
+        if ($write) {
+            $json=json_encode($state,JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR);
+            if (strlen($json)>19000000) throw new RuntimeException('A tároló megtelt.');
+            $tmp=$dir.'/.suite-'.bin2hex(random_bytes(12)).'.tmp';
+            try {
+                if (file_put_contents($tmp,$json)!==strlen($json)) throw new RuntimeException('A mentés sikertelen.');
+                chmod($tmp,0600);
+                if (!rename($tmp,$file)) throw new RuntimeException('A mentés sikertelen.');
+                chmod($file,0600);
+            } finally {if(is_file($tmp))unlink($tmp);}
+        }
+        return $result;
+    } finally {flock($lock,LOCK_UN);fclose($lock);}
+}
+function suiteId(array $in,string $key='id'): string {
+    $id=$in[$key] ?? '';
+    if (!is_string($id) || !preg_match('/^[a-f0-9]{32}$/D',$id)) throw new InvalidArgumentException('Hibás azonosító.');
+    return $id;
+}
+function suiteAccountMap(): array {
+    $map=[];
+    foreach (sosAccounts() as $a) if (is_array($a) && is_string($a['id'] ?? null)) $map[$a['id']]=$a;
+    return $map;
+}
+function suiteName(array $a): string {return trim((string)($a['firstName'] ?? '').' '.($a['lastName'] ?? '')) ?: 'Jóváhagyott mester';}
+function suiteOwnedProduct(array $s,string $id,string $owner): array {
+    $p=$s['products'][$id] ?? null;
+    if (!is_array($p) || $p['ownerId']!==$owner) throw new DomainException('Ez nem a saját terméke.');
+    return $p;
+}
+function suitePublicProducts(array $s,array $accounts,array $profiles,string $type,string $query): array {
+    $out=[];
+    foreach ($s['products'] as $p) {
+        $a=$accounts[$p['ownerId']] ?? null;
+        if (!$a || !$p['published'] || !$p['available'] || !sosApproved($a,$profiles) || !suiteMaximalista($a)) continue;
+        if ($type!=='all' && $p['trade_type']!==$type) continue;
+        if ($query!=='' && mb_stripos($p['title'].' '.$p['description'],$query)===false) continue;
+        unset($p['ownerId']);
+        $out[]=$p;
+    }
+    return array_reverse($out);
+}

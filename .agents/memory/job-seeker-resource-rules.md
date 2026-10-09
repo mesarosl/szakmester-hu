@@ -3,6 +3,12 @@ name: Munkakeresői útmutató és helyi önéletrajzok
 description: A munkakeresők tanácsadó részének elhelyezése, kért mintaszámai és személyesadat-kezelési határai.
 ---
 
+A magyar munkakeresői felületen „önéletrajz” szerepeljen, ne „CV”: a menüben, gombokon, minták címkéin és magyarázataiban is.
+
+**Why:** A tulajdonos jelezte: „a magyarok nem tudják mit jelent, csak azt, hogy önéletrajz”, és kérte a rövidítés javítását.
+
+**How to apply:** A látható magyar szövegeket magyarul, közérthetően írd; technikai azonosítókat és a külföldi felületek saját nyelvét ne nevezd át emiatt.
+
 A szakmester.hu munkát keresők oldalán, a lábléc felett maradjon az önéletrajzírási és jelentkezési útmutató. A tulajdonos 10 kitöltött, kitalált önéletrajzmintát és 5 motivációslevél-mintát kért, felugró letöltési és eszközönkénti mentési tanácsokkal.
 
 **Why:** A felhasználó ezt kifejezetten kérte; nem szeretné, hogy a munkakeresők a kész önéletrajzokat automatikusan bárhová feltöltsék.

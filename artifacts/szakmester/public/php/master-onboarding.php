@@ -1,5 +1,7 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__ . '/registration-access-gate.php';
+
 require_once __DIR__ . '/master-onboarding-core.php';
 require_once __DIR__ . '/image-upload-context.php';
 

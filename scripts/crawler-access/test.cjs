@@ -5,7 +5,12 @@ for(const site of Object.keys(p.markets)){
   assert(output.includes("<main>Original content</main>"));
   assert(output.includes("<title>Existing title</title>"));
   assert(!output.includes("noindex"));
-  assert(output.includes(p.text[site]));
+  assert(!output.includes("data-public-crawl-navigation"));
+  assert(output.includes("data-public-navigation-schema"));
+  assert(output.includes('"name":"Public page"'));
+  assert(output.includes('"url":"https://www.'+p.markets[site]+'/public/"'));
+  assert(output.includes("js/public-launch-v1.js"));
+  assert(!output.includes("data-public-launch-notice"));
   assert.equal(p.html(output,site,[{label:"Public page",url:"https://www."+p.markets[site]+"/public/"}]),output);
   assert(p.robots(site).includes("Allow: /"));
   assert(p.robots(site).includes("Disallow: /admin\n"));
