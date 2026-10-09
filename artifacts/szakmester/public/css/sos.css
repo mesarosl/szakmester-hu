@@ -496,20 +496,7 @@ body { margin: 0; background: #102b57; }
   display: inline-flex;
   align-items: baseline;
   color: #fff;
-  font-size: 27px;
-  font-weight: 900;
-  letter-spacing: -.055em;
-  line-height: 1;
   text-decoration: none;
-}
-.sos-footer-brand b { color: #f97316; font-weight: 900; }
-.sos-footer-brand strong { color: #fff; font-weight: 900; }
-.sos-footer-brand small {
-  margin-left: 3px;
-  color: rgba(255,255,255,.45);
-  font-size: 15px;
-  font-weight: 500;
-  letter-spacing: 0;
 }
 .sos-footer-about p { max-width: 260px; margin: 0; color: #aeb7c5; line-height: 1.7; }
 .sos-footer-about .sos-footer-sos-tagline { color: #7f8998; font-size: 11px; }

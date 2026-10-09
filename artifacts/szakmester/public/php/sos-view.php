@@ -21,7 +21,7 @@ $sosSiteHref = static function (string $route) use ($sosBasePath, $sosEsc): stri
 <title>SOS szakipari segítség – Szakmester.hu</title>
 <meta name="description" content="Kézi segítségkérés megosztása és 60 km-es körzeti értesítés a készenlétet vállaló, jóváhagyott szakemberek privát felületére.">
 <link rel="canonical" href="https://www.szakmester.hu/sos-mentoszolgalat.php">
-<link rel="stylesheet" href="<?= $sosEsc($sosBasePath) ?>/css/sos.css?v=sos-shell-20261009">
+<link rel="stylesheet" href="<?= $sosEsc($sosBasePath) ?>/css/sos.css?v=sos-shell-20261009-logo-parity">
 <link rel="stylesheet" href="<?= $sosEsc($sosBasePath) ?>/css/master-suite-integration.css?v=20261009">
 </head>
 <body<?= ($_GET['view'] ?? '')==='master' ? ' class="sos-master-embedded"' : '' ?>>
@@ -233,7 +233,7 @@ $sosSiteHref = static function (string $route) use ($sosBasePath, $sosEsc): stri
     <footer class="sos-footer">
       <div class="sos-footer-grid">
         <div class="sos-footer-about">
-          <a class="sos-footer-brand" href="<?= $sosSiteHref('/') ?>" aria-label="Szakmester.hu főoldal"><b>SZAK</b><strong>MESTER</strong><small>.hu</small></a>
+          <a class="sos-footer-brand" href="<?= $sosSiteHref('/') ?>" aria-label="Szakmester.hu főoldal"><span class="sos-brand-name"><span class="sos-brand-first">SZAK</span><b>MESTER</b><small>.HU</small></span></a>
           <p>Magyarország szakemberkeresője. Találja meg a megfelelő mestert, vagy jelentkezzen kivitelezőnek!</p>
           <p class="sos-footer-sos-tagline">Helyi szakipari segítségkérés, egyértelműen.</p>
         </div>

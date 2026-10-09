@@ -8,6 +8,8 @@ A telefonáló mestert és a csapból kifolyó vízzel elárasztott helyiséget 
 
 A mezők, azonosítók, privát API, megosztás, készenlét, hitelesítés és 112-es figyelmeztetés megmaradnak. A testvéroldalaknak jelenleg nincs működő helyi SOS-oldala; a közös megjelenítési forrás nem aktivál országos szolgáltatást vagy olasz bemutatóoldali funkciót.
 
+Az SOS felső és alsó logója azonos jelölést és közös tipográfiai szabályt használ: ugyanaz a betűcsalád, betűvastagság, betűköz, szín és domainelhelyezés. A felső logó a referencia; a lábléc nem külön arculatváltozat.
+
 A tulajdonos mindkét módot kérte: kézi Viber/WhatsApp-megosztás és valódi, 60 km-es körzeti riasztás. A feltöltött kód szintaktikai hibáit és hamis szolgáltatási állításait nem publikáljuk.
 
 Az új belépő: `/sos-mentoszolgalat.php`. A tulajdonos következő csatolmányában kifejezetten kérte az SOS 0–24 menüpontot az asztali és mobilos főmenübe. Ez egy új link, nem új kategóriasáv; a meglévő menük és slider maradnak. A nyolc SOS-szolgáltatás csak ennek az oldalnak a szűrője; a meglévő, központi szakmai kategóriatáblák nem változnak.

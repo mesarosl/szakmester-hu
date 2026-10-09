@@ -18,3 +18,9 @@ UI-javítás nem engedély egy hiányzó SOS-szolgáltatás aktiválására.
 **How to apply:** A válasz tényleges SOS-felületét és országos API-környezetét
 ellenőrizd, ne csak a HTTP-státuszt. A szemléltető telefonos kép ne jelentsen
 automatikus hívást vagy garantált kiérkezést.
+
+Az SOS felső és alsó logójának azonos betűformát kell mutatnia.
+
+**Why:** A tulajdonos jelezte: „a felso logo es az also logo ket kulombozo betubil all”.
+
+**How to apply:** Ne kezeld az SOS lábléclogóját külön tipográfiai változatként; a felső logó a referencia.
