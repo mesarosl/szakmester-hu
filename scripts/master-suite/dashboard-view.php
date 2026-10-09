@@ -15,6 +15,7 @@ $suiteMarket = $suiteBasePath . '/premium-shop/index.php';
 <meta name="description" content="Szakmesteri SOS beállítások, brigádok és gép- és eszközhirdetések kezelése.">
 <link rel="stylesheet" href="<?= $suiteEsc($suiteBasePath) ?>/css/master-suite.css?v=20261009">
 <link rel="stylesheet" href="<?= $suiteEsc($suiteBasePath) ?>/css/master-suite-integration.css?v=20261009">
+<script defer src="<?= $suiteEsc($suiteBasePath) ?>/js/platform-shell-v1.js?v=uniform-900-registered"></script>
 </head>
 <body>
 <div class="sm-shell" id="master-suite" data-endpoint="<?= $suiteEsc($suiteEndpoint) ?>" data-sos-endpoint="<?= $suiteEsc($suiteBasePath . '/php/sos.php') ?>" data-sos-url="<?= $suiteEsc($suiteSos . '?view=master') ?>">

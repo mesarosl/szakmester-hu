@@ -1,5 +1,9 @@
 # Karrierfelület elrendezése
 
+Aktuális tulajdonosi pontosítás: közös Inter szójel, mindkét szófél 900-as vastagságával és kis ® jellel minden fejlécben, láblécben és fényképes elhelyezésben. A korábbi 900/700 megosztás felülírva. A platform-shell minden útvonalon végső tartalmi blokkba rendezi a footert. Éles főoldal, fejléc/lábléc és betöltött betűtípus ellenőrizve; országos API, nyelv, hitelesítés és adatok nem változtak.
+
+Közös javítás: a képeken a helyi fejlécből átvett szójel Inter betűcsaládja és fehér/900–narancssárga/700 betűvastagsága marad, Arial és kényszerített nagybetűsítés nélkül. A promóciós zóna a teljes lábléc fölé kerül; a footer a végső tartalmi blokk. Országos kód, nyelv, képek, vezérlők és indulási korlátok megőrizve. A célzott FTPS-feltöltés és kanonikus www HTTPS-CSS ellenőrizve; új szolgáltatás nem aktiválódott.
+
 2026-10-08: A helyi nyelvű nyilvános bemutatókban nincs ismételt szünetközlemény; novemberi tájékoztató csak az INFO-ban. Kód nélküli regisztráció zárt; nincs érvényes kód. A közös javítás nem kapcsol be új országos profilt vagy beküldést.
 
 2026-10-08: Az infócsíkot az elrendezési segéd nem sorolja a lábléc reklámelemei közé; eredeti fejléc alatti helye és működése megmarad. Loopia-fájlok frissítve, helyi aktiválás változatlan.

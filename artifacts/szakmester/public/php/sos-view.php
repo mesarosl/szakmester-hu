@@ -21,8 +21,9 @@ $sosSiteHref = static function (string $route) use ($sosBasePath, $sosEsc): stri
 <title>SOS szakipari segítség – Szakmester.hu</title>
 <meta name="description" content="Kézi segítségkérés megosztása és 60 km-es körzeti értesítés a készenlétet vállaló, jóváhagyott szakemberek privát felületére.">
 <link rel="canonical" href="https://www.szakmester.hu/sos-mentoszolgalat.php">
-<link rel="stylesheet" href="<?= $sosEsc($sosBasePath) ?>/css/sos.css?v=sos-shell-20261009-logo-parity">
-<link rel="stylesheet" href="<?= $sosEsc($sosBasePath) ?>/css/master-suite-integration.css?v=20261009">
+<link rel="stylesheet" href="<?= $sosEsc($sosBasePath) ?>/css/sos.css?v=sos-shell-footer-final">
+<link rel="stylesheet" href="<?= $sosEsc($sosBasePath) ?>/css/master-suite-integration.css?v=footer-final">
+<script defer src="<?= $sosEsc($sosBasePath) ?>/js/platform-shell-v1.js?v=uniform-900-registered"></script>
 </head>
 <body<?= ($_GET['view'] ?? '')==='master' ? ' class="sos-master-embedded"' : '' ?>>
 <main
@@ -230,6 +231,7 @@ $sosSiteHref = static function (string $route) use ($sosBasePath, $sosEsc): stri
       </aside>
     </div>
 
+    <?php require __DIR__.'/master-suite-footer-view.php'; ?>
     <footer class="sos-footer">
       <div class="sos-footer-grid">
         <div class="sos-footer-about">
@@ -266,7 +268,6 @@ $sosSiteHref = static function (string $route) use ($sosBasePath, $sosEsc): stri
           <a href="<?= $sosSiteHref('/kontakt') ?>">Kapcsolatfelvétel a Szakmester.hu-val</a>
         </div>
       </div>
-      <?php require __DIR__.'/master-suite-footer-view.php'; ?>
       <div class="sos-footer-bottom">
         <span>© <?= date('Y') ?> SZAKMESTER.HU — Minden jog fenntartva.</span>
         <span>Megbízható Magyar Szolgáltatói Platform</span>

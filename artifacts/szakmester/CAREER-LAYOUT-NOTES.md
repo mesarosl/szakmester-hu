@@ -1,5 +1,15 @@
 # Karrierfelület elrendezése
 
+## Egységes szójel és footer minden oldalon
+
+A későbbi tulajdonosi pontosítás szerint mindkét szófél azonos, 900-as vastagságú, azonos saját kiszolgálású Inter betűtípussal jelenik meg. Kis ® tartozik minden fejléc-, lábléc- és fényképes szójelhez. Ez felülírja a korábbi 900/700 kiosztást. A közös platform-shell réteg minden útvonalon az utolsó tartalmi blokkba rendezi a footert, nem csak a munkakeresőknél. Meglévő API, hitelesítés és adat nem változott; a React által kezelt szövegcsomópontok szülője megmarad.
+
+## Képlogók és végső lábléc
+
+A négy munkakeresői fénykép szójele a fejlécből átvett márkanevet tartja meg, Inter betűcsaláddal, fehér/900 első és narancssárga/700 második résszel; nincs Arial vagy kényszerített nagybetűs átalakítás. A fotó és alternatív leírás változatlan.
+
+A promóciós zóna és az SOS/Maximalista tájékoztató a teljes lábléc fölé került. A végső lábléc a lap utolsó tartalmi blokkja. Csak saját, utólag létrehozott zóna mozog; React által kezelt tartalom szülője és eseménykezelője nem változik. Éles desktop/mobil geometria, meglévő vezérlők és CSS ellenőrizve.
+
 2026-10-08: A nyilvános szolgáltatásbemutatók pozitív szöveget kapnak; az indulási/szüneteltetési közlemény kizárólag az INFO-ban szerepel, a meglévő váltakozó üzenetek mellett. Minden új regisztráció kódot kér; nincs érvényes kód. A PHP fióklétrehozás és levélküldés előtt zár, meglévő belépést és privát piszkozatot nem módosít. Nyilvános keresőbejárás és menük megőrizve.
 
 2026-10-08: Az infócsík a tulajdonos jóváhagyásával visszakerült az eredeti, főmenü alatti helyére. A karrierelrendezés nem sorolja a lábléc reklámelemei közé. Tartalom, üzenetváltás és admin-kezelés változatlan.

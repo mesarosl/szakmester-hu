@@ -14,3 +14,9 @@ The career slider photographs carry the page's header logo, not explanatory text
 **Why:** The owner rejected unsolicited writing on these photographs and specifically requested the Szakmester.hu logo instead. This instruction concerns the career photos, not the simulated member-activity grids and badges above.
 
 **How to apply:** Reuse the existing page wordmark rather than creating a new visual identity; do not restore explanatory photo overlays during later image replacements.
+
+A fejlécből klónozott logófelirat önmagában nem bizonyít azonos betűformát a fényképen.
+
+**Why:** A tulajdonos kifogásolta a munkakeresői képek logóit: a klónozott feliratot a céloldali Arial és nagybetűs átalakítás felülírta.
+
+**How to apply:** A renderelt betűcsaládot, betűvastagságot, betűközt és írásmódot is hasonlítsd a helyi fejléc szójeléhez. Az ország saját márkaneve maradjon meg.

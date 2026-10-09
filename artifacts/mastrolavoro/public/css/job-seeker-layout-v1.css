@@ -1,8 +1,13 @@
+footer, [data-site-footer], .site-footer { order: 2147483647 !important; }
 [data-jst-footer-marketing] {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
   width: 100%;
+  max-width: 1280px;
+  padding-inline: 16px;
+  box-sizing: border-box;
+  order: 990;
   margin: 28px auto;
   scroll-margin-top: 100px;
 }
@@ -95,10 +100,10 @@ main.jst-hierarchy-active > .worker-live { order: 1; }
 :is(main.worker-search, .js-toolkit, .jst-career-slider, .jst-modal, [data-jst-footer-marketing]),
 :is(main.worker-search, .js-toolkit, .jst-career-slider, .jst-modal, [data-jst-footer-marketing]) * { border-radius: 0 !important; }
 .jst-career-tab[aria-selected="true"] { border-radius: 0; background: #28466e; color: #fff; font-weight: 900; box-shadow: inset 0 -3px 0 #fff; }
-.jst-career-photo figcaption.jst-career-photo-brand { right: auto; left: 16px; bottom: 16px; padding: 10px 14px; background: #102b57; font: 900 22px/1.1 Arial, sans-serif; text-transform: uppercase; text-shadow: none; }
-.jst-career-photo-brand [data-brand-part="first"] { color: #fff !important; }
-.jst-career-photo-brand [data-brand-part="second"] { color: #f97316 !important; }
-.jst-career-photo-brand [data-brand-domain] { display: block; margin-top: 3px; color: #fff; font-size: 7px; letter-spacing: .12em; }
+.jst-career-photo figcaption.jst-career-photo-brand { right: auto; left: 16px; bottom: 16px; padding: 10px 14px; background: #102b57; font: 900 24px/1.2 Inter, "Segoe UI", sans-serif; letter-spacing: -.025em; text-transform: none; text-shadow: none; }
+.jst-career-photo-brand [data-brand-part="first"] { color: #fff !important; font-weight: 900; }
+.jst-career-photo-brand [data-brand-part="second"] { color: #f97316 !important; font-weight: 700; }
+.jst-career-photo-brand [data-brand-domain] { display: block; margin-top: 3px; color: #d9e3f1; font-size: 9px; font-weight: 600; letter-spacing: .16em; }
 @media (max-width: 680px) {
   .jst-career-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); overflow-x: visible; }
   .jst-career-tab { font-size: 11px; }

@@ -16,6 +16,7 @@ $suiteType = in_array(($_GET['type'] ?? 'all'), ['all', 'sale', 'rental'], true)
 <meta name="description" content="Jóváhagyott mesterek eladó termékei és bérelhető gépei, közvetlen kapcsolatfelvétellel.">
 <link rel="stylesheet" href="<?= $suiteEsc($suiteBasePath) ?>/css/master-suite.css?v=20261009">
 <link rel="stylesheet" href="<?= $suiteEsc($suiteBasePath) ?>/css/master-suite-integration.css?v=20261009">
+<script defer src="<?= $suiteEsc($suiteBasePath) ?>/js/platform-shell-v1.js?v=uniform-900-registered"></script>
 </head>
 <body>
 <div class="sm-shell" id="master-market" data-endpoint="<?= $suiteEsc($suiteEndpoint) ?>" data-type="<?= $suiteEsc($suiteType) ?>">

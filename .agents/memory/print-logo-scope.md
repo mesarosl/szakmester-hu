@@ -42,6 +42,4 @@ folyamatban van.
 **Why:** A tulajdonos pontosítása: „minden oldal betu tipusa es szinei
 de hatter nelkul” és kér kis jelölést, mert „folyatatban van a levedese”.
 
-**How to apply:** Az eredeti felirat stílusát őrizd meg, csak a kért kis
-™ jelölést add a letölthető változathoz. Ne használj ®-et folyamatban lévő
-levédéshez, és ettől ne cseréld le a nyilvános oldalak logóit.
+**How to apply:** A későbbi, kifejezett tulajdonosi kérés minden megjelenő országos logón kis ® jelölést és azonos betűtípust/vastagságot kér. Ez felülírja a korábbi kizárólagos ™-kérést és engedélyezi a nyilvános szójelek egységesítését, de nem igazolja a védjegy jogi bejegyzését. Lásd wordmark-consistency.md.

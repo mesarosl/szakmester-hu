@@ -68,3 +68,4 @@
 - [Nyomdai logók jóváhagyási határa](print-logo-scope.md) — a központi logótár nem engedély országindításra, domain-hozzárendelésre vagy nyilvános fejléclogócserére.
 - [Átlátszó böngészős kimentés](chromium-transparent-capture.md) — nagy felbontáshoz deviceScaleFactor; a CDP clip.scale ellapíthatja az alfát és eltérő méretet adhat.
 - [Közös országos partnerségi adattár](global-partnership-storage.md) — egy központi adatbázis minden jelenlegi és jövőbeli országnak; a fejlesztői tábla nem éles Loopia-bekötés.
+- [Azonos logók és ®](wordmark-consistency.md) — minden országos oldalszakaszban azonos betűcsalád és vastagság; a tulajdonos ismételten a kis körbe zárt R-t kérte.

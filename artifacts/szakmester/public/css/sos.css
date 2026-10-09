@@ -517,8 +517,9 @@ body { margin: 0; background: #102b57; }
 }
 .sos-footer-column a:hover { color: #fff; }
 .sos-footer-contact a { color: #d0d5de; text-decoration: underline; text-decoration-color: #f97316; text-underline-offset: 4px; }
-.sos-footer .master-suite-footer-explainer {
+.sos-shell > .master-suite-footer-explainer {
   margin: 0 0 24px;
+  width: 100%;
   padding: 22px;
   border: 1px solid rgba(255,255,255,.12);
   border-left: 4px solid #f97316;

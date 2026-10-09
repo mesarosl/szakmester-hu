@@ -112,8 +112,7 @@
     contact.appendChild(node('h2', '', 'Helyi kapcsolatok és hirdetési lehetőségek'));
     zone.appendChild(promotion);
     zone.appendChild(contact);
-    if (anchor && anchor.parentElement) anchor.parentElement.insertBefore(zone, anchor);
-    else footer.appendChild(zone);
+    footer.parentElement.insertBefore(zone, footer);
     activeFooter = footer;
     footer.setAttribute('data-jst-bottom-active', '');
     footer.style.order = '1000';

@@ -1,5 +1,9 @@
 # Karrierfelület elrendezése
 
+Aktuális tulajdonosi pontosítás: közös Inter szójel, mindkét szófél 900-as vastagságával és kis ® jellel; minden útvonalon végső footer. A közös kód, fontok és meglévő HTML-bekötések FTPS-en visszaolvasással igazoltak. Nyilvános olasz assetkiszolgálás továbbra sem igazolt a korábbi 404-es probléma miatt. A bemutatóoldal korlátai, nyelv és szolgáltatásjogosultságok változatlanok.
+
+Közös javítás: helyi fejlécből átvett képlogó, Inter/900–700 betűvastagság, kényszerített Arial/nagybetűsítés nélkül; a promóciós zóna a végső lábléc fölé kerül. A célzott FTP-visszaolvasás sikeres, de a www.mastrolavoro.it CSS-címe továbbra is 404-et ad: ez csak előkészített feltöltés, nem igazolt nyilvános megjelenés. Az olasz bemutató- és regisztrációs korlátok megmaradnak.
+
 2026-10-08: A meglévő olasz bemutatóban novemberi tájékoztató csak az INFO-ban; az új regisztráció kódhoz kötött, nincs érvényes kód. A változtatás nem aktivál teljes országos alkalmazást vagy új profilokat.
 
 2026-10-08: Az infócsíkot az elrendezési segéd nem sorolja a lábléc reklámelemei közé; eredeti fejléc alatti helye és működése megmarad. Loopia-fájlok előkészítve, nyilvános magyar modul nélkül.

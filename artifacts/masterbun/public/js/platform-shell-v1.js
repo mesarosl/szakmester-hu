@@ -1,0 +1,134 @@
+/* Idempotent shell repair. Never reparent a React-owned node or change an action. */
+(function () {
+  'use strict';
+  if (window.__platformShellV1) return;
+  window.__platformShellV1 = true;
+  var script = document.currentScript;
+  var css = new URL('../css/platform-shell-v1.css?v=registered-footer-final', script.src);
+  if (!document.querySelector('link[data-platform-shell-style]')) {
+    var link = document.createElement('link');
+    link.rel = 'stylesheet'; link.href = css.href;
+    link.setAttribute('data-platform-shell-style', '');
+    document.head.appendChild(link);
+  }
+  var pattern = /^(Szak)(Mester)(\.hu)?$|^(Fach)(Meister)(\.eu)?$|^(Moj)(Majstor)(\.eu)?$|^(Master)(Bun)(\.ro)?$|^(Dobry)(Mistrz)(\.pl)?$|^(Werk)(BijOns)(\.eu)?$|^(Mastro)(Lavoro)(\.it)?$/i;
+  function owned(node) {
+    return Object.keys(node).some(function (k) { return /^__react(?:Fiber|Props)\$/.test(k); });
+  }
+  function identify(node) {
+    if (node.querySelector('[data-brand-part]')) return;
+    var text = node.textContent.replace(/[®™\s]/g, '');
+    var match = text.match(pattern);
+    if (!match) return;
+    var parts = match.slice(1).filter(Boolean);
+    var first, second;
+    Array.prototype.forEach.call(node.querySelectorAll('span,b,strong,small'), function (child) {
+      var value = child.textContent.trim();
+      if (!first && value.toLowerCase() === parts[0].toLowerCase()) first = child;
+      if (!second && value.toLowerCase() === parts[1].toLowerCase()) second = child;
+      if (/^\.(hu|eu|ro|pl|it)$/i.test(value)) child.setAttribute('data-brand-domain', '');
+    });
+    if (!first && !owned(node)) {
+      Array.prototype.forEach.call(node.childNodes, function (child) {
+        if (child.nodeType === 3 && child.textContent.trim().toLowerCase() === parts[0].toLowerCase()) {
+          first = document.createElement('span');
+          child.replaceWith(first); first.appendChild(child);
+        }
+      });
+    }
+    if ((!first || !second) && !owned(node)) {
+      var walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+      var texts = [], current;
+      while ((current = walker.nextNode())) texts.push(current);
+      texts.forEach(function (child) {
+        if (owned(child.parentElement)) return;
+        var value = child.textContent.trim().toLowerCase();
+        if ((!first && value === parts[0].toLowerCase()) || (!second && value === parts[1].toLowerCase())) {
+          var span = document.createElement('span');
+          child.replaceWith(span); span.appendChild(child);
+          if (value === parts[0].toLowerCase()) first = span;
+          else second = span;
+        }
+      });
+    }
+    if (!first && !second && !owned(node) && Array.prototype.every.call(node.childNodes, function (child) { return child.nodeType === 3; })) {
+      first = document.createElement('span'); first.textContent = parts[0];
+      second = document.createElement('span'); second.textContent = parts[1];
+      node.replaceChildren(first, second);
+      if (parts[2]) {
+        var domain = document.createElement('span');
+        domain.textContent = parts[2]; domain.setAttribute('data-brand-domain', '');
+        node.appendChild(domain);
+      }
+    }
+    if (first && !second) {
+      var readWalker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT), raw;
+      while ((raw = readWalker.nextNode())) {
+        if (raw.textContent.trim().toLowerCase() === parts[1].toLowerCase() && raw.parentElement.contains(first)) {
+          first.setAttribute('data-brand-part', 'first');
+          raw.parentElement.setAttribute('data-platform-unsplit-second', parts[1]);
+          break;
+        }
+      }
+    }
+    if (first && second) {
+      first.setAttribute('data-brand-part', 'first');
+      second.setAttribute('data-brand-part', 'second');
+    }
+  }
+  function repair() {
+    scheduled = false;
+    document.querySelectorAll('header a, footer a, .sos-brand-name, .sm-brand, [data-site-logo], .site-logo, .logo').forEach(identify);
+    document.querySelectorAll('[data-brand-part="first"]').forEach(function (first) {
+      var word = first.parentElement;
+      if (!word || (!word.querySelector('[data-brand-part="second"]') && !word.hasAttribute('data-platform-unsplit-second'))) return;
+      if (word.tagName === 'FIGCAPTION' && !owned(word)) {
+        var inner = document.createElement('span');
+        while (word.firstChild) inner.appendChild(word.firstChild);
+        word.appendChild(inner);
+        word = inner;
+      }
+      word.setAttribute('data-platform-wordmark', '');
+      if (!word.querySelector('[data-platform-trademark]')) {
+        var mark = document.createElement('span');
+        mark.textContent = '®'; mark.setAttribute('data-platform-trademark', '');
+        mark.setAttribute('aria-hidden', 'true');
+        word.appendChild(mark);
+      }
+    });
+    var standalone = document.querySelector('.sm-shell');
+    if (standalone && !document.querySelector('footer') && !document.body.classList.contains('sos-master-embedded')) {
+      var source = document.querySelector('header [data-platform-wordmark]');
+      if (source) {
+        var final = document.createElement('footer');
+        final.className = 'platform-site-footer';
+        final.appendChild(source.cloneNode(true));
+        var copyright = document.createElement('p');
+        copyright.textContent = '© ' + new Date().getFullYear() + ' ' + location.hostname.replace(/^www\./, '');
+        final.appendChild(copyright);
+        standalone.appendChild(final);
+      }
+    }
+    document.querySelectorAll('footer,[data-site-footer],.site-footer,.sos-footer').forEach(function (footer) {
+      if (footer.closest('dialog,[role="dialog"],.jst-modal')) return;
+      var parent = footer.parentElement;
+      if (!parent) return;
+      footer.setAttribute('data-platform-final-footer', '');
+      if (!/flex|grid/.test(getComputedStyle(parent).display)) parent.setAttribute('data-platform-footer-flow', '');
+      footer.querySelectorAll('.master-suite-footer-explainer,[data-jst-footer-marketing]').forEach(function (block) {
+        if (!owned(block)) footer.before(block);
+        // React-owned explainers keep their parent and are ordered above navigation.
+      });
+    });
+  }
+  var scheduled = false;
+  function schedule() {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(repair);
+  }
+  new MutationObserver(schedule).observe(document.documentElement, { childList: true, subtree: true });
+  window.addEventListener('hashchange', schedule);
+  window.addEventListener('popstate', schedule);
+  repair();
+})();
