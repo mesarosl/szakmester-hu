@@ -17,6 +17,21 @@ A logótár az `admin/index.php?tab=brand-logos` fül.
 A `moderator/index.php` erre irányít, új belépési rendszer nélkül.
 A fejlesztői szerepkör-előnézet nem része az éles kiadásnak.
 
+## Láblécben jóváhagyott eredeti logó
+
+A panel első kártyája a `szakmester_footer_approved.png` letöltése.
+Ez az éles lábléc tényleges Inter logójának közvetlen, átlátszó Chromium
+kimentése, nem a DejaVu-generátor nyomdai változata. A nyilvános logót nem
+cseréli le. A kimentés típusa és színei ellenőrzöttek, a 300 dpi metaadat
+hozzáadása nem változtatja meg a képpontokat. A manifestben tárolt SHA256
+eltérésekor a panel nem kínál hamis/újrarajzolt helyettesítő letöltést.
+
+Kifejezetten kért friss kimentéshez, helyi CDP-böngészővel:
+`node scripts/logo-factory/capture-approved-footer.cjs`.
+A szokásos build és adminmegnyitás nem generálja újra a jóváhagyott logót.
+Csak központi főadmin/moderátor logótári kiegészítés; a testvéroldalak
+nyilvános logói változatlanok, az eredeti csomagkártyákat sem törli.
+
 ## Célzott éles frissítés
 
 `node scripts/logo-factory/publish.cjs --live`

@@ -12,3 +12,25 @@ központi főadmin/moderátor logótárát kéri, nem nyilvános arculatváltás
 
 **How to apply:** Későbbi arculati vagy országindítási munkánál a letölthető
 márkanevekből ne következtess országra vagy publikálási jóváhagyásra.
+
+## Eredeti jóváhagyott logó letöltése
+
+A tulajdonos a jóváhagyott lábléclogó adminból való letölthetőségét kérte,
+nem új tipográfiai vagy színváltozatok elkészítését.
+
+**Why:** A tulajdonos ismételten megtiltotta a logótípusok és színek
+változtatását, majd pontosította: „hogy letölthető legyen”.
+
+**How to apply:** Az elfogadott lábléclogó exportját ne helyettesítsd egy
+nyomdai generátor hasonló feliratú változatával. Más formátum vagy nagyobb
+felbontás nem arculatváltási engedély.
+
+A tulajdonos elutasította az új, nagybetűs „SZAKMESTER.hu” kimentést:
+„nem ez a logo hanem ami volt eddig a vastagabb betukkel”.
+
+**Why:** A jelenleg renderelt láblécből való kimentés önmagában nem
+bizonyította, hogy ez a korábban elfogadott logó.
+
+**How to apply:** A korábbi, vastagabb betűs változatot azonosítsd pontos
+képi referenciával; ne változtass betűvastagságot vagy válassz másik fájlt
+pusztán találgatás alapján.

@@ -26,6 +26,30 @@ $logoPanelGroups = [
 ];
 $logoPanelRows = [];
 
+$approvedFooterLogo = null;
+$approvedFooterPath = dirname(__DIR__) . '/assets/logos/szakmester_footer_approved.png';
+$approvedFooterManifestPath = dirname(__DIR__) . '/assets/logos/approved-footer.json';
+if (is_file($approvedFooterPath) && !is_link($approvedFooterPath)
+    && is_file($approvedFooterManifestPath) && !is_link($approvedFooterManifestPath)
+    && filesize($approvedFooterManifestPath) <= 16000) {
+    $approvedFooterManifest = json_decode((string) file_get_contents($approvedFooterManifestPath), true);
+    $approvedFooterHash = hash_file('sha256', $approvedFooterPath);
+    $approvedFooterSize = getimagesize($approvedFooterPath);
+    if (is_array($approvedFooterManifest) && is_array($approvedFooterSize)
+        && ($approvedFooterManifest['file'] ?? '') === 'szakmester_footer_approved.png'
+        && ($approvedFooterManifest['sourceUrl'] ?? '') === 'https://www.szakmester.hu/'
+        && ($approvedFooterSize[2] ?? null) === IMAGETYPE_PNG
+        && ($approvedFooterManifest['width'] ?? null) === $approvedFooterSize[0]
+        && ($approvedFooterManifest['height'] ?? null) === $approvedFooterSize[1]
+        && ($approvedFooterManifest['sha256'] ?? '') === $approvedFooterHash) {
+        $approvedFooterLogo = [
+            'url' => '../assets/logos/szakmester_footer_approved.png?v=' . substr($approvedFooterHash, 0, 12),
+            'width' => $approvedFooterSize[0], 'height' => $approvedFooterSize[1],
+            'bytes' => filesize($approvedFooterPath),
+        ];
+    }
+}
+
 if (isset($logoAssets) && is_array($logoAssets)) {
     foreach ($logoAssets as $asset) {
         if (!is_array($asset) || !isset($asset['file'], $asset['brand'], $asset['pack'], $asset['variant'])) {
@@ -108,6 +132,47 @@ $logoPanelVariantLabel = static function (string $variant): string {
   </div>
 
   <div class="logo-media-panel__groups">
+    <section class="logo-media-panel__group" aria-labelledby="logo-approved-footer-title">
+      <div class="logo-media-panel__group-heading">
+        <div>
+          <span class="logo-media-panel__group-index">00</span>
+          <h2 id="logo-approved-footer-title">A láblécben jóváhagyott saját logónk</h2>
+          <p>Az éles szakmester.hu láblécének változatlan logója. Az eredeti Inter betűtípus és a színek megmaradtak.</p>
+        </div>
+        <span class="logo-media-panel__count">1 fájl</span>
+      </div>
+      <?php if ($approvedFooterLogo): ?>
+        <div class="logo-media-panel__grid">
+          <article class="logo-media-panel__card" data-testid="approved-footer-logo-card">
+            <div class="logo-media-panel__card-top">
+              <div><h3>SZAKMESTER.hu</h3><p>Jóváhagyott lábléclogó · változatlan típus és színek</p></div>
+              <span class="logo-media-panel__format">PNG</span>
+            </div>
+            <div class="logo-media-panel__preview logo-media-panel__preview--dark">
+              <img src="<?= $logoPanelEscape($approvedFooterLogo['url']) ?>"
+                alt="A szakmester.hu láblécében jóváhagyott logó, eredeti betűtípussal és színekkel"
+                data-testid="approved-footer-logo-preview">
+              <span class="logo-media-panel__preview-caption">Átlátszó háttér · eredeti logó</span>
+            </div>
+            <dl class="logo-media-panel__details">
+              <div><dt>Méret</dt><dd><?= $approvedFooterLogo['width'] ?> × <?= $approvedFooterLogo['height'] ?> px</dd></div>
+              <div><dt>Felbontás</dt><dd>300 dpi</dd></div>
+              <div><dt>Háttér</dt><dd>Átlátszó</dd></div>
+              <div><dt>Fájlméret</dt><dd><?= $logoPanelEscape($logoPanelFormatBytes($approvedFooterLogo['bytes'])) ?></dd></div>
+            </dl>
+            <a class="logo-media-panel__download" href="<?= $logoPanelEscape($approvedFooterLogo['url']) ?>"
+              download="szakmester-jovahagyott-footer-logo.png" data-testid="approved-footer-logo-download">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v3h14v-3"/></svg>
+              <span>Jóváhagyott logó letöltése (PNG)</span>
+            </a>
+          </article>
+        </div>
+      <?php else: ?>
+        <div class="logo-media-panel__empty" role="status">
+          <div><strong>A jóváhagyott logófájl jelenleg nem érhető el.</strong><span>Nem helyettesítjük újrarajzolt vagy átszínezett változattal.</span></div>
+        </div>
+      <?php endif; ?>
+    </section>
     <?php foreach ($logoPanelGroups as $packKey => $group): ?>
       <?php $assetsInGroup = $logoPanelRows[$packKey] ?? []; ?>
       <section class="logo-media-panel__group" aria-labelledby="logo-group-<?= $logoPanelEscape($packKey) ?>">

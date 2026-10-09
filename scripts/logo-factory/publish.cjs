@@ -7,7 +7,8 @@ const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
 const brands=['szakmester','beraber','manitaspro'];
 const images=brands.flatMap(b=>['dark','light'].flatMap(v=>[`${b}_${v}.png`,`${b}_slogan_${v}.png`]));
 const files=['services/fonts/DejaVuSans-Bold.ttf','services/fonts/FONT-LICENSE.txt','services/LogoFactory.php',
- ...images.map(f=>'assets/logos/'+f),'assets/logos/manifest.json','css/logo-media-panel.css',
+ ...images.map(f=>'assets/logos/'+f),'assets/logos/manifest.json',
+ 'assets/logos/szakmester_footer_approved.png','assets/logos/approved-footer.json','css/logo-media-panel.css',
  'admin/logo-media-panel.php','admin/logo-media-admin.php','moderator/index.php'];
 const protectedFiles=['.htaccess','php/admin-controller.php','php/worker-account-core.php','php/master-account-service.php',
  'admin-data/approved-masters.json','admin-data/master-packages.json','admin-data/moderators.json',

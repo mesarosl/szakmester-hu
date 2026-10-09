@@ -1951,3 +1951,17 @@ mtime_ms = 1791505293555
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/b5944b2c-5139-4ad6-b4b2-d1583571cc6c/c1374556-a4c4-464f-bb6b-2f9c9194f76e"
 storage_version_token = "1791505313283178"
 content_type = "text/html"
+
+[[outputs]]
+id = "pD3AS3c8jnikP03AqTi-g"
+uri = "file://screenshots/szakmester-logo-reference-comparison.png"
+type = "image"
+title = "Korábbi és legutóbbi logó összehasonlítása"
+description = "Felül a korábbi SzakMester PNG, alul a legutóbbi SZAKMESTER.hu kimentés. Csak referencia; a logófájlokat nem módosítottam."
+logical_id = "782612eb-3247-48bf-8df6-f2044036faaa"
+content_hash = "sha256:e275cd810002f5a38f7cd2952dcb3b2f0b856c92d37b9491eac8409d8e4f1530"
+size = 44413
+mtime_ms = 1791543129852
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/782612eb-3247-48bf-8df6-f2044036faaa/55718695-aa6b-40de-b344-4fa0e0cd4ec0"
+storage_version_token = "1791543161822679"
+content_type = "image/png"
