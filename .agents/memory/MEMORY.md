@@ -66,3 +66,4 @@
 - [Loopia tárolási képességek](loopia-storage-capabilities.md) — a fejlesztői SQLite-driver élesen hiányozhat; ne válts automatikusan tárolóformátumot.
 - [Űrlapfrissítési határok](form-refresh-boundaries.md) — fókuszváltás ne törölje a bevitelt; fiók- vagy jogosultságváltás viszont ürítse a régi felületet.
 - [Nyomdai logók jóváhagyási határa](print-logo-scope.md) — a központi logótár nem engedély országindításra, domain-hozzárendelésre vagy nyilvános fejléclogócserére.
+- [Közös országos partnerségi adattár](global-partnership-storage.md) — egy központi adatbázis minden jelenlegi és jövőbeli országnak; a fejlesztői tábla nem éles Loopia-bekötés.
