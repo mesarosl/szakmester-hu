@@ -1,5 +1,9 @@
 # Karrierfelület elrendezése
 
+A közös HTTP_HOST-alapú szlogenmotor minden szlogenfelületre vonatkozik. A német token „Arbeiten wir zusammen!”, kifejezett osztrák aldomain/útvonal esetén „Packen wir's gemeinsam an!”. Az osztrák szabály nem jogosultság-, DNS- vagy országaktiválás.
+
+A központi admin letölthető FACHMEISTER logói nagybetűs Inter 900 szójeleket és kis ® jelet használnak. Szlogen nélküli és aranysárga kézírásos „Arbeiten wir zusammen!” változat készül, világos/sötét textilhez. Nem magyar szlogen; a nyilvános országoldal szolgáltatásai és jogosultságai változatlanok.
+
 Aktuális tulajdonosi pontosítás: közös Inter szójel, mindkét szófél 900-as vastagságával és kis ® jellel minden fejlécben, láblécben és fényképes elhelyezésben. A korábbi 900/700 megosztás felülírva. A platform-shell minden útvonalon végső tartalmi blokkba rendezi a footert. Éles főoldal, fejléc/lábléc és betöltött betűtípus ellenőrizve; országos API, nyelv, hitelesítés és adatok nem változtak.
 
 Közös javítás: a képeken a helyi fejlécből átvett szójel Inter betűcsaládja és fehér/900–narancssárga/700 betűvastagsága marad, Arial és kényszerített nagybetűsítés nélkül. A promóciós zóna a teljes lábléc fölé kerül; a footer a végső tartalmi blokk. Országos kód, nyelv, képek, vezérlők és indulási korlátok megőrizve. A célzott FTPS-feltöltés és kanonikus www HTTPS-CSS ellenőrizve; új szolgáltatás nem aktiválódott.

@@ -4,9 +4,9 @@ const {Readable,Writable}=require('node:stream'),ftp=require('../node_modules/ba
 const {patchAdmin}=require('./patch-admin.cjs');
 const root='/szakmester.hu/public_html/',local='artifacts/szakmester/public';
 const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
-const brands=['szakmester','beraber','manitaspro'];
+const brands=['szakmester','mojmajstor','fachmeister','werkbijons','masterbun','dobrymistrz','mastrolavoro','beraber','manitaspro'];
 const images=brands.flatMap(b=>['dark','light'].flatMap(v=>[`${b}_${v}.png`,`${b}_slogan_${v}.png`]));
-const files=['services/fonts/DejaVuSans-Bold.ttf','services/fonts/FONT-LICENSE.txt','services/LogoFactory.php',
+const files=['services/SloganEngine.php','services/platform-slogans.json','services/fonts/Inter-Black.ttf','services/fonts/Inter-LICENSE.txt','services/fonts/Caveat.ttf','services/fonts/Caveat-OFL.txt','services/LogoFactory.php',
  ...images.map(f=>'assets/logos/'+f),'assets/logos/manifest.json',
  'assets/logos/szakmester_footer_approved.png','assets/logos/approved-footer.json','css/logo-media-panel.css',
  'admin/logo-media-panel.php','admin/logo-media-admin.php','moderator/index.php'];
@@ -19,7 +19,10 @@ async function optional(c,p){try{return await read(c,p);}catch(e){if(e.code===55
  if(!process.argv.includes('--live'))throw Error('Explicit --live flag required.');
  const requested=process.argv.filter(a=>a.startsWith('--file=')).map(a=>a.slice(7));
  if(requested.some(f=>!files.includes(f)))throw Error('File outside logo release allowlist.');
- const targets=requested.length?files.filter(f=>requested.includes(f)):files;
+ const targets=(requested.length?files.filter(f=>requested.includes(f)):files).sort((a,b)=>{
+  const priority=f=>f==='services/LogoFactory.php'?3:f.startsWith('admin/')?2:0;
+  return priority(a)-priority(b);
+ });
  const c=new ftp.Client(30000);await c.access({host:process.env.FTP_HOST,user:process.env.FTP_USER,password:process.env.FTP_PASSWORD,secure:true,secureOptions:{rejectUnauthorized:true}});
  const dir=await fs.mkdtemp('/tmp/logo-release-');await fs.chmod(dir,0o700);
  const receipt=[];const protectedHashes=new Map();
@@ -33,7 +36,7 @@ async function optional(c,p){try{return await read(c,p);}catch(e){if(e.code===55
   require('node:child_process').execFileSync('php',['-l',path.join(dir,'admin.after.php')],{stdio:'ignore'});
   const oldModerator=await optional(c,'moderator/index.php');
   const moderatorExpected=await fs.readFile(path.join(local,'moderator/index.php'));
-  if(oldModerator&&!oldModerator.equals(moderatorExpected))throw Error('An independent moderator entry now exists; refuse to overwrite it.');
+  if(targets.includes('moderator/index.php')&&oldModerator&&!oldModerator.equals(moderatorExpected))throw Error('An independent moderator entry now exists; refuse to overwrite it.');
   async function deploy(f,next,baseline){
    const before=baseline===undefined?await optional(c,f):baseline;
    if(before?.equals(next)){console.log('Already current: '+f);return;}

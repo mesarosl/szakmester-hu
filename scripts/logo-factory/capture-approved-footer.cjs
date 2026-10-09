@@ -1,4 +1,4 @@
-// Legacy script filename. Captures the existing site wordmark, with the requested TM.
+// Legacy script filename. Captures the existing site wordmark, with the requested ®.
 // Never redraws/recolors the brand letters; does not change any public website logo.
 // Uses an isolated local browser; it does not edit the public website.
 const fs = require('node:fs/promises');
@@ -31,7 +31,7 @@ const hash = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
           fontSize: s.fontSize, fontWeight: s.fontWeight, letterSpacing: s.letterSpacing};
       });
       if (spans.length !== 3 || !styles.every(s => s.fontFamily.includes('Inter'))
-        || styles[0].fontWeight !== '900' || styles[1].fontWeight !== '700'
+        || styles[0].fontWeight !== '900' || styles[1].fontWeight !== '900'
         || styles[0].color !== 'rgb(255, 255, 255)' || styles[1].color !== 'rgb(249, 115, 22)'
         || ![...document.fonts].some(f => f.family.includes('Inter') && f.status === 'loaded')) {
         throw Error('Existing site typography/colors changed; refuse a guessed export');
@@ -49,7 +49,8 @@ const hash = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
       clone.style.position = 'relative';
       clone.style.paddingRight = '0.6em';
       const trademark = document.createElement('span');
-      trademark.textContent = '™';
+      logo.querySelectorAll('[data-platform-trademark]').forEach(el => el.remove());
+      trademark.textContent = '®';
       trademark.style.cssText = 'position:absolute;top:0;right:0;display:inline-block;font-weight:700;'
         + 'font-size:0.38em;line-height:1;letter-spacing:0;'
         + 'font-family:' + styles[0].fontFamily + ';color:' + styles[0].color;
@@ -77,7 +78,7 @@ const hash = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
     await browser.send('Emulation.setDefaultBackgroundColorOverride', { color: { r: 0, g: 0, b: 0, a: 0 } });
     const clean = await browser.evaluate(`(() => {
       const exportRoot=document.getElementById('approved-footer-export');
-      return document.body.children.length===1 && exportRoot.textContent==='SZAKMESTER™.HU'
+      return document.body.children.length===1 && exportRoot.textContent==='SZAKMESTER®.HU'
         && !document.scripts.length;
     })()`);
     if (!clean) throw Error('Unexpected content in isolated logo export');
@@ -112,11 +113,11 @@ const hash = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
     const file = 'szakmester_footer_approved.png';
     await fs.writeFile(`${directory}/${file}`, output);
     await fs.writeFile(`${directory}/approved-footer.json`, JSON.stringify({
-      file, sourceUrl, sourceElement: 'header a containing data-brand-part', symbol: '™',
+      file, sourceUrl, sourceElement: 'header a containing data-brand-part', symbol: '®',
       width: metadata.width, height: metadata.height, density: metadata.density,
       bytes: output.length, sha256: hash(output), typography: original.styles,
       method: 'Direct Chromium capture; original computed styles and loaded Inter font; no redraw or recolor',
     }, null, 2) + '\n');
-    console.log(`Original site wordmark + TM exported: ${metadata.width}×${metadata.height}, transparent, 300 dpi; original typography/colors preserved.`);
+    console.log(`Original site wordmark + ® exported: ${metadata.width}×${metadata.height}, transparent, 300 dpi; original typography/colors preserved.`);
   } finally { browser.close(); }
 })().catch(error => { console.error(error.message); process.exitCode = 1; });

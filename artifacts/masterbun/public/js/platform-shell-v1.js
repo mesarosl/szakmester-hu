@@ -4,6 +4,13 @@
   if (window.__platformShellV1) return;
   window.__platformShellV1 = true;
   var script = document.currentScript;
+  if (!document.querySelector('script[data-platform-slogan-engine]')) {
+    var sloganEngine = document.createElement('script');
+    sloganEngine.src = new URL('platform-slogan.js?v=host-localization-1', script.src).href;
+    sloganEngine.setAttribute('data-platform-slogan-engine', '');
+    sloganEngine.defer = true;
+    document.head.appendChild(sloganEngine);
+  }
   var css = new URL('../css/platform-shell-v1.css?v=registered-footer-final', script.src);
   if (!document.querySelector('link[data-platform-shell-style]')) {
     var link = document.createElement('link');

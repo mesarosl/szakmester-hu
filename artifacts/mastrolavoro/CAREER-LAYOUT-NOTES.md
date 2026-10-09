@@ -1,5 +1,9 @@
 # Karrierfelület elrendezése
 
+A közös HTTP_HOST-alapú szlogenmotor olasz tokenje „Lavoriamo insieme!”. A konfiguráció és a fogyasztók feltöltése nem aktiválja az olasz szolgáltatásokat. Az éles PHP-végpont továbbra is 404-et adott: a feltöltési hash nem helyettesíti az éles HTTP-ellenőrzést.
+
+A magyar központi admin letölthető MASTROLAVORO logói nagybetűs Inter 900 szójeleket és kis ® jelet használnak. Szlogen nélküli és aranysárga kézírásos „Lavoriamo insieme!” változat készül, világos/sötét textilhez. Ez nem aktiválja az olasz szolgáltatásokat, nem módosít domaint vagy a bemutatóoldal korlátait.
+
 Aktuális tulajdonosi pontosítás: közös Inter szójel, mindkét szófél 900-as vastagságával és kis ® jellel; minden útvonalon végső footer. A közös kód, fontok és meglévő HTML-bekötések FTPS-en visszaolvasással igazoltak. Nyilvános olasz assetkiszolgálás továbbra sem igazolt a korábbi 404-es probléma miatt. A bemutatóoldal korlátai, nyelv és szolgáltatásjogosultságok változatlanok.
 
 Közös javítás: helyi fejlécből átvett képlogó, Inter/900–700 betűvastagság, kényszerített Arial/nagybetűsítés nélkül; a promóciós zóna a végső lábléc fölé kerül. A célzott FTP-visszaolvasás sikeres, de a www.mastrolavoro.it CSS-címe továbbra is 404-et ad: ez csak előkészített feltöltés, nem igazolt nyilvános megjelenés. Az olasz bemutató- és regisztrációs korlátok megmaradnak.

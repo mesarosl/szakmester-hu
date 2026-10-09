@@ -1,18 +1,695 @@
 {
-    "version": 1,
-    "fontSha256": "5c1247acef7f2b8522a31742c76d6adcb5569bacc0be7ceaa4dc39dd252ce895",
+    "version": 4,
+    "fontSha256": "6342d3ea6dc088b43867f615e807d898adf100c93edb978b8e52c5eb71a264da",
+    "scriptFontSha256": "0bdb6b660482d31531b3945849fba5916b3ef8695da7024a9e6b9ee3c4157988",
+    "catalog": [
+        {
+            "file": "szakmester_dark.png",
+            "brand": "SZAKMESTER",
+            "domain": ".HU",
+            "language": "hu",
+            "sloganText": "Dolgozzunk \u00f6ssze!",
+            "symbol": "\u00ae",
+            "pack": "dark",
+            "variant": "dark",
+            "slogan": false,
+            "width": 4200,
+            "height": 1200,
+            "dpi": 300,
+            "colors": [
+                "#FFFFFF",
+                "#F97316"
+            ]
+        },
+        {
+            "file": "szakmester_light.png",
+            "brand": "SZAKMESTER",
+            "domain": ".HU",
+            "language": "hu",
+            "sloganText": "Dolgozzunk \u00f6ssze!",
+            "symbol": "\u00ae",
+            "pack": "light",
+            "variant": "light",
+            "slogan": false,
+            "width": 4200,
+            "height": 1200,
+            "dpi": 300,
+            "colors": [
+                "#F97316",
+                "#1E3A8A"
+            ]
+        },
+        {
+            "file": "szakmester_slogan_dark.png",
+            "brand": "SZAKMESTER",
+            "domain": ".HU",
+            "language": "hu",
+            "sloganText": "Dolgozzunk \u00f6ssze!",
+            "symbol": "\u00ae",
+            "pack": "slogan",
+            "variant": "dark",
+            "slogan": true,
+            "width": 4200,
+            "height": 1560,
+            "dpi": 300,
+            "colors": [
+                "#FFFFFF",
+                "#F97316"
+            ]
+        },
+        {
+            "file": "szakmester_slogan_light.png",
+            "brand": "SZAKMESTER",
+            "domain": ".HU",
+            "language": "hu",
+            "sloganText": "Dolgozzunk \u00f6ssze!",
+            "symbol": "\u00ae",
+            "pack": "slogan",
+            "variant": "light",
+            "slogan": true,
+            "width": 4200,
+            "height": 1560,
+            "dpi": 300,
+            "colors": [
+                "#F97316",
+                "#1E3A8A"
+            ]
+        },
+        {
+            "file": "mojmajstor_dark.png",
+            "brand": "MOJMAJSTOR",
+            "domain": ".EU",
+            "language": "sr-Latn",
+            "sloganText": "Da, radimo zajedno!",
+            "symbol": "\u00ae",
+            "pack": "dark",
+            "variant": "dark",
+            "slogan": false,
+            "width": 4200,
+            "height": 1200,
+            "dpi": 300,
+            "colors": [
+                "#FFFFFF",
+                "#F97316"
+            ]
+        },
+        {
+            "file": "mojmajstor_light.png",
+            "brand": "MOJMAJSTOR",
+            "domain": ".EU",
+            "language": "sr-Latn",
+            "sloganText": "Da, radimo zajedno!",
+            "symbol": "\u00ae",
+            "pack": "light",
+            "variant": "light",
+            "slogan": false,
+            "width": 4200,
+            "height": 1200,
+            "dpi": 300,
+            "colors": [
+                "#F97316",
+                "#1E3A8A"
+            ]
+        },
+        {
+            "file": "mojmajstor_slogan_dark.png",
+            "brand": "MOJMAJSTOR",
+            "domain": ".EU",
+            "language": "sr-Latn",
+            "sloganText": "Da, radimo zajedno!",
+            "symbol": "\u00ae",
+            "pack": "slogan",
+            "variant": "dark",
+            "slogan": true,
+            "width": 4200,
+            "height": 1560,
+            "dpi": 300,
+            "colors": [
+                "#FFFFFF",
+                "#F97316"
+            ]
+        },
+        {
+            "file": "mojmajstor_slogan_light.png",
+            "brand": "MOJMAJSTOR",
+            "domain": ".EU",
+            "language": "sr-Latn",
+            "sloganText": "Da, radimo zajedno!",
+            "symbol": "\u00ae",
+            "pack": "slogan",
+            "variant": "light",
+            "slogan": true,
+            "width": 4200,
+            "height": 1560,
+            "dpi": 300,
+            "colors": [
+                "#F97316",
+                "#1E3A8A"
+            ]
+        },
+        {
+            "file": "fachmeister_dark.png",
+            "brand": "FACHMEISTER",
+            "domain": ".EU",
+            "language": "de",
+            "sloganText": "Arbeiten wir zusammen!",
+            "symbol": "\u00ae",
+            "pack": "dark",
+            "variant": "dark",
+            "slogan": false,
+            "width": 4200,
+            "height": 1200,
+            "dpi": 300,
+            "colors": [
+                "#FFFFFF",
+                "#F97316"
+            ]
+        },
+        {
+            "file": "fachmeister_light.png",
+            "brand": "FACHMEISTER",
+            "domain": ".EU",
+            "language": "de",
+            "sloganText": "Arbeiten wir zusammen!",
+            "symbol": "\u00ae",
+            "pack": "light",
+            "variant": "light",
+            "slogan": false,
+            "width": 4200,
+            "height": 1200,
+            "dpi": 300,
+            "colors": [
+                "#F97316",
+                "#1E3A8A"
+            ]
+        },
+        {
+            "file": "fachmeister_slogan_dark.png",
+            "brand": "FACHMEISTER",
+            "domain": ".EU",
+            "language": "de",
+            "sloganText": "Arbeiten wir zusammen!",
+            "symbol": "\u00ae",
+            "pack": "slogan",
+            "variant": "dark",
+            "slogan": true,
+            "width": 4200,
+            "height": 1560,
+            "dpi": 300,
+            "colors": [
+                "#FFFFFF",
+                "#F97316"
+            ]
+        },
+        {
+            "file": "fachmeister_slogan_light.png",
+            "brand": "FACHMEISTER",
+            "domain": ".EU",
+            "language": "de",
+            "sloganText": "Arbeiten wir zusammen!",
+            "symbol": "\u00ae",
+            "pack": "slogan",
+            "variant": "light",
+            "slogan": true,
+            "width": 4200,
+            "height": 1560,
+            "dpi": 300,
+            "colors": [
+                "#F97316",
+                "#1E3A8A"
+            ]
+        },
+        {
+            "file": "werkbijons_dark.png",
+            "brand": "WERKBIJONS",
+            "domain": ".EU",
+            "language": "nl",
+            "sloganText": "Laten we samenwerken!",
+            "symbol": "\u00ae",
+            "pack": "dark",
+            "variant": "dark",
+            "slogan": false,
+            "width": 4200,
+            "height": 1200,
+            "dpi": 300,
+            "colors": [
+                "#FFFFFF",
+                "#F97316"
+            ]
+        },
+        {
+            "file": "werkbijons_light.png",
+            "brand": "WERKBIJONS",
+            "domain": ".EU",
+            "language": "nl",
+            "sloganText": "Laten we samenwerken!",
+            "symbol": "\u00ae",
+            "pack": "light",
+            "variant": "light",
+            "slogan": false,
+            "width": 4200,
+            "height": 1200,
+            "dpi": 300,
+            "colors": [
+                "#F97316",
+                "#1E3A8A"
+            ]
+        },
+        {
+            "file": "werkbijons_slogan_dark.png",
+            "brand": "WERKBIJONS",
+            "domain": ".EU",
+            "language": "nl",
+            "sloganText": "Laten we samenwerken!",
+            "symbol": "\u00ae",
+            "pack": "slogan",
+            "variant": "dark",
+            "slogan": true,
+            "width": 4200,
+            "height": 1560,
+            "dpi": 300,
+            "colors": [
+                "#FFFFFF",
+                "#F97316"
+            ]
+        },
+        {
+            "file": "werkbijons_slogan_light.png",
+            "brand": "WERKBIJONS",
+            "domain": ".EU",
+            "language": "nl",
+            "sloganText": "Laten we samenwerken!",
+            "symbol": "\u00ae",
+            "pack": "slogan",
+            "variant": "light",
+            "slogan": true,
+            "width": 4200,
+            "height": 1560,
+            "dpi": 300,
+            "colors": [
+                "#F97316",
+                "#1E3A8A"
+            ]
+        },
+        {
+            "file": "masterbun_dark.png",
+            "brand": "MASTERBUN",
+            "domain": ".RO",
+            "language": "ro",
+            "sloganText": "Hai s\u0103 lucr\u0103m \u00eempreun\u0103!",
+            "symbol": "\u00ae",
+            "pack": "dark",
+            "variant": "dark",
+            "slogan": false,
+            "width": 4200,
+            "height": 1200,
+            "dpi": 300,
+            "colors": [
+                "#FFFFFF",
+                "#F97316"
+            ]
+        },
+        {
+            "file": "masterbun_light.png",
+            "brand": "MASTERBUN",
+            "domain": ".RO",
+            "language": "ro",
+            "sloganText": "Hai s\u0103 lucr\u0103m \u00eempreun\u0103!",
+            "symbol": "\u00ae",
+            "pack": "light",
+            "variant": "light",
+            "slogan": false,
+            "width": 4200,
+            "height": 1200,
+            "dpi": 300,
+            "colors": [
+                "#F97316",
+                "#1E3A8A"
+            ]
+        },
+        {
+            "file": "masterbun_slogan_dark.png",
+            "brand": "MASTERBUN",
+            "domain": ".RO",
+            "language": "ro",
+            "sloganText": "Hai s\u0103 lucr\u0103m \u00eempreun\u0103!",
+            "symbol": "\u00ae",
+            "pack": "slogan",
+            "variant": "dark",
+            "slogan": true,
+            "width": 4200,
+            "height": 1560,
+            "dpi": 300,
+            "colors": [
+                "#FFFFFF",
+                "#F97316"
+            ]
+        },
+        {
+            "file": "masterbun_slogan_light.png",
+            "brand": "MASTERBUN",
+            "domain": ".RO",
+            "language": "ro",
+            "sloganText": "Hai s\u0103 lucr\u0103m \u00eempreun\u0103!",
+            "symbol": "\u00ae",
+            "pack": "slogan",
+            "variant": "light",
+            "slogan": true,
+            "width": 4200,
+            "height": 1560,
+            "dpi": 300,
+            "colors": [
+                "#F97316",
+                "#1E3A8A"
+            ]
+        },
+        {
+            "file": "dobrymistrz_dark.png",
+            "brand": "DOBRYMISTRZ",
+            "domain": ".PL",
+            "language": "pl",
+            "sloganText": "Pracujme razem!",
+            "symbol": "\u00ae",
+            "pack": "dark",
+            "variant": "dark",
+            "slogan": false,
+            "width": 4200,
+            "height": 1200,
+            "dpi": 300,
+            "colors": [
+                "#FFFFFF",
+                "#F97316"
+            ]
+        },
+        {
+            "file": "dobrymistrz_light.png",
+            "brand": "DOBRYMISTRZ",
+            "domain": ".PL",
+            "language": "pl",
+            "sloganText": "Pracujme razem!",
+            "symbol": "\u00ae",
+            "pack": "light",
+            "variant": "light",
+            "slogan": false,
+            "width": 4200,
+            "height": 1200,
+            "dpi": 300,
+            "colors": [
+                "#F97316",
+                "#1E3A8A"
+            ]
+        },
+        {
+            "file": "dobrymistrz_slogan_dark.png",
+            "brand": "DOBRYMISTRZ",
+            "domain": ".PL",
+            "language": "pl",
+            "sloganText": "Pracujme razem!",
+            "symbol": "\u00ae",
+            "pack": "slogan",
+            "variant": "dark",
+            "slogan": true,
+            "width": 4200,
+            "height": 1560,
+            "dpi": 300,
+            "colors": [
+                "#FFFFFF",
+                "#F97316"
+            ]
+        },
+        {
+            "file": "dobrymistrz_slogan_light.png",
+            "brand": "DOBRYMISTRZ",
+            "domain": ".PL",
+            "language": "pl",
+            "sloganText": "Pracujme razem!",
+            "symbol": "\u00ae",
+            "pack": "slogan",
+            "variant": "light",
+            "slogan": true,
+            "width": 4200,
+            "height": 1560,
+            "dpi": 300,
+            "colors": [
+                "#F97316",
+                "#1E3A8A"
+            ]
+        },
+        {
+            "file": "mastrolavoro_dark.png",
+            "brand": "MASTROLAVORO",
+            "domain": ".IT",
+            "language": "it",
+            "sloganText": "Lavoriamo insieme!",
+            "symbol": "\u00ae",
+            "pack": "dark",
+            "variant": "dark",
+            "slogan": false,
+            "width": 4200,
+            "height": 1200,
+            "dpi": 300,
+            "colors": [
+                "#FFFFFF",
+                "#F97316"
+            ]
+        },
+        {
+            "file": "mastrolavoro_light.png",
+            "brand": "MASTROLAVORO",
+            "domain": ".IT",
+            "language": "it",
+            "sloganText": "Lavoriamo insieme!",
+            "symbol": "\u00ae",
+            "pack": "light",
+            "variant": "light",
+            "slogan": false,
+            "width": 4200,
+            "height": 1200,
+            "dpi": 300,
+            "colors": [
+                "#F97316",
+                "#1E3A8A"
+            ]
+        },
+        {
+            "file": "mastrolavoro_slogan_dark.png",
+            "brand": "MASTROLAVORO",
+            "domain": ".IT",
+            "language": "it",
+            "sloganText": "Lavoriamo insieme!",
+            "symbol": "\u00ae",
+            "pack": "slogan",
+            "variant": "dark",
+            "slogan": true,
+            "width": 4200,
+            "height": 1560,
+            "dpi": 300,
+            "colors": [
+                "#FFFFFF",
+                "#F97316"
+            ]
+        },
+        {
+            "file": "mastrolavoro_slogan_light.png",
+            "brand": "MASTROLAVORO",
+            "domain": ".IT",
+            "language": "it",
+            "sloganText": "Lavoriamo insieme!",
+            "symbol": "\u00ae",
+            "pack": "slogan",
+            "variant": "light",
+            "slogan": true,
+            "width": 4200,
+            "height": 1560,
+            "dpi": 300,
+            "colors": [
+                "#F97316",
+                "#1E3A8A"
+            ]
+        },
+        {
+            "file": "beraber_dark.png",
+            "brand": "BERABER",
+            "domain": "",
+            "language": "tr",
+            "sloganText": "Beraber \u00e7al\u0131\u015fal\u0131m!",
+            "symbol": "\u00ae",
+            "pack": "dark",
+            "variant": "dark",
+            "slogan": false,
+            "width": 4200,
+            "height": 1200,
+            "dpi": 300,
+            "colors": [
+                "#FFFFFF",
+                "#F97316"
+            ]
+        },
+        {
+            "file": "beraber_light.png",
+            "brand": "BERABER",
+            "domain": "",
+            "language": "tr",
+            "sloganText": "Beraber \u00e7al\u0131\u015fal\u0131m!",
+            "symbol": "\u00ae",
+            "pack": "light",
+            "variant": "light",
+            "slogan": false,
+            "width": 4200,
+            "height": 1200,
+            "dpi": 300,
+            "colors": [
+                "#F97316",
+                "#1E3A8A"
+            ]
+        },
+        {
+            "file": "beraber_slogan_dark.png",
+            "brand": "BERABER",
+            "domain": "",
+            "language": "tr",
+            "sloganText": "Beraber \u00e7al\u0131\u015fal\u0131m!",
+            "symbol": "\u00ae",
+            "pack": "slogan",
+            "variant": "dark",
+            "slogan": true,
+            "width": 4200,
+            "height": 1560,
+            "dpi": 300,
+            "colors": [
+                "#FFFFFF",
+                "#F97316"
+            ]
+        },
+        {
+            "file": "beraber_slogan_light.png",
+            "brand": "BERABER",
+            "domain": "",
+            "language": "tr",
+            "sloganText": "Beraber \u00e7al\u0131\u015fal\u0131m!",
+            "symbol": "\u00ae",
+            "pack": "slogan",
+            "variant": "light",
+            "slogan": true,
+            "width": 4200,
+            "height": 1560,
+            "dpi": 300,
+            "colors": [
+                "#F97316",
+                "#1E3A8A"
+            ]
+        },
+        {
+            "file": "manitaspro_dark.png",
+            "brand": "MANITASPRO",
+            "domain": "",
+            "language": "es",
+            "sloganText": "\u00a1Trabajemos juntos!",
+            "symbol": "\u00ae",
+            "pack": "dark",
+            "variant": "dark",
+            "slogan": false,
+            "width": 4200,
+            "height": 1200,
+            "dpi": 300,
+            "colors": [
+                "#FFFFFF",
+                "#F97316"
+            ]
+        },
+        {
+            "file": "manitaspro_light.png",
+            "brand": "MANITASPRO",
+            "domain": "",
+            "language": "es",
+            "sloganText": "\u00a1Trabajemos juntos!",
+            "symbol": "\u00ae",
+            "pack": "light",
+            "variant": "light",
+            "slogan": false,
+            "width": 4200,
+            "height": 1200,
+            "dpi": 300,
+            "colors": [
+                "#F97316",
+                "#1E3A8A"
+            ]
+        },
+        {
+            "file": "manitaspro_slogan_dark.png",
+            "brand": "MANITASPRO",
+            "domain": "",
+            "language": "es",
+            "sloganText": "\u00a1Trabajemos juntos!",
+            "symbol": "\u00ae",
+            "pack": "slogan",
+            "variant": "dark",
+            "slogan": true,
+            "width": 4200,
+            "height": 1560,
+            "dpi": 300,
+            "colors": [
+                "#FFFFFF",
+                "#F97316"
+            ]
+        },
+        {
+            "file": "manitaspro_slogan_light.png",
+            "brand": "MANITASPRO",
+            "domain": "",
+            "language": "es",
+            "sloganText": "\u00a1Trabajemos juntos!",
+            "symbol": "\u00ae",
+            "pack": "slogan",
+            "variant": "light",
+            "slogan": true,
+            "width": 4200,
+            "height": 1560,
+            "dpi": 300,
+            "colors": [
+                "#F97316",
+                "#1E3A8A"
+            ]
+        }
+    ],
     "files": {
-        "szakmester_dark.png": "379882d0fb8d64cc18cbfffa30597456c0669a5dc74906efb44d0ce696a3f29e",
-        "szakmester_light.png": "4aa2bf465aec2dad99f398ad1fb852bb1fa1385a929ce739f27c8fbe66cafd5f",
-        "szakmester_slogan_dark.png": "b9c1039f056e65f3a2e076c86eac2a4d607cd13f7d7628d3a69f21d167e3200a",
-        "szakmester_slogan_light.png": "ba767811c71590657abca405d4d6aad7c6dec7de1ce5eda8ecf4439724f41ce4",
-        "beraber_dark.png": "5319803822419421d545b7e5a7787453dc544039f294289e63300eec0ec06401",
-        "beraber_light.png": "71f17f293518042cd9e0a97f6981122d4538d02b21226d861fa4246e115bacc5",
-        "beraber_slogan_dark.png": "09dc1db13e5a7ac3106e91fbfaa7e67884997c42d84f48e53394d7d1c61940f1",
-        "beraber_slogan_light.png": "29833ddb245996cb3f379833cf397194e5181577c4c29dc5a86217488c3b0d47",
-        "manitaspro_dark.png": "c7f493ee556e8cc066df9892528a6c976b2e210fd8993011824b92f36fc7f0d2",
-        "manitaspro_light.png": "75a891c1c43e58d3b047641ec22e789251aa1d0e1d70a755b832d349c7d563a7",
-        "manitaspro_slogan_dark.png": "b9afc700610b8c260011bab3bd0725f2443fd5a8732dfee3c1ed0f8b2737b147",
-        "manitaspro_slogan_light.png": "1364c49aea614f9f663a7156255d21222a703e9e289e0f75d2ef6665718df9f7"
+        "szakmester_dark.png": "1f8e17b4cdb00b72c21528ee333f84edb478aa41234fd2d284b865e748648c9d",
+        "szakmester_light.png": "d2334fed9b4d7ad166bd7ff3fb13880dd088e7e2d3be51043d675294b2b035d4",
+        "szakmester_slogan_dark.png": "9539f398cf6f984d32a0386739c537795ea268f3219b2b6b5637cecd14d5ccd2",
+        "szakmester_slogan_light.png": "5568d37b679f596762451956a75f1f5288a5fdf444073ef313e5781b340f472f",
+        "mojmajstor_dark.png": "ccc159e16afda1d736374423619d82a70156dfe459fa1fcc937c6a0021275548",
+        "mojmajstor_light.png": "3ebaeebb982f22c5eb6344a584ed759cab0b1018474759722afae644746a3881",
+        "mojmajstor_slogan_dark.png": "799039b64ca65fc3d3af833117e55fb68d40d7ff8ccee3bad3c896b6ecbaac0d",
+        "mojmajstor_slogan_light.png": "38c48b3c9b86a3cf9947cd837d79d8801fd16b9a9c47ed91e7a2558af06ba1b3",
+        "fachmeister_dark.png": "07063a2c98023725568238c315c9b413a3c8fad180b6b245c18d006d2aa1a1c9",
+        "fachmeister_light.png": "ab7df8c8cc07ddd7e63a0a2d2c34cdebae3a4d1e1002de4b9cf2c1313159bb2b",
+        "fachmeister_slogan_dark.png": "eaa025f76bf93d0ea953b3bae9b9be32166ea7c154de38a3285b7704252851f2",
+        "fachmeister_slogan_light.png": "c7ed004a9407860cbe97512859927ddb65f1aaf27c64f5788fef0d43eac250e2",
+        "werkbijons_dark.png": "ef0a02293f176a6e778237fff0f024ca735b7ff8ede21dee2a23beb8a23397a0",
+        "werkbijons_light.png": "28ec49d2f52082c9afdd21a464b380fa543577bd4924b2230d620e751fa0228f",
+        "werkbijons_slogan_dark.png": "3441a3ab0cb9b58956c46140a6ae97522dd20694656890c2c6f9a28a3a868878",
+        "werkbijons_slogan_light.png": "29e93d3fbb53445967bcb02d6371219bcf23d919ab5c283c50d9b5ad594d0a42",
+        "masterbun_dark.png": "4be0a7404d5cce251461e4a13a9dc9c2379bfe747a0aa0a4778b62f5fc4dec60",
+        "masterbun_light.png": "adc7f45003ab10d8b81496bfc0591e60be5807481a9543cfe8382ffe2616a9c1",
+        "masterbun_slogan_dark.png": "cbe525baadf50477413dafc34a7eddf12f9aad1680dc906c6b263ccac8e54a4e",
+        "masterbun_slogan_light.png": "0791be61723ecbcfe9f5d8d6c9244195becf9f9d847da1ac6ab4df201b641a3d",
+        "dobrymistrz_dark.png": "96085fb466b9fdc728db96d1f671177b9ae036bd1fe83de577fc5d5b8d4ca7e7",
+        "dobrymistrz_light.png": "cd0207a4a4bbb2e1f7e0436ca5fdd80e4d8009f9c3b4e45c3016692be4cf01ca",
+        "dobrymistrz_slogan_dark.png": "3cce591ffe0be883a96aedd1977062d28812dfc3ed2065bbc63f138fb495e68d",
+        "dobrymistrz_slogan_light.png": "ca71b88f95ecb5cadc4220601e97c4e35e8229d80572bf6b2910b23409087938",
+        "mastrolavoro_dark.png": "805ca0a57b6ebfa65b8fc3e309aff8771e6bf607bf4c96784a5b68d5f302f52f",
+        "mastrolavoro_light.png": "37a66819d7208ee540e35658f03725036408c6284049be6b7cbc22e7da6cb1f6",
+        "mastrolavoro_slogan_dark.png": "ab10835e62cab1feac439f541688baf9b38c7a3a139776e13dd6e336266657cf",
+        "mastrolavoro_slogan_light.png": "e77068d675136ad71aaf24ce30de29781caaa14bdddf2c2f62a7c252970a1057",
+        "beraber_dark.png": "7fa4f2cb30b55fb7bd294dae576c94a389063670bb7ee2e73d2bc812ee419314",
+        "beraber_light.png": "7230edc598044acb229ebf58220a01a7067c5aa1b352407a9a82fb74706137e0",
+        "beraber_slogan_dark.png": "f0fbe8293774c931559489c4eccb8dd211b5e14e34685895d1c44496a84dc2ab",
+        "beraber_slogan_light.png": "ae7717493929e63c154c2b7f388b6c119072a902afc3a608ff187faf75042392",
+        "manitaspro_dark.png": "f62c0ba779e617f8665017e3649fc8ce1df3135e30c5af880a1b655d31338cbc",
+        "manitaspro_light.png": "9d6a10a12e2e3c4643a261c2eda43657a14a5305f9f29d897001119523285def",
+        "manitaspro_slogan_dark.png": "61c06884e99e04e1402c3a3db8b04ffc5ebd587978acbbbfcf4ac8a06422ae00",
+        "manitaspro_slogan_light.png": "b2ab4efbe4972859edf1d5b5b92022dcfd6f3cd93056ca43d4d9b51806468cd3",
+        "szakmester_footer_approved.png": "1f8e17b4cdb00b72c21528ee333f84edb478aa41234fd2d284b865e748648c9d",
+        "approved-footer.json": "3f8dd9860be2c85e0670be68cf44886be2e8471c7a3c55d72d283a9add091b1a"
     }
 }

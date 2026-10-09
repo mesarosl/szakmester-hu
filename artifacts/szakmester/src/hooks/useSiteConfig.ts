@@ -44,7 +44,7 @@ const DEFAULT_CONFIG: SiteConfig = {
   youtube: "",
   registrationVisible: true,
   registrationLabel: "Regisztráció",
-  slogan: "Dolgozzunk együtt!",
+  slogan: "Dolgozzunk össze!",
   infoMessages: [
     "🔨 Szakmakategóriák és a Magyarország-térkép egy helyen.",
     "💡 Tippek és trükkök otthoni felújításhoz – nézze meg cikkeinket!",
@@ -95,6 +95,21 @@ let _cache: SiteConfig | null = null;
 
 export function useSiteConfig(): SiteConfig {
   const [config, setConfig] = useState<SiteConfig>(_cache ?? DEFAULT_CONFIG);
+  useEffect(() => {
+    const updateSlogan = () => {
+      const slogan = (window as Window & { PlatformSlogan?: { slogan: string } }).PlatformSlogan?.slogan;
+      if (!slogan) return;
+      setConfig(previous => {
+        if (previous.slogan === slogan) return previous;
+        const localized = { ...previous, slogan };
+        if (_cache) _cache = { ..._cache, slogan };
+        return localized;
+      });
+    };
+    updateSlogan();
+    window.addEventListener("platform-slogan", updateSlogan);
+    return () => window.removeEventListener("platform-slogan", updateSlogan);
+  }, []);
 
   useEffect(() => {
     if (_cache) return;
@@ -116,7 +131,7 @@ export function useSiteConfig(): SiteConfig {
           registrationLabel: typeof data.header_registration_label === "string" && data.header_registration_label.trim()
             ? data.header_registration_label.trim()
             : DEFAULT_CONFIG.registrationLabel,
-          slogan:        typeof data.slogan === "string" && data.slogan !== "Ide egy szakmester kell!" ? data.slogan : DEFAULT_CONFIG.slogan,
+          slogan:        (window as Window & { PlatformSlogan?: { slogan: string } }).PlatformSlogan?.slogan || DEFAULT_CONFIG.slogan,
           infoMessages:  Array.isArray(data.info_messages) && data.info_messages.every((item: unknown) => typeof item === "string")
             ? (data.info_messages as string[]).filter(Boolean)
             : DEFAULT_CONFIG.infoMessages,

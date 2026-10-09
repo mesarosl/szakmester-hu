@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "domains": {
+    "szakmester.hu": ["hu", "Dolgozzunk össze!"],
+    "mesterek-szakemberek.hu": ["hu", "Dolgozzunk össze!"],
+    "mojmajstor.rs": ["sr-Latn", "Da, radimo zajedno!"],
+    "mojmajstor.hr": ["hr", "Da, radimo skupa!"],
+    "beraber.eu": ["tr", "Beraber çalışalım!"],
+    "manitaspro.eu": ["es", "¡Trabajemos juntos!"],
+    "mesterbun.ro": ["ro", "Hai să lucrăm împreună!"],
+    "frisspiac.ro": ["ro", "Hai să lucrăm împreună!"],
+    "dobrymistrz.pl": ["pl", "Pracujme razem!"],
+    "mastrolavoro.it": ["it", "Lavoriamo insieme!"],
+    "werbijon.eu": ["nl", "Laten we samenwerken!"],
+    "werkbijons.eu": ["nl", "Laten we samenwerken!"],
+    "fachmeister.eu": ["de", "Arbeiten wir zusammen!"],
+    "frischmarkt.eu": ["de", "Arbeiten wir zusammen!"]
+  },
+  "aliases": {
+    "mojmajstor.eu": "mojmajstor.rs",
+    "masterbun.ro": "mesterbun.ro"
+  },
+  "austrian_hosts": [
+    "at.fachmeister.eu",
+    "austria.fachmeister.eu",
+    "at.frischmarkt.eu",
+    "austria.frischmarkt.eu"
+  ],
+  "austrian_parent_hosts": ["fachmeister.eu", "frischmarkt.eu"],
+  "austrian_routes": ["at", "austria", "oesterreich", "österreich"],
+  "austrian": ["de-AT", "Packen wir's gemeinsam an!"],
+  "future_languages": {
+    "mk": "Да работиме заедно!",
+    "bg": "Да работим заедно!",
+    "al": "Le të punojmë së bashku!",
+    "pt": "Vamos trabalhar juntos!",
+    "gr": "Ας εργαστούμε μαζί!"
+  },
+  "preview_domains": {
+    "szakmester": "szakmester.hu",
+    "mojmajstor": "mojmajstor.eu",
+    "fachmeister": "fachmeister.eu",
+    "werkbijons": "werkbijons.eu",
+    "masterbun": "masterbun.ro",
+    "dobrymistrz": "dobrymistrz.pl",
+    "mastrolavoro": "mastrolavoro.it"
+  }
+}

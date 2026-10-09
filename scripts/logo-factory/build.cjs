@@ -9,7 +9,9 @@ const files={'LogoFactory.php':'services/LogoFactory.php','admin-bootstrap.php':
   await fs.copyFile(path.join('scripts/logo-factory',from),target);
  }
  const fontDir=path.join(root,'services/fonts');await fs.mkdir(fontDir,{recursive:true});
- await fs.copyFile('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',path.join(fontDir,'DejaVuSans-Bold.ttf'));
- await fs.copyFile('/usr/share/doc/fonts-dejavu-core/copyright',path.join(fontDir,'FONT-LICENSE.txt'));
+  await fs.copyFile('scripts/slogan-engine/SloganEngine.php',path.join(root,'services/SloganEngine.php'));
+  await fs.copyFile('scripts/slogan-engine/config.json',path.join(root,'services/platform-slogans.json'));
+ for(const file of ['Inter-Black.ttf','Inter-LICENSE.txt','Caveat.ttf','Caveat-OFL.txt'])
+  await fs.copyFile(path.join('scripts/logo-factory/fonts',file),path.join(fontDir,file));
  execFileSync('php',[path.join(root,'services/LogoFactory.php')],{stdio:'inherit'});
 })().catch(e=>{console.error(e.message);process.exitCode=1;});

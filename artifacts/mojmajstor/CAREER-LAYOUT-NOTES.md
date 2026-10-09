@@ -1,5 +1,9 @@
 # Karrierfelület elrendezése
 
+A közös HTTP_HOST-alapú szlogenmotor a tulajdonos pontos tokenjeit használja: mojmajstor.rs „Da, radimo zajedno!”, mojmajstor.hr „Da, radimo skupa!”. A meglévő mojmajstor.eu a szerb token kifejezett aliasa. Fejléc, lábléc, logószöveg és privát meghívó ugyanebből a konfigurációból olvas; az új domain nem aktiválódik automatikusan.
+
+A központi adminban letölthető MOJMAJSTOR logó nem maradhat ki: nagybetűs Inter 900, kis ®, szlogen nélküli és aranysárga kézírásos „Da, radimo zajedno!” változat, világos/sötét textilhez. Nem magyar felirat; országindítás, hitelesítés és tartalom nem változik.
+
 Aktuális tulajdonosi pontosítás: közös Inter szójel, mindkét szófél 900-as vastagságával és kis ® jellel minden fejlécben, láblécben és fényképes elhelyezésben. A korábbi 900/700 megosztás felülírva. A platform-shell minden útvonalon végső tartalmi blokkba rendezi a footert. Éles főoldal, fejléc/lábléc és betöltött betűtípus ellenőrizve; országos API, nyelv/írásmód, hitelesítés és adatok nem változtak.
 
 Közös javítás: a képeken a helyi fejlécből átvett szójel Inter betűcsaládja és fehér/900–narancssárga/700 betűvastagsága marad, Arial és kényszerített nagybetűsítés nélkül. A promóciós zóna a teljes lábléc fölé kerül; a footer a végső tartalmi blokk. Országos kód, nyelv/írásmód, képek, vezérlők és indulási korlátok megőrizve. A célzott FTPS-feltöltés és kanonikus www HTTPS-CSS ellenőrizve; új szolgáltatás nem aktiválódott.

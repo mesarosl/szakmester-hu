@@ -1,5 +1,9 @@
 # Karrierfelület elrendezése
 
+A nyilvános fejléc/lábléc, logószöveg és privát meghívó-lábléc közös, HTTP_HOST-alapú szlogenmotort használ. A tulajdonos pontos domain-tokenjei az irányadók; az osztrák felülbírálás „Packen wir's gemeinsam an!”. Az öt jövőbeli nyelv csak előkészített adat, nem országaktiválás.
+
+A központi admin letölthető logókészlete is egységes: mind a hét országos márka, valamint a megtartott BERABER/MANITASPRO nagybetűs Inter 900, kis ® jel, szlogen nélküli és helyi nyelvű aranysárga kézírásos változat, világos/sötét textilhez. A magyar szlogen „Dolgozzunk össze!”; a logó szövege nem kézírásos.
+
 ## Egységes szójel és footer minden oldalon
 
 A későbbi tulajdonosi pontosítás szerint mindkét szófél azonos, 900-as vastagságú, azonos saját kiszolgálású Inter betűtípussal jelenik meg. Kis ® tartozik minden fejléc-, lábléc- és fényképes szójelhez. Ez felülírja a korábbi 900/700 kiosztást. A közös platform-shell réteg minden útvonalon az utolsó tartalmi blokkba rendezi a footert, nem csak a munkakeresőknél. Meglévő API, hitelesítés és adat nem változott; a React által kezelt szövegcsomópontok szülője megmarad.

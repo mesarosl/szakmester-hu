@@ -89,14 +89,8 @@
     map.insertAdjacentElement("afterend", shell);
     surfaceMounted = shell;
   }
-  var slogans = {
-    hu:"Dolgozzunk együtt!",de:"Arbeiten wir zusammen!",at:"Arbeiten wir zusammen!",
-    si:"Delajmo skupaj!",hr:"Radimo zajedno!",ba:"Radimo zajedno!",me:"Radimo zajedno!",
-    rs:"Radimo zajedno!","rs-cyr":"Радимо заједно!",mk:"Да работиме заедно!",
-    nl:"Laten we samenwerken!",ro:"Să lucrăm împreună!",pl:"Pracujmy razem!",it:"Lavoriamo insieme!"
-  };
   function updateSlogan() {
-    var code = market(), slogan = slogans[code];
+    var code = market(), slogan = window.PlatformSlogan && window.PlatformSlogan.slogan;
     if (!slogan || location.pathname.indexOf("/admin") !== -1) return;
     var workflowRoute = location.hash.indexOf("#/") === 0 ? location.hash.slice(1).split("?")[0] : location.pathname;
     var workflowBase = ownScript && ownScript.dataset.base || "/";
@@ -227,6 +221,7 @@
       });
     })) schedule();
   }).observe(document.documentElement, {childList:true,subtree:true,attributes:true,attributeFilter:["lang"]});
+  window.addEventListener("platform-slogan", updateSlogan);
   window.addEventListener("hashchange", function(){ void refresh(); schedule(); });
   window.addEventListener("popstate", function(){ void refresh(); schedule(); });
   window.addEventListener("pageshow", function(){ void refresh(); });
