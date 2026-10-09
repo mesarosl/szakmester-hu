@@ -25,7 +25,7 @@ const sha = data => crypto.createHash('sha256').update(data).digest('hex');
   const html = await response.text();
   const { document } = parseHTML(html);
   const button = document.querySelector('[data-testid="approved-footer-logo-download"]');
-  if (!response.ok || !button || button.getAttribute('download') !== 'szakmester-jovahagyott-footer-logo.png') {
+  if (!response.ok || !button || button.getAttribute('download') !== 'szakmester-original-tm.png') {
     throw Error('Authenticated live admin download control missing');
   }
   const url = new URL(button.getAttribute('href'), `${base}/admin/index.php`);
@@ -66,7 +66,7 @@ const sha = data => crypto.createHash('sha256').update(data).digest('hex');
     await browser.evaluate(`document.querySelector('[data-testid="approved-footer-logo-download"]').click()`);
     let downloaded;
     for (let attempt=0; attempt<40; attempt++) {
-      try { downloaded = await fs.readFile(`${downloadDirectory}/szakmester-jovahagyott-footer-logo.png`); break; }
+      try { downloaded = await fs.readFile(`${downloadDirectory}/szakmester-original-tm.png`); break; }
       catch { await new Promise(resolve => setTimeout(resolve, 200)); }
     }
     if (!downloaded || sha(downloaded) !== sha(local)) throw Error('Browser click did not download the exact approved logo');

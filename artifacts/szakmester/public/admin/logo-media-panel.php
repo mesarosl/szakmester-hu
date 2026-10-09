@@ -38,6 +38,7 @@ if (is_file($approvedFooterPath) && !is_link($approvedFooterPath)
     if (is_array($approvedFooterManifest) && is_array($approvedFooterSize)
         && ($approvedFooterManifest['file'] ?? '') === 'szakmester_footer_approved.png'
         && ($approvedFooterManifest['sourceUrl'] ?? '') === 'https://www.szakmester.hu/'
+        && ($approvedFooterManifest['symbol'] ?? '') === '™'
         && ($approvedFooterSize[2] ?? null) === IMAGETYPE_PNG
         && ($approvedFooterManifest['width'] ?? null) === $approvedFooterSize[0]
         && ($approvedFooterManifest['height'] ?? null) === $approvedFooterSize[1]
@@ -136,8 +137,8 @@ $logoPanelVariantLabel = static function (string $variant): string {
       <div class="logo-media-panel__group-heading">
         <div>
           <span class="logo-media-panel__group-index">00</span>
-          <h2 id="logo-approved-footer-title">A láblécben jóváhagyott saját logónk</h2>
-          <p>Az éles szakmester.hu láblécének változatlan logója. Az eredeti Inter betűtípus és a színek megmaradtak.</p>
+          <h2 id="logo-approved-footer-title">Az oldalakon használt eredeti logó · ™</h2>
+          <p>A megszokott vastag betűs felirat, eredeti fehér–narancssárga színekkel, átlátszó háttéren. A ™ jelölés nem jelent bejegyzett védjegyet.</p>
         </div>
         <span class="logo-media-panel__count">1 fájl</span>
       </div>
@@ -145,12 +146,12 @@ $logoPanelVariantLabel = static function (string $variant): string {
         <div class="logo-media-panel__grid">
           <article class="logo-media-panel__card" data-testid="approved-footer-logo-card">
             <div class="logo-media-panel__card-top">
-              <div><h3>SZAKMESTER.hu</h3><p>Jóváhagyott lábléclogó · változatlan típus és színek</p></div>
+              <div><h3>SZAKMESTER™</h3><p>Eredeti logófelirat · változatlan típus és színek</p></div>
               <span class="logo-media-panel__format">PNG</span>
             </div>
             <div class="logo-media-panel__preview logo-media-panel__preview--dark">
               <img src="<?= $logoPanelEscape($approvedFooterLogo['url']) ?>"
-                alt="A szakmester.hu láblécében jóváhagyott logó, eredeti betűtípussal és színekkel"
+                alt="Az oldalakon használt eredeti fehér–narancssárga SZAKMESTER logó, kis ™ jelöléssel"
                 data-testid="approved-footer-logo-preview">
               <span class="logo-media-panel__preview-caption">Átlátszó háttér · eredeti logó</span>
             </div>
@@ -161,9 +162,9 @@ $logoPanelVariantLabel = static function (string $variant): string {
               <div><dt>Fájlméret</dt><dd><?= $logoPanelEscape($logoPanelFormatBytes($approvedFooterLogo['bytes'])) ?></dd></div>
             </dl>
             <a class="logo-media-panel__download" href="<?= $logoPanelEscape($approvedFooterLogo['url']) ?>"
-              download="szakmester-jovahagyott-footer-logo.png" data-testid="approved-footer-logo-download">
+              download="szakmester-original-tm.png" data-testid="approved-footer-logo-download">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v3h14v-3"/></svg>
-              <span>Jóváhagyott logó letöltése (PNG)</span>
+              <span>Eredeti logó letöltése · ™ (PNG)</span>
             </a>
           </article>
         </div>

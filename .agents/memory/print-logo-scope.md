@@ -34,3 +34,14 @@ bizonyította, hogy ez a korábban elfogadott logó.
 **How to apply:** A korábbi, vastagabb betűs változatot azonosítsd pontos
 képi referenciával; ne változtass betűvastagságot vagy válassz másik fájlt
 pusztán találgatás alapján.
+
+A letölthető logó az oldalakon használt betűtípust és színeket kövesse,
+háttér nélkül, kis védjegyjelöléssel. A tulajdonos szerint a levédés
+folyamatban van.
+
+**Why:** A tulajdonos pontosítása: „minden oldal betu tipusa es szinei
+de hatter nelkul” és kér kis jelölést, mert „folyatatban van a levedese”.
+
+**How to apply:** Az eredeti felirat stílusát őrizd meg, csak a kért kis
+™ jelölést add a letölthető változathoz. Ne használj ®-et folyamatban lévő
+levédéshez, és ettől ne cseréld le a nyilvános oldalak logóit.

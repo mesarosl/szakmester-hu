@@ -1,36 +1,37 @@
 {
   "file": "szakmester_footer_approved.png",
   "sourceUrl": "https://www.szakmester.hu/",
-  "sourceElement": "footer > ... > first a > span",
+  "sourceElement": "header a containing data-brand-part",
+  "symbol": "™",
   "width": 4200,
-  "height": 781,
+  "height": 1228,
   "density": 300,
-  "bytes": 87394,
-  "sha256": "15f0b46a999271a4e39f9388d5e8ac364c7fe7f44bb4dae58d964f78ffa48d90",
+  "bytes": 107698,
+  "sha256": "81859127cf63a5267fc7a65de7de38902abc5e412bcd6bb69e78d571b48c2a55",
   "typography": [
     {
       "text": "SZAK",
-      "color": "rgb(249, 115, 22)",
+      "color": "rgb(255, 255, 255)",
       "fontFamily": "Inter, sans-serif",
-      "fontSize": "30px",
+      "fontSize": "24px",
       "fontWeight": "900",
-      "letterSpacing": "-0.75px"
+      "letterSpacing": "-0.6px"
     },
     {
       "text": "MESTER",
-      "color": "rgb(255, 255, 255)",
+      "color": "rgb(249, 115, 22)",
       "fontFamily": "Inter, sans-serif",
-      "fontSize": "30px",
-      "fontWeight": "900",
-      "letterSpacing": "-0.75px"
+      "fontSize": "24px",
+      "fontWeight": "700",
+      "letterSpacing": "-0.6px"
     },
     {
-      "text": ".hu",
-      "color": "oklab(0.999994 0.0000455678 0.0000200868 / 0.4)",
+      "text": ".HU",
+      "color": "rgb(217, 227, 241)",
       "fontFamily": "Inter, sans-serif",
-      "fontSize": "18px",
-      "fontWeight": "900",
-      "letterSpacing": "-0.75px"
+      "fontSize": "6.72px",
+      "fontWeight": "600",
+      "letterSpacing": "0.8064px"
     }
   ],
   "method": "Direct Chromium capture; original computed styles and loaded Inter font; no redraw or recolor"

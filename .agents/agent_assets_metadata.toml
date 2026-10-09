@@ -1965,3 +1965,17 @@ mtime_ms = 1791543129852
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/782612eb-3247-48bf-8df6-f2044036faaa/55718695-aa6b-40de-b344-4fa0e0cd4ec0"
 storage_version_token = "1791543161822679"
 content_type = "image/png"
+
+[[outputs]]
+id = "YMnP06sd5n0_Cvj6NHBoi"
+uri = "file://artifacts/szakmester/public/assets/logos/szakmester_footer_approved.png"
+type = "image"
+title = "SZAKMESTER™ – átlátszó logó"
+description = "A weboldalon használt eredeti fehér–narancssárga felirat, kis ™ jelöléssel. Átlátszó PNG, 4200 pixel széles, 300 dpi. Az éles adminból is letölthető."
+logical_id = "46abed8f-8b18-4086-887e-6740fcdc36c0"
+content_hash = "sha256:81859127cf63a5267fc7a65de7de38902abc5e412bcd6bb69e78d571b48c2a55"
+size = 107698
+mtime_ms = 1791543645056
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/46abed8f-8b18-4086-887e-6740fcdc36c0/70c6a0a9-68ac-4f30-b63e-d91010a43689"
+storage_version_token = "1791543823154403"
+content_type = "image/png"

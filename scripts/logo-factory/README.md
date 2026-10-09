@@ -17,18 +17,23 @@ A logótár az `admin/index.php?tab=brand-logos` fül.
 A `moderator/index.php` erre irányít, új belépési rendszer nélkül.
 A fejlesztői szerepkör-előnézet nem része az éles kiadásnak.
 
-## Láblécben jóváhagyott eredeti logó
+## Eredeti oldal-logó és kért ™ jelölés
 
 A panel első kártyája a `szakmester_footer_approved.png` letöltése.
-Ez az éles lábléc tényleges Inter logójának közvetlen, átlátszó Chromium
-kimentése, nem a DejaVu-generátor nyomdai változata. A nyilvános logót nem
+Az elutasított lábléc-kimentést a tulajdonos pontosítása alapján az oldalakon
+használt eredeti, fehér–narancs logó váltotta fel, kis ™ jellel.
+A belső fájlnév kompatibilitásból megmaradt; a letöltési név
+`szakmester-original-tm.png`. Az eredeti megjelenő felirat számított
+stílusait és betűtípusát használja elkülönített, szkriptmentes dokumentumban,
+nem a DejaVu-generátor nyomdai változata. A nyilvános logót nem
 cseréli le. A kimentés típusa és színei ellenőrzöttek, a 300 dpi metaadat
 hozzáadása nem változtatja meg a képpontokat. A manifestben tárolt SHA256
 eltérésekor a panel nem kínál hamis/újrarajzolt helyettesítő letöltést.
 
 Kifejezetten kért friss kimentéshez, helyi CDP-böngészővel:
 `node scripts/logo-factory/capture-approved-footer.cjs`.
-A szokásos build és adminmegnyitás nem generálja újra a jóváhagyott logót.
+A ™ nem állít sikeres védjegybejegyzést; a ® nincs használatban.
+A szokásos build és adminmegnyitás nem generálja újra az eredeti logót.
 Csak központi főadmin/moderátor logótári kiegészítés; a testvéroldalak
 nyilvános logói változatlanok, az eredeti csomagkártyákat sem törli.
 
