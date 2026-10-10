@@ -5,6 +5,12 @@ description: A régi éles React-bundle által kezelt elemek áthelyezése telje
 
 Utólagos publikus JavaScript ne helyezzen át React által kezelt DOM-elemet másik szülőbe. Saját, nem React által létrehozott elemek mozgathatók; interaktív React-elemekhez inkább a komponens forrását vagy szülőn belüli CSS-sorrendet használd.
 
+Az új React-előnézet önmagában nem igazolja az éles, régi bundle fölé helyezett publikus megjelenítési réteget. Külön ellenőrizd az éles DOM-on a hideg betöltést és a belső navigációt. Az azonnali MutationObserver saját beszúrásaira is reagál; a saját widget felismerése és tényleges beszúrási helye legyen következetes, hogy ne indítson újramontírozási hurkot.
+
+**Why:** Az új komponens az előnézetben megkerülte a publikus kompatibilitási renderert. Az éles cím elé helyezett badge miatt a renderer saját elhelyezési ellenőrzése hibás volt, és minden saját DOM-változása új beszúrást indított.
+
+**How to apply:** Legacy és modern megjelenítés együttes támogatásakor mindkét tényleges útvonalon ellenőrizz; a statikus szintaxis- és típusellenőrzés nem bizonyítja a megfigyelők idempotenciáját.
+
 **Why:** A munkakeresői oldal hirdetési/lábléc-csomópontjainak áthelyezése után egy későbbi, aszinkron React-frissítés idegen szülőben kereste a beszúrási referenciaelemét. Az insertBefore hiba az egész előnézeti oldalt eltüntette, miközben a JS szintaktikailag helyes volt.
 
 **How to apply:** Az éles legacy-bundle-re épülő elrendezési javításoknál őrizd meg az eredeti DOM-tulajdonost és a későbbi frissítések lehetőségét. Link/szöveg alapú tartalom alsó megjelenése csak szinkronizált tükrözéssel és helyreállítással elfogadható; gombokat, űrlapokat, lejátszókat vagy állapotot ne másolj funkcionális pótlékként.

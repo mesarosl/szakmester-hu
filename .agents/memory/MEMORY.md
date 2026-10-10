@@ -22,7 +22,7 @@
 - [Közös országos UI ellenőrzése](shared-ui-verification.md) — újraépített deklarációk, valódi lapozóállapot és közvetlen régi regisztrációs útvonalak is kellenek.
 - [Asset card metadata validation](asset-card-metadata.md) — asset presentation checks all older metadata; valid TOML alone may still fail schema validation.
 - [Mesterhirdetőtábla iránya](master-ads-direction.md) — a papírlapos, négy témás vizuális tábla tetszik a tulajdonosnak; a szöveg az érdeklődők jelentkezésére és a Maximalista-jogosultságra fókuszáljon.
-- [Munkabörze feladatfeloldás](munkaborze-release.md) — a megrendelői feladat látható, de elérhetősége előbb a mestereké; 24 óra után csak jelentkezés nélkül oldható fel.
+- [Munkabörze működése és képei](munkaborze-release.md) — öt jóváhagyott jelenet, előbb képek, utána szöveg; helyi mesterek elsőbbsége és feltételes 24/48 órás feloldás.
 - [Mesterhirdetések csomagjogosultsága](master-ads-entitlement.md) — a hirdetés közzététele tárolt mesterfiók-csomagszinttől függjön, ne hirdetésenkénti kézi igazolástól.
 - [Loopia adminjelszó forgatása](loopia-admin-rotation.md) — korábbi admin PHP-verzió visszatöltése újra érvényessé teheti a régi, nyilvánossá vált jelszót; éles visszaállításnál külön ellenőrzés kell.
 - [Főoldali slider vizuális iránya](home-slider-visual-direction.md) — az öt gyors menüpont mindegyike legyen képes és olvasható; a sötét, függőleges feliratú oszlopok nem feleltek meg.

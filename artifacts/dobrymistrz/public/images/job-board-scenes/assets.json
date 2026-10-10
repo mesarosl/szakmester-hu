@@ -1,0 +1,31 @@
+{
+  "brand": "dobrymistrz",
+  "country": "polska",
+  "scenes": [
+    {
+      "file": "job-board-scenes/dobrymistrz-polska-gielda-zlecen-01-opis-zadania-1024.webp",
+      "small": "job-board-scenes/dobrymistrz-polska-gielda-zlecen-01-opis-zadania-640.webp",
+      "alt": "Zleceniodawczyni fotografuje uszkodzone płytki w łazience"
+    },
+    {
+      "file": "job-board-scenes/dobrymistrz-polska-gielda-zlecen-02-szczegoly-zlecenia-1024.webp",
+      "small": "job-board-scenes/dobrymistrz-polska-gielda-zlecen-02-szczegoly-zlecenia-640.webp",
+      "alt": "Zleceniodawczyni wpisuje szczegóły pracy na telefonie"
+    },
+    {
+      "file": "job-board-scenes/dobrymistrz-polska-gielda-zlecen-03-lokalni-fachowcy-1024.webp",
+      "small": "job-board-scenes/dobrymistrz-polska-gielda-zlecen-03-lokalni-fachowcy-640.webp",
+      "alt": "Lokalny fachowiec ogląda zapytanie na telefonie"
+    },
+    {
+      "file": "job-board-scenes/dobrymistrz-polska-gielda-zlecen-04-porownanie-ofert-1024.webp",
+      "small": "job-board-scenes/dobrymistrz-polska-gielda-zlecen-04-porownanie-ofert-640.webp",
+      "alt": "Zleceniodawczyni porównuje oferty na laptopie"
+    },
+    {
+      "file": "job-board-scenes/dobrymistrz-polska-gielda-zlecen-05-uzgodnienie-1024.webp",
+      "small": "job-board-scenes/dobrymistrz-polska-gielda-zlecen-05-uzgodnienie-640.webp",
+      "alt": "Zleceniodawczyni i wybrany fachowiec witają się uściskiem dłoni"
+    }
+  ]
+}

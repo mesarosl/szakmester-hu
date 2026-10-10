@@ -6,17 +6,17 @@ const { Readable } = require('node:stream');
 const { execFileSync } = require('node:child_process');
 const { connect, download } = require('./official-country-mirror.cjs');
 const sha = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
-const version = 'job-board-hero-copy-3';
+const version = 'job-board-five-scenes-5';
 const files = ['css/job-board-hero-copy.css', 'js/job-board-hero-copy.js'];
 const photoNames = ['hero-carpenter.jpg', 'hero-garden.jpg', 'hero-jobseeker.jpg', 'hero-masters.jpg', 'hero-shop.jpg'];
-function imageInventory(names) {
-  const available = new Set(names);
-  return photoNames.map(file => {
-    if (available.has(file)) return file;
-    const fallback = file.replace(/^hero-/, 'country-hero-');
-    if (available.has(fallback)) return fallback;
-    throw Error('Existing job-board photo missing: ' + file);
-  });
+async function sceneInventory(dir) {
+  const manifest = JSON.parse(await fs.readFile('artifacts/' + dir + '/public/images/job-board-scenes/assets.json'));
+  if (manifest.scenes?.length !== 5) throw Error('Five workflow photographs required: ' + dir);
+  for (const scene of manifest.scenes) for (const file of [scene.file, scene.small]) {
+    if (!/^job-board-scenes\/[a-z0-9-]+-(?:1024|640)\.webp$/.test(file)) throw Error('Unsafe workflow filename');
+    await fs.access('artifacts/' + dir + '/public/images/' + file);
+  }
+  return manifest.scenes;
 }
 const sites = [
   ['szakmester', 'szakmester.hu', 'munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok'],
@@ -35,7 +35,7 @@ function patch(bytes, local = false, images = photoNames) {
   if (!/<head(?:\s[^>]*)?>/i.test(html)) throw Error('Existing public HTML head required');
   html = html.replace(/<script\b[^>]*src=(["'])[^"']*js\/job-board-hero-copy\.js[^"']*\1[^>]*>\s*<\/script>\s*/gi, '');
   html = html.replace(/<link\b[^>]*data-job-board-hero-copy-css[^>]*>\s*/gi, '');
-  const prefix = local ? '%BASE_URL%' : '/';
+  const prefix = '/';
   // Discover styles and the loader before the legacy bundle, not after paint.
   const inventory = JSON.stringify(images).replace(/"/g, '&quot;');
   const bootstrap = `\n<link rel="stylesheet" data-job-board-hero-copy-css="1.0.0" href="${prefix}css/job-board-hero-copy.css?v=1.0.0">\n<script async data-hero-copy-images="${inventory}" src="${prefix}js/job-board-hero-copy.js?v=${version}"></script>\n`;
@@ -60,7 +60,7 @@ function patch(bytes, local = false, images = photoNames) {
     // Mirror the compatibility source only; do not activate its bootstrap.
     if (dir === 'mastrolavoro') continue;
     const entry = 'artifacts/' + dir + '/index.html';
-    const images = imageInventory(await fs.readdir('artifacts/' + dir + '/public/images'));
+    const images = (await sceneInventory(dir)).map(scene => scene.file);
     const before = await fs.readFile(entry), after = patch(before, true, images);
     if (!before.equals(after)) await fs.writeFile(entry, after);
   }
@@ -97,15 +97,19 @@ function patch(bytes, local = false, images = photoNames) {
     }
     try {
       console.log('Preparing existing public root: ' + host);
-      const images = imageInventory((await c.list(root + 'images/')).map(file => file.name));
-      const protectedFiles = logicOnly ? [] : ['admin/index.php', 'moderator/index.php', 'php/admin-controller.php',
+      const scenes = await sceneInventory(dir);
+      const images = scenes.map(scene => scene.file);
+      const publicOnly = logicOnly || process.argv.includes('--public-only');
+      const protectedFiles = publicOnly ? [] : ['admin/index.php', 'moderator/index.php', 'php/admin-controller.php',
         'admin-data/admin-credentials.php', 'admin-data/approved-masters.json', 'data/masters.json',
         'data/categories.json', 'data/category-pages.json'];
       const baseline = new Map();
       for (const file of protectedFiles) {
         const bytes = await optional(file); baseline.set(file, bytes ? sha(bytes) : null);
       }
-      const releaseFiles = logicOnly ? ['js/job-board-hero-copy.js'] : files;
+      const artworkFiles = scenes.flatMap(scene => ['images/' + scene.file, 'images/' + scene.small]);
+      const releaseFiles = logicOnly ? ['js/job-board-hero-copy.js'] : [...artworkFiles, 'images/job-board-scenes/assets.json', ...files];
+      if (!logicOnly) { await c.ensureDir(root + 'images/job-board-scenes'); await c.cd('/'); }
       for (const file of releaseFiles) await deploy(file, await fs.readFile('artifacts/' + dir + '/public/' + file));
       const entries = (await c.list(root)).filter(f => ['index.html', 'index.php'].includes(f.name)).map(f => f.name);
       for (const ext of ['html', 'php']) {
@@ -119,7 +123,7 @@ function patch(bytes, local = false, images = photoNames) {
         if ((bytes ? sha(bytes) : null) !== expected) throw Error('Protected content changed');
       }
       receipt.push({ host, files: releaseFiles, entries, protectedUnchanged: true,
-        protectedCheck: logicOnly ? 'public-files-only-allowlist' : 'before-after-sha256' });
+        protectedCheck: publicOnly ? 'public-files-only-allowlist' : 'before-after-sha256' });
       console.log(host + ': copied slider published and verified; protected data/admin unchanged.');
     } finally { c.close(); }
   }

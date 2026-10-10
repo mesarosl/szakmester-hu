@@ -1,0 +1,191 @@
+{
+  "hu": [
+    {
+      "file": "job-board-scenes/szakmester-magyarorszag-munkaborze-01-feladat-bemutatasa-1024.webp",
+      "small": "job-board-scenes/szakmester-magyarorszag-munkaborze-01-feladat-bemutatasa-640.webp",
+      "alt": "A megrendelő lefotózza a javítandó fürdőszobai burkolatot"
+    },
+    {
+      "file": "job-board-scenes/szakmester-magyarorszag-munkaborze-02-adatok-megadasa-1024.webp",
+      "small": "job-board-scenes/szakmester-magyarorszag-munkaborze-02-adatok-megadasa-640.webp",
+      "alt": "A megrendelő telefonon megadja a munka adatait"
+    },
+    {
+      "file": "job-board-scenes/szakmester-magyarorszag-munkaborze-03-helyi-mesterek-1024.webp",
+      "small": "job-board-scenes/szakmester-magyarorszag-munkaborze-03-helyi-mesterek-640.webp",
+      "alt": "Egy helyi mester telefonján megnézi a munkakérést"
+    },
+    {
+      "file": "job-board-scenes/szakmester-magyarorszag-munkaborze-04-ajanlatok-atnezese-1024.webp",
+      "small": "job-board-scenes/szakmester-magyarorszag-munkaborze-04-ajanlatok-atnezese-640.webp",
+      "alt": "A megrendelő laptopon összehasonlítja az ajánlatokat"
+    },
+    {
+      "file": "job-board-scenes/szakmester-magyarorszag-munkaborze-05-megallapodas-1024.webp",
+      "small": "job-board-scenes/szakmester-magyarorszag-munkaborze-05-megallapodas-640.webp",
+      "alt": "A megrendelő és a kiválasztott mester kézfogással egyeztet"
+    }
+  ],
+  "de": [
+    {
+      "file": "job-board-scenes/fachmeister-deutschland-oesterreich-arbeitsboerse-01-aufgabe-fotografieren-1024.webp",
+      "small": "job-board-scenes/fachmeister-deutschland-oesterreich-arbeitsboerse-01-aufgabe-fotografieren-640.webp",
+      "alt": "Eine Auftraggeberin fotografiert die beschädigten Badfliesen"
+    },
+    {
+      "file": "job-board-scenes/fachmeister-deutschland-oesterreich-arbeitsboerse-02-auftrag-beschreiben-1024.webp",
+      "small": "job-board-scenes/fachmeister-deutschland-oesterreich-arbeitsboerse-02-auftrag-beschreiben-640.webp",
+      "alt": "Die Auftraggeberin trägt die Auftragsdaten am Smartphone ein"
+    },
+    {
+      "file": "job-board-scenes/fachmeister-deutschland-oesterreich-arbeitsboerse-03-lokale-handwerker-1024.webp",
+      "small": "job-board-scenes/fachmeister-deutschland-oesterreich-arbeitsboerse-03-lokale-handwerker-640.webp",
+      "alt": "Ein Handwerker aus der Nähe sieht die Anfrage auf seinem Smartphone"
+    },
+    {
+      "file": "job-board-scenes/fachmeister-deutschland-oesterreich-arbeitsboerse-04-angebote-vergleichen-1024.webp",
+      "small": "job-board-scenes/fachmeister-deutschland-oesterreich-arbeitsboerse-04-angebote-vergleichen-640.webp",
+      "alt": "Die Auftraggeberin vergleicht Angebote am Laptop"
+    },
+    {
+      "file": "job-board-scenes/fachmeister-deutschland-oesterreich-arbeitsboerse-05-vereinbarung-1024.webp",
+      "small": "job-board-scenes/fachmeister-deutschland-oesterreich-arbeitsboerse-05-vereinbarung-640.webp",
+      "alt": "Die Auftraggeberin und der ausgewählte Handwerker begrüßen sich mit Handschlag"
+    }
+  ],
+  "sr-Latn": [
+    {
+      "file": "job-board-scenes/mojmajstor-hrvatska-berza-poslova-01-opis-posla-1024.webp",
+      "small": "job-board-scenes/mojmajstor-hrvatska-berza-poslova-01-opis-posla-640.webp",
+      "alt": "Naručiteljka fotografiše oštećene pločice u kupatilu"
+    },
+    {
+      "file": "job-board-scenes/mojmajstor-hrvatska-berza-poslova-02-podaci-o-poslu-1024.webp",
+      "small": "job-board-scenes/mojmajstor-hrvatska-berza-poslova-02-podaci-o-poslu-640.webp",
+      "alt": "Naručiteljka unosi podatke o poslu na telefonu"
+    },
+    {
+      "file": "job-board-scenes/mojmajstor-hrvatska-berza-poslova-03-lokalni-majstori-1024.webp",
+      "small": "job-board-scenes/mojmajstor-hrvatska-berza-poslova-03-lokalni-majstori-640.webp",
+      "alt": "Lokalni majstor gleda zahtev na telefonu"
+    },
+    {
+      "file": "job-board-scenes/mojmajstor-hrvatska-berza-poslova-04-pregled-ponuda-1024.webp",
+      "small": "job-board-scenes/mojmajstor-hrvatska-berza-poslova-04-pregled-ponuda-640.webp",
+      "alt": "Naručiteljka upoređuje ponude na laptopu"
+    },
+    {
+      "file": "job-board-scenes/mojmajstor-hrvatska-berza-poslova-05-dogovor-1024.webp",
+      "small": "job-board-scenes/mojmajstor-hrvatska-berza-poslova-05-dogovor-640.webp",
+      "alt": "Naručiteljka i izabrani majstor dogovaraju posao uz rukovanje"
+    }
+  ],
+  "sr-Cyrl": [
+    {
+      "file": "job-board-scenes/mojmajstor-hrvatska-berza-poslova-01-opis-posla-1024.webp",
+      "small": "job-board-scenes/mojmajstor-hrvatska-berza-poslova-01-opis-posla-640.webp",
+      "alt": "Наручитељка фотографише оштећене плочице у купатилу"
+    },
+    {
+      "file": "job-board-scenes/mojmajstor-hrvatska-berza-poslova-02-podaci-o-poslu-1024.webp",
+      "small": "job-board-scenes/mojmajstor-hrvatska-berza-poslova-02-podaci-o-poslu-640.webp",
+      "alt": "Наручитељка уноси податке о послу на телефону"
+    },
+    {
+      "file": "job-board-scenes/mojmajstor-hrvatska-berza-poslova-03-lokalni-majstori-1024.webp",
+      "small": "job-board-scenes/mojmajstor-hrvatska-berza-poslova-03-lokalni-majstori-640.webp",
+      "alt": "Локални мајстор гледа захтев на телефону"
+    },
+    {
+      "file": "job-board-scenes/mojmajstor-hrvatska-berza-poslova-04-pregled-ponuda-1024.webp",
+      "small": "job-board-scenes/mojmajstor-hrvatska-berza-poslova-04-pregled-ponuda-640.webp",
+      "alt": "Наручитељка упоређује понуде на лаптопу"
+    },
+    {
+      "file": "job-board-scenes/mojmajstor-hrvatska-berza-poslova-05-dogovor-1024.webp",
+      "small": "job-board-scenes/mojmajstor-hrvatska-berza-poslova-05-dogovor-640.webp",
+      "alt": "Наручитељка и изабрани мајстор договарају посао уз руковање"
+    }
+  ],
+  "ro": [
+    {
+      "file": "job-board-scenes/masterbun-romania-bursa-lucrari-01-prezentarea-lucrarii-1024.webp",
+      "small": "job-board-scenes/masterbun-romania-bursa-lucrari-01-prezentarea-lucrarii-640.webp",
+      "alt": "Clienta fotografiază placarea deteriorată din baie"
+    },
+    {
+      "file": "job-board-scenes/masterbun-romania-bursa-lucrari-02-detaliile-lucrarii-1024.webp",
+      "small": "job-board-scenes/masterbun-romania-bursa-lucrari-02-detaliile-lucrarii-640.webp",
+      "alt": "Clienta introduce detaliile lucrării pe telefon"
+    },
+    {
+      "file": "job-board-scenes/masterbun-romania-bursa-lucrari-03-mesteri-locali-1024.webp",
+      "small": "job-board-scenes/masterbun-romania-bursa-lucrari-03-mesteri-locali-640.webp",
+      "alt": "Un meșter local vede solicitarea pe telefon"
+    },
+    {
+      "file": "job-board-scenes/masterbun-romania-bursa-lucrari-04-compararea-ofertelor-1024.webp",
+      "small": "job-board-scenes/masterbun-romania-bursa-lucrari-04-compararea-ofertelor-640.webp",
+      "alt": "Clienta compară ofertele pe laptop"
+    },
+    {
+      "file": "job-board-scenes/masterbun-romania-bursa-lucrari-05-acord-1024.webp",
+      "small": "job-board-scenes/masterbun-romania-bursa-lucrari-05-acord-640.webp",
+      "alt": "Clienta și meșterul ales discută și își strâng mâna"
+    }
+  ],
+  "pl": [
+    {
+      "file": "job-board-scenes/dobrymistrz-polska-gielda-zlecen-01-opis-zadania-1024.webp",
+      "small": "job-board-scenes/dobrymistrz-polska-gielda-zlecen-01-opis-zadania-640.webp",
+      "alt": "Zleceniodawczyni fotografuje uszkodzone płytki w łazience"
+    },
+    {
+      "file": "job-board-scenes/dobrymistrz-polska-gielda-zlecen-02-szczegoly-zlecenia-1024.webp",
+      "small": "job-board-scenes/dobrymistrz-polska-gielda-zlecen-02-szczegoly-zlecenia-640.webp",
+      "alt": "Zleceniodawczyni wpisuje szczegóły pracy na telefonie"
+    },
+    {
+      "file": "job-board-scenes/dobrymistrz-polska-gielda-zlecen-03-lokalni-fachowcy-1024.webp",
+      "small": "job-board-scenes/dobrymistrz-polska-gielda-zlecen-03-lokalni-fachowcy-640.webp",
+      "alt": "Lokalny fachowiec ogląda zapytanie na telefonie"
+    },
+    {
+      "file": "job-board-scenes/dobrymistrz-polska-gielda-zlecen-04-porownanie-ofert-1024.webp",
+      "small": "job-board-scenes/dobrymistrz-polska-gielda-zlecen-04-porownanie-ofert-640.webp",
+      "alt": "Zleceniodawczyni porównuje oferty na laptopie"
+    },
+    {
+      "file": "job-board-scenes/dobrymistrz-polska-gielda-zlecen-05-uzgodnienie-1024.webp",
+      "small": "job-board-scenes/dobrymistrz-polska-gielda-zlecen-05-uzgodnienie-640.webp",
+      "alt": "Zleceniodawczyni i wybrany fachowiec witają się uściskiem dłoni"
+    }
+  ],
+  "nl": [
+    {
+      "file": "job-board-scenes/werkbijons-nederland-klussenmarkt-01-klus-tonen-1024.webp",
+      "small": "job-board-scenes/werkbijons-nederland-klussenmarkt-01-klus-tonen-640.webp",
+      "alt": "Een opdrachtgever fotografeert beschadigde badkamertegels"
+    },
+    {
+      "file": "job-board-scenes/werkbijons-nederland-klussenmarkt-02-klusgegevens-1024.webp",
+      "small": "job-board-scenes/werkbijons-nederland-klussenmarkt-02-klusgegevens-640.webp",
+      "alt": "De opdrachtgever voert de klusgegevens op haar telefoon in"
+    },
+    {
+      "file": "job-board-scenes/werkbijons-nederland-klussenmarkt-03-lokale-vakmensen-1024.webp",
+      "small": "job-board-scenes/werkbijons-nederland-klussenmarkt-03-lokale-vakmensen-640.webp",
+      "alt": "Een lokale vakman bekijkt de aanvraag op zijn telefoon"
+    },
+    {
+      "file": "job-board-scenes/werkbijons-nederland-klussenmarkt-04-offertes-vergelijken-1024.webp",
+      "small": "job-board-scenes/werkbijons-nederland-klussenmarkt-04-offertes-vergelijken-640.webp",
+      "alt": "De opdrachtgever vergelijkt offertes op een laptop"
+    },
+    {
+      "file": "job-board-scenes/werkbijons-nederland-klussenmarkt-05-afspraak-1024.webp",
+      "small": "job-board-scenes/werkbijons-nederland-klussenmarkt-05-afspraak-640.webp",
+      "alt": "De opdrachtgever en de gekozen vakman begroeten elkaar met een handdruk"
+    }
+  ]
+}

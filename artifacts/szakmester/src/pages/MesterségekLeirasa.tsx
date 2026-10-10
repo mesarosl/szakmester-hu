@@ -78,6 +78,9 @@ export function MesterségekLeirasa() {
 
   return (
     <div className="min-h-screen bg-gray-50">
+      <div className="pt-6">
+        <CategoryScenesSlider />
+      </div>
       {/* Hero */}
       <div className="bg-[#0f1f4a] text-white py-12 px-4">
         <div className="max-w-4xl mx-auto text-center">
@@ -91,7 +94,6 @@ export function MesterségekLeirasa() {
           <p className="text-white/70 text-lg max-w-2xl mx-auto">
             Részletes leírások minden szakmáról. Tudja meg, mit csinálnak, mikor hívja őket, és mire számítson.
           </p>
-          <CategoryScenesSlider />
           <div className="mt-6 max-w-xl mx-auto relative">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
             <input

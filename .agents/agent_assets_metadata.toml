@@ -2007,3 +2007,17 @@ mtime_ms = 1791659192045
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/318be44e-2d4a-48ca-b3dd-9f20bce6e622/a95a6929-dd14-4ee8-ba56-f01907789ee2"
 storage_version_token = "1791659728200512"
 content_type = "image/webp"
+
+[[outputs]]
+id = "EdpS0tsEeA1459VJJOvPO"
+uri = "file://generated-artifacts/job-board-five-scenes/contact-sheet.jpg"
+type = "image"
+title = "Munkabörze – az öt új kép"
+description = "Feladat bemutatása, adatok megadása, helyi mesterek értesítése, ajánlatok összehasonlítása és megállapodás."
+logical_id = "b124a218-1d28-4588-b536-9c2bd85df886"
+content_hash = "sha256:f3ec25bb6a98ff5496ceb74dfb4ce7762a38fa23bfddc288d93a20b5343bc0fc"
+size = 86828
+mtime_ms = 1791673787155
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/b124a218-1d28-4588-b536-9c2bd85df886/8869aaa3-785b-4ddc-8d32-125fcbed82db"
+storage_version_token = "1791674382842737"
+content_type = "image/jpeg"

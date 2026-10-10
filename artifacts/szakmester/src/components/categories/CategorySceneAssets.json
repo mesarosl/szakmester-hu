@@ -5,19 +5,60 @@
     "logo": "szakmester-magyarorszag-logo.webp",
     "scenes": [
       {
-        "image": "szakmester-magyarorszag-haz-es-lakas-mesterei-1024.webp",
-        "small": "szakmester-magyarorszag-haz-es-lakas-mesterei-640.webp",
-        "thumbnail": "szakmester-magyarorszag-haz-es-lakas-mesterei-valaszto-640.webp"
+        "image": "szakmester-magyarorszag-badogos-1024.webp",
+        "small": "szakmester-magyarorszag-badogos-640.webp",
+        "thumbnail": "szakmester-magyarorszag-badogos-640.webp",
+        "label": "Bádogos",
+        "alt": "Bádogos ereszszegélyt szerel egy lakóház tetején"
       },
       {
-        "image": "szakmester-magyarorszag-autoszerelo-gumis-karosszerias-1024.webp",
-        "small": "szakmester-magyarorszag-autoszerelo-gumis-karosszerias-640.webp",
-        "thumbnail": "szakmester-magyarorszag-autoszerelo-gumis-karosszerias-valaszto-640.webp"
+        "image": "szakmester-magyarorszag-burkolo-1024.webp",
+        "small": "szakmester-magyarorszag-burkolo-640.webp",
+        "thumbnail": "szakmester-magyarorszag-burkolo-640.webp",
+        "label": "Burkoló",
+        "alt": "Burkoló kerámialapokat rak egy otthoni fürdőszobában"
       },
       {
-        "image": "szakmester-magyarorszag-korrepetitor-bebiszitter-kutyaszitter-1024.webp",
-        "small": "szakmester-magyarorszag-korrepetitor-bebiszitter-kutyaszitter-640.webp",
-        "thumbnail": "szakmester-magyarorszag-korrepetitor-bebiszitter-kutyaszitter-valaszto-640.webp"
+        "image": "szakmester-magyarorszag-festo-1024.webp",
+        "small": "szakmester-magyarorszag-festo-640.webp",
+        "thumbnail": "szakmester-magyarorszag-festo-640.webp",
+        "label": "Festő",
+        "alt": "Festő beltéri falat fest egy lakásban"
+      },
+      {
+        "image": "szakmester-magyarorszag-gumiszerelo-1024.webp",
+        "small": "szakmester-magyarorszag-gumiszerelo-640.webp",
+        "thumbnail": "szakmester-magyarorszag-gumiszerelo-640.webp",
+        "label": "Gumitechnikus",
+        "alt": "Gumitechnikus kereket szerel egy gumiszervizben"
+      },
+      {
+        "image": "szakmester-magyarorszag-autoszerelo-1024.webp",
+        "small": "szakmester-magyarorszag-autoszerelo-640.webp",
+        "thumbnail": "szakmester-magyarorszag-autoszerelo-640.webp",
+        "label": "Autószerelő",
+        "alt": "Autószerelő egy autó nyitott motorháztetején dolgozik"
+      },
+      {
+        "image": "szakmester-magyarorszag-korrepetitor-1024.webp",
+        "small": "szakmester-magyarorszag-korrepetitor-640.webp",
+        "thumbnail": "szakmester-magyarorszag-korrepetitor-640.webp",
+        "label": "Korrepetitor",
+        "alt": "Korrepetitor egy diáknak segít tanulni"
+      },
+      {
+        "image": "szakmester-magyarorszag-gyermekfelugyelo-1024.webp",
+        "small": "szakmester-magyarorszag-gyermekfelugyelo-640.webp",
+        "thumbnail": "szakmester-magyarorszag-gyermekfelugyelo-640.webp",
+        "label": "Bébiszitter",
+        "alt": "Bébiszitter mesekönyvet olvas egy kisgyermekkel"
+      },
+      {
+        "image": "szakmester-magyarorszag-kutyaszitter-1024.webp",
+        "small": "szakmester-magyarorszag-kutyaszitter-640.webp",
+        "thumbnail": "szakmester-magyarorszag-kutyaszitter-640.webp",
+        "label": "Kutyaszitter",
+        "alt": "Kutyaszitter kutyát sétáltat egy lakónegyedben"
       }
     ]
   }

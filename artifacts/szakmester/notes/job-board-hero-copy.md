@@ -1,5 +1,9 @@
 # Munkabörze explanatory hero compatibility widget v1
 
+Az öt jóváhagyott munkafeladási jelenet bekerült: feladat fotózása, adatok megadása, helyi mester értesítése, ajánlatok összehasonlítása, megállapodás. Külön optimalizált WebP-fájlok nagy és kis méretben; a közös főoldali hero-képeket nem írjuk felül. A megjelenő szöveg, az útmutató, a kereső és a szüneteltetés változatlan. Az új magyarázó szöveg külön, a képek után készül.
+
+A nyelvet pontos országdomain, az előnézeti országútvonal és szabályos nyelvkód határozza meg. A fejlesztői `.dev` címben szereplő `de` nem német nyelvjelzés. A magyar Munkabörze magyar marad; a fotók és a meglévő tájékoztató ebben a nyelvjavításban nem változtak.
+
 ## Betöltési javítás
 Az eredeti képek és CSS változatlanok. A stíluslap és az aszinkron segédscript a HTML-fejléc elején indul; a saját slider az első rajzolás előtt, a React DOM-frissítése után kerül be. Az oszlop és a nagy kép egyazon URL-t használ, nem két CSS-háttérréteget. A kiadó országonként ellenőrzi a meglévő képfájlokat, így a tartalék csak ott szerepel, ahol az eredeti hiányzik. Adminhoz és adatokhoz nem nyúl.
 

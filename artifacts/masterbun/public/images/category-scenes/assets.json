@@ -5,19 +5,60 @@
     "logo": "masterbun-romania-logo.webp",
     "scenes": [
       {
-        "image": "masterbun-romania-casa-si-locuinta-mesteri-1024.webp",
-        "small": "masterbun-romania-casa-si-locuinta-mesteri-640.webp",
-        "thumbnail": "masterbun-romania-casa-si-locuinta-mesteri-previzualizare-640.webp"
+        "image": "masterbun-romania-tinichigiu-1024.webp",
+        "small": "masterbun-romania-tinichigiu-640.webp",
+        "thumbnail": "masterbun-romania-tinichigiu-640.webp",
+        "label": "Tinichigiu",
+        "alt": "Tinichigiul montează o jgheabă la o casă"
       },
       {
-        "image": "masterbun-romania-mecanic-vulcanizator-tinichigiu-auto-1024.webp",
-        "small": "masterbun-romania-mecanic-vulcanizator-tinichigiu-auto-640.webp",
-        "thumbnail": "masterbun-romania-mecanic-vulcanizator-tinichigiu-auto-previzualizare-640.webp"
+        "image": "masterbun-romania-faiantar-1024.webp",
+        "small": "masterbun-romania-faiantar-640.webp",
+        "thumbnail": "masterbun-romania-faiantar-640.webp",
+        "label": "Faianțar",
+        "alt": "Faianțarul montează plăci ceramice într-o baie"
       },
       {
-        "image": "masterbun-romania-meditator-bona-ingrijitor-caini-1024.webp",
-        "small": "masterbun-romania-meditator-bona-ingrijitor-caini-640.webp",
-        "thumbnail": "masterbun-romania-meditator-bona-ingrijitor-caini-previzualizare-640.webp"
+        "image": "masterbun-romania-zugrav-1024.webp",
+        "small": "masterbun-romania-zugrav-640.webp",
+        "thumbnail": "masterbun-romania-zugrav-640.webp",
+        "label": "Zugrav",
+        "alt": "Zugravul vopsește un perete interior într-un apartament"
+      },
+      {
+        "image": "masterbun-romania-vulcanizator-1024.webp",
+        "small": "masterbun-romania-vulcanizator-640.webp",
+        "thumbnail": "masterbun-romania-vulcanizator-640.webp",
+        "label": "Vulcanizator",
+        "alt": "Vulcanizatorul schimbă o roată într-un atelier"
+      },
+      {
+        "image": "masterbun-romania-mecanic-auto-1024.webp",
+        "small": "masterbun-romania-mecanic-auto-640.webp",
+        "thumbnail": "masterbun-romania-mecanic-auto-640.webp",
+        "label": "Mecanic auto",
+        "alt": "Mecanicul lucrează la motorul deschis al unei mașini"
+      },
+      {
+        "image": "masterbun-romania-meditator-1024.webp",
+        "small": "masterbun-romania-meditator-640.webp",
+        "thumbnail": "masterbun-romania-meditator-640.webp",
+        "label": "Meditator",
+        "alt": "Meditatorul ajută un elev să învețe"
+      },
+      {
+        "image": "masterbun-romania-bona-1024.webp",
+        "small": "masterbun-romania-bona-640.webp",
+        "thumbnail": "masterbun-romania-bona-640.webp",
+        "label": "Bonă",
+        "alt": "Bona citește o carte ilustrată unui copil"
+      },
+      {
+        "image": "masterbun-romania-ingrijitor-caini-1024.webp",
+        "small": "masterbun-romania-ingrijitor-caini-640.webp",
+        "thumbnail": "masterbun-romania-ingrijitor-caini-640.webp",
+        "label": "Îngrijitor de câini",
+        "alt": "Îngrijitorul plimbă un câine într-un cartier"
       }
     ]
   }

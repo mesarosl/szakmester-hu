@@ -1,325 +1,210 @@
 (function () {
   'use strict';
-  if (window.__categoryScenesSliderV1) return;
-  window.__categoryScenesSliderV1 = true;
+  if (window.__categoryScenesEightV1) return;
+  window.__categoryScenesEightV1 = true;
 
-  var script = document.currentScript;
-  if (!script || !script.src) return;
-  var scriptUrl = new URL(script.src, document.baseURI);
-  var assets = new URL('../images/category-scenes/', scriptUrl);
-  var cssUrl = new URL('../css/category-scenes-slider.css?v=category-scenes-8', scriptUrl).href;
-  var imageCatalog = null;
-  function sceneImage(filename) {
-    var url = new URL(filename, assets);
-    url.searchParams.set('v', 'category-scenes-7');
+  var script = document.currentScript || document.querySelector('script[src*="category-scenes-slider.js"]');
+  if (!script) return;
+  var scriptUrl = new URL(script.src || document.baseURI, document.baseURI);
+  var assetsUrl = new URL('../images/category-scenes/', scriptUrl);
+  var cssUrl = new URL('../css/category-scenes-slider.css?v=category-scenes-eight-10', scriptUrl).href;
+  var manifest = null;
+  var mount = null;
+  var timer = 0;
+  var artTag = document.querySelector('script[data-category-scenes-art]');
+
+  function inlineArtwork() {
+    if (!artTag) return null;
+    var raw = artTag.getAttribute('data-category-scenes-art');
+    if (!raw || raw === 'true') raw = artTag.textContent || '';
+    try { return JSON.parse(raw); } catch (error) {
+      try { return JSON.parse(artTag.textContent || ''); } catch (ignored) { return null; }
+    }
+  }
+  function imageUrl(name) {
+    var url = new URL(name, assetsUrl);
+    url.searchParams.set('v', 'category-scenes-eight-9');
     return url.href;
   }
-  var styleId = 'category-scenes-slider-style';
-  if (!document.getElementById(styleId)) {
-    var style = document.createElement('link');
-    style.id = styleId;
-    style.rel = 'stylesheet';
-    style.href = cssUrl;
-    document.head.appendChild(style);
+  function addStyle() {
+    var existing = document.getElementById('category-scenes-slider-style');
+    if (existing) {
+      if (existing.href !== cssUrl) existing.href = cssUrl;
+      return;
+    }
+    var link = document.createElement('link');
+    link.id = 'category-scenes-slider-style';
+    link.rel = 'stylesheet';
+    link.href = cssUrl;
+    document.head.appendChild(link);
   }
-  // Existing live React bundles can append their older stylesheet after this
-  // public loader. Keep those marked links on the same reviewed layout version.
   function syncReactStyles() {
     document.querySelectorAll('link[data-category-scenes-style]').forEach(function (link) {
       if (link.href !== cssUrl) link.href = cssUrl;
     });
   }
   syncReactStyles();
-  new MutationObserver(syncReactStyles).observe(document.head, { childList: true });
-
-  var catalog = {
-    hu: {
-      labels: ['Ház és lakás', 'Autó', 'Egyéb'],
-      title: 'Találja meg a megfelelő szakembert',
-      captions: [
-        'Bádogos, burkoló, festő – és még több szakma a kategóriában.',
-        'Autószerelő, gumis, karosszériás – és még több szakma a kategóriában.',
-        'Korrepetitor, bébiszitter, kutyaszitter – és még több szakma a kategóriában.'
-      ],
-      aria: 'Válasszon munkaterületet', group: 'Munkaterület kiválasztása', pause: 'Diavetítés szüneteltetése', resume: 'Diavetítés folytatása', pauseText: 'Szünet', resumeText: 'Folytatás'
-    },
-    de: {
-      labels: ['Haus & Wohnung', 'Auto', 'Sonstiges'],
-      title: 'Finden Sie den passenden Fachbetrieb',
-      captions: ['Klempner, Fliesenleger, Maler – und weitere Berufe in dieser Kategorie.', 'Mechaniker, Reifentechniker, Karosseriebauer – und weitere Berufe in dieser Kategorie.', 'Nachhilfelehrer, Babysitter, Hundesitter – und weitere Berufe in dieser Kategorie.'],
-      aria: 'Arbeitsbereich auswählen', group: 'Arbeitsbereich auswählen', pause: 'Diashow anhalten', resume: 'Diashow fortsetzen', pauseText: 'Pause', resumeText: 'Weiter'
-    },
-    pl: {
-      labels: ['Dom i mieszkanie', 'Samochód', 'Pozostałe'],
-      title: 'Znajdź odpowiedniego fachowca',
-      captions: ['Blacharz, glazurnik, malarz – i więcej zawodów w tej kategorii.', 'Mechanik, wulkanizator, blacharz samochodowy – i więcej zawodów w tej kategorii.', 'Korepetytor, opiekunka, petsitter – i więcej zawodów w tej kategorii.'],
-      aria: 'Wybierz rodzaj prac', group: 'Wybierz rodzaj prac', pause: 'Wstrzymaj pokaz', resume: 'Wznów pokaz', pauseText: 'Pauza', resumeText: 'Wznów'
-    },
-    ro: {
-      labels: ['Casă și locuință', 'Auto', 'Altele'],
-      title: 'Găsiți specialistul potrivit',
-      captions: ['Tinichigiu, faianțar, zugrav – și mai multe meserii în această categorie.', 'Mecanic, vulcanizator, tinichigiu auto – și mai multe meserii în această categorie.', 'Meditator, bonă, îngrijitor de câini – și mai multe meserii în această categorie.'],
-      aria: 'Alegeți domeniul de lucru', group: 'Alegeți domeniul de lucru', pause: 'Opriți prezentarea', resume: 'Reluați prezentarea', pauseText: 'Pauză', resumeText: 'Reluați'
-    },
-    nl: {
-      labels: ['Huis & woning', 'Auto', 'Overig'],
-      title: 'Vind de juiste vakman',
-      captions: ['Loodgieter, tegelzetter, schilder – en meer beroepen in deze categorie.', 'Monteur, bandenspecialist, schadehersteller – en meer beroepen in deze categorie.', 'Bijlesdocent, oppas, hondenoppas – en meer beroepen in deze categorie.'],
-      aria: 'Kies een werkgebied', group: 'Kies een werkgebied', pause: 'Diavoorstelling pauzeren', resume: 'Diavoorstelling hervatten', pauseText: 'Pauze', resumeText: 'Verder'
-    },
-    it: {
-      labels: ['Casa e abitazione', 'Auto', 'Altro'],
-      title: 'Trova il professionista giusto',
-      captions: ['Lattoniere, piastrellista, imbianchino – e altri mestieri nella categoria.', 'Meccanico, gommista, carrozziere – e altri mestieri nella categoria.', 'Tutor, babysitter, dog sitter – e altri mestieri nella categoria.'],
-      aria: 'Scegli un settore', group: 'Scegli un settore', pause: 'Metti in pausa la presentazione', resume: 'Riprendi la presentazione', pauseText: 'Pausa', resumeText: 'Riprendi'
-    },
-    srLatn: {
-      labels: ['Kuća i stan', 'Automobil', 'Ostalo'],
-      title: 'Pronađite pravog majstora',
-      captions: ['Limar, keramičar, moler – i još zanimanja u ovoj kategoriji.', 'Automehaničar, vulkanizer, autolimar – i još zanimanja u ovoj kategoriji.', 'Instruktor, bebisiter, čuvar pasa – i još zanimanja u ovoj kategoriji.'],
-      aria: 'Izaberite oblast rada', group: 'Izaberite oblast rada', pause: 'Pauziraj prikaz', resume: 'Nastavi prikaz', pauseText: 'Pauza', resumeText: 'Nastavi'
-    },
-    srCyrl: {
-      labels: ['Кућа и стан', 'Аутомобил', 'Остало'],
-      title: 'Пронађите правог мајстора',
-      captions: ['Лимар, керамичар, молер – и још занимања у овој категорији.', 'Аутомеханичар, вулканизер, аутолимар – и још занимања у овој категорији.', 'Инструктор, бебиситер, чувар паса – и још занимања у овој категорији.'],
-      aria: 'Изаберите област рада', group: 'Изаберите област рада', pause: 'Паузирај приказ', resume: 'Настави приказ', pauseText: 'Пауза', resumeText: 'Настави'
-    },
-    hr: {
-      labels: ['Kuća i stan', 'Automobil', 'Ostalo'],
-      title: 'Pronađite pravog stručnjaka',
-      captions: ['Limar, keramičar, soboslikar – i još zanimanja u ovoj kategoriji.', 'Automehaničar, vulkanizer, autolimar – i još zanimanja u ovoj kategoriji.', 'Instruktor, dadilja, čuvar pasa – i još zanimanja u ovoj kategoriji.'],
-      aria: 'Odaberite područje rada', group: 'Odaberite područje rada', pause: 'Pauziraj prikaz', resume: 'Nastavi prikaz', pauseText: 'Pauza', resumeText: 'Nastavi'
-    }
-  };
-  var altTexts = {
-    hu: ['Tetőfedő cserepeket és bádogos szegélyt illeszt egy családi házon', 'Autószerelő kipufogót javít egy emelőn álló autó alatt', 'Korrepetitor segít egy diáknak otthoni tanulás közben'],
-    de: ['Dachdecker verlegt Dachziegel an einem Wohnhaus', 'Mechaniker repariert den Auspuff eines angehobenen Autos', 'Nachhilfelehrerin unterstützt ein Kind beim Lernen'],
-    pl: ['Dekarz układa dachówki na domu', 'Mechanik naprawia układ wydechowy samochodu', 'Korepetytor pomaga dziecku w nauce'],
-    ro: ['Acoperișar montează țigle pe o casă', 'Mecanic repară evacuarea unei mașini ridicate', 'Meditator ajută un elev să învețe'],
-    nl: ['Dakdekker legt dakpannen op een woonhuis', 'Monteur repareert de uitlaat van een opgeheven auto', 'Bijlesdocent helpt een leerling met huiswerk'],
-    it: ['Un copritetto posa tegole su una casa', 'Meccanico ripara lo scarico di un’auto sollevata', 'Un tutor aiuta uno studente con i compiti'],
-    sr: ['Krovopokrivač postavlja crep na kuću', 'Mehaničar popravlja auspuh podignutog automobila', 'Instruktor pomaže učeniku pri učenju'],
-    hr: ['Krovopokrivač postavlja crijep na kuću', 'Mehaničar popravlja ispušni sustav podignutog automobila', 'Instruktor pomaže učeniku pri učenju']
-  };
-  var headingTokens = /mesters[eé]gek|szakm[aá]k|berufe|handwerker|fachbetrieb|fachleute|zawod[yó]w|specjali[sś]t[oó]w|profesioni[sș]ti|meseria[sș]i|vakmensen|beroepen|professionisti|mest[eè]ri|majstor[a-zа-яё]*|stru[čc]njak[a-z]*|usluge|services|kategorie\s+fach|op[ćc]e\s+usluge|odaberite\s+majstora|finde\s+handwerker|fachleute\s+finden|занат|мајстор|мајстори|услуг|стручњак/i;
-  var searchTokens = /keres[eé]s|szakma|suche|beruf|profession|wyszuk|szukaj|căut|cauta|zoeken|zoek|cerca|ricerca|pretr[aá]|traži|traz[iž]|поиск|занима|професи|претра|мајстор/i;
-  var observer;
-  var debounceTimer = 0;
-  var cycleTimer = 0;
-  var activeMount = null;
-  function updateViewport() {
-    document.documentElement.style.setProperty('--category-scenes-page-width', document.documentElement.clientWidth + 'px');
-  }
-  updateViewport();
-  window.addEventListener('resize', updateViewport);
-
+  var styleObserver = new MutationObserver(syncReactStyles);
+  styleObserver.observe(document.head, { childList: true });
   function language() {
     var lang = (document.documentElement.lang || '').toLowerCase();
     var host = location.hostname.toLowerCase();
-    var path = (location.pathname + location.hash).toLowerCase();
-    if (/(?:^|[.-])fachmeister|fachmeister/.test(host + path) || lang.indexOf('de') === 0) return 'de';
+    var route = (location.pathname + location.hash).toLowerCase();
+    if (/fachmeister/.test(host) || lang.indexOf('de') === 0) return 'de';
     if (/dobrymistrz|\.pl(?:$|:)/.test(host) || lang.indexOf('pl') === 0) return 'pl';
     if (/masterbun|\.ro(?:$|:)/.test(host) || lang.indexOf('ro') === 0) return 'ro';
     if (/werkbijons|werbijon|\.nl(?:$|:)/.test(host) || lang.indexOf('nl') === 0) return 'nl';
-    if (/mastrolavoro|\.it(?:$|:)/.test(host) || lang.indexOf('it') === 0) return 'it';
-    if (/mojmajstor\.eu$|\.rs$/.test(host) && !/(?:^|\/)hr(?:\/|$)/.test(path)) {
-      return /(?:ћир|cyril|cir|sr-cyrl)/i.test(path + ' ' + lang) || /[А-Яа-яЉЊЋЂЏ]/.test(document.body.textContent.slice(0, 3000)) ? 'srCyrl' : 'srLatn';
-    }
-    if (/\.hr(?:$|:)/.test(host) || lang.indexOf('hr') === 0 || /(?:^|\/)hr(?:\/|$)/.test(path)) return 'hr';
-    if (/mojmajstor|\.rs(?:$|:)/.test(host) || lang.indexOf('sr') === 0) {
-      return /(?:ћир|cyril|cir|sr-cyrl)/i.test(path + ' ' + lang) || /[А-Яа-яЉЊЋЂЏ]/.test(document.body.textContent.slice(0, 3000)) ? 'srCyrl' : 'srLatn';
+    if (/mojmajstor|\.rs(?:$|:)/.test(host) || lang.indexOf('sr') === 0 || lang.indexOf('hr') === 0 || /(?:^|\/)hr(?:\/|$)/.test(route)) {
+      if (/(?:^|\/)(?:sr|rs|sr-cyrl)(?:\/|$)/.test(route)) {
+        return /(?:ћир|cyril|cir|sr-cyrl)/i.test(route + ' ' + lang) ? 'srCyrl' : 'srLatn';
+      }
+      if (/\.hr(?:$|:)/.test(host) || lang.indexOf('hr') === 0 || /(?:^|\/)hr(?:\/|$)/.test(route)) return 'hr';
+      return /(?:ћир|cyril|cir|sr-cyrl)/i.test(route + ' ' + lang) || /[А-Яа-яЉЊЋЂЏ]/.test((document.body ? document.body.textContent : '').slice(0, 1500)) ? 'srCyrl' : 'srLatn';
     }
     return 'hu';
   }
-
-  function isCategoryLanding() {
+  function copyFor(key) {
+    var copies = {
+      hu: { eyebrow: 'Találja meg a megfelelő szakembert', aria: 'Válasszon szakmát', group: 'Szakma kiválasztása', pause: 'Diavetítés szüneteltetése', resume: 'Diavetítés folytatása', pauseText: 'Szünet', resumeText: 'Folytatás', captions: ['Szegélyezés és ereszmunka családi házakon.','Precíz csempézés fürdőszobákban és otthonokban.','Tiszta, gondos festés minden helyiségben.','Gumicsere és kerékszerviz a műhelyben.','Átvizsgálás és javítás a motorháztető alatt.','Személyre szabott segítség a tanuláshoz.','Figyelmes gyermekfelügyelet a család otthonában.','Megbízható kutyasétáltatás a környéken.'] },
+      de: { eyebrow: 'Finden Sie den passenden Fachbetrieb', aria: 'Wählen Sie einen Beruf', group: 'Beruf auswählen', pause: 'Diashow anhalten', resume: 'Diashow fortsetzen', pauseText: 'Pause', resumeText: 'Weiter', captions: ['Dachrinnen und Blech arbeiten am Wohnhaus.','Präzise Fliesenarbeiten für Bad und Zuhause.','Saubere, sorgfältige Anstriche für jeden Raum.','Reifenwechsel und Radservice in der Werkstatt.','Prüfung und Reparatur direkt am Motor.','Individuelle Unterstützung beim Lernen.','Aufmerksame Kinderbetreuung im Familienalltag.','Zuverlässige Spaziergänge und Betreuung für Hunde.'] },
+      pl: { eyebrow: 'Znajdź odpowiedniego fachowca', aria: 'Wybierz zawód', group: 'Wybierz zawód', pause: 'Wstrzymaj pokaz', resume: 'Wznów pokaz', pauseText: 'Pauza', resumeText: 'Wznów', captions: ['Obróbki blacharskie i rynny przy domu.','Precyzyjne układanie płytek w domu i łazience.','Starannie pomalowane ściany w każdym pomieszczeniu.','Wymiana opon i serwis kół w warsztacie.','Diagnostyka i naprawa samochodu pod maską.','Indywidualna pomoc w nauce.','Uważna opieka nad dzieckiem w domu.','Spokojne spacery i opieka nad psem.'] },
+      ro: { eyebrow: 'Găsiți specialistul potrivit', aria: 'Alegeți o meserie', group: 'Alegeți o meserie', pause: 'Opriți prezentarea', resume: 'Reluați prezentarea', pauseText: 'Pauză', resumeText: 'Reluați', captions: ['Lucrări de tinichigerie și jgheaburi pentru locuințe.','Montaj atent de faianță și gresie în locuință.','Vopsire îngrijită pentru fiecare cameră.','Schimb de anvelope și service pentru roți.','Diagnosticare și reparații la motor.','Ajutor individual pentru învățare.','Îngrijire atentă a copiilor acasă.','Plimbări și îngrijire de încredere pentru câini.'] },
+      nl: { eyebrow: 'Vind de juiste vakman', aria: 'Kies een beroep', group: 'Kies een beroep', pause: 'Diavoorstelling pauzeren', resume: 'Diavoorstelling hervatten', pauseText: 'Pauze', resumeText: 'Verder', captions: ['Dakgoten en plaatwerk voor woningen.','Vakkundig tegelwerk in badkamer en huis.','Netjes geschilderde muren in elke kamer.','Banden wisselen en wielservice in de werkplaats.','Diagnose en reparatie onder de motorkap.','Persoonlijke hulp bij het leren.','Aandachtige kinderopvang bij gezinnen thuis.','Betrouwbare wandelingen en zorg voor honden.'] },
+      srLatn: { eyebrow: 'Pronađite pravog majstora', aria: 'Izaberite zanimanje', group: 'Izaberite zanimanje', pause: 'Pauziraj prikaz', resume: 'Nastavi prikaz', pauseText: 'Pauza', resumeText: 'Nastavi', captions: ['Oluci i limarski radovi na kućama.','Precizno postavljanje pločica u domu.','Pažljivo krečenje i farbanje prostorija.','Zamena guma i servis točkova.','Dijagnostika i popravke ispod haube.','Individualna pomoć pri učenju.','Pažljivo čuvanje dece u porodičnom domu.','Pouzdano šetanje i čuvanje pasa.'] },
+      srCyrl: { eyebrow: 'Пронађите правог мајстора', aria: 'Изаберите занимање', group: 'Изаберите занимање', pause: 'Паузирај приказ', resume: 'Настави приказ', pauseText: 'Пауза', resumeText: 'Настави', captions: ['Олуци и лимарски радови на кућама.','Прецизно постављање плочица у дому.','Пажљиво кречење и фарбање просторија.','Замена гума и сервис точкова.','Дијагностика и поправке испод хаубе.','Индивидуална помоћ при учењу.','Пажљиво чување деце у породичном дому.','Поуздано шетање и чување паса.'] },
+      hr: { eyebrow: 'Pronađite pravog stručnjaka', aria: 'Odaberite zanimanje', group: 'Odaberite zanimanje', pause: 'Pauziraj prikaz', resume: 'Nastavi prikaz', pauseText: 'Pauza', resumeText: 'Nastavi', captions: ['Oluci i limarski radovi na kućama.','Precizno postavljanje pločica u domu.','Pažljivo bojanje i ličenje prostorija.','Zamjena guma i servis kotača.','Dijagnostika i popravci ispod poklopca motora.','Individualna pomoć pri učenju.','Pažljivo čuvanje djece u obiteljskom domu.','Pouzdane šetnje i briga za pse.'] }
+    };
+    return copies[key] || copies.hu;
+  }
+  function categoryRoute() {
     var route = location.hash.indexOf('#/') === 0 ? location.hash.slice(1).split('?')[0] : location.pathname;
-    route = route.replace(/\/+$/, '').replace(/^\/(?:szakmester|fachmeister|mojmajstor|masterbun|dobrymistrz|werkbijons|mastrolavoro)(?=\/)/, '');
-    return /^\/(?:szakember-kategoria-mester-kategoriak-mestersegek-leirasai|mesterségek|categorii|kategorie|categorieen|categorie|kategorien|kategorije|zanati|berufe|gewerke)$/.test(route);
+    route = route.replace(/\/+$/, '').replace(/^\/(?:szakmester|fachmeister|mojmajstor|masterbun|dobrymistrz|werkbijons)(?=\/)/, '');
+    route = route.replace(/^\/(?:hr|sr|rs|sr-cyrl|at|austria|oesterreich)(?=\/)/i, '');
+    return /^\/(?:szakember-kategoria-mester-kategoriak-mestersegek-leirasai|mesters[eé]gek|categorii|kategorie|categorieen|categorie|kategorien|kategorije|zanati|berufe|gewerke)$/.test(route);
   }
-  function categoryHeading(heading) {
-    return heading.isConnected && !!heading.textContent.trim()
-      && (isCategoryLanding() || !!heading.parentElement.querySelector('svg.lucide-book-open'));
-  }
-  function hasCategorySignature() {
+  function findHeading() {
     var headings = Array.prototype.slice.call(document.querySelectorAll('h1'));
-    return headings.some(function (heading) {
-      if (!heading.isConnected) return false;
-      if (!categoryHeading(heading)) return false;
-      var ancestor = heading.parentElement;
-      for (var depth = 0; ancestor && depth < 7; depth++, ancestor = ancestor.parentElement) {
-        var input = ancestor.querySelector('input[type="search"], input[type="text"], input:not([type])');
-        if (input && (isCategoryLanding() || searchTokens.test((input.getAttribute('placeholder') || '') + ' ' + (input.getAttribute('aria-label') || '') + ' ' + (ancestor.textContent || '')))) return true;
-      }
-      return false;
-    });
-  }
-
-  function findHero() {
-    if (!hasCategorySignature()) return null;
-    var heading = Array.prototype.slice.call(document.querySelectorAll('h1')).find(function (el) {
-      return categoryHeading(el);
-    });
-    if (!heading) return null;
-    var ancestor = heading.parentElement;
-    for (var depth = 0; ancestor && depth < 7; depth++, ancestor = ancestor.parentElement) {
-      var input = ancestor.querySelector('input[type="search"], input[type="text"], input:not([type])');
-      if (!input) continue;
-      // Insert before the entire existing search/tools group, not inside its
-      // flex row. This preserves React ownership across native catalog shells.
-      var fieldWrap = input;
-      while (fieldWrap.parentElement && fieldWrap.parentElement !== ancestor) fieldWrap = fieldWrap.parentElement;
-      if (fieldWrap.contains(heading)) continue;
-      if (fieldWrap && fieldWrap.parentElement) return { hero: ancestor, before: fieldWrap };
-    }
+    if (categoryRoute()) return headings.find(function (el) {
+      return el.isConnected && !el.closest('[data-category-scenes-legacy]');
+    }) || null;
+    // Similar profession words occur on the finder and other pages.
+    // Only the explicitly named category landing may receive this slider.
     return null;
   }
-
-  function stopMount() {
-    if (cycleTimer) window.clearTimeout(cycleTimer);
-    cycleTimer = 0;
-    if (activeMount && activeMount.parentNode) activeMount.parentNode.removeChild(activeMount);
-    activeMount = null;
+  function destroyMount() {
+    if (timer) window.clearTimeout(timer);
+    timer = 0;
+    if (mount && mount.parentNode) mount.parentNode.removeChild(mount);
+    mount = null;
   }
-
-  function render(mount, languageKey, state) {
-    if (!mount.isConnected) return;
-    var copy = catalog[languageKey] || catalog.hu;
-    var artwork = imageCatalog[languageKey];
-    if (!artwork) throw new Error('Missing category artwork for country: ' + languageKey);
-    var visibleName = languageKey === 'srCyrl' ? 'sr' : languageKey === 'srLatn' ? 'sr' : languageKey;
-    var active = state.active;
+  function redraw(state, key, copy, artwork) {
+    var count = artwork.scenes.length;
+    var current = document.activeElement;
+    var focusedIndex = current && mount.contains(current) ? current.getAttribute('data-scene-index') : null;
+    var pauseFocused = current && mount.contains(current) && current.classList.contains('category-scenes__pause');
+    var scene = artwork.scenes[state.active];
     mount.className = 'category-scenes';
-    mount.setAttribute('aria-label', copy.aria);
     mount.setAttribute('role', 'region');
-    mount.innerHTML = '<div class="category-scenes__feature" aria-live="polite" aria-atomic="true">' +
-      [0, 1, 2].map(function (index) {
-        return '<img class="category-scenes__feature-image' + (index === active ? ' is-active' : '') + '" src="' + sceneImage(artwork.scenes[index].image) + '" srcset="' + sceneImage(artwork.scenes[index].small) + ' 640w, ' + sceneImage(artwork.scenes[index].image) + ' 1024w" sizes="(max-width: 600px) 100vw, 760px" alt="' + (index === active ? altTexts[visibleName][index] : '') + '"' + (index !== active ? ' aria-hidden="true"' : '') + ' loading="' + (index === 0 ? 'eager' : 'lazy') + '">';
-      }).join('') +
-      '<div class="category-scenes__shade" aria-hidden="true"></div>' +
-      '<div class="category-scenes__feature-copy"><span class="category-scenes__eyebrow">' + copy.title + '</span><h2>' + copy.labels[active] + '</h2><p>' + copy.captions[active] + '</p></div>' +
-      '<span class="category-scenes__counter" aria-hidden="true">0' + (active + 1) + ' / 03</span></div>' +
-      '<div class="category-scenes__bottom"><div class="category-scenes__selectors" role="group" aria-label="' + copy.group + '">' +
-      copy.labels.map(function (label, index) {
-        return '<button type="button" class="category-scenes__selector' + (index === active ? ' is-active' : '') + '" data-scene-index="' + index + '" aria-pressed="' + (index === active ? 'true' : 'false') + '" aria-label="' + label + ': ' + copy.captions[index] + '">' +
-          '<img src="' + sceneImage(artwork.scenes[index].thumbnail) + '" alt="" aria-hidden="true" loading="eager"><span class="category-scenes__selector-shade" aria-hidden="true"></span><img class="category-scenes__selector-logo" src="' + sceneImage(artwork.logo) + '" alt="" aria-hidden="true"><span class="category-scenes__selector-number" aria-hidden="true">0' + (index + 1) + '</span><strong>' + label + '</strong><span class="category-scenes__selector-caption">' + copy.captions[index] + '</span></button>';
-      }).join('') + '</div>' +
-      '<button type="button" class="category-scenes__pause" aria-label="' + (state.paused ? copy.resume : copy.pause) + '" aria-pressed="' + state.paused + '"><span aria-hidden="true">' + (state.paused ? '▶' : 'Ⅱ') + '</span><span>' + (state.paused ? copy.resumeText : copy.pauseText) + '</span></button></div>';
+    mount.setAttribute('aria-label', copy.aria);
+    var imgs = artwork.scenes.map(function (entry, i) {
+      var alt = entry.alt || entry.altText || entry.label || '';
+      return '<img class="category-scenes__feature-image' + (i === state.active ? ' is-active' : '') + '" src="' + imageUrl(entry.image) + '" srcset="' + imageUrl(entry.small) + ' 640w, ' + imageUrl(entry.image) + ' 1024w" sizes="(max-width: 767px) 100vw, 52vw" alt="' + (i === state.active ? alt : '') + '"' + (i !== state.active ? ' aria-hidden="true"' : '') + ' loading="' + (i === 0 ? 'eager' : 'lazy') + '" width="1024" height="576">';
+    }).join('');
+    var selectors = artwork.scenes.map(function (entry, i) {
+      var label = entry.label || entry.trade || 'Beruf ' + (i + 1);
+      var alt = entry.alt || entry.altText || label;
+      return '<button type="button" class="category-scenes__selector' + (i === state.active ? ' is-active' : '') + '" data-scene-index="' + i + '" aria-pressed="' + (i === state.active) + '" aria-label="' + label + ': ' + alt + '"><img src="' + imageUrl(entry.thumbnail || entry.small) + '" alt="" aria-hidden="true" loading="lazy" width="640" height="360"><span class="category-scenes__selector-shade" aria-hidden="true"></span><img class="category-scenes__selector-logo" src="' + imageUrl(artwork.logo) + '" alt="" aria-hidden="true"><span class="category-scenes__selector-number" aria-hidden="true">' + String(i + 1).padStart(2, '0') + '</span><strong>' + label + '</strong></button>';
+    }).join('');
+    mount.innerHTML = '<div class="category-scenes__feature" aria-live="polite" aria-atomic="true">' + imgs + '<div class="category-scenes__shade" aria-hidden="true"></div><div class="category-scenes__feature-copy"><span class="category-scenes__eyebrow">' + copy.eyebrow + '</span><h2>' + scene.label + '</h2><p>' + copy.captions[state.active % copy.captions.length] + '</p></div><span class="category-scenes__counter" aria-hidden="true">' + String(state.active + 1).padStart(2, '0') + ' / ' + String(count).padStart(2, '0') + '</span></div><div class="category-scenes__bottom"><div class="category-scenes__selectors" role="group" aria-label="' + copy.group + '">' + selectors + '</div><button type="button" class="category-scenes__pause" aria-label="' + (state.paused ? copy.resume : copy.pause) + '" aria-pressed="' + state.paused + '"><span aria-hidden="true">' + (state.paused ? '▶' : 'Ⅱ') + '</span><span>' + (state.paused ? copy.resumeText : copy.pauseText) + '</span></button></div>';
+    var featureLogo = document.createElement('img');
+    featureLogo.className = 'category-scenes__feature-logo';
+    featureLogo.src = imageUrl(artwork.logo);
+    featureLogo.alt = '';
+    featureLogo.setAttribute('aria-hidden', 'true');
+    mount.querySelector('.category-scenes__feature').appendChild(featureLogo);
+    mount.querySelector('.category-scenes__feature').appendChild(mount.querySelector('.category-scenes__pause'));
     mount.classList.toggle('is-paused', state.paused || state.reducedMotion);
+    if (focusedIndex !== null) {
+      var next = mount.querySelector('[data-scene-index="' + focusedIndex + '"]');
+      if (next) next.focus({ preventScroll: true });
+    } else if (pauseFocused) mount.querySelector('.category-scenes__pause').focus({ preventScroll: true });
   }
-
-  function attach(found) {
-    if (document.querySelector('[data-category-scenes-react]')) {
-      stopMount();
-      return;
-    }
-    if (activeMount && activeMount.isConnected && activeMount.parentNode === found.before.parentNode && activeMount.nextSibling === found.before) return;
-    stopMount();
-    if (!found.before.parentNode) return;
-    var mount = document.createElement('section');
+  function attach(heading, key, copy, artwork) {
+    if (document.querySelector('[data-category-scenes-eight]')) { destroyMount(); return; }
+    var target = heading.parentElement;
+    if (!target) return;
+    if (mount && mount.isConnected && mount.parentNode === target && mount === target.firstElementChild) return;
+    destroyMount();
+    var existingOwned = target.querySelector(':scope > [data-category-scenes-legacy]');
+    mount = existingOwned || document.createElement('section');
     mount.setAttribute('data-category-scenes-legacy', '');
-    found.before.parentNode.insertBefore(mount, found.before);
-    activeMount = mount;
-    var languageKey = language();
-    var state = { active: 0, paused: false, reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches, hover: false, focus: false };
-    function scheduleCycle() {
-      if (cycleTimer) window.clearTimeout(cycleTimer);
-      cycleTimer = 0;
+    // Walk to the first content child, explicitly stepping over our own mount;
+    // this keeps observer-driven discovery from treating the slider as its anchor.
+    var anchor = target.firstElementChild;
+    while (anchor && anchor.matches('[data-category-scenes-legacy]')) {
+      anchor = anchor.nextElementSibling;
+    }
+    target.insertBefore(mount, anchor || heading);
+    var media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var state = { active: 0, paused: false, reducedMotion: media.matches, hover: false, focus: false };
+    function schedule() {
+      if (timer) window.clearTimeout(timer);
+      timer = 0;
       mount.classList.toggle('is-paused', state.paused || state.reducedMotion);
-      if (!state.paused && !state.reducedMotion && !state.hover && !state.focus) {
-        cycleTimer = window.setTimeout(function () {
-          state.active = (state.active + 1) % 3;
-          redraw(false);
-        }, 6500);
-      }
+      if (!state.paused && !state.reducedMotion && !state.hover && !state.focus) timer = window.setTimeout(function () {
+        state.active = (state.active + 1) % artwork.scenes.length;
+        draw();
+      }, 6500);
     }
-    function redraw(restoreFocus) {
-      var currentFocus = document.activeElement;
-      var restoreIndex = currentFocus && mount.contains(currentFocus) ? currentFocus.getAttribute('data-scene-index') : null;
-      var restorePause = currentFocus && mount.contains(currentFocus) && currentFocus.classList.contains('category-scenes__pause');
-      render(mount, languageKey, state);
-      if (restoreFocus) {
-        var nextFocus = restorePause ? mount.querySelector('.category-scenes__pause') :
-          restoreIndex !== null ? mount.querySelector('[data-scene-index="' + restoreIndex + '"]') : null;
-        if (nextFocus) nextFocus.focus({ preventScroll: true });
-      }
-      scheduleCycle();
-    }
+    function draw() { redraw(state, key, copy, artwork); schedule(); }
     mount.addEventListener('click', function (event) {
       var button = event.target.closest('button');
       if (!button || !mount.contains(button)) return;
       if (button.hasAttribute('data-scene-index')) state.active = Number(button.getAttribute('data-scene-index'));
       else if (button.classList.contains('category-scenes__pause')) state.paused = !state.paused;
-      redraw(true);
+      draw();
     });
     mount.addEventListener('keydown', function (event) {
-      var target = event.target.closest('button[data-scene-index]');
-      if (!target) return;
-      if (event.key === 'ArrowRight') { event.preventDefault(); state.active = (state.active + 1) % 3; redraw(true); }
-      else if (event.key === 'ArrowLeft') { event.preventDefault(); state.active = (state.active + 2) % 3; redraw(true); }
-      else if (event.key === 'Home') { event.preventDefault(); state.active = 0; redraw(true); }
-      else if (event.key === 'End') { event.preventDefault(); state.active = 2; redraw(true); }
+      if (event.target.closest('button[data-scene-index]')) {
+        if (event.key === 'ArrowRight') { event.preventDefault(); state.active = (state.active + 1) % artwork.scenes.length; draw(); }
+        else if (event.key === 'ArrowLeft') { event.preventDefault(); state.active = (state.active + artwork.scenes.length - 1) % artwork.scenes.length; draw(); }
+        else if (event.key === 'Home') { event.preventDefault(); state.active = 0; draw(); }
+        else if (event.key === 'End') { event.preventDefault(); state.active = artwork.scenes.length - 1; draw(); }
+      }
     });
-    mount.addEventListener('mouseenter', function () { state.hover = true; scheduleCycle(); });
-    mount.addEventListener('mouseleave', function () { state.hover = false; scheduleCycle(); });
-    mount.addEventListener('focusin', function () { state.focus = true; scheduleCycle(); });
-    mount.addEventListener('focusout', function (event) {
-      if (!mount.contains(event.relatedTarget)) { state.focus = false; scheduleCycle(); }
-    });
-    var media = window.matchMedia('(prefers-reduced-motion: reduce)');
-    var motion = function () { state.reducedMotion = media.matches; scheduleCycle(); };
-    if (media.addEventListener) media.addEventListener('change', motion);
-    redraw(false);
-    mount.__categorySceneDispose = function () {
-      if (media.removeEventListener) media.removeEventListener('change', motion);
-      if (cycleTimer) window.clearTimeout(cycleTimer);
-      cycleTimer = 0;
-    };
+    mount.addEventListener('mouseenter', function () { state.hover = true; schedule(); });
+    mount.addEventListener('mouseleave', function () { state.hover = false; schedule(); });
+    mount.addEventListener('focusin', function () { state.focus = true; schedule(); });
+    mount.addEventListener('focusout', function (event) { if (!mount.contains(event.relatedTarget)) { state.focus = false; schedule(); } });
+    function motionChanged() { state.reducedMotion = media.matches; schedule(); }
+    if (media.addEventListener) media.addEventListener('change', motionChanged);
+    mount.__dispose = function () { if (media.removeEventListener) media.removeEventListener('change', motionChanged); if (timer) window.clearTimeout(timer); timer = 0; };
+    draw();
   }
-
   function update() {
-    debounceTimer = 0;
-    if (!imageCatalog) return;
-    updateViewport();
-    var found = findHero();
-    if (!found) {
-      if (activeMount && !document.querySelector('[data-category-scenes-react]')) stopMount();
-      return;
-    }
-    if (document.querySelector('[data-category-scenes-react]')) {
-      stopMount();
-      return;
-    }
-    attach(found);
+    addStyle();
+    var key = language();
+    if (!manifest || !manifest[key]) return;
+    if (document.querySelector('[data-category-scenes-eight]')) { destroyMount(); return; }
+    var heading = findHeading();
+    if (!heading) { destroyMount(); return; }
+    attach(heading, key, copyFor(key), manifest[key]);
   }
-  function schedule() {
-    if (debounceTimer) window.clearTimeout(debounceTimer);
-    debounceTimer = window.setTimeout(update, 90);
-  }
-  stopMount = (function (original) {
-    return function () {
-      if (activeMount && activeMount.__categorySceneDispose) activeMount.__categorySceneDispose();
-      original();
-    };
-  })(stopMount);
-  observer = new MutationObserver(schedule);
+  var originalDestroy = destroyMount;
+  destroyMount = function () {
+    if (mount && mount.__dispose) mount.__dispose();
+    originalDestroy();
+  };
+  var supplied = inlineArtwork();
+  if (supplied) manifest = supplied;
+  var observer = new MutationObserver(update);
   observer.observe(document.documentElement, { childList: true, subtree: true });
-  window.addEventListener('popstate', schedule);
-  window.addEventListener('hashchange', schedule);
-  window.addEventListener('pagehide', function () {
-    window.removeEventListener('resize', updateViewport);
-    observer.disconnect();
-    if (debounceTimer) window.clearTimeout(debounceTimer);
-    stopMount();
-  }, { once: true });
-  fetch(new URL('assets.json?v=category-scenes-7', assets).href)
-    .then(function (response) {
-      if (!response.ok) throw new Error('Category artwork manifest HTTP ' + response.status);
-      return response.json();
-    }).then(function (manifest) {
-      if (!manifest[language()]) throw new Error('Missing country category artwork');
-      imageCatalog = manifest;
-      update();
-    }).catch(function (error) { console.error('Category slider artwork failed:', error.message); });
+  window.addEventListener('popstate', update);
+  window.addEventListener('hashchange', update);
+  window.addEventListener('pagehide', function () { observer.disconnect(); styleObserver.disconnect(); destroyMount(); }, { once: true });
+  if (manifest) update();
+  else fetch(new URL('assets.json?v=category-scenes-eight-9', assetsUrl).href)
+    .then(function (response) { if (!response.ok) throw new Error('Category artwork manifest HTTP ' + response.status); return response.json(); })
+    .then(function (data) { manifest = data; update(); })
+    .catch(function (error) { console.error('Category slider artwork failed:', error.message); });
 })();

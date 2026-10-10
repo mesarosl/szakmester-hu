@@ -4,35 +4,23 @@ import artworkManifest from "./CategorySceneAssets.json";
 
 const base = import.meta.env.BASE_URL;
 const artwork = artworkManifest.hu;
-const scenes = [
-  {
-    id: "house",
-    label: "Ház és lakás",
-    caption: "Bádogos, burkoló, festő – és még több szakma a kategóriában.",
-    image: `${base}images/category-scenes/${artwork.scenes[0].image}?v=category-scenes-7`,
-    imageSmall: `${base}images/category-scenes/${artwork.scenes[0].small}?v=category-scenes-7`,
-    thumbnail: `${base}images/category-scenes/${artwork.scenes[0].thumbnail}?v=category-scenes-7`,
-    alt: "Bádogos ereszt szerel, burkoló csempét rak, a háttérben festenek, redőnyt szerelnek és ablakot mosnak",
-  },
-  {
-    id: "auto",
-    label: "Autó",
-    caption: "Autószerelő, gumis, karosszériás – és még több szakma a kategóriában.",
-    image: `${base}images/category-scenes/${artwork.scenes[1].image}?v=category-scenes-7`,
-    imageSmall: `${base}images/category-scenes/${artwork.scenes[1].small}?v=category-scenes-7`,
-    thumbnail: `${base}images/category-scenes/${artwork.scenes[1].thumbnail}?v=category-scenes-7`,
-    alt: "Gumicsere a műhely előterében és kipufogószerelés az emelőn álló autón",
-  },
-  {
-    id: "other",
-    label: "Egyéb",
-    caption: "Korrepetitor, bébiszitter, kutyaszitter – és még több szakma a kategóriában.",
-    image: `${base}images/category-scenes/${artwork.scenes[2].image}?v=category-scenes-7`,
-    imageSmall: `${base}images/category-scenes/${artwork.scenes[2].small}?v=category-scenes-7`,
-    thumbnail: `${base}images/category-scenes/${artwork.scenes[2].thumbnail}?v=category-scenes-7`,
-    alt: "Közös tanulás egy gyermekkel, gyermekfelügyelet és kutyagondozás",
-  },
-] as const;
+const tradeCaptions = [
+  "Szegélyezés és ereszmunka családi házakon.",
+  "Precíz csempézés fürdőszobákban és otthonokban.",
+  "Tiszta, gondos festés minden helyiségben.",
+  "Gumicsere és kerékszerviz a műhelyben.",
+  "Átvizsgálás és javítás a motorháztető alatt.",
+  "Személyre szabott segítség a tanuláshoz.",
+  "Figyelmes gyermekfelügyelet a család otthonában.",
+  "Megbízható kutyasétáltatás a környéken.",
+];
+const scenes = artwork.scenes.map((scene, index) => ({
+  ...scene,
+  id: `trade-${index + 1}`,
+  image: `${base}images/category-scenes/${scene.image}?v=category-scenes-eight-9`,
+  imageSmall: `${base}images/category-scenes/${scene.small}?v=category-scenes-eight-9`,
+  caption: tradeCaptions[index],
+}));
 
 export function CategoryScenesSlider() {
   const [active, setActive] = useState(0);
@@ -49,7 +37,7 @@ export function CategoryScenesSlider() {
     );
     updateViewport();
     window.addEventListener("resize", updateViewport);
-    const stylesheet = `${base}css/category-scenes-slider.css?v=category-scenes-8`;
+    const stylesheet = `${base}css/category-scenes-slider.css?v=category-scenes-eight-9`;
     if (!document.querySelector('link[data-category-scenes-style]')) {
       const link = document.createElement("link");
       link.rel = "stylesheet";
@@ -83,8 +71,8 @@ export function CategoryScenesSlider() {
   return (
     <section
       className={`category-scenes${paused || reducedMotion ? " is-paused" : ""}`}
-      aria-label="Válasszon munkaterületet"
-      data-category-scenes-react=""
+      aria-label="Válasszon szakmát"
+      data-category-scenes-eight=""
       onKeyDown={onKeyDown}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
@@ -100,50 +88,56 @@ export function CategoryScenesSlider() {
             className={`category-scenes__feature-image${index === active ? " is-active" : ""}`}
             src={scene.image}
             srcSet={`${scene.imageSmall} 640w, ${scene.image} 1024w`}
-            sizes="(max-width: 600px) 100vw, 760px"
+            sizes="(max-width: 767px) 100vw, 52vw"
             alt={index === active ? scene.alt : ""}
             aria-hidden={index !== active}
             loading={index === 0 ? "eager" : "lazy"}
+            width="1024"
+            height="576"
           />
         ))}
         <div className="category-scenes__shade" aria-hidden="true" />
+        <img className="category-scenes__feature-logo" src={`${base}images/category-scenes/${artwork.logo}?v=category-scenes-eight-9`} alt="" aria-hidden="true" />
         <div className="category-scenes__feature-copy">
-          <span className="category-scenes__eyebrow">Találja meg a megfelelő szakembert</span>
+          <span className="category-scenes__eyebrow">Szakemberek, akikre számíthat</span>
           <h2>{scenes[active].label}</h2>
           <p>{scenes[active].caption}</p>
         </div>
-        <span className="category-scenes__counter" aria-hidden="true">0{active + 1} / 03</span>
+        <span className="category-scenes__counter" aria-hidden="true">
+          {String(active + 1).padStart(2, "0")} / 08
+        </span>
+        <button
+          type="button"
+          className="category-scenes__pause"
+          aria-label={paused ? "Diavetítés folytatása" : "Diavetítés szüneteltetése"}
+          aria-pressed={paused}
+          data-testid="category-scenes-pause"
+          onClick={() => setPaused((value) => !value)}
+        >
+          {paused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
+          <span>{paused ? "Folytatás" : "Szünet"}</span>
+        </button>
       </div>
       <div className="category-scenes__bottom">
-        <div className="category-scenes__selectors" role="group" aria-label="Munkaterület kiválasztása">
+        <div className="category-scenes__selectors" role="group" aria-label="Szakma kiválasztása">
           {scenes.map((scene, index) => (
             <button
               key={scene.id}
               type="button"
               className={`category-scenes__selector${index === active ? " is-active" : ""}`}
               aria-pressed={index === active}
-              aria-label={`${scene.label}: ${scene.caption}`}
+              aria-label={`${scene.label}: ${scene.alt}`}
+              data-testid={`category-trade-${scene.id}`}
               onClick={() => select(index)}
             >
-              <img src={scene.thumbnail} alt="" aria-hidden="true" loading="eager" />
+              <img src={scene.imageSmall} alt="" aria-hidden="true" loading="lazy" width="640" height="360" />
               <span className="category-scenes__selector-shade" aria-hidden="true" />
-              <img className="category-scenes__selector-logo" src={`${base}images/category-scenes/${artwork.logo}?v=category-scenes-7`} alt="" aria-hidden="true" />
-              <span className="category-scenes__selector-number" aria-hidden="true">0{index + 1}</span>
+              <img className="category-scenes__selector-logo" src={`${base}images/category-scenes/${artwork.logo}?v=category-scenes-eight-9`} alt="" aria-hidden="true" />
+              <span className="category-scenes__selector-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
               <strong>{scene.label}</strong>
-              <span className="category-scenes__selector-caption">{scene.caption}</span>
             </button>
           ))}
         </div>
-        <button
-          type="button"
-          className="category-scenes__pause"
-          aria-label={paused ? "Diavetítés folytatása" : "Diavetítés szüneteltetése"}
-          aria-pressed={paused}
-          onClick={() => setPaused((value) => !value)}
-        >
-          {paused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
-          <span>{paused ? "Folytatás" : "Szünet"}</span>
-        </button>
       </div>
     </section>
   );

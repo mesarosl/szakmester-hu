@@ -1,0 +1,31 @@
+{
+  "brand": "mojmajstor",
+  "country": "hrvatska",
+  "scenes": [
+    {
+      "file": "job-board-scenes/mojmajstor-hrvatska-berza-poslova-01-opis-posla-1024.webp",
+      "small": "job-board-scenes/mojmajstor-hrvatska-berza-poslova-01-opis-posla-640.webp",
+      "alt": "Naručiteljka fotografiše oštećene pločice u kupatilu"
+    },
+    {
+      "file": "job-board-scenes/mojmajstor-hrvatska-berza-poslova-02-podaci-o-poslu-1024.webp",
+      "small": "job-board-scenes/mojmajstor-hrvatska-berza-poslova-02-podaci-o-poslu-640.webp",
+      "alt": "Naručiteljka unosi podatke o poslu na telefonu"
+    },
+    {
+      "file": "job-board-scenes/mojmajstor-hrvatska-berza-poslova-03-lokalni-majstori-1024.webp",
+      "small": "job-board-scenes/mojmajstor-hrvatska-berza-poslova-03-lokalni-majstori-640.webp",
+      "alt": "Lokalni majstor gleda zahtev na telefonu"
+    },
+    {
+      "file": "job-board-scenes/mojmajstor-hrvatska-berza-poslova-04-pregled-ponuda-1024.webp",
+      "small": "job-board-scenes/mojmajstor-hrvatska-berza-poslova-04-pregled-ponuda-640.webp",
+      "alt": "Naručiteljka upoređuje ponude na laptopu"
+    },
+    {
+      "file": "job-board-scenes/mojmajstor-hrvatska-berza-poslova-05-dogovor-1024.webp",
+      "small": "job-board-scenes/mojmajstor-hrvatska-berza-poslova-05-dogovor-640.webp",
+      "alt": "Naručiteljka i izabrani majstor dogovaraju posao uz rukovanje"
+    }
+  ]
+}

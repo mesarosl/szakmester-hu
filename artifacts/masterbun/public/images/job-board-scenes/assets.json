@@ -1,0 +1,31 @@
+{
+  "brand": "masterbun",
+  "country": "romania",
+  "scenes": [
+    {
+      "file": "job-board-scenes/masterbun-romania-bursa-lucrari-01-prezentarea-lucrarii-1024.webp",
+      "small": "job-board-scenes/masterbun-romania-bursa-lucrari-01-prezentarea-lucrarii-640.webp",
+      "alt": "Clienta fotografiază placarea deteriorată din baie"
+    },
+    {
+      "file": "job-board-scenes/masterbun-romania-bursa-lucrari-02-detaliile-lucrarii-1024.webp",
+      "small": "job-board-scenes/masterbun-romania-bursa-lucrari-02-detaliile-lucrarii-640.webp",
+      "alt": "Clienta introduce detaliile lucrării pe telefon"
+    },
+    {
+      "file": "job-board-scenes/masterbun-romania-bursa-lucrari-03-mesteri-locali-1024.webp",
+      "small": "job-board-scenes/masterbun-romania-bursa-lucrari-03-mesteri-locali-640.webp",
+      "alt": "Un meșter local vede solicitarea pe telefon"
+    },
+    {
+      "file": "job-board-scenes/masterbun-romania-bursa-lucrari-04-compararea-ofertelor-1024.webp",
+      "small": "job-board-scenes/masterbun-romania-bursa-lucrari-04-compararea-ofertelor-640.webp",
+      "alt": "Clienta compară ofertele pe laptop"
+    },
+    {
+      "file": "job-board-scenes/masterbun-romania-bursa-lucrari-05-acord-1024.webp",
+      "small": "job-board-scenes/masterbun-romania-bursa-lucrari-05-acord-640.webp",
+      "alt": "Clienta și meșterul ales discută și își strâng mâna"
+    }
+  ]
+}

@@ -7,7 +7,7 @@ const sites=[['szakmester','szakmester.hu'],['fachmeister','fachmeister.eu'],['m
  ['masterbun','masterbun.ro'],['dobrymistrz','dobrymistrz.pl'],['werkbijons','werkbijons.eu'],
  ['mastrolavoro','mastrolavoro.it']];
 const sharedFiles=['css/category-scenes-slider.css','js/category-scenes-slider.js'];
-let shellVersion;
+const version='category-scenes-eight-10';
 async function filesFor(dir){
  const folder='images/category-scenes/',manifest=JSON.parse(await fs.readFile('artifacts/'+dir+'/public/'+folder+'assets.json'));
  const images=new Set();
@@ -18,36 +18,37 @@ async function filesFor(dir){
  for(const file of images)if(!/^[a-z0-9-]+\.webp$/.test(file))throw Error('Unsafe category asset filename');
  return [...images].map(name=>folder+name).concat(folder+'assets.json',sharedFiles);
 }
-function patchEntry(bytes){
+function patchEntry(bytes,manifest){
  let html=bytes.toString();
- html=html.replace(/(js\/platform-shell-v1\.js)(?:\?[^"'<> ]*)?/g,'$1?v='+shellVersion);
- if(html.includes('js/category-scenes-slider.js'))return Buffer.from(html.replace(
-   /(js\/category-scenes-slider\.js)(?:\?[^"'<> ]*)?/g,'$1?v=category-scenes-8'));
- if(!/<\/head>/i.test(html))throw Error('Cannot safely attach slider to reviewed HTML head');
- const shell=html.match(/(?:src|href)=["']([^"']*?)js\/platform-shell-v1\.js/);
- const prefix=shell?shell[1]:'/';
- return Buffer.from(html.replace(/<\/head>/i,
-    `<script defer src="${prefix}js/category-scenes-slider.js?v=category-scenes-8"></script>\n</head>`));
+ // These PHP gates read the real HTML entry; their first head is a quoted error page.
+ if(html.includes('<?php')&&/__DIR__\s*\.\s*['"]\/index\.html['"]/.test(html))return bytes;
+ if(!/<head(?:\s[^>]*)?>/i.test(html))return bytes;
+ if(!manifest||!Object.values(manifest).every(m=>m.scenes?.length===8))throw Error('Eight-scene country manifest required');
+ html=html.replace(/<script\b[^>]*src=(["'])[^"']*js\/category-scenes-slider\.js[^"']*\1[^>]*>\s*<\/script>\s*/gi,'');
+ html=html.replace(/<link\b[^>]*id=["']category-scenes-slider-style["'][^>]*>\s*/gi,'');
+ const data=JSON.stringify(manifest).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/'/g,'&#39;');
+ const bootstrap=`\n<link id="category-scenes-slider-style" data-category-scenes-style rel="stylesheet" href="/css/category-scenes-slider.css?v=${version}">\n<script async src="/js/category-scenes-slider.js?v=${version}" data-category-scenes-art="${data}"></script>\n`;
+ return Buffer.from(html.replace(/(<head(?:\s[^>]*)?>)\s*/i,(_,head)=>head+bootstrap));
 }
-(async()=>{
+async function release(){
  const live=process.argv.includes('--live');
-  shellVersion=(await fs.readFile('artifacts/szakmester/public/js/platform-shell-v1.js','utf8')).match(/platform-shell-v1\.css\?v=([a-zA-Z0-9_-]+)/)?.[1];
-  if(!shellVersion)throw Error('Shared public frame version required.');
   const selection=process.argv.find(x=>x.startsWith('--site='));
   if(live&&!selection)throw Error('Explicit --site country list required for live publication.');
-  const selected=selection?sites.filter(([,host])=>selection.slice(7).split(',').includes(host)):sites;
+  const selected=selection?sites.filter(([,host])=>selection.slice(7).split(',').includes(host)):sites.filter(([dir])=>dir!=='mastrolavoro');
   if(!selected.length||selection&&selection.slice(7).split(',').some(host=>!sites.some(([,known])=>host===known)))throw Error('Unknown country selection.');
- for(const [dir]of sites)for(const file of sharedFiles){
+  if(selected.some(([dir])=>dir==='mastrolavoro'))throw Error('Italy remains prelaunch');
+ for(const [dir]of sites.filter(([dir])=>dir!=='mastrolavoro'))for(const file of sharedFiles){
   const dest='artifacts/'+dir+'/public/'+file,bytes=await fs.readFile('artifacts/szakmester/public/'+file);
   if(dir!=='szakmester'){await fs.mkdir(path.dirname(dest),{recursive:true});await fs.writeFile(dest,bytes)}
  }
  // Vite serves public scripts at the artifact base; keep local previews in sync.
- for(const [dir]of sites){
+ for(const [dir]of sites.filter(([dir])=>dir!=='mastrolavoro')){
   const file='artifacts/'+dir+'/index.html',bytes=await fs.readFile(file);
-  const patched=patchEntry(bytes).toString().replace(/src="\/js\/category-scenes-slider\.js/g,'src="%BASE_URL%js/category-scenes-slider.js');
+  const manifest=JSON.parse(await fs.readFile('artifacts/'+dir+'/public/images/category-scenes/assets.json'));
+  const patched=patchEntry(bytes,manifest).toString();
   if(patched!==bytes.toString())await fs.writeFile(file,patched);
  }
- if(!live){console.log('Seven preview templates mirrored; no live changes.');return}
+ if(!live){console.log('Six preview templates mirrored; no live changes.');return}
  let c=await connect();
  const backup=await fs.mkdtemp('/tmp/category-scenes-release-'),receipt=[];
  let phase='connected';
@@ -81,14 +82,21 @@ function patchEntry(bytes){
    if(!process.argv.includes('--logic-only')){await c.ensureDir(root+'images/category-scenes');await c.cd('/')}
    for(const file of releaseFiles){phase=host+'/'+file;await deploy(root,file,await fs.readFile('artifacts/'+dir+'/public/'+file))}
    const entries=(await c.list(root)).filter(f=>['index.html','index.php'].includes(f.name));
-   for(const entry of entries)await deploy(root,entry.name,patchEntry(await download(c,root+entry.name)));
+   const manifest=JSON.parse(await fs.readFile('artifacts/'+dir+'/public/images/category-scenes/assets.json'));
+   for(const entry of entries)await deploy(root,entry.name,patchEntry(await download(c,root+entry.name),manifest));
    // Some native catalogs have a separate static directory entry, bypassing
    // the domain's root HTML. Patch only that existing landing, never details.
    const landing={masterbun:'categorii',dobrymistrz:'kategorie',werkbijons:'categorieen',mojmajstor:'zanati',fachmeister:'berufe'}[dir];
    const nativeEntries=[];
    if(landing)for(const extension of ['html','php']){
     const file=landing+'/index.'+extension,bytes=await optional(root+file);
-    if(bytes){await deploy(root,file,patchEntry(bytes));nativeEntries.push(file)}
+    if(bytes){await deploy(root,file,patchEntry(bytes,manifest));nativeEntries.push(file)}
+   }
+   // Direct catalog views may not use root index.html.
+   const views=await c.list(root+'php/').catch(error=>{if(error.code===550)return [];throw error});
+   for(const view of views.filter(file=>file.isFile&&/(?:category|catalog).*view\.php$/.test(file.name))){
+    const file='php/'+view.name,bytes=await optional(root+file);
+    if(bytes){await deploy(root,file,patchEntry(bytes,manifest));nativeEntries.push(file)}
    }
    for(const [file,expected]of protectedHashes){const bytes=await optional(root+file);if((bytes?hash(bytes):null)!==expected)throw Error('Protected content changed: '+host+'/'+file)}
    receipt.push({host,files:releaseFiles.length,entries:entries.map(f=>f.name).concat(nativeEntries),
@@ -100,4 +108,6 @@ function patchEntry(bytes){
   const out='.local/releases/category-scenes-'+Date.now();await fs.mkdir(out,{recursive:true});
   await fs.writeFile(out+'/receipt.json',JSON.stringify(receipt,null,2));console.log('Receipt: '+out+'/receipt.json');
  }catch(e){console.error('Transfer stage: '+phase);throw e}finally{c.close()}
-})().catch(e=>{console.error(/password|cookie|token|login/i.test(e.message)?'Release failed; private details suppressed.':e.message);process.exitCode=1});
+}
+module.exports={patchEntry,filesFor};
+if(require.main===module)release().catch(e=>{console.error(/password|cookie|token|login/i.test(e.message)?'Release failed; private details suppressed.':e.message);process.exitCode=1});

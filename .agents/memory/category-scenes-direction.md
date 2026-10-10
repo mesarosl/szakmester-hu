@@ -1,7 +1,19 @@
 ---
 name: Kategóriák képes fejlécének iránya
-description: A tulajdonos által kért háromrészes slider témái és teljes jelenetei
+description: A Kategóriák menüpont nyolc külön szakmaképe és elsőként megjelenő slidere; korábbi képirányokkal.
 ---
+
+A tulajdonos új kérése felülírja az alábbi korábbi montázsos képirányt: nyolc
+külön, teljes méretű kép legyen, nyolc szakmával. Ez a Kategóriák menüpont
+slidere, nem a Munkabörze vagy a Mesterkereső. Betöltéskor a slider jelenjen
+meg először; az alatta lévő tájékoztató ne villanjon fel előtte.
+
+**Why:** A tulajdonost zavarja a tíz jelenetet egyetlen képre összevonó
+megjelenés, és ismételten pontosította a javítás célpontját.
+
+**How to apply:** Az eredeti kategóriák és a tájékoztató maradjanak meg.
+A slider első kirajzolását a tényleges Kategóriák menüponton ellenőrizd,
+közvetlen betöltéssel és menüből átlépéssel is.
 
 A kategóriaoldal keresője fölötti kék mezőben a főoldalihoz hasonló, háromrészes
 képes slider legyen: Ház és lakás, Autó, Egyéb. A nagy házas képen bádogosmunka,

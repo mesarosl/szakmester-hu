@@ -1,0 +1,31 @@
+{
+  "brand": "werkbijons",
+  "country": "nederland",
+  "scenes": [
+    {
+      "file": "job-board-scenes/werkbijons-nederland-klussenmarkt-01-klus-tonen-1024.webp",
+      "small": "job-board-scenes/werkbijons-nederland-klussenmarkt-01-klus-tonen-640.webp",
+      "alt": "Een opdrachtgever fotografeert beschadigde badkamertegels"
+    },
+    {
+      "file": "job-board-scenes/werkbijons-nederland-klussenmarkt-02-klusgegevens-1024.webp",
+      "small": "job-board-scenes/werkbijons-nederland-klussenmarkt-02-klusgegevens-640.webp",
+      "alt": "De opdrachtgever voert de klusgegevens op haar telefoon in"
+    },
+    {
+      "file": "job-board-scenes/werkbijons-nederland-klussenmarkt-03-lokale-vakmensen-1024.webp",
+      "small": "job-board-scenes/werkbijons-nederland-klussenmarkt-03-lokale-vakmensen-640.webp",
+      "alt": "Een lokale vakman bekijkt de aanvraag op zijn telefoon"
+    },
+    {
+      "file": "job-board-scenes/werkbijons-nederland-klussenmarkt-04-offertes-vergelijken-1024.webp",
+      "small": "job-board-scenes/werkbijons-nederland-klussenmarkt-04-offertes-vergelijken-640.webp",
+      "alt": "De opdrachtgever vergelijkt offertes op een laptop"
+    },
+    {
+      "file": "job-board-scenes/werkbijons-nederland-klussenmarkt-05-afspraak-1024.webp",
+      "small": "job-board-scenes/werkbijons-nederland-klussenmarkt-05-afspraak-640.webp",
+      "alt": "De opdrachtgever en de gekozen vakman begroeten elkaar met een handdruk"
+    }
+  ]
+}

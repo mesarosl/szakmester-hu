@@ -5,19 +5,60 @@
     "logo": "werkbijons-nederland-logo.webp",
     "scenes": [
       {
-        "image": "werkbijons-nederland-huis-en-woning-vakmensen-1024.webp",
-        "small": "werkbijons-nederland-huis-en-woning-vakmensen-640.webp",
-        "thumbnail": "werkbijons-nederland-huis-en-woning-vakmensen-overzicht-640.webp"
+        "image": "werkbijons-nederland-loodgieter-1024.webp",
+        "small": "werkbijons-nederland-loodgieter-640.webp",
+        "thumbnail": "werkbijons-nederland-loodgieter-640.webp",
+        "label": "Loodgieter",
+        "alt": "Loodgieter monteert een dakgoot aan een woonhuis"
       },
       {
-        "image": "werkbijons-nederland-monteur-banden-schadeherstel-1024.webp",
-        "small": "werkbijons-nederland-monteur-banden-schadeherstel-640.webp",
-        "thumbnail": "werkbijons-nederland-monteur-banden-schadeherstel-overzicht-640.webp"
+        "image": "werkbijons-nederland-tegelzetter-1024.webp",
+        "small": "werkbijons-nederland-tegelzetter-640.webp",
+        "thumbnail": "werkbijons-nederland-tegelzetter-640.webp",
+        "label": "Tegelzetter",
+        "alt": "Tegelzetter plaatst keramische tegels in een badkamer"
       },
       {
-        "image": "werkbijons-nederland-bijlesdocent-oppas-hondenoppas-1024.webp",
-        "small": "werkbijons-nederland-bijlesdocent-oppas-hondenoppas-640.webp",
-        "thumbnail": "werkbijons-nederland-bijlesdocent-oppas-hondenoppas-overzicht-640.webp"
+        "image": "werkbijons-nederland-schilder-1024.webp",
+        "small": "werkbijons-nederland-schilder-640.webp",
+        "thumbnail": "werkbijons-nederland-schilder-640.webp",
+        "label": "Schilder",
+        "alt": "Schilder schildert een binnenmuur in een woning"
+      },
+      {
+        "image": "werkbijons-nederland-bandentechnicus-1024.webp",
+        "small": "werkbijons-nederland-bandentechnicus-640.webp",
+        "thumbnail": "werkbijons-nederland-bandentechnicus-640.webp",
+        "label": "Bandentechnicus",
+        "alt": "Bandentechnicus verwisselt een band in de werkplaats"
+      },
+      {
+        "image": "werkbijons-nederland-automonteur-1024.webp",
+        "small": "werkbijons-nederland-automonteur-640.webp",
+        "thumbnail": "werkbijons-nederland-automonteur-640.webp",
+        "label": "Automonteur",
+        "alt": "Automonteur werkt aan de open motorkap van een auto"
+      },
+      {
+        "image": "werkbijons-nederland-bijlesdocent-1024.webp",
+        "small": "werkbijons-nederland-bijlesdocent-640.webp",
+        "thumbnail": "werkbijons-nederland-bijlesdocent-640.webp",
+        "label": "Bijlesdocent",
+        "alt": "Bijlesdocent helpt een leerling met huiswerk"
+      },
+      {
+        "image": "werkbijons-nederland-oppas-1024.webp",
+        "small": "werkbijons-nederland-oppas-640.webp",
+        "thumbnail": "werkbijons-nederland-oppas-640.webp",
+        "label": "Oppas",
+        "alt": "Oppas leest een prentenboek met een peuter"
+      },
+      {
+        "image": "werkbijons-nederland-hondenoppas-1024.webp",
+        "small": "werkbijons-nederland-hondenoppas-640.webp",
+        "thumbnail": "werkbijons-nederland-hondenoppas-640.webp",
+        "label": "Hondenoppas",
+        "alt": "Hondenoppas wandelt met een hond in de buurt"
       }
     ]
   }

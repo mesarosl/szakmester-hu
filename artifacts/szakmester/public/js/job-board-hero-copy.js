@@ -25,7 +25,8 @@
     ? JSON.parse(loader.dataset.heroCopyImages) : photos.map(([file]) => file);
   if (!Array.isArray(imageFiles) || imageFiles.length !== photos.length ||
       imageFiles.some((file, index) => file !== photos[index][0] &&
-        file !== photos[index][0].replace(/^hero-/, "country-hero-"))) {
+        file !== photos[index][0].replace(/^hero-/, "country-hero-") &&
+        !/^job-board-scenes\/[a-z0-9-]+-1024\.webp$/.test(file))) {
     throw new Error("Invalid job-board hero image inventory");
   }
   const locales = {
@@ -136,12 +137,15 @@
   };
 
   function locale() {
+    const host = location.hostname.toLowerCase().replace(/^www\./, "");
+    const countries = { "szakmester.hu": "hu", "fachmeister.eu": "de", "masterbun.ro": "ro", "dobrymistrz.pl": "pl", "werkbijons.eu": "nl", "mastrolavoro.it": "it" };
+    if (countries[host]) return countries[host];
     const routeLocale = routeLocales.get(currentPath().toLowerCase());
     if (routeLocale) return routeLocale;
-    const hint = `${document.documentElement.lang} ${location.hostname} ${location.pathname}`.toLowerCase();
-    if (hint.includes("sr-cyrl") || /[\u0400-\u04ff]/.test(document.documentElement.lang)) return "sr-Cyrl";
-    if (hint.includes("sr")) return "sr-Latn";
-    for (const id of ["de", "ro", "pl", "nl", "it"]) if (hint.includes(id)) return id;
+    const lang = document.documentElement.lang.toLowerCase().replace(/_/g, "-");
+    if (/^sr-(?:cyrl|rs)(?:-|$)/.test(lang)) return "sr-Cyrl";
+    if (/^(?:sr|hr)(?:-|$)/.test(lang)) return "sr-Latn";
+    for (const id of ["de", "ro", "pl", "nl", "it"]) if (lang === id || lang.startsWith(id + "-")) return id;
     return "hu";
   }
 
@@ -159,6 +163,37 @@
     if (className) element.className = className;
     if (text !== undefined) element.textContent = text;
     return element;
+  }
+
+  const sceneAlts = {
+    hu: ["A megrendelő lefotózza a javítandó fürdőszobai burkolatot", "A megrendelő telefonon megadja a munka adatait", "Egy helyi mester telefonján megnézi a munkakérést", "A megrendelő laptopon összehasonlítja az ajánlatokat", "A megrendelő és a kiválasztott mester kézfogással egyeztet"],
+    de: ["Eine Auftraggeberin fotografiert die beschädigten Badfliesen", "Die Auftraggeberin trägt die Auftragsdaten am Smartphone ein", "Ein Handwerker aus der Nähe sieht die Anfrage auf seinem Smartphone", "Die Auftraggeberin vergleicht Angebote am Laptop", "Die Auftraggeberin und der ausgewählte Handwerker begrüßen sich mit Handschlag"],
+    ro: ["Clienta fotografiază placarea deteriorată din baie", "Clienta introduce detaliile lucrării pe telefon", "Un meșter local vede solicitarea pe telefon", "Clienta compară ofertele pe laptop", "Clienta și meșterul ales discută și își strâng mâna"],
+    pl: ["Zleceniodawczyni fotografuje uszkodzone płytki w łazience", "Zleceniodawczyni wpisuje szczegóły pracy na telefonie", "Lokalny fachowiec ogląda zapytanie na telefonie", "Zleceniodawczyni porównuje oferty na laptopie", "Zleceniodawczyni i wybrany fachowiec witają się uściskiem dłoni"],
+    nl: ["Een opdrachtgever fotografeert beschadigde badkamertegels", "De opdrachtgever voert de klusgegevens op haar telefoon in", "Een lokale vakman bekijkt de aanvraag op zijn telefoon", "De opdrachtgever vergelijkt offertes op een laptop", "De opdrachtgever en de gekozen vakman begroeten elkaar met een handdruk"],
+    "sr-Latn": ["Naručiteljka fotografiše oštećene pločice u kupatilu", "Naručiteljka unosi podatke o poslu na telefonu", "Lokalni majstor gleda zahtev na telefonu", "Naručiteljka upoređuje ponude na laptopu", "Naručiteljka i izabrani majstor dogovaraju posao uz rukovanje"],
+    "sr-Cyrl": ["Наручитељка фотографише оштећене плочице у купатилу", "Наручитељка уноси податке о послу на телефону", "Локални мајстор гледа захтев на телефону", "Наручитељка упоређује понуде на лаптопу", "Наручитељка и изабрани мајстор договарају посао уз руковање"],
+  };
+  const smallFile = (file) => file.replace(/-1024\.webp$/, "-640.webp");
+  const photoAlt = (index) => sceneAlts[locale()]?.[index] || photos[index][1];
+  function setSceneImage(image, index) {
+    const file = imageFiles[index], full = asset("images/" + file);
+    if (image.src !== full) image.src = full;
+    if (file.startsWith("job-board-scenes/")) {
+      const variants = `${asset("images/" + smallFile(file))} 640w, ${full} 1024w`;
+      if (image.srcset !== variants) image.srcset = variants;
+      image.sizes = "(max-width: 900px) 100vw, 52vw";
+      image.alt = image.classList.contains("is-active") ? photoAlt(index) : "";
+    }
+  }
+  function updateNativeScenes(root) {
+    const images = root.querySelectorAll(".direction-hero__image");
+    if (images.length !== 5) return;
+    images.forEach(setSceneImage);
+    root.querySelectorAll(".direction-hero__column-art").forEach((art, index) => {
+      const background = `url("${asset("images/" + smallFile(imageFiles[index]))}")`;
+      if (art.style.backgroundImage !== background) art.style.backgroundImage = background;
+    });
   }
 
   function render() {
@@ -186,15 +221,10 @@
     const columnArt = [];
     const imageNodes = photos.map(([file, alt], index) => {
       const image = node("img", "direction-hero__image");
-      image.src = asset(`images/${imageFiles[index]}`);
+      setSceneImage(image, index);
       image.decoding = "async";
-      image.addEventListener("error", () => {
-        if (image.dataset.countryFallback) return;
-        image.dataset.countryFallback = "1";
-        image.src = asset(`images/${file.replace(/^hero-/, "country-hero-")}`);
-        if (columnArt[index]) columnArt[index].style.backgroundImage = `url("${image.src}")`;
-      });
-      image.alt = index === 0 ? (locales[locale()]?.steps[index][0] || alt) : "";
+      image.addEventListener("error", () => { image.dataset.sceneError = "true"; });
+      image.alt = index === 0 ? photoAlt(index) : "";
       image.loading = index === 0 ? "eager" : "lazy";
       image.fetchPriority = index === 0 ? "high" : "auto";
       image.setAttribute("aria-hidden", index === 0 ? "false" : "true");
@@ -256,7 +286,7 @@
       const art = node("span", "direction-hero__column-art");
       // Reuse the same URL as the large image. CSS layers are not fallbacks:
       // two background URLs download both images even when the first succeeds.
-      art.style.backgroundImage = `url("${imageNodes[index].src}")`;
+      art.style.backgroundImage = `url("${asset("images/" + smallFile(imageFiles[index]))}")`;
       columnArt.push(art);
       art.style.setProperty("--tile-zoom-idle", "1.08");
       art.style.setProperty("--tile-zoom-start", "1");
@@ -288,7 +318,7 @@
       });
       imageNodes.forEach((image, i) => {
         image.classList.toggle("is-active", i === index);
-        image.alt = i === index ? language.steps[i][0] : "";
+        image.alt = i === index ? photoAlt(i) : "";
         image.setAttribute("aria-hidden", i === index ? "false" : "true");
       });
       const step = language.steps[index];
@@ -329,6 +359,8 @@
 
   function mount() {
     const scope = window;
+    const native = document.querySelector("[data-job-board-hero-copy]");
+    if (native && routeLocales.has(currentPath().toLowerCase())) updateNativeScenes(native);
     if (scope.__JOB_BOARD_HERO_COPY_NATIVE__) {
       document.querySelector("[data-job-board-hero-copy-compat]")?.remove();
       return;

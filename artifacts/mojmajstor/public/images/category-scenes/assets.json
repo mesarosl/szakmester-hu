@@ -1,45 +1,127 @@
 {
   "srLatn": {
     "brand": "mojmajstor",
-    "country": "srbija",
+    "country": "hrvatska",
     "logo": "mojmajstor-srbija-logo.webp",
     "scenes": [
       {
-        "image": "mojmajstor-srbija-kuca-i-stan-majstori-1024.webp",
-        "small": "mojmajstor-srbija-kuca-i-stan-majstori-640.webp",
-        "thumbnail": "mojmajstor-srbija-kuca-i-stan-majstori-prikaz-640.webp"
+        "image": "mojmajstor-hrvatska-limar-1024.webp",
+        "small": "mojmajstor-hrvatska-limar-640.webp",
+        "thumbnail": "mojmajstor-hrvatska-limar-640.webp",
+        "label": "Limar",
+        "alt": "Limar postavlja oluk na stambenoj kući"
       },
       {
-        "image": "mojmajstor-srbija-automehanicar-vulkanizer-autolimar-1024.webp",
-        "small": "mojmajstor-srbija-automehanicar-vulkanizer-autolimar-640.webp",
-        "thumbnail": "mojmajstor-srbija-automehanicar-vulkanizer-autolimar-prikaz-640.webp"
+        "image": "mojmajstor-hrvatska-keramicar-1024.webp",
+        "small": "mojmajstor-hrvatska-keramicar-640.webp",
+        "thumbnail": "mojmajstor-hrvatska-keramicar-640.webp",
+        "label": "Keramičar",
+        "alt": "Keramičar postavlja pločice u kupaonici"
       },
       {
-        "image": "mojmajstor-srbija-instruktor-bebisiter-cuvar-pasa-1024.webp",
-        "small": "mojmajstor-srbija-instruktor-bebisiter-cuvar-pasa-640.webp",
-        "thumbnail": "mojmajstor-srbija-instruktor-bebisiter-cuvar-pasa-prikaz-640.webp"
+        "image": "mojmajstor-hrvatska-soboslikar-1024.webp",
+        "small": "mojmajstor-hrvatska-soboslikar-640.webp",
+        "thumbnail": "mojmajstor-hrvatska-soboslikar-640.webp",
+        "label": "Soboslikar",
+        "alt": "Soboslikar boji unutarnji zid stana"
+      },
+      {
+        "image": "mojmajstor-hrvatska-vulkanizer-1024.webp",
+        "small": "mojmajstor-hrvatska-vulkanizer-640.webp",
+        "thumbnail": "mojmajstor-hrvatska-vulkanizer-640.webp",
+        "label": "Vulkanizer",
+        "alt": "Vulkanizer mijenja gumu u servisu"
+      },
+      {
+        "image": "mojmajstor-hrvatska-automehanicar-1024.webp",
+        "small": "mojmajstor-hrvatska-automehanicar-640.webp",
+        "thumbnail": "mojmajstor-hrvatska-automehanicar-640.webp",
+        "label": "Automehaničar",
+        "alt": "Automehaničar radi na otvorenom motoru automobila"
+      },
+      {
+        "image": "mojmajstor-hrvatska-instruktor-1024.webp",
+        "small": "mojmajstor-hrvatska-instruktor-640.webp",
+        "thumbnail": "mojmajstor-hrvatska-instruktor-640.webp",
+        "label": "Instruktor",
+        "alt": "Instruktor pomaže učeniku pri učenju"
+      },
+      {
+        "image": "mojmajstor-hrvatska-dadilja-1024.webp",
+        "small": "mojmajstor-hrvatska-dadilja-640.webp",
+        "thumbnail": "mojmajstor-hrvatska-dadilja-640.webp",
+        "label": "Dadilja",
+        "alt": "Dadilja čita slikovnicu djetetu"
+      },
+      {
+        "image": "mojmajstor-hrvatska-cuvar-pasa-1024.webp",
+        "small": "mojmajstor-hrvatska-cuvar-pasa-640.webp",
+        "thumbnail": "mojmajstor-hrvatska-cuvar-pasa-640.webp",
+        "label": "Čuvar pasa",
+        "alt": "Čuvar pasa šeće psa u susjedstvu"
       }
     ]
   },
   "srCyrl": {
     "brand": "mojmajstor",
-    "country": "srbija",
+    "country": "hrvatska",
     "logo": "mojmajstor-srbija-logo.webp",
     "scenes": [
       {
-        "image": "mojmajstor-srbija-kuca-i-stan-majstori-1024.webp",
-        "small": "mojmajstor-srbija-kuca-i-stan-majstori-640.webp",
-        "thumbnail": "mojmajstor-srbija-kuca-i-stan-majstori-prikaz-640.webp"
+        "image": "mojmajstor-hrvatska-limar-1024.webp",
+        "small": "mojmajstor-hrvatska-limar-640.webp",
+        "thumbnail": "mojmajstor-hrvatska-limar-640.webp",
+        "label": "Лимар",
+        "alt": "Лимар поставља олук на стамбеној кући"
       },
       {
-        "image": "mojmajstor-srbija-automehanicar-vulkanizer-autolimar-1024.webp",
-        "small": "mojmajstor-srbija-automehanicar-vulkanizer-autolimar-640.webp",
-        "thumbnail": "mojmajstor-srbija-automehanicar-vulkanizer-autolimar-prikaz-640.webp"
+        "image": "mojmajstor-hrvatska-keramicar-1024.webp",
+        "small": "mojmajstor-hrvatska-keramicar-640.webp",
+        "thumbnail": "mojmajstor-hrvatska-keramicar-640.webp",
+        "label": "Керамичар",
+        "alt": "Керамичар поставља плочице у купатилу"
       },
       {
-        "image": "mojmajstor-srbija-instruktor-bebisiter-cuvar-pasa-1024.webp",
-        "small": "mojmajstor-srbija-instruktor-bebisiter-cuvar-pasa-640.webp",
-        "thumbnail": "mojmajstor-srbija-instruktor-bebisiter-cuvar-pasa-prikaz-640.webp"
+        "image": "mojmajstor-hrvatska-soboslikar-1024.webp",
+        "small": "mojmajstor-hrvatska-soboslikar-640.webp",
+        "thumbnail": "mojmajstor-hrvatska-soboslikar-640.webp",
+        "label": "Молер",
+        "alt": "Молер кречи унутрашњи зид стана"
+      },
+      {
+        "image": "mojmajstor-hrvatska-vulkanizer-1024.webp",
+        "small": "mojmajstor-hrvatska-vulkanizer-640.webp",
+        "thumbnail": "mojmajstor-hrvatska-vulkanizer-640.webp",
+        "label": "Вулканизер",
+        "alt": "Вулканизер мења гуму у сервису"
+      },
+      {
+        "image": "mojmajstor-hrvatska-automehanicar-1024.webp",
+        "small": "mojmajstor-hrvatska-automehanicar-640.webp",
+        "thumbnail": "mojmajstor-hrvatska-automehanicar-640.webp",
+        "label": "Аутомеханичар",
+        "alt": "Аутомеханичар ради на отвореном мотору аутомобила"
+      },
+      {
+        "image": "mojmajstor-hrvatska-instruktor-1024.webp",
+        "small": "mojmajstor-hrvatska-instruktor-640.webp",
+        "thumbnail": "mojmajstor-hrvatska-instruktor-640.webp",
+        "label": "Инструктор",
+        "alt": "Инструктор помаже ученику при учењу"
+      },
+      {
+        "image": "mojmajstor-hrvatska-dadilja-1024.webp",
+        "small": "mojmajstor-hrvatska-dadilja-640.webp",
+        "thumbnail": "mojmajstor-hrvatska-dadilja-640.webp",
+        "label": "Бебиситер",
+        "alt": "Бебиситер чита сликовницу детету"
+      },
+      {
+        "image": "mojmajstor-hrvatska-cuvar-pasa-1024.webp",
+        "small": "mojmajstor-hrvatska-cuvar-pasa-640.webp",
+        "thumbnail": "mojmajstor-hrvatska-cuvar-pasa-640.webp",
+        "label": "Чувар паса",
+        "alt": "Чувар паса шета пса у насељу"
       }
     ]
   },
@@ -49,19 +131,60 @@
     "logo": "mojmajstor-hrvatska-logo.webp",
     "scenes": [
       {
-        "image": "mojmajstor-hrvatska-kuca-i-stan-majstori-1024.webp",
-        "small": "mojmajstor-hrvatska-kuca-i-stan-majstori-640.webp",
-        "thumbnail": "mojmajstor-hrvatska-kuca-i-stan-majstori-prikaz-640.webp"
+        "image": "mojmajstor-hrvatska-limar-1024.webp",
+        "small": "mojmajstor-hrvatska-limar-640.webp",
+        "thumbnail": "mojmajstor-hrvatska-limar-640.webp",
+        "label": "Limar",
+        "alt": "Limar postavlja oluk na stambenoj kući"
       },
       {
-        "image": "mojmajstor-hrvatska-automehanicar-vulkanizer-autolimar-1024.webp",
-        "small": "mojmajstor-hrvatska-automehanicar-vulkanizer-autolimar-640.webp",
-        "thumbnail": "mojmajstor-hrvatska-automehanicar-vulkanizer-autolimar-prikaz-640.webp"
+        "image": "mojmajstor-hrvatska-keramicar-1024.webp",
+        "small": "mojmajstor-hrvatska-keramicar-640.webp",
+        "thumbnail": "mojmajstor-hrvatska-keramicar-640.webp",
+        "label": "Keramičar",
+        "alt": "Keramičar postavlja pločice u kupaonici"
       },
       {
-        "image": "mojmajstor-hrvatska-instruktor-dadilja-cuvar-pasa-1024.webp",
-        "small": "mojmajstor-hrvatska-instruktor-dadilja-cuvar-pasa-640.webp",
-        "thumbnail": "mojmajstor-hrvatska-instruktor-dadilja-cuvar-pasa-prikaz-640.webp"
+        "image": "mojmajstor-hrvatska-soboslikar-1024.webp",
+        "small": "mojmajstor-hrvatska-soboslikar-640.webp",
+        "thumbnail": "mojmajstor-hrvatska-soboslikar-640.webp",
+        "label": "Soboslikar",
+        "alt": "Soboslikar boji unutarnji zid stana"
+      },
+      {
+        "image": "mojmajstor-hrvatska-vulkanizer-1024.webp",
+        "small": "mojmajstor-hrvatska-vulkanizer-640.webp",
+        "thumbnail": "mojmajstor-hrvatska-vulkanizer-640.webp",
+        "label": "Vulkanizer",
+        "alt": "Vulkanizer mijenja gumu u servisu"
+      },
+      {
+        "image": "mojmajstor-hrvatska-automehanicar-1024.webp",
+        "small": "mojmajstor-hrvatska-automehanicar-640.webp",
+        "thumbnail": "mojmajstor-hrvatska-automehanicar-640.webp",
+        "label": "Automehaničar",
+        "alt": "Automehaničar radi na otvorenom motoru automobila"
+      },
+      {
+        "image": "mojmajstor-hrvatska-instruktor-1024.webp",
+        "small": "mojmajstor-hrvatska-instruktor-640.webp",
+        "thumbnail": "mojmajstor-hrvatska-instruktor-640.webp",
+        "label": "Instruktor",
+        "alt": "Instruktor pomaže učeniku pri učenju"
+      },
+      {
+        "image": "mojmajstor-hrvatska-dadilja-1024.webp",
+        "small": "mojmajstor-hrvatska-dadilja-640.webp",
+        "thumbnail": "mojmajstor-hrvatska-dadilja-640.webp",
+        "label": "Dadilja",
+        "alt": "Dadilja čita slikovnicu djetetu"
+      },
+      {
+        "image": "mojmajstor-hrvatska-cuvar-pasa-1024.webp",
+        "small": "mojmajstor-hrvatska-cuvar-pasa-640.webp",
+        "thumbnail": "mojmajstor-hrvatska-cuvar-pasa-640.webp",
+        "label": "Čuvar pasa",
+        "alt": "Čuvar pasa šeće psa u susjedstvu"
       }
     ]
   }

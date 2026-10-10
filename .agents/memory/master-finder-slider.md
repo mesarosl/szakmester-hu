@@ -5,19 +5,23 @@ description: Jóváhagyott montázs, csoportok, képi és tájékoztatási elvá
 
 A Szakmesterek részben a már bevált nagy képes slider megjelenését kell követni.
 
-Betöltési hiba javításakor a tulajdonos által megnevezett oldal legyen a célpont. A legutóbbi pontosításában a Munkabörzét nevezte meg, nem a Mesterkeresőt.
+Betöltési hiba javításakor a tulajdonos által megnevezett menüpont legyen a célpont. A végső pontosításában a Kategóriák menüpontot nevezte meg: „nincs javítás a Munkabörzén”.
 
-**Why:** A tulajdonos ismételten jelezte, hogy a Munkabörzén tapasztalta a hibát; az asszisztens tévesen a hasonló keresőcím alapján másik slidert választott.
+**Why:** Az asszisztens többször félreazonosította a slidert; a tulajdonos végül kifejezetten a Kategóriák menüpont képeinek és kezdeti megjelenésének javítását kérte.
 
 **How to apply:** A tulajdonos aktuális helymegjelölése elsőbbséget élvez a szövegegyezéssel és a korábbi javítás célpontjával szemben. A javítás eredményét azon az oldalon ellenőrizd, amelyet megnevezett.
-Három meglévő csoport: Ház és lakás, Autó, Egyéb. Az első csoportban tíz
-különböző, gyakori otthoni munka EGYETLEN NAGY MONTÁZSON szerepeljen,
-nem tíz külön váltakozó képen. A teljes montázs maradjon látható.
+Három meglévő csoport: Ház és lakás, Autó, Egyéb. A tulajdonos új kérése felülírja
+a korábbi tízmunkás, egyetlen montázsra vonatkozó irányt: a Munkabörze
+sliderének megjelenése legyen a Szakmesterek részen, alatta három képes,
+feliratos főcsoporttal. A főcsoport 40 másodpercenként változik, az adott
+csoport nyolc szakmaképe 5 másodpercenként. Kattintás az adott szakma
+meglévő kategóriaoldalára vezet. A három alsó felirat: „Ház és lakás
+szakemberek”, „Autó szakemberek”, „Egyéb kategória”.
 Az új képek ne ismételjék a többi oldalon már használt képeket.
 Az Egyéb csoportban a tulajdonos virágosokat, festékboltokat és ápolókat is kért.
 
-**Why:** A tulajdonos külön választotta az egyetlen nagy montázst a két felkínált
-képmegjelenítési mód közül; a sliderrel a kereső használatát akarja megismertetni.
+**Why:** A tulajdonos később kifejezetten külön váltakozó képeket és
+40/5 másodperces váltást kért; a sliderrel a kereső használatát akarja megismertetni.
 
 **How to apply:** A csoportfeliratok a képek fölött legyenek. A kék felületen
 végig látszódjon az adott ország saját, egységes logója. A kisebb képes mezők

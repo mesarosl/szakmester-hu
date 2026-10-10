@@ -5,19 +5,60 @@
     "logo": "dobrymistrz-polska-logo.webp",
     "scenes": [
       {
-        "image": "dobrymistrz-polska-dom-i-mieszkanie-fachowcy-1024.webp",
-        "small": "dobrymistrz-polska-dom-i-mieszkanie-fachowcy-640.webp",
-        "thumbnail": "dobrymistrz-polska-dom-i-mieszkanie-fachowcy-podglad-640.webp"
+        "image": "dobrymistrz-polska-blacharz-1024.webp",
+        "small": "dobrymistrz-polska-blacharz-640.webp",
+        "thumbnail": "dobrymistrz-polska-blacharz-640.webp",
+        "label": "Blacharz",
+        "alt": "Blacharz montuje rynnę przy domu"
       },
       {
-        "image": "dobrymistrz-polska-mechanik-wulkanizator-blacharz-1024.webp",
-        "small": "dobrymistrz-polska-mechanik-wulkanizator-blacharz-640.webp",
-        "thumbnail": "dobrymistrz-polska-mechanik-wulkanizator-blacharz-podglad-640.webp"
+        "image": "dobrymistrz-polska-glazurnik-1024.webp",
+        "small": "dobrymistrz-polska-glazurnik-640.webp",
+        "thumbnail": "dobrymistrz-polska-glazurnik-640.webp",
+        "label": "Glazurnik",
+        "alt": "Glazurnik układa płytki ceramiczne w łazience"
       },
       {
-        "image": "dobrymistrz-polska-korepetytor-opiekunka-opiekun-psow-1024.webp",
-        "small": "dobrymistrz-polska-korepetytor-opiekunka-opiekun-psow-640.webp",
-        "thumbnail": "dobrymistrz-polska-korepetytor-opiekunka-opiekun-psow-podglad-640.webp"
+        "image": "dobrymistrz-polska-malarz-1024.webp",
+        "small": "dobrymistrz-polska-malarz-640.webp",
+        "thumbnail": "dobrymistrz-polska-malarz-640.webp",
+        "label": "Malarz",
+        "alt": "Malarz maluje ścianę w mieszkaniu"
+      },
+      {
+        "image": "dobrymistrz-polska-wulkanizator-1024.webp",
+        "small": "dobrymistrz-polska-wulkanizator-640.webp",
+        "thumbnail": "dobrymistrz-polska-wulkanizator-640.webp",
+        "label": "Wulkanizator",
+        "alt": "Wulkanizator wymienia oponę w warsztacie"
+      },
+      {
+        "image": "dobrymistrz-polska-mechanik-samochodowy-1024.webp",
+        "small": "dobrymistrz-polska-mechanik-samochodowy-640.webp",
+        "thumbnail": "dobrymistrz-polska-mechanik-samochodowy-640.webp",
+        "label": "Mechanik samochodowy",
+        "alt": "Mechanik pracuje przy otwartej masce samochodu"
+      },
+      {
+        "image": "dobrymistrz-polska-korepetytor-1024.webp",
+        "small": "dobrymistrz-polska-korepetytor-640.webp",
+        "thumbnail": "dobrymistrz-polska-korepetytor-640.webp",
+        "label": "Korepetytor",
+        "alt": "Korepetytor pomaga uczniowi w nauce"
+      },
+      {
+        "image": "dobrymistrz-polska-opiekunka-1024.webp",
+        "small": "dobrymistrz-polska-opiekunka-640.webp",
+        "thumbnail": "dobrymistrz-polska-opiekunka-640.webp",
+        "label": "Opiekunka",
+        "alt": "Opiekunka czyta dziecku książkę obrazkową"
+      },
+      {
+        "image": "dobrymistrz-polska-opiekun-psow-1024.webp",
+        "small": "dobrymistrz-polska-opiekun-psow-640.webp",
+        "thumbnail": "dobrymistrz-polska-opiekun-psow-640.webp",
+        "label": "Opiekun psów",
+        "alt": "Opiekun psów spaceruje z psem po okolicy"
       }
     ]
   }

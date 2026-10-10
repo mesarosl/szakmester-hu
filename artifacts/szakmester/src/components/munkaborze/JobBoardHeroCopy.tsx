@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import type { CSSProperties } from "react";
 import { ArrowUpRight } from "lucide-react";
 import "./../home/HeroSlider.css";
+import sceneManifest from "./JobBoardSceneAssets.json";
 
 type Locale = "hu" | "de" | "ro" | "pl" | "nl" | "sr-Latn" | "sr-Cyrl" | "it";
 
@@ -181,7 +182,15 @@ const copy: Record<Locale, {
 
 function localeForPage(): Locale {
   if (typeof document === "undefined") return "hu";
-  const path = location.pathname.toLowerCase();
+  const host = location.hostname.toLowerCase().replace(/^www\./, "");
+  const countries: Record<string, Locale> = { "szakmester.hu": "hu", "fachmeister.eu": "de", "masterbun.ro": "ro", "dobrymistrz.pl": "pl", "werkbijons.eu": "nl", "mastrolavoro.it": "it" };
+  if (countries[host]) return countries[host];
+  const raw = location.hash.startsWith("#/") ? location.hash.slice(1).split("?")[0] : location.pathname;
+  const prefix = location.pathname.match(/^\/(szakmester|fachmeister|masterbun|dobrymistrz|werkbijons|mastrolavoro)(?:\/|$)/)?.[1];
+  const previews: Record<string, Locale> = { szakmester: "hu", fachmeister: "de", masterbun: "ro", dobrymistrz: "pl", werkbijons: "nl", mastrolavoro: "it" };
+  if (prefix) return previews[prefix];
+  const path = decodeURI(raw).toLowerCase();
+  if (path.startsWith("/munkaborze")) return "hu";
   if (path.startsWith("/bursa-de-lucrari")) return "ro";
   if (path.startsWith("/gielda-zlecen")) return "pl";
   if (path.startsWith("/klussenmarkt")) return "nl";
@@ -189,26 +198,24 @@ function localeForPage(): Locale {
   if (path.startsWith("/burza-rada")) return "sr-Latn";
   if (path.startsWith("/jobborse")) return "de";
   if (path.startsWith("/lavori") || path.startsWith("/lavoro")) return "it";
-  const lang = `${document.documentElement.lang} ${location.hostname}`.toLowerCase();
-  if (lang.includes("sr-cyrl") || lang.includes("sr_rs") || /[\u0400-\u04ff]/.test(document.documentElement.lang)) return "sr-Cyrl";
-  if (lang.includes("sr")) return "sr-Latn";
+  const lang = document.documentElement.lang.toLowerCase().replace(/_/g, "-");
+  if (/^sr-(?:cyrl|rs)(?:-|$)/.test(lang)) return "sr-Cyrl";
+  if (/^(?:sr|hr)(?:-|$)/.test(lang)) return "sr-Latn";
   for (const code of ["de", "ro", "pl", "nl", "it"] as const) {
-    if (lang.includes(code)) return code;
+    if (lang === code || lang.startsWith(`${code}-`)) return code;
   }
   return "hu";
 }
 
 const image = (name: string) => `${import.meta.env.BASE_URL}images/${name}`;
-const photos = [
-  { file: "hero-carpenter.jpg" },
-  { file: "hero-garden.jpg" },
-  { file: "hero-jobseeker.jpg" },
-  { file: "hero-masters.jpg" },
-  { file: "hero-shop.jpg" },
-];
 
 export function JobBoardHeroCopy() {
   const locale = localeForPage();
+  // Italy remains prelaunch; retain its previous images without activating it.
+  const photos = locale === "it"
+    ? ["hero-carpenter.jpg", "hero-garden.jpg", "hero-jobseeker.jpg", "hero-masters.jpg", "hero-shop.jpg"]
+      .map((file, index) => ({ file, small: file, alt: copy.it.photoAlts[index] }))
+    : sceneManifest[locale];
   const text = copy[locale];
   const [active, setActive] = useState(0);
   const [hovered, setHovered] = useState(false);
@@ -273,7 +280,7 @@ export function JobBoardHeroCopy() {
               style={{ font: "inherit", padding: 0, border: 0, textAlign: "left", cursor: "pointer" }}
             >
               <span className="direction-hero__column-art" style={{
-                backgroundImage: `url("${image(photos[index].file)}")`,
+                backgroundImage: `url("${image(photos[index].small)}")`,
                 "--tile-zoom-idle": 1.08, "--tile-zoom-start": 1, "--tile-zoom-end": 1.1,
               } as CSSProperties} aria-hidden="true" />
               <span className="direction-hero__column-number" aria-hidden="true">0{index + 1}</span>
@@ -291,7 +298,9 @@ export function JobBoardHeroCopy() {
       <div className="direction-hero__right">
         {photos.map((photo, index) => (
           <img key={photo.file} className={`direction-hero__image${index === active ? " is-active" : ""}`}
-            src={image(photo.file)} alt={index === active ? text.photoAlts[index] : ""} aria-hidden={index !== active}
+            src={image(photo.file)} srcSet={`${image(photo.small)} 640w, ${image(photo.file)} 1024w`}
+            sizes="(max-width: 900px) 100vw, 52vw"
+            alt={index === active ? photo.alt : ""} aria-hidden={index !== active}
             loading={index === 0 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : "auto"}
             style={{ "--media-zoom": 1, "--media-zoom-start": 1.045 } as CSSProperties} />
         ))}
