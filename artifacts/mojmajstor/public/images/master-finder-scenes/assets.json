@@ -1,0 +1,20 @@
+{
+  "home": {
+    "image": "mojmajstor-srbija-hrvatska-kuca-stan-deset-zanatskih-radova-1536.webp",
+    "width": 1024,
+    "height": 1024,
+    "small": "mojmajstor-srbija-hrvatska-kuca-stan-deset-zanatskih-radova-640.webp"
+  },
+  "auto": {
+    "image": "mojmajstor-srbija-hrvatska-autodijagnostika-staklo-karoserija-1536.webp",
+    "width": 1024,
+    "height": 476,
+    "small": "mojmajstor-srbija-hrvatska-autodijagnostika-staklo-karoserija-640.webp"
+  },
+  "services": {
+    "image": "mojmajstor-srbija-hrvatska-cvecara-prodavnice-boja-nega-1536.webp",
+    "width": 1021,
+    "height": 582,
+    "small": "mojmajstor-srbija-hrvatska-cvecara-prodavnice-boja-nega-640.webp"
+  }
+}

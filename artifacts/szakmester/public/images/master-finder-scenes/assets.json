@@ -1,0 +1,20 @@
+{
+  "home": {
+    "image": "szakmester-magyarorszag-haz-es-lakas-tiz-gyakori-munka-1536.webp",
+    "width": 1024,
+    "height": 1024,
+    "small": "szakmester-magyarorszag-haz-es-lakas-tiz-gyakori-munka-640.webp"
+  },
+  "auto": {
+    "image": "szakmester-magyarorszag-autodiagnosztika-szelvedo-karosszeria-1536.webp",
+    "width": 1024,
+    "height": 476,
+    "small": "szakmester-magyarorszag-autodiagnosztika-szelvedo-karosszeria-640.webp"
+  },
+  "services": {
+    "image": "szakmester-magyarorszag-viragbolt-festekbolt-apolas-1536.webp",
+    "width": 1021,
+    "height": 582,
+    "small": "szakmester-magyarorszag-viragbolt-festekbolt-apolas-640.webp"
+  }
+}

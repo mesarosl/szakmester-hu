@@ -34,6 +34,9 @@ try {
         'accounts' => $source->accounts($country),
         'save-account-email' => $source->email($country,(string)($p['role']??''),(string)($p['id']??''),(string)($p['email']??'')),
         'delete-account' => $source->delete($country,(string)($p['role']??''),(string)($p['id']??''),(string)($p['confirmation']??'')),
+        'save-account' => $source->saveAccount($country,$p),
+        'set-account-active' => $source->setActive($country,$p),
+        'boss-message' => $source->sendBoss($country,$p),
         default => throw new InvalidArgumentException('Ismeretlen művelet.')
     };
     echo json_encode(['ok'=>true]+$result,JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR);

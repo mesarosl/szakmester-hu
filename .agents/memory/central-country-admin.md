@@ -88,6 +88,21 @@ Nyilvános országindítás és regisztrációs szünet feloldása továbbra is
 külön jóváhagyást igényel. Az országkapcsolatoknál kanonikus hostot
 használj: a lengyel apex átirányítása elveszíti a PHP-végpont útvonalát.
 
+## Szerepkör és jogosultság külön választása
+
+A tulajdonos egyénileg akarja beállítani, ki mit végezhet; a moderátor és
+főadmin cím oda-vissza változtatható, nem kötött feladatsor.
+Az országok és oldalnevük későbbi bővítése privát előkészítés lehet.
+
+**Why:** A tulajdonos kifejezetten szabadon szerkeszthető munkatársakat és
+szerepkörváltást kért, nem előre kiosztott feladatlistát vagy automatikus
+országindítást.
+
+**How to apply:** Egy főadmin-cím önmagában ne írja felül az egyéni jogokat.
+Új ország/márka felvétele nem jelent engedélyt publikálásra. Meglévő
+admin újraépítésekor a Nexus hozzáférési ellenőrzése maradjon érvényes
+régi sütikre is; a natív teljes-admin szerep nem lehet kerülőút.
+
 ## Beillesztett konfigurációs szöveg
 
 A tárolt kiszolgálóadat lehet bemásolt változóértékadás vagy PHP-részlet,

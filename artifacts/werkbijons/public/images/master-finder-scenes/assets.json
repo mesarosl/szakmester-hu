@@ -1,0 +1,20 @@
+{
+  "home": {
+    "image": "werkbijons-nederland-huis-woning-tien-klussen-1536.webp",
+    "width": 1024,
+    "height": 1024,
+    "small": "werkbijons-nederland-huis-woning-tien-klussen-640.webp"
+  },
+  "auto": {
+    "image": "werkbijons-nederland-autodiagnose-autoruit-carrosserie-1536.webp",
+    "width": 1024,
+    "height": 476,
+    "small": "werkbijons-nederland-autodiagnose-autoruit-carrosserie-640.webp"
+  },
+  "services": {
+    "image": "werkbijons-nederland-bloemenwinkel-verfwinkel-zorg-1536.webp",
+    "width": 1021,
+    "height": 582,
+    "small": "werkbijons-nederland-bloemenwinkel-verfwinkel-zorg-640.webp"
+  }
+}

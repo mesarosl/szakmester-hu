@@ -85,19 +85,22 @@ try {
     }
     $country=$_GET['country']??$input['country']??'hu';
     if (!is_string($country)) throw new InvalidArgumentException('Érvénytelen ország.');
-    AdriaNexus::country($country);
-    if (isset($input['country']) && $input['country']!==$country) throw new InvalidArgumentException('Az országazonosítók nem egyeznek.');
     $nexus=new AdriaFileNexus(dirname($private,2),$private,$key);
+    $nexus->settings($country); // validates the private, extensible registry
+    if (isset($input['country']) && $input['country']!==$country) throw new InvalidArgumentException('Az országazonosítók nem egyeznek.');
     if ($action==='') {
-        $countries=[];
-        foreach (AdriaNexus::COUNTRIES as $code=>[$brand,$label,$live]) $countries[]=['code'=>$code,'brand'=>$brand,'label'=>$label,'live'=>$live];
+        $countries=$nexus->countries();
         adr_reply(['ok'=>true,'authenticated'=>true,'configured'=>true,'storage'=>'files','csrf'=>$_SESSION['csrf'],'countries'=>$countries]+$nexus->state($country));
     }
     if ($action==='mail-counter') {
         session_write_close(); adr_reply(['ok'=>true]+$nexus->counter($country));
     }
     if ($action==='campaigns' && $method==='GET') adr_reply(['ok'=>true,'campaigns'=>$nexus->campaignList($country)]);
+    if ($action==='staff-state' && $method==='GET') adr_reply(['ok'=>true]+$nexus->source($country));
     if ($method!=='POST') adr_reply(['ok'=>false,'error'=>'A módosításhoz POST szükséges.'],405);
+    if ($action==='save-country') adr_reply(['ok'=>true]+$nexus->saveCountry($input));
+    if (in_array($action,['save-account','set-account-active','boss-message'],true))
+        adr_reply(['ok'=>true]+$nexus->source($country,$action,$input));
     if ($action==='save-settings') {
         if (!is_array($input['settings']??null)) throw new InvalidArgumentException('Hiányzó beállítások.');
         if (array_intersect(array_keys($input['settings']),['imap_password','smtp_password','_expected_revision']))
@@ -114,7 +117,7 @@ try {
         $to=$input['to']??'';
         if (!is_string($to) || ($to!=='' && !filter_var($to,FILTER_VALIDATE_EMAIL))) throw new InvalidArgumentException('Érvénytelen címzett.');
         $s=$nexus->settings($country);
-        $html=adr_email_template(AdriaNexus::COUNTRIES[$country][0],$input['subject'],$input['body'],$s);
+        $html=adr_email_template($nexus->countryBrand($country),$input['subject'],$input['body'],$s);
         $token=bin2hex(random_bytes(32));
         $_SESSION['email_previews'][$country][$token]=['at'=>time(),'subject'=>$input['subject'],'body_hash'=>hash('sha256',$input['body']),'to'=>$to,'revision'=>$nexus->revision($country)];
         $_SESSION['email_previews'][$country]=array_slice($_SESSION['email_previews'][$country],-5,null,true);
@@ -130,8 +133,8 @@ try {
         unset($_SESSION['email_previews'][$country][$token]); // Single-use BEFORE external delivery.
         session_write_close();
         $s=$nexus->settings($country,true);
-        $html=adr_email_template(AdriaNexus::COUNTRIES[$country][0],$input['subject'],$input['body'],$s);
-        AdriaMail::send($s,AdriaNexus::COUNTRIES[$country][0],$p['to'],$input['subject'],$html);
+        $html=adr_email_template($nexus->countryBrand($country),$input['subject'],$input['body'],$s);
+        AdriaMail::send($s,$nexus->countryBrand($country),$p['to'],$input['subject'],$html);
         adr_reply(['ok'=>true,'message'=>'A Loopia levelezőszerver átvette a levelet.']);
     }
     if ($action==='preview-campaign') {

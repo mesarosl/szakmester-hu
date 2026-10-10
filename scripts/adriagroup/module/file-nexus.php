@@ -4,9 +4,11 @@ require_once __DIR__ . '/file-store.php';
 require_once __DIR__ . '/native-source.php';
 require_once __DIR__ . '/core.php';
 require_once __DIR__ . '/mail.php';
+require_once __DIR__ . '/country-registry.php';
 
 final class AdriaFileNexus
 {
+    use AdriaCountryRegistry;
     public AdriaFileStore $store;
     public function __construct(private string $root,private string $private,private string $key)
     {
@@ -20,7 +22,7 @@ final class AdriaFileNexus
     }
     public function settings(string $country,bool $secret=false): array
     {
-        AdriaNexus::country($country);
+        $this->assertCountry($country);
         $s = $this->store->read()['settings'][$country] ?? [];
         $s += self::defaults();
         $s['has_imap_password'] = !empty($s['imap_password']);
@@ -34,7 +36,7 @@ final class AdriaFileNexus
     }
     public function saveSettings(string $country,array $input): array
     {
-        AdriaNexus::country($country);
+        $this->assertCountry($country);
         $this->store->transaction(function(array &$state) use($country,$input): void {
             $s = ($state['settings'][$country] ?? []) + self::defaults();
             if (isset($input['_expected_revision'])) {
@@ -78,13 +80,13 @@ final class AdriaFileNexus
     /** Country-specific HMAC keys; no FTP passwords or account hashes cross the bridge. */
     public function source(string $country,string $action='accounts',array $payload=[]): array
     {
-        AdriaNexus::country($country);
+        $this->assertCountry($country);
         $domains=['hu'=>'szakmester.hu','ro'=>'masterbun.ro','de'=>'fachmeister.eu','at'=>'fachmeister.eu',
             'rs'=>'mojmajstor.eu','hr'=>'mojmajstor.eu','si'=>'mojmajstor.eu','me'=>'mojmajstor.eu','ba'=>'mojmajstor.eu','mk'=>'mojmajstor.eu',
             'pl'=>'dobrymistrz.pl','nl'=>'werkbijons.eu'];
         if (!isset($domains[$country])) {
             if ($action!=='accounts') throw new InvalidArgumentException('Ez az ország még nem indult el.');
-            return ['admins'=>[],'moderators'=>[]];
+            return ['admins'=>[],'moderators'=>[],'permission_catalog'=>[],'staff_limits'=>['admin'=>5,'moderator'=>15],'messages'=>[]];
         }
         if ($country==='hu') {
             $config=require $this->root . '/admin-data/adriagroup-bridge/config.php';
@@ -93,6 +95,9 @@ final class AdriaFileNexus
                 'accounts'=>$source->accounts($country),
                 'save-account-email'=>$source->email($country,(string)($payload['role']??''),(string)($payload['id']??''),(string)($payload['email']??'')),
                 'delete-account'=>$source->delete($country,(string)($payload['role']??''),(string)($payload['id']??''),(string)($payload['confirmation']??'')),
+                'save-account'=>$source->saveAccount($country,$payload),
+                'set-account-active'=>$source->setActive($country,$payload),
+                'boss-message'=>$source->sendBoss($country,$payload),
                 default=>throw new InvalidArgumentException('Ismeretlen fiókművelet.')
             };
         }
@@ -106,6 +111,7 @@ final class AdriaFileNexus
         $bytes=@file_get_contents('https://' . $host . '/services/adriagroup/bridge.php',false,$context,0,1000000);
         if ($bytes===false) throw new RuntimeException('Az ország fiókforrása nem érhető el.');
         $data=json_decode($bytes,true);
+        if (is_array($data)&&empty($data['ok'])&&isset($data['error'])) throw new InvalidArgumentException($data['error']);
         if (!is_array($data) || empty($data['ok'])) throw new RuntimeException('Az ország fiókforrása nem érhető el vagy elutasította a műveletet.');
         return $data;
     }

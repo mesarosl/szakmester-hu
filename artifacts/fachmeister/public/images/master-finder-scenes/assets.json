@@ -1,0 +1,20 @@
+{
+  "home": {
+    "image": "fachmeister-deutschland-oesterreich-haus-wohnung-zehn-handwerksarbeiten-1536.webp",
+    "width": 1024,
+    "height": 1024,
+    "small": "fachmeister-deutschland-oesterreich-haus-wohnung-zehn-handwerksarbeiten-640.webp"
+  },
+  "auto": {
+    "image": "fachmeister-deutschland-oesterreich-autodiagnose-autoglas-karosserie-1536.webp",
+    "width": 1024,
+    "height": 476,
+    "small": "fachmeister-deutschland-oesterreich-autodiagnose-autoglas-karosserie-640.webp"
+  },
+  "services": {
+    "image": "fachmeister-deutschland-oesterreich-blumenladen-farbenladen-pflege-1536.webp",
+    "width": 1021,
+    "height": 582,
+    "small": "fachmeister-deutschland-oesterreich-blumenladen-farbenladen-pflege-640.webp"
+  }
+}

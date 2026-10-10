@@ -1,0 +1,20 @@
+{
+  "home": {
+    "image": "mastrolavoro-italia-casa-dieci-lavori-1536.webp",
+    "width": 1024,
+    "height": 1024,
+    "small": "mastrolavoro-italia-casa-dieci-lavori-640.webp"
+  },
+  "auto": {
+    "image": "mastrolavoro-italia-diagnosi-auto-parabrezza-carrozzeria-1536.webp",
+    "width": 1024,
+    "height": 476,
+    "small": "mastrolavoro-italia-diagnosi-auto-parabrezza-carrozzeria-640.webp"
+  },
+  "services": {
+    "image": "mastrolavoro-italia-fioraio-colorificio-assistenza-1536.webp",
+    "width": 1021,
+    "height": 582,
+    "small": "mastrolavoro-italia-fioraio-colorificio-assistenza-640.webp"
+  }
+}

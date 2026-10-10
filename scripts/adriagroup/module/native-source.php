@@ -1,10 +1,12 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__ . '/file-store.php';
+require_once __DIR__ . '/team.php';
 
 /** Country-local source. Passwords, tokens and hashes NEVER enter its public DTO. */
 final class AdriaNativeSource
 {
+    use AdriaTeam;
     private AdriaFileStore $store;
     public function __construct(private string $root, private array $configuration)
     {
@@ -51,11 +53,16 @@ final class AdriaNativeSource
     {
         $this->country($country);
         $state = $this->store->read();
+        return $this->accountSnapshot($country,$state)+['permission_catalog'=>$this->permissions(),
+            'staff_limits'=>['admin'=>5,'moderator'=>15],'messages'=>array_slice(array_reverse($state['messages'][$country]??[]),0,50)];
+    }
+    private function accountSnapshot(string $country,array $state): array
+    {
         $admins = [];
         if ($this->primaryExists($country) && empty($state['disabled'][$country]['admin']['primary'])) {
             $email = $state['emails'][$country]['admin']['primary'] ?? '';
-            $admins[] = ['id'=>'primary','email'=>$email,'name'=>'Főadmin','login_name'=>'Főadmin',
-                'confirmation'=>$email !== '' ? $email : 'Főadmin','country_code'=>$country,'active'=>true,'permissions'=>['all']];
+            $admins[] = $this->dto(['id'=>'primary','role'=>'admin','managed'=>false,'email'=>$email,'name'=>'Főadmin','login_name'=>'Főadmin',
+                'confirmation'=>$email !== '' ? $email : 'Főadmin','country_code'=>$country,'active'=>true,'permissions'=>['all']],$country,$state);
         }
         $moderators = [];
         foreach ($this->rows($country) as $row) {
@@ -63,10 +70,15 @@ final class AdriaNativeSource
             if ($username === '' || !empty($state['disabled'][$country]['moderator'][$username])) continue;
             $email = $state['emails'][$country]['moderator'][$id] ?? ($row['email'] ?? '');
             if (!filter_var($email,FILTER_VALIDATE_EMAIL)) $email = filter_var($username,FILTER_VALIDATE_EMAIL) ? $username : '';
-            $moderators[] = ['id'=>$id,'email'=>$email,'login_name'=>$username,'confirmation'=>$email !== '' ? $email : $username,
+            $moderators[] = $this->dto(['id'=>$id,'role'=>'moderator','managed'=>false,'email'=>$email,'login_name'=>$username,'confirmation'=>$email !== '' ? $email : $username,
                 'name'=>(string)($row['name'] ?? $username),'country_code'=>$country,'active'=>!empty($row['active']),
-                'permissions'=>$row['permissions'] ?? []];
+                'permissions'=>$row['permissions'] ?? []],$country,$state);
         }
+        foreach($state['staff'][$country]??[] as $row) if(empty($row['deleted']))
+            $moderators[]=$this->dto($row,$country,$state);
+        $all=array_merge($admins,$moderators);
+        $admins=array_values(array_filter($all,fn(array $r):bool=>$r['role']==='admin'));
+        $moderators=array_values(array_filter($all,fn(array $r):bool=>$r['role']==='moderator'));
         return ['admins'=>$admins,'moderators'=>$moderators];
     }
     public function email(string $country,string $role,string $id,string $email): array
@@ -75,6 +87,8 @@ final class AdriaNativeSource
         if (!filter_var($email,FILTER_VALIDATE_EMAIL) || strlen($email)>254) throw new InvalidArgumentException('Érvénytelen e-mail-cím.');
         $this->mutate($country,$role,$id,function(array &$state,array $row) use($country,$role,$id,$email): void {
             $state['emails'][$country][$role][$id] = strtolower(trim($email));
+            $state['profiles'][$country][$id]['email']=strtolower(trim($email));
+            if(!empty($row['managed'])) $state['staff'][$country][$id]['email']=strtolower(trim($email));
         });
         return $this->accounts($country);
     }
@@ -86,8 +100,9 @@ final class AdriaNativeSource
         foreach ($accounts[$role === 'admin' ? 'admins' : 'moderators'] as $row) if ($row['id'] === $id) $found = $row;
         if (!$found) throw new InvalidArgumentException('A fiók nem található ebben az országban.');
         $this->store->transaction(function(array &$state) use($country,$role,$id,$found,$callback): void {
-            $key = $role === 'admin' ? 'primary' : $found['login_name'];
-            if (!empty($state['disabled'][$country][$role][$key])) throw new InvalidArgumentException('A fiók már törölt.');
+            $nativeRole=$id==='primary'?'admin':'moderator';
+            $key = $id === 'primary' ? 'primary' : $found['login_name'];
+            if (empty($found['managed'])&&!empty($state['disabled'][$country][$nativeRole][$key])) throw new InvalidArgumentException('A fiók már törölt.');
             $callback($state,$found);
             $state['audit'][] = ['event'=>'account_updated','country'=>$country,'role'=>$role,'id'=>$id,'at'=>gmdate('c')];
             $state['audit'] = array_slice($state['audit'],-2000);
@@ -98,8 +113,13 @@ final class AdriaNativeSource
         $this->country($country);
         $this->mutate($country,$role,$id,function(array &$state,array $row) use($country,$role,$id,$confirmation): void {
             if (!hash_equals($row['confirmation'],$confirmation)) throw new InvalidArgumentException('A törlési megerősítés nem egyezik.');
-            $key = $role === 'admin' ? 'primary' : $row['login_name'];
-            $state['disabled'][$country][$role][$key] = true;
+            if(!empty($row['managed'])) $state['staff'][$country][$id]=['id'=>$id,'deleted'=>true];
+            else {
+                $nativeRole=$id==='primary'?'admin':'moderator';
+                $key = $id==='primary' ? 'primary' : $row['login_name'];
+                $state['disabled'][$country][$nativeRole][$key] = true;
+            }
+            unset($state['profiles'][$country][$id],$state['sessions'][$country][$id]);
             unset($state['emails'][$country][$role][$id]);
         });
         return $this->accounts($country);

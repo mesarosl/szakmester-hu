@@ -1,0 +1,20 @@
+{
+  "home": {
+    "image": "masterbun-romania-casa-locuinta-zece-lucrari-1536.webp",
+    "width": 1024,
+    "height": 1024,
+    "small": "masterbun-romania-casa-locuinta-zece-lucrari-640.webp"
+  },
+  "auto": {
+    "image": "masterbun-romania-diagnostic-auto-parbriz-caroserie-1536.webp",
+    "width": 1024,
+    "height": 476,
+    "small": "masterbun-romania-diagnostic-auto-parbriz-caroserie-640.webp"
+  },
+  "services": {
+    "image": "masterbun-romania-florarie-magazin-vopsele-ingrijire-1536.webp",
+    "width": 1021,
+    "height": 582,
+    "small": "masterbun-romania-florarie-magazin-vopsele-ingrijire-640.webp"
+  }
+}

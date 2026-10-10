@@ -1,0 +1,78 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const source = fs.readFileSync(require('node:path').join(__dirname, 'master-finder-slider.js'), 'utf8');
+const styles = fs.readFileSync(require('node:path').join(__dirname, 'master-finder-slider.css'), 'utf8');
+const moduleShim = { exports: {} };
+vm.runInNewContext(source, { module: moduleShim }, { filename: 'master-finder-slider.js' });
+const { routeIsFinder, findFinderHero, normalizeArt, languageKey } = moduleShim.exports;
+
+assert.equal(routeIsFinder('/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester', ''), true);
+assert.equal(routeIsFinder('/meister', ''), true);
+assert.equal(routeIsFinder('/szakmester/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester', ''), true, 'artifact preview prefix is resolved');
+assert.equal(routeIsFinder('/fachmeister/meister', ''), true);
+assert.equal(routeIsFinder('/sr/majstori', ''), true, 'native country prefix is resolved');
+assert.equal(routeIsFinder('/mojmajstor/hr/majstori/person', ''), false, 'prefixed detail path stays excluded');
+assert.equal(routeIsFinder('/majstori', ''), true);
+assert.equal(routeIsFinder('/szakmesterek', ''), false, 'short legacy redirect path is not treated as an independent finder mount');
+assert.equal(routeIsFinder('/professionisti', ''), true);
+assert.equal(routeIsFinder('/specjalisci', ''), true);
+assert.equal(routeIsFinder('/meseriasi', ''), true);
+assert.equal(routeIsFinder('/meister/profile/john', ''), false, 'detail paths must not mount the slider');
+assert.equal(routeIsFinder('/majstori/ivan', ''), false, 'profile paths must not mount the slider');
+assert.equal(routeIsFinder('/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester/123', ''), false, 'finder profile routes remain excluded');
+assert.equal(routeIsFinder('/', ''), false);
+assert.equal(routeIsFinder('/mesterségek', ''), false);
+assert.equal(routeIsFinder('/auth/login', ''), false);
+assert.equal(routeIsFinder('/', '#/masters-search?city=Budapest'), true);
+
+const parent = { parentElement: null, children: [] };
+const input = { tagName: 'INPUT' };
+const hero = {
+  isConnected: true,
+  textContent: 'Find a local professional',
+  parentElement: parent,
+  contains: (node) => node === heading || node === input,
+  querySelector: (selector) => selector.includes('input') ? input : null
+};
+const heading = { isConnected: true, textContent: 'Find a local professional', parentElement: hero };
+const priorChild = { id: 'preserved-react-node' };
+parent.children.push(priorChild, hero);
+parent.insertBefore = function (node, before) {
+  this.children.splice(this.children.indexOf(before), 0, node);
+  node.parentElement = this;
+};
+const finder = findFinderHero({ querySelectorAll: () => [heading] });
+assert.equal(finder.hero, hero, 'mount scope is the existing hero, not a nested search field');
+assert.equal(finder.before, hero, 'new slider can be inserted immediately before the hero');
+assert.deepEqual(parent.children, [priorChild, hero], 'scope discovery never moves or hides existing React nodes');
+
+const categoryHeading = { isConnected: true, textContent: 'Trade categories', parentElement: null };
+assert.equal(findFinderHero({ querySelectorAll: () => [categoryHeading] }), null, 'a category page without the finder search input is ignored');
+
+const catalog = {
+  home: { image: 'fachmeister-home-1536.webp', small: 'fachmeister-home-640.webp' },
+  auto: { image: 'fachmeister-auto-1536.webp', small: 'fachmeister-auto-640.webp' },
+  services: { image: 'fachmeister-services-1536.webp', small: 'fachmeister-services-640.webp' }
+};
+const normalizedCatalog = normalizeArt(catalog, 'de');
+assert.equal(normalizedCatalog[0].image, catalog.home.image, 'country-specific large filenames are used directly');
+assert.equal(normalizedCatalog[0].small, catalog.home.small, 'country-specific thumbnail filenames are used directly');
+assert.equal(normalizedCatalog[2].image, catalog.services.image, 'all manifest groups are preserved');
+assert.equal(normalizeArt({}, 'hu').length, 0, 'a missing manifest does not invent generic artwork URLs');
+assert.equal(languageKey({ documentElement: { lang: 'de' }, body: { textContent: '' } }, 'fachmeister.eu', '/meister'), 'de');
+assert.equal(languageKey({ documentElement: { lang: 'hr' }, body: { textContent: '' } }, 'mojmajstor.eu', '/sr/majstori'), 'srLatn');
+assert.equal(languageKey({ documentElement: { lang: 'hr' }, body: { textContent: '' } }, 'mojmajstor.eu', '/majstori'), 'srLatn');
+assert.equal(languageKey({ documentElement: { lang: 'hr' }, body: { textContent: '' } }, 'mojmajstor.eu', '/hr/majstori'), 'hr');
+assert.match(source, /data-master-finder-prev/, 'previous control is rendered');
+assert.match(source, /data-master-finder-next/, 'next control is rendered');
+assert.match(source, /master-finder-slider__pause/, 'pause and resume control is rendered');
+assert.match(source, /event\.key === 'ArrowRight'[\s\S]*event\.key === 'ArrowLeft'/, 'keyboard navigation is wired');
+assert.match(source, /visibilitychange/, 'background tabs stop the carousel timer');
+assert.match(source, /window\.PlatformSlogan[\s\S]*?live\.brandParts/, 'the native wordmark uses the platform brand identity');
+assert.match(styles, /grid-template-rows:\s*minmax\(0,\s*1fr\)/, 'desktop grid has a shrinkable row');
+assert.match(styles, /\.master-finder-slider__menu\s*\{[^}]*min-height:\s*0/s, 'the menu can shrink to the fixed scene height');
+assert.match(styles, /\.master-finder-slider__feature-image\s*\{[^}]*object-fit:\s*contain/s, 'the complete main montage remains visible');
+assert.match(styles, /\.master-finder-slider__tile-image img\s*\{[^}]*max-height:\s*100%/s, 'thumbnail intrinsic dimensions cannot expand their cards');
+console.log('Master-finder slider scope, route, and asset-manifest checks passed.');

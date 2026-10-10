@@ -7,8 +7,9 @@
   const state = {
     authenticated: false, configured: null, csrf: '', countries: [], country: '',
     admins: [], moderators: [], settings: {}, mail: null, campaigns: [],
+    permissionCatalog: [], messages: [], staffLimits: { admin: 5, moderator: 15 },
     storage: 'files', sourceError: '', pendingDelete: null, campaignPreview: null,
-    directPreview: null, mailTimer: null, settingsRevision: null, countryLoading: false
+    directPreview: null, mailTimer: null, staffTimer: null, settingsRevision: null, countryLoading: false
   };
   const panels = ['management', 'mail', 'campaigns'];
   const loading = $('#loading-state');
@@ -18,6 +19,7 @@
   const toastRegion = $('#toast-region');
   let initialSequence = 0;
   let countrySequence = 0;
+  let staffSequence = 0;
   let previewSequence = 0;
   const text = value => value == null ? '' : String(value);
   const element = (tag, className, value) => {
@@ -74,6 +76,8 @@
   const formObject = form => Object.fromEntries(new FormData(form).entries());
   const countryInfo = () => state.countries.find(item => item.code === state.country) || null;
   const isLive = value => value === true || value === 1 || value === '1' || value === 'true';
+  const hasStaffConnection = () => state.authenticated && state.configured === true &&
+    !state.sourceError && isLive(countryInfo()?.live);
 
   function showSourceError(error) {
     state.sourceError = text(error);
@@ -81,7 +85,29 @@
     notice.classList.toggle('is-hidden', !state.sourceError);
     $('#source-error-text').textContent = `${state.sourceError} A hiba a fiókforrást érinti; beállítások és levelezés ettől függetlenül használható.`;
   }
+  function renderBrandRail() {
+    const rail = $('.brand-rail');
+    if (!rail) return;
+    const brands = new Map();
+    for (const label of state.countries.length ? [] : ['SZAKMESTER', 'BERABER', 'MASTERBUN', 'MANITASPRO', 'MOJMAJSTOR']) {
+      brands.set(label.toLocaleLowerCase(), { label, codes: [] });
+    }
+    for (const country of state.countries) {
+      const brand = text(country.brand || country.code).trim();
+      if (!brand) continue;
+      const key = brand.toLocaleLowerCase();
+      if (!brands.has(key)) brands.set(key, { label: brand, codes: [] });
+      brands.get(key).codes.push(text(country.code));
+    }
+    rail.replaceChildren();
+    for (const { label, codes } of brands.values()) {
+      const item = element('span', codes.includes(state.country) ? 'is-selected-brand' : '', label);
+      if (codes.length) item.dataset.countryCodes = codes.join(' ');
+      rail.append(item);
+    }
+  }
   function renderCountries() {
+    renderBrandRail();
     const strip = $('#country-strip');
     strip.replaceChildren();
     for (const country of state.countries) {
@@ -92,16 +118,48 @@
       button.append(element('strong', '', country.brand || country.code), element('small', '', country.label || country.code));
       strip.append(button);
     }
+    const select = $('#country-select');
+    select.replaceChildren();
+    for (const country of state.countries) {
+      const option = element('option', '', `${country.label || country.code} · ${country.code}${isLive(country.live) ? '' : ' · nem éles'}`);
+      option.value = text(country.code);
+      option.selected = country.code === state.country;
+      select.append(option);
+    }
     const selected = countryInfo();
     $('#selected-country-label').textContent = selected ? `${selected.label || selected.brand} · ${selected.code}` : 'Nincs kiválasztott ország';
     $('#country-live-status').textContent = selected ? (isLive(selected.live) ? 'ÉLES PIAC' : 'NEM ÉLES') : '';
     $('#storage-mode').textContent = state.storage === 'files' ? 'Védett fájltárolás · aktív' : `Védett tárolás · ${state.storage}`;
+    const countryForm = $('#country-form');
+    if (selected && countryForm) {
+      countryForm.elements.namedItem('country').value = selected.code;
+      countryForm.elements.namedItem('code').value = selected.code;
+      countryForm.elements.namedItem('code').readOnly = true;
+      countryForm.elements.namedItem('label').value = text(selected.label || '');
+      countryForm.elements.namedItem('brand').value = text(selected.brand || '');
+    }
+    renderMarketConnection();
+  }
+  function renderMarketConnection() {
+    const selected = countryInfo();
+    const connection = $('#market-connection');
+    const nativeReady = hasStaffConnection();
+    connection.classList.toggle('is-hidden', !selected || Boolean(nativeReady));
+    connection.textContent = selected ? (isLive(selected.live)
+      ? 'A piac éles, de a natív staff-kapcsolat vagy fiókforrás jelenleg nem érhető el. A fiókok itt nem kezelhetők; a meglévő postafiók- és kampánybeállítások megmaradnak.'
+      : 'Ez az ország csak privát márkaregisterben szerepel. Natív staff-kapcsolat és élő piac még nincs; itt nem hozhatók létre operatív fiókok.') : '';
   }
   function renderPeople(list, kind, containerId, countId) {
     const root = document.getElementById(containerId);
     root.replaceChildren();
     const people = Array.isArray(list) ? list : [];
     document.getElementById(countId).textContent = String(people.length);
+    const limit = state.staffLimits[kind] || (kind === 'admin' ? 5 : 15);
+    const add = document.querySelector(`[data-new-role="${kind}"]`);
+    if (add) {
+      add.disabled = !hasStaffConnection() || state.countryLoading || people.length >= limit;
+      add.title = people.length >= limit ? `Elérted a ${limit} fős keretet.` : '';
+    }
     if (!people.length) {
       root.append(element('p', 'empty-note', kind === 'admin' ? 'Ehhez az országhoz nincs adminisztrátor megadva.' : 'Ehhez az országhoz nincs moderátor megadva.'));
       return;
@@ -109,43 +167,40 @@
     for (const person of people) {
       const row = element('div', 'person-row');
       const identity = element('div', 'person-identity');
-      identity.append(element('div', 'person-email', person.email || person.login_name || 'E-mail-cím nincs megadva'));
-      if (person.name) identity.append(element('div', 'person-meta', person.name));
-      const meta = [person.country_code, person.active === false ? 'INAKTÍV' : 'AKTÍV'].filter(Boolean).join(' · ');
-      identity.append(element('div', 'person-meta', meta || (kind === 'admin' ? 'ADMINISZTRÁTOR' : 'MODERÁTOR')));
-      if (kind === 'moderator') {
-        const permissions = Array.isArray(person.permissions) ? person.permissions.join(', ') : person.permissions;
-        if (permissions) identity.append(element('div', 'person-permissions', `Jogosultságok: ${permissions}`));
+      identity.append(element('div', 'person-email', person.name || person.login_name || 'Névtelen fiók'));
+      identity.append(element('div', 'person-meta', [person.login_name, person.email, isLive(person.active) ? 'AKTÍV' : 'INAKTÍV'].filter(Boolean).join(' · ')));
+      const details = [person.nickname, person.phone, person.private_email].filter(Boolean).join(' · ');
+      if (details) identity.append(element('div', 'person-meta', details));
+      const permissions = Array.isArray(person.permissions) ? person.permissions : [];
+      if (permissions.length) identity.append(element('div', 'person-permissions', `Jogosultságok: ${permissions.map(id => state.permissionCatalog.find(item => item.id === id)?.label || id).join(', ')}`));
+      const social = element('div', 'person-social');
+      for (const [key, label] of [['whatsapp','WhatsApp'],['viber','Viber'],['messenger_url','Messenger'],['facebook_url','Facebook'],['instagram_url','Instagram'],['tiktok_url','TikTok'],['linkedin_url','LinkedIn'],['social_url','Közösségi profil']]) {
+        const raw = text(person[key]).trim();
+        if (!raw) continue;
+        try {
+          const url = new URL(raw);
+          if (url.protocol !== 'https:') continue;
+          const link = element('a', '', label);
+          link.href = url.href;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          social.append(link);
+        } catch (_) {}
       }
-
-      const emailForm = element('form', 'person-identity-form');
-      emailForm.dataset.emailRole = kind;
-      emailForm.dataset.emailId = text(person.id);
-      const label = element('label', '', 'KAPCSOLATI E-MAIL');
-      const emailInput = element('input');
-      emailInput.type = 'email';
-      emailInput.name = 'email';
-      emailInput.autocomplete = 'email';
-      emailInput.value = text(person.email);
-      emailInput.maxLength = 254;
-      emailInput.setAttribute('aria-label', `${person.name || person.login_name || kind} kapcsolati e-mail-címe`);
-      const save = element('button', 'button button-subtle', 'E-mail mentése');
-      save.type = 'submit';
-      save.disabled = state.configured !== true || Boolean(state.sourceError) || state.countryLoading;
-      const status = element('span', 'email-save-status');
-      status.setAttribute('aria-live', 'polite');
-      emailForm.append(label, emailInput, save, status);
-      identity.append(emailForm);
-
+      if (social.childNodes.length) identity.append(social);
+      const actions = element('div', 'person-actions');
+      const edit = element('button', 'button button-subtle', 'Szerkesztés');
+      edit.type = 'button'; edit.dataset.editAccount = text(person.id); edit.dataset.editRole = kind;
+      const active = element('button', 'button button-subtle', isLive(person.active) ? 'Letiltás' : 'Újraengedélyezés');
+      active.type = 'button'; active.dataset.toggleAccount = text(person.id); active.dataset.toggleRole = kind;
+      active.dataset.active = isLive(person.active) ? 'true' : 'false';
       const remove = element('button', 'text-action', 'Törlés');
-      remove.type = 'button';
-      remove.dataset.deleteRole = kind;
-      remove.dataset.deleteId = text(person.id);
+      remove.type = 'button'; remove.dataset.deleteRole = kind; remove.dataset.deleteId = text(person.id);
       remove.dataset.deleteConfirmation = text(person.confirmation || person.email || person.login_name);
       remove.dataset.deleteName = text(person.name || person.login_name || person.email || 'Fiók');
-      remove.disabled = state.configured !== true || Boolean(state.sourceError) || state.countryLoading;
-      remove.setAttribute('aria-label', `${person.name || person.email || person.login_name || 'Fiók'} törlése`);
-      row.append(identity, remove);
+      for (const button of [edit, active, remove]) button.disabled = !hasStaffConnection() || state.countryLoading;
+      actions.append(edit, active, remove);
+      row.append(identity, actions);
       root.append(row);
     }
   }
@@ -203,6 +258,214 @@
       root.append(row);
     });
   }
+  function renderPermissionOptions(selected = []) {
+    const root = $('#permission-options');
+    root.replaceChildren();
+    const all = element('label', 'permission-option permission-all');
+    const allInput = element('input');
+    allInput.type = 'checkbox'; allInput.name = 'permissions'; allInput.value = 'all'; allInput.checked = selected.includes('all');
+    all.append(allInput, element('span', '', 'Minden képesség'));
+    root.append(all);
+    const catalog = [...state.permissionCatalog];
+    const known = new Set(catalog.map(item => text(item.id)));
+    for (const id of selected) {
+      if (id !== 'all' && !known.has(text(id))) catalog.push({ id, label: id });
+    }
+    for (const permission of catalog) {
+      const label = element('label', 'permission-option');
+      const input = element('input');
+      input.type = 'checkbox'; input.name = 'permissions'; input.value = text(permission.id);
+      input.checked = selected.includes(text(permission.id)) || allInput.checked;
+      label.append(input, element('span', '', permission.label || permission.id));
+      root.append(label);
+    }
+    for (const input of root.querySelectorAll('input[name="permissions"]:not([value="all"])')) {
+      input.addEventListener('change', () => {
+        const individual = [...root.querySelectorAll('input[name="permissions"]:not([value="all"])')];
+        allInput.checked = individual.length > 0 && individual.every(item => item.checked);
+      });
+    }
+    allInput.addEventListener('change', () => {
+      for (const input of root.querySelectorAll('input[name="permissions"]:not([value="all"])')) input.checked = allInput.checked;
+    });
+  }
+  function renderBossMessages() {
+    const recipient = $('#message-recipient');
+    const previous = recipient.value;
+    recipient.replaceChildren();
+    const staff = [
+      ...state.admins.filter(person => isLive(person.active)).map(person => ({ ...person, roleLabel: 'Admin' })),
+      ...state.moderators.filter(person => isLive(person.active)).map(person => ({ ...person, roleLabel: 'Moderátor' }))
+    ];
+    if (!staff.length) {
+      const option = element('option', '', 'Nincs aktív fiók');
+      option.value = ''; recipient.append(option);
+    }
+    staff.forEach(person => {
+      const option = element('option', '', `${person.roleLabel} · ${person.name || person.login_name || 'Fiók'} · ${person.email || person.login_name || person.id}`);
+      option.value = text(person.id);
+      recipient.append(option);
+    });
+    if (previous && !staff.some(person => text(person.id) === previous)) {
+      const preserved = element('option', '', `${previous} · korábban kiválasztott címzett`);
+      preserved.value = previous;
+      recipient.append(preserved);
+    }
+    if (previous) recipient.value = previous;
+    const root = $('#boss-message-list');
+    root.replaceChildren();
+    if (!state.messages.length) {
+      root.append(element('p', 'empty-note', 'Még nincs belső üzenet ebben az országban.'));
+      return;
+    }
+    [...state.messages].reverse().forEach(message => {
+      const row = element('article', 'boss-message-row');
+      const recipientName = state.admins.find(person => text(person.id) === text(message.recipient_id));
+      row.append(element('strong', '', message.subject || 'Üzenet tárgy nélkül'));
+      row.append(element('p', '', message.body || ''));
+      row.append(element('small', '', `${recipientName?.name || recipientName?.login_name || `Fiók ${message.recipient_id}`} · ${message.sent_at || 'Küldve'} · ${message.read_at ? `Olvasva: ${message.read_at}` : 'Még nem olvasta'}`));
+      root.append(row);
+    });
+  }
+  function applyTeamResponse(result) {
+    if (Array.isArray(result.admins)) state.admins = result.admins;
+    if (Array.isArray(result.moderators)) state.moderators = result.moderators;
+    if (Array.isArray(result.permission_catalog)) state.permissionCatalog = result.permission_catalog;
+    if (Array.isArray(result.messages)) state.messages = result.messages;
+    renderPeople(state.admins, 'admin', 'admins-list', 'admin-count');
+    renderPeople(state.moderators, 'moderator', 'moderators-list', 'moderator-count');
+    renderBossMessages();
+    $('#boss-message-form').querySelector('button[type="submit"]').disabled = !hasStaffConnection() || state.countryLoading || ![...state.admins, ...state.moderators].some(person => isLive(person.active));
+  }
+  function openAccount(role, person = null) {
+    if (!hasStaffConnection() || state.countryLoading) return;
+    const form = $('#account-form');
+    form.reset();
+    $('#account-message').classList.add('is-hidden');
+    $('#account-title').textContent = person ? 'Fiók szerkesztése' : role === 'admin' ? 'Főadmin létrehozása' : 'Moderátor létrehozása';
+    $('#account-country-caption').textContent = `${countryInfo()?.label || state.country} · ${state.country}`;
+    if (person) {
+      for (const key of ['id','revision','role','login_name','name','email','private_email','private_name','nickname','birthday','phone','phone_secondary','whatsapp','viber','messenger_url','facebook_url','instagram_url','tiktok_url','linkedin_url','social_url']) {
+        const field = form.elements.namedItem(key);
+        if (field) field.value = text(person[key]);
+      }
+      form.elements.namedItem('active').checked = isLive(person.active);
+    } else {
+      form.elements.namedItem('role').value = role;
+      form.elements.namedItem('id').value = '';
+      form.elements.namedItem('revision').value = '';
+      form.elements.namedItem('active').checked = true;
+    }
+    const password = $('#account-password');
+    password.value = '';
+    password.required = !person;
+    password.placeholder = person ? 'Üresen hagyva változatlan' : 'Legalább 12 karakter';
+    $('#password-note').textContent = person ? 'Jelszócsere opcionális · üresen hagyva változatlan' : 'Létrehozáskor kötelező · legalább 12 karakter';
+    renderPermissionOptions(Array.isArray(person?.permissions) ? person.permissions : []);
+    $('#account-dialog').showModal();
+  }
+  async function saveAccount(event) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    if (!form.reportValidity() || !hasStaffConnection() || state.countryLoading) return;
+    const values = formObject(form);
+    const account = {};
+    for (const key of ['role','login_name','name','email','private_email','private_name','nickname','birthday','phone','phone_secondary','whatsapp','viber','messenger_url','facebook_url','instagram_url','tiktok_url','linkedin_url','social_url']) {
+      account[key] = text(values[key]).trim();
+    }
+    account.active = form.elements.namedItem('active').checked;
+    const selectedPermissions = [...form.querySelectorAll('input[name="permissions"]:checked')].map(input => input.value);
+    account.permissions = selectedPermissions.includes('all') ? ['all'] : selectedPermissions;
+    for (const key of ['whatsapp','viber','messenger_url','facebook_url','instagram_url','tiktok_url','linkedin_url','social_url']) {
+      const value = account[key];
+      if (!value) continue;
+      try { if (new URL(value).protocol !== 'https:') throw new Error(); }
+      catch (_) {
+        $('#account-message').textContent = 'A közösségi hivatkozások kizárólag érvényes HTTPS-címek lehetnek.';
+        $('#account-message').classList.remove('is-hidden');
+        return;
+      }
+    }
+    const payload = { country: state.country, id: values.id || null, revision: values.revision || null, account };
+    if (values.password) payload.password = values.password;
+    const button = form.querySelector('button[type="submit"]');
+    const country = state.country;
+    setBusy(button, true, 'Mentés…');
+    try {
+      const result = await call('save-account', payload, { country });
+      if (country !== state.country) return;
+      applyTeamResponse(result);
+      $('#account-dialog').close();
+      showToast('A fiókprofil és a jogosultságok mentése sikerült.');
+    } catch (error) {
+      $('#account-message').textContent = `Mentési hiba: ${error.message}`;
+      $('#account-message').classList.remove('is-hidden');
+    } finally { setBusy(button, false); }
+  }
+  async function toggleAccount(button) {
+    if (!hasStaffConnection() || state.countryLoading) return;
+    const active = button.dataset.active === 'true';
+    const name = button.closest('.person-row')?.querySelector('.person-email')?.textContent || 'a fiók';
+    if (!window.confirm(`${active ? 'Letiltod' : 'Újraengedélyezed'} ${name} hozzáférését?`)) return;
+    const country = state.country;
+    const list = button.dataset.toggleRole === 'admin' ? state.admins : state.moderators;
+    const person = list.find(item => text(item.id) === button.dataset.toggleAccount);
+    if (!person) return;
+    setBusy(button, true, active ? 'Letiltás…' : 'Engedélyezés…');
+    try {
+      const result = await call('set-account-active', {
+        country, role: button.dataset.toggleRole, id: button.dataset.toggleAccount,
+        active: !active, revision: person.revision
+      }, { country });
+      if (country !== state.country) return;
+      applyTeamResponse(result);
+      showToast(active ? 'A fiók letiltva.' : 'A fiók újra engedélyezve.');
+    } catch (error) { if (country === state.country) showToast(`A fiók állapota nem módosult: ${error.message}`, true); }
+    finally { setBusy(button, false); }
+  }
+  async function saveCountry(event) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    if (!form.reportValidity() || state.countryLoading || !state.authenticated) return;
+    const values = formObject(form);
+    const code = values.code.trim().toLowerCase();
+    const selectedBefore = state.country;
+    const country = selectedBefore;
+    const button = form.querySelector('button[type="submit"]');
+    setBusy(button, true, 'Mentés…');
+    try {
+      const result = await call('save-country', {
+        country, code, label: values.label.trim(), brand: values.brand.trim()
+      }, { country: selectedBefore });
+      if (selectedBefore !== state.country || !state.authenticated) return;
+      if (Array.isArray(result.countries)) state.countries = result.countries;
+      const targetCountry = result.country ? text(typeof result.country === 'object' ? result.country.code : result.country) : code;
+      renderCountries();
+      $('#country-form').closest('details').open = false;
+      showToast('Az ország/márkabeállítás privát registrybe mentve. Ez nem teszi piacot élessé.');
+      if (targetCountry !== selectedBefore) await selectCountry(targetCountry);
+    } catch (error) { showToast(`Az országbeállítás nem menthető: ${error.message}`, true); }
+    finally { setBusy(button, false); }
+  }
+  async function sendBossMessage(event) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    if (!form.reportValidity() || !hasStaffConnection() || state.countryLoading) return;
+    const country = state.country;
+    const button = form.querySelector('button[type="submit"]');
+    const values = formObject(form);
+    setBusy(button, true, 'Küldés…');
+    try {
+      const result = await call('boss-message', {
+        country, recipient_id: values.recipient_id, subject: values.subject.trim(), body: values.body.trim()
+      }, { country });
+      if (country !== state.country) return;
+      applyTeamResponse(result);
+      form.reset();
+      showToast('A belső Boss-üzenet elküldve.');
+    } catch (error) { if (country === state.country) showToast(`Az üzenet nem küldhető el: ${error.message}`, true); }
+    finally { setBusy(button, false); }
+  }
   function renderAll() {
     if (!state.authenticated) return;
     renderCountries();
@@ -211,11 +474,21 @@
     renderSettings();
     renderMail();
     renderCampaigns();
+    renderBossMessages();
+    $('#boss-message-form').querySelector('button[type="submit"]').disabled = !hasStaffConnection() || state.countryLoading || ![...state.admins, ...state.moderators].some(person => isLive(person.active));
+    $('#country-select').disabled = state.countryLoading;
+    for (const control of $('#country-form').elements) control.disabled = state.countryLoading;
+    $('#new-country').disabled = state.countryLoading;
     for (const control of document.querySelectorAll('#settings-form input,#settings-form textarea,#settings-form select,#settings-form button,#direct-form input,#direct-form textarea,#direct-form select,#direct-form button,#refresh-mail')) {
       control.disabled = state.configured !== true || state.countryLoading;
     }
     for (const control of document.querySelectorAll('#campaign-form input,#campaign-form textarea,#campaign-form select,#campaign-form button')) {
       control.disabled = state.configured !== true || state.countryLoading;
+    }
+    for (const add of document.querySelectorAll('[data-new-role]')) {
+      const list = add.dataset.newRole === 'admin' ? state.admins : state.moderators;
+      const limit = state.staffLimits[add.dataset.newRole] || (add.dataset.newRole === 'admin' ? 5 : 15);
+      add.disabled = !hasStaffConnection() || state.countryLoading || list.length >= limit;
     }
     $('#send-campaign').disabled = true;
     $('#send-direct').disabled = true;
@@ -232,11 +505,17 @@
     if (state.mailTimer) window.clearInterval(state.mailTimer);
     state.mailTimer = null;
   }
+  function stopStaffPoll() {
+    if (state.staffTimer) window.clearInterval(state.staffTimer);
+    state.staffTimer = null;
+    staffSequence += 1;
+  }
   function syncPolling() {
     stopMailPoll();
-    if (state.authenticated && state.configured === true && state.country && !state.countryLoading && !document.hidden) {
-      state.mailTimer = window.setInterval(() => fetchCounter(false), 30000);
-    }
+    stopStaffPoll();
+    if (!state.authenticated || state.configured !== true || !state.country || state.countryLoading || document.hidden) return;
+    state.mailTimer = window.setInterval(() => fetchCounter(false), 30000);
+    if (hasStaffConnection()) state.staffTimer = window.setInterval(fetchStaffState, 30000);
   }
   async function fetchCounter(showFeedback) {
     if (!state.authenticated || state.configured !== true || !state.country || state.countryLoading || document.hidden) return;
@@ -251,6 +530,37 @@
       if (country !== state.country) return;
       $('#mail-status').textContent = `Nem sikerült frissíteni: ${error.message}`;
       if (showFeedback) showToast(error.message, true);
+    }
+  }
+  async function fetchStaffState() {
+    if (!hasStaffConnection() || !state.country || state.countryLoading || document.hidden) return;
+    const country = state.country;
+    const csrf = state.csrf;
+    const sequence = ++staffSequence;
+    try {
+      const result = await call('staff-state', null, { method: 'GET', country });
+      if (sequence !== staffSequence || country !== state.country || csrf !== state.csrf ||
+          !state.authenticated || state.countryLoading) return;
+      if (Object.prototype.hasOwnProperty.call(result, 'source_error')) showSourceError(result.source_error || '');
+      if (state.sourceError) {
+        state.admins = [];
+        state.moderators = [];
+      } else {
+        if (Array.isArray(result.admins)) state.admins = result.admins;
+        if (Array.isArray(result.moderators)) state.moderators = result.moderators;
+      }
+      if (Array.isArray(result.permission_catalog)) state.permissionCatalog = result.permission_catalog;
+      if (result.staff_limits) state.staffLimits = result.staff_limits;
+      if (Array.isArray(result.messages)) state.messages = result.messages;
+      renderPeople(state.admins, 'admin', 'admins-list', 'admin-count');
+      renderPeople(state.moderators, 'moderator', 'moderators-list', 'moderator-count');
+      renderBossMessages();
+      $('#boss-message-form').querySelector('button[type="submit"]').disabled =
+        !hasStaffConnection() || state.countryLoading ||
+        ![...state.admins, ...state.moderators].some(person => isLive(person.active));
+      renderMarketConnection();
+    } catch (_) {
+      // Periodic status refresh is intentionally quiet; the last good roster remains visible.
     }
   }
   function clearPreviews() {
@@ -296,11 +606,15 @@
       state.configured = data.configured === true;
       state.csrf = text(data.csrf);
       state.countries = Array.isArray(data.countries) ? data.countries : [];
+      renderBrandRail();
       state.country = text(data.country || state.countries[0]?.code);
       state.storage = text(data.storage || 'files');
       showSourceError(data.source_error || '');
       state.admins = state.sourceError ? [] : (Array.isArray(data.admins) ? data.admins : []);
       state.moderators = state.sourceError ? [] : (Array.isArray(data.moderators) ? data.moderators : []);
+      state.permissionCatalog = Array.isArray(data.permission_catalog) ? data.permission_catalog : [];
+      state.messages = Array.isArray(data.messages) ? data.messages : [];
+      state.staffLimits = data.staff_limits || { admin: 5, moderator: 15 };
       state.settings = data.settings || {};
       state.mail = data.mail || null;
       state.campaigns = Array.isArray(data.campaigns) ? data.campaigns : [];
@@ -324,6 +638,7 @@
     $('#logout-button').classList.toggle('is-hidden', !state.authenticated);
     if (!state.authenticated) {
       stopMailPoll();
+      stopStaffPoll();
       return;
     }
     renderAll();
@@ -352,6 +667,7 @@
     countrySequence += 1;
     state.countryLoading = false;
     stopMailPoll();
+    stopStaffPoll();
     clearPreviews();
     setBusy(button, true, 'Kilépés…');
     try {
@@ -381,7 +697,11 @@
   function hasUnsavedWork() {
     const campaign = formObject($('#campaign-form'));
     const direct = formObject($('#direct-form'));
-    return hasUnsavedSettings() || Boolean(campaign.subject || campaign.body || direct.to || direct.subject || direct.body);
+    const countryForm = formObject($('#country-form'));
+    const country = countryInfo();
+    const countryDirty = countryForm.code !== (country?.code || '') || countryForm.label !== (country?.label || '') ||
+      countryForm.brand !== (country?.brand || '') || (!countryForm.country && Boolean(countryForm.code || countryForm.label || countryForm.brand));
+    return hasUnsavedSettings() || countryDirty || Boolean(campaign.subject || campaign.body || direct.to || direct.subject || direct.body);
   }
   async function selectCountry(code) {
     if (!state.authenticated || !code || code === state.country) return;
@@ -389,6 +709,7 @@
     const sequence = ++countrySequence;
     state.countryLoading = true;
     stopMailPoll();
+    stopStaffPoll();
     clearPreviews();
     setMessage('');
     renderAll();
@@ -401,6 +722,9 @@
       showSourceError(result.source_error || '');
       state.admins = state.sourceError ? [] : (Array.isArray(result.admins) ? result.admins : []);
       state.moderators = state.sourceError ? [] : (Array.isArray(result.moderators) ? result.moderators : []);
+      state.permissionCatalog = Array.isArray(result.permission_catalog) ? result.permission_catalog : state.permissionCatalog;
+      state.messages = Array.isArray(result.messages) ? result.messages : [];
+      state.staffLimits = result.staff_limits || state.staffLimits;
       state.settings = result.settings || {};
       state.mail = result.mail || null;
       state.campaigns = Array.isArray(result.campaigns) ? result.campaigns : [];
@@ -462,7 +786,7 @@
   }
   async function confirmDelete() {
     const item = state.pendingDelete;
-    if (!state.authenticated || state.configured !== true || !item || state.countryLoading || state.sourceError || !item.confirmation || $('#delete-confirmation').value !== item.confirmation) return;
+    if (!hasStaffConnection() || !item || state.countryLoading || !item.confirmation || $('#delete-confirmation').value !== item.confirmation) return;
     const button = $('#confirm-delete');
     const country = state.country;
     setBusy(button, true, 'Törlés…');
@@ -472,44 +796,22 @@
       $('#delete-dialog').close();
       state.pendingDelete = null;
       if (Array.isArray(result.admins) && Array.isArray(result.moderators)) {
-        state.admins = result.admins;
-        state.moderators = result.moderators;
+        applyTeamResponse(result);
       } else {
         const refreshed = await call('', null, { method: 'GET', country });
         if (country !== state.country) return;
         showSourceError(refreshed.source_error || '');
-        state.admins = state.sourceError ? [] : (Array.isArray(refreshed.admins) ? refreshed.admins : []);
-        state.moderators = state.sourceError ? [] : (Array.isArray(refreshed.moderators) ? refreshed.moderators : []);
+        if (state.sourceError) {
+          state.admins = [];
+          state.moderators = [];
+          renderPeople(state.admins, 'admin', 'admins-list', 'admin-count');
+          renderPeople(state.moderators, 'moderator', 'moderators-list', 'moderator-count');
+          renderBossMessages();
+        } else applyTeamResponse(refreshed);
       }
-      renderPeople(state.admins, 'admin', 'admins-list', 'admin-count');
-      renderPeople(state.moderators, 'moderator', 'moderators-list', 'moderator-count');
       showToast('A kiválasztott országos fiók törölve. A tartalom és a postafiók nem változott.');
     } catch (error) { showToast(`A törlés nem sikerült: ${error.message}`, true); }
     finally { setBusy(button, false); }
-  }
-  async function saveAccountEmail(event) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const button = form.querySelector('button[type="submit"]');
-    const status = $('.email-save-status', form);
-    if (!state.authenticated || state.configured !== true || !form.reportValidity() || button.disabled || state.countryLoading || state.sourceError) return;
-    const country = state.country;
-    const role = form.dataset.emailRole;
-    const id = form.dataset.emailId;
-    const email = form.elements.namedItem('email').value.trim();
-    setBusy(button, true, 'Mentés…');
-    status.textContent = '';
-    try {
-      const result = await call('save-account-email', { country, role, id, email }, { country });
-      if (country !== state.country) return;
-      state.admins = Array.isArray(result.admins) ? result.admins : state.admins;
-      state.moderators = Array.isArray(result.moderators) ? result.moderators : state.moderators;
-      renderPeople(state.admins, 'admin', 'admins-list', 'admin-count');
-      renderPeople(state.moderators, 'moderator', 'moderators-list', 'moderator-count');
-      showToast('A fiók kapcsolati e-mail-címe mentve.');
-    } catch (error) {
-      if (country === state.country) status.textContent = `Mentési hiba: ${error.message}`;
-    } finally { setBusy(button, false); }
   }
   async function previewEmail(country, subject, body, to) {
     const result = await call('preview-email', { country, subject, body, to: to || '' }, { country });
@@ -656,20 +958,35 @@
     const button = event.target.closest('[data-country]');
     if (button) selectCountry(button.dataset.country);
   });
+  $('#country-select').addEventListener('change', event => selectCountry(event.target.value));
+  $('#country-form').addEventListener('submit', saveCountry);
+  $('#new-country').addEventListener('click', () => {
+    const form = $('#country-form');
+    form.reset();
+    form.elements.namedItem('country').value = '';
+    form.elements.namedItem('code').readOnly = false;
+    form.elements.namedItem('code').focus();
+  });
+  $('#account-form').addEventListener('submit', saveAccount);
+  $('#cancel-account').addEventListener('click', () => $('#account-dialog').close());
+  $('#boss-message-form').addEventListener('submit', sendBossMessage);
   $('.section-nav').addEventListener('click', event => {
     const button = event.target.closest('[data-view]');
     if (button) updateView(button.dataset.view);
   });
-  app.addEventListener('submit', event => {
-    const emailForm = event.target.closest('.person-identity-form');
-    if (emailForm) saveAccountEmail(event);
-  });
-  app.addEventListener('input', event => {
-    if (event.target.closest('.person-identity-form')) clearPreviews();
-  });
   app.addEventListener('click', event => {
+    const edit = event.target.closest('[data-edit-account]');
+    if (edit) {
+      const role = edit.dataset.editRole;
+      const person = (role === 'admin' ? state.admins : state.moderators).find(item => text(item.id) === edit.dataset.editAccount);
+      if (person) openAccount(role, person);
+    }
+    const toggle = event.target.closest('[data-toggle-account]');
+    if (toggle) toggleAccount(toggle);
+    const addAccount = event.target.closest('[data-new-role]');
+    if (addAccount) openAccount(addAccount.dataset.newRole);
     const remove = event.target.closest('[data-delete-role]');
-    if (remove && state.configured === true) openDelete(remove.dataset.deleteRole, remove.dataset.deleteId, remove.dataset.deleteConfirmation, remove.dataset.deleteName);
+    if (remove && hasStaffConnection()) openDelete(remove.dataset.deleteRole, remove.dataset.deleteId, remove.dataset.deleteConfirmation, remove.dataset.deleteName);
     const continueButton = event.target.closest('[data-process-campaign]');
     if (continueButton && state.configured === true) processCampaign(continueButton.dataset.processCampaign, continueButton);
   });
@@ -690,8 +1007,17 @@
   $('#preview-direct').addEventListener('click', previewDirect);
   $('#direct-form').addEventListener('submit', sendDirect);
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) stopMailPoll();
-    else { syncPolling(); if (state.authenticated && state.configured === true) fetchCounter(false); }
+    if (document.hidden) {
+      stopMailPoll();
+      stopStaffPoll();
+    }
+    else {
+      syncPolling();
+      if (state.authenticated && state.configured === true) {
+        fetchCounter(false);
+        fetchStaffState();
+      }
+    }
   });
   loadInitial();
 })();

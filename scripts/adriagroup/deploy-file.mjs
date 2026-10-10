@@ -6,6 +6,8 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import {createRequire} from "node:module";
+const {patchNative}=createRequire(import.meta.url)('./patch-team.cjs');
 const ftp=new Client(20000), temp=mkdtempSync(join(tmpdir(),"adr-file-release-"));
 const backup=new Map(), changed=[];
 const hash=b=>createHash("sha256").update(b).digest("hex");
@@ -14,8 +16,8 @@ const domains=[
   ["fachmeister.eu",["de","at"],true],["mojmajstor.eu",["rs","hr","si","me","ba","mk"],true],
   ["dobrymistrz.pl",["pl"],false],["werkbijons.eu",["nl"],false],
 ];
-const shared=["file-store.php","native-source.php","native-guard.php"];
-const ownerFiles=[...shared,"file-nexus.php","file-controller.php","core.php","schema.php","mail.php","email-template.php","ui.php","ui.js","ui.css",
+const shared=["file-store.php","team.php","native-source.php","native-guard.php","staff-inbox.php"];
+const ownerFiles=[...shared,"country-registry.php","file-nexus.php","file-controller.php","core.php","schema.php","mail.php","email-template.php","ui.php","ui.js","ui.css",
   "database-config.php","setup-controller.php","setup-view.php","setup.css"];
 let stage="preflight";
 async function get(path) {
@@ -83,13 +85,14 @@ try {
     const index=root+"/admin/index.php";
     if(await exists(index)) {
       const original=(await get(index)).toString();
-      if(!original.includes("ADR_NEXUS_GUARD_V1")) {
-        if(!original.includes("function getAuthUser(): ?array {"))throw new Error("Unsupported native authentication");
-        const patched=original.replace("function getAuthUser(): ?array {",wrapper);
+      const patched=patchNative(original);
+      if(patched!==original) {
         const local=join(temp,"native.php");writeFileSync(local,patched,{mode:0o600});
         execFileSync("php",["-l",local],{stdio:"ignore"});
         await put(index,Buffer.from(patched));
       }
+    } else if(['dobrymistrz.pl','werkbijons.eu'].includes(domain)) {
+      await put(index,readFileSync('scripts/adriagroup/country-portal.php'));
     }
     const host="www."+domain;
     const response=await fetch("https://"+host+"/services/adriagroup/bridge.php",{redirect:"manual",signal:AbortSignal.timeout(20000)});

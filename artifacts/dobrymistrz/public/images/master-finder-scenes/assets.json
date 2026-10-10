@@ -1,0 +1,20 @@
+{
+  "home": {
+    "image": "dobrymistrz-polska-dom-mieszkanie-dziesiec-prac-1536.webp",
+    "width": 1024,
+    "height": 1024,
+    "small": "dobrymistrz-polska-dom-mieszkanie-dziesiec-prac-640.webp"
+  },
+  "auto": {
+    "image": "dobrymistrz-polska-diagnostyka-auto-szyby-karoseria-1536.webp",
+    "width": 1024,
+    "height": 476,
+    "small": "dobrymistrz-polska-diagnostyka-auto-szyby-karoseria-640.webp"
+  },
+  "services": {
+    "image": "dobrymistrz-polska-kwiaciarnia-sklep-farby-opieka-1536.webp",
+    "width": 1021,
+    "height": 582,
+    "small": "dobrymistrz-polska-kwiaciarnia-sklep-farby-opieka-640.webp"
+  }
+}
