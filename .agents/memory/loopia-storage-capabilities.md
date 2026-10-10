@@ -19,3 +19,23 @@ helyettesítéssel késznek tekinteni.
 **Why:** A kizárólag fejlesztői driverellenőrzésre alapozott új modul élesen elérhetetlenné vált. A meglévő adatbázisok cseréje nincs engedélyezve.
 
 **How to apply:** Új PHP-tároló kiválasztásakor élesen ellenőrizd a szükséges képességet. Az új mesterfiók-modul a fiókszolgáltatáshoz igazodó, zárolt és atomikusan mentett privát fájltárolót használ. Egy később megjelenő SQL-driver miatt ne válts automatikusan másik tárolóra: az üres második tároló adatvesztés látszatát és szétváló állapotot okozna. Tárolóváltás csak kifejezett, adatmegőrző migrációként történjen.
+
+## Külső MySQL-kapcsolat és tényleges szervernév
+
+A Loopia adatbázis-felhasználói alapértelmezetten a tárhely webszervereiről
+kapcsolódhatnak, külső fejlesztői környezetből nem feltétlenül.
+A konkrét MySQL-szervernév a Customer Zone adatbázislistájában az adott
+adatbázis mellett szerepel; az útmutató mintacíme nem fiókkonfiguráció.
+
+**Why:** A szolgáltató hivatalos leírása elkülöníti a szervernevet az
+adatbázis-felhasználó engedélyezett klienshostjától. A fejlesztői kapcsolat
+kudarca önmagában nem bizonyít hibás éles hozzáférést.
+
+**How to apply:** A kapcsolatot a Loopia PHP-környezetből is ellenőrizd.
+Ne nyisd meg automatikusan a felhasználó klienshostját `%` értékkel
+kizárólag a fejlesztői próba kedvéért. DNS-hibánál előbb a tényleges
+szervernevet tisztázd, ne a jelszót vagy az adattárolási formátumot cseréld.
+
+Források:
+- https://support.loopia.com/wiki/cannot-connect-to-mysql-externally/
+- https://support.loopia.com/wiki/connect-php-to-mysql/

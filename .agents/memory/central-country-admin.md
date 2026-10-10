@@ -42,3 +42,23 @@ a központi kezelőfelületen akarja megadni.
 **How to apply:** A hiányzó jogi szöveget ne helyettesítsd kitalált,
 jóváhagyottnak látszó nyilatkozattal. A konfigurációra váró, felületen
 jelzett „(0)” nem valós olvasatlanlevél-szám.
+
+## Kézi SQL-konfiguráció az ADRIAGROUP-ban
+
+A tulajdonos kifejezetten kérte, hogy hibás vagy nem feloldható egyedi
+MySQL-szervernév esetén a központi panel ne álljon meg: tulajdonosi
+belépés után kézi adatbázis-beállítófelület legyen, helyi védett
+konfigurációs fájlba mentéssel. A beállítóképernyő négy mezője kezdetben
+üres legyen; a példák csak segédszövegek, soha nem tényleges értékek.
+
+**Why:** A tárhely pontos szervernevét a tulajdonos a saját Loopia
+Customer Panel felületéről akarja megadni; nem globális mintacímmel,
+ismételt adatbekérő-megerősítéssel vagy kitalált hosttal kell helyettesíteni.
+
+**How to apply:** A tulajdonosi hozzáférés és a beállítófelület ne függjön
+az SQL működésétől. A panelben mentett konfiguráció az irányadó; későbbi
+feltöltés ne írja felül régi környezeti értékekkel, és az első konfigurációt
+se töltse ki automatikusan ezekből. A beállítóképernyő megnyitása ne
+indítson kapcsolódási hurkot; ellenőrzés a tulajdonos mentési/ellenőrzési
+műveletére történjen. Ez a beállítás nem aktiválja automatikusan az
+országos fiókmigrációt.
