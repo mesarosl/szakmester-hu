@@ -20,6 +20,35 @@ final class AdriaDatabaseConfig
         return $this->exists() ? hash_file('sha256', $this->file()) : 'missing';
     }
 
+    /** Owner-only prefill; never return a password or make a connection attempt. */
+    public function prefill(): array
+    {
+        $values = ['DB_HOST' => '', 'DB_NAME' => '', 'DB_USER' => ''];
+        if ($this->exists()) {
+            $data = $this->read();
+            foreach (array_keys($values) as $name) $values[$name] = $data[$name];
+            return ['values' => $values, 'source' => 'saved'];
+        }
+        $file = $this->directory . '/prefill.php';
+        if (!is_file($file)) return ['values' => $values, 'source' => 'missing'];
+        if (is_link($file) || filesize($file) > 16384) throw new RuntimeException('Érvénytelen előtöltési fájl.');
+        if (!defined('ADRIAGROUP_INTERNAL')) define('ADRIAGROUP_INTERNAL', true);
+        $data = require $file;
+        if (!is_array($data)) throw new RuntimeException('Érvénytelen előtöltési fájl.');
+        foreach (array_keys($values) as $name) {
+            $value = $data[$name] ?? '';
+            if (!is_string($value)) continue;
+            $value = trim($value);
+            $valid = $name === 'DB_HOST'
+                ? preg_match('/^[a-z0-9](?:[a-z0-9.-]{0,251}[a-z0-9])?(?::[0-9]{1,5})?$/Di', $value)
+                : ($name === 'DB_NAME' ? preg_match('/^[A-Za-z0-9_$-]{1,64}$/D', $value)
+                : ($value !== '' && strlen($value) <= 128 && !preg_match('/[\x00-\x1f\x7f]/', $value)));
+            if ($valid) $values[$name] = $value;
+        }
+        if (($data['recovery_status'] ?? '') === 'dns') $values['DB_HOST'] = '';
+        return ['values' => $values, 'source' => !empty($data['verified']) ? 'verified' : 'partial'];
+    }
+
     public function read(bool $secret = false): array
     {
         if (!$this->exists()) return ['DB_HOST' => '', 'DB_NAME' => '', 'DB_USER' => '', 'has_password' => false];

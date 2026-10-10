@@ -92,6 +92,13 @@ try {
         $config = new AdriaDatabaseConfig($private . '/config', $key);
         $setup['config_revision'] = $config->revision();
         $setup['saved'] = $config->exists();
+        try {
+            $prefill = $config->prefill();
+            $setup['values'] = $prefill['values'];
+            $setup['prefill_source'] = $prefill['source'];
+        } catch (Throwable $e) {
+            $setup['message'] = 'A korábbi adatok nem tölthetők vissza; az eredeti konfigurációt nem módosítottuk.';
+        }
         if ($action === 'save-database') {
             try {
                 if (!is_string($_POST['config_revision'] ?? null)) throw new AdriaConfigChanged('Lejárt beállítóűrlap. Frissítsd az oldalt a mentés előtt.');

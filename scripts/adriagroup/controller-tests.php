@@ -47,12 +47,16 @@ try {
     if (!str_contains($html, 'ÁLLAPOT / configured') || str_contains($html, 'ÁLLAPOT / dns')) throw new RuntimeException('GET unexpectedly attempts PDO.');
     foreach (['DB_HOST','DB_NAME','DB_USER','DB_PASS'] as $field) {
         if (!preg_match('/<input[^>]*name="' . $field . '"[^>]*>/', $html, $match)
-            || !str_contains($match[0], 'required') || preg_match('/value="[^"]+"/', $match[0])) {
-            throw new RuntimeException('Initial setup fields must be blank and required.');
+            || !str_contains($match[0], 'required')
+            || ($field === 'DB_PASS' && preg_match('/value="[^"]+"/', $match[0]))) {
+            throw new RuntimeException('Fields must be required and password blank.');
         }
     }
+    if (!str_contains($html, 'value="controller-fixture.invalid"') || str_contains($html, 'fixture-db-password')) {
+        throw new RuntimeException('Saved metadata must prefill without exposing password.');
+    }
     if (file_get_contents($root . '/config/database.php') !== $before) throw new RuntimeException('GET changed config.');
-    echo "8 isolated controller checks passed: owner gate, CSRF, POST save, DNS fallback, encryption, no GET probe, four blank fields, saved config preserved.\n";
+    echo "8 isolated controller checks passed: owner gate, CSRF, POST save, DNS fallback, encryption, no GET probe, safe prefill, saved config preserved.\n";
 } finally {
     foreach ([$root . '/config', $root . '/sessions'] as $dir) {
         foreach (glob($dir . '/*') as $file) unlink($file);

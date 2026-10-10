@@ -101,12 +101,15 @@ $statusLabel = $statusLabels[$status] ?? 'Adatbázis-állapot';
         <div class="form-layout">
           <form method="post" class="setup-form">
             <div class="form-heading">
-              <div><div class="eyebrow">01 / ADATBÁZIS</div><h2>MySQL kézi beállítása</h2><p>Illeszd be a saját Loopia-adatbázisod pontos adatait. A minták csak példák, nem mentett értékek.</p></div>
+              <div><div class="eyebrow">01 / ADATBÁZIS</div><h2>MySQL beállítása</h2><p>Az elérhető korábbi adatokat előtöltjük; jelszót soha nem jelenítünk meg. A halvány minták csak példák.</p></div>
               <span class="form-index">SQL</span>
             </div>
             <input type="hidden" name="action" value="save-database">
             <input type="hidden" name="csrf" value="<?= $csrf ?>">
             <input type="hidden" name="config_revision" value="<?= htmlspecialchars((string)($setup['config_revision'] ?? 'missing'), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
+            <?php if (($setup['prefill_source'] ?? '') === 'partial'): ?>
+              <p class="notice notice-error">Csak a korábbi használható adatokat töltöttük elő. A kiszolgálócím vagy az adatbázisnév nem áll rendelkezésre ellenőrzött formában; ezeket nem találgatjuk.</p>
+            <?php endif; ?>
             <div class="fields">
               <div class="field field-wide">
                 <label for="DB_HOST">Database Host (Kiszolgáló)</label>

@@ -24,10 +24,11 @@ try {
   updateCookie(response);
   page = await response.text();
   if (response.status !== 200 || !page.includes('name="DB_HOST"') || !page.includes('name="DB_PASS"')) throw new Error();
-  if (!page.includes("Ellenőrzésre vár") || page.includes(process.env.ADRIAGROUP_DB_PASSWORD)) throw new Error();
+  // Check the password field, not arbitrary substrings: username/password may coincide.
+  if (!page.includes("Ellenőrzésre vár")) throw new Error();
   for (const name of ["DB_HOST", "DB_NAME", "DB_USER", "DB_PASS"]) {
     const tag = page.match(new RegExp('<input[^>]*name="' + name + '"[^>]*>'))?.[0];
-    if (!tag || !tag.includes("required") || (tag.match(/value="([^"]*)"/)?.[1] || "") !== "") throw new Error();
+    if (!tag || !tag.includes("required") || (name === "DB_PASS" && (tag.match(/value="([^"]*)"/)?.[1] || "") !== "")) throw new Error();
   }
   writeFileSync(target, JSON.stringify({ cookies: [{
     name: "adr_nexus_owner", value: cookie.slice("adr_nexus_owner=".length),
@@ -41,7 +42,7 @@ try {
       DB_NAME: "test", DB_USER: "test", DB_PASS: "not-a-real-secret" }) });
   page = await response.text();
   if (response.status !== 403 || !page.includes("Érvénytelen vagy lejárt űrlap")) throw new Error();
-  console.log("Éles tulajdonosi képernyő: mind a négy mező üres és kötelező; nincs betöltéskori PDO-próba; hibás CSRF elutasítva.");
+  console.log("Éles tulajdonosi képernyő: korábbi adatok előtölthetők, a jelszó üres; nincs betöltéskori PDO-próba; hibás CSRF elutasítva.");
 } catch {
   console.error("A tulajdonosi beállítófolyamat ellenőrzése nem sikerült; titkokat nem naplóztunk.");
   process.exitCode = 1;

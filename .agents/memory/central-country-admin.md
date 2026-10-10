@@ -48,8 +48,11 @@ jelzett „(0)” nem valós olvasatlanlevél-szám.
 A tulajdonos kifejezetten kérte, hogy hibás vagy nem feloldható egyedi
 MySQL-szervernév esetén a központi panel ne álljon meg: tulajdonosi
 belépés után kézi adatbázis-beállítófelület legyen, helyi védett
-konfigurációs fájlba mentéssel. A beállítóképernyő négy mezője kezdetben
-üres legyen; a példák csak segédszövegek, soha nem tényleges értékek.
+konfigurációs fájlba mentéssel. A tulajdonos későbbi pontosítása:
+„mivel minden adatot te tettel ide tolsd ki hogy ezzel ne en foglalkozzak
+en meg beirom majd a email cimeket es a passwordokat”.
+A meglévő ismert kapcsolati adatokat elő kell tölteni; a jelszó maradjon
+üres. A példák csak segédszövegek, soha nem tényleges értékek.
 
 **Why:** A tárhely pontos szervernevét a tulajdonos a saját Loopia
 Customer Panel felületéről akarja megadni; nem globális mintacímmel,
@@ -57,8 +60,26 @@ ismételt adatbekérő-megerősítéssel vagy kitalált hosttal kell helyettesí
 
 **How to apply:** A tulajdonosi hozzáférés és a beállítófelület ne függjön
 az SQL működésétől. A panelben mentett konfiguráció az irányadó; későbbi
-feltöltés ne írja felül régi környezeti értékekkel, és az első konfigurációt
-se töltse ki automatikusan ezekből. A beállítóképernyő megnyitása ne
+feltöltés ne írja felül régi környezeti értékekkel. A tulajdonos kérésére
+korábbi adatokból csak a nem jelszó jellegű mezők előtöltése megengedett;
+ez nem bizonyít működő kapcsolatot. Hibás, nem feloldható címet ne adj
+vissza kész beállításként, és hiányzó adatot ne találj ki.
+A beállítóképernyő megnyitása ne
 indítson kapcsolódási hurkot; ellenőrzés a tulajdonos mentési/ellenőrzési
 műveletére történjen. Ez a beállítás nem aktiválja automatikusan az
 országos fiókmigrációt.
+
+## Kapcsolati adatok ellenőrzése
+
+A tárolt kiszolgálóadat lehet bemásolt változóértékadás vagy PHP-részlet,
+nem puszta szervernév. Ebből legfeljebb az egyértelműen megadott literál
+nyerhető ki; kódot futtatni vagy a megjegyzés példacímét választani nem szabad.
+
+**Why:** Egy korábbi kapcsolati hiba mögött konfigurációs szöveg állt.
+A literál kinyerése után sem jött létre igazolt kapcsolat; a formailag
+helyes érték nem igazolja a szolgáltató által kiosztott adatokat.
+
+**How to apply:** A sikeres kapcsolatot tényleges, írásmentes
+szolgáltatói PDO-próba igazolja. Az FTP-hozzáférés nem helyettesíti
+a Customer Zone adatbázis-adatlapját; hiányzó kiszolgálócím vagy név
+esetén onnan kell hiteles adat, nem újabb hosttalálgatás.

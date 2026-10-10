@@ -13,10 +13,20 @@ function check(bool $ok, string $label): void {
 }
 try {
     check($config->status()['status'] === 'missing', 'missing config becomes setup');
+    check($config->prefill()['source'] === 'missing', 'no invented default credentials');
+    file_put_contents($dir . '/prefill.php', '<?php return ' . var_export([
+        'DB_HOST' => 'unresolved.invalid', 'DB_NAME' => 'invalid.db', 'DB_USER' => 'prior_user',
+        'DB_PASS' => 'never-prefill-password', 'recovery_status' => 'dns', 'verified' => false,
+    ], true) . ';');
+    $draft = $config->prefill();
+    check($draft['values']['DB_HOST'] === '' && $draft['values']['DB_NAME'] === '', 'unresolved host and invalid name excluded');
+    check($draft['values']['DB_USER'] === 'prior_user', 'available username recovered');
+    check(!array_key_exists('DB_PASS', $draft['values']), 'draft password never exposed');
     $input = ['DB_HOST' => 'mysql-owner-cluster.invalid', 'DB_NAME' => 'nexus_test',
         'DB_USER' => 'fixture_user', 'DB_PASS' => 'isolated-test-password'];
     $config->save($input);
     check($config->exists(), 'file saved');
+    check($config->prefill()['source'] === 'saved' && $config->prefill()['values']['DB_HOST'] === $input['DB_HOST'], 'saved config takes priority over draft');
     check($config->read()['DB_HOST'] === $input['DB_HOST'], 'custom host preserved');
     check(!array_key_exists('DB_PASS', $config->read()), 'password excluded from public DTO');
     check($config->read(true)['DB_PASS'] === $input['DB_PASS'], 'password decrypts');
