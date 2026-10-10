@@ -18,7 +18,7 @@
   if (!script || !script.src) return;
   var scriptUrl = new URL(script.src, document.baseURI);
   var assetRoot = new URL('../images/master-finder-scenes/', scriptUrl);
-  var cssUrl = new URL('../css/master-finder-slider.css?v=master-finder-2', scriptUrl).href;
+  var cssUrl = new URL('../css/master-finder-slider.css?v=master-finder-3', scriptUrl).href;
   var styleId = 'master-finder-slider-style';
   if (!document.getElementById(styleId)) {
     var stylesheet = document.createElement('link');
@@ -311,7 +311,7 @@
       '<div class="master-finder-slider__feature" aria-live="polite" aria-atomic="true">' +
         '<div class="master-finder-slider__feature-head">' + brandMarkup(key) +
           '<h2>' + esc(text.labels[active]) + '</h2></div>' +
-        '<div class="master-finder-slider__art">' +
+        '<div class="master-finder-slider__art" style="--mfs-art-backdrop: url(&quot;' + imageUrl(files[active].image) + '&quot;)">' +
           '<img class="master-finder-slider__feature-image" src="' + imageUrl(files[active].image) + '" srcset="' + imageUrl(files[active].small) + ' 640w, ' + imageUrl(files[active].image) + ' 1536w" sizes="(max-width: 767px) 100vw, 54vw" alt="' + esc(text.work[active] + ': ' + text.descriptions[active]) + '" fetchpriority="high">' +
         '</div>' +
         '<div class="master-finder-slider__feature-copy"><span class="master-finder-slider__eyebrow">' + esc(text.work[active]) + '</span>' +

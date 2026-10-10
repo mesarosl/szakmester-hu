@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const source = fs.readFileSync(require('node:path').join(__dirname, 'master-finder-slider.js'), 'utf8');
 const styles = fs.readFileSync(require('node:path').join(__dirname, 'master-finder-slider.css'), 'utf8');
+const publisher = fs.readFileSync(require('node:path').join(__dirname, 'publish.cjs'), 'utf8');
 const moduleShim = { exports: {} };
 vm.runInNewContext(source, { module: moduleShim }, { filename: 'master-finder-slider.js' });
 const { routeIsFinder, findFinderHero, normalizeArt, languageKey } = moduleShim.exports;
@@ -75,4 +76,7 @@ assert.match(styles, /grid-template-rows:\s*minmax\(0,\s*1fr\)/, 'desktop grid h
 assert.match(styles, /\.master-finder-slider__menu\s*\{[^}]*min-height:\s*0/s, 'the menu can shrink to the fixed scene height');
 assert.match(styles, /\.master-finder-slider__feature-image\s*\{[^}]*object-fit:\s*contain/s, 'the complete main montage remains visible');
 assert.match(styles, /\.master-finder-slider__tile-image img\s*\{[^}]*max-height:\s*100%/s, 'thumbnail intrinsic dimensions cannot expand their cards');
+assert.match(styles, /\.master-finder-slider__tiles\s*\{[^}]*grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)/s, 'the familiar three-image selector row is retained');
+assert.match(styles, /--mfs-art-backdrop/, 'wide art fields are filled from the active photo without cropping the montage');
+assert.match(publisher, /master-finder-montage-3/, 'the targeted publisher sets a fresh script cache key');
 console.log('Master-finder slider scope, route, and asset-manifest checks passed.');

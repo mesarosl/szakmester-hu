@@ -22,19 +22,22 @@ Ez a szakemberkereső, nem a szakmaleírások meglévő slidere, és nem engedé
 A garancia szakemberrel egyeztetendő feltétel, nem automatikus platformgarancia
 vagy minden profilra kiterjedő minőségi tanúsítás.
 
+**Why:** A szöveg nem állíthat igazolatlan ellenőrzést vagy platformgaranciát.
+
+**How to apply:** A szakemberválasztást segítő, pozitív szöveg mellett maradjon
+világos, hogy a garancia pontos feltételeit közvetlenül a szakemberrel kell megbeszélni.
+
 A tulajdonos a képeket jónak találja, de a képes galéria megjelenítését elutasította:
 „a szokott sliderral nem kell kombinalni ami jo az jo”.
 A bevált slidermegjelenést kell használni, a képek megtartásával; új galériás
 vagy kombinált megjelenítést ne vezess be a nagymonitoros javítás részeként.
+A pontosított hatókör: „aszakmesternel vna hiba ami nem tetszik masik
+sliderral nincs problema”. A többi slider nem módosítandó.
 
 **Why:** A tulajdonos ismételten a megszokott sliderformát kérte, nem új
 megjelenítési modellt.
 
 **How to apply:** Ha nem egyértelmű, melyik meglévő slider a referencia,
 előbb tisztázd. A szélesség és az üres kék sáv javítása ne alakítsa át a
-jóváhagyott képeket vagy slider működését.
-
-**Why:** A szöveg nem állíthat igazolatlan ellenőrzést vagy platformgaranciát.
-
-**How to apply:** A szakemberválasztást segítő, pozitív szöveg mellett maradjon
-világos, hogy a garancia pontos feltételeit közvetlenül a szakemberrel kell megbeszélni.
+jóváhagyott képeket vagy slider működését. A többi slider csak vizuális
+referencia, nem javítási célpont.

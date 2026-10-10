@@ -65,6 +65,7 @@
 - [React DOM elrendezési réteg](react-dom-layout-overlays.md) — legacy-bundle mellett a React-elemek szülőjét őrizd meg; az aszinkron frissítés különben teljes lapot törhet.
 - [Prémium piactér katalógusa](premium-shop-catalog-approval.md) — az 5 főcsoport, 49 köztes csoport és 425 termékcsoport jóváhagyott; a jóváhagyás nem élesítés.
 - [SOS működési irány](sos-service-scope.md) — kézi megosztás és valódi 60 km-es riasztás együtt; privát fiókértesítés nem telefonhívás vagy garantált kiérkezés.
+- [SOS képes történet](sos-image-direction.md) — szélesebb megjelenítés; ugyanazokkal a szereplőkkel örömteli csapjavítás, tapsoló férj és hálás feleség.
 - [Loopia tárolási képességek](loopia-storage-capabilities.md) — a fejlesztői SQLite-driver élesen hiányozhat; ne válts automatikusan tárolóformátumot.
 - [Űrlapfrissítési határok](form-refresh-boundaries.md) — fókuszváltás ne törölje a bevitelt; fiók- vagy jogosultságváltás viszont ürítse a régi felületet.
 - [Nyomdai logók jóváhagyási határa](print-logo-scope.md) — a központi logótár nem engedély országindításra, domain-hozzárendelésre vagy nyilvános fejléclogócserére.

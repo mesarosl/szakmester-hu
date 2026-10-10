@@ -12,7 +12,7 @@ const sites = [
   ['dobrymistrz', 'dobrymistrz.pl'], ['werkbijons', 'werkbijons.eu'],
   ['mastrolavoro', 'mastrolavoro.it'],
 ];
-const version = 'master-finder-montage-2';
+const version = 'master-finder-montage-3';
 const sha = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
 function patchEntry(bytes) {
   let html = bytes.toString();

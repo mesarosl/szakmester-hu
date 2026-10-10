@@ -6,6 +6,8 @@
 
 A telefonáló mestert és a csapból kifolyó vízzel elárasztott helyiséget bemutató kép illusztráció. A teljes jelenet látható, nem vágjuk le a telefonáló arcát vagy az elárasztott padlót. Az Inter betűk saját tárhelyről töltődnek, a meglévő tartalombiztonsági szabályok módosítása nélkül.
 
+2026-10-10: the two-scene image now expands to the SOS shell's full inner width at its natural ratio, with the mobile forced crop removed. A separate third, post-repair illustration uses the supplied 1024×640 / 640×400 assets at natural ratio. All frames remain illustrative; dispatch/call is not guaranteed.
+
 A mezők, azonosítók, privát API, megosztás, készenlét, hitelesítés és 112-es figyelmeztetés megmaradnak. A testvéroldalaknak jelenleg nincs működő helyi SOS-oldala; a közös megjelenítési forrás nem aktivál országos szolgáltatást vagy olasz bemutatóoldali funkciót.
 
 Az SOS felső és alsó logója azonos jelölést és közös tipográfiai szabályt használ: ugyanaz a betűcsalád, betűvastagság, betűköz, szín és domainelhelyezés. A felső logó a referencia; a lábléc nem külön arculatváltozat.

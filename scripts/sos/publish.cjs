@@ -6,6 +6,7 @@ const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
 const root='/szakmester.hu/public_html/';
 const files=['php/sos-core.php','php/sos-view.php','css/sos.css','js/sos.js','php/sos.php','sos-mentoszolgalat.php',
   'assets/images/sos-telefon-vizkar.webp','assets/images/sos-telefon-vizkar-small.webp',
+  'assets/images/szakmester-magyarorszag-sos-csapjavitas-elegedett-csalad.webp','assets/images/szakmester-magyarorszag-sos-csapjavitas-elegedett-csalad-small.webp',
   'assets/fonts/sos-inter-latin.woff2','assets/fonts/sos-inter-latin-ext.woff2'];
 const protectedFiles=['.htaccess','php/admin.php','php/admin-controller.php','php/worker-account-core.php','php/master-account-service.php',
   'data/categories.json','data/masters.json','data/workers.json','admin-data/approved-masters.json'];

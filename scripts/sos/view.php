@@ -21,9 +21,10 @@ $sosSiteHref = static function (string $route) use ($sosBasePath, $sosEsc): stri
 <title>SOS szakipari segítség – Szakmester.hu</title>
 <meta name="description" content="Kézi segítségkérés megosztása és 60 km-es körzeti értesítés a készenlétet vállaló, jóváhagyott szakemberek privát felületére.">
 <link rel="canonical" href="https://www.szakmester.hu/sos-mentoszolgalat.php">
-<link rel="stylesheet" href="<?= $sosEsc($sosBasePath) ?>/css/sos.css?v=sos-shell-footer-final">
+<link rel="stylesheet" href="<?= $sosEsc($sosBasePath) ?>/css/sos.css?v=sos-story-wide-3">
 <link rel="stylesheet" href="<?= $sosEsc($sosBasePath) ?>/css/master-suite-integration.css?v=footer-final">
 <script defer src="<?= $sosEsc($sosBasePath) ?>/js/platform-shell-v1.js?v=uniform-900-registered"></script>
+<script defer src="<?= $sosEsc($sosBasePath) ?>/js/master-finder-slider.js?v=master-finder-montage-3" data-master-finder-slider></script>
 </head>
 <body<?= ($_GET['view'] ?? '')==='master' ? ' class="sos-master-embedded"' : '' ?>>
 <main
@@ -99,12 +100,20 @@ $sosSiteHref = static function (string $route) use ($sosBasePath, $sosEsc): stri
       </aside>
     </section>
 
-    <figure class="sos-illustration">
+    <figure class="sos-illustration" aria-label="Két illusztrációs jelenet a vízkárról">
       <img src="<?= $sosEsc($sosBasePath) ?>/assets/images/sos-telefon-vizkar.webp"
            srcset="<?= $sosEsc($sosBasePath) ?>/assets/images/sos-telefon-vizkar-small.webp 800w, <?= $sosEsc($sosBasePath) ?>/assets/images/sos-telefon-vizkar.webp 1600w"
-           sizes="(max-width: 800px) 100vw, 800px" width="1600" height="1600" decoding="async"
+           sizes="(max-width: 390px) calc(100vw - 44px), (max-width: 680px) calc(100vw - 80px), (max-width: 1231px) calc(100vw - 52px), 1180px" width="1600" height="1600" decoding="async"
            alt="Két jelenet egymás mellett: egy vízvezeték-szerelő telefonon egyeztet, a másik oldalon egy háztulajdonos telefonon figyeli a csapból spriccelő vizet és az elárasztott konyhát.">
-      <figcaption>Illusztráció · A közvetlen megosztás címzettjét te választod ki; automatikus telefonhívás vagy garantált kiszállás nincs.</figcaption>
+      <figcaption>Illusztráció · Az első két jelenet a segítségkérést és a javítás előtti helyzetet mutatja. A közvetlen megosztás címzettjét te választod ki; automatikus telefonhívás vagy garantált kiszállás nincs.</figcaption>
+    </figure>
+
+    <figure class="sos-illustration sos-illustration-after">
+      <img src="<?= $sosEsc($sosBasePath) ?>/assets/images/szakmester-magyarorszag-sos-csapjavitas-elegedett-csalad.webp"
+           srcset="<?= $sosEsc($sosBasePath) ?>/assets/images/szakmester-magyarorszag-sos-csapjavitas-elegedett-csalad-small.webp 640w, <?= $sosEsc($sosBasePath) ?>/assets/images/szakmester-magyarorszag-sos-csapjavitas-elegedett-csalad.webp 1024w"
+           sizes="(max-width: 390px) calc(100vw - 44px), (max-width: 680px) calc(100vw - 80px), (max-width: 1231px) calc(100vw - 52px), 1180px" width="1024" height="640" decoding="async"
+           alt="A javítás után: a férj örömében tapsol, a mosolygó feleség kezet fog a vízvezeték-szerelővel; a konyha száraz, a csap megjavult.">
+      <figcaption>Illusztráció · A harmadik, javítás utáni jelenet. A képek nem garantálnak telefonhívást vagy kiszállást.</figcaption>
     </figure>
 
     <div class="sos-mode-legend" aria-label="A három lehetőség különbsége">
