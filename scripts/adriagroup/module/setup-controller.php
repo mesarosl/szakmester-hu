@@ -78,7 +78,7 @@ try {
                 session_destroy();
                 setcookie('adr_nexus_owner', '', ['expires' => time() - 3600, 'path' => '/admin/',
                     'secure' => true, 'httponly' => true, 'samesite' => 'Strict']);
-                header('Location: adriagroup-nexus.php', true, 303);
+                header('Location: adriagroup-nexus.php?view=database', true, 303);
                 exit;
             } elseif (!$authenticated) {
                 http_response_code(403);
@@ -110,7 +110,7 @@ try {
                     'revision' => $config->revision(), 'checked_at' => gmdate('c'),
                 ];
                 $_SESSION['setup_flash'] = 'A beállítások mentve a védett config/database.php fájlba.';
-                header('Location: adriagroup-nexus.php', true, 303);
+                header('Location: adriagroup-nexus.php?view=database', true, 303);
                 exit;
             } catch (InvalidArgumentException $e) {
                 $setup['message'] = $e->getMessage();

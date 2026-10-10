@@ -17,11 +17,17 @@ A tulajdonos kifogásolta a kisbetűs adminlogókat: nagybetűs, nyomtatott már
 
 **How to apply:** Az admin letölthető állományait külön ellenőrizd. A weboldali CSS-javítás nem javítja a már legenerált PNG-ket. A korábbi, eltérő vastagságú nagybetűs export elutasítását ne értelmezd kisbetűs változatra adott engedélyként.
 
-A MOJMAJSTOR nem maradhat ki a központi logótárból. Minden logó és szlogen teljesen nagybetűs legyen, a legfrissebb kötelező mátrix pontos szövegével; a korábbi idézetek nem autoritatívak.
+A MOJMAJSTOR nem maradhat ki a központi logótárból. A nyomtatott márkanevek nagybetűsek; a kézírásos logószlogen nem csupa nagybetűs. A magyar szlogen pontosan „Dolgozzunk együtt!”.
 
-**Why:** A tulajdonos külön jelezte a hiányzó MOJMAJSTOR logót, majd kötelező, pontos domainenkénti szlogentáblát adott.
+**Why:** A tulajdonos külön jelezte a hiányzó MOJMAJSTOR logót, majd pontos domainenkénti szlogentáblát adott. Később kifejezetten kijavította a nagybetűs kézírást: „erre nem mondtam hogy így legyen”, és csak a logó javítását kérte.
 
 **How to apply:** A teljes országos készletet ellenőrizd, ne csak a magyar logót. Csak a szlogen kézírásos; a SZAKMESTER, MOJMAJSTOR, FACHMEISTER, WERKBIJONS és a többi márkanév nagybetűs, nyomtatott betű marad.
+
+A szlogen kézírásos, normál mondatkezdő írásmódú legyen, nem kézírásos nagybetűkből álló felirat. Ez csak a logóhoz tartozó szlogenre vonatkozik; más oldalszöveget emiatt ne módosíts.
+
+**Why:** A tulajdonos ezt ismételt korrekcióként, kifejezetten a logóra korlátozva kérte.
+
+**How to apply:** A szlogen pontos szavai és írásjelei országonként maradjanak meg, a nyomtatott márkanév és ® ne változzon.
 
 ## Az adminletöltés ellenőrzési határa
 

@@ -32,10 +32,11 @@ foreach ([
         $asset = array_values(array_filter($logoAssets, fn($row) => $row['host'] === $host
             && $row['slogan'] && $row['variant'] === $fabric['variant']))[0] ?? null;
         fabricAssert($asset && str_contains($card[1], 'download="'.$asset['file'].'"'), 'Exact color download: '.$host.'/'.$key);
-        fabricAssert(str_contains($card[1], $asset['sloganText']), 'Native uppercase slogan: '.$host.'/'.$key);
+        $visibleCardText = html_entity_decode($card[1], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        fabricAssert(str_contains($visibleCardText, $asset['sloganText']), 'Native handwritten slogan: '.$host.'/'.$key);
     }
 }
 $orange = array_values(array_filter(LogoFactory::catalog('szakmester.hu'), fn($row) => $row['variant'] === 'orange'))[0];
 fabricAssert($orange['file'] === 'szakmester_on_orange_fabric.png', 'Requested exact filename');
-fabricAssert($orange['colors'] === ['#000000','#FFFFFF'] && $orange['sloganText'] === 'DOLGOZZUNK EGYÜTT!', 'Requested artwork tokens');
+fabricAssert($orange['colors'] === ['#000000','#FFFFFF'] && $orange['sloganText'] === 'Dolgozzunk együtt!', 'Requested logo artwork text');
 echo "PASS: seven exact color selectors, correct native pack downloads in all seven templates, moderator access and exact orange artwork metadata.\n";

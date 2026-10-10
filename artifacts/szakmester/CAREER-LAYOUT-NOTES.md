@@ -10,7 +10,7 @@ Kötelező képszabály: webes optimalizálás és beszédes márka–ország–
 
 Ruhaszín-bővítés: pontosan WHITE, GREEN, BLUE, GREY, BLACK, YELLOW, ORANGE választó. A fekete/kék/zöld/szürke a szlogenes dark, a fehér/sárga a szlogenes light képet tölti le. A `szakmester_on_orange_fabric.png` fekete SZAK, fehér MESTER és alatta fekete DOLGOZZUNK EGYÜTT! feliratot ad narancssárga ruhához. A meglévő letöltések és moderátori útvonal megmaradnak.
 
-A legújabb kötelező arculati mátrix felülírja a korábbi szlogenírásmódokat: SZAKMESTER® — DOLGOZZUNK EGYÜTT!. Minden szlogen nagybetűs; a központi tár 48 átlátszó PNG-t tartalmaz, külön .RS/.EU, horvát és osztrák kontextussal. Csak aktuális metaadat és SHA256-egyezés enged letöltést.
+A tulajdonos pontosítása szerint a nyomtatott márkanév SZAKMESTER®, a kézírásos logószlogen „Dolgozzunk együtt!”, nem csupa nagybetűs. Ez csak a logó szlogenjének megjelenítését módosítja, nem az oldal többi feliratát. A központi tár külön .RS/.EU, horvát és osztrák kontextust tartalmaz. Csak aktuális metaadat és SHA256-egyezés enged letöltést.
 
 A nyilvános fejléc/lábléc, logószöveg és privát meghívó-lábléc közös, HTTP_HOST-alapú szlogenmotort használ. A tulajdonos pontos domain-tokenjei az irányadók; az osztrák felülbírálás „Packen wir's gemeinsam an!”. Az öt jövőbeli nyelv csak előkészített adat, nem országaktiválás.
 

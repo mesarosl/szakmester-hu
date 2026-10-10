@@ -67,6 +67,7 @@ $statusLabel = $statusLabels[$status] ?? 'Adatbázis-állapot';
       </section>
     <?php else: ?>
       <section class="setup-content" aria-labelledby="page-title">
+        <p><a href="adriagroup-nexus.php">Vissza a működő fájlos vezérlőpulthoz</a> · Ez a MySQL-beállítás csak későbbi használatra szolgál.</p>
         <div class="page-heading">
           <div>
             <div class="eyebrow">RENDSZERBEÁLLÍTÁS <span>/ OWNER</span></div>

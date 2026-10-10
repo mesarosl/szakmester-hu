@@ -14,7 +14,7 @@
             "host": "fachmeister.eu",
             "route": "",
             "language": "de",
-            "sloganText": "ARBEITEN WIR ZUSAMMEN!",
+            "sloganText": "Arbeiten wir zusammen!",
             "symbol": "\u00ae",
             "pack": "dark",
             "variant": "dark",
@@ -39,7 +39,7 @@
             "host": "fachmeister.eu",
             "route": "",
             "language": "de",
-            "sloganText": "ARBEITEN WIR ZUSAMMEN!",
+            "sloganText": "Arbeiten wir zusammen!",
             "symbol": "\u00ae",
             "pack": "light",
             "variant": "light",
@@ -64,7 +64,7 @@
             "host": "fachmeister.eu",
             "route": "",
             "language": "de",
-            "sloganText": "ARBEITEN WIR ZUSAMMEN!",
+            "sloganText": "Arbeiten wir zusammen!",
             "symbol": "\u00ae",
             "pack": "slogan",
             "variant": "dark",
@@ -94,7 +94,7 @@
             "host": "fachmeister.eu",
             "route": "",
             "language": "de",
-            "sloganText": "ARBEITEN WIR ZUSAMMEN!",
+            "sloganText": "Arbeiten wir zusammen!",
             "symbol": "\u00ae",
             "pack": "slogan",
             "variant": "light",
@@ -122,7 +122,7 @@
             "host": "fachmeister.eu",
             "route": "",
             "language": "de",
-            "sloganText": "ARBEITEN WIR ZUSAMMEN!",
+            "sloganText": "Arbeiten wir zusammen!",
             "symbol": "\u00ae",
             "pack": "orange",
             "variant": "orange",
@@ -142,8 +142,8 @@
     "files": {
         "fachmeister_dark.png": "07063a2c98023725568238c315c9b413a3c8fad180b6b245c18d006d2aa1a1c9",
         "fachmeister_light.png": "ab7df8c8cc07ddd7e63a0a2d2c34cdebae3a4d1e1002de4b9cf2c1313159bb2b",
-        "fachmeister_slogan_dark.png": "122ac23eae6a23848e117c3d0f093cd1282c86448ed97933ae812261022a091e",
-        "fachmeister_slogan_light.png": "dd3bb918b8c8c387e0a220012db416cef6cf873e8608fdc0b3bc5e1d344c05c3",
-        "fachmeister_on_orange_fabric.png": "16e4d0d1e53413f46626808a7b192fa7d60caa4b2cab6d9b0b7ba8ff4e065d4b"
+        "fachmeister_slogan_dark.png": "eaa025f76bf93d0ea953b3bae9b9be32166ea7c154de38a3285b7704252851f2",
+        "fachmeister_slogan_light.png": "c7ed004a9407860cbe97512859927ddb65f1aaf27c64f5788fef0d43eac250e2",
+        "fachmeister_on_orange_fabric.png": "2c9c414fcab0e70cdc29c8a00b6672ecc6c83e02c43078d6e955c667da943ca8"
     }
 }

@@ -14,7 +14,7 @@
             "host": "masterbun.ro",
             "route": "",
             "language": "ro",
-            "sloganText": "HAI S\u0102 LUCR\u0102M \u00ceMPREUN\u0102!",
+            "sloganText": "Hai s\u0103 lucr\u0103m \u00eempreun\u0103!",
             "symbol": "\u00ae",
             "pack": "dark",
             "variant": "dark",
@@ -39,7 +39,7 @@
             "host": "masterbun.ro",
             "route": "",
             "language": "ro",
-            "sloganText": "HAI S\u0102 LUCR\u0102M \u00ceMPREUN\u0102!",
+            "sloganText": "Hai s\u0103 lucr\u0103m \u00eempreun\u0103!",
             "symbol": "\u00ae",
             "pack": "light",
             "variant": "light",
@@ -64,7 +64,7 @@
             "host": "masterbun.ro",
             "route": "",
             "language": "ro",
-            "sloganText": "HAI S\u0102 LUCR\u0102M \u00ceMPREUN\u0102!",
+            "sloganText": "Hai s\u0103 lucr\u0103m \u00eempreun\u0103!",
             "symbol": "\u00ae",
             "pack": "slogan",
             "variant": "dark",
@@ -94,7 +94,7 @@
             "host": "masterbun.ro",
             "route": "",
             "language": "ro",
-            "sloganText": "HAI S\u0102 LUCR\u0102M \u00ceMPREUN\u0102!",
+            "sloganText": "Hai s\u0103 lucr\u0103m \u00eempreun\u0103!",
             "symbol": "\u00ae",
             "pack": "slogan",
             "variant": "light",
@@ -122,7 +122,7 @@
             "host": "masterbun.ro",
             "route": "",
             "language": "ro",
-            "sloganText": "HAI S\u0102 LUCR\u0102M \u00ceMPREUN\u0102!",
+            "sloganText": "Hai s\u0103 lucr\u0103m \u00eempreun\u0103!",
             "symbol": "\u00ae",
             "pack": "orange",
             "variant": "orange",
@@ -142,8 +142,8 @@
     "files": {
         "masterbun_dark.png": "4be0a7404d5cce251461e4a13a9dc9c2379bfe747a0aa0a4778b62f5fc4dec60",
         "masterbun_light.png": "adc7f45003ab10d8b81496bfc0591e60be5807481a9543cfe8382ffe2616a9c1",
-        "masterbun_slogan_dark.png": "5d49e1ed84b5ccafb5d386d98bf5d0a4d2bc0503a940a715bbba25708e6cd600",
-        "masterbun_slogan_light.png": "6888020eee3f7e2225874b1327f3a846ecae1e54a648b82e03526f07e19e027b",
-        "masterbun_on_orange_fabric.png": "fb0f3b35108f1844e7d8be32a4dd1b5bca49702239d41326d325ee1071c1c1ed"
+        "masterbun_slogan_dark.png": "cbe525baadf50477413dafc34a7eddf12f9aad1680dc906c6b263ccac8e54a4e",
+        "masterbun_slogan_light.png": "0791be61723ecbcfe9f5d8d6c9244195becf9f9d847da1ac6ab4df201b641a3d",
+        "masterbun_on_orange_fabric.png": "c2ce24ea0a230ed6d2ca8d91fa484aa975a1c4f87dc0e7428975f040ea4486e7"
     }
 }

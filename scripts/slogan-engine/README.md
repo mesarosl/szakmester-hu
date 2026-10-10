@@ -30,7 +30,7 @@ domain**, not the Hungarian admin host. Otherwise every international image
 would receive the Hungarian admin's token. Both consumers read the same config.
 
 All brand names and slogan values are now exact uppercase Unicode tokens.
-The latest mandate intentionally changes HU wording to DOLGOZZUNK EGYÜTT!,
+The canonical mapping changes HU wording to DOLGOZZUNK EGYÜTT!,
 Polish spelling to PRACUJMĘ RAZEM!, and the visible Dutch wordmark to WERBIJON.
 Existing Dutch URLs and compatibility filenames are not renamed. Brand parts
 and suffixes come from the same authority as slogans; `\p{Ll}` validation rejects

@@ -69,7 +69,26 @@ indítson kapcsolódási hurkot; ellenőrzés a tulajdonos mentési/ellenőrzés
 műveletére történjen. Ez a beállítás nem aktiválja automatikusan az
 országos fiókmigrációt.
 
-## Kapcsolati adatok ellenőrzése
+## ADRIAGROUP fájlos tárolás — tulajdonosi döntés
+
+A tulajdonos a működésképtelen MySQL-bekötés után kifejezetten ezt
+választotta: „Építsd át védett fájlos tárolásra”.
+Ez az ADRIAGROUP tulajdonosi felületére vonatkozik, nem a kategóriák
+központi SQL-autorításának vagy más meglévő adatbázisoknak a lecserélésére.
+A korábbi SQL-tervhez csak új, kifejezett döntéssel térj vissza.
+A jelszavak maradjanak szerveroldalon, ne jelenjenek meg a beszélgetésben.
+
+**Why:** A tulajdonos működő felületet kért a hiányzó kiszolgálóadat
+kézi kiderítése helyett, és tudatosan jóváhagyta az eltérő tárolási módot.
+
+**How to apply:** Őrizd meg a titkosított országos beállításokat és
+a visszavonási nyilvántartást minden kiadásnál. A meglévő jelszó
+megőrzése nem jelent engedélyt a már visszavont fiók újraaktiválására.
+Nyilvános országindítás és regisztrációs szünet feloldása továbbra is
+külön jóváhagyást igényel. Az országkapcsolatoknál kanonikus hostot
+használj: a lengyel apex átirányítása elveszíti a PHP-végpont útvonalát.
+
+## Beillesztett konfigurációs szöveg
 
 A tárolt kiszolgálóadat lehet bemásolt változóértékadás vagy PHP-részlet,
 nem puszta szervernév. Ebből legfeljebb az egyértelműen megadott literál

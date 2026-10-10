@@ -76,7 +76,7 @@ final class LogoFactory
                         'host' => $active['host'] ?? $destination,
                         'route' => $destinationRoute,
                         'language' => $localized['language'],
-                        'sloganText' => $localized['slogan'],
+                        'sloganText' => $localized['logoSlogan'],
                         'symbol' => '®',
                         'pack' => $variant === 'orange' ? 'orange' : ($slogan ? 'slogan' : $variant),
                         'variant' => $variant,

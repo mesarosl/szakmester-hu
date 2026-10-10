@@ -14,7 +14,7 @@
             "host": "mojmajstor.eu",
             "route": "",
             "language": "sr-Latn",
-            "sloganText": "DA, RADIMO ZAJEDNO!",
+            "sloganText": "Da, radimo zajedno!",
             "symbol": "\u00ae",
             "pack": "dark",
             "variant": "dark",
@@ -39,7 +39,7 @@
             "host": "mojmajstor.eu",
             "route": "",
             "language": "sr-Latn",
-            "sloganText": "DA, RADIMO ZAJEDNO!",
+            "sloganText": "Da, radimo zajedno!",
             "symbol": "\u00ae",
             "pack": "light",
             "variant": "light",
@@ -64,7 +64,7 @@
             "host": "mojmajstor.eu",
             "route": "",
             "language": "sr-Latn",
-            "sloganText": "DA, RADIMO ZAJEDNO!",
+            "sloganText": "Da, radimo zajedno!",
             "symbol": "\u00ae",
             "pack": "slogan",
             "variant": "dark",
@@ -94,7 +94,7 @@
             "host": "mojmajstor.eu",
             "route": "",
             "language": "sr-Latn",
-            "sloganText": "DA, RADIMO ZAJEDNO!",
+            "sloganText": "Da, radimo zajedno!",
             "symbol": "\u00ae",
             "pack": "slogan",
             "variant": "light",
@@ -122,7 +122,7 @@
             "host": "mojmajstor.eu",
             "route": "",
             "language": "sr-Latn",
-            "sloganText": "DA, RADIMO ZAJEDNO!",
+            "sloganText": "Da, radimo zajedno!",
             "symbol": "\u00ae",
             "pack": "orange",
             "variant": "orange",
@@ -142,8 +142,8 @@
     "files": {
         "mojmajstor_dark.png": "ccc159e16afda1d736374423619d82a70156dfe459fa1fcc937c6a0021275548",
         "mojmajstor_light.png": "3ebaeebb982f22c5eb6344a584ed759cab0b1018474759722afae644746a3881",
-        "mojmajstor_slogan_dark.png": "d0a72cf48be7aca5e7449287e16bff13a641409ba84c94007a60df677cd6507b",
-        "mojmajstor_slogan_light.png": "b0eb5d6b38beee24e2192f7dfd72170017229ae39fa9f289063941e97c8f4d18",
-        "mojmajstor_on_orange_fabric.png": "578d1882e10c3423895e2bfa1268e73d694dbaa89e650d215f0a63e25275d3d7"
+        "mojmajstor_slogan_dark.png": "799039b64ca65fc3d3af833117e55fb68d40d7ff8ccee3bad3c896b6ecbaac0d",
+        "mojmajstor_slogan_light.png": "38c48b3c9b86a3cf9947cd837d79d8801fd16b9a9c47ed91e7a2558af06ba1b3",
+        "mojmajstor_on_orange_fabric.png": "ea4cce616e0dd50a1a845bcbbad3b004c40346e83ccd11c50e1321e3a2893e72"
     }
 }

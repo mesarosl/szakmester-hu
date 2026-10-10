@@ -5,11 +5,13 @@ description: Exact owner-approved host tokens, legacy aliases, multi-country exp
 
 Use the owner's exact domain-specific slogan spellings and punctuation; do not independently normalize Polish wording or replace the supplied Romanian/Turkish phrases. Browser language and forwarded-host headers must not select production slogans. Future-language entries are seeds, not country-activation permission.
 
-All visible branding tokens must be uppercase, including Unicode letters. The
-owner's exact current matrix overrides older artwork and remembered quotes.
+Printed brand names remain uppercase, including Unicode letters. The owner
+corrected the handwritten logo companions: normal sentence case, not ALL CAPS.
+This correction is logo-only; do not recase unrelated page content.
 Visible Dutch branding may change without renaming a working domain or filename.
 
-**Why:** The owner explicitly supplied a mandatory mapping after independent country tables and print exports diverged.
+**Why:** The owner supplied exact country wording after independent tables and
+exports diverged, then explicitly rejected handwritten uppercase logo slogans.
 
 **How to apply:** Change the common configuration and its consumers together, preserving the existing real domains as explicit aliases where supplied names differ. A new alias never authorizes renaming the brand, moving DNS or launching a country.
 

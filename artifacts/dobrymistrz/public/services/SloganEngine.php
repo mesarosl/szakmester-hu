@@ -28,6 +28,57 @@ final class SloganEngine
         }
     }
 
+    /**
+     * Display-only sentence case for handwritten logo companions. The canonical
+     * slogan token remains uppercase everywhere else.
+     */
+    public static function logoSlogan(string $text, string $language): string
+    {
+        $language = strtolower(str_replace('_', '-', $language));
+        if (in_array($language, ['tr', 'tr-tr'], true)) {
+            $text = strtr($text, ['I' => 'ı', 'İ' => 'i']);
+        }
+
+        if (function_exists('mb_strtolower')) {
+            $lower = mb_strtolower($text, 'UTF-8');
+        } else {
+            // The runtime may omit mbstring. Cover the Unicode alphabets used
+            // by current country slogans without adding a package dependency.
+            $lower = strtr(strtolower($text), self::unicodeLowerMap());
+        }
+
+        if (!preg_match('/\p{L}/u', $lower, $match, PREG_OFFSET_CAPTURE)) return $lower;
+        $letter = $match[0][0];
+        if (in_array($language, ['tr', 'tr-tr'], true)) {
+            $capital = $letter === 'i' ? 'İ' : ($letter === 'ı' ? 'I' : self::unicodeUpper($letter));
+        } else {
+            $capital = self::unicodeUpper($letter);
+        }
+        $offset = $match[0][1];
+        return substr($lower, 0, $offset) . $capital . substr($lower, $offset + strlen($letter));
+    }
+
+    private static function unicodeLowerMap(): array
+    {
+        static $map;
+        if ($map === null) {
+            $upper = preg_split('//u', 'ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝÞĀĂĄĆĈČĎĐĒĘĚĞĢĤĦĨĪĮİĶĹĽŁŃŅŇŌŐŒŔŘŚŞŠŢŤŪŮŰŲŴŶŸŹŻŽẞΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩАБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ',
+                -1, PREG_SPLIT_NO_EMPTY);
+            $lower = preg_split('//u', 'àáâãäåæçèéêëìíîïðñòóôõöøùúûüýþāăąćĉčďđēęěğģĥħĩīįiķĺľłńņňōőœŕřśşšţťūůűųŵŷÿźżžßαβγδεζηθικλμνξοπρστυφχψωабвгдеёжзийклмнопрстуфхцчшщъыьэюя',
+                -1, PREG_SPLIT_NO_EMPTY);
+            $map = array_combine($upper, $lower);
+        }
+        return $map;
+    }
+
+    private static function unicodeUpper(string $letter): string
+    {
+        if (function_exists('mb_strtoupper')) return mb_strtoupper($letter, 'UTF-8');
+        static $map;
+        if ($map === null) $map = array_combine(array_values(self::unicodeLowerMap()), array_keys(self::unicodeLowerMap()));
+        return $map[$letter] ?? strtoupper($letter);
+    }
+
     public static function normalizeHost(string $host): string
     {
         if (!preg_match('/\A(?:www\.)?([a-z0-9.-]+)(?::([0-9]{1,5}))?\z/iD', $host, $match)
@@ -54,6 +105,7 @@ final class SloganEngine
         if ($parts === null) throw new InvalidArgumentException('UNKNOWN_BRAND_HOST');
         $brand = $parts[0] . $parts[1];
         return ['host' => $host, 'language' => $token[0], 'slogan' => $token[1],
+            'logoSlogan' => self::logoSlogan($token[1], $token[0]),
             'brand' => $brand, 'brandParts' => [$parts[0], $parts[1]],
             'domainLabel' => $host === 'mojmajstor.eu' ? '.EU' : $parts[2],
             'brandAliases' => $config['brand_aliases'][$brand] ?? [],

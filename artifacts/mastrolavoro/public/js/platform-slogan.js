@@ -14,8 +14,61 @@
     'Da, radimo zajedno!', 'Da, radimo skupa!', 'Hai să lucrăm împreună!',
     'Pracujme razem!', 'Pracujmę razem!', 'Beraber çalışalım!', "Packen wir's gemeinsam an!"
   ];
-  function normalized(text) { return text.normalize('NFC').replace(/\s+/g, ' ').trim().toLowerCase(); }
-  oldTokens = oldTokens.map(normalized);
+  function normalized(text, language) {
+    var value = text.normalize('NFC').replace(/\s+/g, ' ').trim();
+    try { return value.toLocaleLowerCase(language || undefined); }
+    catch (_) { return value.toLowerCase(); }
+  }
+  function isOldToken(text, language) {
+    var value = normalized(text, language);
+    return oldTokens.some(function (token) { return normalized(token, language) === value; });
+  }
+  function logoSentenceCase(text, language) {
+    var lower;
+    try { lower = text.toLocaleLowerCase(language || undefined); }
+    catch (_) { lower = text.toLowerCase(); }
+    var letter = /\p{L}/u.exec(lower);
+    if (!letter) return lower;
+    var capital;
+    if (/^tr(?:-|$)/i.test(language || '')) capital = letter[0] === 'i' ? 'İ' : (letter[0] === 'ı' ? 'I' : letter[0].toLocaleUpperCase(language));
+    else {
+      try { capital = letter[0].toLocaleUpperCase(language || undefined); }
+      catch (_) { capital = letter[0].toUpperCase(); }
+    }
+    return lower.slice(0, letter.index) + capital + lower.slice(letter.index + letter[0].length);
+  }
+  function logoCaption(node) {
+    return node.matches('[data-logo-slogan],.transparent-logo .slogan,[data-transparent-logo] .slogan,[data-transparent-logo] [data-slogan],'
+      + 'header .country-slogan,header .header-slogan,header .mobile-slogan,header [style*="Dancing Script"],'
+      + '[data-site-logo] .slogan,[data-site-logo] [data-slogan],[data-logo-text-wrapper] .slogan,'
+      + '[data-logo-text-wrapper] [data-slogan],.logo-text-wrapper .slogan,.logo-text-wrapper [data-slogan]');
+  }
+  function footerAdjacentLogoCaption(node) {
+    var footer = node.closest('footer');
+    if (!footer) return false;
+    function containsWordmark(element) {
+      return !!(element && (element.matches('[data-platform-wordmark]')
+        || element.querySelector('[data-platform-wordmark]')));
+    }
+    var previous = node.previousElementSibling;
+    if (containsWordmark(previous)) return true;
+    var parent = node.parentElement;
+    if (!parent || parent === footer) return false;
+    previous = parent && parent.previousElementSibling;
+    return containsWordmark(previous);
+  }
+  function isLogoCaption(node) { return logoCaption(node) || footerAdjacentLogoCaption(node); }
+  function setDisplay(node, value) {
+    if (node.textContent !== value) {
+      var textNodes = Array.prototype.filter.call(node.childNodes, function (n) { return n.nodeType === 3 && n.textContent.trim(); });
+      if (node.children.length === 0 && node.childNodes.length === 1 && node.firstChild.nodeType === 3) node.firstChild.nodeValue = value;
+      else if (!node.childNodes.length) node.appendChild(document.createTextNode(value));
+      else if (textNodes.length === 1) textNodes[0].nodeValue = value;
+    }
+    if (node.getAttribute('lang') !== current.language) node.setAttribute('lang', current.language);
+    if ((isLogoCaption(node) || footerAdjacentLogoCaption(node))
+        && node.style && node.style.textTransform !== 'none') node.style.textTransform = 'none';
+  }
   function route() {
     var hash = location.hash.replace(/^#/, '');
     return hash.charAt(0) === '/' ? hash.split('?')[0] : location.pathname;
@@ -37,27 +90,28 @@
       if (suffix && !suffix.children.length && suffix.firstChild && suffix.firstChild.nodeType === 3
           && suffix.firstChild.nodeValue !== current.domainLabel) suffix.firstChild.nodeValue = current.domainLabel;
     });
-    document.querySelectorAll('[data-site-slogan],[data-platform-slogan],[data-logo-slogan],header .country-slogan,header .header-slogan,header .mobile-slogan,footer .footer-slogan,header [style*="Dancing Script"],.transparent-logo .slogan,[data-transparent-logo] [data-slogan]').forEach(function (node) {
-      // Preserve owned element identities, descendants and event handlers.
-      var textNodes = Array.prototype.filter.call(node.childNodes, function (n) { return n.nodeType === 3 && n.textContent.trim(); });
-      if (node.children.length === 0) {
-        if (node.childNodes.length === 1 && node.firstChild.nodeType === 3) {
-          if (node.firstChild.nodeValue !== current.slogan) node.firstChild.nodeValue = current.slogan;
-        } else if (!node.childNodes.length) {
-          node.appendChild(document.createTextNode(current.slogan));
-        }
-      } else if (textNodes.length === 1 && textNodes[0].textContent.trim() !== current.slogan) {
-        textNodes[0].textContent = current.slogan;
+    document.querySelectorAll('[data-platform-slogan],[data-logo-slogan],.transparent-logo .slogan,[data-transparent-logo] .slogan,[data-transparent-logo] [data-slogan],header .country-slogan,header .header-slogan,header .mobile-slogan,header [style*="Dancing Script"],[data-site-logo] .slogan,[data-site-logo] [data-slogan],[data-logo-text-wrapper] .slogan,[data-logo-text-wrapper] [data-slogan],.logo-text-wrapper .slogan,.logo-text-wrapper [data-slogan]').forEach(function (node) {
+      setDisplay(node, isLogoCaption(node) ? current.logoSlogan : current.slogan);
+    });
+    document.querySelectorAll('footer [data-platform-wordmark],footer [data-site-logo] [data-platform-wordmark],footer .site-logo [data-platform-wordmark]').forEach(function (wordmark) {
+      var sibling = wordmark.nextElementSibling;
+      if (sibling && isOldToken(sibling.textContent, current.language)) {
+        if (!sibling.hasAttribute('data-logo-slogan')) sibling.setAttribute('data-logo-slogan', '');
+        setDisplay(sibling, current.logoSlogan);
       }
-      if (node.getAttribute('lang') !== current.language) node.setAttribute('lang', current.language);
     });
     document.querySelectorAll('header,nav,footer,[data-transparent-logo],.transparent-logo,[data-site-logo],[data-logo-text-wrapper],.logo-text-wrapper').forEach(function (scope) {
       var walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT), node;
       while ((node = walker.nextNode())) {
         if (!node.parentElement || node.parentElement.closest('script,style,textarea,input,[contenteditable]')) continue;
-        if (oldTokens.indexOf(normalized(node.textContent)) !== -1) {
+        if (node.parentElement.closest('[data-site-slogan]') && !isLogoCaption(node.parentElement)) continue;
+        if (isOldToken(node.textContent, current.language)) {
           if (!node.parentElement.hasAttribute('data-platform-slogan')) node.parentElement.setAttribute('data-platform-slogan', '');
-          if (node.textContent.trim() !== current.slogan) node.textContent = current.slogan;
+          var display = isLogoCaption(node.parentElement) || footerAdjacentLogoCaption(node.parentElement)
+            ? current.logoSlogan : current.slogan;
+          if (node.textContent !== display) node.textContent = display;
+          if (display === current.logoSlogan && node.parentElement.style
+              && node.parentElement.style.textTransform !== 'none') node.parentElement.style.textTransform = 'none';
         }
       }
     });
@@ -82,7 +136,8 @@
         if (config.austrian_parent_hosts.indexOf(domain) !== -1 && config.austrian_routes.indexOf(route().split('/').filter(Boolean)[0]) !== -1) token = config.austrian;
         var parts = config.brands[config.aliases[domain] || domain];
         var brand = parts[0] + parts[1];
-        value = { host: domain, language: token[0], slogan: token[1], brand: brand,
+        value = { host: domain, language: token[0], slogan: token[1],
+          logoSlogan: logoSentenceCase(token[1], token[0]), brand: brand,
           brandParts: parts.slice(0, 2), domainLabel: domain === 'mojmajstor.eu' ? '.EU' : parts[2],
           brandAliases: config.brand_aliases[brand] || [], symbol: '®', version: config.version };
       } else {
@@ -95,6 +150,7 @@
       if (request !== revision) return;
       if (!value || typeof value.slogan !== 'string' || !value.slogan || typeof value.language !== 'string'
           || /\p{Ll}/u.test(value.slogan) || typeof value.brand !== 'string' || /\p{Ll}/u.test(value.brand)) throw Error('Invalid uppercase branding token');
+      if (typeof value.logoSlogan !== 'string' || !value.logoSlogan) value.logoSlogan = logoSentenceCase(value.slogan, value.language);
       current = value;
       window.PlatformSlogan = value;
       document.documentElement.setAttribute('data-slogan-status', 'ready');

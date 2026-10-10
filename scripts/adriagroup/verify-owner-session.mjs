@@ -5,7 +5,7 @@ const target = resolve(process.argv[2] || "/tmp/adriagroup-owner-browser.json");
 if (!target.startsWith("/tmp/") || !process.env.ADRIAGROUP_OWNER_PASSWORD) {
   throw new Error("Privát tesztállomány és tulajdonosi titok szükséges.");
 }
-const url = "https://www.szakmester.hu/admin/adriagroup-nexus.php";
+const url = "https://www.szakmester.hu/admin/adriagroup-nexus.php?view=database";
 let cookie = "";
 const updateCookie = response => {
   for (const item of response.headers.getSetCookie()) {

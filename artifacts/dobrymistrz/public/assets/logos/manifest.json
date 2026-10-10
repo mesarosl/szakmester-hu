@@ -14,7 +14,7 @@
             "host": "dobrymistrz.pl",
             "route": "",
             "language": "pl",
-            "sloganText": "PRACUJM\u0118 RAZEM!",
+            "sloganText": "Pracujm\u0119 razem!",
             "symbol": "\u00ae",
             "pack": "dark",
             "variant": "dark",
@@ -39,7 +39,7 @@
             "host": "dobrymistrz.pl",
             "route": "",
             "language": "pl",
-            "sloganText": "PRACUJM\u0118 RAZEM!",
+            "sloganText": "Pracujm\u0119 razem!",
             "symbol": "\u00ae",
             "pack": "light",
             "variant": "light",
@@ -64,7 +64,7 @@
             "host": "dobrymistrz.pl",
             "route": "",
             "language": "pl",
-            "sloganText": "PRACUJM\u0118 RAZEM!",
+            "sloganText": "Pracujm\u0119 razem!",
             "symbol": "\u00ae",
             "pack": "slogan",
             "variant": "dark",
@@ -94,7 +94,7 @@
             "host": "dobrymistrz.pl",
             "route": "",
             "language": "pl",
-            "sloganText": "PRACUJM\u0118 RAZEM!",
+            "sloganText": "Pracujm\u0119 razem!",
             "symbol": "\u00ae",
             "pack": "slogan",
             "variant": "light",
@@ -122,7 +122,7 @@
             "host": "dobrymistrz.pl",
             "route": "",
             "language": "pl",
-            "sloganText": "PRACUJM\u0118 RAZEM!",
+            "sloganText": "Pracujm\u0119 razem!",
             "symbol": "\u00ae",
             "pack": "orange",
             "variant": "orange",
@@ -142,8 +142,8 @@
     "files": {
         "dobrymistrz_dark.png": "96085fb466b9fdc728db96d1f671177b9ae036bd1fe83de577fc5d5b8d4ca7e7",
         "dobrymistrz_light.png": "cd0207a4a4bbb2e1f7e0436ca5fdd80e4d8009f9c3b4e45c3016692be4cf01ca",
-        "dobrymistrz_slogan_dark.png": "b38aac516eeb3e8aca662e2a14e40144f18a011b23647047f64930a4c7831af8",
-        "dobrymistrz_slogan_light.png": "97f5aaa4e358966631f4f6f6912a4c83f186ff6e23110920d0410c3e443f8cf4",
-        "dobrymistrz_on_orange_fabric.png": "b52aca3b5f0bb69d89b2d6f6569bd9cfc7c98946c34bf14c125bf692bbad52ee"
+        "dobrymistrz_slogan_dark.png": "a92e65fe363fc44f69b67158fbeb583053aee04de5963b5640965f42138b3ae0",
+        "dobrymistrz_slogan_light.png": "cb9894c3c4bd514c034c8d2fc41e82b5d317933a6dd4154c7f95e4c9f57ec56b",
+        "dobrymistrz_on_orange_fabric.png": "f54ce6af4014996f3c1fe37e5851ca3931b394bcb29f66f9528dd3e19c0950bc"
     }
 }

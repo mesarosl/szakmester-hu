@@ -171,7 +171,7 @@ foreach ($logoAssets ?? [] as $asset) {
               <h3><?= $logoPanelEscape($fabric['label']) ?> ruhákhoz · <?= $logoPanelEscape($fabricKey) ?></h3>
               <p><?= $logoPanelEscape($logoPanelContext['brand']) ?>® · <?= $logoPanelEscape($logoPanelContext['host']) ?></p>
               <p><?= $logoPanelEscape($logoPanelVariantLabel($fabric['variant'])) ?></p>
-              <p lang="<?= $logoPanelEscape($logoPanelContext['language']) ?>"><?= $logoPanelEscape($logoPanelContext['slogan']) ?></p>
+               <p lang="<?= $logoPanelEscape($logoPanelContext['language']) ?>"><?= $logoPanelEscape($logoPanelContext['logoSlogan']) ?></p>
             </div></div>
             <div class="logo-media-panel__fabric-preview" style="background-color:<?= $logoPanelEscape($fabric['background']) ?>">
               <?php if (!empty($fabricAsset['exists'])): ?>

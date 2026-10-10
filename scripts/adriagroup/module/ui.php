@@ -21,7 +21,11 @@ $escapedAssetPrefix = htmlspecialchars($assetPrefix, ENT_QUOTES | ENT_SUBSTITUTE
 
   <section class="notice notice-warning is-hidden" id="migration-notice" role="status">
     <span class="notice-icon" aria-hidden="true">!</span>
-    <div><strong>A kezelőfelület még nincs konfigurálva.</strong><p>Az SQL-kapcsolat és az adatmigráció még nincs aktiválva. A meglévő országos bejelentkezések változatlanok.</p><p class="migration-status">🟢 Konfigurációra vár (0)</p></div>
+    <div><strong>A kezelőfelület még nincs konfigurálva.</strong><p>Az országos fiókok és beállítások forrása nem érhető el. A meglévő belépések változatlanok.</p></div>
+  </section>
+  <section class="notice notice-warning is-hidden source-warning" id="source-warning" role="alert">
+    <span class="notice-icon" aria-hidden="true">!</span>
+    <div><strong>Valós adatforrás-hiba</strong><p id="source-error-text"></p></div>
   </section>
 
   <section class="login-panel panel is-hidden" id="login-panel">
@@ -39,7 +43,7 @@ $escapedAssetPrefix = htmlspecialchars($assetPrefix, ENT_QUOTES | ENT_SUBSTITUTE
   <section class="workspace is-hidden" id="workspace">
     <div class="workspace-heading">
       <div><div class="eyebrow">CSOPORTFELÜGYELET <span> / OWNER</span></div><h1>Jó napot.<br><em>A rendszerek kézben.</em></h1></div>
-      <div class="selected-country-block"><span class="eyebrow">KIVÁLASZTOTT PIAC</span><strong id="selected-country-label">—</strong><span class="live-status" id="country-live-status"></span></div>
+      <div class="selected-country-block"><span class="eyebrow">KIVÁLASZTOTT PIAC</span><strong id="selected-country-label">—</strong><span class="live-status" id="country-live-status"></span><span class="storage-mode" id="storage-mode">Védett fájltárolás</span><a class="storage-link" href="adriagroup-nexus.php?view=database">MySQL-beállítások megtekintése</a></div>
     </div>
     <div class="country-strip" id="country-strip" aria-label="Ország kiválasztása"></div>
     <nav class="section-nav" aria-label="Vezérlőpult nézetek">
@@ -79,7 +83,7 @@ $escapedAssetPrefix = htmlspecialchars($assetPrefix, ENT_QUOTES | ENT_SUBSTITUTE
             <div class="field"><label for="phone">Telefonszám</label><input id="phone" name="phone" type="tel"></div>
             <div class="field"><label for="messenger_url">Messenger-hivatkozás</label><input id="messenger_url" name="messenger_url" type="url"></div>
             <div class="field field-wide"><label for="tiktok_url">TikTok-hivatkozás</label><input id="tiktok_url" name="tiktok_url" type="url"></div>
-            <div class="field field-wide"><label for="legal_disclaimer">Jogi nyilatkozat <span class="required-mark">KÖTELEZŐEN SZERKESZTHETŐ</span></label><textarea id="legal_disclaimer" name="legal_disclaimer" rows="5" required></textarea></div>
+            <div class="field field-wide"><label for="legal_disclaimer">Jogi nyilatkozat <span class="required-mark">SZERKESZTHETŐ</span></label><textarea id="legal_disclaimer" name="legal_disclaimer" rows="5"></textarea><p class="field-note">A nyilatkozatot külön is elmentheted, így előbb a levelezési fiókot állíthatod be. Előnézethez és küldéshez kötelező; ezt a szerver ellenőrzi.</p></div>
           </div>
           <div class="form-actions"><span class="form-hint">Beállítások csak a kiválasztott piactérre érvényesek.</span><button class="button button-primary" type="submit">Beállítások mentése <span aria-hidden="true">↗</span></button></div>
         </form>
@@ -110,6 +114,10 @@ $escapedAssetPrefix = htmlspecialchars($assetPrefix, ENT_QUOTES | ENT_SUBSTITUTE
         <form id="direct-form" class="direct-form"><div class="field"><label for="direct-to">Címzett</label><input id="direct-to" name="to" type="email" required></div><div class="field"><label for="direct-subject">Tárgy</label><input id="direct-subject" name="subject" required></div><div class="field field-wide"><label for="direct-body">Üzenet</label><textarea id="direct-body" name="body" rows="4" required></textarea></div><div class="field-wide form-actions"><span class="form-hint">Előnézetet küldés előtt kérünk.</span><button class="button button-outline" type="button" id="preview-direct">Levél előnézete</button><button class="button button-primary" type="submit" id="send-direct" disabled>Küldés</button></div></form>
         <div class="preview-frame-wrap is-hidden" id="direct-preview-wrap"><span class="eyebrow">LEVÉL-ELŐNÉZET</span><iframe id="direct-preview-frame" title="Egyedi levél HTML-előnézete" sandbox=""></iframe></div>
       </div>
+      <div class="data-panel campaign-records-panel">
+        <div class="panel-topline"><div><span class="eyebrow">04 / KÜLDÉSI NAPLÓ</span><h3>Folyamatban lévő és korábbi kampányok</h3></div></div>
+        <div id="campaign-records" class="campaign-records"><p class="empty-note">Kampányadatok betöltése…</p></div>
+      </div>
     </section>
   </section>
 
@@ -122,7 +130,7 @@ $escapedAssetPrefix = htmlspecialchars($assetPrefix, ENT_QUOTES | ENT_SUBSTITUTE
   <form method="dialog" class="dialog-close-form"><button class="icon-close" aria-label="Bezárás" value="cancel">×</button></form>
   <span class="eyebrow warning-eyebrow">VISSZAFORDÍTHATATLAN MŰVELET</span><h2 id="delete-title">Fiók törlése</h2>
   <p id="delete-explanation">Csak a kiválasztott fiók és annak hozzáférése törlődik. A weboldal tartalma és a postafiók megmarad.</p>
-  <label for="delete-confirmation">A megerősítéshez írd be pontosan ezt az e-mail-címet:</label><strong class="confirm-email" id="delete-email"></strong>
+  <label for="delete-confirmation">A megerősítéshez írd be pontosan a megjelenített e-mail-címet vagy belépési nevet:</label><strong class="confirm-email" id="delete-email"></strong>
   <input id="delete-confirmation" autocomplete="off" spellcheck="false">
   <div class="dialog-actions"><button class="button button-quiet" id="cancel-delete" type="button">Mégse</button><button class="button button-danger" id="confirm-delete" type="button" disabled>Fiók törlése</button></div>
 </dialog>

@@ -14,7 +14,7 @@
             "host": "mastrolavoro.it",
             "route": "",
             "language": "it",
-            "sloganText": "LAVORIAMO INSIEME!",
+            "sloganText": "Lavoriamo insieme!",
             "symbol": "\u00ae",
             "pack": "dark",
             "variant": "dark",
@@ -39,7 +39,7 @@
             "host": "mastrolavoro.it",
             "route": "",
             "language": "it",
-            "sloganText": "LAVORIAMO INSIEME!",
+            "sloganText": "Lavoriamo insieme!",
             "symbol": "\u00ae",
             "pack": "light",
             "variant": "light",
@@ -64,7 +64,7 @@
             "host": "mastrolavoro.it",
             "route": "",
             "language": "it",
-            "sloganText": "LAVORIAMO INSIEME!",
+            "sloganText": "Lavoriamo insieme!",
             "symbol": "\u00ae",
             "pack": "slogan",
             "variant": "dark",
@@ -94,7 +94,7 @@
             "host": "mastrolavoro.it",
             "route": "",
             "language": "it",
-            "sloganText": "LAVORIAMO INSIEME!",
+            "sloganText": "Lavoriamo insieme!",
             "symbol": "\u00ae",
             "pack": "slogan",
             "variant": "light",
@@ -122,7 +122,7 @@
             "host": "mastrolavoro.it",
             "route": "",
             "language": "it",
-            "sloganText": "LAVORIAMO INSIEME!",
+            "sloganText": "Lavoriamo insieme!",
             "symbol": "\u00ae",
             "pack": "orange",
             "variant": "orange",
@@ -142,8 +142,8 @@
     "files": {
         "mastrolavoro_dark.png": "805ca0a57b6ebfa65b8fc3e309aff8771e6bf607bf4c96784a5b68d5f302f52f",
         "mastrolavoro_light.png": "37a66819d7208ee540e35658f03725036408c6284049be6b7cbc22e7da6cb1f6",
-        "mastrolavoro_slogan_dark.png": "754eda5f2cb41dd3e82a9704cef32d0364f5d0901e09e8d90ff6e9ffeb22d7d7",
-        "mastrolavoro_slogan_light.png": "ea877e9a08de7011fdaf8230a6314d8cf210a021dc603ecb11076754b3327673",
-        "mastrolavoro_on_orange_fabric.png": "993cc2759dd36118499a818496bd647e08b30d2fc1c291b06a2202495637100a"
+        "mastrolavoro_slogan_dark.png": "ab10835e62cab1feac439f541688baf9b38c7a3a139776e13dd6e336266657cf",
+        "mastrolavoro_slogan_light.png": "e77068d675136ad71aaf24ce30de29781caaa14bdddf2c2f62a7c252970a1057",
+        "mastrolavoro_on_orange_fabric.png": "2cc8ebf2578e46373e593041c04af7a1a11ce6ee11b84fec8c588e59ac80ae6b"
     }
 }

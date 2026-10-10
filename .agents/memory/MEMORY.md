@@ -9,7 +9,7 @@
 - [Szakmester hirdetések vizuális auditja](szakmester-visible-listing-audit.md) — üres adatlisták mellett is lehetnek látható, beégetett álprofilok és „regisztrált” stockfotók.
 - [PRIMARY PROJECT: szakmester.hu](primary-project.md) — ez a projekt elsődleges célja a szakmester.hu; minden session elején fókuszálj a canvas szakmester.hu frame-jére (artifact:v3:artifacts/szakmester); a többi projekt (fagyi, palacsinta) másodlagos.
 - [Testvérplatformok terv](sister-platforms-plan.md) — sorrendben, minden ország nyilvános oldala és adminja együtt módosul; az indulás előtti és lokalizációs korlátok maradnak.
-- [Központi országadmin és üzenetküldés](central-country-admin.md) — tulajdonosi országválasztás és országokon átívelő üzenetek; a szerveroldali országjogosultság maradjon elkülönített.
+- [Központi országadmin és üzenetküldés](central-country-admin.md) — az ADRIAGROUP jóváhagyott fájlos módban működjön; országjogosultság és visszavont hozzáférés maradjon elkülönített.
 - [Loopia routing és statikus cache](loopia-htaccess-limits.md) — alap RewriteRule; az apex→www útvonalvesztés szolgáltatói javítást igényel; régi belépőket és asseteket külön ellenőrizz.
 - [QR-kódos profilpublikáció](qr-code-profile-publishing.md) — QR-kód csak admin által jóváhagyott, aktív országos profil után jelenhet meg és nyithatja meg a nyilvános adatlapot
 - [Loopia FTP configuration inventory](loopia-ftp-inventory.md) — a secret-only ellenőrzés téves hiányt jelezhet; a megosztott környezeti változók meglétét is ellenőrizni kell, értékek kiírása nélkül.

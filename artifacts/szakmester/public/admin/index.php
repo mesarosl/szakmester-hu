@@ -125,7 +125,18 @@ function modToken(string $pw, string $uname): string {
     return $credentials ? 'v2:' . hash_hmac('sha256', $pw . ':mod:' . $uname, $credentials['sessionKey']) : '';
 }
 
+/* ADR_NEXUS_GUARD_V1: owner revocation also invalidates existing cookies. */
 function getAuthUser(): ?array {
+    $user = adr_legacy_getAuthUser();
+    if ($user === null) return null;
+    $root = dirname(__DIR__);
+    if (!is_file($root . '/admin-data/adriagroup-bridge/config.php')) return $user;
+    $guard = $root . '/services/adriagroup/module/native-guard.php';
+    if (!is_file($guard)) return null;
+    require_once $guard;
+    return adr_nexus_filter_auth($user);
+}
+function adr_legacy_getAuthUser(): ?array {
     if (!adminCredentials() || !is_string($_COOKIE[AUTH_COOKIE] ?? null)) return null;
     $tok = $_COOKIE[AUTH_COOKIE];
     if (hash_equals(adminToken(), $tok)) {

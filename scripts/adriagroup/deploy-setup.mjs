@@ -101,7 +101,7 @@ try {
   stage = "entry";
   await replace("admin/adriagroup-nexus.php", readFileSync("scripts/adriagroup/adriagroup-nexus.php"));
   stage = "live-login-page";
-  const response = await fetch(baseUrl + "/admin/adriagroup-nexus.php", { redirect: "manual", signal: AbortSignal.timeout(20000) });
+   const response = await fetch(baseUrl + "/admin/adriagroup-nexus.php?view=database", { redirect: "manual", signal: AbortSignal.timeout(20000) });
   const page = await response.text();
   if (response.status !== 200 || !page.includes('name="owner_password"') || page.includes('name="DB_PASS"')) {
     throw new Error("Az éles tulajdonosi belépő nem igazolt.");
