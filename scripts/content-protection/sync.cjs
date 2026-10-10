@@ -60,6 +60,7 @@ async function sync() {
       "A válasz 429-es, generált kamu HTML, no-store/noindex fejlécekkel. Admin, belépés, API és statikus fájlok kivételek. " +
       "A privát tárhely legfeljebb 5000 IP-számlálót tart; új IP-nél az egy órája inaktív rekordokból legfeljebb 64-et töröl, közös zárolás alatt. " +
       "Ez nem teljes másolásvédelem vagy jogosultság-ellenőrzés. A számlálótár hibája explicit 503, nem hallgatag megkerülés.\n" +
+      "\nKapcsolati kivétel: a `selectable-contact` mezők és leszármazottaik kijelölhetők/másolhatók, a telefon-, e-mail-, WhatsApp- és Viber-linkek működnek. A már nyilvános részletnézetek kapcsolati linkjei mobilbarát narancs/kék gombot kapnak. Csak meglévő, látható adatok; privát vagy feloldásra váró adatokhoz nincs új hozzáférés.\n" +
       `\nLoopia-éles ellenőrzés (${liveStatus.verifiedOn}): böngészős védelem ${liveStatus.sites[site].frontend ? "**aktív**" : "**inaktív**"}; ` +
       `PHP-korlátozás ${liveStatus.sites[site].backend ? "**aktív, valós párhuzamos HTTP-próbával igazolva**" : "**kikapcsolva**"}. ` +
       "Az indulási szünetek, meglévő tartalom és belépési útvonalak megmaradtak.\n");

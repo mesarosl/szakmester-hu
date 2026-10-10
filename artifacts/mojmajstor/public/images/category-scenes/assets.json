@@ -1,0 +1,68 @@
+{
+  "srLatn": {
+    "brand": "mojmajstor",
+    "country": "srbija",
+    "logo": "mojmajstor-srbija-logo.webp",
+    "scenes": [
+      {
+        "image": "mojmajstor-srbija-kuca-i-stan-majstori-1024.webp",
+        "small": "mojmajstor-srbija-kuca-i-stan-majstori-640.webp",
+        "thumbnail": "mojmajstor-srbija-kuca-i-stan-majstori-prikaz-640.webp"
+      },
+      {
+        "image": "mojmajstor-srbija-automehanicar-vulkanizer-autolimar-1024.webp",
+        "small": "mojmajstor-srbija-automehanicar-vulkanizer-autolimar-640.webp",
+        "thumbnail": "mojmajstor-srbija-automehanicar-vulkanizer-autolimar-prikaz-640.webp"
+      },
+      {
+        "image": "mojmajstor-srbija-instruktor-bebisiter-cuvar-pasa-1024.webp",
+        "small": "mojmajstor-srbija-instruktor-bebisiter-cuvar-pasa-640.webp",
+        "thumbnail": "mojmajstor-srbija-instruktor-bebisiter-cuvar-pasa-prikaz-640.webp"
+      }
+    ]
+  },
+  "srCyrl": {
+    "brand": "mojmajstor",
+    "country": "srbija",
+    "logo": "mojmajstor-srbija-logo.webp",
+    "scenes": [
+      {
+        "image": "mojmajstor-srbija-kuca-i-stan-majstori-1024.webp",
+        "small": "mojmajstor-srbija-kuca-i-stan-majstori-640.webp",
+        "thumbnail": "mojmajstor-srbija-kuca-i-stan-majstori-prikaz-640.webp"
+      },
+      {
+        "image": "mojmajstor-srbija-automehanicar-vulkanizer-autolimar-1024.webp",
+        "small": "mojmajstor-srbija-automehanicar-vulkanizer-autolimar-640.webp",
+        "thumbnail": "mojmajstor-srbija-automehanicar-vulkanizer-autolimar-prikaz-640.webp"
+      },
+      {
+        "image": "mojmajstor-srbija-instruktor-bebisiter-cuvar-pasa-1024.webp",
+        "small": "mojmajstor-srbija-instruktor-bebisiter-cuvar-pasa-640.webp",
+        "thumbnail": "mojmajstor-srbija-instruktor-bebisiter-cuvar-pasa-prikaz-640.webp"
+      }
+    ]
+  },
+  "hr": {
+    "brand": "mojmajstor",
+    "country": "hrvatska",
+    "logo": "mojmajstor-hrvatska-logo.webp",
+    "scenes": [
+      {
+        "image": "mojmajstor-hrvatska-kuca-i-stan-majstori-1024.webp",
+        "small": "mojmajstor-hrvatska-kuca-i-stan-majstori-640.webp",
+        "thumbnail": "mojmajstor-hrvatska-kuca-i-stan-majstori-prikaz-640.webp"
+      },
+      {
+        "image": "mojmajstor-hrvatska-automehanicar-vulkanizer-autolimar-1024.webp",
+        "small": "mojmajstor-hrvatska-automehanicar-vulkanizer-autolimar-640.webp",
+        "thumbnail": "mojmajstor-hrvatska-automehanicar-vulkanizer-autolimar-prikaz-640.webp"
+      },
+      {
+        "image": "mojmajstor-hrvatska-instruktor-dadilja-cuvar-pasa-1024.webp",
+        "small": "mojmajstor-hrvatska-instruktor-dadilja-cuvar-pasa-640.webp",
+        "thumbnail": "mojmajstor-hrvatska-instruktor-dadilja-cuvar-pasa-prikaz-640.webp"
+      }
+    ]
+  }
+}

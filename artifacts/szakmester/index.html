@@ -193,7 +193,13 @@
     <script defer src="./js/banner-studio-live.js"></script>
     <script defer data-site="szakmester.hu" data-api="https://www.szakmester.hu/php/ad-slider.php" src="./js/network-ad-slider.js?v=package-modern-5"></script>
     <script defer src="./js/tips-paper-theme-loader.js"></script>
-    <script defer src="./js/category-scenes-slider.js?v=category-scenes-2"></script>
+    <script defer src="./js/category-scenes-slider.js?v=category-scenes-7"></script>
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<script type="application/ld+json" data-public-navigation-schema="true">{"@context":"https://schema.org","@type":"WebSite","name":"Szakmester.hu","url":"https://www.szakmester.hu/","hasPart":[{"@type":"WebPage","name":"Főoldal","url":"https://www.szakmester.hu/"},{"@type":"WebPage","name":"Szakmák","url":"https://www.szakmester.hu/szakember-kategoria-mester-kategoriak-mestersegek-leirasai"},{"@type":"WebPage","name":"Mesterkereső","url":"https://www.szakmester.hu/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester"},{"@type":"WebPage","name":"Munkabörze","url":"https://www.szakmester.hu/munkaborze"},{"@type":"WebPage","name":"Munkakeresők","url":"https://www.szakmester.hu/munkat-keresok"},{"@type":"WebPage","name":"Tippek és trükkök","url":"https://www.szakmester.hu/tippek-trukkok"}]}</script>
+    <script defer src="/js/daily-tips-loader.js"></script>
+  <link rel="stylesheet" href="/css/public-launch-v1.css?v=public-code-gate-final-20261008">
+<script defer src="/js/public-launch-v1.js?v=public-code-gate-final-20261008"></script>
+    <link rel="stylesheet" href="./css/master-suite-integration.css?v=footer-photo-final" />
   <style data-site-content-protection="true">/* Inactive until the explicitly enabled script adds this class. */
 html.site-content-protected body,
 html.site-content-protected body * {
@@ -215,13 +221,85 @@ html.site-content-protected [data-content-protection-exempt] * {
   -webkit-user-select: text;
   user-select: text;
 }
+.selectable-contact,
+.selectable-contact * {
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  -ms-user-select: text !important;
+  user-select: text !important;
+  cursor: text;
+}
+a.selectable-contact.contact-intent:where(:not([hidden]):not(.hidden):not([aria-hidden="true"])) {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 10px 16px;
+  border: 1px solid #f97316;
+  border-radius: 12px;
+  background: #c2410c !important;
+  color: #fff !important;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+a.selectable-contact.contact-intent::before { content: attr(data-contact-label); }
+a.selectable-contact.contact-intent:hover { background: #9a3412 !important; color: #fff !important; }
+a.selectable-contact.contact-intent:focus-visible { outline: 3px solid #fdba74; outline-offset: 3px; }
+a.selectable-contact.contact-intent[data-contact-intent="email"] { background: #101f42 !important; color: #fff !important; }
+a.selectable-contact.contact-intent[data-contact-intent="email"]:hover { background: #172e57 !important; }
 </style>
 <script data-content-protection="true" data-enabled="true">(function () {
   "use strict";
   if (window.SiteContentProtection) return;
   var started = false;
   var observer = null;
-  var editable = 'input, textarea, select, [role="textbox"], [contenteditable]:not([contenteditable="false"]), [data-allow-copy], [data-content-protection-exempt]';
+  var editable = 'input, textarea, select, [role="textbox"], [contenteditable]:not([contenteditable="false"]), [data-allow-copy], [data-content-protection-exempt], .selectable-contact, a[href^="tel:"], a[href^="mailto:"], a[href^="viber:"], a[href^="whatsapp:"], a[href^="https://wa.me/"], a[href^="https://api.whatsapp.com/"], a[href^="https://invite.viber.com/"]';
+  var contactLinks = 'a[href^="tel:"], a[href^="mailto:"], a[href^="viber:"], a[href^="whatsapp:"], a[href^="https://wa.me/"], a[href^="https://api.whatsapp.com/"], a[href^="https://invite.viber.com/"]';
+  var contactNames = '.company-name, [data-company-name], [data-contact-field="company"], [data-contact-field="name"], [itemprop="legalName"], [itemtype$="/Organization"] [itemprop="name"], .sm-product-contact strong';
+  function enhanceContacts() {
+    if (!document.querySelectorAll || exemptRoute()) return;
+    var language = (document.documentElement.lang || 'hu').slice(0, 2);
+    var call = { hu: 'Hívás:', de: 'Anrufen:', pl: 'Zadzwoń:', ro: 'Sună:', nl: 'Bellen:', it: 'Chiama:', sr: 'Poziv:', hr: 'Poziv:', es: 'Llamar:', tr: 'Ara:', pt: 'Ligar:', da: 'Ring:', bg: 'Позвъни:', el: 'Κλήση:', cs: 'Zavolat:', sk: 'Zavolať:', sl: 'Pokliči:', sv: 'Ring:', fi: 'Soita:', no: 'Ring:' }[language] || 'Call:';
+    if (language === 'sr' && (/cyrl/i.test(document.documentElement.lang) || /[ЉЊЋЂЏА-Яа-я]/.test(document.querySelector('h1')?.textContent || ''))) call = 'Позив:';
+    document.querySelectorAll(contactNames).forEach(function (node) { node.classList.add('selectable-contact'); });
+    document.querySelectorAll(contactLinks).forEach(function (link) {
+      if (link.closest('[hidden], [aria-hidden="true"]') || getComputedStyle(link).display === 'none') return;
+      link.classList.add('selectable-contact');
+      var group = link.closest('.space-y-4');
+      var nameRow = group?.querySelector('.lucide-user')?.parentElement?.parentElement;
+      nameRow?.querySelector('span.font-medium')?.classList.add('selectable-contact');
+      var ad = link.matches('[data-testid^="link-email-ad-"], [data-testid^="link-phone-ad-"]') && link.closest('article');
+      if (ad) ad.querySelectorAll('[data-contact-field="name"], span.block.text-sm.font-bold').forEach(function (name) {
+        name.classList.add('selectable-contact');
+      });
+      // Keep navigation/header/footer appearance; style only existing detail contacts.
+      if (link.closest('header, nav, footer') || !link.closest('main, article, [role="dialog"], .sm-product-contact')) return;
+      link.classList.add('contact-intent');
+      var href = link.getAttribute('href') || '';
+      var kind = /^tel:/i.test(href) ? 'phone' : /^mailto:/i.test(href) ? 'email' : 'message';
+      link.dataset.contactIntent = kind;
+      link.dataset.contactLabel = kind === 'phone' ? '📞 ' + call : kind === 'email' ? '✉ E-mail:' : '';
+      // Existing hrefs and child nodes stay untouched; no hidden data is queried.
+    });
+    // Published profile names: match only already-visible text against public
+    // structured data, never extract contact details or bypass approval gates.
+    document.querySelectorAll('script[type="application/ld+json"]').forEach(function (script) {
+      try {
+        var schema = JSON.parse(script.textContent);
+        var rows = Array.isArray(schema) ? schema : [schema].concat(schema['@graph'] || []);
+        rows.forEach(function (row) {
+          if (!row || !/^(Person|Organization|LocalBusiness|ProfessionalService)$/.test(row['@type']) || typeof row.name !== 'string') return;
+          document.querySelectorAll('main h1, main h2').forEach(function (heading) {
+            if (heading.textContent.trim() === row.name.trim()) heading.classList.add('selectable-contact');
+          });
+        });
+      } catch (_) { /* Other page-owned JSON-LD is outside this module's contract. */ }
+    });
+  }
   var excluded = /\/(?:admin[^/]*|moderator[^/]*|php|api|auth|login|logout|belepes|belépés|regisztracio|regisztráció|register|registration|account|fiok|fiók|preview|anmelden|registrieren|registrierung|konto|inloggen|registratie|autentificare|inregistrare|înregistrare|cont|logowanie|rejestracja|prijava|registracija|nalog|racun|račun|најава|регистрација)(?:[/._-]|$|[?#])/i;
 
   function exemptRoute() {
@@ -231,10 +309,21 @@ html.site-content-protected [data-content-protection-exempt] * {
   }
   function sync() {
     document.documentElement.classList.toggle("site-content-protected", started && !exemptRoute());
+    if (started) enhanceContacts();
+  }
+  function selectionExempt() {
+    var selection = typeof window.getSelection === 'function' ? window.getSelection() : null;
+    if (!selection || selection.isCollapsed || !selection.anchorNode || !selection.focusNode) return false;
+    var a = selection.anchorNode.nodeType === 1 ? selection.anchorNode : selection.anchorNode.parentElement;
+    var b = selection.focusNode.nodeType === 1 ? selection.focusNode : selection.focusNode.parentElement;
+    // Both endpoints must stay in the same explicitly exempt container.
+    var container = a instanceof Element && a.closest(editable);
+    return !!(container && b instanceof Element && container.contains(b));
   }
   function exemptEvent(event) {
     var nodes = typeof event.composedPath === "function" ? event.composedPath() : [event.target];
-    return nodes.some(function (node) { return node instanceof Element && node.closest(editable); });
+    return nodes.some(function (node) { return node instanceof Element && node.closest(editable); })
+      || (['copy', 'cut', 'keydown'].includes(event.type) && selectionExempt());
   }
   function applies(event) {
     sync();
@@ -259,6 +348,20 @@ html.site-content-protected [data-content-protection-exempt] * {
     if (!options || options.enabled !== true) return false;
     if (started) return true;
     started = true;
+    // An inaccessible, nofollow bait URL. Following it never bans the visitor's other pages.
+    var source = typeof document.querySelector === 'function'
+      ? document.querySelector('script[data-content-protection], script[src*="/content-protection/content-protection.js"]') : null;
+    if (source && source.src && !document.getElementById('content-protection-trap')) {
+      var bait = document.createElement('a');
+      bait.id = 'content-protection-trap';
+      bait.href = new URL('trap.php', source.src).href;
+      bait.hidden = true;
+      bait.tabIndex = -1;
+      bait.setAttribute('aria-hidden', 'true');
+      bait.rel = 'nofollow';
+      bait.textContent = 'archive';
+      document.body.appendChild(bait);
+    }
     document.addEventListener("keydown", keyboard, true);
     document.addEventListener("copy", clipboard, true);
     document.addEventListener("cut", clipboard, true);
@@ -289,13 +392,7 @@ html.site-content-protected [data-content-protection-exempt] * {
   if (document.currentScript?.dataset.enabled === "true") activate({ enabled: true });
 })();
 </script>
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-<script type="application/ld+json" data-public-navigation-schema="true">{"@context":"https://schema.org","@type":"WebSite","name":"Szakmester.hu","url":"https://www.szakmester.hu/","hasPart":[{"@type":"WebPage","name":"Főoldal","url":"https://www.szakmester.hu/"},{"@type":"WebPage","name":"Szakmák","url":"https://www.szakmester.hu/szakember-kategoria-mester-kategoriak-mestersegek-leirasai"},{"@type":"WebPage","name":"Mesterkereső","url":"https://www.szakmester.hu/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester"},{"@type":"WebPage","name":"Munkabörze","url":"https://www.szakmester.hu/munkaborze"},{"@type":"WebPage","name":"Munkakeresők","url":"https://www.szakmester.hu/munkat-keresok"},{"@type":"WebPage","name":"Tippek és trükkök","url":"https://www.szakmester.hu/tippek-trukkok"}]}</script>
-    <script defer src="/js/daily-tips-loader.js"></script>
-  <link rel="stylesheet" href="/css/public-launch-v1.css?v=public-code-gate-final-20261008">
-<script defer src="/js/public-launch-v1.js?v=public-code-gate-final-20261008"></script>
-    <link rel="stylesheet" href="./css/master-suite-integration.css?v=footer-photo-final" />
-  </head>
+</head>
   <body>
 
 <div id="root"></div>

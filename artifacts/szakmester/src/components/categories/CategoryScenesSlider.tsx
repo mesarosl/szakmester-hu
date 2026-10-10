@@ -1,30 +1,35 @@
 import { useEffect, useState } from "react";
 import { Pause, Play } from "lucide-react";
+import artworkManifest from "./CategorySceneAssets.json";
 
 const base = import.meta.env.BASE_URL;
+const artwork = artworkManifest.hu;
 const scenes = [
   {
     id: "house",
     label: "Ház és lakás",
-    caption: "Bádogosmunka, burkolás, festés, redőnyszerelés és ablaktisztítás.",
-    image: `${base}images/category-scenes/house-1400.webp`,
-    imageSmall: `${base}images/category-scenes/house-768.webp`,
+    caption: "Bádogos, burkoló, festő – és még több szakma a kategóriában.",
+    image: `${base}images/category-scenes/${artwork.scenes[0].image}?v=category-scenes-7`,
+    imageSmall: `${base}images/category-scenes/${artwork.scenes[0].small}?v=category-scenes-7`,
+    thumbnail: `${base}images/category-scenes/${artwork.scenes[0].thumbnail}?v=category-scenes-7`,
     alt: "Bádogos ereszt szerel, burkoló csempét rak, a háttérben festenek, redőnyt szerelnek és ablakot mosnak",
   },
   {
     id: "auto",
     label: "Autó",
-    caption: "Gumi, kipufogó és javítás — tapasztalt kezek az autója körül.",
-    image: `${base}images/category-scenes/auto-1400.webp`,
-    imageSmall: `${base}images/category-scenes/auto-768.webp`,
+    caption: "Autószerelő, gumis, karosszériás – és még több szakma a kategóriában.",
+    image: `${base}images/category-scenes/${artwork.scenes[1].image}?v=category-scenes-7`,
+    imageSmall: `${base}images/category-scenes/${artwork.scenes[1].small}?v=category-scenes-7`,
+    thumbnail: `${base}images/category-scenes/${artwork.scenes[1].thumbnail}?v=category-scenes-7`,
     alt: "Gumicsere a műhely előterében és kipufogószerelés az emelőn álló autón",
   },
   {
     id: "other",
     label: "Egyéb",
-    caption: "Korrepetálás, gyermekfelügyelet, kutyaszitter és további segítség.",
-    image: `${base}images/category-scenes/other-1400.webp`,
-    imageSmall: `${base}images/category-scenes/other-768.webp`,
+    caption: "Korrepetitor, bébiszitter, kutyaszitter – és még több szakma a kategóriában.",
+    image: `${base}images/category-scenes/${artwork.scenes[2].image}?v=category-scenes-7`,
+    imageSmall: `${base}images/category-scenes/${artwork.scenes[2].small}?v=category-scenes-7`,
+    thumbnail: `${base}images/category-scenes/${artwork.scenes[2].thumbnail}?v=category-scenes-7`,
     alt: "Közös tanulás egy gyermekkel, gyermekfelügyelet és kutyagondozás",
   },
 ] as const;
@@ -39,7 +44,12 @@ export function CategoryScenesSlider() {
   );
 
   useEffect(() => {
-    const stylesheet = `${base}css/category-scenes-slider.css`;
+    const updateViewport = () => document.documentElement.style.setProperty(
+      "--category-scenes-page-width", `${document.documentElement.clientWidth}px`
+    );
+    updateViewport();
+    window.addEventListener("resize", updateViewport);
+    const stylesheet = `${base}css/category-scenes-slider.css?v=category-scenes-7`;
     if (!document.querySelector('link[data-category-scenes-style]')) {
       const link = document.createElement("link");
       link.rel = "stylesheet";
@@ -50,7 +60,10 @@ export function CategoryScenesSlider() {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     const update = () => setReducedMotion(media.matches);
     media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
+    return () => {
+      media.removeEventListener("change", update);
+      window.removeEventListener("resize", updateViewport);
+    };
   }, []);
 
   useEffect(() => {
@@ -86,7 +99,7 @@ export function CategoryScenesSlider() {
             key={scene.id}
             className={`category-scenes__feature-image${index === active ? " is-active" : ""}`}
             src={scene.image}
-            srcSet={`${scene.imageSmall} 768w, ${scene.image} 1400w`}
+            srcSet={`${scene.imageSmall} 640w, ${scene.image} 1024w`}
             sizes="(max-width: 600px) 100vw, 760px"
             alt={index === active ? scene.alt : ""}
             aria-hidden={index !== active}
@@ -112,10 +125,12 @@ export function CategoryScenesSlider() {
               aria-label={`${scene.label}: ${scene.caption}`}
               onClick={() => select(index)}
             >
-              <img src={scene.image} srcSet={`${scene.imageSmall} 768w, ${scene.image} 1400w`} sizes="(max-width: 600px) 34vw, 240px" alt="" aria-hidden="true" loading="lazy" />
+              <img src={scene.thumbnail} alt="" aria-hidden="true" loading="eager" />
               <span className="category-scenes__selector-shade" aria-hidden="true" />
+              <img className="category-scenes__selector-logo" src={`${base}images/category-scenes/${artwork.logo}?v=category-scenes-7`} alt="" aria-hidden="true" />
               <span className="category-scenes__selector-number" aria-hidden="true">0{index + 1}</span>
               <strong>{scene.label}</strong>
+              <span className="category-scenes__selector-caption">{scene.caption}</span>
             </button>
           ))}
         </div>

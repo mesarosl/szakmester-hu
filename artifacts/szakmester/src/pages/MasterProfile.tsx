@@ -132,13 +132,13 @@ export function MasterProfile() {
                 {master.phone && (
                   <div className="flex items-center gap-3 text-muted-foreground">
                     <Phone className="w-5 h-5 shrink-0 text-primary" aria-hidden />
-                    <a href={toTelHref(master.phone)} className="inline-flex min-h-11 items-center font-medium text-foreground hover:underline">{master.phone}</a>
+                    <a href={toTelHref(master.phone)} className="selectable-contact contact-intent inline-flex min-h-11 items-center font-medium text-foreground hover:underline">{master.phone}</a>
                   </div>
                 )}
                 {master.email && (
                   <div className="flex items-center gap-3 text-muted-foreground">
                     <Mail className="w-5 h-5 shrink-0 text-primary" aria-hidden />
-                    <a href={`mailto:${master.email}`} className="hover:underline break-all">{master.email}</a>
+                    <a href={`mailto:${master.email}`} className="selectable-contact contact-intent hover:underline break-all">{master.email}</a>
                   </div>
                 )}
               </div>
@@ -156,7 +156,7 @@ export function MasterProfile() {
         {/* Right Col */}
         <div className="md:col-span-2 flex flex-col gap-8">
           <div>
-            <h1 className="text-4xl font-extrabold text-primary mb-4">{master.name}</h1>
+            <h1 className="selectable-contact text-4xl font-extrabold text-primary mb-4" data-contact-field="name">{master.name}</h1>
             <p className="text-lg text-muted-foreground mb-2">
               {specialties.parents.map((parent) => parent.label).join(", ") || categoryLabel} szakember — {master.city}{master.county ? `, ${master.county} megye` : ""}
             </p>

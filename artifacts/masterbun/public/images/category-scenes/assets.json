@@ -1,0 +1,24 @@
+{
+  "ro": {
+    "brand": "masterbun",
+    "country": "romania",
+    "logo": "masterbun-romania-logo.webp",
+    "scenes": [
+      {
+        "image": "masterbun-romania-casa-si-locuinta-mesteri-1024.webp",
+        "small": "masterbun-romania-casa-si-locuinta-mesteri-640.webp",
+        "thumbnail": "masterbun-romania-casa-si-locuinta-mesteri-previzualizare-640.webp"
+      },
+      {
+        "image": "masterbun-romania-mecanic-vulcanizator-tinichigiu-auto-1024.webp",
+        "small": "masterbun-romania-mecanic-vulcanizator-tinichigiu-auto-640.webp",
+        "thumbnail": "masterbun-romania-mecanic-vulcanizator-tinichigiu-auto-previzualizare-640.webp"
+      },
+      {
+        "image": "masterbun-romania-meditator-bona-ingrijitor-caini-1024.webp",
+        "small": "masterbun-romania-meditator-bona-ingrijitor-caini-640.webp",
+        "thumbnail": "masterbun-romania-meditator-bona-ingrijitor-caini-previzualizare-640.webp"
+      }
+    ]
+  }
+}

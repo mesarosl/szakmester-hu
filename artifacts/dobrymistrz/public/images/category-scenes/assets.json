@@ -1,0 +1,24 @@
+{
+  "pl": {
+    "brand": "dobrymistrz",
+    "country": "polska",
+    "logo": "dobrymistrz-polska-logo.webp",
+    "scenes": [
+      {
+        "image": "dobrymistrz-polska-dom-i-mieszkanie-fachowcy-1024.webp",
+        "small": "dobrymistrz-polska-dom-i-mieszkanie-fachowcy-640.webp",
+        "thumbnail": "dobrymistrz-polska-dom-i-mieszkanie-fachowcy-podglad-640.webp"
+      },
+      {
+        "image": "dobrymistrz-polska-mechanik-wulkanizator-blacharz-1024.webp",
+        "small": "dobrymistrz-polska-mechanik-wulkanizator-blacharz-640.webp",
+        "thumbnail": "dobrymistrz-polska-mechanik-wulkanizator-blacharz-podglad-640.webp"
+      },
+      {
+        "image": "dobrymistrz-polska-korepetytor-opiekunka-opiekun-psow-1024.webp",
+        "small": "dobrymistrz-polska-korepetytor-opiekunka-opiekun-psow-640.webp",
+        "thumbnail": "dobrymistrz-polska-korepetytor-opiekunka-opiekun-psow-podglad-640.webp"
+      }
+    ]
+  }
+}

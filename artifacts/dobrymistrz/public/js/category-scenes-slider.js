@@ -7,7 +7,13 @@
   if (!script || !script.src) return;
   var scriptUrl = new URL(script.src, document.baseURI);
   var assets = new URL('../images/category-scenes/', scriptUrl);
-  var cssUrl = new URL('../css/category-scenes-slider.css', scriptUrl).href;
+  var cssUrl = new URL('../css/category-scenes-slider.css?v=category-scenes-7', scriptUrl).href;
+  var imageCatalog = null;
+  function sceneImage(filename) {
+    var url = new URL(filename, assets);
+    url.searchParams.set('v', 'category-scenes-7');
+    return url.href;
+  }
   var styleId = 'category-scenes-slider-style';
   if (!document.getElementById(styleId)) {
     var style = document.createElement('link');
@@ -22,58 +28,58 @@
       labels: ['Ház és lakás', 'Autó', 'Egyéb'],
       title: 'Találja meg a megfelelő szakembert',
       captions: [
-        'Bádogosmunka, burkolás, festés, redőnyszerelés és ablaktisztítás.',
-        'Gumi, kipufogó és javítás — tapasztalt kezek az autója körül.',
-        'Korrepetálás, gyermekfelügyelet, kutyaszitter és további segítség.'
+        'Bádogos, burkoló, festő – és még több szakma a kategóriában.',
+        'Autószerelő, gumis, karosszériás – és még több szakma a kategóriában.',
+        'Korrepetitor, bébiszitter, kutyaszitter – és még több szakma a kategóriában.'
       ],
       aria: 'Válasszon munkaterületet', group: 'Munkaterület kiválasztása', pause: 'Diavetítés szüneteltetése', resume: 'Diavetítés folytatása', pauseText: 'Szünet', resumeText: 'Folytatás'
     },
     de: {
       labels: ['Haus & Wohnung', 'Auto', 'Sonstiges'],
       title: 'Finden Sie den passenden Fachbetrieb',
-      captions: ['Dacharbeiten, Fliesen, Malerarbeiten und Hilfe rund ums Zuhause.', 'Reifen, Auspuff und Reparaturen – erfahrene Hände für Ihr Auto.', 'Nachhilfe, Babysitting, Hundebetreuung und weitere Hilfe.'],
+      captions: ['Klempner, Fliesenleger, Maler – und weitere Berufe in dieser Kategorie.', 'Mechaniker, Reifentechniker, Karosseriebauer – und weitere Berufe in dieser Kategorie.', 'Nachhilfelehrer, Babysitter, Hundesitter – und weitere Berufe in dieser Kategorie.'],
       aria: 'Arbeitsbereich auswählen', group: 'Arbeitsbereich auswählen', pause: 'Diashow anhalten', resume: 'Diashow fortsetzen', pauseText: 'Pause', resumeText: 'Weiter'
     },
     pl: {
       labels: ['Dom i mieszkanie', 'Samochód', 'Pozostałe'],
       title: 'Znajdź odpowiedniego fachowca',
-      captions: ['Dachy, układanie płytek, malowanie i prace wokół domu.', 'Opony, układ wydechowy i naprawy – fachowa pomoc dla auta.', 'Korepetycje, opieka nad dziećmi, petsitting i inne usługi.'],
+      captions: ['Blacharz, glazurnik, malarz – i więcej zawodów w tej kategorii.', 'Mechanik, wulkanizator, blacharz samochodowy – i więcej zawodów w tej kategorii.', 'Korepetytor, opiekunka, petsitter – i więcej zawodów w tej kategorii.'],
       aria: 'Wybierz rodzaj prac', group: 'Wybierz rodzaj prac', pause: 'Wstrzymaj pokaz', resume: 'Wznów pokaz', pauseText: 'Pauza', resumeText: 'Wznów'
     },
     ro: {
       labels: ['Casă și locuință', 'Auto', 'Altele'],
       title: 'Găsiți specialistul potrivit',
-      captions: ['Acoperișuri, placări, zugrăveli și lucrări pentru locuință.', 'Anvelope, evacuare și reparații – grijă profesionistă pentru mașină.', 'Meditații, babysitting, îngrijirea câinilor și alte servicii.'],
+      captions: ['Tinichigiu, faianțar, zugrav – și mai multe meserii în această categorie.', 'Mecanic, vulcanizator, tinichigiu auto – și mai multe meserii în această categorie.', 'Meditator, bonă, îngrijitor de câini – și mai multe meserii în această categorie.'],
       aria: 'Alegeți domeniul de lucru', group: 'Alegeți domeniul de lucru', pause: 'Opriți prezentarea', resume: 'Reluați prezentarea', pauseText: 'Pauză', resumeText: 'Reluați'
     },
     nl: {
       labels: ['Huis & woning', 'Auto', 'Overig'],
       title: 'Vind de juiste vakman',
-      captions: ['Dakwerk, tegels, schilderwerk en alles voor een fijn thuis.', 'Banden, uitlaat en reparatie – vakkundige zorg voor uw auto.', 'Bijles, oppas, hondenoppas en meer hulp aan huis.'],
+      captions: ['Loodgieter, tegelzetter, schilder – en meer beroepen in deze categorie.', 'Monteur, bandenspecialist, schadehersteller – en meer beroepen in deze categorie.', 'Bijlesdocent, oppas, hondenoppas – en meer beroepen in deze categorie.'],
       aria: 'Kies een werkgebied', group: 'Kies een werkgebied', pause: 'Diavoorstelling pauzeren', resume: 'Diavoorstelling hervatten', pauseText: 'Pauze', resumeText: 'Verder'
     },
     it: {
       labels: ['Casa e abitazione', 'Auto', 'Altro'],
       title: 'Trova il professionista giusto',
-      captions: ['Tetti, piastrelle, tinteggiatura e lavori per la casa.', 'Pneumatici, scarico e riparazioni: cura esperta per la tua auto.', 'Ripetizioni, babysitting, dog sitting e altri servizi.'],
+      captions: ['Lattoniere, piastrellista, imbianchino – e altri mestieri nella categoria.', 'Meccanico, gommista, carrozziere – e altri mestieri nella categoria.', 'Tutor, babysitter, dog sitter – e altri mestieri nella categoria.'],
       aria: 'Scegli un settore', group: 'Scegli un settore', pause: 'Metti in pausa la presentazione', resume: 'Riprendi la presentazione', pauseText: 'Pausa', resumeText: 'Riprendi'
     },
     srLatn: {
       labels: ['Kuća i stan', 'Automobil', 'Ostalo'],
       title: 'Pronađite pravog majstora',
-      captions: ['Krovovi, pločice, krečenje i radovi za vaš dom.', 'Gume, auspuh i popravke – stručna nega za vaš automobil.', 'Privatni časovi, čuvanje dece, čuvanje pasa i druge usluge.'],
+      captions: ['Limar, keramičar, moler – i još zanimanja u ovoj kategoriji.', 'Automehaničar, vulkanizer, autolimar – i još zanimanja u ovoj kategoriji.', 'Instruktor, bebisiter, čuvar pasa – i još zanimanja u ovoj kategoriji.'],
       aria: 'Izaberite oblast rada', group: 'Izaberite oblast rada', pause: 'Pauziraj prikaz', resume: 'Nastavi prikaz', pauseText: 'Pauza', resumeText: 'Nastavi'
     },
     srCyrl: {
       labels: ['Кућа и стан', 'Аутомобил', 'Остало'],
       title: 'Пронађите правог мајстора',
-      captions: ['Кровови, плочице, кречење и радови за ваш дом.', 'Гуме, ауспух и поправке – стручна нега за ваш аутомобил.', 'Приватни часови, чување деце, чување паса и друге услуге.'],
+      captions: ['Лимар, керамичар, молер – и још занимања у овој категорији.', 'Аутомеханичар, вулканизер, аутолимар – и још занимања у овој категорији.', 'Инструктор, бебиситер, чувар паса – и још занимања у овој категорији.'],
       aria: 'Изаберите област рада', group: 'Изаберите област рада', pause: 'Паузирај приказ', resume: 'Настави приказ', pauseText: 'Пауза', resumeText: 'Настави'
     },
     hr: {
       labels: ['Kuća i stan', 'Automobil', 'Ostalo'],
       title: 'Pronađite pravog stručnjaka',
-      captions: ['Krovovi, pločice, bojanje i radovi za vaš dom.', 'Gume, ispušni sustav i popravci – stručna briga za vaš automobil.', 'Instrukcije, čuvanje djece, čuvanje pasa i druge usluge.'],
+      captions: ['Limar, keramičar, soboslikar – i još zanimanja u ovoj kategoriji.', 'Automehaničar, vulkanizer, autolimar – i još zanimanja u ovoj kategoriji.', 'Instruktor, dadilja, čuvar pasa – i još zanimanja u ovoj kategoriji.'],
       aria: 'Odaberite područje rada', group: 'Odaberite područje rada', pause: 'Pauziraj prikaz', resume: 'Nastavi prikaz', pauseText: 'Pauza', resumeText: 'Nastavi'
     }
   };
@@ -93,6 +99,11 @@
   var debounceTimer = 0;
   var cycleTimer = 0;
   var activeMount = null;
+  function updateViewport() {
+    document.documentElement.style.setProperty('--category-scenes-page-width', document.documentElement.clientWidth + 'px');
+  }
+  updateViewport();
+  window.addEventListener('resize', updateViewport);
 
   function language() {
     var lang = (document.documentElement.lang || '').toLowerCase();
@@ -146,7 +157,11 @@
     for (var depth = 0; ancestor && depth < 7; depth++, ancestor = ancestor.parentElement) {
       var input = ancestor.querySelector('input[type="search"], input[type="text"], input:not([type])');
       if (!input) continue;
-      var fieldWrap = input.closest('.mb-catalog-tools, .dm-catalog-tools, .relative') || input.parentElement;
+      // Insert before the entire existing search/tools group, not inside its
+      // flex row. This preserves React ownership across native catalog shells.
+      var fieldWrap = input;
+      while (fieldWrap.parentElement && fieldWrap.parentElement !== ancestor) fieldWrap = fieldWrap.parentElement;
+      if (fieldWrap.contains(heading)) continue;
       if (fieldWrap && fieldWrap.parentElement) return { hero: ancestor, before: fieldWrap };
     }
     return null;
@@ -162,6 +177,8 @@
   function render(mount, languageKey, state) {
     if (!mount.isConnected) return;
     var copy = catalog[languageKey] || catalog.hu;
+    var artwork = imageCatalog[languageKey];
+    if (!artwork) throw new Error('Missing category artwork for country: ' + languageKey);
     var visibleName = languageKey === 'srCyrl' ? 'sr' : languageKey === 'srLatn' ? 'sr' : languageKey;
     var active = state.active;
     mount.className = 'category-scenes';
@@ -169,7 +186,7 @@
     mount.setAttribute('role', 'region');
     mount.innerHTML = '<div class="category-scenes__feature" aria-live="polite" aria-atomic="true">' +
       [0, 1, 2].map(function (index) {
-        return '<img class="category-scenes__feature-image' + (index === active ? ' is-active' : '') + '" src="' + new URL(['house-1400.webp', 'auto-1400.webp', 'other-1400.webp'][index], assets).href + '" srcset="' + new URL(['house-768.webp', 'auto-768.webp', 'other-768.webp'][index], assets).href + ' 768w, ' + new URL(['house-1400.webp', 'auto-1400.webp', 'other-1400.webp'][index], assets).href + ' 1400w" sizes="(max-width: 600px) 100vw, 760px" alt="' + (index === active ? altTexts[visibleName][index] : '') + '"' + (index !== active ? ' aria-hidden="true"' : '') + ' loading="' + (index === 0 ? 'eager' : 'lazy') + '">';
+        return '<img class="category-scenes__feature-image' + (index === active ? ' is-active' : '') + '" src="' + sceneImage(artwork.scenes[index].image) + '" srcset="' + sceneImage(artwork.scenes[index].small) + ' 640w, ' + sceneImage(artwork.scenes[index].image) + ' 1024w" sizes="(max-width: 600px) 100vw, 760px" alt="' + (index === active ? altTexts[visibleName][index] : '') + '"' + (index !== active ? ' aria-hidden="true"' : '') + ' loading="' + (index === 0 ? 'eager' : 'lazy') + '">';
       }).join('') +
       '<div class="category-scenes__shade" aria-hidden="true"></div>' +
       '<div class="category-scenes__feature-copy"><span class="category-scenes__eyebrow">' + copy.title + '</span><h2>' + copy.labels[active] + '</h2><p>' + copy.captions[active] + '</p></div>' +
@@ -177,7 +194,7 @@
       '<div class="category-scenes__bottom"><div class="category-scenes__selectors" role="group" aria-label="' + copy.group + '">' +
       copy.labels.map(function (label, index) {
         return '<button type="button" class="category-scenes__selector' + (index === active ? ' is-active' : '') + '" data-scene-index="' + index + '" aria-pressed="' + (index === active ? 'true' : 'false') + '" aria-label="' + label + ': ' + copy.captions[index] + '">' +
-          '<img src="' + new URL(['house-1400.webp', 'auto-1400.webp', 'other-1400.webp'][index], assets).href + '" srcset="' + new URL(['house-768.webp', 'auto-768.webp', 'other-768.webp'][index], assets).href + ' 768w, ' + new URL(['house-1400.webp', 'auto-1400.webp', 'other-1400.webp'][index], assets).href + ' 1400w" sizes="(max-width: 600px) 34vw, 240px" alt="" aria-hidden="true" loading="lazy"><span class="category-scenes__selector-shade" aria-hidden="true"></span><span class="category-scenes__selector-number" aria-hidden="true">0' + (index + 1) + '</span><strong>' + label + '</strong></button>';
+          '<img src="' + sceneImage(artwork.scenes[index].thumbnail) + '" alt="" aria-hidden="true" loading="eager"><span class="category-scenes__selector-shade" aria-hidden="true"></span><img class="category-scenes__selector-logo" src="' + sceneImage(artwork.logo) + '" alt="" aria-hidden="true"><span class="category-scenes__selector-number" aria-hidden="true">0' + (index + 1) + '</span><strong>' + label + '</strong><span class="category-scenes__selector-caption">' + copy.captions[index] + '</span></button>';
       }).join('') + '</div>' +
       '<button type="button" class="category-scenes__pause" aria-label="' + (state.paused ? copy.resume : copy.pause) + '" aria-pressed="' + state.paused + '"><span aria-hidden="true">' + (state.paused ? '▶' : 'Ⅱ') + '</span><span>' + (state.paused ? copy.resumeText : copy.pauseText) + '</span></button></div>';
     mount.classList.toggle('is-paused', state.paused || state.reducedMotion);
@@ -254,6 +271,8 @@
 
   function update() {
     debounceTimer = 0;
+    if (!imageCatalog) return;
+    updateViewport();
     var found = findHero();
     if (!found) {
       if (activeMount && !document.querySelector('[data-category-scenes-react]')) stopMount();
@@ -280,9 +299,18 @@
   window.addEventListener('popstate', schedule);
   window.addEventListener('hashchange', schedule);
   window.addEventListener('pagehide', function () {
+    window.removeEventListener('resize', updateViewport);
     observer.disconnect();
     if (debounceTimer) window.clearTimeout(debounceTimer);
     stopMount();
   }, { once: true });
-  update();
+  fetch(new URL('assets.json?v=category-scenes-7', assets).href)
+    .then(function (response) {
+      if (!response.ok) throw new Error('Category artwork manifest HTTP ' + response.status);
+      return response.json();
+    }).then(function (manifest) {
+      if (!manifest[language()]) throw new Error('Missing country category artwork');
+      imageCatalog = manifest;
+      update();
+    }).catch(function (error) { console.error('Category slider artwork failed:', error.message); });
 })();

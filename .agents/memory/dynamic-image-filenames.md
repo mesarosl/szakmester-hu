@@ -3,6 +3,21 @@ name: Dinamikus képfájlnevek
 description: A tulajdonos által kért többországos képfájlnév-minták és dinamikus metaadatforrások.
 ---
 
+A tulajdonos kötelező szabálya: „az összes kép méretezése felhelyezés közben
+és a nevek átírása a megfelelő névre”. Minden oldalra felhelyezett képnek
+kisebb, webre optimalizált változat és beszédes fájlnév kell; ne legyen például
+„slide 4653537”. A név az adott weboldal márkáját, országát és a képen szereplő
+szakmát/kategóriát tükrözze, például „szakmester-magyarorszag-haz-es-lakas-mesterei”.
+
+**Why:** A tulajdonos ismételten kérte; a keresőkben megjelenő képek neve is
+érthető és az oldalhoz illő legyen.
+
+**How to apply:** Új vagy lecserélt webes képnél a publikáció része legyen az
+optimalizálás és a megfelelő átnevezés. Kategória-illusztrációnál az országos
+márka és kategória a forrás; fiókképeknél az alábbi hiteles metaadatszabályok
+maradnak. Ne nagyíts az eredeti felbontás fölé, és a ténylegesen megjelenő
+képhivatkozásokat is váltsd az új nevekre.
+
 The image naming engine must not hardcode `magyarorszag` or `csongrad`. Resolve the country from the active domain/user profile registry and the target posting metadata. Resolve province and city from the location selected during ad setup or profile configuration, and category and business/first name from the authenticated user's actual records.
 
 **Why:** The user explicitly requested multi-country relational metadata rather than fixed Hungarian geography.

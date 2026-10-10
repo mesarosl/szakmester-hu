@@ -14,3 +14,27 @@ konkrét munka közbeni jeleneteket kérte.
 
 **How to apply:** A képi bővítés nem kategóriaátszervezés. Az összetett jelenet
 fontos szereplőit ne vágja le a nagy kép megjelenítése.
+
+A tulajdonos az első változat után pontosított: ugyanolyan megjelenést és
+méretet kér, mint a kezdőoldal első „Start” slidere. A kisebb választómezőkben
+is kép és jól olvasható kategórianév legyen. A logó a kép felső sarkába
+egyenesen kerüljön, szlogen nélkül. Mindig az adott országos oldal saját logója
+szerepeljen, ne mindenhol a Szakmester-logó.
+
+**Why:** A kisebb fejlécet és a kép nélkülinek látszó választómezőket kifogásolta;
+a kezdőoldal első slidere a konkrét vizuális referencia.
+
+**How to apply:** Ne térj vissza a keskeny, alul apró választókat használó
+változathoz. A fotókon lévő logóhoz az elfogadott országos szójelet használd,
+ne generált vagy torzított betűket. A ruhákra tett logókat a tulajdonos elvetette:
+a sarokban lévő vízszintes logó a kért irány.
+
+A tulajdonos „nagyon szép lett” visszajelzéssel jóváhagyta a nagy képes
+elrendezést. A feliratokat felülre kéri; a kép alján kis betűkkel néhány rövid
+szakmanév szerepeljen, a végén: „és még több szakma a kategóriában”.
+
+**Why:** A bevált képi elrendezést meg akarja tartani, csak a feliratok helyét
+és az alsó szöveget pontosította.
+
+**How to apply:** A nagy képen és a három választómezőn is felül legyen a
+kategórianév, alul a rövid felsorolás. A testvéroldalakon helyi nyelven szerepeljen.

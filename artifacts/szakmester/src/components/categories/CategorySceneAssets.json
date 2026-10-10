@@ -1,0 +1,24 @@
+{
+  "hu": {
+    "brand": "szakmester",
+    "country": "magyarorszag",
+    "logo": "szakmester-magyarorszag-logo.webp",
+    "scenes": [
+      {
+        "image": "szakmester-magyarorszag-haz-es-lakas-mesterei-1024.webp",
+        "small": "szakmester-magyarorszag-haz-es-lakas-mesterei-640.webp",
+        "thumbnail": "szakmester-magyarorszag-haz-es-lakas-mesterei-valaszto-640.webp"
+      },
+      {
+        "image": "szakmester-magyarorszag-autoszerelo-gumis-karosszerias-1024.webp",
+        "small": "szakmester-magyarorszag-autoszerelo-gumis-karosszerias-640.webp",
+        "thumbnail": "szakmester-magyarorszag-autoszerelo-gumis-karosszerias-valaszto-640.webp"
+      },
+      {
+        "image": "szakmester-magyarorszag-korrepetitor-bebiszitter-kutyaszitter-1024.webp",
+        "small": "szakmester-magyarorszag-korrepetitor-bebiszitter-kutyaszitter-640.webp",
+        "thumbnail": "szakmester-magyarorszag-korrepetitor-bebiszitter-kutyaszitter-valaszto-640.webp"
+      }
+    ]
+  }
+}

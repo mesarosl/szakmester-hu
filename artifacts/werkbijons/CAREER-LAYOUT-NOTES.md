@@ -2,6 +2,10 @@
 
 Kategóriafejléc: közös három képes slider natív holland feliratokkal, a meglévő kereső előtt. Kézi/automatikus váltás és szüneteltetés; a kategóriák, leírások és keresőállapot megmaradnak.
 
+A magyar Start-sliderrel egyező, teljes szélességű nagy elrendezés átvéve; a három választóban látható fotó, kategórianév és helyi leírás. Saját holland szójel a jobb felső sarokban, szlogen nélkül; beszédes werkbijons-nederland fájlnevek és 640/1024 px WebP méretezés.
+
+A képes slider feliratai felülre, a rövid szakmanév-felsorolások kis betűkkel alulra kerültek, helyi nyelvű „és még több szakma a kategóriában” lezárással; a méret és a képek változatlanok.
+
 Hét hivatalos ruhaszínkártya a meglévő logótári modulban: WHITE/GREEN/BLUE/GREY/BLACK/YELLOW/ORANGE. Sötét színek: white-orange szlogenes pack; white/yellow: orange-blue pack; orange: új black-white pack fekete natív nagybetűs szlogennel. Minden meglévő letöltés megmarad; új admin nem aktiválódik.
 
 A legújabb kötelező mátrix: WERBIJON® — LATEN WE SAMENWERKEN!, teljesen nagybetűsen. Ez kifejezetten a látható szójel változása; a meglévő werkbijons.eu URL és kompatibilis képfájlnevek megmaradnak. A korábbi WERKBIJONS idézeteket ez felülírja.

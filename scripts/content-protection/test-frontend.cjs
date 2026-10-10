@@ -13,6 +13,7 @@ const css = fs.readFileSync(path.join(__dirname, "module/content-protection.css"
 class TestElement {
   constructor(kind = "text") { this.kind = kind; }
   closest(selector) {
+    if (selector.includes(".selectable-contact") && this.kind === "contact") return this;
     if (selector.includes("input") && ["input", "textarea", "select", "editable", "allow", "textbox"].includes(this.kind)) return this;
     if (selector.includes("img") && ["img", "picture", "canvas", "image"].includes(this.kind)) return this;
     return null;
@@ -39,7 +40,7 @@ function harness(autoEnabled = false) {
   vm.runInNewContext(source, context);
   function event(name, options = {}) {
     const target = options.target || new TestElement();
-    const result = { target, key: "", ctrlKey: false, metaKey: false, blocked: false,
+    const result = { type: name, target, key: "", ctrlKey: false, metaKey: false, blocked: false,
       composedPath: () => [target], preventDefault() { this.blocked = true; }, ...options };
     events.get(name)?.(result);
     return result.blocked;
@@ -61,12 +62,21 @@ for (const key of ["c", "x", "u"]) assert.equal(test.event("keydown", { key, met
 assert.equal(test.event("keydown", { key: "F12" }), true);
 for (const key of ["c", "x", "u", "a", "Tab"]) assert.equal(test.event("keydown", { key }), false);
 for (const type of ["copy", "cut", "selectstart"]) assert.equal(test.event(type), true);
-for (const kind of ["input", "textarea", "select", "editable", "allow", "textbox"]) {
+for (const kind of ["input", "textarea", "select", "editable", "allow", "textbox", "contact"]) {
   const target = new TestElement(kind);
   for (const key of ["c", "x"]) assert.equal(test.event("keydown", { target, key, ctrlKey: true }), false);
   for (const type of ["copy", "cut", "selectstart"]) assert.equal(test.event(type, { target }), false);
 }
 assert.equal(test.event("keydown", { key: "F12", target: new TestElement("input") }), true);
+const contact = new TestElement("contact");
+contact.nodeType = 1;
+contact.contains = node => node === contact;
+test.window.getSelection = () => ({ isCollapsed: false, anchorNode: contact, focusNode: contact });
+assert.equal(test.event("copy"), false, "Selection inside a contact must copy even when event target is body");
+assert.equal(test.event("keydown", { key: "c", ctrlKey: true }), false);
+test.window.getSelection = () => ({ isCollapsed: false, anchorNode: contact, focusNode: new TestElement("text") });
+assert.equal(test.event("copy"), true, "Mixed contact/protected selections must remain blocked");
+delete test.window.getSelection;
 assert.equal(test.event("contextmenu", { target: new TestElement("img") }), true);
 assert.equal(test.event("contextmenu"), false, "Right click on ordinary text was blocked");
 for (const route of ["/admin", "/admin-login.php", "/php/video/preview.php", "/regisztracio", "/account",

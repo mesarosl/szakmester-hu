@@ -1,0 +1,24 @@
+{
+  "it": {
+    "brand": "mastrolavoro",
+    "country": "italia",
+    "logo": "mastrolavoro-italia-logo.webp",
+    "scenes": [
+      {
+        "image": "mastrolavoro-italia-casa-e-abitazione-artigiani-1024.webp",
+        "small": "mastrolavoro-italia-casa-e-abitazione-artigiani-640.webp",
+        "thumbnail": "mastrolavoro-italia-casa-e-abitazione-artigiani-anteprima-640.webp"
+      },
+      {
+        "image": "mastrolavoro-italia-meccanico-gommista-carrozziere-1024.webp",
+        "small": "mastrolavoro-italia-meccanico-gommista-carrozziere-640.webp",
+        "thumbnail": "mastrolavoro-italia-meccanico-gommista-carrozziere-anteprima-640.webp"
+      },
+      {
+        "image": "mastrolavoro-italia-tutor-babysitter-dog-sitter-1024.webp",
+        "small": "mastrolavoro-italia-tutor-babysitter-dog-sitter-640.webp",
+        "thumbnail": "mastrolavoro-italia-tutor-babysitter-dog-sitter-anteprima-640.webp"
+      }
+    ]
+  }
+}

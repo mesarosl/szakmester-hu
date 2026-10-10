@@ -356,7 +356,7 @@ export function MesterekHirdetesei() {
                             <div className="flex flex-1 flex-col px-6 pb-6 pt-6 sm:px-7">
                               <div className="mb-5 flex items-center gap-3">
                                 {localAdImageUrl(ad.logoUrl) ? <img src={localAdImageUrl(ad.logoUrl)!} alt={`${ad.name} logója`} className="h-11 w-11 rounded-sm border border-[#d3d0c1] bg-white object-contain p-1" loading="lazy" /> : <span className="flex h-11 w-11 items-center justify-center rounded-sm bg-[#e5e8dc] text-lg font-black text-[#244d45]" aria-label="Nincs feltöltött hirdetői logó">{ad.name.slice(0, 1).toLocaleUpperCase("hu-HU")}</span>}
-                                <div><span className="block text-sm font-bold text-[#1c3835]">{ad.name}</span><span className="text-xs text-[#66746b]">{ad.logoUrl ? "Hirdető" : "Logó nincs feltöltve"}</span></div>
+                                <div><span className="selectable-contact block text-sm font-bold text-[#1c3835]" data-contact-field="name">{ad.name}</span><span className="text-xs text-[#66746b]">{ad.logoUrl ? "Hirdető" : "Logó nincs feltöltve"}</span></div>
                               </div>
                               <h4 data-testid={`text-ad-title-${ad.id}`} className="break-words text-xl font-black leading-snug tracking-[-0.025em] text-[#1c3835] sm:text-2xl">{ad.title}</h4>
                               <p data-testid={`text-ad-description-${ad.id}`} className="mt-4 flex-1 whitespace-pre-wrap break-words text-sm leading-7 text-[#55645c]">{ad.description}</p>

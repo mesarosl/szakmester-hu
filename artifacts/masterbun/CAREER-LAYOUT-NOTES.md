@@ -2,6 +2,10 @@
 
 Kategóriafejléc: közös három képes slider (Casă și locuință / Auto / Altele) a meglévő kereső előtt; a külön /categorii/ belépő is megkapja a betöltőt. Kézi/automatikus váltás és szüneteltetés; a román kategóriák, leírások, csoportszűrők és keresőállapot megmaradnak.
 
+A magyar Start-sliderrel egyező, teljes szélességű nagy elrendezés átvéve; a három választóban látható fotó, kategórianév és helyi leírás. Saját Masterbun-logó a jobb felső sarokban, szlogen nélkül; beszédes masterbun-romania fájlnevek és 640/1024 px WebP méretezés.
+
+A képes slider feliratai felülre, a rövid szakmanév-felsorolások kis betűkkel alulra kerültek, helyi nyelvű „és még több szakma a kategóriában” lezárással; a méret és a képek változatlanok.
+
 Hét hivatalos ruhaszínkártya az admin/moderátor közös tábláján: WHITE/GREEN/BLUE/GREY/BLACK/YELLOW/ORANGE. Sötét színek: white-orange szlogenes pack; white/yellow: orange-blue pack; orange: új black-white pack fekete natív nagybetűs szlogennel. Minden meglévő letöltés megmarad.
 
 A legújabb kötelező mátrix: MASTERBUN® — HAI SĂ LUCRĂM ÎMPREUNĂ!, teljesen nagybetűsen. A masterbun.ro meglévő domain megmarad a kért mesterbun.ro explicit aliasaként. Az országos admin/moderátor saját hostja négy hash-ellenőrzött PNG-változatát kapja.

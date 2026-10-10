@@ -47,7 +47,7 @@
 - [Csomagrészletek jóváhagyása](package-details-approval.md) — szögletes kártyák és felugró ablak, nem lenyíló panel; új tartalom csak közös átbeszélés után.
 - [Munkaterületi memóriahiány](workspace-memory-pressure.md) — kimenet nélkül elakadó Node-parancsoknál a nyelvi indexelő memóriaigényét is ellenőrizd.
 - [Közösségi ajánlások](community-recommendations.md) — név, telefon vagy cégnév is elég; két egyforma, embereket ábrázoló kártya, külön hiányzó kategória/alkategória javaslat.
-- [Tartalomvédelem biztonsági határai](content-protection-safety.md) — a gyors lekérés nem bizonyít botot; a kamu válasz 429-es, ideiglenes, no-store/noindex maradjon.
+- [Tartalomvédelem biztonsági határai](content-protection-safety.md) — elérhetőségek másolhatók; a sebesség nem botbizonyíték, a korlátozó válasz 429/no-store/noindex.
 - [Nyilvános robotbejárás](public-crawling-before-launch.md) — böngészhető nyilvános tartalom; novemberi tájékoztató csak INFO-ban; kód nélküli regisztráció szerveroldalon is megáll.
 - [Palacsinta live target](palacsinta-live-target.md) — a palacsintaklub.hu WordPress nem igazolt célpontja a palacsinta.com React-admin frissítéseinek.
 - [Szerb cikkek két írásmóddal](dual-script-article-generation.md) — hosszú latin és cirill szöveg külön lépésben készüljön; ugyanaz a teljes cikk, egy napi cikkhely.
@@ -59,7 +59,7 @@
 - [Önkéntes teszteredmények](job-seeker-results.md) — privát alapállapot, eredményenkénti közzététel/elrejtés; csak fiókhoz kötött teljes kör, nem alkalmassági igazolás.
 - [Marketingvideók betöltése](media-loading-policy.md) — a preload none-t az autoplay felülbírálhatja; a szándékos lejátszás lehetőségét meg kell hagyni.
 - [Jóváhagyásbiztos profilcache](profile-cache-privacy.md) — csak nyilvános vetület; írózár és aktuális adatverzió nélkül ne szolgálj ki korábbi profilt vagy eredményt.
-- [Dinamikus képfájlnevek](dynamic-image-filenames.md) — a kért három névminta az aktív ország és a kiválasztott hely, szakma és felhasználó metaadataiból készüljön.
+- [Kötelező webes képoptimalizálás és fájlnevek](dynamic-image-filenames.md) — minden felhelyezéskor méretezés és beszédes országos név; fiókképeknél hiteles metaadatok.
 - [Marketing demo portraits](marketing-demo-portraits.md) — simulated success badges and professional-face grids stay explicitly labeled as examples, never real member activity.
 - [React DOM elrendezési réteg](react-dom-layout-overlays.md) — legacy-bundle mellett a React-elemek szülőjét őrizd meg; az aszinkron frissítés különben teljes lapot törhet.
 - [Prémium piactér katalógusa](premium-shop-catalog-approval.md) — az 5 főcsoport, 49 köztes csoport és 425 termékcsoport jóváhagyott; a jóváhagyás nem élesítés.

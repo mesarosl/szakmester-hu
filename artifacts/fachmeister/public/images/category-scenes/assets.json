@@ -1,0 +1,24 @@
+{
+  "de": {
+    "brand": "fachmeister",
+    "country": "deutschland-oesterreich",
+    "logo": "fachmeister-deutschland-oesterreich-logo.webp",
+    "scenes": [
+      {
+        "image": "fachmeister-deutschland-oesterreich-haus-und-wohnung-handwerker-1024.webp",
+        "small": "fachmeister-deutschland-oesterreich-haus-und-wohnung-handwerker-640.webp",
+        "thumbnail": "fachmeister-deutschland-oesterreich-haus-und-wohnung-handwerker-auswahl-640.webp"
+      },
+      {
+        "image": "fachmeister-deutschland-oesterreich-mechaniker-reifen-karosserie-1024.webp",
+        "small": "fachmeister-deutschland-oesterreich-mechaniker-reifen-karosserie-640.webp",
+        "thumbnail": "fachmeister-deutschland-oesterreich-mechaniker-reifen-karosserie-auswahl-640.webp"
+      },
+      {
+        "image": "fachmeister-deutschland-oesterreich-nachhilfe-babysitter-hundesitter-1024.webp",
+        "small": "fachmeister-deutschland-oesterreich-nachhilfe-babysitter-hundesitter-640.webp",
+        "thumbnail": "fachmeister-deutschland-oesterreich-nachhilfe-babysitter-hundesitter-auswahl-640.webp"
+      }
+    ]
+  }
+}

@@ -14,3 +14,16 @@ Ugyanazon Loopia-tárhelyen sem feltétlenül azonos a domainek HTML-kiszolgál�
 **Why:** A 2026-10-05-i aktiváláskor a román és a lengyel statikus főoldalon sem a könyvtárfeltételes, sem az explicit gyökér-rewrite után nem jelent meg a PHP által hozzáadott védelem, miközben a PHP és a valódi kliens-IP ellenőrzése sikerült. A pontos szolgáltatói ok nem igazolt.
 
 **How to apply:** Domainenként a tényleges `/` és `/index.html` HTTP-válasz, majd valódi párhuzamos oldallekérés igazolja a szerveroldali bekötést. Igazolatlan bekötésnél maradjon kikapcsolva a PHP-rész; a böngészős védelem a meglévő HTML-ben külön aktiválható. Az indulás előtti tartalmat ne cseréld teljes platformra.
+
+Az elérhetőségek kötelező kivételek a másolásvédelem alól minden országos
+felületen: telefonszám, e-mail, cégnév és a Viber/WhatsApp kapcsolati elemek
+maradjanak kijelölhetők és másolhatók. A hirdetés részleteiben kattintható
+hívási és üzenetküldési lehetőség kell; a fő szövegtartalom védelme megmarad.
+
+**Why:** A tulajdonos kifejezetten kérte, hogy a védelem ne akadályozza a
+mesterek és a megrendelők közötti kapcsolatfelvételt.
+
+**How to apply:** Már látható kapcsolati adatoknál engedélyezd a normál
+kijelölést és másolást, ideértve a kijelölésből, body célpontú eseménnyel
+történő másolást is. Ez nem engedély a rejtett, jóváhagyásra vagy feloldásra
+váró elérhetőségek megjelenítésére, és nem indítási engedély további domainekhez.

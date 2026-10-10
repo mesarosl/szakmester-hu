@@ -6,22 +6,30 @@ const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
 const sites=[['szakmester','szakmester.hu'],['fachmeister','fachmeister.eu'],['mojmajstor','mojmajstor.eu'],
  ['masterbun','masterbun.ro'],['dobrymistrz','dobrymistrz.pl'],['werkbijons','werkbijons.eu'],
  ['mastrolavoro','mastrolavoro.it']];
-const files=['js/category-scenes-slider.js','css/category-scenes-slider.css',
- ...['house','auto','other'].flatMap(name=>[1400,768].map(width=>'images/category-scenes/'+name+'-'+width+'.webp'))];
+const sharedFiles=['css/category-scenes-slider.css','js/category-scenes-slider.js'];
+async function filesFor(dir){
+ const folder='images/category-scenes/',manifest=JSON.parse(await fs.readFile('artifacts/'+dir+'/public/'+folder+'assets.json'));
+ const images=new Set();
+ for(const market of Object.values(manifest)){
+  images.add(market.logo);
+  for(const scene of market.scenes)for(const key of ['image','small','thumbnail'])images.add(scene[key]);
+ }
+ for(const file of images)if(!/^[a-z0-9-]+\.webp$/.test(file))throw Error('Unsafe category asset filename');
+ return [...images].map(name=>folder+name).concat(folder+'assets.json',sharedFiles);
+}
 function patchEntry(bytes){
  let html=bytes.toString();
  if(html.includes('js/category-scenes-slider.js'))return Buffer.from(html.replace(
-  /(js\/category-scenes-slider\.js)(?:\?[^"'<> ]*)?/g,'$1?v=category-scenes-2'));
+   /(js\/category-scenes-slider\.js)(?:\?[^"'<> ]*)?/g,'$1?v=category-scenes-7'));
  if(!/<\/head>/i.test(html))throw Error('Cannot safely attach slider to reviewed HTML head');
  const shell=html.match(/(?:src|href)=["']([^"']*?)js\/platform-shell-v1\.js/);
  const prefix=shell?shell[1]:'/';
  return Buffer.from(html.replace(/<\/head>/i,
-  `<script defer src="${prefix}js/category-scenes-slider.js?v=category-scenes-2"></script>\n</head>`));
+   `<script defer src="${prefix}js/category-scenes-slider.js?v=category-scenes-7"></script>\n</head>`));
 }
 (async()=>{
  const live=process.argv.includes('--live');
- const releaseFiles=process.argv.includes('--logic-only')?files.filter(file=>file==='js/category-scenes-slider.js'):files;
- for(const [dir]of sites)for(const file of files){
+ for(const [dir]of sites)for(const file of sharedFiles){
   const dest='artifacts/'+dir+'/public/'+file,bytes=await fs.readFile('artifacts/szakmester/public/'+file);
   if(dir!=='szakmester'){await fs.mkdir(path.dirname(dest),{recursive:true});await fs.writeFile(dest,bytes)}
  }
@@ -52,9 +60,12 @@ function patchEntry(bytes){
  }
  try{
   for(const [dir,host]of sites){
+   const allFiles=await filesFor(dir);
+   const releaseFiles=process.argv.includes('--layout-only')?sharedFiles:
+    process.argv.includes('--logic-only')?['js/category-scenes-slider.js']:allFiles;
    const root='/'+host+'/public_html/';
    console.log('Preparing existing root: '+host);
-   const protectedPaths=process.argv.includes('--logic-only')?[]:['admin/index.php','moderator/index.php','php/admin-controller.php',
+    const protectedPaths=(process.argv.includes('--logic-only')||process.argv.includes('--public-only'))?[]:['admin/index.php','moderator/index.php','php/admin-controller.php',
     'admin-data/admin-credentials.php','admin-data/approved-masters.json','data/masters.json','data/categories.json','data/category-pages.json'];
    const protectedHashes=new Map();
    for(const file of protectedPaths){const bytes=await optional(root+file);protectedHashes.set(file,bytes?hash(bytes):null)}

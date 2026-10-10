@@ -1,6 +1,5 @@
 # BEGIN SITE CONTENT PROTECTION
 RewriteEngine On
-RewriteRule ^admin/field-sales-templates\.json$ - [F,L]
 RewriteCond %{REQUEST_URI} !^/(?:admin[^/]*|moderator[^/]*|php|api|data[^/]*|assets|images|flags|icons|js|css|uploads|auth|login|logout|belepes|regisztracio|register|registration|account|fiok|preview|anmelden|registrieren|konto|inloggen|registratie|autentificare|inregistrare|cont|logowanie|rejestracja|prijava|registracija|nalog|racun)(?:[/._-]|$) [NC]
 RewriteCond %{REQUEST_FILENAME} -f
 RewriteRule \.html$ php/content-protection/document.php [L]

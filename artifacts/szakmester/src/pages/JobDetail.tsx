@@ -226,18 +226,18 @@ export function JobDetail() {
                 <div className="space-y-4">
                   <div className="flex items-center gap-3">
                     <div className="bg-background p-2 rounded-full border"><User className="w-5 h-5 text-muted-foreground" /></div>
-                    <span className="font-medium">{job.posterName}</span>
+                    <span className="selectable-contact font-medium" data-contact-field="name">{job.posterName}</span>
                   </div>
                   {job.phone && (
                     <div className="flex items-center gap-3">
                       <div className="bg-background p-2 rounded-full border"><Phone className="w-5 h-5 text-primary" /></div>
-                      <a href={`tel:${job.phone}`} className="font-bold text-primary hover:underline">{job.phone}</a>
+                      <a href={`tel:${job.phone.replace(/[^\d+]/g, "")}`} className="selectable-contact contact-intent font-bold text-primary hover:underline">{job.phone}</a>
                     </div>
                   )}
                   {job.email && (
                     <div className="flex items-center gap-3">
                       <div className="bg-background p-2 rounded-full border"><Mail className="w-5 h-5 text-primary" /></div>
-                      <a href={`mailto:${job.email}`} className="text-primary hover:underline break-all text-sm">{job.email}</a>
+                      <a href={`mailto:${job.email}`} className="selectable-contact contact-intent text-primary hover:underline break-all text-sm">{job.email}</a>
                     </div>
                   )}
                   {(job as { whatsappPhone?: string | null }).whatsappPhone && (
@@ -246,7 +246,7 @@ export function JobDetail() {
                         <span className="text-lg leading-none">💬</span>
                       </div>
                       <a href={`https://wa.me/${((job as { whatsappPhone: string }).whatsappPhone).replace(/\D/g,"")}`} target="_blank" rel="noreferrer"
-                        className="font-bold text-green-600 hover:underline text-sm">
+                        className="selectable-contact contact-intent font-bold text-green-600 hover:underline text-sm">
                         WhatsApp: {(job as { whatsappPhone: string }).whatsappPhone}
                       </a>
                     </div>
@@ -257,7 +257,7 @@ export function JobDetail() {
                         <span className="text-lg leading-none">📱</span>
                       </div>
                       <a href={`viber://chat?number=${((job as { viberPhone: string }).viberPhone).replace(/\D/g,"")}`}
-                        className="font-bold text-purple-600 hover:underline text-sm">
+                        className="selectable-contact contact-intent font-bold text-purple-600 hover:underline text-sm">
                         Viber: {(job as { viberPhone: string }).viberPhone}
                       </a>
                     </div>

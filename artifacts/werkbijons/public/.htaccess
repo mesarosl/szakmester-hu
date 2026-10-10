@@ -1,3 +1,15 @@
+# BEGIN SITE CONTENT PROTECTION
+RewriteEngine On
+RewriteRule ^$ php/content-protection/document.php [L]
+RewriteCond %{REQUEST_URI} !^/(?:admin[^/]*|moderator[^/]*|php|api|data[^/]*|assets|images|flags|icons|js|css|uploads|auth|login|logout|belepes|regisztracio|register|registration|account|fiok|preview|anmelden|registrieren|konto|inloggen|registratie|autentificare|inregistrare|cont|logowanie|rejestracja|prijava|registracija|nalog|racun)(?:[/._-]|$) [NC]
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule \.html$ php/content-protection/document.php [L]
+RewriteCond %{REQUEST_URI} !^/(?:admin[^/]*|moderator[^/]*|php|api|data[^/]*|assets|images|flags|icons|js|css|uploads|auth|login|logout|belepes|regisztracio|register|registration|account|fiok|preview|anmelden|registrieren|konto|inloggen|registratie|autentificare|inregistrare|cont|logowanie|rejestracja|prijava|registracija|nalog|racun)(?:[/._-]|$) [NC]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_FILENAME}/index.php !-f
+RewriteCond %{REQUEST_FILENAME}/index.html -f
+RewriteRule ^ php/content-protection/document.php [L]
+# END SITE CONTENT PROTECTION
 # BEGIN approved additive category lookup
 RewriteEngine On
 RewriteRule ^(?:categorieen/slimme-woning-smart-home|categorieen/intelligens-otthon-smart-home|categorieen/warmtepomp-installatie|categorieen/hoszivattyu-telepites|categorieen/zonnepanelen-en-omvormer-service|categorieen/napelem-es-inverter-szerviz|categorieen/laadpaal-elektrische-auto-installeren|categorieen/elektromos-auto-tolto-wallbox-kiepites|categorieen/ontstopping-en-camera-inspectie-van-riolering|categorieen/dugulaselharitas-es-kameras-csatornavizsgalat|categorieen/nageisoleerde-gevelisolatie|categorieen/utolagos-falszigeteles|categorieen/betonboren|categorieen/betonfuras|categorieen/industrieel-touwtoegangswerk|categorieen/ipari-alpinizmus|categorieen/irrigatiesysteem-montage-en-winterklaar-maken|categorieen/ontozorendszer-szereles-teliesites|categorieen/graszoden-en-mollengaas|categorieen/gyepszonyeg-es-vakondhalo)/?$ php/category-extension/page.php [L]
@@ -12,18 +24,6 @@ RewriteRule ^(?:categorieen/asztalos-beepitett-butor/meubelreparatie|categorieen
 RewriteRule ^(?:categorieen/badogos-tetofedo-csatorna-vizelvezeto-ereszcsatorna-lefolyocsatorna/lekreparatie|categorieen/badogos-tetofedo-csatorna-vizelvezeto-ereszcsatorna-lefolyocsatorna/beazas-javitas|categorieen/badogos-tetofedo-csatorna-vizelvezeto-ereszcsatorna-lefolyocsatorna/schoorsteenbekleding-plaatwerk|categorieen/badogos-tetofedo-csatorna-vizelvezeto-ereszcsatorna-lefolyocsatorna/kemeny-badogozas|categorieen/badogos-tetofedo-csatorna-vizelvezeto-ereszcsatorna-lefolyocsatorna/dakraam|categorieen/badogos-tetofedo-csatorna-vizelvezeto-ereszcsatorna-lefolyocsatorna/tetoablak|categorieen/badogos-tetofedo-csatorna-vizelvezeto-ereszcsatorna-lefolyocsatorna/vensterbanken-buiten|categorieen/badogos-tetofedo-csatorna-vizelvezeto-ereszcsatorna-lefolyocsatorna/parkanyok|categorieen/komuves/metselwerk|categorieen/komuves/falazas|categorieen/komuves/scheidingswanden|categorieen/komuves/valaszfalak|categorieen/komuves/stucwerk|categorieen/komuves/vakolas|categorieen/komuves/wandegalisatie|categorieen/komuves/falak-simitasa|categorieen/komuves/betonstorten|categorieen/komuves/betonozas|categorieen/komuves/ondervloerbeton|categorieen/komuves/aljzatbeton)/?$ php/category-extension/page.php [L]
 RewriteRule ^(?:categorieen/komuves/jastrych-wylewka|categorieen/komuves/omheiningsbouw|categorieen/komuves/keritesepites|categorieen/komuves/plintreparatie|categorieen/komuves/labazat-javitas|categorieen/komuves/sloopwerk|categorieen/komuves/bontas|categorieen/autoszerelo/periodiek-onderhoud|categorieen/autoszerelo/idoszakos-szerviz|categorieen/autoszerelo/motor-en-transmissiereparatie|categorieen/autoszerelo/motor-valto-javitas|categorieen/autoszerelo/rem-en-onderstelreparatie|categorieen/autoszerelo/fek-futomu-szereles|categorieen/autoszerelo/diagnose-en-foutcodelezen|categorieen/autoszerelo/diagnosztika-hibakod-olvasas|categorieen/autoszerelo/apk-voorbereiding|categorieen/autoszerelo/muszaki-vizsgara-felkeszites)/?$ php/category-extension/page.php [L]
 # END approved additive category lookup
-# BEGIN SITE CONTENT PROTECTION
-RewriteEngine On
-RewriteRule ^$ php/content-protection/document.php [L]
-RewriteCond %{REQUEST_URI} !^/(?:admin[^/]*|moderator[^/]*|php|api|data[^/]*|assets|images|flags|icons|js|css|uploads|auth|login|logout|belepes|regisztracio|register|registration|account|fiok|preview|anmelden|registrieren|konto|inloggen|registratie|autentificare|inregistrare|cont|logowanie|rejestracja|prijava|registracija|nalog|racun)(?:[/._-]|$) [NC]
-RewriteCond %{REQUEST_FILENAME} -f
-RewriteRule \.html$ php/content-protection/document.php [L]
-RewriteCond %{REQUEST_URI} !^/(?:admin[^/]*|moderator[^/]*|php|api|data[^/]*|assets|images|flags|icons|js|css|uploads|auth|login|logout|belepes|regisztracio|register|registration|account|fiok|preview|anmelden|registrieren|konto|inloggen|registratie|autentificare|inregistrare|cont|logowanie|rejestracja|prijava|registracija|nalog|racun)(?:[/._-]|$) [NC]
-RewriteCond %{REQUEST_FILENAME} -d
-RewriteCond %{REQUEST_FILENAME}/index.php !-f
-RewriteCond %{REQUEST_FILENAME}/index.html -f
-RewriteRule ^ php/content-protection/document.php [L]
-# END SITE CONTENT PROTECTION
 RewriteEngine On
 RewriteRule ^categorieen/index\.php$ - [L]
 RewriteRule ^categorieen/?$ /categorieen/index.php [L]

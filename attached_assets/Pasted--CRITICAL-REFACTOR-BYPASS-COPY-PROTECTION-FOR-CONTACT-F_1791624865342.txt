@@ -1,0 +1,24 @@
+🚨 CRITICAL REFACTOR: BYPASS COPY PROTECTION FOR CONTACT FIELDS & ENFORCE INTERACTIVE INTENTS
+The global copy protection on our domains (szakmester.hu, beraber.eu, manitaspro.eu, etc.) is blocking users and employers from copying master phone numbers, emails, or company names. You must immediately inject a strict bypass class to allow communication while keeping the main text content copy-protected.
+
+TECHNICAL ARCHITECTURE & BUTTON INJECTION:
+
+1. THE COPY PROTECTION BYPASS CLASS (CSS/HTML):
+- Ensure that any HTML element with the class `class="selectable-contact"` completely overrides the global user-select restriction. 
+- Inject this explicit inline CSS into the core stylesheet header layout:
+  `.selectable-contact { -webkit-user-select: text !important; -moz-user-select: text !important; -ms-user-select: text !important; user-select: text !important; cursor: text; }`
+
+2. INTERACTIVE INTENT BUTTONS FOR LIVE ADVERTISEMENTS:
+Do not force users to manually copy text. On every dynamic advertisement details viewport, format the contact database rows into these 3 responsive, high-visibility orange-and-white action triggers over our blue layout background canvas:
+
+- A) PHONE CALL INTENT: 
+  Format: `<a href="tel:<?php echo $master_phone; ?>" class="selectable-contact bg-orange-500 hover:bg-orange-600 text-white font-black px-4 py-2.5 rounded-xl text-xs uppercase tracking-wider flex items-center gap-2">📞 Hívás: <span class="font-mono"><?php echo $master_phone; ?></span></a>`
+  (This bypasses copy block AND allows one-click smartphone dialing).
+
+- B) EMAIL INTENT:
+  Format: `<a href="mailto:<?php echo $master_email; ?>" class="selectable-contact bg-blue-900 border border-blue-800 hover:border-orange-500 text-slate-200 font-bold px-4 py-2.5 rounded-xl text-xs flex items-center gap-2">✉️ E-mail: <?php echo $master_email; ?></a>`
+
+- C) VIBER/WHATSAPP DEEP LINKS:
+  Ensure Viber handles or instant mobile app messaging icons bypass the restriction using the same `.selectable-contact` container styling.
+
+Apply this operational contact fields fix instantly across all 18 multi-domain layouts. Ensure no communication loops are broken.

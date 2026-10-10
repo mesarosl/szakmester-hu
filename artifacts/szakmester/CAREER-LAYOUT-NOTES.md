@@ -2,6 +2,12 @@
 
 Kategóriafejléc: a kereső fölött három képes, automatikusan és kézzel váltható rész (Ház és lakás / Autó / Egyéb). A ház képe bádogosmunkát, burkolást, festést, redőnyszerelést és ablaktisztítást; az autós gumicserét és kipufogószerelést; az egyéb közös tanulást, gyermekfelügyeletet és kutyagondozást mutat. A kereső és kategóriatartalom változatlan, a nagy kép nem vágja le az összetett jelenetet.
 
+Tulajdonosi pontosítás: a kezdőoldal első Start-sliderének teljes szélessége és 620–680 px-es asztali mérete; bal oldalt három nagy képes, kategórianévvel és szakmaleírással ellátott választó, jobb oldalt teljes jelenet. A logó egyenesen a felső jobb sarokban, szlogen nélkül szerepel; a ruhákra tett logók elvetve.
+
+Jóváhagyott feliratelrendezés: a nagy képen és a három választóképen felül a kategórianév; alul kis betűkkel néhány rövid szakmanév, „és még több szakma a kategóriában” lezárással. A képek, méret és működés megmaradnak.
+
+Kötelező képszabály: webes optimalizálás és beszédes márka–ország–kategória fájlnév minden felhelyezéskor. A kategóriaképek 640/1024 px WebP változatok, szakmester-magyarorszag kezdetű nevekkel; eredeti fölé nagyítás nincs. Minden ország saját képkatalógust és saját saroklogót használ; az eredeti, logómentes fotók megőrizve.
+
 Ruhaszín-bővítés: pontosan WHITE, GREEN, BLUE, GREY, BLACK, YELLOW, ORANGE választó. A fekete/kék/zöld/szürke a szlogenes dark, a fehér/sárga a szlogenes light képet tölti le. A `szakmester_on_orange_fabric.png` fekete SZAK, fehér MESTER és alatta fekete DOLGOZZUNK EGYÜTT! feliratot ad narancssárga ruhához. A meglévő letöltések és moderátori útvonal megmaradnak.
 
 A legújabb kötelező arculati mátrix felülírja a korábbi szlogenírásmódokat: SZAKMESTER® — DOLGOZZUNK EGYÜTT!. Minden szlogen nagybetűs; a központi tár 48 átlátszó PNG-t tartalmaz, külön .RS/.EU, horvát és osztrák kontextussal. Csak aktuális metaadat és SHA256-egyezés enged letöltést.

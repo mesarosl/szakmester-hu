@@ -2,6 +2,10 @@
 
 Kategóriafejléc: közös három képes slider natív olasz feliratokkal előkészítve; nem aktivál új nyilvános oldalt. Meglévő éles publikus belépő hiányában a képfájlok feltöltése önmagában nem bizonyítja a megjelenést.
 
+A magyar Start-sliderrel egyező nagy elrendezés, saját Mastrolavoro-saroklogó és mastrolavoro-italia fájlnevek 640/1024 px WebP méretezéssel előkészítve; országindítási vagy hiányzó nyilvános belépő létrehozására ez nem ad engedélyt.
+
+A képes slider felső kategóriafeliratai és alsó, rövid szakmafelsorolásai olasz lezárással előkészítve; új nyilvános belépő vagy országindítás nélkül.
+
 Hét hivatalos ruhaszínkártya a meglévő logótári modulban: WHITE/GREEN/BLUE/GREY/BLACK/YELLOW/ORANGE. Sötét színek: white-orange szlogenes pack; white/yellow: orange-blue pack; orange: új black-white pack fekete natív nagybetűs szlogennel. Minden meglévő letöltés megmarad; új admin nem aktiválódik.
 
 A legújabb kötelező mátrix: MASTROLAVORO® — LAVORIAMO INSIEME!, teljesen nagybetűsen. Négy átlátszó, 4200 pixeles, 300 dpi-s változat készül a meglévő olasz gyökérhez; a publikációs/országindítási korlátokat ez nem módosítja. FTP-egyezés önmagában nem éles HTTP-bizonyíték.
