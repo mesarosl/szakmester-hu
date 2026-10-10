@@ -16,3 +16,15 @@ An empty Loopia FTP directory listing does not prove that the directory exists. 
 **Why:** The live server returned an empty LIST for a nonexistent directory, but CWD correctly returned 550. Treating it as an existing empty folder caused repeated failed writes.
 
 **How to apply:** Read-only FTP inventory and background processing must distinguish missing directories from empty ones; do not infer registration state or write health files from LIST alone.
+
+## Egy közös tárhely
+
+A tulajdonos pontosítása: „egy tárhely van ami közös”.
+
+**Why:** A külön domainmappák hiányára feltett forrás-/tárhelykérdés
+félreérthetően másik tárhely szükségességét sugallta.
+
+**How to apply:** Az országos oldalaknál a meglévő közös Loopia-hozzáférésből
+indulj ki. Egy hiányzó domainmappa nem bizonyít másik tárhelyet: előbb az
+aliasokat, a domainbekötést és a tényleges HTTP/HTTPS-kiszolgálást ellenőrizd.
+Az országindítási korlátokat ez nem írja felül.

@@ -1,0 +1,22 @@
+🚨 COMPULSORY HOLDERING DIRECTIVE: DEPLOY DISCREET "ADRIAGROUP" SUPER-NEXUS WITH LIVE E-MAIL COUNTERS & ADMIN TERMINATION TOOLS
+Do not alter any active user registration seeders or the jobseeker slider components. You must APPEND a completely isolated, bulletproof control panel file named `admin/adriagroup-nexus.php` under the official authority token "ADRIAGROUP". This panel must be strictly locked via hardcoded credentials so that ONLY Mészáros László can gain entry.
+
+TECHNICAL SYSTEM & CONTROL SUITE REQUIREMENTS:
+
+1. THE LOGO DASHBOARD & LIVE UNREAD E-MAIL COUNTERS:
+- Render our verified official brand names strictly in FULL UPPERCASE typography using responsive visual blocks over our deep blue background blueprint layout with crisp white text and orange accents.
+- Display the logos side-by-side: "SZAKMESTER", "BERABER", "MASTERBUN", "MANITASPRO", and "MOJMAJSTOR".
+- Next to each brand logo, implement a dynamic live notification badge widget fetching real-time unread rows from the Loopia IMAP mailboxes (`mailcluster.loopia.se`). The badge must render as a high-visibility orange/red circle displaying the exact numeric count of incoming pending emails for that country node (e.g., [ 14 ]).
+
+2. THE "FULL CONTROL" ADMINISTRATIVE & TERMINATION PANELS:
+Build a strict 2-column management panel segmented cleanly by active host country variables:
+- COLUMN A — FŐ ADMIN MANAGER: Display strictly the unique primary Email addresses assigned to the Fő Admin role for each country. The SuperAdmin interface for this column must ONLY allow a single, absolute action: [DELETE / TOTAL TERMINATION] via secure PDO queries. This ensures no unauthorized back-end manipulation occurs behind the operator's back.
+- COLUMN B — MODERATOR MANAGER: Display active moderator registry rows. Moderators are permitted to perform daily email operations (Read, Write, and translation tracking), but the SuperAdmin retains overriding deletion tokens over their entire profile states.
+
+3. CENTRALIZED SINGLE & BULK HTML MAILING INTENT:
+- Incorporate a high-performance communication hub that allows the operator to select a specific country node and send:
+  * Option 1: A targeted direct email response to one single specific recipient email.
+  * Option 2: A massive bulk corporate broadcast to ALL registered master and worker users within that active country database pool simultaneously.
+- Every outgoing email packet processed through this nexus must utilize our secure `email-template.php` engine, automatically stitching the FULL UPPERCASE titles, direct calling phone shortcuts, social Messenger/TikTok links, and the critical Red-styled JOGI NYILATKOZAT (Legal Disclaimer) at the footer boundary.
+
+Deploy this absolute closed-circuit sovereign control infrastructure immediately. Secure all entry tokens and push the build patch now.
