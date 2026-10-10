@@ -20,3 +20,14 @@ Az infócsík a főmenü alatt maradjon, ne kerüljön a lábléc reklámzónáj
 **Why:** A tulajdonos külön kifogásolta a láblécben lévő infócsíkot, és jóváhagyta az eredeti helyének visszaállítását.
 
 **How to apply:** Az általános tájékoztatót ne kezeld hirdetésként pusztán a színe vagy a tartalomhoz közeli elhelyezése alapján. Tartalmát és admin-kezelését őrizd meg.
+
+A belépő segédscript cache-verziójának frissítése önmagában nem frissíti az éles
+React-bundle által később hozzáadott komponens-stíluslapot.
+
+**Why:** A célzott kategóriaslider-javításnál az éles bundle újrafordítás nélkül
+megmarad, ezért később a korábbi CSS-verziót is beszúrhatja. A helyi komponens
+új verziója nem bizonyítja, hogy az éles bundle ugyanazt a hivatkozást használja.
+
+**How to apply:** Kompatibilitási javításnál a saját, egyértelműen jelölt
+komponens-stíluslapok késői betöltését is igazítsd a jóváhagyott verzióhoz;
+ne módosíts általánosan minden stíluslapot és ne helyezd át a React DOM-elemeit.

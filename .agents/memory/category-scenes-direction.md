@@ -38,3 +38,14 @@ szakmanév szerepeljen, a végén: „és még több szakma a kategóriában”.
 
 **How to apply:** A nagy képen és a három választómezőn is felül legyen a
 kategórianév, alul a rövid felsorolás. A testvéroldalakon helyi nyelven szerepeljen.
+
+A kategóriák sliderén nagy felbontáson se legyenek üres kék sávok a képek között;
+a teljes képes rész igazodjon a többi oldal közös külső keretéhez.
+
+**Why:** A tulajdonos ismét jelezte, hogy a kategóriás részt kihagytuk az
+egységesítésből: „a slider nem elegge szeles kepekkel van es koztuk kek csik van
+a nagyobb felbontason”.
+
+**How to apply:** A tényleges kategóriaoldal sliderét külön is ellenőrizd nagy
+felbontáson, ne csak a főoldalt és az SOS-oldalt. Az üres sávokat méretezéssel
+szüntesd meg; a jóváhagyott összetett jelenetek fontos részei maradjanak teljesek.

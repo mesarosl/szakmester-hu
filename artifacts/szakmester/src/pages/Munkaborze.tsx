@@ -2,6 +2,7 @@ import { useState, useEffect, Fragment } from "react";
 import { ListingAdsAfter, useListingBanners } from "@/components/ads/BannerSlot";
 import { useSeo } from "@/hooks/useSeo";
 import { MunkaborzeExplainer } from "@/components/munkaborze/MunkaborzeExplainer";
+import { JobBoardHeroCopy } from "@/components/munkaborze/JobBoardHeroCopy";
 import { useListJobs, useCreateJob } from "@workspace/api-client-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -256,6 +257,7 @@ export function Munkaborze() {
 
   return (
     <div className="min-h-screen bg-gray-50">
+      <JobBoardHeroCopy />
       {/* ── Hero ── */}
       <div
         className="relative overflow-hidden py-14 px-4"
@@ -511,10 +513,10 @@ export function Munkaborze() {
         </div>
       </div>
 
-      <MunkaborzeExplainer />
+      <div id="munkaborze-guide"><MunkaborzeExplainer /></div>
 
       {/* ── Search + category filter bar ── */}
-      <div className="bg-white border-b shadow-sm">
+      <div className="bg-white border-b shadow-sm" id="hirdetesek">
         <div className="container mx-auto px-4 py-3 flex flex-wrap items-center gap-3">
           <div className="relative flex-1 min-w-[200px]">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />

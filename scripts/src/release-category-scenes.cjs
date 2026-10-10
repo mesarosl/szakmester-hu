@@ -7,6 +7,7 @@ const sites=[['szakmester','szakmester.hu'],['fachmeister','fachmeister.eu'],['m
  ['masterbun','masterbun.ro'],['dobrymistrz','dobrymistrz.pl'],['werkbijons','werkbijons.eu'],
  ['mastrolavoro','mastrolavoro.it']];
 const sharedFiles=['css/category-scenes-slider.css','js/category-scenes-slider.js'];
+let shellVersion;
 async function filesFor(dir){
  const folder='images/category-scenes/',manifest=JSON.parse(await fs.readFile('artifacts/'+dir+'/public/'+folder+'assets.json'));
  const images=new Set();
@@ -19,16 +20,23 @@ async function filesFor(dir){
 }
 function patchEntry(bytes){
  let html=bytes.toString();
+ html=html.replace(/(js\/platform-shell-v1\.js)(?:\?[^"'<> ]*)?/g,'$1?v='+shellVersion);
  if(html.includes('js/category-scenes-slider.js'))return Buffer.from(html.replace(
-   /(js\/category-scenes-slider\.js)(?:\?[^"'<> ]*)?/g,'$1?v=category-scenes-7'));
+   /(js\/category-scenes-slider\.js)(?:\?[^"'<> ]*)?/g,'$1?v=category-scenes-8'));
  if(!/<\/head>/i.test(html))throw Error('Cannot safely attach slider to reviewed HTML head');
  const shell=html.match(/(?:src|href)=["']([^"']*?)js\/platform-shell-v1\.js/);
  const prefix=shell?shell[1]:'/';
  return Buffer.from(html.replace(/<\/head>/i,
-   `<script defer src="${prefix}js/category-scenes-slider.js?v=category-scenes-7"></script>\n</head>`));
+    `<script defer src="${prefix}js/category-scenes-slider.js?v=category-scenes-8"></script>\n</head>`));
 }
 (async()=>{
  const live=process.argv.includes('--live');
+  shellVersion=(await fs.readFile('artifacts/szakmester/public/js/platform-shell-v1.js','utf8')).match(/platform-shell-v1\.css\?v=([a-zA-Z0-9_-]+)/)?.[1];
+  if(!shellVersion)throw Error('Shared public frame version required.');
+  const selection=process.argv.find(x=>x.startsWith('--site='));
+  if(live&&!selection)throw Error('Explicit --site country list required for live publication.');
+  const selected=selection?sites.filter(([,host])=>selection.slice(7).split(',').includes(host)):sites;
+  if(!selected.length||selection&&selection.slice(7).split(',').some(host=>!sites.some(([,known])=>host===known)))throw Error('Unknown country selection.');
  for(const [dir]of sites)for(const file of sharedFiles){
   const dest='artifacts/'+dir+'/public/'+file,bytes=await fs.readFile('artifacts/szakmester/public/'+file);
   if(dir!=='szakmester'){await fs.mkdir(path.dirname(dest),{recursive:true});await fs.writeFile(dest,bytes)}
@@ -59,7 +67,7 @@ function patchEntry(bytes){
   }finally{await c.remove(stage).catch(()=>{})}
  }
  try{
-  for(const [dir,host]of sites){
+   for(const [dir,host]of selected){
    const allFiles=await filesFor(dir);
    const releaseFiles=process.argv.includes('--layout-only')?sharedFiles:
     process.argv.includes('--logic-only')?['js/category-scenes-slider.js']:allFiles;
@@ -87,7 +95,7 @@ function patchEntry(bytes){
     protectedUnchanged:true,protectedCheck:protectedPaths.length?'before-after-sha256':'public-files-only-allowlist'});
    console.log(host+': '+(entries.length?'category slider assets and loader verified':'assets prepared; no existing public entry created')+'; existing search/data/admin unchanged.');
    c.close();
-   if(host!==sites[sites.length-1][1])c=await connect();
+    if(host!==selected[selected.length-1][1])c=await connect();
   }
   const out='.local/releases/category-scenes-'+Date.now();await fs.mkdir(out,{recursive:true});
   await fs.writeFile(out+'/receipt.json',JSON.stringify(receipt,null,2));console.log('Receipt: '+out+'/receipt.json');

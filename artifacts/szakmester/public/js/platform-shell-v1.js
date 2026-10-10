@@ -11,7 +11,7 @@
     sloganEngine.defer = true;
     document.head.appendChild(sloganEngine);
   }
-  var css = new URL('../css/platform-shell-v1.css?v=registered-footer-final', script.src);
+   var css = new URL('../css/platform-shell-v1.css?v=public-frame-1360-1', script.src);
   if (!document.querySelector('link[data-platform-shell-style]')) {
     var link = document.createElement('link');
     link.rel = 'stylesheet'; link.href = css.href;

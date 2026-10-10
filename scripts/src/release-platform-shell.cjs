@@ -3,11 +3,14 @@ const fs=require('node:fs/promises'),path=require('node:path'),crypto=require('n
 const {Readable,Writable}=require('node:stream'),ftp=require('../node_modules/basic-ftp');
 const sites=['szakmester.hu','fachmeister.eu','mojmajstor.eu','masterbun.ro','dobrymistrz.pl','werkbijons.eu','mastrolavoro.it'];
 const assets=['js/platform-shell-v1.js','css/platform-shell-v1.css','assets/fonts/sos-inter-latin.woff2','assets/fonts/sos-inter-latin-ext.woff2'];
-const tag='<script defer src="/js/platform-shell-v1.js?v=registered-footer-final"></script>';
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 async function read(c,p){const b=[];await c.downloadTo(new Writable({write(x,e,cb){b.push(x);cb()}}),p);return Buffer.concat(b)}
 async function main(){
   if(!process.argv.includes('--live'))throw Error('Explicit --live required');
+  const loader=await fs.readFile('artifacts/szakmester/public/js/platform-shell-v1.js','utf8');
+  const version=loader.match(/platform-shell-v1\.css\?v=([a-zA-Z0-9_-]+)/)?.[1];
+  if(!version)throw Error('Shared presentation cache version is required.');
+  const tag='<script defer src="/js/platform-shell-v1.js?v='+version+'"></script>';
   const dir='.local/releases/platform-shell-'+Date.now(),records=[],c=new ftp.Client(45000);
   async function publish(root,file,after,before){
     const remote=root+file,backup=path.join(dir,root.split('/')[1],file);
@@ -32,7 +35,7 @@ async function main(){
     const chosen=process.argv.find(x=>x.startsWith('--site='));
     for(const site of chosen?sites.filter(x=>chosen.slice(7).split(',').includes(x)):sites){
       const root='/'+site+'/public_html/',entry=await c.list(root);
-      for(const file of process.argv.includes('--js-only')?assets.filter(x=>x==='js/platform-shell-v1.js'):process.argv.includes('--entries-only')?assets.filter(x=>/\.(js|css)$/.test(x)):assets){
+      for(const file of process.argv.includes('--js-only')?assets.filter(x=>x==='js/platform-shell-v1.js'):process.argv.includes('--entries-only')||process.argv.includes('--no-fonts')?assets.filter(x=>/\.(js|css)$/.test(x)):assets){
         let before=null;try{before=await read(c,root+file)}catch(e){if(e.code!==550)throw e}
         await publish(root,file,await fs.readFile('artifacts/szakmester/public/'+file),before);
       }
@@ -40,12 +43,12 @@ async function main(){
       // Only existing HTML heads in presentation views. No auth or API controllers.
       const views=await c.list(root+'php/').catch(e=>{if(e.code===550)return [];throw e});
       const htmlFiles=entry.filter(x=>/^index\.(html|php)$/.test(x.name)).map(x=>x.name)
-        .concat(process.argv.includes('--entries-only')?[]:views.filter(x=>/view\.php$/.test(x.name)).map(x=>'php/'+x.name));
+        .concat(process.argv.includes('--entries-only')?[]:views.filter(x=>/view\.php$/.test(x.name)&&!/(admin|master-suite|dashboard)/i.test(x.name)).map(x=>'php/'+x.name));
       for(const file of htmlFiles){
         const before=await read(c,root+file),text=before.toString();
         if(!text.includes('</head>'))continue;
         const updated=text.includes('js/platform-shell-v1.js')
-          ? text.replace(/(platform-shell-v1\.js)\?[^"'<> ]*/g,'$1?v=registered-footer-final')
+          ? text.replace(/(platform-shell-v1\.js)(?:\?[^"'<> ]*)?/g,'$1?v='+version)
           : text.replace('</head>',tag+'\n</head>');
         const after=Buffer.from(updated);
         if(before.equals(after))continue;
@@ -56,14 +59,14 @@ async function main(){
       try{
         const before=await read(c,root+file);
         if(before.includes(Buffer.from('platform-shell-v1.js'))){
-          const after=Buffer.from(before.toString().replace(/(platform-shell-v1\.js)\?[^"'<> ]*/g,'$1?v=registered-footer-final'));
+          const after=Buffer.from(before.toString().replace(/(platform-shell-v1\.js)(?:\?[^"'<> ]*)?/g,'$1?v='+version));
           if(!before.equals(after))await publish(root,file,after,before);
         }else{
-          const loader='\n(function(){var s=document.currentScript;if(!document.querySelector(\'script[src*=\"platform-shell-v1.js\"]\')){var n=document.createElement(\"script\");n.src=new URL(\"platform-shell-v1.js?v=uniform-900-registered\",s.src).href;n.defer=true;document.head.appendChild(n)}})();\n';
-          await publish(root,file,Buffer.concat([before,Buffer.from(loader)]),before);
+          const hook='\n(function(){var s=document.currentScript;if(!document.querySelector(\'script[src*=\"platform-shell-v1.js\"]\')){var n=document.createElement(\"script\");n.src=new URL(\"platform-shell-v1.js?v='+version+'\",s.src).href;n.defer=true;document.head.appendChild(n)}})();\n';
+          await publish(root,file,Buffer.concat([before,Buffer.from(hook)]),before);
         }
       }catch(e){if(e.code!==550)throw e}
-      console.log(site+': public shell, existing HTML view hooks and both font files verified.');
+      console.log(site+': public shell and existing public HTML view hooks verified'+(process.argv.includes('--no-fonts')?' (font files unchanged).':', including both font files.'));
     }
     console.log('Receipt: '+dir+'/receipt.json');
   }finally{c.close()}

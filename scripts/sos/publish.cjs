@@ -7,6 +7,7 @@ const root='/szakmester.hu/public_html/';
 const files=['php/sos-core.php','php/sos-view.php','css/sos.css','js/sos.js','php/sos.php','sos-mentoszolgalat.php',
   'assets/images/sos-telefon-vizkar.webp','assets/images/sos-telefon-vizkar-small.webp',
   'assets/images/szakmester-magyarorszag-sos-csapjavitas-elegedett-csalad.webp','assets/images/szakmester-magyarorszag-sos-csapjavitas-elegedett-csalad-small.webp',
+  'assets/images/szakmester-magyarorszag-sos-harom-jelenet-csapjavitas.webp','assets/images/szakmester-magyarorszag-sos-harom-jelenet-csapjavitas-small.webp',
   'assets/fonts/sos-inter-latin.woff2','assets/fonts/sos-inter-latin-ext.woff2'];
 const protectedFiles=['.htaccess','php/admin.php','php/admin-controller.php','php/worker-account-core.php','php/master-account-service.php',
   'data/categories.json','data/masters.json','data/workers.json','admin-data/approved-masters.json'];
@@ -17,7 +18,8 @@ async function optional(c,p){try{return await read(c,p);}catch(e){if(e.code===55
   if(!process.argv.includes('--live'))throw Error('Explicit --live required.');
   const requested=process.argv.filter(x=>x.startsWith('--file=')).map(x=>x.slice(7));
   if(requested.some(p=>!files.includes(p)))throw Error('File is outside the SOS release allowlist.');
-  const targets=requested.length ? files.filter(p=>requested.includes(p)) : files;
+  // Explicit releases preserve dependency order supplied by the caller.
+  const targets=requested.length ? [...new Set(requested)] : files;
   const c=new ftp.Client(45000);
   await c.access({host:process.env.FTP_HOST,user:process.env.FTP_USER,password:process.env.FTP_PASSWORD,secure:true,secureOptions:{rejectUnauthorized:true}});
   await fs.mkdir(release,{recursive:true});

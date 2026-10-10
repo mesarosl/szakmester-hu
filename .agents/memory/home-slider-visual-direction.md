@@ -16,3 +16,12 @@ Az áthelyezett feliratok és sorszámok éles változatára később azt mondta
 **Why:** Asztali nézetben a lent elhelyezett kategórianév a fejléc és a látható képernyőmagasság miatt könnyen kicsúszik a szem elé kerülő területből.
 
 **How to apply:** Későbbi finomításnál tartsd meg a felül azonnal olvasható kategórianeveket és az alul másodlagos sorszámokat; külön ellenőrizd asztali és mobilnézetben.
+
+A Munkabörze képes magyarázó sliderét a főoldal első sliderének másolataként
+kérte a tulajdonos: teljesen azonos megjelenés, új tervezés nélkül.
+A jelenlegi képek egyelőre maradjanak; később a tulajdonossal együtt cseréljük ki őket.
+
+**Why:** Kifejezetten azt kérte: „ne tervezz csak másold át és cseréljük ki a képeket később együtt”.
+
+**How to apply:** A Munkabörze sliderének módosításánál őrizd meg a jóváhagyott
+főoldali szerkezetet és ne generálj vagy válassz önállóan új illusztrációkat.

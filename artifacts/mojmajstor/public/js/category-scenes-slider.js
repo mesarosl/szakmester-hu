@@ -7,7 +7,7 @@
   if (!script || !script.src) return;
   var scriptUrl = new URL(script.src, document.baseURI);
   var assets = new URL('../images/category-scenes/', scriptUrl);
-  var cssUrl = new URL('../css/category-scenes-slider.css?v=category-scenes-7', scriptUrl).href;
+  var cssUrl = new URL('../css/category-scenes-slider.css?v=category-scenes-8', scriptUrl).href;
   var imageCatalog = null;
   function sceneImage(filename) {
     var url = new URL(filename, assets);
@@ -22,6 +22,15 @@
     style.href = cssUrl;
     document.head.appendChild(style);
   }
+  // Existing live React bundles can append their older stylesheet after this
+  // public loader. Keep those marked links on the same reviewed layout version.
+  function syncReactStyles() {
+    document.querySelectorAll('link[data-category-scenes-style]').forEach(function (link) {
+      if (link.href !== cssUrl) link.href = cssUrl;
+    });
+  }
+  syncReactStyles();
+  new MutationObserver(syncReactStyles).observe(document.head, { childList: true });
 
   var catalog = {
     hu: {

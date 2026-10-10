@@ -55,7 +55,7 @@ body { margin: 0; background: #102b57; }
 .sos-app button, .sos-app input, .sos-app select, .sos-app textarea { font: inherit; }
 .sos-app button, .sos-app a, .sos-app input, .sos-app select, .sos-app textarea { -webkit-tap-highlight-color: transparent; }
 .sos-app button:focus-visible, .sos-app a:focus-visible, .sos-app input:focus-visible, .sos-app select:focus-visible, .sos-app textarea:focus-visible { outline: 3px solid rgba(230, 110, 46, .38); outline-offset: 2px; }
-.sos-shell { max-width: 1180px; margin: 0 auto; }
+.sos-shell { max-width: var(--platform-public-content-width, 1360px); margin: 0 auto; }
 
 .sos-header { height: 82px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(17, 37, 66, .13); }
 .sos-brand { color: inherit; text-decoration: none; }
@@ -305,6 +305,7 @@ body { margin: 0; background: #102b57; }
   color: var(--sos-ink);
   font-family: Inter, "Segoe UI", sans-serif;
 }
+body.sos-master-embedded .sos-shell { max-width: 1180px; }
 .sos-shell { background: var(--sos-paper); }
 .sos-header {
   min-height: 82px;
@@ -539,10 +540,27 @@ body { margin: 0; background: #102b57; }
   font-size: 11px;
 }
 .sos-footer-domain { color: #7f8998; }
+body:not(.sos-master-embedded) .sos-app {
+  padding-inline: var(--platform-public-content-gutter, clamp(16px, 2.4vw, 40px));
+}
 .sos-illustration {
   margin: 0;
   padding: 0 0 30px;
   background: var(--sos-paper);
+}
+.sos-illustration.sos-story-strip {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+.sos-illustration.sos-story-strip img {
+  width: 100%;
+  max-width: none;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  border-radius: 0;
 }
 .sos-illustration img {
   display: block;
@@ -556,6 +574,9 @@ body { margin: 0; background: #102b57; }
   border-radius: 4px;
 }
 .sos-illustration figcaption {
+  max-width: 72ch;
+  margin-inline: auto;
+  padding-inline: 16px;
   margin-top: 8px;
   color: #65748a;
   font-size: 11px;
@@ -611,7 +632,7 @@ body { margin: 0; background: #102b57; }
     text-decoration: none;
   }
   .sos-mobile-navigation nav a:hover { background: rgba(255,255,255,.1); color: #ffb56d; }
-  .sos-illustration { padding: 0 14px 22px; }
+  .sos-illustration:not(.sos-story-strip) { padding: 0 14px 22px; }
   .sos-illustration img { aspect-ratio: auto; }
   .sos-footer { padding: 32px 19px 20px; }
   .sos-footer-grid { grid-template-columns: 1fr 1fr; gap: 28px 20px; }

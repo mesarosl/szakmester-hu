@@ -59,3 +59,45 @@
 .platform-site-footer { margin-top: 24px; padding: 24px; background: #0b2147; color: #fff; }
 .platform-site-footer [data-platform-wordmark] { font-size: 24px; text-decoration: none; }
 .platform-site-footer p { margin: 16px 0 0; font-size: 12px; }
+
+/* Shared public content frame: one width for every national platform shell. */
+:root {
+  --platform-public-content-width: 1360px;
+  --platform-public-content-gutter: clamp(16px, 2.4vw, 40px);
+}
+
+:where(.container) {
+  max-width: var(--platform-public-content-width) !important;
+}
+
+:is(header.relative.z-50 > .mx-auto.flex.max-w-6xl, header .site-desktop-navigation > .mx-auto.flex.max-w-6xl) {
+  width: min(var(--platform-public-content-width), calc(100% - 2 * var(--platform-public-content-gutter)));
+  max-width: var(--platform-public-content-width) !important;
+  box-sizing: border-box;
+}
+
+footer :where(.container) {
+  width: min(var(--platform-public-content-width), calc(100% - 2 * var(--platform-public-content-gutter))) !important;
+  max-width: var(--platform-public-content-width) !important;
+}
+
+:is(.editorial-shell, .sn-wrap) {
+  width: min(var(--platform-public-content-width), calc(100% - 2 * var(--platform-public-content-gutter)));
+  max-width: var(--platform-public-content-width);
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+:where(.ws-wrap) {
+  width: min(var(--platform-public-content-width), calc(100% - 2 * var(--platform-public-content-gutter))) !important;
+  max-width: var(--platform-public-content-width) !important;
+  margin-inline: auto;
+}
+
+.sn-section:has(> .sn-wrap) { padding-inline: 0 !important; }
+
+body:not(.sos-master-embedded) .sos-shell {
+  width: 100%;
+  max-width: var(--platform-public-content-width);
+  margin-inline: auto;
+}

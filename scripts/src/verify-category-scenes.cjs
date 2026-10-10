@@ -13,8 +13,25 @@ const category='/szakember-kategoria-mester-kategoriak-mestersegek-leirasai';
   }
   const initial=await b.evaluate(`(()=>{const m=document.querySelector('.category-scenes');window.__sceneInput=[...document.querySelectorAll('input')].find(i=>/Keresés szakmára/.test(i.placeholder));window.__sceneInputParent=window.__sceneInput?.parentElement;return {count:document.querySelectorAll('.category-scenes').length,buttons:m?.querySelectorAll('.category-scenes__selector').length,images:[...m?.querySelectorAll('.category-scenes__selector img')||[]].every(i=>i.complete&&i.naturalWidth>0),beforeSearch:!!(m&&window.__sceneInput&&(m.compareDocumentPosition(window.__sceneInput)&Node.DOCUMENT_POSITION_FOLLOWING)),heading:m?.querySelector('h2').textContent}})()`);
   if(initial.count!==1||initial.buttons!==3||!initial.images||!initial.beforeSearch)throw Error('Three visible picture selectors / single mount / search order failed: '+JSON.stringify(initial));
-   const visible=await b.evaluate(`(()=>{const m=document.querySelector('.category-scenes'),r=m.getBoundingClientRect();return r.height>=620&&Math.abs(r.width-document.documentElement.clientWidth)<2&&Math.abs(r.left)<2&&document.documentElement.scrollWidth<=document.documentElement.clientWidth+1&&[...m.querySelectorAll('.category-scenes__selector')].every(button=>{const img=button.querySelector('img'),caption=button.querySelector('.category-scenes__selector-caption'),style=getComputedStyle(img);return Number(style.zIndex)>=0&&Number(style.opacity)>.7&&img.getBoundingClientRect().height>150&&!!button.querySelector('strong')?.textContent.trim()&&!!caption?.textContent.trim()&&caption.getBoundingClientRect().height>0})})()`);
-   if(!visible)throw Error('Homepage-sized frame / visible photo layers / category captions failed');
+   const visible=await b.evaluate(`(()=>{
+     const m=document.querySelector('.category-scenes'),r=m.getBoundingClientRect();
+     const pageWidth=document.documentElement.clientWidth;
+     const cap=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--platform-public-content-width'))||1360;
+     const gutter=Math.min(40,Math.max(16,innerWidth*.024));
+     const expected=Math.min(cap,pageWidth-2*gutter);
+     const feature=m.querySelector('.category-scenes__feature').getBoundingClientRect();
+     return r.height>=500&&Math.abs(r.width-expected)<2&&Math.abs(r.left-(pageWidth-expected)/2)<2
+       &&Math.abs(feature.width-feature.height)<1
+       &&document.documentElement.scrollWidth<=pageWidth+1
+       &&[...m.querySelectorAll('.category-scenes__selector')].every(button=>{
+         const img=button.querySelector('img'),caption=button.querySelector('.category-scenes__selector-caption'),style=getComputedStyle(img);
+         return Number(style.zIndex)>=0&&Number(style.opacity)>.7
+           &&img.getBoundingClientRect().height>150
+           &&!!button.querySelector('strong')?.textContent.trim()
+           &&!!caption?.textContent.trim()&&caption.getBoundingClientRect().height>0;
+       });
+   })()`);
+   if(!visible)throw Error('Shared public frame / square uncropped image / visible photo layers / category captions failed');
   for(const [index,label]of [[1,'Autó'],[2,'Egyéb'],[0,'Ház és lakás']]){
    await b.evaluate(`document.querySelectorAll('.category-scenes__selector')[${index}].click()`);
    await new Promise(r=>setTimeout(r,150));

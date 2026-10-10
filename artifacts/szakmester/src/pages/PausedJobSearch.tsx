@@ -7,6 +7,7 @@ import { CATEGORY_BASE_PATH } from "@/lib/category-paths";
 import { HU_SETTLEMENTS } from "@/lib/hu-settlements";
 import { JOB_BASE_PATH } from "@/lib/job-paths";
 import { JobPostingPresentation } from "@/components/home/JobPostingPresentation";
+import { JobBoardHeroCopy } from "@/components/munkaborze/JobBoardHeroCopy";
 import "./PausedJobSearch.css";
 
 const counties = [...new Set(HU_SETTLEMENTS.map((settlement) => settlement.county))]
@@ -99,7 +100,8 @@ export function PausedJobSearch() {
 
   return (
     <main className="job-search">
-      <div className="job-search__prelude"><JobPostingPresentation /></div>
+      <JobBoardHeroCopy />
+      <div className="job-search__prelude" id="job-guide"><JobPostingPresentation /></div>
       <header className="job-search__hero">
         <div className="job-search__container">
           <Link href={CATEGORY_BASE_PATH} className="job-search__back" data-testid="link-back-categories">
@@ -123,7 +125,7 @@ export function PausedJobSearch() {
       </header>
 
       <div className="job-search__container job-search__body">
-        <section className="job-search__panel" aria-labelledby="job-filters-title">
+        <section className="job-search__panel" id="job-search-filters" aria-labelledby="job-filters-title">
           <div className="job-search__panel-heading">
             <div className="job-search__title-wrap">
               <span className="job-search__title-icon"><SlidersHorizontal size={21} aria-hidden="true" /></span>
