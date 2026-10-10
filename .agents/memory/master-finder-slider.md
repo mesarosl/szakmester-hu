@@ -4,6 +4,12 @@ description: Jóváhagyott montázs, csoportok, képi és tájékoztatási elvá
 ---
 
 A Szakmesterek részben a már bevált nagy képes slider megjelenését kell követni.
+
+Betöltési hiba javításakor a tulajdonos által megnevezett oldal legyen a célpont. A legutóbbi pontosításában a Munkabörzét nevezte meg, nem a Mesterkeresőt.
+
+**Why:** A tulajdonos ismételten jelezte, hogy a Munkabörzén tapasztalta a hibát; az asszisztens tévesen a hasonló keresőcím alapján másik slidert választott.
+
+**How to apply:** A tulajdonos aktuális helymegjelölése elsőbbséget élvez a szövegegyezéssel és a korábbi javítás célpontjával szemben. A javítás eredményét azon az oldalon ellenőrizd, amelyet megnevezett.
 Három meglévő csoport: Ház és lakás, Autó, Egyéb. Az első csoportban tíz
 különböző, gyakori otthoni munka EGYETLEN NAGY MONTÁZSON szerepeljen,
 nem tíz külön váltakozó képen. A teljes montázs maradjon látható.

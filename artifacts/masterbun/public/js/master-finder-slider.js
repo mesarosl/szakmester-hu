@@ -212,6 +212,12 @@
   }
 
   function findFinderHero(doc) {
+    // The finder page exists before its asynchronously populated filters.
+    // Waiting for an input let the original title paint before the slider.
+    var finder = doc.querySelector && doc.querySelector('main.master-search, main[data-independent-master-filter="true"]');
+    if (finder && finder.parentElement && finder.querySelector('h1')) {
+      return { hero: finder, before: finder, input: finder.querySelector(searchSelector) };
+    }
     var headings = Array.prototype.slice.call(doc.querySelectorAll('h1'));
     for (var i = 0; i < headings.length; i++) {
       var heading = headings[i];
@@ -472,12 +478,15 @@
       return;
     }
     var key = languageKey(document, location.hostname, path);
-    attach(found, key, normalizeArt(window.__masterFinderArtManifest || {}, key));
+    var art = normalizeArt(window.__masterFinderArtManifest || {}, key);
+    if (art.length !== 3) return;
+    attach(found, key, art);
   }
 
   function schedule() {
-    if (scanTimer) window.clearTimeout(scanTimer);
-    scanTimer = window.setTimeout(update, 90);
+    // A MutationObserver callback runs after React commits and before paint.
+    // Debouncing all page mutations let the old finder appear first.
+    update();
   }
   function platformBrandUpdated() {
     if (activeMount) updateBrand(activeMount, activeMount.__masterFinderLanguage || languageKey(document, location.hostname, location.pathname + location.hash));
@@ -509,23 +518,30 @@
     if (scanTimer) window.clearTimeout(scanTimer);
     stopMount();
   }, { once: true });
-  fetch(new URL('assets.json', assetRoot).href)
+  function acceptManifest(manifest) {
+    var art = normalizeArt(manifest, 'hu');
+    var valid = ['home', 'auto', 'services'].every(function (name) {
+      var entry = manifest && manifest[name];
+      return entry && typeof entry.image === 'string' && typeof entry.small === 'string';
+    });
+    if (!valid || art.length !== 3 || art.some(function (entry) { return !entry.image || !entry.small; })) {
+      throw new Error('Invalid master finder artwork manifest');
+    }
+    window.__masterFinderArtManifest = manifest;
+    update();
+  }
+  // The release embeds the site's existing manifest: no extra request
+  // needs to finish before the first render. Older entries still fetch it.
+  var embeddedArt = script.getAttribute('data-master-finder-art');
+  if (embeddedArt) {
+    try { acceptManifest(JSON.parse(embeddedArt)); }
+    catch (error) { console.error('Master finder artwork invalid; existing search left unchanged:', error.message); }
+  } else fetch(new URL('assets.json', assetRoot).href)
     .then(function (response) {
       if (!response.ok) throw new Error('Master finder artwork manifest HTTP ' + response.status);
       return response.json();
     })
-    .then(function (manifest) {
-      var art = normalizeArt(manifest, 'hu');
-      var valid = ['home', 'auto', 'services'].every(function (name) {
-        var entry = manifest && manifest[name];
-        return entry && typeof entry.image === 'string' && typeof entry.small === 'string';
-      });
-      if (!valid || art.length !== 3 || art.some(function (entry) { return !entry.image || !entry.small; })) {
-        throw new Error('Invalid master finder artwork manifest');
-      }
-      window.__masterFinderArtManifest = manifest;
-      update();
-    })
+    .then(acceptManifest)
     .catch(function (error) {
       console.error('Master finder slider artwork unavailable; existing search left unchanged:', error.message);
     });

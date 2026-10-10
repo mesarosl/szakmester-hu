@@ -12,27 +12,47 @@ const sites = [
   ['dobrymistrz', 'dobrymistrz.pl'], ['werkbijons', 'werkbijons.eu'],
   ['mastrolavoro', 'mastrolavoro.it'],
 ];
-const version = 'master-finder-montage-3';
+const version = 'master-finder-first-paint-5';
 const sha = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
-function patchEntry(bytes) {
+function patchEntry(bytes, manifest, local = false) {
   let html = bytes.toString();
+  if (html.includes('<?php') && /__DIR__\s*\.\s*['"]\/index\.html['"]/.test(html)) return bytes;
   if (!/<\/head>/i.test(html)) return bytes;
-  if (html.includes('js/master-finder-slider.js')) {
-    return Buffer.from(html.replace(/(js\/master-finder-slider\.js)(?:\?[^"'<> ]*)?/g, '$1?v=' + version));
+  if (!manifest || !['home', 'auto', 'services'].every(name =>
+    typeof manifest[name]?.image === 'string' && typeof manifest[name]?.small === 'string')) {
+    throw Error('Validated existing country artwork required');
   }
-  const shell = html.match(/(?:src|href)=["']([^"']*?)js\/platform-shell-v1\.js/);
-  const prefix = shell ? shell[1] : '/';
-  return Buffer.from(html.replace(/<\/head>/i, `<script defer src="${prefix}js/master-finder-slider.js?v=${version}" data-master-finder-slider></script>\n</head>`));
+  html = html.replace(/<script\b[^>]*src=(["'])[^"']*js\/master-finder-slider\.js[^"']*\1[^>]*>\s*<\/script>\s*/gi, '');
+  html = html.replace(/<link\b[^>]*id=["']master-finder-slider-style["'][^>]*>\s*/gi, '');
+  // Vite rewrites public root URLs to the artifact base itself.
+  // %BASE_URL% here is prefixed twice by its HTML asset transformer.
+  const prefix = '/';
+  const data = JSON.stringify(manifest).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/'/g, '&#39;');
+  const bootstrap = `\n<link id="master-finder-slider-style" rel="stylesheet" href="${prefix}css/master-finder-slider.css?v=master-finder-3">\n<script async src="${prefix}js/master-finder-slider.js?v=${version}" data-master-finder-slider data-master-finder-art="${data}"></script>\n`;
+  return Buffer.from(html.replace(/(<head(?:\s[^>]*)?>)\s*/i, (_, head) => head + bootstrap));
 }
 async function release() {
-  if (!process.argv.includes('--live')) throw Error('Explicit --live is required');
+  const live = process.argv.includes('--live');
   const filter = process.argv.find(value => value.startsWith('--site='));
-  const selected = filter ? sites.filter(([, host]) => host === filter.slice(7)) : sites;
+  if (live && !filter) throw Error('Explicit active country selection required');
+  const selected = filter ? sites.filter(([, host]) => filter.slice(7).split(',').includes(host)) : sites.filter(([dir]) => dir !== 'mastrolavoro');
   if (!selected.length) throw Error('Unknown country');
+  if (selected.some(([dir]) => dir === 'mastrolavoro')) throw Error('Italy remains prelaunch');
+  for (const [dir] of sites.filter(([dir]) => dir !== 'mastrolavoro')) {
+    const publicDir = 'artifacts/' + dir + '/public/';
+    await fs.copyFile('scripts/master-finder-slider/master-finder-slider.js', publicDir + 'js/master-finder-slider.js');
+    const manifest = JSON.parse(await fs.readFile(publicDir + 'images/master-finder-scenes/assets.json', 'utf8'));
+    const entry = 'artifacts/' + dir + '/index.html';
+    const before = await fs.readFile(entry);
+    const after = patchEntry(before, manifest, true);
+    if (!before.equals(after)) await fs.writeFile(entry, after);
+  }
+  if (!live) { console.log('Six preview entries mirrored; no live transfer.'); return; }
   const backup = await fs.mkdtemp('/tmp/master-finder-release-');
   await fs.chmod(backup, 0o700);
   const receipt = [];
   for (const [dir, host] of selected) {
+    console.log('Preparing existing finder: ' + host);
     const client = await connect();
     const root = '/' + host + '/public_html/';
     async function optional(file) {
@@ -76,10 +96,13 @@ async function release() {
       }
       const publicDir = 'artifacts/' + dir + '/public/';
       const folder = 'images/master-finder-scenes/';
+      const remoteManifest = await optional(folder + 'assets.json');
+      if (!remoteManifest) throw Error('Existing country artwork manifest missing: ' + host);
+      const manifest = JSON.parse(remoteManifest.toString());
       const names = (await fs.readdir(publicDir + folder)).filter(name => /^[a-z0-9-]+\.(?:webp|json)$/.test(name));
       if (!names.includes('assets.json') || names.length < 7) throw Error('Incomplete optimized montage assets: ' + dir);
       // Allowlist contains only the new public resources; never write stored data.
-      const resources = process.argv.includes('--layout-only')
+      const resources = process.argv.includes('--logic-only') ? ['js/master-finder-slider.js'] : process.argv.includes('--layout-only')
         ? ['css/master-finder-slider.css', 'js/master-finder-slider.js']
         : [...names.map(name => folder + name), 'css/master-finder-slider.css', 'js/master-finder-slider.js'];
       for (const file of resources) {
@@ -97,12 +120,12 @@ async function release() {
         for (const extension of ['html', 'php']) {
           const file = entry.name + '/index.' + extension;
           const before = await optional(file);
-          if (before) await deploy(file, patchEntry(before), before);
+          if (before) await deploy(file, patchEntry(before, manifest), before);
         }
       }
       for (const file of entries) {
         const before = await optional(file);
-        if (before) await deploy(file, patchEntry(before), before);
+        if (before) await deploy(file, patchEntry(before, manifest), before);
       }
       console.log(host + ': new montages, slider and existing public entries readback verified; no admin/data/auth writes.');
     } finally { client.close(); }
