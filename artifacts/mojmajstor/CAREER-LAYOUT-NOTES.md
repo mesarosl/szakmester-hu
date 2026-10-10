@@ -1,5 +1,7 @@
 # Karrierfelület elrendezése
 
+Kategóriafejléc: közös három képes slider a meglévő kereső előtt; a szerb latin/cirill és horvát kontextus saját feliratokat használ. Kézi/automatikus váltás, szüneteltetés és csökkentett mozgás támogatása; a kategóriák, leírások és keresőállapot megmaradnak.
+
 Hét hivatalos ruhaszínkártya az admin/moderátor közös tábláján: WHITE/GREEN/BLUE/GREY/BLACK/YELLOW/ORANGE. Sötét színek: white-orange szlogenes pack; white/yellow: orange-blue pack; orange: új black-white pack fekete natív nagybetűs szlogennel. Minden meglévő letöltés megmarad.
 
 A legújabb kötelező mátrix: MOJMAJSTOR® — DA, RADIMO ZAJEDNO! (.RS és meglévő .EU külön képcsomag); horvátul DA, RADIMO SKUPA! (.HR). A szövegek teljesen nagybetűsek. Az országos admin/moderátor saját HTTP_HOST-kontextusú, hash-ellenőrzött képeket kap; nincs magyar fallback.

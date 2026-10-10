@@ -1,5 +1,7 @@
 # Karrierfelület elrendezése
 
+Kategóriafejléc: a kereső fölött három képes, automatikusan és kézzel váltható rész (Ház és lakás / Autó / Egyéb). A ház képe bádogosmunkát, burkolást, festést, redőnyszerelést és ablaktisztítást; az autós gumicserét és kipufogószerelést; az egyéb közös tanulást, gyermekfelügyeletet és kutyagondozást mutat. A kereső és kategóriatartalom változatlan, a nagy kép nem vágja le az összetett jelenetet.
+
 Ruhaszín-bővítés: pontosan WHITE, GREEN, BLUE, GREY, BLACK, YELLOW, ORANGE választó. A fekete/kék/zöld/szürke a szlogenes dark, a fehér/sárga a szlogenes light képet tölti le. A `szakmester_on_orange_fabric.png` fekete SZAK, fehér MESTER és alatta fekete DOLGOZZUNK EGYÜTT! feliratot ad narancssárga ruhához. A meglévő letöltések és moderátori útvonal megmaradnak.
 
 A legújabb kötelező arculati mátrix felülírja a korábbi szlogenírásmódokat: SZAKMESTER® — DOLGOZZUNK EGYÜTT!. Minden szlogen nagybetűs; a központi tár 48 átlátszó PNG-t tartalmaz, külön .RS/.EU, horvát és osztrák kontextussal. Csak aktuális metaadat és SHA256-egyezés enged letöltést.

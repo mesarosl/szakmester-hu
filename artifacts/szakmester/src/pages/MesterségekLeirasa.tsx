@@ -6,6 +6,7 @@ import { useCategoryGroups } from "@/lib/categories-live";
 import { CATEGORY_BASE_PATH, categoryPath } from "@/lib/category-paths";
 import { CategoryGlyph, CategoryGroupGlyph } from "@/components/categories/CategoryGlyph";
 import { ContextualRoutes } from "@/components/categories/ContextualRoutes";
+import { CategoryScenesSlider } from "@/components/categories/CategoryScenesSlider";
 
 interface CategoryPage {
   id: number;
@@ -90,6 +91,7 @@ export function MesterségekLeirasa() {
           <p className="text-white/70 text-lg max-w-2xl mx-auto">
             Részletes leírások minden szakmáról. Tudja meg, mit csinálnak, mikor hívja őket, és mire számítson.
           </p>
+          <CategoryScenesSlider />
           <div className="mt-6 max-w-xl mx-auto relative">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
             <input

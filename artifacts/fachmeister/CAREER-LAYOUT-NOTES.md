@@ -1,5 +1,7 @@
 # Karrierfelület elrendezése
 
+Kategóriafejléc: közös három képes slider (Haus & Wohnung / Auto / Sonstiges) a meglévő kereső előtt; natív német feliratok, kézi/automatikus váltás, szüneteltetés és csökkentett mozgás támogatása. A kategóriák, leírások és keresőállapot megmaradnak.
+
 Hét hivatalos ruhaszínkártya az admin/moderátor közös tábláján: WHITE/GREEN/BLUE/GREY/BLACK/YELLOW/ORANGE. Sötét színek: white-orange szlogenes pack; white/yellow: orange-blue pack; orange: új black-white pack fekete natív nagybetűs szlogennel. Minden meglévő letöltés megmarad.
 
 A legújabb kötelező mátrix: FACHMEISTER® — ARBEITEN WIR ZUSAMMEN!; osztrák kontextusban PACKEN WIR'S GEMEINSAM AN!. Az országos admin/moderátor saját hostja négy igazolt PNG-változatát kapja, ugyanazzal a meglévő belépéssel. Régi, azonos méretű kép nem letöltési tartalék.

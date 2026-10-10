@@ -1,5 +1,7 @@
 # Karrierfelület elrendezése
 
+Kategóriafejléc: közös három képes slider natív olasz feliratokkal előkészítve; nem aktivál új nyilvános oldalt. Meglévő éles publikus belépő hiányában a képfájlok feltöltése önmagában nem bizonyítja a megjelenést.
+
 Hét hivatalos ruhaszínkártya a meglévő logótári modulban: WHITE/GREEN/BLUE/GREY/BLACK/YELLOW/ORANGE. Sötét színek: white-orange szlogenes pack; white/yellow: orange-blue pack; orange: új black-white pack fekete natív nagybetűs szlogennel. Minden meglévő letöltés megmarad; új admin nem aktiválódik.
 
 A legújabb kötelező mátrix: MASTROLAVORO® — LAVORIAMO INSIEME!, teljesen nagybetűsen. Négy átlátszó, 4200 pixeles, 300 dpi-s változat készül a meglévő olasz gyökérhez; a publikációs/országindítási korlátokat ez nem módosítja. FTP-egyezés önmagában nem éles HTTP-bizonyíték.

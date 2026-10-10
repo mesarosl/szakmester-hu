@@ -3,6 +3,18 @@ name: Loopia upload baseline
 description: Compare live PHP and frontend assets to the reviewed release baseline rather than assuming the current workspace is live.
 ---
 
+## Külön országos katalógusbelépők
+
+A központi index betöltőjének frissítése nem feltétlenül érinti az országos
+kategóriaoldalt: a román és lengyel katalógus külön könyvtári belépőt szolgálhat ki.
+
+**Why:** Az éles katalógus HTML-je más scriptlistát használt, mint a feltöltött
+gyökérindex; a sikeres FTP-ellenőrzés mellett a slider ezért nem jelent meg.
+
+**How to apply:** A céloldal tényleges HTTP-válaszából és renderelt DOM-jából
+állapítsd meg a kiszolgált belépőt. Csak a már létező katalógusbelépőt módosítsd,
+ne új országos vagy publikus oldalt hozz létre.
+
 Before replacing a live Loopia PHP file, compare its contents with the **reviewed pre-change version**, not automatically with the current Git HEAD.
 
 A workspace restart invalidates assumptions about temporary release manifests, receipts and private audit evidence.

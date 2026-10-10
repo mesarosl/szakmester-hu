@@ -26,6 +26,7 @@
 - [Mesterhirdetések csomagjogosultsága](master-ads-entitlement.md) — a hirdetés közzététele tárolt mesterfiók-csomagszinttől függjön, ne hirdetésenkénti kézi igazolástól.
 - [Loopia adminjelszó forgatása](loopia-admin-rotation.md) — korábbi admin PHP-verzió visszatöltése újra érvényessé teheti a régi, nyilvánossá vált jelszót; éles visszaállításnál külön ellenőrzés kell.
 - [Főoldali slider vizuális iránya](home-slider-visual-direction.md) — az öt gyors menüpont mindegyike legyen képes és olvasható; a sötét, függőleges feliratú oszlopok nem feleltek meg.
+- [Kategóriák képes fejléce](category-scenes-direction.md) — a kereső fölött három munka közbeni jelenet; a nagy képen minden kért tevékenység látszódjon.
 - [Vite HTML asset paths](slides-html-asset-paths.md) — HTML-ben a %BASE_URL% kétszeres útvonalat adhat; favicon és webmanifest tényleges kiszolgált URL-jét ellenőrizd.
 - [Loopia útmutatók elrendezése](legacy-guide-layout.md) — éles DOM-ellenőrzés kell; kategóriaoldalon a leírás és a lista előzze meg a kiegészítő útmutatót.
 - [Szakmester regisztráció](registration-role-methods.md) — e-mailes azonosítás, privát piszkozat és csomagfüggő országos adatlap; a publikus aktiválás külön lépés, először csak a magyar folyamat.

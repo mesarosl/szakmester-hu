@@ -1,5 +1,7 @@
 # Karrierfelület elrendezése
 
+Kategóriafejléc: közös három képes slider (Casă și locuință / Auto / Altele) a meglévő kereső előtt; a külön /categorii/ belépő is megkapja a betöltőt. Kézi/automatikus váltás és szüneteltetés; a román kategóriák, leírások, csoportszűrők és keresőállapot megmaradnak.
+
 Hét hivatalos ruhaszínkártya az admin/moderátor közös tábláján: WHITE/GREEN/BLUE/GREY/BLACK/YELLOW/ORANGE. Sötét színek: white-orange szlogenes pack; white/yellow: orange-blue pack; orange: új black-white pack fekete natív nagybetűs szlogennel. Minden meglévő letöltés megmarad.
 
 A legújabb kötelező mátrix: MASTERBUN® — HAI SĂ LUCRĂM ÎMPREUNĂ!, teljesen nagybetűsen. A masterbun.ro meglévő domain megmarad a kért mesterbun.ro explicit aliasaként. Az országos admin/moderátor saját hostja négy hash-ellenőrzött PNG-változatát kapja.
