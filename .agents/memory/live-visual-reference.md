@@ -11,6 +11,12 @@ Az országos felületek teljes vizuális egyezőségénél a renderelt éles mag
 
 ## Betöltés és auditbizonyíték
 
+Slider vagy utólagos megjelenítési réteg átadásánál a beállt oldalkép mellett a friss, gyorsítótár nélküli első kirajzolást is ellenőrizd.
+
+**Why:** A végső képernyőképen és a működési próbákon megfelelő Munkabörze-slider későn betöltött stíluslappal mégis utólag ugrott be; ezt a tulajdonos észlelte.
+
+**How to apply:** Mérd a stíluslap kérésének kezdetét és a slider jelenlétét a főtartalom első megjelenési képkockájában. A fejléc későbbi elmozdulását különítsd el a slider késői beillesztésétől; a beállt screenshot nem betöltési bizonyíték.
+
 Kategóriaoldal hiányát csak a végső útvonal és a tartalom betöltése után állapítsd meg. Egy böngészőlapon ne induljanak párhuzamos navigációk. A HTTP 200 és a helyes canonical önmagában nem bizonyítja a megjelenő törzsszöveget.
 
 **Why:** Az éles összehasonlítás korai magyar pillanatfelvételei csak fejlécet/láblécet mutattak, és navigációs ütközések is előfordultak. Stabil betöltéssel a gyanús kategóriák címe és tartalma megjelent.

@@ -5,6 +5,12 @@ description: Compare live PHP and frontend assets to the reviewed release baseli
 
 ## Külön országos katalógusbelépők
 
+A Loopia PHP-kapujában található első szó szerinti `<head>` lehet idézőjeles hibaválasz, nem a rendes oldal belépője.
+
+**Why:** A magyar éles kapu a normál oldalt külön HTML-ből olvassa; a nyers PHP-ban először egy 503-as sablon szerepel. A HTML-bootstrap beillesztése ide nem gyorsítja a rendes oldalt, és megtörheti a PHP idézőjeleit.
+
+**How to apply:** Feltöltés előtt állapítsd meg, honnan származik a rendes HTML. HTML-t olvasó kapunál a tényleges HTML-belépőt frissítsd, a kaput és hibaválaszait hagyd változatlanul; a közvetlen PHP-sablon jelöltjét mindig linteld.
+
 A központi index betöltőjének frissítése nem feltétlenül érinti az országos
 kategóriaoldalt: a román és lengyel katalógus külön könyvtári belépőt szolgálhat ki.
 

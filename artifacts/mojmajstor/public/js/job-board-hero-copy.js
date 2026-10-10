@@ -4,7 +4,8 @@
   "use strict";
   if (window.__JOB_BOARD_HERO_COPY_SCRIPT_V1__) return;
   window.__JOB_BOARD_HERO_COPY_SCRIPT_V1__ = true;
-  const assetRoot = new URL("../", document.currentScript.src);
+  const loader = document.currentScript;
+  const assetRoot = new URL("../", loader.src);
   const asset = (file) => new URL(file, assetRoot).href;
   const routeLocales = new Map([
     ["/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok", "hu"],
@@ -20,6 +21,13 @@
     ["hero-masters.jpg", "Szakemberek közösen néznek át egy tervrajzot a műhelyben"],
     ["hero-shop.jpg", "Asztalos munkája és szerszámai egy műhelyben"],
   ];
+  const imageFiles = loader.dataset.heroCopyImages
+    ? JSON.parse(loader.dataset.heroCopyImages) : photos.map(([file]) => file);
+  if (!Array.isArray(imageFiles) || imageFiles.length !== photos.length ||
+      imageFiles.some((file, index) => file !== photos[index][0] &&
+        file !== photos[index][0].replace(/^hero-/, "country-hero-"))) {
+    throw new Error("Invalid job-board hero image inventory");
+  }
   const locales = {
     hu: {
       kicker: "Munkabörze / Hogyan működik?", title: "Így haladna a munka.", columns: "A folyamat lépései",
@@ -175,13 +183,16 @@
     const railProgress = node("span");
     rail.append(railProgress);
     const right = node("div", "direction-hero__right");
+    const columnArt = [];
     const imageNodes = photos.map(([file, alt], index) => {
       const image = node("img", "direction-hero__image");
-      image.src = asset(`images/${file}`);
+      image.src = asset(`images/${imageFiles[index]}`);
+      image.decoding = "async";
       image.addEventListener("error", () => {
         if (image.dataset.countryFallback) return;
         image.dataset.countryFallback = "1";
         image.src = asset(`images/${file.replace(/^hero-/, "country-hero-")}`);
+        if (columnArt[index]) columnArt[index].style.backgroundImage = `url("${image.src}")`;
       });
       image.alt = index === 0 ? (locales[locale()]?.steps[index][0] || alt) : "";
       image.loading = index === 0 ? "eager" : "lazy";
@@ -243,8 +254,10 @@
       button.setAttribute("aria-label", `${step[0]} — ${language.columns}`);
       button.setAttribute("aria-current", index === 0 ? "step" : "false");
       const art = node("span", "direction-hero__column-art");
-      const countryName = photos[index][0].replace(/^hero-/, "country-hero-");
-      art.style.backgroundImage = `url("${asset(`images/${photos[index][0]}`)}"), url("${asset(`images/${countryName}`)}")`;
+      // Reuse the same URL as the large image. CSS layers are not fallbacks:
+      // two background URLs download both images even when the first succeeds.
+      art.style.backgroundImage = `url("${imageNodes[index].src}")`;
+      columnArt.push(art);
       art.style.setProperty("--tile-zoom-idle", "1.08");
       art.style.setProperty("--tile-zoom-start", "1");
       art.style.setProperty("--tile-zoom-end", "1.1");
@@ -342,18 +355,14 @@
     main.insertBefore(panel, main.firstChild);
   }
 
-  let scheduled = false;
-  const schedule = () => {
-    if (scheduled) return;
-    scheduled = true;
-    requestAnimationFrame(() => { scheduled = false; mount(); });
-  };
+  // Mutation callbacks run after React's DOM commit but before the next paint.
+  // A later animation-frame insertion makes already-visible content jump.
+  const schedule = () => mount();
   const start = () => {
-    new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
+    new MutationObserver(schedule).observe(document.documentElement, { childList: true, subtree: true });
     addEventListener("hashchange", schedule);
     addEventListener("popstate", schedule);
     schedule();
   };
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
-  else start();
+  start();
 })();

@@ -6,8 +6,18 @@ const { Readable } = require('node:stream');
 const { execFileSync } = require('node:child_process');
 const { connect, download } = require('./official-country-mirror.cjs');
 const sha = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
-const version = 'job-board-hero-copy-2';
+const version = 'job-board-hero-copy-3';
 const files = ['css/job-board-hero-copy.css', 'js/job-board-hero-copy.js'];
+const photoNames = ['hero-carpenter.jpg', 'hero-garden.jpg', 'hero-jobseeker.jpg', 'hero-masters.jpg', 'hero-shop.jpg'];
+function imageInventory(names) {
+  const available = new Set(names);
+  return photoNames.map(file => {
+    if (available.has(file)) return file;
+    const fallback = file.replace(/^hero-/, 'country-hero-');
+    if (available.has(fallback)) return fallback;
+    throw Error('Existing job-board photo missing: ' + file);
+  });
+}
 const sites = [
   ['szakmester', 'szakmester.hu', 'munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok'],
   ['fachmeister', 'fachmeister.eu', 'jobborse'],
@@ -17,15 +27,19 @@ const sites = [
   ['werkbijons', 'werkbijons.eu', 'klussenmarkt'],
   ['mastrolavoro', 'mastrolavoro.it', 'borsa-lavori'],
 ];
-function patch(bytes, local = false) {
+function patch(bytes, local = false, images = photoNames) {
   let html = bytes.toString();
-  if (html.includes('js/job-board-hero-copy.js')) {
-    html = html.replace(/(js\/job-board-hero-copy\.js)(?:\?[^"'<> ]*)?/g, '$1?v=' + version);
-  } else {
-    if (!/<\/head>/i.test(html)) throw Error('Existing public HTML head required');
-    const prefix = local ? '%BASE_URL%' : '/';
-    html = html.replace(/<\/head>/i, `<script defer src="${prefix}js/job-board-hero-copy.js?v=${version}"></script>\n</head>`);
-  }
+  // The PHP gate reads the public HTML entry. Its literal <head> belongs
+  // to an error response inside a quoted PHP string, not the normal page.
+  if (html.includes('<?php') && /__DIR__\s*\.\s*['"]\/index\.html['"]/.test(html)) return bytes;
+  if (!/<head(?:\s[^>]*)?>/i.test(html)) throw Error('Existing public HTML head required');
+  html = html.replace(/<script\b[^>]*src=(["'])[^"']*js\/job-board-hero-copy\.js[^"']*\1[^>]*>\s*<\/script>\s*/gi, '');
+  html = html.replace(/<link\b[^>]*data-job-board-hero-copy-css[^>]*>\s*/gi, '');
+  const prefix = local ? '%BASE_URL%' : '/';
+  // Discover styles and the loader before the legacy bundle, not after paint.
+  const inventory = JSON.stringify(images).replace(/"/g, '&quot;');
+  const bootstrap = `\n<link rel="stylesheet" data-job-board-hero-copy-css="1.0.0" href="${prefix}css/job-board-hero-copy.css?v=1.0.0">\n<script async data-hero-copy-images="${inventory}" src="${prefix}js/job-board-hero-copy.js?v=${version}"></script>\n`;
+  html = html.replace(/(<head(?:\s[^>]*)?>)\s*/i, (_, head) => head + bootstrap);
   return Buffer.from(html);
 }
 (async () => {
@@ -42,8 +56,12 @@ function patch(bytes, local = false) {
       const bytes = await fs.readFile('artifacts/szakmester/public/' + file);
       if (dir !== 'szakmester') await fs.writeFile('artifacts/' + dir + '/public/' + file, bytes);
     }
+    // Italy has no public job-board photo inventory and remains prelaunch.
+    // Mirror the compatibility source only; do not activate its bootstrap.
+    if (dir === 'mastrolavoro') continue;
     const entry = 'artifacts/' + dir + '/index.html';
-    const before = await fs.readFile(entry), after = patch(before, true);
+    const images = imageInventory(await fs.readdir('artifacts/' + dir + '/public/images'));
+    const before = await fs.readFile(entry), after = patch(before, true, images);
     if (!before.equals(after)) await fs.writeFile(entry, after);
   }
   if (!live) { console.log('Seven previews mirrored; no live changes.'); return; }
@@ -79,6 +97,7 @@ function patch(bytes, local = false) {
     }
     try {
       console.log('Preparing existing public root: ' + host);
+      const images = imageInventory((await c.list(root + 'images/')).map(file => file.name));
       const protectedFiles = logicOnly ? [] : ['admin/index.php', 'moderator/index.php', 'php/admin-controller.php',
         'admin-data/admin-credentials.php', 'admin-data/approved-masters.json', 'data/masters.json',
         'data/categories.json', 'data/category-pages.json'];
@@ -94,7 +113,7 @@ function patch(bytes, local = false) {
         if (await optional(file)) entries.push(file);
       }
       if (!entries.length) throw Error('No existing public entry for ' + host);
-      for (const file of entries) await deploy(file, patch(await download(c, root + file)));
+      for (const file of entries) await deploy(file, patch(await download(c, root + file), false, images));
       for (const [file, expected] of baseline) {
         const bytes = await optional(file);
         if ((bytes ? sha(bytes) : null) !== expected) throw Error('Protected content changed');
