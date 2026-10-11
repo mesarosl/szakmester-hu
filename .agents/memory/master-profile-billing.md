@@ -15,6 +15,28 @@ A tulajdonos a zöld „KISZÁMLÁZVA” jelzést a számlázási adatok sikeres
 
 **How to apply:** A kezelőfelületen ezt a jelentést világosan jelezd. A zöld státuszból ne állíts ki jogi számlaigazolást, és ne következtess fizetésre vagy címzetti kézbesítésre.
 
+## Csomagválasztás előtti számlázási tájékoztatás
+
+A tulajdonos azt kéri, hogy a jelentkező a csomagválasztás előtt
+fogadja el a számlázási tájékoztatást is: a vállalkozás elindításakor
+majd számlát kap. Az üzemeltető vállalkozás elindítását
+„600 hirdetés után” írta le.
+Az indulási küszöb országonként értendő: az adott országban
+600 hirdetés, nem a teljes hálózatban összesen 600.
+
+**Why:** A tulajdonos kifejezetten az előzetesen elfogadandó feltételek
+közé kérte ezt a tájékoztatást.
+Az indulási küszöb pontosításakor az „Az adott országban 600 hirdetés”
+lehetőséget választotta.
+
+**How to apply:** A vállalkozás elindításának 600-as küszöbe és az
+országonkénti 600 ajándék Profi keret nem automatikusan azonos szabály.
+Az indulási küszöböt országonként kezeld; még pontosítandó,
+mely megjelenések számítanak bele. Ne állítsd, hogy a
+hat hónapos ajándék automatikusan fizetőssé vagy visszamenőleg
+kiszámlázhatóvá válik. A végleges számlázási szöveg a tisztázott
+díjakhoz és tényleges számlakiállítási feltételekhez igazodjon.
+
 ## Központi tulajdonosi helyettesítés
 
 A számlázási részek maradjanak az országos oldalakon is. Az ADRIA felületén a számlázás külön új kategóriában jelenjen meg, hogy a tulajdonos átvehesse az irányítást, ha a főadmin kiesik. Ez minden jelenlegi és elkövetkező oldalra vonatkozik.

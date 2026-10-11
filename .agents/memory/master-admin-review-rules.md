@@ -70,3 +70,42 @@ igazolása még egyeztetendő. A korábbi, hazai címmel történő külföldi
 hirdetés lehetőségét ez nem szünteti meg: ne követelj minden külföldi
 megjelenéshez helyi céget. Külön cég megadása önmagában nem engedély
 új ajándékcsomagra, országindításra vagy nyilvános aktiválásra.
+
+## Viselkedési kódex, felfüggesztés és kizárás
+
+A tulajdonos szabályszegés miatti kizárási lehetőséget is kér:
+a regisztrációs adathibák öt indokától külön öt viselkedési indok,
+valamint saját adminisztrátori indoklási lehetőség szükséges.
+Példaként a viselkedési kódex megsértését és az el nem végzett munka
+gyanúját említette. A jóváhagyott öt indok:
+
+1. **Vállalt munka el nem végzése vagy félbehagyása** – megalapozott
+   bejelentés szerint a mester nem teljesítette a vállalását.
+2. **Súlyosan hibás vagy veszélyes munkavégzés** – dokumentált probléma,
+   amelynek rendezését a mester megtagadja.
+3. **Előleggel vagy fizetéssel kapcsolatos visszaélés** – például pénzt
+   vett át, de nem teljesített, és nem rendezi a helyzetet.
+4. **Hamis adatok vagy megtévesztő hirdetés** – például más vállalkozásnak
+   adja ki magát, vagy más munkáját saját referenciaként mutatja be.
+5. **Fenyegetés, zaklatás vagy sértő viselkedés** – a megrendelőkkel,
+   más mesterekkel vagy az oldal munkatársaival szemben.
+
+A hatodik lehetőség **Egyéb, egyedileg indokolt kódexsértés**.
+Itt az admin írja le a konkrét történteket, a megsértett szabályt
+és az intézkedés indokát.
+
+A kódexet és a csomag feltételeit a csomagválasztás előtt kell elfogadnia
+a jelentkezőnek; elfogadás nélkül ne léphessen a csomagválasztásra.
+
+**Why:** A tulajdonos kifejezetten öt ilyen indokot és egy saját
+indoklási lehetőséget kért, előzetes feltétel-elfogadással.
+Az öt javasolt kódexsértési indokot és a saját részletes indoklási
+lehetőséget az „Igen, ezek legyenek” válasszal kifejezetten jóváhagyta.
+
+**How to apply:** Ne keverd össze a javítható regisztrációs adathibát
+a viselkedési intézkedéssel. Az egyedi indok konkrét kódexsértésről
+szóljon, ne indokolás nélküli általános kizárási felhatalmazás legyen.
+A puszta gyanút ne írd bizonyított el nem végzett munkának vagy csalásnak.
+A gyanú kivizsgálásához javasolt ideiglenes felfüggesztés és a végleges
+kizárás feltételei még egyeztetendők. Ez a követelményegyeztetés
+nem utasítás működő fiókok mostani kizárására.
