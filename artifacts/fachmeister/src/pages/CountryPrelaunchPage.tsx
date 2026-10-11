@@ -15,24 +15,25 @@ export function CountryPrelaunchPage({ page }: { page: "meisteranzeigen" | "webs
     document.documentElement.lang = locale;
     return () => { document.documentElement.lang = "de"; };
   }, [locale]);
-  const title = ads ? "Meisteranzeigen" : "Webshop";
+  const shopTitle = "Online-Marktplatz und Vermietung";
+  const title = ads ? "Meisteranzeigen" : shopTitle;
   const description = ads
     ? `Informationen zu Meisteranzeigen für ${market}. Öffentliche Anzeigen und Einreichungen sind derzeit pausiert.`
-    : `Der Fachmeister-Webshop für ${market} ist noch nicht eröffnet. Es sind keine Produkte oder Preise verfügbar.`;
+    : `Der Fachmeister-Bereich für Online-Marktplatz und Vermietung in ${market} ist noch nicht eröffnet. Es sind keine Produkte oder Preise verfügbar.`;
   useSeo({ title: `${title} · ${market} | Fachmeister`, description, canonical: `/${country}/${page}` });
   const destinations = [
     ["Fachbetriebssuche", countryPath(country, "/masters-search")],
     ["Aufträge & Jobs", countryPath(country, "/jobs")],
     ["Arbeitssuchende", countryPath(country, "/worker-search")],
     ["Meisteranzeigen", `/${country}/meisteranzeigen`],
-    ["Webshop", `/${country}/webshop`],
+    [shopTitle, `/${country}/webshop`],
   ];
   return <main className="country-prelaunch">
     <header className="country-prelaunch__head"><Link href={`/${country}`} className="country-prelaunch__back"><ArrowLeft aria-hidden="true" /> Zur Länderübersicht</Link><span>Fachmeister · {market}</span></header>
     <section className="country-prelaunch__hero">
       <div className="country-prelaunch__copy">
         <p className="editorial-kicker">{ads ? "Für Fachbetriebe" : "Fachbedarf"} · {market}</p>
-        <h1>{ads ? "Meisteranzeigen" : "Der Webshop kommt später."}</h1>
+        <h1>{ads ? "Meisteranzeigen" : "Online-Marktplatz und Vermietung kommen später."}</h1>
         <p className="country-prelaunch__lead">{description}</p>
         <div className="country-prelaunch__status" role="status"><CircleAlert aria-hidden="true" /><div><strong>{ads ? "Anzeigenbereich in Vorbereitung" : "Noch keine Produkte verfügbar"}</strong><p>{ads ? "Es können derzeit keine öffentlichen Meisteranzeigen erstellt oder veröffentlicht werden." : "Es werden keine Artikel, Preise oder Bestellmöglichkeiten dargestellt."}</p></div></div>
       </div>

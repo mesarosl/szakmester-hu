@@ -25,7 +25,7 @@ $suiteMarket = $suiteBasePath . '/premium-shop/index.php';
       <a href="<?= $suiteEsc($suiteHome) ?>">Főoldal</a>
       <a class="sm-sos-link" href="<?= $suiteEsc($suiteSos) ?>">SOS 0–24</a>
       <a href="<?= $suiteEsc($suiteBasePath . '/master/dashboard.php') ?>" aria-current="page">Mesteri felület</a>
-      <a href="<?= $suiteEsc($suiteMarket) ?>">Prémium shop</a>
+      <a href="<?= $suiteEsc($suiteMarket) ?>">Online piac és bérlés</a>
     </nav>
   </div></header>
   <main class="sm-wrap">
@@ -37,7 +37,7 @@ $suiteMarket = $suiteBasePath . '/premium-shop/index.php';
       <nav class="sm-card sm-tabs" role="tablist" aria-label="Mesteri felületek">
         <button class="sm-tab" type="button" role="tab" aria-selected="true" data-tab="sos">SOS Szolgálat Beállítások</button>
         <button class="sm-tab" type="button" role="tab" aria-selected="false" data-tab="brigades">Mestercsapat / Brigád Alapítása</button>
-        <button class="sm-tab" type="button" role="tab" aria-selected="false" data-tab="products">Gép- és Eszközbérlet Kezelés</button>
+        <button class="sm-tab" type="button" role="tab" aria-selected="false" data-tab="products">Online piac és bérlés</button>
       </nav>
       <section class="sm-card sm-panel" id="suite-panel" role="tabpanel" aria-live="polite">
         <div class="sm-loader" aria-label="Betöltés"><div class="sm-skeleton"></div><div class="sm-skeleton"></div></div>

@@ -176,7 +176,7 @@ export function CountryHomeAdapter({ country }: { country: PublicCountry }) {
     { title: country === "at" ? "Aufträge & Jobs" : "Aufträge & Stellen", eyebrow: "02 / Aufträge und Arbeit", description: "Die Jobbörse ist vorbereitet; neue Inserate und Einreichungen sind derzeit pausiert. Freigegebene Inhalte bleiben abrufbar.", action: "Zur Jobbörse", href: countryPath(market, "/jobs"), image: "country-hero-garden.jpg" },
     { title: "Arbeitssuchende", eyebrow: "03 / Für Arbeitssuchende", description: `Informationen für Arbeitssuchende in ${text.name}. Öffentliche Gesuche können derzeit nicht eingereicht werden.`, action: "Informationen ansehen", href: countryPath(market, "/worker-search"), image: "country-hero-jobseeker.jpg" },
     { title: "Meisteranzeigen", eyebrow: "04 / Für Fachbetriebe", description: "Die Informationsseite für Meisteranzeigen ist vorbereitet. Öffentliche Anzeigen können derzeit nicht eingereicht werden.", action: "Status ansehen", href: `/${market}/meisteranzeigen`, image: "country-hero-masters.jpg" },
-    { title: "Webshop", eyebrow: "05 / Fachbedarf", description: "Der Fachmeister-Webshop ist noch nicht eröffnet. Es werden keine Produkte oder Preise angezeigt.", action: "Status ansehen", href: `/${market}/webshop`, image: "country-hero-shop.jpg" },
+    { title: "Online-Marktplatz und Vermietung", eyebrow: "05 / Fachbedarf", description: "Der Fachmeister-Bereich für Produkte und Vermietung ist noch nicht eröffnet. Es werden keine Produkte oder Preise angezeigt.", action: "Status ansehen", href: `/${market}/webshop`, image: "country-hero-shop.jpg" },
   ];
   const categoryCards = categories.slice(0, 3).map(group => ({
     title: group.label,

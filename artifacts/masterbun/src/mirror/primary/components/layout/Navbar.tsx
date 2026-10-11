@@ -16,7 +16,7 @@ const NAV_ITEMS = [
   { label: "Sfaturi și trucuri", path: "/tippek-trukkok" },
   { label: "Contact", path: "/kontakt" },
   { label: "Anunțuri de la meseriași", path: "/mesterek-hirdetesei" },
-  { label: "Magazin", path: "/webshop" },
+  { label: "Online piac és bérlés", path: "/webshop" },
   { label: "Categorii", path: "/categorii" },
   { label: "Adaugă un anunț", path: "/adauga-anunt" },
   { label: "Publicitate", path: "/publicitate" },

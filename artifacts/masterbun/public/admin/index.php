@@ -685,6 +685,7 @@ if ($tab === 'category-manager') {
     require dirname(rtrim(DATA_DIR, '/')) . '/admin/category-manager/bootstrap.php';
 }
 $tabPerms = [
+    'online-market' => 'admin_only',
     'brand-logos' => 'brand-logos',
     'category-manager' => 'admin_only',
     'pricing'      => 'admin_only',
@@ -2967,6 +2968,7 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
     <div style="font-size:.65rem;color:rgba(255,255,255,.35);margin-top:.1rem">Panou Admin v4</div>
   </div>
   <nav class="mt-1">
+    <?php if (isAdmin()): ?><a href="?tab=online-market" class="<?= $tab==='online-market'?'active':'' ?>">Piață online și închirieri</a><?php endif; ?>
     <a href="?tab=dashboard" class="<?= $tab==='dashboard'?'active':'' ?>">📊 Dashboard</a>
     <?php if (isAdmin()): ?>
     <a href="?tab=analytics" class="<?= $tab==='analytics'?'active':'' ?>">📈 Analitică</a>
@@ -3414,7 +3416,10 @@ $editPW = ($action === 'edit-munkas' && $id) ? (current(array_filter($allPending
 // ══════════════════════════════════════════════════════════════════════════════
 // MESTEREK
 // ══════════════════════════════════════════════════════════════════════════════
-elseif ($tab === 'masters'): ?>
+elseif ($tab === 'online-market'): ?>
+<?php // ONLINE_MARKET_REFERENCE_V1
+$onlineMarketCountry='ro'; require dirname(__DIR__).'/services/online-market/panel.php'; ?>
+<?php elseif ($tab === 'masters'): ?>
 <div class="topbar">
   <h5 class="mb-0 fw-black" style="color:var(--navy)">👷 Mesterek (<?= count($masters) ?>)</h5>
   <a href="?tab=masters&action=add" class="btn btn-orange btn-sm">+ Maestru nou</a>

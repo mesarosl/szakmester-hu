@@ -75,3 +75,16 @@ bérlési kérelmet továbbít a bérbeadónak, aki tájékoztatja a bérlőt a 
 
 **How to apply:** A beküldött kérelem ne jelenjen meg visszaigazolt foglalásként.
 Az eladási és bérlési értesítések Szakmester.hu eredetét külön jelezni kell.
+
+## Elnevezés és országos elhelyezés
+
+A szakasz neve „Online piac és bérlés”, a testvéroldalakon ennek helyi megfelelője.
+A tulajdonos az országos weboldalakat és adminjaikat választotta célként,
+nem az ADRIA központi adminját. A külön országos alkalmazások maradjanak meg.
+
+**Why:** A tulajdonos a „Webshop és bérlés” vagy „Online piac és bérlés”
+elnevezést kérte, és kifejezetten az országos oldalak/adminok elhelyezését választotta.
+Az elfogadott két névből az utóbbit használjuk az egységes folytatáshoz.
+
+**How to apply:** Ne helyettesítsd a nemzeti alkalmazásokat a magyar alkalmazással,
+és ne add át automatikusan a piactér kezelését az ADRIA központi felületének.

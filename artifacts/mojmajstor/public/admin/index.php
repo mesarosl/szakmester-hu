@@ -708,6 +708,7 @@ if ($tab === 'category-manager') {
     require dirname(rtrim(DATA_DIR, '/')) . '/admin/category-manager/bootstrap.php';
 }
 $tabPerms = [
+    'online-market' => 'admin_only',
     'brand-logos' => 'brand-logos',
     'category-manager' => 'admin_only',
     'masters'      => 'masters',
@@ -1924,6 +1925,7 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
     </div>
   </div>
   <nav class="mt-1">
+    <?php if (isAdmin()): ?><a href="?tab=online-market" class="<?= $tab==='online-market'?'active':'' ?>">Online pijaca i iznajmljivanje</a><?php endif; ?>
     <a href="?tab=dashboard" class="<?= $tab==='dashboard'?'active':'' ?>">📊 Dashboard</a>
     <a data-logo-media-nav="true" href="?tab=brand-logos" class="<?= $tab==='brand-logos'?'active':'' ?>">Arculati logók és nyomdai fájlok</a>
     <div class="nav-sep">Tartalom</div>
@@ -2289,7 +2291,10 @@ $editPW = $invalidEditSeeker ?? (($action === 'edit-munkas' && $id) ? (current(a
 // ══════════════════════════════════════════════════════════════════════════════
 // MESTEREK
 // ══════════════════════════════════════════════════════════════════════════════
-elseif ($tab === 'masters'): ?>
+elseif ($tab === 'online-market'): ?>
+<?php // ONLINE_MARKET_REFERENCE_V1
+$onlineMarketCountry='sr'; require dirname(__DIR__).'/services/online-market/panel.php'; ?>
+<?php elseif ($tab === 'masters'): ?>
 <div class="topbar">
   <h5 class="mb-0 fw-black" style="color:var(--navy)">👷 Mesterek (<?= count($masters) ?>)</h5>
   <a href="?tab=masters&action=add" class="btn btn-orange btn-sm">+ Új mester</a>

@@ -44,7 +44,7 @@ export function Navbar() {
       { label: "Tipps & Tricks", path: countryPath(country, "/tips") },
       { label: "Kontakt", path: countryPath(country, "/contact") },
       { label: "Meisteranzeigen", path: `/${country}/meisteranzeigen` },
-      { label: "Webshop", path: `/${country}/webshop` },
+      { label: country === "de" || country === "at" ? "Online-Marktplatz und Vermietung" : "Webshop", path: `/${country}/webshop` },
       { label: "Gewerke", path: countryPath(country, "/categories") },
       { label: "Über uns", path: countryPath(country, "/about") },
     ]

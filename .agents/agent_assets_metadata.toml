@@ -2021,3 +2021,17 @@ mtime_ms = 1791673787155
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/b124a218-1d28-4588-b536-9c2bd85df886/8869aaa3-785b-4ddc-8d32-125fcbed82db"
 storage_version_token = "1791674382842737"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "nA9RBbd3JzkymRvc-yGFR"
+uri = "file://generated-artifacts/online-market/jelentes-es-kategoriak.html"
+type = "html"
+title = "Online piac és bérlés — jelentés és teljes kategórialista"
+description = "Országonkénti éles állapot, elkészült és hiányzó részek, valamint a 425 eredeti és 210 hozzáadó kategória kereshető listája. Referenciakatalógus, nem igazolt működő SQL-piactér."
+logical_id = "f1a3a189-e258-45d9-aa67-a880953df4ad"
+content_hash = "sha256:87482e5ace7b5a65b590d606f5ed5bbd60634d58fbcab087e0a28c3d698de144"
+size = 43206
+mtime_ms = 1791716107901
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/f1a3a189-e258-45d9-aa67-a880953df4ad/46434efc-49f7-4326-84fa-4e918e1d6cda"
+storage_version_token = "1791716129926628"
+content_type = "text/html"

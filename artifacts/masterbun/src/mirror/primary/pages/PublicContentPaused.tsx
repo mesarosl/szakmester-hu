@@ -25,7 +25,7 @@ const navigation = [
   { href: "/mesterek-hirdetesei", label: "Anunțuri de la meseriași" },
   { href: "/hirdetes-feladasa", label: "Adaugă un anunț" },
   { href: "/publicitate", label: "Publicitate" },
-  { href: "/webshop", label: "Webshop" },
+  { href: "/webshop", label: "Online piac és bérlés" },
 ];
 
 const registrationOptions = [

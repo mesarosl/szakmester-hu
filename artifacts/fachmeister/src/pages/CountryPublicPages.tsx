@@ -355,7 +355,7 @@ export function CountryPublicPages() {
     section === "masters-search" ? "Fachbetriebssuche" :
     section === "jobs" ? text.jobs : section === "worker-search" ? text.workers :
     isRolePage ? roleTitle :
-    section === "meisteranzeigen" ? "Meisteranzeigen" : section === "webshop" ? "Webshop" :
+    section === "meisteranzeigen" ? "Meisteranzeigen" : section === "webshop" ? "Online-Marktplatz und Vermietung" :
     section === "ads" ? isPricePage ? "Preise & Werbemöglichkeiten" : infoPageTitle ?? text.ads : section === "info" ? infoPageTitle ?? text.info :
     section === "about" ? infoPageTitle ?? "Über Fachmeister" :
     section === "tips" ? infoPageTitle ?? "Tipps & Tricks" :
@@ -1328,7 +1328,7 @@ function CountryAdvertisingPage({ country, countryName, lead, paragraphs, sectio
 
 function CountryServiceStatusPage({ country, section, countryName }: { country: Country; section: string; countryName: string }) {
   const isShop = section === "webshop";
-  const title = isShop ? "Webshop" : "Meisteranzeigen";
+  const title = isShop ? "Online-Marktplatz und Vermietung" : "Meisteranzeigen";
   const [query, setQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState("all");
   const [serviceGroup, setServiceGroup] = useState("all");
@@ -1363,7 +1363,7 @@ function CountryServiceStatusPage({ country, section, countryName }: { country: 
     item.toLocaleLowerCase("de").includes(query.trim().toLocaleLowerCase("de")),
   );
   const intro = isShop
-    ? `Der Webshop für ${countryName} ist derzeit nicht eröffnet. Es werden keine Produkte, Preise oder Verfügbarkeiten behauptet.`
+    ? `Der Bereich für Online-Marktplatz und Vermietung in ${countryName} ist derzeit nicht eröffnet. Es werden keine Produkte, Preise oder Verfügbarkeiten behauptet.`
     : `Die Meisteranzeigen für ${countryName} sind vorbereitet, aber öffentliche Profile und neue Anzeigen sind derzeit pausiert.`;
   return <section className={`country-service-page country-service-page--${section}`}>
     <header className="country-service-page__cover">
@@ -1383,7 +1383,7 @@ function CountryServiceStatusPage({ country, section, countryName }: { country: 
         <p>{isShop ? "Wählen Sie eine Produktgruppe und verfeinern Sie die Auswahl nach Kategorie." : "Die Themen sind vorbereitet. Veröffentlicht werden ausschließlich Anzeigen, die für diesen Markt freigegeben wurden."}</p>
       </div>
       <div className="country-service-workspace">
-        <aside className="country-service-filters" aria-label={isShop ? "Webshopfilter" : "Anzeigenfilter"}>
+        <aside className="country-service-filters" aria-label={isShop ? "Filter für Online-Marktplatz und Vermietung" : "Anzeigenfilter"}>
           <label className="country-service-search"><Search size={17} aria-hidden="true" /><span className="sr-only">Suchen</span><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={isShop ? "Produktkategorie suchen" : "Thema oder Stichwort suchen"} /></label>
           {isShop ? <>
             <span className="country-service-filter-label">Produktgruppen</span>

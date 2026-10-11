@@ -146,7 +146,16 @@ export function CountryFeaturePage({ locale, kind, title, detail, country, categ
   roleLinks?: { role: RegistrationRole; label: string; href: string }[];
   relatedHref?: string; relatedLabel?: string;
 }) {
-  const copy = featureCopy[locale];
+  const copy = {
+    ...featureCopy[locale],
+    shopTitle: locale === "hr"
+      ? "Online tržište i najam"
+      : locale === "rs-lat"
+        ? "Online pijaca i iznajmljivanje"
+        : locale === "rs-cyr"
+          ? "Онлајн пијаца и изнајмљивање"
+          : featureCopy[locale].shopTitle,
+  };
   if (kind === "shop") return <ShopPage locale={locale} title={title} country={country} informationHref={informationHref} />;
   if (kind === "masterAds") return <MasterAdsPage locale={locale} title={title} country={country} categoriesHref={categoriesHref} informationHref={informationHref} relatedHref={relatedHref} relatedLabel={relatedLabel} />;
 

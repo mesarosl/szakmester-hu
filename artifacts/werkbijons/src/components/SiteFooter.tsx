@@ -89,7 +89,7 @@ export function SiteFooter({ home, page }: SiteFooterProps) {
                 <li><a href={page("werkzoekenden")}>Werkzoekenden</a></li>
                 <li><a href={page("tips")}>Tips en informatie</a></li>
                 <li><a href={page("advertenties")}>Advertenties</a></li>
-                <li><a href={page("webshop")}>Webshop</a></li>
+                <li><a href={page("webshop")}>Online marktplaats en verhuur</a></li>
                 <li><a href={page("registratie")}>Registratie</a></li>
                 <li><a href={page("registratie/vakman")}>Inschrijven als vakmens — gepauzeerd</a></li>
                 <li><a href={page("registratie/werkzoekende")}>Inschrijven als werkzoekende — gepauzeerd</a></li>

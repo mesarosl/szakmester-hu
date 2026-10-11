@@ -12,7 +12,7 @@ const provinces = [
 const routeTitles: Record<string, string> = {
   categorieen: "Categorieën", vakmensen: "Vakmensen", klussenmarkt: "Klussenmarkt",
   werkzoekenden: "Werkzoekenden", tips: "Tips en informatie", "over-ons": "Over WerkBijOns",
-  contact: "Contact", advertenties: "Advertenties van vakmensen", webshop: "Webshop", inloggen: "Inloggen",
+  contact: "Contact", advertenties: "Advertenties van vakmensen", webshop: "Online marktplaats en verhuur", inloggen: "Inloggen",
   registratie: "Registratie", tarieven: "Tarieven", privacy: "Privacyverklaring",
   voorwaarden: "Gebruiksvoorwaarden", cookiebeleid: "Cookiebeleid", impressum: "Impressum",
   "registratie/vakman": "Registratie vakmens", "registratie/werkzoekende": "Registratie werkzoekende",
@@ -75,12 +75,12 @@ const pages: Record<string, PageCopy> = {
     links: [{ label: "De Klussenmarkt", href: routeUrl("klussenmarkt") }, { label: "Informatie over tarieven", href: routeUrl("tarieven") }],
   },
   webshop: {
-    eyebrow: "Webshop / WerkBijOns", heading: "De webshop is nog niet geopend.",
+    eyebrow: "Online marktplaats en verhuur / WerkBijOns", heading: "De online marktplaats en verhuur zijn nog niet geopend.",
     intro: "Er zijn op dit moment geen producten, prijzen of bestelmogelijkheden beschikbaar.",
     paragraphs: [
-      "De webshop is in voorbereiding. Er kunnen via WerkBijOns momenteel geen producten worden bekeken, besteld of betaald.",
+      "De online marktplaats en verhuur zijn in voorbereiding. Via WerkBijOns kunnen momenteel geen producten worden bekeken, besteld of betaald.",
       "Zodra er officiële informatie beschikbaar is, wordt deze op deze pagina toegelicht. We tonen geen fictieve producten of prijzen.",
-    ], status: "Webshop niet beschikbaar · er zijn geen bestellingen mogelijk.",
+    ], status: "Online marktplaats en verhuur niet beschikbaar · er zijn geen bestellingen mogelijk.",
     links: [{ label: "Bekijk de homepage", href: homeUrl() }, { label: "Tarieven en informatie", href: routeUrl("tarieven") }],
   },
   inloggen: {
@@ -548,11 +548,11 @@ function WebshopCatalog() {
   const currentGroup = shopGroups.find((item) => item.key === group) ?? shopGroups[0];
   return <section className="paused-route-section paused-shop" aria-labelledby="route-supplement-title">
     <div className="paused-section-heading">
-      <div><p className="paused-eyebrow">WEBSHOP / ASSORTIMENT</p><h2 id="route-supplement-title">Waar wil je rondkijken?</h2><p>Kies een productgroep en een rubriek. Het assortiment wordt pas getoond wanneer er echte producten zijn gepubliceerd.</p></div>
+      <div><p className="paused-eyebrow">ONLINE MARKTPLAATS / ASSORTIMENT</p><h2 id="route-supplement-title">Waar wil je rondkijken?</h2><p>Kies een productgroep en een rubriek. Het assortiment wordt pas getoond wanneer er echte producten zijn gepubliceerd.</p></div>
       <span className="paused-shop-state"><i /> Assortiment niet beschikbaar</span>
     </div>
     <div className="paused-shop-layout">
-      <aside className="paused-shop-sidebar" aria-label="Webshopfilters">
+      <aside className="paused-shop-sidebar" aria-label="Filters voor online marktplaats en verhuur">
         <div className="paused-shop-sidebar-heading"><span>RUBRIEKEN</span><b>Productgroepen</b></div>
         <div className="paused-shop-group-list" role="group" aria-label="Kies een productgroep">{shopGroups.map(({ key, label, Icon }) => <button type="button" key={key} className={group === key ? "is-active" : ""} aria-pressed={group === key} onClick={() => { setGroup(key); setSubcategory(""); }}><Icon size={18} aria-hidden="true" /><span>{label}</span><ChevronRight size={16} aria-hidden="true" /></button>)}</div>
         <div className="paused-shop-subhead"><span>SUBRUBRIEKEN</span><b>{currentGroup.label}</b></div>
@@ -577,7 +577,7 @@ function WebshopCatalog() {
         <div className="paused-shop-results-top"><b>AANBOD</b><span><i /> In voorbereiding</span></div>
         <div className="paused-shop-context" aria-live="polite"><span>Producten /</span><b>{currentGroup.label}</b>{subcategory && <><span>/</span><b>{subcategory}</b></>}</div>
         <div className="paused-shop-service-context" aria-live="polite"><span>Vakgebied:</span><b>{serviceGroup === "alles" ? "Alles" : serviceGroup}</b><span>· onafhankelijk filter</span></div>
-        <div className="paused-shop-empty" role="status"><span><PackageSearch size={25} aria-hidden="true" /></span><div><p className="paused-eyebrow">NOG GEEN PRODUCTEN</p><h3>Er zijn nog geen producten om te tonen.</h3><p>Er staan geen bedrijven of producten in de webshop. De rubrieken zijn te verkennen, maar bestellen en kopen is nog niet mogelijk.</p><a href={routeUrl("contact")}>Een vraag? Bekijk de contactpagina <ArrowUpRight size={16} aria-hidden="true" /></a></div></div>
+        <div className="paused-shop-empty" role="status"><span><PackageSearch size={25} aria-hidden="true" /></span><div><p className="paused-eyebrow">NOG GEEN PRODUCTEN</p><h3>Er zijn nog geen producten om te tonen.</h3><p>Er staan geen bedrijven of producten op de online marktplaats. De rubrieken zijn te verkennen, maar bestellen en kopen is nog niet mogelijk.</p><a href={routeUrl("contact")}>Een vraag? Bekijk de contactpagina <ArrowUpRight size={16} aria-hidden="true" /></a></div></div>
       </div>
     </div>
     <div className="paused-shop-ad">
@@ -589,7 +589,7 @@ function WebshopCatalog() {
       </div>
       <div className="paused-shop-preview-foot"><b>Structuurvoorbeeld, geen live advertentie.</b><span>Alleen goedgekeurde gegevens kunnen als productadvertentie worden gepubliceerd.</span></div>
     </div>
-    <div className="paused-shop-bottom"><article><p className="paused-eyebrow">TWEE VERSCHILLENDE INDELINGEN</p><h3>Productgroep en vakgebied zijn niet hetzelfde.</h3><p>De productgroepen Woning, Auto en Overige producten zijn alleen bedoeld om webshopproducten te ordenen.</p></article><article><p className="paused-eyebrow">VAKMENSEN ZOEKEN</p><h3>Een andere categorie, een ander doel.</h3><p>De vakgebieden Huis / Wonen, Auto / Voertuig en Overige diensten staan los van productrubrieken.</p><a href={routeUrl("categorieen")}>Naar de vakgids <ArrowRight size={15} aria-hidden="true" /></a></article></div>
+    <div className="paused-shop-bottom"><article><p className="paused-eyebrow">TWEE VERSCHILLENDE INDELINGEN</p><h3>Productgroep en vakgebied zijn niet hetzelfde.</h3><p>De productgroepen Woning, Auto en Overige producten zijn alleen bedoeld om de producten op de online marktplaats te ordenen.</p></article><article><p className="paused-eyebrow">VAKMENSEN ZOEKEN</p><h3>Een andere categorie, een ander doel.</h3><p>De vakgebieden Huis / Wonen, Auto / Voertuig en Overige diensten staan los van productrubrieken.</p><a href={routeUrl("categorieen")}>Naar de vakgids <ArrowRight size={15} aria-hidden="true" /></a></article></div>
   </section>;
 }
 

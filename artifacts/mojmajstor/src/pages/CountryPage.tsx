@@ -114,12 +114,12 @@ const sectionPaths: Record<CountryCode, Record<SectionKey, string>> = {
 };
 const countryExtraNavigation: Record<Locale, Array<{section:"masterAds"|"shop";label:string}>> = {
   si:[{section:"masterAds",label:"Oglasi za mojstre"},{section:"shop",label:"Spletna trgovina"}],
-  hr:[{section:"masterAds",label:"Oglasi za majstore"},{section:"shop",label:"Internetska trgovina"}],
+  hr:[{section:"masterAds",label:"Oglasi za majstore"},{section:"shop",label:"Online tržište i najam"}],
   ba:[{section:"masterAds",label:"Oglasi za majstore"},{section:"shop",label:"Internet trgovina"}],
   me:[{section:"masterAds",label:"Oglasi za majstore"},{section:"shop",label:"Internet prodavnica"}],
   mk:[{section:"masterAds",label:"Огласи за мајстори"},{section:"shop",label:"Веб-продавница"}],
-  "rs-lat":[{section:"masterAds",label:"Oglasi za majstore"},{section:"shop",label:"Veb-prodavnica"}],
-  "rs-cyr":[{section:"masterAds",label:"Огласи за мајсторе"},{section:"shop",label:"Веб-продавница"}],
+  "rs-lat":[{section:"masterAds",label:"Oglasi za majstore"},{section:"shop",label:"Online pijaca i iznajmljivanje"}],
+  "rs-cyr":[{section:"masterAds",label:"Огласи за мајсторе"},{section:"shop",label:"Онлајн пијаца и изнајмљивање"}],
 };
 function resolveSection(code:CountryCode, section:string):SectionKey | null {
   const aliases:Record<string,SectionKey> = {

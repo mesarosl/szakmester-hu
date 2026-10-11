@@ -26,7 +26,7 @@ export function ProductAdCard({ product }: { product: PublishedProductAd }) {
             <span className="ws-product-ad__drawing-core" />
           </div>
         )}
-        <span className="ws-product-ad__corner">Szakmester.hu / Webshop</span>
+        <span className="ws-product-ad__corner">Szakmester.hu / Online piac és bérlés</span>
       </div>
       <div className="ws-product-ad__body">
         <div className="ws-product-ad__topline">
@@ -56,7 +56,7 @@ export function ProductAdPreview() {
           <span className="ws-product-ad__drawing-ring" />
           <span className="ws-product-ad__drawing-core" />
         </div>
-        <span className="ws-product-ad__corner">Szakmester.hu / Webshop</span>
+        <span className="ws-product-ad__corner">Szakmester.hu / Online piac és bérlés</span>
         <span className="ws-product-ad__visual-caption">Képterület / grafikai jelölés</span>
         <span className="ws-product-ad__preview-stamp">Látványterv<br />nem elérhető termék</span>
       </div>

@@ -52,7 +52,7 @@ export function Footer({ paused = false }: { paused?: boolean }) {
                 <li><Link href={CATEGORY_BASE_PATH} className="hover:text-white">Descrierea meseriilor</Link></li>
                 <li><Link href="/hirdetes-feladasa" className="hover:text-white">Publică un anunț</Link></li>
                 <li><Link href="/mesterek-hirdetesei" className="hover:text-white">Anunțuri de la meseriași</Link></li>
-                <li><Link href="/webshop" className="hover:text-white">Magazin</Link></li>
+                <li><Link href="/webshop" className="hover:text-white">Online piac és bérlés</Link></li>
                 <li><Link href="/kontakt" className="hover:text-white">Contact</Link></li>
               </ul>
             </div>

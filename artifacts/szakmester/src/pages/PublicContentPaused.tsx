@@ -23,7 +23,7 @@ const navigation = [
   { href: "/rolunk", label: "Rólunk" },
   { href: "/kontakt", label: "Kapcsolat" },
   { href: "/mesterek-hirdetesei", label: "Mesterek hirdetései" },
-  { href: "/webshop", label: "Webshop" },
+  { href: "/webshop", label: "Online piac és bérlés" },
 ];
 
 const registrationOptions = [

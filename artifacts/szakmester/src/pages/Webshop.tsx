@@ -32,8 +32,8 @@ type ServiceGroup = (typeof SERVICE_GROUPS)[number] | "all";
 
 export function Webshop() {
   useSeo({
-    title: "Webshop – Termékcsoportok",
-    description: "Fedezze fel a Szakmester.hu webshop termékcsoportjait. A cégek és termékek megjelenése előkészítés alatt áll.",
+    title: "Online piac és bérlés – Termékcsoportok",
+    description: "Fedezze fel a Szakmester.hu online piacának termékcsoportjait. A cégek és termékek megjelenése előkészítés alatt áll.",
     canonical: "/webshop",
     noindex: true,
   });
@@ -53,7 +53,7 @@ export function Webshop() {
       <section className="ws-hero" aria-labelledby="ws-title">
         <div className="ws-wrap ws-hero-inner">
           <div>
-            <span className="ws-eyebrow">Szakmester.hu / Webshop</span>
+            <span className="ws-eyebrow">Szakmester.hu / Online piac és bérlés</span>
             <h1 id="ws-title">A munkához való <span>dolgok helye.</span></h1>
             <p>Anyagok, eszközök és mindennapi kellékek — termékcsoportok szerint rendezve. Itt később valódi cégek kínálatában böngészhet.</p>
             <div className="ws-hero-note"><ShieldCheck size={17} aria-hidden="true" /> A termékek és a cégek még nem érhetők el ezen az oldalon.</div>
@@ -78,7 +78,7 @@ export function Webshop() {
         </div>
 
         <div className="ws-workspace">
-          <aside className="ws-sidebar" aria-label="Webshop szűrők">
+          <aside className="ws-sidebar" aria-label="Online piac és bérlés szűrők">
             <div className="ws-sidebar-heading">
               <span className="ws-label">Böngészés</span>
               <strong>Termékcsoportok</strong>
@@ -139,7 +139,7 @@ export function Webshop() {
                 </select>
                 <ChevronDown size={16} aria-hidden="true" />
               </div>
-              <p id="ws-company-help">Amint valódi cégek csatlakoznak a webshophoz, itt választhat közülük.</p>
+              <p id="ws-company-help">Amint valódi cégek csatlakoznak az online piachoz, itt választhat közülük.</p>
             </div>
           </aside>
 
@@ -165,10 +165,14 @@ export function Webshop() {
                   <Sparkles className="ws-empty-spark" size={21} strokeWidth={1.6} />
                 </div>
                 <h3>Itt még nincs megjeleníthető termék.</h3>
-                <p>Jelenleg egyetlen cég vagy termék sem szerepel a webshopban. A kategóriák már böngészhetők, de vásárlás és rendelés még nem lehetséges.</p>
+                <p>Jelenleg egyetlen cég vagy termék sem szerepel az online piacon. A kategóriák már böngészhetők, de vásárlás és rendelés még nem lehetséges.</p>
                 <Link href="/kontakt" data-testid="link-webshop-contact" aria-label="Kérdése van? Írjon nekünk a kontakt oldalon" >
                   Kérdése van? Írjon nekünk <ArrowUpRight size={17} aria-hidden="true" />
                 </Link>
+                <p>A prémiumfelület hivatkozásai önmagukban nem igazolják az aktiválást vagy a katalógus elérhetőségét.</p>
+                <a href={`${import.meta.env.BASE_URL}premium-shop/index.php?type=sale`}>Eladó termékek</a>
+                <a href={`${import.meta.env.BASE_URL}premium-shop/index.php?type=rental`}>Bérelhető eszközök</a>
+                <a href={`${import.meta.env.BASE_URL}master/dashboard.php`}>Mesteri felület</a>
               </div>
             </div>
           </div>
@@ -199,7 +203,7 @@ export function Webshop() {
           <div>
             <span className="ws-section-mark">Két külön nézőpont</span>
             <h2>Termék és szakma: nem ugyanaz.</h2>
-            <p>A fenti Ház/lakás, Autós és Egyéb termékcsoportok kizárólag a webshop termékeinek rendezésére szolgálnak.</p>
+            <p>A fenti Ház/lakás, Autós és Egyéb termékcsoportok kizárólag az online piac termékeinek rendezésére szolgálnak.</p>
           </div>
           <div>
             <span className="ws-section-mark">Szakemberek keresése</span>

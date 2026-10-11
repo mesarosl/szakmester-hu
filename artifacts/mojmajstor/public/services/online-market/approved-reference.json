@@ -1,0 +1,936 @@
+{
+  "reference_only": true,
+  "source_sha256": "1f5e1b85be86ded76289570e0ea95fa28096d4c59168b5306cad75e6f9ca70cc",
+  "groups": [
+    {
+      "name": "BÚTOROK & ASZTALOSÁRU / Székek és ülőbútorok",
+      "categories": [
+        "Étkezőszékek",
+        "Karosszékek",
+        "Hintaszékek",
+        "Bárszékek",
+        "Konyhai ülőkék",
+        "Étkezőpadok",
+        "Előszobai ülőpadok",
+        "Gyerekszékek",
+        "Kanapék",
+        "Kárpitozott puffok"
+      ]
+    },
+    {
+      "name": "BÚTOROK & ASZTALOSÁRU / Asztalok",
+      "categories": [
+        "Ebédlőasztalok",
+        "Rönkasztalok",
+        "Dohányzóasztalok",
+        "Íróasztalok",
+        "Konzolasztalok",
+        "Éjjeliszekrény-asztalkák",
+        "Lerakóasztalok",
+        "Kinyitható vendégasztalok",
+        "Gyerekasztalok",
+        "Fésülködőasztalok"
+      ]
+    },
+    {
+      "name": "BÚTOROK & ASZTALOSÁRU / Ágyak és hálószobabútorok",
+      "categories": [
+        "Egyedi ágyak",
+        "Egyszemélyes ágykeretek",
+        "Franciaágykeretek",
+        "Emeletes ágyak",
+        "Galériaágyak",
+        "Gyermekágyak",
+        "Babaágyak",
+        "Vendégágyak",
+        "Ágyfejvégek",
+        "Ágyneműtartó ládák"
+      ]
+    },
+    {
+      "name": "BÚTOROK & ASZTALOSÁRU / Szekrények",
+      "categories": [
+        "Gardróbszekrények",
+        "Beépített ruhásszekrények",
+        "Tolóajtós ruhásszekrények",
+        "Komódok",
+        "Tálalószekrények",
+        "Vitrines szekrények",
+        "Cipősszekrények",
+        "Irat- és dokumentumszekrények",
+        "Játéktároló szekrények",
+        "Kamraszekrények"
+      ]
+    },
+    {
+      "name": "BÚTOROK & ASZTALOSÁRU / Konyhabútorok és elemeik",
+      "categories": [
+        "Beépített konyhák",
+        "Konyhai alsószekrények",
+        "Konyhai felsőszekrények",
+        "Konyhai magas szekrények",
+        "Konyhaszigetek",
+        "Konyhai félszigetbútorok",
+        "Konyhai munkalapok",
+        "Konyhabútor-frontok",
+        "Konyhai fiókmodulok",
+        "Konyhai sarokszekrények"
+      ]
+    },
+    {
+      "name": "BÚTOROK & ASZTALOSÁRU / Polcok és tárolók",
+      "categories": [
+        "Könyvespolcok",
+        "Falipolcok",
+        "Állópolcok",
+        "Sarokpolcok",
+        "Moduláris polcrendszerek",
+        "Borospolcok",
+        "Lemez- és médiatárolók",
+        "Tárolóládák",
+        "Falra szerelhető kulcstartó szekrénykék",
+        "Beépíthető tárolófülkék"
+      ]
+    },
+    {
+      "name": "BÚTOROK & ASZTALOSÁRU / Nappali-, előszoba- és fürdőszobabútorok",
+      "categories": [
+        "Televíziós szekrények",
+        "Nappali szekrénysorok",
+        "Előszobafalak",
+        "Fogasállványok",
+        "Fali fogaspanelek",
+        "Mosdó alatti szekrények",
+        "Fürdőszobai magas szekrények",
+        "Tükörszekrények",
+        "Mosógépet körülépítő bútorok",
+        "Térelválasztó bútorok"
+      ]
+    },
+    {
+      "name": "BÚTOROK & ASZTALOSÁRU / Épületasztalos termékek",
+      "categories": [
+        "Beltéri faajtók",
+        "Kültéri fa bejárati ajtók",
+        "Fa ajtótokok",
+        "Faablakok",
+        "Fa ablakpárkányok",
+        "Belső falburkoló fa panelek",
+        "Fa lépcsőfokok",
+        "Fa lépcsőkorlátok",
+        "Fa szegélylécek",
+        "Fa küszöbök"
+      ]
+    },
+    {
+      "name": "BÚTOROK & ASZTALOSÁRU / Kerti bútorok",
+      "categories": [
+        "Kerti étkezőasztalok",
+        "Kerti székek",
+        "Kerti padok",
+        "Kerti bútorgarnitúrák",
+        "Napozóágyak",
+        "Kerti hintapadok",
+        "Piknikasztalok",
+        "Erkélyasztalok",
+        "Kerti tárolószekrények",
+        "Kültéri tárolóládák"
+      ]
+    },
+    {
+      "name": "SZERSZÁMOK & ESZKÖZÖK / Ütő- és bontószerszámok",
+      "categories": [
+        "Lakatoskalapácsok",
+        "Asztaloskalapácsok",
+        "Kőműveskalapácsok",
+        "Gumikalapácsok",
+        "Fakalapácsok",
+        "Bontókalapácsok",
+        "Pörölyök",
+        "Feszítővasak",
+        "Szegkihúzó szerszámok",
+        "Ütőszerszám-készletek"
+      ]
+    },
+    {
+      "name": "SZERSZÁMOK & ESZKÖZÖK / Fúró- és csavarozógépek",
+      "categories": [
+        "Fúrógépek",
+        "Ütvefúrók",
+        "Fúrókalapácsok",
+        "Akkumulátoros fúró-csavarozók",
+        "Ütvecsavarozók",
+        "Szárazépítési csavarozók",
+        "Oszlopos fúrógépek",
+        "Mágnesállványos fúrógépek",
+        "Sarokfúrógépek",
+        "Magfúrógépek"
+      ]
+    },
+    {
+      "name": "SZERSZÁMOK & ESZKÖZÖK / Fűrészek és darabológépek",
+      "categories": [
+        "Kézi keretes fűrészek",
+        "Japán húzófűrészek",
+        "Rókafarkú fűrészek",
+        "Kézi körfűrészek",
+        "Asztali körfűrészek",
+        "Gérvágó fűrészek",
+        "Dekopírfűrészek",
+        "Orrfűrészek",
+        "Szalagfűrészek",
+        "Fémvágó darabológépek"
+      ]
+    },
+    {
+      "name": "SZERSZÁMOK & ESZKÖZÖK / Vésők és famegmunkáló szerszámok",
+      "categories": [
+        "Asztalosvésők",
+        "Fafaragó vésők",
+        "Kőfaragó vésők",
+        "Bontóvésők",
+        "Kézi gyaluk",
+        "Elektromos gyaluk",
+        "Felsőmarók",
+        "Élmarók",
+        "Faesztergák",
+        "Kézi fakaparók"
+      ]
+    },
+    {
+      "name": "SZERSZÁMOK & ESZKÖZÖK / Csiszoló- és polírozóeszközök",
+      "categories": [
+        "Sarokcsiszolók",
+        "Excentercsiszolók",
+        "Rezgőcsiszolók",
+        "Szalagcsiszolók",
+        "Deltacsiszolók",
+        "Falcsiszoló zsiráfok",
+        "Asztali köszörűk",
+        "Polírozógépek",
+        "Kézi csiszolótömbök",
+        "Gépi csiszoló- és polírozóanyagok"
+      ]
+    },
+    {
+      "name": "SZERSZÁMOK & ESZKÖZÖK / Bádogos- és lemezmegmunkáló eszközök",
+      "categories": [
+        "Egyenes lemezollók",
+        "Ívvágó lemezollók",
+        "Elektromos lemezollók",
+        "Lemezlyukasztó kivágógépek",
+        "Lemezhajlító fogók",
+        "Korczáró szerszámok",
+        "Peremező szerszámok",
+        "Lemezhajlító gépek",
+        "Bádogos forrasztópákák",
+        "Szegecselő fogók"
+      ]
+    },
+    {
+      "name": "SZERSZÁMOK & ESZKÖZÖK / Mérő- és jelölőeszközök",
+      "categories": [
+        "Mérőszalagok",
+        "Colstokok",
+        "Vízmértékek",
+        "Lézeres szintezők",
+        "Lézeres távolságmérők",
+        "Tolómérők",
+        "Mikrométerek",
+        "Derékszögmérők",
+        "Digitális szögmérők",
+        "Jelölő- és csapózsinór-eszközök"
+      ]
+    },
+    {
+      "name": "SZERSZÁMOK & ESZKÖZÖK / Fogók, kulcsok és kézi szerelőszerszámok",
+      "categories": [
+        "Kombinált fogók",
+        "Vízpumpafogók",
+        "Csípőfogók",
+        "Hosszúcsőrű fogók",
+        "Kábelblankoló fogók",
+        "Villáskulcsok",
+        "Csillagkulcsok",
+        "Dugókulcskészletek",
+        "Nyomatékkulcsok",
+        "Kézi csavarhúzók"
+      ]
+    },
+    {
+      "name": "SZERSZÁMOK & ESZKÖZÖK / Rögzítő-, tartó- és munkahelyi eszközök",
+      "categories": [
+        "Műhelyi satuk",
+        "Asztalosszorítók",
+        "Gyorsszorítók",
+        "Sarokszorítók",
+        "Munkapadok",
+        "Munkabakok",
+        "Fúrógépállványok",
+        "Gérvágóállványok",
+        "Gurulós szerszámoskocsik",
+        "Szerszámosládák"
+      ]
+    },
+    {
+      "name": "SZERSZÁMOK & ESZKÖZÖK / Festő-, burkoló- és kőműveseszközök",
+      "categories": [
+        "Festőecsetek",
+        "Festőhengerek",
+        "Festékszóró gépek",
+        "Glettes simítók",
+        "Kőműveskanalak",
+        "Fogazott ragasztósimítók",
+        "Fugázóeszközök",
+        "Kézi csempevágók",
+        "Vizes burkolatvágó gépek",
+        "Habarcskeverő gépek"
+      ]
+    },
+    {
+      "name": "SZERSZÁMOK & ESZKÖZÖK / Tartozékok és munkavédelmi eszközök",
+      "categories": [
+        "Fúrószárak",
+        "Koronafúrók",
+        "Csavarozóbitek",
+        "Fűrészlapok",
+        "Marófejek",
+        "Műhelyi porelszívók",
+        "Védőszemüvegek",
+        "Hallásvédő eszközök",
+        "Légzésvédő eszközök",
+        "Munkavédelmi kesztyűk"
+      ]
+    },
+    {
+      "name": "ÁRNYÉKOLÁSTECHNIKA / Rolók",
+      "categories": [
+        "Sötétítő rolók",
+        "Fényáteresztő rolók",
+        "Nappal-éjszaka rolók",
+        "Tetőtéri ablakrolók",
+        "Római rolók"
+      ]
+    },
+    {
+      "name": "ÁRNYÉKOLÁSTECHNIKA / Beltéri reluxák",
+      "categories": [
+        "Alumínium reluxák",
+        "Fa reluxák",
+        "Bambusz reluxák",
+        "Üvegközi reluxák",
+        "Tetőtéri reluxák"
+      ]
+    },
+    {
+      "name": "ÁRNYÉKOLÁSTECHNIKA / Pliszék",
+      "categories": [
+        "Szabadon függő pliszék",
+        "Feszített pliszék",
+        "Méhsejt pliszék",
+        "Tetőtéri pliszék",
+        "Különleges alakú ablakok pliszéi"
+      ]
+    },
+    {
+      "name": "ÁRNYÉKOLÁSTECHNIKA / Függönyök és textilárnyékolók",
+      "categories": [
+        "Sötétítő függönyök",
+        "Fényáteresztő függönyök",
+        "Lapfüggönyök",
+        "Függőleges szalagfüggönyök",
+        "Függöny- és textilárnyékoló szettek"
+      ]
+    },
+    {
+      "name": "ÁRNYÉKOLÁSTECHNIKA / Redőnyök",
+      "categories": [
+        "Külső tokos redőnyök",
+        "Vakolható tokos redőnyök",
+        "Ráépíthető tokos redőnyök",
+        "Biztonsági redőnyök",
+        "Tetőtéri redőnyök"
+      ]
+    },
+    {
+      "name": "ÁRNYÉKOLÁSTECHNIKA / Kültéri zsaluziák és zsalugáterek",
+      "categories": [
+        "Kültéri lamellás zsaluziák",
+        "Fa zsalugáterek",
+        "Alumínium zsalugáterek",
+        "Tolózsalugáterek",
+        "Harmonika zsalugáterek"
+      ]
+    },
+    {
+      "name": "ÁRNYÉKOLÁSTECHNIKA / Napellenzők",
+      "categories": [
+        "Csuklókaros napellenzők",
+        "Kazettás napellenzők",
+        "Ablaknapellenzők",
+        "Kosárnapellenzők",
+        "Szabadon álló napellenző rendszerek"
+      ]
+    },
+    {
+      "name": "ÁRNYÉKOLÁSTECHNIKA / Kültéri vásznas árnyékolók",
+      "categories": [
+        "ZIP screen árnyékolók",
+        "Kültéri függőleges textilrolók",
+        "Oldalárnyékolók",
+        "Napvitorlák",
+        "Teraszárnyékoló vászontetők"
+      ]
+    },
+    {
+      "name": "ÁRNYÉKOLÁSTECHNIKA / Pergolaárnyékolók",
+      "categories": [
+        "Lamellás pergolarendszerek",
+        "Behúzható vásznas pergolarendszerek",
+        "Pergolák utólagos felső árnyékolói",
+        "Pergolák oldalsó lamellapaneljei",
+        "Télikerttető-árnyékoló rendszerek"
+      ]
+    },
+    {
+      "name": "ÁRNYÉKOLÁSTECHNIKA / Szúnyoghálók",
+      "categories": [
+        "Fix keretes szúnyoghálók",
+        "Rolós szúnyoghálók",
+        "Tolóajtós szúnyoghálók",
+        "Nyílóajtós szúnyoghálók",
+        "Pliszés szúnyoghálók"
+      ]
+    },
+    {
+      "name": "ÁRNYÉKOLÁSTECHNIKA / Árnyékolómotorok és vezérlések",
+      "categories": [
+        "Redőnymotorok",
+        "Zsaluziamotorok",
+        "Napellenzőmotorok",
+        "Árnyékolóvezérlő központok",
+        "Árnyékoló időjárásérzékelők"
+      ]
+    },
+    {
+      "name": "ÁRNYÉKOLÁSTECHNIKA / Árnyékolóalkatrészek",
+      "categories": [
+        "Redőnylécek",
+        "Redőnytokok",
+        "Redőnyvezető sínek",
+        "Redőny gurtnik és automaták",
+        "Napellenzőkarok"
+      ]
+    },
+    {
+      "name": "ÁRNYÉKOLÁSTECHNIKA / Szerelvények és csereanyagok",
+      "categories": [
+        "Árnyékoló rögzítőkonzolok",
+        "Függönykarnisok és sínek",
+        "Napellenző cserevásznak",
+        "Szúnyogháló cserehálók",
+        "Zsaluziák lamella- és zsinóralkatrészei"
+      ]
+    },
+    {
+      "name": "FLÓRA & KERTÉPÍTÉS / Virágkötészeti késztermékek",
+      "categories": [
+        "Vegyes virágcsokrok",
+        "Kötött rózsacsokrok",
+        "Vadvirágcsokrok",
+        "Szárazvirág-csokrok",
+        "Cserepes virágkompozíciók",
+        "Virágdobozok",
+        "Asztali virágdíszek",
+        "Élő növényes ajtókopogtatók",
+        "Élő virágos koszorúk",
+        "Esküvői virágdísz-szettek"
+      ]
+    },
+    {
+      "name": "FLÓRA & KERTÉPÍTÉS / Vágott virágok és kötészeti növények",
+      "categories": [
+        "Vágott rózsák",
+        "Vágott tulipánok",
+        "Vágott liliomok",
+        "Vágott gerberák",
+        "Vágott szegfűk",
+        "Vágott krizantémok",
+        "Vágott dáliák",
+        "Vágott bazsarózsák",
+        "Vágott hortenziák",
+        "Virágkötészeti zöldek és ágak"
+      ]
+    },
+    {
+      "name": "FLÓRA & KERTÉPÍTÉS / Egynyári és balkonvirágok",
+      "categories": [
+        "Muskátlik",
+        "Petúniák",
+        "Begóniák",
+        "Bársonyvirágok",
+        "Lobéliák",
+        "Verbenák",
+        "Futó bakopák",
+        "Dísznapraforgók",
+        "Nebáncsvirágok",
+        "Egynyári virágpalánta-keverékek"
+      ]
+    },
+    {
+      "name": "FLÓRA & KERTÉPÍTÉS / Évelők és hagymás növények",
+      "categories": [
+        "Levendulák",
+        "Díszzsályák",
+        "Árnyékliliomok",
+        "Kasvirágok",
+        "Évelő őszirózsák",
+        "Sásliliomok",
+        "Díszfüvek",
+        "Kerti páfrányok",
+        "Tavaszi virághagymák",
+        "Nyári virághagymák és gumók"
+      ]
+    },
+    {
+      "name": "FLÓRA & KERTÉPÍTÉS / Fenyők és örökzöldek",
+      "categories": [
+        "Kerti lucfenyők",
+        "Kerti jegenyefenyők",
+        "Kerti erdeifenyők",
+        "Kerti feketefenyők",
+        "Tuják",
+        "Borókák",
+        "Hamisciprusok",
+        "Tiszafák",
+        "Örökzöld babérmeggyek",
+        "Örökzöld madárbirsek"
+      ]
+    },
+    {
+      "name": "FLÓRA & KERTÉPÍTÉS / Díszfák",
+      "categories": [
+        "Díszjuharok",
+        "Díszcseresznyék",
+        "Díszalmák",
+        "Díszkörték",
+        "Nyírfák",
+        "Hársfák",
+        "Platánfák",
+        "Szivarfák",
+        "Magnóliák",
+        "Gömbakácok"
+      ]
+    },
+    {
+      "name": "FLÓRA & KERTÉPÍTÉS / Díszcserjék és kúszónövények",
+      "categories": [
+        "Rózsatövek",
+        "Hortenzia bokrok",
+        "Gyöngyvesszők",
+        "Orgona bokrok",
+        "Nyáriorgonák",
+        "Aranyvessző bokrok",
+        "Hibiszkusz bokrok",
+        "Klemátiszok",
+        "Borostyánok",
+        "Lilaakácok"
+      ]
+    },
+    {
+      "name": "FLÓRA & KERTÉPÍTÉS / Gyümölcsfák és gyümölcscserjék",
+      "categories": [
+        "Almafacsemeték",
+        "Körtefacsemeték",
+        "Szilvafacsemeték",
+        "Cseresznye- és meggyfacsemeték",
+        "Őszibarack- és kajszifacsemeték",
+        "Dió- és mogyorócsemeték",
+        "Málnatövek",
+        "Ribiszke- és egresbokrok",
+        "Áfonyabokrok",
+        "Szederbokrok"
+      ]
+    },
+    {
+      "name": "FLÓRA & KERTÉPÍTÉS / Gyep és talajápolási anyagok",
+      "categories": [
+        "Gyepszőnyegek",
+        "Fűmagkeverékek",
+        "Virágosréthez való magkeverékek",
+        "Palántaföldek",
+        "Balkon- és virágföldek",
+        "Savanyú növényföldek",
+        "Kerti komposztok",
+        "Szerves talajjavító anyagok",
+        "Kerti trágyák és növénytápok",
+        "Kéregmulcsok"
+      ]
+    },
+    {
+      "name": "KÉZMŰVES TERMÉKEK / Fafaragások és fa használati tárgyak",
+      "categories": [
+        "Egyedi fafaragások",
+        "Faragott faliképek és domborművek",
+        "Faragott szobrok és figurák",
+        "Fa ékszertartó dobozok",
+        "Kézműves vágódeszkák",
+        "Kézműves fatálak",
+        "Kézműves fatálcák",
+        "Faragott gyertyatartók",
+        "Kézműves fa játékok",
+        "Kézzel készített fa képkeretek"
+      ]
+    },
+    {
+      "name": "KÉZMŰVES TERMÉKEK / Kovácsoltvas és kézműves fémtárgyak",
+      "categories": [
+        "Kovácsoltvas díszek",
+        "Kovácsoltvas gyertyatartók",
+        "Kovácsoltvas virágtartók",
+        "Kovácsoltvas fali akasztók",
+        "Kézműves kandallószerszám-készletek",
+        "Kézműves fém lámpatestek",
+        "Kézműves házszámtáblák",
+        "Kézműves fém szobrok",
+        "Kézműves réz használati tárgyak",
+        "Kézműves fém falidíszek"
+      ]
+    },
+    {
+      "name": "KÉZMŰVES TERMÉKEK / Kézzel készített kerámiák",
+      "categories": [
+        "Kézműves kerámiabögrék",
+        "Kézműves kerámiacsészék",
+        "Kézműves kerámiatányérok",
+        "Kézműves kerámiatálak",
+        "Kézműves kerámiakancsók",
+        "Kézműves kerámiavázák",
+        "Kézműves kerámiakaspók",
+        "Kézműves kerámia sütőedények",
+        "Kézműves kerámiaszobrok",
+        "Kézzel készített kerámiacsempék"
+      ]
+    },
+    {
+      "name": "KÉZMŰVES TERMÉKEK / Üvegműves és mozaiktermékek",
+      "categories": [
+        "Kézzel fújt üvegpoharak",
+        "Kézzel fújt üvegvázák",
+        "Kézműves üvegtálak",
+        "Üvegolvasztásos dísztárgyak",
+        "Ólomüveg díszpanelek",
+        "Tiffany lámpák",
+        "Üveg gyertyatartók",
+        "Kézműves üvegékszerek",
+        "Mozaik faliképek",
+        "Mozaik tükörkeretek"
+      ]
+    },
+    {
+      "name": "KÉZMŰVES TERMÉKEK / Kézműves lakástextilek",
+      "categories": [
+        "Kézzel szőtt szőnyegek",
+        "Kézzel szőtt falikárpitok",
+        "Hímzett terítők",
+        "Hímzett asztali futók",
+        "Kézműves díszpárnahuzatok",
+        "Kézzel készített takarók",
+        "Patchwork ágytakarók",
+        "Nemezelt lakásdíszek",
+        "Makramé falidíszek",
+        "Makramé növénytartók"
+      ]
+    },
+    {
+      "name": "KÉZMŰVES TERMÉKEK / Bőr-, fonott és természetes rosttermékek",
+      "categories": [
+        "Kézműves bőrtáskák",
+        "Kézműves bőrpénztárcák",
+        "Kézműves bőrövek",
+        "Kézműves bőrtokok",
+        "Kézműves bőrmappák",
+        "Vesszőből font kosarak",
+        "Vesszőből font tárolók",
+        "Fonott piknikkosarak",
+        "Gyékényből készült tárgyak",
+        "Szalmából készült dísztárgyak"
+      ]
+    },
+    {
+      "name": "KÉZMŰVES TERMÉKEK / Egyedi papírtermékek és művészeti tárgyak",
+      "categories": [
+        "Kézzel kötött jegyzetfüzetek",
+        "Kézzel kötött fotóalbumok",
+        "Kézműves papír üdvözlőlapok",
+        "Kézzel nyomtatott grafikák",
+        "Eredeti akvarellfestmények",
+        "Eredeti olajfestmények",
+        "Eredeti akrilfestmények",
+        "Kézműves papírlámpaburák",
+        "Kalligrafikus faliképek",
+        "Papírmerítéssel készült írólapok"
+      ]
+    },
+    {
+      "name": "RENTAL / ÁLLVÁNYZATOK & MAGASLATI ESZKÖZÖK",
+      "categories": [
+        "GURULÓÁLLVÁNYOK",
+        "HOMLOZATI ÁLLVÁNYOK",
+        "KERETES ÁLLVÁNYOK",
+        "MODULÁRIS ÁLLVÁNYOK",
+        "BAKOS ÁLLVÁNYOK",
+        "ALUMÍNIUM LÉTRÁK",
+        "TÁMASZTÓLÉTRÁK",
+        "TÖBBFUNKCIÓS LÉTRÁK",
+        "CSÚSZÁSGÁTLÓS LÉTRÁK",
+        "KITOLHATÓ LÉTRÁK",
+        "ÁLLVÁNYZATI PADOZATOK",
+        "ÁLLVÁNYZATI KEREKEK",
+        "RÖGZÍTŐ BILINCSEK",
+        "VÉDŐHÁLÓK",
+        "TEHEREMELŐ ÁLLVÁNYOK"
+      ]
+    },
+    {
+      "name": "RENTAL / EMELŐK & LOGISZTIKAI ESZKÖZÖK",
+      "categories": [
+        "HIDRAULIKUS EMELŐBÉKÁK",
+        "ELEKTROMOS EMELŐBÉKÁK",
+        "MAGAS EMELÉSŰ BÉKÁK",
+        "KÉZI RAKLAPEMELŐK",
+        "GÉPI RAKLAPEMELŐK",
+        "CSÖRLŐS EMELŐK",
+        "ELEKTROMOS LÁNCEMELŐK",
+        "DRÓTKÖTELES CSÖRLŐK",
+        "OLLÓS EMELŐK",
+        "KAROS EMELŐKOSARAK",
+        "TEHERAUTÓS EMELŐK",
+        "MOLNÁRKOCSIK",
+        "LÉPCSŐZŐ MOLNÁRKOCSIK",
+        "GÉPSZÁLLÍTÓ GÖRGŐK",
+        "HIDRAULIKUS PALACKEMELŐK",
+        "KROKODIL EMELŐK",
+        "MOTOREMELŐ DARUK",
+        "MŰHELYPRÉSEK",
+        "RAKOMÁNYRÖGZÍTŐK",
+        "HEVEDERES EMELŐK"
+      ]
+    },
+    {
+      "name": "RENTAL / UTÁNFUTÓK & SZÁLLÍTÓ JÁRMŰVEK",
+      "categories": [
+        "NYITOTT UTÁNFUTÓK",
+        "FÉKES UTÁNFUTÓK",
+        "FÉK NÉLKÜLI UTÁNFUTÓK",
+        "DOBOZOS UTÁNFUTÓK",
+        "PONYVÁS UTÁNFUTÓK",
+        "BILLENŐS UTÁNFUTÓK",
+        "AUTÓSZÁLLÍTÓ UTÁNFUTÓK (LAWETA)",
+        "MOTOROSZÁLLÍTÓ UTÁNFUTÓK",
+        "CSÓNAKSZÁLLÍTÓ UTÁNFUTÓK",
+        "KÉTENGELYES UTÁNFUTÓK",
+        "LAKÓKOCSIK",
+        "KISTEHERAUTÓK (3.5 T)",
+        "PLATÓS JÁRMŰVEK",
+        "HŰTŐDOBOZOS UTÁNFUTÓK",
+        "VADÁSZ UTÁNFUTÓK",
+        "EXKLUZÍV ZÁRT UTÁNFUTÓK",
+        "HEVEDERES SZÁLLÍTÓK",
+        "KERÉKPÁRSZÁLLÍTÓK",
+        "KUTYASZÁLLÍTÓ UTÁNFUTÓK",
+        "SPECIÁLIS GÉPSZÁLLÍTÓ TRÉLEREK"
+      ]
+    },
+    {
+      "name": "RENTAL / NEHÉZ FÖLDMUNKAGÉPEK & KOTRÓK",
+      "categories": [
+        "MINIKOTRÓK",
+        "LÁNCTALPAS KOTRÓK",
+        "GUMIABRONCSOS KOTRÓK",
+        "ÁROKÁSÓ GÉPEK",
+        "FORGÓKOTRÓK",
+        "HOMLOKRAKODÓK",
+        "KOMBIRAKODÓK",
+        "TELESZKÓPOS RAKODÓK",
+        "BOBKATEK",
+        "DÖMPEREK",
+        "GUMIHERNYÓS DÖMPEREK",
+        "ÚTTHENGEREK",
+        "VIBRÓHENGERREK",
+        "JÁRDANGEREK",
+        "TALAJFÚRÓ GÉPEK",
+        "CÖLÖPVERŐ GÉPEK",
+        "TALAJMARÓK",
+        "SIKÁTORRAKODÓK",
+        "KŐROPPANTÓK",
+        "HIDRAULIKUS BONTÓKALAPÁCSOS GÉPEK"
+      ]
+    },
+    {
+      "name": "RENTAL / ÉPÍTŐIPARI KISGÉPEK & TALAJTÖMÖRÍTŐK",
+      "categories": [
+        "LAPVIBRÁTOROK (90 KG)",
+        "LAPVIBRÁTOROK (200 KG)",
+        "DÖNGÖLŐBÉKÁK",
+        "BETONKEVERŐK (130 L)",
+        "BETONKEVERŐK (200 L)",
+        "BETONLEHÚZÓ GERENDÁK",
+        "HELIKOPTERES BETONSIMÍTÓK",
+        "BETONVÁGÓK",
+        "ASZFALTVÁGÓ GÉPEK",
+        "TŰZIVÍZ SZIVATTYÚK",
+        "SVEJCI SZIIVATTYÚK",
+        "ELEKTROMOS ZAGYSZIVATTYÚK",
+        "BENZINMOTOROS SZIVATTYÚK",
+        "KOMPRESSZOROK (50 L)",
+        "IPARI KOMPRESSZOROK",
+        "ÁRAMFEJLESZTŐK (3 KW)",
+        "INVERTERES GENERÁTOROK",
+        "IPARI AGREGÁTOROK (10 KW)",
+        "PÁRÁTLANÍTÓ KÉSZÜLÉKEK",
+        "HŐLÉGFÚVÓK (GÁZOS)",
+        "HŐLÉGFÚVÓK (DÍZEL)",
+        "FALCSISZOLÓ ZSIRÁFOK",
+        "IPARI PORSZÍVÓK",
+        "VÉSŐKALAPÁCSOK",
+        "FALHORONYMARÓK"
+      ]
+    },
+    {
+      "name": "SALE / FLÓRA, VIRÁGCSOKROK & KERTÉSZET",
+      "categories": [
+        "ALKALMI VIRÁGCSOKROK",
+        "ESKÜVŐI VIRÁGCSOKROK",
+        "MENYASSZONYI CSOKROK",
+        "KEGYELETI KOSZORÚK",
+        "VÁGOTT RÓZSÁK",
+        "TULIPÁNOK",
+        "CSEREPES VIRÁGOK",
+        "ORCHIDEÁK",
+        "KERTI FENYŐK",
+        "EZÜSTFENYŐK",
+        "SMARAGD THUJÁK",
+        "DÍSZFÁK",
+        "GYÜMÖLCSFÁK",
+        "GYÜMÖLCSCSERJÉK",
+        "GYEPSZŐNYEGEK",
+        "VIRÁGHAGYMÁK",
+        "VIRÁGFÖLDEK",
+        "PRÉMIUM TALAJDÚSÍTÓK",
+        "MŰTRÁGYÁK",
+        "KERTI TAVAK KELLÉKEI",
+        "ÖNTÖZŐRENDSZER ELEMEK",
+        "KASPÓK",
+        "BALKONLÁDÁK",
+        "SZÁRÍTOTT VIRÁGOK",
+        "ÖRÖKVIRÁGOK"
+      ]
+    },
+    {
+      "name": "SALE / VÍZ-, GÁZ- & FŰTÉSTECHNIKA",
+      "categories": [
+        "REPTÉR CSÖVEK",
+        "ÖTRÉTEGŰ CSÖVEK",
+        "PVC LEFOLYÓCSÖVEK",
+        "RÉZCSÖVEK",
+        "RADIÁTOROK",
+        "TÖRÖLKÖZŐSZÁRÍTÓS RADIÁTOROK",
+        "SÁRKÁNY SZELEPEK",
+        "GOLYÓS SZELEPEK",
+        "KLÍMA EGYSÉGEK",
+        "SPLIT KLÍMÁK",
+        "HŐSZIVATTYÚK",
+        "GÁZKAZÁNOK",
+        "KONDENZÁCIÓS KAZÁNOK",
+        "VEGYES TÜZELÉSŰ KAZÁNOK",
+        "KERINGETŐ SZIVATTYÚK",
+        "PADLÓFŰTÉS CSÖVEK",
+        "CSŐIDOMOK",
+        "PRESS IDOMOK",
+        "VÍZÓRÁK",
+        "SZIGETELŐ CSŐHÉJAK"
+      ]
+    },
+    {
+      "name": "SALE / FESTÉKEK, VEGYI ANYAGOK & TARTOZÉKOK",
+      "categories": [
+        "BELTÉRI FALFESTÉKEK",
+        "KÜLTÉRI HOMLOZATFESTÉKEK",
+        "ZOMÁNCFESTÉKEK",
+        "LAKKOK",
+        "LAZÚROK",
+        "ALAPOZÓK",
+        "MÉLYALAPOZÓK",
+        "GLETTEK",
+        "GIPSZEK",
+        "CSEMPE RAGASZTÓK",
+        "PRÉMIUM FUGÁZÓK",
+        "SZILIKONOK",
+        "AKRIL TÖMÍTŐK",
+        "PURHABOK",
+        "RAGASZTÓHABOK",
+        "HÍGÍTÓK",
+        "ECSETKÉSZLETEK",
+        "FESTŐHENGERREK",
+        "MASZKOLÓ SZALAGOK",
+        "TAKARÓFÓLIÁK"
+      ]
+    },
+    {
+      "name": "SALE / MUNKAVÉDELEM & RUHÁZAT",
+      "categories": [
+        "ACÉLBETÉTES MUNKAVÉDELMI CIPŐK",
+        "KEVLÁRBETÉTES BAKANCSOK",
+        "MUNKAVÉDELMI SZANDÁLOK",
+        "KÉK MUNKARUHÁK",
+        "KERTÉSZNADRÁGOK",
+        "LÁTHATÓSÁGI MELLÉNYEK",
+        "LÁTHATÓSÁGI KABÁTOK",
+        "VÁGÁSBIZTOS NADRÁGOK",
+        "HEGESZTŐ KÖTÉNYEK",
+        "MUNKAVÉDELMI KESZTYŰK",
+        "MÁRTOTT KESZTYŰK",
+        "VÉDŐSZEMÜVEGEK",
+        "HEGESZTŐPAJZSOK",
+        "AUTOMATA HEGESZTŐPAJZSOK",
+        "MUNKAVÉDELMI SISAKOK",
+        "FÜLVÉDŐK",
+        "ZAJVÉDŐ FÜLTOPOK",
+        "PORVÉDŐ MASZKOK",
+        "FÉLÁLARCOK",
+        "ZUHANÁSGÁTLÓ HEVEDEREK"
+      ]
+    },
+    {
+      "name": "SALE / KÉZI SZERSZÁMOK, FÚRÓK & PROFI KIEGÉSZÍTŐK",
+      "categories": [
+        "LAKATOS KALAPÁCSOK",
+        "ÁCSKALAPÁCSOK",
+        "GUMIKALAPÁCSOK",
+        "ÜTHETŐ VÉSŐK",
+        "FÚRÓKÉSZLETEK (SDS-PLUS)",
+        "FÚRÓKÉSZLETEK (SDS-MAX)",
+        "FÉMFÚRÓK",
+        "FAFÚRÓK",
+        "KORONAFÚRÓK",
+        "GYÉMÁNT VÁGÓKORONGOK",
+        "CSAVARHÚZÓ KÉSZLETEK",
+        "DUGÓKULCS KÉSZLETEK",
+        "VILLÁSKULCSOK",
+        "CSILLAGKULCSOK",
+        "NYOMATÉKKULCSOK",
+        "IPARI KÉSEK",
+        "MERŐSZALAGOK (5 M)",
+        "LÉZERES TÁVOLSÁGMÉRŐK",
+        "VÍZMÉRTÉKEK",
+        "DIGITÁLIS SZÖGMÉRŐK",
+        "KÉZI FŰRÉSZEK",
+        "FÉMFŰRÉSZEK",
+        "CSŐFOGÓK",
+        "COMBINÁLT FOGÓK",
+        "POP SZEGECS FOGÓK"
+      ]
+    }
+  ]
+}

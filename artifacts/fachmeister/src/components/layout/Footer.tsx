@@ -387,7 +387,7 @@ export function Footer() {
                 <li><Link href={country ? countryPath(country, "/about") : "/uber-uns"} className="hover:text-white transition-colors">Über uns</Link></li>
                 <li><Link href={country ? countryPath(country, "/legal") : "/richtlinien"} className="hover:text-white transition-colors">Richtlinien</Link></li>
                 {country && <li><Link href={`/${country}/meisteranzeigen`} className="hover:text-white transition-colors">Meisteranzeigen · Status</Link></li>}
-                {country && <li><Link href={`/${country}/webshop`} className="hover:text-white transition-colors">Webshop · Status</Link></li>}
+                {country && <li><Link href={`/${country}/webshop`} className="hover:text-white transition-colors">{country === "de" || country === "at" ? "Online-Marktplatz und Vermietung · Status" : "Webshop · Status"}</Link></li>}
               </ul>
             </div>
 

@@ -12,7 +12,7 @@ $suiteType = in_array(($_GET['type'] ?? 'all'), ['all', 'sale', 'rental'], true)
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Prémium shop — Szakmester.hu</title>
+<title>Online piac és bérlés — Szakmester.hu</title>
 <meta name="description" content="Jóváhagyott mesterek eladó termékei és bérelhető gépei, közvetlen kapcsolatfelvétellel.">
 <link rel="stylesheet" href="<?= $suiteEsc($suiteBasePath) ?>/css/master-suite.css?v=shop-media-20261011">
 <link rel="stylesheet" href="<?= $suiteEsc($suiteBasePath) ?>/css/master-suite-integration.css?v=20261009">
@@ -26,12 +26,12 @@ $suiteType = in_array(($_GET['type'] ?? 'all'), ['all', 'sale', 'rental'], true)
       <a href="<?= $suiteEsc($suiteHome) ?>">Főoldal</a>
       <a class="sm-sos-link" href="<?= $suiteEsc($suiteSos) ?>">SOS 0–24</a>
       <a href="<?= $suiteEsc($suiteDashboard) ?>">Mesteri felület</a>
-      <a href="<?= $suiteEsc($suiteBasePath . '/premium-shop/index.php') ?>" aria-current="page">Prémium shop</a>
+      <a href="<?= $suiteEsc($suiteBasePath . '/premium-shop/index.php') ?>" aria-current="page">Online piac és bérlés</a>
     </nav>
   </div></header>
   <main class="sm-wrap">
     <section class="sm-heading">
-      <div><p class="sm-eyebrow">Jóváhagyott mesterek hirdetései</p><h1>Prémium shop</h1><p>Válaszd külön a bérelhető gépeket és eszközöket az eladó termékektől. Közvetlen kapcsolat a jóváhagyott hirdető mesterrel; egyeztetés és fizetés külön történik.</p></div>
+      <div><p class="sm-eyebrow">Jóváhagyott mesterek hirdetései</p><h1>Online piac és bérlés</h1><p>Válaszd külön a bérelhető gépeket és eszközöket az eladó termékektől. Közvetlen kapcsolat a jóváhagyott hirdető mesterrel; egyeztetés és fizetés külön történik.</p></div>
     </section>
     <div class="sm-market-tools">
       <div class="sm-filter-group" role="group" aria-label="Hirdetések típusa">

@@ -16,7 +16,7 @@ const NAV_ITEMS = [
   { label: "Tippek és trükkök", path: "/tippek-trukkok" },
   { label: "Kontakt", path: "/kontakt" },
   { label: "Mesterek hirdetései", path: "/mesterek-hirdetesei" },
-  { label: "Webshop", path: "/webshop" },
+  { label: "Online piac és bérlés", path: "/webshop" },
 ];
 
 const REG_OPTIONS = [
