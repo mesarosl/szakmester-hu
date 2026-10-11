@@ -370,17 +370,17 @@
       "slug": "funyiras-fukaszalas",
       "parentSlug": "funyiras-fukaszalas",
       "kind": "category",
-      "title": "Fűnyírás/fűkaszálás za dvorišta i parcele",
+      "title": "Košenje trave/trimerisanje za dvorišta i parcele",
       "description": "Košenje travnjaka, trimerisanje ivica i uređivanje zapuštenih površina. Dogovorite obim posla, pristup terenu i zbrinjavanje otkosa.",
       "canonical": "https://www.mojmajstor.eu/crna-gora/zanati/funyiras-fukasalas",
       "lang": "cnr",
-      "name": "Fűnyírás/fűkaszálás",
-      "itemName": "Fűnyírás/fűkaszálás",
-      "parentName": "Fűnyírás/fűkaszálás",
+      "name": "Košenje trave/trimerisanje",
+      "itemName": "Košenje trave/trimerisanje",
+      "parentName": "Košenje trave/trimerisanje",
       "fullDescription": "Ova usluga obuhvata košenje trave na dvorištima, okućnicama, većim zelenim površinama i zapuštenim terenima gdje je potrebna kosa ili trimer. Posebno je korisna kada treba urediti ivice, kosine, oko stabala, ograda i uz prilaze. Po potrebi se može dogovoriti sakupljanje pokošene mase i grublje čišćenje nakon rada.\n\nPrije početka treba uskladiti visinu košenja, površinu koja se obrađuje, pristup terenu i da li se otkos ostavlja ili uklanja. Važno je provjeriti ima li kamenja, žica, rupa ili drugih prepreka, kako bi rad bio efikasan i bez nepotrebnih zastoja.",
       "shortDescription": "Redovno košenje travnjaka i viših površina, održavanje okućnice, zapuštenih parcela i rubova koji traže precizniji rad.",
       "longDescription": "Ova usluga obuhvata košenje trave na dvorištima, okućnicama, većim zelenim površinama i zapuštenim terenima gdje je potrebna kosa ili trimer. Posebno je korisna kada treba urediti ivice, kosine, oko stabala, ograda i uz prilaze. Po potrebi se može dogovoriti sakupljanje pokošene mase i grublje čišćenje nakon rada.\n\nPrije početka treba uskladiti visinu košenja, površinu koja se obrađuje, pristup terenu i da li se otkos ostavlja ili uklanja. Važno je provjeriti ima li kamenja, žica, rupa ili drugih prepreka, kako bi rad bio efikasan i bez nepotrebnih zastoja.",
-      "keywords": "košenje trave u dvorištu, fukasalas zapuštene parcele, uređivanje travnjaka, košenje rubova i ivica, održavanje zelene površine",
+      "keywords": "košenje trave u dvorištu, košenje zapuštenih parcela, uređivanje travnjaka, košenje rubova i ivica, održavanje zelene površine",
       "groupLabel": "Kuća i dom",
       "group": "haz",
       "breadcrumbs": [
@@ -396,7 +396,19 @@
           "name": "Fűnyírás/fűkaszálás",
           "url": "https://www.mojmajstor.eu/crna-gora/zanati/funyiras-fukasalas"
         }
-      ]
+      ],
+      "translationOriginal": {
+        "name": "Fűnyírás/fűkaszálás",
+        "shortDescription": "Redovno košenje travnjaka i viših površina, održavanje okućnice, zapuštenih parcela i rubova koji traže precizniji rad.",
+        "longDescription": "Ova usluga obuhvata košenje trave na dvorištima, okućnicama, većim zelenim površinama i zapuštenim terenima gdje je potrebna kosa ili trimer. Posebno je korisna kada treba urediti ivice, kosine, oko stabala, ograda i uz prilaze. Po potrebi se može dogovoriti sakupljanje pokošene mase i grublje čišćenje nakon rada.\n\nPrije početka treba uskladiti visinu košenja, površinu koja se obrađuje, pristup terenu i da li se otkos ostavlja ili uklanja. Važno je provjeriti ima li kamenja, žica, rupa ili drugih prepreka, kako bi rad bio efikasan i bez nepotrebnih zastoja.",
+        "groupLabel": "Kuća i dom",
+        "title": "Fűnyírás/fűkaszálás za dvorišta i parcele",
+        "description": "Košenje travnjaka, trimerisanje ivica i uređivanje zapuštenih površina. Dogovorite obim posla, pristup terenu i zbrinjavanje otkosa.",
+        "itemName": "Fűnyírás/fűkaszálás",
+        "parentName": "Fűnyírás/fűkaszálás",
+        "fullDescription": "Ova usluga obuhvata košenje trave na dvorištima, okućnicama, većim zelenim površinama i zapuštenim terenima gdje je potrebna kosa ili trimer. Posebno je korisna kada treba urediti ivice, kosine, oko stabala, ograda i uz prilaze. Po potrebi se može dogovoriti sakupljanje pokošene mase i grublje čišćenje nakon rada.\n\nPrije početka treba uskladiti visinu košenja, površinu koja se obrađuje, pristup terenu i da li se otkos ostavlja ili uklanja. Važno je provjeriti ima li kamenja, žica, rupa ili drugih prepreka, kako bi rad bio efikasan i bez nepotrebnih zastoja.",
+        "keywords": "košenje trave u dvorištu, fukasalas zapuštene parcele, uređivanje travnjaka, košenje rubova i ivica, održavanje zelene površine"
+      }
     },
     {
       "nodeKey": "category:sovenytelepites",
@@ -436,17 +448,17 @@
       "slug": "kerti-to-epites",
       "parentSlug": "kerti-to-epites",
       "kind": "category",
-      "title": "Kerti tó építés za uređenje vrta",
+      "title": "Izgradnja vrtnog jezerca za uređenje vrta",
       "description": "Planiranje i izrada vrtnog jezerca, od iskopa do završne obale. Dogovorite dimenzije, dubinu, filtraciju i završnu obradu.",
       "canonical": "https://www.mojmajstor.eu/crna-gora/zanati/kerti-to-epites",
       "lang": "cnr",
-      "name": "Kerti tó építés",
-      "itemName": "Kerti tó építés",
-      "parentName": "Kerti tó építés",
+      "name": "Izgradnja vrtnog jezerca",
+      "itemName": "Izgradnja vrtnog jezerca",
+      "parentName": "Izgradnja vrtnog jezerca",
       "fullDescription": "Izgradnja vrtnog jezerca obuhvata planiranje oblika, iskop, nivelaciju, postavljanje zaštitnih i vodonepropusnih slojeva te završno uređenje obale. Usluga je pogodna za dekorativne vrtove, manje ekosisteme i prostore gdje se želi vizuelni akcenat sa vodom. Po potrebi se mogu uključiti staze oko jezerca, kameni rubovi i prostor za biljke ili tehničku opremu.\n\nPrije početka treba dogovoriti dimenzije, dubinu, način filtracije, završnu obradu obale i šta ulazi u završno čišćenje terena. Važno je provjeriti stanje zemljišta, dostupnost vode i struje ako su potrebni, kao i to da li je teren dovoljno pristupačan za iskop i odvoz zemlje.",
       "shortDescription": "Izrada ukrasnog vrtnog jezerca uz pripremu iskopa, oblikovanje obale i usklađivanje dubine, filtra i pristupa prostoru.",
       "longDescription": "Izgradnja vrtnog jezerca obuhvata planiranje oblika, iskop, nivelaciju, postavljanje zaštitnih i vodonepropusnih slojeva te završno uređenje obale. Usluga je pogodna za dekorativne vrtove, manje ekosisteme i prostore gdje se želi vizuelni akcenat sa vodom. Po potrebi se mogu uključiti staze oko jezerca, kameni rubovi i prostor za biljke ili tehničku opremu.\n\nPrije početka treba dogovoriti dimenzije, dubinu, način filtracije, završnu obradu obale i šta ulazi u završno čišćenje terena. Važno je provjeriti stanje zemljišta, dostupnost vode i struje ako su potrebni, kao i to da li je teren dovoljno pristupačan za iskop i odvoz zemlje.",
-      "keywords": "izgradnja vrtnog jezerca, kretni to epites, uređenje jezerca u vrtu, iskop za ukrasni ribnjak, vrtni vodeni element",
+      "keywords": "izgradnja vrtnog jezerca, izgradnja vrtnog jezerca, uređenje jezerca u vrtu, iskop za ukrasni ribnjak, vrtni vodeni element",
       "groupLabel": "Kuća i dom",
       "group": "haz",
       "breadcrumbs": [
@@ -462,23 +474,35 @@
           "name": "Kerti tó építés",
           "url": "https://www.mojmajstor.eu/crna-gora/zanati/kerti-to-epites"
         }
-      ]
+      ],
+      "translationOriginal": {
+        "name": "Kerti tó építés",
+        "shortDescription": "Izrada ukrasnog vrtnog jezerca uz pripremu iskopa, oblikovanje obale i usklađivanje dubine, filtra i pristupa prostoru.",
+        "longDescription": "Izgradnja vrtnog jezerca obuhvata planiranje oblika, iskop, nivelaciju, postavljanje zaštitnih i vodonepropusnih slojeva te završno uređenje obale. Usluga je pogodna za dekorativne vrtove, manje ekosisteme i prostore gdje se želi vizuelni akcenat sa vodom. Po potrebi se mogu uključiti staze oko jezerca, kameni rubovi i prostor za biljke ili tehničku opremu.\n\nPrije početka treba dogovoriti dimenzije, dubinu, način filtracije, završnu obradu obale i šta ulazi u završno čišćenje terena. Važno je provjeriti stanje zemljišta, dostupnost vode i struje ako su potrebni, kao i to da li je teren dovoljno pristupačan za iskop i odvoz zemlje.",
+        "groupLabel": "Kuća i dom",
+        "title": "Kerti tó építés za uređenje vrta",
+        "description": "Planiranje i izrada vrtnog jezerca, od iskopa do završne obale. Dogovorite dimenzije, dubinu, filtraciju i završnu obradu.",
+        "itemName": "Kerti tó építés",
+        "parentName": "Kerti tó építés",
+        "fullDescription": "Izgradnja vrtnog jezerca obuhvata planiranje oblika, iskop, nivelaciju, postavljanje zaštitnih i vodonepropusnih slojeva te završno uređenje obale. Usluga je pogodna za dekorativne vrtove, manje ekosisteme i prostore gdje se želi vizuelni akcenat sa vodom. Po potrebi se mogu uključiti staze oko jezerca, kameni rubovi i prostor za biljke ili tehničku opremu.\n\nPrije početka treba dogovoriti dimenzije, dubinu, način filtracije, završnu obradu obale i šta ulazi u završno čišćenje terena. Važno je provjeriti stanje zemljišta, dostupnost vode i struje ako su potrebni, kao i to da li je teren dovoljno pristupačan za iskop i odvoz zemlje.",
+        "keywords": "izgradnja vrtnog jezerca, kretni to epites, uređenje jezerca u vrtu, iskop za ukrasni ribnjak, vrtni vodeni element"
+      }
     },
     {
       "nodeKey": "category:terko-tisztitas",
       "slug": "terko-tisztitas",
       "parentSlug": "terko-tisztitas",
       "kind": "category",
-      "title": "Térkő tisztítás za dvorišta i prilaze",
+      "title": "Čišćenje popločanja za dvorišta i prilaze",
       "description": "Profesionalno čišćenje behatona i popločanih površina od prljavštine, mahovine i naslaga. Dogovorite obim i pristup prostoru.",
       "canonical": "https://www.mojmajstor.eu/crna-gora/zanati/terko-tisztitas",
       "lang": "cnr",
-      "name": "Térkő tisztítás",
-      "itemName": "Térkő tisztítás",
-      "parentName": "Térkő tisztítás",
-      "fullDescription": "Čišćenje behaton ploča i popločanih staza obuhvata uklanjanje prljavštine, mahovine, algi, blata i drugih naslaga koje vremenom potamne površinu. Usluga je korisna za prilaze, dvorišta, terase i parking mjesta gdje se traži uredniji izgled i sigurniji hod. Po potrebi se može dogovoriti i dopunsko ispiranjem rubova i detaljnije čišćenje spojeva.\n\nPrije rada treba precizirati površinu, stanje fuga, da li je potrebno uklanjanje tvrdokornih naslaga i šta se radi sa otpadom nakon pranja. Dobro je dogovoriti i zaštitu osjetljivih dijelova okoline, kao i da li postoji pristup vodi i prostoru za rad.",
+      "name": "Čišćenje popločanja",
+      "itemName": "Čišćenje popločanja",
+      "parentName": "Čišćenje popločanja",
+      "fullDescription": "Čišćenje behaton ploča i popločanih staza obuhvata uklanjanje prljavštine, mahovine, algi, blata i drugih naslaga koje vremenom potamne površinu. Usluga je korisna za prilaze, dvorišta, terase i parking mjesta gdje se traži uredniji izgled i sigurniji hod. Po potrebi se može dogovoriti i dopunsko ispiranje rubova i detaljnije čišćenje spojeva.\n\nPrije rada treba precizirati površinu, stanje fuga, da li je potrebno uklanjanje tvrdokornih naslaga i šta se radi sa otpadom nakon pranja. Dobro je dogovoriti i zaštitu osjetljivih dijelova okoline, kao i da li postoji pristup vodi i prostoru za rad.",
       "shortDescription": "Pranje i čišćenje behatonskih i popločanih površina od prljavštine, mahovine i naslaga radi urednijeg izgleda i lakšeg održavanja.",
-      "longDescription": "Čišćenje behaton ploča i popločanih staza obuhvata uklanjanje prljavštine, mahovine, algi, blata i drugih naslaga koje vremenom potamne površinu. Usluga je korisna za prilaze, dvorišta, terase i parking mjesta gdje se traži uredniji izgled i sigurniji hod. Po potrebi se može dogovoriti i dopunsko ispiranjem rubova i detaljnije čišćenje spojeva.\n\nPrije rada treba precizirati površinu, stanje fuga, da li je potrebno uklanjanje tvrdokornih naslaga i šta se radi sa otpadom nakon pranja. Dobro je dogovoriti i zaštitu osjetljivih dijelova okoline, kao i da li postoji pristup vodi i prostoru za rad.",
+      "longDescription": "Čišćenje behaton ploča i popločanih staza obuhvata uklanjanje prljavštine, mahovine, algi, blata i drugih naslaga koje vremenom potamne površinu. Usluga je korisna za prilaze, dvorišta, terase i parking mjesta gdje se traži uredniji izgled i sigurniji hod. Po potrebi se može dogovoriti i dopunsko ispiranje rubova i detaljnije čišćenje spojeva.\n\nPrije rada treba precizirati površinu, stanje fuga, da li je potrebno uklanjanje tvrdokornih naslaga i šta se radi sa otpadom nakon pranja. Dobro je dogovoriti i zaštitu osjetljivih dijelova okoline, kao i da li postoji pristup vodi i prostoru za rad.",
       "keywords": "čišćenje behaton ploča, pranje popločanih površina, čišćenje dvorišnog kamena, uklanjanje mahovine sa behatona, pranje prilaza",
       "groupLabel": "Kuća i dom",
       "group": "haz",
@@ -495,20 +519,32 @@
           "name": "Térkő tisztítás",
           "url": "https://www.mojmajstor.eu/crna-gora/zanati/terko-tisztitas"
         }
-      ]
+      ],
+      "translationOriginal": {
+        "name": "Térkő tisztítás",
+        "shortDescription": "Pranje i čišćenje behatonskih i popločanih površina od prljavštine, mahovine i naslaga radi urednijeg izgleda i lakšeg održavanja.",
+        "longDescription": "Čišćenje behaton ploča i popločanih staza obuhvata uklanjanje prljavštine, mahovine, algi, blata i drugih naslaga koje vremenom potamne površinu. Usluga je korisna za prilaze, dvorišta, terase i parking mjesta gdje se traži uredniji izgled i sigurniji hod. Po potrebi se može dogovoriti i dopunsko ispiranjem rubova i detaljnije čišćenje spojeva.\n\nPrije rada treba precizirati površinu, stanje fuga, da li je potrebno uklanjanje tvrdokornih naslaga i šta se radi sa otpadom nakon pranja. Dobro je dogovoriti i zaštitu osjetljivih dijelova okoline, kao i da li postoji pristup vodi i prostoru za rad.",
+        "groupLabel": "Kuća i dom",
+        "title": "Térkő tisztítás za dvorišta i prilaze",
+        "description": "Profesionalno čišćenje behatona i popločanih površina od prljavštine, mahovine i naslaga. Dogovorite obim i pristup prostoru.",
+        "itemName": "Térkő tisztítás",
+        "parentName": "Térkő tisztítás",
+        "fullDescription": "Čišćenje behaton ploča i popločanih staza obuhvata uklanjanje prljavštine, mahovine, algi, blata i drugih naslaga koje vremenom potamne površinu. Usluga je korisna za prilaze, dvorišta, terase i parking mjesta gdje se traži uredniji izgled i sigurniji hod. Po potrebi se može dogovoriti i dopunsko ispiranjem rubova i detaljnije čišćenje spojeva.\n\nPrije rada treba precizirati površinu, stanje fuga, da li je potrebno uklanjanje tvrdokornih naslaga i šta se radi sa otpadom nakon pranja. Dobro je dogovoriti i zaštitu osjetljivih dijelova okoline, kao i da li postoji pristup vodi i prostoru za rad.",
+        "keywords": "čišćenje behaton ploča, pranje popločanih površina, čišćenje dvorišnog kamena, uklanjanje mahovine sa behatona, pranje prilaza"
+      }
     },
     {
       "nodeKey": "category:ereszcsatorna-tisztitas",
       "slug": "ereszcsatorna-tisztitas",
       "parentSlug": "ereszcsatorna-tisztitas",
       "kind": "category",
-      "title": "Ereszcsatorna tisztítás za kuće i objekte",
+      "title": "Čišćenje oluka za kuće i objekte",
       "description": "Čišćenje oluka, uklanjanje lišća i nečistoća te provjera oticanja vode. Dogovorite pristup, dužinu sistema i završno ispiranje.",
       "canonical": "https://www.mojmajstor.eu/crna-gora/zanati/ereszcsatorna-tisztitas",
       "lang": "cnr",
-      "name": "Ereszcsatorna tisztítás",
-      "itemName": "Ereszcsatorna tisztítás",
-      "parentName": "Ereszcsatorna tisztítás",
+      "name": "Čišćenje oluka",
+      "itemName": "Čišćenje oluka",
+      "parentName": "Čišćenje oluka",
       "fullDescription": "Ova usluga obuhvata uklanjanje lišća, zemlje, grančica i drugih naslaga iz oluka i slivnika kako bi voda mogla nesmetano da otječe. Posebno je važna nakon sezone opadanja lišća ili kada se primijeti prelijevanje, curenje uz fasadu i zadržavanje vode na krovu. Po potrebi se može provjeriti i prohodnost vertikala i spojnih dijelova.\n\nPrije početka treba dogovoriti dužinu sistema, pristup krovu ili ljestvama, da li je potrebno ispiranje nakon čišćenja i kako se zbrinjava izvađeni materijal. Korisno je unaprijed utvrditi da li postoje oštećeni elementi koje treba samo evidentirati ili posebno obraditi.",
       "shortDescription": "Čišćenje oluka i odvodnih kanala od lišća, mulja i nečistoća radi boljeg oticanja vode i manjeg rizika od začepljenja.",
       "longDescription": "Ova usluga obuhvata uklanjanje lišća, zemlje, grančica i drugih naslaga iz oluka i slivnika kako bi voda mogla nesmetano da otječe. Posebno je važna nakon sezone opadanja lišća ili kada se primijeti prelijevanje, curenje uz fasadu i zadržavanje vode na krovu. Po potrebi se može provjeriti i prohodnost vertikala i spojnih dijelova.\n\nPrije početka treba dogovoriti dužinu sistema, pristup krovu ili ljestvama, da li je potrebno ispiranje nakon čišćenja i kako se zbrinjava izvađeni materijal. Korisno je unaprijed utvrditi da li postoje oštećeni elementi koje treba samo evidentirati ili posebno obraditi.",
@@ -528,23 +564,35 @@
           "name": "Ereszcsatorna tisztítás",
           "url": "https://www.mojmajstor.eu/crna-gora/zanati/ereszcsatorna-tisztitas"
         }
-      ]
+      ],
+      "translationOriginal": {
+        "name": "Ereszcsatorna tisztítás",
+        "shortDescription": "Čišćenje oluka i odvodnih kanala od lišća, mulja i nečistoća radi boljeg oticanja vode i manjeg rizika od začepljenja.",
+        "longDescription": "Ova usluga obuhvata uklanjanje lišća, zemlje, grančica i drugih naslaga iz oluka i slivnika kako bi voda mogla nesmetano da otječe. Posebno je važna nakon sezone opadanja lišća ili kada se primijeti prelijevanje, curenje uz fasadu i zadržavanje vode na krovu. Po potrebi se može provjeriti i prohodnost vertikala i spojnih dijelova.\n\nPrije početka treba dogovoriti dužinu sistema, pristup krovu ili ljestvama, da li je potrebno ispiranje nakon čišćenja i kako se zbrinjava izvađeni materijal. Korisno je unaprijed utvrditi da li postoje oštećeni elementi koje treba samo evidentirati ili posebno obraditi.",
+        "groupLabel": "Kuća i dom",
+        "title": "Ereszcsatorna tisztítás za kuće i objekte",
+        "description": "Čišćenje oluka, uklanjanje lišća i nečistoća te provjera oticanja vode. Dogovorite pristup, dužinu sistema i završno ispiranje.",
+        "itemName": "Ereszcsatorna tisztítás",
+        "parentName": "Ereszcsatorna tisztítás",
+        "fullDescription": "Ova usluga obuhvata uklanjanje lišća, zemlje, grančica i drugih naslaga iz oluka i slivnika kako bi voda mogla nesmetano da otječe. Posebno je važna nakon sezone opadanja lišća ili kada se primijeti prelijevanje, curenje uz fasadu i zadržavanje vode na krovu. Po potrebi se može provjeriti i prohodnost vertikala i spojnih dijelova.\n\nPrije početka treba dogovoriti dužinu sistema, pristup krovu ili ljestvama, da li je potrebno ispiranje nakon čišćenja i kako se zbrinjava izvađeni materijal. Korisno je unaprijed utvrditi da li postoje oštećeni elementi koje treba samo evidentirati ili posebno obraditi.",
+        "keywords": "čišćenje oluka, čišćenje žlijeba, uklanjanje lišća iz oluka, održavanje odvodnih kanala, pranje vertikalnih cijevi"
+      }
     },
     {
       "nodeKey": "category:klimatisztitas",
       "slug": "klimatisztitas",
       "parentSlug": "klimatisztitas",
       "kind": "category",
-      "title": "Klímatisztítás za kućne i poslovne klime",
+      "title": "Čišćenje klima-uređaja za kućne i poslovne prostore",
       "description": "Čišćenje unutrašnjih jedinica klime, filtera i dostupnih dijelova. Dogovorite obim rada, pristup uređaju i zaštitu prostora.",
       "canonical": "https://www.mojmajstor.eu/crna-gora/zanati/klimatisztitas",
       "lang": "cnr",
-      "name": "Klímatisztítás",
-      "itemName": "Klímatisztítás",
-      "parentName": "Klímatisztítás",
-      "fullDescription": "Klima čišćenje uključuje uklanjanje prašine, masnoća i nečistoća sa dostupnih dijelova unutrašnje jedinice, filtera i prostora oko izmjene vazduha. Usluga je korisna kada uređaj slabije struji, širi mirise ili se vidi talog na rešetkama i oko otvora. Po potrebi se može obuhvatiti i detaljnije čišćenje kućišta i odvodnog dijela, u zavisnosti od pristupa.\n\nPrije rada treba dogovoriti tip uređaja, koliko je jedinica obuhvaćeno, da li je potrebno zaštititi zid i namještaj i šta tačno ulazi u čišćenje. Dobro je provjeriti pristup uređaju, mjesto rada i da li je potrebno dodatno isključivanje napajanja prije intervencije.",
+      "name": "Čišćenje klima-uređaja",
+      "itemName": "Čišćenje klima-uređaja",
+      "parentName": "Čišćenje klima-uređaja",
+      "fullDescription": "Čišćenje klima-uređaja uključuje uklanjanje prašine, masnoća i nečistoća sa dostupnih dijelova unutrašnje jedinice, filtera i prostora oko izmjene vazduha. Usluga je korisna kada uređaj slabije struji, širi mirise ili se vidi talog na rešetkama i oko otvora. Po potrebi se može obuhvatiti i detaljnije čišćenje kućišta i odvodnog dijela, u zavisnosti od pristupa.\n\nPrije rada treba dogovoriti tip uređaja, koliko je jedinica obuhvaćeno, da li je potrebno zaštititi zid i namještaj i šta tačno ulazi u čišćenje. Dobro je provjeriti pristup uređaju, mjesto rada i da li je potrebno dodatno isključivanje napajanja prije intervencije.",
       "shortDescription": "Čišćenje unutrašnje jedinice klime i dostupnih dijelova radi urednijeg rada, manjeg taloženja nečistoća i boljeg održavanja sistema.",
-      "longDescription": "Klima čišćenje uključuje uklanjanje prašine, masnoća i nečistoća sa dostupnih dijelova unutrašnje jedinice, filtera i prostora oko izmjene vazduha. Usluga je korisna kada uređaj slabije struji, širi mirise ili se vidi talog na rešetkama i oko otvora. Po potrebi se može obuhvatiti i detaljnije čišćenje kućišta i odvodnog dijela, u zavisnosti od pristupa.\n\nPrije rada treba dogovoriti tip uređaja, koliko je jedinica obuhvaćeno, da li je potrebno zaštititi zid i namještaj i šta tačno ulazi u čišćenje. Dobro je provjeriti pristup uređaju, mjesto rada i da li je potrebno dodatno isključivanje napajanja prije intervencije.",
+      "longDescription": "Čišćenje klima-uređaja uključuje uklanjanje prašine, masnoća i nečistoća sa dostupnih dijelova unutrašnje jedinice, filtera i prostora oko izmjene vazduha. Usluga je korisna kada uređaj slabije struji, širi mirise ili se vidi talog na rešetkama i oko otvora. Po potrebi se može obuhvatiti i detaljnije čišćenje kućišta i odvodnog dijela, u zavisnosti od pristupa.\n\nPrije rada treba dogovoriti tip uređaja, koliko je jedinica obuhvaćeno, da li je potrebno zaštititi zid i namještaj i šta tačno ulazi u čišćenje. Dobro je provjeriti pristup uređaju, mjesto rada i da li je potrebno dodatno isključivanje napajanja prije intervencije.",
       "keywords": "čišćenje klime, pranje unutrašnje jedinice, održavanje klima uređaja, čišćenje filtera klime, servisno čišćenje klime",
       "groupLabel": "Kuća i dom",
       "group": "haz",
@@ -561,20 +609,32 @@
           "name": "Klímatisztítás",
           "url": "https://www.mojmajstor.eu/crna-gora/zanati/klimatisztitas"
         }
-      ]
+      ],
+      "translationOriginal": {
+        "name": "Klímatisztítás",
+        "shortDescription": "Čišćenje unutrašnje jedinice klime i dostupnih dijelova radi urednijeg rada, manjeg taloženja nečistoća i boljeg održavanja sistema.",
+        "longDescription": "Klima čišćenje uključuje uklanjanje prašine, masnoća i nečistoća sa dostupnih dijelova unutrašnje jedinice, filtera i prostora oko izmjene vazduha. Usluga je korisna kada uređaj slabije struji, širi mirise ili se vidi talog na rešetkama i oko otvora. Po potrebi se može obuhvatiti i detaljnije čišćenje kućišta i odvodnog dijela, u zavisnosti od pristupa.\n\nPrije rada treba dogovoriti tip uređaja, koliko je jedinica obuhvaćeno, da li je potrebno zaštititi zid i namještaj i šta tačno ulazi u čišćenje. Dobro je provjeriti pristup uređaju, mjesto rada i da li je potrebno dodatno isključivanje napajanja prije intervencije.",
+        "groupLabel": "Kuća i dom",
+        "title": "Klímatisztítás za kućne i poslovne klime",
+        "description": "Čišćenje unutrašnjih jedinica klime, filtera i dostupnih dijelova. Dogovorite obim rada, pristup uređaju i zaštitu prostora.",
+        "itemName": "Klímatisztítás",
+        "parentName": "Klímatisztítás",
+        "fullDescription": "Klima čišćenje uključuje uklanjanje prašine, masnoća i nečistoća sa dostupnih dijelova unutrašnje jedinice, filtera i prostora oko izmjene vazduha. Usluga je korisna kada uređaj slabije struji, širi mirise ili se vidi talog na rešetkama i oko otvora. Po potrebi se može obuhvatiti i detaljnije čišćenje kućišta i odvodnog dijela, u zavisnosti od pristupa.\n\nPrije rada treba dogovoriti tip uređaja, koliko je jedinica obuhvaćeno, da li je potrebno zaštititi zid i namještaj i šta tačno ulazi u čišćenje. Dobro je provjeriti pristup uređaju, mjesto rada i da li je potrebno dodatno isključivanje napajanja prije intervencije.",
+        "keywords": "čišćenje klime, pranje unutrašnje jedinice, održavanje klima uređaja, čišćenje filtera klime, servisno čišćenje klime"
+      }
     },
     {
       "nodeKey": "category:kartevoirtas",
       "slug": "kartevoirtas",
       "parentSlug": "ragcsalo-es-rovarirtas",
       "kind": "category",
-      "title": "Kártevőirtás za dom i poslovni prostor",
+      "title": "Suzbijanje štetočina za dom i poslovni prostor",
       "description": "Suzbijanje štetočina u stanovima, kućama i objektima. Dogovorite vrstu problema, obim tretmana i pripremu prostora.",
       "canonical": "https://www.mojmajstor.eu/crna-gora/zanati/kartevoirtas",
       "lang": "cnr",
-      "name": "Kártevőirtás",
-      "itemName": "Kártevőirtás",
-      "parentName": "Kártevőirtás",
+      "name": "Suzbijanje štetočina",
+      "itemName": "Suzbijanje štetočina",
+      "parentName": "Suzbijanje štetočina",
       "fullDescription": "Suzbijanje štetočina obuhvata tretman protiv insekata, glodara ili drugih neželjenih organizama koji ugrožavaju higijenu, imovinu ili komfor boravka. Usluga se koristi u stanovima, kućama, podrumima, skladištima i pomoćnim objektima gdje je važno brzo locirati izvor problema. Po potrebi se može dogovoriti i preventivno tretiranje osjetljivih zona.\n\nPrije rada treba precizirati koja vrsta štetočina je u pitanju, koji prostori se tretiraju, da li je potrebno pripremiti prostor i kako postupiti sa hranom, kućnim ljubimcima ili osjetljivim predmetima. Važno je dogovoriti i obim kontrole nakon tretmana i eventualne ponovne intervencije ako problem zahvata više zona.",
       "shortDescription": "Uklanjanje štetočina iz stambenih i poslovnih prostora uz ciljano tretiranje, pregled izvora problema i dogovor o zaštiti prostora.",
       "longDescription": "Suzbijanje štetočina obuhvata tretman protiv insekata, glodara ili drugih neželjenih organizama koji ugrožavaju higijenu, imovinu ili komfor boravka. Usluga se koristi u stanovima, kućama, podrumima, skladištima i pomoćnim objektima gdje je važno brzo locirati izvor problema. Po potrebi se može dogovoriti i preventivno tretiranje osjetljivih zona.\n\nPrije rada treba precizirati koja vrsta štetočina je u pitanju, koji prostori se tretiraju, da li je potrebno pripremiti prostor i kako postupiti sa hranom, kućnim ljubimcima ili osjetljivim predmetima. Važno je dogovoriti i obim kontrole nakon tretmana i eventualne ponovne intervencije ako problem zahvata više zona.",
@@ -594,7 +654,19 @@
           "name": "Kártevőirtás",
           "url": "https://www.mojmajstor.eu/crna-gora/zanati/kartevoirtas"
         }
-      ]
+      ],
+      "translationOriginal": {
+        "name": "Kártevőirtás",
+        "shortDescription": "Uklanjanje štetočina iz stambenih i poslovnih prostora uz ciljano tretiranje, pregled izvora problema i dogovor o zaštiti prostora.",
+        "longDescription": "Suzbijanje štetočina obuhvata tretman protiv insekata, glodara ili drugih neželjenih organizama koji ugrožavaju higijenu, imovinu ili komfor boravka. Usluga se koristi u stanovima, kućama, podrumima, skladištima i pomoćnim objektima gdje je važno brzo locirati izvor problema. Po potrebi se može dogovoriti i preventivno tretiranje osjetljivih zona.\n\nPrije rada treba precizirati koja vrsta štetočina je u pitanju, koji prostori se tretiraju, da li je potrebno pripremiti prostor i kako postupiti sa hranom, kućnim ljubimcima ili osjetljivim predmetima. Važno je dogovoriti i obim kontrole nakon tretmana i eventualne ponovne intervencije ako problem zahvata više zona.",
+        "groupLabel": "Kuća i dom",
+        "title": "Kártevőirtás za dom i poslovni prostor",
+        "description": "Suzbijanje štetočina u stanovima, kućama i objektima. Dogovorite vrstu problema, obim tretmana i pripremu prostora.",
+        "itemName": "Kártevőirtás",
+        "parentName": "Kártevőirtás",
+        "fullDescription": "Suzbijanje štetočina obuhvata tretman protiv insekata, glodara ili drugih neželjenih organizama koji ugrožavaju higijenu, imovinu ili komfor boravka. Usluga se koristi u stanovima, kućama, podrumima, skladištima i pomoćnim objektima gdje je važno brzo locirati izvor problema. Po potrebi se može dogovoriti i preventivno tretiranje osjetljivih zona.\n\nPrije rada treba precizirati koja vrsta štetočina je u pitanju, koji prostori se tretiraju, da li je potrebno pripremiti prostor i kako postupiti sa hranom, kućnim ljubimcima ili osjetljivim predmetima. Važno je dogovoriti i obim kontrole nakon tretmana i eventualne ponovne intervencije ako problem zahvata više zona.",
+        "keywords": "dezinsekcija i deratizacija, suzbijanje štetočina u kući, tretman protiv insekata, uklanjanje glodara, zaštita prostora od štetočina"
+      }
     },
     {
       "nodeKey": "category:lomtalanitas",
@@ -634,13 +706,13 @@
       "slug": "autocsomagolas-foliazas",
       "parentSlug": "autofoliazo",
       "kind": "category",
-      "title": "Autócsomagolás/fóliázás za vozila",
+      "title": "Oblaganje/foliranje automobila za vozila",
       "description": "Foliranje i oblaganje automobila radi zaštite, promjene izgleda ili brendiranja. Dogovorite obim, tip folije i pripremu vozila.",
       "canonical": "https://www.mojmajstor.eu/crna-gora/zanati/autocsomagolas-foliazas",
       "lang": "cnr",
-      "name": "Autócsomagolás/fóliázás",
-      "itemName": "Autócsomagolás/fóliázás",
-      "parentName": "Autócsomagolás/fóliázás",
+      "name": "Oblaganje/foliranje automobila",
+      "itemName": "Oblaganje/foliranje automobila",
+      "parentName": "Oblaganje/foliranje automobila",
       "fullDescription": "Foliranje automobila obuhvata pripremu površine, postavljanje folije i završno prilagođavanje detaljima na karoseriji, staklima ili pojedinim segmentima vozila. Usluga se koristi za vizuelnu promjenu, zaštitu lakiranih dijelova ili brendiranje vozila putem grafike i natpisa. Po potrebi se mogu obraditi i pojedinačni elementi, kao što su krov, hauba, retrovizori ili kompletno vozilo.\n\nPrije početka treba dogovoriti obim oblaganja, tip folije, način pripreme podloge i šta je uključeno u završnu obradu rubova i detalja. Dobro je unaprijed provjeriti stanje laka, eventualna postojeća oštećenja i da li je potrebno dodatno čišćenje prije lijepljenja.",
       "shortDescription": "Oblaganje i foliranje vozila radi promjene izgleda, zaštite površine ili reklamnog označavanja, uz preciznu pripremu karoserije.",
       "longDescription": "Foliranje automobila obuhvata pripremu površine, postavljanje folije i završno prilagođavanje detaljima na karoseriji, staklima ili pojedinim segmentima vozila. Usluga se koristi za vizuelnu promjenu, zaštitu lakiranih dijelova ili brendiranje vozila putem grafike i natpisa. Po potrebi se mogu obraditi i pojedinačni elementi, kao što su krov, hauba, retrovizori ili kompletno vozilo.\n\nPrije početka treba dogovoriti obim oblaganja, tip folije, način pripreme podloge i šta je uključeno u završnu obradu rubova i detalja. Dobro je unaprijed provjeriti stanje laka, eventualna postojeća oštećenja i da li je potrebno dodatno čišćenje prije lijepljenja.",
@@ -660,7 +732,19 @@
           "name": "Autócsomagolás/fóliázás",
           "url": "https://www.mojmajstor.eu/crna-gora/zanati/autocsomagolas-foliazas"
         }
-      ]
+      ],
+      "translationOriginal": {
+        "name": "Autócsomagolás/fóliázás",
+        "shortDescription": "Oblaganje i foliranje vozila radi promjene izgleda, zaštite površine ili reklamnog označavanja, uz preciznu pripremu karoserije.",
+        "longDescription": "Foliranje automobila obuhvata pripremu površine, postavljanje folije i završno prilagođavanje detaljima na karoseriji, staklima ili pojedinim segmentima vozila. Usluga se koristi za vizuelnu promjenu, zaštitu lakiranih dijelova ili brendiranje vozila putem grafike i natpisa. Po potrebi se mogu obraditi i pojedinačni elementi, kao što su krov, hauba, retrovizori ili kompletno vozilo.\n\nPrije početka treba dogovoriti obim oblaganja, tip folije, način pripreme podloge i šta je uključeno u završnu obradu rubova i detalja. Dobro je unaprijed provjeriti stanje laka, eventualna postojeća oštećenja i da li je potrebno dodatno čišćenje prije lijepljenja.",
+        "groupLabel": "Automobili i vozila",
+        "title": "Autócsomagolás/fóliázás za vozila",
+        "description": "Foliranje i oblaganje automobila radi zaštite, promjene izgleda ili brendiranja. Dogovorite obim, tip folije i pripremu vozila.",
+        "itemName": "Autócsomagolás/fóliázás",
+        "parentName": "Autócsomagolás/fóliázás",
+        "fullDescription": "Foliranje automobila obuhvata pripremu površine, postavljanje folije i završno prilagođavanje detaljima na karoseriji, staklima ili pojedinim segmentima vozila. Usluga se koristi za vizuelnu promjenu, zaštitu lakiranih dijelova ili brendiranje vozila putem grafike i natpisa. Po potrebi se mogu obraditi i pojedinačni elementi, kao što su krov, hauba, retrovizori ili kompletno vozilo.\n\nPrije početka treba dogovoriti obim oblaganja, tip folije, način pripreme podloge i šta je uključeno u završnu obradu rubova i detalja. Dobro je unaprijed provjeriti stanje laka, eventualna postojeća oštećenja i da li je potrebno dodatno čišćenje prije lijepljenja.",
+        "keywords": "foliranje automobila, oblaganje vozila folijom, zaštitna folija za auto, reklamno foliranje vozila, wrap auta"
+      }
     },
     {
       "nodeKey": "category:ppf-vedofolia",

@@ -1,3 +1,11 @@
+RewriteEngine On
+# Country directories contain category data, not an index; preserve SPA entry.
+RewriteRule ^(hrvatska|slovenija|srbija|bosna|crna-gora|makedonija)/?$ https://www.mojmajstor.eu/#/$1 [R=302,L,NE]
+# Additive admin-managed category URLs; untouched nodes retain the legacy site.
+RewriteRule ^(hr|si|ba|me|mk|rs)/kategorija/.+/?$ php/category-manager-public.php?catalogue=master&country=$1 [QSA,L]
+RewriteRule ^(hr|si|ba|me|mk|rs)/(zanimanje|poklic|profesija)/.+/?$ php/category-manager-public.php?catalogue=worker&country=$1 [QSA,L]
+RewriteEngine On
+RewriteRule ^admin/field-sales-templates\.json$ - [F,L]
 # BEGIN SITE CONTENT PROTECTION
 RewriteEngine On
 RewriteCond %{REQUEST_URI} !^/(?:admin[^/]*|moderator[^/]*|php|api|data[^/]*|assets|images|flags|icons|js|css|uploads|auth|login|logout|belepes|regisztracio|register|registration|account|fiok|preview|anmelden|registrieren|konto|inloggen|registratie|autentificare|inregistrare|cont|logowanie|rejestracja|prijava|registracija|nalog|racun)(?:[/._-]|$) [NC]

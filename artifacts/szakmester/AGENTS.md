@@ -1,4 +1,15 @@
+E-mailes fiókregisztráció megnyitva a négy szerepkörnek, hitelesített Loopia SMTP-vel. Tényleges tesztlevélből a négy magyar szerep böngészős regisztrációja, újratöltése, belépése és kilépése ellenőrizve. A fiók privát; nyilvános profil/hirdetés külön jóváhagyást igényel. Részletek: `docs/email-registration-country-status.md`. A részletes mesteradatlap/csomagfolyamat és a meglévő fiókok jogosultságai nem változnak.
+
+A főoldali e-mailes regisztrációs belépő ellenőrzött; a közös országos vezérlő végleges éles visszaolvasása sikeres. Az előnézeti regisztráció az éles fiókoldalt nyitja meg külön lapon.
+
 # szakmester.hu — kötelező javításátvezetés
+
+## Szlogen betűképe
+A nyilvános országos oldalak szlogenje az élő magyar referenciával azonos, tényleges Dancing Script Bold betűt használjon. A betűcsaládnév egyezése nem elég. Minden főmenüoldal külön ellenőrizendő, a fizikai HTML-belépők is; az országos szavak és írásjelek, a logószlogen mondatkezdő írásmódja, a márkanév, a ® és a legalsó lábléc megmaradnak. Közös ellenőrzés: `scripts/slogan-engine/audit-typography.cjs`. A webes javítás nem módosítja a képfájlba rajzolt feliratot.
+
+## Teljes oldalegyezőség
+
+A szakmester.hu éles oldala az összes országos oldal és aloldal közös mintája. A kiírásokat, térképeket, elemek elhelyezését, valamint a funkciók működését és kinézetét is ellenőrizni kell, nem csak a regisztrációt. Az adott ország nyelve, térképe, márkája és saját adatai maradnak. Csak a mojmajstor.eu és a fachmeister.eu központi országválasztó kezdőoldalának külön felépítése kivétel; az országos oldalaik és aloldalaik nem kivételek. Részfelmérés vagy előkészítő űrlap nem bizonyít teljes egyezőséget.
 
 ## Privát országos videóelőnézet
 HTTP_HOST alapján választott márka és nyelv; a mentett országos adatlap adja a célországot. A meglévő regisztrációs piszkozathoz kapcsolódó OOP PHP-modul csak privát videót készíthet, tulajdonosi megtekintéssel és jóváhagyással. Automatikus közösségi publikálás kikapcsolva; csomagot és nyilvános profilt nem aktivál. Jogtiszta zenei katalógus kell; hiányát láthatóan jelzi. Részletek: `../../scripts/master-video-php/README.md`.

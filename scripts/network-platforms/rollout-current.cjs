@@ -26,6 +26,8 @@ const SHARED = [
   "js/category-scenes-slider.js",
   "js/tyre-guide-loader.js", "js/tips-paper-theme-loader.js",
   "js/country-surface-parity.js", "css/country-surface-parity.css",
+  "js/registration-loader.js", "js/registration-context.js", "js/registration-gate-copy.js",
+  "js/registration-copy.js", "js/registration-page.js", "js/registration-integration.js", "css/registration-page.css",
   "css/admin-network.css", "css/platform-shell-v1.css",
   "css/brand-compat-v1.css", "css/public-launch-v1.css",
   "css/master-video-registration.css", "css/community-forms.css",
@@ -70,6 +72,7 @@ function patchEntry(html, version) {
     ["js/package-modern.js", ""],
     ["js/profile-busy-notice-v1.js", ""],
     ["js/country-current-bridge.js", ""],
+    ["js/registration-loader.js", ""],
   ].filter(([file]) => !existing.has(file))
     .map(([file, attributes]) => `<script defer ${attributes} src="/${file}?v=${version}"></script>`).join("\n");
   if (loaders) after = after.replace(/<\/body>/i, loaders + "\n</body>");
@@ -84,14 +87,24 @@ function previewEntry(html) {
       ? start + "./" + file + url.slice(url.split(/[?#]/)[0].length) + end : all;
   });
 }
-async function rollout(site, live, assetsOnly = false, rootOnly = false) {
+function rootDocumentAssets(html) {
+  return html.replace(/((?:src|href)\s*=\s*["'])([^"']+)(["'])/gi,(all,start,url,end)=>{
+    if (/^(?:\/|https?:|data:|#)/i.test(url))return all;
+    const file=url.replace(/^\.\//,"").split(/[?#]/)[0];
+    return /^(?:assets|js|css|images|fonts|flags|icons)\//.test(file)
+      || /^(?:favicon\.(?:ico|svg|png)|site\.webmanifest|manifest\.webmanifest)$/.test(file)
+      ? start+"/"+url.replace(/^\.\//,"")+end : all;
+  });
+}
+async function rollout(site, live, assetsOnly = false, rootOnly = false, registrationPages = false) {
   if (!Object.hasOwn(TARGETS, site)) throw Error("Not an authorized country target; Italy is excluded.");
   const domain = TARGETS[site], remote = `/${domain}/public_html`;
   const backup = await fs.mkdtemp("/tmp/country-current-" + site + "-");
   await fs.chmod(backup, 0o700);
   const client = new ftp.Client(60000);
   const changed = [], guards = {}, entries = [], payloads = [];
-  const versionFiles = ["current-loader.js", "country-current-bridge.js", "country-surface-parity.js", "country-surface-parity.css"];
+  const versionFiles = ["current-loader.js", "country-current-bridge.js", "country-surface-parity.js", "country-surface-parity.css",
+    "registration-loader.js","registration-context.js","registration-gate-copy.js","registration-copy.js","registration-page.js","registration-integration.js","registration-page.css"];
   const version = "country-current-20261011-" + digest(Buffer.concat(await Promise.all(versionFiles.map(file => fs.readFile(path.join(__dirname, file)))))).slice(0, 10);
   async function publish(file, bytes, before) {
     if (before?.equals(bytes)) return;
@@ -134,7 +147,7 @@ async function rollout(site, live, assetsOnly = false, rootOnly = false) {
       const local = path.join(ROOT, "artifacts", site, "public", file);
       let bytes;
       try {
-        bytes = await fs.readFile(file.includes("country-surface-parity") ? path.join(__dirname, path.basename(file)) : local);
+        bytes = await fs.readFile(file.includes("country-surface-parity") || /^(?:js|css)\/registration-/.test(file) ? path.join(__dirname, path.basename(file)) : local);
       } catch (e) { if (e.code === "ENOENT") continue; throw e; }
       if (file === "js/platform-shell-v1.js") {
         const marker = bytes.indexOf(Buffer.from("/* COUNTRY_CURRENT_LOADER"));
@@ -177,6 +190,30 @@ async function rollout(site, live, assetsOnly = false, rootOnly = false) {
       entries.push({file:"index.html", before, bytes:Buffer.from(after)});
     } else if (!assetsOnly) await collect("");
     if (!assetsOnly && !entries.some(row => row.file === "index.html")) throw Error("Established React homepage required.");
+    if (registrationPages) {
+      const registry = {exports:{}};
+      require("node:vm").runInNewContext(await fs.readFile(path.join(__dirname,"registration-context.js"),"utf8"),
+        {module:registry,URLSearchParams,globalThis:{}});
+      const {families,roles}=registry.exports;
+      const template=entries.find(row=>row.file==="index.html");
+      if(!template)throw Error("Established homepage is required for registration pages.");
+      for(const [,prefix,locale] of families[site].markets) {
+        const definition=roles[locale]||roles.south;
+        for(const slug of ["",...definition.slice(1)]) {
+          const route=prefix+"/"+definition[0]+(slug?"/"+slug:"");
+          const file=route.replace(/^\//,"")+"/index.html";
+          const before=await read(client,remote,file);
+          let html=before?before.toString():template.bytes.toString();
+          if(!before || html.includes("<script>if(!location.hash)location.hash="))html=rootDocumentAssets(html);
+          const after=patchEntry(html,version);
+          // Existing PHP gates and redirect-only entries are not replaced.
+          if(!after)continue;
+          const bootstrap=before?"":`<script>if(!location.hash)location.hash=${JSON.stringify(route)};</script>\n`;
+          const bytes=Buffer.from(bootstrap?after.replace(/<\/head>/i,bootstrap+"</head>"):after);
+          entries.push({file,before,bytes});
+        }
+      }
+    }
     const planned = [...payloads, ...entries].filter(row => !row.before?.equals(row.bytes));
     const receipt = {site, domain, version, entryCount:entries.length,
       changes:planned.map(row => ({file:row.file, before:row.before ? digest(row.before) : null, after:digest(row.bytes)})),
@@ -203,7 +240,7 @@ async function rollout(site, live, assetsOnly = false, rootOnly = false) {
     }
     await fs.writeFile(path.join(ROOT, "artifacts", site, "public/js/country-current-bridge.js"), bridge);
     for (const row of payloads) {
-      if (row.file === "js/platform-shell-v1.js" || row.file.includes("country-surface-parity")) {
+      if (row.file === "js/platform-shell-v1.js" || row.file.includes("country-surface-parity") || /^(?:js|css)\/registration-/.test(row.file)) {
         await fs.writeFile(path.join(ROOT, "artifacts", site, "public", row.file), row.bytes);
       }
     }
@@ -230,6 +267,6 @@ async function rollout(site, live, assetsOnly = false, rootOnly = false) {
     throw error;
   } finally { client.close(); }
 }
-if (require.main === module) rollout(process.argv[2], process.argv.includes("--live"), process.argv.includes("--assets-only"), process.argv.includes("--root-only"))
+if (require.main === module) rollout(process.argv[2], process.argv.includes("--live"), process.argv.includes("--assets-only"), process.argv.includes("--root-only"), process.argv.includes("--registration-pages"))
   .catch(error => { console.error(error.message.replace(/password|credential|token/gi, "private")); process.exitCode=1; });
 module.exports = {patchEntry, previewEntry, TARGETS};

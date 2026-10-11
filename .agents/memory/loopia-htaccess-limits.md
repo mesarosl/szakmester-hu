@@ -85,3 +85,11 @@ A két testvérdomain www nélküli országos kéréseit a szolgáltatói nginx 
 **Why:** A www URL ugyanazzal az országos útvonallal helyes tartalmat és canonicalt adott, miközben az apex válasz már a PHP elérése előtt elveszítette az országot és a szerb írásmódot.
 
 **How to apply:** A működő www országoldalt és az apex átirányítását külön ellenőrizd. A teljes javításhoz szolgáltatói, útvonalat és queryt megtartó átirányítás kell; ne állítsd késznek az apex javítását egy sikeres FTP-feltöltés után.
+
+## Relatív átirányítás HTTPS-kérésnél
+
+Loopián a relatív célú Apache-átirányítás HTTPS-kérésre is HTTP `Location` fejlécet adhat. Az országos belépőknél használj ellenőrzött, abszolút HTTPS-célt.
+
+**Why:** A MojMajstor országkezdőlapjának éles ellenőrzése HTTPS-kérés után HTTP-célt mutatott; az abszolút HTTPS-cél megtartotta a titkosított kapcsolatot és az országos hash-útvonalat.
+
+**How to apply:** Az átirányítás válaszkódja mellett a teljes `Location` értéket is ellenőrizd: protokoll, host, ország, query és fragment. Ne hagyatkozz a böngésző esetleges automatikus HTTPS-frissítésére.

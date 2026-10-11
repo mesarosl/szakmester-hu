@@ -370,17 +370,17 @@
       "slug": "funyiras-fukaszalas",
       "parentSlug": "funyiras-fukaszalas",
       "kind": "category",
-      "title": "Fűnyírás és fűkaszálás kertbe, telekre",
-      "description": "Fűnyírás, fűkaszálás és benőtt területek rendezése kertben, udvaron vagy telken. Előzetes egyeztetéssel a hulladék kezeléséről is.",
+      "title": "Košnja trave in košnja z motorno koso za vrt in parcelo",
+      "description": "Košnja trave, košnja z motorno koso in urejanje zaraščenih območij na vrtu, dvorišču ali parceli. Po predhodnem dogovoru tudi glede ravnanja z odpadki.",
       "canonical": "https://www.mojmajstor.eu/slovenija/kategorije/funyiras-fukaszalas",
       "lang": "sl",
-      "name": "Fűnyírás és fűkaszálás",
-      "itemName": "Fűnyírás és fűkaszálás",
-      "parentName": "Fűnyírás és fűkaszálás",
-      "fullDescription": "A fűnyírás és fűkaszálás a kert, udvar, telek vagy zöldterület ápolásának alapvető része. A munka lehet rendszeres gyepápolás, elvadult terület visszavágása vagy nehezen hozzáférhető részek kaszálása. Fontos a terület méretének, a növényzet magasságának és a hulladék kezelésének figyelembevétele, hogy a végeredmény egyenletes és rendezett legyen.\n\nMegrendelés előtt érdemes egyeztetni a terület állapotát, az elérhető gépeket, a szegélyek és akadályok jelenlétét, valamint azt, hogy a levágott növényzetet el kell-e szállítani. Ha a terület különösen benőtt, ezt célszerű előre jelezni, mert más munkaidőt és eszközt igényelhet.",
-      "shortDescription": "Rendszeres vagy alkalmi fűnyírás, magasra nőtt gyep kaszálása és a kert rendezett állapotban tartása.",
-      "longDescription": "A fűnyírás és fűkaszálás a kert, udvar, telek vagy zöldterület ápolásának alapvető része. A munka lehet rendszeres gyepápolás, elvadult terület visszavágása vagy nehezen hozzáférhető részek kaszálása. Fontos a terület méretének, a növényzet magasságának és a hulladék kezelésének figyelembevétele, hogy a végeredmény egyenletes és rendezett legyen.\n\nMegrendelés előtt érdemes egyeztetni a terület állapotát, az elérhető gépeket, a szegélyek és akadályok jelenlétét, valamint azt, hogy a levágott növényzetet el kell-e szállítani. Ha a terület különösen benőtt, ezt célszerű előre jelezni, mert más munkaidőt és eszközt igényelhet.",
-      "keywords": "fűnyírás kertben, fűkaszálás telekre, benőtt terület kaszálás, gyepnyírás udvarban, zöldterület rendezés",
+      "name": "Košnja trave in košnja z motorno koso",
+      "itemName": "Košnja trave in košnja z motorno koso",
+      "parentName": "Košnja trave in košnja z motorno koso",
+      "fullDescription": "Košnja trave in košnja z motorno koso sta osnovni del urejanja vrta, dvorišča, parcele ali zelene površine. Delo lahko vključuje redno nego trate, obrezovanje zaraščenega območja ali košnjo težko dostopnih delov. Pomembno je upoštevati velikost območja, višino rastlinja in ravnanje z odpadki, da bo končni rezultat enakomeren in urejen.\n\nPred naročilom je priporočljivo uskladiti stanje območja, razpoložljive stroje, prisotnost robov in ovir ter ali je treba pokošeno rastlinje odpeljati. Če je območje posebej zaraščeno, je to priporočljivo vnaprej navesti, saj lahko zahteva drugačen čas dela in opremo.",
+      "shortDescription": "Redna ali občasna košnja trave, košnja visoko zrasle trate in vzdrževanje urejenega stanja vrta.",
+      "longDescription": "Košnja trave in košnja z motorno koso sta osnovni del urejanja vrta, dvorišča, parcele ali zelene površine. Delo lahko vključuje redno nego trate, obrezovanje zaraščenega območja ali košnjo težko dostopnih delov. Pomembno je upoštevati velikost območja, višino rastlinja in ravnanje z odpadki, da bo končni rezultat enakomeren in urejen.\n\nPred naročilom je priporočljivo uskladiti stanje območja, razpoložljive stroje, prisotnost robov in ovir ter ali je treba pokošeno rastlinje odpeljati. Če je območje posebej zaraščeno, je to priporočljivo vnaprej navesti, saj lahko zahteva drugačen čas dela in opremo.",
+      "keywords": "košnja trave na vrtu, košnja z motorno koso za parcelo, košnja zaraščenega območja, košnja trate na dvorišču, urejanje zelene površine",
       "groupLabel": "Hiša in dom",
       "group": "haz",
       "breadcrumbs": [
@@ -396,7 +396,19 @@
           "name": "Fűnyírás és fűkaszálás",
           "url": "https://www.mojmajstor.eu/slovenija/kategorije/funyiras-fukaszalas"
         }
-      ]
+      ],
+      "translationOriginal": {
+        "name": "Fűnyírás és fűkaszálás",
+        "shortDescription": "Rendszeres vagy alkalmi fűnyírás, magasra nőtt gyep kaszálása és a kert rendezett állapotban tartása.",
+        "longDescription": "A fűnyírás és fűkaszálás a kert, udvar, telek vagy zöldterület ápolásának alapvető része. A munka lehet rendszeres gyepápolás, elvadult terület visszavágása vagy nehezen hozzáférhető részek kaszálása. Fontos a terület méretének, a növényzet magasságának és a hulladék kezelésének figyelembevétele, hogy a végeredmény egyenletes és rendezett legyen.\n\nMegrendelés előtt érdemes egyeztetni a terület állapotát, az elérhető gépeket, a szegélyek és akadályok jelenlétét, valamint azt, hogy a levágott növényzetet el kell-e szállítani. Ha a terület különösen benőtt, ezt célszerű előre jelezni, mert más munkaidőt és eszközt igényelhet.",
+        "groupLabel": "Hiša in dom",
+        "title": "Fűnyírás és fűkaszálás kertbe, telekre",
+        "description": "Fűnyírás, fűkaszálás és benőtt területek rendezése kertben, udvaron vagy telken. Előzetes egyeztetéssel a hulladék kezeléséről is.",
+        "itemName": "Fűnyírás és fűkaszálás",
+        "parentName": "Fűnyírás és fűkaszálás",
+        "fullDescription": "A fűnyírás és fűkaszálás a kert, udvar, telek vagy zöldterület ápolásának alapvető része. A munka lehet rendszeres gyepápolás, elvadult terület visszavágása vagy nehezen hozzáférhető részek kaszálása. Fontos a terület méretének, a növényzet magasságának és a hulladék kezelésének figyelembevétele, hogy a végeredmény egyenletes és rendezett legyen.\n\nMegrendelés előtt érdemes egyeztetni a terület állapotát, az elérhető gépeket, a szegélyek és akadályok jelenlétét, valamint azt, hogy a levágott növényzetet el kell-e szállítani. Ha a terület különösen benőtt, ezt célszerű előre jelezni, mert más munkaidőt és eszközt igényelhet.",
+        "keywords": "fűnyírás kertben, fűkaszálás telekre, benőtt terület kaszálás, gyepnyírás udvarban, zöldterület rendezés"
+      }
     },
     {
       "nodeKey": "category:sovenytelepites",
@@ -436,17 +448,17 @@
       "slug": "kerti-to-epites",
       "parentSlug": "kerti-to-epites",
       "kind": "category",
-      "title": "Kerti tó építés egyedi kertbe és udvarba",
-      "description": "Kerti tó építése a helyszínhez igazított formával, mélységgel és partkialakítással. A részleteket és a víztechnika igényét előre egyeztetni érdemes.",
+      "title": "Izgradnja vrtnega ribnika za vrt in dvorišče po meri",
+      "description": "Izgradnja vrtnega ribnika z obliko, globino in ureditvijo brežine, prilagojeno lokaciji. Priporočljivo je vnaprej uskladiti podrobnosti in potrebo po vodni tehniki.",
       "canonical": "https://www.mojmajstor.eu/slovenija/kategorije/kerti-to-epites",
       "lang": "sl",
-      "name": "Kerti tó építés",
-      "itemName": "Kerti tó építés",
-      "parentName": "Kerti tó építés",
-      "fullDescription": "A kerti tó építésnél fontos a megfelelő hely kiválasztása, a tóforma megtervezése és a rétegrend pontos kialakítása. A munka lehet egyszerű dísztó, növényes tó vagy összetettebb vízfelület, amelyhez szivattyú, szűrés vagy partkialakítás is kapcsolódhat. A kivitelezésnél számít a talaj minősége, a víz visszatartása és az, hogy a tó hogyan illeszkedik a kert egészéhez.\n\nMegrendelés előtt érdemes egyeztetni a kívánt méretet, mélységet, a víztechnika igényét és azt, hogy milyen szegélymegoldás készül. Hasznos előre tisztázni a tereprendezés, a növénytelepítés és az esetleges burkolati kapcsolatok részleteit is, hogy a kész tó használható és könnyen karbantartható legyen.",
-      "shortDescription": "Egyedi kerti tó kialakítása a helyszín adottságaihoz, tervezett mélységgel, formával és környezetbe illő megoldással.",
-      "longDescription": "A kerti tó építésnél fontos a megfelelő hely kiválasztása, a tóforma megtervezése és a rétegrend pontos kialakítása. A munka lehet egyszerű dísztó, növényes tó vagy összetettebb vízfelület, amelyhez szivattyú, szűrés vagy partkialakítás is kapcsolódhat. A kivitelezésnél számít a talaj minősége, a víz visszatartása és az, hogy a tó hogyan illeszkedik a kert egészéhez.\n\nMegrendelés előtt érdemes egyeztetni a kívánt méretet, mélységet, a víztechnika igényét és azt, hogy milyen szegélymegoldás készül. Hasznos előre tisztázni a tereprendezés, a növénytelepítés és az esetleges burkolati kapcsolatok részleteit is, hogy a kész tó használható és könnyen karbantartható legyen.",
-      "keywords": "kerti tó építés, dísztó kialakítás, tómeder építés kertbe, kerti tó szigetelés, vízfelület kialakítás",
+      "name": "Izgradnja vrtnega ribnika",
+      "itemName": "Izgradnja vrtnega ribnika",
+      "parentName": "Izgradnja vrtnega ribnika",
+      "fullDescription": "Pri izgradnji vrtnega ribnika so pomembni izbira ustreznega mesta, načrtovanje oblike ribnika in natančna izvedba slojev. Delo lahko vključuje preprost okrasni ribnik, rastlinski ribnik ali kompleksnejšo vodno površino, h kateri lahko sodijo tudi črpalka, filtracija ali ureditev brežine. Pri izvedbi so pomembni kakovost tal, zadrževanje vode in to, kako se ribnik vključi v celoten vrt.\n\nPred naročilom je priporočljivo uskladiti želeno velikost, globino, potrebo po vodni tehniki in kakšna robna rešitev bo izvedena. Koristno je vnaprej razjasniti tudi podrobnosti urejanja terena, zasaditve rastlin in morebitnih povezav s tlaki, da bo končni ribnik uporaben in enostaven za vzdrževanje.",
+      "shortDescription": "Izdelava vrtnega ribnika po meri glede na značilnosti lokacije, z načrtovano globino, obliko in rešitvijo, ki se ujema z okoljem.",
+      "longDescription": "Pri izgradnji vrtnega ribnika so pomembni izbira ustreznega mesta, načrtovanje oblike ribnika in natančna izvedba slojev. Delo lahko vključuje preprost okrasni ribnik, rastlinski ribnik ali kompleksnejšo vodno površino, h kateri lahko sodijo tudi črpalka, filtracija ali ureditev brežine. Pri izvedbi so pomembni kakovost tal, zadrževanje vode in to, kako se ribnik vključi v celoten vrt.\n\nPred naročilom je priporočljivo uskladiti želeno velikost, globino, potrebo po vodni tehniki in kakšna robna rešitev bo izvedena. Koristno je vnaprej razjasniti tudi podrobnosti urejanja terena, zasaditve rastlin in morebitnih povezav s tlaki, da bo končni ribnik uporaben in enostaven za vzdrževanje.",
+      "keywords": "izgradnja vrtnega ribnika, izdelava okrasnega ribnika, gradnja korita ribnika za vrt, tesnjenje vrtnega ribnika, izdelava vodne površine",
       "groupLabel": "Hiša in dom",
       "group": "haz",
       "breadcrumbs": [
@@ -462,24 +474,36 @@
           "name": "Kerti tó építés",
           "url": "https://www.mojmajstor.eu/slovenija/kategorije/kerti-to-epites"
         }
-      ]
+      ],
+      "translationOriginal": {
+        "name": "Kerti tó építés",
+        "shortDescription": "Egyedi kerti tó kialakítása a helyszín adottságaihoz, tervezett mélységgel, formával és környezetbe illő megoldással.",
+        "longDescription": "A kerti tó építésnél fontos a megfelelő hely kiválasztása, a tóforma megtervezése és a rétegrend pontos kialakítása. A munka lehet egyszerű dísztó, növényes tó vagy összetettebb vízfelület, amelyhez szivattyú, szűrés vagy partkialakítás is kapcsolódhat. A kivitelezésnél számít a talaj minősége, a víz visszatartása és az, hogy a tó hogyan illeszkedik a kert egészéhez.\n\nMegrendelés előtt érdemes egyeztetni a kívánt méretet, mélységet, a víztechnika igényét és azt, hogy milyen szegélymegoldás készül. Hasznos előre tisztázni a tereprendezés, a növénytelepítés és az esetleges burkolati kapcsolatok részleteit is, hogy a kész tó használható és könnyen karbantartható legyen.",
+        "groupLabel": "Hiša in dom",
+        "title": "Kerti tó építés egyedi kertbe és udvarba",
+        "description": "Kerti tó építése a helyszínhez igazított formával, mélységgel és partkialakítással. A részleteket és a víztechnika igényét előre egyeztetni érdemes.",
+        "itemName": "Kerti tó építés",
+        "parentName": "Kerti tó építés",
+        "fullDescription": "A kerti tó építésnél fontos a megfelelő hely kiválasztása, a tóforma megtervezése és a rétegrend pontos kialakítása. A munka lehet egyszerű dísztó, növényes tó vagy összetettebb vízfelület, amelyhez szivattyú, szűrés vagy partkialakítás is kapcsolódhat. A kivitelezésnél számít a talaj minősége, a víz visszatartása és az, hogy a tó hogyan illeszkedik a kert egészéhez.\n\nMegrendelés előtt érdemes egyeztetni a kívánt méretet, mélységet, a víztechnika igényét és azt, hogy milyen szegélymegoldás készül. Hasznos előre tisztázni a tereprendezés, a növénytelepítés és az esetleges burkolati kapcsolatok részleteit is, hogy a kész tó használható és könnyen karbantartható legyen.",
+        "keywords": "kerti tó építés, dísztó kialakítás, tómeder építés kertbe, kerti tó szigetelés, vízfelület kialakítás"
+      }
     },
     {
       "nodeKey": "category:terko-tisztitas",
       "slug": "terko-tisztitas",
       "parentSlug": "terko-tisztitas",
       "kind": "category",
-      "title": "Térkő tisztítás udvarra, teraszra, beállóra",
-      "description": "Térkő tisztítás moha, sár és foltok ellen udvaron, teraszon vagy autóbeállón. A fugák és a burkolat állapota előre egyeztethető.",
+      "title": "Čiščenje tlakovcev za dvorišče, teraso in dovoz",
+      "description": "Čiščenje tlakovcev proti mahu, blatu in madežem na dvorišču, terasi ali dovozu. O fugah in stanju tlaka se je mogoče dogovoriti vnaprej.",
       "canonical": "https://www.mojmajstor.eu/slovenija/kategorije/terko-tisztitas",
       "lang": "sl",
-      "name": "Térkő tisztítás",
-      "itemName": "Térkő tisztítás",
-      "parentName": "Térkő tisztítás",
-      "fullDescription": "A térkő tisztítás célja a felület eredeti megjelenésének javítása, a lerakódások, mohásodás, sár és egyéb szennyeződések eltávolítása. A munka kiterjedhet járdára, autóbeállóra, teraszra vagy udvari burkolatra, ahol fontos a fugák és a felület állapotának figyelembevétele is. A megfelelő technika segít abban, hogy a burkolat tiszta legyen, de a felület ne sérüljön.\n\nMunka előtt érdemes megbeszélni, milyen típusú szennyeződésről van szó, szükséges-e fugatisztítás vagy utólagos homokpótlás, és kell-e a felületet a végén leöblíteni. Ha különösen régi vagy sérült a burkolat, ezt célszerű előre jelezni, hogy a tisztítás a burkolat állapotához igazodjon.",
-      "shortDescription": "Szennyezett, mohás vagy foltos térburkolat alapos tisztítása a rendezett, esztétikus felület helyreállításához.",
-      "longDescription": "A térkő tisztítás célja a felület eredeti megjelenésének javítása, a lerakódások, mohásodás, sár és egyéb szennyeződések eltávolítása. A munka kiterjedhet járdára, autóbeállóra, teraszra vagy udvari burkolatra, ahol fontos a fugák és a felület állapotának figyelembevétele is. A megfelelő technika segít abban, hogy a burkolat tiszta legyen, de a felület ne sérüljön.\n\nMunka előtt érdemes megbeszélni, milyen típusú szennyeződésről van szó, szükséges-e fugatisztítás vagy utólagos homokpótlás, és kell-e a felületet a végén leöblíteni. Ha különösen régi vagy sérült a burkolat, ezt célszerű előre jelezni, hogy a tisztítás a burkolat állapotához igazodjon.",
-      "keywords": "térkő tisztítás, térburkolat tisztítás, moha eltávolítás térkőről, udvari burkolat mosás, térkő felújító tisztítás",
+      "name": "Čiščenje tlakovcev",
+      "itemName": "Čiščenje tlakovcev",
+      "parentName": "Čiščenje tlakovcev",
+      "fullDescription": "Namen čiščenja tlakovcev je izboljšati prvotni videz površine ter odstraniti obloge, mah, blato in drugo umazanijo. Delo lahko zajema pločnik, dovoz, teraso ali dvoriščni tlak, pri čemer je pomembno upoštevati tudi stanje fug in površine. Ustrezna tehnika pomaga, da je tlak čist, ne da bi se površina poškodovala.\n\nPred delom je priporočljivo dogovoriti, za kakšno vrsto umazanije gre, ali je potrebno čiščenje fug ali naknadno dodajanje peska ter ali je treba površino na koncu sprati. Če je tlak posebej star ali poškodovan, je to priporočljivo vnaprej navesti, da se čiščenje prilagodi stanju tlaka.",
+      "shortDescription": "Temeljito čiščenje umazanih, mahovitih ali lisastih tlakovanih površin za obnovitev urejenega in estetskega videza.",
+      "longDescription": "Namen čiščenja tlakovcev je izboljšati prvotni videz površine ter odstraniti obloge, mah, blato in drugo umazanijo. Delo lahko zajema pločnik, dovoz, teraso ali dvoriščni tlak, pri čemer je pomembno upoštevati tudi stanje fug in površine. Ustrezna tehnika pomaga, da je tlak čist, ne da bi se površina poškodovala.\n\nPred delom je priporočljivo dogovoriti, za kakšno vrsto umazanije gre, ali je potrebno čiščenje fug ali naknadno dodajanje peska ter ali je treba površino na koncu sprati. Če je tlak posebej star ali poškodovan, je to priporočljivo vnaprej navesti, da se čiščenje prilagodi stanju tlaka.",
+      "keywords": "čiščenje tlakovcev, čiščenje tlakovanih površin, odstranjevanje mahu s tlakovcev, pranje dvoriščnega tlaka, obnovitveno čiščenje tlakovcev",
       "groupLabel": "Hiša in dom",
       "group": "haz",
       "breadcrumbs": [
@@ -495,24 +519,36 @@
           "name": "Térkő tisztítás",
           "url": "https://www.mojmajstor.eu/slovenija/kategorije/terko-tisztitas"
         }
-      ]
+      ],
+      "translationOriginal": {
+        "name": "Térkő tisztítás",
+        "shortDescription": "Szennyezett, mohás vagy foltos térburkolat alapos tisztítása a rendezett, esztétikus felület helyreállításához.",
+        "longDescription": "A térkő tisztítás célja a felület eredeti megjelenésének javítása, a lerakódások, mohásodás, sár és egyéb szennyeződések eltávolítása. A munka kiterjedhet járdára, autóbeállóra, teraszra vagy udvari burkolatra, ahol fontos a fugák és a felület állapotának figyelembevétele is. A megfelelő technika segít abban, hogy a burkolat tiszta legyen, de a felület ne sérüljön.\n\nMunka előtt érdemes megbeszélni, milyen típusú szennyeződésről van szó, szükséges-e fugatisztítás vagy utólagos homokpótlás, és kell-e a felületet a végén leöblíteni. Ha különösen régi vagy sérült a burkolat, ezt célszerű előre jelezni, hogy a tisztítás a burkolat állapotához igazodjon.",
+        "groupLabel": "Hiša in dom",
+        "title": "Térkő tisztítás udvarra, teraszra, beállóra",
+        "description": "Térkő tisztítás moha, sár és foltok ellen udvaron, teraszon vagy autóbeállón. A fugák és a burkolat állapota előre egyeztethető.",
+        "itemName": "Térkő tisztítás",
+        "parentName": "Térkő tisztítás",
+        "fullDescription": "A térkő tisztítás célja a felület eredeti megjelenésének javítása, a lerakódások, mohásodás, sár és egyéb szennyeződések eltávolítása. A munka kiterjedhet járdára, autóbeállóra, teraszra vagy udvari burkolatra, ahol fontos a fugák és a felület állapotának figyelembevétele is. A megfelelő technika segít abban, hogy a burkolat tiszta legyen, de a felület ne sérüljön.\n\nMunka előtt érdemes megbeszélni, milyen típusú szennyeződésről van szó, szükséges-e fugatisztítás vagy utólagos homokpótlás, és kell-e a felületet a végén leöblíteni. Ha különösen régi vagy sérült a burkolat, ezt célszerű előre jelezni, hogy a tisztítás a burkolat állapotához igazodjon.",
+        "keywords": "térkő tisztítás, térburkolat tisztítás, moha eltávolítás térkőről, udvari burkolat mosás, térkő felújító tisztítás"
+      }
     },
     {
       "nodeKey": "category:ereszcsatorna-tisztitas",
       "slug": "ereszcsatorna-tisztitas",
       "parentSlug": "ereszcsatorna-tisztitas",
       "kind": "category",
-      "title": "Ereszcsatorna tisztítás házakhoz és társasházakhoz",
-      "description": "Ereszcsatorna tisztítás levelek, iszap és eltömődések ellen, a vízelvezetés javítására. Magasság és hozzáférés előre egyeztethető.",
+      "title": "Čiščenje žlebov za hiše in večstanovanjske stavbe",
+      "description": "Čiščenje žlebov proti listju, mulju in zamašitvam za izboljšanje odvajanja vode. Višino in dostop je mogoče uskladiti vnaprej.",
       "canonical": "https://www.mojmajstor.eu/slovenija/kategorije/ereszcsatorna-tisztitas",
       "lang": "sl",
-      "name": "Ereszcsatorna tisztítás",
-      "itemName": "Ereszcsatorna tisztítás",
-      "parentName": "Ereszcsatorna tisztítás",
-      "fullDescription": "Az ereszcsatorna tisztítás feladata, hogy a tetőről érkező csapadék akadálytalanul távozhasson. A munkába beletartozhat a levelek, ágak, iszap és egyéb lerakódások eltávolítása, valamint a lefolyók ellenőrzése. Különösen fontos ez ősszel, nagy fás környezetben vagy olyan épületeknél, ahol a csatorna gyorsan eltömődik.\n\nMegrendelés előtt érdemes egyeztetni az épület magasságát, a hozzáférés módját és azt, hogy csak tisztításra vagy ellenőrzésre is szükség van-e. Hasznos előre megbeszélni, hogy a kitermelt szennyeződés elszállítása is része legyen-e a munkának, illetve van-e sérült szakasz, amely külön figyelmet igényel.",
-      "shortDescription": "Az ereszcsatornák és lefolyók kitisztítása a levelektől, hordaléktól és eltömődésektől, az elfolyás javítására.",
-      "longDescription": "Az ereszcsatorna tisztítás feladata, hogy a tetőről érkező csapadék akadálytalanul távozhasson. A munkába beletartozhat a levelek, ágak, iszap és egyéb lerakódások eltávolítása, valamint a lefolyók ellenőrzése. Különösen fontos ez ősszel, nagy fás környezetben vagy olyan épületeknél, ahol a csatorna gyorsan eltömődik.\n\nMegrendelés előtt érdemes egyeztetni az épület magasságát, a hozzáférés módját és azt, hogy csak tisztításra vagy ellenőrzésre is szükség van-e. Hasznos előre megbeszélni, hogy a kitermelt szennyeződés elszállítása is része legyen-e a munkának, illetve van-e sérült szakasz, amely külön figyelmet igényel.",
-      "keywords": "ereszcsatorna tisztítás, csatornatisztítás házon, eresz eldugulás megszüntetés, lefolyó tisztítás tetőnél, csapadékcsatorna tisztítás",
+      "name": "Čiščenje žlebov",
+      "itemName": "Čiščenje žlebov",
+      "parentName": "Čiščenje žlebov",
+      "fullDescription": "Naloga čiščenja žlebov je omogočiti, da padavinska voda, ki prihaja s strehe, nemoteno odteka. Delo lahko vključuje odstranjevanje listja, vej, mulja in drugih oblog ter pregled odtokov. To je še posebej pomembno jeseni, v okolju z veliko drevesi ali pri stavbah, kjer se žleb hitro zamaši.\n\nPred naročilom je priporočljivo uskladiti višino stavbe, način dostopa in ali je potrebno le čiščenje ali tudi pregled. Koristno je vnaprej dogovoriti, ali bo odvoz odstranjene umazanije tudi del dela, oziroma ali obstaja poškodovan del, ki zahteva posebno pozornost.",
+      "shortDescription": "Čiščenje žlebov in odtokov listja, naplavin in zamašitev za izboljšanje odtekanja.",
+      "longDescription": "Naloga čiščenja žlebov je omogočiti, da padavinska voda, ki prihaja s strehe, nemoteno odteka. Delo lahko vključuje odstranjevanje listja, vej, mulja in drugih oblog ter pregled odtokov. To je še posebej pomembno jeseni, v okolju z veliko drevesi ali pri stavbah, kjer se žleb hitro zamaši.\n\nPred naročilom je priporočljivo uskladiti višino stavbe, način dostopa in ali je potrebno le čiščenje ali tudi pregled. Koristno je vnaprej dogovoriti, ali bo odvoz odstranjene umazanije tudi del dela, oziroma ali obstaja poškodovan del, ki zahteva posebno pozornost.",
+      "keywords": "čiščenje žlebov, čiščenje žlebov na hiši, odpravljanje zamašitve žleba, čiščenje odtoka pri strehi, čiščenje padavinskih žlebov",
       "groupLabel": "Hiša in dom",
       "group": "haz",
       "breadcrumbs": [
@@ -528,24 +564,36 @@
           "name": "Ereszcsatorna tisztítás",
           "url": "https://www.mojmajstor.eu/slovenija/kategorije/ereszcsatorna-tisztitas"
         }
-      ]
+      ],
+      "translationOriginal": {
+        "name": "Ereszcsatorna tisztítás",
+        "shortDescription": "Az ereszcsatornák és lefolyók kitisztítása a levelektől, hordaléktól és eltömődésektől, az elfolyás javítására.",
+        "longDescription": "Az ereszcsatorna tisztítás feladata, hogy a tetőről érkező csapadék akadálytalanul távozhasson. A munkába beletartozhat a levelek, ágak, iszap és egyéb lerakódások eltávolítása, valamint a lefolyók ellenőrzése. Különösen fontos ez ősszel, nagy fás környezetben vagy olyan épületeknél, ahol a csatorna gyorsan eltömődik.\n\nMegrendelés előtt érdemes egyeztetni az épület magasságát, a hozzáférés módját és azt, hogy csak tisztításra vagy ellenőrzésre is szükség van-e. Hasznos előre megbeszélni, hogy a kitermelt szennyeződés elszállítása is része legyen-e a munkának, illetve van-e sérült szakasz, amely külön figyelmet igényel.",
+        "groupLabel": "Hiša in dom",
+        "title": "Ereszcsatorna tisztítás házakhoz és társasházakhoz",
+        "description": "Ereszcsatorna tisztítás levelek, iszap és eltömődések ellen, a vízelvezetés javítására. Magasság és hozzáférés előre egyeztethető.",
+        "itemName": "Ereszcsatorna tisztítás",
+        "parentName": "Ereszcsatorna tisztítás",
+        "fullDescription": "Az ereszcsatorna tisztítás feladata, hogy a tetőről érkező csapadék akadálytalanul távozhasson. A munkába beletartozhat a levelek, ágak, iszap és egyéb lerakódások eltávolítása, valamint a lefolyók ellenőrzése. Különösen fontos ez ősszel, nagy fás környezetben vagy olyan épületeknél, ahol a csatorna gyorsan eltömődik.\n\nMegrendelés előtt érdemes egyeztetni az épület magasságát, a hozzáférés módját és azt, hogy csak tisztításra vagy ellenőrzésre is szükség van-e. Hasznos előre megbeszélni, hogy a kitermelt szennyeződés elszállítása is része legyen-e a munkának, illetve van-e sérült szakasz, amely külön figyelmet igényel.",
+        "keywords": "ereszcsatorna tisztítás, csatornatisztítás házon, eresz eldugulás megszüntetés, lefolyó tisztítás tetőnél, csapadékcsatorna tisztítás"
+      }
     },
     {
       "nodeKey": "category:klimatisztitas",
       "slug": "klimatisztitas",
       "parentSlug": "klimatisztitas",
       "kind": "category",
-      "title": "Klímatisztítás beltéri egységekhez",
-      "description": "Klímatisztítás por, lerakódás és szagok ellen, a beltéri egység tisztább működéséért. A készülék típusa és elhelyezése egyeztethető.",
+      "title": "Čiščenje klimatskih naprav za notranje enote",
+      "description": "Čiščenje klimatske naprave proti prahu, oblogam in vonjavam za čistejše delovanje notranje enote. O tipu in namestitvi naprave se je mogoče dogovoriti.",
       "canonical": "https://www.mojmajstor.eu/slovenija/kategorije/klimatisztitas",
       "lang": "sl",
-      "name": "Klímatisztítás",
-      "itemName": "Klímatisztítás",
-      "parentName": "Klímatisztítás",
-      "fullDescription": "A klímatisztítás során a beltéri egység szennyeződéseinek eltávolítása, a szűrők, hőcserélő és egyes burkolati elemek tisztítása kerül előtérbe. A rendszeres karbantartás segíthet a jobb légáramlásban és a tisztább beltéri környezet fenntartásában. Különösen hasznos lehet szezon előtt vagy erősebb használat után, amikor a por és a lerakódás gyorsan felhalmozódhat.\n\nMunkavégzés előtt érdemes tisztázni a készülék típusát, darabszámát, hozzáférhetőségét és azt, hogy csak tisztításra vagy alaposabb belső átmosásra van-e szükség. Hasznos előre megbeszélni, ha a készülék nehezen hozzáférhető helyen van, mert ez befolyásolhatja a munka menetét.",
-      "shortDescription": "A beltéri klíma tisztítása a por, lerakódás és kellemetlen szagok csökkentésére, jobb működés érdekében.",
-      "longDescription": "A klímatisztítás során a beltéri egység szennyeződéseinek eltávolítása, a szűrők, hőcserélő és egyes burkolati elemek tisztítása kerül előtérbe. A rendszeres karbantartás segíthet a jobb légáramlásban és a tisztább beltéri környezet fenntartásában. Különösen hasznos lehet szezon előtt vagy erősebb használat után, amikor a por és a lerakódás gyorsan felhalmozódhat.\n\nMunkavégzés előtt érdemes tisztázni a készülék típusát, darabszámát, hozzáférhetőségét és azt, hogy csak tisztításra vagy alaposabb belső átmosásra van-e szükség. Hasznos előre megbeszélni, ha a készülék nehezen hozzáférhető helyen van, mert ez befolyásolhatja a munka menetét.",
-      "keywords": "klímatisztítás, légkondicionáló tisztítás, beltéri egység tisztítása, klíma szűrő tisztítás, klíma karbantartó tisztítás",
+      "name": "Čiščenje klimatske naprave",
+      "itemName": "Čiščenje klimatske naprave",
+      "parentName": "Čiščenje klimatske naprave",
+      "fullDescription": "Pri čiščenju klimatske naprave je v ospredju odstranjevanje umazanije iz notranje enote ter čiščenje filtrov, toplotnega izmenjevalnika in posameznih elementov ohišja. Redno vzdrževanje lahko pomaga pri boljšem pretoku zraka in ohranjanju čistejšega notranjega okolja. Posebej koristno je lahko pred sezono ali po intenzivnejši uporabi, ko se prah in obloge lahko hitro naberejo.\n\nPred izvedbo dela je priporočljivo razjasniti tip naprave, število enot, dostopnost in ali je potrebno le čiščenje ali temeljitejše notranje izpiranje. Koristno je vnaprej dogovoriti, če je naprava na težko dostopnem mestu, saj to lahko vpliva na potek dela.",
+      "shortDescription": "Čiščenje notranje klimatske naprave za zmanjšanje prahu, oblog in neprijetnih vonjav ter boljše delovanje.",
+      "longDescription": "Pri čiščenju klimatske naprave je v ospredju odstranjevanje umazanije iz notranje enote ter čiščenje filtrov, toplotnega izmenjevalnika in posameznih elementov ohišja. Redno vzdrževanje lahko pomaga pri boljšem pretoku zraka in ohranjanju čistejšega notranjega okolja. Posebej koristno je lahko pred sezono ali po intenzivnejši uporabi, ko se prah in obloge lahko hitro naberejo.\n\nPred izvedbo dela je priporočljivo razjasniti tip naprave, število enot, dostopnost in ali je potrebno le čiščenje ali temeljitejše notranje izpiranje. Koristno je vnaprej dogovoriti, če je naprava na težko dostopnem mestu, saj to lahko vpliva na potek dela.",
+      "keywords": "čiščenje klimatske naprave, čiščenje klimatske naprave, čiščenje notranje enote, čiščenje filtra klimatske naprave, vzdrževalno čiščenje klimatske naprave",
       "groupLabel": "Hiša in dom",
       "group": "haz",
       "breadcrumbs": [
@@ -561,24 +609,36 @@
           "name": "Klímatisztítás",
           "url": "https://www.mojmajstor.eu/slovenija/kategorije/klimatisztitas"
         }
-      ]
+      ],
+      "translationOriginal": {
+        "name": "Klímatisztítás",
+        "shortDescription": "A beltéri klíma tisztítása a por, lerakódás és kellemetlen szagok csökkentésére, jobb működés érdekében.",
+        "longDescription": "A klímatisztítás során a beltéri egység szennyeződéseinek eltávolítása, a szűrők, hőcserélő és egyes burkolati elemek tisztítása kerül előtérbe. A rendszeres karbantartás segíthet a jobb légáramlásban és a tisztább beltéri környezet fenntartásában. Különösen hasznos lehet szezon előtt vagy erősebb használat után, amikor a por és a lerakódás gyorsan felhalmozódhat.\n\nMunkavégzés előtt érdemes tisztázni a készülék típusát, darabszámát, hozzáférhetőségét és azt, hogy csak tisztításra vagy alaposabb belső átmosásra van-e szükség. Hasznos előre megbeszélni, ha a készülék nehezen hozzáférhető helyen van, mert ez befolyásolhatja a munka menetét.",
+        "groupLabel": "Hiša in dom",
+        "title": "Klímatisztítás beltéri egységekhez",
+        "description": "Klímatisztítás por, lerakódás és szagok ellen, a beltéri egység tisztább működéséért. A készülék típusa és elhelyezése egyeztethető.",
+        "itemName": "Klímatisztítás",
+        "parentName": "Klímatisztítás",
+        "fullDescription": "A klímatisztítás során a beltéri egység szennyeződéseinek eltávolítása, a szűrők, hőcserélő és egyes burkolati elemek tisztítása kerül előtérbe. A rendszeres karbantartás segíthet a jobb légáramlásban és a tisztább beltéri környezet fenntartásában. Különösen hasznos lehet szezon előtt vagy erősebb használat után, amikor a por és a lerakódás gyorsan felhalmozódhat.\n\nMunkavégzés előtt érdemes tisztázni a készülék típusát, darabszámát, hozzáférhetőségét és azt, hogy csak tisztításra vagy alaposabb belső átmosásra van-e szükség. Hasznos előre megbeszélni, ha a készülék nehezen hozzáférhető helyen van, mert ez befolyásolhatja a munka menetét.",
+        "keywords": "klímatisztítás, légkondicionáló tisztítás, beltéri egység tisztítása, klíma szűrő tisztítás, klíma karbantartó tisztítás"
+      }
     },
     {
       "nodeKey": "category:kartevoirtas",
       "slug": "kartevoirtas",
       "parentSlug": "ragcsalo-es-rovarirtas",
       "kind": "category",
-      "title": "Kártevőirtás lakásba, házba és üzlethelyiségbe",
-      "description": "Kártevőirtás a problémás rovarok és más kártevők ellen, a helyszín és a fertőzöttség típusának előzetes egyeztetésével.",
+      "title": "Zatiranje škodljivcev v stanovanju, hiši in poslovnem prostoru",
+      "description": "Zatiranje škodljivcev proti problematičnim žuželkam in drugim škodljivcem, s predhodnim dogovorom o lokaciji in vrsti infestacije.",
       "canonical": "https://www.mojmajstor.eu/slovenija/kategorije/kartevoirtas",
       "lang": "sl",
-      "name": "Kártevőirtás",
-      "itemName": "Kártevőirtás",
-      "parentName": "Kártevőirtás",
-      "fullDescription": "A kártevőirtás során a jelenlévő rovarok vagy más kártevők fajtájához igazított megoldásokat alkalmaznak, például hangyák, csótányok, rágcsálók vagy más problémás élőlények esetén. A munka lehet megelőző jellegű vagy már meglévő fertőzöttség csökkentésére irányuló beavatkozás. Fontos a környezet, az érintett helyiségek és a terjedés forrásának felmérése.\n\nMegrendelés előtt érdemes pontosan leírni, milyen kártevőről van szó, hol jelentkezik a probléma, milyen mértékű az érintettség, és vannak-e különösen érzékeny területek. Hasznos előre egyeztetni, hogy milyen előkészítés szükséges a helyszínen, és milyen helyiségekhez kell hozzáférni.",
-      "shortDescription": "Kártevők elleni célzott beavatkozás lakó- és üzlethelyiségekben, a fertőzöttség típusához igazítva.",
-      "longDescription": "A kártevőirtás során a jelenlévő rovarok vagy más kártevők fajtájához igazított megoldásokat alkalmaznak, például hangyák, csótányok, rágcsálók vagy más problémás élőlények esetén. A munka lehet megelőző jellegű vagy már meglévő fertőzöttség csökkentésére irányuló beavatkozás. Fontos a környezet, az érintett helyiségek és a terjedés forrásának felmérése.\n\nMegrendelés előtt érdemes pontosan leírni, milyen kártevőről van szó, hol jelentkezik a probléma, milyen mértékű az érintettség, és vannak-e különösen érzékeny területek. Hasznos előre egyeztetni, hogy milyen előkészítés szükséges a helyszínen, és milyen helyiségekhez kell hozzáférni.",
-      "keywords": "kártevőirtás, rovarirtás lakásban, csótányirtás, rágcsálóirtás, hangyairtás",
+      "name": "Zatiranje škodljivcev",
+      "itemName": "Zatiranje škodljivcev",
+      "parentName": "Zatiranje škodljivcev",
+      "fullDescription": "Pri zatiranju škodljivcev se uporabljajo rešitve, prilagojene vrsti prisotnih žuželk ali drugih škodljivcev, na primer pri mravljah, ščurkih, glodavcih ali drugih problematičnih organizmih. Delo je lahko preventivno ali usmerjeno v zmanjšanje že obstoječe infestacije. Pomembni so pregled okolja, prizadetih prostorov in vira širjenja.\n\nPred naročilom je priporočljivo natančno opisati, za katerega škodljivca gre, kje se težava pojavlja, kolikšen je obseg prizadetosti in ali obstajajo posebej občutljiva območja. Koristno je vnaprej uskladiti, kakšna priprava je potrebna na lokaciji in do katerih prostorov je potreben dostop.",
+      "shortDescription": "Ciljno ukrepanje proti škodljivcem v stanovanjskih in poslovnih prostorih, prilagojeno vrsti infestacije.",
+      "longDescription": "Pri zatiranju škodljivcev se uporabljajo rešitve, prilagojene vrsti prisotnih žuželk ali drugih škodljivcev, na primer pri mravljah, ščurkih, glodavcih ali drugih problematičnih organizmih. Delo je lahko preventivno ali usmerjeno v zmanjšanje že obstoječe infestacije. Pomembni so pregled okolja, prizadetih prostorov in vira širjenja.\n\nPred naročilom je priporočljivo natančno opisati, za katerega škodljivca gre, kje se težava pojavlja, kolikšen je obseg prizadetosti in ali obstajajo posebej občutljiva območja. Koristno je vnaprej uskladiti, kakšna priprava je potrebna na lokaciji in do katerih prostorov je potreben dostop.",
+      "keywords": "zatiranje škodljivcev, zatiranje žuželk v stanovanju, zatiranje ščurkov, zatiranje glodavcev, zatiranje mravelj",
       "groupLabel": "Hiša in dom",
       "group": "haz",
       "breadcrumbs": [
@@ -594,7 +654,19 @@
           "name": "Kártevőirtás",
           "url": "https://www.mojmajstor.eu/slovenija/kategorije/kartevoirtas"
         }
-      ]
+      ],
+      "translationOriginal": {
+        "name": "Kártevőirtás",
+        "shortDescription": "Kártevők elleni célzott beavatkozás lakó- és üzlethelyiségekben, a fertőzöttség típusához igazítva.",
+        "longDescription": "A kártevőirtás során a jelenlévő rovarok vagy más kártevők fajtájához igazított megoldásokat alkalmaznak, például hangyák, csótányok, rágcsálók vagy más problémás élőlények esetén. A munka lehet megelőző jellegű vagy már meglévő fertőzöttség csökkentésére irányuló beavatkozás. Fontos a környezet, az érintett helyiségek és a terjedés forrásának felmérése.\n\nMegrendelés előtt érdemes pontosan leírni, milyen kártevőről van szó, hol jelentkezik a probléma, milyen mértékű az érintettség, és vannak-e különösen érzékeny területek. Hasznos előre egyeztetni, hogy milyen előkészítés szükséges a helyszínen, és milyen helyiségekhez kell hozzáférni.",
+        "groupLabel": "Hiša in dom",
+        "title": "Kártevőirtás lakásba, házba és üzlethelyiségbe",
+        "description": "Kártevőirtás a problémás rovarok és más kártevők ellen, a helyszín és a fertőzöttség típusának előzetes egyeztetésével.",
+        "itemName": "Kártevőirtás",
+        "parentName": "Kártevőirtás",
+        "fullDescription": "A kártevőirtás során a jelenlévő rovarok vagy más kártevők fajtájához igazított megoldásokat alkalmaznak, például hangyák, csótányok, rágcsálók vagy más problémás élőlények esetén. A munka lehet megelőző jellegű vagy már meglévő fertőzöttség csökkentésére irányuló beavatkozás. Fontos a környezet, az érintett helyiségek és a terjedés forrásának felmérése.\n\nMegrendelés előtt érdemes pontosan leírni, milyen kártevőről van szó, hol jelentkezik a probléma, milyen mértékű az érintettség, és vannak-e különösen érzékeny területek. Hasznos előre egyeztetni, hogy milyen előkészítés szükséges a helyszínen, és milyen helyiségekhez kell hozzáférni.",
+        "keywords": "kártevőirtás, rovarirtás lakásban, csótányirtás, rágcsálóirtás, hangyairtás"
+      }
     },
     {
       "nodeKey": "category:lomtalanitas",
@@ -634,17 +706,17 @@
       "slug": "autocsomagolas-foliazas",
       "parentSlug": "autofoliazo",
       "kind": "category",
-      "title": "Autócsomagolás és fóliázás egyedi megjelenéshez",
-      "description": "Autócsomagolás és fóliázás részleges vagy teljes kivitelben, dekorációs és védelmi céllal. A jármű és a fólia részletei előre egyeztethetők.",
+      "title": "Oblaganje in foliranje avtomobilov za individualni videz",
+      "description": "Oblaganje in foliranje avtomobilov v delni ali popolni izvedbi za dekorativne in zaščitne namene. Podrobnosti o vozilu in foliji je mogoče uskladiti vnaprej.",
       "canonical": "https://www.mojmajstor.eu/slovenija/kategorije/autocsomagolas-foliazas",
       "lang": "sl",
-      "name": "Autócsomagolás és fóliázás",
-      "itemName": "Autócsomagolás és fóliázás",
-      "parentName": "Autócsomagolás és fóliázás",
-      "fullDescription": "Az autócsomagolás és fóliázás során a jármű felületeire megfelelő fólia kerül, amely lehet dekoratív, részleges vagy teljes borítás. A munka alkalmas megjelenés frissítésére, felületvédelmi célra vagy egyedi stílus kialakítására. A pontos illesztés, a felület előkészítése és a megfelelő anyagválasztás kulcsfontosságú a szép és tartós eredményhez.\n\nMegrendelés előtt érdemes egyeztetni a jármű típusát, a fóliázandó elemeket, a kívánt színt vagy mintát, valamint azt, hogy teljes vagy részleges csomagolás készül-e. Hasznos előre tisztázni, ha vannak sérült felületek, mert ezek befolyásolhatják a fólia tapadását és a végső megjelenést.",
-      "shortDescription": "Jármű külső vagy belső fóliázása dekorációs, védelmi vagy egyedi megjelenési céllal, pontos illesztéssel.",
-      "longDescription": "Az autócsomagolás és fóliázás során a jármű felületeire megfelelő fólia kerül, amely lehet dekoratív, részleges vagy teljes borítás. A munka alkalmas megjelenés frissítésére, felületvédelmi célra vagy egyedi stílus kialakítására. A pontos illesztés, a felület előkészítése és a megfelelő anyagválasztás kulcsfontosságú a szép és tartós eredményhez.\n\nMegrendelés előtt érdemes egyeztetni a jármű típusát, a fóliázandó elemeket, a kívánt színt vagy mintát, valamint azt, hogy teljes vagy részleges csomagolás készül-e. Hasznos előre tisztázni, ha vannak sérült felületek, mert ezek befolyásolhatják a fólia tapadását és a végső megjelenést.",
-      "keywords": "autó fóliázás, autócsomagolás, jármű fóliázás, teljes autó wrapping, részleges autó fólia",
+      "name": "Oblaganje in foliranje avtomobilov",
+      "itemName": "Oblaganje in foliranje avtomobilov",
+      "parentName": "Oblaganje in foliranje avtomobilov",
+      "fullDescription": "Pri oblaganju in foliranju avtomobilov se na površine vozila nanese ustrezna folija, ki je lahko dekorativna, delna ali popolna obloga. Delo je primerno za osvežitev videza, zaščito površine ali oblikovanje individualnega sloga. Natančno prileganje, priprava površine in izbira ustreznega materiala so ključnega pomena za lep in obstojen rezultat.\n\nPred naročilom je priporočljivo uskladiti tip vozila, elemente za foliranje, želeno barvo ali vzorec ter ali bo izvedeno popolno ali delno oblaganje. Koristno je vnaprej razjasniti, ali so na površinah poškodbe, saj lahko vplivajo na oprijem folije in končni videz.",
+      "shortDescription": "Zunanje ali notranje foliranje vozila za dekorativne, zaščitne ali individualne namene videza, z natančnim prileganjem.",
+      "longDescription": "Pri oblaganju in foliranju avtomobilov se na površine vozila nanese ustrezna folija, ki je lahko dekorativna, delna ali popolna obloga. Delo je primerno za osvežitev videza, zaščito površine ali oblikovanje individualnega sloga. Natančno prileganje, priprava površine in izbira ustreznega materiala so ključnega pomena za lep in obstojen rezultat.\n\nPred naročilom je priporočljivo uskladiti tip vozila, elemente za foliranje, želeno barvo ali vzorec ter ali bo izvedeno popolno ali delno oblaganje. Koristno je vnaprej razjasniti, ali so na površinah poškodbe, saj lahko vplivajo na oprijem folije in končni videz.",
+      "keywords": "foliranje avtomobila, oblaganje avtomobila, foliranje vozila, popoln wrapping avtomobila, delna folija za avtomobil",
       "groupLabel": "Avto in vozila",
       "group": "auto",
       "breadcrumbs": [
@@ -660,7 +732,19 @@
           "name": "Autócsomagolás és fóliázás",
           "url": "https://www.mojmajstor.eu/slovenija/kategorije/autocsomagolas-foliazas"
         }
-      ]
+      ],
+      "translationOriginal": {
+        "name": "Autócsomagolás és fóliázás",
+        "shortDescription": "Jármű külső vagy belső fóliázása dekorációs, védelmi vagy egyedi megjelenési céllal, pontos illesztéssel.",
+        "longDescription": "Az autócsomagolás és fóliázás során a jármű felületeire megfelelő fólia kerül, amely lehet dekoratív, részleges vagy teljes borítás. A munka alkalmas megjelenés frissítésére, felületvédelmi célra vagy egyedi stílus kialakítására. A pontos illesztés, a felület előkészítése és a megfelelő anyagválasztás kulcsfontosságú a szép és tartós eredményhez.\n\nMegrendelés előtt érdemes egyeztetni a jármű típusát, a fóliázandó elemeket, a kívánt színt vagy mintát, valamint azt, hogy teljes vagy részleges csomagolás készül-e. Hasznos előre tisztázni, ha vannak sérült felületek, mert ezek befolyásolhatják a fólia tapadását és a végső megjelenést.",
+        "groupLabel": "Avto in vozila",
+        "title": "Autócsomagolás és fóliázás egyedi megjelenéshez",
+        "description": "Autócsomagolás és fóliázás részleges vagy teljes kivitelben, dekorációs és védelmi céllal. A jármű és a fólia részletei előre egyeztethetők.",
+        "itemName": "Autócsomagolás és fóliázás",
+        "parentName": "Autócsomagolás és fóliázás",
+        "fullDescription": "Az autócsomagolás és fóliázás során a jármű felületeire megfelelő fólia kerül, amely lehet dekoratív, részleges vagy teljes borítás. A munka alkalmas megjelenés frissítésére, felületvédelmi célra vagy egyedi stílus kialakítására. A pontos illesztés, a felület előkészítése és a megfelelő anyagválasztás kulcsfontosságú a szép és tartós eredményhez.\n\nMegrendelés előtt érdemes egyeztetni a jármű típusát, a fóliázandó elemeket, a kívánt színt vagy mintát, valamint azt, hogy teljes vagy részleges csomagolás készül-e. Hasznos előre tisztázni, ha vannak sérült felületek, mert ezek befolyásolhatják a fólia tapadását és a végső megjelenést.",
+        "keywords": "autó fóliázás, autócsomagolás, jármű fóliázás, teljes autó wrapping, részleges autó fólia"
+      }
     },
     {
       "nodeKey": "category:ppf-vedofolia",
@@ -3736,17 +3820,17 @@
       "slug": "keritesepites",
       "parentSlug": "komuves",
       "kind": "child",
-      "title": "Kerítésépítés telkekhez, udvarokhoz és telephelyekhez",
-      "description": "Kerítésépítés különböző anyagokkal, alapozással és kapukialakítással. Egyeztethető a magasság, hossz, terep és csatlakozás.",
+      "title": "Gradnja ograj za parcele, dvorišča in poslovne lokacije",
+      "description": "Gradnja ograj iz različnih materialov, s temeljenjem in izvedbo vrat. Dogovoriti se je mogoče o višini, dolžini, terenu in priključkih.",
       "canonical": "https://www.mojmajstor.eu/slovenija/kategorije/komuves/keritesepites",
       "lang": "sl",
-      "name": "kerítésépítés",
-      "itemName": "kerítésépítés",
-      "parentName": "kerítésépítés",
-      "fullDescription": "A kerítésépítés során különböző megoldások készülhetnek, például oszlopos, paneles, falazott vagy vegyes kerítések, a terület adottságaihoz igazítva. A munkába beletartozhat az alapozás, az oszlopok beállítása, a mezők rögzítése és a kapuk vagy nyíló elemek előkészítése.\n\nMegrendelés előtt érdemes egyeztetni a kerítés hosszát, magasságát, anyagát, a terep lejtését és az alapozás módját. Hasznos tisztázni azt is, hogy szükséges-e régi kerítés bontása, illetve milyen kapu- és átjárómegoldások kerüljenek kialakításra.",
-      "shortDescription": "Kerítések építése telkek, udvarok és ipari területek határolására, a kiválasztott anyaghoz és terepviszonyokhoz igazítva.",
-      "longDescription": "A kerítésépítés során különböző megoldások készülhetnek, például oszlopos, paneles, falazott vagy vegyes kerítések, a terület adottságaihoz igazítva. A munkába beletartozhat az alapozás, az oszlopok beállítása, a mezők rögzítése és a kapuk vagy nyíló elemek előkészítése.\n\nMegrendelés előtt érdemes egyeztetni a kerítés hosszát, magasságát, anyagát, a terep lejtését és az alapozás módját. Hasznos tisztázni azt is, hogy szükséges-e régi kerítés bontása, illetve milyen kapu- és átjárómegoldások kerüljenek kialakításra.",
-      "keywords": "kerítésépítés kivitelezés, udvari kerítés készítés, telekhatár kerítés, kerítés alapozás, kapuval készülő kerítés",
+      "name": "Gradnja ograj",
+      "itemName": "Gradnja ograj",
+      "parentName": "Gradnja ograj",
+      "fullDescription": "Pri gradnji ograj se lahko izvedejo različne rešitve, na primer stebrne, panelne, zidane ali kombinirane ograje, prilagojene značilnostim območja. Delo lahko vključuje izdelavo temeljev, postavitev stebrov, pritrditev polj in pripravo vrat ali krilnih elementov.\n\nPred naročilom je priporočljivo uskladiti dolžino, višino in material ograje, naklon terena ter način temeljenja. Koristno je razjasniti tudi, ali je potrebna odstranitev stare ograje in kakšne rešitve za vrata in prehode bodo izvedene.",
+      "shortDescription": "Gradnja ograj za omejevanje parcel, dvorišč in industrijskih območij, prilagojena izbranemu materialu in terenskim razmeram.",
+      "longDescription": "Pri gradnji ograj se lahko izvedejo različne rešitve, na primer stebrne, panelne, zidane ali kombinirane ograje, prilagojene značilnostim območja. Delo lahko vključuje izdelavo temeljev, postavitev stebrov, pritrditev polj in pripravo vrat ali krilnih elementov.\n\nPred naročilom je priporočljivo uskladiti dolžino, višino in material ograje, naklon terena ter način temeljenja. Koristno je razjasniti tudi, ali je potrebna odstranitev stare ograje in kakšne rešitve za vrata in prehode bodo izvedene.",
+      "keywords": "izvedba gradnje ograj, izdelava dvoriščne ograje, ograja na meji parcele, temeljenje ograje, ograja z vrati",
       "groupLabel": "Hiša in dom",
       "group": "haz",
       "breadcrumbs": [
@@ -3762,24 +3846,36 @@
           "name": "kerítésépítés",
           "url": "https://www.mojmajstor.eu/slovenija/kategorije/komuves/keritesepites"
         }
-      ]
+      ],
+      "translationOriginal": {
+        "name": "kerítésépítés",
+        "shortDescription": "Kerítések építése telkek, udvarok és ipari területek határolására, a kiválasztott anyaghoz és terepviszonyokhoz igazítva.",
+        "longDescription": "A kerítésépítés során különböző megoldások készülhetnek, például oszlopos, paneles, falazott vagy vegyes kerítések, a terület adottságaihoz igazítva. A munkába beletartozhat az alapozás, az oszlopok beállítása, a mezők rögzítése és a kapuk vagy nyíló elemek előkészítése.\n\nMegrendelés előtt érdemes egyeztetni a kerítés hosszát, magasságát, anyagát, a terep lejtését és az alapozás módját. Hasznos tisztázni azt is, hogy szükséges-e régi kerítés bontása, illetve milyen kapu- és átjárómegoldások kerüljenek kialakításra.",
+        "groupLabel": "Hiša in dom",
+        "title": "Kerítésépítés telkekhez, udvarokhoz és telephelyekhez",
+        "description": "Kerítésépítés különböző anyagokkal, alapozással és kapukialakítással. Egyeztethető a magasság, hossz, terep és csatlakozás.",
+        "itemName": "kerítésépítés",
+        "parentName": "kerítésépítés",
+        "fullDescription": "A kerítésépítés során különböző megoldások készülhetnek, például oszlopos, paneles, falazott vagy vegyes kerítések, a terület adottságaihoz igazítva. A munkába beletartozhat az alapozás, az oszlopok beállítása, a mezők rögzítése és a kapuk vagy nyíló elemek előkészítése.\n\nMegrendelés előtt érdemes egyeztetni a kerítés hosszát, magasságát, anyagát, a terep lejtését és az alapozás módját. Hasznos tisztázni azt is, hogy szükséges-e régi kerítés bontása, illetve milyen kapu- és átjárómegoldások kerüljenek kialakításra.",
+        "keywords": "kerítésépítés kivitelezés, udvari kerítés készítés, telekhatár kerítés, kerítés alapozás, kapuval készülő kerítés"
+      }
     },
     {
       "nodeKey": "child:komuves:labazat-javitas",
       "slug": "labazat-javitas",
       "parentSlug": "komuves",
       "kind": "child",
-      "title": "Lábazat javítás sérült és málló épületszakaszokhoz",
-      "description": "Lábazat javítás repedések, mállás és sérült felületek helyreállítására. Egyeztethető a hiba oka, felület és szükséges előkészítés.",
+      "title": "Popravilo podzidka za poškodovane in krušljive dele stavbe",
+      "description": "Popravilo podzidka za obnovo razpok, krušenja in poškodovanih površin. Dogovoriti se je mogoče o vzroku napake, površini in potrebni pripravi.",
       "canonical": "https://www.mojmajstor.eu/slovenija/kategorije/komuves/labazat-javitas",
       "lang": "sl",
-      "name": "lábazat javítás",
-      "itemName": "lábazat javítás",
-      "parentName": "lábazat javítás",
-      "fullDescription": "A lábazat javítás célja az épület alsó falszakaszának helyreállítása, ahol a sérülések, repedések, mállás vagy vakolatleválás gyakran megjelenik. A munka magában foglalhatja a hibás részek eltávolítását, javítóanyagok felhordását, új felületképzést és szükség szerint a csatlakozó részek rendezését.\n\nMegrendelés előtt érdemes feltárni a hiba okát, a nedvességterhelést, a repedések mértékét és a javítandó felület pontos kiterjedését. Fontos egyeztetni azt is, hogy csak helyi javítás szükséges-e, vagy nagyobb felújítás és előkészítés is része legyen a munkának.",
-      "shortDescription": "Épületlábazatok javítása, megerősítése és felújítása sérült, málló vagy esztétikailag hibás felületeken, a meglévő szerkezethez igazítva.",
-      "longDescription": "A lábazat javítás célja az épület alsó falszakaszának helyreállítása, ahol a sérülések, repedések, mállás vagy vakolatleválás gyakran megjelenik. A munka magában foglalhatja a hibás részek eltávolítását, javítóanyagok felhordását, új felületképzést és szükség szerint a csatlakozó részek rendezését.\n\nMegrendelés előtt érdemes feltárni a hiba okát, a nedvességterhelést, a repedések mértékét és a javítandó felület pontos kiterjedését. Fontos egyeztetni azt is, hogy csak helyi javítás szükséges-e, vagy nagyobb felújítás és előkészítés is része legyen a munkának.",
-      "keywords": "lábazat javítás, épületlábazat felújítás, málló vakolat javítás, lábazati repedés helyreállítás, külső falszakasz javítás",
+      "name": "Popravilo podzidka",
+      "itemName": "Popravilo podzidka",
+      "parentName": "Popravilo podzidka",
+      "fullDescription": "Namen popravila podzidka je obnoviti spodnji del stene stavbe, kjer se pogosto pojavijo poškodbe, razpoke, krušenje ali odstopanje ometa. Delo lahko vključuje odstranitev poškodovanih delov, nanos sanacijskih materialov, izdelavo nove površine in po potrebi ureditev priključnih delov.\n\nPred naročilom je priporočljivo ugotoviti vzrok napake, obremenitev z vlago, obseg razpok in natančen obseg površine za popravilo. Pomembno je uskladiti tudi, ali je potrebno le lokalno popravilo ali pa sta del dela tudi obsežnejša obnova in priprava.",
+      "shortDescription": "Popravilo, ojačitev in obnova podzidkov stavb na poškodovanih, krušljivih ali estetsko pomanjkljivih površinah, prilagojeno obstoječi konstrukciji.",
+      "longDescription": "Namen popravila podzidka je obnoviti spodnji del stene stavbe, kjer se pogosto pojavijo poškodbe, razpoke, krušenje ali odstopanje ometa. Delo lahko vključuje odstranitev poškodovanih delov, nanos sanacijskih materialov, izdelavo nove površine in po potrebi ureditev priključnih delov.\n\nPred naročilom je priporočljivo ugotoviti vzrok napake, obremenitev z vlago, obseg razpok in natančen obseg površine za popravilo. Pomembno je uskladiti tudi, ali je potrebno le lokalno popravilo ali pa sta del dela tudi obsežnejša obnova in priprava.",
+      "keywords": "popravilo podzidka, obnova podzidka stavbe, popravilo krušljivega ometa, sanacija razpoke v podzidku, popravilo zunanjega dela stene",
       "groupLabel": "Hiša in dom",
       "group": "haz",
       "breadcrumbs": [
@@ -3795,7 +3891,19 @@
           "name": "lábazat javítás",
           "url": "https://www.mojmajstor.eu/slovenija/kategorije/komuves/labazat-javitas"
         }
-      ]
+      ],
+      "translationOriginal": {
+        "name": "lábazat javítás",
+        "shortDescription": "Épületlábazatok javítása, megerősítése és felújítása sérült, málló vagy esztétikailag hibás felületeken, a meglévő szerkezethez igazítva.",
+        "longDescription": "A lábazat javítás célja az épület alsó falszakaszának helyreállítása, ahol a sérülések, repedések, mállás vagy vakolatleválás gyakran megjelenik. A munka magában foglalhatja a hibás részek eltávolítását, javítóanyagok felhordását, új felületképzést és szükség szerint a csatlakozó részek rendezését.\n\nMegrendelés előtt érdemes feltárni a hiba okát, a nedvességterhelést, a repedések mértékét és a javítandó felület pontos kiterjedését. Fontos egyeztetni azt is, hogy csak helyi javítás szükséges-e, vagy nagyobb felújítás és előkészítés is része legyen a munkának.",
+        "groupLabel": "Hiša in dom",
+        "title": "Lábazat javítás sérült és málló épületszakaszokhoz",
+        "description": "Lábazat javítás repedések, mállás és sérült felületek helyreállítására. Egyeztethető a hiba oka, felület és szükséges előkészítés.",
+        "itemName": "lábazat javítás",
+        "parentName": "lábazat javítás",
+        "fullDescription": "A lábazat javítás célja az épület alsó falszakaszának helyreállítása, ahol a sérülések, repedések, mállás vagy vakolatleválás gyakran megjelenik. A munka magában foglalhatja a hibás részek eltávolítását, javítóanyagok felhordását, új felületképzést és szükség szerint a csatlakozó részek rendezését.\n\nMegrendelés előtt érdemes feltárni a hiba okát, a nedvességterhelést, a repedések mértékét és a javítandó felület pontos kiterjedését. Fontos egyeztetni azt is, hogy csak helyi javítás szükséges-e, vagy nagyobb felújítás és előkészítés is része legyen a munkának.",
+        "keywords": "lábazat javítás, épületlábazat felújítás, málló vakolat javítás, lábazati repedés helyreállítás, külső falszakasz javítás"
+      }
     },
     {
       "nodeKey": "child:komuves:bontas",
@@ -3835,17 +3943,17 @@
       "slug": "idoszakos-szerviz",
       "parentSlug": "autoszerelo",
       "kind": "child",
-      "title": "Időszakos szerviz autók rendszeres karbantartásához",
-      "description": "Időszakos szerviz olajcserével, ellenőrzésekkel és alap karbantartással. Egyeztethető a futásteljesítmény, tünetek és szükséges műveletek.",
+      "title": "Redni servis za redno vzdrževanje avtomobilov",
+      "description": "Redni servis z menjavo olja, pregledi in osnovnim vzdrževanjem. Dogovoriti se je mogoče o prevoženih kilometrih, simptomih in potrebnih posegih.",
       "canonical": "https://www.mojmajstor.eu/slovenija/kategorije/autoszerelo/idoszakos-szerviz",
       "lang": "sl",
-      "name": "Időszakos szerviz",
-      "itemName": "Időszakos szerviz",
-      "parentName": "Időszakos szerviz",
-      "fullDescription": "Az időszakos szerviz a jármű rendszeres átvizsgálását és karbantartását jelenti, amely segít a kopó alkatrészek, folyadékok és alapvető működési pontok ellenőrzésében. Ide tartozhatnak az olaj- és szűrőcserék, a fékek, világítás, akkumulátor vagy egyéb egységek ellenőrzése.\n\nSzerviz előtt érdemes egyeztetni az autó futásteljesítményét, a gyártó előírt karbantartási körét és az észlelt tüneteket. Fontos pontosan meghatározni, mely ellenőrzések és cserék tartozzanak a munkához, hogy a karbantartás a jármű állapotához igazodjon.",
-      "shortDescription": "Rendszeres autókarbantartás a fontos ellenőrzésekhez, folyadékcserékhez és kopó alkatrészek átvizsgálásához a használat szerint.",
-      "longDescription": "Az időszakos szerviz a jármű rendszeres átvizsgálását és karbantartását jelenti, amely segít a kopó alkatrészek, folyadékok és alapvető működési pontok ellenőrzésében. Ide tartozhatnak az olaj- és szűrőcserék, a fékek, világítás, akkumulátor vagy egyéb egységek ellenőrzése.\n\nSzerviz előtt érdemes egyeztetni az autó futásteljesítményét, a gyártó előírt karbantartási körét és az észlelt tüneteket. Fontos pontosan meghatározni, mely ellenőrzések és cserék tartozzanak a munkához, hogy a karbantartás a jármű állapotához igazodjon.",
-      "keywords": "időszakos autószerviz, rendszeres karbantartás autóhoz, olajcsere és ellenőrzés, autó szervizelés, kopó alkatrész átvizsgálás",
+      "name": "Redni servis",
+      "itemName": "Redni servis",
+      "parentName": "Redni servis",
+      "fullDescription": "Redni servis pomeni redni pregled in vzdrževanje vozila, ki pomaga pri preverjanju obrabnih delov, tekočin in osnovnih delovnih točk. Sem lahko sodijo menjave olja in filtrov ter pregled zavor, razsvetljave, akumulatorja ali drugih sklopov.\n\nPred servisom je priporočljivo uskladiti prevožene kilometre avtomobila, predpisani obseg vzdrževanja proizvajalca in opažene simptome. Pomembno je natančno določiti, kateri pregledi in menjave sodijo v delo, da bo vzdrževanje prilagojeno stanju vozila.",
+      "shortDescription": "Redno vzdrževanje avtomobila za pomembne preglede, menjave tekočin in pregled obrabnih delov glede na uporabo.",
+      "longDescription": "Redni servis pomeni redni pregled in vzdrževanje vozila, ki pomaga pri preverjanju obrabnih delov, tekočin in osnovnih delovnih točk. Sem lahko sodijo menjave olja in filtrov ter pregled zavor, razsvetljave, akumulatorja ali drugih sklopov.\n\nPred servisom je priporočljivo uskladiti prevožene kilometre avtomobila, predpisani obseg vzdrževanja proizvajalca in opažene simptome. Pomembno je natančno določiti, kateri pregledi in menjave sodijo v delo, da bo vzdrževanje prilagojeno stanju vozila.",
+      "keywords": "redni avtomobilski servis, redno vzdrževanje avtomobila, menjava olja in pregled, servisiranje avtomobila, pregled obrabnih delov",
       "groupLabel": "Avto in vozila",
       "group": "auto",
       "breadcrumbs": [
@@ -3861,24 +3969,36 @@
           "name": "Időszakos szerviz",
           "url": "https://www.mojmajstor.eu/slovenija/kategorije/autoszerelo/idoszakos-szerviz"
         }
-      ]
+      ],
+      "translationOriginal": {
+        "name": "Időszakos szerviz",
+        "shortDescription": "Rendszeres autókarbantartás a fontos ellenőrzésekhez, folyadékcserékhez és kopó alkatrészek átvizsgálásához a használat szerint.",
+        "longDescription": "Az időszakos szerviz a jármű rendszeres átvizsgálását és karbantartását jelenti, amely segít a kopó alkatrészek, folyadékok és alapvető működési pontok ellenőrzésében. Ide tartozhatnak az olaj- és szűrőcserék, a fékek, világítás, akkumulátor vagy egyéb egységek ellenőrzése.\n\nSzerviz előtt érdemes egyeztetni az autó futásteljesítményét, a gyártó előírt karbantartási körét és az észlelt tüneteket. Fontos pontosan meghatározni, mely ellenőrzések és cserék tartozzanak a munkához, hogy a karbantartás a jármű állapotához igazodjon.",
+        "groupLabel": "Avto in vozila",
+        "title": "Időszakos szerviz autók rendszeres karbantartásához",
+        "description": "Időszakos szerviz olajcserével, ellenőrzésekkel és alap karbantartással. Egyeztethető a futásteljesítmény, tünetek és szükséges műveletek.",
+        "itemName": "Időszakos szerviz",
+        "parentName": "Időszakos szerviz",
+        "fullDescription": "Az időszakos szerviz a jármű rendszeres átvizsgálását és karbantartását jelenti, amely segít a kopó alkatrészek, folyadékok és alapvető működési pontok ellenőrzésében. Ide tartozhatnak az olaj- és szűrőcserék, a fékek, világítás, akkumulátor vagy egyéb egységek ellenőrzése.\n\nSzerviz előtt érdemes egyeztetni az autó futásteljesítményét, a gyártó előírt karbantartási körét és az észlelt tüneteket. Fontos pontosan meghatározni, mely ellenőrzések és cserék tartozzanak a munkához, hogy a karbantartás a jármű állapotához igazodjon.",
+        "keywords": "időszakos autószerviz, rendszeres karbantartás autóhoz, olajcsere és ellenőrzés, autó szervizelés, kopó alkatrész átvizsgálás"
+      }
     },
     {
       "nodeKey": "child:autoszerelo:motor-valto-javitas",
       "slug": "motor-valto-javitas",
       "parentSlug": "autoszerelo",
       "kind": "child",
-      "title": "Motor és váltó javítás hibafeltárással és szereléssel",
-      "description": "Motor/váltó javítás teljesítményproblémák, zajok és kapcsolási hibák esetén. Egyeztethető a tünetek, hibaok és szükséges bontás köre.",
+      "title": "Popravilo motorja in menjalnika z ugotavljanjem napak in mehaničnimi deli",
+      "description": "Popravilo motorja/menjalnika ob težavah z zmogljivostjo, hrupu in napakah pri prestavljanju. Dogovoriti se je mogoče o simptomih, vzroku napake in obsegu potrebnega razstavljanja.",
       "canonical": "https://www.mojmajstor.eu/slovenija/kategorije/autoszerelo/motor-valto-javitas",
       "lang": "sl",
-      "name": "motor/váltó javítás",
-      "itemName": "motor/váltó javítás",
-      "parentName": "motor/váltó javítás",
-      "fullDescription": "A motor/váltó javítás a hajtáslánc működésének helyreállítására irányul, amikor teljesítménycsökkenés, rendellenes zaj, olajvesztés vagy kapcsolási hiba jelentkezik. A munka része lehet a hibafeltárás, szétszerelés, alkatrészcserék és az érintett egységek ellenőrzése a tényleges hiba alapján.\n\nMegrendelés előtt érdemes pontosan leírni a tüneteket, a jelentkező hangokat, a hibajelenség körülményeit és az autó korábbi javításait. Fontos egyeztetni, hogy a javítás mely egységekre terjedjen ki, és szükséges-e további vizsgálat a motor vagy a váltó állapotának felméréséhez.",
-      "shortDescription": "Motor- és váltójavítás meghibásodások, zajok, teljesítménycsökkenés vagy kapcsolási problémák esetén, a hiba okának feltárásával.",
-      "longDescription": "A motor/váltó javítás a hajtáslánc működésének helyreállítására irányul, amikor teljesítménycsökkenés, rendellenes zaj, olajvesztés vagy kapcsolási hiba jelentkezik. A munka része lehet a hibafeltárás, szétszerelés, alkatrészcserék és az érintett egységek ellenőrzése a tényleges hiba alapján.\n\nMegrendelés előtt érdemes pontosan leírni a tüneteket, a jelentkező hangokat, a hibajelenség körülményeit és az autó korábbi javításait. Fontos egyeztetni, hogy a javítás mely egységekre terjedjen ki, és szükséges-e további vizsgálat a motor vagy a váltó állapotának felméréséhez.",
-      "keywords": "motor javítás autóhoz, váltó javítás, hajtáslánc hibaelhárítás, autómotor szerelés, kapcsolási probléma javítás",
+      "name": "Popravilo motorja/menjalnika",
+      "itemName": "Popravilo motorja/menjalnika",
+      "parentName": "Popravilo motorja/menjalnika",
+      "fullDescription": "Popravilo motorja/menjalnika je usmerjeno v obnovitev delovanja pogonskega sklopa, kadar se pojavijo zmanjšana zmogljivost, neobičajen hrup, izguba olja ali napaka pri prestavljanju. Delo lahko vključuje odkrivanje napak, razstavljanje, menjave delov in pregled prizadetih sklopov glede na dejansko napako.\n\nPred naročilom je priporočljivo natančno opisati simptome, zvoke, ki se pojavljajo, okoliščine napake in prejšnja popravila avtomobila. Pomembno je uskladiti, na katere sklope naj se popravilo nanaša in ali je potreben dodaten pregled za oceno stanja motorja ali menjalnika.",
+      "shortDescription": "Popravilo motorja in menjalnika ob okvarah, hrupu, zmanjšani zmogljivosti ali težavah pri prestavljanju, z ugotavljanjem vzroka napake.",
+      "longDescription": "Popravilo motorja/menjalnika je usmerjeno v obnovitev delovanja pogonskega sklopa, kadar se pojavijo zmanjšana zmogljivost, neobičajen hrup, izguba olja ali napaka pri prestavljanju. Delo lahko vključuje odkrivanje napak, razstavljanje, menjave delov in pregled prizadetih sklopov glede na dejansko napako.\n\nPred naročilom je priporočljivo natančno opisati simptome, zvoke, ki se pojavljajo, okoliščine napake in prejšnja popravila avtomobila. Pomembno je uskladiti, na katere sklope naj se popravilo nanaša in ali je potreben dodaten pregled za oceno stanja motorja ali menjalnika.",
+      "keywords": "popravilo motorja avtomobila, popravilo menjalnika, odpravljanje napak pogonskega sklopa, mehanična popravila avtomobilskega motorja, popravilo težave s prestavljanjem",
       "groupLabel": "Avto in vozila",
       "group": "auto",
       "breadcrumbs": [
@@ -3894,24 +4014,36 @@
           "name": "motor/váltó javítás",
           "url": "https://www.mojmajstor.eu/slovenija/kategorije/autoszerelo/motor-valto-javitas"
         }
-      ]
+      ],
+      "translationOriginal": {
+        "name": "motor/váltó javítás",
+        "shortDescription": "Motor- és váltójavítás meghibásodások, zajok, teljesítménycsökkenés vagy kapcsolási problémák esetén, a hiba okának feltárásával.",
+        "longDescription": "A motor/váltó javítás a hajtáslánc működésének helyreállítására irányul, amikor teljesítménycsökkenés, rendellenes zaj, olajvesztés vagy kapcsolási hiba jelentkezik. A munka része lehet a hibafeltárás, szétszerelés, alkatrészcserék és az érintett egységek ellenőrzése a tényleges hiba alapján.\n\nMegrendelés előtt érdemes pontosan leírni a tüneteket, a jelentkező hangokat, a hibajelenség körülményeit és az autó korábbi javításait. Fontos egyeztetni, hogy a javítás mely egységekre terjedjen ki, és szükséges-e további vizsgálat a motor vagy a váltó állapotának felméréséhez.",
+        "groupLabel": "Avto in vozila",
+        "title": "Motor és váltó javítás hibafeltárással és szereléssel",
+        "description": "Motor/váltó javítás teljesítményproblémák, zajok és kapcsolási hibák esetén. Egyeztethető a tünetek, hibaok és szükséges bontás köre.",
+        "itemName": "motor/váltó javítás",
+        "parentName": "motor/váltó javítás",
+        "fullDescription": "A motor/váltó javítás a hajtáslánc működésének helyreállítására irányul, amikor teljesítménycsökkenés, rendellenes zaj, olajvesztés vagy kapcsolási hiba jelentkezik. A munka része lehet a hibafeltárás, szétszerelés, alkatrészcserék és az érintett egységek ellenőrzése a tényleges hiba alapján.\n\nMegrendelés előtt érdemes pontosan leírni a tüneteket, a jelentkező hangokat, a hibajelenség körülményeit és az autó korábbi javításait. Fontos egyeztetni, hogy a javítás mely egységekre terjedjen ki, és szükséges-e további vizsgálat a motor vagy a váltó állapotának felméréséhez.",
+        "keywords": "motor javítás autóhoz, váltó javítás, hajtáslánc hibaelhárítás, autómotor szerelés, kapcsolási probléma javítás"
+      }
     },
     {
       "nodeKey": "child:autoszerelo:fek-futomu-szereles",
       "slug": "fek-futomu-szereles",
       "parentSlug": "autoszerelo",
       "kind": "child",
-      "title": "Fék és futómű szerelés biztonságos autóhasználathoz",
-      "description": "Fék/futómű szerelés kopott alkatrészek, zajok és iránytartási hibák esetén. Egyeztethető a tünetek, alkatrészek és beállítás szükségessége.",
+      "title": "Popravilo zavor in podvozja za varno uporabo avtomobila",
+      "description": "Popravilo zavor/podvozja ob obrabljenih delih, hrupu in napakah pri držanju smeri. Dogovoriti se je mogoče o simptomih, delih in potrebi po nastavitvi.",
       "canonical": "https://www.mojmajstor.eu/slovenija/kategorije/autoszerelo/fek-futomu-szereles",
       "lang": "sl",
-      "name": "fék/futómű szerelés",
-      "itemName": "fék/futómű szerelés",
-      "parentName": "fék/futómű szerelés",
-      "fullDescription": "A fék/futómű szerelés során a fékbetétek, tárcsák, munkahengerek, lengéscsillapítók, gömbfejek és egyéb futóműelemek ellenőrzése, javítása vagy cseréje történik. A cél a megfelelő fékhatás, stabil iránytartás és az egyenletes gördülés biztosítása, a meghibásodott vagy kopott alkatrészek cseréjével.\n\nMegrendelés előtt érdemes egyeztetni a tapasztalt zajokat, vibrációt, félrehúzást vagy kopogást, valamint az autó futásteljesítményét és korábbi javításait. Fontos meghatározni, hogy csak egy alkatrész cseréje szükséges-e, vagy teljesebb átvizsgálás és beállítás is indokolt.",
-      "shortDescription": "Fék- és futóműrendszer javítása, alkatrészcseréje és beállítása a biztonságos, egyenletes úttartás és fékhatás érdekében.",
-      "longDescription": "A fék/futómű szerelés során a fékbetétek, tárcsák, munkahengerek, lengéscsillapítók, gömbfejek és egyéb futóműelemek ellenőrzése, javítása vagy cseréje történik. A cél a megfelelő fékhatás, stabil iránytartás és az egyenletes gördülés biztosítása, a meghibásodott vagy kopott alkatrészek cseréjével.\n\nMegrendelés előtt érdemes egyeztetni a tapasztalt zajokat, vibrációt, félrehúzást vagy kopogást, valamint az autó futásteljesítményét és korábbi javításait. Fontos meghatározni, hogy csak egy alkatrész cseréje szükséges-e, vagy teljesebb átvizsgálás és beállítás is indokolt.",
-      "keywords": "fék szerelés autóhoz, futómű javítás, fékbetét csere, lengéscsillapító szerelés, futómű átvizsgálás",
+      "name": "Popravilo zavor/podvozja",
+      "itemName": "Popravilo zavor/podvozja",
+      "parentName": "Popravilo zavor/podvozja",
+      "fullDescription": "Pri popravilu zavor/podvozja se opravijo pregled, popravilo ali menjava zavornih ploščic, kolutov, zavornih valjev, blažilnikov, krogelnih zglobov in drugih elementov podvozja. Cilj je zagotoviti ustrezen zavorni učinek, stabilno držanje smeri in enakomerno vožnjo z zamenjavo okvarjenih ali obrabljenih delov.\n\nPred naročilom je priporočljivo uskladiti opažene zvoke, vibracije, vlečenje v stran ali ropotanje ter prevožene kilometre in prejšnja popravila avtomobila. Pomembno je določiti, ali je potrebna le zamenjava enega dela ali pa sta upravičena tudi celovitejši pregled in nastavitev.",
+      "shortDescription": "Popravilo, menjava delov in nastavitev zavornega sistema ter podvozja za varno, enakomerno držanje smeri in zavorni učinek.",
+      "longDescription": "Pri popravilu zavor/podvozja se opravijo pregled, popravilo ali menjava zavornih ploščic, kolutov, zavornih valjev, blažilnikov, krogelnih zglobov in drugih elementov podvozja. Cilj je zagotoviti ustrezen zavorni učinek, stabilno držanje smeri in enakomerno vožnjo z zamenjavo okvarjenih ali obrabljenih delov.\n\nPred naročilom je priporočljivo uskladiti opažene zvoke, vibracije, vlečenje v stran ali ropotanje ter prevožene kilometre in prejšnja popravila avtomobila. Pomembno je določiti, ali je potrebna le zamenjava enega dela ali pa sta upravičena tudi celovitejši pregled in nastavitev.",
+      "keywords": "popravilo zavor avtomobila, popravilo podvozja, menjava zavornih ploščic, popravilo blažilnikov, pregled podvozja",
       "groupLabel": "Avto in vozila",
       "group": "auto",
       "breadcrumbs": [
@@ -3927,7 +4059,19 @@
           "name": "fék/futómű szerelés",
           "url": "https://www.mojmajstor.eu/slovenija/kategorije/autoszerelo/fek-futomu-szereles"
         }
-      ]
+      ],
+      "translationOriginal": {
+        "name": "fék/futómű szerelés",
+        "shortDescription": "Fék- és futóműrendszer javítása, alkatrészcseréje és beállítása a biztonságos, egyenletes úttartás és fékhatás érdekében.",
+        "longDescription": "A fék/futómű szerelés során a fékbetétek, tárcsák, munkahengerek, lengéscsillapítók, gömbfejek és egyéb futóműelemek ellenőrzése, javítása vagy cseréje történik. A cél a megfelelő fékhatás, stabil iránytartás és az egyenletes gördülés biztosítása, a meghibásodott vagy kopott alkatrészek cseréjével.\n\nMegrendelés előtt érdemes egyeztetni a tapasztalt zajokat, vibrációt, félrehúzást vagy kopogást, valamint az autó futásteljesítményét és korábbi javításait. Fontos meghatározni, hogy csak egy alkatrész cseréje szükséges-e, vagy teljesebb átvizsgálás és beállítás is indokolt.",
+        "groupLabel": "Avto in vozila",
+        "title": "Fék és futómű szerelés biztonságos autóhasználathoz",
+        "description": "Fék/futómű szerelés kopott alkatrészek, zajok és iránytartási hibák esetén. Egyeztethető a tünetek, alkatrészek és beállítás szükségessége.",
+        "itemName": "fék/futómű szerelés",
+        "parentName": "fék/futómű szerelés",
+        "fullDescription": "A fék/futómű szerelés során a fékbetétek, tárcsák, munkahengerek, lengéscsillapítók, gömbfejek és egyéb futóműelemek ellenőrzése, javítása vagy cseréje történik. A cél a megfelelő fékhatás, stabil iránytartás és az egyenletes gördülés biztosítása, a meghibásodott vagy kopott alkatrészek cseréjével.\n\nMegrendelés előtt érdemes egyeztetni a tapasztalt zajokat, vibrációt, félrehúzást vagy kopogást, valamint az autó futásteljesítményét és korábbi javításait. Fontos meghatározni, hogy csak egy alkatrész cseréje szükséges-e, vagy teljesebb átvizsgálás és beállítás is indokolt.",
+        "keywords": "fék szerelés autóhoz, futómű javítás, fékbetét csere, lengéscsillapító szerelés, futómű átvizsgálás"
+      }
     },
     {
       "nodeKey": "child:autoszerelo:diagnosztika-hibakod-olvasas",

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+<!-- email-registration-open:start -->
+<script src="/js/email-registration-open.js?v=email-signup-c6d0446207fc"></script>
+<!-- email-registration-open:end -->
+<base href="/">
+    <script defer src="/js/profile-busy-notice-v1.js?v=country-current-20261011-b860fbd292"></script>
+<script defer src="./js/tyre-guide-loader.js?v=country-current-20261011-b860fbd292"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <title>DobryMistrz.pl — polski katalog zawodów i usług</title>
+    <meta name="description" content="Poznaj polski katalog zawodów i specjalizacji na DobryMistrz.pl. Rejestracja z kodem dostępu." />
+        <meta property="og:title" content="DobryMistrz.pl — polski katalog zawodów i usług" />
+    <meta property="og:description" content="Poznaj polski katalog zawodów i specjalizacji. Rejestracja z kodem dostępu." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:url" content="https://dobrymistrz.pl/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="DobryMistrz.pl — polski katalog zawodów i usług" />
+    <meta name="twitter:description" content="Poznaj polski katalog zawodów i specjalizacji. Rejestracja z kodem dostępu." />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script defer src="./js/tips-paper-theme-loader.js?v=country-current-20261011-b860fbd292"></script>
+  <style data-site-content-protection="true">/* Inactive until the explicitly enabled script adds this class. */
+html.site-content-protected body,
+html.site-content-protected body * {
+  -webkit-user-select: none;
+  user-select: none;
+}
+/* Editable fields and deliberate exceptions keep normal copy/cut/selection. */
+html.site-content-protected input,
+html.site-content-protected textarea,
+html.site-content-protected select,
+html.site-content-protected [role="textbox"],
+html.site-content-protected [role="textbox"] *,
+html.site-content-protected [contenteditable]:not([contenteditable="false"]),
+html.site-content-protected [contenteditable]:not([contenteditable="false"]) *,
+html.site-content-protected [data-allow-copy],
+html.site-content-protected [data-allow-copy] *,
+html.site-content-protected [data-content-protection-exempt],
+html.site-content-protected [data-content-protection-exempt] * {
+  -webkit-user-select: text;
+  user-select: text;
+}
+</style>
+<script data-content-protection="true" data-enabled="true">(function () {
+  "use strict";
+  if (window.SiteContentProtection) return;
+  var started = false;
+  var observer = null;
+  var editable = 'input, textarea, select, [role="textbox"], [contenteditable]:not([contenteditable="false"]), [data-allow-copy], [data-content-protection-exempt]';
+  var excluded = /\/(?:admin[^/]*|moderator[^/]*|php|api|auth|login|logout|belepes|belépés|regisztracio|regisztráció|register|registration|account|fiok|fiók|preview|anmelden|registrieren|registrierung|konto|inloggen|registratie|autentificare|inregistrare|înregistrare|cont|logowanie|rejestracja|prijava|registracija|nalog|racun|račun|најава|регистрација)(?:[/._-]|$|[?#])/i;
+
+  function exemptRoute() {
+    var route = window.location.pathname + "/" + window.location.hash.replace(/^#/, "");
+    try { route = decodeURIComponent(route); } catch (_) { /* Invalid escapes remain literal. */ }
+    return excluded.test(route) || document.body?.hasAttribute("data-content-protection-exempt");
+  }
+  function sync() {
+    document.documentElement.classList.toggle("site-content-protected", started && !exemptRoute());
+  }
+  function exemptEvent(event) {
+    var nodes = typeof event.composedPath === "function" ? event.composedPath() : [event.target];
+    return nodes.some(function (node) { return node instanceof Element && node.closest(editable); });
+  }
+  function applies(event) {
+    sync();
+    return started && !exemptRoute() && !exemptEvent(event);
+  }
+  function keyboard(event) {
+    sync();
+    if (!started || exemptRoute()) return;
+    var key = String(event.key).toLowerCase();
+    if (key === "f12" || ((event.ctrlKey || event.metaKey) && key === "u")
+        || ((event.ctrlKey || event.metaKey) && ["c", "x"].includes(key) && !exemptEvent(event))) {
+      event.preventDefault();
+    }
+  }
+  function clipboard(event) { if (applies(event)) event.preventDefault(); }
+  function contextMenu(event) {
+    if (!applies(event)) return;
+    if (event.target instanceof Element && event.target.closest("img, picture, canvas, image")) event.preventDefault();
+  }
+  function activate(options) {
+    // No activation by simply importing this file or passing an omitted/truthy flag.
+    if (!options || options.enabled !== true) return false;
+    if (started) return true;
+    started = true;
+    document.addEventListener("keydown", keyboard, true);
+    document.addEventListener("copy", clipboard, true);
+    document.addEventListener("cut", clipboard, true);
+    document.addEventListener("selectstart", clipboard, true);
+    document.addEventListener("contextmenu", contextMenu, true);
+    window.addEventListener("hashchange", sync);
+    window.addEventListener("popstate", sync);
+    // React/Wouter navigation changes the DOM without always emitting popstate.
+    observer = new MutationObserver(sync);
+    observer.observe(document.documentElement, { childList: true, subtree: true });
+    sync();
+    return true;
+  }
+  function deactivate() {
+    started = false;
+    document.removeEventListener("keydown", keyboard, true);
+    document.removeEventListener("copy", clipboard, true);
+    document.removeEventListener("cut", clipboard, true);
+    document.removeEventListener("selectstart", clipboard, true);
+    document.removeEventListener("contextmenu", contextMenu, true);
+    window.removeEventListener("hashchange", sync);
+    window.removeEventListener("popstate", sync);
+    observer?.disconnect();
+    observer = null;
+    sync();
+  }
+  window.SiteContentProtection = Object.freeze({ activate: activate, deactivate: deactivate });
+  if (document.currentScript?.dataset.enabled === "true") activate({ enabled: true });
+})();
+</script>
+<link rel="canonical" href="https://www.dobrymistrz.pl/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<script type="application/ld+json" data-public-navigation-schema="true">{"@context":"https://schema.org","@type":"WebSite","name":"dobrymistrz.pl","url":"https://www.dobrymistrz.pl/","hasPart":[{"@type":"WebPage","name":"Strona główna","url":"https://www.dobrymistrz.pl/"}]}</script>
+    <script defer src="./js/daily-tips-loader.js"></script>
+    <link rel="stylesheet" href="/css/ad-slider-trial.css?v=country-current-20261011-b860fbd292" />
+    <script defer data-site="dobrymistrz.pl" data-market="pl" data-api="https://www.szakmester.hu/php/ad-slider.php" src="./js/network-ad-slider.js?v=country-current-20261011-b860fbd292"></script>
+    <script type="module" crossorigin src="/assets/index-N2f-7YO6.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DEe1A_pJ.css">
+  <link rel="stylesheet" href="/css/public-launch-v1.css?v=country-current-20261011-b860fbd292">
+<script defer src="/js/public-launch-v1.js?v=country-current-20261011-b860fbd292"></script>
+<script defer data-slogan-reference-loader src="/js/platform-slogan-typography.js?v=b32ae088dbd9"></script>
+</head>
+  <body>
+
+<div id="root"></div>
+    <script defer src="./js/map-finder.js?v=country-current-20261011-b860fbd292" data-site="dobrymistrz"></script>
+    <script defer src="./js/network-partner-flags.js?v=country-current-20261011-b860fbd292" data-network-footer-loader="true"></script>
+  <script defer data-platform-slogan="true" src="/js/platform-slogan.js?v=slogan-typeface-b32ae088dbd9"></script>
+<script defer  src="/js/master-video-bootstrap.js?v=country-current-20261011-b860fbd292"></script>
+<script defer  src="/js/online-market-identity.js?v=country-current-20261011-b860fbd292"></script>
+<script defer data-base="" src="/js/community-forms.js?v=country-current-20261011-b860fbd292"></script>
+<script defer  src="/js/package-modern.js?v=country-current-20261011-b860fbd292"></script>
+<script defer  src="/js/country-current-bridge.js?v=country-current-20261011-b860fbd292"></script>
+<script defer  src="/js/registration-loader.js?v=country-current-20261011-b860fbd292"></script>
+</body>
+</html>

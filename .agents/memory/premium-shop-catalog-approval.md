@@ -18,3 +18,11 @@ munkavédelem** főcsoportot választott. Ez nem általános építőanyag-főcs
 **How to apply:** A főcsoport jóváhagyott, a részletes új kategórianevek
 jóváhagyását ne következtesd ebből. A korábbi webshoprészek automatikus
 törlésére vagy a meglévő védőfelszerelés-kategóriák áthelyezésére nem ad engedélyt.
+
+## A megjelenés helye
+
+A jóváhagyott piactéri kategóriák teljesítését magán az „Online piac és bérlés” felületen kell ellenőrizni, az országos testvéroldalakon is. Egy külön referencialista megléte nem bizonyítja a piactéri kategóriaválasztó vagy az üzemi adatkapcsolat elkészültét.
+
+**Why:** A tulajdonos ismételten azt jelezte, hogy az online piacon hiányoznak a korábban megadott kategóriák; a más felületen elérhető lista ezt nem oldotta meg.
+
+**How to apply:** A tényleges menüből belépve ellenőrizd a böngészést és a jóváhagyott SALE/RENTAL besorolást. A referenciát, az SQL-importot és az üzemi bekötést külön állapotként jelentsd; egyiket se nevezd a másik teljesítésének.

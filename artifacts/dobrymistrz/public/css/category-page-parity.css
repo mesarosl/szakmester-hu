@@ -1,0 +1,132 @@
+/* Szakmester category-page frame; no content, input or child link is hidden. */
+[data-country-category-page] {
+  background: #f9fafb;
+  color: #0f1f4a;
+  font-family: Inter, Arial, sans-serif;
+  max-width: none !important;
+}
+[data-country-category-page] :is(.category-journey,.country-public-page,.country-page,.page) {
+  background: #f9fafb;
+  color: #0f1f4a;
+  font-family: Inter, Arial, sans-serif;
+}
+[data-country-category-hero] {
+  background: #0f1f4a !important;
+  color: white !important;
+  text-align: center;
+  padding-block: 48px !important;
+  padding-inline: max(16px, calc((100% - 896px) / 2)) !important;
+  margin-bottom: 0 !important;
+}
+[data-country-category-hero]::before,
+[data-country-category-hero]::after {
+  content: none !important;
+}
+[data-country-category-title] {
+  color: white !important;
+  font: 900 clamp(30px,3vw,36px)/1.2 Inter,Arial,sans-serif !important;
+  letter-spacing: normal !important;
+  max-width: 896px;
+  margin: 16px auto 12px !important;
+}
+[data-country-category-title] :is(em,span) {
+  color: #f97316 !important;
+  font: inherit;
+}
+[data-country-category-badge] {
+  display: table;
+  padding: 6px 16px;
+  margin: 0 auto;
+  border-radius: 999px;
+  background: rgba(255,255,255,.1);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+}
+[data-country-category-lead] {
+  color: rgba(255,255,255,.7) !important;
+  font: 400 18px/1.6 Inter,Arial,sans-serif !important;
+  max-width: 672px;
+  margin: 0 auto !important;
+}
+[data-country-category-hero] :is(label,[class*="search"]) {
+  max-width: 576px;
+  margin-inline: auto;
+}
+[data-country-category-hero] input {
+  background: rgba(255,255,255,.1) !important;
+  border: 1px solid rgba(255,255,255,.2) !important;
+  border-radius: 12px;
+  color: white !important;
+  min-height: 48px;
+  width: 100%;
+}
+[data-country-category-hero] input::placeholder { color: rgba(255,255,255,.5) !important; }
+[data-country-category-page] :is(.category-journey__body,.country-category-index,.catalogue-group,.mb-catalogue-group) {
+  max-width: 1152px;
+  margin-inline: auto;
+}
+[data-country-category-grid] {
+  display: grid !important;
+  grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+  gap: 16px !important;
+  width: 100%;
+}
+[data-country-category-card] {
+  min-width: 0;
+  background: white !important;
+  color: #0f1f4a !important;
+  border: 1px solid #f3f4f6 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 1px 3px rgba(15,31,74,.08);
+  padding: 20px !important;
+  font-family: Inter,Arial,sans-serif !important;
+}
+[data-country-category-card] :is(h3,strong) {
+  color: #0f1f4a !important;
+  font: 700 14px/1.5 Inter,Arial,sans-serif !important;
+}
+[data-country-category-card] :is(p,.category-journey__card-copy>span) {
+  color: #6b7280 !important;
+  font: 400 12px/1.6 Inter,Arial,sans-serif !important;
+}
+[data-country-category-page] :is(.category-journey__card-mark,.category-journey__card-copy>b) { color: #f97316; }
+[data-country-category-page] :is(.category-journey__group-heading h2,.catalogue-group h2) {
+  color: #0f1f4a;
+  font: 900 18px/1.5 Inter,Arial,sans-serif;
+}
+[data-country-category-page] :is(.category-journey__article,.category-journey__related) {
+  font-family: Inter,Arial,sans-serif;
+}
+[data-country-added-category] h3 { margin:0 0 6px; }
+[data-country-added-category] p { margin:0 0 10px; }
+.country-category-details-link { color:#f97316;font-size:12px;font-weight:600; }
+[data-country-legacy-category] { display:block;margin-top:8px;color:#6b7280;font-size:11px; }
+[data-country-canonical-supplement-duplicate="true"] { display:none !important; }
+[data-country-category-search-hidden="true"] { display:none !important; }
+[data-country-flat-category-header] > [data-country-category-badge],
+[data-country-flat-category-header] > [data-country-category-title],
+[data-country-flat-category-header] > [data-country-category-lead] {
+  display: block;
+  background: #0f1f4a;
+  border-radius: 0;
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+  margin: 0 !important;
+  padding: 16px;
+  text-align: center;
+}
+[data-country-flat-category-header] > [data-country-category-badge] { padding-top: 32px; }
+[data-country-flat-category-header] > [data-country-category-lead] { padding-bottom: 32px; }
+[data-country-flat-category-header] > :is(.category-group,.catalogue-tools,.count-line) {
+  max-width: 1152px;
+  margin-inline: auto;
+}
+@media(max-width:1023px) {
+  [data-country-category-grid] { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+}
+@media(max-width:639px) {
+  [data-country-category-grid] { grid-template-columns:minmax(0,1fr) !important; }
+  [data-country-category-hero] { padding:32px 16px !important; }
+}

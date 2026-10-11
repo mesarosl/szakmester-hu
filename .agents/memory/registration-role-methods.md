@@ -23,6 +23,18 @@ A Profi hazai megjelenés mellett három további országot és 6 kategóriát a
 
 ## A regisztrációs fejlesztés sorrendje
 
+Az országos regisztrációs levelekhez a tulajdonos a meglévő Loopia postafiókot és annak SMTP-kapcsolatát választotta a Resend helyett.
+
+**Why:** A levélküldő kiválasztásakor a „Meglévő Loopia postafiók” lehetőséget jelölte meg.
+
+**How to apply:** Előbb ellenőrizd a már beállított hozzáférés meglétét, értékek kiírása nélkül. Ha hiányzik, biztonságos titokmezőkben kérd be; ne válts másik levélküldő szolgáltatóra önállóan.
+
+A tulajdonos most kifejezetten az e-mailes regisztráció elindítását és ellenőrzését választotta: a mesterek, munkakeresők, munkát feladók és reklámozók jelentkezését is fogadni kell minden működő országos oldalon. A korábbi teljes regisztrációs szünet nem lehet végleges célállapot.
+
+**Why:** A tulajdonos a reklamációs összefoglaló kiegészítése helyett az elindítást kérte. Külön felsorolta a reklámozókat is, nem csak a korábbi három fiókszerepet.
+
+**How to apply:** Igazolt levélkézbesítés, megerősítés és belépés után nyisd meg az e-mailes fióklétrehozást a működő országokban. A korábbi olasz indulási korlát, a privát adatok védelme és a nyilvános profilok/hirdetések külön jóváhagyása ettől még megmarad.
+
 Először a szakmester.hu szakemberekhez tartozó regisztrációs és hirdetési megoldása volt a kért sorrend. A tulajdonos később minden már elvégzett magyar újítás közvetlen átvezetését kérte az összes meglévő országos testvéroldalra, az olasz oldal kizárásával.
 
 **Why:** A tulajdonos kifejezetten ezt a sorrendet kérte.

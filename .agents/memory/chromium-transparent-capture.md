@@ -24,3 +24,15 @@ fájlméret-, alfa- és hash-ellenőrzés nem vette észre a vizuális szennyez�
 
 **How to apply:** A kimentett képet publikálás előtt vizuálisan is ellenőrizd;
 a hibátlan HTTP-letöltés nem bizonyítja a kép helyes tartalmát.
+
+Görgetett élő adminból készített bizonyító képnél a sima görgetés és a
+betűkészletek betöltése befejeződjön a vágási koordináták méréséig.
+
+**Why:** A logótári ellenőrzésben a jó DOM-koordináták alapján készített
+kimentés előbb üres hátteret, majd az előző logókártyát mutatta: a
+képkocka rögzítésekor a sima görgetés még változtatta az elem helyét.
+
+**How to apply:** A tesztböngészőben állítsd az animált görgetést azonnalira,
+várd meg a betűkészleteket és a lusta kép dekódolását. A viewportból
+kivágott kép koordinátái ugyanabból a stabil állapotból származzanak;
+a bizonyító képet átadás előtt nyisd meg és ellenőrizd.

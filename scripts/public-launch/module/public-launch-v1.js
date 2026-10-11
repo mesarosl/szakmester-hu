@@ -19,7 +19,11 @@
     if (/\/hr(?:\/|$)/i.test(route)) return 'hr';
     return marketing[lang] ? lang : marketing[lang.split('-')[0]] ? lang.split('-')[0] : 'hu';
   }
-  function copy() { return marketing[locale()]; }
+  function copy() {
+    var context = window.CountryRegistrationContext && window.CountryRegistrationContext.resolve(location, base);
+    var local = context && window.CountryRegistrationGateCopy && window.CountryRegistrationGateCopy[context.locale];
+    return local ? Object.assign({}, marketing[locale()], local) : marketing[locale()];
+  }
   function isRegistrationRoute() {
     var route = (location.hash.indexOf('#/') === 0 ? location.hash.slice(1) : location.pathname);
     try { route = decodeURIComponent(route); } catch (_) {}
@@ -107,7 +111,7 @@
     var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
       acceptNode: function (node) {
         var parent = node.parentElement;
-        if (!parent || parent.closest('script, style, textarea, [data-registration-access-gate], [data-public-start-info], [data-demo-notice]'))
+        if (!parent || parent.closest('script, style, textarea, [data-registration-access-gate], [data-country-registration-page], [data-public-start-info], [data-demo-notice]'))
           return NodeFilter.FILTER_REJECT;
         return pause.test(node.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
       }
@@ -175,7 +179,7 @@
     }
     // Preserve the full presentation. Only the requested registration form is gated.
     document.querySelectorAll('main form, szakmester-registration-form').forEach(function (item) {
-      if (!item.closest('[data-registration-access-gate]')) item.setAttribute('data-registration-gated-source', '');
+      if (!item.closest('[data-registration-access-gate], [data-country-registration-page]')) item.setAttribute('data-registration-gated-source', '');
     });
     if (!existing) {
       var main = document.querySelector('main') || document.getElementById('root');
@@ -206,6 +210,11 @@
   document.addEventListener('click', function (event) {
     if (!(event.target instanceof Element)) return;
     var control = event.target.closest('a, button');
+    if (control && control.closest('[data-country-registration-page]')) return;
+    if (control && control.tagName === 'A' && window.CountryRegistrationContext) {
+      var navigation = new URL(control.href, location.href);
+      if (navigation.origin === location.origin && window.CountryRegistrationContext.resolve(navigation, base)) return;
+    }
     if (!control || control.closest('[data-registration-access-gate], nav[aria-label*="admin"], [data-admin-panel]')) return;
     if (/\/(?:admin[^/]*|moderator[^/]*)(?:\/|[?#]|$)/i.test(location.hash || location.pathname)) return;
     var destination = control.getAttribute('href') || '';
@@ -221,7 +230,7 @@
     openGate();
   }, true);
   document.addEventListener('submit', function (event) {
-    if (event.target.closest('[data-registration-access-gate]')) return;
+    if (event.target.closest('[data-registration-access-gate], [data-country-registration-page]')) return;
     if (isRegistrationRoute()) {
       event.preventDefault();
       event.stopImmediatePropagation();

@@ -14,3 +14,9 @@ After migrating a browser-local poll to the shared backend, ignore legacy browse
 **Why:** A browser can remember a simulated vote that was never sent to persistent storage. Honoring that flag after migration would prevent the visitor from contributing a real vote, while separate domain flags cannot reliably deduplicate shared votes.
 
 **How to apply:** Hydrate both totals and vote-button state from the shared GET response and confirm submission or duplicate status from POST responses. Do not import simulated counts or legacy flags into the shared results.
+
+This interception risk also applies to public editorial JSON, not just vote APIs.
+
+**Why:** A correctly updated live file can coexist with Hungarian text in the browser when the static application's fetch interceptor substitutes a bundled snapshot. A successful direct HTTP check does not prove that the browser consumed that file.
+
+**How to apply:** Verify the actual browser consumer separately from the endpoint. Public editorial reads must reach the server without the mock interception; do not remove intentional registration pauses or replace authenticated account calls while fixing public reads.

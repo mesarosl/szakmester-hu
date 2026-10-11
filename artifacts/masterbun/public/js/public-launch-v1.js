@@ -1,7 +1,147 @@
+/* email-registration-open:start */
+/* Owner-approved email signup. Original menus and non-registration routes stay intact. */
+(() => {
+  const hosts={"szakmester.hu":"hu","masterbun.ro":"ro","dobrymistrz.pl":"pl","werkbijons.eu":"nl","fachmeister.eu":"at","mojmajstor.eu":"hr"};
+  const actualHost=location.hostname.replace(/^www\./,"");
+  const artifactHosts={szakmester:"szakmester.hu",masterbun:"masterbun.ro",dobrymistrz:"dobrymistrz.pl",werkbijons:"werkbijons.eu",fachmeister:"fachmeister.eu",mojmajstor:"mojmajstor.eu"};
+  const artifact=location.pathname.split("/")[1];
+  const preview=!hosts[actualHost]&&/\.replit\.dev$/i.test(location.hostname)&&!!artifactHosts[artifact];
+  const host=hosts[actualHost]?actualHost:preview?artifactHosts[artifact]:actualHost;
+  if(!hosts[host]||window.EmailRegistrationOpen)return;
+  window.EmailRegistrationOpen=true;
+  const marketPrefixes={at:"/at",de:"/de",hr:"/hrvatska",si:"/slovenija",rs:"/srbija",ba:"/bosna",me:"/crna-gora",mk:"/makedonija"};
+  const slugs={
+    master:["master","mester","handwerker","meserias","fachowiec","vakman","majstor"],
+    worker:["worker","munkas","munkakereso","munkavallalo","arbeiter","arbeitssuchender","arbeitssuchende","arbeitnehmer","bewerber","lucrator","candidat","angajat","pracownik","kandydat","werkzoekende","werknemer","radnik","trazitelj-posla","trazilac-posla","iskalec","delavec","радник","барач","барател-на-работа"],
+    megrendelo:["megrendelo","auftraggeber","arbeitgeber","client","angajator","zlecajacy","zleceniodawca","pracodawca","opdrachtgever","klant","narudzba","narucilac","narucitelj","poslodavac","narocnik","наручилац","нарачател"],
+    advertiser:["advertiser","reklamozo","werbekunde","publicitate","reklamodawca","adverteerder","oglasivac"]
+  };
+  function target(value){
+    const url=new URL(value,location.href);
+    if(url.hostname.replace(/^www\./,"")!==host&&!(preview&&url.origin===location.origin))return null;
+    // Keep the original detailed master/profile/package workflow reachable.
+    // This does not bypass that workflow's existing server permissions.
+    if(url.searchParams.get("view")==="details"
+      ||new URLSearchParams(url.hash.split("?")[1]||"").get("view")==="details")return null;
+    const pathname=preview?url.pathname.replace(new RegExp("^/"+artifact+"(?=/|$)"),""):url.pathname;
+    if(pathname==="/registration.php")return new URL("/registration.php"+url.search,"https://www."+host).href;
+    const route=(url.hash.startsWith("#/")?url.hash.slice(1):pathname).split("?")[0].replace(/\/+$/,"");
+    if(!/(?:^|\/)(?:regisztracio|registrierung|inregistrare|rejestracja|registratie|registracija|регистрација|регистрация)(?:\/|$)/i.test(route))return null;
+    let country=hosts[host];
+    for(const [key,prefix] of Object.entries(marketPrefixes))if(route===prefix||route.startsWith(prefix+"/"))country=key;
+    const tail=route.split("/").filter(Boolean).pop();
+    const role=Object.keys(slugs).find(key=>slugs[key].includes(tail))||"master";
+    const out=new URL("/registration.php","https://www."+host);
+    out.searchParams.set("country",country);out.searchParams.set("role",role);
+    const script=url.searchParams.get("script")||new URLSearchParams(url.hash.split("?")[1]||"").get("script");
+    if(script==="cyr")out.searchParams.set("script","cyr");
+    return out.href;
+  }
+  const registrationWord=/(?:regisztr|registr|rejestr|inreg|регистраци)/i;
+  function registrationGroup(link){
+    for(let node=link.parentElement,depth=0;node&&depth<5;node=node.parentElement,depth++){
+      if(node.matches("header,footer,main,body"))break;
+      const trigger=node.querySelector(":scope > button,:scope > summary,:scope > h3,:scope > h4,:scope > [role=button]");
+      if(trigger&&registrationWord.test(trigger.textContent))return trigger;
+    }
+    return null;
+  }
+  function linkTarget(link){
+    const direct=target(link.href),group=registrationGroup(link);
+    if(!group)return direct;
+    const url=new URL(link.href,location.href);
+    if(url.searchParams.get("view")==="details"
+      ||new URLSearchParams(url.hash.split("?")[1]||"").get("view")==="details")return null;
+    if(url.hostname.replace(/^www\./,"")!==host&&!(preview&&url.origin===location.origin))return null;
+    const pathname=preview?url.pathname.replace(new RegExp("^/"+artifact+"(?=/|$)"),""):url.pathname;
+    const route=url.hash.startsWith("#/")?url.hash.slice(1):pathname;
+    let country=hosts[host];
+    for(const[key,prefix]of Object.entries(marketPrefixes))if(route===prefix||route.startsWith(prefix+"/"))country=key;
+    const label=link.textContent.toLowerCase();
+    const role=/arbeitssuch|suche.*arbeit|munkakeres|werkzoek|zoek.*werk|pracownik|szukam.*prac|lucrator|caut.*(?:munc|lucr)|radni|delav|tr[aă][žz].*pos|i[sš][cč]em.*delo|iskal|тражим.*пос|барам.*работа|барател/.test(label)?"worker"
+      :/auftrag|opdracht|megrendel|zlec|client|naruc|naruč|naroc|naroč|poslod|tr[aă][žz].*majst|i[sš][cč]em.*mojstr|zoek.*vakman|szukam.*fach|caut.*meser|тражим.*мајст|барам.*мајст|послода|работода/.test(label)?"megrendelo"
+      :/werbekund|adverteerd|rekl[aá]mo|ogla[sš]iv|огласува|оглаш/.test(label)?"advertiser":direct?new URL(direct).searchParams.get("role")||"master"
+        :/arbeitssuch|arbeitssuche/.test(route)?"worker":/auftrag/.test(route)?"megrendelo":"master";
+    if(direct){
+      const out=new URL(direct);out.searchParams.set("role",role);return out.href;
+    }
+    const out=new URL("/registration.php","https://www."+host);
+    out.searchParams.set("country",country);out.searchParams.set("role",role);
+    const script=url.searchParams.get("script")||new URLSearchParams(url.hash.split("?")[1]||"").get("script");
+    if(script==="cyr")out.searchParams.set("script","cyr");
+    return out.href;
+  }
+  document.addEventListener("click",event=>{
+    const link=event.target.closest?.("a[href]");
+    if(!link){
+      const control=event.target.closest?.("button,[role=button]");
+      if(!control||control.hasAttribute("aria-expanded")||control.hasAttribute("aria-controls")
+        ||control.closest("nav[aria-label*=admin],[data-admin-panel],[data-email-registration]"))return;
+      const label=control.textContent.trim();
+      const registrationMode=control.getAttribute("data-auth-mode")==="register"
+        ||(control.getAttribute("data-action")==="auth-mode"&&control.getAttribute("data-mode")==="register");
+      if(!registrationMode&&!/(?:regisztr|registr|rejestr|inreg|регистраци)/i.test(label))return;
+      const url=new URL("/registration.php","https://www."+host);
+      let country=hosts[host];
+       const route=(location.hash.startsWith("#/")?location.hash.slice(1):preview?location.pathname.replace(new RegExp("^/"+artifact+"(?=/|$)"),""):location.pathname).split("?")[0].replace(/\/+$/,"");
+       for(const[key,prefix]of Object.entries(marketPrefixes))if(route===prefix||route.startsWith(prefix+"/"))country=key;
+      url.searchParams.set("country",country);
+       const script=new URLSearchParams(location.search||"").get("script")||new URLSearchParams(location.hash.split("?")[1]||"").get("script");
+       if(script==="cyr")url.searchParams.set("script","cyr");
+      event.preventDefault();event.stopImmediatePropagation();
+      if(preview)window.open(url.href,"_blank","noopener");else location.assign(url.href);return;
+    }
+    if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||link.target==="_blank")return;
+    const next=linkTarget(link);
+    if(next){event.preventDefault();event.stopImmediatePropagation();if(preview)window.open(next,"_blank","noopener");else location.assign(next);}
+  },true);
+  const current=target(location.href);if(current&&!preview)location.replace(current);
+  function openingCaption(trigger){
+    const basic={"szakmester.hu":"E-mailes regisztráció","masterbun.ro":"Înregistrare prin e-mail","dobrymistrz.pl":"Rejestracja przez e-mail","werkbijons.eu":"Registratie via e-mail","fachmeister.eu":"Registrierung per E-Mail"};
+    if(basic[host])return basic[host];
+    if(/[А-Яа-яЃѓЌќЈј]/u.test(trigger.textContent))return document.documentElement.lang.startsWith("mk")?"Регистрација преку е-пошта":"Регистрација путем е-поште";
+    return document.documentElement.lang.startsWith("sl")?"Registracija po e-pošti":"Registracija putem e-pošte";
+  }
+  function cleanRegistrationGroup(trigger){
+    const caption=openingCaption(trigger),scope=trigger.parentElement;
+    const paused=/szünet|paus|pauz|suspend|wstrzym|curând|binnenkort|čekanju|cekanju|чекању|пауз|nije dostupna|није доступна/i;
+    const walker=document.createTreeWalker(scope,NodeFilter.SHOW_TEXT);
+    while(walker.nextNode()){
+      const text=walker.currentNode;
+      if(!paused.test(text.nodeValue))continue;
+      text.nodeValue=text.nodeValue
+        .replace(/registracija trenutno nije dostupna|регистрација тренутно није доступна|Derzeit pausiert\s*[·–—-]?\s*Informationen/giu,caption)
+        .replace(/\s*\([^)]*(?:szünet|paus|pauz|suspend|wstrzym|curând|binnenkort|čekanju|cekanju|чекању|пауз)[^)]*\)/giu,"")
+        .replace(/(?:Derzeit\s+)?(?:pausiert|pauzirano|паузирано|gepauzeerd|szünetel|suspendată|wstrzymana|paused)/giu,"")
+        .replace(/^[\s·–—-]+|[\s·–—-]+$/g,"");
+    }
+    for(const element of scope.querySelectorAll("[aria-label],[title]"))for(const attribute of["aria-label","title"]){
+      const value=element.getAttribute(attribute);if(value&&paused.test(value))element.setAttribute(attribute,caption);
+    }
+  }
+  function addAdvertiserLink(){
+    const links=[...document.querySelectorAll("a[href]")].filter(a=>linkTarget(a));
+    for(const link of links){
+      const trigger=registrationGroup(link);
+      if(trigger)cleanRegistrationGroup(trigger);
+      link.href=linkTarget(link);
+      if(preview){link.target="_blank";link.rel="noopener";}
+    }
+    // A fourth role is available on the account page without replacing site navigation.
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",addAdvertiserLink);else addAdvertiserLink();
+  const observe=()=>{
+    const observer=new MutationObserver(addAdvertiserLink);
+    observer.observe(document.body,{childList:true,subtree:true});
+  };
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",observe);else observe();
+})();
+
+/* email-registration-open:end */
 /* Published build injects the shared, locally translated copy below. */
 (function () {
   'use strict';
-  var marketing = {"hu":{"notice":"Novemberben kezdünk. Addig a regisztráció szünetel; egy kis türelmet kérünk.","general":"Ismerje meg a szakmákat, a helyi lehetőségeket és a platform szolgáltatásait.","worker":"Mutassa be tapasztalatát és elképzeléseit: a munkakeresői hirdetés és a munkakeresés díjmentes.","master":"A részletes szakmai adatlap segít bemutatni tudását és szolgáltatásait a megrendelőknek.","jobs":"A részletes feladatleírás és a helyszín segít megtalálni a munkához illő szakembert.","registration":"Regisztrációs kóddal folytatható","title":"Regisztrációs kód","intro":"A regisztráció folytatásához érvényes regisztrációs kód szükséges.","label":"Adja meg a regisztrációs kódot","submit":"Kód ellenőrzése","error":"A megadott kód nem érvényes. A regisztráció nem folytatható.","unavailable":"A kódot nem sikerült ellenőrizni. A regisztráció nem folytatható.","close":"Vissza a böngészéshez","description":"Szakmák, helyi szakemberek, munkabörze és díjmentes munkakeresői lehetőségek."},"de":{"notice":"Wir starten im November. Bis dahin ist die Registrierung pausiert. Wir bitten um etwas Geduld.","general":"Entdecken Sie Berufe, lokale Möglichkeiten und die Leistungen der Plattform.","worker":"Stellen Sie Ihre Erfahrung vor: Stellengesuche und die Arbeitssuche sind kostenlos.","master":"Ein ausführliches Fachprofil stellt Ihr Können und Ihre Leistungen vor.","jobs":"Eine genaue Aufgabenbeschreibung und der Standort helfen bei der Auswahl des passenden Fachbetriebs.","registration":"Registrierung mit Zugangscode","title":"Registrierungscode","intro":"Für die Registrierung ist ein gültiger Registrierungscode erforderlich.","label":"Registrierungscode eingeben","submit":"Code prüfen","error":"Dieser Code ist ungültig. Die Registrierung kann nicht fortgesetzt werden.","unavailable":"Der Code konnte nicht geprüft werden. Die Registrierung kann nicht fortgesetzt werden.","close":"Weiter stöbern","description":"Berufe, lokale Fachbetriebe, Aufträge und kostenlose Möglichkeiten für Arbeitssuchende."},"hr":{"notice":"Počinjemo u studenome. Do tada je registracija na čekanju. Molimo za malo strpljenja.","general":"Upoznajte zanimanja, lokalne mogućnosti i usluge platforme.","worker":"Predstavite svoje iskustvo: oglas tražitelja posla i traženje posla su besplatni.","master":"Detaljan stručni profil predstavlja vaše vještine i usluge.","jobs":"Detaljan opis zadatka i lokacija pomažu u odabiru odgovarajućeg majstora.","registration":"Registracija uz pristupni kod","title":"Registracijski kod","intro":"Za nastavak registracije potreban je važeći registracijski kod.","label":"Unesite registracijski kod","submit":"Provjeri kod","error":"Kod nije važeći. Registracija se ne može nastaviti.","unavailable":"Kod nije moguće provjeriti. Registracija se ne može nastaviti.","close":"Natrag na pregledavanje","description":"Zanimanja, lokalni majstori, poslovi i besplatne mogućnosti za tražitelje posla."},"sr":{"notice":"Počinjemo u novembru. Do tada je registracija na čekanju. Molimo za malo strpljenja.","general":"Upoznajte zanimanja, lokalne mogućnosti i usluge platforme.","worker":"Predstavite svoje iskustvo: oglas tražioca posla i traženje posla su besplatni.","master":"Detaljan stručni profil predstavlja vaše veštine i usluge.","jobs":"Detaljan opis zadatka i lokacija pomažu u izboru odgovarajućeg majstora.","registration":"Registracija uz pristupni kod","title":"Registracioni kod","intro":"Za nastavak registracije potreban je važeći registracioni kod.","label":"Unesite registracioni kod","submit":"Proveri kod","error":"Kod nije važeći. Registracija se ne može nastaviti.","unavailable":"Kod nije moguće proveriti. Registracija se ne može nastaviti.","close":"Nazad na pregledanje","description":"Zanimanja, lokalni majstori, poslovi i besplatne mogućnosti za tražioce posla."},"sr-Cyrl":{"notice":"Почињемо у новембру. До тада је регистрација на чекању. Молимо за мало стрпљења.","general":"Упознајте занимања, локалне могућности и услуге платформе.","worker":"Представите своје искуство: оглас тражиоца посла и тражење посла су бесплатни.","master":"Детаљан стручни профил представља ваше вештине и услуге.","jobs":"Детаљан опис задатка и локација помажу у избору одговарајућег мајстора.","registration":"Регистрација уз приступни код","title":"Регистрациони код","intro":"За наставак регистрације потребан је важећи регистрациони код.","label":"Унесите регистрациони код","submit":"Провери код","error":"Код није важећи. Регистрација се не може наставити.","unavailable":"Код није могуће проверити. Регистрација се не може наставити.","close":"Назад на прегледање","description":"Занимања, локални мајстори, послови и бесплатне могућности за тражиоце посла."},"nl":{"notice":"We starten in november. Tot die tijd is de registratie gepauzeerd. We vragen nog even geduld.","general":"Ontdek beroepen, lokale mogelijkheden en de diensten van het platform.","worker":"Presenteer uw ervaring: een werkzoekendenadvertentie en werk zoeken zijn gratis.","master":"Een uitgebreid vakprofiel laat uw vaardigheden en diensten zien.","jobs":"Een duidelijke opdrachtomschrijving en locatie helpen bij het vinden van de juiste vakman.","registration":"Registratie met toegangscode","title":"Registratiecode","intro":"Voor registratie is een geldige registratiecode nodig.","label":"Voer de registratiecode in","submit":"Code controleren","error":"Deze code is ongeldig. De registratie kan niet doorgaan.","unavailable":"De code kon niet worden gecontroleerd. De registratie kan niet doorgaan.","close":"Verder bekijken","description":"Beroepen, lokale vakmensen, opdrachten en gratis mogelijkheden voor werkzoekenden."},"ro":{"notice":"Începem în noiembrie. Până atunci, înregistrarea este suspendată. Vă rugăm să mai aveți puțină răbdare.","general":"Descoperiți meserii, oportunități locale și serviciile platformei.","worker":"Prezentați-vă experiența: anunțul persoanei în căutarea unui loc de muncă și căutarea sunt gratuite.","master":"Un profil profesional detaliat vă prezintă competențele și serviciile.","jobs":"O descriere detaliată a lucrării și localitatea ajută la alegerea meseriașului potrivit.","registration":"Înregistrare cu cod de acces","title":"Cod de înregistrare","intro":"Pentru înregistrare este necesar un cod de înregistrare valid.","label":"Introduceți codul de înregistrare","submit":"Verifică codul","error":"Codul nu este valid. Înregistrarea nu poate continua.","unavailable":"Codul nu a putut fi verificat. Înregistrarea nu poate continua.","close":"Înapoi la navigare","description":"Meserii, meseriași locali, lucrări și oportunități gratuite pentru persoanele în căutarea unui loc de muncă."},"pl":{"notice":"Zaczynamy w listopadzie. Do tego czasu rejestracja jest wstrzymana. Prosimy o odrobinę cierpliwości.","general":"Poznaj zawody, lokalne możliwości i usługi platformy.","worker":"Przedstaw swoje doświadczenie: ogłoszenie osoby szukającej pracy i poszukiwanie pracy są bezpłatne.","master":"Szczegółowy profil zawodowy przedstawia Twoje umiejętności i usługi.","jobs":"Dokładny opis zlecenia i lokalizacja pomagają wybrać odpowiedniego fachowca.","registration":"Rejestracja z kodem dostępu","title":"Kod rejestracyjny","intro":"Do rejestracji potrzebny jest ważny kod rejestracyjny.","label":"Wpisz kod rejestracyjny","submit":"Sprawdź kod","error":"Kod jest nieprawidłowy. Nie można kontynuować rejestracji.","unavailable":"Nie udało się sprawdzić kodu. Nie można kontynuować rejestracji.","close":"Wróć do przeglądania","description":"Zawody, lokalni fachowcy, zlecenia i bezpłatne możliwości dla osób szukających pracy."},"it":{"notice":"Iniziamo a novembre. Fino ad allora la registrazione è sospesa. Vi chiediamo ancora un po’ di pazienza.","general":"Scopri mestieri, opportunità locali e servizi della piattaforma.","worker":"Presenta la tua esperienza: l’annuncio e la ricerca di lavoro sono gratuiti.","master":"Un profilo professionale dettagliato presenta le tue competenze e i tuoi servizi.","jobs":"Una descrizione dettagliata e la località aiutano a trovare il professionista adatto.","registration":"Registrazione con codice di accesso","title":"Codice di registrazione","intro":"Per registrarti occorre un codice di registrazione valido.","label":"Inserisci il codice di registrazione","submit":"Verifica codice","error":"Il codice non è valido. La registrazione non può proseguire.","unavailable":"Non è stato possibile verificare il codice. La registrazione non può proseguire.","close":"Torna a navigare","description":"Mestieri, professionisti locali, incarichi e opportunità gratuite per chi cerca lavoro."}};
+  var marketing = {"hu":{"notice":"Novemberben kezdünk. E-mailes regisztráció már elérhető; a nyilvános profilokhoz és hirdetésekhez külön jóváhagyás szükséges.","general":"Ismerje meg a szakmákat, a helyi lehetőségeket és a platform szolgáltatásait.","worker":"Mutassa be tapasztalatát és elképzeléseit: a munkakeresői hirdetés és a munkakeresés díjmentes.","master":"A részletes szakmai adatlap segít bemutatni tudását és szolgáltatásait a megrendelőknek.","jobs":"A részletes feladatleírás és a helyszín segít megtalálni a munkához illő szakembert.","registration":"E-mailes regisztráció","title":"Regisztrációs kód","intro":"A regisztráció folytatásához érvényes regisztrációs kód szükséges.","label":"Adja meg a regisztrációs kódot","submit":"Kód ellenőrzése","error":"A megadott kód nem érvényes. A regisztráció nem folytatható.","unavailable":"A kódot nem sikerült ellenőrizni. A regisztráció nem folytatható.","close":"Vissza a böngészéshez","description":"Szakmák, helyi szakemberek, munkabörze és díjmentes munkakeresői lehetőségek."},"de":{"notice":"Wir starten im November. Die Registrierung per E-Mail ist geöffnet; öffentliche Profile und Anzeigen benötigen eine gesonderte Freigabe.","general":"Entdecken Sie Berufe, lokale Möglichkeiten und die Leistungen der Plattform.","worker":"Stellen Sie Ihre Erfahrung vor: Stellengesuche und die Arbeitssuche sind kostenlos.","master":"Ein ausführliches Fachprofil stellt Ihr Können und Ihre Leistungen vor.","jobs":"Eine genaue Aufgabenbeschreibung und der Standort helfen bei der Auswahl des passenden Fachbetriebs.","registration":"Registrierung per E-Mail","title":"Registrierungscode","intro":"Für die Registrierung ist ein gültiger Registrierungscode erforderlich.","label":"Registrierungscode eingeben","submit":"Code prüfen","error":"Dieser Code ist ungültig. Die Registrierung kann nicht fortgesetzt werden.","unavailable":"Der Code konnte nicht geprüft werden. Die Registrierung kann nicht fortgesetzt werden.","close":"Weiter stöbern","description":"Berufe, lokale Fachbetriebe, Aufträge und kostenlose Möglichkeiten für Arbeitssuchende."},"hr":{"notice":"Počinjemo u studenome. Registracija e-poštom je otvorena; javni profili i oglasi zahtijevaju zasebno odobrenje.","general":"Upoznajte zanimanja, lokalne mogućnosti i usluge platforme.","worker":"Predstavite svoje iskustvo: oglas tražitelja posla i traženje posla su besplatni.","master":"Detaljan stručni profil predstavlja vaše vještine i usluge.","jobs":"Detaljan opis zadatka i lokacija pomažu u odabiru odgovarajućeg majstora.","registration":"Registracija e-poštom","title":"Registracijski kod","intro":"Za nastavak registracije potreban je važeći registracijski kod.","label":"Unesite registracijski kod","submit":"Provjeri kod","error":"Kod nije važeći. Registracija se ne može nastaviti.","unavailable":"Kod nije moguće provjeriti. Registracija se ne može nastaviti.","close":"Natrag na pregledavanje","description":"Zanimanja, lokalni majstori, poslovi i besplatne mogućnosti za tražitelje posla."},"sr":{"notice":"Počinjemo u novembru. Registracija putem e-pošte je otvorena; javni profili i oglasi zahtevaju posebno odobrenje.","general":"Upoznajte zanimanja, lokalne mogućnosti i usluge platforme.","worker":"Predstavite svoje iskustvo: oglas tražioca posla i traženje posla su besplatni.","master":"Detaljan stručni profil predstavlja vaše veštine i usluge.","jobs":"Detaljan opis zadatka i lokacija pomažu u izboru odgovarajućeg majstora.","registration":"Registracija e-poštom","title":"Registracioni kod","intro":"Za nastavak registracije potreban je važeći registracioni kod.","label":"Unesite registracioni kod","submit":"Proveri kod","error":"Kod nije važeći. Registracija se ne može nastaviti.","unavailable":"Kod nije moguće proveriti. Registracija se ne može nastaviti.","close":"Nazad na pregledanje","description":"Zanimanja, lokalni majstori, poslovi i besplatne mogućnosti za tražioce posla."},"sr-Cyrl":{"notice":"Почињемо у новембру. Регистрација путем е-поште је отворена; јавни профили и огласи захтевају посебно одобрење.","general":"Упознајте занимања, локалне могућности и услуге платформе.","worker":"Представите своје искуство: оглас тражиоца посла и тражење посла су бесплатни.","master":"Детаљан стручни профил представља ваше вештине и услуге.","jobs":"Детаљан опис задатка и локација помажу у избору одговарајућег мајстора.","registration":"Регистрација путем е-поште","title":"Регистрациони код","intro":"За наставак регистрације потребан је важећи регистрациони код.","label":"Унесите регистрациони код","submit":"Провери код","error":"Код није важећи. Регистрација се не може наставити.","unavailable":"Код није могуће проверити. Регистрација се не може наставити.","close":"Назад на прегледање","description":"Занимања, локални мајстори, послови и бесплатне могућности за тражиоце посла."},"nl":{"notice":"We starten in november. Registratie via e-mail is beschikbaar; openbare profielen en advertenties vereisen afzonderlijke goedkeuring.","general":"Ontdek beroepen, lokale mogelijkheden en de diensten van het platform.","worker":"Presenteer uw ervaring: een werkzoekendenadvertentie en werk zoeken zijn gratis.","master":"Een uitgebreid vakprofiel laat uw vaardigheden en diensten zien.","jobs":"Een duidelijke opdrachtomschrijving en locatie helpen bij het vinden van de juiste vakman.","registration":"Registratie via e-mail","title":"Registratiecode","intro":"Voor registratie is een geldige registratiecode nodig.","label":"Voer de registratiecode in","submit":"Code controleren","error":"Deze code is ongeldig. De registratie kan niet doorgaan.","unavailable":"De code kon niet worden gecontroleerd. De registratie kan niet doorgaan.","close":"Verder bekijken","description":"Beroepen, lokale vakmensen, opdrachten en gratis mogelijkheden voor werkzoekenden."},"ro":{"notice":"Începem în noiembrie. Înregistrarea prin e-mail este disponibilă; profilurile și anunțurile publice necesită aprobare separată.","general":"Descoperiți meserii, oportunități locale și serviciile platformei.","worker":"Prezentați-vă experiența: anunțul persoanei în căutarea unui loc de muncă și căutarea sunt gratuite.","master":"Un profil profesional detaliat vă prezintă competențele și serviciile.","jobs":"O descriere detaliată a lucrării și localitatea ajută la alegerea meseriașului potrivit.","registration":"Înregistrare prin e-mail","title":"Cod de înregistrare","intro":"Pentru înregistrare este necesar un cod de înregistrare valid.","label":"Introduceți codul de înregistrare","submit":"Verifică codul","error":"Codul nu este valid. Înregistrarea nu poate continua.","unavailable":"Codul nu a putut fi verificat. Înregistrarea nu poate continua.","close":"Înapoi la navigare","description":"Meserii, meseriași locali, lucrări și oportunități gratuite pentru persoanele în căutarea unui loc de muncă."},"pl":{"notice":"Zaczynamy w listopadzie. Rejestracja przez e-mail jest dostępna; publiczne profile i ogłoszenia wymagają osobnego zatwierdzenia.","general":"Poznaj zawody, lokalne możliwości i usługi platformy.","worker":"Przedstaw swoje doświadczenie: ogłoszenie osoby szukającej pracy i poszukiwanie pracy są bezpłatne.","master":"Szczegółowy profil zawodowy przedstawia Twoje umiejętności i usługi.","jobs":"Dokładny opis zlecenia i lokalizacja pomagają wybrać odpowiedniego fachowca.","registration":"Rejestracja przez e-mail","title":"Kod rejestracyjny","intro":"Do rejestracji potrzebny jest ważny kod rejestracyjny.","label":"Wpisz kod rejestracyjny","submit":"Sprawdź kod","error":"Kod jest nieprawidłowy. Nie można kontynuować rejestracji.","unavailable":"Nie udało się sprawdzić kodu. Nie można kontynuować rejestracji.","close":"Wróć do przeglądania","description":"Zawody, lokalni fachowcy, zlecenia i bezpłatne możliwości dla osób szukających pracy."},"it":{"notice":"Iniziamo a novembre. Fino ad allora la registrazione è sospesa. Vi chiediamo ancora un po’ di pazienza.","general":"Scopri mestieri, opportunità locali e servizi della piattaforma.","worker":"Presenta la tua esperienza: l’annuncio e la ricerca di lavoro sono gratuiti.","master":"Un profilo professionale dettagliato presenta le tue competenze e i tuoi servizi.","jobs":"Una descrizione dettagliata e la località aiutano a trovare il professionista adatto.","registration":"Registrazione con codice di accesso","title":"Codice di registrazione","intro":"Per registrarti occorre un codice di registrazione valido.","label":"Inserisci il codice di registrazione","submit":"Verifica codice","error":"Il codice non è valido. La registrazione non può proseguire.","unavailable":"Non è stato possibile verificare il codice. La registrazione non può proseguire.","close":"Torna a navigare","description":"Mestieri, professionisti locali, incarichi e opportunità gratuite per chi cerca lavoro."}};
   var pause = /(?:szünetel|szüneteltetés|regisztráció.{0,30}szünet|nyilvános.{0,80}nem (?:fogad|érhet)|regisztráció.{0,60}nem fogad|hirdetés.{0,80}nem (?:fogad|érhet)|november.{0,70}(?:fogad|kezd|indul)|(?:registration|Registrierung|Registratie|rejestracj|Înregistr|înregistr|registrazion|Registracija|prijav|регистрац).{0,80}(?:paus|suspend|wstrzym|gesperrt|sospes|čekanju|чекању)|(?:nyilvános|public|öffentlic|publieke|publiczn|javna|javno|јавн).{0,80}(?:paus|suspend|gesperrt|wstrzym|sospes|obustav|przerwa)|(?:Ab November|Vanaf november|Din noiembrie|Od listopada|Da novembre|Od studenoga|Od novembra|Од новембра))/i;
   var cleanText = function cleanText(value, locale = "hu") {
   const copy = marketing[locale] || marketing.hu;
@@ -36,7 +176,11 @@
     if (/\/hr(?:\/|$)/i.test(route)) return 'hr';
     return marketing[lang] ? lang : marketing[lang.split('-')[0]] ? lang.split('-')[0] : 'hu';
   }
-  function copy() { return marketing[locale()]; }
+  function copy() {
+    var context = window.CountryRegistrationContext && window.CountryRegistrationContext.resolve(location, base);
+    var local = context && window.CountryRegistrationGateCopy && window.CountryRegistrationGateCopy[context.locale];
+    return local ? Object.assign({}, marketing[locale()], local) : marketing[locale()];
+  }
   function isRegistrationRoute() {
     var route = (location.hash.indexOf('#/') === 0 ? location.hash.slice(1) : location.pathname);
     try { route = decodeURIComponent(route); } catch (_) {}
@@ -124,7 +268,7 @@
     var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
       acceptNode: function (node) {
         var parent = node.parentElement;
-        if (!parent || parent.closest('script, style, textarea, [data-registration-access-gate], [data-public-start-info], [data-demo-notice]'))
+        if (!parent || parent.closest('script, style, textarea, [data-registration-access-gate], [data-country-registration-page], [data-public-start-info], [data-demo-notice]'))
           return NodeFilter.FILTER_REJECT;
         return pause.test(node.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
       }
@@ -192,7 +336,7 @@
     }
     // Preserve the full presentation. Only the requested registration form is gated.
     document.querySelectorAll('main form, szakmester-registration-form').forEach(function (item) {
-      if (!item.closest('[data-registration-access-gate]')) item.setAttribute('data-registration-gated-source', '');
+      if (!item.closest('[data-registration-access-gate], [data-country-registration-page]')) item.setAttribute('data-registration-gated-source', '');
     });
     if (!existing) {
       var main = document.querySelector('main') || document.getElementById('root');
@@ -223,6 +367,11 @@
   document.addEventListener('click', function (event) {
     if (!(event.target instanceof Element)) return;
     var control = event.target.closest('a, button');
+    if (control && control.closest('[data-country-registration-page]')) return;
+    if (control && control.tagName === 'A' && window.CountryRegistrationContext) {
+      var navigation = new URL(control.href, location.href);
+      if (navigation.origin === location.origin && window.CountryRegistrationContext.resolve(navigation, base)) return;
+    }
     if (!control || control.closest('[data-registration-access-gate], nav[aria-label*="admin"], [data-admin-panel]')) return;
     if (/\/(?:admin[^/]*|moderator[^/]*)(?:\/|[?#]|$)/i.test(location.hash || location.pathname)) return;
     var destination = control.getAttribute('href') || '';
@@ -238,7 +387,7 @@
     openGate();
   }, true);
   document.addEventListener('submit', function (event) {
-    if (event.target.closest('[data-registration-access-gate]')) return;
+    if (event.target.closest('[data-registration-access-gate], [data-country-registration-page]')) return;
     if (isRegistrationRoute()) {
       event.preventDefault();
       event.stopImmediatePropagation();

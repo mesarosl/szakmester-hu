@@ -6,6 +6,17 @@ import { Readable } from "node:stream";
 const required = ["FTP_HOST", "FTP_USER", "FTP_PASSWORD", "ADRIAGROUP_DB_HOST",
   "ADRIAGROUP_DB_NAME", "ADRIAGROUP_DB_USER", "ADRIAGROUP_DB_PASSWORD", "ADRIAGROUP_OWNER_PASSWORD"];
 if (required.some(key => !process.env[key])) throw new Error("Hiányzó biztonságos konfiguráció.");
+// Previously supplied metadata may be a PHP assignment or DSN. Extract only
+// an explicit literal, never execute code or invent a provider hostname.
+const rawHost = process.env.ADRIAGROUP_DB_HOST.trim();
+const assignment = rawHost.match(/(?:^|[\s;])(?:\$?mysql_host|DB_HOST|ADRIAGROUP_DB_HOST)\s*=\s*(?:['"]([^'"\r\n]+)['"]|([^\s;'"]+))/i);
+const definition = rawHost.match(/define\s*\(\s*['"]DB_HOST['"]\s*,\s*['"]([^'"\r\n]+)['"]\s*\)/i);
+const dsn = rawHost.match(/(?:^|[\s'"])mysql:host=([^;\s'"]+)/i);
+const suppliedHost = (assignment?.[1] || assignment?.[2] || definition?.[1] || dsn?.[1] || rawHost).trim();
+if (!/^[a-z0-9](?:[a-z0-9.-]{0,251}[a-z0-9])?(?::[0-9]{1,5})?$/i.test(suppliedHost)) {
+  console.error("A mentett kiszolgálóadat formátuma nem használható; értékét nem naplóztuk.");
+  process.exit(1);
+}
 const token = randomBytes(32).toString("hex");
 const tokenHash = createHash("sha256").update(token).digest("hex");
 const name = `adriagroup-probe-${randomBytes(12).toString("hex")}.php`;
@@ -30,7 +41,8 @@ if (preg_match('/[;\\\\r\\\\n]/', $input['host'].$input['name'])) {
   http_response_code(400); echo '{"ok":false,"reason":"config_format"}'; exit;
 }
 try {
-  $db = new PDO('mysql:host='.$input['host'].';dbname='.$input['name'].';charset=utf8mb4',
+  $hostParts=explode(':',$input['host'],2);
+  $db = new PDO('mysql:host='.$hostParts[0].(isset($hostParts[1])?';port='.$hostParts[1]:'').';dbname='.$input['name'].';charset=utf8mb4',
     $input['user'],$input['password'],[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_TIMEOUT=>8]);
   $tables = $db->query('SELECT TABLE_NAME FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE()')->fetchAll(PDO::FETCH_COLUMN);
   echo json_encode(['ok'=>true,'mysql_connected'=>true,'table_count'=>count($tables),
@@ -72,7 +84,7 @@ try {
   const response = await fetch(url, { method: "POST", redirect: "manual",
     signal: AbortSignal.timeout(25000),
     headers: { "X-Adriagroup-Probe": token, "Content-Type": "application/json" },
-    body: JSON.stringify({ host: process.env.ADRIAGROUP_DB_HOST, name: process.env.ADRIAGROUP_DB_NAME,
+    body: JSON.stringify({ host: suppliedHost, name: process.env.ADRIAGROUP_DB_NAME,
       user: process.env.ADRIAGROUP_DB_USER, password: process.env.ADRIAGROUP_DB_PASSWORD }) });
   if (response.status !== 200) {
     console.log(JSON.stringify({stage, http_status: response.status}));

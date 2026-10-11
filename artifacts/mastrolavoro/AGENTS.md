@@ -1,5 +1,8 @@
 # mastrolavoro.it — jóváhagyott hirdetéssáv
 
+## Szlogen betűképe és éles ellenőrzési határ
+A fejlesztői bemutató szlogenje az élő magyar referenciával azonos Dancing Script Bold betűt használjon. A jóváhagyott olasz szavak, márka és a legalsó lábléc megmaradnak. A nyilvános mastrolavoro.it jelenleg szolgáltatói helykitöltő oldal, megjelenített szlogen nélkül; ezt ne nevezd sikeres olasz betűkép-ellenőrzésnek. Ez a javítás nem engedély domain-hozzárendelésre vagy országindításra.
+
 ## Privát országos videóelőnézet
 A közös OOP PHP-videómodul HTTP_HOST alapján olasz márkát, feliratokat és tradicionális zenekulcsot választ. Az ország indulás előtti állapota és szünetelő regisztrációja változatlan. Privát tulajdonosi előnézetre előkészítve; automatikus közösségi publikálás kikapcsolva. Jogtiszta zenei katalógus szükséges. Részletek: `../../scripts/master-video-php/README.md`.
 

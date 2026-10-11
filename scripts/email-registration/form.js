@@ -1,0 +1,57 @@
+(() => {
+  const root=document.querySelector("[data-email-registration]"),copy=document.getElementById("registration-copy").dataset;
+  const form=document.getElementById("registration-form"),button=document.getElementById("registration-submit"),status=document.getElementById("registration-status"),toggle=document.getElementById("registration-mode");
+  const query=new URLSearchParams(location.search),token=query.get("email_start");
+  if(token){query.delete("email_start");history.replaceState(null,"",location.pathname+"?"+query);}
+  let mode=token?"complete":query.get("mode")==="login"?"login":"start",csrf="",busy=false,enabled=false;
+  const api=new URL("php/email-registration-api.php",location.href);
+  api.searchParams.set("country",root.dataset.country);api.searchParams.set("role",root.dataset.role);
+  if(query.get("script")==="cyr")api.searchParams.set("script","cyr");
+  function render(){
+    for(const [name,show] of [["email",mode!=="complete"],["username",mode==="complete"],["password",mode!=="start"],["confirm",mode==="complete"],["consent",mode==="start"]]){
+      const label=document.getElementById(name+"-field");label.hidden=!show;
+      label.querySelector("input").required=show;label.querySelector("input").disabled=!show;
+    }
+    form.elements.password.autocomplete=mode==="login"?"current-password":"new-password";
+    button.textContent=mode==="complete"?copy.complete:mode==="login"?copy.login:copy.send;
+    toggle.textContent=mode==="start"?copy.login:copy.new;
+    button.disabled=busy||!csrf||(mode==="start"&&!enabled);
+  }
+  async function request(action,data){
+    const url=new URL(api);url.searchParams.set("action",action);
+    const response=await fetch(url,{method:data?"POST":"GET",credentials:"same-origin",cache:"no-store",
+      headers:{Accept:"application/json",...(data?{"Content-Type":"application/json","X-CSRF-Token":csrf}:{})},...(data?{body:JSON.stringify(data)}:{})});
+    if(!(response.headers.get("content-type")||"").includes("application/json"))throw Error(copy.error);
+    const result=await response.json();
+    if(!response.ok||result.ok!==true)throw Error(result.code==="TOKEN"?copy.token:copy.error);
+    return result;
+  }
+  async function refresh(){
+    const data=await request("status");csrf=data.csrfToken||"";enabled=data.registrationEnabled===true;
+    if(!enabled&&mode==="start")status.textContent=root.dataset.notOpen;
+    const signed=!!data.account;
+    form.hidden=signed;toggle.hidden=signed;document.getElementById("registration-account").hidden=!signed;
+    document.getElementById("registration-identity").textContent=data.account?.email||"";
+    render();
+  }
+  toggle.onclick=()=>{mode=mode==="start"?"login":"start";form.reset();status.textContent="";render();};
+  form.onsubmit=async event=>{
+    event.preventDefault();if(busy)return;
+    if(mode==="complete"&&form.elements.password.value!==form.elements.confirm.value){status.textContent=copy.mismatch;return;}
+    busy=true;render();status.textContent="";
+    try{
+      const payload=mode==="start"?{email:form.elements.email.value,consent:form.elements.consent.checked}
+        :mode==="complete"?{token,username:form.elements.username.value,password:form.elements.password.value}
+        :{email:form.elements.email.value,password:form.elements.password.value};
+      await request(mode==="login"?"login":mode,payload);
+      form.elements.password.value="";form.elements.confirm.value="";
+      if(mode==="start")status.textContent=copy.sent;else await refresh();
+    }catch(error){status.textContent=error.message;}finally{busy=false;render();}
+  };
+  document.getElementById("registration-logout").onclick=async()=>{
+    if(busy)return;busy=true;
+    try{await request("logout",{});mode="login";form.reset();await refresh();}
+    catch(error){status.textContent=error.message;}finally{busy=false;render();}
+  };
+  refresh().catch(error=>{status.textContent=error.message;render();});
+})();

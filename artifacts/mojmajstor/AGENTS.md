@@ -1,4 +1,22 @@
+A hat ország helyi nyelvű e-mailes fiókregisztrációja megnyitva mind a négy szerepkörnek, hitelesített Loopia SMTP-vel; a szerb latin/cirill választás megmarad. Mind a hat országban tényleges levélkézbesítés, megerősítés, egyszeri token, belépés és kilépés ellenőrizve. Meglévő adatok és nyilvános jóváhagyási korlátok megmaradnak; a fiók privát. Részletek: `docs/email-registration-country-status.md`.
+
+A hat közvetlen országkezdőlap HTTPS-es hash-útvonalra vezet a korábbi könyvtári 403 helyett. A szerb mesterbelépő böngészőben ellenőrzött; a munkakeresői/megrendelői menü saját szerepre mutat. A végleges közös vezérlő éles visszaolvasása sikeres.
+
 # mojmajstor.eu — kötelező javításátvezetés
+
+## Szlogen betűképe
+Minden jelenlegi országútvonal szlogenje az élő magyar referenciával azonos Dancing Script Bold betűt használjon. A jóváhagyott szavak, írásjelek és írásmód, a MOJMAJSTOR márka és a legalsó lábléc megmaradnak. A főmenüoldalak és országváltások külön ellenőrizendők; helyi karaktereknél a tényleges helyettesítő betűt is vizsgáld. Közös ellenőrzés: `scripts/slogan-engine/audit-typography.cjs`; a képfájlok szövegét ez nem módosítja.
+
+## Kategóriaoldalak éles ellenőrzése
+- A szlovén, horvát, bosnyák, montenegrói, macedón és mindkét szerb írásmódú oldalon a központi referencia 195 aktív kategóriája megjelenik; a régi kategóriák és URL-ek megőrzöttek.
+- A második menüpont helyi neve `Kategorije`, szerb cirillül `Категорије`, macedónul `Категории`. A magyarul maradt kategórianevek és kapcsolódó leírások javítása az éles Loopia-oldalon is átvezetve. Az adminadatok és regisztrációs korlátok változatlanok.
+
+## Kategóriaoldalak közös javításának megőrzése
+A kategóriamenü és az index a magyar éles mintát követi, mind a hat ország helyi nyelvén, Szerbiában latin és cirill változattal. Az aktív azonosítók központi, csak olvasható nyilvános referencia alapján egyeztethetők. A helyi hivatkozások nem feltétlenül tartalmaznak számszerű azonosítót: az eredeti fordítási kulcsokat is figyelembe kell venni. A régi hivatkozások, az alkategóriák és a keresés maradjanak működőképesek; a javítás nem érinti az adminadatokat vagy a regisztrációs szünetet.
+
+## Teljes oldalegyezőség
+
+A szakmester.hu éles oldala az összes országos oldal és aloldal közös mintája. A kiírásokat, térképeket, elemek elhelyezését, valamint a funkciók működését és kinézetét is ellenőrizni kell, nem csak a regisztrációt. Az adott ország nyelve, írásmódja, térképe, márkája és saját adatai maradnak. Csak a mojmajstor.eu és a fachmeister.eu központi országválasztó kezdőoldalának külön felépítése kivétel; a hat délszláv országos oldal és aloldalaik nem kivételek. Részfelmérés vagy előkészítő űrlap nem bizonyít teljes egyezőséget.
 
 ## Privát országos videóelőnézet
 A közös OOP PHP-videómodul a domain márkáját, majd a mentett RS/HR/SI/BA/ME/MK országos adatlap nyelvét és tradicionális zenéjét választja. Privát tulajdonosi előnézet és jóváhagyás; automatikus közösségi publikálás kikapcsolva, meglévő indulási korlátok változatlanok. Jogtiszta zenei katalógus szükséges. Részletek: `../../scripts/master-video-php/README.md`.

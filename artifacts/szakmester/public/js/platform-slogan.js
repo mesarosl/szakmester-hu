@@ -5,6 +5,14 @@
   window.__platformSloganEngine = true;
   var script = document.currentScript;
   var root = new URL('../', script.src);
+  var referenceFamily = '"Szakmester Slogan Reference", cursive';
+  var referenceStyle = document.createElement('style');
+  referenceStyle.setAttribute('data-platform-slogan-typeface', '');
+  referenceStyle.textContent = '@font-face{font-family:"Szakmester Slogan Reference";font-style:normal;font-weight:700;font-display:swap;src:url("'
+    + new URL('fonts/DancingScript-Bold.ttf', root).href
+    + '") format("truetype")} [data-platform-slogan-font]{font-family:' + referenceFamily
+    + '!important;font-weight:700!important;font-style:normal!important;font-size:20px!important;line-height:28px!important;letter-spacing:normal!important;font-synthesis:none!important}';
+  document.head.appendChild(referenceStyle);
   var current, pending = false, revision = 0;
   var oldTokens = [
     'Dolgozzunk össze!', 'Dolgozzunk együtt!', 'Da radimo zajedno',
@@ -39,7 +47,7 @@
   }
   function logoCaption(node) {
     return node.matches('[data-logo-slogan],.transparent-logo .slogan,[data-transparent-logo] .slogan,[data-transparent-logo] [data-slogan],'
-      + 'header .country-slogan,header .header-slogan,header .mobile-slogan,header [style*="Dancing Script"],'
+      + 'header .country-slogan,header .header-slogan,header .mobile-slogan,header .mb-slogan,header .slogan,header [style*="Dancing Script"],'
       + '[data-site-logo] .slogan,[data-site-logo] [data-slogan],[data-logo-text-wrapper] .slogan,'
       + '[data-logo-text-wrapper] [data-slogan],.logo-text-wrapper .slogan,.logo-text-wrapper [data-slogan]');
   }
@@ -59,6 +67,8 @@
   }
   function isLogoCaption(node) { return logoCaption(node) || footerAdjacentLogoCaption(node); }
   function setDisplay(node, value) {
+    if (isLogoCaption(node) && !node.hasAttribute('data-logo-slogan')) node.setAttribute('data-logo-slogan', '');
+    node.setAttribute('data-platform-slogan-font', '');
     if (node.textContent !== value) {
       var textNodes = Array.prototype.filter.call(node.childNodes, function (n) { return n.nodeType === 3 && n.textContent.trim(); });
       if (node.children.length === 0 && node.childNodes.length === 1 && node.firstChild.nodeType === 3) node.firstChild.nodeValue = value;
@@ -74,7 +84,19 @@
     return hash.charAt(0) === '/' ? hash.split('?')[0] : location.pathname;
   }
   function patch() {
-    if (!current || !document.body) return;
+    if (!document.body) return;
+    // This runs even if the token service is still loading: old public shells
+    // must not briefly keep unrelated serif or condensed slogan lettering.
+    var slogans = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (slogans.nextNode()) {
+      var candidate = slogans.currentNode, parent = candidate.parentElement;
+      if (!parent || parent.closest('script,style,textarea,input,[contenteditable],svg')) continue;
+      if (isOldToken(candidate.textContent, current && current.language)) {
+        if (isLogoCaption(parent) && !parent.hasAttribute('data-logo-slogan')) parent.setAttribute('data-logo-slogan', '');
+        if (!parent.hasAttribute('data-platform-slogan-font')) parent.setAttribute('data-platform-slogan-font', '');
+      }
+    }
+    if (!current) return;
     document.querySelectorAll('header [data-platform-wordmark],nav [data-platform-wordmark],footer [data-platform-wordmark],[data-transparent-logo] [data-platform-wordmark]').forEach(function (logo) {
       var first = logo.querySelector('[data-brand-part="first"]');
       var second = logo.querySelector('[data-brand-part="second"]');
@@ -90,7 +112,7 @@
       if (suffix && !suffix.children.length && suffix.firstChild && suffix.firstChild.nodeType === 3
           && suffix.firstChild.nodeValue !== current.domainLabel) suffix.firstChild.nodeValue = current.domainLabel;
     });
-    document.querySelectorAll('[data-platform-slogan],[data-logo-slogan],.transparent-logo .slogan,[data-transparent-logo] .slogan,[data-transparent-logo] [data-slogan],header .country-slogan,header .header-slogan,header .mobile-slogan,header [style*="Dancing Script"],[data-site-logo] .slogan,[data-site-logo] [data-slogan],[data-logo-text-wrapper] .slogan,[data-logo-text-wrapper] [data-slogan],.logo-text-wrapper .slogan,.logo-text-wrapper [data-slogan]').forEach(function (node) {
+    document.querySelectorAll('[data-platform-slogan],[data-logo-slogan],.transparent-logo .slogan,[data-transparent-logo] .slogan,[data-transparent-logo] [data-slogan],header .country-slogan,header .header-slogan,header .mobile-slogan,header .mb-slogan,header .slogan,header [style*="Dancing Script"],[data-site-logo] .slogan,[data-site-logo] [data-slogan],[data-logo-text-wrapper] .slogan,[data-logo-text-wrapper] [data-slogan],.logo-text-wrapper .slogan,.logo-text-wrapper [data-slogan]').forEach(function (node) {
       setDisplay(node, isLogoCaption(node) ? current.logoSlogan : current.slogan);
     });
     document.querySelectorAll('footer [data-platform-wordmark],footer [data-site-logo] [data-platform-wordmark],footer .site-logo [data-platform-wordmark]').forEach(function (wordmark) {

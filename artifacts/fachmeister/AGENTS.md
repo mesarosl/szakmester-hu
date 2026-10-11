@@ -1,4 +1,22 @@
+Osztrák és német e-mailes fiókregisztráció megnyitva a négy szerepkörnek, hitelesített Loopia SMTP-vel. Mindkét országban tényleges levélkézbesítés, megerősítés, egyszeri token, belépés és kilépés ellenőrizve. Az országok és a nyilvános jóváhagyási szabályok maradjanak elkülönítve; a fiók önmagában privát. Részletek: `docs/email-registration-country-status.md`.
+
+A német főoldali munkakeresői regisztrációs belépő javítás után böngészőben is ellenőrzött; a regisztrációs menün kívüli szereptájékoztatók megmaradnak. A végleges közös vezérlő éles visszaolvasása sikeres.
+
 # fachmeister.eu — kötelező javításátvezetés
+
+## Szlogen betűképe
+A német és osztrák útvonalakon az élő magyar referenciával azonos Dancing Script Bold betű jelenjen meg. A két ország jóváhagyott, eltérő szlogenje, írásjelei és a márka megmaradnak; a logószlogen mondatkezdő írásmódú. A főmenüoldalak, országváltás és külön belépők ellenőrizendők; a lábléc maradjon legalul. Közös ellenőrzés: `scripts/slogan-engine/audit-typography.cjs`; képfájlba rajzolt feliratot ez nem javít.
+
+## Kategóriaoldalak éles ellenőrzése
+- Az osztrák és a német oldalon is megjelenik a központi magyar referencia 195 aktív kategóriája; a három régi kategória és URL megőrzött, külön jelölt.
+- A kategóriamenü a második helyen, `Kategorien` néven szerepel. A magyarul maradt nevek és kapcsolódó leírások javítása az éles Loopia-oldalon is megtörtént. Az adminadatok, alkategóriák és regisztrációs korlátok változatlanok.
+
+## Kategóriaoldalak közös javításának megőrzése
+A kategóriamenü és az index a magyar éles mintát követi. Ausztria és Németország külön jóváhagyott helyi fordításait kell használni. Az aktív azonosítók központi, csak olvasható nyilvános referencia alapján egyeztethetők; a helyi fordítási kulcsok nem külön kategória-adatbázis. A régi hivatkozások és az alkategóriák maradjanak elérhetők. Az új tételek keresését valódi React-újrarenderelés után is ellenőrizni kell. A javítás nem érinti az adminadatokat vagy a regisztrációs szünetet.
+
+## Teljes oldalegyezőség
+
+A szakmester.hu éles oldala az összes országos oldal és aloldal közös mintája. A kiírásokat, térképeket, elemek elhelyezését, valamint a funkciók működését és kinézetét is ellenőrizni kell, nem csak a regisztrációt. Az adott ország nyelve, térképe, márkája és saját adatai maradnak. Csak a mojmajstor.eu és a fachmeister.eu központi országválasztó kezdőoldalának külön felépítése kivétel; az osztrák és német országos oldalak és aloldalak nem kivételek. Részfelmérés vagy előkészítő űrlap nem bizonyít teljes egyezőséget.
 
 ## Privát országos videóelőnézet
 A közös OOP PHP-videómodul HTTP_HOST alapján német márkát és feliratokat választ. DE és AT külön tradicionális zenekulcsot kap a mentett országos adatlap alapján. Privát tulajdonosi előnézet és jóváhagyás; automatikus közösségi publikálás kikapcsolva, meglévő indulási korlátok változatlanok. Jogtiszta zenei katalógus szükséges. Részletek: `../../scripts/master-video-php/README.md`.

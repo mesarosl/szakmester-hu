@@ -15,12 +15,13 @@ for (const hostname of ["www.fachmeister.eu","www.mojmajstor.eu","www.werkbijons
     assert.equal(document.querySelector("link"), null);
     continue;
   }
-  assert.equal(scripts.length, 7);
+  assert.equal(scripts.length, 8);
+  assert(document.querySelector('script[src*="registration-loader.js"]'));
   assert(scripts.every(script => script.src.endsWith("?v=content-hash")));
   assert.equal(document.querySelectorAll('script[src*="community-forms.js"]').length, 1);
   assert(document.querySelector('link[data-country-surface-parity]').href.endsWith("?v=content-hash"));
   vm.runInNewContext(source, context);
-  assert.equal(document.querySelectorAll("[data-country-current-loader]").length, 7);
+  assert.equal(document.querySelectorAll("[data-country-current-loader]").length, 8);
   assert.equal(document.querySelector("main").textContent, "Native country content");
 }
 console.log("PASS: five country deep-link loaders, existing script preservation, inherited cache versions, duplicate guards, unrelated-host isolation and native DOM preservation.");

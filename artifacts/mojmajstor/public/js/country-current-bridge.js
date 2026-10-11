@@ -32,6 +32,7 @@
     return document.querySelector("main form") || document.querySelector("main");
   }
   function apply() {
+    if (document.querySelector("[data-country-registration-page]")) return;
     const panel = registrationPanel();
     const labels = copy[language()];
     if (!panel || !labels) return;

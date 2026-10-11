@@ -37,6 +37,14 @@ A szlogen kézírásos, normál mondatkezdő írásmódú legyen, nem kézírás
 
 **How to apply:** Az országos katalógust és a külön eredeti-logó kártyát is valódi éles admin-munkamenetben ellenőrizd, beleértve a tényleges böngészős letöltést.
 
+## A szlogen betűképe
+
+A tulajdonos az összes országos lapon a megadott élő szakmester.hu referenciával azonos szlogenkaraktereket kérte. Nem elég azonos betűcsaládnevet beállítani: a ténylegesen renderelt betűváltozatot és a helyi ékezetek esetleges helyettesítő betűit is ellenőrizni kell.
+
+**Why:** Az azonosnak mondott szlogenek között eltérő kézírásos vastagság, dőlt talpas és tömör nyomtatott betű is megmaradt; a főoldali ellenőrzés nem fedte le a külön HTML-belépőt használó aloldalakat.
+
+**How to apply:** Az élő magyar oldal valódi betűképe a referencia. Ellenőrizd a fejlécet, mobilnézetet és láblécet a főmenü összes nyilvános útvonalán, beleértve a fizikai aloldalakat. Az országos szavak, írásjelek és a jóváhagyott mondatkezdő logószlogen megmaradnak. A webes javítás nem igazolja a képfájlba rajzolt feliratok egyezését.
+
 ## Holland márkanév és domain
 
 A holland oldal neve WERKBIJONS, a domain werkbijons.eu. A rövidített holland név

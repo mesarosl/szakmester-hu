@@ -1,4 +1,22 @@
+Holland e-mailes fiókregisztráció megnyitva mind a négy szerepkörnek, hitelesített Loopia SMTP-vel. Tényleges levélkézbesítés, megerősítés, egyszeri token, belépés és kilépés ellenőrizve. Ellenőrzésnél a www címet használd; meglévő menük, fiókok és nyilvános jóváhagyási korlátok megmaradnak. Részletek: `docs/email-registration-country-status.md`.
+
+A főoldali e-mailes regisztrációs belépő ellenőrzött; a közös országos vezérlő végleges éles visszaolvasása sikeres. Az előnézeti regisztráció az éles fiókoldalt nyitja meg külön lapon.
+
 # werkbijons.eu — kötelező javításátvezetés
+
+## Szlogen betűképe
+A holland szlogen az élő magyar referenciával azonos, tényleges Dancing Script Bold betűt használjon, ne a Regular változatot. Minden nyilvános főmenüoldal és külön HTML-belépő ellenőrizendő. A jóváhagyott holland szavak, írásjelek, a WERKBIJONS márka és a legalsó lábléc megmaradnak. Közös ellenőrzés: `scripts/slogan-engine/audit-typography.cjs`; a képfájlba rajzolt szlogent ez nem javítja.
+
+## Kategóriaoldal éles ellenőrzése
+- A központi magyar referencia 195 aktív kategóriája megjelenik. A holland nevek, a kiegészítő leírások és a közvetlen PHP-leírásoldalak fordításai az éles Loopia-oldalon is átvezetve; az eredeti azonosítók, alkategóriák és URL-ek megmaradtak.
+- A kategóriamenü a második helyen, `Categorieën` néven szerepel. Az adminadatok és a regisztrációs szünet változatlanok.
+
+## Kategóriaoldalak közös javításának megőrzése
+Az országos kategóriamenü és az index megjelenése a magyar éles mintát követi, helyi feliratokkal. A közös kiegészítés a meglévő React-elemek szülőjét, keresőmezőit és hivatkozásait őrizze meg. A holland bádogos-jelenet felirata Zinkwerker, nem Loodgieter. A nyilvános kiegészítést a Loopia-éles oldalon is ellenőrizni kell; az adminadatok és a regisztrációs szünet nem része ennek a módosításnak.
+
+## Teljes oldalegyezőség
+
+A szakmester.hu éles oldala az összes országos oldal és aloldal közös mintája. A kiírásokat, térképeket, elemek elhelyezését, valamint a funkciók működését és kinézetét is ellenőrizni kell, nem csak a regisztrációt. Az adott ország nyelve, térképe, márkája és saját adatai maradnak. Csak a mojmajstor.eu és a fachmeister.eu központi országválasztó kezdőoldalának külön felépítése kivétel; a holland kezdőoldal és aloldalak nem kivételek. Részfelmérés vagy előkészítő űrlap nem bizonyít teljes egyezőséget.
 
 ## Privát országos videóelőnézet
 A közös OOP PHP-videómodul HTTP_HOST alapján holland márkát, feliratokat és tradicionális zenekulcsot választ. Privát tulajdonosi előnézet és jóváhagyás; automatikus közösségi publikálás kikapcsolva, meglévő indulási korlátok változatlanok. Jogtiszta zenei katalógus szükséges. Részletek: `../../scripts/master-video-php/README.md`.

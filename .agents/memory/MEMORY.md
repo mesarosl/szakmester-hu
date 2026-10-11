@@ -1,3 +1,4 @@
+- [Loopia SMTP futtatókörnyezet](loopia-smtp-runtime.md) — Node 465 működhet, miközben az éles PHP nem éri el; PHP-ban 587/STARTTLS és külön kézbesítési bizonyíték kell.
 - [Workflow port monitoring requires .replit [[ports]]](port-mapping-fix.md) — workflows fail if localPort not listed in .replit [[ports]]; reuse existing mapped ports as workaround
 - [Loopia PHP cookie auth](loopia-php-cookie-auth.md) — use explicit cookie headers and canonicalize www/apex before login; host-only cookies vanish across host redirects.
 - [Fagyi dark espresso theme](fagyi-dark-theme.md) — site-wide dark theme applied; coral primary kept for CTAs, gold accent for decorative elements.
@@ -76,3 +77,6 @@
 - [Azonos logók és ®](wordmark-consistency.md) — minden országos oldalszakaszban azonos betűcsalád és vastagság; a tulajdonos ismételten a kis körbe zárt R-t kérte.
 - [Közös szlogen-autorítás](slogan-routing.md) — pontos HTTP_HOST-tokenek; a központi export célországot használ, a sikeres FTP-feltöltés nem éles HTTP-bizonyíték.
 - [Mester-adatlapok számlázása](master-profile-billing.md) — fizetős adatlap, nem saját B2B-hirdetés; a zöld jelzés SMTP-átvételt jelent, nem tényleges számlakiállítást.
+- [Országos API-válaszok](national-api-response-checks.md) — 200-as HTML lehet főoldali visszaesés; látható űrlap, valódi fiókszolgáltatás és levélkézbesítés külön igazolandó.
+- [Országos kategóriaazonosítás](native-category-identification.md) — a helyi URL nem mindig tartalmaz ID-t; a React-szűrés eltávolíthatja a kiegészített lista szülőjét.
+- [Közös bootstrap kiadása](shared-bootstrap-releases.md) — saját blokkcsere helytől és sorrendtől függetlenül; a régi inicializálási őr inaktívvá teheti az új példányt.

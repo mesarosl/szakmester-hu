@@ -2035,3 +2035,45 @@ mtime_ms = 1791716107901
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/f1a3a189-e258-45d9-aa67-a880953df4ad/46434efc-49f7-4326-84fa-4e918e1d6cda"
 storage_version_token = "1791716129926628"
 content_type = "text/html"
+
+[[outputs]]
+id = "p4YrHi4CYeYsP-q6qtkWA"
+uri = "file://reports/orszagos-oldalak-felmerese.html"
+type = "html"
+title = "Országos oldalak — részletes felmérés"
+description = "12 ország, regisztrációs javítások, éles ellenőrzések és a még hiányzó szolgáltatások. Országonkénti állapot és közvetlen oldallinkek."
+logical_id = "f4b03975-1430-4dff-b305-df4e5d427f86"
+content_hash = "sha256:2ad6c459df965de5f20f396de95200f9df6cd39aea5561ea9940fa26fc08034f"
+size = 19767
+mtime_ms = 1791734618372
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/f4b03975-1430-4dff-b305-df4e5d427f86/40d4a815-2392-4ba3-bed5-238928502d22"
+storage_version_token = "1791734640274736"
+content_type = "text/html"
+
+[[outputs]]
+id = "b_x9ILZfoG1-BkP7qmN64"
+uri = "file://generated-artifacts/werkbijons-logo-check/werkbijons-live-admin.png"
+type = "image"
+title = "Werkbijons — friss éles admin-előnézet"
+description = "A szakmester.hu bejelentkezett logótárából készült kép: WERKBIJONS felirat és a megfelelő PNG-letöltés."
+logical_id = "de056070-2e44-4ea8-ab83-ce8962d0a8dc"
+content_hash = "sha256:43f060d9c2f4dceb5c4fa7424d9c7b7e7d19df918817e2533060b33aa5efae82"
+size = 25676
+mtime_ms = 1791735239467
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/de056070-2e44-4ea8-ab83-ce8962d0a8dc/239d3e3d-f5d0-466f-a406-af07cdf1f9a3"
+storage_version_token = "1791735261848327"
+content_type = "image/png"
+
+[[outputs]]
+id = "EY9NMFzqrEneEEn9Xs9EC"
+uri = "file://generated-artifacts/werkbijons-logo-check/werkbijons_slogan_dark.png"
+type = "image"
+title = "WERKBIJONS — az éles adminból letöltött PNG"
+description = "Változtatás nélkül, az éles letöltés gombbal mentett fájl. Átlátszó háttér, 4200 × 1560 pixel, 300 dpi."
+logical_id = "259f9736-da63-4f35-bbe8-765999e7f9d4"
+content_hash = "sha256:3441a3ab0cb9b58956c46140a6ae97522dd20694656890c2c6f9a28a3a868878"
+size = 123974
+mtime_ms = 1791735240279
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/259f9736-da63-4f35-bbe8-765999e7f9d4/7f91f974-45de-4174-a070-70221cbd24b3"
+storage_version_token = "1791735262499960"
+content_type = "image/png"

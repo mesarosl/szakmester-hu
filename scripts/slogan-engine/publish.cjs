@@ -9,6 +9,9 @@ const assets={
   'php/platform-slogan.php':'scripts/slogan-engine/platform-slogan.php',
   'admin/meghivo.php':'scripts/slogan-engine/meghivo.php',
   'js/platform-slogan.js':'scripts/slogan-engine/platform-slogan.js',
+  'js/platform-slogan-typography.js':'scripts/slogan-engine/platform-slogan-typography.js',
+  'fonts/DancingScript-Bold.ttf':'scripts/slogan-engine/fonts/DancingScript-Bold.ttf',
+  'fonts/DancingScript-OFL.txt':'scripts/slogan-engine/fonts/OFL.txt',
   'js/network-ad-slider.js':'scripts/ad-slider/network-ad-slider.js',
   'js/platform-shell-v1.js':'artifacts/szakmester/public/js/platform-shell-v1.js'
 };

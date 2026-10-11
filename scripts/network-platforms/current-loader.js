@@ -24,7 +24,7 @@
     "js/platform-slogan.js", "js/master-video-bootstrap.js",
     "js/online-market-identity.js", "js/community-forms.js",
     "js/package-modern.js", "js/profile-busy-notice-v1.js", "js/country-current-bridge.js",
-    "js/country-surface-parity.js",
+    "js/country-surface-parity.js", "js/registration-loader.js",
   ]) {
     if (present(file)) continue;
     const node = document.createElement("script");
