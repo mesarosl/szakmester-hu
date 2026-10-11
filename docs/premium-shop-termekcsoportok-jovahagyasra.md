@@ -6,6 +6,19 @@ Ez a dokumentum a felhasználó által kifejezetten jóváhagyott termékkataló
 
 Az öt főcsoport neve a megadott specifikációból származik. A felhasználó az öt főcsoportot, a 49 köztes csoportot és a 425 levélkategóriát együtt jóváhagyta. A köztes csoportok nem számítanak bele a 425-be. A jóváhagyás nem jelent 425 valódi terméket vagy ellenőrzött eladót. Az alábbi további katalógusszabályok és nyitott döntések nem lettek automatikusan jóváhagyva.
 
+## Jóváhagyott kiegészítés: hatodik főcsoport
+
+A tulajdonos külön **Munkaruházat és munkavédelem** főcsoportot választott
+a munkaruházat és a munkacipők elhelyezésére. A korábbi öt főcsoport és az
+alábbi 425 termékcsoport megmarad. A hatodik főcsoport részletes
+kategórianevei további egyeztetést igényelnek; a jelenlegi összesítés csak
+az eredeti öt főcsoportot tartalmazza.
+
+A tulajdonos a bérelhető gépekhez az eladó termékek 50/100/200-as
+keretétől független, külön beállítható bérlési keretet választott.
+Ez a döntés nem határoz meg számszerű bérlési keretet, és nem állít
+elkészült feltöltőfelületet vagy éles működést.
+
 ## Összesítés
 
 | Főcsoport | Köztes csoport | Termékcsoport |

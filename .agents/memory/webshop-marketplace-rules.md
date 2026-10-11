@@ -13,6 +13,23 @@ megbeszélik; ne rendelj automatikusan termékkeretet egy csomagnévhez.
 **How to apply:** Az eladói jogosultság és a termékkeret adminisztrátori döntés
 legyen; a feltöltési keretet szerveroldalon is tartsd be.
 
+A bérelhető gépekhez külön, a tulajdonos által beállítható bérlési keret tartozik.
+Nem számítanak bele az eladásra kínált termékek 50/100/200-as keretébe.
+
+**Why:** A tulajdonos a „Külön beállítható bérlési keret” lehetőséget választotta.
+
+**How to apply:** Az értékesítési és bérlési keretet egymástól függetlenül kezeld.
+Ne rendelj önkényesen 50/100/200-as értékeket a bérlési kerethez.
+
+A munkaruházat és a munkacipő külön „Munkaruházat és munkavédelem”
+főcsoportba kerül, a korábbi öt főcsoport mellé.
+
+**Why:** A tulajdonos a külön, hatodik főcsoportot választotta.
+
+**How to apply:** A korábban jóváhagyott 425 termékcsoport maradjon meg.
+A hatodik főcsoport részletes kategórianeveit külön egyeztesd; a főcsoport
+jóváhagyása nem bármilyen további kategória automatikus jóváhagyása.
+
 A termékekhez név, beilleszthető leírás, típus, méretek, színek, új ár,
 régi ár, készlet, jótállási tájékoztatás, szállító, szállítási díj és érkezési
 információ szükséges. A tulajdonos öt képet és nem kötelező belinkelt videót kért.
