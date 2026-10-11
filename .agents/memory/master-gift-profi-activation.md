@@ -43,20 +43,30 @@ Az országos oldalak tulajdonos által megadott előtagjai:
 | mojmajstor.eu, Horvátország | MMHR | MMHR261128-001 |
 | fachmeister.eu, Ausztria | FMAT | FMAT261128-001 |
 | fachmeister.eu, Németország | FMDE | FMDE261128-001 |
+| dobrymistrz.pl, Lengyelország | DMPOL | DMPOL261128-001 |
+| masterbun.ro, Románia | ERO | ERO261128-001 |
+| werkbijons.eu, Hollandia | WBHOLL | WBHOLL261128-001 |
+| mastrolavoro.it, Olaszország | MLIT | MLIT261128-001 |
 
 **Why:** A tulajdonos a szakmester.hu rövidítésével és az elfogadás
 dátumával magyarázta a formátumot, és külön kérte a dátum igazítását.
 A dátumazonosság tisztázásakor kifejezetten a látható sorszámot választotta:
 „Dátum és látható sorszám: SZM261128-001”.
 A szerb, horvát, osztrák és német előtagokat utána szó szerint megadta.
+A lengyel, román, holland és olasz előtagot külön kérdésre pontosan
+DMPOL, ERO, WBHOLL és MLIT alakban adta meg.
 
 **How to apply:** A megadott látható formátumot ne változtasd meg
 jóváhagyás nélkül; a szerb előtag MMSRB, ne cseréld önkényesen MMRS-re.
+A román ERO és a holland WBHOLL is kifejezetten megadott előtag;
+ne normalizáld őket saját márka- vagy ISO-rövidítésre.
 A többi ország előtagját ne találd ki. Az aznapi elfogadások az adott
 előtagon belül külön sorszámot kapjanak; új napon a napi sorszám
 001-ről indul. A jóváhagyáskor kiosztott
 végleges számot őrizd meg; ugyanazon aktiválás ismételt feldolgozása
 ne osszon ki új sorszámot.
+Az előtag megadása önmagában nem engedély egy előkészítés alatt álló
+országos oldal elindítására vagy regisztrációjának aktiválására.
 
 ## Aktiválás utáni felület és levél
 
