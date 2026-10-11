@@ -78,6 +78,20 @@ Az eladási és bérlési értesítések Szakmester.hu eredetét külön jelezni
 
 ## Elnevezés és országos elhelyezés
 
+A hiányzó piactéri SQL-adatbázis javítása a jóváhagyott 425 eredeti
+termékcsoport és 210 SALE/RENTAL tétel üzemszerű bekötését jelenti,
+nem a szakmák kategória-adatbázisának javítását. A tulajdonos engedélyezte,
+hogy ha nincs megfelelő piactéri adatbázis, létrehozzunk egyet.
+Az oldalnak közben fogadnia kell a regisztrációkat.
+
+**Why:** A tulajdonos kifejezetten a piactéri SQL-kapcsolat és az eladási/bérlési
+szolgáltatás hiányát pontosította, és a hiányzó adatbázis létrehozását kérte.
+
+**How to apply:** A tényleges piactéri választót és termékkezelést ugyanahhoz
+az igazolt központi SQL-adattárhoz kösd. Ne téveszd össze a szakmakatalógussal,
+ne állíts kész működést referencialisták alapján, és ne módosítsd a meglévő
+regisztrációs tárolást a piactéri adatbázis bekötése miatt.
+
 A szakasz neve „Online piac és bérlés”, a testvéroldalakon ennek helyi megfelelője.
 A tulajdonos az országos weboldalakat és adminjaikat választotta célként,
 nem az ADRIA központi adminját. A külön országos alkalmazások maradjanak meg.
