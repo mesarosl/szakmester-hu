@@ -45,6 +45,18 @@ Ne nyisd meg automatikusan a felhasználó klienshostját `%` értékkel
 kizárólag a fejlesztői próba kedvéért. DNS-hibánál előbb a tényleges
 szervernevet tisztázd, ne a jelszót vagy az adattárolási formátumot cseréld.
 
+A MySQL 1045-ös válasza elérhető szervert, de elutasított bejelentkezést
+jelent; nem bizonyít hiányzó adatbázist. A MySQL-felhasználót különítsd el
+az FTP-, Ügyfélzóna- és weboldali adminbelépéstől.
+
+**Why:** A piactéri kapcsolat helyreállításakor a helyes szervernév után
+az azonosítás maradt az akadály. Ebből nem következett adatbázishiány.
+
+**How to apply:** Az adatbázis-felhasználót, jelszót és klienshost-jogosultságot
+ellenőrizd, ne hozz létre vakon második adattárat. Más alkalmazások által is
+használt SQL-felhasználó jelszavát ne cseréld automatikusan; szükség esetén
+külön, a piactér céladatbázisára korlátozott felhasználót kérj.
+
 Források:
 - https://support.loopia.com/wiki/cannot-connect-to-mysql-externally/
 - https://support.loopia.com/wiki/connect-php-to-mysql/
