@@ -80,3 +80,4 @@
 - [Országos API-válaszok](national-api-response-checks.md) — 200-as HTML lehet főoldali visszaesés; látható űrlap, valódi fiókszolgáltatás és levélkézbesítés külön igazolandó.
 - [Országos kategóriaazonosítás](native-category-identification.md) — a helyi URL nem mindig tartalmaz ID-t; a React-szűrés eltávolíthatja a kiegészített lista szülőjét.
 - [Közös bootstrap kiadása](shared-bootstrap-releases.md) — saját blokkcsere helytől és sorrendtől függetlenül; a régi inicializálási őr inaktívvá teheti az új példányt.
+- [Munkakeresői hirdetés](job-seeker-advertising.md) — külön nyilvános adatok, heti elérhetőség, akár 25 tapasztalati kategória és országonként saját helyi szöveg.
