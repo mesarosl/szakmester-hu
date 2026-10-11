@@ -39,12 +39,18 @@ valamint arról, mit kell javítania.
 **Why:** A tulajdonos öt választ kér, és nem általános indoklást:
 a jelentkezőnek tudnia kell, melyik adatot javítsa.
 Az öt felsorolt indokot kifejezetten jóváhagyta: „Igen, ez az öt indok legyen”.
+A javítás és újraküldés kérdésére az „Igen, javíthassa és újraküldhesse”
+lehetőséget választotta, a meglévő fiókból és ismételt tulajdonosi
+jóváhagyással ismertetett folyamatra.
 
 **How to apply:** Az elutasítási indokhoz a konkrét hibás vagy hiányzó
 mezőt és érintett országos/vállalkozási adatlapot is meg kell adni.
 Önmagában a hazai és külföldi saját cég eltérő adatai nem elutasítási ok:
 az érintett vállalkozás saját hivatalos adataihoz kell viszonyítani.
-A javítás és újrabeküldés pontos folyamata még egyeztetendő.
+Elutasítás után a jelentkező ugyanabban a fiókban javíthassa az adatokat,
+majd újraküldhesse a kérelmet ellenőrzésre. Nem kell újra regisztrálnia.
+Az újraküldés ismét tulajdonosi ellenőrzésre váró kérelmet jelent,
+nem automatikus elfogadást, csomagaktiválást vagy nyilvános közzétételt.
 
 ## Külföldi kirendeltség, leányvállalat vagy külön saját cég
 
