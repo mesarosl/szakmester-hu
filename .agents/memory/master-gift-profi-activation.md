@@ -22,9 +22,15 @@ e-mail-címen üzenjen a tulajdonosnak.
 Profi csomagot és a nagyobb csomagokhoz közvetlen megkeresést adott meg.
 Az országok közötti elosztás kérdésére kifejezetten az
 „Országonként külön 600 ajándékcsomag” lehetőséget választotta.
+A keret fogyásának időpontjaként a „Csak a jóváhagyásod és a csomag
+aktiválása után” szabályt választotta.
 
 **How to apply:** A mentés vagy csomagválasztás önmagában nem aktivál.
 A tulajdonos ellenőrzi az adatokat és hagyja jóvá az aktiválást.
+Csak a jóváhagyott és ténylegesen aktivált ajándék Profi fogyaszt
+egy helyet. Az e-mailes regisztráció, az adatmentés, a csomagválasztás,
+a függőben lévő vagy elutasított jelentkezés nem foglal a 600-as keretből.
+Ugyanazon ajándékaktiválás ismételt feldolgozása ne fogyasszon új helyet.
 Az ajándékkeretet országonként kezeld, ne domainenként: Ausztria
 és Németország külön keret, a MojMajstor hat országa is hat külön keret.
 Egy ország keretének elfogyása nem szünteti meg más ország ajándékát.
