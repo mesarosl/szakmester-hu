@@ -1,6 +1,6 @@
 ---
 name: Ajándék Profi és tulajdonosi mesteraktiválás
-description: A 600 ajándék Profi csomag választása, kézi jóváhagyás, dátumos SZM-jelzés és az aktiválás utáni hirdetési felület.
+description: A 600 ajándék Profi csomag, kézi jóváhagyás, országos előtagú dátum+sorszám és az aktiválás utáni hirdetési felület.
 ---
 
 ## Regisztráció, csomagválasztás és ellenőrzés
@@ -34,14 +34,27 @@ A tulajdonosi elfogadás dátuma határozza meg a dátumrészt:
 másnapi elfogadásnál SZM261129-001, hónapváltásnál a hónap is változik.
 Ez az elfogadás napját jelzi, nem a korábbi e-mailes fióklétrehozás napját.
 
+Az országos oldalak tulajdonos által megadott előtagjai:
+
+| Oldal és ország | Előtag | Példa |
+| --- | --- | --- |
+| szakmester.hu, Magyarország | SZM | SZM261128-001 |
+| mojmajstor.eu, Szerbia | MMSRB | MMSRB261128-001 |
+| mojmajstor.eu, Horvátország | MMHR | MMHR261128-001 |
+| fachmeister.eu, Ausztria | FMAT | FMAT261128-001 |
+| fachmeister.eu, Németország | FMDE | FMDE261128-001 |
+
 **Why:** A tulajdonos a szakmester.hu rövidítésével és az elfogadás
 dátumával magyarázta a formátumot, és külön kérte a dátum igazítását.
 A dátumazonosság tisztázásakor kifejezetten a látható sorszámot választotta:
 „Dátum és látható sorszám: SZM261128-001”.
+A szerb, horvát, osztrák és német előtagokat utána szó szerint megadta.
 
 **How to apply:** A megadott látható formátumot ne változtasd meg
-jóváhagyás nélkül. Az aznapi elfogadások külön sorszámot kapjanak,
-új napon a napi sorszám 001-ről indul. A jóváhagyáskor kiosztott
+jóváhagyás nélkül; a szerb előtag MMSRB, ne cseréld önkényesen MMRS-re.
+A többi ország előtagját ne találd ki. Az aznapi elfogadások az adott
+előtagon belül külön sorszámot kapjanak; új napon a napi sorszám
+001-ről indul. A jóváhagyáskor kiosztott
 végleges számot őrizd meg; ugyanazon aktiválás ismételt feldolgozása
 ne osszon ki új sorszámot.
 

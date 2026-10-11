@@ -81,4 +81,4 @@
 - [Országos kategóriaazonosítás](native-category-identification.md) — a helyi URL nem mindig tartalmaz ID-t; a React-szűrés eltávolíthatja a kiegészített lista szülőjét.
 - [Közös bootstrap kiadása](shared-bootstrap-releases.md) — saját blokkcsere helytől és sorrendtől függetlenül; a régi inicializálási őr inaktívvá teheti az új példányt.
 - [Munkakeresői hirdetés](job-seeker-advertising.md) — külön nyilvános adatok, heti elérhetőség, akár 25 tapasztalati kategória és országonként saját helyi szöveg.
-- [Ajándék Profi aktiválása](master-gift-profi-activation.md) — 600 ajándék csomag, tulajdonosi jóváhagyás, dátum+sorszámos SZM-szám és külön hirdetési lap.
+- [Ajándék Profi aktiválása](master-gift-profi-activation.md) — 600 ajándék csomag, kézi jóváhagyás, SZM/MMSRB/MMHR/FMAT/FMDE előtagú dátum+sorszám.
