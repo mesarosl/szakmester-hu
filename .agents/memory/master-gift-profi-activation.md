@@ -41,6 +41,10 @@ Az országos oldalak tulajdonos által megadott előtagjai:
 | szakmester.hu, Magyarország | SZM | SZM261128-001 |
 | mojmajstor.eu, Szerbia | MMSRB | MMSRB261128-001 |
 | mojmajstor.eu, Horvátország | MMHR | MMHR261128-001 |
+| mojmajstor.eu, Szlovénia | MMSLO | MMSLO261128-001 |
+| mojmajstor.eu, Bosznia-Hercegovina | MMBIH | MMBIH261128-001 |
+| mojmajstor.eu, Észak-Macedónia | MMMAC | MMMAC261128-001 |
+| mojmajstor.eu, Montenegró | MMCG | MMCG261128-001 |
 | fachmeister.eu, Ausztria | FMAT | FMAT261128-001 |
 | fachmeister.eu, Németország | FMDE | FMDE261128-001 |
 | dobrymistrz.pl, Lengyelország | DMPOL | DMPOL261128-001 |
@@ -55,6 +59,9 @@ A dátumazonosság tisztázásakor kifejezetten a látható sorszámot választo
 A szerb, horvát, osztrák és német előtagokat utána szó szerint megadta.
 A lengyel, román, holland és olasz előtagot külön kérdésre pontosan
 DMPOL, ERO, WBHOLL és MLIT alakban adta meg.
+A MojMajstor további négy országához is saját előtagokat adott:
+Szlovénia MMSLO, Bosznia-Hercegovina MMBIH, Észak-Macedónia MMMAC,
+Montenegró MMCG. Ezeket is szó szerint kell megőrizni.
 
 **How to apply:** A megadott látható formátumot ne változtasd meg
 jóváhagyás nélkül; a szerb előtag MMSRB, ne cseréld önkényesen MMRS-re.
