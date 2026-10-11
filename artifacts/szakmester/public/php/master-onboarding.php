@@ -3,6 +3,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/registration-access-gate.php';
 
 require_once __DIR__ . '/master-onboarding-core.php';
+require_once __DIR__ . '/master-registration-core.php';
 require_once __DIR__ . '/image-upload-context.php';
 
 header('Content-Type: application/json; charset=utf-8');
@@ -38,6 +39,8 @@ try {
         masterOnboardingJson(200, [
             'csrfToken' => $_SESSION['worker_csrf'], 'account' => $account,
             'draft' => $saved['draft'], 'media' => masterOnboardingMediaList($saved['media']),
+            'application' => $account ? registrationApplication($account['id'], registrationCountry()) : null,
+            'campaign' => registrationCampaign(registrationCountry()),
             'publicationPaused' => true,
             'imageUploadAvailable' => function_exists('imagewebp'),
         ]);
@@ -182,6 +185,16 @@ try {
     });
     if (!is_array($rate) || ($rate[0] ?? false) !== true) {
         masterOnboardingJson(429, ['error' => 'Túl sok mentési vagy képfeltöltési kérés. Próbálja később.']);
+    }
+    if ($action === 'submit') {
+        $draft = masterOnboardingValidateDraft($request['draft'] ?? null);
+        masterOnboardingWithDraft($account['id'], static function (&$state) use ($draft) {
+            $state['draft'] = $draft; $state['savedAt'] = gmdate('c');
+            return [true,true];
+        });
+        $application = registrationSubmit($account, $draft, registrationCountry());
+        masterOnboardingJson(200, ['application'=>$application, 'draft'=>$draft,
+            'message'=>'A kérelmet beküldtük ellenőrzésre. A csomag csak a főadmin jóváhagyása után aktiválódik.']);
     }
     if ($action === 'draft') {
         $draft = masterOnboardingValidateDraft($request['draft'] ?? null);

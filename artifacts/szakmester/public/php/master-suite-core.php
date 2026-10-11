@@ -27,6 +27,9 @@ function suitePublicMedia(array $product): array {
 }
 
 function suiteMaximalista(array $account): bool {
+    require_once __DIR__.'/master-registration-core.php';
+    $registration = registrationPackageForEmail((string)($account['email'] ?? ''));
+    if ($registration['managed']) return ($registration['package']['tier'] ?? '') === 'maximalista';
     $file=__DIR__.'/../admin-data/master-packages.json';
     if (PHP_SAPI==='cli-server' && defined('SUITE_PREVIEW_PACKAGES')) $file=SUITE_PREVIEW_PACKAGES;
     if (!is_file($file) || is_link($file)) return false;

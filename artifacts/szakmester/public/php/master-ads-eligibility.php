@@ -33,6 +33,12 @@ function masterAdsAccountExists(string $email, ?array $masters = null): bool
 
 function masterAdsTier(string $email, ?array $packages = null): string
 {
+    if ($packages === null) {
+        require_once __DIR__.'/master-registration-core.php';
+        $registration = registrationPackageForEmail($email);
+        if ($registration['managed']) return in_array($registration['package']['tier'] ?? '', ['profi','maximalista'],true)
+            ? $registration['package']['tier'] : 'none';
+    }
     $today = gmdate('Y-m-d');
     $matches = [];
     foreach ($packages ?? masterAdsReadList(__DIR__ . '/../admin-data/master-packages.json') as $package) {

@@ -37,7 +37,7 @@ function masterOnboardingValidateDraft(mixed $input): array
         if (is_bool($value) || is_int($value) || $value === null) return $value;
         throw new InvalidArgumentException('Hibás mezőérték.');
     };
-    foreach (['business', 'listings', 'video'] as $key) {
+    foreach (['business', 'listings', 'video', 'terms'] as $key) {
         $clean[$key] = $sanitize($input[$key] ?? []);
     }
     if (!is_array($clean['business']) || !is_array($clean['video']) || !is_array($clean['listings'])) {

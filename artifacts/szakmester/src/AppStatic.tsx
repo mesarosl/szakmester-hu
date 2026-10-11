@@ -31,7 +31,7 @@ import { Arjegyzek } from "@/pages/Arjegyzek";
 import { Impresszum } from "@/pages/Impresszum";
 import { Rolunk } from "@/pages/Rolunk";
 import { Szabalyzat } from "@/pages/Szabalyzat";
-import { MesterRegisztracio } from "@/pages/MesterRegisztracio";
+import { MasterOnboardingForm } from "@/components/MasterOnboardingForm";
 import { MunkakersoRegisztracio } from "@/pages/MunkakersoRegisztracio";
 import { MegrendeloRegisztracio } from "@/pages/MegrendeloRegisztracio";
 import { Belepés } from "@/pages/Belepés";
@@ -110,7 +110,7 @@ function Router() {
         <Route path="/impresszum" component={Impresszum} />
         <Route path="/rolunk" component={() => <Rolunk />} />
         <Route path="/szabalyzat" component={Szabalyzat} />
-        <Route path="/regisztracio/mester" component={MesterRegisztracio} />
+        <Route path="/regisztracio/mester" component={MasterOnboardingForm} />
         <Route path="/regisztracio/munkas" component={MunkakersoRegisztracio} />
         <Route path="/regisztracio/megrendelo" component={MegrendeloRegisztracio} />
         <Route path="/belepés" component={Belepés} />

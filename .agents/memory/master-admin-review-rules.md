@@ -137,3 +137,17 @@ helyreállítani a működést.
 határidő vagy megszakítás nélküli működés ígérete. Ne írj hozzá
 nem egyeztetett teljes felelősségkizárást vagy az üzemzavar miatti
 igények általános elutasítását.
+
+## Részletes admin-adatlap és korábbi műveletek
+
+A hirdetésre vagy képre kattintva legyen látható a beküldő, a teljes beküldött hirdetés és az országos megjelenései. Lehessen hibát javítani és menteni; legyen név és dátum szerinti szűrés. Az előnézet, javítás, mentés, elutasítás és számlázás korábbi lehetőségei maradjanak meg.
+
+**Why:** A tulajdonos a regisztrációs admin elkészítése után kifejezetten kérte ezeket, „ahogy régen volt”.
+
+**How to apply:** A regisztrációs admin és az országos változatok bővítésekor a részletes ellenőrzés és a korábbi műveletek egyaránt maradjanak elérhetők; új összefoglaló lista ne helyettesítse őket.
+
+Az egyszerű adatjavítás ne indítsa el a korábbi, függő értesítések kézbesítését.
+
+**Why:** Az ellenőrzés során egy cégnév javítása a kezelő külön küldési művelete nélkül újrapróbálta a függő leveleket.
+
+**How to apply:** A korrekció mentését válaszd el az elbírálási intézkedések és a kifejezett értesítésküldés mellékhatásaitól.

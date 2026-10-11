@@ -11,6 +11,14 @@ Egy shell-időkorlát miatt megszakadt FTPS-feltöltésnél a korábban sikerese
 
 **How to apply:** Folytatás előtt a visszaellenőrzött feltöltési nyugtát és az aktuális éles fájlokat vedd alapul. Ne kezeld a hibás parancsot automatikus visszaállításként. Adatkapcsolati időtúllépés után friss FTPS-kapcsolattal ellenőrizd a bájtokat: a megszakadt kapcsolat ugyanúgy akadályozhatja a visszaellenőrzést és a helyreállítást, miközben az atomi átnevezés már sikerült.
 
+## Az éles admin megelőzheti a helyi példányt
+
+Az éles admin jogosultsági védelmét ne írd felül egy régebbi helyi teljes fájllal. Új funkciót a rögzített éles alapba illesztett, célzott módosítással adj hozzá.
+
+**Why:** Az éles admin tartalmazott újabb, országra kötött és visszavonható munkatársi munkamenet-védelmet, amely még hiányzott a helyi másolatból.
+
+**How to apply:** Adminfrissítés előtt külön hasonlítsd össze az autentikációs és jogosultsági részt is; feltöltés közben az újabb éles védelem maradjon változatlan.
+
 ## Külön országos katalógusbelépők
 
 A Loopia PHP-kapujában található első szó szerinti `<head>` lehet idézőjeles hibaválasz, nem a rendes oldal belépője.

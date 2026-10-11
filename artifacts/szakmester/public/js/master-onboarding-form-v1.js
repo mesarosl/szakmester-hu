@@ -28,6 +28,7 @@
     phones: [""], whatsapp: "", viber: "", website: "", socials: { facebook: "", instagram: "", tiktok: "", youtube: "" },
     workingHours: "", messageEmail: "", shortBio: "", longBio: "", categorySlugs: [], subcategories: [],
     regionMode: "all", regions: [], province: "", mediaIds: [],
+    businessRelationship: "domestic", foreignCompany: { companyName: "", taxNumber: "", address: "", phone: "" },
   });
   const blankDraft = () => ({
     version: 1,
@@ -36,6 +37,7 @@
       officialPhone: "", billingAddress: "", billingEmail: "", phones: [""], whatsapp: "", viber: "",
     },
     plan: "minimalista",
+    terms: { accepted: false, version: "2026-10-12" },
     listings: [blankListing("HU")],
     video: { facebook: false, tiktok: false, instagram: false, youtube: false, mediaConsent: false, commentConsent: false, musicStyle: "modern_pop", comments: "" },
   });
@@ -62,7 +64,7 @@
         step: 0, preview: false, busy: false, error: "", statusError: "", statusMessage: "", videoWarning: "",
         draft: blankDraft(), activeCountry: "HU", categories: [], categoriesState: "loading",
         subcategories: {}, media: [], localMedia: [], pendingPlan: "", showPlanConflict: false,
-        publicationPaused: false,
+        publicationPaused: false, application: null, campaign: null, fieldErrors: [],
       };
       this.handleClick = this.handleClick.bind(this);
       this.handleInput = this.handleInput.bind(this);
@@ -149,7 +151,11 @@
       const result = await response.json().catch(() => {
         throw new Error("A biztonságos űrlapszolgáltatás nem érhető el ebben az előnézetben. Az űrlap mentés nélkül megtekinthető.");
       });
-      if (!response.ok) throw new Error(typeof result.error === "string" ? result.error : `A kérés nem sikerült (HTTP ${response.status}).`);
+      if (!response.ok) {
+        const error = new Error(typeof result.error === "string" ? result.error : `A kérés nem sikerült (HTTP ${response.status}).`);
+        error.fields = normalizeFieldErrors(result.fields ?? result.fieldErrors ?? result.errors);
+        throw error;
+      }
       if (!result || typeof result !== "object" || Array.isArray(result)) throw new Error("A szerver érvénytelen választ adott.");
       if (typeof result.csrfToken === "string") this.state.csrfToken = result.csrfToken;
       return result;
@@ -205,7 +211,10 @@
           ? result.account : null;
         this.state.account = account;
         this.state.publicationPaused = result.publicationPaused === true;
+        this.state.application = result.application && typeof result.application === "object" ? result.application : null;
+        this.state.campaign = result.campaign && typeof result.campaign === "object" ? result.campaign : null;
         if (result.draft && typeof result.draft === "object" && account) this.mergeDraft(result.draft);
+        else if (this.state.campaign?.giftAvailable === true) this.state.draft.plan = "profi";
         if (Array.isArray(result.media)) this.state.media = this.mediaWithBase(result.media);
         if (account && this.state.step === 0 && !this.state.token && !this.state.resetToken) this.state.step = 1;
         this.state.statusError = "";
@@ -224,7 +233,8 @@
       const draft = {
         version: 1,
         business: { ...fresh.business, ...(incoming.business || {}) },
-        plan: PLANS[incoming.plan] ? incoming.plan : "minimalista",
+        plan: this.state.campaign?.giftAvailable === true ? "profi" : PLANS[incoming.plan] ? incoming.plan : "minimalista",
+        terms: { accepted: incoming.terms?.accepted === true && incoming.terms?.version === "2026-10-12", version: "2026-10-12" },
         listings: [blankListing("HU")],
         video: {
           ...fresh.video,
@@ -241,6 +251,7 @@
         ? incoming.listings.map((row) => {
           const base = blankListing(typeof row.country === "string" ? row.country : "HU");
           return { ...base, ...row,
+            foreignCompany: { ...base.foreignCompany, ...(row.foreignCompany || {}) },
             socials: { ...base.socials, ...(row.socialContent || {}), ...(row.socials || {}) },
             phones: Array.isArray(row.phones) && row.phones.length ? row.phones : [""],
             categorySlugs: Array.isArray(row.categorySlugs) ? row.categorySlugs : [],
@@ -306,7 +317,8 @@
     }
 
     choosePlan(plan) {
-      if (!PLANS[plan] || plan === this.state.draft.plan) return;
+      if (!PLANS[plan] || plan === this.state.draft.plan ||
+        (this.state.campaign?.giftAvailable === true && plan !== "profi")) return;
       if (this.hasCategoryLimitConflict(plan)) {
         this.state.pendingPlan = plan;
         this.state.showPlanConflict = true;
@@ -424,6 +436,12 @@
         if (!phoneOk) {
           this.state.error = "Adjon meg legalább egy vállalkozási kapcsolattartási elérhetőséget: telefonszámot, WhatsApp- vagy Viber-számot.";
           this.render();
+          return;
+        }
+        if (!this.state.draft.terms.accepted) {
+          this.state.error = "A csomagválasztás előtt fogadja el a megjelenő felhasználási és szolgáltatási feltételeket.";
+          this.render();
+          this.querySelector("[data-terms-accepted]")?.focus();
           return;
         }
         if (!["allow", "disable"].includes(this.state.draft.video.comments)) {
@@ -630,6 +648,7 @@
     buildDraftPayload() {
       const payload = {
         version: 1,
+        terms: { accepted: this.state.draft.terms.accepted === true, version: "2026-10-12" },
         business: {
           companyName: this.state.draft.business.companyName,
           address: this.state.draft.business.address,
@@ -647,6 +666,8 @@
         plan: this.state.draft.plan,
         listings: this.state.draft.listings.map((listing) => ({
           country: listing.country,
+          businessRelationship: listing.businessRelationship,
+          foreignCompany: { ...listing.foreignCompany },
           displayName: listing.displayName,
           street: listing.street,
           houseNumber: listing.houseNumber,
@@ -949,6 +970,7 @@
         await this.loadCategories();
       } else if (action === "select-plan") this.choosePlan(button.dataset.plan);
       else if (action === "resolve-plan") this.resolvePlanConflict(button.dataset.accept === "yes");
+      else if (action === "submit-application") await this.submitApplication();
       else if (action === "select-listing") {
         this.state.activeCountry = button.dataset.country;
         this.render();
@@ -1002,6 +1024,48 @@
       }
     }
 
+    async submitApplication() {
+      if (this.state.busy || this.state.preview) return;
+      if (!this.state.account || this.state.account.verified !== true) {
+        this.onError("A kérelem beküldéséhez megerősített, belépett mesterfiók szükséges.");
+        return;
+      }
+      if (!this.state.draft.terms.accepted) {
+        this.state.error = "A beküldéshez fogadja el a csomagválasztás előtt bemutatott feltételeket.";
+        this.state.step = 1;
+        this.render();
+        return;
+      }
+      const listingError = this.validateListings();
+      if (listingError) {
+        this.state.error = listingError;
+        this.state.step = 3;
+        this.render();
+        return;
+      }
+      this.state.busy = true;
+      this.state.error = "";
+      this.state.fieldErrors = [];
+      this.state.statusMessage = "";
+      const epoch = this.authEpoch;
+      this.render();
+      try {
+        const result = await this.postJson("submit", { draft: this.buildDraftPayload() });
+        if (epoch !== this.authEpoch) return;
+        if (result.application && typeof result.application === "object") this.state.application = result.application;
+        this.state.statusMessage = "A jelentkezést elküldtük a tulajdonosi ellenőrzésre. A beküldés önmagában nem aktivál csomagot vagy nyilvános hirdetést.";
+      } catch (error) {
+        if (epoch !== this.authEpoch) return;
+        this.state.error = `A jelentkezés beküldése nem sikerült. ${error instanceof Error ? error.message : "Próbálja újra."}`;
+        this.state.fieldErrors = normalizeFieldErrors(error?.fields);
+      } finally {
+        if (epoch === this.authEpoch) {
+          this.state.busy = false;
+          this.render();
+        }
+      }
+    }
+
     field(label, model, value, options = {}) {
       const { type = "text", required = false, placeholder = "", wide = false, maxLength, help = "", autocomplete = "", pattern = "" } = options;
       const attrs = `${required ? "required" : ""} ${maxLength ? `maxlength="${maxLength}"` : ""} ${autocomplete ? `autocomplete="${autocomplete}"` : ""} ${pattern ? `pattern="${attr(pattern)}"` : ""}`;
@@ -1035,7 +1099,7 @@
 
     renderStatus() {
       return `<main class="sm-shell"><div class="sm-wrap"><header class="sm-head">
-        <a class="sm-brand" href="/"><span>SZAK</span><span>MESTER</span></a><p class="sm-eyebrow">Mesteri tudás. Helyi bizalom.</p>
+        <a class="sm-brand" href="/">${this.brandMark()}</a><p class="sm-eyebrow">Mesteri tudás. Helyi bizalom.</p>
         <h1>Regisztráció szakembereknek</h1>
         <p>Az adatlapot országonként állíthatja össze. A piszkozat privát marad; csomag vagy nyilvános profil nem aktiválódik automatikusan.</p>
       </header><section class="sm-card" aria-label="Regisztráció betöltése"><div class="sm-content">
@@ -1062,6 +1126,7 @@
       const message = state.statusMessage ? `<div class="sm-status" role="status">${escapeHtml(state.statusMessage)}</div>` : "";
       const videoWarning = state.videoWarning ? `<div class="sm-notice" role="status">${escapeHtml(state.videoWarning)}</div>` : "";
       const error = state.error ? `<div class="sm-alert" role="alert" tabindex="-1">${escapeHtml(state.error)}
+        ${state.fieldErrors.length ? `<ul class="sm-field-errors">${state.fieldErrors.map((item) => `<li><strong>${escapeHtml(typeof item === "string" ? "" : item.field || item.path || "Mező")}:</strong> ${escapeHtml(typeof item === "string" ? item : item.message || item.error || "")}</li>`).join("")}</ul>` : ""}
         <div class="sm-inline-actions" style="margin-top:9px"><button class="sm-btn sm-btn--quiet" type="button" data-action="preview">Űrlap megtekintése mentés nélkül</button></div></div>` : "";
       const planDialog = state.showPlanConflict ? `<section class="sm-notice sm-notice--error" role="alertdialog" aria-labelledby="sm-plan-conflict-title">
         <h3 id="sm-plan-conflict-title">A csomagváltás meglévő választásokat érint</h3>
@@ -1075,8 +1140,10 @@
             ${!["reset-request", "reset"].includes(state.authMode) ? `<button type="button" class="sm-btn sm-btn--quiet" data-action="auth-mode" data-mode="reset-request"${state.busy ? " disabled" : ""}>Elfelejtett jelszó</button>` : ""}
             ${state.authMode !== "register" ? `<button type="button" class="sm-btn sm-btn--quiet" data-action="auth-mode" data-mode="register"${state.busy ? " disabled" : ""}>Új regisztráció</button>` : ""}
           </div>`;
+      const applicationNotice = this.renderApplicationStatus();
+      const campaignNotice = this.renderCampaignNotice();
       return `<main class="sm-shell"><div class="sm-wrap">
-        <header class="sm-head"><a class="sm-brand" href="/"><span>SZAK</span><span>MESTER</span></a>
+        <header class="sm-head"><a class="sm-brand" href="/">${this.brandMark()}</a>
           <p class="sm-eyebrow">Mesterregisztráció · adatlap-előkészítés</p>
           <h1>Mutassa meg, amit jól csinál.</h1>
           <p>Először igazolja az e-mail-címét, majd készítsen privát adatlap-piszkozatot. A beküldés nem aktivál fizetős csomagot vagy nyilvános hirdetést.</p>
@@ -1084,6 +1151,8 @@
         </header>
         ${globalNotice}
         ${pausedNotice}
+        ${applicationNotice}
+        ${campaignNotice}
         ${state.step > 0 ? `<nav class="sm-progress" aria-label="Regisztráció lépései">${FLOW.map((label, index) =>
           `<div class="sm-progress-item${state.step === index ? " is-current" : state.step > index ? " is-done" : ""}"${state.step === index ? ' aria-current="step"' : ""}>
             <span class="sm-progress-num">${String(index + 1).padStart(2, "0")}</span><span class="sm-progress-label">${label}</span>
@@ -1108,7 +1177,7 @@
         if (this.state.authMode === "reset-sent") return "Ellenőrizze az e-mailjét";
         return this.state.token ? "Fiók létrehozása" : this.state.emailSent ? "Ellenőrizze az e-mailjét" : "Kezdje az e-mail-címével";
       }
-      return ["", "Vállalkozási és számlázási adatok", "Válasszon 12 hónapos csomagot", "Külön adatlap minden országhoz", "Képek és videó-hozzájárulás", "Piszkozat áttekintése"][this.state.step];
+      return ["", "Vállalkozási és számlázási adatok", "Válasszon csomagot", "Külön adatlap minden országhoz", "Képek és videó-hozzájárulás", "Piszkozat és kérelem áttekintése"][this.state.step];
     }
 
     stepSubtitle() {
@@ -1118,7 +1187,7 @@
       if (this.state.step === 0 && this.state.authMode === "reset-sent") return "Ha a megadott címhez tartozik fiók, e-mailben elküldtük a további teendőket.";
       if (this.state.step === 0 && !this.state.token) return "A regisztrációs link egyszer használható és lejáró. A link megnyitása nem aktivál nyilvános profilt.";
       if (this.state.step === 0 && this.state.token) return "A levélben kapott hivatkozás igazolta az e-mail-címet. Adja meg az új fiók belépési adatait.";
-      return ["", "Ezek az adatok privát vállalkozási és számlázási adatok, nem kerülnek automatikusan az adatlapra.", "Mindhárom csomag 12 hónapos. A konkrét díjak még nincsenek jóváhagyva, ezért itt nem jelenítünk meg árakat.", "Válassza ki az elérhető országokat, majd adja meg minden adatlap saját címét, kategóriáit és nyelvi szövegét.", "A logó opcionális; legfeljebb 8 képet adhat meg. A platformos videóközzétételi hozzájárulások külön-külön állíthatók.", "Mentéskor kizárólag privát piszkozat jön létre. Nyilvános profil és QR-kód csak későbbi jóváhagyás után létezhet."][this.state.step];
+      return ["", "Ezek az adatok privát vállalkozási és számlázási adatok, nem kerülnek automatikusan az adatlapra. A feltételek elfogadása szükséges a csomagok megnyitásához.", "A csomagválasztás nem aktiválás. Ajándékkeret esetén kizárólag a Profi választható; minden csomagleírás megmarad.", "Válassza ki az elérhető országokat, majd adja meg minden adatlap saját címét, kategóriáit és nyelvi szövegét.", "A logó opcionális; legfeljebb 8 képet adhat meg. A platformos videóközzétételi hozzájárulások külön-külön állíthatók.", "A piszkozat mentése privát. Külön gombbal küldheti tulajdonosi ellenőrzésre; ez nem jelent automatikus jóváhagyást vagy aktiválást."][this.state.step];
     }
 
     stepContent() {
@@ -1191,7 +1260,20 @@
         ${this.field("Számlázási cím", "business.billingAddress", business.billingAddress, { wide: true, autocomplete: "street-address" })}
         ${this.field("Számlafogadó e-mail-cím", "business.billingEmail", business.billingEmail, { type: "email", autocomplete: "email" })}
         </div>
-        ${this.renderVideoConsent("intro")}`;
+        ${this.renderVideoConsent("intro")}
+        <section class="sm-terms" aria-labelledby="sm-terms-heading">
+          <p class="sm-kicker">Kötelező elfogadás · a csomagok előtt</p>
+          <h3 id="sm-terms-heading">Működés, felelősség és fizetési feltételek</h3>
+          <ul>
+            <li>A regisztráció, a piszkozat mentése és a kérelem beküldése nem aktivál csomagot, nem hoz létre nyilvános hirdetést és nem jelent tulajdonosi jóváhagyást. A tulajdonos ellenőrzi a beküldött adatokat; nyilvános megjelenés csak külön jóváhagyást követően történhet.</li>
+            <li>A mester vállalja a pontos, ellenőrizhető vállalkozási adatokat és a valós, jogszerű hirdetéseket. Vállalt munka el nem végzése, veszélyes vagy súlyosan hibás munkavégzés, fizetési visszaélés, megtévesztő adatok, illetve fenyegető vagy zaklató magatartás miatt a hozzáférés felülvizsgálható, ideiglenesen felfüggeszthető vagy indokolt esetben kizárható.</li>
+            <li>Kizárás esetén a befizetett díj visszatérítése nem jár, kivéve, ha azt kötelező jogszabály vagy egyedi megállapodás előírja. Ez a feltétel nem korlátozza a kötelező fogyasztói és egyéb jogszabályi jogokat.</li>
+            <li>Üzemzavar vagy leállás esetén törekszünk a szolgáltatás mielőbbi helyreállítására; folyamatos rendelkezésre állást vagy garantált helyreállítási határidőt nem ígérünk.</li>
+            <li>A fizetős csomag díja és számlázása csak a vállalkozás létrejöttét és a vonatkozó feltételek véglegesítését követően, külön tájékoztatással állapítható meg. Ezen az oldalon nincs díjfizetés, és a vállalkozás létrejötte előtt nem ígérünk számla kiállítását.</li>
+          </ul>
+          <label class="sm-check sm-terms-check"><input type="checkbox" required data-terms-accepted data-model="terms.accepted"${this.state.draft.terms.accepted ? " checked" : ""}>
+            Elolvastam és elfogadom a fenti feltételeket. Tudomásul veszem, hogy a beküldött regisztráció tulajdonosi ellenőrzésre vár.</label>
+        </section>`;
     }
 
     renderVideoConsent(idPrefix) {
@@ -1223,13 +1305,15 @@
 
     renderPlans() {
       const chosen = this.state.draft.plan;
+      const giftOnly = this.state.campaign?.giftAvailable === true;
       return `<div class="sm-notice">A három állandó csomag időtartama 12 hónap. A konkrét árak és csomagváltás elszámolása nincs jóváhagyva; nem számolunk vagy tüntetünk fel kitalált díjat. Másik csomag egy hónap után kérhető, a pontos váltási feltételek egyeztetendők.</div>
-        <div class="sm-choice-grid">${Object.entries(PLANS).map(([slug, item]) => `<button type="button" class="sm-choice" data-action="select-plan" data-plan="${slug}" aria-pressed="${chosen === slug}">
-          <span class="sm-choice-title">${item.name}</span><span class="sm-choice-meta">12 hónapos csomag</span>
+        ${giftOnly ? `<div class="sm-notice sm-notice--blue"><strong>Ajándék Profi · 6 hónap:</strong> Az érvényesség kizárólag a tulajdonosi jóváhagyás és tényleges aktiválás napján kezdődik. A keret csak jóváhagyáskor fogy. A függőben lévő kérelem nem foglal helyet. Az ajándékkeret ideje alatt kizárólag a Profi választható; nagyobb csomag ügyében a honlapon feltüntetett hivatalos tájékoztatási címen érdeklődhet. ${Number.isFinite(Number(this.state.campaign?.remaining)) ? `Jelzett fennmaradó keret: ${escapeHtml(this.state.campaign.remaining)}.` : ""}</div>` : ""}
+        <div class="sm-choice-grid">${Object.entries(PLANS).map(([slug, item]) => `<button type="button" class="sm-choice${giftOnly && slug !== "profi" ? " is-unavailable" : ""}" data-action="select-plan" data-plan="${slug}" aria-pressed="${chosen === slug}"${giftOnly && slug !== "profi" ? " disabled" : ""}>
+          <span class="sm-choice-title">${item.name}</span><span class="sm-choice-meta">${giftOnly && slug === "profi" ? "6 hónap · ajándék az aktiválástól" : "12 hónapos csomag"}</span>
           <span class="sm-choice-desc">${item.description}</span><span class="sm-choice-desc" style="margin-top:7px">Legfeljebb ${item.categories} kategória · ${slug === "minimalista" ? "csak HU" : slug === "profi" ? "HU + 3 ország" : "minden felsorolt ország"}</span>
           <span class="sm-choice-desc" style="margin-top:6px">${slug === "minimalista" ? "Egy választott közösségi oldal." : "Facebook, Instagram, TikTok és YouTube; több WhatsApp- és Viber-elérhetőség."} · legfeljebb 8 kép és videós hozzájárulási lehetőség.</span>
           ${slug === "maximalista" ? `<span class="sm-choice-desc" style="margin-top:6px">50 webshoptermék vállalkozásonként, közös országos kerettel.</span>` : ""}
-          <span class="sm-choice-mark">${chosen === slug ? "Kiválasztva" : "Ezt választom"}</span>
+          <span class="sm-choice-mark">${giftOnly && slug === "profi" ? "6 hónapos ajándék Profi · jóváhagyás után" : chosen === slug ? "Kiválasztva" : giftOnly ? "Jelenleg nem választható" : "Ezt választom"}</span>
         </button>`).join("")}</div>
         <div class="sm-notice sm-notice--blue"><strong>${planName(chosen)}</strong> esetén a kategóriakeretet jelenleg adatlap-űrlaponként ellenőrizzük. Hogy a 6/12 keret országonkénti vagy vállalkozásra összesített legyen, még egyeztetés alatt áll.</div>
         ${chosen === "maximalista" ? `<p class="sm-help">A Maximalista csomag tájékoztatója 50 webshopterméket említ vállalkozásonként, közös országos keretben. A termékfeltöltés és moderálás nem része ennek a regisztrációnak. <a class="sm-link" href="/webshop">Webshop tájékoztató</a>.</p>` : ""}
@@ -1263,9 +1347,24 @@
     renderListing(listing) {
       const code = listing.country;
       const prefix = `listings.${code}`;
+      const foreignCompany = listing.foreignCompany || {};
       return `<section aria-label="${escapeHtml(countryByCode(code).name)} nyilvános adatlap">
         <div class="sm-country-summary"><h3 class="sm-section-title" style="margin:0;padding:0;border:0">${countryByCode(code).name} · nyilvános adatlap</h3><span class="sm-pill">Külön adatlap</span></div>
         ${code !== "HU" ? `<button type="button" class="sm-btn sm-btn--quiet" data-action="copy-address">Magyarországi cím átvétele</button><p class="sm-help">A cím másolása csak mostani mezőkitöltés. A két ország címe ezután egymástól függetlenül szerkeszthető.</p>` : ""}
+        ${code !== "HU" ? `<section class="sm-foreign-business"><h4>Helyi vállalkozási kapcsolat · privát ellenőrzési adat</h4>
+          <label class="sm-field">Kapcsolat típusa<select class="sm-control" data-model="${prefix}.businessRelationship">
+            <option value="domestic"${listing.businessRelationship === "domestic" ? " selected" : ""}>Hazai vállalkozás hirdetése ebben az országban</option>
+            <option value="branch"${listing.businessRelationship === "branch" ? " selected" : ""}>Kirendeltség</option>
+            <option value="subsidiary"${listing.businessRelationship === "subsidiary" ? " selected" : ""}>Leányvállalat</option>
+            <option value="separate-owned-company"${listing.businessRelationship === "separate-owned-company" ? " selected" : ""}>Külön saját vállalkozás</option>
+          </select><small>Külföldi hirdetéshez nem szükséges helyi vállalkozás. A külön cég adatai nem írják felül a hazai vállalkozás adatait.</small></label>
+          ${listing.businessRelationship !== "domestic" ? `<div class="sm-grid sm-foreign-company-fields">
+            ${this.field("Kirendeltség / vállalkozás neve", `${prefix}.foreignCompany.companyName`, foreignCompany.companyName, { autocomplete: "organization" })}
+            ${this.field("Helyi adóazonosító", `${prefix}.foreignCompany.taxNumber`, foreignCompany.taxNumber)}
+            ${this.field("Helyi hivatalos cím", `${prefix}.foreignCompany.address`, foreignCompany.address, { wide: true })}
+            ${this.field("Helyi telefonszám", `${prefix}.foreignCompany.phone`, foreignCompany.phone, { type: "tel" })}
+          </div>` : ""}
+        </section>` : ""}
         <div class="sm-grid" style="margin-top:16px">
           ${this.field("Megjelenő vállalkozásnév", `${prefix}.displayName`, listing.displayName, { required: true, wide: true })}
           ${this.field("Utca", `${prefix}.street`, listing.street, { required: true })}
@@ -1344,7 +1443,7 @@
     renderReview() {
       const draft = this.state.draft;
       const categoryName = (slug) => this.state.categories.find((item) => item.slug === slug)?.name || slug;
-      return `<div class="sm-notice">Ez a jóváhagyás előtti adatlap-előkészítés. A mentés csak privát piszkozatot tárol; nem küldi nyilvánosságra, nem aktivál csomagot, nem indít fizetést, videót vagy QR-kódot.</div>
+      return `<div class="sm-notice">A privát piszkozat mentése és a külön jelentkezés-beküldés két külön művelet. A beküldés után a tulajdonos ellenőrzi a jelentkezést. Nincs automatikus aktiválás vagy nyilvános közzététel.</div>
         ${this.state.preview ? `<div class="sm-notice sm-notice--error"><strong>Előnézeti mód:</strong> az alábbi adatok nem menthetők és nem kerülnek beküldésre. Az előnézet működésének kipróbálásához az űrlap mezői érvényesítve vannak. ${this.state.account ? "A fiókazonosítás valós, de mentés nem történik." : "Nincs bejelentkezett fiók."}</div>` : ""}
         <div class="sm-review-list">
           <section class="sm-review-block"><div class="sm-review-head"><h3>1. Vállalkozás és számlázás · privát</h3><button class="sm-btn sm-btn--quiet" type="button" data-action="edit-step" data-step="1">Szerkesztés</button></div>
@@ -1352,9 +1451,10 @@
             <p><strong>Adószám:</strong> ${draft.business.taxNumber ? "megadva (privát)" : "nincs megadva"} · <strong>Hivatalos cím:</strong> ${draft.business.registeredAddress ? "megadva (privát)" : "nincs megadva"}</p>
             <p><strong>Számlázási e-mail:</strong> ${draft.business.billingEmail ? "megadva (privát)" : "nincs megadva"}</p></section>
           <section class="sm-review-block"><div class="sm-review-head"><h3>2. Csomag</h3><button class="sm-btn sm-btn--quiet" type="button" data-action="edit-step" data-step="2">Szerkesztés</button></div>
-            <p><strong>${planName(draft.plan)}</strong> · 12 hónap · ár még nincs jóváhagyva.</p><p>Legfeljebb ${PLANS[draft.plan].categories} kategória / adatlap-űrlap; keretszámítási hatókör egyeztetés alatt. ${selectedListingCount(draft)} további ország kiválasztva.</p></section>
+            <p><strong>${planName(draft.plan)}</strong> · ${this.state.campaign?.giftAvailable === true ? "6 hónapos ajándék, csak jóváhagyás és aktiválás után" : "12 hónapos tájékoztató időtartam"} · ár még nincs jóváhagyva.</p><p>Legfeljebb ${PLANS[draft.plan].categories} kategória / adatlap-űrlap; keretszámítási hatókör egyeztetés alatt. ${selectedListingCount(draft)} további ország kiválasztva.</p></section>
           ${draft.listings.map((listing) => `<section class="sm-review-block"><div class="sm-review-head"><h3>${escapeHtml(countryByCode(listing.country).name)} · nyilvános adatlap</h3><button class="sm-btn sm-btn--quiet" type="button" data-action="edit-country" data-country="${listing.country}">Szerkesztés</button></div>
             <p><strong>Megjelenő név:</strong> ${escapeHtml(listing.displayName || "Nincs megadva")}</p>
+            ${listing.country !== "HU" ? `<p><strong>Vállalkozási kapcsolat:</strong> ${escapeHtml(({ domestic: "Hazai vállalkozás adatai", branch: "Kirendeltség", subsidiary: "Leányvállalat", "separate-owned-company": "Külön saját vállalkozás" })[listing.businessRelationship] || "Hazai vállalkozás adatai")}${listing.foreignCompany?.companyName ? ` · ${escapeHtml(listing.foreignCompany.companyName)}` : ""}</p>` : ""}
             <p><strong>Cím:</strong> ${escapeHtml([listing.street, listing.houseNumber, listing.district, listing.zip, listing.city, listing.address].filter(Boolean).join(", ") || "Nincs megadva")}</p>
             <p><strong>Telefon:</strong> ${escapeHtml(listing.phones.filter(Boolean).join(", ") || "Nincs megadva")} · <strong>Üzenetfogadó e-mail:</strong> ${listing.messageEmail ? "megadva (privát)" : "nincs megadva"}</p>
             <p><strong>Kategóriák:</strong> ${escapeHtml(listing.categorySlugs.map(categoryName).join(", ") || "Nincs kiválasztva")}</p>
@@ -1387,16 +1487,70 @@
         else label = this.state.token ? "Fiók létrehozása" : "Ellenőrző link kérése";
       }
       if (this.state.step === 5) label = this.state.preview ? "Előnézet lezárása" : "Privát piszkozat mentése";
+      const application = this.state.application;
+      const canResubmit = application?.status === "rejected";
       return `<div class="sm-footer-actions">${backButton}
         ${this.state.step === 5 && this.state.preview
           ? `<button type="button" class="sm-btn" data-action="exit-preview">Előnézet lezárása</button>`
-          : `<button class="sm-btn" type="submit"${this.state.busy ? " disabled" : ""}>${this.state.busy ? "Feldolgozás…" : label}</button>`}
+          : this.state.step === 5
+            ? `<div class="sm-final-actions"><button class="sm-btn sm-btn--secondary" type="submit"${this.state.busy ? " disabled" : ""}>${this.state.busy ? "Mentés…" : label}</button>
+              <button class="sm-btn" type="button" data-action="submit-application"${this.state.busy || ["pending", "approved", "suspended", "excluded"].includes(application?.status) ? " disabled" : ""}>${this.state.busy ? "Beküldés…" : canResubmit ? "Javítások újbóli beküldése" : "Jelentkezés beküldése ellenőrzésre"}</button>
+              <small>A beküldés nem aktivál csomagot. Jóváhagyásról külön értesítést kap.</small></div>`
+            : `<button class="sm-btn" type="submit"${this.state.busy ? " disabled" : ""}>${this.state.busy ? "Feldolgozás…" : label}</button>`}
       </div>`;
+    }
+
+    renderApplicationStatus() {
+      const app = this.state.application;
+      if (!app || typeof app !== "object") return "";
+      const labels = { pending: "Tulajdonosi ellenőrzésre vár", rejected: "Javítás szükséges · újraküldhető", approved: "Jóváhagyva", suspended: "Felfüggesztve", excluded: "Kizárva" };
+      const fields = normalizeFieldErrors(app.fields);
+      const pkg = app.package && typeof app.package === "object" ? app.package : null;
+      return `<section class="sm-application-status" aria-label="Jelentkezés állapota">
+        <div><span class="sm-kicker">Jelentkezés állapota</span><h2>${escapeHtml(labels[app.status] || "Jelentkezés")}</h2></div>
+        ${app.status === "pending" ? `<p>A jelentkezést a tulajdonos vizsgálja át. A csomag és a nyilvános adatlap még nem aktív.</p>` : ""}
+        ${app.status === "rejected" ? `<p><strong>Indok:</strong> ${escapeHtml(app.reason || "A tulajdonos javítást kért.")}</p>
+          ${fields.length ? `<div><strong>Érintett mezők és teendők</strong><ul>${fields.map((item) => `<li>${escapeHtml(typeof item === "string" ? item : `${item.field || item.path || "Mező"}: ${item.message || item.error || ""}`)}</li>`).join("")}</ul></div>` : ""}
+          ${app.note ? `<p><strong>További megjegyzés:</strong> ${escapeHtml(app.note)}</p>` : ""}
+          <p>Javítsa az adatokat, mentse a piszkozatot, majd küldje be újra. Az újraküldés ismét tulajdonosi ellenőrzésre kerül.</p>` : ""}
+        ${app.status === "approved" ? `<div class="sm-approval-facts">
+          ${app.registrationNumber ? `<p><strong>Regisztrációs szám:</strong> <code>${escapeHtml(app.registrationNumber)}</code></p>` : ""}
+          ${pkg ? `<p><strong>Jóváhagyott csomag:</strong> ${escapeHtml(planName(pkg.tier))} · <strong>érvényesség:</strong> ${escapeHtml(pkg.startsAt || "—")} – ${escapeHtml(pkg.endsAt || "—")}</p>` : ""}
+          <p>A nyilvános adatlap csak a külön jóváhagyott adatokból készül.</p></div>` : ""}
+        ${["suspended", "excluded"].includes(app.status) ? `<p><strong>Indok:</strong> ${escapeHtml(app.reason || "Nincs megadva")}</p>${app.note ? `<p>${escapeHtml(app.note)}</p>` : ""}` : ""}
+      </section>`;
+    }
+
+    renderCampaignNotice() {
+      const campaign = this.state.campaign;
+      if (!campaign || typeof campaign !== "object" || campaign.giftAvailable !== true) return "";
+      const country = countryByCode(campaign.country || "HU");
+      return `<div class="sm-notice sm-notice--blue"><strong>${escapeHtml(country.name)} · ajándék Profi program</strong>
+        <p>6 hónap az aktiválás napjától. A keret csak jóváhagyáskor csökken; a beküldött vagy függőben lévő kérelem nem foglal helyet.</p>
+        ${Number.isFinite(Number(campaign.remaining)) ? `<p class="sm-campaign-remaining">Jelzett fennmaradó keret: ${escapeHtml(campaign.remaining)}</p>` : ""}
+        <p>Az aktiválást követő lejárat előtt 14 nappal e-mailes értesítés érkezik.</p></div>`;
+    }
+
+    brandMark() {
+      const host = window.location.hostname.toLowerCase();
+      const brands = [
+        ["mojmajstor.eu", "MOJMAJSTOR"], ["fachmeister.eu", "FACHMEISTER"],
+        ["werkbijons.eu", "WERKBIJONS"], ["masterbun.ro", "MASTERBUN"],
+        ["dobrymistrz.pl", "DOBRYMISTRZ"], ["szakmester.hu", "SZAKMESTER"],
+      ];
+      const mark = brands.find(([domain]) => host === domain || host.endsWith(`.${domain}`))?.[1] || "SZAKMESTER";
+      return `${escapeHtml(mark)}<sup>®</sup>`;
     }
   }
 
   function planName(plan) { return PLANS[plan]?.name || PLANS.minimalista.name; }
   function codeSafe(value) { return String(value).replace(/[^A-Za-z0-9_-]/g, ""); }
+  function normalizeFieldErrors(value) {
+    if (Array.isArray(value)) return value;
+    if (typeof value === "string" && value.trim()) return value.split(/\n+/).map((message) => message.trim()).filter(Boolean);
+    if (value && typeof value === "object") return Object.entries(value).map(([field, message]) => ({ field, message: String(message) }));
+    return [];
+  }
 
   if (!customElements.get("szakmester-registration-form")) {
     customElements.define("szakmester-registration-form", SzakmesterRegistrationForm);

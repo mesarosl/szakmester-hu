@@ -584,11 +584,12 @@ function workerAccountPublicIdentity(array $account): array
 
 function workerAccountMail(string $to, string $subject, string $body): bool
 {
-    $headers = [
-        'From: SZAKMESTER.HU <no-reply@szakmester.hu>',
-        'Content-Type: text/plain; charset=UTF-8',
-        'MIME-Version: 1.0',
-        'X-Content-Type-Options: nosniff',
-    ];
-    return @mail($to, $subject, $body, implode("\r\n", $headers));
+    require_once __DIR__ . '/email-registration-mailer.php';
+    $host = preg_replace('/^www\./', '', strtolower(explode(':',(string)($_SERVER['HTTP_HOST'] ?? ''))[0]));
+    $brands = ['szakmester.hu'=>'Szakmester.hu','masterbun.ro'=>'Masterbun.ro',
+        'dobrymistrz.pl'=>'Dobrymistrz.pl','fachmeister.eu'=>'Fachmeister.eu',
+        'mojmajstor.eu'=>'Mojmajstor.eu','werkbijons.eu'=>'Werkbijons.eu'];
+    // CLI scheduler passes the actual country domain; never guess an SMTP sender.
+    if (!isset($brands[$host])) return false;
+    return emailRegistrationSend(['brand'=>$brands[$host]],$to,$subject,$body);
 }

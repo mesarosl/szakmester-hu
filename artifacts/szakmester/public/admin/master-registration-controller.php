@@ -1,0 +1,60 @@
+<?php
+declare(strict_types=1);
+if (!function_exists('isAdmin') || !isAdmin() || !canDo('masters') || !defined('AUTH_COOKIE')) {
+    http_response_code(403); exit('Csak a főadmin kezelheti a regisztrációkat.');
+}
+require_once __DIR__ . '/../php/master-registration-admin-core.php';
+if (!empty($mrRegistrationPrepared)) return;
+$mrRegistrationPrepared=true;
+$mrCsrf = hash_hmac('sha256', 'master-registration-review-v1', (string)($_COOKIE[AUTH_COOKIE] ?? ''));
+$mrNotices=['draft-saved'=>'A javított adatokat elmentettük. Az eredeti beküldést megőriztük.',
+    'mail-pending'=>'Az intézkedést elmentettük. Az értesítés küldése sikertelen volt; újraküldésre vár.',
+    'mail-sent'=>'Az intézkedést elmentettük és az értesítést átadtuk a levélküldőnek.',
+    'saved'=>'Az intézkedést elmentettük. Nem volt küldendő értesítés.'];
+$masterRegistrationNotice = $mrNotices[(string)($_GET['mr-notice'] ?? '')] ?? '';
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST['mr-action'])) {
+    try {
+        if (!is_string($_POST['csrf_token'] ?? null) || !hash_equals($mrCsrf,$_POST['csrf_token'])) {
+            throw new RuntimeException('A biztonsági azonosító lejárt. Frissítse az oldalt.');
+        }
+        $actor = (string)(getAuthUser()['username'] ?? 'főadmin');
+        if ($_POST['mr-action'] === 'send-reminders') {
+            registrationScheduleExpiry();
+        } elseif ($_POST['mr-action'] === 'save-draft') {
+            if (!is_array($_POST['draft'] ?? null)) throw new InvalidArgumentException('A javított adatok hiányoznak.');
+            registrationAdminSaveDraft((string)($_POST['id'] ?? ''),$_POST['draft'],
+                (string)($_POST['edit_version'] ?? ''),(string)($_POST['admin_note'] ?? ''),$actor);
+        } else {
+            registrationReview((string)($_POST['id'] ?? ''),(string)$_POST['mr-action'],$_POST,$actor);
+        }
+        if ($_POST['mr-action']==='save-draft') {
+            $notice='draft-saved';
+        } else {
+            $delivery = registrationDeliverMail();
+            $notice=$delivery['failed'] ? 'mail-pending' : ($delivery['sent'] ? 'mail-sent' : 'saved');
+        }
+        $masterRegistrationNotice=$mrNotices[$notice];
+        if (!headers_sent()) {
+            $redirect=['tab'=>'master-registration'];
+            foreach(['mr-id','mr-name','mr-from','mr-to','mr-sort','mr-country','mr-status','mr-tier'] as $key)
+                if(is_string($_GET[$key] ?? null)) $redirect[$key]=$_GET[$key];
+            if ($_POST['mr-action']==='save-draft') $redirect['mr-id']=(string)$_POST['id'];
+            $redirect['mr-notice']=$notice;
+            header('Location: ?'.http_build_query($redirect),true,303); exit;
+        }
+    } catch (Throwable $error) { $masterRegistrationNotice = $error->getMessage(); }
+}
+$masterRegistrationRows = registrationWithStore(static fn(&$state)=>[
+    array_map(static fn(array $row): array => ['application'=>$row] + $row, array_values($state['applications'])),
+    false,
+]);
+foreach ($masterRegistrationRows as &$registrationRow) {
+    $registrationRow['media']=registrationAdminMedia($registrationRow['application']);
+}
+unset($registrationRow);
+$mrDetail = null;
+if (is_string($_GET['mr-id'] ?? null) && $_GET['mr-id'] !== '') {
+    $row=registrationWithStore(static fn(&$state)=>[$state['applications'][$_GET['mr-id']] ?? null,false]);
+    if (is_array($row)) $mrDetail=registrationAdminDetail($row);
+    else $masterRegistrationNotice='A kiválasztott adatlap nem található.';
+}

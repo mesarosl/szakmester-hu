@@ -685,6 +685,7 @@ if ($tab === 'category-manager') {
     require dirname(rtrim(DATA_DIR, '/')) . '/admin/category-manager/bootstrap.php';
 }
 $tabPerms = [
+    'master-registration' => 'admin_only',
     'online-market' => 'admin_only',
     'brand-logos' => 'brand-logos',
     'category-manager' => 'admin_only',
@@ -710,6 +711,16 @@ if (isset($tabPerms[$tab])) {
     $req = $tabPerms[$tab];
     if ($req === 'admin_only' && !isAdmin()) { $tab = 'dashboard'; }
     elseif ($req !== 'admin_only' && !canDo($req)) { $tab = 'dashboard'; }
+}
+
+if ($tab === 'master-registration' && isset($_GET['mr-media'])) {
+    if (!isAdmin() || !canDo('masters')) { http_response_code(403); exit; }
+    require_once __DIR__ . '/../php/master-registration-admin-core.php';
+    registrationAdminStreamMedia((string)($_GET['mr-id'] ?? ''),(string)($_GET['mr-media'] ?? ''));
+}
+
+if ($tab === 'master-registration' && isAdmin()) {
+    require __DIR__ . '/master-registration-controller.php';
 }
 
 if ($tab === 'pending' && $action === 'approve-munkas') {
@@ -2986,6 +2997,7 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
     <?php endif; ?>
     <?php if (canDo('jobs')): ?>
     <div class="nav-sep">Mesterek hirdetései</div>
+    <?php if (isAdmin()): ?><a href="?tab=master-registration" class="<?= $tab==='master-registration'?'active':'' ?>">Mesterregisztrációk és csomagok</a><?php endif; ?>
     <a href="?tab=master-ads" class="<?= $tab==='master-ads'?'active':'' ?>">📌 Mesterek hirdetései</a>
     <?php endif; ?>
     <div class="nav-sep">Tartalom</div>
@@ -3867,6 +3879,11 @@ elseif ($tab === 'jobs'):
 // ══════════════════════════════════════════════════════════════════════════════
 // MESTER SAJÁT HIRDETÉSEI — külön moderációs sor
 // ══════════════════════════════════════════════════════════════════════════════
+elseif ($tab === 'master-registration' && isAdmin()):
+  require __DIR__ . '/master-registration-controller.php';
+  require __DIR__ . '/master-registration-panel.php';
+?>
+<?php
 elseif ($tab === 'master-ads' && canDo('jobs')):
   $masterAdsCsrf = hash_hmac('sha256', 'szakmester-master-ads', (string)($_COOKIE[AUTH_COOKIE] ?? ''));
 ?>
