@@ -69,7 +69,7 @@ A részletes tulajdonosi mezőlistát és a nyitott csomagváltási kérdéseket
 
 A csomagválasztás induló korlátját és a tulajdonosi aktiválás legújabb
 szabályait az [Ajándék Profi aktiválása](master-gift-profi-activation.md)
-írja le: most a 600 ajándék Profi választható, nem mindhárom csomag.
+írja le: most az országonkénti 600 ajándék Profi választható, nem mindhárom csomag.
 
 **Why:** A tulajdonos megkülönböztette a belső regisztrációt a nyilvános hirdetéstől, és részletesen megadta a Minimalista mezőit, a videós hozzájárulásokat és a QR-kód használatát.
 

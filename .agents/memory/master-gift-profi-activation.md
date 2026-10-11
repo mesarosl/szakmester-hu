@@ -1,6 +1,6 @@
 ---
 name: Ajándék Profi és tulajdonosi mesteraktiválás
-description: A 600 ajándék Profi csomag, kézi jóváhagyás, országos előtagú dátum+sorszám és az aktiválás utáni hirdetési felület.
+description: Országonként 600 ajándék Profi csomag, kézi jóváhagyás, országos előtagú dátum+sorszám és az aktiválás utáni hirdetési felület.
 ---
 
 ## Regisztráció, csomagválasztás és ellenőrzés
@@ -10,16 +10,24 @@ egyeztetett céges adatokat, kategóriákat, képeket, telefonokat,
 WhatsAppot és a többi megbeszélt adatot. Ezek mentése után következik
 a három csomag választója.
 
-Most csak a Profi választható, mert 600 mester ajándék Profi csomagot kap.
-A 600-as ajándékkeret elfogyása után a többi csomag is választható lesz.
+Most csak a Profi választható, mert országonként külön 600 mester
+ajándék Profi csomagot kap. A most egyeztetett 13 országnál ez összesen
+7800 ajándékcsomag, nem közös 600-as keret.
+Az adott ország 600-as ajándékkeretének elfogyása után ott a többi
+csomag is választható lesz.
 Aki közben nagyobb csomag kézi aktiválását kéri, az az info-s
 e-mail-címen üzenjen a tulajdonosnak.
 
 **Why:** A tulajdonos kifejezetten ezt a sorrendet, a 600 ajándék
 Profi csomagot és a nagyobb csomagokhoz közvetlen megkeresést adott meg.
+Az országok közötti elosztás kérdésére kifejezetten az
+„Országonként külön 600 ajándékcsomag” lehetőséget választotta.
 
 **How to apply:** A mentés vagy csomagválasztás önmagában nem aktivál.
 A tulajdonos ellenőrzi az adatokat és hagyja jóvá az aktiválást.
+Az ajándékkeretet országonként kezeld, ne domainenként: Ausztria
+és Németország külön keret, a MojMajstor hat országa is hat külön keret.
+Egy ország keretének elfogyása nem szünteti meg más ország ajándékát.
 Az ajándék Profi ne váljon automatikusan fizetős aktiválássá.
 A többi csomag ismertetését ne töröld az átmeneti választási korlát miatt.
 Az info-s cím konkrét értékét a jóváhagyott kapcsolati adatokból vedd,
