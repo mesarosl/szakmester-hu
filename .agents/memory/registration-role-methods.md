@@ -67,6 +67,10 @@ A mesterek külön regisztrációs folyamatot használnak. A tulajdonos részlet
 
 A részletes tulajdonosi mezőlistát és a nyitott csomagváltási kérdéseket a `docs/szakmester-mesterek-regisztracio-egyeztetes.md` egyeztetési leírás őrzi.
 
+A csomagválasztás induló korlátját és a tulajdonosi aktiválás legújabb
+szabályait az [Ajándék Profi aktiválása](master-gift-profi-activation.md)
+írja le: most a 600 ajándék Profi választható, nem mindhárom csomag.
+
 **Why:** A tulajdonos megkülönböztette a belső regisztrációt a nyilvános hirdetéstől, és részletesen megadta a Minimalista mezőit, a videós hozzájárulásokat és a QR-kód használatát.
 
 **How to apply:** A későbbi megvalósításnál ezt a leírást használd: már a Profi és Maximalista tulajdonos által megadott eltéréseit is tartalmazza. A belső számlázási adatok nem válnak automatikusan nyilvánossá.
