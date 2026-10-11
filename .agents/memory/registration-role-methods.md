@@ -32,6 +32,33 @@ egymást kizáró választás. A közös felületen mindkét jelentkezés elérh
 legyen díjmentesen. A szakmesteri regisztrációt és csomagjogosultságokat
 ne vond össze automatikusan ezzel a két ingyenes szereppel.
 
+## Szerepválasztás, privát regisztrációs adatok és arcikonok
+
+A saját felületre belépő munkakereső választ: munkát keres, vagy
+munkafeladásra jelentkezik, például kerti munkával vagy más meglévő
+kategóriával. A regisztráció során megadott belső adatok nem jelennek
+meg nyilvánosan. Az űrlapon egyértelműen jelezni kell, hogy ez a rész
+a regisztrációhoz tartozik, nem a nyilvános megjelenéshez.
+
+**Why:** A tulajdonos külön kérte a belső regisztrációs adatok és
+a megjelenés elkülönítését, valamint az ezt magyarázó tájékoztatást.
+
+**How to apply:** A két ingyenes szerep jelentkezési folyamata maradjon
+elérhető a közös felületen. A belső adatokból ne készíts automatikusan
+nyilvános adatlapot vagy hirdetést.
+
+Saját profilkép feltöltése választható. Aki nem tölt fel magáról képet,
+33 választható arcikonból választhasson. A készlet rövid és hosszú hajú,
+férfi és női, valamint bajszos férfi megjelenéseket is tartalmazzon,
+sértő vagy gúnyos ábrázolások nélkül.
+
+**Why:** A tulajdonos pontosan 33 ilyen arcikont kért, hogy ne legyen
+kötelező saját fotót feltölteni, és senkit ne sértsen az ábrázolás.
+
+**How to apply:** A saját kép és a választott arcikon alternatíva.
+Az ikon kiválasztása a felhasználó döntése legyen; ne következtess
+automatikusan a megjelenésére a regisztrációs adataiból.
+
 A mesterek külön regisztrációs folyamatot használnak. A tulajdonos részletezése szerint az e-mailes út sorrendje: e-mail-cím, levélben küldött regisztrációs link, felhasználónév és jelszó létrehozása/mentése, belső vállalkozási és számlázási adatok mentése, csomagtájékoztató és választás, végül csomagfüggő nyilvános adatlap. Egyelőre mindenki kizárólag e-mailen keresztül regisztrál, szerepkörtől függetlenül. A Facebook- és Google-regisztráció később kerül a regisztrációs oldalra; a korábbi közösségi regisztrációs engedélyezés jelenleg nem érvényes.
 
 **Why:** A tulajdonos pontosította, hogy a közös, egyszerűbb munkakeresői/megrendelői folyamat nem váltja ki a mesterek részletes regisztrációját és csomagválasztását. Később kifejezetten minden regisztrációt e-mailesre korlátozott: „mindenki emailen keresztul regisztral”, a Facebookot és Google-t későbbre kérte.
