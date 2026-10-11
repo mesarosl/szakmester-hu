@@ -31,19 +31,58 @@ function masterAdsAccountExists(string $email, ?array $masters = null): bool
     return false;
 }
 
-function masterAdsEligible(array $ad, ?array $masters = null, ?array $packages = null): bool
+function masterAdsTier(string $email, ?array $packages = null): string
 {
-    $email = $ad['ownerEmail'] ?? null;
-    if (!is_string($email) || !filter_var($email, FILTER_VALIDATE_EMAIL)) return false;
-    if (!masterAdsAccountExists($email, $masters)) return false;
     $today = gmdate('Y-m-d');
+    $matches = [];
     foreach ($packages ?? masterAdsReadList(__DIR__ . '/../admin-data/master-packages.json') as $package) {
         if (!is_array($package) || !is_string($package['email'] ?? null)
             || strcasecmp($package['email'], $email) !== 0) continue;
-        return ($package['tier'] ?? null) === 'maximalista'
+        $matches[] = $package;
+    }
+    if (count($matches) !== 1) return 'none';
+    $package = $matches[0];
+    return in_array($package['tier'] ?? null, ['profi', 'maximalista'], true)
             && masterAdsDate($package['startsAt'] ?? null)
             && masterAdsDate($package['endsAt'] ?? null)
-            && $package['startsAt'] <= $today && $package['endsAt'] >= $today;
+            && $package['startsAt'] <= $today && $package['endsAt'] >= $today
+        ? $package['tier'] : 'none';
+}
+
+function masterAdsLimit(string $email, ?array $packages = null): int
+{
+    return ['none' => 0, 'profi' => 3, 'maximalista' => 15][masterAdsTier($email, $packages)];
+}
+
+/** Pending moderation reserves a slot too. Expired/rejected records do not. */
+function masterAdsReservations(array $items, string $email, int $excludeId = 0): array
+{
+    $ids = [];
+    foreach ($items as $item) {
+        if (strcasecmp((string)($item['ownerEmail'] ?? ''), $email) !== 0
+            || ($item['id'] ?? 0) === $excludeId
+            || !in_array($item['status'] ?? '', ['pending', 'approved'], true)
+            || (isset($item['expiresAt']) && $item['expiresAt'] !== '' && $item['expiresAt'] < gmdate('Y-m-d'))) continue;
+        $ids[] = $item['id'];
     }
-    return false;
+    sort($ids, SORT_NUMERIC);
+    if (count($ids) !== count(array_unique($ids))) throw new RuntimeException('A hirdetésazonosítók nem egyediek.');
+    return $ids;
+}
+
+/** Must be called under the same lock as the ad write and package writes. */
+function masterAdsAssertQuota(array $items, string $email, int $excludeId = 0): void
+{
+    $limit = masterAdsLimit($email);
+    if ($limit === 0) throw new RuntimeException('AKCIÓ: FRISSÍTSEN PROFI VAGY MAXIMALISTA CSOMAGRA A HIRDETÉSHEZ!');
+    if (count(masterAdsReservations($items, $email, $excludeId)) >= $limit) {
+        throw new RuntimeException('A csomag hirdetési kerete betelt. A moderálásra váró és nyilvános hirdetések együtt számítanak.');
+    }
+}
+
+function masterAdsEligible(array $ad, ?array $masters = null, ?array $packages = null): bool
+{
+    $email = $ad['ownerEmail'] ?? null;
+    return is_string($email) && filter_var($email, FILTER_VALIDATE_EMAIL)
+        && masterAdsAccountExists($email, $masters) && masterAdsLimit($email, $packages) > 0;
 }

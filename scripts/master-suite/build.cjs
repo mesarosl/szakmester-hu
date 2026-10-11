@@ -1,5 +1,6 @@
 const fs=require('node:fs/promises'),path=require('node:path');
 const files={
+  'preserved-head.php':'php/master-suite-preserved-head.php',
   'footer-view.php':'php/master-suite-footer-view.php',
   'core.php':'php/master-suite-core.php','api.php':'php/master-suite.php',
   'dashboard.php':'master/dashboard.php','market.php':'premium-shop/index.php',

@@ -58,7 +58,7 @@ function masterAdsReadRecords()
             || !is_string($record['type']) || !is_string($record['title']) || !is_string($record['description'])
             || !is_string($record['name']) || !is_string($record['city']) || !is_string($record['email'])
             || !is_string($record['phone']) || !is_string($record['createdAt'])
-            || !in_array($record['type'], ['team', 'accommodation', 'events', 'tools'], true)
+            || !in_array($record['type'], ['team', 'accommodation', 'events', 'tools', 'premises', 'business'], true)
              || ($record['consent'] ?? false) !== true || ($record['ownerConfirmed'] ?? false) !== true
              || (array_key_exists('expiresAt', $record) && !masterAdsValidDate($record['expiresAt']))
              || (array_key_exists('logoUrl', $record) && !masterAdsLocalImage($record['logoUrl']))
@@ -139,15 +139,27 @@ function masterAdsThrottleKey(): string
     return hash('sha256', 'szakmester-master-ads:' . $ip);
 }
 
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST'
+    || in_array($_GET['action'] ?? '', ['categories', 'context'], true)) {
+    require __DIR__ . '/master-b2b-account-actions.php';
+    exit;
+}
+
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET') {
     try {
         $approved = masterAdsWithLock(function () {
             $public = [];
             $masters = masterAdsReadList(__DIR__ . '/../data/masters.json');
             $packages = masterAdsReadList(__DIR__ . '/../admin-data/master-packages.json');
-            foreach (masterAdsReadRecords() as $record) {
+            $records = masterAdsReadRecords();
+            $slotMap = [];
+            foreach ($records as $record) {
                 if (($record['status'] ?? '') !== 'approved' || !masterAdsEligible($record, $masters, $packages)) continue;
                 if (isset($record['expiresAt']) && $record['expiresAt'] < gmdate('Y-m-d')) continue;
+                $ownerKey = strtolower($record['ownerEmail']);
+                if (!isset($slotMap[$ownerKey])) $slotMap[$ownerKey] = array_flip(array_slice(masterAdsReservations($records, $record['ownerEmail']), 0, masterAdsLimit($record['ownerEmail'], $packages)));
+                if (!isset($slotMap[$ownerKey][$record['id']])) continue;
+                if (isset($_GET['category']) && (!is_string($_GET['category']) || ($_GET['category'] !== '' && ($_GET['category'] !== ($record['categoryKey'] ?? ''))))) continue;
                 foreach (['type', 'title', 'description', 'name', 'city', 'email', 'phone', 'createdAt'] as $field) {
                     if (!isset($record[$field]) || !is_string($record[$field])) {
                         throw new RuntimeException('A jóváhagyott hirdetés hiányos adatot tartalmaz; a nyilvános lista nem érhető el.');
@@ -163,6 +175,9 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET') {
                     'email' => $record['email'],
                     'phone' => $record['phone'],
                     'createdAt' => $record['createdAt'],
+                    'categoryKey' => $record['categoryKey'] ?? null,
+                    'categoryName' => $record['categoryName'] ?? null,
+                    'categoryGroup' => $record['categoryGroup'] ?? null,
                     'expiresAt' => $record['expiresAt'] ?? null,
                     'logoUrl' => $record['logoUrl'] ?? null,
                     'imageUrl' => $record['imageUrl'] ?? null,

@@ -5,3 +5,43 @@
 @media(max-width:420px){.sm-topbar-inner{align-items:flex-start;flex-direction:column;padding:12px 0;gap:7px}.sm-toplinks{width:100%;justify-content:space-between}.sm-toplinks a{padding:8px 6px;font-size:10px}.sm-item-top{display:block}.sm-item-top .sm-pill{margin-top:9px}.sm-search-form{flex-direction:column}.sm-search-form .sm-button{width:100%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 .sm-button{transition:transform .16s,opacity .16s}.sm-skeleton{animation:sm-skeleton-pulse 1.5s ease-in-out infinite}@keyframes sm-skeleton-pulse{50%{opacity:.52}}
+
+/* Product media and SQL-backed category directories */
+#master-suite .sm-category-error{color:#9a332d}
+#master-suite .sm-form [data-category-select]:disabled{opacity:.72;cursor:wait}
+#master-suite .sm-image-preview,#master-suite .sm-existing-images,#master-suite .sm-seller-images{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+#master-suite .sm-image-preview figure{margin:0;min-width:0}
+#master-suite .sm-image-preview img,#master-suite .sm-existing-images img,#master-suite .sm-seller-images img{display:block;width:100%;height:108px;object-fit:cover;border-radius:7px;border:1px solid var(--sm-line);background:#edf2f5}
+#master-suite .sm-image-preview figcaption{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:4px;color:var(--sm-muted);font-size:11px}
+#master-suite input[type=file]{max-width:100%;padding:8px;background:#fff}
+#master-market .sm-category-directories{display:grid;gap:16px;margin:25px 0 21px}
+#master-market .sm-category-directory{padding:20px 22px 18px;border:1px solid #d7e1e7;border-radius:12px;background:#eaf1f1}
+#master-market .sm-category-heading{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:13px}
+#master-market .sm-category-heading .sm-eyebrow{margin-bottom:5px}
+#master-market .sm-category-heading h2{margin:0;color:var(--sm-navy);font-size:clamp(16px,2vw,21px);letter-spacing:.015em}
+#master-market .sm-category-list{display:flex;flex-wrap:wrap;gap:8px}
+#master-market .sm-category-chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 12px;border:1px solid #cedbdc;border-radius:7px;background:#f8fbf9;color:#385362;font-size:12px;font-weight:700;text-align:left;cursor:pointer;transition:transform .16s,background-color .16s}
+#master-market .sm-category-chip:hover{transform:translateY(-1px);background:#fff}
+#master-market .sm-category-chip.is-active{border-color:#17467d;background:#17467d;color:#fff}
+#master-market .sm-category-chip svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#master-market .sm-category-empty{margin:0;color:var(--sm-muted);font-size:13px}
+#master-market .sm-category-unavailable{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:13px 15px;border-radius:8px;background:#fff0ed;color:#83352f;font-size:13px}
+#master-market .sm-category-unavailable strong{font-size:13px}
+#master-market .sm-category-unavailable span{flex:1;min-width:180px;line-height:1.5}
+#master-market .market-product-card{overflow:hidden}
+#master-market .sm-market-gallery{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:5px;height:220px;margin:-16px -16px 16px;background:#e7eeee}
+#master-market .sm-market-gallery img{width:100%;height:100%;min-width:0;object-fit:cover}
+#master-market .sm-market-gallery img:first-child{grid-row:span 2}
+#master-market .sm-market-title{margin:10px 0 0!important;font-size:18px!important}
+#master-market .sm-market-title a{text-decoration:none;color:var(--sm-navy)}
+#master-market .sm-market-title a:hover{text-decoration:underline;text-decoration-color:var(--sm-orange);text-underline-offset:3px}
+@media(max-width:760px){
+  #master-market .sm-category-directory{padding:16px}
+  #master-market .sm-category-heading{display:block}
+  #master-market .sm-market-gallery{height:190px}
+  #master-suite .sm-image-preview img,#master-suite .sm-existing-images img,#master-suite .sm-seller-images img{height:88px}
+}
+@media(max-width:420px){
+  #master-market .sm-category-chip{flex:1 1 calc(50% - 8px)}
+  #master-market .sm-market-gallery{height:155px}
+}

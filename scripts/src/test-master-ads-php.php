@@ -2,10 +2,10 @@
 /** Isolated regression check: no live or workspace admin-data is touched. */
 $source = dirname(__DIR__, 2) . '/artifacts/szakmester/public';
 $root = sys_get_temp_dir() . '/sz-master-ads-' . bin2hex(random_bytes(8));
-foreach (['admin', 'php', 'admin-data', 'data', 'images'] as $dir) {
+foreach (['admin', 'php', 'admin-data', 'data', 'images', 'services'] as $dir) {
     mkdir("$root/$dir", 0700, true);
 }
-$copied = ['admin/master-ads-panel.php', 'php/master-ads-eligibility.php', 'php/master-ads.php'];
+$copied = ['admin/master-ads-panel.php', 'php/master-ads-eligibility.php', 'php/master-ads.php', 'services/MasterB2BCatalog.php', 'services/PremiumShopCatalog.php'];
 foreach ($copied as $file) copy("$source/$file", "$root/$file");
 register_shutdown_function(static function () use ($root, $copied): void {
     foreach (array_merge($copied, [
@@ -13,7 +13,7 @@ register_shutdown_function(static function () use ($root, $copied): void {
         'admin-data/master-packages.json', 'admin-data/master-packages.lock',
         'data/masters.json',
     ]) as $file) @unlink("$root/$file");
-    foreach (['admin', 'php', 'admin-data', 'data', 'images'] as $dir) @rmdir("$root/$dir");
+    foreach (['admin', 'php', 'admin-data', 'data', 'images', 'services'] as $dir) @rmdir("$root/$dir");
     @rmdir($root);
 });
 
@@ -33,12 +33,11 @@ $input = [
     'ownerEmail' => 'master@example.test', 'expiresAt' => '2027-10-01',
     'logoUrl' => '', 'imageUrl' => '', 'consent' => '1',
 ];
-masterAdsPanelSave($input, 0, true);
 try {
-    masterAdsPanelMutate('approve', 1);
-    throw new RuntimeException('No package: approval succeeded');
+    masterAdsPanelSave($input, 0, true);
+    throw new RuntimeException('No package: insertion succeeded');
 } catch (RuntimeException $error) {
-    assertAds(str_contains($error->getMessage(), 'Maximalista'), 'Unexpected rejection reason');
+    assertAds(str_contains($error->getMessage(), 'AKCIÓ:'), 'Unexpected rejection reason');
 }
 
 $package = [
@@ -46,12 +45,8 @@ $package = [
     'packageStart' => '2026-01-01', 'packageEnd' => '2027-12-31',
 ];
 masterAdsPanelSavePackage($package, true);
-try {
-    masterAdsPanelMutate('approve', 1);
-    throw new RuntimeException('Profi: approval succeeded');
-} catch (RuntimeException $error) {
-    assertAds(str_contains($error->getMessage(), 'Maximalista'), 'Unexpected rejection reason');
-}
+masterAdsPanelSave($input, 0, true);
+masterAdsPanelMutate('approve', 1);
 
 $package['packageTier'] = 'maximalista';
 masterAdsPanelSavePackage($package, true);
@@ -66,7 +61,10 @@ $get = static function () use ($root): array {
 assertAds(count($get()) === 1, 'Approved Maximalista ad missing from feed');
 $package['packageTier'] = 'profi';
 masterAdsPanelSavePackage($package, true);
-assertAds(count($get()) === 0, 'Downgraded ad still visible');
+assertAds(count($get()) === 1, 'Profi ad missing');
+$package['packageTier'] = 'minimalista';
+masterAdsPanelSavePackage($package, true);
+assertAds(count($get()) === 0, 'Basic-tier ad still visible');
 $package['packageTier'] = 'maximalista';
 masterAdsPanelSavePackage($package, true);
 assertAds(count($get()) === 1, 'Restored package not visible');

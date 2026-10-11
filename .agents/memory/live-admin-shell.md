@@ -3,6 +3,12 @@ name: Élő adminhéj ellenőrzése
 description: Miért kell a közös szerkesztők valódi adminhéját és cookie/munkamenet-életciklusát külön ellenőrizni
 ---
 
+Az admin PHP több teljes HTML-sablont is tartalmazhat: az utolsó `</body>` lehet a belépési ág vége, nem a belépés utáni felületé.
+
+**Why:** A közös számlázási panel forrása felkerült, de belépés után nem jelent meg, mert a belépési sablonágba került.
+
+**How to apply:** Új adminblokkot a tényleges szerepkörös/tabos renderelési ágba illessz; az éles, bejelentkezett HTML-ben is ellenőrizd, ne csak a fájlban vagy az API-n.
+
 Az országos admin belépője átirányíthat egy `/admin/<ország>/` wrapperre.
 A saját fület az átirányításkor meg kell őrizni; az eszközök és CSS relatív
 útját a valódi wrapper mélységéhez kell igazítani.

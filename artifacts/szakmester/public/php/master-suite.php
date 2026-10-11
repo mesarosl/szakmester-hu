@@ -15,6 +15,15 @@ try {
     $verified=$account && sosApproved($account,$profiles);
     $max=$verified && suiteMaximalista($account);
     if ($_SERVER['REQUEST_METHOD']==='GET') {
+        if ($action==='categories') {
+            try {
+                $type=$_GET['transaction_type'] ?? '';
+                if(!is_string($type)||!in_array($type,['SALE','RENTAL'],true))throw new InvalidArgumentException('SALE vagy RENTAL ágat válasszon.');
+                $rows=PremiumShopCatalog::categories(PremiumShopCatalog::connection(),$type);
+                suiteReply(200,['ok'=>true,'categories'=>$rows,'total'=>count($rows)]);
+            } catch(InvalidArgumentException $error) {suiteReply(422,['ok'=>false,'error'=>$error->getMessage()]);}
+            catch(Throwable $error) {suiteReply(503,['ok'=>false,'error'=>'A központi SQL-kategóriatár még nem érhető el.']);}
+        }
         if ($action==='context') {
             $data=['brigades'=>[],'invitations'=>[],'products'=>[]];
             if ($verified) {
@@ -30,19 +39,26 @@ try {
                         if ($i['status']==='pending' && $i['expiresAt']<=time()) $i['status']='expired';
                         $out['invitations'][]=$i;
                     }
-                    foreach ($s['products'] as $p) if ($p['ownerId']===$id) $out['products'][]=$p;
+                    foreach ($s['products'] as $p) if ($p['ownerId']===$id) {
+                        if(!empty($p['images']))$p['images']=suitePublicMedia($p);
+                        $out['products'][]=$p;
+                    }
                     return $out;
                 });
             }
             suiteReply(200,array_merge(['ok'=>true,'csrf'=>$_SESSION['worker_csrf'],
                 'account'=>$account?['id'=>$account['id'],'name'=>suiteName($account)]:null,
-                'verifiedMaster'=>(bool)$verified,'maximalista'=>(bool)$max,'quota'=>50],$data));
+                'verifiedMaster'=>(bool)$verified,'maximalista'=>(bool)$max,'quota'=>50,
+                'catalogRequired'=>PremiumShopCatalog::configured()],$data));
         }
         if ($action==='products') {
             $type=$_GET['type'] ?? 'all'; $query=$_GET['q'] ?? '';
             if (!is_string($type) || !in_array($type,['all','sale','rental'],true) || !is_string($query) || mb_strlen($query)>100) throw new InvalidArgumentException('Hibás szűrő.');
             $accounts=suiteAccountMap();
             $products=suiteWithStore(static fn(array &$s): array=>suitePublicProducts($s,$accounts,$profiles,$type,trim($query)));
+            $category=$_GET['category'] ?? '';
+            if(!is_string($category)||($category!==''&&!preg_match('/^SHOP210_[0-9]{3}$/D',$category)))throw new InvalidArgumentException('Hibás kategóriaszűrő.');
+            if($category!=='')$products=array_values(array_filter($products,static fn($p)=>($p['categoryKey'] ?? '')===$category));
             suiteReply(200,['ok'=>true,'products'=>$products,'total'=>count($products)]);
         }
         if ($action==='search') {
@@ -67,9 +83,16 @@ try {
     }
     if ($_SERVER['REQUEST_METHOD']!=='POST') suiteReply(405,['ok'=>false,'error'=>'POST kérés szükséges.']);
     if (!workerAccountSameOriginRequest()) suiteReply(403,['ok'=>false,'error'=>'Csak azonos oldalról indított kérés engedélyezett.']);
-    if (!str_starts_with(strtolower($_SERVER['CONTENT_TYPE'] ?? ''),'application/json')) suiteReply(415,['ok'=>false,'error'=>'JSON kérés szükséges.']);
-    $raw=file_get_contents('php://input',false,null,0,20001);
-    $in=is_string($raw) && strlen($raw)<=20000 ? json_decode($raw,true) : null;
+    $multipart=$action==='product-save' && str_starts_with(strtolower($_SERVER['CONTENT_TYPE'] ?? ''),'multipart/form-data');
+    if($multipart) {
+        if((int)($_SERVER['CONTENT_LENGTH'] ?? 0)>26000000)throw new InvalidArgumentException('A három kép egyenként legfeljebb 8 MB lehet.');
+        $in=$_POST;
+        $in['available']=filter_var($in['available'] ?? null,FILTER_VALIDATE_BOOLEAN,FILTER_NULL_ON_FAILURE);
+    } else {
+        if (!str_starts_with(strtolower($_SERVER['CONTENT_TYPE'] ?? ''),'application/json')) suiteReply(415,['ok'=>false,'error'=>'JSON vagy termékképes űrlapkérés szükséges.']);
+        $raw=file_get_contents('php://input',false,null,0,20001);
+        $in=is_string($raw) && strlen($raw)<=20000 ? json_decode($raw,true) : null;
+    }
     if (!is_array($in)) throw new InvalidArgumentException('Hibás vagy túl nagy kérés.');
     $csrf=$_SERVER['HTTP_X_CSRF_TOKEN'] ?? '';
     if (!is_string($csrf) || !workerValidCsrf($csrf)) suiteReply(403,['ok'=>false,'error'=>'A munkamenet lejárt. Frissítse az oldalt.']);
@@ -147,10 +170,35 @@ try {
             if (!$old && count($mine)>=50) throw new InvalidArgumentException('Elérte az ötven termékből álló teljes vállalkozási keretet.');
             $price=round((float)$in['price'],2);
             $previous=$old && $old['published'] && $old['available'] && $old['trade_type']===$type && $old['price']>$price ? $old['price']:null;
-            $s['products'][$id]=['id'=>$id,'ownerId'=>$owner,'title'=>$title,'description'=>$description,
+            $categoryKey=$in['category_key'] ?? ($old['categoryKey'] ?? '');
+            if(!is_string($categoryKey))throw new InvalidArgumentException('Hibás termékkategória.');
+            $images=$old['images'] ?? [];
+            $categoryData=$old?array_intersect_key($old,array_flip(['categoryKey','categoryName','mainBlock','transaction_type'])):[];
+            $incoming=$_FILES['images'] ?? [];
+            $hasUploads=is_array($incoming['tmp_name'] ?? null) && array_filter($incoming['error'] ?? [],static fn($error)=>$error!==UPLOAD_ERR_NO_FILE);
+            // Preserve the existing text-only workflow until the owner supplies central SQL.
+            // Once configured, every NEW listing must use the full category/photo pipeline.
+            $modern=(!$old && PremiumShopCatalog::configured()) || $categoryKey!=='' || $hasUploads;
+            if($modern) {
+                if($categoryKey==='')throw new InvalidArgumentException('Válasszon termékkategóriát.');
+                try {$category=PremiumShopCatalog::category($categoryKey,strtoupper($type));}
+                catch(InvalidArgumentException $error){throw $error;}
+                catch(Throwable $error){throw new RuntimeException('A központi SQL-kategóriatár még nem érhető el.');}
+                $categoryData=['categoryKey'=>$category['seed_key'],'categoryName'=>$category['name'],
+                    'mainBlock'=>$category['main_block'],'transaction_type'=>$category['transaction_type']];
+                if(!$hasUploads && (count($images)<1 || count($images)>3))throw new InvalidArgumentException('Legalább egy, legfeljebb három JPG vagy PNG termékkép szükséges.');
+                if($hasUploads) {
+                    require_once __DIR__.'/../services/LogoFactory.php';
+                    $images=LogoFactory::productImages($incoming,suiteMediaDirectory(),strtoupper($type),$category['name'],$title);
+                    $GLOBALS['suiteNewMedia']=$images;
+                }
+                $title=mb_strtoupper($title,'UTF-8');
+            }
+            $s['products'][$id]=array_merge(['id'=>$id,'ownerId'=>$owner,'title'=>$title,'description'=>$description,
                 'trade_type'=>$type,'price'=>$price,'currency'=>'HUF','published'=>false,'available'=>$in['available'],
                 'publicName'=>$name,'publicPhone'=>$phone,'previousPrice'=>$previous,
-                'createdAt'=>$old['createdAt'] ?? time(),'updatedAt'=>time()];
+                'createdAt'=>$old['createdAt'] ?? time(),'updatedAt'=>time()],$categoryData);
+            if($images)$s['products'][$id]['images']=$images;
             return ['id'=>$id];
         }
         if ($action==='product-publish') {
@@ -167,7 +215,8 @@ try {
         }
         throw new InvalidArgumentException('Ismeretlen művelet.');
     },true);
+    unset($GLOBALS['suiteNewMedia']);
     suiteReply(200,array_merge(['ok'=>true],$out));
-} catch(DomainException $e) {suiteReply(403,['ok'=>false,'error'=>$e->getMessage()]);}
-catch(InvalidArgumentException $e) {suiteReply(422,['ok'=>false,'error'=>$e->getMessage()]);}
-catch(Throwable $e) {suiteReply(503,['ok'=>false,'error'=>'A mesterfiók szolgáltatása most nem elérhető. A művelet nem lett sikeres.']);}
+} catch(DomainException $e) {suiteMediaRollback();suiteReply(403,['ok'=>false,'error'=>$e->getMessage()]);}
+catch(InvalidArgumentException $e) {suiteMediaRollback();suiteReply(422,['ok'=>false,'error'=>$e->getMessage()]);}
+catch(Throwable $e) {suiteMediaRollback();suiteReply(503,['ok'=>false,'error'=>'A mesterfiók szolgáltatása most nem elérhető. A művelet nem lett sikeres.']);}

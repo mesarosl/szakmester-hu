@@ -5,7 +5,7 @@ $suiteEndpoint = $suiteBasePath . '/php/master-suite.php';
 $suiteHome = $suiteBasePath . '/';
 $suiteSos = $suiteBasePath . '/sos-mentoszolgalat.php';
 $suiteDashboard = $suiteBasePath . '/master/dashboard.php';
-$suiteType = in_array(($_GET['type'] ?? 'all'), ['all', 'sale', 'rental'], true) ? $_GET['type'] : 'all';
+$suiteType = in_array(($_GET['type'] ?? 'all'), ['all', 'sale', 'rental'], true) ? ($_GET['type'] ?? 'all') : 'all';
 ?>
 <!doctype html>
 <html lang="hu">
@@ -14,12 +14,12 @@ $suiteType = in_array(($_GET['type'] ?? 'all'), ['all', 'sale', 'rental'], true)
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Prémium shop — Szakmester.hu</title>
 <meta name="description" content="Jóváhagyott mesterek eladó termékei és bérelhető gépei, közvetlen kapcsolatfelvétellel.">
-<link rel="stylesheet" href="<?= $suiteEsc($suiteBasePath) ?>/css/master-suite.css?v=20261009">
+<link rel="stylesheet" href="<?= $suiteEsc($suiteBasePath) ?>/css/master-suite.css?v=shop-media-20261011">
 <link rel="stylesheet" href="<?= $suiteEsc($suiteBasePath) ?>/css/master-suite-integration.css?v=20261009">
-<script defer src="<?= $suiteEsc($suiteBasePath) ?>/js/platform-shell-v1.js?v=uniform-900-registered"></script>
+<?php require __DIR__.'/master-suite-preserved-head.php'; ?>
 </head>
 <body>
-<div class="sm-shell" id="master-market" data-endpoint="<?= $suiteEsc($suiteEndpoint) ?>" data-type="<?= $suiteEsc($suiteType) ?>">
+<div class="sm-shell" id="master-market" data-endpoint="<?= $suiteEsc($suiteEndpoint) ?>" data-type="<?= $suiteEsc($suiteType) ?>" data-category="<?= $suiteEsc($_GET['category'] ?? '') ?>">
   <header class="sm-topbar"><div class="sm-topbar-inner">
     <a class="sm-brand" href="<?= $suiteEsc($suiteHome) ?>">Szak<span>Mester</span><b>.hu</b></a>
     <nav class="sm-toplinks" aria-label="Fő navigáció">
@@ -31,7 +31,7 @@ $suiteType = in_array(($_GET['type'] ?? 'all'), ['all', 'sale', 'rental'], true)
   </div></header>
   <main class="sm-wrap">
     <section class="sm-heading">
-      <div><p class="sm-eyebrow">Jóváhagyott mesterek hirdetései</p><h1>Prémium shop</h1><p>Eladó termékek és bérelhető gépek közvetlenül a hirdető mestertől. Egyeztetés és fizetés külön történik.</p></div>
+      <div><p class="sm-eyebrow">Jóváhagyott mesterek hirdetései</p><h1>Prémium shop</h1><p>Válaszd külön a bérelhető gépeket és eszközöket az eladó termékektől. Közvetlen kapcsolat a jóváhagyott hirdető mesterrel; egyeztetés és fizetés külön történik.</p></div>
     </section>
     <div class="sm-market-tools">
       <div class="sm-filter-group" role="group" aria-label="Hirdetések típusa">
@@ -39,11 +39,14 @@ $suiteType = in_array(($_GET['type'] ?? 'all'), ['all', 'sale', 'rental'], true)
       </div>
       <form class="sm-search-form" id="market-search"><input class="sm-search-input" type="search" name="q" placeholder="Keresés a hirdetések között" aria-label="Keresés a hirdetések között"><button class="sm-button" type="submit">Keresés</button></form>
     </div>
+    <section id="market-categories" class="sm-category-directories" aria-label="Kategóriák" aria-live="polite">
+      <div class="sm-loader" aria-label="Kategóriák betöltése"><div class="sm-skeleton"></div></div>
+    </section>
     <div class="sm-toolbar"><span class="sm-count" id="market-count" aria-live="polite"></span></div>
     <section id="market-results" class="sm-product-grid" aria-live="polite"><div class="sm-loader"><div class="sm-skeleton"></div><div class="sm-skeleton"></div></div></section>
   </main>
   <footer class="sm-footer"><?php require __DIR__.'/master-suite-footer-view.php'; ?>A hirdetővel történő egyeztetés és fizetés közvetlenül, külön megállapodás szerint zajlik.<p>© <?= date('Y') ?> Szakmester.hu — Minden jog fenntartva.</p></footer>
 </div>
-<script src="<?= $suiteEsc($suiteBasePath) ?>/js/master-suite-market.js?v=20261009" defer></script>
+<script src="<?= $suiteEsc($suiteBasePath) ?>/js/master-suite-market.js?v=shop-media-20261011" defer></script>
 </body>
 </html>

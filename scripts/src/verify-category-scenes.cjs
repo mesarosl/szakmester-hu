@@ -16,12 +16,10 @@ const category='/szakember-kategoria-mester-kategoriak-mestersegek-leirasai';
    const visible=await b.evaluate(`(()=>{
      const m=document.querySelector('.category-scenes'),r=m.getBoundingClientRect();
      const pageWidth=document.documentElement.clientWidth;
-     const cap=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--platform-public-content-width'))||1360;
-     const gutter=Math.min(40,Math.max(16,innerWidth*.024));
-     const expected=Math.min(cap,pageWidth-2*gutter);
+     const expected=pageWidth;
      const feature=m.querySelector('.category-scenes__feature').getBoundingClientRect();
      return r.height>=500&&Math.abs(r.width-expected)<2&&Math.abs(r.left-(pageWidth-expected)/2)<2
-       &&Math.abs(feature.width-feature.height)<1
+       &&feature.height>150&&getComputedStyle(m.querySelector('.category-scenes__feature-image')).objectFit==='contain'
        &&document.documentElement.scrollWidth<=pageWidth+1
        &&[...m.querySelectorAll('.category-scenes__selector')].every(button=>{
          const img=button.querySelector('img'),caption=button.querySelector('.category-scenes__selector-caption'),style=getComputedStyle(img);

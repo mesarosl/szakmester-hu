@@ -200,3 +200,11 @@ Minden oldalon más — a legvégén állítjuk be.
 ## Hosting
 
 Mindkét domain Loopia-ra kerül. Az alap a szakmester.hu kódbázisa (React statikus build + PHP admin + JSON + FTP deploy).
+
+## Külön alkalmazások megőrzése
+
+A tulajdonos a teljes alkalmazáscserét elutasította: „Nem, maradjanak a külön alkalmazások”.
+
+**Why:** A tulajdonos ezt választotta az öt aktív testvéroldal eredeti magyar alkalmazásra történő teljes átállítása helyett.
+
+**How to apply:** A kért országos javításokat a meglévő külön alkalmazásokban végezd el. Ez nem vonja vissza az országra igazított közös működés elvárását, és nem engedély meglévő tartalmak törlésére vagy INFO-oldalra áthelyezésére.

@@ -21,7 +21,7 @@ import {
 } from "lucide-react";
 import { useSeo } from "@/hooks/useSeo";
 
-type AdType = "team" | "accommodation" | "events" | "tools";
+type AdType = "team" | "accommodation" | "events" | "tools" | "premises" | "business";
 
 type MasterAd = {
   id: number | string;
@@ -36,6 +36,9 @@ type MasterAd = {
   expiresAt?: string;
   logoUrl?: string;
   imageUrl?: string;
+  categoryKey?: string;
+  categoryName?: string;
+  categoryGroup?: string;
 };
 
 const CATEGORIES = [
@@ -53,7 +56,13 @@ const CATEGORY_ART: Record<AdType, {
   accommodation: { number: "02", prompt: "Legyen hol megpihenni munka után.", paper: "#e8e0d5", ink: "#8e503f", accent: "#d8a78a", wash: "#f7eee6" },
   events: { number: "03", prompt: "A jó beszélgetésekből új lehetőségek lesznek.", paper: "#dce6e6", ink: "#27666c", accent: "#91b9b8", wash: "#edf5f3" },
   tools: { number: "04", prompt: "A jó eszköz mindig megtalálja a helyét.", paper: "#eee5cc", ink: "#78562b", accent: "#d4bc78", wash: "#f8f2df" },
+  premises: { number: "05", prompt: "Helyet keres szakmai munkájához.", paper: "#dce6e6", ink: "#27666c", accent: "#91b9b8", wash: "#edf5f3" },
+  business: { number: "06", prompt: "Kapcsolatot keres a következő üzleti lépéshez.", paper: "#e5e8dc", ink: "#244d45", accent: "#b6c7a5", wash: "#f2f4eb" },
 };
+const B2B_TYPES = [
+  { value: "premises" as const, label: "Üzlethelyiség / telephely", short: "Telephely", Icon: MapPin, description: "Üzlethelyiséget vagy telephelyet keres?" },
+  { value: "business" as const, label: "Üzleti lehetőség", short: "Üzlet", Icon: Handshake, description: "Üzleti együttműködést vagy lehetőséget kínál?" },
+];
 
 const MASTER_ADS_URL = `${import.meta.env.BASE_URL}php/master-ads.php`;
 const DEMO_IMAGE_URL = `${import.meta.env.BASE_URL}images/master-ads-community.jpg`;
@@ -66,7 +75,7 @@ function localAdImageUrl(value?: string) {
 }
 
 function isAdType(value: unknown): value is AdType {
-  return CATEGORIES.some((category) => category.value === value);
+  return CATEGORIES.some((category) => category.value === value) || B2B_TYPES.some((category) => category.value === value);
 }
 
 function isMasterAd(value: unknown): value is MasterAd {
@@ -90,9 +99,19 @@ function formatDate(value: string) {
 }
 
 export function MesterekHirdetesei() {
+  useEffect(() => {
+    if (document.querySelector('script[data-master-b2b="true"]')) return;
+    const script = document.createElement("script");
+    script.src = `${import.meta.env.BASE_URL}js/master-b2b.js`;
+    script.dataset.masterB2b = "true";
+    script.dataset.base = import.meta.env.BASE_URL.replace(/\/+$/, "");
+    script.async = true;
+    document.head.append(script);
+  }, []);
+
   useSeo({
     title: "Mesterek hirdetései – Munkák és szakmai lehetőségek",
-    description: "Böngésszen a mesterek hirdetései között: munkalehetőségek, csapatok, szállás, események és eszközök. Érdeklődjön közvetlenül a hirdetőnél. Hirdetést csak Maximalista csomaggal rendelkező mesterek adhatnak fel.",
+    description: "Böngésszen a mesterek hirdetései között: csapatok, szállás, események, eszközök és üzleti lehetőségek. Profi csomaggal legfeljebb 3, Maximalista csomaggal legfeljebb 15 aktív hirdetés adható fel.",
     keywords: "mesterek hirdetései, szakmai apróhirdetés, szerszám, szakember, szállás, szakmai esemény",
     canonical: "/mesterek-hirdetesei",
   });
@@ -162,7 +181,7 @@ export function MesterekHirdetesei() {
                 Maximalista csomag <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
-            <p className="mt-5 flex items-start gap-2 text-xs leading-5 text-[#65736a] sm:mt-7"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" /> Hirdetést kizárólag Maximalista csomaggal rendelkező mesterek adhatnak fel; a hirdetések adminisztrátori jóváhagyás után jelenhetnek meg.</p>
+            <p className="mt-5 flex items-start gap-2 text-xs leading-5 text-[#65736a] sm:mt-7"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" /> Profi csomaggal legfeljebb 3, Maximalista csomaggal legfeljebb 15 hirdetés adható fel. A függőben lévő és a jóváhagyott, még le nem járt hirdetések is beleszámítanak; megjelenés adminisztrátori jóváhagyás után.</p>
             <p className="mt-3 max-w-lg text-xs leading-5 text-[#65736a]">Ez a mesterek saját hirdetési felülete. A megrendelői feladatok külön, a jelenleg szünetelő <Link href="/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok" data-testid="link-job-board-hero" className="font-bold underline underline-offset-2 hover:text-[#1c3835]">Munkabörzében</Link> kaptak helyet.</p>
           </div>
           <div className="relative mx-auto hidden h-[390px] w-full max-w-[390px] lg:block" aria-hidden="true">
@@ -320,16 +339,16 @@ export function MesterekHirdetesei() {
               <div className="pointer-events-none absolute -bottom-16 -right-10 h-44 w-44 rounded-full border-[24px] border-[#e7e7d9]" aria-hidden="true" />
               <span className="relative flex h-12 w-12 items-center justify-center rounded-full bg-[#dfe7dc] text-[#285247]"><Megaphone className="h-5 w-5" aria-hidden="true" /></span>
               <h3 className="relative mt-5 font-serif text-2xl italic text-[#1c3835] sm:text-3xl">{ads.length === 0 ? "Itt még várja helyét az első hirdetés." : "Most nincs találat."}</h3>
-              <p className="relative mt-3 max-w-xl text-sm leading-7 text-[#5b675f]">{ads.length === 0 ? "Itt hamarosan a Maximalista mesterek jóváhagyott hirdetéseit böngészheti. A próbahirdetés az oldal tetején mutatja a tervezett megjelenést." : "Próbáljon másik kifejezést vagy kategóriát. A fenti témák bármikor újra böngészhetők."}</p>
+              <p className="relative mt-3 max-w-xl text-sm leading-7 text-[#5b675f]">{ads.length === 0 ? "Itt hamarosan a Profi és Maximalista mesterek jóváhagyott hirdetéseit böngészheti. A próbahirdetés az oldal tetején mutatja a tervezett megjelenést." : "Próbáljon másik kifejezést vagy kategóriát. A fenti témák bármikor újra böngészhetők."}</p>
                {ads.length === 0 ? (
-                 <Link href="/arjegyzek" className="relative mt-6 inline-flex min-h-11 items-center gap-2 rounded-sm bg-[#1c3835] px-5 font-bold text-[#faf7ee] hover:bg-[#315b52] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c3835]">Maximalista csomag mestereknek <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+                <Link href="/arjegyzek" className="relative mt-6 inline-flex min-h-11 items-center gap-2 rounded-sm bg-[#1c3835] px-5 font-bold text-[#faf7ee] hover:bg-[#315b52] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c3835]">Profi és Maximalista csomagok <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
               ) : (
                 <button data-testid="button-clear-filters" type="button" onClick={() => { setSearch(""); setActiveType("all"); }} className="relative mt-6 inline-flex min-h-11 items-center gap-2 rounded-sm bg-[#1c3835] px-5 font-bold text-[#faf7ee] hover:bg-[#315b52] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c3835]"><X className="h-4 w-4" aria-hidden="true" /> Szűrők törlése</button>
               )}
             </div>
           ) : (
             <div className="space-y-12">
-              {CATEGORIES.filter((category) => activeType === "all" || category.value === activeType).map((category) => {
+              {[...CATEGORIES, ...B2B_TYPES].filter((category) => activeType === "all" || category.value === activeType).map((category) => {
                 const categoryAds = filteredAds.filter((ad) => ad.type === category.value);
                 if (!categoryAds.length) return null;
                 const art = CATEGORY_ART[category.value];
@@ -348,7 +367,7 @@ export function MesterekHirdetesei() {
                         return (
                           <article data-testid={`card-ad-${ad.id}`} key={ad.id} className="flex min-w-0 flex-col overflow-hidden border border-[#d3d0c1] bg-[#faf8f1] shadow-[3px_4px_0_#e0ded2]">
                             <div className="relative flex min-h-20 items-center justify-between overflow-hidden px-6 py-4" style={{ backgroundColor: art.paper, color: art.ink }}>
-                              <span className="relative z-10 text-[11px] font-black uppercase tracking-[0.17em]">{category.label} / {art.number}</span>
+                              <span className="relative z-10 text-[11px] font-black uppercase tracking-[0.17em]">{ad.categoryName || category.label} / {art.number}</span>
                               <Icon className="absolute -right-3 -top-6 h-28 w-28 stroke-[0.8] opacity-20" aria-hidden="true" />
                               {date && <time dateTime={ad.createdAt} className="relative z-10 text-xs font-medium">Feladva: {date}</time>}
                             </div>
@@ -389,7 +408,7 @@ export function MesterekHirdetesei() {
            <div>
              <span className="text-[11px] font-black uppercase tracking-[0.2em] text-[#99543d]">Mestereknek</span>
              <h2 id="submit-heading" className="mt-3 font-serif text-3xl italic text-[#1c3835] sm:text-4xl">Szeretne ezen a táblán hirdetni?</h2>
-             <p className="mt-3 max-w-2xl leading-7 text-[#52675c]">Hirdetést csak Maximalista csomaggal rendelkező mesterek tehetnek közzé, adminisztrátori jóváhagyás után. A nyilvános beküldés jelenleg nem érhető el.</p>
+             <p className="mt-3 max-w-2xl leading-7 text-[#52675c]">Profi csomaggal legfeljebb 3, Maximalista csomaggal legfeljebb 15 hirdetést adhat fel. A függőben lévő és jóváhagyott, még le nem járt hirdetések is beleszámítanak; a megjelenés adminisztrátori jóváhagyáshoz kötött.</p>
            </div>
            <Link href="/arjegyzek" className="inline-flex min-h-12 shrink-0 items-center gap-2 self-start rounded-sm bg-[#1c3835] px-5 py-3 text-sm font-bold text-white hover:bg-[#315b52]">Csomagok megtekintése <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
          </div>

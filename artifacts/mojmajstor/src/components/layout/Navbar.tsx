@@ -11,9 +11,10 @@ const NAV_ITEMS = [
   { label: "Burza rada", path: "/burza-rada" },
   { label: "Tražim posao", path: "/trazim-posao" },
   { label: "Savjeti i trikovi", path: "/savjeti" },
-  { label: "Objavi oglas", path: "/objavi-oglas" },
   { label: "Kontakt", path: "/kontakt" },
+  { label: "Objavi oglas", path: "/objavi-oglas" },
   { label: "Reklamni materijali", path: "/reklamni-materijali" },
+  { label: "Zanati", path: "/zanati" },
 ];
 
 const REG_OPTIONS = [

@@ -22,6 +22,16 @@ async function optional(p){try{return await get(p);}catch(e){if(e.code===550)ret
 async function put(p,b,before=undefined) {
   if(before===undefined) before=await optional(p);
   if(before?.equals(b)) return;
+  if(p.endsWith('/ui.php')&&before) {
+    const ids=s=>[...s.matchAll(/\bid="([a-zA-Z0-9_-]+)"/g)].map(m=>m[1]);
+    const nextIds=new Set(ids(b.toString()));
+    if(ids(before.toString()).some(id=>!nextIds.has(id)))throw Error('Existing live owner UI element would be removed; stopped.');
+  }
+  if(p.endsWith('/file-controller.php')&&before) {
+    const actions=s=>[...s.matchAll(/\$action\s*===\s*'([^']+)'/g)].map(m=>m[1]);
+    const nextActions=new Set(actions(b.toString()));
+    if(actions(before.toString()).some(action=>!nextActions.has(action)))throw Error('Existing live owner action would be removed; stopped.');
+  }
   if(before)writeFileSync(temp+'/'+randomBytes(16).toString('hex'),before,{mode:0o600});
   const staged=p.replace(/(\.[^.]+)$/,'.team-stage$1');
   try {

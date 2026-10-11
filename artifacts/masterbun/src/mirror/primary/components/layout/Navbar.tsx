@@ -14,11 +14,12 @@ const NAV_ITEMS = [
   { label: "Bursa de lucru", path: JOB_BASE_PATH },
   { label: "Persoane în căutarea unui loc de muncă", path: "/munkat-keresok" },
   { label: "Sfaturi și trucuri", path: "/tippek-trukkok" },
-  { label: "Adaugă un anunț", path: "/adauga-anunt" },
-  { label: "Publicitate", path: "/publicitate" },
   { label: "Contact", path: "/kontakt" },
   { label: "Anunțuri de la meseriași", path: "/mesterek-hirdetesei" },
   { label: "Magazin", path: "/webshop" },
+  { label: "Categorii", path: "/categorii" },
+  { label: "Adaugă un anunț", path: "/adauga-anunt" },
+  { label: "Publicitate", path: "/publicitate" },
 ];
 
 const REG_OPTIONS = [

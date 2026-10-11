@@ -178,15 +178,15 @@ const directions = [
 
 const navigation = [
   ["Start", home],
-  ["Categorieën", page("categorieen")],
   ["Vakmensen", page("vakmensen")],
   ["Klussenmarkt", page("klussenmarkt")],
   ["Werkzoekenden", page("werkzoekenden")],
   ["Tips en trucs", page("tips")],
-  ["Over ons", page("over-ons")],
   ["Contact", page("contact")],
   ["Advertenties van vakmensen", page("advertenties")],
   ["Webshop", page("webshop")],
+  ["Categorieën", page("categorieen")],
+  ["Over ons", page("over-ons")],
 ] as const;
 
 const registrationRoles = [

@@ -989,6 +989,9 @@ if ($tab === 'pricing' && isAdmin() && $_SERVER['REQUEST_METHOD'] === 'POST' && 
 
 // ── MESTEREK ──────────────────────────────────────────────────────────────────
 if ($tab === 'masters') {
+    // ADR_INVOICE_SQL_V1: authenticated, SQL-only paid-master billing.
+    require_once dirname(__DIR__) . '/services/adriagroup/billing/native.php';
+    adr_native_invoice_api(dirname(__DIR__), defined('COUNTRY') ? (string)COUNTRY : 'hu');
     $masters = readJson(MASTERS_FILE);
     if ($action === 'delete' && $id && canDo('masters')) {
         $masters = array_values(array_filter($masters, fn($m) => $m['id'] !== $id));
@@ -3548,6 +3551,7 @@ if ($action==='edit'||$action==='add'): ?>
 </div>
 <?php endif; ?>
 
+<?php if ($tab === 'masters' && isAdmin()) require dirname(__DIR__) . '/services/adriagroup/billing/panel.php'; ?>
 <?php
 // ══════════════════════════════════════════════════════════════════════════════
 // MUNKÁSOK

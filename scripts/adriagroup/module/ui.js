@@ -6,12 +6,12 @@
   const $ = (selector, root = document) => root.querySelector(selector);
   const state = {
     authenticated: false, configured: null, csrf: '', countries: [], country: '',
-    admins: [], moderators: [], settings: {}, mail: null, campaigns: [],
+    admins: [], moderators: [], settings: {}, mail: null, campaigns: [], websites: [],
     permissionCatalog: [], messages: [], staffLimits: { admin: 5, moderator: 15 },
     storage: 'files', sourceError: '', pendingDelete: null, campaignPreview: null,
     directPreview: null, mailTimer: null, staffTimer: null, settingsRevision: null, countryLoading: false
   };
-  const panels = ['management', 'mail', 'campaigns'];
+  const panels = ['management', 'mail', 'campaigns', 'billing'];
   const loading = $('#loading-state');
   const loginPanel = $('#login-panel');
   const workspace = $('#workspace');
@@ -131,7 +131,7 @@
     $('#country-live-status').textContent = selected ? (isLive(selected.live) ? 'ÉLES PIAC' : 'NEM ÉLES') : '';
     $('#storage-mode').textContent = state.storage === 'files' ? 'Védett fájltárolás · aktív' : `Védett tárolás · ${state.storage}`;
     const countryForm = $('#country-form');
-    if (selected && countryForm) {
+    if (selected && countryForm && !(countryForm.dataset.creating === selected.code)) {
       countryForm.elements.namedItem('country').value = selected.code;
       countryForm.elements.namedItem('code').value = selected.code;
       countryForm.elements.namedItem('code').readOnly = true;
@@ -439,12 +439,83 @@
       }, { country: selectedBefore });
       if (selectedBefore !== state.country || !state.authenticated) return;
       if (Array.isArray(result.countries)) state.countries = result.countries;
+      delete form.dataset.creating;
       const targetCountry = result.country ? text(typeof result.country === 'object' ? result.country.code : result.country) : code;
       renderCountries();
       $('#country-form').closest('details').open = false;
-      showToast('Az ország/márkabeállítás privát registrybe mentve. Ez nem teszi piacot élessé.');
+      showToast('Az ország mentve. Már választható; a Weboldal hozzáadása gombbal további oldalakat rendelhetsz hozzá.');
       if (targetCountry !== selectedBefore) await selectCountry(targetCountry);
     } catch (error) { showToast(`Az országbeállítás nem menthető: ${error.message}`, true); }
+    finally { setBusy(button, false); }
+  }
+  function resetSiteForm() {
+    const form = $('#site-form');
+    if (!form) return;
+    form.reset();
+    form.dataset.country = state.country;
+    $('#site-notice').textContent = `${countryInfo()?.label || state.country}: új weboldal menthető.`;
+  }
+  function renderWebsites() {
+    const root = $('#sites-list');
+    if (!root) return;
+    root.replaceChildren();
+    if (!state.authenticated) return;
+    if ($('#site-form').dataset.country !== state.country) resetSiteForm();
+    const websites = state.websites.filter(site => site.country === state.country);
+    if (!websites.length) root.append(element('p', 'field-note', 'Ebben az országban még nincs külön felvett weboldal. A meglévő országos admin és moderátorai ettől változatlanul működnek.'));
+    for (const site of websites) {
+      const card = element('article', 'data-panel');
+      card.style.overflowWrap = 'anywhere';
+      card.append(element('strong', '', site.name), element('p', '', site.url));
+      card.append(element('p', 'field-note', 'Mentett weboldal · a külön admin-/moderátorkapcsolat még nincs aktiválva.'));
+      for (const [url, label] of [[site.url, 'Weboldal megnyitása'], [site.admin_url, 'Adminfelület megnyitása']]) {
+        if (!url) continue;
+        try {
+          if (new URL(url).protocol !== 'https:') continue;
+          const link = element('a', 'button button-outline', label);
+          link.href = url; link.target = '_blank'; link.rel = 'noopener noreferrer';
+          card.append(link);
+        } catch (_) { /* Invalid persisted links are never made clickable. */ }
+      }
+      const edit = element('button', 'button button-outline', 'Weboldal szerkesztése');
+      edit.type = 'button';
+      edit.disabled = state.countryLoading;
+      edit.addEventListener('click', () => {
+        if (state.countryLoading || !state.authenticated || site.country !== state.country) return;
+        const form = $('#site-form');
+        for (const key of ['id', 'revision', 'name', 'url', 'admin_url']) form.elements.namedItem(key).value = text(site[key]);
+        form.dataset.country = state.country;
+        $('#site-notice').textContent = `Szerkesztés: ${site.name}`;
+        form.elements.namedItem('name').focus();
+      });
+      card.append(edit); root.append(card);
+    }
+  }
+  async function refreshWebsites() {
+    const country = state.country, csrf = state.csrf;
+    if (!state.authenticated || state.countryLoading) return;
+    const button = $('#refresh-sites'); setBusy(button, true);
+    try {
+      const result = await call('list-sites', null, { method: 'GET', country });
+      if (country !== state.country || csrf !== state.csrf || !state.authenticated) return;
+      state.websites = Array.isArray(result.websites) ? result.websites : [];
+      renderWebsites();
+      showToast('A weboldallista frissült. A kitöltött űrlapot megőriztük.');
+    } catch (error) { if (country === state.country) showToast(error.message, true); }
+    finally { setBusy(button, false); }
+  }
+  async function saveWebsite(event) {
+    event.preventDefault();
+    const form = event.currentTarget, country = state.country, csrf = state.csrf;
+    if (!state.authenticated || state.countryLoading || form.dataset.country !== country || !form.reportValidity()) return;
+    const button = form.querySelector('button[type="submit"]'); setBusy(button, true, 'Mentés…');
+    try {
+      const result = await call('save-site', { country, ...formObject(form) }, { country });
+      if (country !== state.country || csrf !== state.csrf || !state.authenticated) return;
+      state.websites = Array.isArray(result.websites) ? result.websites : [];
+      resetSiteForm(); renderWebsites();
+      showToast('A weboldal mentve, az ország listájában megjelent. A meglévő moderátorjogok nem változtak.');
+    } catch (error) { if (country === state.country) showToast(`A weboldal nem menthető: ${error.message}`, true); }
     finally { setBusy(button, false); }
   }
   async function sendBossMessage(event) {
@@ -469,6 +540,7 @@
   function renderAll() {
     if (!state.authenticated) return;
     renderCountries();
+    renderWebsites();
     renderPeople(state.admins, 'admin', 'admins-list', 'admin-count');
     renderPeople(state.moderators, 'moderator', 'moderators-list', 'moderator-count');
     renderSettings();
@@ -479,6 +551,8 @@
     $('#country-select').disabled = state.countryLoading;
     for (const control of $('#country-form').elements) control.disabled = state.countryLoading;
     $('#new-country').disabled = state.countryLoading;
+    if ($('#new-site')) $('#new-site').disabled = state.countryLoading;
+    for (const control of $('#site-form')?.elements || []) control.disabled = state.countryLoading;
     for (const control of document.querySelectorAll('#settings-form input,#settings-form textarea,#settings-form select,#settings-form button,#direct-form input,#direct-form textarea,#direct-form select,#direct-form button,#refresh-mail')) {
       control.disabled = state.configured !== true || state.countryLoading;
     }
@@ -606,6 +680,7 @@
       state.configured = data.configured === true;
       state.csrf = text(data.csrf);
       state.countries = Array.isArray(data.countries) ? data.countries : [];
+      state.websites = Array.isArray(data.websites) ? data.websites : [];
       renderBrandRail();
       state.country = text(data.country || state.countries[0]?.code);
       state.storage = text(data.storage || 'files');
@@ -635,8 +710,13 @@
   function showAuthenticated() {
     loginPanel.classList.toggle('is-hidden', state.authenticated);
     workspace.classList.toggle('is-hidden', !state.authenticated);
+    const invoicePanel = document.getElementById('adr-invoice-panel');
+    if (invoicePanel) invoicePanel.hidden = !state.authenticated;
     $('#logout-button').classList.toggle('is-hidden', !state.authenticated);
     if (!state.authenticated) {
+      state.websites = [];
+      $('#sites-list')?.replaceChildren();
+      resetSiteForm();
       stopMailPoll();
       stopStaffPoll();
       return;
@@ -701,11 +781,14 @@
     const country = countryInfo();
     const countryDirty = countryForm.code !== (country?.code || '') || countryForm.label !== (country?.label || '') ||
       countryForm.brand !== (country?.brand || '') || (!countryForm.country && Boolean(countryForm.code || countryForm.label || countryForm.brand));
-    return hasUnsavedSettings() || countryDirty || Boolean(campaign.subject || campaign.body || direct.to || direct.subject || direct.body);
+    const website = $('#site-form') ? formObject($('#site-form')) : {};
+    const savedSite = state.websites.find(site => site.id === website.id);
+    const siteDirty = ['name', 'url', 'admin_url'].some(key => text(website[key]) !== text(savedSite?.[key]));
+    return hasUnsavedSettings() || countryDirty || siteDirty || Boolean(campaign.subject || campaign.body || direct.to || direct.subject || direct.body);
   }
   async function selectCountry(code) {
     if (!state.authenticated || !code || code === state.country) return;
-    if (hasUnsavedWork() && !window.confirm('Nem mentett beállítás vagy levélszöveg van a képernyőn. Országváltáskor ez a munka elveszhet. Folytatod?')) return;
+    if (hasUnsavedWork() && !window.confirm('Nem mentett ország-/weboldaladat, beállítás vagy levélszöveg van a képernyőn. Országváltáskor ez a munka elveszhet. Folytatod?')) { $('#country-select').value = state.country; return; }
     const sequence = ++countrySequence;
     state.countryLoading = true;
     stopMailPoll();
@@ -717,6 +800,7 @@
       const result = await call('', null, { method: 'GET', country: code });
       if (sequence !== countrySequence) return;
       state.country = text(result.country || code);
+      state.websites = Array.isArray(result.websites) ? result.websites : [];
       state.countryLoading = false;
       state.configured = result.configured === true;
       showSourceError(result.source_error || '');
@@ -962,11 +1046,21 @@
   $('#country-form').addEventListener('submit', saveCountry);
   $('#new-country').addEventListener('click', () => {
     const form = $('#country-form');
+    $('#country-form').closest('details').open = true;
     form.reset();
+    form.dataset.creating = state.country;
     form.elements.namedItem('country').value = '';
     form.elements.namedItem('code').readOnly = false;
     form.elements.namedItem('code').focus();
   });
+  $('#new-site')?.addEventListener('click', () => {
+    $('#site-registry').open = true;
+    resetSiteForm();
+    $('#site-name').focus();
+  });
+  $('#site-form')?.addEventListener('submit', saveWebsite);
+  $('#cancel-site')?.addEventListener('click', resetSiteForm);
+  $('#refresh-sites')?.addEventListener('click', refreshWebsites);
   $('#account-form').addEventListener('submit', saveAccount);
   $('#cancel-account').addEventListener('click', () => $('#account-dialog').close());
   $('#boss-message-form').addEventListener('submit', sendBossMessage);

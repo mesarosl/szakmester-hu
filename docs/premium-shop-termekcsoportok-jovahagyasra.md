@@ -19,6 +19,14 @@ keretétől független, külön beállítható bérlési keretet választott.
 Ez a döntés nem határoz meg számszerű bérlési keretet, és nem állít
 elkészült feltöltőfelületet vagy éles működést.
 
+A későbbi részletes, nyolccsoportos munkaruházati javaslatot a tulajdonos
+nem fogadta el. Helyette saját, teljesen nagybetűs, **100 RENTAL + 110 SALE**
+tételes hozzáadó listát adott meg a `shop_product_groups` központi SQL-táblához,
+benne a **MUNKAVÉDELEM & RUHÁZAT** főblokkal. A szó szerinti lista a
+`scripts/shop-catalog/approved-210.json` fájlban található. Ez nem engedély
+az alábbi korábbi 425 termékcsoport törlésére. Az új adatcsomag elkészítése
+és tesztelése önmagában szintén nem bizonyít éles SQL-importot.
+
 ## Összesítés
 
 | Főcsoport | Köztes csoport | Termékcsoport |

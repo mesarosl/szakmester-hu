@@ -10,13 +10,15 @@ import { PUBLIC_REGISTRATIONS_PAUSED } from "./InfoStrip";
 
 const NAV_ITEMS = [
   { label: "Startseite", path: "/" },
-  { label: "Österreich", path: "/at" },
-  { label: "Deutschland", path: "/de" },
   { label: "Handwerker-Suche", path: "/meister" },
   { label: "Jobbörse", path: "/jobborse" },
+  { label: "Arbeitssuchende", path: "/arbeitssuchende" },
   { label: "Tipps & Tricks", path: "/tipps-tricks" },
-  { label: "Inserat aufgeben", path: "/inserat-aufgeben" },
   { label: "Kontakt", path: "/kontakt" },
+  { label: "Inserat aufgeben", path: "/inserat-aufgeben" },
+  { label: "Österreich", path: "/at" },
+  { label: "Deutschland", path: "/de" },
+  { label: "Gewerke", path: "/berufe" },
 ];
 
 const REG_OPTIONS = [
@@ -36,15 +38,15 @@ export function Navbar() {
   const navItems = country
     ? [
       { label: "Startseite", path: countryHome },
-      { label: "Gewerke", path: countryPath(country, "/categories") },
       { label: "Fachbetriebssuche", path: countryPath(country, "/masters-search") },
       { label: country === "at" ? "Aufträge & Jobs" : "Aufträge & Stellen", path: countryPath(country, "/jobs") },
       { label: "Arbeitssuchende", path: countryPath(country, "/worker-search") },
       { label: "Tipps & Tricks", path: countryPath(country, "/tips") },
-      { label: "Über uns", path: countryPath(country, "/about") },
       { label: "Kontakt", path: countryPath(country, "/contact") },
       { label: "Meisteranzeigen", path: `/${country}/meisteranzeigen` },
       { label: "Webshop", path: `/${country}/webshop` },
+      { label: "Gewerke", path: countryPath(country, "/categories") },
+      { label: "Über uns", path: countryPath(country, "/about") },
     ]
     : NAV_ITEMS;
   const [mobileOpen, setMobileOpen] = useState(false);

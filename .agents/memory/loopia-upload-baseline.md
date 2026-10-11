@@ -3,6 +3,14 @@ name: Loopia upload baseline
 description: Compare live PHP and frontend assets to the reviewed release baseline rather than assuming the current workspace is live.
 ---
 
+## Megszakított feltöltés nem atomi visszaállítás
+
+Egy shell-időkorlát miatt megszakadt FTPS-feltöltésnél a korábban sikeresen feltöltött fájlok fennmaradhatnak, akkor is, ha az egész parancs hibával zárul.
+
+**Why:** Egy hosszabb függőségfeltöltés időkorlát után részlegesen fennmaradt; a parancs eredménye önmagában nem mondta meg az éles állapotot.
+
+**How to apply:** Folytatás előtt a visszaellenőrzött feltöltési nyugtát és az aktuális éles fájlokat vedd alapul. Ne kezeld a hibás parancsot automatikus visszaállításként.
+
 ## Külön országos katalógusbelépők
 
 A Loopia PHP-kapujában található első szó szerinti `<head>` lehet idézőjeles hibaválasz, nem a rendes oldal belépője.

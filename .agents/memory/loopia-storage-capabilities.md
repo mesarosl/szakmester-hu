@@ -16,6 +16,15 @@ helyettesítéssel késznek tekinteni.
 **How to apply:** Új SQL-modul előtt ellenőrizd a tényleges éles kapcsolatot
 és a céladatbázist. A meglévő fájlos fiókokat ne alakítsd át automatikusan.
 
+Az éles PHP GD- és WebP-kódolása ellenőrzötten támogatott (2026-10-11).
+A képfeldolgozás támogatása nem bizonyít SQL-kategóriakapcsolatot.
+
+**Why:** A médiapipeline működhetett az éles szerveren, miközben a kért
+SQL-kategóriatár bekötése külön, igazolandó előfeltétel maradt.
+
+**How to apply:** Külön igazold a képfeldolgozó futtatókörnyezetet és az
+adatkapcsolatot; előkészített képfeldolgozásból ne állíts teljes piacindítást.
+
 **Why:** A kizárólag fejlesztői driverellenőrzésre alapozott új modul élesen elérhetetlenné vált. A meglévő adatbázisok cseréje nincs engedélyezve.
 
 **How to apply:** Új PHP-tároló kiválasztásakor élesen ellenőrizd a szükséges képességet. Az új mesterfiók-modul a fiókszolgáltatáshoz igazodó, zárolt és atomikusan mentett privát fájltárolót használ. Egy később megjelenő SQL-driver miatt ne válts automatikusan másik tárolóra: az üres második tároló adatvesztés látszatát és szétváló állapotot okozna. Tárolóváltás csak kifejezett, adatmegőrző migrációként történjen.
@@ -39,3 +48,18 @@ szervernevet tisztázd, ne a jelszót vagy az adattárolási formátumot cserél
 Források:
 - https://support.loopia.com/wiki/cannot-connect-to-mysql-externally/
 - https://support.loopia.com/wiki/connect-php-to-mysql/
+
+## Egy modul kapcsolata nem a teljes tárhely állapota
+
+Egy ADRIAGROUP- vagy más modulkonfiguráció hiánya nem bizonyítja,
+hogy a teljes szakmester.hu tárhelyen nincs más működő SQL-kapcsolat.
+Ne kérd a tulajdonostól a kapcsolat adatait pusztán egy modulpróba alapján.
+
+**Why:** A webshop SQL-importjánál az első ellenőrzés csak az ADRIAGROUP
+mentett kapcsolatára vonatkozott, nem az összes lehetséges központi kapcsolatra.
+
+**How to apply:** Előbb külön vizsgáld a meglévő alkalmazás kapcsolatforrását,
+a hozzáférhető éles konfigurációkat, a privát konfigurációs helyeket és
+az éles PHP környezeti kulcsainak meglétét, értékeik kiírása nélkül.
+Az ellenőrzés hatókörét pontosan mondd el; a fejlesztői kapcsolat nem
+helyettesít egy igazolt éles kapcsolatot.

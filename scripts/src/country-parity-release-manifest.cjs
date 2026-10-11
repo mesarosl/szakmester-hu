@@ -43,19 +43,31 @@ function underTmp(target) {
 
 function parseEntryAssets(html, description) {
   const found = { js: [], css: [] };
-  for (const match of html.matchAll(ENTRY_ATTRIBUTE)) {
+  // Public country entries also include the approved shared presentation
+  // scripts/styles. Those must remain byte-for-byte unchanged during a bundle
+  // promotion; they are not the React entry bundle.
+  for (const tag of html.matchAll(/<(?:script|link)\b[^>]*>/gi)) {
+   for (const match of tag[0].matchAll(ENTRY_ATTRIBUTE)) {
     const reference = match[3];
     const pathname = reference.split(/[?#]/, 1)[0];
     const extension = path.posix.extname(pathname).slice(1).toLowerCase();
     if (!["js", "css"].includes(extension)) continue;
+    if (/^\/(?:js|css|mirror\/js|mirror\/css)\/[\w.-]+\.(?:js|css)$/.test(pathname) ||
+        /^\/php\/(?:content-protection\/content-protection\.(?:js|css)|category-extension\/(?:glyphs|catalogue)\.js)$/.test(pathname)) {
+      continue;
+    }
     if (!/^\/assets\/[\w.-]+\.(?:js|css)$/i.test(reference)) {
       fail(`Unreviewed JavaScript/CSS entry reference in ${description}: ${reference}`);
+    }
+    if (/^<link\b/i.test(tag[0]) && /\brel\s*=\s*(["'])modulepreload\1/i.test(tag[0]) && extension === "js") {
+      continue;
     }
     if ((extension === "js" && match[1].toLowerCase() !== "src") ||
         (extension === "css" && match[1].toLowerCase() !== "href")) {
       fail(`JavaScript/CSS entry reference uses wrong HTML attribute in ${description}`);
     }
     found[extension].push(reference);
+   }
   }
   for (const type of ["js", "css"]) {
     if (found[type].length !== 1) fail(`Expected exactly one ${type.toUpperCase()} entry reference in ${description}`);

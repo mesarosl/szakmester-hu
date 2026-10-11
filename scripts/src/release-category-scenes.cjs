@@ -7,7 +7,7 @@ const sites=[['szakmester','szakmester.hu'],['fachmeister','fachmeister.eu'],['m
  ['masterbun','masterbun.ro'],['dobrymistrz','dobrymistrz.pl'],['werkbijons','werkbijons.eu'],
  ['mastrolavoro','mastrolavoro.it']];
 const sharedFiles=['css/category-scenes-slider.css','js/category-scenes-slider.js'];
-const version='category-scenes-eight-10';
+const version='category-scenes-eight-11';
 async function filesFor(dir){
  const folder='images/category-scenes/',manifest=JSON.parse(await fs.readFile('artifacts/'+dir+'/public/'+folder+'assets.json'));
  const images=new Set();
@@ -36,7 +36,8 @@ async function release(){
   if(live&&!selection)throw Error('Explicit --site country list required for live publication.');
   const selected=selection?sites.filter(([,host])=>selection.slice(7).split(',').includes(host)):sites.filter(([dir])=>dir!=='mastrolavoro');
   if(!selected.length||selection&&selection.slice(7).split(',').some(host=>!sites.some(([,known])=>host===known)))throw Error('Unknown country selection.');
-  if(selected.some(([dir])=>dir==='mastrolavoro'))throw Error('Italy remains prelaunch');
+  const cssOnly=process.argv.includes('--css-only');
+  if(selected.some(([dir])=>dir==='mastrolavoro')&&!cssOnly)throw Error('Italy remains prelaunch; only an explicit CSS-only update is allowed.');
  for(const [dir]of sites.filter(([dir])=>dir!=='mastrolavoro'))for(const file of sharedFiles){
   const dest='artifacts/'+dir+'/public/'+file,bytes=await fs.readFile('artifacts/szakmester/public/'+file);
   if(dir!=='szakmester'){await fs.mkdir(path.dirname(dest),{recursive:true});await fs.writeFile(dest,bytes)}
@@ -69,8 +70,8 @@ async function release(){
  }
  try{
    for(const [dir,host]of selected){
-   const allFiles=await filesFor(dir);
-   const releaseFiles=process.argv.includes('--layout-only')?sharedFiles:
+   const allFiles=cssOnly?[]:await filesFor(dir);
+   const releaseFiles=cssOnly?['css/category-scenes-slider.css']:process.argv.includes('--layout-only')?sharedFiles:
     process.argv.includes('--logic-only')?['js/category-scenes-slider.js']:allFiles;
    const root='/'+host+'/public_html/';
    console.log('Preparing existing root: '+host);
@@ -79,21 +80,22 @@ async function release(){
    const protectedHashes=new Map();
    for(const file of protectedPaths){const bytes=await optional(root+file);protectedHashes.set(file,bytes?hash(bytes):null)}
    console.log(host+': protected baseline captured.');
-   if(!process.argv.includes('--logic-only')){await c.ensureDir(root+'images/category-scenes');await c.cd('/')}
+   if(cssOnly){await c.list(root);await c.ensureDir(root+'css');await c.cd('/')}
+   else if(!process.argv.includes('--logic-only')){await c.ensureDir(root+'images/category-scenes');await c.cd('/')}
    for(const file of releaseFiles){phase=host+'/'+file;await deploy(root,file,await fs.readFile('artifacts/'+dir+'/public/'+file))}
-   const entries=(await c.list(root)).filter(f=>['index.html','index.php'].includes(f.name));
-   const manifest=JSON.parse(await fs.readFile('artifacts/'+dir+'/public/images/category-scenes/assets.json'));
+   const entries=cssOnly?[]:(await c.list(root)).filter(f=>['index.html','index.php'].includes(f.name));
+   const manifest=cssOnly?null:JSON.parse(await fs.readFile('artifacts/'+dir+'/public/images/category-scenes/assets.json'));
    for(const entry of entries)await deploy(root,entry.name,patchEntry(await download(c,root+entry.name),manifest));
    // Some native catalogs have a separate static directory entry, bypassing
    // the domain's root HTML. Patch only that existing landing, never details.
    const landing={masterbun:'categorii',dobrymistrz:'kategorie',werkbijons:'categorieen',mojmajstor:'zanati',fachmeister:'berufe'}[dir];
    const nativeEntries=[];
-   if(landing)for(const extension of ['html','php']){
+   if(landing&&!cssOnly)for(const extension of ['html','php']){
     const file=landing+'/index.'+extension,bytes=await optional(root+file);
     if(bytes){await deploy(root,file,patchEntry(bytes,manifest));nativeEntries.push(file)}
    }
    // Direct catalog views may not use root index.html.
-   const views=await c.list(root+'php/').catch(error=>{if(error.code===550)return [];throw error});
+   const views=cssOnly?[]:await c.list(root+'php/').catch(error=>{if(error.code===550)return [];throw error});
    for(const view of views.filter(file=>file.isFile&&/(?:category|catalog).*view\.php$/.test(file.name))){
     const file='php/'+view.name,bytes=await optional(root+file);
     if(bytes){await deploy(root,file,patchEntry(bytes,manifest));nativeEntries.push(file)}

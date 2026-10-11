@@ -5,7 +5,7 @@
   --scene-navy: #101f42;
   position: relative;
   left: 50%;
-  width: min(var(--platform-public-content-width, 1360px), calc(var(--category-scenes-page-width, 100vw) - 2 * var(--platform-public-content-gutter, clamp(16px, 2.4vw, 40px))));
+  width: var(--category-scenes-page-width, 100vw);
   max-width: none;
   margin: 25px 0 0;
   transform: translateX(-50%);

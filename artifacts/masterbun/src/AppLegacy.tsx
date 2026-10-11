@@ -20,9 +20,9 @@ const groups = catalogue.groups.map((group) => ({ ...group, entries: translatedP
 
 const navigation = [
   ["Acasă", "/"], ["Meșteri", "/mesteri"], ["Bursa de lucrări", "/bursa-de-lucrari"],
-  ["Caut loc de muncă", "/caut-loc-de-munca"], ["Categorii", "/categorii"], ["Sfaturi", "/sfaturi"],
-  ["Adaugă un anunț", "/adauga-anunt"], ["Anunțuri de la meșteri", "/anunturi-meseriasi"],
-  ["Publicitate", "/publicitate"], ["Magazin", "/magazin"], ["Contact", "/contact"],
+  ["Caut loc de muncă", "/caut-loc-de-munca"], ["Sfaturi", "/sfaturi"],
+  ["Contact", "/contact"], ["Anunțuri de la meșteri", "/anunturi-meseriasi"],
+  ["Magazin", "/magazin"], ["Categorii", "/categorii"], ["Adaugă un anunț", "/adauga-anunt"], ["Publicitate", "/publicitate"],
 ] as const;
 const legalLinks = [
   ["Termeni și condiții", "/termeni-si-conditii"], ["Confidențialitate", "/confidentialitate"],

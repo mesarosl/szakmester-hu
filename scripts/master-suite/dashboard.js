@@ -12,6 +12,7 @@
   let busy = false;
   let searchTimer = 0;
   let formDirty = false;
+  const categoryCache = new Map();
 
   const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
   const date = (epoch) => {
@@ -89,20 +90,124 @@
     const approved = Boolean(context?.verifiedMaster);
     const canManage = approved && Boolean(context?.maximalista);
     const actions = approved ? `<div class="sm-button-row">${canManage ? `<button class="sm-button secondary" type="button" data-action="product-edit" data-id="${esc(product.id)}">Szerkesztés</button>` : ""}${product.published ? `<button class="sm-button secondary" type="button" data-action="product-publish" data-id="${esc(product.id)}" data-published="false">Visszavonás</button>` : canManage ? `<button class="sm-button" type="button" data-action="product-publish" data-id="${esc(product.id)}" data-published="true">Közzététel</button>` : ""}<button class="sm-button danger" type="button" data-action="product-delete" data-id="${esc(product.id)}">Törlés</button></div>` : "";
-    return `<article class="sm-item"><div class="sm-item-top"><div><h3>${esc(product.title)}</h3><p>${esc(product.description || "Leírás nélkül")}</p><div class="sm-button-row"><span class="sm-pill">${type}</span><span class="sm-pill ${product.published ? "live" : "draft"}">${status}</span><span class="sm-pill ${product.available ? "live" : "unavailable"}">${product.available ? "Elérhető" : "Nem elérhető"}</span></div></div><span class="sm-price">${money(product.price)}${product.trade_type === "rental" ? "<small> / nap</small>" : ""}</span></div><p class="sm-meta">Frissítve: ${date(product.updatedAt)}</p>${actions}</article>`;
+     const images = Array.isArray(product.images) ? product.images : [];
+     const imageMarkup = images.length ? `<div class="sm-seller-images" aria-label="Hirdetés képei">${images.map((image) => `<img src="${esc(image.url)}" alt="${esc(image.name || product.title)}" loading="lazy">`).join("")}</div>` : "";
+     return `<article class="sm-item"><div class="sm-item-top"><div><h3>${esc(product.title)}</h3><p>${esc(product.description || "Leírás nélkül")}</p><div class="sm-button-row"><span class="sm-pill">${type}</span><span class="sm-pill ${product.published ? "live" : "draft"}">${status}</span><span class="sm-pill ${product.available ? "live" : "unavailable"}">${product.available ? "Elérhető" : "Nem elérhető"}</span></div></div><span class="sm-price">${money(product.price)}${product.trade_type === "rental" ? "<small> / nap</small>" : ""}</span></div>${imageMarkup}<p class="sm-meta">Frissítve: ${date(product.updatedAt)}</p>${actions}</article>`;
+  }
+
+  async function getCategories(tradeType) {
+    if (categoryCache.has(tradeType)) return categoryCache.get(tradeType);
+    const transactionType = tradeType === "rental" ? "RENTAL" : "SALE";
+    const request = fetch(`${endpoint}?action=categories&transaction_type=${transactionType}`, { credentials: "include", headers: { Accept: "application/json" } })
+      .then(async (response) => {
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || !data.ok) throw new Error(data.error || "A kategóriák most nem érhetők el.");
+        return Array.isArray(data.categories) ? data.categories : [];
+      })
+      .catch((error) => {
+        categoryCache.delete(tradeType);
+        throw error;
+      });
+    categoryCache.set(tradeType, request);
+    return request;
+  }
+
+  async function populateProductCategories(form, wantedKey = "") {
+    const select = form.querySelector("[data-category-select]");
+    const feedback = form.querySelector("[data-category-state]");
+    if (!select || !feedback) return;
+    form.querySelector("[data-category-retry]")?.remove();
+    const type = form.querySelector('[name="trade_type"]').value;
+    const categoryKeyExists = form.dataset.hasCategory === "true";
+    const photosExist = form.dataset.hasImages === "true";
+    const canUseLegacyFallback = context?.catalogRequired === false && !categoryKeyExists && !photosExist;
+    const setLegacyFallback = (enabled) => {
+      const categoryInput = form.querySelector("[data-category-select]");
+      const imageInput = form.querySelector('[name="images[]"]');
+      const categoryNotice = form.querySelector("[data-catalog-notice]");
+      form.dataset.legacyFallback = String(enabled);
+      if (enabled) {
+        categoryInput?.removeAttribute("required");
+        imageInput?.removeAttribute("required");
+        if (imageInput) imageInput.disabled = true;
+        if (categoryNotice) {
+          categoryNotice.className = "sm-notice warn sm-catalog-fallback";
+          categoryNotice.textContent = "Szöveges örökölt mód: az új kategória- és fotófeltöltési folyamat a központi SQL-kapcsolat beállítására vár. Most a meglévő szöveges hirdetésmezőket mentheted; kategóriát nem helyettesítünk kitalált listával.";
+        }
+      } else {
+        if (imageInput) imageInput.disabled = false;
+        if (categoryNotice) {
+          categoryNotice.className = "";
+          categoryNotice.textContent = "";
+        }
+        if (!form.dataset.editId || photosExist || categoryKeyExists) categoryInput?.setAttribute("required", "");
+        else categoryInput?.removeAttribute("required");
+        if ((!form.dataset.editId || photosExist || categoryKeyExists) && form.dataset.existingImages !== "true") imageInput?.setAttribute("required", "");
+        else imageInput?.removeAttribute("required");
+      }
+    };
+    const requestId = String(Number(select.dataset.requestId || 0) + 1);
+    select.dataset.requestId = requestId;
+    select.disabled = true;
+    select.innerHTML = `<option value="">Kategóriák betöltése…</option>`;
+    feedback.textContent = "Kategóriák betöltése…";
+    feedback.className = "sm-field-hint";
+    try {
+      const categories = await getCategories(type);
+      if (!select.isConnected || select.dataset.requestId !== requestId) return;
+      setLegacyFallback(canUseLegacyFallback && categories.length === 0);
+      const legacyWithoutCategory = form.dataset.legacyNoCategory === "true";
+      const options = categories.map((category) => `<option value="${esc(category.seed_key)}">${esc(category.name)}</option>`).join("");
+      select.innerHTML = `${legacyWithoutCategory ? `<option value="">Régi hirdetés — kategória nélkül</option>` : `<option value="">Válassz kategóriát</option>`}${options}`;
+      if (wantedKey && categories.some((category) => String(category.seed_key) === String(wantedKey))) select.value = wantedKey;
+      else if (legacyWithoutCategory && !wantedKey) select.value = "";
+      else select.value = "";
+      select.disabled = categories.length === 0 && !legacyWithoutCategory;
+      feedback.textContent = categories.length ? "A kategóriát a központi SQL-katalógus biztosítja." : "Ehhez a típushoz jelenleg nincs elérhető kategória.";
+    } catch (error) {
+      if (!select.isConnected || select.dataset.requestId !== requestId) return;
+      setLegacyFallback(canUseLegacyFallback);
+      select.innerHTML = `<option value="">Kategória nem érhető el</option>`;
+      select.disabled = true;
+      feedback.textContent = `A központi kategóriák nem érhetők el: ${error.message} A kitöltött mezők megmaradtak; próbáld újra később.`;
+      feedback.className = "sm-field-hint sm-category-error";
+      feedback.insertAdjacentHTML("afterend", `<button class="sm-button secondary" type="button" data-category-retry>Újrapróbálás</button>`);
+    }
+  }
+
+  function paintImagePreviews(form) {
+    const input = form.querySelector('[name="images[]"]');
+    const preview = form.querySelector("[data-image-preview]");
+    if (!input || !preview) return;
+    const selected = [...input.files];
+    const retained = form.dataset.existingImages === "true" && selected.length === 0;
+    if (!selected.length) {
+      preview.innerHTML = retained ? `<p class="sm-field-hint">A meglévő képek megmaradnak. Új képek kiválasztásával a teljes képsor lecserélhető.</p>` : `<p class="sm-field-hint">Válassz 1–3 JPG, JPEG vagy PNG képet (legfeljebb 8 MiB / kép).</p>`;
+      return;
+    }
+    preview.innerHTML = selected.map((file) => {
+      const objectUrl = URL.createObjectURL(file);
+      return `<figure><img src="${objectUrl}" alt="Kiválasztott kép: ${esc(file.name)}"><figcaption>${esc(file.name)}</figcaption></figure>`;
+    }).join("");
   }
 
   function productForm(product = null) {
     const editing = Boolean(product);
-    return `<form class="sm-form" data-form="product-save" data-edit-id="${editing ? esc(product.id) : ""}"><h3>${editing ? "Hirdetés szerkesztése" : "Új hirdetés"}</h3>
+    const photos = Array.isArray(product?.images) ? product.images : [];
+    const hasImages = photos.length >= 1 && photos.length <= 3;
+    const hasCategory = Boolean(product?.category_key || product?.categoryKey);
+    const photosExist = photos.length > 0;
+    return `<form class="sm-form" data-form="product-save" data-edit-id="${editing ? esc(product.id) : ""}" data-legacy-no-category="${editing && !hasCategory ? "true" : "false"}" data-existing-images="${hasImages ? "true" : "false"}" data-has-images="${photosExist ? "true" : "false"}" data-has-category="${hasCategory ? "true" : "false"}" data-legacy-fallback="false"><h3>${editing ? "Hirdetés szerkesztése" : "Új hirdetés"}</h3><div data-catalog-notice role="status"></div>
       <div class="sm-field"><label for="product-title">Megnevezés</label><input id="product-title" name="title" maxlength="180" required value="${esc(product?.title || "")}"></div>
       <div class="sm-field"><label for="product-description">Leírás</label><textarea id="product-description" name="description" maxlength="3000">${esc(product?.description || "")}</textarea></div>
       <div class="sm-row"><div class="sm-field"><label for="trade-type">Hirdetés típusa</label><select id="trade-type" name="trade_type"><option value="sale" ${product?.trade_type !== "rental" ? "selected" : ""}>Eladó termék</option><option value="rental" ${product?.trade_type === "rental" ? "selected" : ""}>Bérelhető gép/szerszám</option></select></div>
       <div class="sm-field"><label for="product-price" id="price-label">${product?.trade_type === "rental" ? "Napi díj (Ft)" : "Ár (Ft)"}</label><input id="product-price" name="price" type="number" min="0" step="1" inputmode="numeric" required value="${product ? esc(product.price) : ""}"></div></div>
+      <div class="sm-field"><label for="product-category">Kategória${editing && !hasCategory ? " (régi hirdetésnél nem kötelező)" : ""}</label><select id="product-category" name="category_key" data-category-select ${!editing || hasCategory ? "required" : ""}><option value="">Kategóriák betöltése…</option></select><span class="sm-field-hint" data-category-state role="status">A központi kategóriák betöltése…</span></div>
+      <div class="sm-field"><label for="product-images">Termékfotók${editing && hasImages ? " (megtarthatod vagy lecserélheted)" : ""}</label><input id="product-images" name="images[]" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" multiple ${!editing || (!hasImages && !(editing && !hasCategory && !photosExist)) ? "required" : ""} aria-describedby="product-image-help"><span class="sm-field-hint" id="product-image-help">${editing && hasImages ? "Ha új képeket választasz, 1–3 fájlt adj meg. A meglévő képek fájlválasztás nélkül megmaradnak." : editing && !hasCategory && !photosExist ? "Ez régi, kép nélküli hirdetés. Választhatsz 1–3 képet, vagy a kategória és képmező érintetlenül hagyásával szerkesztheted tovább." : "Legalább 1, legfeljebb 3 JPG/JPEG/PNG kép, legfeljebb 8 MiB fájlonként."}</span><div class="sm-image-preview" data-image-preview aria-live="polite"></div>${photosExist ? `<div class="sm-existing-images" aria-label="Jelenlegi képek">${photos.map((image) => `<img src="${esc(image.url)}" alt="${esc(image.name || product.title)}" loading="lazy">`).join("")}</div>` : ""}</div>
       <div class="sm-field"><label><input type="checkbox" name="available" ${product?.available !== false ? "checked" : ""}> Jelenleg elérhető</label><span class="sm-field-hint">Az elérhetőség a közzétételtől külön állapot.</span></div>
       <div class="sm-row"><div class="sm-field"><label for="public-name">Nyilvános név</label><input id="public-name" name="publicName" maxlength="120" required value="${esc(product?.publicName || context?.account?.name || "")}"></div>
       <div class="sm-field"><label for="public-phone">Nyilvános telefonszám</label><input id="public-phone" name="publicPhone" type="tel" maxlength="40" required value="${esc(product?.publicPhone || "")}"></div></div>
-      ${editing && product.published ? notice("warn", "A mentés módosítja a közzétett hirdetést; a rendszer a módosított hirdetést visszavonja. Mentés után újra közzé kell tenned.") : ""}
+       ${editing && product.published ? notice("warn", "A mentés módosítja a közzétett hirdetést; a rendszer a módosított hirdetést visszavonja. Mentés után újra közzé kell tenned.") : ""}
       <div class="sm-button-row"><button class="sm-button" type="submit">${editing ? "Módosítás mentése" : "Piszkozat létrehozása"}</button><button class="sm-button secondary" type="button" data-action="product-cancel">Mégse</button></div><div data-form-error></div></form>`;
   }
 
@@ -119,6 +224,11 @@
     tabs.forEach((tab) => tab.setAttribute("aria-selected", String(tab.dataset.tab === activeTab)));
     if (!context) return;
     panel.innerHTML = activeTab === "sos" ? sosView() : activeTab === "brigades" ? brigadesView() : productsView();
+    panel.querySelectorAll('form[data-form="product-save"]').forEach((form) => {
+      const product = context?.products?.find((item) => String(item.id) === form.dataset.editId);
+      populateProductCategories(form, product?.category_key || product?.categoryKey || "");
+      paintImagePreviews(form);
+    });
     if (panel.dataset.flash) {
       panel.insertAdjacentHTML("afterbegin", notice("success", panel.dataset.flash));
       delete panel.dataset.flash;
@@ -189,6 +299,86 @@
     }
   }
 
+  async function saveProduct(form, formData) {
+    if (busy) return;
+    const files = [...(form.querySelector('[name="images[]"]')?.files || [])];
+    const editing = Boolean(form.dataset.editId);
+    const legacyNoCategory = form.dataset.legacyNoCategory === "true";
+    const retainingThreeImages = form.dataset.existingImages === "true" && files.length === 0;
+    const legacyFallback = form.dataset.legacyFallback === "true";
+    if ((!legacyFallback && !editing && files.length < 1) || files.length > 3) {
+      showError("Legalább 1, legfeljebb 3 képet válassz ki.", form);
+      return;
+    }
+    for (const file of files) {
+      if (!/^image\/(jpeg|png)$/.test(file.type) || !/\.(jpe?g|png)$/i.test(file.name)) {
+        showError("Csak JPG, JPEG vagy PNG formátumú kép tölthető fel.", form);
+        return;
+      }
+      if (file.size > 8 * 1024 * 1024) {
+        showError(`A(z) „${file.name}” fájl nagyobb 8 MiB-nál.`, form);
+        return;
+      }
+    }
+    const categoryKey = String(formData.get("category_key") || "").trim();
+    const categoryRequired = !legacyFallback && (!editing || !legacyNoCategory || form.dataset.hasImages === "true");
+    if (categoryRequired && !categoryKey) {
+      showError("Válassz kategóriát a hirdetéshez.", form);
+      return;
+    }
+    const values = {
+      title: String(formData.get("title") || "").trim(),
+      description: String(formData.get("description") || "").trim(),
+      trade_type: String(formData.get("trade_type") || "sale"),
+      price: String(Number(formData.get("price"))),
+      available: formData.has("available") ? "true" : "false",
+      publicName: String(formData.get("publicName") || "").trim(),
+      publicPhone: String(formData.get("publicPhone") || "").trim(),
+      category_key: categoryKey
+    };
+    if (form.dataset.editId) values.id = form.dataset.editId;
+
+    // Legacy listings without a category or photos retain their original JSON save path.
+    const legacyEditable = editing && legacyNoCategory && form.dataset.hasImages !== "true";
+    if (((legacyFallback && !editing) || legacyEditable) && !categoryKey && !files.length) {
+      const legacyValues = { ...values, price: Number(values.price), available: values.available === "true" };
+      delete legacyValues.category_key;
+      await mutate({ action: "product-save", ...legacyValues }, editing ? "A hirdetés módosításai elmentve." : "A piszkozat létrejött.", form);
+      return;
+    }
+    if (!legacyFallback && !retainingThreeImages && files.length < 1) {
+      showError("Ehhez a hirdetéshez válassz 1–3 képet, vagy tartsd meg a meglévő képeket.", form);
+      return;
+    }
+    busy = true;
+    const submit = form.querySelector('button[type="submit"]');
+    const oldText = submit?.textContent;
+    if (submit) { submit.disabled = true; submit.textContent = "Feltöltés…"; }
+    try {
+      if (!context?.csrf) throw new Error("A biztonsági token nem érhető el. Töltsd újra a felületet.");
+      const body = new FormData();
+      Object.entries(values).forEach(([key, value]) => body.set(key, value));
+      files.forEach((file) => body.append("images[]", file, file.name));
+      const url = new URL(endpoint, window.location.href);
+      url.searchParams.set("action", "product-save");
+      const response = await fetch(url, {
+        method: "POST",
+        credentials: "include",
+        headers: { "X-CSRF-Token": context.csrf, Accept: "application/json" },
+        body
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data.ok) throw new Error(data.error || (response.status === 503 ? "A központi kategória-adatbázis nem érhető el. A hirdetés és a képek nem vesztek el; próbáld újra." : "A hirdetés vagy a képfeltöltés nem sikerült. A kitöltött adatok megmaradtak."));
+      panel.dataset.flash = editing ? "A hirdetés módosításai elmentve." : "A piszkozat létrejött.";
+      await refresh();
+    } catch (error) {
+      showError(error.message, form);
+    } finally {
+      busy = false;
+      if (submit?.isConnected) { submit.disabled = false; submit.textContent = oldText; }
+    }
+  }
+
   async function searchMasters(query) {
     const resultBox = panel.querySelector("#master-search-results");
     if (!resultBox || query.length < 2) {
@@ -228,9 +418,7 @@
     } else if (form.dataset.form === "brigade-create") {
       mutate({ action: "brigade-create", name: String(formData.get("name") || "").trim() }, "A brigád létrejött.", form);
     } else if (form.dataset.form === "product-save") {
-      const payload = { action: "product-save", title: String(formData.get("title") || "").trim(), description: String(formData.get("description") || "").trim(), trade_type: formData.get("trade_type"), price: Number(formData.get("price")), available: formData.has("available"), publicName: String(formData.get("publicName") || "").trim(), publicPhone: String(formData.get("publicPhone") || "").trim() };
-      if (form.dataset.editId) payload.id = form.dataset.editId;
-      mutate(payload, form.dataset.editId ? "A hirdetés módosításai elmentve." : "A piszkozat létrejött.", form);
+      saveProduct(form, formData);
     }
   });
 
@@ -243,10 +431,23 @@
   });
 
   panel.addEventListener("change", (event) => {
+    if (event.target.matches('[name="images[]"]')) {
+      const form = event.target.closest('form[data-form="product-save"]');
+      const files = [...event.target.files];
+      if (files.length && files.length !== 3) {
+        event.target.setCustomValidity("Pontosan 3 képet válassz ki.");
+        event.target.reportValidity();
+      } else {
+        event.target.setCustomValidity("");
+      }
+      if (form) paintImagePreviews(form);
+    }
     formDirty = true;
     if (event.target.id === "trade-type") {
       const label = panel.querySelector("#price-label");
       if (label) label.textContent = event.target.value === "rental" ? "Napi díj (Ft)" : "Ár (Ft)";
+      const form = event.target.closest('form[data-form="product-save"]');
+      if (form) populateProductCategories(form);
     }
   });
 
@@ -254,6 +455,15 @@
     const button = event.target.closest("[data-action]");
     if (!button) return;
     const action = button.dataset.action;
+    if (button.hasAttribute("data-category-retry")) {
+      const form = button.closest('form[data-form="product-save"]');
+      const type = form?.querySelector('[name="trade_type"]')?.value;
+      if (form && type) {
+        button.remove();
+        populateProductCategories(form, form.dataset.editId ? (context.products.find((item) => String(item.id) === form.dataset.editId)?.category_key || context.products.find((item) => String(item.id) === form.dataset.editId)?.categoryKey || "") : "");
+      }
+      return;
+    }
     if (action === "retry") { context = null; panel.innerHTML = `<div class="sm-loader"><div class="sm-skeleton"></div></div>`; await refresh(); return; }
     if (action === "product-cancel") { render(); return; }
     if (action === "logout") {
@@ -271,6 +481,11 @@
       const formMarkup = productForm(product);
       const firstList = panel.querySelector(".sm-list");
       if (firstList) firstList.insertAdjacentHTML("beforebegin", formMarkup);
+      const form = panel.querySelector('form[data-form="product-save"]');
+      if (form) {
+        populateProductCategories(form, product.category_key || product.categoryKey || "");
+        paintImagePreviews(form);
+      }
       panel.querySelector("#product-title")?.focus();
       return;
     }

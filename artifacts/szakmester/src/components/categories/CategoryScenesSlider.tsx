@@ -37,7 +37,7 @@ export function CategoryScenesSlider() {
     );
     updateViewport();
     window.addEventListener("resize", updateViewport);
-    const stylesheet = `${base}css/category-scenes-slider.css?v=category-scenes-eight-9`;
+    const stylesheet = `${base}css/category-scenes-slider.css?v=category-scenes-eight-11`;
     if (!document.querySelector('link[data-category-scenes-style]')) {
       const link = document.createElement("link");
       link.rel = "stylesheet";

@@ -90,15 +90,26 @@ try {
     if (isset($input['country']) && $input['country']!==$country) throw new InvalidArgumentException('Az országazonosítók nem egyeznek.');
     if ($action==='') {
         $countries=$nexus->countries();
-        adr_reply(['ok'=>true,'authenticated'=>true,'configured'=>true,'storage'=>'files','csrf'=>$_SESSION['csrf'],'countries'=>$countries]+$nexus->state($country));
+        adr_reply(['ok'=>true,'authenticated'=>true,'configured'=>true,'storage'=>'files','csrf'=>$_SESSION['csrf'],'countries'=>$countries,'websites'=>$nexus->websites($country)]+$nexus->state($country));
     }
     if ($action==='mail-counter') {
         session_write_close(); adr_reply(['ok'=>true]+$nexus->counter($country));
     }
     if ($action==='campaigns' && $method==='GET') adr_reply(['ok'=>true,'campaigns'=>$nexus->campaignList($country)]);
     if ($action==='staff-state' && $method==='GET') adr_reply(['ok'=>true]+$nexus->source($country));
+    if ($action==='list-sites' && $method==='GET') adr_reply(['ok'=>true,'country'=>$country,'websites'=>$nexus->websites($country)]);
+    if ($action==='invoice-list' && $method==='GET') {
+        require_once dirname(__DIR__).'/billing/actions.php';
+        adr_reply(adr_invoice_action(dirname($private,2),$country,$action,[]) + ['csrf'=>$_SESSION['csrf']]);
+    }
     if ($method!=='POST') adr_reply(['ok'=>false,'error'=>'A módosításhoz POST szükséges.'],405);
+    if ($action==='invoice-send') {
+        session_write_close();
+        require_once dirname(__DIR__).'/billing/actions.php';
+        adr_reply(adr_invoice_action(dirname($private,2),$country,$action,$input));
+    }
     if ($action==='save-country') adr_reply(['ok'=>true]+$nexus->saveCountry($input));
+    if ($action==='save-site') adr_reply(['ok'=>true]+$nexus->saveWebsite($country,$input));
     if (in_array($action,['save-account','set-account-active','boss-message'],true))
         adr_reply(['ok'=>true]+$nexus->source($country,$action,$input));
     if ($action==='save-settings') {

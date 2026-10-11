@@ -12,6 +12,13 @@ require_once is_file(__DIR__ . '/SloganEngine.php')
 
 final class LogoFactory
 {
+    /** Separate product pipeline; print logos retain their existing format and quality. */
+    public static function productImages(array $files,string $directory,string $type,string $category,string $title): array
+    {
+        require_once __DIR__.'/PremiumShopMedia.php';
+        return PremiumShopMedia::uploads($files,$directory,$type,$category,$title);
+    }
+
     public const VERSION = 7;
     public const WIDTH = 4200;
     public const DPI = 300;

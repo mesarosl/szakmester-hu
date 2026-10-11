@@ -1,0 +1,97 @@
+{
+  "target_host": "szakmester.hu",
+  "table": "master_b2b_categories",
+  "expected_categories": 60,
+  "blocks": [
+    {
+      "main_block": "ALKALMAZOTTAK & BRIGÁDOK",
+      "ad_type": "team",
+      "categories": [
+        "SEGÉDMUNKÁS KERESÉSE",
+        "BETANÍTOTT MUNKÁS JELENTKEZÉSE",
+        "ÉPÍTŐIPARI ALVÁLLALKOZÓ",
+        "GENERÁLKIVITELEZŐ PARTNER",
+        "ÁCS BRIGÁD",
+        "KŐMŰVES BRIGÁD",
+        "VILLANYBRIGÁD COHESION",
+        "BURKOLÓ SZAKEMBER",
+        "DISZPÉCSER MUNKATÁRS",
+        "TEHERAUTÓ SOFŐR (C+E)",
+        "FURGONSOFŐR (B)",
+        "NEMZETKÖZI FUTÁR",
+        "SZEZONÁLIS IDÉNYMUNKÁS",
+        "SOS KIVÁLTÓ BRIGÁD",
+        "TALAJMUNKÁS CSAPAT"
+      ]
+    },
+    {
+      "main_block": "SÜRGŐS ÉPÍTŐIPARI MUNKAGÉPEK",
+      "ad_type": "tools",
+      "categories": [
+        "KOTRÓGÉP KEZELŐVEL",
+        "BOBKAT BÉRLESE MUNKÁRA",
+        "DARUS KOCSI RENT",
+        "AUTÓMENTŐ ÉS LAWETA SEGÍTSÉG",
+        "KONTÉNERES SITT SZÁLLÍTÁS",
+        "FALHORONYMARÓ ESZKÖZ",
+        "HIDRAULIKUS BONTÓKALAPÁCS",
+        "IPARI ÁLLVÁNYZAT TELEPÍTÉSSEL",
+        "TELESZKÓPOS RAKODÓGÉP",
+        "ÚTTHENGER TALAJMUNKÁRA",
+        "KOMPRESSZOROS MEGRENDELÉS",
+        "NAGY TELJESÍTMÉNYŰ GENERÁTOR",
+        "ZAGYSZIVATTYÚ ÁRADÁSHOZ",
+        "HELIKOPTERES ALJZATSIMÍTÁS",
+        "PROFI LÉZERES SZINTEZŐ"
+      ]
+    },
+    {
+      "main_block": "MUNKÁSSZÁLLÁS & LOGISZTIKA",
+      "ad_type": "accommodation",
+      "categories": [
+        "SÜRGŐS MUNKÁSSZÁLLÁS",
+        "BRIGÁD SZÁLLÁS (10+ FŐ)",
+        "OLCSÓ ALBÉRLET SZAKIKNAK",
+        "KONTAKT HÁZAK TEREPMUNKÁRA",
+        "MUNKÁSVONAT ÉS BUSZ JÁRAT",
+        "APARTMAN KIKÜLDETÉSHEZ",
+        "MUNKÁSKONTÉNER BÉRLESE",
+        "ŐRZÖTT TELEPHELYI SZÁLLÁS",
+        "CSAPATOS SZÁLLÁS FOGLALÁS",
+        "IDEIGLENES LAKÓKOCSI TEREPEN"
+      ]
+    },
+    {
+      "main_block": "TELEPHELYEK, IRODÁK & RAKTÁRAK",
+      "ad_type": "premises",
+      "categories": [
+        "IPARI RAKTÁR BÉRLESE",
+        "ZÁRT TELEPHELY KERESÉSE",
+        "MŰHELYNEK ALKALMAS HELYISÉG",
+        "BELVÁROSI IRODA CÉGEKNEK",
+        "KÖZÖS MŰHELYHASZNÁLAT",
+        "LOGISZTIKAI LERAKAT",
+        "ŐRZÖTT PARKOLÓ TEHERAUTÓKNAK",
+        "SZOFTVERFEJLESZTŐ STÚDIÓ",
+        "BEMUTATÓTEREM WEBSHOPNAK",
+        "KÜLTÉRI ANYAGTÁROLÓ PLACC"
+      ]
+    },
+    {
+      "main_block": "CÉGES KÖNYVELÉS, JOG & FINANSZÍROZÁS",
+      "ad_type": "business",
+      "categories": [
+        "PROFI CÉGES KÖNYVELŐ",
+        "ADÓTANÁCSADÓ ÉPÍTŐIPARRA",
+        "PÁLYÁZATÍRÓ ÉS FINANSZÍROZÁS",
+        "CÉGES JOGÁSZ ÉS ÜGYVÉD",
+        "ALVÁLLALKOZÓI SZERZŐDÉSKÖTÉS",
+        "SZÁMLÁZÁSI ÉS JOGI SEGÍTSÉG",
+        "MUNKAÜGYI JOGÁSZ",
+        "KÖNYVVIZSGÁLÓ KFT",
+        "NEMZETKÖZI ADÓZÁSI SZAKÉRTŐ",
+        "SZABADALMI ÉS VÉDJEGY JOGÁSZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+🚨 COMPULSORY GLOBAL INJECTION: DEPLOY MULTI-DOMAIN INVOICE PIPELINE TO SUPERADMIN & ADRIAGROUP CORES
+Do not alter the jobseeker slide components. You must APPEND the automated Approval Timestamp and the interactive Invoice Status Engine strictly across ALL host countries inside both the Main Admin Panel and the centralized `admin/adriagroup-nexus.php` SuperAdmin interface.
+
+STRICT MULTI-COUNTRY BILLING LAWS TO ENFORCE:
+
+1. GLOBAL DATABASE INTEGRATION:
+- Ensure the columns `approved_at` DATETIME NULL and `invoice_status` ENUM('red', 'green') DEFAULT 'red' are appended globally across all regional contractor advertisement tables.
+- This automated tracking applies strictly to paid contractor ads across all 18 multi-domain nodes (SZAKMESTER, BERABER, ECHIPAPRO, MASTERBUN, MANITASPRO, MOJMAJSTOR, FACHMEISTER, WERBIJON) and must be completely hidden from free worker profiles.
+
+2. ADRIAGROUP NEXUS UI INTEGRATION (MINDEN ORSZÁGBA):
+- Inside the centralized ADRIAGROUP Dashboard, when viewing the specific master advertisement rows sorted by country code, render the interactive [SZÁMLA PIROS] and [SZÁMLA ZÖLD] control buttons:
+  * RED STATE: If `invoice_status` = 'red', display an alert action button labeled: "📥 SZÁMLA KIADÁSA (PIROS)".
+  * GREEN STATE: When clicked, execute an instant AJAX query to set status = 'green' and morph the button layout into a solid emerald badge labeled: "🟢 KISZÁMLÁZVA (ZÖLD)".
+
+3. MULTI-LANGUAGE INTENT LOOPIA SMTP ROUTING:
+Upon clicking the "SZÁMLA KIADÁSA" trigger on any international ad context, the automated background PHPMailer script must compile the specific localized corporate data and send it directly to 'szamla@szakmester.hu' with a Carbon-Copy (CC) to the master's secondary email address.
+- Every outgoing invoice email must enforce our strict FULL UPPERCASE corporate header styling with these explicit details:
+  * SUBJECT: "ADRIA GROUP BILLING - HIVATALOS REKLÁM SZÁMLA ADATOK - [ACTIVE_COUNTRY_CODE] - [COMPANY_NAME]"
+  * REKLÁM KEZDETE (Ad Approval Date): The exact timestamp from `approved_at`.
+  * REKLÁM VÉGE (Ad Expiration Date): The computed contract expiration date.
+  * CÉG HIVATALOS ADATAI: Dynamically pull the exact registration credentials (`company_name`, local tax number, business registration number, and billing address) submitted by that specific foreign or domestic master during setup.
+
+Execute this multi-domain financial automation patch immediately across the core production repository loops. Ensure all country hooks are fully active.

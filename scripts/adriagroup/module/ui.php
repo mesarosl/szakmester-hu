@@ -50,21 +50,39 @@ $escapedAssetPrefix = htmlspecialchars($assetPrefix, ENT_QUOTES | ENT_SUBSTITUTE
       <label for="country-select">Összes ország közül választás</label>
       <select id="country-select" aria-label="Ország kiválasztása"></select>
     </div>
-    <details class="country-registry data-panel">
-      <summary>Ország- és márkaregister szerkesztése</summary>
+    <div class="country-form-actions" style="margin:16px 0">
+      <button class="button button-primary" id="new-country" type="button">Új ország hozzáadása</button>
+      <button class="button button-outline" id="new-site" type="button">Új weboldal hozzáadása</button>
+    </div>
+    <details class="country-registry data-panel" id="country-registry">
+      <summary>Országadatok szerkesztése / új ország mentése</summary>
       <p class="field-note">Új ország hozzáadása kizárólag privát beállításjegyzék-bejegyzés. Nem indít piacot és nem kapcsol natív staff-forrást.</p>
       <form id="country-form" class="country-form">
         <input type="hidden" name="country">
         <div class="field"><label for="country-code">Országkód</label><input id="country-code" name="code" maxlength="12" required placeholder="hu" autocapitalize="none"></div>
         <div class="field"><label for="country-label">Megjelenített ország-/piacnév</label><input id="country-label" name="label" maxlength="100" required></div>
-        <div class="field"><label for="country-brand">Márkanév</label><input id="country-brand" name="brand" maxlength="100" required></div>
-        <div class="country-form-actions"><button class="button button-primary" type="submit">Országbeállítás mentése</button><button class="button button-outline" id="new-country" type="button">Új ország regisztrálása</button></div>
+        <div class="field"><label for="country-brand">Alapértelmezett oldal-/márkanév (opcionális)</label><input id="country-brand" name="brand" maxlength="100"></div>
+        <div class="country-form-actions"><button class="button button-primary" type="submit">Országbeállítás mentése</button></div>
+      </form>
+    </details>
+    <details class="data-panel" id="site-registry">
+      <summary>Weboldalak a kiválasztott országban</summary>
+      <p class="field-note">Egy országhoz több weboldalt is felvehetsz, a későbbi oldalakat is előre mentheted. A bejegyzés önmagában nem indít weboldalt és nem ad a moderátoroknak új hozzáférést; a meglévő jogosultságok megmaradnak.</p>
+      <p id="site-notice" role="status"></p>
+      <div id="sites-list"></div>
+      <form id="site-form" class="country-form" style="margin-top:16px">
+        <input type="hidden" name="id"><input type="hidden" name="revision">
+        <div class="field"><label for="site-name">Weboldal neve</label><input id="site-name" name="name" maxlength="120" required></div>
+        <div class="field"><label for="site-url">Weboldal címe</label><input id="site-url" name="url" maxlength="512" required placeholder="https://ujoldal.hu" autocapitalize="none"></div>
+        <div class="field"><label for="site-admin-url">Adminfelület címe (opcionális)</label><input id="site-admin-url" name="admin_url" maxlength="512" placeholder="https://ujoldal.hu/admin/" autocapitalize="none"></div>
+        <div class="country-form-actions"><button class="button button-primary" type="submit">Weboldal mentése</button><button class="button button-outline" id="cancel-site" type="button">Új bejegyzés / szerkesztés megszakítása</button><button class="button button-outline" id="refresh-sites" type="button">Weboldallista frissítése</button></div>
       </form>
     </details>
     <nav class="section-nav" aria-label="Vezérlőpult nézetek">
       <button type="button" class="nav-tab is-active" data-view="management">Felügyelet <span>01</span></button>
       <button type="button" class="nav-tab" data-view="mail">Postafiók és jogi szöveg <span>02</span></button>
       <button type="button" class="nav-tab" data-view="campaigns">Küldemények <span>03</span></button>
+      <button type="button" class="nav-tab" data-view="billing">Számlázás <span>04</span></button>
     </nav>
     <div id="global-message" class="form-message is-hidden" role="status"></div>
 
@@ -147,6 +165,16 @@ $escapedAssetPrefix = htmlspecialchars($assetPrefix, ENT_QUOTES | ENT_SUBSTITUTE
     </section>
   </section>
 
+  <section class="view-panel is-hidden" id="view-billing" data-panel="billing">
+    <section id="adr-invoice-panel" data-mode="nexus" class="data-panel" hidden style="margin:24px;padding:20px;border:1px solid #888">
+      <h2>Számlázás — tulajdonosi helyettesítés</h2>
+      <p>Az országos alkalmazások és saját számlázási felületeik megmaradnak. Tulajdonosként innen is intézheted a kiválasztott ország számlázását, az országos főadmin belépése és jogosultságainak megváltoztatása nélkül.</p>
+      <p>A fenti országválasztó a központi jegyzéket használja, így a később felvett országok is kiválaszthatók. A felvétel önmagában nem kapcsol számlázási adatforrást és nem indít weboldalt. Több helyi weboldal külön számlázási forrását külön, igazoltan kell bekötni.</p>
+      <p>Fizetős mester-adatlapok: a zöld jelzés SMTP-átvételt igazol, nem számlakiállítást vagy fizetést. Ingyenes munkakeresők nem jelennek meg.</p>
+      <button type="button" id="adr-invoice-refresh" class="button button-primary">Számlázási adatok betöltése / frissítése</button>
+      <p id="adr-invoice-notice" role="status"></p><div id="adr-invoice-rows"></div>
+    </section>
+  </section>
   <section class="loading-state" id="loading-state"><span class="loader-line"></span><span>Kapcsolódás a vezérlőpulthoz…</span></section>
   <div class="toast-region" id="toast-region" aria-live="assertive"></div>
   <footer class="page-footer"><span>ADRIAGROUP <i>—</i> PRIVÁT TULAJDONOSI FELÜLET</span><span>CONTROL / <b>01</b></span></footer>
@@ -193,4 +221,5 @@ $escapedAssetPrefix = htmlspecialchars($assetPrefix, ENT_QUOTES | ENT_SUBSTITUTE
     <div class="form-message is-hidden" id="account-message" role="alert"></div>
   </form>
 </dialog>
-<script src="<?= $escapedAssetPrefix ?>module/ui.js?v=nexus-team-20261010b" defer></script>
+<script src="<?= $escapedAssetPrefix ?>module/ui.js?v=nexus-billing-tab-20261011" defer></script>
+<script src="<?= $escapedAssetPrefix ?>billing/panel.js?v=invoice-owner-tab-20261011" defer></script>

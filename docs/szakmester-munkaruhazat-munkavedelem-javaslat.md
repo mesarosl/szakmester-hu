@@ -11,6 +11,12 @@
 
 ## Részletes kategóriajavaslat – még nincs jóváhagyva
 
+**A tulajdonos ezt a részletes javaslatot nem fogadta el.** Helyette teljes,
+210 tételes SALE/RENTAL kategóriacsomagot adott meg, benne a
+**MUNKAVÉDELEM & RUHÁZAT** főblokkal. Az alábbi táblázat kizárólag a
+korábbi javaslat történeti rögzítése, nem használható jóváhagyott seedként.
+A teljes új forrás: `scripts/shop-catalog/approved-210.json`.
+
 | Köztes csoport | Termékcsoportok |
 | --- | --- |
 | Munkafelsők | Munkapólók; munkaingek; munkapulóverek; munkamellények |

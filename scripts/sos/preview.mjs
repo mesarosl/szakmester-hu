@@ -38,7 +38,9 @@ export function sosPreviewBridge() {
       process.once('exit',()=>child.kill());
       server.middlewares.use((req,res,next)=>{
         const target=(req.url||'').slice(base.length);
-         if (!/^\/(?:sos-mentoszolgalat\.php|php\/(?:sos(?:-fixture)?|master-suite)\.php|master\/dashboard\.php|premium-shop\/index\.php|admin\/logo-media-preview\.php)(?:\?|$)/.test(target)) return next();
+         if (/^\/php\/master-ads\.php(?:\?|$)/.test(target) && req.method === 'GET'
+           && !['categories','context'].includes(new URL(target,'http://preview').searchParams.get('action'))) return next();
+         if (!/^\/(?:sos-mentoszolgalat\.php|php\/(?:sos(?:-fixture)?|master-suite|master-ads)\.php|master\/dashboard\.php|premium-shop\/(?:index|product|image)\.php|admin\/logo-media-preview\.php)(?:\?|$)/.test(target)) return next();
         // Preserve origin validation at the public proxy boundary.
         if (req.method==='POST' && req.headers.origin) {
           const originHost=new URL(req.headers.origin).hostname;

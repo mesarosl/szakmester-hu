@@ -3,6 +3,15 @@ name: Országos közös UI ellenőrzése
 description: A közös felület fordítási ellenőrzése, a lapozó CSS-sorrendje és a regisztrációs szünet közvetlen útvonalai.
 ---
 
+## Teljes országos egyezés bizonyítása
+
+Az „országos tükör” elnevezés, sikeres feltöltési bizonylat vagy azonos slider nem bizonyítja, hogy az országos alkalmazás minden oldala és funkciója az eredeti magyar felépítést használja.
+
+**Why:** A lengyel oldal korábbi tükörpublikáció mellett is külön, egyszerűsített információs alkalmazás maradt. A tulajdonos ismételten teljes, országra igazított egyezést kért, nem egyetlen vizuális blokk javítását.
+
+**How to apply:** A ténylegesen éles alkalmazást, útvonalakat, keresőket, fiókfolyamatokat és admint külön ellenőrizd. A betöltött modulok listája csak forráshivatkozási bizonyíték; a részleges felületi javítást soha ne nevezd teljes országos helyreállításnak.
+
+
 A közös országos felület változását ne tekintsd ellenőrzöttnek pusztán a levélprojekt típusellenőrzése vagy a Vite build sikere alapján. Előbb a közös könyvtár deklarációit kell újraépíteni, utána a fogyasztókat ellenőrizni és legalább a változott állapotot megjeleníteni.
 
 **Why:** Régi deklarációkkal a kötelező főoldali mező hiánya átment a korábbi ellenőrzésen, de a német országoldal futás közben összeomlott.

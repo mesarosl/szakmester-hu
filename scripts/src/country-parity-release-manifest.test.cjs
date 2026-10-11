@@ -57,6 +57,28 @@ test("entry promotion refuses a non-baseline bundle before altering live HTML", 
   );
 });
 
+test("existing shared presentation assets survive exact bundle promotion", () => {
+  const oldAssets = { js: "/assets/app-oldhash.js", css: "/assets/app-oldhash.css" };
+  const newAssets = { js: "/assets/app-newhash.js", css: "/assets/app-newhash.css" };
+  const original = '<link rel="stylesheet" href="/css/master-finder-slider.css?v=4">'
+    + '<script defer src="/js/platform-shell-v1.js?v=5"></script>'
+    + '<script src="/php/content-protection/content-protection.js"></script>'
+    + '<link rel="modulepreload" href="/assets/lazy-chunk.js">'
+    + `<link rel="stylesheet" href="${oldAssets.css}"><script type="module" src="${oldAssets.js}"></script>`;
+  const updated = replaceEntryAssets(original, oldAssets, newAssets, "live shared fixture");
+  assert.equal(updated, original.replace(oldAssets.js, newAssets.js).replace(oldAssets.css, newAssets.css));
+  assert.deepEqual(parseEntryAssets(updated, "promoted fixture"), newAssets);
+});
+
+test("unreviewed asset paths remain forbidden", () => {
+  const entry = '<link rel="stylesheet" href="/assets/main.css"><script src="/assets/main.js"></script>';
+  for (const extra of [
+    '<script src="/admin/private.js"></script>',
+    '<script src="/js/../private.js"></script>',
+    '<script src="https://other.test/injected.js"></script>',
+  ]) assert.throws(() => parseEntryAssets(entry + extra, "unsafe fixture"), /Unreviewed/);
+});
+
 test("WerkBijOns manifest tracks exactly the reviewed root and route entry scope", () => {
   assert.equal(allowedStaticRoutes.length, 22);
   assert.equal(new Set(allowedStaticRoutes).size, 22);

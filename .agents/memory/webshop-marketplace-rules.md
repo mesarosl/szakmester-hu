@@ -30,11 +30,29 @@ főcsoportba kerül, a korábbi öt főcsoport mellé.
 A hatodik főcsoport részletes kategórianeveit külön egyeztesd; a főcsoport
 jóváhagyása nem bármilyen további kategória automatikus jóváhagyása.
 
+A tulajdonos elvetette a később bemutatott nyolccsoportos munkaruházati
+javaslatot, és saját, hozzáadó SALE/RENTAL listát adott meg helyette.
+A kategórianevek teljes nagybetűs írásmódja és a megadott nevek szó szerinti
+megőrzése kötelező; a szokatlan gép- vagy termékneveket ne javítsd át
+önkényesen. A munkavédelmi főblokk neve ebben a listában
+„MUNKAVÉDELEM & RUHÁZAT”.
+
+**Why:** A tulajdonos a „Módosítanám a felosztást” választ jelölte, és a saját
+teljes felsorolásának éles SQL-be történő APPEND importját kérte.
+
+**How to apply:** Az elvetett javaslat nem jóváhagyott taxonómia. A nagybetűs
+katalógus az értékesítést SALE, a bérlést RENTAL szerint különítse el.
+A korábban jóváhagyott kategóriák törlésére és a bejelentkezési sémák
+módosítására ez a kérés nem ad engedélyt.
+
 A termékekhez név, beilleszthető leírás, típus, méretek, színek, új ár,
 régi ár, készlet, jótállási tájékoztatás, szállító, szállítási díj és érkezési
-információ szükséges. A tulajdonos öt képet és nem kötelező belinkelt videót kért.
+információ szükséges. A tulajdonos a későbbi kötelező médiapipeline-utasításban
+legfeljebb három termékképre módosította a korábbi öt képes igényt.
+A nem kötelező belinkelt videó igényét nem vonta vissza.
 
 **Why:** Részletes, az Amazonon megszokott termékinformációkat akar.
+A későbbi feltöltési utasítás kifejezetten „up to 3 mandatory images” korlátot adott.
 
 **How to apply:** Ugyanazon termék különböző méret–szín kombinációit külön
 mennyiséggel lehessen kosárba tenni; ne kényszerítsd egyetlen változatra a vásárlót.

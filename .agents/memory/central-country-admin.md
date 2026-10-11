@@ -3,6 +3,14 @@ name: Központi országadmin és üzenetküldés
 description: Tulajdonosi igény az országonként elkülönült oldalak egy központi kezelőfelületről történő kezelésére és célzott/tömeges kommunikációra.
 ---
 
+## Tervezett országok és további weboldalak
+
+A tulajdonos további weboldalakat tervez; a központi adminból új országot és országonként több weboldalt is előre fel lehessen venni.
+
+**Why:** A tulajdonos kérte a bővíthető ország- és weboldalkezelést, de a nyilvántartásba vétel nem engedély egy új ország elindítására vagy moderátorjogok automatikus kiterjesztésére.
+
+**How to apply:** Az előre felvett oldal egy privát bejegyzés. A beírt webcím soha ne váljon automatikusan szerveroldali híd-/lekérési célponttá. Külön igazolt országos bekötés nélkül ne mutass működő natív admin-/moderátorkapcsolatot.
+
 Egy központi tulajdonosi főadminfelületen lehessen országot választani, majd az adott ország oldalát irányítani. A tulajdonos minden ország felhasználóit és tartalmát meg akarja nézni és módosítani, továbbá moderátorokat kijelölni és nekik konkrét jogosultságokat adni. Ugyanott lehessen egy-egy felhasználónak, egy ország felhasználóinak vagy minden ország felhasználóinak üzenni. Kért csatornák: alkalmazáson belüli közvetlen üzenet, e-mail, WhatsApp és Viber. A tulajdonos név szerint szeretné kezelni a jogosult munkatársakat és megválasztani a számukra kiadott kezdeti hozzáférést. A moderátorok a saját országuk adminfelületén lépjenek be, ne a központi országválasztón.
 
 **Why:** A tulajdonos nem egymástól független adminbelépők között szeretne váltani, hanem egy áttekinthető országválasztó felületet és központi kommunikációt. Ez nem oldhatja fel az országonként elkülönített adatok és jóváhagyások biztonsági határát.

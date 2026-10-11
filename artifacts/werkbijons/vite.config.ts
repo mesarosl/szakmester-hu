@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vite';
 import { communityPreviewBridge } from "../../scripts/home-community/preview-bridge.mjs";
 import { publicLaunchPreviewBridge } from "../../scripts/public-launch/preview-bridge.mjs";
+import { countryPreviewAssets } from "../../scripts/src/country-preview-assets.mjs";
 
 import runtimeErrorOverlay from '@replit/vite-plugin-runtime-error-modal';
 
@@ -32,6 +33,7 @@ if (!basePath) {
 export default defineConfig({
   base: basePath,
   plugins: [
+    countryPreviewAssets(),
     publicLaunchPreviewBridge(),
     communityPreviewBridge(),
     react(),

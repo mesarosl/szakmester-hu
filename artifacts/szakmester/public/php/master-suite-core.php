@@ -2,6 +2,29 @@
 declare(strict_types=1);
 require_once __DIR__.'/worker-account-core.php';
 require_once __DIR__.'/sos-core.php';
+require_once __DIR__.'/../services/PremiumShopCatalog.php';
+require_once __DIR__.'/../services/PremiumShopMedia.php';
+
+function suiteMediaDirectory(): string {
+    $root=workerAccountStorageDirectory();
+    if (!$root) throw new RuntimeException('A privát képtár nem elérhető.');
+    $dir=workerAccountResolvePrivateDirectory(dirname($root).'/master-suite-data/media');
+    if(!$dir)throw new RuntimeException('A privát képtár nem biztonságos.');
+    return $dir;
+}
+function suiteMediaRollback(): void {
+    if(!empty($GLOBALS['suiteNewMedia'])) {
+        try {PremiumShopMedia::remove(suiteMediaDirectory(),$GLOBALS['suiteNewMedia']);}catch(Throwable $error){}
+        unset($GLOBALS['suiteNewMedia']);
+    }
+}
+function suitePublicMedia(array $product): array {
+    $base=rtrim((string)($GLOBALS['sosPreviewBase'] ?? ''),'/');
+    return array_map(static fn($image,$index)=>[
+        'url'=>$base.'/premium-shop/image.php?id='.$product['id'].'&n='.$index,
+        'name'=>$image['name'],'width'=>$image['width'],'height'=>$image['height'],
+    ],$product['images'] ?? [],array_keys($product['images'] ?? []));
+}
 
 function suiteMaximalista(array $account): bool {
     $file=__DIR__.'/../admin-data/master-packages.json';
@@ -75,6 +98,10 @@ function suitePublicProducts(array $s,array $accounts,array $profiles,string $ty
         if (!$a || !$p['published'] || !$p['available'] || !sosApproved($a,$profiles) || !suiteMaximalista($a)) continue;
         if ($type!=='all' && $p['trade_type']!==$type) continue;
         if ($query!=='' && mb_stripos($p['title'].' '.$p['description'],$query)===false) continue;
+        if (!empty($p['images']) && !empty($p['categoryName'])) {
+            $p['images']=suitePublicMedia($p);
+            $p['productUrl']=rtrim((string)($GLOBALS['sosPreviewBase'] ?? ''),'/').'/premium-shop/product.php?id='.$p['id'];
+        }
         unset($p['ownerId']);
         $out[]=$p;
     }

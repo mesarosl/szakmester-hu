@@ -13,9 +13,9 @@ $suiteMarket = $suiteBasePath . '/premium-shop/index.php';
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mesteri felület — Szakmester.hu</title>
 <meta name="description" content="Szakmesteri SOS beállítások, brigádok és gép- és eszközhirdetések kezelése.">
-<link rel="stylesheet" href="<?= $suiteEsc($suiteBasePath) ?>/css/master-suite.css?v=20261009">
+<link rel="stylesheet" href="<?= $suiteEsc($suiteBasePath) ?>/css/master-suite.css?v=shop-media-20261011">
 <link rel="stylesheet" href="<?= $suiteEsc($suiteBasePath) ?>/css/master-suite-integration.css?v=20261009">
-<script defer src="<?= $suiteEsc($suiteBasePath) ?>/js/platform-shell-v1.js?v=uniform-900-registered"></script>
+<?php require __DIR__.'/master-suite-preserved-head.php'; ?>
 </head>
 <body>
 <div class="sm-shell" id="master-suite" data-endpoint="<?= $suiteEsc($suiteEndpoint) ?>" data-sos-endpoint="<?= $suiteEsc($suiteBasePath . '/php/sos.php') ?>" data-sos-url="<?= $suiteEsc($suiteSos . '?view=master') ?>">
@@ -46,6 +46,6 @@ $suiteMarket = $suiteBasePath . '/premium-shop/index.php';
   </main>
   <footer class="sm-footer"><?php require __DIR__.'/master-suite-footer-view.php'; ?>Szakmester.hu · A készenlét önkéntes vállalás, nem garantált kiszállás.<p>© <?= date('Y') ?> Szakmester.hu — Minden jog fenntartva.</p></footer>
 </div>
-<script src="<?= $suiteEsc($suiteBasePath) ?>/js/master-suite-dashboard.js?v=20261009-stable" defer></script>
+<script src="<?= $suiteEsc($suiteBasePath) ?>/js/master-suite-dashboard.js?v=shop-media-20261011" defer></script>
 </body>
 </html>
