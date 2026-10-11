@@ -22,17 +22,28 @@ adatait használja.
 ## Öt elutasítási válasz és konkrét hibák
 
 A regisztrációs kérelem elutasításakor öt előre megadott válasz közül
-lehessen választani. A tulajdonos példái: nem jó adatok, helytelen
-kitöltés, nem megegyező adatok, illetve hiányos adatok a külföldi
-vállalkozás megadásakor. Az öt végleges sablon szövege még nem jóváhagyott.
-A jelentkező értesüljön a hibáról és arról is, hol van a hiba.
+lehessen választani. A tulajdonos által jóváhagyott öt indok:
+
+1. **Hiányzó kötelező adatok** – valamelyik szükséges mező üres.
+2. **Helytelen kitöltés** – hibásan megadott adatot kell javítani.
+3. **Nem egyező vállalkozási adatok** – a megadott adatok eltérnek
+   a vállalkozás hivatalos adataitól.
+4. **Hiányos külföldi vállalkozási adatok** – a megadott kirendeltség,
+   leányvállalat vagy külön saját cég adatai hiányosak.
+5. **Nem ellenőrizhető vállalkozási adatok** – a megadott adatok alapján
+   nem tudjuk ellenőrizni a vállalkozást.
+
+A jelentkező értesüljön a hibáról és arról is, hol van a hiba,
+valamint arról, mit kell javítania.
 
 **Why:** A tulajdonos öt választ kér, és nem általános indoklást:
 a jelentkezőnek tudnia kell, melyik adatot javítsa.
+Az öt felsorolt indokot kifejezetten jóváhagyta: „Igen, ez az öt indok legyen”.
 
 **How to apply:** Az elutasítási indokhoz a konkrét hibás vagy hiányzó
 mezőt és érintett országos/vállalkozási adatlapot is meg kell adni.
-Javasolt sablonszöveget ne rögzíts tulajdonos által jóváhagyottként.
+Önmagában a hazai és külföldi saját cég eltérő adatai nem elutasítási ok:
+az érintett vállalkozás saját hivatalos adataihoz kell viszonyítani.
 A javítás és újrabeküldés pontos folyamata még egyeztetendő.
 
 ## Külföldi kirendeltség, leányvállalat vagy külön saját cég
