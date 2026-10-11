@@ -109,3 +109,31 @@ A puszta gyanút ne írd bizonyított el nem végzett munkának vagy csalásnak.
 A gyanú kivizsgálásához javasolt ideiglenes felfüggesztés és a végleges
 kizárás feltételei még egyeztetendők. Ez a követelményegyeztetés
 nem utasítás működő fiókok mostani kizárására.
+
+## Kizárás és visszatérítés előzetes feltétele
+
+A tulajdonos kérése: ha a mester valamilyen ok miatt kizárásra kerül,
+a befizetett összeget nem fizetjük vissza. Erről mindenkinek tudnia kell;
+a szabály szerepeljen a többi feltétellel együtt a csomagválasztás előtt
+elfogadandó leírásban.
+
+**Why:** A tulajdonos kifejezetten ezt a visszatérítési szabályt és
+annak előzetes, közös feltételek közötti elfogadását kérte.
+
+**How to apply:** A végleges szerződéses szöveg jogi ellenőrzést igényel.
+Az elfogadás nem írhatja felül a kötelező jogszabályi visszatérítési
+jogokat. Ne alkalmazd automatikusan a végleges kizárás pénzügyi
+következményét puszta gyanú miatti ideiglenes felfüggesztésre.
+
+## Rendszerhiba és mielőbbi helyreállítás
+
+Az elfogadandó feltételek jelezzék: ha az oldal működésével probléma
+merül fel vagy leáll a rendszer, törekszünk a lehető leghamarabb
+helyreállítani a működést.
+
+**Why:** A tulajdonos ezt a helyreállítási vállalást kifejezetten kérte.
+
+**How to apply:** Ez mielőbbi helyreállításra törekvés, nem garantált
+határidő vagy megszakítás nélküli működés ígérete. Ne írj hozzá
+nem egyeztetett teljes felelősségkizárást vagy az üzemzavar miatti
+igények általános elutasítását.
