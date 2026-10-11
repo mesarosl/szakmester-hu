@@ -83,3 +83,4 @@
 - [Munkakeresői hirdetés](job-seeker-advertising.md) — külön nyilvános adatok, heti elérhetőség, akár 25 tapasztalati kategória és országonként saját helyi szöveg.
 - [Ajándék Profi aktiválása](master-gift-profi-activation.md) — országonként 600, hat hónapos ajándék; csak aktiváláskor fogy a keret, lejárat előtt 14 nappal e-mail.
 - [Főadmin csomagkezelés és ellenőrzés](master-admin-review-rules.md) — szűrés, egyedi hosszabbítás, elutasítás és újraküldés, kódex miatti kizárás, külföldi saját cégek.
+- [Szakmester Facebook-oldala](szakmester-facebook-page.md) — SzakMesterOnline: hivatalos oldal és a mesterek engedélyéhez kötött későbbi videóközzététel célja.
