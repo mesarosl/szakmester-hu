@@ -35,7 +35,7 @@ final class LogoFactory
         'szakmester' => ['szakmester.hu', ''],
         'mojmajstor' => ['mojmajstor.eu', ''],
         'fachmeister' => ['fachmeister.eu', ''],
-        // Existing filenames/URLs remain stable; visible wordmark is WERBIJON.
+        // Canonical Dutch brand and domain: WERKBIJONS / werkbijons.eu.
         'werkbijons' => ['werkbijons.eu', ''],
         'masterbun' => ['masterbun.ro', ''],
         'dobrymistrz' => ['dobrymistrz.pl', ''],

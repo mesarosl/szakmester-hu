@@ -10,7 +10,7 @@ const source=fs.readFileSync('scripts/slogan-engine/platform-slogan.js','utf8');
   const token=austrian?cfg.austrian:cfg.domains[canonical];
   const parts=cfg.brands[austrian?'fachmeister.eu':canonical];
   const brand=parts[0]+parts[1];
-  const oldParts=brand==='WERBIJON'?['Werk','BijOns']:parts.slice(0,2).map(p=>p.toLowerCase());
+  const oldParts=parts.slice(0,2).map(p=>p.toLowerCase());
   const lower=token[1].toLocaleLowerCase(token[0]),initial=/\p{L}/u.exec(lower);
   const logoText=lower.slice(0,initial.index)+initial[0].toLocaleUpperCase(token[0])+lower.slice(initial.index+initial[0].length);
   const {document}=parseHTML(`<html><head></head><body>

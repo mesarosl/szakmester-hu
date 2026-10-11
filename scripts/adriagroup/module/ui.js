@@ -11,7 +11,7 @@
     storage: 'files', sourceError: '', pendingDelete: null, campaignPreview: null,
     directPreview: null, mailTimer: null, staffTimer: null, settingsRevision: null, countryLoading: false
   };
-  const panels = ['management', 'mail', 'campaigns', 'billing'];
+  const panels = ['management', 'mail', 'campaigns', 'billing', 'friends'];
   const loading = $('#loading-state');
   const loginPanel = $('#login-panel');
   const workspace = $('#workspace');
@@ -1113,5 +1113,6 @@
       }
     }
   });
+  if (new URLSearchParams(location.search).get('view') === 'friends') updateView('friends');
   loadInitial();
 })();

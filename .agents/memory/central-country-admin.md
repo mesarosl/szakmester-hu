@@ -5,6 +5,22 @@ description: Tulajdonosi igény az országonként elkülönült oldalak egy köz
 
 ## Tervezett országok és további weboldalak
 
+### Baráti meghívók elhelyezése és célcímei
+
+A tulajdonos a barátoknak készülő meghívóalkalmazást a központi főadminba kérte,
+nem valamelyik országos piactér-adminba.
+A meghívóspecifikáció új román és külön szerb/horvát célcímeket is megad;
+ezek a meghívó céljai, nem engedélyek a jelenlegi országos domainek átnevezésére.
+Az egyéves ajánlat szövege önmagában nem jelent automatikus csomagaktiválást.
+
+**Why:** A tulajdonos pontosítása: „ezt az alkalmazast tedd be fo admin feluletbe
+hogy eltudjuk kuldeni a baratainknak”. A meghívási célcímek eltérnek a jelenleg
+működő országos oldalak egy részétől; a két kör összekeverése nem kívánt átnevezést okozna.
+
+**How to apply:** A kézi megosztó országválasztását kezeld külön a központi
+oldalnyilvántartástól. Ismeretlen jövőbeli domain helyett kérj célcímet,
+és ne állíts működő regisztrációt, kézbesítést vagy aktivált kedvezményt puszta meghívószöveg alapján.
+
 A tulajdonos további weboldalakat tervez; a központi adminból új országot és országonként több weboldalt is előre fel lehessen venni.
 
 **Why:** A tulajdonos kérte a bővíthető ország- és weboldalkezelést, de a nyilvántartásba vétel nem engedély egy új ország elindítására vagy moderátorjogok automatikus kiterjesztésére.

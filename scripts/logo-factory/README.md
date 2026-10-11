@@ -14,9 +14,9 @@ majd létrehozza/ellenőrzi a 60 átlátszó PNG-t: 12 külön kontextus, öt v�
 - A szlogen a közös `scripts/slogan-engine/config.json` domain-tokenjeiből jön, nem külön kézzel szerkesztett országos táblából.
 - SZAKMESTER: `DOLGOZZUNK EGYÜTT!`; szerb MOJMAJSTOR: `DA, RADIMO ZAJEDNO!`; horvát: `DA, RADIMO SKUPA!`.
 - FACHMEISTER: `ARBEITEN WIR ZUSAMMEN!`; osztrák: `PACKEN WIR'S GEMEINSAM AN!`.
-- WERBIJON: `LATEN WE SAMENWERKEN!`; MASTERBUN: `HAI SĂ LUCRĂM ÎMPREUNĂ!`; DOBRYMISTRZ: `PRACUJMĘ RAZEM!`.
+- WERKBIJONS: `LATEN WE SAMENWERKEN!`; MASTERBUN: `HAI SĂ LUCRĂM ÎMPREUNĂ!`; DOBRYMISTRZ: `PRACUJMĘ RAZEM!`.
 - MASTROLAVORO: `LAVORIAMO INSIEME!`; BERABER: `BERABER ÇALIŞALIM!`; MANITASPRO: `¡TRABAJEMOS JUNTOS!`.
-- A tulajdonos pontos szövegei az irányadók, a lengyel Ę-t ne cseréljük ki; a holland látható szójel WERBIJON, a meglévő werkbijons URL és fájlnév megmarad.
+- A tulajdonos pontos szövegei az irányadók, a lengyel Ę-t ne cseréljük ki; a holland látható szójel WERKBIJONS, a domain werkbijons.eu, a meglévő fájlnév megmarad.
 - A generátor zárol, ideiglenes fájlokból cserél és SHA256-jegyzéket használ.
 - Hiányzó/módosult készletet a jogosult adminoldal újragenerál; a hiba látható. Csak az aktuális katalógussal és fájlhash-sel egyező PNG tölthető le; azonos méretű régi kép nem tartalékmegoldás.
 - A PNG raszter, nem vektorfájl: a nyomdai fizikai méretet a gyártóval kell egyeztetni.

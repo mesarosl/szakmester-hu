@@ -37,7 +37,7 @@ Changes from the supplied mandate:
 - Unicode lowercase rejection, including accented Latin, Greek and Cyrillic.
 - Production PHP uses HTTP_HOST, not Accept-Language or forwarded headers.
 - Existing active aliases remain explicit; no DNS or public-country activation.
-- Dutch visible branding is WERBIJON; existing paths and filenames remain stable.
+- Dutch visible branding is WERKBIJONS; the domain is werkbijons.eu and existing filenames remain stable.
 - Exact owner spelling PRACUJMĘ RAZEM! is preserved without grammatical correction.
 - Central HU management retains all country cards; other existing management
   nodes select native assets from their own host context.
@@ -65,7 +65,7 @@ Changes from the supplied mandate:
 | mesterbun.ro, frisspiac.ro | MASTERBUN® | HAI SĂ LUCRĂM ÎMPREUNĂ! |
 | dobrymistrz.pl | DOBRYMISTRZ® | PRACUJMĘ RAZEM! |
 | mastrolavoro.it | MASTROLAVORO® | LAVORIAMO INSIEME! |
-| werbijon.eu, werkbijons.eu | WERBIJON® | LATEN WE SAMENWERKEN! |
+| werkbijons.eu | WERKBIJONS® | LATEN WE SAMENWERKEN! |
 | fachmeister.eu, frischmarkt.eu | FACHMEISTER® | ARBEITEN WIR ZUSAMMEN! |
 | explicit Austrian hosts/routes | FACHMEISTER® | PACKEN WIR'S GEMEINSAM AN! |
 
@@ -81,7 +81,7 @@ Existing roots: szakmester.hu, fachmeister.eu, mojmajstor.eu, masterbun.ro,
 dobrymistrz.pl, werkbijons.eu, mastrolavoro.it, frisspiac.ro, frischmarkt.eu.
 
 No separate existing root: mesterek-szakemberek.hu, mojmajstor.rs,
-mojmajstor.hr, beraber.eu, manitaspro.eu, mesterbun.ro, werbijon.eu,
+mojmajstor.hr, beraber.eu, manitaspro.eu, mesterbun.ro, werkbijons.eu,
 at.fachmeister.eu, austria.fachmeister.eu, at.frischmarkt.eu,
 austria.frischmarkt.eu. Their tokens and native asset selections are prepared,
 but this audit does not create or activate those deployments.
@@ -112,7 +112,7 @@ Live HTTP token checks pass for HU, DE, Mojmajstor EU, RO, PL and NL. IT,
 Frisspiac and Frischmarkt still return HTTP 404 for the PHP token endpoint.
 
 Final live browser header checks confirm the exact six available native slogans,
-including the Dutch WERBIJON wordmark. The Romanian signed-in management page
+including the corrected Dutch WERKBIJONS wordmark. The Romanian signed-in management page
 offers four native PNGs with exact live file hashes.
 
 The German and Mojmajstor actual country login routes did not accept the

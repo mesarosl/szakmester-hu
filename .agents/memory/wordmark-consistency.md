@@ -36,3 +36,15 @@ A szlogen kézírásos, normál mondatkezdő írásmódú legyen, nem kézírás
 **Why:** A teljes országos készlet már letölthető volt, miközben az eredeti-logó kártya hiányos eredet-metaadat miatt nem kínálta a letöltést.
 
 **How to apply:** Az országos katalógust és a külön eredeti-logó kártyát is valódi éles admin-munkamenetben ellenőrizd, beleértve a tényleges böngészős letöltést.
+
+## Holland márkanév és domain
+
+A holland oldal neve WERKBIJONS, a domain werkbijons.eu. A rövidített holland név
+a korábbi importált mátrix hibája volt, nem jóváhagyott márkanévcsere.
+
+**Why:** A tulajdonos kifejezetten kijavította: „werkbijons.eu az oldal neve”,
+és minden logószerkesztőben, illetve más hibás helyen javítást kért.
+
+**How to apply:** A logókban, meghívókban, feliratokban és célcímekben mindig
+a teljes WERKBIJONS nevet használd. Régi elírás csak örökölt feliratot javító
+felismerési szabályban maradhat, soha ne jelenjen meg új márkaként vagy domainként.

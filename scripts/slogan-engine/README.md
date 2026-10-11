@@ -1,7 +1,7 @@
 # Shared host-selected slogan engine
 
 `config.json` is the authoritative presentation-token configuration. It contains
-the owner's exact 14 domain mappings, the existing `masterbun.ro` and
+the owner's exact domain mappings, the existing `masterbun.ro` and
 `mojmajstor.eu` aliases, explicit Austrian overrides and five dormant expansion
 language entries. Spelling and punctuation are intentional: do not “correct”
 owner-approved tokens independently in a country bundle.
@@ -31,7 +31,7 @@ would receive the Hungarian admin's token. Both consumers read the same config.
 
 All brand names and slogan values are now exact uppercase Unicode tokens.
 The canonical mapping changes HU wording to DOLGOZZUNK EGYÜTT!,
-Polish spelling to PRACUJMĘ RAZEM!, and the visible Dutch wordmark to WERBIJON.
+Polish spelling to PRACUJMĘ RAZEM!, and the visible Dutch wordmark to WERKBIJONS.
 Existing Dutch URLs and compatibility filenames are not renamed. Brand parts
 and suffixes come from the same authority as slogans; `\p{Ll}` validation rejects
 mixed-case tokens, including non-ASCII lowercase letters.

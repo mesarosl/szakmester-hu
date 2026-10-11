@@ -410,10 +410,10 @@
         },
         {
             "file": "werkbijons_dark.png",
-            "brand": "WERBIJON",
+            "brand": "WERKBIJONS",
             "brandParts": [
-                "WER",
-                "BIJON"
+                "WERK",
+                "BIJONS"
             ],
             "domain": ".EU",
             "host": "werkbijons.eu",
@@ -435,10 +435,10 @@
         },
         {
             "file": "werkbijons_light.png",
-            "brand": "WERBIJON",
+            "brand": "WERKBIJONS",
             "brandParts": [
-                "WER",
-                "BIJON"
+                "WERK",
+                "BIJONS"
             ],
             "domain": ".EU",
             "host": "werkbijons.eu",
@@ -460,10 +460,10 @@
         },
         {
             "file": "werkbijons_slogan_dark.png",
-            "brand": "WERBIJON",
+            "brand": "WERKBIJONS",
             "brandParts": [
-                "WER",
-                "BIJON"
+                "WERK",
+                "BIJONS"
             ],
             "domain": ".EU",
             "host": "werkbijons.eu",
@@ -490,10 +490,10 @@
         },
         {
             "file": "werkbijons_slogan_light.png",
-            "brand": "WERBIJON",
+            "brand": "WERKBIJONS",
             "brandParts": [
-                "WER",
-                "BIJON"
+                "WERK",
+                "BIJONS"
             ],
             "domain": ".EU",
             "host": "werkbijons.eu",
@@ -518,10 +518,10 @@
         },
         {
             "file": "werkbijons_on_orange_fabric.png",
-            "brand": "WERBIJON",
+            "brand": "WERKBIJONS",
             "brandParts": [
-                "WER",
-                "BIJON"
+                "WERK",
+                "BIJONS"
             ],
             "domain": ".EU",
             "host": "werkbijons.eu",
@@ -1640,11 +1640,11 @@
         "fachmeister_slogan_dark.png": "eaa025f76bf93d0ea953b3bae9b9be32166ea7c154de38a3285b7704252851f2",
         "fachmeister_slogan_light.png": "c7ed004a9407860cbe97512859927ddb65f1aaf27c64f5788fef0d43eac250e2",
         "fachmeister_on_orange_fabric.png": "2c9c414fcab0e70cdc29c8a00b6672ecc6c83e02c43078d6e955c667da943ca8",
-        "werkbijons_dark.png": "d92a5f3af62d6e99451b8c725726cfb112cf0b1f06c12f5ff67335fdb4a56d7b",
-        "werkbijons_light.png": "9f68d2e759e1d9bba7402524d2d89b39c9c268d1e23bf7c581b80700a903b153",
-        "werkbijons_slogan_dark.png": "8f7ba058838f8d741ce34b6a2ae67b33a8f8462585e75ffc7461ed7689272e6c",
-        "werkbijons_slogan_light.png": "58d89441d62de2e3da34be1d7eff579e2fbd8683de0f465b45d38a2b34eec5af",
-        "werkbijons_on_orange_fabric.png": "a9713c24657051f4202a8480ecb01c922d74277ba844e7646e26002c292a3be6",
+        "werkbijons_dark.png": "ef0a02293f176a6e778237fff0f024ca735b7ff8ede21dee2a23beb8a23397a0",
+        "werkbijons_light.png": "28ec49d2f52082c9afdd21a464b380fa543577bd4924b2230d620e751fa0228f",
+        "werkbijons_slogan_dark.png": "3441a3ab0cb9b58956c46140a6ae97522dd20694656890c2c6f9a28a3a868878",
+        "werkbijons_slogan_light.png": "29e93d3fbb53445967bcb02d6371219bcf23d919ab5c283c50d9b5ad594d0a42",
+        "werkbijons_on_orange_fabric.png": "706cc64780bd98e4a29ffee9553dcb06959ce9911dc111cbe6f6e88b66f76591",
         "masterbun_dark.png": "4be0a7404d5cce251461e4a13a9dc9c2379bfe747a0aa0a4778b62f5fc4dec60",
         "masterbun_light.png": "adc7f45003ab10d8b81496bfc0591e60be5807481a9543cfe8382ffe2616a9c1",
         "masterbun_slogan_dark.png": "cbe525baadf50477413dafc34a7eddf12f9aad1680dc906c6b263ccac8e54a4e",

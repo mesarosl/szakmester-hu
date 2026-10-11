@@ -121,7 +121,7 @@
     if (/(?:^|[.-])fachmeister|fachmeister/.test(host + path) || lang.indexOf('de') === 0) return 'de';
     if (/dobrymistrz|\.pl(?:$|:)/.test(host) || lang.indexOf('pl') === 0) return 'pl';
     if (/masterbun|\.ro(?:$|:)/.test(host) || lang.indexOf('ro') === 0) return 'ro';
-    if (/werkbijons|werbijon|\.nl(?:$|:)/.test(host) || lang.indexOf('nl') === 0) return 'nl';
+    if (/werkbijons|\.nl(?:$|:)/.test(host) || lang.indexOf('nl') === 0) return 'nl';
     if (/mastrolavoro|\.it(?:$|:)/.test(host) || lang.indexOf('it') === 0) return 'it';
     if (/mojmajstor\.eu$|\.rs$/.test(host) && !/(?:^|\/)hr(?:\/|$)/.test(path)) {
       return /(?:ћир|cyril|cir|sr-cyrl)/i.test(path + ' ' + lang) || /[А-Яа-яЉЊЋЂЏ]/.test(document.body.textContent.slice(0, 3000)) ? 'srCyrl' : 'srLatn';

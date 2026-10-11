@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "domains": {
     "szakmester.hu": ["hu", "DOLGOZZUNK EGYÜTT!"],
     "mesterek-szakemberek.hu": ["hu", "DOLGOZZUNK EGYÜTT!"],
@@ -11,7 +11,6 @@
     "frisspiac.ro": ["ro", "HAI SĂ LUCRĂM ÎMPREUNĂ!"],
     "dobrymistrz.pl": ["pl", "PRACUJMĘ RAZEM!"],
     "mastrolavoro.it": ["it", "LAVORIAMO INSIEME!"],
-    "werbijon.eu": ["nl", "LATEN WE SAMENWERKEN!"],
     "werkbijons.eu": ["nl", "LATEN WE SAMENWERKEN!"],
     "fachmeister.eu": ["de", "ARBEITEN WIR ZUSAMMEN!"],
     "frischmarkt.eu": ["de", "ARBEITEN WIR ZUSAMMEN!"]
@@ -27,12 +26,11 @@
     "frisspiac.ro": ["MASTER", "BUN", ".RO"],
     "dobrymistrz.pl": ["DOBRY", "MISTRZ", ".PL"],
     "mastrolavoro.it": ["MASTRO", "LAVORO", ".IT"],
-    "werbijon.eu": ["WER", "BIJON", ".EU"],
-    "werkbijons.eu": ["WER", "BIJON", ".EU"],
+    "werkbijons.eu": ["WERK", "BIJONS", ".EU"],
     "fachmeister.eu": ["FACH", "MEISTER", ".EU"],
     "frischmarkt.eu": ["FACH", "MEISTER", ".EU"]
   },
-  "brand_aliases": { "WERBIJON": ["WERKBIJONS"] },
+  "brand_aliases": { "WERKBIJONS": ["WERBIJON", "WERBION", "WERBIJONS"] },
   "aliases": {
     "mojmajstor.eu": "mojmajstor.rs",
     "masterbun.ro": "mesterbun.ro"

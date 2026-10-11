@@ -83,6 +83,7 @@ $escapedAssetPrefix = htmlspecialchars($assetPrefix, ENT_QUOTES | ENT_SUBSTITUTE
       <button type="button" class="nav-tab" data-view="mail">Postafiók és jogi szöveg <span>02</span></button>
       <button type="button" class="nav-tab" data-view="campaigns">Küldemények <span>03</span></button>
       <button type="button" class="nav-tab" data-view="billing">Számlázás <span>04</span></button>
+      <button type="button" class="nav-tab" data-view="friends">Barátok meghívása <span>05</span></button>
     </nav>
     <div id="global-message" class="form-message is-hidden" role="status"></div>
 
@@ -163,6 +164,7 @@ $escapedAssetPrefix = htmlspecialchars($assetPrefix, ENT_QUOTES | ENT_SUBSTITUTE
         <div id="campaign-records" class="campaign-records"><p class="empty-note">Kampányadatok betöltése…</p></div>
       </div>
     </section>
+    <?php define('ADRIAGROUP_FRIEND_EMBED', true); require __DIR__.'/adriagroupfriend.php'; ?>
   </section>
 
   <section class="view-panel is-hidden" id="view-billing" data-panel="billing">
@@ -221,5 +223,7 @@ $escapedAssetPrefix = htmlspecialchars($assetPrefix, ENT_QUOTES | ENT_SUBSTITUTE
     <div class="form-message is-hidden" id="account-message" role="alert"></div>
   </form>
 </dialog>
-<script src="<?= $escapedAssetPrefix ?>module/ui.js?v=nexus-billing-tab-20261011" defer></script>
+<script src="<?= $escapedAssetPrefix ?>module/ui.js?v=nexus-friends-20261011" defer></script>
 <script src="<?= $escapedAssetPrefix ?>billing/panel.js?v=invoice-owner-tab-20261011" defer></script>
+<script src="<?= $escapedAssetPrefix ?>module/friend-matrix.js?v=werkbijons-20261011" defer></script>
+<script src="<?= $escapedAssetPrefix ?>module/friend-panel.js?v=20261011" defer></script>

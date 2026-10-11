@@ -53,7 +53,7 @@
     if (/fachmeister/.test(host) || lang.indexOf('de') === 0) return 'de';
     if (/dobrymistrz|\.pl(?:$|:)/.test(host) || lang.indexOf('pl') === 0) return 'pl';
     if (/masterbun|\.ro(?:$|:)/.test(host) || lang.indexOf('ro') === 0) return 'ro';
-    if (/werkbijons|werbijon|\.nl(?:$|:)/.test(host) || lang.indexOf('nl') === 0) return 'nl';
+    if (/werkbijons|\.nl(?:$|:)/.test(host) || lang.indexOf('nl') === 0) return 'nl';
     if (/mojmajstor|\.rs(?:$|:)/.test(host) || lang.indexOf('sr') === 0 || lang.indexOf('hr') === 0 || /(?:^|\/)hr(?:\/|$)/.test(route)) {
       if (/(?:^|\/)(?:sr|rs|sr-cyrl)(?:\/|$)/.test(route)) {
         return /(?:ћир|cyril|cir|sr-cyrl)/i.test(route + ' ' + lang) ? 'srCyrl' : 'srLatn';

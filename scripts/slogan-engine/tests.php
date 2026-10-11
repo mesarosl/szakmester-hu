@@ -11,7 +11,7 @@ $expected = [
     'beraber.eu'=>'BERABER ÇALIŞALIM!', 'manitaspro.eu'=>'¡TRABAJEMOS JUNTOS!',
     'mesterbun.ro'=>'HAI SĂ LUCRĂM ÎMPREUNĂ!', 'frisspiac.ro'=>'HAI SĂ LUCRĂM ÎMPREUNĂ!',
     'dobrymistrz.pl'=>'PRACUJMĘ RAZEM!', 'mastrolavoro.it'=>'LAVORIAMO INSIEME!',
-    'werbijon.eu'=>'LATEN WE SAMENWERKEN!', 'werkbijons.eu'=>'LATEN WE SAMENWERKEN!',
+    'werkbijons.eu'=>'LATEN WE SAMENWERKEN!',
     'fachmeister.eu'=>'ARBEITEN WIR ZUSAMMEN!', 'frischmarkt.eu'=>'ARBEITEN WIR ZUSAMMEN!',
 ];
 foreach ($expected as $host=>$text) {
@@ -50,7 +50,8 @@ foreach (LogoFactory::catalog() as $row) {
     if ($row['language']!=='hu') verify(SloganEngine::forHost($row['host'], $row['route'])['slogan']!==$expected['szakmester.hu'], 'No Hungarian international PNG');
 }
 verify(count(LogoFactory::catalog()) === 60, 'All 12 contexts including Serbia RS/EU, Croatia/Austria and orange fabric');
-verify(SloganEngine::forHost('werkbijons.eu')['brand'] === 'WERBIJON', 'Exact new Dutch wordmark');
+verify(SloganEngine::forHost('werkbijons.eu')['brand'] === 'WERKBIJONS', 'Owner-corrected canonical Dutch wordmark');
+verify(SloganEngine::forHost('werkbijons.eu')['brandParts'] === ['WERK','BIJONS'], 'Full Dutch brand parts');
 foreach (['MixedCase', 'Împreună', 'Çalışalım', 'μαζί', 'заедно'] as $invalid) {
     try { SloganEngine::assertUppercase($invalid); throw new RuntimeException('Accepted lowercase branding'); }
     catch (InvalidArgumentException $expectedError) {}
@@ -59,4 +60,4 @@ verify(SloganEngine::forHost('szakmester.hu')['slogan'] === 'DOLGOZZUNK EGYÜTT!
 verify(SloganEngine::forHost('szakmester.hu')['logoSlogan'] === 'Dolgozzunk együtt!', 'Handwritten Hungarian logo sentence case');
 verify(SloganEngine::logoSlogan('¡TRABAJEMOS JUNTOS!', 'es') === '¡Trabajemos juntos!', 'First letter after inverted punctuation is capitalized');
 verify(SloganEngine::logoSlogan('ISTANBUL İYİ!', 'tr') === 'Istanbul iyi!', 'Turkish dotted/dotless I handling');
-echo "PASS: 14 exact domain mappings, normalization, aliases, HTTP_HOST precedence, Austrian overrides, unsafe-host rejection, five dormant seed languages and country PNG catalog.\n";
+echo "PASS: canonical Dutch brand/domain, exact domain mappings, normalization, aliases, HTTP_HOST precedence, Austrian overrides, unsafe-host rejection, five dormant seed languages and country PNG catalog.\n";

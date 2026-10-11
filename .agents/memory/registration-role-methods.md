@@ -3,11 +3,11 @@ name: Szakmester registration roles and login methods
 description: Owner-approved distinction between master, worker and customer signup flows.
 ---
 
-A mesterek külön regisztrációs folyamatot használnak. A tulajdonos legújabb részletezése szerint az e-mailes út sorrendje: e-mail-cím, levélben küldött regisztrációs link, felhasználónév és jelszó létrehozása/mentése, belső vállalkozási és számlázási adatok mentése, csomagtájékoztató és választás, végül csomagfüggő nyilvános adatlap. A korábban engedélyezett Google-belépőt külön egyeztetés nélkül nem töröljük; az e-mailes követelménnyel való kapcsolata még tisztázandó. A munkakeresők és a munkát feladó megrendelők e-maillel, Google-lal vagy Facebookkal regisztrálhatnak.
+A mesterek külön regisztrációs folyamatot használnak. A tulajdonos részletezése szerint az e-mailes út sorrendje: e-mail-cím, levélben küldött regisztrációs link, felhasználónév és jelszó létrehozása/mentése, belső vállalkozási és számlázási adatok mentése, csomagtájékoztató és választás, végül csomagfüggő nyilvános adatlap. Egyelőre mindenki kizárólag e-mailen keresztül regisztrál, szerepkörtől függetlenül. A Facebook- és Google-regisztráció később kerül a regisztrációs oldalra; a korábbi közösségi regisztrációs engedélyezés jelenleg nem érvényes.
 
-**Why:** A tulajdonos pontosította, hogy a közös, egyszerűbb munkakeresői/megrendelői belépés nem váltja ki a mesterek részletes regisztrációját és csomagválasztását; a belépési lehetőségek szerepkörönként eltérnek.
+**Why:** A tulajdonos pontosította, hogy a közös, egyszerűbb munkakeresői/megrendelői folyamat nem váltja ki a mesterek részletes regisztrációját és csomagválasztását. Később kifejezetten minden regisztrációt e-mailesre korlátozott: „mindenki emailen keresztul regisztral”, a Facebookot és Google-t későbbre kérte.
 
-**How to apply:** Új regisztrációs, belépési vagy fiókegyesítési munkánál tartsd meg a szerepkörönként engedélyezett módszereket; a csomagválasztást a mesteradatok után jelenítsd meg. A csomagigénylés önmagában nem aktiválhat nyilvános profilt.
+**How to apply:** Regisztrációs munkánál minden szerepkörnél csak az e-mailes regisztrációt engedélyezd; Facebook- és Google-regisztrációt egyelőre ne vezess be. Ez a regisztrációra vonatkozó döntés, nem engedély meglévő fiókok törlésére. A csomagválasztást a mesteradatok után jelenítsd meg. A csomagigénylés önmagában nem aktiválhat nyilvános profilt.
 
 A részletes tulajdonosi mezőlistát és a nyitott csomagváltási kérdéseket a `docs/szakmester-mesterek-regisztracio-egyeztetes.md` egyeztetési leírás őrzi.
 
