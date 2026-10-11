@@ -1,6 +1,6 @@
 ---
 name: Ajándék Profi és tulajdonosi mesteraktiválás
-description: Országonként 600 ajándék Profi csomag, kézi jóváhagyás, országos előtagú dátum+sorszám és az aktiválás utáni hirdetési felület.
+description: Országonként 600, hat hónapos ajándék Profi; kézi jóváhagyás, lejárati levél és országos előtagú dátum+sorszám.
 ---
 
 ## Regisztráció, csomagválasztás és ellenőrzés
@@ -40,6 +40,10 @@ Az info-s cím konkrét értékét a jóváhagyott kapcsolati adatokból vedd,
 ne találd ki.
 
 ## Dátum és látható sorszám
+
+A csomagkezelés, elutasítás és külföldi vállalkozási adatok további
+követelményeit a [Főadmin csomagkezelés és regisztrációellenőrzés](master-admin-review-rules.md)
+jegyzet őrzi.
 
 A szakmester.hu regisztrációs száma SZM + kétjegyű év + kétjegyű hónap
 + kétjegyű nap + kötőjel + aznapi jóváhagyási sorszám.
@@ -90,6 +94,20 @@ Az előtag megadása önmagában nem engedély egy előkészítés alatt álló
 országos oldal elindítására vagy regisztrációjának aktiválására.
 
 ## Aktiválás utáni felület és levél
+
+Az ajándék Profi az aktiválás napjától **6 hónapig érvényes**,
+nem az állandó csomagok korábban egyeztetett 12 hónapos idejéig.
+A lejárat előtt **14 nappal e-mailt** kapjon a mester: a levél
+nevezze meg a lejáró csomagot, jelezze a lejáratot, és kérje,
+hogy válasszon másik csomagot.
+
+**Why:** A tulajdonos kifejezetten 6 hónapot és 14 nappal korábbi
+lejárati értesítést adott meg.
+
+**How to apply:** Az ajándékcsomag időtartamát külön kezeld az állandó
+csomagokétól. Az értesítés az aktuális lejárathoz igazodjon, a tulajdonosi
+hosszabbítás után is. Ne aktiválj automatikusan fizetős csomagot.
+A lejárat utáni nyilvános megjelenés szabálya még egyeztetendő.
 
 Jóváhagyáskor a felhasználó e-mailt kap arról, hogy a tulajdonos átnézte
 az adatait, elfogadta a regisztrációt, és a csomag aznap aktiválódott.
