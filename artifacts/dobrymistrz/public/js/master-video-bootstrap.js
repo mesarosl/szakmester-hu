@@ -2,7 +2,17 @@
   "use strict";
   var script = document.currentScript;
   var base = new URL("../", script.src);
-  var market = script.dataset.market || "hu";
+  var bootstrapKey = base.href;
+  window.MasterVideoBootstraps = window.MasterVideoBootstraps || {};
+  if (window.MasterVideoBootstraps[bootstrapKey]) return;
+  window.MasterVideoBootstraps[bootstrapKey] = true;
+  var hostMarkets = {"szakmester.hu":"hu", "fachmeister.eu":"de", "mojmajstor.eu":"hr",
+    "werkbijons.eu":"nl", "masterbun.ro":"ro", "dobrymistrz.pl":"pl"};
+  var previewMarket = base.pathname.match(/\/(szakmester|fachmeister|mojmajstor|werkbijons|masterbun|dobrymistrz)(?:\/|$)/);
+  var previewMarkets = {szakmester:"hu", fachmeister:"de", mojmajstor:"hr", werkbijons:"nl", masterbun:"ro", dobrymistrz:"pl"};
+  var market = script.dataset.market || hostMarkets[location.hostname.replace(/^www\./, "")]
+    || (previewMarket && previewMarkets[previewMarket[1]]);
+  if (!market) return;
   var originalFetch = window.fetch;
   var configuredMarket = "";
   var countryCodes = {
@@ -12,7 +22,8 @@
   var messages = { hu: "A videó kéréséhez engedélyezd az adatok és képek felhasználását.", de: "Bitte erlaube die Nutzung deiner Profildaten und Bilder für das Video.", nl: "Geef toestemming voor het gebruik van je profielgegevens en foto's.", hr: "Dopusti korištenje podataka i fotografija za video.", sr: "Dozvoli korišćenje podataka i fotografija za video.", "sr-Cyrl": "Дозволи коришћење података и фотографија за видео.", bs: "Dozvoli korištenje podataka i fotografija za video.", sl: "Dovoli uporabo podatkov in fotografij za video.", cnr: "Dozvoli korišćenje podataka i fotografija za video.", mk: "Дозволи користење на податоците и фотографиите за видеото.", ro: "Permite utilizarea datelor și fotografiilor pentru videoclip.", pl: "Zezwól na użycie danych i zdjęć w filmie.", it: "Autorizza l'utilizzo dei dati e delle foto per il video." };
   function context() {
     var route = location.pathname + location.hash.split("?")[0];
-    var country = route.match(/(?:^|\/)(hr|rs|si|ba|me|mk|at|de)(?:\/|$)/);
+    var country = route.match(/(?:^|\/)(hr|rs|si|ba|me|mk|at|de|hrvatska|srbija|slovenija|bosna|crna-gora|makedonija)(?:\/|$)/);
+    if (country) country[1] = {hrvatska:"hr",srbija:"rs",slovenija:"si",bosna:"ba","crna-gora":"me",makedonija:"mk"}[country[1]] || country[1];
     var language = country ? {hr:"hr",rs:"sr",si:"sl",ba:"bs",me:"cnr",mk:"mk",at:"de",de:"de"}[country[1]] : document.documentElement.lang || market;
     if (country && country[1] === "rs" && (location.search + location.hash).includes("script=cyr")) language = "sr-Cyrl";
     return { market: country ? country[1] : market, locale: language };

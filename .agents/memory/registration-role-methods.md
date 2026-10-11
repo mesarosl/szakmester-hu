@@ -23,11 +23,11 @@ A Profi hazai megjelenés mellett három további országot és 6 kategóriát a
 
 ## A regisztrációs fejlesztés sorrendje
 
-Először a szakmester.hu szakemberekhez tartozó regisztrációs és hirdetési megoldását készítjük el, a menettel és a bekérendő adatokkal együtt. A többi oldal regisztrációs megoldására és az országos feltöltésekre csak a kész magyar megoldás után térünk át.
+Először a szakmester.hu szakemberekhez tartozó regisztrációs és hirdetési megoldása volt a kért sorrend. A tulajdonos később minden már elvégzett magyar újítás közvetlen átvezetését kérte az összes meglévő országos testvéroldalra, az olasz oldal kizárásával.
 
 **Why:** A tulajdonos kifejezetten ezt a sorrendet kérte.
 
-**How to apply:** Ebben a regisztrációs fejlesztésben ne alkalmazd a testvéroldalakra történő automatikus párhuzamos átvezetést. Előbb a magyar folyamat készüljön el.
+**How to apply:** A már elkészült magyar regisztrációs módosításoknál a legújabb, olasz oldalt kizáró átvezetési utasítás érvényes. Az e-mailes regisztráció legyen egységes, az országonkénti adatok és publikálási korlátok maradjanak elkülönítve.
 
 ## Azonosítás és piszkozat a publikálási szünet alatt
 

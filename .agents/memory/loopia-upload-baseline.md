@@ -9,7 +9,7 @@ Egy shell-időkorlát miatt megszakadt FTPS-feltöltésnél a korábban sikerese
 
 **Why:** Egy hosszabb függőségfeltöltés időkorlát után részlegesen fennmaradt; a parancs eredménye önmagában nem mondta meg az éles állapotot.
 
-**How to apply:** Folytatás előtt a visszaellenőrzött feltöltési nyugtát és az aktuális éles fájlokat vedd alapul. Ne kezeld a hibás parancsot automatikus visszaállításként.
+**How to apply:** Folytatás előtt a visszaellenőrzött feltöltési nyugtát és az aktuális éles fájlokat vedd alapul. Ne kezeld a hibás parancsot automatikus visszaállításként. Adatkapcsolati időtúllépés után friss FTPS-kapcsolattal ellenőrizd a bájtokat: a megszakadt kapcsolat ugyanúgy akadályozhatja a visszaellenőrzést és a helyreállítást, miközben az atomi átnevezés már sikerült.
 
 ## Külön országos katalógusbelépők
 

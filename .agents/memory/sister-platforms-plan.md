@@ -13,6 +13,12 @@ A testvéroldalak felsorolásában a masterbun.ro és a dobrymistrz.pl neve, hiv
 
 ## Közös módosítások munkarendje
 
+A tulajdonos legújabb utasítása: minden már elvégzett szakmester.hu-újítást át kell vezetni az összes meglévő országos testvéroldalra; a megjelenés és a funkciók alapja a szakmester.hu, a helyi nyelv és országadatok megmaradnak. Most nem tervezést vagy feladatjavaslatot kér, hanem közvetlen átvezetést és javítást. Egyetlen kifejezett kivétel az olasz oldal: a tulajdonos szerint a DNS még nem került a Loopiára, ezért azt még próbálni sem szabad.
+
+**Why:** A tulajdonos ismételten az összes meglévő oldal tényleges javítását kérte, és kifejezetten kizárta az olasz oldal próbálgatását.
+
+**How to apply:** E kérésnél az olasz artifact, FTP-root, HTTP-oldal és DNS teljesen maradjon ki. Ne futtass alapértelmezett, Olaszországot is tartalmazó hálózati terítőszkriptet. A korábbi DE/AT- és központi kezdőoldali szűkítések helyett a legújabb, minden meglévő testvéroldalra vonatkozó utasítást kövesd, de ne változtass országadatot, jogosultságot vagy indulási státuszt pusztán másolással.
+
 Ezek után sorrendben haladunk, és minden országos oldalon egyidejűleg készítjük el a változtatásokat a nyilvános lapon és az adminfelületen is.
 
 **Why:** a tulajdonos ezt kérte munkarendként.
