@@ -1,6 +1,6 @@
 ---
 name: Szakmesterek háromcsoportos slidere
-description: Jóváhagyott montázs, csoportok, képi és tájékoztatási elvárások a szakemberkeresőben.
+description: Jóváhagyott háromcsoportos, nyolcképes válogatás és a szakemberkereső változatlanul megőrzendő részei.
 ---
 
 A Szakmesterek részben a már bevált nagy képes slider megjelenését kell követni.
@@ -23,11 +23,31 @@ Az Egyéb csoportban a tulajdonos virágosokat, festékboltokat és ápolókat i
 **Why:** A tulajdonos később kifejezetten külön váltakozó képeket és
 40/5 másodperces váltást kért; a sliderrel a kereső használatát akarja megismertetni.
 
-**How to apply:** A csoportfeliratok a képek fölött legyenek. A kék felületen
+**How to apply:** A három állandó képes főcsoport a slider alatt legyen. A kék felületen
 végig látszódjon az adott ország saját, egységes logója. A kisebb képes mezők
 mondják el, hogy hozzáértő, munkájáért felelősséget vállaló szakembert lehet keresni.
 Ez a szakemberkereső, nem a szakmaleírások meglévő slidere, és nem engedély
 új kategóriák létrehozására vagy a meglévő kereső eltávolítására.
+
+## Jóváhagyott szakmaválogatás
+
+A tulajdonos elfogadta mindhárom nyolcas válogatást:
+
+- Ház és lakás: villanyszerelő, víz–gáz–fűtésszerelő, festő, burkoló,
+  kőműves, asztalos, klímaszerelő, tetőfedő.
+- Autó: autószerelő, gumiszerelő, autófényező, autópolírozás,
+  kipufogójavítás, karosszérialakatos, autóvillamossági szakember, autóüveg-javító.
+- Egyéb: ápoló, könyvelő, bébiszitter, kutyaszitter, festékbolt,
+  virágbolt, fodrász, körmös.
+
+A polírozás az Autókozmetika, a kipufogójavítás az Autószerelő, a festékbolt
+a Kisüzlet és kiskereskedelem meglévő kategóriaoldalára vezet.
+
+**Why:** A tulajdonos kifejezetten jóváhagyta a bemutató válogatását és ezeket
+a tágabb kategóriákra mutató kapcsolatokat; nem rendelt el kategóriabővítést.
+
+**How to apply:** A nagy és a kis szakmaképek közvetlenül a megfelelő meglévő
+kategóriához vezessenek. A válogatás ne szerepeljen igazolt keresési rangsorként.
 
 A garancia szakemberrel egyeztetendő feltétel, nem automatikus platformgarancia
 vagy minden profilra kiterjedő minőségi tanúsítás.

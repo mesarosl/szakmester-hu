@@ -16,5 +16,199 @@
     "width": 1021,
     "height": 582,
     "small": "szakmester-magyarorszag-viragbolt-festekbolt-apolas-640.webp"
-  }
+  },
+  "trades": {
+    "home": [
+      {
+        "key": "electrician",
+        "label": "Villanyszerelő",
+        "image": "szakmester-magyarorszag-villanyszerelo-1024.webp",
+        "small": "szakmester-magyarorszag-villanyszerelo-320.webp",
+        "href": "/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/villanyszerelo-szakemberek"
+      },
+      {
+        "key": "plumber",
+        "label": "Víz-, gáz-, fűtésszerelő",
+        "image": "szakmester-magyarorszag-viz-gaz-futesszerelo-1024.webp",
+        "small": "szakmester-magyarorszag-viz-gaz-futesszerelo-320.webp",
+        "href": "/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/viz-gaz-futes-szerelo-szakemberek"
+      },
+      {
+        "key": "painter",
+        "label": "Festő",
+        "image": "szakmester-magyarorszag-festo-mester-kereso-1024.webp",
+        "small": "szakmester-magyarorszag-festo-mester-kereso-320.webp",
+        "href": "/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/festo-mazolo-tapetazo"
+      },
+      {
+        "key": "tiler",
+        "label": "Burkoló",
+        "image": "szakmester-magyarorszag-burkolo-mester-kereso-1024.webp",
+        "small": "szakmester-magyarorszag-burkolo-mester-kereso-320.webp",
+        "href": "/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/burkolo-es-csempezo"
+      },
+      {
+        "key": "mason",
+        "label": "Kőműves",
+        "image": "szakmester-magyarorszag-komuves-1024.webp",
+        "small": "szakmester-magyarorszag-komuves-320.webp",
+        "href": "/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/komuves"
+      },
+      {
+        "key": "carpenter",
+        "label": "Asztalos",
+        "image": "szakmester-magyarorszag-asztalos-1024.webp",
+        "small": "szakmester-magyarorszag-asztalos-320.webp",
+        "href": "/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/asztalos-beepitett-butor"
+      },
+      {
+        "key": "air-conditioning",
+        "label": "Klímaszerelő",
+        "image": "szakmester-magyarorszag-klimaszerelo-1024.webp",
+        "small": "szakmester-magyarorszag-klimaszerelo-320.webp",
+        "href": "/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/klimaszereles-es-legtechnika"
+      },
+      {
+        "key": "roofer",
+        "label": "Tetőfedő",
+        "image": "szakmester-magyarorszag-tetofedo-1024.webp",
+        "small": "szakmester-magyarorszag-tetofedo-320.webp",
+        "href": "/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/tetofedo"
+      }
+    ],
+    "auto": [
+      {
+        "key": "auto-mechanic",
+        "label": "Autószerelő",
+        "image": "szakmester-magyarorszag-autoszerelo-mester-kereso-1024.webp",
+        "small": "szakmester-magyarorszag-autoszerelo-mester-kereso-320.webp",
+        "href": "/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/autoszerelo"
+      },
+      {
+        "key": "tyre-technician",
+        "label": "Gumiszerelő",
+        "image": "szakmester-magyarorszag-gumiszerelo-mester-kereso-1024.webp",
+        "small": "szakmester-magyarorszag-gumiszerelo-mester-kereso-320.webp",
+        "href": "/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/gumiszerelo"
+      },
+      {
+        "key": "car-painter",
+        "label": "Autófényező",
+        "image": "szakmester-magyarorszag-autofenyezo-1024.webp",
+        "small": "szakmester-magyarorszag-autofenyezo-320.webp",
+        "href": "/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/autofenyezo"
+      },
+      {
+        "key": "car-polishing",
+        "label": "Autópolírozás",
+        "image": "szakmester-magyarorszag-autopolirozas-1024.webp",
+        "small": "szakmester-magyarorszag-autopolirozas-320.webp",
+        "href": "/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/autokozmetika-es-automoso"
+      },
+      {
+        "key": "exhaust-repair",
+        "label": "Kipufogójavítás",
+        "image": "szakmester-magyarorszag-kipufogojavitas-1024.webp",
+        "small": "szakmester-magyarorszag-kipufogojavitas-320.webp",
+        "href": "/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/autoszerelo"
+      },
+      {
+        "key": "bodywork",
+        "label": "Karosszérialakatos",
+        "image": "szakmester-magyarorszag-karosszerialakatos-1024.webp",
+        "small": "szakmester-magyarorszag-karosszerialakatos-320.webp",
+        "href": "/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/karosszerialakatos"
+      },
+      {
+        "key": "auto-electrician",
+        "label": "Autóvillamossági szakember",
+        "image": "szakmester-magyarorszag-autovillamossagi-szakember-1024.webp",
+        "small": "szakmester-magyarorszag-autovillamossagi-szakember-320.webp",
+        "href": "/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/autovillamossagi-szerelo"
+      },
+      {
+        "key": "windscreen",
+        "label": "Autóüveg-javító",
+        "image": "szakmester-magyarorszag-autouveg-javito-1024.webp",
+        "small": "szakmester-magyarorszag-autouveg-javito-320.webp",
+        "href": "/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/autouveg-es-szelvedojavito"
+      }
+    ],
+    "services": [
+      {
+        "key": "nurse",
+        "label": "Ápoló",
+        "image": "szakmester-magyarorszag-apolo-1024.webp",
+        "small": "szakmester-magyarorszag-apolo-320.webp",
+        "href": "/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/gondozo-es-apolo"
+      },
+      {
+        "key": "accountant",
+        "label": "Könyvelő",
+        "image": "szakmester-magyarorszag-konyvelo-1024.webp",
+        "small": "szakmester-magyarorszag-konyvelo-320.webp",
+        "href": "/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/konyvelo-es-adotanacsado"
+      },
+      {
+        "key": "babysitter",
+        "label": "Bébiszitter",
+        "image": "szakmester-magyarorszag-bebiszitter-mester-kereso-1024.webp",
+        "small": "szakmester-magyarorszag-bebiszitter-mester-kereso-320.webp",
+        "href": "/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/babysitter-es-gyermekfelugyelet"
+      },
+      {
+        "key": "dog-sitter",
+        "label": "Kutyaszitter",
+        "image": "szakmester-magyarorszag-kutyaszitter-mester-kereso-1024.webp",
+        "small": "szakmester-magyarorszag-kutyaszitter-mester-kereso-320.webp",
+        "href": "/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/allatsetaltato-es-allatszitter"
+      },
+      {
+        "key": "paint-shop",
+        "label": "Festékbolt",
+        "image": "szakmester-magyarorszag-festekbolt-1024.webp",
+        "small": "szakmester-magyarorszag-festekbolt-320.webp",
+        "href": "/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/kisuzlet-es-kiskereskedelem"
+      },
+      {
+        "key": "florist",
+        "label": "Virágbolt",
+        "image": "szakmester-magyarorszag-viragbolt-1024.webp",
+        "small": "szakmester-magyarorszag-viragbolt-320.webp",
+        "href": "/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/viragkoto-es-viraguzlet"
+      },
+      {
+        "key": "hairdresser",
+        "label": "Fodrász",
+        "image": "szakmester-magyarorszag-fodrasz-1024.webp",
+        "small": "szakmester-magyarorszag-fodrasz-320.webp",
+        "href": "/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/fodrasz-hajvagas-barber-shop"
+      },
+      {
+        "key": "manicurist",
+        "label": "Körmös",
+        "image": "szakmester-magyarorszag-kormos-1024.webp",
+        "small": "szakmester-magyarorszag-kormos-320.webp",
+        "href": "/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/kormos-es-manikuros"
+      }
+    ]
+  },
+  "rotationSeconds": {
+    "trade": 5,
+    "group": 40
+  },
+  "freshAssets": [
+    "szakmester-magyarorszag-autoszerelo-mester-kereso-1024.webp",
+    "szakmester-magyarorszag-autoszerelo-mester-kereso-320.webp",
+    "szakmester-magyarorszag-bebiszitter-mester-kereso-1024.webp",
+    "szakmester-magyarorszag-bebiszitter-mester-kereso-320.webp",
+    "szakmester-magyarorszag-burkolo-mester-kereso-1024.webp",
+    "szakmester-magyarorszag-burkolo-mester-kereso-320.webp",
+    "szakmester-magyarorszag-festo-mester-kereso-1024.webp",
+    "szakmester-magyarorszag-festo-mester-kereso-320.webp",
+    "szakmester-magyarorszag-gumiszerelo-mester-kereso-1024.webp",
+    "szakmester-magyarorszag-gumiszerelo-mester-kereso-320.webp",
+    "szakmester-magyarorszag-kutyaszitter-mester-kereso-1024.webp",
+    "szakmester-magyarorszag-kutyaszitter-mester-kereso-320.webp"
+  ]
 }

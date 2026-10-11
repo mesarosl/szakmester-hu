@@ -12,7 +12,7 @@ const sites = [
   ['dobrymistrz', 'dobrymistrz.pl'], ['werkbijons', 'werkbijons.eu'],
   ['mastrolavoro', 'mastrolavoro.it'],
 ];
-const version = 'master-finder-first-paint-5';
+const version = 'master-finder-trades-40-5-complete';
 const sha = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
 function patchEntry(bytes, manifest, local = false) {
   let html = bytes.toString();
@@ -28,7 +28,7 @@ function patchEntry(bytes, manifest, local = false) {
   // %BASE_URL% here is prefixed twice by its HTML asset transformer.
   const prefix = '/';
   const data = JSON.stringify(manifest).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/'/g, '&#39;');
-  const bootstrap = `\n<link id="master-finder-slider-style" rel="stylesheet" href="${prefix}css/master-finder-slider.css?v=master-finder-3">\n<script async src="${prefix}js/master-finder-slider.js?v=${version}" data-master-finder-slider data-master-finder-art="${data}"></script>\n`;
+  const bootstrap = `\n<link id="master-finder-slider-style" rel="stylesheet" href="${prefix}css/master-finder-slider.css?v=master-finder-4">\n<script async src="${prefix}js/master-finder-slider.js?v=${version}" data-master-finder-slider data-master-finder-art="${data}"></script>\n`;
   return Buffer.from(html.replace(/(<head(?:\s[^>]*)?>)\s*/i, (_, head) => head + bootstrap));
 }
 async function release() {
@@ -38,9 +38,10 @@ async function release() {
   const selected = filter ? sites.filter(([, host]) => filter.slice(7).split(',').includes(host)) : sites.filter(([dir]) => dir !== 'mastrolavoro');
   if (!selected.length) throw Error('Unknown country');
   if (selected.some(([dir]) => dir === 'mastrolavoro')) throw Error('Italy remains prelaunch');
-  for (const [dir] of sites.filter(([dir]) => dir !== 'mastrolavoro')) {
+  for (const [dir] of process.argv.includes('--skip-local') ? [] : sites.filter(([dir]) => dir !== 'mastrolavoro')) {
     const publicDir = 'artifacts/' + dir + '/public/';
     await fs.copyFile('scripts/master-finder-slider/master-finder-slider.js', publicDir + 'js/master-finder-slider.js');
+    await fs.copyFile('scripts/master-finder-slider/master-finder-slider.css', publicDir + 'css/master-finder-slider.css');
     const manifest = JSON.parse(await fs.readFile(publicDir + 'images/master-finder-scenes/assets.json', 'utf8'));
     const entry = 'artifacts/' + dir + '/index.html';
     const before = await fs.readFile(entry);
@@ -98,11 +99,21 @@ async function release() {
       const folder = 'images/master-finder-scenes/';
       const remoteManifest = await optional(folder + 'assets.json');
       if (!remoteManifest) throw Error('Existing country artwork manifest missing: ' + host);
-      const manifest = JSON.parse(remoteManifest.toString());
+      const manifest = JSON.parse(await fs.readFile(publicDir + folder + 'assets.json', 'utf8'));
+      if (!['home', 'auto', 'services'].every(group => manifest.trades?.[group]?.length === 8)) {
+        throw Error('The approved 3x8 finder rotation manifest is required: ' + dir);
+      }
       const names = (await fs.readdir(publicDir + folder)).filter(name => /^[a-z0-9-]+\.(?:webp|json)$/.test(name));
       if (!names.includes('assets.json') || names.length < 7) throw Error('Incomplete optimized montage assets: ' + dir);
       // Allowlist contains only the new public resources; never write stored data.
-      const resources = process.argv.includes('--logic-only') ? ['js/master-finder-slider.js'] : process.argv.includes('--layout-only')
+      const freshAssets = manifest.freshAssets;
+      if (process.argv.includes('--fresh-photos') && (!Array.isArray(freshAssets) ||
+          freshAssets.length < 12 || freshAssets.some(name => !/^[a-z0-9-]+\.webp$/.test(name) || !names.includes(name)))) {
+        throw Error('Validated fresh public photo allowlist required: ' + dir);
+      }
+      const resources = process.argv.includes('--fresh-photos')
+        ? [...freshAssets.map(name => folder + name), folder + 'assets.json', 'js/master-finder-slider.js']
+        : process.argv.includes('--logic-only') ? ['js/master-finder-slider.js'] : process.argv.includes('--layout-only')
         ? ['css/master-finder-slider.css', 'js/master-finder-slider.js']
         : [...names.map(name => folder + name), 'css/master-finder-slider.css', 'js/master-finder-slider.js'];
       for (const file of resources) {

@@ -16,5 +16,199 @@
     "width": 1021,
     "height": 582,
     "small": "masterbun-romania-florarie-magazin-vopsele-ingrijire-640.webp"
-  }
+  },
+  "trades": {
+    "home": [
+      {
+        "key": "electrician",
+        "label": "Electrician",
+        "image": "masterbun-romania-electrician-1024.webp",
+        "small": "masterbun-romania-electrician-320.webp",
+        "href": "/categorii/electrician"
+      },
+      {
+        "key": "plumber",
+        "label": "Instalator apă-gaz-încălzire și instalații tehnice",
+        "image": "masterbun-romania-instalator-apa-gaz-incalzire-si-instalatii-tehnice-1024.webp",
+        "small": "masterbun-romania-instalator-apa-gaz-incalzire-si-instalatii-tehnice-320.webp",
+        "href": "/categorii/instalator-apa-gaz-incalzire-si-instalatii-tehnice"
+      },
+      {
+        "key": "painter",
+        "label": "Zugrav, vopsitor și tapetar",
+        "image": "masterbun-romania-zugrav-vopsitor-si-tapetar-cautare-mesteri-1024.webp",
+        "small": "masterbun-romania-zugrav-vopsitor-si-tapetar-cautare-mesteri-320.webp",
+        "href": "/categorii/zugrav-vopsitor-si-tapetar"
+      },
+      {
+        "key": "tiler",
+        "label": "Montator de pardoseli și placări",
+        "image": "masterbun-romania-montator-de-pardoseli-si-placari-cautare-mesteri-1024.webp",
+        "small": "masterbun-romania-montator-de-pardoseli-si-placari-cautare-mesteri-320.webp",
+        "href": "/categorii/montator-de-pardoseli-si-placari"
+      },
+      {
+        "key": "mason",
+        "label": "Zidar",
+        "image": "masterbun-romania-zidar-1024.webp",
+        "small": "masterbun-romania-zidar-320.webp",
+        "href": "/categorii/zidar"
+      },
+      {
+        "key": "carpenter",
+        "label": "Tâmplar",
+        "image": "masterbun-romania-tamplar-1024.webp",
+        "small": "masterbun-romania-tamplar-320.webp",
+        "href": "/categorii/tamplar"
+      },
+      {
+        "key": "air-conditioning",
+        "label": "Montaj climatizare și tehnică de ventilare",
+        "image": "masterbun-romania-montaj-climatizare-si-tehnica-de-ventilare-1024.webp",
+        "small": "masterbun-romania-montaj-climatizare-si-tehnica-de-ventilare-320.webp",
+        "href": "/categorii/montaj-climatizare-si-tehnica-de-ventilare"
+      },
+      {
+        "key": "roofer",
+        "label": "Acoperișar",
+        "image": "masterbun-romania-acoperisar-1024.webp",
+        "small": "masterbun-romania-acoperisar-320.webp",
+        "href": "/categorii/acoperisar"
+      }
+    ],
+    "auto": [
+      {
+        "key": "auto-mechanic",
+        "label": "Mecanic auto",
+        "image": "masterbun-romania-mecanic-auto-cautare-mesteri-1024.webp",
+        "small": "masterbun-romania-mecanic-auto-cautare-mesteri-320.webp",
+        "href": "/categorii/mecanic-auto"
+      },
+      {
+        "key": "tyre-technician",
+        "label": "Montator de anvelope",
+        "image": "masterbun-romania-montator-de-anvelope-cautare-mesteri-1024.webp",
+        "small": "masterbun-romania-montator-de-anvelope-cautare-mesteri-320.webp",
+        "href": "/categorii/montator-de-anvelope"
+      },
+      {
+        "key": "car-painter",
+        "label": "Vopsitor auto",
+        "image": "masterbun-romania-vopsitor-auto-1024.webp",
+        "small": "masterbun-romania-vopsitor-auto-320.webp",
+        "href": "/categorii/vopsitor-auto"
+      },
+      {
+        "key": "car-polishing",
+        "label": "Polish auto",
+        "image": "masterbun-romania-polish-auto-1024.webp",
+        "small": "masterbun-romania-polish-auto-320.webp",
+        "href": "/categorii/cosmetica-auto-si-spalatorie-auto"
+      },
+      {
+        "key": "exhaust-repair",
+        "label": "Reparații evacuare",
+        "image": "masterbun-romania-reparatii-evacuare-1024.webp",
+        "small": "masterbun-romania-reparatii-evacuare-320.webp",
+        "href": "/categorii/mecanic-auto"
+      },
+      {
+        "key": "bodywork",
+        "label": "Tinichigiu auto caroserie",
+        "image": "masterbun-romania-tinichigiu-auto-caroserie-1024.webp",
+        "small": "masterbun-romania-tinichigiu-auto-caroserie-320.webp",
+        "href": "/categorii/tinichigiu-auto-caroserie"
+      },
+      {
+        "key": "auto-electrician",
+        "label": "Electrician auto",
+        "image": "masterbun-romania-electrician-auto-1024.webp",
+        "small": "masterbun-romania-electrician-auto-320.webp",
+        "href": "/categorii/electrician-auto"
+      },
+      {
+        "key": "windscreen",
+        "label": "Reparator de geamuri auto și parbrize",
+        "image": "masterbun-romania-reparator-de-geamuri-auto-si-parbrize-1024.webp",
+        "small": "masterbun-romania-reparator-de-geamuri-auto-si-parbrize-320.webp",
+        "href": "/categorii/reparator-de-geamuri-auto-si-parbrize"
+      }
+    ],
+    "services": [
+      {
+        "key": "nurse",
+        "label": "Îngrijitor și asistent de îngrijire",
+        "image": "masterbun-romania-ingrijitor-si-asistent-de-ingrijire-1024.webp",
+        "small": "masterbun-romania-ingrijitor-si-asistent-de-ingrijire-320.webp",
+        "href": "/categorii/ingrijitor-si-asistent-de-ingrijire"
+      },
+      {
+        "key": "accountant",
+        "label": "Contabil și consultant fiscal",
+        "image": "masterbun-romania-contabil-si-consultant-fiscal-1024.webp",
+        "small": "masterbun-romania-contabil-si-consultant-fiscal-320.webp",
+        "href": "/categorii/contabil-si-consultant-fiscal"
+      },
+      {
+        "key": "babysitter",
+        "label": "Bonă și supravegherea copiilor",
+        "image": "masterbun-romania-bona-si-supravegherea-copiilor-cautare-mesteri-1024.webp",
+        "small": "masterbun-romania-bona-si-supravegherea-copiilor-cautare-mesteri-320.webp",
+        "href": "/categorii/bona-si-supravegherea-copiilor"
+      },
+      {
+        "key": "dog-sitter",
+        "label": "Plimbare și îngrijire animale",
+        "image": "masterbun-romania-plimbare-si-ingrijire-animale-cautare-mesteri-1024.webp",
+        "small": "masterbun-romania-plimbare-si-ingrijire-animale-cautare-mesteri-320.webp",
+        "href": "/categorii/plimbare-si-ingrijire-animale"
+      },
+      {
+        "key": "paint-shop",
+        "label": "Magazin de vopsele",
+        "image": "masterbun-romania-magazin-de-vopsele-1024.webp",
+        "small": "masterbun-romania-magazin-de-vopsele-320.webp",
+        "href": "/categorii/magazin-mic-si-comert-cu-amanuntul"
+      },
+      {
+        "key": "florist",
+        "label": "Florist și magazin de flori",
+        "image": "masterbun-romania-florist-si-magazin-de-flori-1024.webp",
+        "small": "masterbun-romania-florist-si-magazin-de-flori-320.webp",
+        "href": "/categorii/florist-si-magazin-de-flori"
+      },
+      {
+        "key": "hairdresser",
+        "label": "Coafor și frizer",
+        "image": "masterbun-romania-coafor-si-frizer-1024.webp",
+        "small": "masterbun-romania-coafor-si-frizer-320.webp",
+        "href": "/categorii/coafor-si-frizer"
+      },
+      {
+        "key": "manicurist",
+        "label": "Manichiură și îngrijirea unghiilor",
+        "image": "masterbun-romania-manichiura-si-ingrijirea-unghiilor-1024.webp",
+        "small": "masterbun-romania-manichiura-si-ingrijirea-unghiilor-320.webp",
+        "href": "/categorii/manichiura-si-ingrijirea-unghiilor"
+      }
+    ]
+  },
+  "rotationSeconds": {
+    "trade": 5,
+    "group": 40
+  },
+  "freshAssets": [
+    "masterbun-romania-bona-si-supravegherea-copiilor-cautare-mesteri-1024.webp",
+    "masterbun-romania-bona-si-supravegherea-copiilor-cautare-mesteri-320.webp",
+    "masterbun-romania-mecanic-auto-cautare-mesteri-1024.webp",
+    "masterbun-romania-mecanic-auto-cautare-mesteri-320.webp",
+    "masterbun-romania-montator-de-anvelope-cautare-mesteri-1024.webp",
+    "masterbun-romania-montator-de-anvelope-cautare-mesteri-320.webp",
+    "masterbun-romania-montator-de-pardoseli-si-placari-cautare-mesteri-1024.webp",
+    "masterbun-romania-montator-de-pardoseli-si-placari-cautare-mesteri-320.webp",
+    "masterbun-romania-plimbare-si-ingrijire-animale-cautare-mesteri-1024.webp",
+    "masterbun-romania-plimbare-si-ingrijire-animale-cautare-mesteri-320.webp",
+    "masterbun-romania-zugrav-vopsitor-si-tapetar-cautare-mesteri-1024.webp",
+    "masterbun-romania-zugrav-vopsitor-si-tapetar-cautare-mesteri-320.webp"
+  ]
 }

@@ -3,546 +3,257 @@
   var searchSelector = 'input[type="search"], input[type="text"], input:not([type])';
   var routePattern = /^\/(?:szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester|vakmensen|handwerker|meister|fachleute|masters-search|majstori|мајстори|meșteri|mesteri|fachowcy|professionisti|specjalisci|specjaliści|meseriasi)$/i;
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = {
-      routeIsFinder: routeIsFinder,
-      findFinderHero: findFinderHero,
-      normalizeArt: normalizeArt,
-      languageKey: languageKey
-    };
+    module.exports = { routeIsFinder: routeIsFinder, findFinderHero: findFinderHero, normalizeArt: normalizeArt, languageKey: languageKey, regionKey: regionKey, categoryUrl: categoryUrl };
     return;
   }
   if (window.__masterFinderSliderV1) return;
   window.__masterFinderSliderV1 = true;
-
   var script = document.currentScript;
   if (!script || !script.src) return;
   var scriptUrl = new URL(script.src, document.baseURI);
   var assetRoot = new URL('../images/master-finder-scenes/', scriptUrl);
-  var cssUrl = new URL('../css/master-finder-slider.css?v=master-finder-3', scriptUrl).href;
-  var styleId = 'master-finder-slider-style';
-  if (!document.getElementById(styleId)) {
+  var scriptPath = scriptUrl.pathname;
+  var artifactBase = /\/js\/[^/]*$/.test(scriptPath) ? scriptPath.replace(/\/js\/[^/]*$/, '') : scriptPath.replace(/\/[^/]*$/, '');
+  var cssUrl = new URL('../css/master-finder-slider.css?v=master-finder-4', scriptUrl).href;
+  if (!document.getElementById('master-finder-slider-style')) {
     var stylesheet = document.createElement('link');
-    stylesheet.id = styleId;
+    stylesheet.id = 'master-finder-slider-style';
     stylesheet.rel = 'stylesheet';
     stylesheet.href = cssUrl;
     document.head.appendChild(stylesheet);
   }
 
   var copy = {
-    hu: {
-      labels: ['Ház és lakás', 'Autó', 'Egyéb'],
-      title: 'Találja meg a megfelelő szakembert',
-      intro: 'Keressen olyan szakembert, aki ért a munkájához és garanciát vállal rá. A garancia feltételeit egyeztesse közvetlenül a szakemberrel.',
-      descriptions: [
-        'Villanyszerelés és konnektorcsere · csap- és vízszerelés · festés · kazánszerviz · padlóburkolás · konyhabútor · beltéri ajtó · klímaszerelés · padlás hőszigetelése · zuhanyzó szilikonozása.',
-        'Autódiagnosztika · szélvédőcsere és -beépítés · horpadásjavítás és karosszériamunka.',
-        'Virágkötészet · festék és színválasztás · gondozás és mindennapi segítség.'
-      ],
-      work: ['Gyakori munkák otthon', 'Autójavítás és karbantartás', 'Személyes és egyéb szolgáltatások'],
-      aria: 'Szakember keresése munkaterület szerint', previous: 'Előző munkaterület', next: 'Következő munkaterület',
-      pause: 'Diavetítés szüneteltetése', resume: 'Diavetítés folytatása', pauseText: 'Szünet', resumeText: 'Folytatás',
-      details: 'A garancia pontos feltételeit mindig közvetlenül a kiválasztott szakemberrel beszélje meg.',
-      find: 'Szakember keresése'
-    },
-    de: {
-      labels: ['Haus & Wohnung', 'Auto', 'Sonstiges'],
-      title: 'Finden Sie den passenden Fachbetrieb',
-      intro: 'Suchen Sie nach einem Profi, der sein Handwerk versteht und eine Gewährleistung anbietet. Die Bedingungen vereinbaren Sie direkt mit dem Fachbetrieb.',
-      descriptions: [
-        'Steckdose und Elektrik · Wasserhahn und Sanitär · Wände streichen · Heizungswartung · Boden verlegen · Küchenmöbel · Innentür · Klimaanlage · Dämmung des Dachbodens · Duschfugen erneuern.',
-        'Fahrzeugdiagnose · Windschutzscheibe einsetzen · Dellen und Karosserie reparieren.',
-        'Floristik · Beratung im Farbengeschäft · Betreuung und Alltagshilfe.'
-      ],
-      work: ['Häufige Arbeiten rund ums Haus', 'Reparatur und Pflege am Auto', 'Persönliche und weitere Dienste'],
-      aria: 'Fachkräfte nach Arbeitsbereich entdecken', previous: 'Vorheriger Arbeitsbereich', next: 'Nächster Arbeitsbereich',
-      pause: 'Diashow anhalten', resume: 'Diashow fortsetzen', pauseText: 'Pause', resumeText: 'Weiter',
-      details: 'Besprechen Sie die genauen Gewährleistungsbedingungen direkt mit dem ausgewählten Fachbetrieb.',
-      find: 'Fachkräfte suchen'
-    },
-    ro: {
-      labels: ['Casă și locuință', 'Auto', 'Altele'],
-      title: 'Găsiți specialistul potrivit',
-      intro: 'Căutați un profesionist care își cunoaște meseria și oferă garanție. Stabiliți condițiile garanției direct cu specialistul.',
-      descriptions: [
-        'Prize și instalații electrice · robinete și instalații sanitare · zugrăvit · service pentru centrală · montaj pardoseală · mobilier de bucătărie · uși de interior · climatizare · izolația podului · etanșarea dușului.',
-        'Diagnoză auto · montaj parbriz · îndreptarea loviturilor și reparații de caroserie.',
-        'Florărie și aranjamente · consiliere la magazinul de vopsele · îngrijire și ajutor zilnic.'
-      ],
-      work: ['Lucrări obișnuite pentru locuință', 'Reparații și întreținere auto', 'Servicii personale și diverse'],
-      aria: 'Descoperiți profesioniști după domeniu', previous: 'Domeniul anterior', next: 'Domeniul următor',
-      pause: 'Opriți prezentarea', resume: 'Reluați prezentarea', pauseText: 'Pauză', resumeText: 'Reluați',
-      details: 'Stabiliți condițiile exacte ale garanției direct cu specialistul ales.',
-      find: 'Căutați un specialist'
-    },
-    pl: {
-      labels: ['Dom i mieszkanie', 'Samochód', 'Pozostałe'],
-      title: 'Znajdź odpowiedniego fachowca',
-      intro: 'Szukaj fachowca, który zna się na swojej pracy i oferuje gwarancję. Warunki gwarancji ustal bezpośrednio z wykonawcą.',
-      descriptions: [
-        'Gniazdka i elektryka · krany i hydraulika · malowanie ścian · serwis kotła · układanie podłóg · meble kuchenne · drzwi wewnętrzne · klimatyzacja · ocieplenie poddasza · uszczelnianie prysznica.',
-        'Diagnostyka samochodu · montaż szyby · naprawa wgnieceń i karoserii.',
-        'Florystyka · dobór farb w sklepie · opieka i codzienna pomoc.'
-      ],
-      work: ['Częste prace domowe', 'Naprawa i serwis samochodu', 'Usługi osobiste i pozostałe'],
-      aria: 'Wybierz fachowca według rodzaju prac', previous: 'Poprzedni rodzaj prac', next: 'Następny rodzaj prac',
-      pause: 'Wstrzymaj pokaz', resume: 'Wznów pokaz', pauseText: 'Pauza', resumeText: 'Wznów',
-      details: 'Dokładne warunki gwarancji ustal bezpośrednio z wybranym fachowcem.',
-      find: 'Szukaj fachowca'
-    },
-    nl: {
-      labels: ['Huis & woning', 'Auto', 'Overig'],
-      title: 'Vind de juiste vakman',
-      intro: 'Zoek een vakman die zijn werk verstaat en garantie biedt. Spreek de garantievoorwaarden rechtstreeks met de vakman af.',
-      descriptions: [
-        'Stopcontacten en elektra · kranen en sanitair · muren schilderen · cv-ketelonderhoud · vloeren leggen · keukenkasten · binnendeur · airco · zolderisolatie · douchevoegen afdichten.',
-        'Autodiagnose · voorruit plaatsen · deuk- en carrosserieherstel.',
-        'Bloemwerk · kleuradvies in de verfwinkel · zorg en dagelijkse hulp.'
-      ],
-      work: ['Veelvoorkomende klussen in huis', 'Reparatie en onderhoud van auto’s', 'Persoonlijke en overige diensten'],
-      aria: 'Ontdek vakmensen per werkgebied', previous: 'Vorig werkgebied', next: 'Volgend werkgebied',
-      pause: 'Diavoorstelling pauzeren', resume: 'Diavoorstelling hervatten', pauseText: 'Pauze', resumeText: 'Verder',
-      details: 'Bespreek de exacte garantievoorwaarden rechtstreeks met de gekozen vakman.',
-      find: 'Zoek een vakman'
-    },
-    it: {
-      labels: ['Casa e abitazione', 'Auto', 'Altro'],
-      title: 'Trova il professionista giusto',
-      intro: 'Cerca un professionista competente che offre una garanzia. Concorda i termini della garanzia direttamente con il professionista.',
-      descriptions: [
-        'Prese ed elettricità · rubinetti e idraulica · tinteggiatura · assistenza caldaia · posa pavimenti · mobili da cucina · porte interne · climatizzazione · isolamento sottotetto · sigillatura doccia.',
-        'Diagnostica auto · installazione parabrezza · riparazione ammaccature e carrozzeria.',
-        'Composizioni floreali · consulenza in colorificio · assistenza e aiuto quotidiano.'
-      ],
-      work: ['Lavori frequenti in casa', 'Riparazione e manutenzione auto', 'Servizi alla persona e altri servizi'],
-      aria: 'Scopri i professionisti per settore', previous: 'Settore precedente', next: 'Settore successivo',
-      pause: 'Metti in pausa la presentazione', resume: 'Riprendi la presentazione', pauseText: 'Pausa', resumeText: 'Riprendi',
-      details: 'Concorda i termini esatti della garanzia direttamente con il professionista scelto.',
-      find: 'Cerca un professionista'
-    },
-    srLatn: {
-      labels: ['Kuća i stan', 'Automobil', 'Ostalo'],
-      title: 'Pronađite pravog majstora',
-      intro: 'Potražite majstora koji poznaje svoj posao i daje garanciju. Uslove garancije dogovorite direktno sa majstorom.',
-      descriptions: [
-        'Utičnice i elektrika · slavine i vodovod · krečenje · servis bojlera · podne obloge · kuhinjski elementi · unutrašnja vrata · klima-uređaj · izolacija tavana · zaptivanje tuša.',
-        'Dijagnostika vozila · ugradnja vetrobranskog stakla · popravka udubljenja i karoserije.',
-        'Cvećarstvo · izbor boja u farbari · nega i svakodnevna pomoć.'
-      ],
-      work: ['Česti radovi u domu', 'Popravka i održavanje automobila', 'Lične i ostale usluge'],
-      aria: 'Pronađite majstore prema oblasti rada', previous: 'Prethodna oblast rada', next: 'Sledeća oblast rada',
-      pause: 'Pauziraj prikaz', resume: 'Nastavi prikaz', pauseText: 'Pauza', resumeText: 'Nastavi',
-      details: 'Tačne uslove garancije dogovorite direktno sa izabranim majstorom.',
-      find: 'Pronađi majstora'
-    },
-    srCyrl: {
-      labels: ['Кућа и стан', 'Аутомобил', 'Остало'],
-      title: 'Пронађите правог мајстора',
-      intro: 'Потражите мајстора који познаје свој посао и даје гаранцију. Услове гаранције договорите директно са мајстором.',
-      descriptions: [
-        'Утичнице и електрика · славине и водовод · кречење · сервис бојлера · подне облоге · кухињски елементи · унутрашња врата · клима-уређај · изолација тавана · заптивање туша.',
-        'Дијагностика возила · уградња ветробранског стакла · поправка удубљења и каросерије.',
-        'Цвећарство · избор боја у фарбари · нега и свакодневна помоћ.'
-      ],
-      work: ['Чести радови у дому', 'Поправка и одржавање аутомобила', 'Личне и остале услуге'],
-      aria: 'Пронађите мајсторе према области рада', previous: 'Претходна област рада', next: 'Следећа област рада',
-      pause: 'Паузирај приказ', resume: 'Настави приказ', pauseText: 'Пауза', resumeText: 'Настави',
-      details: 'Тачне услове гаранције договорите директно са изабраним мајстором.',
-      find: 'Пронађи мајстора'
-    },
-    hr: {
-      labels: ['Kuća i stan', 'Automobil', 'Ostalo'],
-      title: 'Pronađite pravog stručnjaka',
-      intro: 'Potražite stručnjaka koji poznaje svoj posao i nudi jamstvo. Uvjete jamstva dogovorite izravno sa stručnjakom.',
-      descriptions: [
-        'Utičnice i električne instalacije · slavine i vodovod · bojanje zidova · servis bojlera · podne obloge · kuhinjski namještaj · sobna vrata · klima-uređaj · izolacija potkrovlja · brtvljenje tuša.',
-        'Dijagnostika vozila · ugradnja vjetrobranskog stakla · popravak udubljenja i karoserije.',
-        'Cvjećarstvo · odabir boja u trgovini · njega i svakodnevna pomoć.'
-      ],
-      work: ['Česti kućni radovi', 'Popravak i održavanje automobila', 'Osobne i ostale usluge'],
-      aria: 'Pronađite stručnjake prema području rada', previous: 'Prethodno područje rada', next: 'Sljedeće područje rada',
-      pause: 'Pauziraj prikaz', resume: 'Nastavi prikaz', pauseText: 'Pauza', resumeText: 'Nastavi',
-      details: 'Točne uvjete jamstva dogovorite izravno s odabranim stručnjakom.',
-      find: 'Pronađite stručnjaka'
-    }
+    hu: { labels: ['Ház és lakás szakemberek', 'Autó szakemberek', 'Egyéb kategória'], title: 'Találja meg a megfelelő szakembert', intro: 'Helyi szakemberek mindennapi munkákhoz. A munka részleteit és feltételeit egyeztesse közvetlenül a kiválasztott szakemberrel.', work: ['Otthon és lakás', 'Autó és közlekedés', 'Személyes és egyéb szolgáltatások'], aria: 'Szakember keresése munkaterület szerint', previous: 'Előző szakember', next: 'Következő szakember', pause: 'Diavetítés szüneteltetése', resume: 'Diavetítés folytatása', pauseText: 'Szünet', resumeText: 'Folytatás', details: 'A feltételeket és az esetleges garanciát mindig közvetlenül a szakemberrel beszélje meg.' },
+    de: { labels: ['Haus & Wohnung', 'Auto', 'Sonstiges'], title: 'Finden Sie passende lokale Fachkräfte', intro: 'Praktische Hilfe aus Ihrer Nähe. Besprechen Sie Umfang und Bedingungen direkt mit dem ausgewählten Betrieb.', work: ['Rund ums Haus', 'Auto und Mobilität', 'Persönliche und weitere Dienste'], aria: 'Fachkräfte nach Arbeitsbereich entdecken', previous: 'Vorherige Fachkraft', next: 'Nächste Fachkraft', pause: 'Diashow anhalten', resume: 'Diashow fortsetzen', pauseText: 'Pause', resumeText: 'Weiter', details: 'Besprechen Sie Umfang und mögliche Gewährleistung direkt mit dem ausgewählten Betrieb.' },
+    ro: { labels: ['Casă și locuință', 'Auto', 'Altele'], title: 'Găsiți specialiști locali', intro: 'Ajutor practic în apropiere. Stabiliți detaliile și condițiile direct cu specialistul ales.', work: ['Casă și locuință', 'Auto și mobilitate', 'Servicii personale și diverse'], aria: 'Descoperiți specialiști după domeniu', previous: 'Specialistul anterior', next: 'Specialistul următor', pause: 'Opriți prezentarea', resume: 'Reluați prezentarea', pauseText: 'Pauză', resumeText: 'Reluați', details: 'Stabiliți detaliile și eventualele condiții de garanție direct cu specialistul ales.' },
+    pl: { labels: ['Dom i mieszkanie', 'Samochód', 'Pozostałe'], title: 'Znajdź lokalnego fachowca', intro: 'Praktyczna pomoc w okolicy. Zakres prac i warunki ustal bezpośrednio z wybranym fachowcem.', work: ['Dom i mieszkanie', 'Samochód i mobilność', 'Usługi osobiste i pozostałe'], aria: 'Wybierz fachowca według rodzaju prac', previous: 'Poprzedni fachowiec', next: 'Następny fachowiec', pause: 'Wstrzymaj pokaz', resume: 'Wznów pokaz', pauseText: 'Pauza', resumeText: 'Wznów', details: 'Zakres prac i ewentualne warunki gwarancji ustal bezpośrednio z fachowcem.' },
+    nl: { labels: ['Huis & woning', 'Auto', 'Overig'], title: 'Vind lokale vakmensen', intro: 'Praktische hulp in de buurt. Bespreek de werkzaamheden en voorwaarden rechtstreeks met de gekozen vakman.', work: ['Huis en woning', 'Auto en mobiliteit', 'Persoonlijke en overige diensten'], aria: 'Ontdek vakmensen per werkgebied', previous: 'Vorige vakman', next: 'Volgende vakman', pause: 'Diavoorstelling pauzeren', resume: 'Diavoorstelling hervatten', pauseText: 'Pauze', resumeText: 'Verder', details: 'Bespreek de werkzaamheden en eventuele garantievoorwaarden rechtstreeks met de gekozen vakman.' },
+    it: { labels: ['Casa e abitazione', 'Auto', 'Altro'], title: 'Trova professionisti locali', intro: 'Aiuto pratico nella tua zona. Concorda lavori e condizioni direttamente con il professionista scelto.', work: ['Casa e abitazione', 'Auto e mobilità', 'Servizi alla persona e altri servizi'], aria: 'Scopri i professionisti per settore', previous: 'Professionista precedente', next: 'Professionista successivo', pause: 'Metti in pausa la presentazione', resume: 'Riprendi la presentazione', pauseText: 'Pausa', resumeText: 'Riprendi', details: 'Concorda i lavori e le eventuali condizioni di garanzia direttamente con il professionista scelto.' },
+    srLatn: { labels: ['Kuća i stan', 'Automobil', 'Ostalo'], title: 'Pronađite lokalne majstore', intro: 'Praktična pomoć u vašoj blizini. Dogovorite obim posla i uslove direktno sa izabranim majstorom.', work: ['Kuća i stan', 'Automobil i prevoz', 'Lične i ostale usluge'], aria: 'Pronađite majstore prema oblasti rada', previous: 'Prethodni majstor', next: 'Sledeći majstor', pause: 'Pauziraj prikaz', resume: 'Nastavi prikaz', pauseText: 'Pauza', resumeText: 'Nastavi', details: 'Obim posla i eventualnu garanciju dogovorite direktno sa izabranim majstorom.' },
+    srCyrl: { labels: ['Кућа и стан', 'Аутомобил', 'Остало'], title: 'Пронађите локалне мајсторе', intro: 'Практична помоћ у вашој близини. Обим посла и услове договорите директно са изабраним мајстором.', work: ['Кућа и стан', 'Аутомобил и превоз', 'Личне и остале услуге'], aria: 'Пронађите мајсторе према области рада', previous: 'Претходни мајстор', next: 'Следећи мајстор', pause: 'Паузирај приказ', resume: 'Настави приказ', pauseText: 'Пауза', resumeText: 'Настави', details: 'Обим посла и евентуалну гаранцију договорите директно са изабраним мајстором.' },
+    hr: { labels: ['Kuća i stan', 'Automobil', 'Ostalo'], title: 'Pronađite lokalne stručnjake', intro: 'Praktična pomoć u vašoj blizini. Opseg posla i uvjete dogovorite izravno s odabranim stručnjakom.', work: ['Kuća i stan', 'Automobil i prijevoz', 'Osobne i ostale usluge'], aria: 'Pronađite stručnjake prema području rada', previous: 'Prethodni stručnjak', next: 'Sljedeći stručnjak', pause: 'Pauziraj prikaz', resume: 'Nastavi prikaz', pauseText: 'Pauza', resumeText: 'Nastavi', details: 'Opseg posla i eventualno jamstvo dogovorite izravno s odabranim stručnjakom.' }
   };
-  var activeMount = null;
-  var scanTimer = 0;
-  var observer = null;
-  var disposed = false;
-
-  function updateViewport() {
-    document.documentElement.style.setProperty('--master-finder-page-width', document.documentElement.clientWidth + 'px');
-  }
-  updateViewport();
-  window.addEventListener('resize', updateViewport);
+  var activeMount = null, observer = null, disposed = false;
 
   function routeIsFinder(pathname, hash) {
     var route = (hash && hash.indexOf('#/') === 0 ? hash.slice(1).split('?')[0] : pathname || '/').replace(/\/+$/, '');
     route = route.replace(/^\/(?:szakmester|fachmeister|mojmajstor|masterbun|dobrymistrz|werkbijons|mastrolavoro)(?=\/)/, '');
-    route = route.replace(/^\/(?:hr|sr|rs|sr-cyrl|at|austria|oesterreich)(?=\/)/i, '');
-    if (!route || route === '/') return false;
-    if (/\/(?:szakember-kategoria-mester-kategoriak-mestersegek-leirasai|mesters[eé]gek|categorii|kategorie|categorieen|categorie|kategorien|kategorije|zanati|berufe|gewerke)(?:\/|$)/i.test(route)) return false;
+    route = route.replace(/^\/(?:hr|sr|rs|sr-cyrl|at|de|ba|si|me|mk|rs-lat|rs-cyr|srbija|hrvatska|bosna|slovenija|crna-gora|makedonija|austria|oesterreich)(?=\/)/i, '');
+    if (!route || route === '/' || /\/(?:szakember-kategoria-mester-kategoriak-mestersegek-leirasai|mesters[eé]gek|categorii|kategorie|categorieen|categorie|kategorien|kategorije|zanati|berufe|gewerke)(?:\/|$)/i.test(route)) return false;
     if (/\/(?:admin|auth|login|register|regisztracio|bejelentkezes|munkaborze|burza-rada|tippek|savjeti)(?:\/|$)/i.test(route)) return false;
     return routePattern.test(route);
   }
-
   function languageKey(doc, host, path) {
-    var lang = ((doc.documentElement && doc.documentElement.lang) || '').toLowerCase();
-    var address = (host || '').toLowerCase();
-    var route = (path || '').toLowerCase();
-    if (/fachmeister|fachmeister\.eu/.test(address) || lang.indexOf('de') === 0) return 'de';
-    if (/dobrymistrz|\.pl$/.test(address) || lang.indexOf('pl') === 0) return 'pl';
-    if (/masterbun|\.ro$/.test(address) || lang.indexOf('ro') === 0) return 'ro';
-    if (/werkbijons|\.nl$/.test(address) || lang.indexOf('nl') === 0) return 'nl';
-    if (/mastrolavoro|\.it$/.test(address) || lang.indexOf('it') === 0) return 'it';
-    if (/(?:^|[\/?&=-])(?:sr|rs|srbija|serbia)(?:[\/?&=-]|$)/i.test(route)) {
-      var cyrillicBody = doc.body ? doc.body.textContent.slice(0, 1800) : '';
-      return /(?:ћир|cyril|cir|sr-cyrl)/i.test(route + ' ' + lang) || /[А-Яа-яЉЊЋЂЏ]/.test(cyrillicBody) ? 'srCyrl' : 'srLatn';
+    var lang = ((doc.documentElement && doc.documentElement.lang) || '').toLowerCase().replace(/_/g, '-');
+    var address = (host || '').toLowerCase().replace(/^www\./, ''), route = (path || '').toLowerCase();
+    if (address === 'fachmeister.eu' || address === 'fachmeister.at' || /^de(?:-|$)/.test(lang)) return 'de';
+    if (address === 'dobrymistrz.pl' || /^pl(?:-|$)/.test(lang)) return 'pl';
+    if (address === 'masterbun.ro' || /^ro(?:-|$)/.test(lang)) return 'ro';
+    if (address === 'werkbijons.eu' || /^nl(?:-|$)/.test(lang)) return 'nl';
+    if (address === 'mastrolavoro.it' || /^it(?:-|$)/.test(lang)) return 'it';
+    if (/(?:^|\/)(?:sr-cyrl|rs-cyr)(?:\/|$)/.test(route) || /^sr-cyrl(?:-|$)/.test(lang)) return 'srCyrl';
+    if (/(?:^|\/)(?:hr|hrvatska)(?:\/|$)/.test(route) || address === 'mojmajstor.hr') return 'hr';
+    if (/(?:^|\/)(?:sr|rs)(?:\/|$)/.test(route) || address === 'mojmajstor.eu' || address === 'mojmajstor.rs' || address === 'mojmajstor.com') {
+      return 'srLatn';
     }
-    if (/mojmajstor\.eu$|\.rs$/.test(address) && !/(?:^|\/)hr(?:\/|$)/.test(route)) {
-      return /(?:ћир|cyril|cir|sr-cyrl)/i.test(route + ' ' + lang) || /[А-Яа-яЉЊЋЂЏ]/.test(doc.body ? doc.body.textContent.slice(0, 1800) : '') ? 'srCyrl' : 'srLatn';
-    }
-    if (/\.hr$/.test(address) || lang.indexOf('hr') === 0 || /(?:^|\/)hr(?:\/|$)/.test(route)) return 'hr';
-    if (/mojmajstor|\.rs$/.test(address) || lang.indexOf('sr') === 0) {
-      var scriptHint = route + ' ' + lang;
-      var bodyText = doc.body ? doc.body.textContent.slice(0, 1800) : '';
-      return /(?:ћир|cyril|cir|sr-cyrl)/i.test(scriptHint) || /[А-Яа-яЉЊЋЂЏ]/.test(bodyText) ? 'srCyrl' : 'srLatn';
-    }
+    if (/^hr(?:-|$)/.test(lang)) return 'hr';
+    if (/^sr(?:-|$)/.test(lang)) return 'srLatn';
     return 'hu';
   }
-
+  function regionKey(pathname, hash, key) {
+    var route = hash && hash.indexOf('#/') === 0 ? hash.slice(1).split('?')[0] : pathname || '/';
+    route = route.toLowerCase().replace(/\/+$/, '');
+    route = route.replace(/^\/(?:szakmester|fachmeister|mojmajstor|masterbun|dobrymistrz|werkbijons|mastrolavoro)(?=\/)/, '');
+    var token = route.split('/').filter(Boolean)[0] || '';
+    var regions = { at: 'at', de: 'de', srbija: 'rs-lat', 'rs-lat': 'rs-lat', 'rs-cyr': 'rs-cyr', hr: 'hr', hrvatska: 'hr', bosna: 'ba', slovenija: 'si', 'crna-gora': 'me', makedonija: 'mk' };
+    if (token === 'sr' || token === 'rs' || token === 'srbija') return key === 'srCyrl' ? 'rs-cyr' : 'rs-lat';
+    return regions[token] || '';
+  }
   function findFinderHero(doc) {
-    // The finder page exists before its asynchronously populated filters.
-    // Waiting for an input let the original title paint before the slider.
     var finder = doc.querySelector && doc.querySelector('main.master-search, main[data-independent-master-filter="true"]');
-    if (finder && finder.parentElement && finder.querySelector('h1')) {
-      return { hero: finder, before: finder, input: finder.querySelector(searchSelector) };
+    if (finder && finder.parentElement && finder.querySelector('h1')) return { hero: finder, before: finder, input: finder.querySelector(searchSelector) };
+    // Standalone paused country finders deliberately have no input fields.
+    // The caller already restricts this discovery to master-finder routes.
+    var paused = doc.querySelector && doc.querySelector('main');
+    if (paused && paused.parentElement && paused.querySelector('h1') && !paused.querySelector(searchSelector)) {
+      return { hero: paused, before: paused, input: null };
     }
     var headings = Array.prototype.slice.call(doc.querySelectorAll('h1'));
     for (var i = 0; i < headings.length; i++) {
-      var heading = headings[i];
+      var heading = headings[i], ancestor = heading.parentElement;
       if (!heading.isConnected || !heading.textContent.trim()) continue;
-      var ancestor = heading.parentElement;
       for (var depth = 0; ancestor && depth < 9; depth++, ancestor = ancestor.parentElement) {
         var input = ancestor.querySelector(searchSelector);
-        if (!input || !ancestor.contains(heading)) continue;
-        var before = ancestor;
-        if (before.parentElement) return { hero: ancestor, before: before, input: input };
+        if (input && ancestor.contains(heading) && ancestor.parentElement) return { hero: ancestor, before: ancestor, input: input };
       }
     }
     return null;
   }
-
-  function esc(value) {
-    return String(value).replace(/[&<>"']/g, function (char) {
-      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char];
+  function validFile(name) { return typeof name === 'string' && /\.webp$/i.test(name) && !/^(?:[a-z]+:|\/|\\)/i.test(name) && name.split('/').indexOf('..') < 0; }
+  function completeRotation(trades) {
+    return !!trades && ['home', 'auto', 'services'].every(function (group) {
+      var rows = trades[group];
+      return Array.isArray(rows) && rows.length === 8 && rows.every(function (record) {
+        return record && typeof record.key === 'string' && !!record.key && typeof record.label === 'string' && !!record.label &&
+          validFile(record.image) && validFile(record.small) && typeof record.href === 'string' && /^\/[^?#]*$/.test(record.href);
+      });
     });
   }
-
-  function brandIdentity(key) {
-    var live = window.PlatformSlogan;
-    if (live && Array.isArray(live.brandParts) && live.brandParts.length >= 2 && live.domainLabel) {
-      return { first: live.brandParts[0], second: live.brandParts[1], domain: live.domainLabel };
-    }
-    var brands = {
-      hu: ['SZAK', 'MESTER', '.HU'], de: ['FACH', 'MEISTER', '.EU'], ro: ['MASTER', 'BUN', '.RO'],
-      pl: ['DOBRY', 'MISTRZ', '.PL'], nl: ['WER', 'BIJON', '.EU'], it: ['MASTRO', 'LAVORO', '.IT'],
-      srLatn: ['MOJ', 'MAJSTOR', '.EU'], srCyrl: ['MOJ', 'MAJSTOR', '.EU'], hr: ['MOJ', 'MAJSTOR', '.EU']
-    };
-    var parts = brands[key] || brands.hu;
-    return { first: parts[0], second: parts[1], domain: parts[2] };
+  function normalizeArt(manifest, key, region) {
+    if (!manifest) return null;
+    var root = manifest.art || manifest;
+    var country = root[key] || (key.indexOf('sr') === 0 && root.sr) || root;
+    var localized = country.tradesByLanguage || root.tradesByLanguage;
+    var regional = root.tradesByRegion || manifest.tradesByRegion;
+    var regionalTrades = region && regional && regional[region];
+    var languageTrades = localized && localized[key];
+    var trades = completeRotation(regionalTrades) ? regionalTrades : completeRotation(languageTrades) ? languageTrades : country.trades || root.trades;
+    if (!trades && key.indexOf('sr') === 0 && localized) trades = localized.srLatn;
+    if (!trades) return null;
+    var groups = {};
+    ['home', 'auto', 'services'].forEach(function (group) {
+      var rows = trades[group];
+      if (!Array.isArray(rows) || rows.length !== 8) return;
+      var normalized = rows.map(function (record) {
+        if (!record || typeof record.key !== 'string' || !record.key || typeof record.label !== 'string' || !record.label || !validFile(record.image) || !validFile(record.small) || typeof record.href !== 'string' || !/^\/[^?#]*$/.test(record.href)) return null;
+        return { key: record.key, label: record.label, image: record.image, small: record.small, href: record.href };
+      });
+      if (normalized.every(Boolean)) groups[group] = normalized;
+    });
+    if (!groups.home || !groups.auto || !groups.services) return null;
+    var scenes = country.scenes || root.scenes || country;
+    if (!scenes.home && manifest !== root) scenes = manifest.scenes || manifest;
+    ['home', 'auto', 'services'].forEach(function (group) {
+      var record = scenes[group] || {};
+      var sceneImage = record.image || record.large || record['1536'] || '';
+      var sceneSmall = record.small || record.thumbnail || record['640'] || '';
+      groups[group].scene = sceneImage && sceneSmall ? { image: sceneImage, small: sceneSmall } : null;
+    });
+    if (!groups.home.scene || !groups.auto.scene || !groups.services.scene) return null;
+    return groups;
   }
-
+  function imageUrl(filename) { var url = new URL(filename, assetRoot); url.searchParams.set('v', 'master-finder-1'); return url.href; }
+  function categoryUrl(href, base) { return (base === undefined ? (artifactBase || '') : base).replace(/\/$/, '') + href; }
+  function esc(value) { return String(value).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
   function brandMarkup(key) {
-    var brand = brandIdentity(key);
-    return '<div class="master-finder-slider__brand" data-platform-wordmark aria-label="' +
-      esc(brand.first + brand.second + ' ' + brand.domain) + '"><span data-brand-part="first">' + esc(brand.first) +
-      '</span><span data-brand-part="second">' + esc(brand.second) + '</span><sup data-platform-trademark>®</sup>' +
-      '<span class="master-finder-slider__brand-domain" data-brand-domain>' + esc(brand.domain) + '</span></div>';
+    var live = window.PlatformSlogan, brands = { hu: ['SZAK', 'MESTER', '.HU'], de: ['FACH', 'MEISTER', '.EU'], ro: ['MASTER', 'BUN', '.RO'], pl: ['DOBRY', 'MISTRZ', '.PL'], nl: ['WERK', 'BIJONS', '.EU'], it: ['MASTRO', 'LAVORO', '.IT'], srLatn: ['MOJ', 'MAJSTOR', '.EU'], srCyrl: ['MOJ', 'MAJSTOR', '.EU'], hr: ['MOJ', 'MAJSTOR', '.EU'] };
+    var b = live && Array.isArray(live.brandParts) && live.brandParts.length >= 2 && live.domainLabel ? [live.brandParts[0], live.brandParts[1], live.domainLabel] : brands[key] || brands.hu;
+    return '<div class="master-finder-slider__brand" data-platform-wordmark aria-label="' + esc(b.join('')) + '"><span data-brand-part="first">' + esc(b[0]) + '</span><span data-brand-part="second">' + esc(b[1]) + '</span><sup data-platform-trademark>®</sup><span class="master-finder-slider__brand-domain" data-brand-domain>' + esc(b[2]) + '</span></div>';
   }
-
-  function updateBrand(mount, key) {
-    var current = mount && mount.querySelector('.master-finder-slider__brand');
-    if (!current) return;
-    var holder = document.createElement('div');
-    holder.innerHTML = brandMarkup(key);
-    current.replaceWith(holder.firstElementChild);
-  }
-
-  function normalizeArt(manifest, key) {
-    var country = manifest && (manifest[key] || (key.indexOf('sr') === 0 && manifest.sr) || manifest);
-    if (!country) return [];
-    var scenes = country.scenes || country;
-    var names = ['home', 'auto', 'services'];
-    var result = names.map(function (name, index) {
-      var record = scenes[name] || scenes[index] || {};
-      return {
-        small: record.small || record.thumbnail || record['640'] || '',
-        image: record.image || record.large || record['1536'] || ''
-      };
+  function render(mount, key, groups, state) {
+    var text = copy[key] || copy.hu, groupNames = ['home', 'auto', 'services'], group = groupNames[state.group], items = groups[group], active = state.active, item = items[active];
+    var scene = groups[group].scene || item;
+    mount.className = 'master-finder-slider' + (state.paused || state.reducedMotion || state.hover || state.focus || !state.visible || document.hidden ? ' is-paused' : '');
+    mount.setAttribute('role', 'region'); mount.setAttribute('aria-label', text.aria); mount.setAttribute('data-master-finder-owned', '');
+    mount.innerHTML = '<div class="master-finder-slider__frame"><div class="master-finder-slider__menu"><header class="master-finder-slider__menu-head"><p class="master-finder-slider__kicker">' + esc(text.title) + '</p><p class="master-finder-slider__intro">' + esc(text.intro) + '</p></header><nav class="master-finder-slider__trade-list" aria-label="' + esc(text.work[state.group]) + '">' +
+      items.map(function (trade, index) { return '<a href="' + esc(categoryUrl(trade.href)) + '" class="master-finder-slider__trade' + (index === active ? ' is-active' : '') + '" data-trade-index="' + index + '" aria-current="' + (index === active ? 'true' : 'false') + '" aria-label="' + esc(trade.label) + '"><span class="master-finder-slider__trade-photo"><img src="' + imageUrl(trade.small) + '" alt="" aria-hidden="true" loading="' + (index === active ? 'eager' : 'lazy') + '"></span><span class="master-finder-slider__trade-label">' + esc(trade.label) + '</span><span class="master-finder-slider__trade-number" aria-hidden="true">0' + (index + 1) + '</span></a>'; }).join('') +
+      '</nav><p class="master-finder-slider__fineprint">' + esc(text.details) + '</p></div><div class="master-finder-slider__feature" aria-live="polite" aria-atomic="true"><div class="master-finder-slider__feature-head">' + brandMarkup(key) + '<span class="master-finder-slider__counter" aria-hidden="true">0' + (active + 1) + ' / 08</span></div><a class="master-finder-slider__feature-link" href="' + esc(categoryUrl(item.href)) + '" aria-label="' + esc(item.label) + '"><img class="master-finder-slider__feature-image" src="' + imageUrl(item.image) + '" srcset="' + imageUrl(item.small) + ' 640w, ' + imageUrl(item.image) + ' 1536w" sizes="(max-width: 767px) 100vw, 54vw" alt="' + esc(item.label) + '" fetchpriority="high"><span class="master-finder-slider__feature-shade" aria-hidden="true"></span><span class="master-finder-slider__feature-caption"><span>' + esc(text.work[state.group]) + '</span><strong>' + esc(item.label) + '</strong><small>Megnézem a kategóriát <i aria-hidden="true">↗</i></small></span></a><div class="master-finder-slider__controls"><button type="button" class="master-finder-slider__arrow" data-prev aria-label="' + esc(text.previous) + '"><span aria-hidden="true">←</span></button><button type="button" class="master-finder-slider__arrow" data-next aria-label="' + esc(text.next) + '"><span aria-hidden="true">→</span></button><button type="button" class="master-finder-slider__pause" aria-label="' + esc(state.paused ? text.resume : text.pause) + '" aria-pressed="' + state.paused + '"><span aria-hidden="true">' + (state.paused ? '▶' : 'Ⅱ') + '</span><span>' + esc(state.paused ? text.resumeText : text.pauseText) + '</span></button></div></div></div><nav class="master-finder-slider__groups" aria-label="' + esc(text.aria) + '">' +
+      groupNames.map(function (name, index) { var groupScene = groups[name].scene || groups[name][0]; return '<button type="button" class="master-finder-slider__group' + (state.group === index ? ' is-active' : '') + '" data-group-index="' + index + '" aria-pressed="' + (state.group === index) + '"><img src="' + imageUrl(groupScene.small || groupScene.image) + '" alt="" aria-hidden="true" loading="lazy"><span>' + esc(text.labels[index]) + '</span><i aria-hidden="true">↗</i></button>'; }).join('') +
+      '</nav><span class="master-finder-slider__progress" aria-hidden="true"></span>';
+    var link = mount.querySelector('.master-finder-slider__feature-link');
+    var actions = { hu: 'Megnézem a kategóriát', de: 'Kategorie ansehen', ro: 'Vezi categoria',
+      pl: 'Zobacz kategorię', nl: 'Bekijk de categorie', it: 'Vedi la categoria',
+      srLatn: 'Pogledaj kategoriju', srCyrl: 'Погледај категорију', hr: 'Pogledaj kategoriju' };
+    mount.querySelector('.master-finder-slider__feature-caption small').firstChild.nodeValue = (actions[key] || actions.hu) + ' ';
+    link.addEventListener('click', function (event) {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      // Native category routes are site-relative, including artifact previews.
     });
-    return result.every(function (entry) { return entry.image && entry.small; }) ? result : [];
   }
-
-  function imageUrl(filename) {
-    var url = new URL(filename, assetRoot);
-    url.searchParams.set('v', 'master-finder-1');
-    return url.href;
-  }
-
-  function render(mount, key, art, state) {
-    var text = copy[key] || copy.hu;
-    if (!art || art.length !== 3) return;
-    var files = art;
-    var active = state.active;
-    mount.className = 'master-finder-slider';
-    mount.setAttribute('role', 'region');
-    mount.setAttribute('aria-label', text.aria);
-    mount.setAttribute('data-master-finder-owned', '');
-    mount.innerHTML =
-      '<div class="master-finder-slider__menu">' +
-        '<header class="master-finder-slider__menu-head"><p class="master-finder-slider__kicker">' + esc(text.title) + '</p>' +
-          '<p class="master-finder-slider__intro">' + esc(text.intro) + '</p></header>' +
-        '<div class="master-finder-slider__tiles" role="group" aria-label="' + esc(text.aria) + '">' +
-          text.labels.map(function (label, index) {
-            return '<button type="button" class="master-finder-slider__tile' + (index === active ? ' is-active' : '') + '" data-master-finder-index="' + index + '" aria-pressed="' + (index === active) + '" aria-label="' + esc(label + '. ' + text.work[index]) + '">' +
-              '<strong>' + esc(label) + '</strong>' +
-              '<span class="master-finder-slider__tile-image"><img src="' + imageUrl(files[index].small) + '" alt="" aria-hidden="true" loading="' + (index === 0 ? 'eager' : 'lazy') + '"></span>' +
-              '<span class="master-finder-slider__tile-caption"><b>' + esc(text.work[index]) + '</b><span>' + esc(text.intro) + '</span></span>' +
-            '</button>';
-          }).join('') +
-        '</div>' +
-        '<p class="master-finder-slider__fineprint">' + esc(text.details) + '</p>' +
-      '</div>' +
-      '<div class="master-finder-slider__feature" aria-live="polite" aria-atomic="true">' +
-        '<div class="master-finder-slider__feature-head">' + brandMarkup(key) +
-          '<h2>' + esc(text.labels[active]) + '</h2></div>' +
-        '<div class="master-finder-slider__art" style="--mfs-art-backdrop: url(&quot;' + imageUrl(files[active].image) + '&quot;)">' +
-          '<img class="master-finder-slider__feature-image" src="' + imageUrl(files[active].image) + '" srcset="' + imageUrl(files[active].small) + ' 640w, ' + imageUrl(files[active].image) + ' 1536w" sizes="(max-width: 767px) 100vw, 54vw" alt="' + esc(text.work[active] + ': ' + text.descriptions[active]) + '" fetchpriority="high">' +
-        '</div>' +
-        '<div class="master-finder-slider__feature-copy"><span class="master-finder-slider__eyebrow">' + esc(text.work[active]) + '</span>' +
-          '<p>' + esc(text.descriptions[active]) + '</p>' +
-          '<div class="master-finder-slider__controls">' +
-            '<button type="button" class="master-finder-slider__arrow" data-master-finder-prev aria-label="' + esc(text.previous) + '"><span aria-hidden="true">←</span></button>' +
-            '<span class="master-finder-slider__counter" aria-hidden="true">0' + (active + 1) + ' / 03</span>' +
-            '<button type="button" class="master-finder-slider__arrow" data-master-finder-next aria-label="' + esc(text.next) + '"><span aria-hidden="true">→</span></button>' +
-            '<button type="button" class="master-finder-slider__pause" aria-label="' + esc(state.paused ? text.resume : text.pause) + '" aria-pressed="' + state.paused + '"><span aria-hidden="true">' + (state.paused ? '▶' : 'Ⅱ') + '</span><span>' + esc(state.paused ? text.resumeText : text.pauseText) + '</span></button>' +
-          '</div>' +
-        '</div>' +
-      '</div>';
-    mount.classList.toggle('is-paused', state.paused || state.reducedMotion);
-  }
-
-  function changeActive(mount, key, art, state, index, restoreFocus) {
-    state.active = (index + 3) % 3;
-    var focused = document.activeElement;
-    var focusIndex = focused && mount.contains(focused) ? focused.getAttribute('data-master-finder-index') : null;
-    var focusPrev = focused && mount.contains(focused) && focused.hasAttribute('data-master-finder-prev');
-    var focusNext = focused && mount.contains(focused) && focused.hasAttribute('data-master-finder-next');
-    var focusPause = focused && mount.contains(focused) && focused.classList.contains('master-finder-slider__pause');
-    render(mount, key, art, state);
-    if (restoreFocus) {
-      var focusTarget = focusIndex !== null ? mount.querySelector('[data-master-finder-index="' + focusIndex + '"]') :
-        focusPrev ? mount.querySelector('[data-master-finder-prev]') : focusNext ? mount.querySelector('[data-master-finder-next]') :
-        focusPause ? mount.querySelector('.master-finder-slider__pause') : null;
-      if (focusTarget) focusTarget.focus({ preventScroll: true });
-    }
-  }
-
-  function tryChooseExistingGroup(hero, key, index) {
-    var aliases = {
-      hu: [['ház és lakás', 'ház', 'otthon'], ['autó', 'jármű'], ['egyéb', 'szolgáltatás']],
-      de: [['haus & wohnung', 'haus und wohnung', 'haus'], ['auto', 'fahrzeug'], ['sonstiges', 'dienstleistungen']],
-      ro: [['casă și locuință', 'casa si locuinta', 'casă', 'casa'], ['auto', 'automobil'], ['altele', 'servicii']],
-      pl: [['dom i mieszkanie', 'dom'], ['samochód', 'samochod', 'auto'], ['pozostałe', 'pozostale', 'usługi', 'uslugi']],
-      nl: [['huis & woning', 'huis en woning', 'huis'], ['auto', 'voertuig'], ['overig', 'diensten']],
-      it: [['casa e abitazione', 'casa'], ['auto', 'automobile'], ['altro', 'servizi']],
-      srLatn: [['kuća i stan', 'kuca i stan', 'kuća', 'kuca'], ['automobil', 'auto'], ['ostalo', 'usluge']],
-      srCyrl: [['кућа и стан', 'кућа'], ['аутомобил', 'ауто'], ['остало', 'услуге']],
-      hr: [['kuća i stan', 'kuca i stan', 'kuća', 'kuca'], ['automobil', 'auto'], ['ostalo', 'usluge']]
-    };
-    var wanted = (aliases[key] || aliases.hu)[index];
-    var buttons = Array.prototype.slice.call(hero.querySelectorAll('button'));
-    for (var i = 0; i < buttons.length; i++) {
-      var button = buttons[i];
-      if (button.closest('[data-master-finder-owned]') || button.type === 'submit') continue;
-      var label = (button.innerText || button.textContent || '').replace(/\s+/g, ' ').trim().toLocaleLowerCase();
-      if (wanted.some(function (name) {
-        return label === name || (label.indexOf(name) === 0 && label.length - name.length < 24);
-      })) {
-        button.click();
-        return true;
-      }
-    }
-    return false;
-  }
-
-  function attach(found, key, art) {
-    if (activeMount && activeMount.isConnected && activeMount.parentNode === found.before.parentNode && activeMount.nextSibling === found.before) return;
+  function attach(found, key, groups) {
+    if (activeMount && activeMount.isConnected && activeMount.parentNode === found.before.parentNode && activeMount.nextSibling === found.before && activeMount.__masterFinderLanguage === key) return;
     stopMount();
     if (!found.before.parentNode) return;
-    var mount = document.createElement('section');
-    found.before.parentNode.insertBefore(mount, found.before);
-    activeMount = mount;
-    mount.__masterFinderLanguage = key;
-    var media = window.matchMedia('(prefers-reduced-motion: reduce)');
-    var state = { active: 0, paused: false, reducedMotion: media.matches, hover: false, focus: false, visible: false };
-    var timer = 0;
-
+    var mount = document.createElement('section'); found.before.parentNode.insertBefore(mount, found.before); activeMount = mount; mount.__masterFinderLanguage = key;
+    var media = window.matchMedia('(prefers-reduced-motion: reduce)'), state = { group: 0, active: 0, paused: false, reducedMotion: media.matches, hover: false, focus: false, visible: false, remaining: 5000, startedAt: 0 };
+    var timer = 0, disposedLocal = false;
     function scheduleCycle() {
+      if (timer) {
+        window.clearTimeout(timer);
+        state.remaining = Math.max(0, state.remaining - (Date.now() - state.startedAt));
+      }
+      timer = 0;
+      state.startedAt = 0;
+      var blocked = state.paused || state.reducedMotion || state.hover || state.focus || !state.visible || document.hidden;
+      mount.classList.toggle('is-paused', blocked);
+      if (!disposedLocal && !blocked) {
+        var delay = Math.max(0, state.remaining);
+        state.startedAt = Date.now();
+        timer = window.setTimeout(function () {
+          timer = 0; state.startedAt = 0; state.remaining = 5000;
+          state.active++;
+          if (state.active === 8) { state.active = 0; state.group = (state.group + 1) % 3; }
+          render(mount, key, groups, state); scheduleCycle();
+        }, delay);
+      }
+      mount.style.setProperty('--mfs-progress-duration', '5s');
+    }
+    function redraw() {
       if (timer) window.clearTimeout(timer);
       timer = 0;
-      mount.classList.toggle('is-paused', state.paused || state.reducedMotion);
-      if (!state.paused && !state.reducedMotion && !state.hover && !state.focus && state.visible && !document.hidden) {
-        timer = window.setTimeout(function () {
-          timer = 0;
-          changeActive(mount, key, art, state, state.active + 1, false);
-          scheduleCycle();
-        }, 6800);
-      }
-    }
-    function redraw(restoreFocus) {
-      changeActive(mount, key, art, state, state.active, restoreFocus);
+      state.startedAt = 0;
+      state.remaining = 5000;
+      render(mount, key, groups, state);
       scheduleCycle();
     }
     mount.addEventListener('click', function (event) {
-      var button = event.target.closest('button');
-      if (!button || !mount.contains(button)) return;
-      if (button.hasAttribute('data-master-finder-index')) {
-        var index = Number(button.getAttribute('data-master-finder-index'));
-        changeActive(mount, key, art, state, index, true);
-        tryChooseExistingGroup(found.hero, key, index);
-        scheduleCycle();
-      } else if (button.hasAttribute('data-master-finder-prev')) {
-        changeActive(mount, key, art, state, state.active - 1, true);
-        scheduleCycle();
-      } else if (button.hasAttribute('data-master-finder-next')) {
-        changeActive(mount, key, art, state, state.active + 1, true);
-        scheduleCycle();
-      } else if (button.classList.contains('master-finder-slider__pause')) {
-        state.paused = !state.paused;
-        redraw(true);
-      }
+      var button = event.target.closest('button'); if (!button || !mount.contains(button)) return;
+      if (button.hasAttribute('data-trade-index')) state.active = Number(button.getAttribute('data-trade-index'));
+      else if (button.hasAttribute('data-group-index')) { state.group = Number(button.getAttribute('data-group-index')); state.active = 0; }
+      else if (button.hasAttribute('data-prev')) state.active = (state.active + 7) % 8;
+      else if (button.hasAttribute('data-next')) state.active = (state.active + 1) % 8;
+      else if (button.classList.contains('master-finder-slider__pause')) state.paused = !state.paused;
+      else return;
+      redraw();
     });
     mount.addEventListener('keydown', function (event) {
       if (/^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName)) return;
-      if (event.key === 'ArrowRight') { event.preventDefault(); changeActive(mount, key, art, state, state.active + 1, true); scheduleCycle(); }
-      else if (event.key === 'ArrowLeft') { event.preventDefault(); changeActive(mount, key, art, state, state.active - 1, true); scheduleCycle(); }
-      else if (event.key === 'Home') { event.preventDefault(); changeActive(mount, key, art, state, 0, true); scheduleCycle(); }
-      else if (event.key === 'End') { event.preventDefault(); changeActive(mount, key, art, state, 2, true); scheduleCycle(); }
+      if (event.key === 'ArrowRight') { event.preventDefault(); state.active = (state.active + 1) % 8; redraw(); }
+      else if (event.key === 'ArrowLeft') { event.preventDefault(); state.active = (state.active + 7) % 8; redraw(); }
+      else if (event.key === 'Home') { event.preventDefault(); state.active = 0; redraw(); }
+      else if (event.key === 'End') { event.preventDefault(); state.active = 7; redraw(); }
     });
     mount.addEventListener('mouseenter', function () { state.hover = true; scheduleCycle(); });
     mount.addEventListener('mouseleave', function () { state.hover = false; scheduleCycle(); });
     mount.addEventListener('focusin', function () { state.focus = true; scheduleCycle(); });
-    mount.addEventListener('focusout', function (event) {
-      if (!mount.contains(event.relatedTarget)) { state.focus = false; scheduleCycle(); }
-    });
-    var visibilityObserver = window.IntersectionObserver ? new IntersectionObserver(function (entries) {
-      state.visible = !!entries[0] && entries[0].isIntersecting;
-      scheduleCycle();
-    }, { threshold: 0.12 }) : null;
-    if (visibilityObserver) visibilityObserver.observe(mount);
-    else state.visible = true;
+    mount.addEventListener('focusout', function (event) { if (!mount.contains(event.relatedTarget)) { state.focus = false; scheduleCycle(); } });
+    var visibilityObserver = window.IntersectionObserver ? new IntersectionObserver(function (entries) { state.visible = !!entries[0] && entries[0].isIntersecting; scheduleCycle(); }, { threshold: .12 }) : null;
+    if (visibilityObserver) visibilityObserver.observe(mount); else state.visible = true;
     var motion = function () { state.reducedMotion = media.matches; scheduleCycle(); };
     if (media.addEventListener) media.addEventListener('change', motion);
     document.addEventListener('visibilitychange', scheduleCycle);
-    render(mount, key, art, state);
-    scheduleCycle();
-
-    mount.__masterFinderDispose = function () {
-      if (timer) window.clearTimeout(timer);
-      timer = 0;
-      if (visibilityObserver) visibilityObserver.disconnect();
-      if (media.removeEventListener) media.removeEventListener('change', motion);
-      document.removeEventListener('visibilitychange', scheduleCycle);
-    };
+    render(mount, key, groups, state); scheduleCycle();
+    mount.__masterFinderDispose = function () { disposedLocal = true; if (timer) window.clearTimeout(timer); if (visibilityObserver) visibilityObserver.disconnect(); if (media.removeEventListener) media.removeEventListener('change', motion); document.removeEventListener('visibilitychange', scheduleCycle); };
   }
-
-  function stopMount() {
-    if (activeMount && activeMount.__masterFinderDispose) activeMount.__masterFinderDispose();
-    if (activeMount && activeMount.parentNode) activeMount.parentNode.removeChild(activeMount);
-    activeMount = null;
-  }
-
+  function stopMount() { if (activeMount && activeMount.__masterFinderDispose) activeMount.__masterFinderDispose(); if (activeMount && activeMount.parentNode) activeMount.parentNode.removeChild(activeMount); activeMount = null; }
   function update() {
-    scanTimer = 0;
     if (disposed) return;
-    var path = location.pathname + location.hash;
-    if (!routeIsFinder(location.pathname, location.hash)) {
-      stopMount();
-      return;
-    }
+    if (!routeIsFinder(location.pathname, location.hash)) { stopMount(); return; }
     var found = findFinderHero(document);
-    if (!found) {
-      stopMount();
-      return;
-    }
-    var key = languageKey(document, location.hostname, path);
-    var art = normalizeArt(window.__masterFinderArtManifest || {}, key);
-    if (art.length !== 3) return;
-    attach(found, key, art);
+    if (!found) { stopMount(); return; }
+    var key = languageKey(document, location.hostname, location.pathname + location.hash);
+    var region = regionKey(location.pathname, location.hash, key);
+    var groups = normalizeArt(window.__masterFinderArtManifest || {}, key, region);
+    if (!groups) return;
+    attach(found, key, groups);
   }
-
-  function schedule() {
-    // A MutationObserver callback runs after React commits and before paint.
-    // Debouncing all page mutations let the old finder appear first.
-    update();
-  }
-  function platformBrandUpdated() {
-    if (activeMount) updateBrand(activeMount, activeMount.__masterFinderLanguage || languageKey(document, location.hostname, location.pathname + location.hash));
-  }
-
-  // Small pure helpers are exposed only to the dependency-free node regression test.
-  if (window.__MASTER_FINDER_SLIDER_TEST__) {
-    window.__MASTER_FINDER_SLIDER_TEST_API__ = {
-      routeIsFinder: routeIsFinder,
-      findFinderHero: findFinderHero,
-      normalizeArt: normalizeArt,
-      languageKey: languageKey
-    };
-  }
-
-  observer = new MutationObserver(schedule);
-  observer.observe(document.documentElement, { childList: true, subtree: true });
-  window.addEventListener('popstate', schedule);
-  window.addEventListener('hashchange', schedule);
-  window.addEventListener('platform-slogan', platformBrandUpdated);
-  window.addEventListener('pagehide', function () {
-    disposed = true;
-    window.removeEventListener('resize', updateViewport);
-    window.removeEventListener('resize', schedule);
-    window.removeEventListener('popstate', schedule);
-    window.removeEventListener('hashchange', schedule);
-    window.removeEventListener('platform-slogan', platformBrandUpdated);
-    if (observer) observer.disconnect();
-    if (scanTimer) window.clearTimeout(scanTimer);
-    stopMount();
-  }, { once: true });
   function acceptManifest(manifest) {
-    var art = normalizeArt(manifest, 'hu');
-    var valid = ['home', 'auto', 'services'].every(function (name) {
-      var entry = manifest && manifest[name];
-      return entry && typeof entry.image === 'string' && typeof entry.small === 'string';
-    });
-    if (!valid || art.length !== 3 || art.some(function (entry) { return !entry.image || !entry.small; })) {
-      throw new Error('Invalid master finder artwork manifest');
-    }
-    window.__masterFinderArtManifest = manifest;
-    update();
+    var normalized = normalizeArt(manifest, 'hu');
+    if (!normalized) throw new Error('Invalid master finder trade artwork manifest; expected eight records in each group');
+    window.__masterFinderArtManifest = manifest; update();
   }
-  // The release embeds the site's existing manifest: no extra request
-  // needs to finish before the first render. Older entries still fetch it.
+  function schedule() { update(); }
+  var platformBrandUpdated = function () { if (activeMount) update(); };
+  window.addEventListener('resize', function () { document.documentElement.style.setProperty('--master-finder-page-width', document.documentElement.clientWidth + 'px'); });
+  observer = new MutationObserver(schedule); observer.observe(document.documentElement, { childList: true, subtree: true });
+  window.addEventListener('popstate', schedule); window.addEventListener('hashchange', schedule); window.addEventListener('platform-slogan', platformBrandUpdated);
+  window.addEventListener('pagehide', function () { disposed = true; window.removeEventListener('popstate', schedule); window.removeEventListener('hashchange', schedule); window.removeEventListener('platform-slogan', platformBrandUpdated); if (observer) observer.disconnect(); stopMount(); }, { once: true });
   var embeddedArt = script.getAttribute('data-master-finder-art');
-  if (embeddedArt) {
-    try { acceptManifest(JSON.parse(embeddedArt)); }
-    catch (error) { console.error('Master finder artwork invalid; existing search left unchanged:', error.message); }
-  } else fetch(new URL('assets.json', assetRoot).href)
-    .then(function (response) {
-      if (!response.ok) throw new Error('Master finder artwork manifest HTTP ' + response.status);
-      return response.json();
-    })
-    .then(acceptManifest)
-    .catch(function (error) {
-      console.error('Master finder slider artwork unavailable; existing search left unchanged:', error.message);
-    });
+  if (embeddedArt) { try { acceptManifest(JSON.parse(embeddedArt)); } catch (error) { console.error('Master finder artwork invalid; existing search left unchanged:', error.message); } }
+  // Fetch authoritative full rotations even when an older inline bootstrap manifest exists.
+  fetch(new URL('assets.json', assetRoot).href).then(function (response) {
+    if (!response.ok) throw new Error('Master finder artwork manifest HTTP ' + response.status);
+    return response.json();
+  }).then(acceptManifest).catch(function (error) { console.error('Master finder slider artwork unavailable; existing search left unchanged:', error.message); });
 })();

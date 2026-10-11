@@ -16,5 +16,1977 @@
     "width": 1021,
     "height": 582,
     "small": "mojmajstor-srbija-hrvatska-cvecara-prodavnice-boja-nega-640.webp"
-  }
+  },
+  "trades": {
+    "home": [
+      {
+        "key": "electrician",
+        "label": "Električar",
+        "image": "mojmajstor-hrvatska-elektricar-1024.webp",
+        "small": "mojmajstor-hrvatska-elektricar-320.webp",
+        "href": "/srbija/kategorije/elektricar"
+      },
+      {
+        "key": "plumber",
+        "label": "Vodoinstalater, gasni i grejni sistemi",
+        "image": "mojmajstor-hrvatska-vodoinstalater-gasni-i-grejni-sistemi-1024.webp",
+        "small": "mojmajstor-hrvatska-vodoinstalater-gasni-i-grejni-sistemi-320.webp",
+        "href": "/srbija/kategorije/vodoinstalater-gasni-i-grejni-sistemi"
+      },
+      {
+        "key": "painter",
+        "label": "Moler, farbar i tapetar",
+        "image": "mojmajstor-hrvatska-moler-farbar-i-tapetar-pretraga-majstora-1024.webp",
+        "small": "mojmajstor-hrvatska-moler-farbar-i-tapetar-pretraga-majstora-320.webp",
+        "href": "/srbija/kategorije/moler-farbar-i-tapetar"
+      },
+      {
+        "key": "tiler",
+        "label": "Keramičar i podopolagač",
+        "image": "mojmajstor-hrvatska-keramicar-i-podopolagac-pretraga-majstora-1024.webp",
+        "small": "mojmajstor-hrvatska-keramicar-i-podopolagac-pretraga-majstora-320.webp",
+        "href": "/srbija/kategorije/keramicar-i-podopolagac"
+      },
+      {
+        "key": "mason",
+        "label": "Zidar",
+        "image": "mojmajstor-hrvatska-zidar-1024.webp",
+        "small": "mojmajstor-hrvatska-zidar-320.webp",
+        "href": "/srbija/kategorije/zidar"
+      },
+      {
+        "key": "carpenter",
+        "label": "Stolar",
+        "image": "mojmajstor-hrvatska-stolar-1024.webp",
+        "small": "mojmajstor-hrvatska-stolar-320.webp",
+        "href": "/srbija/kategorije/stolar"
+      },
+      {
+        "key": "air-conditioning",
+        "label": "Ugradnja klima-uređaja i ventilacija",
+        "image": "mojmajstor-hrvatska-ugradnja-klima-uredjaja-i-ventilacija-1024.webp",
+        "small": "mojmajstor-hrvatska-ugradnja-klima-uredjaja-i-ventilacija-320.webp",
+        "href": "/srbija/kategorije/ugradnja-klima-uredaja-i-ventilacija"
+      },
+      {
+        "key": "roofer",
+        "label": "Krovopokrivač",
+        "image": "mojmajstor-hrvatska-krovopokrivac-1024.webp",
+        "small": "mojmajstor-hrvatska-krovopokrivac-320.webp",
+        "href": "/srbija/kategorije/krovopokrivac"
+      }
+    ],
+    "auto": [
+      {
+        "key": "auto-mechanic",
+        "label": "Automehaničar",
+        "image": "mojmajstor-hrvatska-automehanicar-pretraga-majstora-1024.webp",
+        "small": "mojmajstor-hrvatska-automehanicar-pretraga-majstora-320.webp",
+        "href": "/srbija/kategorije/automehanicar"
+      },
+      {
+        "key": "tyre-technician",
+        "label": "Vulkanizer",
+        "image": "mojmajstor-hrvatska-vulkanizer-pretraga-majstora-1024.webp",
+        "small": "mojmajstor-hrvatska-vulkanizer-pretraga-majstora-320.webp",
+        "href": "/srbija/kategorije/vulkanizer"
+      },
+      {
+        "key": "car-painter",
+        "label": "Autolakirer",
+        "image": "mojmajstor-hrvatska-autolakirer-1024.webp",
+        "small": "mojmajstor-hrvatska-autolakirer-320.webp",
+        "href": "/srbija/kategorije/autolakirer"
+      },
+      {
+        "key": "car-polishing",
+        "label": "Poliranje automobila",
+        "image": "mojmajstor-hrvatska-poliranje-automobila-1024.webp",
+        "small": "mojmajstor-hrvatska-poliranje-automobila-320.webp",
+        "href": "/srbija/kategorije/autokozmetika-i-pranje-vozila"
+      },
+      {
+        "key": "exhaust-repair",
+        "label": "Popravka auspuha",
+        "image": "mojmajstor-hrvatska-popravka-auspuha-1024.webp",
+        "small": "mojmajstor-hrvatska-popravka-auspuha-320.webp",
+        "href": "/srbija/kategorije/automehanicar"
+      },
+      {
+        "key": "bodywork",
+        "label": "Autolimar",
+        "image": "mojmajstor-hrvatska-autolimar-1024.webp",
+        "small": "mojmajstor-hrvatska-autolimar-320.webp",
+        "href": "/srbija/kategorije/autolimar"
+      },
+      {
+        "key": "auto-electrician",
+        "label": "Autoelektričar",
+        "image": "mojmajstor-hrvatska-autoelektricar-1024.webp",
+        "small": "mojmajstor-hrvatska-autoelektricar-320.webp",
+        "href": "/srbija/kategorije/autoelektricar"
+      },
+      {
+        "key": "windscreen",
+        "label": "Popravka i zamena auto-stakala",
+        "image": "mojmajstor-hrvatska-popravka-i-zamena-auto-stakala-1024.webp",
+        "small": "mojmajstor-hrvatska-popravka-i-zamena-auto-stakala-320.webp",
+        "href": "/srbija/kategorije/popravka-i-zamena-auto-stakala"
+      }
+    ],
+    "services": [
+      {
+        "key": "nurse",
+        "label": "Nega i pomoć u kući",
+        "image": "mojmajstor-hrvatska-nega-i-pomoc-u-kuci-1024.webp",
+        "small": "mojmajstor-hrvatska-nega-i-pomoc-u-kuci-320.webp",
+        "href": "/srbija/kategorije/nega-i-pomoc-u-kuci"
+      },
+      {
+        "key": "accountant",
+        "label": "Računovođa i poreski savetnik",
+        "image": "mojmajstor-hrvatska-racunovodja-i-poreski-savetnik-1024.webp",
+        "small": "mojmajstor-hrvatska-racunovodja-i-poreski-savetnik-320.webp",
+        "href": "/srbija/kategorije/racunovoda-i-poreski-savetnik"
+      },
+      {
+        "key": "babysitter",
+        "label": "Bebisiter i čuvanje dece",
+        "image": "mojmajstor-hrvatska-bebisiter-i-cuvanje-dece-pretraga-majstora-1024.webp",
+        "small": "mojmajstor-hrvatska-bebisiter-i-cuvanje-dece-pretraga-majstora-320.webp",
+        "href": "/srbija/kategorije/bebisiter-i-cuvanje-dece"
+      },
+      {
+        "key": "dog-sitter",
+        "label": "Šetanje i čuvanje kućnih ljubimaca",
+        "image": "mojmajstor-hrvatska-setanje-i-cuvanje-kucnih-ljubimaca-pretraga-majstora-1024.webp",
+        "small": "mojmajstor-hrvatska-setanje-i-cuvanje-kucnih-ljubimaca-pretraga-majstora-320.webp",
+        "href": "/srbija/kategorije/setanje-i-cuvanje-kucnih-ljubimaca"
+      },
+      {
+        "key": "paint-shop",
+        "label": "Prodavnica boja",
+        "image": "mojmajstor-hrvatska-prodavnica-boja-1024.webp",
+        "small": "mojmajstor-hrvatska-prodavnica-boja-320.webp",
+        "href": "/srbija/kategorije/male-prodavnice-i-maloprodaja"
+      },
+      {
+        "key": "florist",
+        "label": "Cvećar i cvećara",
+        "image": "mojmajstor-hrvatska-cvecar-i-cvecara-1024.webp",
+        "small": "mojmajstor-hrvatska-cvecar-i-cvecara-320.webp",
+        "href": "/srbija/kategorije/cvecar-i-cvecara"
+      },
+      {
+        "key": "hairdresser",
+        "label": "Frizer",
+        "image": "mojmajstor-hrvatska-frizer-1024.webp",
+        "small": "mojmajstor-hrvatska-frizer-320.webp",
+        "href": "/srbija/kategorije/frizer"
+      },
+      {
+        "key": "manicurist",
+        "label": "Manikir i nega noktiju",
+        "image": "mojmajstor-hrvatska-manikir-i-nega-noktiju-1024.webp",
+        "small": "mojmajstor-hrvatska-manikir-i-nega-noktiju-320.webp",
+        "href": "/srbija/kategorije/manikir-i-nega-noktiju"
+      }
+    ]
+  },
+  "tradesByLanguage": {
+    "srLatn": {
+      "home": [
+        {
+          "key": "electrician",
+          "label": "Električar",
+          "image": "mojmajstor-hrvatska-elektricar-1024.webp",
+          "small": "mojmajstor-hrvatska-elektricar-320.webp",
+          "href": "/srbija/kategorije/elektricar"
+        },
+        {
+          "key": "plumber",
+          "label": "Vodoinstalater, gasni i grejni sistemi",
+          "image": "mojmajstor-hrvatska-vodoinstalater-gasni-i-grejni-sistemi-1024.webp",
+          "small": "mojmajstor-hrvatska-vodoinstalater-gasni-i-grejni-sistemi-320.webp",
+          "href": "/srbija/kategorije/vodoinstalater-gasni-i-grejni-sistemi"
+        },
+        {
+          "key": "painter",
+          "label": "Moler, farbar i tapetar",
+          "image": "mojmajstor-hrvatska-moler-farbar-i-tapetar-pretraga-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-moler-farbar-i-tapetar-pretraga-majstora-320.webp",
+          "href": "/srbija/kategorije/moler-farbar-i-tapetar"
+        },
+        {
+          "key": "tiler",
+          "label": "Keramičar i podopolagač",
+          "image": "mojmajstor-hrvatska-keramicar-i-podopolagac-pretraga-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-keramicar-i-podopolagac-pretraga-majstora-320.webp",
+          "href": "/srbija/kategorije/keramicar-i-podopolagac"
+        },
+        {
+          "key": "mason",
+          "label": "Zidar",
+          "image": "mojmajstor-hrvatska-zidar-1024.webp",
+          "small": "mojmajstor-hrvatska-zidar-320.webp",
+          "href": "/srbija/kategorije/zidar"
+        },
+        {
+          "key": "carpenter",
+          "label": "Stolar",
+          "image": "mojmajstor-hrvatska-stolar-1024.webp",
+          "small": "mojmajstor-hrvatska-stolar-320.webp",
+          "href": "/srbija/kategorije/stolar"
+        },
+        {
+          "key": "air-conditioning",
+          "label": "Ugradnja klima-uređaja i ventilacija",
+          "image": "mojmajstor-hrvatska-ugradnja-klima-uredjaja-i-ventilacija-1024.webp",
+          "small": "mojmajstor-hrvatska-ugradnja-klima-uredjaja-i-ventilacija-320.webp",
+          "href": "/srbija/kategorije/ugradnja-klima-uredaja-i-ventilacija"
+        },
+        {
+          "key": "roofer",
+          "label": "Krovopokrivač",
+          "image": "mojmajstor-hrvatska-krovopokrivac-1024.webp",
+          "small": "mojmajstor-hrvatska-krovopokrivac-320.webp",
+          "href": "/srbija/kategorije/krovopokrivac"
+        }
+      ],
+      "auto": [
+        {
+          "key": "auto-mechanic",
+          "label": "Automehaničar",
+          "image": "mojmajstor-hrvatska-automehanicar-pretraga-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-automehanicar-pretraga-majstora-320.webp",
+          "href": "/srbija/kategorije/automehanicar"
+        },
+        {
+          "key": "tyre-technician",
+          "label": "Vulkanizer",
+          "image": "mojmajstor-hrvatska-vulkanizer-pretraga-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-vulkanizer-pretraga-majstora-320.webp",
+          "href": "/srbija/kategorije/vulkanizer"
+        },
+        {
+          "key": "car-painter",
+          "label": "Autolakirer",
+          "image": "mojmajstor-hrvatska-autolakirer-1024.webp",
+          "small": "mojmajstor-hrvatska-autolakirer-320.webp",
+          "href": "/srbija/kategorije/autolakirer"
+        },
+        {
+          "key": "car-polishing",
+          "label": "Poliranje automobila",
+          "image": "mojmajstor-hrvatska-poliranje-automobila-1024.webp",
+          "small": "mojmajstor-hrvatska-poliranje-automobila-320.webp",
+          "href": "/srbija/kategorije/autokozmetika-i-pranje-vozila"
+        },
+        {
+          "key": "exhaust-repair",
+          "label": "Popravka auspuha",
+          "image": "mojmajstor-hrvatska-popravka-auspuha-1024.webp",
+          "small": "mojmajstor-hrvatska-popravka-auspuha-320.webp",
+          "href": "/srbija/kategorije/automehanicar"
+        },
+        {
+          "key": "bodywork",
+          "label": "Autolimar",
+          "image": "mojmajstor-hrvatska-autolimar-1024.webp",
+          "small": "mojmajstor-hrvatska-autolimar-320.webp",
+          "href": "/srbija/kategorije/autolimar"
+        },
+        {
+          "key": "auto-electrician",
+          "label": "Autoelektričar",
+          "image": "mojmajstor-hrvatska-autoelektricar-1024.webp",
+          "small": "mojmajstor-hrvatska-autoelektricar-320.webp",
+          "href": "/srbija/kategorije/autoelektricar"
+        },
+        {
+          "key": "windscreen",
+          "label": "Popravka i zamena auto-stakala",
+          "image": "mojmajstor-hrvatska-popravka-i-zamena-auto-stakala-1024.webp",
+          "small": "mojmajstor-hrvatska-popravka-i-zamena-auto-stakala-320.webp",
+          "href": "/srbija/kategorije/popravka-i-zamena-auto-stakala"
+        }
+      ],
+      "services": [
+        {
+          "key": "nurse",
+          "label": "Nega i pomoć u kući",
+          "image": "mojmajstor-hrvatska-nega-i-pomoc-u-kuci-1024.webp",
+          "small": "mojmajstor-hrvatska-nega-i-pomoc-u-kuci-320.webp",
+          "href": "/srbija/kategorije/nega-i-pomoc-u-kuci"
+        },
+        {
+          "key": "accountant",
+          "label": "Računovođa i poreski savetnik",
+          "image": "mojmajstor-hrvatska-racunovodja-i-poreski-savetnik-1024.webp",
+          "small": "mojmajstor-hrvatska-racunovodja-i-poreski-savetnik-320.webp",
+          "href": "/srbija/kategorije/racunovoda-i-poreski-savetnik"
+        },
+        {
+          "key": "babysitter",
+          "label": "Bebisiter i čuvanje dece",
+          "image": "mojmajstor-hrvatska-bebisiter-i-cuvanje-dece-pretraga-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-bebisiter-i-cuvanje-dece-pretraga-majstora-320.webp",
+          "href": "/srbija/kategorije/bebisiter-i-cuvanje-dece"
+        },
+        {
+          "key": "dog-sitter",
+          "label": "Šetanje i čuvanje kućnih ljubimaca",
+          "image": "mojmajstor-hrvatska-setanje-i-cuvanje-kucnih-ljubimaca-pretraga-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-setanje-i-cuvanje-kucnih-ljubimaca-pretraga-majstora-320.webp",
+          "href": "/srbija/kategorije/setanje-i-cuvanje-kucnih-ljubimaca"
+        },
+        {
+          "key": "paint-shop",
+          "label": "Prodavnica boja",
+          "image": "mojmajstor-hrvatska-prodavnica-boja-1024.webp",
+          "small": "mojmajstor-hrvatska-prodavnica-boja-320.webp",
+          "href": "/srbija/kategorije/male-prodavnice-i-maloprodaja"
+        },
+        {
+          "key": "florist",
+          "label": "Cvećar i cvećara",
+          "image": "mojmajstor-hrvatska-cvecar-i-cvecara-1024.webp",
+          "small": "mojmajstor-hrvatska-cvecar-i-cvecara-320.webp",
+          "href": "/srbija/kategorije/cvecar-i-cvecara"
+        },
+        {
+          "key": "hairdresser",
+          "label": "Frizer",
+          "image": "mojmajstor-hrvatska-frizer-1024.webp",
+          "small": "mojmajstor-hrvatska-frizer-320.webp",
+          "href": "/srbija/kategorije/frizer"
+        },
+        {
+          "key": "manicurist",
+          "label": "Manikir i nega noktiju",
+          "image": "mojmajstor-hrvatska-manikir-i-nega-noktiju-1024.webp",
+          "small": "mojmajstor-hrvatska-manikir-i-nega-noktiju-320.webp",
+          "href": "/srbija/kategorije/manikir-i-nega-noktiju"
+        }
+      ]
+    },
+    "srCyrl": {
+      "home": [
+        {
+          "key": "electrician",
+          "label": "Електричар",
+          "image": "mojmajstor-hrvatska-elektricar-1024.webp",
+          "small": "mojmajstor-hrvatska-elektricar-320.webp",
+          "href": "/srbija/kategorije/elektricar"
+        },
+        {
+          "key": "plumber",
+          "label": "Водоинсталатер, гасни и грејни системи",
+          "image": "mojmajstor-hrvatska-vodoinstalater-gasni-i-grejni-sistemi-1024.webp",
+          "small": "mojmajstor-hrvatska-vodoinstalater-gasni-i-grejni-sistemi-320.webp",
+          "href": "/srbija/kategorije/vodoinstalater-gasni-i-grejni-sistemi"
+        },
+        {
+          "key": "painter",
+          "label": "Молер, фарбар и тапетар",
+          "image": "mojmajstor-hrvatska-moler-farbar-i-tapetar-pretraga-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-moler-farbar-i-tapetar-pretraga-majstora-320.webp",
+          "href": "/srbija/kategorije/moler-farbar-i-tapetar"
+        },
+        {
+          "key": "tiler",
+          "label": "Керамичар и подополагач",
+          "image": "mojmajstor-hrvatska-keramicar-i-podopolagac-pretraga-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-keramicar-i-podopolagac-pretraga-majstora-320.webp",
+          "href": "/srbija/kategorije/keramicar-i-podopolagac"
+        },
+        {
+          "key": "mason",
+          "label": "Зидар",
+          "image": "mojmajstor-hrvatska-zidar-1024.webp",
+          "small": "mojmajstor-hrvatska-zidar-320.webp",
+          "href": "/srbija/kategorije/zidar"
+        },
+        {
+          "key": "carpenter",
+          "label": "Столар",
+          "image": "mojmajstor-hrvatska-stolar-1024.webp",
+          "small": "mojmajstor-hrvatska-stolar-320.webp",
+          "href": "/srbija/kategorije/stolar"
+        },
+        {
+          "key": "air-conditioning",
+          "label": "Уградња клима-уређаја и вентилација",
+          "image": "mojmajstor-hrvatska-ugradnja-klima-uredjaja-i-ventilacija-1024.webp",
+          "small": "mojmajstor-hrvatska-ugradnja-klima-uredjaja-i-ventilacija-320.webp",
+          "href": "/srbija/kategorije/ugradnja-klima-uredjaja-i-ventilacija"
+        },
+        {
+          "key": "roofer",
+          "label": "Кровопокривач",
+          "image": "mojmajstor-hrvatska-krovopokrivac-1024.webp",
+          "small": "mojmajstor-hrvatska-krovopokrivac-320.webp",
+          "href": "/srbija/kategorije/krovopokrivac"
+        }
+      ],
+      "auto": [
+        {
+          "key": "auto-mechanic",
+          "label": "Аутомеханичар",
+          "image": "mojmajstor-hrvatska-automehanicar-pretraga-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-automehanicar-pretraga-majstora-320.webp",
+          "href": "/srbija/kategorije/automehanicar"
+        },
+        {
+          "key": "tyre-technician",
+          "label": "Вулканизер",
+          "image": "mojmajstor-hrvatska-vulkanizer-pretraga-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-vulkanizer-pretraga-majstora-320.webp",
+          "href": "/srbija/kategorije/vulkanizer"
+        },
+        {
+          "key": "car-painter",
+          "label": "Аутолакирер",
+          "image": "mojmajstor-hrvatska-autolakirer-1024.webp",
+          "small": "mojmajstor-hrvatska-autolakirer-320.webp",
+          "href": "/srbija/kategorije/autolakirer"
+        },
+        {
+          "key": "car-polishing",
+          "label": "Полирање аутомобила",
+          "image": "mojmajstor-hrvatska-poliranje-automobila-1024.webp",
+          "small": "mojmajstor-hrvatska-poliranje-automobila-320.webp",
+          "href": "/srbija/kategorije/autokozmetika-i-pranje-vozila"
+        },
+        {
+          "key": "exhaust-repair",
+          "label": "Поправка ауспуха",
+          "image": "mojmajstor-hrvatska-popravka-auspuha-1024.webp",
+          "small": "mojmajstor-hrvatska-popravka-auspuha-320.webp",
+          "href": "/srbija/kategorije/automehanicar"
+        },
+        {
+          "key": "bodywork",
+          "label": "Аутолимар",
+          "image": "mojmajstor-hrvatska-autolimar-1024.webp",
+          "small": "mojmajstor-hrvatska-autolimar-320.webp",
+          "href": "/srbija/kategorije/autolimar"
+        },
+        {
+          "key": "auto-electrician",
+          "label": "Аутоелектричар",
+          "image": "mojmajstor-hrvatska-autoelektricar-1024.webp",
+          "small": "mojmajstor-hrvatska-autoelektricar-320.webp",
+          "href": "/srbija/kategorije/autoelektricar"
+        },
+        {
+          "key": "windscreen",
+          "label": "Поправка и замена ауто-стакала",
+          "image": "mojmajstor-hrvatska-popravka-i-zamena-auto-stakala-1024.webp",
+          "small": "mojmajstor-hrvatska-popravka-i-zamena-auto-stakala-320.webp",
+          "href": "/srbija/kategorije/popravka-i-zamena-auto-stakala"
+        }
+      ],
+      "services": [
+        {
+          "key": "nurse",
+          "label": "Нега и помоћ у кући",
+          "image": "mojmajstor-hrvatska-nega-i-pomoc-u-kuci-1024.webp",
+          "small": "mojmajstor-hrvatska-nega-i-pomoc-u-kuci-320.webp",
+          "href": "/srbija/kategorije/nega-i-pomoc-u-kuci"
+        },
+        {
+          "key": "accountant",
+          "label": "Рачуновођа и порески саветник",
+          "image": "mojmajstor-hrvatska-racunovodja-i-poreski-savetnik-1024.webp",
+          "small": "mojmajstor-hrvatska-racunovodja-i-poreski-savetnik-320.webp",
+          "href": "/srbija/kategorije/racunovodja-i-poreski-savetnik"
+        },
+        {
+          "key": "babysitter",
+          "label": "Бејбиситер и чување деце",
+          "image": "mojmajstor-hrvatska-bejbisiter-i-cuvanje-dece-pretraga-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-bejbisiter-i-cuvanje-dece-pretraga-majstora-320.webp",
+          "href": "/srbija/kategorije/bejbisiter-i-cuvanje-dece"
+        },
+        {
+          "key": "dog-sitter",
+          "label": "Шетање и чување кућних љубимаца",
+          "image": "mojmajstor-hrvatska-setanje-i-cuvanje-kucnih-ljubimaca-pretraga-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-setanje-i-cuvanje-kucnih-ljubimaca-pretraga-majstora-320.webp",
+          "href": "/srbija/kategorije/setanje-i-cuvanje-kucnih-ljubimaca"
+        },
+        {
+          "key": "paint-shop",
+          "label": "Продавница боја",
+          "image": "mojmajstor-hrvatska-prodavnica-boja-1024.webp",
+          "small": "mojmajstor-hrvatska-prodavnica-boja-320.webp",
+          "href": "/srbija/kategorije/male-prodavnice-i-maloprodaja"
+        },
+        {
+          "key": "florist",
+          "label": "Цвећар и цвећара",
+          "image": "mojmajstor-hrvatska-cvecar-i-cvecara-1024.webp",
+          "small": "mojmajstor-hrvatska-cvecar-i-cvecara-320.webp",
+          "href": "/srbija/kategorije/cvecar-i-cvecara"
+        },
+        {
+          "key": "hairdresser",
+          "label": "Фризер",
+          "image": "mojmajstor-hrvatska-frizer-1024.webp",
+          "small": "mojmajstor-hrvatska-frizer-320.webp",
+          "href": "/srbija/kategorije/frizer"
+        },
+        {
+          "key": "manicurist",
+          "label": "Маникир и нега ноктију",
+          "image": "mojmajstor-hrvatska-manikir-i-nega-noktiju-1024.webp",
+          "small": "mojmajstor-hrvatska-manikir-i-nega-noktiju-320.webp",
+          "href": "/srbija/kategorije/manikir-i-nega-noktiju"
+        }
+      ]
+    },
+    "hr": {
+      "home": [
+        {
+          "key": "electrician",
+          "label": "Električar",
+          "image": "mojmajstor-hrvatska-elektricar-1024.webp",
+          "small": "mojmajstor-hrvatska-elektricar-320.webp",
+          "href": "/hrvatska/zanati/elektricar"
+        },
+        {
+          "key": "plumber",
+          "label": "Vodoinstalacije, plinske instalacije i grijanje",
+          "image": "mojmajstor-hrvatska-vodoinstalacije-plinske-instalacije-i-grijanje-1024.webp",
+          "small": "mojmajstor-hrvatska-vodoinstalacije-plinske-instalacije-i-grijanje-320.webp",
+          "href": "/hrvatska/zanati/vodoinstalacije-plinske-instalacije-i-grijanje"
+        },
+        {
+          "key": "painter",
+          "label": "Soboslikar i ličilac / tapetar",
+          "image": "mojmajstor-hrvatska-soboslikar-i-licilac-tapetar-trazenje-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-soboslikar-i-licilac-tapetar-trazenje-majstora-320.webp",
+          "href": "/hrvatska/zanati/soboslikar-i-licilac-tapetar"
+        },
+        {
+          "key": "tiler",
+          "label": "Polagač podnih i zidnih obloga",
+          "image": "mojmajstor-hrvatska-polagac-podnih-i-zidnih-obloga-trazenje-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-polagac-podnih-i-zidnih-obloga-trazenje-majstora-320.webp",
+          "href": "/hrvatska/zanati/polagac-podnih-i-zidnih-obloga"
+        },
+        {
+          "key": "mason",
+          "label": "Zidar",
+          "image": "mojmajstor-hrvatska-zidar-1024.webp",
+          "small": "mojmajstor-hrvatska-zidar-320.webp",
+          "href": "/hrvatska/zanati/zidar"
+        },
+        {
+          "key": "carpenter",
+          "label": "Stolar",
+          "image": "mojmajstor-hrvatska-stolar-1024.webp",
+          "small": "mojmajstor-hrvatska-stolar-320.webp",
+          "href": "/hrvatska/zanati/stolar"
+        },
+        {
+          "key": "air-conditioning",
+          "label": "Ugradnja klima-uređaja i ventilacija",
+          "image": "mojmajstor-hrvatska-ugradnja-klima-uredjaja-i-ventilacija-1024.webp",
+          "small": "mojmajstor-hrvatska-ugradnja-klima-uredjaja-i-ventilacija-320.webp",
+          "href": "/hrvatska/zanati/ugradnja-klima-uredaja-i-ventilacija"
+        },
+        {
+          "key": "roofer",
+          "label": "Krovopokrivač",
+          "image": "mojmajstor-hrvatska-krovopokrivac-1024.webp",
+          "small": "mojmajstor-hrvatska-krovopokrivac-320.webp",
+          "href": "/hrvatska/zanati/krovopokrivac"
+        }
+      ],
+      "auto": [
+        {
+          "key": "auto-mechanic",
+          "label": "Automehaničar",
+          "image": "mojmajstor-hrvatska-automehanicar-trazenje-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-automehanicar-trazenje-majstora-320.webp",
+          "href": "/hrvatska/zanati/automehanicar"
+        },
+        {
+          "key": "tyre-technician",
+          "label": "Vulkanizer",
+          "image": "mojmajstor-hrvatska-vulkanizer-trazenje-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-vulkanizer-trazenje-majstora-320.webp",
+          "href": "/hrvatska/zanati/vulkanizer"
+        },
+        {
+          "key": "car-painter",
+          "label": "Autolakirer",
+          "image": "mojmajstor-hrvatska-autolakirer-1024.webp",
+          "small": "mojmajstor-hrvatska-autolakirer-320.webp",
+          "href": "/hrvatska/zanati/autolakirer"
+        },
+        {
+          "key": "car-polishing",
+          "label": "Poliranje automobila",
+          "image": "mojmajstor-hrvatska-poliranje-automobila-1024.webp",
+          "small": "mojmajstor-hrvatska-poliranje-automobila-320.webp",
+          "href": "/hrvatska/zanati/auto-detailing-i-autopraonica"
+        },
+        {
+          "key": "exhaust-repair",
+          "label": "Popravak ispuha",
+          "image": "mojmajstor-hrvatska-popravak-ispuha-1024.webp",
+          "small": "mojmajstor-hrvatska-popravak-ispuha-320.webp",
+          "href": "/hrvatska/zanati/automehanicar"
+        },
+        {
+          "key": "bodywork",
+          "label": "Autolimar",
+          "image": "mojmajstor-hrvatska-autolimar-1024.webp",
+          "small": "mojmajstor-hrvatska-autolimar-320.webp",
+          "href": "/hrvatska/zanati/autolimar"
+        },
+        {
+          "key": "auto-electrician",
+          "label": "Autoelektričar",
+          "image": "mojmajstor-hrvatska-autoelektricar-1024.webp",
+          "small": "mojmajstor-hrvatska-autoelektricar-320.webp",
+          "href": "/hrvatska/zanati/autoelektricar"
+        },
+        {
+          "key": "windscreen",
+          "label": "Popravak auto-stakala i vjetrobrana",
+          "image": "mojmajstor-hrvatska-popravak-auto-stakala-i-vjetrobrana-1024.webp",
+          "small": "mojmajstor-hrvatska-popravak-auto-stakala-i-vjetrobrana-320.webp",
+          "href": "/hrvatska/zanati/popravak-auto-stakala-i-vjetrobrana"
+        }
+      ],
+      "services": [
+        {
+          "key": "nurse",
+          "label": "Njega i pomoć u kući",
+          "image": "mojmajstor-hrvatska-njega-i-pomoc-u-kuci-1024.webp",
+          "small": "mojmajstor-hrvatska-njega-i-pomoc-u-kuci-320.webp",
+          "href": "/hrvatska/zanati/njega-i-pomoc-u-kuci"
+        },
+        {
+          "key": "accountant",
+          "label": "Računovođa i porezni savjetnik",
+          "image": "mojmajstor-hrvatska-racunovodja-i-porezni-savjetnik-1024.webp",
+          "small": "mojmajstor-hrvatska-racunovodja-i-porezni-savjetnik-320.webp",
+          "href": "/hrvatska/zanati/racunovoda-i-porezni-savjetnik"
+        },
+        {
+          "key": "babysitter",
+          "label": "Čuvanje djece",
+          "image": "mojmajstor-hrvatska-cuvanje-djece-trazenje-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-cuvanje-djece-trazenje-majstora-320.webp",
+          "href": "/hrvatska/zanati/cuvanje-djece"
+        },
+        {
+          "key": "dog-sitter",
+          "label": "Šetanje i čuvanje kućnih ljubimaca",
+          "image": "mojmajstor-hrvatska-setanje-i-cuvanje-kucnih-ljubimaca-trazenje-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-setanje-i-cuvanje-kucnih-ljubimaca-trazenje-majstora-320.webp",
+          "href": "/hrvatska/zanati/setanje-i-cuvanje-kucnih-ljubimaca"
+        },
+        {
+          "key": "paint-shop",
+          "label": "Trgovina bojama",
+          "image": "mojmajstor-hrvatska-trgovina-bojama-1024.webp",
+          "small": "mojmajstor-hrvatska-trgovina-bojama-320.webp",
+          "href": "/hrvatska/zanati/male-trgovine-i-maloprodaja"
+        },
+        {
+          "key": "florist",
+          "label": "Cvjećarstvo i cvjećara",
+          "image": "mojmajstor-hrvatska-cvjecarstvo-i-cvjecara-1024.webp",
+          "small": "mojmajstor-hrvatska-cvjecarstvo-i-cvjecara-320.webp",
+          "href": "/hrvatska/zanati/cvjecarstvo-i-cvjecara"
+        },
+        {
+          "key": "hairdresser",
+          "label": "Frizer",
+          "image": "mojmajstor-hrvatska-frizer-1024.webp",
+          "small": "mojmajstor-hrvatska-frizer-320.webp",
+          "href": "/hrvatska/zanati/frizer"
+        },
+        {
+          "key": "manicurist",
+          "label": "Maniker / manikerka",
+          "image": "mojmajstor-hrvatska-maniker-manikerka-1024.webp",
+          "small": "mojmajstor-hrvatska-maniker-manikerka-320.webp",
+          "href": "/hrvatska/zanati/maniker-manikerka"
+        }
+      ]
+    }
+  },
+  "rotationSeconds": {
+    "trade": 5,
+    "group": 40
+  },
+  "tradesByRegion": {
+    "rs-lat": {
+      "home": [
+        {
+          "key": "electrician",
+          "label": "Električar",
+          "image": "mojmajstor-hrvatska-elektricar-1024.webp",
+          "small": "mojmajstor-hrvatska-elektricar-320.webp",
+          "href": "/srbija/kategorije/elektricar"
+        },
+        {
+          "key": "plumber",
+          "label": "Vodoinstalater, gasni i grejni sistemi",
+          "image": "mojmajstor-hrvatska-vodoinstalater-gasni-i-grejni-sistemi-1024.webp",
+          "small": "mojmajstor-hrvatska-vodoinstalater-gasni-i-grejni-sistemi-320.webp",
+          "href": "/srbija/kategorije/vodoinstalater-gasni-i-grejni-sistemi"
+        },
+        {
+          "key": "painter",
+          "label": "Moler, farbar i tapetar",
+          "image": "mojmajstor-hrvatska-moler-farbar-i-tapetar-pretraga-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-moler-farbar-i-tapetar-pretraga-majstora-320.webp",
+          "href": "/srbija/kategorije/moler-farbar-i-tapetar"
+        },
+        {
+          "key": "tiler",
+          "label": "Keramičar i podopolagač",
+          "image": "mojmajstor-hrvatska-keramicar-i-podopolagac-pretraga-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-keramicar-i-podopolagac-pretraga-majstora-320.webp",
+          "href": "/srbija/kategorije/keramicar-i-podopolagac"
+        },
+        {
+          "key": "mason",
+          "label": "Zidar",
+          "image": "mojmajstor-hrvatska-zidar-1024.webp",
+          "small": "mojmajstor-hrvatska-zidar-320.webp",
+          "href": "/srbija/kategorije/zidar"
+        },
+        {
+          "key": "carpenter",
+          "label": "Stolar",
+          "image": "mojmajstor-hrvatska-stolar-1024.webp",
+          "small": "mojmajstor-hrvatska-stolar-320.webp",
+          "href": "/srbija/kategorije/stolar"
+        },
+        {
+          "key": "air-conditioning",
+          "label": "Ugradnja klima-uređaja i ventilacija",
+          "image": "mojmajstor-hrvatska-ugradnja-klima-uredjaja-i-ventilacija-1024.webp",
+          "small": "mojmajstor-hrvatska-ugradnja-klima-uredjaja-i-ventilacija-320.webp",
+          "href": "/srbija/kategorije/ugradnja-klima-uredaja-i-ventilacija"
+        },
+        {
+          "key": "roofer",
+          "label": "Krovopokrivač",
+          "image": "mojmajstor-hrvatska-krovopokrivac-1024.webp",
+          "small": "mojmajstor-hrvatska-krovopokrivac-320.webp",
+          "href": "/srbija/kategorije/krovopokrivac"
+        }
+      ],
+      "auto": [
+        {
+          "key": "auto-mechanic",
+          "label": "Automehaničar",
+          "image": "mojmajstor-hrvatska-automehanicar-pretraga-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-automehanicar-pretraga-majstora-320.webp",
+          "href": "/srbija/kategorije/automehanicar"
+        },
+        {
+          "key": "tyre-technician",
+          "label": "Vulkanizer",
+          "image": "mojmajstor-hrvatska-vulkanizer-pretraga-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-vulkanizer-pretraga-majstora-320.webp",
+          "href": "/srbija/kategorije/vulkanizer"
+        },
+        {
+          "key": "car-painter",
+          "label": "Autolakirer",
+          "image": "mojmajstor-hrvatska-autolakirer-1024.webp",
+          "small": "mojmajstor-hrvatska-autolakirer-320.webp",
+          "href": "/srbija/kategorije/autolakirer"
+        },
+        {
+          "key": "car-polishing",
+          "label": "Poliranje automobila",
+          "image": "mojmajstor-hrvatska-poliranje-automobila-1024.webp",
+          "small": "mojmajstor-hrvatska-poliranje-automobila-320.webp",
+          "href": "/srbija/kategorije/autokozmetika-i-pranje-vozila"
+        },
+        {
+          "key": "exhaust-repair",
+          "label": "Popravka auspuha",
+          "image": "mojmajstor-hrvatska-popravka-auspuha-1024.webp",
+          "small": "mojmajstor-hrvatska-popravka-auspuha-320.webp",
+          "href": "/srbija/kategorije/automehanicar"
+        },
+        {
+          "key": "bodywork",
+          "label": "Autolimar",
+          "image": "mojmajstor-hrvatska-autolimar-1024.webp",
+          "small": "mojmajstor-hrvatska-autolimar-320.webp",
+          "href": "/srbija/kategorije/autolimar"
+        },
+        {
+          "key": "auto-electrician",
+          "label": "Autoelektričar",
+          "image": "mojmajstor-hrvatska-autoelektricar-1024.webp",
+          "small": "mojmajstor-hrvatska-autoelektricar-320.webp",
+          "href": "/srbija/kategorije/autoelektricar"
+        },
+        {
+          "key": "windscreen",
+          "label": "Popravka i zamena auto-stakala",
+          "image": "mojmajstor-hrvatska-popravka-i-zamena-auto-stakala-1024.webp",
+          "small": "mojmajstor-hrvatska-popravka-i-zamena-auto-stakala-320.webp",
+          "href": "/srbija/kategorije/popravka-i-zamena-auto-stakala"
+        }
+      ],
+      "services": [
+        {
+          "key": "nurse",
+          "label": "Nega i pomoć u kući",
+          "image": "mojmajstor-hrvatska-nega-i-pomoc-u-kuci-1024.webp",
+          "small": "mojmajstor-hrvatska-nega-i-pomoc-u-kuci-320.webp",
+          "href": "/srbija/kategorije/nega-i-pomoc-u-kuci"
+        },
+        {
+          "key": "accountant",
+          "label": "Računovođa i poreski savetnik",
+          "image": "mojmajstor-hrvatska-racunovodja-i-poreski-savetnik-1024.webp",
+          "small": "mojmajstor-hrvatska-racunovodja-i-poreski-savetnik-320.webp",
+          "href": "/srbija/kategorije/racunovoda-i-poreski-savetnik"
+        },
+        {
+          "key": "babysitter",
+          "label": "Bebisiter i čuvanje dece",
+          "image": "mojmajstor-hrvatska-bebisiter-i-cuvanje-dece-pretraga-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-bebisiter-i-cuvanje-dece-pretraga-majstora-320.webp",
+          "href": "/srbija/kategorije/bebisiter-i-cuvanje-dece"
+        },
+        {
+          "key": "dog-sitter",
+          "label": "Šetanje i čuvanje kućnih ljubimaca",
+          "image": "mojmajstor-hrvatska-setanje-i-cuvanje-kucnih-ljubimaca-pretraga-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-setanje-i-cuvanje-kucnih-ljubimaca-pretraga-majstora-320.webp",
+          "href": "/srbija/kategorije/setanje-i-cuvanje-kucnih-ljubimaca"
+        },
+        {
+          "key": "paint-shop",
+          "label": "Prodavnica boja",
+          "image": "mojmajstor-hrvatska-prodavnica-boja-1024.webp",
+          "small": "mojmajstor-hrvatska-prodavnica-boja-320.webp",
+          "href": "/srbija/kategorije/male-prodavnice-i-maloprodaja"
+        },
+        {
+          "key": "florist",
+          "label": "Cvećar i cvećara",
+          "image": "mojmajstor-hrvatska-cvecar-i-cvecara-1024.webp",
+          "small": "mojmajstor-hrvatska-cvecar-i-cvecara-320.webp",
+          "href": "/srbija/kategorije/cvecar-i-cvecara"
+        },
+        {
+          "key": "hairdresser",
+          "label": "Frizer",
+          "image": "mojmajstor-hrvatska-frizer-1024.webp",
+          "small": "mojmajstor-hrvatska-frizer-320.webp",
+          "href": "/srbija/kategorije/frizer"
+        },
+        {
+          "key": "manicurist",
+          "label": "Manikir i nega noktiju",
+          "image": "mojmajstor-hrvatska-manikir-i-nega-noktiju-1024.webp",
+          "small": "mojmajstor-hrvatska-manikir-i-nega-noktiju-320.webp",
+          "href": "/srbija/kategorije/manikir-i-nega-noktiju"
+        }
+      ]
+    },
+    "rs-cyr": {
+      "home": [
+        {
+          "key": "electrician",
+          "label": "Електричар",
+          "image": "mojmajstor-hrvatska-elektricar-1024.webp",
+          "small": "mojmajstor-hrvatska-elektricar-320.webp",
+          "href": "/srbija/kategorije/elektricar"
+        },
+        {
+          "key": "plumber",
+          "label": "Водоинсталатер, гасни и грејни системи",
+          "image": "mojmajstor-hrvatska-vodoinstalater-gasni-i-grejni-sistemi-1024.webp",
+          "small": "mojmajstor-hrvatska-vodoinstalater-gasni-i-grejni-sistemi-320.webp",
+          "href": "/srbija/kategorije/vodoinstalater-gasni-i-grejni-sistemi"
+        },
+        {
+          "key": "painter",
+          "label": "Молер, фарбар и тапетар",
+          "image": "mojmajstor-hrvatska-moler-farbar-i-tapetar-pretraga-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-moler-farbar-i-tapetar-pretraga-majstora-320.webp",
+          "href": "/srbija/kategorije/moler-farbar-i-tapetar"
+        },
+        {
+          "key": "tiler",
+          "label": "Керамичар и подополагач",
+          "image": "mojmajstor-hrvatska-keramicar-i-podopolagac-pretraga-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-keramicar-i-podopolagac-pretraga-majstora-320.webp",
+          "href": "/srbija/kategorije/keramicar-i-podopolagac"
+        },
+        {
+          "key": "mason",
+          "label": "Зидар",
+          "image": "mojmajstor-hrvatska-zidar-1024.webp",
+          "small": "mojmajstor-hrvatska-zidar-320.webp",
+          "href": "/srbija/kategorije/zidar"
+        },
+        {
+          "key": "carpenter",
+          "label": "Столар",
+          "image": "mojmajstor-hrvatska-stolar-1024.webp",
+          "small": "mojmajstor-hrvatska-stolar-320.webp",
+          "href": "/srbija/kategorije/stolar"
+        },
+        {
+          "key": "air-conditioning",
+          "label": "Уградња клима-уређаја и вентилација",
+          "image": "mojmajstor-hrvatska-ugradnja-klima-uredjaja-i-ventilacija-1024.webp",
+          "small": "mojmajstor-hrvatska-ugradnja-klima-uredjaja-i-ventilacija-320.webp",
+          "href": "/srbija/kategorije/ugradnja-klima-uredjaja-i-ventilacija"
+        },
+        {
+          "key": "roofer",
+          "label": "Кровопокривач",
+          "image": "mojmajstor-hrvatska-krovopokrivac-1024.webp",
+          "small": "mojmajstor-hrvatska-krovopokrivac-320.webp",
+          "href": "/srbija/kategorije/krovopokrivac"
+        }
+      ],
+      "auto": [
+        {
+          "key": "auto-mechanic",
+          "label": "Аутомеханичар",
+          "image": "mojmajstor-hrvatska-automehanicar-pretraga-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-automehanicar-pretraga-majstora-320.webp",
+          "href": "/srbija/kategorije/automehanicar"
+        },
+        {
+          "key": "tyre-technician",
+          "label": "Вулканизер",
+          "image": "mojmajstor-hrvatska-vulkanizer-pretraga-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-vulkanizer-pretraga-majstora-320.webp",
+          "href": "/srbija/kategorije/vulkanizer"
+        },
+        {
+          "key": "car-painter",
+          "label": "Аутолакирер",
+          "image": "mojmajstor-hrvatska-autolakirer-1024.webp",
+          "small": "mojmajstor-hrvatska-autolakirer-320.webp",
+          "href": "/srbija/kategorije/autolakirer"
+        },
+        {
+          "key": "car-polishing",
+          "label": "Полирање аутомобила",
+          "image": "mojmajstor-hrvatska-poliranje-automobila-1024.webp",
+          "small": "mojmajstor-hrvatska-poliranje-automobila-320.webp",
+          "href": "/srbija/kategorije/autokozmetika-i-pranje-vozila"
+        },
+        {
+          "key": "exhaust-repair",
+          "label": "Поправка ауспуха",
+          "image": "mojmajstor-hrvatska-popravka-auspuha-1024.webp",
+          "small": "mojmajstor-hrvatska-popravka-auspuha-320.webp",
+          "href": "/srbija/kategorije/automehanicar"
+        },
+        {
+          "key": "bodywork",
+          "label": "Аутолимар",
+          "image": "mojmajstor-hrvatska-autolimar-1024.webp",
+          "small": "mojmajstor-hrvatska-autolimar-320.webp",
+          "href": "/srbija/kategorije/autolimar"
+        },
+        {
+          "key": "auto-electrician",
+          "label": "Аутоелектричар",
+          "image": "mojmajstor-hrvatska-autoelektricar-1024.webp",
+          "small": "mojmajstor-hrvatska-autoelektricar-320.webp",
+          "href": "/srbija/kategorije/autoelektricar"
+        },
+        {
+          "key": "windscreen",
+          "label": "Поправка и замена ауто-стакала",
+          "image": "mojmajstor-hrvatska-popravka-i-zamena-auto-stakala-1024.webp",
+          "small": "mojmajstor-hrvatska-popravka-i-zamena-auto-stakala-320.webp",
+          "href": "/srbija/kategorije/popravka-i-zamena-auto-stakala"
+        }
+      ],
+      "services": [
+        {
+          "key": "nurse",
+          "label": "Нега и помоћ у кући",
+          "image": "mojmajstor-hrvatska-nega-i-pomoc-u-kuci-1024.webp",
+          "small": "mojmajstor-hrvatska-nega-i-pomoc-u-kuci-320.webp",
+          "href": "/srbija/kategorije/nega-i-pomoc-u-kuci"
+        },
+        {
+          "key": "accountant",
+          "label": "Рачуновођа и порески саветник",
+          "image": "mojmajstor-hrvatska-racunovodja-i-poreski-savetnik-1024.webp",
+          "small": "mojmajstor-hrvatska-racunovodja-i-poreski-savetnik-320.webp",
+          "href": "/srbija/kategorije/racunovodja-i-poreski-savetnik"
+        },
+        {
+          "key": "babysitter",
+          "label": "Бејбиситер и чување деце",
+          "image": "mojmajstor-hrvatska-bejbisiter-i-cuvanje-dece-pretraga-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-bejbisiter-i-cuvanje-dece-pretraga-majstora-320.webp",
+          "href": "/srbija/kategorije/bejbisiter-i-cuvanje-dece"
+        },
+        {
+          "key": "dog-sitter",
+          "label": "Шетање и чување кућних љубимаца",
+          "image": "mojmajstor-hrvatska-setanje-i-cuvanje-kucnih-ljubimaca-pretraga-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-setanje-i-cuvanje-kucnih-ljubimaca-pretraga-majstora-320.webp",
+          "href": "/srbija/kategorije/setanje-i-cuvanje-kucnih-ljubimaca"
+        },
+        {
+          "key": "paint-shop",
+          "label": "Продавница боја",
+          "image": "mojmajstor-hrvatska-prodavnica-boja-1024.webp",
+          "small": "mojmajstor-hrvatska-prodavnica-boja-320.webp",
+          "href": "/srbija/kategorije/male-prodavnice-i-maloprodaja"
+        },
+        {
+          "key": "florist",
+          "label": "Цвећар и цвећара",
+          "image": "mojmajstor-hrvatska-cvecar-i-cvecara-1024.webp",
+          "small": "mojmajstor-hrvatska-cvecar-i-cvecara-320.webp",
+          "href": "/srbija/kategorije/cvecar-i-cvecara"
+        },
+        {
+          "key": "hairdresser",
+          "label": "Фризер",
+          "image": "mojmajstor-hrvatska-frizer-1024.webp",
+          "small": "mojmajstor-hrvatska-frizer-320.webp",
+          "href": "/srbija/kategorije/frizer"
+        },
+        {
+          "key": "manicurist",
+          "label": "Маникир и нега ноктију",
+          "image": "mojmajstor-hrvatska-manikir-i-nega-noktiju-1024.webp",
+          "small": "mojmajstor-hrvatska-manikir-i-nega-noktiju-320.webp",
+          "href": "/srbija/kategorije/manikir-i-nega-noktiju"
+        }
+      ]
+    },
+    "hr": {
+      "home": [
+        {
+          "key": "electrician",
+          "label": "Električar",
+          "image": "mojmajstor-hrvatska-elektricar-1024.webp",
+          "small": "mojmajstor-hrvatska-elektricar-320.webp",
+          "href": "/hrvatska/zanati/elektricar"
+        },
+        {
+          "key": "plumber",
+          "label": "Vodoinstalacije, plinske instalacije i grijanje",
+          "image": "mojmajstor-hrvatska-vodoinstalacije-plinske-instalacije-i-grijanje-1024.webp",
+          "small": "mojmajstor-hrvatska-vodoinstalacije-plinske-instalacije-i-grijanje-320.webp",
+          "href": "/hrvatska/zanati/vodoinstalacije-plinske-instalacije-i-grijanje"
+        },
+        {
+          "key": "painter",
+          "label": "Soboslikar i ličilac / tapetar",
+          "image": "mojmajstor-hrvatska-soboslikar-i-licilac-tapetar-trazenje-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-soboslikar-i-licilac-tapetar-trazenje-majstora-320.webp",
+          "href": "/hrvatska/zanati/soboslikar-i-licilac-tapetar"
+        },
+        {
+          "key": "tiler",
+          "label": "Polagač podnih i zidnih obloga",
+          "image": "mojmajstor-hrvatska-polagac-podnih-i-zidnih-obloga-trazenje-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-polagac-podnih-i-zidnih-obloga-trazenje-majstora-320.webp",
+          "href": "/hrvatska/zanati/polagac-podnih-i-zidnih-obloga"
+        },
+        {
+          "key": "mason",
+          "label": "Zidar",
+          "image": "mojmajstor-hrvatska-zidar-1024.webp",
+          "small": "mojmajstor-hrvatska-zidar-320.webp",
+          "href": "/hrvatska/zanati/zidar"
+        },
+        {
+          "key": "carpenter",
+          "label": "Stolar",
+          "image": "mojmajstor-hrvatska-stolar-1024.webp",
+          "small": "mojmajstor-hrvatska-stolar-320.webp",
+          "href": "/hrvatska/zanati/stolar"
+        },
+        {
+          "key": "air-conditioning",
+          "label": "Ugradnja klima-uređaja i ventilacija",
+          "image": "mojmajstor-hrvatska-ugradnja-klima-uredjaja-i-ventilacija-1024.webp",
+          "small": "mojmajstor-hrvatska-ugradnja-klima-uredjaja-i-ventilacija-320.webp",
+          "href": "/hrvatska/zanati/ugradnja-klima-uredaja-i-ventilacija"
+        },
+        {
+          "key": "roofer",
+          "label": "Krovopokrivač",
+          "image": "mojmajstor-hrvatska-krovopokrivac-1024.webp",
+          "small": "mojmajstor-hrvatska-krovopokrivac-320.webp",
+          "href": "/hrvatska/zanati/krovopokrivac"
+        }
+      ],
+      "auto": [
+        {
+          "key": "auto-mechanic",
+          "label": "Automehaničar",
+          "image": "mojmajstor-hrvatska-automehanicar-trazenje-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-automehanicar-trazenje-majstora-320.webp",
+          "href": "/hrvatska/zanati/automehanicar"
+        },
+        {
+          "key": "tyre-technician",
+          "label": "Vulkanizer",
+          "image": "mojmajstor-hrvatska-vulkanizer-trazenje-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-vulkanizer-trazenje-majstora-320.webp",
+          "href": "/hrvatska/zanati/vulkanizer"
+        },
+        {
+          "key": "car-painter",
+          "label": "Autolakirer",
+          "image": "mojmajstor-hrvatska-autolakirer-1024.webp",
+          "small": "mojmajstor-hrvatska-autolakirer-320.webp",
+          "href": "/hrvatska/zanati/autolakirer"
+        },
+        {
+          "key": "car-polishing",
+          "label": "Poliranje automobila",
+          "image": "mojmajstor-hrvatska-poliranje-automobila-1024.webp",
+          "small": "mojmajstor-hrvatska-poliranje-automobila-320.webp",
+          "href": "/hrvatska/zanati/auto-detailing-i-autopraonica"
+        },
+        {
+          "key": "exhaust-repair",
+          "label": "Popravak ispuha",
+          "image": "mojmajstor-hrvatska-popravak-ispuha-1024.webp",
+          "small": "mojmajstor-hrvatska-popravak-ispuha-320.webp",
+          "href": "/hrvatska/zanati/automehanicar"
+        },
+        {
+          "key": "bodywork",
+          "label": "Autolimar",
+          "image": "mojmajstor-hrvatska-autolimar-1024.webp",
+          "small": "mojmajstor-hrvatska-autolimar-320.webp",
+          "href": "/hrvatska/zanati/autolimar"
+        },
+        {
+          "key": "auto-electrician",
+          "label": "Autoelektričar",
+          "image": "mojmajstor-hrvatska-autoelektricar-1024.webp",
+          "small": "mojmajstor-hrvatska-autoelektricar-320.webp",
+          "href": "/hrvatska/zanati/autoelektricar"
+        },
+        {
+          "key": "windscreen",
+          "label": "Popravak auto-stakala i vjetrobrana",
+          "image": "mojmajstor-hrvatska-popravak-auto-stakala-i-vjetrobrana-1024.webp",
+          "small": "mojmajstor-hrvatska-popravak-auto-stakala-i-vjetrobrana-320.webp",
+          "href": "/hrvatska/zanati/popravak-auto-stakala-i-vjetrobrana"
+        }
+      ],
+      "services": [
+        {
+          "key": "nurse",
+          "label": "Njega i pomoć u kući",
+          "image": "mojmajstor-hrvatska-njega-i-pomoc-u-kuci-1024.webp",
+          "small": "mojmajstor-hrvatska-njega-i-pomoc-u-kuci-320.webp",
+          "href": "/hrvatska/zanati/njega-i-pomoc-u-kuci"
+        },
+        {
+          "key": "accountant",
+          "label": "Računovođa i porezni savjetnik",
+          "image": "mojmajstor-hrvatska-racunovodja-i-porezni-savjetnik-1024.webp",
+          "small": "mojmajstor-hrvatska-racunovodja-i-porezni-savjetnik-320.webp",
+          "href": "/hrvatska/zanati/racunovoda-i-porezni-savjetnik"
+        },
+        {
+          "key": "babysitter",
+          "label": "Čuvanje djece",
+          "image": "mojmajstor-hrvatska-cuvanje-djece-trazenje-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-cuvanje-djece-trazenje-majstora-320.webp",
+          "href": "/hrvatska/zanati/cuvanje-djece"
+        },
+        {
+          "key": "dog-sitter",
+          "label": "Šetanje i čuvanje kućnih ljubimaca",
+          "image": "mojmajstor-hrvatska-setanje-i-cuvanje-kucnih-ljubimaca-trazenje-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-setanje-i-cuvanje-kucnih-ljubimaca-trazenje-majstora-320.webp",
+          "href": "/hrvatska/zanati/setanje-i-cuvanje-kucnih-ljubimaca"
+        },
+        {
+          "key": "paint-shop",
+          "label": "Trgovina bojama",
+          "image": "mojmajstor-hrvatska-trgovina-bojama-1024.webp",
+          "small": "mojmajstor-hrvatska-trgovina-bojama-320.webp",
+          "href": "/hrvatska/zanati/male-trgovine-i-maloprodaja"
+        },
+        {
+          "key": "florist",
+          "label": "Cvjećarstvo i cvjećara",
+          "image": "mojmajstor-hrvatska-cvjecarstvo-i-cvjecara-1024.webp",
+          "small": "mojmajstor-hrvatska-cvjecarstvo-i-cvjecara-320.webp",
+          "href": "/hrvatska/zanati/cvjecarstvo-i-cvjecara"
+        },
+        {
+          "key": "hairdresser",
+          "label": "Frizer",
+          "image": "mojmajstor-hrvatska-frizer-1024.webp",
+          "small": "mojmajstor-hrvatska-frizer-320.webp",
+          "href": "/hrvatska/zanati/frizer"
+        },
+        {
+          "key": "manicurist",
+          "label": "Maniker / manikerka",
+          "image": "mojmajstor-hrvatska-maniker-manikerka-1024.webp",
+          "small": "mojmajstor-hrvatska-maniker-manikerka-320.webp",
+          "href": "/hrvatska/zanati/maniker-manikerka"
+        }
+      ]
+    },
+    "ba": {
+      "home": [
+        {
+          "key": "electrician",
+          "label": "Električar",
+          "image": "mojmajstor-hrvatska-elektricar-1024.webp",
+          "small": "mojmajstor-hrvatska-elektricar-320.webp",
+          "href": "/bosna/zanati/elektricar"
+        },
+        {
+          "key": "plumber",
+          "label": "Vodoinstalacije, plinske instalacije i grijanje",
+          "image": "mojmajstor-hrvatska-vodoinstalater-gasni-i-grejni-sistemi-1024.webp",
+          "small": "mojmajstor-hrvatska-vodoinstalater-gasni-i-grejni-sistemi-320.webp",
+          "href": "/bosna/zanati/vodoinstalacije-plinske-instalacije-i-grijanje"
+        },
+        {
+          "key": "painter",
+          "label": "Soboslikar i moler / tapetar",
+          "image": "mojmajstor-hrvatska-moler-farbar-i-tapetar-pretraga-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-moler-farbar-i-tapetar-pretraga-majstora-320.webp",
+          "href": "/bosna/zanati/soboslikar-i-moler-tapetar"
+        },
+        {
+          "key": "tiler",
+          "label": "Polagač podnih i zidnih obloga",
+          "image": "mojmajstor-hrvatska-keramicar-i-podopolagac-pretraga-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-keramicar-i-podopolagac-pretraga-majstora-320.webp",
+          "href": "/bosna/zanati/polagac-podnih-i-zidnih-obloga"
+        },
+        {
+          "key": "mason",
+          "label": "Zidar",
+          "image": "mojmajstor-hrvatska-zidar-1024.webp",
+          "small": "mojmajstor-hrvatska-zidar-320.webp",
+          "href": "/bosna/zanati/zidar"
+        },
+        {
+          "key": "carpenter",
+          "label": "Stolar",
+          "image": "mojmajstor-hrvatska-stolar-1024.webp",
+          "small": "mojmajstor-hrvatska-stolar-320.webp",
+          "href": "/bosna/zanati/stolar"
+        },
+        {
+          "key": "air-conditioning",
+          "label": "Ugradnja klima-uređaja i ventilacija",
+          "image": "mojmajstor-hrvatska-ugradnja-klima-uredjaja-i-ventilacija-1024.webp",
+          "small": "mojmajstor-hrvatska-ugradnja-klima-uredjaja-i-ventilacija-320.webp",
+          "href": "/bosna/zanati/ugradnja-klima-uredaja-i-ventilacija"
+        },
+        {
+          "key": "roofer",
+          "label": "Krovopokrivač",
+          "image": "mojmajstor-hrvatska-krovopokrivac-1024.webp",
+          "small": "mojmajstor-hrvatska-krovopokrivac-320.webp",
+          "href": "/bosna/zanati/krovopokrivac"
+        }
+      ],
+      "auto": [
+        {
+          "key": "auto-mechanic",
+          "label": "Automehaničar",
+          "image": "mojmajstor-hrvatska-automehanicar-pretraga-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-automehanicar-pretraga-majstora-320.webp",
+          "href": "/bosna/zanati/automehanicar"
+        },
+        {
+          "key": "tyre-technician",
+          "label": "Vulkanizer",
+          "image": "mojmajstor-hrvatska-vulkanizer-pretraga-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-vulkanizer-pretraga-majstora-320.webp",
+          "href": "/bosna/zanati/vulkanizer"
+        },
+        {
+          "key": "car-painter",
+          "label": "Autolakirer",
+          "image": "mojmajstor-hrvatska-autolakirer-1024.webp",
+          "small": "mojmajstor-hrvatska-autolakirer-320.webp",
+          "href": "/bosna/zanati/autolakirer"
+        },
+        {
+          "key": "car-polishing",
+          "label": "Poliranje automobila",
+          "image": "mojmajstor-hrvatska-poliranje-automobila-1024.webp",
+          "small": "mojmajstor-hrvatska-poliranje-automobila-320.webp",
+          "href": "/bosna/zanati/auto-detailing-i-autopraonica"
+        },
+        {
+          "key": "exhaust-repair",
+          "label": "Popravka auspuha",
+          "image": "mojmajstor-hrvatska-popravka-auspuha-1024.webp",
+          "small": "mojmajstor-hrvatska-popravka-auspuha-320.webp",
+          "href": "/bosna/zanati/automehanicar"
+        },
+        {
+          "key": "bodywork",
+          "label": "Autolimar",
+          "image": "mojmajstor-hrvatska-autolimar-1024.webp",
+          "small": "mojmajstor-hrvatska-autolimar-320.webp",
+          "href": "/bosna/zanati/autolimar"
+        },
+        {
+          "key": "auto-electrician",
+          "label": "Autoelektričar",
+          "image": "mojmajstor-hrvatska-autoelektricar-1024.webp",
+          "small": "mojmajstor-hrvatska-autoelektricar-320.webp",
+          "href": "/bosna/zanati/autoelektricar"
+        },
+        {
+          "key": "windscreen",
+          "label": "Popravak auto-stakala i vjetrobrana",
+          "image": "mojmajstor-hrvatska-popravka-i-zamena-auto-stakala-1024.webp",
+          "small": "mojmajstor-hrvatska-popravka-i-zamena-auto-stakala-320.webp",
+          "href": "/bosna/zanati/popravak-auto-stakala-i-vjetrobrana"
+        }
+      ],
+      "services": [
+        {
+          "key": "nurse",
+          "label": "Njega i pomoć u kući",
+          "image": "mojmajstor-hrvatska-nega-i-pomoc-u-kuci-1024.webp",
+          "small": "mojmajstor-hrvatska-nega-i-pomoc-u-kuci-320.webp",
+          "href": "/bosna/zanati/njega-i-pomoc-u-kuci"
+        },
+        {
+          "key": "accountant",
+          "label": "Računovođa i porezni savjetnik",
+          "image": "mojmajstor-hrvatska-racunovodja-i-poreski-savetnik-1024.webp",
+          "small": "mojmajstor-hrvatska-racunovodja-i-poreski-savetnik-320.webp",
+          "href": "/bosna/zanati/racunovoda-i-porezni-savjetnik"
+        },
+        {
+          "key": "babysitter",
+          "label": "Čuvanje djece",
+          "image": "mojmajstor-hrvatska-bebisiter-i-cuvanje-dece-pretraga-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-bebisiter-i-cuvanje-dece-pretraga-majstora-320.webp",
+          "href": "/bosna/zanati/cuvanje-djece"
+        },
+        {
+          "key": "dog-sitter",
+          "label": "Šetanje i čuvanje kućnih ljubimaca",
+          "image": "mojmajstor-hrvatska-setanje-i-cuvanje-kucnih-ljubimaca-pretraga-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-setanje-i-cuvanje-kucnih-ljubimaca-pretraga-majstora-320.webp",
+          "href": "/bosna/zanati/setanje-i-cuvanje-kucnih-ljubimaca"
+        },
+        {
+          "key": "paint-shop",
+          "label": "Prodavnica boja",
+          "image": "mojmajstor-hrvatska-prodavnica-boja-1024.webp",
+          "small": "mojmajstor-hrvatska-prodavnica-boja-320.webp",
+          "href": "/bosna/zanati/male-trgovine-i-maloprodaja"
+        },
+        {
+          "key": "florist",
+          "label": "Cvjećarstvo i cvjećara",
+          "image": "mojmajstor-hrvatska-cvecar-i-cvecara-1024.webp",
+          "small": "mojmajstor-hrvatska-cvecar-i-cvecara-320.webp",
+          "href": "/bosna/zanati/cvjecarstvo-i-cvjecara"
+        },
+        {
+          "key": "hairdresser",
+          "label": "Frizer",
+          "image": "mojmajstor-hrvatska-frizer-1024.webp",
+          "small": "mojmajstor-hrvatska-frizer-320.webp",
+          "href": "/bosna/zanati/frizer"
+        },
+        {
+          "key": "manicurist",
+          "label": "Maniker / manikerka",
+          "image": "mojmajstor-hrvatska-manikir-i-nega-noktiju-1024.webp",
+          "small": "mojmajstor-hrvatska-manikir-i-nega-noktiju-320.webp",
+          "href": "/bosna/zanati/maniker-manikerka"
+        }
+      ]
+    },
+    "si": {
+      "home": [
+        {
+          "key": "electrician",
+          "label": "Električar",
+          "image": "mojmajstor-hrvatska-elektricar-1024.webp",
+          "small": "mojmajstor-hrvatska-elektricar-320.webp",
+          "href": "/slovenija/kategorije/elektricar"
+        },
+        {
+          "key": "plumber",
+          "label": "Vodovodne, plinske in ogrevalne inštalacije",
+          "image": "mojmajstor-hrvatska-vodoinstalater-gasni-i-grejni-sistemi-1024.webp",
+          "small": "mojmajstor-hrvatska-vodoinstalater-gasni-i-grejni-sistemi-320.webp",
+          "href": "/slovenija/kategorije/vodovodne-plinske-in-ogrevalne-instalacije"
+        },
+        {
+          "key": "painter",
+          "label": "Slikopleskar in tapetnik",
+          "image": "mojmajstor-hrvatska-moler-farbar-i-tapetar-pretraga-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-moler-farbar-i-tapetar-pretraga-majstora-320.webp",
+          "href": "/slovenija/kategorije/slikopleskar-in-tapetnik"
+        },
+        {
+          "key": "tiler",
+          "label": "Polagalec talnih in stenskih oblog",
+          "image": "mojmajstor-hrvatska-keramicar-i-podopolagac-pretraga-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-keramicar-i-podopolagac-pretraga-majstora-320.webp",
+          "href": "/slovenija/kategorije/polagalec-talnih-in-stenskih-oblog"
+        },
+        {
+          "key": "mason",
+          "label": "Zidar",
+          "image": "mojmajstor-hrvatska-zidar-1024.webp",
+          "small": "mojmajstor-hrvatska-zidar-320.webp",
+          "href": "/slovenija/kategorije/zidar"
+        },
+        {
+          "key": "carpenter",
+          "label": "Mizar",
+          "image": "mojmajstor-hrvatska-stolar-1024.webp",
+          "small": "mojmajstor-hrvatska-stolar-320.webp",
+          "href": "/slovenija/kategorije/mizar"
+        },
+        {
+          "key": "air-conditioning",
+          "label": "Montaža klimatskih naprav in prezračevalni sistemi",
+          "image": "mojmajstor-hrvatska-ugradnja-klima-uredjaja-i-ventilacija-1024.webp",
+          "small": "mojmajstor-hrvatska-ugradnja-klima-uredjaja-i-ventilacija-320.webp",
+          "href": "/slovenija/kategorije/montaza-klimatskih-naprav-in-prezracevalni-sistemi"
+        },
+        {
+          "key": "roofer",
+          "label": "Krovopokrivec",
+          "image": "mojmajstor-hrvatska-krovopokrivac-1024.webp",
+          "small": "mojmajstor-hrvatska-krovopokrivac-320.webp",
+          "href": "/slovenija/kategorije/krovopokrivec"
+        }
+      ],
+      "auto": [
+        {
+          "key": "auto-mechanic",
+          "label": "Avtomehanik",
+          "image": "mojmajstor-hrvatska-automehanicar-pretraga-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-automehanicar-pretraga-majstora-320.webp",
+          "href": "/slovenija/kategorije/avtomehanik"
+        },
+        {
+          "key": "tyre-technician",
+          "label": "Vulkanizer",
+          "image": "mojmajstor-hrvatska-vulkanizer-pretraga-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-vulkanizer-pretraga-majstora-320.webp",
+          "href": "/slovenija/kategorije/vulkanizer"
+        },
+        {
+          "key": "car-painter",
+          "label": "Avtoličar",
+          "image": "mojmajstor-hrvatska-autolakirer-1024.webp",
+          "small": "mojmajstor-hrvatska-autolakirer-320.webp",
+          "href": "/slovenija/kategorije/avtolicar"
+        },
+        {
+          "key": "car-polishing",
+          "label": "Poliranje automobila",
+          "image": "mojmajstor-hrvatska-poliranje-automobila-1024.webp",
+          "small": "mojmajstor-hrvatska-poliranje-automobila-320.webp",
+          "href": "/slovenija/kategorije/avtokozmetika-in-avtopralnica"
+        },
+        {
+          "key": "exhaust-repair",
+          "label": "Popravka auspuha",
+          "image": "mojmajstor-hrvatska-popravka-auspuha-1024.webp",
+          "small": "mojmajstor-hrvatska-popravka-auspuha-320.webp",
+          "href": "/slovenija/kategorije/avtomehanik"
+        },
+        {
+          "key": "bodywork",
+          "label": "Avtoklepar",
+          "image": "mojmajstor-hrvatska-autolimar-1024.webp",
+          "small": "mojmajstor-hrvatska-autolimar-320.webp",
+          "href": "/slovenija/kategorije/avtoklepar"
+        },
+        {
+          "key": "auto-electrician",
+          "label": "Avtoelektričar",
+          "image": "mojmajstor-hrvatska-autoelektricar-1024.webp",
+          "small": "mojmajstor-hrvatska-autoelektricar-320.webp",
+          "href": "/slovenija/kategorije/avtoelektricar"
+        },
+        {
+          "key": "windscreen",
+          "label": "Popravilo avtomobilskih stekel in vetrobranskih stekel",
+          "image": "mojmajstor-hrvatska-popravka-i-zamena-auto-stakala-1024.webp",
+          "small": "mojmajstor-hrvatska-popravka-i-zamena-auto-stakala-320.webp",
+          "href": "/slovenija/kategorije/popravilo-avtomobilskih-stekel-in-vetrobranskih-stekel"
+        }
+      ],
+      "services": [
+        {
+          "key": "nurse",
+          "label": "Oskrba in nega",
+          "image": "mojmajstor-hrvatska-nega-i-pomoc-u-kuci-1024.webp",
+          "small": "mojmajstor-hrvatska-nega-i-pomoc-u-kuci-320.webp",
+          "href": "/slovenija/kategorije/oskrba-in-nega"
+        },
+        {
+          "key": "accountant",
+          "label": "Računovodja in davčni svetovalec",
+          "image": "mojmajstor-hrvatska-racunovodja-i-poreski-savetnik-1024.webp",
+          "small": "mojmajstor-hrvatska-racunovodja-i-poreski-savetnik-320.webp",
+          "href": "/slovenija/kategorije/racunovodja-in-davcni-svetovalec"
+        },
+        {
+          "key": "babysitter",
+          "label": "Varstvo otrok",
+          "image": "mojmajstor-hrvatska-bebisiter-i-cuvanje-dece-pretraga-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-bebisiter-i-cuvanje-dece-pretraga-majstora-320.webp",
+          "href": "/slovenija/kategorije/varstvo-otrok"
+        },
+        {
+          "key": "dog-sitter",
+          "label": "Sprehajanje in varstvo hišnih ljubljenčkov",
+          "image": "mojmajstor-hrvatska-setanje-i-cuvanje-kucnih-ljubimaca-pretraga-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-setanje-i-cuvanje-kucnih-ljubimaca-pretraga-majstora-320.webp",
+          "href": "/slovenija/kategorije/sprehajanje-in-varstvo-hisnih-ljubljenckov"
+        },
+        {
+          "key": "paint-shop",
+          "label": "Prodavnica boja",
+          "image": "mojmajstor-hrvatska-prodavnica-boja-1024.webp",
+          "small": "mojmajstor-hrvatska-prodavnica-boja-320.webp",
+          "href": "/slovenija/kategorije/trgovine-in-maloprodaja"
+        },
+        {
+          "key": "florist",
+          "label": "Cvetličarstvo in cvetličarna",
+          "image": "mojmajstor-hrvatska-cvecar-i-cvecara-1024.webp",
+          "small": "mojmajstor-hrvatska-cvecar-i-cvecara-320.webp",
+          "href": "/slovenija/kategorije/cvetlicarstvo-in-cvetlicarna"
+        },
+        {
+          "key": "hairdresser",
+          "label": "Frizer",
+          "image": "mojmajstor-hrvatska-frizer-1024.webp",
+          "small": "mojmajstor-hrvatska-frizer-320.webp",
+          "href": "/slovenija/kategorije/frizer"
+        },
+        {
+          "key": "manicurist",
+          "label": "Maniker / manikerka",
+          "image": "mojmajstor-hrvatska-manikir-i-nega-noktiju-1024.webp",
+          "small": "mojmajstor-hrvatska-manikir-i-nega-noktiju-320.webp",
+          "href": "/slovenija/kategorije/maniker-manikerka"
+        }
+      ]
+    },
+    "me": {
+      "home": [
+        {
+          "key": "electrician",
+          "label": "Električar",
+          "image": "mojmajstor-hrvatska-elektricar-1024.webp",
+          "small": "mojmajstor-hrvatska-elektricar-320.webp",
+          "href": "/crna-gora/zanati/elektricar"
+        },
+        {
+          "key": "plumber",
+          "label": "Vodoinstalater, gasni i sistemi grijanja",
+          "image": "mojmajstor-hrvatska-vodoinstalater-gasni-i-grejni-sistemi-1024.webp",
+          "small": "mojmajstor-hrvatska-vodoinstalater-gasni-i-grejni-sistemi-320.webp",
+          "href": "/crna-gora/zanati/vodoinstalater-gasni-i-sistemi-grijanja"
+        },
+        {
+          "key": "painter",
+          "label": "Moler, farbar i tapetar",
+          "image": "mojmajstor-hrvatska-moler-farbar-i-tapetar-pretraga-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-moler-farbar-i-tapetar-pretraga-majstora-320.webp",
+          "href": "/crna-gora/zanati/moler-farbar-i-tapetar"
+        },
+        {
+          "key": "tiler",
+          "label": "Keramičar i podopolagač",
+          "image": "mojmajstor-hrvatska-keramicar-i-podopolagac-pretraga-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-keramicar-i-podopolagac-pretraga-majstora-320.webp",
+          "href": "/crna-gora/zanati/keramicar-i-podopolagac"
+        },
+        {
+          "key": "mason",
+          "label": "Zidar",
+          "image": "mojmajstor-hrvatska-zidar-1024.webp",
+          "small": "mojmajstor-hrvatska-zidar-320.webp",
+          "href": "/crna-gora/zanati/zidar"
+        },
+        {
+          "key": "carpenter",
+          "label": "Stolar",
+          "image": "mojmajstor-hrvatska-stolar-1024.webp",
+          "small": "mojmajstor-hrvatska-stolar-320.webp",
+          "href": "/crna-gora/zanati/stolar"
+        },
+        {
+          "key": "air-conditioning",
+          "label": "Ugradnja klima-uređaja i ventilacija",
+          "image": "mojmajstor-hrvatska-ugradnja-klima-uredjaja-i-ventilacija-1024.webp",
+          "small": "mojmajstor-hrvatska-ugradnja-klima-uredjaja-i-ventilacija-320.webp",
+          "href": "/crna-gora/zanati/ugradnja-klima-uredaja-i-ventilacija"
+        },
+        {
+          "key": "roofer",
+          "label": "Krovopokrivač",
+          "image": "mojmajstor-hrvatska-krovopokrivac-1024.webp",
+          "small": "mojmajstor-hrvatska-krovopokrivac-320.webp",
+          "href": "/crna-gora/zanati/krovopokrivac"
+        }
+      ],
+      "auto": [
+        {
+          "key": "auto-mechanic",
+          "label": "Automehaničar",
+          "image": "mojmajstor-hrvatska-automehanicar-pretraga-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-automehanicar-pretraga-majstora-320.webp",
+          "href": "/crna-gora/zanati/automehanicar"
+        },
+        {
+          "key": "tyre-technician",
+          "label": "Vulkanizer",
+          "image": "mojmajstor-hrvatska-vulkanizer-pretraga-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-vulkanizer-pretraga-majstora-320.webp",
+          "href": "/crna-gora/zanati/vulkanizer"
+        },
+        {
+          "key": "car-painter",
+          "label": "Autolakirer",
+          "image": "mojmajstor-hrvatska-autolakirer-1024.webp",
+          "small": "mojmajstor-hrvatska-autolakirer-320.webp",
+          "href": "/crna-gora/zanati/autolakirer"
+        },
+        {
+          "key": "car-polishing",
+          "label": "Poliranje automobila",
+          "image": "mojmajstor-hrvatska-poliranje-automobila-1024.webp",
+          "small": "mojmajstor-hrvatska-poliranje-automobila-320.webp",
+          "href": "/crna-gora/zanati/autokozmetika-i-pranje-vozila"
+        },
+        {
+          "key": "exhaust-repair",
+          "label": "Popravka auspuha",
+          "image": "mojmajstor-hrvatska-popravka-auspuha-1024.webp",
+          "small": "mojmajstor-hrvatska-popravka-auspuha-320.webp",
+          "href": "/crna-gora/zanati/automehanicar"
+        },
+        {
+          "key": "bodywork",
+          "label": "Autolimar",
+          "image": "mojmajstor-hrvatska-autolimar-1024.webp",
+          "small": "mojmajstor-hrvatska-autolimar-320.webp",
+          "href": "/crna-gora/zanati/autolimar"
+        },
+        {
+          "key": "auto-electrician",
+          "label": "Autoelektričar",
+          "image": "mojmajstor-hrvatska-autoelektricar-1024.webp",
+          "small": "mojmajstor-hrvatska-autoelektricar-320.webp",
+          "href": "/crna-gora/zanati/autoelektricar"
+        },
+        {
+          "key": "windscreen",
+          "label": "Popravka i zamjena auto-stakala",
+          "image": "mojmajstor-hrvatska-popravka-i-zamena-auto-stakala-1024.webp",
+          "small": "mojmajstor-hrvatska-popravka-i-zamena-auto-stakala-320.webp",
+          "href": "/crna-gora/zanati/popravka-i-zamjena-auto-stakala"
+        }
+      ],
+      "services": [
+        {
+          "key": "nurse",
+          "label": "Njega i pomoć u kući",
+          "image": "mojmajstor-hrvatska-nega-i-pomoc-u-kuci-1024.webp",
+          "small": "mojmajstor-hrvatska-nega-i-pomoc-u-kuci-320.webp",
+          "href": "/crna-gora/zanati/njega-i-pomoc-u-kuci"
+        },
+        {
+          "key": "accountant",
+          "label": "Računovođa i poreski savjetnik",
+          "image": "mojmajstor-hrvatska-racunovodja-i-poreski-savetnik-1024.webp",
+          "small": "mojmajstor-hrvatska-racunovodja-i-poreski-savetnik-320.webp",
+          "href": "/crna-gora/zanati/racunovoda-i-poreski-savjetnik"
+        },
+        {
+          "key": "babysitter",
+          "label": "Bebisiter i čuvanje djece",
+          "image": "mojmajstor-hrvatska-bebisiter-i-cuvanje-dece-pretraga-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-bebisiter-i-cuvanje-dece-pretraga-majstora-320.webp",
+          "href": "/crna-gora/zanati/bebisiter-i-cuvanje-djece"
+        },
+        {
+          "key": "dog-sitter",
+          "label": "Šetanje i čuvanje kućnih ljubimaca",
+          "image": "mojmajstor-hrvatska-setanje-i-cuvanje-kucnih-ljubimaca-pretraga-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-setanje-i-cuvanje-kucnih-ljubimaca-pretraga-majstora-320.webp",
+          "href": "/crna-gora/zanati/setanje-i-cuvanje-kucnih-ljubimaca"
+        },
+        {
+          "key": "paint-shop",
+          "label": "Prodavnica boja",
+          "image": "mojmajstor-hrvatska-prodavnica-boja-1024.webp",
+          "small": "mojmajstor-hrvatska-prodavnica-boja-320.webp",
+          "href": "/crna-gora/zanati/male-prodavnice-i-maloprodaja"
+        },
+        {
+          "key": "florist",
+          "label": "Cvjećar i cvjećara",
+          "image": "mojmajstor-hrvatska-cvecar-i-cvecara-1024.webp",
+          "small": "mojmajstor-hrvatska-cvecar-i-cvecara-320.webp",
+          "href": "/crna-gora/zanati/cvjecar-i-cvjecara"
+        },
+        {
+          "key": "hairdresser",
+          "label": "Frizer",
+          "image": "mojmajstor-hrvatska-frizer-1024.webp",
+          "small": "mojmajstor-hrvatska-frizer-320.webp",
+          "href": "/crna-gora/zanati/frizer"
+        },
+        {
+          "key": "manicurist",
+          "label": "Manikir i njega noktiju",
+          "image": "mojmajstor-hrvatska-manikir-i-nega-noktiju-1024.webp",
+          "small": "mojmajstor-hrvatska-manikir-i-nega-noktiju-320.webp",
+          "href": "/crna-gora/zanati/manikir-i-njega-noktiju"
+        }
+      ]
+    },
+    "mk": {
+      "home": [
+        {
+          "key": "electrician",
+          "label": "Електричар",
+          "image": "mojmajstor-hrvatska-elektricar-1024.webp",
+          "small": "mojmajstor-hrvatska-elektricar-320.webp",
+          "href": "/makedonija/zanati/elektricar"
+        },
+        {
+          "key": "plumber",
+          "label": "Водоводџија, гасни и грејни системи",
+          "image": "mojmajstor-hrvatska-vodoinstalater-gasni-i-grejni-sistemi-1024.webp",
+          "small": "mojmajstor-hrvatska-vodoinstalater-gasni-i-grejni-sistemi-320.webp",
+          "href": "/makedonija/zanati/vodovoddzija-gasni-i-grejni-sistemi"
+        },
+        {
+          "key": "painter",
+          "label": "Молер, фарбар и тапетар",
+          "image": "mojmajstor-hrvatska-moler-farbar-i-tapetar-pretraga-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-moler-farbar-i-tapetar-pretraga-majstora-320.webp",
+          "href": "/makedonija/zanati/moler-farbar-i-tapetar"
+        },
+        {
+          "key": "tiler",
+          "label": "Керамичар и поставувач на подни облоги",
+          "image": "mojmajstor-hrvatska-keramicar-i-podopolagac-pretraga-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-keramicar-i-podopolagac-pretraga-majstora-320.webp",
+          "href": "/makedonija/zanati/keramicar-i-postavuvac-na-podni-oblogi"
+        },
+        {
+          "key": "mason",
+          "label": "Ѕидар",
+          "image": "mojmajstor-hrvatska-zidar-1024.webp",
+          "small": "mojmajstor-hrvatska-zidar-320.webp",
+          "href": "/makedonija/zanati/dzidar"
+        },
+        {
+          "key": "carpenter",
+          "label": "Столар",
+          "image": "mojmajstor-hrvatska-stolar-1024.webp",
+          "small": "mojmajstor-hrvatska-stolar-320.webp",
+          "href": "/makedonija/zanati/stolar"
+        },
+        {
+          "key": "air-conditioning",
+          "label": "Монтажа на клима-уреди и вентилација",
+          "image": "mojmajstor-hrvatska-ugradnja-klima-uredjaja-i-ventilacija-1024.webp",
+          "small": "mojmajstor-hrvatska-ugradnja-klima-uredjaja-i-ventilacija-320.webp",
+          "href": "/makedonija/zanati/montaza-na-klima-uredi-i-ventilacija"
+        },
+        {
+          "key": "roofer",
+          "label": "Покривач на покриви",
+          "image": "mojmajstor-hrvatska-krovopokrivac-1024.webp",
+          "small": "mojmajstor-hrvatska-krovopokrivac-320.webp",
+          "href": "/makedonija/zanati/pokrivac-na-pokrivi"
+        }
+      ],
+      "auto": [
+        {
+          "key": "auto-mechanic",
+          "label": "Автомеханичар",
+          "image": "mojmajstor-hrvatska-automehanicar-pretraga-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-automehanicar-pretraga-majstora-320.webp",
+          "href": "/makedonija/zanati/avtomehanicar"
+        },
+        {
+          "key": "tyre-technician",
+          "label": "Вулканизер",
+          "image": "mojmajstor-hrvatska-vulkanizer-pretraga-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-vulkanizer-pretraga-majstora-320.webp",
+          "href": "/makedonija/zanati/vulkanizer"
+        },
+        {
+          "key": "car-painter",
+          "label": "Автолакер",
+          "image": "mojmajstor-hrvatska-autolakirer-1024.webp",
+          "small": "mojmajstor-hrvatska-autolakirer-320.webp",
+          "href": "/makedonija/zanati/avtolaker"
+        },
+        {
+          "key": "car-polishing",
+          "label": "Полирање аутомобила",
+          "image": "mojmajstor-hrvatska-poliranje-automobila-1024.webp",
+          "small": "mojmajstor-hrvatska-poliranje-automobila-320.webp",
+          "href": "/makedonija/zanati/avtokozmetika-i-perenje-vozila"
+        },
+        {
+          "key": "exhaust-repair",
+          "label": "Поправка ауспуха",
+          "image": "mojmajstor-hrvatska-popravka-auspuha-1024.webp",
+          "small": "mojmajstor-hrvatska-popravka-auspuha-320.webp",
+          "href": "/makedonija/zanati/avtomehanicar"
+        },
+        {
+          "key": "bodywork",
+          "label": "Автолимар",
+          "image": "mojmajstor-hrvatska-autolimar-1024.webp",
+          "small": "mojmajstor-hrvatska-autolimar-320.webp",
+          "href": "/makedonija/zanati/avtolimar"
+        },
+        {
+          "key": "auto-electrician",
+          "label": "Автоелектричар",
+          "image": "mojmajstor-hrvatska-autoelektricar-1024.webp",
+          "small": "mojmajstor-hrvatska-autoelektricar-320.webp",
+          "href": "/makedonija/zanati/avtoelektricar"
+        },
+        {
+          "key": "windscreen",
+          "label": "Поправка и замена на авто-стакла",
+          "image": "mojmajstor-hrvatska-popravka-i-zamena-auto-stakala-1024.webp",
+          "small": "mojmajstor-hrvatska-popravka-i-zamena-auto-stakala-320.webp",
+          "href": "/makedonija/zanati/popravka-i-zamena-na-avto-stakla"
+        }
+      ],
+      "services": [
+        {
+          "key": "nurse",
+          "label": "Нега и помош во домот",
+          "image": "mojmajstor-hrvatska-nega-i-pomoc-u-kuci-1024.webp",
+          "small": "mojmajstor-hrvatska-nega-i-pomoc-u-kuci-320.webp",
+          "href": "/makedonija/zanati/nega-i-pomos-vo-domot"
+        },
+        {
+          "key": "accountant",
+          "label": "Сметководител и даночен советник",
+          "image": "mojmajstor-hrvatska-racunovodja-i-poreski-savetnik-1024.webp",
+          "small": "mojmajstor-hrvatska-racunovodja-i-poreski-savetnik-320.webp",
+          "href": "/makedonija/zanati/smetkovoditel-i-danocen-sovetnik"
+        },
+        {
+          "key": "babysitter",
+          "label": "Бејбиситер и чување деца",
+          "image": "mojmajstor-hrvatska-bejbisiter-i-cuvanje-dece-pretraga-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-bejbisiter-i-cuvanje-dece-pretraga-majstora-320.webp",
+          "href": "/makedonija/zanati/bejbisiter-i-cuvanje-deca"
+        },
+        {
+          "key": "dog-sitter",
+          "label": "Шетање и чување домашни миленици",
+          "image": "mojmajstor-hrvatska-setanje-i-cuvanje-kucnih-ljubimaca-pretraga-majstora-1024.webp",
+          "small": "mojmajstor-hrvatska-setanje-i-cuvanje-kucnih-ljubimaca-pretraga-majstora-320.webp",
+          "href": "/makedonija/zanati/setanje-i-cuvanje-domasni-milenici"
+        },
+        {
+          "key": "paint-shop",
+          "label": "Продавница боја",
+          "image": "mojmajstor-hrvatska-prodavnica-boja-1024.webp",
+          "small": "mojmajstor-hrvatska-prodavnica-boja-320.webp",
+          "href": "/makedonija/zanati/mali-prodavnici-i-maloprodazba"
+        },
+        {
+          "key": "florist",
+          "label": "Цвеќар и цвеќарница",
+          "image": "mojmajstor-hrvatska-cvecar-i-cvecara-1024.webp",
+          "small": "mojmajstor-hrvatska-cvecar-i-cvecara-320.webp",
+          "href": "/makedonija/zanati/cvekjar-i-cvekjarnica"
+        },
+        {
+          "key": "hairdresser",
+          "label": "Фризер",
+          "image": "mojmajstor-hrvatska-frizer-1024.webp",
+          "small": "mojmajstor-hrvatska-frizer-320.webp",
+          "href": "/makedonija/zanati/frizer"
+        },
+        {
+          "key": "manicurist",
+          "label": "Маникир и нега на нокти",
+          "image": "mojmajstor-hrvatska-manikir-i-nega-noktiju-1024.webp",
+          "small": "mojmajstor-hrvatska-manikir-i-nega-noktiju-320.webp",
+          "href": "/makedonija/zanati/manikir-i-nega-na-nokti"
+        }
+      ]
+    }
+  },
+  "freshAssets": [
+    "mojmajstor-hrvatska-automehanicar-pretraga-majstora-1024.webp",
+    "mojmajstor-hrvatska-automehanicar-pretraga-majstora-320.webp",
+    "mojmajstor-hrvatska-automehanicar-trazenje-majstora-1024.webp",
+    "mojmajstor-hrvatska-automehanicar-trazenje-majstora-320.webp",
+    "mojmajstor-hrvatska-bebisiter-i-cuvanje-dece-pretraga-majstora-1024.webp",
+    "mojmajstor-hrvatska-bebisiter-i-cuvanje-dece-pretraga-majstora-320.webp",
+    "mojmajstor-hrvatska-bejbisiter-i-cuvanje-dece-pretraga-majstora-1024.webp",
+    "mojmajstor-hrvatska-bejbisiter-i-cuvanje-dece-pretraga-majstora-320.webp",
+    "mojmajstor-hrvatska-cuvanje-djece-trazenje-majstora-1024.webp",
+    "mojmajstor-hrvatska-cuvanje-djece-trazenje-majstora-320.webp",
+    "mojmajstor-hrvatska-keramicar-i-podopolagac-pretraga-majstora-1024.webp",
+    "mojmajstor-hrvatska-keramicar-i-podopolagac-pretraga-majstora-320.webp",
+    "mojmajstor-hrvatska-moler-farbar-i-tapetar-pretraga-majstora-1024.webp",
+    "mojmajstor-hrvatska-moler-farbar-i-tapetar-pretraga-majstora-320.webp",
+    "mojmajstor-hrvatska-polagac-podnih-i-zidnih-obloga-trazenje-majstora-1024.webp",
+    "mojmajstor-hrvatska-polagac-podnih-i-zidnih-obloga-trazenje-majstora-320.webp",
+    "mojmajstor-hrvatska-setanje-i-cuvanje-kucnih-ljubimaca-pretraga-majstora-1024.webp",
+    "mojmajstor-hrvatska-setanje-i-cuvanje-kucnih-ljubimaca-pretraga-majstora-320.webp",
+    "mojmajstor-hrvatska-setanje-i-cuvanje-kucnih-ljubimaca-trazenje-majstora-1024.webp",
+    "mojmajstor-hrvatska-setanje-i-cuvanje-kucnih-ljubimaca-trazenje-majstora-320.webp",
+    "mojmajstor-hrvatska-soboslikar-i-licilac-tapetar-trazenje-majstora-1024.webp",
+    "mojmajstor-hrvatska-soboslikar-i-licilac-tapetar-trazenje-majstora-320.webp",
+    "mojmajstor-hrvatska-vulkanizer-pretraga-majstora-1024.webp",
+    "mojmajstor-hrvatska-vulkanizer-pretraga-majstora-320.webp",
+    "mojmajstor-hrvatska-vulkanizer-trazenje-majstora-1024.webp",
+    "mojmajstor-hrvatska-vulkanizer-trazenje-majstora-320.webp"
+  ]
 }

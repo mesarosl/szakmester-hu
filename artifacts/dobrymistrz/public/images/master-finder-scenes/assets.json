@@ -16,5 +16,199 @@
     "width": 1021,
     "height": 582,
     "small": "dobrymistrz-polska-kwiaciarnia-sklep-farby-opieka-640.webp"
-  }
+  },
+  "trades": {
+    "home": [
+      {
+        "key": "electrician",
+        "label": "Elektryk",
+        "image": "dobrymistrz-polska-elektryk-1024.webp",
+        "small": "dobrymistrz-polska-elektryk-320.webp",
+        "href": "/kategorie/elektryk"
+      },
+      {
+        "key": "plumber",
+        "label": "Instalator wodno-gazowo-grzewczy i technika instalacyjna",
+        "image": "dobrymistrz-polska-instalator-wodno-gazowo-grzewczy-i-technika-instalacyjna-1024.webp",
+        "small": "dobrymistrz-polska-instalator-wodno-gazowo-grzewczy-i-technika-instalacyjna-320.webp",
+        "href": "/kategorie/instalator-wodno-gazowo-grzewczy-i-technika-instalacyjna"
+      },
+      {
+        "key": "painter",
+        "label": "Malarz, lakiernik i tapeciarz",
+        "image": "dobrymistrz-polska-malarz-lakiernik-i-tapeciarz-wyszukiwarka-fachowcow-1024.webp",
+        "small": "dobrymistrz-polska-malarz-lakiernik-i-tapeciarz-wyszukiwarka-fachowcow-320.webp",
+        "href": "/kategorie/malarz-lakiernik-i-tapeciarz"
+      },
+      {
+        "key": "tiler",
+        "label": "Układanie podłóg i okładzin",
+        "image": "dobrymistrz-polska-ukladanie-podlog-i-okladzin-wyszukiwarka-fachowcow-1024.webp",
+        "small": "dobrymistrz-polska-ukladanie-podlog-i-okladzin-wyszukiwarka-fachowcow-320.webp",
+        "href": "/kategorie/ukladanie-podlog-i-okladzin"
+      },
+      {
+        "key": "mason",
+        "label": "Murarz",
+        "image": "dobrymistrz-polska-murarz-1024.webp",
+        "small": "dobrymistrz-polska-murarz-320.webp",
+        "href": "/kategorie/murarz"
+      },
+      {
+        "key": "carpenter",
+        "label": "Stolarz",
+        "image": "dobrymistrz-polska-stolarz-1024.webp",
+        "small": "dobrymistrz-polska-stolarz-320.webp",
+        "href": "/kategorie/stolarz"
+      },
+      {
+        "key": "air-conditioning",
+        "label": "Montaż klimatyzacji i wentylacja",
+        "image": "dobrymistrz-polska-montaz-klimatyzacji-i-wentylacja-1024.webp",
+        "small": "dobrymistrz-polska-montaz-klimatyzacji-i-wentylacja-320.webp",
+        "href": "/kategorie/montaz-klimatyzacji-i-wentylacja"
+      },
+      {
+        "key": "roofer",
+        "label": "Dekarz",
+        "image": "dobrymistrz-polska-dekarz-1024.webp",
+        "small": "dobrymistrz-polska-dekarz-320.webp",
+        "href": "/kategorie/dekarz"
+      }
+    ],
+    "auto": [
+      {
+        "key": "auto-mechanic",
+        "label": "Mechanik samochodowy",
+        "image": "dobrymistrz-polska-mechanik-samochodowy-wyszukiwarka-fachowcow-1024.webp",
+        "small": "dobrymistrz-polska-mechanik-samochodowy-wyszukiwarka-fachowcow-320.webp",
+        "href": "/kategorie/mechanik-samochodowy"
+      },
+      {
+        "key": "tyre-technician",
+        "label": "Wulkanizator",
+        "image": "dobrymistrz-polska-wulkanizator-wyszukiwarka-fachowcow-1024.webp",
+        "small": "dobrymistrz-polska-wulkanizator-wyszukiwarka-fachowcow-320.webp",
+        "href": "/kategorie/wulkanizator"
+      },
+      {
+        "key": "car-painter",
+        "label": "Lakiernik samochodowy",
+        "image": "dobrymistrz-polska-lakiernik-samochodowy-1024.webp",
+        "small": "dobrymistrz-polska-lakiernik-samochodowy-320.webp",
+        "href": "/kategorie/lakiernik-samochodowy"
+      },
+      {
+        "key": "car-polishing",
+        "label": "Polerowanie samochodu",
+        "image": "dobrymistrz-polska-polerowanie-samochodu-1024.webp",
+        "small": "dobrymistrz-polska-polerowanie-samochodu-320.webp",
+        "href": "/kategorie/kosmetyka-samochodowa-i-myjnia-samochodowa"
+      },
+      {
+        "key": "exhaust-repair",
+        "label": "Naprawa układu wydechowego",
+        "image": "dobrymistrz-polska-naprawa-ukladu-wydechowego-1024.webp",
+        "small": "dobrymistrz-polska-naprawa-ukladu-wydechowego-320.webp",
+        "href": "/kategorie/mechanik-samochodowy"
+      },
+      {
+        "key": "bodywork",
+        "label": "Blacharz samochodowy",
+        "image": "dobrymistrz-polska-blacharz-samochodowy-1024.webp",
+        "small": "dobrymistrz-polska-blacharz-samochodowy-320.webp",
+        "href": "/kategorie/blacharz-samochodowy"
+      },
+      {
+        "key": "auto-electrician",
+        "label": "Elektryk samochodowy",
+        "image": "dobrymistrz-polska-elektryk-samochodowy-1024.webp",
+        "small": "dobrymistrz-polska-elektryk-samochodowy-320.webp",
+        "href": "/kategorie/elektryk-samochodowy"
+      },
+      {
+        "key": "windscreen",
+        "label": "Naprawa szyb samochodowych i przedniej szyby",
+        "image": "dobrymistrz-polska-naprawa-szyb-samochodowych-i-przedniej-szyby-1024.webp",
+        "small": "dobrymistrz-polska-naprawa-szyb-samochodowych-i-przedniej-szyby-320.webp",
+        "href": "/kategorie/naprawa-szyb-samochodowych-i-przedniej-szyby"
+      }
+    ],
+    "services": [
+      {
+        "key": "nurse",
+        "label": "Opiekun i pielęgniarz",
+        "image": "dobrymistrz-polska-opiekun-i-pielegniarz-1024.webp",
+        "small": "dobrymistrz-polska-opiekun-i-pielegniarz-320.webp",
+        "href": "/kategorie/opiekun-i-pielegniarz"
+      },
+      {
+        "key": "accountant",
+        "label": "Księgowy i doradca podatkowy",
+        "image": "dobrymistrz-polska-ksiegowy-i-doradca-podatkowy-1024.webp",
+        "small": "dobrymistrz-polska-ksiegowy-i-doradca-podatkowy-320.webp",
+        "href": "/kategorie/ksiegowy-i-doradca-podatkowy"
+      },
+      {
+        "key": "babysitter",
+        "label": "Niania i opieka nad dziećmi",
+        "image": "dobrymistrz-polska-niania-i-opieka-nad-dziecmi-wyszukiwarka-fachowcow-1024.webp",
+        "small": "dobrymistrz-polska-niania-i-opieka-nad-dziecmi-wyszukiwarka-fachowcow-320.webp",
+        "href": "/kategorie/niania-i-opieka-nad-dziecmi"
+      },
+      {
+        "key": "dog-sitter",
+        "label": "Wyprowadzanie i opieka nad zwierzętami",
+        "image": "dobrymistrz-polska-wyprowadzanie-i-opieka-nad-zwierzetami-wyszukiwarka-fachowcow-1024.webp",
+        "small": "dobrymistrz-polska-wyprowadzanie-i-opieka-nad-zwierzetami-wyszukiwarka-fachowcow-320.webp",
+        "href": "/kategorie/wyprowadzanie-i-opieka-nad-zwierzetami"
+      },
+      {
+        "key": "paint-shop",
+        "label": "Sklep z farbami",
+        "image": "dobrymistrz-polska-sklep-z-farbami-1024.webp",
+        "small": "dobrymistrz-polska-sklep-z-farbami-320.webp",
+        "href": "/kategorie/maly-sklep-i-handel-detaliczny"
+      },
+      {
+        "key": "florist",
+        "label": "Florysta i sklep z kwiatami",
+        "image": "dobrymistrz-polska-florysta-i-sklep-z-kwiatami-1024.webp",
+        "small": "dobrymistrz-polska-florysta-i-sklep-z-kwiatami-320.webp",
+        "href": "/kategorie/florysta-i-sklep-z-kwiatami"
+      },
+      {
+        "key": "hairdresser",
+        "label": "Fryzjer",
+        "image": "dobrymistrz-polska-fryzjer-1024.webp",
+        "small": "dobrymistrz-polska-fryzjer-320.webp",
+        "href": "/kategorie/fryzjer"
+      },
+      {
+        "key": "manicurist",
+        "label": "Manikiur i pielęgnacja paznokci",
+        "image": "dobrymistrz-polska-manikiur-i-pielegnacja-paznokci-1024.webp",
+        "small": "dobrymistrz-polska-manikiur-i-pielegnacja-paznokci-320.webp",
+        "href": "/kategorie/manikiur-i-pielegnacja-paznokci"
+      }
+    ]
+  },
+  "rotationSeconds": {
+    "trade": 5,
+    "group": 40
+  },
+  "freshAssets": [
+    "dobrymistrz-polska-malarz-lakiernik-i-tapeciarz-wyszukiwarka-fachowcow-1024.webp",
+    "dobrymistrz-polska-malarz-lakiernik-i-tapeciarz-wyszukiwarka-fachowcow-320.webp",
+    "dobrymistrz-polska-mechanik-samochodowy-wyszukiwarka-fachowcow-1024.webp",
+    "dobrymistrz-polska-mechanik-samochodowy-wyszukiwarka-fachowcow-320.webp",
+    "dobrymistrz-polska-niania-i-opieka-nad-dziecmi-wyszukiwarka-fachowcow-1024.webp",
+    "dobrymistrz-polska-niania-i-opieka-nad-dziecmi-wyszukiwarka-fachowcow-320.webp",
+    "dobrymistrz-polska-ukladanie-podlog-i-okladzin-wyszukiwarka-fachowcow-1024.webp",
+    "dobrymistrz-polska-ukladanie-podlog-i-okladzin-wyszukiwarka-fachowcow-320.webp",
+    "dobrymistrz-polska-wulkanizator-wyszukiwarka-fachowcow-1024.webp",
+    "dobrymistrz-polska-wulkanizator-wyszukiwarka-fachowcow-320.webp",
+    "dobrymistrz-polska-wyprowadzanie-i-opieka-nad-zwierzetami-wyszukiwarka-fachowcow-1024.webp",
+    "dobrymistrz-polska-wyprowadzanie-i-opieka-nad-zwierzetami-wyszukiwarka-fachowcow-320.webp"
+  ]
 }

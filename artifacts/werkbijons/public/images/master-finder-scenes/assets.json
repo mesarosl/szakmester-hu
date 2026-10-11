@@ -16,5 +16,199 @@
     "width": 1021,
     "height": 582,
     "small": "werkbijons-nederland-bloemenwinkel-verfwinkel-zorg-640.webp"
-  }
+  },
+  "trades": {
+    "home": [
+      {
+        "key": "electrician",
+        "label": "Elektricien",
+        "image": "werkbijons-nederland-elektricien-1024.webp",
+        "small": "werkbijons-nederland-elektricien-320.webp",
+        "href": "/categorieen/elektricien"
+      },
+      {
+        "key": "plumber",
+        "label": "Loodgieter, gastechnicus, verwarmingsmonteur en installatietechniek",
+        "image": "werkbijons-nederland-loodgieter-gastechnicus-verwarmingsmonteur-en-installatietechniek-1024.webp",
+        "small": "werkbijons-nederland-loodgieter-gastechnicus-verwarmingsmonteur-en-installatietechniek-320.webp",
+        "href": "/categorieen/loodgieter-gastechnicus-verwarmingsmonteur-en-installatietechniek"
+      },
+      {
+        "key": "painter",
+        "label": "Schilder en behanger",
+        "image": "werkbijons-nederland-schilder-en-behanger-vakmensen-zoeken-1024.webp",
+        "small": "werkbijons-nederland-schilder-en-behanger-vakmensen-zoeken-320.webp",
+        "href": "/categorieen/schilder-en-behanger"
+      },
+      {
+        "key": "tiler",
+        "label": "Tegelzetter en vloerlegger",
+        "image": "werkbijons-nederland-tegelzetter-en-vloerlegger-vakmensen-zoeken-1024.webp",
+        "small": "werkbijons-nederland-tegelzetter-en-vloerlegger-vakmensen-zoeken-320.webp",
+        "href": "/categorieen/tegelzetter-en-vloerlegger"
+      },
+      {
+        "key": "mason",
+        "label": "Metselaar",
+        "image": "werkbijons-nederland-metselaar-1024.webp",
+        "small": "werkbijons-nederland-metselaar-320.webp",
+        "href": "/categorieen/metselaar"
+      },
+      {
+        "key": "carpenter",
+        "label": "Meubelmaker en timmerman",
+        "image": "werkbijons-nederland-meubelmaker-en-timmerman-1024.webp",
+        "small": "werkbijons-nederland-meubelmaker-en-timmerman-320.webp",
+        "href": "/categorieen/meubelmaker-en-timmerman"
+      },
+      {
+        "key": "air-conditioning",
+        "label": "Installateur van airco en warmtepompen",
+        "image": "werkbijons-nederland-installateur-van-airco-en-warmtepompen-1024.webp",
+        "small": "werkbijons-nederland-installateur-van-airco-en-warmtepompen-320.webp",
+        "href": "/categorieen/installateur-van-airco-en-warmtepompen"
+      },
+      {
+        "key": "roofer",
+        "label": "Dakdekker",
+        "image": "werkbijons-nederland-dakdekker-1024.webp",
+        "small": "werkbijons-nederland-dakdekker-320.webp",
+        "href": "/categorieen/dakdekker"
+      }
+    ],
+    "auto": [
+      {
+        "key": "auto-mechanic",
+        "label": "Automonteur",
+        "image": "werkbijons-nederland-automonteur-vakmensen-zoeken-1024.webp",
+        "small": "werkbijons-nederland-automonteur-vakmensen-zoeken-320.webp",
+        "href": "/categorieen/automonteur"
+      },
+      {
+        "key": "tyre-technician",
+        "label": "Bandenservice",
+        "image": "werkbijons-nederland-bandenservice-vakmensen-zoeken-1024.webp",
+        "small": "werkbijons-nederland-bandenservice-vakmensen-zoeken-320.webp",
+        "href": "/categorieen/bandenservice"
+      },
+      {
+        "key": "car-painter",
+        "label": "Autospuiter",
+        "image": "werkbijons-nederland-autospuiter-1024.webp",
+        "small": "werkbijons-nederland-autospuiter-320.webp",
+        "href": "/categorieen/autospuiter"
+      },
+      {
+        "key": "car-polishing",
+        "label": "Auto polijsten",
+        "image": "werkbijons-nederland-auto-polijsten-1024.webp",
+        "small": "werkbijons-nederland-auto-polijsten-320.webp",
+        "href": "/categorieen/autopoetsbedrijf-en-autowasstraat"
+      },
+      {
+        "key": "exhaust-repair",
+        "label": "Uitlaatreparatie",
+        "image": "werkbijons-nederland-uitlaatreparatie-1024.webp",
+        "small": "werkbijons-nederland-uitlaatreparatie-320.webp",
+        "href": "/categorieen/automonteur"
+      },
+      {
+        "key": "bodywork",
+        "label": "Autoschadehersteller en plaatwerker",
+        "image": "werkbijons-nederland-autoschadehersteller-en-plaatwerker-1024.webp",
+        "small": "werkbijons-nederland-autoschadehersteller-en-plaatwerker-320.webp",
+        "href": "/categorieen/autoschadehersteller-en-plaatwerker"
+      },
+      {
+        "key": "auto-electrician",
+        "label": "Autotechnicus voor auto-elektra",
+        "image": "werkbijons-nederland-autotechnicus-voor-auto-elektra-1024.webp",
+        "small": "werkbijons-nederland-autotechnicus-voor-auto-elektra-320.webp",
+        "href": "/categorieen/autotechnicus-voor-auto-elektra"
+      },
+      {
+        "key": "windscreen",
+        "label": "Autoschadehersteller voor glas en ruiten",
+        "image": "werkbijons-nederland-autoschadehersteller-voor-glas-en-ruiten-1024.webp",
+        "small": "werkbijons-nederland-autoschadehersteller-voor-glas-en-ruiten-320.webp",
+        "href": "/categorieen/autoschadehersteller-voor-glas-en-ruiten"
+      }
+    ],
+    "services": [
+      {
+        "key": "nurse",
+        "label": "Zorgverlener en verpleegkundige",
+        "image": "werkbijons-nederland-zorgverlener-en-verpleegkundige-1024.webp",
+        "small": "werkbijons-nederland-zorgverlener-en-verpleegkundige-320.webp",
+        "href": "/categorieen/zorgverlener-en-verpleegkundige"
+      },
+      {
+        "key": "accountant",
+        "label": "Boekhouder en belastingadviseur",
+        "image": "werkbijons-nederland-boekhouder-en-belastingadviseur-1024.webp",
+        "small": "werkbijons-nederland-boekhouder-en-belastingadviseur-320.webp",
+        "href": "/categorieen/boekhouder-en-belastingadviseur"
+      },
+      {
+        "key": "babysitter",
+        "label": "Oppas en kinderopvang aan huis",
+        "image": "werkbijons-nederland-oppas-en-kinderopvang-aan-huis-vakmensen-zoeken-1024.webp",
+        "small": "werkbijons-nederland-oppas-en-kinderopvang-aan-huis-vakmensen-zoeken-320.webp",
+        "href": "/categorieen/oppas-en-kinderopvang-aan-huis"
+      },
+      {
+        "key": "dog-sitter",
+        "label": "Hondenuitlaatservice en dierenoppas",
+        "image": "werkbijons-nederland-hondenuitlaatservice-en-dierenoppas-vakmensen-zoeken-1024.webp",
+        "small": "werkbijons-nederland-hondenuitlaatservice-en-dierenoppas-vakmensen-zoeken-320.webp",
+        "href": "/categorieen/hondenuitlaatservice-en-dierenoppas"
+      },
+      {
+        "key": "paint-shop",
+        "label": "Verfwinkel",
+        "image": "werkbijons-nederland-verfwinkel-1024.webp",
+        "small": "werkbijons-nederland-verfwinkel-320.webp",
+        "href": "/categorieen/winkel-en-detailhandel"
+      },
+      {
+        "key": "florist",
+        "label": "Bloemist en bloemenwinkel",
+        "image": "werkbijons-nederland-bloemist-en-bloemenwinkel-1024.webp",
+        "small": "werkbijons-nederland-bloemist-en-bloemenwinkel-320.webp",
+        "href": "/categorieen/bloemist-en-bloemenwinkel"
+      },
+      {
+        "key": "hairdresser",
+        "label": "Kapper en barbier",
+        "image": "werkbijons-nederland-kapper-en-barbier-1024.webp",
+        "small": "werkbijons-nederland-kapper-en-barbier-320.webp",
+        "href": "/categorieen/kapper-en-barbier"
+      },
+      {
+        "key": "manicurist",
+        "label": "Nagelstylist en manicure",
+        "image": "werkbijons-nederland-nagelstylist-en-manicure-1024.webp",
+        "small": "werkbijons-nederland-nagelstylist-en-manicure-320.webp",
+        "href": "/categorieen/nagelstylist-en-manicure"
+      }
+    ]
+  },
+  "rotationSeconds": {
+    "trade": 5,
+    "group": 40
+  },
+  "freshAssets": [
+    "werkbijons-nederland-automonteur-vakmensen-zoeken-1024.webp",
+    "werkbijons-nederland-automonteur-vakmensen-zoeken-320.webp",
+    "werkbijons-nederland-bandenservice-vakmensen-zoeken-1024.webp",
+    "werkbijons-nederland-bandenservice-vakmensen-zoeken-320.webp",
+    "werkbijons-nederland-hondenuitlaatservice-en-dierenoppas-vakmensen-zoeken-1024.webp",
+    "werkbijons-nederland-hondenuitlaatservice-en-dierenoppas-vakmensen-zoeken-320.webp",
+    "werkbijons-nederland-oppas-en-kinderopvang-aan-huis-vakmensen-zoeken-1024.webp",
+    "werkbijons-nederland-oppas-en-kinderopvang-aan-huis-vakmensen-zoeken-320.webp",
+    "werkbijons-nederland-schilder-en-behanger-vakmensen-zoeken-1024.webp",
+    "werkbijons-nederland-schilder-en-behanger-vakmensen-zoeken-320.webp",
+    "werkbijons-nederland-tegelzetter-en-vloerlegger-vakmensen-zoeken-1024.webp",
+    "werkbijons-nederland-tegelzetter-en-vloerlegger-vakmensen-zoeken-320.webp"
+  ]
 }

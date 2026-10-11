@@ -1,31 +1,52 @@
 # Master-finder slider
 
-Authoritative portable sources are `master-finder-slider.js` and `master-finder-slider.css`. Preview pages load the published copies at `./js/master-finder-slider.js`; the script resolves its stylesheet and artwork relative to that deployed JS URL.
+Authoritative portable sources are `master-finder-slider.js` and `master-finder-slider.css`. The compatibility script mounts separately beside the native React finder and inserts one owned section immediately before its existing search hero. It never moves or recreates search/form nodes. Asset and stylesheet URLs resolve relative to the script URL; preview category links inherit the artifact base path.
 
-## Artwork manifest
+## Trade photography manifest
 
-Required manifest URL: `images/master-finder-scenes/assets.json`, relative to the current site root. It is shared per site and has this shape:
+`images/master-finder-scenes/assets.json` must provide eight approved entries in each group. Every entry has a stable key, localized label, descriptive `.webp` basenames (relative to `images/master-finder-scenes`), and a site-relative native category link:
 
 ```json
 {
+  "trades": {
+    "home": [
+      { "key": "approved-key", "label": "Approved trade label", "image": "approved-large.webp", "small": "approved-small.webp", "href": "/native-category-base/native-slug" }
+    ],
+    "auto": [],
+    "services": []
+  },
+  "tradesByLanguage": {
+    "srLatn": { "home": [], "auto": [], "services": [] },
+    "srCyrl": { "home": [], "auto": [], "services": [] },
+    "hr": { "home": [], "auto": [], "services": [] }
+  },
+  "tradesByRegion": {
+    "at": { "home": [], "auto": [], "services": [] },
+    "de": { "home": [], "auto": [], "services": [] },
+    "rs-lat": { "home": [], "auto": [], "services": [] },
+    "rs-cyr": { "home": [], "auto": [], "services": [] },
+    "hr": { "home": [], "auto": [], "services": [] },
+    "ba": { "home": [], "auto": [], "services": [] },
+    "si": { "home": [], "auto": [], "services": [] },
+    "me": { "home": [], "auto": [], "services": [] },
+    "mk": { "home": [], "auto": [], "services": [] }
+  },
   "home": { "image": "site-home-1536.webp", "small": "site-home-640.webp" },
   "auto": { "image": "site-auto-1536.webp", "small": "site-auto-640.webp" },
   "services": { "image": "site-services-1536.webp", "small": "site-services-640.webp" }
 }
 ```
 
-Use each country's native filenames in its own manifest. Missing or invalid manifests are reported to the console and the slider is skipped; the pre-existing search stays untouched. The large home image is always rendered with `object-fit: contain`, so every cell of its 5-by-2 montage remains visible. Menu thumbnails use cropped previews alongside localized professional-selection guidance. Clicking a group switches the montage without unexpectedly scrolling away.
+The abbreviated arrays above are schema illustrations only; production must use the approved eight-record arrays supplied per site and language. The existing group montage images supply the three persistent category-card photos. Serbian/Croatian overrides are optional; the default `trades` records are used when an override is absent. Italy's established prelaunch state is not activated by this finder update.
 
-## Local sync / regression check
+Optional `tradesByRegion` rotations take precedence over language-level and root trade arrays only when the current pathname or hash begins with a recognized country token. Tokens map as follows: `/at` → `at`, `/de` → `de`, `/srbija` or `/rs-lat` → `rs-lat`, `/rs-cyr` → `rs-cyr`, `/hr` or `/hrvatska` → `hr`, `/bosna` → `ba`, `/slovenija` → `si`, `/crna-gora` → `me`, and `/makedonija` → `mk`. `/sr` and `/rs` select `rs-lat` or `rs-cyr` from the detected Serbian script. A route without a recognized region continues to use `tradesByLanguage`, then root `trades`.
 
-After editing the authoritative files, mirror JS and CSS into each site's `public` tree for its static preview:
+The eight photo selectors rotate every five seconds. After the eighth photo (40 seconds), the next group is selected in home → auto → services → home order. Manual photo or group navigation resets the same five-second clock; hover, keyboard focus, hidden tabs, explicit pause, reduced-motion preference, and page teardown suspend or clean up that clock. Missing or incomplete trade rotations are reported and do not fall back to invented or montage-only trade data. A stale inline montage bootstrap is ignored as a render source; `assets.json` is always fetched so it cannot mask the full rotation manifest.
+
+## Regression check
 
 ```sh
-for site in szakmester fachmeister dobrymistrz masterbun werkbijons mastrolavoro mojmajstor; do
-  cp scripts/master-finder-slider/master-finder-slider.js "artifacts/$site/public/js/master-finder-slider.js"
-  cp scripts/master-finder-slider/master-finder-slider.css "artifacts/$site/public/css/master-finder-slider.css"
-done
 node scripts/master-finder-slider/test.cjs
 ```
 
-The checked-in publish workflow remains the owner of production mirroring. Cheap scope, route, and manifest regression check: `node scripts/master-finder-slider/test.cjs`.
+Only the targeted publishing owner should mirror these sources to the six market previews and production. Do not copy to the unrelated Munkabörze or Kategóriák sliders.

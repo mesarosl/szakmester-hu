@@ -27,7 +27,7 @@
 - [Loopia adminjelszó forgatása](loopia-admin-rotation.md) — korábbi admin PHP-verzió visszatöltése újra érvényessé teheti a régi, nyilvánossá vált jelszót; éles visszaállításnál külön ellenőrzés kell.
 - [Főoldali slider vizuális iránya](home-slider-visual-direction.md) — az öt gyors menüpont mindegyike legyen képes és olvasható; a sötét, függőleges feliratú oszlopok nem feleltek meg.
 - [Kategóriák képes fejléce](category-scenes-direction.md) — a kereső fölött három munka közbeni jelenet; a nagy képen minden kért tevékenység látszódjon.
-- [Szakmesterek képes slidere](master-finder-slider.md) — három meglévő csoport; a tíz otthoni munka egy nagy montázson, állandó logó és tájékoztató képes menü.
+- [Szakmesterek képes slidere](master-finder-slider.md) — jóváhagyott 3×8 szakmakép, 5/40 másodperces váltás; alul három állandó képes főcsoport, meglévő kategóriákra mutató képek.
 - [Vite HTML asset paths](slides-html-asset-paths.md) — HTML-ben a %BASE_URL% kétszeres útvonalat adhat; favicon és webmanifest tényleges kiszolgált URL-jét ellenőrizd.
 - [Loopia útmutatók elrendezése](legacy-guide-layout.md) — éles DOM-ellenőrzés kell; kategóriaoldalon a leírás és a lista előzze meg a kiegészítő útmutatót.
 - [Szakmester regisztráció](registration-role-methods.md) — e-mailes azonosítás, privát piszkozat és csomagfüggő országos adatlap; a publikus aktiválás külön lépés, először csak a magyar folyamat.
@@ -64,6 +64,7 @@
 - [Marketing demo portraits](marketing-demo-portraits.md) — simulated success badges and professional-face grids stay explicitly labeled as examples, never real member activity.
 - [React DOM elrendezési réteg](react-dom-layout-overlays.md) — legacy-bundle mellett a React-elemek szülőjét őrizd meg; az aszinkron frissítés különben teljes lapot törhet.
 - [Prémium piactér katalógusa](premium-shop-catalog-approval.md) — az 5 főcsoport, 49 köztes csoport és 425 termékcsoport jóváhagyott; a jóváhagyás nem élesítés.
+- [Webshop és gépbérlés](webshop-marketplace-rules.md) — tulajdonosi 50/100/200 termékkeret, méret–szín változatok, eladónkénti rendelési lapok és külön bérlési kérelmek.
 - [SOS működési irány](sos-service-scope.md) — kézi megosztás és valódi 60 km-es riasztás együtt; privát fiókértesítés nem telefonhívás vagy garantált kiérkezés.
 - [SOS képes történet](sos-image-direction.md) — kompakt egysoros képek; örömteli csapjavítás az eredeti szereplőkkel, a javított csap elzárt és száraz.
 - [Célzott képretus](image-retouch-fidelity.md) — az AI átkeretezhet; apró javításnál az eredeti kompozíció és szereplők maradjanak érintetlenek.
