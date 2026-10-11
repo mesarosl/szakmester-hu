@@ -25,19 +25,25 @@ A többi csomag ismertetését ne töröld az átmeneti választási korlát mia
 Az info-s cím konkrét értékét a jóváhagyott kapcsolati adatokból vedd,
 ne találd ki.
 
-## Dátumos regisztrációs jelzés
+## Dátum és látható sorszám
 
-A szakmester.hu jelzése SZM + kétjegyű év + kétjegyű hónap + kétjegyű nap.
-Példa: SZM261128. A tulajdonosi elfogadás dátuma határozza meg a végleges
-jelzést: másnapi elfogadásnál SZM261129, hónapváltásnál a hónap is változik.
+A szakmester.hu regisztrációs száma SZM + kétjegyű év + kétjegyű hónap
++ kétjegyű nap + kötőjel + aznapi jóváhagyási sorszám.
+Példa: SZM261128-001; a következő aznapi elfogadás SZM261128-002.
+A tulajdonosi elfogadás dátuma határozza meg a dátumrészt:
+másnapi elfogadásnál SZM261129-001, hónapváltásnál a hónap is változik.
 Ez az elfogadás napját jelzi, nem a korábbi e-mailes fióklétrehozás napját.
 
 **Why:** A tulajdonos a szakmester.hu rövidítésével és az elfogadás
 dátumával magyarázta a formátumot, és külön kérte a dátum igazítását.
+A dátumazonosság tisztázásakor kifejezetten a látható sorszámot választotta:
+„Dátum és látható sorszám: SZM261128-001”.
 
 **How to apply:** A megadott látható formátumot ne változtasd meg
-jóváhagyás nélkül. Ugyanazon a napon több elfogadásnak ugyanilyen dátumos
-jelzése lehet; ezért ezt önmagában ne használd egyedi fiókazonosítóként.
+jóváhagyás nélkül. Az aznapi elfogadások külön sorszámot kapjanak,
+új napon a napi sorszám 001-ről indul. A jóváhagyáskor kiosztott
+végleges számot őrizd meg; ugyanazon aktiválás ismételt feldolgozása
+ne osszon ki új sorszámot.
 
 ## Aktiválás utáni felület és levél
 
