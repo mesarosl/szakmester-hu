@@ -3,6 +3,35 @@ name: Szakmester registration roles and login methods
 description: Owner-approved distinction between master, worker and customer signup flows.
 ---
 
+## Három regisztrációs csoport
+
+A regisztráció folyamatában csak három csoport van: szakmesterek
+regisztrációja, munkafeladás és munkakeresők regisztrációja. Nem négy.
+
+**Why:** A tulajdonos kifejezetten kijavította a négycsoportos felosztást,
+és ezt a három csoportot nevezte meg. A reklámozói regisztrációt külön
+is elutasította: „olyan nincs es nem tudom mikor kertelek ilyenre”.
+
+**How to apply:** A regisztrációs felosztás ezt a három csoportot kövesse.
+Ne adj hozzá reklámozói regisztrációt, és ne állítsd, hogy a tulajdonos
+ilyet kért. Ez nem engedély meglévő fiókok vagy más reklámozási
+funkciók törlésére; a jelenlegi egyeztetés a három regisztrációs folyamatról szól.
+
+## Közös ingyenes munkafeladói és munkakeresői felület
+
+A munkakeresők és munkafeladók regisztráció után közös felületet kapnak,
+ahonnan mindkét szerepre ingyen beregisztrálhatnak. Ugyanaz a személy
+munkát adhat fel szakmestereknek vagy szélesebb körnek, és állás-,
+illetve munkahelykeresést is hirdethet. A szakmesterek regisztrációja külön marad.
+
+**Why:** A tulajdonos kifejezetten közös, regisztráció utáni felületet
+és mindkét lehetőség ingyenes használatát kérte.
+
+**How to apply:** A munkafeladói és munkakeresői jelentkezés ne legyen
+egymást kizáró választás. A közös felületen mindkét jelentkezés elérhető
+legyen díjmentesen. A szakmesteri regisztrációt és csomagjogosultságokat
+ne vond össze automatikusan ezzel a két ingyenes szereppel.
+
 A mesterek külön regisztrációs folyamatot használnak. A tulajdonos részletezése szerint az e-mailes út sorrendje: e-mail-cím, levélben küldött regisztrációs link, felhasználónév és jelszó létrehozása/mentése, belső vállalkozási és számlázási adatok mentése, csomagtájékoztató és választás, végül csomagfüggő nyilvános adatlap. Egyelőre mindenki kizárólag e-mailen keresztül regisztrál, szerepkörtől függetlenül. A Facebook- és Google-regisztráció később kerül a regisztrációs oldalra; a korábbi közösségi regisztrációs engedélyezés jelenleg nem érvényes.
 
 **Why:** A tulajdonos pontosította, hogy a közös, egyszerűbb munkakeresői/megrendelői folyamat nem váltja ki a mesterek részletes regisztrációját és csomagválasztását. Később kifejezetten minden regisztrációt e-mailesre korlátozott: „mindenki emailen keresztul regisztral”, a Facebookot és Google-t későbbre kérte.
@@ -29,9 +58,9 @@ Az országos regisztrációs levelekhez a tulajdonos a meglévő Loopia postafi�
 
 **How to apply:** Előbb ellenőrizd a már beállított hozzáférés meglétét, értékek kiírása nélkül. Ha hiányzik, biztonságos titokmezőkben kérd be; ne válts másik levélküldő szolgáltatóra önállóan.
 
-A tulajdonos most kifejezetten az e-mailes regisztráció elindítását és ellenőrzését választotta: a mesterek, munkakeresők, munkát feladók és reklámozók jelentkezését is fogadni kell minden működő országos oldalon. A korábbi teljes regisztrációs szünet nem lehet végleges célállapot.
+A tulajdonos kifejezetten az e-mailes regisztráció elindítását és ellenőrzését választotta: a mesterek, munkakeresők és munkát feladók jelentkezését kell fogadni minden működő országos oldalon. A korábbi teljes regisztrációs szünet nem lehet végleges célállapot.
 
-**Why:** A tulajdonos a reklamációs összefoglaló kiegészítése helyett az elindítást kérte. Külön felsorolta a reklámozókat is, nem csak a korábbi három fiókszerepet.
+**Why:** A tulajdonos a reklamációs összefoglaló kiegészítése helyett az elindítást kérte. A regisztráció háromcsoportos felosztását később kifejezetten megerősítette; a reklámozókra vonatkozó korábbi jegyzet téves volt.
 
 **How to apply:** Igazolt levélkézbesítés, megerősítés és belépés után nyisd meg az e-mailes fióklétrehozást a működő országokban. A korábbi olasz indulási korlát, a privát adatok védelme és a nyilvános profilok/hirdetések külön jóváhagyása ettől még megmarad.
 
