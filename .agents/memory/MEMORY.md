@@ -83,6 +83,7 @@
 - [Országos kategóriaazonosítás](native-category-identification.md) — a helyi URL nem mindig tartalmaz ID-t; a React-szűrés eltávolíthatja a kiegészített lista szülőjét.
 - [Közös bootstrap kiadása](shared-bootstrap-releases.md) — saját blokkcsere helytől és sorrendtől függetlenül; a régi inicializálási őr inaktívvá teheti az új példányt.
 - [Munkakeresői hirdetés](job-seeker-advertising.md) — külön nyilvános adatok, heti elérhetőség, akár 25 tapasztalati kategória és országonként saját helyi szöveg.
+- [Hirdető országa az egész platformon](shared-advertiser-origin.md) — mesternél és munkakeresőnél is helyi nyelvű eredeti ország/lakóhely; a célország ezt nem írja át.
 - [Ajándék Profi aktiválása](master-gift-profi-activation.md) — országonként 600, hat hónapos ajándék; csak aktiváláskor fogy a keret, lejárat előtt 14 nappal e-mail.
 - [Főadmin csomagkezelés és ellenőrzés](master-admin-review-rules.md) — szűrés, egyedi hosszabbítás, elutasítás és újraküldés, kódex miatti kizárás, külföldi saját cégek.
 - [Szakmester Facebook-oldala](szakmester-facebook-page.md) — SzakMesterOnline: hivatalos oldal és a mesterek engedélyéhez kötött későbbi videóközzététel célja.
