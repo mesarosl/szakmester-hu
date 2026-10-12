@@ -24,3 +24,11 @@ A tulajdonos később kérte a regisztrációhoz integrált, 35–45 másodperce
 **Why:** A tulajdonos később kérte: „softwert keszitsd el hogy mar meglegyen es kesobb beallitjuk”, és az első, második és harmadik részt még közösen akarja átbeszélni. Ez felülírja a korábbi „ne csinálj semmit, csak kérdezem” fejlesztési tiltást, de nem hagyja jóvá a jeleneteket.
 
 **How to apply:** Folytatható a szoftveres előkészítés, de az aktiválás előtt egyeztetni kell a három jelenetet, a jogszerű zenéket, a saját közösségi fiókok kapcsolatát és a hitelesített letöltést. Technikai próbarender ne kerüljön ki végleges látványtervként vagy nyilvános mesterhirdetésként.
+
+## TikTok-közzététel
+
+A tulajdonos a Facebook mellett TikTokra is automatikus videófeltöltést kért.
+
+**Why:** „a tiktok ra is ra kellene tenni automatikusan”.
+
+**How to apply:** A TikTok is célcsatorna legyen, a platform saját fiókjára. A mester Facebook-engedélye nem helyettesíti a külön TikTok-engedélyt. A tényleges közzétételhez biztonságos fiók-összekapcsolás és a TikTok által támogatott közzétételi megoldás szükséges.

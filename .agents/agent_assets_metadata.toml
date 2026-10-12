@@ -2077,3 +2077,45 @@ mtime_ms = 1791735240279
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/259f9736-da63-4f35-bbe8-765999e7f9d4/7f91f974-45de-4174-a070-70221cbd24b3"
 storage_version_token = "1791735262499960"
 content_type = "image/png"
+
+[[outputs]]
+id = "lPpNjGR9vtVhvmPa2bwtn"
+uri = "file://generated-artifacts/szakmester-facebook/szakmester-csapat-fekvo-720p.mp4"
+type = "video"
+title = "Szakmester – fekvő csapatvideó"
+description = "16:9, 1280×720, 6 másodperc. AI-szakemberek tartják a saját Szakmester-logónkkal ellátott táblát egy ház előtt. Facebookra előkészített MP4."
+logical_id = "3f37bc2c-1686-452d-bb4b-ce2d96fa7d2e"
+content_hash = "sha256:4d6f8c2689f545767da6b8696269a4ebae0a4375360e31e0b826bbf97f334fc2"
+size = 1696668
+mtime_ms = 1791762264067
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/3f37bc2c-1686-452d-bb4b-ce2d96fa7d2e/69bb1864-421e-4b2d-94d2-2cd888527747"
+storage_version_token = "1791762282590319"
+content_type = "video/mp4"
+
+[[outputs]]
+id = "nMfLBN5pMvvSeH8Wn-h6i"
+uri = "file://generated-artifacts/szakmester-facebook/szakmester-muhely-allo-720p.mp4"
+type = "video"
+title = "Szakmester – álló műhelyvideó"
+description = "9:16, 720×1280, 6 másodperc. Külön AI-műhelycsapat tartja a Szakmester-logós táblát. Facebook Reelshez előkészített MP4."
+logical_id = "3a4c1a81-91c2-4b9f-a159-98f58e00fce5"
+content_hash = "sha256:0a2a7fc4adaaba7cad247af93aeeb1a7320deea4d38a125fe13a60c55053e02d"
+size = 1307150
+mtime_ms = 1791762264171
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/3a4c1a81-91c2-4b9f-a159-98f58e00fce5/d770cc1b-5499-4951-84b9-8fb7025338a6"
+storage_version_token = "1791762283644133"
+content_type = "video/mp4"
+
+[[outputs]]
+id = "yQTW8ZfYOGQl7DktLjx7T"
+uri = "file://generated-artifacts/szakmester-facebook/szakmester-facebook-logo-1024x1024.png"
+type = "image"
+title = "Szakmester-logó Facebookhoz – 1024×1024"
+description = "Letölthető, fehér hátterű PNG az eredeti Szakmester-logóval. Mérete 1024×1024 pixel, fájlmérete körülbelül 33 KB."
+logical_id = "f9cdf553-1c18-4d29-9088-1764e284d111"
+content_hash = "sha256:6ad807ec7cfb226685c8b7c02db1ab00a0c3a17d69c7e57c9c255cd0d26bedf8"
+size = 34085
+mtime_ms = 1791764032023
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/f9cdf553-1c18-4d29-9088-1764e284d111/528d82e3-ab18-4d81-b698-e0e4c433ea73"
+storage_version_token = "1791764041811206"
+content_type = "image/png"

@@ -11,6 +11,12 @@ A szakmester és országos testvéroldalak fejlécében, láblécében, munkaker
 
 ## Az adminból letölthető logók
 
+Videós táblákon is a jóváhagyott eredeti logóképet használd, ne az AI-val újraírt márkanevet.
+
+**Why:** A feliratgenerálás nem garantálja a márkanév, a betűk és a kis ® pontos megőrzését.
+
+**How to apply:** A logót a videó kiindulóképére az eredeti állományból illeszd be, majd a kész videó több időpontján ellenőrizd az olvashatóságát.
+
 A tulajdonos kifogásolta a kisbetűs adminlogókat: nagybetűs, nyomtatott márkafelirat kell. Két változatot kér: a logó önmagában, illetve a logó sárgás, kézírásos „Dolgozzunk össze” szlogennel, ráírva úgy, hogy maga a logó olvasható maradjon. A szlogen minden ország saját nyelvén jelenjen meg, nem magyarul a román vagy holland logón.
 
 **Why:** A tulajdonos ismételten jelezte, hogy nem kért kisbetűs logókat, és kifogásolta az idegen nyelvű oldalak magyar szlogenjét.
