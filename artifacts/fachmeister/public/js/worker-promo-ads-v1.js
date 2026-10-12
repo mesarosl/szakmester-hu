@@ -68,7 +68,7 @@
     if (document.querySelector('link[data-worker-promo-ads-style]')) return;
     const link = document.createElement("link");
     link.rel = "stylesheet";
-    link.href = urlFor("../css/worker-promo-ads-v1.css?v=2").href;
+     link.href = urlFor("../css/worker-promo-ads-v1.css?v=3").href;
     link.dataset.workerPromoAdsStyle = "";
     document.head.append(link);
   }
@@ -82,7 +82,7 @@
   function fetchData() {
     if (dataPromise) return dataPromise;
     const sources = [
-      urlFor("../data/worker-promo-ads.json?v=1")
+      urlFor("../data/worker-promo-ads.json?v=3")
     ];
     dataPromise = (async () => {
       for (const source of sources) {
@@ -90,7 +90,7 @@
           const response = await fetch(source.href, { credentials: "same-origin", cache: "no-cache" });
           if (!response.ok) continue;
           const data = await response.json();
-          if (data?.version === 1 && Array.isArray(data.records) && data.locales) return data;
+          if (data?.version === 2 && Array.isArray(data.records) && data.locales && data.professions && data.roles) return data;
         } catch (_) { /* Try the alternate artifact-base-aware location. */ }
       }
       throw new Error("worker promo data unavailable");
@@ -152,14 +152,7 @@
       section.querySelector(".worker-promo__summary").textContent=localized.summary;
       section.querySelector(".worker-promo__eyebrow").textContent=localized.demoLabel;
       section.querySelector(".worker-promo__disclosure").textContent=localized.note;
-      const chosen = locale === "rsCyr" ? "rs" : locale;
-      const rows = data.records.filter((item) =>
-        item && (aliases[String(item.country || "").toLowerCase()] || String(item.country || "").toLowerCase()) === chosen && item.status === "demo" &&
-        item.source === "platform-marketing" && item.isFictional === true &&
-        (chosen !== "rs" || (locale === "rsCyr"
-          ? /^(?:cyr|cyrl|cyrillic|sr-cyrl)$/i.test(String(item.script || ""))
-          : !item.script || /^(?:lat|latn|latin|sr-latn)$/i.test(String(item.script))))
-      ).slice(0, 10);
+      const rows = internationalRows(data,locale);
       loading.remove();
       if (!rows.length) {
         showError(section, ui);
@@ -167,15 +160,62 @@
       }
       const grid = document.createElement("div");
       grid.className = "worker-promo__grid";
-      rows.forEach((record) => grid.append(makeCard(record, localized)));
+      const toolbar=document.createElement("div");
+      toolbar.className="worker-promo__toolbar";
+      const label=document.createElement("label");
+      label.textContent=localized.countryLabel+" ";
+      const select=document.createElement("select");
+      select.setAttribute("aria-label",localized.countryLabel);
+      const all=document.createElement("option");all.value="";all.textContent=localized.allCountries;select.append(all);
+      for(const country of new Set(rows.map(r=>r.country))){const option=document.createElement("option");option.value=country;option.textContent=localized.countryNames[country];select.append(option);}
+      label.append(select);toolbar.append(label);
+      const count=document.createElement("p");count.className="worker-promo__demo-count";count.setAttribute("aria-live","polite");
+      const more=document.createElement("button");more.type="button";more.className="worker-promo__more";more.textContent=localized.more;
+      let visible=12;
+      function draw(){
+        const chosen=select.value?rows.filter(r=>r.country===select.value):rows;
+        grid.replaceChildren(...chosen.slice(0,visible).map(r=>makeCard(r,localized)));
+        count.textContent=`${localized.demoLabel}: ${Math.min(visible,chosen.length)} / ${chosen.length}`;
+        more.hidden=visible>=chosen.length;
+      }
+      select.addEventListener("change",()=>{visible=12;draw();});
+      more.addEventListener("click",()=>{visible+=12;draw();});
+      section.append(toolbar,count);
       section.append(grid);
+      section.append(more);
+      draw();
     }).catch(() => {
       if (section.isConnected) showError(section, ui);
     });
   }
+  function internationalRows(data,locale) {
+    const ui=data.locales[locale],own=locale==="rsCyr"?"rs":locale;
+    const candidates=data.records.filter(r=>r&&r.status==="demo"&&r.source==="platform-marketing"&&r.isFictional===true&&
+      (r.country!=="rs"||r.script===(locale==="rsCyr"?"cyr":"lat")));
+    const origins=[...new Set(candidates.map(r=>r.country))].sort((a,b)=>Number(b===own)-Number(a===own));
+    const rows=[];
+    for(let round=0;round<10;round++)origins.forEach((country,index)=>{
+      const original=candidates.filter(r=>r.country===country)[(round+index)%10];
+      if(!original)return;
+      const profession=data.professions[locale][data.roles.indexOf(original.roleKey)];
+      const city=ui.cityNames[country],countryName=ui.countryNames[country];
+      if(!profession||!city||!countryName)throw Error("Missing country display translation");
+      rows.push({...original,profession,city,countryName,headline:ui.headline,body:ui.body,
+        imageUrl:original.imageUrl.startsWith("/")?`https://www.${original.domain}${original.imageUrl}`:original.imageUrl,
+        imageAlt:`${ui.imageAlt}: ${original.displayName}, ${profession}, ${city}, ${countryName}; ${original.domain}`});
+    });
+    if(origins.length!==12||rows.length!==120)throw Error("Incomplete international demo catalogue");
+    return rows;
+  }
   function makeCard(record, ui) {
     const card = document.createElement("article");
     card.className = "worker-promo__card";
+    card.dataset.originCountry=record.country;
+    const origin=document.createElement("div");origin.className="worker-promo__origin";
+    const caption=document.createElement("span");caption.textContent=ui.countryLabel;
+    const country=document.createElement("strong");country.textContent=record.countryName;
+    const city=document.createElement("span");city.className="worker-promo__residence";city.textContent=`${ui.residenceLabel}: ${record.city}`;
+    origin.append(caption,country,city);
     const portrait = document.createElement("div");
     portrait.className = "worker-promo__portrait";
     const image = document.createElement("img");
@@ -225,7 +265,7 @@
     contact.href = `mailto:${email}`;
     contact.textContent = `${record.domain} · ${email}`;
     actions.append(contact);
-    card.append(portrait, content, actions);
+    card.append(origin,portrait, content, actions);
     return card;
   }
   function showError(section, ui) {

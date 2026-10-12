@@ -21,8 +21,8 @@ A fejlécből klónozott logófelirat önmagában nem bizonyít azonos betűform
 
 **How to apply:** A renderelt betűcsaládot, betűvastagságot, betűközt és írásmódot is hasonlítsd a helyi fejléc szójeléhez. Az ország saját márkaneve maradjon meg.
 
-A munkakeresői reklámkampány kitalált szereplőket használ: helyi nyelv, az adott ország fővárosa, saját domain és info@ e-mail-cím, telefonszám nélkül. A pólón az adott országos oldal hivatalos logója jelenjen meg.
+A munkakeresői reklámkampány kitalált szereplőket használ. Minden elkészült országos oldalon minden részt vevő ország hirdetése jelenjen meg, nem csak a helyiek. A kereten az olvasott oldal nyelvén álljon a hirdetés országa és a munkakereső lakóhelye: például németül „Ungarn”, „Wohnort: Budapest”. A szakma és a reklámszöveg is az olvasott oldal nyelvén legyen.
 
-**Why:** A tulajdonos ezt kérte az elkészült országos oldalakra. A meghívó hangsúlya az ingyenes munkakeresői regisztráció és a „Ha te megtaláltad ezt a hirdetést, téged is megtalálhatnak itt!” üzenet.
+**Why:** A tulajdonos ismételten pontosította, hogy a hirdetések minden országos oldalon legyenek kint, és a helyi nyelvű keretből derüljön ki, melyik országból valók és hol lakik a munkakereső. A meghívó hangsúlya az ingyenes munkakeresői regisztráció és a „Ha te megtaláltad ezt a hirdetést, téged is megtalálhatnak itt!” üzenet.
 
-**How to apply:** A kampány későbbi frissítésekor is maradjon látható a kitalált/AI-bemutató jelölés. Ne hozd létre valódi fiókként, ne számítsd a valódi munkakeresők közé, és ne állíts garantált munkalehetőséget.
+**How to apply:** A megjelenítés nyelve nem a hirdetés származási országa. A lakóhely az eredeti hirdetésé maradjon, csak a felirat forduljon. A pólón a hirdetés eredeti országos oldalának hivatalos logója, mellette annak saját domainje és info@ címe maradjon, telefonszám nélkül. A kampány frissítésekor is maradjon látható a kitalált/AI-bemutató jelölés. Ne hozd létre valódi fiókként, ne számítsd a valódi munkakeresők közé, és ne állíts garantált munkalehetőséget.

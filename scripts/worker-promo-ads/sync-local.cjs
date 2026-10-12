@@ -6,7 +6,7 @@ const sites=['szakmester','masterbun','dobrymistrz','werkbijons','fachmeister','
   const root='artifacts/'+site+'/public';
   const domain=site+(['szakmester'].includes(site)?'.hu':site==='masterbun'?'.ro':site==='dobrymistrz'?'.pl':'.eu');
   const data=dataset();
-  data.records=data.records.filter(r=>r.domain===domain).map(r=>({...r,imageUrl:'https://www.'+r.domain+r.imageUrl}));
+  data.records=data.records.map(r=>({...r,imageUrl:'https://www.'+r.domain+r.imageUrl}));
   await fs.mkdir(root+'/data',{recursive:true});
   await fs.mkdir(root+'/css',{recursive:true});await fs.mkdir(root+'/js',{recursive:true});
   await fs.writeFile(root+'/data/worker-promo-ads.json',JSON.stringify(data));

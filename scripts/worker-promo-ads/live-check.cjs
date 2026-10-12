@@ -5,12 +5,13 @@ const hosts=['szakmester.hu','masterbun.ro','dobrymistrz.pl','werkbijons.eu','fa
  for(const host of hosts){
   const origin='https://www.'+host;
   const response=await fetch(origin+'/data/worker-promo-ads.json',{signal:AbortSignal.timeout(20000)}),data=await response.json();
-  assert.equal(response.status,200);assert.equal(data.version,1);
-  const expected=host==='mojmajstor.eu'?70:host==='fachmeister.eu'?20:10;
+  assert.equal(response.status,200);assert.equal(data.version,2);
+  const expected=130;
   assert.equal(data.records.length,expected);
-  assert(data.records.every(r=>r.domain===host&&r.isFictional===true&&r.source==='platform-marketing'&&r.status==='demo'&&!r.phone&&r.email==='info@'+host));
-  for(const r of data.records)cases.push({host,url:origin+r.imageUrl});
-  for(const path of ['/js/worker-promo-ads-v1.js?v=1','/css/worker-promo-ads-v1.css','/js/bosnia-layout-repair-v1.js?v=1','/css/bosnia-layout-repair-v1.css']){
+  assert(data.records.every(r=>r.isFictional===true&&r.source==='platform-marketing'&&r.status==='demo'&&!r.phone&&r.email==='info@'+r.domain));
+  assert.equal(new Set(data.records.map(r=>r.country)).size,12);assert.equal(data.locales.de.countryNames.hu,'Ungarn');
+  for(const r of data.records)if(r.domain===host)cases.push({host,url:'https://www.'+r.domain+r.imageUrl});
+  for(const path of ['/js/worker-promo-ads-v1.js?v=3','/css/worker-promo-ads-v1.css?v=3','/js/bosnia-layout-repair-v1.js?v=3','/css/bosnia-layout-repair-v1.css']){
    const file=await fetch(origin+path,{signal:AbortSignal.timeout(20000)});assert.equal(file.status,200,host+path);const text=await file.text();assert(!/<!doctype html/i.test(text),host+path+' HTML fallback');
   }
   const root=await(await fetch(origin+'/',{signal:AbortSignal.timeout(20000)})).text();assert(root.includes('worker-promo-ads-v1.js'),host+' missing entry module');

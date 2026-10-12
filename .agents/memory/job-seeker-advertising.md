@@ -51,6 +51,12 @@ nem engedély új központi szakmakategóriák létrehozására.
 
 ## Országválasztás és helyi szövegek
 
+A hirdetés megjelenítési célországa nem változtatja meg a munkakereső származási országát vagy lakóhelyét. Ha egy magyar munkakereső egész Németországban szeretne megjelenni, a német kereten „Ungarn” szerepeljen. Ha Szerbiában keres munkát, a kereten szerbül „Mađarska” (cirill nézetben „Мађарска”) álljon.
+
+**Why:** A tulajdonos kifejezetten különválasztotta az egész célországban kért megjelenést és a hirdetés magyar eredetének, illetve a munkakereső lakóhelyének helyi nyelvű jelölését.
+
+**How to apply:** A célországokat a munkakereső választása és a nyilvános közzététel jóváhagyása alapján kezeld. A származási országot és lakóhelyet ne írd át célországgá. A keret nyelve a megtekintett oldalé; a saját helyi hirdetésszöveg követelménye ettől külön marad.
+
 A hirdetés mellett országválasztó legyen, amely a már működő és
 az előkészítés alatt álló országos oldalak országait kínálja fel.
 A felhasználó választja ki, hol szeretne megjelenni. Minden kiválasztott

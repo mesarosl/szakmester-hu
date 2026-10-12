@@ -61,6 +61,36 @@ const copy={
  mk:['И тебе можат да те најдат тука!','Меѓународни можности за барателите на работа – на локалниот јазик и страницата на твојата земја.','Измислен пример на оглас','Бесплатна регистрација за баратели на работа','Информации','Лицата и сликите се измислени примери создадени со вештачка интелигенција, а не вистински регистрирани баратели на работа.','Ако ти го најде овој оглас, и други можат да те најдат тука!','Мајсторите и оние што нудат работа можат да ја запознаат твојата презентација во земјите што ќе ги избереш. Регистрацијата за барателите на работа е бесплатна. За јавно објавување се потребни посебна согласност и одобрение; наоѓањето на профилот или работа не е гарантирано.','Измислен барател на работа, слика создадена со вештачка интелигенција','primer','Примерите на огласи не можеа да се вчитаат.','Обиди се повторно'],
 };
 copy.de=copy.at;
+const regionCodes={hu:"HU",ro:"RO",pl:"PL",nl:"NL",at:"AT",de:"DE",hr:"HR",rs:"RS",si:"SI",ba:"BA",me:"ME",mk:"MK",tr:"TR"};
+const languageTags={hu:"hu",ro:"ro",pl:"pl",nl:"nl",at:"de-AT",de:"de",hr:"hr",rs:"sr-Latn",rsCyr:"sr-Cyrl",si:"sl",ba:"bs",me:"sr-Latn",mk:"mk"};
+const controls={
+ hu:["Hirdetés országa","Lakóhely","Minden ország","További bemutatók"],
+ ro:["Țara anunțului","Domiciliu","Toate țările","Mai multe exemple"],
+ pl:["Kraj ogłoszenia","Miejsce zamieszkania","Wszystkie kraje","Więcej przykładów"],
+ nl:["Land van de advertentie","Woonplaats","Alle landen","Meer voorbeelden"],
+ at:["Land der Anzeige","Wohnort","Alle Länder","Weitere Beispiele"],
+ de:["Land der Anzeige","Wohnort","Alle Länder","Weitere Beispiele"],
+ hr:["Zemlja oglasa","Mjesto stanovanja","Sve zemlje","Više primjera"],
+ rs:["Zemlja oglasa","Mesto stanovanja","Sve zemlje","Još primera"],
+ rsCyr:["Земља огласа","Место становања","Све земље","Још примера"],
+ si:["Država oglasa","Kraj bivanja","Vse države","Več primerov"],
+ ba:["Zemlja oglasa","Mjesto stanovanja","Sve zemlje","Još primjera"],
+ me:["Zemlja oglasa","Mjesto stanovanja","Sve zemlje","Još primjera"],
+ mk:["Земја на огласот","Место на живеење","Сите земји","Повеќе примери"]
+};
+const cityOrder=["hu","ro","pl","nl","at","de","hr","rs","si","ba","me","mk"];
+const cities={
+ hu:["Budapest","Bukarest","Varsó","Amszterdam","Bécs","Berlin","Zágráb","Belgrád","Ljubljana","Szarajevó","Podgorica","Szkopje"],
+ ro:["Budapesta","București","Varșovia","Amsterdam","Viena","Berlin","Zagreb","Belgrad","Ljubljana","Sarajevo","Podgorica","Skopje"],
+ pl:["Budapeszt","Bukareszt","Warszawa","Amsterdam","Wiedeń","Berlin","Zagrzeb","Belgrad","Lublana","Sarajewo","Podgorica","Skopje"],
+ nl:["Boedapest","Boekarest","Warschau","Amsterdam","Wenen","Berlijn","Zagreb","Belgrado","Ljubljana","Sarajevo","Podgorica","Skopje"],
+ de:["Budapest","Bukarest","Warschau","Amsterdam","Wien","Berlin","Zagreb","Belgrad","Ljubljana","Sarajevo","Podgorica","Skopje"],
+ hr:["Budimpešta","Bukurešt","Varšava","Amsterdam","Beč","Berlin","Zagreb","Beograd","Ljubljana","Sarajevo","Podgorica","Skoplje"],
+ si:["Budimpešta","Bukarešta","Varšava","Amsterdam","Dunaj","Berlin","Zagreb","Beograd","Ljubljana","Sarajevo","Podgorica","Skopje"],
+ rsCyr:["Будимпешта","Букурешт","Варшава","Амстердам","Беч","Берлин","Загреб","Београд","Љубљана","Сарајево","Подгорица","Скопље"],
+ mk:["Будимпешта","Букурешт","Варшава","Амстердам","Виена","Берлин","Загреб","Белград","Љубљана","Сараево","Подгорица","Скопје"]
+};
+cities.at=cities.de;cities.rs=cities.hr;cities.ba=cities.hr;cities.me=cities.hr;
 const cyrLetters='абвгдѓежзѕиїјклљмнњопрстќуфхцчџшщъыьэюя'.split('');
 const latinLetters=['a','b','v','g','d','gj','e','zh','z','dz','i','i','j','k','l','lj','m','n','nj','o','p','r','s','t','kj','u','f','h','c','ch','dj','sh','sht','','y','','e','yu','ya'];
 function slug(value){return [...value.toLowerCase()].map(c=>latinLetters[cyrLetters.indexOf(c)]??c).join('').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'dj').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
@@ -68,7 +98,12 @@ function dataset(){
  const locales={},records=[];
  for(const[locale,[domain,brand,city,countryName]]of Object.entries(countries)){
   const[title,summary,demoLabel,register,contact,note,headline,body,alt,marker,error,retry]=copy[locale];
-  locales[locale]={title,summary,demoLabel,register,contact,note,error,retry};
+   const displayNames=new Intl.DisplayNames([languageTags[locale]],{type:"region"});
+   const [countryLabel,residenceLabel,allCountries,more]=controls[locale];
+   locales[locale]={title,summary,demoLabel,register,contact,note,error,retry,headline,body,imageAlt:alt,
+    countryLabel,residenceLabel,allCountries,more,
+    countryNames:Object.fromEntries(Object.entries(regionCodes).map(([code,region])=>[code,displayNames.of(region)])),
+    cityNames:Object.fromEntries(cityOrder.map((code,index)=>[code,cities[locale][index]]))};
   const country=locale==='rsCyr'?'rs':locale,script=locale==='rsCyr'||locale==='mk'?'cyr':'lat';
   for(let i=0;i<roles.length;i++){
    const profession=professions[locale][i],displayName=names[locale][i];
@@ -76,7 +111,7 @@ function dataset(){
    records.push({id:`PROMO-${locale}-${roles[i]}`,country,script,displayName,profession,roleKey:roles[i],city,countryName,domain,email:'info@'+domain,imageFile,imageUrl:'/assets/worker-promo/'+imageFile,imageAlt:`${alt}: ${displayName}, ${profession}, ${city}; ${domain}`,headline,body,registrationUrl:`https://www.${domain}/registration.php?country=${country}&role=worker${locale==='rsCyr'?'&script=cyr':''}`,status:'demo',source:'platform-marketing',isFictional:true});
   }
  }
- return{version:1,locales,records};
+  return{version:2,locales,records,professions,roles};
 }
 module.exports={dataset,roles,countries};
 if(require.main===module){const fs=require('node:fs');fs.mkdirSync('generated-artifacts/worker-promo',{recursive:true});fs.writeFileSync('generated-artifacts/worker-promo/worker-promo-ads.json',JSON.stringify(dataset(),null,2));console.log('130 transparently fictional, localized promotional examples; no member accounts or phone numbers.');}
