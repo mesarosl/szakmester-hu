@@ -92,6 +92,7 @@ final class AdriaFileNexus
             $config=require $this->root . '/admin-data/adriagroup-bridge/config.php';
             $source=new AdriaNativeSource($this->root,$config);
             return match($action) {
+                'owner-overview','owner-verify-email','owner-review','platform-state','platform-save'=>$source->ownerOverview($country,$action,$payload),
                 'accounts'=>$source->accounts($country),
                 'save-account-email'=>$source->email($country,(string)($payload['role']??''),(string)($payload['id']??''),(string)($payload['email']??'')),
                 'delete-account'=>$source->delete($country,(string)($payload['role']??''),(string)($payload['id']??''),(string)($payload['confirmation']??'')),
@@ -106,9 +107,13 @@ final class AdriaFileNexus
         $key=hash_hmac('sha256','ADRIA-BRIDGE:' . $domain,$this->key,true);
         $host='www.' . $domain;
         $context=stream_context_create(['http'=>['method'=>'POST','header'=>"Content-Type: application/json\r\nX-Adria-Signature: " . hash_hmac('sha256',$body,$key) . "\r\n",
-            'content'=>$body,'timeout'=>12,'ignore_errors'=>true,'follow_location'=>0],
+            'content'=>$body,'timeout'=>($action==='platform-save'&&($payload['invoiceOperation']??'')==='send'?65:12),'ignore_errors'=>true,'follow_location'=>0],
             'ssl'=>['verify_peer'=>true,'verify_peer_name'=>true]]);
-        $bytes=@file_get_contents('https://' . $host . '/services/adriagroup/bridge.php',false,$context,0,1000000);
+        // Full native copy + step audit exceeds the older account-list budget.
+        // Keep a separate bounded budget; signature, TLS and country checks stay.
+        $responseLimit=in_array($action,['platform-state','platform-save'],true)?10000000:1000000;
+        $bytes=@file_get_contents('https://' . $host . '/services/adriagroup/bridge.php',false,$context,0,$responseLimit+1);
+        if(is_string($bytes)&&strlen($bytes)>$responseLimit)throw new RuntimeException('Az ország hirdetésválasza túl nagy.');
         if ($bytes===false) throw new RuntimeException('Az ország fiókforrása nem érhető el.');
         $data=json_decode($bytes,true);
         if (is_array($data)&&empty($data['ok'])&&isset($data['error'])) throw new InvalidArgumentException($data['error']);

@@ -282,12 +282,12 @@ export function Home() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" data-testid="home-master-slots">
             {topMasters.slice(0, 6).map((master) => (
               <MasterCard key={master.id} master={master} />
             ))}
             {topMasters.length === 0 && Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="h-[360px] bg-gray-50 border rounded-2xl animate-pulse" />
+              <div key={i} data-testid={`home-master-placeholder-${i}`} className="h-[360px] bg-gray-50 border rounded-2xl animate-pulse" />
             ))}
           </div>
         </div>

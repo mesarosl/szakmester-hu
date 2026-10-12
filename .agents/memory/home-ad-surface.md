@@ -3,6 +3,26 @@ name: Főoldali reklámfelület
 description: A tulajdonos a 2-es reklámhelyet teljes szélességű, alacsonyabb, kompakt felületként kéri.
 ---
 
+## Kategóriánkénti saját reklámok és külön mesterhirdetések
+
+A tulajdonos olyan reklámokat szeretne, amelyek minden kategóriában szöveggel jelennek meg, és az adminpanelben is szerepelnek. Ezek nélkül az oldalt üresnek tartja. Ezen keresztül szeretné feltárni, ha a rendszer valamely része nem úgy működik, ahogy korábban kérte.
+
+**Why:** A tulajdonos először csak egyeztetést kért, majd 2026-10-12-én a „készítsd el … jelenjen meg az admin részben is … számokkal országos jelzőkkel … akarom látni minden egyes lépését … hol maradtak hibák” utasítással engedélyezte az elkészítést.
+
+**How to apply:** A saját platformhirdetés meglévő kategóriákban, számozott, országjelölős adminrekordként és valós lépés-/hibanaplóval készülhet. Ez nem jogosít új kategóriák vagy országok indítására, videók törlésére vagy kitalált mesterfiókok létrehozására. A hiányzó helyi kategórianév és a nem igazolt e-mail-kézbesítés maradjon látható, ne kapjon hamis sikerjelzést.
+
+A tulajdonos mindkét típust kéri átbeszélni, külön szabályokkal: a saját platformok bemutatkozó reklámjait és a mesterek valódi hirdetéseit.
+
+**Why:** A két reklámtípus tisztázásánál a „Mindkettő, külön szabályokkal” választ adta.
+
+**How to apply:** Két külön működésként kezeld őket. A saját reklám nem regisztrált szakmester és nem fogyaszt ajándék-/hirdetési keretet; a valódi mester hirdetését a fiók, csomag és jóváhagyás szabályai védik.
+
+A kategóriákban való megjelenésnél a tulajdonos pontosítása: „magukban a kategóriákban jelenjenek meg a hirdetések, semmi mást nem kérek”.
+
+**Why:** A külön reklámblokkra vagy külön megjelenési változatra tett javaslat helyett ezt kérte.
+
+**How to apply:** A hirdetések a meglévő kategóriák tartalmában/listájában jelenjenek meg; ne adj hozzá külön új nyilvános reklámblokkot vagy más extra szakaszt. Az elkészítési engedély nem engedi a már létező menük, oldalak vagy tartalom elhagyását.
+
 A főoldali 2-es reklámhely legyen teljes szélességű, kicsit alacsonyabb, és ne foglaljon nagy üres helyet a két szekció között. A neve „Reklám felület”, a „Hirdetés” felirat megjelenésével egyezően. Maga a kép és a reklám is érjen végig a teljes szélességen: a széles külső keretben meghagyott féloszlopos kép nem felel meg. Az adminpanelekből lehessen javítani és másik reklámot feltölteni.
 
 **Why:** A tulajdonos ismételten kérte a teljes szélességet és a felesleges térköz csökkentését; külön jelezte, hogy a keret szélesítése önmagában nem teljesíti a kérését.

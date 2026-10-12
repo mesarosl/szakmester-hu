@@ -126,7 +126,7 @@
       link.href=linkTarget(link);
       if(preview){link.target="_blank";link.rel="noopener";}
     }
-    // A fourth role is available on the account page without replacing site navigation.
+    // Only the three owner-approved registration roles are offered on the account page.
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",addAdvertiserLink);else addAdvertiserLink();
   const observe=()=>{

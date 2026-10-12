@@ -1,0 +1,28 @@
+---
+name: Saját országos hirdetések
+description: Elfogadott céges saját megjelenések, hiányzó város és meglévő kategórianevek tulajdonosi szabályai.
+---
+
+A tulajdonos a saját képes platformhirdetéseket a kategória/keresési találatokban és a natív Mesterek adminnézetben elfogadott céges megjelenésként kéri. Nem további tervezést vagy kérdéssort kér ennél a javításnál.
+
+Az első saját hirdetés a főoldal korábban fenntartott mesterhelyén is jelenjen meg, ne egy új alsó reklámmezőben.
+
+**Why:** A tulajdonos külön pontosította: „az elso hirdetes jekenjen meg az elso oldalon mint mesterek ahol hagytunk neki helyeket”.
+
+**How to apply:** Meglévő üres mester/profilhelyet használj; valódi mester megjelenését ne takard el, és a saját céges eredetet ne változtasd emberi regisztrációvá.
+
+**Why:** A korábbi külön platformrekordok és riport nem teljesítették a látható megjelenési kérését; ezt kifejezetten pontosította.
+
+**How to apply:** Meg kell őrizni a saját szervezeti eredetet, nem szabad független emberi regisztrációt vagy ajándékaktiválást állítani. Hiányzó város az adott főváros, megjelenési pontként, nem kitalált jogi székhelyként. A meglévő jóváhagyott kategóriák hiányzó helyi neveinek pótlását engedélyezte; ez nem új taxonómia vagy új ország indítása.
+
+A natív nyilvános oldal önálló HTML-belépőt is használhat, ezért egy főoldali script és sikeres adatfeed nem igazolja a tényleges keresési megjelenést.
+
+**Why:** Az éles román kereső külön belépőből futott; a magyar dekoratív alsó reklám is tartalmazott találati mezőnek látszó elrendezési osztályt.
+
+**How to apply:** Az aktuális natív navigációval megnyitott oldalon igazold a kártyát, ne csak a főoldalon vagy izolált mintában. Dekoratív bannerbe/footerbe ne kerüljön a keresési hirdetés. Az önálló natív belépők moduljait szélesebb újrakiadáskor is őrizd meg.
+
+Nagy saját-adattárat ne cserélj le helyi másolattal, ha az FTP-olvasás elakad.
+
+**Why:** Ismételt FTPS adatkapcsolati időtúllépés mellett a kis kódfájlok és a védett HTTP-csatorna működtek.
+
+**How to apply:** A védett, országra korlátozott, aktuális verziót ellenőrző atomi metadata-mentést használd; a tulajdonosi szöveg és szüneteltetési állapot maradjon érintetlen.

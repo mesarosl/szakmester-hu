@@ -7,6 +7,7 @@ description: Owner-approved distinction between master, worker and customer sign
 
 A regisztráció folyamatában csak három csoport van: szakmesterek
 regisztrációja, munkafeladás és munkakeresők regisztrációja. Nem négy.
+Ez minden országos regisztrációs oldalon és az új fiókot indító API-műveleten is érvényes; a régi fiókok törlése nélkül.
 
 **Why:** A tulajdonos kifejezetten kijavította a négycsoportos felosztást,
 és ezt a három csoportot nevezte meg. A reklámozói regisztrációt külön

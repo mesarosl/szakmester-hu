@@ -43,6 +43,10 @@ function adr_invoice_sender(array $settings): Closure
         $mail->addCC($spec['cc']);
         $mail->Subject = $spec['subject'];
         $mail->Body = $spec['body'];
+        foreach($spec['attachments']??[] as $attachment){
+            if(!is_string($attachment['path']??null)||is_link($attachment['path'])||!is_file($attachment['path']))throw new InvalidArgumentException('Hiányzó számlacsatolmány.');
+            $mail->addAttachment($attachment['path'],$attachment['name']??'invoice.pdf','base64','application/pdf');
+        }
         $mail->isHTML(false);
         // An error before the SMTP envelope means nothing was sent; safe manual retry.
         try { $connected = $mail->smtpConnect(); }

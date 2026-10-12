@@ -20,3 +20,9 @@ A fejlécből klónozott logófelirat önmagában nem bizonyít azonos betűform
 **Why:** A tulajdonos kifogásolta a munkakeresői képek logóit: a klónozott feliratot a céloldali Arial és nagybetűs átalakítás felülírta.
 
 **How to apply:** A renderelt betűcsaládot, betűvastagságot, betűközt és írásmódot is hasonlítsd a helyi fejléc szójeléhez. Az ország saját márkaneve maradjon meg.
+
+A munkakeresői reklámkampány kitalált szereplőket használ: helyi nyelv, az adott ország fővárosa, saját domain és info@ e-mail-cím, telefonszám nélkül. A pólón az adott országos oldal hivatalos logója jelenjen meg.
+
+**Why:** A tulajdonos ezt kérte az elkészült országos oldalakra. A meghívó hangsúlya az ingyenes munkakeresői regisztráció és a „Ha te megtaláltad ezt a hirdetést, téged is megtalálhatnak itt!” üzenet.
+
+**How to apply:** A kampány későbbi frissítésekor is maradjon látható a kitalált/AI-bemutató jelölés. Ne hozd létre valódi fiókként, ne számítsd a valódi munkakeresők közé, és ne állíts garantált munkalehetőséget.

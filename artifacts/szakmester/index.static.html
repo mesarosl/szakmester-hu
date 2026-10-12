@@ -208,6 +208,7 @@
     <script>
 (function() {
   try {
+    return; // Replaced by the unified, route-aware tracker below.
     var t0 = Date.now();
     var sid = sessionStorage.getItem('_sz_sid');
     if (!sid) { sid = (Math.random().toString(36) + Date.now().toString(36)).slice(2, 18); sessionStorage.setItem('_sz_sid', sid); }
@@ -230,5 +231,6 @@
     </script>
     <script defer src="/js/map-finder.js" data-site="szakmester"></script>
     <script defer src="./js/home-tips-trial-loader.js"></script>
-  </body>
+<script src="./js/analytics-tracker-v2.js?v=2"></script>
+</body>
 </html>

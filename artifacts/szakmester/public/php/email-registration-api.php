@@ -62,6 +62,7 @@ try {
     $role=$_GET['role'] ?? 'master';
     if(!is_string($role)||!in_array($role,['master','worker','megrendelo','advertiser'],true)) emailRegistrationReply(422,['ok'=>false,'code'=>'ROLE']);
     $action=$_GET['action'] ?? 'status';
+    if($role==='advertiser' && $action==='start') emailRegistrationReply(422,['ok'=>false,'code'=>'ROLE']);
     if($action==='status' && $_SERVER['REQUEST_METHOD']==='GET') {
         $account=emailRegistrationCurrentAccount($context,$role);
         emailRegistrationReply(200,['ok'=>true,'csrfToken'=>$_SESSION['worker_csrf'],'account'=>$account,'country'=>$context['country'],'registrationEnabled'=>emailRegistrationEnabled()]);

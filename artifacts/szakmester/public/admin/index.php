@@ -703,6 +703,8 @@ $tabPerms = [
     'settings'     => 'admin_only',
     'content'      => 'admin_only',
     'analytics'    => 'admin_only',
+    'owner-overview' => 'admin_only',
+    'platform-category-ads' => 'admin_only',
     'categories'   => 'categories',
     'subcategories'=> 'subcategories',
     'category-seo' => 'admin_only',
@@ -713,6 +715,12 @@ if (isset($tabPerms[$tab])) {
     elseif ($req !== 'admin_only' && !canDo($req)) { $tab = 'dashboard'; }
 }
 
+if ($tab === 'owner-overview') {
+    require __DIR__.'/owner-overview-controller.php';
+}
+if ($tab === 'platform-category-ads') {
+    require __DIR__.'/platform-category-ads-controller.php';
+}
 if ($tab === 'master-registration' && isset($_GET['mr-media'])) {
     if (!isAdmin() || !canDo('masters')) { http_response_code(403); exit; }
     require_once __DIR__ . '/../php/master-registration-admin-core.php';
@@ -3027,8 +3035,10 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
     <a href="?tab=news" class="<?= $tab==='news'?'active':'' ?>">📰 Hírek és ajánlatok</a>
     <?php endif; ?>
     <?php if (isAdmin()): ?>
-    <a href="?tab=analytics" class="<?= $tab==='analytics'?'active':'' ?>">📈 Analitika</a>
     <a href="?tab=pricing" class="<?= $tab==='pricing'?'active':'' ?>">🏷️ Árjegyzék</a>
+    <a href="?tab=owner-overview" class="<?= $tab==='owner-overview'?'active':'' ?>">Országos főadmin – jelentkezők</a>
+    <a href="?tab=platform-category-ads">Platformhirdetések – országok és lépések</a>
+    <a href="adriagroup-nexus.php?view=owner-overview">Nexus – minden ország áttekintése</a>
     <a href="?tab=info-strip" class="<?= $tab==='info-strip'?'active':'' ?>">📣 Infósáv</a>
     <div class="nav-sep">Adminisztráció</div>
     <a href="?tab=mods" class="<?= $tab==='mods'?'active':'' ?>">👤 Moderátorok <span class="badge-cnt"><?= count($mods) ?></span></a>
@@ -3879,6 +3889,10 @@ elseif ($tab === 'jobs'):
 // ══════════════════════════════════════════════════════════════════════════════
 // MESTER SAJÁT HIRDETÉSEI — külön moderációs sor
 // ══════════════════════════════════════════════════════════════════════════════
+elseif ($tab === 'platform-category-ads' && isAdmin()):
+  require __DIR__.'/../services/platform-category-ads/ui/admin.php';
+elseif ($tab === 'owner-overview' && isAdmin()):
+  require __DIR__.'/../services/adriagroup/overview-ui/panel.php';
 elseif ($tab === 'master-registration' && isAdmin()):
   require __DIR__ . '/master-registration-controller.php';
   require __DIR__ . '/master-registration-panel.php';
@@ -4901,11 +4915,16 @@ $byPage    = [];
 $byRefCat  = [];
 $sessions  = [];
 
+$ownerSeenAnalyticsEvents=[];
 foreach ($events as $e) {
+    if(($e['type']??'')==='duration' && (int)($e['duration']??0)===0)continue;
+    $ownerEventId=(string)($e['eventId']??'');
+    if($ownerEventId!=='' && isset($ownerSeenAnalyticsEvents[$ownerEventId]))continue;
+    if($ownerEventId!=='')$ownerSeenAnalyticsEvents[$ownerEventId]=true;
     $d  = $e['date'] ?? '';
     $s  = $e['session'] ?? '';
     $dur = (int)($e['duration'] ?? 0);
-    $cc  = $e['country'] ?? 'HU';
+    $cc  = $e['country'] ?? 'unknown';
     $cn  = $e['country_name'] ?? $cc;
     $dev = $e['device'] ?? 'desktop';
     $pg  = $e['page'] ?? '/';
@@ -4940,7 +4959,7 @@ foreach ($events as $e) {
 
 }
 
-arsort($byCountry);
+uasort($byCountry,static fn($a,$b)=>$b['count']<=>$a['count']);
 arsort($byPage);
 
 $todayData = $byDay[$today] ?? ['visits'=>0,'sessions'=>[],'duration_sum'=>0,'duration_cnt'=>0];
@@ -4950,7 +4969,7 @@ $todaySessions = count($todayData['sessions']);
 $todayAvgDur   = $todayData['duration_cnt'] > 0 ? round($todayData['duration_sum'] / $todayData['duration_cnt']) : 0;
 
 $totalVisits = array_sum(array_column($byDay, 'visits'));
-$totalSessions = count(array_unique(array_column($events, 'session')));
+$totalSessions = count(array_unique(array_filter(array_column(array_filter($events, static fn($e)=>(int)($e['duration']??0)===0 && ($e['type']??'')!=='duration'), 'session'), static fn($s)=>is_string($s)&&$s!=='')));
 
 // Legutóbbi 15 látogató
 $recent = array_slice(array_reverse($events), 0, 15);

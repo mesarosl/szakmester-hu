@@ -411,6 +411,7 @@ a.selectable-contact.contact-intent[data-contact-intent="email"]:hover { backgro
 // Szakmester.hu Analytics — egyszerű látogatói követés
 (function() {
   try {
+    return; // Replaced by the unified, route-aware tracker below.
     var t0 = Date.now();
     var sid = sessionStorage.getItem('_sz_sid');
     if (!sid) { sid = (Math.random().toString(36) + Date.now().toString(36)).slice(2, 18); sessionStorage.setItem('_sz_sid', sid); }
@@ -454,5 +455,8 @@ a.selectable-contact.contact-intent[data-contact-intent="email"]:hover { backgro
 <script defer  src="./js/profile-busy-notice-v1.js?v=country-current-20261011-b860fbd292"></script>
 <script defer  src="./js/country-current-bridge.js?v=country-current-20261011-b860fbd292"></script>
   <script defer src="./js/registration-loader.js?v=country-current-20261011-b860fbd292"></script>
-  </body>
+<script src="./js/analytics-tracker-v2.js?v=2"></script>
+<script defer src="./js/worker-promo-ads-v1.js?v=2" data-worker-promo-ads-loader="1"></script>
+<script defer src="./js/bosnia-layout-repair-v1.js?v=2" data-bosnia-layout-repair-loader="1"></script>
+</body>
 </html>

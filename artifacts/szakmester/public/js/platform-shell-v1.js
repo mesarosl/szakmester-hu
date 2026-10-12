@@ -1,3 +1,11 @@
+/* Approved shared mobile navigation repair */
+(()=>{
+  if(document.querySelector("script[data-platform-mobile-navigation]"))return;
+  const script=document.createElement("script");
+  const base=new URL(document.currentScript.src).pathname.split("/js/platform-shell-v1.js")[0];
+  script.src=base+"/services/platform-category-ads/ui/mobile-navigation.js?v=3";
+  script.dataset.platformMobileNavigation="1";script.defer=true;document.head.append(script);
+})();
 /* Idempotent shell repair. Never reparent a React-owned node or change an action. */
 (function () {
   'use strict';

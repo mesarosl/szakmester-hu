@@ -4,6 +4,13 @@ description: Tulajdonosi igény az országonként elkülönült oldalak egy köz
 ---
 
 ## Tervezett országok és további weboldalak
+### Tulajdonosi regisztráció-felügyelet
+
+A tulajdonos az országadmin által elmaradt profiljóváhagyások és a meg nem erősített e-mailes regisztrációk kezelését is kéri a főadminból.
+
+**Why:** A tulajdonos a tisztázó kérdésnél mindkét esetet választotta. Nem csak a helyi adminok munkájának megtekintését kérte.
+
+**How to apply:** Az e-mail tulajdonosának kézi igazolása külön, indokolt és naplózott művelet legyen. Ne jelentsen automatikus profilközzétételt, csomagaktiválást vagy feloldást. Az indulás előtt álló országok korlátai megmaradnak.
 
 ### Baráti meghívók elhelyezése és célcímei
 

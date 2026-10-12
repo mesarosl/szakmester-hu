@@ -2,7 +2,8 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/worker-account-core.php';
-require_once __DIR__ . '/image-upload-context.php';
+if(!defined('MASTER_ONBOARDING_NO_MEDIA_BOOTSTRAP'))
+    require_once __DIR__ . '/image-upload-context.php';
 
 const MASTER_ONBOARDING_COUNTRIES = ['HU', 'AT', 'DE', 'SI', 'HR', 'RS', 'BA', 'ME', 'MK', 'NL', 'RO', 'PL', 'IT'];
 

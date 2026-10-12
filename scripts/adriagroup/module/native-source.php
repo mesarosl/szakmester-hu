@@ -18,6 +18,21 @@ final class AdriaNativeSource
     {
         if (!in_array($country,$this->configuration['countries'] ?? [],true)) throw new InvalidArgumentException('Tiltott ország.');
     }
+    public function ownerOverview(string $country,string $action,array $payload): array
+    {
+        $this->country($country);
+        if(in_array($action,['platform-state','platform-save'],true)){
+            require_once $this->root.'/php/platform-category-ads-core.php';
+            return $action==='platform-state'?platformAdState($this->root,$country):platformAdSave($this->root,$country,$payload,'Nexus-főadmin');
+        }
+        require_once $this->root.'/php/owner-country-overview.php';
+        return match($action) {
+            'owner-overview'=>ownerCountryOverview($this->root,$country,(int)($payload['days']??30)),
+            'owner-verify-email'=>ownerVerifyEmail($country,$payload,'Nexus-főadmin'),
+            'owner-review'=>ownerCountryReview($this->root,$country,$payload,'Nexus-főadmin'),
+            default=>throw new InvalidArgumentException('Ismeretlen tulajdonosi művelet.')
+        };
+    }
     private function directory(string $country): string
     {
         return $this->root . '/admin-data' . (!empty($this->configuration['regional']) ? '-' . $country : '');

@@ -11,9 +11,9 @@ try {
     $root = dirname(__DIR__,2);
     $config = require $root . '/admin-data/adriagroup-bridge/config.php';
     $key = base64_decode($config['key'] ?? '',true);
-    $body = file_get_contents('php://input',false,null,0,20001);
+    $body = file_get_contents('php://input',false,null,0,1500001);
     $signature = $_SERVER['HTTP_X_ADRIA_SIGNATURE'] ?? '';
-    if ($key === false || strlen($body)>20000 || !preg_match('/^[a-f0-9]{64}$/D',$signature)
+    if ($key === false || strlen($body)>1500000 || !preg_match('/^[a-f0-9]{64}$/D',$signature)
         || !hash_equals(hash_hmac('sha256',$body,$key),$signature)) {
         http_response_code(404); echo '{"ok":false}'; exit;
     }
@@ -31,6 +31,7 @@ try {
     $country = (string)($request['country'] ?? '');
     $p = $request['payload'] ?? [];
     $result = match($request['action'] ?? '') {
+        'owner-overview','owner-verify-email','owner-review','platform-state','platform-save'=>$source->ownerOverview($country,(string)$request['action'],$p),
         'accounts' => $source->accounts($country),
         'save-account-email' => $source->email($country,(string)($p['role']??''),(string)($p['id']??''),(string)($p['email']??'')),
         'delete-account' => $source->delete($country,(string)($p['role']??''),(string)($p['id']??''),(string)($p['confirmation']??'')),

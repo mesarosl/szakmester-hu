@@ -50,6 +50,22 @@ try {
     $action=is_string($_GET['action']??null)?$_GET['action']:'';
     $json=$action!=='' || str_contains($_SERVER['HTTP_ACCEPT']??'','application/json');
     if ($method==='GET' && !$json) {
+        if($auth && ($_GET['view']??'')==='platform-category-ads'){
+            $nexus=new AdriaFileNexus(dirname($private,2),$private,$key);
+            $platformAdsAdminConfig=['endpoint'=>'adriagroup-nexus.php?view=platform-category-ads','csrf'=>$_SESSION['csrf'],'countries'=>$nexus->countries()];
+            session_write_close();
+            ?><!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nexus – Platformhirdetések</title><meta name="robots" content="noindex,nofollow"></head><body><main style="max-width:1500px;margin:auto;padding:16px"><p><a href="adriagroup-nexus.php">Vissza a Nexushoz</a></p><?php require dirname(__DIR__,2).'/platform-category-ads/ui/admin.php'; ?></main></body></html><?php
+            exit;
+        }
+        if($auth && ($_GET['view']??'')==='owner-overview'){
+            $nexus=new AdriaFileNexus(dirname($private,2),$private,$key);
+            $ownerOverviewEndpoint='adriagroup-nexus.php?view=owner-overview';
+            $ownerOverviewCsrf=$_SESSION['csrf'];
+            $ownerOverviewCountries=$nexus->countries();
+            session_write_close();
+            ?><!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nexus – Országos főadmin</title><meta name="robots" content="noindex,nofollow"></head><body><main style="max-width:1500px;margin:auto;padding:16px"><p><a href="adriagroup-nexus.php">Vissza a Nexushoz</a></p><?php require dirname(__DIR__).'/overview-ui/panel.php'; ?></main></body></html><?php
+            exit;
+        }
         session_write_close();
         $assetPrefix='../services/adriagroup/';
         ?><!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ADRIAGROUP · Tulajdonosi vezérlőpult</title><meta name="robots" content="noindex,nofollow"></head><body><?php require __DIR__ . '/ui.php'; ?></body></html><?php
@@ -58,8 +74,8 @@ try {
     $input=[];
     if ($method==='POST') {
         if ((int)($_SERVER['CONTENT_LENGTH']??0)>220000) adr_reply(['ok'=>false,'error'=>'A kérés túl nagy.'],413);
-        $body=file_get_contents('php://input',false,null,0,220001);
-        if (strlen($body)>220000) adr_reply(['ok'=>false,'error'=>'A kérés túl nagy.'],413);
+        $body=file_get_contents('php://input',false,null,0,1500001);
+        if (strlen($body)>(($_GET['action']??'')==='platform-save'?1500000:220000)) adr_reply(['ok'=>false,'error'=>'A kérés túl nagy.'],413);
         $input=json_decode($body,true,32,JSON_THROW_ON_ERROR);
         if (!is_array($input)) throw new InvalidArgumentException('Érvénytelen kérés.');
         if (!is_string($_SERVER['HTTP_X_CSRF_TOKEN']??null) || !hash_equals($_SESSION['csrf'],$_SERVER['HTTP_X_CSRF_TOKEN']))
@@ -75,7 +91,7 @@ try {
     }
     if (!$auth) {
         if ($action!=='') adr_reply(['ok'=>false,'error'=>'Tulajdonosi belépés szükséges.'],401);
-        adr_reply(['ok'=>true,'authenticated'=>false,'csrf'=>$_SESSION['csrf']]);
+        adr_reply(['ok'=>true,'authenticated'=>false,'configured'=>true,'csrf'=>$_SESSION['csrf']]);
     }
     if ($action==='logout') {
         if ($method!=='POST') adr_reply(['ok'=>false,'error'=>'POST szükséges.'],405);
@@ -97,12 +113,22 @@ try {
     }
     if ($action==='campaigns' && $method==='GET') adr_reply(['ok'=>true,'campaigns'=>$nexus->campaignList($country)]);
     if ($action==='staff-state' && $method==='GET') adr_reply(['ok'=>true]+$nexus->source($country));
+    if($action==='platform-state' && $method==='GET'){session_write_close();adr_reply($nexus->source($country,$action));}
+    if($action==='owner-overview' && $method==='GET'){
+        session_write_close();
+        adr_reply(['ok'=>true]+$nexus->source($country,$action,['days'=>(int)($_GET['days']??30)]));
+    }
     if ($action==='list-sites' && $method==='GET') adr_reply(['ok'=>true,'country'=>$country,'websites'=>$nexus->websites($country)]);
     if ($action==='invoice-list' && $method==='GET') {
         require_once dirname(__DIR__).'/billing/actions.php';
         adr_reply(adr_invoice_action(dirname($private,2),$country,$action,[]) + ['csrf'=>$_SESSION['csrf']]);
     }
     if ($method!=='POST') adr_reply(['ok'=>false,'error'=>'A módosításhoz POST szükséges.'],405);
+    if($action==='platform-save'){if(($input['invoiceOperation']??'')==='send')set_time_limit(80);session_write_close();adr_reply($nexus->source($country,$action,$input));}
+    if(in_array($action,['owner-verify-email','owner-review'],true)){
+        session_write_close();
+        adr_reply(['ok'=>true]+$nexus->source($country,$action,$input));
+    }
     if ($action==='invoice-send') {
         session_write_close();
         require_once dirname(__DIR__).'/billing/actions.php';

@@ -79,6 +79,8 @@ $escapedAssetPrefix = htmlspecialchars($assetPrefix, ENT_QUOTES | ENT_SUBSTITUTE
       </form>
     </details>
     <nav class="section-nav" aria-label="Vezérlőpult nézetek">
+      <a class="nav-tab" href="adriagroup-nexus.php?view=platform-category-ads">Platformhirdetések – országok és lépésnapló</a>
+      <a class="nav-tab" href="adriagroup-nexus.php?view=owner-overview">Országos főadmin: jelentkezők és analitika</a>
       <button type="button" class="nav-tab is-active" data-view="management">Felügyelet <span>01</span></button>
       <button type="button" class="nav-tab" data-view="mail">Postafiók és jogi szöveg <span>02</span></button>
       <button type="button" class="nav-tab" data-view="campaigns">Küldemények <span>03</span></button>

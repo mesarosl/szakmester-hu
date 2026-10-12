@@ -130,6 +130,8 @@ function registrationReview(string $id, string $action, array $input, string $ac
     return registrationWithStore(static function (&$state) use ($id,$action,$input,$actor) {
         if (!isset($state['applications'][$id])) throw new InvalidArgumentException('A kérelem nem található.');
         $row = &$state['applications'][$id];
+        if(isset($input['_expectedStatus']) && $row['status']!==$input['_expectedStatus'])
+            throw new InvalidArgumentException('A kérelem állapota közben megváltozott; frissítsd az áttekintést.');
         $country = $row['country'];
         $today = new DateTimeImmutable('today', new DateTimeZone('Europe/Vienna'));
         if ($action === 'approve-gift') {

@@ -11,11 +11,13 @@
 - [PRIMARY PROJECT: szakmester.hu](primary-project.md) — ez a projekt elsődleges célja a szakmester.hu; minden session elején fókuszálj a canvas szakmester.hu frame-jére (artifact:v3:artifacts/szakmester); a többi projekt (fagyi, palacsinta) másodlagos.
 - [Testvérplatformok terv](sister-platforms-plan.md) — sorrendben, minden ország nyilvános oldala és adminja együtt módosul; az indulás előtti és lokalizációs korlátok maradnak.
 - [Központi országadmin és üzenetküldés](central-country-admin.md) — az ADRIAGROUP jóváhagyott fájlos módban működjön; országjogosultság és visszavont hozzáférés maradjon elkülönített.
+- [Országos adminválaszok méretkorlátja](country-admin-response-limits.md) — azonos külföldi hibánál ellenőrizd a csonkolt JSON-t; a teljes szöveges napló nagyobb átviteli keretet igényelhet.
 - [Loopia routing és statikus cache](loopia-htaccess-limits.md) — alap RewriteRule; az apex→www útvonalvesztés szolgáltatói javítást igényel; régi belépőket és asseteket külön ellenőrizz.
 - [QR-kódos profilpublikáció](qr-code-profile-publishing.md) — QR-kód csak admin által jóváhagyott, aktív országos profil után jelenhet meg és nyithatja meg a nyilvános adatlapot
 - [Loopia FTP configuration inventory](loopia-ftp-inventory.md) — a secret-only ellenőrzés téves hiányt jelezhet; a megosztott környezeti változók meglétét is ellenőrizni kell, értékek kiírása nélkül.
 - [Testvéroldalak favicon-elvárása](sister-site-favicons.md) — a forgó ikon mindig az adott oldal nevének betűit mutassa; soha ne jelenjen meg helyette narancssárga négyzet.
 - [Desktop navigation detection](desktop-navigation-detection.md) — a live desktop screenshot may report no fine pointer; pointer-only CSS can hide the full menu.
+- [Élő mobilmenük](mobile-native-navigation.md) — látható gomb is lefagyhat; országváltás után rejtett, másik országhoz tartozó menü is a dokumentumban maradhat.
 - [Shared expansion poll counts](cross-market-vote-counts.md) — static fetch mocks can hide real PHP vote endpoints; only server-backed tallies aggregate visitors.
 - [További bővítési célországok](expansion-market-plan.md) — a tulajdonos 2026-os tervében spanyol, portugál, dán, bolgár, görög és török szavazási jelölt is szerepel.
 - [Loopia upload baseline](loopia-upload-baseline.md) — compare live files before targeted FTPS releases; test query-aware static hash redirects on the live site.
@@ -84,3 +86,5 @@
 - [Ajándék Profi aktiválása](master-gift-profi-activation.md) — országonként 600, hat hónapos ajándék; csak aktiváláskor fogy a keret, lejárat előtt 14 nappal e-mail.
 - [Főadmin csomagkezelés és ellenőrzés](master-admin-review-rules.md) — szűrés, egyedi hosszabbítás, elutasítás és újraküldés, kódex miatti kizárás, külföldi saját cégek.
 - [Szakmester Facebook-oldala](szakmester-facebook-page.md) — SzakMesterOnline: hivatalos oldal és a mesterek engedélyéhez kötött későbbi videóközzététel célja.
+- [Önálló PHP-függőségek](standalone-php-dependencies.md) — a monorepós képfeldolgozó-shim nem önálló Loopia-modul; az adatnézet ne függjön a médiabetöltéstől.
+- [Saját országos hirdetések](own-platform-category-ads.md) — elfogadott céges megjelenések, fővárosi pótlás és valódi natív keresési belépők; nem emberi álregisztrációk.

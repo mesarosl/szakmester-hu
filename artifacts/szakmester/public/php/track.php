@@ -61,8 +61,11 @@ $event = [
     'hour'         => (int)date('H'),
     'page'         => $page ?: '/',
     'duration'     => $duration,
-    'country'      => $geo['countryCode'] ?? 'HU',
-    'country_name' => $geo['country']     ?? 'Magyarország',
+    'type'         => ($data['type']??'')==='duration'?'duration':'pageview',
+    'eventId'      => substr(preg_replace('/[^a-zA-Z0-9_-]/','',(string)($data['eventId']??'')),0,80),
+    'pageViewId'   => substr(preg_replace('/[^a-zA-Z0-9_-]/','',(string)($data['pageViewId']??'')),0,64),
+    'country'      => $geo['countryCode'] ?? 'unknown',
+    'country_name' => $geo['country']     ?? 'Ismeretlen',
     'city'         => $geo['city']        ?? '',
     'referrer'     => $referrer,
     'ref_cat'      => $refCat,
@@ -100,10 +103,10 @@ echo json_encode(['ok' => true]);
 
 // ─── Geolokáció IP alapján (cache-selt) ────────────────────────────────────
 function getGeo(string $ip, string $admDir): array {
-    // Lokális/private IP → alapértelmezetten HU
+    // Local/private addresses do not establish a real visitor country.
     if (in_array($ip, ['127.0.0.1','::1'], true)
         || preg_match('/^(10\.|172\.(1[6-9]|2\d|3[01])\.|192\.168\.)/', $ip)) {
-        return ['countryCode'=>'HU','country'=>'Magyarország','city'=>'Helyi'];
+        return ['countryCode'=>'unknown','country'=>'Ismeretlen','city'=>'Helyi'];
     }
 
     $cacheFile = $admDir . 'geo-cache.json';
@@ -119,7 +122,7 @@ function getGeo(string $ip, string $admDir): array {
     }
 
     // ip-api.com (ingyenes, 45 req/min, no API key)
-    $geo = ['countryCode'=>'HU','country'=>'Magyarország','city'=>'','_ts'=>$now];
+    $geo = ['countryCode'=>'unknown','country'=>'Ismeretlen','city'=>'','_ts'=>$now];
     try {
         if (ini_get('allow_url_fopen')) {
             $ctx = stream_context_create(['http'=>['timeout'=>3,'method'=>'GET']]);
@@ -128,8 +131,8 @@ function getGeo(string $ip, string $admDir): array {
                 $parsed = json_decode($res, true) ?: [];
                 if (($parsed['status'] ?? '') === 'success') {
                     $geo = [
-                        'countryCode' => $parsed['countryCode'] ?? 'HU',
-                        'country'     => $parsed['country']     ?? 'Magyarország',
+                        'countryCode' => $parsed['countryCode'] ?? 'unknown',
+                        'country'     => $parsed['country']     ?? 'Ismeretlen',
                         'city'        => $parsed['city']        ?? '',
                         '_ts'         => $now,
                     ];

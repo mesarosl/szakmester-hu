@@ -2119,3 +2119,31 @@ mtime_ms = 1791764032023
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/f9cdf553-1c18-4d29-9088-1764e284d111/528d82e3-ab18-4d81-b698-e0e4c433ea73"
 storage_version_token = "1791764041811206"
 content_type = "image/png"
+
+[[outputs]]
+id = "sPOvifOvOzCP55OZBXFZ3"
+uri = "file://generated-artifacts/platform-category-ads/ellenorzesi-jelentes.html"
+type = "html"
+title = "Kategóriahirdetések – részletes éles jelentés"
+description = "Országonkénti eredmények, elvégzett lépések, javított hibák és nyitott ellenőrzések."
+logical_id = "e0a8b2c7-43e8-4cfa-ada3-3686b8d234c2"
+content_hash = "sha256:52c86554dbfc391ad2cc3ec91e9bb5b9e625bbaa156deff395bce171c63e4147"
+size = 6559
+mtime_ms = 1791811699177
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/e0a8b2c7-43e8-4cfa-ada3-3686b8d234c2/0ebd3515-b7e8-44f8-be65-f9e65a512e45"
+storage_version_token = "1791811730162206"
+content_type = "text/html"
+
+[[outputs]]
+id = "Ek7Qk4JhGMlo_CsMmIWrW"
+uri = "file://generated-artifacts/platform-category-ads/hirdetesrekordok.csv"
+type = "table"
+title = "Mind az 5044 saját hirdetésrekord"
+description = "Hirdetésazonosító, ország, kategória, írásmód, képállapot és hiányzó helyi nevek."
+logical_id = "7c145e3c-1c5b-47f0-afd0-e4217aacd479"
+content_hash = "sha256:0a0aabe63bb888e8d0656dcda67c08a1d051beaa6c16b9749baf3fc9f0d559ff"
+size = 1510311
+mtime_ms = 1791811699173
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/7c145e3c-1c5b-47f0-afd0-e4217aacd479/5d88f8f6-bd3e-4be3-b8d3-ed89c1c95e41"
+storage_version_token = "1791811731687391"
+content_type = "text/csv"
