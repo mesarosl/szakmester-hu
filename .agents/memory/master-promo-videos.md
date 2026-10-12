@@ -29,6 +29,10 @@ A tulajdonos később kérte a regisztrációhoz integrált, 35–45 másodperce
 
 A tulajdonos a Facebook mellett TikTokra is automatikus videófeltöltést kért.
 
+A tulajdonos a szakmester.hu fejlécében már beállított TikTok-fiókot jelölte ki célként. Az ellenőrzött helyi beállításban ez https://tiktok.com/@szakmester.
+
 **Why:** „a tiktok ra is ra kellene tenni automatikusan”.
 
-**How to apply:** A TikTok is célcsatorna legyen, a platform saját fiókjára. A mester Facebook-engedélye nem helyettesíti a külön TikTok-engedélyt. A tényleges közzétételhez biztonságos fiók-összekapcsolás és a TikTok által támogatott közzétételi megoldás szükséges.
+**Why:** A tulajdonos javította az ismételt fiókkérdést: „megadtam marf neked ott van a fejlecben”.
+
+**How to apply:** A TikTok is célcsatorna legyen, a platform saját fiókjára. Először ellenőrizd a meglévő fejléc- és oldalbeállításokat; a már megadott fiók linkjét ne kérd el újra. A mester Facebook-engedélye nem helyettesíti a külön TikTok-engedélyt. A tényleges közzétételhez biztonságos fiók-összekapcsolás és a TikTok által támogatott közzétételi megoldás szükséges; a nyilvános profilhivatkozás nem közzétételi jogosultság.
