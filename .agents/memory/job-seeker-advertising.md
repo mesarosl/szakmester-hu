@@ -49,6 +49,14 @@ a mező. Az „akár 25” igényt ne szűkítsd egyetlen kategóriára; szigor�
 felső korlátot ne találj ki ebből. A Tanuló/Egyéb hirdetési választás
 nem engedély új központi szakmakategóriák létrehozására.
 
+## Megjelenési terület: teljes ország vagy megye/tartomány
+
+A lakóhely és a hirdetés feladásának helye nem a megjelenési terület. A Budapesten lakó munkakereső külön választhassa ki, hogy egész Németországban vagy csak Bayernben szeretne dolgozni és megjelenni. Teljes ország választásakor országos a megjelenés; kizárólag Bayern választásakor csak arra a tartományra vonatkozik, nem egész Németországra. Minden célországnál annak saját megyei/tartományi területeit kell figyelembe venni.
+
+**Why:** A tulajdonos kiemelte: „Ha csak Bayern akkor csak ott jelenik meg nem egész Németországban”, miközben a kereten Budapest marad, mert ott lakik.
+
+**How to apply:** A lakóhelytől külön tárold és kezeld a választott célországot és annak teljes országra vagy megye/tartomány területére vonatkozó beállítását. A nyilvános megjelenés és a keresési találatok kövessék a választott területet. A korábbi tapasztalati kategóriák, a keresett munkakategóriák, a saját üzenet és a hirdetéshez megadott nyilvános kapcsolati adatok külön adatok; egyik se helyettesítse a másikat.
+
 ## Országválasztás és helyi szövegek
 
 A származási ország, a lakóhely és a választott célország megkülönböztetésére az egész platform közös [hirdetői országjelölési szabálya](shared-advertiser-origin.md) vonatkozik, mesterekre és munkakeresőkre egyaránt.
