@@ -18,11 +18,12 @@ const categories: ("Összes" | RecipeCategory)[] = [
 export default function Recipes() {
   const [activeCategory, setActiveCategory] = useState<"Összes" | RecipeCategory>("Összes");
   const [searchQuery, setSearchQuery] = useState("");
+  const searchTerm = searchQuery.trim();
 
   const filteredRecipes = useMemo(() => {
+    const searchLower = searchTerm.toLowerCase();
     return RECEPTEK.filter((recipe) => {
       const matchesCategory = activeCategory === "Összes" || recipe.category === activeCategory;
-      const searchLower = searchQuery.toLowerCase();
       const matchesSearch = 
         recipe.title.toLowerCase().includes(searchLower) || 
         recipe.description.toLowerCase().includes(searchLower) ||
@@ -32,7 +33,7 @@ export default function Recipes() {
       
       return matchesCategory && matchesSearch;
     });
-  }, [activeCategory, searchQuery]);
+  }, [activeCategory, searchTerm]);
 
   return (
     <div className="pt-24 pb-12 container mx-auto px-4 min-h-screen">
@@ -49,15 +50,20 @@ export default function Recipes() {
           A klasszikus nagymama-félétől a modern, proteines változatokig. Találja meg a tökéletes receptet!
         </p>
 
-        <div className="relative max-w-xl mx-auto mb-8">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground w-5 h-5" />
-          <Input 
-            type="search" 
-            placeholder="Keresés recept, hozzávaló vagy kulcsszó alapján..." 
-            className="pl-10 h-12 rounded-full border-primary/20 focus-visible:ring-primary shadow-sm"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-          />
+        <div className="max-w-xl mx-auto mb-8">
+          <div className="relative">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground w-5 h-5" />
+            <Input
+              type="search"
+              placeholder="Keresés recept, hozzávaló vagy kulcsszó alapján..."
+              className="pl-10 h-12 rounded-full border-primary/20 focus-visible:ring-primary shadow-sm"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
+          </div>
+          <p role="status" aria-live="polite" aria-atomic="true" className="mt-2 text-sm text-muted-foreground">
+            {searchTerm ? `${filteredRecipes.length} találat` : ""}
+          </p>
         </div>
 
         <div className="flex flex-wrap justify-center gap-2">
@@ -85,7 +91,9 @@ export default function Recipes() {
         </div>
       ) : (
         <div className="text-center py-20 bg-muted/30 rounded-3xl">
-          <h3 className="text-xl font-bold text-foreground mb-2">Nincs találat</h3>
+          <h3 className="text-xl font-bold text-foreground mb-2 break-words">
+            {searchTerm ? `Nincs találat erre: „${searchTerm}”` : "Nincs találat"}
+          </h3>
           <p className="text-muted-foreground">Próbáljon meg más kifejezésre keresni vagy válasszon másik kategóriát.</p>
         </div>
       )}

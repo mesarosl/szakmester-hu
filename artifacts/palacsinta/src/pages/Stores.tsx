@@ -23,6 +23,7 @@ interface Store {
 export default function Stores() {
   const [selectedCounty, setSelectedCounty] = useState<string>("Összes");
   const [searchQuery, setSearchQuery] = useState("");
+  const searchTerm = searchQuery.trim();
 
   const { data: stores, isLoading, error } = useQuery<Store[]>({
     queryKey: ["stores"],
@@ -34,7 +35,7 @@ export default function Stores() {
   });
 
   const filteredStores = useMemo(() => {
-    const q = searchQuery.toLowerCase();
+    const q = searchTerm.toLowerCase();
     return (stores ?? []).filter(store => {
       const matchesCounty = selectedCounty === "Összes" || store.county === selectedCounty;
       const matchesSearch =
@@ -44,7 +45,7 @@ export default function Stores() {
         store.county.toLowerCase().includes(q);
       return matchesCounty && matchesSearch;
     });
-  }, [stores, selectedCounty, searchQuery]);
+  }, [stores, selectedCounty, searchTerm]);
 
   return (
     <div className="pt-24 pb-12 min-h-screen bg-gray-50/50">
@@ -62,15 +63,20 @@ export default function Stores() {
             Fedezze fel az ország legjobb palacsintázóit! Keresgéljen megyénként, és találja meg a következő kedvenc helyét.
           </p>
 
-          <div className="relative max-w-xl mx-auto">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground w-5 h-5" />
-            <Input
-              type="search"
-              placeholder="Keresés város vagy megye alapján..."
-              className="pl-10 h-12 rounded-full border-primary/20 focus-visible:ring-primary shadow-sm"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-            />
+          <div className="max-w-xl mx-auto">
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground w-5 h-5" />
+              <Input
+                type="search"
+                placeholder="Keresés város vagy megye alapján..."
+                className="pl-10 h-12 rounded-full border-primary/20 focus-visible:ring-primary shadow-sm"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+              />
+            </div>
+            <p role="status" aria-live="polite" aria-atomic="true" className="mt-2 text-sm text-muted-foreground">
+              {searchTerm && !isLoading && !error ? `${filteredStores.length} találat` : ""}
+            </p>
           </div>
         </div>
 
@@ -122,8 +128,14 @@ export default function Stores() {
           </div>
         ) : filteredStores.length === 0 ? (
           <div className="text-center py-20 bg-white rounded-2xl border border-border">
-            <h3 className="text-xl font-bold text-foreground mb-2">Nincs találat</h3>
-            <p className="text-muted-foreground">Ebben a megyében jelenleg nincs rögzített palacsintázó az adatbázisunkban.</p>
+            <h3 className="text-xl font-bold text-foreground mb-2 break-words">
+              {searchTerm ? `Nincs találat erre: „${searchTerm}”` : "Nincs találat"}
+            </h3>
+            <p className="text-muted-foreground">
+              {searchTerm
+                ? "Próbáljon meg más kifejezésre keresni vagy válasszon másik megyét."
+                : "Ebben a megyében jelenleg nincs rögzített palacsintázó az adatbázisunkban."}
+            </p>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
