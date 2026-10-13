@@ -12,7 +12,7 @@ function registrationAccessDeny(): never
     echo json_encode([
         'ok' => false,
         'code' => 'REGISTRATION_CODE_INVALID',
-        'error' => 'A regisztrációhoz érvényes regisztrációs kód szükséges.',
+        'error' => 'Für die Registrierung ist ein gültiger Registrierungscode erforderlich.',
     ], JSON_UNESCAPED_UNICODE);
     exit;
 }

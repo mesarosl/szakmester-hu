@@ -1,0 +1,145 @@
+/* Additive public-shell parity with the approved Szakmester.hu frame.
+   Country-owned copy, links, ordering and visibility remain untouched. */
+:root {
+  --network-frame-width: 1360px;
+  --network-frame-gutter: clamp(16px, 2.4vw, 40px);
+  --network-header-main: #0f1f4a;
+  --network-header-nav: #1e3a8a;
+  --network-info: #f97316;
+  --network-footer: #0a1628;
+}
+
+[data-network-shell-root] {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+[data-network-shell-main] {
+  flex: 1 0 auto;
+  min-width: 0;
+}
+
+[data-network-shell-footer] {
+  flex-shrink: 0;
+  margin-top: auto;
+}
+
+/* Szakmester's shared 1360px content frame, including local shell aliases. */
+[data-network-shell-root] :is(
+  .container,
+  .editorial-shell,
+  .sn-wrap,
+  .ws-wrap,
+  .mb-wrap,
+  .header-inner,
+  .header-top,
+  .header-main > .container,
+  .footer-inner,
+  .footer-bottom,
+  .mb-footer-top,
+  .mb-footer-bottom,
+  .site-footer__container,
+  .site-footer__bottom
+) {
+  width: min(var(--network-frame-width), calc(100% - 2 * var(--network-frame-gutter)));
+  max-width: var(--network-frame-width);
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+/* Do not change country-specific sticky/touch breakpoints or menu contents. */
+[data-network-shell-header] {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+[data-network-shell-header] [data-platform-wordmark] {
+  font-size: 24px !important;
+}
+
+[data-network-shell-header] > :is(.bg-\[\#0f1f4a\], .header-main, .header-top, .mb-head-row) {
+  min-height: 64px;
+  box-sizing: border-box;
+}
+
+[data-network-shell-header] :is(.site-desktop-navigation, .site-desktop-nav, .nav, .mb-nav) {
+  background-color: var(--network-header-nav);
+  color: #fff;
+}
+
+[data-network-shell-nav] {
+  background-color: var(--network-header-nav);
+  color: #fff;
+}
+
+[data-network-shell-nav] a {
+  min-height: 44px;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+[data-network-shell-header] :is(.site-desktop-navigation > .container, .site-desktop-nav ul, .nav-inner, .mb-nav) {
+  width: min(var(--network-frame-width), calc(100% - 2 * var(--network-frame-gutter)));
+  max-width: var(--network-frame-width);
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+[data-network-shell-header] :is(.site-desktop-navigation a, .site-desktop-nav a, .nav a, .mb-nav a) {
+  min-height: 44px;
+  box-sizing: border-box;
+}
+
+/* The HU InfoStrip is a compact, full-width orange band with a 44px control
+   rhythm; retain each country's own message and its existing controls. */
+[data-network-shell-root] [data-network-shell-info] {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  box-sizing: border-box;
+  background-color: var(--network-info);
+  color: #fff;
+}
+
+[data-network-shell-info] > :is(.container, .info-inner, .info-strip__inner) {
+  width: min(var(--network-frame-width), calc(100% - 2 * var(--network-frame-gutter)));
+  max-width: var(--network-frame-width);
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+/* Avoid changing which navigation is shown: only harmonize its full-width
+   surface and allow long translated labels to remain accessible. */
+[data-network-shell-header] :is(.site-desktop-navigation ul, .site-desktop-nav ul, .nav-inner, .mb-nav) {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+[data-network-shell-header] :is(.site-desktop-navigation, .site-desktop-nav, .nav, .mb-nav) a {
+  white-space: nowrap;
+}
+
+[data-network-shell-root] [data-network-shell-footer] {
+  background-color: var(--network-footer);
+}
+
+@media (max-width: 767px) {
+  :root { --network-frame-gutter: 16px; }
+
+  [data-network-shell-header] > :is(.bg-\[\#0f1f4a\], .header-main, .header-top, .mb-head-row) {
+    min-height: 64px;
+  }
+
+  [data-network-shell-header] :is(.site-desktop-navigation > .container, .site-desktop-nav ul, .nav-inner, .mb-nav) {
+    width: calc(100% - 32px);
+  }
+
+  [data-network-shell-info] {
+    min-height: 40px;
+  }
+}

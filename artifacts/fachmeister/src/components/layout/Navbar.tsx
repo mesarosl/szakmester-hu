@@ -34,7 +34,6 @@ export function Navbar() {
   const country = location.startsWith("/at") ? "at" : location.startsWith("/de") ? "de" : null;
   const marketHref = (destination: PublicCountry) => countryMenuHref(location, browserSearch, country, destination);
   const countryHome = country ? countryPath(country, "/") : "/";
-  const countryInfoPath = country ? countryPath(country, "/info") : "/";
   const navItems = country
     ? [
       { label: "Startseite", path: countryHome },
@@ -158,24 +157,24 @@ export function Navbar() {
             </a>}
             <div className="flex items-center gap-0 sm:gap-1.5">
               <Link
-                href={country ? countryInfoPath : "/anmelden"}
+                href={country ? countryPath(country, "/konto") : "/anmelden"}
                 className="min-h-11 min-w-11 border border-white/30 rounded-md text-white hover:bg-white/10 hover:text-white bg-transparent font-semibold px-1 sm:px-3 flex items-center justify-center gap-1.5 transition-colors"
-                aria-label="Anmelden"
+                aria-label={country ? "Mein Konto" : "Anmelden"}
               >
                 <User className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">{country ? "Status" : "Anmelden"}</span>
+                <span className="hidden sm:inline">{country ? "Mein Konto" : "Anmelden"}</span>
               </Link>
               {/* Registrierung dropdown */}
               <div className="relative" ref={regRef}>
                 <Button
                   size="sm"
-                  aria-label={PUBLIC_REGISTRATIONS_PAUSED ? "Registrierung pausiert — Rolleninformationen öffnen" : "Registrierung"}
+                   aria-label={!country && PUBLIC_REGISTRATIONS_PAUSED ? "Registrierung pausiert — Rolleninformationen öffnen" : "Rollen und Konto öffnen"}
                   aria-expanded={regOpen}
                   onClick={() => setRegOpen(!regOpen)}
-                  className={`min-h-11 min-w-11 text-white font-bold px-2 sm:px-4 flex items-center justify-center gap-1.5 ${PUBLIC_REGISTRATIONS_PAUSED ? "bg-[#657181] hover:bg-[#526071] shadow-none" : "bg-[#f97316] hover:bg-[#ea6c0a] shadow-lg shadow-orange-500/20"}`}
+                   className={`min-h-11 min-w-11 text-white font-bold px-2 sm:px-4 flex items-center justify-center gap-1.5 ${!country && PUBLIC_REGISTRATIONS_PAUSED ? "bg-[#657181] hover:bg-[#526071] shadow-none" : "bg-[#f97316] hover:bg-[#ea6c0a] shadow-lg shadow-orange-500/20"}`}
                 >
-                  <span className="hidden sm:inline">{PUBLIC_REGISTRATIONS_PAUSED ? "Registrierung pausiert" : "Registrierung"}</span>
-                  <span className="sm:hidden max-w-[62px] text-center text-[9px] leading-tight">{PUBLIC_REGISTRATIONS_PAUSED ? "Registrierung pausiert" : "+"}</span>
+                   <span className="hidden sm:inline">{!country && PUBLIC_REGISTRATIONS_PAUSED ? "Registrierung pausiert" : country ? "Konto" : "Registrierung"}</span>
+                   <span className="sm:hidden max-w-[62px] text-center text-[9px] leading-tight">{!country && PUBLIC_REGISTRATIONS_PAUSED ? "Registrierung pausiert" : "+"}</span>
                   <ChevronDown className={`w-3 h-3 transition-transform ${regOpen ? "rotate-180" : ""}`} />
                 </Button>
                 {regOpen && (
@@ -184,9 +183,9 @@ export function Navbar() {
                       const opt = country
                         ? {
                           ...sourceOption,
-                          href: countryPath(country, `/info/${sourceOption.icon === Hammer ? "fachkraefte" : sourceOption.icon === Search ? "arbeitssuche" : "auftrag"}`),
+                          href: countryPath(country, `/konto?role=${sourceOption.icon === Hammer ? "master" : sourceOption.icon === Search ? "worker" : "customer"}`),
                           label: sourceOption.icon === Hammer ? "Ich bin Fachkraft" : sourceOption.icon === Search ? "Ich suche Arbeit" : "Ich vergebe Aufträge",
-                          sub: "Derzeit pausiert · Informationen",
+                          sub: sourceOption.icon === Hammer ? "Fachbetrieb und Anzeigen verwalten" : sourceOption.icon === Search ? "Profil und Übungsergebnisse" : "Aufträge und Anfragen ansehen",
                         }
                         : sourceOption;
                       const Icon = opt.icon;

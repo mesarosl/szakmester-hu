@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Advertiser details — local UI preview</title>
+  <link rel="stylesheet" href="css/advertiser-details-v1.css">
+  <style>
+    *{box-sizing:border-box}body{margin:0;min-height:100dvh;background:#f7f5f1;color:#17254b;font:16px/1.6 system-ui,sans-serif}
+    header,footer{padding:18px max(20px,calc((100% - 900px)/2));background:#17254b;color:#fff}
+    main{width:min(100% - 32px,760px);margin:30px auto 56px}
+    .demo-panel{margin-top:38px;padding-top:26px;border-top:1px solid #d5d9df}
+    .demo-note{padding:13px 16px;margin:0 0 22px;background:#fff0de;border-left:4px solid #b64d0d;font-size:.92rem}
+    footer{font-size:.86rem}
+  </style>
+</head>
+<body>
+  <header><strong>Szakmester</strong> <span>· Local interface preview</span></header>
+  <main>
+    <p class="demo-note"><strong>Demonstration only.</strong> This local fixture uses in-memory sample details. Saving is intentionally unavailable; no persistence is claimed.</p>
+    <div id="details"></div>
+    <section class="demo-panel" aria-labelledby="public-demo-title">
+      <h2 id="public-demo-title">Approved public-card example</h2>
+      <p>Approval is simulated for this local sample. It is rendered through the same safe public projection, but is not fetched from an account or saved as an approval.</p>
+      <div id="public-details"></div>
+    </section>
+  </main>
+  <footer>Profile details preview · no account or backend connection</footer>
+  <script src="js/advertiser-details-v1.js" data-locale-url="../data/advertiser-details-locales.json"></script>
+  <script>
+    const demo = {version:1,publicName:"",birthDate:"1988-06-14",timezone:"Europe/Budapest",availability:[
+      {day:1,slots:[{from:"08:30",to:"12:00"},{from:"13:30",to:"17:15"}]},
+      {day:3,slots:[{from:"09:00",to:"13:00"}]},
+      {day:5,slots:[{from:"08:00",to:"11:45"}]}
+    ],languages:[
+      {code:"hu",spoken:"C2",written:"C1",listening:"C2",reading:"C2",motherTongue:true},
+      {code:"de",spoken:"B2",written:"B1",listening:"B2",reading:"B2",motherTongue:false}
+    ],contacts:[{country:"HU",email:"hello@example.test",phone:"+36 30 123 4567",whatsapp:"+36 30 123 4567",viber:"",social:["https://example.org/community-profile"],consent:true}]};
+    const preview = window.AdvertiserDetails.mount(document.getElementById("details"),{locale:"en",country:"HU",role:"master",embedded:true,onChange:value=>{window.previewValue=value;}});
+    preview.setValue(demo);
+    const publicDemo = {version:1,publicName:demo.publicName,age:38,timezone:demo.timezone,availability:demo.availability,languages:demo.languages,
+      contacts:demo.contacts.map(({country,email,phone,whatsapp,viber,social,consent})=>({country,email,phone,whatsapp,viber,social,consent}))};
+    window.AdvertiserDetails.renderPublic(document.getElementById("public-details"),publicDemo,"en");
+  </script>
+</body>
+</html>

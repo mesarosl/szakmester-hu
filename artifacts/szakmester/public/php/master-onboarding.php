@@ -36,6 +36,10 @@ try {
     $account = workerCurrentAccount('master');
     if ($action === 'status' && $_SERVER['REQUEST_METHOD'] === 'GET') {
         $saved = $account ? masterOnboardingWithDraft($account['id'], static fn(array &$state): array => [$state, false]) : ['draft' => null, 'media' => []];
+        if($account && !array_key_exists('advertiserDetails',$saved['draft'] ?? [])) {
+            $saved['draft'] ??= ['version'=>1];
+            $saved['draft']['advertiserDetails']=advertiserDetailsForOwner($account['id']);
+        }
         masterOnboardingJson(200, [
             'csrfToken' => $_SESSION['worker_csrf'], 'account' => $account,
             'draft' => $saved['draft'], 'media' => masterOnboardingMediaList($saved['media']),
@@ -188,6 +192,7 @@ try {
     }
     if ($action === 'submit') {
         $draft = masterOnboardingValidateDraft($request['draft'] ?? null);
+        if (!array_key_exists('advertiserDetails',$draft)) $draft['advertiserDetails']=advertiserDetailsForOwner($account['id']);
         masterOnboardingWithDraft($account['id'], static function (&$state) use ($draft) {
             $state['draft'] = $draft; $state['savedAt'] = gmdate('c');
             return [true,true];
@@ -198,6 +203,7 @@ try {
     }
     if ($action === 'draft') {
         $draft = masterOnboardingValidateDraft($request['draft'] ?? null);
+        if (!array_key_exists('advertiserDetails',$draft)) $draft['advertiserDetails']=advertiserDetailsForOwner($account['id']);
         masterOnboardingWithDraft($account['id'], static function (array &$state) use ($draft): array {
             $state['draft'] = $draft;
             $state['savedAt'] = gmdate('c');

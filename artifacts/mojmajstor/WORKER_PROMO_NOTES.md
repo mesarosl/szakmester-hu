@@ -1,3 +1,7 @@
+
+## Detaljni međunarodni primjeri — 2026-10-13
+
+Loopia ažuriranje provjereno HTTPS-om: sačuvano je 120 međunarodnih primjera, a prvi je „Anonym, 38 godina”. Primjer je dostupan za Hrvatsku, Srbiju (latinica i ćirilica), Sloveniju, BiH, Crnu Goru i Sjevernu Makedoniju na jeziku/ pismu stranice. Prethodno iskustvo i sljedeće željeno zanimanje imaju odvojene filtre povezive s državom. Lokalni nazivi svih 239 postojećih kategorija ne mijenjaju klasifikaciju. Detalji prikazuju samoprocjenu jezika, sedmične termine i opcionalne kontakte. E-mail pripada platformi; lični telefoni i društveni profili nisu izmišljeni. Registracija vodi na odgovarajuću lokalnu državu i zadržava ćiriličnu varijantu Srbije. Nema stvarnih računa, automatske objave ili garancije zaposlenja; Italija je izvan kampanje.
 # Ogledni oglasi i popravak zajedničkog prikaza — mojmajstor.eu
 
 Međunarodni prikaz: svih 120 primjera iz dvanaest zemalja dostupno je na svakoj dovršenoj stranici. Okvir prikazuje zemlju oglasa i mjesto stanovanja na jeziku otvorene stranice; zanimanje i reklamni tekst su također prevedeni. Prvih dvanaest kartica predstavlja sve zemlje. Izbor zemlje i dugme za dodatne primjere omogućuju pregled svih oglasa. Za Srbiju se koristi odgovarajuća latinica ili ćirilica. Izvorna zemlja, logotip na majici i domena oglasa ostaju sačuvani.

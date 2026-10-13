@@ -26,3 +26,9 @@ A munkakeresői reklámkampány kitalált szereplőket használ. Minden elkész�
 **Why:** A tulajdonos ismételten pontosította, hogy a hirdetések minden országos oldalon legyenek kint, és a helyi nyelvű keretből derüljön ki, melyik országból valók és hol lakik a munkakereső. A meghívó hangsúlya az ingyenes munkakeresői regisztráció és a „Ha te megtaláltad ezt a hirdetést, téged is megtalálhatnak itt!” üzenet.
 
 **How to apply:** A megjelenítés nyelve nem a hirdetés származási országa. A lakóhely az eredeti hirdetésé maradjon, csak a felirat forduljon. A pólón a hirdetés eredeti országos oldalának hivatalos logója, mellette annak saját domainje és info@ címe maradjon, telefonszám nélkül. A kampány frissítésekor is maradjon látható a kitalált/AI-bemutató jelölés. Ne hozd létre valódi fiókként, ne számítsd a valódi munkakeresők közé, és ne állíts garantált munkalehetőséget.
+
+A kampányhoz tartozik egy kitöltött „Anonym, 38 éves” bemutató minden működő országban. A korábbi tapasztalat és a keresett, következő szakma külön fogalom; mindkettő látszódjon és külön választható szűrés legyen.
+
+**Why:** A tulajdonos ezzel szeretné megmutatni a munkakeresői hirdetések részletes lehetőségeit, és meghívni az olvasót a nemzetközi hirdetésre.
+
+**How to apply:** Az Anonym-minta ne váltson ki meglévő hirdetést vagy valódi regisztrációt. Használd a jóváhagyott kategóriákat, a helyi nyelvet és helyi regisztrációs belépőt. A nyelvtudás önértékelés, a kapcsolat platformos bemutató; ne találj ki személyes telefonszámot vagy nézettségi adatot.

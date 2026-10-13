@@ -69,6 +69,11 @@ foreach ($rows as $row) {
     $id = $row['id'] ?? null;
     if ($title === '' || (!is_int($id) && !is_string($id))) continue;
     $safe = ['id'=>(string)$id, 'title'=>$title, 'country'=>$country, 'approved'=>true];
+    foreach (['approvedAt','publishedAt'] as $dateKey) {
+        $value=$row[$dateKey]??null;
+        if (is_string($value) && preg_match('/^\d{4}-\d{2}-\d{2}[T ]/',$value)
+            && ($stamp=strtotime($value))!==false && $stamp>0) $safe[$dateKey]=gmdate('c',$stamp);
+    }
     foreach (['category','categoryId','category_id','county','countyId','region','regionId','city','shortDescription','subcategory','subcategoryId','subcategory_id'] as $key) {
         $value = $row[$key] ?? null;
         if (is_int($value)) $safe[$key] = (string)$value;
@@ -94,6 +99,8 @@ foreach ($rows as $row) {
     /* END_SUBCATEGORY_PUBLIC_PROJECTION */
     $items[] = $safe;
 }
+require_once __DIR__.'/public-member-registrations.php';
+$items=array_merge(pmp_registered_masters(strtoupper($country)),$items);
 echo json_encode(['country'=>$country, 'type'=>'masters', 'items'=>$items, 'total'=>count($items), 'submissionsPaused'=>true], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 }
 

@@ -1,6 +1,7 @@
 /* Page-only placement. Existing controls, counters and footer nodes keep their handlers. */
 (function () {
   'use strict';
+  if (window.__fachNativeCareer || document.querySelector('script[src*="career-country-parity-loader-v1.js"]')) return;
   var moved = [];
   var zone = null;
   var pending = false;

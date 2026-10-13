@@ -1,0 +1,65 @@
+{
+  "de": {
+    "brand": "fachmeister",
+    "country": "deutschland-oesterreich",
+    "logo": "fachmeister-deutschland-oesterreich-logo.webp",
+    "scenes": [
+      {
+        "image": "fachmeister-deutschland-oesterreich-klempner-1024.webp",
+        "small": "fachmeister-deutschland-oesterreich-klempner-640.webp",
+        "thumbnail": "fachmeister-deutschland-oesterreich-klempner-640.webp",
+        "label": "Klempner",
+        "alt": "Klempner montiert eine Dachrinne an einem Wohnhaus"
+      },
+      {
+        "image": "fachmeister-deutschland-oesterreich-fliesenleger-1024.webp",
+        "small": "fachmeister-deutschland-oesterreich-fliesenleger-640.webp",
+        "thumbnail": "fachmeister-deutschland-oesterreich-fliesenleger-640.webp",
+        "label": "Fliesenleger",
+        "alt": "Fliesenleger verlegt Keramikfliesen in einem Badezimmer"
+      },
+      {
+        "image": "fachmeister-deutschland-oesterreich-maler-1024.webp",
+        "small": "fachmeister-deutschland-oesterreich-maler-640.webp",
+        "thumbnail": "fachmeister-deutschland-oesterreich-maler-640.webp",
+        "label": "Maler",
+        "alt": "Maler streicht eine Innenwand in einer Wohnung"
+      },
+      {
+        "image": "fachmeister-deutschland-oesterreich-reifentechniker-1024.webp",
+        "small": "fachmeister-deutschland-oesterreich-reifentechniker-640.webp",
+        "thumbnail": "fachmeister-deutschland-oesterreich-reifentechniker-640.webp",
+        "label": "Reifentechniker",
+        "alt": "Reifentechniker wechselt einen Reifen in einer Werkstatt"
+      },
+      {
+        "image": "fachmeister-deutschland-oesterreich-kfz-mechaniker-1024.webp",
+        "small": "fachmeister-deutschland-oesterreich-kfz-mechaniker-640.webp",
+        "thumbnail": "fachmeister-deutschland-oesterreich-kfz-mechaniker-640.webp",
+        "label": "Kfz-Mechaniker",
+        "alt": "Kfz-Mechaniker arbeitet am geöffneten Motor eines Autos"
+      },
+      {
+        "image": "fachmeister-deutschland-oesterreich-nachhilfelehrer-1024.webp",
+        "small": "fachmeister-deutschland-oesterreich-nachhilfelehrer-640.webp",
+        "thumbnail": "fachmeister-deutschland-oesterreich-nachhilfelehrer-640.webp",
+        "label": "Nachhilfelehrer",
+        "alt": "Nachhilfelehrer unterstützt einen Schüler beim Lernen"
+      },
+      {
+        "image": "fachmeister-deutschland-oesterreich-babysitter-1024.webp",
+        "small": "fachmeister-deutschland-oesterreich-babysitter-640.webp",
+        "thumbnail": "fachmeister-deutschland-oesterreich-babysitter-640.webp",
+        "label": "Babysitter",
+        "alt": "Babysitter liest einem Kleinkind ein Bilderbuch vor"
+      },
+      {
+        "image": "fachmeister-deutschland-oesterreich-hundesitter-1024.webp",
+        "small": "fachmeister-deutschland-oesterreich-hundesitter-640.webp",
+        "thumbnail": "fachmeister-deutschland-oesterreich-hundesitter-640.webp",
+        "label": "Hundesitter",
+        "alt": "Hundesitter geht mit einem Hund in einem Wohnviertel spazieren"
+      }
+    ]
+  }
+}

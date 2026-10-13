@@ -4,6 +4,7 @@
 
   const endpoint = new URL("../api/banners.php", document.currentScript?.src || window.location.href).pathname;
   const basePath = new URL("../", document.currentScript?.src || window.location.href).pathname.replace(/\/$/, "");
+  const germanMarket = /(?:^|\.)fachmeister\.eu$/i.test(location.hostname) || /\/fachmeister(?:\/|$)/i.test(basePath);
   const designNames = new Set(["editorial", "cinematic", "print", "workshop", "minimal"]);
   const alignments = new Set(["left", "center", "right"]);
   const placements = new Set(["leaderboard", "billboard", "sidebar", "mobile", "interstitial"]);
@@ -125,7 +126,7 @@
     shell.className = "managed-banner-slot";
     shell.dataset.slotNumber = String(position);
     shell.dataset.bannerStudioLive = "true";
-    shell.setAttribute("aria-label", "Hirdetési hely " + position);
+    shell.setAttribute("aria-label", "Werbeplatz " + position);
     shell.setAttribute("itemscope", "");
     shell.setAttribute("itemtype", "https://schema.org/Advertisement");
 
@@ -144,7 +145,7 @@
       if (youtubeId) {
         const frame = document.createElement("iframe");
         frame.src = "https://www.youtube-nocookie.com/embed/" + youtubeId;
-        frame.title = usableText(record.title) || "Hirdetési videó";
+        frame.title = usableText(record.title) || "Werbevideo";
         frame.loading = "lazy";
         frame.referrerPolicy = "strict-origin-when-cross-origin";
         frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
@@ -153,7 +154,7 @@
       } else {
         const image = document.createElement("img");
         image.src = imageUrl;
-        image.alt = usableText(record.altText) || usableText(record.title) || usableText(record.name) || "Hirdetés képe";
+        image.alt = usableText(record.altText) || usableText(record.title) || usableText(record.name) || "Anzeigenmotiv";
         image.loading = "lazy";
         image.setAttribute("itemprop", "image");
         media.appendChild(image);
@@ -163,8 +164,8 @@
 
     const copy = document.createElement("div");
     copy.className = "managed-banner__copy";
-    const eyebrow = addTextElement(copy, "span", "managed-banner__eyebrow", usableText(record.name) || "Hirdetés");
-    eyebrow.setAttribute("aria-label", "Hirdetés");
+    const eyebrow = addTextElement(copy, "span", "managed-banner__eyebrow", usableText(record.name) || "Anzeige");
+    eyebrow.setAttribute("aria-label", "Anzeige");
     addTextElement(copy, "h2", "managed-banner__title", usableText(record.title));
     const body = addTextElement(copy, "div", "managed-banner__body", "");
     if (window.SzakmesterBannerText) window.SzakmesterBannerText.render(body, usableText(record.body));
@@ -384,7 +385,12 @@
   }
 
   function clearManagedSlots() {
-    document.querySelectorAll(ownedSelector).forEach((slot) => slot.remove());
+    document.querySelectorAll(ownedSelector).forEach((slot) => {
+      if (slot.classList.contains("country-ad-slot") && slot.closest("#root")) {
+        if (slot.dataset.bannerRecordKey) slot.replaceChildren();
+        delete slot.dataset.bannerRecordKey;
+      } else slot.remove();
+    });
   }
 
   function showError(message) {
@@ -398,13 +404,18 @@
       text.dataset.bannerStudioErrorText = "true";
       const retry = document.createElement("button");
       retry.type = "button";
-      retry.textContent = "Újrapróbálás";
+      retry.textContent = germanMarket ? "Erneut versuchen" : "Újrapróbálás";
       retry.style.cssText = "margin-left:10px;border:0;background:#f97316;color:#14223c;padding:5px 8px;font-weight:700;cursor:pointer";
       retry.addEventListener("click", () => { void fetchBanners(); });
       errorPanel.append(text, retry);
     }
     errorPanel.querySelector("[data-banner-studio-error-text]").textContent = message;
-    if (!errorPanel.isConnected) document.body.appendChild(errorPanel);
+    const inlineSlot = germanMarket ? document.querySelector(".managed-banner-slot[data-banner-studio-live]") : null;
+    if (inlineSlot) {
+      errorPanel.style.position = "static";
+      errorPanel.style.margin = "12px";
+      if (errorPanel.parentNode !== inlineSlot) inlineSlot.appendChild(errorPanel);
+    } else if (!errorPanel.isConnected) document.body.appendChild(errorPanel);
   }
 
   function clearError() {
@@ -418,13 +429,16 @@
       const response = await fetch(endpoint, { cache: "no-store", credentials: "same-origin" });
       if (!response.ok) throw new Error("HTTP " + response.status);
       const result = await response.json();
-      if (!Array.isArray(result)) throw new Error("Érvénytelen hirdetési lista");
+      if (!Array.isArray(result)) throw new Error("Die Anzeigenliste ist ungültig.");
       banners = result.filter(validRecord);
       clearError();
       schedule();
     } catch (error) {
-      const reason = error instanceof Error ? error.message : "ismeretlen hiba";
-      showError("A hirdetések most nem tölthetők be (" + reason + "). A meglévő hirdetések változatlanok maradnak.");
+      const reason = error instanceof Error ? error.message : (germanMarket ? "unbekannter Fehler" : "ismeretlen hiba");
+      const detail = germanMarket && /Unexpected token|not valid JSON|DOCTYPE|SyntaxError/i.test(reason)
+        ? "Der Anzeigen-Service hat keine gültigen Daten geliefert."
+        : reason;
+      showError("Anzeigen konnten nicht geladen werden (" + detail + "). Bereits veröffentlichte Anzeigen bleiben unverändert.");
     } finally {
       pending = false;
     }
@@ -458,8 +472,13 @@
       }
       const record = recordForPosition(route, position);
       const existing = document.querySelector(ownedSelector + '[data-slot-number="' + position + '"]');
+      const reactHost = existing?.classList.contains("country-ad-slot") && existing.closest("#root");
       if (!record) {
-        if (existing) existing.remove();
+        if (existing && !reactHost) existing.remove();
+        else if (existing?.dataset.bannerRecordKey) {
+          existing.replaceChildren();
+          delete existing.dataset.bannerRecordKey;
+        }
         continue;
       }
       const key = JSON.stringify([
@@ -470,12 +489,17 @@
       ]);
       let slot = existing;
       if (!slot || slot.dataset.bannerRecordKey !== key) {
-        if (slot) slot.remove();
-        slot = position === 1 && window.SzakmesterAdTrial
+        if (slot && !reactHost) slot.remove();
+        const rendered = position === 1 && window.SzakmesterAdTrial
           ? window.SzakmesterAdTrial.build(record, position)
           : buildBanner(record, position);
+        if (reactHost) {
+          existing.replaceChildren(...Array.from(rendered.childNodes));
+          slot = existing;
+        } else slot = rendered;
         slot.dataset.bannerRecordKey = key;
       }
+      if (reactHost) continue;
       const placed = home ? placeHomeSlot(root, slot, position) : placeOtherSlot(root, slot, position);
       if (!placed && slot.isConnected) slot.remove();
     }

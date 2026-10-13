@@ -1,0 +1,12 @@
+/* Page-scoped parity; no site navigation or existing content is removed. */
+html[data-career-parity-active] body,
+html[data-career-parity-active] .country-public-main { background:#f3f1e8!important; }
+html[data-career-parity-active] main.worker-search { width:100%;max-width:1280px;margin:0 auto;display:flex;flex-direction:column; }
+html[data-career-parity-active] .country-public-hero--worker-search { background:#f3f1e8!important;color:#112b52!important;padding:28px 20px!important; }
+html[data-career-parity-active] .country-public-hero--worker-search h1 { color:#112b52!important;font-size:clamp(26px,4vw,44px)!important; }
+html[data-career-parity-active] .country-public-hero--worker-search p { color:#384760!important; }
+html[data-career-parity-active] .js-toolkit { max-width:1280px;width:100%;margin-inline:auto; }
+html[data-career-parity-active] .jst-career-slider { order:-10;margin-top:12px; }
+html[data-career-parity-active] #worker-promo-ads-v1 { order:80; }
+html[data-career-parity-active] footer { order:1000; }
+@media(max-width:640px) { html[data-career-parity-active] main.worker-search { padding-inline:8px; } }

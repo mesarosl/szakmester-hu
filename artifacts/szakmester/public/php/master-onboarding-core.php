@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/worker-account-core.php';
+require_once __DIR__ . '/advertiser-details-core.php';
 if(!defined('MASTER_ONBOARDING_NO_MEDIA_BOOTSTRAP'))
     require_once __DIR__ . '/image-upload-context.php';
 
@@ -18,6 +19,9 @@ function masterOnboardingValidateDraft(mixed $input): array
         throw new InvalidArgumentException('Ismeretlen csomag.');
     }
     $clean = ['version' => 1, 'plan' => $plan];
+    if (array_key_exists('advertiserDetails',$input)) {
+        $clean['advertiserDetails']=advertiserDetailsValidate($input['advertiserDetails']);
+    }
     $sanitize = static function (mixed $value, int $depth = 0) use (&$sanitize): mixed {
         if ($depth > 8) throw new InvalidArgumentException('Az űrlap szerkezete túl összetett.');
         if (is_array($value)) {

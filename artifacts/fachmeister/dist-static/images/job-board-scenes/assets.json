@@ -1,0 +1,31 @@
+{
+  "brand": "fachmeister",
+  "country": "deutschland-oesterreich",
+  "scenes": [
+    {
+      "file": "job-board-scenes/fachmeister-deutschland-oesterreich-arbeitsboerse-01-aufgabe-fotografieren-1024.webp",
+      "small": "job-board-scenes/fachmeister-deutschland-oesterreich-arbeitsboerse-01-aufgabe-fotografieren-640.webp",
+      "alt": "Eine Auftraggeberin fotografiert die beschädigten Badfliesen"
+    },
+    {
+      "file": "job-board-scenes/fachmeister-deutschland-oesterreich-arbeitsboerse-02-auftrag-beschreiben-1024.webp",
+      "small": "job-board-scenes/fachmeister-deutschland-oesterreich-arbeitsboerse-02-auftrag-beschreiben-640.webp",
+      "alt": "Die Auftraggeberin trägt die Auftragsdaten am Smartphone ein"
+    },
+    {
+      "file": "job-board-scenes/fachmeister-deutschland-oesterreich-arbeitsboerse-03-lokale-handwerker-1024.webp",
+      "small": "job-board-scenes/fachmeister-deutschland-oesterreich-arbeitsboerse-03-lokale-handwerker-640.webp",
+      "alt": "Ein Handwerker aus der Nähe sieht die Anfrage auf seinem Smartphone"
+    },
+    {
+      "file": "job-board-scenes/fachmeister-deutschland-oesterreich-arbeitsboerse-04-angebote-vergleichen-1024.webp",
+      "small": "job-board-scenes/fachmeister-deutschland-oesterreich-arbeitsboerse-04-angebote-vergleichen-640.webp",
+      "alt": "Die Auftraggeberin vergleicht Angebote am Laptop"
+    },
+    {
+      "file": "job-board-scenes/fachmeister-deutschland-oesterreich-arbeitsboerse-05-vereinbarung-1024.webp",
+      "small": "job-board-scenes/fachmeister-deutschland-oesterreich-arbeitsboerse-05-vereinbarung-640.webp",
+      "alt": "Die Auftraggeberin und der ausgewählte Handwerker begrüßen sich mit Handschlag"
+    }
+  ]
+}

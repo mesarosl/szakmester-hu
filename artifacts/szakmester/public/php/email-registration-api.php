@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/advertiser-details-core.php';
 require_once __DIR__.'/email-registration-context.php';
 require_once __DIR__.'/email-account-primitives.php';
 require_once __DIR__.'/email-registration-mailer.php';
@@ -62,6 +63,7 @@ try {
     $role=$_GET['role'] ?? 'master';
     if(!is_string($role)||!in_array($role,['master','worker','megrendelo','advertiser'],true)) emailRegistrationReply(422,['ok'=>false,'code'=>'ROLE']);
     $action=$_GET['action'] ?? 'status';
+    // No new advertiser signup. Preserve existing accounts and login/verification.
     if($role==='advertiser' && $action==='start') emailRegistrationReply(422,['ok'=>false,'code'=>'ROLE']);
     if($action==='status' && $_SERVER['REQUEST_METHOD']==='GET') {
         $account=emailRegistrationCurrentAccount($context,$role);
@@ -126,10 +128,14 @@ try {
         $username=is_string($input['username'] ?? null)?trim($input['username']):'';
         if(!preg_match('/^[\p{L}\p{M}\p{N}_. -]{2,60}$/uD',$username))$username=null;
         $password=workerAccountValidatePassword($input['password'] ?? null);
+        $birthDate=$input['birthDate'] ?? '';
+        if (in_array($role,['master','worker'],true) && (!is_string($birthDate) || advertiserDetailsAge($birthDate)===null)) {
+            emailRegistrationReply(422,['ok'=>false,'code'=>'BIRTH']);
+        }
         if(!is_string($token)||!preg_match('/^[a-f0-9]{64}$/D',$token)||!$username||!$password) emailRegistrationReply(422,['ok'=>false,'code'=>'INPUT']);
         $hash=password_hash($password,PASSWORD_DEFAULT);
         if(!is_string($hash)) emailRegistrationReply(503,['ok'=>false,'code'=>'STORAGE']);
-        $out=workerAccountWithStore(static function(array &$state)use($context,$role,$ip,$token,$username,$hash):array {
+        $out=workerAccountWithStore(static function(array &$state)use($context,$role,$ip,$token,$username,$hash,$birthDate):array {
             if(!workerAccountConsumeLimit($state,'email-complete-ip',$ip,25,3600)) return [['code'=>'LIMIT'],true];
             $id=null;
             foreach($state['accounts'] as $key=>$row) if(emailRegistrationMatches($row,$context,$role)
@@ -141,6 +147,7 @@ try {
                 && mb_strtolower($row['username'])===mb_strtolower($username)) return [['code'=>'INPUT'],true];
             $row=&$state['accounts'][$id];
             $row['username']=$username; $row['firstName']=$username; $row['passwordHash']=$hash;
+            if (in_array($role,['master','worker'],true)) $row['birthDate']=$birthDate;
             $row['verified']=true; $row['onboardingPending']=false;
             $row['emailRegistrationTokenHash']=null; $row['emailRegistrationExpiresAt']=null;
             $row['updatedAt']=gmdate('c');

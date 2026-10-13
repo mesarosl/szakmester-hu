@@ -84,8 +84,14 @@
 - [Közös bootstrap kiadása](shared-bootstrap-releases.md) — saját blokkcsere helytől és sorrendtől függetlenül; a régi inicializálási őr inaktívvá teheti az új példányt.
 - [Munkakeresői hirdetés](job-seeker-advertising.md) — külön nyilvános adatok, heti elérhetőség, akár 25 tapasztalati kategória és országonként saját helyi szöveg.
 - [Hirdető országa az egész platformon](shared-advertiser-origin.md) — mesternél és munkakeresőnél is helyi nyelvű eredeti ország/lakóhely; a célország ezt nem írja át.
+- [Hirdetők nyelvtudása](advertiser-language-skills.md) — jóváhagyott CEFR-önértékelés: több nyelv, külön beszéd és írás; országonként választott nyilvános kapcsolatok.
+- [Hirdetői mezők éles kompatibilitása](advertiser-live-compatibility.md) — régebbi éles űrlapba célzott mezőillesztés; ne élesíts hallgatólagosan új profilfolyamatot.
 - [Ajándék Profi aktiválása](master-gift-profi-activation.md) — országonként 600, hat hónapos ajándék; csak aktiváláskor fogy a keret, lejárat előtt 14 nappal e-mail.
 - [Főadmin csomagkezelés és ellenőrzés](master-admin-review-rules.md) — szűrés, egyedi hosszabbítás, elutasítás és újraküldés, kódex miatti kizárás, külföldi saját cégek.
 - [Szakmester Facebook-oldala](szakmester-facebook-page.md) — SzakMesterOnline: hivatalos oldal és a mesterek engedélyéhez kötött későbbi videóközzététel célja.
 - [Önálló PHP-függőségek](standalone-php-dependencies.md) — a monorepós képfeldolgozó-shim nem önálló Loopia-modul; az adatnézet ne függjön a médiabetöltéstől.
 - [Saját országos hirdetések](own-platform-category-ads.md) — elfogadott céges megjelenések, fővárosi pótlás és valódi natív keresési belépők; nem emberi álregisztrációk.
+- [Nemzetközi SEO határai](international-seo-scope.md) — csak igazolt élő országok; a külön statikus URL nem bizonyít egyedi címet, és a böngészős fejlécet is ellenőrizni kell.
+- [Hirdetői szövegek üzleti megszólítása](advertising-language-style.md) — jóváhagyott magyar mondat, „Amennyiben”, magázó hangnem és természetes országos fordítások.
+- [Országos dokumentumok és UI-futtató](fach-native-runtime-integrity.md) — a közös és helyi modul ne birtokolja egyszerre a felületet; a PDF aláírása fontosabb a MIME-típusnál.
+- [Országos biztosítási címzettek](country-insurance-routing.md) — a magyar partner nem automatikus fogadó; Fachmeisterben külön jóváhagyott országos kapcsolattartók kellenek.

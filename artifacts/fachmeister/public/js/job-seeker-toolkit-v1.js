@@ -1,5 +1,6 @@
 (function () {
   'use strict';
+  if (window.__fachNativeCareer || document.querySelector('script[src*="career-country-parity-loader-v1.js"]')) return;
 
   var script = document.currentScript;
   var baseValue = script && script.getAttribute('data-base');
@@ -496,7 +497,7 @@
         target: 'registration',
         image: 'job-seeker-resources/career-slide-1.jpg',
         alt: 'Mosolygó munkavállaló telefonnal — illusztratív fénykép, nem valós tag.',
-        paragraph: 'Itt a legjobb helyen jár, ha stabil megélhetést, megbízható szakmunkát vagy hosszú távú vállalkozói megbízást keres! Ez a felület a Munkakeresők és a Munkakereső Keresés hivatalos központja. Rendszerünkben a cégek, generálkivitelezők és lakossági megrendelők közvetlenül toborozhatnak szakembereket, vagy megtalálhatják azt a precíz személyt, akire már régóta vártak a ház körüli feladatokhoz vagy ipari projektekhez. A munkakeresők a regisztráció után teljesen ingyenesen, 0 Ft-os fix áron, rejtett költségek nélkül készíthetik el hirdetésüket. Ha jelenlegi munkahelye mellett diszkréten keres új lehetőségeket, személyes adatai nyilvánosságát saját döntése és az elérhető profilbeállítások szerint szabályozhatja.'
+        paragraph: 'Itt a legjobb helyen jár, ha stabil megélhetést, megbízható szakmunkát vagy hosszú távú vállalkozói megbízást keres! Ez a felület a Munkakeresők és a Munkakereső Keresés hivatalos központja. Rendszerünkben a cégek, generálkivitelezők és lakossági megrendelők közvetlenül toborozhatnak szakembereket, vagy megtalálhatják azt a precíz személyt, akire már régóta vártak a ház körüli feladatokhoz vagy ipari projektekhez. A munkakeresők a regisztráció után teljesen ingyenesen, 0 Ft-os fix áron, rejtett költségek nélkül készíthetik el hirdetésüket. Amennyiben jelenlegi munkahelye mellett diszkréten keres új lehetőségeket, személyes adatai nyilvánosságát saját döntése és az elérhető profilbeállítások szerint szabályozhatja.'
       },
       {
         title: '2. Álláskeresők',

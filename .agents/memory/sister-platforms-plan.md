@@ -3,7 +3,23 @@ name: Testvérplatformok — fachmeister.eu, mojmajstor.eu, werkbijons.eu
 description: Terv a szakmester.hu testvérplatformjaihoz; domainstruktúra, nyelvek, tartalomkezelés, valamint a holland oldal későbbi indításának sorrendje.
 ---
 
+## Osztrák és német funkcionális egyezőség
+
+A tulajdonos mindkét Fachmeister-felületre a jelenlegi éles szakmester.hu megjelenését, funkcióit, tudását és működési szabályait kérte, természetes német nyelven és országos alkalmazással.
+
+**Why:** Kifejezetten működésbeli egyezőséget kért, nem csak hasonló látványt vagy új tervezést.
+
+**How to apply:** Nem helyettesíthető funkció tájékoztatóval vagy kisebb saját kérdéskészlettel. A 600 ajándék aktiválás országonként számít, a hat hónap aktiváláskor indul, és jóváhagyás előtt a profil privát marad.
+
 ## A teljes hálózat neve és zászlója
+
+### Munkakeresők és friss profilok napi egyezősége
+
+A tulajdonos a munkakeresői szakmaszűrést, a teljes hirdetés megnyitását és a regisztráció országában megjelenő valódi, jóváhagyott friss profilokat minden működő országban együtt kéri helyreállítani, a nyilvános felületen, szerveren és adminban, napi ellenőrzéssel.
+
+**Why:** A tulajdonos ismételten az egész országos kör és minden réteg együttes javítását kérte, nem csak a magyar keresőét.
+
+**How to apply:** A fiktív bemutató nem új regisztrált tag; csak a jóváhagyott adatforrásból jeleníts meg profilt. A munkaterület futásához kötött időzítő nem bizonyít folyamatos éles napi ütemezést; ezt külön igazold.
 
 A testvéroldalak felsorolásában a masterbun.ro és a dobrymistrz.pl neve, hivatkozása és saját országzászlója is legyen látható, a holland oldalon is.
 

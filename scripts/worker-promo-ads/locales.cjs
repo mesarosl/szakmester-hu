@@ -61,6 +61,11 @@ const copy={
  mk:['И тебе можат да те најдат тука!','Меѓународни можности за барателите на работа – на локалниот јазик и страницата на твојата земја.','Измислен пример на оглас','Бесплатна регистрација за баратели на работа','Информации','Лицата и сликите се измислени примери создадени со вештачка интелигенција, а не вистински регистрирани баратели на работа.','Ако ти го најде овој оглас, и други можат да те најдат тука!','Мајсторите и оние што нудат работа можат да ја запознаат твојата презентација во земјите што ќе ги избереш. Регистрацијата за барателите на работа е бесплатна. За јавно објавување се потребни посебна согласност и одобрение; наоѓањето на профилот или работа не е гарантирано.','Измислен барател на работа, слика создадена со вештачка интелигенција','primer','Примерите на огласи не можеа да се вчитаат.','Обиди се повторно'],
 };
 copy.de=copy.at;
+const advertising=require('./advertising-copy.cjs');
+for(const [locale,headline] of Object.entries(advertising.headline)){
+ const [title,summary,body,retry]=advertising.context[locale];
+ Object.assign(copy[locale],{0:title,1:summary,6:headline,7:body,11:retry});
+}
 const regionCodes={hu:"HU",ro:"RO",pl:"PL",nl:"NL",at:"AT",de:"DE",hr:"HR",rs:"RS",si:"SI",ba:"BA",me:"ME",mk:"MK",tr:"TR"};
 const languageTags={hu:"hu",ro:"ro",pl:"pl",nl:"nl",at:"de-AT",de:"de",hr:"hr",rs:"sr-Latn",rsCyr:"sr-Cyrl",si:"sl",ba:"bs",me:"sr-Latn",mk:"mk"};
 const controls={
@@ -111,7 +116,7 @@ function dataset(){
    records.push({id:`PROMO-${locale}-${roles[i]}`,country,script,displayName,profession,roleKey:roles[i],city,countryName,domain,email:'info@'+domain,imageFile,imageUrl:'/assets/worker-promo/'+imageFile,imageAlt:`${alt}: ${displayName}, ${profession}, ${city}; ${domain}`,headline,body,registrationUrl:`https://www.${domain}/registration.php?country=${country}&role=worker${locale==='rsCyr'?'&script=cyr':''}`,status:'demo',source:'platform-marketing',isFictional:true});
   }
  }
-  return{version:2,locales,records,professions,roles};
+  return require('./details.cjs').extend({version:2,locales,records,professions,roles});
 }
 module.exports={dataset,roles,countries};
 if(require.main===module){const fs=require('node:fs');fs.mkdirSync('generated-artifacts/worker-promo',{recursive:true});fs.writeFileSync('generated-artifacts/worker-promo/worker-promo-ads.json',JSON.stringify(dataset(),null,2));console.log('130 transparently fictional, localized promotional examples; no member accounts or phone numbers.');}

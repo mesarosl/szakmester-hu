@@ -4,27 +4,22 @@ if (PHP_SAPI!=='cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? ''))===
 
 final class PremiumShopCatalog
 {
+    private static array $centralRows=[];
+    private static ?bool $centralConfigured=null;
     public static function configured(): bool
     {
-        $root=dirname(__DIR__);
-        $file=dirname($root).'/private-data/shop-central-pdo.php';
-        return is_file($file) && !is_link($file);
+        if(self::$centralConfigured!==null)return self::$centralConfigured;
+        $context=stream_context_create(['http'=>['timeout'=>8,'ignore_errors'=>true,'header'=>"Accept: application/json\r\n"],'ssl'=>['verify_peer'=>true,'verify_peer_name'=>true]]);
+        $raw=@file_get_contents('https://www.szakmester.hu/php/master-suite.php?action=context',false,$context);
+        $data=is_string($raw)&&strlen($raw)<2000000?json_decode($raw,true):null;
+        if(!is_array($data)||($data['ok']??false)!==true||!is_bool($data['catalogRequired']??null))throw new RuntimeException('Der zentrale Katalogstatus ist vorübergehend nicht erreichbar.');
+        return self::$centralConfigured=$data['catalogRequired'];
     }
 
-    public static function connection(): PDO
+    public static function connection()
     {
-        if(PHP_SAPI!=='cli' && !in_array($_SERVER['HTTP_HOST'] ?? '',['szakmester.hu','www.szakmester.hu'],true)) {
-            throw new RuntimeException('A kategóriakapcsolat kizárólag a központi Szakmester-adattárhoz tartozik.');
-        }
-        $root=dirname(__DIR__);
-        // Explicit primary connection only; never point to development or a satellite store.
-        $file=dirname($root).'/private-data/shop-central-pdo.php';
-        if (!is_file($file) || is_link($file)) throw new RuntimeException('A központi SQL-kategóriatár kapcsolata még nincs beállítva.');
-        $pdo=require $file;
-        if (!$pdo instanceof PDO || !in_array($pdo->getAttribute(PDO::ATTR_DRIVER_NAME),['mysql','pgsql'],true)) throw new RuntimeException('A központi SQL-kapcsolat nem használható.');
-        $pdo->setAttribute(PDO::ATTR_ERRMODE,PDO::ERRMODE_EXCEPTION);
-        $pdo->setAttribute(PDO::ATTR_EMULATE_PREPARES,false);
-        return $pdo;
+        // Read-through central authority; never creates a satellite SQL store.
+        return null;
     }
 
     public static function icon(int $order): string
@@ -36,28 +31,34 @@ final class PremiumShopCatalog
         return 'tools';
     }
 
-    public static function categories(PDO $pdo,string $type): array
+    public static function categories($pdo,string $type): array
     {
-        if (!in_array($type,['SALE','RENTAL'],true)) throw new InvalidArgumentException('Hibás kategóriaág.');
-        $query=$pdo->prepare('SELECT seed_key,name,transaction_type,main_block,sort_order FROM shop_product_groups WHERE transaction_type=? AND seed_key LIKE ? ORDER BY sort_order');
-        $query->execute([$type,'SHOP210_%']);
-        $rows=$query->fetchAll(PDO::FETCH_ASSOC);
+        if (!in_array($type,['SALE','RENTAL'],true)) throw new InvalidArgumentException('Ungültiger Katalogbereich.');
+        if(isset(self::$centralRows[$type]))return self::$centralRows[$type];
+        $context=stream_context_create(['http'=>['timeout'=>8,'ignore_errors'=>true,'header'=>"Accept: application/json\r\n"],'ssl'=>['verify_peer'=>true,'verify_peer_name'=>true]]);
+        $raw=@file_get_contents('https://www.szakmester.hu/php/master-suite.php?action=categories&transaction_type='.$type,false,$context);
+        $data=is_string($raw)&&strlen($raw)<2000000?json_decode($raw,true):null;
+        if(!is_array($data)||($data['ok']??false)!==true||!is_array($data['categories']??null))throw new RuntimeException('Der zentrale SQL-Katalog ist vorübergehend nicht erreichbar.');
+        $rows=$data['categories'];
         $expected=$type==='RENTAL'?100:110;
-        if(count($rows)!==$expected)throw new RuntimeException('A központi kategóriacsomag feltöltése még nem teljes.');
+        if(count($rows)!==$expected)throw new RuntimeException('Der zentrale Katalog ist noch nicht vollständig.');
         foreach ($rows as &$row) {
             $order=(int)$row['sort_order'];
             $min=$type==='RENTAL'?1:101;$max=$type==='RENTAL'?100:210;
             if (preg_match('/\p{Ll}/u',$row['name'])!==0 || preg_match('/\p{Ll}/u',$row['main_block'])!==0
                 || !preg_match('/^SHOP210_[0-9]{3}$/D',$row['seed_key']) || $order<$min || $order>$max
-                || $row['seed_key']!=='SHOP210_'.str_pad((string)$order,3,'0',STR_PAD_LEFT)) throw new RuntimeException('A kategóriatár ellenőrzése sikertelen.');
+                || $row['seed_key']!=='SHOP210_'.str_pad((string)$order,3,'0',STR_PAD_LEFT)) throw new RuntimeException('Die Katalogprüfung ist fehlgeschlagen.');
             $row['icon']=self::icon($order);
         }
-        return $rows;
+        $labelsFile=__DIR__.'/../data/premium-shop-labels.de.json';
+        $labels=is_file($labelsFile)?json_decode((string)file_get_contents($labelsFile),true):[];
+        foreach($rows as &$row)foreach(['name','main_block'] as $field)if(isset($labels[$row[$field]??'']))$row[$field]=$labels[$row[$field]];
+        return self::$centralRows[$type]=$rows;
     }
 
     public static function category(string $key,string $type): array
     {
         foreach(self::categories(self::connection(),$type) as $row)if($row['seed_key']===$key)return $row;
-        throw new InvalidArgumentException('A kategória nem tartozik a választott eladási vagy bérlési ághoz.');
+        throw new InvalidArgumentException('Die Kategorie gehört nicht zum gewählten Verkaufs- oder Mietbereich.');
     }
 }

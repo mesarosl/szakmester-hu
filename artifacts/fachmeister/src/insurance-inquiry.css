@@ -1,0 +1,10 @@
+.country-insurance-inquiry { margin-top: 26px; border-top: 1px solid #ffffff40; padding-top: 24px; }
+.country-insurance-inquiry label { display: block; margin-top: 16px; }
+.country-insurance-inquiry input:not([type=checkbox]), .country-insurance-inquiry select { display:block; width:100%; min-height:44px; margin-top:6px; padding:12px; border:1px solid #ffffff60; border-radius:0; background:#152641; color:white; }
+.country-insurance-inquiry .country-insurance-consent { display:flex; align-items:flex-start; gap:12px; font-size:13px; line-height:1.6; }
+.country-insurance-consent input { flex:none; width:20px; height:20px; margin-top:3px; }
+.country-insurance-inquiry a { color:#ffd0ad; text-decoration:underline; }
+.country-insurance-inquiry button { min-height:44px; width:100%; margin-top:18px; padding:12px 20px; border:0; background:#f97316; color:white; font-weight:700; cursor:pointer; }
+.country-insurance-inquiry button:disabled { opacity:.55; cursor:default; }
+.country-insurance-inquiry :focus-visible { outline:2px solid #fbbf24; outline-offset:3px; }
+.country-insurance-inquiry [role=alert] { border-left:3px solid #ff998b; padding:10px; }

@@ -7,3 +7,13 @@ Külön, védett napi tipptár, atomikus mentés, verzióütközés-védelem, id
 Az időzítés csak a Replit háttérfeladat közzététele után folyamatos; az FTP-kiadás önmagában nem cron. Olaszország a DNS-hiba miatt nincs a működő országok között.
 
 2026-10-08: az aznapi 3 új cikk éles publikációja és optimalizált képei ellenőrizve. A magyar oldallal közös elrendezési javítás átvezetve: a napi cikkek nem szorulnak a régi sorirányú flex-elrendezés keskeny oszlopaiba. Meglévő tartalom és adminjavítás nem került felülírásra.
+
+2026-10-13: Orange readable tips titles; country-specific requested microwave, garden watering, houseplant watering and sofa articles. Existing content/admin edits preserved. Daily quota remains separate from requested additions.
+
+2026-10-13: Orange readable tips titles; country-specific requested microwave, garden watering, houseplant watering and sofa articles. Existing content/admin edits preserved. Daily quota remains separate from requested additions.
+
+2026-10-13: Orange readable tips titles; country-specific requested microwave, garden watering, houseplant watering and sofa articles. Existing content/admin edits preserved. Daily quota remains separate from requested additions.
+
+2026-10-13: Orange readable tips titles; country-specific requested microwave, garden watering, houseplant watering and sofa articles. Existing content/admin edits preserved. Daily quota remains separate from requested additions.
+
+2026-10-13: Orange readable tips titles; country-specific requested microwave, garden watering, houseplant watering and sofa articles. Existing content/admin edits preserved. Daily quota remains separate from requested additions.

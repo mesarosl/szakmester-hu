@@ -585,7 +585,7 @@ function workerAccountPublicIdentity(array $account): array
 function workerAccountMail(string $to, string $subject, string $body): bool
 {
     $headers = [
-        'From: SZAKMESTER.HU <no-reply@szakmester.hu>',
+        'From: FACHMEISTER.EU <no-reply@szakmester.hu>',
         'Content-Type: text/plain; charset=UTF-8',
         'MIME-Version: 1.0',
         'X-Content-Type-Options: nosniff',

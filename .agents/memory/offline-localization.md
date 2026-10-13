@@ -9,6 +9,18 @@ Nagy, egyszerű fordítási JSON-oknál előbb egy kis próbahívással ellenőr
 
 **How to apply:** Ellenőrizd a tényleges API-támogatást, ne csak a típusdefiníciót. Validáld minden batch teljes JSON-ját és az eredeti azonosítókat, és csak a sikeres, teljes batch-eket cache-eld. Ne tekints sikernek részleges vagy javítással megtippelt kimenetet.
 
+A fordítási kötegeknek a szövegterjedelmét is korlátozd, ne csak az elemszámát.
+
+**Why:** Rövid feliratoknál működő elemszám hosszú dokumentumbekezdéseknél csonkolt strukturált választ eredményezett. A sikeres kötegek újrahasználása mellett terjedelem alapján kellett kisebb kötegekre bontani a maradékot.
+
+**How to apply:** A korábbi teljes fordításokat őrizd meg; a hosszú szövegeket külön kezeld. Dokumentumnál az ékezet nélküli nagybetűs címsor is fordítandó emberi tartalom.
+
+A dokumentumminta csak a törzsszöveg, a fix feliratok, az előnézet és minden felkínált letölthető formátum ellenőrzése után tekinthető helyi nyelvűnek.
+
+**Why:** Német cím és gomb mögött magyar dokumentumtörzs maradhat; a szerkeszthető PDF-mezők fordítása sem fordítja le a háttérképre rögzített feliratokat.
+
+**How to apply:** A jelenlegi eredeti művészeti forrást és elrendezést használd, ne egy régebbi vagy újonnan kitalált mintát; a fix márkajelzést őrizd meg az országos márkával.
+
 A fordítási checkpoint azonosítója tartalmazza a tartalomtípust is; külön forrásgyűjtemények azonosítói nem feltétlenül globálisan egyediek.
 
 **Why:** Az éles kategóriaforrásban főkategória és alkategória kaphat ugyanazon értékű azonosítót. Egy közös, csak azonosítóval kulcsolt fordítási cache felülírhatja a másik típus szövegét, és a visszatöltés hibás fordítást tekinthet késznek.

@@ -206,31 +206,31 @@ export function childPathSlug(item: ChildCategory, country: Country) {
 const COPY = {
   at: {
     country: "Österreich", countryCode: "AT", heading: "Gute Arbeit beginnt mit dem richtigen Fachbetrieb.",
-    intro: "Fachmeister bringt Auftraggeber und Fachkräfte in Österreich zusammen. Die öffentliche Plattform wird derzeit vorbereitet.",
+    intro: "Fachbetriebssuche, Aufträge und Arbeitsuchendenprofile für Österreich – mit regionalen Filtern, Gewerken und persönlichen Kontoeinstellungen.",
     search: "Fachbetrieb suchen", categories: "Gewerke entdecken", jobs: "Aufträge & Jobs", workers: "Arbeitssuchende",
     homeLine: "Von Wien bis Vorarlberg – Gewerke und Informationen für Österreich.",
-    unavailable: "Noch keine veröffentlichten Einträge", detail: "Profil- und Inseratsdaten werden erst angezeigt, wenn sie geprüft und für Österreich freigegeben sind.",
+    unavailable: "Für diese Auswahl gibt es derzeit keine freigegebenen Einträge.", detail: "Öffentliche Profile und Anzeigen erscheinen nach Prüfung und Freigabe.",
     regional: "Bundesland oder Ort", submit: "Suchen", info: "So funktioniert Fachmeister", ads: "Werbung & Informationen",
     about: "Über Fachmeister", legal: "Rechtliches", categoriesIntro: "Der österreichische Gewerke-Katalog umfasst lokal bezeichnete Kategorien, Unterkategorien und redaktionell hinterlegte Beschreibungen.",
-    jobsIntro: "Öffentliche Aufträge und Jobangebote aus dem freigegebenen österreichischen Länder-Feed. Neue Einreichungen bleiben pausiert.",
-    workerIntro: "Hier erscheinen ausschließlich freigegebene Gesuche aus Österreich. Neue Registrierungen bleiben pausiert.",
-    registerNote: "Registrierung und öffentliche Einreichungen sind derzeit nicht verfügbar.",
-    prices: "Informationen zu Werbemöglichkeiten und Preisen erhalten Sie nach dem Start der österreichischen Plattform.",
+    jobsIntro: "Durchsuchen Sie Aufträge und Jobangebote in Österreich. Filtern Sie nach Gewerk und Einsatzort und öffnen Sie passende Einträge für weitere Details.",
+    workerIntro: "Finden Sie Arbeitsuchendenprofile in Österreich nach Gewerk, Region und Verfügbarkeit.",
+    registerNote: "Erstellen Sie ein Konto, um Profilangaben zu verwalten. Öffentliche Angaben werden erst nach Prüfung freigegeben.",
+    prices: "Tarife und Leistungen finden Sie in der aktuellen Länderübersicht. Es werden keine Umrechnungen oder zusätzlichen Preise angenommen.",
     contact: "Kontaktieren Sie uns für allgemeine Fragen zur Plattform.",
     button: "Österreich entdecken", locale: "de-AT",
   },
   de: {
     country: "Deutschland", countryCode: "DE", heading: "Finden Sie den passenden Fachbetrieb für Ihr Vorhaben.",
-    intro: "Fachmeister verbindet Auftraggeber und Fachkräfte in Deutschland. Die öffentliche Plattform wird derzeit vorbereitet.",
+    intro: "Fachbetriebssuche, Aufträge und Arbeitsuchendenprofile für Deutschland – mit regionalen Filtern, Gewerken und persönlichen Kontoeinstellungen.",
     search: "Fachbetrieb finden", categories: "Gewerke entdecken", jobs: "Aufträge & Stellen", workers: "Arbeitssuchende",
     homeLine: "Von Hamburg bis München – Gewerke und Informationen für Deutschland.",
-    unavailable: "Derzeit keine veröffentlichten Einträge", detail: "Profil- und Inseratsdaten werden erst angezeigt, wenn sie geprüft und für Deutschland freigegeben sind.",
+    unavailable: "Für diese Auswahl gibt es derzeit keine freigegebenen Einträge.", detail: "Öffentliche Profile und Anzeigen erscheinen nach Prüfung und Freigabe.",
     regional: "Bundesland oder Ort", submit: "Suchen", info: "So funktioniert Fachmeister", ads: "Werbung & Informationen",
     about: "Über Fachmeister", legal: "Rechtliches", categoriesIntro: "Der deutsche Gewerke-Katalog umfasst lokal bezeichnete Kategorien, Unterkategorien und redaktionell hinterlegte Beschreibungen.",
-    jobsIntro: "Öffentliche Aufträge und Stellenangebote aus dem freigegebenen deutschen Länder-Feed. Neue Einreichungen bleiben pausiert.",
-    workerIntro: "Hier erscheinen ausschließlich freigegebene Gesuche aus Deutschland. Neue Registrierungen bleiben pausiert.",
-    registerNote: "Registrierung und öffentliche Einreichungen sind derzeit nicht verfügbar.",
-    prices: "Informationen zu Werbemöglichkeiten und Preisen erhalten Sie nach dem Start der deutschen Plattform.",
+    jobsIntro: "Durchsuchen Sie Aufträge und Stellenangebote in Deutschland. Filtern Sie nach Gewerk und Einsatzort und öffnen Sie passende Einträge für weitere Details.",
+    workerIntro: "Finden Sie Arbeitsuchendenprofile in Deutschland nach Gewerk, Region und Verfügbarkeit.",
+    registerNote: "Erstellen Sie ein Konto, um Profilangaben zu verwalten. Öffentliche Angaben werden erst nach Prüfung freigegeben.",
+    prices: "Tarife und Leistungen finden Sie in der aktuellen Länderübersicht. Es werden keine Umrechnungen oder zusätzlichen Preise angenommen.",
     contact: "Kontaktieren Sie uns für allgemeine Fragen zur Plattform.",
     button: "Deutschland entdecken", locale: "de-DE",
   },
@@ -275,6 +275,7 @@ export function CountryPublicPages() {
   const [query, setQuery] = useState("");
   const [region, setRegion] = useState("");
   const [listingFilters, setListingFilters] = useState<CountryListingFilters>(EMPTY_LISTING_FILTERS);
+  const [workerProfessionMode, setWorkerProfessionMode] = useState<"desired" | "experience">("desired");
   useEffect(() => {
     const requestedCategory = routeSearch.get("category") ?? "";
     const categoryIsListingFilter = parents.some((item) => String(item.id) === requestedCategory);
@@ -284,7 +285,13 @@ export function CountryPublicPages() {
     setQuery(routeSearch.get("q") ?? legacySearch);
     setRegion(routeSearch.get("region") ?? "");
     setListingFilters(isListingsSection ? readCountryListingFilters(routeSearch) : EMPTY_LISTING_FILTERS);
+    setWorkerProfessionMode(routeSearch.get("professionMode") === "experience" ? "experience" : "desired");
   }, [routeSearch, section, isListingsSection]);
+  useEffect(() => {
+    const workerWindow = window as Window & { PublicWorkerSearchModeEvent?: (mode: string) => void };
+    workerWindow.PublicWorkerSearchModeEvent = (mode) => setWorkerProfessionMode(mode === "experience" ? "experience" : "desired");
+    return () => { delete workerWindow.PublicWorkerSearchModeEvent; };
+  }, []);
   const categories = useMemo(() => buildGroups(country), [country]);
   const feedType: CountryFeedType = section === "jobs" ? "jobs" : section === "worker-search" ? "workers" : "masters";
   const requestedListingId = isListingsSection && routeSearch.has("id") ? routeSearch.get("id") ?? "" : undefined;
@@ -312,17 +319,20 @@ export function CountryPublicPages() {
         : undefined;
       const categoryNeedle = listingCategory ? normalizedSearchText(listingCategory[country]) : "";
       const subcategoryNeedle = listingSubcategory ? normalizedSearchText(listingSubcategory[country]) : "";
-      return (!queryNeedle || textContent.includes(queryNeedle)) &&
+       const professionText = workerProfessionMode === "experience"
+         ? normalizedSearchText([item.skills.join(" "), item.summary ?? "", item.title].join(" "))
+         : normalizedSearchText([item.category ?? "", item.subcategory ?? "", item.title, item.summary ?? ""].join(" "));
+       return (!queryNeedle || textContent.includes(queryNeedle)) &&
         (!regionNeedle || locationContent.includes(regionNeedle)) &&
-        (!categoryNeedle || normalizedSearchText([item.category ?? "", item.title, item.summary ?? "", ...item.skills].join(" ")).includes(categoryNeedle)) &&
-        (!subcategoryNeedle || normalizedSearchText([item.subcategory ?? "", item.title, item.summary ?? "", ...item.skills].join(" ")).includes(subcategoryNeedle)) &&
+         (!categoryNeedle || professionText.includes(categoryNeedle)) &&
+         (!subcategoryNeedle || professionText.includes(subcategoryNeedle)) &&
         (!listingFilters.county || normalizedSearchText(item.county ?? "") === normalizedSearchText(listingFilters.county)) &&
         (!listingFilters.city || normalizedSearchText(item.city ?? "").includes(normalizedSearchText(listingFilters.city))) &&
         (feedType !== "workers" || !listingFilters.country || listingFilters.country === country.toUpperCase()) &&
         (feedType !== "workers" || !listingFilters.workType || item.workType === listingFilters.workType) &&
         (feedType !== "workers" || !listingFilters.workerStatus || item.workerStatus === listingFilters.workerStatus);
     });
-  }, [feed.items, query, region, listingFilters, country, feedType]);
+  }, [feed.items, query, region, listingFilters, country, feedType, workerProfessionMode]);
   const category = parents.find(item => item.slug === slug || parentPathSlug(item, country) === slug);
   const categoryLabel = category?.[country] ?? "";
   const parentGroup = categories.find(group => group.items.some(item => item.id === category?.id));
@@ -349,7 +359,7 @@ export function CountryPublicPages() {
   const infoPage = isCountryInfoSection(section) ? getCountryInfoPage(country, section, slug) : undefined;
   const infoPageTitle = isRolePage ? roleTitle : typeof infoPage === "string" ? undefined : infoPage?.title;
   const infoPageSeoTitle = isRolePage ? roleTitle : typeof infoPage === "string" ? undefined : infoPage?.seoTitle;
-  const infoPageSeoDescription = isRolePage ? `Informationen für ${roleTitle.toLocaleLowerCase("de")} in ${text.country}. Neue öffentliche Registrierungen und Einreichungen sind derzeit pausiert.` : typeof infoPage === "string" ? undefined : infoPage?.seoDescription;
+  const infoPageSeoDescription = isRolePage ? `Informationen und Kontozugang für ${roleTitle.toLocaleLowerCase("de")} in ${text.country}.` : typeof infoPage === "string" ? undefined : infoPage?.seoDescription;
   const infoPageLead = typeof infoPage === "string" ? infoPage : infoPage?.lead ?? infoPage?.intro;
   const title = section === "categories" ? "Gewerke und Kategorien" :
     section === "masters-search" ? "Fachbetriebssuche" :
@@ -477,8 +487,8 @@ export function CountryPublicPages() {
     section === "masters-search" ? "Fachbetriebssuche" :
     section === "home" ? text.heading : title;
   const roleIntros: Record<string, string> = {
-    fachkraefte: `Informationen für Fachkräfte in ${text.country}. Das öffentliche Registrierungsangebot ist derzeit pausiert.`,
-    arbeitssuche: `Informationen für Arbeitssuchende in ${text.country}. Neue Profile und öffentliche Einreichungen sind derzeit pausiert.`,
+    fachkraefte: `Fachbetriebe in ${text.country}: Profilangaben, Anzeigen und fachliche Informationen.`,
+    arbeitssuche: `Arbeitsuchende in ${text.country}: Suche, Berufswerkzeuge und private Testergebnisse.`,
     auftrag: `Informationen für Auftraggeber in ${text.country}. Neue Aufträge können derzeit nicht öffentlich eingereicht werden.`,
   };
   const heroIntro = isRolePage ? roleIntros[slug]
@@ -497,8 +507,8 @@ export function CountryPublicPages() {
     : "Zur Startseite";
 
   return (
-    <main className="country-public-main min-h-[70vh] bg-[#f8fafc] text-[#0f1f4a]">
-      <section className={`country-public-hero country-public-hero--${section} relative overflow-hidden bg-[#0f1f4a] text-white`}>
+    <main className={`country-public-main min-h-[70vh] bg-[#f8fafc] text-[#0f1f4a]${section === "worker-search" ? " worker-search" : ""}`}>
+      {section !== "worker-search" && <section className={`country-public-hero country-public-hero--${section}${section === "jobs" ? " job-live__hero" : ""} relative overflow-hidden bg-[#0f1f4a] text-white`}>
         <div className="relative mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[1.2fr_.8fr] md:items-center md:py-20">
           <div className="min-w-0">
             {heroBackHref && <Link href={heroBackHref} className="country-public-back"><ArrowRight className="h-4 w-4 rotate-180" aria-hidden="true" />{heroBackLabel}</Link>}
@@ -507,9 +517,7 @@ export function CountryPublicPages() {
             <p className="country-public-hero__lead">{section === "masters-search"
               ? `Wählen Sie ein Gewerk und eine Region. Öffentliche Fachbetriebsprofile für ${text.country} werden erst nach Prüfung freigeschaltet.`
               : section === "jobs"
-                ? `Filtern Sie freigegebene Aufträge nach Gewerk und Ort. Neue Einreichungen für ${text.country} sind derzeit pausiert.`
-                : section === "worker-search"
-                  ? `Suchen Sie freigegebene Profile nach Gewerk und Einsatzgebiet. Öffentliche Profile für ${text.country} sind derzeit nicht verfügbar.`
+                ? `Finden Sie veröffentlichte Aufträge nach Gewerk und Einsatzgebiet. Prüfen Sie Umfang, Ort und Zeitraum, bevor Sie Kontakt aufnehmen.`
                   : heroIntro}</p>
             {showHeroSearch && <form onSubmit={submitSearch} className="mt-8 grid gap-2 rounded-xl bg-white p-2 shadow-xl sm:grid-cols-[1fr_1fr_auto]" role="search" aria-label={`Suche in ${text.country}`}>
               <label className="flex items-center gap-2 px-3">
@@ -531,7 +539,7 @@ export function CountryPublicPages() {
               : <div className="country-public-art"><img src={`${import.meta.env.BASE_URL}images/country-hero-masters.jpg`} alt="" /><span>{section === "categories" ? <>Gewerke.<br/>Regional gedacht.</> : section === "ads" ? "Information.<br/>Klar kommuniziert." : "Handwerk.<br/>Regional gedacht."}</span></div>}
           </div>
         </div>
-      </section>
+      </section>}
 
       <div className="mx-auto max-w-6xl px-5 py-10 md:py-14">
             <nav aria-label="Breadcrumb" className="country-breadcrumb"><Link href={countryPath(country, "/")}>Startseite</Link>{section !== "home" && <><ChevronRight className="h-3.5 w-3.5" aria-hidden="true" /><Link href={countryPath(country, section === "categories" ? "/categories" : isRolePage ? "/info" : `/${section}`)}>{section === "categories" ? text.categories : isRolePage ? text.info : title}</Link></>}{section === "categories" && slug && category && <><ChevronRight className="h-3.5 w-3.5" aria-hidden="true" /><span>{subcategory?.label ?? categoryLabel}</span></>}{isRolePage && slug && <><ChevronRight className="h-3.5 w-3.5" aria-hidden="true" /><span>{title}</span></>}</nav>
@@ -667,7 +675,7 @@ export function CountryPublicPages() {
           text={text}
         />}
         {isCountryInfoSection(section) && <CountryEditorialPage country={country} section={section} detailSlug={slug} content={infoPage} title={title} leadAtHero={Boolean(infoPageLead)} fallback={{ intro: text.intro, prices: text.prices, contact: text.contact, registerNote: text.registerNote }} />}
-        {isServicePage && <CountryServiceStatusPage country={country} section={section} countryName={text.country} />}
+        {isServicePage && <CountryServiceLauncher country={country} section={section} countryName={text.country} />}
         {!["home", "categories", "masters-search", "jobs", "worker-search", "about", "tips", "contact", "ads", "info", "legal", "meisteranzeigen", "webshop"].includes(section) && <NotReady country={country} title="Diese Seite ist nicht verfügbar" detail="Der angeforderte Bereich ist nicht Teil der veröffentlichten Länder-Navigation." />}
       </div>
     </main>
@@ -699,9 +707,7 @@ function CategoryGroups({ groups, country }: { groups: CategoryGroup[]; country:
 }
 
 function MissingLocalizedDescription() {
-  return <p className="mt-5 max-w-2xl rounded-lg border border-dashed border-[#cbd5e1] bg-[#f8fafc] px-4 py-3 text-sm leading-6 text-[#64748b]">
-    Eine ausführliche Länderbeschreibung ist in den redaktionellen Daten noch nicht hinterlegt. Bis dahin bleibt es bei der geprüften Katalogbezeichnung.
-  </p>;
+  return null;
 }
 
 function CountryCategoryImage({
@@ -871,23 +877,26 @@ function CountryListingsPage({
     />;
   }
   return <section className="country-listing-page" aria-labelledby="country-listing-title">
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
+    {type === "workers" ? <div className="mb-5">
+      <p className="text-xs font-bold uppercase tracking-[.16em] text-[#e87929]">Arbeitssuchende · {text.country}</p>
+      <h2 id="country-listing-title" className="mt-2 text-3xl font-semibold">Wer sucht wen?</h2>
+    </div> : <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
       <div>
         <p className="text-xs font-bold uppercase tracking-[.16em] text-[#f97316]">Öffentlicher Länder-Feed</p>
         <h2 id="country-listing-title" className="mt-2 text-3xl font-semibold">{kind} in {text.country}</h2>
         <p className="mt-3 max-w-2xl leading-7 text-[#64748b]">
-          Die Ergebnisse stammen ausschließlich aus dem freigegebenen Feed für {text.country}. Neue Einreichungen und Anmeldungen bleiben pausiert.
+          Die Ergebnisse stammen aus dem freigegebenen Feed für {text.country}. Nutzen Sie die Filter, um passende Einträge zu finden.
         </p>
       </div>
-      <aside className="h-fit rounded-xl border border-[#bfdbfe] bg-[#eff6ff] p-5">
+      <aside className="h-fit rounded-xl border border-[#bfdbd9] bg-[#eef4f4] p-5">
         <div className="flex items-start gap-3">
-          <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#1e3a8a]" aria-hidden="true" />
-          <div><h3 className="font-bold text-[#0f1f4a]">{submissionsPaused ? "Einreichungen pausiert" : "Feed-Status"}</h3><p className="mt-2 text-sm leading-6 text-[#475569]">{text.registerNote}</p></div>
+          <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#10224e]" aria-hidden="true" />
+          <div><h3 className="font-bold text-[#10224e]">{submissionsPaused ? "Einreichungsstatus" : "Feed-Status"}</h3><p className="mt-2 text-sm leading-6 text-[#475569]">{text.registerNote}</p></div>
         </div>
       </aside>
-    </div>
+    </div>}
 
-    <form onSubmit={onSubmitFilters} className="mt-7 rounded-xl border border-[#e2e8f0] bg-white p-4 sm:p-5">
+    <form onSubmit={onSubmitFilters} className={`mt-7 rounded-xl border border-[#e2e8f0] bg-white p-4 sm:p-5${type === "workers" ? " worker-search__panel" : ""}`}>
       <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]">
         <label className="flex min-h-12 items-center gap-3 rounded-lg border border-[#dbe3ea] px-3">
           <Search className="h-4 w-4 shrink-0 text-[#1e3a8a]" aria-hidden="true" />
@@ -913,6 +922,7 @@ function CountryListingsPage({
           <label className="flex flex-col gap-1.5 text-sm font-medium">
             <span>Gewerk / Kategorie</span>
             <select
+              id={type === "workers" ? "worker-category" : undefined}
               value={filters.category}
               onChange={(event) => onFilterChange("category", event.target.value)}
               className="min-h-11 rounded-lg border border-[#dbe3ea] bg-white px-3 text-sm"
@@ -1281,9 +1291,9 @@ function CountryEditorialPage({
           ["03", "Freigaben abwarten", "Profile und Einreichungen erscheinen erst nach Prüfung und Freigabe."],
         ].map(([number, stepTitle, description]) => <div key={number}><span>{number}</span><h3>{stepTitle}</h3><p>{description}</p></div>)}</div>}
         {section === "info" && <div className="country-role-links">{[
-          ["Für Fachkräfte", "/info/fachkraefte", "Profil- und Anzeigeninformationen; Registrierung pausiert."],
-          ["Für Arbeitssuchende", "/info/arbeitssuche", "Informationen zum Arbeitssuchendenbereich; neue Einreichungen pausiert."],
-          ["Für Auftraggeber", "/info/auftrag", "Ablaufhinweise für Auftraggeber; neue Aufträge pausiert."],
+          ["Für Fachkräfte", "/info/fachkraefte", "Fachbetriebskonto, Profilangaben und Anzeigen."],
+          ["Für Arbeitssuchende", "/info/arbeitssuche", "Suche, berufliche Werkzeuge und Übungstests."],
+          ["Für Auftraggeber", "/info/auftrag", "Aufträge finden und passende Gewerke auswählen."],
         ].map(([label, path, description]) => <Link key={path} href={countryPath(country, path)}><span>{label}</span><p>{description}</p><strong>Informationen ansehen <ArrowRight className="h-4 w-4" aria-hidden="true" /></strong></Link>)}</div>}
         {(section === "about" || section === "info") && <Link href={countryPath(country, "/categories")} className="country-editorial-action">Zum Gewerke-Katalog <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>}
       </div>
@@ -1293,14 +1303,14 @@ function CountryEditorialPage({
 
 function CountryRoleLanding({ country, role, countryName }: { country: Country; role: string; countryName: string }) {
   const config = role === "fachkraefte"
-    ? { title: "Fachkräfte", intro: `Informationen für Handwerksbetriebe in ${countryName}.`, status: "Registrierung und öffentliche Meisteranzeigen sind derzeit pausiert.", href: "/meisteranzeigen", action: "Status der Meisteranzeigen", steps: ["Gewerk und Leistungen vorstellen", "Angaben zur Prüfung einreichen", "Nach Freigabe öffentlich erscheinen"] }
+    ? { title: "Fachkräfte", intro: `Fachbetriebskonto und Anzeigen für ${countryName}.`, action: "Fachbetriebskonto öffnen", href: "/konto?role=master", steps: [["Gewerk und Leistungen vorstellen", "Ergänzen Sie Kontaktdaten und die Leistungen Ihres Betriebs."], ["Entwurf bearbeiten", "Speichern Sie Angaben und setzen Sie die Bearbeitung später fort."], ["Profil prüfen lassen", "Öffentliche Angaben erscheinen nach Ihrer Einreichung und Freigabe."]] }
     : role === "arbeitssuche"
-      ? { title: "Arbeitssuchende", intro: `Informationen zum Arbeitssuchendenbereich in ${countryName}.`, status: "Neue Profile und öffentliche Registrierungen sind derzeit pausiert.", href: "/worker-search", action: "Zur Suche nach Arbeitssuchenden", steps: ["Berufliche Schwerpunkte auswählen", "Einsatzgebiet und Arbeitswunsch angeben", "Öffentliche Sichtbarkeit erst nach Freigabe"] }
-      : { title: "Auftraggeber", intro: `Informationen für Auftraggeber in ${countryName}.`, status: "Neue Aufträge und öffentliche Einreichungen sind derzeit pausiert.", href: "/jobs", action: "Zum Auftragsbereich", steps: ["Aufgabe möglichst konkret beschreiben", "Gewerk und Einsatzort wählen", "Einreichung bleibt bis zur Freigabe deaktiviert"] };
+      ? { title: "Arbeitssuchende", intro: `Berufswerkzeuge und Arbeitssuche für ${countryName}.`, action: "Zum Bereich Arbeitssuchende", href: "/arbeitssuchende", steps: [["Beruf und Tätigkeit wählen", "Wählen Sie Ihr Gewerk und ergänzen Sie passende Schwerpunkte."], ["Lebenslauf erstellen", "Nutzen Sie den Editor und die vorhandenen Vorlagen."], ["Übungstest starten", "Trainieren Sie anonym oder speichern Sie Ergebnisse nach Anmeldung privat."]] }
+      : { title: "Auftraggeber", intro: `Aufträge und Fachbetriebssuche für ${countryName}.`, action: "Aufträge ansehen", href: "/auftraege", steps: [["Vorhaben beschreiben", "Wählen Sie Gewerk, Ort und den gewünschten Arbeitsumfang."], ["Passende Betriebe finden", "Vergleichen Sie passende Fachbetriebe in Ihrer Region."], ["Details abstimmen", "Klären Sie Termin, Leistung und Kosten direkt mit dem Betrieb."]] };
   return <section className="country-role-page" data-testid={`country-role-${role}`}>
-    <div className="country-role-page__cover"><span className="country-editorial-kicker">Fachmeister · {countryName}</span><h2>{config.title}</h2><p>{config.intro} {config.status}</p></div>
-    <div className="country-role-page__grid"><div className="country-role-steps">{config.steps.map((step, index) => <article key={step}><span>0{index + 1}</span><h3>{step}</h3><p>Allgemeine Information zum vorgesehenen Ablauf. Es werden derzeit keine Daten oder Anträge entgegengenommen.</p></article>)}</div>
-      <aside className="country-role-status" role="status"><CircleAlert className="h-6 w-6" aria-hidden="true" /><p className="country-editorial-kicker">AKTUELLER STATUS</p><h3>{config.status}</h3><p>Vorhandene Inhalte werden nur angezeigt, wenn sie für diesen Markt freigegeben sind. Es gibt keine Demo-Profile oder Beispielanzeigen.</p><Link href={countryPath(country, config.href)}>{config.action}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link></aside>
+    <div className="country-role-page__cover"><span className="country-editorial-kicker">Fachmeister · {countryName}</span><h2>{config.title}</h2><p>{config.intro}</p></div>
+    <div className="country-role-page__grid"><div className="country-role-steps">{config.steps.map(([step, description], index) => <article key={step}><span>0{index + 1}</span><h3>{step}</h3><p>{description}</p></article>)}</div>
+      <aside className="country-role-status"><p className="country-editorial-kicker">IHR BEREICH</p><h3>Direkt weiter</h3><p>Öffnen Sie die passende Suche oder verwalten Sie Ihre Kontodaten. Private Angaben bleiben privat; öffentliche Profile werden vor der Freigabe geprüft.</p><Link href={countryPath(country, config.href)}>{config.action}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link></aside>
     </div>
   </section>;
 }
@@ -1313,16 +1323,31 @@ function CountryAdvertisingPage({ country, countryName, lead, paragraphs, sectio
   sectionsMarkup: ReactNode;
 }) {
   return <section className="country-ads-page" data-testid="country-page-ads">
-    <header className="country-ads-cover"><span className="country-editorial-kicker">Informationen für Werbepartner · {countryName}</span><h2>Platzierungen und Konditionen</h2><p>{lead ?? paragraphs[0] ?? "Informationen zu den verfügbaren Werbeformaten und Konditionen."}</p><div className="country-ads-paused"><CircleAlert className="h-5 w-5" aria-hidden="true" /><span>Für diesen Markt sind derzeit keine bestätigten Werbepakete, Reichweitenwerte oder lokalen Konditionen veröffentlicht.</span></div></header>
+    <header className="country-ads-cover"><span className="country-editorial-kicker">Werbung · {countryName}</span><h2>Ihre Anzeige bei Fachmeister</h2><p>{lead ?? paragraphs[0] ?? "Anzeigen erscheinen an passenden Stellen im Fachmeister-Auftritt. Die Ausspielung nutzt das bestehende Anzeigen- und Kampagnensystem."}</p></header>
     {paragraphs.length > 1 && <div className="country-ads-intro">{paragraphs.slice(1).map((text, index) => <p key={index}>{text}</p>)}</div>}
-    <section className="country-ads-formats"><div className="country-ads-section-head"><span className="country-editorial-kicker">01 / Formate</span><h3>Werbeflächen</h3><p>Die genaue Verfügbarkeit und Ausspielung wird für den jeweiligen Markt noch bestätigt.</p></div><div className="country-ads-format-grid">{[
-      ["Obere Platzierung", "Mögliche Position im oberen Inhaltsbereich."],
-      ["Inhaltsplatzierung", "Mögliche Platzierung im Seitenverlauf."],
-      ["Abschlussplatzierung", "Mögliche Position am Ende des Inhalts."],
-    ].map(([title, description], index) => <article key={title}><span>0{index + 1}</span><h4>{title}</h4><p>{description}</p><small>Nicht zur Buchung freigegeben</small></article>)}</div></section>
-    <section className="country-ads-packages"><div><span className="country-editorial-kicker">02 / Pakete & Preise</span><h3>Konditionen noch nicht veröffentlicht.</h3><p>Es werden keine unbestätigten Preise, Reichweiten, Partnerleistungen oder Verfügbarkeiten angezeigt.</p></div><div className="country-ads-package-status">{["Kampagnenumfang", "Preisübersicht", "Auslieferungsbericht"].map((item, index) => <div key={item}><span>0{index + 1}</span><p><strong>{item}</strong><small>Für {countryName} noch nicht bestätigt</small></p></div>)}</div></section>
+    <section className="country-ads-formats"><div className="country-ads-section-head"><span className="country-editorial-kicker">01 / Ausspielung</span><h3>Werbeflächen im Seitenverlauf</h3><p>Die Anzeigenpositionen werden vom bestehenden Kampagnensystem befüllt und bleiben für den jeweiligen Markt und Inhalt kontextbezogen.</p></div>
+      <div className="managed-banner-slot country-ad-slot" data-banner-studio-live="" data-slot-number="1" aria-label="Werbeplatzierung im oberen Inhaltsbereich" />
+      <div className="managed-banner-slot country-ad-slot country-ad-slot--middle" data-banner-studio-live="" data-slot-number="2" aria-label="Werbeplatzierung im Seitenverlauf" />
+      <div className="managed-banner-slot country-ad-slot" data-banner-studio-live="" data-slot-number="3" aria-label="Werbeplatzierung am Seitenende" />
+    </section>
+    <section className="country-ads-packages"><div><span className="country-editorial-kicker">02 / Kampagnenverwaltung</span><h3>Ein Motiv. Der passende Kontext.</h3><p>Das bestehende Kampagnensystem verwaltet Motive und Platzierungen. Werbeaufträge und bestätigte Konditionen klären Sie direkt mit dem Fachmeister-Team.</p></div><div className="country-ads-package-status">
+      {["Motiv und Zielseite abstimmen", "Länder und Platzierung festlegen", "Ausspielung im System prüfen"].map((item, index) => <div key={item}><span>0{index + 1}</span><p><strong>{item}</strong><small>Vor Veröffentlichung gemeinsam abstimmen</small></p></div>)}
+    </div></section>
     {sectionsMarkup && <div className="country-ads-editorial">{sectionsMarkup}</div>}
-    <footer className="country-ads-contact"><div><span className="country-editorial-kicker">03 / Kontakt</span><h3>Fragen zu Werbemöglichkeiten?</h3><p>Allgemeine Plattformfragen sind über die Kontaktseite möglich. Ein Werbeangebot wird hiermit nicht zugesichert.</p></div><Link href={countryPath(country, "/contact")}>Zur Kontaktseite <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link></footer>
+    <footer className="country-ads-contact"><div><span className="country-editorial-kicker">03 / Planung</span><h3>Platzierung abstimmen.</h3><p>Öffnen Sie die Preisübersicht oder kontaktieren Sie Fachmeister für eine konkrete Kampagnenanfrage.</p></div><div className="country-ads-contact__actions"><Link href={countryPath(country, "/preise")}>Preisübersicht <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link><Link href={countryPath(country, "/kontakt")}>Kontakt <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link></div></footer>
+  </section>;
+}
+
+function CountryServiceLauncher({ country, section, countryName }: { country: Country; section: string; countryName: string }) {
+  const isShop = section === "webshop";
+  const market = country.toUpperCase();
+  const destination = `${import.meta.env.BASE_URL}${isShop ? "premium-shop/index.php" : "master/dashboard.php"}?country=${market}`;
+  useEffect(() => { window.location.replace(destination); }, [destination]);
+  return <section className="country-service-launcher" aria-live="polite">
+    <span className="country-editorial-kicker">{isShop ? "Fachmeister-Marktplatz" : "Fachbetriebsbereich"} · {countryName}</span>
+    <h2>{isShop ? "Zum Marktplatz." : "Zum Fachbetriebs-Dashboard."}</h2>
+    <p>Der vorhandene Länderbereich wird geöffnet. Falls die Weiterleitung nicht startet, nutzen Sie den direkten Link.</p>
+    <a href={destination}>{isShop ? "Marktplatz öffnen" : "Dashboard öffnen"} <ArrowRight aria-hidden="true" /></a>
   </section>;
 }
 

@@ -1,3 +1,7 @@
+
+## Exemple detaliate internaționale — 2026-10-13
+
+Actualizare Loopia verificată prin HTTPS: cele 120 de exemple internaționale sunt păstrate, iar „Anonym, 38 ani” apare primul și în România. Experiența și profesia dorită sunt afișate separat și pot fi filtrate împreună cu țara. Cele 239 de categorii existente au etichete locale; clasificarea nu a fost schimbată. Detaliile arată limbi autoevaluate, intervale săptămânale și contacte opționale. E-mailul aparține platformei; nu sunt inventate telefoane sau conturi sociale personale. Invitația trimite la înregistrarea locală Masterbun. Exemplele nu sunt conturi reale și nu garantează publicare ori angajare. Italia rămâne exclusă.
 # Anunțuri demonstrative — masterbun.ro
 
 Afișare internațională: toate cele 120 de exemple din cele douăsprezece țări sunt disponibile pe fiecare site finalizat. Cadrul indică țara anunțului și domiciliul în limba paginii; profesia și textul sunt traduse în aceeași limbă. Primele douăsprezece carduri reprezintă toate țările. Selectorul de țară și butonul pentru mai multe exemple oferă acces la toate anunțurile. Originea, sigla și domeniul anunțului rămân neschimbate.

@@ -1,7 +1,9 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__ . '/public-member-fields.php';
 
 const CPL_MAX_LIST_BYTES = 16777216;
+require_once __DIR__.'/profile-read-guard.php';
 
 function cpl_result(int $status, array $body): array
 {
@@ -102,6 +104,7 @@ function cpl_profile_read_rows(string $path, bool $allowMissing = true): array
     if (!is_file($path) || !is_readable($path)) {
         throw new RuntimeException('Country profile data is unavailable.');
     }
+    ProfileReadGuard::budget((int)(@filesize($path)?:0));
     $contents = @file_get_contents($path);
     if (!is_string($contents) || strlen($contents) > CPL_MAX_LIST_BYTES) {
         throw new RuntimeException('Country profile data is unavailable.');
@@ -309,12 +312,18 @@ function cpl_read_admin_profiles(
     string $adminDir,
     string $dataDir,
     string $type,
-    bool $allowLegacyMigration = true
+    bool $allowLegacyMigration = true,
+    bool $nonBlocking = false
 ): array
 {
     $paths = cpl_profile_paths($country, $adminDir, $dataDir, $type);
     cpl_assert_profile_storage_protected($adminDir);
-    $lock = cpl_profile_lock($adminDir, LOCK_EX);
+    try {
+        $lock = cpl_profile_lock($adminDir, LOCK_EX | ($nonBlocking ? LOCK_NB : 0));
+    } catch (Throwable $e) {
+        if ($nonBlocking) throw new RuntimeException('PROFILE_READ_BUSY');
+        throw $e;
+    }
     try {
         if (file_exists($paths['protected'])) {
             $rows = cpl_profile_read_rows($paths['protected'], false);
@@ -479,7 +488,8 @@ function cpl_public_source_is_safe(array $rows, string $type): bool
         'city', 'county', 'region', 'shortDescription', 'summary',
         'imageUrl', 'image', 'images', 'publicSkills', 'skills', 'publicFields',
         'workType', 'workerStatus', 'approved', 'isApproved', 'status',
-        'rejected', 'countryCode',
+        'rejected', 'countryCode', 'approvedAt', 'publishedAt',
+        'categorySlugs', 'desiredCategorySlugs', 'experienceCategorySlugs', 'bio', 'experienceDescription',
     ];
     if ($type === 'workers') {
         $allowedFields[] = 'publicSearchConsent';
@@ -607,7 +617,7 @@ function cpl_public_profile_export(array $rows, string $type, string $country): 
 {
     $country = strtoupper($country);
     if (!in_array($type, ['masters', 'workers'], true)
-        || !in_array($country, ['AT', 'DE', 'SI', 'HR', 'RS', 'BA', 'ME', 'MK'], true)) {
+        || !in_array($country, ['AT', 'DE', 'SI', 'HR', 'RS', 'BA', 'ME', 'MK', 'RO', 'PL', 'NL'], true)) {
         throw new RuntimeException('Country profile export type is invalid.');
     }
     $export = [];
@@ -628,7 +638,8 @@ function cpl_public_profile_export(array $rows, string $type, string $country): 
             'approved' => true,
             'countryCode' => $country,
         ];
-        foreach (['slug', 'category', 'subcategory', 'city', 'county', 'shortDescription', 'imageUrl'] as $field) {
+        foreach (['slug', 'category', 'subcategory', 'city', 'county', 'shortDescription', 'imageUrl', 'approvedAt', 'publishedAt',
+            'categorySlugs', 'desiredCategorySlugs', 'experienceCategorySlugs', 'bio', 'experienceDescription'] as $field) {
             if (isset($projected[$field])) {
                 $item[$field] = $projected[$field];
             }
@@ -636,7 +647,7 @@ function cpl_public_profile_export(array $rows, string $type, string $country): 
         if ($type === 'workers') {
             $item['publicSearchConsent'] = true;
             $publicFields = [];
-            foreach (['skills', 'workType', 'workerStatus'] as $field) {
+            foreach (['skills', 'workType', 'workerStatus', 'bio', 'experienceDescription'] as $field) {
                 if (array_key_exists($field, $projected)) {
                     $item[$field] = $projected[$field];
                     $publicFields[] = $field;
@@ -739,17 +750,18 @@ function cpl_project_listing(array $row, string $type): ?array
         && in_array($row['workerStatus'], ['other', 'student', 'retired'], true)) {
         $item['workerStatus'] = $row['workerStatus'];
     }
-    return $item;
+    return array_merge($item, pmp_member_fields($row, $type));
 }
 
 function cpl_public_listings_response(
     string $country,
     string $method,
     array $query,
-    ?string $publicRoot = null
+    ?string $publicRoot = null,
+    bool $useProjectionCache = true
 ): array {
     $country = strtoupper($country);
-    if (!in_array($country, ['AT', 'DE', 'SI', 'HR', 'RS', 'BA', 'ME', 'MK'], true)) {
+    if (!in_array($country, ['AT', 'DE', 'SI', 'HR', 'RS', 'BA', 'ME', 'MK', 'RO', 'PL', 'NL'], true)) {
         return cpl_result(503, ['error' => 'Public listings are temporarily unavailable.']);
     }
     if ($method !== 'GET') {
@@ -782,6 +794,38 @@ function cpl_public_listings_response(
     $adminDir = rtrim($publicRoot, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR . 'admin-data-' . $countrySuffix;
     $protectedPath = $adminDir . DIRECTORY_SEPARATOR . $protectedFiles[$type];
     $usingProtectedSource = file_exists($protectedPath);
+    if ($useProjectionCache && $usingProtectedSource && in_array($type,['masters','workers'],true)) {
+        $protection=@file_get_contents($adminDir.'/.htaccess');
+        if (is_string($protection) && cpl_has_unscoped_deny_rule($protection)) {
+            $slot=null; $originalFailure=null;
+            try {
+                $slot=ProfileReadGuard::admit($adminDir);
+                $dataDir=rtrim($publicRoot,DIRECTORY_SEPARATOR).'/data-'.$countrySuffix;
+                $paths=cpl_profile_paths($countrySuffix,$adminDir,$dataDir,$type);
+                $result=ProfileReadGuard::projection(
+                    $adminDir,'country-profile:'.$country.':'.$type,
+                    [$paths['protected'],$paths['public'],$paths['counters'],$adminDir.'/.htaccess',__FILE__],
+                    $adminDir.'/.country-profiles.lock',
+                    static function()use($country,$type,$publicRoot,&$originalFailure):array {
+                        $response=cpl_public_listings_response($country,'GET',['type'=>$type],$publicRoot,false);
+                        if ($response['status']!==200) { $originalFailure=$response; throw new RuntimeException('PROFILE_READ_BUSY'); }
+                        return $response;
+                    },true,4*1024*1024
+                );
+                if (($result['status']??null)!==200) throw new RuntimeException('PROFILE_READ_BUSY');
+                if ($id!==null) {
+                    $result['body']['items']=array_values(array_filter($result['body']['items'],
+                        static fn($item)=>($item['id']??null)===$id));
+                    $result['body']['total']=count($result['body']['items']);
+                }
+                return $result;
+            } catch (Throwable $e) {
+                return $originalFailure??cpl_result(429,ProfileReadGuard::busy($country));
+            } finally {
+                if (is_resource($slot)) { flock($slot,LOCK_UN); fclose($slot); }
+            }
+        }
+    }
     if ($usingProtectedSource) {
         $protectionFile = $adminDir . DIRECTORY_SEPARATOR . '.htaccess';
         $protection = @file_get_contents($protectionFile);
@@ -808,22 +852,24 @@ function cpl_public_listings_response(
             try {
                 $dataDir = rtrim($publicRoot, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR
                     . 'data-' . $countrySuffix;
-                $rows = cpl_read_admin_profiles($countrySuffix, $adminDir, $dataDir, $type, false);
+                $rows = cpl_read_admin_profiles($countrySuffix, $adminDir, $dataDir, $type, false, true);
                 $contents = json_encode($rows, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
             } catch (Throwable $e) {
+                if ($e->getMessage()==='PROFILE_READ_BUSY') return cpl_result(429,ProfileReadGuard::busy($country));
                 return cpl_result(503, ['error' => 'Public listings are temporarily unavailable.']);
             }
     } else {
         $handle = @fopen($path, 'rb');
-        if ($handle === false || !flock($handle, LOCK_SH)) {
+        if ($handle === false || !flock($handle, LOCK_SH | LOCK_NB)) {
             if (is_resource($handle)) {
                 fclose($handle);
             }
             return cpl_result(503, ['error' => 'Public listings are temporarily unavailable.']);
         }
-        $contents = stream_get_contents($handle, CPL_MAX_LIST_BYTES + 1);
-        flock($handle, LOCK_UN);
-        fclose($handle);
+        try {
+            ProfileReadGuard::budget((int)(fstat($handle)['size']??0));
+            $contents = stream_get_contents($handle, CPL_MAX_LIST_BYTES + 1);
+        } finally { flock($handle,LOCK_UN); fclose($handle); }
         $rows = is_string($contents) ? json_decode($contents, true) : null;
     }
     if (!is_string($contents) || strlen($contents) > CPL_MAX_LIST_BYTES) {
@@ -868,11 +914,14 @@ function cpl_run_country_public_listings(string $country): void
     header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
     header('X-Content-Type-Options: nosniff');
     header('Referrer-Policy: no-referrer');
+    try {
     $result = cpl_public_listings_response(
         $country,
         (string)($_SERVER['REQUEST_METHOD'] ?? ''),
         $_GET
     );
+    } catch (Throwable $e) { $result=cpl_result(429,ProfileReadGuard::busy(strtoupper($country))); }
+    if ($result['status']===429) header('Retry-After: 2');
     if ($result['status'] === 405) {
         header('Allow: GET');
     }

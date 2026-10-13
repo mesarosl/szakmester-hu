@@ -19,6 +19,7 @@
   const sessionName = document.getElementById("worker-session-name");
   const submitButton = document.getElementById("worker-submit");
   const categoryHost = document.getElementById("worker-desired-categories");
+  const advertiserDetailsHost = document.getElementById("worker-advertiser-details");
   const experienceHost = document.getElementById("worker-experience-categories");
   const countryHost = document.getElementById("worker-countries");
   const countyHost = document.getElementById("worker-counties");
@@ -79,6 +80,45 @@
   let loadingLists = false;
   let submitting = false;
   let uploadingPhoto = false;
+  let advertiserDetailsEditor = null;
+  let advertiserAccountKey = null;
+
+  function clearAccountScopedProfile() {
+    profileForm.reset();
+    profileForm.querySelectorAll('input[name="categorySlugs"], input[name="experienceCategorySlugs"], input[name="workCountries"], input[name="workCounties"], input[name="subcategories"]').forEach((input) => { input.checked = false; });
+    subcategoryHost.replaceChildren();
+    translationHost.replaceChildren();
+    countySection.hidden = true;
+    photoId = "";
+    photoInput.value = "";
+    clearPhotoButton.hidden = true;
+    photoStatus.textContent = "";
+    setIconSelection(icons[0][0]);
+    updateAnonymousMode();
+    updateBioCounter();
+  }
+
+  function notifyAdvertiserAccountChanged(id) {
+    const next = typeof id === "string" && id ? id : "";
+    if (advertiserAccountKey === null) {
+      advertiserAccountKey = next;
+      if (!next) return;
+    } else if (advertiserAccountKey === next) return;
+    if (advertiserAccountKey !== null) clearAccountScopedProfile();
+    advertiserAccountKey = next;
+    window.dispatchEvent(new Event("advertiser-account-changed"));
+  }
+
+  if (advertiserDetailsHost && window.AdvertiserDetails) {
+    advertiserDetailsEditor = window.AdvertiserDetails.mount(advertiserDetailsHost, {
+      locale: "hu",
+      country: "HU",
+      role: "worker",
+      endpoint: "/php/advertiser-details.php?country=hu&role=worker",
+    });
+  } else if (advertiserDetailsHost) {
+    advertiserDetailsHost.textContent = "A nyelvi adatlap nem tölthető be. Frissítsd az oldalt, és próbáld újra.";
+  }
 
   function clearAuthLink(parameter) {
     search.delete(parameter);
@@ -218,7 +258,6 @@
     document.getElementById("worker-account-identity").textContent = name
       ? `Fióknév: ${name} · ${identity.email} (privát adat)`
       : `Fiókhoz tartozó e-mail-cím: ${identity.email} (privát adat)`;
-    if (typeof identity.phone === "string") profileForm.elements.phone.value = identity.phone;
     if (typeof identity.county === "string") profileForm.elements.county.value = identity.county;
     if (typeof identity.city === "string") profileForm.elements.city.value = identity.city;
     profileForm.hidden = false;
@@ -255,6 +294,7 @@
     csrf = typeof result.csrfToken === "string" ? result.csrfToken : "";
     if (search.has("worker_verify") || search.has("worker_reset")) {
       showSignedOut();
+      notifyAdvertiserAccountChanged("");
       return false;
     }
     if (result.authenticated === true) {
@@ -262,12 +302,15 @@
         showSignedOut();
         setAuthMode("verify");
         authNotice("Erősítsd meg az e-mail-címedet a fiók használata előtt.");
+        notifyAdvertiserAccountChanged("");
         return false;
       }
+      notifyAdvertiserAccountChanged(typeof result.account?.id === "string" ? result.account.id : result.account?.email);
       showAuthenticated(result);
       return true;
     }
     showSignedOut();
+    notifyAdvertiserAccountChanged("");
     return false;
   }
 
@@ -402,6 +445,7 @@
       updateBioCounter();
       csrf = "";
       showSignedOut();
+      notifyAdvertiserAccountChanged("");
       authNotice("Kiléptél a fiókból.");
     } catch (error) {
       authFailure(error.message || "Nem sikerült kilépni.");
@@ -851,6 +895,7 @@
           profileForm.elements[`localizedBio-${code}`].value.trim(),
         ]),
       ),
+      advertiserDetails: advertiserDetailsEditor ? advertiserDetailsEditor.getValue() : { version: 1, languages: [], contacts: [] },
       publicSearchConsent: profileForm.elements.publicSearchConsent.checked,
       website: "",
     };

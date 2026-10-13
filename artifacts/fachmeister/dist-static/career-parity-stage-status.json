@@ -1,0 +1,22 @@
+{
+  "stagedStaticAssets": true,
+  "markets": [
+    "at",
+    "de"
+  ],
+  "sameSourceModules": true,
+  "cvSamples": 10,
+  "coverLetterSamples": 5,
+  "testCategories": 20,
+  "questionsPerCategory": 999,
+  "questionsPerRound": 35,
+  "secondsPerQuestion": 18,
+  "questionManifest": "job-seeker-tests/manifest.json",
+  "questionBanksLocalized": true,
+  "nativeQuestionLocalizationComplete": true,
+  "nativeDocumentLocalizationComplete": true,
+  "publicationReady": false,
+  "staticOnly": true,
+  "ftpTransfer": false,
+  "note": "Canonical German question banks and localized original sample artwork, editable PDFs and Word/RTF documents are complete. Live-flow verification follows guarded activation."
+}

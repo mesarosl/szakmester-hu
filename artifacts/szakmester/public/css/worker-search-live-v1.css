@@ -4,6 +4,13 @@
 .worker-live__results { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; margin-top: 18px; }
 .worker-live__card { padding: 23px 25px; border: 1px solid #dfe4eb; border-radius: 12px; background: #fff; box-shadow: 0 8px 24px #10214a0a; }
 .worker-live__card h3 { margin: 0 0 8px; color: #152750; font-size: 20px; font-weight: 800; }
+.worker-live__card { cursor: pointer; }
+.worker-live__public-photo { display: block; width: 76px; height: 76px; margin: 11px 0; border-radius: 50%; object-fit: cover; }
+.worker-live__details-button { min-height: 40px; margin-top: 13px; border: 1px solid #d7c6b3; border-radius: 7px; padding: 8px 12px; background: #fff8f1; color: #17264d; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.worker-live__dialog { width: min(700px, calc(100% - 28px)); max-height: 86dvh; overflow: auto; border: 1px solid #dfe4eb; border-radius: 14px; padding: 25px; color: #17264d; background: #fffefa; box-shadow: 0 25px 70px #101d3b66; }
+.worker-live__dialog::backdrop { background: #101d3bb3; }
+.worker-live__dialog h2 { font-size: 25px; }
+.worker-live__dialog button { min-height: 38px; border: 1px solid #d7c6b3; border-radius: 7px; padding: 7px 12px; background: #fff8f1; color: #17264d; cursor: pointer; }
 .worker-live__card p { margin: 9px 0 0; color: #4c5b70; font-size: 13px; line-height: 1.65; overflow-wrap: anywhere; }
 .worker-live__card .worker-live__facts { color: #25517b; font-size: 12px; font-weight: 750; }
 .worker-live [data-worker-summary-empty] { margin: 7px 0 0; color: #78849b; font-size: 12px; }

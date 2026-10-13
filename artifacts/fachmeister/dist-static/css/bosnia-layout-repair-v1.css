@@ -1,0 +1,57 @@
+/* Bosnia category catalogue only: keep category links in their intended vertical list. */
+.country-page[data-bosnia-layout-repair] .country-content {
+  min-width: 0;
+  max-width: 1150px;
+}
+.country-page[data-bosnia-layout-repair] .category-groups {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  align-items: start;
+}
+.country-page[data-bosnia-layout-repair] .category-group,
+.country-page[data-bosnia-layout-repair] .category-list {
+  min-width: 0;
+}
+.country-page[data-bosnia-layout-repair] .category-list {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch;
+}
+.country-page[data-bosnia-layout-repair] .category-item {
+  display: flex !important;
+  width: 100%;
+  min-width: 0;
+  flex-wrap: nowrap;
+  overflow-wrap: anywhere;
+}
+.country-page[data-bosnia-layout-repair] .category-item-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.country-page[data-bosnia-layout-repair] .category-item-description {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.country-page[data-bosnia-worker-repair] .market-heading h1,
+.country-page[data-bosnia-worker-repair] .market-result-count {
+  color: #f7f3eb !important;
+}
+.country-page[data-bosnia-worker-repair] .country-breadcrumbs,
+.country-page[data-bosnia-worker-repair] .country-breadcrumbs > span[aria-current="page"] {
+  color: #d6dfec;
+}
+@media (max-width: 900px) {
+  .country-page[data-bosnia-layout-repair] .category-groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 640px) {
+  .country-page[data-bosnia-layout-repair] .category-groups {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .country-page[data-bosnia-layout-repair] .country-content {
+    width: 100%;
+    padding-inline: 16px;
+  }
+}

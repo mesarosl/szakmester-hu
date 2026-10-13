@@ -11,7 +11,7 @@ const digest=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');
 const marker='/* Localized fictional worker promotion: owner-approved */';
 const loader=marker+`
 (()=>{const current=document.currentScript;if(!current)return;const base=new URL(current.src).pathname.split('/js/platform-shell-v1.js')[0];
-function load(name){if(document.querySelector('script[data-'+name+'-loader]'))return;const script=document.createElement('script');script.src=base+'/js/'+name+'-v1.js?v=3';script.setAttribute('data-'+name+'-loader','1');script.defer=true;document.head.append(script);}
+function load(name){if(document.querySelector('script[data-'+name+'-loader]'))return;const script=document.createElement('script');script.src=base+'/js/'+name+'-v1.js?v=4';script.setAttribute('data-'+name+'-loader','1');script.defer=true;document.head.append(script);}
 load('worker-promo-ads');load('bosnia-layout-repair');})();
 `;
 (async()=>{
@@ -41,22 +41,22 @@ load('worker-promo-ads');load('bosnia-layout-repair');})();
      if(!(await download(client,shellPath)).equals(before))throw Error('Concurrent shell change');
      await put('/js/platform-shell-v1.js',Buffer.from(before.toString()+'\n'+loader));
     }else{
-      const updated=before.toString().replace(/\+'-v1\.js\?v=[12]'/g,"+'-v1.js?v=3'");
+      const updated=before.toString().replace(/\+'-v1\.js\?v=[123]'/g,"+'-v1.js?v=4'");
      if(updated!==before.toString()){if(!(await download(client,shellPath)).equals(before))throw Error('Concurrent shell change');await put('/js/platform-shell-v1.js',Buffer.from(updated));}
     }
     const paths=new Set(['/index.html',...markets[host].map(c=>'/'+c+'/index.html'),...workerPaths.map(p=>'/'+p+'/index.html'),...markets[host].flatMap(c=>workerPaths.map(p=>'/'+c+'/'+p+'/index.html'))]);
     for(const relative of paths){
      let original;try{original=await download(client,root+relative);}catch(e){if(e.code===550)continue;throw e;}
      let html=original.toString();
-      html=html.replace(/(worker-promo-ads-v1\.js|bosnia-layout-repair-v1\.js)\?v=[12]/g,'$1?v=3');
+      html=html.replace(/(worker-promo-ads-v1\.js|bosnia-layout-repair-v1\.js)\?v=[123]/g,'$1?v=4');
      // Own modules directly on native standalone entrypoints as well as via shared shell.
      const insert=[];
-      if(!html.includes('worker-promo-ads-v1.js'))insert.push('<script src="/js/worker-promo-ads-v1.js?v=3" data-worker-promo-ads-loader="1" defer></script>');
-      if(!html.includes('bosnia-layout-repair-v1.js'))insert.push('<script src="/js/bosnia-layout-repair-v1.js?v=3" data-bosnia-layout-repair-loader="1" defer></script>');
+      if(!html.includes('worker-promo-ads-v1.js'))insert.push('<script src="/js/worker-promo-ads-v1.js?v=4" data-worker-promo-ads-loader="1" defer></script>');
+      if(!html.includes('bosnia-layout-repair-v1.js'))insert.push('<script src="/js/bosnia-layout-repair-v1.js?v=4" data-bosnia-layout-repair-loader="1" defer></script>');
      if(insert.length)html=html.replace('</body>',insert.join('')+'</body>');
      if(html!==original.toString()){if(!(await download(client,root+relative)).equals(original))throw Error('Concurrent entry change');await put(relative,Buffer.from(html));}
     }
-     console.log(host+': international demo catalogue (120 workers, 12 countries, 13 display languages/scripts) published; origin images, member data and shell preserved.');
+     console.log(host+': enriched international demos + Anonym38 and existing-category filters published; origin images/member data preserved.');
    }finally{client.close();}
   }
  }));

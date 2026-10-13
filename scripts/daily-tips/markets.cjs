@@ -8,7 +8,7 @@ const markets = [
   ["rs","mojmajstor","mojmajstor.eu","sr-Latn-RS","Europe/Belgrade","srbija/saveti","Srbija"],
   ["ba","mojmajstor","mojmajstor.eu","bs-BA","Europe/Sarajevo","bosna/savjeti","Bosna i Hercegovina"],
   ["me","mojmajstor","mojmajstor.eu","sr-Latn-ME","Europe/Podgorica","crna-gora/savjeti","Crna Gora"],
-  ["mk","mojmajstor","mojmajstor.eu","mk-MK","Europe/Skopje","makedonija/совети","Северна Македонија"],
+  ["mk","mojmajstor","mojmajstor.eu","mk-MK","Europe/Skopje","makedonija/soveti","Северна Македонија"],
   ["nl","werkbijons","werkbijons.eu","nl-NL","Europe/Amsterdam","tips/","Nederland"],
   ["ro","masterbun","masterbun.ro","ro-RO","Europe/Bucharest","sfaturi/","România"],
   ["pl","dobrymistrz","dobrymistrz.pl","pl-PL","Europe/Warsaw","porady/","Polska"]

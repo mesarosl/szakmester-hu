@@ -12,10 +12,16 @@ const source=fs.readFileSync('artifacts/szakmester/public/js/worker-promo-ads-v1
 const start=source.indexOf('  const routeAliases'),end=source.indexOf('  function urlFor');
 assert(start>=0&&end>start);
 const env={URL,script:{src:'https://www.szakmester.hu/js/worker-promo-ads-v1.js'},location:{hostname:'www.szakmester.hu',pathname:'/',hash:'#/munkat-keresok',search:''},document:{documentElement:{lang:'hu'}}};
+env.URL=URL;
+env.safeHref=value=>{try{const u=new URL(value);return u.protocol==='https:'?u.href:null;}catch{return null;}};
 vm.createContext(env);vm.runInContext(source.slice(start,end),env);
 vm.runInContext(source.slice(source.indexOf('  function internationalRows'),source.indexOf('  function makeCard')),env);
 for(const locale of Object.keys(data.locales)){
- const rows=env.internationalRows(data,locale);
+ const displayed=env.internationalRows(data,locale);
+ assert.equal(displayed.length,121);assert.equal(displayed[0].age,38);assert(displayed[0].isAnonymousDemo);
+ assert.equal(new URL(displayed[0].registrationUrl).searchParams.get('country'),locale==='rsCyr'?'rs':locale);
+ assert.equal(displayed[0].imageUrl,'');
+ const rows=displayed.slice(1);
  assert.equal(rows.length,120);assert.equal(new Set(rows.map(r=>r.id)).size,120);
  assert.equal(new Set(rows.slice(0,12).map(r=>r.country)).size,12);
  for(const country of new Set(rows.map(r=>r.country)))assert.equal(rows.filter(r=>r.country===country).length,10);
@@ -37,4 +43,9 @@ for(const[country,[host,path]]of Object.entries(routes)){
  env.location.hash='#/';assert(!env.isWorkerRoute(country));env.location.hash='#/jobs';assert(!env.isWorkerRoute(country));
 }
 env.location.hostname='mojmajstor.eu';env.location.hash='#/srbija/trazim-posao';env.location.search='?script=cyr';assert.equal(env.market(),'rsCyr');assert(env.isWorkerRoute('rsCyr'));
-console.log('All 13 language/script views show 120 unique demos from 12 origins; country, residence, occupation and copy localized. German Ungarn/Türkei and Budapest checked. All real routes and Cyrillic isolation passed.');
+for(const locale of Object.keys(data.locales))for(const category of data.categories)assert(category.names[env.categoryLocale(locale)],locale+':'+category.id);
+assert.equal(data.categories.length,239);
+assert(!JSON.stringify(data).includes('birthDate'));
+assert.deepEqual(data.anonymousExample.desiredCategoryIds,[1120,1118]);
+assert(data.records.every(r=>r.experienceCategoryIds.length&&r.desiredCategoryIds.length&&r.age&&r.availability.length));
+console.log('All 13 views: Anonym38 first + original120 demos; 239 existing categories localized, experience/next-profession fields, local CTA and no public DOB.');

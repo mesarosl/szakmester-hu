@@ -1,0 +1,40 @@
+[
+  {
+    "country": "at",
+    "locale": "de",
+    "tag": "de-AT",
+    "domain": "fachmeister.eu",
+    "brand": "Fachmeister.eu",
+    "path": "/at/arbeitssuchende",
+    "config": {
+      "country": "at",
+      "locale": "de",
+      "domain": "fachmeister.eu",
+      "brand": "Fachmeister.eu",
+      "workerPath": "/at/arbeitssuchende",
+      "resourcesManifest": "career/at/resources.json?v=fach-native-documents-3",
+      "testsManifest": "job-seeker-tests/manifest.json?v=fach-native-3",
+      "registrationUrl": "/registration.php?role=worker&country=at",
+      "countryName": "Österreich"
+    }
+  },
+  {
+    "country": "de",
+    "locale": "de",
+    "tag": "de-DE",
+    "domain": "fachmeister.eu",
+    "brand": "Fachmeister.eu",
+    "path": "/de/arbeitssuchende",
+    "config": {
+      "country": "de",
+      "locale": "de",
+      "domain": "fachmeister.eu",
+      "brand": "Fachmeister.eu",
+      "workerPath": "/de/arbeitssuchende",
+      "resourcesManifest": "career/de/resources.json?v=fach-native-documents-3",
+      "testsManifest": "job-seeker-tests/manifest.json?v=fach-native-3",
+      "registrationUrl": "/registration.php?role=worker&country=de",
+      "countryName": "Deutschland"
+    }
+  }
+]

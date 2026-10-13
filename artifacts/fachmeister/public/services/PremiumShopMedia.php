@@ -17,33 +17,33 @@ final class PremiumShopMedia
             'ä'=>'a','ß'=>'ss','ł'=>'l','đ'=>'d','ć'=>'c','č'=>'c','š'=>'s','ž'=>'z','ț'=>'t','ș'=>'s',
         ]);
         $ascii=iconv('UTF-8','ASCII//TRANSLIT//IGNORE',$text);
-        if (!is_string($ascii)) throw new InvalidArgumentException('Nem alakítható át a fájlnév.');
+        if (!is_string($ascii)) throw new InvalidArgumentException('Der Dateiname kann nicht konvertiert werden.');
         $slug=trim((string)preg_replace('/[^a-z0-9]+/','_',strtolower($ascii)),'_');
         return substr($slug,0,90);
     }
 
     public static function filename(string $type,string $category,string $title): string
     {
-        if (!in_array($type,['SALE','RENTAL'],true)) throw new InvalidArgumentException('Hibás tranzakciótípus.');
+        if (!in_array($type,['SALE','RENTAL'],true)) throw new InvalidArgumentException('Ungültiger Transaktionstyp.');
         $category=self::slug($category);$title=self::slug($title);
-        if ($category==='' || $title==='') throw new InvalidArgumentException('A kategória és a terméknév szükséges.');
+        if ($category==='' || $title==='') throw new InvalidArgumentException('Kategorie und Produktname sind erforderlich.');
         return ($type==='RENTAL'?'berles_':'webshop_elado_').$category.'_'.$title.'_'.bin2hex(random_bytes(12)).'.webp';
     }
 
     /** Decode real bytes, never trust the extension. Originals and EXIF are not retained. */
     public static function encode(string $source,string $destination): array
     {
-        if (!extension_loaded('gd') || !function_exists('imagewebp')) throw new RuntimeException('WebP-képfeldolgozás nem érhető el.');
+        if (!extension_loaded('gd') || !function_exists('imagewebp')) throw new RuntimeException('WebP-Bildverarbeitung ist nicht verfügbar.');
         if (!is_file($source) || is_link($source) || filesize($source)<1 || filesize($source)>self::MAX_BYTES) {
-            throw new InvalidArgumentException('Egy kép legfeljebb 8 MB lehet.');
+            throw new InvalidArgumentException('Ein Bild darf maximal 8 MB groß sein.');
         }
         $mime=(new finfo(FILEINFO_MIME_TYPE))->file($source);
         $size=@getimagesize($source);
         if (!in_array($mime,['image/jpeg','image/png'],true) || !$size
             || $size[0]<1 || $size[1]<1 || $size[0]*$size[1]>self::MAX_PIXELS
-            || max($size[0],$size[1])>12000) throw new InvalidArgumentException('Érvényes JPG vagy PNG képet válasszon.');
+            || max($size[0],$size[1])>12000) throw new InvalidArgumentException('Bitte wählen Sie ein gültiges JPG- oder PNG-Bild.');
         $image=$mime==='image/jpeg'?@imagecreatefromjpeg($source):@imagecreatefrompng($source);
-        if (!$image) throw new InvalidArgumentException('A képfájl nem olvasható.');
+        if (!$image) throw new InvalidArgumentException('Die Bilddatei ist nicht lesbar.');
         $resized=null;
         try {
             if ($mime==='image/jpeg' && function_exists('exif_read_data')) {
@@ -60,7 +60,7 @@ final class PremiumShopMedia
             imagefill($resized,0,0,imagecolorallocatealpha($resized,0,0,0,127));
             imagecopyresampled($resized,$image,0,0,0,0,$w,$h,$width,$height);
             if (!imagewebp($resized,$destination,self::QUALITY) || !is_file($destination) || filesize($destination)<1) {
-                throw new RuntimeException('A WebP-kép mentése sikertelen.');
+                throw new RuntimeException('Das Speichern des WebP-Bildes ist fehlgeschlagen.');
             }
             chmod($destination,0600);
             return ['width'=>$w,'height'=>$h,'bytes'=>filesize($destination),'mime'=>'image/webp'];
@@ -74,15 +74,15 @@ final class PremiumShopMedia
     {
         if (!is_array($files['tmp_name'] ?? null) || count($files['tmp_name'])<1 || count($files['tmp_name'])>self::COUNT
             || !is_array($files['error'] ?? null) || count($files['error'])!==count($files['tmp_name'])) {
-            throw new InvalidArgumentException('Legalább egy, legfeljebb három termékképet válasszon.');
+            throw new InvalidArgumentException('Wählen Sie mindestens ein, höchstens drei Produktbilder aus.');
         }
         foreach ($files['tmp_name'] as $index=>$file) {
             if (!is_string($file) || ($files['error'][$index] ?? UPLOAD_ERR_NO_FILE)!==UPLOAD_ERR_OK
-                || !is_uploaded_file($file)) throw new InvalidArgumentException('A képek feltöltése nem teljes.');
+                || !is_uploaded_file($file)) throw new InvalidArgumentException('Der Upload der Bilder ist nicht vollständig.');
         }
-        if (!is_dir($directory) || is_link($directory)) throw new RuntimeException('A privát képtár nem elérhető.');
+        if (!is_dir($directory) || is_link($directory)) throw new RuntimeException('Der private Bildspeicher ist nicht verfügbar.');
         $key=bin2hex(random_bytes(16));$batch=$directory.'/'.$key;
-        if (!mkdir($batch,0700)) throw new RuntimeException('A privát képtár nem írható.');
+        if (!mkdir($batch,0700)) throw new RuntimeException('Die private Bildablage ist nicht beschreibbar.');
         $rows=[];
         try {
             foreach ($files['tmp_name'] as $source) {

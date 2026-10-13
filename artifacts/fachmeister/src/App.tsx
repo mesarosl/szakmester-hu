@@ -31,6 +31,7 @@ import { Anmelden } from "@/pages/Anmelden";
 import { Austria, Germany } from "@/pages/CountryHomeAdapter";
 import { CountryPrelaunchPage } from "@/pages/CountryPrelaunchPage";
 import { CountryPublicPages } from "@/pages/CountryPublicPages";
+import { CountryAccountPage } from "@/pages/CountryAccountPage";
 import { FachAdmin } from "@/pages/FachAdmin";
 import { AdSenseAutoAds } from "@/components/ads/AdSenseAutoAds";
 import { useAnimatedFavicon } from "@/hooks/useAnimatedFavicon";
@@ -80,6 +81,8 @@ function Router() {
             {/* Keep the existing country landing pages and expose the new read-only parity routes below them. */}
             <Route path="/at" component={Austria} />
             <Route path="/de" component={Germany} />
+            <Route path="/at/konto"><CountryAccountPage country="at" /></Route>
+            <Route path="/de/konto"><CountryAccountPage country="de" /></Route>
             <Route path="/at/meisteranzeigen"><CountryPrelaunchPage page="meisteranzeigen" /></Route>
             <Route path="/de/meisteranzeigen"><CountryPrelaunchPage page="meisteranzeigen" /></Route>
             <Route path="/at/webshop"><CountryPrelaunchPage page="webshop" /></Route>

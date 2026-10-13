@@ -2581,7 +2581,10 @@ if ($tab === 'pending' && canDo('masters')) {
                 ]);
                 $found['categorySlugs'] = $checked['categorySlugs'];
                 $found['subcategories'] = $checked['subcategories'];
-            } catch (DomainException | RuntimeException $e) {
+                require_once __DIR__ . '/../php/advertiser-details-core.php';
+                if(array_key_exists('advertiserDetails',$found))
+                    $found['advertiserDetails']=advertiserDetailsValidate($found['advertiserDetails']);
+            } catch (DomainException | RuntimeException | InvalidArgumentException $e) {
                 $msgType = 'error';
                 $msg = 'A munkakereső profilja nem hagyható jóvá: ' . $e->getMessage();
                 $found = null;
@@ -2628,6 +2631,10 @@ if ($tab === 'pending' && canDo('masters')) {
                 'createdAt'   => $found['createdAt'] ?? nowStr(),
                 'source'      => 'php-admin',
                 'sourcePendingId' => $id,
+                'advertiserDetails' => $found['advertiserDetails'] ?? advertiserDetailsEmpty(),
+                'birthDate' => $found['birthDate'] ?? ($found['advertiserDetails']['birthDate'] ?? ''),
+                'age' => advertiserDetailsAge($found['birthDate'] ?? ($found['advertiserDetails']['birthDate'] ?? '')) ?? ($found['age'] ?? null),
+                'workerAccountId' => $found['workerAccountId'] ?? null,
             ];
             // Private admin data remains authoritative; the public PHP endpoint
             // applies a strict projection. Never copy contact or home-location
@@ -3356,6 +3363,7 @@ $editPW = ($action === 'edit-munkas' && $id) ? (current(array_filter($allPending
     <tr class="table-light">
       <td colspan="7" class="small">
         <div><strong>Keresési kategóriák:</strong> <?= h($review['categories']) ?> · <strong>Alkategóriák:</strong> <?= h($review['subcategories']) ?></div>
+        <?php require_once __DIR__.'/../php/advertiser-details-review.php'; advertiserDetailsReview($pm['advertiserDetails'] ?? null); ?>
         <div><strong>Munkavégzés:</strong> <?= h($review['workTypes']) ?> · <strong>Helyzet:</strong> <?= h($review['workerStatus']) ?></div>
         <div><strong>Vállalt országok:</strong> <?= h($review['workCountries']) ?> · <strong>Magyarországi munkamegyék:</strong> <?= h($review['workCounties']) ?></div>
         <div class="text-break"><strong>Nyilvános bemutatkozás:</strong> <?= h($review['bio']) ?></div>

@@ -1,0 +1,3 @@
+/* Source-layout proportions, with room for longer German labels in all five panels. */
+.direction-hero__column-label{font-size:clamp(11px,.9vw,14px);white-space:normal;overflow-wrap:anywhere}
+.direction-hero__story h2{font-size:clamp(32px,3.65vw,56px);overflow-wrap:anywhere;line-height:1.02}

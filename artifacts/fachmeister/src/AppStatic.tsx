@@ -36,6 +36,7 @@ import { Anmelden } from "@/pages/Anmelden";
 import { Austria, Germany } from "@/pages/CountryHomeAdapter";
 import { CountryPrelaunchPage } from "@/pages/CountryPrelaunchPage";
 import { CountryPublicPages } from "@/pages/CountryPublicPages";
+import { CountryAccountPage } from "@/pages/CountryAccountPage";
 import { FachAdmin } from "@/pages/FachAdmin";
 
 const queryClient = new QueryClient({
@@ -80,6 +81,8 @@ function Router() {
             <Route path="/anmelden" component={Anmelden} />
             <Route path="/at" component={Austria} />
             <Route path="/de" component={Germany} />
+            <Route path="/at/konto"><CountryAccountPage country="at" /></Route>
+            <Route path="/de/konto"><CountryAccountPage country="de" /></Route>
             <Route path="/at/meisteranzeigen"><CountryPrelaunchPage page="meisteranzeigen" /></Route>
             <Route path="/de/meisteranzeigen"><CountryPrelaunchPage page="meisteranzeigen" /></Route>
             <Route path="/at/webshop"><CountryPrelaunchPage page="webshop" /></Route>

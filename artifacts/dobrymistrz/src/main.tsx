@@ -1,3 +1,5 @@
+import { installMemberParityPreview } from "../../../scripts/public-member-parity/install-preview";
+installMemberParityPreview("dobrymistrz.pl");
 const masterVideoBootstrap = document.createElement("script");
 masterVideoBootstrap.src = `${import.meta.env.BASE_URL}js/master-video-bootstrap.js`;
 masterVideoBootstrap.dataset.market = "pl";

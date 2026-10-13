@@ -15,7 +15,7 @@ function dt_market(string $country): array {
     throw new RuntimeException('INVALID_COUNTRY');
 }
 function dt_id(string $id): string {
-    if (!preg_match('/^\d{4}-\d{2}-\d{2}-[1-3]$/D', $id)) throw new RuntimeException('INVALID_SLOT');
+    if (!preg_match('/^\d{4}-\d{2}-\d{2}-(?:[1-3]|extra-[1-4])$/D', $id)) throw new RuntimeException('INVALID_SLOT');
     return $id;
 }
 function dt_key(): string {
@@ -57,7 +57,7 @@ function dt_all(string $country, bool $public = false): array {
     dt_market($country); $out = [];
     foreach (glob(dt_private() . '/' . $country . '/*.json') ?: [] as $path) {
         $id = basename($path, '.json');
-        if (!preg_match('/^\d{4}-\d{2}-\d{2}-[1-3]$/D', $id)) continue;
+        if (!preg_match('/^\d{4}-\d{2}-\d{2}-(?:[1-3]|extra-[1-4])$/D', $id)) continue;
         $a = dt_read($country, $id);
         if (!$public || (!empty($a['published']) && empty($a['deleted']))) $out[] = $a;
     }
@@ -65,7 +65,7 @@ function dt_all(string $country, bool $public = false): array {
     return $out;
 }
 function dt_image(string $image): array {
-    if (!preg_match('~^media/daily-tips/[a-f0-9]{32}\.webp$~D', $image)) throw new RuntimeException('INVALID_IMAGE');
+    if (!preg_match('~^media/daily-tips/(?:[a-z0-9-]{3,120}-)?[a-f0-9]{32}\.webp$~D', $image)) throw new RuntimeException('INVALID_IMAGE');
     $path = dt_root() . '/' . $image;
     if (!is_file($path) || filesize($path) > 204800) throw new RuntimeException('UNOPTIMIZED_IMAGE');
     $info = @getimagesize($path);
@@ -116,7 +116,7 @@ function dt_apply(array $request): array {
             if ($day !== $date->format('Y-m-d')) throw new RuntimeException('NOT_TODAY');
             $days = (new DateTimeImmutable($day))->diff(new DateTimeImmutable('2026-10-06'))->days;
             $quota = $day < '2026-10-06' ? 0 : ($days < 3 ? 3 : 1);
-            if ((int)substr($id, -1) > $quota) throw new RuntimeException('DAILY_QUOTA');
+            if (strpos($id, '-extra-') === false && (int)substr($id, -1) > $quota) throw new RuntimeException('DAILY_QUOTA');
         }
         if ($action === 'delete') {
             $a = $current; $a['deleted'] = true; $a['published'] = false;

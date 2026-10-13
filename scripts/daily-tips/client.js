@@ -41,24 +41,34 @@
  function context(){
    let path=(location.hash.startsWith("#/")?location.hash.slice(1):location.pathname).split("?")[0].replace(/\/$/,"");
     try{path=decodeURIComponent(path);}catch{return null;}
-   if(base&&path.startsWith(base+"/"))path=path.slice(base.length);
+   if(base&&path===base)path="/";
+   else if(base&&path.startsWith(base+"/"))path=path.slice(base.length);
+   if(!path)path="/";
    const host=location.hostname.replace(/^www\./,"");
-   if(!/^\/(?:[^/]+\/)?(?:tippek-trukkok|tipps-tricks|tips|savjeti|saveti|савети|nasveti|soveti|совети|sfaturi|porady)$/.test(path))return null;
+   const home=/^\/(?:at|de|hr|hrvatska|srbija|slovenija|bosna|bosnaihercegovina|crna-gora|crnagora|makedonija)?$/.test(path);
+   if(!home&&!/^\/(?:[^/]+\/)?(?:tippek-trukkok|tipps-tricks|tips|savjeti|saveti|савети|nasveti|soveti|совети|sfaturi|porady)$/.test(path))return null;
    const market=markets.find(m=>(m.domain===host||base==="/"+m.site)&&(
      "/"+m.route.replace(/\/$/,"")===path||
      (m.route.includes("/")&&[m.route.split("/")[0],m.country,...(m.country==="ba"?["bosnaihercegovina"]:m.country==="me"?["crnagora"]:[])].includes(path.split("/")[1]))||
-     (path.split("/").length===2&&["hu","at","hr","nl","ro","pl"].includes(m.country))));
+     ((home&&path==="/")||(!home&&path.split("/").length===2))&&["hu","at","hr","nl","ro","pl"].includes(m.country)));
    if(!market)return null;
    const cyrl=market.country==="rs"&&(document.querySelector('[lang^="sr-Cyrl"]')||path.includes("савети")||/(?:script|pismo)=(?:cyr|cir|cyrl)/i.test(location.hash+location.search));
-   return {...market,locale:cyrl?"sr-Cyrl":({at:"de",de:"de",si:"sl",rs:"sr",me:"bs"}[market.country]||market.country),cyrl};
+   return {...market,locale:cyrl?"sr-Cyrl":({at:"de",de:"de",si:"sl",rs:"sr",ba:"bs",me:"bs"}[market.country]||market.country),cyrl,home};
  }
  function el(tag,text,cls){const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;}
  function mountArchive(section){
+   if(context()?.home){
+     const host=[...document.querySelectorAll(".country-home-notes-section,.sn-section,.country-tips-promo")].find(n=>n.getClientRects().length);
+     const footer=[...document.querySelectorAll("footer")].filter(n=>n.getClientRects().length).at(-1);
+     if(host&&!section.contains(host)){if(section.parentElement!==host)host.append(section);}
+     else if(footer&&section.nextElementSibling!==footer)footer.before(section);
+     return;
+   }
    // Legacy pages put the real Tips title in H2 inside a row-flex empty-state main.
    // Fix that container's flow without moving any React-owned children.
    const heading=[...document.querySelectorAll("h1,h2")].find(n=>
-     !n.closest("[data-daily-tips]")&&/tippek|tipps|savjeti|nasveti|saveti|савети|совети|tips|sfaturi|porady/i.test(n.textContent));
-   const main=heading?.closest("main")||document.querySelector("main");
+     !n.closest("[data-daily-tips]")&&n.getClientRects().length&&/tippek|tipps|savjeti|nasveti|saveti|савети|совети|tips|sfaturi|porady/i.test(n.textContent));
+   const main=heading?.closest("main")||[...document.querySelectorAll("main")].find(n=>n.getClientRects().length);
    const container=heading?.closest(".country-home-notes-section")||main||heading?.parentElement;
    if(main){
      const style=getComputedStyle(main);
@@ -118,7 +128,25 @@
      const n=el("section",l[10],"daily-tips");n.dataset.dailyTips=key;mountArchive(n);
    }finally{if(run===attempt)loadingKey="";}
  }
- function queue(){if(pending)return;pending=true;requestAnimationFrame(()=>scan());}
+ function colourTitles(){
+   for(const n of document.querySelectorAll("h1,h2,h3,a,button")){
+     const text=n.textContent.trim();
+     if(text.length<95&&/tippek|tipps|\btips\b|savjeti|saveti|савети|совети|nasveti|sfaturi|porady/i.test(text)){
+       if(n.dataset.tipTitleOrange!=="true")n.dataset.tipTitleOrange="true";
+       let dark=false;
+       for(let p=n.parentElement;p;p=p.parentElement){
+         const style=getComputedStyle(p),rgb=style.backgroundColor.match(/[\d.]+/g);
+         if(style.backgroundImage!=="none"){dark=true;break;}
+         if(rgb&&(rgb.length<4||Number(rgb[3])>0.8)){
+           dark=(Number(rgb[0])*0.2126+Number(rgb[1])*0.7152+Number(rgb[2])*0.0722)<125;break;
+         }
+       }
+       const colour=dark?"#ff9b32":"#c75b00";
+       if(n.style.getPropertyValue("--tips-title-orange")!==colour)n.style.setProperty("--tips-title-orange",colour);
+     }
+   }
+ }
+ function queue(){colourTitles();if(pending)return;pending=true;requestAnimationFrame(()=>scan());}
  new MutationObserver(queue).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["lang"]});
  window.addEventListener("hashchange",queue);window.addEventListener("popstate",queue);
  setInterval(()=>{if(!document.hidden&&context())scan(true);},60000);queue();

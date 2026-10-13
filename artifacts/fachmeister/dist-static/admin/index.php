@@ -12,7 +12,7 @@ define('SITE_URL',          'https://www.fachmeister.eu');
 
 // ── Ország meghatározása: kizárólag a megadott URL belépési pontja ──────────────
 if (!defined('PINNED_ADMIN_COUNTRY')) {
-    header('Location: /admin/de/', true, 302);
+    header('Location: /admin/de/' . (($_GET['tab'] ?? '') === 'brand-logos' ? '?tab=brand-logos' : ''), true, 302);
     exit;
 }
 define('COUNTRY', PINNED_ADMIN_COUNTRY);
@@ -150,7 +150,18 @@ function modToken(string $pw, string $uname, string $country = COUNTRY): string 
     return hash('sha256', $pw . ':mod:' . $uname . ':' . ADMIN_SALT . ':' . $country);
 }
 
+/* ADR_NEXUS_GUARD_V1: owner revocation also invalidates existing cookies. */
 function getAuthUser(): ?array {
+    $user = adr_legacy_getAuthUser();
+    if ($user === null) return null;
+    $root = dirname(__DIR__);
+    if (!is_file($root . '/admin-data/adriagroup-bridge/config.php')) return $user;
+    $guard = $root . '/services/adriagroup/module/native-guard.php';
+    if (!is_file($guard)) return null;
+    require_once $guard;
+    return adr_nexus_filter_auth($user);
+}
+function adr_legacy_getAuthUser(): ?array {
     if (!isset($_COOKIE[AUTH_COOKIE])) return null;
     $tok = $_COOKIE[AUTH_COOKIE];
     if ($tok === adminToken(COUNTRY)) {
@@ -166,9 +177,18 @@ function getAuthUser(): ?array {
 }
 
 function isAdmin(): bool   { $u = getAuthUser(); return $u && $u['role'] === 'admin'; }
+require_once dirname(rtrim(DATA_DIR, '/')) . '/admin/category-manager/reference.php';
+if (($_GET['tab'] ?? '') === 'category-manager' && isset($_GET['cm_api']) && !isAdmin()) {
+    http_response_code(403); header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store'); echo json_encode(['ok'=>false,'error'=>'Csak a főadmin kezelheti a kategóriákat.']); exit;
+}
+
 function loggedIn(): bool  { return getAuthUser() !== null; }
 function canDo(string $p): bool {
+    // LOGO_FACTORY_ADMIN_V1: both existing authenticated management roles.
+    if ($p === 'brand-logos') { $logoRole = getAuthUser(); return $logoRole && in_array($logoRole['role'], ['admin','moderator'], true); }
     $u = getAuthUser();
+    if ($p === 'field-sales' && ($u = getAuthUser()) && in_array($u['role'], ['admin','moderator'], true)) return true;
     if (!$u) return false;
     if ($u['role'] === 'admin') return true;
     return in_array($p, $u['perms'], true) || in_array('all', $u['perms'], true);
@@ -677,7 +697,14 @@ $GLOBALS['profileWriteConflict'] = false;
 $GLOBALS['jobWriteConflict'] = false;
 
 // Jogosultság-ellenőrzés
+
+if ($tab === 'category-manager') {
+    require dirname(rtrim(DATA_DIR, '/')) . '/admin/category-manager/bootstrap.php';
+}
 $tabPerms = [
+    'online-market' => 'admin_only',
+    'brand-logos' => 'brand-logos',
+    'category-manager' => 'admin_only',
     'masters'      => 'masters',
     'workers'      => 'workers',
     'jobs'         => 'jobs',
@@ -1958,8 +1985,10 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
   .approve-modal.show{display:flex}
   .approve-box{background:#fff;border-radius:1rem;padding:1.8rem;max-width:440px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3)}
 </style>
+<link rel="stylesheet" href="/css/admin-network.css?v=1"><link rel="stylesheet" href="/css/tips-paper-theme-2d24e0921843.css" data-country-tips-style="true">
+<script defer src="/js/tips-paper-theme-9a3cd51f5b03.js" data-country-tips-script="true"></script>
 </head>
-<body>
+<body <?= $tab === 'brand-logos' ? 'data-logo-media-page="true"' : '' ?>>
 
 <!-- ── SIDEBAR ── -->
 <div class="sidebar">
@@ -1972,7 +2001,9 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
     </a>
   </div>
   <nav class="mt-1">
+    <?php if (isAdmin()): ?><a href="?tab=online-market" class="<?= $tab==='online-market'?'active':'' ?>">Online-Marktplatz und Vermietung</a><?php endif; ?>
     <a href="?tab=dashboard" class="<?= $tab==='dashboard'?'active':'' ?>">📊 Dashboard</a>
+    <a data-logo-media-nav="true" href="?tab=brand-logos" class="<?= $tab==='brand-logos'?'active':'' ?>">Arculati logók és nyomdai fájlok</a>
     <div class="nav-sep">Tartalom</div>
     <?php if (canDo('masters')): ?>
     <a href="?tab=masters" class="<?= $tab==='masters'?'active':'' ?>">👷 Mesterek <span class="badge-cnt"><?= count($masters) ?></span></a>
@@ -1999,7 +2030,9 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
     <?php if (isAdmin()): ?>
     <a href="?tab=analytics" class="<?= $tab==='analytics'?'active':'' ?>">📈 Analitika</a>
     <div class="nav-sep">Kategóriák</div>
-    <a href="?tab=categories" class="<?= $tab==='categories'?'active':'' ?>">📂 Kategóriák <span class="badge-cnt"><?= count($catsData) ?></span></a>
+    <?php if (isAdmin()): ?><a href="?tab=category-manager">Kategóriakezelő – mesterek és munkások</a><?php endif; ?>
+<a href="?tab=categories" class="<?= $tab==='categories'?'active':'' ?>">📂 Kategóriák <span class="badge-cnt"><?= count($catsData) ?></span></a>
+    <?php if (canDo('field-sales')): ?><a href="?tab=field-sales" class="<?= $tab==='field-sales'?'active':'' ?>">Üzenetsablonok / Field-Sales</a><?php endif; ?>
     <a href="?tab=subcategories" class="<?= $tab==='subcategories'?'active':'' ?>">↳ Unterkategorien</a>
     <a href="?tab=category-seo" class="<?= $tab==='category-seo'?'active':'' ?>">📄 Kategória leírások <span class="badge-cnt"><?= count($catPages) ?></span></a>
     <div class="nav-sep">Adminisztráció</div>
@@ -2030,6 +2063,8 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
 // ══════════════════════════════════════════════════════════════════════════════
 // DASHBOARD
 // ══════════════════════════════════════════════════════════════════════════════
+if ($tab === 'brand-logos' && canDo('brand-logos')) { require __DIR__ . '/logo-media-admin.php'; }
+if ($tab === 'field-sales' && canDo('field-sales')) { require __DIR__ . '/field-sales.php'; }
 if ($tab === 'dashboard'): ?>
 <div class="topbar"><h5 class="mb-0 fw-black" style="color:var(--navy)">📊 Dashboard</h5><span class="text-muted small"><?= date('Y. F j. l') ?></span></div>
 <div class="row g-3 mb-4">
@@ -2307,6 +2342,8 @@ $editPW = ($action === 'edit-munkas' && $id) ? (current(array_filter($allPending
 
 <?php endif; /* $totalPending === 0 */ ?>
 
+<?php require __DIR__ . '/community-admin.php'; ?>
+
 <?php if (!empty($catSuggestions)): ?>
 <div class="tbl-card mb-4">
   <h6 class="fw-black mb-1" style="color:var(--navy)">💡 Kategória javaslatok (<?= count($catSuggestions) ?>)</h6>
@@ -2344,7 +2381,10 @@ $editPW = ($action === 'edit-munkas' && $id) ? (current(array_filter($allPending
 // ══════════════════════════════════════════════════════════════════════════════
 // MESTEREK
 // ══════════════════════════════════════════════════════════════════════════════
-elseif ($tab === 'masters'): ?>
+elseif ($tab === 'online-market'): ?>
+<?php // ONLINE_MARKET_REFERENCE_V1
+$onlineMarketCountry='de'; require dirname(__DIR__).'/services/online-market/panel.php'; ?>
+<?php elseif ($tab === 'masters'): ?>
 <div class="topbar">
   <h5 class="mb-0 fw-black" style="color:var(--navy)">👷 Mesterek (<?= count($masters) ?>)</h5>
   <a href="?tab=masters&action=add" class="btn btn-orange btn-sm">+ Új mester</a>
@@ -2766,6 +2806,7 @@ elseif ($tab === 'jobs'):
 // TIPPEK & TRÜKKÖK
 // ══════════════════════════════════════════════════════════════════════════════
 elseif ($tab === 'articles'):
+require __DIR__ . '/daily-tips-admin.php';
   $editA = ($action==='edit'||$action==='add') ? ($id ? current(array_filter($articles, fn($a) => $a['id']===$id)) ?: null : null) : null;
 ?>
 <div class="topbar">
@@ -2826,6 +2867,7 @@ elseif ($tab === 'articles'):
 // BANNEREK
 // ══════════════════════════════════════════════════════════════════════════════
 elseif ($tab === 'banners'):
+  require __DIR__ . '/ad-slider-admin.php';
   $editB = ($action==='edit'||$action==='add') ? ($id ? current(array_filter($banners, fn($b) => $b['id']===$id)) ?: null : null) : null;
 ?>
 <div class="topbar">
@@ -3491,6 +3533,9 @@ $refLabels = ['direct'=>'Közvetlen','search'=>'Keresőből','social'=>'Közöss
 <?php endif; // empty $events
 
 // ── KATEGÓRIÁK ───────────────────────────────────────────────────────────────
+
+elseif ($tab === 'category-manager' && isAdmin()):
+    require dirname(rtrim(DATA_DIR, '/')) . '/admin/category-manager/view.php';
 elseif ($tab === 'categories' && isAdmin()):
 $cats = readJson(CATEGORIES_DATA_FILE);
 $editCat = $action === 'edit' && $id ? (current(array_filter($cats, fn($c) => $c['id'] === $id)) ?: null) : null;
@@ -4489,7 +4534,7 @@ document.addEventListener('click', function(e) {
 });
 </script>
 
-</body>
+<script defer data-country="<?= defined('COUNTRY') ? htmlspecialchars((string)COUNTRY, ENT_QUOTES, 'UTF-8') : 'de' ?>" src="/js/admin-network.js?v=2"></script></body>
 </html>
 <?php
 
@@ -4516,6 +4561,8 @@ function showLogin(?string $err): void { ?>
   .role-pill{display:block;padding:.5rem;border:2px solid #e2e8f0;border-radius:.6rem;font-weight:700;font-size:.85rem;transition:.15s}
   .role-pills input:checked + .role-pill{border-color:#f97316;background:#fff7ed;color:#f97316}
 </style>
+<link rel="stylesheet" href="/css/admin-network.css?v=1"><link rel="stylesheet" href="/css/tips-paper-theme-2d24e0921843.css" data-country-tips-style="true">
+<script defer src="/js/tips-paper-theme-9a3cd51f5b03.js" data-country-tips-script="true"></script>
 </head>
 <body>
 <div class="card p-5">
@@ -4556,5 +4603,5 @@ document.querySelectorAll('input[name="login_role"]').forEach(r => {
   });
 });
 </script>
-</body></html>
+<script defer data-country="<?= defined('COUNTRY') ? htmlspecialchars((string)COUNTRY, ENT_QUOTES, 'UTF-8') : 'de' ?>" src="/js/admin-network.js?v=2"></script></body></html>
 <?php }

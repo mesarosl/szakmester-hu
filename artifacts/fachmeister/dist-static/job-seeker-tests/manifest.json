@@ -1,0 +1,251 @@
+{
+  "version": 2,
+  "questionCount": 35,
+  "secondsPerQuestion": 18,
+  "purpose": "Freiwillige, vor Ort bewertete Übung. Keine zertifizierte Prüfung oder Eignungsuntersuchung für die Arbeit.",
+  "contentNote": "Pro Themengebiet 333 Basis-, 333 Fortgeschrittenen- und 333 schwere Fragevarianten aus mehreren Aufgabentypen. Die 35 Fragen werden zufällig in den Durchgang aufgenommen. Die Schwierigkeit ist redaktionell eingestuft, kein standardisiertes Prüfungsniveau; in den Sprachsets ändert sich auch der Satzkontext. Nicht 999 verschiedene Lehrstoffthemen pro Themenbereich.",
+  "categories": [
+    {
+      "id": "arithmetic",
+      "title": "Rechnen",
+      "description": "Grundrechenarten, Geld, Zeit, Stückzahl und Durchschnitt. Auch mit fortgeschrittenen und schwereren Aufgaben.",
+      "count": 999,
+      "difficultyCounts": {
+        "basic": 333,
+        "intermediate": 333,
+        "advanced": 333
+      },
+      "file": "job-seeker-tests/arithmetic-levels-v2.json"
+    },
+    {
+      "id": "math",
+      "title": "Mathematik",
+      "description": "Gleichungen, Verhältnisse, Folgen und geometrische Grundlagen. Auch mit fortgeschrittenen und schwereren Aufgaben.",
+      "count": 999,
+      "difficultyCounts": {
+        "basic": 333,
+        "intermediate": 333,
+        "advanced": 333
+      },
+      "file": "job-seeker-tests/math-levels-v2.json"
+    },
+    {
+      "id": "percent",
+      "title": "Prozentrechnung",
+      "description": "Rabatt, Erhöhung, Anteilsrechnung und Prozentpunkte. Auch mit fortgeschrittenen und schwereren Aufgaben.",
+      "count": 999,
+      "difficultyCounts": {
+        "basic": 333,
+        "intermediate": 333,
+        "advanced": 333
+      },
+      "file": "job-seeker-tests/percent-levels-v2.json"
+    },
+    {
+      "id": "physics",
+      "title": "Physik",
+      "description": "Geschwindigkeit, Kraft, Energie, Dichte und theoretische Elektrotechnik. Auch mit fortgeschrittenen und schwereren Aufgaben.",
+      "count": 999,
+      "difficultyCounts": {
+        "basic": 333,
+        "intermediate": 333,
+        "advanced": 333
+      },
+      "file": "job-seeker-tests/physics-levels-v2.json"
+    },
+    {
+      "id": "chemistry",
+      "title": "Chemie",
+      "description": "Atome, Moleküle, Lösungen und grundlegende Stoffberechnungen. Auch mit fortgeschrittenen und schwereren Aufgaben.",
+      "count": 999,
+      "difficultyCounts": {
+        "basic": 333,
+        "intermediate": 333,
+        "advanced": 333
+      },
+      "file": "job-seeker-tests/chemistry-levels-v2.json"
+    },
+    {
+      "id": "practice",
+      "title": "Praktische Erfahrung",
+      "description": "Arbeitsplatzsituationen: Sicherheit, Messung, Kontrolle und Übergabe. Auch mit fortgeschrittenen und schwereren Aufgaben.",
+      "count": 999,
+      "difficultyCounts": {
+        "basic": 333,
+        "intermediate": 333,
+        "advanced": 333
+      },
+      "file": "job-seeker-tests/practice-levels-v2.json"
+    },
+    {
+      "id": "behavior",
+      "title": "Verhalten am Arbeitsplatz",
+      "description": "Situationsvarianten: Ehrlichkeit, Zusammenarbeit, Kommunikation und Verantwortung. Auch mit fortgeschrittenen und schwereren Aufgaben.",
+      "count": 999,
+      "difficultyCounts": {
+        "basic": 333,
+        "intermediate": 333,
+        "advanced": 333
+      },
+      "file": "job-seeker-tests/behavior-levels-v2.json"
+    },
+    {
+      "id": "music",
+      "title": "Musikkenntnisse",
+      "description": "Rhythmus, Notenwerte, Tempo, Takt und Intervalle. Auch mit fortgeschrittenen und schwereren Aufgaben.",
+      "count": 999,
+      "difficultyCounts": {
+        "basic": 333,
+        "intermediate": 333,
+        "advanced": 333
+      },
+      "file": "job-seeker-tests/music-levels-v2.json"
+    },
+    {
+      "id": "science",
+      "title": "Wissenschaftliche Grundlagen",
+      "description": "Zellen, DNS, Maßeinheiten, Optik und wissenschaftliche Modellaufgaben. Auch mit fortgeschrittenen und schwereren Aufgaben.",
+      "count": 999,
+      "difficultyCounts": {
+        "basic": 333,
+        "intermediate": 333,
+        "advanced": 333
+      },
+      "file": "job-seeker-tests/science-levels-v2.json"
+    },
+    {
+      "id": "logic",
+      "title": "Logisches Denken",
+      "description": "Schlussfolgerungen, Bedingungen, Mengen, Folgegesetze und komplexe logische Zusammenhänge.",
+      "count": 999,
+      "difficultyCounts": {
+        "basic": 333,
+        "intermediate": 333,
+        "advanced": 333
+      },
+      "file": "job-seeker-tests/logic-levels-v2.json"
+    },
+    {
+      "id": "mixed",
+      "title": "Gemischtes Wissen",
+      "description": "Gemischte Aufgaben aus den anderen 19 Themenbereichen in drei Schwierigkeitsstufen.",
+      "count": 999,
+      "difficultyCounts": {
+        "basic": 333,
+        "intermediate": 333,
+        "advanced": 333
+      },
+      "file": "job-seeker-tests/mixed-levels-v2.json"
+    },
+    {
+      "id": "english",
+      "title": "Englisch",
+      "description": "Grundlegende Artikel, Rechtschreibung, Präsens und Zahlwörter. Auch mit fortgeschrittenen und schwereren Aufgaben.",
+      "count": 999,
+      "difficultyCounts": {
+        "basic": 333,
+        "intermediate": 333,
+        "advanced": 333
+      },
+      "file": "job-seeker-tests/english-levels-v2.json"
+    },
+    {
+      "id": "german",
+      "title": "Deutsch",
+      "description": "Artikel und Fälle, Rechtschreibung, Präsens und Zahlwörter. Auch mit fortgeschrittenen und schwereren Aufgaben.",
+      "count": 999,
+      "difficultyCounts": {
+        "basic": 333,
+        "intermediate": 333,
+        "advanced": 333
+      },
+      "file": "job-seeker-tests/german-levels-v2.json"
+    },
+    {
+      "id": "italian",
+      "title": "Italienisch",
+      "description": "Grundlegende Artikel, Rechtschreibung, Präsens und Zahlwörter. Auch mit fortgeschrittenen und schwereren Aufgaben.",
+      "count": 999,
+      "difficultyCounts": {
+        "basic": 333,
+        "intermediate": 333,
+        "advanced": 333
+      },
+      "file": "job-seeker-tests/italian-levels-v2.json"
+    },
+    {
+      "id": "romanian",
+      "title": "Rumänisch",
+      "description": "Unbestimmte Artikel, Rechtschreibung, Präsens und Zahlwörter. Auch mit fortgeschrittenen und schwereren Aufgaben.",
+      "count": 999,
+      "difficultyCounts": {
+        "basic": 333,
+        "intermediate": 333,
+        "advanced": 333
+      },
+      "file": "job-seeker-tests/romanian-levels-v2.json"
+    },
+    {
+      "id": "hungarian",
+      "title": "Ungarisch",
+      "description": "Rechtschreibung, der/die/das-Artikel, Präsenskonjugation von Verben und die Schreibweise von Zahlwörtern. Auch mit fortgeschrittenen und schwereren Aufgaben.",
+      "count": 999,
+      "difficultyCounts": {
+        "basic": 333,
+        "intermediate": 333,
+        "advanced": 333
+      },
+      "file": "job-seeker-tests/hungarian-levels-v2.json"
+    },
+    {
+      "id": "dutch",
+      "title": "Niederländisch",
+      "description": "De/het und een Artikel, Rechtschreibung, Präsens und Zahlwörter. Auch mit fortgeschrittenen und schwereren Aufgaben.",
+      "count": 999,
+      "difficultyCounts": {
+        "basic": 333,
+        "intermediate": 333,
+        "advanced": 333
+      },
+      "file": "job-seeker-tests/dutch-levels-v2.json"
+    },
+    {
+      "id": "french",
+      "title": "Französisch",
+      "description": "Artikel, Rechtschreibung, Präsens und traditionell geschriebene Zahlwörter. Auch mit fortgeschrittenen und schwereren Aufgaben.",
+      "count": 999,
+      "difficultyCounts": {
+        "basic": 333,
+        "intermediate": 333,
+        "advanced": 333
+      },
+      "file": "job-seeker-tests/french-levels-v2.json"
+    },
+    {
+      "id": "spanish",
+      "title": "Spanisch",
+      "description": "Grundlegende Artikel, Rechtschreibung, Präsens und Zahlwörter. Auch mit fortgeschrittenen und schwereren Aufgaben.",
+      "count": 999,
+      "difficultyCounts": {
+        "basic": 333,
+        "intermediate": 333,
+        "advanced": 333
+      },
+      "file": "job-seeker-tests/spanish-levels-v2.json"
+    },
+    {
+      "id": "portuguese",
+      "title": "Portugiesisch",
+      "description": "Grundlagen des europäischen Portugiesisch: Artikel, Rechtschreibung, Präsens und Zahlwörter. Auch mit fortgeschrittenen und schwereren Aufgaben.",
+      "count": 999,
+      "difficultyCounts": {
+        "basic": 333,
+        "intermediate": 333,
+        "advanced": 333
+      },
+      "file": "job-seeker-tests/portuguese-levels-v2.json"
+    }
+  ],
+  "locale": "de",
+  "translationSource": "canonical-generators"
+}

@@ -1,3 +1,5 @@
+import { installMemberParityPreview } from "../../../scripts/public-member-parity/install-preview";
+installMemberParityPreview("werkbijons.eu");
 import categoryCatalogue from './data/category-catalog.nl.json';
 if (categoryCatalogue.parents.length >= 195) {
   document.documentElement.dataset.approvedFullNlCatalogue = "true";

@@ -135,7 +135,7 @@ function CountryInfoStrip({ country }: { country: "at" | "de" }) {
           INFO
         </span>
         <p className="min-w-0 flex-1 text-sm font-medium">
-          Fachmeister {countryName}: Öffentliche Registrierungen und Einreichungen sind derzeit pausiert. Der Länderkatalog ist verfügbar.
+          Fachmeister {countryName}: E-Mail-Anmeldung und private Entwürfe. Öffentliche Profile und Anzeigen erscheinen erst nach Prüfung und Freigabe.
         </p>
         <p key={`${country}-${currentIndex}`} className="min-w-0 text-sm font-medium" aria-live="polite">
           {messages[currentIndex]}

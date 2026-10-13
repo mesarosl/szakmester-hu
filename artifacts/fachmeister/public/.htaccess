@@ -1,3 +1,20 @@
+# Native country home documents for international SEO
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^(at|de)/?$ index.php [L]
+</IfModule>
+# Approved own ads on independently served native public HTML pages
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^(?:(?:hu|ro|pl|nl|at|de|hr|rs|si|ba|me|mk)/)?(?:szakmesterek[^/]*|mesterek[^/]*|mesteri|meseriasi|handwerker[^/]*|fachleute[^/]*|fachowcy[^/]*|mistrzowie[^/]*|vakmensen[^/]*|majstori[^/]*|mojstri[^/]*|maistori[^/]*|mestori[^/]*|kategoria[^/]*|categorie[^/]*|categorii[^/]*|category|categories|kategorie[^/]*|kategorien|categorieen|beroepen|kategorije|struke|zawody|fachbereiche|profesii|szakmak[^/]*)(?:/.*)?/?$ php/platform-ad-page-shell.php [L]
+</IfModule>
+RewriteEngine On
+# Additive admin-managed category URLs; untouched nodes retain the legacy site.
+RewriteRule ^(de|at)/kategorie/.+/?$ php/category-manager-public.php?catalogue=master&country=$1 [QSA,L]
+RewriteRule ^(de|at)/beruf/.+/?$ php/category-manager-public.php?catalogue=worker&country=$1 [QSA,L]
+RewriteEngine On
+RewriteRule ^admin/field-sales-templates\.json$ - [F,L]
 # BEGIN SITE CONTENT PROTECTION
 RewriteEngine On
 RewriteCond %{REQUEST_URI} !^/(?:admin[^/]*|moderator[^/]*|php|api|data[^/]*|assets|images|flags|icons|js|css|uploads|auth|login|logout|belepes|regisztracio|register|registration|account|fiok|preview|anmelden|registrieren|konto|inloggen|registratie|autentificare|inregistrare|cont|logowanie|rejestracja|prijava|registracija|nalog|racun)(?:[/._-]|$) [NC]

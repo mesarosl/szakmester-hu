@@ -17,7 +17,14 @@ test("all 12 public routes, encoded Cyrillic and country aliases select the righ
   vm.runInNewContext(source,{URL,window,location,document:{currentScript:{src:"https://www."+m.domain+"/js/archive.js"},querySelector:()=>null,addEventListener:()=>{}}});
   return window.testContext();
  }
- for(const m of markets)assert.equal(route(m,"/"+m.route).country,m.country);
+ for(const m of markets){
+   const c=route(m,"/"+m.route);
+   assert.equal(c.country,m.country);
+   const labels=JSON.parse(await fs.readFile(__dirname+"/labels.json"));
+   assert(labels[c.locale]?.[0],"Missing native title for "+m.country);
+   const home="/"+(m.route.includes("/")&&!["nl","ro","pl"].includes(m.country)?m.route.split("/")[0]:"");
+   assert.equal(route(m,home).country,m.country,"Wrong home country for "+m.country);
+ }
  const rs=markets.find(m=>m.country==="rs");
  assert.equal(route(rs,"/srbija/савети").locale,"sr-Cyrl");
  assert.equal(route(rs,"/rs/saveti").country,"rs");

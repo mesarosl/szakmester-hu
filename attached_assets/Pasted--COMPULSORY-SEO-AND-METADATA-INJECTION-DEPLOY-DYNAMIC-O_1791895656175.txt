@@ -1,0 +1,58 @@
+🚨 COMPULSORY SEO AND METADATA INJECTION: DEPLOY DYNAMIC OPENGRAPH IMAGE CRAWLER AND LOCALIZED SITE CONTENT ROUTER
+Do not alter the user authentication tables. You must CREATE a centralized SEO control file `config/seo-matrix.php` and inject it directly into the HTML <head> template across all 18 international domains (\$_SERVER['HTTP_HOST']). Every single layout view must output unique, highly specific Meta Titles, Descriptions, and OpenGraph Image tags tailored strictly to the actual active page content.
+
+TECHNICAL INJECTION AND TEXT MATRIX SPECIFICATIONS (STANDARD-CASE TYPOGRAPHY):
+
+1. THE CENTRAL DYNAMIC SWITCH LOOP (Isolate parameters by Request URI):
+Inside the central layout head, read `$_SERVER['REQUEST_URI']` and dynamically output the standard-case meta wrappers and absolute image preview anchors:
+
+---
+A) NYITÓOLDAL / FŐOLDAL (Request URI: '/' or '/index.php'):
+- Meta Title: "SZAKMESTER.HU - Jó mesterek, minősített szakemberek és szakik Magyarországon"
+- Meta Description: "A hivatalos Szakmester platform. Találja meg a legjobb hazai szakembereket, ellenőrzött szakikat és jó mesterek hirdetéseit. 0-24 SOS mentőszolgálat, jutalékmentes webshop és gépbérlet egy helyen!"
+- OG Image Anchor: https://unsplash.com
+
+---
+B) MESTERKERESŐ / KATEGÓRIÁK OLDAL (Request URI matches search/categories layout context):
+- Logic rule: Extract the active main section ('haz-es-lakas', 'auto', 'egyeb') and dynamically generate:
+  * HÁZ ÉS LAKÁS: 
+    - Meta Title: "Ház és lakás felújítás - Ács, kőműves, burkoló és villanyszerelő szakemberek"
+    - Meta Description: "Megbízható építőipari mesterek, ácsok, kőművesek, burkolók, gáz- és villanyszerelők országos katalógusa. Kérjen ajánlatot közvetlenül a szakiktól!"
+  * AUTÓ ÉS JÁRMŰ:
+    - Meta Title: "Autószerviz és logisztika - Autómentő, mechanikus és tréler hirdetések"
+    - Meta Description: "Sürgős segítség az utakon. Profi autómentők, laweta szállítók és gépjármű mechanikus mesterek azonnali elérése és közvetlen hívása."
+  * EGYÉB KATEGÓRIÁK:
+    - Meta Title: "Speciális szolgáltatások - IT programozók, klímaszerelők és idénymunkák"
+    - Meta Description: "Válogasson a legkeresettebb egyéb szakmák közül: klímaszerelés, hőszivattyú telepítés, redőnyjavítás és professzionális IT szolgáltatások szakemberektől."
+- OG Image Anchor: https://unsplash.com
+
+---
+C) MUNKABÖRZE OLDAL (Request URI: '/munkaborze.php' or equivalents):
+- Meta Title: "Munkabörze és ingyenes ajánlatkérés - Intézzük el a munkát egyszerűen"
+- Meta Description: "Adjon fel munkát teljesen ingyen, és kérjen ajánlatokat a legjobb mesterektől! Legyen szó kerti munkáról, festésről, klímaszerelésről, fűtésszerelésről vagy garázskapu beépítésről, nálunk gyorsan talál segítséget rejtett költségek nélkül."
+- OG Image Anchor: https://unsplash.com
+
+---
+D) ÁLLÁSKERESŐK OLDAL (Request URI: '/munkakeresok.php' or equivalents):
+- Meta Title: "Álláskeresés és ingyenes munkaerő-toborzás Európában | SZAKMESTER"
+- Meta Description: "Ingyenes regisztráció álláskeresőknek. Találjon munkát belföldön vagy külföldön! Keresett kategóriák: turizmus, ács, brigádok, babysitter, ápolónő és idénymunka. Mutassa meg a cégeknek, ki Ön, és szerezzen új európai megbízásokat!"
+- OG Image Anchor: https://unsplash.com
+
+---
+E) KARRIER, CV ÉS TESZTKÖZPONT (Request URI: '/karrier-center.php' or equivalents):
+- Meta Title: "Ingyenes önéletrajz letöltés, CV minták és online kompetencia tesztek"
+- Meta Description: "Készüljön fel a sikeres állásinterjúra! Töltse le ingyenes Word és Mac kompatibilis önéletrajz mintáinkat, olvassa megújuló karrier tippjeinket, és tesztelje tudását. Online felkészítő feladatok százalékszámitás, matematika, fizika és kémia témakörökben, tippek és trükkök, hogyan tudod eldönteni a helyes válaszokat a megújuló tippjeinkkel."
+- OG Image Anchor: https://unsplash.com
+
+2. SOCIAL APP PREVIEW ENGINE (OPENGRAPH HOOKS FOR VIBER, WHATSAPP, FACEBOOK):
+Force the system to automatically output these explicit tags using the current context URI parameters and the assigned image tokens to fetch beautiful card previews on smartphones:
+- `<meta property="og:title" content="[DYNAMIC_META_TITLE]" />`
+- `<meta property="og:description" content="[DYNAMIC_META_DESCRIPTION]" />`
+- `<meta property="og:image" content="[ASSIGNED_UNSPLASH_IMAGE_URL]" />`
+- `<meta property="og:type" content="website" />`
+- `<meta property="og:url" content="https://<?php echo $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI']; ?>" />`
+
+3. TRANSLATION MATRIX COMPLIANCE:
+Review all international domain mappings (including the new domain 'echipapro.ro', 'fachmeister.eu', 'beraber.eu', 'manitaspro.eu') and ensure that if the host is non-Hungarian, the parsed text components dynamically load their respective high-prestige localized translations, while maintaining this exact standard-case structure.
+
+Deploy this absolute webmaster dynamic search engine and social preview infrastructure across the entire codebase immediately. Verify that all routing targets return valid headers now.

@@ -260,6 +260,7 @@ if ($mrDetailId !== '') {
             <?php if (!empty($application['note'])): ?><p><strong>Admin megjegyzés:</strong> <?= masterRegistrationEscape($application['note']) ?></p><?php endif; ?>
           </section>
           <section class="mr-detail"><span class="mr-private">Különálló nyilvános adatlapok</span>
+            <?php require_once __DIR__.'/../php/advertiser-details-review.php'; advertiserDetailsReview($draft['advertiserDetails'] ?? null); ?>
             <h4>Országonkénti hirdetésadatok · piszkozat</h4>
             <?php if (!$listings): ?><p>Nincs adatlap rögzítve.</p><?php else: foreach ($listings as $listing): if (!is_array($listing)) continue; ?>
               <div class="mr-listing">

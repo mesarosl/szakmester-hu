@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__ . '/public-member-fields.php';
 
 const CPL_MAX_LIST_BYTES = 16777216;
 require_once __DIR__.'/profile-read-guard.php';
@@ -487,7 +488,8 @@ function cpl_public_source_is_safe(array $rows, string $type): bool
         'city', 'county', 'region', 'shortDescription', 'summary',
         'imageUrl', 'image', 'images', 'publicSkills', 'skills', 'publicFields',
         'workType', 'workerStatus', 'approved', 'isApproved', 'status',
-        'rejected', 'countryCode',
+        'rejected', 'countryCode', 'approvedAt', 'publishedAt',
+        'categorySlugs', 'desiredCategorySlugs', 'experienceCategorySlugs', 'bio', 'experienceDescription',
     ];
     if ($type === 'workers') {
         $allowedFields[] = 'publicSearchConsent';
@@ -636,7 +638,8 @@ function cpl_public_profile_export(array $rows, string $type, string $country): 
             'approved' => true,
             'countryCode' => $country,
         ];
-        foreach (['slug', 'category', 'subcategory', 'city', 'county', 'shortDescription', 'imageUrl'] as $field) {
+        foreach (['slug', 'category', 'subcategory', 'city', 'county', 'shortDescription', 'imageUrl', 'approvedAt', 'publishedAt',
+            'categorySlugs', 'desiredCategorySlugs', 'experienceCategorySlugs', 'bio', 'experienceDescription'] as $field) {
             if (isset($projected[$field])) {
                 $item[$field] = $projected[$field];
             }
@@ -644,7 +647,7 @@ function cpl_public_profile_export(array $rows, string $type, string $country): 
         if ($type === 'workers') {
             $item['publicSearchConsent'] = true;
             $publicFields = [];
-            foreach (['skills', 'workType', 'workerStatus'] as $field) {
+            foreach (['skills', 'workType', 'workerStatus', 'bio', 'experienceDescription'] as $field) {
                 if (array_key_exists($field, $projected)) {
                     $item[$field] = $projected[$field];
                     $publicFields[] = $field;
@@ -747,7 +750,7 @@ function cpl_project_listing(array $row, string $type): ?array
         && in_array($row['workerStatus'], ['other', 'student', 'retired'], true)) {
         $item['workerStatus'] = $row['workerStatus'];
     }
-    return $item;
+    return array_merge($item, pmp_member_fields($row, $type));
 }
 
 function cpl_public_listings_response(

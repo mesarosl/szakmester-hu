@@ -5,6 +5,7 @@ header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 require_once __DIR__ . '/worker-profile-text-core.php';
+require_once __DIR__ . '/advertiser-details-core.php';
 
 function workerProfileSubmitV1Respond(int $status, array $payload): never
 {
@@ -46,7 +47,7 @@ function workerProfileSubmitV1Validate(array &$data, array $account): ?string
         'city' => 100,
         'bio' => 800,
     ] as $key => $max) {
-        if ($text($key, $max) !== null) {
+        if ($text($key, $max, $key!=='phone') !== null) {
             return 'Adja meg helyesen az összes kötelező személyes és bemutatkozó adatot.';
         }
     }
@@ -74,9 +75,9 @@ function workerProfileSubmitV1Validate(array &$data, array $account): ?string
     $data['firstName'] = trim($accountFirstName);
     $data['lastName'] = trim($accountLastName);
 
-    if (strlen(preg_replace('/\D/', '', $data['phone'])) < 6
+    if (($data['phone']!=='' && strlen(preg_replace('/\D/', '', $data['phone'])) < 6)
         || mb_strlen($data['bio'], 'UTF-8') < 200) {
-        return 'Adjon meg érvényes telefonszámot és legalább 200 karakteres bemutatkozást.';
+        return 'A megadott telefonszám legyen érvényes, a bemutatkozás pedig legalább 200 karakteres.';
     }
     if (!workerProfileSubmitV1PublicTextSafe($data['bio'])) {
         return 'Ne írjon telefonszámot, e-mail-címet, webcímet, közösségi profilt vagy pontos címet a nyilvános bemutatkozásba.';
@@ -92,32 +93,14 @@ function workerProfileSubmitV1Validate(array &$data, array $account): ?string
         return 'Adjon meg egy megjelenő nevet, vagy válassza az anonim megjelenést.';
     }
     $displayName = trim($displayName);
-    if (($data['visibilityMode'] === 'anonymous' && $displayName !== '')
-        || ($data['visibilityMode'] === 'named'
-            && ($displayName === '' || mb_strlen($displayName, 'UTF-8') > 60))) {
-        return 'Anonim megjelenésnél ne adjon meg nyilvános nevet; névvel legfeljebb 60 karakteres nevet válasszon.';
+    if (mb_strlen($displayName, 'UTF-8') > 100) {
+        return 'A választott nyilvános név legfeljebb 100 karakteres lehet; üresen is hagyható.';
     }
     if ($data['visibilityMode'] === 'named') {
         if (!workerProfileSubmitV1PublicTextSafe($displayName)) {
             return 'A nyilvános név nem tartalmazhat telefonszámot, e-mail-címet, webcímet vagy pontos címet.';
         }
-        $displayNameParts = preg_split(
-            '/[^\p{L}\p{N}]+/u',
-            mb_strtolower($displayName, 'UTF-8'),
-            -1,
-            PREG_SPLIT_NO_EMPTY
-        );
-        $lastNameParts = preg_split(
-            '/[^\p{L}\p{N}]+/u',
-            mb_strtolower($data['lastName'], 'UTF-8'),
-            -1,
-            PREG_SPLIT_NO_EMPTY
-        );
-        if (!is_array($displayNameParts) || !is_array($lastNameParts)
-            || array_intersect($displayNameParts, $lastNameParts)) {
-            return 'A nyilvánosan megjelenő név nem tartalmazhatja a vezetéknevet. Adjon meg keresztnevet vagy becenevet.';
-        }
-        $data['displayName'] = $displayName;
+        $data['displayName'] = $displayName ?: 'Munkakereső';
     } else {
         $data['displayName'] = 'Munkakereső';
     }
@@ -260,6 +243,15 @@ function workerProfileSubmitV1Validate(array &$data, array $account): ?string
     $data['originCountry'] = 'HU';
     $data['localizedBios'] = $localizedBios;
     $data['publicProfileVersion'] = 3;
+    try {
+        $data['advertiserDetails']=advertiserDetailsValidate($data['advertiserDetails'] ?? advertiserDetailsEmpty());
+        advertiserDetailsReady($data['advertiserDetails']);
+        $data['age']=advertiserDetailsAge($data['advertiserDetails']['birthDate']);
+        $data['displayName']=$data['advertiserDetails']['publicName'] ?: 'Munkakereső';
+        $data['visibilityMode']=$data['advertiserDetails']['publicName']==='' ? 'anonymous' : 'named';
+    } catch (InvalidArgumentException) {
+        return 'Adja meg a privát születési dátumot, a helyes nyilvános elérhetőségeket és telefonszám esetén az elérhetőségi idősávokat.';
+    }
     return null;
 }
 
@@ -546,7 +538,7 @@ function workerProfileSubmitV1Run(): void
         'county', 'city', 'age', 'categorySlugs', 'experienceCategorySlugs',
         'subcategories', 'workTypes', 'workerStatus', 'workCountries', 'workCounties',
         'bio', 'localizedBios', 'careerChange', 'iconId', 'photoId',
-        'publicSearchConsent', 'website', 'csrfToken',
+        'publicSearchConsent', 'website', 'csrfToken', 'advertiserDetails',
     ];
     foreach (array_keys($data) as $field) {
         if (!in_array($field, $allowedFields, true)) {
@@ -557,6 +549,7 @@ function workerProfileSubmitV1Run(): void
         workerProfileSubmitV1Respond(422, ['error' => 'Válassz pontosan egy fényképet vagy profilikont.']);
     }
     unset($data['website'], $data['csrfToken']);
+    if (!array_key_exists('advertiserDetails',$data)) $data['advertiserDetails']=advertiserDetailsForOwner($account['id']);
 
     if (!workerProfileSubmitV1AllowSubmission()) {
         header('Retry-After: 3600');
@@ -604,6 +597,7 @@ function workerProfileSubmitV1Run(): void
         'originCountry' => 'HU',
         'workerAccountId' => $data['workerAccountId'],
         'publicProfileVersion' => 3,
+        'advertiserDetails' => $data['advertiserDetails'],
         'publicSearchConsent' => true,
     ];
     if (isset($data['photoId'])) {

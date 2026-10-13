@@ -23,13 +23,13 @@ final class LogoFactory
     public const WIDTH = 4200;
     public const DPI = 300;
     public const FABRICS = [
-        'WHITE' => ['label' => 'Fehér', 'background' => '#FFFFFF', 'variant' => 'light'],
-        'GREEN' => ['label' => 'Zöld', 'background' => '#166534', 'variant' => 'dark'],
-        'BLUE' => ['label' => 'Kék', 'background' => '#1E3A8A', 'variant' => 'dark'],
-        'GREY' => ['label' => 'Szürke', 'background' => '#808080', 'variant' => 'dark'],
+        'WHITE' => ['label' => 'Weiß', 'background' => '#FFFFFF', 'variant' => 'light'],
+        'GREEN' => ['label' => 'Grün', 'background' => '#166534', 'variant' => 'dark'],
+        'BLUE' => ['label' => 'Blau', 'background' => '#1E3A8A', 'variant' => 'dark'],
+        'GREY' => ['label' => 'Grau', 'background' => '#808080', 'variant' => 'dark'],
         'BLACK' => ['label' => 'Fekete', 'background' => '#000000', 'variant' => 'dark'],
-        'YELLOW' => ['label' => 'Sárga', 'background' => '#FACC15', 'variant' => 'light'],
-        'ORANGE' => ['label' => 'Narancssárga', 'background' => '#F97316', 'variant' => 'orange'],
+        'YELLOW' => ['label' => 'Gelb', 'background' => '#FACC15', 'variant' => 'light'],
+        'ORANGE' => ['label' => 'Orange', 'background' => '#F97316', 'variant' => 'orange'],
     ];
     private const CONTEXTS = [
         'szakmester' => ['szakmester.hu', ''],
@@ -171,22 +171,22 @@ final class LogoFactory
     {
         if (is_link($this->directory) || (!is_dir($this->directory)
             && !mkdir($this->directory, 0755, true) && !is_dir($this->directory))) {
-            throw new RuntimeException('A logótár nem írható vagy nem biztonságos.');
+            throw new RuntimeException('Das Logoverzeichnis ist nicht beschreibbar oder unsicher.');
         }
         $lockPath = $this->directory . '/.generation.lock';
-        if (is_link($lockPath)) throw new RuntimeException('Hibás logótár-zárolás.');
+        if (is_link($lockPath)) throw new RuntimeException('Fehlerhafte Sperrung des Logoverzeichnisses.');
         $lock = fopen($lockPath, 'c+b');
-        if (!$lock) throw new RuntimeException('A logótár nem zárolható.');
+        if (!$lock) throw new RuntimeException('Das Logoverzeichnis kann nicht gesperrt werden.');
         try {
-            if (!flock($lock, LOCK_EX)) throw new RuntimeException('A logótár foglalt.');
+            if (!flock($lock, LOCK_EX)) throw new RuntimeException('Das Logoverzeichnis ist belegt.');
             if (!$force && $this->current()) return $this->assets();
             if (!extension_loaded('gd') || !function_exists('imagettftext')
                 || !function_exists('imageresolution')) {
-                throw new RuntimeException('A generáláshoz PHP GD és FreeType támogatás szükséges.');
+                throw new RuntimeException('Für die Generierung sind PHP GD- und FreeType-Unterstützung erforderlich.');
             }
             if (!is_file($this->font) || is_link($this->font)
                 || !is_file($this->scriptFont) || is_link($this->scriptFont)) {
-                throw new RuntimeException('A mellékelt betűtípus nem elérhető.');
+                throw new RuntimeException('Die beigefügte Schriftart ist nicht verfügbar.');
             }
             $size = 500;
             while ($size > 80) {
@@ -202,9 +202,9 @@ final class LogoFactory
             try {
                 foreach ($this->selectedCatalog() as $row) {
                     $target = $this->directory . '/' . $row['file'];
-                    if (is_link($target)) throw new RuntimeException('Hibás logófájl.');
+                    if (is_link($target)) throw new RuntimeException('Fehlerhafte Logodatei.');
                     $tmp = tempnam($this->directory, '.logo-');
-                    if (!$tmp) throw new RuntimeException('Ideiglenes kép nem hozható létre.');
+                    if (!$tmp) throw new RuntimeException('Ein temporäres Bild kann nicht erstellt werden.');
                     $staged[$target] = $tmp;
                     $this->render($row, $size, $tmp);
                 }
@@ -212,11 +212,11 @@ final class LogoFactory
                 // Keep the existing original-logo download, but never leave its old ™ bitmap.
                 $approved = tempnam($this->directory, '.approved-');
                 if (!$approved || !copy($staged[$this->directory . '/szakmester_dark.png'], $approved)) {
-                    throw new RuntimeException('Az eredeti logó nem frissíthető.');
+                    throw new RuntimeException('Das Originallogo kann nicht aktualisiert werden.');
                 }
                 $staged[$this->directory . '/szakmester_footer_approved.png'] = $approved;
                 $approvedMeta = tempnam($this->directory, '.approved-meta-');
-                if (!$approvedMeta) throw new RuntimeException('Az eredeti logó jegyzéke nem írható.');
+                if (!$approvedMeta) throw new RuntimeException('Das Verzeichnis des Originallogos ist nicht beschreibbar.');
                 file_put_contents($approvedMeta, json_encode([
                     'file' => 'szakmester_footer_approved.png', 'symbol' => '®',
                     'sourceUrl' => 'https://www.szakmester.hu/',
@@ -228,7 +228,7 @@ final class LogoFactory
                 }
                 $hashes = [];
                 foreach ($staged as $target => $tmp) {
-                    if (!rename($tmp, $target)) throw new RuntimeException('A logó nem menthető.');
+                    if (!rename($tmp, $target)) throw new RuntimeException('Das Logo kann nicht gespeichert werden.');
                     chmod($target, 0644);
                     $hashes[basename($target)] = hash_file('sha256', $target);
                 }
@@ -240,11 +240,11 @@ final class LogoFactory
                     'files' => $hashes,
                 ], JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR);
                 $meta = tempnam($this->directory, '.manifest-');
-                if (!$meta) throw new RuntimeException('A logójegyzék nem készíthető el.');
+                if (!$meta) throw new RuntimeException('Das Logoverzeichnis kann nicht erstellt werden.');
                 $staged[$this->directory . '/manifest.json'] = $meta;
                 if (file_put_contents($meta, $manifest) !== strlen($manifest)
                     || !rename($meta, $this->directory . '/manifest.json')) {
-                    throw new RuntimeException('A logójegyzék nem menthető.');
+                    throw new RuntimeException('Das Logoverzeichnis kann nicht gespeichert werden.');
                 }
                 chmod($this->directory . '/manifest.json', 0644);
             } finally {
@@ -260,7 +260,7 @@ final class LogoFactory
     private function bounds(string $text, int $size, ?string $font = null): array
     {
         $b = imagettfbbox($size, 0, $font ?? $this->font, $text);
-        if ($b === false) throw new RuntimeException('A betűméret nem számítható ki.');
+        if ($b === false) throw new RuntimeException('Die Schriftgröße kann nicht berechnet werden.');
         $xs = [$b[0], $b[2], $b[4], $b[6]];
         $ys = [$b[1], $b[3], $b[5], $b[7]];
         return ['left' => min($xs), 'top' => min($ys), 'width' => max($xs)-min($xs), 'height' => max($ys)-min($ys)];
@@ -276,7 +276,7 @@ final class LogoFactory
     {
         $words = $row['brandParts'];
         $image = imagecreatetruecolor($row['width'], $row['height']);
-        if (!$image) throw new RuntimeException('A kép nem hozható létre.');
+        if (!$image) throw new RuntimeException('Das Bild kann nicht erstellt werden.');
         try {
             imagealphablending($image, false);
             imagesavealpha($image, true);
@@ -305,7 +305,7 @@ final class LogoFactory
                 || imagettftext($image, $fontSize, 0,
                     $x+$whole['width']-$second['width']-$second['left'], $baseline,
                     $this->color($image, $row['colors'][1]), $this->font, $words[1]) === false) {
-                throw new RuntimeException('A márkanév nem rajzolható ki.');
+                throw new RuntimeException('Der Markenname kann nicht dargestellt werden.');
             }
             $symbolSize = (int)round($fontSize * .27);
             $symbol = $this->bounds('®', $symbolSize);
@@ -331,11 +331,11 @@ final class LogoFactory
                     $this->color($image, $row['variant'] === 'orange' ? '#000000'
                         : ($row['variant'] === 'dark' ? '#FACC15' : '#B8860B')),
                     $this->scriptFont, $row['sloganText']) === false) {
-                    throw new RuntimeException('A szlogen nem rajzolható ki.');
+                    throw new RuntimeException('Der Slogan kann nicht dargestellt werden.');
                 }
             }
             imageresolution($image, self::DPI, self::DPI);
-            if (!imagepng($image, $file, 9)) throw new RuntimeException('A PNG nem menthető.');
+            if (!imagepng($image, $file, 9)) throw new RuntimeException('Die PNG-Datei kann nicht gespeichert werden.');
         } finally {
             imagedestroy($image);
         }

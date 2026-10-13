@@ -14,6 +14,8 @@ header('X-Content-Type-Options: nosniff');
   <title>Munkakereső jelentkezés | Szakmester.hu</title>
   <meta name="description" content="Adja meg, milyen munkát és hol vállalna. A profil kizárólag adminisztrátori jóváhagyás után jelenhet meg.">
   <link rel="stylesheet" href="/css/worker-register-live-v2.css">
+  <link rel="stylesheet" href="/css/advertiser-details-v1.css">
+  <script defer src="/js/advertiser-details-v1.js"></script>
   <script defer src="/js/worker-register-live-v2.js"></script>
 <link rel="stylesheet" href="/css/public-launch-v1.css?v=public-code-gate-final-20261008">
 <script defer src="/js/public-launch-v1.js?v=public-code-gate-final-20261008"></script>
@@ -81,10 +83,10 @@ header('X-Content-Type-Options: nosniff');
       <form id="worker-registration" class="register-form" hidden novalidate>
         <div class="register-section">
           <h2>1. Kapcsolattartási adatok – csak nekünk</h2>
-          <p class="register-help">A valódi neved a fiókodban marad. A telefonszámod, e-mail-címed, településed és pontos lakcímed nem jelenik meg a nyilvános profilban.</p>
+          <p class="register-help">A valódi neved és a fiók személyes e-mail-címe privát marad. A külön, kifejezett hozzájárulással megadott nyilvános kapcsolati adatokat a lentebbi adatlap kezeli.</p>
           <p id="worker-account-identity" class="register-identity"></p>
           <div class="register-grid">
-            <label>Telefonszám <input name="phone" type="tel" autocomplete="tel" maxlength="40" required></label>
+            <label>Telefonszám <input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
             <label>Lakóhely megyéje <select name="county" required><option value="">Válassz megyét</option></select></label>
             <label>Település <input name="city" autocomplete="address-level2" maxlength="100" required></label>
             <label>Életkor <input name="age" type="number" min="16" max="99" step="1" inputmode="numeric" required><small>Csak a megadott életkor jelenik meg a hirdetésben.</small></label>
@@ -163,7 +165,12 @@ header('X-Content-Type-Options: nosniff');
         <div class="register-section register-section--last">
           <h2>5. Nyilvános profil jóváhagyás után</h2>
           <p class="register-help">A nyilvános profilban csak a választott név vagy anonim jelzés, az életkor, a szakmai kategóriák, a munkarend és az admin által jóváhagyott bemutatkozás jelenhet meg. A célország-választás nem jelent automatikus külföldi közzétételt. Az elérhetőségedet kizárólag te döntöd el, kinek adod meg.</p>
-          <label class="register-consent"><input type="checkbox" name="publicSearchConsent" required><span>Hozzájárulok, hogy az adminisztrátori jóváhagyás után a fent felsorolt, nyilvános profiladatok megjelenjenek a munkakeresői listán. Tudomásul veszem, hogy a külföldi megjelenés nem automatikus: ahhoz az adott ország nyelvű bemutatkozásának és a célország listájának elérhetősége, valamint külön jóváhagyás szükséges. A teljes nevem, telefonszámom, e-mail-címem és lakóhelyem nem kerül a nyilvános profilba, és önéletrajzot nem töltök fel.</span></label>
+          <section class="register-section" aria-labelledby="worker-public-details-title">
+            <h3 id="worker-public-details-title">Nyelvek és nyilvános elérhetőségek</h3>
+            <p class="register-help">Csak a külön megadott és hozzájárulással megjelölt elérhetőségek kerülhetnek a jóváhagyott nyilvános adatlapra. A fiók személyes e-mail-címe és telefonszáma nem kerül át ide.</p>
+            <div id="worker-advertiser-details"></div>
+          </section>
+          <label class="register-consent"><input type="checkbox" name="publicSearchConsent" required><span>Hozzájárulok, hogy az adminisztrátori jóváhagyás után a fent felsorolt nyilvános profiladatok megjelenjenek a munkakeresői listán. Tudomásul veszem, hogy a külföldi megjelenés nem automatikus: ahhoz az adott ország nyelvű bemutatkozásának és a célország listájának elérhetősége, valamint külön jóváhagyás szükséges. A fiókban megadott teljes nevem, személyes telefonszámom, e-mail-címem és lakóhelyem privát marad; a nyilvános kapcsolati adatokat kizárólag a külön adatlap hozzájárulásával teszem közzé. Önéletrajzot nem töltök fel.</span></label>
           <p class="register-help"><a href="/adatvedelem">Adatvédelmi tájékoztató</a> · Keresd meg közvetlenül a munkáltatót; a fizetést és a munkafeltételeket vele beszéld meg.</p>
           <div class="register-honeypot" aria-hidden="true"><label>Weboldal <input name="website" tabindex="-1" autocomplete="off"></label></div>
           <p id="worker-form-error" class="register-message register-message--error" role="alert" aria-live="assertive" hidden></p>

@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__ . '/advertiser-details-core.php';
 
 /**
  * Public, privacy-filtered worker search.
@@ -10,6 +11,7 @@ header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: no-referrer');
+header('Access-Control-Allow-Origin: *');
 require_once __DIR__ . '/worker-profile-text-core.php';
 require_once __DIR__ . '/worker-quiz-core.php';
 
@@ -78,8 +80,25 @@ function publicWorkerStringList($value, int $maxItems, int $maxItemLength): arra
 
 function publicWorkerCanPublish(array $worker): bool {
     return ($worker['isApproved'] ?? null) === true
+        && ($worker['rejected'] ?? false) !== true
+        && ($worker['isActive'] ?? true) !== false
         && ($worker['publicSearchConsent'] ?? null) === true
         && in_array($worker['publicProfileVersion'] ?? null, [2, 3], true);
+}
+
+function publicWorkerPublicationMetadata(array $public, array $worker): array {
+    $public['desiredCategorySlugs'] = $public['categorySlugs'] ?? [];
+    if (!isset($public['experienceCategorySlugs'])) {
+        $public['experienceCategorySlugs'] = publicWorkerStringList($worker['experienceCategorySlugs'] ?? [], 25, 100);
+    }
+    foreach (['approvedAt', 'publishedAt'] as $key) {
+        $value = $worker[$key] ?? null;
+        if (is_string($value) && preg_match('/^\d{4}-\d{2}-\d{2}[T ]/', $value)) {
+            $time = strtotime($value);
+            if ($time !== false && $time > 0) $public[$key] = gmdate('c', $time);
+        }
+    }
+    return $public;
 }
 
 function projectPublicWorker(array $worker, ?array $allowedCountries = null, string $market = 'HU', bool $includeResults = true): ?array {
@@ -88,6 +107,10 @@ function projectPublicWorker(array $worker, ?array $allowedCountries = null, str
     $allowedCountries = $allowedCountries ?? publicWorkerAllowedCountries();
     if (!is_array($allowedCountries)) return null;
     $displayName = publicWorkerSafeText($worker['displayName'] ?? null, 100);
+    $approvedDetails=advertiserDetailsPublic($worker['advertiserDetails'] ?? null,$market);
+    if (is_array($worker['advertiserDetails'] ?? null) && array_key_exists('publicName',$worker['advertiserDetails'])) {
+        $displayName=$approvedDetails['publicName'] ?: 'Munkakereső';
+    }
     $rawCategories = $worker['categorySlugs'] ?? null;
     $rawWorkTypes = $worker['workTypes'] ?? null;
     $rawCountries = $worker['workCountries'] ?? null;
@@ -139,7 +162,7 @@ function projectPublicWorker(array $worker, ?array $allowedCountries = null, str
         $rawMarkets = $worker['approvedMarkets'] ?? null;
         $markets = publicWorkerStringList($rawMarkets, 3, 2);
         $visibilityMode = $worker['visibilityMode'] ?? null;
-        $age = $worker['age'] ?? null;
+        $age = $approvedDetails['age'] ?? ($worker['age'] ?? null);
         $hasPhotoId = array_key_exists('photoId', $worker);
         $hasIconId = array_key_exists('iconId', $worker);
         $photoId = $worker['photoId'] ?? null;
@@ -195,6 +218,7 @@ function projectPublicWorker(array $worker, ?array $allowedCountries = null, str
             'workCounties' => $market === 'HU' ? $workCounties : [],
             'bio' => $bio,
             'careerChange' => $worker['careerChange'],
+            'advertiserDetails' => advertiserDetailsPublic($worker['advertiserDetails'] ?? null,$market),
         ];
         if ($hasPhotoId) {
             $public['avatarUrl'] = 'https://www.szakmester.hu/php/worker-photo.php?id=' . rawurlencode($photoId);
@@ -202,12 +226,15 @@ function projectPublicWorker(array $worker, ?array $allowedCountries = null, str
             $public['iconId'] = $iconId;
         }
         if (is_int($worker['id'] ?? null) && $worker['id'] > 0) $public['id'] = $worker['id'];
+        $public = publicWorkerPublicationMetadata($public, $worker);
         return $includeResults ? workerQuizAttachPublicResults($public, $worker, $market) : $public;
     }
     if ($market !== 'HU') return null;
     $publicCounty = in_array('HU', $countries, true) ? ($workCounties[0] ?? '') : '';
     $public = [
         'displayName' => $displayName,
+        'age' => $approvedDetails['age'] ?? ($worker['age'] ?? null),
+        'advertiserDetails' => $approvedDetails,
         'county' => $publicCounty,
         'categorySlugs' => $categories,
         'subcategories' => $subcategories,
@@ -219,6 +246,7 @@ function projectPublicWorker(array $worker, ?array $allowedCountries = null, str
         'experienceDescription' => publicWorkerSafeText($worker['experienceDescription'] ?? '', 3000),
     ];
     if (is_int($worker['id'] ?? null) && $worker['id'] > 0) $public['id'] = $worker['id'];
+    $public = publicWorkerPublicationMetadata($public, $worker);
     return $includeResults ? workerQuizAttachPublicResults($public, $worker, $market) : $public;
 }
 
@@ -256,8 +284,11 @@ function filterPublicWorkers(array $rows, array $filters, ?array $allowedCountri
         if (!is_array($worker)) continue;
         $public = projectPublicWorker($worker, $allowedCountries, $market, false);
         if ($public === null) continue;
+        if (($filters['id'] ?? '') !== '' && (string)($public['id'] ?? '') !== (string)$filters['id']) continue;
+        $professionCategories = ($filters['professionMode'] ?? 'desired') === 'experience'
+            ? ($public['experienceCategorySlugs'] ?? []) : $public['categorySlugs'];
         if (($filters['category'] ?? '') !== ''
-            && !in_array($filters['category'], $public['categorySlugs'], true)) continue;
+            && !in_array($filters['category'], $professionCategories, true)) continue;
         if (($filters['subcategory'] ?? '') !== '') {
             $matchesSubcategory = false;
             foreach ($public['subcategories'] as $subcategory) {
@@ -289,9 +320,14 @@ function filterPublicWorkers(array $rows, array $filters, ?array $allowedCountri
         }
         $items[] = ['public'=>$public,'worker'=>$worker];
     }
-    usort($items, static fn($left, $right) =>
-        strcasecmp($left['public']['displayName'], $right['public']['displayName'])
-    );
+    usort($items, static function($left, $right) use ($filters): int {
+        if (($filters['sort'] ?? '') === 'latest') {
+            $date = static fn($row) => strtotime($row['approvedAt'] ?? $row['publishedAt'] ?? '') ?: 0;
+            $comparison = $date($right['public']) <=> $date($left['public']);
+            if ($comparison !== 0) return $comparison;
+        }
+        return strcasecmp($left['public']['displayName'], $right['public']['displayName']);
+    });
     $total = count($items);
     $limit = (int)($filters['limit'] ?? 50);
     $limit = max(1, min(50, $limit));
@@ -320,6 +356,19 @@ function runPublicWorkerSearch(): void {
         return;
     }
     $filters = [];
+    $mode = $query['professionMode'] ?? 'desired';
+    $sort = $query['sort'] ?? '';
+    $id = $query['id'] ?? '';
+    if (!is_string($mode) || !in_array($mode, ['desired', 'experience'], true)
+        || !is_string($sort) || !in_array($sort, ['', 'latest'], true)
+        || !is_string($id) || ($id !== '' && !preg_match('/^[1-9]\d{0,17}$/D', $id))) {
+        http_response_code(400);
+        echo json_encode(['error' => 'Érvénytelen szakmai szűrés vagy hirdetésazonosító.'], JSON_UNESCAPED_UNICODE);
+        return;
+    }
+    $filters['professionMode'] = $mode;
+    $filters['sort'] = $sort;
+    $filters['id'] = $id;
     foreach (['category', 'subcategory'] as $key) {
         $value = $query[$key] ?? '';
         if (!is_string($value) || ($value !== '' && !preg_match('/^[a-z0-9][a-z0-9-]{0,99}$/', $value))) {

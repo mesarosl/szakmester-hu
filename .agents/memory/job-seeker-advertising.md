@@ -5,6 +5,18 @@ description: A privát regisztrációtól elkülönített hirdetési adatok, el�
 
 ## Külön hirdetési adatok
 
+A tulajdonos ismételten megerősítette: „az anonimitást megengedjük”, és „olyan nevet írhat be, amit szeretne”. A nyilvános név lehet választott név vagy becenév; nem szabad a privát regisztrációs névvel felülírni. Viber, WhatsApp és e-mail mellett saját személyes közösségi profilcímek is megadhatók, ha a hirdető szeretné.
+
+**Why:** A tulajdonos ezt a kezdetek óta érvényes elvként ismételte meg.
+
+**How to apply:** A hirdető választott nyilvános nevét és önként választott kapcsolatait őrizd meg. Személyes profilcím vagy más kapcsolati adat ne jelenjen meg automatikusan a privát fiókadatokból.
+
+A regisztrációnál kötelező a születési adat, és tájékoztatni kell a felhasználót, hogy nyilvánosan csak az életkor években jelenik meg, nem a teljes születési dátum. A nyilvános név és a regisztrációban megadott telefonszámok nyilvános feltüntetése nem kötelező. Másik elérhető telefon-, WhatsApp-, Viber-számot vagy e-mail-címet is választhat a hirdetéshez.
+
+**Why:** A tulajdonos az életkor kötelező megjelenítését megerősítette, és a külön nyilvános kapcsolattartásra, valamint a saját elérhetőségi időkre vonatkozó korábbi megállapodást ismételte meg.
+
+**How to apply:** A mesterek és munkakeresők nyilvános adatait külön kezeld a regisztrációtól. Születési dátumot ne vetíts ki nyilvánosan. A megadott kapcsolati számokat a hirdető a saját választott elérhetőségi idősávjaiban elérhető számként adja meg; ne helyettesítsd őket regisztrációs számmal, és ne ígérj tényleges telefonos elérhetőséget a rendszer nevében.
+
 A munkakereső a közös felületen kiválasztja, hogy magát hirdeti munkát
 keresőként. A rendszer újra tájékoztassa, hogy az itt kitöltött mezők
 határozzák meg a hirdetésben megjelenő adatokat. Ez külön rész a privát
@@ -32,6 +44,14 @@ saját kapcsolattartási adatokat és napokra bontott elérhetőséget kért.
 **How to apply:** A regisztrációs képet se publikáld automatikusan.
 Az elérhetőség nem egyetlen általános szövegmező: napok és tényleges
 kezdő–záró időpontok kellenek, délelőtti/délutáni szakaszokkal.
+
+## Országonként választott nyilvános elérhetőség
+
+A kapcsolati adatok a hirdetés mellett maradjanak akkor is, ha nincs telefonszám. Ha a hirdetőnek német telefonszáma van, a német megjelenéshez azt adhassa meg. A nyilvános kapcsolati adatokat a hirdető válassza, ne a megtekintett ország automatikus átalakítása adja.
+
+**Why:** A tulajdonos külön kiemelte a telefon nélküli kapcsolattartást és azt, hogy a német hirdetésbe a saját német telefonszám kerülhessen.
+
+**How to apply:** A telefon ne legyen kötelező, a megadott többi nyilvános elérhetőség ne tűnjön el a hiánya miatt. Valódi megadott országos számot használj, ne változtasd át egy magyar telefonszám előhívóját németre, és ne írj felül más országos hirdetéshez választott elérhetőséget.
 
 ## Tapasztalat és keresett munka
 

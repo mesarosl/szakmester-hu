@@ -1,0 +1,568 @@
+{
+  "home": {
+    "image": "fachmeister-deutschland-oesterreich-haus-wohnung-zehn-handwerksarbeiten-1536.webp",
+    "width": 1024,
+    "height": 1024,
+    "small": "fachmeister-deutschland-oesterreich-haus-wohnung-zehn-handwerksarbeiten-640.webp"
+  },
+  "auto": {
+    "image": "fachmeister-deutschland-oesterreich-autodiagnose-autoglas-karosserie-1536.webp",
+    "width": 1024,
+    "height": 476,
+    "small": "fachmeister-deutschland-oesterreich-autodiagnose-autoglas-karosserie-640.webp"
+  },
+  "services": {
+    "image": "fachmeister-deutschland-oesterreich-blumenladen-farbenladen-pflege-1536.webp",
+    "width": 1021,
+    "height": 582,
+    "small": "fachmeister-deutschland-oesterreich-blumenladen-farbenladen-pflege-640.webp"
+  },
+  "trades": {
+    "home": [
+      {
+        "key": "electrician",
+        "label": "Elektriker",
+        "image": "fachmeister-deutschland-oesterreich-elektriker-1024.webp",
+        "small": "fachmeister-deutschland-oesterreich-elektriker-320.webp",
+        "href": "/at/gewerke/elektriker--1"
+      },
+      {
+        "key": "plumber",
+        "label": "Installateur für Sanitär, Heizung und Lüftung",
+        "image": "fachmeister-deutschland-oesterreich-installateur-fur-sanitar-heizung-und-luftung-1024.webp",
+        "small": "fachmeister-deutschland-oesterreich-installateur-fur-sanitar-heizung-und-luftung-320.webp",
+        "href": "/at/gewerke/installateur-fuer-sanitaer-heizung-und-lueftung--1050"
+      },
+      {
+        "key": "painter",
+        "label": "Maler- und Anstreicherarbeiten, Tapezieren",
+        "image": "fachmeister-deutschland-oesterreich-maler-und-anstreicherarbeiten-tapezieren-fachkraefte-suche-1024.webp",
+        "small": "fachmeister-deutschland-oesterreich-maler-und-anstreicherarbeiten-tapezieren-fachkraefte-suche-320.webp",
+        "href": "/at/gewerke/maler-und-anstreicherarbeiten-tapezieren--3"
+      },
+      {
+        "key": "tiler",
+        "label": "Fliesen- und Bodenleger",
+        "image": "fachmeister-deutschland-oesterreich-fliesen-und-bodenleger-fachkraefte-suche-1024.webp",
+        "small": "fachmeister-deutschland-oesterreich-fliesen-und-bodenleger-fachkraefte-suche-320.webp",
+        "href": "/at/gewerke/fliesen-und-bodenleger--906"
+      },
+      {
+        "key": "mason",
+        "label": "Maurer",
+        "image": "fachmeister-deutschland-oesterreich-maurer-1024.webp",
+        "small": "fachmeister-deutschland-oesterreich-maurer-320.webp",
+        "href": "/at/gewerke/maurer--4"
+      },
+      {
+        "key": "carpenter",
+        "label": "Tischler",
+        "image": "fachmeister-deutschland-oesterreich-tischler-1024.webp",
+        "small": "fachmeister-deutschland-oesterreich-tischler-320.webp",
+        "href": "/at/gewerke/tischler--10"
+      },
+      {
+        "key": "air-conditioning",
+        "label": "Klima- und Lüftungstechnik",
+        "image": "fachmeister-deutschland-oesterreich-klima-und-luftungstechnik-1024.webp",
+        "small": "fachmeister-deutschland-oesterreich-klima-und-luftungstechnik-320.webp",
+        "href": "/at/gewerke/klima-und-lueftungstechnik--936"
+      },
+      {
+        "key": "roofer",
+        "label": "Dachdecker",
+        "image": "fachmeister-deutschland-oesterreich-dachdecker-1024.webp",
+        "small": "fachmeister-deutschland-oesterreich-dachdecker-320.webp",
+        "href": "/at/gewerke/dachdecker--52"
+      }
+    ],
+    "auto": [
+      {
+        "key": "auto-mechanic",
+        "label": "Kfz-Werkstatt",
+        "image": "fachmeister-deutschland-oesterreich-kfz-werkstatt-fachkraefte-suche-1024.webp",
+        "small": "fachmeister-deutschland-oesterreich-kfz-werkstatt-fachkraefte-suche-320.webp",
+        "href": "/at/gewerke/kfz-werkstatt--15"
+      },
+      {
+        "key": "tyre-technician",
+        "label": "Reifenservice",
+        "image": "fachmeister-deutschland-oesterreich-reifenservice-fachkraefte-suche-1024.webp",
+        "small": "fachmeister-deutschland-oesterreich-reifenservice-fachkraefte-suche-320.webp",
+        "href": "/at/gewerke/reifenservice--33"
+      },
+      {
+        "key": "car-painter",
+        "label": "Fahrzeuglackierer",
+        "image": "fachmeister-deutschland-oesterreich-fahrzeuglackierer-1024.webp",
+        "small": "fachmeister-deutschland-oesterreich-fahrzeuglackierer-320.webp",
+        "href": "/at/gewerke/fahrzeuglackierer--31"
+      },
+      {
+        "key": "car-polishing",
+        "label": "Autopolitur",
+        "image": "fachmeister-deutschland-oesterreich-autopolitur-1024.webp",
+        "small": "fachmeister-deutschland-oesterreich-autopolitur-320.webp",
+        "href": "/at/gewerke/fahrzeugaufbereitung-und-autowaesche--971"
+      },
+      {
+        "key": "exhaust-repair",
+        "label": "Auspuffreparatur",
+        "image": "fachmeister-deutschland-oesterreich-auspuffreparatur-1024.webp",
+        "small": "fachmeister-deutschland-oesterreich-auspuffreparatur-320.webp",
+        "href": "/at/gewerke/kfz-werkstatt--15"
+      },
+      {
+        "key": "bodywork",
+        "label": "Karosserie- und Fahrzeugbau",
+        "image": "fachmeister-deutschland-oesterreich-karosserie-und-fahrzeugbau-1024.webp",
+        "small": "fachmeister-deutschland-oesterreich-karosserie-und-fahrzeugbau-320.webp",
+        "href": "/at/gewerke/karosserie-und-fahrzeugbau--981"
+      },
+      {
+        "key": "auto-electrician",
+        "label": "Kfz-Elektrik",
+        "image": "fachmeister-deutschland-oesterreich-kfz-elektrik-1024.webp",
+        "small": "fachmeister-deutschland-oesterreich-kfz-elektrik-320.webp",
+        "href": "/at/gewerke/kfz-elektrik--976"
+      },
+      {
+        "key": "windscreen",
+        "label": "Autoglas- und Scheibenservice",
+        "image": "fachmeister-deutschland-oesterreich-autoglas-und-scheibenservice-1024.webp",
+        "small": "fachmeister-deutschland-oesterreich-autoglas-und-scheibenservice-320.webp",
+        "href": "/at/gewerke/autoglas-und-scheibenservice--975"
+      }
+    ],
+    "services": [
+      {
+        "key": "nurse",
+        "label": "Betreuung und Pflege",
+        "image": "fachmeister-deutschland-oesterreich-betreuung-und-pflege-1024.webp",
+        "small": "fachmeister-deutschland-oesterreich-betreuung-und-pflege-320.webp",
+        "href": "/at/gewerke/betreuung-und-pflege--1003"
+      },
+      {
+        "key": "accountant",
+        "label": "Buchhaltung und Steuerberatung",
+        "image": "fachmeister-deutschland-oesterreich-buchhaltung-und-steuerberatung-1024.webp",
+        "small": "fachmeister-deutschland-oesterreich-buchhaltung-und-steuerberatung-320.webp",
+        "href": "/at/gewerke/buchhaltung-und-steuerberatung--1014"
+      },
+      {
+        "key": "babysitter",
+        "label": "Babysitting und Kinderbetreuung",
+        "image": "fachmeister-deutschland-oesterreich-babysitting-und-kinderbetreuung-fachkraefte-suche-1024.webp",
+        "small": "fachmeister-deutschland-oesterreich-babysitting-und-kinderbetreuung-fachkraefte-suche-320.webp",
+        "href": "/at/gewerke/babysitting-und-kinderbetreuung--989"
+      },
+      {
+        "key": "dog-sitter",
+        "label": "Tiersitter und Gassi-Service",
+        "image": "fachmeister-deutschland-oesterreich-tiersitter-und-gassi-service-fachkraefte-suche-1024.webp",
+        "small": "fachmeister-deutschland-oesterreich-tiersitter-und-gassi-service-fachkraefte-suche-320.webp",
+        "href": "/at/gewerke/tiersitter-und-gassi-service--988"
+      },
+      {
+        "key": "paint-shop",
+        "label": "Farbengeschäft",
+        "image": "fachmeister-deutschland-oesterreich-farbengeschaft-1024.webp",
+        "small": "fachmeister-deutschland-oesterreich-farbengeschaft-320.webp",
+        "href": "/at/gewerke/einzelhandel-und-kleine-geschaefte--1012"
+      },
+      {
+        "key": "florist",
+        "label": "Floristik und Blumengeschäft",
+        "image": "fachmeister-deutschland-oesterreich-floristik-und-blumengeschaft-1024.webp",
+        "small": "fachmeister-deutschland-oesterreich-floristik-und-blumengeschaft-320.webp",
+        "href": "/at/gewerke/floristik-und-blumengeschaeft--1045"
+      },
+      {
+        "key": "hairdresser",
+        "label": "Friseur",
+        "image": "fachmeister-deutschland-oesterreich-friseur-1024.webp",
+        "small": "fachmeister-deutschland-oesterreich-friseur-320.webp",
+        "href": "/at/gewerke/friseur--34"
+      },
+      {
+        "key": "manicurist",
+        "label": "Nageldesign und Maniküre",
+        "image": "fachmeister-deutschland-oesterreich-nageldesign-und-manikure-1024.webp",
+        "small": "fachmeister-deutschland-oesterreich-nageldesign-und-manikure-320.webp",
+        "href": "/at/gewerke/nageldesign-und-manikuere--1015"
+      }
+    ]
+  },
+  "rotationSeconds": {
+    "trade": 5,
+    "group": 40
+  },
+  "tradesByRegion": {
+    "at": {
+      "home": [
+        {
+          "key": "electrician",
+          "label": "Elektriker",
+          "image": "fachmeister-deutschland-oesterreich-elektriker-1024.webp",
+          "small": "fachmeister-deutschland-oesterreich-elektriker-320.webp",
+          "href": "/at/gewerke/elektriker--1"
+        },
+        {
+          "key": "plumber",
+          "label": "Installateur für Sanitär, Heizung und Lüftung",
+          "image": "fachmeister-deutschland-oesterreich-installateur-fur-sanitar-heizung-und-luftung-1024.webp",
+          "small": "fachmeister-deutschland-oesterreich-installateur-fur-sanitar-heizung-und-luftung-320.webp",
+          "href": "/at/gewerke/installateur-fuer-sanitaer-heizung-und-lueftung--1050"
+        },
+        {
+          "key": "painter",
+          "label": "Maler- und Anstreicherarbeiten, Tapezieren",
+          "image": "fachmeister-deutschland-oesterreich-maler-und-anstreicherarbeiten-tapezieren-fachkraefte-suche-1024.webp",
+          "small": "fachmeister-deutschland-oesterreich-maler-und-anstreicherarbeiten-tapezieren-fachkraefte-suche-320.webp",
+          "href": "/at/gewerke/maler-und-anstreicherarbeiten-tapezieren--3"
+        },
+        {
+          "key": "tiler",
+          "label": "Fliesen- und Bodenleger",
+          "image": "fachmeister-deutschland-oesterreich-fliesen-und-bodenleger-fachkraefte-suche-1024.webp",
+          "small": "fachmeister-deutschland-oesterreich-fliesen-und-bodenleger-fachkraefte-suche-320.webp",
+          "href": "/at/gewerke/fliesen-und-bodenleger--906"
+        },
+        {
+          "key": "mason",
+          "label": "Maurer",
+          "image": "fachmeister-deutschland-oesterreich-maurer-1024.webp",
+          "small": "fachmeister-deutschland-oesterreich-maurer-320.webp",
+          "href": "/at/gewerke/maurer--4"
+        },
+        {
+          "key": "carpenter",
+          "label": "Tischler",
+          "image": "fachmeister-deutschland-oesterreich-tischler-1024.webp",
+          "small": "fachmeister-deutschland-oesterreich-tischler-320.webp",
+          "href": "/at/gewerke/tischler--10"
+        },
+        {
+          "key": "air-conditioning",
+          "label": "Klima- und Lüftungstechnik",
+          "image": "fachmeister-deutschland-oesterreich-klima-und-luftungstechnik-1024.webp",
+          "small": "fachmeister-deutschland-oesterreich-klima-und-luftungstechnik-320.webp",
+          "href": "/at/gewerke/klima-und-lueftungstechnik--936"
+        },
+        {
+          "key": "roofer",
+          "label": "Dachdecker",
+          "image": "fachmeister-deutschland-oesterreich-dachdecker-1024.webp",
+          "small": "fachmeister-deutschland-oesterreich-dachdecker-320.webp",
+          "href": "/at/gewerke/dachdecker--52"
+        }
+      ],
+      "auto": [
+        {
+          "key": "auto-mechanic",
+          "label": "Kfz-Werkstatt",
+          "image": "fachmeister-deutschland-oesterreich-kfz-werkstatt-fachkraefte-suche-1024.webp",
+          "small": "fachmeister-deutschland-oesterreich-kfz-werkstatt-fachkraefte-suche-320.webp",
+          "href": "/at/gewerke/kfz-werkstatt--15"
+        },
+        {
+          "key": "tyre-technician",
+          "label": "Reifenservice",
+          "image": "fachmeister-deutschland-oesterreich-reifenservice-fachkraefte-suche-1024.webp",
+          "small": "fachmeister-deutschland-oesterreich-reifenservice-fachkraefte-suche-320.webp",
+          "href": "/at/gewerke/reifenservice--33"
+        },
+        {
+          "key": "car-painter",
+          "label": "Fahrzeuglackierer",
+          "image": "fachmeister-deutschland-oesterreich-fahrzeuglackierer-1024.webp",
+          "small": "fachmeister-deutschland-oesterreich-fahrzeuglackierer-320.webp",
+          "href": "/at/gewerke/fahrzeuglackierer--31"
+        },
+        {
+          "key": "car-polishing",
+          "label": "Autopolitur",
+          "image": "fachmeister-deutschland-oesterreich-autopolitur-1024.webp",
+          "small": "fachmeister-deutschland-oesterreich-autopolitur-320.webp",
+          "href": "/at/gewerke/fahrzeugaufbereitung-und-autowaesche--971"
+        },
+        {
+          "key": "exhaust-repair",
+          "label": "Auspuffreparatur",
+          "image": "fachmeister-deutschland-oesterreich-auspuffreparatur-1024.webp",
+          "small": "fachmeister-deutschland-oesterreich-auspuffreparatur-320.webp",
+          "href": "/at/gewerke/kfz-werkstatt--15"
+        },
+        {
+          "key": "bodywork",
+          "label": "Karosserie- und Fahrzeugbau",
+          "image": "fachmeister-deutschland-oesterreich-karosserie-und-fahrzeugbau-1024.webp",
+          "small": "fachmeister-deutschland-oesterreich-karosserie-und-fahrzeugbau-320.webp",
+          "href": "/at/gewerke/karosserie-und-fahrzeugbau--981"
+        },
+        {
+          "key": "auto-electrician",
+          "label": "Kfz-Elektrik",
+          "image": "fachmeister-deutschland-oesterreich-kfz-elektrik-1024.webp",
+          "small": "fachmeister-deutschland-oesterreich-kfz-elektrik-320.webp",
+          "href": "/at/gewerke/kfz-elektrik--976"
+        },
+        {
+          "key": "windscreen",
+          "label": "Autoglas- und Scheibenservice",
+          "image": "fachmeister-deutschland-oesterreich-autoglas-und-scheibenservice-1024.webp",
+          "small": "fachmeister-deutschland-oesterreich-autoglas-und-scheibenservice-320.webp",
+          "href": "/at/gewerke/autoglas-und-scheibenservice--975"
+        }
+      ],
+      "services": [
+        {
+          "key": "nurse",
+          "label": "Betreuung und Pflege",
+          "image": "fachmeister-deutschland-oesterreich-betreuung-und-pflege-1024.webp",
+          "small": "fachmeister-deutschland-oesterreich-betreuung-und-pflege-320.webp",
+          "href": "/at/gewerke/betreuung-und-pflege--1003"
+        },
+        {
+          "key": "accountant",
+          "label": "Buchhaltung und Steuerberatung",
+          "image": "fachmeister-deutschland-oesterreich-buchhaltung-und-steuerberatung-1024.webp",
+          "small": "fachmeister-deutschland-oesterreich-buchhaltung-und-steuerberatung-320.webp",
+          "href": "/at/gewerke/buchhaltung-und-steuerberatung--1014"
+        },
+        {
+          "key": "babysitter",
+          "label": "Babysitting und Kinderbetreuung",
+          "image": "fachmeister-deutschland-oesterreich-babysitting-und-kinderbetreuung-fachkraefte-suche-1024.webp",
+          "small": "fachmeister-deutschland-oesterreich-babysitting-und-kinderbetreuung-fachkraefte-suche-320.webp",
+          "href": "/at/gewerke/babysitting-und-kinderbetreuung--989"
+        },
+        {
+          "key": "dog-sitter",
+          "label": "Tiersitter und Gassi-Service",
+          "image": "fachmeister-deutschland-oesterreich-tiersitter-und-gassi-service-fachkraefte-suche-1024.webp",
+          "small": "fachmeister-deutschland-oesterreich-tiersitter-und-gassi-service-fachkraefte-suche-320.webp",
+          "href": "/at/gewerke/tiersitter-und-gassi-service--988"
+        },
+        {
+          "key": "paint-shop",
+          "label": "Farbengeschäft",
+          "image": "fachmeister-deutschland-oesterreich-farbengeschaft-1024.webp",
+          "small": "fachmeister-deutschland-oesterreich-farbengeschaft-320.webp",
+          "href": "/at/gewerke/einzelhandel-und-kleine-geschaefte--1012"
+        },
+        {
+          "key": "florist",
+          "label": "Floristik und Blumengeschäft",
+          "image": "fachmeister-deutschland-oesterreich-floristik-und-blumengeschaft-1024.webp",
+          "small": "fachmeister-deutschland-oesterreich-floristik-und-blumengeschaft-320.webp",
+          "href": "/at/gewerke/floristik-und-blumengeschaeft--1045"
+        },
+        {
+          "key": "hairdresser",
+          "label": "Friseur",
+          "image": "fachmeister-deutschland-oesterreich-friseur-1024.webp",
+          "small": "fachmeister-deutschland-oesterreich-friseur-320.webp",
+          "href": "/at/gewerke/friseur--34"
+        },
+        {
+          "key": "manicurist",
+          "label": "Nageldesign und Maniküre",
+          "image": "fachmeister-deutschland-oesterreich-nageldesign-und-manikure-1024.webp",
+          "small": "fachmeister-deutschland-oesterreich-nageldesign-und-manikure-320.webp",
+          "href": "/at/gewerke/nageldesign-und-manikuere--1015"
+        }
+      ]
+    },
+    "de": {
+      "home": [
+        {
+          "key": "electrician",
+          "label": "Elektriker",
+          "image": "fachmeister-deutschland-oesterreich-elektriker-1024.webp",
+          "small": "fachmeister-deutschland-oesterreich-elektriker-320.webp",
+          "href": "/de/gewerke/elektriker--1"
+        },
+        {
+          "key": "plumber",
+          "label": "Installateur für Sanitär, Heizung und Gas",
+          "image": "fachmeister-deutschland-oesterreich-installateur-fur-sanitar-heizung-und-luftung-1024.webp",
+          "small": "fachmeister-deutschland-oesterreich-installateur-fur-sanitar-heizung-und-luftung-320.webp",
+          "href": "/de/gewerke/installateur-fuer-sanitaer-heizung-und-gas--1050"
+        },
+        {
+          "key": "painter",
+          "label": "Maler- und Lackiererarbeiten, Tapezieren",
+          "image": "fachmeister-deutschland-oesterreich-maler-und-anstreicherarbeiten-tapezieren-fachkraefte-suche-1024.webp",
+          "small": "fachmeister-deutschland-oesterreich-maler-und-anstreicherarbeiten-tapezieren-fachkraefte-suche-320.webp",
+          "href": "/de/gewerke/maler-und-lackiererarbeiten-tapezieren--3"
+        },
+        {
+          "key": "tiler",
+          "label": "Fliesen- und Bodenleger",
+          "image": "fachmeister-deutschland-oesterreich-fliesen-und-bodenleger-fachkraefte-suche-1024.webp",
+          "small": "fachmeister-deutschland-oesterreich-fliesen-und-bodenleger-fachkraefte-suche-320.webp",
+          "href": "/de/gewerke/fliesen-und-bodenleger--906"
+        },
+        {
+          "key": "mason",
+          "label": "Maurer",
+          "image": "fachmeister-deutschland-oesterreich-maurer-1024.webp",
+          "small": "fachmeister-deutschland-oesterreich-maurer-320.webp",
+          "href": "/de/gewerke/maurer--4"
+        },
+        {
+          "key": "carpenter",
+          "label": "Tischler",
+          "image": "fachmeister-deutschland-oesterreich-tischler-1024.webp",
+          "small": "fachmeister-deutschland-oesterreich-tischler-320.webp",
+          "href": "/de/gewerke/tischler--10"
+        },
+        {
+          "key": "air-conditioning",
+          "label": "Klima- und Lüftungstechnik",
+          "image": "fachmeister-deutschland-oesterreich-klima-und-luftungstechnik-1024.webp",
+          "small": "fachmeister-deutschland-oesterreich-klima-und-luftungstechnik-320.webp",
+          "href": "/de/gewerke/klima-und-lueftungstechnik--936"
+        },
+        {
+          "key": "roofer",
+          "label": "Dachdecker",
+          "image": "fachmeister-deutschland-oesterreich-dachdecker-1024.webp",
+          "small": "fachmeister-deutschland-oesterreich-dachdecker-320.webp",
+          "href": "/de/gewerke/dachdecker--52"
+        }
+      ],
+      "auto": [
+        {
+          "key": "auto-mechanic",
+          "label": "Kfz-Werkstatt",
+          "image": "fachmeister-deutschland-oesterreich-kfz-werkstatt-fachkraefte-suche-1024.webp",
+          "small": "fachmeister-deutschland-oesterreich-kfz-werkstatt-fachkraefte-suche-320.webp",
+          "href": "/de/gewerke/kfz-werkstatt--15"
+        },
+        {
+          "key": "tyre-technician",
+          "label": "Reifenservice",
+          "image": "fachmeister-deutschland-oesterreich-reifenservice-fachkraefte-suche-1024.webp",
+          "small": "fachmeister-deutschland-oesterreich-reifenservice-fachkraefte-suche-320.webp",
+          "href": "/de/gewerke/reifenservice--33"
+        },
+        {
+          "key": "car-painter",
+          "label": "Fahrzeuglackierer",
+          "image": "fachmeister-deutschland-oesterreich-fahrzeuglackierer-1024.webp",
+          "small": "fachmeister-deutschland-oesterreich-fahrzeuglackierer-320.webp",
+          "href": "/de/gewerke/fahrzeuglackierer--31"
+        },
+        {
+          "key": "car-polishing",
+          "label": "Autopolitur",
+          "image": "fachmeister-deutschland-oesterreich-autopolitur-1024.webp",
+          "small": "fachmeister-deutschland-oesterreich-autopolitur-320.webp",
+          "href": "/de/gewerke/fahrzeugaufbereitung-und-autowaesche--971"
+        },
+        {
+          "key": "exhaust-repair",
+          "label": "Auspuffreparatur",
+          "image": "fachmeister-deutschland-oesterreich-auspuffreparatur-1024.webp",
+          "small": "fachmeister-deutschland-oesterreich-auspuffreparatur-320.webp",
+          "href": "/de/gewerke/kfz-werkstatt--15"
+        },
+        {
+          "key": "bodywork",
+          "label": "Karosserie- und Fahrzeugbau",
+          "image": "fachmeister-deutschland-oesterreich-karosserie-und-fahrzeugbau-1024.webp",
+          "small": "fachmeister-deutschland-oesterreich-karosserie-und-fahrzeugbau-320.webp",
+          "href": "/de/gewerke/karosserie-und-fahrzeugbau--981"
+        },
+        {
+          "key": "auto-electrician",
+          "label": "Kfz-Elektrik",
+          "image": "fachmeister-deutschland-oesterreich-kfz-elektrik-1024.webp",
+          "small": "fachmeister-deutschland-oesterreich-kfz-elektrik-320.webp",
+          "href": "/de/gewerke/kfz-elektrik--976"
+        },
+        {
+          "key": "windscreen",
+          "label": "Autoglas- und Scheibenservice",
+          "image": "fachmeister-deutschland-oesterreich-autoglas-und-scheibenservice-1024.webp",
+          "small": "fachmeister-deutschland-oesterreich-autoglas-und-scheibenservice-320.webp",
+          "href": "/de/gewerke/autoglas-und-scheibenservice--975"
+        }
+      ],
+      "services": [
+        {
+          "key": "nurse",
+          "label": "Betreuung und Pflege",
+          "image": "fachmeister-deutschland-oesterreich-betreuung-und-pflege-1024.webp",
+          "small": "fachmeister-deutschland-oesterreich-betreuung-und-pflege-320.webp",
+          "href": "/de/gewerke/betreuung-und-pflege--1003"
+        },
+        {
+          "key": "accountant",
+          "label": "Buchhaltung und Steuerberatung",
+          "image": "fachmeister-deutschland-oesterreich-buchhaltung-und-steuerberatung-1024.webp",
+          "small": "fachmeister-deutschland-oesterreich-buchhaltung-und-steuerberatung-320.webp",
+          "href": "/de/gewerke/buchhaltung-und-steuerberatung--1014"
+        },
+        {
+          "key": "babysitter",
+          "label": "Babysitting und Kinderbetreuung",
+          "image": "fachmeister-deutschland-oesterreich-babysitting-und-kinderbetreuung-fachkraefte-suche-1024.webp",
+          "small": "fachmeister-deutschland-oesterreich-babysitting-und-kinderbetreuung-fachkraefte-suche-320.webp",
+          "href": "/de/gewerke/babysitting-und-kinderbetreuung--989"
+        },
+        {
+          "key": "dog-sitter",
+          "label": "Hundesitter und Gassi-Service",
+          "image": "fachmeister-deutschland-oesterreich-tiersitter-und-gassi-service-fachkraefte-suche-1024.webp",
+          "small": "fachmeister-deutschland-oesterreich-tiersitter-und-gassi-service-fachkraefte-suche-320.webp",
+          "href": "/de/gewerke/hundesitter-und-gassi-service--988"
+        },
+        {
+          "key": "paint-shop",
+          "label": "Farbengeschäft",
+          "image": "fachmeister-deutschland-oesterreich-farbengeschaft-1024.webp",
+          "small": "fachmeister-deutschland-oesterreich-farbengeschaft-320.webp",
+          "href": "/de/gewerke/einzelhandel-und-kleine-geschaefte--1012"
+        },
+        {
+          "key": "florist",
+          "label": "Floristik und Blumenladen",
+          "image": "fachmeister-deutschland-oesterreich-floristik-und-blumengeschaft-1024.webp",
+          "small": "fachmeister-deutschland-oesterreich-floristik-und-blumengeschaft-320.webp",
+          "href": "/de/gewerke/floristik-und-blumenladen--1045"
+        },
+        {
+          "key": "hairdresser",
+          "label": "Friseur",
+          "image": "fachmeister-deutschland-oesterreich-friseur-1024.webp",
+          "small": "fachmeister-deutschland-oesterreich-friseur-320.webp",
+          "href": "/de/gewerke/friseur--34"
+        },
+        {
+          "key": "manicurist",
+          "label": "Nageldesign und Maniküre",
+          "image": "fachmeister-deutschland-oesterreich-nageldesign-und-manikure-1024.webp",
+          "small": "fachmeister-deutschland-oesterreich-nageldesign-und-manikure-320.webp",
+          "href": "/de/gewerke/nageldesign-und-manikuere--1015"
+        }
+      ]
+    }
+  },
+  "freshAssets": [
+    "fachmeister-deutschland-oesterreich-babysitting-und-kinderbetreuung-fachkraefte-suche-1024.webp",
+    "fachmeister-deutschland-oesterreich-babysitting-und-kinderbetreuung-fachkraefte-suche-320.webp",
+    "fachmeister-deutschland-oesterreich-fliesen-und-bodenleger-fachkraefte-suche-1024.webp",
+    "fachmeister-deutschland-oesterreich-fliesen-und-bodenleger-fachkraefte-suche-320.webp",
+    "fachmeister-deutschland-oesterreich-kfz-werkstatt-fachkraefte-suche-1024.webp",
+    "fachmeister-deutschland-oesterreich-kfz-werkstatt-fachkraefte-suche-320.webp",
+    "fachmeister-deutschland-oesterreich-maler-und-anstreicherarbeiten-tapezieren-fachkraefte-suche-1024.webp",
+    "fachmeister-deutschland-oesterreich-maler-und-anstreicherarbeiten-tapezieren-fachkraefte-suche-320.webp",
+    "fachmeister-deutschland-oesterreich-reifenservice-fachkraefte-suche-1024.webp",
+    "fachmeister-deutschland-oesterreich-reifenservice-fachkraefte-suche-320.webp",
+    "fachmeister-deutschland-oesterreich-tiersitter-und-gassi-service-fachkraefte-suche-1024.webp",
+    "fachmeister-deutschland-oesterreich-tiersitter-und-gassi-service-fachkraefte-suche-320.webp"
+  ]
+}

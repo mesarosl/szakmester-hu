@@ -1,5 +1,6 @@
 (function () {
   'use strict';
+  if (window.__fachNativeCareer || document.querySelector('script[src*="career-country-parity-loader-v1.js"]')) return;
 
   if (window.SzakmesterJobSeekerTestsUI) return;
 

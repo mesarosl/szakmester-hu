@@ -76,6 +76,8 @@ function registrationApplication(string $ownerId, string $country): ?array {
 }
 
 function registrationSubmit(array $account, array $draft, string $country): array {
+    $draft['advertiserDetails']=advertiserDetailsValidate($draft['advertiserDetails'] ?? advertiserDetailsForOwner($account['id']));
+    advertiserDetailsReady($draft['advertiserDetails']);
     if (($draft['terms']['accepted'] ?? false) !== true || ($draft['terms']['version'] ?? '') !== MASTER_REGISTRATION_TERMS) {
         throw new InvalidArgumentException('A csomagválasztás előtt fogadja el a kódexet és a csomag feltételeit.');
     }
@@ -85,8 +87,14 @@ function registrationSubmit(array $account, array $draft, string $country): arra
         }
     }
     $phones = array_merge($draft['business']['phones'] ?? [], [$draft['business']['whatsapp'] ?? '', $draft['business']['viber'] ?? '']);
-    if (!array_filter($phones, static fn($phone)=>is_string($phone) && trim($phone) !== '')) {
-        throw new InvalidArgumentException('Legalább egy telefonos elérhetőség szükséges.');
+    $publicContacts=$draft['advertiserDetails']['contacts'] ?? [];
+    $emailContact=array_filter($publicContacts,static fn($row)=>is_array($row)
+        && ($row['consent'] ?? false)===true
+        && (filter_var($row['email'] ?? '',FILTER_VALIDATE_EMAIL)
+            || !empty($row['social'])
+            || array_filter([$row['phone'] ?? '',$row['whatsapp'] ?? '',$row['viber'] ?? ''],static fn($v)=>is_string($v)&&$v!=='')));
+    if (!array_filter($phones, static fn($phone)=>is_string($phone) && trim($phone) !== '') && !$emailContact) {
+        throw new InvalidArgumentException('Adjon meg egy választott kapcsolati lehetőséget. Telefon helyett nyilvános e-mail is megadható.');
     }
     return registrationWithStore(static function (&$state) use ($account,$draft,$country) {
         $id = $country . ':' . $account['id'];

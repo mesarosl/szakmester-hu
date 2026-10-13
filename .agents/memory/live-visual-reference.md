@@ -9,6 +9,12 @@ Az országos felületek teljes vizuális egyezőségénél a renderelt éles mag
 
 **How to apply:** Egy közös böngészős referenciában rögzítsük a tényleges menüt, szakaszsorrendet, főbb sablonokat, biztosítási blokkot és mobilmenüt. Ugyanezt a referenciát kapja minden országos segítő. A betöltött szkriptek feltételeit és a renderelt DOM-ot együtt ellenőrizzük; a helyi forrásból levont feltételezést ne nevezzük éles bizonyítéknak.
 
+Az országos munkakeresői oldalak egyezőségét a tulajdonos ismételten teljes felületként kérte, nem pusztán azonos bemutatóhirdetésekként. Az AT és DE nézetet, majd a többi országot külön kell ellenőrizni; a helyi képfájlnév és a tényleges képhivatkozás is része az egyezésnek.
+
+**Why:** A közös hirdetési réteg korábbi sikeres ellenőrzése mellett az éles osztrák és német lap egész más felülettel indult, mint a magyar referencia.
+
+**How to apply:** A magyar képes bevezetőt, négy belépőt, keresőt, útmutatókat és funkciókat együtt hasonlítsd össze; a közös kártyák vagy a jelen lévő, de inaktív modul nem bizonyít teljes javítást. Meglévő menü, tartalom és jóváhagyási korlát maradjon meg.
+
 ## Betöltés és auditbizonyíték
 
 Slider vagy utólagos megjelenítési réteg átadásánál a beállt oldalkép mellett a friss, gyorsítótár nélküli első kirajzolást is ellenőrizd.

@@ -8,6 +8,7 @@ const {batchProcess}=require("./batch.cjs");
 const {optimizeImage}=require("../international-content/optimize-image.cjs");
 const {Readable}=require("node:stream");
 const fs=require("node:fs/promises"),sharp=require("../node_modules/sharp");
+const REQUESTED=require("./requested-topics.cjs");
 const TOPICS=[
  {theme:"Preparing a precise painting quotation: document surface condition, room measurements and agreed scope before starting work",source:"https://europa.eu/youreurope/citizens/consumers/shopping/contracts-guarantees/index_en.htm",scene:"a neatly protected living room, masking tape, floor protection and a paint roller on a clean worktable"},
  {theme:"Comparing written contractor quotations: a clear task list, materials and work scope",source:"https://europa.eu/youreurope/citizens/consumers/shopping/contracts-guarantees/index_en.htm",scene:"a home renovation planning table with a plain notebook, tape measure and neutral material samples, no readable text"},
@@ -16,6 +17,8 @@ const TOPICS=[
  {theme:"Avoiding moisture problems before repainting: investigate damp patches and dry the surface before covering it",source:"https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home",scene:"several small neutral wall paint sample patches in natural daylight and paint brushes on a covered table"},
  {theme:"Planning a renovation sequence and keeping records of scope changes",source:"https://europa.eu/youreurope/citizens/consumers/shopping/contracts-guarantees/index_en.htm",scene:"an organised renovation workspace with material samples, a tape measure and a plain blank notebook"}
 ];
+// Include practical household/garden topics in the continuing daily rotation.
+TOPICS.splice(0,4,...REQUESTED);
 function topicIndex(date,slot){
   const days=Math.round((Date.parse(date)-Date.parse(policy.startDate))/86400000);
   const preceding=days<policy.initialDays?days*policy.initialTipsPerDay:
@@ -52,7 +55,7 @@ function validateCopy(a,market,{requireCyrillic=true}={}){
 }
 async function generateImage(client,topic,reuseBytes){
   const response=reuseBytes?null:await client.images.generate({model:"gpt-image-1",size:"1536x1024",quality:"medium",n:1,
-    prompt:"High quality natural editorial illustration for an everyday home renovation advice article: "+topic.scene+
+     prompt:"High quality natural editorial illustration for an everyday home and garden care article: "+topic.scene+
       ". Realistic materials, accurate geometry, bright soft daylight, calm neutral colours, no people or hands, no logos, no watermark, no text. Do not depict hazardous operations."});
   const b64=response?.data?.[0]?.b64_json;if(!reuseBytes&&!b64)throw new Error("NO_IMAGE");
   let image;
@@ -73,7 +76,7 @@ async function run(){
   const client=new OpenAI({baseURL:process.env.AI_INTEGRATIONS_OPENAI_BASE_URL,apiKey:process.env.AI_INTEGRATIONS_OPENAI_API_KEY,
     timeout:150000,maxRetries:2});
   const owner=crypto.randomUUID(),ftp=await connect(),keys={},tasks=[],now=new Date(),uploaded=new Set();
-  const recovering=process.argv.includes("--recover-rs");
+   const recovering=process.argv.includes("--recover-rs"),requested=process.argv.includes("--requested-topics");
   const selected=recovering?markets.filter(m=>m.country==="rs"):process.argv.includes("--hu-only")?markets.filter(m=>m.country==="hu"):markets;
   try{
     for(const market of selected){
@@ -83,10 +86,10 @@ async function run(){
         keys[market.domain]=bytes.toString().trim();
       }
       const state=await request(market,keys[market.domain],{action:"state",country:market.country});
-      const date=localDate(now,market.timezone),count=quota(date);
+       const date=localDate(now,market.timezone),count=requested?REQUESTED.length:quota(date);
       const ids=new Set(state.articles.map(a=>a.id));
       for(let i=1;i<=count;i++){
-        const id=date+"-"+i;if(ids.has(id))continue;
+         const id=date+"-"+(requested?"extra-":"")+i;if(ids.has(id))continue;
         if(recovering&&i===1){
           const leasePath="/"+market.domain+"/public_html/admin-data/daily-tips-private/rs/"+id+".json.lease";
           if(await read(ftp,leasePath))await ftp.remove(leasePath); // Failed, absent article only; never remove a record.
@@ -101,18 +104,52 @@ async function run(){
     const cache=new Map();
     for(const task of tasks){
       task.topicIndex=topicIndex(task.date,task.slot);
-      if(!cache.has(task.topicIndex))cache.set(task.topicIndex,{topic:TOPICS[task.topicIndex]});
+       if(requested)task.topicIndex=task.slot-1;
+       if(!cache.has(task.topicIndex))cache.set(task.topicIndex,{topic:requested?REQUESTED[task.topicIndex]:TOPICS[task.topicIndex]});
     }
+     let reference=[];
+     if(requested&&process.argv.includes("--reuse-requested-images")){
+       const response=await fetch("https://www.szakmester.hu/php/daily-tips.php?country=hu");
+       if(!response.ok)throw Error("REFERENCE_IMAGE_UNAVAILABLE");
+       reference=(await response.json()).articles;
+     }
     await batchProcess([...cache.values()],async item=>{
       item.source=await checkedSource(item.topic.source);
-      item.image=await generateImage(client,item.topic,recovering?await fs.readFile("/tmp/daily-tip-ui-image.webp"):undefined);
+       let reuse=recovering?await fs.readFile("/tmp/daily-tip-ui-image.webp"):undefined;
+       if(reference.length){
+         const slot=REQUESTED.indexOf(item.topic)+1;
+         const a=reference.find(a=>a.id===localDate(now,"Europe/Budapest")+"-extra-"+slot);
+         if(!a||!/^media\/daily-tips\/[a-z0-9-]+\.webp$/.test(a.image))throw Error("REFERENCE_IMAGE_UNAVAILABLE");
+         const r=await fetch("https://www.szakmester.hu/"+a.image);
+         if(!r.ok)throw Error("REFERENCE_IMAGE_UNAVAILABLE");
+         reuse=Buffer.from(await r.arrayBuffer());
+       }
+       item.image=await generateImage(client,item.topic,reuse);
     },{concurrency:2,retries:2,retryable:error=>
       error.message==="IMAGE_REVIEW_FAILED"||[408,409,429,500,502,503,504].includes(error.status)});
     // FTP is sequential; all image bytes are checked before any article becomes public.
     for(const task of tasks){
-      const image=cache.get(task.topicIndex).image,key=task.market.domain+"/"+image.file;
+       const image=cache.get(task.topicIndex).image;
+       if(requested){
+         const names={
+           hu:["mikro-tisztitas","kerti-viragok-ontozese","szobanovenyek-ontozese","kanape-tisztitas"],
+           at:["mikrowelle-reinigen","gartenblumen-giessen","zimmerpflanzen-giessen","sofa-reinigen"],
+           de:["mikrowelle-reinigen","gartenblumen-giessen","zimmerpflanzen-giessen","sofa-reinigen"],
+           hr:["ciscenje-mikrovalne","zalijevanje-vrtnog-cvijeca","zalijevanje-sobnih-biljaka","ciscenje-kauca"],
+           rs:["ciscenje-mikrotalasne","zalivanje-bastenskog-cveca","zalivanje-sobnih-biljaka","ciscenje-sofe"],
+           ba:["ciscenje-mikrovalne","zalijevanje-vrtnog-cvijeca","zalijevanje-sobnih-biljaka","ciscenje-sofe"],
+           me:["ciscenje-mikrotalasne","zalivanje-bastenskog-cvijeca","zalivanje-sobnih-biljaka","ciscenje-sofe"],
+           si:["ciscenje-mikrovalovne","zalivanje-vrtnih-roz","zalivanje-sobnih-rastlin","ciscenje-kavca"],
+           mk:["cistenje-mikrobranova","polevanje-gradinarski-cvekinja","polevanje-sobni-rastenija","cistenje-trosed"],
+           nl:["magnetron-schoonmaken","tuinbloemen-water-geven","kamerplanten-water-geven","bank-schoonmaken"],
+           ro:["curatarea-cuptorului-cu-microunde","udarea-florilor-din-gradina","udarea-plantelor-de-interior","curatarea-canapelei"],
+           pl:["czyszczenie-mikrofalowki","podlewanie-kwiatow-ogrodowych","podlewanie-roslin-domowych","czyszczenie-kanapy"]
+         };
+         task.imageFile="media/daily-tips/"+task.market.site+"-"+task.market.country+"-"+names[task.market.country][task.topicIndex]+"-"+sha(image.bytes).slice(0,32)+".webp";
+       }
+       const key=task.market.domain+"/"+(task.imageFile||image.file);
       if(uploaded.has(key))continue;
-      const remote="/"+task.market.domain+"/public_html/"+image.file;
+       const remote="/"+task.market.domain+"/public_html/"+(task.imageFile||image.file);
       const old=await read(ftp,remote);
       if(old&&sha(old)!==sha(image.bytes))throw new Error("IMAGE_HASH_CONFLICT");
       if(!old){
@@ -155,11 +192,11 @@ async function run(){
         }
       }
       const result=await request(market,keys[market.domain],{action:"create",country:market.country,id,owner,
-        article:{...copy,image:item.image.file,sources:[item.topic.source],published:true}});
+         article:{...copy,image:task.imageFile||item.image.file,sources:[item.topic.source],published:true}});
       if(!result.saved&&!result.exists)throw new Error("ARTICLE_NOT_SAVED");
       console.log("PUBLISHED",market.country,id,"optimized WebP; existing content unchanged");
       return {country:market.country,id};
-    },{concurrency:2,retries:3});
+     },{concurrency:4,retries:3});
     console.log("DAILY TIPS COMPLETE:",results.length,"new tips; no past-day bulk backfill.");
   }catch(error){
     // All processor threads have settled before cleanup. Release only this run's

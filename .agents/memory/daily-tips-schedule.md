@@ -23,8 +23,22 @@ A tulajdonos a Replit időzített háttérfeladatát választotta. A napi kvóta
 
 ## Ismételt hiányjelzés és láthatóság
 
+A tulajdonos ismét kérte: minden működő országos oldalon legyen olvasható, narancssárga „Tippek és trükkök” felirat és tényleges tartalmi rész. Kért témák: mikró tisztítása, kerti és szobai virágok öntözése, kanapétisztítás.
+
+**Why:** A tulajdonos 2026-10-13-án ismét hiányzó vagy olvashatatlan tipprészt és elmaradt napi tartalomkészítést jelzett.
+
+**How to apply:** Az országos nyelveken, a ténylegesen látható oldalszakaszban ellenőrizd. A külön kért cikkek a normál napi kvóta mellett jelenjenek meg; ne írják felül a régi cikkeket vagy az adminjavításokat.
+
 A tulajdonos az új hírek/cikkek hiányát ismét kifogásolta: „amit 5x lebeszeltünk”. A napi tartalom csak akkor tekinthető teljesítettnek, ha az aznapi országonkénti kvóta az éles tárban megvan, és a cikkek a Tippek és trükkök olvasható tartalmi részében megjelennek.
 
 **Why:** A korábbi napok publikált cikkei nem pótolják az aznapi hiányt; egy működő adatvégpont sem elég, ha a cikkek a régi elrendezés keskeny oszlopába kerülnek.
 
 **How to apply:** Ellenőrizd a dátumokat és a renderelt elhelyezést is. A régi üresállapot main sorirányú flex lehet, a valódi tippek címe pedig H2: ne feltételezz normál, blokkos tartalmi main elemet. Ne állíts folyamatos automatikus működést pusztán az időzítés beállításából: a közzétett háttérfeladat és az igazolt futás szükséges.
+
+## Országos megjelenés ellenőrzési határa
+
+A sikeres országos cikkfeed nem bizonyítja a látható tipprészt. A címfordítás nyelvkulcsa különbözhet az országazonosítótól, a dokumentumban rejtett másik országos tartalom is maradhat, és a főoldali útvonal normalizálása külön ellenőrzést igényel.
+
+**Why:** Éles cikkek mellett is hiányzott a megjelenítés egyes országokban; az adatellenőrzés és a csak cikkoldalakra korlátozott tesztek ezt nem mutatták ki.
+
+**How to apply:** Minden ország valódi főoldalán és natív tipplinkjén ellenőrizd a látható, helyi nyelvű címet és az új cikkeket; szerbül mindkét írásmódot. Ne csak egy DOM-elem meglétét vagy a betöltött JavaScriptet vizsgáld.

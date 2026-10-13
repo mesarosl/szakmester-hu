@@ -23,6 +23,39 @@
   };
   const FLOW = ["Azonosítás", "Vállalkozás", "Csomag", "Országok", "Média", "Áttekintés"];
   const imageTypes = new Set(["image/jpeg", "image/png", "image/webp"]);
+  const ADVERTISER_LANGUAGES = ["hu","de","ro","pl","nl","hr","sr","sl","bs","cnr","mk","it","en","tr","fr","es","pt","bg","el","da","uk","ru","ar"];
+  const ADVERTISER_LEVELS = ["","none","A1","A2","B1","B2","C1","C2"];
+  const ADVERTISER_COUNTRIES = ["HU","AT","DE","SI","HR","RS","BA","ME","MK","NL","RO","PL","IT"];
+  const emptyAdvertiserDetails = () => ({ version: 1, languages: [], contacts: [] });
+  function normalizeAdvertiserDetails(value) {
+    const source = value && typeof value === "object" ? value : {};
+    return {
+      version: 1,
+      languages: Array.isArray(source.languages) ? source.languages
+        .filter((item, index, all) => item && ADVERTISER_LANGUAGES.includes(item.code) &&
+          all.findIndex((other) => other && other.code === item.code) === index)
+        .map((item) => ({
+          code: item.code,
+          spoken: ADVERTISER_LEVELS.includes(item.spoken) ? item.spoken : "",
+          written: ADVERTISER_LEVELS.includes(item.written) ? item.written : "",
+          listening: ADVERTISER_LEVELS.includes(item.listening) ? item.listening : "",
+          reading: ADVERTISER_LEVELS.includes(item.reading) ? item.reading : "",
+          motherTongue: item.motherTongue === true,
+        })) : [],
+      contacts: Array.isArray(source.contacts) ? source.contacts
+        .filter((item, index, all) => item && ADVERTISER_COUNTRIES.includes(item.country) &&
+          all.findIndex((other) => other && other.country === item.country) === index)
+        .map((item) => ({
+          country: item.country,
+          email: typeof item.email === "string" ? item.email : "",
+          phone: typeof item.phone === "string" ? item.phone : "",
+          whatsapp: typeof item.whatsapp === "string" ? item.whatsapp : "",
+          viber: typeof item.viber === "string" ? item.viber : "",
+          consent: item.consent === true,
+        })) : [],
+    };
+  }
+  let advertiserDetailsScriptPromise;
   const blankListing = (country = "HU") => ({
     country, displayName: "", street: "", houseNumber: "", district: "", zip: "", city: "", address: "",
     phones: [""], whatsapp: "", viber: "", website: "", socials: { facebook: "", instagram: "", tiktok: "", youtube: "" },
@@ -37,6 +70,7 @@
       officialPhone: "", billingAddress: "", billingEmail: "", phones: [""], whatsapp: "", viber: "",
     },
     plan: "minimalista",
+    advertiserDetails: emptyAdvertiserDetails(),
     terms: { accepted: false, version: "2026-10-12" },
     listings: [blankListing("HU")],
     video: { facebook: false, tiktok: false, instagram: false, youtube: false, mediaConsent: false, commentConsent: false, musicStyle: "modern_pop", comments: "" },
@@ -66,6 +100,10 @@
         subcategories: {}, media: [], localMedia: [], pendingPlan: "", showPlanConflict: false,
         publicationPaused: false, application: null, campaign: null, fieldErrors: [],
       };
+      this.advertiserDetailsEditor = null;
+      this.advertiserDetailsPanel = null;
+      this.advertiserDetailsHost = null;
+      this.advertiserDetailsFailed = false;
       this.handleClick = this.handleClick.bind(this);
       this.handleInput = this.handleInput.bind(this);
       this.handleChange = this.handleChange.bind(this);
@@ -77,11 +115,13 @@
 
     connectedCallback() {
       this.ensureStyles();
+      this.ensureAdvertiserDetailsPanel();
       this.addEventListener("click", this.handleClick);
       this.addEventListener("input", this.handleInput);
       this.addEventListener("change", this.handleChange);
       this.addEventListener("submit", this.handleSubmit);
       window.addEventListener("szakmester-account-change", this.handleAccountChange);
+      window.addEventListener("advertiser-account-changed", this.handleAccountChange);
       this.readStartToken();
       this.render();
       void this.loadStatus();
@@ -93,7 +133,13 @@
       this.removeEventListener("change", this.handleChange);
       this.removeEventListener("submit", this.handleSubmit);
       window.removeEventListener("szakmester-account-change", this.handleAccountChange);
+      window.removeEventListener("advertiser-account-changed", this.handleAccountChange);
       this.revokeLocalMedia();
+      this.advertiserDetailsEditor?.destroy();
+      this.advertiserDetailsEditor = null;
+      this.advertiserDetailsPanel?.remove();
+      this.advertiserDetailsPanel = null;
+      this.advertiserDetailsHost = null;
     }
 
     get base() {
@@ -109,12 +155,97 @@
         : scriptHasUrl
           ? new URL("../css/master-onboarding-form-v1.css", scriptUrl).href
           : new URL(`${this.base}css/master-onboarding-form-v1.css`, document.baseURI).href;
-      if ([...document.querySelectorAll('link[data-sm-onboarding-style]')].some((link) => link.href === cssHref)) return;
-      const link = document.createElement("link");
-      link.rel = "stylesheet";
-      link.href = cssHref;
-      link.dataset.smOnboardingStyle = "1";
-      document.head.append(link);
+      const advertiserCssHref = scriptHasUrl
+        ? new URL("../css/advertiser-details-v1.css", scriptUrl).href
+        : new URL(`${this.base}css/advertiser-details-v1.css`, document.baseURI).href;
+      for (const [href, marker] of [[cssHref, "smOnboardingStyle"], [advertiserCssHref, "smAdvertiserDetailsStyle"]]) {
+        if ([...document.querySelectorAll("link[rel=stylesheet]")].some((link) => link.href === href)) continue;
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = href;
+        link.dataset[marker] = "1";
+        document.head.append(link);
+      }
+    }
+
+    ensureAdvertiserDetailsPanel() {
+      if (!this.advertiserDetailsPanel) {
+        const panel = document.createElement("section");
+        panel.className = "sm-advertiser-details";
+        panel.style.cssText = "width:min(100% - 30px,920px);margin:-8px auto 34px;background:#fffefa;border:1px solid #d7d9dd;border-radius:16px;color:#203252;box-shadow:0 14px 34px rgba(22,39,67,.12)";
+        panel.hidden = true;
+        panel.innerHTML = `<div class="sm-content">
+          <h2>Nyelvek és nyilvános elérhetőségek</h2>
+          <p class="sm-help">A telefonszám, WhatsApp, Viber vagy kifejezetten engedélyezett nyilvános e-mail-cím használható kapcsolattartásra. Mentéskor ezek privát jelentkezési piszkozatban maradnak; csak profilbeküldés és külön jóváhagyás után válhatnak nyilvánossá.</p>
+          <div data-sm-advertiser-editor></div>
+          <p class="sm-help" data-sm-advertiser-fallback hidden>A nyelvi adatlap nem tölthető be. <a href="/advertiser-details.php?country=hu&amp;role=master" target="_blank" rel="noopener">Nyissa meg külön a részletes adatlapot</a>, majd térjen vissza a piszkozathoz.</p>
+        </div>`;
+        this.insertAdjacentElement("afterend", panel);
+        panel.querySelector(".sm-content").style.padding = "clamp(20px, 4vw, 40px) clamp(20px, 5vw, 48px)";
+        panel.querySelector("h2").style.cssText = "margin:0 0 10px;font:800 clamp(21px,3vw,27px)/1.2 Manrope,sans-serif;letter-spacing:-.035em;color:#203252";
+        this.advertiserDetailsPanel = panel;
+        this.advertiserDetailsHost = panel.querySelector("[data-sm-advertiser-editor]");
+      }
+      this.updateAdvertiserDetailsPanel();
+      this.loadAdvertiserDetailsLibrary().then(() => {
+        if (!this.isConnected || !this.advertiserDetailsHost) return;
+        if (!this.advertiserDetailsEditor) {
+          this.advertiserDetailsEditor = window.AdvertiserDetails.mount(this.advertiserDetailsHost, {
+            locale: document.documentElement.lang || "hu",
+            country: "HU",
+            role: "master",
+            embedded: true,
+            endpoint: "/php/advertiser-details.php?country=hu&role=master",
+            onChange: (details) => { this.state.draft.advertiserDetails = normalizeAdvertiserDetails(details); },
+          });
+          this.advertiserDetailsEditor.setValue(this.state.draft.advertiserDetails);
+        }
+      }).catch(() => {
+        if (!this.advertiserDetailsPanel) return;
+        this.advertiserDetailsFailed = true;
+        const fallback = this.advertiserDetailsPanel.querySelector("[data-sm-advertiser-fallback]");
+        if (fallback) fallback.hidden = false;
+      });
+    }
+
+    loadAdvertiserDetailsLibrary() {
+      if (window.AdvertiserDetails) return Promise.resolve();
+      if (!advertiserDetailsScriptPromise) {
+        const src = scriptHasUrl
+          ? new URL("advertiser-details-v1.js", scriptUrl).href
+          : new URL(`${this.base}js/advertiser-details-v1.js`, document.baseURI).href;
+        advertiserDetailsScriptPromise = new Promise((resolve, reject) => {
+          const existing = [...document.scripts].find((script) => script.src === src);
+          if (existing) {
+            existing.addEventListener("load", resolve, { once: true });
+            existing.addEventListener("error", reject, { once: true });
+            if (window.AdvertiserDetails) resolve();
+            return;
+          }
+          const script = document.createElement("script");
+          script.src = src;
+          script.async = true;
+          script.onload = resolve;
+          script.onerror = () => reject(new Error("Advertiser details library unavailable."));
+          document.head.append(script);
+        }).then(() => {
+          if (!window.AdvertiserDetails) throw new Error("Advertiser details library unavailable.");
+        });
+      }
+      return advertiserDetailsScriptPromise;
+    }
+
+    updateAdvertiserDetailsPanel() {
+      if (!this.advertiserDetailsPanel) return;
+      this.advertiserDetailsPanel.hidden = !(this.state.step === 1 && (this.state.account || this.state.preview));
+      const fallback = this.advertiserDetailsPanel.querySelector("[data-sm-advertiser-fallback]");
+      if (fallback) fallback.hidden = !this.advertiserDetailsFailed;
+    }
+
+    setAdvertiserDetailsValue() {
+      this.state.draft.advertiserDetails = normalizeAdvertiserDetails(this.state.draft.advertiserDetails);
+      this.advertiserDetailsEditor?.setValue(this.state.draft.advertiserDetails);
+      this.updateAdvertiserDetailsPanel();
     }
 
     readStartToken() {
@@ -178,6 +309,7 @@
       this.state.account = null;
       this.state.csrfToken = "";
       this.state.draft = blankDraft();
+      this.setAdvertiserDetailsValue();
       this.state.media = [];
       this.revokeLocalMedia();
       this.state.email = "";
@@ -233,6 +365,7 @@
       const draft = {
         version: 1,
         business: { ...fresh.business, ...(incoming.business || {}) },
+        advertiserDetails: normalizeAdvertiserDetails(incoming.advertiserDetails),
         plan: this.state.campaign?.giftAvailable === true ? "profi" : PLANS[incoming.plan] ? incoming.plan : "minimalista",
         terms: { accepted: incoming.terms?.accepted === true && incoming.terms?.version === "2026-10-12", version: "2026-10-12" },
         listings: [blankListing("HU")],
@@ -265,6 +398,7 @@
       });
       this.state.draft = draft;
       this.state.activeCountry = draft.listings[0].country;
+      this.setAdvertiserDetailsValue();
     }
 
     async loadCategories() {
@@ -433,8 +567,10 @@
       if (this.state.step === 1) {
         const business = this.state.draft.business;
         const phoneOk = [business.whatsapp, business.viber, ...business.phones].some((item) => asText(item).trim());
-        if (!phoneOk) {
-          this.state.error = "Adjon meg legalább egy vállalkozási kapcsolattartási elérhetőséget: telefonszámot, WhatsApp- vagy Viber-számot.";
+        const publicEmailOk = this.state.draft.advertiserDetails.contacts.some((contact) =>
+          contact.consent === true && ([contact.email,contact.phone,contact.whatsapp,contact.viber].some(value=>asText(value).trim()) || (Array.isArray(contact.social) && contact.social.length>0)));
+        if (!phoneOk && !publicEmailOk) {
+          this.state.error = "Adjon meg legalább egy vállalkozási telefonszámot, WhatsApp/Viber-számot, vagy külön hozzájárulással megjeleníthető nyilvános e-mail-címet.";
           this.render();
           return;
         }
@@ -497,6 +633,7 @@
     dispatchAuthChange() {
       this.ignoreOwnAccountChange = true;
       window.dispatchEvent(new Event("szakmester-account-change"));
+      window.dispatchEvent(new Event("advertiser-account-changed"));
       this.ignoreOwnAccountChange = false;
     }
 
@@ -512,6 +649,7 @@
         if (epoch !== this.authEpoch) return;
         this.state.account = null;
         this.state.draft = blankDraft();
+        this.setAdvertiserDetailsValue();
         this.state.media = [];
         this.revokeLocalMedia();
         this.state.email = "";
@@ -575,6 +713,7 @@
           }
           this.state.account = result.account;
           this.state.draft = blankDraft();
+          this.setAdvertiserDetailsValue();
           this.state.media = [];
           this.revokeLocalMedia();
           this.state.preview = false;
@@ -589,6 +728,7 @@
         } else if (mode === "reset") {
           this.state.account = null;
           this.state.draft = blankDraft();
+          this.setAdvertiserDetailsValue();
           this.state.media = [];
           this.revokeLocalMedia();
           this.state.csrfToken = "";
@@ -646,9 +786,14 @@
     }
 
     buildDraftPayload() {
+      const advertiserDetails = this.advertiserDetailsEditor
+        ? this.advertiserDetailsEditor.getValue()
+        : this.state.draft.advertiserDetails;
+      this.state.draft.advertiserDetails = normalizeAdvertiserDetails(advertiserDetails);
       const payload = {
         version: 1,
         terms: { accepted: this.state.draft.terms.accepted === true, version: "2026-10-12" },
+        advertiserDetails: this.state.draft.advertiserDetails,
         business: {
           companyName: this.state.draft.business.companyName,
           address: this.state.draft.business.address,
@@ -1108,8 +1253,9 @@
     }
 
     render() {
-      if (!this.state.ready) { this.innerHTML = this.renderStatus(); return; }
+      if (!this.state.ready) { this.innerHTML = this.renderStatus(); this.updateAdvertiserDetailsPanel(); return; }
       this.innerHTML = this.renderApp();
+      this.updateAdvertiserDetailsPanel();
     }
 
     renderApp() {
