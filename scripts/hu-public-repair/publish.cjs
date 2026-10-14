@@ -7,7 +7,7 @@ const {connect,read,sha} = require("../daily-tips/remote.cjs");
 const root = "/szakmester.hu/public_html";
 const local = "artifacts/szakmester/public";
 const baseline = "generated-artifacts/hu-public-repair/baseline";
-const uiVersion = "hu-repair-9";
+const uiVersion = "hu-repair-10";
 const files = new Map();
 function tagAttribute(tag, key) { return tag.match(new RegExp("\\b"+key+"=[\"']([^\"']+)[\"']", "i"))?.[1]; }
 async function stageUi() {

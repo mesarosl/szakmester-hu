@@ -1,0 +1,22 @@
+---
+name: Hirdetések teljes nyilvános adatlapja
+description: A tulajdonos által kért céges adatok, országos márkajelzés, referenciagaléria, Google-hozzájárulás és kapcsolatfelvétel.
+---
+
+A megnyitott szakmesterhirdetés teljes bemutató-adatlap legyen, középre helyezve. Látszódjon a céges logó, cégnév, telefonszámok, weboldal, hirdetői e-mail, Viber, WhatsApp és — ha van — Messenger, valamint a munkaidő.
+
+Az összes vállalt kategória jelenjen meg: a tulajdonos példája szerint ha húsz van, mind a húsz. Ez megjelenítési elvárás, önmagában nem új kategóriák vagy megemelt csomagkeretek jóváhagyása.
+
+A referenciamunkák képei egy nagy képből és több kicsiből álló galériában jelenjenek meg; a képek alatt legyen a mester leírása.
+
+A keret mutassa, melyik országban és melyik oldalon jelent meg a hirdetés, az adott oldal logójával. A tulajdonos példája: felül Hollandia, alatta a Werkbijons-logó. Ez a platformjelzés nem helyettesíti a hirdető saját céges logóját.
+
+Legyen Google-térképes elhelyezkedés és a cég Google-értékelése. Ehhez a regisztrációnál jóváhagyást kell kérni.
+
+Legyen „Üzenet a mesternek” űrlap. A látogató adja meg a nevét, telefonszámát és azt, miért keresi a mestert. Az üzenet a hirdető megadott e-mail-címére menjen.
+
+A tulajdonos a bemutatóhirdetés hiányzó mezőinek kitöltéséhez a saját céges adatait kéri használni.
+
+**Why:** A tulajdonos részletesen felsorolta, mit kell mutatnia a kinyitott hirdetésnek; az egyszerű logó–leírás megjelenítés nem elég.
+
+**How to apply:** A valódi mentett és nyilvános céges adatokat használd; a hiányzó saját adatokat és referenciákat kérd be. Ne tüntess fel kitalált értékelést, nem igazolt referenciamunkát vagy nem vállalt szakmát valós céges adatként. Őrizd meg a meglévő nyilvános tartalmat, a privát adatok védelmét és az országindítási korlátokat.

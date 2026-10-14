@@ -15,6 +15,8 @@ A szakmester.hu saját bemutatóhirdetése mutassa meg a hirdetés felépítés�
 
 A hirdetések logói teljes egészükben, vágás és torzítás nélkül jelenjenek meg, olvasható háttéren.
 
+A megnyitott hirdetés az oldal közepén legyen, ne a bal felén.
+
 **Why:** A tulajdonos megerősítette a bemutatóhirdetés célját, és elfogadhatatlannak nevezte, hogy a logó nagy része nem látszik.
 
 **How to apply:** A kártyát és a megnyitott adatlapot külön ellenőrizd mobilon és asztali nézetben. A logó nem vágható portré; az eredeti márkaképet őrizd meg. A nyilvános adatok nem jelentik a privát fiók- vagy számlázási adatok kiadását.

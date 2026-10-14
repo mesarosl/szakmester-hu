@@ -91,6 +91,7 @@
 - [Szakmester Facebook-oldala](szakmester-facebook-page.md) — SzakMesterOnline: hivatalos oldal és a mesterek engedélyéhez kötött későbbi videóközzététel célja.
 - [Önálló PHP-függőségek](standalone-php-dependencies.md) — a monorepós képfeldolgozó-shim nem önálló Loopia-modul; az adatnézet ne függjön a médiabetöltéstől.
 - [Saját országos hirdetések](own-platform-category-ads.md) — elfogadott céges megjelenések, fővárosi pótlás és valódi natív keresési belépők; nem emberi álregisztrációk.
+- [Hirdetések teljes adatlapja](master-ad-detail-requirements.md) — céges kapcsolatok, minden vállalt kategória, referenciagaléria, országos logó, Google-jóváhagyás és üzenetküldés.
 - [Nemzetközi SEO határai](international-seo-scope.md) — csak igazolt élő országok; a külön statikus URL nem bizonyít egyedi címet, és a böngészős fejlécet is ellenőrizni kell.
 - [Hirdetői szövegek üzleti megszólítása](advertising-language-style.md) — jóváhagyott magyar mondat, „Amennyiben”, magázó hangnem és természetes országos fordítások.
 - [Országos dokumentumok és UI-futtató](fach-native-runtime-integrity.md) — a közös és helyi modul ne birtokolja egyszerre a felületet; a PDF aláírása fontosabb a MIME-típusnál.
