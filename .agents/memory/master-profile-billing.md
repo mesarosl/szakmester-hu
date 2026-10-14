@@ -39,6 +39,12 @@ díjakhoz és tényleges számlakiállítási feltételekhez igazodjon.
 
 ## Központi tulajdonosi helyettesítés
 
+A szakmester.hu tulajdonosa megerősítette, hogy a meglévő alapértelmezett számlamásolat-cím legyen a számlázási értesítések és számlamásolatok címzettje.
+
+**Why:** A címzettet külön kérdésben jóváhagyta; nem feltételezett személyes postafiók.
+
+**How to apply:** A magyar oldal meglévő alapértelmezését tartsd meg. Ez a jóváhagyás nem igazolja egy levél tényleges kézbesítését, és nem engedély éles tesztlevél küldésére.
+
 A számlázási részek maradjanak az országos oldalakon is. Az ADRIA felületén a számlázás külön új kategóriában jelenjen meg, hogy a tulajdonos átvehesse az irányítást, ha a főadmin kiesik. Ez minden jelenlegi és elkövetkező oldalra vonatkozik.
 
 **Why:** A tulajdonos kifejezetten kérte az országos számlázás megtartását és a központi helyettesítési lehetőséget.
