@@ -16,6 +16,11 @@ function huPublicMasterRows(array $masters, array $promotions): array {
             $text = static fn($value): string => is_string($value) ? trim(strip_tags($value)) : '';
             $safe = [
                 'id' => $id, 'kind' => $kind, 'name' => $text($name),
+                'title' => $text($row['title'] ?? ''),
+                'imageType' => $kind === 'platform' || ($row['imageType'] ?? '') === 'logo' ? 'logo' : 'photo',
+                'publicationCountry' => 'Magyarország',
+                'domain' => $kind === 'platform' ? $text($row['domain'] ?? '') : '',
+                'signupUrl' => $kind === 'platform' ? $text($row['signupUrl'] ?? '') : '',
                 'category' => $text($row['categoryName'] ?? $row['category'] ?? ''),
                 'categorySlug' => $text($row['categorySlug'] ?? $row['category'] ?? ''),
                 'parentSlug' => $text($row['parentSlug'] ?? ''),

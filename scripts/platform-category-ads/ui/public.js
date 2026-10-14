@@ -28,6 +28,15 @@
   let inFlightKey = "";
   let forceRefreshQueued = false;
 
+  // Category descriptions are not advertisement result lists.
+  // Preserve native category content and the module's unrelated navigation.
+  function suppressHuCategoryAds(country) {
+    if(country!=="hu" || !(/^(www\.)?szakmester\.hu$/i.test(location.hostname) || artifactBase==="/szakmester"))return false;
+    let path=currentRoute().path;
+    if(artifactBase && path.startsWith(artifactBase+"/"))path=path.slice(artifactBase.length);
+    return /^\/(?:szakember-kategoria(?:[-/]|$)|szakmak-leirasa(?:\/|$)|kategoria(?:[-/]|$)|kategoriak(?:\/|$)|szakmaleiras(?:\/|$))/i.test(path);
+  }
+
   function isHomeRoute(path){
     const parts=path.split("/").filter(Boolean);
     if(knownCountries.has(normalize(parts[0]))||countryAliases[normalize(parts[0])])parts.shift();
@@ -395,6 +404,7 @@
   }
 
   function render(records, country, key) {
+    if(suppressHuCategoryAds(country)){removeOwned();return;}
     if(isHomeRoute(currentRoute().path)){renderHomeAd(records,country);return;}
     ensureCategoryBrowser(records);
     const context = categoryContext(records);
@@ -433,6 +443,10 @@
     queued = false;
     const country = countryFromLocation();
     const route = currentRoute();
+    if(suppressHuCategoryAds(country)){
+      requestController?.abort();requestController=null;
+      removeOwned();return;
+    }
     if (!country || isExcludedRoute(route.path)&&!isHomeRoute(route.path)) {
       requestController?.abort();
       requestController = null;

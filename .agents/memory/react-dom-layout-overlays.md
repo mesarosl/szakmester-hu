@@ -57,3 +57,15 @@ Egy régi modul teljes inicializálását ne állítsd le csupán egy helyettes�
 **Why:** Az adatlapgomb látható volt és saját megnyitóval rendelkezett, mégis a régi kezelő regisztrációra navigált. A dokumentumszintű régi kezelés előtt, csak a saját gombokra korlátozott kezelés oldotta meg.
 
 **How to apply:** A tényleges éles gombra kattintva ellenőrizz, ne csak programból nyisd meg az ablakot. A saját elemek kivételét szűken tartsd; az eredeti navigáció és regisztráció többi eseményét ne tiltsd le.
+
+A szakmester.hu hirdetéseinél és tippeinél minden felugró ablak mindig a képernyő közepén jelenjen meg, modern megjelenéssel.
+
+**Why:** A tulajdonos kifogásolta a bal szélen megnyíló ablakokat, és kifejezetten a mindig középen elhelyezést kérte.
+
+**How to apply:** Asztali és mobilnézetben is a viewporthoz igazítsd a modalt; hosszú tartalomnál belül görgessen. Az oldalsó navigációs menü nem ilyen tartalmi felugró.
+
+A megfigyelt DOM változatlan attribútumait se írd vissza szükségtelenül.
+
+**Why:** A tippek keresőjének interaktív DOM-próbája ismételt hidden/disabled beállítások mellett nem fejeződött be; csak tényleges értékváltozáskor történő írás után a keresés és törlés is stabilan lefutott.
+
+**How to apply:** A több kompatibilitási megfigyelővel rendelkező felületen a szöveg, csomópont és attribútum frissítése egyaránt legyen idempotens.

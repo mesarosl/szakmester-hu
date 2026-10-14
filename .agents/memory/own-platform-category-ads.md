@@ -5,6 +5,20 @@ description: Elfogadott céges saját megjelenések, hiányzó város és meglé
 
 A tulajdonos a saját képes platformhirdetéseket a kategória/keresési találatokban és a natív Mesterek adminnézetben elfogadott céges megjelenésként kéri. Nem további tervezést vagy kérdéssort kér ennél a javításnál.
 
+A szakmester.hu kategórialeíró lapjainak tartalmába ne illessz be külön saját platformhirdetés-kártyát. Ezek nem szakmesterhirdetési találati listák.
+
+**Why:** A tulajdonos kifejezetten kifogásolta a felvillanó, az oldalszakaszokat szétnyomó, egész Európát említő reklámot; ilyen kategórialeírásba illesztést nem kért.
+
+**How to apply:** A tiltást a beszúrás előtt alkalmazd, ne utólag tüntesd el a kártyát. Őrizd meg a kategóriaszövegeket, a kategóriák rendjét, valamint a főoldali és szakmesterkeresési hirdetéseket.
+
+A szakmester.hu saját bemutatóhirdetése mutassa meg a hirdetés felépítését és az elérhető nyilvános adatokat. Megnyitáskor a teljes leírás és minden megadott nyilvános adat legyen hozzáférhető; hiányzó adat helyett ne találj ki értéket.
+
+A hirdetések logói teljes egészükben, vágás és torzítás nélkül jelenjenek meg, olvasható háttéren.
+
+**Why:** A tulajdonos megerősítette a bemutatóhirdetés célját, és elfogadhatatlannak nevezte, hogy a logó nagy része nem látszik.
+
+**How to apply:** A kártyát és a megnyitott adatlapot külön ellenőrizd mobilon és asztali nézetben. A logó nem vágható portré; az eredeti márkaképet őrizd meg. A nyilvános adatok nem jelentik a privát fiók- vagy számlázási adatok kiadását.
+
 Az első saját hirdetés a főoldal korábban fenntartott mesterhelyén is jelenjen meg, ne egy új alsó reklámmezőben.
 
 **Why:** A tulajdonos külön pontosította: „az elso hirdetes jekenjen meg az elso oldalon mint mesterek ahol hagytunk neki helyeket”.

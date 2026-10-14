@@ -8,6 +8,7 @@
   window.__huPublicRepairInstalled = true;
 
   const endpoint = script?.dataset.endpoint || new URL("../../php/hu-public-masters.php", script?.src || location.href).href;
+  const previewBase = script?.dataset.preview === "hu" ? new URL("../",script.src).pathname.replace(/\/$/,"") : "";
   const own = "data-hu-public-repair";
   const norm = (value) => String(value ?? "").trim().toLocaleLowerCase("hu-HU")
     .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -31,13 +32,16 @@
     if (location.hash.startsWith("#/")) {
       const [path, query = ""] = location.hash.slice(1).split("?");
       new URLSearchParams(query).forEach((value, key) => params.set(key, value));
-      return { path, params };
+      return { path: appPath(path), params };
     }
-    return { path: location.pathname, params };
+    return { path: appPath(location.pathname), params };
+  }
+  function appPath(path) {
+    return previewBase && (path === previewBase || path.startsWith(previewBase+"/")) ? path.slice(previewBase.length) || "/" : path;
   }
   function isHome() {
     const path = route().path.replace(/\/+$/, "") || "/";
-    return path === "/" || /^\/(?:index\.html?|home)$/i.test(path);
+    return path === "/" || /^\/(?:index\.html?|index\.php|home)$/i.test(path);
   }
   function isSearch() {
     const path = `${route().path} ${location.hash}`.toLocaleLowerCase("hu-HU");
@@ -127,6 +131,8 @@
   function makeCard(record) {
     const article = document.createElement("article");
     article.className = "hu-master-card";
+    const logo = record.kind === "platform" || record.imageType === "logo";
+    if (logo) article.classList.add("hu-master-card--logo");
     article.dataset.masterId = String(record.id);
     const trigger = document.createElement("button");
     trigger.type = "button";
@@ -137,7 +143,7 @@
       const image = document.createElement("img");
       image.className = "hu-master-card__image";
       image.src = imageUrl;
-      image.alt = record.name ? `${record.name} bemutatkozó képe` : "";
+      image.alt = record.name ? `${record.name} ${logo ? "logója" : "bemutatkozó képe"}` : "";
       image.loading = "lazy"; image.decoding = "async";
       trigger.append(image);
     } else {
@@ -145,13 +151,20 @@
       monogram.setAttribute("aria-hidden", "true"); trigger.append(monogram);
     }
     const body = text("span", "", "hu-master-card__copy");
-    const badge = text("span", record.kind === "platform" ? "Szakmester saját céges hirdetése" : "Jóváhagyott szakember", "hu-master-card__badge");
+    const badge = text("span", record.kind === "platform" ? "Szakmester saját céges hirdetése" : record.kind === "worker" ? "Jóváhagyott munkakereső" : "Jóváhagyott szakember", "hu-master-card__badge");
     const name = text("strong", record.name || "Szakember", "hu-master-card__name");
     const meta = text("span", [record.category, record.city, record.county].filter(Boolean).join(" · "), "hu-master-card__meta");
     const summary = text("span", record.description || "", "hu-master-card__summary");
     body.append(badge, name, meta);
     if (summary.textContent) body.append(summary);
-    body.append(text("span", "Profil megtekintése", "hu-master-card__link"));
+    if (record.kind === "platform") {
+      const preview = text("span","","hu-master-card__public-preview");
+      for (const [label,value] of [["Telefon",record.phone],["E-mail",record.email],["Weboldal",record.website]]) {
+        if (value) preview.append(text("span",`${label}: ${value}`));
+      }
+      if (preview.childElementCount) body.append(preview);
+    }
+    body.append(text("span", record.kind === "platform" ? "Teljes hirdetés megnyitása" : "Profil megtekintése", "hu-master-card__link"));
     trigger.append(body);
     trigger.addEventListener("click", () => window.HuPublicRepair.openMaster(record));
     article.append(trigger);
@@ -201,17 +214,19 @@
     returnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const d = document.createElement("dialog");
     d.className = "hu-master-dialog";
+    const logo = record.kind === "platform" || record.imageType === "logo";
+    if (logo) d.classList.add("hu-master-dialog--logo");
     d.setAttribute("aria-labelledby", "hu-master-dialog-title");
     const shell = text("div", "", "hu-master-dialog__shell");
     const close = text("button", "Bezárás", "hu-master-dialog__close");
     close.type = "button"; close.setAttribute("aria-label", "Profil bezárása"); close.addEventListener("click", closeDialog);
-    const kind = text("p", record.kind === "platform" ? "Szakmester saját céges hirdetése" : "Jóváhagyott szakember", "hu-master-dialog__eyebrow");
+    const kind = text("p", record.kind === "platform" ? "Szakmester saját céges hirdetése" : record.kind === "worker" ? "Jóváhagyott munkakereső" : "Jóváhagyott szakember", "hu-master-dialog__eyebrow");
     const title = text("h2", record.name || "Szakember", "hu-master-dialog__title");
     title.id = "hu-master-dialog-title";
     const hero = document.createElement("div"); hero.className = "hu-master-dialog__hero";
     if (safeUrl(record.imageUrl)) {
       const image = document.createElement("img");
-      image.src = safeUrl(record.imageUrl); image.alt = record.name ? `${record.name} bemutatkozó képe` : "";
+      image.src = safeUrl(record.imageUrl); image.alt = record.name ? `${record.name} ${logo ? "logója" : "bemutatkozó képe"}` : "";
       image.loading = "eager"; image.decoding = "async"; hero.append(image);
     }
     const identity = text("div", "", "hu-master-dialog__identity");
@@ -220,6 +235,27 @@
     const place = text("p", [record.city, record.county].filter(Boolean).join(", "), "hu-master-dialog__place");
     identity.append(category, place); hero.append(identity);
     const content = text("div", "", "hu-master-dialog__content");
+    const details = document.createElement("section");
+    details.append(text("h3","A hirdetés nyilvános adatai"));
+    const data = text("dl","","hu-master-dialog__data");
+    const fields = [
+      ["Név / cégnév",record.name],["Hirdetés címe",record.title],
+      ["Szakma / kategória",record.category],
+      ["Hirdetés megjelenési országa",record.publicationCountry],
+      [record.kind === "platform" ? "Megjelenési város" : "Település",record.city],
+      ["Megye",record.county],["Irányítószám",record.zip],
+      ["Webhely neve",record.domain],
+    ];
+    for (const [label,value] of fields) {
+      if (!value && record.kind !== "platform") continue;
+      data.append(text("dt",label),text("dd",value || "Nincs megadva nyilvános adat"));
+    }
+    if (record.approvedAt && Number.isFinite(Date.parse(record.approvedAt))) {
+      data.append(text("dt","Közzététel"),text("dd",new Date(record.approvedAt).toLocaleDateString("hu-HU")));
+    }
+    details.append(data);
+    if (record.kind === "platform") details.append(text("p","Ez a platform saját bemutatóhirdetése. A fenti mezők megmutatják a hirdetés felépítését; nem egy regisztrált szakmester adatai, és a megjelenési város nem igazolt céges székhely.","hu-master-dialog__demo-note"));
+    if (data.childElementCount) content.append(details);
     if (record.description) {
       const section = document.createElement("section");
       section.append(text("h3", "Bemutatkozás"), text("p", record.description));
@@ -242,6 +278,11 @@
     shareButton.type = "button";
     shareButton.addEventListener("click", () => share({ title: record.name, text: `${record.name || "Szakember"} – ${record.category || "Szakember"}${record.city ? `, ${record.city}` : ""}`, url: canonicalUrl(record) }, shareButton));
     actions.append(shareButton);
+    const signup = safeUrl(record.signupUrl);
+    if (record.kind === "platform" && signup) {
+      const link = text("a","Csatlakozás / saját hirdetés készítése","hu-button hu-button--signup");
+      link.href = signup; actions.append(link);
+    }
     shell.append(close, hero);
     if (content.childElementCount) shell.append(content);
     shell.append(actions); d.append(shell); document.body.append(d); dialog = d;
@@ -257,7 +298,7 @@
     return rows.slice().sort((a, b) => (Date.parse(b.approvedAt || "") || 0) - (Date.parse(a.approvedAt || "") || 0));
   }
   function homeTarget() {
-    return document.querySelector("[data-testid='home-master-slots'],[data-testid='status-home-top-empty']");
+    return document.querySelector("[data-testid='home-master-slots'],[data-testid='status-home-top-empty'],[data-testid='home-master-placeholder-0']");
   }
   function searchTarget() {
     const main = document.querySelector("main[data-independent-master-filter],main.master-search,[data-independent-master-filter]");
@@ -370,7 +411,7 @@
     if (layout) {
       layout.dataset.huPublicHomeLayout = "true";
       for (const heading of layout.querySelectorAll("h2")) {
-        if (/top\s*6\s*szakmester/i.test(heading.textContent.trim())) changeLabel(heading, "Legutóbbi 8 hirdetés");
+        if (/top\s*6\s*szakmester|legutóbbi 8 hirdetés/i.test(heading.textContent.trim())) changeLabel(heading, "Legújabb 8 szakmesterhirdetés");
       }
       for (const kicker of layout.querySelectorAll(".editorial-kicker")) {
         if (/kiemelt mesterek/i.test(kicker.textContent.trim())) changeLabel(kicker, "Friss hirdetések");
@@ -516,8 +557,12 @@
   window.setInterval(() => { if (!document.hidden && (isHome() || isSearch())) load(true); }, 60000);
   const styles = document.createElement("link");
   styles.rel = "stylesheet";
-  styles.href = script?.dataset.styles || new URL("./public.css", script?.src || location.href).href;
-  styles.dataset.huPublicRepairCss = "1"; document.head.append(styles);
+  const styleUrl = new URL("../css/hu-public-repair.css", script?.src || location.href);
+  const styleVersion = script?.src && new URL(script.src).searchParams.get("v");
+  if (styleVersion) styleUrl.searchParams.set("v",styleVersion);
+  styles.href = script?.dataset.styles || styleUrl.href;
+  styles.dataset.huPublicRepairCss = "1";
+  if (![...document.querySelectorAll('link[rel="stylesheet"]')].some(link=>link.href===styles.href)) document.head.append(styles);
   lastContext = contextSignature();
   load();
 })();

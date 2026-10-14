@@ -32,6 +32,12 @@ azonosíthat valakit, ezért teljes anonimitást ne ígérj feltétel nélkül.
 
 ## Kép és kapcsolattartás
 
+A szakmester.hu főoldalán külön jelenjen meg a 8 legújabb szakmesterhirdetés és a 8 legújabb munkakeresői hirdetés.
+
+**Why:** A tulajdonos mindkét nyolcas főoldali megjelenés hiányát kifogásolta; a munkakeresői hirdetés nem a Munkabörze munkafeladata.
+
+**How to apply:** A legújabb nyilvános hirdetéseket mutasd, ne értékelés szerinti Top-listát. Kevesebb jóváhagyott hirdetés esetén ne töltsd ki a keretet kitalált emberekkel vagy promóciós mintaportrékkal.
+
 A hirdetési részben ismét külön választható saját fénykép vagy a
 33 arcikon egyike; a saját fotó itt sem kötelező. A felhasználó adja meg,
 hogy telefonon, e-mailen, WhatsAppon vagy Viberen várja a megkeresést.

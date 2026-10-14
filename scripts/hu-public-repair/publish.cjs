@@ -7,7 +7,7 @@ const {connect,read,sha} = require("../daily-tips/remote.cjs");
 const root = "/szakmester.hu/public_html";
 const local = "artifacts/szakmester/public";
 const baseline = "generated-artifacts/hu-public-repair/baseline";
-const uiVersion = "hu-repair-3";
+const uiVersion = "hu-repair-9";
 const files = new Map();
 function tagAttribute(tag, key) { return tag.match(new RegExp("\\b"+key+"=[\"']([^\"']+)[\"']", "i"))?.[1]; }
 async function stageUi() {
@@ -21,6 +21,7 @@ async function stageUi() {
   files.set("data/hu-public-postcodes.json",postcodeBytes);
   for (const [source, destination] of [
     ["public.js","js/hu-public-repair.js"],["public.css","css/hu-public-repair.css"],
+    ["home-workers.js","js/hu-home-workers.js"],
     ["tips.js","js/hu-tips-repair.js"],["tips.css","css/hu-tips-repair.css"],
     ["admin.js","js/hu-masters-admin.js"],["admin.css","css/hu-masters-admin.css"],
   ]) {
@@ -33,10 +34,12 @@ async function stageUi() {
     "php/platform-ad-invoices.php","admin/hu-masters-overview.php"]) files.set(name,await fs.readFile(local+"/"+name));
 }
 function patchPublic(text) {
-  if(text.includes('data-hu-public-repair-entry')) return text;
-  text=text.replace("</head>",'<link rel="stylesheet" href="/css/hu-public-repair.css?v=hu-repair-2"><link rel="stylesheet" href="/css/hu-tips-repair.css?v=hu-repair-2"></head>');
-  text=text.replace("</body>",'<script defer data-hu-public-repair-entry src="/js/hu-public-repair.js?v=hu-repair-2"></script><script defer src="/js/hu-tips-repair.js?v=hu-repair-2"></script></body>');
-  return text.replaceAll("hu-repair-2",uiVersion);
+  if(!text.includes('data-hu-public-repair-entry')) {
+    text=text.replace("</head>",'<link rel="stylesheet" href="/css/hu-public-repair.css?v=hu-repair-2"><link rel="stylesheet" href="/css/hu-tips-repair.css?v=hu-repair-2"></head>');
+    text=text.replace("</body>",'<script defer data-hu-public-repair-entry src="/js/hu-public-repair.js?v=hu-repair-2"></script><script defer src="/js/hu-tips-repair.js?v=hu-repair-2"></script></body>');
+  }
+  if(!text.includes('data-hu-home-workers-entry')) text=text.replace("</body>",'<script defer data-hu-home-workers-entry src="/js/hu-home-workers.js?v='+uiVersion+'"></script></body>');
+  return text.replace(/((?:hu-public-repair|hu-tips-repair|hu-home-workers)\.(?:js|css))\?v=hu-repair-\d+/g,"$1?v="+uiVersion);
 }
 function patchAdmin(text) {
   if(text.includes("hu-masters-overview.php")) return text;
@@ -68,6 +71,12 @@ async function main() {
     const oldAdName="services/platform-category-ads/ui/public.js";
     const oldAd=await fs.readFile(baseline+"/"+oldAdName);
     const guard=`
+function huRepairBlocksCategory(country){
+  if(country!=="hu" || !(/^(www\\.)?szakmester\\.hu$/i.test(location.hostname) || artifactBase==="/szakmester"))return false;
+  let path=currentRoute().path;
+  if(artifactBase && path.startsWith(artifactBase+"/"))path=path.slice(artifactBase.length);
+  return /^\\/(?:szakember-kategoria(?:[-/]|$)|szakmak-leirasa(?:\\/|$)|kategoria(?:[-/]|$)|kategoriak(?:\\/|$)|szakmaleiras(?:\\/|$))/i.test(path);
+}
 if(/^(www\\.)?szakmester\\.hu$/i.test(location.hostname)){
   if(!document.querySelector("script[data-hu-public-repair-entry]")){
     for(const source of ["/css/hu-public-repair.css?v=hu-repair-2","/css/hu-tips-repair.css?v=hu-repair-2"]){
@@ -75,6 +84,7 @@ if(/^(www\\.)?szakmester\\.hu$/i.test(location.hostname)){
     }
     const repair=document.createElement("script");repair.src="/js/hu-public-repair.js?v=hu-repair-2";repair.dataset.huPublicRepairEntry="1";document.head.append(repair);
     const tips=document.createElement("script");tips.src="/js/hu-tips-repair.js?v=hu-repair-2";document.head.append(tips);
+    const workers=document.createElement("script");workers.src="/js/hu-home-workers.js?v=hu-repair-2";workers.dataset.huHomeWorkersEntry="1";document.head.append(workers);
   }
 }
 `;
@@ -84,6 +94,7 @@ if(/^(www\\.)?szakmester\\.hu$/i.test(location.hostname)){
     const renderHook="function render(records, country, key) {";
     if(!adText.includes(renderHook))throw Error("LEGACY_RENDER_HOOK_NOT_FOUND");
     const renderGuard=`
+      if(huRepairBlocksCategory(country)){removeOwned();return;}
       if(country==="hu" && /^(www\\.)?szakmester\\.hu$/i.test(location.hostname)){
         const path=currentRoute().path;
         if(isHomeRoute(path)||/^\\/szakmesterek/.test(path)){
@@ -93,8 +104,17 @@ if(/^(www\\.)?szakmester\\.hu$/i.test(location.hostname)){
         }
       }
     `;
-    const compatibleAd=(adText.slice(0,insertion+13)+guard+adText.slice(insertion+13))
+    const loadHook="const route = currentRoute();";
+    const loadStart=adText.indexOf("async function load(force = false)");
+    if(loadStart<0 || adText.indexOf(loadHook,loadStart)<0)throw Error("LEGACY_LOAD_HOOK_NOT_FOUND");
+    const loadGuard=`
+    if(huRepairBlocksCategory(country)){
+      requestController?.abort();requestController=null;removeOwned();return;
+    }`;
+    let compatibleAd=(adText.slice(0,insertion+13)+guard+adText.slice(insertion+13))
       .replace(renderHook,renderHook+renderGuard).replaceAll("hu-repair-2",uiVersion);
+    const routeHookIndex=compatibleAd.indexOf(loadHook,compatibleAd.indexOf("async function load(force = false)"));
+    compatibleAd=compatibleAd.slice(0,routeHookIndex+loadHook.length)+loadGuard+compatibleAd.slice(routeHookIndex+loadHook.length);
     await fs.mkdir(path.dirname(local+"/"+oldAdName),{recursive:true});
     await fs.writeFile(local+"/"+oldAdName,compatibleAd);
     files.set(oldAdName,Buffer.from(compatibleAd));

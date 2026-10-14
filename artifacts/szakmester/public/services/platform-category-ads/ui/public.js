@@ -1,13 +1,20 @@
 /* Szakmester platform category ads. Include on public pages after the page bundle. */
 (() => {
   "use strict";
+function huRepairBlocksCategory(country){
+  if(country!=="hu" || !(/^(www\.)?szakmester\.hu$/i.test(location.hostname) || artifactBase==="/szakmester"))return false;
+  let path=currentRoute().path;
+  if(artifactBase && path.startsWith(artifactBase+"/"))path=path.slice(artifactBase.length);
+  return /^\/(?:szakember-kategoria(?:[-/]|$)|szakmak-leirasa(?:\/|$)|kategoria(?:[-/]|$)|kategoriak(?:\/|$)|szakmaleiras(?:\/|$))/i.test(path);
+}
 if(/^(www\.)?szakmester\.hu$/i.test(location.hostname)){
   if(!document.querySelector("script[data-hu-public-repair-entry]")){
-    for(const source of ["/css/hu-public-repair.css?v=hu-repair-3","/css/hu-tips-repair.css?v=hu-repair-3"]){
+    for(const source of ["/css/hu-public-repair.css?v=hu-repair-9","/css/hu-tips-repair.css?v=hu-repair-9"]){
       const style=document.createElement("link");style.rel="stylesheet";style.href=source;document.head.append(style);
     }
-    const repair=document.createElement("script");repair.src="/js/hu-public-repair.js?v=hu-repair-3";repair.dataset.huPublicRepairEntry="1";document.head.append(repair);
-    const tips=document.createElement("script");tips.src="/js/hu-tips-repair.js?v=hu-repair-3";document.head.append(tips);
+    const repair=document.createElement("script");repair.src="/js/hu-public-repair.js?v=hu-repair-9";repair.dataset.huPublicRepairEntry="1";document.head.append(repair);
+    const tips=document.createElement("script");tips.src="/js/hu-tips-repair.js?v=hu-repair-9";document.head.append(tips);
+    const workers=document.createElement("script");workers.src="/js/hu-home-workers.js?v=hu-repair-9";workers.dataset.huHomeWorkersEntry="1";document.head.append(workers);
   }
 }
 
@@ -405,6 +412,7 @@ if(/^(www\.)?szakmester\.hu$/i.test(location.hostname)){
   }
 
   function render(records, country, key) {
+      if(huRepairBlocksCategory(country)){removeOwned();return;}
       if(country==="hu" && /^(www\.)?szakmester\.hu$/i.test(location.hostname)){
         const path=currentRoute().path;
         if(isHomeRoute(path)||/^\/szakmesterek/.test(path)){
@@ -452,6 +460,9 @@ if(/^(www\.)?szakmester\.hu$/i.test(location.hostname)){
     queued = false;
     const country = countryFromLocation();
     const route = currentRoute();
+    if(huRepairBlocksCategory(country)){
+      requestController?.abort();requestController=null;removeOwned();return;
+    }
     if (!country || isExcludedRoute(route.path)&&!isHomeRoute(route.path)) {
       requestController?.abort();
       requestController = null;

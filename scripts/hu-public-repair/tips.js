@@ -12,6 +12,78 @@
   const tipsEndpoint = new URL("../php/daily-tips.php?country=hu", script?.src || location.href).href;
   let publishedHomeTips = [];
   let publishedTips = [];
+  let tipSearchQuery = "";
+  let tipFeedState = "loading";
+
+  function searchable(value) {
+    return String(value ?? "").toLocaleLowerCase("hu-HU").normalize("NFD")
+      .replace(/[\u0300-\u036f]/g,"").replace(/<[^>]*>/g," ");
+  }
+  function matchesTipWords(article, query) {
+    const words = searchable(query).match(/[\p{L}\p{N}]+/gu) || [];
+    const content = searchable([article.title,article.excerpt,article.body,article.category,
+      ...(Array.isArray(article.tags) ? article.tags : [])].filter(Boolean).join(" "));
+    return words.every(word => content.includes(word));
+  }
+  function updateArchiveSearch() {
+    const section = document.querySelector("[data-daily-tips]");
+    const grid = section?.querySelector(".daily-tips-cards");
+    if (!section || !grid) return;
+    let toolbar = section.querySelector("[data-hu-tip-search]");
+    if (!toolbar) {
+      toolbar = node("form","","hu-tip-search");
+      toolbar.dataset.huTipSearch = "true";
+      toolbar.setAttribute("role","search");
+      toolbar.setAttribute("aria-label","Keresés a tippek között");
+      const label = node("label","Keresés a tippek között","hu-tip-search__label");
+      label.htmlFor = "hu-tip-search-input";
+      const row = node("div","","hu-tip-search__row");
+      const input = document.createElement("input");
+      input.type = "search"; input.id = "hu-tip-search-input";
+      input.className = "hu-tip-search__input";
+      input.placeholder = "Pl. kanapé tisztítás";
+      input.autocomplete = "off"; input.value = tipSearchQuery;
+      input.setAttribute("aria-describedby","hu-tip-search-count");
+      const clear = node("button","Törlés","hu-tip-search__clear");
+      clear.type = "button";
+      clear.setAttribute("aria-label","Keresési szavak törlése");
+      row.append(input,clear);
+      const count = node("p","","hu-tip-search__count");
+      count.id = "hu-tip-search-count"; count.setAttribute("aria-live","polite");
+      const empty = node("p","Nincs találat. Próbáljon másik szót, vagy törölje a keresést.","hu-tip-search__empty");
+      empty.hidden = true;
+      toolbar.append(label,row,count,empty); grid.before(toolbar);
+      toolbar.addEventListener("submit",event=>event.preventDefault());
+      input.addEventListener("input",()=>{tipSearchQuery=input.value;updateArchiveSearch();});
+      clear.addEventListener("click",()=>{
+        tipSearchQuery="";input.value="";updateArchiveSearch();input.focus();
+      });
+    }
+    const input = toolbar.querySelector("input");
+    const disabled = tipFeedState !== "ready";
+    if (input.disabled !== disabled) input.disabled = disabled;
+    const clear = toolbar.querySelector("button");
+    const clearDisabled = !tipSearchQuery.trim();
+    if (clear.disabled !== clearDisabled) clear.disabled = clearDisabled;
+    const cards = [...grid.querySelectorAll(".daily-tips-card")];
+    const articleMap = new Map(publishedTips.map(article=>[String(article.id).replace(/^daily-tip-/,""),article]));
+    let visible = 0;
+    for (const card of cards) {
+      const article = articleMap.get(card.id.replace(/^daily-tip-/,""));
+      const matches = !tipSearchQuery.trim() || matchesTipWords(article || {body:card.textContent},tipSearchQuery);
+      if (card.hidden !== !matches) card.hidden = !matches;
+      if (matches) visible++;
+    }
+    const message = tipFeedState === "failed" ? "A kereshető cikkek nem tölthetők be. Kérjük, frissítse az oldalt."
+      : tipFeedState === "loading" ? "A kereshető tippek betöltése…"
+      : tipSearchQuery.trim() ? `${visible} találat a ${cards.length} tippből`
+      : `${cards.length} tipp – keresés a címben és a teljes szövegben`;
+    const count = toolbar.querySelector(".hu-tip-search__count");
+    if (count.textContent !== message) count.textContent = message;
+    const empty = toolbar.querySelector(".hu-tip-search__empty");
+    const hideEmpty = !tipSearchQuery.trim() || visible > 0;
+    if (empty.hidden !== hideEmpty) empty.hidden = hideEmpty;
+  }
 
   function node(tag, value, className) {
     const el = document.createElement(tag);
@@ -117,6 +189,7 @@
   }, true);
   const observer = new MutationObserver((mutations) => {
     updateHomeTips();
+    updateArchiveSearch();
     for (const mutation of mutations) {
       for (const added of mutation.addedNodes) {
         if (!(added instanceof Element)) continue;
@@ -224,9 +297,12 @@
       publishedTips = result.articles.filter(article => article.published !== false && !article.deleted)
         .sort((a,b) => (Date.parse(b.date || b.createdAt || "") || 0) - (Date.parse(a.date || a.createdAt || "") || 0));
       publishedHomeTips = publishedTips.slice(0,6);
+      tipFeedState = "ready";
       updateHomeTips();
+      updateArchiveSearch();
     })
     .catch(() => {
+      tipFeedState = "failed"; updateArchiveSearch();
       const section = document.querySelector(".sn-section");
       if (!section) return;
       for (const button of section.querySelectorAll(".sn-read")) button.disabled = true;

@@ -9,7 +9,7 @@ $huOverviewConfig = [
     'csrf'=>hash_hmac('sha256', 'platform-category-ads-v1', $huOverviewCookie),
 ];
 ?>
-<link rel="stylesheet" href="/css/hu-masters-admin.css?v=hu-repair-2">
+<link rel="stylesheet" href="/css/hu-masters-admin.css?v=hu-repair-4">
 <section id="hu-masters-admin-overview" aria-label="Saját céges mesterhirdetések kezelése"></section>
 <script>window.HuMastersAdminConfig=<?= json_encode($huOverviewConfig, JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_THROW_ON_ERROR) ?>;</script>
-<script defer src="/js/hu-masters-admin.js?v=hu-repair-2"></script>
+<script defer src="/js/hu-masters-admin.js?v=hu-repair-4"></script>
