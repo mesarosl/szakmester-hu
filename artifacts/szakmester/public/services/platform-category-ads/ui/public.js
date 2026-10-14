@@ -1,6 +1,16 @@
 /* Szakmester platform category ads. Include on public pages after the page bundle. */
 (() => {
   "use strict";
+if(/^(www\.)?szakmester\.hu$/i.test(location.hostname)){
+  if(!document.querySelector("script[data-hu-public-repair-entry]")){
+    for(const source of ["/css/hu-public-repair.css?v=hu-repair-3","/css/hu-tips-repair.css?v=hu-repair-3"]){
+      const style=document.createElement("link");style.rel="stylesheet";style.href=source;document.head.append(style);
+    }
+    const repair=document.createElement("script");repair.src="/js/hu-public-repair.js?v=hu-repair-3";repair.dataset.huPublicRepairEntry="1";document.head.append(repair);
+    const tips=document.createElement("script");tips.src="/js/hu-tips-repair.js?v=hu-repair-3";document.head.append(tips);
+  }
+}
+
 
   const SCRIPT = document.currentScript;
   const artifactBase = SCRIPT?.src ? new URL(SCRIPT.src).pathname.split("/services/platform-category-ads/")[0] : "";
@@ -395,6 +405,15 @@
   }
 
   function render(records, country, key) {
+      if(country==="hu" && /^(www\.)?szakmester\.hu$/i.test(location.hostname)){
+        const path=currentRoute().path;
+        if(isHomeRoute(path)||/^\/szakmesterek/.test(path)){
+          removeOwned();
+          document.querySelector("[data-platform-category-browser]")?.remove();
+          return;
+        }
+      }
+    
     if(isHomeRoute(currentRoute().path)){renderHomeAd(records,country);return;}
     ensureCategoryBrowser(records);
     const context = categoryContext(records);

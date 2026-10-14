@@ -34,7 +34,9 @@ function platformInvoiceCentralSend(string $root,string $country,array $spec): a
     if(!preg_match('/^PADS-'.strtoupper($country).'-[CS]-[0-9]+(?:-CYR)?$/D',$spec['id']??''))throw new InvalidArgumentException('INVOICE_COUNTRY_SCOPE');
     $pdf=platformInvoicePdf($spec['pdf']??'');$email=$spec['customerEmail']??'';
     if(!is_string($email)||!filter_var($email,FILTER_VALIDATE_EMAIL)||strlen($email)>254||preg_match('/[\r\n]/',$email))throw new InvalidArgumentException('Érvényes megrendelői e-mail szükséges.');
-    $requestKey=hash('sha256',$country."\0".$spec['id']."\0".hash('sha256',$pdf)."\0".$email);
+    $ownerEmail=$spec['ownerEmail']??'szamla@szakmester.hu';
+    if(!is_string($ownerEmail)||!filter_var($ownerEmail,FILTER_VALIDATE_EMAIL)||strlen($ownerEmail)>254||preg_match('/[\r\n]/',$ownerEmail))throw new InvalidArgumentException('Érvényes tulajdonosi e-mail szükséges.');
+    $requestKey=hash('sha256',$country."\0".$spec['id']."\0".hash('sha256',$pdf)."\0".$email."\0".$ownerEmail);
     $dir=platformInvoiceDir($root);$path=$dir.'/dispatch-'.$requestKey.'.json';
     $lock=fopen($path.'.lock','c+b');if(!$lock||!flock($lock,LOCK_EX))throw new RuntimeException('INVOICE_BUSY');
     try{
@@ -47,7 +49,7 @@ function platformInvoiceCentralSend(string $root,string $country,array $spec): a
         catch(Throwable $e){throw new PlatformInvoiceNotSent($e instanceof InvalidArgumentException?$e->getMessage():'A központi számlaküldő még nincs teljesen bekötve.');}
         platformInvoiceWrite($path,['status'=>'sending','country'=>$country,'id'=>$spec['id'],'at'=>gmdate('c')]);
         try{
-            $sender(['to'=>$email,'cc'=>'szamla@szakmester.hu','subject'=>strtoupper($country).' – Számla / Invoice – '.$spec['id'],
+            $sender(['to'=>$email,'cc'=>$ownerEmail,'subject'=>strtoupper($country).' – Számla / Invoice – '.$spec['id'],
                 'body'=>"A csatolt számla / Attached invoice.\nHirdetés / Advertisement: ".$spec['id']."\nA csatolmány a főadmin által feltöltött eredeti dokumentum.\n",
                 'attachments'=>[['path'=>$attachment,'name'=>'invoice-'.$spec['id'].'.pdf']]]);
         }catch(AdriaInvoiceNotSent $e){platformInvoiceWrite($path,['status'=>'failed','country'=>$country,'id'=>$spec['id']]);throw $e;}
@@ -63,14 +65,31 @@ function platformInvoiceAction(string $root,string $country,array $input,array $
     $lock=fopen($path.'.lock','c+b');if(!$lock||!flock($lock,LOCK_EX))throw new RuntimeException('INVOICE_BUSY');
     try{
         $meta=platformInvoiceMeta($root,$id);
+        if($operation==='notify-owner'){
+            if($country!=='hu')throw new InvalidArgumentException('COUNTRY_SCOPE');
+            $email=$input['ownerEmail']??$meta['ownerEmail']??'szamla@szakmester.hu';
+            if(!is_string($email)||!filter_var($email,FILTER_VALIDATE_EMAIL)||strlen($email)>254||preg_match('/[\r\n]/',$email))throw new InvalidArgumentException('Érvényes tulajdonosi e-mail szükséges.');
+            require_once __DIR__.'/email-registration-mailer.php';
+            $body="Számlázási/adminisztrációs összefoglaló – ez nem kiállított számla.\n".
+                "Hirdetés: ".$id."\nCím: ".($row['title']??'')."\nSzakma: ".($row['categoryName']??'').
+                "\nKezdet: ".($row['advertisingStartAt']??'Nincs beállítva')."\nVége: ".($row['advertisingEndAt']??'Nincs beállítva').
+                "\nFizetés állapota: ".($row['paymentStatus']??'Nincs rögzítve')."\nSzámla állapota: ".($meta['status']??'Nincs feltöltött számla').
+                "\nÜgyfél e-mail: ".($meta['customerEmail']??'Nincs megadva')."\n\nSaját céges platformhirdetés; ez az üzenet nem hoz létre fizetési kötelezettséget.";
+            if(!emailRegistrationSend(['brand'=>'Szakmester.hu'],$email,'Szakmester.hu – számlázási adatok – '.$id,$body))throw new PlatformInvoiceNotSent('Az SMTP nem igazolta az adatküldést.');
+            $meta['ownerEmail']=$email;$meta['ownerNotificationAt']=gmdate('c');
+            platformInvoiceWrite($path,$meta);
+            return ['ok'=>true,'country'=>$country,'id'=>$id,'ownerNotificationStatus'=>'accepted','invoice'=>$meta];
+        }
         if($operation==='upload'){
             $pdf=platformInvoicePdf($input['pdf']??'');$email=trim($input['customerEmail']??'');
+            $ownerEmail=$input['ownerEmail']??$meta['ownerEmail']??'szamla@szakmester.hu';
+            if(!is_string($ownerEmail)||!filter_var($ownerEmail,FILTER_VALIDATE_EMAIL)||strlen($ownerEmail)>254||preg_match('/[\r\n]/',$ownerEmail))throw new InvalidArgumentException('Érvényes tulajdonosi e-mail szükséges.');
             if(!filter_var($email,FILTER_VALIDATE_EMAIL)||strlen($email)>254||preg_match('/[\r\n]/',$email))throw new InvalidArgumentException('Érvényes megrendelői e-mail szükséges.');
             if(in_array($meta['status']??'',['sending','uncertain'],true))throw new InvalidArgumentException('A korábbi számlaküldés még nem tisztázott.');
             $file=hash('sha256',$id."\0".$pdf).'.pdf';
             if(file_put_contents($dir.'/'.$file,$pdf,LOCK_EX)!==strlen($pdf))throw new RuntimeException('INVOICE_WRITE');chmod($dir.'/'.$file,0600);
-            $same=($meta['file']??'')===$file&&($meta['customerEmail']??'')===$email;
-            if(!$same)$meta=['status'=>'ready','file'=>$file,'customerEmail'=>$email,'uploadedAt'=>gmdate('c'),'hash'=>hash('sha256',$pdf)];
+            $same=($meta['file']??'')===$file&&($meta['customerEmail']??'')===$email&&($meta['ownerEmail']??'szamla@szakmester.hu')===$ownerEmail;
+            if(!$same)$meta=['status'=>'ready','file'=>$file,'customerEmail'=>$email,'ownerEmail'=>$ownerEmail,'uploadedAt'=>gmdate('c'),'hash'=>hash('sha256',$pdf)];
             platformInvoiceWrite($path,$meta);return ['ok'=>true,'invoice'=>$meta];
         }
         if(!is_string($meta['file']??null)||!preg_match('/^[a-f0-9]{64}\.pdf$/D',$meta['file'])||is_link($dir.'/'.$meta['file'])||!is_file($dir.'/'.$meta['file']))throw new InvalidArgumentException('Még nincs feltöltött számla ehhez a hirdetéshez.');
@@ -80,7 +99,7 @@ function platformInvoiceAction(string $root,string $country,array $input,array $
         if(($row['status']??'')!=='approved')throw new InvalidArgumentException('Csak elfogadott hirdetés számlája küldhető.');
         if(($meta['status']??'')==='accepted')return ['ok'=>true,'invoice'=>$meta,'alreadySent'=>true];
         if(in_array($meta['status']??'',['sending','uncertain'],true))throw new InvalidArgumentException('Bizonytalan korábbi küldés; kézi ellenőrzés szükséges.');
-        $spec=['id'=>$id,'pdf'=>base64_encode($pdf),'customerEmail'=>$meta['customerEmail']];
+        $spec=['id'=>$id,'pdf'=>base64_encode($pdf),'customerEmail'=>$meta['customerEmail'],'ownerEmail'=>$meta['ownerEmail']??'szamla@szakmester.hu'];
         $meta['status']='sending';platformInvoiceWrite($path,$meta);
         try{
             if(is_file($root.'/admin-data/adriagroup-nexus/owner.php'))$result=platformInvoiceCentralSend($root,$country,$spec);

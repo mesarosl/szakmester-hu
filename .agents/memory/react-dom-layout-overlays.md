@@ -5,9 +5,9 @@ description: A régi éles React-bundle által kezelt elemek áthelyezése telje
 
 Utólagos publikus JavaScript ne helyezzen át React által kezelt DOM-elemet másik szülőbe. Saját, nem React által létrehozott elemek mozgathatók; interaktív React-elemekhez inkább a komponens forrását vagy szülőn belüli CSS-sorrendet használd.
 
-Az új React-előnézet önmagában nem igazolja az éles, régi bundle fölé helyezett publikus megjelenítési réteget. Külön ellenőrizd az éles DOM-on a hideg betöltést és a belső navigációt. Az azonnali MutationObserver saját beszúrásaira is reagál; a saját widget felismerése és tényleges beszúrási helye legyen következetes, hogy ne indítson újramontírozási hurkot.
+Az új React-előnézet önmagában nem igazolja az éles, régi bundle fölé helyezett publikus megjelenítési réteget. Külön ellenőrizd az éles DOM-on a hideg betöltést és a belső navigációt. Az azonnali MutationObserver saját beszúrásaira is reagál; a saját widget felismerése és tényleges beszúrási helye legyen következetes, hogy ne indítson újramontírozási hurkot. Változatlan adat és szűrés mellett a saját kártyák csomópontjai is maradjanak változatlanok, ne csak a React-szülő.
 
-**Why:** Az új komponens az előnézetben megkerülte a publikus kompatibilitási renderert. Az éles cím elé helyezett badge miatt a renderer saját elhelyezési ellenőrzése hibás volt, és minden saját DOM-változása új beszúrást indított.
+**Why:** Az új komponens az előnézetben megkerülte a publikus kompatibilitási renderert. Az éles cím elé helyezett badge miatt a renderer saját elhelyezési ellenőrzése hibás volt, és minden saját DOM-változása új beszúrást indított. Máskor a kártyák és képek helyesen látszottak, de a kattintás alatt újra létrejövő csomópontok miatt az adatlap nem nyílt meg.
 
 **How to apply:** Legacy és modern megjelenítés együttes támogatásakor mindkét tényleges útvonalon ellenőrizz; a statikus szintaxis- és típusellenőrzés nem bizonyítja a megfigyelők idempotenciáját.
 
@@ -37,3 +37,23 @@ megmarad, ezért később a korábbi CSS-verziót is beszúrhatja. A helyi kompo
 **How to apply:** Kompatibilitási javításnál a saját, egyértelműen jelölt
 komponens-stíluslapok késői betöltését is igazítsd a jóváhagyott verzióhoz;
 ne módosíts általánosan minden stíluslapot és ne helyezd át a React DOM-elemeit.
+
+## Szűrőtörlés és a régi URL-paraméterek
+
+A jelenlévő keresővezérlő üres értéke is tényleges felhasználói választás. Ne írd felül korábbi URL-paraméterrel pusztán azért, mert üres.
+
+**Why:** Az éles szűrőtörlés visszaállította a szakma- és megyeválasztót, de a kompatibilitási réteg tovább használta a korábbi szakma-paramétert, ezért a találatok nem álltak vissza.
+
+**How to apply:** A vezérlő hiányát különítsd el az üres választástól; útvonalparaméter csak hiányzó vezérlő pótlása legyen. Az ellenőrzésben a visszaállított mezők mellett a tényleges találatokat is vizsgáld.
+
+Egy régi modul teljes inicializálását ne állítsd le csupán egy helyettesített megjelenítés miatt.
+
+**Why:** Ugyanaz a régi modul más oldalakon hirdetéseket és közös mobilnavigációt is telepíthet; a főoldali duplikáció eltüntetése ezek elvesztését nem indokolja.
+
+**How to apply:** A helyettesített oldalszakasz megjelenítését korlátozd, a többi inicializálást és belső navigációs működést őrizd meg.
+
+Új adatlapgombnál ellenőrizd a régi, kapturáló regisztrációs kattintáskezelőket is; a gomb saját eseménykezelője önmagában nem garantálja a helyes megnyitást.
+
+**Why:** Az adatlapgomb látható volt és saját megnyitóval rendelkezett, mégis a régi kezelő regisztrációra navigált. A dokumentumszintű régi kezelés előtt, csak a saját gombokra korlátozott kezelés oldotta meg.
+
+**How to apply:** A tényleges éles gombra kattintva ellenőrizz, ne csak programból nyisd meg az ablakot. A saját elemek kivételét szűken tartsd; az eredeti navigáció és regisztráció többi eseményét ne tiltsd le.

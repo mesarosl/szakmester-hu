@@ -23,6 +23,34 @@ function platformAdImagePath(string $root,array $row): string {
     if(!is_string($name)||!preg_match('/^[a-z0-9_-]{10,240}\.webp$/D',$name))throw new RuntimeException('IMAGE_NAME');
     return $root.'/images/platform-category-ads/'.$name;
 }
+function platformAdPeriodActive(array $row, ?int $now=null): bool {
+    $now ??= time();
+    foreach (['advertisingStartAt', 'advertisingEndAt'] as $key) {
+        if (($row[$key] ?? '') === '') continue;
+        if (!is_string($row[$key]) || ($date = strtotime($row[$key])) === false) return false;
+        if ($key === 'advertisingStartAt' && $date > $now) return false;
+        if ($key === 'advertisingEndAt' && $date <= $now) return false;
+    }
+    return true;
+}
+function platformAdPeriodInput(array $input): array {
+    $result = [];
+    foreach (['advertisingStartAt', 'advertisingEndAt'] as $key) {
+        if (!array_key_exists($key, $input)) continue;
+        $value = $input[$key];
+        if (!is_string($value) || strlen($value) > 40) throw new InvalidArgumentException('INVALID_AD_PERIOD');
+        if ($value === '') { $result[$key] = ''; continue; }
+        if (!preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,3})?)?(?:Z|[+-]\d{2}:\d{2})$/D', $value)) throw new InvalidArgumentException('INVALID_AD_PERIOD');
+        try { $date = new DateTimeImmutable($value); } catch (Throwable $e) { throw new InvalidArgumentException('INVALID_AD_PERIOD'); }
+        if (DateTimeImmutable::getLastErrors() !== false || (int)$date->format('Y') < 2000 || (int)$date->format('Y') > 2100) throw new InvalidArgumentException('INVALID_AD_PERIOD');
+        $result[$key] = $date->format(DateTimeInterface::ATOM);
+    }
+    if (isset($input['paymentStatus'])) {
+        if (!in_array($input['paymentStatus'], ['pending','paid'], true)) throw new InvalidArgumentException('INVALID_PAYMENT_STATUS');
+        $result['paymentStatus'] = $input['paymentStatus'];
+    }
+    return $result;
+}
 function platformAdState(string $root,string $country): array {
     platformAdCountry($country);$data=platformAdRead($root);$records=[];$ready=0;$published=0;$errors=0;
     $generationFile=$root.'/admin-data/platform-category-ad-generation.json';$generation=[];
@@ -34,7 +62,7 @@ function platformAdState(string $root,string $country): array {
         $failure=$imageFailures[$row['id']]??null;
         $row['imageReady']=$imageReady;$row['mediaStatus']=$imageReady?'ready':($failure?'error':'pending');
         $row['invoice']=platformInvoiceMeta($root,$row['id']);
-        $row['publicStatus']=($row['status']??'')==='approved'&&$imageReady?'published':($row['status']??'prepared');
+        $row['publicStatus']=($row['status']??'')==='approved'&&$imageReady&&platformAdPeriodActive($row)?'published':(($row['status']??'')==='approved'?'scheduled-or-expired':($row['status']??'prepared'));
         $row['steps'][]=['step'=>'webp','status'=>$row['mediaStatus'],'at'=>$imageReady?gmdate('c',(int)filemtime($path)):($generation['at']??null),'detail'=>$failure&&!$imageReady?('Verified image request failed: '.$failure['error']):'WebP 80%; transparent original brand, resized to max 640 px.'];
         $row['steps'][]=['step'=>'publication','status'=>$row['publicStatus'],'at'=>null,'detail'=>'Own platform advertisement; never a member registration.'];
         if($imageReady)$ready++;
@@ -57,7 +85,8 @@ function platformAdSave(string $root,string $country,array $input,string $actor)
         throw new InvalidArgumentException('RECORD_NOT_FOUND');
     }
     foreach(['id','title','body','status','revision']as$key)if(!is_string($input[$key]??null))throw new InvalidArgumentException('INVALID_FIELD');
-    if(!in_array($input['status'],['approved','paused'],true)||mb_strlen(trim($input['title']))<3||mb_strlen($input['title'])>160||mb_strlen(trim($input['body']))<20||mb_strlen($input['body'])>6000||strpbrk($input['title'].$input['body'],'<>')!==false)throw new InvalidArgumentException('INVALID_CONTENT');
+    if(!in_array($input['status'],['approved','paused','rejected'],true)||mb_strlen(trim($input['title']))<3||mb_strlen($input['title'])>160||mb_strlen(trim($input['body']))<20||mb_strlen($input['body'])>6000||strpbrk($input['title'].$input['body'],'<>')!==false)throw new InvalidArgumentException('INVALID_CONTENT');
+    $period = platformAdPeriodInput($input);
     $lockPath=platformAdFile($root).'.lock';if(is_link($lockPath))throw new RuntimeException('LOCK_UNSAFE');
     $lock=fopen($lockPath,'c+b');if(!$lock||!flock($lock,LOCK_EX))throw new RuntimeException('STORE_BUSY');
     try{
@@ -65,6 +94,11 @@ function platformAdSave(string $root,string $country,array $input,string $actor)
         $found=false;
         foreach($data['records']as&$row){
             if(($row['id']??'')!==$input['id']||($row['country']??'')!==$country||($row['source']??'')!=='platform')continue;
+            $updated = array_merge($row, $period);
+            if (($updated['advertisingStartAt'] ?? '') !== '' && ($updated['advertisingEndAt'] ?? '') !== ''
+                && strtotime($updated['advertisingEndAt']) <= strtotime($updated['advertisingStartAt'])) throw new InvalidArgumentException('INVALID_AD_PERIOD');
+            foreach ($period as $field=>$value) $row[$field] = $value;
+            if ($input['status'] === 'approved' && empty($row['approvedAt'])) $row['approvedAt'] = gmdate('c');
             $row['title']=trim($input['title']);$row['body']=trim($input['body']);$row['status']=$input['status'];
             $row['updatedAt']=gmdate('c');$found=true;break;
         }unset($row);

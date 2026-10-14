@@ -1,0 +1,14 @@
+/* Daily-tip additions only; the legacy article body, images, and source styling remain intact. */
+.daily-tip-dialog.hu-tip-generated { width:min(760px,calc(100vw - 24px)); max-height:90dvh; overflow:auto; box-sizing:border-box; padding:clamp(18px,4vw,34px); border:1px solid #cbd7ce; border-radius:20px; background:#fffdf8; color:#203638; box-shadow:0 24px 80px rgba(19,38,37,.28); font:16px/1.7 system-ui,sans-serif; }
+.daily-tip-dialog.hu-tip-generated::backdrop { background:rgba(23,43,42,.66); backdrop-filter:blur(3px); }
+.daily-tip-dialog.hu-tip-generated h2 { color:#203638; font:700 clamp(26px,4vw,36px)/1.15 Georgia,"Times New Roman",serif; }
+.daily-tip-dialog.hu-tip-generated img { display:block; max-width:100%; max-height:440px; margin:12px auto 22px; border-radius:14px; object-fit:contain; }
+.hu-tip-share { clear:both; margin-top:24px; padding:18px 0 0; border-top:1px solid #d8dfd5; }
+.hu-tip-share__note { margin:0 0 12px; color:#617575; font-size:13px; line-height:1.55; }
+.hu-tip-share .hu-button--share { min-height:44px; padding:10px 16px; border:0; border-radius:10px; background:#246b63; color:#fffdf8; font:700 14px/1.2 system-ui,sans-serif; cursor:pointer; }
+.hu-tip-share .hu-button--share:focus-visible { outline:3px solid #b94f37; outline-offset:3px; }
+.hu-tip-share .hu-button--share:disabled { opacity:.55; cursor:not-allowed; }
+@media(max-width:600px) {
+  .daily-tip-dialog.hu-tip-generated { width:calc(100vw - 16px); max-height:92dvh; border-radius:16px; }
+  .hu-tip-share { margin-top:18px; }
+}

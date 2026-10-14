@@ -3586,6 +3586,7 @@ if ($action==='edit'||$action==='add'): ?>
 </div>
 <?php endif; ?>
 
+<?php if (in_array($tab, ['masters','platform-category-ads'], true) && isAdmin()) require __DIR__.'/hu-masters-overview.php'; ?>
 <?php if ($tab === 'masters' && isAdmin()) require dirname(__DIR__) . '/services/adriagroup/billing/panel.php'; ?>
 <?php
 // ══════════════════════════════════════════════════════════════════════════════
