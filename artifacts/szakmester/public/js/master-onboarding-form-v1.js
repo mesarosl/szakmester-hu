@@ -1,5 +1,8 @@
 (() => {
   "use strict";
+  // Private policy for this component's escaped templates, not a global/default policy.
+  const markupPolicy=(()=>{try{return window.trustedTypes?.createPolicy("szakmester-master-onboarding",{createHTML:value=>value});}catch{return null;}})();
+  const trustedMarkup=value=>markupPolicy?markupPolicy.createHTML(value):value;
 
   const scriptHasUrl = Boolean(document.currentScript && document.currentScript.src);
   const scriptUrl = scriptHasUrl ? document.currentScript.src : window.location.href;
@@ -21,7 +24,7 @@
     profi: { name: "Profi", categories: 6, countries: 3, description: "Magyarország és legfeljebb 3 további ország, legfeljebb 6 szakmakategória." },
     maximalista: { name: "Maximalista", categories: 12, countries: 12, description: "Magyarország és minden elérhető ország, legfeljebb 12 szakmakategória." },
   };
-  const FLOW = ["Azonosítás", "Vállalkozás", "Csomag", "Országok", "Média", "Áttekintés"];
+  const FLOW = ["Azonosítás", "Privát vállalkozási adatok", "Hirdetési adatok", "Képek", "Csomag", "Áttekintés"];
   const imageTypes = new Set(["image/jpeg", "image/png", "image/webp"]);
   const ADVERTISER_LANGUAGES = ["hu","de","ro","pl","nl","hr","sr","sl","bs","cnr","mk","it","en","tr","fr","es","pt","bg","el","da","uk","ru","ar"];
   const ADVERTISER_LEVELS = ["","none","A1","A2","B1","B2","C1","C2"];
@@ -59,7 +62,7 @@
   const blankListing = (country = "HU") => ({
     country, displayName: "", street: "", houseNumber: "", district: "", zip: "", city: "", address: "",
     phones: [""], whatsapp: "", viber: "", website: "", socials: { facebook: "", instagram: "", tiktok: "", youtube: "" },
-    workingHours: "", messageEmail: "", shortBio: "", longBio: "", categorySlugs: [], subcategories: [],
+    workingHours: "", messageEmail: "", messenger: "", googleConsent: false, googlePlaceUrl: "", publicAddress: "", shortBio: "", longBio: "", categorySlugs: [], subcategories: [],
     regionMode: "all", regions: [], province: "", mediaIds: [],
     businessRelationship: "domestic", foreignCompany: { companyName: "", taxNumber: "", address: "", phone: "" },
   });
@@ -174,12 +177,12 @@
         panel.className = "sm-advertiser-details";
         panel.style.cssText = "width:min(100% - 30px,920px);margin:-8px auto 34px;background:#fffefa;border:1px solid #d7d9dd;border-radius:16px;color:#203252;box-shadow:0 14px 34px rgba(22,39,67,.12)";
         panel.hidden = true;
-        panel.innerHTML = `<div class="sm-content">
-          <h2>Nyelvek és nyilvános elérhetőségek</h2>
-          <p class="sm-help">A telefonszám, WhatsApp, Viber vagy kifejezetten engedélyezett nyilvános e-mail-cím használható kapcsolattartásra. Mentéskor ezek privát jelentkezési piszkozatban maradnak; csak profilbeküldés és külön jóváhagyás után válhatnak nyilvánossá.</p>
+        panel.innerHTML = trustedMarkup(`<div class="sm-content">
+          <h2>A hirdetés nyilvános elérhetőségei és nyelvei</h2>
+          <p class="sm-help">Itt a hirdetéshez külön megadott adatokat szerkeszti. A hirdetésen kizárólag az itt megadott, közzétételre engedélyezett e-mail-cím jelenhet meg, nem a regisztrációs vagy számlázási e-mail. A telefonszám, WhatsApp és Viber is külön hirdetési elérhetőség. Mentéskor ezek privát piszkozatban maradnak; csak beküldés és külön jóváhagyás után válhatnak nyilvánossá.</p>
           <div data-sm-advertiser-editor></div>
           <p class="sm-help" data-sm-advertiser-fallback hidden>A nyelvi adatlap nem tölthető be. <a href="/advertiser-details.php?country=hu&amp;role=master" target="_blank" rel="noopener">Nyissa meg külön a részletes adatlapot</a>, majd térjen vissza a piszkozathoz.</p>
-        </div>`;
+        </div>`);
         this.insertAdjacentElement("afterend", panel);
         panel.querySelector(".sm-content").style.padding = "clamp(20px, 4vw, 40px) clamp(20px, 5vw, 48px)";
         panel.querySelector("h2").style.cssText = "margin:0 0 10px;font:800 clamp(21px,3vw,27px)/1.2 Manrope,sans-serif;letter-spacing:-.035em;color:#203252";
@@ -237,7 +240,7 @@
 
     updateAdvertiserDetailsPanel() {
       if (!this.advertiserDetailsPanel) return;
-      this.advertiserDetailsPanel.hidden = !(this.state.step === 1 && (this.state.account || this.state.preview));
+      this.advertiserDetailsPanel.hidden = !(this.state.step === 2 && (this.state.account || this.state.preview));
       const fallback = this.advertiserDetailsPanel.querySelector("[data-sm-advertiser-fallback]");
       if (fallback) fallback.hidden = !this.advertiserDetailsFailed;
     }
@@ -567,15 +570,13 @@
       if (this.state.step === 1) {
         const business = this.state.draft.business;
         const phoneOk = [business.whatsapp, business.viber, ...business.phones].some((item) => asText(item).trim());
-        const publicEmailOk = this.state.draft.advertiserDetails.contacts.some((contact) =>
-          contact.consent === true && ([contact.email,contact.phone,contact.whatsapp,contact.viber].some(value=>asText(value).trim()) || (Array.isArray(contact.social) && contact.social.length>0)));
-        if (!phoneOk && !publicEmailOk) {
-          this.state.error = "Adjon meg legalább egy vállalkozási telefonszámot, WhatsApp/Viber-számot, vagy külön hozzájárulással megjeleníthető nyilvános e-mail-címet.";
+        if (!phoneOk) {
+          this.state.error = "Adjon meg legalább egy privát vállalkozási telefonszámot vagy WhatsApp/Viber-számot. A hirdetés nyilvános elérhetőségeit a következő lépésben külön adhatja meg.";
           this.render();
           return;
         }
         if (!this.state.draft.terms.accepted) {
-          this.state.error = "A csomagválasztás előtt fogadja el a megjelenő felhasználási és szolgáltatási feltételeket.";
+          this.state.error = "A továbblépés előtt fogadja el a megjelenő felhasználási és szolgáltatási feltételeket.";
           this.render();
           this.querySelector("[data-terms-accepted]")?.focus();
           return;
@@ -587,7 +588,7 @@
         }
       }
 
-      if (this.state.step === 3) {
+      if (this.state.step === 2) {
         const result = this.validateListings();
         if (result) { this.state.error = result; this.render(); return; }
       }
@@ -627,7 +628,7 @@
       this.state.statusMessage = "";
       this.render();
       this.querySelector(".sm-card-top h2")?.focus();
-      if (this.state.step === 3) this.state.draft.listings.forEach((row) => row.categorySlugs.forEach((slug) => void this.loadSubcategories(slug)));
+      if (this.state.step === 2) this.state.draft.listings.forEach((row) => row.categorySlugs.forEach((slug) => void this.loadSubcategories(slug)));
     }
 
     dispatchAuthChange() {
@@ -1138,7 +1139,7 @@
         await this.loadSubcategories(slug);
       } else if (action === "edit-country") {
         this.state.activeCountry = button.dataset.country;
-        this.state.step = 3;
+        this.state.step = 2;
         this.state.error = "";
         this.render();
       } else if (action === "add-region") {
@@ -1184,7 +1185,7 @@
       const listingError = this.validateListings();
       if (listingError) {
         this.state.error = listingError;
-        this.state.step = 3;
+        this.state.step = 2;
         this.render();
         return;
       }
@@ -1253,8 +1254,8 @@
     }
 
     render() {
-      if (!this.state.ready) { this.innerHTML = this.renderStatus(); this.updateAdvertiserDetailsPanel(); return; }
-      this.innerHTML = this.renderApp();
+      if (!this.state.ready) { this.innerHTML = trustedMarkup(this.renderStatus()); this.updateAdvertiserDetailsPanel(); return; }
+      this.innerHTML = trustedMarkup(this.renderApp());
       this.updateAdvertiserDetailsPanel();
     }
 
@@ -1323,7 +1324,7 @@
         if (this.state.authMode === "reset-sent") return "Ellenőrizze az e-mailjét";
         return this.state.token ? "Fiók létrehozása" : this.state.emailSent ? "Ellenőrizze az e-mailjét" : "Kezdje az e-mail-címével";
       }
-      return ["", "Vállalkozási és számlázási adatok", "Válasszon csomagot", "Külön adatlap minden országhoz", "Képek és videó-hozzájárulás", "Piszkozat és kérelem áttekintése"][this.state.step];
+      return ["", "Privát vállalkozási és számlázási adatok", "A hirdetés külön megadott nyilvános adatai", "Képek és videó-hozzájárulás", "Válasszon csomagot", "Piszkozat és kérelem áttekintése"][this.state.step];
     }
 
     stepSubtitle() {
@@ -1333,15 +1334,15 @@
       if (this.state.step === 0 && this.state.authMode === "reset-sent") return "Ha a megadott címhez tartozik fiók, e-mailben elküldtük a további teendőket.";
       if (this.state.step === 0 && !this.state.token) return "A regisztrációs link egyszer használható és lejáró. A link megnyitása nem aktivál nyilvános profilt.";
       if (this.state.step === 0 && this.state.token) return "A levélben kapott hivatkozás igazolta az e-mail-címet. Adja meg az új fiók belépési adatait.";
-      return ["", "Ezek az adatok privát vállalkozási és számlázási adatok, nem kerülnek automatikusan az adatlapra. A feltételek elfogadása szükséges a csomagok megnyitásához.", "A csomagválasztás nem aktiválás. Ajándékkeret esetén kizárólag a Profi választható; minden csomagleírás megmarad.", "Válassza ki az elérhető országokat, majd adja meg minden adatlap saját címét, kategóriáit és nyelvi szövegét.", "A logó opcionális; legfeljebb 8 képet adhat meg. A platformos videóközzétételi hozzájárulások külön-külön állíthatók.", "A piszkozat mentése privát. Külön gombbal küldheti tulajdonosi ellenőrzésre; ez nem jelent automatikus jóváhagyást vagy aktiválást."][this.state.step];
+      return ["", "Ezek belső regisztrációs adatok. A regisztrációs és számlázási e-mail nem lesz automatikusan a hirdetés e-mail-címe.", "Adja meg külön a hirdetés nevét, címét, telefonjait, nyilvános e-mail-címét, kategóriáit és bemutatkozását. A képek után következik a csomagválasztás.", "A logó opcionális; legfeljebb 8 képet adhat meg. Ezután választhat csomagot. A videós hozzájárulások külön-külön állíthatók.", "Az adatok és képek megadása után választhat csomagot. Ajándékkeret esetén kizárólag a Profi választható; minden csomagleírás megmarad. A választás még nem aktiválás.", "A piszkozat mentése privát. Külön gombbal küldheti tulajdonosi ellenőrzésre; ez nem jelent automatikus jóváhagyást vagy aktiválást."][this.state.step];
     }
 
     stepContent() {
       if (this.state.step === 0) return this.renderIdentity();
       if (this.state.step === 1) return this.renderBusiness();
-      if (this.state.step === 2) return this.renderPlans();
-      if (this.state.step === 3) return this.renderListings();
-      if (this.state.step === 4) return this.renderMedia();
+      if (this.state.step === 2) return this.renderListings();
+      if (this.state.step === 3) return this.renderMedia();
+      if (this.state.step === 4) return this.renderPlans();
       return this.renderReview();
     }
 
@@ -1525,6 +1526,10 @@
           ${this.field("Viber-szám", `${prefix}.viber`, listing.viber, { type: "tel" })}
         ${this.field("Weboldal", `${prefix}.website`, listing.website, { type: "url", placeholder: "https://…" })}
           ${this.field("Munkaidő", `${prefix}.workingHours`, listing.workingHours, { wide: true, placeholder: "Például H–P 8:00–17:00" })}
+          ${this.field("Messenger-hivatkozás", `${prefix}.messenger`, listing.messenger || "", { type: "url", wide: true, placeholder: "https://m.me/…" })}
+          ${this.field("Nyilvános céges hely / térképes cím", `${prefix}.publicAddress`, listing.publicAddress || "", { wide: true, help: "Csak azt a helyet adja meg, amelyet a nyilvános hirdetésen is meg szeretne mutatni. A számlázási címet nem másoljuk át." })}
+          ${this.field("Céges Google Maps-adatlap", `${prefix}.googlePlaceUrl`, listing.googlePlaceUrl || "", { type: "url", wide: true, placeholder: "https://maps.google.com/…" })}
+          <label class="sm-check"><input type="checkbox" data-model="${attr(prefix)}.googleConsent"${listing.googleConsent === true ? " checked" : ""}>Hozzájárulok a megadott céges Google-hely és a hitelesen elérhető Google-értékelés megjelenítéséhez a nyilvános hirdetésemen. A térkép a látogató külön kattintása után töltődik be.</label>
           ${this.field("Üzenetek fogadó e-mail-címe (privát)", `${prefix}.messageEmail`, listing.messageEmail, { type: "email", wide: true, help: "Az érdeklődők üzenetei ide érkezhetnek; ez az e-mail nem lesz nyilvános." })}
         </div>
         <h3 class="sm-section-title">Közösségi oldalak</h3>${this.socialFields(listing)}
@@ -1596,7 +1601,7 @@
             <p><strong>Vállalkozás:</strong> ${escapeHtml(draft.business.companyName || "Nincs megadva")}</p><p><strong>Belső cím:</strong> ${escapeHtml([draft.business.address, draft.business.zip, draft.business.city].filter(Boolean).join(", ") || "Nincs megadva")}</p>
             <p><strong>Adószám:</strong> ${draft.business.taxNumber ? "megadva (privát)" : "nincs megadva"} · <strong>Hivatalos cím:</strong> ${draft.business.registeredAddress ? "megadva (privát)" : "nincs megadva"}</p>
             <p><strong>Számlázási e-mail:</strong> ${draft.business.billingEmail ? "megadva (privát)" : "nincs megadva"}</p></section>
-          <section class="sm-review-block"><div class="sm-review-head"><h3>2. Csomag</h3><button class="sm-btn sm-btn--quiet" type="button" data-action="edit-step" data-step="2">Szerkesztés</button></div>
+          <section class="sm-review-block"><div class="sm-review-head"><h3>Csomag</h3><button class="sm-btn sm-btn--quiet" type="button" data-action="edit-step" data-step="4">Szerkesztés</button></div>
             <p><strong>${planName(draft.plan)}</strong> · ${this.state.campaign?.giftAvailable === true ? "6 hónapos ajándék, csak jóváhagyás és aktiválás után" : "12 hónapos tájékoztató időtartam"} · ár még nincs jóváhagyva.</p><p>Legfeljebb ${PLANS[draft.plan].categories} kategória / adatlap-űrlap; keretszámítási hatókör egyeztetés alatt. ${selectedListingCount(draft)} további ország kiválasztva.</p></section>
           ${draft.listings.map((listing) => `<section class="sm-review-block"><div class="sm-review-head"><h3>${escapeHtml(countryByCode(listing.country).name)} · nyilvános adatlap</h3><button class="sm-btn sm-btn--quiet" type="button" data-action="edit-country" data-country="${listing.country}">Szerkesztés</button></div>
             <p><strong>Megjelenő név:</strong> ${escapeHtml(listing.displayName || "Nincs megadva")}</p>
@@ -1605,7 +1610,7 @@
             <p><strong>Telefon:</strong> ${escapeHtml(listing.phones.filter(Boolean).join(", ") || "Nincs megadva")} · <strong>Üzenetfogadó e-mail:</strong> ${listing.messageEmail ? "megadva (privát)" : "nincs megadva"}</p>
             <p><strong>Kategóriák:</strong> ${escapeHtml(listing.categorySlugs.map(categoryName).join(", ") || "Nincs kiválasztva")}</p>
             <p><strong>Alkategóriák:</strong> ${listing.subcategories.length} kiválasztva · <strong>Bemutatkozás:</strong> ${listing.shortBio.length} / 500 és ${listing.longBio.length} / 3000 karakter</p></section>`).join("")}
-          <section class="sm-review-block"><div class="sm-review-head"><h3>Média és hozzájárulások</h3><button class="sm-btn sm-btn--quiet" type="button" data-action="edit-step" data-step="4">Szerkesztés</button></div>
+          <section class="sm-review-block"><div class="sm-review-head"><h3>Média és hozzájárulások</h3><button class="sm-btn sm-btn--quiet" type="button" data-action="edit-step" data-step="3">Szerkesztés</button></div>
             <p><strong>Feltöltött logó:</strong> ${this.state.media.some((item) => item.kind === "logo") ? "1" : "nincs"} · <strong>Fényképek:</strong> ${this.state.media.filter((item) => item.kind === "photo").length}</p>
             <p><strong>Videóközzétételi platformok:</strong> ${["facebook", "tiktok", "instagram", "youtube"].filter((name) => draft.video[name]).join(", ") || "nincs engedélyezett platform"} · <strong>Kommentek:</strong> ${draft.video.comments === "disable" ? "nélkül" : "engedélyezve"}</p>
             <p><strong>Privát videóelőnézet:</strong> ${draft.video.mediaConsent ? "engedélyezve" : "nincs engedélyezve"} · <strong>Zenei hangulat:</strong> ${escapeHtml(({

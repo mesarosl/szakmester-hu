@@ -17,6 +17,12 @@ Legyen „Üzenet a mesternek” űrlap. A látogató adja meg a nevét, telefon
 
 A tulajdonos a bemutatóhirdetés hiányzó mezőinek kitöltéséhez a saját céges adatait kéri használni.
 
+A bemutatóhoz a tulajdonos ugyanazt a megadott nyilvános számot engedélyezte telefonra, Viberre és WhatsAppra; a Messenger a fejlécben szereplő saját Facebook-oldalhoz tartozzon. A tényleges elérhetőséget ne másold memóriába.
+
+A privát üzenetfogadó e-mail nem válik nyilvános elérhetőséggé. Az érdeklődő űrlapját a szerver a hirdető mentett fogadócímére továbbítsa; ezt a címzettet a látogató nem választhatja meg.
+
+**Why:** A tulajdonos a kapcsolatokat külön pontosította, és az érdeklődők névvel, telefonnal, üzenettel történő kapcsolatfelvételét kérte. A regisztráció privát fogadócím-mezője nem jelent publikálási engedélyt.
+
 **Why:** A tulajdonos részletesen felsorolta, mit kell mutatnia a kinyitott hirdetésnek; az egyszerű logó–leírás megjelenítés nem elég.
 
 **How to apply:** A valódi mentett és nyilvános céges adatokat használd; a hiányzó saját adatokat és referenciákat kérd be. Ne tüntess fel kitalált értékelést, nem igazolt referenciamunkát vagy nem vállalt szakmát valós céges adatként. Őrizd meg a meglévő nyilvános tartalmat, a privát adatok védelmét és az országindítási korlátokat.

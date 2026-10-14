@@ -68,6 +68,20 @@ A mesterek külön regisztrációs folyamatot használnak. A tulajdonos részlet
 
 A részletes tulajdonosi mezőlistát és a nyitott csomagváltási kérdéseket a `docs/szakmester-mesterek-regisztracio-egyeztetes.md` egyeztetési leírás őrzi.
 
+## Mesterregisztráció és hirdetési adatok különválasztása
+
+A mesterek folyamata: privát regisztrációs adatok, majd a hirdetési adatok és képek kitöltése, utána csomagválasztás, végül áttekintés és beküldés.
+
+**Why:** A tulajdonos az eltérő korábbi leírások pontosításakor a „Hirdetési adatok kitöltése → csomagválasztás” sorrendet választotta.
+
+**How to apply:** A csomaglépés ne előzze meg a hirdetési adatokat és képeket. A mentés és a csomagválasztás továbbra sem jelent nyilvános aktiválást.
+
+A hirdetésen azt az e-mail-címet kell megjeleníteni, amelyet a mester a hirdetés feladásakor megad. A regisztráció során megadott adatok mások, mint a hirdetéshez megadott adatok.
+
+**Why:** A tulajdonos ismételten pontosította ezt a különbséget, és a mesterek regisztrációjának rendbetételével kérte kezdeni a munkát.
+
+**How to apply:** A regisztrációs, számlázási és hirdetési elérhetőségek külön adatcélok legyenek. A regisztrációs vagy számlázási e-mail ne váljon automatikusan a hirdetés nyilvános e-mail-címévé; a nyilvános adatokat a hirdetéshez megadott mezőkből vedd.
+
 A csomagválasztás induló korlátját és a tulajdonosi aktiválás legújabb
 szabályait az [Ajándék Profi aktiválása](master-gift-profi-activation.md)
 írja le: most az országonkénti 600 ajándék Profi választható, nem mindhárom csomag.

@@ -217,6 +217,17 @@
     const logo = record.kind === "platform" || record.imageType === "logo";
     if (logo) d.classList.add("hu-master-dialog--logo");
     d.setAttribute("aria-labelledby", "hu-master-dialog-title");
+    if (window.HuAdDetail?.mount) {
+      d.dataset.masterId=String(record.id);
+      const endpoint=new URL("../php/hu-master-inquiry.php",script?.src||location.href).href;
+      const cleanup=window.HuAdDetail.mount(d,record,{close:closeDialog,share,canonicalUrl:canonicalUrl(record),inquiryEndpoint:endpoint});
+      d.addEventListener("cancel",event=>{event.preventDefault();closeDialog();});
+      d.addEventListener("click",event=>{if(event.target===d)closeDialog();});
+      d.addEventListener("close",()=>{cleanup?.();if(dialog===d)closeDialog();},{once:true});
+      document.body.append(d);dialog=d;d.showModal();
+      d.querySelector("button")?.focus();
+      return;
+    }
     const shell = text("div", "", "hu-master-dialog__shell");
     const close = text("button", "Bezárás", "hu-master-dialog__close");
     close.type = "button"; close.setAttribute("aria-label", "Profil bezárása"); close.addEventListener("click", closeDialog);

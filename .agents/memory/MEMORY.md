@@ -66,6 +66,7 @@
 - [Kötelező webes képoptimalizálás és fájlnevek](dynamic-image-filenames.md) — minden felhelyezéskor méretezés és beszédes országos név; fiókképeknél hiteles metaadatok.
 - [Marketing demo portraits](marketing-demo-portraits.md) — simulated success badges and professional-face grids stay explicitly labeled as examples, never real member activity.
 - [React DOM elrendezési réteg](react-dom-layout-overlays.md) — legacy-bundle mellett a React-elemek szülőjét őrizd meg; az aszinkron frissítés különben teljes lapot törhet.
+- [React és natív elemek](react-custom-element-properties.md) — React 19 írhat a korán definiált custom element getter-only propjára; az ilyen konfiguráció DOM-attribútum legyen.
 - [Prémium piactér katalógusa](premium-shop-catalog-approval.md) — az 5 főcsoport, 49 köztes csoport és 425 termékcsoport jóváhagyott; a jóváhagyás nem élesítés.
 - [Webshop és gépbérlés](webshop-marketplace-rules.md) — tulajdonosi 50/100/200 termékkeret, méret–szín változatok, eladónkénti rendelési lapok és külön bérlési kérelmek.
 - [SOS működési irány](sos-service-scope.md) — kézi megosztás és valódi 60 km-es riasztás együtt; privát fiókértesítés nem telefonhívás vagy garantált kiérkezés.

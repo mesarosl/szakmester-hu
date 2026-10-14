@@ -1,9 +1,13 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/hu-ad-profile-core.php';
 
 /** Only already-public projections enter this mapper. No account/private-field export. */
 function huPublicMasterRows(array $masters, array $promotions): array {
     $result = [];
+    $categoryNames=[];
+    foreach($promotions as $promotion)if(is_array($promotion)&&is_string($promotion['categorySlug']??null)&&is_string($promotion['categoryName']??null))
+        $categoryNames[$promotion['categorySlug']]=$promotion['categoryName'];
     foreach ([['master', $masters], ['platform', $promotions]] as [$kind, $rows]) {
         foreach ($rows as $row) {
             if (!is_array($row)) continue;
@@ -37,12 +41,32 @@ function huPublicMasterRows(array $masters, array $promotions): array {
                 'subcategories' => $row['subcategories'] ?? $row['subcategoryIds'] ?? [],
             ];
             if ($safe['city'] === 'Budapest' && $safe['county'] === '') $safe['county'] = 'Budapest';
-            $result[$id] = $safe;
+            $result[$id] = huAdEnrich($safe,$row,$categoryNames);
         }
     }
     $result = array_values($result);
     usort($result, static fn($a, $b) => (strtotime($b['approvedAt']) ?: 0) <=> (strtotime($a['approvedAt']) ?: 0));
     return $result;
+}
+
+function huPublicPublishedRecords(): array {
+    static $records=null;
+    if(is_array($records))return $records;
+    $_GET['country']='hu';
+    $method=$_SERVER['REQUEST_METHOD']??'GET';$_SERVER['REQUEST_METHOD']='GET';
+    $level=ob_get_level();ob_start();
+    try {
+        require __DIR__.'/map-master-search.php';
+        $projection=json_decode((string)ob_get_clean(),true,64,JSON_THROW_ON_ERROR);
+        if(http_response_code()>=400 || !is_array($projection['items']??null))throw new RuntimeException('APPROVED_PROJECTION_UNAVAILABLE');
+        require_once __DIR__.'/platform-category-ads-core.php';
+        if(!defined('HU_AD_GOOGLE_PROVIDER_ENABLED'))define('HU_AD_GOOGLE_PROVIDER_ENABLED',true);
+        $state=platformAdState(dirname(__DIR__),'hu');
+        return $records=huPublicMasterRows($projection['items'],$state['records']);
+    } finally {
+        while(ob_get_level()>$level)ob_end_clean();
+        $_SERVER['REQUEST_METHOD']=$method;
+    }
 }
 
 if (!defined('HU_PUBLIC_MASTERS_LIBRARY_ONLY')) {
@@ -58,16 +82,7 @@ if (!defined('HU_PUBLIC_MASTERS_LIBRARY_ONLY')) {
     }
     try {
         // Reuse the current publication/privacy guards, including account snapshots and writer locks.
-        $_GET['country'] = 'hu';
-        ob_start();
-        require __DIR__.'/map-master-search.php';
-        $projection = json_decode((string)ob_get_clean(), true, 64, JSON_THROW_ON_ERROR);
-        if (http_response_code() >= 400 || !is_array($projection['items'] ?? null)) {
-            throw new RuntimeException('APPROVED_PROJECTION_UNAVAILABLE');
-        }
-        require_once __DIR__.'/platform-category-ads-core.php';
-        $state = platformAdState(dirname(__DIR__), 'hu');
-        $records = huPublicMasterRows($projection['items'], $state['records']);
+        $records = huPublicPublishedRecords();
         header('Cache-Control: no-store');
         $postcodesFile=dirname(__DIR__).'/data/hu-public-postcodes.json';
         $postcodes=is_file($postcodesFile) ? json_decode((string)file_get_contents($postcodesFile),true,16,JSON_THROW_ON_ERROR) : [];

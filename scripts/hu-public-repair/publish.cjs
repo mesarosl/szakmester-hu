@@ -7,7 +7,7 @@ const {connect,read,sha} = require("../daily-tips/remote.cjs");
 const root = "/szakmester.hu/public_html";
 const local = "artifacts/szakmester/public";
 const baseline = "generated-artifacts/hu-public-repair/baseline";
-const uiVersion = "hu-repair-10";
+const uiVersion = "hu-repair-14";
 const files = new Map();
 function tagAttribute(tag, key) { return tag.match(new RegExp("\\b"+key+"=[\"']([^\"']+)[\"']", "i"))?.[1]; }
 async function stageUi() {
@@ -25,21 +25,36 @@ async function stageUi() {
     ["tips.js","js/hu-tips-repair.js"],["tips.css","css/hu-tips-repair.css"],
     ["admin.js","js/hu-masters-admin.js"],["admin.css","css/hu-masters-admin.css"],
   ]) {
-    const bytes=await fs.readFile("scripts/hu-public-repair/"+source);
+    let bytes=await fs.readFile("scripts/hu-public-repair/"+source);
+    if(source==="public.js"||source==="public.css"){
+      const extra=await fs.readFile("scripts/hu-public-repair/"+(source==="public.js"?"ad-detail.js":"ad-detail.css"));
+      bytes=source==="public.js"?Buffer.concat([extra,Buffer.from("\n"),bytes]):Buffer.concat([bytes,Buffer.from("\n"),extra]);
+    }
     await fs.mkdir(path.dirname(local+"/"+destination),{recursive:true});
     await fs.writeFile(local+"/"+destination,bytes);
     files.set(destination,bytes);
   }
   for (const name of ["php/hu-public-masters.php","php/platform-category-ads-core.php",
-    "php/platform-ad-invoices.php","admin/hu-masters-overview.php"]) files.set(name,await fs.readFile(local+"/"+name));
+    "php/platform-ad-invoices.php","admin/hu-masters-overview.php",
+    "php/hu-ad-profile-core.php","php/hu-ad-google.php","php/hu-master-inquiry.php","php/hu-master-media.php",
+    "php/public-member-registrations.php","php/master-onboarding-core.php","php/master-registration-core.php",
+    "js/master-onboarding-form-v1.js"]) files.set(name,await fs.readFile(local+"/"+name));
+  // This live core differs from the workspace only in unrelated review wording. Preserve the live file.
+  const registrationCore=(await fs.readFile(baseline+"/php/master-registration-core.php","utf8"))
+    .replace("function registrationSubmit(array $account, array $draft, string $country): array {",
+      "function registrationSubmit(array $account, array $draft, string $country): array {\n    $mediaSnapshot=masterOnboardingWithDraft($account['id'],static fn(array &$state):array=>[$state['media']??[],false]);")
+    .replace("use ($account,$draft,$country)","use ($account,$draft,$country,$mediaSnapshot)")
+    .replace("'submittedDraft'=>$draft,","'submittedDraft'=>$draft,'mediaSnapshot'=>$mediaSnapshot,");
+  files.set("php/master-registration-core.php",Buffer.from(registrationCore));
 }
 function patchPublic(text) {
+  if(!text.includes('data-hu-ad-registration-entry'))text=text.replace("</head>",'<script defer data-hu-ad-registration-entry src="/js/master-onboarding-form-v1.js?v='+uiVersion+'"></script></head>');
   if(!text.includes('data-hu-public-repair-entry')) {
     text=text.replace("</head>",'<link rel="stylesheet" href="/css/hu-public-repair.css?v=hu-repair-2"><link rel="stylesheet" href="/css/hu-tips-repair.css?v=hu-repair-2"></head>');
     text=text.replace("</body>",'<script defer data-hu-public-repair-entry src="/js/hu-public-repair.js?v=hu-repair-2"></script><script defer src="/js/hu-tips-repair.js?v=hu-repair-2"></script></body>');
   }
   if(!text.includes('data-hu-home-workers-entry')) text=text.replace("</body>",'<script defer data-hu-home-workers-entry src="/js/hu-home-workers.js?v='+uiVersion+'"></script></body>');
-  return text.replace(/((?:hu-public-repair|hu-tips-repair|hu-home-workers)\.(?:js|css))\?v=hu-repair-\d+/g,"$1?v="+uiVersion);
+  return text.replace(/((?:hu-public-repair|hu-tips-repair|hu-home-workers|master-onboarding-form-v1)\.(?:js|css))\?v=hu-repair-\d+/g,"$1?v="+uiVersion);
 }
 function patchAdmin(text) {
   if(text.includes("hu-masters-overview.php")) return text;

@@ -1,0 +1,275 @@
+/* Complete public advertisement detail; intentionally limited to the native dialog. */
+.hu-master-dialog.hu-master-dialog--logo .hu-ad-detail__hero {
+  background:#eef1f4!important; color:#172d46!important;
+}
+.hu-master-dialog .hu-ad-detail__hero .hu-master-dialog__title,
+.hu-master-dialog .hu-ad-detail__hero .hu-master-dialog__category,
+.hu-master-dialog .hu-ad-detail__hero .hu-ad-detail__subtitle {
+  color:#172d46!important;
+}
+.hu-master-dialog .hu-ad-detail__platform-logo {
+  background:#102747!important; padding:12px; border-radius:12px;
+  width:min(100%,280px)!important; height:80px!important; object-fit:contain!important;
+}
+.hu-master-dialog .hu-ad-detail__country-platform {
+  grid-template-columns:minmax(0,1fr)!important; justify-items:center;
+  text-align:center; gap:8px;
+}
+.hu-master-dialog .hu-ad-detail,
+.hu-master-dialog .hu-ad-detail * { box-sizing: border-box; }
+
+.hu-master-dialog .hu-master-dialog__hero img {
+  object-fit: contain;
+  object-position: center;
+  padding: 16px;
+  background: #fffdf8;
+  box-shadow: inset 0 0 0 1px #d8dfd5;
+}
+.hu-master-dialog .hu-master-dialog__hero:not(.hu-ad-detail__hero) img { border-radius: 14px; }
+.hu-master-dialog .hu-ad-detail__hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  min-height: 204px;
+  padding: 34px 32px 26px;
+  border-bottom: 3px solid #ed8a32;
+  background: #eef1f4;
+}
+.hu-master-dialog .hu-ad-detail__logo {
+  display: block;
+  width: 138px;
+  height: 138px;
+  flex: 0 0 138px;
+  border-radius: 16px;
+}
+.hu-master-dialog .hu-ad-detail__identity { min-width: 0; padding-right: 38px; }
+.hu-master-dialog .hu-ad-detail__hero .hu-master-dialog__title {
+  margin: 8px 0 9px;
+  color: #172d46;
+  font: 700 clamp(28px,5vw,40px)/1.08 Georgia,"Times New Roman",serif;
+  overflow-wrap: anywhere;
+}
+.hu-master-dialog .hu-ad-detail__hero .hu-master-dialog__eyebrow { color: #b65b15; }
+.hu-master-dialog .hu-ad-detail__category,
+.hu-master-dialog .hu-ad-detail__place {
+  margin: 0;
+  color: #263f5c;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.hu-master-dialog .hu-ad-detail__place { margin-top: 5px; color: #5c6875; }
+
+.hu-master-dialog .hu-ad-detail__country-platform {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  margin: 22px 0 26px;
+  padding: 16px 18px;
+  border: 1px solid #d7dfe4;
+  border-radius: 14px;
+  background: #f7f7f2;
+}
+.hu-master-dialog .hu-ad-detail__country {
+  margin: 0;
+  color: #5c6875;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .07em;
+  line-height: 1.45;
+  text-transform: uppercase;
+}
+.hu-master-dialog .hu-ad-detail__platform-name {
+  display: block;
+  margin-top: 3px;
+  color: #172d46;
+  font: 700 17px/1.3 Georgia,"Times New Roman",serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.hu-master-dialog .hu-ad-detail__platform-logo {
+  display: block;
+  width: 100%;
+  height: 58px;
+  object-fit: contain;
+  object-position: center right;
+}
+.hu-master-dialog .hu-ad-detail__platform-logo-fallback {
+  display: grid;
+  min-height: 54px;
+  place-items: center end;
+  color: #246b63;
+  font: 700 16px/1.3 Georgia,"Times New Roman",serif;
+  text-align: right;
+}
+
+.hu-master-dialog .hu-ad-detail__section { margin: 0 0 26px; }
+.hu-master-dialog .hu-ad-detail__section-title {
+  margin: 0 0 10px;
+  color: #172d46;
+  font: 700 18px/1.3 Georgia,"Times New Roman",serif;
+}
+.hu-master-dialog .hu-ad-detail__categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hu-master-dialog .hu-ad-detail__category-chip {
+  max-width: 100%;
+  padding: 7px 11px;
+  border: 1px solid #d7e2db;
+  border-radius: 999px;
+  background: #eef4ed;
+  color: #315b55;
+  font-size: 13px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.hu-master-dialog .hu-ad-detail__gallery { margin: 0 0 25px; }
+.hu-master-dialog .hu-ad-detail__gallery-stage {
+  overflow: hidden;
+  border: 1px solid #d9dedb;
+  border-radius: 14px;
+  background: #e9ece9;
+}
+.hu-master-dialog .hu-ad-detail__gallery-main {
+  display: block;
+  width: 100%;
+  height: clamp(220px, 38vw, 410px);
+  object-fit: cover;
+  object-position: center;
+}
+.hu-master-dialog .hu-ad-detail__gallery-caption {
+  margin: 0;
+  padding: 10px 13px;
+  border-top: 1px solid #d9dedb;
+  background: #f7f7f2;
+  color: #52626a;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.hu-master-dialog .hu-ad-detail__thumbnails {
+  display: flex;
+  gap: 9px;
+  overflow-x: auto;
+  margin-top: 10px;
+  padding: 2px 2px 5px;
+}
+.hu-master-dialog .hu-ad-detail__thumbnail {
+  display: block;
+  width: 76px;
+  height: 62px;
+  flex: 0 0 76px;
+  overflow: hidden;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 9px;
+  background: #e9ece9;
+  cursor: pointer;
+}
+.hu-master-dialog .hu-ad-detail__thumbnail[aria-pressed="true"] { border-color: #246b63; }
+.hu-master-dialog .hu-ad-detail__thumbnail:focus-visible,
+.hu-master-dialog .hu-ad-detail__load-map:focus-visible,
+.hu-master-dialog .hu-ad-detail__submit:focus-visible {
+  outline: 3px solid #b94f37;
+  outline-offset: 3px;
+}
+.hu-master-dialog .hu-ad-detail__thumbnail img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hu-master-dialog .hu-ad-detail__demo-caption {
+  margin: 10px 0 0;
+  color: #725d44;
+  font-size: 12px;
+  line-height: 1.55;
+}
+.hu-master-dialog .hu-ad-detail__description {
+  color: #465565;
+  font-size: 15px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.hu-master-dialog .hu-ad-detail__data { display: grid; grid-template-columns: minmax(130px,1fr) minmax(0,2fr); gap: 0 18px; margin: 0; }
+.hu-master-dialog .hu-ad-detail__data dt,
+.hu-master-dialog .hu-ad-detail__data dd {
+  margin: 0;
+  padding: 10px 0;
+  border-bottom: 1px solid #d8dfd5;
+  overflow-wrap: anywhere;
+}
+.hu-master-dialog .hu-ad-detail__data dt { color: #617575; font-size: 13px; font-weight: 650; }
+.hu-master-dialog .hu-ad-detail__data dd { color: #203638; font-size: 14px; }
+.hu-master-dialog .hu-ad-detail__contact-list { display: grid; gap: 0; }
+.hu-master-dialog .hu-ad-detail__contact-row { display: grid; grid-template-columns: 116px minmax(0,1fr); gap: 10px; padding: 10px 0; border-top: 1px solid #d8dfd5; }
+.hu-master-dialog .hu-ad-detail__contact-label { color: #617575; font-size: 14px; }
+.hu-master-dialog .hu-ad-detail__contact-values { display: grid; gap: 7px; min-width: 0; }
+.hu-master-dialog .hu-ad-detail__contact-link { width: fit-content; max-width: 100%; color: #a74f13; font-weight: 700; overflow-wrap: anywhere; }
+.hu-master-dialog .hu-ad-detail__hours-note,
+.hu-master-dialog .hu-ad-detail__google-note { margin: 0; color: #52626a; font-size: 13px; line-height: 1.6; }
+.hu-master-dialog .hu-ad-detail__google-rating { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 10px; color: #203638; font-size: 14px; }
+.hu-master-dialog .hu-ad-detail__stars { color: #aa671f; font-weight: 800; letter-spacing: .06em; }
+.hu-master-dialog .hu-ad-detail__google-link { color: #a74f13; font-weight: 700; }
+.hu-master-dialog .hu-ad-detail__load-map {
+  min-height: 42px;
+  margin-top: 12px;
+  padding: 9px 13px;
+  border: 1px solid #246b63;
+  border-radius: 9px;
+  background: #eef4ed;
+  color: #245b53;
+  font: 700 13px/1.3 system-ui,sans-serif;
+  cursor: pointer;
+}
+.hu-master-dialog .hu-ad-detail__map-frame {
+  display: block;
+  width: 100%;
+  height: 280px;
+  margin-top: 12px;
+  border: 1px solid #d8dfd5;
+  border-radius: 12px;
+  background: #eef1f4;
+}
+.hu-master-dialog .hu-ad-detail__form { display: grid; gap: 14px; }
+.hu-master-dialog .hu-ad-detail__field { display: grid; gap: 6px; color: #314451; font-size: 13px; font-weight: 700; }
+.hu-master-dialog .hu-ad-detail__field input,
+.hu-master-dialog .hu-ad-detail__field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #cbd3d5;
+  border-radius: 9px;
+  background: #fffdf8;
+  color: #203638;
+  font: 400 15px/1.5 system-ui,sans-serif;
+}
+.hu-master-dialog .hu-ad-detail__field textarea { min-height: 116px; resize: vertical; }
+.hu-master-dialog .hu-ad-detail__field input:focus,
+.hu-master-dialog .hu-ad-detail__field textarea:focus { outline: 3px solid rgba(36,107,99,.2); border-color: #246b63; }
+.hu-master-dialog .hu-ad-detail__consent { display: flex; align-items: flex-start; gap: 9px; color: #465565; font-size: 13px; line-height: 1.55; }
+.hu-master-dialog .hu-ad-detail__consent input { width: 18px; height: 18px; flex: 0 0 18px; margin: 1px 0 0; accent-color: #246b63; }
+.hu-master-dialog .hu-ad-detail__submit { justify-self: start; min-height: 44px; padding: 10px 16px; border: 0; border-radius: 9px; background: #246b63; color: #fffdf8; font: 700 14px/1.25 system-ui,sans-serif; cursor: pointer; }
+.hu-master-dialog .hu-ad-detail__submit:disabled { cursor: wait; opacity: .62; }
+.hu-master-dialog .hu-ad-detail__status { min-height: 1.5em; margin: 0; color: #52626a; font-size: 13px; line-height: 1.55; }
+.hu-master-dialog .hu-ad-detail__status[data-state="error"] { color: #9a3b28; }
+.hu-master-dialog .hu-ad-detail__status[data-state="success"] { color: #246b63; }
+.hu-master-dialog .hu-ad-detail__honeypot { position: absolute!important; width: 1px!important; height: 1px!important; overflow: hidden!important; clip-path: inset(50%)!important; white-space: nowrap!important; }
+
+@media (max-width: 650px) {
+  .hu-master-dialog .hu-ad-detail__hero { display: flex; flex-direction: column; align-items: stretch; gap: 12px; padding: 24px 18px 18px; }
+  .hu-master-dialog .hu-ad-detail__logo { width: 100%; height: 108px; flex-basis: 108px; }
+  .hu-master-dialog .hu-ad-detail__identity { padding-right: 0; }
+  .hu-master-dialog .hu-ad-detail__hero .hu-master-dialog__title { font-size: 30px; }
+  .hu-master-dialog .hu-ad-detail__country-platform { grid-template-columns: 1fr; gap: 9px; }
+  .hu-master-dialog .hu-ad-detail__platform-logo { height: 48px; object-position: left center; }
+  .hu-master-dialog .hu-ad-detail__data { grid-template-columns: minmax(98px,1fr) minmax(0,1.6fr); gap: 0 10px; }
+  .hu-master-dialog .hu-ad-detail__contact-row { grid-template-columns: 88px minmax(0,1fr); }
+  .hu-master-dialog .hu-ad-detail__gallery-main { height: 230px; }
+}

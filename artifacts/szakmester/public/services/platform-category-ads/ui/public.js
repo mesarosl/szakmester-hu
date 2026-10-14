@@ -9,12 +9,12 @@ function huRepairBlocksCategory(country){
 }
 if(/^(www\.)?szakmester\.hu$/i.test(location.hostname)){
   if(!document.querySelector("script[data-hu-public-repair-entry]")){
-    for(const source of ["/css/hu-public-repair.css?v=hu-repair-10","/css/hu-tips-repair.css?v=hu-repair-10"]){
+    for(const source of ["/css/hu-public-repair.css?v=hu-repair-14","/css/hu-tips-repair.css?v=hu-repair-14"]){
       const style=document.createElement("link");style.rel="stylesheet";style.href=source;document.head.append(style);
     }
-    const repair=document.createElement("script");repair.src="/js/hu-public-repair.js?v=hu-repair-10";repair.dataset.huPublicRepairEntry="1";document.head.append(repair);
-    const tips=document.createElement("script");tips.src="/js/hu-tips-repair.js?v=hu-repair-10";document.head.append(tips);
-    const workers=document.createElement("script");workers.src="/js/hu-home-workers.js?v=hu-repair-10";workers.dataset.huHomeWorkersEntry="1";document.head.append(workers);
+    const repair=document.createElement("script");repair.src="/js/hu-public-repair.js?v=hu-repair-14";repair.dataset.huPublicRepairEntry="1";document.head.append(repair);
+    const tips=document.createElement("script");tips.src="/js/hu-tips-repair.js?v=hu-repair-14";document.head.append(tips);
+    const workers=document.createElement("script");workers.src="/js/hu-home-workers.js?v=hu-repair-14";workers.dataset.huHomeWorkersEntry="1";document.head.append(workers);
   }
 }
 

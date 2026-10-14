@@ -23,6 +23,9 @@ export function MasterOnboardingForm() {
   }, [base]);
   return <>
     {error && <p role="alert">{error}</p>}
-    {createElement("szakmester-registration-form", { base })}
+    {createElement("szakmester-registration-form", {
+      // React 19 assigns known custom-element props as properties; native `base` is getter-only.
+      ref: (element: HTMLElement | null) => { element?.setAttribute("base", base); },
+    })}
   </>;
 }

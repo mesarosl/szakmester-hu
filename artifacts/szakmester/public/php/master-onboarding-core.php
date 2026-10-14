@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/worker-account-core.php';
 require_once __DIR__ . '/advertiser-details-core.php';
+require_once __DIR__ . '/hu-ad-profile-core.php';
 if(!defined('MASTER_ONBOARDING_NO_MEDIA_BOOTSTRAP'))
     require_once __DIR__ . '/image-upload-context.php';
 
@@ -62,6 +63,7 @@ function masterOnboardingValidateDraft(mixed $input): array
     if (count($listings) > $limit) throw new InvalidArgumentException('A csomag országkerete túllépve.');
     $countries = [];
     foreach ($listings as $listing) {
+        if(is_array($listing))huAdValidateGoogleListing($listing);
         if (!is_array($listing) || !in_array($listing['country'] ?? null, MASTER_ONBOARDING_COUNTRIES, true)) {
             throw new InvalidArgumentException('Ismeretlen hirdetési ország.');
         }

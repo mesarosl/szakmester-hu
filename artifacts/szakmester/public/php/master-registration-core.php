@@ -76,6 +76,7 @@ function registrationApplication(string $ownerId, string $country): ?array {
 }
 
 function registrationSubmit(array $account, array $draft, string $country): array {
+    $mediaSnapshot=masterOnboardingWithDraft($account['id'],static fn(array &$state):array=>[$state['media']??[],false]);
     $draft['advertiserDetails']=advertiserDetailsValidate($draft['advertiserDetails'] ?? advertiserDetailsForOwner($account['id']));
     advertiserDetailsReady($draft['advertiserDetails']);
     if (($draft['terms']['accepted'] ?? false) !== true || ($draft['terms']['version'] ?? '') !== MASTER_REGISTRATION_TERMS) {
@@ -96,7 +97,7 @@ function registrationSubmit(array $account, array $draft, string $country): arra
     if (!array_filter($phones, static fn($phone)=>is_string($phone) && trim($phone) !== '') && !$emailContact) {
         throw new InvalidArgumentException('Adjon meg egy választott kapcsolati lehetőséget. Telefon helyett nyilvános e-mail is megadható.');
     }
-    return registrationWithStore(static function (&$state) use ($account,$draft,$country) {
+    return registrationWithStore(static function (&$state) use ($account,$draft,$country,$mediaSnapshot) {
         $id = $country . ':' . $account['id'];
         $previous = $state['applications'][$id] ?? [];
         if (in_array($previous['status'] ?? '', ['approved','suspended','excluded'], true)) {
@@ -107,7 +108,7 @@ function registrationSubmit(array $account, array $draft, string $country): arra
             throw new InvalidArgumentException('Az ajándékkeret alatt csak a Profi csomag kérhető. Nagyobb csomaghoz keresse az üzemeltetőt.');
         }
         $row = ['id'=>$id,'ownerId'=>$account['id'],'email'=>$account['email'],'country'=>$country,
-            'status'=>'pending','draft'=>$draft,'submittedDraft'=>$draft,'termsVersion'=>MASTER_REGISTRATION_TERMS,'termsAcceptedAt'=>gmdate('c'),
+            'status'=>'pending','draft'=>$draft,'submittedDraft'=>$draft,'mediaSnapshot'=>$mediaSnapshot,'termsVersion'=>MASTER_REGISTRATION_TERMS,'termsAcceptedAt'=>gmdate('c'),
             'submittedAt'=>gmdate('c'),'revision'=>(int)($previous['revision'] ?? 0)+1,
             'history'=>$previous['history'] ?? [],'reason'=>'','fields'=>'','note'=>''];
         $row['history'][] = ['action'=>'submit','at'=>gmdate('c')];

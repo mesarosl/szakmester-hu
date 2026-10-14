@@ -2,6 +2,8 @@
 
 ## Állapot és hatókör
 
+A tulajdonos által megerősített sorrend: **e-mailes azonosítás → privát vállalkozási és számlázási adatok → külön hirdetési adatok → képek → csomagválasztás → áttekintés és beküldés**. Ez felülírja a dokumentum korábbi, csomagválasztást a hirdetési adatok elé helyező sorrendjét. A hirdetés e-mail-címe kizárólag a hirdetéshez megadott és közzétételre engedélyezett cím; nem a regisztrációs vagy számlázási cím.
+
 A tulajdonos által elmondott regisztrációs követelmények egyeztetési leírása a Minimalista, Profi és Maximalista csomaghoz. Nem jelent éles aktiválást, új árak közzétételét vagy a regisztráció szünetének feloldását. Először a magyar mesterek folyamata készül el; az országos változatok csak a kész magyar megoldás után következnek.
 
 A belső fiók létrehozása, a csomag igénylése és a nyilvános adatlap jóváhagyása külön állapotok. A korábban megbeszélt befizetés-ellenőrzés és adminisztrátori jóváhagyás nem marad el attól, hogy az ügyfél már be tud lépni saját fiókjába.
@@ -41,8 +43,8 @@ A teljes számlázási mezőlista további egyeztetési pontja: ország, telepü
 
 ## 3. Csomagtájékoztató és választás
 
-- A belső adatok mentése után külön tájékoztató lépés bemutatja a csomagokat és a hozzájuk tartozó lehetőségeket.
-- Az ügyfél kiválasztja a csomagot; az ezt követő nyilvános adatlap-űrlap mezői és korlátai a választott csomaghoz igazodnak.
+- A belső adatok után a mester külön kitölti a hirdetési adatokat és képeket; ezek még privát piszkozatban maradnak.
+- Ezután külön tájékoztató lépés bemutatja a csomagokat és a hozzájuk tartozó lehetőségeket. Az ügyfél ekkor választ csomagot; a végső adatlap és jogosultságok annak korlátaihoz igazodnak.
 - A három állandó csomag 12 hónapos.
 - Másik csomag egy hónap után kérhető.
 - A rendszer nyilvántartja és megmutatja, mikor kérhet az ügyfél másik csomagot.
