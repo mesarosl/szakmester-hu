@@ -26,3 +26,11 @@ A tulajdonos az országos oldalakon is kéri a tényleges beépítést, nem csak
 **Why:** Az országos felületek eltérő árjegyzék-szerkezete miatt a fájlok sikeres feltöltése nem igazolta a látható változást; a felhasználó külön kérte: „a többi oldalba is építsd be a változtatásokat”.
 
 **How to apply:** Az országos csomag- vagy árjegyzékrészt ellenőrizd a tényleges képernyőn. A már meglévő, árak nélküli tájékoztatókat is közös megjelenéssel kezeld, de új ajánlatot ne találj ki.
+
+## Magyar csomagárak és az új jelentkezési ív egyeztetése
+
+A tulajdonos megadta a magyar havidíjakat: Minimalista 1 100 Ft/hó, Profi 1 700 Ft/hó, Maximalista 3 200 Ft/hó. A Profi most hat hónapig ajándék. Ha több lehetőségre van szüksége az ügyfélnek, időközben magasabb csomagra válthat; a rendszert és a szabályokat a véglegesített csomagokhoz kell igazítani.
+
+**Why:** A tulajdonos ezeket az összegeket és az ajándék Profi ajánlatot kérte a csomagok mellé. Az új jelentkezési ív megbeszélését kérte, megvalósítás nélkül.
+
+**How to apply:** Ne állítsd többé, hogy nincs megadott magyar csomagár. Ne következtess áfatartalomra, automatikus terhelésre, havi számlázásra vagy csomagváltási elszámolásra a havidíjakból. Az új célfolyamatban a privát cégadatok után csomagválasztás, majd külön nyilvános hirdetési adatok következnek; az egyeztetés nem élesítési engedély.

@@ -2,7 +2,7 @@
 
 ## Állapot és hatókör
 
-A tulajdonos által megerősített sorrend: **e-mailes azonosítás → privát vállalkozási és számlázási adatok → külön hirdetési adatok → képek → csomagválasztás → áttekintés és beküldés**. Ez felülírja a dokumentum korábbi, csomagválasztást a hirdetési adatok elé helyező sorrendjét. A hirdetés e-mail-címe kizárólag a hirdetéshez megadott és közzétételre engedélyezett cím; nem a regisztrációs vagy számlázási cím.
+A tulajdonos legújabb, még egyeztetés alatt álló új űrlapjának sorrendje: **e-mailes azonosítás → privát regisztrációs cégadatok → csomagválasztás → külön nyilvános hirdetési adatok és képek → áttekintés és beküldés**. Ez felülírja a korábban elkészített, hirdetési adatokat és képeket a csomagválasztás elé helyező sorrendet, de nem jelent megvalósítási vagy élesítési utasítást. A hirdetés e-mail-címe kizárólag a hirdetéshez megadott és közzétételre engedélyezett cím; nem a regisztrációs vagy számlázási cím.
 
 A tulajdonos által elmondott regisztrációs követelmények egyeztetési leírása a Minimalista, Profi és Maximalista csomaghoz. Nem jelent éles aktiválást, új árak közzétételét vagy a regisztráció szünetének feloldását. Először a magyar mesterek folyamata készül el; az országos változatok csak a kész magyar megoldás után következnek.
 
@@ -43,13 +43,16 @@ A teljes számlázási mezőlista további egyeztetési pontja: ország, telepü
 
 ## 3. Csomagtájékoztató és választás
 
-- A belső adatok után a mester külön kitölti a hirdetési adatokat és képeket; ezek még privát piszkozatban maradnak.
-- Ezután külön tájékoztató lépés bemutatja a csomagokat és a hozzájuk tartozó lehetőségeket. Az ügyfél ekkor választ csomagot; a végső adatlap és jogosultságok annak korlátaihoz igazodnak.
+- A privát regisztrációs cégadatok után három összehasonlítható csomagtáblázat következik. A csomag kiválasztása után nyílik meg a külön nyilvános hirdetés kitöltése; az adatok beküldésig, jóváhagyásig privátak maradnak.
+- Az űrlap lehetőségeit, a szerveroldali jogosultságokat és a korlátokat a közösen véglegesített csomagtartalomhoz kell igazítani.
+- A tulajdonos által megadott magyar havidíjak: **Minimalista 1 100 Ft/hó; Profi 1 700 Ft/hó; Maximalista 3 200 Ft/hó.**
+- A **Profi most 6 hónapig ajándék**. Az 1 700 Ft/hó a rendes havidíja; az ajándékidőszak alatt nem kezelhető fizetendő havidíjként.
+- Ha több lehetőségre van szüksége, az ügyfél időközben magasabb csomagra válthat. A váltás várakozási idejét és pénzügyi elszámolását nem szabad feltételezés alapján megvalósítani.
 - A három állandó csomag 12 hónapos.
-- Másik csomag egy hónap után kérhető.
-- A rendszer nyilvántartja és megmutatja, mikor kérhet az ügyfél másik csomagot.
+- Korábbi egyeztetésben egyhónapos várakozás szerepelt; ennek viszonyát az új, időközbeni váltási kéréshez még tisztázni kell.
+- A rendszernek a véglegesített váltási szabályt kell megmutatnia és betartatnia.
 - Váltáskor megmutatja a különbözetet és a 12 hónapos időszakhoz tartozó adatokat.
-- Az árak még nem jóváhagyottak; különbözetet kitalált díjakból nem számolhatunk.
+- Az összegek áfatartalma, a tényleges számlázási gyakoriság és a váltás elszámolása még pontosítandó. A havidíj közlése önmagában nem írja át a korábbi 12 hónapos időtartamot, és nem jelent automatikus terhelési vagy élesítési engedélyt.
 
 **Nyitott elszámolási döntés:** váltáskor az eredeti lejárat marad és csak a hátralévő idő különbözetét számítjuk, vagy új 12 hónap indul a korábbi csomag fel nem használt részének beszámításával?
 
