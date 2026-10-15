@@ -4,6 +4,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/worker-account-core.php';
 require_once __DIR__ . '/advertiser-details-core.php';
 require_once __DIR__ . '/hu-ad-profile-core.php';
+require_once __DIR__ . '/master-form-policy.php';
 if(!defined('MASTER_ONBOARDING_NO_MEDIA_BOOTSTRAP'))
     require_once __DIR__ . '/image-upload-context.php';
 
@@ -20,6 +21,7 @@ function masterOnboardingValidateDraft(mixed $input): array
         throw new InvalidArgumentException('Ismeretlen csomag.');
     }
     $clean = ['version' => 1, 'plan' => $plan];
+    if (($input['formVersion']??null)===2) $clean['formVersion']=2;
     if (array_key_exists('advertiserDetails',$input)) {
         $clean['advertiserDetails']=advertiserDetailsValidate($input['advertiserDetails']);
     }
@@ -82,8 +84,9 @@ function masterOnboardingValidateDraft(mixed $input): array
             }
         }
         foreach (['shortDescription', 'shortIntroduction', 'shortBio'] as $field) {
-            if (isset($listing[$field]) && (!is_string($listing[$field]) || mb_strlen($listing[$field]) > 500)) {
-                throw new InvalidArgumentException('A rövid bemutatkozás legfeljebb 500 karakter lehet.');
+            $bioLimit=($clean['formVersion']??0)===2 ? 800 : 500;
+            if (isset($listing[$field]) && (!is_string($listing[$field]) || mb_strlen($listing[$field]) > $bioLimit)) {
+                throw new InvalidArgumentException('A rövid bemutatkozás legfeljebb '.$bioLimit.' karakter lehet.');
             }
         }
     }
@@ -93,6 +96,7 @@ function masterOnboardingValidateDraft(mixed $input): array
     if (strlen(json_encode($clean, JSON_THROW_ON_ERROR)) > 120000) {
         throw new InvalidArgumentException('Az űrlap túl nagy.');
     }
+    masterFormValidate($clean);
     return $clean;
 }
 

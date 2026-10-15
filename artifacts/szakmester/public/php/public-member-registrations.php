@@ -24,13 +24,27 @@ function pmp_registered_masters(string $country): array {
             if(!is_array($row)||($row['country']??null)!==$country||($row['status']??'')!=='approved'||empty($row['approvedAt'])
                 ||!is_string($row['package']['startsAt']??null)||!is_string($row['package']['endsAt']??null)
                 ||$row['package']['startsAt']>$today||$row['package']['endsAt']<$today
-                ||!is_array($row['draft']??null)||!is_string($row['id']??null)||!preg_match('/^[a-f0-9]{32}$/D',$row['id']))continue;
+                ||!is_array($row['draft']??null)||!is_string($row['id']??null))continue;
             foreach($row['draft']['listings']??[]as$listing){
                 if(!is_array($listing)||($listing['country']??'')!==$country)continue;
+                $originalListing=$listing;
+                $listing=masterFormPublicListing($listing);
                 $details=advertiserDetailsPublic($row['draft']['advertiserDetails']??null,$country);
+                if (isset($listing['visibility'])) {
+                    $details['contacts']=[];
+                    foreach (['email'=>'publicEmail','phone'=>'phone','whatsapp'=>'whatsapp','viber'=>'viber'] as $key=>$source)
+                        $details[$key]=$key==='phone'?($listing['phones'][0]??''):($listing[$source]??'');
+                }
                 $name=pmp_registration_text($details['publicName']?:($listing['displayName']??null),120);
                 if($name===null)continue;
-                $item=['id'=>$row['id'],'title'=>$name,'approved'=>true,'originCountry'=>$country,'advertiserDetails'=>$details,'approvedAt'=>$row['approvedAt']];
+                $item=['id'=>registrationPublicId($row),'title'=>$name,'approved'=>true,'originCountry'=>$country,'advertiserDetails'=>$details,'approvedAt'=>$row['approvedAt']];
+                if (isset($listing['visibility'])) {
+                    $item['visibility']=$listing['visibility'];
+                    $item['email']=$listing['publicEmail']??'';
+                    $item['registrationNumber']=$row['registrationNumber']??'';
+                }
+                foreach (['openingHours','sos','videos','socials','map','foundedYear'] as $key)
+                    if (isset($listing[$key])) $item[$key]=$listing[$key];
                 foreach(['category','city','county','shortDescription']as$key){
                     $value=pmp_registration_text($listing[$key]??null,$key==='shortDescription'?800:120);
                     if($value!==null)$item[$key]=$value;
@@ -53,7 +67,8 @@ function pmp_registered_masters(string $country): array {
                     }catch(Throwable){$item['googleConsent']=false;}
                 }
                 if(!$item['googleConsent'])unset($item['googlePlaceUrl'],$item['publicAddress']);
-                $item['inquiryAvailable']=filter_var($listing['messageEmail']??'',FILTER_VALIDATE_EMAIL)!==false;
+                $item['inquiryAvailable']=filter_var($originalListing['messageEmail']??'',FILTER_VALIDATE_EMAIL)!==false
+                    || (($originalListing['sos']['enabled']??false)===true&&filter_var($originalListing['sos']['email']??'',FILTER_VALIDATE_EMAIL)!==false);
                 $item['gallery']=[];
                 $selected=is_array($listing['mediaIds']??null)?$listing['mediaIds']:[];
                 foreach($row['mediaSnapshot']??[]as$media){
@@ -62,8 +77,8 @@ function pmp_registered_masters(string $country): array {
                     $base=realpath(masterOnboardingDirectory($row['ownerId']));
                     $path=$base?realpath($base.'/'.($media['file']??'')):false;
                     if(!$base||!$path||!str_starts_with($path,$base.DIRECTORY_SEPARATOR)||!is_file($path)||is_link($path))continue;
-                    $url='https://www.szakmester.hu/php/hu-master-media.php?adId='.rawurlencode('master:'.$row['id']).'&mediaId='.$media['id'];
-                    if($kind==='logo'){$item['imageUrl']=$url;$item['imageType']='logo';}
+                    $url='https://www.szakmester.hu/php/hu-master-media.php?adId='.rawurlencode('master:'.registrationPublicId($row)).'&mediaId='.$media['id'];
+                    if($kind==='logo'&&(($draft['formVersion']??0)!==2||($draft['business']['logoPublicConsent']??false)===true)){$item['imageUrl']=$url;$item['imageType']='logo';}
                     elseif(in_array($media['id'],$selected,true))$item['gallery'][]=['url'=>$url,'alt'=>'A hirdető jóváhagyott referenciamunkája'];
                 }
                 $items[]=$item;break;

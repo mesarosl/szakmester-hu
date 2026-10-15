@@ -4,6 +4,7 @@ if (!function_exists('isAdmin') || !isAdmin() || !canDo('masters') || !defined('
     http_response_code(403); exit('Csak a főadmin kezelheti a regisztrációkat.');
 }
 require_once __DIR__ . '/../php/master-registration-admin-core.php';
+require_once __DIR__ . '/../php/master-sheet-admin.php';
 if (!empty($mrRegistrationPrepared)) return;
 $mrRegistrationPrepared=true;
 $mrCsrf = hash_hmac('sha256', 'master-registration-review-v1', (string)($_COOKIE[AUTH_COOKIE] ?? ''));
@@ -24,11 +25,13 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST['mr-action']))
             if (!is_array($_POST['draft'] ?? null)) throw new InvalidArgumentException('A javított adatok hiányoznak.');
             registrationAdminSaveDraft((string)($_POST['id'] ?? ''),$_POST['draft'],
                 (string)($_POST['edit_version'] ?? ''),(string)($_POST['admin_note'] ?? ''),$actor);
+        } elseif (in_array($_POST['mr-action'],['mark-payment','extend-months','save-billing-template','notify-billing'],true)) {
+            masterSheetAdminAction((string)($_POST['id']??''),(string)$_POST['mr-action'],$_POST,$actor);
         } else {
             registrationReview((string)($_POST['id'] ?? ''),(string)$_POST['mr-action'],$_POST,$actor);
         }
-        if ($_POST['mr-action']==='save-draft') {
-            $notice='draft-saved';
+        if (in_array($_POST['mr-action'],['save-draft','mark-payment','extend-months','save-billing-template','notify-billing'],true)) {
+            $notice=$_POST['mr-action']==='save-draft'?'draft-saved':'saved';
         } else {
             $delivery = registrationDeliverMail();
             $notice=$delivery['failed'] ? 'mail-pending' : ($delivery['sent'] ? 'mail-sent' : 'saved');
@@ -38,7 +41,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST['mr-action']))
             $redirect=['tab'=>'master-registration'];
             foreach(['mr-id','mr-name','mr-from','mr-to','mr-sort','mr-country','mr-status','mr-tier'] as $key)
                 if(is_string($_GET[$key] ?? null)) $redirect[$key]=$_GET[$key];
-            if ($_POST['mr-action']==='save-draft') $redirect['mr-id']=(string)$_POST['id'];
+            if (isset($_POST['id'])&&$_POST['id']!=='') $redirect['mr-id']=(string)$_POST['id'];
             $redirect['mr-notice']=$notice;
             header('Location: ?'.http_build_query($redirect),true,303); exit;
         }

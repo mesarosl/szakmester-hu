@@ -125,11 +125,12 @@ $countryNames = ['HU' => 'Magyarország', 'AT' => 'Ausztria', 'DE' => 'Németors
     <div class="mr-meta"><small>Jóváhagyási szám</small><strong><?= masterRegistrationEscape($detailApplication['approvalNumber'] ?? $detailApplication['registrationNumber'] ?? 'Még nincs jóváhagyva') ?></strong></div>
     <div class="mr-meta"><small>Csomag</small><strong><?= masterRegistrationEscape($detailPackage['tier'] ?? $detailDraft['plan'] ?? 'Nincs csomag') ?><?= !empty($detailPackage['endsAt']) ? ' · ' . masterRegistrationEscape($detailPackage['endsAt']) : '' ?></strong></div>
   </div>
-  <p><a class="btn btn-outline-primary" href="?tab=masters#adr-invoice-panel">Számlázás és mesteradatok megnyitása</a></p>
+  <?php require __DIR__.'/master-sheet-review.php'; ?>
+  <p><a class="btn btn-outline-primary" href="?tab=masters#adr-invoice-panel">Meglévő számlázás és mesteradatok megnyitása</a></p>
 
   <section class="mr-detail-section">
-    <h3>Privát vállalkozási adatok</h3>
-    <?php mrReadOnlyFields($detailBusiness); ?>
+    <details><summary>Hirdető · privát vállalkozási adatok</summary>
+    <?php mrReadOnlyFields($detailBusiness); ?></details>
   </section>
   <section class="mr-detail-section">
     <details open>

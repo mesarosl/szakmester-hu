@@ -76,9 +76,10 @@ function registrationApplication(string $ownerId, string $country): ?array {
 }
 
 function registrationSubmit(array $account, array $draft, string $country): array {
+    masterFormValidate($draft,true);
     $mediaSnapshot=masterOnboardingWithDraft($account['id'],static fn(array &$state):array=>[$state['media']??[],false]);
     $draft['advertiserDetails']=advertiserDetailsValidate($draft['advertiserDetails'] ?? advertiserDetailsForOwner($account['id']));
-    advertiserDetailsReady($draft['advertiserDetails']);
+    if (($draft['formVersion']??0)!==2) advertiserDetailsReady($draft['advertiserDetails']);
     if (($draft['terms']['accepted'] ?? false) !== true || ($draft['terms']['version'] ?? '') !== MASTER_REGISTRATION_TERMS) {
         throw new InvalidArgumentException('A csomagválasztás előtt fogadja el a kódexet és a csomag feltételeit.');
     }
@@ -87,7 +88,7 @@ function registrationSubmit(array $account, array $draft, string $country): arra
             throw new InvalidArgumentException('Hiányzó kötelező vállalkozási adat: ' . $field);
         }
     }
-    $phones = array_merge($draft['business']['phones'] ?? [], [$draft['business']['whatsapp'] ?? '', $draft['business']['viber'] ?? '']);
+    $phones = array_merge($draft['business']['phones'] ?? [], [$draft['business']['officialPhone'] ?? '',$draft['business']['whatsapp'] ?? '', $draft['business']['viber'] ?? '']);
     $publicContacts=$draft['advertiserDetails']['contacts'] ?? [];
     $emailContact=array_filter($publicContacts,static fn($row)=>is_array($row)
         && ($row['consent'] ?? false)===true
@@ -100,11 +101,23 @@ function registrationSubmit(array $account, array $draft, string $country): arra
     return registrationWithStore(static function (&$state) use ($account,$draft,$country,$mediaSnapshot) {
         $id = $country . ':' . $account['id'];
         $previous = $state['applications'][$id] ?? [];
+        if (($draft['formVersion']??0)===2 && ($previous['status']??'')==='approved') {
+            if (!empty($previous['reviewPending'])) throw new InvalidArgumentException('A módosítás már ellenőrzésre vár.');
+            $row=$previous;
+            $row['pendingDraft']=$draft;
+            $row['pendingMediaSnapshot']=$mediaSnapshot;
+            $row['reviewPending']=true;
+            $row['revision']=(int)($row['revision']??0)+1;
+            $row['updatedAt']=gmdate('c');
+            $row['history'][]=['action'=>'submit-changes','at'=>gmdate('c')];
+            $state['applications'][$id]=$row;
+            return [$row,true];
+        }
         if (in_array($previous['status'] ?? '', ['approved','suspended','excluded'], true)) {
             throw new InvalidArgumentException('Ehhez a fiókhoz már elbírált kérelem tartozik. A csomagot csak a főadmin módosíthatja.');
         }
         if (($previous['status'] ?? '') === 'pending') throw new InvalidArgumentException('A kérelme már ellenőrzésre vár.');
-        if (($state['giftUsed'][$country] ?? 0) < 600 && $draft['plan'] !== 'profi') {
+        if (($draft['formVersion']??0)!==2 && ($state['giftUsed'][$country] ?? 0) < 600 && $draft['plan'] !== 'profi') {
             throw new InvalidArgumentException('Az ajándékkeret alatt csak a Profi csomag kérhető. Nagyobb csomaghoz keresse az üzemeltetőt.');
         }
         $row = ['id'=>$id,'ownerId'=>$account['id'],'email'=>$account['email'],'country'=>$country,
@@ -139,10 +152,22 @@ function registrationReview(string $id, string $action, array $input, string $ac
     return registrationWithStore(static function (&$state) use ($id,$action,$input,$actor) {
         if (!isset($state['applications'][$id])) throw new InvalidArgumentException('A kérelem nem található.');
         $row = &$state['applications'][$id];
-        if(isset($input['_expectedStatus']) && $row['status']!==$input['_expectedStatus'])
-            throw new InvalidArgumentException('A kérelem állapota közben megváltozott; frissítsd az áttekintést.');
+        if (isset($input['edit_version']) && (!is_string($input['edit_version'])
+            || !hash_equals(hash('sha256',json_encode($row,JSON_THROW_ON_ERROR)),$input['edit_version'])))
+            throw new InvalidArgumentException('A jelentkezés időközben változott. Frissítsen az elbírálás előtt.');
+        if(isset($input['_expectedStatus']) && $row['status']!==$input['_expectedStatus'])throw new InvalidArgumentException('A kérelem állapota közben megváltozott.');
         $country = $row['country'];
         $today = new DateTimeImmutable('today', new DateTimeZone('Europe/Vienna'));
+        if (in_array($action,['approve-gift','grant','approve-changes'],true)) {
+            $candidate=$row['pendingDraft']??$row['draft'];
+            masterFormValidate($candidate,true);
+            if (isset($row['pendingDraft'])) {
+                $row['draft']=$row['pendingDraft'];
+                $row['mediaSnapshot']=$row['pendingMediaSnapshot']??$row['mediaSnapshot']??[];
+                unset($row['pendingDraft'],$row['pendingMediaSnapshot']);
+                $row['reviewPending']=false;
+            }
+        }
         if ($action === 'approve-gift') {
             if ($row['status'] === 'approved' && isset($row['giftGrantedAt'])) return [$row,false];
             if ($row['status'] !== 'pending') throw new InvalidArgumentException('Csak ellenőrzésre váró kérelem aktiválható.');
@@ -151,10 +176,17 @@ function registrationReview(string $id, string $action, array $input, string $ac
             $state['giftUsed'][$country] = ($state['giftUsed'][$country] ?? 0)+1;
             $row['giftGrantedAt'] = gmdate('c');
             $row['package'] = ['tier'=>'profi','startsAt'=>$today->format('Y-m-d'),'endsAt'=>registrationGiftEnd($today),'gift'=>true];
+        } elseif ($action === 'approve-changes') {
+            if ($row['status']!=='approved'||($row['draft']['plan']??'')!==($row['package']['tier']??''))
+                throw new InvalidArgumentException('Csomagváltáshoz használja a külön csomagaktiválást.');
         } elseif ($action === 'grant') {
             if (!in_array($row['status'], ['pending','approved','suspended'], true)) throw new InvalidArgumentException('Ehhez az állapothoz nem adható csomag.');
             $tier = (string)($input['tier'] ?? '');
             if (!in_array($tier,['minimalista','profi','maximalista'],true)) throw new InvalidArgumentException('Ismeretlen csomag.');
+            if (($row['draft']['formVersion']??0)===2) {
+                $candidate=$row['draft'];$candidate['plan']=$tier;
+                $row['draft']=masterOnboardingValidateDraft($candidate);
+            }
             $end = registrationDate((string)($input['endsAt'] ?? ''));
             if ($end < $today) throw new InvalidArgumentException('A lejárat nem lehet múltbeli.');
             $row['package'] = ['tier'=>$tier,'startsAt'=>$row['package']['startsAt'] ?? $today->format('Y-m-d'),
@@ -173,9 +205,11 @@ function registrationReview(string $id, string $action, array $input, string $ac
             $row['status'] = ['reject'=>'rejected','suspend'=>'suspended','exclude'=>'excluded'][$action];
             $row['reason'] = $reasons[$key]; $row['fields'] = $fields; $row['note'] = $note;
         } else throw new InvalidArgumentException('Ismeretlen intézkedés.');
-        if (in_array($action,['approve-gift','grant'],true)) {
+        if (in_array($action,['approve-gift','grant','approve-changes'],true)) {
             if (!isset($row['registrationNumber'])) {
-                $key = MASTER_REGISTRATION_PREFIXES[$country] . $today->format('ymd');
+                $key = $country==='HU' && ($row['draft']['formVersion']??0)===2
+                    ? 'szakmester.hu-'.$today->format('Y-m-d')
+                    : MASTER_REGISTRATION_PREFIXES[$country] . $today->format('ymd');
                 $sequence = ($state['sequences'][$key] ?? 0)+1;
                 $state['sequences'][$key] = $sequence;
                 $row['registrationNumber'] = $key . '-' . str_pad((string)$sequence,3,'0',STR_PAD_LEFT);
@@ -185,7 +219,7 @@ function registrationReview(string $id, string $action, array $input, string $ac
         }
         $row['updatedAt'] = gmdate('c');
         $row['history'][] = ['action'=>$action,'at'=>gmdate('c'),'actor'=>$actor];
-        $body = in_array($action,['approve-gift','grant'],true)
+        $body = in_array($action,['approve-gift','grant','approve-changes'],true)
             ? "Átnéztük és elfogadtuk a regisztrációját.\nAzonosító: {$row['registrationNumber']}\nCsomag: {$row['package']['tier']}\nAktiválás: {$row['package']['startsAt']}\nLejárat: {$row['package']['endsAt']}\nA nyilvános hirdetéshez csak az Ön által megadott hirdetési adatok használhatók."
             : "A kérelem/tagság állapota: {$row['status']}\nIndok: {$row['reason']}\nÉrintett mezők: {$row['fields']}\nRészletek: {$row['note']}\n"
                 . ($action === 'reject' ? 'A meglévő fiókjában javíthatja az adatokat és újraküldheti a kérelmet.' : 'Az indoklással kapcsolatban válaszolhat erre az értesítésre.');

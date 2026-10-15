@@ -94,6 +94,13 @@ $role = isset($_GET['role']) && is_string($_GET['role']) ? trim($_GET['role']) :
 if (!in_array($role, ['worker', 'master', 'megrendelo'], true)) {
     workerAccountJsonResponse(400, ['error' => 'A megadott fióktípus nem támogatott.']);
 }
+if ($role==='master'
+    && preg_replace('/^www\./','',strtolower(explode(':',(string)($_SERVER['HTTP_HOST']??''))[0]))==='szakmester.hu'
+    && in_array($action,['reset-request','reset'],true)) {
+    // All HU master reset entry points share confirmation and the 35-minute delay.
+    header('Location: master-onboarding.php?action='.rawurlencode($action),true,307);
+    exit;
+}
 
 if ($action === 'status') {
     $account = workerCurrentAccount($role);

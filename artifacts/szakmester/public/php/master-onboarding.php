@@ -179,8 +179,8 @@ try {
         if (!workerAccountRotateSession($outcome['id'], $outcome['sessionVersion'])) throw new RuntimeException('A belépés nem sikerült. Használja az e-mail-címét és új jelszavát a belépéshez.');
         masterOnboardingJson(200, ['account' => workerCurrentAccount('master'), 'csrfToken' => $_SESSION['worker_csrf']]);
     }
-    if (in_array($action, ['login', 'logout', 'reset-request', 'reset'], true)) {
-        require __DIR__ . '/master-account-service.php';
+    if (in_array($action, ['login', 'logout', 'reset-request', 'reset-confirm', 'reset'], true)) {
+        require __DIR__ . '/master-account-sheet.php';
         exit;
     }
     if ($account === null) masterOnboardingJson(401, ['error' => 'A mentéshez ellenőrzött szakemberi fiókkal kell belépni.']);
@@ -190,6 +190,7 @@ try {
     if (!is_array($rate) || ($rate[0] ?? false) !== true) {
         masterOnboardingJson(429, ['error' => 'Túl sok mentési vagy képfeltöltési kérés. Próbálja később.']);
     }
+    require __DIR__.'/master-form-actions.php';
     if ($action === 'submit') {
         $draft = masterOnboardingValidateDraft($request['draft'] ?? null);
         if (!array_key_exists('advertiserDetails',$draft)) $draft['advertiserDetails']=advertiserDetailsForOwner($account['id']);
@@ -243,7 +244,8 @@ try {
         $context = imageUploadContext($metadata, 'master');
         $media = masterOnboardingWithDraft($account['id'], static function (array &$state, string $directory) use ($kind, $webp, $context): array {
                 $count = count(array_filter($state['media'], static fn(array $row): bool => $row['kind'] === $kind));
-                if ($count >= ($kind === 'logo' ? 1 : 8)) throw new InvalidArgumentException('A képkeret megtelt. Előbb távolítson el egy korábbi képet.');
+                // Private storage capacity; publication separately enforces the chosen plan's 8/8/15 limit.
+                if ($count >= ($kind === 'logo' ? 1 : 15)) throw new InvalidArgumentException('A képkeret megtelt. Előbb távolítson el egy korábbi képet.');
                 $id = bin2hex(random_bytes(16));
                 $filename = $id . '.webp';
                 if ($context !== null) {
@@ -259,6 +261,10 @@ try {
     }
     if ($action === 'remove') {
         $id = is_string($request['id'] ?? null) ? $request['id'] : '';
+        $approved=registrationApplication($account['id'],registrationCountry());
+        $preserveApprovedFile=false;
+        if (($approved['status']??'')==='approved') foreach ($approved['mediaSnapshot']??[] as $image)
+            if (($image['id']??'')===$id) $preserveApprovedFile=true;
         $removedFile = null;
         $media = masterOnboardingWithDraft($account['id'], static function (array &$state, string $directory) use ($id, &$removedFile): array {
             foreach ($state['media'] as $index => $row) {
@@ -273,7 +279,7 @@ try {
             throw new InvalidArgumentException('A kép nem tartozik ehhez a fiókhoz.');
         });
         $directory = masterOnboardingDirectory($account['id']);
-        if (preg_match('/^[a-f0-9]{32}$/D', $id) === 1 && is_string($removedFile)) {
+        if (!$preserveApprovedFile && preg_match('/^[a-f0-9]{32}$/D', $id) === 1 && is_string($removedFile)) {
             @unlink($directory . '/' . $removedFile);
             @rmdir($directory . '/' . $id);
         }

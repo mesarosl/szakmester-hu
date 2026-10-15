@@ -26,6 +26,13 @@ function huAdEnrich(array $safe,array $row,array $categoryNames=[]): array {
     $safe['inquiryAvailable']=($row['inquiryAvailable']??false)===true||filter_var($safe['email'],FILTER_VALIDATE_EMAIL)!==false;
     $safe['whatsapp']=huAdText($contact['whatsapp']??$row['whatsapp']??'',50);
     $safe['viber']=huAdText($contact['viber']??$row['viber']??'',50);
+    if (isset($row['visibility'])) {
+        foreach (['phone'=>['phone','phones'],'email'=>['email'],'whatsapp'=>['whatsapp'],'viber'=>['viber']] as $key=>$fields)
+            if (($row['visibility'][$key]??false)!==true) foreach ($fields as $field) $safe[$field]=$field==='phones'?[]:'';
+        if (($row['visibility']['email']??false)===true) $safe['email']=huAdText($row['email']??$row['publicEmail']??'',254);
+    }
+    foreach (['openingHours','sos','videos','socials','map','foundedYear','registrationNumber'] as $key)
+        if (isset($row[$key])) $safe[$key]=$row[$key];
     $safe['messenger']=huAdWeb($row['messenger']??'');
     $safe['workingHours']=['weekday'=>huAdText($row['workingHoursWeekday']??$row['workingHours']??'',300),'weekend'=>huAdText($row['workingHoursWeekend']??'',300)];
     $safe['categories']=[];

@@ -32,13 +32,17 @@ function registrationAdminSaveDraft(string $id,array $posted,string $version,str
         $row=$state['applications'][$id] ?? null;
         if (!is_array($row)) throw new InvalidArgumentException('A kérelem nem található.');
         if (!hash_equals(registrationEditVersion($row),$version)) throw new InvalidArgumentException('Az adatlap időközben módosult. Frissítse az oldalt, mielőtt újra ment.');
-        $draft=registrationAdminNormalize($posted,$row['draft']);
-        $draft['plan']=$row['draft']['plan'];
-        $draft['terms']=$row['draft']['terms'];
-        $draft['video']=$row['draft']['video'];
+        $source=$row['pendingDraft']??$row['draft'];
+        $draft=registrationAdminNormalize($posted,$source);
+        $draft['plan']=$source['plan'];
+        $draft['terms']=$source['terms'];
+        $draft['video']=$source['video'];
         $draft=masterOnboardingValidateDraft($draft);
         $row['submittedDraft']=$row['submittedDraft'] ?? $row['draft'];
-        $row['draft']=$draft;
+        if (($row['status']??'')==='approved') {
+            $row['pendingDraft']=$draft;
+            $row['reviewPending']=true;
+        } else $row['draft']=$draft;
         $row['updatedAt']=gmdate('c');
         $row['history'][]=['action'=>'admin-correction','at'=>gmdate('c'),'actor'=>$actor,'note'=>trim($note)];
         $state['applications'][$id]=$row;
@@ -57,6 +61,11 @@ function registrationAdminMedia(array $row): array {
 }
 
 function registrationAdminDetail(array $row): array {
+    $editVersion=registrationEditVersion($row);
+    if (isset($row['pendingDraft'])) {
+        $row['approvedDraft']=$row['draft'];
+        $row['draft']=$row['pendingDraft'];
+    }
     $images=registrationAdminMedia($row);
     $profiles=[];
     $file=__DIR__.'/../data/masters.json';
@@ -74,7 +83,7 @@ function registrationAdminDetail(array $row): array {
         }
     }
     return $row+['application'=>$row,'business'=>$row['draft']['business'] ?? [],'media'=>$images,
-        'publicProfiles'=>$profiles,'editVersion'=>registrationEditVersion($row)];
+        'publicProfiles'=>$profiles,'editVersion'=>$editVersion];
 }
 
 function registrationAdminStreamMedia(string $id,string $mediaId): never {

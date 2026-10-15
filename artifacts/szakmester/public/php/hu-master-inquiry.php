@@ -26,13 +26,18 @@ try {
     if(!$record)huInquiryReply(404,['ok'=>false,'error'=>'Ez a hirdetés már nem nyilvános.']);
     $recipient=$record['email']??'';
     if(str_starts_with($adId,'master:')&&preg_match('/^master:([a-f0-9]{32})$/D',$adId,$match)){
-        $privateRecipient=registrationWithStore(static function(array &$state)use($match):array{
-            $row=$state['applications'][$match[1]]??null;
+        $isSos=($input['sos']??false)===true;
+        $privateRecipient=registrationWithStore(static function(array &$state)use($match,$isSos):array{
+            $row=registrationFindPublic($state['applications'],$match[1]);
             if(is_array($row)&&($row['status']??'')==='approved')foreach($row['draft']['listings']??[]as$listing)
-                if(($listing['country']??'')==='HU'&&filter_var($listing['messageEmail']??'',FILTER_VALIDATE_EMAIL))return [$listing['messageEmail'],false];
+                if(($listing['country']??'')==='HU'){
+                    if($isSos)return [($listing['sos']['enabled']??false)===true?($listing['sos']['email']??''):'',false];
+                    if(filter_var($listing['messageEmail']??'',FILTER_VALIDATE_EMAIL))return [$listing['messageEmail'],false];
+                    if(($listing['sos']['enabled']??false)===true&&filter_var($listing['sos']['email']??'',FILTER_VALIDATE_EMAIL))return [$listing['sos']['email'],false];
+                }
             return ['',false];
         });
-        if($privateRecipient!=='')$recipient=$privateRecipient;
+        if($privateRecipient!==''||$isSos)$recipient=$privateRecipient;
     }
     if(!filter_var($recipient,FILTER_VALIDATE_EMAIL))huInquiryReply(409,['ok'=>false,'error'=>'A hirdető nem adott meg üzenetfogadó e-mail-címet. Kérjük, keresse telefonon.']);
     require_once __DIR__.'/worker-account-core.php';

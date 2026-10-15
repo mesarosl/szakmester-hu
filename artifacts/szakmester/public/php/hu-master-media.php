@@ -13,7 +13,7 @@ try{
     foreach(huPublicPublishedRecords()as$row)if($row['id']===$adId){$allowed=$row['imageUrl']===$url||in_array($url,array_column($row['gallery'],'url'),true);break;}
     if(!$allowed)throw new RuntimeException('NOT_FOUND');
     $file=registrationWithStore(static function(array &$state)use($match,$mediaId):array{
-        $row=$state['applications'][$match[1]]??null;
+        $row=registrationFindPublic($state['applications'],$match[1]);
         if(!is_array($row)||($row['status']??'')!=='approved')return [null,false];
         $base=realpath(masterOnboardingDirectory($row['ownerId']));
         foreach($row['mediaSnapshot']??[]as$item)if(($item['id']??null)===$mediaId){

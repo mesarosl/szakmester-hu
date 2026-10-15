@@ -34,6 +34,7 @@
 - [Vite HTML asset paths](slides-html-asset-paths.md) — HTML-ben a %BASE_URL% kétszeres útvonalat adhat; favicon és webmanifest tényleges kiszolgált URL-jét ellenőrizd.
 - [Loopia útmutatók elrendezése](legacy-guide-layout.md) — éles DOM-ellenőrzés kell; kategóriaoldalon a leírás és a lista előzze meg a kiegészítő útmutatót.
 - [Szakmester regisztráció](registration-role-methods.md) — e-mailes azonosítás, privát piszkozat és csomagfüggő országos adatlap; a publikus aktiválás külön lépés, először csak a magyar folyamat.
+- [Új regisztráció kiadási határa](master-registration-rollout-scope.md) — először csak szakmester.hu; a magyar űrlapon a célországok továbbra is választhatók.
 - [Offline lokalizációk](offline-localization.md) — reasoning-tokenkeret és biztonságos checkpoint: külön tartalomtípusok azonosítói átfedhetnek.
 - [Országos írásmód egységessége](country-script-consistency.md) — az URL-ben választott szerb írásmód a teljes felületre vonatkozzon, ne csak a törzsre és a SEO-ra.
 - [Footer tartalmának megőrzése](footer-content-preservation.md) — a működő link és cím mellett az oldalszakaszokat is ellenőrizd; a szünet ne helyettesítse a tájékoztatót.

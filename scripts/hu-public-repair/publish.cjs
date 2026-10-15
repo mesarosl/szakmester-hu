@@ -7,7 +7,7 @@ const {connect,read,sha} = require("../daily-tips/remote.cjs");
 const root = "/szakmester.hu/public_html";
 const local = "artifacts/szakmester/public";
 const baseline = "generated-artifacts/hu-public-repair/baseline";
-const uiVersion = "hu-repair-14";
+const uiVersion = "hu-repair-15";
 const files = new Map();
 function tagAttribute(tag, key) { return tag.match(new RegExp("\\b"+key+"=[\"']([^\"']+)[\"']", "i"))?.[1]; }
 async function stageUi() {
@@ -40,12 +40,8 @@ async function stageUi() {
     "php/public-member-registrations.php","php/master-onboarding-core.php","php/master-registration-core.php",
     "js/master-onboarding-form-v1.js"]) files.set(name,await fs.readFile(local+"/"+name));
   // This live core differs from the workspace only in unrelated review wording. Preserve the live file.
-  const registrationCore=(await fs.readFile(baseline+"/php/master-registration-core.php","utf8"))
-    .replace("function registrationSubmit(array $account, array $draft, string $country): array {",
-      "function registrationSubmit(array $account, array $draft, string $country): array {\n    $mediaSnapshot=masterOnboardingWithDraft($account['id'],static fn(array &$state):array=>[$state['media']??[],false]);")
-    .replace("use ($account,$draft,$country)","use ($account,$draft,$country,$mediaSnapshot)")
-    .replace("'submittedDraft'=>$draft,","'submittedDraft'=>$draft,'mediaSnapshot'=>$mediaSnapshot,");
-  files.set("php/master-registration-core.php",Buffer.from(registrationCore));
+  // Never restore the pre-sheet registration controller from an old FTP baseline.
+  files.set("php/master-registration-core.php",await fs.readFile(local+"/php/master-registration-core.php"));
 }
 function patchPublic(text) {
   if(!text.includes('data-hu-ad-registration-entry'))text=text.replace("</head>",'<script defer data-hu-ad-registration-entry src="/js/master-onboarding-form-v1.js?v='+uiVersion+'"></script></head>');

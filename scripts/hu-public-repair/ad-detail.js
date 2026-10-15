@@ -183,6 +183,8 @@
     addField(data, "Név / cégnév", record.name, record.kind === "platform");
     addField(data, "Hirdetés címe", record.title);
     addField(data, "Szakma / kategória", record.category);
+    addField(data, "Hirdetésazonosító", record.registrationNumber);
+    addField(data, "Alapítás éve", record.foundedYear);
     addField(data, "Hirdetés megjelenési országa", record.publicationCountry, record.kind === "platform");
     addField(data, record.kind === "platform" ? "Megjelenési város" : "Település", record.city, record.kind === "platform");
     addField(data, "Megye", record.county, record.kind === "platform");
@@ -308,9 +310,73 @@
     const hoursData = make("dl", "hu-ad-detail__data");
     addField(hoursData, "Hétköznap", hours.weekday);
     addField(hoursData, "Hétvégén", hours.weekend);
-    if (!hoursData.childElementCount) hoursSection.append(make("p", "hu-ad-detail__hours-note", "A nyitvatartás nincs megadva; érdeklődjön telefonon."));
-    else hoursSection.append(hoursData);
-    content.insertBefore(hoursSection,details);
+    if (hoursData.childElementCount) hoursSection.append(hoursData);
+    const week = Array.isArray(record.openingHours) ? record.openingHours : [];
+    if (week.length) {
+      const days=["Hétfő","Kedd","Szerda","Csütörtök","Péntek","Szombat","Vasárnap"];
+      const board=make("p","hu-ad-detail__open-board");
+      const table=make("dl","hu-ad-detail__data");
+      week.forEach(row=>addField(table,days[row.day]||"",row.closed?"Zárva":`${row.from} – ${row.to}`));
+      const refresh=()=>{
+        const now=new Date();
+        const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Budapest",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(now);
+        const part=type=>parts.find(item=>item.type===type)?.value;
+        const day=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].indexOf(part("weekday"));
+        const minutes=Number(part("hour"))*60+Number(part("minute"));
+        const time=value=>/^\d{2}:\d{2}$/.test(value||"")?Number(value.slice(0,2))*60+Number(value.slice(3)):null;
+        const current=week.find(row=>row.day===day);
+        const previous=week.find(row=>row.day===(day+6)%7);
+        let open=false;
+        if(current&&!current.closed){
+          const start=time(current.from),end=time(current.to);
+          if(start!==null&&end!==null)open=start<end?minutes>=start&&minutes<end:minutes>=start;
+        }
+        if(previous&&!previous.closed&&time(previous.from)>time(previous.to)&&minutes<time(previous.to))open=true;
+        let next="";
+        if(!open)for(let offset=0;offset<8;offset++){
+          const candidate=week.find(row=>row.day===(day+offset)%7);
+          if(candidate&&!candidate.closed&&time(candidate.from)!==null&&(offset>0||time(candidate.from)>minutes)){
+            next=` · Következő nyitás: ${offset===0?"ma":offset===1?"holnap":days[candidate.day]} ${candidate.from}`;break;
+          }
+        }
+        board.textContent=open?"NYITVA":`JELENLEG ZÁRVA${next}`;
+        board.style.cssText=`display:inline-block;padding:12px 18px;border:3px double currentColor;font-weight:800;background:${open?"#e4f4e9":"#fff0ed"};color:${open?"#17663c":"#a32222"}`;
+      };
+      refresh();const timer=setInterval(refresh,60000);signal.addEventListener("abort",()=>clearInterval(timer),{once:true});
+      hoursSection.append(board,table);
+    }
+    if (hoursSection.childElementCount>1) content.insertBefore(hoursSection,details);
+    const socials=record.socials&&typeof record.socials==="object"?record.socials:{};
+    const socialSection=section("Közösségi oldalak és videók");
+    for(const [key,label] of [["facebook","Facebook"],["tiktok","TikTok"],["instagram","Instagram"],["twitter","Twitter / X"]]){
+      const href=safeWebUrl(socials[key]);if(href)socialSection.append(contactRow(label,[{label,href,external:true}]));
+    }
+    const videoUrls=record.videos?.enabled===true&&Array.isArray(record.videos.urls)?record.videos.urls:[];
+    const legacyVideo=safeWebUrl(socials.youtube);
+    if(legacyVideo&&!videoUrls.includes(legacyVideo))videoUrls.push(legacyVideo);
+    videoUrls.forEach((value,index)=>{
+      const href=safeWebUrl(value);if(!href)return;
+      const link=make("a","hu-ad-detail__contact-link",`Saját videó ${index+1} megnyitása az eredeti szolgáltatónál`);
+      link.href=href;link.target="_blank";link.rel="noopener noreferrer";
+      const row=make("p");row.append(link);socialSection.append(row);
+    });
+    if(socialSection.childElementCount>1)content.insertBefore(socialSection,details);
+    if(record.sos?.enabled===true){
+      const sosSection=section("SOS-elérhetőség");
+      for(const [key,label] of [["phone","Telefon"],["whatsapp","WhatsApp"],["viber","Viber"],["email","E-mail"]]){
+        const value=textValue(record.sos[key]);if(!value)continue;
+        const href=key==="email"?safeMailto(value):key==="phone"?phoneHref(value):socialHref(key,value);
+        if(href)sosSection.append(contactRow(label,[{label:value,href,external:key!=="phone"&&key!=="email"}]));
+      }
+      if(record.inquiryAvailable)sosSection.append(make("p","","SOS-üzenetet az alábbi üzenetküldő űrlapon is küldhet. Ez nem telefonhívás és nem garantált kiérkezés."));
+      content.insertBefore(sosSection,details);
+    }
+    if(record.map&&Number.isFinite(Number(record.map.lat))&&Number.isFinite(Number(record.map.lng))&&record.map.lat!==""&&record.map.lng!==""){
+      const location=section("Ellenőrzött térképpont");
+      const href=new URL("https://www.google.com/maps");href.searchParams.set("q",`${record.map.lat},${record.map.lng}`);
+      location.append(contactRow("Helyszín",[{label:"A hirdető által beállított hely megnyitása a térképen",href:href.href,external:true}]));
+      content.insertBefore(location,details);
+    }
 
     const google = record.google && typeof record.google === "object" ? record.google : {};
     const googleSection = section("Helyszín és Google-adatok");
@@ -408,6 +474,12 @@
     const submit = make("button", "hu-ad-detail__submit", "Üzenet elküldése");
     submit.type = "submit";
     form.append(nameLabel, phoneLabel, messageLabel, consentLabel, honeypotLabel, submit, status);
+    const sosInput=make("input");sosInput.type="checkbox";
+    if(record.sos?.enabled===true){
+      const label=make("label","hu-ad-detail__consent");
+      label.append(sosInput,document.createTextNode(" Sürgős SOS-érdeklődés · a hirdető külön SOS-fogadó e-mail-címére"));
+      form.insertBefore(label,messageLabel);
+    }
 
     const inquiryEndpoint = safeWebUrl(options.inquiryEndpoint);
     const getToken = async (force = false) => {
@@ -459,6 +531,7 @@
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify({
             adId: record.id,
+            sos: sosInput.checked,
             token: requestToken,
             name: nameInput.value.trim(),
             phone: phoneInput.value.trim(),
