@@ -169,7 +169,7 @@ Az alábbiak az új űrlap megbeszélésének részei, nem megvalósítási vagy
 - A hirdetés felett legyen javítás, elutasítás, változtatások mentése és elfogadás. Minden részre kattintva lehessen megvizsgálni a beadott mezőértéket és javítani az elírásokat vagy ellentmondásokat.
 - A „Hirdető” gomb külön nyissa meg a fő regisztráció privát cégadatait. Az arra jogosult kezelő ezeket is javíthassa és külön menthesse.
 - Nyilvános megjelenés csak az elfogadás után történhet. A javítás mentése önmagában nem elfogadás.
-- Elfogadás után jelenjen meg a tulajdonos által „megbeszélt számnak” nevezett adat; jelentése még tisztázandó, nem található ki.
+- Elfogadás után a hirdetés egyedi azonosítója jelenjen meg, a tulajdonos által megerősített **weboldal + év + hónap + nap** felépítéssel. Ez nem a csomag havidíja. A pontos elválasztás, a dátum alapja és az azonos napon érkező hirdetések egyediségének megoldása még külön pontosítandó; további azonosítóelemet ne találjunk ki.
 - Legyen látható a regisztráció ideje, a csomag kezdete és lejárata; a tulajdonos hónapokban, tetszőleges idővel hosszabbíthasson.
 - Legyen kézi fizetési állapot: piros „Nincs kifizetve” és „Kifizetve”. A hat hónapos ajándék jogosultság és a tényleges díjtartozás megkülönböztetése még egyeztetendő.
 - A „Számla küldése” művelethez a tulajdonos a saját számlázási címére kért, teljes ügyfél-cégadatokat tartalmazó küldeményt ír le. A belső adatküldés, díjbekérő és jogi számla nem tekinthető automatikusan azonosnak.

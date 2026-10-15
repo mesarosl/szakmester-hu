@@ -9,7 +9,13 @@ Az új jelentkezési folyamat egyeztetésében a tulajdonos a Nexusnak nevezett 
 
 **Why:** A tulajdonos külön hangsúlyozta, hogy a hirdetést bírálja el, nem a privát regisztrációs adatokat akarja nyilvános hirdetésként látni.
 
-**How to apply:** Az új igényt az egyeztetési dokumentummal együtt kezeld; a megbeszélés nem megvalósítási engedély. A „megbeszélt szám” jelentése még nem tisztázott. A javítás mentését ne kezeld automatikus jóváhagyásnak.
+**How to apply:** Az új igényt az egyeztetési dokumentummal együtt kezeld; a megbeszélés nem megvalósítási engedély. A javítás mentését ne kezeld automatikus jóváhagyásnak.
+
+Az elfogadás után megjelenő szám a **hirdetés egyedi azonosítója**, felépítése: **weboldal + év + hónap + nap**.
+
+**Why:** A tulajdonos ezt választotta, és külön emlékeztetett: „amit lebeszeltunk bweboldal ev honap nap”.
+
+**How to apply:** Ne keverd össze a havidíjjal vagy az ajándékkeret sorszámával. A dátum alapját, a pontos formázást és az azonos napi hirdetések egyediségét még tisztázni kell; ne adj hozzá hallgatólagosan új azonosítóelemet.
 
 A főadmin csomaglistájában legyen szűrési lehetőség.
 A tulajdonos adhasson egy mesternek másik csomagot, és saját döntése
