@@ -4,6 +4,12 @@ description: Jóváhagyott mesterprofilokhoz kapcsolódó, nyomtatható QR-kód 
 ---
 
 ## Rule
+A tulajdonos belépés után letölthető, Szakmester-márkázott QR-mintákat kért autó szélvédőjére vagy más felületére, üzletre és kirakatra; legyen nyitvatartási, valamint ajtóra HÚZNI/TOLNI változat is. A kód a mester saját hirdetésére vezessen.
+
+**Why:** Fizikailag kiragasztható, többféle felhasználású mintákat szeretne; külön kérte, hogy ezt ne felejtsük el.
+
+**How to apply:** A letölthető mintákat a saját fiókhoz kösd. A tulajdonos a logó eltávolításakor működésképtelen QR-t szeretne; jelezni kell, hogy a környező logó képi eltávolítása technikailag nem észlelhető megbízhatóan, ezért ilyen garanciát nem szabad ígérni. A márkajelzést beépítő kialakítás és visszavonható célhivatkozás nem teljes másolásvédelem.
+
 A mester QR-kódja csak az adminisztrátori jóváhagyás után jelenhet meg a profilján/fiókjában. A QR-kód kizárólag aktív, nyilvános országos profilra vezethet.
 
 **Why:** A QR-kódot ablakra vagy autóra ragasztják, ezért nem vezethet piszkozatba, nem publikálhat jóváhagyás előtti személyes adatot, és visszavont profil esetén sem mutathat aktív adatlapot.

@@ -27,6 +27,14 @@ A tulajdonos később kérte a regisztrációhoz integrált, 35–45 másodperce
 
 ## TikTok-közzététel
 
+## Hirdetésbe épített zeneválasztó és saját videó
+
+A tulajdonos kérése: a zeneválasztó és a mintavideó a hirdetési oldalon legyen, ne külön oszlopban. Többféle stílusból és több zenéből lehessen választani, meghallgatással. Alatta egy példa mutassa meg, hogyan készül majd a hirdető saját adataival és választott zenéjével a videó. Az elkészült videó a saját profilból legyen letölthető és továbbküldhető.
+
+**Why:** A tulajdonos ezt a hirdetés összeállításának részeként kérte, nem külön fiókoldali zeneválasztóként.
+
+**How to apply:** A saját kész videó és a mintavideó legyen egyértelműen megkülönböztetve. A megosztási lehetőség nem engedély automatikus közösségi publikálásra.
+
 A tulajdonos a Facebook mellett TikTokra is automatikus videófeltöltést kért.
 
 A tulajdonos a szakmester.hu fejlécében már beállított TikTok-fiókot jelölte ki célként. Az ellenőrzött helyi beállításban ez https://tiktok.com/@szakmester.
