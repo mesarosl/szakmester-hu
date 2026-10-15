@@ -160,6 +160,43 @@ A webshop termékfeltöltési jogosultsága a Maximalista csomaghoz rögzített.
 - Az **50 webshoptermék vállalkozásonként összesített, közös országos keret**. Ugyanazon termék országos/nyelvi változatainak számítása még pontosítandó; a közös keret nem jogosít országonként külön 50 termékre.
 - A csomagváltás elszámolási kérdése továbbra is nyitott; az előző kérdésre nem érkezett választás.
 
+## 10. Új adminisztrátori elbírálás – egyeztetési követelmények
+
+Az alábbiak az új űrlap megbeszélésének részei, nem megvalósítási vagy élesítési utasítások.
+
+- A beküldött jelentkezés a tulajdonos által Nexusnak nevezett felületen és a főadminban is jelenjen meg.
+- Megnyitáskor azonnal a nyilvános weboldallal azonos megjelenésű hirdetés-előnézet látszódjon. Ez a hirdetés elbírálása, nem a privát cégregisztrációval összekevert adatlap.
+- A hirdetés felett legyen javítás, elutasítás, változtatások mentése és elfogadás. Minden részre kattintva lehessen megvizsgálni a beadott mezőértéket és javítani az elírásokat vagy ellentmondásokat.
+- A „Hirdető” gomb külön nyissa meg a fő regisztráció privát cégadatait. Az arra jogosult kezelő ezeket is javíthassa és külön menthesse.
+- Nyilvános megjelenés csak az elfogadás után történhet. A javítás mentése önmagában nem elfogadás.
+- Elfogadás után jelenjen meg a tulajdonos által „megbeszélt számnak” nevezett adat; jelentése még tisztázandó, nem található ki.
+- Legyen látható a regisztráció ideje, a csomag kezdete és lejárata; a tulajdonos hónapokban, tetszőleges idővel hosszabbíthasson.
+- Legyen kézi fizetési állapot: piros „Nincs kifizetve” és „Kifizetve”. A hat hónapos ajándék jogosultság és a tényleges díjtartozás megkülönböztetése még egyeztetendő.
+- A „Számla küldése” művelethez a tulajdonos a saját számlázási címére kért, teljes ügyfél-cégadatokat tartalmazó küldeményt ír le. A belső adatküldés, díjbekérő és jogi számla nem tekinthető automatikusan azonosnak.
+- A kiállítói cím, ország és még nem egyeztetett jogi adatok egyelőre maradjanak kitöltetlenek; a tulajdonos előbb az ügyvéddel és könyvelővel egyeztet. Külön szerkeszthető dokumentumsablont kér. A hiányos sablon nem tekinthető kibocsátható jogi számlának.
+
+## 11. Országválasztás a hirdetés készítésekor
+
+- A nyilvános hirdetési rész elején jelenjenek meg a csomag szerint választható célországok.
+- Országra kattintva ugyanannak a hirdetési űrlapnak az adott ország nyelvű változata nyíljon meg.
+- Minden kiválasztott országra külön, teljesen ki kell tölteni a szükséges adatokat és a helyi nyelvű tartalmakat. Az országos adatok ne írják felül egymást vagy a privát regisztrációt.
+- Másik országra továbbítás nem helyettesíti az ottani indulási, csomag- és jóváhagyási szabályokat.
+
+## 12. Hirdetői belépés és saját kezelőfelület
+
+- A tulajdonos felhasználónévvel és saját jelszóval történő belépést kér.
+- Sikeres belépéskor üdvözlés és „Hirdetés átnézése” jelenjen meg.
+- A hirdető módosíthassa és menthesse a hirdetését, például a telefonszámokat és a csomag által engedett kategóriákat.
+- Ez alatt a csomag szerint legyenek elérhetők a saját mesterhirdetések, munkaerő-kereső állásajánlatok, eszköz-/gépbérbeadás és webshop. A csomagjogosultságot a szervernek is ellenőriznie kell.
+- Az állásajánlat munkáltatói tartalom, nem automatikusan a cég saját álláskereső profilja.
+- A hirdető által módosított adatok újbóli jóváhagyásának szabálya még egyeztetendő.
+
+### Jelszó-visszaállítás – kérés és biztonsági pontosítás
+
+A tulajdonos előzetes e-mailes megerősítést kér, hogy valóban a felhasználó akar-e jelszót változtatni; probléma esetén legyen kapcsolatfelvételi lehetőség. A megerősítő „Igen” után 35 perc múlva kér visszaállítási lehetőséget, és további, nem nyilvános adatra utaló ellenőrzést írt le.
+
+Ez még nem végleges biztonsági terv. Egy sikertelen belépés önmagában ne módosítsa a jelszót, és ne indítson korlátlan levelezést. Javaslat: a felhasználó külön kérjen visszaállítást; a saját regisztrációs e-mail-címére küldött egyszer használható, lejáró hivatkozással igazolja a hozzáférést. Nyilvános hirdetési adat vagy könnyen kideríthető cégadat nem elegendő jelszó-visszaállítási bizonyíték. A 35 perc várakozás vagy linkérvényesség jelentését, a támadás elleni korlátozásokat és a második ellenőrzés szükségességét még tisztázni kell.
+
 ## Kapcsolódó egyeztetés
 
 A csomagok árazási és aktiválási jegyzete: `szakmester-csomagok-arjegyzek-jegyzet.md`. Az itt rögzített Profi és Maximalista eltéréseket a tulajdonos adta meg; további jogosultság, ár vagy keret nem tölthető ki találgatással. A Szerencse csomag külön feltételei változatlanul külön egyeztetést igényelnek.

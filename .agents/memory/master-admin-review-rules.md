@@ -5,6 +5,12 @@ description: Tulajdonosi csomagváltás és hosszabbítás, öt elutasítási sa
 
 ## Főadmin csomaglista és tulajdonosi kivételek
 
+Az új jelentkezési folyamat egyeztetésében a tulajdonos a Nexusnak nevezett felületen és a főadminban is kéri a beérkező jelentkezést. Megnyitáskor a hirdetés weboldal szerinti előnézete és felette az elbírálási műveletek jelenjenek meg; az egyes részekből legyen megvizsgálható és javítható a beadott mezőérték. A „Hirdető” külön nyissa meg a privát regisztrációs cégadatokat, külön javítással és mentéssel. Nyilvános megjelenés csak elfogadás után történhet. A hosszabbítást hónapokban kéri.
+
+**Why:** A tulajdonos külön hangsúlyozta, hogy a hirdetést bírálja el, nem a privát regisztrációs adatokat akarja nyilvános hirdetésként látni.
+
+**How to apply:** Az új igényt az egyeztetési dokumentummal együtt kezeld; a megbeszélés nem megvalósítási engedély. A „megbeszélt szám” jelentése még nem tisztázott. A javítás mentését ne kezeld automatikus jóváhagyásnak.
+
 A főadmin csomaglistájában legyen szűrési lehetőség.
 A tulajdonos adhasson egy mesternek másik csomagot, és saját döntése
 szerinti időtartamra hosszabbíthasson. Az egyedi tulajdonosi műveletet

@@ -39,6 +39,12 @@ díjakhoz és tényleges számlakiállítási feltételekhez igazodjon.
 
 ## Központi tulajdonosi helyettesítés
 
+Az új jelentkezési folyamat egyeztetésében a tulajdonos kézi „Nincs kifizetve” / „Kifizetve” állapotot, saját számlázási címére történő adatküldést és külön módosítható dokumentumsablont kér. A még nem egyeztetett kiállítói címet, országot és jogi adatokat egyelőre kitöltetlenül kívánja hagyni, amíg ügyvéddel és könyvelővel egyeztet.
+
+**Why:** A tulajdonos kifejezetten a további jogi és könyvelői megbeszéléshez kötötte ezek kitöltését.
+
+**How to apply:** Ne töltsd ki találgatással a kiállító adatait, és ne keverd össze a belső adatküldést, díjbekérőt, jogi számlát és fizetési visszaigazolást. Az új dokumentumküldés pontos jelentése még egyeztetés alatt van; hiányos mintát ne küldj ki jogi számlaként.
+
 A szakmester.hu tulajdonosa megerősítette, hogy a meglévő alapértelmezett számlamásolat-cím legyen a számlázási értesítések és számlamásolatok címzettje.
 
 **Why:** A címzettet külön kérdésben jóváhagyta; nem feltételezett személyes postafiók.
