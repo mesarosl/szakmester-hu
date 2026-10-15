@@ -31,6 +31,8 @@ A tulajdonos később kérte a regisztrációhoz integrált, 35–45 másodperce
 
 A tulajdonos kérése: a zeneválasztó és a mintavideó a hirdetési oldalon legyen, ne külön oszlopban. Többféle stílusból és több zenéből lehessen választani, meghallgatással. Alatta egy példa mutassa meg, hogyan készül majd a hirdető saját adataival és választott zenéjével a videó. Az elkészült videó a saját profilból legyen letölthető és továbbküldhető.
 
+Az „50” jelentését külön pontosította: 50 választható zene, több stílusban; nem 50 másodperces mintavideó.
+
 **Why:** A tulajdonos ezt a hirdetés összeállításának részeként kérte, nem külön fiókoldali zeneválasztóként.
 
 **How to apply:** A saját kész videó és a mintavideó legyen egyértelműen megkülönböztetve. A megosztási lehetőség nem engedély automatikus közösségi publikálásra.

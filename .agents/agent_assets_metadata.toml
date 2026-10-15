@@ -2147,3 +2147,353 @@ mtime_ms = 1791811699173
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/7c145e3c-1c5b-47f0-afd0-e4217aacd479/5d88f8f6-bd3e-4be3-b8d3-ed89c1c95e41"
 storage_version_token = "1791811731687391"
 content_type = "text/csv"
+
+[[outputs]]
+id = "OTa0C7yZxc58FroOtMPlM"
+uri = "file://generated-artifacts/master-account-preview-v2/music/pop-3.mp3"
+type = "audio"
+title = "Szakmester Pop Jó napot!"
+description = "Generated music: Bright modern instrumental pop, clean piano, warm synths and crisp pop drums. Distinct original composition number 3: uplifting catchy melody, energetic tempo. Create a complete 40 s…"
+
+[[outputs]]
+id = "yaPij7p-gtSwJqiAkBsjV"
+uri = "file://generated-artifacts/master-account-preview-v2/music/jazz-1.mp3"
+type = "audio"
+title = "Szakmester Jazz Reggeli kávé"
+description = "Generated music: Real instrumental jazz combo, acoustic upright bass, brushed jazz drums, warm piano and mellow saxophone, swung rhythm. Distinct original composition number 1: confident upbeat major…"
+
+[[outputs]]
+id = "Nvi6kLFadwjY-ijYfiAaZ"
+uri = "file://generated-artifacts/master-account-preview-v2/music/pop-2.mp3"
+type = "audio"
+title = "Szakmester Pop Lendületben"
+description = "Generated music: Bright modern instrumental pop, clean piano, warm synths and crisp pop drums. Distinct original composition number 2: gentle intimate warm mood, slower tempo. Create a complete 40 se…"
+
+[[outputs]]
+id = "gbkFgPtWA9fJfYASOLl3Y"
+uri = "file://generated-artifacts/master-account-preview-v2/music/jazz-4.mp3"
+type = "audio"
+title = "Szakmester Jazz Esti fények"
+description = "Generated music: Real instrumental jazz combo, acoustic upright bass, brushed jazz drums, warm piano and mellow saxophone, swung rhythm. Distinct original composition number 4: calm reassuring steady…"
+
+[[outputs]]
+id = "7LPycV5NU_jrvVpypIkmp"
+uri = "file://generated-artifacts/master-account-preview-v2/music/jazz-3.mp3"
+type = "audio"
+title = "Szakmester Jazz Kék délután"
+description = "Generated music: Real instrumental jazz combo, acoustic upright bass, brushed jazz drums, warm piano and mellow saxophone, swung rhythm. Distinct original composition number 3: uplifting catchy melod…"
+
+[[outputs]]
+id = "lSNLDM8GK1YwEm4T5effc"
+uri = "file://generated-artifacts/master-account-preview-v2/music/pop-5.mp3"
+type = "audio"
+title = "Szakmester Pop Holnap is"
+description = "Generated music: Bright modern instrumental pop, clean piano, warm synths and crisp pop drums. Distinct original composition number 5: optimistic expressive melody with a satisfying resolving ending.…"
+
+[[outputs]]
+id = "hVxfe_VLRjyap2TJ09yKw"
+uri = "file://generated-artifacts/master-account-preview-v2/music/pop-1.mp3"
+type = "audio"
+title = "Szakmester Pop Új kezdet"
+description = "Generated music: Bright modern instrumental pop, clean piano, warm synths and crisp pop drums. Distinct original composition number 1: confident upbeat major key, medium tempo. Create a complete 40 s…"
+
+[[outputs]]
+id = "zLZATgQV5rB3yd8CobDyR"
+uri = "file://generated-artifacts/master-account-preview-v2/music/acoustic-3.mp3"
+type = "audio"
+title = "Szakmester Akusztikus Kézzel alkotva"
+description = "Generated music: Natural fingerpicked acoustic guitar, light acoustic percussion, warm organic instrumental folk background. Distinct original composition number 3: uplifting catchy melody, energetic…"
+
+[[outputs]]
+id = "m4hTFomCGO7zidN47WNgk"
+uri = "file://generated-artifacts/master-account-preview-v2/music/rock-2.mp3"
+type = "audio"
+title = "Szakmester Rock Munkára készen"
+description = "Generated music: Positive instrumental light rock, real electric guitar riffs, bass guitar and live drum kit, no heavy distortion. Distinct original composition number 2: gentle intimate warm mood, s…"
+
+[[outputs]]
+id = "L8-S3thGBBBJFyb3gxyN2"
+uri = "file://generated-artifacts/master-account-preview-v2/music/jazz-2.mp3"
+type = "audio"
+title = "Szakmester Jazz Műhelyszünet"
+description = "Generated music: Real instrumental jazz combo, acoustic upright bass, brushed jazz drums, warm piano and mellow saxophone, swung rhythm. Distinct original composition number 2: gentle intimate warm m…"
+
+[[outputs]]
+id = "eGdlD75PVCFbRUV0nxqcx"
+uri = "file://generated-artifacts/master-account-preview-v2/music/acoustic-5.mp3"
+type = "audio"
+title = "Szakmester Akusztikus Csendes reggel"
+description = "Generated music: Natural fingerpicked acoustic guitar, light acoustic percussion, warm organic instrumental folk background. Distinct original composition number 5: optimistic expressive melody with …"
+
+[[outputs]]
+id = "p7WIPo1YKBAPz4N501_5v"
+uri = "file://generated-artifacts/master-account-preview-v2/music/electronic-3.mp3"
+type = "audio"
+title = "Szakmester Elektronikus Következő lépés"
+description = "Generated music: Polished instrumental electronic house, soft melodic synth arpeggios, clean four on the floor beat and deep bass. Distinct original composition number 3: uplifting catchy melody, ene…"
+
+[[outputs]]
+id = "mt66tsxZpd5jO9jnc2OvA"
+uri = "file://generated-artifacts/master-account-preview-v2/music/electronic-2.mp3"
+type = "audio"
+title = "Szakmester Elektronikus Precíz ritmus"
+description = "Generated music: Polished instrumental electronic house, soft melodic synth arpeggios, clean four on the floor beat and deep bass. Distinct original composition number 2: gentle intimate warm mood, s…"
+
+[[outputs]]
+id = "o2uyYbAXrS7XjjdNv0Y7R"
+uri = "file://generated-artifacts/master-account-preview-v2/music/rock-1.mp3"
+type = "audio"
+title = "Szakmester Rock Erős alapok"
+description = "Generated music: Positive instrumental light rock, real electric guitar riffs, bass guitar and live drum kit, no heavy distortion. Distinct original composition number 1: confident upbeat major key, …"
+
+[[outputs]]
+id = "O9y5oUD-QwosL7KQWV8zr"
+uri = "file://generated-artifacts/master-account-preview-v2/music/electronic-4.mp3"
+type = "audio"
+title = "Szakmester Elektronikus Tiszta vonalak"
+description = "Generated music: Polished instrumental electronic house, soft melodic synth arpeggios, clean four on the floor beat and deep bass. Distinct original composition number 4: calm reassuring steady pace,…"
+
+[[outputs]]
+id = "ndkuSLqiFxWgBxOEzVYJo"
+uri = "file://generated-artifacts/master-account-preview-v2/music/rock-3.mp3"
+type = "audio"
+title = "Szakmester Rock Teljes erővel"
+description = "Generated music: Positive instrumental light rock, real electric guitar riffs, bass guitar and live drum kit, no heavy distortion. Distinct original composition number 3: uplifting catchy melody, ene…"
+
+[[outputs]]
+id = "wdWhzRgTDmTW6xA-vlCTZ"
+uri = "file://generated-artifacts/master-account-preview-v2/music/acoustic-4.mp3"
+type = "audio"
+title = "Szakmester Akusztikus Nyitott ajtó"
+description = "Generated music: Natural fingerpicked acoustic guitar, light acoustic percussion, warm organic instrumental folk background. Distinct original composition number 4: calm reassuring steady pace, rich …"
+
+[[outputs]]
+id = "X8gy3tf-Rr4SiUC-leyhf"
+uri = "file://generated-artifacts/master-account-preview-v2/music/rock-4.mp3"
+type = "audio"
+title = "Szakmester Rock A csapat"
+description = "Generated music: Positive instrumental light rock, real electric guitar riffs, bass guitar and live drum kit, no heavy distortion. Distinct original composition number 4: calm reassuring steady pace,…"
+
+[[outputs]]
+id = "yo3qTyb4mlVuGoYHH6xdM"
+uri = "file://generated-artifacts/master-account-preview-v2/music/jazz-5.mp3"
+type = "audio"
+title = "Szakmester Jazz Séta a városban"
+description = "Generated music: Real instrumental jazz combo, acoustic upright bass, brushed jazz drums, warm piano and mellow saxophone, swung rhythm. Distinct original composition number 5: optimistic expressive …"
+
+[[outputs]]
+id = "PNVz4F-GTmlPY6itUt7qh"
+uri = "file://generated-artifacts/master-account-preview-v2/music/rock-5.mp3"
+type = "audio"
+title = "Szakmester Rock Megbízható ritmus"
+description = "Generated music: Positive instrumental light rock, real electric guitar riffs, bass guitar and live drum kit, no heavy distortion. Distinct original composition number 5: optimistic expressive melody…"
+
+[[outputs]]
+id = "KJ_22evwLb-ZlTj-vdbwy"
+uri = "file://generated-artifacts/master-account-preview-v2/music/afro-2.mp3"
+type = "audio"
+title = "Szakmester Afro Úton vagyunk"
+description = "Generated music: Instrumental Afrobeats, layered African percussion, warm plucked guitar melodies, rounded bass and positive relaxed groove. Distinct original composition number 2: gentle intimate wa…"
+
+[[outputs]]
+id = "DRfIg8r4omeqqu8eO8Np_"
+uri = "file://generated-artifacts/master-account-preview-v2/music/pop-4.mp3"
+type = "audio"
+title = "Szakmester Pop Biztos kézzel"
+description = "Generated music: Bright modern instrumental pop, clean piano, warm synths and crisp pop drums. Distinct original composition number 4: calm reassuring steady pace, rich harmonies. Create a complete 4…"
+
+[[outputs]]
+id = "tQ6BBJBJuQXJwqg0RbI7V"
+uri = "file://generated-artifacts/master-account-preview-v2/music/soul-1.mp3"
+type = "audio"
+title = "Szakmester Soul Jó kezekben"
+description = "Generated music: Warm instrumental soul and neo soul, expressive Rhodes electric piano, soulful electric bass and laid back live drums. Distinct original composition number 1: confident upbeat major …"
+
+[[outputs]]
+id = "gQ9UE04ZXld-1WHQAOmQy"
+uri = "file://generated-artifacts/master-account-preview-v2/music/electronic-1.mp3"
+type = "audio"
+title = "Szakmester Elektronikus Új technika"
+description = "Generated music: Polished instrumental electronic house, soft melodic synth arpeggios, clean four on the floor beat and deep bass. Distinct original composition number 1: confident upbeat major key, …"
+
+[[outputs]]
+id = "0ZAS9MbiTaCa6F0aDOoYR"
+uri = "file://generated-artifacts/master-account-preview-v2/music/acoustic-1.mp3"
+type = "audio"
+title = "Szakmester Akusztikus Fa és fény"
+description = "Generated music: Natural fingerpicked acoustic guitar, light acoustic percussion, warm organic instrumental folk background. Distinct original composition number 1: confident upbeat major key, medium…"
+
+[[outputs]]
+id = "6yk7J0_WsR6kvjRs_uKa6"
+uri = "file://generated-artifacts/master-account-preview-v2/music/electronic-5.mp3"
+type = "audio"
+title = "Szakmester Elektronikus Mozgásban"
+description = "Generated music: Polished instrumental electronic house, soft melodic synth arpeggios, clean four on the floor beat and deep bass. Distinct original composition number 5: optimistic expressive melody…"
+
+[[outputs]]
+id = "kYQCGN0IDsOB1X3CPyL_2"
+uri = "file://generated-artifacts/master-account-preview-v2/music/soul-2.mp3"
+type = "audio"
+title = "Szakmester Soul Szívvel készül"
+description = "Generated music: Warm instrumental soul and neo soul, expressive Rhodes electric piano, soulful electric bass and laid back live drums. Distinct original composition number 2: gentle intimate warm mo…"
+
+[[outputs]]
+id = "TAq-liL90aMd8wq6OwDvU"
+uri = "file://generated-artifacts/master-account-preview-v2/music/acoustic-2.mp3"
+type = "audio"
+title = "Szakmester Akusztikus Otthon készül"
+description = "Generated music: Natural fingerpicked acoustic guitar, light acoustic percussion, warm organic instrumental folk background. Distinct original composition number 2: gentle intimate warm mood, slower …"
+
+[[outputs]]
+id = "MPdi5BTcsvYm06Ds_FNs6"
+uri = "file://generated-artifacts/master-account-preview-v2/music/soul-3.mp3"
+type = "audio"
+title = "Szakmester Soul Meleg otthon"
+description = "Generated music: Warm instrumental soul and neo soul, expressive Rhodes electric piano, soulful electric bass and laid back live drums. Distinct original composition number 3: uplifting catchy melody…"
+
+[[outputs]]
+id = "TkoeDGCWyUJWebn6k_xOG"
+uri = "file://generated-artifacts/master-account-preview-v2/music/funk-1.mp3"
+type = "audio"
+title = "Szakmester Funk Pörgős műhely"
+description = "Generated music: Playful instrumental funk, tight syncopated bass guitar, clean wah guitar, clavinet and crisp live funk drums. Distinct original composition number 1: confident upbeat major key, med…"
+
+[[outputs]]
+id = "GxLyYYZ548V1_42sREYsM"
+uri = "file://generated-artifacts/master-account-preview-v2/music/soul-5.mp3"
+type = "audio"
+title = "Szakmester Soul Megérkezés"
+description = "Generated music: Warm instrumental soul and neo soul, expressive Rhodes electric piano, soulful electric bass and laid back live drums. Distinct original composition number 5: optimistic expressive m…"
+
+[[outputs]]
+id = "n7CUEq7naPLd6wfDfaDFf"
+uri = "file://generated-artifacts/master-account-preview-v2/music/funk-2.mp3"
+type = "audio"
+title = "Szakmester Funk Jó összhang"
+description = "Generated music: Playful instrumental funk, tight syncopated bass guitar, clean wah guitar, clavinet and crisp live funk drums. Distinct original composition number 2: gentle intimate warm mood, slow…"
+
+[[outputs]]
+id = "EKMcoCtmGbmLQinVZrGkd"
+uri = "file://generated-artifacts/master-account-preview-v2/music/funk-4.mp3"
+type = "audio"
+title = "Szakmester Funk Friss lendület"
+description = "Generated music: Playful instrumental funk, tight syncopated bass guitar, clean wah guitar, clavinet and crisp live funk drums. Distinct original composition number 4: calm reassuring steady pace, ri…"
+
+[[outputs]]
+id = "cTvWOP0iS-A9mmM-JDmu5"
+uri = "file://generated-artifacts/master-account-preview-v2/music/soul-4.mp3"
+type = "audio"
+title = "Szakmester Soul Figyelem"
+description = "Generated music: Warm instrumental soul and neo soul, expressive Rhodes electric piano, soulful electric bass and laid back live drums. Distinct original composition number 4: calm reassuring steady …"
+
+[[outputs]]
+id = "rsKIG4Rl1SmBuQNAlckSB"
+uri = "file://generated-artifacts/master-account-preview-v2/music/funk-3.mp3"
+type = "audio"
+title = "Szakmester Funk Pontos munka"
+description = "Generated music: Playful instrumental funk, tight syncopated bass guitar, clean wah guitar, clavinet and crisp live funk drums. Distinct original composition number 3: uplifting catchy melody, energe…"
+
+[[outputs]]
+id = "TILSz6SQ_sNPAmX8htCrD"
+uri = "file://generated-artifacts/master-account-preview-v2/music/latin-1.mp3"
+type = "audio"
+title = "Szakmester Latin Napfényes nap"
+description = "Generated music: Sunny instrumental Latin bossa and samba, nylon string guitar, gentle congas, shaker and melodic piano. Distinct original composition number 1: confident upbeat major key, medium tem…"
+
+[[outputs]]
+id = "t1t6888bqJ5IrxtRX7FjV"
+uri = "file://generated-artifacts/master-account-preview-v2/music/funk-5.mp3"
+type = "audio"
+title = "Szakmester Funk Összeáll a kép"
+description = "Generated music: Playful instrumental funk, tight syncopated bass guitar, clean wah guitar, clavinet and crisp live funk drums. Distinct original composition number 5: optimistic expressive melody wi…"
+
+[[outputs]]
+id = "tqCh110kYH3HM9qor-_uo"
+uri = "file://generated-artifacts/master-account-preview-v2/music/latin-2.mp3"
+type = "audio"
+title = "Szakmester Latin Könnyed lépések"
+description = "Generated music: Sunny instrumental Latin bossa and samba, nylon string guitar, gentle congas, shaker and melodic piano. Distinct original composition number 2: gentle intimate warm mood, slower temp…"
+
+[[outputs]]
+id = "4_0NijpeJNUfzEXMXqTdD"
+uri = "file://generated-artifacts/master-account-preview-v2/music/latin-4.mp3"
+type = "audio"
+title = "Szakmester Latin Nyári műhely"
+description = "Generated music: Sunny instrumental Latin bossa and samba, nylon string guitar, gentle congas, shaker and melodic piano. Distinct original composition number 4: calm reassuring steady pace, rich harm…"
+
+[[outputs]]
+id = "MSUefOoqq-WJjFiuQNTE8"
+uri = "file://generated-artifacts/master-account-preview-v2/music/afro-5.mp3"
+type = "audio"
+title = "Szakmester Afro Együtt építünk"
+description = "Generated music: Instrumental Afrobeats, layered African percussion, warm plucked guitar melodies, rounded bass and positive relaxed groove. Distinct original composition number 5: optimistic express…"
+
+[[outputs]]
+id = "wdv4-jCI1k6FL6kvvzOyN"
+uri = "file://generated-artifacts/master-account-preview-v2/music/afro-4.mp3"
+type = "audio"
+title = "Szakmester Afro Bizalom"
+description = "Generated music: Instrumental Afrobeats, layered African percussion, warm plucked guitar melodies, rounded bass and positive relaxed groove. Distinct original composition number 4: calm reassuring st…"
+
+[[outputs]]
+id = "9K1dC9A3hGVVmdPjGzdFt"
+uri = "file://generated-artifacts/master-account-preview-v2/music/afro-1.mp3"
+type = "audio"
+title = "Szakmester Afro Közös ritmus"
+description = "Generated music: Instrumental Afrobeats, layered African percussion, warm plucked guitar melodies, rounded bass and positive relaxed groove. Distinct original composition number 1: confident upbeat m…"
+
+[[outputs]]
+id = "vWZ9o7UYoeLAgCfG2DPBp"
+uri = "file://generated-artifacts/master-account-preview-v2/music/afro-3.mp3"
+type = "audio"
+title = "Szakmester Afro Nyitott világ"
+description = "Generated music: Instrumental Afrobeats, layered African percussion, warm plucked guitar melodies, rounded bass and positive relaxed groove. Distinct original composition number 3: uplifting catchy m…"
+
+[[outputs]]
+id = "Z7UDd_zkzaJkUmgXZYvcO"
+uri = "file://generated-artifacts/master-account-preview-v2/music/latin-5.mp3"
+type = "audio"
+title = "Szakmester Latin Mosolyogva"
+description = "Generated music: Sunny instrumental Latin bossa and samba, nylon string guitar, gentle congas, shaker and melodic piano. Distinct original composition number 5: optimistic expressive melody with a sa…"
+
+[[outputs]]
+id = "_V732mB-HYmzo_ey8C4zV"
+uri = "file://generated-artifacts/master-account-preview-v2/music/latin-3.mp3"
+type = "audio"
+title = "Szakmester Latin Derűs otthon"
+description = "Generated music: Sunny instrumental Latin bossa and samba, nylon string guitar, gentle congas, shaker and melodic piano. Distinct original composition number 3: uplifting catchy melody, energetic tem…"
+
+[[outputs]]
+id = "Atud27rEm32vKSDVWSVtj"
+uri = "file://generated-artifacts/master-account-preview-v2/music/traditional-3.mp3"
+type = "audio"
+title = "Szakmester Hagyományos / népies Régi értékek"
+description = "Generated music: Instrumental Central European folk inspired acoustic music, violin, cimbalom and acoustic guitar, tasteful gentle dance rhythm. Distinct original composition number 3: uplifting catc…"
+
+[[outputs]]
+id = "oFoIZw3oGrtILX1KXfOs1"
+uri = "file://generated-artifacts/master-account-preview-v2/music/traditional-2.mp3"
+type = "audio"
+title = "Szakmester Hagyományos / népies Hagyomány és tudás"
+description = "Generated music: Instrumental Central European folk inspired acoustic music, violin, cimbalom and acoustic guitar, tasteful gentle dance rhythm. Distinct original composition number 2: gentle intimat…"
+
+[[outputs]]
+id = "AL-tUqRHCdQUkg_SjSnMq"
+uri = "file://generated-artifacts/master-account-preview-v2/music/traditional-1.mp3"
+type = "audio"
+title = "Szakmester Hagyományos / népies Mesterfogás"
+description = "Generated music: Instrumental Central European folk inspired acoustic music, violin, cimbalom and acoustic guitar, tasteful gentle dance rhythm. Distinct original composition number 1: confident upbe…"
+
+[[outputs]]
+id = "HZzZpCWM6saZggyq8Sc7b"
+uri = "file://generated-artifacts/master-account-preview-v2/music/traditional-4.mp3"
+type = "audio"
+title = "Szakmester Hagyományos / népies Dolgos kezek"
+description = "Generated music: Instrumental Central European folk inspired acoustic music, violin, cimbalom and acoustic guitar, tasteful gentle dance rhythm. Distinct original composition number 4: calm reassurin…"
+
+[[outputs]]
+id = "QH--5EnVwzBEfpuKDudEE"
+uri = "file://generated-artifacts/master-account-preview-v2/music/traditional-5.mp3"
+type = "audio"
+title = "Szakmester Hagyományos / népies Hazai műhely"
+description = "Generated music: Instrumental Central European folk inspired acoustic music, violin, cimbalom and acoustic guitar, tasteful gentle dance rhythm. Distinct original composition number 5: optimistic exp…"

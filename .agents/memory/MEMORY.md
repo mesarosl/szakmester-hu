@@ -98,3 +98,4 @@
 - [Hirdetői szövegek üzleti megszólítása](advertising-language-style.md) — jóváhagyott magyar mondat, „Amennyiben”, magázó hangnem és természetes országos fordítások.
 - [Országos dokumentumok és UI-futtató](fach-native-runtime-integrity.md) — a közös és helyi modul ne birtokolja egyszerre a felületet; a PDF aláírása fontosabb a MIME-típusnál.
 - [Országos biztosítási címzettek](country-insurance-routing.md) — a magyar partner nem automatikus fogadó; Fachmeisterben külön jóváhagyott országos kapcsolattartók kellenek.
+- [Zenegenerálás párhuzamossága](audio-generation-concurrency.md) — nagy katalógusnál korlátozott csoportokban generálj; a feladatkezelő nem szolgáltatói várólista.

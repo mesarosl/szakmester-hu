@@ -1,0 +1,127 @@
+szakmester-registration-form .am-nav {
+  display:flex;flex-wrap:wrap;gap:7px;margin:20px 0 12px;padding:10px;
+  border:1px solid #b9cbb9;background:#e8f0e3;
+}
+szakmester-registration-form .am-nav a {
+  display:inline-flex;align-items:center;min-height:36px;padding:6px 10px;
+  border:1px solid #a7bba7;background:#f9fcf4;color:#263c32;
+  font-size:12px;font-weight:800;text-decoration:none;
+}
+szakmester-registration-form .am-nav a:hover { background:#e2efdf; }
+szakmester-registration-form .am-media-section {
+  margin:24px 0 0;padding:clamp(16px,3vw,26px);
+  border:1px solid #9eb59e;border-top:4px solid #315c43;
+  background:linear-gradient(135deg,#f9fcf4,#e8f0e3);
+  scroll-margin-top:18px;
+}
+szakmester-registration-form .am-section-head {
+  display:flex;justify-content:space-between;align-items:flex-start;gap:20px;
+  margin-bottom:18px;
+}
+szakmester-registration-form .am-section-head h3,
+szakmester-registration-form .am-subhead {
+  margin:0 0 6px;font:700 clamp(19px,2.6vw,24px)/1.2 "Fraunces",serif;color:#263c32;
+}
+szakmester-registration-form .am-section-head p { margin:0;color:#53675a;font-size:13px; }
+szakmester-registration-form .am-count {
+  flex:0 0 auto;padding:6px 9px;border:1px solid #a7bba7;
+  color:#315c43;font:500 11px "DM Mono",monospace;
+}
+szakmester-registration-form .am-filters {
+  display:grid;grid-template-columns:minmax(180px,.7fr) minmax(220px,1.3fr);
+  gap:12px;margin:18px 0 12px;
+}
+szakmester-registration-form .am-filters label { color:#344b3c;font-size:12px;font-weight:800; }
+szakmester-registration-form .am-filters input,
+szakmester-registration-form .am-filters select {
+  display:block;width:100%;min-height:43px;margin-top:5px;padding:8px 10px;
+  border:1px solid #9eb79f;background:#f9fcf4;color:#263c32;font:inherit;
+}
+szakmester-registration-form .am-track-list {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
+  max-height:390px;overflow:auto;padding:2px;
+}
+szakmester-registration-form .am-track {
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;
+  min-width:0;padding:11px;border:1px solid #c1d0be;background:#f9fcf4;
+  transition:background .16s ease,border-color .16s ease,transform .16s ease;
+}
+szakmester-registration-form .am-track:hover { transform:translateY(-1px);border-color:#7e9b7e; }
+szakmester-registration-form .am-track.is-selected {
+  border:2px solid #315c43;padding:10px;background:#e2efdf;
+}
+szakmester-registration-form .am-track-meta { min-width:0; }
+szakmester-registration-form .am-track-title { display:block;overflow:hidden;color:#263c32;font-size:13px;font-weight:800;text-overflow:ellipsis;white-space:nowrap; }
+szakmester-registration-form .am-track-sub { display:block;margin-top:3px;color:#66796c;font:11px "DM Mono",monospace; }
+szakmester-registration-form .am-track-actions { display:flex;align-items:center;gap:6px; }
+szakmester-registration-form .am-track-actions button {
+  min-height:35px;padding:6px 9px;border:1px solid #819b87;background:#f9fcf4;
+  color:#263c32;font-size:11px;font-weight:800;
+}
+szakmester-registration-form .am-track-actions button[data-action="am-select"] { background:#315c43;color:#f8fcf5; }
+szakmester-registration-form .am-track.is-selected .am-track-actions button[data-action="am-select"] { background:#254632; }
+szakmester-registration-form .am-track[aria-current="true"] .am-track-title::after {
+  content:" · kiválasztva";color:#315c43;font-size:10px;
+}
+szakmester-registration-form .am-empty {
+  grid-column:1/-1;padding:18px;border:1px dashed #9eb59e;color:#53675a;
+  font-size:13px;text-align:center;
+}
+szakmester-registration-form .am-audio-wrap {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,.8fr);gap:15px;
+  align-items:center;margin-top:12px;padding:12px;border-left:3px solid #24629a;background:#e4eff8;
+}
+szakmester-registration-form .am-audio-wrap p { margin:0;color:#284b67;font-size:12px; }
+szakmester-registration-form .am-audio-wrap audio { width:100%;min-width:0;height:40px; }
+szakmester-registration-form .am-status { min-height:1.5em;margin:8px 0 0;color:#53675a;font-size:12px; }
+szakmester-registration-form .am-sample {
+  display:grid;grid-template-columns:minmax(0,1.45fr) minmax(220px,.8fr);gap:20px;
+  align-items:center;margin-top:26px;padding-top:20px;border-top:1px solid #b9cbb9;
+  scroll-margin-top:18px;
+}
+szakmester-registration-form .am-stage {
+  overflow:hidden;border:1px solid #718c74;background:#263c32;
+  box-shadow:0 8px 22px #344b3620;
+}
+szakmester-registration-form .am-stage canvas { display:block;width:100%;aspect-ratio:16/9; }
+szakmester-registration-form .am-sample-copy h4 { margin:0 0 8px;font:700 20px/1.2 "Fraunces",serif; }
+szakmester-registration-form .am-sample-copy p { margin:0 0 13px;color:#53675a;font-size:13px; }
+szakmester-registration-form .am-sample-copy .am-status { color:#53675a; }
+szakmester-registration-form .am-profile-tools {
+  margin:18px 0 0;padding:18px;border:1px solid #b9cbb9;background:#f9fcf4;
+  scroll-margin-top:18px;
+}
+szakmester-registration-form .am-export {
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;
+  margin-top:12px;padding:13px;border:1px solid #c1d0be;background:#edf3e9;
+}
+szakmester-registration-form .am-progress { width:100%;height:10px;margin-top:10px;accent-color:#315c43; }
+szakmester-registration-form .am-result { margin-top:12px;padding:13px;border-left:3px solid #24629a;background:#e4eff8; }
+szakmester-registration-form .am-result video { display:block;width:min(100%,680px);margin-top:10px;background:#263c32; }
+szakmester-registration-form .am-result a { display:inline-block;margin:10px 10px 0 0;color:#24629a;font-weight:800; }
+szakmester-registration-form .am-print-grid {
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px;
+}
+szakmester-registration-form .am-print-item { min-width:0;padding:8px;border:1px solid #c1d0be;background:#edf3e9; }
+szakmester-registration-form .am-print-item img { display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#fff; }
+szakmester-registration-form .am-print-item a { display:block;margin-top:7px;color:#24629a;font-size:11px;font-weight:800;text-align:center; }
+szakmester-registration-form .am-anchor-note { margin:8px 0 0;color:#66796c;font-size:11px;line-height:1.55; }
+szakmester-registration-form .am-hidden-canvas { position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%); }
+@media (max-width:700px) {
+  szakmester-registration-form .am-track-list { grid-template-columns:1fr; }
+  szakmester-registration-form .am-sample { grid-template-columns:1fr; }
+  szakmester-registration-form .am-print-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media (max-width:520px) {
+  szakmester-registration-form .am-section-head { flex-direction:column;gap:8px; }
+  szakmester-registration-form .am-filters,szakmester-registration-form .am-audio-wrap { grid-template-columns:1fr; }
+  szakmester-registration-form .am-track { grid-template-columns:minmax(0,1fr); }
+  szakmester-registration-form .am-track-actions { justify-content:flex-start; }
+  szakmester-registration-form .am-export { grid-template-columns:1fr; }
+}
+@media (prefers-reduced-motion:reduce) {
+  szakmester-registration-form .am-track { transition:none; }
+}
+@media print {
+  szakmester-registration-form .am-nav,.am-media-section,.am-export button { display:none!important; }
+}
