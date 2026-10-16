@@ -1,0 +1,191 @@
+
+TECH-SPECIFIKÁCIÓ A REPLIT AGENT RÉSZÉRE (Másolható utasítás)
+
+markdown
+# SZAKMESTER.HU MARKETPLACE & LOKALIZÁCIÓS LOGIKA SPECIFIKÁCIÓ
+
+## 1. Jogosultságok és Földrajzi Korlátok (Geofencing)
+- A Kereskedelmi Webshop és a Gépkölcsönzés (Bérbeadás) modulok belső piacok. 
+- Egy adott országban (pl. HU) regisztrált mester KIZÁRÓLAG a saját országán belüli Webshop/Bérlet felületen értékesíthet vagy adhat bérbe eszközt. Román (RO) regisztrációval rendelkező fiók nem listázhat terméket a magyar (HU) piactéren.
+
+## 2. Határokon Átnyúló Toborzás (Cross-Border HR) Logika
+- Kivétel a korlátozás alól: A munkaerő-toborzás (Álláshirdetések / "Munkásokat keresek").
+- Ha egy romániai (RO) vállalkozó Magyarországon keres munkaerőt, a hirdetése a magyarországi látogatók számára az "Álláskeresők / Munka" szekcióban jelenik meg.
+- Megjelenítési kötelezettség: A felugró ablak fejlécében a romániai vállalkozás logója és a nemzetközi lokalizációs sáv jelenik meg ("Romániai partner állásajánlata").
+- Adatmezők: Ugyanaz a gazdag kapcsolati struktúra (Üzenetküldés, E-mail, Közvetlen hívás, Social Media profilképes Dock, YouTube videó beágyazás).
+
+## 3. Kapcsolt B2B Kereskedelmi Hirdetések (Cross-Selling)
+- Ha a külföldi vagy helyi mester toborzási céllal lép be, jogosult a saját álláshirdetése mellé "Kapcsolt B2B hirdetéseket" elhelyezni.
+- Példa: Munkásszállást keres a külföldről érkező munkásainak, vagy gépjárműveket, teherautókat bérelne a projekt idejére.
+- Ezek a hirdetések a fogyasztói webshop helyett a fő "Mester hirdetések" (B2B Marketplace) menüpont alá futnak be.
+Körültekintően használja a kódot.
+
+SEO ÉS META MOTOR (Országonkénti egyedi Meta, duplikált tartalom nélkül)
+
+A keresők (Google) büntetik, ha ugyanaz a nemzetközi hirdetés több ország aldomainjén vagy aloldalán azonos szöveggel (Duplicate Content) jelenik meg. Ezt úgy oldjuk meg, hogy a frontend dinamikusan generálja a keresőrobotoknak a canonical tageket és a lokalizált Meta adatokat.
+Fájlnév: seo-meta-handler.php
+php
+<?php
+/**
+ * Szakmester.hu - Nemzetközi SEO és Meta Tag Generáló Motor
+ * Megakadályozza a duplikált tartalmakat (Duplicate Content Penalty) szigorú Canonical kezeléssel.
+ */
+
+function renderSzakmesterSEO($pageType, $data, $currentCountry) {
+    // Alapértelmezett beállítások országok szerint
+    $domains = [
+        "HU" => "https://szakmester.hu",
+        "RO" => "https://szakmester.ro",
+        "TR" => "https://beraber.tr",
+        "DE" => "https://szakmester.de"
+    ];
+
+    $baseDomain = $domains[$currentCountry] ?? "https://szakmester.hu";
+    $currentUrl = $baseDomain . $_SERVER['REQUEST_URI'];
+    
+    // Eredeti forrásország meghatározása (az adatbázisból)
+    $sourceCountry = $data['country'] ?? $currentCountry;
+    $canonicalUrl = ($domains[$sourceCountry] ?? $baseDomain) . "/hirdetes/" . ($data['slug'] ?? 'view');
+
+    // Lokalizált címek és leírások összeállítása a tartalom típusa alapján
+    $title = "";
+    $description = "";
+
+    if ($pageType === 'job_recruitment') {
+        // Határokon átnyúló álláshirdetés SEO
+        $title = htmlspecialchars($data['displayName']) . " munkásokat keres - Külföldi Munkaerő Toborzás | Szakmester";
+        $description = "Aktív álláshirdetés! " . htmlspecialchars($data['displayName']) . " munkatársakat keres. Tekintse meg a kapcsolati adatokat, közösségi profilokat és videós bemutatót.";
+    } else if ($pageType === 'b2b_marketplace') {
+        // Kapcsolt kereskedelmi hirdetés (pl. szálláskeresés, autó bérlés)
+        $title = htmlspecialchars($data['title']) . " - Mester Hirdetések | Szakmester " . $currentCountry;
+        $description = "B2B Mester Hirdetés: " . htmlspecialchars($data['description_short']);
+    } else {
+        // Standard helyi mester hirdetés
+        $title = htmlspecialchars($data['displayName']) . " - " . htmlspecialchars($data['category']) . " | Szakmester";
+        $description = htmlspecialchars($data['description']);
+    }
+
+    // HTML Meta tag kimenetek generálása
+    echo "\n<!-- Szakmester Nemzetközi SEO Motor -->\n";
+    echo "<title>" . $title . "</title>\n";
+    echo "<meta name=\"description\" content=\"" . substr(strip_tags($description), 0, 160) . "\">\n";
+    
+    // A LEGFONTOSABB SOR: Megmondja a Google-nek, hogy hol van az eredeti hirdetés, nincs duplikáció!
+    echo "<link rel=\"canonical\" href=\"" . $canonicalUrl . "\">\n";
+    
+    // Hreflang tagek a nyelvi verziók összekötéséhez
+    foreach ($domains as $code => $url) {
+        echo "<link rel=\"alternate\" hreflang=\"" . strtolower($code) . "\" href=\"" . $url . $_SERVER['REQUEST_URI'] . "\" />\n";
+    }
+    echo "<!-- Keresőoptimalizálás Vége -->\n";
+}
+?>
+Körültekintően használja a kódot.
+
+JAVÍTOTT MARKETPLACE ÉS HR ADATBÁZIS STRUKTÚRA
+
+Ez az SQL szkript kibővíti a meglévő rendszert a Toborzási (HR) hirdetések, az Országos geofencing korlátok és a B2B Mester hirdetések kezelésével.
+Fájlnév: marketplace_and_hr_architecture.sql
+sql
+-- 1. TÁBLA: Kereskedelmi és HR Hirdetések Központi Táblája
+CREATE TABLE IF NOT EXISTS `sm_marketplace_listings` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `master_id` INT NOT NULL,                  -- Kapcsolat a profil végponttal
+  `origin_country` VARCHAR(2) NOT NULL,      -- A hirdető mester saját regisztrációs országa (pl. RO, HU)
+  `target_country` VARCHAR(2) NOT NULL,      -- Ahol a hirdetést meg akarja jeleníteni (pl. HU)
+  `listing_type` ENUM('webshop', 'rental', 'job_recruitment', 'b2b_connected') NOT NULL, 
+  `title_hu` VARCHAR(255) NOT NULL,
+  `title_en` VARCHAR(255) DEFAULT NULL,
+  `title_ro` VARCHAR(255) DEFAULT NULL,
+  `slug` VARCHAR(255) NOT NULL UNIQUE,
+  `price_sale` DECIMAL(10,2) DEFAULT 0.00,
+  `price_rental_day` DECIMAL(10,2) DEFAULT 0.00,
+  `required_deposit` DECIMAL(10,2) DEFAULT 0.00,
+  `stock_quantity` INT DEFAULT 1,
+  `is_active` TINYINT(1) DEFAULT 1,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 2. TÁBLA: B2B Kapcsolt Hirdetések (Munkásszállás keresés, Autóbérlés mestereknek)
+CREATE TABLE IF NOT EXISTS `sm_b2b_connected_services` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `listing_id` INT NOT NULL,
+  `service_category` ENUM('szallas_kereses', 'auto_berles', 'eszkoz_beszerzes') NOT NULL,
+  `details_text` TEXT NOT NULL,
+  FOREIGN KEY (`listing_id`) REFERENCES `sm_marketplace_listings`(`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- MINTAADATOK INJEKTÁLÁSA A TESZTELÉSHEZ (Loopia / Replit Agent részére)
+
+-- Minta 1: Romániai vállalkozó (RO) magyarországi (HU) álláshirdetése (Toborzás az álláskereső menübe)
+INSERT INTO `sm_marketplace_listings` (`master_id`, `origin_country`, `target_country`, `listing_type`, `title_hu`, `title_ro`, `slug`) 
+VALUES (99, 'RO', 'HU', 'job_recruitment', 'Tapasztalt villanyszerelőket keresünk azonnali romániai kezdéssel', 'Cautam electricieni experimentati', 'ro-master-toborzas-hu');
+
+-- Minta 2: A fenti román mester kapcsolt B2B hirdetése (Munkásszállást keres a mester hirdetések menübe)
+INSERT INTO `sm_marketplace_listings` (`master_id`, `origin_country`, `target_country`, `listing_type`, `title_hu`, `slug`) 
+VALUES (99, 'RO', 'HU', 'b2b_connected', '15 fős brigád részére hosszú távra munkásszállást keresünk Budapesten', 'ro-master-szallas-keres-hu');
+Körültekintően használja a kódot.
+
+BACKEND INTEGRÁCIÓS LOGIKA (API Router)
+
+Ez a backend kód szigorúan ellenőrzi, hogy a beérkező kérés országkódja alapján mi jelenhet meg a Webshopban, és mi kerül át az Álláskeresők vagy a Mester hirdetések menübe.
+Fájlnév: marketplace_router.php
+php
+<?php
+/**
+ * Szakmester.hu - Nemzetközi Piactér és HR Hirdetés Elosztó API
+ */
+
+header("Content-Type: application/json; charset=UTF-8");
+
+// Feltételezett bejövő paraméterek a Loopia frontendről:
+$currentSiteCountry = $_GET['site_country'] ?? 'HU'; // A weboldal, amit épp néznek
+$menuSection = $_GET['menu_section'] ?? 'webshop';    // webshop, rental, jobs, master_menu
+$lang = $_GET['lang'] ?? 'hu';
+
+// Adatbázis szűrési feltételek felépítése a geofencing szabályok szerint
+$sql = "SELECT * FROM sm_marketplace_listings WHERE target_country = :target_country AND is_active = 1";
+
+switch ($menuSection) {
+    case 'webshop':
+        // Védett belső piac: csak helyi hirdetők eladó termékei
+        $sql .= " AND listing_type = 'webshop' AND origin_country = :site_country";
+        break;
+        
+    case 'rental':
+        // Védett belső piac: csak helyi hirdetők bérbeadásai
+        $sql .= " AND listing_type = 'rental' AND origin_country = :site_country";
+        break;
+        
+    case 'jobs':
+        // Nemzetközi toborzás: Bárki hirdethet ide, aki munkásokat keres az adott célországban
+        $sql .= " AND listing_type = 'job_recruitment'";
+        break;
+        
+    case 'master_menu':
+        // B2B kapcsolt hirdetések (szállás, autó bérlés a mestereknek)
+        $sql .= " AND listing_type = 'b2b_connected'";
+        break;
+}
+
+// Az ágens itt végzi el a PDO lekérdezést az összekötött Loopia adatbázisból:
+// $stmt = $pdo->prepare($sql);
+// ... lekérdezés futtatása és JSON kimenet képzés ...
+
+echo json_serialize_mock_response($menuSection, $currentSiteCountry);
+
+function json_serialize_mock_response($section, $country) {
+    return json_encode([
+        "status" => "success",
+        "current_context" => [
+            "site_country" => $country,
+            "rendered_section" => $section
+        ],
+        "notice" => "Az elosztó router sikeresen elkülönítette a belső kereskedelmi és a nemzetközi toborzási hirdetéseket."
+    ]);
+}
+?>
+Körültekintően használja a kódot.
+Ha átadtad a struktúrát a Replit Agentnek, jelezd nekem:
+• Sikerült-e a SEO motor beépítésével megfelelően élesíteni az automatikus canonical címeket az előnézeti oldalakon?
+• Készítsek-e egy regisztráció utáni bekötési mintát, ahol a mester kiválaszthatja a csomagja alapján, hogy helyi webshop vagy nemzetközi toborzó hirdetést ind
