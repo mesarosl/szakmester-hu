@@ -48,6 +48,12 @@ A nyomtatványok platformjelzésének szövege „Dolgozzunk együtt”, a Szakm
 
 **How to apply:** Ezt a feliratot és a meglévő márkaszíneket alkalmazd a kért nyomtatható anyagokon; ez nem engedély a weboldal globális szlogenjének módosítására.
 
+Az ajtómatricák jelenlegi megjelenése csak ideiglenesen maradhat: a tulajdonos nem fogadta el a designt, a végleges mintát ő tervezi meg. Következőként egy névjegykártyát és két naptártervet kért.
+
+**Why:** „majd lecsereljuk normalisra … megtervezem a mintat en”.
+
+**How to apply:** Ne kezeld a fennhagyást vizuális jóváhagyásként, és ne tervezz újabb matricaváltozatokat kérés nélkül. A korábbi nyomtatványokat őrizd meg; a végleges matricához várd meg a tulajdonos mintáját.
+
 **Why:** A QR-kódot ablakra vagy autóra ragasztják, ezért nem vezethet piszkozatba, nem publikálhat jóváhagyás előtti személyes adatot, és visszavont profil esetén sem mutathat aktív adatlapot.
 
 **How to apply:** A látható végső URL helyi kategória-slugot és mester-slugot használjon (például `/asztalos/varga-bela`); a QR mögött stabil profilazonosító vagy átirányítás biztosítsa, hogy kategória-, nyelv- vagy domainváltozáskor ne kelljen új matricát készíteni. Több jóváhagyott országos megjelenéshez országonkénti QR-változat is készíthető.

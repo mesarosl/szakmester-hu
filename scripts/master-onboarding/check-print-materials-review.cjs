@@ -100,6 +100,41 @@ async function main() {
   assert.equal(document.querySelectorAll(".old-door-templates .door-card").length, 3);
   assert.equal(document.querySelectorAll(".card-wrap").length, 3);
   assert.equal(document.querySelectorAll(".layout-choice").length, 10);
+  assert.equal(document.querySelectorAll(".premium-card-art").length, 2);
+  assert.equal(document.getElementById("cards").dataset.printFamily, "new");
+  const posters = [...document.querySelectorAll(".annual-calendar")];
+  assert.equal(posters.length, 2);
+  assert.equal(document.querySelectorAll(".annual-choice.selected").length, 1);
+  const yearSelect = document.getElementById("yearSelect");
+  for (const year of [2026, 2027, 2028]) {
+    yearSelect.value = String(year);
+    yearSelect.dispatchEvent(new window.Event("change"));
+    for (const poster of posters) {
+      assert.equal(poster.querySelectorAll(".annual-month").length, 12);
+      assert.equal(poster.querySelectorAll(".annual-day:not(.empty)").length, year === 2028 ? 366 : 365);
+      const february = poster.querySelectorAll(".annual-month")[1];
+      assert.equal(february.querySelectorAll(".annual-day:not(.empty)").length, year === 2028 ? 29 : 28);
+      assert.equal(poster.querySelectorAll(".annual-day.holiday").length, 11);
+      assert.equal(poster.querySelector(".annual-business-name").textContent, "HosszúEgybeírtVállalkozásnév".repeat(5));
+      assert.equal(poster.querySelector(".annual-business-logo img").getAttribute("src"), "https://www.szakmester.hu/minta-logo.png");
+    }
+  }
+  const email = document.getElementById("emailInput");
+  email.value = "nevjegy@example.test";
+  email.dispatchEvent(new window.Event("input"));
+  assert(document.getElementById("premium-card-back").textContent.includes(email.value));
+  const tabs = [...document.querySelectorAll(".tab")];
+  tabs.find(tab => tab.dataset.tab === "cards").dispatchEvent(new window.Event("click"));
+  window.dispatchEvent(new window.Event("beforeprint"));
+  assert.equal(document.querySelectorAll(".premium-card-face.print-end").length, 1);
+  tabs.find(tab => tab.dataset.tab === "calendar").dispatchEvent(new window.Event("click"));
+  document.getElementById("sizeSelect").value = "A5";
+  document.getElementById("sizeSelect").dispatchEvent(new window.Event("change"));
+  window.dispatchEvent(new window.Event("beforeprint"));
+  assert([...document.querySelectorAll("style")].some(node => node.textContent.includes("@page{size:A5 portrait")));
+  document.querySelectorAll(".annual-choice-head button")[1].dispatchEvent(new window.Event("click"));
+  assert.equal(document.querySelector(".annual-choice.selected").dataset.style, "fieldbook");
+  tabs.find(tab => tab.dataset.tab === "doors").dispatchEvent(new window.Event("click"));
   document.getElementById("sizeSelect").value = "A5";
   window.dispatchEvent(new window.Event("beforeprint"));
   assert([...document.querySelectorAll("style")].some(node => node.textContent === "@page{size:A4 portrait;margin:6mm}"));
@@ -110,6 +145,6 @@ async function main() {
   document.querySelectorAll(".new-door-meta button")[1].dispatchEvent(new window.Event("click", { bubbles: true }));
   assert.equal(document.getElementById("doors").dataset.printFamily, "new");
   assert.equal(document.querySelectorAll(".new-door-card.is-print-selected .new-door-face").length, 4);
-  console.log("PASS: six white faces, both language pairs, seven daily rows, brand-in-QR, safe logo/name/hour hydration, paired A4 printing and legacy materials");
+  console.log("PASS: temporary door pairs preserved; two-sided card, editable contacts, two complete annual calendars, leap years/holidays, logo hydration, A4/A5 print selection and all legacy materials");
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });
