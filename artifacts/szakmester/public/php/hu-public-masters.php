@@ -84,6 +84,22 @@ if (!defined('HU_PUBLIC_MASTERS_LIBRARY_ONLY')) {
         // Reuse the current publication/privacy guards, including account snapshots and writer locks.
         $records = huPublicPublishedRecords();
         header('Cache-Control: no-store');
+        if (array_key_exists('id', $_GET)) {
+            $id = $_GET['id'];
+            if (!is_string($id) || strlen($id) > 180 || !preg_match('/^(?:master|platform):[A-Za-z0-9_.:-]+$/D', $id)) {
+                http_response_code(400);
+                echo '{"ok":false,"error":"Érvénytelen hirdetésazonosító."}';
+                exit;
+            }
+            $selected = array_values(array_filter($records, static fn(array $record): bool => (string)$record['id'] === $id));
+            if (!$selected) {
+                http_response_code(404);
+                echo '{"ok":false,"error":"Ez a hirdetés jelenleg nem nyilvános vagy nem elérhető."}';
+                exit;
+            }
+            echo json_encode(['ok'=>true,'country'=>'hu','record'=>$selected[0]], JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR);
+            exit;
+        }
         $postcodesFile=dirname(__DIR__).'/data/hu-public-postcodes.json';
         $postcodes=is_file($postcodesFile) ? json_decode((string)file_get_contents($postcodesFile),true,16,JSON_THROW_ON_ERROR) : [];
         echo json_encode(['ok'=>true, 'country'=>'hu', 'records'=>$records, 'postcodes'=>$postcodes, 'total'=>count($records)],

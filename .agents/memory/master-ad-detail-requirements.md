@@ -5,6 +5,20 @@ description: A tulajdonos által kért céges adatok, országos márkajelzés, r
 
 A megnyitott szakmesterhirdetés teljes bemutató-adatlap legyen, középre helyezve. Látszódjon a céges logó, cégnév, telefonszámok, weboldal, hirdetői e-mail, Viber, WhatsApp és — ha van — Messenger, valamint a munkaidő.
 
+## Éles integráció, nem újabb demó
+
+A prémium felugró ablaknak az éles szakmester.hu hirdetéseire kattintva,
+az adott hirdetés valódi nyilvános adataival kell megjelennie.
+A felhasználó kifejezetten mondta: „nem akarok több demó linket látni”.
+
+**Why:** A külön Loopiára feltöltött bemutató nem jelentette a valódi
+hirdetések megjelenésének lecserélését; a felhasználó ezt többször kifogásolta.
+
+**How to apply:** Az éles kattintási folyamatban ellenőrizd és add át a
+változást, ne újabb elkülönített előnézeti linkkel. Csak a kiválasztott,
+jogosultan nyilvános hirdetés adatai jelenjenek meg; a hiányzó adatokat ne
+pótold mintaprofillal vagy más felhasználó privát piszkozatával.
+
 Az összes vállalt kategória jelenjen meg: a tulajdonos példája szerint ha húsz van, mind a húsz. Ez megjelenítési elvárás, önmagában nem új kategóriák vagy megemelt csomagkeretek jóváhagyása.
 
 A referenciamunkák képei egy nagy képből és több kicsiből álló galériában jelenjenek meg; a képek alatt legyen a mester leírása.

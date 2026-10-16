@@ -29,6 +29,8 @@ async function stageUi() {
     if(source==="public.js"||source==="public.css"){
       const extra=await fs.readFile("scripts/hu-public-repair/"+(source==="public.js"?"ad-detail.js":"ad-detail.css"));
       bytes=source==="public.js"?Buffer.concat([extra,Buffer.from("\n"),bytes]):Buffer.concat([bytes,Buffer.from("\n"),extra]);
+      const premium=await fs.readFile("scripts/hu-public-repair/"+(source==="public.js"?"premium-detail.js":"premium-detail.css"));
+      bytes=Buffer.concat([bytes,Buffer.from("\n"),premium]);
     }
     await fs.mkdir(path.dirname(local+"/"+destination),{recursive:true});
     await fs.writeFile(local+"/"+destination,bytes);

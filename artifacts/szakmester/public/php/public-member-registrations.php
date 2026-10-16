@@ -43,7 +43,7 @@ function pmp_registered_masters(string $country): array {
                     $item['email']=$listing['publicEmail']??'';
                     $item['registrationNumber']=$row['registrationNumber']??'';
                 }
-                foreach (['openingHours','sos','videos','socials','map','foundedYear'] as $key)
+                foreach (['openingHours','sos','videos','socials','map','foundedYear','primaryColor','secondaryColor','colors'] as $key)
                     if (isset($listing[$key])) $item[$key]=$listing[$key];
                 foreach(['category','city','county','shortDescription']as$key){
                     $value=pmp_registration_text($listing[$key]??null,$key==='shortDescription'?800:120);

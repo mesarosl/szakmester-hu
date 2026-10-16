@@ -15,6 +15,12 @@ function huAdGoogleUrl(mixed $value): string {
 }
 /** Only explicitly public fields, never billing address/account email or an unapproved current draft. */
 function huAdEnrich(array $safe,array $row,array $categoryNames=[]): array {
+    // Theme may only come from this already-approved public listing, never a current private draft.
+    $safe['colors'] = [];
+    foreach (['primaryColor','secondaryColor'] as $colorKey) {
+        $color = $row[$colorKey] ?? $row['colors'][$colorKey] ?? null;
+        if (is_string($color) && preg_match('/^#[0-9a-fA-F]{6}$/D', $color)) $safe['colors'][$colorKey] = $color;
+    }
     $contacts=$row['advertiserDetails']['contacts'] ?? [];
     $contact=[];
     foreach($contacts as $entry) if(is_array($entry) && ($entry['consent']??false)===true && ($entry['country']??'')==='HU') {$contact=$entry;break;}
