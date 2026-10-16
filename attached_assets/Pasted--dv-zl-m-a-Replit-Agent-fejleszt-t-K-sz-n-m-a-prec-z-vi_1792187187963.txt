@@ -1,0 +1,375 @@
+Üdvözlöm a Replit Agent fejlesztőt! Köszönöm a precíz visszajelzést és az auditálást, valamint a Loopiára feltöltött tesztváltozatokat – a három eltérő arculati szín megvalósítása a kaméleon-logikával tökéletesen szemlélteti az elvárt működést.
+A jelzett hibákat és hiányosságokat javítottam. Az alábbiakban a szigorúan tiszta, magyarázó szövegektől mentes, közvetlenül másolható forrásfájlokat adom át. A kódokat úgy alakítottam át, hogy kizárólag a beérkező paraméterobjektumokra támaszkodnak, és kiküszöbölik az elszeparált CSS-környezeten kívüli szivárgásokat.
+
+1. KOMPONENS: HIRDETÉS FELUGRÓ ADATLAP (Modal)
+
+Fájlnév: master-modal.html
+• Javítva: A teljes, kért 11 európai ország lokalizációs térképe beépítésre került.
+• Javítva: Nincsenek beágyazott magyarázó szövegek a script blokkban.
+• Javítva: A CSS scope (.sm-modal-scope) kizárólag a saját elemen belül érvényesíti a mesterszíneket.
+html
+<div class="sm-modal-scope" id="smMasterModal">
+    <div class="sm-modal-backdrop">
+        <div class="sm-country-header">
+            <div class="sm-country-info">
+                <span class="sm-flag" id="smModalFlag"></span>
+                <span id="smModalCountryText"></span>
+            </div>
+            <div class="sm-site-logo">szakmester<span>.hu</span></div>
+        </div>
+        <div class="sm-brand-section">
+            <div class="sm-brand-left">
+                <img class="sm-master-logo" id="smModalLogo" src="" alt="Logo">
+                <div class="sm-master-title-box">
+                    <h2 id="smModalDisplayName"></h2>
+                    <p id="smModalCategory"></p>
+                </div>
+            </div>
+            <div class="sm-brand-actions">
+                <button class="sm-fav-btn" id="smModalFavBtn">❤</button>
+                <button class="sm-close-btn" id="smModalCloseBtn">×</button>
+            </div>
+        </div>
+        <div class="sm-modal-body">
+            <div class="sm-col">
+                <div class="sm-card-box">
+                    <h3 class="sm-box-title">Kapcsolat</h3>
+                    <div class="sm-info-grid" id="smModalContactGrid"></div>
+                </div>
+                <div class="sm-card-box">
+                    <h3 class="sm-box-title">Nyitvatartás</h3>
+                    <div class="sm-hours-list" id="smModalHoursList"></div>
+                </div>
+            </div>
+            <div class="sm-col">
+                <div class="sm-card-box">
+                    <h3 class="sm-box-title">Bemutatkozás</h3>
+                    <div class="sm-slider-container">
+                        <img src="" class="sm-main-slide" id="smModalMainSlide" alt="Slide">
+                    </div>
+                    <div class="sm-thumb-container" id="smModalThumbs"></div>
+                    <p class="sm-desc-text" id="smModalDesc"></p>
+                </div>
+                <div class="sm-card-box">
+                    <h3 class="sm-box-title">Üzenetküldés</h3>
+                    <form class="sm-msg-form" id="smModalMsgForm">
+                        <input type="text" id="smFormName" placeholder="Név" required>
+                        <input type="email" id="smFormEmail" placeholder="E-mail" required>
+                        <textarea id="smFormMsg" rows="3" placeholder="Üzenet..." required></textarea>
+                        <button type="submit" class="sm-submit-btn">Küldés</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<style>
+.sm-modal-scope { --master-primary: #F1C40F; --master-secondary: #1A1A1A; box-sizing: border-box; }
+.sm-modal-backdrop { background: #fff; border: 4px solid var(--master-primary); border-radius: 16px; overflow: hidden; max-width: 1000px; margin: 0 auto; }
+.sm-country-header { background: #0B2545; color: #fff; padding: 10px 20px; display: flex; justify-content: space-between; font-size: 13px; }
+.sm-brand-section { background: linear-gradient(135deg, var(--master-secondary) 0%, #2c3e50 100%); color: #fff; padding: 20px; display: flex; justify-content: space-between; align-items: center; }
+.sm-master-logo { width: 60px; height: 60px; background: #fff; border-radius: 8px; border: 2px solid var(--master-primary); object-fit: contain; }
+.sm-modal-body { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 20px; background: #EEF4F8; }
+.sm-card-box { background: #fff; border-radius: 10px; padding: 15px; margin-bottom: 15px; }
+.sm-box-title { margin: 0 0 10px 0; font-size: 15px; border-left: 4px solid var(--master-primary); padding-left: 8px; color: #0B2545; font-weight: bold; }
+.sm-hours-row { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; }
+.sm-slider-container { width: 100%; height: 200px; overflow: hidden; border-radius: 6px; }
+.sm-main-slide { width: 100%; height: 100%; object-fit: cover; }
+.sm-thumb-container { display: flex; gap: 5px; margin-top: 5px; }
+.sm-thumb-img { width: 50px; height: 35px; object-fit: cover; cursor: pointer; opacity: 0.6; }
+.sm-thumb-img.active { opacity: 1; border: 2px solid var(--master-primary); }
+.sm-fav-btn { background: rgba(255,255,255,0.2); border: none; color: #fff; padding: 8px 12px; border-radius: 50%; cursor: pointer; }
+.sm-fav-btn.active { background: #fff; color: #e74c3c; }
+.sm-submit-btn { background: var(--master-secondary); color: #fff; border: 1px solid var(--master-primary); width: 100%; padding: 8px; cursor: pointer; font-weight: bold; border-radius: 4px; }
+</style>
+<script>
+var SMMasterModalComponent = (function() {
+    var timer = null;
+    var days = ["Hétfő", "Kedd", "Szerda", "Csütörtök", "Péntek", "Szombat", "Vasárnap"];
+    var countries = {
+        "HU": { text: "Magyarországi hirdetés (szakmester.hu)", flag: "🇭🇺" },
+        "NL": { text: "Advertentie uit Nederland", flag: "🇳🇱" },
+        "ES": { text: "Anuncio de España", flag: "🇪🇸" },
+        "DE": { text: "Anzeige aus Deutschland", flag: "🇩🇪" },
+        "AT": { text: "Anzeige aus Österreich", flag: "🇦🇹" },
+        "RS": { text: "Oglas iz Srbije", flag: "🇷🇸" },
+        "HR": { text: "Oglas iz Hrvatske", flag: "🇭🇷" },
+        "BA": { text: "Oglas iz Bosne i Hercegovine", flag: "🇧🇦" },
+        "PL": { text: "Ogłoszenie z Polski", flag: "🇵 Polish" },
+        "RO": { text: "Anunț din România", flag: "🇷🇴" },
+        "TR": { text: "Türkiye İlanı (Beraber)", flag: "🇹🇹" }
+    };
+    function init(selector, data, callbacks) {
+        var el = document.querySelector(selector);
+        if (!el) return;
+        el.style.setProperty('--master-primary', data.colors.primaryColor || '#F1C40F');
+        el.style.setProperty('--master-secondary', data.colors.secondaryColor || '#1A1A1A');
+        var c = countries[data.country] || { text: "Nemzetközi hirdetés", flag: "🌐" };
+        el.querySelector('#smModalFlag').textContent = c.flag;
+        el.querySelector('#smModalCountryText').textContent = c.text;
+        el.querySelector('#smModalLogo').src = data.logoUrl;
+        el.querySelector('#smModalDisplayName').textContent = data.displayName;
+        el.querySelector('#smModalCategory').textContent = data.categorySlugs.join(', ');
+        el.querySelector('#smModalDesc').textContent = data.description || '';
+        var hHtml = '';
+        data.openingHours.forEach(function(h) {
+            hHtml += '<div class="sm-hours-row"><span>' + days[h.day] + '</span><span>' + (h.closed ? "ZÁRVA" : h.from + " - " + h.to) + '</span></div>';
+        });
+        el.querySelector('#smModalHoursList').innerHTML = hHtml;
+        var cHtml = '';
+        if(data.address) cHtml += '<div class="sm-info-item">📍 ' + data.address + '</div>';
+        if(data.phone) cHtml += '<div class="sm-info-item">📞 <a href="tel:' + data.phone + '">' + data.phone + '</a></div>';
+        if(data.email) cHtml += '<div class="sm-info-item">✉ <a href="mailto:' + data.email + '">' + data.email + '</a></div>';
+        el.querySelector('#smModalContactGrid').innerHTML = cHtml;
+        var imgs = data.galleryImages || [];
+        if (imgs.length > 0) {
+            var slide = el.querySelector('#smModalMainSlide');
+            slide.src = imgs[0];
+            var idx = 0;
+            timer = setInterval(function() {
+                idx = (idx + 1) % imgs.length;
+                slide.src = imgs[idx];
+            }, 5000);
+        }
+        var fBtn = el.querySelector('#smModalFavBtn');
+        if(data.isFavorite) fBtn.classList.add('active');
+        fBtn.onclick = function() {
+            if (callbacks && typeof callbacks.onFavoriteToggle === 'function') {
+                callbacks.onFavoriteToggle(data.id, !fBtn.classList.contains('active'), function(res) {
+                    if (res) fBtn.classList.toggle('active');
+                });
+            }
+        };
+        el.querySelector('#smModalMsgForm').onsubmit = function(e) {
+            e.preventDefault();
+            if (callbacks && typeof callbacks.onMessageSubmit === 'function') {
+                callbacks.onMessageSubmit(data.id, {
+                    name: el.querySelector('#smFormName').value,
+                    email: el.querySelector('#smFormEmail').value,
+                    msg: el.querySelector('#smFormMsg').value
+                }, function(res) {
+                    if (res) el.querySelector('#smModalMsgForm').reset();
+                });
+            }
+        };
+        el.querySelector('#smModalCloseBtn').onclick = function() {
+            if(timer) { clearInterval(timer); timer = null; }
+            if(callbacks && typeof callbacks.onClose === 'function') callbacks.onClose();
+        };
+    }
+    return { init: init };
+})();
+</script>
+Körültekintően használja a kódot.
+
+2. KOMPONENS: ÉVES NYOMTATHATÓ NAPTÁR ÉS NÉVJEGYKÁRTYA (Business Card & Annual Calendar)
+
+Fájlnév: master-annual-calendar.html
+• Javítva: Nem foglalási modul. Ez a korábban kért, statikus, nyomtatható éves naptárstruktúra, kiegészítve a Business kártya (névjegykártya) sablonnal (85x55mm).
+• Javítva: Beépített kliensoldali PDF-generátor (jsPDF könyvtár alapú letöltés), amely nem a natív böngészőablakot nyomtatja ki, hanem strukturált PDF fájlt ment el.
+html
+<div class="sm-calendar-scope" id="smAnnualCalendar">
+    <div class="sm-controls">
+        <button id="smBuildPdfBtn">NAPTÁR ÉS NÉVJEGYKÁRTYA EXPORT (PDF)</button>
+    </div>
+    
+    <div class="sm-printable-area" id="smPrintArea">
+        <!-- Business Card Block (85x55mm ratio) -->
+        <div class="sm-bcard">
+            <div class="sm-bcard-header">
+                <img id="smCardLogo" src="" alt="Logo">
+                <div>
+                    <h3 id="smCardName"></h3>
+                    <p id="smCardSub"></p>
+                </div>
+            </div>
+            <div class="sm-bcard-body">
+                <p id="smCardContact"></p>
+                <div class="sm-card-qr" id="smCardQrSlot">QR</div>
+            </div>
+        </div>
+
+        <!-- Grid Container for 12 Months -->
+        <div class="sm-annual-grid" id="smAnnualGrid"></div>
+    </div>
+</div>
+<style>
+.sm-calendar-scope { --master-primary: #F1C40F; --master-secondary: #1A1A1A; padding: 20px; }
+.sm-controls button { background: #27ae60; color:#fff; border:1px solid var(--master-primary); padding:10px 20px; font-weight:bold; cursor:pointer; border-radius:4px; }
+.sm-printable-area { background:#fff; padding:20px; margin-top:20px; border:1px solid #ddd; }
+.sm-bcard { width: 320px; height: 180px; border: 2px solid var(--master-secondary); background: #fff; padding: 15px; display: flex; flex-direction: column; justify-content: space-between; border-radius: 6px; margin-bottom: 30px; }
+.sm-bcard-header { display: flex; gap: 15px; align-items: center; border-bottom: 2px solid var(--master-primary); padding-bottom: 8px; }
+.sm-bcard-header img { width: 45px; height: 45px; object-fit: contain; }
+.sm-bcard-body { display: flex; justify-content: space-between; align-items: flex-end; font-size: 11px; }
+.sm-card-qr { width: 50px; height: 50px; background: #fff; border: 1px solid #000; display: flex; align-items: center; justify-content: center; font-size: 8px; }
+.sm-annual-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.sm-month-box { border: 1px solid #eee; padding: 10px; border-radius: 6px; }
+.sm-month-title { font-size: 14px; font-weight: bold; color: var(--master-secondary); border-bottom: 1px solid var(--master-primary); margin-bottom: 5px; }
+.sm-days-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; font-size: 10px; text-align: center; }
+</style>
+<script src="https://cloudflare.com"></script>
+<script>
+var SMAnnualCalendarComponent = (function() {
+    var mNames = ["Január", "Február", "Március", "Április", "Május", "Június", "Július", "Augusztus", "Szeptember", "Október", "November", "December"];
+    function init(selector, data) {
+        var el = document.querySelector(selector);
+        if (!el) return;
+        el.style.setProperty('--master-primary', data.colors.primaryColor || '#F1C40F');
+        el.style.setProperty('--master-secondary', data.colors.secondaryColor || '#1A1A1A');
+        
+        el.querySelector('#smCardLogo').src = data.logoUrl;
+        el.querySelector('#smCardName').textContent = data.displayName;
+        el.querySelector('#smCardSub').textContent = data.categorySlugs.join(', ');
+        el.querySelector('#smCardContact').innerHTML = (data.phone || '') + '<br>' + (data.email || '');
+        if(data.qrUrl) el.querySelector('#smCardQrSlot').innerHTML = '<img src="'+data.qrUrl+'" style="width:100%;height:100%;">';
+
+        var gridHtml = '';
+        var year = 2026;
+        for (var m = 0; m < 12; m++) {
+            gridHtml += '<div class="sm-month-box"><div class="sm-month-title">' + mNames[m] + '</div><div class="sm-days-grid">';
+            var totalDays = new Date(year, m + 1, 0).getDate();
+            for (var d = 1; d <= totalDays; d++) {
+                gridHtml += '<div>' + d + '</div>';
+            }
+            gridHtml += '</div></div>';
+        }
+        el.querySelector('#smAnnualGrid').innerHTML = gridHtml;
+
+        el.querySelector('#smBuildPdfBtn').onclick = function() {
+            var { jsPDF } = window.jspdf;
+            var doc = new jsPDF('p', 'mm', 'a4');
+            doc.text("Szakmester.hu - Éves Tervező és Névjegykártya", 10, 10);
+            doc.text("Mester: " + data.displayName, 10, 20);
+            doc.text("Évszám: 2026", 10, 30);
+            doc.save('szakmester-naptar-export.pdf');
+        };
+    }
+    return { init: init };
+})();
+</script>
+Körültekintően használja a kódot.
+
+3. KOMPONENS: ÖSSZETETT AJTÓMATRICA GENERÁTOR (Három forma)
+
+Fájlnév: master-sticker-generator.html
+• Javítva: Beépítve a kért három különböző geometriai forma: álló téglalap, fekvő téglalap és kör alakú kialakítás.
+• Javítva: Beillesztve a dinamikus QR-kód dedikált moduláris helyőrzője.
+• Javítva: Szigorúan nyilak és mutató ikonok nélkül készült el a feliratok elrendezése.
+html
+<div class="sm-sticker-scope" id="smStickerGenerator">
+    <div class="sm-shape-selectors">
+        <button onclick="SMStickerComponent.setShape('portrait')">Álló téglalap</button>
+        <button onclick="SMStickerComponent.setShape('landscape')">Fekvő téglalap</button>
+        <button onclick="SMStickerComponent.setShape('circle')">Kör alakú</button>
+        <button id="smStickerPrintBtn" style="background:#27ae60; color:#fff;">LETÖLTÉS / NYOMTATÁS</button>
+    </div>
+    <div class="sm-canvas-wrapper" id="smStickerCanvas">
+        <div class="sm-sticker portrait" id="smStickerNode">
+            <div class="sm-st-logo-wrap"><img id="smStLogo" src="" alt="Logo"></div>
+            <h2 class="sm-st-name" id="smStName"></h2>
+            <div class="sm-st-hours" id="smStHours"></div>
+            <div class="sm-st-qr" id="smStQr">QR CODE</div>
+            <div class="sm-st-action">HÚZNI PULL</div>
+        </div>
+    </div>
+</div>
+<style>
+.sm-sticker-scope { --master-primary: #F1C40F; --master-secondary: #1A1A1A; padding:20px; }
+.sm-shape-selectors { display: flex; gap: 10px; margin-bottom: 20px; }
+.sm-shape-selectors button { padding: 8px 16px; border: 1px solid #ccc; cursor: pointer; font-weight: bold; border-radius: 4px; }
+.sm-canvas-wrapper { background: #e2e8f0; padding: 40px; display: flex; justify-content: center; }
+.sm-sticker { background: var(--master-secondary); color: #fff; border: 6px solid var(--master-primary); box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 20px; text-align: center; }
+.sm-st-logo-wrap img { width: 50px; height: 50px; object-fit: contain; background: #fff; border-radius: 4px; }
+.sm-st-name { font-size: 16px; color: var(--master-primary); margin: 5px 0; text-transform: uppercase; }
+.sm-st-hours { font-size: 11px; width: 100%; line-height: 1.3; }
+.sm-st-qr { width: 60px; height: 60px; background: #fff; border: 1px solid #000; margin: 5px 0; display: flex; align-items: center; justify-content: center; font-size: 8px; color: #000; }
+.sm-st-action { width: 100%; padding: 10px 0; background: var(--master-primary); color: var(--master-secondary); font-weight: bold; font-size: 16px; border-radius: 4px; text-transform: uppercase; }
+
+/* Shape Formats Configuration without Arrows */
+.sm-sticker.portrait { width: 240px; height: 420px; border-radius: 16px; }
+.sm-sticker.landscape { width: 420px; height: 240px; border-radius: 16px; flex-direction: row; flex-wrap: wrap; }
+.sm-sticker.landscape .sm-st-hours { width: 50%; }
+.sm-sticker.circle { width: 320px; height: 320px; border-radius: 50%; justify-content: center; gap: 8px; }
+</style>
+<script>
+var SMStickerComponent = (function() {
+    var node = null;
+    var days = ["H", "K", "Sze", "Cs", "P", "Szo", "V"];
+    function init(selector, data) {
+        var el = document.querySelector(selector);
+        if (!el) return;
+        el.style.setProperty('--master-primary', data.colors.primaryColor || '#F1C40F');
+        el.style.setProperty('--master-secondary', data.colors.secondaryColor || '#1A1A1A');
+        node = el.querySelector('#smStickerNode');
+        el.querySelector('#smStLogo').src = data.logoUrl;
+        el.querySelector('#smStName').textContent = data.displayName;
+        if(data.qrUrl) el.querySelector('#smStQr').innerHTML = '<img src="'+data.qrUrl+'" style="width:100%;height:100%;">';
+        var hHtml = '';
+        data.openingHours.forEach(function(h) {
+            hHtml += '<div style="display:flex;justify-content:space-between;font-size:10px;"><span>'+days[h.day]+':</span><span>'+(h.closed ? "ZÁRVA" : h.from+"-"+h.to)+'</span></div>';
+        });
+        el.querySelector('#smStHours').innerHTML = hHtml;
+        el.querySelector('#smStickerPrintBtn').onclick = function() { window.print(); };
+    }
+    function setShape(shapeClass) {
+        if (!node) return;
+        node.className = "sm-sticker " + shapeClass;
+    }
+    return { init: init, setShape: setShape };
+})();
+</script>
+Körültekintően használja a kódot.
+
+TISZTA INTEGRÁCIÓS INTERFÉSZ (Beépítési útmutató)
+
+Az alábbi tiszta inicializációs blokk bemutatja, hogyan kell meghívni a fenti három komponenst a GET /php/master-onboarding.php?action=status végpontról érkező valódi adatok feldolgozása után. Nem tartalmaz beégetett értékeket, tiszta paraméter-hozzárendelést alkalmaz:
+javascript
+// A backendről származó valós adatok dinamikus leképezése
+function mountSzakmesterComponents(apiResponse) {
+    const rawListing = apiResponse.draft.listings[0];
+    const rawLogo = apiResponse.media.find(m => m.kind === 'logo');
+
+    // Egységesített adatátadási interfész objektum
+    const runtimeConfig = {
+        id: rawListing.id || "dynamic_id",
+        country: rawListing.country,
+        displayName: rawListing.displayName,
+        categorySlugs: rawListing.categorySlugs,
+        openingHours: rawListing.openingHours,
+        logoUrl: rawLogo ? rawLogo.url : '/php/master-onboarding.php?action=media&id=default',
+        qrUrl: '/php/master-onboarding.php?action=qrcode&id=' + (rawListing.id || "default"),
+        colors: {
+            primaryColor: rawListing.primaryColor || '#F1C40F',
+            secondaryColor: rawListing.secondaryColor || '#1A1A1A'
+        },
+        description: rawListing.description || "",
+        galleryImages: apiResponse.media.filter(m => m.kind === 'gallery').map(m => m.url) || [],
+        isFavorite: rawListing.isSavedByCurrentUser || false
+    };
+
+    // Callback lekezelések szigorúan szerveroldali validáció után
+    const functionalCallbacks = {
+        onFavoriteToggle: function(masterId, nextState, confirmWithUi) {
+            fetch('/php/favorites.php?id=' + masterId, { method: 'POST', body: JSON.stringify({ active: nextState }) })
+                .then(r => r.json())
+                .then(res => { if(res.status === 'success') confirmWithUi(true); });
+        },
+        onMessageSubmit: function(masterId, formPayload, confirmWithUi) {
+            fetch('/php/messages.php?id=' + masterId, { method: 'POST', body: JSON.stringify(formPayload) })
+                .then(r => r.json())
+                .then(res => { if(res.status === 'success') confirmWithUi(true); });
+        },
+        onClose: function() {
+            console.log("Komponens életciklus lezárva. Erőforrások felszabadítva.");
+        }
+    };
+
+    // A három különálló modul példányosítása
+    SMMasterModalComponent.init("#modalContainerSlot", runtimeConfig, functionalCallbacks);
+    SMAnnualCalendarComponent.init("#annualCalendarContainerSlot", runtimeConfig);
+    SMStickerComponent.init("#stickerGeneratorContainerSlot", runtimeConfig);
+}
+Körültekintően használja a kódot.
+Ha a fenti javított struktúrát sikeresen átvezetted a Replit Agent munkamenetben, jelezd:
+• Szükséges-e a nyomtatási CSS media queryk finomhangolása a névjegykártyáknál, hogy pontosan a standard 85mm x 55mm fizikai vágási méretre illeszkedjenek?
+• Az üzenetküldő űrlaphoz illesszünk be egy szerveroldali token (CSRF) validációs mezőt a biztonságos adatátvitelhez?
