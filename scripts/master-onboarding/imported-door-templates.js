@@ -502,6 +502,26 @@
     if (shape === "portrait") drawPortrait(svg, values, copy, kind, { width: viewWidth, height: viewHeight });
     if (shape === "landscape") drawLandscape(svg, values, copy, kind, { width: viewWidth, height: viewHeight });
     if (shape === "circle") drawCircle(svg, values, copy, kind, { width: viewWidth, height: viewHeight });
+    if (options.colors) {
+      const theme = window.SzakmesterDoorColors;
+      if (!theme) throw Error("A mesterszínek kezelője nem töltődött be.");
+      const colors = theme.validate(options.colors);
+      theme.apply(svg, colors);
+      for (const element of svg.querySelectorAll("[fill], [stroke]")) {
+        // QR modules and the platform's embedded image keep their own colors.
+        if (element.closest(".imported-qr-svg")) continue;
+        for (const attribute of ["fill", "stroke"]) {
+          const value = element.getAttribute(attribute);
+          if (value === GOLD) element.setAttribute(attribute, colors.primary);
+          if (value === BLACK && element.tagName.toLowerCase() !== "text" && !element.closest(".imported-qr")) element.setAttribute(attribute, colors.secondary);
+        }
+        if (element.tagName.toLowerCase() === "text" && element.getAttribute("fill") === WHITE) {
+          element.setAttribute("fill", theme.foreground(colors.secondary));
+        }
+      }
+      svg.querySelector(".imported-action-bar").setAttribute("fill", colors.primary);
+      svg.querySelector(".imported-action-label").setAttribute("fill", theme.foreground(colors.primary));
+    }
     return svg;
   }
 

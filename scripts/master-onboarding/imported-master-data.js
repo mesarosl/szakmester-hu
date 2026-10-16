@@ -24,7 +24,7 @@
       }
       qrCodeText = url.href;
     }
-    const logo = data.logo ?? data.logoUrl ?? null;
+    const logo = data.logoUrl ?? data.logo ?? null;
     // The emoji in the supplied example is a placeholder, never an uploaded image.
     const logoUrl = typeof logo === "string" && /^(?:https?:|\/|\.\/|\.\.\/|blob:|data:image\/)/i.test(logo) ? logo : null;
     return { ...data, name: data.name.trim().slice(0, 160), profession, days, logoUrl, qrCodeText };
@@ -50,6 +50,7 @@
     return fromMasterData({
       name: listing.displayName || "", profession, logo: media?.url || null,
       qrCodeText: "", days, printable: false,
+      colors: listing.colors || null,
       hours: {
         workingDays: weekdays.every(value => value === weekdays[0]) ? weekdays[0] : null,
         saturday: timeText(days[5]), sunday: timeText(days[6]),

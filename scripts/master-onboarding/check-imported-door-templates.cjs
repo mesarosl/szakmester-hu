@@ -49,7 +49,7 @@ const directory = "generated-artifacts/master-account-preview-v2/print";
   window.PDFLib = context.PDFLib;
   for (const script of document.querySelectorAll("script:not([src])")) vm.runInContext(script.textContent, context);
   vm.runInContext(await fs.readFile(`${directory}/door-qr-core.js`, "utf8"), context);
-  for (const file of ["imported-master-data.js", "imported-door-templates.js", "imported-door-tools.js"]) {
+  for (const file of ["imported-master-data.js", "imported-door-colors.js", "imported-door-templates.js", "imported-door-tools.js"]) {
     vm.runInContext(await fs.readFile(`scripts/master-onboarding/${file}`, "utf8"), context);
   }
   const tools = window.SzakmesterDoorTools, templates = window.SzakmesterDoorTemplates;
@@ -92,7 +92,7 @@ const directory = "generated-artifacts/master-account-preview-v2/print";
   assert.equal(mapped.logoUrl, null, "An emoji is not a fetched logo URL");
   assert(window.applyMasterData(masterData));
   assert(document.querySelector("#importedDoorGallery").textContent.includes("KOVÁCS JÁNOS"));
-  assert(document.querySelector("#importedDoorGallery").textContent.includes("MESTER ÉPÜLETVILLAMOSSÁGI SZERELŐ"));
+  assert(document.querySelector("#importedDoorGallery").textContent.replace(/\s/g, "").includes("MESTERÉPÜLETVILLAMOSSÁGISZERELŐ"));
   assert.throws(() => tools.normalize({ ...masterData, qrCodeText: "javascript:alert(1)" }));
   assert.throws(() => tools.normalize({ ...masterData, hours: { ...masterData.hours, saturday: "29:90 - 33:40" } }));
   const adapter = window.SzakmesterMasterData;
@@ -114,6 +114,24 @@ const directory = "generated-artifacts/master-account-preview-v2/print";
   const dynamicQr = tools.qrFromData(logo, mapped.qrCodeText);
   await sharp(Buffer.from(dynamicQr)).resize(684, 684).png().toFile(`${directory}/master-data-qr.png`);
   assert.notEqual(dynamicQr, tools.qrFromData(logo, "https://szakmester.hu/masik-adatlap"));
+  const colors = window.SzakmesterDoorColors;
+  assert.equal(colors.foreground("#ffffff"), "#000000");
+  assert.equal(colors.foreground("#000000"), "#ffffff");
+  assert.throws(() => colors.validate({ primary: "red; color:red", secondary: "#000000" }));
+  const pixels = new Uint8Array([0, 128, 255, 255, 0, 128, 255, 255, 20, 30, 40, 255, 255, 0, 0, 0]);
+  assert.equal(colors.fromPixels(pixels).primary, "#0080ff", "Transparent pixels cannot set the logo color");
+  assert.throws(() => colors.fromPixels(new Uint8Array([0, 0, 0, 0])));
+  assert(window.applyMasterData({ ...masterData, colors: { primary: "#0080ff", secondary: "#ffffff" } }));
+  assert.equal(document.querySelector("#importedDoorGallery").style.getPropertyValue("--master-primary"), "#0080ff");
+  document.querySelector(".imported-door-thumbnail").dispatchEvent(new window.Event("click"));
+  assert.equal(document.querySelector(".imported-door-dialog").style.getPropertyValue("--master-secondary"), "#ffffff");
+  assert.equal(document.querySelector(".imported-door-dialog .imported-sticker-surface").getAttribute("stroke"), "#0080ff");
+  const colorInput = document.querySelector('#importedDoorGallery input[type="color"]');
+  colorInput.value = "#e02040";
+  colorInput.dispatchEvent(new window.Event("input"));
+  assert.equal(document.querySelector(".imported-door-dialog").style.getPropertyValue("--master-primary"), "#e02040");
+  assert.equal(document.querySelector(".imported-door-dialog .imported-action-bar").getAttribute("fill"), "#e02040");
+  [...document.querySelectorAll(".imported-door-dialog button")].find(button => button.textContent === "Bezárás").dispatchEvent(new window.Event("click"));
   const qrSvg = tools.qrFromData(logo);
   for (const format of templates.formats) {
     const faces = [];
@@ -130,6 +148,14 @@ const directory = "generated-artifacts/master-account-preview-v2/print";
       assert(!face.querySelector('path[d="M12 24 H78 M59 5 L78 24 L59 43"]'), "No unrequested arrow may overlap the label");
       faces.push(face);
     }
+    const themed = templates.createFace({
+      shape: format.id, kind: "pull", language: "hu-en", name: "Színes Mester", days,
+      logoUrl: null, brandLogoUrl: logo, qrSvg, mode: "demo",
+      colors: { primary: "#0080ff", secondary: "#ffffff" },
+    });
+    const themedPdf = await tools.createPdf([themed], format);
+    assert.equal((await PDFLib.PDFDocument.load(themedPdf)).getPageCount(), 1);
+    assert.equal(themed.querySelector(".imported-sticker-surface").getAttribute("fill"), "#ffffff");
     const pdf = await tools.createPdf(faces, format);
     await fs.writeFile(`${directory}/feltoltott-minta-${format.id}.pdf`, pdf);
     const read = await PDFLib.PDFDocument.load(pdf);

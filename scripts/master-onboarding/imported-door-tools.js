@@ -34,6 +34,7 @@
       ...data,
       name: data.name.trim().slice(0, 160),
       logoUrl: safeImage(data.logoUrl),
+      colors: window.SzakmesterDoorColors?.validate(data.colors) || null,
       days: data.days.map((day, index) => ({
         name: dayNames[index],
         closed: day.closed === true,
@@ -155,6 +156,39 @@
     root.dataset.importedDoorsMounted = "true";
     root.classList.add("imported-door-gallery");
     let language = "hu-en", activeShape = "portrait", activeKind = "pull", currentDialog = null;
+    const colorTools = window.SzakmesterDoorColors;
+    const inheritedStyle = typeof getComputedStyle === "function" ? getComputedStyle(root) : null;
+    const defaultColors = colorTools?.validate({
+      primary: inheritedStyle?.getPropertyValue("--master-primary").trim() || colorTools.defaults.primary,
+      secondary: inheritedStyle?.getPropertyValue("--master-secondary").trim() || colorTools.defaults.secondary,
+    });
+    let manualColors = null, logoPalette = null, currentColors = defaultColors;
+    const colorInputs = {};
+    function colorsFor(data) {
+      let colors = manualColors || data.colors;
+      if (!colors && data.logoUrl && colorTools) {
+        if (logoPalette?.url !== data.logoUrl) {
+          const record = { url: data.logoUrl, colors: null };
+          logoPalette = record;
+          record.promise = colorTools.fromLogo(data.logoUrl).then(colors => {
+            record.colors = colors;
+            if (logoPalette === record && normalize(readData()).logoUrl === record.url) refresh();
+          }).catch(error => {
+            record.colors = defaultColors;
+            if (logoPalette === record) status.textContent = `${error.message} Az alapértelmezett színek maradtak; kézzel módosíthatók.`;
+          });
+        }
+        colors = logoPalette.colors;
+      }
+      colors ||= defaultColors;
+      if (colors) {
+        currentColors = colors;
+        colorTools.apply(root, colors);
+        if (currentDialog) colorTools.apply(currentDialog, colors);
+        for (const key of ["primary", "secondary"]) if (colorInputs[key]) colorInputs[key].value = colors[key];
+      }
+      return colors;
+    }
     const heading = node("div", "imported-door-heading");
     heading.append(node("h3", "", "Saját ajtómatricák"), node("p", "", "Álló, fekvő és kör alakú pár a feltöltött terv alapján. A kis képre kattintva a nagy előnézet nyílik meg."));
     const controls = node("div", "imported-door-controls");
@@ -169,6 +203,23 @@
     languageSelect.value = language;
     languageLabel.append(languageSelect);
     controls.append(languageLabel);
+    if (colorTools) {
+      for (const [key, title] of [["primary", "Elsődleges mesterszín"], ["secondary", "Másodlagos mesterszín"]]) {
+        const label = node("label", "", title);
+        const input = node("input");
+        input.type = "color";
+        input.value = defaultColors[key];
+        input.setAttribute("aria-label", title);
+        input.addEventListener("input", () => {
+          manualColors = { ...currentColors, [key]: input.value };
+          refresh();
+          status.textContent = "A színek az előnézeten és a PDF-en érvényesek; a fiók mentett adatait nem módosítottuk.";
+        });
+        colorInputs[key] = input;
+        label.append(input);
+        controls.append(label);
+      }
+    }
     if (!compact) {
       const logoLabel = node("label", "", "Saját logó az előnézethez ");
       const upload = node("input");
@@ -187,6 +238,7 @@
           canvas.getContext("2d").drawImage(bitmap, 0, 0, canvas.width, canvas.height);
           bitmap.close();
           window.importedDoorLocalLogo = canvas.toDataURL("image/png");
+          manualColors = null;
           refresh();
           status.textContent = "A logó csak ebben az előnézetben szerepel; nem töltöttük fel és nem mentettük.";
         } catch (error) { status.textContent = error.message; }
@@ -205,6 +257,7 @@
       if (mode === "account" && data.approved !== true) throw Error("A matrica csak aktív, jóváhagyott hirdetéshez tölthető le.");
       return renderer.createFace({
         ...data, name: [data.name, data.profession].filter(Boolean).join(" · "), shape, kind, language, mode,
+        colors: colorsFor(data),
         brandLogoUrl, qrSvg: data.printable === false ? "" : data.qrCodeText ? qrFromData(brandLogoUrl, data.qrCodeText) : typeof qrSvg === "function" ? qrSvg() : qrSvg,
       });
     };
@@ -215,6 +268,8 @@
       control.textContent = "PDF készül…";
       try {
         if (normalize(readData()).printable === false) throw Error("A mentett adatok láthatók, de PDF és QR-kód csak aktív, jóváhagyott nyilvános adatlaphoz készülhet.");
+        colorsFor(normalize(readData()));
+        if (!manualColors && !normalize(readData()).colors) await logoPalette?.promise;
         const faces = kinds.map(kind => makeFace(shape, kind));
         const bytes = await createPdf(faces, formatFor(shape));
         // Re-check the current account after asynchronous image/PDF rendering.
@@ -243,6 +298,7 @@
       toolbar.append(title, button("Bezárás", closeDialog));
       const art = node("div", "imported-door-large");
       art.append(makeFace(shape, kind));
+      if (colorTools && currentColors) colorTools.apply(dialog, currentColors);
       const actions = node("div", "imported-door-controls");
       const facePdf = button("Ez az oldal PDF-ben", () => download(shape, [kind], facePdf));
       const pairPdf = button("Mindkét oldal PDF-ben", () => download(shape, ["pull", "push"], pairPdf));
@@ -285,6 +341,7 @@
     refresh();
     return {
       refresh, close: closeDialog, element: root,
+      resetColors() { manualColors = null; logoPalette = null; },
       downloadSelected: control => download(activeShape, ["pull", "push"], control),
     };
   }
@@ -348,6 +405,7 @@
     if (!previousApply?.(payload)) return false;
     importedPayload = payload;
     window.importedDoorLocalLogo = null;
+    gallery.resetColors();
     gallery.refresh();
     return true;
   };

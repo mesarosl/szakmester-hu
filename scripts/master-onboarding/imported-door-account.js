@@ -17,6 +17,7 @@
       profession: (form.state.categories || []).filter(item => selected.has(item.slug)).map(item => item.name).join(", "),
       logo: media?.url || null,
       qrCodeText: "",
+      colors: listing.colors || null,
     };
     return {
       ...masterData,

@@ -11,13 +11,20 @@
     }
     const listing = form.state.draft?.listings?.[0] || {};
     const media = [...(form.state.localMedia || []), ...(form.state.media || [])].find(item => item.kind === "logo");
-    return {
+    const selected = new Set(listing.categorySlugs || []);
+    const masterData = {
       name: String(listing.displayName || "").trim() || "A vállalkozás neve nincs megadva",
+      profession: (form.state.categories || []).filter(item => selected.has(item.slug)).map(item => item.name).join(", "),
+      logo: media?.url || null,
+      qrCodeText: "",
+      colors: listing.colors || null,
+    };
+    return {
+      ...masterData,
       days: names.map((name, index) => {
         const row = listing.openingHours?.find((row, position) => Number(row.day ?? position) === index);
         return { name, start: row?.from || "", end: row?.to || "", closed: !row || row.closed === true };
       }),
-      logoUrl: media?.url || null,
     };
   };
   const sync = () => {

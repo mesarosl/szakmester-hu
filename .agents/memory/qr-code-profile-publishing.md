@@ -66,6 +66,12 @@ A tulajdonos az ajtómatricák HÚZNI/TOLNI feliratánál nem kér nyilat. A fel
 
 **How to apply:** Mindhárom formán, mindkét oldalon és mindkét nyelvpáron csak a középre igazított felirat szerepeljen a színes sávban; ne kerüljön vissza nyíl.
 
+A matricák és a teljes nagy előnézeti felugró ablak mesterenként változó színpárt használjon: `--master-primary` és `--master-secondary`. Először a megadott mesterszíneket használja, ezek hiányában a saját logóból kinyert színeket.
+
+**Why:** A tulajdonos kifejezetten ezt a két CSS-változót adta meg a teljes felugró ablak egyedi színezéséhez; a sárga és sötétszürke csak példaszín.
+
+**How to apply:** Az előnézet és a PDF egyezzen; a színpár ne szivárogjon át másik mesterre vagy az egész weboldalra. A QR-kód kontrasztját és az olvasható feliratokat meg kell őrizni.
+
 **Why:** A QR-kódot ablakra vagy autóra ragasztják, ezért nem vezethet piszkozatba, nem publikálhat jóváhagyás előtti személyes adatot, és visszavont profil esetén sem mutathat aktív adatlapot.
 
 **How to apply:** A látható végső URL helyi kategória-slugot és mester-slugot használjon (például `/asztalos/varga-bela`); a QR mögött stabil profilazonosító vagy átirányítás biztosítsa, hogy kategória-, nyelv- vagy domainváltozáskor ne kelljen új matricát készíteni. Több jóváhagyott országos megjelenéshez országonkénti QR-változat is készíthető.

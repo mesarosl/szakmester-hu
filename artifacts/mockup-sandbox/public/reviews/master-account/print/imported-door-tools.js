@@ -25,12 +25,16 @@
     return url.href;
   }
   function normalize(data) {
+    if (window.SzakmesterMasterData && (data?.hours || data?.profession || data?.qrCodeText || Object.hasOwn(data || {}, "logo"))) {
+      data = window.SzakmesterMasterData.fromMasterData(data);
+    }
     if (!data || typeof data.name !== "string" || !data.name.trim()) throw Error("A vállalkozás neve hiányzik.");
     if (!Array.isArray(data.days) || data.days.length !== 7) throw Error("Mind a hét nap adata szükséges.");
     return {
       ...data,
       name: data.name.trim().slice(0, 160),
       logoUrl: safeImage(data.logoUrl),
+      colors: window.SzakmesterDoorColors?.validate(data.colors) || null,
       days: data.days.map((day, index) => ({
         name: dayNames[index],
         closed: day.closed === true,
@@ -39,22 +43,35 @@
       })),
     };
   }
-  function qrFromData(brandLogoUrl) {
-    const data = window.doorQrData;
-    if (!data || data.size !== 49 || !Array.isArray(data.cells)) throw Error("A bemutató QR-kód nem érhető el.");
+  let cachedQrText = "", cachedQr = null;
+  function qrFromData(brandLogoUrl, qrCodeText) {
+    let data = window.doorQrData;
+    if (qrCodeText) {
+      if (!window.SzakmesterDoorQR?.create) throw Error("A QR-kód készítője nem töltődött be.");
+      if (qrCodeText !== cachedQrText) {
+        const qr = window.SzakmesterDoorQR.create(qrCodeText, { errorCorrectionLevel: "H", ...(new TextEncoder().encode(qrCodeText).length < 80 ? { version: 8 } : {}) });
+        const cells = [];
+        for (let y = 0; y < qr.modules.size; y++) for (let x = 0; x < qr.modules.size; x++) if (qr.modules.get(y, x)) cells.push([x, y]);
+        cachedQrText = qrCodeText;
+        cachedQr = { size: qr.modules.size, cells };
+      }
+      data = cachedQr;
+    }
+    if (!data || !Number.isInteger(data.size) || !Array.isArray(data.cells)) throw Error("A QR-kód nem érhető el.");
+    const size = data.size + 8, logoWidth = size * 15 / 57, logoHeight = size * 2.5 / 57;
     const svg = document.createElementNS(NS, "svg");
     svg.setAttribute("xmlns", NS);
-    svg.setAttribute("viewBox", "0 0 57 57");
+    svg.setAttribute("viewBox", `0 0 ${size} ${size}`);
     const background = document.createElementNS(NS, "rect");
-    for (const [key, value] of Object.entries({ width: 57, height: 57, fill: "#fff" })) background.setAttribute(key, value);
+    for (const [key, value] of Object.entries({ width: size, height: size, fill: "#fff" })) background.setAttribute(key, value);
     const path = document.createElementNS(NS, "path");
     path.setAttribute("fill", "#111");
     path.setAttribute("transform", "translate(4 4)");
     path.setAttribute("d", data.cells.map(([x, y]) => `M${x} ${y}h1v1h-1z`).join(""));
     const backing = document.createElementNS(NS, "rect");
-    for (const [key, value] of Object.entries({ x: 20, y: 20, width: 17, height: 5, fill: "#fff" })) backing.setAttribute(key, value);
+    for (const [key, value] of Object.entries({ x: (size - logoWidth) / 2 - 1, y: size * 21.25 / 57 - 1.25, width: logoWidth + 2, height: logoHeight + 2.5, fill: "#fff" })) backing.setAttribute(key, value);
     const logo = document.createElementNS(NS, "image");
-    for (const [key, value] of Object.entries({ x: 21, y: 21.25, width: 15, height: 2.5, href: brandLogoUrl, preserveAspectRatio: "xMidYMid meet" })) logo.setAttribute(key, value);
+    for (const [key, value] of Object.entries({ x: (size - logoWidth) / 2, y: size * 21.25 / 57, width: logoWidth, height: logoHeight, href: brandLogoUrl, preserveAspectRatio: "xMidYMid meet" })) logo.setAttribute(key, value);
     svg.append(background, path, backing, logo);
     return svg.outerHTML;
   }
@@ -139,6 +156,39 @@
     root.dataset.importedDoorsMounted = "true";
     root.classList.add("imported-door-gallery");
     let language = "hu-en", activeShape = "portrait", activeKind = "pull", currentDialog = null;
+    const colorTools = window.SzakmesterDoorColors;
+    const inheritedStyle = typeof getComputedStyle === "function" ? getComputedStyle(root) : null;
+    const defaultColors = colorTools?.validate({
+      primary: inheritedStyle?.getPropertyValue("--master-primary").trim() || colorTools.defaults.primary,
+      secondary: inheritedStyle?.getPropertyValue("--master-secondary").trim() || colorTools.defaults.secondary,
+    });
+    let manualColors = null, logoPalette = null, currentColors = defaultColors;
+    const colorInputs = {};
+    function colorsFor(data) {
+      let colors = manualColors || data.colors;
+      if (!colors && data.logoUrl && colorTools) {
+        if (logoPalette?.url !== data.logoUrl) {
+          const record = { url: data.logoUrl, colors: null };
+          logoPalette = record;
+          record.promise = colorTools.fromLogo(data.logoUrl).then(colors => {
+            record.colors = colors;
+            if (logoPalette === record && normalize(readData()).logoUrl === record.url) refresh();
+          }).catch(error => {
+            record.colors = defaultColors;
+            if (logoPalette === record) status.textContent = `${error.message} Az alapértelmezett színek maradtak; kézzel módosíthatók.`;
+          });
+        }
+        colors = logoPalette.colors;
+      }
+      colors ||= defaultColors;
+      if (colors) {
+        currentColors = colors;
+        colorTools.apply(root, colors);
+        if (currentDialog) colorTools.apply(currentDialog, colors);
+        for (const key of ["primary", "secondary"]) if (colorInputs[key]) colorInputs[key].value = colors[key];
+      }
+      return colors;
+    }
     const heading = node("div", "imported-door-heading");
     heading.append(node("h3", "", "Saját ajtómatricák"), node("p", "", "Álló, fekvő és kör alakú pár a feltöltött terv alapján. A kis képre kattintva a nagy előnézet nyílik meg."));
     const controls = node("div", "imported-door-controls");
@@ -153,6 +203,23 @@
     languageSelect.value = language;
     languageLabel.append(languageSelect);
     controls.append(languageLabel);
+    if (colorTools) {
+      for (const [key, title] of [["primary", "Elsődleges mesterszín"], ["secondary", "Másodlagos mesterszín"]]) {
+        const label = node("label", "", title);
+        const input = node("input");
+        input.type = "color";
+        input.value = defaultColors[key];
+        input.setAttribute("aria-label", title);
+        input.addEventListener("input", () => {
+          manualColors = { ...currentColors, [key]: input.value };
+          refresh();
+          status.textContent = "A színek az előnézeten és a PDF-en érvényesek; a fiók mentett adatait nem módosítottuk.";
+        });
+        colorInputs[key] = input;
+        label.append(input);
+        controls.append(label);
+      }
+    }
     if (!compact) {
       const logoLabel = node("label", "", "Saját logó az előnézethez ");
       const upload = node("input");
@@ -171,6 +238,7 @@
           canvas.getContext("2d").drawImage(bitmap, 0, 0, canvas.width, canvas.height);
           bitmap.close();
           window.importedDoorLocalLogo = canvas.toDataURL("image/png");
+          manualColors = null;
           refresh();
           status.textContent = "A logó csak ebben az előnézetben szerepel; nem töltöttük fel és nem mentettük.";
         } catch (error) { status.textContent = error.message; }
@@ -188,8 +256,9 @@
       const data = normalize(readData());
       if (mode === "account" && data.approved !== true) throw Error("A matrica csak aktív, jóváhagyott hirdetéshez tölthető le.");
       return renderer.createFace({
-        ...data, shape, kind, language, mode,
-        brandLogoUrl, qrSvg: typeof qrSvg === "function" ? qrSvg() : qrSvg,
+        ...data, name: [data.name, data.profession].filter(Boolean).join(" · "), shape, kind, language, mode,
+        colors: colorsFor(data),
+        brandLogoUrl, qrSvg: data.printable === false ? "" : data.qrCodeText ? qrFromData(brandLogoUrl, data.qrCodeText) : typeof qrSvg === "function" ? qrSvg() : qrSvg,
       });
     };
     const formatFor = shape => renderer.formats.find(format => format.id === shape);
@@ -198,6 +267,9 @@
       control.disabled = true;
       control.textContent = "PDF készül…";
       try {
+        if (normalize(readData()).printable === false) throw Error("A mentett adatok láthatók, de PDF és QR-kód csak aktív, jóváhagyott nyilvános adatlaphoz készülhet.");
+        colorsFor(normalize(readData()));
+        if (!manualColors && !normalize(readData()).colors) await logoPalette?.promise;
         const faces = kinds.map(kind => makeFace(shape, kind));
         const bytes = await createPdf(faces, formatFor(shape));
         // Re-check the current account after asynchronous image/PDF rendering.
@@ -226,6 +298,7 @@
       toolbar.append(title, button("Bezárás", closeDialog));
       const art = node("div", "imported-door-large");
       art.append(makeFace(shape, kind));
+      if (colorTools && currentColors) colorTools.apply(dialog, currentColors);
       const actions = node("div", "imported-door-controls");
       const facePdf = button("Ez az oldal PDF-ben", () => download(shape, [kind], facePdf));
       const pairPdf = button("Mindkét oldal PDF-ben", () => download(shape, ["pull", "push"], pairPdf));
@@ -268,6 +341,7 @@
     refresh();
     return {
       refresh, close: closeDialog, element: root,
+      resetColors() { manualColors = null; logoPalette = null; },
       downloadSelected: control => download(activeShape, ["pull", "push"], control),
     };
   }
@@ -295,6 +369,7 @@
   const brandLogoUrl = document.querySelector(".topbar .sm-logo").src;
   let importedPayload = null;
   const readData = () => ({
+    ...(importedPayload || {}),
     name: document.getElementById("nameInput").value,
     days: [...document.getElementById("hoursEditor").children].map((row, index) => ({
       name: dayNames[index],
@@ -305,11 +380,32 @@
     logoUrl: window.importedDoorLocalLogo || importedPayload?.logoUrl || null,
   });
   const gallery = mount({ root, readData, brandLogoUrl, qrSvg: () => qrFromData(brandLogoUrl) });
+  if (window.SzakmesterMasterData) {
+    const accountLoad = button("Saját mentett adataim betöltése", async () => {
+      accountLoad.disabled = true;
+      const note = root.querySelector("[role=status]");
+      try {
+        const data = await window.SzakmesterMasterData.load({
+          endpoint: "../../../php/master-onboarding.php?action=status",
+          categoriesUrl: "../../../data/categories.json",
+        });
+        if (!window.applyMasterData(data)) throw Error("Az adatok nem alkalmazhatók.");
+        note.textContent = "A saját fiókban mentett adatok betöltve. Nincs még igazolt aktív adatlapcím, ezért QR és PDF nem készül ezekből az adatokból.";
+      } catch (error) { note.textContent = error.message; }
+      finally { accountLoad.disabled = false; }
+    });
+    root.querySelector(".imported-door-controls").append(accountLoad);
+    window.applyMasterData = data => {
+      const adapted = normalize(window.SzakmesterMasterData.fromMasterData(data));
+      return window.applyDoorListingPreview({ ...adapted, displayName: adapted.name });
+    };
+  }
   const previousApply = window.applyDoorListingPreview;
   window.applyDoorListingPreview = payload => {
     if (!previousApply?.(payload)) return false;
     importedPayload = payload;
     window.importedDoorLocalLogo = null;
+    gallery.resetColors();
     gallery.refresh();
     return true;
   };

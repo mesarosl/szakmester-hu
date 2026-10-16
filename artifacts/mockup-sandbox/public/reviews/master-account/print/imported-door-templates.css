@@ -1,3 +1,8 @@
+:root {
+  --master-primary: #f1c40f;
+  --master-secondary: #2c3e50;
+}
+
 .imported-door-gallery {
   --imported-ink: #1e1e1e;
   --imported-gold: #d4af37;
@@ -199,6 +204,29 @@ button.imported-door-thumbnail:focus-visible,.imported-door-button:focus-visible
 [data-imported-door-account].imported-door-gallery{margin:22px 0 0;padding:18px}
 @media(max-width:950px){.imported-door-grid{grid-template-columns:1fr}.imported-door-pair-faces{max-width:500px;width:100%;margin:auto}}
 @media(max-width:640px){.imported-door-gallery{padding:15px 10px}.imported-door-dialog{width:calc(100% - 16px);margin:auto;max-height:95dvh;padding:14px}.imported-door-controls label{width:100%}.imported-door-dialog-toolbar strong{font-size:13px}}
+
+/* These two per-master variables also belong to the body-mounted dialog. */
+.imported-door-gallery,.imported-door-dialog{
+  background:var(--master-secondary);color:var(--master-on-secondary,#fff);
+  border-color:var(--master-primary);
+}
+.imported-door-gallery .imported-door-heading h3,
+.imported-door-gallery .imported-door-heading p,
+.imported-door-gallery .imported-door-controls label,
+.imported-door-gallery .imported-door-pair-heading,
+.imported-door-gallery .imported-door-pair-heading span,
+.imported-door-gallery .imported-door-status,
+.imported-door-dialog .imported-door-status,
+.imported-door-dialog-toolbar strong{color:var(--master-on-secondary,#fff)}
+.imported-door-gallery .imported-door-button,
+.imported-door-dialog .imported-door-button{
+  background:var(--master-primary);border-color:var(--master-primary);
+  color:var(--master-on-primary,#000);
+}
+.imported-door-gallery button.imported-door-thumbnail{
+  background:var(--master-secondary);border-color:var(--master-primary);color:var(--master-on-secondary,#fff);
+}
+.imported-door-controls input[type="color"]{width:64px;min-height:38px;padding:3px;cursor:pointer}
 
 @media (max-width: 680px) {
   .imported-door-pair {
